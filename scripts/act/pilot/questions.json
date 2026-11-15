@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "exam": "ACT Mathematics (enhanced, 2025 onward): 4 options, calculator allowed",
+    "written": "2026-11-15",
+    "count": 20,
+    "rules": "Original questions written from topics.json only. No ACT material was opened or used as a model. Numbers, names and situations are invented. Each answer is recomputed independently by check.py."
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "nq",
+      "modeling": false,
+      "difficulty": "EASY",
+      "text": "What is the value of \\((2^{3})^{2} \\cdot 2^{-4}\\) ?",
+      "options": [
+        "\\(2\\)",
+        "\\(4\\)",
+        "\\(8\\)",
+        "\\(16\\)"
+      ],
+      "answer": "B",
+      "solution": "A power of a power multiplies the exponents: \\((2^{3})^{2} = 2^{6}\\). Then \\(2^{6} \\cdot 2^{-4} = 2^{6-4} = 2^{2} = 4\\). Adding the exponents 3 and 2 instead of multiplying gives \\(2^{1} = 2\\), choice A."
+    },
+    {
+      "id": "Q2",
+      "topic": "nq",
+      "modeling": false,
+      "difficulty": "MODERATE",
+      "text": "Given \\(i = \\sqrt{-1}\\), which of the following is equal to \\((3 - 2i)(1 + 4i)\\) ?",
+      "options": [
+        "\\(11 + 10i\\)",
+        "\\(11 + 14i\\)",
+        "\\(-5 + 10i\\)",
+        "\\(3 - 8i\\)"
+      ],
+      "answer": "A",
+      "solution": "Multiply out: \\(3 + 12i - 2i - 8i^{2}\\). Since \\(i^{2} = -1\\), \\(-8i^{2} = +8\\), so the product is \\((3 + 8) + 10i = 11 + 10i\\). Treating \\(i^{2}\\) as \\(+1\\) gives \\(-5 + 10i\\), choice C."
+    },
+    {
+      "id": "Q3",
+      "topic": "alg",
+      "modeling": false,
+      "difficulty": "EASY",
+      "text": "What value of \\(x\\) satisfies \\(5x - 7 = 2x + 11\\) ?",
+      "options": [
+        "\\(\\frac{4}{3}\\)",
+        "\\(4\\)",
+        "\\(6\\)",
+        "\\(18\\)"
+      ],
+      "answer": "C",
+      "solution": "Subtract \\(2x\\) from both sides and add 7: \\(3x = 18\\), so \\(x = 6\\). Check: \\(5(6) - 7 = 23\\) and \\(2(6) + 11 = 23\\)."
+    },
+    {
+      "id": "Q4",
+      "topic": "alg",
+      "modeling": false,
+      "difficulty": "MODERATE",
+      "text": "If \\(2x + 3y = 12\\) and \\(x - y = 1\\), what is the value of \\(x + y\\) ?",
+      "options": [
+        "\\(2\\)",
+        "\\(3\\)",
+        "\\(4\\)",
+        "\\(5\\)"
+      ],
+      "answer": "D",
+      "solution": "From the second equation, \\(x = y + 1\\). Substituting: \\(2(y + 1) + 3y = 12\\), so \\(5y = 10\\) and \\(y = 2\\); then \\(x = 3\\). So \\(x + y = 5\\). Choices A and B are the values of \\(y\\) and \\(x\\) alone."
+    },
+    {
+      "id": "Q5",
+      "topic": "alg",
+      "modeling": false,
+      "difficulty": "HARD",
+      "text": "For which positive value of \\(k\\) does the equation \\(x^{2} - kx + 9 = 0\\) have exactly one real solution?",
+      "options": [
+        "\\(3\\)",
+        "\\(6\\)",
+        "\\(9\\)",
+        "\\(18\\)"
+      ],
+      "answer": "B",
+      "solution": "A quadratic has exactly one real solution when its discriminant is 0: \\(k^{2} - 4(1)(9) = 0\\), so \\(k^{2} = 36\\) and, since \\(k\\) is positive, \\(k = 6\\). Then the equation is \\((x - 3)^{2} = 0\\), with the single solution \\(x = 3\\)."
+    },
+    {
+      "id": "Q6",
+      "topic": "fn",
+      "modeling": false,
+      "difficulty": "EASY",
+      "text": "If \\(f(x) = 3x^{2} - 2x + 1\\), what is the value of \\(f(-2)\\) ?",
+      "options": [
+        "\\(-7\\)",
+        "\\(9\\)",
+        "\\(11\\)",
+        "\\(17\\)"
+      ],
+      "answer": "D",
+      "solution": "\\(f(-2) = 3(-2)^{2} - 2(-2) + 1 = 3(4) + 4 + 1 = 17\\). Writing \\(-2(-2)\\) as \\(-4\\) gives 9, choice B."
+    },
+    {
+      "id": "Q7",
+      "topic": "fn",
+      "modeling": false,
+      "difficulty": "HARD",
+      "text": "What value of \\(x\\) satisfies \\(\\log_{2} x + \\log_{2}(x - 2) = 3\\) ?",
+      "options": [
+        "\\(-2\\)",
+        "\\(2\\)",
+        "\\(4\\)",
+        "\\(8\\)"
+      ],
+      "answer": "C",
+      "solution": "Combine the logarithms: \\(\\log_{2}\\big(x(x - 2)\\big) = 3\\), so \\(x(x - 2) = 2^{3} = 8\\). Then \\(x^{2} - 2x - 8 = 0\\), which factors as \\((x - 4)(x + 2) = 0\\). The value \\(-2\\) is rejected because a logarithm needs a positive argument, so \\(x = 4\\). Check: \\(\\log_{2} 4 + \\log_{2} 2 = 2 + 1 = 3\\)."
+    },
+    {
+      "id": "Q8",
+      "topic": "fn",
+      "modeling": true,
+      "difficulty": "MODERATE",
+      "text": "A lab culture starts with 500 bacteria, and the number of bacteria doubles every 3 hours. Which of the following gives the number of bacteria, \\(P\\), after \\(t\\) hours?",
+      "options": [
+        "\\(P = 500 \\cdot 2^{3t}\\)",
+        "\\(P = 500 \\cdot 2^{t/3}\\)",
+        "\\(P = 500 \\cdot 3^{t/2}\\)",
+        "\\(P = 1{,}500 \\cdot 2^{t}\\)"
+      ],
+      "answer": "B",
+      "solution": "The number doubles once every 3 hours, so after \\(t\\) hours it has doubled \\(\\frac{t}{3}\\) times: \\(P = 500 \\cdot 2^{t/3}\\). Check: after 3 hours \\(P = 1{,}000\\), and after 6 hours \\(P = 2{,}000\\). Choice A would double 3 times every hour."
+    },
+    {
+      "id": "Q9",
+      "topic": "geo",
+      "modeling": false,
+      "difficulty": "EASY",
+      "text": "A right triangle has legs of length 9 and 12 units. What is the length, in units, of its hypotenuse?",
+      "options": [
+        "\\(3\\sqrt{7}\\)",
+        "\\(10.5\\)",
+        "\\(13\\)",
+        "\\(15\\)"
+      ],
+      "answer": "D",
+      "solution": "By the Pythagorean theorem, the hypotenuse is \\(\\sqrt{9^{2} + 12^{2}} = \\sqrt{81 + 144} = \\sqrt{225} = 15\\). Subtracting the squares instead gives \\(\\sqrt{63} = 3\\sqrt{7}\\), choice A."
+    },
+    {
+      "id": "Q10",
+      "topic": "geo",
+      "modeling": false,
+      "difficulty": "MODERATE",
+      "text": "In the standard \\((x, y)\\) coordinate plane, what are the center and radius of the circle with equation \\((x - 2)^{2} + (y + 3)^{2} = 25\\) ?",
+      "options": [
+        "Center \\((2, -3)\\), radius 5",
+        "Center \\((-2, 3)\\), radius 5",
+        "Center \\((2, -3)\\), radius 25",
+        "Center \\((-2, 3)\\), radius 25"
+      ],
+      "answer": "A",
+      "solution": "A circle \\((x - h)^{2} + (y - k)^{2} = r^{2}\\) has center \\((h, k)\\) and radius \\(r\\). Here \\(h = 2\\), \\(k = -3\\) (since \\(y + 3 = y - (-3)\\)) and \\(r^{2} = 25\\), so \\(r = 5\\)."
+    },
+    {
+      "id": "Q11",
+      "topic": "geo",
+      "modeling": false,
+      "difficulty": "HARD",
+      "text": "In right triangle \\(ABC\\), the right angle is at \\(C\\) and \\(\\sin A = \\frac{3}{5}\\). What is the value of \\(\\tan B\\) ?",
+      "options": [
+        "\\(\\frac{3}{5}\\)",
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{4}{3}\\)",
+        "\\(\\frac{5}{3}\\)"
+      ],
+      "answer": "C",
+      "solution": "\\(\\sin A = \\frac{BC}{AB} = \\frac{3}{5}\\), so take \\(BC = 3\\) and \\(AB = 5\\); then \\(AC = \\sqrt{5^{2} - 3^{2}} = 4\\). For angle \\(B\\), the opposite side is \\(AC\\) and the adjacent side is \\(BC\\), so \\(\\tan B = \\frac{4}{3}\\). Choice B is \\(\\tan A\\)."
+    },
+    {
+      "id": "Q12",
+      "topic": "sp",
+      "modeling": false,
+      "difficulty": "MODERATE",
+      "text": "A bag holds 4 red, 6 blue and 5 green marbles. Two marbles are drawn at random, one after the other, without replacement. What is the probability that both are blue?",
+      "options": [
+        "\\(\\frac{1}{7}\\)",
+        "\\(\\frac{4}{25}\\)",
+        "\\(\\frac{2}{7}\\)",
+        "\\(\\frac{2}{5}\\)"
+      ],
+      "answer": "A",
+      "solution": "There are 15 marbles. The first is blue with probability \\(\\frac{6}{15}\\); then 5 of the remaining 14 are blue, so the second is blue with probability \\(\\frac{5}{14}\\). Together: \\(\\frac{6}{15} \\cdot \\frac{5}{14} = \\frac{30}{210} = \\frac{1}{7}\\). Drawing with replacement would give \\(\\left(\\frac{6}{15}\\right)^{2} = \\frac{4}{25}\\), choice B."
+    },
+    {
+      "id": "Q13",
+      "topic": "sp",
+      "modeling": false,
+      "difficulty": "MODERATE",
+      "text": "The six numbers 3, 7, 7, 9, 14 and \\(x\\) have a mean of 8. What is the median of the six numbers?",
+      "options": [
+        "\\(7\\)",
+        "\\(7.5\\)",
+        "\\(8\\)",
+        "\\(9\\)"
+      ],
+      "answer": "B",
+      "solution": "A mean of 8 for six numbers means they add to 48. The five known numbers add to 40, so \\(x = 8\\). In order: 3, 7, 7, 8, 9, 14. With six numbers, the median is the mean of the 3rd and 4th: \\(\\frac{7 + 8}{2} = 7.5\\)."
+    },
+    {
+      "id": "Q14",
+      "topic": "rate",
+      "modeling": true,
+      "difficulty": "EASY",
+      "text": "A jacket is priced at \\$80. It is sold at a 25% discount, and then 8% sales tax is charged on the discounted price. What is the total cost of the jacket?",
+      "options": [
+        "\\$64.80",
+        "\\$66.40",
+        "\\$80.00",
+        "\\$86.40"
+      ],
+      "answer": "A",
+      "solution": "The discount is 25% of \\$80 = \\$20, so the price is \\$60. The tax is 8% of \\$60 = \\$4.80, so the total is \\$64.80. Taking 8% of the original \\$80 instead gives \\$60 + \\$6.40 = \\$66.40, choice B."
+    },
+    {
+      "id": "Q15",
+      "topic": "rate",
+      "modeling": true,
+      "difficulty": "MODERATE",
+      "text": "A driver travels 150 miles in 2.5 hours, then 90 miles in 2 hours. What is the average speed for the whole trip, in miles per hour, to the nearest tenth?",
+      "options": [
+        "\\(52.5\\)",
+        "\\(53.3\\)",
+        "\\(55.0\\)",
+        "\\(60.0\\)"
+      ],
+      "answer": "B",
+      "solution": "Average speed is total distance over total time: \\(\\frac{150 + 90}{2.5 + 2} = \\frac{240}{4.5} \\approx 53.3\\). Averaging the two speeds (60 and 45) gives 52.5, choice A, which is wrong because the driver spent more time at one speed than the other."
+    },
+    {
+      "id": "Q16",
+      "topic": "meas",
+      "modeling": true,
+      "difficulty": "EASY",
+      "text": "A pump fills a tank at a rate of 12 liters per minute. How many hours does it take to fill an empty tank that holds 4,320 liters?",
+      "options": [
+        "\\(3.6\\)",
+        "\\(5.0\\)",
+        "\\(6.0\\)",
+        "\\(36.0\\)"
+      ],
+      "answer": "C",
+      "solution": "Time in minutes: \\(4{,}320 \\div 12 = 360\\) minutes. Since 1 hour is 60 minutes, \\(360 \\div 60 = 6\\) hours. Dividing 360 by 100 instead of 60 gives 3.6, choice A."
+    },
+    {
+      "id": "Q17",
+      "topic": "meas",
+      "modeling": false,
+      "difficulty": "MODERATE",
+      "text": "A right circular cylinder has a radius of 3 centimeters and a height of 10 centimeters. What is its volume, in cubic centimeters?",
+      "options": [
+        "\\(9\\pi\\)",
+        "\\(30\\pi\\)",
+        "\\(60\\pi\\)",
+        "\\(90\\pi\\)"
+      ],
+      "answer": "D",
+      "solution": "The volume of a cylinder is \\(\\pi r^{2} h = \\pi (3)^{2}(10) = 90\\pi\\). Choice C, \\(60\\pi\\), is the curved surface area \\(2\\pi r h\\), and choice A is the area of one end."
+    },
+    {
+      "id": "Q18",
+      "topic": "meas",
+      "modeling": true,
+      "difficulty": "HARD",
+      "text": "On a map, 2 centimeters represent 15 kilometers. Two towns are 9.4 centimeters apart on the map. How many kilometers apart are the towns?",
+      "options": [
+        "\\(47.0\\)",
+        "\\(63.0\\)",
+        "\\(70.5\\)",
+        "\\(141.0\\)"
+      ],
+      "answer": "C",
+      "solution": "Each centimeter on the map is \\(15 \\div 2 = 7.5\\) kilometers, so 9.4 centimeters is \\(9.4 \\times 7.5 = 70.5\\) kilometers. Multiplying 9.4 by 15 forgets that 15 kilometers is 2 centimeters, not 1, and gives 141.0, choice D."
+    },
+    {
+      "id": "Q19",
+      "topic": "rate",
+      "modeling": true,
+      "difficulty": "MODERATE",
+      "text": "In a class of 40 students, the ratio of boys to girls is 3 : 5. How many more girls than boys are in the class?",
+      "options": [
+        "\\(10\\)",
+        "\\(15\\)",
+        "\\(25\\)",
+        "\\(40\\)"
+      ],
+      "answer": "A",
+      "solution": "The ratio has \\(3 + 5 = 8\\) parts, so each part is \\(40 \\div 8 = 5\\) students. There are \\(3 \\times 5 = 15\\) boys and \\(5 \\times 5 = 25\\) girls, so there are \\(25 - 15 = 10\\) more girls. Choices B and C are the numbers of boys and girls."
+    },
+    {
+      "id": "Q20",
+      "topic": "model",
+      "modeling": true,
+      "difficulty": "HARD",
+      "text": "A phone plan costs \\$25 per month, plus \\$0.10 for each text message after the first 200 in that month. One month the bill was \\$41.80. How many text messages were sent that month?",
+      "options": [
+        "\\(168\\)",
+        "\\(218\\)",
+        "\\(268\\)",
+        "\\(368\\)"
+      ],
+      "answer": "D",
+      "solution": "The texts beyond the plan cost \\$41.80 - \\$25 = \\$16.80, which at \\$0.10 each is \\(16.80 \\div 0.10 = 168\\) extra messages. Adding the 200 included messages gives \\(168 + 200 = 368\\). Choice A forgets the 200 included messages."
+    }
+  ]
+}
