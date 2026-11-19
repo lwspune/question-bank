@@ -24,10 +24,17 @@ import { singleFlight } from "@/lib/cache/singleFlight";
 import { buildFailureMemoMs } from "@/lib/cache/buildPhase";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { EXAM_REGISTRY, isPracticeOnlyExam } from "@/lib/exam/examContext";
-import { slugifyName, dedupeBySlug, findBySlug } from "@/lib/questions/slugs";
 import { queryQuestions, type QueryResult } from "@/lib/questions/query";
 import { parseFilters } from "@/lib/questions/filters";
-import type { ChapterProfile, LandingSubtopic } from "@/lib/questions/landingSummary";
+import type { LandingSubtopic } from "@/lib/questions/landingSummary";
+import { readAllPages } from "@/lib/supabase/readAllPages";
+import {
+  buildChapterLandings,
+  type ChapterLanding,
+  type LandingChapter,
+  type LandingStatsRow,
+  type LandingSubject,
+} from "@/lib/questions/landingTable";
 
 /**
  * A chapter needs at least this many PUBLIC questions to earn a landing page.
@@ -43,58 +50,26 @@ export const LANDING_PAGE_SIZE = 50;
 /** Cached for a day — new chapters arrive via ingest, not by the minute. */
 const LANDING_TTL_SECONDS = 86400;
 
-export type ChapterLanding = {
-  examSlug: string;
-  subjectSlug: string;
-  chapterSlug: string;
-  examName: string;
-  subjectName: string;
-  chapterName: string;
-  examId: string;
-  subjectId: string;
-  chapterId: string;
-  questionCount: number;
-  /** Practice-only exams (textbook/worksheet banks) have no PYQ corpus. */
-  practiceOnly: boolean;
-  /**
-   * ISO timestamp of the newest PUBLIC question in this chapter, or null if the
-   * lookup failed. This is the page's honest last-modified date: a landing page
-   * changes when questions are ingested into its chapter.
-   *
-   * `questions` has no `updated_at` column, so an EDIT to an existing question
-   * (a key flip, a solution rewrite) does not move this. That under-claims
-   * rather than over-claims, which is the safe direction — see
-   * src/lib/seo/lastmod.ts.
-   */
-  lastAdded: string | null;
-  /**
-   * Years covered, distinct papers and the difficulty split (migration 0126),
-   * or null if that lookup failed — the header then keeps its plain count
-   * sentence rather than claiming anything it cannot back.
-   */
-  profile: ChapterProfile | null;
-};
-
-type FacetRow = { chapter_id: string; q_count: number };
-type LastAddedRow = { chapter_id: string; last_added: string };
-type ProfileRow = {
-  chapter_id: string;
-  min_year: number | null;
-  max_year: number | null;
-  sittings: number;
-  easy_count: number;
-  moderate_count: number;
-  hard_count: number;
-};
+export type { ChapterLanding } from "@/lib/questions/landingTable";
 
 /**
  * Build the full routing table: every chapter with enough PUBLIC questions to
  * deserve a page, addressed by slug.
  *
- * Counts come from the existing `get_chapter_facets` aggregate (migration 0020 /
- * 0037) rather than from counting fetched rows — the row-counting version would
- * silently truncate at PostgREST's 1000-row cap, which is the single most-repeated
- * bug in this codebase. One RPC per subject (~31 total), then cached for a day.
+ * Five bulk reads, then pure assembly (buildChapterLandings): exams, subjects,
+ * chapters (paged: past 1000 rows) and ONE stats call,
+ * get_chapter_landing_stats (migration 0275), which returns every chapter's
+ * count, newest question, years, papers and difficulty split as one jsonb array
+ * (jsonb because ~3,450 rows would pass PostgREST's 1000-row cap silently).
+ *
+ * It used to ask about each of ~321 subjects in turn, four calls each: 36.6 s
+ * and about 7 GB of pages read per build, ~40 builds on 2026-11-19, the day the
+ * database ran out of disk budget and stopped answering. The guard in
+ * tests/landing-table.test.ts fails if the per-subject calls come back.
+ *
+ * A failed read THROWS rather than returning a short table: unstable_cache
+ * keeps the previous table on a throw, whereas a short table would be cached
+ * for a day and drop every landing page and sitemap entry it lost.
  *
  * Shared while in progress (`listChapterLandings` below): every /questions and
  * /notes page calls this, a build starts hundreds of them at once, and the
@@ -106,121 +81,31 @@ type ProfileRow = {
 export async function readChapterLandingsUncached(): Promise<ChapterLanding[]> {
   const db = createSupabaseAnonClient();
 
-  const { data: examRows } = await db.from("exams").select("id, name");
-  const examsByName = new Map((examRows ?? []).map((e) => [e.name, e.id]));
+  const [examRes, subjects, chapters, statsRes] = await Promise.all([
+    db.from("exams").select("id, name"),
+    readAllPages<LandingSubject>((from, to) =>
+      db.from("subjects").select("id, name, exam_id").order("name").order("id").range(from, to)
+    ),
+    readAllPages<LandingChapter>((from, to) =>
+      db.from("chapters").select("id, name, subject_id").order("name").order("id").range(from, to)
+    ),
+    db.rpc("get_chapter_landing_stats"),
+  ]);
+  if (examRes.error) throw new Error(`[landing] exams read failed: ${examRes.error.message}`);
+  if (statsRes.error) throw new Error(`[landing] chapter stats read failed: ${statsRes.error.message}`);
 
-  const landings: ChapterLanding[] = [];
-
-  for (const exam of EXAM_REGISTRY) {
-    const examId = examsByName.get(exam.examName);
-    if (!examId) continue; // Registered in code but not yet seeded in the DB.
-
-    const practiceOnly = isPracticeOnlyExam(exam.examName);
-    const kind = practiceOnly ? "practice" : "pyq";
-
-    const { data: subjects } = await db
-      .from("subjects")
-      .select("id, name")
-      .eq("exam_id", examId)
-      .order("name");
-
-    for (const subject of dedupeBySlug(subjects ?? [])) {
-      const [{ data: chapters }, { data: facets }, lastAddedRes, profileRes] =
-        await Promise.all([
-          db
-            .from("chapters")
-            .select("id, name")
-            .eq("subject_id", subject.id)
-            .order("name"),
-          db.rpc("get_chapter_facets", {
-            p_exam_id: examId,
-            p_subject_id: subject.id,
-            p_difficulties: null,
-            p_pyq_years: null,
-            p_q: null,
-            p_kind: kind,
-          }),
-          // Newest PUBLIC question per chapter → the sitemap's <lastmod>
-          // (migration 0073). Subject-scoped so it rides questions_filter_idx;
-          // the bank-wide version this replaced took 5.4s and was intermittently
-          // cancelled by the statement timeout. Rides along in this Promise.all,
-          // so it costs no extra round-trip.
-          db.rpc("get_chapter_last_added", {
-            p_subject_id: subject.id,
-            p_kind: kind,
-          }),
-          // Years / papers / difficulty split per chapter (migration 0126) —
-          // the quotable header. Same subject scope, same Promise.all, so it
-          // rides questions_filter_idx and costs no extra round-trip.
-          db.rpc("get_chapter_profile", {
-            p_subject_id: subject.id,
-            p_kind: kind,
-          }),
-        ]);
-
-      // Surfaced, not swallowed: a silent `{ data }` destructure is exactly how
-      // the 5.4s timeout above went unnoticed — every affected page just
-      // quietly fell back to the build date, recreating the bug being fixed.
-      // The dates are best-effort (never fail a sitemap over one), but a
-      // failure must at least be visible in the logs.
-      if (lastAddedRes.error) {
-        console.warn(
-          `[landing] last-added lookup failed for ${subject.name}: ${lastAddedRes.error.message}`
-        );
-      }
-
-      if (profileRes.error) {
-        console.warn(
-          `[landing] profile lookup failed for ${subject.name}: ${profileRes.error.message}`
-        );
-      }
-
-      const counts = new Map(
-        ((facets ?? []) as FacetRow[]).map((f) => [f.chapter_id, f.q_count])
-      );
-      const profileByChapter = new Map<string, ChapterProfile>(
-        ((profileRes.data ?? []) as ProfileRow[]).map((r) => [
-          r.chapter_id,
-          {
-            minYear: r.min_year,
-            maxYear: r.max_year,
-            sittings: r.sittings,
-            easy: r.easy_count,
-            moderate: r.moderate_count,
-            hard: r.hard_count,
-          },
-        ])
-      );
-      const lastAddedByChapter = new Map(
-        ((lastAddedRes.data ?? []) as LastAddedRow[]).map((r) => [
-          r.chapter_id,
-          r.last_added,
-        ])
-      );
-
-      for (const chapter of dedupeBySlug(chapters ?? [])) {
-        const questionCount = counts.get(chapter.id) ?? 0;
-        if (questionCount < MIN_QUESTIONS_FOR_LANDING) continue;
-        landings.push({
-          examSlug: exam.slug,
-          subjectSlug: slugifyName(subject.name),
-          chapterSlug: slugifyName(chapter.name),
-          examName: exam.examName,
-          subjectName: subject.name,
-          chapterName: chapter.name,
-          examId,
-          subjectId: subject.id,
-          chapterId: chapter.id,
-          questionCount,
-          practiceOnly,
-          lastAdded: lastAddedByChapter.get(chapter.id) ?? null,
-          profile: profileByChapter.get(chapter.id) ?? null,
-        });
-      }
-    }
-  }
-
-  return landings;
+  return buildChapterLandings({
+    exams: EXAM_REGISTRY.map((exam) => ({
+      slug: exam.slug,
+      examName: exam.examName,
+      practiceOnly: isPracticeOnlyExam(exam.examName),
+    })),
+    examIdByName: new Map((examRes.data ?? []).map((e) => [e.name, e.id])),
+    subjects,
+    chapters,
+    stats: (statsRes.data ?? []) as LandingStatsRow[],
+    minQuestions: MIN_QUESTIONS_FOR_LANDING,
+  });
 }
 
 const loadChapterLandings = unstable_cache(readChapterLandingsUncached, ["questions-landing", "chapter-index"], {

@@ -5942,6 +5942,7 @@ export type Database = {
           q_count: number
         }[]
       }
+      get_chapter_landing_stats: { Args: never; Returns: Json }
       get_chapter_last_added: {
         Args: {
           p_kind: Database["public"]["Enums"]["question_kind"]
