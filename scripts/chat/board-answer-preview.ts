@@ -17,14 +17,14 @@
 import { join } from "node:path";
 require("dotenv").config({ path: join(process.cwd(), ".env.local") });
 
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { boardAnswerEligible, boardAnswerPrompt, cleanBoardAnswer } from "@/lib/chat/boardAnswer";
 import { loadBoardFacts } from "@/lib/chat/boardAnswerServer";
 import { generateOnce } from "@/lib/chat/anthropic";
 
 const SAMPLE_EXAMS = ["Maharashtra HSC Class 12", "CBSE Class 12", "CBSE Class 10", "Maharashtra State Board Class 10"];
 
-async function sampleIds(anon: ReturnType<typeof createClient>, n: number): Promise<string[]> {
+async function sampleIds(anon: SupabaseClient, n: number): Promise<string[]> {
   const out: string[] = [];
   for (const exam of SAMPLE_EXAMS) {
     const { data: e } = await anon.from("exams").select("id").eq("name", exam).maybeSingle();
@@ -48,7 +48,7 @@ async function sampleIds(anon: ReturnType<typeof createClient>, n: number): Prom
 }
 
 async function main() {
-  const anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  const anon: SupabaseClient = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     auth: { persistSession: false },
   });
   const args = process.argv.slice(2);
