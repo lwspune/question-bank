@@ -78,6 +78,8 @@ import {
   V_CHECKIN_PRACTISE_KEEP_PCT,
   V_TEACH_CHAPTER_ON_KEEP_PCT,
   V_TEACH_CHAPTER_TAP_KEEP_PCT,
+  V_BOARD_ANSWER_TAP_KEEP_PCT,
+  V_BOARD_ANSWER_DOWN_MAX_PCT,
   V_LEARN_FIRST_OPEN_KEEP_PCT,
   V_STEP_CHIPS_YES_KEEP_PCT,
   V_STEPS_FINISH_KEEP_PCT,
@@ -1173,6 +1175,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} from{" "}
             <span className="font-mono">scripts/drill/chapter-fix-readout.sql</span> (the v_chapter rows): keep it if{" "}
             {V_FIX_LINE_KEEP_PCT}%+ of the times it is shown lead to a drill start from it that day.
+          </p>
+        );
+      case "v-board-answer":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/board-answer-readout.sql: keep it if{" "}
+            {V_BOARD_ANSWER_TAP_KEEP_PCT}%+ of explanations of written board questions are followed by a board answer, and no more
+            than {V_BOARD_ANSWER_DOWN_MAX_PCT}% of rated answers get a thumbs down.
           </p>
         );
       case "v-follow-up-loop":

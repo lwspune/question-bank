@@ -345,6 +345,17 @@ export const V_TEACH_CHAPTER_TAP_KEEP_PCT = 10;
 export const V_TEACH_CHAPTER_ON_KEEP_PCT = 30;
 
 /**
+ * "v-board-answer" (migration 0286): keep "Write it for the board" if at least
+ * this share of V's explanations of written board questions are followed by a
+ * board answer in the same chat (the button, or a typed ask). Before it, 4
+ * students in 30 days typed an ask for one, against 323 such explanations
+ * (~1%); "One more like this" runs at ~3%.
+ */
+export const V_BOARD_ANSWER_TAP_KEEP_PCT = 10;
+/** And no more than this share of the board answers rated get a thumbs down: each is served to every later student. */
+export const V_BOARD_ANSWER_DOWN_MAX_PCT = 20;
+
+/**
  * "v-learn-first": keep Learn first in V's chapter lessons if at least this share
  * of the Learn maps V shows lead the student to open a lesson from the map (%).
  * Until the same day's second change (2026-11-22) it was Your turn answered; the
@@ -628,6 +639,7 @@ export type Readout =
   | "ugc-net"
   | "clat"
   | "v-follow-up-loop"
+  | "v-board-answer"
   | "v-fix-line"
   | "v-better-retry"
   | "v-step-by-step"
@@ -1416,10 +1428,24 @@ export const EXPERIMENTS: readonly Experiment[] = [
     why: "V explained questions well but never saw whether the explanation worked (V_LEARNING_LOOP.md). After an Ask V explanation, 26 to 43% of students got a different question in the same subtopic right within 7 days, against 54 to 57% after a plain miss; V's try card had been answered 3 times in 4 weeks.",
     metric:
       "npm run v:learning: follow-ups after an explanation (answered, right, free) against Ask V explanations, and the verified-learning rate after an Ask V explanation; guard: Ask V explanations a week must not fall",
-    rule: `Keep it if a follow-up is answered after ${V_FOLLOW_UP_KEEP_PCT}%+ of Ask V explanations over the window and Ask V explanations do not fall; then read whether the verified-learning rate after an explanation rose.`,
+    rule: `Keep it if a follow-up is answered after ${V_FOLLOW_UP_KEEP_PCT}%+ of Ask V explanations over the window and Ask V explanations do not fall; then read whether the verified-learning rate after an explanation rose. 2026-11-24: under written board questions "Write it for the board" (v-board-answer) now sits before this button and may draw taps from it; at the readout, read the share for MCQ explanations apart (11-11 to 11-22: 12 follow-ups answered after 405 explanations, about 3%).`,
     liveSince: "2026-11-10",
     windowDays: 28,
     readout: "v-follow-up-loop",
+    status: "running",
+  },
+  {
+    id: "v-board-answer",
+    title: "V writes it for the board",
+    change:
+      "Under V's explanation of a written past-paper board question with printed marks (not UP Board), a \"Write it for the board\" button gives the answer to write in the exam, sized to the marks; typing \"topper answer\" or \"marking scheme\" gets the same text. Written once from our solution by Claude Opus 5.5 and stored (question_board_answers, migration 0286), then served as stored; an edited solution makes it stale. A thumbs down files a question report.",
+    why: "On 2026-11-24 a Maharashtra HSC student asked \"How to wrote answer for board\" and then \"Give the topper answer\" before V wrote one; 4 students in 30 days typed such an ask. V's explanation is about half the solution's length by design, and our solutions carry teaching lines nobody writes in an exam, so neither is the exam answer.",
+    metric:
+      "scripts/chat/board-answer-readout.sql: explanations of eligible questions, the share followed by a board answer in the same chat, the share of rated board answers with a thumbs down, and the cost from question_board_answers",
+    rule: `Keep it if ${V_BOARD_ANSWER_TAP_KEEP_PCT}%+ of explanations of eligible questions are followed by a board answer, and no more than ${V_BOARD_ANSWER_DOWN_MAX_PCT}% of rated answers get a thumbs down. Under the tap bar, read the typed asks before removing it; over the thumbs-down bar, read the reported answers and fix the prompt first.`,
+    liveSince: "2026-11-24",
+    windowDays: 28,
+    readout: "v-board-answer",
     status: "running",
   },
   {
