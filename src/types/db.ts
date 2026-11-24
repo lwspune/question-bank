@@ -3744,6 +3744,47 @@ export type Database = {
           },
         ]
       }
+      question_board_answers: {
+        Row: {
+          answer: string
+          created_at: string
+          marks: number
+          model: string
+          question_id: string
+          solution_hash: string
+          tokens_in: number | null
+          tokens_out: number | null
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          marks: number
+          model: string
+          question_id: string
+          solution_hash: string
+          tokens_in?: number | null
+          tokens_out?: number | null
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          marks?: number
+          model?: string
+          question_id?: string
+          solution_hash?: string
+          tokens_in?: number | null
+          tokens_out?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_board_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       question_bookmarks: {
         Row: {
           created_at: string
