@@ -174,9 +174,10 @@ repo). Rulings:
   plant). **Q11 is 2024 Q10 word for word**, so the bank keeps one row: config
   `repeats` names it, `expectedRows` counts 99, and the mock serves the 2024 row
   at slot 11 (`scripts/mocks/homiBhabhaSittings.ts`). **All 14 figures
-  redrawn** (`redraw_2026.py`, owner: "redraw all"), including the Q88 heart
-  (outline and vessels only, the chambers left out as no label points at
-  them) and Q47, whose rod arrows now reach the rods (the print's stop at the
+  redrawn** (`redraw_2026.py`, owner: "redraw all"), including the Q88 heart and the
+  Q15 spectrum, both TRACED from a 600 dpi render of the print (owner asked
+  for a closer look: a first schematic heart dropped the chambers and valves),
+  and Q47, whose rod arrows now reach the rods (the print's stop at the
   beaker wall). Q21's lines are drawn at the 15°, 30°, 45° and 60° the stem
   states; the print draws them only roughly there.
 - `hb-9-2023`: **the only copy is Neev IIT-Medical's re-typing** (owner

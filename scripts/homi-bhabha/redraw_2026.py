@@ -6,7 +6,7 @@ thumbs in frame and a student's marks). Each function copies only what the
 """
 import math
 
-from redraw_lib import Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle, arrow, box, canvas, line, text
+from redraw_lib import Arc, Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle, arrow, box, canvas, line, text
 
 PAPER = "hb-9-2026"
 
@@ -125,66 +125,139 @@ def q13():
     return fig
 
 
+def _smooth(pts, n=12, closed=False):
+    """Catmull-Rom through `pts`: the traced points of a hand-drawn curve."""
+    p = list(pts)
+    if closed:
+        p = [p[-1]] + p + [p[0], p[1]]
+    else:
+        p = [p[0]] + p + [p[-1]]
+    out = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for k in range(n):
+            t = k / n
+            t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+    out.append(p[-2] if not closed else p[1])
+    return out
+
+
+def _flip(pts):
+    """Traced page coordinates (y down) -> plot coordinates (y up)."""
+    return [(x, -y) for x, y in pts]
+
+
+def _sans(ax, x, y, s, size, color="black", outline=None, z=6):
+    import matplotlib.patheffects as pe
+    t = ax.text(x, -y, s, ha="center", va="center", fontsize=size, fontweight="bold", family="Arial", color=color, zorder=z)
+    if outline:
+        t.set_path_effects([pe.withStroke(linewidth=2.6, foreground=outline)])
+
+
 def _icon(ax, kind, x, y):
-    """The small pictures printed above each band, drawn plainly."""
+    """The pictures printed under the top boxes, traced plainly (page coords, y down)."""
+    Y = -y
     if kind == "atom":
         for ang in (0, 60, 120):
-            ax.add_patch(Ellipse((x, y), 0.95, 0.32, angle=ang, fill=False, lw=1.3))
-        ax.add_patch(Circle((x, y), 0.08, color="black"))
+            ax.add_patch(Ellipse((x, Y), 118, 40, angle=ang, fill=False, lw=2.2))
+        ax.add_patch(Circle((x, Y), 13, facecolor="white", edgecolor="black", lw=2.2))
+        ax.add_patch(Circle((x, Y), 6, color="black"))
     elif kind == "bone":
-        line(ax, [(x - 0.3, y - 0.3), (x + 0.3, y + 0.3)], lw=5)
-        for cx, cy in ((x - 0.36, y - 0.26), (x - 0.26, y - 0.36), (x + 0.36, y + 0.26), (x + 0.26, y + 0.36)):
-            ax.add_patch(Circle((cx, cy), 0.09, color="black"))
+        a, b = (x - 48, Y - 48), (x + 48, Y + 48)
+        line(ax, [a, b], lw=9)
+        line(ax, [a, b], lw=5, color="white", z=3)
+        for cx, cy in ((a[0] - 6, a[1] + 12), (a[0] + 12, a[1] - 6), (b[0] - 12, b[1] + 6), (b[0] + 6, b[1] - 12)):
+            ax.add_patch(Circle((cx, cy), 14, facecolor="white", edgecolor="black", lw=2.2, zorder=2.5))
     elif kind == "sun":
-        ax.add_patch(Circle((x, y), 0.22, fill=False, lw=1.6))
-        for i in range(12):
-            t = i * math.pi / 6
-            line(ax, [(x + 0.3 * math.cos(t), y + 0.3 * math.sin(t)), (x + 0.45 * math.cos(t), y + 0.45 * math.sin(t))], lw=1.4)
-    elif kind == "eye":
-        ax.add_patch(Ellipse((x, y), 0.6, 0.3, fill=False, lw=1.5))
-        ax.add_patch(Circle((x, y), 0.1, color="black"))
+        pts = []
+        for i in range(32):
+            t = math.pi * 2 * i / 32
+            r = 66 if i % 2 == 0 else 46
+            pts.append((x + r * math.cos(t), Y + r * math.sin(t)))
+        ax.add_patch(Polygon(pts, closed=True, facecolor="white", edgecolor="black", lw=2.2))
+        ax.add_patch(Circle((x, Y), 40, facecolor="white", edgecolor="black", lw=2.6))
     elif kind == "heat":
-        for dx in (-0.2, 0, 0.2):
-            pts = [(x + dx + 0.06 * math.sin(t / 4), y - 0.25 + t / 40) for t in range(0, 21)]
-            line(ax, pts, lw=1.6)
-        line(ax, [(x - 0.35, y - 0.38), (x + 0.35, y - 0.38)], lw=3)
+        for dx in (-30, 0, 30):
+            line(ax, [(x + dx + 9 * math.sin(k / 3.0), Y - 40 + k * 5) for k in range(0, 17)], lw=2.6)
+        line(ax, [(x - 58, Y - 58), (x + 58, Y - 58)], lw=6)
     elif kind == "dish":
-        ax.add_patch(Polygon([(x - 0.3, y + 0.25), (x + 0.15, y - 0.25), (x + 0.3, y + 0.35)], closed=True, color="black"))
-        line(ax, [(x, y), (x - 0.1, y - 0.4)], lw=2.5)
-        line(ax, [(x - 0.3, y - 0.4), (x + 0.1, y - 0.4)], lw=2.5)
+        # a dish bowl facing up-right on a short stand, a feed arm, two signal arcs
+        bowl = [(x - 40, Y + 40), (x - 45, Y + 5), (x - 30, Y - 25), (x + 5, Y - 40), (x + 30, Y - 35)]
+        ax.add_patch(Polygon(_smooth(bowl, 6) + [(x - 40, Y + 40)], closed=True, color="black"))
+        line(ax, [(x - 12, Y + 2), (x + 15, Y + 28)], lw=2.6)
+        ax.add_patch(Circle((x + 17, Y + 30), 6, color="black"))
+        ax.add_patch(Polygon([(x - 22, Y - 30), (x - 38, Y - 70), (x + 8, Y - 70), (x - 2, Y - 34)], closed=True, color="black"))
+        for r in (18, 32):
+            t = [math.radians(a) for a in range(-10, 81, 8)]
+            line(ax, [(x + 22 + r * math.cos(a), Y + 34 + r * math.sin(a)) for a in t], lw=2.4)
     elif kind == "tower":
-        line(ax, [(x - 0.25, y - 0.42), (x, y + 0.3), (x + 0.25, y - 0.42)], lw=1.8)
-        line(ax, [(x - 0.13, y - 0.05), (x + 0.13, y - 0.05)], lw=1.4)
-        line(ax, [(x - 0.19, y - 0.25), (x + 0.19, y - 0.25)], lw=1.4)
-        for r in (0.15, 0.27):
+        top, base = (x, Y + 40), Y - 70
+        line(ax, [(x - 30, base), top, (x + 30, base)], lw=3)
+        for yy, w in ((Y + 5, 13), (Y - 25, 20), (Y - 50, 26)):
+            line(ax, [(x - w, yy), (x + w, yy)], lw=2.4)
+        line(ax, [(x - 13, Y + 5), (x + 20, Y - 25), (x - 26, Y - 50)], lw=2)
+        line(ax, [(x + 13, Y + 5), (x - 20, Y - 25), (x + 26, Y - 50)], lw=2)
+        ax.add_patch(Circle(top, 7, color="black"))
+        for r in (20, 34):
             for s in (-1, 1):
-                ang = [math.radians(a) for a in range(-40, 41, 8)]
-                line(ax, [(x + s * r * math.cos(a), y + 0.3 + r * math.sin(a)) for a in ang], lw=1.2)
+                t = [math.radians(a) for a in range(-50, 51, 10)]
+                line(ax, [(x + s * r * math.cos(a), Y + 40 + r * math.sin(a)) for a in t], lw=2.4)
 
 
 def q15():
-    """Q15: 'ELECTROMAGNETIC SPECTRUM'. Seven boxes in a row; printed labels,
-    left to right: blank, X-RAYS, blank, VISIBLE LIGHT, INFRARED, X, blank.
-    Under each its picture: atom, bone, sun, picture+eye, heat waves,
-    satellite dish, radio tower. Below, a band pointing right, labelled
-    X-RAYS, VISIBLE LIGHT and INFRARED under the same columns, the rest blank."""
-    fig, ax = canvas(8.0, 3.4, (-0.4, 14.6), (-0.6, 5.6))
-    text(ax, 7.0, 5.25, "ELECTROMAGNETIC SPECTRUM", size=14, bold=True)
-    labels = ["", "X-RAYS", "", "VISIBLE\nLIGHT", "INFRARED", "X", ""]
-    icons = ["atom", "bone", "sun", "eye", "heat", "dish", "tower"]
-    w = 2.0
-    for i, (lab, ic) in enumerate(zip(labels, icons)):
-        x0 = i * w
-        box(ax, x0 + 0.1, 3.85, w - 0.2, 1.0, lab, size=20 if lab == "X" else 9, bold=True)
-        _icon(ax, ic, x0 + w / 2, 3.0)
+    """Q15, traced from the print: 'ELECTROMAGNETIC SPECTRUM' over seven boxes
+    (blank, X-RAYS, blank, VISIBLE LIGHT, INFRARED, X, blank), each above its
+    picture (atom, bone, sun, a shaded square beside an eye, heat waves, a
+    satellite dish, a radio tower). Below, a band pointed at both ends: dark
+    at the X-ray end, fading to grey at the X-RAYS label; then a white cell; a
+    narrow dark stripe joined above to the visible-light picture and below to
+    a 'VISIBLE LIGHT' box; INFRARED fading from dark to white; two white cells."""
+    import numpy as np
+    fig, ax = canvas(8.6, 3.6, (40, 1860), (-790, -20))
+    _sans(ax, 975, 80, "ELECTROMAGNETIC SPECTRUM", 15)
+    boxes = [(120, 310, ""), (365, 560, "X-RAYS"), (595, 855, ""), (868, 1055, "VISIBLE\nLIGHT"),
+             (1068, 1272, "INFRARED"), (1285, 1578, "X"), (1590, 1805, "")]
+    for x0, x1, lab in boxes:
+        ax.add_patch(Rectangle((x0, -290), x1 - x0, 135, fill=False, lw=2.4))
+        if lab:
+            _sans(ax, (x0 + x1) / 2, 222, lab, 22 if lab == "X" else 9.5)
+    for kind, x in (("atom", 212), ("bone", 460), ("sun", 722), ("heat", 1160), ("dish", 1425), ("tower", 1695)):
+        _icon(ax, kind, x, 372)
+    # visible light: a box holding a shaded square and an eye, narrowing down to the stripe
+    ax.add_patch(Rectangle((862, -385), 198, 85, fill=False, lw=2.2))
+    grad = np.linspace(0.1, 0.85, 64).reshape(1, -1)
+    ax.imshow(grad, cmap="gray", vmin=0, vmax=1, extent=(872, 962, -372, -312), aspect="auto", zorder=3)
+    ax.add_patch(Rectangle((872, -372), 90, 60, fill=False, lw=2))
+    ax.add_patch(Ellipse((1010, -342), 72, 40, facecolor="white", edgecolor="black", lw=2.6, zorder=3))
+    ax.add_patch(Circle((1010, -342), 13, color="black", zorder=4))
+    line(ax, [(862, -385), (905, -465)], lw=2.2)
+    line(ax, [(1060, -385), (1015, -465)], lw=2.2)
     # the band
-    band = [(0.0, 0.9), (0.4, 0.3), (14.0, 0.3), (14.4, 0.9), (14.0, 1.5), (0.4, 1.5)]
-    ax.add_patch(Polygon(band, closed=True, fill=False, lw=1.5))
-    for i in range(1, 7):
-        line(ax, [(i * w, 0.3), (i * w, 1.5)], lw=1.2)
-    text(ax, 1 * w + w / 2, 0.9, "X-RAYS", size=9, bold=True)
-    text(ax, 3 * w + w / 2, 0.9, "VISIBLE\nLIGHT", size=9, bold=True)
-    text(ax, 4 * w + w / 2, 0.9, "INFRARED", size=9, bold=True)
+    band = [(70, -555), (105, -470), (1790, -470), (1835, -555), (1790, -645), (105, -645)]
+    xs = np.linspace(70, 1835, 900)
+    shade = np.ones_like(xs)
+    for i, xv in enumerate(xs):
+        if xv < 590:
+            shade[i] = 0.05 + 0.6 * ((xv - 70) / 520) ** 2.2
+        elif 900 <= xv <= 1012:
+            shade[i] = 0.12 + 0.5 * math.sin(math.pi * (xv - 900) / 112) ** 2
+        elif 1012 < xv < 1270:
+            shade[i] = min(1.0, 0.1 + 0.9 * ((xv - 1012) / 250) ** 1.4)
+    img = ax.imshow(shade.reshape(1, -1), cmap="gray", vmin=0, vmax=1, extent=(70, 1835, -645, -470), aspect="auto", zorder=2)
+    clip = Polygon(band, closed=True, fill=False, lw=2.4, zorder=4)
+    ax.add_patch(clip)
+    img.set_clip_path(clip)
+    for xv in (590, 900, 1012, 1288, 1570):
+        line(ax, [(xv, -470), (xv, -645)], lw=2.2 if xv not in (900, 1012) else 1.2, z=4)
+    _sans(ax, 465, 552, "X-RAYS", 12, color="white", outline="black")
+    _sans(ax, 1150, 555, "INFRARED", 12, color="black", outline="white")
+    # below the stripe: the 'VISIBLE LIGHT' call-out box
+    line(ax, [(900, -645), (800, -712)], lw=2.2)
+    line(ax, [(1012, -645), (1012, -712)], lw=2.2)
+    ax.add_patch(Rectangle((800, -765), 212, 53, fill=False, lw=2.2))
+    _sans(ax, 906, 738, "VISIBLE LIGHT", 7)
     return fig
 
 
@@ -391,67 +464,106 @@ def q86():
     return fig
 
 
-def _tube(ax, pts, w_pt, z, end=True):
-    """A vessel along a polyline: a thick black stroke with a white core, so it
-    reads as a tube with two outlines; an open oval caps the last point."""
-    xs, ys = zip(*pts)
-    ax.plot(xs, ys, color="black", lw=w_pt, solid_capstyle="butt", solid_joinstyle="round", zorder=z)
-    ax.plot(xs, ys, color="white", lw=w_pt - 3.4, solid_capstyle="butt", solid_joinstyle="round", zorder=z + 0.1)
-    if end:
-        (x0, y0), (x1, y1) = pts[-2], pts[-1]
-        ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
-        k = w_pt / 34.0  # points -> data units on this canvas
-        ax.add_patch(Ellipse((x1, y1), k * 0.35, k, angle=ang, facecolor="white", edgecolor="black", lw=1.6, zorder=z + 0.2))
+def _curve(ax, pts, lw=2.2, z=5, closed=False, fill=None):
+    """A smooth curve through traced page points (y down); `fill` makes it a filled shape."""
+    sp = _flip(_smooth(pts, 12, closed))
+    if fill:
+        ax.add_patch(Polygon(sp, closed=True, facecolor=fill, edgecolor="black" if lw else "none", lw=lw or 0, zorder=z))
+    else:
+        line(ax, sp, lw=lw, z=z)
+
+
+def _htube(ax, x0, x1, yc, h, z, cap):
+    """A horizontal vessel between x0 and x1 at page height yc; an open oval at the `cap` end."""
+    ax.add_patch(Rectangle((x0, -yc - h / 2), x1 - x0, h, facecolor="white", edgecolor="none", zorder=z))
+    line(ax, [(x0, -yc - h / 2), (x1, -yc - h / 2)], lw=2.2, z=z + 0.1)
+    line(ax, [(x0, -yc + h / 2), (x1, -yc + h / 2)], lw=2.2, z=z + 0.1)
+    cx = x0 if cap == "left" else x1
+    ax.add_patch(Ellipse((cx, -yc), h * 0.42, h, facecolor="white", edgecolor="black", lw=2.2, zorder=z + 0.2))
+
+
+def _btube(ax, p0, p1, w, z):
+    """A short slanted branch from p0 (base, inside the arch) to p1 (open oval), page coords."""
+    (x0, y0), (x1, y1) = (p0[0], -p0[1]), (p1[0], -p1[1])
+    d = math.hypot(x1 - x0, y1 - y0)
+    px, py = -(y1 - y0) / d * w / 2, (x1 - x0) / d * w / 2
+    ax.add_patch(Polygon([(x0 + px, y0 + py), (x1 + px, y1 + py), (x1 - px, y1 - py), (x0 - px, y0 - py)],
+                         closed=True, facecolor="white", edgecolor="none", zorder=z))
+    line(ax, [(x0 + px, y0 + py), (x1 + px, y1 + py)], lw=2.2, z=z + 0.1)
+    line(ax, [(x0 - px, y0 - py), (x1 - px, y1 - py)], lw=2.2, z=z + 0.1)
+    ang = math.degrees(math.atan2(y1 - y0, x1 - x0)) + 90
+    ax.add_patch(Ellipse((x1, y1), w, w * 0.42, angle=ang, facecolor="white", edgecolor="black", lw=2.2, zorder=z + 0.2))
 
 
 def q88():
-    """Q88: front view of a heart, labelled as printed: P on the tall vertical
-    vessel on the left of the picture (from above the heart to below it); M on
-    the arch with three branches at the top; R on the vessel that rises from
-    the middle of the heart and runs across, in front of the arch, to the
-    right; T on a short vessel lower on the right. Three short vessels leave
-    the left side and one more the right side, unlabelled, as printed. The
-    inner chambers are left out: no label points at them."""
-    fig, ax = canvas(5.6, 5.0, (-3.4, 8.6), (-0.8, 9.9))
-    # behind everything: the three left stubs and the right stubs
-    for y in (6.5, 5.7, 4.9):
-        _tube(ax, [(1.0, y), (-0.5, y)], 15, z=1)
-    _tube(ax, [(4.8, 3.5), (6.5, 3.5)], 15, z=1)
-    # P: the tall vessel on the left
-    _tube(ax, [(0.95, -0.4), (0.95, 8.2)], 24, z=2)
-    ax.add_patch(Ellipse((0.95, -0.4), 0.7, 0.22, facecolor="white", edgecolor="black", lw=1.6, zorder=2.3))
-    # M: the arch (legs hidden by the heart), three branches off its top
-    for r_pt, col in ((20, "black"), (16.6, "white")):
-        t = [math.radians(a) for a in range(0, 181, 3)]
-        ax.plot([4.85] + [3.4 + 1.45 * math.cos(a) for a in t] + [1.95], [3.8] + [5.0 + 1.85 * math.sin(a) for a in t] + [3.8],
-                color=col, lw=r_pt, solid_capstyle="butt", zorder=2.5 if col == "black" else 2.6)
-    for a in (125, 90, 55):
-        r = math.radians(a)
-        x0, y0 = 3.4 + 1.45 * math.cos(r), 5.0 + 1.85 * math.sin(r)
-        _tube(ax, [(x0 + 0.2 * math.cos(r), y0 + 0.2 * math.sin(r)), (x0 + 0.75 * math.cos(r), y0 + 0.95 * math.sin(r))], 13, z=2.4)
-    # the heart
-    t = [i * 2 * math.pi / 120 for i in range(120)]
-    body = []
-    for a in t:
-        x, y = 1.85 * math.cos(a), 2.4 * math.sin(a)
-        y -= 0.55 * (x / 1.85) ** 2 if y < 0 else 0  # a blunter base, apex low right
-        c, s = math.cos(math.radians(28)), math.sin(math.radians(28))
-        body.append((3.3 + x * c + y * s, 3.0 - x * s + y * c))
-    ax.add_patch(Polygon(body, closed=True, facecolor="white", edgecolor="black", lw=1.9, zorder=3))
-    # R: from the middle of the heart, up and across in front of the arch
-    _tube(ax, [(2.9, 3.6), (2.95, 5.0), (3.3, 5.85), (4.2, 6.15), (6.6, 6.15)], 22, z=4)
-    ax.add_patch(Ellipse((2.9, 3.6), 0.62, 0.3, facecolor="white", edgecolor="black", lw=1.6, zorder=4.3))
-    # T: short vessel lower on the right, in front
-    _tube(ax, [(5.0, 4.4), (6.6, 4.4)], 15, z=4)
+    """Q88: the printed sectional heart, traced from the 600 dpi render of the
+    print, with its labels as printed: P on the tall vessel on the left (from
+    above the heart to below it), M on the arch with three branches, R on the
+    vessel rising from the middle of the heart and running right in front of
+    the arch, T on the upper of two vessels lower on the right. Inside, as
+    printed: the chambers' walls, the septum, two valve flaps, the round valve
+    at R's root with its cusps, and an oval opening in each upper chamber."""
+    fig, ax = canvas(6.4, 5.0, (200, 1660), (-1135, 15))
+    # behind everything: three vessels to the left, the tall vessel P, the arch's branches
+    for yc in (355, 450, 545):
+        _htube(ax, 478, 600, yc, 68, z=1, cap="left")
+    ax.add_patch(Rectangle((585, -1095), 112, 895, facecolor="white", edgecolor="none", zorder=2))
+    line(ax, [(585, -200), (585, -1095)], lw=2.2, z=2.1)
+    line(ax, [(697, -200), (697, -1095)], lw=2.2, z=2.1)
+    ax.add_patch(Ellipse((641, -200), 112, 38, facecolor="white", edgecolor="black", lw=2.2, zorder=2.2))
+    ax.add_patch(Arc((641, -1095), 112, 38, theta1=180, theta2=360, lw=2.2, zorder=2.2))
+    for base, tip in (((818, 300), (803, 218)), ((950, 300), (950, 212)), ((1020, 310), (1045, 245))):
+        _btube(ax, base, tip, 50, z=2.5)
+    # the arch (M), its legs hidden by the heart
+    arch = [(705, 430), (710, 360), (742, 308), (800, 278), (878, 292), (950, 276), (990, 296), (1040, 290), (1062, 330), (1085, 405)]
+    ax.add_patch(Polygon(_flip(_smooth(arch, 12) + [(1085, 520), (720, 520)]), closed=True, facecolor="white", edgecolor="none", zorder=3))
+    _curve(ax, arch, z=3.1)
+    # the two vessels lower on the right (T the upper), behind the heart
+    _htube(ax, 1100, 1288, 568, 64, z=3, cap="right")
+    _htube(ax, 1150, 1305, 663, 62, z=3, cap="right")
+    # the cut top of the vessel behind R
+    ax.add_patch(Ellipse((925, -398), 110, 34, facecolor="white", edgecolor="black", lw=2.2, zorder=3.5))
+    # the heart: white body, outline only where it shows
+    body = [(612, 505), (590, 558), (552, 632), (527, 732), (542, 832), (602, 918), (722, 998), (872, 1060), (1010, 1085),
+            (1130, 1062), (1215, 992), (1256, 890), (1262, 790), (1245, 690), (1205, 610), (1150, 545), (1095, 505)]
+    ax.add_patch(Polygon(_flip(_smooth(body, 12) + [(900, 470), (720, 500)]), closed=True, facecolor="white", edgecolor="none", zorder=4))
+    _curve(ax, body, z=4.1)
+    # opening of P into the upper-left chamber
+    ax.add_patch(Ellipse((664, -508), 104, 44, facecolor="white", edgecolor="black", lw=2.2, zorder=4.3))
+    line(ax, [(716, -508), (722, -548)], lw=2.2, z=4.2)
+    # chamber walls and septum
+    _curve(ax, [(722, 548), (662, 586), (602, 660), (577, 760), (602, 852), (682, 926), (802, 985), (932, 1020), (1045, 1026)], z=4.4)
+    _curve(ax, [(915, 700), (926, 790), (965, 880), (1020, 965), (1047, 1024)], z=4.4)
+    _curve(ax, [(935, 560), (931, 650), (946, 760), (986, 870), (1046, 955), (1100, 990), (1145, 985), (1180, 940), (1205, 850),
+                (1205, 740), (1180, 642), (1136, 572), (1080, 532), (1010, 516), (962, 530)], z=4.4, closed=True)
+    # an oval opening in each upper chamber
+    ax.add_patch(Ellipse((665, -660), 108, 74, angle=15, facecolor="white", edgecolor="black", lw=2.6, zorder=4.5))
+    ax.add_patch(Ellipse((1058, -590), 84, 64, angle=35, facecolor="white", edgecolor="black", lw=2.6, zorder=4.5))
+    # the two valve flaps
+    _curve(ax, [(650, 872), (690, 806), (745, 780), (772, 815)], z=4.5)
+    line(ax, _flip([(772, 815), (790, 745), (830, 705)]), lw=2.2, z=4.5)
+    _curve(ax, [(668, 884), (702, 826), (748, 800)], z=4.5)
+    _curve(ax, [(980, 696), (1030, 682), (1066, 706), (1080, 752)], z=4.5)
+    line(ax, _flip([(1080, 752), (1100, 690), (1150, 652)]), lw=2.2, z=4.5)
+    # the arch's front edge running down to the valve
+    _curve(ax, [(705, 430), (718, 485), (755, 558), (800, 618)], z=4.6)
+    # R: rising from the middle of the heart, across in front of the arch, to the right
+    upper = [(800, 690), (808, 600), (825, 500), (847, 442), (882, 412), (962, 402), (1080, 400), (1250, 410)]
+    lower = [(1250, 482), (1080, 480), (990, 490), (940, 515), (910, 560), (905, 645)]
+    ax.add_patch(Polygon(_flip(_smooth(upper, 10) + _smooth(lower, 10)), closed=True, facecolor="white", edgecolor="none", zorder=5))
+    _curve(ax, upper, z=5.1)
+    _curve(ax, lower, z=5.1)
+    ax.add_patch(Ellipse((1250, -446), 40, 72, facecolor="white", edgecolor="black", lw=2.2, zorder=5.2))
+    # the round valve at R's root, with its cusps
+    ax.add_patch(Circle((852, -688), 52, facecolor="white", edgecolor="black", lw=2.2, zorder=5.3))
+    for cx, r in ((817, 22), (888, 22), (945, 18), (977, 18)):
+        ax.add_patch(Arc((cx, -706), 2 * r, 2 * r, theta1=0, theta2=180, lw=2.0, zorder=5.4))
     # labels
-    def lab(name, bx, by, pts):
-        line(ax, pts, lw=1.3, z=6)
-        ax.add_patch(Rectangle((bx - 0.45, by - 0.45), 0.9, 0.9, facecolor="white", edgecolor="black", lw=1.5, zorder=6))
-        ax.text(bx, by, name, ha="center", va="center", fontsize=16, fontweight="bold", zorder=8)
-    lab("P", -2.5, 7.4, [(-2.05, 7.4), (0.6, 7.4)])
-    lab("M", 2.5, 9.4, [(2.6, 8.95), (2.98, 6.95)])
-    lab("R", 7.7, 6.15, [(7.25, 6.15), (6.75, 6.15)])
-    lab("T", 7.7, 4.4, [(7.25, 4.4), (6.72, 4.4)])
+    for name, (bx, by), pts in (("P", (303, 237), [(365, 236), (618, 232)]), ("M", (888, 62), [(886, 120), (886, 322)]),
+                                ("R", (1545, 442), [(1482, 445), (1272, 445)]), ("T", (1550, 595), [(1487, 572), (1296, 568)])):
+        line(ax, _flip(pts), lw=2.0, z=6)
+        ax.add_patch(Rectangle((bx - 62, -by - 60), 124, 120, facecolor="white", edgecolor="black", lw=2.4, zorder=6.5))
+        ax.text(bx, -by, name, ha="center", va="center", fontsize=20, fontweight="bold", zorder=7)
     return fig
 
 
