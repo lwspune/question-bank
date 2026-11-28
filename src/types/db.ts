@@ -817,6 +817,27 @@ export type Database = {
           },
         ]
       }
+      browse_paper_downloads: {
+        Row: {
+          created_at: string
+          ist_day: string
+          set_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ist_day?: string
+          set_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          ist_day?: string
+          set_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       chapters: {
         Row: {
           id: string

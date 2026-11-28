@@ -6,7 +6,7 @@ export const HB9_CT_ANIMAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Animal tissues are of four kinds: epithelium covers and lines, connective tissue joins and supports, muscle moves, and nerve tissue carries messages.",
   whyItMatters:
-    "Six questions in the bank, four EASY and two MODERATE. Three are about connective tissue and epithelium (cartilage in the nose, the kind of tissue cartilage is, the tissue missing from a blood vessel), two sort the muscles into voluntary and involuntary, and one picks the smallest human cell from four drawings.",
+    "Seven questions in the bank, five EASY and two MODERATE. Three are about connective tissue and epithelium (cartilage in the nose, the kind of tissue cartilage is, the tissue missing from a blood vessel), three sort the muscles into voluntary and involuntary or describe smooth muscle cells, and one picks the smallest human cell from four drawings.",
   concepts: [
     {
       kind: "reference" as const,

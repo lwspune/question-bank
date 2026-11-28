@@ -6,7 +6,7 @@ export const HB9_MN_SEPARATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The parts of a mixture are separated by a difference in their properties: sublimation, distillation and the separating funnel use heat or density, and centrifugation and a magnet use force.",
   whyItMatters:
-    "Six questions in the bank, two EASY and four MODERATE. Three show an apparatus and ask what it does or which substance suits it: sublimation of camphor, a separating funnel with two liquids, and distillation. The other three ask for centrifugation, to clean factory smoke and muddy water, or for a magnet.",
+    "Seven questions in the bank, three EASY and four MODERATE. Three show an apparatus and ask what it does or which substance suits it: sublimation of camphor, a separating funnel with two liquids, and distillation. The other three ask for centrifugation, to clean factory smoke and muddy water, or for a magnet. The 2026 paper adds the order of steps that separates iron filings, salt and sand.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const HB9_CE_CURRENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Electric current is the charge flowing past a point each second (I = Q/t); a cell drives it round a closed circuit, the ammeter goes in series and the voltmeter across the part it measures.",
   whyItMatters:
-    "Eight questions in the bank, two EASY, five MODERATE and one HARD. Two are the same electron-count question (asked in 2023 and again in 2024), one asks which way current and electrons flow and what energy changes happen, one asks which cell can be recharged, and four read circuit diagrams: standard symbols, which part is the ammeter or voltmeter, and which keys light a bulb.",
+    "Ten questions in the bank, three EASY, five MODERATE and two HARD. Two are the same electron-count question (asked in 2023 and again in 2024), one asks which way current and electrons flow and what energy changes happen, one asks which cell can be recharged, and four read circuit diagrams: standard symbols, which part is the ammeter or voltmeter, and which keys light a bulb. The 2026 paper adds two: which statements about current are true, and four cells (nickel-cadmium, lead acid, dry and solar) in order of their potential difference, the HARD one.",
   concepts: [
     {
       kind: "formula" as const,

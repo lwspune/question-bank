@@ -6,7 +6,7 @@ export const HB9_WE_WORK_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Work is done when a force moves a body: it is positive when the force and the motion point the same way, negative when they point opposite ways, and zero when they are at right angles.",
   whyItMatters:
-    "Four questions in the bank, all MODERATE: a force drawn against the motion of a block, why gravity does no work on a body moving in a circle, a match-the-columns table of 0°, 90° and 180°, and a coolie lifting a bag (the sign of gravity's work and the value of mgh). Each one is settled by the angle between the force and the motion.",
+    "Five questions in the bank, one EASY and four MODERATE: a force drawn against the motion of a block, why gravity does no work on a body moving in a circle, a match-the-columns table of 0°, 90° and 180°, and a coolie lifting a bag (the sign of gravity's work and the value of mgh). The 2026 paper adds the work done by a 10 N force at 60° to the motion. Each one is settled by the angle between the force and the motion.",
   concepts: [
     {
       kind: "formula" as const,

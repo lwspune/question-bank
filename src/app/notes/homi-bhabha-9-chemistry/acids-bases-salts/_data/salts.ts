@@ -6,7 +6,7 @@ export const HB9_AB_SALTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A salt is neutral, acidic or basic according to the strength of the acid and base it comes from; many salts also hold a fixed number of water molecules in their crystals, called water of crystallisation.",
   whyItMatters:
-    "Ten questions in the bank, two EASY, six MODERATE and two HARD. Five ask the type of a salt or its formula (sodium sulphate, ammonium sulphate, calcium nitrate, and the salts strong acids form), and the calcium nitrate question was asked in 2021 and again in 2024. The other five count or name water of crystallisation: Epsom salt, borax, washing soda, green ferrous sulphate and bleaching powder.",
+    "Twelve questions in the bank, three EASY, seven MODERATE and two HARD. Five ask the type of a salt or its formula (sodium sulphate, ammonium sulphate, calcium nitrate, and the salts strong acids form), and the calcium nitrate question was asked in 2021 and again in 2024. The other five count or name water of crystallisation: Epsom salt, borax, washing soda, green ferrous sulphate and bleaching powder. The 2026 paper adds two: three unknown salts named from tests, and why blue copper sulphate turns white on heating.",
   concepts: [
     {
       kind: "reference" as const,

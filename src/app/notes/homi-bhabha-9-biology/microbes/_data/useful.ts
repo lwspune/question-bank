@@ -6,7 +6,7 @@ export const HB9_MC_USEFUL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Lactobacilli make curd and shrikhand, yeast makes bread rise and turns molasses into alcohol, and Penicillium gives penicillin, a narrow-spectrum antibiotic.",
   whyItMatters:
-    "Six questions in the bank, two EASY, two MODERATE and two HARD. Two match microbes to their uses, one asks which bacteria make cider and shrikhand, one asks what yeast in molasses gives besides alcohol, and two are the same question, asked in 2017 and again in 2021: which antibiotic is narrow spectrum.",
+    "Eight questions in the bank, two EASY, two MODERATE and four HARD. Two match microbes to their uses, one asks which bacteria make cider and shrikhand, one asks what yeast in molasses gives besides alcohol, and two are the same question, asked in 2017 and again in 2021: which antibiotic is narrow spectrum, and 2026 asks it again as an odd one out. The 2026 paper also asks which yeast absorbs heavy metals released by industry.",
   concepts: [
     {
       kind: "reference" as const,

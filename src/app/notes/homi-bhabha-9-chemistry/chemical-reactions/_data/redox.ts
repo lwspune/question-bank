@@ -6,7 +6,7 @@ export const HB9_CR_REDOX_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Oxidation is gain of oxygen or loss of hydrogen, reduction the reverse, and the two always happen together in a redox reaction; a catalyst changes the speed of a reaction without being used up.",
   whyItMatters:
-    "Eight questions in the bank, two EASY, four MODERATE and two HARD. Three ask what oxidation and reduction are, including why old book pages turn yellow and which reaction is not an oxidation; three ask which substance is oxidised or reduced, or which is the oxidising or reducing agent; two are about catalysts.",
+    "Nine questions in the bank, two EASY, five MODERATE and two HARD. Three ask what oxidation and reduction are, including why old book pages turn yellow and which reaction is not an oxidation; three ask which substance is oxidised or reduced, or which is the oxidising or reducing agent; two are about catalysts. The 2026 paper adds an electrolysis set-up: which ions form near the cathode in salt water coloured with red cabbage extract.",
   concepts: [
     {
       kind: "reference" as const,

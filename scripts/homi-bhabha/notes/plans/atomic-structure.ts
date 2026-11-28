@@ -25,12 +25,12 @@ const plan: ReshapePlan = {
   byPrefix: {
     [T.models]: ["42b6046e", "a11416ce", "cc273fff", "af241c2a", "38370c3a", "65a6b4db", "3f8a46a6"],
     [T.numbers]: ["58347943", "91b04646", "3b706def", "cebc4c27"],
-    [T.shells]: ["05abdea2", "b5d57b1c", "8104861d", "7e3f4829", "f66231c2", "40a6f569"],
+    [T.shells]: ["2b60fb2f", "05abdea2", "b5d57b1c", "8104861d", "7e3f4829", "f66231c2", "40a6f569"],
     [T.valency]: ["f98aa866", "83c5dfa5", "614a6143", "f7661262", "d824810c", "60a5d572", "fc88e4ad", "93700fe4", "17f6f09f", "c7d84d8a"],
     [T.bonds]: ["cc3e9d00", "67ffad0c", "65d1235e", "a9162dc2", "4d1b9d30", "b19824f2"],
   },
-  expected: { [T.models]: 7, [T.numbers]: 4, [T.shells]: 6, [T.valency]: 10, [T.bonds]: 6 },
-  total: 33,
+  expected: { [T.models]: 7, [T.numbers]: 4, [T.shells]: 7, [T.valency]: 10, [T.bonds]: 6 },
+  total: 34,
 };
 
 export default plan;

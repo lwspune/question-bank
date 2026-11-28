@@ -169,7 +169,8 @@ export function buildFreeFacts(limits: FreeLimits | null): string[] {
     // Free downloads are once per account (0131/0139, 0150); papersPerDay is the
     // daily cap on PASS HOLDERS (0137), never a free allowance. V sold it as one.
     "Downloads: one free paper per account (its question paper and answer key) and one free chapter formula sheet; after that, PDF downloads need the Premium Pass.",
-    n(limits.papersPerDay, "Premium Pass holders can download up to {n} different whole past papers a day.", "Premium Pass holders have no daily limit on whole past papers right now."),
+    // Since 0299 the daily cap counts papers built on /browse too, not only whole past papers.
+    n(limits.papersPerDay, "Premium Pass holders can download up to {n} different papers a day, counting whole past papers and papers built from questions on /browse; a paper's answer key and downloading the same paper again are free.", "Premium Pass holders have no daily limit on paper downloads right now."),
   ];
 }
 

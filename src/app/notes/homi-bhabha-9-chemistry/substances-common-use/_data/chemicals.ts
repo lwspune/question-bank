@@ -6,7 +6,7 @@ export const HB9_SU_CHEMICALS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Common salt is the starting point for caustic soda, washing soda and baking soda, and slaked lime for bleaching powder; each of these and a few other salts such as blue vitriol, gypsum and borax has its own formula and uses.",
   whyItMatters:
-    "Eight questions in the bank, one EASY, six MODERATE and one HARD. Five are about sodium compounds (the products of electrolysis of brine, the properties of caustic soda, the uses of washing soda and baking soda, the atoms in borax), and three about other chemicals: how bleaching powder is made, the 1% Bordeaux mixture and the uses of gypsum, blue vitriol and nitre.",
+    "Ten questions in the bank, three EASY, six MODERATE and one HARD. Five are about sodium compounds (the products of electrolysis of brine, the properties of caustic soda, the uses of washing soda and baking soda, the atoms in borax), and three about other chemicals: how bleaching powder is made, the 1% Bordeaux mixture and the uses of gypsum, blue vitriol and nitre. The 2026 paper adds two: four white solids named from their uses, and the blanks in the making of bleaching powder.",
   concepts: [
     {
       kind: "reference" as const,

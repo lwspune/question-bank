@@ -21,10 +21,10 @@ const plan: ReshapePlan = {
   order: [T.symbols, T.periodic],
   byPrefix: {
     [T.symbols]: ["1f6d8371", "1e670ebe", "56eb6b41", "cd40fd56", "7f83b610", "9b7d9ffa", "3235928f", "414838bb", "e796fa23"],
-    [T.periodic]: ["189d0b8f", "b8c8a370", "641c03e1", "2896a2ec", "7081f624", "b68327c5", "6cdc26cf"],
+    [T.periodic]: ["c5325805", "189d0b8f", "b8c8a370", "641c03e1", "2896a2ec", "7081f624", "b68327c5", "6cdc26cf"],
   },
-  expected: { [T.symbols]: 9, [T.periodic]: 7 },
-  total: 16,
+  expected: { [T.symbols]: 9, [T.periodic]: 8 },
+  total: 17,
 };
 
 export default plan;

@@ -22,15 +22,15 @@ const plan: ReshapePlan = {
   chapter: "Classification of Plants",
   order: [T.basis, T.spores, T.seeds],
   byPrefix: {
-    [T.basis]: ["932ec851", "c3463f41", "5991ac1e"],
-    [T.spores]: [
+    [T.basis]: ["85c4b00e", "932ec851", "c3463f41", "5991ac1e"],
+    [T.spores]: ["1805fda8", 
       "1fec82e0", "064d9a95", "1948b311", "dcc108b0", "9e066613",
       "8f546e61", "c1e1cf97", "7026f61a", "5ef1c0f6", "52083511",
     ],
     [T.seeds]: ["874e891a", "4696457e", "e85095d1", "c0573dcb"],
   },
-  expected: { [T.basis]: 3, [T.spores]: 10, [T.seeds]: 4 },
-  total: 17,
+  expected: { [T.basis]: 4, [T.spores]: 11, [T.seeds]: 4 },
+  total: 19,
 };
 
 export default plan;
