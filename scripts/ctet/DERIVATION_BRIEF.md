@@ -86,6 +86,12 @@ that the question looks defective and why.
 **No em dashes (—) in what you write.** Use a full stop, comma, colon or brackets.
 Text you quote from the question keeps its own punctuation.
 
+**`reasoning` is the student's solution: the working only.** Never write about
+the question setter, an "intended" answer, an answer key, or that something
+"is taken as" or "treated here as" true; never call the question defective in
+it. A misprint a student would trip over may be named in one plain clause. A
+defective or ambiguous question goes in `runnerUp` and your final report.
+
 **Keep your tool output small**: do not print whole files back.
 
 ## Before you finish
