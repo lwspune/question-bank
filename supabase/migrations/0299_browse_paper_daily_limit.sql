@@ -41,11 +41,12 @@ comment on table public.browse_paper_downloads is
 alter table public.browse_paper_downloads enable row level security;
 
 -- Read own rows only; no write policy, so a student cannot reset the count.
+-- (select auth.uid()): read once per query, not per row (0218).
 create policy browse_paper_downloads_select_own
   on public.browse_paper_downloads
   for select
   to authenticated
-  using (user_id = auth.uid());
+  using (user_id = (select auth.uid()));
 
 create or replace function private.papers_downloaded_today(p_user uuid, p_day date)
 returns bigint
