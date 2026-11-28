@@ -23,12 +23,12 @@ const plan: ReshapePlan = {
   order: [T.kinds, T.useful, T.nitrogen, T.harmful],
   byPrefix: {
     [T.kinds]: ["aeaaa639", "c7882040", "7979eca8", "f0c0dfda", "f410ae55", "ba61856b"],
-    [T.useful]: ["bf65ecfb", "15aebd0d", "6c9597d8", "53bb3968", "53239daa", "ceb28f3c"],
-    [T.nitrogen]: ["3bfcdf10", "8b822250", "dcf2f581", "46a1e6d9"],
+    [T.useful]: ["296984c1", "25a75299", "bf65ecfb", "15aebd0d", "6c9597d8", "53bb3968", "53239daa", "ceb28f3c"],
+    [T.nitrogen]: ["a70e31a5", "3bfcdf10", "8b822250", "dcf2f581", "46a1e6d9"],
     [T.harmful]: ["71fdf451", "eaf75ed3", "4056723c", "f5f6a9e4", "fb287e17"],
   },
-  expected: { [T.kinds]: 6, [T.useful]: 6, [T.nitrogen]: 4, [T.harmful]: 5 },
-  total: 21,
+  expected: { [T.kinds]: 6, [T.useful]: 8, [T.nitrogen]: 5, [T.harmful]: 5 },
+  total: 24,
 };
 
 export default plan;

@@ -6,7 +6,7 @@ export const HB9_MM_LAWS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Mass is neither made nor lost in a reaction, a compound always holds its elements in the same proportion by weight, and that proportion comes straight from the atomic masses in its formula.",
   whyItMatters:
-    "Four questions in the bank, three MODERATE and one HARD. One asks which laws a reaction confirms; the other three are about proportion by weight: the ratio of copper to oxygen in CuO, the compound whose ratio is 3 : 8, and a molecular formula worked back from a ratio and a molecular mass.",
+    "Six questions in the bank, one EASY, three MODERATE and two HARD. Three ask which law a set of masses confirms (two of them in 2026: constant proportions from two experiments, and multiple proportions from two oxides of nitrogen); the other three are about proportion by weight: the ratio of copper to oxygen in CuO, the compound whose ratio is 3 : 8, and a molecular formula worked back from a ratio and a molecular mass.",
   concepts: [
     {
       kind: "reference" as const,

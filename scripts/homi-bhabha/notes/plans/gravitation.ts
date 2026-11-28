@@ -19,11 +19,11 @@ const plan: ReshapePlan = {
   chapter: "Gravitation",
   order: [T.law, T.freefall],
   byPrefix: {
-    [T.law]: ["2e202e45", "9300ab50", "5fe07a40", "1866cbd7", "385e5e08", "2d8984db"],
+    [T.law]: ["81a5c94e", "2e202e45", "9300ab50", "5fe07a40", "1866cbd7", "385e5e08", "2d8984db"],
     [T.freefall]: ["72da0a25", "b6b60ba3", "d273bd79", "8b384142"],
   },
-  expected: { [T.law]: 6, [T.freefall]: 4 },
-  total: 10,
+  expected: { [T.law]: 7, [T.freefall]: 4 },
+  total: 11,
 };
 
 export default plan;

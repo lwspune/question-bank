@@ -6,7 +6,7 @@ export const HB9_LP_CONTROL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Endocrine glands send hormones through the blood: the pancreas's islets control blood sugar, and the hypothalamus, pituitary, thyroid, parathyroid and others each have their own job; reflexes and plant tropic movements are quick responses to a stimulus.",
   whyItMatters:
-    "The busiest page of the chapter: eleven questions, five EASY, five MODERATE and one HARD. Four are about the pancreas's islets (insulin, somatostatin, where the islets are, the odd hormone out), five match other glands to their hormones, jobs and places, and two ask about a natural reflex and the movements roots do not show.",
+    "The busiest page of the chapter: thirteen questions, six EASY, six MODERATE and one HARD. Four are about the pancreas's islets (insulin, somatostatin, where the islets are, the odd hormone out), seven match other glands to their hormones, jobs and places, and two ask about a natural reflex and the movements roots do not show.",
   concepts: [
     {
       kind: "reference" as const,

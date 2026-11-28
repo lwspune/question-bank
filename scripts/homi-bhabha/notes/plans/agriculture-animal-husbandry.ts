@@ -24,11 +24,11 @@ const plan: ReshapePlan = {
   byPrefix: {
     [T.crops]: ["d7e13d8e", "2be8e9a6", "13b04938", "63d9ea39", "479e7baa", "8c6931e6"],
     [T.protect]: ["62bb0d78", "e2a3f5bd", "f9e7ea63", "1891b5f9"],
-    [T.breeds]: ["ecc9fcc9", "39010f11", "36279d7d", "93dce4ef", "77471448", "92989c52", "8ce8d58b"],
+    [T.breeds]: ["43920e53", "ecc9fcc9", "39010f11", "36279d7d", "93dce4ef", "77471448", "92989c52", "8ce8d58b"],
     [T.fish]: ["17a8bfd9", "b554f4bd", "06f8d988", "870211fb"],
   },
-  expected: { [T.crops]: 6, [T.protect]: 4, [T.breeds]: 7, [T.fish]: 4 },
-  total: 21,
+  expected: { [T.crops]: 6, [T.protect]: 4, [T.breeds]: 8, [T.fish]: 4 },
+  total: 22,
 };
 
 export default plan;

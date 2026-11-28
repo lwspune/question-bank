@@ -6,7 +6,7 @@ export const HB9_EE_ENVIRONMENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Waste is sorted by its source, from domestic to radioactive; some methods such as pyrolysis and biogas turn waste into energy; and sanctuaries, national parks and tree planting protect living things.",
   whyItMatters:
-    "Eleven questions in the bank, nine MODERATE and two HARD. Four sort waste by its source (including arsenic and a radioactive gas from soil), three are about getting energy from waste and the R principles, and four are about conservation: bird sanctuaries, the state with the most national parks and the Harit Sena.",
+    "Twelve questions in the bank, nine MODERATE and three HARD. Four sort waste by its source (including arsenic and a radioactive gas from soil), three are about getting energy from waste and the R principles, and five are about conservation: bird sanctuaries, the state with the most national parks, the Harit Sena, and the forest that lost its one-horned rhinoceros.",
   concepts: [
     {
       kind: "reference" as const,

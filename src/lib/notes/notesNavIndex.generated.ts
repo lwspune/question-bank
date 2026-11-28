@@ -4682,6 +4682,13 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "Homi Bhabha Class 9",
+    "subjectRoute": "homi-bhabha-9-physics",
+    "subjectDisplay": "Homi Bhabha Physics",
+    "chapterSlug": "magnetism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Homi Bhabha Class 9",
     "subjectRoute": "homi-bhabha-9-biology",
     "subjectDisplay": "Homi Bhabha Biology",
     "chapterSlug": "human-body-health",

@@ -13449,6 +13449,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
   },
   {
     "examName": "Homi Bhabha Class 9",
+    "subjectName": "Physics",
+    "subjectRoute": "homi-bhabha-9-physics",
+    "subjectDisplay": "Homi Bhabha Physics",
+    "chapterSlug": "magnetism",
+    "chipLabel": "Magnetism and Electromagnetism notes",
+    "titleName": "Magnetism and Electromagnetism",
+    "slugs": [
+      "hb9-mg-materials",
+      "hb9-mg-field"
+    ],
+    "chapterName": "Magnetism and Electromagnetism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Homi Bhabha Class 9",
     "subjectName": "Biology",
     "subjectRoute": "homi-bhabha-9-biology",
     "subjectDisplay": "Homi Bhabha Biology",
@@ -16554,6 +16573,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "homi-bhabha-9-physics/measurement-units": () => import("@/app/notes/homi-bhabha-9-physics/measurement-units/_data").then((m) => ({ chapter: m.HB9_MEASUREMENT_CHAPTER, notes: m.HB9_MEASUREMENT_NOTES })),
   "homi-bhabha-9-physics/ict": () => import("@/app/notes/homi-bhabha-9-physics/ict/_data").then((m) => ({ chapter: m.HB9_ICT_CHAPTER, notes: m.HB9_ICT_NOTES })),
   "homi-bhabha-9-physics/gravitation": () => import("@/app/notes/homi-bhabha-9-physics/gravitation/_data").then((m) => ({ chapter: m.HB9_GRAVITATION_CHAPTER, notes: m.HB9_GRAVITATION_NOTES })),
+  "homi-bhabha-9-physics/magnetism": () => import("@/app/notes/homi-bhabha-9-physics/magnetism/_data").then((m) => ({ chapter: m.HB9_MAGNETISM_CHAPTER, notes: m.HB9_MAGNETISM_NOTES })),
   "homi-bhabha-9-biology/human-body-health": () => import("@/app/notes/homi-bhabha-9-biology/human-body-health/_data").then((m) => ({ chapter: m.HB9_HUMAN_BODY_CHAPTER, notes: m.HB9_HUMAN_BODY_NOTES })),
   "homi-bhabha-9-biology/ecosystem-environment": () => import("@/app/notes/homi-bhabha-9-biology/ecosystem-environment/_data").then((m) => ({ chapter: m.HB9_ECOSYSTEM_CHAPTER, notes: m.HB9_ECOSYSTEM_NOTES })),
   "homi-bhabha-9-biology/life-processes": () => import("@/app/notes/homi-bhabha-9-biology/life-processes/_data").then((m) => ({ chapter: m.HB9_LIFE_PROCESSES_CHAPTER, notes: m.HB9_LIFE_PROCESSES_NOTES })),
