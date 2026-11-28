@@ -90,6 +90,14 @@ export function mergeBands(
     for (let n = lo; n <= hi; n++) if (!byKey.has(`${section}:${n}`)) errors.push(`${section}:${n} missing`);
   }
 
+  // The print sets a thin space before the danda; some bands kept it and some
+  // did not. Standard Hindi writing has none, so every band reads the same.
+  const danda = (s?: string) => (s === undefined ? s : s.replace(/[    ]+।/g, "।"));
+  for (const [k, q] of byKey) {
+    if (!q.hi) continue;
+    byKey.set(k, { ...q, hi: { ...q.hi, stem: danda(q.hi.stem)!, options: q.hi.options.map((o) => danda(o)!), context: danda(q.hi.context) } });
+  }
+
   // A passage the agent did not retype: take it from the PDF's own lines.
   for (const [k, q] of byKey) {
     if (q.context !== "@draft") continue;
@@ -118,6 +126,19 @@ export function mergeBands(
     }
   }
 
+  // Decimals take a plain point (the middle dot is only how some booklets set
+  // it, in print and in their text layer); applied after @draft passages are filled.
+  const point = (s?: string) => (s === undefined ? s : s.replace(/(\d)·(\d)/g, "$1.$2"));
+  for (const [k, q] of byKey) {
+    byKey.set(k, {
+      ...q,
+      stem: point(q.stem),
+      options: q.options?.map((o) => point(o)!),
+      context: point(q.context),
+      ...(q.hi ? { hi: { ...q.hi, stem: point(q.hi.stem)!, options: q.hi.options.map((o) => point(o)!), context: point(q.hi.context) } } : {}),
+    });
+  }
+
   for (const [k, q] of byKey) {
     const englishOnly = q.section.startsWith("english");
     const hindiOnly = q.section.startsWith("hindi");
@@ -139,8 +160,6 @@ export function mergeBands(
 
     const text = allText(q);
     if (!balanced(text)) errors.push(`${k} unbalanced \\( \\)`);
-    // CBSE's text layer has a plain point; the middle dot is only the typeface.
-    if (/\d·\d/.test(text)) errors.push(`${k} middle-dot decimal: write 2.5, not 2·5`);
     for (const field of [q.stem, q.context, q.hi?.stem, q.hi?.context]) {
       if (field && tableWithoutSeparator(field)) {
         errors.push(`${k} pipe table without its |---| separator row`);

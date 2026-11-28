@@ -82,9 +82,31 @@ describe("mergeBands", () => {
     expect(e).toMatch(/cdp:2 FIGURE flag without a figure/);
   });
 
-  it("refuses a middle-dot decimal (2·5): CBSE's text layer has a plain point, and search and maths need it", () => {
-    const r = mergeBands([[cdp(1, { options: ["2·5", "6", "7", "8"] }), cdp(2)]], CATALOG, EXPECT);
-    expect(r.errors.join("\n")).toMatch(/cdp:1 middle-dot decimal/);
+  it("writes a middle-dot decimal (2·5) with a plain point, in every field, passages filled from the PDF included", () => {
+    const drafts = new Map([["cdp:2", { stem: "Question 2 about development ?", contextLines: ["It cost 2·5 lakh."] }]]);
+    const r = mergeBands(
+      [[cdp(1, { options: ["2·5", "6", "7", "8"], hi: { stem: "मान 3·75 है", options: ["क", "ख", "ग", "घ"] } }), cdp(2, { context: "@draft" })]],
+      CATALOG,
+      EXPECT,
+      drafts
+    );
+    expect(r.errors).toEqual([]);
+    const by = new Map(r.questions.map((q) => [q.number, q]));
+    expect(by.get(1)!.options![0]).toBe("2.5");
+    expect(by.get(1)!.hi!.stem).toBe("मान 3.75 है");
+    expect(by.get(2)!.context).toBe("It cost 2.5 lakh.");
+  });
+
+  it("writes the danda without the print's thin space before it, so every band reads the same", () => {
+    const r = mergeBands(
+      [[cdp(1, { hi: { stem: "विकास क्या है ।", options: ["क ।", "ख।", "ग", "घ"], context: "पाठ ।" } }), cdp(2)]],
+      CATALOG,
+      EXPECT
+    );
+    const q = r.questions.find((x) => x.number === 1)!;
+    expect(q.hi!.stem).toBe("विकास क्या है।");
+    expect(q.hi!.options).toEqual(["क।", "ख।", "ग", "घ"]);
+    expect(q.hi!.context).toBe("पाठ।");
   });
 
   it("warns, without refusing, where the English moved far from the PDF's own text", () => {
