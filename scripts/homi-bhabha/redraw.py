@@ -243,7 +243,7 @@ FIGURES = {
 # The 2026-11-22 review redrew every hand-drawn or blurred schematic of the
 # MSTA papers; those live one module per paper beside this file.
 sys.path.insert(0, LANE)
-for _mod in ("redraw_2010", "redraw_2017", "redraw_2018", "redraw_2021_jan", "redraw_2021_nov", "redraw_2021_dec"):
+for _mod in ("redraw_2010", "redraw_2017", "redraw_2018", "redraw_2021_jan", "redraw_2021_nov", "redraw_2021_dec", "redraw_2026"):
     if os.path.exists(os.path.join(LANE, f"{_mod}.py")):
         FIGURES.update(__import__(_mod).FIGURES)
 
