@@ -2,8 +2,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { istDayKey } from "@/lib/email/dueNudge";
 
 /**
- * The daily past-paper download limit (migration 0137): N different whole
- * past papers per account per IST day, for everyone who can download (pass
+ * The daily paper download limit (migration 0137): N different papers per
+ * account per IST day (whole past papers; board papers since 0146; papers
+ * built on /browse since 0299, see browsePaperLimit.ts), for everyone who can download (pass
  * holders and institute staff; owner, 2026-10-07). A paper's answer key is not
  * a separate paper, and the same paper again the same day costs nothing.
  *
@@ -43,12 +44,14 @@ export function decideMockPaperDownload(input: {
   mockId: string;
   /** Board papers downloaded today; they count toward the same limit. */
   todaysBoardPaperIds?: readonly string[];
+  /** /browse papers (set ids, migration 0299) downloaded today; they count too. */
+  todaysBrowseSetIds?: readonly string[];
 }): MockPaperDecision {
   return decidePaperDownload({
     limit: input.limit,
     todaysIds: input.todaysMockIds,
     paperId: input.mockId,
-    otherPapersToday: new Set(input.todaysBoardPaperIds ?? []).size,
+    otherPapersToday: new Set(input.todaysBoardPaperIds ?? []).size + new Set(input.todaysBrowseSetIds ?? []).size,
   });
 }
 
@@ -66,22 +69,24 @@ export async function readTodaysMockPapers(
   admin: SupabaseClient,
   userId: string,
   now: Date = new Date()
-): Promise<{ limit: number | null; todaysMockIds: string[]; todaysBoardPaperIds: string[] }> {
+): Promise<{ limit: number | null; todaysMockIds: string[]; todaysBoardPaperIds: string[]; todaysBrowseSetIds: string[] }> {
   const day = istDayKey(now);
-  const [settings, rows, boardRows] = await Promise.all([
+  const [settings, rows, boardRows, browseRows] = await Promise.all([
     admin.from("paywall_settings").select("mock_papers_per_day").single(),
     admin.from("mock_paper_downloads").select("mock_id").eq("user_id", userId).eq("ist_day", day),
     admin.from("board_paper_downloads").select("board_paper_id").eq("user_id", userId).eq("ist_day", day),
+    admin.from("browse_paper_downloads").select("set_id").eq("user_id", userId).eq("ist_day", day),
   ]);
-  const failed = settings.error ?? rows.error ?? boardRows.error;
+  const failed = settings.error ?? rows.error ?? boardRows.error ?? browseRows.error;
   if (failed) {
     console.error("paper downloads read failed:", failed.message);
-    return { limit: null, todaysMockIds: [], todaysBoardPaperIds: [] };
+    return { limit: null, todaysMockIds: [], todaysBoardPaperIds: [], todaysBrowseSetIds: [] };
   }
   return {
     limit: (settings.data?.mock_papers_per_day as number | null) ?? null,
     todaysMockIds: (rows.data ?? []).map((r) => r.mock_id as string),
     todaysBoardPaperIds: (boardRows.data ?? []).map((r) => r.board_paper_id as string),
+    todaysBrowseSetIds: (browseRows.data ?? []).map((r) => r.set_id as string),
   };
 }
 
