@@ -109,7 +109,7 @@ export type Paper = {
    * this paper's slot (scripts/mocks/homiBhabhaSittings.ts). `of` says where the
    * row came from, for a reader.
    */
-  repeats?: { number: number; questionId: string; subject: string; answer: string; of: string }[];
+  repeats?: { number: number; questionId: string; subject: string; answer: "A" | "B" | "C" | "D"; of: string }[];
 };
 
 const range = (from: number, to: number): number[] => {

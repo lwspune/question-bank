@@ -48,7 +48,7 @@ describe("Homi Bhabha mocks", () => {
     expect(s.title).toBe("Homi Bhabha 2026 Class 9");
     const own = Array.from({ length: 100 }, (_, i) => i + 1)
       .filter((n) => n !== 11)
-      .map((n) => ({ id: `row-${n}`, sourceRow: n, questionNumber: String(n), subjectName: "Physics", answer: { kind: "mcq" as const, label: "A" } }));
+      .map((n) => ({ id: `row-${n}`, sourceRow: n, questionNumber: String(n), subjectName: "Physics", answer: { kind: "mcq" as const, label: "A" as const } }));
     const rows = s.prepare!(own);
     expect(rows).toHaveLength(99 + 1);
     expect(rows.find((r) => r.questionNumber === "11")).toEqual({
@@ -62,7 +62,7 @@ describe("Homi Bhabha mocks", () => {
 
   it("a paper with no repeats passes its rows through untouched", () => {
     const s = deriveHomiBhabhaSittings(Object.values(PAPERS)).find((x) => x.key === "hb-9-2024")!;
-    const own = [{ id: "r1", sourceRow: 1, questionNumber: "1", subjectName: "Physics", answer: { kind: "mcq" as const, label: "A" } }];
+    const own = [{ id: "r1", sourceRow: 1, questionNumber: "1", subjectName: "Physics", answer: { kind: "mcq" as const, label: "A" as const } }];
     expect(s.prepare ? s.prepare(own) : own).toEqual(own);
   });
 
