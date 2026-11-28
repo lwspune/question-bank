@@ -102,6 +102,14 @@ export type Paper = {
    * notice instead.
    */
   retyped?: string;
+  /**
+   * Questions MSTA re-asked word for word from an earlier paper. The bank keeps
+   * one row per (exam, content_hash), so commit.ts skips the later copy and this
+   * paper's source_file holds one row fewer; the mock serves the earlier row at
+   * this paper's slot (scripts/mocks/homiBhabhaSittings.ts). `of` says where the
+   * row came from, for a reader.
+   */
+  repeats?: { number: number; questionId: string; subject: string; answer: "A" | "B" | "C" | "D"; of: string }[];
 };
 
 const range = (from: number, to: number): number[] => {
@@ -123,6 +131,7 @@ type Def = {
   key?: Paper["key"];
   held?: Paper["held"];
   retyped?: string;
+  repeats?: Paper["repeats"];
 };
 
 // Page ranges from each booklet's contact sheet (cover = page 1). The 2017-18
@@ -171,6 +180,18 @@ const DEFS: Def[] = [
     id: "hb-9-2024", exam: "homi-bhabha-9", pdf: "ix-2024-en.pdf", pages: range(2, 15), marathi: { pdf: "ix-2024-mr.pdf", pages: [] },
     year: 2024, date: "30 November 2024", key: { file: "keys/ix-2024-key.pdf", label: "MSTA's updated answer key", final: true },
   },
+  {
+    // 2026-27: a phone scan of the printed booklet a student sat on the day
+    // (owner, 2026-11-28). ix-2026-en.pdf is ix-2026-en-original-scan.pdf with
+    // pages 1 and 10 turned upright (PDF /Rotate only, pixels untouched). The
+    // cover (page 1) carries the student's seat number: never rendered or used.
+    // No key yet: two blind passes + a hand ruling of every dispute; check
+    // against MSTA's key when it is posted.
+    id: "hb-9-2026", exam: "homi-bhabha-9", pdf: "ix-2026-en.pdf", pages: range(2, 23),
+    year: 2026, date: "28 November 2026",
+    // Q11 is 2024 Q10 word for word (options and key too): one bank row.
+    repeats: [{ number: 11, questionId: "ca750084-57ba-4c51-b83c-38e4dfa29e83", subject: "Physics", answer: "B", of: "hb-9-2024 Q10" }],
+  },
   // ---- Std VI
   { id: "hb-6-2010", exam: "homi-bhabha-6", pdf: "vi-2010-en.pdf", pages: range(2, 10), marathi: { pdf: "vi-2010-mr.pdf", pages: [] }, year: 2010, date: "4 September 2010" },
   { id: "hb-6-2017", exam: "homi-bhabha-6", pdf: "vi-2018-2017-en.pdf", pages: range(17, 30), marathi: { pdf: "vi-2018-2017-mr.pdf", pages: [] }, year: 2017, date: "16 September 2017" },
@@ -210,6 +231,7 @@ export const PAPERS: Record<string, Paper> = Object.fromEntries(
       key: d.key,
       held: d.held,
       retyped: d.retyped,
+      repeats: d.repeats,
     },
   ]),
 );
@@ -253,8 +275,11 @@ export function catalogFor(exam: ExamKey): Catalog {
 
 export const subjectsOf = (exam: ExamKey): string[] => Object.keys(catalogFor(exam));
 
-/** Rows a paper should end with: its pattern's questions minus any held. */
+/** Items a paper's TRANSCRIPT should hold: its pattern's questions minus any held. */
 export const expectedCount = (paper: Paper): number => paper.pattern.questions - (paper.held?.numbers.length ?? 0);
+
+/** Bank ROWS a paper should end with: the transcript minus repeats, which are served from the earlier row. */
+export const expectedRows = (paper: Paper): number => expectedCount(paper) - (paper.repeats?.length ?? 0);
 
 export const dataPath = (id: string, kind: string) => join(DATA, `${id}.${kind}.json`);
 

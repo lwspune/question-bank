@@ -6,7 +6,7 @@ export const HB9_FL_LAWS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A body keeps its state of rest or motion unless an unbalanced force acts (inertia); the force equals mass times acceleration, the rate of change of momentum; and every action has an equal and opposite reaction on a different body.",
   whyItMatters:
-    "Eight questions in the bank, four EASY, three MODERATE and one HARD. Two are about inertia (sparks leaving a grinding stone, and the laws used in a pole vault), three use the second law (a cyclone uprooting trees, comparing the forces on two spheres, and a force read from a velocity-time graph), and three are about action and reaction, including which forces help a horse pull a cart.",
+    "Ten questions in the bank, four EASY, five MODERATE and one HARD. Two are about inertia (sparks leaving a grinding stone, and the laws used in a pole vault), three use the second law (a cyclone uprooting trees, comparing the forces on two spheres, and a force read from a velocity-time graph), and three are about action and reaction, including which forces help a horse pull a cart. The 2026 paper adds two more on the second law: two blocks pulled by one string, and the friction that stops a sliding object.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const HB9_CR_TYPES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A chemical change makes new substances; reactions are sorted as combination, decomposition (by heat, light or electricity) and displacement, and as exothermic or endothermic by the heat they give out or take in.",
   whyItMatters:
-    "Seven questions in the bank, three EASY and four MODERATE. Two ask whether a change is physical or chemical and which compound light breaks down, one is an electrolysis figure, and four ask whether a reaction gives out or takes in heat: ammonium chloride in water, compost, carbon disulphide and quicklime with water.",
+    "Nine questions in the bank, four EASY and five MODERATE. Two ask whether a change is physical or chemical and which compound light breaks down, one is an electrolysis figure, and four ask whether a reaction gives out or takes in heat: ammonium chloride in water, compost, carbon disulphide and quicklime with water. The 2026 paper adds two: a pair with a physical change first and a chemical one next, and three reactions to name by type.",
   concepts: [
     {
       kind: "reference" as const,

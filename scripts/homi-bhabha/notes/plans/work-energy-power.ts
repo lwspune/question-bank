@@ -22,13 +22,13 @@ const plan: ReshapePlan = {
   chapter: "Work, Energy and Power",
   order: [T.work, T.kinetic, T.conservation, T.power],
   byPrefix: {
-    [T.work]: ["0632a2f9", "aa6659cf", "7b971136", "ea28b491"],
+    [T.work]: ["6c463da4", "0632a2f9", "aa6659cf", "7b971136", "ea28b491"],
     [T.kinetic]: ["af74277f", "e1720277", "4e1f7e03", "639081cc", "31950e26", "835bea0e", "ca750084", "aafb0961"],
-    [T.conservation]: ["a3d2a28f", "91f6d14f", "11756b0e", "1f832bfe", "f7a2c25a"],
-    [T.power]: ["25ca4271", "0f06f173", "f27a5fba", "ac5a0205", "1f470c18", "553d9b51"],
+    [T.conservation]: ["3c0bd3ee", "a3d2a28f", "91f6d14f", "11756b0e", "1f832bfe", "f7a2c25a"],
+    [T.power]: ["d4d35d2f", "25ca4271", "0f06f173", "f27a5fba", "ac5a0205", "1f470c18", "553d9b51"],
   },
-  expected: { [T.work]: 4, [T.kinetic]: 8, [T.conservation]: 5, [T.power]: 6 },
-  total: 23,
+  expected: { [T.work]: 5, [T.kinetic]: 8, [T.conservation]: 6, [T.power]: 7 },
+  total: 26,
 };
 
 export default plan;

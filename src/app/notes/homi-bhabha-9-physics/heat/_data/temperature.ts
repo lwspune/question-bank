@@ -6,7 +6,7 @@ export const HB9_HE_TEMPERATURE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Temperature tells how hot a body is and measures the average kinetic energy of its molecules; it is read in °C, °F or kelvin, with F = 9C/5 + 32 and K = C + 273.",
   whyItMatters:
-    "The busiest page of the chapter: nine questions, six EASY, two MODERATE and one HARD. Seven convert between °C, °F and kelvin (freezing point, body temperature, −40 °F, a change of 20 °C, a night in Pune). Two ask what temperature really is: what it depends on, and how long a Fahrenheit thermometer is beside a Celsius one, the HARD one.",
+    "The busiest page of the chapter: eleven questions, eight EASY, two MODERATE and one HARD. Nine convert between °C, °F and kelvin (freezing point, body temperature, −40 °F, a change of 20 °C, a night in Pune, and in 2026 104 °F in Celsius and three temperatures in kelvin). Two ask what temperature really is: what it depends on, and how long a Fahrenheit thermometer is beside a Celsius one, the HARD one.",
   concepts: [
     {
       kind: "reference" as const,

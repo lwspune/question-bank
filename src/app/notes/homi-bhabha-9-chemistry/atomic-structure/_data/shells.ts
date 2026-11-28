@@ -6,7 +6,7 @@ export const HB9_AT_SHELLS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Electrons fill the shells K, L, M and N in order, at most 2n² in shell n; the electrons in the outermost shell are the valence electrons, and an atom becomes an ion by losing or gaining electrons while its protons stay the same.",
   whyItMatters:
-    "Six questions in the bank, two EASY and four MODERATE. Three ask for the electrons in one shell or the valence electrons (zinc's N shell, the L shell of atomic numbers 18 to 20, three elements given as Z + 4, Z and Z − 8), and three count the particles of an ion or compare two ions with the same electrons.",
+    "Seven questions in the bank, three EASY and four MODERATE. Three ask for the electrons in one shell or the valence electrons (zinc's N shell, the L shell of atomic numbers 18 to 20, three elements given as Z + 4, Z and Z − 8), and three count the particles of an ion or compare two ions with the same electrons. The 2026 paper adds four statements about the K and L shells to judge true or false.",
   concepts: [
     {
       kind: "formula" as const,

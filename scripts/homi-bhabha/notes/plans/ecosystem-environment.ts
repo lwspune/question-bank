@@ -22,17 +22,17 @@ const plan: ReshapePlan = {
   chapter: "Ecosystem and Environment",
   order: [T.chains, T.energy, T.cycles, T.environment],
   byPrefix: {
-    [T.chains]: ["112c0cc0", "fb3b83e4", "4f305979", "d7097970", "9da36514"],
+    [T.chains]: ["0d62d40e", "112c0cc0", "fb3b83e4", "4f305979", "d7097970", "9da36514"],
     [T.energy]: ["98e69cc5", "664bf1d8", "339579df", "fe0d6fa2", "b9ad268a", "d108bff3"],
     [T.cycles]: ["3959600e", "3d2e0233", "0d82376d", "b8253471", "eb0ba4ee", "23f9bada", "69c494f1", "efecc51b", "2effe6a3"],
-    [T.environment]: [
+    [T.environment]: ["3274008b", 
       "7ed21ef5", "de14a6ad", "de5a86d1", "6717664e",
       "15648fc4", "ebf257df", "c958e37b",
       "b0d9a69e", "3cb6fd82", "7621bd67", "6fdaa4c8",
     ],
   },
-  expected: { [T.chains]: 5, [T.energy]: 6, [T.cycles]: 9, [T.environment]: 11 },
-  total: 31,
+  expected: { [T.chains]: 6, [T.energy]: 6, [T.cycles]: 9, [T.environment]: 12 },
+  total: 33,
 };
 
 export default plan;

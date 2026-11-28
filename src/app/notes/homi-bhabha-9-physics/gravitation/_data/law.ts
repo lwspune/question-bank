@@ -6,7 +6,7 @@ export const HB9_GR_LAW_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Every two bodies attract each other with a force F = Gm₁m₂/r²; G is the same everywhere, but g, the acceleration it gives near the Earth, changes from place to place, and so does weight W = mg.",
   whyItMatters:
-    "Six questions in the bank, three EASY, one MODERATE and two HARD. Two are about the law itself (what gravity does, and why the law rests on observation alone). Four are about g: that G stays the same while g changes (asked in 2010 and again in 2021), how g changes with height, depth and at the poles, and the weight of a body at the centre of the Earth.",
+    "Seven questions in the bank, three EASY, one MODERATE and three HARD. Two are about the law itself (what gravity does, and why the law rests on observation alone). Five are about g: that G stays the same while g changes (asked in 2010 and again in 2021), how g changes with height, depth and at the poles, the weight of a body at the centre of the Earth, and the weight a 100 kg body loses between the poles and the equator.",
   concepts: [
     {
       kind: "formula" as const,

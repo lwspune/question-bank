@@ -6,7 +6,7 @@ export const HB9_LP_DIGESTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each digestive gland pours out its own juice: saliva, gastric juice, bile and pancreatic juice, each with its own enzymes and job; insects take in food with mouthparts suited to it.",
   whyItMatters:
-    "Five questions in the bank, one EASY and four MODERATE. Four are about which gland makes which juice or enzyme (what the pancreas does not make, the odd enzyme out, what makes food alkaline, and a Venn diagram of three glands), and one pairs insects with their mouthparts.",
+    "Six questions in the bank, two EASY and four MODERATE. Five are about which gland makes which juice or enzyme (what the pancreas does not make, the odd enzyme out, what makes food alkaline, a Venn diagram of three glands, and the sugar salivary amylase makes from starch), and one pairs insects with their mouthparts.",
   concepts: [
     {
       kind: "reference" as const,

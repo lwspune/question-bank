@@ -6,7 +6,7 @@ export const HB9_CE_COMBINATIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In series one current flows through every resistor and the resistances add up; in parallel every resistor has the same potential difference, the current divides, and the total resistance is less than the smallest one.",
   whyItMatters:
-    "Eight questions in the bank, two EASY and six MODERATE. Four pick the true or false statements about series and parallel connections (one of them asks why the appliances in a house are joined in parallel). The other four are short sums: finding one resistor from the total, the ratio of currents in two branches, and the ratio of potential differences across three branches.",
+    "Nine questions in the bank, two EASY and seven MODERATE. Four pick the true or false statements about series and parallel connections (one of them asks why the appliances in a house are joined in parallel). The other four are short sums: finding one resistor from the total, the ratio of currents in two branches, and the ratio of potential differences across three branches. The 2026 paper adds one more sum: three equal resistors joined in a triangle, between any two corners.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const HB9_HB_NUTRITION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each nutrient has its own job and its own rich foods, the four kinds of teeth cut, tear and grind food, and the diaphragm divides the chest from the abdomen.",
   whyItMatters:
-    "Four questions in the bank, two EASY and two MODERATE: a rich source of vitamin A, a rich source of fat, the order in which teeth come out, and the sheet of muscle between the chest and the abdomen. Know which food is rich in what, and where each organ sits.",
+    "Five questions in the bank, two EASY and three MODERATE: a rich source of vitamin A, a rich source of fat, the order in which teeth come out, the sheet of muscle between the chest and the abdomen, and which foods are adulterated with which chemical. Know which food is rich in what, and where each organ sits.",
   concepts: [
     {
       kind: "reference" as const,

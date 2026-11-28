@@ -672,6 +672,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"homi-bhabha-9-physics/measurement-units","examName":"Homi Bhabha Class 9","chapterName":"Measurement and Units","slugs":["hb9-mu-quantities","hb9-mu-derived"]},
   {"key":"homi-bhabha-9-physics/ict","examName":"Homi Bhabha Class 9","chapterName":"Information and Communication Technology","slugs":["hb9-ic-hardware","hb9-ic-networks"]},
   {"key":"homi-bhabha-9-physics/gravitation","examName":"Homi Bhabha Class 9","chapterName":"Gravitation","slugs":["hb9-gr-law","hb9-gr-freefall"]},
+  {"key":"homi-bhabha-9-physics/magnetism","examName":"Homi Bhabha Class 9","chapterName":"Magnetism and Electromagnetism","slugs":["hb9-mg-materials","hb9-mg-field"]},
   {"key":"homi-bhabha-9-biology/human-body-health","examName":"Homi Bhabha Class 9","chapterName":"Human Body and Health","slugs":["hb9-hb-nutrition","hb9-hb-blood","hb9-hb-nerves","hb9-hb-diseases"]},
   {"key":"homi-bhabha-9-biology/ecosystem-environment","examName":"Homi Bhabha Class 9","chapterName":"Ecosystem and Environment","slugs":["hb9-ee-chains","hb9-ee-energy","hb9-ee-cycles","hb9-ee-environment"]},
   {"key":"homi-bhabha-9-biology/life-processes","examName":"Homi Bhabha Class 9","chapterName":"Life Processes","slugs":["hb9-lp-digestion","hb9-lp-respiration","hb9-lp-transport","hb9-lp-control"]},

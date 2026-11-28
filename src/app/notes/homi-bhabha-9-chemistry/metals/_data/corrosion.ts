@@ -6,7 +6,7 @@ export const HB9_MT_CORROSION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Corrosion is a metal being slowly eaten away by air and moisture, as iron rusts; it is prevented by painting, galvanising, tinning, anodising and alloying, and alloys such as steel, amalgams and carat gold improve on pure metals.",
   whyItMatters:
-    "Six questions in the bank, three EASY, two MODERATE and one HARD. Three are about rusting and its prevention, naming galvanisation and the other methods; three are about alloys: what carbon gives stainless steel, which pair is not an amalgam, and the percentage of gold in 23 carat gold.",
+    "Seven questions in the bank, three EASY, three MODERATE and one HARD. Four are about rusting and its prevention, naming galvanisation and the other methods and (in 2026) putting the steps of anodising aluminium in order; three are about alloys: what carbon gives stainless steel, which pair is not an amalgam, and the percentage of gold in 23 carat gold.",
   concepts: [
     {
       kind: "reference" as const,

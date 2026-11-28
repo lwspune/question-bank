@@ -22,12 +22,12 @@ const plan: ReshapePlan = {
   chapter: "Matter and Its Nature",
   order: [T.states, T.composition, T.separation],
   byPrefix: {
-    [T.states]: ["316d9efe", "574c441d", "003ff18c", "9fefb08d", "5a4050b7"],
-    [T.composition]: ["9e701f53", "4e2626a6", "dceac300", "0c8d0e46", "126f0bbc", "8a44c4d3"],
-    [T.separation]: ["640e5f2d", "907ff80b", "64e6f74a", "6a55e794", "d14a2230", "5eebb0bc"],
+    [T.states]: ["64420e2d", "316d9efe", "574c441d", "003ff18c", "9fefb08d", "5a4050b7"],
+    [T.composition]: ["a925f9f2", "9e701f53", "4e2626a6", "dceac300", "0c8d0e46", "126f0bbc", "8a44c4d3"],
+    [T.separation]: ["98b88ed4", "640e5f2d", "907ff80b", "64e6f74a", "6a55e794", "d14a2230", "5eebb0bc"],
   },
-  expected: { [T.states]: 5, [T.composition]: 6, [T.separation]: 6 },
-  total: 17,
+  expected: { [T.states]: 6, [T.composition]: 7, [T.separation]: 7 },
+  total: 20,
 };
 
 export default plan;

@@ -6,7 +6,7 @@ export const HB9_HB_BLOOD_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Blood is plasma carrying red cells, white cells and platelets; the four-chambered heart pumps it to the lungs and the body, and its pressure is read as systolic over diastolic.",
   whyItMatters:
-    "Nine questions in the bank, two EASY, six MODERATE and one HARD. Six are about the parts of blood: which cell clots blood, the RBC count, the life of blood cells, the jobs of plasma and the shapes of white cells. Three are about the heart: labelling its parts, blood pressure values, and the animal with the highest blood pressure.",
+    "Eleven questions in the bank, two EASY, eight MODERATE and one HARD. Seven are about the parts of blood: which cell clots blood, the RBC count, the life of blood cells, the jobs of plasma, the shapes of white cells, and the colour, taste and pH of oxygenated blood. Four are about the heart: labelling its parts (in 2026, the pulmonary artery), blood pressure values, and the animal with the highest blood pressure.",
   concepts: [
     {
       kind: "reference" as const,

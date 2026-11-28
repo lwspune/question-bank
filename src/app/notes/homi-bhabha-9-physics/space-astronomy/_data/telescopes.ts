@@ -6,7 +6,7 @@ export const HB9_SA_TELESCOPES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A refracting telescope uses two convex lenses; a reflecting telescope collects light with a concave mirror (Newtonian with a plane mirror, Cassegrain with a convex mirror); radio and space telescopes catch the radiation our eyes and air cannot.",
   whyItMatters:
-    "Five questions in the bank, all MODERATE: two pick the true statements about a lens (refracting) telescope, one names the parts of a Cassegrain telescope, one sorts telescopes in a flow chart by their lenses and mirrors, and one asks which country launched the Chandra X-ray telescope. Know which lenses and mirrors each telescope uses and all five fall.",
+    "Six questions in the bank, one EASY and five MODERATE: two pick the true statements about a lens (refracting) telescope, one names the parts of a Cassegrain telescope, one sorts telescopes in a flow chart by their lenses and mirrors, and one asks which country launched the Chandra X-ray telescope. Know which lenses and mirrors each telescope uses and all six fall. The 2026 paper asks which telescope picks up radio waves from space.",
   concepts: [
     {
       kind: "reference" as const,
