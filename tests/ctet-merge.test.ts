@@ -112,6 +112,27 @@ describe("mergeBands", () => {
     expect(q.hi!.context).toBe("पाठ।");
   });
 
+  it("writes a colon used as a visarga (क्रमश:, अन्त:क्रिया) as ः, but leaves a real colon alone", () => {
+    const r = mergeBands(
+      [
+        [
+          cdp(1, {
+            hi: {
+              stem: "क्रमश: अन्त:क्रिया और सामान्यत: पुन: होती है:",
+              options: ["प्राय:", "स्वत: ही", "उत्तर चुनें:", "छ: बार"],
+            },
+          }),
+          cdp(2),
+        ],
+      ],
+      CATALOG,
+      EXPECT
+    );
+    const q = r.questions.find((x) => x.number === 1)!;
+    expect(q.hi!.stem).toBe("क्रमशः अन्तःक्रिया और सामान्यतः पुनः होती है:");
+    expect(q.hi!.options).toEqual(["प्रायः", "स्वतः ही", "उत्तर चुनें:", "छः बार"]);
+  });
+
   it("warns, without refusing, where the English moved far from the PDF's own text", () => {
     const drafts = new Map([
       ["cdp:1", { stem: "Question 1 about development ?" }],

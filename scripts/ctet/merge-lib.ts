@@ -31,7 +31,11 @@ export type DraftText = { stem: string; contextLines?: string[] };
 
 export const keyOf = (q: { section: string; number: number }) => `${q.section}:${q.number}`;
 
-const fourFilled = (o: unknown) => Array.isArray(o) && o.length === 4 && o.every((x) => typeof x === "string" && x.trim().length > 0);
+/** Hindi words that end in a visarga, as the bands met them written with a colon. */
+const VISARGA_WORD =
+  /(?<![ऀ-ॿ])(क्रमश|सामान्यत|मुख्यत|प्राय|पुन|प्रात|अन्त|अंत|स्वत|परिणामत|अत|स्पष्टत|छ|अधिकांशत|संभवत|सम्भवत|वस्तुत|यथार्थत|प्रायश|मूलत|विशेषत|पूर्णत|अंशत|सर्वत|स्वभावत|उभयत|नि):(?![ऀ-ॿ])/g;
+
+const fourFilled =(o: unknown) => Array.isArray(o) && o.length === 4 && o.every((x) => typeof x === "string" && x.trim().length > 0);
 
 function balanced(s: string): boolean {
   return (s.match(/\\\(/g) ?? []).length === (s.match(/\\\)/g) ?? []).length;
@@ -93,9 +97,17 @@ export function mergeBands(
   // The print sets a thin space before the danda; some bands kept it and some
   // did not. Standard Hindi writing has none, so every band reads the same.
   const danda = (s?: string) => (s === undefined ? s : s.replace(/[    ]+।/g, "।"));
+  // Some bands typed the visarga as a colon. Inside a word (अन्त:क्रिया) a colon
+  // is always a visarga; at a word's end only for the visarga words, since
+  // "होती है:" and "चुनें:" are real colons.
+  const visarga = (s?: string) =>
+    s === undefined
+      ? s
+      : s.replace(/([ऀ-ॿ]):(?=[ऀ-ॿ])/g, "$1ः").replace(VISARGA_WORD, (_, w) => `${w}ः`);
+  const hindi = (s?: string) => visarga(danda(s));
   for (const [k, q] of byKey) {
     if (!q.hi) continue;
-    byKey.set(k, { ...q, hi: { ...q.hi, stem: danda(q.hi.stem)!, options: q.hi.options.map((o) => danda(o)!), context: danda(q.hi.context) } });
+    byKey.set(k, { ...q, hi: { ...q.hi, stem: hindi(q.hi.stem)!, options: q.hi.options.map((o) => hindi(o)!), context: hindi(q.hi.context) } });
   }
 
   // A passage the agent did not retype: take it from the PDF's own lines.
