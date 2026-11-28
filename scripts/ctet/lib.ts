@@ -110,6 +110,7 @@ const NOISE: RegExp[] = [
   /^\(\s*\d+\s*\)$/, // "( 3 )"
   /^SPACE FOR ROUGH WORK/i,
   /^[A-Z]$/, // a set letter alone
+  /^[‑‐-]+$/, // a hyphen the 1 March 2026 PDFs set on a row of its own
   /^\d+$/, // a page number alone
 ];
 const GENERIC_DIRECTION = /^Directions?\s*:\s*Answer the following questions/i;
@@ -134,7 +135,7 @@ export function looksLikeLegacyHindi(text: string): boolean {
 const PASSAGE_DIRECTION =
   /^(?:Directions?\b.*\b(?:passage|poem|extract|stanza|read)\b|(?:Directions?\s*[:\-–]?\s*)?(?:Read|Study)\s+the\s+(?:given\s+|following\s+)?(?:passage|extract|poem|stanza|lines|text)\b)/i;
 const QUESTION = /^(\d{1,3})\.\s*(.*)$/;
-const DIRECTION_TAIL = /^(?:and\s+)?(?:answer the questions|selecting the correct|by selecting|that follow)|\(Q\.\s*Nos?\./i;
+const DIRECTION_TAIL = /^(?:and\s+)?(?:answer the questions|selecting the correct|correct\/most appropriate|by selecting|that follow)|\(Q\.\s*Nos?\./i;
 
 /** At least three Latin words: an English question, not a Hindi copy's bare number. */
 const hasEnglish = (s: string) => (s.match(/[A-Za-z]{2,}/g) ?? []).length >= 3;

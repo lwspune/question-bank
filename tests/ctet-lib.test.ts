@@ -486,6 +486,25 @@ describe("splitBooklet", () => {
     expect(by.get(121)!.contextLines).toEqual(["For a few days, no one knew where he had gone."]);
   });
 
+  it("1 March 2026: a lone hyphen row is dropped, and 'correct/most appropriate options.' is the direction's tail", () => {
+    const out = splitBooklet(
+      [
+        L(2, "PART I"),
+        ...run(126, 127, 54),
+        L(55, "Directions : Read the passage given below and answer the questions (Q. Nos. 128 to 128) that follow"),
+        L(55, "correct/most appropriate options."),
+        L(55, "‑", 252),
+        L(55, "The Japanese economy is being driven by small enterprises."),
+        L(55, "‑", 258),
+        ...run(128, 129, 55),
+      ],
+      1
+    );
+    const by = new Map(out.map((d) => [d.number, d]));
+    expect(by.get(128)!.contextLines).toEqual(["The Japanese economy is being driven by small enterprises."]);
+    expect(by.get(129)!.context).toBeUndefined();
+  });
+
   it("flags a question whose options it cannot find, rather than inventing them", () => {
     const out = splitBooklet([L(2, "PART I"), L(2, "5. A figure question with options as pictures")], 1);
     expect(out[0].options).toBeNull();

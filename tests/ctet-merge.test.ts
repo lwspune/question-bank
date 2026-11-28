@@ -95,6 +95,9 @@ describe("mergeBands", () => {
     expect(by.get(1)!.options![0]).toBe("2.5");
     expect(by.get(1)!.hi!.stem).toBe("मान 3.75 है");
     expect(by.get(2)!.context).toBe("It cost 2.5 lakh.");
+    // and a non-breaking hyphen (U+2011) becomes a plain one
+    const h = mergeBands([[cdp(1, { stem: "a well‑known fact ?" }), cdp(2)]], CATALOG, EXPECT);
+    expect(h.questions[0].stem).toBe("a well-known fact ?");
   });
 
   it("writes the danda without the print's thin space before it, so every band reads the same", () => {

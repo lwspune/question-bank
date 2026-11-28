@@ -128,7 +128,8 @@ export function mergeBands(
 
   // Decimals take a plain point (the middle dot is only how some booklets set
   // it, in print and in their text layer); applied after @draft passages are filled.
-  const point = (s?: string) => (s === undefined ? s : s.replace(/(\d)·(\d)/g, "$1.$2"));
+  // The 1 March 2026 PDFs also set hyphens as U+2011 (non-breaking hyphen).
+  const point = (s?: string) => (s === undefined ? s : s.replace(/(\d)·(\d)/g, "$1.$2").replace(/‑/g, "-"));
   for (const [k, q] of byKey) {
     byKey.set(k, {
       ...q,
