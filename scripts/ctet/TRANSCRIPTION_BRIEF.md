@@ -251,7 +251,9 @@ never `\u` escapes.
 **Keep your tool output small**: do not print whole files or images back.
 Write NO other files in the repo and delete nothing there. You MAY make
 enlarged crops of a page to read small Devanagari, but only in your scratchpad
-folder, and delete them before you finish. To check your JSON, use a one-line
+folder, and delete them before you finish: **delete each crop you made BY ITS
+NAME, never `rm` a whole folder or a wildcard** (the scratchpad is shared with
+other agents). To check your JSON, use a one-line
 `node -e "JSON.parse(require('fs').readFileSync('<file>','utf8'))"`.
 
 ---
