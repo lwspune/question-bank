@@ -55,6 +55,13 @@ export type FunnelStudents = { paywallStudents: number; checkoutStudents: number
 
 export const windowKey = (w: DayWindow): string => `${w.from ?? "start"}..${w.to}`;
 
+/**
+ * A window that ended before today (IST days, ISO strings compare as dates).
+ * Its funnel counts can no longer change, since paywall events are stamped
+ * when they happen, so it may be kept until the day moves on.
+ */
+export const isClosedWindow = (w: DayWindow, today: string): boolean => w.to < today;
+
 export type SummaryCard = {
   label: string;
   current: SalesTotals;
