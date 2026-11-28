@@ -4,7 +4,7 @@ import { getSessionSuperadmin } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import AppHeader from "@/components/AppHeader";
 import { formatPrice, formatRupees } from "@/lib/billing/plans";
-import { loadDeclines, loadFunnelStudents, loadParentLinks, loadSalesByPeriod } from "@/lib/sales/query";
+import { loadDeclines, loadFunnelStudentsFor, loadParentLinks, loadSalesByPeriod } from "@/lib/sales/query";
 import type { ParentLinkSummary } from "@/lib/billing/parentLink";
 import {
   DECLINE_GROUPS,
@@ -240,7 +240,7 @@ export default async function SalesPage(props: { searchParams?: Promise<{ view?:
         loadSalesByPeriod(admin, "day", cardsSince(today)),
         loadSalesByPeriod(admin, "month", null),
       ]),
-      Promise.all(windows.map(async (w) => [windowKey(w), await loadFunnelStudents(admin, w)] as const)),
+      Promise.all(windows.map(async (w) => [windowKey(w), await loadFunnelStudentsFor(admin, w, today)] as const)),
     ]);
     loaded = byPeriod;
     funnel = new Map(students);
