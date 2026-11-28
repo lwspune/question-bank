@@ -50,7 +50,16 @@ if (apply) {
     console.log(`refused: ${open.length} dispute(s) without a ruling in data/${b.id}.hand.json`);
     process.exit(1);
   }
-  const settled = [...r.settled, ...r.disputes.map((d) => ({ id: d.id, ...hand[d.id] }))];
+  // A hand entry on a question the key and the pass AGREED on adds to it (a
+  // notice about a misprint, say) without changing the letter.
+  const disputed = new Set(r.disputes.map((d) => d.id));
+  const agreed = r.settled.map((s) => {
+    const h = hand[s.id];
+    if (!h || disputed.has(s.id)) return s;
+    if (h.answer && h.answer !== s.answer) throw new Error(`${s.id}: a hand entry may not change an agreed answer (${s.answer} -> ${h.answer})`);
+    return { ...s, ...h, answer: s.answer };
+  });
+  const settled = [...agreed, ...r.disputes.map((d) => ({ id: d.id, ...hand[d.id] }))];
   writeFileSync(
     join(DATA, `${b.id}.answers.json`),
     JSON.stringify({ booklet: b.id, source: `CBSE final key (${b.key}, set ${b.set})`, score: r.score, cancelled: r.cancelled, answers: settled }, null, 1)

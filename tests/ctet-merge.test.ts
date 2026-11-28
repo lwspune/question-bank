@@ -82,6 +82,11 @@ describe("mergeBands", () => {
     expect(e).toMatch(/cdp:2 FIGURE flag without a figure/);
   });
 
+  it("refuses a middle-dot decimal (2·5): CBSE's text layer has a plain point, and search and maths need it", () => {
+    const r = mergeBands([[cdp(1, { options: ["2·5", "6", "7", "8"] }), cdp(2)]], CATALOG, EXPECT);
+    expect(r.errors.join("\n")).toMatch(/cdp:1 middle-dot decimal/);
+  });
+
   it("warns, without refusing, where the English moved far from the PDF's own text", () => {
     const drafts = new Map([
       ["cdp:1", { stem: "Question 1 about development ?" }],

@@ -161,7 +161,8 @@ question asks about "the underlined word" (रेखांकित शब्द
 emphasis (not an underline) stays plain everywhere.
 
 **Maths**: LaTeX inside `\( ... \)`: `\(\frac{3}{4}\)`, `\(x^2\)`, `\(\sqrt{49}\)`,
-`\(5 \times 3\)`, `\(60^\circ\)`. Every `\(` needs its `\)`. Plain numbers and
+`\(5 \times 3\)`, `\(60^\circ\)`. Every `\(` needs its `\)`. Decimals take a plain
+point (`2.5`), even where the typeface draws it as a raised dot. Plain numbers and
 money stay plain (`₹ 60`, `350 g`, `21%`). Use the same LaTeX in the Hindi
 fields for the same maths.
 

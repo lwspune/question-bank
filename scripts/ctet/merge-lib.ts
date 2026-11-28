@@ -139,6 +139,8 @@ export function mergeBands(
 
     const text = allText(q);
     if (!balanced(text)) errors.push(`${k} unbalanced \\( \\)`);
+    // CBSE's text layer has a plain point; the middle dot is only the typeface.
+    if (/\d·\d/.test(text)) errors.push(`${k} middle-dot decimal: write 2.5, not 2·5`);
     for (const field of [q.stem, q.context, q.hi?.stem, q.hi?.context]) {
       if (field && tableWithoutSeparator(field)) {
         errors.push(`${k} pipe table without its |---| separator row`);
