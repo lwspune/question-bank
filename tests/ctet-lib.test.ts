@@ -299,6 +299,24 @@ describe("splitBooklet", () => {
     expect(out[0].options).toEqual(["a", "b", "c", "d"]);
   });
 
+  it("drops the Dec 2024 and Paper II footers 'DET–24–II (L) 71 [ P.T.O.' and 'ACF-26-II/O ( 49 )' inside a passage", () => {
+    const out = splitBooklet(
+      [
+        L(2, "PART I"),
+        L(2, "Directions : Read the passage and answer the questions that follow (Q. Nos. 1 to 1) :"),
+        L(2, "Food gives vital nourishment."),
+        L(2, "DET–24–II (L) 71 [ P.T.O."),
+        L(3, "It is important that children eat well."),
+        L(3, "ACF-26-II/O ( 49 )"),
+        L(3, "DET–24–II 80 KC25"),
+        L(3, "1. What does food give ?"),
+        L(3, "(1) a (2) b (3) c (4) d"),
+      ],
+      1
+    );
+    expect(out[0].contextLines).toEqual(["Food gives vital nourishment.", "It is important that children eat well."]);
+  });
+
   it("starts at the first 'Directions : Answer the following questions' when no English PART header is printed", () => {
     const out = splitBooklet(
       [
@@ -503,6 +521,22 @@ describe("splitBooklet", () => {
     const by = new Map(out.map((d) => [d.number, d]));
     expect(by.get(128)!.contextLines).toEqual(["The Japanese economy is being driven by small enterprises."]);
     expect(by.get(129)!.context).toBeUndefined();
+  });
+
+  it("1 March 2026 Paper II: 'the correct/most appropriate options.' is the direction's tail too", () => {
+    const out = splitBooklet(
+      [
+        L(2, "PART I"),
+        ...run(110, 111, 47),
+        L(48, "Directions : Read the passage given below and answer the questions (Q. Nos. 112 to 112) that follow by selecting"),
+        L(48, "the correct/most appropriate options."),
+        L(48, "Aimee had a painful childhood."),
+        ...run(112, 113, 48),
+      ],
+      1
+    );
+    const by = new Map(out.map((d) => [d.number, d]));
+    expect(by.get(112)!.contextLines).toEqual(["Aimee had a painful childhood."]);
   });
 
   it("flags a question whose options it cannot find, rather than inventing them", () => {

@@ -103,6 +103,7 @@ const NOISE: RegExp[] = [
   /^P-I{1,2}\b/, // "P-I H", "P-I/A ( 2 )"
   /![A-Z]+-\d+-I+!/, // "!SED-24-I! 2"
   /[A-Z]{3}[–-]\d{2}[–-]I+\s*\([A-Z]\)\/P\d/, // "CEF–26–I (S)/P1 46"
+  /^[A-Z]{3}[–-]\d{2}[–-]I+\b/, // "DET–24–II (L) 71 [ P.T.O.", "ACF-26-II/O ( 49 )", "DET–24–II 80 KC25"
   /^\[?\s*P\.\s*T\.\s*O\.?\s*\]?$/, // "[ P.T.O."
   /^LANGUAGE\s*[-–—]?\s*I{1,2}\s*:/i, // "LANGUAGE – I : ENGLISH"
   /^(IMPORTANT|Directions?)\s*:\s*Candidates should attempt/i,
@@ -135,7 +136,7 @@ export function looksLikeLegacyHindi(text: string): boolean {
 const PASSAGE_DIRECTION =
   /^(?:Directions?\b.*\b(?:passage|poem|extract|stanza|read)\b|(?:Directions?\s*[:\-–]?\s*)?(?:Read|Study)\s+the\s+(?:given\s+|following\s+)?(?:passage|extract|poem|stanza|lines|text)\b)/i;
 const QUESTION = /^(\d{1,3})\.\s*(.*)$/;
-const DIRECTION_TAIL = /^(?:and\s+)?(?:answer the questions|selecting the correct|correct\/most appropriate|by selecting|that follow)|\(Q\.\s*Nos?\./i;
+const DIRECTION_TAIL = /^(?:and\s+)?(?:answer the questions|selecting the correct|(?:the\s+)?correct\/most appropriate|by selecting|that follow)|\(Q\.\s*Nos?\./i;
 
 /** At least three Latin words: an English question, not a Hindi copy's bare number. */
 const hasEnglish = (s: string) => (s.match(/[A-Za-z]{2,}/g) ?? []).length >= 3;
