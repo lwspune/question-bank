@@ -322,8 +322,9 @@ export function splitBooklet(lines: Line[], paper: 1 | 2): Draft[] {
       capturing = false;
       if (!echo && lastInRange[r] && n < lastInRange[r]) runInRange[r]++;
       if (!echo) lastInRange[r] = n;
-      const governs = passage && passage.lines.length && (passage.to === null || n <= passage.to);
-      const contextLines = governs ? [...passage!.lines] : undefined;
+      const open: { lines: string[]; to: number | null } | null = passage;
+      const governs: boolean = !!open && open.lines.length > 0 && (open.to === null || n <= open.to);
+      const contextLines: string[] | undefined = governs && open ? [...open.lines] : undefined;
       if (passage && passage.to !== null && n >= passage.to) passage = null;
       cur = {
         number: n,
