@@ -462,6 +462,30 @@ describe("splitBooklet", () => {
     expect(out[0].stem.endsWith("Choose the correct option.")).toBe(true);
   });
 
+  it("a passage direction that wraps onto a second line keeps that line out of the passage, and reads its range from it", () => {
+    const out = splitBooklet(
+      [
+        L(2, "PART I"),
+        ...run(104, 105, 30),
+        // 2023: the range is on the wrapped line; 2026 (1 March): the tail is "selecting the correct...".
+        L(31, "Directions : Read the passage given below and"),
+        L(31, "answer the questions that follow (Q. Nos. 106 to 107) :"),
+        L(31, "The river ran low that summer."),
+        ...run(106, 108, 31),
+        L(40, "Directions : Read the passage given below and answer the questions that follow (Q. Nos. 121 to 121 ) by"),
+        L(40, "selecting the correct/most appropriate options."),
+        L(40, "For a few days, no one knew where he had gone."),
+        ...run(109, 121, 40),
+      ],
+      1
+    );
+    const by = new Map(out.map((d) => [d.number, d]));
+    expect(by.get(106)!.contextLines).toEqual(["The river ran low that summer."]);
+    expect(by.get(107)!.context).toBe("The river ran low that summer.");
+    expect(by.get(108)!.context).toBeUndefined(); // the range, read from the wrapped line, ended at 107
+    expect(by.get(121)!.contextLines).toEqual(["For a few days, no one knew where he had gone."]);
+  });
+
   it("flags a question whose options it cannot find, rather than inventing them", () => {
     const out = splitBooklet([L(2, "PART I"), L(2, "5. A figure question with options as pictures")], 1);
     expect(out[0].options).toBeNull();

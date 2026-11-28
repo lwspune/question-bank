@@ -134,6 +134,7 @@ export function looksLikeLegacyHindi(text: string): boolean {
 const PASSAGE_DIRECTION =
   /^(?:Directions?\b.*\b(?:passage|poem|extract|stanza|read)\b|(?:Directions?\s*[:\-–]?\s*)?(?:Read|Study)\s+the\s+(?:given\s+|following\s+)?(?:passage|extract|poem|stanza|lines|text)\b)/i;
 const QUESTION = /^(\d{1,3})\.\s*(.*)$/;
+const DIRECTION_TAIL = /^(?:and\s+)?(?:answer the questions|selecting the correct|by selecting|that follow)|\(Q\.\s*Nos?\./i;
 
 /** At least three Latin words: an English question, not a Hindi copy's bare number. */
 const hasEnglish = (s: string) => (s.match(/[A-Za-z]{2,}/g) ?? []).length >= 3;
@@ -337,6 +338,14 @@ export function splitBooklet(lines: Line[], paper: 1 | 2): Draft[] {
       continue;
     }
     if (capturing && passage) {
+      // A direction that wraps: its second line ("answer the questions that
+      // follow (Q. Nos. 106 to 111)", "selecting the correct/most appropriate
+      // options.") is not passage text, and may carry the range.
+      if (!passage.lines.length && DIRECTION_TAIL.test(t)) {
+        const range = t.match(/(\d{2,3})\s*(?:to|-|–)\s*(\d{2,3})/);
+        if (range && passage.to === null) passage.to = Number(range[2]);
+        continue;
+      }
       passage.lines.push(t);
       continue;
     }
