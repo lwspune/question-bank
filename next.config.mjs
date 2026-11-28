@@ -83,6 +83,15 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // 2026-11-28: the cached /browse landing moved to
+        // /browse-start/<country>/<exam> (one copy per country). The old
+        // one-segment address was only ever a rewrite target, so a stray
+        // request for it goes to the page it stood in for.
+        source: "/browse-start/:exam",
+        destination: "/browse",
+        permanent: true,
+      },
+      {
         // 2026-11-24: a plan opens on its Top 10 PYQs, so the list's old
         // address lands on the plan. /top/<chapter> is untouched.
         source: "/homework/:planSlug/top",

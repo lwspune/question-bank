@@ -4,7 +4,7 @@
  * Middleware serves some www requests from a cached copy at another route, by
  * rewrite, so the address bar keeps the original:
  *
- * - bare /browse -> /browse-start/<all|exam>  (lib/questions/browseLandingRoute)
+ * - bare /browse -> /browse-start/<country>/<all|exam>  (lib/questions/browseLandingRoute)
  * - /            -> /home-exam/<exam>          (routeHome, lib/supabase/middleware)
  *
  * On the server usePathname() returns the copy's route; in the browser it can

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import QuietLink from "@/components/QuietLink";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
 import { BookMarked, BookOpen, Compass, FileText, Flame, Library, NotebookPen, Target, Timer } from "lucide-react";
 import { MOST_ASKED } from "@/lib/homework/links";
@@ -33,6 +34,8 @@ type Tab = {
   Icon: typeof BookOpen;
   /** False for a page built fresh per student, so it is not loaded on every page view. */
   prefetch?: false;
+  /** Fetched on touch, hover or focus only (QuietLink): a page built fresh per visit. */
+  quiet?: true;
 };
 
 export default function PrimaryNav({
@@ -49,7 +52,10 @@ export default function PrimaryNav({
   const active = getActiveTab(pathname);
 
   const tabs: Tab[] = [
-    { id: "bank", label: "PYQs", href: bankHref, Icon: Compass },
+    // Quiet since 2026-11-28: with an exam chosen this is /browse?examId=...,
+    // a live render every time, and prefetching it from every page view made
+    // /browse a quarter of all function calls (tests/browse-quiet-links).
+    { id: "bank", label: "PYQs", href: bankHref, Icon: Compass, quiet: true },
     // Guides left this nav for the avatar menu at every width (owner,
     // 2026-11-18): the tabs ran under Ebooks, Classes and Play on a ~1000 px
     // smart board. Signed-out readers reach it from the Footer, as on a phone.
@@ -108,13 +114,14 @@ export default function PrimaryNav({
       aria-label="Primary"
       className="hidden min-w-0 shrink items-center gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:flex [&::-webkit-scrollbar]:hidden"
     >
-      {tabs.map(({ id, label, href, Icon, prefetch }) => {
+      {tabs.map(({ id, label, href, Icon, prefetch, quiet }) => {
         const isActive = active === id;
+        const TabLink = quiet ? QuietLink : Link;
         return (
-          <Link
+          <TabLink
             key={id}
             href={href}
-            prefetch={prefetch}
+            prefetch={quiet ? undefined : prefetch}
             aria-current={isActive ? "page" : undefined}
             aria-label={label}
             className={
@@ -135,7 +142,7 @@ export default function PrimaryNav({
                 there is room (2026-11-18). */}
             <Icon className="hidden h-3.5 w-3.5 shrink-0 2xl:block" aria-hidden />
             <span>{label}</span>
-          </Link>
+          </TabLink>
         );
       })}
     </nav>

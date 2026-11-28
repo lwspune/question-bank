@@ -11,6 +11,7 @@
  */
 import StudyContext from "@/components/StudyContext";
 import Link from "next/link";
+import QuietLink from "@/components/QuietLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Target } from "lucide-react";
@@ -349,10 +350,12 @@ export default async function ChapterQuestionsPage(props: Params) {
               Showing the first {showing} of {questions.totalCount}.
             </p>
             <Button asChild className="mt-3" variant="brand">
-              <Link href={browseHrefFor(landing)}>
+              {/* Quiet (2026-11-28): a filtered /browse is a live render, and
+                  this button was preloaded on every chapter page view. */}
+              <QuietLink href={browseHrefFor(landing)}>
                 See all {questions.totalCount} questions
                 <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Link>
+              </QuietLink>
             </Button>
           </div>
         )}
