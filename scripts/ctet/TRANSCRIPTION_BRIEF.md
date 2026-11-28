@@ -132,6 +132,8 @@ the closing line ("Which of the above are correct ?") in the stem.
 
 **Verbatim, in each language.** Do not correct spelling, grammar, arithmetic or
 facts. If the booklet prints something wrong, keep it and say so in `notes`.
+Keep the booklet's own spacing and punctuation too (a space before `?` or `:`
+stays), even where an example file differs.
 
 - **Do not translate.** Each language is read from its own print. Never fill a
   Hindi field by translating the English, or the reverse. If a spot is
@@ -151,8 +153,12 @@ in one only), transcribe BOTH as printed and add one plain English sentence:
 `"printNote": "The Hindi version says 'five' where the English says 'four'."`
 Do not decide which is right.
 
-**Underlined words**: `\(\underline{\text{not}}\)` in ENGLISH fields; in HINDI
-fields write the word plain, no markup.
+**Underlined words**: `\(\underline{\text{not}}\)` in ENGLISH fields. In the
+Hindi translation of a question (`hi` under an English question) write the word
+plain. **But in the Hindi LANGUAGE parts (`hindi-l1`, `hindi-l2`), where a
+question asks about "the underlined word" (रेखांकित शब्द), mark it:**
+`\(\underline{\text{अच्छे}}\)` (this renders correctly). Bold or italic
+emphasis (not an underline) stays plain everywhere.
 
 **Maths**: LaTeX inside `\( ... \)`: `\(\frac{3}{4}\)`, `\(x^2\)`, `\(\sqrt{49}\)`,
 `\(5 \times 3\)`, `\(60^\circ\)`. Every `\(` needs its `\)`. Plain numbers and
