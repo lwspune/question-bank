@@ -12,6 +12,8 @@ import { tallyDailyAnswers, type DailyTally } from "./adminRoom";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { embeddedName, questionLabel } from "./view";
 import { reactorsByMessage, type ReactionKey } from "./reactions";
+import { readAllPages } from "@/lib/supabase/readAllPages";
+import { readInChunks } from "@/lib/supabase/readInChunks";
 
 function one<T>(x: T | T[]): T {
   return Array.isArray(x) ? x[0] : x;
@@ -274,31 +276,19 @@ export async function loadAdminRoom(db: SupabaseClient, slug: string, before: nu
     for (const p of data ?? []) byId.set(Number(p.id), { name: p.display_name as string, body: p.body as string });
   }
 
-  // Reactions on this page (0298), paged so a busy page never meets the 1,000-row cap.
+  // Reactions on this page (0298): at most 100 message ids (one .in()), paged
+  // past the 1,000-row cap; the reactors' nicknames read in id chunks.
   const reactable = rows.filter((r) => r.author_kind !== "system").map((r) => Number(r.id));
-  const reactionRows: { message_id: number; user_id: string; reaction: string }[] = [];
-  for (let from = 0; reactable.length > 0; from += 1000) {
-    const { data, error } = await db
-      .from("exam_room_reactions")
-      .select("message_id, user_id, reaction")
-      .in("message_id", reactable)
-      .order("created_at")
-      .range(from, from + 999);
-    if (error) throw new Error(`rooms admin reactions: ${error.message}`);
-    reactionRows.push(...((data ?? []) as typeof reactionRows));
-    if (!data || data.length < 1000) break;
-  }
+  const reactionRows = reactable.length
+    ? await readAllPages<{ message_id: number; user_id: string; reaction: string }>((from, to) =>
+        db.from("exam_room_reactions").select("message_id, user_id, reaction").in("message_id", reactable).order("created_at").range(from, to)
+      )
+    : [];
   const reactorIds = [...new Set(reactionRows.map((r) => r.user_id))];
-  const nicknames = new Map<string, string>();
-  for (let i = 0; i < reactorIds.length; i += 200) {
-    const { data, error } = await db
-      .from("exam_room_members")
-      .select("user_id, display_name")
-      .eq("exam_slug", slug)
-      .in("user_id", reactorIds.slice(i, i + 200));
-    if (error) throw new Error(`rooms admin reactors: ${error.message}`);
-    for (const m of data ?? []) nicknames.set(m.user_id as string, m.display_name as string);
-  }
+  const memberRows = await readInChunks<{ user_id: string; display_name: string }>(reactorIds, (ids, from, to) =>
+    db.from("exam_room_members").select("user_id, display_name").eq("exam_slug", slug).in("user_id", ids).range(from, to)
+  );
+  const nicknames = new Map(memberRows.map((m) => [m.user_id, m.display_name]));
 
   const studentIds = [
     ...new Set([...rows.filter((r) => r.author_kind === "student" && r.user_id).map((r) => r.user_id as string), ...reactorIds]),
