@@ -206,7 +206,10 @@ the PDF's own text, which the program already holds for each question (the
 `contextLines` in your drafts). Retyping long published passages can get your
 output blocked, and a band that stops half-way loses everything after it. If a
 draft has NO `contextLines` for a passage question, say so in `notes` and still
-write `"@draft"`; do not retype it.
+write `"@draft"`; do not retype it. **Decide from the page which questions a
+passage governs**: where the printed direction gives no question range, the
+drafts' `contextLines` run on past the passage's real end (onto the pedagogy
+questions that follow); those questions get NO context.
 
 **HINDI language passages** (`hindi-l1`, `hindi-l2`): there is no usable text
 layer, so type the passage once into `hi.context` on the FIRST question it
