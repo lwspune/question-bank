@@ -12,6 +12,10 @@
  * No live connection (phase 1): an open room asks for new messages while the
  * tab is visible, every 6 seconds while messages flow and every 20 once quiet
  * (lib/rooms/poll). Closing the window stops it.
+ *
+ * Reactions (0298): press and hold a message, or tap its smiley, for six
+ * reactions; the counts sit under the bubble and each poll refreshes those of
+ * the last 50 messages (lib/rooms/reactions).
  */
 import {
   useCallback,
@@ -19,6 +23,8 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 import { toast } from "sonner";
 import {
@@ -33,6 +39,7 @@ import {
   Pin,
   Send,
   ShieldCheck,
+  SmilePlus,
   X,
 } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
@@ -45,6 +52,7 @@ import {
   reportMessage,
   joinRoom,
   leaveRoom,
+  reactToMessage,
   renameInRoom,
   sendMessage,
   type RoomsListResponse,
@@ -59,6 +67,16 @@ import type { RoomMessageView, RoomQuestionView } from "@/lib/rooms/view";
 import type { RoomListItem } from "@/lib/rooms/list";
 import { groupRoomItems, systemLineText } from "@/lib/rooms/systemLines";
 import type { RoomReportReason } from "@/lib/rooms/validate";
+import {
+  REACTIONS,
+  applyMyReaction,
+  mergeReactions,
+  nextReaction,
+  reactionOf,
+  reactionWindowIds,
+  type ReactionKey,
+  type ReactionView,
+} from "@/lib/rooms/reactions";
 
 const WINDOW =
   "fixed inset-0 z-50 flex h-[100dvh] w-full flex-col overflow-hidden bg-background sm:inset-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:left-4 sm:top-4 sm:h-auto sm:w-[28rem] sm:max-w-[calc(100vw-2rem)] sm:rounded-2xl sm:border sm:border-border sm:shadow-[0_28px_64px_-24px_rgb(15_29_74/0.55)] motion-safe:sm:animate-in motion-safe:sm:fade-in motion-safe:sm:slide-in-from-bottom-4 motion-safe:sm:duration-200";
@@ -684,6 +702,8 @@ function RoomChat({
   const [showPinned, setShowPinned] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [reporting, setReporting] = useState<number | null>(null);
+  // The message whose reaction row is open (0298).
+  const [picking, setPicking] = useState<number | null>(null);
   const [asking, setAsking] = useState<number | null>(null);
   const [replyTo, setReplyTo] = useState<RoomMessageView | null>(null);
   const [text, setText] = useState("");
@@ -698,6 +718,14 @@ function RoomChat({
   const listRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const atBottomRef = useRef(true);
+  // What the poll reads (its loop outlives each render), and the messages
+  // whose reaction is still being saved, so a poll that started before the
+  // save cannot put the old count back.
+  const messagesRef = useRef<RoomMessageView[]>([]);
+  const savingReactionRef = useRef<Set<number>>(new Set());
+  useEffect(() => {
+    messagesRef.current = messages ?? [];
+  }, [messages]);
 
   // Open at the newest message and stay there while the chat grows: the first
   // page drawing in, question cards, maths and pictures finishing a moment
@@ -744,10 +772,23 @@ function RoomChat({
       if (stopped) return;
       if (document.visibilityState === "visible" && lastIdRef.current > 0) {
         try {
-          const page = await fetchPage(slug, { after: lastIdRef.current });
+          const page = await fetchPage(
+            slug,
+            { after: lastIdRef.current },
+            reactionWindowIds(messagesRef.current),
+          );
           if (page.messages.length) lastNewAt = Date.now();
           absorb(page.messages);
           setPinned(page.pinned);
+          const fresh = page.reactions;
+          if (fresh) {
+            const ids = fresh.ids.filter(
+              (id) => !savingReactionRef.current.has(id),
+            );
+            setMessages((prev) =>
+              prev ? mergeReactions(prev, ids, fresh.byId) : prev,
+            );
+          }
         } catch {
           // A missed poll is retried on the next one.
         }
@@ -825,6 +866,29 @@ function RoomChat({
       toast.error(errorText(err));
     } finally {
       setAsking(null);
+    }
+  }
+
+  // One reaction per message: the count changes at once, the server's count
+  // replaces it, and a refusal puts it back with the reason.
+  async function react(m: RoomMessageView, tapped: ReactionKey) {
+    setPicking(null);
+    const before = m.reactions;
+    const next = nextReaction(before, tapped);
+    const setFor = (list: ReactionView[]) =>
+      setMessages((prev) =>
+        (prev ?? []).map((x) => (x.id === m.id ? { ...x, reactions: list } : x)),
+      );
+    setFor(applyMyReaction(before, next));
+    savingReactionRef.current.add(m.id);
+    try {
+      const r = await reactToMessage(slug, m.id, next);
+      setFor(r.reactions);
+    } catch (err) {
+      setFor(before);
+      toast.error(errorText(err));
+    } finally {
+      savingReactionRef.current.delete(m.id);
     }
   }
 
@@ -1143,7 +1207,20 @@ function RoomChat({
                 onSelect={() => {
                   setSelected((s) => (s === m.id ? null : m.id));
                   setReporting(null);
+                  setPicking(null);
                 }}
+                picking={picking === m.id}
+                onPickToggle={() => {
+                  setPicking((p) => (p === m.id ? null : m.id));
+                  setSelected(null);
+                  setReporting(null);
+                }}
+                onPickOpen={() => {
+                  setPicking(m.id);
+                  setSelected(null);
+                  setReporting(null);
+                }}
+                onReact={(key) => react(m, key)}
                 reporting={reporting === m.id}
                 asking={asking === m.id}
                 onReply={() => {
@@ -1251,42 +1328,199 @@ function LinkedText({ body }: { body: string }) {
   );
 }
 
+/** Press and hold on a touch screen (0298): opens the reaction row, as in WhatsApp. */
+function useLongPress(onLongPress: () => void) {
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fired = useRef(false);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const clear = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => clear, []);
+  return {
+    onPointerDown: (e: ReactPointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      fired.current = false;
+      start.current = { x: e.clientX, y: e.clientY };
+      clear();
+      timer.current = setTimeout(() => {
+        fired.current = true;
+        onLongPress();
+      }, 450);
+    },
+    // A scroll is not a press: moving more than a few pixels cancels it.
+    onPointerMove: (e: ReactPointerEvent) => {
+      const s = start.current;
+      if (s && Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10) clear();
+    },
+    onPointerUp: clear,
+    onPointerCancel: clear,
+    onContextMenu: (e: ReactMouseEvent) => {
+      if (fired.current) e.preventDefault();
+    },
+  };
+}
+
+const REACT_BUTTON =
+  "inline-flex h-7 w-7 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+/** The six reactions, in a row above the message's reaction counts. */
+function ReactionPicker({
+  current,
+  onPick,
+  onClose,
+  alignEnd,
+}: {
+  current: ReactionKey | null;
+  onPick: (key: ReactionKey) => void;
+  onClose: () => void;
+  alignEnd: boolean;
+}) {
+  const first = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    first.current?.focus();
+  }, []);
+  return (
+    <div
+      role="group"
+      aria-label="Pick a reaction"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onClose();
+      }}
+      className={`${alignEnd ? "ml-auto" : "ml-10"} flex w-fit items-center gap-0.5 rounded-full border border-border bg-card px-1.5 py-1 shadow-md`}
+    >
+      {REACTIONS.map((r, i) => (
+        <button
+          key={r.key}
+          ref={i === 0 ? first : undefined}
+          type="button"
+          onClick={() => onPick(r.key)}
+          aria-label={
+            current === r.key ? `Take away your ${r.label}` : `React with ${r.label}`
+          }
+          aria-pressed={current === r.key}
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-xl leading-none hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-transform motion-safe:hover:scale-110 ${current === r.key ? "bg-brand/15" : ""}`}
+        >
+          <span aria-hidden>{r.emoji}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The counts under a bubble; tapping one reacts with it, or takes yours away. */
+function ReactionChips({
+  reactions,
+  onReact,
+  alignEnd,
+}: {
+  reactions: ReactionView[];
+  onReact: (key: ReactionKey) => void;
+  alignEnd: boolean;
+}) {
+  if (reactions.length === 0) return null;
+  return (
+    <div className={`${alignEnd ? "justify-end" : "ml-10"} flex flex-wrap gap-1`}>
+      {reactions.map((r) => {
+        const { emoji, label } = reactionOf(r.key);
+        return (
+          <button
+            key={r.key}
+            type="button"
+            onClick={() => onReact(r.key)}
+            aria-pressed={r.mine}
+            aria-label={`${label}, ${r.count}${r.mine ? ", including yours. Tap to take yours away" : ". Tap to react with it"}`}
+            className={`inline-flex h-7 items-center gap-1 rounded-full border px-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${r.mine ? "border-brand bg-brand/10 text-brand-accent" : "border-border bg-card text-foreground hover:bg-muted"}`}
+          >
+            <span aria-hidden className="text-sm leading-none">
+              {emoji}
+            </span>
+            {r.count}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function MessageBubble({
   m,
   slug,
   selected,
   reporting,
   asking,
+  picking,
   onSelect,
   onReply,
   onAskV,
   onReportOpen,
   onReport,
   onAnswered,
+  onPickToggle,
+  onPickOpen,
+  onReact,
 }: {
   m: RoomMessageView;
   slug: string;
   selected: boolean;
   reporting: boolean;
   asking: boolean;
+  picking: boolean;
   onSelect: () => void;
   onReply: () => void;
   onAskV: () => void;
   onReportOpen: () => void;
   onReport: (reason: RoomReportReason) => void;
   onAnswered: (messageId: number, question: RoomQuestionView) => void;
+  onPickToggle: () => void;
+  onPickOpen: () => void;
+  onReact: (key: ReactionKey) => void;
 }) {
   const time = TIME.format(new Date(m.at));
+  const press = useLongPress(onPickOpen);
+  const mine = m.reactions.find((r) => r.mine)?.key ?? null;
+  const who = m.own ? "your" : m.kind === "v" ? "V's" : `${m.name}'s`;
+  const smiley = (onBrand: boolean) => (
+    <button
+      type="button"
+      onClick={onPickToggle}
+      aria-expanded={picking}
+      aria-label={`React to ${who} message`}
+      className={`${REACT_BUTTON} ${onBrand ? "text-brand-foreground/90 hover:bg-white/15" : "text-muted-foreground hover:bg-muted"}`}
+    >
+      <SmilePlus className="h-4 w-4" aria-hidden />
+    </button>
+  );
+  const picker = picking && (
+    <ReactionPicker
+      current={mine}
+      onPick={onReact}
+      onClose={onPickToggle}
+      alignEnd={m.own}
+    />
+  );
+
   if (m.own) {
     return (
-      <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-brand-foreground">
-        {m.replyTo && (
-          <p className="mb-1 border-l-2 border-white/60 pl-2 text-xs opacity-90">
-            {m.replyTo.name}: {m.replyTo.snippet}
-          </p>
-        )}
-        <p className="whitespace-pre-wrap break-words text-sm">{m.body}</p>
-        <p className="mt-0.5 text-right text-[11px] opacity-90">{time}</p>
+      <div className="ml-auto w-fit max-w-[80%] space-y-1">
+        <div
+          {...press}
+          className="rounded-2xl rounded-br-md bg-brand px-3 py-2 text-brand-foreground"
+        >
+          {m.replyTo && (
+            <p className="mb-1 border-l-2 border-white/60 pl-2 text-xs opacity-90">
+              {m.replyTo.name}: {m.replyTo.snippet}
+            </p>
+          )}
+          <p className="whitespace-pre-wrap break-words text-sm">{m.body}</p>
+          <div className="mt-0.5 flex items-center justify-end gap-1">
+            <span className="text-[11px] opacity-90">{time}</span>
+            {smiley(true)}
+          </div>
+        </div>
+        {picker}
+        <ReactionChips reactions={m.reactions} onReact={onReact} alignEnd />
       </div>
     );
   }
@@ -1319,7 +1553,10 @@ function MessageBubble({
     <div className="max-w-[92%] space-y-1.5">
       <div className="flex items-end gap-2">
         {avatar}
-        <div className="min-w-0 rounded-2xl rounded-bl-md bg-card px-3 py-2 shadow-sm">
+        <div
+          {...press}
+          className="min-w-0 rounded-2xl rounded-bl-md bg-card px-3 py-2 shadow-sm"
+        >
           <p className="flex items-center gap-1 text-xs font-semibold text-brand-accent">
             {m.kind === "v" ? "V · tutor" : m.name}
             {m.kind === "team" && (
@@ -1368,8 +1605,9 @@ function MessageBubble({
               onAnswered={onAnswered}
             />
           )}
-          <div className="mt-0.5 flex items-center justify-end gap-2">
+          <div className="mt-0.5 flex items-center justify-end gap-1">
             <span className="text-[11px] text-muted-foreground">{time}</span>
+            {smiley(false)}
             {m.kind !== "team" && (
               <button
                 type="button"
@@ -1384,6 +1622,8 @@ function MessageBubble({
           </div>
         </div>
       </div>
+      <ReactionChips reactions={m.reactions} onReact={onReact} alignEnd={false} />
+      {picker}
       {(selected || asking) && !reporting && (
         <div className="ml-10 flex flex-wrap gap-1.5">
           <button type="button" onClick={onReply} className={CHIP}>

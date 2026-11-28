@@ -3,12 +3,14 @@
  * - roomErrorOf: a guard trigger's `exam_room:<key>` (migration 0289) becomes
  *   one plain line and a status; anything else is a 500.
  * - parseRoomPost / parseRoomReport / parseRoomAnswer / parseRoomAskV: request bodies.
+ * - parseRoomReact / parseReactionIds: a reaction tap and a poll's id list (0298).
  * - toMessageView: what the window gets. Never the author's user id, never
  *   is_correct before the student answered; "own" and "V already replied" flags.
  */
 import { describe, it, expect } from "vitest";
 import { roomErrorOf } from "@/lib/rooms/errors";
-import { parseRoomPost, parseRoomReport, parseRoomAnswer, parseRoomAskV } from "@/lib/rooms/validate";
+import { parseRoomPost, parseRoomReport, parseRoomAnswer, parseRoomAskV, parseRoomReact } from "@/lib/rooms/validate";
+import { parseReactionIds } from "@/lib/rooms/reactions";
 import { toMessageView, questionLabel, embeddedName, type RoomMessageRow } from "@/lib/rooms/view";
 import { nextPollDelay, badgeCacheFresh, isNearEnd } from "@/lib/rooms/poll";
 
@@ -125,6 +127,39 @@ describe("toMessageView", () => {
   it("never shows a picture on a student message, whatever the row says", () => {
     const odd = { ...row, image_path: "circles/cbse-12/abc.png", image_alt: "x" };
     expect(toMessageView(odd, { viewerId: "u-2", repliedByV: new Set(), byId: new Map(), supabaseUrl: "https://x.supabase.co" }).image).toBeNull();
+  });
+
+  it("carries the message's reaction counts (0298), and none when it has none", () => {
+    const counts = [{ key: "like" as const, count: 2, mine: true }];
+    const v = toMessageView(row, { viewerId: "u-2", repliedByV: new Set(), byId: new Map(), reactions: new Map([[10, counts]]) });
+    expect(v.reactions).toEqual(counts);
+    expect(toMessageView(row, { viewerId: "u-2", repliedByV: new Set(), byId: new Map() }).reactions).toEqual([]);
+  });
+});
+
+describe("parseRoomReact (0298)", () => {
+  it("takes one of the six words or null, nothing else", () => {
+    expect(parseRoomReact({ messageId: 4, reaction: "love" })).toEqual({ ok: true, value: { messageId: 4, reaction: "love" } });
+    expect(parseRoomReact({ messageId: 4, reaction: null })).toEqual({ ok: true, value: { messageId: 4, reaction: null } });
+    expect(parseRoomReact({ messageId: 4, reaction: "👍" }).ok).toBe(false);
+    expect(parseRoomReact({ messageId: 4, reaction: "angry" }).ok).toBe(false);
+    expect(parseRoomReact({ messageId: -1, reaction: "like" }).ok).toBe(false);
+  });
+});
+
+describe("reaction refusals (0298)", () => {
+  it("say plainly why a reaction was refused", () => {
+    expect(roomErrorOf("exam_room:react_target")).toEqual({ status: 400, error: "You can't react to that." });
+    expect(roomErrorOf("exam_room:react_limit")?.status).toBe(429);
+  });
+});
+
+describe("parseReactionIds (0298)", () => {
+  it("reads a poll's comma list of ids, capped, and ignores junk", () => {
+    expect(parseReactionIds("3,4,5")).toEqual([3, 4, 5]);
+    expect(parseReactionIds("3,x,-2,4")).toEqual([3, 4]);
+    expect(parseReactionIds(null)).toEqual([]);
+    expect(parseReactionIds(Array.from({ length: 80 }, (_, i) => i + 1).join(","))).toHaveLength(60);
   });
 });
 

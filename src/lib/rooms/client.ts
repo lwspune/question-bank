@@ -5,6 +5,7 @@
 import type { RoomListItem } from "./list";
 import type { RoomMessageView, RoomQuestionView } from "./view";
 import type { RoomReportReason } from "./validate";
+import type { ReactionKey, ReactionView } from "./reactions";
 
 export type RoomSummaryView = RoomListItem & { last: { name: string; body: string; at: string } | null };
 export type RoomsListResponse = {
@@ -17,7 +18,14 @@ export type RoomsListResponse = {
   waiting: number;
   hiddenUntil: string | null;
 };
-export type RoomPage = { messages: RoomMessageView[]; pinned: RoomMessageView | null; hasMore: boolean; nickname: string };
+export type RoomPage = {
+  messages: RoomMessageView[];
+  pinned: RoomMessageView | null;
+  hasMore: boolean;
+  nickname: string;
+  /** On a poll that named its messages (0298): their fresh reaction counts. */
+  reactions: { ids: number[]; byId: Record<number, ReactionView[]> } | null;
+};
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -52,13 +60,17 @@ export const setRoomsButton = (mode: "show" | "2h" | "off") =>
     keepalive: true,
   });
 
-export const fetchPage = (slug: string, cursor: { after?: number; before?: number } = {}) => {
-  const qs = cursor.after ? `?after=${cursor.after}` : cursor.before ? `?before=${cursor.before}` : "";
+export const fetchPage = (slug: string, cursor: { after?: number; before?: number } = {}, reactionIds: readonly number[] = []) => {
+  const rids = cursor.after && reactionIds.length ? `&rids=${reactionIds.join(",")}` : "";
+  const qs = cursor.after ? `?after=${cursor.after}${rids}` : cursor.before ? `?before=${cursor.before}` : "";
   return call<RoomPage>(`${base(slug)}/messages${qs}`);
 };
 
 export const sendMessage = (slug: string, body: string, replyTo: number | null) =>
   call<{ message: RoomMessageView }>(`${base(slug)}/messages`, { method: "POST", body: JSON.stringify({ body, replyTo }) });
+
+export const reactToMessage = (slug: string, messageId: number, reaction: ReactionKey | null) =>
+  call<{ reactions: ReactionView[] }>(`${base(slug)}/react`, { method: "PUT", body: JSON.stringify({ messageId, reaction }) });
 
 export const reportMessage = (slug: string, messageId: number, reason: RoomReportReason) =>
   call<{ ok: true }>(`${base(slug)}/report`, { method: "POST", body: JSON.stringify({ messageId, reason }) });

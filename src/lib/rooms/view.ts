@@ -5,6 +5,7 @@
  */
 import { plainPreview } from "./list";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
+import type { ReactionView } from "./reactions";
 
 /** A system line's kind (migration 0291): a first join, or a daily-question answer. */
 export type RoomSystemEvent = "joined" | "answered";
@@ -51,6 +52,8 @@ export type RoomMessageView = {
   question: RoomQuestionView | null;
   /** A team post's picture (0295). Never on a student, V or system message. */
   image: { url: string; alt: string } | null;
+  /** Counts under the bubble, busiest first (0298). Never who reacted. */
+  reactions: ReactionView[];
 };
 
 const SNIPPET = 60;
@@ -83,6 +86,8 @@ export function toMessageView(
     question?: RoomQuestionView | null;
     /** For a picture's public address. */
     supabaseUrl?: string;
+    /** Reaction counts by message id (lib/rooms/reactions tallyReactions). */
+    reactions?: ReadonlyMap<number, ReactionView[]>;
   }
 ): RoomMessageView {
   const parent = row.reply_to != null ? ctx.byId.get(row.reply_to) : undefined;
@@ -102,5 +107,6 @@ export function toMessageView(
       row.author_kind === "team" && row.image_path && row.image_alt
         ? { url: publicImageUrl(ctx.supabaseUrl ?? "", row.image_path), alt: row.image_alt }
         : null,
+    reactions: ctx.reactions?.get(row.id) ?? [],
   };
 }
