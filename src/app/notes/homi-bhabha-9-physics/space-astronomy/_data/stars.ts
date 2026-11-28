@@ -6,7 +6,7 @@ export const HB9_SA_STARS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The Sun is the nearest star and shines by fusing hydrogen into helium; a star's colour shows its temperature, its mass decides whether it ends as a white dwarf, a neutron star or a black hole, and every moon belongs to one planet.",
   whyItMatters:
-    "Nine questions in the bank, two EASY, six MODERATE and one HARD. Three are about the Sun and the colour of stars (the hottest colour, the nearest star, how fusion makes helium in the Sun's core), three about how stars end and how dense they are (a red giant, a white dwarf, a neutron star), and three ask which planet a moon belongs to, the HARD one among them.",
+    "Ten questions in the bank, two EASY, seven MODERATE and one HARD. Three are about the Sun and the colour of stars (the hottest colour, the nearest star, how fusion makes helium in the Sun's core), three about how stars end and how dense they are (a red giant, a white dwarf, a neutron star), and three ask which planet a moon belongs to, the HARD one among them. The 2026 paper adds why helium forms in the Sun's core.",
   concepts: [
     {
       kind: "reference" as const,

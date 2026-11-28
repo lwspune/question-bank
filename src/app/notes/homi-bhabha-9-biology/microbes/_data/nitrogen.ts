@@ -6,7 +6,7 @@ export const HB9_MC_NITROGEN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Rhizobium, Azotobacter and blue-green algae fix nitrogen from the air; Nitrosomonas and Nitrobacter turn it into nitrates, Pseudomonas returns it to the air, and putrefying bacteria break down the dead.",
   whyItMatters:
-    "Four questions in the bank, three MODERATE and one HARD. Three are odd-one-out questions: which microbe does not fix nitrogen (Pseudomonas, putrefying bacteria, Nitrosomonas). One asks what a farmer gains from Rhizobium inoculation. Know each microbe's one job in the nitrogen cycle and all four fall.",
+    "Five questions in the bank, four MODERATE and one HARD. Three are odd-one-out questions: which microbe does not fix nitrogen (Pseudomonas, putrefying bacteria, Nitrosomonas). One asks what a farmer gains from Rhizobium inoculation, and one (2026) places Rhizobium, E. coli, Lactobacillus and Azotobacter on a chart of microbes. Know each microbe's one job and all five fall.",
   concepts: [
     {
       kind: "reference" as const,

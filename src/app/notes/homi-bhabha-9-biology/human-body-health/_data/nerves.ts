@@ -6,7 +6,7 @@ export const HB9_HB_NERVES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Neurons pass messages across synapses with acetylcholine; the brain's cerebrum, cerebellum and medulla each control different work; and the ear turns sound into nerve signals in the cochlea.",
   whyItMatters:
-    "Ten questions in the bank, four EASY, five MODERATE and one HARD. Four are about nerves (the synapse, acetylcholine, the autonomic system, the number of cranial nerves), three about parts of the brain (the right side, the medulla and its pyramids) and three about the ear and the tongue.",
+    "Twelve questions in the bank, five EASY, six MODERATE and one HARD. Four are about nerves (the synapse, acetylcholine, the autonomic system, the number of cranial nerves), four about parts of the brain (the right side, the medulla and its pyramids, the jobs of the medulla) and four about the ear and the tongue (in 2026, the part of the ear that turns sound into nerve signals).",
   concepts: [
     {
       kind: "reference" as const,

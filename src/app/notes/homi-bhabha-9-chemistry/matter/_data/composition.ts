@@ -6,7 +6,7 @@ export const HB9_MN_COMPOSITION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "An element has one kind of atom, a compound joins elements in a fixed ratio with new properties, and a mixture keeps the properties of its parts; mixtures range from true solutions through colloids to suspensions.",
   whyItMatters:
-    "Six questions in the bank, one EASY and five MODERATE. Three ask what makes a compound, a complex compound or a heterogeneous mixture; three are about solutions and colloids: dental amalgam as a solution, the Tyndall effect, and matching smoke, soap froth and milk to their type of colloid.",
+    "Seven questions in the bank, two EASY and five MODERATE. Three ask what makes a compound, a complex compound or a heterogeneous mixture; four are about solutions and colloids, including (in 2026) telling a solution, a colloid and a suspension apart from a table: dental amalgam as a solution, the Tyndall effect, and matching smoke, soap froth and milk to their type of colloid.",
   concepts: [
     {
       kind: "reference" as const,

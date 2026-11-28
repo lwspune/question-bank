@@ -21,12 +21,12 @@ const plan: ReshapePlan = {
   chapter: "Chemical Reactions",
   order: [T.types, T.equations, T.redox],
   byPrefix: {
-    [T.types]: ["b99afe87", "3e7534c6", "52904e6b", "8f78f92d", "3a0db9b1", "8d6a623e", "8d5e7a1d"],
+    [T.types]: ["33dc9dff", "2259cce5", "b99afe87", "3e7534c6", "52904e6b", "8f78f92d", "3a0db9b1", "8d6a623e", "8d5e7a1d"],
     [T.equations]: ["cf860b75", "c7958104", "58417ecb", "b41c2673", "b4a90bdc", "d1f77db2"],
-    [T.redox]: ["f9f5ca89", "b38b4f52", "093e4126", "24aacebd", "eb5e527d", "8a088f1f", "0e5b8947", "b1d47701"],
+    [T.redox]: ["8af47762", "f9f5ca89", "b38b4f52", "093e4126", "24aacebd", "eb5e527d", "8a088f1f", "0e5b8947", "b1d47701"],
   },
-  expected: { [T.types]: 7, [T.equations]: 6, [T.redox]: 8 },
-  total: 21,
+  expected: { [T.types]: 9, [T.equations]: 6, [T.redox]: 9 },
+  total: 24,
 };
 
 export default plan;

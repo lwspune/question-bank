@@ -6,7 +6,7 @@ export const HB9_EP_PERIODIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Elements are metals, non-metals or metalloids; the modern periodic table arranges them by atomic number in 7 periods and 18 groups, with atoms getting smaller across a period and each group sharing its properties.",
   whyItMatters:
-    "Seven questions in the bank, four EASY and three MODERATE. Three sort elements into metals, non-metals and metalloids or use the acidic nature of non-metal oxides; two compare atomic size across a period; two are about groups: why group 17 is called the halogens, and which noble gases fill a sodium vapour lamp.",
+    "Eight questions in the bank, five EASY and three MODERATE. Three sort elements into metals, non-metals and metalloids or use the acidic nature of non-metal oxides; two compare atomic size across a period; two are about groups: why group 17 is called the halogens, and which noble gases fill a sodium vapour lamp. The 2026 paper adds the group, period and block of an element with configuration 2, 8, 8, 2.",
   concepts: [
     {
       kind: "reference" as const,

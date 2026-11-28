@@ -23,13 +23,13 @@ const plan: ReshapePlan = {
   chapter: "Light",
   order: [T.plane, T.spherical, T.concave, T.refraction],
   byPrefix: {
-    [T.plane]: ["d301a77f", "ab03032e", "5335881d", "dba0e47a", "2d830b72", "3fbd4085", "5160389e", "7f981a22"],
-    [T.spherical]: ["4ea6f096", "6b971172", "cb266ed0", "c704a054", "16cc54df", "21affb7d", "a79acb26", "bd983b17"],
+    [T.plane]: ["a7fcd4d0", "d301a77f", "ab03032e", "5335881d", "dba0e47a", "2d830b72", "3fbd4085", "5160389e", "7f981a22"],
+    [T.spherical]: ["522f76eb", "7e31fa83", "de799a74", "4ea6f096", "6b971172", "cb266ed0", "c704a054", "16cc54df", "21affb7d", "a79acb26", "bd983b17"],
     [T.concave]: ["34a56215", "5b3a10cc", "a77640b5", "59d477c4", "e69028f5", "e41a4975"],
-    [T.refraction]: ["128cc929", "479491b4", "84b5e134", "af1530bb", "2285ad2c"],
+    [T.refraction]: ["134e8b64", "128cc929", "479491b4", "84b5e134", "af1530bb", "2285ad2c"],
   },
-  expected: { [T.plane]: 8, [T.spherical]: 8, [T.concave]: 6, [T.refraction]: 5 },
-  total: 27,
+  expected: { [T.plane]: 9, [T.spherical]: 11, [T.concave]: 6, [T.refraction]: 6 },
+  total: 32,
 };
 
 export default plan;

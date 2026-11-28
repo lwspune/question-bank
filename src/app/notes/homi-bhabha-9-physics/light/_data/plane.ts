@@ -6,7 +6,7 @@ export const HB9_LI_PLANE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Light reflects with the angle of reflection equal to the angle of incidence, both measured from the normal; a plane mirror gives an erect, same-size, laterally inverted virtual image as far behind it as the object is in front, and two mirrors at an angle θ give 360/θ − 1 images.",
   whyItMatters:
-    "Eight questions in the bank, one EASY, four MODERATE and three HARD. Four test the laws of reflection: an angle of reflection, true statements about diffused reflection, the laws for every kind of mirror, and the image of a word in a tilted mirror. The other four put two or three mirrors together: the formula for the number of images, the triangle formed by an object and its two images (asked twice, with mirrors at 90° and at 120°), and a closed triangle of mirrors.",
+    "Nine questions in the bank, two EASY, four MODERATE and three HARD. Four test the laws of reflection: an angle of reflection, true statements about diffused reflection, the laws for every kind of mirror, and the image of a word in a tilted mirror. The other four put two or three mirrors together: the formula for the number of images, the triangle formed by an object and its two images (asked twice, with mirrors at 90° and at 120°), and a closed triangle of mirrors. The 2026 paper adds why a dusty mirror gives a blurred image.",
   concepts: [
     {
       kind: "formula" as const,

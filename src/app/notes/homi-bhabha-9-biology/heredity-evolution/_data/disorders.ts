@@ -6,7 +6,7 @@ export const HB9_HV_DISORDERS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A chromosomal disorder comes from one chromosome too many or too few (Down, Turner, Klinefelter syndromes); a mitochondrial disorder comes from faulty mitochondrial DNA and passes only from the mother.",
   whyItMatters:
-    "Eight questions in the bank, one EASY and seven MODERATE. Five ask the chromosome set of a syndrome: Klinefelter is 44 + XXY, Turner 44 + X, Down an extra chromosome 21, and which pair has 47. Three ask which disorders pass only from the mother, one of them by naming Leber hereditary optic neuropathy.",
+    "Nine questions in the bank, one EASY, seven MODERATE and one HARD. Five ask the chromosome set of a syndrome: Klinefelter is 44 + XXY, Turner 44 + X, Down an extra chromosome 21, and which pair has 47. Three ask which disorders pass only from the mother, one of them by naming Leber hereditary optic neuropathy. The 2026 paper adds a group of polygenic disorders.",
   concepts: [
     {
       kind: "reference" as const,
