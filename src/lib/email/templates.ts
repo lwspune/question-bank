@@ -634,6 +634,84 @@ ${stepsHtml}
   };
 }
 
+// ─── The answer-key email (2026-11-28) ──────────────────────────────────────
+
+export type AnswerKeyEmailInput = {
+  name: string;
+  unsubscribeToken: string;
+  clickToken?: string;
+  /** The mock of the same paper, linked so a student can see where they went wrong. */
+  mockSlug: string;
+};
+
+/**
+ * The Homi Bhabha 2026-27 Std IX answer key, sent with the PDF attached
+ * (scripts/email/send-answer-key.ts). It says plainly that it is not MSTA's key,
+ * which was not out when it went: a student must not take it for the official one.
+ */
+export function buildAnswerKeyEmail(input: AnswerKeyEmailInput): BuiltEmail {
+  const { name, unsubscribeToken, clickToken, mockSlug } = input;
+  const who = greetingName(name);
+  const unsubUrl = `${SITE_URL}/unsubscribe/${unsubscribeToken}`;
+  const oneClickUrl = `${SITE_URL}/api/unsubscribe/${unsubscribeToken}`;
+  const mockUrl = ctaHref(`/mock/${mockSlug}`, clickToken);
+
+  const subject = "Homi Bhabha 2026-27 Std IX: answer key";
+  const lines = {
+    lead: "The answer key for the Homi Bhabha Std IX paper held on 28 November 2026 is attached as a PDF.",
+    official:
+      "This is not the official key. MSTA has not published its key yet, so PYQ Vault worked these answers out independently. Check them against MSTA's key when it comes out.",
+    flagged: "Questions 36, 62, 71 and 89 have a problem as printed. The notes at the end of the PDF explain each one.",
+    mock: "Want to see where each mark went? Take the same paper again as a timed mock, with a worked solution for every question:",
+    reply: "Reply to this email if an answer looks wrong. A person reads every reply.",
+  };
+
+  const text = [
+    who ? `Hi ${who},` : "Hi,",
+    "",
+    lines.lead,
+    "",
+    lines.official,
+    "",
+    lines.flagged,
+    "",
+    `${lines.mock} ${mockUrl}`,
+    "",
+    lines.reply,
+    "",
+    BRAND,
+    "",
+    "---",
+    `Don't want these? Unsubscribe: ${unsubUrl}`,
+  ].join("\n");
+
+  const html = `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:520px;margin:0 auto;color:${INK};line-height:1.55">
+  <p style="margin:0 0 16px">${who ? `Hi ${escapeHtml(who)},` : "Hi,"}</p>
+  <p style="margin:0 0 16px">${escapeHtml(lines.lead)}</p>
+  <p style="margin:0 0 16px;background:#fff7e0;border:1px solid #e6b800;border-radius:6px;padding:10px 12px">${escapeHtml(lines.official)}</p>
+  <p style="margin:0 0 16px">${escapeHtml(lines.flagged)}</p>
+  <p style="margin:0 0 10px">${escapeHtml(lines.mock)}</p>
+  <p style="margin:0 0 24px"><a href="${mockUrl}" style="background:${ACCENT};color:#fff;text-decoration:none;padding:9px 16px;border-radius:6px;display:inline-block;font-weight:600;font-size:14px">Take the 2026 paper as a mock</a></p>
+  <p style="margin:0 0 24px;color:${MUTED};font-size:14px">${escapeHtml(lines.reply)}</p>
+  <p style="margin:0 0 24px">${BRAND}</p>
+  <hr style="border:none;border-top:1px solid #e2e8f0;margin:0 0 12px">
+  <p style="margin:0;color:#94a3b8;font-size:12px">
+    Don&#39;t want these? <a href="${unsubUrl}" style="color:#94a3b8">Unsubscribe</a>.
+  </p>
+</div>`;
+
+  return {
+    subject,
+    text,
+    html,
+    replyTo: REPLY_TO,
+    headers: {
+      "List-Unsubscribe": `<${oneClickUrl}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+  };
+}
+
 // ─── The intl welcome (2026-11-11) ──────────────────────────────────────────
 
 /** The intl site's public name (app/intl/page.tsx, IntlFooter). */
