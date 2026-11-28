@@ -91,6 +91,8 @@ export type Draft = {
   stem: string;
   options: string[] | null;
   context?: string;
+  /** The passage as printed, line by line: a poem's line breaks come from here. */
+  contextLines?: string[];
   issues: string[];
 };
 
@@ -177,7 +179,12 @@ const rangeOf = (n: number) => (n <= 30 ? 0 : n <= 90 ? 1 : n <= 120 ? 2 : 3);
  */
 function splitOptions(body: string): { stem: string; options: string[] | null } {
   const marks = [...body.matchAll(/\(([1-4])\)/g)].map((m) => ({ n: Number(m[1]), at: m.index!, len: m[0].length }));
-  for (let i = marks.length - 1; i >= 0; i--) {
+  // Every complete run with text is a candidate. The Hindi copy's run keeps the
+  // Latin letters of its words ("A R A R"), so the run with the most English
+  // words wins; on a tie, the later run (statement lists come before options).
+  const words = (s: string) => (s.match(/[A-Za-z]{2,}/g) ?? []).length;
+  let best: { stem: string; options: string[]; score: number } | null = null;
+  for (let i = 0; i < marks.length; i++) {
     if (marks[i].n !== 1) continue;
     const seq = [marks[i]];
     let j = i + 1;
@@ -185,11 +192,16 @@ function splitOptions(body: string): { stem: string; options: string[] | null } 
     if (seq.length < 4) continue;
     // Option 4 ends where the next (1) begins (a trailing bare run), or at the end.
     const end = marks.slice(j).find((m) => m.n === 1)?.at;
-    const options = seq.map((m, k) => body.slice(m.at + m.len, k < 3 ? seq[k + 1].at : end).replace(/\s+/g, " ").trim());
+    // An option is soft-wrapped text: a hard break inside it starts something
+    // else (the Hindi copy's leftover "(A) : (R) :"), so it ends there.
+    const options = seq.map((m, k) =>
+      body.slice(m.at + m.len, k < 3 ? seq[k + 1].at : end).split("\n")[0].replace(/\s+/g, " ").trim()
+    );
     if (options.filter((o) => o.length > 0).length < 3) continue;
-    return { stem: body.slice(0, seq[0].at).trim(), options };
+    const score = options.reduce((t, o) => t + words(o), 0);
+    if (!best || score >= best.score) best = { stem: body.slice(0, seq[0].at).trim(), options, score };
   }
-  return { stem: body.trim(), options: null };
+  return best ? { stem: best.stem, options: best.options } : { stem: body.trim(), options: null };
 }
 
 /**
@@ -209,7 +221,7 @@ export function joinLines(lines: string[]): string {
 }
 
 export function splitBooklet(lines: Line[], paper: 1 | 2): Draft[] {
-  type Open = { number: number; page: number; lines: string[]; run: number; context?: string };
+  type Open = { number: number; page: number; lines: string[]; run: number; context?: string; contextLines?: string[] };
   const out: Draft[] = [];
   let lastAccepted = 0;
   const lastInRange = [0, 0, 0, 0];
@@ -244,7 +256,7 @@ export function splitBooklet(lines: Line[], paper: 1 | 2): Draft[] {
       page: cur.page,
       stem: stem.replace(/[ \t]+/g, " ").replace(/\n /g, "\n").trim(),
       options,
-      ...(cur.context ? { context: cur.context } : {}),
+      ...(cur.context ? { context: cur.context, contextLines: cur.contextLines } : {}),
       issues,
     });
     cur = null;
@@ -310,9 +322,16 @@ export function splitBooklet(lines: Line[], paper: 1 | 2): Draft[] {
       capturing = false;
       if (!echo && lastInRange[r] && n < lastInRange[r]) runInRange[r]++;
       if (!echo) lastInRange[r] = n;
-      const context = passage && passage.lines.length && (passage.to === null || n <= passage.to) ? joinLines(passage.lines) : undefined;
+      const governs = passage && passage.lines.length && (passage.to === null || n <= passage.to);
+      const contextLines = governs ? [...passage!.lines] : undefined;
       if (passage && passage.to !== null && n >= passage.to) passage = null;
-      cur = { number: n, page: p, lines: m[2] ? [m[2]] : [], run: runInRange[r], ...(context ? { context } : {}) };
+      cur = {
+        number: n,
+        page: p,
+        lines: m[2] ? [m[2]] : [],
+        run: runInRange[r],
+        ...(contextLines ? { context: joinLines(contextLines), contextLines } : {}),
+      };
       if (echo) cur = { ...cur, lines: [] };
       continue;
     }

@@ -252,6 +252,8 @@ describe("splitBooklet", () => {
     expect(by.get(91)!.context).toBe("The cage-bird sang of freedom. It never flew.");
     expect(by.get(92)!.context).toBe("The cage-bird sang of freedom. It never flew.");
     expect(by.get(93)!.context).toBeUndefined();
+    // The printed lines too, so a poem can keep its line breaks without anyone retyping it.
+    expect(by.get(91)!.contextLines).toEqual(["The cage-bird sang of freedom.", "It never flew."]);
   });
 
   it("does not mistake the cover's 'Part–I : Child Development...' line for the PART I header", () => {
@@ -429,6 +431,35 @@ describe("splitBooklet", () => {
       [121, "english-l2"],
       [122, "english-l2"],
     ]);
+  });
+
+  it("takes the English options over the Hindi copy's leftover Latin letters ('A R A R')", () => {
+    const out = splitBooklet(
+      [
+        L(2, "PART I"),
+        L(2, "3. Read the following statements :"),
+        L(2, "Assertion (A) : Speech depends on physical development."),
+        L(2, "Reason (R) : Emotional development is related to physical growth."),
+        L(2, "Choose the correct option."),
+        L(2, "(1) Both A and R are true and R is the correct explanation of A."),
+        L(2, "(2) Both A and R are true but R is not the correct explanation of A."),
+        L(2, "(3) A is true but R is false."),
+        L(2, "(4) Both A and R are false."),
+        L(2, "(A) : (R) :"),
+        L(2, "(1) A R A R"),
+        L(2, "(2) A R A R"),
+        L(2, "(3) A R"),
+        L(2, "(4) A R"),
+      ],
+      1
+    );
+    expect(out[0].options).toEqual([
+      "Both A and R are true and R is the correct explanation of A.",
+      "Both A and R are true but R is not the correct explanation of A.",
+      "A is true but R is false.",
+      "Both A and R are false.",
+    ]);
+    expect(out[0].stem.endsWith("Choose the correct option.")).toBe(true);
   });
 
   it("flags a question whose options it cannot find, rather than inventing them", () => {
