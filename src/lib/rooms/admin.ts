@@ -11,6 +11,7 @@ import { getExamBySlug } from "@/lib/exam/examContext";
 import { tallyDailyAnswers, type DailyTally } from "./adminRoom";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { embeddedName, questionLabel } from "./view";
+import { reactorsByMessage, type ReactionKey } from "./reactions";
 
 function one<T>(x: T | T[]): T {
   return Array.isArray(x) ? x[0] : x;
@@ -201,6 +202,8 @@ export type AdminRoomMessage = {
   replyTo: { name: string; body: string } | null;
   /** A team post's picture (0295). */
   image: { url: string; alt: string } | null;
+  /** Who gave each reaction (0298): nickname and email. Staff only. */
+  reactions: { key: ReactionKey; people: string[] }[];
 };
 
 export type AdminRoomDetail = {
@@ -271,7 +274,35 @@ export async function loadAdminRoom(db: SupabaseClient, slug: string, before: nu
     for (const p of data ?? []) byId.set(Number(p.id), { name: p.display_name as string, body: p.body as string });
   }
 
-  const studentIds = [...new Set(rows.filter((r) => r.author_kind === "student" && r.user_id).map((r) => r.user_id as string))];
+  // Reactions on this page (0298), paged so a busy page never meets the 1,000-row cap.
+  const reactable = rows.filter((r) => r.author_kind !== "system").map((r) => Number(r.id));
+  const reactionRows: { message_id: number; user_id: string; reaction: string }[] = [];
+  for (let from = 0; reactable.length > 0; from += 1000) {
+    const { data, error } = await db
+      .from("exam_room_reactions")
+      .select("message_id, user_id, reaction")
+      .in("message_id", reactable)
+      .order("created_at")
+      .range(from, from + 999);
+    if (error) throw new Error(`rooms admin reactions: ${error.message}`);
+    reactionRows.push(...((data ?? []) as typeof reactionRows));
+    if (!data || data.length < 1000) break;
+  }
+  const reactorIds = [...new Set(reactionRows.map((r) => r.user_id))];
+  const nicknames = new Map<string, string>();
+  for (let i = 0; i < reactorIds.length; i += 200) {
+    const { data, error } = await db
+      .from("exam_room_members")
+      .select("user_id, display_name")
+      .eq("exam_slug", slug)
+      .in("user_id", reactorIds.slice(i, i + 200));
+    if (error) throw new Error(`rooms admin reactors: ${error.message}`);
+    for (const m of data ?? []) nicknames.set(m.user_id as string, m.display_name as string);
+  }
+
+  const studentIds = [
+    ...new Set([...rows.filter((r) => r.author_kind === "student" && r.user_id).map((r) => r.user_id as string), ...reactorIds]),
+  ];
   const emails = new Map<string, string | null>();
   await Promise.all(
     studentIds.map(async (id) => {
@@ -279,6 +310,12 @@ export async function loadAdminRoom(db: SupabaseClient, slug: string, before: nu
       emails.set(id, data.user?.email ?? null);
     })
   );
+
+  // A student who left keeps their reaction; they show as "left the circle".
+  const reactors = reactorsByMessage(reactionRows, (id) => {
+    const email = emails.get(id);
+    return `${nicknames.get(id) ?? "left the circle"}${email ? ` (${email})` : ""}`;
+  });
 
   const messages: AdminRoomMessage[] = rows.map((r) => ({
     id: Number(r.id),
@@ -294,6 +331,7 @@ export async function loadAdminRoom(db: SupabaseClient, slug: string, before: nu
     image: r.image_path && r.image_alt ? { url: publicImageUrl(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "", r.image_path), alt: r.image_alt } : null,
     pinned: r.pinned,
     replyTo: r.reply_to != null ? byId.get(Number(r.reply_to)) ?? null : null,
+    reactions: reactors.get(Number(r.id)) ?? [],
   }));
 
   let daily: AdminRoomDetail["daily"] = null;

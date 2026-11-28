@@ -1731,6 +1731,35 @@ export type Database = {
           },
         ]
       }
+      exam_room_reactions: {
+        Row: {
+          created_at: string
+          message_id: number
+          reaction: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          message_id: number
+          reaction: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          message_id?: number
+          reaction?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_room_reactions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "exam_room_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exam_room_reports: {
         Row: {
           created_at: string
@@ -6317,6 +6346,19 @@ export type Database = {
         Args: never
         Returns: {
           exam_slug: string
+        }[]
+      }
+      exam_room_reaction_counts: {
+        Args: {
+          p_exam_slug: string
+          p_message_ids: number[]
+          p_user_id: string
+        }
+        Returns: {
+          message_id: number
+          mine: boolean
+          n: number
+          reaction: string
         }[]
       }
       exam_room_summaries: {

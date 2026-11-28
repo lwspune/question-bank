@@ -2,7 +2,8 @@
  * /api/rooms/[slug]/messages (migration 0289).
  *
  * GET  ?after=<id>   new messages since the last one the window has (polling,
- *                    only while a room is open and the tab is visible)
+ *                    only while a room is open and the tab is visible);
+ *                    &rids=1,2,3 also returns those messages' reaction counts (0298)
  *      ?before=<id>  an older page
  *      (none)        the latest page, with the pinned question
  * POST { body, replyTo? }  a student's message: lib/rooms/text refuses phone
@@ -13,6 +14,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { loadMessages, postMessage } from "@/lib/rooms/server";
 import { checkRoomText } from "@/lib/rooms/text";
 import { parseRoomPost } from "@/lib/rooms/validate";
+import { parseReactionIds } from "@/lib/rooms/reactions";
 import { dbErrorResponse, readJson, roomRoute } from "@/lib/rooms/route";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +28,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   // Polling every few seconds while open: a generous hourly cap.
   return roomRoute(params, { limitKey: "room-read", perHour: 1500 }, async ({ db, user, slug }) => {
     const sp = request.nextUrl.searchParams;
-    const page = await loadMessages(db, user.id, slug, { after: cursor(sp.get("after")), before: cursor(sp.get("before")) });
+    const after = cursor(sp.get("after"));
+    const page = await loadMessages(db, user.id, slug, { after, before: cursor(sp.get("before")) }, after ? parseReactionIds(sp.get("rids")) : []);
     return NextResponse.json({ ok: true, ...page }, { headers: { "Cache-Control": "private, no-store" } });
   });
 }

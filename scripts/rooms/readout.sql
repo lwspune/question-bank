@@ -84,3 +84,28 @@ other_days as (
 select 'joiners' as grp, count(*) as students, round(avg(active_days), 2) as avg_return_days from joiner_days
 union all
 select 'matched non-joiners', count(*), round(avg(active_days), 2) from other_days;
+
+-- 4. Reactions (migration 0298): per day, how many students reacted and to
+--    whose messages. The question it answers: do students who never post still
+--    take part by reacting, and which posts (team, V, students) draw them.
+with staff as (
+  select user_id from public.platform_admins
+  union select user_id from public.org_members
+)
+select (x.created_at at time zone 'Asia/Kolkata')::date as day,
+       count(*) as reactions,
+       count(distinct x.user_id) as students_reacting,
+       count(distinct x.user_id) filter (
+         where not exists (
+           select 1 from public.exam_room_messages p
+            where p.user_id = x.user_id and p.author_kind = 'student'
+         )
+       ) as reacting_never_posted,
+       count(*) filter (where m.author_kind = 'team') as on_team,
+       count(*) filter (where m.author_kind = 'v') as on_v,
+       count(*) filter (where m.author_kind = 'student') as on_students
+  from public.exam_room_reactions x
+  join public.exam_room_messages m on m.id = x.message_id
+ where x.user_id not in (select user_id from staff)
+ group by 1
+ order by 1;

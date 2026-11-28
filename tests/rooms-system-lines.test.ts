@@ -23,6 +23,7 @@ function msg(over: Partial<RoomMessageView>): RoomMessageView {
     canAskV: true,
     question: null,
     image: null,
+    reactions: [],
     ...over,
   };
 }

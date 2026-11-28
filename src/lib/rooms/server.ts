@@ -13,6 +13,7 @@ import { loadStoredGuess } from "@/lib/profile/examGuessServer";
 import { checkNickname } from "./nickname";
 import { embeddedName, questionLabel, toMessageView, type RoomMessageRow, type RoomMessageView, type RoomQuestionView } from "./view";
 import type { RoomReportReason } from "./validate";
+import { tallyReactions, type ReactionKey, type ReactionView } from "./reactions";
 
 export const ROOM_PAGE = 50;
 
@@ -259,16 +260,28 @@ async function loadQuestions(
   return out;
 }
 
-async function viewsOf(db: SupabaseClient, userId: string, rows: RoomMessageRow[]): Promise<RoomMessageView[]> {
+/**
+ * Reaction counts for these messages of one circle (0298), aggregated in
+ * Postgres: at most 6 rows a message, so never near the 1,000-row cap.
+ */
+async function reactionCounts(db: SupabaseClient, userId: string, slug: string, ids: readonly number[]): Promise<Map<number, ReactionView[]>> {
+  if (ids.length === 0) return new Map();
+  const { data, error } = await db.rpc("exam_room_reaction_counts", { p_exam_slug: slug, p_message_ids: [...ids], p_user_id: userId });
+  if (error) throw new Error(`rooms reactions: ${error.message}`);
+  return tallyReactions((data ?? []) as { message_id: number; reaction: string; n: number; mine: boolean }[]);
+}
+
+async function viewsOf(db: SupabaseClient, userId: string, slug: string, rows: RoomMessageRow[]): Promise<RoomMessageView[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
   const missingParents = [...new Set(rows.map((r) => r.reply_to).filter((id): id is number => id != null && !ids.includes(id)))];
-  const [vReplies, parents, questions] = await Promise.all([
+  const [vReplies, parents, questions, reactions] = await Promise.all([
     db.from("exam_room_messages").select("reply_to").eq("author_kind", "v").in("reply_to", ids),
     missingParents.length
       ? db.from("exam_room_messages").select("id, display_name, body").in("id", missingParents).is("hidden_at", null)
       : Promise.resolve({ data: [], error: null }),
     loadQuestions(db, userId, rows),
+    reactionCounts(db, userId, slug, rows.filter((r) => r.author_kind !== "system").map((r) => r.id)),
   ]);
   if (vReplies.error) throw new Error(`rooms v replies: ${vReplies.error.message}`);
   if (parents.error) throw new Error(`rooms parents: ${parents.error.message}`);
@@ -276,7 +289,7 @@ async function viewsOf(db: SupabaseClient, userId: string, rows: RoomMessageRow[
   for (const r of rows) byId.set(r.id, r);
   for (const p of (parents.data ?? []) as { id: number; display_name: string; body: string }[]) byId.set(Number(p.id), p);
   const repliedByV = new Set((vReplies.data ?? []).map((v) => Number(v.reply_to)));
-  return rows.map((r) => toMessageView(r, { viewerId: userId, repliedByV, byId, question: questions.get(r.id) ?? null, supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL }));
+  return rows.map((r) => toMessageView(r, { viewerId: userId, repliedByV, byId, question: questions.get(r.id) ?? null, supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL, reactions }));
 }
 
 function normalise(rows: unknown[] | null): RoomMessageRow[] {
@@ -286,13 +299,22 @@ function normalise(rows: unknown[] | null): RoomMessageRow[] {
 /**
  * The room's latest page (no cursor), the messages after `after` (polling), or
  * an older page before `before`. Oldest first. Marks what it returns as read.
+ * A poll also names the messages it shows (`reactionIds`, lib/rooms/reactions
+ * reactionWindowIds) and gets their fresh reaction counts back (0298).
  */
 export async function loadMessages(
   db: SupabaseClient,
   userId: string,
   slug: string,
-  cursor: { after?: number | null; before?: number | null }
-): Promise<{ messages: RoomMessageView[]; pinned: RoomMessageView | null; hasMore: boolean; nickname: string }> {
+  cursor: { after?: number | null; before?: number | null },
+  reactionIds: readonly number[] = []
+): Promise<{
+  messages: RoomMessageView[];
+  pinned: RoomMessageView | null;
+  hasMore: boolean;
+  nickname: string;
+  reactions: { ids: number[]; byId: Record<number, ReactionView[]> } | null;
+}> {
   const member = await requireMember(db, userId, slug);
   let q = db.from("exam_room_messages").select(MESSAGE_COLUMNS).eq("exam_slug", slug).is("hidden_at", null);
   if (cursor.after) q = q.gt("id", cursor.after);
@@ -308,7 +330,10 @@ export async function loadMessages(
   const pinRow = pinRes.data ? normalise([pinRes.data])[0] : null;
   const pinInPage = pinRow ? rows.some((r) => r.id === pinRow.id) : false;
 
-  const views = await viewsOf(db, userId, pinRow && !pinInPage ? [...rows, pinRow] : rows);
+  const [views, polled] = await Promise.all([
+    viewsOf(db, userId, slug, pinRow && !pinInPage ? [...rows, pinRow] : rows),
+    reactionIds.length ? reactionCounts(db, userId, slug, reactionIds) : Promise.resolve(null),
+  ]);
   const pinned = pinRow ? views.find((v) => v.id === pinRow.id) ?? null : null;
   const messages = pinRow && !pinInPage ? views.filter((v) => v.id !== pinRow.id) : views;
 
@@ -322,7 +347,13 @@ export async function loadMessages(
       .lt("last_read_id", maxId);
     if (readErr) console.error("rooms mark read failed:", readErr.message);
   }
-  return { messages, pinned, hasMore, nickname: member.displayName };
+  return {
+    messages,
+    pinned,
+    hasMore,
+    nickname: member.displayName,
+    reactions: polled ? { ids: [...reactionIds], byId: Object.fromEntries(polled) } : null,
+  };
 }
 
 export async function postMessage(
@@ -349,7 +380,7 @@ export async function postMessage(
     .select(MESSAGE_COLUMNS)
     .single();
   if (error) return { dbError: error.message };
-  const [view] = await viewsOf(db, userId, normalise([data]));
+  const [view] = await viewsOf(db, userId, slug, normalise([data]));
   return { view };
 }
 
@@ -437,6 +468,32 @@ export async function postVReply(
     .select(MESSAGE_COLUMNS)
     .single();
   if (error) return { dbError: error.message };
-  const [view] = await viewsOf(db, userId, normalise([data]));
+  const [view] = await viewsOf(db, userId, slug, normalise([data]));
   return { view };
+}
+
+/**
+ * Set or take away the student's reaction on a message (0298): one per
+ * student per message, so a new one replaces the old. The guard trigger holds
+ * member, mute, open circle, no grey line and the daily cap; this checks the
+ * message is in this circle. Returns the message's counts after the change.
+ */
+export async function reactToMessage(
+  db: SupabaseClient,
+  userId: string,
+  slug: string,
+  messageId: number,
+  reaction: ReactionKey | null
+): Promise<{ dbError: string } | { reactions: ReactionView[] }> {
+  await requireMember(db, userId, slug);
+  const target = await messageInRoom(db, slug, messageId);
+  if (target.author_kind === "system") throw new RoomAccessError("You can't react to that.", 400);
+  const { error } = reaction
+    ? await db
+        .from("exam_room_reactions")
+        .upsert({ message_id: messageId, user_id: userId, reaction }, { onConflict: "message_id,user_id" })
+    : await db.from("exam_room_reactions").delete().eq("message_id", messageId).eq("user_id", userId);
+  if (error) return { dbError: error.message };
+  const counts = await reactionCounts(db, userId, slug, [messageId]);
+  return { reactions: counts.get(messageId) ?? [] };
 }

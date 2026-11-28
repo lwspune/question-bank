@@ -17,6 +17,8 @@ const LINES: Record<string, RoomError> = {
   system: { status: 400, error: "That line can't be reported." },
   reply_target: { status: 400, error: "You can't reply to that." },
   bad_option: { status: 400, error: "That answer doesn't belong to this question." },
+  react_target: { status: 400, error: "You can't react to that." },
+  react_limit: { status: 429, error: "You've reached today's reaction limit. Try again tomorrow." },
 };
 
 export function roomErrorOf(message: string | null | undefined): RoomError | null {
