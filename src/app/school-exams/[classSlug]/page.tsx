@@ -27,6 +27,7 @@ import {
 } from "@/lib/schoolExams/select";
 import ClassPicker from "../_components/ClassPicker";
 import ExamCard from "../_components/ExamCard";
+import { promotedCalculator } from "@/lib/scoreCalc/score";
 
 export const revalidate = 86400;
 export const dynamicParams = false;
@@ -111,6 +112,7 @@ export default async function SchoolExamsClassPage({ params }: { params: Promise
                     exam={e}
                     ourLink={ourExamLink(e)}
                     nextLine={e.registrySlug ? nextTestLine(e, nextSitting(e.registrySlug, now, calendar)) : null}
+                    scoreHref={scoreHrefFor(e.registrySlug, now)}
                   />
                 ))}
               </div>
@@ -137,4 +139,10 @@ export default async function SchoolExamsClassPage({ params }: { params: Promise
       <Footer />
     </>
   );
+}
+
+/** This exam's score calculator while it is offered (Homi Bhabha, until results). */
+function scoreHrefFor(registrySlug: string | undefined, now: Date): string | null {
+  const calc = registrySlug ? promotedCalculator([registrySlug], now) : null;
+  return calc ? `/score-calculator/${calc.slug}` : null;
 }
