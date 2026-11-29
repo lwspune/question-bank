@@ -180,6 +180,19 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      # The built server chunks, so what fills them can be measured module by module offline
+      # (run 6: 50 MB sits in hash-named chunks the build map cannot see into).
+      - name: Keep the server chunks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-chunks
+          path: |
+            .open-next/server-functions/default/.next/server/chunks/
+            .open-next/server-functions/default/.next/server/app/
+          retention-days: 3
+          if-no-files-found: warn
+
       - name: No locked-setting placeholder in the built Worker
         run: |
           if grep -rlF "[SENSITIVE]" .open-next; then
