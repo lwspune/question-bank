@@ -10,7 +10,9 @@
  *   `## Heading` · `### Subheading` · paragraphs (blank-line separated) ·
  *   `- ` bullets · `1. ` numbered steps · `> ` a note box · GFM pipe tables ·
  *   `[words](/path)` or `[words](https://...)` links · and, inside any text,
- *   the bank's own **bold**, *italic* and \( maths \).
+ *   the bank's own **bold**, *italic* and \( maths \) ·
+ *   `[[Count my score]](/path)` alone on its line: a button (2026-11-29), and
+ *   only to a page on this site, so a button never sends a reader elsewhere.
  * There is no raw HTML: every block becomes a React element, so a body can
  * never put a script or a style on the page.
  *
@@ -149,6 +151,7 @@ export type ArticleBlock =
   | { kind: "ul"; items: Inline[][] }
   | { kind: "ol"; items: Inline[][] }
   | { kind: "note"; inlines: Inline[] }
+  | { kind: "button"; text: string; href: string }
   // Cells are runs like a paragraph's, so a link in a cell is a link (2026-11-16: it printed as raw markdown).
   | { kind: "table"; headers: Inline[][]; rows: Inline[][][] };
 
@@ -158,6 +161,18 @@ export function headingId(text: string): string {
 
 const BULLET_RE = /^[-*]\s+(.*)$/;
 const NUMBERED_RE = /^\d+[.)]\s+(.*)$/;
+
+/** A whole line `[[words]](href)`. The href may hold one level of brackets, as LINK_RE's does. */
+const BUTTON_LINE_RE = /^\[\[([^[\]\n]+)\]\]\(((?:[^()\s]|\([^()\s]*\))+)\)$/;
+/** `[[words]](` anywhere: a button written inside a sentence prints as raw markdown, so validation names it. */
+const BUTTON_ANYWHERE_RE = /\[\[[^[\]\n]+\]\]\(/;
+const BUTTON_TEXT_MAX = 40;
+
+/** A button goes only to a page on this site. */
+function buttonHrefOk(href: string): boolean {
+  const c = checkHref(href);
+  return c.ok && !c.external;
+}
 
 export function parseArticleBody(body: string): ArticleBlock[] {
   const lines = body.replace(/\r\n?/g, "\n").split("\n");
@@ -214,6 +229,15 @@ export function parseArticleBody(body: string): ArticleBlock[] {
     if (h) {
       flush();
       heading(h[1] === "##" ? "h2" : "h3", h[2].trim());
+      continue;
+    }
+
+    const button = BUTTON_LINE_RE.exec(line);
+    if (button) {
+      flush();
+      const text = button[1].trim();
+      if (buttonHrefOk(button[2])) blocks.push({ kind: "button", text, href: button[2] });
+      else blocks.push({ kind: "p", inlines: [{ kind: "text", text }] });
       continue;
     }
 
@@ -306,6 +330,17 @@ export function validateArticle(a: ArticleInput): string[] {
   if (lines.some((l) => /^#\s/.test(l.trim()))) add("No # heading in the body: the title is the page's only top heading. Use ## heading.");
   if (!lines.some((l) => /^##\s/.test(l.trim()))) add("The body needs at least one ## heading.");
   if (lines.some((l) => /^#{4,}\s/.test(l.trim()))) add("Use only ## heading and ### heading.");
+  for (const l of lines) {
+    const line = l.trim();
+    const button = BUTTON_LINE_RE.exec(line);
+    if (button) {
+      if (!buttonHrefOk(button[2])) add(`Bad button link "${button[2]}": a button goes only to a page on this site (/score-calculator/...).`);
+      const n = button[1].trim().length;
+      if (n < 2 || n > BUTTON_TEXT_MAX) add(`The button "${button[1].trim()}" must be 2-${BUTTON_TEXT_MAX} characters (it is ${n}).`);
+    } else if (BUTTON_ANYWHERE_RE.test(line)) {
+      add("A button [[words]](/path) must be on its own line, not inside a sentence.");
+    }
+  }
   const { masked, unmask } = maskMathZones(a.body);
   for (const m of masked.matchAll(LINK_RE)) {
     const href = unmask(m[2]);

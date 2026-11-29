@@ -9,8 +9,10 @@
  * Typography matches the code posts (src/app/blog/_posts/<slug>/content.tsx).
  */
 import Link from "next/link";
-import { ExternalLink, Info } from "lucide-react";
+import { ArrowRight, ExternalLink, Info } from "lucide-react";
 import { StaticKatexRenderer } from "@/components/math/StaticMath";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { parseArticleBody, type Inline } from "@/lib/blog/articleBody";
 import type { ArticleSource } from "@/lib/blog/articleBody";
 import { checkHref } from "@/lib/blog/articleBody";
@@ -112,6 +114,23 @@ export default function ArticleBody({ body }: { body: string }) {
                   <Inlines runs={b.inlines} />
                 </p>
               </div>
+            );
+          case "button":
+            // The one action the post wants: full width on a phone, 44 px tall to tap.
+            return (
+              <p key={i} className="mt-6">
+                <Link
+                  href={b.href}
+                  prefetch={false}
+                  className={cn(
+                    buttonVariants({ variant: "brand", size: "wrap" }),
+                    "min-h-11 w-full justify-center text-center text-base font-semibold sm:w-auto sm:px-6"
+                  )}
+                >
+                  {b.text}
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                </Link>
+              </p>
             );
           case "table":
             return (
