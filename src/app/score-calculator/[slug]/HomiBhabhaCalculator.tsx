@@ -11,6 +11,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ChevronDown, Loader2, MessageCircle, Pencil, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,9 +35,14 @@ import {
 } from "@/lib/scoreCalc/homiBhabha";
 import type { HbQuestionView } from "@/lib/scoreCalc/homiBhabhaServer";
 import type { Score } from "@/lib/scoreCalc/score";
+import type { Standing } from "@/lib/scoreCalc/standing";
+import OthersScored from "./OthersScored";
 
 const CALC = "homi-bhabha";
 const STORE_KEY = `score-calc:${HB_SITTING.sitting}:answers`;
+/** Set before "Sign in to compare": back from sign-in, the saved answers are checked again at once. */
+const RECHECK_KEY = `score-calc:${HB_SITTING.sitting}:recheck`;
+const PAGE = `/score-calculator/${CALC}`;
 const LABELS: HbLabel[] = ["A", "B", "C", "D"];
 const GROUPS = [0, 1, 2, 3, 4];
 const PER_GROUP = 20;
@@ -51,6 +57,9 @@ type Result = {
   blank: number[];
   grace: number[];
   questions: HbQuestionView[];
+  signedIn: boolean;
+  /** How others scored (migration 0302); null signed out or when the read failed. */
+  standing: Standing | null;
 };
 
 const empty = (): (HbLabel | null)[] => Array.from({ length: 100 }, () => null);
@@ -65,37 +74,43 @@ export default function HomiBhabhaCalculator({ practiceHref, notesHref }: { prac
   const [clearArmed, setClearArmed] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const restored = useRef(false);
+  const router = useRouter();
 
-  // Answers kept on this phone from an earlier visit come back.
+  // Answers kept on this phone from an earlier visit come back. Back from
+  // "Sign in to compare", they are checked again at once.
   useEffect(() => {
     try {
       const kept = localStorage.getItem(STORE_KEY);
       const parsed = kept ? parseAnswers(kept) : null;
       if (parsed?.ok) setAnswers(parsed.answers);
+      if (sessionStorage.getItem(RECHECK_KEY)) {
+        sessionStorage.removeItem(RECHECK_KEY);
+        if (parsed?.ok) void check(parsed.answers);
+      }
     } catch {
       /* storage blocked: start empty */
     }
-    restored.current = true;
   }, []);
 
-  useEffect(() => {
-    if (!restored.current) return;
+  // Saved only when the student changes an answer, never from an effect: an
+  // effect that saved on every change wrote the empty starting grid over the
+  // saved answers before they came back (React runs effects twice in
+  // development, and the second run then restored the blank copy).
+  function save(next: (HbLabel | null)[]) {
+    setAnswers(next);
     try {
-      localStorage.setItem(STORE_KEY, encodeAnswers(answers));
+      localStorage.setItem(STORE_KEY, encodeAnswers(next));
     } catch {
       /* storage blocked: the answers live only in this tab */
     }
-  }, [answers]);
+  }
 
   const answered = answers.filter((a) => a !== null).length;
 
   function pick(n: number, label: HbLabel) {
-    setAnswers((prev) => {
-      const next = [...prev];
-      next[n - 1] = prev[n - 1] === label ? null : label;
-      return next;
-    });
+    const next = [...answers];
+    next[n - 1] = answers[n - 1] === label ? null : label;
+    save(next);
   }
 
   function clearAll() {
@@ -103,21 +118,21 @@ export default function HomiBhabhaCalculator({ practiceHref, notesHref }: { prac
       setClearArmed(true);
       return;
     }
-    setAnswers(empty());
+    save(empty());
     setResult(null);
     setClearArmed(false);
     setGroup(0);
     toast.success("All answers cleared.");
   }
 
-  async function check() {
+  async function check(sheet: (HbLabel | null)[] = answers) {
     setBusy(true);
     setError(null);
     try {
       const res = await fetch("/api/score/homi-bhabha", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ answers: encodeAnswers(answers) }),
+        body: JSON.stringify({ answers: encodeAnswers(sheet) }),
       });
       const data = await res.json().catch(() => null);
       if (!data?.ok) {
@@ -128,13 +143,15 @@ export default function HomiBhabhaCalculator({ practiceHref, notesHref }: { prac
         return;
       }
       setResult({
-        answers,
+        answers: sheet,
         keyBy: data.keyBy,
         score: data.score,
         wrong: data.wrong,
         blank: data.blank,
         grace: data.grace,
         questions: data.questions,
+        signedIn: data.signedIn === true,
+        standing: data.standing ?? null,
       });
       toast.success("Your score is ready.");
       trackFunnel("score_calc_check", { calc: CALC, outcome: "scored" });
@@ -146,6 +163,16 @@ export default function HomiBhabhaCalculator({ practiceHref, notesHref }: { prac
     } finally {
       setBusy(false);
     }
+  }
+
+  function signInToCompare() {
+    try {
+      sessionStorage.setItem(RECHECK_KEY, "1");
+    } catch {
+      /* storage blocked: they tap Check my score again after signing in */
+    }
+    trackFunnel("score_calc_compare", { calc: CALC, outcome: "signin" });
+    router.push(`/login?next=${encodeURIComponent(PAGE)}`);
   }
 
   function editAnswers() {
@@ -242,7 +269,7 @@ export default function HomiBhabhaCalculator({ practiceHref, notesHref }: { prac
       </div>
 
       <div className="sticky bottom-0 z-10 -mx-4 border-t bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
-        <Button className="w-full" size="lg" onClick={check} disabled={busy}>
+        <Button className="w-full" size="lg" onClick={() => check()} disabled={busy}>
           {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
           {busy ? "Marking your answers" : "Check my score"}
         </Button>
@@ -262,6 +289,7 @@ export default function HomiBhabhaCalculator({ practiceHref, notesHref }: { prac
             result={result}
             onShare={share}
             onEdit={editAnswers}
+            onSignIn={signInToCompare}
             practiceHref={practiceHref}
             notesHref={notesHref}
           />
@@ -275,12 +303,14 @@ function ResultView({
   result,
   onShare,
   onEdit,
+  onSignIn,
   practiceHref,
   notesHref,
 }: {
   result: Result;
   onShare: (via: "share" | "whatsapp") => void;
   onEdit: () => void;
+  onSignIn: () => void;
   practiceHref: string;
   notesHref: string;
 }) {
@@ -374,6 +404,14 @@ function ResultView({
         <Pencil className="h-4 w-4" aria-hidden />
         Change my answers
       </Button>
+
+      <OthersScored
+        signedIn={result.signedIn}
+        standing={result.standing}
+        total={score.total}
+        max={score.max}
+        onSignIn={onSignIn}
+      />
 
       {toReview.length > 0 && (
         <div className="flex flex-col gap-3">

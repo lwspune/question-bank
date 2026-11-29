@@ -32,6 +32,11 @@ describe("scoreInsights", () => {
     ]);
   });
 
+  it("says nothing when no subject scored: being even at zero is not 'well done'", () => {
+    expect(insights({ physics: [0, 0, 25], chemistry: [0, 0, 25], maths: [0, 0, 25] })).toEqual([]);
+    expect(insights({ physics: [0, 25, 0], chemistry: [0, 25, 0], maths: [0, 25, 0] })).toEqual([]);
+  });
+
   it("says something kind and true when every subject is close", () => {
     expect(insights({ physics: [24, 0, 1], chemistry: [24, 0, 1], maths: [24, 0, 1] })).toEqual([
       "Even across all three subjects. Well done.",

@@ -251,6 +251,8 @@ export const FUNNEL_EVENTS = [
   "score_calc_share",
   /** "Tell me when the key is out" was tapped; props: calc, outcome ("saved" | "signin"). */
   "score_calc_alert",
+  /** "Sign in to compare with how others scored" was tapped under a score (migration 0302); props: calc, outcome ("signin"). */
+  "score_calc_compare",
   /**
    * The header's Play button was tapped (2026-11-16); prop: from (the section
    * the visitor was in). The way in to /play, the games hub (2026-11-17; the

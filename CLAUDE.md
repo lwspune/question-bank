@@ -389,6 +389,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-11
 
+- **2026-11-29 (third) — "How others scored" under every calculator score (migration 0302).**
+  - **Signed-in students only, once each at their latest check** (owner: anonymous rows repeat one student); `last_checked_at` stamped by the routes since a re-check writes no row.
+  - **From 50 (owner, every calculator)**, as percentages; signed out: "Sign in to compare", answers re-checked on return.
+  - **Mocks not done:** 0 of 547 sat mocks have 50 real first attempts. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-11-29 (second) — Homi Bhabha 2026 Std IX score calculator on PYQ Vault's key until MSTA's (migration 0301).**
   - **No sheet to read** (paper OMR): 100 answers tapped, kept on the phone; key = the `hb-9-2026` mock's, so MSTA's key day (`correct-in-place.ts`) moves it too; flip `HB_SITTING.keyBy`.
   - **Grace Q36/62/71/89 = a mark for everyone** (owner), left out of "carried your score". No sets, no key-out alert (owner).
