@@ -41,7 +41,7 @@ const INSIGHTS: InsightInput = {
 
 export const metadata: Metadata = {
   title: `JEE Mains Physics Trends — what moved, ${OVERVIEW.firstYear}–${OVERVIEW.lastYear}`,
-  description: `What changed across every JEE Mains Physics shift from ${OVERVIEW.firstYear} to ${OVERVIEW.lastYear}, ${OVERVIEW.totalQ.toLocaleString("en-IN")} past-year questions. Conic Sections and Relations and Functions grew; Application of Derivatives roughly halved; ${DROPPED_CHAPTERS.length} chapters left the paper. Each chapter's share of each year, scaled to a ${PAPER.questions}-question paper.`,
+  description: `What changed across every JEE Mains Physics shift from ${OVERVIEW.firstYear} to ${OVERVIEW.lastYear}, ${OVERVIEW.totalQ.toLocaleString("en-IN")} past-year questions. Ray Optics roughly doubled, Electrostatics pulled further ahead and Units and Measurements grew; Current Electricity slipped from the top. Each chapter's share of each year, scaled to a ${PAPER.questions}-question paper.`,
   alternates: { canonical: ROUTE },
 };
 
