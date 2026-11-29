@@ -1,0 +1,60 @@
+// The Cloudflare Worker that serves the site (CLOUDFLARE_MOVE_SPEC.md). Built by
+// `opennextjs-cloudflare build`, deployed by .github/workflows/deploy-cloudflare.yml.
+// Vercel ignores this file.
+//
+// TRIAL STAGE (Phase 1): no custom domain is attached, so the Worker answers only on its
+// workers.dev address, which sends `X-Robots-Tag: noindex` (next.config.mjs).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pyqvault",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat: Node APIs (Buffer, crypto, process.env) that Next and supabase-js use.
+  // global_fetch_strictly_public: a fetch to our own hostname goes out to the internet, never
+  // back into this Worker by a shortcut.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Live logs in the dashboard and through `wrangler tail` (Workers Paid includes 20M a month).
+  "observability": {
+    "enabled": true
+  },
+  "services": [
+    {
+      // The adapter calls the Worker itself to regenerate pages; the name must match "name".
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "pyqvault"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "pyqvault-opennext-cache"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "pyqvault-tag-cache",
+      "database_id": "c4606b26-1052-4ec4-b8cb-2cc3301d1fe8"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DOQueueHandler"]
+    }
+  ]
+}

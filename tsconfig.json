@@ -37,6 +37,8 @@
   ],
   "exclude": [
     "node_modules",
+    // The Cloudflare build's output (CLOUDFLARE_MOVE_SPEC.md): generated, never type-checked.
+    ".open-next",
     // Pipeline OUTPUT directories: rendered page images, text dumps, and the
     // throwaway probes ingestion agents write beside them. They are gitignored, but
     // tsc reads from disk regardless, so one agent's half-finished scratch file
