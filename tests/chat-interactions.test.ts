@@ -3,118 +3,69 @@ import {
   aiAnswerCostUsd,
   compareCostWeeks,
   summarizeAiUsage,
-  summarizeChatInteractions,
+  summarizeChatCounts,
   type AiUsageDay,
-  type ChatInteractionRow,
+  type ChatEventCount,
 } from "@/lib/chat/interactions";
 
-const row = (
-  eventType: ChatInteractionRow["eventType"],
-  questionId: string | null,
-  createdAt = "2026-09-29T00:00:00Z"
-): ChatInteractionRow => ({ eventType, questionId, createdAt });
+/** One row of chat_event_counts() (migration 0300). */
+const count = (eventType: ChatEventCount["eventType"], questionId: string | null, n = 1): ChatEventCount => ({
+  eventType,
+  questionId,
+  n,
+});
 
-describe("summarizeChatInteractions", () => {
+describe("summarizeChatCounts", () => {
   it("returns zeroes for an empty input", () => {
-    const s = summarizeChatInteractions([]);
+    const s = summarizeChatCounts([]);
     expect(s.totalOpens).toBe(0);
     expect(s.totalClicks).toBe(0);
+    expect(s.totalTyped).toBe(0);
     expect(s.byQuestion).toEqual([]);
   });
 
   it("counts opens and clicks separately", () => {
-    const s = summarizeChatInteractions([
-      row("launcher_open", null),
-      row("launcher_open", null),
-      row("faq_click", "exams"),
-    ]);
+    const s = summarizeChatCounts([count("launcher_open", null, 2), count("faq_click", "exams")]);
     expect(s.totalOpens).toBe(2);
     expect(s.totalClicks).toBe(1);
   });
 
   it("groups clicks by question with a resolved label, sorted by count descending", () => {
-    const s = summarizeChatInteractions([
-      row("faq_click", "exams"),
-      row("faq_click", "exams"),
-      row("faq_click", "bank-size"),
-    ]);
+    const s = summarizeChatCounts([count("faq_click", "bank-size"), count("faq_click", "exams", 2)]);
     expect(s.byQuestion[0]).toMatchObject({ id: "exams", count: 2 });
     expect(s.byQuestion[0].label).toMatch(/exams/i);
     expect(s.byQuestion[1]).toMatchObject({ id: "bank-size", count: 1 });
   });
 
   it("falls back to the raw id as the label for a retired/unknown question id", () => {
-    const s = summarizeChatInteractions([row("faq_click", "some-retired-id")]);
+    const s = summarizeChatCounts([count("faq_click", "some-retired-id")]);
     expect(s.byQuestion[0]).toMatchObject({ id: "some-retired-id", count: 1, label: "some-retired-id" });
   });
 
-  it("ignores a null questionId on a faq_click row rather than throwing", () => {
-    const s = summarizeChatInteractions([row("faq_click", null)]);
+  it("counts typed questions without listing them (the page reads the newest apart)", () => {
+    const s = summarizeChatCounts([count("typed_question", null, 2465), count("faq_click", "exams")]);
+    expect(s.totalTyped).toBe(2465);
     expect(s.totalClicks).toBe(1);
-    expect(s.byQuestion).toEqual([]);
+  });
+
+  it("counts a late answer (v_followup) as neither an open nor a tap", () => {
+    // The old row summary let the 10 late answers fall through into "Questions asked".
+    const s = summarizeChatCounts([
+      { eventType: "v_followup" as ChatEventCount["eventType"], questionId: null, n: 10 },
+      count("faq_click", "exams"),
+    ]);
+    expect(s.totalClicks).toBe(1);
+    expect(s.totalOpens).toBe(0);
   });
 });
 
-describe("summarizeChatInteractions: messages the hourly limit stopped (0226)", () => {
+describe("summarizeChatCounts: messages the hourly limit stopped (0226)", () => {
   it("counts them apart, never as button taps", () => {
-    const s = summarizeChatInteractions([
-      { ...row("faq_click", "exams") },
-      { eventType: "hourly_limit", questionId: null, createdAt: "2026-11-07T10:00:00Z", message: "explain this" },
-      { eventType: "hourly_limit", questionId: null, createdAt: "2026-11-07T10:01:00Z", message: "and this" },
-    ]);
+    const s = summarizeChatCounts([count("faq_click", "exams"), count("hourly_limit", null, 2)]);
     expect(s.totalClicks).toBe(1);
     expect(s.totalHourlyLimited).toBe(2);
     expect(s.totalTyped).toBe(0);
   });
-});
-
-describe("summarizeChatInteractions: typed questions (migration 0145)", () => {
-  const typed = (message: string, createdAt: string, signedIn: boolean, userId: string | null = null): ChatInteractionRow => ({
-    eventType: "typed_question",
-    questionId: null,
-    createdAt,
-    message,
-    signedIn,
-    userId,
-  });
-
-  it("lists typed questions apart from button taps, in the order given (newest first)", () => {
-    const s = summarizeChatInteractions([
-      typed("when is the result", "2026-10-09T10:00:00Z", true, "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"),
-      row("faq_click", "exams"),
-      typed("is neet 2027 syllabus same", "2026-10-08T10:00:00Z", false),
-    ]);
-    expect(s.totalClicks).toBe(1);
-    expect(s.totalTyped).toBe(2);
-    expect(s.typed).toEqual([
-      { text: "when is the result", createdAt: "2026-10-09T10:00:00Z", signedIn: true, userId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", reply: null, replySource: null },
-      { text: "is neet 2027 syllabus same", createdAt: "2026-10-08T10:00:00Z", signedIn: false, userId: null, reply: null, replySource: null },
-    ]);
-  });
-});
-
-describe("summarizeChatInteractions: V's replies (migration 0158)", () => {
-  const answered = (
-    source: "ai" | "fallback",
-    tokensIn: number | null,
-    tokensOut: number | null
-  ): ChatInteractionRow => ({
-    eventType: "typed_question",
-    questionId: null,
-    createdAt: "2026-10-15T10:00:00Z",
-    message: "atoms cbse",
-    signedIn: false,
-    reply: source === "ai" ? "Atoms: /questions/cbse-12/physics/atoms" : "Thanks",
-    replySource: source,
-    tokensIn,
-    tokensOut,
-  });
-
-  it("shows what V replied and where the reply came from", () => {
-    const s = summarizeChatInteractions([answered("ai", 1000, 50)]);
-    expect(s.typed[0]).toMatchObject({ reply: "Atoms: /questions/cbse-12/physics/atoms", replySource: "ai" });
-  });
-
 });
 
 describe("aiAnswerCostUsd", () => {
@@ -247,15 +198,14 @@ describe("summarizeAiUsage: V's AI use per day (migration 0162)", () => {
   });
 });
 
-describe("summarizeChatInteractions: the practice-test builder (migration 0157)", () => {
+describe("summarizeChatCounts: the practice-test builder (migration 0157)", () => {
   it("counts each builder step apart from FAQ taps, in funnel order", () => {
-    const s = summarizeChatInteractions([
-      row("builder_step", "open"),
-      row("builder_step", "open"),
-      row("builder_step", "built"),
-      row("builder_step", "start"),
-      row("faq_click", "exams"),
-      row("builder_step", "download"),
+    const s = summarizeChatCounts([
+      count("builder_step", "open", 2),
+      count("builder_step", "built"),
+      count("builder_step", "start"),
+      count("faq_click", "exams"),
+      count("builder_step", "download"),
     ]);
     expect(s.totalClicks).toBe(1);
     expect(s.builder).toEqual([
@@ -268,19 +218,18 @@ describe("summarizeChatInteractions: the practice-test builder (migration 0157)"
   });
 });
 
-describe("summarizeChatInteractions: step chips (event step_by_step, 0252; 2026-11-15)", () => {
+describe("summarizeChatCounts: step chips (event step_by_step, 0252; 2026-11-15)", () => {
   it("counts each tap apart from FAQ taps, in funnel order, and which steps get Explain", () => {
-    const s = summarizeChatInteractions([
-      row("step_by_step", "tap:1"),
-      row("step_by_step", "tap:2"),
-      row("step_by_step", "explain:2"),
-      row("step_by_step", "explain:2"),
-      row("step_by_step", "explain:1"),
-      row("step_by_step", "reply:3"),
+    const s = summarizeChatCounts([
+      count("step_by_step", "tap:1"),
+      count("step_by_step", "tap:2"),
+      count("step_by_step", "explain:2", 2),
+      count("step_by_step", "explain:1"),
+      count("step_by_step", "reply:3"),
       // The retired "Teach me step by step" taps stay stored but are not this funnel.
-      row("step_by_step", "open:1"),
-      row("step_by_step", "lost:2"),
-      row("faq_click", "exams"),
+      count("step_by_step", "open:1"),
+      count("step_by_step", "lost:2"),
+      count("faq_click", "exams"),
     ]);
     expect(s.totalClicks).toBe(1);
     expect(s.byQuestion.map((q) => q.id)).toEqual(["exams"]);

@@ -3,12 +3,18 @@ import { redirect } from "next/navigation";
 import { getSessionSuperadmin } from "@/lib/auth";
 import AppHeader from "@/components/AppHeader";
 import StatCard from "@/app/dashboard/StatCard";
-import { listAiUsageByDay, listChatInteractions, listConversationRows } from "@/lib/chat/interactionsAdmin";
-import { groupConversations } from "@/lib/chat/conversation";
-import { summarizeAiUsage, summarizeChatInteractions, type AiUsageSummary } from "@/lib/chat/interactions";
+import {
+  listAiUsageByDay,
+  listChatEventCounts,
+  listConversationPage,
+  listTypedQuestions,
+  readConversationStats,
+} from "@/lib/chat/interactionsAdmin";
+import { summarizeAiUsage, summarizeChatCounts, type AiUsageSummary } from "@/lib/chat/interactions";
+import { olderHref, parseCursor, type UsageCursors } from "@/lib/chat/usagePaging";
 import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { namesForUsers } from "@/lib/supabase/authUsers";
+import { namesForUserIds } from "@/lib/supabase/authUsers";
 import ChatSettingsForm from "./ChatSettingsForm";
 import ConversationThread from "./ConversationThread";
 import MathText from "@/components/chat/MathText";
@@ -43,34 +49,41 @@ function weekLabel(usage: AiUsageSummary | null): string {
   return `${base} · ${pct}% ${change >= 0 ? "up" : "down"} on the week before${flagged ? " (look into it)" : ""}`;
 }
 
-export default async function ChatUsagePage() {
+export default async function ChatUsagePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   // Platform-wide data (not org-scoped) — superadmin only.
   if (!(await getSessionSuperadmin())) redirect("/browse");
 
-  const [rows, settings, conversationRows, usageRows] = await Promise.all([
-    listChatInteractions(),
+  // Migration 0300: totals are counted in the database; the two long lists are read
+  // 100 at a time, paged by time ("Show older" carries the last one shown).
+  const params = await searchParams;
+  const cursors: UsageCursors = {
+    typedBefore: parseCursor(params.typedBefore),
+    convBefore: parseCursor(params.convBefore),
+  };
+  const [counts, stats, settings, convPage, typedPage, usageRows] = await Promise.all([
+    listChatEventCounts(),
+    readConversationStats(),
     readChatSettings(createSupabaseAdminClient()),
-    listConversationRows(),
+    listConversationPage({ before: cursors.convBefore }),
+    listTypedQuestions({ before: cursors.typedBefore }),
     listAiUsageByDay(),
   ]);
-  const summary = summarizeChatInteractions(rows);
+  const summary = summarizeChatCounts(counts);
   // Migration 0162: AI use summed per day in the database, so the cost has no row limit.
   const usage = usageRows ? summarizeAiUsage(usageRows, new Date()) : null;
-  // Migration 0159: whole conversations, newest first; the page shows the latest 100.
-  const conversations = groupConversations(conversationRows);
-  const shownConversations = conversations.slice(0, 100);
-  // Who is chatting: the student's name, linked to their page. Superadmin only.
-  const names = await namesForUsers(
+  const shownConversations = convPage.conversations;
+  const typed = typedPage.items;
+  // Who is chatting: the student's name, linked to their page. Superadmin only; only the accounts on screen.
+  const names = await namesForUserIds(
     createSupabaseAdminClient(),
-    [...shownConversations.map((c) => c.userId), ...summary.typed.map((q) => q.userId)].filter(
+    [...shownConversations.map((c) => c.userId), ...typed.map((q) => q.userId)].filter(
       (id): id is string => id !== null
     )
   );
-  const helpful = conversationRows.filter((r) => r.feedback === 1).length;
-  const notHelpful = conversationRows.filter((r) => r.feedback === -1).length;
-  // Migration 0160: late answers written, and how many students have opened theirs.
-  const lateAnswers = conversationRows.filter((r) => r.eventType === "v_followup");
-  const lateRead = lateAnswers.filter((r) => r.seenAt).length;
   const askRate =
     summary.totalOpens > 0 ? `${Math.round((summary.totalClicks / summary.totalOpens) * 100)}%` : "—";
 
@@ -97,10 +110,10 @@ export default async function ChatUsagePage() {
           <StatCard kind="text" value={usage ? String(usage.total.answers) : "—"} label="AI answers" />
           <StatCard kind="text" value={usage ? usd(usage.total.costUsd) : "—"} label="AI cost so far" />
           <StatCard kind="text" value={weekAmount(usage)} label={weekLabel(usage)} />
-          <StatCard kind="numeric" value={conversations.length} label="Conversations" />
-          <StatCard kind="numeric" value={helpful} label="Replies marked helpful" />
-          <StatCard kind="numeric" value={notHelpful} label="Replies marked not helpful" />
-          <StatCard kind="text" value={`${lateRead} of ${lateAnswers.length}`} label="Late answers read" />
+          <StatCard kind="numeric" value={stats.conversations} label="Conversations" />
+          <StatCard kind="numeric" value={stats.helpful} label="Replies marked helpful" />
+          <StatCard kind="numeric" value={stats.notHelpful} label="Replies marked not helpful" />
+          <StatCard kind="text" value={`${stats.lateRead} of ${stats.lateAnswers}`} label="Late answers read" />
         </div>
 
         <section className="rounded-lg border">
@@ -163,10 +176,14 @@ export default async function ChatUsagePage() {
           <ChatSettingsForm initial={settings} />
         </section>
 
-        <section className="rounded-lg border">
-          <h2 className="border-b px-4 py-3 text-sm font-semibold">Conversations, newest first</h2>
-          {conversations.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-muted-foreground">No conversations kept yet.</p>
+        <section id="conversations" className="scroll-mt-20 rounded-lg border">
+          <h2 className="border-b px-4 py-3 text-sm font-semibold">
+            Conversations, newest first{cursors.convBefore && " (older)"}
+          </h2>
+          {shownConversations.length === 0 ? (
+            <p className="px-4 py-6 text-sm text-muted-foreground">
+              {cursors.convBefore ? "No older conversations." : "No conversations kept yet."}
+            </p>
           ) : (
             <ul>
               {shownConversations.map((c) => (
@@ -191,6 +208,7 @@ export default async function ChatUsagePage() {
               ))}
             </ul>
           )}
+          <PageLinks cursors={cursors} cursorKey="convBefore" older={convPage.older} />
         </section>
 
         <section className="rounded-lg border">
@@ -269,13 +287,17 @@ export default async function ChatUsagePage() {
           )}
         </section>
 
-        <section className="rounded-lg border">
-          <h2 className="border-b px-4 py-3 text-sm font-semibold">All typed questions, newest first</h2>
-          {summary.typed.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-muted-foreground">Nobody has typed a question yet.</p>
+        <section id="typed" className="scroll-mt-20 rounded-lg border">
+          <h2 className="border-b px-4 py-3 text-sm font-semibold">
+            Typed questions, newest first{cursors.typedBefore && " (older)"}
+          </h2>
+          {typed.length === 0 ? (
+            <p className="px-4 py-6 text-sm text-muted-foreground">
+              {cursors.typedBefore ? "No older typed questions." : "Nobody has typed a question yet."}
+            </p>
           ) : (
             <ul>
-              {summary.typed.map((q, i) => (
+              {typed.map((q, i) => (
                 <li key={i} className="border-t px-4 py-2 text-sm first:border-t-0">
                   <p className="whitespace-pre-wrap break-words">{q.text}</p>
                   {q.reply && (
@@ -295,9 +317,45 @@ export default async function ChatUsagePage() {
               ))}
             </ul>
           )}
+          <PageLinks cursors={cursors} cursorKey="typedBefore" older={typedPage.older} />
         </section>
       </main>
     </>
+  );
+}
+
+/**
+ * "Show older" and "Back to the newest" under a list. No prefetch: each is a
+ * full render of this page, and a prefetched query link on the same route
+ * costs one render per link in view (the 2026-09-15 /performance outage).
+ */
+function PageLinks({
+  cursors,
+  cursorKey,
+  older,
+}: {
+  cursors: UsageCursors;
+  cursorKey: keyof UsageCursors;
+  older: string | null;
+}) {
+  if (!older && !cursors[cursorKey]) return null;
+  const linkClass =
+    "rounded-sm font-medium text-brand-accent underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  return (
+    <p className="flex justify-between gap-4 border-t px-4 py-3 text-sm">
+      {cursors[cursorKey] ? (
+        <Link href={olderHref(cursors, cursorKey, null)} prefetch={false} className={linkClass}>
+          Back to the newest
+        </Link>
+      ) : (
+        <span />
+      )}
+      {older && (
+        <Link href={olderHref(cursors, cursorKey, older)} prefetch={false} className={linkClass}>
+          Show older
+        </Link>
+      )}
+    </p>
   );
 }
 

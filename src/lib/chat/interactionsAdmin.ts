@@ -4,9 +4,10 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import type { AiUsageDay, ChatInteractionRow } from "./interactions";
+import type { AiUsageDay, ChatEventCount, TypedQuestion } from "./interactions";
 import type { BuilderStepId } from "./builderSteps";
-import { toolCallsForStorage, type ConversationRow } from "./conversation";
+import { groupConversations, toolCallsForStorage, type Conversation, type ConversationRow } from "./conversation";
+import { takePage } from "./usagePaging";
 import type { ToolCallLog } from "./anthropic";
 import type { PlanSite } from "@/lib/billing/plans";
 
@@ -123,42 +124,65 @@ export async function recordChatInteraction(
   }
 }
 
-/** Newest first. Paged under the 1000-row PostgREST cap, up to `limit` rows. */
-export async function listChatInteractions(limit = 5000): Promise<ChatInteractionRow[]> {
-  const db = createSupabaseAdminClient();
-  const PAGE = 1000;
-  const out: ChatInteractionRow[] = [];
+/** Rows per event type and button/step id, counted in the database (migration 0300): no row limit. */
+export async function listChatEventCounts(): Promise<ChatEventCount[]> {
+  const { data, error } = await createSupabaseAdminClient().rpc("chat_event_counts");
+  if (error) throw new Error(`chat event counts failed: ${error.message}`);
+  return ((data ?? []) as { event_type: ChatEventCount["eventType"]; question_id: string | null; n: number }[]).map((r) => ({
+    eventType: r.event_type,
+    questionId: r.question_id,
+    n: r.n,
+  }));
+}
 
-  for (let from = 0; from < limit; from += PAGE) {
-    const to = Math.min(from + PAGE, limit) - 1;
-    const { data, error } = await db
-      .from("chat_interactions")
-      .select(
-        "event_type, question_id, created_at, message, user_id, reply, reply_source, tokens_in, tokens_out, cache_read_tokens, cache_write_tokens"
-      )
-      .order("created_at", { ascending: false })
-      .range(from, to);
-    if (error) throw new Error(`list chat interactions failed: ${error.message}`);
-    const rows = data ?? [];
-    for (const r of rows) {
-      out.push({
-        eventType: r.event_type as ChatInteractionRow["eventType"],
-        questionId: (r.question_id as string | null) ?? null,
-        createdAt: r.created_at as string,
-        message: (r.message as string | null) ?? null,
-        signedIn: r.user_id != null,
-        userId: (r.user_id as string | null) ?? null,
-        reply: (r.reply as string | null) ?? null,
-        replySource: (r.reply_source as "ai" | "fallback" | null) ?? null,
-        tokensIn: (r.tokens_in as number | null) ?? null,
-        cacheReadTokens: (r.cache_read_tokens as number | null) ?? null,
-        cacheWriteTokens: (r.cache_write_tokens as number | null) ?? null,
-        tokensOut: (r.tokens_out as number | null) ?? null,
-      });
-    }
-    if (rows.length < to - from + 1) break;
-  }
-  return out;
+export type ConversationStats = {
+  /** Conversations holding at least one exchange (a question with V's reply). */
+  conversations: number;
+  helpful: number;
+  notHelpful: number;
+  /** Late answers written (0160), and how many students have opened theirs. */
+  lateAnswers: number;
+  lateRead: number;
+};
+
+/** One row of conversation totals (migration 0300). */
+export async function readConversationStats(): Promise<ConversationStats> {
+  const { data, error } = await createSupabaseAdminClient().rpc("chat_conversation_stats").single();
+  if (error) throw new Error(`chat conversation stats failed: ${error.message}`);
+  const r = data as { conversations: number; helpful: number; not_helpful: number; late_answers: number; late_read: number };
+  return {
+    conversations: r.conversations,
+    helpful: r.helpful,
+    notHelpful: r.not_helpful,
+    lateAnswers: r.late_answers,
+    lateRead: r.late_read,
+  };
+}
+
+/** Typed questions with V's reply, newest first, before `before` (null = the newest); limit + 1 read to know if older exist. */
+export async function listTypedQuestions(opts: {
+  before: string | null;
+  limit?: number;
+}): Promise<{ items: TypedQuestion[]; older: string | null }> {
+  const limit = opts.limit ?? 100;
+  let q = createSupabaseAdminClient()
+    .from("chat_interactions")
+    .select("message, created_at, user_id, reply, reply_source")
+    .eq("event_type", "typed_question");
+  if (opts.before) q = q.lt("created_at", opts.before);
+  const { data, error } = await q.order("created_at", { ascending: false }).limit(limit + 1);
+  if (error) throw new Error(`list typed questions failed: ${error.message}`);
+  const rows = (data ?? []).map(
+    (r): TypedQuestion => ({
+      text: r.message as string,
+      createdAt: r.created_at as string,
+      signedIn: r.user_id != null,
+      userId: (r.user_id as string | null) ?? null,
+      reply: (r.reply as string | null) ?? null,
+      replySource: (r.reply_source as TypedQuestion["replySource"]) ?? null,
+    })
+  );
+  return takePage(rows, limit, (r) => r.createdAt);
 }
 
 const CONVERSATION_COLUMNS =
@@ -340,6 +364,42 @@ export async function listConversationRows(limit = 10000): Promise<ConversationR
     if (rows.length < to - from + 1) break;
   }
   return out;
+}
+
+/**
+ * The newest conversations by their last exchange, before `before` (null = the
+ * newest), each with all its rows (migration 0300): only the ones shown are read.
+ */
+export async function listConversationPage(opts: {
+  before: string | null;
+  limit?: number;
+}): Promise<{ conversations: Conversation[]; older: string | null }> {
+  const limit = opts.limit ?? 100;
+  const db = createSupabaseAdminClient();
+  const { data, error } = await db.rpc("chat_conversation_page", { p_before: opts.before, p_limit: limit + 1 });
+  if (error) throw new Error(`chat conversation page failed: ${error.message}`);
+  const page = takePage((data ?? []) as { conversation_id: string; last_at: string }[], limit, (r) => r.last_at);
+  const ids = page.items.map((r) => r.conversation_id);
+  if (ids.length === 0) return { conversations: [], older: null };
+
+  // At most 100 ids in the URL, and their rows paged under the 1000-row cap.
+  const PAGE = 1000;
+  const rows: ConversationRow[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data: chunk, error: rowsError } = await db
+      .from("chat_interactions")
+      .select(CONVERSATION_COLUMNS)
+      .in("conversation_id", ids)
+      .in("event_type", ["typed_question", "faq_click", "v_followup"])
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (rowsError) throw new Error(`chat conversation rows failed: ${rowsError.message}`);
+    const batch = (chunk ?? []) as RawConversationRow[];
+    rows.push(...batch.map(toConversationRow));
+    if (batch.length < PAGE) break;
+  }
+  return { conversations: groupConversations(rows), older: page.older };
 }
 
 /**
