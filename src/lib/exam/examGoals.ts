@@ -12,7 +12,7 @@
 import type { ExamGoal } from "./examContext";
 import type { ExamFamilyNode, ExamResolver } from "./examFamily";
 
-export const EXAM_GOALS: readonly ExamGoal[] = ["boards", "science", "engineering", "government", "defence", "management", "law", "scholarship"];
+export const EXAM_GOALS: readonly ExamGoal[] = ["boards", "science", "engineering", "government", "teaching", "defence", "management", "law", "scholarship"];
 
 export const GOAL_LABEL: Record<ExamGoal, string> = {
   boards: "School boards",
@@ -23,6 +23,7 @@ export const GOAL_LABEL: Record<ExamGoal, string> = {
   law: "Law",
   scholarship: "Scholarships",
   engineering: "Engineering graduates",
+  teaching: "Teaching",
 };
 
 export type GoalGroup<T> = { goal: ExamGoal; label: string; nodes: ExamFamilyNode<T>[] };

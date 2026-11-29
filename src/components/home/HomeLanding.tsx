@@ -16,6 +16,7 @@ import {
   Library,
   ListTree,
   NotebookPen,
+  Presentation,
   School,
   Stethoscope,
   Target,
@@ -142,6 +143,14 @@ const EXAM_META: Record<
   "gate-cs": {
     Icon: Cpu,
     blurb: "GATE Computer Science: both sets of 2024, 2025 and 2026, on each year's final answer key.",
+  },
+  "ctet-paper-1": {
+    Icon: Presentation,
+    blurb: "CTET Paper I (Classes I-V): CBSE's papers from August 2023 to February 2026, in English and Hindi.",
+  },
+  "ctet-paper-2": {
+    Icon: Presentation,
+    blurb: "CTET Paper II (Classes VI-VIII): CBSE's papers from August 2023 to February 2026, in English and Hindi.",
   },
 };
 

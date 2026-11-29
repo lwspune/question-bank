@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, Award, BookOpen, Briefcase, ChevronLeft, ChevronRight, Cpu, FlaskConical, Landmark, Pause, Play, Scale, Shield } from "lucide-react";
+import { ArrowRight, Award, BookOpen, Briefcase, ChevronLeft, ChevronRight, Cpu, FlaskConical, Landmark, Pause, Play, Presentation, Scale, Shield } from "lucide-react";
 import type { ExamGoal } from "@/lib/exam/examContext";
 import { slotStyle, wrapOffset } from "@/lib/exam/showcaseSlots";
 import type { ShowcaseCard } from "@/lib/exam/examShowcase";
@@ -30,6 +30,7 @@ const GOAL_ICON: Record<ExamGoal, typeof Shield> = {
   law: Scale,
   scholarship: Award,
   engineering: Cpu,
+  teaching: Presentation,
 };
 const GOAL_SHORT: Record<ExamGoal, string> = {
   defence: "Defence",
@@ -40,6 +41,7 @@ const GOAL_SHORT: Record<ExamGoal, string> = {
   law: "Law",
   scholarship: "Scholarship",
   engineering: "Engineering",
+  teaching: "Teaching",
 };
 /** Faint symbols that drift behind each card, from the subjects each goal tests. */
 const GOAL_GLYPHS: Record<ExamGoal, string[]> = {
@@ -51,6 +53,7 @@ const GOAL_GLYPHS: Record<ExamGoal, string[]> = {
   law: ["§", "Art. 14", "∴", "v."],
   scholarship: ["½", "?", "अ", "ABC"],
   engineering: ["O(n)", "∀x", "λ", "2ⁿ"],
+  teaching: ["अ", "Aa", "1 2 3", "?"],
 };
 
 const fmt = (n: number) => n.toLocaleString("en-IN");

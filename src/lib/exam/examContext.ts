@@ -60,6 +60,8 @@ export type ExamSlug =
   | "capf-ac"
   | "rpsc-ras"
   | "gate-cs"
+  | "ctet-paper-1"
+  | "ctet-paper-2"
   | "clat"
   | "aissee-6"
   | "aissee-9"
@@ -97,7 +99,7 @@ export const EXAM_TIERS: readonly ExamTier[] = ["school", "senior", "graduate"];
  * SPI is a Class 10 exam (tier "school") whose students are aiming for NDA, so
  * its goal is "defence". Labels and grouping: lib/exam/examGoals.ts.
  */
-export type ExamGoal = "boards" | "science" | "government" | "defence" | "management" | "law" | "scholarship" | "engineering";
+export type ExamGoal = "boards" | "science" | "government" | "defence" | "management" | "law" | "scholarship" | "engineering" | "teaching";
 
 export const TIER_LABELS: Record<ExamTier, string> = {
   school: "Class 9–10",
@@ -1007,6 +1009,51 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true, // MCQ, MSQ and NAT in every paper since 2021
     // PUBLIC since 2026-11-23 (owner OK): 390 q, every one with a worked solution.
     // One timed mock per paper (gate-cs-<year>-cs<set>), MOCKS.md.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ctet-paper-1",
+    // CBSE's Central Teacher Eligibility Test, Paper I (Classes I-V): 150 MCQs in
+    // 150 minutes, one mark each, no negative marking. CDP, Mathematics, EVS,
+    // Language I and Language II, every section of every booklet printed in
+    // English and Hindi; the English and Hindi Language sections are each one
+    // language. CBSE's own OMR booklets and FINAL keys, August 2023 to February
+    // 2026, 7 booklets, 1,470 q (scripts/ctet/). Added 2026-11-29 after a student
+    // asked for teaching-exam pedagogy PYQs.
+    tier: "graduate", // sat after D.El.Ed or B.Ed
+    goal: "teaching", // owner, 2026-11-29: CTET is for teachers, its own goal
+    displayName: "CTET Paper I",
+    examName: "CTET Paper I", // must match the `exams` DB row exactly
+    // One CTET family (owner, 2026-11-28): "we focus on exam not student".
+    family: "CTET",
+    familyLabel: "Paper I",
+    familyAxis: "Paper",
+    bilingual: true, // English the row, Hindi its translation (0118 + 0171)
+    secondLang: "hi",
+    // One timed mock per booklet (ctet-paper-1-<date>), Language I English, Language II Hindi.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ctet-paper-2",
+    // CTET Paper II (Classes VI-VIII): CDP, Mathematics and Science OR Social
+    // Studies (60 each, the candidate picks one), Language I and Language II;
+    // same scheme and sources as Paper I. 8 booklets, 2,160 q.
+    tier: "graduate",
+    goal: "teaching",
+    displayName: "CTET Paper II",
+    examName: "CTET Paper II", // must match the `exams` DB row exactly
+    family: "CTET",
+    familyLabel: "Paper II",
+    familyAxis: "Paper",
+    bilingual: true,
+    secondLang: "hi",
+    // Two mocks per booklet: Mathematics and Science, and Social Studies.
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,

@@ -62,6 +62,9 @@ describe("every exam declares a goal", () => {
     ["clat", "law"],
     // Owner 2026-11-23: GATE is for engineering graduates (M.Tech, PSU jobs), its own goal.
     ["gate-cs", "engineering"],
+    // Owner 2026-11-29: CTET is for teachers, its own goal.
+    ["ctet-paper-1", "teaching"],
+    ["ctet-paper-2", "teaching"],
     // Owner 2026-11-20: a scholarship exam is none of the others.
     ["mh-scholarship-4", "scholarship"],
     ["mh-scholarship-5", "scholarship"],
@@ -81,6 +84,7 @@ describe("every exam declares a goal", () => {
       law: "Law",
       scholarship: "Scholarships",
       engineering: "Engineering graduates",
+      teaching: "Teaching",
     });
   });
 });

@@ -85,6 +85,28 @@ describe("EXAM_REGISTRY", () => {
     expect(uceed?.noImageIndex).toBe(true);
   });
 
+  it("registers CTET Paper I and Paper II as one CTET family under the teaching goal", () => {
+    // Owner 2026-11-28/29: two exams, one picker family; graduate tier, a new
+    // "teaching" goal; English first with Hindi as the second language.
+    for (const [slug, examName, label] of [
+      ["ctet-paper-1", "CTET Paper I", "Paper I"],
+      ["ctet-paper-2", "CTET Paper II", "Paper II"],
+    ] as const) {
+      const e = getExamBySlug(slug);
+      expect(e?.examName).toBe(examName);
+      expect(e?.tier).toBe("graduate");
+      expect(e?.goal).toBe("teaching");
+      expect(e?.family).toBe("CTET");
+      expect(e?.familyLabel).toBe(label);
+      expect(e?.familyAxis).toBe("Paper");
+      expect(e?.bilingual).toBe(true);
+      expect(e?.secondLang).toBe("hi");
+      expect(e?.practiceOnly).not.toBe(true);
+      expect(e?.hasMocks).toBe(true);
+      expect(e?.pastPaperSolutions).toBe(true);
+    }
+  });
+
   it("registers GATE CS as a graduate exam in the GATE family, with mocks and worked solutions", () => {
     const gate = getExamBySlug("gate-cs");
     expect(gate?.examName).toBe("GATE CS");
@@ -584,6 +606,8 @@ describe("exam tiers", () => {
       "capf-ac",
       "rpsc-ras",
       "gate-cs",
+      "ctet-paper-1",
+      "ctet-paper-2",
     ],
   };
 
