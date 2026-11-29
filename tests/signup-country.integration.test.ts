@@ -77,7 +77,8 @@ describe.skipIf(!HAS_ENV)("saveSignupCountry", () => {
 
   it("does not stamp an OLD account with the country of a later sign-in", async () => {
     await admin.from("student_profiles").update({ signup_country: null }).eq("user_id", userId);
-    const old = { ...authUser, created_at: "2026-01-01T00:00:00Z" };
+    // An old account was also confirmed long ago (a sign-in at confirmation counts as new, 2026-11-29).
+    const old = { ...authUser, created_at: "2026-01-01T00:00:00Z", email_confirmed_at: "2026-01-01T00:00:00Z" };
     await saveSignupCountry(student, old, "KE");
     expect((await readRow())?.signup_country).toBeNull();
   });
