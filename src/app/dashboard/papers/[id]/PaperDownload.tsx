@@ -111,6 +111,8 @@ export default function PaperDownload({
         body: JSON.stringify({
           kind,
           questionIds,
+          // A saved paper stays out of the daily paper limit (staff only, 0299).
+          fromPaperBuilder: true,
           options: {
             title,
             includeSolutions: true,

@@ -3,10 +3,12 @@
 /**
  * A room's chat on /dashboard/rooms/<exam>, newest first: hidden messages
  * stay listed (marked) so the owner can show them again; a student's message
- * carries their email. Hide / show and mute go through POST /api/admin/rooms.
+ * carries their email, and each reaction lists who gave it (0298; students see
+ * counts only). Hide / show and mute go through POST /api/admin/rooms.
  */
 import KatexRenderer from "@/components/math/KatexRenderer";
 import type { AdminRoomMessage } from "@/lib/rooms/admin";
+import { reactionOf } from "@/lib/rooms/reactions";
 import { BTN, useRoomAction } from "../useRoomAction";
 
 const WHEN = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -51,6 +53,16 @@ export default function RoomChatAdmin({ slug, roomName, messages }: { slug: stri
                     {/* eslint-disable-next-line @next/next/no-img-element -- a public bucket picture; next/image is not used on this site */}
                     <img src={m.image.url} alt={m.image.alt} loading="lazy" className="block h-auto max-h-60 w-auto rounded-md border" />
                   </a>
+                )}
+                {m.reactions.length > 0 && (
+                  <ul className="mt-2 space-y-0.5 text-xs text-muted-foreground" aria-label="Reactions">
+                    {m.reactions.map((r) => (
+                      <li key={r.key}>
+                        <span aria-hidden>{reactionOf(r.key).emoji}</span>
+                        <span className="sr-only">{reactionOf(r.key).label}</span> {r.people.length}: {r.people.join(", ")}
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {!m.pinned && (
                   <div className="mt-2 flex flex-wrap gap-2">

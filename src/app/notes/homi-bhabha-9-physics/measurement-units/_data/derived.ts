@@ -6,7 +6,7 @@ export const HB9_MU_DERIVED_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Every derived unit can be written in kilograms, metres and seconds by following the quantity's definition, and every quantity is either a scalar (size only) or a vector (size and direction).",
   whyItMatters:
-    "Eight questions in the bank, three EASY and five MODERATE. Five ask you to write or recognise a unit in kg, m and s, and four of those five are about the unit of power. Three sort quantities into scalars and vectors, one of them while also checking the units in a table.",
+    "Nine questions in the bank, four EASY and five MODERATE. Five ask you to write or recognise a unit in kg, m and s, and four of those five are about the unit of power. Four sort quantities into scalars and vectors, one of them while also checking the units in a table.",
   concepts: [
     {
       kind: "formula" as const,

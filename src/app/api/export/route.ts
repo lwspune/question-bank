@@ -12,6 +12,7 @@ import { readPaywallSettings } from "@/lib/billing/admin";
 import type { BrandingParts } from "@/lib/export/branding";
 import { claimFreeDownload, isPaperFree } from "@/lib/export/freeDownload";
 import { paperKey } from "@/lib/export/freePaper";
+import { browseDownloadCounts, browsePaperSetId, claimBrowsePaperDownload } from "@/lib/export/browsePaperLimit";
 import {
   claimBoardPaperDownload,
   claimMockPaperDownload,
@@ -102,6 +103,11 @@ type Body = {
   boardPaper?: unknown;
   /** One /board chapter's top PYQs from a published homework plan: { plan, chapter } (2026-10-13). */
   topPyqs?: unknown;
+  /**
+   * Sent by the staff paper builder (/dashboard/papers), whose saved papers stay
+   * out of the daily paper limit. Honoured only for staff (browseDownloadCounts).
+   */
+  fromPaperBuilder?: unknown;
   options?: ExportOptions;
 };
 
@@ -367,7 +373,7 @@ export async function POST(request: NextRequest) {
           limit: today.limit,
           todaysIds: today.todaysBoardPaperIds,
           paperId: found.id,
-          otherPapersToday: new Set(today.todaysMockIds).size,
+          otherPapersToday: new Set(today.todaysMockIds).size + new Set(today.todaysBrowseSetIds).size,
         });
         if (!decision.allowed) {
           return NextResponse.json({ error: mockPaperLimitMessage(decision.limit) }, { status: 429 });
@@ -512,6 +518,29 @@ export async function POST(request: NextRequest) {
         );
       }
       questions = result.rows;
+    }
+
+    // A paper built on /browse (filters or picked questions) counts toward the
+    // same daily paper limit as past and board papers (migration 0299, owner
+    // 2026-11-28). Checked here, before the file is built, so a refusal costs
+    // no PDF; the trigger is the real limit, claimed after the build.
+    let browseSetId: string | undefined;
+    if (
+      user &&
+      (isCartMode || (!isMockMode && !isHomeworkMode && !isBoardPaperMode && !isTopMode)) &&
+      browseDownloadCounts({ kind, isStaff, fromPaperBuilder: body.fromPaperBuilder === true })
+    ) {
+      browseSetId = browsePaperSetId(questions.map((q) => q.id));
+      const today = await readTodaysMockPapers(createSupabaseAdminClient(), user.id);
+      const decision = decidePaperDownload({
+        limit: today.limit,
+        todaysIds: today.todaysBrowseSetIds,
+        paperId: browseSetId,
+        otherPapersToday: new Set(today.todaysMockIds).size + new Set(today.todaysBoardPaperIds).size,
+      });
+      if (!decision.allowed) {
+        return NextResponse.json({ error: mockPaperLimitMessage(decision.limit) }, { status: 429 });
+      }
     }
 
     const title =
@@ -698,6 +727,19 @@ export async function POST(request: NextRequest) {
 
     if (boardPaperId && user) {
       const claim = await claimBoardPaperDownload(createSupabaseAdminClient(), user.id, boardPaperId);
+      if (claim.kind === "limit") {
+        return NextResponse.json({ error: mockPaperLimitMessage(claim.limit) }, { status: 429 });
+      }
+      if (claim.kind === "error") {
+        return NextResponse.json(
+          { error: "This paper can't be downloaded right now. Please try again later." },
+          { status: 503 }
+        );
+      }
+    }
+
+    if (browseSetId && user) {
+      const claim = await claimBrowsePaperDownload(createSupabaseAdminClient(), user.id, browseSetId);
       if (claim.kind === "limit") {
         return NextResponse.json({ error: mockPaperLimitMessage(claim.limit) }, { status: 429 });
       }

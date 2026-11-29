@@ -1,5 +1,6 @@
 "use client";
 
+import type { LessonTarget } from "@/lib/learn/links";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { revealSteps, stepDelayMs } from "@/lib/chat/reveal";
 import VReplyText from "./VReplyText";
@@ -18,6 +19,7 @@ export default function VRevealReply({
   onNavigate,
 
   onOpenNotes,
+  onOpenLesson,
   onGrow,
   onDone,
 }: {
@@ -29,6 +31,8 @@ export default function VRevealReply({
   /** A notes part link opens in the panel over V (2026-11-27). */
 
   onOpenNotes?: (href: string, from: HTMLButtonElement) => void;
+  /** A Learn lesson link plays the lesson full screen over V (2026-11-29). */
+  onOpenLesson?: (target: LessonTarget) => void;
   /** The bubble grew: keep the list scrolled to the bottom. */
   onGrow?: () => void;
   /** Every line is out: the card and thumbs under the reply may show. */
@@ -63,7 +67,7 @@ export default function VRevealReply({
       aria-busy={shown < steps.length}
       className={shown < steps.length ? "cursor-pointer" : undefined}
     >
-      <VReplyText text={steps.slice(0, shown).join("").replace(/\n+$/, "")} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} />
+      <VReplyText text={steps.slice(0, shown).join("").replace(/\n+$/, "")} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} onOpenLesson={onOpenLesson} />
     </span>
   );
 }

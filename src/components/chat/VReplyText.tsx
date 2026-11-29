@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { replyLinkAction } from "@/lib/chat/replyLinkAction";
 import { linkLabel, splitReplyLinks } from "@/lib/chat/replyLinks";
-import { parseNotesHref } from "@/lib/notes/teachPanel";
+import type { LessonTarget } from "@/lib/learn/links";
 import MathText from "./MathText";
 
 const LINK_CLASS =
@@ -15,7 +16,9 @@ const LINK_CLASS =
  * Shared by the chat window and /dashboard/chat, so the dashboard shows a
  * reply as the student saw it (2026-10-23).
  * With `onOpenNotes` (2026-11-27, the chat window) a link to one notes part opens
- * it in a panel over V instead of leaving the chat.
+ * it in a panel over V instead of leaving the chat; with `onOpenLesson`
+ * (2026-11-29) a Learn lesson link plays the lesson full screen over V
+ * (lib/chat/replyLinkAction).
  */
 export default function VReplyText({
   text,
@@ -23,31 +26,48 @@ export default function VReplyText({
   labels,
   onNavigate,
   onOpenNotes,
+  onOpenLesson,
 }: {
   text: string;
   links?: string[];
   labels?: Readonly<Record<string, string>>;
   onNavigate?: () => void;
   onOpenNotes?: (href: string, from: HTMLButtonElement) => void;
+  onOpenLesson?: (target: LessonTarget) => void;
 }) {
   if (!links || links.length === 0) return <MathText text={text} />;
   return (
     <>
-      {splitReplyLinks(text, links).map((seg, i) =>
-        seg.kind === "text" ? (
-          <span key={i}>
-            <MathText text={seg.text} />
-          </span>
-        ) : onOpenNotes && parseNotesHref(seg.href) ? (
-          <button key={i} type="button" onClick={(e) => onOpenNotes(seg.href, e.currentTarget)} className={`${LINK_CLASS} text-left`}>
-            {linkLabel(seg.href, labels)}
-          </button>
-        ) : (
+      {splitReplyLinks(text, links).map((seg, i) => {
+        if (seg.kind === "text") {
+          return (
+            <span key={i}>
+              <MathText text={seg.text} />
+            </span>
+          );
+        }
+        const action = replyLinkAction(seg.href, { notes: !!onOpenNotes, lesson: !!onOpenLesson });
+        const label = linkLabel(seg.href, labels);
+        if (action.kind === "notes" && onOpenNotes) {
+          return (
+            <button key={i} type="button" onClick={(e) => onOpenNotes(seg.href, e.currentTarget)} className={`${LINK_CLASS} text-left`}>
+              {label}
+            </button>
+          );
+        }
+        if (action.kind === "lesson" && onOpenLesson) {
+          return (
+            <button key={i} type="button" onClick={() => onOpenLesson(action.target)} className={`${LINK_CLASS} text-left`}>
+              {label}
+            </button>
+          );
+        }
+        return (
           <Link key={i} href={seg.href} onClick={onNavigate} className={LINK_CLASS}>
-            {linkLabel(seg.href, labels)}
+            {label}
           </Link>
-        )
-      )}
+        );
+      })}
     </>
   );
 }

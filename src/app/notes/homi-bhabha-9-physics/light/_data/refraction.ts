@@ -6,7 +6,7 @@ export const HB9_LI_REFRACTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Light bends when it passes from one medium into another; different colours bend by different amounts, which splits white light into a rainbow, total internal reflection carries light along an optical fibre, and lenses form the real or virtual images of the eye, camera and microscope.",
   whyItMatters:
-    "Five questions in the bank, two EASY, two MODERATE and one HARD. Three ask which effect of light lies behind something we see: the colours of a rainbow, the optical fibre and the mirage. One asks which instruments form a virtual image, and one counts how many times a ray changes its path through mirrors, a lens and the eye.",
+    "Six questions in the bank, two EASY, three MODERATE and one HARD. Three ask which effect of light lies behind something we see: the colours of a rainbow, the optical fibre and the mirage. One asks which instruments form a virtual image, and one counts how many times a ray changes its path through mirrors, a lens and the eye. The 2026 paper adds a convex lens half covered with black paper: the image is still whole, only dimmer.",
   concepts: [
     {
       kind: "reference" as const,

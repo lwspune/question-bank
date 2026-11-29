@@ -6,7 +6,7 @@ export const HB9_WE_CONSERVATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Energy is never created or destroyed, only changed from one form to another: a falling body turns potential energy mgh into kinetic energy while their total stays the same, and every machine is a chain of such changes.",
   whyItMatters:
-    "Five questions in the bank, four MODERATE and one HARD. Two follow a body as potential energy turns into kinetic energy (a body thrown up, and a body dropped on the Moon, the HARD one); one picks the graph of total energy against height for a falling body; two name the energy changes in a device or in a steam power station.",
+    "Six questions in the bank, five MODERATE and one HARD. Two follow a body as potential energy turns into kinetic energy (a body thrown up, and a body dropped on the Moon, the HARD one); one picks the graph of total energy against height for a falling body; two name the energy changes in a device or in a steam power station. The 2026 paper adds a ball on a wavy track: where its kinetic and potential energy are greatest, and that their sum stays the same.",
   concepts: [
     {
       kind: "formula" as const,

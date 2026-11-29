@@ -3701,6 +3701,11 @@ import {
   CB_MA_PR_NOTES,
   CB_MA_PR_SLUGS,
 } from "@/app/notes/cbse-12-maths/probability/_data";
+import {
+  HB9_MAGNETISM_CHAPTER,
+  HB9_MAGNETISM_NOTES,
+  HB9_MAGNETISM_SLUGS,
+} from "@/app/notes/homi-bhabha-9-physics/magnetism/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -10625,6 +10630,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HB9_GRAVITATION_CHAPTER,
     notes: HB9_GRAVITATION_NOTES,
     slugs: HB9_GRAVITATION_SLUGS,
+  },
+  {
+    examName: "Homi Bhabha Class 9",
+    subjectName: "Physics",
+    subjectRoute: "homi-bhabha-9-physics",
+    subjectDisplay: "Homi Bhabha Physics",
+    chapterSlug: "magnetism",
+    chipLabel: "Magnetism and Electromagnetism notes",
+    titleName: "Magnetism and Electromagnetism",
+    chapter: HB9_MAGNETISM_CHAPTER,
+    notes: HB9_MAGNETISM_NOTES,
+    slugs: HB9_MAGNETISM_SLUGS,
   },
   {
     examName: "Homi Bhabha Class 9",

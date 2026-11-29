@@ -6,7 +6,7 @@ export const HB9_SO_SPEED_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Sound is fastest in solids, slower in liquids, slower still in gases and cannot travel in a vacuum; in a gas it is faster when the gas is lighter or warmer, and pressure alone does not change it.",
   whyItMatters:
-    "The busiest page of the chapter: nine questions, two EASY, four MODERATE and three HARD. Four ask you to put media in order of the speed of sound; the other five are about gases: lighter gases are faster, the speed rises with temperature, and at a fixed temperature the pressure makes no difference. Learn the table and the square-root rule and all nine fall.",
+    "The busiest page of the chapter: ten questions, two EASY, five MODERATE and three HARD. Four ask you to put media in order of the speed of sound; the other six are about gases: lighter gases are faster, the speed rises with temperature (in 2026: by how much when the absolute temperature is four times as high), and at a fixed temperature the pressure makes no difference. Learn the table and the square-root rule and all ten fall.",
   concepts: [
     {
       kind: "reference" as const,

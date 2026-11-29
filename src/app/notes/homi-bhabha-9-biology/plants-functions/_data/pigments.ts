@@ -6,7 +6,7 @@ export const HB9_PF_PIGMENTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each colour in a plant comes from a pigment (green chlorophyll, orange carotene, yellow xanthophyll, red lycopene, red to purple anthocyanin), and growth is steered by hormones and by minerals such as nitrogen and phosphorus.",
   whyItMatters:
-    "Five questions in the bank, one EASY and four MODERATE: three match a colour to its pigment (the red of a tomato, purple, and a list of colour and pigment pairs), one matches three hormones to their jobs, and one picks the signs of phosphorus deficiency.",
+    "Six questions in the bank, one EASY and five MODERATE: three match a colour to its pigment (the red of a tomato, purple, and a list of colour and pigment pairs), one matches three hormones to their jobs, one picks the signs of phosphorus deficiency, and one names the two minerals a plant needs to make chlorophyll.",
   concepts: [
     {
       kind: "reference" as const,

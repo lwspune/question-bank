@@ -6,7 +6,7 @@ export const HB9_CT_OSMOSIS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A cell is mostly oxygen, carbon and hydrogen by mass, its enzymes work best at body temperature, and water moves in or out of it by osmosis depending on the solution around it.",
   whyItMatters:
-    "Four questions in the bank, two MODERATE and two HARD: which element is scarce in the cytoplasm, the temperature at which enzymes work best (given in °F), which everyday example is not water leaving cells, and which drawn cell sits in a hypertonic solution.",
+    "Five questions in the bank, three MODERATE and two HARD: which element is scarce in the cytoplasm, the temperature at which enzymes work best (given in °F), which everyday example is not water leaving cells, which drawn cell sits in a hypertonic solution, and red blood cells that swell, shrink or stay the same in three solutions.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const HB9_AG_BREEDS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Chicken breeds are sorted by what they are reared for (eggs, meat, or both), and cattle breeds by the animal: Indian cow, foreign cow or buffalo.",
   whyItMatters:
-    "The busiest page of the chapter: seven questions, all MODERATE. Five sort chicken breeds into egg layers, meat breeds and breeds kept for both (two of them read a Venn diagram or a flow chart), and two ask you to pick the buffalo among cows or the cow among buffaloes. Learn the two tables and all seven fall.",
+    "The busiest page of the chapter: eight questions, all MODERATE. Six sort chicken breeds into egg layers, meat breeds and breeds kept for both (three of them read a Venn diagram or a flow chart), and two ask you to pick the buffalo among cows or the cow among buffaloes. Learn the two tables and all eight fall.",
   concepts: [
     {
       kind: "reference" as const,
