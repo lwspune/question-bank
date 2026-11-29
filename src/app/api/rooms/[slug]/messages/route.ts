@@ -8,11 +8,14 @@
  *      (none)        the latest page, with the pinned question
  * POST { body, replyTo? }  a student's message: lib/rooms/text refuses phone
  *                    numbers, emails, links and abuse before the database's
- *                    guard checks membership, mute, rate and length.
+ *                    guard checks membership, mute, rate and length. A tips
+ *                    question then gets V's link to the matching tips post
+ *                    (lib/rooms/tipsServer, after the response).
  */
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { loadMessages, postMessage } from "@/lib/rooms/server";
 import { checkRoomText } from "@/lib/rooms/text";
+import { replyWithTipsLink } from "@/lib/rooms/tipsServer";
 import { parseRoomPost } from "@/lib/rooms/validate";
 import { parseReactionIds } from "@/lib/rooms/reactions";
 import { dbErrorResponse, readJson, roomRoute } from "@/lib/rooms/route";
@@ -42,6 +45,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (!text.ok) return NextResponse.json({ error: text.error }, { status: 400 });
     const r = await postMessage(db, user.id, slug, text.body, parsed.value.replyTo);
     if ("dbError" in r) return dbErrorResponse("post", r.dbError);
+    // A tips question gets V's link to our tips post, after the response (2026-11-29).
+    const posted = { id: r.view.id, body: text.body };
+    after(() => replyWithTipsLink(db, user.id, slug, posted));
     return NextResponse.json({ ok: true, message: r.view });
   });
 }

@@ -5,7 +5,7 @@
  * linkOpensHere: our own pages open in the same tab, any other site in a new one.
  */
 import { describe, it, expect } from "vitest";
-import { splitLinks, linkOpensHere } from "@/lib/rooms/links";
+import { splitLinks, linkOpensHere, ownSiteLinks } from "@/lib/rooms/links";
 
 describe("splitLinks", () => {
   it("returns one text piece when there is no link", () => {
@@ -42,5 +42,22 @@ describe("linkOpensHere", () => {
     expect(linkOpensHere("https://intl.pyqvault.com/imat")).toBe(true);
     expect(linkOpensHere("https://upsc.gov.in/notice")).toBe(false);
     expect(linkOpensHere("https://pyqvault.com.evil.org/")).toBe(false);
+  });
+});
+
+// V's circle replies (2026-11-29): a tips reply links our post. V's model
+// answers are told never to link other sites, and this is the guard if one does.
+describe("ownSiteLinks", () => {
+  it("keeps a link to our own site", () => {
+    expect(ownSiteLinks("Read this\nhttps://www.pyqvault.com/blog/cbse-class-12-maths-tips-2027")).toEqual([
+      { kind: "text", text: "Read this\n" },
+      { kind: "link", href: "https://www.pyqvault.com/blog/cbse-class-12-maths-tips-2027", text: "https://www.pyqvault.com/blog/cbse-class-12-maths-tips-2027" },
+    ]);
+  });
+
+  it("turns any other site back into plain text", () => {
+    expect(ownSiteLinks("See https://example.org/a and https://pyqvault.com.evil.org/x")).toEqual([
+      { kind: "text", text: "See https://example.org/a and https://pyqvault.com.evil.org/x" },
+    ]);
   });
 });
