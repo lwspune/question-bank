@@ -4975,6 +4975,7 @@ export type Database = {
           calculator: string
           created_at: string
           id: string
+          last_checked_at: string
           max_marks: number
           sections: Json
           sheet_hash: string
@@ -4986,6 +4987,7 @@ export type Database = {
           calculator: string
           created_at?: string
           id?: string
+          last_checked_at?: string
           max_marks: number
           sections: Json
           sheet_hash: string
@@ -4997,6 +4999,7 @@ export type Database = {
           calculator?: string
           created_at?: string
           id?: string
+          last_checked_at?: string
           max_marks?: number
           sections?: Json
           sheet_hash?: string
@@ -6848,13 +6851,14 @@ export type Database = {
           paywall_students: number
         }[]
       }
-      score_check_spread: {
-        Args: { p_calculator: string; p_sitting: string }
-        Returns: {
-          bucket: number
-          n: number
-          sheets: number
-        }[]
+      score_check_standing: {
+        Args: {
+          p_calculator: string
+          p_min?: number
+          p_sitting: string
+          p_total: number
+        }
+        Returns: Json
       }
       set_path_covered: {
         Args: { p_chapters: string[]; p_path: string }

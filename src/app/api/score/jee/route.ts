@@ -10,7 +10,10 @@
  * is only for saving), so it is rate-limited per IP: every call makes one
  * outbound request to NTA.
  *
- * Replies: 200 { ok: true, sitting, score } · 4xx { ok: false, error } with a
+ * Signed in, the row is stamped as the student's latest check and the reply
+ * carries how others in the same sitting scored (migration 0302).
+ *
+ * Replies: 200 { ok: true, sitting, score, saved, signedIn, standing } · 4xx { ok: false, error } with a
  * message written for the student.
  */
 import { NextResponse, type NextRequest } from "next/server";
@@ -23,6 +26,7 @@ import { JEE_MAINS_PAPER } from "@/lib/mocks/blueprints";
 import { checkSheetUrl, fetchSheetHtml, htmlToSheetText, matchKeyRow, sheetHash } from "@/lib/scoreCalc/jeeServer";
 import { getJeeKeyRows } from "@/lib/scoreCalc/jeeKeys";
 import { parseNtaResponseText, scoreNtaSheet } from "@/lib/scoreCalc/ntaSheet";
+import { markChecked, readStanding } from "@/lib/scoreCalc/standingServer";
 
 const Body = z.object({ url: z.string().min(10).max(2000) });
 const LIMIT_PER_HOUR = 20;
@@ -99,16 +103,12 @@ export async function POST(request: NextRequest) {
   );
   if (saveError) console.error(`[score/jee] score_checks write failed: ${saveError.message}`);
   // Checked once signed out, then again signed in: the sheet's row exists
-  // without an owner, so give it this account (never take one from another).
+  // without an owner, so give it this account (never take one from another),
+  // and stamp it as this student's latest check for the comparison.
+  let standing = null;
   if (!saveError && userId) {
-    const { error: claimError } = await admin
-      .from("score_checks")
-      .update({ user_id: userId })
-      .eq("calculator", "jee-main")
-      .eq("sitting", match.row.sitting)
-      .eq("sheet_hash", sheetHash(responses))
-      .is("user_id", null);
-    if (claimError) console.error(`[score/jee] score_checks claim failed: ${claimError.message}`);
+    await markChecked(admin, { calculator: "jee-main", sitting: match.row.sitting, sheetHash: sheetHash(responses) }, userId);
+    standing = await readStanding(admin, "jee-main", match.row.sitting, result.score.total);
   }
 
   const [date, shift] = match.row.sitting.split("-s");
@@ -117,5 +117,7 @@ export async function POST(request: NextRequest) {
     sitting: { date, shift: Number(shift), region: match.row.region, keyStatus: match.row.status },
     score: result.score,
     saved: !saveError && userId !== null,
+    signedIn: userId !== null,
+    standing,
   });
 }
