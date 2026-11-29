@@ -10,12 +10,13 @@ import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
 import ReportProvenance from "@/app/guide/_components/ReportProvenance";
 import KeyInsights from "@/app/guide/_components/KeyInsights";
 import TrendsFaq from "@/app/guide/_components/TrendsFaq";
-import { appearedColumn, keyInsights, perPaperInsightInput, trendsFaq } from "@/lib/guide/trendsInsights";
+import { appearedColumn, keyInsights, trendsFaq } from "@/lib/guide/trendsInsights";
 import { trendsReportFor } from "@/lib/guide/trendsReports";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { resolveTaxonomy } from "@/lib/guide/resolveTaxonomy";
 import { OVERVIEW, ROUTES } from "../_data/cds-maths";
 import { CHAPTER_MATRIX, PAPERS, PAPER_TOTALS } from "../_data/matrix.generated";
+import { INSIGHTS } from "../_data/insights";
 import { DRIFT_CALLOUTS, HARD_BY_YEAR, WINDOWS, WINDOW_PAPERS, WINDOW_RATES, ratesFor } from "../_data/trends";
 
 export const revalidate = 86400;
@@ -37,19 +38,9 @@ const HARD_BEFORE = pooledHard(FIRST_YEAR, 2022);
 const HARD_SINCE = pooledHard(2023, LAST_YEAR);
 
 /**
- * The Key numbers box, the FAQ and the table's "In papers" column, all
- * computed from the grid. The windows are the page's own earliest and latest.
+ * The table's "In papers" column, computed from the same numbers as the Key
+ * numbers box (../_data/insights.ts).
  */
-const windowById = (id: (typeof WINDOWS)[number]["id"]) => WINDOWS.find((w) => w.id === id)!;
-const INSIGHTS = perPaperInsightInput({
-  exam: "CDS",
-  subject: "Maths",
-  rows: CHAPTER_MATRIX,
-  years: PAPERS.map((p) => p.year),
-  questions: TOTAL_Q,
-  early: windowById("early"),
-  recent: windowById("recent"),
-});
 const APPEARED = appearedColumn(INSIGHTS);
 
 export const metadata: Metadata = {
@@ -108,7 +99,7 @@ export default async function Trends() {
         <StatBlock stats={stats} />
       </GuideHero>
       <ReportProvenance route={ROUTE} papers={stats[1].value} questions={stats[2].value} />
-      <KeyInsights lines={keyInsights(INSIGHTS)} />
+      <KeyInsights lines={keyInsights(INSIGHTS)} imageSlug="cds-maths" />
 
       <section className="mt-10 rounded-lg border-l-4 border-primary bg-primary/5 p-5">
         <h2 className="text-base font-semibold tracking-tight">How to read this page</h2>

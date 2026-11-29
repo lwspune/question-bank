@@ -87,6 +87,17 @@ const nextConfig = {
         has: [{ type: "host", value: ".*\\.workers\\.dev" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // 2026-11-29: no other site may show our pages inside a frame (clickjacking on sign-in,
+      // pricing, checkout). Nothing legitimate frames us; Razorpay and Paddle are framed INSIDE
+      // our pages, which this does not touch. The CSP carries frame-ancestors only.
+      // tests/frame-ancestors.test.ts.
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
     ];
   },
   async redirects() {

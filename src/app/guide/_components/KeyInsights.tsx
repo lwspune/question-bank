@@ -3,10 +3,15 @@
  * student wants first, and the ones another site or an AI answer quotes.
  * Sentences come from `keyInsights` (src/lib/guide/trendsInsights.ts), computed
  * from the page's own matrix, so the box can never disagree with the grid.
+ *
+ * `imageSlug` (2026-11-29) adds a link to the report's share image (the top
+ * five chapters, with our address printed on it) for Telegram posts and video
+ * thumbnails. Only the seven per-paper reports have one (lib/guide/weightageSubjects).
  */
-import { ListChecks } from "lucide-react";
+import { Download, ListChecks } from "lucide-react";
+import { weightageImagePath } from "@/lib/guide/weightageSubjects";
 
-export default function KeyInsights({ lines }: { lines: string[] }) {
+export default function KeyInsights({ lines, imageSlug }: { lines: string[]; imageSlug?: string }) {
   if (lines.length === 0) return null;
   return (
     <section aria-labelledby="key-numbers" className="mt-10 rounded-lg border bg-card p-6">
@@ -22,6 +27,16 @@ export default function KeyInsights({ lines }: { lines: string[] }) {
           </li>
         ))}
       </ul>
+      {imageSlug && (
+        <a
+          href={weightageImagePath(imageSlug)}
+          download={`${imageSlug}-chapter-weightage.png`}
+          className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-medium text-brand-accent transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Download className="h-4 w-4" aria-hidden />
+          Download the top 5 as an image
+        </a>
+      )}
     </section>
   );
 }
