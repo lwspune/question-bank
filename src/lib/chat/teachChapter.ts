@@ -18,6 +18,7 @@
 /** Where a "Teach me" button sits, for its seen/tapped events (surface teach_chapter). */
 /** lesson_* (2026-11-21): the lesson's own buttons under V's reply (Go on, Explain more simply, Open the notes). */
 /** notes_part (2026-11-27): a notes part opened in the panel from the map; notes_full: left the panel for the full notes page. */
+/** reply_lesson (2026-11-29): a Learn lesson link in V's reply text, played over V (lib/chat/replyLinkAction). */
 export const TEACH_CHAPTER_FROM = [
   "me_weak",
   "mock_result",
@@ -31,6 +32,7 @@ export const TEACH_CHAPTER_FROM = [
   "learn_try_skip",
   "notes_part",
   "notes_full",
+  "reply_lesson",
 ] as const;
 export type TeachChapterFrom = (typeof TEACH_CHAPTER_FROM)[number];
 

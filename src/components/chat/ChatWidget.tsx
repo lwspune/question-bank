@@ -1360,6 +1360,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               const labels = t.lesson ? lessonLinkLabels(t.lesson) : undefined;
               // The lesson's buttons go under the latest reply only, once its last line is out.
               const lessonHere = t.lesson && lessonHasButtons(t.lesson) && !t.reveal && i === lastReplyAt ? t.lesson : null;
+              // A Learn lesson link in the reply plays over V, as a map row does (2026-11-29); a reply path carries no ?course=, so the map's course fills it.
+              const openReplyLesson = (target: LessonTarget) => {
+                const course = target.course ?? t.lesson?.course ?? null;
+                sendActivity({ kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "reply_lesson", ...(course ? { course } : {}) });
+                setPlaying({ ...target, course });
+              };
               return (
                 <div key={n} className={`max-w-[90%] ${MESSAGE_IN}`}>
                   {/* The lesson's map comes first, as in mockup B: V's text then runs straight into the question to try. */}
@@ -1392,6 +1398,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       onReply={(step) => replyToStep(i, step)}
                       onNavigate={close}
                       onOpenNotes={(href, from) => openNotes(href, from, null)}
+                      onOpenLesson={openReplyLesson}
                       onGrow={() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight })}
                       onDone={() => endReveal(i)}
                     />
@@ -1406,11 +1413,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                             labels={labels}
                             onNavigate={close}
                             onOpenNotes={(href, from) => openNotes(href, from, null)}
+                            onOpenLesson={openReplyLesson}
                             onGrow={() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight })}
                             onDone={() => endReveal(i)}
                           />
                         ) : (
-                          <ReplyText text={t.text} links={t.links} labels={labels} onNavigate={close} onOpenNotes={(href, from) => openNotes(href, from, null)} />
+                          <ReplyText text={t.text} links={t.links} labels={labels} onNavigate={close} onOpenNotes={(href, from) => openNotes(href, from, null)} onOpenLesson={openReplyLesson} />
                         )}
                       </div>
                     </div>
