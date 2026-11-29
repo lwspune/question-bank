@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import { recordChatInteraction, setReplyFeedback } from "@/lib/chat/interactionsAdmin";
 import { solutionHash } from "@/lib/chat/boardAnswer";
 import { testRunId } from "./helpers/runId";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -27,10 +28,11 @@ describe.skipIf(!HAS_ENV)("V's board answers (0286)", () => {
     anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
       auth: { persistSession: false },
     });
-    // Any question will do, and one with no board answer yet, so the cleanup deletes only ours.
+    // A seed question (another file's fixture can be deleted mid-run, tests/test-db-sharing.test.ts),
+    // and one with no board answer yet, so the cleanup deletes only ours.
     const { data: taken } = await admin.from("question_board_answers").select("question_id");
     const skip = new Set(((taken ?? []) as { question_id: string }[]).map((r) => r.question_id));
-    const { data } = await admin.from("questions").select("id").limit(50);
+    const { data } = await admin.from("questions").select("id").like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`).limit(50);
     questionId = ((data ?? []) as { id: string }[]).find((r) => !skip.has(r.id))!.id;
   });
 

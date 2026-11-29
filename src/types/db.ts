@@ -6314,6 +6314,15 @@ export type Database = {
         Args: { p_reason: string; p_submission: string }
         Returns: undefined
       }
+      auth_user_names: {
+        Args: { p_ids: string[] }
+        Returns: {
+          email: string
+          full_name: string
+          id: string
+          name: string
+        }[]
+      }
       board_paper_replace: {
         Args: { p_items: Json; p_paper: Json }
         Returns: number
@@ -6329,6 +6338,31 @@ export type Database = {
           failed: number
           tokens_in: number
           tokens_out: number
+        }[]
+      }
+      chat_conversation_page: {
+        Args: { p_before?: string; p_limit?: number }
+        Returns: {
+          conversation_id: string
+          last_at: string
+        }[]
+      }
+      chat_conversation_stats: {
+        Args: never
+        Returns: {
+          conversations: number
+          helpful: number
+          late_answers: number
+          late_read: number
+          not_helpful: number
+        }[]
+      }
+      chat_event_counts: {
+        Args: never
+        Returns: {
+          event_type: string
+          n: number
+          question_id: string
         }[]
       }
       claim_reveal: {
