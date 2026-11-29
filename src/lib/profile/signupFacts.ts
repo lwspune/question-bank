@@ -46,11 +46,15 @@ export const SIGNUP_FACTS_WINDOW_MS = 30 * 60 * 1000;
 export function shouldSaveSignupFacts(input: {
   createdAt: string | null | undefined;
   lastSignInAt: string | null | undefined;
+  /** The code step's sign-in (2026-11-29): the window runs from that first sign-in. */
+  emailConfirmedAt?: string | null;
   signupCountry: string | null | undefined;
   now: Date;
 }): boolean {
   if (input.signupCountry) return false;
-  if (!isNewAccount(input.createdAt, input.lastSignInAt)) return false;
-  const age = input.now.getTime() - Date.parse(input.createdAt as string);
+  if (!isNewAccount(input.createdAt, input.lastSignInAt, input.emailConfirmedAt)) return false;
+  const made = Date.parse(input.createdAt as string);
+  const confirmed = input.emailConfirmedAt ? Date.parse(input.emailConfirmedAt) : NaN;
+  const age = input.now.getTime() - (Number.isFinite(confirmed) ? Math.max(made, confirmed) : made);
   return Number.isFinite(age) && age >= 0 && age < SIGNUP_FACTS_WINDOW_MS;
 }
