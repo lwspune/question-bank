@@ -56,15 +56,16 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontSize: "84px",
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: "-0.04em",
             }}
           >
-            Everything you need
-            <br />
-            to crack the exam.
+            <span>Everything you need</span>
+            <span>to crack the exam.</span>
           </div>
           <div
             style={{
