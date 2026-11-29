@@ -18,6 +18,7 @@ import {
   difficultyLine,
   subtopicsLine,
   updatedLine,
+  landingDescription,
   type ChapterProfile,
 } from "../src/lib/questions/landingSummary";
 
@@ -158,5 +159,30 @@ describe("updatedLine", () => {
   it("is null for a missing or unparseable date", () => {
     expect(updatedLine(null)).toBeNull();
     expect(updatedLine("not a date")).toBeNull();
+  });
+});
+
+describe("landingDescription", () => {
+  // The <meta> description is the line Google shows AND the line ChatGPT
+  // quotes beside our link (owner, 2026-11-29: a buyer came from ChatGPT
+  // wanting MPSC papers to print). Students search "PDF", so the line names
+  // the PDF; it never calls the PDF free, because the download needs a pass.
+  const lead =
+    "224 MPSC Group B & C Prelims Economics previous year questions (PYQs) from 17 papers, 2017 to 2026, with answers.";
+  const d = landingDescription({ chapterName: "Indian Economy", lead });
+
+  it("opens with the chapter and the lead, then says practice is free and a PDF can be downloaded", () => {
+    expect(d).toBe(
+      "Indian Economy: 224 MPSC Group B & C Prelims Economics previous year questions (PYQs) from 17 papers, 2017 to 2026, with answers. Practise free online, or download as a PDF with answer key."
+    );
+  });
+
+  it("never calls the PDF or the download free", () => {
+    expect(d).not.toMatch(/free\s+(pdf|download)/i);
+    expect(d).not.toMatch(/(pdf|download)[^.]*\bfree\b/i);
+  });
+
+  it("names no pass, price or limit (general copy, owner 2026-11-07)", () => {
+    expect(d).not.toMatch(/\bpass\b|₹|\blimit/i);
   });
 });

@@ -38,6 +38,7 @@ import {
 } from "@/lib/questions/landing";
 import {
   landingLead,
+  landingDescription,
   difficultyLine,
   subtopicsLine,
   updatedLine,
@@ -135,7 +136,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   });
   // The same sentence the page opens with, so the <meta> tag and the first
   // screen state the same facts (count, papers, years).
-  const description = `${landing.chapterName}: ${landingLead(landing)} Free to browse.`;
+  const description = landingDescription({ chapterName: landing.chapterName, lead: landingLead(landing) });
 
   // An exam whose figures must stay out of image search (registry noImageIndex).
   const robots = examRobots(landing.examSlug);

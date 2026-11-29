@@ -63,6 +63,17 @@ export function landingLead(input: {
 }
 
 /**
+ * The page's <meta> description: the chapter, the lead, then what a reader can
+ * do with it. This is the line Google shows and the line ChatGPT quotes beside
+ * our link, so it names the PDF students search for (owner, 2026-11-29). It
+ * never calls the PDF free (the download needs a pass) and, being general
+ * copy, names no pass, price or limit.
+ */
+export function landingDescription(input: { chapterName: string; lead: string }): string {
+  return `${input.chapterName}: ${input.lead} Practise free online, or download as a PDF with answer key.`;
+}
+
+/**
  * "Difficulty: 61 easy · 84 moderate · 31 hard." — zero buckets omitted.
  *
  * Null when fewer than TWO buckets are populated: a chapter whose every row is
