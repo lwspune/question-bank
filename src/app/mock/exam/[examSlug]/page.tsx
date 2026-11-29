@@ -91,21 +91,36 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
 /** Years of past papers, each a row of links to the papers' reading pages. */
 function PaperYears({ years }: { years: PaperIndex["years"] }) {
   return (
-    <dl className="mt-3 space-y-2 text-sm">
-      {years.map(({ year, papers }) => (
+    <dl className="mt-3 space-y-3 text-sm">
+      {years.map(({ year, sittings }) => (
         <div key={year} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
           <dt className="w-12 shrink-0 font-semibold tabular-nums text-foreground">{year}</dt>
-          <dd className="flex flex-wrap gap-x-4 gap-y-1">
-            {papers.map((p) => (
-              <Link
-                key={p.href}
-                href={p.href}
-                prefetch={false}
-                className="text-brand-accent underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {p.label}
-              </Link>
-            ))}
+          <dd>
+            {/* One line per sitting (owner, 2026-11-29): "19 May Shift II: Mathematics · Physics & Chemistry". */}
+            <ul className="space-y-1">
+              {sittings.map((s) => {
+                const whole = s.papers.length === 1 && s.papers[0].label === s.label;
+                return (
+                  <li key={s.label} className="text-muted-foreground">
+                    {!whole && <span className="text-foreground">{s.label}: </span>}
+                    {s.papers.map((p, i) => (
+                      <span key={p.href}>
+                        {i > 0 && " · "}
+                        <Link
+                          href={p.href}
+                          prefetch={false}
+                          aria-label={`${p.fullLabel}, read with answers`}
+                          title={p.fullLabel}
+                          className="text-brand-accent underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {p.label}
+                        </Link>
+                      </span>
+                    ))}
+                  </li>
+                );
+              })}
+            </ul>
           </dd>
         </div>
       ))}
@@ -283,10 +298,10 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
       {paperIndex.years.length > 0 && (
         <section className="mt-8" aria-labelledby="read-papers">
           <h2 id="read-papers" className="section-title text-lg font-semibold">
-            Read the past papers with answers
+            Read past papers with answers (no timer)
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Every {exam.examName} paper here, question by question, with the answer and a worked solution.
+            Every {exam.examName} paper here, question by question, with the answer and a worked solution. To sit one timed, use Start above.
           </p>
           <PaperYears years={recentYears} />
           {/* Older years folded (owner, 2026-11-29): 84 MHT-CET links were ~6
@@ -295,7 +310,7 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
             <details className="group mt-3">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-sm text-sm font-medium text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
-                Older papers ({olderYears.reduce((n, y) => n + y.papers.length, 0)})
+                Older papers ({olderYears.reduce((n, y) => n + y.sittings.reduce((k, s) => k + s.papers.length, 0), 0)})
               </summary>
               <PaperYears years={olderYears} />
             </details>
