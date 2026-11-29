@@ -14,6 +14,11 @@
   // back into this Worker by a shortcut.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
+  // Plain settings, part of the deploy (not secrets). HOST_PLATFORM makes readCountry trust
+  // Cloudflare's cf-ipcountry header instead of Vercel's (src/lib/acquisition/country.ts).
+  "vars": {
+    "HOST_PLATFORM": "cloudflare"
+  },
   "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
