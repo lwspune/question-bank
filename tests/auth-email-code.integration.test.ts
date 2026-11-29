@@ -15,7 +15,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { resetPasswordWithCode, verifySignupCode } from "@/lib/auth/emailCode";
 import { testRunId } from "./helpers/runId";
-import { signInWorks } from "./helpers/fixture";
+import { SIGN_IN_TEST_TIMEOUT_MS, signInWorks } from "./helpers/fixture";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -89,7 +89,7 @@ describe.skipIf(!HAS_ENV)("email codes", () => {
 
     expect(await signInWorks("old password", anonClient(), { email: RESET_EMAIL, password: PASSWORD })).toBe(false);
     expect(await signInWorks("new password", anonClient(), { email: RESET_EMAIL, password: NEW_PASSWORD })).toBe(true);
-  });
+  }, SIGN_IN_TEST_TIMEOUT_MS);
 
   it("a wrong reset code changes nothing", async () => {
     const student = anonClient();
