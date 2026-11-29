@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { fitTitle } from "@/lib/seo/title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Download, History } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, History } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import ScoreCalcPromo from "@/components/ScoreCalcPromo";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getPublishedMocks, type MockListItem } from "@/lib/mocks/query";
 import { hubRows, shortMockTitle } from "@/lib/mocks/hub";
+import { buildPaperIndex, splitRecentYears, type PaperIndex } from "@/lib/mocks/paperIndex";
 import { OwnAttemptsProvider } from "@/app/mock/_components/OwnAttempts";
 import NextMockCard from "@/app/mock/_components/NextMockCard";
 import MockHubTabs, { type HubMockRow, type HubMockTab } from "@/app/mock/_components/MockHubTabs";
@@ -87,6 +88,31 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
  * a shelf that does not exist; drawing it as a faded card made it look
  * tappable, and Clarity (2026-10-01) recorded a visitor tapping both.
  */
+/** Years of past papers, each a row of links to the papers' reading pages. */
+function PaperYears({ years }: { years: PaperIndex["years"] }) {
+  return (
+    <dl className="mt-3 space-y-2 text-sm">
+      {years.map(({ year, papers }) => (
+        <div key={year} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+          <dt className="w-12 shrink-0 font-semibold tabular-nums text-foreground">{year}</dt>
+          <dd className="flex flex-wrap gap-x-4 gap-y-1">
+            {papers.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                prefetch={false}
+                className="text-brand-accent underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {p.label}
+              </Link>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** "7 past papers · 2009–2017" for one member card on a family page. */
 function memberMeta(card: MockExamCard): string {
   if (card.count === 0) return "Coming soon";
@@ -196,6 +222,8 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
   });
   const rowById: Record<string, HubMockRow> = Object.fromEntries(examMocks.map((m) => [m.id, toRow(m)]));
   const pastIds = hubRows("past-papers", examMocks, Infinity).items.map((m) => m.id);
+  const paperIndex = buildPaperIndex(examMocks, exam.examName);
+  const { recent: recentYears, older: olderYears } = splitRecentYears(paperIndex.years);
 
   return (
     <GuideShell
@@ -248,6 +276,42 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
         <MockHubTabs examSlug={exam.slug} tabs={tabs} />
       </OwnAttemptsProvider>
       {soonLine && <p className="mt-4 text-sm text-muted-foreground">{soonLine}</p>}
+
+      {/* Every past paper's reading page, by year (2026-11-29): the tabs above
+          show five tests, so a crawler saw ~100 words here and no way to the
+          papers themselves. lib/mocks/paperIndex.ts. */}
+      {paperIndex.years.length > 0 && (
+        <section className="mt-8" aria-labelledby="read-papers">
+          <h2 id="read-papers" className="section-title text-lg font-semibold">
+            Read the past papers with answers
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Every {exam.examName} paper here, question by question, with the answer and a worked solution.
+          </p>
+          <PaperYears years={recentYears} />
+          {/* Older years folded (owner, 2026-11-29): 84 MHT-CET links were ~6
+              phone screens. A closed <details> keeps them in the HTML for crawlers. */}
+          {olderYears.length > 0 && (
+            <details className="group mt-3">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-sm text-sm font-medium text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+                Older papers ({olderYears.reduce((n, y) => n + y.papers.length, 0)})
+              </summary>
+              <PaperYears years={olderYears} />
+            </details>
+          )}
+          {paperIndex.marking.length > 0 && (
+            <>
+              <h3 className="mt-5 text-sm font-semibold text-foreground">How {exam.examName} is marked</h3>
+              <ul className="mt-1 space-y-1 text-sm text-muted-foreground">
+                {paperIndex.marking.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
 
       {/* Below the papers (2026-11-12): on a phone it sat above the student's
           own next paper and pushed Start under the tab bar. */}
