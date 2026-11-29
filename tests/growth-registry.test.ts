@@ -90,6 +90,7 @@ describe("EXPERIMENTS", () => {
       "gulf-price",
       "homework-progress",
       "homework-tab",
+      "homi-bhabha-score",
       "imat",
       "indexing",
       "install-app",
