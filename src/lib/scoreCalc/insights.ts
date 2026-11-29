@@ -19,6 +19,9 @@ const share = (s: SectionScore) => (s.max > 0 ? s.marks / s.max : 0);
 export function scoreInsights(blueprint: MockPaperBlueprint, score: Score): string[] {
   const sections = [...score.sections];
   if (sections.length < 2) return [];
+  // Nothing scored anywhere (a blank sheet, or every answer wrong): "even" is
+  // not something to praise, and there is no strongest part to name.
+  if (sections.every((s) => s.marks <= 0)) return [];
   const byShare = [...sections].sort((a, b) => share(b) - share(a));
   const best = byShare[0];
   const worst = byShare[byShare.length - 1];
