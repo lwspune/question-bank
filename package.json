@@ -132,6 +132,7 @@
     "prepush:nonotes": "npm run disk:preflight && npm run prepush:quick:nonotes && npm run build",
     "disk:preflight": "tsx scripts/disk-preflight.ts",
     "needs-notes-lint": "tsx scripts/needs-notes-lint.ts",
+    "gate-skippable": "tsx scripts/gate-skippable.ts",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "quiz:harvest": "tsx scripts/quiz/harvest.ts",
     "quiz:sync": "tsx scripts/quiz/sync.ts",
