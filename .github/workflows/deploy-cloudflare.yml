@@ -43,7 +43,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -96,8 +96,12 @@ jobs:
       # standalone settings it sets (@opennextjs/aws buildNextApp.js setStandaloneBuildMode).
       # HOSTED_BUILD: pre-build only the pages people read and render 4 pages at a time, as on
       # Vercel (src/lib/seo/prerenderBudget.ts, next.config.mjs). NODE_OPTIONS as deploy.yml.
+      # --webpack (experiment, 2026-11-30): Turbopack copies each shared module into many
+      # chunk files (run 7: 117.7 MB of code is 30.5 MB unique) and a Worker carries all of
+      # them. Webpack shares modules between server chunks; this run measures whether that
+      # brings the Worker near Cloudflare's 10 MiB limit.
       - name: Next build
-        timeout-minutes: 35
+        timeout-minutes: 55
         env:
           HOSTED_BUILD: "1"
           NODE_OPTIONS: --max-old-space-size=8192
@@ -108,7 +112,7 @@ jobs:
           set -o pipefail
           bash scripts/deploy/mem-watchdog.sh & wd=$!
           trap 'kill $wd 2>/dev/null || true' EXIT
-          /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npm run build 2>&1 | tee next-build.log
+          /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npm run build -- --webpack 2>&1 | tee next-build.log
 
       # Run 3 (46270751853): the pack step's own node process grew to 14.2 GB in ~80 s and the
       # watchdog stopped it. The runner has 16 GB RAM + 4 GB swap; add 20 GB of swap so the pack
