@@ -69,7 +69,8 @@ async function main() {
           ? [...b.headers.flat(), ...b.rows.flat(2)]
           : []
   );
-  const internal = links.filter((l) => l.kind === "link" && !l.external).length;
+  const buttons = blocks.filter((b) => b.kind === "button").length;
+  const internal = links.filter((l) => l.kind === "link" && !l.external).length + buttons;
   if (internal === 0) warnings.push("No link into the site (/mock, /question-papers, /notes...): add at least one.");
   const unofficial = article.sources.filter((s) => {
     const c = checkHref(s.url);

@@ -173,6 +173,26 @@ describe("parseArticleBody", () => {
     expect(blocks.filter((b) => b.kind === "h2").map((b) => (b as { id: string }).id)).toEqual(["marks", "marks-2"]);
   });
 
+  it("reads a [[words]](/path) line as a button, ending the paragraph above it", () => {
+    const blocks = parseArticleBody(
+      "Count it in 2 minutes.\n[[Count my score]](/score-calculator/homi-bhabha)\nThen read on."
+    );
+    expect(blocks).toEqual([
+      { kind: "p", inlines: [{ kind: "text", text: "Count it in 2 minutes." }] },
+      { kind: "button", text: "Count my score", href: "/score-calculator/homi-bhabha" },
+      { kind: "p", inlines: [{ kind: "text", text: "Then read on." }] },
+    ]);
+  });
+
+  it("never makes a button out of a link to another site", () => {
+    expect(parseArticleBody("[[Go]](https://example.com/x)")).toEqual([
+      { kind: "p", inlines: [{ kind: "text", text: "Go" }] },
+    ]);
+    expect(parseArticleBody("[[Go]](javascript:alert(1))")).toEqual([
+      { kind: "p", inlines: [{ kind: "text", text: "Go" }] },
+    ]);
+  });
+
   it("keeps a multi-line display equation in one paragraph", () => {
     const blocks = parseArticleBody("\\[\na+b\n\\]");
     expect(blocks).toHaveLength(1);
@@ -256,6 +276,22 @@ describe("validateArticle", () => {
 
   it("refuses a slug that a code post already uses", () => {
     expect(validateArticle({ ...GOOD, slug: "nda-2-2026-maths-paper-analysis" }).join()).toContain("already");
+  });
+
+  it("passes a button to a page on this site", () => {
+    expect(validateArticle({ ...GOOD, body: GOOD.body + "\n\n[[Count my score]](/score-calculator/jee-main)" })).toEqual([]);
+  });
+
+  it("refuses a button to another site, a button inside a sentence, and an over-long button", () => {
+    expect(validateArticle({ ...GOOD, body: GOOD.body + "\n\n[[Go]](https://example.com/)" }).join()).toContain(
+      "button"
+    );
+    expect(
+      validateArticle({ ...GOOD, body: GOOD.body + "\n\nTap [[Count my score]](/score-calculator/jee-main) now." }).join()
+    ).toContain("own line");
+    expect(
+      validateArticle({ ...GOOD, body: GOOD.body + `\n\n[[${"word ".repeat(10)}]](/mock)` }).join()
+    ).toContain("button");
   });
 
   it("counts a spaced en dash or double hyphen as an em dash", () => {
