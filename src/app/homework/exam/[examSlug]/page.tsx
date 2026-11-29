@@ -10,6 +10,7 @@ import { getPlanLinks, listPublishedPlans } from "@/lib/homework/query";
 import { homeworkSideNav } from "@/lib/homework/chapters";
 import { examHomeworkPageHref, HOMEWORK_HUB, MOST_ASKED } from "@/lib/homework/links";
 import PlanCard from "../../_components/PlanCard";
+import { canonicalFor } from "@/lib/sites/intl";
 
 type Params = { examSlug: string };
 
@@ -38,7 +39,7 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
   return {
     title: `${exam.displayName} Most Asked PYQs: Top 10 by Chapter and Daily Homework`,
     description: `The ${exam.displayName} past questions asked most often: the Top 10 PYQs of every chapter, and daily homework, five questions a day, the most asked first.`,
-    alternates: { canonical: examHomeworkPageHref(exam.slug) },
+    alternates: { canonical: canonicalFor(examHomeworkPageHref(exam.slug)) },
   };
 }
 

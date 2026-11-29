@@ -32,6 +32,11 @@ function samplePaths(slug: string): string[] {
     `/formula/${slug}/biology/enzymes`,
     `/mock/exam/${slug}`,
     `/mock/exam/${slug}/past-papers`,
+    // Homework was missing until 2026-11-29: www served /homework/imat-* with
+    // a www canonical while intl's sitemap listed the intl copy.
+    `/homework/exam/${slug}`,
+    `/homework/${slug}-biology`,
+    `/homework/${slug}-biology/days`,
     `/mock/${slug}-2023`,
     `/mock/${slug}-2023/paper`,
     `/questions/${slug}/biology/cell-biology`,

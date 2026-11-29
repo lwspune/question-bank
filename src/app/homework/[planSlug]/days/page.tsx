@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { HOMEWORK_HUB, MOST_ASKED, dayHref, daysHref, planHref } from "@/lib/homework/links";
 import { homeworkDownloads, planWording } from "@/lib/homework/display";
 import { planIntro } from "@/lib/homework/intro";
+import { canonicalFor } from "@/lib/sites/intl";
 
 // Plans change only when the plan builder runs; a day is plenty.
 export const revalidate = 86400;
@@ -41,7 +42,7 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
   return {
     title: `${plan.title} Daily Homework from ${planWording(plan.examName).papers} Papers`,
     description: `${plan.examName} ${plan.subjectName} ${planWording(plan.examName).questions}, ${plan.perDay} a day, ${homeworkDownloads(plan.examName) ? "as a file to hand out" : "to do on screen"}. The questions ${planWording(plan.examName).asker} asked again come first.`,
-    alternates: { canonical: daysHref(plan.slug) },
+    alternates: { canonical: canonicalFor(daysHref(plan.slug)) },
   };
 }
 

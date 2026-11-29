@@ -121,6 +121,8 @@ export const config = {
     "/mock/(imat-.*)",
     "/questions/imat",
     "/questions/imat/:path*",
+    "/homework/exam/imat",
+    "/homework/(imat-.*)",
     // ENEM (2026-11-15)
     "/exams/enem",
     "/notes/enem",
@@ -133,6 +135,8 @@ export const config = {
     "/mock/(enem-.*)",
     "/questions/enem",
     "/questions/enem/:path*",
+    "/homework/exam/enem",
+    "/homework/(enem-.*)",
     {
       source: "/((?!_next/static|_next/image|api/).*)",
       missing: [{ type: "host", value: "www\\.pyqvault\\.com" }],
