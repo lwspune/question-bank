@@ -69,10 +69,12 @@ jobs:
       - name: Worker settings (names only in the log)
         run: npx tsx scripts/deploy/cloudflare-env.ts "$RUNNER_TEMP/worker-env.json"
 
-      # The adapter compiles every .env* file in the project into the Worker's code.
+      # The adapter compiles .env, .env.<mode>, .env.local and .env.<mode>.local into the
+      # Worker's code (@opennextjs/cloudflare extract-project-env-vars.js). The committed
+      # *.example templates hold no values and are never read, so they are allowed.
       - name: No .env file in the project
         run: |
-          if ls -a | grep -E '^\.env'; then
+          if ls -a | grep -E '^\.env' | grep -v '\.example$'; then
             echo "::error::A .env file is in the project (above); its values would be compiled into the Worker."
             exit 1
           fi
