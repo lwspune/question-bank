@@ -17,6 +17,7 @@
 import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
 import { perPaper, windowPerPaper } from "@/lib/guide/jeeTrendsMatrix";
 import { CHAPTER_MATRIX, EXCLUDED_BEFORE_2021, YEARS } from "./matrix.generated";
+import { EARLY, RECENT } from "./insights";
 
 export type GuideRoute = {
   slug: string; // path segment after /guide/jee-mains-maths (or "" for landing)
@@ -79,9 +80,8 @@ export const PAPER = {
   minutesPerQuestion: 2.4,
 } as const;
 
-/** Years in the grid's two comparison windows. */
-export const EARLY = { from: 2021, to: 2024, label: "2021–24" } as const;
-export const RECENT = { from: 2025, to: 2026, label: "2025–26" } as const;
+/** Years in the grid's two comparison windows (defined beside the share image's numbers). */
+export { EARLY, RECENT };
 
 export type ChapterRow = {
   /** Canonical DB chapter name. */
