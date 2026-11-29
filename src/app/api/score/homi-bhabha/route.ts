@@ -13,7 +13,12 @@
  * Open to visitors without an account (the score is the reward), so it is
  * rate-limited per IP: each call may write a row.
  *
- * Replies: 200 { ok: true, keyBy, score, wrong, blank, grace, questions }
+ * Signed in, the row is stamped as the student's latest check and the reply
+ * carries how others scored (migration 0302: signed-in students only, each
+ * once, shown from 50). Signed out, `standing` is null and the page asks them
+ * to sign in to compare.
+ *
+ * Replies: 200 { ok: true, keyBy, score, wrong, blank, grace, questions, signedIn, standing }
  *          4xx/5xx { ok: false, error } with a message written for the student.
  */
 import { createHash } from "node:crypto";
@@ -25,6 +30,7 @@ import { checkAndIncrement } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { HB_SITTING, markAnswers, parseAnswers } from "@/lib/scoreCalc/homiBhabha";
 import { getHomiBhabhaPaper } from "@/lib/scoreCalc/homiBhabhaServer";
+import { markChecked, readStanding } from "@/lib/scoreCalc/standingServer";
 
 const CALCULATOR = "homi-bhabha";
 const Body = z.object({ answers: z.string().length(100) });
@@ -87,16 +93,10 @@ export async function POST(request: NextRequest) {
     { onConflict: "calculator,sitting,sheet_hash", ignoreDuplicates: true },
   );
   if (saveError) console.error(`[score/homi-bhabha] score_checks write failed: ${saveError.message}`);
-  // Checked signed out, then again signed in: give the ownerless row this account.
+  let standing = null;
   if (!saveError && userId) {
-    const { error: claimError } = await admin
-      .from("score_checks")
-      .update({ user_id: userId })
-      .eq("calculator", CALCULATOR)
-      .eq("sitting", HB_SITTING.sitting)
-      .eq("sheet_hash", sheetHash)
-      .is("user_id", null);
-    if (claimError) console.error(`[score/homi-bhabha] score_checks claim failed: ${claimError.message}`);
+    await markChecked(admin, { calculator: CALCULATOR, sitting: HB_SITTING.sitting, sheetHash }, userId);
+    standing = await readStanding(admin, CALCULATOR, HB_SITTING.sitting, marked.score.total);
   }
 
   const show = new Set([...marked.wrong, ...marked.blank]);
@@ -108,5 +108,7 @@ export async function POST(request: NextRequest) {
     blank: marked.blank,
     grace: marked.grace,
     questions: paper.questions.filter((q) => show.has(q.number)),
+    signedIn: userId !== null,
+    standing,
   });
 }

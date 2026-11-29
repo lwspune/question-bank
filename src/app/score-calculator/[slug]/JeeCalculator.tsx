@@ -18,12 +18,14 @@ import { JEE_MAINS_PAPER } from "@/lib/mocks/blueprints";
 import { scoreInsights } from "@/lib/scoreCalc/insights";
 import { formatMarks, scoreShareText, sittingLabel, type SittingInfo } from "@/lib/scoreCalc/display";
 import type { Score } from "@/lib/scoreCalc/score";
+import type { Standing } from "@/lib/scoreCalc/standing";
+import OthersScored from "./OthersScored";
 
 const CALC = "jee-main";
 const PAGE = `/score-calculator/${CALC}`;
 const LINK_KEY = "score-calc:jee-link";
 
-type Result = { sitting: SittingInfo; score: Score; saved: boolean };
+type Result = { sitting: SittingInfo; score: Score; saved: boolean; signedIn: boolean; standing: Standing | null };
 
 export default function JeeCalculator({ keyLoaded, practiceHref }: { keyLoaded: boolean; practiceHref: string }) {
   const [url, setUrl] = useState("");
@@ -65,7 +67,13 @@ export default function JeeCalculator({ keyLoaded, practiceHref }: { keyLoaded: 
         trackFunnel("score_calc_check", { calc: CALC, outcome: "error" });
         return;
       }
-      setResult({ sitting: data.sitting, score: data.score, saved: data.saved });
+      setResult({
+        sitting: data.sitting,
+        score: data.score,
+        saved: data.saved,
+        signedIn: data.signedIn === true,
+        standing: data.standing ?? null,
+      });
       toast.success("Your score is ready.");
       trackFunnel("score_calc_check", { calc: CALC, outcome: "scored" });
     } catch {
@@ -253,6 +261,14 @@ function ResultView({
           ))}
         </div>
       )}
+
+      <OthersScored
+        signedIn={result.signedIn}
+        standing={result.standing}
+        total={score.total}
+        max={score.max}
+        onSignIn={onSignIn}
+      />
 
       <div className="rounded-xl border border-brand/30 bg-brand/5 p-4 sm:p-6">
         <h2 className="text-base font-semibold">Session 2 is in April</h2>

@@ -6,7 +6,8 @@
  *   - score_checks: no client can write (the API route writes with the service
  *     role after validating); a student reads only their own saved rows; the
  *     table's CHECKs refuse impossible marks and a malformed sheet hash.
- *   - score_check_spread: says nothing until 200 sheets exist for a sitting.
+ *   - score_check_standing (0302): counts signed-in students only, each once at
+ *     their latest check, and says nothing below the minimum; service role only.
  *   - score_alerts: a student adds, reads and removes only their own alert, and
  *     cannot mark one as already sent.
  *
@@ -27,6 +28,7 @@ const PASSWORD = "score-calc-test-password-1234";
 const RUN_ID = testRunId();
 const SITTING = `test-${RUN_ID}`.slice(0, 40);
 const KEY_SITTING = "2099-01-01-s1";
+const STANDING_SITTING = `std-${RUN_ID}`.slice(0, 40);
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -71,6 +73,7 @@ describe.skipIf(!HAS_ENV)("score calculator tables (0266)", () => {
   afterAll(async () => {
     if (!admin) return;
     await admin.from("score_checks").delete().eq("sitting", SITTING);
+    await admin.from("score_checks").delete().eq("sitting", STANDING_SITTING);
     await admin.from("score_keys").delete().eq("sitting", KEY_SITTING);
     if (aliceId) await admin.auth.admin.deleteUser(aliceId);
     if (bobId) await admin.auth.admin.deleteUser(bobId);
@@ -134,21 +137,57 @@ describe.skipIf(!HAS_ENV)("score calculator tables (0266)", () => {
     expect(unknown.error).not.toBeNull();
   });
 
-  it("says nothing about how others scored until 200 sheets exist", async () => {
-    const before = await anon.rpc("score_check_spread", { p_calculator: "ssc-cgl", p_sitting: SITTING });
-    expect(before.error).toBeNull();
-    expect(before.data).toEqual([]);
-
-    const rows = Array.from({ length: 200 }, (_, i) => checkRow(null, 1000 + i));
-    const ins = await admin.from("score_checks").insert(rows);
+  it("compares only signed-in students, once each at their latest check, and only from the minimum (0302)", async () => {
+    const hb = (userId: string | null, n: number, total: number, checkedAt: string) => ({
+      ...checkRow(userId, n),
+      calculator: "homi-bhabha",
+      sitting: STANDING_SITTING,
+      total,
+      max_marks: 100,
+      last_checked_at: checkedAt,
+    });
+    const ins = await admin.from("score_checks").insert([
+      hb(aliceId, 2001, 40, "2026-01-01T00:00:00Z"), // Alice's older answers: not counted
+      hb(aliceId, 2002, 70, "2026-01-02T00:00:00Z"), // Alice's latest
+      hb(bobId, 2003, 55, "2026-01-01T00:00:00Z"),
+      hb(null, 2004, 90, "2026-01-03T00:00:00Z"), // signed out: never counted
+      hb(null, 2005, 95, "2026-01-03T00:00:00Z"),
+    ]);
     expect(ins.error).toBeNull();
 
-    const after = await anon.rpc("score_check_spread", { p_calculator: "ssc-cgl", p_sitting: SITTING });
-    expect(after.error).toBeNull();
-    const buckets = (after.data ?? []) as { sheets: number; bucket: number; n: number }[];
-    expect(buckets.length).toBeGreaterThan(0);
-    expect(Number(buckets[0].sheets)).toBeGreaterThanOrEqual(200);
-    expect(buckets.reduce((a, b) => a + Number(b.n), 0)).toBe(Number(buckets[0].sheets));
+    const call = (p_total: number, p_min?: number) =>
+      admin.rpc("score_check_standing", {
+        p_calculator: "homi-bhabha",
+        p_sitting: STANDING_SITTING,
+        p_total,
+        ...(p_min === undefined ? {} : { p_min }),
+      });
+
+    const shown = await call(70, 2);
+    expect(shown.error).toBeNull();
+    const d = shown.data as { students: number; shown: boolean; below: number; bands: number[] };
+    expect(d.students).toBe(2);
+    expect(d.shown).toBe(true);
+    expect(d.below).toBe(1); // Bob's 55; Alice's own 70 is not below
+    expect(d.bands).toHaveLength(10);
+    expect(d.bands[5]).toBe(1);
+    expect(d.bands[7]).toBe(1);
+    expect(d.bands.reduce((a, b) => a + b, 0)).toBe(2);
+
+    const tooFew = await call(70, 3);
+    expect(tooFew.error).toBeNull();
+    expect(tooFew.data).toEqual({ students: 2, shown: false });
+
+    // The page's own minimum is 50.
+    const byDefault = await call(70);
+    expect(byDefault.data).toEqual({ students: 2, shown: false });
+  });
+
+  it("lets no client call the comparison, and the old spread function is gone (0302)", async () => {
+    const args = { p_calculator: "homi-bhabha", p_sitting: STANDING_SITTING, p_total: 50 };
+    expect((await anon.rpc("score_check_standing", args)).error).not.toBeNull();
+    expect((await alice.rpc("score_check_standing", args)).error).not.toBeNull();
+    expect((await admin.rpc("score_check_spread", { p_calculator: "ssc-cgl", p_sitting: SITTING })).error).not.toBeNull();
   });
 
   it("lets a student add, read and remove only their own key alert", async () => {
