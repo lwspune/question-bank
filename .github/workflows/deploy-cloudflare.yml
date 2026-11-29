@@ -2,7 +2,8 @@
 # address. CLOUDFLARE_MOVE_SPEC.md Phase 1 (the trial) and Phase 5 (the pipeline).
 #
 # TRIAL STAGE: runs only on a push to the `feat/cloudflare` branch (or by hand from that
-# branch). No custom domain is attached in wrangler.jsonc, so nothing here can touch
+# branch). It deploys only when started by hand with deploy=true; otherwise it builds,
+# measures the Worker and stops. No custom domain is attached in wrangler.jsonc, so nothing here can touch
 # www.pyqvault.com; the workers.dev address sends `X-Robots-Tag: noindex`. Vercel keeps
 # serving the site through deploy.yml, unchanged.
 #
@@ -24,6 +25,11 @@ on:
   push:
     branches: [feat/cloudflare]
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy to workers.dev after building (off = build, measure and stop)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-cloudflare
@@ -142,7 +148,11 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/dry" 2>&1 | tee size.log
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/dry" --metafile "$RUNNER_TEMP/meta.json" 2>&1 | tee size.log
+          # Run 4: 59.0 MiB gzip against the 10 MiB limit. The build map says what fills it.
+          node scripts/deploy/worker-breakdown.mjs "$RUNNER_TEMP/meta.json" | tee breakdown.md
+          echo "Output files:"; ls -la "$RUNNER_TEMP/dry" | head -n 20
+          echo "Folders in .open-next:"; du -sh .open-next/* .open-next/server-functions/default/* 2>/dev/null | sort -rh | head -n 25
           {
             echo "### Worker size"
             echo '```'
@@ -151,6 +161,7 @@ jobs:
             for f in next-build pack; do
               echo "$f: peak memory $(grep -h 'Maximum resident' $f.log 2>/dev/null || echo 'not logged'); time $(grep -h 'Elapsed (wall clock)' $f.log 2>/dev/null || echo 'not logged'); lowest free $(grep -h '\[mem\]' $f.log 2>/dev/null | tail -n 1 | grep -oE 'lowest so far [0-9]+ MB' || echo 'not logged')"
             done
+            cat breakdown.md 2>/dev/null
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: No locked-setting placeholder in the built Worker
@@ -174,6 +185,7 @@ jobs:
       # Read it; register "pyqvault" only if there is none (the address becomes
       # pyqvault.pyqvault.workers.dev). Never changes an existing one.
       - name: workers.dev subdomain
+        if: inputs.deploy == true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -190,6 +202,7 @@ jobs:
 
       # Uploads the pre-built pages to the R2 cache, then the Worker with its settings as secrets.
       - name: Deploy to workers.dev
+        if: inputs.deploy == true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
