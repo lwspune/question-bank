@@ -1,6 +1,7 @@
 /**
- * Tappable links in a TEAM circle message. Students cannot post links
- * (lib/rooms/text refuses them), so only team bodies go through this.
+ * Tappable links in a TEAM circle message, and in a V reply (ownSiteLinks,
+ * our own site only). Students cannot post links (lib/rooms/text refuses
+ * them), so a student's body never goes through this.
  * The window renders the pieces as React nodes, never as HTML.
  * Pure. Spec: tests/rooms-links.test.ts.
  */
@@ -33,4 +34,20 @@ export function linkOpensHere(href: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * A V reply's pieces (2026-11-29): only links to our own site stay links, so a
+ * tips reply's post is tappable while any other site V's model might write
+ * stays plain text. Neighbouring text pieces are joined.
+ */
+export function ownSiteLinks(body: string): LinkPiece[] {
+  const out: LinkPiece[] = [];
+  for (const p of splitLinks(body)) {
+    const piece: LinkPiece = p.kind === "link" && !linkOpensHere(p.href) ? { kind: "text", text: p.text } : p;
+    const last = out[out.length - 1];
+    if (piece.kind === "text" && last?.kind === "text") last.text += piece.text;
+    else out.push({ ...piece });
+  }
+  return out;
 }

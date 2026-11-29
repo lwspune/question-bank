@@ -58,7 +58,7 @@ import {
   type RoomsListResponse,
 } from "@/lib/rooms/client";
 import { isNearEnd, nextPollDelay } from "@/lib/rooms/poll";
-import { linkOpensHere, splitLinks } from "@/lib/rooms/links";
+import { linkOpensHere, ownSiteLinks, splitLinks, type LinkPiece } from "@/lib/rooms/links";
 import { plainPreview, roomBadge } from "@/lib/rooms/list";
 import { ROOM_TEXT_MAX } from "@/lib/rooms/text";
 import { NICK_MAX, suggestNickname } from "@/lib/rooms/nickname";
@@ -1306,11 +1306,27 @@ function RoomChat({
  * any other site in a new tab.
  */
 function LinkedText({ body }: { body: string }) {
+  return <LinkPieces pieces={splitLinks(body)} />;
+}
+
+/**
+ * V's reply: maths drawn by KaTeX, and links to our own site tappable (a tips
+ * reply's post, 2026-11-29). Any other site stays plain text (ownSiteLinks).
+ */
+function VText({ body }: { body: string }) {
+  return <LinkPieces pieces={ownSiteLinks(body)} math />;
+}
+
+function LinkPieces({ pieces, math = false }: { pieces: LinkPiece[]; math?: boolean }) {
   return (
     <>
-      {splitLinks(body).map((p, i) =>
+      {pieces.map((p, i) =>
         p.kind === "text" ? (
-          <span key={i}>{p.text}</span>
+          math ? (
+            <KatexRenderer key={i} text={p.text} />
+          ) : (
+            <span key={i}>{p.text}</span>
+          )
         ) : (
           <a
             key={i}
@@ -1569,10 +1585,9 @@ function MessageBubble({
             </p>
           )}
           {m.kind === "v" ? (
-            <KatexRenderer
-              text={m.body}
-              className="block whitespace-pre-wrap break-words text-sm"
-            />
+            <div className="whitespace-pre-wrap break-words text-sm">
+              <VText body={m.body} />
+            </div>
           ) : m.kind === "team" ? (
             <p className="whitespace-pre-wrap break-words text-sm">
               <LinkedText body={m.body} />
