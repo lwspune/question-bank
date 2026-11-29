@@ -50,45 +50,50 @@ type RawItem = {
 /** Its marks in each published board paper that prints it (0146, parts 0147). Anon: published papers only. */
 async function loadMarksLine(anon: SupabaseClient, id: string): Promise<string | null> {
   try {
-    const { data, error } = await anon
-      .from("board_paper_items")
-      .select("paper_id, position, printed_number, marks, part_of, paper:board_papers!inner(title, year)")
-      .eq("question_id", id)
-      .eq("paper.published", true)
-      .limit(10);
-    if (error) throw new Error(error.message);
-    const items: RawItem[] = data ?? [];
-    // A part carries no marks: its whole question (an earlier position of the same paper) does.
-    const parents = new Map<string, { printedNumber: string; marks: number }>();
-    const wanted = items.filter((i) => i.part_of !== null);
-    if (wanted.length > 0) {
-      const { data: rows, error: e2 } = await anon
-        .from("board_paper_items")
-        .select("paper_id, position, printed_number, marks")
-        .in("paper_id", [...new Set(wanted.map((i) => i.paper_id))])
-        .in("position", [...new Set(wanted.map((i) => i.part_of as number))]);
-      if (e2) throw new Error(e2.message);
-      for (const r of (rows ?? []) as { paper_id: string; position: number; printed_number: string; marks: number | null }[]) {
-        if (r.marks !== null) parents.set(`${r.paper_id}:${r.position}`, { printedNumber: r.printed_number, marks: Number(r.marks) });
-      }
-    }
-    const papers: PaperMark[] = [];
-    for (const i of items) {
-      const paper = one(i.paper);
-      if (!paper) continue;
-      papers.push({
-        paperTitle: paper.title,
-        year: paper.year,
-        printedNumber: i.printed_number,
-        marks: i.marks === null ? null : Number(i.marks),
-        partOf: i.part_of === null ? null : (parents.get(`${i.paper_id}:${i.part_of}`) ?? null),
-      });
-    }
-    return marksLine(papers);
+    return marksLine(await loadPaperMarks(anon, id));
   } catch (err) {
     console.error("V: marks read failed", err);
     return null;
   }
+}
+
+/** Each published board paper that prints the question, with its marks there. Throws on a failed read. */
+export async function loadPaperMarks(anon: SupabaseClient, id: string): Promise<PaperMark[]> {
+  const { data, error } = await anon
+    .from("board_paper_items")
+    .select("paper_id, position, printed_number, marks, part_of, paper:board_papers!inner(title, year)")
+    .eq("question_id", id)
+    .eq("paper.published", true)
+    .limit(10);
+  if (error) throw new Error(error.message);
+  const items: RawItem[] = data ?? [];
+  // A part carries no marks: its whole question (an earlier position of the same paper) does.
+  const parents = new Map<string, { printedNumber: string; marks: number }>();
+  const wanted = items.filter((i) => i.part_of !== null);
+  if (wanted.length > 0) {
+    const { data: rows, error: e2 } = await anon
+      .from("board_paper_items")
+      .select("paper_id, position, printed_number, marks")
+      .in("paper_id", [...new Set(wanted.map((i) => i.paper_id))])
+      .in("position", [...new Set(wanted.map((i) => i.part_of as number))]);
+    if (e2) throw new Error(e2.message);
+    for (const r of (rows ?? []) as { paper_id: string; position: number; printed_number: string; marks: number | null }[]) {
+      if (r.marks !== null) parents.set(`${r.paper_id}:${r.position}`, { printedNumber: r.printed_number, marks: Number(r.marks) });
+    }
+  }
+  const papers: PaperMark[] = [];
+  for (const i of items) {
+    const paper = one(i.paper);
+    if (!paper) continue;
+    papers.push({
+      paperTitle: paper.title,
+      year: paper.year,
+      printedNumber: i.printed_number,
+      marks: i.marks === null ? null : Number(i.marks),
+      partOf: i.part_of === null ? null : (parents.get(`${i.paper_id}:${i.part_of}`) ?? null),
+    });
+  }
+  return papers;
 }
 
 async function loadRepeatsLine(anon: SupabaseClient, id: string): Promise<string | null> {

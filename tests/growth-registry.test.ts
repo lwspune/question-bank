@@ -133,6 +133,7 @@ describe("EXPERIMENTS", () => {
       "tutor-price",
       "ugc-net",
       "v-better-retry",
+      "v-board-answer",
       "v-checkin",
       "v-day-card",
       "v-exam-countdown",

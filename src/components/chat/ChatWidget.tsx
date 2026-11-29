@@ -5,7 +5,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, Plus, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, PenLine, Plus, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import {
   carriedLesson,
@@ -124,6 +124,8 @@ import type { BuilderAnswers } from "@/lib/practiceTests/builder";
 import { sceneOf } from "@/lib/visuals/usage";
 import { reportVisual } from "@/lib/visuals/usageBeacon";
 import type { LessonTarget } from "@/lib/learn/links";
+import { BOARD_ANSWER_MESSAGE } from "@/lib/chat/boardAnswerLines";
+import VBoardAnswer from "./VBoardAnswer";
 
 // The animated-solution player loads only when a reply carries a visual.
 const VAnimatedSolution = dynamic(() => import("@/components/visuals/AnimatedSolution"));
@@ -180,6 +182,8 @@ type ChatTurn = HistoryTurn & {
   hourlyOffer?: { pass: NonNullable<HourlyLimitReply["pass"]>; premiumLimit: number | null };
   /** "One more like this" was tapped under this explanation, so the button goes (2026-11-08). */
   moreTaken?: boolean;
+  /** "Write it for the board" was tapped under this explanation, so the button goes (0286). */
+  boardTaken?: boolean;
   /** After a No on a reply with numbered steps: how many step buttons "Which step lost you?" offers (2026-11-10). */
   stepChoices?: number;
   /** A step (or "All of it") was picked, so the buttons go. */
@@ -204,6 +208,19 @@ function keepable(turns: readonly ChatTurn[]): HistoryTurn[] {
       } = t;
       return rest as HistoryTurn;
     });
+}
+
+/** A board answer in the window (0286): its own card, the thumbs, its marks when the server gave them. */
+function boardTurn(text: string, id: string, marks?: number): ChatTurn {
+  return {
+    role: "assistant",
+    avatar: "laugh",
+    text,
+    id,
+    source: "board",
+    feedback: null,
+    ...(typeof marks === "number" ? { boardMarks: marks } : {}),
+  };
 }
 
 /** Builds a stored solution figure's link (lib/chat/solutionFigure.ts figureSrc). */
@@ -923,6 +940,39 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (!ok) setTurns((all) => all.map((t, i) => (i === index && t.role === "assistant" ? { ...t, moreTaken: false } : t)));
   }
 
+  /**
+   * "Write it for the board" under explanation `index` (0286): the stored board answer, or one written now.
+   * No AI call when it is stored, and none of the hour's messages either way. The conversation id is the
+   * one the explanation is in (never a fresh session): the answer's thumbs prove ownership by it.
+   */
+  async function writeForBoard(index: number) {
+    const turn = turns[index];
+    if (sending || !turn || turn.role !== "assistant" || !turn.boardQuestionId) return;
+    const questionId = turn.boardQuestionId;
+    trackFunnel("v_board_answer_tap");
+    setTurns((all) => all.map((t, i) => (i === index && t.role === "assistant" ? { ...t, boardTaken: true } : t)));
+    addTurn({ role: "user", text: BOARD_ANSWER_MESSAGE });
+    setSending(true);
+    try {
+      const res = await fetch("/api/chat/board-answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ questionId, conversationId: conversationIdRef.current, pagePath: pathname }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; answer?: string; marks?: number; id?: string | null; error?: string };
+      if (!res.ok || !data.ok || typeof data.answer !== "string") throw new Error(data.error || String(res.status));
+      if (data.id) addTurn(boardTurn(data.answer, data.id, data.marks));
+      else addTurn({ role: "assistant", avatar: "laugh", text: data.answer });
+    } catch (err) {
+      const errorText = err instanceof Error && err.message && !/^\d+$/.test(err.message) ? err.message : "Couldn't get the board answer. Please try again.";
+      addTurn({ role: "assistant", avatar: "idle", text: errorText, transient: true });
+      toast.error(errorText);
+      setTurns((all) => all.map((t, i) => (i === index && t.role === "assistant" ? { ...t, boardTaken: false } : t)));
+    } finally {
+      setSending(false);
+    }
+  }
+
   /** Count a step-chip tap (POST /api/chat/steps). Best effort: a lost count never stops the student. */
   function countStep(questionId: string, action: "tap" | "explain" | "reply", step: number): Promise<unknown> {
     return fetch("/api/chat/steps", {
@@ -1131,7 +1181,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         reply?: string;
         links?: string[];
         id?: string | null;
-        source?: "ai" | "fallback";
+        /** "board" (0286): a typed ask for the board answer, served the stored text. */
+        source?: "ai" | "fallback" | "board";
+        boardMarks?: number;
+        /** An explanation of a written board question: "Write it for the board" goes under it (0286). */
+        boardQuestionId?: string;
         signInToContinue?: boolean;
         signInRequired?: boolean;
         similarQuestionId?: string;
@@ -1198,6 +1252,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       // V's plan tools answered from the board plan: its card is the pinned row.
       if (data.pathShown === true) pinPlan();
       const offer = parseVPassOffer(data.passOffer) ?? undefined;
+      if (data.source === "board" && data.id) {
+        addTurn(boardTurn(data.reply as string, data.id, data.boardMarks));
+        return;
+      }
       addTurn(
         data.source === "ai" && data.id
           ? {
@@ -1221,6 +1279,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.solutionVisualQuestionId === "string" ? { visualQuestionId: data.solutionVisualQuestionId } : {}),
               ...(typeof data.explainedQuestionId === "string" ? { explainedQuestionId: data.explainedQuestionId } : {}),
               ...(typeof data.stepQuestionId === "string" ? { stepQuestionId: data.stepQuestionId } : {}),
+              ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
             }
           : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), reveal: true }
       );
@@ -1351,7 +1410,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 );
               }
               // What goes under the reply waits until its last line is out.
-              const rateable = t.source === "ai" && !!t.id && !t.reveal;
+              // A board answer takes the thumbs too: a thumbs down reaches the team (0286).
+              const rateable = (t.source === "ai" || t.source === "board") && !!t.id && !t.reveal;
               // A stepped explanation: a bubble per step, a tapped step's Explain and Reply (2026-11-15).
               const parts = t.stepQuestionId && t.id && !signInNeeded ? replyParts(t.text) : null;
               // The solution's figure, when the question V explained has one. A saved turn is checked first.
@@ -1384,7 +1444,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       }}
                     />
                   )}
-                  {parts ? (
+                  {t.source === "board" ? (
+                    <div className="flex items-end gap-2">
+                      <VFace avatar={t.avatar ?? "idle"} className="h-7 w-7 shrink-0 object-contain" />
+                      <div className={V_BUBBLE}>
+                        <VBoardAnswer text={t.text} marks={t.boardMarks} />
+                      </div>
+                    </div>
+                  ) : parts ? (
                     <VStepReply
                       parts={parts}
                       links={t.links}
@@ -1541,17 +1608,31 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       )}
                     </div>
                   )}
-                  {rateable && t.explained && t.explainedQuestionId && !signInNeeded && !t.moreTaken && (
+                  {rateable && t.explained && !signInNeeded && ((t.boardQuestionId && !t.boardTaken) || (t.explainedQuestionId && !t.moreTaken)) && (
                     <div className="ml-9 mt-1 flex flex-wrap gap-1.5">
-                      <button
-                        type="button"
-                        disabled={sending}
-                        onClick={() => void oneMoreLikeThis(i)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-                      >
-                        <Plus className="h-3.5 w-3.5" aria-hidden />
-                        One more like this
-                      </button>
+                      {/* Written board questions only (0286): first, as in the approved mockup. */}
+                      {t.boardQuestionId && !t.boardTaken && (
+                        <button
+                          type="button"
+                          disabled={sending}
+                          onClick={() => void writeForBoard(i)}
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                        >
+                          <PenLine className="h-3.5 w-3.5" aria-hidden />
+                          Write it for the board
+                        </button>
+                      )}
+                      {t.explainedQuestionId && !t.moreTaken && (
+                        <button
+                          type="button"
+                          disabled={sending}
+                          onClick={() => void oneMoreLikeThis(i)}
+                          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden />
+                          One more like this
+                        </button>
+                      )}
                     </div>
                   )}
                   {t.offer && !t.reveal && (

@@ -1,6 +1,7 @@
 /**
  * POST /api/chat/feedback: a student's thumbs up (1) or down (-1) on one of
- * V's AI replies, or null to take it back (migration 0159). The conversation
+ * V's AI replies or board answers, or null to take it back (migrations 0159,
+ * 0286). A thumbs down on a board answer files a report. The conversation
  * id the device holds is the proof the reply was theirs; a reply written while
  * signed in also needs the same account.
  */
@@ -11,6 +12,7 @@ import { getClientIp } from "@/lib/http";
 import { getSessionUser } from "@/lib/auth";
 import { setReplyFeedback } from "@/lib/chat/interactionsAdmin";
 import { isConversationId } from "@/lib/chat/conversation";
+import { fileBoardAnswerReport } from "@/lib/reports/fileVReport";
 
 export const maxDuration = 10;
 
@@ -56,8 +58,12 @@ export async function POST(request: NextRequest) {
       userId = null;
     }
 
-    const ok = await setReplyFeedback(admin, { id, conversationId: body.conversationId as string, userId, value });
-    if (!ok) return NextResponse.json({ error: "Reply not found." }, { status: 404 });
+    const rated = await setReplyFeedback(admin, { id, conversationId: body.conversationId as string, userId, value });
+    if (!rated) return NextResponse.json({ error: "Reply not found." }, { status: 404 });
+    // A board answer is served to every later student as it is, so a thumbs down goes to the team (0286).
+    if (value === -1 && rated.source === "board" && rated.askedQuestionId) {
+      await fileBoardAnswerReport(admin, rated.askedQuestionId, rated.reply ?? "");
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("chat/feedback route error", err);

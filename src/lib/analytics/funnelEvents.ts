@@ -172,6 +172,12 @@ export const FUNNEL_EVENTS = [
    */
   "v_more_like_this_tap",
   /**
+   * "Write it for the board" under V's explanation of a written board question (2026-11-24,
+   * migration 0286). Each answer it shows is also a chat_interactions row (reply_source
+   * 'board'), which is the count to read; this one adds taps that failed.
+   */
+  "v_board_answer_tap",
+  /**
    * A Learn lesson was begun (2026-10-28): the visitor's first move through its slides (Start,
    * Next, a swipe). Props: signedIn, chapter. Once per lesson per page. Lesson page views are its
    * scale; a signed-in student's is also a row (surface_viewed 'learn_start').

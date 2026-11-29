@@ -101,6 +101,8 @@ import { loadEntitlements } from "@/lib/entitlements/query";
 import { readCountry } from "@/lib/acquisition/country";
 import type { Performance } from "@/lib/performance/compute";
 import { loadExamCalendar } from "@/lib/exam/calendarQuery";
+import { isBoardAnswerAsk, serveBoardAnswer } from "@/lib/chat/boardAnswer";
+import { boardAnswerDeps, offersBoardAnswer } from "@/lib/chat/boardAnswerServer";
 
 // One AI answer can take two model calls (a chapter search, then the reply).
 export const maxDuration = 30;
@@ -352,6 +354,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // "Give the topper answer" about the tapped question (2026-11-24, 0286): the stored board answer, word for
+    // word, the same text the button gives. Anything else, or no board answer for it, goes to V as usual.
+    if (userId && asked && settings.explainEnabled && isBoardAnswerAsk(message)) {
+      const board = await serveBoardAnswer(asked.id, boardAnswerDeps(createSupabaseAnonClient(), admin, settings));
+      if (board.kind === "ok") {
+        const id = await recordChatInteraction(admin, {
+          eventType: "typed_question",
+          message,
+          userId,
+          reply: { text: board.answer, source: "board" },
+          conversationId,
+          pagePath,
+          site,
+          country,
+          askedQuestionId: asked.id,
+          replyToId: replyTarget?.id ?? null,
+        });
+        return NextResponse.json(
+          { ok: true, reply: board.answer, links: [], id, source: "board", boardMarks: board.marks },
+          { status: 200 }
+        );
+      }
+    }
+
     // The tapped notes question, read from the page it is asked on. Null when it is not on that page (tapped on
     // one notes page, typed on another, 2026-11-19): V is then told of no tapped question, and none is stored.
     const notesBrief = askedNotes ? await loadNotesItemBrief(pagePath, askedNotes) : null;
@@ -511,6 +537,12 @@ export async function POST(request: NextRequest) {
       recorded.source === "ai" && userId !== null
         ? stepQuestionIdOf({ reply, toolCalls: recorded.toolCalls, message, askedQuestionId: asked?.id ?? null })
         : null;
+    // "Write it for the board" under an explanation of a written board question (0286). Signed in only, like the
+    // button's route; read only for an explanation, so an ordinary reply costs nothing.
+    const boardQuestionId =
+      explainedId && userId !== null && settings.explainEnabled && (await offersBoardAnswer(createSupabaseAnonClient(), explainedId))
+        ? explainedId
+        : null;
     // Read only when the limit was met, so an ordinary reply reads no plans.
     // On intl the pass for the exam on the page (2026-11-19); www's offer is unchanged.
     const limitScope = site === "intl" ? vOfferScope(site, pagePath) : undefined;
@@ -535,6 +567,7 @@ export async function POST(request: NextRequest) {
             // "One more like this" under the explanation picks from this question's subtopic (2026-11-08).
             ...(explainedId ? { explainedQuestionId: explainedId } : {}),
             ...(stepQuestionId ? { stepQuestionId } : {}),
+            ...(boardQuestionId ? { boardQuestionId } : {}),
             ...(passOffer ? { passOffer } : {}),
           }
         : {};
