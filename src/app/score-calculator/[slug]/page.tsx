@@ -8,6 +8,10 @@
  * loaded, every 5 minutes, through a cached read. The checking happens in the
  * client card, which calls /api/score/<exam>.
  *
+ * Homi Bhabha (2026-11-29) has no sheet to read: its branch renders the
+ * answer grid (HomiBhabhaCalculator), marked on the bank's own key, and reads
+ * nothing at render.
+ *
  * One page per exam because students search by exam name. A calculator gets a
  * page only once it is `live` (lib/scoreCalc/score.ts): SSC waits for its
  * browser reader.
@@ -19,7 +23,9 @@ import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import { LIVE_CALCULATORS, calculatorBySlug } from "@/lib/scoreCalc/score";
 import { listJeeKeySittings } from "@/lib/scoreCalc/jeeKeys";
+import { HB_SITTING, keyName } from "@/lib/scoreCalc/homiBhabha";
 import JeeCalculator from "./JeeCalculator";
+import HomiBhabhaCalculator from "./HomiBhabhaCalculator";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -28,7 +34,16 @@ export function generateStaticParams() {
   return LIVE_CALCULATORS.map((c) => ({ slug: c.slug }));
 }
 
+type Faq = { q: string; a: string };
+
 const COPY: Record<string, { title: string; description: string; h1: string; lead: string }> = {
+  "homi-bhabha": {
+    title: "Homi Bhabha 2026 Answer Key and Score Calculator (Std IX)",
+    description:
+      "Check your Homi Bhabha Balvaidnyanik 2026 Std IX score: tap the answers you marked in your booklet and see your marks out of 100, section by section, with a worked solution for every question you got wrong.",
+    h1: "Homi Bhabha 2026 score calculator",
+    lead: "Exam of 28 November 2026, Std IX, English booklet. Tap the answers you marked in your question booklet and see your score in a couple of minutes. No sign-in needed.",
+  },
   "jee-main": {
     title: "JEE Main 2027 Score Calculator (Answer Key)",
     description:
@@ -50,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const QUESTIONS = [
+const JEE_QUESTIONS: Faq[] = [
   {
     q: "Is this my official score?",
     a: "It is what NTA's key gives your answers, using NTA's marking. Your official result also converts marks to a percentile across shifts, which no calculator can do until NTA publishes it.",
@@ -69,11 +84,57 @@ const QUESTIONS = [
   },
 ];
 
+const HB_QUESTIONS: Faq[] = [
+  {
+    q: "Whose answer key is this?",
+    a: "MSTA has not published its key yet, so this is PYQ Vault's answer key. When MSTA's key comes, this page switches to it, and your answers, still saved on your phone, can be checked again in one tap.",
+  },
+  {
+    q: "Why do some questions give everyone a mark?",
+    a: "Four questions have no right answer as printed (Q36, Q62, Q71 and Q89). We give everyone the mark for them. MSTA may treat them differently.",
+  },
+  {
+    q: "Are marks cut for a wrong answer?",
+    a: "No. Each right answer gets 1 mark, and a wrong or blank answer gets 0.",
+  },
+  {
+    q: "What happens to my answers?",
+    a: "They stay saved on your phone so you can check again later. We keep only your marks, without your name, so we can show how others scored.",
+  },
+];
+
 export default async function ScoreCalculatorPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const calc = calculatorBySlug(slug);
   const copy = COPY[slug];
   if (!calc || !calc.live || !copy) notFound();
+
+  if (calc.source === "self-entry") {
+    return (
+      <>
+        <AppHeader />
+        <main className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6">
+          <header>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-accent">Free score calculator</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight">{copy.h1}</h1>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{copy.lead}</p>
+            <p className="mt-3 rounded-lg border bg-card p-3 text-sm leading-relaxed">
+              Marked on <strong>{keyName(HB_SITTING.keyBy)}</strong>.
+              {HB_SITTING.keyBy === "pyqvault" && " MSTA has not put out its key yet; when it comes, this page switches to it."}{" "}
+              1 mark for each right answer, no marks cut for a wrong one.
+            </p>
+          </header>
+
+          <div className="mt-6">
+            <HomiBhabhaCalculator practiceHref={calc.practiceHref} notesHref="/notes/homi-bhabha-9" />
+          </div>
+
+          <FaqList items={HB_QUESTIONS} />
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   // "Key is out" = a key loaded for a sitting in the last 45 days.
   let keyLoaded = false;
@@ -107,17 +168,7 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
           </ol>
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-lg font-semibold">Questions</h2>
-          <div className="mt-3 flex flex-col gap-2">
-            {QUESTIONS.map((x) => (
-              <details key={x.q} className="rounded-lg border bg-card p-4">
-                <summary className="cursor-pointer font-medium">{x.q}</summary>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{x.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqList items={JEE_QUESTIONS} />
 
         <p className="mt-10 text-sm text-muted-foreground">
           Preparing for Session 2?{" "}
@@ -129,5 +180,21 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
       </main>
       <Footer />
     </>
+  );
+}
+
+function FaqList({ items }: { items: Faq[] }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-lg font-semibold">Questions</h2>
+      <div className="mt-3 flex flex-col gap-2">
+        {items.map((x) => (
+          <details key={x.q} className="rounded-lg border bg-card p-4">
+            <summary className="cursor-pointer font-medium">{x.q}</summary>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{x.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }

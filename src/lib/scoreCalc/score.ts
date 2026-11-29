@@ -23,9 +23,13 @@ import {
   SSC_CPO_P1_PAPER,
   type MockPaperBlueprint,
 } from "@/lib/mocks/blueprints";
+import { HOMI_BHABHA_CALC_PAPER } from "./homiBhabhaPaper";
 
-/** How a student's sheet is read. */
-export type SheetSource = "ssc-sheet" | "nta-key";
+/**
+ * How a student's sheet is read. "self-entry": a paper OMR exam with no sheet
+ * online (Homi Bhabha), so the student taps the answers from their booklet.
+ */
+export type SheetSource = "ssc-sheet" | "nta-key" | "self-entry";
 
 export interface ScoreCalculator {
   /** URL segment: /score-calculator/<slug>. Named the way students search. */
@@ -38,9 +42,32 @@ export interface ScoreCalculator {
   live: boolean;
   /** Where to practise next: the exam's past-paper mocks. */
   practiceHref: string;
+  /** One line under its name on /score-calculator. */
+  blurb?: string;
+  /**
+   * A card to this calculator on these exams' pages (mocks, notes, /me,
+   * /school-exams) until `until` (an India date, inclusive): the weeks between
+   * the paper and its result, when students want their score.
+   */
+  promote?: { examSlugs: readonly string[]; until: string; title: string; line: string };
 }
 
 export const SCORE_CALCULATORS: readonly ScoreCalculator[] = [
+  {
+    slug: "homi-bhabha",
+    title: "Homi Bhabha Std IX",
+    source: "self-entry",
+    blueprint: HOMI_BHABHA_CALC_PAPER,
+    live: true,
+    practiceHref: "/mock/exam/homi-bhabha-9",
+    blurb: "Exam of 28 Nov 2026. Tap your 100 answers, see your score.",
+    promote: {
+      examSlugs: ["homi-bhabha-9"],
+      until: "2027-01-31",
+      title: "Sat Homi Bhabha on 28 Nov?",
+      line: "Tap your answers and see your score.",
+    },
+  },
   { slug: "jee-main", title: "JEE Main", source: "nta-key", blueprint: JEE_MAINS_PAPER, live: true, practiceHref: "/mock/exam/jee-mains" },
   { slug: "ssc-cgl", title: "SSC CGL Tier I", source: "ssc-sheet", blueprint: SSC_CGL_T1_PAPER, live: false, practiceHref: "/mock/exam/ssc-cgl" },
   { slug: "ssc-chsl", title: "SSC CHSL Tier I", source: "ssc-sheet", blueprint: SSC_CHSL_T1_PAPER, live: false, practiceHref: "/mock/exam/ssc-chsl" },
@@ -51,6 +78,18 @@ export const LIVE_CALCULATORS = SCORE_CALCULATORS.filter((c) => c.live);
 
 export function calculatorBySlug(slug: string): ScoreCalculator | undefined {
   return SCORE_CALCULATORS.find((c) => c.slug === slug);
+}
+
+const IST_OFFSET_MS = 330 * 60 * 1000;
+
+/** The live calculator to offer a student of these exams today, if any. */
+export function promotedCalculator(examSlugs: readonly string[], now: Date): ScoreCalculator | null {
+  const today = new Date(now.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10);
+  return (
+    LIVE_CALCULATORS.find(
+      (c) => c.promote && today <= c.promote.until && c.promote.examSlugs.some((s) => examSlugs.includes(s)),
+    ) ?? null
+  );
 }
 
 /**

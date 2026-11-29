@@ -10,6 +10,8 @@ import StageNudge from "./StageNudge";
 import ResultCheckCard from "./ResultCheckCard";
 import StudyTimeCard from "./StudyTimeCard";
 import ClassOfferCard from "./ClassOfferCard";
+import ScoreCalcPromo from "@/components/ScoreCalcPromo";
+import { promotedCalculator } from "@/lib/scoreCalc/score";
 import type { MeData } from "@/lib/me/load";
 import type { Pulse } from "@/lib/pulse/cache";
 import type { StudentAssignmentView } from "@/lib/assignments/core";
@@ -88,6 +90,18 @@ export default function MeView({
           </HiddenNote>
         ) : (
           <StageNudge stageLabel={STAGE_LABELS[data.stage]} year={now.getFullYear()} />
+        ))}
+
+      {/* The score calculator for their exam, between its paper and its result
+          (2026-11-29: Homi Bhabha Class 9 students, until 31 Jan 2027). */}
+      {promotedCalculator(
+        data.examLinks.map((l) => l.slug),
+        now,
+      ) &&
+        (staff ? (
+          <HiddenNote>Here they see a card to the score calculator for their exam.</HiddenNote>
+        ) : (
+          <ScoreCalcPromo examSlugs={data.examLinks.map((l) => l.slug)} />
         ))}
 
       {/* ONE brand card with ONE lead action (2026-10-05). It replaced the

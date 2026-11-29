@@ -417,6 +417,10 @@ async function main() {
         // Read by hand: joiners, their return days vs matched non-joiners, messages a day (migration 0289).
         line = "by hand: scripts/rooms/readout.sql";
         break;
+      case "homi-bhabha-score":
+        // Read by hand: score_checks rows (calculator homi-bhabha, migration 0301) + Vercel score_calc_* (calc homi-bhabha).
+        line = "by hand: score_checks where calculator = 'homi-bhabha' + Vercel score_calc_check/share";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";

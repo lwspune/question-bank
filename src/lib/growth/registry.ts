@@ -689,7 +689,8 @@ export type Readout =
   | "v-intl"
   | "notes-visuals"
   | "partner-courses"
-  | "exam-rooms";
+  | "exam-rooms"
+  | "homi-bhabha-score";
 
 export type Experiment = {
   id: string;
@@ -1883,6 +1884,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-16",
     windowDays: 90,
     readout: "score-calculator",
+    status: "running",
+  },
+  {
+    id: "homi-bhabha-score",
+    title: "Homi Bhabha 2026 score calculator (/score-calculator/homi-bhabha)",
+    change:
+      "A score calculator for the 28 Nov 2026 Homi Bhabha Std IX paper: the student taps the 100 answers from their booklet and gets marks by printed section, with a solution for each wrong answer, on PYQ Vault's key until MSTA's comes. Cards on the Homi Bhabha mocks and notes pages, on /me for Homi Bhabha students and on /school-exams, until 31 Jan 2027.",
+    why: "A paper exam has no response sheet to read, so no other site can offer this the week after the paper, while every student who sat it wants their score. It is the first calculator a school student can use, and a shared score brings the next student.",
+    metric:
+      "score_checks rows with calculator 'homi-bhabha' (one per distinct answer set), Vercel's score_calc_check (calc homi-bhabha) and score_calc_share, and signups whose first page was /score-calculator/homi-bhabha.",
+    rule: "On 31 Jan 2027: build a calculator for the next school competition paper if 200+ answer sets were scored and 15+ students signed up from the page. Fewer: keep this one for search, build no more school calculators.",
+    liveSince: "2026-11-29",
+    windowDays: 63,
+    readout: "homi-bhabha-score",
     status: "running",
   },
   {

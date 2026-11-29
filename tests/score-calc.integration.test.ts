@@ -125,6 +125,15 @@ describe.skipIf(!HAS_ENV)("score calculator tables (0266)", () => {
     expect(twice.error).not.toBeNull();
   });
 
+  it("keeps Homi Bhabha marks (0301), and still refuses a calculator it does not know", async () => {
+    const hb = await admin
+      .from("score_checks")
+      .insert({ ...checkRow(null, 9), calculator: "homi-bhabha", total: 71, max_marks: 100 });
+    expect(hb.error).toBeNull();
+    const unknown = await admin.from("score_checks").insert({ ...checkRow(null, 10), calculator: "ssc-gd" });
+    expect(unknown.error).not.toBeNull();
+  });
+
   it("says nothing about how others scored until 200 sheets exist", async () => {
     const before = await anon.rpc("score_check_spread", { p_calculator: "ssc-cgl", p_sitting: SITTING });
     expect(before.error).toBeNull();
