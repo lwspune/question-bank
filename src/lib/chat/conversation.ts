@@ -28,7 +28,8 @@ export type ConversationRow = {
   createdAt: string;
   message: string | null;
   reply: string | null;
-  replySource: "ai" | "fallback" | "template" | "followup" | null;
+  /** 'board' (0286): a stored board answer the student asked for (lib/chat/boardAnswer.ts). */
+  replySource: "ai" | "fallback" | "template" | "followup" | "board" | null;
   replyLinks: string[] | null;
   feedback: number | null;
   conversationId: string | null;
@@ -218,7 +219,7 @@ export type HistoryTurn =
       text: string;
       id?: string;
       links?: string[];
-      source?: "ai" | "fallback" | "template" | "followup";
+      source?: "ai" | "fallback" | "template" | "followup" | "board";
       feedback?: number | null;
       /** An explanation: asks "Did you understand?" instead of the thumbs (2026-10-23). */
       explained?: boolean;
@@ -233,6 +234,10 @@ export type HistoryTurn =
       explainedQuestionId?: string;
       /** A stepped explanation's question: its steps can be tapped for Explain and Reply (step chips, 2026-11-15). */
       stepQuestionId?: string;
+      /** An explanation of a written board question: "Write it for the board" goes under it (0286). */
+      boardQuestionId?: string;
+      /** A board answer's marks, shown on its card when known (not kept on the row, so absent after a reload). */
+      boardMarks?: number;
     };
 
 /**
@@ -276,6 +281,9 @@ export function historyTurns(
       });
     } else if (r.replySource === "followup") {
       turns.push({ role: "assistant", text: r.reply!, links: r.replyLinks ?? [], source: "followup" });
+    } else if (r.replySource === "board") {
+      // A board answer keeps its thumbs after a reload (0286); it has no links and asks no "Did you understand?".
+      turns.push({ role: "assistant", text: r.reply!, id: r.id, source: "board", feedback: r.feedback });
     } else {
       turns.push({ role: "assistant", text: r.reply! });
     }
@@ -286,7 +294,7 @@ export function historyTurns(
 export type ConversationTurn = {
   question: string;
   reply: string;
-  source: "ai" | "fallback" | "template" | "followup" | null;
+  source: "ai" | "fallback" | "template" | "followup" | "board" | null;
   feedback: number | null;
   page: string | null;
   at: string;

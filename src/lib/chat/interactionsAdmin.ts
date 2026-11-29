@@ -39,8 +39,11 @@ export type RecordChatInteraction = InConversation &
         replyToStep?: number | null;
         reply?: {
           text: string;
-          /** ai_failed (migration 0162): the fixed reply, after an AI answer failed part-way; carries what it spent. */
-          source: "ai" | "ai_failed" | "fallback";
+          /**
+           * ai_failed (migration 0162): the fixed reply, after an AI answer failed part-way; carries what it spent.
+           * board (migration 0286): a stored board answer (lib/chat/boardAnswer.ts); its cost sits on the stored answer.
+           */
+          source: "ai" | "ai_failed" | "fallback" | "board";
           tokensIn?: number;
           tokensOut?: number;
           /** Migration 0161: input read from / written to the prompt cache. */
@@ -149,7 +152,7 @@ export async function listChatInteractions(limit = 5000): Promise<ChatInteractio
         signedIn: r.user_id != null,
         userId: (r.user_id as string | null) ?? null,
         reply: (r.reply as string | null) ?? null,
-        replySource: (r.reply_source as "ai" | "fallback" | null) ?? null,
+        replySource: (r.reply_source as "ai" | "ai_failed" | "fallback" | "board" | null) ?? null,
         tokensIn: (r.tokens_in as number | null) ?? null,
         cacheReadTokens: (r.cache_read_tokens as number | null) ?? null,
         cacheWriteTokens: (r.cache_write_tokens as number | null) ?? null,
@@ -296,28 +299,33 @@ export async function setReplyUnderstood(
   return { toolCalls: Array.isArray(r.tool_calls) ? r.tool_calls : null, message: r.message, askedQuestionId: r.asked_question_id };
 }
 
+/** The reply a thumbs landed on: a board answer's thumbs down reaches the report queue (0286). */
+export type RatedReply = { source: "ai" | "board"; askedQuestionId: string | null; reply: string | null };
+
 /**
- * Thumbs up (1), down (-1) or cleared (null) on one AI reply. Proof of
- * ownership is the conversation id the device holds, and the account when the
- * row was written signed in. Returns false when no row matched.
+ * Thumbs up (1), down (-1) or cleared (null) on one AI reply or board answer.
+ * Proof of ownership is the conversation id the device holds, and the account
+ * when the row was written signed in. Null when no row matched.
  */
 export async function setReplyFeedback(
   db: SupabaseClient,
   input: { id: string; conversationId: string; userId: string | null; value: 1 | -1 | null }
-): Promise<boolean> {
+): Promise<RatedReply | null> {
   let q = db
     .from("chat_interactions")
     .update({ feedback: input.value, feedback_at: input.value === null ? null : new Date().toISOString() })
     .eq("id", input.id)
     .eq("conversation_id", input.conversationId)
-    .eq("reply_source", "ai");
+    .in("reply_source", ["ai", "board"]);
   q = input.userId ? q.or(`user_id.is.null,user_id.eq.${input.userId}`) : q.is("user_id", null);
-  const { data, error } = await q.select("id");
+  const { data, error } = await q.select("reply_source, asked_question_id, reply");
   if (error) {
     console.error("setReplyFeedback:", error.message);
-    return false;
+    return null;
   }
-  return (data ?? []).length === 1;
+  const rows = (data ?? []) as { reply_source: "ai" | "board"; asked_question_id: string | null; reply: string | null }[];
+  if (rows.length !== 1) return null;
+  return { source: rows[0].reply_source, askedQuestionId: rows[0].asked_question_id, reply: rows[0].reply };
 }
 
 /** Every row that belongs to a conversation, newest first, paged under the 1000-row cap. */

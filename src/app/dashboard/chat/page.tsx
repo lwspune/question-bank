@@ -281,7 +281,13 @@ export default async function ChatUsagePage() {
                   {q.reply && (
                     <p className="mt-1 whitespace-pre-wrap break-words border-l-2 border-input pl-2 text-muted-foreground">
                       <span className="font-medium text-foreground">
-                        {q.replySource === "ai" ? "V (AI): " : q.replySource === "ai_failed" ? "V (fixed reply, AI failed): " : "V (fixed reply): "}
+                        {q.replySource === "ai"
+                          ? "V (AI): "
+                          : q.replySource === "ai_failed"
+                            ? "V (fixed reply, AI failed): "
+                            : q.replySource === "board"
+                              ? "V (board answer): "
+                              : "V (fixed reply): "}
                       </span>
                       <MathText text={q.reply} />
                     </p>

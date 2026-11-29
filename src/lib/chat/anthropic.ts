@@ -31,6 +31,74 @@ export const V_MODEL = "claude-haiku-5-5";
 const MAX_TOKENS = 2000;
 const MAX_TOOL_ROUNDS = 3;
 
+/**
+ * V's board answers (2026-11-24, lib/chat/boardAnswer.ts) are written once per
+ * question and then served to every student as stored, so they use the stronger
+ * model: about $0.04 an answer, against Haiku's fraction of a cent on every
+ * chat reply. Low effort: the job is cutting and laying out a solution we
+ * already have, not solving.
+ */
+export const BOARD_ANSWER_MODEL = "claude-opus-5-5";
+const BOARD_MAX_TOKENS = 8000;
+// On a policy decline the API re-runs the request on a fallback model it picks (beta, opt-in).
+const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+
+export type OnceResult =
+  | { ok: true; text: string; model: string; tokensIn: number; tokensOut: number }
+  | { ok: false; error: string };
+
+/** One request, no tools, no cache: a board answer. Never throws. */
+export async function generateOnce(input: { system: string; user: string }): Promise<OnceResult> {
+  let apiKey: string;
+  try {
+    ({ apiKey } = chatEnv());
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-beta": FALLBACK_BETA,
+      },
+      body: JSON.stringify({
+        model: BOARD_ANSWER_MODEL,
+        max_tokens: BOARD_MAX_TOKENS,
+        output_config: { effort: "low" },
+        fallbacks: "default",
+        system: input.system,
+        messages: [{ role: "user", content: input.user }],
+      }),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      return { ok: false, error: `Anthropic API ${res.status}: ${body.slice(0, 300)}` };
+    }
+    const data = (await res.json()) as ApiResponse & { model?: string };
+    if (data.stop_reason === "refusal") return { ok: false, error: "model refused" };
+    if (data.stop_reason === "max_tokens") return { ok: false, error: "cut off at max_tokens" };
+    const text = (data.content ?? [])
+      .filter((b): b is { type: "text"; text: string } => b.type === "text" && typeof b.text === "string")
+      .map((b) => b.text)
+      .join("")
+      .trim();
+    if (!text) return { ok: false, error: `no text (stop_reason ${data.stop_reason ?? "none"})` };
+    return {
+      ok: true,
+      text,
+      // The model that answered: a fallback, when one ran.
+      model: data.model ?? BOARD_ANSWER_MODEL,
+      tokensIn: (data.usage?.input_tokens ?? 0) + (data.usage?.cache_read_input_tokens ?? 0) + (data.usage?.cache_creation_input_tokens ?? 0),
+      tokensOut: data.usage?.output_tokens ?? 0,
+    };
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+}
+
 export function chatEnv(): { apiKey: string } {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");

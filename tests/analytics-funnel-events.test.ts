@@ -43,6 +43,7 @@ describe("FUNNEL_EVENTS", () => {
       "v_day_tap",
       "v_path_tap",
       "v_more_like_this_tap",
+      "v_board_answer_tap",
       "learn_lesson_start",
       "home_continue_click",
       "notes_practice_wall_shown",

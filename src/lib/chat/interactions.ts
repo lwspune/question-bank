@@ -17,7 +17,8 @@ export type ChatInteractionRow = {
   userId?: string | null;
   /** What V replied and where from; token use on AI replies (migration 0158). */
   reply?: string | null;
-  replySource?: "ai" | "ai_failed" | "fallback" | null;
+  /** 'board' (0286): a stored board answer; its cost is on question_board_answers, never here. */
+  replySource?: "ai" | "ai_failed" | "fallback" | "board" | null;
   tokensIn?: number | null;
   tokensOut?: number | null;
   /** Input read from / written to the prompt cache (migration 0161). */
@@ -68,7 +69,7 @@ export type ChatInteractionSummary = {
     signedIn: boolean;
     userId: string | null;
     reply: string | null;
-    replySource: "ai" | "ai_failed" | "fallback" | null;
+    replySource: "ai" | "ai_failed" | "fallback" | "board" | null;
   }[];
   /** The practice-test builder's funnel (migration 0157), every step listed. */
   builder: { step: string; label: string; count: number }[];

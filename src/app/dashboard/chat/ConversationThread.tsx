@@ -20,6 +20,7 @@ const SOURCE_LABEL: Record<NonNullable<ThreadTurn["source"]>, string> = {
   template: "button",
   followup: "late answer",
   fallback: "fixed reply",
+  board: "board answer",
 };
 
 /**
