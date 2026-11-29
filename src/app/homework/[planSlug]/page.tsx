@@ -12,6 +12,7 @@ import { planWording } from "@/lib/homework/display";
 import { homeworkSideNav } from "@/lib/homework/chapters";
 import PlanTabs from "../_components/PlanTabs";
 import TopProgressBox from "../_components/TopProgressBox";
+import { canonicalFor } from "@/lib/sites/intl";
 
 type Params = { planSlug: string };
 
@@ -39,7 +40,7 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
   return {
     title: `${plan.title} Most Asked PYQs: Top 10 by Chapter`,
     description: `The ten ${plan.examName} ${plan.subjectName} past questions to practise first in each chapter: the ones ${planWording(plan.examName).asker} asked again, highest count first. Plus daily homework, five a day.`,
-    alternates: { canonical: planHref(plan.slug) },
+    alternates: { canonical: canonicalFor(planHref(plan.slug)) },
   };
 }
 

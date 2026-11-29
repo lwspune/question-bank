@@ -71,6 +71,20 @@ describe("blocked surfaces", () => {
     expect(plain("/dashboard")).toBe(false);
   });
 
+  // 2026-11-29: a Vercel Firewall rule challenges these paths for every
+  // visitor, so Googlebot got 429s that Search Console files as server errors
+  // (4 of the 6 in the 2026-11-23 Pages report). They are not in the sitemap;
+  // telling Google not to fetch them stops the errors without touching the
+  // firewall. The plan page and its /days list stay crawlable.
+  it("blocks single homework days and question groups, keeps the plan pages", () => {
+    expect(can("/homework/mh-hsc-12-maths/group/57")).toBe(false);
+    expect(can("/homework/mh-hsc-12-chemistry/day/52")).toBe(false);
+    expect(can("/homework/mh-hsc-12-maths")).toBe(true);
+    expect(can("/homework/mh-hsc-12-maths/days")).toBe(true);
+    expect(can("/homework/exam/nda")).toBe(true);
+    expect(can("/homework")).toBe(true);
+  });
+
   it("still blocks the private surfaces", () => {
     expect(can("/dashboard")).toBe(false);
     expect(can("/dashboard/questions/xyz/edit")).toBe(false);

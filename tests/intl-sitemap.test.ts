@@ -73,6 +73,14 @@ describe("intlRobotsTxt rules", () => {
     }
   });
 
+  it("blocks single homework days and question groups, like www", () => {
+    const g = (path: string) => robotsAllows(rules, path);
+    expect(g("/homework/imat-biology/day/3")).toBe(false);
+    expect(g("/homework/imat-biology/group/2")).toBe(false);
+    expect(g("/homework/imat-biology")).toBe(true);
+    expect(g("/homework/imat-biology/days")).toBe(true);
+  });
+
   it("keeps the intl pages crawlable", () => {
     for (const path of ["/", "/notes/imat-biology", "/questions/imat/biology/x", "/formula/imat"]) {
       expect(can(path)).toBe(true);

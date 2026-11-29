@@ -145,7 +145,7 @@ async function learnEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}${path}`,
       lastModified: buildDate,
       changeFrequency: "monthly" as const,
-      priority: path.startsWith("/learn/lesson/") ? 0.6 : 0.7,
+      priority: 0.7,
     }));
   } catch (err) {
     console.warn(`[sitemap/learn] entries omitted: ${(err as Error).message}`);

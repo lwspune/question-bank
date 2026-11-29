@@ -34,6 +34,9 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
     title: `${lesson.concept.title}: ${homes[0]?.chapterTitle ?? lesson.chapter.title} lesson`,
     description: `${lesson.concept.oneLiner.replaceAll("$", "")}. A short lesson with a worked example, then questions with the mistake behind every wrong answer explained.`,
     alternates: { canonical: lessonHref(params.chapter, params.concept) },
+    // One slide at a time: a crawler reads ~40 words, so the lesson stays out of
+    // Google's index; its links to the course and chapter pages still count.
+    robots: { index: false, follow: true },
   };
 }
 
