@@ -168,6 +168,12 @@ longer.** Each item says how that is kept small.
 Each item is its own branch, with its own measurement before and after, its own
 before/after sheet, and the owner's OK before merging. Tests are written first.
 
+**Status (2026-11-29):** items 0, 1 and 2 and the `next/server` fix (item 3)
+are live. Item 3's Supabase part (B) was dropped. Not started: items 4, 5 and
+6. Next when the work resumes: item 6 (the board chapter page), then item 4,
+then /browse fetching the /questions index in advance (about 900 KB unpacked,
+found in item 1's result).
+
 ### Item 0. A measuring tool: `npm run audit:page-weight`
 
 **Why first:** every later item needs a before and an after from the same tool.
@@ -300,7 +306,7 @@ to V.
 
 **Undo:** one commit.
 
-**Result (2026-11-24, branch `perf/lazy-v-window`, awaiting the owner's OK):**
+**Result (2026-11-24, merged and pushed; live checked 2026-11-29):**
 
 - Built: the layout mounts `ChatLauncher` (the button, V's celebration
   bubble, the scroll tuck, and a catch for Ask V events). `ChatWidget`, the
@@ -312,7 +318,14 @@ to V.
   those buttons carry badges only the window's logic can decide. So the
   saving is for signed-out visitors: first visits and search traffic.
 - Size on live before the change: V's chunk is 29.6 KB sent, 105.7 KB of
-  code, on every page. Measure the real saving after the push with `--check`.
+  code, on every page.
+- **Live, 2026-11-29 (with the `next/server` fix, item 3):** no page loads
+  V's window or Next's server code when it opens (/notes, /browse, a
+  /questions page, read from the live files). Code sent at open fell 34-44 KB
+  on every page that loaded fully against the baseline taken after item 1
+  (/notes 555 to 512 KB, home 547 to 506 KB); code at open on /notes 1,335 to
+  1,121 KB, other sessions' changes included. Blocking times in that run were
+  not trusted: a busy machine on a phone hotspot, one run.
 - **Kept as it was:** V's switchable buttons ("Teach me a chapter") wait for
   `/api/chat/features`; the launcher asks for it with the page, as the window
   did. The before/after sheet caught a phone tap opening V without that
@@ -365,15 +378,28 @@ tests are the gate.
   fails if any "use client" file reaches `next/server` again (this was the
   only one). Proof on a dev server: /pricing on main downloads next/server's
   request, response and user-agent modules; on the branch, none. All 41
-  payment test files pass. Measure the real saving on live after the push.
+  payment test files pass. Live since 2026-11-29: see item 2's result.
 - **Payment code itself: about 5 KB sent** (checkout return, decline reasons,
   Paddle loader). Under the 10 KB line: left as it is.
 - **Supabase: 61 KB sent, 233 KB of code**, all of it the client library plus
-  a Buffer polyfill, on every page. Eight always-on files import the browser
-  client. The owner chose to do it (B): its own branch and plan. Signed-in
-  visitors keep it at once (on public pages only the browser library renews
-  their token); the sign-in-without-reload case on /login must still update
-  the header (the 2026-11-16 fix).
+  a Buffer polyfill, on every page. **DROPPED (owner, 2026-11-29)**, B:
+  - Built and tested on a branch: the eight always-on files (layout and
+    header) reached it through a loader that fetched it only for a sign-in
+    cookie, with every client the page created announced to whoever waited, so
+    an email sign-in on /login still updated the header with no reload
+    (checked in a browser against the TEST project: sign in, reload, sign out,
+    no page errors).
+  - It saved nothing on the main search pages: /browse, the /questions
+    chapter pages, /notes, /board and question papers import the library
+    themselves (`useSignedIn` in 20 files, the reveal meter, Google One Tap
+    and the Google button, progress readers). Finishing it meant changing how
+    Google sign-in loads, the main sign-up path, which cannot be tested here.
+  - The gain was smaller than 61 KB a page: the library's file kept the same
+    name (`2rxxuvkn-orvn.js`) through five days of deploys, so a returning
+    visitor's phone already holds it; the saving was first visits, and the
+    page's content shows before the library loads.
+  - The branch was deleted. If it is ever revisited, the design above worked;
+    the risk to weigh is Google sign-in.
 
 ### Item 4. The notes freeze: prototype and measure before deciding
 
