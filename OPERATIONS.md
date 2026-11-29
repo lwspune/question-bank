@@ -309,21 +309,17 @@ npm run email:mock-report -- --apply               # send by hand (the cron does
 SELECT status, count(*), max(created_at) FROM public.email_sends WHERE kind='mock_report' GROUP BY status;
 ```
 
-### Supabase Auth SMTP (password reset / magic-link / invites)
+### Supabase Auth SMTP (sign-up code / password reset code / invites)
 
 Wired 2026-07-16. **Supabase → Authentication → Emails → SMTP Settings:** host `smtp.resend.com` · port 465 · username `resend` (literally, not an email) · password = a Resend API key · sender `noreply@pyqvault.com` / "PYQ Vault".
 
 **Enabling SMTP does NOT lift the throttle** — that's a separate setting and the whole point of the exercise. **Authentication → Rate Limits → "Rate limit for sending emails"** is now **30/hour** (was Supabase's built-in 2/hour, which is dev-only). Both halves are required; check both when auth mail "sends" but nobody gets it.
 
-**Test it without a UI** (there's no `/forgot-password` page yet — ROADMAP):
-```sh
-curl -X POST "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/recover" \
-  -H "apikey: $NEXT_PUBLIC_SUPABASE_ANON_KEY" -H "Content-Type: application/json" \
-  -d '{"email":"someone@example.com"}'
-```
-It always returns **200 with `{}`** — deliberately, to prevent email enumeration — so **200 is not proof of sending**. Verify in the Supabase auth logs instead: look for `action:"user_recovery_requested"` and check the `duration`. ~2.7s means a real SMTP round-trip happened; milliseconds means it never left. `error:null` means SMTP accepted it.
+**Email codes, not links (2026-11-29).** Email sign-up and password reset both send a 6-digit code ({{ .Token }}) that the student types on our page: `/signup` (and `/login` for an account that never typed it) and `/forgot-password`. Code: `src/lib/auth/emailCode.ts`. The two templates live in the repo, `scripts/auth/templates/`, with NO link (the stock `{{ .ConfirmationURL }}` points at supabase.co and Gmail filed it as phishing). Change them there, never in the dashboard, and apply with `npx tsx scripts/auth/apply-email-settings.ts` (dry run; `--apply` writes the templates, subjects and code length; `--confirm-email` also turns on "Confirm email"). `tests/auth-email-settings.test.ts` fails if a template loses the code or gains a link. Invite and magic-link templates still carry the stock link; nothing sends them today (teachers are created on /dashboard/members).
 
-**⚠️ Known: auth mail lands in SPAM with a Gmail phishing banner.** Not a deliverability fault — auth is PASS/PASS/PASS and the campaign from the same domain reaches the inbox. Supabase's stock template links to `<project-ref>.supabase.co` while the From says `pyqvault.com`, and a password-reset email whose link domain ≠ From domain is the classic credential-harvesting shape. Fix = point the template at `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}` + build that route. Deferred — see ROADMAP "Password reset flow".
+**"Confirm email" is ON** (was off until 2026-11-29: anyone could make an account on another person's address, and a later Google sign-in on that address was joined into it; 18 accounts were joined that way, most likely the same person). Turn it on only AFTER the code pages are live, or a new email account has nowhere to type its code. Supabase sends a new sign-up code at most once a minute per address (the page counts down), and every auth email counts toward the 30-an-hour auth limit and the shared 100-a-day Resend quota.
+
+**Is the code arriving?** Supabase auth logs: `user_confirmation_requested` / `user_recovery_requested` with a ~2-3 s `duration` means SMTP took it. Then `select count(*) filter (where email_confirmed_at is null) from auth.users where raw_app_meta_data->>'provider'='email' and created_at > now()-interval '7 days'`: email sign-ups that never typed the code. A rising share there means the code email is landing in spam.
 
 ### Adding a new domain to sign-in (2026-10-30)
 

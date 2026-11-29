@@ -55,7 +55,12 @@ export async function POST(request: NextRequest) {
     // student their onboarding — hence the inner catch.
     // A direct record is saved only for a new account (acquisitionForAccount),
     // so the full auth user is needed for the new-account check.
-    let authUser: { id: string; created_at?: string | null; last_sign_in_at?: string | null } | null = null;
+    let authUser: {
+      id: string;
+      created_at?: string | null;
+      last_sign_in_at?: string | null;
+      email_confirmed_at?: string | null;
+    } | null = null;
     try {
       authUser = (await db.auth.getUser()).data.user;
     } catch (e) {
@@ -64,7 +69,7 @@ export async function POST(request: NextRequest) {
     try {
       const acq = acquisitionForAccount(
         readAcquisitionCookie(request.cookies.get("qb_acq")?.value ?? null),
-        isNewAccount(authUser?.created_at, authUser?.last_sign_in_at)
+        isNewAccount(authUser?.created_at, authUser?.last_sign_in_at, authUser?.email_confirmed_at)
       );
       if (acq) await persistAcquisition(db, user.id, acq);
     } catch (e) {

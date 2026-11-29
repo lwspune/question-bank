@@ -96,7 +96,8 @@ describe.skipIf(!HAS_ENV)("saveFirstTouch", () => {
 
   it("does not attribute an OLD account to a channel seen at a later sign-in", async () => {
     await admin.from("student_profiles").update({ acq_source: null, acq_captured_at: null }).eq("user_id", userId);
-    const old = { ...authUser, created_at: "2026-01-01T00:00:00Z" };
+    // An old account was also confirmed long ago (a sign-in at confirmation counts as new, 2026-11-29).
+    const old = { ...authUser, created_at: "2026-01-01T00:00:00Z", email_confirmed_at: "2026-01-01T00:00:00Z" };
     await saveFirstTouch(student, old, GOOGLE);
     expect((await readRow())?.acq_source).toBeNull();
   });

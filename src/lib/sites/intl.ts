@@ -144,6 +144,7 @@ const NEXT: HostDecision = { kind: "next" };
 const SHARED_EXACT = new Set([
   "/login",
   "/signup",
+  "/forgot-password",
   "/pricing",
   "/browse",
   "/saved",

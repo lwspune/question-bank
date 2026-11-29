@@ -33,6 +33,7 @@ const ALLOWED = new Set([
   "src/components/NavigationProgress.tsx",
   // A page of its own, behind its own boundary, never inside a list.
   "src/app/login/page.tsx",
+  "src/app/forgot-password/page.tsx",
 ]);
 
 const IMPORTS = /import\s*\{[^}]*\buseSearchParams\b[^}]*\}\s*from\s*"next\/navigation"/;

@@ -38,6 +38,7 @@ export async function GET(request: NextRequest) {
       shouldSaveSignupFacts({
         createdAt: identity.user.created_at,
         lastSignInAt: identity.user.last_sign_in_at,
+        emailConfirmedAt: identity.user.email_confirmed_at,
         signupCountry: identity.signupCountry,
         now: new Date(),
       })

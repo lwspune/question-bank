@@ -274,10 +274,10 @@ export async function persistAcquisition(
  */
 export async function saveFirstTouch(
   db: SupabaseClient,
-  user: { id: string; created_at?: string | null; last_sign_in_at?: string | null },
+  user: { id: string; created_at?: string | null; last_sign_in_at?: string | null; email_confirmed_at?: string | null },
   rawCookie: string | null | undefined
 ): Promise<void> {
-  if (!isNewAccount(user.created_at, user.last_sign_in_at)) return;
+  if (!isNewAccount(user.created_at, user.last_sign_in_at, user.email_confirmed_at)) return;
   const acq = readAcquisitionCookie(rawCookie);
   if (!acq) return;
   await persistAcquisition(db, user.id, acq);
@@ -294,10 +294,10 @@ export async function saveFirstTouch(
  */
 export async function saveSignupCountry(
   db: SupabaseClient,
-  user: { id: string; created_at?: string | null; last_sign_in_at?: string | null },
+  user: { id: string; created_at?: string | null; last_sign_in_at?: string | null; email_confirmed_at?: string | null },
   country: string | null
 ): Promise<void> {
-  if (!country || !isNewAccount(user.created_at, user.last_sign_in_at)) return;
+  if (!country || !isNewAccount(user.created_at, user.last_sign_in_at, user.email_confirmed_at)) return;
   const { error: rowError } = await db
     .from("student_profiles")
     .upsert({ user_id: user.id }, { onConflict: "user_id", ignoreDuplicates: true });

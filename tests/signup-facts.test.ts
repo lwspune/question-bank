@@ -49,6 +49,21 @@ describe("shouldSaveSignupFacts", () => {
     ).toBe(false);
   });
 
+  // Email sign-up asks for a code (2026-11-29): the first sign-in can come
+  // well after the account was made, so the window runs from that sign-in.
+  it("saves for an email account whose code was typed 40 minutes after sign-up", () => {
+    const confirmed = new Date(Date.parse(created) + 40 * 60 * 1000).toISOString();
+    expect(
+      shouldSaveSignupFacts({
+        createdAt: created,
+        lastSignInAt: confirmed,
+        emailConfirmedAt: confirmed,
+        signupCountry: null,
+        now: at(41 * 60 * 1000),
+      })
+    ).toBe(true);
+  });
+
   it("does nothing when a timestamp is missing", () => {
     expect(shouldSaveSignupFacts({ createdAt: created, lastSignInAt: null, signupCountry: null, now: at(1) })).toBe(
       false

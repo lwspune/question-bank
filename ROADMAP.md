@@ -2113,7 +2113,9 @@ New `saved_filters(user_id, org_id, name, filters_jsonb, created_at)` table + a 
 
 **Self-serve accounts now exist** (`/signup`, 2026-06-01) and the per-user `entitlements` table is live — so this is unblocked. Remaining: recently-built papers history, per-user drill streaks / progress, account-bound preferences (the "saved filters" half is a separate scope under **UI / IA polish**; the cross-device cart under **Cart / persistence** is also now unblocked). These attach to `auth.users(id)` the same way entitlements do.
 
-### Password reset flow
+### Password reset flow — ✅ SHIPPED 2026-11-29 (codes, not links: `/forgot-password`; see the CLAUDE.md Decisions entry)
+
+The plan below was replaced by a simpler one: the reset email carries a 6-digit `{{ .Token }}` code typed on `/forgot-password`, so there is no link, no `/auth/confirm` route and no cross-domain URL. Kept for the finding.
 
 No UI yet — admins reset directly via SQL (see CLAUDE.md Operations). Self-serve email/password students shipped 2026-06-01 and have no "forgot password" path; Google-OAuth students are unaffected. **The SMTP half is DONE (2026-07-16, above). What remains is code — and a hard requirement we now have evidence for.**
 

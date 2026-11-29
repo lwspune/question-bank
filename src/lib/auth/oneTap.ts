@@ -45,11 +45,18 @@ const NEW_ACCOUNT_WINDOW_MS = 60_000;
 
 export function isNewAccount(
   createdAt: string | null | undefined,
-  lastSignInAt: string | null | undefined
+  lastSignInAt: string | null | undefined,
+  emailConfirmedAt?: string | null
 ): boolean {
   if (!createdAt || !lastSignInAt) return false;
-  const gap = Date.parse(lastSignInAt) - Date.parse(createdAt);
-  return Number.isFinite(gap) && Math.abs(gap) < NEW_ACCOUNT_WINDOW_MS;
+  const near = (a: string, b: string) => {
+    const gap = Date.parse(a) - Date.parse(b);
+    return Number.isFinite(gap) && Math.abs(gap) < NEW_ACCOUNT_WINDOW_MS;
+  };
+  // Email sign-up asks for a code (2026-11-29): the account is made at
+  // sign-up and first signs in when the code is typed, which may be minutes
+  // later. That sign-in confirms the email at the same moment, so it counts.
+  return near(lastSignInAt, createdAt) || (!!emailConfirmedAt && near(lastSignInAt, emailConfirmedAt));
 }
 
 /** May the One Tap prompt be shown now? At most once per page. */

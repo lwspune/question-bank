@@ -157,6 +157,21 @@ describe("isNewAccount", () => {
     expect(isNewAccount("2026-08-01T10:00:00Z", "2026-10-01T10:00:00Z")).toBe(false);
   });
 
+  // Email sign-up asks for a code (2026-11-29): the account is made at
+  // sign-up, its first sign-in comes when the code is typed, minutes later.
+  // That sign-in confirms the email at the same moment, so it still counts.
+  it("is true for the sign-in that confirms a new email account's code", () => {
+    expect(
+      isNewAccount("2026-11-29T10:00:00Z", "2026-11-29T10:07:30.300Z", "2026-11-29T10:07:30.100Z")
+    ).toBe(true);
+  });
+
+  it("is false for a later sign-in of an account confirmed long ago", () => {
+    expect(
+      isNewAccount("2026-11-29T10:00:00Z", "2026-11-30T09:00:00Z", "2026-11-29T10:07:30Z")
+    ).toBe(false);
+  });
+
   it("is false when either timestamp is missing or unreadable", () => {
     expect(isNewAccount(undefined, "2026-10-01T10:00:00Z")).toBe(false);
     expect(isNewAccount("2026-10-01T10:00:00Z", null)).toBe(false);
