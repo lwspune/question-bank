@@ -69,3 +69,37 @@ export function printBrowserArgs(platformArgs: string[], profile: string): strin
     "about:blank",
   ];
 }
+
+/**
+ * How to stop the printer's browser so its profile can be deleted.
+ *
+ * WHY (2026-11-29): 363 print profiles (12.1 GB) had piled up in the local temp
+ * folder. On Windows `proc.kill()` ends only the browser's main process; the
+ * helper processes it started keep the profile locked, so the clean-up's
+ * delete failed every time and gave up without a word. `taskkill /T` ends the
+ * whole tree. Elsewhere (Vercel) the ordinary kill is enough, and null says so.
+ */
+export function stopBrowserCommand(
+  pid: number | undefined,
+  platform: NodeJS.Platform
+): { command: string; args: string[] } | null {
+  if (platform !== "win32" || pid === undefined) return null;
+  return { command: "taskkill", args: ["/PID", String(pid), "/T", "/F"] };
+}
+
+/** Every print profile folder starts with this, so a leftover can be told apart. */
+export const PROFILE_PREFIX = "pv-pdf-";
+const STALE_MS = 60 * 60 * 1000;
+
+/**
+ * The print profiles in the temp folder that a print left behind: older than an
+ * hour, so a print running now (one at a time, 45 s at most) is never named.
+ */
+export function staleProfileDirs(
+  entries: { name: string; mtimeMs: number }[],
+  nowMs: number
+): string[] {
+  return entries
+    .filter((e) => e.name.startsWith(PROFILE_PREFIX) && nowMs - e.mtimeMs > STALE_MS)
+    .map((e) => e.name);
+}

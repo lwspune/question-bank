@@ -4,13 +4,32 @@ import type { ActivityEvent } from "@/lib/activity/events";
 export const COUNTRY_HEADER = "x-vercel-ip-country";
 
 /**
- * The visitor's country, or null. Null is normal: the header is absent in
- * local dev and on any host that is not Vercel. Anything but two letters is
- * refused here, so migration 0142's CHECK is never what catches it.
+ * The header Cloudflare sets on every request, same format (CLOUDFLARE_MOVE_SPEC.md Phase 3).
+ * Read instead of Vercel's only when the Worker's own config says HOST_PLATFORM=cloudflare.
  */
-export function readCountry(headers: Pick<Headers, "get">): string | null {
-  const v = headers.get(COUNTRY_HEADER)?.trim().toUpperCase();
-  return v && /^[A-Z]{2}$/.test(v) ? v : null;
+export const CF_COUNTRY_HEADER = "cf-ipcountry";
+
+/** Cloudflare's two-letter codes that name no country: XX unknown, T1 Tor. */
+const NOT_A_COUNTRY = new Set(["XX", "T1"]);
+
+/**
+ * The visitor's country, or null. Null is normal: the header is absent in
+ * local dev. Anything but two letters is refused here, so migration 0142's
+ * CHECK is never what catches it.
+ *
+ * Exactly ONE header is read: the one the host itself sets. A visitor can send
+ * any header with a request, and the country picks the price at checkout, so a
+ * header the host does not overwrite must never be trusted. Vercel's by default
+ * (Vercel, local dev, tests); Cloudflare's when `HOST_PLATFORM` is "cloudflare",
+ * which only the Worker's wrangler.jsonc `vars` set.
+ */
+export function readCountry(
+  headers: Pick<Headers, "get">,
+  env: Record<string, string | undefined> = process.env
+): string | null {
+  const name = env.HOST_PLATFORM === "cloudflare" ? CF_COUNTRY_HEADER : COUNTRY_HEADER;
+  const v = headers.get(name)?.trim().toUpperCase();
+  return v && /^[A-Z]{2}$/.test(v) && !NOT_A_COUNTRY.has(v) ? v : null;
 }
 
 /**

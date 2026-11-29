@@ -11,7 +11,14 @@
  * null) looked the same as a slow start.
  */
 import { describe, it, expect } from "vitest";
-import { devToolsPortFromOutput, browserStartFailure, appendTail, printBrowserArgs } from "@/lib/export/pdf/browserStart";
+import {
+  devToolsPortFromOutput,
+  browserStartFailure,
+  appendTail,
+  printBrowserArgs,
+  stopBrowserCommand,
+  staleProfileDirs,
+} from "@/lib/export/pdf/browserStart";
 
 describe("printBrowserArgs", () => {
   const args = printBrowserArgs(["--headless='shell'"], "/tmp/pv-pdf-x/profile");
@@ -88,5 +95,55 @@ describe("appendTail", () => {
   it("keeps the newest characters up to the limit", () => {
     expect(appendTail("abc", "defgh", 5)).toBe("defgh");
     expect(appendTail("ab", "cd", 10)).toBe("abcd");
+  });
+});
+
+// 2026-11-29: 363 print profiles (12.1 GB) had piled up in the local temp
+// folder. On Windows, killing the browser stops only its main process; the
+// helper processes it started keep the profile locked, and the clean-up gave up
+// after one second without a word. Every local print (ebook builds, the
+// formula-sheet audit) left one behind.
+describe("stopBrowserCommand", () => {
+  it("on Windows stops the browser's whole process tree", () => {
+    expect(stopBrowserCommand(4242, "win32")).toEqual({
+      command: "taskkill",
+      args: ["/PID", "4242", "/T", "/F"],
+    });
+  });
+
+  it("elsewhere leaves it to the ordinary kill", () => {
+    expect(stopBrowserCommand(4242, "linux")).toBeNull();
+  });
+
+  it("has nothing to stop when the browser never got a process id", () => {
+    expect(stopBrowserCommand(undefined, "win32")).toBeNull();
+  });
+});
+
+describe("staleProfileDirs", () => {
+  const now = Date.parse("2026-11-29T12:00:00Z");
+  const hour = 60 * 60 * 1000;
+
+  it("names print profiles older than an hour", () => {
+    const dirs = staleProfileDirs(
+      [
+        { name: "pv-pdf-old", mtimeMs: now - 2 * hour },
+        { name: "pv-pdf-new", mtimeMs: now - 5 * 60 * 1000 },
+      ],
+      now
+    );
+    expect(dirs).toEqual(["pv-pdf-old"]);
+  });
+
+  it("never names anything that is not a print profile", () => {
+    const dirs = staleProfileDirs(
+      [
+        { name: "ui-shots-old", mtimeMs: now - 48 * hour },
+        { name: "pv-pdf.txt-lookalike", mtimeMs: now - 48 * hour },
+        { name: "check-concept-x", mtimeMs: now - 48 * hour },
+      ],
+      now
+    );
+    expect(dirs).toEqual([]);
   });
 });

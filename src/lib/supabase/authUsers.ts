@@ -55,3 +55,20 @@ export async function namesForUsers(admin: SupabaseClient, ids: Iterable<string>
   }
   return names;
 }
+
+/**
+ * Display names for just these accounts, read in the database (migration 0300
+ * auth_user_names) rather than by downloading every account as namesForUsers
+ * does. Same names, same rule: an id with no account is left out.
+ */
+export async function namesForUserIds(admin: SupabaseClient, ids: Iterable<string>): Promise<Map<string, string>> {
+  const wanted = [...new Set(ids)];
+  const names = new Map<string, string>();
+  if (wanted.length === 0) return names;
+  const { data, error } = await admin.rpc("auth_user_names", { p_ids: wanted });
+  if (error) throw new Error(`auth_user_names: ${error.message}`);
+  for (const u of (data ?? []) as { id: string; email: string | null; name: string | null; full_name: string | null }[]) {
+    names.set(u.id, displayName({ name: u.name ?? undefined, full_name: u.full_name ?? undefined }, u.email));
+  }
+  return names;
+}
