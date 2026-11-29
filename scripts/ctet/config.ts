@@ -66,3 +66,40 @@ export function expectedSections(paper: 1 | 2): Record<string, [number, number]>
     ? { cdp: [1, 30], maths: [31, 60], evs: [61, 90], ...lang }
     : { cdp: [1, 30], "math-sci": [31, 90], social: [31, 90], ...lang };
 }
+
+// ---------------------------------------------------------------------------
+// Database step (owner, 2026-11-29): two exams, one picker family "CTET".
+
+/** LWS Pune, tenant #1, which owns the seeded bank. */
+export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
+export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
+
+/** Must match the `exams` rows exactly (seed-exam.ts creates them). */
+export const EXAM_NAMES: Record<1 | 2, string> = { 1: "CTET Paper I", 2: "CTET Paper II" };
+/** Filled from seed-exam.ts's output. */
+export const EXAM_IDS: Record<1 | 2, string> = { 1: "", 2: "" };
+
+export const SUBJECTS: Record<1 | 2, string[]> = {
+  1: ["Child Development and Pedagogy", "Mathematics", "Environmental Studies", "English Language", "Hindi Language"],
+  2: ["Child Development and Pedagogy", "Mathematics", "Science", "Social Studies", "English Language", "Hindi Language"],
+};
+
+/** questions.source_file + upload_jobs.filename: the rollback key, one per booklet. */
+export const sourceFileFor = (b: Booklet) => `CTET_${b.id}.pdf`;
+
+/** "February 2026" -> 2026: the SITTING's year (the 1 March 2026 shift belongs to February 2026). */
+export const pyqYearFor = (b: Booklet) => Number(b.sitting.split(" ")[1]);
+export const pyqMonthFor = (b: Booklet) => b.sitting.split(" ")[0];
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/**
+ * SHORT ON PURPOSE: a public page shows `pyq_note` only under 48 characters
+ * (publicPyqNote). "CTET February 2026, held 1 Mar 2026" names the shift.
+ */
+export function pyqNoteFor(b: Booklet): string {
+  const [y, m, d] = b.heldOn.split("-").map(Number);
+  return `CTET ${b.sitting}, held ${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+export const dataPath = (id: string, kind: string) => join(DATA, `${id}.${kind}.json`);
+export const figureDir = (id: string) => join(LANE, "figures", id);
