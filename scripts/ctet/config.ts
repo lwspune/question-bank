@@ -77,7 +77,10 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 /** Must match the `exams` rows exactly (seed-exam.ts creates them). */
 export const EXAM_NAMES: Record<1 | 2, string> = { 1: "CTET Paper I", 2: "CTET Paper II" };
 /** Filled from seed-exam.ts's output. */
-export const EXAM_IDS: Record<1 | 2, string> = { 1: "", 2: "" };
+export const EXAM_IDS: Record<1 | 2, string> = {
+  1: "a29b0cc8-3983-45ae-a6c9-5fe8b96df342", // CTET Paper I, seed-exam.ts 2026-11-29
+  2: "64e55886-1ee2-48ab-890a-85bed6afe31f", // CTET Paper II
+};
 
 export const SUBJECTS: Record<1 | 2, string[]> = {
   1: ["Child Development and Pedagogy", "Mathematics", "Environmental Studies", "English Language", "Hindi Language"],
