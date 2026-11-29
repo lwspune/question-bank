@@ -150,7 +150,13 @@ jobs:
         run: |
           npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/dry" --metafile "$RUNNER_TEMP/meta.json" 2>&1 | tee size.log
           # Run 4: 59.0 MiB gzip against the 10 MiB limit. The build map says what fills it.
-          node scripts/deploy/worker-breakdown.mjs "$RUNNER_TEMP/meta.json" | tee breakdown.md
+          # Wrangler's map sees OpenNext's server bundle as ONE input (run 5: handler.mjs = 98.6%),
+          # so attribute with OpenNext's own map, written beside the bundle.
+          node scripts/deploy/worker-breakdown.mjs .open-next/server-functions/default/handler.mjs.meta.json | tee breakdown.md
+          mkdir -p "$RUNNER_TEMP/maps"
+          gzip -c .open-next/server-functions/default/handler.mjs.meta.json > "$RUNNER_TEMP/maps/server-bundle-meta.json.gz" || true
+          gzip -c "$RUNNER_TEMP/meta.json" > "$RUNNER_TEMP/maps/worker-meta.json.gz" || true
+          du -sh .open-next/cache/* 2>/dev/null | sort -rh | head -n 10
           echo "Output files:"; ls -la "$RUNNER_TEMP/dry" | head -n 20
           echo "Folders in .open-next:"; du -sh .open-next/* .open-next/server-functions/default/* 2>/dev/null | sort -rh | head -n 25
           {
@@ -163,6 +169,16 @@ jobs:
             done
             cat breakdown.md 2>/dev/null
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Both build maps, so the breakdown can be re-read locally without another build.
+      - name: Keep the build maps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-build-maps
+          path: ${{ runner.temp }}/maps/
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: No locked-setting placeholder in the built Worker
         run: |
