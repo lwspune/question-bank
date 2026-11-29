@@ -79,19 +79,43 @@ jobs:
             exit 1
           fi
 
+      # The build is TWO steps (2026-11-29). In one step, the runner ran out of memory ~28 min
+      # in and died, and a dead runner keeps no log, so nothing said which part ran out: the
+      # Next build (11 min on this runner for Vercel, deploy.yml) or OpenNext packing it into a
+      # Worker. Split, a finished step keeps its log. scripts/deploy/mem-watchdog.sh prints free
+      # memory each minute and stops the build before the runner dies, listing the biggest
+      # processes. /usr/bin/time -v gives peak memory + time per step (into the summary).
+      #
+      # Step 1 is what `opennextjs-cloudflare build` runs itself: `npm run build` with the two
+      # standalone settings it sets (@opennextjs/aws buildNextApp.js setStandaloneBuildMode).
       # HOSTED_BUILD: pre-build only the pages people read and render 4 pages at a time, as on
       # Vercel (src/lib/seo/prerenderBudget.ts, next.config.mjs). NODE_OPTIONS as deploy.yml.
-      - name: Build
+      - name: Next build
+        timeout-minutes: 35
         env:
           HOSTED_BUILD: "1"
           NODE_OPTIONS: --max-old-space-size=8192
+          NEXT_PRIVATE_STANDALONE: "true"
+          NEXT_PRIVATE_OUTPUT_TRACE_ROOT: ${{ github.workspace }}
+          WATCH_PATTERN: node_modules/next|next build|jest-worker
         run: |
           set -o pipefail
-          if [ -x /usr/bin/time ]; then
-            /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npx opennextjs-cloudflare build 2>&1 | tee build.log
-          else
-            node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npx opennextjs-cloudflare build 2>&1 | tee build.log
-          fi
+          bash scripts/deploy/mem-watchdog.sh & wd=$!
+          trap 'kill $wd 2>/dev/null || true' EXIT
+          /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npm run build 2>&1 | tee next-build.log
+
+      # Step 2: OpenNext packs the finished build into the Worker (no second Next build).
+      - name: Pack the Worker (OpenNext)
+        timeout-minutes: 25
+        env:
+          HOSTED_BUILD: "1"
+          NODE_OPTIONS: --max-old-space-size=8192
+          WATCH_PATTERN: opennextjs-cloudflare|esbuild|wrangler|workerd
+        run: |
+          set -o pipefail
+          bash scripts/deploy/mem-watchdog.sh & wd=$!
+          trap 'kill $wd 2>/dev/null || true' EXIT
+          /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npx opennextjs-cloudflare build --skipNextBuild 2>&1 | tee pack.log
 
       # The trial's first pass mark: the Worker's size against Cloudflare's limit (10 MiB
       # compressed on Workers Paid). A dry run bundles exactly what deploy would upload.
@@ -105,8 +129,9 @@ jobs:
             echo '```'
             grep -E "Total Upload|gzip" size.log || echo "(no size line found)"
             echo '```'
-            echo "Peak build memory: $(grep 'Maximum resident' build.log || echo 'not logged')"
-            echo "Build time: $(grep 'Elapsed (wall clock)' build.log || echo 'not logged')"
+            for f in next-build pack; do
+              echo "$f: peak memory $(grep -h 'Maximum resident' $f.log 2>/dev/null || echo 'not logged'); time $(grep -h 'Elapsed (wall clock)' $f.log 2>/dev/null || echo 'not logged'); lowest free $(grep -h '\[mem\]' $f.log 2>/dev/null | tail -n 1 | grep -oE 'lowest so far [0-9]+ MB' || echo 'not logged')"
+            done
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: No locked-setting placeholder in the built Worker
