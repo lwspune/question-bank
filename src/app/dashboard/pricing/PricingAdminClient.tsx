@@ -591,11 +591,11 @@ const LIMIT_ROWS: LimitRowSpec[] = [
   },
   {
     which: "paperDownloads",
-    label: "Past-paper downloads",
+    label: "Paper downloads",
     unit: "papers a day",
     field: "mockPapersPerDay",
     suggested: 5,
-    checkbox: "Limit how many different past papers ANY account (pass holders and staff) can download each day; a paper's answer key is free",
+    checkbox: "Limit how many different papers (past papers and papers built on /browse) ANY account (pass holders and staff) can download each day; a paper's answer key is free, and saved papers in the staff paper builder do not count",
     appliesToAll: true,
   },
 ];

@@ -12,10 +12,15 @@
  * Questions the lane flagged as defective, and the one MSTA dropped (2021 Jan
  * Q82), ride as grace through src/lib/mocks/flawed.json (commit.ts writes it).
  *
+ * A question MSTA re-asked word for word (config `repeats`, 2026 Q11 = 2024
+ * Q10) has no row under the later paper's source_file: `prepare` serves the
+ * earlier row at the later paper's slot, the SPI/SSC pattern.
+ *
  * Unit-tested in tests/mock-homi-bhabha.test.ts.
  */
 import type { MockPaperBlueprint } from "../../src/lib/mocks/blueprints";
 import { HOMI_BHABHA_9_PAPER } from "../../src/lib/mocks/blueprints";
+import type { PaperQuestionRow } from "../../src/lib/mocks/reconstruct";
 import type { Paper } from "../homi-bhabha/config";
 import { PAPERS } from "../homi-bhabha/config";
 
@@ -33,6 +38,8 @@ export type HomiBhabhaSitting = {
   blueprint: MockPaperBlueprint;
   /** Why this paper is not built: it is missing a question. */
   hold?: string;
+  /** Adds each re-asked question's earlier row at this paper's slot. */
+  prepare?: (rows: PaperQuestionRow[]) => PaperQuestionRow[];
 };
 
 /** "hb-9-2021-nov" -> "November 2021"; "hb-9-2024" -> "2024". */
@@ -54,6 +61,20 @@ export function deriveHomiBhabhaSittings(papers: readonly Paper[]): HomiBhabhaSi
       blueprint: PUBLISHED[p.exam],
       ...(p.held?.numbers.length
         ? { hold: `${p.held.numbers.length} question(s) not in the bank: ${p.held.why}` }
+        : {}),
+      ...(p.repeats?.length
+        ? {
+            prepare: (rows: PaperQuestionRow[]) => [
+              ...rows,
+              ...p.repeats!.map((r) => ({
+                id: r.questionId,
+                sourceRow: r.number,
+                questionNumber: String(r.number),
+                subjectName: r.subject,
+                answer: { kind: "mcq" as const, label: r.answer },
+              })),
+            ],
+          }
         : {}),
     }));
 }

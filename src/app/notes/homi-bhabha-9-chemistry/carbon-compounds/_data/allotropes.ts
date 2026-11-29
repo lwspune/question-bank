@@ -6,7 +6,7 @@ export const HB9_CC_ALLOTROPES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Carbon is found free as diamond, graphite and fullerene, its allotropes, and combined in carbonates, fuels and the compounds of living things; each allotrope's structure explains its properties and uses.",
   whyItMatters:
-    "Ten questions in the bank, one EASY and nine MODERATE. Three ask where carbon is free and where it is combined, or which element shows allotropy; three are about diamond and graphite; two about fullerene; and the same three-way match of structure and solubility was asked in 2023 and again in 2024.",
+    "Eleven questions in the bank, one EASY and ten MODERATE. Three ask where carbon is free and where it is combined, or which element shows allotropy; four are about diamond and graphite (one of them, in 2026, from their properties); two about fullerene; and the same three-way match of structure and solubility was asked in 2023 and again in 2024.",
   concepts: [
     {
       kind: "reference" as const,

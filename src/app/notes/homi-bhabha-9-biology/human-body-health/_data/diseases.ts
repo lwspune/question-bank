@@ -6,7 +6,7 @@ export const HB9_HB_DISEASES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Every infectious disease has a pathogen (virus, bacterium, protozoan, fungus or worm) and a way of spreading, and vaccines, health programmes and avoiding tobacco prevent many of them.",
   whyItMatters:
-    "The busiest page of the chapter: fifteen questions, six EASY and nine MODERATE. Six match diseases to their pathogens, five ask how a disease spreads (water and food, contact, or a mosquito) or whether it is an epidemic, and four are about vaccines, the TB programme, tobacco and cancer. Learn the pathogen table and most of them fall.",
+    "The busiest page of the chapter: sixteen questions, seven EASY and nine MODERATE. Seven match a disease to its pathogen or (in 2026) to its signs, five ask how a disease spreads (water and food, contact, or a mosquito) or whether it is an epidemic, and four are about vaccines, the TB programme, tobacco and cancer. Learn the pathogen table and most of them fall.",
   concepts: [
     {
       kind: "reference" as const,

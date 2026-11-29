@@ -174,6 +174,45 @@ the cycle's running total from the Usage page weekly until 19 Dec:
 | 14 Dec | 8.3M |
 | 19 Dec | 10.0M |
 
+### Item 5. /browse: one cached copy per country, and quiet links to it (built 2026-11-28)
+
+**The problem (measured 2026-11-28, last 24 h):** /browse took 26K requests,
+0% cached, 26K function calls (about a quarter of the site's 98-117K a day),
+against ~700-825 real /browse views a day in Web Analytics. Two causes:
+
+- The PYQs tab is `/browse?examId=...` whenever an exam is chosen, a live
+  render, and every page view prefetched it (twice for a signed-in visitor).
+  The /questions chapter page's "See all N questions" did the same.
+- The cached bare landing served India only, because the pass price is per
+  country. Every visitor and crawler from abroad (Meta, ~4,400 a day on
+  23 Nov) got the live render.
+
+**The change:**
+
+- The cached landing is now `/browse-start/<country>/<exam>`, one copy per
+  visitor country (`none` without one), rendered with that country, so the
+  price is the one the live page would show (₹499 most places, ₹999 in the
+  Gulf). Not a region list: prices are data in `plans`, edited at
+  /dashboard/pricing, and a list in code would go stale. A segment that is not
+  two capital letters or `none` is a 404. The old one-segment address
+  redirects to /browse.
+- The PYQs tab (both navs) and "See all N questions" are QuietLinks. The other
+  study tabs keep prefetching: their pages are cached.
+
+**Estimated gain:** $3-8 a month in direct charges, plus ~20K CDN requests a
+day off the 10M tier and fewer runs of the heaviest database query.
+
+**Baseline** (in the project memory note `project_browse_quiet_links`):
+/browse 26K requests and 26K calls a day; CDN requests 307k / 325k / 342k and
+function calls 98k / 110k / 117k on 25 / 26 / 27 Nov; /browse views 704 / 825
+/ 813 a day.
+
+**Check after the push:** the same four numbers for three days, same weekdays,
+plus /browse views per visitor (a slower PYQs tap would show there). Owner
+check on a phone: signed in, tap PYQs; it should open about as fast as before.
+
+**Undo:** revert the merge. One commit each way.
+
 ## 5. Things to find out (no fix proposed yet)
 
 - **Deployment storage (77 GB, ~$8 a month): found 2026-11-24, no cheap fix.**

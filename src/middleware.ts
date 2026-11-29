@@ -47,8 +47,8 @@ export async function middleware(request: NextRequest) {
   // The homepage is cached; who sees which copy is decided here (routeHome).
   if (pathname === "/") return routeHome(request);
 
-  // The bare /browse landing is cached for signed-out visitors in India
-  // (browseLandingRewrite); every other /browse request is the live page.
+  // The bare /browse landing is cached for signed-out visitors, one copy per
+  // country (browseLandingRewrite); every other /browse request is the live page.
   if (pathname === "/browse") {
     const cached = browseLandingRewrite({
       search,

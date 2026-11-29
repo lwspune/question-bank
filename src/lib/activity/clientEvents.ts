@@ -10,6 +10,7 @@
  */
 import { istDayKey } from "@/lib/email/dueNudge";
 import { AFTER_CHECKOUT_ONLY, isDeclineReason, type DeclineReason } from "@/lib/billing/declineReasons";
+import { isFailureKind } from "@/lib/billing/paymentFailure";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { START_NEXT_FROM } from "@/lib/me/startNext";
 import { TEACH_CHAPTER_FROM } from "@/lib/chat/teachChapter";
@@ -19,6 +20,7 @@ import { LAUNCH_LEVELS, MAX_REPORTED_SHOTS } from "@/lib/play/launch";
 import { TIMELINE_PACKS } from "@/lib/play/data/timeline";
 import { PLACE_PACKS } from "@/lib/play/data/places";
 import { PLACES_PER_ROUND } from "@/lib/play/pin";
+import { MAX_SLIDES, MAX_VISIT_SECONDS, MIN_VISIT_SECONDS } from "@/lib/learn/visit";
 import type { ActivityEvent } from "./events";
 import { boardChapterPath, isReadingSurface, isSurface, learnLessonPath, readingViewFor, viewDedupeKey } from "./views";
 
@@ -47,8 +49,9 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  *  me the idea (2026-11-11): back on the question (returned), then Try one tapped (try_after). */
 /** The Review traps panel's steps (src/app/review/ChapterTraps). */
 export const REVIEW_TRAPS_ACTIONS: ReadonlySet<string> = new Set(["shown", "expand", "playbook"]);
-/** The Visuals gallery's steps (src/app/visuals), and the shape of a subject route or visual slug. */
-export const GALLERY_ACTIONS: ReadonlySet<string> = new Set(["page", "open", "practise", "notes"]);
+/** The Visuals gallery's steps (src/app/visuals), and the shape of a subject route or visual slug.
+ *  notes = the notes panel opened (2026-11-25; before, it left for the notes page); full_notes = left from the panel. */
+export const GALLERY_ACTIONS: ReadonlySet<string> = new Set(["page", "open", "practise", "notes", "full_notes"]);
 const GALLERY_SLUG_RE = /^[a-z0-9-]{1,80}$/;
 /** The "Teach me" buttons' steps and places (lib/chat/teachChapter). */
 const TEACH_CHAPTER_ACTIONS: ReadonlySet<string> = new Set(["shown", "tap"]);
@@ -134,6 +137,9 @@ export const PAYWALL_STEPS = [
   "parent_checkout_opened",
   /** "Not now" on an offer that stops for good once closed (the "return" bar, 2026-11-12). */
   "dismissed",
+  /** A payment that failed inside Razorpay's checkout (2026-11-26), with its kind only
+   *  (lib/billing/paymentFailure): before it, closing after a decline read as "dismissed". */
+  "payment_failed",
 ] as const;
 export type PaywallStep = (typeof PAYWALL_STEPS)[number];
 
@@ -152,7 +158,7 @@ export function checkoutBox(v: unknown): DownloadBox | undefined {
 }
 
 /** Steps a client may report. The others are written by the billing routes. */
-const CLIENT_STEPS: ReadonlySet<string> = new Set<PaywallStep>(["shown", "checkout_dismissed", "declined", "dismissed"]);
+const CLIENT_STEPS: ReadonlySet<string> = new Set<PaywallStep>(["shown", "checkout_dismissed", "declined", "dismissed", "payment_failed"]);
 const GATE_SET: ReadonlySet<string> = new Set(PAYWALL_GATES);
 const MAX_PLAN_ID = 64;
 
@@ -389,12 +395,15 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
       if (raw.chapterId !== undefined && (typeof raw.chapterId !== "string" || !UUID_RE.test(raw.chapterId))) {
         return { ok: false, error: "Invalid chapter id." };
       }
+      // The Learn course of a lesson map (2026-11-27), so v-learn-first reads its first three Maths courses apart from the rest.
+      if (raw.course !== undefined && (typeof raw.course !== "string" || !GALLERY_SLUG_RE.test(raw.course))) return { ok: false, error: "Invalid course." };
       const chapterId = typeof raw.chapterId === "string" ? raw.chapterId : null;
+      const course = typeof raw.course === "string" ? raw.course : null;
       return {
         ok: true,
         value: {
           kind: "surface_viewed",
-          metadata: { surface: "teach_chapter", action: raw.action, from: raw.from, ...(chapterId ? { chapterId } : {}) },
+          metadata: { surface: "teach_chapter", action: raw.action, from: raw.from, ...(chapterId ? { chapterId } : {}), ...(course ? { course } : {}) },
           dedupeKey: `view:teach_chapter:${raw.action}:${raw.from}:${chapterId ?? "-"}:${userId}:${istDayKey(now)}`,
         },
       };
@@ -545,6 +554,13 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
     if (raw.reason !== undefined || raw.afterCheckout !== undefined || raw.onClose !== undefined) {
       return { ok: false, error: "A reason belongs to a declined offer only." };
     }
+    if (raw.step === "payment_failed") {
+      if (!isFailureKind(raw.failKind)) return { ok: false, error: "Unknown failure kind." };
+      const event = paywallEvent("payment_failed", raw.gate as PaywallGate, planId, undefined, box);
+      event.metadata = { ...event.metadata, failKind: raw.failKind };
+      return { ok: true, value: event };
+    }
+    if (raw.failKind !== undefined) return { ok: false, error: "A failure kind belongs to a failed payment only." };
     return {
       ok: true,
       value: paywallEvent(raw.step as PaywallStep, raw.gate as PaywallGate, planId, { userId, now }, box),
@@ -553,7 +569,46 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
 
   if (raw.kind === "play_round") return parsePlayRound(raw);
 
+  if (raw.kind === "learn_visit") return parseLearnVisit(raw, userId);
+
   return { ok: false, error: "That kind cannot be written by a client." };
+}
+
+const LEARN_VISIT_KEYS = new Set(["kind", "path", "visit", "place", "slides", "start", "furthest", "left", "leftSeconds", "seconds", "questions"]);
+const VISIT_ID_RE = /^[a-z0-9]{16,40}$/i;
+
+/**
+ * One visit to a Learn lesson (2026-11-25, lib/learn/visit, migration 0288):
+ * how far through the slides, the slide left from and the time on it. Keyed
+ * by visit, furthest slide and slide left from, so a second send from the same
+ * place writes nothing and a visit writes at most a few rows; the readout
+ * takes each visit's last row.
+ */
+function parseLearnVisit(raw: Record<string, unknown>, userId: string): ParseClientEventResult {
+  if (Object.keys(raw).some((k) => !LEARN_VISIT_KEYS.has(k))) return { ok: false, error: "Unknown field on a lesson visit." };
+  const path = typeof raw.path === "string" ? learnLessonPath(raw.path) : null;
+  if (!path) return { ok: false, error: "Invalid lesson address." };
+  if (typeof raw.visit !== "string" || !VISIT_ID_RE.test(raw.visit)) return { ok: false, error: "Invalid visit." };
+  if (raw.place !== "page" && raw.place !== "v") return { ok: false, error: "Unknown place." };
+  const int = (v: unknown, min: number, max: number): v is number =>
+    typeof v === "number" && Number.isInteger(v) && v >= min && v <= max;
+  const { slides, start, furthest, left, leftSeconds, seconds, questions } = raw;
+  if (!int(slides, 1, MAX_SLIDES)) return { ok: false, error: "Invalid slide count." };
+  if (!int(start, 1, slides) || !int(furthest, start, slides) || !int(left, 1, furthest)) {
+    return { ok: false, error: "Invalid slide." };
+  }
+  if (!int(seconds, MIN_VISIT_SECONDS, MAX_VISIT_SECONDS) || !int(leftSeconds, 0, seconds)) {
+    return { ok: false, error: "Invalid time." };
+  }
+  if (typeof questions !== "boolean") return { ok: false, error: "Invalid questions." };
+  return {
+    ok: true,
+    value: {
+      kind: "learn_visit",
+      metadata: { path, visit: raw.visit, place: raw.place, slides, start, furthest, left, leftSeconds, seconds, questions },
+      dedupeKey: `learn_visit:${userId}:${raw.visit}:${furthest}:${left}`,
+    },
+  };
 }
 
 /** Ceilings a 60-second /play round cannot reach honestly (4 points a right answer x 10 x 200). */

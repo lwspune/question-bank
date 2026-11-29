@@ -6,7 +6,7 @@ export const HB9_LP_RESPIRATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In respiration cells slowly burn glucose for energy: with oxygen it gives 38 ATP, mostly in the mitochondria; without oxygen only 2 ATP in the cytoplasm; and animals take in oxygen through gills, lungs, skin or tracheae.",
   whyItMatters:
-    "Four questions in the bank, all MODERATE: which reactions happen in the mitochondria, which stage of respiration the glucose equation describes, the wrong statements about anaerobic respiration, and which animals breathe with gills, lungs and skin.",
+    "Five questions in the bank, all MODERATE: which reactions happen in the mitochondria, which stage of respiration the glucose equation describes, the wrong statements about anaerobic respiration, which animals breathe with gills, lungs and skin, and the products of aerobic and anaerobic respiration in a flow chart.",
   concepts: [
     {
       kind: "formula" as const,

@@ -22,12 +22,12 @@ const plan: ReshapePlan = {
   chapter: "Space and Astronomy",
   order: [T.stars, T.telescopes, T.satellites],
   byPrefix: {
-    [T.stars]: ["03ad2671", "55c6fddb", "5d7a7a67", "86d7158c", "68f5a939", "b5f618fc", "36683143", "ac7344b6", "c298bf03"],
-    [T.telescopes]: ["9cd62951", "59b659b7", "90d83792", "b2e8aa19", "74a3d17a"],
+    [T.stars]: ["ad5b2d22", "03ad2671", "55c6fddb", "5d7a7a67", "86d7158c", "68f5a939", "b5f618fc", "36683143", "ac7344b6", "c298bf03"],
+    [T.telescopes]: ["9f89f411", "9cd62951", "59b659b7", "90d83792", "b2e8aa19", "74a3d17a"],
     [T.satellites]: ["0d0f61c5", "304dc8b4", "400f92ce", "5a476d22", "5ead26d8", "b9ad7c0c", "df1381bb"],
   },
-  expected: { [T.stars]: 9, [T.telescopes]: 5, [T.satellites]: 7 },
-  total: 21,
+  expected: { [T.stars]: 10, [T.telescopes]: 6, [T.satellites]: 7 },
+  total: 23,
 };
 
 export default plan;

@@ -6,7 +6,7 @@ export const HB9_WE_POWER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Power is the rate of doing work, P = W/t: it is measured in watts (1 W = 1 J/s), and in industry in horsepower (1 hp = 746 W).",
   whyItMatters:
-    "Six questions in the bank, three EASY and three MODERATE: the industrial unit of power, a machine's power from its work in one hour, two people climbing the same height in different times, the power of a gun firing a bullet every second, a boy running up 30 steps, and a coolie lifting a bag in 4 s. Every one is P = W/t with the time in seconds.",
+    "Seven questions in the bank, three EASY and four MODERATE: the industrial unit of power, a machine's power from its work in one hour, two people climbing the same height in different times, the power of a gun firing a bullet every second, a boy running up 30 steps, a coolie lifting a bag in 4 s, and two machines whose work is given in joules and in ergs. Every one is P = W/t with the time in seconds.",
   concepts: [
     {
       kind: "formula" as const,

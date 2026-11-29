@@ -6,7 +6,7 @@ export const HB9_CE_RESISTANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Ohm's law says V = IR at a fixed temperature; a wire's resistance grows with its length and falls as it gets thicker (R = ρl/A), while its resistivity ρ depends only on its material and temperature.",
   whyItMatters:
-    "The busiest page of the chapter: nine questions, one EASY, seven MODERATE and one HARD. One uses V = IR on a table of readings. Five compare wires of the same metal by their length and area of cross-section (the same four-piece figure was asked in January 2021 and again in 2024). Three are about resistivity: putting metals in order, what changes it, and the temperature at which resistance almost vanishes.",
+    "The busiest page of the chapter: eleven questions, one EASY, nine MODERATE and one HARD. One uses V = IR on a table of readings. Five compare wires of the same metal by their length and area of cross-section (the same four-piece figure was asked in January 2021 and again in 2024). Three are about resistivity: putting metals in order, what changes it, and the temperature at which resistance almost vanishes. The 2026 paper adds two: wires of one metal with lengths 1 : 2 and diameters 2 : 1, and which of four lines on a V-I graph has the most resistance.",
   concepts: [
     {
       kind: "formula" as const,

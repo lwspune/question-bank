@@ -6,7 +6,7 @@ export const HB9_CT_ORGANELLES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A cell is a tiny factory of organelles, each with one main job; a plant cell also has a cell wall, chloroplasts and a large vacuole that an animal cell lacks.",
   whyItMatters:
-    "The busiest page of the chapter: nine questions, one EASY and eight MODERATE. Five ask what one organelle does or name the parts of a drawn nucleus or mitochondrion; four ask how a plant cell differs from an animal cell, which tiny organisms have chloroplasts, what the cell wall is made of and why Hooke's cork cells looked empty.",
+    "The busiest page of the chapter: twelve questions, one EASY and eleven MODERATE. Six ask what one organelle does or name the parts of a drawn nucleus or mitochondrion (in 2026, the Golgi complex); two (2026) ask when the spindle forms and disappears in mitosis and put four cells in order of size; four ask how a plant cell differs from an animal cell, which tiny organisms have chloroplasts, what the cell wall is made of and why Hooke's cork cells looked empty.",
   concepts: [
     {
       kind: "reference" as const,
