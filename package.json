@@ -194,6 +194,7 @@
     "before-you-start:smoke": "tsx scripts/mocks/before-you-start-smoke.ts"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-label": "^2.1.0",
     "@radix-ui/react-popover": "^1.1.15",
@@ -241,6 +242,7 @@
     "tsx": "^4.19.1",
     "typescript": "^5.6.2",
     "vite": "^7.3.7",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "^4.169.0"
   }
 }

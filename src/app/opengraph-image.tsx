@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt =
   "PYQ Vault — Previous year question banks, mock tests & concept notes";
 export const size = { width: 1200, height: 630 };

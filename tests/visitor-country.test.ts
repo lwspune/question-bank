@@ -33,6 +33,30 @@ describe("readCountry", () => {
       expect(readCountry(headers(bad))).toBeNull();
     }
   });
+  // Cloudflare (CLOUDFLARE_MOVE_SPEC.md Phase 3): the same code arrives as `cf-ipcountry`.
+  // Only the header the HOST sets can be trusted: a visitor can send any header with a request,
+  // and the country picks the price at checkout. So exactly one header is read: Vercel's by
+  // default (Vercel, local dev, tests: today's behaviour), Cloudflare's only when the Worker's
+  // own config says HOST_PLATFORM=cloudflare (wrangler.jsonc `vars`, not settable by a visitor).
+  const both = (cf: string, vercel: string) => new Headers({ "cf-ipcountry": cf, "x-vercel-ip-country": vercel });
+  const onCloudflare = { HOST_PLATFORM: "cloudflare" };
+
+  it("by default reads Vercel's header and ignores a cf-ipcountry a visitor sent", () => {
+    expect(readCountry(both("AE", "IN"), {})).toBe("IN");
+    expect(readCountry(new Headers({ "cf-ipcountry": "AE" }), {})).toBeNull();
+  });
+
+  it("on Cloudflare reads cf-ipcountry and ignores an x-vercel-ip-country a visitor sent", () => {
+    expect(readCountry(both("AE", "IN"), onCloudflare)).toBe("AE");
+    expect(readCountry(new Headers({ "x-vercel-ip-country": "IN" }), onCloudflare)).toBeNull();
+    expect(readCountry(new Headers({ "cf-ipcountry": " in " }), onCloudflare)).toBe("IN");
+  });
+
+  it("returns null for Cloudflare's no-country codes: XX (unknown) and T1 (Tor)", () => {
+    for (const code of ["XX", "T1", "xx"]) {
+      expect(readCountry(new Headers({ "cf-ipcountry": code }), onCloudflare)).toBeNull();
+    }
+  });
 });
 
 describe("withCountry", () => {
