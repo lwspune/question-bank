@@ -20,6 +20,10 @@ while sleep "${MEM_TICK_S:-15}"; do
   # MemAvailable is on every Linux runner; MemFree is the fallback where it is missing.
   avail=$(awk '/^MemAvailable:/ {a=$2} /^MemFree:/ {f=$2} END {print int((a != "" ? a : f)/1024)}' /proc/meminfo)
   swap_used=$(awk '/^SwapTotal:/ {t=$2} /^SwapFree:/ {f=$2} END {print int((t-f)/1024)}' /proc/meminfo)
+  # MEM_COUNT_SWAP=1: count free swap as room too (a step that adds swap on purpose).
+  if [ "${MEM_COUNT_SWAP:-0}" = "1" ]; then
+    avail=$((avail + $(awk '/^SwapFree:/ {print int($2/1024)}' /proc/meminfo)))
+  fi
   [ "$avail" -lt "$low" ] && low=$avail
   tick=$((tick + 1))
   if [ $((tick % 4)) -eq 0 ]; then

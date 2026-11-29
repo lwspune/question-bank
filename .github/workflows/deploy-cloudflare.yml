@@ -37,7 +37,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -104,13 +104,32 @@ jobs:
           trap 'kill $wd 2>/dev/null || true' EXIT
           /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npm run build 2>&1 | tee next-build.log
 
+      # Run 3 (46270751853): the pack step's own node process grew to 14.2 GB in ~80 s and the
+      # watchdog stopped it. The runner has 16 GB RAM + 4 GB swap; add 20 GB of swap so the pack
+      # can finish (slower) and the trial gets its Worker size. Put on the disk with most room.
+      - name: Extra swap for the pack step
+        run: |
+          df -h / /mnt 2>/dev/null || df -h /
+          dir=/mnt; [ -w /mnt ] || dir=/
+          avail_gb=$(df -BG --output=avail "$dir" | tail -n 1 | tr -dc 0-9)
+          size=20; [ "$avail_gb" -lt 30 ] && size=12
+          sudo fallocate -l ${size}G "$dir/extra.swap"
+          sudo chmod 600 "$dir/extra.swap"
+          sudo mkswap "$dir/extra.swap" >/dev/null
+          sudo swapon "$dir/extra.swap"
+          swapon --show
+          free -m
+
       # Step 2: OpenNext packs the finished build into the Worker (no second Next build).
+      # MEM_COUNT_SWAP: with the extra swap, free swap is room too (scripts/deploy/mem-watchdog.sh).
       - name: Pack the Worker (OpenNext)
-        timeout-minutes: 25
+        timeout-minutes: 45
         env:
           HOSTED_BUILD: "1"
           NODE_OPTIONS: --max-old-space-size=8192
           WATCH_PATTERN: opennextjs-cloudflare|esbuild|wrangler|workerd
+          MEM_COUNT_SWAP: "1"
+          MEM_FLOOR_MB: "1500"
         run: |
           set -o pipefail
           bash scripts/deploy/mem-watchdog.sh & wd=$!
