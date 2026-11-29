@@ -33,7 +33,7 @@ const NDA = [
   mock({ slug: "nda-2026-apr-gat", paperCode: "gat", title: "NDA 2026 (I) — Paper II — GAT", pyqYear: 2026, totalQuestions: 150, marking: { correct: 4, wrong: -1.33 } }),
   mock({ slug: "nda-2026-apr-maths", paperCode: "maths", title: "NDA 2026 (I) — Paper I — Mathematics", pyqYear: 2026 }),
   mock({ slug: "nda-practice-1", title: "NDA Practice Mock 1", pyqYear: null, source: "practice" }),
-  mock({ slug: "nda-ch-vectors", title: "NDA Vectors chapter test", pyqYear: null, scope: "chapter" }),
+  mock({ slug: "nda-sec-vectors", title: "NDA Vectors sectional test", pyqYear: null, scope: "sectional" }),
 ];
 
 describe("buildPaperIndex", () => {
