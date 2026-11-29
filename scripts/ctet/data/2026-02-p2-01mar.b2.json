@@ -1,0 +1,779 @@
+{
+  "booklet": "2026-02-p2-01mar",
+  "band": "b2",
+  "pages": [12, 21],
+  "bandReport": {
+    "itemsByPage": {
+      "12": ["math-sci:35", "math-sci:36", "math-sci:37", "math-sci:38", "math-sci:39"],
+      "13": ["math-sci:40", "math-sci:41", "math-sci:42", "math-sci:43", "math-sci:44", "math-sci:45"],
+      "14": ["math-sci:46", "math-sci:47", "math-sci:48", "math-sci:49", "math-sci:50"],
+      "15": ["math-sci:51", "math-sci:52", "math-sci:53"],
+      "16": ["math-sci:54", "math-sci:55", "math-sci:56"],
+      "17": ["math-sci:57", "math-sci:58", "math-sci:59", "math-sci:60"],
+      "18": ["math-sci:61", "math-sci:62", "math-sci:63", "math-sci:64"],
+      "19": ["math-sci:65", "math-sci:66", "math-sci:67"],
+      "20": ["math-sci:68", "math-sci:69", "math-sci:70"],
+      "21": ["math-sci:71", "math-sci:72", "math-sci:73"]
+    },
+    "firstComplete": true,
+    "lastComplete": true,
+    "notes": "Drafts for 39, 49 and 50 had no options (fractions and mixed numbers lost); rebuilt from the image. Drafts for 36, 37, 45, 47, 48, 71 lost exponents, angle signs, pi and fractions; rebuilt as LaTeX. Footers and stray U+2011 glued onto options removed throughout; printed hyphens restored (four-digit, non-parallel, right-angled, problem-solving, theme-based, Paper-pencil, gluten-forming, Top-soil, C-horizon etc.). Decimals in Q46 options printed as raised dots, written with a plain point. Q55's row of vertical dots under the pattern written as \\(\\vdots\\). Q39 Hindi prints '35/12 का 5/7' (the Hindi order for '5/7 of 35/12'), kept as printed. Q38 Hindi prints 'छेदी- रेखा' with a space after the hyphen, kept. Q59 Hindi prints a blank '________' where the English ends 'given by :', kept. No figures in this band."
+  },
+  "questions": [
+    {
+      "section": "math-sci",
+      "number": 35,
+      "stem": "A certain sum becomes ₹ 6,300 at 10% p.a. in 4 years at simple interest. What will be the amount of the same sum in 2 years at the same rate, if interest is compounded yearly ?",
+      "options": ["₹ 5,566", "₹ 5,445", "₹ 5,324", "₹ 5,082"],
+      "hi": {
+        "stem": "कोई निश्चित धनराशि साधारण ब्याज की 10% वार्षिक दर से 4 वर्ष में ₹ 6,300 हो जाती है । वही धनराशि 2 वर्षों में उसी दर पर चक्रवृद्धि ब्याज द्वारा कितनी हो जाएगी, यदि ब्याज वार्षिक संयोजित होता है ?",
+        "options": ["₹ 5,566", "₹ 5,445", "₹ 5,324", "₹ 5,082"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Algebra",
+      "subtopic": "Ratio and Proportion",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 36,
+      "stem": "The expression \\(9x^2 - 12xy + 21x + 4y^2 - 14y + 12\\) is factorised as :",
+      "options": [
+        "\\((3x - 2y + 3)(3x - 2y + 4)\\)",
+        "\\((3x - 2y + 2)(3x - 2y + 6)\\)",
+        "\\((3x + 2y - 2)(3x + 2y - 6)\\)",
+        "\\((3x + 2y - 3)(3x + 2y - 4)\\)"
+      ],
+      "hi": {
+        "stem": "व्यंजक \\(9x^2 - 12xy + 21x + 4y^2 - 14y + 12\\) का गुणनखंडन है :",
+        "options": [
+          "\\((3x - 2y + 3)(3x - 2y + 4)\\)",
+          "\\((3x - 2y + 2)(3x - 2y + 6)\\)",
+          "\\((3x + 2y - 2)(3x + 2y - 6)\\)",
+          "\\((3x + 2y - 3)(3x + 2y - 4)\\)"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Algebra",
+      "subtopic": "Introduction to Algebra",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 37,
+      "stem": "In a parallelogram PQRS, \\(\\angle P = 2x + 20^\\circ\\), \\(\\angle Q = 2y - 40^\\circ\\), \\(\\angle R = 5x - 100^\\circ\\) and \\(\\angle S = 3y - 100^\\circ\\). Then, the value of \\((x + y)\\) is equal to :",
+      "options": ["\\(100^\\circ\\)", "\\(120^\\circ\\)", "\\(140^\\circ\\)", "\\(160^\\circ\\)"],
+      "hi": {
+        "stem": "किसी समांतर चतुर्भुज PQRS में, \\(\\angle P = 2x + 20^\\circ\\), \\(\\angle Q = 2y - 40^\\circ\\), \\(\\angle R = 5x - 100^\\circ\\) और \\(\\angle S = 3y - 100^\\circ\\) है । तब, \\((x + y)\\) का मान बराबर है :",
+        "options": ["\\(100^\\circ\\)", "\\(120^\\circ\\)", "\\(140^\\circ\\)", "\\(160^\\circ\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Understanding Elementary Shapes",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 38,
+      "stem": "Two alternate interior angles formed by the intersection of two parallel lines by a transversal are \\((5y - 10^\\circ)\\) and \\((7y - 90^\\circ)\\). Then, the value of \\((3y - 20^\\circ)\\) is :",
+      "options": ["\\(90^\\circ\\)", "\\(110^\\circ\\)", "\\(120^\\circ\\)", "\\(100^\\circ\\)"],
+      "hi": {
+        "stem": "एक तिर्यक छेदी- रेखा द्वारा दो समांतर रेखाओं के प्रतिच्छेदन द्वारा बने दो एकांतर अंत:कोण \\((5y - 10^\\circ)\\) और \\((7y - 90^\\circ)\\) हैं । तब, \\((3y - 20^\\circ)\\) का मान है :",
+        "options": ["\\(90^\\circ\\)", "\\(110^\\circ\\)", "\\(120^\\circ\\)", "\\(100^\\circ\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Basic Geometrical Ideas",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 39,
+      "stem": "\\(\\frac{5}{7}\\) of \\(\\frac{35}{12} \\div \\frac{28}{9} + \\frac{96}{15} \\div \\frac{8}{5} \\times \\frac{3}{4} - \\frac{7}{56}\\) is equal to :",
+      "options": ["\\(6\\frac{9}{16}\\)", "\\(3\\frac{9}{16}\\)", "\\(6\\frac{61}{112}\\)", "\\(3\\frac{61}{112}\\)"],
+      "hi": {
+        "stem": "\\(\\frac{35}{12}\\) का \\(\\frac{5}{7} \\div \\frac{28}{9} + \\frac{96}{15} \\div \\frac{8}{5} \\times \\frac{3}{4} - \\frac{7}{56}\\) बराबर है :",
+        "options": ["\\(6\\frac{9}{16}\\)", "\\(3\\frac{9}{16}\\)", "\\(6\\frac{61}{112}\\)", "\\(3\\frac{61}{112}\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Number System",
+      "subtopic": "Fractions and Decimals",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 40,
+      "stem": "A man sold two articles for ₹ 850 each. On one article, he earns a profit of 25% and on the other article, he suffers a loss of 15%. What is his overall profit ?",
+      "options": ["₹ 30", "₹ 20", "₹ 25", "₹ 22"],
+      "hi": {
+        "stem": "एक व्यक्ति ने दो वस्तुओं को ₹ 850 प्रति वस्तु के मूल्य पर बेचा । एक वस्तु पर उसे 25% का लाभ प्राप्त हुआ और दूसरी वस्तु पर 15% की हानि हुई । कुल मिलाकर उसे कितना लाभ हुआ ?",
+        "options": ["₹ 30", "₹ 20", "₹ 25", "₹ 22"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Algebra",
+      "subtopic": "Ratio and Proportion",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 41,
+      "stem": "A four-digit number 3x15 is a multiple of 3. Then, the sum of all the possible values of x is :",
+      "options": ["9", "6", "12", "18"],
+      "hi": {
+        "stem": "चार-अंकों की एक संख्या 3x15 संख्या 3 का एक गुणज है । तब, x के सभी संभावित मानों का योगफल है :",
+        "options": ["9", "6", "12", "18"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Number System",
+      "subtopic": "Playing with Numbers",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 42,
+      "stem": "Sides AB and AC of a triangle ABC are produced to points D and E respectively. Bisectors of angles CBD and BCE intersect each other at the point O. If \\(\\angle BAC = 50^\\circ\\), then \\(\\angle BOC\\) is equal to :",
+      "options": ["\\(115^\\circ\\)", "\\(105^\\circ\\)", "\\(75^\\circ\\)", "\\(65^\\circ\\)"],
+      "hi": {
+        "stem": "किसी त्रिभुज ABC की भुजाओं AB और AC को क्रमश: बिंदुओं D और E तक बढ़ाया गया है । कोण CBD और BCE के समद्विभाजक परस्पर बिंदु O पर प्रतिच्छेद करते हैं । यदि \\(\\angle BAC = 50^\\circ\\) है, तो \\(\\angle BOC\\) बराबर है :",
+        "options": ["\\(115^\\circ\\)", "\\(105^\\circ\\)", "\\(75^\\circ\\)", "\\(65^\\circ\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Understanding Elementary Shapes",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 43,
+      "stem": "Which of the following figures has rotational symmetry, but no line symmetry ?",
+      "options": ["Kite", "Parallelogram", "Rectangle", "Rhombus"],
+      "hi": {
+        "stem": "निम्नलिखित में से किस आकृति में घूर्णन सममिति है, परंतु कोई रेखा सममिति नहीं है ?",
+        "options": ["पतंग", "समांतर चतुर्भुज", "आयत", "समचतुर्भुज"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Symmetry",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 44,
+      "stem": "The distance between two parallel sides of a trapezium is 8 cm. If the perimeter of the trapezium is 52 cm and its non-parallel sides are of length 10 cm each, then area of the trapezium (in \\(\\text{cm}^2\\)) is :",
+      "options": ["192", "64", "128", "96"],
+      "hi": {
+        "stem": "किसी समलंब की दोनों समांतर भुजाओं के बीच की दूरी 8 cm है । यदि इस समलंब का परिमाप 52 cm है तथा इसकी प्रत्येक असमांतर भुजा की लंबाई 10 cm है, तो इस समलंब का क्षेत्रफल (\\(\\text{cm}^2\\) में) है :",
+        "options": ["192", "64", "128", "96"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Mensuration",
+      "subtopic": "Perimeter and Area",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 45,
+      "stem": "\\(\\frac{(x^2 + y^2 - z^2)^2 - (x^2 - y^2 + z^2)^2}{(y + z)(z - y)}\\) is equal to :",
+      "options": ["\\(4x^2\\)", "\\(-2x^2\\)", "\\(-4x^2\\)", "\\(2x^2\\)"],
+      "hi": {
+        "stem": "\\(\\frac{(x^2 + y^2 - z^2)^2 - (x^2 - y^2 + z^2)^2}{(y + z)(z - y)}\\) बराबर है :",
+        "options": ["\\(4x^2\\)", "\\(-2x^2\\)", "\\(-4x^2\\)", "\\(2x^2\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Algebra",
+      "subtopic": "Introduction to Algebra",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 46,
+      "stem": "The difference between the median and the mode of the observations 13, 16, 12, 14, 19, 12, 13, 14, 12, 15, 16, 15, 18, 19 is :",
+      "options": ["6.0", "2.5", "4.5", "3.0"],
+      "hi": {
+        "stem": "प्रेक्षणों 13, 16, 12, 14, 19, 12, 13, 14, 12, 15, 16, 15, 18, 19 के माध्यक और बहुलक का अंतर है :",
+        "options": ["6.0", "2.5", "4.5", "3.0"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Data Handling",
+      "subtopic": "Data Handling",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 47,
+      "stem": "If \\(12500 = 5^x \\times 2^y\\), then which of the following can be expressed in the form \\(5^{x-1} \\times 2^{2y}\\) ?",
+      "options": ["500", "10000", "2500", "62500"],
+      "hi": {
+        "stem": "यदि \\(12500 = 5^x \\times 2^y\\) है, तो निम्नलिखित में से किसको \\(5^{x-1} \\times 2^{2y}\\) के रूप में व्यक्त किया जा सकता है ?",
+        "options": ["500", "10000", "2500", "62500"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Number System",
+      "subtopic": "Playing with Numbers",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 48,
+      "stem": "Height of a right circular cylinder is 6 m. If three times the sum of the areas of its two circular bases is twice its curved surface area, then volume of the cylinder (in \\(\\text{m}^3\\)) is :",
+      "options": ["\\(96\\pi\\)", "\\(64\\pi\\)", "\\(48\\pi\\)", "\\(112\\pi\\)"],
+      "hi": {
+        "stem": "किसी लंब-वृत्तीय बेलन की ऊँचाई 6 m है । यदि इसके दोनों वृत्तीय आधारों के क्षेत्रफलों के योगफल का तिगुना इसके वक्र-पृष्ठीय क्षेत्रफल का दुगुना है, तो इस बेलन का आयतन (\\(\\text{m}^3\\) में) है :",
+        "options": ["\\(96\\pi\\)", "\\(64\\pi\\)", "\\(48\\pi\\)", "\\(112\\pi\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Mensuration",
+      "subtopic": "Surface Area and Volume",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 49,
+      "stem": "ABC is a right triangle, right-angled at B. D and E are points on side AB such that AD = DE = EB. Then, \\(\\frac{DC^2 - BC^2}{AC^2 - EC^2}\\) is equal to :",
+      "options": ["\\(\\frac{2}{5}\\)", "\\(\\frac{4}{9}\\)", "\\(\\frac{1}{3}\\)", "\\(\\frac{1}{2}\\)"],
+      "hi": {
+        "stem": "ABC एक समकोण त्रिभुज है, जिसमें B पर समकोण है । D और E भुजा AB पर स्थित बिंदु इस प्रकार हैं कि AD = DE = EB है । तब, \\(\\frac{DC^2 - BC^2}{AC^2 - EC^2}\\) बराबर है :",
+        "options": ["\\(\\frac{2}{5}\\)", "\\(\\frac{4}{9}\\)", "\\(\\frac{1}{3}\\)", "\\(\\frac{1}{2}\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Understanding Elementary Shapes",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 50,
+      "stem": "Numbers from 8 to 92 were written on paper slips (one number on one slip) and were kept in a box. Then, a slip was taken out from the box, without looking into it. What is the probability that the number on the slip will be a multiple of 7 ?",
+      "options": ["\\(\\frac{12}{85}\\)", "\\(\\frac{13}{84}\\)", "\\(\\frac{1}{7}\\)", "\\(\\frac{13}{85}\\)"],
+      "hi": {
+        "stem": "कागज की पर्चियों पर 8 से 92 तक की संख्याएँ लिखी गईं (प्रत्येक पर्ची पर एक संख्या) तथा उन्हें एक डिब्बे में रख दिया गया । फिर, इस डिब्बे में से, बिना संख्या देखे, एक पर्ची निकाली गई । इस पर्ची पर 7 से गुणज एक संख्या प्राप्त होने की क्या प्रायिकता है ?",
+        "options": ["\\(\\frac{12}{85}\\)", "\\(\\frac{13}{84}\\)", "\\(\\frac{1}{7}\\)", "\\(\\frac{13}{85}\\)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Data Handling",
+      "subtopic": "Data Handling",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 51,
+      "stem": "Which of the following statements with respect to linear equations is not true ?",
+      "options": [
+        "In an equation, at least one of the two expressions must contain the variable.",
+        "The equality that involves variables is an equation.",
+        "If we multiply or divide both sides of the equality by the same whole number, it still holds.",
+        "The value of equation (6y + 10) depends on the value of ‘y’."
+      ],
+      "hi": {
+        "stem": "रैखिक समीकरण के संदर्भ में निम्नलिखित में से कौन-सा कथन सही नहीं है ?",
+        "options": [
+          "किसी भी समीकरण में कम-से-कम दो व्यंजकों में से एक में चर अवश्य होना चाहिए।",
+          "समिका जिसमें चर सम्मिलित होते हैं, एक समीकरण होती है।",
+          "यदि हम एक समिका के दोनों पक्षों को एक ही पूर्ण संख्या से गुणा या भाग करें, तो भी समिका बनी रहती है।",
+          "समीकरण (6y + 10) का मान ‘y’ के मान पर निर्भर करता है।"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Algebra",
+      "subtopic": "Introduction to Algebra",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 52,
+      "stem": "Which among the following is most appropriate for assessing problem-solving ability ?",
+      "options": [
+        "Assess child’s ability to recall the solution of a problem solved by him/her previously.",
+        "Assess child’s ability to use knowledge in a familiar situation.",
+        "Assess child’s ability to use his/her knowledge and skills in a new situation.",
+        "Assess child’s ability to solve word problems only."
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा समस्या-समाधान क्षमता को आँकने के लिए सबसे उपयुक्त है ?",
+        "options": [
+          "बच्चे द्वारा पहले से हल की गई समस्या के समाधान का प्रत्यास्मरण करने की क्षमता का आकलन।",
+          "एक परिचित परिस्थिति में बच्चे की ज्ञान का उपयोग करने की क्षमता का आकलन।",
+          "एक नवीन परिस्थिति में अपने ज्ञान और कौशल को उपयोग करने की बच्चे की क्षमता का आकलन।",
+          "बच्चे की केवल इबारती सवालों को हल करने की क्षमता का आकलन।"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Pedagogy of Mathematics",
+      "subtopic": "Evaluation",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 53,
+      "stem": "In which of the following situations do the results have an equal chance of occurring ?",
+      "options": [
+        "The chances of a train being on time or late.",
+        "The chances of a ticket which was waitlisted being confirmed.",
+        "A student getting a question from the 3 chapters she prepared, out of 5.",
+        "Captains of two teams tossing a coin to decide which team will bat first."
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से किन परिस्थितियों में परिणामों के घटित होने के संयोग बराबर हैं ?",
+        "options": [
+          "एक रेलगाड़ी के समय पर आने या न आने का संयोग।",
+          "एक टिकट के आरक्षित होने का संयोग जो कि प्रतीक्षा-सूची में थी।",
+          "एक विद्यार्थी से वह प्रश्न पूछा जाना जो कि 5 में से उसके द्वारा तैयार किए गए 3 पाठों में से हो।",
+          "दो टीमों के कप्तान यह निर्णय करने के लिए सिक्का उछालते हैं कि कौन-सी टीम पहले बल्लेबाजी करेगी।"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Data Handling",
+      "subtopic": "Data Handling",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 54,
+      "stem": "A method of assessment, useful in theme-based learning, undertaken over a period of time and generally involves collection and analysis of data is a :",
+      "options": ["Project", "Checklist", "Rubric", "Portfolio"],
+      "hi": {
+        "stem": "आकलन की एक विधि, जो प्रसंग-आधारित अधिगम में उपयोगी है, एक समय अवधि में की जाती है और इसमें आमतौर पर आँकड़ों का संग्रह और विश्लेषण सम्मिलित होता है, कहलाती है :",
+        "options": ["परियोजना", "जाँच-सूची (चेकलिस्ट)", "रूब्रिक", "पोर्टफोलियो"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Pedagogy of Mathematics",
+      "subtopic": "Evaluation",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 55,
+      "stem": "A middle school mathematics teacher writes the following patterns of numbers on the blackboard :\n9 + 1 = 10 = 10 × 1\n99 + 1 = 100 = 10 × 10\n999 + 1 = 1000 = 10 × 100\n\\(\\vdots + \\vdots = \\vdots = \\vdots\\)\nWhich of the following mathematical concept/concepts can be addressed through the above pattern ?\n(i) Introducing the concept of greatest 1-digit, greatest 2-digit, greatest 3-digit number, and so on.\n(ii) It can be used to introduce the concept of 10000.\n(iii) It can be used to introduce the concept of addition.\nChoose the correct option :",
+      "options": ["Only (i)", "(ii) and (iii)", "Only (ii)", "(i) and (ii)"],
+      "hi": {
+        "stem": "मिडिल स्कूल की गणित की एक शिक्षिका, श्यामपट्ट पर नंबरों का निम्नलिखित पैटर्न लिखती है :\n9 + 1 = 10 = 10 × 1\n99 + 1 = 100 = 10 × 10\n999 + 1 = 1000 = 10 × 100\n\\(\\vdots + \\vdots = \\vdots = \\vdots\\)\nउपर्युक्त पैटर्न के माध्यम से निम्नलिखित में से किस/किन गणितीय अवधारणा/अवधारणाओं को संबोधित किया जा सकता है ?\n(i) एक-अंक, दो-अंकों, तीन-अंकों की सबसे बड़ी संख्या और इसी प्रकार आगे की अवधारणा का परिचय।\n(ii) इसका उपयोग संख्या 10000 का परिचय देने के लिए किया जा सकता है।\n(iii) इसका उपयोग योग की अवधारणा का परिचय देने के लिए किया जा सकता है।\nसही विकल्प चुनिए :",
+        "options": ["केवल (i)", "(ii) और (iii)", "केवल (ii)", "(i) और (ii)"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Pedagogy of Mathematics",
+      "subtopic": "Nature of Mathematics and Logical Thinking",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 56,
+      "stem": "Which among the following is usually not used as a strategy in Summative Assessment ?",
+      "options": ["Paper-pencil test", "Term End Exam", "Observation", "Performance test"],
+      "hi": {
+        "stem": "निम्नलिखित में से किसका उपयोग योगात्मक आकलन में एक कार्यनीति के रूप में प्राय: नहीं होता है ?",
+        "options": ["पेपर-पेंसिल परीक्षण", "सत्रांत परीक्षा", "अवलोकन", "प्रदर्शन-आधारित परीक्षण"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Pedagogy of Mathematics",
+      "subtopic": "Evaluation",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 57,
+      "stem": "Which of the following is not true for rational numbers ?",
+      "options": ["Closed under division", "Closed under subtraction", "Closed under addition", "Closed under multiplication"],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा परिमेय संख्याओं के लिए सही नहीं है ?",
+        "options": ["भाग के अंतर्गत संवृत", "व्यवकलन के अंतर्गत संवृत", "योग के अंतर्गत संवृत", "गुणन के अंतर्गत संवृत"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Number System",
+      "subtopic": "Fractions and Decimals",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 58,
+      "stem": "Which of the following does not represent the correct sequence of teaching the given concepts ?",
+      "options": [
+        "Proportion should precede percentage",
+        "Fractions should precede rational numbers",
+        "Addition should precede subtraction",
+        "Decimals should precede fractions"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा दी गई अवधारणाओं के शिक्षण के सही क्रम को नहीं दर्शाता ?",
+        "options": [
+          "प्रतिशतता से पूर्व समानुपात होना चाहिए",
+          "परिमेय संख्याओं से पूर्व भिन्न होने चाहिए",
+          "व्यवकलन से पूर्व योग होना चाहिए",
+          "भिन्नों से पूर्व दशमलव होने चाहिए"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Pedagogy of Mathematics",
+      "subtopic": "Place of Mathematics in the Curriculum",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 59,
+      "stem": "The “Baudhayana Sulba Sutra”, which is a part of the rich Indian knowledge system, gives the same result as given by :",
+      "options": ["Mean Value Theorem", "Pythagoras’ theorem", "External angle theorem", "Basic Proportionality theorem"],
+      "hi": {
+        "stem": "“बौधायन शुल्ब सूत्र”, जो कि समृद्ध भारतीय ज्ञान प्रणाली का हिस्सा है, वही परिणाम देता है, जैसा कि ________ द्वारा दिया गया है।",
+        "options": ["माध्य मान प्रमेय", "पाइथागोरस प्रमेय", "बाह्य कोण प्रमेय", "आधारी समानुपातिकता प्रमेय"]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Understanding Elementary Shapes",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 60,
+      "stem": "According to National Curriculum Framework, 2005, which among the following is not a narrow aim of teaching mathematics ?",
+      "options": [
+        "To develop numeracy skills",
+        "To enhance the ability in solving algebraic equations",
+        "To develop the right attitude for problem-solving",
+        "To develop an ability to identify geometrical shapes"
+      ],
+      "hi": {
+        "stem": "राष्ट्रीय पाठ्यचर्या रूपरेखा, 2005 के अनुसार, निम्नलिखित में से कौन-सा गणित शिक्षण का संकीर्ण उद्देश्य नहीं है ?",
+        "options": [
+          "संख्यात्मक कौशल विकसित करना",
+          "बीजगणितीय समीकरणों को हल करने की क्षमता में संवर्द्धन करना",
+          "समस्या-समाधान हेतु सही अभिवृत्ति विकसित करना",
+          "ज्यामितीय आकृतियों को पहचानने की क्षमता विकसित करना"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Pedagogy of Mathematics",
+      "subtopic": "Place of Mathematics in the Curriculum",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 61,
+      "stem": "A metal X burns in oxygen with a white flame to form a white ash. Identify X and the type of reaction :",
+      "options": ["Ca, Decomposition", "Zn, Endothermic", "Mg, Combination", "Al, Thermal Decomposition"],
+      "hi": {
+        "stem": "एक धातु X, ऑक्सीजन में श्वेत ज्वाला के साथ जल कर एक श्वेत राख बनाती है। निम्नलिखित में X और अभिक्रिया के प्रकार को पहचानिए :",
+        "options": ["Ca, विघटन", "Zn, ऊष्माशोषी", "Mg, संयोजन", "Al, तापीय विघटन"]
+      },
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 62,
+      "stem": "Which of the following is not an advantage of using manure over fertilizers ?",
+      "options": [
+        "It makes the soil porous.",
+        "It increases the number of friendly microbes.",
+        "It fixes atmospheric nitrogen.",
+        "It enhances the water holding capacity of the soil."
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा उर्वरक की अपेक्षा खाद का उपयोग करने का एक लाभ नहीं है ?",
+        "options": [
+          "यह मृदा को छिद्रिल बनाता है।",
+          "यह मित्र जीवाणुओं की संख्या में वृद्धि करता है।",
+          "यह वायुमंडलीय नाइट्रोजन का स्थायीकरण करता है।",
+          "यह मृदा की जल धारण क्षमता को बढ़ाता है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Food",
+      "subtopic": "Sources of Food",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 63,
+      "stem": "Arrange the following statements about the process of digestion in cows in the correct sequence :\n(i) Chewing of cud\n(ii) Partial digestion of food\n(iii) Storage of food in stomach\n(iv) Quick swallowing of food\nChoose the correct option :",
+      "options": ["(iv), (i), (ii), (iii)", "(iv), (iii), (ii), (i)", "(iv), (ii), (i), (iii)", "(i), (ii), (iv), (iii)"],
+      "hi": {
+        "stem": "गायों में पाचन प्रक्रिया के संदर्भ में निम्नलिखित कथनों को सही क्रम में व्यवस्थित कीजिए :\n(i) जुगाली करना\n(ii) भोजन का आंशिक पाचन\n(iii) आमाशय में भोजन का भंडारण\n(iv) भोजन को शीघ्रता से निगलना\nसही विकल्प चुनिए :",
+        "options": ["(iv), (i), (ii), (iii)", "(iv), (iii), (ii), (i)", "(iv), (ii), (i), (iii)", "(i), (ii), (iv), (iii)"]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 64,
+      "stem": "A ball is thrown upwards. Which of the following statements is true at the highest point before it begins to fall down ?",
+      "options": [
+        "Velocity is zero; net force is zero.",
+        "Velocity is zero; gravitational force acts.",
+        "Velocity is maximum; gravitational force acts.",
+        "Velocity is maximum; net force is zero."
+      ],
+      "hi": {
+        "stem": "एक गेंद को ऊपर की ओर फेंका जाता है। नीचे गिरने से ठीक पहले, अपनी अधिकतम ऊँचाई पर, निम्नलिखित में से कौन-सा कथन सही है ?",
+        "options": [
+          "वेग शून्य है; परिणामी बल (नेट बल) शून्य है।",
+          "वेग शून्य है; गुरुत्वाकर्षण बल कार्य करता है।",
+          "वेग अधिकतम है; गुरुत्वाकर्षण बल कार्य करता है।",
+          "वेग अधिकतम है; परिणामी बल (नेट बल) शून्य है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Moving Things, People and Ideas",
+      "subtopic": "Moving Things, People and Ideas",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 65,
+      "stem": "Read the following statements :\nStatement I : Isotopes of an element have the same chemical properties.\nStatement II : Chemical properties do not depend on number of neutrons.\nChoose the correct option :",
+      "options": [
+        "Both Statements I and II are true, but Statement II is not the correct reason for Statement I.",
+        "Statement I is true, but Statement II is false.",
+        "Both Statements I and II are false.",
+        "Both Statements I and II are true and Statement II is the correct reason for Statement I."
+      ],
+      "hi": {
+        "stem": "निम्नलिखित कथनों को पढ़िए :\nकथन I : किसी तत्त्व के समस्थानिकों में समान रासायनिक गुण होते हैं।\nकथन II : रासायनिक गुण, न्यूट्रॉनों की संख्या पर निर्भर नहीं करते हैं।\nसही विकल्प चुनिए :",
+        "options": [
+          "कथन I और II दोनों सही हैं, लेकिन कथन II, कथन I का सही कारण नहीं है।",
+          "कथन I सही है, लेकिन कथन II ग़लत है।",
+          "कथन I और II दोनों ग़लत हैं।",
+          "कथन I और II दोनों सही हैं और कथन II, कथन I का सही कारण है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 66,
+      "stem": "Which of the following processes leads to production of lactic acid ?",
+      "options": [
+        "Aerobic respiration in humans",
+        "Anaerobic respiration in humans",
+        "Anaerobic respiration in yeast",
+        "Rise of dough after addition of yeast and sugar"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा प्रक्रम लैक्टिक अम्ल का उत्पादन करता है ?",
+        "options": [
+          "मानवों में वायवीय श्वसन",
+          "मानवों में अवायवीय श्वसन",
+          "यीस्ट में अवायवीय श्वसन",
+          "यीस्ट और चीनी डालने के पश्चात् आटे का फूलना"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 67,
+      "stem": "Seema and Ashutosh set up a simple pendulum in the laboratory to calculate its time period such that the distance between the two extreme positions of the bob is ‘D’. Seema observes that the pendulum bob covers distance D/4 in 2 seconds. Ashutosh thinks that Seema made an error while conducting the experiment and repeats it. He observes that the bob covers distance 3D/2 in 10 seconds.\nWhich of the following is true ?",
+      "options": [
+        "The time period of a pendulum is equal to 12 seconds in both the cases.",
+        "Time period of pendulum calculated by Seema is greater than that calculated by Ashutosh.",
+        "Time period of pendulum calculated by Ashutosh is greater than that calculated by Seema.",
+        "The time period of a pendulum will be same in both the cases as it depends on mass of the bob."
+      ],
+      "hi": {
+        "stem": "सीमा और आशुतोष प्रयोगशाला में एक सरल लोलक की समयावधि (दोलन काल) ज्ञात करने के लिए उसे इस प्रकार लगाते हैं कि उसके गोलक की दो दूरतम स्थितियों के बीच की दूरी ‘D’ है। सीमा प्रेक्षण करती है कि लोलक का गोलक 2 सेकंड में D/4 दूरी तय करता है। आशुतोष सोचता है कि सीमा ने प्रयोग करते हुए एक गलती कर दी है और वह उसे दोहराता है। वह अवलोकन/प्रेक्षण करता है कि गोलक 10 सेकंड में 3D/2 दूरी तय करता है।\nनिम्नलिखित में से कौन-सा सत्य है ?",
+        "options": [
+          "दोनों ही घटनाओं में लोलक की समयावधि 12 सेकंड के बराबर है।",
+          "सीमा द्वारा परिकलित लोलक की समयावधि आशुतोष द्वारा परिकलित समयावधि से अधिक है।",
+          "आशुतोष द्वारा परिकलित लोलक की समयावधि सीमा द्वारा परिकलित समयावधि से अधिक है।",
+          "दोनों घटनाओं में परिकलित लोलक की समयावधि एकसमान होगी, क्योंकि यह गोलक के द्रव्यमान पर निर्भर है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Moving Things, People and Ideas",
+      "subtopic": "Moving Things, People and Ideas",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 68,
+      "stem": "Mahesh left the wheat dough in the open. After a few days, it started to emit a foul smell. What could be the reason ?",
+      "options": [
+        "Growth of bacteria in the wheat dough",
+        "Growth of saprophytic fungi which break down the carbohydrates",
+        "The oxidation of bran which produces lactic acid",
+        "The reduction of the bran particles in dough which weaken gluten-forming proteins"
+      ],
+      "hi": {
+        "stem": "महेश ने गेहूँ का गुँधा हुआ आटा खुले में छोड़ दिया। कुछ दिनों पश्चात्, उसने दुर्गंध छोड़नी आरंभ कर दी। इसका क्या कारण हो सकता है ?",
+        "options": [
+          "गुँधे हुए गेहूँ के आटे में जीवाणु का पैदा होना (विकास)",
+          "कार्बोहाइड्रेट का भंजन करने वाले मृतजीवी कवक (फफूँद) का विकास",
+          "उस भूसी (चोकर) का उपचयन जो लैक्टिक अम्ल उत्पन्न करती है",
+          "गुँधे हुए आटे में भूसी (चोकर) कणों का अपचयन जिसने ग्लूटेन बनाने वाले प्रोटीन को कमज़ोर कर दिया"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 69,
+      "stem": "Two circuits A and B are placed in close vicinity to each other. Circuit A comprises a galvanometer connected to two ends of the closed circuit. Circuit B comprises a battery and a key connected to two ends of the circuit. Initially the key is not inserted. Which of the following will be observed if the key is inserted and later removed ?",
+      "options": [
+        "There are momentary galvanometer deflections in opposite directions that die out shortly.",
+        "There are momentary galvanometer deflections in the same direction that die out shortly.",
+        "The galvanometer shows no deflection throughout.",
+        "There is momentary deflection in the galvanometer that dies out shortly and there is no effect when the key is removed."
+      ],
+      "hi": {
+        "stem": "दो परिपथ A और B एक दूसरे के निकट रखे गए। परिपथ A में एक गैल्वेनोमीटर संवृत परिपथ के दो सिरों से जुड़ा है। परिपथ B में एक बैटरी और एक स्विच है जो परिपथ के दो सिरों से जुड़े हैं। प्रारंभ में स्विच ऑफ स्थिति में है। निम्नलिखित में से क्या प्रेक्षण होगा यदि स्विच को ऑन करके ऑफ कर दिया जाए ?",
+        "options": [
+          "गैल्वेनोमीटर में विपरीत दिशाओं में क्षणिक विक्षेप होते हैं जो जल्दी ही बंद हो जाते हैं।",
+          "गैल्वेनोमीटर में एक ही दिशा में क्षणिक विक्षेप होते हैं जो जल्दी ही बंद हो जाते हैं।",
+          "गैल्वेनोमीटर आद्योपान्त कोई विक्षेप नहीं दर्शाता है।",
+          "गैल्वेनोमीटर में क्षणिक विक्षेप होता है जो थोड़े ही समय में हट जाता है और कोई प्रभाव नहीं होता है जब स्विच को ऑफ किया जाता है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "How Things Work",
+      "subtopic": "Magnets",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 70,
+      "stem": "What is the reason for preferring pressure cookers over open pans for cooking the food quickly at high altitudes ?",
+      "options": [
+        "Lowering of boiling point of water at high altitudes due to increase in atmospheric pressure",
+        "Increase in boiling point of water at high altitudes due to decrease in atmospheric pressure",
+        "Lowering of boiling point of water at high altitudes due to decrease in atmospheric pressure",
+        "Increase in boiling point of water at high altitudes due to increase in atmospheric pressure"
+      ],
+      "hi": {
+        "stem": "ऊँचाइयों पर शीघ्रता से खाना पकाने के लिए खुले पात्रों की अपेक्षा प्रेशर कुकर को वरीयता देने का क्या कारण है ?",
+        "options": [
+          "ऊँचाइयों पर वायुमंडलीय दाब में वृद्धि के कारण जल के क्वथनांक में गिरावट",
+          "ऊँचाइयों पर वायुमंडलीय दाब घटने के कारण जल के क्वथनांक में वृद्धि",
+          "ऊँचाइयों पर वायुमंडलीय दाब घटने के कारण जल के क्वथनांक में गिरावट",
+          "ऊँचाइयों पर वायुमंडलीय दाब में वृद्धि के कारण जल के क्वथनांक में वृद्धि"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Natural Phenomena",
+      "subtopic": "Natural Phenomena",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 71,
+      "stem": "Consider the following statements :\n(i) Density of Ball A = 13600 \\(\\text{kg/m}^3\\).\n(ii) Density of Ball B = 7800 \\(\\text{kg/m}^3\\).\n(iii) Ball A is heavier than Ball B.\n(iv) Volume of Ball A is identical to that of Ball B.\nIf Balls A and B are submerged into two identical containers containing water, which of the following would hold true ?",
+      "options": [
+        "Both Balls A and B will displace same amount of water",
+        "Ball A will displace less water than Ball B",
+        "Ball A will displace more water than Ball B",
+        "Both Balls A and B will not displace any water"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए :\n(i) गेंद A का घनत्व = 13600 \\(\\text{kg/m}^3\\).\n(ii) गेंद B का घनत्व = 7800 \\(\\text{kg/m}^3\\).\n(iii) गेंद A गेंद B से भारी है।\n(iv) गेंद A का आयतन गेंद B के ठीक समान है।\nयदि A और B गेंदों को जलयुक्त दो समान पात्रों में डुबो दिया जाए, तब निम्नलिखित में से कौन-सा सही होगा ?",
+        "options": [
+          "दोनों, गेंदें A और B एकसमान मात्रा में जल विस्थापित करेंगी",
+          "गेंद A, गेंद B से कम जल विस्थापित करेगी",
+          "गेंद A, गेंद B से अधिक जल विस्थापित करेगी",
+          "दोनों, गेंदें A और B कोई जल विस्थापित नहीं करेंगी"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Natural Phenomena",
+      "subtopic": "Natural Phenomena",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 72,
+      "stem": "Read the descriptions of various layers of soil given below and identify the horizons for X, Y, Z in the correct sequence :\nX : The layer is made of small lumps of rocks with cracks\nY : The layer is soft and porous and retains more water\nZ : The compact layer containing a lot of minerals but less humus",
+      "options": [
+        "Top-soil, C-horizon, B-horizon",
+        "C-horizon, B-horizon, Top-soil",
+        "A-horizon, B-horizon, C-horizon",
+        "C-horizon, A-horizon, B-horizon"
+      ],
+      "hi": {
+        "stem": "नीचे दी गई विभिन्न परत की मृदा को पढ़िए और X, Y, Z वर्णन को सही क्रम में पहचानिए :\nX : परत दरार सहित चट्टानों के छोटे ढेलों से बनी है\nY : परत कोमल और छिद्रिल है और अधिक जल प्रतिधारण करती है\nZ : ठोस परत में बहुत अधिक खनिज हैं परंतु ह्यूमस कम है",
+        "options": [
+          "उपरिमृदा, C-संस्तर-स्थिति, B-संस्तर-स्थिति",
+          "C-संस्तर-स्थिति, B-संस्तर-स्थिति, उपरिमृदा",
+          "A-संस्तर-स्थिति, B-संस्तर-स्थिति, C-संस्तर-स्थिति",
+          "C-संस्तर-स्थिति, A-संस्तर-स्थिति, B-संस्तर-स्थिति"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Natural Resources",
+      "subtopic": "Natural Resources",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 73,
+      "stem": "Which of the following represents a set of communicable diseases ?",
+      "options": [
+        "Tuberculosis, cholera, measles",
+        "Cholera, hypertension, common cold",
+        "Common flu, asthma, tuberculosis",
+        "Chickenpox, cancer, common cold"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा संक्रामक रोगों का एक समुच्चय दर्शाता है ?",
+        "options": [
+          "क्षय रोग, हैजा, खसरा",
+          "हैजा, उच्च रक्तचाप, साधारण जुकाम",
+          "साधारण फ्लू, दमा, क्षय रोग",
+          "चेचक, कैंसर, साधारण जुकाम"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "EASY",
+      "flags": []
+    }
+  ]
+}

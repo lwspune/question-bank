@@ -48,6 +48,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "Homi Bhabha", // added 2026-11-19 (Std VI and IX), no demand data yet
   "MH Scholarship", // added 2026-11-20 (Class 4 and 7 public), no demand data yet
   "gate-cs", // added 2026-11-23 (GATE CS Wave 1), no demand data yet; the "GATE" family key once a second branch joins
+  "CTET", // added 2026-11-29 (Paper I and Paper II), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {

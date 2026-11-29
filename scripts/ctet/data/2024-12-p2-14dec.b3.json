@@ -1,0 +1,652 @@
+{
+  "booklet": "2024-12-p2-14dec",
+  "band": "b3",
+  "pages": [22, 31],
+  "bandReport": {
+    "itemsByPage": {
+      "22": ["math-sci:58", "math-sci:59"],
+      "23": ["math-sci:60"],
+      "24": ["math-sci:61", "math-sci:62"],
+      "25": ["math-sci:63", "math-sci:64", "math-sci:65"],
+      "26": ["math-sci:66", "math-sci:67"],
+      "27": ["math-sci:68", "math-sci:69", "math-sci:70"],
+      "28": ["math-sci:71", "math-sci:72", "math-sci:73"],
+      "29": ["math-sci:74", "math-sci:75", "math-sci:76"],
+      "30": ["math-sci:77", "math-sci:78", "math-sci:79"],
+      "31": ["math-sci:80", "math-sci:81", "math-sci:82"]
+    },
+    "firstComplete": true,
+    "lastComplete": true,
+    "notes": "Pages 22 and 23 have 'SPACE FOR ROUGH WORK' in the bottom half. Page 24 opens with a Direction box (answer by selecting the correct/most appropriate options) before Q61, not part of any question. Q59 prints its options once, shared by both languages (only the stem is in Hindi). Draft Q59 lost every angle sign and degree mark (rebuilt as LaTeX); drafts for Q60 lost the fractions 1/2 and 1/3 in options 2 and 4 and glued '12 cm 4 cm' onto option 4 (no figure is printed on p23); drafts for Q61, Q62, Q65, Q78, Q81 lost the bold (A)/(R) labels and blank labels; drafts for Q66, Q68, Q70, Q73, Q79 had stray fragments glued to option 4; Q67, Q71, Q80 tables were flattened, rebuilt as pipe tables. Labelled blanks are written \\(\\underline{\\quad (A) \\quad}\\) in both languages. Booklet spellings kept: Q64 'Archimede’s', Q65 'regulater', 'Pitutary', Q70 'sound travels', Q82 'All direction'; Hindi Q64 'सिध्दांत', Q72 'विवर्ध्दित', Q72 'अवमुख (उत्तल)'. Q75 'not' and Q58 'correct' are bold, not underlined, kept plain. Q73 prints no question line, only the two statements."
+  },
+  "questions": [
+    {
+      "section": "math-sci",
+      "number": 58,
+      "stem": "Nitu is always confused in identifying the transformations. Her mathematics teacher helped her by giving one simple word for each transformation namely : Reflection, Rotation, Translation and Enlargement.\nWhich of the following represents the correct sequence of meaning of each transformation as given above ?",
+      "options": [
+        "Flip, Slide, Turn and Bigger Figure",
+        "Turn, Slide, Flip and Bigger Figure",
+        "Flip, Turn, Slide and Bigger Figure",
+        "Slide, Flip, Turn and Bigger Figure"
+      ],
+      "hi": {
+        "stem": "नीतू हमेशा परिवर्तनों (ट्रांसफारमेशन) की पहचान करने में उलझन में रहती है। उसकी गणित की शिक्षिका ने उसे प्रत्येक परिवर्तन के लिए एक सरल शब्द देकर उसकी मदद की जो कि है : परिवर्तन, प्रतिबिम्ब, रोटेशन, स्थानान्तरित और आवर्धन।\nऊपर दिए गए हर परिवर्तन के अर्थ को निम्नलिखित में से कौन-सा सही क्रम में निरूपित करता है?",
+        "options": [
+          "पलटना, फिसलना, घुमाना और बड़ा आकार",
+          "घुमाना, फिसलना, पलटना और बड़ा आकार",
+          "पलटना, घुमाना, फिसलना और बड़ा आकार",
+          "फिसलना, पलटना, घुमाना और बड़ा आकार"
+        ]
+      },
+      "printNote": "The Hindi lists five words (परिवर्तन, प्रतिबिम्ब, रोटेशन, स्थानान्तरित, आवर्धन) where the English names four transformations (Reflection, Rotation, Translation, Enlargement).",
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Symmetry",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 59,
+      "stem": "For which of the following measurements, the construction of triangle ABC can be done ?",
+      "options": [
+        "AB = 5 cm, BC = 6 cm, \\(\\angle ABC = 130^\\circ\\), \\(\\angle BAC = 25^\\circ\\)",
+        "AB = 3 cm, BC = 4 cm, AC = 7 cm",
+        "AB = 8 cm, BC = 4 cm, \\(\\angle BCA=90^\\circ\\), \\(\\angle ABC =60^\\circ\\)",
+        "\\(\\angle ACB = 120^\\circ\\), \\(\\angle ABC = 25^\\circ\\), AC = BC = 4 cm"
+      ],
+      "hi": {
+        "stem": "निम्न में से किन मापनों के लिए, त्रिभुज ABC की रचना की जा सकती है?",
+        "options": [
+          "AB = 5 cm, BC = 6 cm, \\(\\angle ABC = 130^\\circ\\), \\(\\angle BAC = 25^\\circ\\)",
+          "AB = 3 cm, BC = 4 cm, AC = 7 cm",
+          "AB = 8 cm, BC = 4 cm, \\(\\angle BCA=90^\\circ\\), \\(\\angle ABC =60^\\circ\\)",
+          "\\(\\angle ACB = 120^\\circ\\), \\(\\angle ABC = 25^\\circ\\), AC = BC = 4 cm"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "subtopic": "Construction",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 60,
+      "stem": "A solid cube of side 12 cm is cut into small solid cubes of side 4 cm each. What will be the relation between the total surface area of the original cube and the new total surface area of the small cubes so formed ?",
+      "options": [
+        "New total surface area will be thrice the original total surface area.",
+        "New total surface area will be \\(\\frac{1}{2}\\) of the original total surface area.",
+        "New total surface area will be twice the original total surface area.",
+        "New total surface area will be \\(\\frac{1}{3}\\) of the original total surface area."
+      ],
+      "hi": {
+        "stem": "12 cm भुजा वाले एक ठोस घन को छोटे ठोस घनों में काटा जाता है, जिनमें से प्रत्येक की भुजा 4 cm है। प्रारंभिक घन के कुल पृष्ठीय क्षेत्रफल तथा इस प्रकार बने नए छोटे घनों के कुल पृष्ठीय क्षेत्रफल के बीच क्या संबंध होगा?",
+        "options": [
+          "नया कुल पृष्ठीय क्षेत्रफल प्रारंभिक कुल पृष्ठीय क्षेत्रफल का तिगुना हो जाएगा।",
+          "नया कुल पृष्ठीय क्षेत्रफल प्रारंभिक कुल पृष्ठीय क्षेत्रफल का \\(\\frac{1}{2}\\) हो जाएगा।",
+          "नया कुल पृष्ठीय क्षेत्रफल प्रारंभिक कुल पृष्ठीय क्षेत्रफल का दुगुना हो जाएगा।",
+          "नया कुल पृष्ठीय क्षेत्रफल प्रारंभिक कुल पृष्ठीय क्षेत्रफल का \\(\\frac{1}{3}\\) हो जाएगा।"
+        ]
+      },
+      "subject": "Mathematics",
+      "chapter": "Mensuration",
+      "subtopic": "Surface Area and Volume",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 61,
+      "stem": "Assertion (A) : Achievement in STEM related courses is influenced by gender.\nReason (R) : Problem solving strategies used by boys and girls are different.",
+      "options": [
+        "Both (A) and (R) are false.",
+        "Both (A) and (R) are true and (R) is correct explanation of (A).",
+        "Both (A) and (R) are true but (R) is not correct explanation of (A).",
+        "(A) is true and (R) is false."
+      ],
+      "hi": {
+        "stem": "अभिकथन (A) : STEM (स्टेम) संबंधी पाठ्यक्रमों में उपलब्धि लिंग(जेंडर) द्वारा प्रभावित होती है।\nतर्क (R) : लड़के एवं लड़कियों द्वारा प्रयोग की गई समस्या समाधान रणनीतियाँ भिन्न होती हैं।",
+        "options": [
+          "(A) और (R) दोनों गलत हैं",
+          "(A) और (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है",
+          "(A) और (R) दोनों सही हैं परन्तु (R), (A) की सही व्याख्या नहीं है",
+          "(A) सही है तथा (R) गलत है"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Pedagogy of Science",
+      "subtopic": "Problems of Teaching Science",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 62,
+      "stem": "\\(\\underline{\\quad (A) \\quad}\\) is a technique of vegetative propagation in which a part of the stem or a young branch of a plant is pulled and buried in moist soil, such that the branch is still attached to the Parent Plant. After some time, roots develop in the buried part and it grows into a new plant. \\(\\underline{\\quad (B) \\quad}\\) is an example of plant usually grown through this technique.\n(A) and (B) respectively are :",
+      "options": [
+        "Layering, Jasmine",
+        "Cutting, Potato",
+        "Grafting, Rose",
+        "Budding, Hydra"
+      ],
+      "hi": {
+        "stem": "\\(\\underline{\\quad (A) \\quad}\\) कायिक प्रवर्धन की एक प्रविधि (तकनीक) है, जिसमें तने (स्तंभ) के एक भाग अथवा पादप (पौधे) की तरुण शाखा को खींच कर आर्द्र मृदा में इस प्रकार (गाड़) दबा दिया जाता है कि वह शाखा अपने जनक पादप (पौधे) से फिर भी जुड़ी रहे। कुछ समय पश्चात, गाड़े गए भाग में जड़े विकसित हो जाती हैं तथा यह एक नए पादप (पौधे) में विकसित हो जाता है। \\(\\underline{\\quad (B) \\quad}\\) सामान्यत: इस प्रविधि (तकनीक) के माध्यम से उगाए पादप (पौधे) का उदाहरण है।\n(A) और (B) क्रमश: है :",
+        "options": [
+          "परतन, चमेली",
+          "कर्तन, आलू",
+          "रोपण, गुलाब",
+          "मुकुलन, हाइड्रा"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 63,
+      "stem": "Which of the following statements are true ?\n(A) Crystallisation is a chemical change.\n(B) Photosynthesis is a chemical change.\n(C) Ripening of fruit is a physical change.\n(D) Formation of curd from milk is a chemical change.",
+      "options": [
+        "(C) and (D)",
+        "(A) and (B)",
+        "(B) and (D)",
+        "(B) and (C)"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-से कथन सही हैं ?\n(A) क्रिस्टलन (क्रिस्टलीकरण) एक रासायनिक परिवर्तन है।\n(B) प्रकाश-संश्लेषण एक रासायनिक परिवर्तन है।\n(C) फल का पक्वन एक भौतिक परिवर्तन है।\n(D) दूध से दही बनना एक रासायनिक परिवर्तन है।",
+        "options": [
+          "(C) और (D)",
+          "(A) और (B)",
+          "(B) और (D)",
+          "(B) और (C)"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 64,
+      "stem": "Which of the following strategies would support inquiry oriented science teaching ?",
+      "options": [
+        "Explaining the difference between real and apparent weight",
+        "Define and explain Archimede’s principle",
+        "Demonstrating the loss in weight of an object when immersed in water",
+        "Engaging students in floating and sinking activities"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन सी रणनीति जाँच-पड़ताल उन्मुख विज्ञान शिक्षण का समर्थन करेगी?",
+        "options": [
+          "वास्तविक एवं आभासी भार के बीच के भेद समझाना",
+          "आर्किमिडीज सिध्दांत को परिभाषित एवं व्याख्या करना",
+          "जल में डुबाने पर किसी वस्तु के भार घटने को प्रदर्शित करना",
+          "विद्यार्थियों को तैरने एवं डूबने से संबंधित गतिविधियों में संलिप्त (लगाना) रखना"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Pedagogy of Science",
+      "subtopic": "Observation, Experiment and Discovery",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 65,
+      "stem": "\\(\\underline{\\quad (A) \\quad}\\) hormone regulater Carbohydrate, protein and fat metabolism in our body. It is secreted by \\(\\underline{\\quad (B) \\quad}\\) gland and \\(\\underline{\\quad (C) \\quad}\\) in our diet impacts the functioning of this gland.\n(A), (B), (C) respectively are :",
+      "options": [
+        "Growth hormone, Pitutary, Proteins",
+        "Insulin, Pancreas, Sugar",
+        "Adrenaline, Adrenal, Salts",
+        "Thyroxine, Thyroid, Iodine"
+      ],
+      "hi": {
+        "stem": "\\(\\underline{\\quad (A) \\quad}\\) हार्मोन हमारे शरीर में कार्बोहाइड्रेट, प्रोटीन तथा वसा उपापचय को नियंत्रित करता है। यह \\(\\underline{\\quad (B) \\quad}\\) ग्रंथि द्वारा स्त्रावित होता है तथा हमारे आहार में \\(\\underline{\\quad (C) \\quad}\\) इस ग्रंथि के कामकाज को प्रभावित करता है।\n(A), (B), (C) क्रमश: हैं :",
+        "options": [
+          "वृद्धिकर हार्मोन, पीयूष, प्रोटीन",
+          "इन्सुलिन, अग्नाशय, शर्करा",
+          "ऐड्रिनीलन, एड्रिनल (अधिवृक्क), लवण",
+          "थायरॉक्सिन, थाइरॉइड, आयोडीन"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 66,
+      "stem": "Which of the following statements is/are true regarding relative reactivity of metals ?\n(A) Zinc is more reactive than Iron but less reactive than Aluminium.\n(B) Sodium is more reactive than Potassium and Calcium.\n(C) Aluminium is more reactive than Magnesium.",
+      "options": [
+        "Only (C)",
+        "(A) and (B)",
+        "Only (A)",
+        "(B) and (C)"
+      ],
+      "hi": {
+        "stem": "धातुओं की आपेक्षिक अभिक्रियाशीलता के संबंध में निम्नलिखित में से कौन सा/से कथन सही है/हैं?\n(A) जिंक (जस्त), लोह से अधिक अभिक्रियाशील है परन्तु ऐलुमिनियम से कम अभिक्रियाशील है।\n(B) सोडियम, पोटैशियम और कैल्सियम से अधिक अभिक्रियाशील है।\n(C) ऐलुमिनियम, मैग्नीशियम से अधिक अभिक्रियाशील है।",
+        "options": [
+          "केवल (C)",
+          "(A) और (B)",
+          "केवल (A)",
+          "(B) और (C)"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 67,
+      "stem": "Which of the following represents correct matching set in the context of aquatic plants ?\n\n| | Adaptation | | Purpose |\n|---|---|---|---|\n| (a) | Large circular leaves | (i) | helpful in protecting against decay |\n| (b) | Waxy coating | (ii) | helpful in offering resistance to water currents |\n| (c) | Stems have large tunnels and holes | (iii) | helpful in providing buoyancy |\n| (d) | Ribbon like leaves | (iv) | helpful in staying afloat |",
+      "options": [
+        "(a) - (iii), (b) - (i), (c) - (iv), (d) - (ii)",
+        "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
+        "(a) - (ii), (b) - (iii), (c) - (i), (d) - (iv)",
+        "(a) - (ii), (b) - (iv), (c) - (iii), (d) - (i)"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन सा जलीय पादपों (पौधों) के संदर्भ में सही सुमेलन समुच्चय को निरूपित करता है?\n\n| | अनुकूलन | | उद्देश्य |\n|---|---|---|---|\n| (a) | बृहत् वृत्तीय पर्ण | (i) | क्षय से सुरक्षित होती है |\n| (b) | मोमी आवरण | (ii) | जल धाराओं से प्रतिरोध (देता) प्रस्तुत होता है |\n| (c) | तनों (स्तंभों) में बृहत् सुरंगें और छिद्र होते हैं | (iii) | उत्प्लावकता प्रदान होती है |\n| (d) | फीते (रिबन) जैसे पर्ण | (iv) | तिरता (तैरते) रहने में सहायता होती है |",
+        "options": [
+          "(a) - (iii), (b) - (i), (c) - (iv), (d) - (ii)",
+          "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
+          "(a) - (ii), (b) - (iii), (c) - (i), (d) - (iv)",
+          "(a) - (ii), (b) - (iv), (c) - (iii), (d) - (i)"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 68,
+      "stem": "The following activity is done in the class VII :\nStudents are given four iron bars out of which two are bar magnets. They are asked to identify the bar magnets. Which of the following process skills can be promoted through this activity ?",
+      "options": [
+        "Observation, Estimation, Experimentation, Controlling variables.",
+        "Observation, Formulating hypothesis, Measuring",
+        "Observation, Classification, Inferring",
+        "Observation, Classification, Communication, Measurement"
+      ],
+      "hi": {
+        "stem": "कक्षा VII में निम्नलिखित गतिविधि की गई :\nविद्यार्थियों को चार लोह दंड दिए गए जिनमें से दो दंड चुंबक हैं। उन्हें दंड चुंबक की पहचान करने के लिए कहा गया। इस गतिविधि के माध्यम से निम्नलिखित में से कौन से प्रक्रिया कौशलों को प्रोत्साहित किया जा सकता है?",
+        "options": [
+          "प्रेक्षण (अवलोकन), अनुमान, प्रयोग, चरों को नियन्त्रित करना",
+          "प्रेक्षण (अवलोकन), परिकल्पना बनाना, मापना",
+          "प्रेक्षण (अवलोकन), वर्गीकरण, निष्कर्ष निकालना",
+          "प्रेक्षण (अवलोकन), वर्गीकरण, संप्रेषण (संचारण), माप"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Pedagogy of Science",
+      "subtopic": "Observation, Experiment and Discovery",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 69,
+      "stem": "Which of the following should not be the purpose of open book assessment in Science ?",
+      "options": [
+        "To give opportunity to explore the book",
+        "To reduce the fear of assessment in learners",
+        "To gauge conceptual understanding of learners",
+        "To score more marks in tests"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन सा विज्ञान में खुली पुस्तक आकलन का उद्देश्य नहीं होना चाहिए?",
+        "options": [
+          "पुस्तक के अन्वेषण के अवसर प्रदान करना",
+          "अधिगमकर्ताओं में आकलन के भय को कम करना",
+          "अधिगमकर्ताओं की अवधारणात्मक समझ को मापना",
+          "परीक्षाओं में अधिक अंक लाना"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Pedagogy of Science",
+      "subtopic": "Evaluation: Cognitive, Psychomotor and Affective",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 70,
+      "stem": "The density of medium A is more than medium B but less than medium C. In which medium does the sound travels fastest ?",
+      "options": [
+        "Can’t be inferred from this information",
+        "A",
+        "B",
+        "C"
+      ],
+      "hi": {
+        "stem": "माध्यम A का घनत्व B के घनत्व से अधिक है किन्तु माध्यम C के घनत्व से कम है। किस माध्यम में ध्वनि सबसे तेज़ गति करेगी?",
+        "options": [
+          "इस सूचना से निष्कर्ष नहीं निकाला जा सकता",
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Natural Phenomena",
+      "subtopic": "Natural Phenomena",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 71,
+      "stem": "Complete the following table :\n\n| Atomic number | Mass number | No. of electrons | No. of protons | No. of neutrons |\n|---|---|---|---|---|\n| 9 | A | B | C | 10 |\n| D | 24 | E | 12 | F |\n\nA, B, C, D, E, F respectively are :",
+      "options": [
+        "9, 9, 10, 24, 12, 12",
+        "19, 10, 9, 12, 12, 12",
+        "19, 9, 9, 12, 12, 12",
+        "9, 10, 9, 24, 12, 12"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित सारणी को पूरा कीजिए :\n\n| परमाणु संख्या | द्रव्यमान संख्या | इलेक्ट्रॉन की संख्या | प्रोटॉन की संख्या | न्यूट्रॉन की संख्या |\n|---|---|---|---|---|\n| 9 | A | B | C | 10 |\n| D | 24 | E | 12 | F |\n\nA, B, C, D, E, F क्रमश: हैं :",
+        "options": [
+          "9, 9, 10, 24, 12, 12",
+          "19, 10, 9, 12, 12, 12",
+          "19, 9, 9, 12, 12, 12",
+          "9, 10, 9, 24, 12, 12"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 72,
+      "stem": "Assertion (A) : Convex mirrors are used as rearview-mirrors in vehicles.\nReason (R1): They form erect and enlarged image.\nReason (R2): They have wider field of view.",
+      "options": [
+        "(A) is true but neither (R1) nor (R2) are correct explanation for (A).",
+        "(A) is true and both (R1) and (R2) are correct explanations for (A).",
+        "(A) is true and only (R1) is correct explanation for (A).",
+        "(A) is true and only (R2) is correct explanation for (A)."
+      ],
+      "hi": {
+        "stem": "अभिकथन (A) : अवमुख (उत्तल) दर्पणों का उपयोग वाहनों में पश्चदर्शन-दर्पणों (रियरव्यू-मिरर) के रूप में होता है।\nतर्क (R1) : वे ऊर्ध्वशीर्ष एवं विवर्ध्दित प्रतिबिम्ब बनाते हैं।\nतर्क (R2) : उनका व्यापक दृष्टिक्षेत्र होता है।",
+        "options": [
+          "(A) सही है परन्तु (R1) और (R2) दोनों ही (A) की सही व्याख्याएँ नहीं है।",
+          "(A) सही है तथा (R1) और (R2) दोनों (A) के लिए सही व्याख्याएँ हैं।",
+          "(A) सही है तथा केवल (R1) ही (A) की सही व्याख्या है।",
+          "(A) सही है तथा केवल (R2) ही (A) की सही व्याख्या है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Natural Phenomena",
+      "subtopic": "Natural Phenomena",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 73,
+      "stem": "S1 - Self pollination can take place only in bisexual flowers.\nS2 - Cross pollination can take place only in Unisexual flowers.",
+      "options": [
+        "S1 is false and S2 is true",
+        "Both S1 and S2 are true",
+        "Both S1 and S2 are false",
+        "S1 is true and S2 is false"
+      ],
+      "hi": {
+        "stem": "S1 - स्वपरागण केवल द्विलिंगी पुष्पों (फूलों) में हो सकता है।\nS2 - पर-परागण केवल एकलिंगी पुष्पों (फूलों) में हो सकता है।",
+        "options": [
+          "S1 गलत है तथा S2 सही है",
+          "S1 और S2 दोनों सही हैं",
+          "S1 और S2 दोनों गलत हैं",
+          "S1 सही है तथा S2 गलत है"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 74,
+      "stem": "Which of the following statements is true ?",
+      "options": [
+        "Soil with low water holding capacity has good aeration and high percolation rate.",
+        "Soil with low water holding capacity has poor aeration and high percolation rate.",
+        "Soil with low water holding capacity has good aeration and low percolation rate.",
+        "Soil with low water holding capacity has poor aeration and low percolation rate."
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन सा कथन सही है?",
+        "options": [
+          "निम्न जल-धारक क्षमता वाली मृदा का उत्तम वातन होता है तथा उच्च अंत:स्रवण दर होती है।",
+          "निम्न जल-धारक क्षमता वाली मृदा का कमजोर वातन होता है तथा उच्च अंत:स्रवण दर होती है।",
+          "निम्न जल-धारक क्षमता वाली मृदा का उत्तम वातन होता है तथा निम्न अंत:स्रवण दर होती है।",
+          "निम्न जल-धारक क्षमता वाली मृदा का कमजोर वातन होता है तथा निम्न अंत:स्रवण दर होती है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Natural Resources",
+      "subtopic": "Natural Resources",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 75,
+      "stem": "Which of the following statements are not true regarding compounds ?\n(A) Compounds show the properties of constituent substances.\n(B) Only elements can react to form compounds.\n(C) The composition of each compound is always fixed.\n(D) Compounds can be separated by physical and chemical methods.",
+      "options": [
+        "(A), (C), (D)",
+        "(A), (B), (C)",
+        "(B), (C), (D)",
+        "(A), (B), (D)"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन से कथन यौगिक के संबंध में सही नहीं हैं ?\n(A) यौगिक संघटक पदार्थों के गुणों को दर्शाते हैं।\n(B) केवल तत्व ही यौगिक बनाने के लिए अभिक्रिया कर सकते हैं।\n(C) प्रत्येक यौगिक का संयोजन सदैव स्थिर (निश्चित) होता है।\n(D) यौगिकों को भौतिक एवं रासायनिक विधियों द्वारा ही पृथक किया जा सकता है।",
+        "options": [
+          "(A), (C), (D)",
+          "(A), (B), (C)",
+          "(B), (C), (D)",
+          "(A), (B), (D)"
+        ]
+      },
+      "printNote": "In statement (D) the Hindi says compounds can be separated 'only' (ही) by physical and chemical methods, where the English has no 'only'.",
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 76,
+      "stem": "Which of the following statements are true in the context of respiration in whales and dolphins ?\n(A) They cannot use dissolved Oxygen.\n(B) They have gills.\n(C) They have large nostrils.\n(D) They often come up to the water surface to breathe.",
+      "options": [
+        "(A), (B), (D)",
+        "(A), (B), (C)",
+        "(A), (C), (D)",
+        "(B), (C), (D)"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन से कथन व्हेल और डॉल्फिन में श्वसन के संदर्भ में सही हैं?\n(A) वे विलीन ऑक्सीजन का उपयोग नहीं कर सकती हैं।\n(B) उनके पास गिल (क्लोम) होते हैं।\n(C) उनके पास बृहत् नासाद्वार होते हैं।\n(D) वे प्राय: जल-पृष्ठ पर श्वास लेने के लिए आती हैं।",
+        "options": [
+          "(A), (B), (D)",
+          "(A), (B), (C)",
+          "(A), (C), (D)",
+          "(B), (C), (D)"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 77,
+      "stem": "Which of the following have the most scope for promoting Art integrated learning in Science ?",
+      "options": [
+        "Journal writing, Field trips",
+        "Portfolios, Anecdotal records",
+        "Projects, Portfolios",
+        "Anecdotal records, Journal writing"
+      ],
+      "hi": {
+        "stem": "विज्ञान में कला एकीकृत अधिगम को बढ़ावा देने की संभावना निम्न में से किस में सबसे अधिक है?",
+        "options": [
+          "जर्नल लेखन, क्षेत्र भ्रमणों द्वारा",
+          "पोर्टफोलियों, उपाख्यानात्मक प्रलेखों द्वारा",
+          "प्रायोजनाओं (परियोजनाओं), पोर्टफोलियों द्वारा",
+          "उपाख्यानात्मक प्रलेखों, जर्नल लेखन द्वारा"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Pedagogy of Science",
+      "subtopic": "Integrated Approach",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 78,
+      "stem": "Assertion (A) : Nichrome is used as a heating element in devices like electric toaster and electric geyser.\nReason (R) : Nichrome has high melting point and low resistivity.",
+      "options": [
+        "Both (A) and (R) are false",
+        "Both (A) and (R) are true and (R) is correct explanation for (A)",
+        "Both (A) and (R) are true but (R) is not correct explanation for (A)",
+        "(A) is true and (R) is false"
+      ],
+      "hi": {
+        "stem": "अभिकथन (A) : निक्रोम का प्रयोग विद्युत-टोस्टर और विद्युत गीज़र जैसे यंत्रों में तापन तत्व के रूप में होता है।\nतर्क (R) : निक्रोम का उच्च गलनांक और निम्न प्रतिरोधकता होती है।",
+        "options": [
+          "(A) और (R) दोनों गलत हैं।",
+          "(A) और (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।",
+          "(A) और (R) दोनों सही हैं परन्तु (R), (A) की सही व्याख्या नहीं है।",
+          "(A) सही है तथा (R) गलत है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "How Things Work",
+      "subtopic": "Electric Current and Circuits",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 79,
+      "stem": "Which of the following statements is/are true regarding the function of bile juice in human digestive system ?\n(A) It makes the partly digested food coming from stomach alkaline.\n(B) It helps in digestion of fats.",
+      "options": [
+        "Both (A) and (B) are false",
+        "(A) is true and (B) is false",
+        "(A) is false and (B) is true",
+        "Both (A) and (B) are true"
+      ],
+      "hi": {
+        "stem": "मानव पाचकतंत्र में पित्त रस के कार्य के संबंध में निम्नलिखित में से कौन सा/से कथन सही है/हैं?\n(A) यह आमाशय से आते हुए आंशिक रूप से पचे भोजन को क्षारीय बना देता है।\n(B) यह वसा के पाचन में सहायता करता है।",
+        "options": [
+          "(A) और (B) दोनों गलत हैं",
+          "(A) सही है तथा (B) गलत है",
+          "(A) गलत है तथा (B) सही है",
+          "(A) और (B) दोनों सही हैं"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 80,
+      "stem": "On the basis of the following information identify the substances which give flame on burning :\n\n| Substance | State | Vapourises on burning |\n|---|---|---|\n| A | Solid | No |\n| B | Liquid | Yes |\n| C | Solid | Yes |\n| D | Liquid | No |",
+      "options": [
+        "C and D",
+        "A and D",
+        "A and B",
+        "B and C"
+      ],
+      "hi": {
+        "stem": "निम्नलिखित सूचना के आधार पर उन पदार्थों की पहचान कीजिए जो जलने पर ज्वाला देते हैं :\n\n| पदार्थ | अवस्था | जलने पर बाष्प बनता है |\n|---|---|---|\n| A | ठोस | नहीं |\n| B | द्रव (तरल) | हाँ |\n| C | ठोस | हाँ |\n| D | द्रव (तरल) | नहीं |",
+        "options": [
+          "C और D",
+          "A और D",
+          "A और B",
+          "B और C"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "Materials",
+      "subtopic": "Materials of Daily Use",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 81,
+      "stem": "Assertion (A) : Arteries have thick and elastic walls as compared to veins.\nReason (R) : The pressure of blood flow in arteries is low as compared to veins.",
+      "options": [
+        "Both (A) and (R) are false.",
+        "Both (A) and (R) are true and (R) is correct explanation for (A).",
+        "Both (A) and (R) are true but (R) is not correct explanation for (A).",
+        "(A) is true and (R) is false."
+      ],
+      "hi": {
+        "stem": "अभिकथन (A) : शिराओं की तुलना में धमनियों की मोटी और प्रत्यास्थ भित्तियाँ होती हैं।\nतर्क (R) : शिराओं की तुलना में धमनियों में रक्त प्रवाह का दाब कम (निम्न) होता है।",
+        "options": [
+          "(A) और (R) दोनों गलत हैं।",
+          "(A) और (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।",
+          "(A) और (R) दोनों सही हैं परन्तु (R), (A) की सही व्याख्या नहीं है।",
+          "(A) सही है तथा (R) गलत है।"
+        ]
+      },
+      "subject": "Science",
+      "chapter": "The World of the Living",
+      "subtopic": "The World of the Living",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "math-sci",
+      "number": 82,
+      "stem": "The buoyant force on an object immersed in liquid acts in :",
+      "options": [
+        "Parallel to liquid surface",
+        "Upward direction",
+        "Downward direction",
+        "All direction"
+      ],
+      "hi": {
+        "stem": "द्रव में डूबे (निमज्जित) बिम्ब पर उत्प्लावन बल कार्य करता है :",
+        "options": [
+          "तरल सतह से समांतर",
+          "ऊर्ध्वमुखी दिशा में",
+          "अधोमुखी दिशा में",
+          "सभी दिशाओं में"
+        ]
+      },
+      "printNote": "The Hindi says 'बिम्ब' (image) where the English says 'object'.",
+      "subject": "Science",
+      "chapter": "Natural Phenomena",
+      "subtopic": "Natural Phenomena",
+      "difficulty": "EASY",
+      "flags": []
+    }
+  ]
+}
