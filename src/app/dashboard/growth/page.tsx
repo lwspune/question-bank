@@ -969,6 +969,14 @@ export default async function GrowthPage() {
             Keep and build the SSC calculators at 1,000+ scored sheets and 50+ such signups.
           </p>
         );
+      case "homi-bhabha-score":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))}: score_checks rows for homi-bhabha,
+            Vercel&rsquo;s score_calc_check and score_calc_share (calc homi-bhabha), and signups whose first page was
+            the calculator. Build the next school calculator at 200+ scored answer sets and 15+ such signups.
+          </p>
+        );
       case "teacher-or-student":
         return (
           <p className="text-sm text-muted-foreground">

@@ -168,6 +168,10 @@ repo). Rulings:
   passes agreed 100/100 (HIGH 86/86), and every answer below HIGH was ruled by
   hand (`data/hb-9-2026.adjudicated.json`). Check against MSTA's key when it
   is posted (`config.ts` `key`, then `keycheck.ts`, `correct-in-place.ts`).
+  **The score calculator follows** (`/score-calculator/homi-bhabha`, 2026-11-29): it
+  marks on this mock's key, so a corrected row reaches it within the hour. In the
+  same commit set `HB_SITTING.keyBy = "msta"` (`src/lib/scoreCalc/homiBhabha.ts`)
+  so the page says "MSTA's answer key", and update the blog post.
   Notice + grace: Q36 (no option fits: X's atomic number comes out 87), Q62
   (B and C both pyrimidine pairs), Q71 (salivation is also a medulla function,
   no option lists 3, 4, 5), Q89 (misprinted names; literal Polycarpus is a

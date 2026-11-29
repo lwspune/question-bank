@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Download, History } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
+import ScoreCalcPromo from "@/components/ScoreCalcPromo";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getPublishedMocks, type MockListItem } from "@/lib/mocks/query";
 import { hubRows, shortMockTitle } from "@/lib/mocks/hub";
@@ -238,6 +239,9 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
           )}
         </div>
       </GuideHero>
+
+      {/* The exam's score calculator, between its paper and its result (2026-11-29). */}
+      <ScoreCalcPromo examSlugs={[exam.slug]} className="mb-6" />
 
       <OwnAttemptsProvider>
         <NextMockCard pastIds={pastIds} mocks={rowById} />

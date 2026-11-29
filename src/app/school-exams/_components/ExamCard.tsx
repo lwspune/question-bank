@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, ExternalLink } from "lucide-react";
+import { ArrowRight, Calculator, CalendarDays, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { SchoolExam } from "@/lib/schoolExams/catalog";
 
@@ -10,10 +10,13 @@ export default function ExamCard({
   exam,
   ourLink,
   nextLine,
+  scoreHref = null,
 }: {
   exam: SchoolExam;
   ourLink: string | null;
   nextLine: string | null;
+  /** The score calculator for this year's paper, between the paper and its result. */
+  scoreHref?: string | null;
 }) {
   const rows: { label: string; value: string }[] = [
     { label: "For", value: exam.forWhat },
@@ -66,6 +69,15 @@ export default function ExamCard({
           >
             Past papers on PYQ Vault
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        )}
+        {scoreHref && (
+          <Link
+            href={scoreHref}
+            className={`inline-flex items-center gap-1 font-medium text-brand-accent underline-offset-4 hover:underline ${FOCUS}`}
+          >
+            <Calculator className="h-3.5 w-3.5" aria-hidden />
+            Check your score on this year&rsquo;s paper
           </Link>
         )}
       </div>
