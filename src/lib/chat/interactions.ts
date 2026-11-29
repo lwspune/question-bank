@@ -1,31 +1,29 @@
 /**
- * Pure core for V's in-app usage readout (/dashboard/chat). The rows come from
- * public.chat_interactions (migration 0127); this only aggregates them.
+ * Pure core for V's in-app usage readout (/dashboard/chat). The rows live in
+ * public.chat_interactions (migration 0127), counted in the database by
+ * chat_event_counts() (migration 0300); this only shapes the counts.
  */
 import { PREDEFINED_QUESTIONS } from "@/lib/chat/faq";
 import { BUILDER_STEP_LABELS } from "@/lib/chat/builderSteps";
 import { STEP_TAP_LABELS } from "@/lib/chat/stepChips";
 
-export type ChatInteractionRow = {
+/** One row of chat_event_counts() (migration 0300): rows per event type and button/step id. */
+export type ChatEventCount = {
   eventType: "launcher_open" | "faq_click" | "typed_question" | "builder_step" | "hourly_limit" | "step_by_step";
+  /** The button tapped (faq_click), the builder step, or the step tap's "<action>:<step>" code. */
   questionId: string | null;
+  n: number;
+};
+
+/** One typed question with V's reply, as /dashboard/chat lists them (newest first). */
+export type TypedQuestion = {
+  text: string;
   createdAt: string;
-  /** A typed question's (masked) text, migration 0145. */
-  message?: string | null;
-  signedIn?: boolean;
+  signedIn: boolean;
   /** The account that typed it; null when signed out. Dashboard only. */
-  userId?: string | null;
-  /** What V replied and where from; token use on AI replies (migration 0158). */
-  reply?: string | null;
-  /** 'board' (0286): a stored board answer; its cost is on question_board_answers, never here. */
-  replySource?: "ai" | "ai_failed" | "fallback" | "board" | null;
-  tokensIn?: number | null;
-  tokensOut?: number | null;
-  /** Input read from / written to the prompt cache (migration 0161). */
-  cacheReadTokens?: number | null;
-  cacheWriteTokens?: number | null;
-  /** The part of the writes kept for an hour (migration 0180). */
-  cacheWrite1hTokens?: number | null;
+  userId: string | null;
+  reply: string | null;
+  replySource: "ai" | "ai_failed" | "fallback" | "board" | null;
 };
 
 /** Claude Haiku 5.5 list prices, USD per token (lib/chat/anthropic.ts V_MODEL). */
@@ -62,15 +60,6 @@ export type ChatInteractionSummary = {
   totalClicks: number;
   byQuestion: { id: string; label: string; count: number }[];
   totalTyped: number;
-  /** Typed questions in the order given (the loader returns newest first). */
-  typed: {
-    text: string;
-    createdAt: string;
-    signedIn: boolean;
-    userId: string | null;
-    reply: string | null;
-    replySource: "ai" | "ai_failed" | "fallback" | "board" | null;
-  }[];
   /** The practice-test builder's funnel (migration 0157), every step listed. */
   builder: { step: string; label: string; count: number }[];
   /** The step chips (event step_by_step, 0252; 2026-11-15): taps per action, in funnel order. */
@@ -81,57 +70,51 @@ export type ChatInteractionSummary = {
 
 const LABELS = new Map<string, string>(PREDEFINED_QUESTIONS.map((q) => [q.id, q.label]));
 
-export function summarizeChatInteractions(rows: readonly ChatInteractionRow[]): ChatInteractionSummary {
+/** The tiles and tables of /dashboard/chat from the database's counts (migration 0300), so no row limit applies. */
+export function summarizeChatCounts(counts: readonly ChatEventCount[]): ChatInteractionSummary {
   let totalOpens = 0;
   let totalClicks = 0;
   let totalHourlyLimited = 0;
-  const counts = new Map<string, number>();
-  const typed: ChatInteractionSummary["typed"] = [];
+  let totalTyped = 0;
+  const clickCounts = new Map<string, number>();
   const builderCounts = new Map<string, number>();
   const stepCounts = new Map<string, number>();
   const explainCounts = new Map<number, number>();
+  const add = <K,>(m: Map<K, number>, k: K, n: number) => m.set(k, (m.get(k) ?? 0) + n);
 
-  for (const r of rows) {
-    if (r.eventType === "launcher_open") {
-      totalOpens++;
-      continue;
-    }
-    // A message the hourly limit stopped (0226): counted apart, never as a button tap.
-    if (r.eventType === "hourly_limit") {
-      totalHourlyLimited++;
-      continue;
-    }
-    if (r.eventType === "builder_step") {
-      if (r.questionId) builderCounts.set(r.questionId, (builderCounts.get(r.questionId) ?? 0) + 1);
-      continue;
-    }
-    // A step tap (0252), coded "<action>:<step>": never an FAQ tap.
-    if (r.eventType === "step_by_step") {
-      const [action, step] = (r.questionId ?? "").split(":");
-      if (action) stepCounts.set(action, (stepCounts.get(action) ?? 0) + 1);
-      const n = Number(step);
-      if (action === "explain" && Number.isInteger(n) && n > 0) explainCounts.set(n, (explainCounts.get(n) ?? 0) + 1);
-      continue;
-    }
-    if (r.eventType === "typed_question") {
-      if (r.message) {
-        typed.push({
-          text: r.message,
-          createdAt: r.createdAt,
-          signedIn: r.signedIn === true,
-          userId: r.userId ?? null,
-          reply: r.reply ?? null,
-          replySource: r.replySource ?? null,
-        });
+  for (const { eventType, questionId, n } of counts) {
+    switch (eventType) {
+      case "launcher_open":
+        totalOpens += n;
+        break;
+      // A message the hourly limit stopped (0226): counted apart, never as a button tap.
+      case "hourly_limit":
+        totalHourlyLimited += n;
+        break;
+      case "typed_question":
+        totalTyped += n;
+        break;
+      case "builder_step":
+        if (questionId) add(builderCounts, questionId, n);
+        break;
+      // A step tap (0252), coded "<action>:<step>": never an FAQ tap.
+      case "step_by_step": {
+        const [action, step] = (questionId ?? "").split(":");
+        if (action) add(stepCounts, action, n);
+        const at = Number(step);
+        if (action === "explain" && Number.isInteger(at) && at > 0) add(explainCounts, at, n);
+        break;
       }
-      continue;
+      case "faq_click":
+        totalClicks += n;
+        if (questionId) add(clickCounts, questionId, n);
+        break;
+      // Anything else (a late answer, v_followup) is neither an open nor a tap.
     }
-    totalClicks++;
-    if (r.questionId) counts.set(r.questionId, (counts.get(r.questionId) ?? 0) + 1);
   }
 
   // A retired question keeps its raw id as the label, so old rows still render.
-  const byQuestion = [...counts.entries()]
+  const byQuestion = [...clickCounts.entries()]
     .map(([id, count]) => ({ id, label: LABELS.get(id) ?? id, count }))
     .sort((a, b) => b.count - a.count);
 
@@ -141,7 +124,7 @@ export function summarizeChatInteractions(rows: readonly ChatInteractionRow[]): 
   const steps = STEP_TAP_LABELS.map(({ action, label }) => ({ action, label, count: stepCounts.get(action) ?? 0 }));
   const explainAt = [...explainCounts.entries()].map(([step, count]) => ({ step, count })).sort((a, b) => a.step - b.step);
 
-  return { totalOpens, totalClicks, byQuestion, totalTyped: typed.length, typed, builder, steps, explainAt, totalHourlyLimited };
+  return { totalOpens, totalClicks, byQuestion, totalTyped, builder, steps, explainAt, totalHourlyLimited };
 }
 
 /** One India-time day of V's AI use, as chat_ai_usage_by_day() (migration 0162) adds it up. */
