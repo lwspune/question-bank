@@ -24,6 +24,10 @@ describe("prerenderBudgetActive", () => {
   it("PRERENDER_ALL=1 turns it off on Vercel (the way back)", () => {
     expect(prerenderBudgetActive({ VERCEL: "1", PRERENDER_ALL: "1" })).toBe(false);
   });
+  it("is on for a hosted build on any host (HOSTED_BUILD=1, e.g. the Cloudflare build)", () => {
+    expect(prerenderBudgetActive({ HOSTED_BUILD: "1" })).toBe(true);
+    expect(prerenderBudgetActive({ HOSTED_BUILD: "1", PRERENDER_ALL: "1" })).toBe(false);
+  });
 });
 
 describe("hotOnly", () => {

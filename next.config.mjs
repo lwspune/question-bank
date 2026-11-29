@@ -42,7 +42,8 @@ const nextConfig = {
   // setting), no longer alongside a CI build, and a slower build there would
   // delay every deploy. `VERCEL=1` is set by Vercel in every build.
   experimental: {
-    cpus: process.env.VERCEL ? 4 : 2,
+    // HOSTED_BUILD: the Cloudflare build on GitHub (CLOUDFLARE_MOVE_SPEC.md), same rate as Vercel's.
+    cpus: process.env.VERCEL || process.env.HOSTED_BUILD ? 4 : 2,
     // 2026-10-05: /api/export prints PDFs with a headless Chromium. The
     // package ships its browser as compressed files it finds by its own path,
     // so it must stay out of the webpack bundle...
@@ -78,6 +79,14 @@ const nextConfig = {
         (source) => ({ source, headers: week }),
       ),
       { source: "/manifest.webmanifest", headers: day },
+      // 2026-11-29: the Cloudflare test address must never be indexed as a copy of the site
+      // (CLOUDFLARE_MOVE_SPEC.md Phase 7). Keyed on host, so the real domains never get it.
+      // tests/test-host-noindex.test.ts.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.workers\\.dev" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
   async redirects() {

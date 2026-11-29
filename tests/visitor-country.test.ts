@@ -33,6 +33,30 @@ describe("readCountry", () => {
       expect(readCountry(headers(bad))).toBeNull();
     }
   });
+  // Cloudflare (CLOUDFLARE_MOVE_SPEC.md Phase 3): the same code arrives as `cf-ipcountry`, so
+  // one build reads the country on either host.
+  const cf = (v: string, vercel?: string) =>
+    new Headers({ "cf-ipcountry": v, ...(vercel === undefined ? {} : { "x-vercel-ip-country": vercel }) });
+
+  it("reads Cloudflare's cf-ipcountry header", () => {
+    expect(readCountry(cf("AE"))).toBe("AE");
+    expect(readCountry(cf(" in "))).toBe("IN");
+  });
+
+  it("returns null for Cloudflare's no-country codes: XX (unknown) and T1 (Tor)", () => {
+    expect(readCountry(cf("XX"))).toBeNull();
+    expect(readCountry(cf("T1"))).toBeNull();
+    expect(readCountry(cf("xx"))).toBeNull();
+  });
+
+  it("prefers Cloudflare's header when both are present", () => {
+    expect(readCountry(cf("AE", "IN"))).toBe("AE");
+  });
+
+  it("falls back to Vercel's header when Cloudflare's is unusable", () => {
+    expect(readCountry(cf("XX", "IN"))).toBe("IN");
+    expect(readCountry(cf("", "IN"))).toBe("IN");
+  });
 });
 
 describe("withCountry", () => {

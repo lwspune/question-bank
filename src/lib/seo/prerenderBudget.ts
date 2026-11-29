@@ -2,12 +2,13 @@
  * Pre-build only the pages people read, on the production build (TECH_DEBT_SPEC.md 2.3,
  * owner decision D2 option c, 2026-11-05). The page lists are in prerenderHotPaths.ts.
  *
- * Active on a Vercel build only (`VERCEL` is set by deploy.yml), so a local build is unchanged.
- * `PRERENDER_ALL=1` switches it off, the way back to building every page. A page left out still
- * works: it renders on its first visit and is then cached like a built page (`revalidate`).
+ * Active on a hosted build only (`VERCEL` is set by deploy.yml, `HOSTED_BUILD` by the Cloudflare
+ * build), so a local build is unchanged. `PRERENDER_ALL=1` switches it off, the way back to
+ * building every page. A page left out still works: it renders on its first visit and is then
+ * cached like a built page (`revalidate`).
  */
 export function prerenderBudgetActive(env: Record<string, string | undefined> = process.env): boolean {
-  return Boolean(env.VERCEL) && env.PRERENDER_ALL !== "1";
+  return Boolean(env.VERCEL || env.HOSTED_BUILD) && env.PRERENDER_ALL !== "1";
 }
 
 const sets = new WeakMap<readonly string[], ReadonlySet<string>>();
