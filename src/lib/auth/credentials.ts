@@ -8,6 +8,8 @@
  * members/admin.ts re-exports these for back-compat.
  */
 
+import { isDisposableEmail } from "@/lib/auth/emailCheck";
+
 export const MIN_PASSWORD_LENGTH = 8;
 
 export function isValidEmail(value: string): boolean {
@@ -38,6 +40,15 @@ export type SignupValidation =
 export function validateSignup(input: SignupInput): SignupValidation {
   if (!isValidEmail(input.email)) {
     return { ok: false, field: "email", message: "Enter a valid email address." };
+  }
+  // A temporary inbox would lose its results email and its password reset
+  // once it expires (lib/auth/emailCheck.ts).
+  if (isDisposableEmail(input.email)) {
+    return {
+      ok: false,
+      field: "email",
+      message: "Please use your own email address. Temporary inboxes can't be used for an account.",
+    };
   }
   if (!isValidPassword(input.password)) {
     return {
@@ -70,7 +81,7 @@ export function signInErrorMessage(error: SignInError): string {
     return "That email and password don't match. If you signed up with Google, use Continue with Google above.";
   }
   if (error.code === "email_not_confirmed" || /email not confirmed/i.test(message)) {
-    return "Please confirm your email first. Check your inbox for the link we sent when you signed up.";
+    return "Please confirm your email first. Check your inbox for the code we sent you.";
   }
   if (error.status === 429 || /rate limit/i.test(message)) {
     return "Too many tries. Wait a minute and try again, or use Continue with Google above.";

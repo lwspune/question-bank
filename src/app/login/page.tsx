@@ -19,6 +19,9 @@ import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { safeNextPath, signedInHome, withNext, needsFullLoad } from "@/lib/auth/redirect";
 import { signInErrorMessage } from "@/lib/auth/credentials";
 import { cn } from "@/lib/utils";
+import { sendSignupCode } from "@/lib/auth/emailCode";
+import EmailCodeForm from "@/components/auth/EmailCodeForm";
+import { toast } from "sonner";
 import { readOwnRole } from "@/components/auth/useGoogleOneTap";
 
 export default function LoginPage() {
@@ -47,6 +50,9 @@ function LoginSection() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // An email account that never typed its sign-up code (2026-11-29): a fresh
+  // code is sent and the code step shown here, so the student is not stuck.
+  const [needsCode, setNeedsCode] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,11 +66,23 @@ function LoginSection() {
     });
 
     if (signInError) {
+      if (signInError.code === "email_not_confirmed") {
+        const sent = await sendSignupCode(supabase, email);
+        // A refused resend (sent too recently) still leaves the earlier code valid.
+        if (!sent.ok) toast.error(sent.message);
+        setNeedsCode(true);
+        setSubmitting(false);
+        return;
+      }
       setError(signInErrorMessage(signInError));
       setSubmitting(false);
       return;
     }
-    const role = next ? null : await readOwnRole(signedIn.user.id).catch(() => null);
+    await goHome(signedIn.user.id);
+  }
+
+  async function goHome(userId: string) {
+    const role = next ? null : await readOwnRole(userId).catch(() => null);
     const destination = next ?? signedInHome(role);
     if (needsFullLoad(destination)) {
       window.location.assign(destination);
@@ -79,6 +97,19 @@ function LoginSection() {
         <div className="w-full max-w-sm">
           <AuthLogo />
           <AuthCard>
+          {needsCode ? (
+            <EmailCodeForm
+              email={email.trim()}
+              onVerified={() => {
+                // A just-confirmed account is new: one-time intent capture first (/welcome self-guards).
+                router.replace(`/welcome?next=${encodeURIComponent(next ?? signedInHome(null))}`);
+                router.refresh();
+              }}
+              onChangeEmail={() => setNeedsCode(false)}
+              changeEmailLabel="Back to sign in"
+            />
+          ) : (
+          <>
           <header className="mb-6">
             <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -112,7 +143,15 @@ function LoginSection() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <div className="flex items-baseline justify-between gap-2">
+                <Label htmlFor="password">Password</Label>
+                <Link
+                  href={withNext("/forgot-password", next)}
+                  className="rounded text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <div className="relative">
                 <Input
                   id="password"
@@ -167,6 +206,8 @@ function LoginSection() {
               Sign up
             </Link>
           </p>
+          </>
+          )}
           </AuthCard>
         </div>
       </section>

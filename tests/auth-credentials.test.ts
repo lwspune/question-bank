@@ -51,7 +51,7 @@ describe("auth/credentials validators", () => {
     it("accepts a valid email + matching password", () => {
       expect(
         validateSignup({
-          email: "student@example.com",
+          email: "student@school.edu.in",
           password: goodPassword,
           confirm: goodPassword,
         })
@@ -70,7 +70,7 @@ describe("auth/credentials validators", () => {
 
     it("rejects a short password with field=password", () => {
       const r = validateSignup({
-        email: "student@example.com",
+        email: "student@school.edu.in",
         password: "short",
         confirm: "short",
       });
@@ -80,7 +80,7 @@ describe("auth/credentials validators", () => {
 
     it("rejects a confirm mismatch with field=confirm", () => {
       const r = validateSignup({
-        email: "student@example.com",
+        email: "student@school.edu.in",
         password: goodPassword,
         confirm: goodPassword + "x",
       });
@@ -101,7 +101,7 @@ describe("auth/credentials validators", () => {
 
     it("returns a human-readable message on failure", () => {
       const r = validateSignup({
-        email: "student@example.com",
+        email: "student@school.edu.in",
         password: goodPassword,
         confirm: "nope",
       });

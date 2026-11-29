@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, MailCheck } from "lucide-react";
+import { Eye, EyeOff, UserCheck } from "lucide-react";
 import {
   AUTH_INPUT_CLASS,
   AUTH_SUBMIT_CLASS,
@@ -13,6 +13,9 @@ import {
 } from "@/components/auth/AuthLayout";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { signUpErrorMessage, validateSignup } from "@/lib/auth/credentials";
+import { signUpOutcome } from "@/lib/auth/emailCode";
+import { suggestEmailFix } from "@/lib/auth/emailCheck";
+import EmailCodeForm from "@/components/auth/EmailCodeForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,7 +32,10 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [confirmSent, setConfirmSent] = useState(false);
+  // After "Create account": the code step (2026-11-29), or "you already have
+  // an account" when Supabase says the email is taken.
+  const [step, setStep] = useState<"form" | "code" | "exists">("form");
+  const emailFix = suggestEmailFix(email);
   // Honour ?next= (e.g. a quiz CTA → /pricing) and ?utm_source= (attribution:
   // which quiz drove this signup). Read from window to avoid a useSearchParams
   // Suspense boundary on this client page.
@@ -72,18 +78,22 @@ export default function SignupPage() {
       return;
     }
 
-    // With "Confirm email" OFF, signUp returns a live session → straight in.
-    // A brand-new account always hits the one-time intent capture first, then
-    // continues to `next` (/welcome self-guards for anyone already onboarded).
-    // If a project leaves confirmation ON, there's no session; show the
-    // check-your-email state instead of failing silently.
-    if (data.session) {
-      router.replace(`/welcome?next=${encodeURIComponent(next)}`);
-      router.refresh();
+    // "Confirm email" is ON (2026-11-29): no session until the emailed code
+    // is typed, so the code step comes next. With it off, signUp returns a
+    // live session and the student goes straight in. Either way a new account
+    // hits the one-time intent capture first (/welcome self-guards).
+    const outcome = signUpOutcome(data);
+    if (outcome === "signed-in") {
+      enterAccount();
       return;
     }
-    setConfirmSent(true);
+    setStep(outcome === "code-sent" ? "code" : "exists");
     setSubmitting(false);
+  }
+
+  function enterAccount() {
+    router.replace(`/welcome?next=${encodeURIComponent(next)}`);
+    router.refresh();
   }
 
   return (
@@ -92,19 +102,29 @@ export default function SignupPage() {
         <div className="w-full max-w-sm">
           <AuthLogo />
           <AuthCard>
-          {confirmSent ? (
+          {step === "code" ? (
+            <EmailCodeForm
+              email={email.trim()}
+              onVerified={enterAccount}
+              onChangeEmail={() => {
+                setStep("form");
+                setPassword("");
+                setConfirm("");
+              }}
+            />
+          ) : step === "exists" ? (
             <div className="space-y-4" role="status">
-              <MailCheck className="h-8 w-8 text-primary" aria-hidden />
-              <h1 className="text-2xl font-semibold tracking-tight">
-                Check your email
-              </h1>
+              <UserCheck className="h-8 w-8 text-primary" aria-hidden />
+              <h1 className="text-2xl font-semibold tracking-tight">You already have an account</h1>
               <p className="text-sm text-muted-foreground">
-                We sent a confirmation link to{" "}
-                <span className="font-medium">{email}</span>. Click it to
-                finish creating your account, then sign in.
+                <span className="font-medium text-foreground">{email.trim()}</span> is already signed up. Sign in
+                instead, or set a new password if you have forgotten it.
               </p>
+              <Button asChild className={AUTH_SUBMIT_CLASS}>
+                <Link href={withNext("/login", askedNext)}>Sign in</Link>
+              </Button>
               <Button asChild variant="outline" className="w-full">
-                <Link href={withNext("/login", askedNext)}>Go to sign in</Link>
+                <Link href={withNext("/forgot-password", askedNext)}>Forgot password?</Link>
               </Button>
             </div>
           ) : (
@@ -146,8 +166,22 @@ export default function SignupPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={submitting}
+                    aria-describedby={emailFix ? "email-fix" : undefined}
                     className={AUTH_INPUT_CLASS}
                   />
+                  {emailFix && (
+                    <p id="email-fix" className="text-sm text-muted-foreground">
+                      Did you mean{" "}
+                      <button
+                        type="button"
+                        onClick={() => setEmail(emailFix)}
+                        className="rounded font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {emailFix}
+                      </button>
+                      ?
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="password">Password</Label>
