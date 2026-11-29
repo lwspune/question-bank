@@ -24,10 +24,10 @@ const plan: ReshapePlan = {
   byPrefix: {
     [T.roots]: ["1679b722", "434da6a5", "c1122e8d", "d4c45d89", "c4820c2c"],
     [T.leaves]: ["6d1c9fab", "09f6eea7", "419d92e9", "af4d87b4"],
-    [T.pigments]: ["c5b0f7c1", "8d0cd4e7", "abd6f41e", "e3d3991d", "0d020339"],
+    [T.pigments]: ["5b4bb38b", "c5b0f7c1", "8d0cd4e7", "abd6f41e", "e3d3991d", "0d020339"],
   },
-  expected: { [T.roots]: 5, [T.leaves]: 4, [T.pigments]: 5 },
-  total: 14,
+  expected: { [T.roots]: 5, [T.leaves]: 4, [T.pigments]: 6 },
+  total: 15,
 };
 
 export default plan;

@@ -26,6 +26,7 @@
  * What it cannot show: a REAL student's data. A screen behind ONE tap (a dialog,
  * a sheet) can be shown with `--click="<button text>"`, and a few taps deep with
  * `--click="A >> B"` (each matched by its text or its aria-label).
+ * `--settle=<ms>` waits that long after the last tap (default 1500).
  * `--bottom` captures the page's last screen (a `--full` capture stops at 6,000 px).
  * `--scroll-x[=n]` scrolls the n-th sideways table into view and to its right end.
  * `--no-fullscreen` makes the page read full screen as unavailable, as on an
@@ -39,71 +40,13 @@
  * before every load (e.g. a V conversation under "v-chat", so the chat panel
  * shows bubbles without sending a question to production).
  */
-import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { clickScript, scrollXScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture } from "./lib";
+import { BEFORE_YOU_SEND, clickScript, scrollXScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture } from "./lib";
+import { evaluate, launch, PHONE_UA, sleep, type Cdp } from "./edge";
 
-const EDGE = process.env.EDGE ?? "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-const PHONE_UA =
-  "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Mobile Safari/537.36";
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-type Cdp = {
-  send: (method: string, params?: object) => Promise<Record<string, unknown>>;
-  /** Browser-initiated events (no id), e.g. Fetch.requestPaused. */
-  on: (method: string, fn: (params: Record<string, unknown>) => void) => void;
-  close: () => void;
-};
-
-async function launch(profile: string): Promise<{ proc: ChildProcess; cdp: Cdp }> {
-  if (!existsSync(EDGE)) throw new Error(`Edge not found at ${EDGE}; set EDGE to its path`);
-  const proc = spawn(EDGE, [
-    "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-    "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
-  ], { stdio: "ignore" });
-  // Port 0 = pick a free one; Edge writes it to DevToolsActivePort.
-  const portFile = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 80 && !existsSync(portFile); i++) await sleep(250);
-  if (!existsSync(portFile)) throw new Error("Edge did not start (no DevToolsActivePort)");
-  const port = readFileSync(portFile, "utf8").split("\n")[0].trim();
-  let pageWs = "";
-  for (let i = 0; i < 40 && !pageWs; i++) {
-    try {
-      const list = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
-      pageWs = list.find((t) => t.type === "page")?.webSocketDebuggerUrl ?? "";
-    } catch {
-      /* not up yet */
-    }
-    if (!pageWs) await sleep(250);
-  }
-  if (!pageWs) throw new Error("no page target in Edge");
-  const ws = new WebSocket(pageWs);
-  await new Promise((r, j) => { ws.addEventListener("open", r); ws.addEventListener("error", j); });
-  let id = 0;
-  const pending = new Map<number, (m: Record<string, unknown>) => void>();
-  const listeners = new Map<string, ((p: Record<string, unknown>) => void)[]>();
-  ws.addEventListener("message", (e) => {
-    const m = JSON.parse(String(e.data));
-    if (m.id && pending.has(m.id)) { pending.get(m.id)!(m); pending.delete(m.id); }
-    else if (m.method) for (const fn of listeners.get(m.method) ?? []) fn(m.params ?? {});
-  });
-  const on = (method: string, fn: (p: Record<string, unknown>) => void) =>
-    void listeners.set(method, [...(listeners.get(method) ?? []), fn]);
-  const send = (method: string, params: object = {}) =>
-    new Promise<Record<string, unknown>>((r) => { const n = ++id; pending.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); });
-  return { proc, cdp: { send, on, close: () => ws.close() } };
-}
-
-async function evaluate(cdp: Cdp, expression: string): Promise<unknown> {
-  const res = (await cdp.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })) as {
-    result?: { result?: { value?: unknown } };
-  };
-  return res.result?.result?.value;
-}
-
-async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false) {
+async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false, settleMs = 1500) {
   const vp = VIEWPORTS[c.viewport];
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: vp.width, height: vp.height, deviceScaleFactor: vp.scale, mobile: vp.mobile });
   await cdp.send("Emulation.setUserAgentOverride", { userAgent: vp.mobile ? PHONE_UA : "" });
@@ -120,9 +63,10 @@ async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, 
   // nothing on the live side.
   await evaluate(cdp, "document.querySelectorAll('nextjs-portal').forEach((n) => n.remove())");
   await sleep(400);
-  for (const tap of click ?? []) {
+  const taps = click ?? [];
+  for (const [i, tap] of taps.entries()) {
     if (!(await evaluate(cdp, clickScript(tap)))) throw new Error(`--click: no visible button or link starting "${tap}" on ${c.url}`);
-    await sleep(1500);
+    await sleep(i === taps.length - 1 ? Math.max(1500, settleMs) : 1500);
   }
   if (scrollX !== null) {
     if (!(await evaluate(cdp, scrollXScript(scrollX)))) throw new Error(`--scroll-x: no sideways table number ${scrollX} on ${c.url}`);
@@ -191,7 +135,7 @@ async function main() {
     for (const c of plan) {
       if (args.phase !== "both" && c.target !== args.phase) continue;
       process.stdout.write(`${c.target.padEnd(6)} ${c.viewport.padEnd(7)} ${c.theme.padEnd(5)} ${c.url} ... `);
-      await capture(cdp, c, args.waitMs, args.fullPage, dir, args.click, args.scrollX, args.bottom);
+      await capture(cdp, c, args.waitMs, args.fullPage, dir, args.click, args.scrollX, args.bottom, args.settleMs);
       console.log("ok");
     }
     // The sheet needs both sides; a before-only run stops here.
@@ -199,6 +143,7 @@ async function main() {
     if (missing.length) {
       console.log(`
 ${missing.length} capture(s) still to take (${missing[0].file} ...): run --phase=after with --out=${dir}`);
+      console.log(`\n${BEFORE_YOU_SEND.join("\n")}`);
       return;
     }
     // The sheet: rendered by the same browser, photographed whole.
@@ -215,6 +160,7 @@ ${missing.length} capture(s) still to take (${missing[0].file} ...): run --phase
     })) as { result?: { data?: string } };
     writeFileSync(join(dir, "sheet.png"), Buffer.from(shot.result!.data!, "base64"));
     console.log(`\nsheet: ${join(dir, "sheet.png")}`);
+    console.log(`\n${BEFORE_YOU_SEND.join("\n")}`);
   } finally {
     cdp.close();
     proc.kill();

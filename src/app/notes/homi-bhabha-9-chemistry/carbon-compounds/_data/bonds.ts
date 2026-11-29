@@ -6,7 +6,7 @@ export const HB9_CC_BONDS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Carbon has valency 4 and shares electrons to form covalent bonds, single, double or triple, which link it into chains that make the alkanes, alkenes and alkynes.",
   whyItMatters:
-    "Nine questions in the bank, three EASY and six MODERATE. Three are about carbon's valency and counting the bonds in a molecule, two pick out the compound with a triple bond, two give the same pair of statements about methane, one matches isomers, allotropes, homologous series and functional group, and one reads the formula of glucose.",
+    "Twelve questions in the bank, five EASY and seven MODERATE. Three are about carbon's valency and counting the bonds in a molecule, two pick out the compound with a triple bond, two give the same pair of statements about methane, one matches isomers, allotropes, homologous series and functional group, and one reads the formula of glucose. The 2026 paper adds three: a wrong pair of IUPAC name and structure, alkanes, alkenes and alkynes from a table, and four statements about catenation and saturated compounds.",
   concepts: [
     {
       kind: "formula" as const,

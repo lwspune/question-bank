@@ -6,7 +6,7 @@ export const HB9_LI_SPHERICAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A spherical mirror is a piece of a hollow sphere: its focal length is half its radius of curvature, a concave mirror can form real or virtual images, a convex mirror only small virtual ones, and a plane mirror only same-size virtual ones.",
   whyItMatters:
-    "Eight questions in the bank, six MODERATE and two HARD. Four are about the parts of a mirror: two are the same question (2021 and 2023) on what is not common to mirrors cut from one sphere, one asks which mirror is least curved, and one sorts the three mirrors by focal length. The other four compare mirrors by their images and rays: spot the wrong ray diagram, name two mirrors from their pictures, and fill two Venn diagrams of image types.",
+    "Eleven questions in the bank, nine MODERATE and two HARD. Four are about the parts of a mirror: two are the same question (2021 and 2023) on what is not common to mirrors cut from one sphere, one asks which mirror is least curved, and one sorts the three mirrors by focal length. The other four compare mirrors by their images and rays: spot the wrong ray diagram, name two mirrors from their pictures, and fill two Venn diagrams of image types. The 2026 paper adds three: a flow chart that sorts plane, convex and concave mirrors, a concave mirror's focal length under water, and which mirror gives an erect image smaller than the object.",
   concepts: [
     {
       kind: "formula" as const,

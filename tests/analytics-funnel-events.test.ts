@@ -30,6 +30,7 @@ describe("FUNNEL_EVENTS", () => {
       "checkout_paid",
       "checkout_failed",
       "checkout_dismissed",
+      "checkout_payment_failed",
       "free_download_used",
       "resource_chips_shown",
       "resource_chips_click",
@@ -58,6 +59,7 @@ describe("FUNNEL_EVENTS", () => {
       "score_calc_share",
       "score_calc_alert",
       "play_link_click",
+      "visuals_link_click",
       "play_round_end",
       "signin_session_check",
     ]);

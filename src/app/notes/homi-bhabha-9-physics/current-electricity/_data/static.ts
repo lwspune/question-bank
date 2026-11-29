@@ -6,7 +6,7 @@ export const HB9_CE_STATIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Rubbing two suitable insulators moves electrons from one to the other, leaving equal and opposite charges at rest on them; like charges repel, unlike charges attract, and a charged body pulls a neutral one by induction.",
   whyItMatters:
-    "Seven questions in the bank, two EASY and five MODERATE. Three ask what rubbing does (which charges form, what an atom becomes when it gains or loses electrons, what the air does to the charge), two explain lightning, one explains why a trickle of water bends towards a charged comb, and one asks what the force between two charges depends on.",
+    "Eight questions in the bank, three EASY and five MODERATE. Three ask what rubbing does (which charges form, what an atom becomes when it gains or loses electrons, what the air does to the charge), two explain lightning, one explains why a trickle of water bends towards a charged comb, one asks what the force between two charges depends on, and one (2026) explains the shock from a doorknob after walking on a carpet.",
   concepts: [
     {
       kind: "reference" as const,

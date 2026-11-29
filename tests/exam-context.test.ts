@@ -85,6 +85,24 @@ describe("EXAM_REGISTRY", () => {
     expect(uceed?.noImageIndex).toBe(true);
   });
 
+  it("registers GATE CS as a graduate exam in the GATE family, with mocks and worked solutions", () => {
+    const gate = getExamBySlug("gate-cs");
+    expect(gate?.examName).toBe("GATE CS");
+    expect(gate?.tier).toBe("graduate");
+    expect(gate?.goal).toBe("engineering");
+    // MCQ, MSQ and NAT in every paper since 2021, so /browse shows the format filter.
+    expect(gate?.mixedFormats).toBe(true);
+    // Owner 2026-11-23: a GATE family, Computer Science its first branch.
+    expect(gate?.family).toBe("GATE");
+    expect(gate?.familyLabel).toBe("Computer Science");
+    expect(gate?.familyAxis).toBe("Branch");
+    expect(gate?.practiceOnly).not.toBe(true);
+    // PUBLIC since 2026-11-23: on the pickers, six mocks, every question solved.
+    expect(gate?.noPublicContent).not.toBe(true);
+    expect(gate?.hasMocks).toBe(true);
+    expect(gate?.pastPaperSolutions).toBe(true);
+  });
+
   it("registers SSC CGL as a graduate exam with mocks and worked solutions", () => {
     const ssc = getExamBySlug("ssc-cgl");
     expect(ssc?.examName).toBe("SSC CGL");
@@ -149,6 +167,37 @@ describe("EXAM_REGISTRY", () => {
     expect(nine?.pastPaperSolutions).toBe(true);
     expect(nine?.hasMocks).toBe(true);
     expect(getExamBySlug("homi-bhabha-6")?.noPublicContent).toBe(true);
+  });
+
+  it("groups the MH Scholarship's four classes as one family split by class: free school-tier exams (owner, 2026-11-20)", () => {
+    for (const cls of [4, 5, 7, 8]) {
+      const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);
+      expect(e?.examName).toBe(`MH Scholarship Class ${cls}`);
+      expect([e?.family, e?.familyStage, e?.familyLabel, e?.familyAxis]).toEqual(["MH Scholarship", "MH Scholarship", `Class ${cls}`, "Class"]);
+      expect(e?.tier).toBe("school");
+      expect(e?.passScope).toBe("free");
+      expect(e?.bilingual).toBeFalsy();
+    }
+  });
+
+  it("MH Scholarship Class 4 and 7 (April 2026) are public with mocks; Class 5 and 8 stay hidden (owner, 2026-11-20: no Class 8 public)", () => {
+    for (const cls of [4, 7]) {
+      const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);
+      expect(e?.noPublicContent).toBeFalsy();
+      expect(e?.hasMocks).toBe(true);
+    }
+    for (const cls of [5, 8]) {
+      const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);
+      expect(e?.noPublicContent).toBe(true);
+      expect(e?.hasMocks).toBe(false);
+    }
+  });
+
+  it("MH Scholarship Class 4 and 7 have notes, one set per class (owner, 2026-11-21: separate notes per class, Intelligence Test + Maths)", () => {
+    expect(getExamBySlug("mh-scholarship-4")?.notesPath).toBe("/notes/mh-scholarship-4");
+    expect(getExamBySlug("mh-scholarship-7")?.notesPath).toBe("/notes/mh-scholarship-7");
+    expect(getExamBySlug("mh-scholarship-5")?.notesPath).toBeNull();
+    expect(getExamBySlug("mh-scholarship-8")?.notesPath).toBeNull();
   });
 
   it("groups AISSEE, RMS CET and RIMC as one family, split by class, all free school-tier defence exams (owner, 2026-11-17)", () => {
@@ -490,7 +539,7 @@ import { EXAM_TIERS, TIER_LABELS, type ExamTier } from "@/lib/exam/examContext";
 
 describe("exam tiers", () => {
   const EXPECTED: Record<ExamTier, string[]> = {
-    school: ["foundation-course", "mh-sb-9", "mh-ssc-10", "cbse-10", "icse-10", "up-board-10", "spi", "aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9", "rimc", "homi-bhabha-6", "homi-bhabha-9"],
+    school: ["foundation-course", "mh-sb-9", "mh-ssc-10", "cbse-10", "icse-10", "up-board-10", "spi", "aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9", "rimc", "homi-bhabha-6", "homi-bhabha-9", "mh-scholarship-4", "mh-scholarship-5", "mh-scholarship-7", "mh-scholarship-8"],
     senior: [
       "nda",
       "mht-cet",
@@ -534,6 +583,7 @@ describe("exam tiers", () => {
       "rrb-ntpc-undergraduate",
       "capf-ac",
       "rpsc-ras",
+      "gate-cs",
     ],
   };
 

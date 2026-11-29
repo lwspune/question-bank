@@ -4,7 +4,9 @@
  * Service-role only: the page checks for a superadmin first.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { istDate, type DayWindow, type FunnelStudents, type SalesGrain, type SalesPeriodRow } from "./summary";
+import { unstable_cache } from "next/cache";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { isClosedWindow, istDate, type DayWindow, type FunnelStudents, type SalesGrain, type SalesPeriodRow } from "./summary";
 import { PAYWALL_GATES, type PaywallGate } from "@/lib/activity/clientEvents";
 import { isDeclineReason, withoutSameDayBuyers, type DeclineRow, type PassPurchaseDay } from "@/lib/billing/declineReasons";
 import { EXAM_REGISTRY, type ExamTier } from "@/lib/exam/examContext";
@@ -149,6 +151,29 @@ export async function loadFunnelStudents(admin: SupabaseClient, window: DayWindo
   if (error) throw new Error(`sales_funnel_students(${window.from}..${window.to}): ${error.message}`);
   const row = ((data ?? []) as { paywall_students: number; checkout_students: number }[])[0];
   return { paywallStudents: row?.paywall_students ?? 0, checkoutStudents: row?.checkout_students ?? 0 };
+}
+
+/**
+ * A closed window's counts (yesterday, the 7 days before, last month), kept for
+ * a day. The window's dates are the cache key, so the next IST day asks for a
+ * new window and never reads yesterday's copy. A failed read is not kept.
+ */
+const loadClosedFunnelRemembered = unstable_cache(
+  async (from: string | null, to: string): Promise<FunnelStudents> =>
+    loadFunnelStudents(createSupabaseAdminClient(), { from, to }),
+  ["sales-funnel-closed-v1"],
+  { revalidate: 86400 }
+);
+
+/** loadFunnelStudents, served from the cache when `window` ended before `today`. */
+export async function loadFunnelStudentsFor(
+  admin: SupabaseClient,
+  window: DayWindow,
+  today: string
+): Promise<FunnelStudents> {
+  return isClosedWindow(window, today)
+    ? loadClosedFunnelRemembered(window.from, window.to)
+    : loadFunnelStudents(admin, window);
 }
 
 /**

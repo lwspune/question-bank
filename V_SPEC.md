@@ -104,12 +104,38 @@ in `facts.ts`), on the same switch as Ask V's explanations. A concept answer
 does not use a free answer (owner, 2026-10-22): it answers a topic, not the
 question on the student's screen.
 
+**Two additions (2026-11-21).** A student asked "teach me vectors"; V linked
+334 questions, then said our notes did not match with the MHT-CET Vectors notes
+live, and 25 of 97 concept searches that month found nothing.
+- Between rungs 2 and 3: when 3+ words found nothing, the bank is searched again
+  with each word left out once, and only answers from the student's OWN exam
+  count (measured on the month's misses: the other exams' hits were junk). They
+  reach V as "close matches", to use only if they answer the question.
+- A whole chapter ("teach me X", "I am weak at X") is the `chapter_overview`
+  tool (`lib/chat/chapterOverview.ts`, rule 7c, same switch): the chapter's
+  notes parts in teaching order (`notesChapters.generated.ts`, written by
+  `npm run chat:notes-data`), so V maps the chapter, teaches the first part and
+  offers the rest one at a time. A chapter with no notes gives its subtopics.
+- With nothing found, V does not tell the student so; it just explains.
+- Signed in, `chapter_overview` starts from the student's own waiting mistakes
+  (the Fix list's, so V's count is /me's): it counts them by notes part, starts
+  at the part holding most, and gives the latest as the worked example with the
+  student's pick, so V can name the slip. Three "Teach me" buttons ask for it
+  (/me "Your weak spots", the mock result, V's own button); experiment
+  `v-teach-chapter`. Nobody had used the chapter teaching unprompted: 674
+  students had a day of 3+ misses in one chapter in 28 days, 4 asked V.
+
 ## 3. Standing decisions
 
 The owner's rulings, collected so a change does not quietly reverse one. Each
 is enforced in `facts.ts` or the tools; the date is when it was made.
 
 - **Students only.** Teacher and download questions were dropped from V (2026-10-15).
+- **V is told about every page (2026-11-24).** A page or tab a student can reach
+  gets a line in `NAV_FACTS` in the same branch, or a reason in `NOT_FOR_V`
+  (`tests/chat-nav-coverage.test.ts` fails on a page with neither). A page that
+  changes what it does updates its line too. V told a student "there is no
+  homework section" when Homework had been a tab for three weeks.
 - **Ask, never guess the exam.** "Class 12" alone is not an exam (2026-10-18).
 - **Answer only what was asked.** No unsolicited "try this one" or check-question
   in V's text (2026-10-22). Optional TAP BUTTONS under a reply are allowed
@@ -132,7 +158,8 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
 - **Cost is tracked, and cut only where quality cannot move (owner, 2026-10-23):**
   the fixed instructions sit in the 1-hour prompt cache (most cache writes
   came 5-60 minutes apart, after the 5-minute one had lapsed); a change is
-  tested on its own cases first (`--case`), the whole set once before merging.
+  tested on its own cases (`--case` or `--job`) before merging, and the whole
+  set runs once a week, on Thursday (owner, 2026-11-24; see section 4).
   Test runs are NOT batched: tried 2026-10-23, a batch's requests did not read
   the cache and the find cases cost 2.5x as much. Cost per answer is on
   `/dashboard/chat` and in `npm run v:cost`.
@@ -231,8 +258,15 @@ student has no results yet. So a `reflect` case tests that V reads the
 results, not what it says about them. `-- --case=<id start,...>`,
 `-- --job=find`, `-- --limit=N`, `-- --label="..."`, `-- --dry`. About
 $0.0005 a case, roughly $0.10 a run. In the week to 2026-10-22, test runs cost
-$0.31 and students' answers $0.16, so test spend is watched too: re-test a
-change on its own cases (`--case`), and run the whole set once, before merging.
+$0.31 and students' answers $0.16, so test spend is watched too: before
+merging, re-test a change on its own cases (`--case`, or `--job` for every job
+the change can move); the whole set runs once a week, on Thursday, and that run
+catches a regression in a job the change was not expected to touch.
+**Why (owner, 2026-11-24):** running the whole set before every merge made the
+test runs the spikes on the Anthropic Console. 26 Oct to 24 Nov: 4,283 cases
+replayed (16 passes through a ~250-case suite, up to 3 a day), about 91M of
+the month's 129M Haiku tokens and $2.54 against students' $1.53. Each case is
+about 20k input tokens, the same as a student's answer.
 
 **Checks** (`scripts/lib/vEval.ts`, spec `tests/v-eval.test.ts`): tools called
 or not, tappable links, wording that must or must not appear, length, plus
@@ -252,8 +286,8 @@ reads everything else from the stored row.
 
 1. Name the job and the cases that show the problem (add them if missing).
 2. Change `facts.ts` or a tool.
-3. `npm run v:eval -- --case=<ids>` (or `--job=<job>`) while working, then the
-   whole set once before merging.
+3. `npm run v:eval -- --case=<ids>` (or `--job=<job>`) while working and once
+   more before merging. Not the whole set: that is Thursday's run.
 4. Read the report: no case that passed before may now fail without a reason
    written down; mark the `judge` cases.
 5. Ship, and say in the commit which job and cases it moved.
@@ -278,6 +312,14 @@ reads everything else from the stored row.
    job, failures by kind (false not-found, ungrounded, wrong, refused something
    answerable, made-up apology), thumbs, and practice within 30 minutes of a
    reply. Read-only, free.
+1a. **Gap list:** `npm run v:denials` (2026-11-27): the week's replies where V
+   denied a feature or said it had no information about the product
+   (`scripts/lib/vDenials.ts`). Each real one is a fact V lacks: add it (a
+   `V_FACT` beside the code it describes where there is one, else
+   `facts.ts`) and make the message a case. About half the hits are true or
+   off-topic (a "no" to a pass length we do not sell, a physics "there is no
+   buoyancy"); read, do not count. On its first run it found 23 in 30 days,
+   ~11 of them real gaps.
 2. **New failures become cases** (`v:eval:seed`).
 2a. **Follow-up line:** `npm run v:followups`: the share of V's replies the
    student followed up within 30 minutes, a week at a time (repeat Ask V taps
@@ -448,3 +490,14 @@ reads everything else from the stored row.
   (expects no 7%) and bc8c0da3 expects "no CLAT" (live since 11-11); the
   other new failures pass on rerun (run 7ea48498, 5/5). Invented apologies
   ("correct my earlier reply") are rare since 11-08 but not gone: 2 in a week.
+- 2026-11-27: V knowledge gaps. A Practice Pass holder asked about the ₹300
+  /pricing showed them for Premium (their upgrade price); V said "PYQ Vault
+  has no ₹300 pass" and warned them not to pay anyone. In 30 days V had
+  denied or "had no information" about 8 real features. Shipped: rule 1a
+  (a fact V lacks is never a "no", save PASSES ON SALE and EXAMS), rule 6d (a
+  lower price is the student's own), THEIR PASS in the tail
+  (`lib/chat/ownPass.ts`, checkout's own upgrade price), and V_FACT sentences
+  beside the billing code (upgrade, Vault Points, invites, renewal), plus the
+  gap list (step 1a). 8 new cases; run b9750dc5 11/11 on the touched cases.
+  The replay cannot carry a student's pass, so the exact ₹300 was checked by
+  hand with a made-up Practice Pass: V quoted ₹300 and the same end date.

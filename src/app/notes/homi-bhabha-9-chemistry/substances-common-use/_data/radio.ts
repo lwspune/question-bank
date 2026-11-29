@@ -6,7 +6,7 @@ export const HB9_SU_RADIO_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A radioactive nucleus gives out alpha, beta or gamma radiation and changes its mass number and atomic number by fixed amounts; radioactive isotopes are used in medicine, industry, farming and reactors, and are dangerous when released.",
   whyItMatters:
-    "The most asked idea of the chapter: nine questions, one EASY, six MODERATE and two HARD. Five pair a radioactive isotope with its use (cobalt-60, phosphorus-32, arsenic-74, iridium-192, krypton-85), two are about alpha, beta and gamma rays (one is a decay sum), and two about reactors: India's first reactor and the isotopes released at Chernobyl.",
+    "The busiest page of the chapter: thirteen questions, two EASY, eight MODERATE and three HARD. Seven pair a radioactive isotope with its use (cobalt-60, phosphorus-32, arsenic-74, iridium-192, krypton-85, the isotope used in both industry and farming, and radiotherapy against tracers), three are about alpha, beta and gamma rays (two are decay sums), and three about reactors: India's first reactor, the isotopes released at Chernobyl, and the steps from uranium-235 to electricity.",
   concepts: [
     {
       kind: "formula" as const,

@@ -93,6 +93,13 @@ export const FUNNEL_EVENTS = [
   "checkout_failed",
   "checkout_dismissed",
   /**
+   * A payment failed inside Razorpay's checkout (2026-11-26); prop kind
+   * ("declined" | "timed_out" | "no_balance" | "other", lib/billing/paymentFailure).
+   * Fires before the step that ends the checkout (paid on a retry, or dismissed),
+   * so it is not one of the "exactly one" outcomes above.
+   */
+  "checkout_payment_failed",
+  /**
    * An account took its one free Word download (2026-10-04, migration 0131);
    * prop: kind ("paper" | "key"). The table is the lasting record; this is the
    * funnel count beside teacher_gate_shown.
@@ -244,6 +251,12 @@ export const FUNNEL_EVENTS = [
    * calculation game alone before that).
    */
   "play_link_click",
+  /**
+   * The header's Visuals button (2026-11-23, experiment notes-visuals); prop:
+   * from (the page's first path segment). Signed out included, so the
+   * gallery's reach is read here, its use in user_activity.
+   */
+  "visuals_link_click",
   /**
    * A /play game finished, signed in or not (components/play/report); props:
    * game (number_rain | word_groups | daily_word | launch | element_hunt |

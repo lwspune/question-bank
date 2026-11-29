@@ -6,7 +6,7 @@ export const HB9_MN_STATES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Matter exists as solid, liquid and gas, and also as plasma and the Bose-Einstein condensate; it changes from one state to another at fixed temperatures, and some solids, such as dry ice, turn straight into gas.",
   whyItMatters:
-    "Five questions in the bank, two EASY and three MODERATE. Two are about the properties of the states: how compressible oxygen is, and a match of liquid, gas, plasma and Bose-Einstein condensate. Three are about changes of state: the freezing point of mercury, and what happens to solid carbon dioxide at 1 atmosphere, asked in December 2021 and again in 2023-24.",
+    "Six questions in the bank, three EASY and three MODERATE. Two are about the properties of the states: how compressible oxygen is, and a match of liquid, gas, plasma and Bose-Einstein condensate. Four are about changes of state: the freezing point of mercury, what happens to solid carbon dioxide at 1 atmosphere (asked in December 2021 and again in 2023-24), and where the heat goes while ice melts at 0 °C.",
   concepts: [
     {
       kind: "reference" as const,

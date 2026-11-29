@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
-import { hasPipeTable } from "@/lib/chat/tableText";
+import { hasBlockContent } from "@/lib/chat/tableText";
 import MathText from "./MathText";
+import { inlineFractions } from "@/lib/chat/inlineMath";
+import { useKatexStylesheet } from "@/lib/chat/katexStylesheet";
 
 type Renderer = ComponentType<{ text: string; className?: string }>;
 let loaded: Renderer | null = null;
@@ -12,12 +14,15 @@ let loaded: Renderer | null = null;
  * drawn as a table. MathText knows nothing about tables and printed
  * "| Organism | Habitat |" as raw pipes. The table renderer (BlockText,
  * which also draws the maths) is fetched only when the text holds a table;
- * until it arrives, and for every text without one, this is MathText.
+ * until it arrives, and for every text without one, this is MathText. Fenced
+ * code needs it too (GATE CS, 2026-11-23): MathText would read `*p` as italics.
  */
 export default function MathBlockText({ text }: { text: string }) {
-  const table = hasPipeTable(text);
+  const table = hasBlockContent(text);
   // An initialiser, as in MathText: a component handed to useState directly would be called as one.
   const [Block, setBlock] = useState<Renderer | null>(() => loaded);
+  // BlockText draws its maths with KaTeX, loaded the same way, so it needs the same stylesheet (2026-11-27).
+  useKatexStylesheet(table);
   useEffect(() => {
     if (!table || Block) return;
     let live = true;
@@ -30,5 +35,5 @@ export default function MathBlockText({ text }: { text: string }) {
     };
   }, [table, Block]);
   if (!table || !Block) return <MathText text={text} />;
-  return <Block text={text} />;
+  return <Block text={inlineFractions(text)} />;
 }

@@ -484,6 +484,48 @@ export type Database = {
           },
         ]
       }
+      billing_alarm_sends: {
+        Row: {
+          alarm: string
+          ist_day: string
+          sent_at: string
+        }
+        Insert: {
+          alarm: string
+          ist_day: string
+          sent_at?: string
+        }
+        Update: {
+          alarm?: string
+          ist_day?: string
+          sent_at?: string
+        }
+        Relationships: []
+      }
+      billing_webhook_receipts: {
+        Row: {
+          event: string
+          id: number
+          provider: string
+          received_at: string
+          ref: string | null
+        }
+        Insert: {
+          event: string
+          id?: never
+          provider: string
+          received_at?: string
+          ref?: string | null
+        }
+        Update: {
+          event?: string
+          id?: never
+          provider?: string
+          received_at?: string
+          ref?: string | null
+        }
+        Relationships: []
+      }
       board_paper_downloads: {
         Row: {
           board_paper_id: string
@@ -775,6 +817,27 @@ export type Database = {
           },
         ]
       }
+      browse_paper_downloads: {
+        Row: {
+          created_at: string
+          ist_day: string
+          set_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ist_day?: string
+          set_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          ist_day?: string
+          set_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       chapters: {
         Row: {
           id: string
@@ -812,6 +875,7 @@ export type Database = {
           cache_write_1h_tokens: number | null
           cache_write_tokens: number | null
           conversation_id: string | null
+          country: string | null
           created_at: string
           event_type: string
           feedback: number | null
@@ -826,6 +890,7 @@ export type Database = {
           reply_to_id: string | null
           reply_to_step: number | null
           seen_at: string | null
+          site: string | null
           tokens_in: number | null
           tokens_out: number | null
           tool_calls: Json | null
@@ -840,6 +905,7 @@ export type Database = {
           cache_write_1h_tokens?: number | null
           cache_write_tokens?: number | null
           conversation_id?: string | null
+          country?: string | null
           created_at?: string
           event_type: string
           feedback?: number | null
@@ -854,6 +920,7 @@ export type Database = {
           reply_to_id?: string | null
           reply_to_step?: number | null
           seen_at?: string | null
+          site?: string | null
           tokens_in?: number | null
           tokens_out?: number | null
           tool_calls?: Json | null
@@ -868,6 +935,7 @@ export type Database = {
           cache_write_1h_tokens?: number | null
           cache_write_tokens?: number | null
           conversation_id?: string | null
+          country?: string | null
           created_at?: string
           event_type?: string
           feedback?: number | null
@@ -882,6 +950,7 @@ export type Database = {
           reply_to_id?: string | null
           reply_to_step?: number | null
           seen_at?: string | null
+          site?: string | null
           tokens_in?: number | null
           tokens_out?: number | null
           tool_calls?: Json | null
@@ -983,6 +1052,33 @@ export type Database = {
           name?: string | null
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      class_offer_answers: {
+        Row: {
+          answer: string | null
+          answered_at: string | null
+          more_at: string | null
+          offer: string
+          shown_at: string
+          user_id: string
+        }
+        Insert: {
+          answer?: string | null
+          answered_at?: string | null
+          more_at?: string | null
+          offer: string
+          shown_at?: string
+          user_id: string
+        }
+        Update: {
+          answer?: string | null
+          answered_at?: string | null
+          more_at?: string | null
+          offer?: string
+          shown_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -1497,6 +1593,271 @@ export type Database = {
           source?: string
           status?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      exam_room_answers: {
+        Row: {
+          correct: boolean
+          created_at: string
+          message_id: number
+          option_id: string
+          user_id: string
+        }
+        Insert: {
+          correct: boolean
+          created_at?: string
+          message_id: number
+          option_id: string
+          user_id: string
+        }
+        Update: {
+          correct?: boolean
+          created_at?: string
+          message_id?: number
+          option_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_room_answers_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "exam_room_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_room_answers_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "options"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_room_members: {
+        Row: {
+          display_name: string
+          exam_slug: string
+          joined_at: string
+          last_read_id: number
+          muted_until: string | null
+          notify: boolean
+          user_id: string
+        }
+        Insert: {
+          display_name: string
+          exam_slug: string
+          joined_at?: string
+          last_read_id?: number
+          muted_until?: string | null
+          notify?: boolean
+          user_id: string
+        }
+        Update: {
+          display_name?: string
+          exam_slug?: string
+          joined_at?: string
+          last_read_id?: number
+          muted_until?: string | null
+          notify?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_room_members_exam_slug_fkey"
+            columns: ["exam_slug"]
+            isOneToOne: false
+            referencedRelation: "exam_rooms"
+            referencedColumns: ["exam_slug"]
+          },
+        ]
+      }
+      exam_room_messages: {
+        Row: {
+          author_kind: string
+          body: string
+          created_at: string
+          display_name: string
+          exam_slug: string
+          hidden_at: string | null
+          hidden_reason: string | null
+          id: number
+          image_alt: string | null
+          image_path: string | null
+          pinned: boolean
+          question_id: string | null
+          reply_to: number | null
+          reviewed_at: string | null
+          system_event: string | null
+          user_id: string | null
+        }
+        Insert: {
+          author_kind: string
+          body: string
+          created_at?: string
+          display_name: string
+          exam_slug: string
+          hidden_at?: string | null
+          hidden_reason?: string | null
+          id?: never
+          image_alt?: string | null
+          image_path?: string | null
+          pinned?: boolean
+          question_id?: string | null
+          reply_to?: number | null
+          reviewed_at?: string | null
+          system_event?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          author_kind?: string
+          body?: string
+          created_at?: string
+          display_name?: string
+          exam_slug?: string
+          hidden_at?: string | null
+          hidden_reason?: string | null
+          id?: never
+          image_alt?: string | null
+          image_path?: string | null
+          pinned?: boolean
+          question_id?: string | null
+          reply_to?: number | null
+          reviewed_at?: string | null
+          system_event?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_room_messages_exam_slug_fkey"
+            columns: ["exam_slug"]
+            isOneToOne: false
+            referencedRelation: "exam_rooms"
+            referencedColumns: ["exam_slug"]
+          },
+          {
+            foreignKeyName: "exam_room_messages_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_room_messages_reply_to_fkey"
+            columns: ["reply_to"]
+            isOneToOne: false
+            referencedRelation: "exam_room_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_room_reactions: {
+        Row: {
+          created_at: string
+          message_id: number
+          reaction: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          message_id: number
+          reaction: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          message_id?: number
+          reaction?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_room_reactions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "exam_room_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_room_reports: {
+        Row: {
+          created_at: string
+          message_id: number
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          message_id: number
+          reason: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          message_id?: number
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_room_reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "exam_room_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_rooms: {
+        Row: {
+          created_at: string
+          exam_slug: string
+          open: boolean
+        }
+        Insert: {
+          created_at?: string
+          exam_slug: string
+          open?: boolean
+        }
+        Update: {
+          created_at?: string
+          exam_slug?: string
+          open?: boolean
+        }
+        Relationships: []
+      }
+      exam_sittings: {
+        Row: {
+          date: string
+          exam: string
+          label: string
+          official: boolean
+          sitting: string
+          source: string
+          source_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          date: string
+          exam: string
+          label: string
+          official?: boolean
+          sitting: string
+          source: string
+          source_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          date?: string
+          exam?: string
+          label?: string
+          official?: boolean
+          sitting?: string
+          source?: string
+          source_url?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -3636,6 +3997,47 @@ export type Database = {
           },
         ]
       }
+      question_board_answers: {
+        Row: {
+          answer: string
+          created_at: string
+          marks: number
+          model: string
+          question_id: string
+          solution_hash: string
+          tokens_in: number | null
+          tokens_out: number | null
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          marks: number
+          model: string
+          question_id: string
+          solution_hash: string
+          tokens_in?: number | null
+          tokens_out?: number | null
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          marks?: number
+          model?: string
+          question_id?: string
+          solution_hash?: string
+          tokens_in?: number | null
+          tokens_out?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_board_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       question_bookmarks: {
         Row: {
           created_at: string
@@ -4721,6 +5123,7 @@ export type Database = {
           mobile: string | null
           onboarded_at: string | null
           push_prompted_at: string | null
+          rooms_button_hidden_until: string | null
           signup_country: string | null
           stage: string | null
           target_exams: string[]
@@ -4754,6 +5157,7 @@ export type Database = {
           mobile?: string | null
           onboarded_at?: string | null
           push_prompted_at?: string | null
+          rooms_button_hidden_until?: string | null
           signup_country?: string | null
           stage?: string | null
           target_exams?: string[]
@@ -4787,6 +5191,7 @@ export type Database = {
           mobile?: string | null
           onboarded_at?: string | null
           push_prompted_at?: string | null
+          rooms_button_hidden_until?: string | null
           signup_country?: string | null
           stage?: string | null
           target_exams?: string[]
@@ -4872,6 +5277,21 @@ export type Database = {
           exams?: string[]
           shown_at?: string
           stage?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_clock: {
+        Row: {
+          last_at: string
+          user_id: string
+        }
+        Insert: {
+          last_at: string
+          user_id: string
+        }
+        Update: {
+          last_at?: string
           user_id?: string
         }
         Relationships: []
@@ -5087,6 +5507,36 @@ export type Database = {
           items?: Json
           starts_on?: string
           subject?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      study_time: {
+        Row: {
+          chapter_id: string | null
+          day: string
+          id: number
+          kind: string
+          secs: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          chapter_id?: string | null
+          day: string
+          id?: never
+          kind: string
+          secs?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string | null
+          day?: string
+          id?: never
+          kind?: string
+          secs?: number
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -5847,6 +6297,7 @@ export type Database = {
     }
     Functions: {
       activate_practice_trial: { Args: never; Returns: Json }
+      add_study_time: { Args: { p_items: Json }; Returns: number }
       answer_grade_commit: {
         Args: {
           p_grades: Json
@@ -5910,6 +6361,35 @@ export type Database = {
           mobile: string
           name: string
           stage: string
+        }[]
+      }
+      exam_room_audience: {
+        Args: never
+        Returns: {
+          exam_slug: string
+        }[]
+      }
+      exam_room_reaction_counts: {
+        Args: {
+          p_exam_slug: string
+          p_message_ids: number[]
+          p_user_id: string
+        }
+        Returns: {
+          message_id: number
+          mine: boolean
+          n: number
+          reaction: string
+        }[]
+      }
+      exam_room_summaries: {
+        Args: { p_user_id: string }
+        Returns: {
+          exam_slug: string
+          last_at: string
+          last_body: string
+          last_name: string
+          unread: number
         }[]
       }
       fix_points_readout: {
@@ -6028,6 +6508,18 @@ export type Database = {
       }
       get_own_practice_evidence: { Args: never; Returns: Json }
       get_own_progress_card: { Args: { p_exam_id: string }; Returns: Json }
+      get_own_study_time: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          chapter: string
+          chapter_id: string
+          day: string
+          exam_id: string
+          kind: string
+          secs: number
+          subject: string
+        }[]
+      }
       get_own_week_study_days: {
         Args: {
           p_min_answers: number
@@ -6094,6 +6586,18 @@ export type Database = {
           p_user_id: string
         }
         Returns: number
+      }
+      get_study_time: {
+        Args: { p_from: string; p_to: string; p_user_id: string }
+        Returns: {
+          chapter: string
+          chapter_id: string
+          day: string
+          exam_id: string
+          kind: string
+          secs: number
+          subject: string
+        }[]
       }
       get_subtopic_facets: {
         Args: {
@@ -6205,6 +6709,19 @@ export type Database = {
           last_at: string
         }[]
       }
+      post_exam_room_daily: {
+        Args: {
+          p_body: string
+          p_exam_slug: string
+          p_question_id: string
+          p_user_id?: string
+        }
+        Returns: number
+      }
+      post_exam_room_daily_if_missing: {
+        Args: { p_body: string; p_exam_slug: string; p_question_id: string }
+        Returns: number
+      }
       public_pyq_year_counts: {
         Args: never
         Returns: {
@@ -6235,6 +6752,18 @@ export type Database = {
       rate_limit_increment: {
         Args: { p_bucket: string; p_window_start: string }
         Returns: number
+      }
+      record_class_offer_yes: {
+        Args: {
+          p_city: string
+          p_exam_slug: string
+          p_is_pune: boolean
+          p_mobile: string
+          p_name: string
+          p_offer: string
+          p_user_id: string
+        }
+        Returns: undefined
       }
       record_quiz_lead: {
         Args: {

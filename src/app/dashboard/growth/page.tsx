@@ -33,6 +33,7 @@ import {
   PRICE_BASELINE_WEEKLY_REVENUE,
   ANSWER_LIMIT_RETURN_BASELINE_PCT,
   ANSWER_LIMIT_RETURN_MAX_DROP,
+  SIGNED_OUT_SIGNUPS_PER_100_BASELINE,
   STARTER_KEEP_PCT,
   CHIPS_KEEP_PCT,
   FORMULA_PAGES_INDEXED_KEEP,
@@ -70,6 +71,15 @@ import {
   V_STEP_CHIPS_TAP_KEEP_PCT,
   V_DAY_REPEAT_KEEP_PCT,
   V_DAY_NEXT_STEP_KEEP_PCT,
+  V_GIFT_OPEN_KEEP_PCT,
+  STUDY_NEXT_TAP_KEEP_PCT,
+  STUDY_NEXT_TIME_KEEP_PCT,
+  V_EXAM_COUNTDOWN_KEEP_PCT,
+  V_CHECKIN_ANSWER_KEEP_PCT,
+  V_CHECKIN_PRACTISE_KEEP_PCT,
+  V_TEACH_CHAPTER_ON_KEEP_PCT,
+  V_TEACH_CHAPTER_TAP_KEEP_PCT,
+  V_LEARN_FIRST_OPEN_KEEP_PCT,
   V_STEP_CHIPS_YES_KEEP_PCT,
   V_STEPS_FINISH_KEEP_PCT,
   SCORE_PLAN_DRILL_KEEP_PCT,
@@ -112,7 +122,14 @@ import {
   TUTOR_STUDENT_YES_KEEP,
   TUTOR_PRICE_MIN_ANSWERS,
   CLASS_LEADS_PUNE_KEEP,
+  ME_CLASS_OFFER_YES_KEEP_PCT,
   PLAY_PLAYERS_MIN,
+  NOTES_VISUALS_OPENERS_KEEP,
+  NOTES_VISUALS_PRACTISE_PCT,
+  PARTNER_COURSE_TAPPERS_KEEP,
+  EXAM_ROOMS_JOINERS_KEEP,
+  EXAM_ROOMS_RETURN_LIFT,
+  EXAM_ROOMS_MESSAGES_PER_DAY,
   WHY_NOT_BUY_LEAD_PCT,
   WHY_NOT_BUY_MIN_ANSWERS,
   PARENT_PAY_KEEP,
@@ -974,8 +991,16 @@ export default async function GrowthPage() {
             <Link href="/dashboard/classes" className="underline underline-offset-2 hover:text-foreground">
               Class leads
             </Link>
-            : keep the header Classes button if {CLASS_LEADS_PUNE_KEEP}+ Pune leads come in; otherwise link the form
-            only from Pune-facing pages.
+            : keep the Classes link (in the avatar menu since 2026-11-23) if {CLASS_LEADS_PUNE_KEEP}+ Pune leads come
+            in; otherwise link the form only from Pune-facing pages.
+          </p>
+        );
+      case "me-class-offer":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with{" "}
+            <code>scripts/classes/me-offer-readout.sql</code>: per card, keep it if {ME_CLASS_OFFER_YES_KEEP_PCT}%+ of
+            the students who saw it say Yes with a number, or it brings 3+ Pune leads.
           </p>
         );
       case "play-games":
@@ -987,6 +1012,30 @@ export default async function GrowthPage() {
             </Link>
             : once {PLAY_PLAYERS_MIN}+ signed-in students have played, keep the header Play button if their study days
             after the first round hold up and a quarter play on 2+ days.
+          </p>
+        );
+      case "notes-visuals":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/gallery/readout.sql</code>:
+            keep the header Visuals button if {NOTES_VISUALS_OPENERS_KEEP}+ signed-in students open a visual and{" "}
+            {NOTES_VISUALS_PRACTISE_PCT}%+ of them tap Practise 3 questions.
+          </p>
+        );
+      case "partner-courses":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with{" "}
+            <code>scripts/partner-courses/readout.sql</code>: take the courses to Defence Mania as a deal if{" "}
+            {PARTNER_COURSE_TAPPERS_KEEP}+ different students tap one; otherwise take the course shelves down.
+          </p>
+        );
+      case "exam-rooms":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/rooms/readout.sql</code>: keep
+            the rooms if {EXAM_ROOMS_JOINERS_KEEP}+ students join, joiners come back on {EXAM_ROOMS_RETURN_LIFT}x+ the days
+            of matched non-joiners, and the 3 busiest rooms average {EXAM_ROOMS_MESSAGES_PER_DAY}+ student message a day.
           </p>
         );
       case "practice-trial":
@@ -1066,6 +1115,52 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/day-card-readout.sql: keep it if{" "}
             {V_DAY_REPEAT_KEEP_PCT}%+ of the students shown it see it on 2+ days (before: 7 of 31 for How&apos;s my progress) and{" "}
             {V_DAY_NEXT_STEP_KEEP_PCT}%+ of showings lead to a tap that day.
+          </p>
+        );
+      case "v-checkin":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/checkin-readout.sql: keep it if{" "}
+            {V_CHECKIN_ANSWER_KEEP_PCT}%+ of the students asked tap an answer and {V_CHECKIN_PRACTISE_KEEP_PCT}%+ of showings are
+            followed by practice that day (the card it replaces: 7 of 10).
+          </p>
+        );
+      case "v-teach-chapter":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/teach-chapter-readout.sql: keep a
+            place if {V_TEACH_CHAPTER_TAP_KEEP_PCT}%+ of the students shown its button tap it, and the idea if{" "}
+            {V_TEACH_CHAPTER_ON_KEEP_PCT}%+ of the chapters taught from a tap get a second message from the student.
+          </p>
+        );
+      case "v-learn-first":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/learn-first-readout.sql: keep Learn
+            first if {V_LEARN_FIRST_OPEN_KEEP_PCT}%+ of the Learn maps V shows lead to a lesson opened from the map.
+          </p>
+        );
+      case "v-exam-countdown":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/exam-countdown-readout.sql: keep
+            it if {V_EXAM_COUNTDOWN_KEEP_PCT}%+ of the days it shows lead to a start from the card that day (before: 3 of 86 showings, 3.5%).
+          </p>
+        );
+      case "v-gift":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/gift-readout.sql: keep it if{" "}
+            {V_GIFT_OPEN_KEEP_PCT}%+ of the students shown the gift box open it. Trials activated and passes bought with points
+            are reported beside it.
+          </p>
+        );
+      case "study-time-card":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/study-time/readout.sql: keep the
+            suggestion if {STUDY_NEXT_TAP_KEEP_PCT}%+ of the students shown one tap it and {STUDY_NEXT_TIME_KEEP_PCT}%+ of shown
+            suggestions get 10+ minutes on that chapter within 7 days.
           </p>
         );
       case "v-step-chips":
@@ -1225,6 +1320,13 @@ export default async function GrowthPage() {
             <ReadingsList metric="answer-limit-students" />
             <ReadingsList metric="answer-limit-return" />
           </div>
+        );
+      case "signed-out-answers":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand, first at 14 days, then on {fmtDate(checkOn(e.liveSince))}: keep 5 free answers signed out if
+            signups per 100 India visitors stay at or above {SIGNED_OUT_SIGNUPS_PER_100_BASELINE}.
+          </p>
         );
       case "indexing": {
         const v = indexingView(READINGS["google-indexed"].entries);

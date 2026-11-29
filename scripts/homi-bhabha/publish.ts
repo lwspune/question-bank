@@ -16,7 +16,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { join } from "node:path";
-import { EXAMS, PAPERS, examIdOf, expectedCount, type Paper } from "./config";
+import { EXAMS, PAPERS, examIdOf, expectedRows, type Paper } from "./config";
 import { buildPaperRows } from "./rows";
 
 async function main() {
@@ -35,7 +35,7 @@ async function main() {
   let total = 0;
   let notPublic = 0;
   for (const p of papers) {
-    const expected = p.format === "written" ? buildPaperRows(p).parsed.length : expectedCount(p);
+    const expected = p.format === "written" ? buildPaperRows(p).parsed.length : expectedRows(p);
     const { data: rows, error } = await client
       .from("questions")
       .select("id, question_number, solution, cancelled_note, visibility")

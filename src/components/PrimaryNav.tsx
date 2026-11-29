@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import QuietLink from "@/components/QuietLink";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { BookMarked, BookOpen, CalendarDays, Compass, FileText, Library, NotebookPen, Target, Timer } from "lucide-react";
+import { BookMarked, BookOpen, Compass, FileText, Flame, Library, NotebookPen, Target, Timer } from "lucide-react";
+import { MOST_ASKED } from "@/lib/homework/links";
 import { getActiveTab, type ActiveTab } from "@/lib/exam/examContext";
 import { FIX_TAB_HREF, type FifthTab } from "@/lib/nav/fifthTab";
 
@@ -32,6 +34,8 @@ type Tab = {
   Icon: typeof BookOpen;
   /** False for a page built fresh per student, so it is not loaded on every page view. */
   prefetch?: false;
+  /** Fetched on touch, hover or focus only (QuietLink): a page built fresh per visit. */
+  quiet?: true;
 };
 
 export default function PrimaryNav({
@@ -48,14 +52,19 @@ export default function PrimaryNav({
   const active = getActiveTab(pathname);
 
   const tabs: Tab[] = [
-    { id: "bank", label: "PYQs", href: bankHref, Icon: Compass },
+    // Quiet since 2026-11-28: with an exam chosen this is /browse?examId=...,
+    // a live render every time, and prefetching it from every page view made
+    // /browse a quarter of all function calls (tests/browse-quiet-links).
+    { id: "bank", label: "PYQs", href: bankHref, Icon: Compass, quiet: true },
     // Guides left this nav for the avatar menu at every width (owner,
     // 2026-11-18): the tabs ran under Ebooks, Classes and Play on a ~1000 px
     // smart board. Signed-out readers reach it from the Footer, as on a phone.
     { id: "notes", label: "Notes", href: notesHref, Icon: NotebookPen },
     // Homework took Learn's place at every width (owner, 2026-11-04); Learn is
     // in the account menu. See lib/nav/mobileTabs.
-    { id: "homework", label: "Homework", href: homeworkHref, Icon: CalendarDays },
+    // "Most Asked" since 2026-11-24 (owner): the section leads with each
+    // chapter's Top 10 PYQs, hence the Top 10 tab's flame.
+    { id: "homework", label: MOST_ASKED, href: homeworkHref, Icon: Flame },
     // Mocks — always visible, like Board. It used to be gated on the active
     // exam's `hasMocks`, which hid a working page for 11 of 13 exam states.
     // mockHref is the exam's own catalogue when it has mocks, else /mock, which
@@ -74,7 +83,7 @@ export default function PrimaryNav({
       ? [
           {
             id: "books" as const,
-            // "Book editor", not "Books": the public store's button is "Ebooks".
+            // "Book editor", not "Books": the public store's button is "Store".
             label: "Book editor",
             href: "/books",
             Icon: BookMarked,
@@ -105,13 +114,14 @@ export default function PrimaryNav({
       aria-label="Primary"
       className="hidden min-w-0 shrink items-center gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:flex [&::-webkit-scrollbar]:hidden"
     >
-      {tabs.map(({ id, label, href, Icon, prefetch }) => {
+      {tabs.map(({ id, label, href, Icon, prefetch, quiet }) => {
         const isActive = active === id;
+        const TabLink = quiet ? QuietLink : Link;
         return (
-          <Link
+          <TabLink
             key={id}
             href={href}
-            prefetch={prefetch}
+            prefetch={quiet ? undefined : prefetch}
             aria-current={isActive ? "page" : undefined}
             aria-label={label}
             className={
@@ -132,7 +142,7 @@ export default function PrimaryNav({
                 there is room (2026-11-18). */}
             <Icon className="hidden h-3.5 w-3.5 shrink-0 2xl:block" aria-hidden />
             <span>{label}</span>
-          </Link>
+          </TabLink>
         );
       })}
     </nav>

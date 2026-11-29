@@ -6,7 +6,7 @@ export const HB9_AB_REACTIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A dilute acid with an active metal gives a salt and hydrogen gas; metal oxides are basic and non-metal oxides acidic; and an acid with a base gives a salt and water, which is neutralisation.",
   whyItMatters:
-    "Six questions in the bank, two EASY and four MODERATE. Three are about acids with metals and oxides (zinc in dilute sulphuric acid, a magnesium ribbon lifted by bubbles, a Venn diagram of acidic, basic, amphoteric and neutral oxides), and three are about neutralisation (an antacid, citric acid with baking soda, and a graph of pH as acid is added to an alkali).",
+    "Seven questions in the bank, three EASY and four MODERATE. Three are about acids with metals and oxides (zinc in dilute sulphuric acid, a magnesium ribbon lifted by bubbles, a Venn diagram of acidic, basic, amphoteric and neutral oxides), and three are about neutralisation (an antacid, citric acid with baking soda, and a graph of pH as acid is added to an alkali). The 2026 paper adds a salt that fizzes with dilute hydrochloric acid: a carbonate or hydrogen carbonate.",
   concepts: [
     {
       kind: "reference" as const,

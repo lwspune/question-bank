@@ -313,6 +313,30 @@ async function main() {
         // Read by hand: surface_viewed v_day by student and day, taps, drill starts from v_day.
         line = "by hand: scripts/chat/day-card-readout.sql (v_day showings on 2+ days, drill starts from v_day)";
         break;
+      case "v-teach-chapter":
+        // Read by hand: teach_chapter shown/tap per place, and second messages in the chats a tap opened.
+        line = "by hand: scripts/chat/teach-chapter-readout.sql (tap rate per place, second message after a tap)";
+        break;
+      case "v-learn-first":
+        // Read by hand: Learn maps shown in V, and how many led to a lesson opened (2026-11-22).
+        line = "by hand: scripts/chat/learn-first-readout.sql (lessons opened per Learn map shown)";
+        break;
+      case "v-checkin":
+        // Read by hand: v_checkin steps, and practice the same day after the question.
+        line = "by hand: scripts/chat/checkin-readout.sql (answer rate, practice that day)";
+        break;
+      case "v-exam-countdown":
+        // Read by hand: v_day rows with metadata.exam, and starts from the card the same day.
+        line = "by hand: scripts/chat/exam-countdown-readout.sql (starts from the card on countdown days)";
+        break;
+      case "v-gift":
+        // Read by hand: surface_viewed v_gift steps (badge, shown, open, activate, pricing) by gift.
+        line = "by hand: scripts/chat/gift-readout.sql (share of students shown the box who open it)";
+        break;
+      case "study-time-card":
+        // Read by hand: surface_viewed study_time steps, and study_time on each suggested chapter in the 7 days after.
+        line = "by hand: scripts/study-time/readout.sql (suggestion taps, and suggested chapters given 10+ min in 7 days)";
+        break;
       case "v-step-chips":
         // Read by hand: step_by_step rows coded tap/explain/reply against stepped explanations, and Yes on Explain replies.
         line = "by hand: chat_interactions step_by_step (tap, explain, reply) and understood on Explain replies";
@@ -361,9 +385,21 @@ async function main() {
         // Read by hand: class_interest leads (migration 0265), Pune vs other, on /dashboard/classes.
         line = "by hand: /dashboard/classes (class_interest, Pune leads in 4 weeks)";
         break;
+      case "me-class-offer":
+        // Read by hand: class_offer_answers (migration 0281) seen / Know more / Yes / No per card.
+        line = "by hand: scripts/classes/me-offer-readout.sql";
+        break;
       case "play-games":
         // Read by hand: play_round rows (migration 0267), players' study days before vs after the first round.
         line = "by hand: scripts/play/readout.sql + Vercel play_link_click / play_round_end";
+        break;
+      case "notes-visuals":
+        // Read by hand: surface_viewed rows with surface visuals (page, open, practise, notes).
+        line = "by hand: scripts/gallery/readout.sql + Vercel visuals_link_click";
+        break;
+      case "partner-courses":
+        // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
+        line = "by hand: scripts/partner-courses/readout.sql";
         break;
       case "practice-trial":
         // Read by hand: offers, activations and purchases after the 7-day trial (migration 0273).
@@ -372,6 +408,14 @@ async function main() {
       case "v-follow-up-loop":
         // Read by hand: v_followups against Ask V explanations (migration 0250, V_LEARNING_LOOP.md step 2).
         line = "by hand: npm run v:learning";
+        break;
+      case "exam-rooms":
+        // Read by hand: joiners, their return days vs matched non-joiners, messages a day (migration 0289).
+        line = "by hand: scripts/rooms/readout.sql";
+        break;
+      case "signed-out-answers":
+        // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
+        line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";
         break;
       default: {
         // A new readout must be added here; this fails the typecheck until it is.

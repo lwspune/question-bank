@@ -73,6 +73,7 @@ import {
 import type { ToolCallLog } from "@/lib/chat/anthropic";
 import { parseAskedQuestion } from "@/lib/chat/questionTools";
 import { parseFollowsUp } from "@/lib/chat/followUp";
+import type { VLesson } from "@/lib/chat/lesson";
 import { notesPageOf, notesRefKey, parseNotesItemRef } from "@/lib/chat/notesItem";
 import { isExplanation } from "@/lib/chat/understood";
 import { fileVSolutionReport } from "@/lib/reports/fileVReport";
@@ -85,6 +86,8 @@ import { loadPaperRepeats } from "@/lib/chat/paperRepeatsServer";
 import { explainedQuestionId } from "@/lib/chat/solutionFigure";
 import { loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
 import { conceptSources } from "@/lib/chat/conceptSearchServer";
+import { buildChapterMissDeps } from "@/lib/chat/chapterMissesServer";
+import { learnLinkForQuestion, learnLoader } from "@/lib/chat/learnServer";
 import { revealedToday, spendVReveal } from "@/lib/chat/questionReveal";
 import { weakFromPerformance, type PlanDeps } from "@/lib/chat/weekPlan";
 import { loadCurrentPlan, loadPlanActivity, saveStudyPlan } from "@/lib/chat/weekPlanServer";
@@ -97,6 +100,7 @@ import { planSiteForHost } from "@/lib/sites/intl";
 import { loadEntitlements } from "@/lib/entitlements/query";
 import { readCountry } from "@/lib/acquisition/country";
 import type { Performance } from "@/lib/performance/compute";
+import { loadExamCalendar } from "@/lib/exam/calendarQuery";
 
 // One AI answer can take two model calls (a chapter search, then the reply).
 export const maxDuration = 30;
@@ -146,6 +150,8 @@ function buildQuestionToolDeps(
     reportSolution: (id, issue) => fileVSolutionReport(createSupabaseAdminClient(), id, issue),
     // "How many of this paper were repeated?" reads the paper on the student's page (2026-11-16).
     loadPaperRepeats: () => loadPaperRepeats(anon, pagePath),
+    // After an explanation, the Learn lesson behind it where Learn teaches it (2026-11-22).
+    learnFor: (q) => learnLinkForQuestion(q),
   };
 }
 
@@ -168,6 +174,7 @@ function buildPlanDeps(
       const p = await getOwnProfile(db, userId);
       return { targetExams: p.targetExams, examDate: p.examDate, weeklyGoal: p.weeklyGoal };
     },
+    loadCalendar: loadExamCalendar,
     saveExamDate: (date) => updateOwnProfile(db, userId, { examDate: date }),
     loadWeak: async (examName) => {
       const perf = await loadProgress();
@@ -257,6 +264,8 @@ export async function POST(request: NextRequest) {
             userId,
             conversationId: isConversationId(raw.conversationId) ? raw.conversationId : null,
             pagePath: cleanPagePath(raw.pagePath),
+            site,
+            country,
           });
         }
         const line = hourlyLimitLine(outcome.limit, rl.retryAfter);
@@ -313,6 +322,8 @@ export async function POST(request: NextRequest) {
         ...(calm ? { reply: { text: calm, source: "fallback" as const } } : {}),
         conversationId,
         pagePath,
+        site,
+        country,
       });
       return NextResponse.json(
         calm
@@ -332,6 +343,8 @@ export async function POST(request: NextRequest) {
         reply: { text: SIGN_IN_TO_ASK_REPLY, source: "fallback" },
         conversationId,
         pagePath,
+        site,
+        country,
       });
       return NextResponse.json(
         { ok: true, reply: SIGN_IN_TO_ASK_REPLY, links: [], id, source: "fallback", signInRequired: true },
@@ -354,6 +367,8 @@ export async function POST(request: NextRequest) {
     let planShown = false;
     // Set when the plan tools answered from the board path: the chat window shows the path card.
     let pathShown = false;
+    // Set when chapter_overview ran: the window draws the lesson's map card, question to try and buttons.
+    let lesson: VLesson | null = null;
     let recorded: {
       text: string;
       source: "ai" | "ai_failed" | "fallback";
@@ -380,6 +395,8 @@ export async function POST(request: NextRequest) {
             country,
             signedIn: ownId !== null,
             profileExamSlugs: profile?.examSlugs ?? [],
+            // Their own pass and upgrade price (2026-11-27): V called a ₹300 upgrade price a payment outside the site.
+            loadOwnPasses: ownId ? () => loadEntitlements(admin, ownId) : null,
             language: profile?.language ?? null,
             saveLanguage: ownId ? (lang) => saveVLanguage(ownId, lang) : null,
             question: asked,
@@ -396,6 +413,14 @@ export async function POST(request: NextRequest) {
               : null,
             // Concepts read PUBLIC model answers with the anon client, and the notes (V_SPEC.md step 2).
             concepts: settings.explainEnabled ? conceptSources(createSupabaseAnonClient()) : null,
+            // chapter_overview starts from the student's own waiting mistakes, read with their login (2026-11-21).
+            chapterMisses:
+              ownId && settings.explainEnabled
+                ? buildChapterMissDeps(createSupabaseServerClient(), createSupabaseAnonClient(), ownId, site === "intl")
+                : null,
+            onLesson: settings.explainEnabled ? (l) => (lesson = l) : null,
+            // Learn's lessons first wherever Learn teaches the chapter; progress through the student's own login (2026-11-22).
+            loadLearn: settings.explainEnabled ? learnLoader(ownId ? createSupabaseServerClient() : null) : null,
             // The student's own login does the reading (get_own_performance): no id is passed to the database.
             loadOwnProgress: ownId ? () => ownProgress(ownId) : undefined,
             planEnabled: settings.planEnabled,
@@ -463,6 +488,8 @@ export async function POST(request: NextRequest) {
       reply: recorded,
       conversationId,
       pagePath,
+      site,
+      country,
       askedQuestionId: asked?.id ?? null,
       askedNotesItem,
       replyToId: replyTarget?.id ?? null,
@@ -500,6 +527,7 @@ export async function POST(request: NextRequest) {
             ...(matchQuestionId ? { matchQuestionId } : {}),
             ...(planShown ? { planShown: true } : {}),
             ...(pathShown ? { pathShown: true } : {}),
+            ...(lesson ? { lesson } : {}),
             // An explanation asks "Did you understand?" under it (0182).
             explained: isExplanation(recorded.toolCalls, message, askedNotesItem),
             ...(solutionFigure ? { solutionFigure } : {}),

@@ -35,6 +35,7 @@ Marathi booklet of the same paper. Every URL below is under
 | `hb-6-2021-dec` | 16 Dec 2021 (online) | `2022/01/6th-eng-med-16th-dec-2021-revised-answerkey-.pdf` | **none posted** | same |
 | `hb-9-2024` | 30 Nov 2024 | `2024/12/Revised-9th-English_1511_1824Hrs.pdf` | `2024/12/Revised-9th-Marathi_1511_1824Hrs.pdf` | `2024/12/UPDATED-ANSWER-KEY-IX-ENG-MAR.pdf` |
 | `hb-6-2024` | 30 Nov 2024 | `2024/12/Revised-6th-English_1511_1500Hrs.pdf` | `2024/12/Revised-6th-Marathi_1511_1500Hrs.pdf` | `2024/12/ANSWER-KEY-VI-ENGLISH-MARATHI-WITH-WATERMARK.pdf` |
+| `hb-9-2026` | 28 Nov 2026 | none online: a student's phone scan of the printed booklet (owner, 2026-11-28), `ix-2026-en-original-scan.pdf` | none | not posted yet |
 
 `2021/02/Updated-answer-key-DHBBC20-21-9th-english.pdf` is the same file as the
 January 2021 paper (identical bytes).
@@ -126,11 +127,59 @@ re-uploads a committed row's figure. Show the owner a before/after sheet first.
   figure of 2010, 2017 and 2018 except the three below.
 - `redrawn`: `redrawn/<id>/qNNN.png` from `redraw.py`, only where the print
   settles every value: 2018 Q10 (velocity-time graph), Q21 and Q72 (Venns).
-  2017 Q11 reads fine cleaned; 2017 Q75's stigma branches are too small to
-  count for certain, so it is not redrawn.
+  2017 Q75's stigma branches are too small to count for certain, so it is not
+  redrawn.
+
+**Review of all 96 figures, 2026-11-22** (owner: "redraw wherever not clear
+or hand drawn"). 33 more redrawn, one per function in
+`redraw_<paper>.py` (shared helpers `redraw_lib.py`; `redraw.py [paper]
+[--q=N,..]` draws them all): 2010 Q3 Q7 Q9 Q16 Q25 Q29 Q34 Q36 Q81; 2017 Q11
+Q43; 2018 Q9 Q12 Q15 Q19 Q23 Q49; 2021-jan Q8 Q9 Q13 Q22 Q23 Q25 Q30 Q36 Q66
+Q72; 2021-nov Q11 Q19 Q23; 2021-dec Q7 Q19 Q23. 2021-jan Q89 (a pistil
+drawing) was only darkened, by `clean.py` (the tone curve above, now in the
+repo). Rulings:
+- **Read the 300 dpi render of the PDF, never the stored crop**, and copy only
+  what it shows; each function's docstring names what it copies.
+- **Kept as scanned:** drawings of organisms, organs, cells and apparatus
+  (redrawing them invents detail), figures already typeset (2023 cleaned or
+  redrawn, 2024 MSTA's own artwork), and two where the print cannot be
+  settled: 2017 Q3 (which way each hand-lettered INFRASTRUCTURE glyph is
+  flipped IS the question) and 2017 Q7 (non-standard circuit symbols).
+- **English labels only** (owner): the 2021-jan figures print Marathi beside
+  the English; a Marathi edition needs its own figures.
+- **Option pictures numbered (1)-(4) are lettered (A)-(D)** where the options
+  read "Figure (A)" (owner): 2010 Q3, Q29. 2010 Q29's figure also repeated the
+  stem's sentence; left out. 2010 Q34's "Nonmentals" misprint is spelled
+  "Nonmetals".
+- **Where a hand drawing contradicts its own labels, the labels win:**
+  2021-jan Q23 marks Y's period as T/2 of X's, so Y is drawn at exactly that.
+- Meters whose naming is the question (2018 Q19) stay unlettered dials.
 
 ## Key notes per paper
 
+- `hb-9-2026`: **a phone scan of the printed booklet**, from a student who sat it
+  (owner, 2026-11-28). `ix-2026-en.pdf` is the original scan with pages 1 and 10
+  turned upright (PDF /Rotate only). **The cover carries that student's seat
+  number: page 1 is never rendered or used.** Ignore the pen ticks (Q27, Q28,
+  Q72, Q74, Q78). The booklet prints section headings (Physics 1-30, Chemistry
+  31-60, Biology 61-90, Current Affairs 91-100), but subjects follow the topic
+  as on every other paper: Q43 (Kelvin) is Physics > Heat, Q63 (CPR) and Q72
+  (disaster management) are General Science. **No MSTA key yet**: two blind
+  passes agreed 100/100 (HIGH 86/86), and every answer below HIGH was ruled by
+  hand (`data/hb-9-2026.adjudicated.json`). Check against MSTA's key when it
+  is posted (`config.ts` `key`, then `keycheck.ts`, `correct-in-place.ts`).
+  Notice + grace: Q36 (no option fits: X's atomic number comes out 87), Q62
+  (B and C both pyrimidine pairs), Q71 (salivation is also a medulla function,
+  no option lists 3, 4, 5), Q89 (misprinted names; literal Polycarpus is a
+  plant). **Q11 is 2024 Q10 word for word**, so the bank keeps one row: config
+  `repeats` names it, `expectedRows` counts 99, and the mock serves the 2024 row
+  at slot 11 (`scripts/mocks/homiBhabhaSittings.ts`). **All 14 figures
+  redrawn** (`redraw_2026.py`, owner: "redraw all"), including the Q88 heart and the
+  Q15 spectrum, both TRACED from a 600 dpi render of the print (owner asked
+  for a closer look: a first schematic heart dropped the chambers and valves),
+  and Q47, whose rod arrows now reach the rods (the print's stop at the
+  beaker wall). Q21's lines are drawn at the 15°, 30°, 45° and 60° the stem
+  states; the print draws them only roughly there.
 - `hb-9-2023`: **the only copy is Neev IIT-Medical's re-typing** (owner
   exception, 2026-11-19; provenance stays here and in config, never on a
   student's screen). Two columns, their branding on every page, and two traps:

@@ -12,8 +12,11 @@
 import type { Surface } from "./views";
 import type { DownloadBox, NotesDrillLink, PaywallGate, RepeatLineFrom, VIEW_BROWSERS } from "./clientEvents";
 import type { DeclineReason } from "@/lib/billing/declineReasons";
+import type { FailureKind } from "@/lib/billing/paymentFailure";
 import type { ChapterFixFrom } from "@/lib/drill/from";
 import type { StartNextFrom } from "@/lib/me/startNext";
+import type { TeachChapterFrom } from "@/lib/chat/teachChapter";
+import type { VisitReport } from "@/lib/learn/visit";
 
 const ENDPOINT = "/api/activity/event";
 const sent = new Set<string>();
@@ -42,11 +45,43 @@ export type ClientEvent =
       from: StartNextFrom;
     }
   | {
+      /** Home's Study time card seen, or This week opened (lib/studyTime/report). */
+      kind: "surface_viewed";
+      surface: "study_time";
+      action: "seen" | "week";
+    }
+  | {
+      /** The Study time card's suggestion shown or tapped, with its chapter. */
+      kind: "surface_viewed";
+      surface: "study_time";
+      action: "next_shown" | "next_tap";
+      chapterId: string;
+    }
+  | {
+      /** The Visuals gallery (2026-11-23): a subject's page, or a visual opened, practised or read in
+       *  notes (the panel, 2026-11-25), or the panel's full notes page followed (full_notes). */
+      kind: "surface_viewed";
+      surface: "visuals";
+      action: "page" | "open" | "practise" | "notes" | "full_notes";
+      subject: string;
+      slug?: string;
+    }
+  | {
+      /** A "Teach me" button seen or tapped (lib/chat/teachChapter, 2026-11-21). */
+      kind: "surface_viewed";
+      surface: "teach_chapter";
+      action: "shown" | "tap";
+      from: TeachChapterFrom;
+      chapterId?: string;
+      /** A Learn lesson map's course (2026-11-27). */
+      course?: string;
+    }
+  | {
       /** The stuck offer seen, or one of its buttons tapped (lib/questions/stuckOffer). */
       kind: "surface_viewed";
       surface: "stuck_offer";
       questionId: string;
-      action: "shown" | "teach" | "easier" | "keep" | "returned" | "try_after" | "teach_close" | "full_notes";
+      action: "shown" | "teach" | "easier" | "keep" | "returned" | "try_after" | "teach_close" | "full_notes" | "learn_open" | "learn_close";
     }
   | {
       /** A notes drill link's panel opened, paged, closed or left for /browse (lib/notes/drillPanel). */
@@ -55,6 +90,19 @@ export type ClientEvent =
       action: "open" | "more" | "close" | "full_page";
       link: NotesDrillLink;
       subtopic: string;
+    }
+  | {
+      /** V's check-in (lib/chat/checkIn): asked, each tap, a chapter picked, Another chapter, a button followed. */
+      kind: "surface_viewed";
+      surface: "v_checkin";
+      action: "shown" | "well" | "stuck" | "short" | "chapter" | "other" | "go";
+    }
+  | {
+      /** V's gift (lib/chat/gift): its badge seen, the box shown and opened, the gift's button tapped. */
+      kind: "surface_viewed";
+      surface: "v_gift";
+      gift: "trial" | "points";
+      action: "badge" | "shown" | "open" | "activate" | "pricing";
     }
   | {
       /** A teaching moment under a bank answer seen (lib/questions/teachingMoment). */
@@ -94,6 +142,15 @@ export type ClientEvent =
       box?: DownloadBox;
     }
   | {
+      /** A payment that failed inside Razorpay's checkout (2026-11-26): its kind, never the reason or UPI ID. */
+      kind: "paywall_event";
+      step: "payment_failed";
+      gate: PaywallGate;
+      failKind: FailureKind;
+      planId?: string;
+      box?: DownloadBox;
+    }
+  | {
       kind: "paywall_event";
       step: "declined";
       gate: PaywallGate;
@@ -119,6 +176,13 @@ export type ClientEvent =
   | { kind: "play_round"; game: "element_hunt"; world: number; score: number; right: number; wrong: number }
   | { kind: "play_round"; game: "timeline"; pack: string; placed: number; won: boolean }
   | { kind: "play_round"; game: "pin_it"; pack: string; score: number }
+  | ({
+      /** One visit to a Learn lesson (lib/learn/visit, migration 0288). */
+      kind: "learn_visit";
+      path: string;
+      visit: string;
+      place: "page" | "v";
+    } & VisitReport)
   | {
       /** A finished Daily Word (lib/play/words/daily). */
       kind: "play_round";

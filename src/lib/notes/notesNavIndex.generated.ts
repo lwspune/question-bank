@@ -2445,7 +2445,7 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectRoute": "spi-maths",
     "subjectDisplay": "SPI Mathematics",
     "chapterSlug": "quadratic-equations",
-    "subtopicCount": 4
+    "subtopicCount": 5
   },
   {
     "examName": "SPI",
@@ -2460,6 +2460,13 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SPI Mathematics",
     "chapterSlug": "algebraic-identities",
     "subtopicCount": 2
+  },
+  {
+    "examName": "SPI",
+    "subjectRoute": "spi-maths",
+    "subjectDisplay": "SPI Mathematics",
+    "chapterSlug": "time-speed-distance",
+    "subtopicCount": 1
   },
   {
     "examName": "SPI",
@@ -2529,6 +2536,13 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectRoute": "spi-reasoning",
     "subjectDisplay": "SPI Reasoning",
     "chapterSlug": "order-ranking",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SPI",
+    "subjectRoute": "spi-reasoning",
+    "subjectDisplay": "SPI Reasoning",
+    "chapterSlug": "analogy",
     "subtopicCount": 1
   },
   {
@@ -4668,6 +4682,13 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "Homi Bhabha Class 9",
+    "subjectRoute": "homi-bhabha-9-physics",
+    "subjectDisplay": "Homi Bhabha Physics",
+    "chapterSlug": "magnetism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Homi Bhabha Class 9",
     "subjectRoute": "homi-bhabha-9-biology",
     "subjectDisplay": "Homi Bhabha Biology",
     "chapterSlug": "human-body-health",
@@ -4805,5 +4826,670 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Homi Bhabha General Science",
     "chapterSlug": "scientists-discoveries",
     "subtopicCount": 3
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-intelligence",
+    "subjectDisplay": "MH Scholarship Class 4 Intelligence Test",
+    "chapterSlug": "classification-odd-one-out",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-intelligence",
+    "subjectDisplay": "MH Scholarship Class 4 Intelligence Test",
+    "chapterSlug": "analogy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-intelligence",
+    "subjectDisplay": "MH Scholarship Class 4 Intelligence Test",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "fractions-decimals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "multiplication-division",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "units-of-measurement",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "numbers-number-system",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectRoute": "mh-scholarship-7-intelligence",
+    "subjectDisplay": "MH Scholarship Class 7 Intelligence Test",
+    "chapterSlug": "classification-odd-one-out",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectRoute": "mh-scholarship-7-intelligence",
+    "subjectDisplay": "MH Scholarship Class 7 Intelligence Test",
+    "chapterSlug": "analogy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectRoute": "mh-scholarship-7-maths",
+    "subjectDisplay": "MH Scholarship Class 7 Maths",
+    "chapterSlug": "algebraic-expressions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectRoute": "mh-scholarship-7-maths",
+    "subjectDisplay": "MH Scholarship Class 7 Maths",
+    "chapterSlug": "perimeter-area",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "rotational-dynamics",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "mechanical-properties-of-fluids",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "kinetic-theory-of-gases",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "superposition-of-waves",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "oscillations",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "electrostatics",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "magnetic-fields-due-to-electric-current",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "magnetic-materials",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "ac-circuits",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "semiconductor-devices",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "structure-of-atoms-and-nuclei",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "mathematical-logic",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "trigonometric-functions",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "pair-of-straight-lines",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "vectors",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "line-and-planes",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "differentiation",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "indefinite-integration",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "application-of-definite-integration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "definite-integration",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "probability-distributions",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "binomial-distribution",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "solid-state",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "ionic-equilibria",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "chemical-thermodynamics",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "transition-and-inner-transition-elements",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "elements-of-group-16-17-and-18",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "halogen-derivatives",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "introduction-to-polymer-chemistry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "green-chemistry-and-nanochemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 6
   }
 ];

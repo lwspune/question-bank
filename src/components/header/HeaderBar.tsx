@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import QuietLink from "@/components/QuietLink";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { Gamepad2, Gem, GraduationCap, ShoppingBag } from "lucide-react";
+import { Gamepad2, Gem, Images, ShoppingBag } from "lucide-react";
 import { trackFunnel } from "@/lib/analytics/trackFunnel";
 import SignInLink from "@/components/reveal/SignInLink";
 import { Button } from "@/components/ui/button";
@@ -22,9 +23,12 @@ import { useViewerSession } from "@/lib/viewer/useViewerSession";
 import { usePulse } from "@/lib/viewer/usePulse";
 import { fifthTabFor } from "@/lib/nav/fifthTab";
 import ReadingBeacon from "./ReadingBeacon";
+import StudyClock from "./StudyClock";
 import IntlHeaderBar from "./IntlHeaderBar";
 import CheckoutReturnBar from "@/components/billing/CheckoutReturnBar";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
+import { galleryHrefFor } from "@/lib/gallery/gallery";
+import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
 
 /**
  * The whole per-visitor half of the site header, resolved in the BROWSER.
@@ -91,6 +95,7 @@ export default function HeaderBar({
     return (
       <>
         <ReadingBeacon signedIn={!!session} />
+        <StudyClock signedIn={!!session} />
         <IntlHeaderBar email={session?.email ?? null} sessionLoading={sessionLoading} />
       </>
     );
@@ -99,6 +104,7 @@ export default function HeaderBar({
   return (
     <>
       <ReadingBeacon signedIn={!!session} />
+      <StudyClock signedIn={!!session} />
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
           <Link
@@ -113,7 +119,7 @@ export default function HeaderBar({
             <img src="/icons/mark-96.png" alt="" aria-hidden width={24} height={24} className="h-6 w-6 shrink-0" />
             {/* The wordmark used to hide below sm so the icon row could fit; the nav
                 has moved to MobileTabBar, so there is room for it again. */}
-            {/* On a phone (below 640 px) the words give way so Ebooks, Classes and
+            {/* On a phone (below 640 px) the words give way so Store, Classes and
                 Play fit beside the theme toggle and Sign in, down to 360 px
                 (owner, 2026-11-16; was below 360 px only). The logo stays and the
                 link keeps its name for screen readers. Below lg since 2026-11-18:
@@ -142,11 +148,12 @@ export default function HeaderBar({
           />
 
           <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
-            {/* The ebook store (2026-10-20): its own button, apart from the study
-                tabs, at every width (owner: "a separate buy section on top"). */}
+            {/* The store (2026-10-20): its own button, apart from the study tabs,
+                at every width (owner: "a separate buy section on top"). Called
+                Ebooks until 2026-11-23, when partner courses joined the books. */}
             <StoreLink />
-            {/* Offline classes in Pune (2026-11-16; was the 1:1 tutoring check), beside the store. */}
-            <ClassesLink />
+            {/* The Visuals gallery (2026-11-23), in the slot Classes left: the notes' visuals by subject and chapter. */}
+            <VisualsLink examSlug={examSlug} />
             {/* The /play games (2026-11-16; a hub since 2026-11-17), open to everyone, signed in or not. */}
             <PlayLink />
             {/* Theme toggle is visible to everyone, anon included. */}
@@ -200,7 +207,7 @@ export default function HeaderBar({
 }
 
 /**
- * The header's Ebooks and Tutor buttons: soft tinted pills, filled when you are
+ * The header's Store and Classes buttons: soft tinted pills, filled when you are
  * on their page. Outlined boxes until 2026-11-10, when four outlined boxes in a
  * row (these two, the theme toggle and Sign in) made the header busy and none
  * stood out; Sign in is now the one solid button. Both stay visible: each is
@@ -217,7 +224,7 @@ function StoreLink() {
   const pathname = usePublicPathname();
   const active = pathname.startsWith("/store");
   return (
-    <Link
+    <QuietLink
       href="/store"
       onClick={() => trackFunnel("ebook_store_link_click", { from: pathname.split("/")[1] || "home" })}
       aria-current={active ? "page" : undefined}
@@ -229,29 +236,32 @@ function StoreLink() {
           and cut "Sign in" off, so the icon shows from sm up; measured to fit
           at 360 px. From lg up since 2026-11-18, for the same reason at
           tablet widths, where the study tabs share the row. */}
-      <span>Ebooks</span>
-    </Link>
+      <span>Store</span>
+    </QuietLink>
   );
 }
 
 /**
- * Offline classes in Pune (2026-11-16, migration 0265; the Tutor button from
- * 2026-10-27 until then); `from` rides to the stored lead.
+ * The Visuals gallery (owner, 2026-11-23): every notes visual by exam, subject
+ * and chapter, in the slot the Classes button left (Classes went to the avatar
+ * menu). Opens the chosen exam's first subject with visuals, else the list of
+ * all. Reads only the small exam -> subject map (galleryNav.generated.ts),
+ * never a subject's visuals. "Visuals" is the width "Classes" was, so the
+ * 360 px phone row still fits. Experiment notes-visuals.
  */
-function ClassesLink() {
+function VisualsLink({ examSlug }: { examSlug: string | null }) {
   const pathname = usePublicPathname();
-  const active = pathname.startsWith("/classes");
-  const from = pathname.split("/")[1] || "home";
+  const active = pathname.startsWith("/visuals");
   return (
-    <Link
-      href={active ? "/classes" : `/classes?from=${encodeURIComponent(from)}`}
-      onClick={() => trackFunnel("classes_link_click", { from })}
+    <QuietLink
+      href={galleryHrefFor(examSlug, GALLERY_NAV)}
+      onClick={() => trackFunnel("visuals_link_click", { from: pathname.split("/")[1] || "home" })}
       aria-current={active ? "page" : undefined}
       className={headerButtonClass(active)}
     >
-      <GraduationCap className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden />
-      <span>Classes</span>
-    </Link>
+      <Images className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden />
+      <span>Visuals</span>
+    </QuietLink>
   );
 }
 
@@ -264,7 +274,7 @@ function PlayLink() {
   const pathname = usePublicPathname();
   const active = pathname.startsWith("/play");
   return (
-    <Link
+    <QuietLink
       href="/play"
       onClick={() => trackFunnel("play_link_click", { from: pathname.split("/")[1] || "home" })}
       aria-current={active ? "page" : undefined}
@@ -273,6 +283,6 @@ function PlayLink() {
     >
       <Gamepad2 className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden />
       <span>Play</span>
-    </Link>
+    </QuietLink>
   );
 }

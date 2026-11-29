@@ -21,10 +21,10 @@ const plan: ReshapePlan = {
   order: [T.pressure, T.buoyancy],
   byPrefix: {
     [T.pressure]: ["09cd5c37", "44d646d6", "0616940b", "9a169f5c", "803ec419", "9cea2b3d", "48f34c90"],
-    [T.buoyancy]: ["41be2dc1", "68e0942a", "9a98e589", "0396bc43", "dcb4b069", "670381b3"],
+    [T.buoyancy]: ["faf53a5f", "41be2dc1", "68e0942a", "9a98e589", "0396bc43", "dcb4b069", "670381b3"],
   },
-  expected: { [T.pressure]: 7, [T.buoyancy]: 6 },
-  total: 13,
+  expected: { [T.pressure]: 7, [T.buoyancy]: 7 },
+  total: 14,
 };
 
 export default plan;

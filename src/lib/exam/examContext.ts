@@ -59,6 +59,7 @@ export type ExamSlug =
   | "rrb-ntpc-undergraduate"
   | "capf-ac"
   | "rpsc-ras"
+  | "gate-cs"
   | "clat"
   | "aissee-6"
   | "aissee-9"
@@ -66,7 +67,11 @@ export type ExamSlug =
   | "rms-cet-9"
   | "rimc"
   | "homi-bhabha-6"
-  | "homi-bhabha-9";
+  | "homi-bhabha-9"
+  | "mh-scholarship-4"
+  | "mh-scholarship-5"
+  | "mh-scholarship-7"
+  | "mh-scholarship-8";
 
 /**
  * School boards the bank carries content for. NOT every exam has one — a
@@ -92,7 +97,7 @@ export const EXAM_TIERS: readonly ExamTier[] = ["school", "senior", "graduate"];
  * SPI is a Class 10 exam (tier "school") whose students are aiming for NDA, so
  * its goal is "defence". Labels and grouping: lib/exam/examGoals.ts.
  */
-export type ExamGoal = "boards" | "science" | "government" | "defence" | "management" | "law";
+export type ExamGoal = "boards" | "science" | "government" | "defence" | "management" | "law" | "scholarship" | "engineering";
 
 export const TIER_LABELS: Record<ExamTier, string> = {
   school: "Class 9–10",
@@ -355,6 +360,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     notesPath: "/notes/nda", // exam hub: lists Maths + Physics + Biology notes
     hasMocks: true, // 18 NDA Maths Paper I mocks published at /mock
     pastPaperSolutions: true,
+    learnPath: "/learn#nda", // Concept Ladder's NDA Maths (2026-11-22), Physics and Chemistry (2026-11-27): the hub's NDA group
   },
   {
     slug: "mht-cet",
@@ -364,6 +370,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "MHT-CET",
     guidesPath: "/guide/mht-cet", // hub: MHT-CET Maths + Physics (Template C) + Chemistry (execution-mode strands)
     notesPath: "/notes/mht-cet", // exam hub: MHT-CET Maths notes
+    learnPath: "/learn#mht-cet", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
     hasMocks: true, // 60 mocks: Paper I (Maths) + Paper II (Phy & Chem) per sitting
     pastPaperSolutions: true,
   },
@@ -378,6 +385,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperSolutions: true,
     guidesPath: "/guide/jee-mains", // hub: JEE Mains Maths (Template C, tiers on recent weight, 2026-09-30)
     notesPath: "/notes/jee-mains", // exam hub: "coming soon" until JEE notes ship
+    learnPath: "/learn#jee-mains", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
   },
   {
     slug: "cds",
@@ -411,6 +419,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "NEET", // must match the `exams` DB row exactly
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/neet", // exam hub: "coming soon" until NEET notes ship
+    learnPath: "/learn#neet", // Learn: Physics, Chemistry (2026-11-27); no Biology course in Concept Ladder yet
     hasMocks: true, // 8 NEET (UG) mocks (2021-2026 + 2 Re-NEET) published at /mock
     pastPaperSolutions: true,
   },
@@ -495,7 +504,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     boardExam: true, // gets the /board reader + the "Board" nav tab
     board: "Maharashtra State Board",
     std: 12,
-    learnPath: "/learn/mh-hsc-12-maths", // Learn tab (2026-10-27 experiment)
+    learnPath: "/learn#mh-hsc-12", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry, Biology (2026-11-27)
   },
   {
     slug: "cbse-10",
@@ -554,6 +563,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "CBSE Class 11", // must match the `exams` DB row exactly
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/cbse-11", // exam hub: "coming soon" until notes ship
+    learnPath: "/learn#cbse-11", // Learn: Maths, Physics, Chemistry (2026-11-27)
     practiceOnly: true, // NCERT textbook corpus; Class 11 is not a board year, so this exam can NEVER carry PYQs (the mh-sb-11 shape, unlike cbse-12 where CBSE PYQs are a later phase)
     boardExam: true, // NCERT textbook content → gets the /board reader + the "Board" nav tab
     board: "CBSE",
@@ -611,7 +621,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     boardExam: true, // textbook content → keeps the /board reader + "Board" nav tab
     board: "CBSE",
     std: 12,
-    learnPath: "/learn/cbse-12-maths", // Learn tab (2026-10-27 experiment)
+    learnPath: "/learn#cbse-12", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry (2026-11-27)
   },
   {
     slug: "isc-12",
@@ -685,7 +695,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     bilingual: true,
     secondLang: "hi",
     defaultLang: "hi",
-    pastPaperSolutions: true, // PUBLIC since 2026-11-17, every row solved in both languages
+    // No pastPaperSolutions: it titles the /mock past-papers list, and UP has
+    // only chapter tests there; its whole papers live on /question-papers.
     // Chapter tests (scripts/mocks/build-sectional.ts --exam=up-board-1x): built
     // as drafts 2026-11-17, published with the push that ships this entry.
     hasMocks: true,
@@ -708,7 +719,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     bilingual: true,
     secondLang: "hi",
     defaultLang: "hi",
-    pastPaperSolutions: true, // PUBLIC since 2026-11-17, every row solved in both languages
+    // No pastPaperSolutions: it titles the /mock past-papers list, and UP has
+    // only chapter tests there; its whole papers live on /question-papers.
     // Chapter tests (scripts/mocks/build-sectional.ts --exam=up-board-1x): built
     // as drafts 2026-11-17, published with the push that ships this entry.
     hasMocks: true,
@@ -726,6 +738,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true, // 1,176 subjective vs 111 MCQ
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/mh-sb-9", // exam hub: "coming soon" until notes ship
+    learnPath: "/learn/mh-sb-9-maths", // Learn: Maths (2026-11-27)
     practiceOnly: true, // Balbharati textbook exercises/solved-examples corpus (9th is not a board year → no PYQs) → /browse defaults to Practice
     boardExam: true, // textbook content → gets the /board reader + the "Board" nav tab
     board: "Maharashtra State Board",
@@ -740,6 +753,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true, // 2,738 subjective vs 203 MCQ
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/mh-sb-11", // exam hub: "coming soon" until notes ship
+    learnPath: "/learn#mh-sb-11", // Learn: Maths, Physics, Chemistry, Biology (2026-11-27)
     practiceOnly: true, // Balbharati textbook exercises/solved-examples corpus (11th is not a board year → no PYQs) → /browse defaults to Practice
     boardExam: true, // textbook content → gets the /board reader + the "Board" nav tab
     board: "Maharashtra State Board",
@@ -761,6 +775,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     bilingual: true,
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/mh-ssc-10", // exam hub: "coming soon" until notes ship
+    learnPath: "/learn/mh-ssc-10-maths", // Learn: Maths (2026-11-27)
     hasMocks: true, // 12 chapter tests published 2026-10-06
     // NOT practiceOnly: Class 10 IS a board year → these are real past-year board
     // papers (question_kind='pyq'), so /browse defaults to the PYQ view.
@@ -968,6 +983,30 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "UPSC CAPF (AC)", // must match the `exams` DB row exactly
     // PUBLIC since 2026-11-14: nine years, 1,125 q, every one with a worked
     // solution. One timed mock per year (capf-ac-paper-1-*), MOCKS.md.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "gate-cs",
+    // GATE Computer Science and Information Technology (CS), the IITs' and IISc's
+    // entrance to M.Tech and the screen for PSU jobs. Wave 1 (owner, 2026-11-23):
+    // both CS sets of 2024, 2025 and 2026, 390 q, each on its organising institute's
+    // FINAL key (scripts/gate/). 65 questions a paper: General Aptitude Q1-10, then CS.
+    tier: "graduate",
+    goal: "engineering",
+    displayName: "GATE CS",
+    examName: "GATE CS", // must match the `exams` DB row exactly
+    // A GATE family (owner, 2026-11-23): Computer Science is its first branch. One
+    // member is not a family (examFamily rule 2), so it shows flat as "GATE CS"
+    // until a second branch joins.
+    family: "GATE",
+    familyLabel: "Computer Science",
+    familyAxis: "Branch",
+    mixedFormats: true, // MCQ, MSQ and NAT in every paper since 2021
+    // PUBLIC since 2026-11-23 (owner OK): 390 q, every one with a worked solution.
+    // One timed mock per paper (gate-cs-<year>-cs<set>), MOCKS.md.
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
@@ -1376,8 +1415,9 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     familyStage: "RMS CET",
     familyLabel: "Class 6",
     familyAxis: "Class",
+    // Every paper holds a question (milschool config `held`), so no mocks and
+    // no past-paper list for pastPaperSolutions to title.
     hasMocks: false,
-    pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,
   },
@@ -1414,8 +1454,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     familyStage: "RIMC",
     familyLabel: "Class 8",
     familyAxis: "Class",
-    hasMocks: false,
-    pastPaperSolutions: true,
+    hasMocks: false, // no mocks, so no past-paper list for pastPaperSolutions to title
+    mixedFormats: true, // written Maths + English, MCQ General Knowledge
     guidesPath: null,
     notesPath: null,
   },
@@ -1462,6 +1502,86 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: "/notes/homi-bhabha-9",
+  },
+  // ---- Maharashtra Scholarship (MSCE Pune), one family split by class -------
+  // Two papers per class, 75 MCQs x 2 marks each, 90 min: Paper I = first
+  // language (English, for the English medium) + Mathematics, Paper II = third
+  // language (Marathi) + Intelligence Test. Class 5/8 sat Feb 2017-Feb 2026;
+  // the GR of 17 Oct 2025 moved it to Class 4/7 from Apr 2026. MSCE's own papers
+  // and FINAL keys (scripts/mh-scholarship/README.md). Up to 20% of questions
+  // have TWO correct options on the old Class 5/8 papers; those are held back
+  // (owner, 2026-11-20). The Class 4/7 papers (Apr 2026 on) have none. FREE
+  // (owner, 2026-11-20). Its own goal, "scholarship" (owner, 2026-11-20): it is
+  // none of the other six.
+  {
+    slug: "mh-scholarship-4",
+    passScope: "free",
+    tier: "school",
+    goal: "scholarship",
+    displayName: "MH Scholarship Class 4",
+    examName: "MH Scholarship Class 4", // must match the `exams` DB row exactly
+    family: "MH Scholarship",
+    familyStage: "MH Scholarship",
+    familyLabel: "Class 4",
+    familyAxis: "Class",
+    // PUBLIC since 2026-11-20: the April 2026 papers (150 q) and two whole-paper mocks.
+    hasMocks: true,
+    pastPaperSolutions: true, // 149/150 solved; the one left is cancelled (cancelled_note)
+    guidesPath: null,
+    // Notes for Intelligence Test and Maths chapters of 5+ questions, one set
+    // per class because the two papers differ in difficulty (owner, 2026-11-21).
+    notesPath: "/notes/mh-scholarship-4",
+  },
+  {
+    slug: "mh-scholarship-5",
+    passScope: "free",
+    tier: "school",
+    goal: "scholarship",
+    displayName: "MH Scholarship Class 5",
+    examName: "MH Scholarship Class 5",
+    family: "MH Scholarship",
+    familyStage: "MH Scholarship",
+    familyLabel: "Class 5",
+    familyAxis: "Class",
+    noPublicContent: true,
+    hasMocks: false,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "mh-scholarship-7",
+    passScope: "free",
+    tier: "school",
+    goal: "scholarship",
+    displayName: "MH Scholarship Class 7",
+    examName: "MH Scholarship Class 7",
+    family: "MH Scholarship",
+    familyStage: "MH Scholarship",
+    familyLabel: "Class 7",
+    familyAxis: "Class",
+    // PUBLIC since 2026-11-20: the April 2026 papers (149 q; P2 Q42 held) and two mocks.
+    hasMocks: true,
+    pastPaperSolutions: true, // 148/149 solved; the one left is cancelled (cancelled_note)
+    guidesPath: null,
+    // Notes for Intelligence Test and Maths chapters of 5+ questions, one set
+    // per class because the two papers differ in difficulty (owner, 2026-11-21).
+    notesPath: "/notes/mh-scholarship-7",
+  },
+  {
+    slug: "mh-scholarship-8",
+    passScope: "free",
+    tier: "school",
+    goal: "scholarship",
+    displayName: "MH Scholarship Class 8",
+    examName: "MH Scholarship Class 8",
+    family: "MH Scholarship",
+    familyStage: "MH Scholarship",
+    familyLabel: "Class 8",
+    familyAxis: "Class",
+    noPublicContent: true,
+    hasMocks: false,
+    guidesPath: null,
+    notesPath: null,
   },
 ] as const;
 

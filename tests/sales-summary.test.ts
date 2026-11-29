@@ -10,6 +10,7 @@ import { describe, it, expect } from "vitest";
 import {
   cardsSince,
   fillPeriods,
+  isClosedWindow,
   istDate,
   paidShare,
   parseGrain,
@@ -166,6 +167,32 @@ describe("windowKey", () => {
   it("tells windows apart, an open start included", () => {
     expect(windowKey({ from: "2026-10-22", to: "2026-10-28" })).toBe("2026-10-22..2026-10-28");
     expect(windowKey({ from: null, to: "2026-10-28" })).toBe("start..2026-10-28");
+  });
+});
+
+describe("isClosedWindow", () => {
+  const today = "2026-11-28";
+
+  it("is closed when the window ends before today: its counts can no longer change", () => {
+    expect(isClosedWindow({ from: "2026-11-27", to: "2026-11-27" }, today)).toBe(true);
+    expect(isClosedWindow({ from: "2026-11-15", to: "2026-11-21" }, today)).toBe(true);
+    expect(isClosedWindow({ from: "2026-10-01", to: "2026-10-31" }, today)).toBe(true);
+  });
+
+  it("is open when the window reaches today, so new events still land in it", () => {
+    expect(isClosedWindow({ from: today, to: today }, today)).toBe(false);
+    expect(isClosedWindow({ from: "2026-11-22", to: today }, today)).toBe(false);
+    expect(isClosedWindow({ from: null, to: today }, today)).toBe(false);
+  });
+
+  it("treats a window ending after today as open (never cache the future)", () => {
+    expect(isClosedWindow({ from: "2026-11-28", to: "2026-11-29" }, today)).toBe(false);
+  });
+
+  it("closes exactly the three previous-period cards on the page", () => {
+    const cards = summaryCards([], today);
+    expect(cards.map((c) => isClosedWindow(c.window, today))).toEqual([false, false, false]);
+    expect(cards.map((c) => isClosedWindow(c.previousWindow, today))).toEqual([true, true, true]);
   });
 });
 

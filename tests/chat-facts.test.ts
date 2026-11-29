@@ -240,6 +240,22 @@ describe("NAV_FACTS", () => {
     expect(app).toMatch(/^\/app:/);
   });
 
+  it("calls /homework Most Asked, as the header does since the rename (2026-11-24)", () => {
+    // The owner renamed the Homework section "Most Asked": a plan opens on each
+    // chapter's Top 10 PYQs, with Daily homework as its second tab. A student
+    // asked whether these are the same as the PYQ section, so V must say they
+    // ARE past-year questions, the most repeated ones.
+    const line = NAV_FACTS.find((f) => f.startsWith("/homework:"));
+    expect(line).toBeDefined();
+    expect(line).toMatch(/Most Asked/);
+    expect(line).toMatch(/Top 10 PYQs/);
+    expect(line).toMatch(/Daily homework/);
+    expect(line).toMatch(/past-year questions/);
+    expect(line).not.toMatch(/Homework tab/);
+    // V knows no plan's address, so it must never be handed a placeholder path to repeat.
+    expect(line).not.toMatch(/<[a-z]+>/);
+  });
+
   it("names the pages students asked V for", () => {
     const all = NAV_FACTS.join(" ");
     for (const path of ["/pricing", "/question-papers", "/board", "/guide", "/notes", "/signup"]) {
@@ -618,6 +634,44 @@ describe("buildSystemPrompt", () => {
     // ... but "atoms" alone is a chapter to find, not a concept: the step 2 run listed three unrelated atom facts.
     expect(p).toMatch(/A single English word to define \("coruscate"\) is a concept \(rule 7a\)/);
     expect(p).toMatch(/a chapter or topic name alone \("atoms", "vectors"\) is a request for that chapter \(rule 3\)/);
+  });
+
+  // 2026-11-21: "bro can you teach a certain chapter i am really bad at vectors" got a link to 334
+  // questions, then "our notes did not match" with the MHT-CET Vectors notes live.
+  it("with explanations on, sends a request to be taught a whole chapter to chapter_overview, and teaches from it", () => {
+    const p = buildSystemPrompt({ ...base, explainEnabled: true });
+    expect(p).toMatch(/7c\. /);
+    expect(p).toMatch(/call chapter_overview/);
+    expect(p).toMatch(/weak at/i);
+    // 2026-11-27 (owner): V teaches in its own words only where neither Learn nor notes teach the chapter.
+    expect(p).toMatch(/where neither does, teach one topic at a time/i);
+    // 2026-11-21: it may name the student's waiting mistakes and a topic to start at; the rule must not say "first" over it.
+    expect(p).toMatch(/the topic it says to start at/i);
+    // 2026-11-27: the old rule said "with their mistake as the example" while the tool said "an example of
+    // your own" and kept the mistake for Your turn. The two now agree.
+    expect(p).not.toMatch(/their mistake as the example/i);
+    expect(p).toMatch(/one small example of your own/i);
+    // 2026-11-21 (owner's phone): the Go on button asks for a part by number; a card and buttons
+    // carry the map, the notes and "go on", so V never writes them as text.
+    expect(p).toMatch(/with part N/i);
+    expect(p).toMatch(/never list the parts/i);
+    expect(p).toMatch(/never write a question of your own/i);
+    // 2026-11-22: Learn first wherever it teaches the chapter; its Go on asks for a lesson by number.
+    expect(p).toMatch(/Teach me lesson 3 of/);
+    // Second change the same day (owner): on a Learn chapter the map is the reply and a tap plays the lesson.
+    // 2026-11-27 (owner): a notes chapter too; a tap opens the part's notes in a panel.
+    expect(p).toMatch(/Where our Learn lessons or notes teach the chapter, the card above your reply is the map/);
+    expect(p).toMatch(/a tap plays the lesson or opens the part's notes/);
+    expect(p).toMatch(/teach nothing yourself/);
+    // Its answers and pages are usable like the other tools'.
+    expect(p).toMatch(/returned by [^.]*chapter_overview/);
+    expect(p).toMatch(/what the [^.]*chapter_overview[^.]*tools return/);
+    // A chapter name alone is still a request for the chapter page (rule 3).
+    expect(p).toMatch(/a chapter or topic name alone \("atoms", "vectors"\) is a request for that chapter \(rule 3\)/);
+  });
+
+  it("with explanations off, never names chapter_overview", () => {
+    expect(buildSystemPrompt({ ...base, explainEnabled: false })).not.toMatch(/chapter_overview/);
   });
 
   // Owner, 2026-11-08: a student sent "2 x 1 + 1 x 2 + 3 x 1 = 7%" and V would not say it was right

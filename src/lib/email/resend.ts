@@ -30,6 +30,8 @@ export type SendPayload = {
   /** Where a human reply lands — EMAIL_FROM is a send-only address with no inbox. */
   replyTo?: string;
   headers?: Record<string, string>;
+  /** Files sent with the email (the answer-key PDF); Resend takes base64 content. */
+  attachments?: { filename: string; content: Buffer }[];
 };
 
 export type SendResult =
@@ -67,6 +69,9 @@ export async function sendEmail(payload: SendPayload): Promise<SendResult> {
         html: payload.html,
         ...(payload.replyTo ? { reply_to: payload.replyTo } : {}),
         ...(payload.headers ? { headers: payload.headers } : {}),
+        ...(payload.attachments?.length
+          ? { attachments: payload.attachments.map((a) => ({ filename: a.filename, content: a.content.toString("base64") })) }
+          : {}),
       }),
     });
 

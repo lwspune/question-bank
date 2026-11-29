@@ -7323,14 +7323,15 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "slugs": [
       "spi-qe-recognise",
       "spi-qe-solving",
+      "spi-qe-word",
       "spi-qe-nature",
       "spi-qe-sum-product"
     ],
     "chapterName": "Quadratic Equations",
     "formulaCounts": {
-      "formulas": 11,
+      "formulas": 13,
       "tables": 0,
-      "traps": 24
+      "traps": 30
     }
   },
   {
@@ -7369,6 +7370,23 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "formulas": 7,
       "tables": 0,
       "traps": 12
+    }
+  },
+  {
+    "examName": "SPI",
+    "subjectName": "Mathematics",
+    "subjectRoute": "spi-maths",
+    "subjectDisplay": "SPI Mathematics",
+    "chapterSlug": "time-speed-distance",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "spi-ts-speed"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 6
     }
   },
   {
@@ -7429,7 +7447,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "formulaCounts": {
       "formulas": 0,
       "tables": 21,
-      "traps": 54
+      "traps": 57
     }
   },
   {
@@ -7450,7 +7468,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "formulaCounts": {
       "formulas": 0,
       "tables": 10,
-      "traps": 25
+      "traps": 29
     }
   },
   {
@@ -7558,6 +7576,23 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "formulas": 1,
       "tables": 0,
       "traps": 5
+    }
+  },
+  {
+    "examName": "SPI",
+    "subjectName": "Reasoning",
+    "subjectRoute": "spi-reasoning",
+    "subjectDisplay": "SPI Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "spi-an-analogies"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 1,
+      "traps": 3
     }
   },
   {
@@ -13414,6 +13449,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
   },
   {
     "examName": "Homi Bhabha Class 9",
+    "subjectName": "Physics",
+    "subjectRoute": "homi-bhabha-9-physics",
+    "subjectDisplay": "Homi Bhabha Physics",
+    "chapterSlug": "magnetism",
+    "chipLabel": "Magnetism and Electromagnetism notes",
+    "titleName": "Magnetism and Electromagnetism",
+    "slugs": [
+      "hb9-mg-materials",
+      "hb9-mg-field"
+    ],
+    "chapterName": "Magnetism and Electromagnetism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Homi Bhabha Class 9",
     "subjectName": "Biology",
     "subjectRoute": "homi-bhabha-9-biology",
     "subjectDisplay": "Homi Bhabha Biology",
@@ -13800,6 +13854,2053 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 14
     }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Intelligence Test",
+    "subjectRoute": "mh-scholarship-4-intelligence",
+    "subjectDisplay": "MH Scholarship Class 4 Intelligence Test",
+    "chapterSlug": "classification-odd-one-out",
+    "chipLabel": "Odd One Out notes",
+    "titleName": "Class 4 Odd One Out",
+    "slugs": [
+      "ms4-cl-words",
+      "ms4-cl-letters"
+    ],
+    "chapterName": "Classification (Odd One Out)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Intelligence Test",
+    "subjectRoute": "mh-scholarship-4-intelligence",
+    "subjectDisplay": "MH Scholarship Class 4 Intelligence Test",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "ms4-an-pairs",
+      "ms4-an-figures"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Intelligence Test",
+    "subjectRoute": "mh-scholarship-4-intelligence",
+    "subjectDisplay": "MH Scholarship Class 4 Intelligence Test",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding and Decoding notes",
+    "slugs": [
+      "ms4-cd-tables",
+      "ms4-cd-numbers"
+    ],
+    "chapterName": "Coding and Decoding",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "fractions-decimals",
+    "chipLabel": "Fractions and Decimals notes",
+    "slugs": [
+      "ms4-fr-reading",
+      "ms4-fr-problems"
+    ],
+    "chapterName": "Fractions and Decimals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "multiplication-division",
+    "chipLabel": "Multiplication and Division notes",
+    "slugs": [
+      "ms4-md-division",
+      "ms4-md-problems"
+    ],
+    "chapterName": "Multiplication and Division",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "units-of-measurement",
+    "chipLabel": "Units of Measurement notes",
+    "slugs": [
+      "ms4-un-time",
+      "ms4-un-money"
+    ],
+    "chapterName": "Units of Measurement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 4",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-scholarship-4-maths",
+    "subjectDisplay": "MH Scholarship Class 4 Maths",
+    "chapterSlug": "numbers-number-system",
+    "chipLabel": "Numbers and Number System notes",
+    "slugs": [
+      "ms4-nu-place",
+      "ms4-nu-patterns"
+    ],
+    "chapterName": "Numbers and Number System",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectName": "Intelligence Test",
+    "subjectRoute": "mh-scholarship-7-intelligence",
+    "subjectDisplay": "MH Scholarship Class 7 Intelligence Test",
+    "chapterSlug": "classification-odd-one-out",
+    "chipLabel": "Odd One Out notes",
+    "titleName": "Class 7 Odd One Out",
+    "slugs": [
+      "ms7-cl-words",
+      "ms7-cl-letters"
+    ],
+    "chapterName": "Classification (Odd One Out)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectName": "Intelligence Test",
+    "subjectRoute": "mh-scholarship-7-intelligence",
+    "subjectDisplay": "MH Scholarship Class 7 Intelligence Test",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "ms7-an-pairs",
+      "ms7-an-figures"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-scholarship-7-maths",
+    "subjectDisplay": "MH Scholarship Class 7 Maths",
+    "chapterSlug": "algebraic-expressions",
+    "chipLabel": "Algebraic Expressions and Identities notes",
+    "slugs": [
+      "ms7-al-identities",
+      "ms7-al-factors"
+    ],
+    "chapterName": "Algebraic Expressions and Identities",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MH Scholarship Class 7",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-scholarship-7-maths",
+    "subjectDisplay": "MH Scholarship Class 7 Maths",
+    "chapterSlug": "perimeter-area",
+    "chipLabel": "Perimeter and Area notes",
+    "slugs": [
+      "ms7-pa-squares",
+      "ms7-pa-paths"
+    ],
+    "chapterName": "Perimeter and Area",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "hscp-ce-kirchhoff",
+      "hscp-ce-bridges",
+      "hscp-ce-potentiometer",
+      "hscp-ce-meters"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 3,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "rotational-dynamics",
+    "chipLabel": "Rotational Dynamics notes",
+    "slugs": [
+      "hscp-rd-kinematics",
+      "hscp-rd-applications",
+      "hscp-rd-vertical",
+      "hscp-rd-moi",
+      "hscp-rd-axes",
+      "hscp-rd-torque",
+      "hscp-rd-conservation",
+      "hscp-rd-rolling"
+    ],
+    "chapterName": "Rotational Dynamics",
+    "formulaCounts": {
+      "formulas": 23,
+      "tables": 2,
+      "traps": 53
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "mechanical-properties-of-fluids",
+    "chipLabel": "Mechanical Properties of Fluids notes",
+    "slugs": [
+      "hscp-mf-pressure",
+      "hscp-mf-tension",
+      "hscp-mf-bubbles",
+      "hscp-mf-capillarity",
+      "hscp-mf-viscosity",
+      "hscp-mf-stokes",
+      "hscp-mf-bernoulli"
+    ],
+    "chapterName": "Mechanical Properties of Fluids",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 2,
+      "traps": 49
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "kinetic-theory-of-gases",
+    "chipLabel": "Kinetic Theory of Gases and Radiation notes",
+    "slugs": [
+      "hscp-kt-gas",
+      "hscp-kt-pressure",
+      "hscp-kt-rms",
+      "hscp-kt-equipartition",
+      "hscp-kt-mayer",
+      "hscp-kt-absorption",
+      "hscp-kt-blackbody",
+      "hscp-kt-kirchhoff",
+      "hscp-kt-wien"
+    ],
+    "chapterName": "Kinetic Theory of Gases and Radiation",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 7,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Thermodynamics notes",
+    "slugs": [
+      "hscp-td-energy",
+      "hscp-td-firstlaw",
+      "hscp-td-states",
+      "hscp-td-processes",
+      "hscp-td-engines",
+      "hscp-td-refrigerators",
+      "hscp-td-secondlaw",
+      "hscp-td-carnot"
+    ],
+    "chapterName": "Thermodynamics",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 6,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "superposition-of-waves",
+    "chipLabel": "Superposition of Waves notes",
+    "slugs": [
+      "hscp-sw-progressive",
+      "hscp-sw-superposition",
+      "hscp-sw-stationary",
+      "hscp-sw-harmonics",
+      "hscp-sw-pipes",
+      "hscp-sw-strings",
+      "hscp-sw-beats"
+    ],
+    "chapterName": "Superposition of Waves",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 4,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "oscillations",
+    "chipLabel": "Oscillations notes",
+    "slugs": [
+      "hscp-os-linear",
+      "hscp-os-kinematics",
+      "hscp-os-period",
+      "hscp-os-phase",
+      "hscp-os-composition",
+      "hscp-os-energy",
+      "hscp-os-pendulum",
+      "hscp-os-angular",
+      "hscp-os-vibrations"
+    ],
+    "chapterName": "Oscillations",
+    "formulaCounts": {
+      "formulas": 20,
+      "tables": 2,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "hscp-wo-huygens",
+      "hscp-wo-reflection",
+      "hscp-wo-polarization",
+      "hscp-wo-interference",
+      "hscp-wo-diffraction",
+      "hscp-wo-resolving"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 5,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "electrostatics",
+    "chipLabel": "Electrostatics notes",
+    "slugs": [
+      "hscp-es-gauss",
+      "hscp-es-potential",
+      "hscp-es-equipotential",
+      "hscp-es-dipoles",
+      "hscp-es-conductors",
+      "hscp-es-capacitors",
+      "hscp-es-dielectric",
+      "hscp-es-energy"
+    ],
+    "chapterName": "Electrostatics",
+    "formulaCounts": {
+      "formulas": 19,
+      "tables": 4,
+      "traps": 48
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "magnetic-fields-due-to-electric-current",
+    "chipLabel": "Magnetic Fields due to Electric Current notes",
+    "slugs": [
+      "hscp-mg-charge",
+      "hscp-mg-cyclotron",
+      "hscp-mg-wire",
+      "hscp-mg-torque",
+      "hscp-mg-dipole",
+      "hscp-mg-field",
+      "hscp-mg-parallel",
+      "hscp-mg-ampere"
+    ],
+    "chapterName": "Magnetic Fields due to Electric Current",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 4,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "magnetic-materials",
+    "chipLabel": "Magnetic Materials notes",
+    "slugs": [
+      "hscp-mm-torque",
+      "hscp-mm-origin",
+      "hscp-mm-magnetization",
+      "hscp-mm-classes",
+      "hscp-mm-hysteresis",
+      "hscp-mm-applications"
+    ],
+    "chapterName": "Magnetic Materials",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 5,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "ac-circuits",
+    "chipLabel": "AC Circuits notes",
+    "slugs": [
+      "hscp-ac-rms",
+      "hscp-ac-phasors",
+      "hscp-ac-power",
+      "hscp-ac-lc",
+      "hscp-ac-resonance"
+    ],
+    "chapterName": "AC Circuits",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 2,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "hscp-em-faraday",
+      "hscp-em-lenz",
+      "hscp-em-motional",
+      "hscp-em-stationary",
+      "hscp-em-generators",
+      "hscp-em-eddy",
+      "hscp-em-self",
+      "hscp-em-mutual"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 5,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "hscp-dn-photoelectric",
+      "hscp-dn-einstein",
+      "hscp-dn-radiation",
+      "hscp-dn-photocell",
+      "hscp-dn-debroglie",
+      "hscp-dn-davisson"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 5,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "semiconductor-devices",
+    "chipLabel": "Semiconductor Devices notes",
+    "slugs": [
+      "hscp-sd-rectifier",
+      "hscp-sd-ripple",
+      "hscp-sd-zener",
+      "hscp-sd-optodiodes",
+      "hscp-sd-transistor",
+      "hscp-sd-amplifier",
+      "hscp-sd-gates"
+    ],
+    "chapterName": "Semiconductor Devices",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 6,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mh-hsc-12-physics",
+    "subjectDisplay": "HSC Physics",
+    "chapterSlug": "structure-of-atoms-and-nuclei",
+    "chipLabel": "Structure of Atoms and Nuclei notes",
+    "slugs": [
+      "hscp-an-rutherford",
+      "hscp-an-bohr",
+      "hscp-an-spectra",
+      "hscp-an-nucleus",
+      "hscp-an-binding",
+      "hscp-an-decays",
+      "hscp-an-halflife",
+      "hscp-an-fission"
+    ],
+    "chapterName": "Structure of Atoms and Nuclei",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 4,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "hscm-mx-transformations",
+      "hscm-mx-elementary",
+      "hscm-mx-cofactors",
+      "hscm-mx-adjoint",
+      "hscm-mx-equations"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "mathematical-logic",
+    "chipLabel": "Mathematical Logic notes",
+    "slugs": [
+      "hscm-ml-connectives",
+      "hscm-ml-tables",
+      "hscm-ml-tautology",
+      "hscm-ml-negation",
+      "hscm-ml-converse",
+      "hscm-ml-algebra",
+      "hscm-ml-switching"
+    ],
+    "chapterName": "Mathematical Logic",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "trigonometric-functions",
+    "chipLabel": "Trigonometric Functions notes",
+    "slugs": [
+      "hscm-tf-equations",
+      "hscm-tf-polar",
+      "hscm-tf-triangle",
+      "hscm-tf-applications",
+      "hscm-tf-inverse",
+      "hscm-tf-properties"
+    ],
+    "chapterName": "Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 1,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "pair-of-straight-lines",
+    "chipLabel": "Pair of Straight Lines notes",
+    "slugs": [
+      "hscm-ps-combined",
+      "hscm-ps-angle",
+      "hscm-ps-general",
+      "hscm-ps-bisectors"
+    ],
+    "chapterName": "Pair of Straight Lines",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "vectors",
+    "chipLabel": "Vectors notes",
+    "slugs": [
+      "hscm-ve-types",
+      "hscm-ve-section",
+      "hscm-ve-dot",
+      "hscm-ve-cross",
+      "hscm-ve-triple"
+    ],
+    "chapterName": "Vectors",
+    "formulaCounts": {
+      "formulas": 19,
+      "tables": 0,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "hscm-lr-inequations",
+      "hscm-lr-formulation",
+      "hscm-lr-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "line-and-planes",
+    "chipLabel": "Line and Planes notes",
+    "slugs": [
+      "hscm-lp-line",
+      "hscm-lp-pointline",
+      "hscm-lp-skew",
+      "hscm-lp-plane",
+      "hscm-lp-angle",
+      "hscm-lp-coplanar",
+      "hscm-lp-pointplane"
+    ],
+    "chapterName": "Line and Planes",
+    "formulaCounts": {
+      "formulas": 19,
+      "tables": 0,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "differentiation",
+    "chipLabel": "Differentiation notes",
+    "slugs": [
+      "hscm-df-composite",
+      "hscm-df-inverse",
+      "hscm-df-invtrig",
+      "hscm-df-logarithmic",
+      "hscm-df-implicit",
+      "hscm-df-parametric",
+      "hscm-df-wrt",
+      "hscm-df-higher"
+    ],
+    "chapterName": "Differentiation",
+    "formulaCounts": {
+      "formulas": 26,
+      "tables": 0,
+      "traps": 52
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "hscm-ad-tangents",
+      "hscm-ad-rate",
+      "hscm-ad-motion",
+      "hscm-ad-approximations",
+      "hscm-ad-rolle",
+      "hscm-ad-lagrange",
+      "hscm-ad-monotonic",
+      "hscm-ad-extrema"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 21,
+      "tables": 1,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "indefinite-integration",
+    "chipLabel": "Indefinite Integration notes",
+    "slugs": [
+      "hscm-ii-elementary",
+      "hscm-ii-substitution",
+      "hscm-ii-trigonometric",
+      "hscm-ii-special",
+      "hscm-ii-numerator",
+      "hscm-ii-parts",
+      "hscm-ii-fractions"
+    ],
+    "chapterName": "Indefinite Integration",
+    "formulaCounts": {
+      "formulas": 22,
+      "tables": 0,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "application-of-definite-integration",
+    "chipLabel": "Application of Definite Integration notes",
+    "slugs": [
+      "hscm-ai-under",
+      "hscm-ai-between"
+    ],
+    "chapterName": "Application of Definite Integration",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "definite-integration",
+    "chipLabel": "Definite Integration notes",
+    "slugs": [
+      "hscm-di-limit",
+      "hscm-di-fundamental",
+      "hscm-di-methods",
+      "hscm-di-properties"
+    ],
+    "chapterName": "Definite Integration",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "hscm-de-order",
+      "hscm-de-formation",
+      "hscm-de-solution",
+      "hscm-de-applications"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "probability-distributions",
+    "chipLabel": "Probability Distributions notes",
+    "slugs": [
+      "hscm-pd-random",
+      "hscm-pd-pmf",
+      "hscm-pd-expectation",
+      "hscm-pd-pdf",
+      "hscm-pd-cdf"
+    ],
+    "chapterName": "Probability Distributions",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 1,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mh-hsc-12-maths",
+    "subjectDisplay": "HSC Maths",
+    "chapterSlug": "binomial-distribution",
+    "chipLabel": "Binomial Distribution notes",
+    "slugs": [
+      "hscm-bd-bernoulli",
+      "hscm-bd-distribution",
+      "hscm-bd-mean"
+    ],
+    "chapterName": "Binomial Distribution",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "solid-state",
+    "chipLabel": "Solid State notes",
+    "slugs": [
+      "hscc-ss-classes",
+      "hscc-ss-lattice",
+      "hscc-ss-cubic",
+      "hscc-ss-packing",
+      "hscc-ss-efficiency",
+      "hscc-ss-defects",
+      "hscc-ss-conduction",
+      "hscc-ss-magnetism"
+    ],
+    "chapterName": "Solid State",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 12,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "hscc-so-solubility",
+      "hscc-so-liquids",
+      "hscc-so-colligative",
+      "hscc-so-lowering",
+      "hscc-so-boiling",
+      "hscc-so-freezing",
+      "hscc-so-osmotic",
+      "hscc-so-electrolytes"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 6,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "ionic-equilibria",
+    "chipLabel": "Ionic Equilibria notes",
+    "slugs": [
+      "hscc-ie-acids",
+      "hscc-ie-ionisation",
+      "hscc-ie-ph",
+      "hscc-ie-hydrolysis",
+      "hscc-ie-buffers",
+      "hscc-ie-solubility",
+      "hscc-ie-common"
+    ],
+    "chapterName": "Ionic Equilibria",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 3,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "chemical-thermodynamics",
+    "chipLabel": "Chemical Thermodynamics notes",
+    "slugs": [
+      "hscc-th-terms",
+      "hscc-th-work",
+      "hscc-th-firstlaw",
+      "hscc-th-enthalpy",
+      "hscc-th-thermochemistry",
+      "hscc-th-spontaneity"
+    ],
+    "chapterName": "Chemical Thermodynamics",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 5,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "hscc-ck-rate",
+      "hscc-ck-concentration",
+      "hscc-ck-molecularity",
+      "hscc-ck-integrated",
+      "hscc-ck-collision",
+      "hscc-ck-temperature",
+      "hscc-ck-catalyst"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 6,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "hscc-ec-conductance",
+      "hscc-ec-electrolysis",
+      "hscc-ec-galvanic",
+      "hscc-ec-potential",
+      "hscc-ec-thermodynamics",
+      "hscc-ec-reference",
+      "hscc-ec-cells",
+      "hscc-ec-series"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 6,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "hscc-cc-ligands",
+      "hscc-cc-terms",
+      "hscc-cc-classification",
+      "hscc-cc-nomenclature",
+      "hscc-cc-isomerism",
+      "hscc-cc-stability",
+      "hscc-cc-bonding",
+      "hscc-cc-applications"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 13,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "transition-and-inner-transition-elements",
+    "chipLabel": "Transition Elements notes",
+    "slugs": [
+      "hscc-tr-configuration",
+      "hscc-tr-oxidation",
+      "hscc-tr-trends",
+      "hscc-tr-compounds",
+      "hscc-tr-properties",
+      "hscc-tr-extraction",
+      "hscc-tr-lanthanoids",
+      "hscc-tr-actinoids"
+    ],
+    "chapterName": "Transition and Inner Transition Elements",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 11,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "elements-of-group-16-17-and-18",
+    "chipLabel": "Groups 16, 17 and 18 notes",
+    "slugs": [
+      "hscc-gp-occurrence",
+      "hscc-gp-properties",
+      "hscc-gp-anomalous",
+      "hscc-gp-chemical",
+      "hscc-gp-allotropy",
+      "hscc-gp-oxoacids",
+      "hscc-gp-oxygen",
+      "hscc-gp-sulfur",
+      "hscc-gp-chlorine",
+      "hscc-gp-interhalogen",
+      "hscc-gp-xenon"
+    ],
+    "chapterName": "Elements of Groups 16, 17 and 18",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 14,
+      "traps": 71
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "hscc-ap-nomenclature",
+      "hscc-ap-alcohols",
+      "hscc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 6,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "halogen-derivatives",
+    "chipLabel": "Halogen Derivatives notes",
+    "slugs": [
+      "hscc-hd-classification",
+      "hscc-hd-nomenclature",
+      "hscc-hd-preparation",
+      "hscc-hd-physical",
+      "hscc-hd-optical",
+      "hscc-hd-substitution",
+      "hscc-hd-metals",
+      "hscc-hd-polyhalogen"
+    ],
+    "chapterName": "Halogen Derivatives",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 9,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "hscc-ak-classification",
+      "hscc-ak-nomenclature",
+      "hscc-ak-preparation",
+      "hscc-ak-acids",
+      "hscc-ak-physical",
+      "hscc-ak-polarity",
+      "hscc-ak-reactions",
+      "hscc-ak-carboxyl"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 6,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "hscc-bm-carbohydrates",
+      "hscc-bm-proteins",
+      "hscc-bm-nucleic"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "hscc-am-nomenclature",
+      "hscc-am-preparation",
+      "hscc-am-physical",
+      "hscc-am-basicity",
+      "hscc-am-reactions",
+      "hscc-am-diazonium",
+      "hscc-am-substitution"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 4,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "introduction-to-polymer-chemistry",
+    "chipLabel": "Polymer Chemistry notes",
+    "slugs": [
+      "hscc-po-classification",
+      "hscc-po-polymers",
+      "hscc-po-mass"
+    ],
+    "chapterName": "Introduction to Polymer Chemistry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 6,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mh-hsc-12-chemistry",
+    "subjectDisplay": "HSC Chemistry",
+    "chapterSlug": "green-chemistry-and-nanochemistry",
+    "chipLabel": "Green Chemistry and Nanochemistry notes",
+    "slugs": [
+      "hscc-gn-sustainable",
+      "hscc-gn-principles",
+      "hscc-gn-role",
+      "hscc-gn-nanoscale",
+      "hscc-gn-synthesis",
+      "hscc-gn-applications"
+    ],
+    "chapterName": "Green Chemistry and Nanochemistry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 8,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "cbp-ef-charge",
+      "cbp-ef-coulomb",
+      "cbp-ef-field",
+      "cbp-ef-dipole",
+      "cbp-ef-gauss",
+      "cbp-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 20,
+      "tables": 1,
+      "traps": 50
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "cbp-ep-potential",
+      "cbp-ep-equipotential",
+      "cbp-ep-energy",
+      "cbp-ep-conductors",
+      "cbp-ep-capacitors",
+      "cbp-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 2,
+      "traps": 50
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "cbp-ce-ohm",
+      "cbp-ce-drift",
+      "cbp-ce-temperature",
+      "cbp-ce-power",
+      "cbp-ce-combination",
+      "cbp-ce-cells",
+      "cbp-ce-kirchhoff"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 3,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "cbp-mm-barmagnet",
+      "cbp-mm-gauss",
+      "cbp-mm-magnetisation",
+      "cbp-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "cbp-mc-force",
+      "cbp-mc-biot",
+      "cbp-mc-ampere",
+      "cbp-mc-parallel",
+      "cbp-mc-torque",
+      "cbp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 20,
+      "tables": 0,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "cbp-ei-faraday",
+      "cbp-ei-lenz",
+      "cbp-ei-motional",
+      "cbp-ei-inductance",
+      "cbp-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 2,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "cbp-ac-resistor",
+      "cbp-ac-reactance",
+      "cbp-ac-lcr",
+      "cbp-ac-power",
+      "cbp-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 4,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "cbp-ew-displacement",
+      "cbp-ew-waves",
+      "cbp-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "cbp-wo-huygens",
+      "cbp-wo-refraction",
+      "cbp-wo-interference",
+      "cbp-wo-diffraction",
+      "cbp-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 6,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "cbp-ro-mirrors",
+      "cbp-ro-refraction",
+      "cbp-ro-lenses",
+      "cbp-ro-prism",
+      "cbp-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 3,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "cbp-dn-emission",
+      "cbp-dn-photoelectric",
+      "cbp-dn-einstein",
+      "cbp-dn-matter"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 5,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "cbp-at-rutherford",
+      "cbp-at-spectra",
+      "cbp-at-bohr",
+      "cbp-at-series",
+      "cbp-at-debroglie"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 3,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "cbp-nu-composition",
+      "cbp-nu-size",
+      "cbp-nu-binding",
+      "cbp-nu-force",
+      "cbp-nu-energy"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 6,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "cbse-12-physics",
+    "subjectDisplay": "CBSE Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics notes",
+    "titleName": "Semiconductor Electronics",
+    "slugs": [
+      "cbp-se-bands",
+      "cbp-se-extrinsic",
+      "cbp-se-junction",
+      "cbp-se-rectifier",
+      "cbp-se-special"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 12,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "cbc-so-types",
+      "cbc-so-concentration",
+      "cbc-so-solubility",
+      "cbc-so-raoult",
+      "cbc-so-ideal",
+      "cbc-so-colligative",
+      "cbc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 7,
+      "traps": 55
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "cbc-ec-cells",
+      "cbc-ec-galvanic",
+      "cbc-ec-nernst",
+      "cbc-ec-conductance",
+      "cbc-ec-electrolysis",
+      "cbc-ec-batteries",
+      "cbc-ec-fuel",
+      "cbc-ec-corrosion"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 7,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "cbc-ck-rate",
+      "cbc-ck-factors",
+      "cbc-ck-integrated",
+      "cbc-ck-temperature",
+      "cbc-ck-collision"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 2,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "cbc-df-position",
+      "cbc-df-configuration",
+      "cbc-df-properties",
+      "cbc-df-compounds",
+      "cbc-df-lanthanoids",
+      "cbc-df-actinoids"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 9,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "cbc-cc-werner",
+      "cbc-cc-terms",
+      "cbc-cc-nomenclature",
+      "cbc-cc-isomerism",
+      "cbc-cc-bonding",
+      "cbc-cc-carbonyls",
+      "cbc-cc-applications"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 13,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "cbc-ha-classification",
+      "cbc-ha-nomenclature",
+      "cbc-ha-bond",
+      "cbc-ha-preparation",
+      "cbc-ha-haloarenes",
+      "cbc-ha-physical",
+      "cbc-ha-reactions",
+      "cbc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 12,
+      "traps": 50
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "cbc-ap-classification",
+      "cbc-ap-nomenclature",
+      "cbc-ap-alcohols",
+      "cbc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 7,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "cbc-ak-nomenclature",
+      "cbc-ak-preparation",
+      "cbc-ak-physical",
+      "cbc-ak-reactions",
+      "cbc-ak-carboxyl",
+      "cbc-ak-acidprep",
+      "cbc-ak-acidphysical",
+      "cbc-ak-acidreactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 9,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "cbc-am-classification",
+      "cbc-am-nomenclature",
+      "cbc-am-preparation",
+      "cbc-am-physical",
+      "cbc-am-reactions",
+      "cbc-am-diazonium",
+      "cbc-am-synthesis"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 6,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cbse-12-chemistry",
+    "subjectDisplay": "CBSE Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "cbc-bm-carbohydrates",
+      "cbc-bm-proteins",
+      "cbc-bm-enzymes",
+      "cbc-bm-vitamins",
+      "cbc-bm-nucleic"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 15,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "cbm-it-branches",
+      "cbm-it-evaluate",
+      "cbm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 2,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "cbm-rf-relations",
+      "cbm-rf-equivalence",
+      "cbm-rf-functions",
+      "cbm-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 1,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "cbm-mt-order",
+      "cbm-mt-equality",
+      "cbm-mt-addition",
+      "cbm-mt-multiplication",
+      "cbm-mt-transpose",
+      "cbm-mt-symmetric",
+      "cbm-mt-inverse"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 20,
+      "tables": 1,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "cbm-dt-expand",
+      "cbm-dt-area",
+      "cbm-dt-cofactors",
+      "cbm-dt-inverse",
+      "cbm-dt-system"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "cbm-ad-rates",
+      "cbm-ad-increasing",
+      "cbm-ad-maxima",
+      "cbm-ad-absolute"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 52
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "cbm-cd-continuity",
+      "cbm-cd-chain",
+      "cbm-cd-implicit",
+      "cbm-cd-exponential",
+      "cbm-cd-logarithmic",
+      "cbm-cd-parametric",
+      "cbm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 24,
+      "tables": 1,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "cbm-ai-under",
+      "cbm-ai-bounded"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "cbm-in-antiderivative",
+      "cbm-in-substitution",
+      "cbm-in-trig",
+      "cbm-in-particular",
+      "cbm-in-partial",
+      "cbm-in-parts",
+      "cbm-in-special",
+      "cbm-in-definite",
+      "cbm-in-defsub",
+      "cbm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 37,
+      "tables": 1,
+      "traps": 98
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "cbm-de-order",
+      "cbm-de-solutions",
+      "cbm-de-separable",
+      "cbm-de-homogeneous",
+      "cbm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 1,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "cbm-va-types",
+      "cbm-va-addition",
+      "cbm-va-components",
+      "cbm-va-section",
+      "cbm-va-dot",
+      "cbm-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 22,
+      "tables": 2,
+      "traps": 58
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "cbm-tg-cosines",
+      "cbm-tg-line",
+      "cbm-tg-angle",
+      "cbm-tg-distance",
+      "cbm-tg-plane"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 1,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "cbm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-12-maths",
+    "subjectDisplay": "CBSE Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "cbm-pr-conditional",
+      "cbm-pr-multiplication",
+      "cbm-pr-independent",
+      "cbm-pr-total",
+      "cbm-pr-bayes",
+      "cbm-pr-distributions"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 23,
+      "tables": 1,
+      "traps": 60
+    }
   }
 ];
 
@@ -14155,6 +16256,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "spi-maths/quadratic-equations": () => import("@/app/notes/spi-maths/quadratic-equations/_data").then((m) => ({ chapter: m.SPI_QUADRATIC_EQUATIONS_CHAPTER, notes: m.SPI_QUADRATIC_EQUATIONS_NOTES })),
   "spi-maths/polynomials": () => import("@/app/notes/spi-maths/polynomials/_data").then((m) => ({ chapter: m.SPI_POLYNOMIALS_CHAPTER, notes: m.SPI_POLYNOMIALS_NOTES })),
   "spi-maths/algebraic-identities": () => import("@/app/notes/spi-maths/algebraic-identities/_data").then((m) => ({ chapter: m.SPI_ALGEBRAIC_IDENTITIES_CHAPTER, notes: m.SPI_ALGEBRAIC_IDENTITIES_NOTES })),
+  "spi-maths/time-speed-distance": () => import("@/app/notes/spi-maths/time-speed-distance/_data").then((m) => ({ chapter: m.SPI_TIME_SPEED_DISTANCE_CHAPTER, notes: m.SPI_TIME_SPEED_DISTANCE_NOTES })),
   "spi-english/vocabulary": () => import("@/app/notes/spi-english/vocabulary/_data").then((m) => ({ chapter: m.SPI_VOCABULARY_CHAPTER, notes: m.SPI_VOCABULARY_NOTES })),
   "spi-english/idioms-phrases": () => import("@/app/notes/spi-english/idioms-phrases/_data").then((m) => ({ chapter: m.SPI_IDIOMS_PHRASES_CHAPTER, notes: m.SPI_IDIOMS_PHRASES_NOTES })),
   "spi-english/grammar": () => import("@/app/notes/spi-english/grammar/_data").then((m) => ({ chapter: m.SPI_GRAMMAR_CHAPTER, notes: m.SPI_GRAMMAR_NOTES })),
@@ -14165,6 +16267,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "spi-reasoning/classification": () => import("@/app/notes/spi-reasoning/classification/_data").then((m) => ({ chapter: m.SPI_CLASSIFICATION_CHAPTER, notes: m.SPI_CLASSIFICATION_NOTES })),
   "spi-reasoning/series": () => import("@/app/notes/spi-reasoning/series/_data").then((m) => ({ chapter: m.SPI_SERIES_CHAPTER, notes: m.SPI_SERIES_NOTES })),
   "spi-reasoning/order-ranking": () => import("@/app/notes/spi-reasoning/order-ranking/_data").then((m) => ({ chapter: m.SPI_ORDER_RANKING_CHAPTER, notes: m.SPI_ORDER_RANKING_NOTES })),
+  "spi-reasoning/analogy": () => import("@/app/notes/spi-reasoning/analogy/_data").then((m) => ({ chapter: m.SPI_ANALOGY_CHAPTER, notes: m.SPI_ANALOGY_NOTES })),
   "spi-physics/electricity-magnetism": () => import("@/app/notes/spi-physics/electricity-magnetism/_data").then((m) => ({ chapter: m.SPI_ELECTRICITY_MAGNETISM_CHAPTER, notes: m.SPI_ELECTRICITY_MAGNETISM_NOTES })),
   "spi-physics/light-optics": () => import("@/app/notes/spi-physics/light-optics/_data").then((m) => ({ chapter: m.SPI_LIGHT_OPTICS_CHAPTER, notes: m.SPI_LIGHT_OPTICS_NOTES })),
   "spi-physics/sound": () => import("@/app/notes/spi-physics/sound/_data").then((m) => ({ chapter: m.SPI_SOUND_CHAPTER, notes: m.SPI_SOUND_NOTES })),
@@ -14470,6 +16573,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "homi-bhabha-9-physics/measurement-units": () => import("@/app/notes/homi-bhabha-9-physics/measurement-units/_data").then((m) => ({ chapter: m.HB9_MEASUREMENT_CHAPTER, notes: m.HB9_MEASUREMENT_NOTES })),
   "homi-bhabha-9-physics/ict": () => import("@/app/notes/homi-bhabha-9-physics/ict/_data").then((m) => ({ chapter: m.HB9_ICT_CHAPTER, notes: m.HB9_ICT_NOTES })),
   "homi-bhabha-9-physics/gravitation": () => import("@/app/notes/homi-bhabha-9-physics/gravitation/_data").then((m) => ({ chapter: m.HB9_GRAVITATION_CHAPTER, notes: m.HB9_GRAVITATION_NOTES })),
+  "homi-bhabha-9-physics/magnetism": () => import("@/app/notes/homi-bhabha-9-physics/magnetism/_data").then((m) => ({ chapter: m.HB9_MAGNETISM_CHAPTER, notes: m.HB9_MAGNETISM_NOTES })),
   "homi-bhabha-9-biology/human-body-health": () => import("@/app/notes/homi-bhabha-9-biology/human-body-health/_data").then((m) => ({ chapter: m.HB9_HUMAN_BODY_CHAPTER, notes: m.HB9_HUMAN_BODY_NOTES })),
   "homi-bhabha-9-biology/ecosystem-environment": () => import("@/app/notes/homi-bhabha-9-biology/ecosystem-environment/_data").then((m) => ({ chapter: m.HB9_ECOSYSTEM_CHAPTER, notes: m.HB9_ECOSYSTEM_NOTES })),
   "homi-bhabha-9-biology/life-processes": () => import("@/app/notes/homi-bhabha-9-biology/life-processes/_data").then((m) => ({ chapter: m.HB9_LIFE_PROCESSES_CHAPTER, notes: m.HB9_LIFE_PROCESSES_NOTES })),
@@ -14490,4 +16594,99 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "homi-bhabha-9-chemistry/periodic-classification": () => import("@/app/notes/homi-bhabha-9-chemistry/periodic-classification/_data").then((m) => ({ chapter: m.HB9_PERIODIC_CHAPTER, notes: m.HB9_PERIODIC_NOTES })),
   "homi-bhabha-9-chemistry/air-water-gases": () => import("@/app/notes/homi-bhabha-9-chemistry/air-water-gases/_data").then((m) => ({ chapter: m.HB9_AIR_CHAPTER, notes: m.HB9_AIR_NOTES })),
   "homi-bhabha-9-general-science/scientists-discoveries": () => import("@/app/notes/homi-bhabha-9-general-science/scientists-discoveries/_data").then((m) => ({ chapter: m.HB9_SCIENTISTS_CHAPTER, notes: m.HB9_SCIENTISTS_NOTES })),
+  "mh-scholarship-4-intelligence/classification-odd-one-out": () => import("@/app/notes/mh-scholarship-4-intelligence/classification-odd-one-out/_data").then((m) => ({ chapter: m.MS4_ODD_CHAPTER, notes: m.MS4_ODD_NOTES })),
+  "mh-scholarship-4-intelligence/analogy": () => import("@/app/notes/mh-scholarship-4-intelligence/analogy/_data").then((m) => ({ chapter: m.MS4_ANALOGY_CHAPTER, notes: m.MS4_ANALOGY_NOTES })),
+  "mh-scholarship-4-intelligence/coding-decoding": () => import("@/app/notes/mh-scholarship-4-intelligence/coding-decoding/_data").then((m) => ({ chapter: m.MS4_CODING_CHAPTER, notes: m.MS4_CODING_NOTES })),
+  "mh-scholarship-4-maths/fractions-decimals": () => import("@/app/notes/mh-scholarship-4-maths/fractions-decimals/_data").then((m) => ({ chapter: m.MS4_FRACTIONS_CHAPTER, notes: m.MS4_FRACTIONS_NOTES })),
+  "mh-scholarship-4-maths/multiplication-division": () => import("@/app/notes/mh-scholarship-4-maths/multiplication-division/_data").then((m) => ({ chapter: m.MS4_MULDIV_CHAPTER, notes: m.MS4_MULDIV_NOTES })),
+  "mh-scholarship-4-maths/units-of-measurement": () => import("@/app/notes/mh-scholarship-4-maths/units-of-measurement/_data").then((m) => ({ chapter: m.MS4_UNITS_CHAPTER, notes: m.MS4_UNITS_NOTES })),
+  "mh-scholarship-4-maths/numbers-number-system": () => import("@/app/notes/mh-scholarship-4-maths/numbers-number-system/_data").then((m) => ({ chapter: m.MS4_NUMBERS_CHAPTER, notes: m.MS4_NUMBERS_NOTES })),
+  "mh-scholarship-7-intelligence/classification-odd-one-out": () => import("@/app/notes/mh-scholarship-7-intelligence/classification-odd-one-out/_data").then((m) => ({ chapter: m.MS7_ODD_CHAPTER, notes: m.MS7_ODD_NOTES })),
+  "mh-scholarship-7-intelligence/analogy": () => import("@/app/notes/mh-scholarship-7-intelligence/analogy/_data").then((m) => ({ chapter: m.MS7_ANALOGY_CHAPTER, notes: m.MS7_ANALOGY_NOTES })),
+  "mh-scholarship-7-maths/algebraic-expressions": () => import("@/app/notes/mh-scholarship-7-maths/algebraic-expressions/_data").then((m) => ({ chapter: m.MS7_ALGEBRA_CHAPTER, notes: m.MS7_ALGEBRA_NOTES })),
+  "mh-scholarship-7-maths/perimeter-area": () => import("@/app/notes/mh-scholarship-7-maths/perimeter-area/_data").then((m) => ({ chapter: m.MS7_AREA_CHAPTER, notes: m.MS7_AREA_NOTES })),
+  "mh-hsc-12-physics/current-electricity": () => import("@/app/notes/mh-hsc-12-physics/current-electricity/_data").then((m) => ({ chapter: m.HSC_PH_CE_CHAPTER, notes: m.HSC_PH_CE_NOTES })),
+  "mh-hsc-12-physics/rotational-dynamics": () => import("@/app/notes/mh-hsc-12-physics/rotational-dynamics/_data").then((m) => ({ chapter: m.HSC_PH_RD_CHAPTER, notes: m.HSC_PH_RD_NOTES })),
+  "mh-hsc-12-physics/mechanical-properties-of-fluids": () => import("@/app/notes/mh-hsc-12-physics/mechanical-properties-of-fluids/_data").then((m) => ({ chapter: m.HSC_PH_MF_CHAPTER, notes: m.HSC_PH_MF_NOTES })),
+  "mh-hsc-12-physics/kinetic-theory-of-gases": () => import("@/app/notes/mh-hsc-12-physics/kinetic-theory-of-gases/_data").then((m) => ({ chapter: m.HSC_PH_KT_CHAPTER, notes: m.HSC_PH_KT_NOTES })),
+  "mh-hsc-12-physics/thermodynamics": () => import("@/app/notes/mh-hsc-12-physics/thermodynamics/_data").then((m) => ({ chapter: m.HSC_PH_TD_CHAPTER, notes: m.HSC_PH_TD_NOTES })),
+  "mh-hsc-12-physics/superposition-of-waves": () => import("@/app/notes/mh-hsc-12-physics/superposition-of-waves/_data").then((m) => ({ chapter: m.HSC_PH_SW_CHAPTER, notes: m.HSC_PH_SW_NOTES })),
+  "mh-hsc-12-physics/oscillations": () => import("@/app/notes/mh-hsc-12-physics/oscillations/_data").then((m) => ({ chapter: m.HSC_PH_OS_CHAPTER, notes: m.HSC_PH_OS_NOTES })),
+  "mh-hsc-12-physics/wave-optics": () => import("@/app/notes/mh-hsc-12-physics/wave-optics/_data").then((m) => ({ chapter: m.HSC_PH_WO_CHAPTER, notes: m.HSC_PH_WO_NOTES })),
+  "mh-hsc-12-physics/electrostatics": () => import("@/app/notes/mh-hsc-12-physics/electrostatics/_data").then((m) => ({ chapter: m.HSC_PH_ES_CHAPTER, notes: m.HSC_PH_ES_NOTES })),
+  "mh-hsc-12-physics/magnetic-fields-due-to-electric-current": () => import("@/app/notes/mh-hsc-12-physics/magnetic-fields-due-to-electric-current/_data").then((m) => ({ chapter: m.HSC_PH_MG_CHAPTER, notes: m.HSC_PH_MG_NOTES })),
+  "mh-hsc-12-physics/magnetic-materials": () => import("@/app/notes/mh-hsc-12-physics/magnetic-materials/_data").then((m) => ({ chapter: m.HSC_PH_MM_CHAPTER, notes: m.HSC_PH_MM_NOTES })),
+  "mh-hsc-12-physics/ac-circuits": () => import("@/app/notes/mh-hsc-12-physics/ac-circuits/_data").then((m) => ({ chapter: m.HSC_PH_AC_CHAPTER, notes: m.HSC_PH_AC_NOTES })),
+  "mh-hsc-12-physics/electromagnetic-induction": () => import("@/app/notes/mh-hsc-12-physics/electromagnetic-induction/_data").then((m) => ({ chapter: m.HSC_PH_EM_CHAPTER, notes: m.HSC_PH_EM_NOTES })),
+  "mh-hsc-12-physics/dual-nature-of-radiation-and-matter": () => import("@/app/notes/mh-hsc-12-physics/dual-nature-of-radiation-and-matter/_data").then((m) => ({ chapter: m.HSC_PH_DN_CHAPTER, notes: m.HSC_PH_DN_NOTES })),
+  "mh-hsc-12-physics/semiconductor-devices": () => import("@/app/notes/mh-hsc-12-physics/semiconductor-devices/_data").then((m) => ({ chapter: m.HSC_PH_SD_CHAPTER, notes: m.HSC_PH_SD_NOTES })),
+  "mh-hsc-12-physics/structure-of-atoms-and-nuclei": () => import("@/app/notes/mh-hsc-12-physics/structure-of-atoms-and-nuclei/_data").then((m) => ({ chapter: m.HSC_PH_AN_CHAPTER, notes: m.HSC_PH_AN_NOTES })),
+  "mh-hsc-12-maths/matrices": () => import("@/app/notes/mh-hsc-12-maths/matrices/_data").then((m) => ({ chapter: m.HSC_MA_MX_CHAPTER, notes: m.HSC_MA_MX_NOTES })),
+  "mh-hsc-12-maths/mathematical-logic": () => import("@/app/notes/mh-hsc-12-maths/mathematical-logic/_data").then((m) => ({ chapter: m.HSC_MA_ML_CHAPTER, notes: m.HSC_MA_ML_NOTES })),
+  "mh-hsc-12-maths/trigonometric-functions": () => import("@/app/notes/mh-hsc-12-maths/trigonometric-functions/_data").then((m) => ({ chapter: m.HSC_MA_TF_CHAPTER, notes: m.HSC_MA_TF_NOTES })),
+  "mh-hsc-12-maths/pair-of-straight-lines": () => import("@/app/notes/mh-hsc-12-maths/pair-of-straight-lines/_data").then((m) => ({ chapter: m.HSC_MA_PS_CHAPTER, notes: m.HSC_MA_PS_NOTES })),
+  "mh-hsc-12-maths/vectors": () => import("@/app/notes/mh-hsc-12-maths/vectors/_data").then((m) => ({ chapter: m.HSC_MA_VE_CHAPTER, notes: m.HSC_MA_VE_NOTES })),
+  "mh-hsc-12-maths/linear-programming": () => import("@/app/notes/mh-hsc-12-maths/linear-programming/_data").then((m) => ({ chapter: m.HSC_MA_LR_CHAPTER, notes: m.HSC_MA_LR_NOTES })),
+  "mh-hsc-12-maths/line-and-planes": () => import("@/app/notes/mh-hsc-12-maths/line-and-planes/_data").then((m) => ({ chapter: m.HSC_MA_LP_CHAPTER, notes: m.HSC_MA_LP_NOTES })),
+  "mh-hsc-12-maths/differentiation": () => import("@/app/notes/mh-hsc-12-maths/differentiation/_data").then((m) => ({ chapter: m.HSC_MA_DF_CHAPTER, notes: m.HSC_MA_DF_NOTES })),
+  "mh-hsc-12-maths/application-of-derivatives": () => import("@/app/notes/mh-hsc-12-maths/application-of-derivatives/_data").then((m) => ({ chapter: m.HSC_MA_AD_CHAPTER, notes: m.HSC_MA_AD_NOTES })),
+  "mh-hsc-12-maths/indefinite-integration": () => import("@/app/notes/mh-hsc-12-maths/indefinite-integration/_data").then((m) => ({ chapter: m.HSC_MA_II_CHAPTER, notes: m.HSC_MA_II_NOTES })),
+  "mh-hsc-12-maths/application-of-definite-integration": () => import("@/app/notes/mh-hsc-12-maths/application-of-definite-integration/_data").then((m) => ({ chapter: m.HSC_MA_AI_CHAPTER, notes: m.HSC_MA_AI_NOTES })),
+  "mh-hsc-12-maths/definite-integration": () => import("@/app/notes/mh-hsc-12-maths/definite-integration/_data").then((m) => ({ chapter: m.HSC_MA_DI_CHAPTER, notes: m.HSC_MA_DI_NOTES })),
+  "mh-hsc-12-maths/differential-equations": () => import("@/app/notes/mh-hsc-12-maths/differential-equations/_data").then((m) => ({ chapter: m.HSC_MA_DE_CHAPTER, notes: m.HSC_MA_DE_NOTES })),
+  "mh-hsc-12-maths/probability-distributions": () => import("@/app/notes/mh-hsc-12-maths/probability-distributions/_data").then((m) => ({ chapter: m.HSC_MA_PD_CHAPTER, notes: m.HSC_MA_PD_NOTES })),
+  "mh-hsc-12-maths/binomial-distribution": () => import("@/app/notes/mh-hsc-12-maths/binomial-distribution/_data").then((m) => ({ chapter: m.HSC_MA_BD_CHAPTER, notes: m.HSC_MA_BD_NOTES })),
+  "mh-hsc-12-chemistry/solid-state": () => import("@/app/notes/mh-hsc-12-chemistry/solid-state/_data").then((m) => ({ chapter: m.HSC_CH_SS_CHAPTER, notes: m.HSC_CH_SS_NOTES })),
+  "mh-hsc-12-chemistry/solutions": () => import("@/app/notes/mh-hsc-12-chemistry/solutions/_data").then((m) => ({ chapter: m.HSC_CH_SO_CHAPTER, notes: m.HSC_CH_SO_NOTES })),
+  "mh-hsc-12-chemistry/ionic-equilibria": () => import("@/app/notes/mh-hsc-12-chemistry/ionic-equilibria/_data").then((m) => ({ chapter: m.HSC_CH_IE_CHAPTER, notes: m.HSC_CH_IE_NOTES })),
+  "mh-hsc-12-chemistry/chemical-thermodynamics": () => import("@/app/notes/mh-hsc-12-chemistry/chemical-thermodynamics/_data").then((m) => ({ chapter: m.HSC_CH_TH_CHAPTER, notes: m.HSC_CH_TH_NOTES })),
+  "mh-hsc-12-chemistry/chemical-kinetics": () => import("@/app/notes/mh-hsc-12-chemistry/chemical-kinetics/_data").then((m) => ({ chapter: m.HSC_CH_CK_CHAPTER, notes: m.HSC_CH_CK_NOTES })),
+  "mh-hsc-12-chemistry/electrochemistry": () => import("@/app/notes/mh-hsc-12-chemistry/electrochemistry/_data").then((m) => ({ chapter: m.HSC_CH_EC_CHAPTER, notes: m.HSC_CH_EC_NOTES })),
+  "mh-hsc-12-chemistry/coordination-compounds": () => import("@/app/notes/mh-hsc-12-chemistry/coordination-compounds/_data").then((m) => ({ chapter: m.HSC_CH_CC_CHAPTER, notes: m.HSC_CH_CC_NOTES })),
+  "mh-hsc-12-chemistry/transition-and-inner-transition-elements": () => import("@/app/notes/mh-hsc-12-chemistry/transition-and-inner-transition-elements/_data").then((m) => ({ chapter: m.HSC_CH_TR_CHAPTER, notes: m.HSC_CH_TR_NOTES })),
+  "mh-hsc-12-chemistry/elements-of-group-16-17-and-18": () => import("@/app/notes/mh-hsc-12-chemistry/elements-of-group-16-17-and-18/_data").then((m) => ({ chapter: m.HSC_CH_GP_CHAPTER, notes: m.HSC_CH_GP_NOTES })),
+  "mh-hsc-12-chemistry/alcohols-phenols-and-ethers": () => import("@/app/notes/mh-hsc-12-chemistry/alcohols-phenols-and-ethers/_data").then((m) => ({ chapter: m.HSC_CH_AP_CHAPTER, notes: m.HSC_CH_AP_NOTES })),
+  "mh-hsc-12-chemistry/halogen-derivatives": () => import("@/app/notes/mh-hsc-12-chemistry/halogen-derivatives/_data").then((m) => ({ chapter: m.HSC_CH_HD_CHAPTER, notes: m.HSC_CH_HD_NOTES })),
+  "mh-hsc-12-chemistry/aldehydes-ketones-and-carboxylic-acids": () => import("@/app/notes/mh-hsc-12-chemistry/aldehydes-ketones-and-carboxylic-acids/_data").then((m) => ({ chapter: m.HSC_CH_AK_CHAPTER, notes: m.HSC_CH_AK_NOTES })),
+  "mh-hsc-12-chemistry/biomolecules": () => import("@/app/notes/mh-hsc-12-chemistry/biomolecules/_data").then((m) => ({ chapter: m.HSC_CH_BM_CHAPTER, notes: m.HSC_CH_BM_NOTES })),
+  "mh-hsc-12-chemistry/amines": () => import("@/app/notes/mh-hsc-12-chemistry/amines/_data").then((m) => ({ chapter: m.HSC_CH_AM_CHAPTER, notes: m.HSC_CH_AM_NOTES })),
+  "mh-hsc-12-chemistry/introduction-to-polymer-chemistry": () => import("@/app/notes/mh-hsc-12-chemistry/introduction-to-polymer-chemistry/_data").then((m) => ({ chapter: m.HSC_CH_PO_CHAPTER, notes: m.HSC_CH_PO_NOTES })),
+  "mh-hsc-12-chemistry/green-chemistry-and-nanochemistry": () => import("@/app/notes/mh-hsc-12-chemistry/green-chemistry-and-nanochemistry/_data").then((m) => ({ chapter: m.HSC_CH_GN_CHAPTER, notes: m.HSC_CH_GN_NOTES })),
+  "cbse-12-physics/electric-charges-and-fields": () => import("@/app/notes/cbse-12-physics/electric-charges-and-fields/_data").then((m) => ({ chapter: m.CB_PH_EF_CHAPTER, notes: m.CB_PH_EF_NOTES })),
+  "cbse-12-physics/electrostatic-potential-and-capacitance": () => import("@/app/notes/cbse-12-physics/electrostatic-potential-and-capacitance/_data").then((m) => ({ chapter: m.CB_PH_EP_CHAPTER, notes: m.CB_PH_EP_NOTES })),
+  "cbse-12-physics/current-electricity": () => import("@/app/notes/cbse-12-physics/current-electricity/_data").then((m) => ({ chapter: m.CB_PH_CE_CHAPTER, notes: m.CB_PH_CE_NOTES })),
+  "cbse-12-physics/magnetism-and-matter": () => import("@/app/notes/cbse-12-physics/magnetism-and-matter/_data").then((m) => ({ chapter: m.CB_PH_MM_CHAPTER, notes: m.CB_PH_MM_NOTES })),
+  "cbse-12-physics/moving-charges-and-magnetism": () => import("@/app/notes/cbse-12-physics/moving-charges-and-magnetism/_data").then((m) => ({ chapter: m.CB_PH_MC_CHAPTER, notes: m.CB_PH_MC_NOTES })),
+  "cbse-12-physics/electromagnetic-induction": () => import("@/app/notes/cbse-12-physics/electromagnetic-induction/_data").then((m) => ({ chapter: m.CB_PH_EI_CHAPTER, notes: m.CB_PH_EI_NOTES })),
+  "cbse-12-physics/alternating-current": () => import("@/app/notes/cbse-12-physics/alternating-current/_data").then((m) => ({ chapter: m.CB_PH_AC_CHAPTER, notes: m.CB_PH_AC_NOTES })),
+  "cbse-12-physics/electromagnetic-waves": () => import("@/app/notes/cbse-12-physics/electromagnetic-waves/_data").then((m) => ({ chapter: m.CB_PH_EW_CHAPTER, notes: m.CB_PH_EW_NOTES })),
+  "cbse-12-physics/wave-optics": () => import("@/app/notes/cbse-12-physics/wave-optics/_data").then((m) => ({ chapter: m.CB_PH_WO_CHAPTER, notes: m.CB_PH_WO_NOTES })),
+  "cbse-12-physics/ray-optics-and-optical-instruments": () => import("@/app/notes/cbse-12-physics/ray-optics-and-optical-instruments/_data").then((m) => ({ chapter: m.CB_PH_RO_CHAPTER, notes: m.CB_PH_RO_NOTES })),
+  "cbse-12-physics/dual-nature-of-radiation-and-matter": () => import("@/app/notes/cbse-12-physics/dual-nature-of-radiation-and-matter/_data").then((m) => ({ chapter: m.CB_PH_DN_CHAPTER, notes: m.CB_PH_DN_NOTES })),
+  "cbse-12-physics/atoms": () => import("@/app/notes/cbse-12-physics/atoms/_data").then((m) => ({ chapter: m.CB_PH_AT_CHAPTER, notes: m.CB_PH_AT_NOTES })),
+  "cbse-12-physics/nuclei": () => import("@/app/notes/cbse-12-physics/nuclei/_data").then((m) => ({ chapter: m.CB_PH_NU_CHAPTER, notes: m.CB_PH_NU_NOTES })),
+  "cbse-12-physics/semiconductor-electronics": () => import("@/app/notes/cbse-12-physics/semiconductor-electronics/_data").then((m) => ({ chapter: m.CB_PH_SE_CHAPTER, notes: m.CB_PH_SE_NOTES })),
+  "cbse-12-chemistry/solutions": () => import("@/app/notes/cbse-12-chemistry/solutions/_data").then((m) => ({ chapter: m.CB_CH_SO_CHAPTER, notes: m.CB_CH_SO_NOTES })),
+  "cbse-12-chemistry/electrochemistry": () => import("@/app/notes/cbse-12-chemistry/electrochemistry/_data").then((m) => ({ chapter: m.CB_CH_EC_CHAPTER, notes: m.CB_CH_EC_NOTES })),
+  "cbse-12-chemistry/chemical-kinetics": () => import("@/app/notes/cbse-12-chemistry/chemical-kinetics/_data").then((m) => ({ chapter: m.CB_CH_CK_CHAPTER, notes: m.CB_CH_CK_NOTES })),
+  "cbse-12-chemistry/d-and-f-block-elements": () => import("@/app/notes/cbse-12-chemistry/d-and-f-block-elements/_data").then((m) => ({ chapter: m.CB_CH_DF_CHAPTER, notes: m.CB_CH_DF_NOTES })),
+  "cbse-12-chemistry/coordination-compounds": () => import("@/app/notes/cbse-12-chemistry/coordination-compounds/_data").then((m) => ({ chapter: m.CB_CH_CC_CHAPTER, notes: m.CB_CH_CC_NOTES })),
+  "cbse-12-chemistry/haloalkanes-and-haloarenes": () => import("@/app/notes/cbse-12-chemistry/haloalkanes-and-haloarenes/_data").then((m) => ({ chapter: m.CB_CH_HA_CHAPTER, notes: m.CB_CH_HA_NOTES })),
+  "cbse-12-chemistry/alcohols-phenols-and-ethers": () => import("@/app/notes/cbse-12-chemistry/alcohols-phenols-and-ethers/_data").then((m) => ({ chapter: m.CB_CH_AP_CHAPTER, notes: m.CB_CH_AP_NOTES })),
+  "cbse-12-chemistry/aldehydes-ketones-and-carboxylic-acids": () => import("@/app/notes/cbse-12-chemistry/aldehydes-ketones-and-carboxylic-acids/_data").then((m) => ({ chapter: m.CB_CH_AK_CHAPTER, notes: m.CB_CH_AK_NOTES })),
+  "cbse-12-chemistry/amines": () => import("@/app/notes/cbse-12-chemistry/amines/_data").then((m) => ({ chapter: m.CB_CH_AM_CHAPTER, notes: m.CB_CH_AM_NOTES })),
+  "cbse-12-chemistry/biomolecules": () => import("@/app/notes/cbse-12-chemistry/biomolecules/_data").then((m) => ({ chapter: m.CB_CH_BM_CHAPTER, notes: m.CB_CH_BM_NOTES })),
+  "cbse-12-maths/inverse-trigonometric-functions": () => import("@/app/notes/cbse-12-maths/inverse-trigonometric-functions/_data").then((m) => ({ chapter: m.CB_MA_IT_CHAPTER, notes: m.CB_MA_IT_NOTES })),
+  "cbse-12-maths/relations-and-functions": () => import("@/app/notes/cbse-12-maths/relations-and-functions/_data").then((m) => ({ chapter: m.CB_MA_RF_CHAPTER, notes: m.CB_MA_RF_NOTES })),
+  "cbse-12-maths/matrices": () => import("@/app/notes/cbse-12-maths/matrices/_data").then((m) => ({ chapter: m.CB_MA_MT_CHAPTER, notes: m.CB_MA_MT_NOTES })),
+  "cbse-12-maths/determinants": () => import("@/app/notes/cbse-12-maths/determinants/_data").then((m) => ({ chapter: m.CB_MA_DT_CHAPTER, notes: m.CB_MA_DT_NOTES })),
+  "cbse-12-maths/application-of-derivatives": () => import("@/app/notes/cbse-12-maths/application-of-derivatives/_data").then((m) => ({ chapter: m.CB_MA_AD_CHAPTER, notes: m.CB_MA_AD_NOTES })),
+  "cbse-12-maths/continuity-and-differentiability": () => import("@/app/notes/cbse-12-maths/continuity-and-differentiability/_data").then((m) => ({ chapter: m.CB_MA_CD_CHAPTER, notes: m.CB_MA_CD_NOTES })),
+  "cbse-12-maths/application-of-integrals": () => import("@/app/notes/cbse-12-maths/application-of-integrals/_data").then((m) => ({ chapter: m.CB_MA_AI_CHAPTER, notes: m.CB_MA_AI_NOTES })),
+  "cbse-12-maths/integrals": () => import("@/app/notes/cbse-12-maths/integrals/_data").then((m) => ({ chapter: m.CB_MA_IN_CHAPTER, notes: m.CB_MA_IN_NOTES })),
+  "cbse-12-maths/differential-equations": () => import("@/app/notes/cbse-12-maths/differential-equations/_data").then((m) => ({ chapter: m.CB_MA_DE_CHAPTER, notes: m.CB_MA_DE_NOTES })),
+  "cbse-12-maths/vector-algebra": () => import("@/app/notes/cbse-12-maths/vector-algebra/_data").then((m) => ({ chapter: m.CB_MA_VA_CHAPTER, notes: m.CB_MA_VA_NOTES })),
+  "cbse-12-maths/three-dimensional-geometry": () => import("@/app/notes/cbse-12-maths/three-dimensional-geometry/_data").then((m) => ({ chapter: m.CB_MA_TG_CHAPTER, notes: m.CB_MA_TG_NOTES })),
+  "cbse-12-maths/linear-programming": () => import("@/app/notes/cbse-12-maths/linear-programming/_data").then((m) => ({ chapter: m.CB_MA_LP_CHAPTER, notes: m.CB_MA_LP_NOTES })),
+  "cbse-12-maths/probability": () => import("@/app/notes/cbse-12-maths/probability/_data").then((m) => ({ chapter: m.CB_MA_PR_CHAPTER, notes: m.CB_MA_PR_NOTES })),
 };

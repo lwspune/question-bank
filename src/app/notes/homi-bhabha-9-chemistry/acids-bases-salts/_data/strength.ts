@@ -6,7 +6,7 @@ export const HB9_AB_STRENGTH_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In water an acid gives H⁺ ions and a base gives OH⁻ ions; a strong one breaks up almost completely and a weak one only partly, and basicity counts the H⁺ ions one molecule of an acid can give.",
   whyItMatters:
-    "Ten questions in the bank, one EASY, seven MODERATE and two HARD. Four ask whether an acid or base is strong or weak (or which solutions light a bulb), three count the basicity of an acid or the acidity of a base, and three ask what happens when an acid is added to water.",
+    "Eleven questions in the bank, one EASY, eight MODERATE and two HARD. Four ask whether an acid or base is strong or weak (or which solutions light a bulb), four count the basicity of an acid or the acidity of a base (one of them compares the normality of two acid solutions), and three ask what happens when an acid is added to water.",
   concepts: [
     {
       kind: "reference" as const,

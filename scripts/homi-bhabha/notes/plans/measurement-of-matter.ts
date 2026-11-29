@@ -22,11 +22,11 @@ const plan: ReshapePlan = {
   order: [T.mass, T.laws, T.mole],
   byPrefix: {
     [T.mass]: ["8853a139", "fcb56a18", "10b663fb", "2065d434", "575d3d71"],
-    [T.laws]: ["af39f112", "3d8053f2", "cbca09ed", "ec263948"],
-    [T.mole]: ["8729d205", "5f117227", "d270bb41", "9384e40f", "d6b9bdac", "4e10b403", "e2b2ba7f"],
+    [T.laws]: ["c05b6174", "57524344", "af39f112", "3d8053f2", "cbca09ed", "ec263948"],
+    [T.mole]: ["ad070a22", "fa396eba", "50a6a00e", "8729d205", "5f117227", "d270bb41", "9384e40f", "d6b9bdac", "4e10b403", "e2b2ba7f"],
   },
-  expected: { [T.mass]: 5, [T.laws]: 4, [T.mole]: 7 },
-  total: 16,
+  expected: { [T.mass]: 5, [T.laws]: 6, [T.mole]: 10 },
+  total: 21,
 };
 
 export default plan;

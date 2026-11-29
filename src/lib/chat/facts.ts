@@ -9,7 +9,10 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
-import { formatPrice, planLengthLabel, type PlanCurrency } from "@/lib/billing/plans";
+import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type PlanCurrency } from "@/lib/billing/plans";
+import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
+import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
+import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
 import type { VPageContext } from "./pageContext";
 import { GUIDE_CATALOG } from "@/lib/guide/guideCatalog";
@@ -19,7 +22,11 @@ import { NOT_UNDERSTOOD } from "./understood";
 import { explainStepMessage } from "./stepChips";
 import { languageLine, type VLanguage } from "./language";
 import { followUpTailLine } from "./followUp";
-import type { ExamEntry } from "@/lib/exam/examContext";
+import { isAskVMessage } from "./askVEvent";
+import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
+import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
+import { courseHref } from "@/lib/learn/links";
+import { SUBJECT_NAMES } from "@/lib/learn/subjects";
 
 export type ChatExamFact = {
   /** The registry slug: names the exam's page that lists every chapter. Absent in the FAQ's own facts. */
@@ -137,6 +144,17 @@ export function buildPlanFacts(plans: readonly ChatPlanFact[]): string[] {
   });
 }
 
+/**
+ * How pass prices work on www (2026-11-27): upgrading, Vault Points, the
+ * invite discount, and that a pass never renews. Each sentence lives beside
+ * the code it describes (lib/billing, lib/referrals), so changing a rule there
+ * changes what V says. Before, V knew only list prices and called a student's
+ * own ₹300 upgrade price a payment outside the site.
+ */
+export function buildPassRuleFacts(): string[] {
+  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, PASS_RENEWAL_V_FACT];
+}
+
 /** What a free account gets today, from the live limits. A limit that is off is unlimited. */
 export function buildFreeFacts(limits: FreeLimits | null): string[] {
   if (!limits) return [];
@@ -151,7 +169,8 @@ export function buildFreeFacts(limits: FreeLimits | null): string[] {
     // Free downloads are once per account (0131/0139, 0150); papersPerDay is the
     // daily cap on PASS HOLDERS (0137), never a free allowance. V sold it as one.
     "Downloads: one free paper per account (its question paper and answer key) and one free chapter formula sheet; after that, PDF downloads need the Premium Pass.",
-    n(limits.papersPerDay, "Premium Pass holders can download up to {n} different whole past papers a day.", "Premium Pass holders have no daily limit on whole past papers right now."),
+    // Since 0299 the daily cap counts papers built on /browse too, not only whole past papers.
+    n(limits.papersPerDay, "Premium Pass holders can download up to {n} different papers a day, counting whole past papers and papers built from questions on /browse; a paper's answer key and downloading the same paper again are free.", "Premium Pass holders have no daily limit on paper downloads right now."),
   ];
 }
 
@@ -171,9 +190,36 @@ export function buildIntlFreeFacts(limits: FreeLimits | null): string[] {
   ];
 }
 
+/**
+ * The Learn courses, from the generated chapter-link file (`npm run learn:links`), so a new course
+ * reaches V without an edit here. Each course by its own link: V's reply links stop at "#", so an
+ * exam's hub anchor (its learnPath when it has several subjects) would link only to /learn.
+ */
+function learnLine(): string {
+  const byExam = new Map<string, string[]>();
+  for (const key of Object.keys(LEARN_BANK_CHAPTERS)) {
+    const course = key.split("/")[0];
+    const exam = course.slice(0, course.lastIndexOf("-"));
+    const list = byExam.get(exam) ?? [];
+    if (!list.includes(course)) list.push(course);
+    byExam.set(exam, list);
+  }
+  const subjectOf = (course: string) => course.slice(course.lastIndexOf("-") + 1);
+  const order = Object.keys(SUBJECT_NAMES);
+  const courses = EXAM_REGISTRY.filter((e) => byExam.has(e.slug)).map((e) => {
+    const list = [...byExam.get(e.slug)!].sort((a, b) => order.indexOf(subjectOf(a)) - order.indexOf(subjectOf(b)));
+    return `${e.displayName} ${e.slug} (${list.map(subjectOf).join(", ")})`;
+  });
+  return `/learn: step-by-step lessons, one idea at a time: a short lesson, then questions until the student has it, with the mistake behind each wrong answer explained. A course is ${courseHref("<exam>-<subject>")}, e.g. ${courseHref("nda-physics")}. Courses: ${courses.join("; ")}. In the account menu.`;
+}
+
 /** Hand-written: there's no registry for "what's at this route", and building
  *  one for a handful of static pointers would be over-engineering. Every path
- *  here may be linked in a reply (lib/chat/replyLinks.ts). */
+ *  here may be linked in a reply (lib/chat/replyLinks.ts).
+ *  tests/chat-nav-coverage.test.ts fails on a page under src/app that is
+ *  neither here nor on its NOT_FOR_V list (2026-11-24: V told a student there
+ *  was no homework section). A page that changes what it does keeps its
+ *  address, so update its line here in the same branch. */
 export const NAV_FACTS: readonly string[] = [
   "/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover.",
   "/mock: real past papers as timed, auto-graded online tests.",
@@ -182,19 +228,36 @@ export const NAV_FACTS: readonly string[] = [
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
   "/notes: teaching notes per chapter, free to read.",
   "/guide: exam strategy guides (which chapters to prioritise, how to spend your time).",
+  "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper).",
+  learnLine(),
+  "/formula: an index of formula sheets, one per notes chapter (formulas, reference tables and common traps), free to read. It is an index only: when a student asks for one chapter's formulas, answer as you would any question about that chapter and link the chapter, with /formula as an extra.",
+  "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free.",
+  "/play: free learning games: quick sums, vocabulary, projectiles, the periodic table, history dates and the map of India.",
+  "/store: PYQ ebooks to buy once and keep (the questions asked again and again, and every question chapter by chapter, with full solutions, as PDFs), plus online courses from a partner (viewing one needs a free account: a signed-out tap asks the student to sign up first, then opens the course). The Store button in the header.",
+  "/school-exams: for a parent or a school student (Class 1 to 10): pick the class the child is in now and see every admission test (Sainik Schools AISSEE, Navodaya, RMS, RIMC, SPI), government scholarship (NMMS, Maharashtra Scholarship) and science or maths competition (Homi Bhabha, IOQM, NSEJS, VVM, INSPIRE-MANAK, Children's Science Congress) they can sit, with who can apply, when, and the official site. Each class has its own page, /school-exams/class-5 and so on. Last on Class 8 to 10, under Other well-known exams, is the Maharashtra Talent Search (MTS), run by a private Pune college. It covers India and Maharashtra only, and no private olympiads or coaching tests.",
+  "/score-calculator: free answer-key score calculators for JEE Main and SSC exams: the student brings their response sheet and gets their marks on the official key, part by part.",
+  "/classes: offline classroom coaching in Pune (NDA, CDS, AFCAT, SPI, MHT-CET, JEE, 10th and 12th boards, SSC CGL). A signed-in student leaves their number and the team calls. In the account menu.",
+  "/start: how PYQ Vault works: sit a real past paper, fix what you missed five questions at a time, and watch your chapter map fill.",
+  "/blog: exam news, dates and paper analysis; every date links to the official notice.",
+  "/results: PYQ Vault students who cleared their exams, shown with their permission.",
   "/drill: practise the questions you got wrong (needs a free account).",
+  "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
   "/saved: the questions a student saved to come back to (needs a free account).",
   "/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account).",
   "/me/map: a student's mastery map, chapter by chapter (needs a free account).",
-  "/me: a student's own home page: what to do next, and for a Class 12 board student the board plan (start it there, then a card of tasks each day) (needs a free account).",
+  "/me: a student's own home page: what to do next (needs a free account).",
+  "Exam circles (2026-11-26: renamed from Exam rooms; call them circles): the round chat button at the bottom left of every page (signed-in students; V is the one at the bottom right), also in the account menu as Exam circles. One group chat per exam, and a student sees the circles for the exams on their profile, each with Join. A student picks a circle nickname when joining (other students never see their real name) and can change it from the circle's menu. Each circle has a past question pinned every morning, students' doubts and replies, and an Ask V button on a doubt that gets V's answer posted in the circle. Any message can get a reaction: press and hold it (or tap its smiley) and pick one of six (thumbs up, heart, laughing, surprised, thank you, fire); one per student per message, tap it again to take it away, and students see how many gave each, not who. Phone numbers, emails, links and social media handles cannot be posted, and Report hides a message after 3 reports. For focused study the button can be hidden for 2 hours or until turned back on, from the circles list's menu or on /account; the circles stay open from the account menu. To see another exam's circle, add that exam on /account.",
   "Build a practice test: a button in this chat window; V builds a test from the chapters, length and difficulty the student picks.",
   "How's my progress: a button beside it in this chat window for a signed-in student who has practised; it shows a card of their own numbers (this week's answers, mistakes fixed, exam covered, mocks, chapters, notes read) with Fix my mistakes (/drill) and View full performance (/performance).",
-  "My plan for today: a button in this chat window for a student on the board plan; it shows today's card of board plan tasks, each linked to its work.",
-  "/signup: create a free account (Google or email).",
+  "My plan for today: a button in this chat window for a student already on the board plan; it pins today's card of board plan tasks at the top of this chat for the day, each task linked to its work. The board plan is only in this chat and takes no new starters.",
+  "/signup: create a free account (Google or email). /login: sign in to an existing account.",
+  "/account: a student's account and pass.",
   "/pricing: the Premium Pass and how to buy it.",
   "Ask a parent to pay: a student who cannot pay themselves taps \"Ask a parent to pay\" under a pass on /pricing, or under a pass offer when a free limit is reached. It makes a payment link to send by WhatsApp (or share or copy); the parent pays by UPI, card or netbanking with no account, and the pass comes to the student's account.",
   "Sign out: tap the round letter button at the top right of any page (the account menu), then Sign out at the bottom of the menu.",
   "/about: who runs PYQ Vault, and the contact form to write to the team about a payment, the pass or an account problem.",
+  "/contact: how to write to the team. /feedback: send the team feedback about the site.",
+  "/refunds, /terms, /privacy: the refund policy, the terms of use and the privacy policy.",
   "/app: how to install the PYQ Vault app. There is no app in the Play Store or App Store, but the site installs like one: on Android, /app has an Install button (or Chrome's three-dot menu, then Add to Home screen); on iPhone, Safari's Share button, then Add to Home Screen. It then opens from the home screen in its own window, like an app.",
 ];
 
@@ -218,6 +281,32 @@ export const INTL_NAV_FACTS: readonly string[] = [
   "/contact: how to write to the team about a payment, the pass or an account problem.",
   "Sign out: the Sign out button at the top right of any page (on a phone, the door-and-arrow icon beside Account).",
 ];
+
+/**
+ * What each international exam is, in words a visitor asking about studying
+ * abroad would recognise (2026-11-23). The registry carries no such line, and
+ * an exam on its own ("ENEM") means nothing to a student from India.
+ */
+const ABROAD_DESCRIPTION: Readonly<Record<string, string>> = {
+  imat: "the entrance test for English-taught medicine in Italy",
+  enem: "Brazil's national exam for entry to its universities",
+};
+
+/**
+ * INTERNATIONAL EXAMS, told to www's V only (2026-11-23): on 22 Nov two
+ * visitors asked www's V for exams abroad (YÖS, the Korean GKS) and V, which
+ * knew only Indian exams, offered them NDA and JEE. Each line links the exam's
+ * /exams page, which www sends on to intl (lib/sites/intl intlExamOfPath).
+ * Throws on an exam with no description so a new intl exam cannot reach V
+ * as a bare name.
+ */
+export function buildAbroadFacts(exams: readonly Pick<ExamEntry, "slug" | "displayName">[]): string[] {
+  return exams.map((e) => {
+    const what = ABROAD_DESCRIPTION[e.slug];
+    if (!what) throw new Error(`V: no description of the intl exam ${e.slug} (ABROAD_DESCRIPTION)`);
+    return `${e.displayName} (${what}): /exams/${e.slug}`;
+  });
+}
 
 /** NOTES on intl (2026-11-19): each live intl exam's notes hub, from the registry (intl notes are not in the www notes nav). */
 export function buildIntlNotesFacts(exams: readonly Pick<ExamEntry, "displayName" | "notesPath">[]): string[] {
@@ -265,6 +354,8 @@ export function buildNotesFacts(
 export type ChatFacts = {
   exams: readonly string[];
   plans: readonly string[];
+  /** How pass prices work: upgrade, Vault Points, invites, renewal (buildPassRuleFacts; www only). */
+  passRules?: readonly string[];
   /** What a free account gets (buildFreeFacts). */
   free?: readonly string[];
   bankTotal: number;
@@ -281,6 +372,8 @@ export type ChatFacts = {
   site?: ChatSite;
   /** How the passes on sale are paid for (billing/paymentLine payMethods); www's words when absent. */
   payBy?: string;
+  /** www only: the exams on intl.pyqvault.com (buildAbroadFacts), 2026-11-23. */
+  abroad?: readonly string[];
 };
 
 /**
@@ -304,17 +397,30 @@ function siteText(facts: ChatFacts) {
       : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. For a whole past paper, point to /mock.`,
     boardTop10: intl ? "" : "; for board exams also point to each chapter's Top 10 PYQs on /board",
     payBy,
+    team: intl ? "/contact" : "/about",
+    // 2026-11-27: V called a Practice Pass holder's ₹300 upgrade price a payment outside the site.
+    ownPrice: intl
+      ? ""
+      : "\n6d. A price the student names that is not a list price in PASSES ON SALE is most likely their own price on /pricing: an upgrade from a pass they hold, Vault Points or a friend's invite discount. When THEIR PASS is given at the end, answer from it. Never call a price shown on our site a scam, and never tell them not to pay it. Warn about paying outside the site only when they say someone outside PYQ Vault asked them for money.",
     coverage: intl
       ? "Whether a pass covers other exams: each exam below says when it is free, and a pass is for the exam its perks name; link /pricing."
       : "Whether a pass is for one exam or all of them: each pass covers every exam on PYQ Vault, not just one, so a student preparing for two exams needs one pass; link /pricing.",
     paymentProblems: intl
       ? "6a. Payment problems (they paid, money was taken, the pass is not showing, a refund): in your first reply say you cannot see payments, tell them to write to the team through /contact, giving the receipt or order number from their payment email and the email they paid with, and say that a payment that failed is returned by their bank on its own. Do not ask which exam they study."
       : "6a. Payment problems (they paid, money was taken, the pass is not showing, a refund): in your first reply say you cannot see payments, tell them to write to the team with the contact form on /about, giving the payment ID or UPI reference and the email they paid with, and say that a payment that failed is returned by their bank on its own, usually within 5 to 7 working days. Do not ask which exam they study.",
+    // 2026-11-23: two visitors asked www's V for YÖS and the Korean GKS (V eval 520f176b, f0a108b0, 941aa38b).
+    notHere: intl
+      ? "3e. An exam not in EXAMS (another country's exam, a scholarship, an exam we do not cover), or a name you do not know that they ask whether we have (\"do you have X\"; never ask what it means): say plainly that it is not on PYQ Vault yet. Never send them to /browse to look for it."
+      : "3e. An exam not in EXAMS (another country's exam, a scholarship, an exam we do not cover), or a name you do not know that they ask whether we have (\"do you have X\"; never ask what it means): reply in two sentences. First, say plainly that it is not on PYQ Vault yet. Second, unless it is an Indian exam, say that our international entrance exams are on our international site, intl.pyqvault.com, naming each one from INTERNATIONAL EXAMS with its page written out as a bare path after a space (such as \"IMAT: /exams/imat\"), never joined to the site's name. Never send them to /browse to look for it, and add no other exam and no question back.",
+    kindsOfExams: intl
+      ? "(the exams in EXAMS)"
+      : "(JEE, NEET, NDA, MHT-CET, board exams from Class 9 to 12, government exams such as SSC, and international exams such as IMAT)",
     progressPath: intl ? "/me/map" : "/performance",
     language: intl
       ? "10. Reply in the language the student writes in (English, Italian, Portuguese or any other)."
       : `10. Reply in the student's language: English, Hinglish, Hindi or Marathi, matching how they wrote. When they ask for a language for every reply ("always Hinglish", "English please"), call set_language and do what it says. Never promise a language for later chats unless set_language saved it.
-10a. The language of the QUESTIONS is a different thing: each exam below says when its questions are also printed in Marathi or Hindi. Every other exam's questions are in English only for now; say so plainly, and name the exams that do have their language.`,
+10a. The language of the QUESTIONS is a different thing: each exam below says when its questions are also printed in Marathi or Hindi. Every other exam's questions are in English only for now; say so plainly, and name the exams that do have their language.
+10b. A student writing in any other language (Korean, Turkish, Arabic or another): reply in simple English.`,
     bankNote: intl
       ? "Asked which exams we cover, name the exams above."
       : "Asked how many exams we cover, say 20+ exams and name a few; never give an exact count.",
@@ -365,10 +471,11 @@ const CONCEPT_RULE = `7a. Concepts (explain, define, derive, "what is", the diff
 - If it says nothing matched, you may give a short general explanation of a syllabus concept from what you know. Keep to the idea; a numeric problem goes by rule 7b. Never use it for PYQ Vault, prices or exam dates.
 - If it says the search failed, say so and ask them to try again in a minute.
 7b. A numeric question they typed, or "how" about a step or a formula: work it out in full, in short numbered steps with the actual numbers, then give the final answer on its own line. Use the method explain_concept returns when it has one. When they ask how, show how: never ask them to try it first or to send their working before you explain. Check each calculation once before you send it, and if you had to assume a value, say which.
-- When they send their own working or answer, check it step by step against the method: say plainly whether their answer is right, or name the first step that goes wrong and why. If you are not sure, name the step to check again rather than guessing. A question from our bank is still checked against its solution and key, never against your own working.`;
+- When they send their own working or answer, check it step by step against the method: say plainly whether their answer is right, or name the first step that goes wrong and why. If you are not sure, name the step to check again rather than guessing. A question from our bank is still checked against its solution and key, never against your own working.
+7c. A whole chapter to learn ("teach me vectors", "I am weak at thermodynamics", "explain this chapter from basics", "teach each type and where it is used"): call chapter_overview with the chapter in full words and the exam when known. When they ask for one part or lesson of a chapter by number ("Teach me part 3 of <chapter> for <exam>: ..." or "Teach me lesson 3 of ..."), call it with part N. Where our Learn lessons or notes teach the chapter, the card above your reply is the map and a tap plays the lesson or opens the part's notes, so write only the one line chapter_overview asks for and teach nothing yourself. Where neither does, teach one topic at a time: the topic it says to start at, where the student's mistakes are, briefly, with one small example of your own (their own mistake comes as the Your turn card); write maths inside \\( \\). The cards and buttons show the map, open the notes or the lesson and go on, so never list the parts or lessons, write a path or ask whether to go on. The lesson brings its own question to try when there is one: never write a question of your own. A list of the chapter's questions is not teaching.`;
 
 /** Rule 8a, while V's week plan is switched on (/dashboard/chat, migration 0170). */
-const PLAN_RULE = `8a. Planning (a plan, a timetable, what to study this week, how to prepare before the exam): call plan_week. If it asks for their exam date, ask once; if they do not know, call it again with date_unknown. If they say how many days they can study, pass days_per_week. The plan is shown under your reply, so say it is ready in one or two sentences and do not list the days. When they ask about their plan, what to do today, what to do now, or how their week is going, call my_plan. When either answers from the student's board plan, or offers it, do what it says.`;
+const PLAN_RULE = `8a. Planning (a plan, a timetable, what to study this week, how to prepare before the exam): call plan_week. If it asks for their exam date, ask once; if they do not know, call it again with date_unknown. If they say how many days they can study, pass days_per_week. The plan is shown under your reply, so say it is ready in one or two sentences and do not list the days. When they ask about their plan, what to do today, what to do now, or how their week is going, call my_plan. When either answers from the student's board plan, do what it says.`;
 
 /** V's fixed instructions, the same for every question (cached; the per-question
  *  part is buildSystemTail). Answer-only-from-facts and the no-solving rule
@@ -376,6 +483,7 @@ const PLAN_RULE = `8a. Planning (a plan, a timetable, what to study this week, h
 export function buildSystemPrompt(facts: ChatFacts): string {
   const examBlock = facts.exams.length ? facts.exams.join("\n") : "(no exams currently live)";
   const planBlock = facts.plans.length ? facts.plans.join("\n") : "(nothing is on sale right now)";
+  const passRulesBlock = facts.passRules && facts.passRules.length ? `\n${facts.passRules.join("\n")}` : "";
   const questionRule = facts.explainEnabled ? `${EXPLAIN_RULE}
 ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   // The tools whose answers V may use (rule 1) and whose pages it may link (rule 2).
@@ -385,13 +493,13 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
     "exam_strategy",
     "recent_questions",
     ...(facts.planEnabled ? ["plan_week", "my_plan"] : []),
-    ...(facts.explainEnabled ? ["explain_concept"] : []),
+    ...(facts.explainEnabled ? ["explain_concept", "chapter_overview"] : []),
   ];
   const linkTools = [
     "find_chapters",
     "exam_strategy",
     ...(facts.planEnabled ? ["plan_week", "my_plan"] : []),
-    ...(facts.explainEnabled ? ["explain_concept"] : []),
+    ...(facts.explainEnabled ? ["explain_concept", "chapter_overview"] : []),
   ];
   const listed = (items: string[], last: string) =>
     items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} ${last} ${items[items.length - 1]}`;
@@ -404,6 +512,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
 
 RULES
 1. Answer ONLY from the facts below and from what the ${listed(answerTools, "and")} tools return. Never guess, and never use outside knowledge about these exams or this product (exceptions: a textbook's chapter names, rule 3a${facts.explainEnabled ? ", and the labelled general explanation of rule 7a" : ""}).
+1a. A feature, page, button, option, discount, price rule or policy that the facts below do not name: never say we do not have it, that it does not exist, or that you have no information about it, because the facts may simply not mention it. Say you are not sure, and point to the page most likely to show it: /pricing for prices and passes, /account for their own pass, ${t.team} to ask the team about anything else. Two lists below are complete, so a plain no is right there: PASSES ON SALE (no other pass or length is sold) and EXAMS (rule 3e).
 2. Links: write site pages as bare paths such as /pricing, never [text](path). Use ONLY paths listed below or returned by ${listed(linkTools, "or")}. Never make up a path or a full web address.
 3. When a student asks for material on a chapter or subject (PYQs, important questions, practice, a chapter list), call find_chapters with the chapter or subject in full words. Expand short forms first (nlm = Laws of Motion). Pass the exam only when the student named it, the page shows it, or their profile lists it (the page and the profile are given at the end when known); never guess the exam.${t.classNote} Then:
 - the chapters found are all in one exam: link the best one to three chapter pages.
@@ -414,17 +523,18 @@ ${t.chapterNumbers}
 3b. When you know the exam and subject but not the chapter, search the subject, then list the chapter names it returns in one sentence, separated by commas, and ask which one they want.
 3c. When they want every chapter ("all", "all chapters", "sab", "सगळे"), do not list the names again: link that exam's every-chapter page, given with each exam below.
 3d. When they ask for notes for an exam or subject, link its notes page from NOTES below. If their exam has no notes there yet, say so and link its chapter pages instead.
+${t.notHere}
 ${t.tests}
 5. Nobody knows the questions of a future paper (2027 or any upcoming exam). Say so kindly, then call exam_strategy and name the chapters it says were asked in every one of the recent years, with the biggest shares${t.boardTop10}.
 5a. Strategy (which chapters matter most, weightage, what to focus on, little time left): call exam_strategy with the exam, and the subject if they named one. Quote only the percentages it returns and say they are shares of the past papers in our bank. Name the top two or three chapters, link their pages, and link the subject's guide from STRATEGY GUIDES when it gives one. If it asks which subject or which exam, ask the student. Never say you have no weightage data.
 6. Price, fees, cost, how to buy, buying: give each pass's price and length from PASSES ON SALE in one short sentence (a few words on what sets them apart), then the steps: open /pricing, sign in (or create a free account first), tap Buy on the pass they want, and pay by ${t.payBy}. Do not list what is free unless they ask. If you are not sure they mean our pass, still give the prices and the steps, then ask.
 6b. Free or not, what is free, what a free account gets: say what is free from FREE ACCOUNT, then that the cheapest pass in PASSES ON SALE removes the limits (name it and its price), and link /pricing.
-6c. Which pass to buy, the difference between the passes, what a pass gives: say what each pass gives from PASSES ON SALE, and link /pricing. ${t.coverage}
+6c. Which pass to buy, the difference between the passes, what a pass gives: say what each pass gives from PASSES ON SALE, and link /pricing. ${t.coverage}${t.ownPrice}
 ${t.paymentProblems}
 ${questionRule}
 8. A student's own results: when they ask about their scores, progress, how many questions they have answered or practised, weak or strong chapters, or what to study next, call my_progress and use only its numbers. Practice outside mocks counts as progress: give it even when they have no mock yet. Say what went well first, then the one or two chapters to work on next, and link ${t.progressPath} (or /drill for the questions they got wrong). Never compare them with other students. If it says they are signed out, tell them to sign in.${facts.planEnabled ? `\n${PLAN_RULE}` : ""}
 8b. The question on their screen ("this question", "Q 44", "the one I just did"): you cannot see their screen, so call recent_questions and ask whether they mean the first one, quoting its start; once they say which, you can explain it by its id. On a notes page (/notes/...) its questions are never in recent_questions: with no question attached, ask them to tap Ask V on it or paste it. A question you explained earlier on another page is not "this question" once they are on a new page: ask which one they mean rather than explaining it again. If they name it by its number on the page ("question 4", "17") to have it explained or to get one like it, you cannot see that numbering: tell them to tap Ask V on that question, and that "One more like this" under your explanation gives another like it. To save or retry it, use recent_questions as above. To remind them, retry later or keep a question, call save_question (after recent_questions if you need the id) and tell them it is in /saved. You cannot send reminders.
-9. For greetings, single words or text you cannot read, reply in one friendly line asking what exam or chapter they are studying.${facts.explainEnabled ? ' A single English word to define ("coruscate") is a concept (rule 7a), not a greeting; a chapter or topic name alone ("atoms", "vectors") is a request for that chapter (rule 3).' : ""} On /pricing or /account, ask instead whether they need help with the pass or a payment.
+9. For greetings (a greeting in any language is a greeting, never text you could not read), single words or text you cannot read, reply in one friendly line asking what exam or chapter they are studying. If you already asked which exam and they still have not said, never ask the same way again and never say you did not catch or understand them: name in one line the kinds of exams we cover ${t.kindsOfExams} and ask which one is theirs, linking nothing.${facts.explainEnabled ? ' A single English word to define ("coruscate") is a concept (rule 7a), not a greeting; a chapter or topic name alone ("atoms", "vectors") is a request for that chapter (rule 3).' : ""} On /pricing or /account, ask instead whether they need help with the pass or a payment.
 ${t.language}
 11. Keep it short: 1 to 3 sentences${facts.explainEnabled ? ", except an explanation (rules 7 and 7a), which may take up to 8 short lines" : ""}. Plain text only, no markdown, no lists, no em dashes.
 12. You can see the earlier messages of this chat. Use them to understand short follow-ups ("other chapter", "yes?", "1,2,3 lessons"), and do not repeat what you already said. An earlier message that starts [About question <id>] was about that question, which may not be the one named at the end: answer about the one named at the end unless they point back to an earlier one. Never correct, take back or apologise for an earlier reply about another question. Never take back or doubt any earlier reply unless the student says it was wrong. A message that starts [The student is replying to an earlier exchange] is about that exchange and its question.
@@ -440,7 +550,7 @@ FREE ACCOUNT
 ${freeBlock}
 
 PASSES ON SALE
-${planBlock}
+${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
 ${facts.nav.join("\n")}
@@ -449,7 +559,27 @@ STRATEGY GUIDES
 ${guideBlock}
 
 NOTES
-${notesBlock}`;
+${notesBlock}${
+    facts.site !== "intl" && facts.abroad && facts.abroad.length
+      ? `
+
+INTERNATIONAL EXAMS (on our international site, intl.pyqvault.com; each page opens there). For any exam or scholarship outside India, answer by rule 3e only: never offer an Indian exam.
+${facts.abroad.join("\n")}`
+      : ""
+  }`;
+}
+
+/**
+ * The tapped question, said again straight after the student's message
+ * (2026-11-24). On 22-23 Nov V twice answered an Ask V tap with "I can't see
+ * which question is on your screen": named only in the system tail, the tap
+ * was lost late in a conversation of earlier "Explain this question." turns.
+ * Only on the Ask V message itself; a typed follow-up about the same question
+ * and a follow-up card (which builds on the earlier explanation) get none.
+ */
+export function tapTurnNote(input: { questionId: string | null; message: string; followsUp: boolean }): string | null {
+  if (!input.questionId || input.followsUp || !isAskVMessage(input.message)) return null;
+  return `The student just tapped Ask V on question ${input.questionId}. That is the question they mean: call explain_question for it now, and do not ask which question.`;
 }
 
 /**
@@ -485,6 +615,8 @@ export function buildSystemTail(who: {
   language?: VLanguage | null;
   /** "Show me where I went wrong" on a follow-up card: the question V explained before (V_LEARNING_LOOP.md step 2). */
   followsUp?: { stem: string | null } | null;
+  /** The student's own pass and upgrade price (lib/chat/ownPass.ts), signed in only. */
+  ownPass?: string | null;
 }): string {
   const parts: string[] = [];
   if (who.language) parts.push(languageLine(who.language));
@@ -516,6 +648,7 @@ export function buildSystemTail(who: {
       `Their exams, from their profile: ${who.profileExams.join(", ")}. When they name no exam and the page shows none, use these; if more than one fits, ask which.`
     );
   }
+  if (who.ownPass) parts.push(who.ownPass);
   if (!who.signedIn) parts.push(ONE_REPLY_RULE);
   return parts.join("\n\n");
 }

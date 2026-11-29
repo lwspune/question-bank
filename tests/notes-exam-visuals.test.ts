@@ -36,23 +36,26 @@ const NEW_FIGURE = /^(cet|jee|neet|ssc)-/;
 
 /** Concepts carrying a figure, per subject. Raise these as figures land; never lower them. */
 const MIN_FIGURES: Record<string, number> = {
-  "mht-cet-maths": 122,
-  "mht-cet-physics": 40,
-  "mht-cet-chemistry": 33,
-  "jee-mains-physics": 80,
-  "jee-mains-chemistry": 37,
-  "jee-mains-maths": 71,
-  "neet-physics": 53,
-  "neet-chemistry": 27,
-  "neet-botany": 20,
-  "neet-zoology": 13,
-  "ssc-cgl-maths": 29,
-  "ssc-cgl-tier-2-maths": 16,
-  "ssc-cgl-reasoning": 9,
-  "ssc-cgl-tier-2-reasoning": 1,
-  "ssc-cgl-physics": 5,
-  "ssc-cgl-biology": 4,
-  "ssc-cgl-geography": 7,
+  "mht-cet-maths": 127,
+  "mht-cet-physics": 51,
+  "mht-cet-chemistry": 49,
+  "jee-mains-physics": 86,
+  "jee-mains-chemistry": 54,
+  "jee-mains-maths": 82,
+  "neet-physics": 55,
+  "neet-chemistry": 36,
+  "neet-botany": 31,
+  "neet-zoology": 23,
+  "ssc-cgl-maths": 47,
+  "ssc-cgl-tier-2-maths": 28,
+  "ssc-cgl-reasoning": 26,
+  "ssc-cgl-tier-2-reasoning": 12,
+  "ssc-cgl-physics": 9,
+  "ssc-cgl-biology": 7,
+  "ssc-cgl-geography": 8,
+  "ssc-cgl-tier-2-computer": 6,
+  "ssc-cgl-economics": 4,
+  "ssc-cgl-chemistry": 6,
 };
 
 /** Figures placed on CET before this run, whose words were never checked against these rules. */
@@ -152,7 +155,7 @@ describe("MHT-CET, JEE Mains, NEET and SSC CGL notes figures", () => {
   });
 
   it("every figure drawn in this run is used by one of these notes", () => {
-    const card = readFileSync(join(process.cwd(), "src/app/notes/_components/ConceptUnitCard.tsx"), "utf8");
+    const card = readFileSync(join(process.cwd(), "src/app/notes/_components/diagramRegistry.tsx"), "utf8");
     const drawn = [...card.matchAll(/case "((?:cet|jee|neet|ssc)-[^"]+)":/g)].map((m) => m[1]);
     const used = new Set<string>(figures);
     expect(drawn.filter((s) => !used.has(s))).toEqual([]);
