@@ -11,12 +11,20 @@
  * waits for `document.fonts.ready`: a page printed before its faces load comes
  * out in a fallback font, with no error.
  */
-import { spawn, type ChildProcess } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { appendTail, browserStartFailure, devToolsPortFromOutput, printBrowserArgs } from "./browserStart";
+import {
+  appendTail,
+  browserStartFailure,
+  devToolsPortFromOutput,
+  printBrowserArgs,
+  PROFILE_PREFIX,
+  staleProfileDirs,
+  stopBrowserCommand,
+} from "./browserStart";
 
 const WINDOWS_BROWSERS = [
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
@@ -154,8 +162,39 @@ export function printPdf(html: string, opts: { timeoutMs?: number } = {}): Promi
   return job;
 }
 
+/**
+ * Deletes print profiles an earlier print could not (a crash, or a lock that
+ * outlived the retries below). Best effort: a print never fails over it.
+ */
+function clearStaleProfiles(): void {
+  try {
+    const root = tmpdir();
+    const entries = readdirSync(root, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && e.name.startsWith(PROFILE_PREFIX))
+      .map((e) => ({ name: e.name, mtimeMs: statSync(join(root, e.name)).mtimeMs }));
+    for (const name of staleProfileDirs(entries, Date.now())) {
+      rmSync(join(root, name), { recursive: true, force: true });
+    }
+  } catch {
+    // A folder still locked is tried again on the next print.
+  }
+}
+
+/** Ends the browser and, on Windows, every helper process it started. */
+async function stopBrowser(proc: ChildProcess): Promise<void> {
+  const exited = new Promise<void>((resolve) => {
+    if (proc.exitCode !== null || proc.signalCode !== null) resolve();
+    else proc.once("exit", () => resolve());
+  });
+  const tree = stopBrowserCommand(proc.pid, process.platform);
+  if (tree) spawnSync(tree.command, tree.args, { stdio: "ignore", windowsHide: true });
+  proc.kill();
+  await Promise.race([exited, sleep(3000)]);
+}
+
 async function printOnce(html: string, timeoutMs: number): Promise<Buffer> {
-  const dir = mkdtempSync(join(tmpdir(), "pv-pdf-"));
+  clearStaleProfiles();
+  const dir = mkdtempSync(join(tmpdir(), PROFILE_PREFIX));
   const profile = join(dir, "profile");
   const file = join(dir, "page.html");
   writeFileSync(file, html, "utf8");
@@ -200,9 +239,9 @@ async function printOnce(html: string, timeoutMs: number): Promise<Buffer> {
   } finally {
     clearTimeout(timer);
     (cdp as Cdp | null)?.close();
-    proc.kill();
-    // The browser may hold its profile open for a moment after the kill.
-    for (let i = 0; i < 10; i++) {
+    await stopBrowser(proc);
+    // The browser may hold its profile open for a moment after it exits.
+    for (let i = 0; i < 20; i++) {
       try {
         rmSync(dir, { recursive: true, force: true });
         break;
