@@ -39,6 +39,9 @@ const PEOPLE: Person[] = [
   { key: "ssc", exams: ["mh-ssc-10", "jee-mains"], mobile: mob(8), consent: true, updated: at(7), name: "SSC Student" },
   { key: "ssc-no-consent", exams: ["mh-ssc-10"], mobile: mob(9), consent: false, updated: at(8) },
   { key: "ssc-no-mobile", exams: ["mh-ssc-10"], mobile: null, consent: false, updated: at(9) },
+  // Homi Bhabha (owner, 2026-11-25) joins the board source, same rule.
+  { key: "homi", exams: ["homi-bhabha-9", "mht-cet"], mobile: mob(10), consent: true, updated: at(10), name: "Homi Student" },
+  { key: "homi-no-consent", exams: ["homi-bhabha-6"], mobile: mob(11), consent: false, updated: at(11) },
 ];
 
 function req(qs: string, secret: string | null) {
@@ -136,13 +139,15 @@ describe.skipIf(!HAS_ENV)("/api/leads/defence", () => {
     expect(JSON.stringify(body)).not.toContain("@test.local");
   });
 
-  it("board: returns only consented MH SSC students with a mobile, only that exam, and never in the account source", async () => {
+  it("board: returns only consented MH SSC + Homi Bhabha students with a mobile, only those exams, and never in the account source", async () => {
     const { status, body } = await call(`source=board&after=${encodeURIComponent(START)}&limit=50`);
     expect(status).toBe(200);
     const mine = body.leads.filter((l: { mobile: string }) => PEOPLE.some((p) => p.mobile === l.mobile));
-    expect(mine).toHaveLength(1);
+    expect(mine).toHaveLength(2);
     expect(mine[0]).toMatchObject({ mobile: mob(8), name: "SSC Student", exams: ["mh-ssc-10"] });
+    expect(mine[1]).toMatchObject({ mobile: mob(10), name: "Homi Student", exams: ["homi-bhabha-9"] });
     expect(JSON.stringify(body)).not.toContain("jee-mains");
+    expect(JSON.stringify(body)).not.toContain("mht-cet");
     const account = await call(`source=account&after=${encodeURIComponent(START)}&limit=50`);
     expect(account.body.leads.some((l: { mobile: string }) => l.mobile === mob(8))).toBe(false);
   });
