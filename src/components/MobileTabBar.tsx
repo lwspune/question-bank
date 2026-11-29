@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import QuietLink from "@/components/QuietLink";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
 import { Compass, Flame, Library, NotebookPen, Target, Timer } from "lucide-react";
 import { getActiveTab } from "@/lib/exam/examContext";
@@ -61,8 +62,13 @@ export default function MobileTabBar({ nav, fifth }: { nav: ExamNav; fifth: Fift
       {tabs.map(({ id, label, href }) => {
         const Icon = ICONS[id];
         const isActive = isMobileTabActive(id, active);
+        // PYQs is fetched on touch (2026-11-28): with an exam chosen it is
+        // /browse?examId=..., a live render, and preloading it from every page
+        // view made /browse a quarter of all function calls
+        // (tests/browse-quiet-links).
+        const TabLink = id === "bank" ? QuietLink : Link;
         return (
-          <Link
+          <TabLink
             key={id}
             href={href}
             // /drill is built fresh per student: never preload it from every page.
@@ -95,7 +101,7 @@ export default function MobileTabBar({ nav, fifth }: { nav: ExamNav; fifth: Fift
               <Icon className="h-5 w-5 shrink-0" aria-hidden />
             </span>
             <span>{label}</span>
-          </Link>
+          </TabLink>
         );
       })}
     </nav>

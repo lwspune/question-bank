@@ -93,10 +93,27 @@ describe("where QuietLink is used", () => {
     }
   });
 
-  it("the main study tabs keep Next's default, so those taps stay instant", () => {
-    for (const f of ["src/components/MobileTabBar.tsx", "src/components/PrimaryNav.tsx"]) {
-      expect(read(f), f).not.toMatch(/QuietLink/);
-    }
+  it("sign-in links are quiet (VERCEL_COST_SPEC.md item 2)", () => {
+    // The header's Sign in fetched /login in advance on every signed-out page
+    // view: 5.3K of 228K CDN requests in 12 hours, the largest link left.
+    const s = read("src/components/reveal/SignInLink.tsx");
+    expect(s).not.toMatch(/from "next\/link"/);
+    expect(s).toMatch(/from "@\/components\/QuietLink"/);
+    expect(s.match(/<Link\b/g) ?? []).toEqual([]);
+    // Both the Suspense fallback and the link with the query stay quiet.
+    expect((s.match(/<QuietLink\b/g) ?? []).length).toBe(2);
+  });
+
+  it("the main study tabs keep Next's default, so those taps stay instant (PYQs excepted)", () => {
+    // PYQs became quiet on 2026-11-28 (owner): its page is a live /browse
+    // render, not a cached one; tests/browse-quiet-links.test.ts holds that rule.
+    // Only that one tab may use QuietLink: Notes, Most Asked, Mocks, Board stay.
+    const mobile = read("src/components/MobileTabBar.tsx");
+    expect(mobile.match(/QuietLink\s*:\s*Link/g) ?? []).toHaveLength(1);
+    expect(mobile).toMatch(/id === "bank" \? QuietLink : Link/);
+    const desktop = read("src/components/PrimaryNav.tsx");
+    expect(desktop.match(/quiet:\s*true/g) ?? []).toHaveLength(1);
+    expect(desktop).toMatch(/id:\s*"bank",[^}]*quiet:\s*true/);
   });
 
   it("a side menu does not fetch the page it is on", () => {

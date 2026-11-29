@@ -1139,6 +1139,69 @@ const CLAT_SECTIONS = [
 export type ClatSection = (typeof CLAT_SECTIONS)[number][1];
 
 /**
+ * CTET (CBSE), as CBSE sets it: 150 MCQs in 150 minutes, one mark each, no
+ * negative marking. A candidate takes Language I and Language II in two
+ * different languages; every booklet prints both in English and in Hindi, so
+ * a mock takes Language I in English and Language II in Hindi
+ * (scripts/mocks/ctetSittings.ts picks the rows). Paper II's candidate picks
+ * Mathematics and Science OR Social Studies, so it has a blueprint for each.
+ * A flawed question rides as grace (src/lib/mocks/flawed.json).
+ */
+const CTET_LANGUAGES: MockSectionBlueprint[] = [
+  { key: "language-1", label: "Language I: English", subjects: ["English Language"], count: 30 },
+  { key: "language-2", label: "Language II: Hindi", subjects: ["Hindi Language"], count: 30 },
+];
+const CTET_CDP: MockSectionBlueprint = {
+  key: "cdp",
+  label: "Child Development and Pedagogy",
+  subjects: ["Child Development and Pedagogy"],
+  count: 30,
+};
+
+export const CTET_PAPER_1: MockPaperBlueprint = {
+  code: "paper-1",
+  examName: "CTET Paper I",
+  examSlug: "ctet-paper-1",
+  paperLabel: "Paper I (Classes I-V)",
+  durationSecs: 150 * 60,
+  marking: { correct: 1, wrong: 0 },
+  sections: [
+    CTET_CDP,
+    { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 30 },
+    { key: "evs", label: "Environmental Studies", subjects: ["Environmental Studies"], count: 30 },
+    ...CTET_LANGUAGES,
+  ],
+};
+
+export const CTET_PAPER_2_MATHS_SCIENCE: MockPaperBlueprint = {
+  code: "maths-science",
+  examName: "CTET Paper II",
+  examSlug: "ctet-paper-2",
+  paperLabel: "Paper II (Classes VI-VIII): Mathematics and Science",
+  durationSecs: 150 * 60,
+  marking: { correct: 1, wrong: 0 },
+  sections: [
+    CTET_CDP,
+    { key: "maths-science", label: "Mathematics and Science", subjects: ["Mathematics", "Science"], count: 60 },
+    ...CTET_LANGUAGES,
+  ],
+};
+
+export const CTET_PAPER_2_SOCIAL_STUDIES: MockPaperBlueprint = {
+  code: "social-studies",
+  examName: "CTET Paper II",
+  examSlug: "ctet-paper-2",
+  paperLabel: "Paper II (Classes VI-VIII): Social Studies",
+  durationSecs: 150 * 60,
+  marking: { correct: 1, wrong: 0 },
+  sections: [
+    CTET_CDP,
+    { key: "social-studies", label: "Social Studies", subjects: ["Social Studies"], count: 60 },
+    ...CTET_LANGUAGES,
+  ],
+};
+
+/**
  * CLAT UG, as the Consortium of NLUs sets it: five sections in the booklet's
  * order (Set A), one mark each, minus 0.25 for a wrong answer, two hours. 120
  * questions since CLAT 2024, 150 in 2022 and 2023; `counts` takes a year's own
@@ -1600,6 +1663,9 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   RRB_NTPC_UG_CBT_1,
   CAPF_PAPER_1,
   RAS_PRELIMS,
+  CTET_PAPER_1,
+  CTET_PAPER_2_MATHS_SCIENCE,
+  CTET_PAPER_2_SOCIAL_STUDIES,
   CLAT_PAPER,
   IMAT_PAPER,
   ENEM_DAY_2,

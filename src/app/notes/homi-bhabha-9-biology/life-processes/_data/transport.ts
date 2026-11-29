@@ -6,7 +6,7 @@ export const HB9_LP_TRANSPORT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Plants take in water by osmosis, carry it in the xylem and lose it by transpiration; the kidneys' nephrons filter wastes out of blood as urine, and plants store their wastes as resins and gums.",
   whyItMatters:
-    "Eight questions in the bank, four EASY and four MODERATE. Three are about transport in plants (what transportation means, how roots take in water, a figure of transpiration) and five about excretion: the organs of the excretory system, Bowman's capsule, dialysis, the season with the least urine, and where plants store their wastes.",
+    "Nine questions in the bank, five EASY and four MODERATE. Four are about transport in plants (what transportation means, how roots take in water, a figure of transpiration, and what a blocked xylem stops first) and five about excretion: the organs of the excretory system, Bowman's capsule, dialysis, the season with the least urine, and where plants store their wastes.",
   concepts: [
     {
       kind: "reference" as const,

@@ -336,7 +336,8 @@ export const V_CHECKIN_PRACTISE_KEEP_PCT = 70;
  * "v-teach-chapter": keep the "Teach me" buttons if at least
  * V_TEACH_CHAPTER_TAP_KEEP_PCT of the students shown one tap one, and at least
  * V_TEACH_CHAPTER_ON_KEEP_PCT of the chapters V teaches from a tap get a second
- * message from the student in that chat (they went on, asked, or tried). The
+ * message from the student in that chat (they went on, asked, or tried), or, on a
+ * notes chapter from 2026-11-27, a part opened from the map (no message is sent). The
  * nearest baseline: the stuck offer's Teach me the idea, tapped on 32 of 174
  * offers (18%) in the 28 days to 2026-11-21. A button is a lighter ask than an
  * offer at a stuck moment, so the bar is half of it.
@@ -529,6 +530,12 @@ export const PASS_TIERS_BASELINE_WEEKLY_REVENUE = 1397;
  */
 export const ANSWER_LIMIT_RETURN_BASELINE_PCT = 65;
 /**
+ * "signed-out-answers": signups per 100 India visitors before the signed-out
+ * limit went from 10 to 5 (2026-11-24). About 10 in each week from 19 Oct to
+ * 9 Nov (Vercel, country IN); 89 signups a day in the week of 17-23 Nov.
+ */
+export const SIGNED_OUT_SIGNUPS_PER_100_BASELINE = 10;
+/**
  * V's AI replies followed by another message within 30 minutes, before the
  * line-by-line reveal (%), repeat Ask V taps on the same question left out
  * (2026-11-07; counted, they had made it 48%). `npm run v:followups`.
@@ -578,6 +585,11 @@ export const NOTES_VISUALS_PRACTISE_PCT = 20;
  * to Defence Mania as a commission or coupon deal (owner, 2026-11-17).
  */
 export const PARTNER_COURSE_TAPPERS_KEEP = 30;
+/** Exam rooms (migration 0289): students who joined any room in 4 weeks, their extra return days over
+ *  matched non-members, and student messages a day in the busiest rooms. */
+export const EXAM_ROOMS_JOINERS_KEEP = 100;
+export const EXAM_ROOMS_RETURN_LIFT = 1.2;
+export const EXAM_ROOMS_MESSAGES_PER_DAY = 1;
 /** "play-games": signed-in students who finish a /play round in 4 weeks, the floor for reading the rule at all. */
 export const PLAY_PLAYERS_MIN = 50;
 
@@ -617,6 +629,7 @@ export type Readout =
   | "pass-price"
   | "pass-tiers"
   | "answer-limit"
+  | "signed-out-answers"
   | "v-reveal"
   | "tutor-interest"
   | "tutor-price"
@@ -675,7 +688,8 @@ export type Readout =
   | "practice-trial"
   | "v-intl"
   | "notes-visuals"
-  | "partner-courses";
+  | "partner-courses"
+  | "exam-rooms";
 
 export type Experiment = {
   id: string;
@@ -1352,11 +1366,11 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-teach-chapter",
     title: "\"Teach me\" a chapter with V, starting from the student's mistakes",
     change:
-      "Three buttons open V with \"Teach me <chapter> for <exam>. Start from what I got wrong.\": Teach me beside Fix in /me's \"Your weak spots\", Teach me this beside Practise this on the mock result (both cards), and Teach me a chapter among V's own buttons, which offers the chapters with most mistakes waiting. V's chapter_overview now reads the student's waiting mistakes (the Fix list's), counts them by notes part, starts at the part holding most, and uses the latest one as its worked example. Shown only while V can explain (the explain switch). Lesson update (2026-11-21, owner, to match the mockup): the map is a card with the mistakes in each part, a question to try (\"Your turn\") sits under the reply, and three buttons (Go on, Explain more simply, Open the notes) stand in for V's own while a lesson is the latest reply; Go on asks chapter_overview for the next part by number. CHANGE (owner, 2026-11-23, from Vedu's and Abha's chats): the message is now \"Teach me <chapter> for <exam>.\" (no \"Start from what I got wrong.\"); V no longer works the latest mistake in its reply (it wrote the working and \"the answer is (A)\" with the question nowhere on screen); that mistake is the Your turn card instead, marked \"You got this one wrong before\", with a fresh question only when none of theirs fits the card; and a right answer there writes answer_correct, so it leaves the Fix list. Read replies from 2026-11-23 apart.",
+      "Three buttons open V with \"Teach me <chapter> for <exam>. Start from what I got wrong.\": Teach me beside Fix in /me's \"Your weak spots\", Teach me this beside Practise this on the mock result (both cards), and Teach me a chapter among V's own buttons, which offers the chapters with most mistakes waiting. V's chapter_overview now reads the student's waiting mistakes (the Fix list's), counts them by notes part, starts at the part holding most, and uses the latest one as its worked example. Shown only while V can explain (the explain switch). Lesson update (2026-11-21, owner, to match the mockup): the map is a card with the mistakes in each part, a question to try (\"Your turn\") sits under the reply, and three buttons (Go on, Explain more simply, Open the notes) stand in for V's own while a lesson is the latest reply; Go on asks chapter_overview for the next part by number. CHANGE (owner, 2026-11-23, from Vedu's and Abha's chats): the message is now \"Teach me <chapter> for <exam>.\" (no \"Start from what I got wrong.\"); V no longer works the latest mistake in its reply (it wrote the working and \"the answer is (A)\" with the question nowhere on screen); that mistake is the Your turn card instead, marked \"You got this one wrong before\", with a fresh question only when none of theirs fits the card; and a right answer there writes answer_correct, so it leaves the Fix list. Read replies from 2026-11-23 apart. PICK CHANGE (owner, 2026-11-27, from a screenshot of V choosing part 4 and teaching it): on a chapter with notes, the STUDENT picks the part, as on a Learn chapter. The map is the reply and V writes one line naming the part the mistakes point to; a tap opens that part's notes in a panel over V (the stuck offer's), and closing it puts that part's own question under the map as Your turn. No Go on, Explain more simply or Open the notes buttons there, so a student goes on by opening a part, which sends no message: a part opened (from notes_part) counts as going on. Chapters with no notes are unchanged (V teaches the topic). Notes part links in V's replies open the same panel. Read chats from the push day apart.",
     why: "674 students had a day with 3+ wrong answers in one chapter in the 28 days to 2026-11-21, and only 4 asked V to teach a chapter: nobody knew it could. Ask V under a question card, which says exactly what V will do, sends about half of all V messages. The owner approved the places in a mockup (2026-11-21). The card's own spot waits for the stuck-offer readout (one line per answer).",
     metric:
       "surface_viewed 'teach_chapter' (action shown / tap, metadata.from me_weak, mock_result, v_button, v_pick; once a day each): taps over students shown, per place; then the chats a tap opened (chat_interactions message starting \"Teach me \") and whether the student sent a second message there. scripts/chat/teach-chapter-readout.sql. The lesson buttons log as from lesson_go_on, lesson_simpler and lesson_notes: a second message sent by a button is counted apart from a typed one, so the buttons cannot pass the second-message bar on their own.",
-    rule: `Keep a place if ${V_TEACH_CHAPTER_TAP_KEEP_PCT}%+ of the students shown its button tap it, and keep the whole idea if ${V_TEACH_CHAPTER_ON_KEEP_PCT}%+ of the chapters taught from a tap get a second message from the student. A place under the tap bar goes; under the second bar, read the replies before changing anything.`,
+    rule: `Keep a place if ${V_TEACH_CHAPTER_TAP_KEEP_PCT}%+ of the students shown its button tap it, and keep the whole idea if ${V_TEACH_CHAPTER_ON_KEEP_PCT}%+ of the chapters taught from a tap get a second message from the student, or (on a notes chapter, from 2026-11-27) a part opened from the map. A place under the tap bar goes; under the second bar, read the replies before changing anything.`,
     liveSince: "2026-11-21",
     windowDays: 28,
     readout: "v-teach-chapter",
@@ -1366,10 +1380,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-learn-first",
     title: "V teaches a chapter from Learn's lessons wherever Learn teaches it",
     change:
-      "Where Learn teaches the chapter (CBSE and HSC Class 12 Maths, and the Class 12 chapters of MHT-CET and JEE Mains Maths: 57 chapter links), V's Teach me lesson shows Learn's lessons as the map, each with the student's Learn progress (Done, n of 3, New) and their mistakes on the lesson to start with. SECOND CHANGE THE SAME DAY (owner, 2026-11-22, third iteration): the map is the whole reply. Tapping a lesson plays Learn's own lesson full screen over V (slides, questions, progress saved), even where Learn would lock it; V writes one line and teaches nothing; the Your turn card and the lesson's Go on / Explain more simply / Open buttons are gone on Learn chapters. Every other chapter keeps the notes lesson. BEFORE IT WENT LIVE (owner, 2026-11-23): NDA Maths joined, all 31 chapters (Concept Ladder's NDA course, 368 lessons, Class 11 and 12), so NDA's Teach me moved from the notes lesson to the Learn map; read NDA apart from the Class 12 courses.",
+      "Where Learn teaches the chapter (CBSE and HSC Class 12 Maths, and the Class 12 chapters of MHT-CET and JEE Mains Maths: 57 chapter links), V's Teach me lesson shows Learn's lessons as the map, each with the student's Learn progress (Done, n of 3, New) and their mistakes on the lesson to start with. SECOND CHANGE THE SAME DAY (owner, 2026-11-22, third iteration): the map is the whole reply. Tapping a lesson plays Learn's own lesson full screen over V (slides, questions, progress saved), even where Learn would lock it; V writes one line and teaches nothing; the Your turn card and the lesson's Go on / Explain more simply / Open buttons are gone on Learn chapters. Every other chapter keeps the notes lesson. BEFORE IT WENT LIVE (owner, 2026-11-23): NDA Maths joined, all 31 chapters (Concept Ladder's NDA course, 368 lessons, Class 11 and 12), so NDA's Teach me moved from the notes lesson to the Learn map; read NDA apart from the Class 12 courses. EVERY SUBJECT (owner, 2026-11-27, live from that push): 24 more courses (Maths, Physics, Chemistry, Biology over CBSE 11 and 12, Maharashtra Std IX to XII, MHT-CET, JEE Mains, NEET and NDA; 480 chapter links), and MHT-CET and JEE moved from the HSC and CBSE Class 12 Maths courses to their own. Read the first three Maths courses (cbse-12-maths, mh-hsc-12-maths, nda-maths) apart from the rest, and the rest from that push day: from that push the lesson_learn teach_chapter rows carry metadata.course (before it, every map was one of those three).",
     why: "The owner (2026-11-22): \"Learn was designed for this only\", \"give Learn priority wherever it's available\", then \"let Learn concepts run as it is, full screen, in V\": the lesson itself, not V's retelling of it. Learn's 254 lessons had 3 learners ever (last on 2026-11-04): nothing led students there. About 220 students answered a Maths question in these four exams in the 30 days to 2026-11-22.",
     metric:
-      "surface_viewed 'teach_chapter' with metadata.from lesson_learn (action shown: a Learn map in V; tap: a lesson opened from it), then surface_viewed 'learn_start' (the lesson begun: its first move) the same day, and Learn answers (learn_attempts). scripts/chat/learn-first-readout.sql",
+      "surface_viewed 'teach_chapter' with metadata.from lesson_learn (action shown: a Learn map in V; tap: a lesson opened from it), then surface_viewed 'learn_start' (the lesson begun: its first move) the same day, and Learn answers (learn_attempts). From the deploy after 2026-11-25, also user_activity learn_visit (migration 0288): for a lesson opened and not answered, whether the student reached the questions or stopped in the slides, which slide and how long on it (the readout's second query). Measurement only: what students see is unchanged. scripts/chat/learn-first-readout.sql",
     rule: `Keep Learn first if ${V_LEARN_FIRST_OPEN_KEEP_PCT}%+ of the Learn maps V shows lead to a lesson opened from the map. Under it, read how far opened lessons got (begun, a question answered) before changing anything.`,
     liveSince: "2026-11-22",
     windowDays: 28,
@@ -1600,6 +1614,19 @@ export const EXPERIMENTS: readonly Experiment[] = [
     status: "running",
   },
   {
+    id: "signed-out-answers",
+    title: "5 free answers signed out, down from 10",
+    change:
+      "A visitor who is not signed in can open 5 answers (bank, board reader, question papers, notes questions) before the sign-in prompt, down from 10, from 2026-11-24. The count is kept in the browser, so a visitor who had already opened 5 or more meets the prompt on the next answer.",
+    why: "The owner (2026-11-24): five answers show enough of the bank to sign up for, so asking sooner should bring more signups, not fewer. It was raised from 3 to 10 on 2026-10-01, when visitors walled at the 4th tapped the locked card and left.",
+    metric:
+      "Signups per 100 India visitors (auth.users per IST day over Vercel unique visitors with country IN, summed by week), against about 10; reveal_wall_signin_click over reveal_wall_hit (Vercel), and signups a day against 89 (17-23 Nov). Read 25 Nov on, as 24 Nov straddles the change",
+    rule: `Keep 5 if signups per 100 India visitors stay at or above ${SIGNED_OUT_SIGNUPS_PER_100_BASELINE}; if they fall a point or more below it over two weeks, go back to 10.`,
+    liveSince: "2026-11-24",
+    readout: "signed-out-answers",
+    status: "running",
+  },
+  {
     id: "v-reveal",
     title: "V's replies shown a line at a time",
     change:
@@ -1690,13 +1717,27 @@ export const EXPERIMENTS: readonly Experiment[] = [
     status: "running",
   },
   {
+    id: "exam-rooms",
+    title: "Exam rooms: does an in-app group chat bring students back?",
+    change:
+      "A bubble at the bottom left (V keeps the right) opens Exam rooms for every signed-in student: one room per exam, listing only the exams on their profile, each with Join and the room's rules. In a room: a past question pinned every morning (Most Asked first, the team can swap it), doubts and replies, Ask V on a doubt (V answers in the room, 5 a day per student), Report (3 reports hide a message), and no member counts, ranks or links. The owner reviews reports at /dashboard/rooms and gets an evening email.",
+    why: "Owner's call (2026-11-25), on the TotalGadha model: students sit in Telegram and WhatsApp exam groups for daily questions and doubts, and every one of those visits happens outside PYQ Vault. Claude first advised against it (thin rooms across many exams, students who come in bursts, the friends-only study circle at 3.8% Yes on 15 Nov); the owner chose every exam on day one over a pilot.",
+    metric:
+      "From exam_room_members, exam_room_messages and user_activity (scripts/rooms/readout.sql; staff left out): students who joined, joiners' active days in the 14 days after joining vs students active on the same days before who did not join, student messages a day per room, Ask V uses, reports and hides",
+    rule: `Keep the rooms if ${EXAM_ROOMS_JOINERS_KEEP}+ students join in 4 weeks, joiners come back on ${EXAM_ROOMS_RETURN_LIFT}x+ the days of matched non-joiners, and the 3 busiest rooms average ${EXAM_ROOMS_MESSAGES_PER_DAY}+ student message a day. Otherwise close the rooms with no student messages and decide with the owner whether to keep any.`,
+    liveSince: "2026-11-25",
+    windowDays: 28,
+    readout: "exam-rooms",
+    status: "running",
+  },
+  {
     id: "partner-courses",
     title: "Partner courses on the store: do students want online courses?",
     change:
-      "The header's Ebooks button became Store, and /store got a shelf per exam for online courses of our offline partner Defence Mania: CDS 1 2027 Sikandar 3.0 (starts 5 Dec) and the AFCAT 1 2027 Crash Course (starts 20 Dec), ₹1,999 each. Also LWS Pune's own SPI course (₹99, no start date on its page), on an SPI shelf shown first to SPI, Maharashtra SSC Class 10 and CBSE Class 10 students. A card says who runs the course and that it opens their site in a new tab, through our own tap link (/api/partner-course/[id]) with UTM tags. A CDS or AFCAT student sees their course shelf first; others find it under their other exams.",
+      "The header's Ebooks button became Store, and /store got a shelf per exam for online courses of our offline partner Defence Mania: CDS 1 2027 Sikandar 3.0 (starts 5 Dec) and the AFCAT 1 2027 Crash Course (starts 20 Dec), ₹1,999 each. Also LWS Pune's own SPI course (₹99, no start date on its page), on an SPI shelf shown first to SPI, Maharashtra SSC Class 10 and CBSE Class 10 students. A card says who runs the course and that it opens their site in a new tab, through our own tap link (/api/partner-course/[id]) with UTM tags. A CDS or AFCAT student sees their course shelf first; others find it under their other exams. From 2026-11-27 (owner) a signed-out tap is counted, then sent to sign up and back through the same link, so every student who reaches the partner has an account the owner can contact; before that, 3 of the first 5 tappers were signed out and could not be named.",
     why: "Students buy online courses (Testbook earns this way), and 75 of 88 tutoring Yes answers wanted ONLINE teaching. Linking a partner's courses tests that demand without recording any video. Nothing is agreed with the partner yet; taps decide whether to ask for a commission or coupon deal.",
     metric:
-      "Taps per course from partner_course_clicks (migration 0269): different students (account when signed in, else the browser's qb_vid), signed in vs out, per exam, staff left out (scripts/partner-courses/readout.sql). For scale, store visits and ebook buy taps over the same weeks (ebook-store). The rename from Ebooks to Store went out the same day, so read header store taps (ebook_store_link_click) across that deploy with care",
+      "Taps per course from partner_course_clicks (migration 0269): different students (account when signed in, else the browser's qb_vid), signed in vs out, per exam, staff left out (scripts/partner-courses/readout.sql). A browser that taps signed out and then signs in counts once, as its account; the readout also says how many signed-out tappers since the sign-in step went on to sign in. For scale, store visits and ebook buy taps over the same weeks (ebook-store). The rename from Ebooks to Store went out the same day, so read header store taps (ebook_store_link_click) across that deploy with care",
     rule: `Take it to Defence Mania as a commission or coupon deal if ${PARTNER_COURSE_TAPPERS_KEEP}+ different students tap one of its courses in 6 weeks; below that, take its shelves down and keep the Store name. The SPI course is LWS Pune's own, so it is read on its own taps (and LWS's sales), not this rule.`,
     liveSince: "2026-11-23",
     windowDays: 42,
@@ -1778,7 +1819,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "checkout-followup",
     title: "The owner WhatsApps students who left a checkout unpaid",
     change:
-      "At 18:00 IST the owner gets one email listing every student who opened a pass checkout in the last 24 hours and did not pay (once per student per 14 days, staff and intl passes left out), with where they met the offer, the reason they tapped, and a WhatsApp link that opens with a message typed: who they are, the pass and price, an offer to help, and the student's parent pay link. Students with no mobile are listed by email. The owner sends each by hand.",
+      "At 18:00 IST the owner gets one email listing every student who opened a pass checkout in the last 24 hours and did not pay (once per student per 14 days, staff and intl passes left out), with where they met the offer, the reason they tapped, and a WhatsApp link that opens with a message typed: who they are, the pass and price, an offer to help, and the student's parent pay link. Students with no mobile are listed by email. The owner sends each by hand. From 2026-11-26 the list also carries ebook checkouts (not in this readout, which counts pass checkouts only) and names a failed payment; a pass student whose UPI app declined gets a \"try again\" message instead of \"didn't finish\".",
     why: "20 Oct to 12 Nov, 65 students left a checkout unpaid (26 with a mobile) and only 5 paid within 7 days. The bar (checkout-return) is the automatic reminder; a personal message from the founder answers the question or the parent problem the bar cannot.",
     metric:
       "Of students listed, the share who pay a pass within 7 days of leaving, those WITH a mobile (messageable) against those WITHOUT (bar only, same period), so the bar's effect cancels out. Before: 2 of 26 with a mobile, 3 of 39 without (8% each). scripts/billing/checkout-followup-readout.sql",
@@ -1933,7 +1974,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "notes-visuals",
     title: "Visuals: the notes' pictures and diagrams in one place",
     change:
-      "The header's Visuals button (in the slot Classes left, 2026-11-23) opens /visuals/<subject> for the student's exam: every notes visual of that subject as a grid of squares, with Exam and Subject dropdowns, chapter chips with counts and All · Try it · 3D · Pictures. A tile opens it full screen (swipe up for the next) with the concept's name and intuition, Read in notes, Practise 3 questions (that concept's own questions in the notes drill panel; answers count toward the free limit) and Share. Signed-in students see the chapters with mistakes waiting first. Notes visuals only (912 across 27 subjects on www), not animated solutions.",
+      "The header's Visuals button (in the slot Classes left, 2026-11-23) opens /visuals/<subject> for the student's exam: every notes visual of that subject as a grid of squares, with Exam and Subject dropdowns, chapter chips with counts and All · Try it · 3D · Pictures. A tile opens it full screen (swipe up for the next) with the concept's name and intuition, Read in notes, Practise 3 questions (that concept's own questions in the notes drill panel; answers count toward the free limit) and Share. Signed-in students see the chapters with mistakes waiting first. Notes visuals only (912 across 27 subjects on www), not animated solutions. 2026-11-25: Read in notes opens the concept's notes in a panel over the visual (the stuck offer's), so `notes` from then on counts panels opened, not visits to the notes page; leaving from the panel is `full_notes`.",
     why: "Animated solutions are measured popular (499 students, 82-86% of plays finished, 7% switched to Still), and the owner asked for every visual in one place. The notes' 542 diagrams sit one per concept deep inside notes pages, and nothing recorded whether anyone used them.",
     metric:
       "Signed-in students who open a visual, and of them who tap Practise 3 questions and Read in notes (user_activity surface_viewed, surface visuals: page, open, practise, notes; staff left out; scripts/gallery/readout.sql). Header taps signed in or out (visuals_link_click) in Vercel by hand",

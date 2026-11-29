@@ -6,7 +6,7 @@ export const HB9_HV_DNA_NOTE: SubtopicNote = {
   oneLineDefinition:
     "DNA is a double helix built of nucleotides with four bases; it is packed into chromosomes, which are named by where the centromere sits, and every species has its own fixed number of them.",
   whyItMatters:
-    "The busiest page of the chapter: ten questions, two EASY, five MODERATE and three HARD. Four are on DNA itself (the parts of a nucleotide, purines and pyrimidines, thymine against uracil), three name chromosome shapes from a drawing (the same drawing came in November 2021 and again in 2023), and all three HARD questions ask chromosome numbers of animals and plants.",
+    "The busiest page of the chapter: eleven questions, two EASY, six MODERATE and three HARD. Five are on DNA itself (the parts of a nucleotide, purines and pyrimidines twice, thymine against uracil), three name chromosome shapes from a drawing (the same drawing came in November 2021 and again in 2023), and all three HARD questions ask chromosome numbers of animals and plants.",
   concepts: [
     {
       kind: "reference" as const,

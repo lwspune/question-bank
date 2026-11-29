@@ -1,0 +1,804 @@
+{
+  "booklet": "2023-08-p1",
+  "band": "b4",
+  "pages": [32, 41],
+  "bandReport": {
+    "itemsByPage": {
+      "32": [],
+      "33": ["hindi-l1:91", "hindi-l1:92", "hindi-l1:93", "hindi-l1:94", "hindi-l1:95", "hindi-l1:96", "hindi-l1:97"],
+      "34": ["hindi-l1:98", "hindi-l1:99", "hindi-l1:100", "hindi-l1:101", "hindi-l1:102", "hindi-l1:103", "hindi-l1:104"],
+      "35": ["hindi-l1:105", "hindi-l1:106", "hindi-l1:107", "hindi-l1:108", "hindi-l1:109", "hindi-l1:110"],
+      "36": ["hindi-l1:111", "hindi-l1:112", "hindi-l1:113", "hindi-l1:114", "hindi-l1:115", "hindi-l1:116", "hindi-l1:117", "hindi-l1:118", "hindi-l1:119", "hindi-l1:120"],
+      "37": [],
+      "38": ["english-l2:121", "english-l2:122", "english-l2:123", "english-l2:124", "english-l2:125"],
+      "39": ["english-l2:126", "english-l2:127", "english-l2:128", "english-l2:129", "english-l2:130", "english-l2:131", "english-l2:132"],
+      "40": ["english-l2:133", "english-l2:134", "english-l2:135", "english-l2:136", "english-l2:137", "english-l2:138", "english-l2:139", "english-l2:140", "english-l2:141", "english-l2:142"],
+      "41": ["english-l2:143", "english-l2:144", "english-l2:145", "english-l2:146", "english-l2:147", "english-l2:148", "english-l2:149", "english-l2:150"]
+    },
+    "firstComplete": true,
+    "lastComplete": true,
+    "notes": "Two-column layout. Page 32 is only the 'HINDI as LANGUAGE - I' instruction box; page 37 is only the 'ENGLISH as LANGUAGE - II' instruction box (no questions). Part IV Hindi (hindi-l1 91-120) on pages 33-36, transcribed from the images (no drafts). 91-105 are standalone pedagogy questions; the prose passage governs 106-114 (printed direction 'प्र.सं. 106 से 114') and the poem governs 115-120 (direction 'प्र.सं. 115 से 120'); passage and poem typed once in hi.context on 106 and 115, '@prev' after. Q105 match-the-columns written as a pipe table. Part V English (english-l2 121-150) on pages 38-41: passage 1 governs 121-127 (direction 'Q. Nos. 121 to 127'), passage 2 governs 128-135 (direction 'Q. Nos. 128 to 135'), both '@draft'; 136-150 are pedagogy questions with no passage (their drafts carry contextLines that run on past the passage, they get no context). Both passages' contextLines begin mid-direction ('answer the questions that follow (Q. Nos. ...) by selecting the correct/most appropriate option.'): the merge should strip that direction tail. Draft fixes: Q150 option 4 had the Hindi Language II instruction box glued on, removed; Q122, Q124, Q130 statement 'A' lines put on their own line (the booklet prints 'A' without a full stop there, kept as printed). Underlines restored: Q125 'coherent', Q126 'containing', Q127 'One client was particular', Q133 'who was a farmer', Q134 'for', Q135 'garret'. Bold/italic emphasis (wrong, not, नहीं) written plain. Hindi visarga written as ः (प्रायः, अन्तःक्रियाएँ, निःस्वार्थ). No figures, no printNotes."
+  },
+  "questions": [
+    {
+      "section": "hindi-l1",
+      "number": 91,
+      "hi": {
+        "stem": "उस युक्ति का चयन कीजिए जो नीचे दिए गए उदाहरण से मेल खाती है।\n‘मैं भाषा पर ध्यान केन्द्रित रखती हूँ, मैं इस बात का पूरा ध्यान रखती हूँ कि यह सही हो ।’",
+        "options": ["पर-भाषा-व्यवहार (ट्रांस्लैंग्युजिंग)", "याद करना", "पुनरावृत्ति करना (दोहराना)", "स्व-निरीक्षण"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 92,
+      "hi": {
+        "stem": "कक्षा II के विद्यार्थी एक कविता गा रहे हैं – “यह मेरी नाक है, ये मेरे कान ।” यह कविता गाते समय वे शरीर के जिस अंग का नाम लेते हैं, उस अंग को स्पर्श भी करते हैं। अध्यापिका किस विधि का प्रयोग कर उन्हें सिखा रही है ?",
+        "options": ["विभिन्न दर्शन ग्राही", "श्रव्य-भाषिक", "सम्प्रेषणात्मक भाषा शिक्षण", "समग्र भौतिक प्रतिक्रिया"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Principles of Language Teaching",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 93,
+      "hi": {
+        "stem": "विद्यार्थी पिछली इकाई से शब्द लेकर पाँच प्रश्नों के उत्तर समूह में देने का काम कर रहे हैं । वे अपने सवालों को दूसरे समूहों के साथ अदला-बदली करते हैं और सवालों के उत्तर देने की कोशिश करते हैं । यह किसका उदाहरण है ?",
+        "options": ["सहपाठी आकलन", "स्व-आकलन", "पृष्ठ-पोषण (फीडबैक)", "पठन आकलन"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Evaluating Language Proficiency",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 94,
+      "hi": {
+        "stem": "मुझे यह काम बहुत ही पसंद है – जब अध्यापिका मुझे एक कार्ड देती है, जिस पर कोई शब्द या वाक्य लिखा होता है । मैं उससे संबंधित अभिनय करती हूँ और समूची कक्षा उस शब्द/वाक्य के बारे में अनुमान लगाती है । शिक्षार्थी की प्राथमिकताओं के साथ शिक्षार्थी की टिप्पणी की पहचान कीजिए।",
+        "options": [
+          "जब मैं गति-बोधक तरीके से संलग्न रहती हूँ तो मुझे भाषा अच्छी तरह से याद रहती है।",
+          "जब मैं देखती हूँ तो मुझे भाषा अच्छी तरह से याद रहती है।",
+          "जब मैं सुनती हूँ तो मुझे भाषा अच्छी तरह से याद रहती है।",
+          "जब मैं कार्ड से वाक्य को याद करती हूँ तो मुझे भाषा अच्छी तरह से याद रहती है।"
+        ]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 95,
+      "hi": {
+        "stem": "निम्नलिखित कथनों को पढ़िए तथा सही विकल्प का चयन कीजिए :\nअभिकथन (A) :\nविद्यालय में प्रवेश करने वाले सभी बच्चे अपनी आयु अनुसार भाषा के सक्षम प्रयोगकर्ता होते हैं।\nतर्क (R) :\nभाषिक और सांस्कृतिक विविधता के कारण वे अपनी योग्यताओं का प्रदर्शन नहीं कर पाते हैं।",
+        "options": [
+          "(A) ग़लत है, परन्तु (R) सही है ।",
+          "(A) और (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।",
+          "(A) और (R) दोनों सही हैं, परन्तु (R), (A) की सही व्याख्या नहीं है।",
+          "(A) सही है, परन्तु (R) ग़लत है।"
+        ]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 96,
+      "hi": {
+        "stem": "कक्षा V का मंजीत अपने अध्यापक से अलग शैली में बात करता है, अपने मित्रों से कुछ अलग तरह से और एक दो-वर्षीय बच्चे से कुछ अलग तरह से बात करता है । इसका तात्पर्य यह हुआ कि मंजीत जानता है कि सामाजिक स्थितियों में भाषा का प्रयोग किस तरह से करना है । भाषा के इस गुण को किस रूप में जाना जाता है ?",
+        "options": ["वाक्गत", "प्रकृतिवादी", "अर्थगत", "उपयोगितावादी"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 97,
+      "hi": {
+        "stem": "एक माँ ने इस बात की ओर ध्यान दिया कि उसकी बच्ची कभी-कभी ऐसे शब्द बोल जाती है जो न तो उसने कभी किसी वयस्क से सुने हैं और न ही अपने भाई-बहनों से सुने हैं । इस बात को लेकर वह भ्रमित है, क्योंकि उसका मानना है कि बच्चे अपने परिवार और आस-पास के परिवेश में लोगों का अनुकरण करके भाषा सीखते हैं । उसका यह मत किससे प्रतिध्वनित (मेल खाना) होता है ?",
+        "options": ["बहुभाषावाद", "सहजवाद (प्राकृतवाद)", "व्यवहारवाद", "रचनावाद"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 98,
+      "hi": {
+        "stem": "कौशलों के उस समूह को क्या कहेंगे जो बच्चे औपचारिक पठन निर्देश शुरू करने से पहले विकसित कर लेते हैं और जो बाद के अकादमिक कौशलों के लिए बुनियाद प्रदान करता है ?",
+        "options": ["उद्गामी साक्षरता", "उद्गामी (इमरजेंट) समाधान", "उद्गामी पाठ्यचर्या", "उद्गामी गुणधर्म"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 99,
+      "hi": {
+        "stem": "एक दादी/नानी अपने घर में छोटे बच्चों को पुस्तकों से कहानियाँ पढ़कर सुनाना पसंद करती है । इस तरह से वह उन्हें पुस्तकों व नए विचारों से परिचित करवाती है, और बच्चे भी इस प्रक्रिया में सक्रिय रूप से संलग्न रहते हैं। इस तकनीक को किस रूप में जाना जाता है ?",
+        "options": ["सस्वर पठन", "मॉडल पठन", "साझा पठन", "संभाषिक पठन"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 100,
+      "hi": {
+        "stem": "पठन सिखाने का वह उपागम जिसमें मूल तत्त्वों जैसे वर्णों और स्वनिम से शुरू किया जाता है और जिसमें बच्चों को यह सिखाया जाता है कि समग्र रूप से पठन सीखने से पहले स्वनिम को शब्दों से मिलाया जाता है, इस उपागम को क्या कहेंगे ?",
+        "options": ["संरचनात्मक उपागम", "शीर्ष-अधोमुखी (टॉप-डाउन) उपागम", "अधोमुखी (बॉटम-अप) उपागम", "समग्र भाषा उपागम"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 101,
+      "hi": {
+        "stem": "निम्नलिखित कथनों को पढ़िए तथा सही विकल्प का चयन कीजिए :\nअभिकथन (A) :\nध्वन्यात्मक वर्तनी के प्रयोग से सही वर्तनी लिखना सीखने की योग्यता मंद पड़ जाती है।\nतर्क (R) :\nजब बच्चे पारंपरिक वर्तनी के स्थान पर अपनी ‘आविष्कृत’ वर्तनी का उपयोग करते हैं, तब यह सही वर्तनी लिखने की उनकी योग्यता को मंद नहीं करती है।",
+        "options": [
+          "(A) ग़लत है, परन्तु (R) सही है ।",
+          "(A) और (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।",
+          "(A) और (R) दोनों सही हैं, परन्तु (R), (A) की सही व्याख्या नहीं है।",
+          "(A) सही है, परन्तु (R) ग़लत है।"
+        ]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Difficulties, Errors and Disorders",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 102,
+      "hi": {
+        "stem": "नई भाषा सीखते समय, बहुत से विद्यार्थी भाषा के अद्वितीय उच्चारण संबंधी नियमों के कारण भाषा बोलते समय प्रायः आत्मविश्वास की कमी का सामना करते हैं । इस समस्या को दूर करने का तरीका क्या है ?",
+        "options": [
+          "जब-जब उन्हें समस्या आए, उनकी ग़लती में सुधार किया जाए।",
+          "बच्चे कक्षा में सस्वर वाचन करें।",
+          "कक्षा में ऐसे खेलों जैसी गतिविधियों का प्रयोग किया जाए जिसमें मौखिक अन्तःक्रियाएँ अधिक हों।",
+          "काउन्सलर के साथ विशेष वाक् थेरेपी सत्र आयोजित किए जाएँ और ड्रिल के माध्यम से अभ्यास किया जाए।"
+        ]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Listening and Speaking",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 103,
+      "hi": {
+        "stem": "कक्षा III की अध्यापिका अपने शिक्षार्थियों को नई शब्दावली से परिचित करवा रही है । निम्नलिखित में से कौन-सा नई शब्दावली सिखाने का प्रभावशाली तरीका है ?",
+        "options": [
+          "अध्यापिका श्यामपट्ट पर शब्द का अर्थ लिखे और शिक्षार्थियों को उसे याद करने के लिए कहे।",
+          "अध्यापिका शब्दों के विलोम शब्द बताए और बच्चों की भाषा में उन शब्दों के अर्थ बताए।",
+          "अध्यापिका बच्चों को शब्दों की ठोस परिभाषा बताए।",
+          "अध्यापिका स्थिति विशेष के अनुसार उस शब्द का अर्थ समझाने की कोशिश करे।"
+        ]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Principles of Language Teaching",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 104,
+      "hi": {
+        "stem": "भाषा सीखना किससे संबंधित है ?",
+        "options": ["कौशल", "अर्जन", "प्रक्रिया", "उत्पाद"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 105,
+      "hi": {
+        "stem": "पठन के तरीकों का, पाठक को क्या करना चाहिए, से मिलान कीजिए :\n| पठन के तरीके | पाठक को क्या करना चाहिए |\n|---|---|\n| A. अनुमान | i. लेखक कैसे लिखते हैं, इसके आधार पर यह सुनिश्चित करना चाहिए कि लेखक क्या महसूस करते हैं। |\n| B. निष्कर्ष निकालना | ii. अपरिचित शब्दों को समझने के लिए पाठ्य-सामग्री के कुछ हिस्सों से मदद लेनी चाहिए। |\n| C. संदर्भ से जोड़कर अर्थ निकालना | iii. शीर्ष कथन या प्रस्तावना पर ध्यान देते हुए यह देखना चाहिए कि सूचनाएँ किस तरह से संरचित की गई हैं। |\n| D. गहन पठन | iv. पाठ्य-वस्तु में भाषा का किस तरह से प्रयोग किया गया है, इस पर ध्यान केन्द्रित करना चाहिए। |\n| E. पाठ्य-वस्तु के संयोजन की पहचान | v. पाठ्य-सामग्री किस बारे में है, यह जानने के लिए शीर्षकों और चित्रों का प्रयोग करना चाहिए। |",
+        "options": [
+          "A-iv, B-iii, C-ii, D-i, E-v",
+          "A-v, B-i, C-ii, D-iv, E-iii",
+          "A-i, B-iv, C-v, D-ii, E-iii",
+          "A-ii, B-i, C-iii, D-iv, E-v"
+        ]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 106,
+      "hi": {
+        "context": "अपने स्वार्थ या संस्कृति के कारण सामान्य व्यवहार में हम कितनी ही बार सबसे धन्यवाद बोलते हैं । तो यह कृतज्ञता सिर्फ़ उन्हीं तक सीमित क्यों ? हमें मानव जन्म देने वाले ईश्वर के लिए और जलवायु, भोजन, ऊर्जा जैसे बहुत सारे उपहार देने वाली प्रकृति के लिए भी क्यों नहीं ? हम ईश्वर से संवाद करें कि वह हमारे हृदय में पवित्रता, सद्गुणों के प्रकाश को आलोकित करें । दुखों के कारण तो हमारे विकार हैं, बुराइयाँ हैं । हर बुराई अज्ञान के अंधकार में फैलती है, प्रकाश होते ही उसका सामर्थ्य खत्म हो जाता है । सुख-दुख दोनों ही हमारे कर्मों के फल हैं । हमें समझना चाहिए कि बिना दुख भोगे, सुख नहीं पाया जा सकता है । मानवीय पुरुषार्थ करते रहें, मन की कोठरी को स्वच्छ रखें, जहाँ ज़रूरत हो, प्रायश्चित भी अवश्य करें । कौन जाने कब किस रूप में प्रभु किस माध्यम से सहायक हो जाएँ । ईश्वर के प्रति आभार प्रकट करना एक ऐसा अचूक तरीका है जो हमें असंतुष्टि और ईर्ष्या जैसी निकृष्ट बातों से ऊपर उठाता है और यही हमारे जीवन का मूलभूत लक्ष्य है ।",
+        "stem": "गद्यांश के अनुसार सबसे धन्यवाद कहने का कारण नहीं है :",
+        "options": ["दया", "स्वार्थ", "संस्कृति", "स्वभाव"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 107,
+      "hi": {
+        "context": "@prev",
+        "stem": "‘हर बुराई अज्ञान के अंधकार में फैलती है।’ से तात्पर्य है :",
+        "options": ["अज्ञानी व्यक्ति बुराइयाँ फैलाता है।", "अँधेरा होते ही बुराइयाँ फैल जाती हैं।", "अँधेरा सब बुराइयों की जड़ है।", "अज्ञानता के कारण बुराइयाँ फैलती हैं।"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 108,
+      "hi": {
+        "context": "@prev",
+        "stem": "‘सुख-दुख’ का कारण है :",
+        "options": ["प्रारब्ध", "भाग्य", "दुर्भाग्य", "कर्म"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 109,
+      "hi": {
+        "context": "@prev",
+        "stem": "गद्यांश के अनुसार प्रायश्चित के साथ-साथ मानव को क्या करना चाहिए ?",
+        "options": ["सुख भोगना", "सफ़ाई करना", "पुरुषार्थ", "दुख भोगना"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 110,
+      "hi": {
+        "context": "@prev",
+        "stem": "‘मन की कोठरी को स्वच्छ रखें’, से तात्पर्य है :",
+        "options": ["मन सब विकारों का कारण है", "मन को नियंत्रण में रखना", "मन से बुरे भावों का निष्कासन", "मन के अनुसार कार्य करना"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 111,
+      "hi": {
+        "context": "@prev",
+        "stem": "जीवन का मुख्य लक्ष्य है :",
+        "options": ["ईश्वर के प्रति अनासक्ति", "ईश्वर की भक्ति करना", "ईश्वर के प्रति आभार प्रकट करना", "ईर्ष्या से ऊपर उठना"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 112,
+      "hi": {
+        "context": "@prev",
+        "stem": "‘स्वार्थ’ का विलोम है :",
+        "options": ["निःस्वार्थ", "प्रयोजन", "स्वार्थपरायणता", "परोपकार"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 113,
+      "hi": {
+        "context": "@prev",
+        "stem": "‘मानवीय’ शब्द में प्रत्यय है :",
+        "options": ["य", "वीय", "ईय", "इय"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 114,
+      "hi": {
+        "context": "@prev",
+        "stem": "कौन-सा शब्द-युग्म समूह से भिन्न है ?",
+        "options": ["शुद्ध-अशुद्ध", "सुख-दुख", "ज्ञान-अज्ञान", "अंधकार-अँधेरा"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 115,
+      "hi": {
+        "context": "आया समय, उठो तुम नारी,\nयुग-निर्माण तुम्हें करना है।\nआज़ादी की खुदी नींव में,\nतुम्हें प्रगति पत्थर भरना है।\nअपने को कमज़ोर न समझो,\nजननी हो संपूर्ण जगत की, गौरव हो।",
+        "stem": "कविता का मुख्य स्वर है :",
+        "options": ["गौरव गाथा", "युग-निर्माण", "स्त्री-शक्ति", "स्वतंत्रता"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Poem",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 116,
+      "hi": {
+        "context": "@prev",
+        "stem": "कविता के अनुसार स्वतंत्रता-प्राप्ति में स्त्री की भूमिका ________ है।",
+        "options": ["औसत", "संज्ञान योग्य", "नगण्य", "अप्रासंगिक"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Poem",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 117,
+      "hi": {
+        "context": "@prev",
+        "stem": "स्त्री के लिए किस ‘विशेषण’ का प्रयोग नहीं किया गया है ?",
+        "options": ["सबला", "नींव", "अबला", "गौरव"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Poem",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 118,
+      "hi": {
+        "context": "@prev",
+        "stem": "स्त्री की निर्माणकारी शक्ति का भाव कविता की किस पंक्ति में निहित है ?",
+        "options": ["युग-निर्माण तुम्हें करना है।", "आज़ादी की खुदी नींव।", "जननी हो संपूर्ण जगत की।", "कमज़ोर न समझो।"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Poem",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 119,
+      "hi": {
+        "context": "@prev",
+        "stem": "कविता के अनुसार स्त्री को :",
+        "options": ["गौरव-गान करते रहना होगा।", "पत्थर भरने का कार्य ही करना होगा।", "स्वयं की शक्ति को पहचानना होगा।", "जननी के रूप में ही रहना होगा।"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Poem",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "hindi-l1",
+      "number": 120,
+      "hi": {
+        "context": "@prev",
+        "stem": "‘जननी हो संपूर्ण जगत की ..... ।’ पंक्ति में कौन-सा अलंकार है ?",
+        "options": ["अनुप्रास", "उपमा", "रूपक", "यमक"]
+      },
+      "subject": "Hindi Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Poem",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 121,
+      "context": "@draft",
+      "stem": "Father was very particular about dressing :",
+      "options": ["as he wanted to follow the proper dress code.", "to impress the judges.", "to impress his family.", "as he was rich enough to buy good clothes."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 122,
+      "context": "@draft",
+      "stem": "Which of the following statements are true/false ?\nA Father avoided eating in the court canteen.\nB. He liked to drink hot tea during the day.\nC. He carried case files wrapped in a cloth.\nChoose the correct option :",
+      "options": ["A and B are false, but C is true.", "A and B are true, but C is false.", "B and C are true, but A is false.", "C and A are true, but B is false."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 123,
+      "context": "@draft",
+      "stem": "Which of the following statements is wrong ?",
+      "options": ["He was the preferred lawyer of some clients.", "Young advocates wanted to learn from him.", "Only a few were jealous of his popularity.", "He argued his cases logically and persuasively."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 124,
+      "context": "@draft",
+      "stem": "Which of the following statements are true/false ?\nA Even the judges recognised his legal acumen.\nB. He preferred his legal obligations to family obligations.\nChoose the correct option :",
+      "options": ["Both A and B are false.", "A is true and B is false.", "B is true and A is false.", "Both A and B are true."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 125,
+      "context": "@draft",
+      "stem": "‘His arguments were forceful, \\(\\underline{\\text{coherent}}\\), .............’\nChoose the word similar in meaning to the underlined one.",
+      "options": ["calculating", "reasonable", "crazy", "witless"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 126,
+      "context": "@draft",
+      "stem": "‘............. a bundle \\(\\underline{\\text{containing}}\\) court papers.’\nThe underlined word is a/an :",
+      "options": ["Adverb", "Noun", "Verb", "Adjective"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 127,
+      "context": "@draft",
+      "stem": "‘\\(\\underline{\\text{One client was particular}}\\) that my father .......’\nThe underlined expression is a/an __________ clause.",
+      "options": ["Adverb", "Principal", "Noun", "Adjective"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 128,
+      "context": "@draft",
+      "stem": "Which one of the following statements is true ?",
+      "options": ["Uncle Henry’s house was freshly painted.", "Dorothy’s parents were rich farmers.", "Uncle Henry had a big farm.", "She lived in a small and shabby house."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 129,
+      "context": "@draft",
+      "stem": "Which one of the following statements is true ?",
+      "options": ["There was no tall tree near the house.", "The house was a comfortable brick house.", "It was made of wood, as wood was easily available.", "Dorothy slept in a big wooden bed."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 130,
+      "context": "@draft",
+      "stem": "Study the following statements :\nA In the vast grassland, Uncle Henry’s was the only house.\nB. There was sun-baked gray grass all around.\nC. In the middle of the prairies was a green field ploughed by Uncle Henry.\nChoose the correct option :",
+      "options": ["A and B are wrong, but C is right.", "A and B are right, but C is wrong.", "B and C are right, but A is wrong.", "A and C are right, but B is wrong."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 131,
+      "context": "@draft",
+      "stem": "Study the following statements :\nA. Uncle Henry had a tractor trolley in which wood was carried.\nB. The wood for the house was carried from far away.\nChoose the correct option :",
+      "options": ["Both A and B are wrong.", "A is right and B is wrong.", "B is right and A is wrong.", "Both A and B are right."],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 132,
+      "context": "@draft",
+      "stem": "Which of the following statements are true (T) and which ones are false (F) ?\nA. The fear of a cyclone loomed large on the family.\nB. They had built a shelter for protection against wind and rain.\nC. Around the house there was nothing to reduce the impact of a storm.\nD. Their drawing room had only three or four chairs.\nChoose the correct option :",
+      "options": ["T F T F", "F T F T", "T T T F", "F F T T"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Prose Passage",
+      "difficulty": "HARD",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 133,
+      "context": "@draft",
+      "stem": "‘............ with Uncle Henry, \\(\\underline{\\text{who was a farmer}}\\).’\nThe underlined word is a/an _________ clause.",
+      "options": ["Adverb", "Principal", "Noun", "Adjective"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 134,
+      "context": "@draft",
+      "stem": "‘a cupboard \\(\\underline{\\text{for}}\\) the dishes.’\nThe underlined word is a/an ___________ .",
+      "options": ["Article", "Conjunction", "Preposition", "Adverb"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 135,
+      "context": "@draft",
+      "stem": "There was no \\(\\underline{\\text{garret}}\\) at all.\nThe underlined word nearly means the same as a __________ .",
+      "options": ["pantry", "loft", "study", "toilet"],
+      "subject": "English Language",
+      "chapter": "Reading Comprehension",
+      "subtopic": "Grammar and Vocabulary in Context",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 136,
+      "stem": "While planning lessons for young learners, the teacher decided to focus on the Total Physical Response (TPR) method. Which one of the following should be used to include TPR in the lesson ?",
+      "options": ["Must keep activities aside and instead ask questions and motivate them to respond.", "Must ensure to add some bodily activities in class.", "Choose activities that help them stay in their seats and work in pairs or groups.", "Must add some listening activity in class."],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Principles of Language Teaching",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 137,
+      "stem": "Which approach to grammar encourages the belief that learning a language is a matter of learning rules ?",
+      "options": ["Grammar Translation", "Deductive", "Inductive", "Communicative"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Role of Grammar",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 138,
+      "stem": "A teacher is planning to give a free writing task to learners in Class V. Which one of the following should be focused on most by the teacher ?",
+      "options": ["The handwriting of the learner", "Accuracy of the content", "Fluency of the content", "Both fluency and accuracy of the content"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 139,
+      "stem": "Top-down means ‘attend to the overall meaning’. What does ‘bottom-up’ mean ?",
+      "options": ["Focus on asking short answer type questions", "Focus on the gist of the text and abstract ideas", "Focus on pre-reading", "Focus on the words and phrases of the text"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 140,
+      "stem": "Which among these is the primary responsibility of the language teacher ?",
+      "options": ["Instructing the learners", "Identifying the learner’s communicative needs", "Selecting suitable content for teaching", "Grouping learners into different classes"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Principles of Language Teaching",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 141,
+      "stem": "A young child picks up a book, holds it right side up, and turns the pages. These activities demonstrate :",
+      "options": ["emergent solution skills", "emergent literacy skills", "emergent curriculum", "emergent properties"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 142,
+      "stem": "Read the following statements and choose the correct option :\nAssertion (A) : Learners acquire languages since they are genetically predisposed to do so and the environment does not play any role in it.\nReason (R) : The learner-centered classroom environment has a great impact on language acquisition.",
+      "options": ["(A) is false, but (R) is true.", "Both (A) and (R) are true and (R) is the correct explanation of (A).", "Both (A) and (R) are true, but (R) is not the correct explanation of (A).", "(A) is true, but (R) is false."],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 143,
+      "stem": "A way to teach reading that emphasises understanding the meaning of words from the context in which they appear is :",
+      "options": ["Structural approach", "Communicative approach", "Bottom-up approach", "Whole language approach"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 144,
+      "stem": "The ability to think and talk about language is :",
+      "options": ["Metalinguistic ability", "Phonological awareness", "Proficiency", "Emergent literacy"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 145,
+      "stem": "A mother asked the teacher of Class II how it was possible for her child to sometimes say things that she had never heard any adults or siblings say. How is it possible ?\nWhich one of the following is the apt answer to this question ?",
+      "options": ["As per the constructivist approach, children can invent new languages.", "Children learn language only by imitating adults.", "The human brain is innately wired to learn language.", "A child learns language when we reinforce the development of the child’s language."],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Learning and Acquisition",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 146,
+      "stem": "A technique used to facilitate early literacy, which involves an adult and a child looking at a book together while the adult asks questions and encourages a dialogue, followed by switching roles so that the child asks questions to the adult, is called :",
+      "options": ["Storytelling", "Model reading", "Shared reading", "Dialogic reading"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Language Skills",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 147,
+      "stem": "A teacher can develop the listening skills of language learners by :",
+      "options": ["making the learners listen to everything they hear passively.", "speaking continuously to learners both within the classroom and outside.", "focusing only on listening skills without associating them with other language skills.", "creating opportunities for learners to listen to a variety of language sources and people and engaging in other listening activities."],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Listening and Speaking",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 148,
+      "stem": "Read the following statements and choose the correct option :\nAssertion (A) : Accuracy in language is most important at the primary level.\nReason (R) : Grammar is an integral part of the primary curriculum.",
+      "options": ["(A) is false, but (R) is true.", "Both (A) and (R) are true and (R) is the correct explanation of (A).", "Both (A) and (R) are true, but (R) is not the correct explanation of (A).", "(A) is true, but (R) is false."],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Role of Grammar",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 149,
+      "stem": "Theoretical positions and beliefs about the nature of language, the nature of language learning, and the applicability of both to pedagogical settings is :",
+      "options": ["Technique", "Syllabus", "Content", "Approach"],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Principles of Language Teaching",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "section": "english-l2",
+      "number": 150,
+      "stem": "Formative evaluation is :",
+      "options": ["not subjected to change.", "what is happening in the teaching-learning process.", "related to ongoing development and improvement.", "carried out at a pre-specified or particular stage in the course."],
+      "subject": "English Language",
+      "chapter": "Pedagogy of Language Development",
+      "subtopic": "Evaluating Language Proficiency",
+      "difficulty": "EASY",
+      "flags": []
+    }
+  ]
+}

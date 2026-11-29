@@ -33,6 +33,7 @@ import {
   PRICE_BASELINE_WEEKLY_REVENUE,
   ANSWER_LIMIT_RETURN_BASELINE_PCT,
   ANSWER_LIMIT_RETURN_MAX_DROP,
+  SIGNED_OUT_SIGNUPS_PER_100_BASELINE,
   STARTER_KEEP_PCT,
   CHIPS_KEEP_PCT,
   FORMULA_PAGES_INDEXED_KEEP,
@@ -128,6 +129,9 @@ import {
   NOTES_VISUALS_OPENERS_KEEP,
   NOTES_VISUALS_PRACTISE_PCT,
   PARTNER_COURSE_TAPPERS_KEEP,
+  EXAM_ROOMS_JOINERS_KEEP,
+  EXAM_ROOMS_RETURN_LIFT,
+  EXAM_ROOMS_MESSAGES_PER_DAY,
   WHY_NOT_BUY_LEAD_PCT,
   WHY_NOT_BUY_MIN_ANSWERS,
   PARENT_PAY_KEEP,
@@ -1028,6 +1032,14 @@ export default async function GrowthPage() {
             {PARTNER_COURSE_TAPPERS_KEEP}+ different students tap one; otherwise take the course shelves down.
           </p>
         );
+      case "exam-rooms":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/rooms/readout.sql</code>: keep
+            the rooms if {EXAM_ROOMS_JOINERS_KEEP}+ students join, joiners come back on {EXAM_ROOMS_RETURN_LIFT}x+ the days
+            of matched non-joiners, and the 3 busiest rooms average {EXAM_ROOMS_MESSAGES_PER_DAY}+ student message a day.
+          </p>
+        );
       case "practice-trial":
         return (
           <p className="text-sm text-muted-foreground">
@@ -1318,6 +1330,13 @@ export default async function GrowthPage() {
             <ReadingsList metric="answer-limit-students" />
             <ReadingsList metric="answer-limit-return" />
           </div>
+        );
+      case "signed-out-answers":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand, first at 14 days, then on {fmtDate(checkOn(e.liveSince))}: keep 5 free answers signed out if
+            signups per 100 India visitors stay at or above {SIGNED_OUT_SIGNUPS_PER_100_BASELINE}.
+          </p>
         );
       case "indexing": {
         const v = indexingView(READINGS["google-indexed"].entries);

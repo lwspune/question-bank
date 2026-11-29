@@ -62,8 +62,35 @@ const nextConfig = {
       "./node_modules/katex/dist/fonts/*.woff2",
     ],
   },
+  // 2026-11-24: browsers may keep the icons, the manifest and V's pictures
+  // (VERCEL_COST_SPEC.md item 1). They were served `max-age=0`, so every page
+  // view asked for each one again, and every ask is a billed CDN request: the
+  // cycle must stay under 10M or the CDN tier goes from $20 to $100 a month.
+  // A replaced file can take up to 7 days to reach a returning visitor: to
+  // change one sooner, give it a new name. `/sw.js` is deliberately absent: a
+  // kept service worker never updates. tests/static-cache-headers.test.ts.
+  async headers() {
+    const week = [{ key: "Cache-Control", value: "public, max-age=604800" }];
+    const day = [{ key: "Cache-Control", value: "public, max-age=86400" }];
+    return [
+      // /katex (2026-11-27): KaTeX's stylesheet + fonts that V adds for its maths (lib/chat/katexStylesheet).
+      ...["/icons/:path*", "/chat/:path*", "/marketing/:path*", "/katex/:path*", "/favicon.ico", "/icon.png", "/apple-icon.png"].map(
+        (source) => ({ source, headers: week }),
+      ),
+      { source: "/manifest.webmanifest", headers: day },
+    ];
+  },
   async redirects() {
     return [
+      {
+        // 2026-11-28: the cached /browse landing moved to
+        // /browse-start/<country>/<exam> (one copy per country). The old
+        // one-segment address was only ever a rewrite target, so a stray
+        // request for it goes to the page it stood in for.
+        source: "/browse-start/:exam",
+        destination: "/browse",
+        permanent: true,
+      },
       {
         // 2026-11-24: a plan opens on its Top 10 PYQs, so the list's old
         // address lands on the plan. /top/<chapter> is untouched.

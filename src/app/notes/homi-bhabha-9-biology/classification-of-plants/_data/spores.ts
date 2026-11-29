@@ -6,7 +6,7 @@ export const HB9_CP_SPORES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Bryophytes (mosses, liverworts, hornworts) have no true roots and no conducting tissue and need water to reproduce; pteridophytes (ferns and their relatives) have true roots, stems, leaves and conducting tissue, yet still bear spores, not seeds.",
   whyItMatters:
-    "The busiest page of the chapter: ten questions, five EASY, four MODERATE and one HARD. Five are about bryophytes (why they are the amphibians of the plant kingdom, which plants are bryophytes, which lack conducting tissue, a label on a liverwort) and five about pteridophytes (which pair belongs, where Equisetum goes, which plants make spores). Most are a matter of knowing which name sits in which division.",
+    "The busiest page of the chapter: eleven questions, five EASY, five MODERATE and one HARD. Six are about bryophytes (why they are the amphibians of the plant kingdom, and in 2026 which plant is not one, which plants are bryophytes, which lack conducting tissue, a label on a liverwort) and five about pteridophytes (which pair belongs, where Equisetum goes, which plants make spores). Most are a matter of knowing which name sits in which division.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const HB9_SU_COSMETICS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Hard water holds calcium and magnesium salts that spoil the lather of soap and is softened by washing soda or a zeolite bed; cosmetics and food colours each rely on a few named chemicals, some natural and some harmful.",
   whyItMatters:
-    "The busiest page of the chapter: eleven questions, one EASY, six MODERATE and four HARD. Four are about hard water and soap (softening chemicals, the permutit tank, shikakai, soap bubbles in humid air), four about cosmetics (sunscreen, toothpaste fluoride, deodorants, henna) and three about food colours and flavours.",
+    "Twelve questions in the bank, two EASY, six MODERATE and four HARD. Five are about hard water and soap (softening chemicals, the permutit tank, shikakai, soap bubbles in humid air, how soap forms from fat and alkali), four about cosmetics (sunscreen, toothpaste fluoride, deodorants, henna) and three about food colours and flavours.",
   concepts: [
     {
       kind: "reference" as const,

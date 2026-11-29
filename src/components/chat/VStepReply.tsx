@@ -16,6 +16,7 @@
  * A step is a button, so its text is drawn without links (a link inside a
  * button is not allowed); the opening and the ending keep theirs.
  */
+import type { LessonTarget } from "@/lib/learn/links";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CircleHelp, Reply } from "lucide-react";
 import type { ReplyParts } from "@/lib/chat/stepChips";
@@ -45,6 +46,9 @@ export default function VStepReply({
   onExplain,
   onReply,
   onNavigate,
+
+  onOpenNotes,
+  onOpenLesson,
   onGrow,
   onDone,
 }: {
@@ -63,6 +67,12 @@ export default function VStepReply({
   onExplain?: (step: number) => void;
   onReply?: (step: number) => void;
   onNavigate?: () => void;
+
+  /** A notes part link opens in the panel over V (2026-11-27). */
+
+  onOpenNotes?: (href: string, from: HTMLButtonElement) => void;
+  /** A Learn lesson link plays the lesson full screen over V (2026-11-29). */
+  onOpenLesson?: (target: LessonTarget) => void;
   /** A bubble was added: keep the list scrolled to the bottom. */
   onGrow?: () => void;
   /** Every bubble is out: what goes under the reply may show. */
@@ -120,7 +130,7 @@ export default function VStepReply({
             <div key={i} className="flex items-end gap-2">
               {face}
               <div className={V_BUBBLE}>
-                <VReplyText text={u.text} links={links} labels={labels} onNavigate={onNavigate} />
+                <VReplyText text={u.text} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} onOpenLesson={onOpenLesson} />
               </div>
             </div>
           );

@@ -6,7 +6,7 @@ export const HB9_MM_MOLE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "One mole is 6.022 × 10²³ particles and weighs the molecular mass in grams, so every sum goes grams to moles to particles or back; molarity is the number of moles in one litre of solution.",
   whyItMatters:
-    "The busiest page of the chapter: seven questions, all MODERATE. Five turn a mass into a number of molecules or a number of molecules into a mass (carbon dioxide, ethanol, water twice, sulphuric acid); two use molarity, once to find it and once to find the mass of solute needed. Each one is two short steps through the number of moles.",
+    "The busiest page of the chapter: ten questions, one EASY and nine MODERATE. Six turn a mass into a number of molecules or a number of molecules into a mass (carbon dioxide, ethanol, water twice, sulphuric acid, and the carbon dioxide from burning methane); three use molarity, twice to find it and once to find the mass of solute needed; and one finds the water of crystallisation in hydrated copper chloride. Each one is two short steps through the number of moles.",
   concepts: [
     {
       kind: "formula" as const,

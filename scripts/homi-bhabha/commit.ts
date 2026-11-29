@@ -31,7 +31,7 @@ import { join } from "node:path";
 import { commitStaged } from "../../src/lib/upload/commit";
 import { uploadImage } from "../../src/lib/storage/images";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
-import { CREATED_BY, EXAMS, ORG_ID, examIdOf, expectedCount, pattern, pyqNoteFor, requirePaper } from "./config";
+import { CREATED_BY, EXAMS, ORG_ID, examIdOf, expectedRows, pattern, pyqNoteFor, requirePaper } from "./config";
 import { figurePath } from "./figures";
 import type { TQ } from "../upsc/lib";
 import { buildPaperRows } from "./rows";
@@ -50,7 +50,7 @@ async function main() {
   const EXAM_ID = examIdOf(paper);
   const rows = buildPaperRows(paper);
   const { questions, answers, answersRaw, keyed, reconciled, dropped, graceNumbers, notices, parsed, errs, qnOf } = rows;
-  const expected = paper.format === "written" ? parsed.length : expectedCount(paper);
+  const expected = paper.format === "written" ? parsed.length : expectedRows(paper);
 
   console.log(`${paper.id}  ${EXAMS[paper.exam].name}  "${pyqNoteFor(paper)}"`);
   if (paper.key && !paper.key.final) {

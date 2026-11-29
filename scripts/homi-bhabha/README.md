@@ -35,6 +35,7 @@ Marathi booklet of the same paper. Every URL below is under
 | `hb-6-2021-dec` | 16 Dec 2021 (online) | `2022/01/6th-eng-med-16th-dec-2021-revised-answerkey-.pdf` | **none posted** | same |
 | `hb-9-2024` | 30 Nov 2024 | `2024/12/Revised-9th-English_1511_1824Hrs.pdf` | `2024/12/Revised-9th-Marathi_1511_1824Hrs.pdf` | `2024/12/UPDATED-ANSWER-KEY-IX-ENG-MAR.pdf` |
 | `hb-6-2024` | 30 Nov 2024 | `2024/12/Revised-6th-English_1511_1500Hrs.pdf` | `2024/12/Revised-6th-Marathi_1511_1500Hrs.pdf` | `2024/12/ANSWER-KEY-VI-ENGLISH-MARATHI-WITH-WATERMARK.pdf` |
+| `hb-9-2026` | 28 Nov 2026 | none online: a student's phone scan of the printed booklet (owner, 2026-11-28), `ix-2026-en-original-scan.pdf` | none | not posted yet |
 
 `2021/02/Updated-answer-key-DHBBC20-21-9th-english.pdf` is the same file as the
 January 2021 paper (identical bytes).
@@ -156,6 +157,29 @@ repo). Rulings:
 
 ## Key notes per paper
 
+- `hb-9-2026`: **a phone scan of the printed booklet**, from a student who sat it
+  (owner, 2026-11-28). `ix-2026-en.pdf` is the original scan with pages 1 and 10
+  turned upright (PDF /Rotate only). **The cover carries that student's seat
+  number: page 1 is never rendered or used.** Ignore the pen ticks (Q27, Q28,
+  Q72, Q74, Q78). The booklet prints section headings (Physics 1-30, Chemistry
+  31-60, Biology 61-90, Current Affairs 91-100), but subjects follow the topic
+  as on every other paper: Q43 (Kelvin) is Physics > Heat, Q63 (CPR) and Q72
+  (disaster management) are General Science. **No MSTA key yet**: two blind
+  passes agreed 100/100 (HIGH 86/86), and every answer below HIGH was ruled by
+  hand (`data/hb-9-2026.adjudicated.json`). Check against MSTA's key when it
+  is posted (`config.ts` `key`, then `keycheck.ts`, `correct-in-place.ts`).
+  Notice + grace: Q36 (no option fits: X's atomic number comes out 87), Q62
+  (B and C both pyrimidine pairs), Q71 (salivation is also a medulla function,
+  no option lists 3, 4, 5), Q89 (misprinted names; literal Polycarpus is a
+  plant). **Q11 is 2024 Q10 word for word**, so the bank keeps one row: config
+  `repeats` names it, `expectedRows` counts 99, and the mock serves the 2024 row
+  at slot 11 (`scripts/mocks/homiBhabhaSittings.ts`). **All 14 figures
+  redrawn** (`redraw_2026.py`, owner: "redraw all"), including the Q88 heart and the
+  Q15 spectrum, both TRACED from a 600 dpi render of the print (owner asked
+  for a closer look: a first schematic heart dropped the chambers and valves),
+  and Q47, whose rod arrows now reach the rods (the print's stop at the
+  beaker wall). Q21's lines are drawn at the 15°, 30°, 45° and 60° the stem
+  states; the print draws them only roughly there.
 - `hb-9-2023`: **the only copy is Neev IIT-Medical's re-typing** (owner
   exception, 2026-11-19; provenance stays here and in config, never on a
   student's screen). Two columns, their branding on every page, and two traps:

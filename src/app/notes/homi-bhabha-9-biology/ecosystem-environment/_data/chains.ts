@@ -6,7 +6,7 @@ export const HB9_EE_CHAINS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Producers make food, herbivores, carnivores and omnivores eat it, scavengers eat the dead and decomposers break everything down; a food chain links them in the order of who is eaten by whom.",
   whyItMatters:
-    "Five questions in the bank, one EASY, three MODERATE and one HARD: a pair of scavengers, two Venn diagrams that sort animals into herbivores, carnivores, omnivores, scavengers and decomposers, and the same freshwater food chain asked twice (December 2021 and 2023).",
+    "Six questions in the bank, one EASY, three MODERATE and two HARD: a pair of scavengers, two Venn diagrams that sort animals into herbivores, carnivores, omnivores, scavengers and decomposers, and the same freshwater food chain asked twice (December 2021 and 2023), and which of four names is not a decomposer.",
   concepts: [
     {
       kind: "reference" as const,

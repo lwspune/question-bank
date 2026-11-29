@@ -6,7 +6,7 @@ export const HB9_CP_BASIS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Plants are sorted step by step, by flowers, by body parts, by seeds, into divisions, classes, orders, families, genera and species; the simplest plants, the thallophytes, have a body with no root, stem or leaves.",
   whyItMatters:
-    "Three questions in the bank, all MODERATE: filling the order and species of Hibiscus in a classification table, placing four plants on a yes or no flow chart, and naming the three types of lichen. Each needs the ladder of ranks and the yes or no questions that split the plant kingdom.",
+    "Four questions in the bank, one EASY and three MODERATE: filling the order and species of Hibiscus in a classification table, placing four plants on a yes or no flow chart, naming the three types of lichen, and (in 2026) the local name of Azadirachta indica, the neem tree. Most need the ladder of ranks and the yes or no questions that split the plant kingdom.",
   concepts: [
     {
       kind: "reference" as const,

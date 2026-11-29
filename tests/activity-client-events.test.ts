@@ -50,6 +50,30 @@ describe("parseClientEvent", () => {
     }
   });
 
+  // A failed payment inside Razorpay's checkout (2026-11-26, lib/billing/paymentFailure):
+  // the kind only, from a closed list, never the raw reason or the UPI ID.
+  it("accepts a failed payment with its kind, one row per failure", () => {
+    const r = parseClientEvent(
+      { kind: "paywall_event", step: "payment_failed", gate: "teacher", planId: "mock-pass-6m", box: "formula", failKind: "declined" },
+      "u1",
+      NOW
+    );
+    expect(r.ok && r.value).toEqual({
+      kind: "paywall_event",
+      refId: "mock-pass-6m",
+      refKind: "plan",
+      metadata: { step: "payment_failed", gate: "teacher", box: "formula", failKind: "declined" },
+    });
+  });
+
+  it("refuses a failed payment with no kind or an unknown one, and a kind on any other step", () => {
+    expect(parseClientEvent({ kind: "paywall_event", step: "payment_failed", gate: "pricing" }, "u1", NOW).ok).toBe(false);
+    expect(
+      parseClientEvent({ kind: "paywall_event", step: "payment_failed", gate: "pricing", failKind: "bank_account_invalid" }, "u1", NOW).ok
+    ).toBe(false);
+    expect(parseClientEvent({ kind: "paywall_event", step: "shown", gate: "pricing", failKind: "declined" }, "u1", NOW).ok).toBe(false);
+  });
+
   it("refuses an unknown surface, gate, or an oversized plan id", () => {
     expect(parseClientEvent({ kind: "surface_viewed", surface: "blog" }, "u1", NOW).ok).toBe(false);
     expect(parseClientEvent({ kind: "paywall_event", step: "shown", gate: "vip" }, "u1", NOW).ok).toBe(false);
@@ -727,7 +751,7 @@ describe("parseClientEvent - teach a chapter", () => {
 
   it("records seen and tapped per place, once a day, with the chapter when the place has one", () => {
     for (const action of ["shown", "tap"]) {
-      for (const from of ["me_weak", "mock_result", "v_button", "v_pick", "lesson_go_on", "lesson_simpler", "lesson_notes", "lesson_learn", "learn_try_answer", "learn_try_skip"]) {
+      for (const from of ["me_weak", "mock_result", "v_button", "v_pick", "lesson_go_on", "lesson_simpler", "lesson_notes", "lesson_learn", "learn_try_answer", "learn_try_skip", "notes_part", "notes_full", "reply_lesson"]) {
         expect(parseClientEvent({ kind: "surface_viewed", surface: "teach_chapter", action, from }, "u1", NOW)).toEqual({
           ok: true,
           value: {
@@ -748,12 +772,25 @@ describe("parseClientEvent - teach a chapter", () => {
     });
   });
 
-  it("refuses an unknown step, an unknown place or a bad chapter id", () => {
+  it("records the Learn course a lesson map belongs to, without changing the one-a-day key (2026-11-27)", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "teach_chapter", action: "shown", from: "lesson_learn", course: "neet-physics" }, "u1", NOW)).toEqual({
+      ok: true,
+      value: {
+        kind: "surface_viewed",
+        metadata: { surface: "teach_chapter", action: "shown", from: "lesson_learn", course: "neet-physics" },
+        dedupeKey: "view:teach_chapter:shown:lesson_learn:-:u1:2026-09-27",
+      },
+    });
+  });
+
+  it("refuses an unknown step, an unknown place or a bad chapter id or course", () => {
     const bad = [
       { kind: "surface_viewed", surface: "teach_chapter", action: "open", from: "me_weak" },
       { kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "homepage" },
       { kind: "surface_viewed", surface: "teach_chapter", action: "tap" },
       { kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "me_weak", chapterId: "x" },
+      { kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "lesson_learn", course: "Bad Course" },
+      { kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "lesson_learn", course: 7 },
     ];
     for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
   });

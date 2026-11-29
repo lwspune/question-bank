@@ -21,12 +21,12 @@ const plan: ReshapePlan = {
   chapter: "Heredity and Evolution",
   order: [T.dna, T.mendel, T.disorders],
   byPrefix: {
-    [T.dna]: ["92afb648", "5a984807", "f7ad4542", "b2cc0684", "b3792b81", "453773e2", "fb36c394", "478b7b50", "54ca6186", "0481b949"],
+    [T.dna]: ["1fbcf010", "92afb648", "5a984807", "f7ad4542", "b2cc0684", "b3792b81", "453773e2", "fb36c394", "478b7b50", "54ca6186", "0481b949"],
     [T.mendel]: ["a641ddae", "6856dfc2", "755e9b42", "00f43b67", "7c337952"],
-    [T.disorders]: ["fa997d61", "bcf52381", "4a45b9dd", "da243b43", "e8141274", "02267ab1", "488425e3", "a4245056"],
+    [T.disorders]: ["1aa417b6", "fa997d61", "bcf52381", "4a45b9dd", "da243b43", "e8141274", "02267ab1", "488425e3", "a4245056"],
   },
-  expected: { [T.dna]: 10, [T.mendel]: 5, [T.disorders]: 8 },
-  total: 23,
+  expected: { [T.dna]: 11, [T.mendel]: 5, [T.disorders]: 9 },
+  total: 25,
 };
 
 export default plan;

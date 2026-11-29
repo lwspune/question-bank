@@ -6,7 +6,7 @@ export const HB9_PB_BUOYANCY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A liquid pushes up on anything in it with a buoyant force equal to the weight of liquid pushed aside, F = Vρg; a body floats when this upthrust balances its weight.",
   whyItMatters:
-    "Six questions in the bank, one EASY, four MODERATE and one HARD. Three ask what the buoyant force, or the loss of weight in a liquid, depends on. Three are about floating: why we float easily in the Dead Sea, where Plimsoll lines are painted, and the force on the base of a vessel holding a floating, hanging or sunken object.",
+    "Seven questions in the bank, one EASY, five MODERATE and one HARD. Four ask what the buoyant force, or the loss of weight in a liquid, depends on. Three are about floating: why we float easily in the Dead Sea, where Plimsoll lines are painted, and the force on the base of a vessel holding a floating, hanging or sunken object.",
   concepts: [
     {
       kind: "formula" as const,

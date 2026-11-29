@@ -413,6 +413,14 @@ async function main() {
         // Read by hand: board answers after explanations of eligible questions, thumbs down, cost (migration 0286).
         line = "by hand: scripts/chat/board-answer-readout.sql";
         break;
+      case "exam-rooms":
+        // Read by hand: joiners, their return days vs matched non-joiners, messages a day (migration 0289).
+        line = "by hand: scripts/rooms/readout.sql";
+        break;
+      case "signed-out-answers":
+        // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
+        line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";
+        break;
       default: {
         // A new readout must be added here; this fails the typecheck until it is.
         const unhandled: never = e.readout;

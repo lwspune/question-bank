@@ -25,11 +25,11 @@ const plan: ReshapePlan = {
   byPrefix: {
     [T.nature]: ["b19827bd", "347e5534", "065b8e2b", "68ee2af1", "8f81fb76"],
     [T.waves]: ["0a43a3c5", "3b80e765", "afc68566", "c3d4a385", "a5b84c8c", "3cfb892f"],
-    [T.speed]: ["58741fe0", "df98c24f", "21b60e4a", "cc684dc0", "83159597", "ac15d705", "80e7f9de", "cb613fda", "3903c3ef"],
+    [T.speed]: ["ced3ab2d", "58741fe0", "df98c24f", "21b60e4a", "cc684dc0", "83159597", "ac15d705", "80e7f9de", "cb613fda", "3903c3ef"],
     [T.echo]: ["651830c2", "539a687c", "b3dd4766", "cf808878", "d484c3e1", "2751b522", "7687c4c8", "1a23067f"],
   },
-  expected: { [T.nature]: 5, [T.waves]: 6, [T.speed]: 9, [T.echo]: 8 },
-  total: 28,
+  expected: { [T.nature]: 5, [T.waves]: 6, [T.speed]: 10, [T.echo]: 8 },
+  total: 29,
 };
 
 export default plan;
