@@ -20,6 +20,10 @@
   // Wrangler re-prints the server bundle; unminified that adds about a quarter to its size
   // (measured on run 8's chunks), and Cloudflare's 64 MiB limit counts uncompressed bytes.
   "minify": true,
+  // Wrangler uploads source maps by default (since 4.150). This Worker's come to 94 MiB against
+  // a 60 MiB limit, and the upload is refused (run 46332297426). Build errors are read from
+  // the logs instead.
+  "upload_source_maps": false,
   // Plain settings, part of the deploy (not secrets). HOST_PLATFORM makes readCountry trust
   // Cloudflare's cf-ipcountry header instead of Vercel's (src/lib/acquisition/country.ts).
   "vars": {
