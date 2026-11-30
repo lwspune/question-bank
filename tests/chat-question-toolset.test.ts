@@ -94,6 +94,21 @@ describe("explain_question", () => {
     expect(seen.explained).toEqual([]);
   });
 
+  // The card under the reply offers the cheapest pass that lifts the limit
+  // (offerForNeed: the Practice Pass on www since 2026-11-03). V's words named
+  // the Premium Pass above that card 66 times to 60 students (2026-11-30), so
+  // V never names a pass here: the card or /pricing says which.
+  it("never names a pass at the limit, with or without the card under the reply", async () => {
+    const withCard = deps({ spendReveal: async () => ({ kind: "limit", limit: 10 }), onLimit: () => {} });
+    const noCard = deps({ spendReveal: async () => ({ kind: "limit", limit: 10 }) });
+    for (const out of [
+      await withCard.tools.explain_question.run({ question_id: ID }),
+      await noCard.tools.explain_question.run({ question_id: ID }),
+    ]) {
+      expect(out).not.toMatch(/premium|practice pass/i);
+    }
+  });
+
   it("does not report the limit on an explanation that went ahead", async () => {
     const limits: number[] = [];
     await deps({ onLimit: (n) => limits.push(n) }).tools.explain_question.run({ question_id: ID });

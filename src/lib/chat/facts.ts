@@ -254,7 +254,7 @@ export const NAV_FACTS: readonly string[] = [
   "Email sign-up sends a 6-digit code to the email; the account works once the code is typed on the sign-up page (it also shows at /login for an account that never typed it). The code works for 1 hour; if it has not come, look in Spam or Promotions, or tap Send again after a minute.",
   "/forgot-password: set a new password for an email account with a 6-digit code sent to the email (also the Forgot password? link on /login). A Google account has no password: use Continue with Google.",
   "/account: a student's account and pass.",
-  "/pricing: the Premium Pass and how to buy it.",
+  "/pricing: the passes (Practice and Premium) and how to buy them.",
   "Ask a parent to pay: a student who cannot pay themselves taps \"Ask a parent to pay\" under a pass on /pricing, or under a pass offer when a free limit is reached. It makes a payment link to send by WhatsApp (or share or copy); the parent pays by UPI, card or netbanking with no account, and the pass comes to the student's account.",
   "Sign out: tap the round letter button at the top right of any page (the account menu), then Sign out at the bottom of the menu.",
   "/about: who runs PYQ Vault, and the contact form to write to the team about a payment, the pass or an account problem.",
