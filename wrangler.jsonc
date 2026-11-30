@@ -14,6 +14,12 @@
   // back into this Worker by a shortcut.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
+  // Run next to the database (Supabase, AWS Mumbai) whichever country the visitor is in.
+  // Measured 2026-11-30: 8-13 ms a read from here, against 64-190 ms from Singapore.
+  "placement": { "region": "aws:ap-south-1" },
+  // Wrangler re-prints the server bundle; unminified that adds about a quarter to its size
+  // (measured on run 8's chunks), and Cloudflare's 64 MiB limit counts uncompressed bytes.
+  "minify": true,
   // Plain settings, part of the deploy (not secrets). HOST_PLATFORM makes readCountry trust
   // Cloudflare's cf-ipcountry header instead of Vercel's (src/lib/acquisition/country.ts).
   "vars": {

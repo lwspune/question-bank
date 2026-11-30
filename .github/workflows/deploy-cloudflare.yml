@@ -30,6 +30,14 @@ on:
         description: "Deploy to workers.dev after building (off = build, measure and stop)"
         type: boolean
         default: false
+      stub_notes:
+        description: "MEASUREMENT ONLY: blank the notes content out of the built server (notes pages break)"
+        type: boolean
+        default: false
+      skip_cache_upload:
+        description: "Deploy the Worker without uploading the pre-built pages to R2 (pages build on first visit)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-cloudflare
@@ -114,6 +122,16 @@ jobs:
           trap 'kill $wd 2>/dev/null || true' EXIT
           /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npm run build -- --webpack 2>&1 | tee next-build.log
 
+      # MEASUREMENT ONLY (2026-11-30). Cloudflare's limit is 64 MiB uncompressed and a 1 second
+      # start. Run 8's Worker was 117.6 MB, about 47 MB of it notes content. Before Phase 2 moves
+      # that content out of the code for real, this replaces each built content module with an
+      # empty stand-in, so the run can measure the size and the start-up time Phase 2 would give.
+      # Notes pages do not work on a Worker built this way.
+      - name: Blank the notes content (measurement only)
+        if: inputs.stub_notes == true
+        run: |
+          node --max-old-space-size=6144 scripts/deploy/stub-notes-content.mjs .next/server .next/standalone/.next/server | tee stub.log
+
       # Run 3 (46270751853): the pack step's own node process grew to 14.2 GB in ~80 s and the
       # watchdog stopped it. The runner has 16 GB RAM + 4 GB swap; add 20 GB of swap so the pack
       # can finish (slower) and the trial gets its Worker size. Put on the disk with most room.
@@ -160,6 +178,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/maps"
           gzip -c .open-next/server-functions/default/handler.mjs.meta.json > "$RUNNER_TEMP/maps/server-bundle-meta.json.gz" || true
           gzip -c "$RUNNER_TEMP/meta.json" > "$RUNNER_TEMP/maps/worker-meta.json.gz" || true
+          if [ -f stub.log ]; then
+            echo "Content modules still in the packed server (expect 0):"
+            node --max-old-space-size=6144 scripts/deploy/stub-notes-content.mjs .open-next/server-functions/default/.next/server --dry | tee stub-after.log
+          fi
+          echo "Inlined manifests (what load-manifest carries):"
+          find .open-next/server-functions/default/.next \( -name '*-manifest.json' -o -name 'required-server-files.json' -o -name 'prefetch-hints.json' \) -printf '%s %p\n' | sort -rn | head -n 12
+          find .open-next/server-functions/default/.next -name '*_client-reference-manifest.js' -printf '%s\n' | awk '{s+=$1; n++} END {printf "client-reference manifests: %d files, %.1f MB before sharing\n", n, s/1e6}'
           du -sh .open-next/cache/* 2>/dev/null | sort -rh | head -n 10
           echo "Output files:"; ls -la "$RUNNER_TEMP/dry" | head -n 20
           echo "Folders in .open-next:"; du -sh .open-next/* .open-next/server-functions/default/* 2>/dev/null | sort -rh | head -n 25
@@ -167,6 +192,7 @@ jobs:
             echo "### Worker size"
             echo '```'
             grep -E "Total Upload|gzip" size.log || echo "(no size line found)"
+            cat stub.log stub-after.log 2>/dev/null
             echo '```'
             for f in next-build pack; do
               echo "$f: peak memory $(grep -h 'Maximum resident' $f.log 2>/dev/null || echo 'not logged'); time $(grep -h 'Elapsed (wall clock)' $f.log 2>/dev/null || echo 'not logged'); lowest free $(grep -h '\[mem\]' $f.log 2>/dev/null | tail -n 1 | grep -oE 'lowest so far [0-9]+ MB' || echo 'not logged')"
@@ -241,8 +267,48 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
-          npx opennextjs-cloudflare deploy -- --secrets-file="$RUNNER_TEMP/worker-env.json" 2>&1 | tee deploy.log
-          echo "Deployed: $(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n 1)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.skip_cache_upload }}" = "true" ]; then
+            # Run 4's deploy died uploading 3.8 GB of pre-built pages to R2. Skip that upload:
+            # make the tag table it would have made, then upload the Worker itself. OPEN_NEXT_DEPLOY
+            # stops wrangler handing the deploy back to opennextjs-cloudflare.
+            npx wrangler d1 execute pyqvault-tag-cache --remote --command "CREATE TABLE IF NOT EXISTS revalidations (tag TEXT NOT NULL, revalidatedAt INTEGER NOT NULL, stale INTEGER, expire INTEGER default NULL, UNIQUE(tag) ON CONFLICT REPLACE);" 2>&1 | tail -n 5
+            OPEN_NEXT_DEPLOY=true npx wrangler deploy --secrets-file="$RUNNER_TEMP/worker-env.json" 2>&1 | tee deploy.log
+          else
+            npx opennextjs-cloudflare deploy -- --secrets-file="$RUNNER_TEMP/worker-env.json" 2>&1 | tee deploy.log
+          fi
+          {
+            echo "### Deploy"
+            echo '```'
+            grep -iE "Total Upload|Startup Time|startup" deploy.log || echo "(no size or start-up line found)"
+            echo "Deployed: $(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n 1)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Does the deployed Worker answer? Status, time and the noindex header for a few pages,
+      # each asked twice (first visit builds the page, second should be quicker).
+      - name: Page check on workers.dev
+        if: inputs.deploy == true
+        continue-on-error: true
+        run: |
+          base=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n 1)
+          [ -n "$base" ] || { echo "no address in deploy.log"; exit 0; }
+          for i in $(seq 1 18); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/robots.txt" || true)
+            [ "$code" != "000" ] && [ "$code" != "404" ] && [ "$code" != "522" ] && break
+            sleep 10
+          done
+          {
+            echo "### Page check ($base)"
+            echo '```'
+            for p in /robots.txt / /browse /mock /pricing /questions /question-papers /guide /notes /notes/nda; do
+              for n in 1 2; do
+                curl -s -o "$RUNNER_TEMP/body.html" -D "$RUNNER_TEMP/head.txt" -w "%{http_code} %{time_total}s %{size_download}B" --max-time 60 "$base$p" > "$RUNNER_TEMP/line.txt" || true
+                robots=$(grep -i '^x-robots-tag' "$RUNNER_TEMP/head.txt" | tr -d '\r' | head -n 1)
+                echo "$p #$n: $(cat "$RUNNER_TEMP/line.txt") ${robots:-no x-robots-tag}"
+              done
+            done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the settings file
         if: always()
