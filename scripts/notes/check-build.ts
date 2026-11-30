@@ -10,6 +10,8 @@
  *   2. every route that reads them has a trace (.nft.json) that lists them all, which is what
  *      Vercel copies into the route's function. A route without them would throw on its first
  *      read in production.
+ *   3. no route's trace lists the project's own sources by the dozen: the build traced the whole
+ *      project into it (2026-11-30: a 575.72 MB function, the deploy failed at Vercel's 250 MB).
  * Runs in .github/workflows/deploy.yml before anything is uploaded. Reads only.
  */
 import fs from "node:fs";
@@ -61,6 +63,30 @@ function checkSet(label: string, folder: string, manifest: ContentManifest, pres
   return { problems, traced };
 }
 
+/**
+ * Routes whose trace lists the project's own TypeScript sources: the sign that the build traced
+ * the WHOLE PROJECT into them. A dynamic `process.cwd()` path did that on 2026-11-30 and the
+ * production deploy failed on a 575.72 MB function (Vercel allows 250). A trace may legitimately
+ * name a source file or two that code reads; whole-project tracing names thousands.
+ */
+function wholeProjectTraces(): string[] {
+  const found: string[] = [];
+  const root = path.join(REPO, ".next/server/app");
+  if (!fs.existsSync(root)) return [`no .next/server/app (was this a full \`next build\`?)`];
+  (function walk(dir: string) {
+    for (const n of fs.readdirSync(dir)) {
+      const p = path.join(dir, n);
+      if (fs.statSync(p).isDirectory()) walk(p);
+      else if (n.endsWith(".nft.json")) {
+        const files = (JSON.parse(fs.readFileSync(p, "utf8")).files ?? []) as string[];
+        const sources = files.filter((f) => /(^|\/)src\/.+\.tsx?$/.test(f.replace(/\\/g, "/"))).length;
+        if (sources > 20) found.push(`${path.relative(REPO, p).replace(/\\/g, "/")}: lists ${sources} project source files (whole-project tracing)`);
+      }
+    }
+  })(root);
+  return found;
+}
+
 async function main() {
   const notesManifest = buildContentFiles(NOTES_CHAPTERS).manifest;
   const notes = checkSet("notes content", NOTES_CONTENT_DIR, notesManifest, listContentFiles(path.join(REPO, NOTES_CONTENT_DIR)), CHAPTER_SOURCE);
@@ -69,7 +95,8 @@ async function main() {
   const galleryPresent = fs.existsSync(galleryDir) ? fs.readdirSync(galleryDir).filter((f) => f.endsWith(".json") && !f.startsWith("_")) : [];
   const gallery = checkSet("gallery content", GALLERY_CONTENT_DIR, galleryManifest, galleryPresent, GALLERY_SOURCE);
 
-  const problems = [...notes.problems, ...gallery.problems];
+  const wholeProject = wholeProjectTraces();
+  const problems = [...notes.problems, ...gallery.problems, ...wholeProject];
   if (problems.length) {
     console.error(`content files: ${problems.length} problem(s)`);
     for (const p of problems.slice(0, 40)) console.error(`  ${p}`);

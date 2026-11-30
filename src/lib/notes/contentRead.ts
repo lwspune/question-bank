@@ -19,7 +19,6 @@ import { readNotesContentFrom } from "./contentFilesNode";
 
 export type ContentSet = "notes" | "gallery";
 
-const FOLDER: Record<ContentSet, string> = { notes: "generated/notes-content", gallery: "generated/gallery-content" };
 const OVERRIDE: Record<ContentSet, string> = { notes: "NOTES_CONTENT_DIR", gallery: "GALLERY_CONTENT_DIR" };
 
 /** "<slug>.json" or "<slug>/<slug>.json": a chapter or subject file, nothing that could leave the folder. */
@@ -50,6 +49,21 @@ export async function readContentFile(set: ContentSet, fileName: string): Promis
     if (!assets) throw new Error(`content ${set}/${fileName}: no ASSETS binding (not inside a Cloudflare Worker request)`);
     return readFromAssets(assets, set, fileName);
   }
-  const dir = process.env[OVERRIDE[set]] || path.join(process.cwd(), FOLDER[set]);
-  return readNotesContentFrom(dir)(fileName);
+  return readNotesContentFrom(diskFolder(set))(fileName);
+}
+
+/**
+ * The folder on disk. Each path is written out in full, with Turbopack's opt-out comment: a path
+ * the build cannot follow (`path.join(process.cwd(), FOLDER[set])`, until 2026-11-30) makes it
+ * trace the WHOLE PROJECT into every route that reads content, and the production deploy failed
+ * on a 575.72 MB function (limit 250). The files ship through next.config.mjs
+ * `outputFileTracingIncludes` instead; scripts/notes/check-build.ts checks both on a real build,
+ * tests/no-whole-project-trace.test.ts checks the source.
+ */
+function diskFolder(set: ContentSet): string {
+  const override = process.env[OVERRIDE[set]];
+  if (override) return override;
+  return set === "notes"
+    ? path.join(/*turbopackIgnore: true*/ process.cwd(), "generated", "notes-content")
+    : path.join(/*turbopackIgnore: true*/ process.cwd(), "generated", "gallery-content");
 }
