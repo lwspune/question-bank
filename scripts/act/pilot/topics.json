@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "written": "2026-11-15",
+    "source": "Our own map of US high-school mathematics, written from general knowledge. No ACT document (practice test, prep book, official guide) was opened to write it or the questions.",
+    "exam_shape": "Enhanced ACT (from 2025): Mathematics is 45 multiple-choice questions with four options; a calculator is allowed. The real test letters options A-D on odd questions and F-J on even ones; we use A-D throughout."
+  },
+  "groups": [
+    {
+      "id": "higher",
+      "name": "Preparing for higher math",
+      "topics": [
+        { "id": "nq", "name": "Number and quantity", "covers": "exponent rules, radicals, complex numbers, vectors and matrices basics" },
+        { "id": "alg", "name": "Algebra", "covers": "linear equations and systems, quadratics, discriminant, rational expressions, inequalities" },
+        { "id": "fn", "name": "Functions", "covers": "evaluation, composition, exponential growth and decay, logarithms, graphs and transformations" },
+        { "id": "geo", "name": "Geometry", "covers": "triangles, Pythagorean theorem, right-triangle trigonometry, circles and their equations, coordinate geometry" },
+        { "id": "sp", "name": "Statistics and probability", "covers": "mean, median, data sets, probability of independent and dependent events" }
+      ]
+    },
+    {
+      "id": "essential",
+      "name": "Integrating essential skills",
+      "topics": [
+        { "id": "rate", "name": "Rates, ratios and percentages", "covers": "percent change, discounts and tax, ratios, average speed" },
+        { "id": "meas", "name": "Measurement", "covers": "area, volume, unit conversion, scale drawings" },
+        { "id": "model", "name": "Linear models in context", "covers": "fixed charge plus a rate, reading a model backwards" }
+      ]
+    }
+  ],
+  "modeling": "Questions that turn a real situation into mathematics carry modeling: true, across both groups."
+}
