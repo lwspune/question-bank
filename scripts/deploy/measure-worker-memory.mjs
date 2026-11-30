@@ -19,6 +19,13 @@ const PAGES = (process.env.PAGES ?? "/robots.txt /pricing / /mock /questions /gu
 const profileOut = process.argv[2];
 const mib = (n) => (typeof n === "number" ? (n / 1048576).toFixed(1) + " MiB" : "n/a");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const started = Date.now();
+const note = (s) => console.error("[" + String(Math.round((Date.now() - started) / 1000)).padStart(4) + " s] " + s);
+// Run 46342221735 sat in this script for 20 minutes and printed nothing. Never again: every
+// wait is short, every step says what it is doing, and the whole script stops at DEADLINE.
+const DEADLINE_S = Number(process.env.DEADLINE_SECONDS ?? 600);
+setTimeout(() => { note("deadline reached, stopping"); process.exit(0); }, DEADLINE_S * 1000).unref();
+const PAGE_TIMEOUT_MS = Number(process.env.PAGE_TIMEOUT_MS ?? 45000);
 
 async function waitFor(url, seconds) {
   const until = Date.now() + seconds * 1000;
@@ -50,7 +57,7 @@ class Cdp {
       else w.resolve(msg.result);
     });
   }
-  send(method, params = {}, seconds = 120) {
+  send(method, params = {}, seconds = 20) {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -100,21 +107,29 @@ async function connect() {
   throw new Error("inspector connection failed: " + failures.join(" ; "));
 }
 
+let canCollect = true;
 async function heap(cdp, collect) {
-  if (collect) {
+  if (collect && canCollect) {
     try {
-      await cdp.send("HeapProfiler.collectGarbage");
-    } catch {
-      // not offered by this engine; read without collecting
+      await cdp.send("HeapProfiler.collectGarbage", {}, 15);
+    } catch (e) {
+      canCollect = false; // do not wait for it again
+      note("cleanup before reading memory is not available here (" + String(e && e.message) + "); reading without it");
     }
   }
-  return cdp.send("Runtime.getHeapUsage");
+  try {
+    return await cdp.send("Runtime.getHeapUsage", {}, 15);
+  } catch (e) {
+    note("memory read failed: " + String(e && e.message));
+    return {};
+  }
 }
 
 async function page(path) {
   const t = performance.now();
   try {
-    const r = await fetch(BASE + path, { redirect: "manual", signal: AbortSignal.timeout(120000) });
+    note("asking for " + path);
+    const r = await fetch(BASE + path, { redirect: "manual", signal: AbortSignal.timeout(PAGE_TIMEOUT_MS) });
     const body = await r.arrayBuffer();
     return { status: r.status, ms: Math.round(performance.now() - t), bytes: body.byteLength, copy: (r.headers.get("x-isolate") ?? "").split(";")[0] };
   } catch (e) {
@@ -144,11 +159,14 @@ function summarise(profile) {
 const out = [];
 const say = (s) => { out.push(s); console.log(s); };
 
-await waitFor(`${BASE}/__isolate`, Number(process.env.READY_SECONDS ?? 420));
+note("waiting for the Worker");
+await waitFor(`${BASE}/__isolate`, Number(process.env.READY_SECONDS ?? 300));
+note("Worker is answering");
 const cdp = await connect();
-await cdp.send("Runtime.enable");
+note("inspector connected");
+try { await cdp.send("Runtime.enable"); } catch (e) { note("Runtime.enable: " + String(e && e.message)); }
 try { await cdp.send("HeapProfiler.enable"); } catch { /* optional */ }
-await cdp.send("Profiler.enable");
+try { await cdp.send("Profiler.enable"); } catch (e) { note("Profiler.enable: " + String(e && e.message)); }
 
 say("### Memory of one copy of the Worker (local Workers engine)");
 say("Cloudflare ends a copy that goes past 128 MB.");
@@ -158,9 +176,14 @@ const h0 = await heap(cdp, true);
 say(`before the server is loaded (control request, copy ${light.split(";")[0]}): used ${mib(h0.usedSize)}, reserved ${mib(h0.totalSize)}`);
 
 try { await cdp.send("Profiler.setSamplingInterval", { interval: 500 }); } catch { /* default interval */ }
-await cdp.send("Profiler.start");
+try { await cdp.send("Profiler.start"); } catch (e) { note("profiler did not start: " + String(e && e.message)); }
 const first = await page(PAGES[0]);
-const { profile } = await cdp.send("Profiler.stop", {}, 300);
+let profile = null;
+try {
+  ({ profile } = await cdp.send("Profiler.stop", {}, 90));
+} catch (e) {
+  note("profile not returned: " + String(e && e.message));
+}
 const h1raw = await heap(cdp, false);
 const h1 = await heap(cdp, true);
 say(`first real page ${PAGES[0]}: ${first.status}, ${first.ms} ms, copy ${first.copy}`);
