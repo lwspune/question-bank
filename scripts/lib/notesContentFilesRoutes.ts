@@ -10,6 +10,7 @@
  * checks every route that reaches chapterSource.ts is covered, and scripts/notes/check-build.ts
  * checks a real build's traces.
  */
+import path from "node:path";
 import { entriesReaching, type ReadFile } from "./importGraph";
 import { DEV_ONLY_FILES } from "./notesContentReach";
 
@@ -61,4 +62,18 @@ export function traceFileOf(entryFile: string): string {
   const dir = m[1] ?? "";
   if (m[2] === "sitemap") return `.next/server/app${dir}/sitemap.xml/route.js.nft.json`;
   return `.next/server/app${dir}/${m[2]}.js.nft.json`;
+}
+
+/**
+ * How many of a trace's files are the PROJECT's own TypeScript sources (`<repo>/src/**.ts(x)`),
+ * resolved from the trace's folder. Packages that ship TypeScript under their own `src/`
+ * (pdf-lib, KaTeX) do not count: the first version of the whole-project check counted them and
+ * stopped the 2026-11-30 deploy on three normal-sized export routes
+ * (tests/project-sources-in-trace.test.ts).
+ */
+export function projectSourcesInTrace(traceDir: string, repo: string, files: readonly string[]): number {
+  return files.filter((f) => {
+    const rel = path.relative(repo, path.resolve(traceDir, f)).replace(/\\/g, "/");
+    return rel.startsWith("src/") && /\.tsx?$/.test(rel);
+  }).length;
 }
