@@ -168,7 +168,7 @@ try { await cdp.send("Runtime.enable"); } catch (e) { note("Runtime.enable: " + 
 try { await cdp.send("HeapProfiler.enable"); } catch { /* optional */ }
 try { await cdp.send("Profiler.enable"); } catch (e) { note("Profiler.enable: " + String(e && e.message)); }
 
-say("### Memory of one copy of the Worker (local Workers engine)");
+say(`### Memory of one copy of the Worker (local Workers engine)${process.env.LABEL ? ": " + process.env.LABEL : ""}`);
 say("Cloudflare ends a copy that goes past 128 MB.");
 say("```");
 const light = await (await fetch(`${BASE}/__isolate`)).text();
