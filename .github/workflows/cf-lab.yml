@@ -1,7 +1,8 @@
 # Cloudflare trial lab (CLOUDFLARE_MOVE_SPEC.md Appendix B). NO BUILD: every run starts from the
 # built output run 46340678320 saved (artifact `trial-build`, checked for secrets before saving),
 # so it does not read production the way a build does. It runs the Worker in the local Workers
-# engine on the runner and measures it. Nothing is deployed.
+# engine on the runner, or deploys it to the workers.dev test address for a few minutes and takes
+# it down again (experiment 3).
 #
 # Runs on a push to the branch `lab/cf` only. Each experiment is a commit on that branch.
 name: Cloudflare trial lab (no build)
@@ -48,25 +49,43 @@ jobs:
           du -sh .next .open-next
           ls -la .open-next/server-functions/default/handler.mjs
 
-      # The local engine renders a few pages the way one visitor would, so it needs the three
-      # database settings (already repository secrets for CI). Written here, after the build
-      # exists, and removed in the same step and again below.
-      # The experiments themselves are in scripts/deploy/lab-run.sh, which prints as it goes.
-      - name: Experiments (local Workers engine)
+      # Experiment 3 deploys the Worker to its workers.dev test address (noindex header on every
+      # page) for a few minutes. It gets only the three database settings, already repository
+      # secrets for CI: no payment, email or push keys go to the test copy. The settings file is
+      # written outside the project and removed below. The experiments themselves are in
+      # scripts/deploy/lab-run.sh, which prints as it goes.
+      - name: Experiments
         timeout-minutes: 20
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SB_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SB_ANON: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SB_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           umask 077
-          printf 'NEXT_PUBLIC_SUPABASE_URL="%s"\nNEXT_PUBLIC_SUPABASE_ANON_KEY="%s"\nSUPABASE_SERVICE_ROLE_KEY="%s"\n' "$SB_URL" "$SB_ANON" "$SB_SERVICE" > .dev.vars
+          node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ NEXT_PUBLIC_SUPABASE_URL: process.env.SB_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.SB_ANON, SUPABASE_SERVICE_ROLE_KEY: process.env.SB_SERVICE }))' "$RUNNER_TEMP/lab-secrets.json"
           bash scripts/deploy/lab-run.sh || true
-          rm -f .dev.vars wrangler.lab.json
+          rm -f "$RUNNER_TEMP/lab-secrets.json"
 
-      - name: Remove the local settings file
+      # A few minutes with the Worker still up, so it can also be measured from India.
+      - name: Window for a check from India
+        run: |
+          if [ -f "$RUNNER_TEMP/lab-base.txt" ]; then sleep 270; else echo "nothing deployed"; fi
+
+      - name: Take the trial Worker down
         if: always()
-        run: rm -f .dev.vars wrangler.lab.json
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          OPEN_NEXT_DEPLOY=true npx wrangler delete --name pyqvault --force 2>&1 | tail -n 3 || true
+          sleep 5
+          echo "/ now answers: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://pyqvault.connect-pyqvault.workers.dev/ || true)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the settings file
+        if: always()
+        run: rm -f .dev.vars wrangler.lab.json "$RUNNER_TEMP/lab-secrets.json"
 
       - name: Keep the profiles
         if: always()

@@ -1,65 +1,48 @@
 #!/usr/bin/env bash
 # TRIAL LAB (CLOUDFLARE_MOVE_SPEC.md Appendix B). Run by .github/workflows/cf-lab.yml on the
-# saved build: no Next build, nothing deployed. Each experiment measures one copy of the Worker
-# in the local Workers engine (scripts/deploy/measure-worker-memory.mjs).
+# saved build: no Next build.
 #
-# Experiment 1 (lab run 46344218628, 2026-11-30): the bundle wrangler would upload is 54.6 MiB,
-# 57 million characters, and 496 of them are above code point 255. V8 therefore holds the whole
-# text at two bytes a character: 109 MiB. Measured before any work: 114.2 MiB (twice, 114.6 on
-# the run before). After the first page: 143.9 MiB. Cloudflare ends a copy past 128 MB.
+# Experiment 1 (lab run 46344218628): the bundle is 54.6 MiB and 496 of its 57 million
+#   characters are above code point 255, so V8 holds it all at two bytes a character. One copy
+#   used 114.2 MiB before any work and 143.9 MiB after its first page (limit 128 MB).
+# Experiment 2 (lab run 46345250219): with those characters written as escapes
+#   (scripts/deploy/asciify-js.mjs) one copy used 59.6 MiB before any work and 89.2 MiB after
+#   its first page, then climbed with each new page type.
 #
-# Experiment 2 (this file): write those characters as \uXXXX escapes in the built files BEFORE
-# wrangler bundles them (scripts/deploy/asciify-js.mjs), check the bundle has none left, and
-# measure again.
+# Experiment 3 (this file): the same fixed Worker on REAL Cloudflare. Deploy it to the test
+# address, count how many pages one copy serves and how fast it answers
+# (scripts/deploy/lab-reuse-test.mjs). The workflow takes the Worker down afterwards.
 set -u
 
 export OPEN_NEXT_DEPLOY=true WRANGLER_SEND_METRICS=false
-OUT="$RUNNER_TEMP/out"
 
-port_free() {
-  for _ in $(seq 1 30); do
-    if ! (exec 3<>/dev/tcp/127.0.0.1/8787) 2>/dev/null; then return 0; fi
-    exec 3>&- 2>/dev/null || true
-    sleep 2
-  done
-  echo "port 8787 still busy"; return 1
-}
+echo "=================== rewriting the characters above 127 as escapes"
+node --max-old-space-size=6144 scripts/deploy/asciify-js.mjs .open-next | tail -n 1 | tee asciify-done.md
 
-measure() {
-  local label="$1"; shift
-  echo
-  echo "=================== $label"
-  port_free || true
-  npx wrangler dev "$@" --port 8787 --inspector-port 9229 --ip 127.0.0.1 --show-interactive-dev-session=false > "dev-$label.log" 2>&1 &
-  local dp=$!
-  LABEL="$label" node scripts/deploy/measure-worker-memory.mjs "$RUNNER_TEMP/profile-$label.json" 2>&1 | tee "memory-$label.md" || true
-  kill "$dp" 2>/dev/null || true
-  sleep 2
-  pkill -9 -f workerd 2>/dev/null || true
-  pkill -9 -f "wrangler dev" 2>/dev/null || true
-  echo "--- local engine log, $label (start and error lines, counted):"
-  grep -i -E "error|exception|ready on|warn" "dev-$label.log" | sed -E 's/\x1b\[[0-9;]*m//g; s/[A-Za-z0-9_-]{40,}/[long]/g' | sort | uniq -c | sort -rn | head -n 10 | cut -c1-240 || true
-  { echo "## $label"; grep -v -F ' s] ' "memory-$label.md"; } >> "$GITHUB_STEP_SUMMARY" || true
-}
+echo "=================== what wrangler would upload"
+rm -rf "$RUNNER_TEMP/out"
+npx wrangler deploy scripts/deploy/trial-entry.mjs --dry-run --outdir "$RUNNER_TEMP/out" 2>&1 | grep -E "Total Upload|rror" || true
+node --max-old-space-size=6144 scripts/deploy/lab-bundle-facts.mjs "$RUNNER_TEMP/out" | head -n 3 | tee bundle-facts.md
 
-bundle_facts() {
-  local label="$1"
-  echo
-  echo "=================== what wrangler would upload: $label"
-  rm -rf "$OUT"
-  npx wrangler deploy scripts/deploy/trial-entry.mjs --dry-run --outdir "$OUT" 2>&1 | grep -E "Total Upload|rror" || true
-  node --max-old-space-size=6144 scripts/deploy/lab-bundle-facts.mjs "$OUT" | tee "bundle-facts-$label.md"
-  { echo "## What wrangler would upload: $label"; echo '```'; cat "bundle-facts-$label.md"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-}
+echo "=================== deploy to the test address"
+npx wrangler deploy scripts/deploy/trial-entry.mjs --secrets-file="$RUNNER_TEMP/lab-secrets.json" 2>&1 | tee deploy.log | grep -E "Total Upload|Startup Time|Uploaded pyq|workers\.dev|ERROR|rror|code:" | sed -E 's/\x1b\[[0-9;]*m//g' || true
+base=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n 1)
+if [ -z "$base" ]; then echo "no address: the deploy failed"; exit 0; fi
+echo "$base" > "$RUNNER_TEMP/lab-base.txt"
 
-# The tag table a deploy would have made, in the local D1.
-npx wrangler d1 execute pyqvault-tag-cache --local --command "CREATE TABLE IF NOT EXISTS revalidations (tag TEXT NOT NULL, revalidatedAt INTEGER NOT NULL, stale INTEGER, expire INTEGER default NULL, UNIQUE(tag) ON CONFLICT REPLACE);" > d1.log 2>&1 || tail -n 5 d1.log
+for _ in $(seq 1 18); do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/__isolate" || true)
+  [ "$code" = "200" ] && break
+  sleep 10
+done
+echo "address answers: $code; noindex header: $(curl -s -o /dev/null -D - --max-time 30 "$base/" | grep -i '^x-robots-tag' | tr -d '\r' | head -n 1)"
 
-echo "=================== the characters above 127 in the built files, before"
-node --max-old-space-size=6144 scripts/deploy/asciify-js.mjs --dry --show .open-next scripts/deploy/trial-entry.mjs | cut -c1-200 | tee asciify-before.md
-echo "=================== rewriting them as escapes"
-node --max-old-space-size=6144 scripts/deploy/asciify-js.mjs .open-next | tail -n 3 | tee asciify-done.md
-{ echo "## Characters above 127 in the built files"; echo '```'; cat asciify-before.md; echo "--- after rewriting:"; cat asciify-done.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-bundle_facts "after the rewrite"
-measure "C-escaped-inputs" scripts/deploy/trial-entry.mjs
+node scripts/deploy/lab-reuse-test.mjs "$base" "from the GitHub runner (US)" 2>&1 | tee reuse.md
+{
+  echo "## Experiment 3: the fixed Worker on Cloudflare"
+  echo '```'
+  cat asciify-done.md bundle-facts.md
+  grep -E "Total Upload|Startup Time" deploy.log | sed -E 's/\x1b\[[0-9;]*m//g'
+  echo '```'
+  cat reuse.md
+} >> "$GITHUB_STEP_SUMMARY"
