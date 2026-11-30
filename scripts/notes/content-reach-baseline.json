@@ -1,0 +1,975 @@
+{
+  "about": "Route files whose server bundle carries notes content, and which kinds. Only goes down. See scripts/lib/notesContentReach.ts.",
+  "count": 270,
+  "routes": {
+    "src/app/api/chat/progress/route.ts": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/api/chat/question/route.ts": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/api/chat/typed/route.ts": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/api/export/formula-sheet/route.ts": [
+      "registry"
+    ],
+    "src/app/api/gallery/weak/route.ts": [
+      "gallery data"
+    ],
+    "src/app/api/notes/reports/route.ts": [
+      "registry"
+    ],
+    "src/app/api/notes/subtopic/route.ts": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/api/notes/titles/route.ts": [
+      "registry"
+    ],
+    "src/app/api/questions/[id]/route.ts": [
+      "registry"
+    ],
+    "src/app/board/[examSlug]/[subjectRoute]/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/browse-start/[country]/[exam]/page.tsx": [
+      "registry"
+    ],
+    "src/app/browse/page.tsx": [
+      "registry"
+    ],
+    "src/app/dashboard/questions/[id]/edit/page.tsx": [
+      "registry"
+    ],
+    "src/app/dashboard/students/[id]/me/page.tsx": [
+      "registry"
+    ],
+    "src/app/formula/[slug]/[subjectSlug]/[chapterSlug]/page.tsx": [
+      "registry",
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/formula/[slug]/page.tsx": [
+      "registry",
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/formula/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/go/learn/route.ts": [
+      "registry"
+    ],
+    "src/app/go/practice/route.ts": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/playbooks/[slug]/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/playbooks/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/reference/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/strategy/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/traps/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-chemistry/trends/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/formulas/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/playbooks/[slug]/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/playbooks/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/strategy/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/traps/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-maths/trends/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/formulas/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/playbooks/[slug]/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/playbooks/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/strategy/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/traps/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/jee-mains-physics/trends/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/mht-cet-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/mht-cet-chemistry/playbooks/[slug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/guide/mht-cet-chemistry/playbooks/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/mht-cet-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/mht-cet-maths/playbooks/[slug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/guide/mht-cet-maths/playbooks/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/mht-cet-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/mht-cet-physics/playbooks/[slug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/guide/mht-cet-physics/playbooks/page.tsx": [
+      "registry"
+    ],
+    "src/app/guide/nda-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/intl/sitemap.xml/route.ts": [
+      "registry",
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/me/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/[examSlug]/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/afcat-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/afcat-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/afcat-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cbse-12-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cbse-12-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cbse-12-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cbse-12-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cbse-12-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cbse-12-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cbse-12-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cbse-12-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cbse-12-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-biology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-biology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-biology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-economics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-economics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-economics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-english/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-english/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-english/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-geography/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-geography/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-geography/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-history/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-history/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-history/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/cds-polity/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-polity/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/cds-polity/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/homi-bhabha-9-biology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-biology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-biology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/homi-bhabha-9-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/homi-bhabha-9-general-science/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-general-science/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-general-science/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/homi-bhabha-9-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/homi-bhabha-9-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/imat-biology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-biology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-biology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/imat-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/imat-logic/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-logic/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-logic/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/imat-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/imat-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/imat-reading/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-reading/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/imat-reading/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/jee-mains-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/jee-mains-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/jee-mains-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/jee-mains-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/jee-mains-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/jee-mains-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/jee-mains-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/jee-mains-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/jee-mains-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-hsc-12-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-hsc-12-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-hsc-12-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-hsc-12-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-hsc-12-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-hsc-12-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-hsc-12-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-hsc-12-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-hsc-12-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-scholarship-4-intelligence/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-4-intelligence/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-4-intelligence/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-scholarship-4-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-4-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-4-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-scholarship-7-intelligence/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-7-intelligence/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-7-intelligence/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mh-scholarship-7-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-7-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mh-scholarship-7-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mht-cet-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mht-cet-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mht-cet-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mht-cet-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mht-cet-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mht-cet-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/mht-cet-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mht-cet-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/mht-cet-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/nda-biology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-biology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-biology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/nda-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/nda-geography/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-geography/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-geography/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/nda-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/nda-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/nda-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/neet-botany/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-botany/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-botany/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/neet-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/neet-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/neet-zoology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-zoology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/neet-zoology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/print/[subjectRoute]/[chapterSlug]/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-biology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-biology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-biology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-english/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-english/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-english/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-geography/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-geography/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-geography/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-gk/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-gk/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-gk/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-history/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-history/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-history/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-polity/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-polity/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-polity/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/spi-reasoning/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-reasoning/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/spi-reasoning/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-biology/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-biology/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-biology/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-chemistry/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-chemistry/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-chemistry/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-economics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-economics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-economics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-english/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-english/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-english/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-geography/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-geography/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-geography/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-history/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-history/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-history/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-physics/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-physics/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-physics/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-polity/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-polity/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-polity/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-reasoning/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-reasoning/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-reasoning/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-static-gk/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-static-gk/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-static-gk/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-computer/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-computer/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-computer/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-english/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-english/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-english/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-maths/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-maths/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-maths/page.tsx": [
+      "registry"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-reasoning/[chapterSlug]/[subtopicSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-reasoning/[chapterSlug]/page.tsx": [
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/notes/ssc-cgl-tier-2-reasoning/page.tsx": [
+      "registry"
+    ],
+    "src/app/questions/[examSlug]/[subjectSlug]/[chapterSlug]/page.tsx": [
+      "registry",
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/review/page.tsx": [
+      "registry"
+    ],
+    "src/app/sitemap.ts": [
+      "registry",
+      "notes text",
+      "imat notes"
+    ],
+    "src/app/visuals/[subjectRoute]/page.tsx": [
+      "gallery data"
+    ],
+    "src/app/visuals/[subjectRoute]/thumbs/route.ts": [
+      "gallery data"
+    ],
+    "src/app/visuals/page.tsx": [
+      "gallery data"
+    ]
+  }
+}
