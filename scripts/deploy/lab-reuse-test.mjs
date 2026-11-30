@@ -14,7 +14,10 @@ if (!base) {
   console.error("usage: lab-reuse-test.mjs <base url> [label]");
   process.exit(2);
 }
-const PAGES = ["/robots.txt", "/pricing", "/", "/mock", "/questions", "/guide", "/question-papers", "/exams"];
+// PAGES_FILE (lab experiment 4): one path a line, # comments, e.g. scripts/deploy/lab-pages.txt.
+const PAGES = process.env.PAGES_FILE
+  ? (await import("node:fs")).readFileSync(process.env.PAGES_FILE, "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+  : ["/robots.txt", "/pricing", "/", "/mock", "/questions", "/guide", "/question-papers", "/exams"];
 const q = (arr, p) => (arr.length ? [...arr].sort((a, b) => a - b)[Math.min(arr.length - 1, Math.floor(arr.length * p))] : null);
 
 async function ask(path) {
@@ -60,11 +63,15 @@ console.log(`### Does a copy of the Worker live on? ${label} (${base})`);
 console.log("```");
 console.log("A. the same page 40 times, one after another");
 await series("same page", Array(40).fill("/robots.txt"), true);
-console.log("B. eight page types, six rounds, one after another");
-await series("mixed pages", Array(6).fill(PAGES).flat(), true);
-console.log("C. 24 requests at once (three of each page type)");
+// The page renders read the production database, so a long page list gets fewer rounds and at
+// most 24 requests in flight at once (the eight-page default keeps its original shape).
+const ROUNDS = PAGES.length > 8 ? 3 : 6;
+console.log(`B. ${PAGES.length} page types, ${ROUNDS} rounds, one after another`);
+await series("mixed pages", Array(ROUNDS).fill(PAGES).flat(), true);
+console.log("C. 24 requests at once (page types in turn)");
 {
-  const rows = await Promise.all([...PAGES, ...PAGES, ...PAGES].map((p) => ask(p)));
+  const burst = Array.from({ length: 24 }, (_, i) => PAGES[i % PAGES.length]);
+  const rows = await Promise.all(burst.map((p) => ask(p)));
   sumUp("at once", rows);
 }
 console.log("D. the same page 30 more times, after all of the above");
