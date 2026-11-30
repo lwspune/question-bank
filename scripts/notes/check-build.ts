@@ -22,7 +22,7 @@ import { buildContentFiles, listContentFiles, readContentFileSync, verifyContent
 import { buildGalleryContentFiles, GALLERY_CONTENT_DIR } from "@/lib/gallery/contentFilesBuild";
 import { GALLERY_LOADERS } from "@/lib/gallery/galleryLoaders.generated";
 import { isRouteEntryName } from "../lib/notesContentReach";
-import { CHAPTER_SOURCE, GALLERY_SOURCE, routesReading, traceFileOf } from "../lib/notesContentFilesRoutes";
+import { CHAPTER_SOURCE, GALLERY_SOURCE, projectSourcesInTrace, routesReading, traceFileOf } from "../lib/notesContentFilesRoutes";
 
 const REPO = path.resolve(__dirname, "../..");
 
@@ -79,7 +79,7 @@ function wholeProjectTraces(): string[] {
       if (fs.statSync(p).isDirectory()) walk(p);
       else if (n.endsWith(".nft.json")) {
         const files = (JSON.parse(fs.readFileSync(p, "utf8")).files ?? []) as string[];
-        const sources = files.filter((f) => /(^|\/)src\/.+\.tsx?$/.test(f.replace(/\\/g, "/"))).length;
+        const sources = projectSourcesInTrace(path.dirname(p), REPO, files);
         if (sources > 20) found.push(`${path.relative(REPO, p).replace(/\\/g, "/")}: lists ${sources} project source files (whole-project tracing)`);
       }
     }
