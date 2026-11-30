@@ -1,3 +1,13 @@
+import { readFileSync } from "node:fs";
+
+// 2026-11-30 (CLOUDFLARE_MOVE_SPEC.md Phase 2, step 2): in production a notes chapter is read
+// from its data file in generated/notes-content/ (src/lib/notes/chapterSource.ts), which the build
+// script writes before `next build`. Next cannot trace a file read by a path built at run time,
+// so the routes that read them get the folder in `outputFileTracingIncludes` below. The routes are
+// listed in src/lib/notes/contentFileRoutes.json, which tests/notes-content-files-routes.test.ts
+// keeps complete; scripts/notes/check-build.ts checks a real build's traces before a deploy.
+const NOTES_CONTENT_ROUTES = JSON.parse(readFileSync(new URL("./src/lib/notes/contentFileRoutes.json", import.meta.url), "utf8")).globs;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -62,6 +72,8 @@ const nextConfig = {
       "./node_modules/katex/dist/katex.min.css",
       "./node_modules/katex/dist/fonts/*.woff2",
     ],
+    // The notes content files, for the routes that read them (see the top of this file).
+    ...Object.fromEntries(NOTES_CONTENT_ROUTES.map((route) => [route, ["./generated/notes-content/**"]])),
   },
   // 2026-11-24: browsers may keep the icons, the manifest and V's pictures
   // (VERCEL_COST_SPEC.md item 1). They were served `max-age=0`, so every page

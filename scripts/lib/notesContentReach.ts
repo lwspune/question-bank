@@ -23,6 +23,15 @@ export const CONTENT_KINDS = {
   "gallery data": (f: string) => f.startsWith("src/lib/gallery/subjects/"),
 } as const;
 
+/**
+ * Files a production build never reaches, though a static scan sees an import of them: their one
+ * importer reaches them only inside `if (process.env.NODE_ENV !== "production")`, a branch both
+ * of Next's bundlers drop from a production build. Read as leaves here (they exist, their own
+ * imports are not followed). Pinned by tests/notes-chapter-source.test.ts (the guard's shape, the
+ * single importer); proved on a build by scripts/notes/check-build.ts.
+ */
+export const DEV_ONLY_FILES: ReadonlySet<string> = new Set(["src/lib/notes/chapterLoaders.generated.ts"]);
+
 export type ContentKind = keyof typeof CONTENT_KINDS;
 export const KIND_NAMES = Object.keys(CONTENT_KINDS) as ContentKind[];
 
@@ -46,7 +55,7 @@ export function contentReachByEntry(entries: readonly string[], read: ReadFile):
     // so one pass never walks into another kind's 37 MB. Reaching THIS kind is the question.
     const leafRead: ReadFile = (f) => {
       const k = contentKind(f);
-      if (k && k !== kind) return read(f) === null ? null : "";
+      if ((k && k !== kind) || DEV_ONLY_FILES.has(f)) return read(f) === null ? null : "";
       return read(f);
     };
     for (const e of entriesReaching(entries, leafRead, CONTENT_KINDS[kind], { valueOnly: true })) {

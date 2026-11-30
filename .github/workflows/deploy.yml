@@ -129,6 +129,14 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/deploy/build-report.ts build.log >> "$GITHUB_STEP_SUMMARY"
 
+      # Since 2026-11-30 a notes chapter is read in production from its data file
+      # (generated/notes-content/, written by `npm run build` before `next build`;
+      # CLOUDFLARE_MOVE_SPEC.md Phase 2). A route whose function lacked the files
+      # would fail on its first notes read, so check the build's traces before
+      # anything is uploaded (scripts/notes/check-build.ts).
+      - name: Notes content ships with the routes that read it
+        run: npx tsx scripts/notes/check-build.ts
+
       # The last line of defence: a placeholder that reached a page, a script or
       # a function's settings would break the live site quietly, so its
       # presence anywhere in the output cancels the deploy.

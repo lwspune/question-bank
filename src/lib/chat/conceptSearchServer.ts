@@ -11,7 +11,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { expandNotesConcepts, type BankAnswer, type ConceptToolDeps, type NotesConceptEntry } from "./conceptSearch";
 import type { NotesChapterParts, NotesChapterRef } from "./chapterOverview";
 import { NOTES_CHAPTER_INDEX } from "./notesChapters.generated";
-import { NOTES_DATA_LOADERS } from "./notesData.generated";
+import { loadNotesForKey } from "./notesSource";
 
 type Row = { exam_name: string; chapter_id: string | null; chapter_name: string; question_format: string; text: string; solution: string; rank: number | null };
 
@@ -68,11 +68,10 @@ export function conceptSources(anon: SupabaseClient): ConceptSources {
   };
 }
 
-/** One notes chapter's parts (title + one-line definition), read from that chapter alone. Null if it has no loader. */
+/** One notes chapter's parts (title + one-line definition), read from that chapter alone. Null for an unknown chapter. */
 export async function loadNotesChapterParts(key: string): Promise<NotesChapterParts | null> {
-  const load = NOTES_DATA_LOADERS[key];
-  if (!load) return null;
-  const notes = await load();
+  const notes = await loadNotesForKey(key);
+  if (!notes) return null;
   const out: NotesChapterParts = {};
   for (const [slug, n] of Object.entries(notes)) out[slug] = { title: n.title, oneLineDefinition: n.oneLineDefinition, subtopicName: n.subtopicName };
   return out;
@@ -81,10 +80,8 @@ export async function loadNotesChapterParts(key: string): Promise<NotesChapterPa
 const plain = (s: string) => s.replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 
 export async function loadNotesConceptText(entry: NotesConceptEntry): Promise<string | null> {
-  const load = NOTES_DATA_LOADERS[entry.key];
-  if (!load) return null;
   try {
-    const concept = (await load())[entry.subtopic]?.concepts.find((c) => c.slug === entry.concept);
+    const concept = (await loadNotesForKey(entry.key))?.[entry.subtopic]?.concepts.find((c) => c.slug === entry.concept);
     if (!concept) return null;
     const parts = [plain(concept.definition), plain(concept.intuition)];
     if (concept.kind === "formula" && concept.formula?.latex) parts.push(`Formula: ${concept.formula.latex}`);

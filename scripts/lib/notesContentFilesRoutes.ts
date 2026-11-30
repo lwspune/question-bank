@@ -1,0 +1,57 @@
+/**
+ * Which routes read the notes content FILES at request time, and so must ship them
+ * (CLOUDFLARE_MOVE_SPEC.md Phase 2, step 2).
+ *
+ * In production a chapter's content is read from generated/notes-content/ on disk
+ * (src/lib/notes/chapterSource.ts), and Vercel copies a file into a route's function only when
+ * the build traces it there. Next cannot trace a path built at run time, so next.config.mjs gives
+ * the folder to the routes in src/lib/notes/contentFileRoutes.json (`outputFileTracingIncludes`).
+ * A route missed there would throw on its first notes read: tests/notes-content-files-routes.test.ts
+ * checks every route that reaches chapterSource.ts is covered, and scripts/notes/check-build.ts
+ * checks a real build's traces.
+ */
+import { entriesReaching, type ReadFile } from "./importGraph";
+import { DEV_ONLY_FILES } from "./notesContentReach";
+
+export const CHAPTER_SOURCE = "src/lib/notes/chapterSource.ts";
+
+/** The route files whose value imports reach chapterSource.ts (development-only files are leaves). */
+export function routesReadingContentFiles(entries: readonly string[], read: ReadFile): string[] {
+  const leafRead: ReadFile = (f) => (DEV_ONLY_FILES.has(f) ? (read(f) === null ? null : "") : read(f));
+  return entriesReaching(entries, leafRead, (f) => f === CHAPTER_SOURCE, { valueOnly: true });
+}
+
+/**
+ * The path Next serves a route file at: src/app/notes/[x]/page.tsx -> /notes/[x],
+ * src/app/api/a/route.ts -> /api/a, src/app/sitemap.ts -> /sitemap.xml; route groups dropped.
+ */
+export function routePathOf(entryFile: string): string {
+  const m = entryFile.match(/^src\/app(\/.*)?\/([^/]+)$/);
+  if (!m) throw new Error(`not a route file under src/app: ${entryFile}`);
+  const segs = (m[1] ?? "").split("/").filter((s) => s && !/^\(.*\)$/.test(s));
+  const dir = "/" + segs.join("/");
+  if (/^sitemap\.(ts|tsx|js)$/.test(m[2])) return (dir === "/" ? "" : dir) + "/sitemap.xml";
+  if (/^robots\.(ts|tsx|js)$/.test(m[2])) return "/robots.txt";
+  return dir;
+}
+
+/** Does a glob cover a route path? Globs are exact paths or end in `/**` (the ones in use). */
+export function globCovers(glob: string, routePath: string): boolean {
+  if (glob.endsWith("/**")) {
+    const base = glob.slice(0, -3);
+    return routePath === base || routePath.startsWith(base + "/");
+  }
+  return glob === routePath;
+}
+
+/**
+ * Where Next writes a route file's trace: src/app/notes/[x]/page.tsx ->
+ * .next/server/app/notes/[x]/page.js.nft.json; src/app/sitemap.ts -> .next/server/app/sitemap.xml/route.js.nft.json.
+ */
+export function traceFileOf(entryFile: string): string {
+  const m = entryFile.match(/^src\/app(\/.*)?\/([^/]+)\.(tsx?|jsx?)$/);
+  if (!m) throw new Error(`not a route file under src/app: ${entryFile}`);
+  const dir = m[1] ?? "";
+  if (m[2] === "sitemap") return `.next/server/app${dir}/sitemap.xml/route.js.nft.json`;
+  return `.next/server/app${dir}/${m[2]}.js.nft.json`;
+}

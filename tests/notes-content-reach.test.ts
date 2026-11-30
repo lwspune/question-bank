@@ -43,6 +43,16 @@ describe("contentReachByEntry", () => {
     expect(contentReachByEntry(["src/app/a/page.tsx"], read)).toEqual({});
   });
 
+  it("does not follow a development-only file, which a production build never reaches", () => {
+    const read = memFs({
+      "src/app/a/page.tsx": `import { loadChapterContent } from "@/lib/notes/chapterSource";`,
+      "src/lib/notes/chapterSource.ts": `if (process.env.NODE_ENV !== "production") { await import("./chapterLoaders.generated"); }`,
+      "src/lib/notes/chapterLoaders.generated.ts": `const l = () => import("@/app/notes/nda-maths/statistics/_data");`,
+      "src/app/notes/nda-maths/statistics/_data/index.ts": ``,
+    });
+    expect(contentReachByEntry(["src/app/a/page.tsx"], read)).toEqual({});
+  });
+
   it("does not count guide `_data`, which is not notes content", () => {
     const read = memFs({
       "src/app/guide/x/page.tsx": `import { D } from "../_data";`,
