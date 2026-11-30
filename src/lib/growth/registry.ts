@@ -485,6 +485,15 @@ export const PRACTICE_TRIAL_BASELINE_PCT = 6;
  */
 export const V_INTL_ASKERS_KEEP = 10;
 export const V_INTL_RETURNERS_KEEP = 3;
+/**
+ * "download-pass": of students (staff left out) shown a download box's pass
+ * offer from 3 Nov to 30 Nov 2026, the share who then paid for a pass (16 of
+ * 403: 9 Premium, 7 Practice) and the takings per student shown (Rs 5,866).
+ */
+export const DOWNLOAD_PASS_BASELINE_PAID_PCT = 4.0;
+export const DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET = 14.6;
+/** "download-pass": keep at this share of students shown the offer paying, or more (with takings per student not below the baseline). */
+export const DOWNLOAD_PASS_KEEP_PAID_PCT = 6;
 /** "practice-trial": keep at this share of offered students buying, or more. */
 export const PRACTICE_TRIAL_KEEP_PCT = 10;
 /** "practice-trial": switch off at this share or less. */
@@ -690,7 +699,8 @@ export type Readout =
   | "notes-visuals"
   | "partner-courses"
   | "exam-rooms"
-  | "homi-bhabha-score";
+  | "homi-bhabha-score"
+  | "download-pass";
 
 export type Experiment = {
   id: string;
@@ -1898,6 +1908,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-29",
     windowDays: 63,
     readout: "homi-bhabha-score",
+    status: "running",
+  },
+  {
+    id: "download-pass",
+    title: "A short Download Pass after a no at a download box",
+    change:
+      "When a student taps a reason for not buying under a download box's Premium Pass offer (/browse, mock and board papers, homework, formula and revision sheets), the box adds \"Just need papers for a few days?\" with the Download Pass: PDF downloads only, 7 days for Rs 79 at launch (scope download_pass, migration 0303). It lifts no online limit and is never a wall's first offer or a /pricing card. It shows only while its plan is active at /dashboard/pricing.",
+    why: "From 3 to 30 Nov 403 students met the download box's offer and 16 paid (4.0%), while 129 told us why not. Download buyers come for one paper before a test (median 1 answer revealed before paying, 2 after), and Rs 499 for 6 months is more than that need. Shown only after a no, it should add buyers without taking Premium's.",
+    metric:
+      "Of students shown a download box's offer, the share who pay for any pass and the takings per student shown, against 4.0% and Rs 14.6 before; plus the offer's seen, tapped and checkout counts. scripts/billing/download-pass-readout.sql (set its window).",
+    rule: `Read at 4 weeks. Keep if ${DOWNLOAD_PASS_KEEP_PAID_PCT}%+ of students shown the offer pay and takings per student stay at Rs ${DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET}+; switch the plan off at /dashboard/pricing if takings per student fall below that (Premium buyers moved down). In between, run 4 more weeks. Small numbers (about 100 students a week), so a rough read.`,
+    liveSince: "2026-12-01",
+    windowDays: 28,
+    readout: "download-pass",
     status: "running",
   },
   {

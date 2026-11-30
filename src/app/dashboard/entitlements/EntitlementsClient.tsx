@@ -35,6 +35,7 @@ const SCOPE_LABELS: Record<string, string> = {
   teacher: "Teacher Pass (teacher)",
   imat: "IMAT pass (imat)",
   mcat: "MCAT pass (mcat)",
+  download_pass: "Download Pass (download_pass)",
 };
 
 type Props = {

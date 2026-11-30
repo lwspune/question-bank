@@ -5,7 +5,7 @@
  */
 import type { ExamSlug } from "@/lib/exam/examContext";
 import { isStage, sanitizeTargetExams, type Stage } from "@/lib/profile/onboarding";
-import { hasActiveScope, type Entitlement } from "@/lib/entitlements/access";
+import { hasActiveScope, SCOPE_DOWNLOAD_PASS, type Entitlement } from "@/lib/entitlements/access";
 import { SELLABLE_SCOPES } from "@/lib/billing/plans";
 
 /** Everything the header renders about the viewer, resolved in one pass. */
@@ -50,7 +50,9 @@ export function profileFieldsFromRow(
  */
 export function hasPassFromEntitlements(rows: Entitlement[], nowMs: number): boolean {
   // Any pass (2026-10-30): the IMAT pass earns the diamond as the www pass does.
-  return SELLABLE_SCOPES.some((scope) => hasActiveScope(rows, scope, nowMs));
+  // Not the Download Pass (2026-11-30): the mark reads "Premium Pass", and that
+  // pass lifts no online limit.
+  return SELLABLE_SCOPES.some((scope) => scope !== SCOPE_DOWNLOAD_PASS && hasActiveScope(rows, scope, nowMs));
 }
 
 /**

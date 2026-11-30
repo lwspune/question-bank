@@ -77,6 +77,13 @@ export type ClientEvent =
       course?: string;
     }
   | {
+      /** The Download Pass offer after a no at a download box, seen or tapped (lib/billing/downloadPass). */
+      kind: "surface_viewed";
+      surface: "download_pass";
+      action: "shown" | "tap";
+      box: DownloadBox;
+    }
+  | {
       /** The stuck offer seen, or one of its buttons tapped (lib/questions/stuckOffer). */
       kind: "surface_viewed";
       surface: "stuck_offer";

@@ -105,6 +105,9 @@ import {
   ENEM_STUDENTS_KEEP,
   PRACTICE_TRIAL_BASELINE_PCT,
   PRACTICE_TRIAL_KEEP_PCT,
+  DOWNLOAD_PASS_BASELINE_PAID_PCT,
+  DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET,
+  DOWNLOAD_PASS_KEEP_PAID_PCT,
   PRACTICE_TRIAL_STOP_PCT,
   ENEM_ACTIVE_KEEP,
   V_INTL_ASKERS_KEEP,
@@ -1046,6 +1049,15 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/rooms/readout.sql</code>: keep
             the rooms if {EXAM_ROOMS_JOINERS_KEEP}+ students join, joiners come back on {EXAM_ROOMS_RETURN_LIFT}x+ the days
             of matched non-joiners, and the 3 busiest rooms average {EXAM_ROOMS_MESSAGES_PER_DAY}+ student message a day.
+          </p>
+        );
+      case "download-pass":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/billing/download-pass-readout.sql:
+            keep the Download Pass if {DOWNLOAD_PASS_KEEP_PAID_PCT}%+ of students shown a download box&rsquo;s offer pay
+            ({DOWNLOAD_PASS_BASELINE_PAID_PCT}% before) and takings per student stay at Rs{" "}
+            {DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET}+; switch its plan off if takings per student fall below that.
           </p>
         );
       case "practice-trial":

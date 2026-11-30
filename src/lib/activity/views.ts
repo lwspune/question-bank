@@ -134,6 +134,11 @@ export const SURFACES = [
   // The Visuals gallery (2026-11-23, experiment notes-visuals): metadata.action (page, open,
   // practise, notes), metadata.subject (the notes subject route) and metadata.slug (the visual).
   "visuals",
+  // The Download Pass offer under a download box's "why not" chips (2026-11-30,
+  // lib/billing/downloadPass, experiment download-pass): metadata.action
+  // (shown, tap) and metadata.box. The checkout and the sale are read from
+  // paywall_event (planId) and entitlements (scope download_pass).
+  "download_pass",
 ] as const;
 
 export type Surface = (typeof SURFACES)[number];

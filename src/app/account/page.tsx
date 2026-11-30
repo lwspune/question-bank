@@ -35,6 +35,8 @@ const PASS_VIEW: Record<string, { title: string; href: string; cta: string }> = 
   practice: { title: "Practice Pass active", href: "/mock", cta: "Go to mock tests →" },
   // The retired ₹499 pass (2026-10-01). No grant holds it; kept so one would still read right.
   teacher: { title: "Teacher Pass active", href: "/browse", cta: "Download a paper →" },
+  // Downloads only (2026-11-30, lib/billing/downloadPass): never "Premium", never mocks.
+  download_pass: { title: "Download Pass active", href: "/browse", cta: "Download a paper →" },
 };
 const DEFAULT_VIEW = { title: "Premium active", href: "/mock", cta: "Go to mock tests →" };
 

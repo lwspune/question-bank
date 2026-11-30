@@ -12,7 +12,16 @@
  *
  * Pure. Spec: tests/chat-hourly-limit.test.ts. Used by /api/chat/typed.
  */
-import { hasActiveScope, SCOPE_DOWNLOADS, SCOPE_FREE, SCOPE_PRACTICE, type Entitlement } from "@/lib/entitlements/access";
+import {
+  hasActiveScope,
+  isEntitlementActive,
+  scopeCovers,
+  SCOPE_DOWNLOADS,
+  SCOPE_FREE,
+  SCOPE_MOCKS,
+  SCOPE_PRACTICE,
+  type Entitlement,
+} from "@/lib/entitlements/access";
 import { passScopeForExam, sitePassScopes } from "@/lib/billing/passScope";
 import { intlExamOfPath, LIVE_INTL_EXAMS } from "@/lib/sites/intl";
 import type { PlanSite } from "@/lib/billing/plans";
@@ -23,7 +32,12 @@ export type VPassTier = "premium" | "pass" | "none";
 
 export function vPassTier(rows: readonly Entitlement[], nowMs: number): VPassTier {
   const list = [...rows];
-  if (hasActiveScope(list, SCOPE_DOWNLOADS, nowMs)) return "premium";
+  // One grant covering downloads AND the online limits: the Download Pass
+  // (2026-11-30) covers downloads alone, so it, or it beside a Practice Pass,
+  // is not Premium's V allowance.
+  if (list.some((r) => isEntitlementActive(r, nowMs) && scopeCovers(r.scope, SCOPE_DOWNLOADS) && scopeCovers(r.scope, SCOPE_MOCKS))) {
+    return "premium";
+  }
   // An international exam's pass gives what www's Premium does, downloads included (2026-11-19).
   if (sitePassScopes("intl").some((s) => hasActiveScope(list, s, nowMs))) return "premium";
   if (hasActiveScope(list, SCOPE_PRACTICE, nowMs)) return "pass";

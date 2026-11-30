@@ -88,6 +88,7 @@ const DEFINITIONS = new Set(["src/lib/billing/plansQuery.ts", "src/lib/billing/p
 const COUNTRY_AWARE = [
   "src/app/api/billing/order/route.ts",
   "src/app/api/billing/parent-link/route.ts",
+  "src/app/api/billing/download-pass/route.ts",
   "src/app/api/chat/question/route.ts",
   "src/app/api/chat/typed/route.ts",
   "src/app/api/export/access/route.ts",

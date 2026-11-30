@@ -9,7 +9,8 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
-import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type PlanCurrency } from "@/lib/billing/plans";
+import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
+import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
@@ -151,8 +152,10 @@ export function buildPlanFacts(plans: readonly ChatPlanFact[]): string[] {
  * changes what V says. Before, V knew only list prices and called a student's
  * own ₹300 upgrade price a payment outside the site.
  */
-export function buildPassRuleFacts(): string[] {
-  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, PASS_RENEWAL_V_FACT];
+export function buildPassRuleFacts(downloadPass: Plan | null = null): string[] {
+  // The Download Pass (2026-11-30) is not on /pricing, so not in PASSES ON SALE: V hears of it here.
+  const dp = downloadPassVFact(downloadPass);
+  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, PASS_RENEWAL_V_FACT, ...(dp ? [dp] : [])];
 }
 
 /** What a free account gets today, from the live limits. A limit that is off is unlimited. */

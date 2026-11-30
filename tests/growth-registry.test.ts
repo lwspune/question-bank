@@ -79,6 +79,7 @@ describe("EXPERIMENTS", () => {
       "checkout-followup",
       "checkout-return",
       "clat",
+      "download-pass",
       "ebook-store",
       "email-cap",
       "enem-interest",
