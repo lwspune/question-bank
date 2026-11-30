@@ -7,6 +7,7 @@ import { groupPlansByExam, homeworkExamLabel, homeworkSideNav, wwwPlans } from "
 import { slugify } from "@/lib/board/query";
 import PlanCard from "./_components/PlanCard";
 import { MOST_ASKED } from "@/lib/homework/links";
+import { canonicalFor } from "@/lib/sites/intl";
 
 // Plans change only when the plan builder runs; a day is plenty.
 export const revalidate = 86400;
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "Most Asked PYQs: Top 10 by Chapter and Daily Homework",
   description:
     "The past exam questions asked most often: each chapter's Top 10 PYQs, and daily homework of five questions, to do on screen or hand out as a Word or PDF file.",
-  alternates: { canonical: "/homework" },
+  alternates: { canonical: canonicalFor("/homework") },
 };
 
 /**

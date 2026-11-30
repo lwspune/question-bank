@@ -15,7 +15,7 @@ import {
 } from "@/lib/notes/notesNav";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getNotesTaxonomy } from "@/lib/notes/taxonomyCache";
-import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
+import { getOutlineChaptersForSubject as getNotesChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { loadChapterPyqCounts } from "@/lib/notes/chapterCounts";
 import { notesCountKind, notesHubCountLabel } from "@/lib/notes/countKind";
 import { buildHubSubject, chapterKey, type HubSubject } from "@/lib/notes/examHub";

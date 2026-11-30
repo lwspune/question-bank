@@ -1,4 +1,4 @@
-import { getNotesChapterBySlug } from "./chapters";
+import { getOutlineChapter as getNotesChapterBySlug } from "./chapterOutline";
 
 /**
  * Real topic and chapter names for a handful of notes topics, for browser

@@ -259,20 +259,14 @@ export function neighbours(
   return { index: at + 1, total: list.length, prev: strip(list[at - 1]), next: strip(list[at + 1]) };
 }
 
-/** Every Learn page worth indexing: the hub, each course and course chapter, and each published lesson once (decision B: one address per concept). */
+/**
+ * Every Learn page worth indexing: the hub, each course and each course chapter.
+ * Not the lessons (2026-11-29): a lesson shows one slide at a time, so a crawler
+ * reads ~40 words of it, and 1,418 such pages were 14% of the sitemap. They are
+ * noindex (the lesson page's metadata) and reached through the chapter pages.
+ */
 export function learnSitemapPaths(outlines: Outline[]): string[] {
   const paths = ["/learn", ...outlines.map((o) => `/learn/${o.slug}`)];
   for (const o of outlines) for (const ch of o.chapters) paths.push(`/learn/${o.slug}/${ch.slug}`);
-  const lessons = new Set<string>();
-  for (const o of outlines) {
-    for (const ch of o.chapters) {
-      for (const part of ch.parts) {
-        for (const code of part.concepts) {
-          const node = o.pools[part.chapter]?.concepts.find((c) => c.code === code);
-          if (node?.published) lessons.add(`/learn/lesson/${part.chapter}/${node.slug}`);
-        }
-      }
-    }
-  }
-  return [...paths, ...lessons];
+  return paths;
 }

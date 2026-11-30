@@ -1,4 +1,4 @@
-import { getNotesChapterBySlug } from "./chapters";
+import { getOutlineChapter as getNotesChapterBySlug } from "./chapterOutline";
 import { prettifyNotesSlug } from "./progress";
 
 /**

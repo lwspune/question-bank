@@ -15,4 +15,42 @@ name: Grant missed payments
 # RAZORPAY_KEY_SECRET (the same pair as Vercel's). Without them the run fails,
 # which is deliberate: a check that silently does nothing is the problem this fixes.
 
+on:
+  schedule:
+    # Daily backup at 02:00 UTC (07:30 IST); the 30-minute run is Vercel Cron.
+    - cron: "0 2 * * *"
+  workflow_dispatch: # run on demand from the Actions tab
 
+concurrency:
+  group: billing-reconcile
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # MUST match ci.yml and package.json engines (">=22"); see db-health.yml.
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Grant missed payments
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+          # Paddle (0271): the intl dollar passes. Until a plan sells through
+          # Paddle the job skips it; after that, missing values fail the run.
+          PADDLE_API_KEY: ${{ secrets.PADDLE_API_KEY }}
+          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+        # --apply lives here and nowhere else: running it by hand stays a dry run.
+        run: npm run billing:reconcile -- --apply

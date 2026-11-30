@@ -59,6 +59,16 @@ case "$head" in
     ;;
 esac
 
+# WHOLE-GATE SKIP (owner, 2026-11-29). A push touching only files no gate step
+# reads (GitHub workflows, deploy shell scripts) cannot fail the gate for any
+# reason that matters, and the gate is ~5 minutes. Rule: scripts/lib/gateSkip.ts,
+# pinned by tests/gate-skip.test.ts. Fails safe: any doubt runs the gate.
+# A multi-ref push leaves base empty; skip only a single-ref push.
+if [ "$refs" -eq 1 ] && npx tsx scripts/gate-skippable.ts "$base" "$head"; then
+  echo "[pre-push] nothing here is read by the gate; CI still runs on GitHub"
+  exit 0
+fi
+
 notes=0
 if npx tsx scripts/needs-notes-lint.ts "$base" "$head"; then notes=1; fi
 

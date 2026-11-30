@@ -109,7 +109,7 @@ export function myQuestionTools(d: MyQuestionDeps): VTool[] {
         const id = (input as { question_id?: unknown } | null)?.question_id;
         if (typeof id !== "string" || !UUID_RE.test(id)) return "That is not a question id. Call recent_questions first and use an id it gives.";
         const r = await d.save(id);
-        if (r.kind === "limit") return `It could not be saved: ${r.message} Say so kindly; the Premium Pass at /pricing has no limit.`;
+        if (r.kind === "limit") return `It could not be saved: ${r.message} Say so kindly; a pass at /pricing has no limit.`;
         if (r.kind === "missing") return "That question could not be found. Call recent_questions and check the id.";
         return "Saved. Tell them it is waiting at /saved, where they can retry it any time. V cannot send reminders.";
       },

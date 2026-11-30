@@ -10,7 +10,7 @@
  * file whose change can break the importer.
  */
 import { describe, it, expect } from "vitest";
-import { collectImports } from "../scripts/lib/importGraph";
+import { collectImports, entriesReaching } from "../scripts/lib/importGraph";
 
 function memFs(files: Record<string, string>) {
   return (p: string) => (p in files ? files[p] : null);
@@ -131,5 +131,95 @@ describe("collectImports", () => {
   it("without valueOnly, still counts type-only imports (the default the lint guard relies on)", () => {
     const read = memFs({ "src/a.ts": `import type { T } from "./types";`, "src/types.ts": `` });
     expect([...collectImports("src/a.ts", read)]).toEqual(["src/types.ts"]);
+  });
+});
+
+/**
+ * Which of many entries reach a target file? collectImports answers one entry at a time and
+ * re-walks the shared graph each time (20 s for the 663 route files of src/app, 2026-11-30).
+ * entriesReaching walks each file once and remembers the answer.
+ */
+describe("entriesReaching", () => {
+  const isTarget = (f: string) => f.includes("/_data/");
+
+  it("returns the entries whose imports reach a target, directly or through other files", () => {
+    const read = memFs({
+      "src/app/a/page.tsx": `import { x } from "@/lib/x";`,
+      "src/app/b/page.tsx": `import { y } from "@/lib/y";`,
+      "src/app/c/page.tsx": `import { data } from "../../notes/n/_data";`,
+      "src/lib/x.ts": `import { data } from "@/notes/n/_data";`,
+      "src/lib/y.ts": `export const y = 1;`,
+      "src/notes/n/_data/index.ts": `export const data = 1;`,
+    });
+    expect(entriesReaching(["src/app/a/page.tsx", "src/app/b/page.tsx", "src/app/c/page.tsx"], read, isTarget)).toEqual([
+      "src/app/a/page.tsx",
+      "src/app/c/page.tsx",
+    ]);
+  });
+
+  it("counts a dynamic import(), which still puts the target in the bundle", () => {
+    const read = memFs({
+      "src/app/a/page.tsx": `const m = () => import("@/notes/n/_data");`,
+      "src/notes/n/_data/index.ts": ``,
+    });
+    expect(entriesReaching(["src/app/a/page.tsx"], read, isTarget)).toEqual(["src/app/a/page.tsx"]);
+  });
+
+  it("ends on an import cycle and still finds a target behind it", () => {
+    const read = memFs({
+      "src/app/a/page.tsx": `import "@/lib/p";`,
+      "src/app/b/page.tsx": `import "@/lib/q";`,
+      "src/lib/p.ts": `import "./q"; import "@/notes/n/_data";`,
+      "src/lib/q.ts": `import "./p";`,
+      "src/notes/n/_data/index.ts": ``,
+    });
+    expect(entriesReaching(["src/app/a/page.tsx", "src/app/b/page.tsx"], read, isTarget)).toEqual([
+      "src/app/a/page.tsx",
+      "src/app/b/page.tsx",
+    ]);
+  });
+
+  it("with valueOnly, a type-only import does not reach", () => {
+    const read = memFs({
+      "src/app/a/page.tsx": `import type { T } from "@/notes/n/_data";`,
+      "src/notes/n/_data/index.ts": ``,
+    });
+    expect(entriesReaching(["src/app/a/page.tsx"], read, isTarget, { valueOnly: true })).toEqual([]);
+    expect(entriesReaching(["src/app/a/page.tsx"], read, isTarget)).toEqual(["src/app/a/page.tsx"]);
+  });
+
+  it("does not read past a target (a target is a leaf)", () => {
+    const seen: string[] = [];
+    const files: Record<string, string> = {
+      "src/app/a/page.tsx": `import "@/notes/n/_data";`,
+      "src/notes/n/_data/index.ts": `import "./big";`,
+    };
+    const read = (p: string) => {
+      seen.push(p);
+      return p in files ? files[p] : null;
+    };
+    entriesReaching(["src/app/a/page.tsx"], read, isTarget);
+    expect(seen.filter((p) => p.includes("big"))).toEqual([]);
+  });
+
+  it("agrees with collectImports on every entry", () => {
+    const files: Record<string, string> = {
+      "src/app/a/page.tsx": `import "@/lib/p";`,
+      "src/app/b/page.tsx": `import "@/lib/r";`,
+      "src/app/c/page.tsx": `import "@/lib/q";`,
+      "src/lib/p.ts": `import "./q";`,
+      "src/lib/q.ts": `import "./p"; import "@/notes/n/_data";`,
+      "src/lib/r.ts": ``,
+      "src/notes/n/_data/index.ts": ``,
+    };
+    const read = memFs(files);
+    const entries = Object.keys(files).filter((f) => f.startsWith("src/app/"));
+    const slow = entries.filter((e) => [...collectImports(e, read)].some(isTarget));
+    expect(entriesReaching(entries, read, isTarget)).toEqual(slow);
+  });
+
+  it("throws on an import that resolves to nothing, as collectImports does", () => {
+    const read = memFs({ "src/app/a/page.tsx": `import "@/lib/missing";` });
+    expect(() => entriesReaching(["src/app/a/page.tsx"], read, isTarget)).toThrow(/nothing resolves/);
   });
 });

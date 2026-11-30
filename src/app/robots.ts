@@ -15,7 +15,14 @@ const PUBLIC_ALLOW = [
   "/quiz",
   "/privacy",
 ];
-const PUBLIC_DISALLOW = ["/dashboard", "/upload", "/api", "/browse?"];
+/**
+ * `/homework/<plan>/day/<n>` and `/group/<n>` (2026-11-29): a Vercel Firewall
+ * rule challenges them for every visitor (crawlers walked them one number at a
+ * time), so Googlebot got 429s that Search Console reports as server errors.
+ * They are not in the sitemap; the plan page and its /days list stay open.
+ * Google and Bing read the `*`.
+ */
+const PUBLIC_DISALLOW = ["/dashboard", "/upload", "/api", "/browse?", "/homework/*/day/", "/homework/*/group/"];
 
 /**
  * OpenAI's SEARCH crawler and its live-fetch agent, named explicitly

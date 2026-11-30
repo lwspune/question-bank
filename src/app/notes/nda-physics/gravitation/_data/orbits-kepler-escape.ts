@@ -158,7 +158,6 @@ export const GRAVITATION_ORBITS_KEPLER_ESCAPE_NOTE: SubtopicNote = {
         { prompt: "Escape speed in terms of g and R?", answer: "√(2gR)" },
         { prompt: "Same radius, density quadrupled. Escape speed?", answer: "2× (doubles)", method: "v_e ∝ √ρ" },
       ],
-      pyqExampleId: undefined,
       traps: [
         {
           title: "Halving R while quadrupling ρ leaves v_e UNCHANGED",

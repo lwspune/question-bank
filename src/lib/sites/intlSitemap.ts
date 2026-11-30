@@ -47,6 +47,9 @@ export function intlRobotsTxt(): string {
     "Disallow: /api",
     "Disallow: /account",
     "Disallow: /browse?",
+    // Firewall-challenged on both hosts; see PUBLIC_DISALLOW in src/app/robots.ts.
+    "Disallow: /homework/*/day/",
+    "Disallow: /homework/*/group/",
     "",
     `Sitemap: ${INTL_ORIGIN}/sitemap.xml`,
     "",

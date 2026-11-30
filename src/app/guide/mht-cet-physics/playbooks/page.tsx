@@ -6,7 +6,7 @@ import GuideHero from "@/app/guide/_components/GuideHero";
 import StatBlock from "@/app/guide/_components/StatBlock";
 import PrevNextNav from "@/app/guide/_components/PrevNextNav";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
-import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
+import { getOutlineChaptersForSubject as getNotesChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { OVERVIEW, ROUTES } from "../_data/mht-cet-physics";
 import {
   PLAYBOOKS,

@@ -33,7 +33,7 @@ import { ROUTES as JEE_CHEM_ROUTES } from "@/app/guide/jee-mains-chemistry/_data
 import { PLAYBOOK_SLUGS as JEE_CHEM_PLAYBOOK_SLUGS } from "@/app/guide/jee-mains-chemistry/_data/playbooks";
 import { ROUTES as JEE_PHYS_ROUTES } from "@/app/guide/jee-mains-physics/_data/jee-mains-physics";
 import { PLAYBOOK_SLUGS as JEE_PHYS_PLAYBOOK_SLUGS } from "@/app/guide/jee-mains-physics/_data/playbooks";
-import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
+import { NOTES_OUTLINE_CHAPTERS as NOTES_CHAPTERS } from "@/lib/notes/chapterOutline";
 import { listPosts, type BlogPost } from "@/lib/blog/posts";
 import { getPublishedArticles } from "@/lib/blog/articles";
 import { mergeCatalog, type DbPost } from "@/lib/blog/catalog";
@@ -145,7 +145,7 @@ async function learnEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}${path}`,
       lastModified: buildDate,
       changeFrequency: "monthly" as const,
-      priority: path.startsWith("/learn/lesson/") ? 0.6 : 0.7,
+      priority: 0.7,
     }));
   } catch (err) {
     console.warn(`[sitemap/learn] entries omitted: ${(err as Error).message}`);

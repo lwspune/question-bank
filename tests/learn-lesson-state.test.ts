@@ -274,17 +274,19 @@ describe("toAnswerResult", () => {
 });
 
 describe("learnSitemapPaths", () => {
-  it("lists the hub, each course and chapter, and each published lesson once", () => {
+  it("lists the hub, each course and each chapter once", () => {
     const paths = learnSitemapPaths([X, Y]);
     expect(paths.slice(0, 4)).toEqual(["/learn", "/learn/x-maths", "/learn/y-maths", "/learn/x-maths/algebra"]);
     expect(paths).toContain("/learn/y-maths/second");
-    // A, B, C, D are published and shown; E is a draft. A and C appear in both courses but once here.
-    expect(paths.filter((p) => p.startsWith("/learn/lesson/")).sort()).toEqual([
-      "/learn/lesson/algebra/a",
-      "/learn/lesson/algebra/b",
-      "/learn/lesson/algebra/c",
-      "/learn/lesson/algebra/d",
-    ]);
     expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  // 2026-11-29: a lesson page shows one slide at a time, so a crawler reads
+  // ~40 words of it (1,418 sampled at 35-112 words; 0 Google clicks in 28
+  // days). Listed, they were 14% of the sitemap and all near-empty, the
+  // pattern a core update marks down site-wide. The pages stay noindex and
+  // reachable; the course and chapter pages (460-570 words) carry Learn.
+  it("leaves the lesson pages out", () => {
+    expect(learnSitemapPaths([X, Y]).filter((p) => p.startsWith("/learn/lesson/"))).toEqual([]);
   });
 });
