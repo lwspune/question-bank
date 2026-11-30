@@ -129,6 +129,14 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/deploy/build-report.ts build.log >> "$GITHUB_STEP_SUMMARY"
 
+      # 2026-11-30: a whole-project trace made one function 576 MB; the build
+      # passed and Vercel refused the 763 MB upload 15 minutes later (limit
+      # 250 MB). Fail here instead, on ANY function over the limit, before
+      # anything is uploaded, and print the five largest
+      # (scripts/deploy/check-functions.ts).
+      - name: No function over Vercel's size limit
+        run: npx tsx scripts/deploy/check-functions.ts
+
       # Since 2026-11-30 a notes chapter is read in production from its data file
       # (generated/notes-content/, written by `npm run build` before `next build`;
       # CLOUDFLARE_MOVE_SPEC.md Phase 2). A route whose function lacked the files
