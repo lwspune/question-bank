@@ -1,6 +1,7 @@
 /**
  * Write the Visuals gallery's generated files from the notes (2026-11-23):
- *   src/lib/gallery/galleryIndex.generated.ts     subjects + one lazy loader each
+ *   src/lib/gallery/galleryIndex.generated.ts     the subjects
+ *   src/lib/gallery/galleryLoaders.generated.ts   one lazy loader per subject (dev, tests, scripts)
  *   src/lib/gallery/galleryNav.generated.ts       exam -> first subject (the header)
  *   src/lib/gallery/subjects/<route>.generated.ts that subject's visuals (VISUALS) and
  *                                                 their tile pictures as static markup
@@ -33,10 +34,20 @@ function main() {
   const subjects = gallerySubjectsOf(visuals);
   const files = new Map<string, string>();
 
+  // The subject list and the loaders live in two files since 2026-11-30 (CLOUDFLARE_MOVE_SPEC.md
+  // Phase 2, step 4): production reads a subject from its data file and never imports the
+  // loaders (src/lib/gallery/gallerySource.ts), only the list.
   files.set(
     path.join(ROOT, "galleryIndex.generated.ts"),
-    `${HEAD}import type { GallerySubject, GalleryVisual } from "./gallery";\n\n` +
-      `export const GALLERY_SUBJECTS: readonly GallerySubject[] = ${JSON.stringify(subjects, null, 2)};\n\n` +
+    `${HEAD}import type { GallerySubject } from "./gallery";\n\n` +
+      `export const GALLERY_SUBJECTS: readonly GallerySubject[] = ${JSON.stringify(subjects, null, 2)};\n`
+  );
+  files.set(
+    path.join(ROOT, "galleryLoaders.generated.ts"),
+    `${HEAD}// One lazy loader per subject, for development, tests and scripts ONLY: production reads the\n` +
+      `// subject's data file instead. The one importer is src/lib/gallery/gallerySource.ts, inside\n` +
+      `// \`if (process.env.NODE_ENV !== "production")\`.\n` +
+      `import type { GalleryVisual } from "./gallery";\n\n` +
       `export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly GalleryVisual[]; THUMBS: Readonly<Record<string, string>> }>> = {\n` +
       subjects.map((s) => `  ${JSON.stringify(s.subjectRoute)}: () => import("./subjects/${s.subjectRoute}.generated"),\n`).join("") +
       `};\n`

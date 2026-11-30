@@ -1,33 +1,29 @@
 /**
- * After `next build`: do the notes content files ship with every route that reads them?
- * (CLOUDFLARE_MOVE_SPEC.md Phase 2, step 2; why: scripts/lib/notesContentFilesRoutes.ts.)
+ * After `next build`: do the content files ship with every route that reads them?
+ * (CLOUDFLARE_MOVE_SPEC.md Phase 2, steps 2 and 4; why: scripts/lib/notesContentFilesRoutes.ts.)
  *
  *   npx tsx scripts/notes/check-build.ts     # exit 1 on any problem
  *
- * Checks, against the build in .next:
- *   1. generated/notes-content/ matches the .ts source (as `notes:content-files -- --check`);
- *   2. every route that reads the files has a trace (.nft.json) that lists them, which is what
+ * Checks, against the build in .next, for the notes (generated/notes-content/) and the Visuals
+ * gallery (generated/gallery-content/):
+ *   1. the files on disk match their source (as `notes:content-files -- --check`);
+ *   2. every route that reads them has a trace (.nft.json) that lists them all, which is what
  *      Vercel copies into the route's function. A route without them would throw on its first
- *      notes read in production.
+ *      read in production.
  * Runs in .github/workflows/deploy.yml before anything is uploaded. Reads only.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { NOTES_CONTENT_DIR } from "@/lib/notes/contentFiles";
-import { buildContentFiles, listContentFiles, readContentFileSync, verifyContentFiles } from "@/lib/notes/contentFilesBuild";
+import { buildContentFiles, listContentFiles, readContentFileSync, verifyContentFiles, type ContentManifest } from "@/lib/notes/contentFilesBuild";
+import { buildGalleryContentFiles, GALLERY_CONTENT_DIR } from "@/lib/gallery/contentFilesBuild";
+import { GALLERY_LOADERS } from "@/lib/gallery/galleryLoaders.generated";
 import { isRouteEntryName } from "../lib/notesContentReach";
-import { routesReadingContentFiles, traceFileOf } from "../lib/notesContentFilesRoutes";
+import { CHAPTER_SOURCE, GALLERY_SOURCE, routesReading, traceFileOf } from "../lib/notesContentFilesRoutes";
 
 const REPO = path.resolve(__dirname, "../..");
-const problems: string[] = [];
 
-// 1. The files match the source.
-const dir = path.join(REPO, NOTES_CONTENT_DIR);
-const { manifest } = buildContentFiles(NOTES_CHAPTERS);
-for (const p of verifyContentFiles(manifest, (n) => readContentFileSync(dir, n), listContentFiles(dir))) problems.push(`content file ${p}`);
-
-// 2. Each reading route's trace lists them.
 const entries: string[] = [];
 (function walk(rel: string) {
   for (const n of fs.readdirSync(path.join(REPO, rel))) {
@@ -44,24 +40,47 @@ const read = (rel: string) => {
     return null;
   }
 };
-const reading = routesReadingContentFiles(entries, read);
-let traced = 0;
-for (const entry of reading) {
-  const trace = path.join(REPO, traceFileOf(entry));
-  if (!fs.existsSync(trace)) {
-    problems.push(`${entry}: no trace at ${traceFileOf(entry)} (was this a full \`next build\`?)`);
-    continue;
+
+/** Problems for one set of files: do they match the source, and does every reading route ship them? */
+function checkSet(label: string, folder: string, manifest: ContentManifest, present: string[], source: string): { problems: string[]; traced: number } {
+  const problems: string[] = [];
+  const dir = path.join(REPO, folder);
+  for (const p of verifyContentFiles(manifest, (n) => readContentFileSync(dir, n), present)) problems.push(`${label} file ${p}`);
+  let traced = 0;
+  for (const entry of routesReading(entries, read, source)) {
+    const trace = path.join(REPO, traceFileOf(entry));
+    if (!fs.existsSync(trace)) {
+      problems.push(`${entry}: no trace at ${traceFileOf(entry)} (was this a full \`next build\`?)`);
+      continue;
+    }
+    const files = (JSON.parse(fs.readFileSync(trace, "utf8")).files ?? []) as string[];
+    const listed = files.filter((f) => f.replace(/\\/g, "/").includes(`${folder}/`)).length;
+    if (listed < manifest.count) problems.push(`${entry}: its trace lists ${listed} of ${manifest.count} ${label} files`);
+    else traced++;
   }
-  const files = (JSON.parse(fs.readFileSync(trace, "utf8")).files ?? []) as string[];
-  const listed = files.filter((f) => f.replace(/\\/g, "/").includes("generated/notes-content/")).length;
-  if (listed < manifest.count) problems.push(`${entry}: its trace lists ${listed} of ${manifest.count} notes content files`);
-  else traced++;
+  return { problems, traced };
 }
 
-if (problems.length) {
-  console.error(`notes content: ${problems.length} problem(s)`);
-  for (const p of problems.slice(0, 40)) console.error(`  ${p}`);
-  if (problems.length > 40) console.error(`  ... and ${problems.length - 40} more`);
-  process.exit(1);
+async function main() {
+  const notesManifest = buildContentFiles(NOTES_CHAPTERS).manifest;
+  const notes = checkSet("notes content", NOTES_CONTENT_DIR, notesManifest, listContentFiles(path.join(REPO, NOTES_CONTENT_DIR)), CHAPTER_SOURCE);
+  const galleryDir = path.join(REPO, GALLERY_CONTENT_DIR);
+  const galleryManifest = (await buildGalleryContentFiles(GALLERY_LOADERS)).manifest;
+  const galleryPresent = fs.existsSync(galleryDir) ? fs.readdirSync(galleryDir).filter((f) => f.endsWith(".json") && !f.startsWith("_")) : [];
+  const gallery = checkSet("gallery content", GALLERY_CONTENT_DIR, galleryManifest, galleryPresent, GALLERY_SOURCE);
+
+  const problems = [...notes.problems, ...gallery.problems];
+  if (problems.length) {
+    console.error(`content files: ${problems.length} problem(s)`);
+    for (const p of problems.slice(0, 40)) console.error(`  ${p}`);
+    if (problems.length > 40) console.error(`  ... and ${problems.length - 40} more`);
+    process.exit(1);
+  }
+  console.log(`notes content: ${notesManifest.count} files match the source; all ${notes.traced} routes that read them ship them.`);
+  console.log(`gallery content: ${galleryManifest.count} files match the source; all ${gallery.traced} routes that read them ship them.`);
 }
-console.log(`notes content: ${manifest.count} files match the source; all ${traced} routes that read them ship them.`);
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

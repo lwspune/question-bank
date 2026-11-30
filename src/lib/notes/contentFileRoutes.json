@@ -1,5 +1,6 @@
 {
-  "about": "Routes that read the notes content files (generated/notes-content/) at request time, as outputFileTracingIncludes globs. next.config.mjs reads this file; tests/notes-content-files-routes.test.ts fails when a route that reaches src/lib/notes/chapterSource.ts is not covered; scripts/notes/check-build.ts checks a real build. Why: scripts/lib/notesContentFilesRoutes.ts.",
+  "about": "Routes that read content files at request time, as outputFileTracingIncludes globs: `globs` get generated/notes-content/ (they reach src/lib/notes/chapterSource.ts), `galleryGlobs` get generated/gallery-content/ (they reach src/lib/gallery/gallerySource.ts). next.config.mjs reads this file; tests/notes-content-files-routes.test.ts fails when a reading route is not covered; scripts/notes/check-build.ts checks a real build. Why: scripts/lib/notesContentFilesRoutes.ts.",
+  "galleryGlobs": ["/visuals/**"],
   "globs": [
     "/notes/**",
     "/api/chat/**",

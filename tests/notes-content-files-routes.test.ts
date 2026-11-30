@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import routes from "@/lib/notes/contentFileRoutes.json";
 import { isRouteEntryName } from "../scripts/lib/notesContentReach";
-import { globCovers, routePathOf, routesReadingContentFiles, traceFileOf } from "../scripts/lib/notesContentFilesRoutes";
+import { GALLERY_SOURCE, globCovers, routePathOf, routesReading, routesReadingContentFiles, traceFileOf } from "../scripts/lib/notesContentFilesRoutes";
 
 function memFs(files: Record<string, string>) {
   return (p: string) => (p in files ? files[p] : null);
@@ -82,6 +82,12 @@ describe("the real routes", () => {
       expect(reading.length).toBeGreaterThan(100);
       const uncovered = reading.filter((e) => !routes.globs.some((g) => globCovers(g, routePathOf(e))));
       expect(uncovered, "add a glob for these routes to src/lib/notes/contentFileRoutes.json").toEqual([]);
+
+      // The Visuals gallery's data files (step 4) go to `galleryGlobs`.
+      const galleryReading = routesReading(entries, read, GALLERY_SOURCE);
+      expect(galleryReading.length).toBeGreaterThan(0);
+      const galleryUncovered = galleryReading.filter((e) => !routes.galleryGlobs.some((g) => globCovers(g, routePathOf(e))));
+      expect(galleryUncovered, "add a glob for these routes to galleryGlobs in src/lib/notes/contentFileRoutes.json").toEqual([]);
     },
     60_000,
   );
@@ -90,6 +96,8 @@ describe("the real routes", () => {
     const config = fs.readFileSync(path.join(REPO, "next.config.mjs"), "utf8");
     expect(config).toMatch(/contentFileRoutes\.json/);
     expect(config).toMatch(/generated\/notes-content\/\*\*/);
+    expect(config).toMatch(/generated\/gallery-content\/\*\*/);
+    expect(config).toMatch(/galleryGlobs/);
   });
 
   it("the build writes the content files before Next builds", () => {

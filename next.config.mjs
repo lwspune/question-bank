@@ -6,7 +6,16 @@ import { readFileSync } from "node:fs";
 // so the routes that read them get the folder in `outputFileTracingIncludes` below. The routes are
 // listed in src/lib/notes/contentFileRoutes.json, which tests/notes-content-files-routes.test.ts
 // keeps complete; scripts/notes/check-build.ts checks a real build's traces before a deploy.
-const NOTES_CONTENT_ROUTES = JSON.parse(readFileSync(new URL("./src/lib/notes/contentFileRoutes.json", import.meta.url), "utf8")).globs;
+// The Visuals gallery's data files (generated/gallery-content/, step 4) go to `galleryGlobs`.
+const CONTENT_ROUTES = JSON.parse(readFileSync(new URL("./src/lib/notes/contentFileRoutes.json", import.meta.url), "utf8"));
+/** route glob -> the content folders it reads, merged so a glob in both lists gets both. */
+const CONTENT_INCLUDES = {};
+for (const [globs, folder] of [
+  [CONTENT_ROUTES.globs, "./generated/notes-content/**"],
+  [CONTENT_ROUTES.galleryGlobs, "./generated/gallery-content/**"],
+]) {
+  for (const route of globs) (CONTENT_INCLUDES[route] ??= []).push(folder);
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -72,8 +81,8 @@ const nextConfig = {
       "./node_modules/katex/dist/katex.min.css",
       "./node_modules/katex/dist/fonts/*.woff2",
     ],
-    // The notes content files, for the routes that read them (see the top of this file).
-    ...Object.fromEntries(NOTES_CONTENT_ROUTES.map((route) => [route, ["./generated/notes-content/**"]])),
+    // The notes and gallery content files, for the routes that read them (see the top of this file).
+    ...CONTENT_INCLUDES,
   },
   // 2026-11-24: browsers may keep the icons, the manifest and V's pictures
   // (VERCEL_COST_SPEC.md item 1). They were served `max-age=0`, so every page
