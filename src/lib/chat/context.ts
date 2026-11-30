@@ -11,6 +11,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS } from "@/lib/exam/examContext";
 import { listActivePlans, readFreeLimits } from "@/lib/billing/plansQuery";
 import { plansForBuyer } from "@/lib/billing/plans";
+import { downloadPassFor } from "@/lib/billing/downloadPass";
 import { getCachedExamCatalog, type ExamCatalog } from "@/lib/exam/allExamStats";
 import { listChapterSearchRows } from "./subtopicIndex";
 import {
@@ -189,7 +190,7 @@ export async function loadVContext(
     site,
     exams,
     plans: buildPlanFacts(onSale),
-    passRules: intl ? [] : buildPassRuleFacts(),
+    passRules: intl ? [] : buildPassRuleFacts(downloadPassFor(plans, site, opts.country ?? null)),
     payBy: payMethods(onSale),
     free: intl ? buildIntlFreeFacts(limits) : buildFreeFacts(limits),
     // On intl, its own exams' total (the catalogue of LIVE_INTL_EXAMS); on www, every PUBLIC question.

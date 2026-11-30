@@ -14,7 +14,7 @@ import type { PassCta } from "@/lib/billing/plans";
 
 export type VPassOffer = { limit: number; pass: PassCta | null };
 
-function isPassCta(raw: unknown): raw is PassCta {
+export function isPassCta(raw: unknown): raw is PassCta {
   const p = raw as Partial<Record<keyof PassCta, unknown>> | null;
   return (
     !!p &&

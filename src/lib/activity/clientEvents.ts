@@ -47,6 +47,8 @@ const START_NEXT_FROM_SET: ReadonlySet<string> = new Set<string>(START_NEXT_FROM
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** The stuck offer's steps (lib/questions/stuckOffer): seen, its three buttons, and after Teach
  *  me the idea (2026-11-11): back on the question (returned), then Try one tapped (try_after). */
+/** The Download Pass offer's steps (lib/billing/downloadPass): seen, and its button tapped. */
+const DOWNLOAD_PASS_ACTIONS: ReadonlySet<string> = new Set(["shown", "tap"]);
 /** The Review traps panel's steps (src/app/review/ChapterTraps). */
 export const REVIEW_TRAPS_ACTIONS: ReadonlySet<string> = new Set(["shown", "expand", "playbook"]);
 /** The Visuals gallery's steps (src/app/visuals), and the shape of a subject route or visual slug.
@@ -477,6 +479,20 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "teaching_moment", moment: raw.moment, questionId: raw.questionId, action: raw.action },
           dedupeKey: `view:teaching_moment:${raw.moment}:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // The Download Pass offer after a no at a download box (2026-11-30): seen and tapped, per box and day.
+    if (raw.surface === "download_pass") {
+      if (typeof raw.action !== "string" || !DOWNLOAD_PASS_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      const box = checkoutBox(raw.box);
+      if (!box) return { ok: false, error: "Unknown box." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "download_pass", action: raw.action, box },
+          dedupeKey: `view:download_pass:${raw.action}:${box}:${userId}:${istDayKey(now)}`,
         },
       };
     }

@@ -11,6 +11,7 @@ import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { googleButtonAvailable, renderGoogleButton } from "@/components/auth/useGoogleOneTap";
 import { GATE, useCheckout, type CheckoutOutcome, type CheckoutSurface } from "@/components/billing/useCheckout";
 import WhyNotNow from "@/components/billing/WhyNotNow";
+import DownloadPassOffer from "@/components/billing/DownloadPassOffer";
 import { useAskWhyOnClose } from "@/components/billing/WhyNotNowToast";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { offerPriceLine, perMonthLine, splitOfferPerks } from "@/lib/billing/offerCopy";
@@ -82,6 +83,8 @@ export default function PassOffer({
   const router = useRouter();
   // Set when the checkout reports a payment, so the ask-on-close below never fires for a buyer.
   const bought = useRef(false);
+  // A reason was tapped under the offer: the Download Pass follows (2026-11-30, lib/billing/downloadPass).
+  const [declined, setDeclined] = useState(false);
 
   const onDone = useCallback(
     (outcome: CheckoutOutcome) => {
@@ -153,9 +156,11 @@ export default function PassOffer({
                 busy={busy}
                 dismissed={dismissed}
                 parentLink={pass.parentLink}
+                onDeclined={() => setDeclined(true)}
                 className="border-t pt-3"
               />
             )}
+            {isSignedIn && declined && <DownloadPassOffer surface={surface} box={box} onDone={onDone} />}
           </>
         )}
       </div>

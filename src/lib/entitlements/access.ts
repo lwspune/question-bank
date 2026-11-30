@@ -35,6 +35,15 @@ export const SCOPE_PRACTICE = "practice";
  */
 export const SCOPE_DOWNLOADS = "downloads";
 
+/**
+ * The Download Pass (2026-11-30, migration 0303): PDF downloads only, for a
+ * short time, offered only after a student says no at a download box
+ * (lib/billing/downloadPass). It covers `downloads` and nothing online, so the
+ * SQL pass checks (private.user_has_pass, user_has_mock_access), which list
+ * the online passes by name, never count it.
+ */
+export const SCOPE_DOWNLOAD_PASS = "download_pass";
+
 /** The retired ₹499 Teacher Pass (2026-09-26 to 2026-10-01). Still a valid scope: it covers SCOPE_MOCKS, and so downloads. */
 export const SCOPE_TEACHER = "teacher";
 
@@ -75,6 +84,7 @@ export const GRANTABLE_SCOPES: readonly string[] = [
   SCOPE_TEACHER,
   SCOPE_IMAT,
   SCOPE_MCAT,
+  SCOPE_DOWNLOAD_PASS,
 ];
 
 /**
@@ -87,6 +97,7 @@ const SCOPE_IMPLIES: Record<string, readonly string[]> = {
   [SCOPE_TEACHER]: [SCOPE_MOCKS, SCOPE_PRACTICE, SCOPE_DOWNLOADS],
   [SCOPE_MOCKS]: [SCOPE_PRACTICE, SCOPE_DOWNLOADS],
   [SCOPE_PRACTICE]: [SCOPE_MOCKS],
+  [SCOPE_DOWNLOAD_PASS]: [SCOPE_DOWNLOADS],
 };
 
 /**

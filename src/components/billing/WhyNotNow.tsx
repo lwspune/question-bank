@@ -27,6 +27,7 @@ export default function WhyNotNow({
   busy,
   dismissed,
   parentLink = false,
+  onDeclined,
   className,
 }: {
   gate: PaywallGate;
@@ -38,6 +39,8 @@ export default function WhyNotNow({
   dismissed: boolean;
   /** The pass can be paid by a parent through a link (PassCta `parentLink`). */
   parentLink?: boolean;
+  /** A reason was tapped: a download box then offers the Download Pass (2026-11-30). */
+  onDeclined?: (reason: DeclineReason) => void;
   className?: string;
 }) {
   const [answered, setAnswered] = useState<DeclineReason | null>(null);
@@ -70,6 +73,7 @@ export default function WhyNotNow({
     setAnswered(reason);
     markWhyHandled(gate, box);
     sendActivity({ kind: "paywall_event", step: "declined", gate, box, planId, reason, afterCheckout });
+    onDeclined?.(reason);
   };
 
   const heading = afterCheckout ? "Didn't pay? What stopped you?" : "Not buying today? Tell us why:";

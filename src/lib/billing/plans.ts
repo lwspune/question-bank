@@ -17,6 +17,7 @@
 import {
   isEntitlementActive,
   SCOPE_ALL,
+  SCOPE_DOWNLOAD_PASS,
   SCOPE_IMAT,
   SCOPE_MCAT,
   SCOPE_MOCKS,
@@ -29,7 +30,19 @@ import {
 import { PERK_PLACEHOLDERS, unknownPerkPlaceholders } from "./perkLimits";
 import { countryName } from "@/lib/acquisition/country";
 
-export const SELLABLE_SCOPES: readonly string[] = [SCOPE_MOCKS, SCOPE_PRACTICE, SCOPE_TEACHER, SCOPE_IMAT, SCOPE_MCAT];
+export const SELLABLE_SCOPES: readonly string[] = [SCOPE_MOCKS, SCOPE_PRACTICE, SCOPE_TEACHER, SCOPE_IMAT, SCOPE_MCAT, SCOPE_DOWNLOAD_PASS];
+
+/**
+ * Passes sold only as a second offer (2026-11-30): the Download Pass, shown
+ * after a student says no at a download box. Never a wall's first offer
+ * (offerForNeed) and never a /pricing card (plansForBuyer), so it cannot take
+ * a sale from the Premium Pass; an order naming it still sells it.
+ */
+export const SECOND_OFFER_SCOPES: readonly string[] = [SCOPE_DOWNLOAD_PASS];
+
+function firstOffer(plan: Pick<Plan, "scope">): boolean {
+  return !SECOND_OFFER_SCOPES.includes(plan.scope);
+}
 
 /**
  * What V tells students about paying (2026-11-27): asked "Is the 199 rs one
@@ -291,7 +304,7 @@ export function passForBuyer(
  * their country sells the same pass.
  */
 export function plansForBuyer(plans: readonly Plan[], site: PlanSite, country: string | null): Plan[] {
-  const eligible = plans.filter((p) => p.active && p.site === site && soldTo(p, country));
+  const eligible = plans.filter((p) => p.active && p.site === site && soldTo(p, country) && firstOffer(p));
   const localScopes = new Set(eligible.filter((p) => p.countries != null).map((p) => p.scope));
   return eligible.filter((p) => p.countries != null || !localScopes.has(p.scope));
 }
@@ -314,7 +327,8 @@ export function planBuyersNote(plan: Pick<Plan, "countries">): string {
  * An online wall (need `mocks`) offers the Practice Pass, a download wall
  * (`downloads`) the Premium Pass. Unlike passForBuyer this is "covers", not
  * exact scope, because the two www passes overlap on purpose. A plan priced
- * for the buyer's country beats one sold everywhere, as in passForBuyer.
+ * for the buyer's country beats one sold everywhere, as in passForBuyer. A
+ * second-offer pass (the Download Pass) is never picked here.
  */
 export function offerForNeed(
   plans: readonly Plan[],
@@ -322,7 +336,9 @@ export function offerForNeed(
   site: PlanSite,
   country: string | null
 ): Plan | null {
-  const eligible = plans.filter((p) => p.active && p.site === site && soldTo(p, country) && scopeCovers(p.scope, need));
+  const eligible = plans.filter(
+    (p) => p.active && p.site === site && soldTo(p, country) && firstOffer(p) && scopeCovers(p.scope, need)
+  );
   const local = eligible.filter((p) => p.countries != null);
   const pool = local.length > 0 ? local : eligible;
   return [...pool].sort((a, b) => a.amountPaise - b.amountPaise || a.sortOrder - b.sortOrder)[0] ?? null;

@@ -39,6 +39,25 @@ describe("how pass prices work (buildPassRuleFacts)", () => {
     expect(FIX_POINTS_V_FACT).toContain(`${FIX_POINTS_MAX_PCT}%`);
   });
 
+  it("adds the Download Pass, off /pricing, only while one is on sale (2026-11-30)", () => {
+    const dp = {
+      id: "download-pass-7d",
+      label: "Download Pass",
+      blurb: "b",
+      perks: [],
+      urlKey: "download",
+      amountPaise: 7900,
+      currency: "INR" as const,
+      site: "pyqvault" as const,
+      durationDays: 7,
+      scope: "download_pass",
+      active: true,
+      sortOrder: 5,
+    };
+    expect(buildPassRuleFacts(dp).some((f) => /Download Pass: ₹79 for 7 days/.test(f))).toBe(true);
+    expect(buildPassRuleFacts(null).some((f) => /Download Pass/.test(f))).toBe(false);
+  });
+
   it("says a pass is paid once and never renews on its own", () => {
     expect(PASS_RENEWAL_V_FACT).toMatch(/once/i);
     expect(PASS_RENEWAL_V_FACT).toMatch(/not renew|never renew/i);
