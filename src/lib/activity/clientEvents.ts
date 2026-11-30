@@ -87,7 +87,8 @@ export const TEACHING_MOMENT_ACTIONS: ReadonlySet<string> = new Set(["shown"]);
 export const REPEAT_LINE_ACTIONS: ReadonlySet<string> = new Set(["shown", "see_all", "close", "full_page"]);
 /** homework, board_top, notes_top (2026-11-16): the homework list's "See all N of this type", which opens the
  *  same panel. Not the repeat line, so the repeat-line readout counts only card, drill and mock_review. */
-export const REPEAT_LINE_FROM = ["card", "drill", "mock_review", "homework", "board_top", "notes_top"] as const;
+/** `room` (2026-11-30): under an answered circle question (lib/rooms/server). Not in the repeat-line experiment's count. */
+export const REPEAT_LINE_FROM = ["card", "drill", "mock_review", "homework", "board_top", "notes_top", "room"] as const;
 export type RepeatLineFrom = (typeof REPEAT_LINE_FROM)[number];
 const REPEAT_LINE_FROM_SET: ReadonlySet<string> = new Set(REPEAT_LINE_FROM);
 /** The notes drill panel (2026-11-15, lib/notes/drillPanel): opened, Show more, closed (back on

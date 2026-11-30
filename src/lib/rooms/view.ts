@@ -6,6 +6,7 @@
 import { plainPreview } from "./list";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import type { ReactionView } from "./reactions";
+import type { RepeatLine } from "@/lib/questions/repeatLine";
 
 /** A system line's kind (migration 0291): a first join, or a daily-question answer. */
 export type RoomSystemEvent = "joined" | "answered";
@@ -34,7 +35,20 @@ export type RoomQuestionView = {
   context: string | null;
   options: { id: string; label: string; text: string }[];
   /** Present once the viewer answered. */
-  answered: { optionId: string; correct: boolean; correctOptionId: string | null; solution: string | null } | null;
+  answered: {
+    optionId: string;
+    correct: boolean;
+    correctOptionId: string | null;
+    solution: string | null;
+    /**
+     * The two lines under an answered question (2026-11-30): how often it was
+     * asked (lib/questions/repeatLine) and "n% students got this right"
+     * (lib/rooms/pctLine). Read on the page load and on the answer, never on
+     * a poll: undefined = not read this time, null = nothing to say.
+     */
+    repeat?: RepeatLine | null;
+    pct?: string | null;
+  } | null;
 };
 
 export type RoomMessageView = {
@@ -57,6 +71,18 @@ export type RoomMessageView = {
 };
 
 const SNIPPET = 60;
+
+/**
+ * A poll's pinned message keeps the lines the page load read (they are not
+ * re-read every few seconds): same message, answered, and the poll's copy has
+ * none. Otherwise the poll's copy as it is.
+ */
+export function keepInsights(prev: RoomMessageView | null, next: RoomMessageView | null): RoomMessageView | null {
+  const was = prev?.question?.answered;
+  const now = next?.question?.answered;
+  if (!next || !prev || prev.id !== next.id || !was || !now || now.pct !== undefined || now.repeat !== undefined) return next;
+  return { ...next, question: { ...next.question!, answered: { ...now, repeat: was.repeat, pct: was.pct } } };
+}
 
 /** An embedded `name` from a PostgREST join: one object, or an array for some joins. */
 export function embeddedName(v: unknown): string | null {

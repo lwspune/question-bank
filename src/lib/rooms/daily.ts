@@ -20,6 +20,25 @@ export function pickDailyQuestion(
   return best;
 }
 
+/**
+ * The candidate order (2026-11-30): Most Asked first, then the rest; within
+ * each, questions that already have answer data first, so the card can say
+ * how many got it right. Stable otherwise; a question in both lists stays in
+ * the first. Pure. Spec: tests/rooms-three-a-day.test.ts.
+ */
+export function orderCandidates(
+  mostAsked: readonly string[],
+  rest: readonly string[],
+  withData: ReadonlySet<string>
+): string[] {
+  const seen = new Set<string>();
+  const group = (ids: readonly string[]) => {
+    const fresh = ids.filter((id) => !seen.has(id) && (seen.add(id), true));
+    return [...fresh.filter((id) => withData.has(id)), ...fresh.filter((id) => !withData.has(id))];
+  };
+  return [...group(mostAsked), ...group(rest)];
+}
+
 /** "questions number 13 to 16", "question no. 96", "Q. Nos. 41": a line that only makes sense inside the paper. */
 const PAPER_NUMBERS = [/\bquestions?\s*(?:nos?\.?|numbers?)\s*\(?\d/i, /\bQ\.?\s*Nos?\.?\s*\d/i];
 /** Fewer characters of words than this (maths taken out) leans on the instruction to make sense. */
