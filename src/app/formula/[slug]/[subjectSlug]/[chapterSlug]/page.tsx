@@ -26,7 +26,7 @@ import FormulaBlock from "@/app/notes/_components/FormulaBlock";
 import ReferenceTableBlock from "@/app/notes/_components/ReferenceTableBlock";
 import TrapCallout from "@/app/notes/_components/TrapCallout";
 import FormulaSheetDownload from "@/app/notes/_components/FormulaSheetDownload";
-import { getNotesChapterBySlug } from "@/lib/notes/chapters";
+import { loadNotesChapter } from "@/lib/notes/chapterIndex";
 import { formulaCountsLine } from "@/lib/notes/formulaSheetSummary";
 import { formulaChapterTitle } from "@/lib/seo/pageTitles";
 import {
@@ -84,7 +84,7 @@ export default async function ChapterFormulaPage(props: Params) {
   const params = await props.params;
   const page = findFormulaChapterPage(params.slug, params.subjectSlug, params.chapterSlug);
   if (!page) notFound();
-  const chapter = getNotesChapterBySlug(page.subjectRoute, page.notesChapterSlug);
+  const chapter = await loadNotesChapter(page.subjectRoute, page.notesChapterSlug);
   if (!chapter) notFound();
   const sections = buildFormulaPageSections(chapter);
   const siblings = formulaPageSiblings(page);

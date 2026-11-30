@@ -4,7 +4,6 @@
  * production, its `.ts` source elsewhere (CLOUDFLARE_MOVE_SPEC.md Phase 2, step 2). Until then V
  * had its own map of 784 `import()`s (lib/chat/notesData.generated.ts, now the keys alone).
  */
-import "server-only";
 import type { SubtopicNote } from "@/app/notes/_types";
 import { loadChapterContent } from "@/lib/notes/chapterSource";
 import { NOTES_DATA_KEYS } from "./notesData.generated";

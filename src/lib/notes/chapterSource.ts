@@ -12,8 +12,11 @@
  * the dead branch with its import(), so the production server carries no `.ts` notes content
  * (React's own entry file relies on the same thing). Keep that shape:
  * tests/notes-chapter-source.test.ts checks it, and scripts/notes/check-build.ts checks a build.
+ *
+ * No `import "server-only"`: that marker resolves only inside Next's build, and the notes
+ * generators (tsx scripts) reach this file through chapterIndex.ts. That browser code never
+ * reaches it is checked instead by tests/notes-chapter-source.test.ts.
  */
-import "server-only";
 import { contentFileName, createChapterContentReader, NotesContentMissingError, type ChapterContent } from "./contentFiles";
 import { readNotesContent } from "./contentFilesNode";
 

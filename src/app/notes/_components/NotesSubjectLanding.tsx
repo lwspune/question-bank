@@ -8,8 +8,7 @@ import GuideHero from "@/app/guide/_components/GuideHero";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getNotesTaxonomy } from "@/lib/notes/taxonomyCache";
-import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
-import { chapterCardBlurb } from "@/lib/notes/cardBlurb";
+import { getOutlineChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { loadChapterPyqCounts } from "@/lib/notes/chapterCounts";
 import { notesCountKind, notesCountNoun } from "@/lib/notes/countKind";
 import { subjectNotesIntro } from "@/lib/notes/subjectIntro";
@@ -21,11 +20,12 @@ import { canonicalFor } from "@/lib/sites/intl";
  * chapter under one subject as cards with live per-chapter PYQ counts. Fully
  * registry-derived: the per-subject route file is a ~6-line wrapper that just
  * passes its `subjectRoute`; everything (exam/subject names, title, intro,
- * cards) comes from `NOTES_CHAPTERS`. Mirrors the NotesChapterLanding pattern.
+ * cards) comes from the notes outline (lib/notes/chapterOutline.ts: names, never a chapter's
+ * text, since 2026-11-30). Mirrors the NotesChapterLanding pattern.
  */
 
 function subjectMeta(subjectRoute: string) {
-  const chapters = getNotesChaptersForSubject(subjectRoute);
+  const chapters = getOutlineChaptersForSubject(subjectRoute);
   const first = chapters[0];
   if (!first) return null;
   const title = `${first.subjectDisplay} Notes`;
@@ -67,7 +67,7 @@ export default async function NotesSubjectLanding({
     // ~5,100 words of prose on /notes/nda-maths alone, and 18 of 84 intros say
     // "below" — true in the chapter hero, false here, where what sits below is
     // the next chapter's card.
-    blurb: chapterCardBlurb(c.chapter),
+    blurb: c.chapter.blurb,
     subtopicCount: Object.keys(c.notes).length,
   }));
 

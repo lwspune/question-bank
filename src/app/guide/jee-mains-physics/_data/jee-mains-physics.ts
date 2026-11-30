@@ -14,7 +14,7 @@
  * 25-question paper), and the chapter table shows the numeric-answer share instead.
  */
 
-import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
+import { getOutlineChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { perPaper, windowPerPaper } from "@/lib/guide/jeeTrendsMatrix";
 import { CHAPTER_MATRIX, EXCLUDED_BEFORE_2021, YEARS } from "./matrix.generated";
 import { EARLY, RECENT } from "./insights";
@@ -103,7 +103,7 @@ export type ChapterRow = {
   notesHref: string;
 };
 
-const NOTES = getNotesChaptersForSubject("jee-mains-physics");
+const NOTES = getOutlineChaptersForSubject("jee-mains-physics");
 
 function notesFor(chapter: string) {
   const reg = NOTES.find((c) => c.chapter.chapterName === chapter);

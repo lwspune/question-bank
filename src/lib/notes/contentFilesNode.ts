@@ -1,9 +1,9 @@
 /**
  * The notes content files on disk, for Node (Vercel, `next start`, the build and tests). Why the
  * files exist: src/lib/notes/contentFiles.ts. On Vercel they reach the functions through
- * `outputFileTracingIncludes` in next.config.mjs, the same way the PDF fonts do.
+ * `outputFileTracingIncludes` in next.config.mjs, the same way the PDF fonts do. Server code
+ * only, but without `import "server-only"` (scripts reach it too: see chapterSource.ts).
  */
-import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NOTES_CONTENT_DIR, type ReadText } from "./contentFiles";
