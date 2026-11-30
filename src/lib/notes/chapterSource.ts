@@ -18,9 +18,9 @@
  * reaches it is checked instead by tests/notes-chapter-source.test.ts.
  */
 import { contentFileName, createChapterContentReader, NotesContentMissingError, type ChapterContent } from "./contentFiles";
-import { readNotesContent } from "./contentFilesNode";
+import { readContentFile } from "./contentRead";
 
-let fileReader = createChapterContentReader(readNotesContent);
+let fileReader = createChapterContentReader((name) => readContentFile("notes", name));
 
 /** One chapter's content. Throws NotesContentMissingError for a chapter with no content. */
 export async function loadChapterContent(subjectRoute: string, chapterSlug: string): Promise<ChapterContent> {
@@ -37,5 +37,5 @@ export async function loadChapterContent(subjectRoute: string, chapterSlug: stri
 
 /** Tests only: forget the chapters read so far (they change the files and the folder). */
 export function resetChapterSourceForTests(): void {
-  fileReader = createChapterContentReader(readNotesContent);
+  fileReader = createChapterContentReader((name) => readContentFile("notes", name));
 }

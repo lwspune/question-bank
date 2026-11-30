@@ -9,11 +9,10 @@
  * a build in step 3), so the production server carries none of the 5.8 MB of gallery modules.
  * tests/gallery-source.test.ts pins that shape and that no browser component reaches this file.
  */
-import path from "node:path";
 import type { GalleryVisual } from "./gallery";
 import { GALLERY_SUBJECTS } from "./galleryIndex.generated";
 import { NotesContentMissingError } from "@/lib/notes/contentFiles";
-import { readNotesContentFrom } from "@/lib/notes/contentFilesNode";
+import { readContentFile } from "@/lib/notes/contentRead";
 
 export type GallerySubjectData = { VISUALS: readonly GalleryVisual[]; THUMBS: Readonly<Record<string, string>> };
 
@@ -22,9 +21,8 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 let cache = new Map<string, Promise<GallerySubjectData>>();
 
 async function readFile(subjectRoute: string): Promise<GallerySubjectData> {
-  const dir = process.env.GALLERY_CONTENT_DIR || path.join(process.cwd(), "generated/gallery-content");
   const name = `${subjectRoute}.json`;
-  const text = await readNotesContentFrom(dir)(name);
+  const text = await readContentFile("gallery", name);
   if (text === null) throw new NotesContentMissingError(`gallery/${name}`);
   let value: unknown;
   try {
