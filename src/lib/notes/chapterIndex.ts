@@ -11,7 +11,8 @@
  */
 import type { NotesChapterRegistration } from "./chapters";
 import type { FormulaPageCounts } from "@/lib/formula/chapterPages";
-import { NOTES_CHAPTER_INDEX, NOTES_CHAPTER_LOADERS } from "./chapterLoaders.generated";
+import { NOTES_CHAPTER_INDEX } from "./chapterIndex.generated";
+import { loadChapterContent } from "./chapterSource";
 import { inBookOrder } from "./bookOrder";
 
 /** A registry entry without its content, plus what callers read from that content. */
@@ -43,12 +44,15 @@ export function notesChapterMetasForSubject(subjectRoute: string): NotesChapterM
   return inBookOrder(NOTES_CHAPTER_INDEX.filter((c) => c.subjectRoute === subjectRoute));
 }
 
-/** One chapter's full registry entry, loading only its own `_data`. Null when unregistered. */
+/**
+ * One chapter's full registry entry, loading only its own content (src/lib/notes/chapterSource.ts:
+ * its data file in production, its `.ts` source elsewhere). Null when unregistered. A registered
+ * chapter whose content is missing THROWS: that is a broken build, never a page that does not exist.
+ */
 export async function loadNotesChapter(subjectRoute: string, chapterSlug: string): Promise<NotesChapterRegistration | null> {
   const meta = notesChapterMeta(subjectRoute, chapterSlug);
-  const load = NOTES_CHAPTER_LOADERS[`${subjectRoute}/${chapterSlug}`];
-  if (!meta || !load) return null;
-  const { chapter, notes } = await load();
+  if (!meta) return null;
+  const { chapter, notes } = await loadChapterContent(subjectRoute, chapterSlug);
   const { chapterName, formulaCounts, ...rest } = meta;
   void chapterName;
   void formulaCounts;

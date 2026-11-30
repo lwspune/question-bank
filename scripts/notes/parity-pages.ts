@@ -9,7 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterLoaders.generated";
+import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterIndex.generated";
 import { parityPages } from "../lib/notesParityPages";
 
 const BASELINE = path.resolve(__dirname, "content-reach-baseline.json");

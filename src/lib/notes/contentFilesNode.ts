@@ -20,5 +20,9 @@ export function readNotesContentFrom(dir: string): ReadText {
   };
 }
 
-/** The deploy's own files, under the project folder. */
-export const readNotesContent: ReadText = readNotesContentFrom(path.join(process.cwd(), NOTES_CONTENT_DIR));
+/**
+ * The deploy's own files, under the project folder. `NOTES_CONTENT_DIR` points elsewhere (tests
+ * write a few chapters to a temporary folder); it is read on each call, so a test can set it.
+ */
+export const readNotesContent: ReadText = (fileName) =>
+  readNotesContentFrom(process.env.NOTES_CONTENT_DIR || path.join(process.cwd(), NOTES_CONTENT_DIR))(fileName);
