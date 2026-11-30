@@ -98,3 +98,57 @@ export function collectImports(entry: string, read: ReadFile, opts: CollectOptio
   seen.delete(entry);
   return seen;
 }
+
+/**
+ * The entries (in the order given) whose imports reach a file `isTarget` accepts, directly or
+ * through other files. Same resolution and errors as collectImports, but each file is read
+ * once for all entries: collectImports re-walks the shared graph per entry, which took 20 s for
+ * the 663 route files of src/app (2026-11-30). A target is a leaf: its own imports are not read.
+ * Cycles are fine: the walk builds the graph first, then follows it backwards from the targets.
+ */
+export function entriesReaching(
+  entries: readonly string[],
+  read: ReadFile,
+  isTarget: (repoRelativePath: string) => boolean,
+  opts: CollectOptions = {},
+): string[] {
+  const entrySet = new Set(entries);
+  const importers = new Map<string, string[]>(); // file -> files that import it
+  const targets = new Set<string>();
+  const seen = new Set<string>(entries);
+  const queue = [...entries];
+  while (queue.length) {
+    const file = queue.shift()!;
+    if (!entrySet.has(file) && isTarget(file)) {
+      targets.add(file);
+      continue;
+    }
+    const src = read(file);
+    if (src === null) throw new Error(`importGraph: cannot read ${file}`);
+    for (const spec of specifiers(src, opts.valueOnly === true)) {
+      const t = target(file, spec);
+      if (t === null) continue; // bare: package or builtin
+      const hit = candidates(t).find((c) => read(c) !== null);
+      if (!hit) throw new Error(`importGraph: ${file} imports "${spec}" but nothing resolves at ${t}`);
+      const list = importers.get(hit);
+      if (list) list.push(file);
+      else importers.set(hit, [file]);
+      if (!seen.has(hit)) {
+        seen.add(hit);
+        queue.push(hit);
+      }
+    }
+  }
+  const reaches = new Set<string>();
+  const back = [...targets];
+  while (back.length) {
+    const f = back.pop()!;
+    for (const imp of importers.get(f) ?? []) {
+      if (!reaches.has(imp)) {
+        reaches.add(imp);
+        back.push(imp);
+      }
+    }
+  }
+  return entries.filter((e) => reaches.has(e));
+}
