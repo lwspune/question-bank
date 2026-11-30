@@ -13,7 +13,7 @@
  */
 
 import { TOP_PRINCIPLES } from "@/app/guide/nda-maths/_data/principles";
-import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
+import { NOTES_OUTLINE_CHAPTERS as NOTES_CHAPTERS } from "@/lib/notes/chapterOutline";
 
 const PRINCIPLE_BY_SLUG: Map<string, string> = new Map();
 for (const p of TOP_PRINCIPLES) {

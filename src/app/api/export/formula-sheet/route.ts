@@ -15,7 +15,7 @@ import { buildFormulaSheetHtml, formulaSheetFilename, hasFormulaSheet } from "@/
 import { pdfHead } from "@/lib/export/pdf/assets";
 import { printPdf } from "@/lib/export/pdf/printPdf";
 import { PDF_CONTENT_TYPE } from "@/lib/export/fileType";
-import { getNotesChapterBySlug } from "@/lib/notes/chapters";
+import { loadNotesChapter } from "@/lib/notes/chapterIndex";
 import { checkAndIncrement } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/http";
 
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
     if (!target) {
       return NextResponse.json({ error: "Send the chapter: subjectRoute and chapterSlug." }, { status: 400 });
     }
-    const chapter = getNotesChapterBySlug(target.subjectRoute, target.chapterSlug);
+    const chapter = await loadNotesChapter(target.subjectRoute, target.chapterSlug);
     if (!chapter || !hasFormulaSheet(chapter)) {
       return NextResponse.json({ error: "That chapter has no formula sheet." }, { status: 404 });
     }

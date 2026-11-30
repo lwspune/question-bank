@@ -5,7 +5,8 @@
  *
  * Derives from `NOTES_CHAPTERS` — the single source of truth for shipped
  * chapters. Adding a new chapter to that registry automatically updates
- * every lookup here.
+ * every lookup here. Read through the notes outline (lib/notes/chapterOutline.ts,
+ * 2026-11-30): this needs names only, and the registry imports every chapter's text.
  *
  * SCOPED BY (exam, subject) SINCE 2026-08-21, and that is load-bearing rather
  * than tidiness. Chapter NAMES legitimately repeat across exams — NDA Maths
@@ -18,10 +19,8 @@
  * exam earns its own cross-links the bare name stops identifying a chapter.
  */
 
-import {
-  NOTES_CHAPTERS,
-  type NotesChapterRegistration,
-} from "@/lib/notes/chapters";
+import { NOTES_OUTLINE_CHAPTERS } from "@/lib/notes/chapterOutline";
+import type { NotesChapterRegistration } from "@/lib/notes/chapters";
 
 /**
  * Identifies WHICH exam's notes are being asked for. A chapter name alone does
@@ -52,7 +51,7 @@ const BY_CHAPTER: Map<string, ChapterNotesEntry> = new Map();
  */
 const COLLISIONS: string[] = [];
 
-for (const c of NOTES_CHAPTERS) {
+for (const c of NOTES_OUTLINE_CHAPTERS) {
   const k = chapterKey(c, c.chapter.chapterName);
   if (BY_CHAPTER.has(k)) {
     COLLISIONS.push(k);

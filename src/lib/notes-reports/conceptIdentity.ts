@@ -1,4 +1,4 @@
-import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
+import { NOTES_OUTLINE_CHAPTERS as NOTES_CHAPTERS } from "@/lib/notes/chapterOutline";
 
 /**
  * Full identity of a /notes concept, resolved from the globally-unique

@@ -1,4 +1,4 @@
-import { NOTES_CHAPTERS } from "./chapters";
+import { NOTES_OUTLINE_CHAPTERS as NOTES_CHAPTERS } from "./chapterOutline";
 
 /**
  * Resolution layer for the cross-app `/go/*` remediation redirects.

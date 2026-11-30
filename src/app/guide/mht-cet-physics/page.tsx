@@ -9,7 +9,7 @@ import PrevNextNav from "@/app/guide/_components/PrevNextNav";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { resolveTaxonomy } from "@/lib/guide/resolveTaxonomy";
-import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
+import { getOutlineChaptersForSubject as getNotesChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { CHAPTER_TABLE, OVERVIEW, ROUTES } from "./_data/mht-cet-physics";
 import { PLAYBOOKS, playbooksInBucket } from "./_data/playbooks";
 import { FORMULA_STATS } from "./_data/formulas";

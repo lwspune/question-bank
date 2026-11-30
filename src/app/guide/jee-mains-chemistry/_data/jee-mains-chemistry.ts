@@ -17,7 +17,7 @@
  * notesHref null) so the bank is accounted for; strategy.ts lists them separately.
  */
 
-import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
+import { getOutlineChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { perPaper, windowPerPaper } from "@/lib/guide/jeeTrendsMatrix";
 import { CHAPTER_MATRIX, YEARS } from "./matrix.generated";
 import { EARLY, RECENT } from "./insights";
@@ -111,7 +111,7 @@ export type ChapterRow = {
   notesHref: string | null;
 };
 
-const NOTES = getNotesChaptersForSubject("jee-mains-chemistry");
+const NOTES = getOutlineChaptersForSubject("jee-mains-chemistry");
 
 const pct = (n: number, d: number) => (d > 0 ? Math.round((100 * n) / d) : 0);
 

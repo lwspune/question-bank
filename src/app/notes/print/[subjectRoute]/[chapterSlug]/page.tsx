@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getNotesChapterBySlug } from "@/lib/notes/chapters";
+import { loadNotesChapter } from "@/lib/notes/chapterIndex";
 import NotesChapterPrint from "@/app/notes/_components/print/NotesChapterPrint";
 
 /**
@@ -33,7 +33,7 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
   const params = await props.params;
-  const c = getNotesChapterBySlug(params.subjectRoute, params.chapterSlug);
+  const c = await loadNotesChapter(params.subjectRoute, params.chapterSlug);
   if (!c) return { title: "Handout not found", robots: { index: false, follow: false } };
   return {
     title: `${c.subjectDisplay} ${c.chapter.chapterName} — printable notes handout`,
@@ -43,7 +43,7 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
 
 export default async function Page(props: { params: Promise<Params> }) {
   const params = await props.params;
-  const chapter = getNotesChapterBySlug(params.subjectRoute, params.chapterSlug);
+  const chapter = await loadNotesChapter(params.subjectRoute, params.chapterSlug);
   if (!chapter) notFound();
   return <NotesChapterPrint chapter={chapter} />;
 }
