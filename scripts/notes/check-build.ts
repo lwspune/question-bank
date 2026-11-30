@@ -22,7 +22,7 @@ import { buildContentFiles, listContentFiles, readContentFileSync, verifyContent
 import { buildGalleryContentFiles, GALLERY_CONTENT_DIR } from "@/lib/gallery/contentFilesBuild";
 import { GALLERY_LOADERS } from "@/lib/gallery/galleryLoaders.generated";
 import { isRouteEntryName } from "../lib/notesContentReach";
-import { CHAPTER_SOURCE, GALLERY_SOURCE, projectSourcesInTrace, routesReading, traceFileOf } from "../lib/notesContentFilesRoutes";
+import { CHAPTER_SOURCE, GALLERY_SOURCE, projectSourceFilesInTrace, routesReading, traceFileOf, tracesWholeProject } from "../lib/notesContentFilesRoutes";
 
 const REPO = path.resolve(__dirname, "../..");
 
@@ -66,8 +66,9 @@ function checkSet(label: string, folder: string, manifest: ContentManifest, pres
 /**
  * Routes whose trace lists the project's own TypeScript sources: the sign that the build traced
  * the WHOLE PROJECT into them. A dynamic `process.cwd()` path did that on 2026-11-30 and the
- * production deploy failed on a 575.72 MB function (Vercel allows 250). A trace may legitimately
- * name a source file or two that code reads; whole-project tracing names thousands.
+ * production deploy failed on a 575.72 MB function (Vercel allows 250). A normal route names a
+ * few dozen at most (the export routes 23); whole-project tracing names thousands. Fails at
+ * WHOLE_PROJECT_MIN_SOURCES and prints, as a notice, the files of any route past 20.
  */
 function wholeProjectTraces(): string[] {
   const found: string[] = [];
@@ -79,8 +80,10 @@ function wholeProjectTraces(): string[] {
       if (fs.statSync(p).isDirectory()) walk(p);
       else if (n.endsWith(".nft.json")) {
         const files = (JSON.parse(fs.readFileSync(p, "utf8")).files ?? []) as string[];
-        const sources = projectSourcesInTrace(path.dirname(p), REPO, files);
-        if (sources > 20) found.push(`${path.relative(REPO, p).replace(/\\/g, "/")}: lists ${sources} project source files (whole-project tracing)`);
+        const sources = projectSourceFilesInTrace(path.dirname(p), REPO, files);
+        const name = path.relative(REPO, p).replace(/\\/g, "/");
+        if (tracesWholeProject(sources.length)) found.push(`${name}: lists ${sources.length} project source files (whole-project tracing)`);
+        else if (sources.length > 20) console.log(`::notice::${name} lists ${sources.length} project source files: ${sources.slice(0, 40).join(", ")}`);
       }
     }
   })(root);

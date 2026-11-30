@@ -65,15 +65,27 @@ export function traceFileOf(entryFile: string): string {
 }
 
 /**
- * How many of a trace's files are the PROJECT's own TypeScript sources (`<repo>/src/**.ts(x)`),
- * resolved from the trace's folder. Packages that ship TypeScript under their own `src/`
- * (pdf-lib, KaTeX) do not count: the first version of the whole-project check counted them and
- * stopped the 2026-11-30 deploy on three normal-sized export routes
- * (tests/project-sources-in-trace.test.ts).
+ * The trace's files that are the PROJECT's own TypeScript sources (`<repo>/src/**.ts(x)`),
+ * resolved from the trace's folder, as repo-relative paths. A package's own `src/` (pdf-lib,
+ * KaTeX) is not the project's (tests/project-sources-in-trace.test.ts).
  */
+export function projectSourceFilesInTrace(traceDir: string, repo: string, files: readonly string[]): string[] {
+  return files
+    .map((f) => path.relative(repo, path.resolve(traceDir, f)).replace(/\\/g, "/"))
+    .filter((rel) => rel.startsWith("src/") && /\.tsx?$/.test(rel));
+}
+
 export function projectSourcesInTrace(traceDir: string, repo: string, files: readonly string[]): number {
-  return files.filter((f) => {
-    const rel = path.relative(repo, path.resolve(traceDir, f)).replace(/\\/g, "/");
-    return rel.startsWith("src/") && /\.tsx?$/.test(rel);
-  }).length;
+  return projectSourceFilesInTrace(traceDir, repo, files).length;
+}
+
+/**
+ * A normal route lists a few dozen project sources at most (the export routes: 23, measured
+ * 2026-11-30); a whole-project trace lists thousands. The first line, 20, stopped two deploys
+ * on normal routes.
+ */
+export const WHOLE_PROJECT_MIN_SOURCES = 200;
+
+export function tracesWholeProject(projectSources: number): boolean {
+  return projectSources >= WHOLE_PROJECT_MIN_SOURCES;
 }
