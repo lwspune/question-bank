@@ -34,6 +34,14 @@ on:
         description: "MEASUREMENT ONLY: blank the notes content out of the built server (notes pages break)"
         type: boolean
         default: false
+      isolate_probe:
+        description: "MEASUREMENT ONLY: deploy with scripts/deploy/trial-entry.mjs (a header that shows whether a copy of the Worker is reused)"
+        type: boolean
+        default: false
+      take_down_after:
+        description: "Delete the Worker from workers.dev once the page check has run"
+        type: boolean
+        default: false
       skip_cache_upload:
         description: "Deploy the Worker without uploading the pre-built pages to R2 (pages build on first visit)"
         type: boolean
@@ -272,7 +280,8 @@ jobs:
             # make the tag table it would have made, then upload the Worker itself. OPEN_NEXT_DEPLOY
             # stops wrangler handing the deploy back to opennextjs-cloudflare.
             npx wrangler d1 execute pyqvault-tag-cache --remote --command "CREATE TABLE IF NOT EXISTS revalidations (tag TEXT NOT NULL, revalidatedAt INTEGER NOT NULL, stale INTEGER, expire INTEGER default NULL, UNIQUE(tag) ON CONFLICT REPLACE);" 2>&1 | tail -n 5
-            OPEN_NEXT_DEPLOY=true npx wrangler deploy --secrets-file="$RUNNER_TEMP/worker-env.json" 2>&1 | tee deploy.log
+            entry=""; [ "${{ inputs.isolate_probe }}" = "true" ] && entry="scripts/deploy/trial-entry.mjs"
+            OPEN_NEXT_DEPLOY=true npx wrangler deploy $entry --secrets-file="$RUNNER_TEMP/worker-env.json" 2>&1 | tee deploy.log
           else
             npx opennextjs-cloudflare deploy -- --secrets-file="$RUNNER_TEMP/worker-env.json" 2>&1 | tee deploy.log
           fi
@@ -309,6 +318,37 @@ jobs:
             done
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.isolate_probe }}" = "true" ]; then
+            iso() { curl -s -o /dev/null -D - --max-time 60 "$base$1" | grep -i '^x-isolate' | tr -d '\r' | sed 's/^[^:]*: //'; }
+            ctl() { curl -s --max-time 30 "$base/__isolate" | tr -d '\n'; }
+            {
+              echo "### Is a copy of the Worker reused? ($base)"
+              echo "id;n = requests this copy has served;pages = of them, real pages;age;ms"
+              echo '```'
+              echo "A. 12 control requests (/__isolate, the server is never loaded):"
+              for i in $(seq 1 12); do echo "  $(ctl)"; done
+              echo "B. one real page, then 6 control requests:"
+              echo "  page  $(iso /robots.txt)"
+              for i in $(seq 1 6); do echo "  ctl   $(ctl)"; done
+              echo "C. 25 real pages, one after another:"
+              for i in $(seq 1 25); do echo "  page  $(iso /robots.txt)"; done
+              echo "D. 12 real pages at once:"
+              for i in $(seq 1 12); do ( echo "  page  $(iso /pricing)" ) & done; wait
+              echo "E. 6 control requests after the load:"
+              for i in $(seq 1 6); do echo "  ctl   $(ctl)"; done
+              echo '```'
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Take the trial Worker down
+        if: always() && inputs.deploy == true && inputs.take_down_after == true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          OPEN_NEXT_DEPLOY=true npx wrangler delete --name pyqvault --force 2>&1 | tail -n 4 || true
+          sleep 5
+          echo "/ now answers: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://pyqvault.connect-pyqvault.workers.dev/ || true)" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the settings file
         if: always()
