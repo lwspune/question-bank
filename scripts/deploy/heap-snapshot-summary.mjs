@@ -78,8 +78,11 @@ export function summariseHeapSnapshot(buf, { bigString = 64 * 1024, bigStringCou
   const nodes = readNumbers(buf, nodesKey);
   const strings = readStrings(buf, indexAfter(buf, '"strings"', nodesKey));
 
+  /** @type {Record<string, number>} */
   const byType = {};
+  /** @type {Record<string, { size: number, count: number }>} */
   const byName = {};
+  /** @type {{ size: number, text: string }[]} */
   const big = [];
   let total = 0;
   for (let i = 0; i + width <= nodes.length; i += width) {
