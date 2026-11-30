@@ -289,6 +289,82 @@ So 18 records are copied (all but the SOA, the 2 NS and `_domainconnect`). Cloud
 
 **Cloudflare (2026-11-29):** account `98a81e66d2ce77f035302fee135893ac` (not a secret), Workers Paid on, R2 on. Deploy token `github-deploy` (an Account API token): Workers Scripts, KV, R2, D1, Pages, Observability write; Account Settings and Workers Tail read; Workers Routes write on all zones. **It expires on 29 November 2027**: make a new one before then and replace the `CLOUDFLARE_API_TOKEN` secret, or every deploy stops. Phase 9 may need Zone DNS edit added for custom domains; a token's permissions can be edited without changing its value.
 
+## Appendix B. What the Phase 1 trial found (2026-11-29 and 30)
+
+Every figure here was measured in a trial run unless it says "estimate". The runs are GitHub Actions runs of `deploy-cloudflare.yml` on the branch `feat/cloudflare-split`. Nothing touched the live site.
+
+### B.1 The limits that apply (Cloudflare's limits page, read 2026-11-30)
+
+| Limit | Value | Our Worker |
+|---|---|---|
+| Size | 64 MiB uncompressed, on every plan (the old 10 MiB compressed limit was removed on 2026-09-04) | 56.1 MiB with the notes content out |
+| Start-up | 1 second | 28 to 40 ms |
+| Memory | 128 MB for one running copy of the Worker; past it, Cloudflare finishes the requests in flight and starts a fresh copy | over it (see B.3) |
+| Source maps | 60 MiB; the upload is refused past it | 94 MiB, so the upload is switched off |
+
+The first day of the trial measured against the old 10 MiB limit. That was a mistake: the limit had changed three months earlier.
+
+### B.2 Size
+
+| Build | Worker size |
+|---|---|
+| Turbopack (what Vercel uses) | 248.6 MB. Turbopack copies each shared module into many files, and one Worker carries all of them |
+| Webpack | 117.6 MB |
+| Webpack, notes content out, minified by wrangler | 56.1 MiB (58.8 MB) |
+
+- About 47 MB of the webpack Worker is notes text compiled in as code. Phase 2 moves it out.
+- Wrangler re-prints the server code. Without `"minify": true` that adds about a quarter to the code's size.
+- With the notes out, our own server code is 29.5 MB for all 649 page types, and one page type needs about 2 MB of it (5 MB at most).
+- Next keeps one "client reference" list per page type: 646 lists, 18.8 MB in the Worker after the adapter shares what it can. Pre-building fewer pages does not shrink them; only fewer page types would. The pre-built page list is 3.3 MB.
+- The pre-built pages are 3.8 GB (14,903 files). Uploading them to R2 at deploy time failed after 8 minutes (run 4). The trial deploys without that upload.
+
+### B.3 Speed, and the real blocker
+
+The trial Worker was deployed to its workers.dev address twice (runs 46334120138 and 46337878949) and taken down after each.
+
+- Every request took 2 to 4 seconds to the first byte, 100 out of 100, including `robots.txt` served from cache. The live site takes 0.2 to 0.4 seconds.
+- `wrangler tail` showed 1.3 to 1.8 seconds of that is the Worker's own processor time. The database, R2 and D1 were not the cause.
+- A counter added to the Worker showed why. A copy that had answered only a light request was reused again and again. A copy that loaded the server answered exactly one page and was never seen again: 25 out of 25.
+- When 12 requests arrived at once, several shared a copy before it was dropped, and those took 0.12 to 0.2 seconds inside the Worker. That is what a page costs once the server is loaded.
+
+So the 2 seconds is the cost of loading a 58 MB server for every request, because the loaded server is over the memory limit. Fitting the size limit is not enough. The loaded server has to fit in 128 MB.
+
+Two of the ten pages checked returned errors (`/browse`, `/notes/nda`). Both came from the trial's blanking of the notes content, not from Cloudflare.
+
+### B.4 Where the code runs
+
+| Where | One database read |
+|---|---|
+| A Worker with `"placement": {"region": "aws:ap-south-1"}` (it ran in Mumbai for requests from India and from the US) | 8 to 13 ms |
+| A Worker with no placement, reached through Singapore | 64 to 190 ms |
+| A Cloudflare Container started by a request from India (Singapore, 4 out of 4) | 72 to 100 ms |
+| A Cloudflare Container started by a request from the US (Chicago) | about 285 ms |
+
+- Containers have no India location and no setting to pin one. A container that first starts for a US visitor stays in the US even when Indian visitors wake it later.
+- So the move uses Workers, placed beside the database.
+- One reading from one internet provider: this address was served through Singapore while Cloudflare's own site was served from Mumbai. Check the real domain from several Indian networks in Phase 7 (open `<host>/cdn-cgi/trace` and read `colo=`).
+
+### B.5 Ways to get the loaded server under 128 MB
+
+1. Load a page type's client reference list only when that page is asked for. Today all 646 load on the first request. One list loads in 0.5 ms. Nothing a visitor or Google sees changes.
+2. Several Workers instead of one. The adapter documents this: a small routing Worker answers cached pages without loading the server, and the server can be split by section. This is the closest match to how Vercel runs the site. It cannot use preview addresses, skew protection or the adapter's own deploy command.
+3. Fewer page types. Notes and guides are 340 of the 649, because each subject has its own page file. This rewrites how those pages are produced, so it is the last resort.
+
+Rule from the owner (2026-11-30): the move must not affect SEO. Same addresses, same HTML, same titles, canonical links, sitemap and robots file, proved by `npm run audit:page-weight -- --html-diff` before any switch; and no switch until Cloudflare answers as fast as Vercel does today.
+
+### B.6 Tools the trial left on the branch
+
+| File | What it does |
+|---|---|
+| `scripts/deploy/mem-watchdog.sh` | stops a build step before the machine runs out of memory, and names the process |
+| `scripts/deploy/worker-breakdown.mjs` | what fills the Worker, from the adapter's build map |
+| `scripts/deploy/stub-notes-content.mjs` | measurement only: blanks the notes content out of a built server |
+| `scripts/deploy/trial-entry.mjs` | measurement only: shows whether a copy of the Worker is reused |
+| `scripts/deploy/check-build-secrets.mjs` | refuses to save a build that holds a secret setting's value |
+| `scripts/deploy/measure-worker-memory.mjs` | reads one copy's memory and a processor profile from the local Workers engine |
+
+Workflow inputs: `deploy`, `stub_notes`, `skip_cache_upload`, `isolate_probe`, `take_down_after`, `save_build`, `measure_memory`.
+
 ## 10. Next step
 
-The owner confirms this plan and the decisions in section 4, then does Phase 0. After that I start the Phase 1 trial and come back with its report before anything else is built.
+Phase 1 is done; Appendix B has what it found. The Worker fits Cloudflare's size and start-up limits once the notes content is out, but the loaded server is over the 128 MB a copy may use, so every request reloads it. Next: measure the loaded server's memory, then try the lightening steps in B.5 from a saved build (no new build, no production read), in the order 1, 2, 3. Phase 2 (notes out of the code) is needed either way and ships on Vercel first.
