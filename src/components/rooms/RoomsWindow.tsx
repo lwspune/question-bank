@@ -40,8 +40,10 @@ import {
   Send,
   ShieldCheck,
   SmilePlus,
+  Users,
   X,
 } from "lucide-react";
+import RepeatLineView from "@/components/question/RepeatLineView";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
 import {
@@ -63,7 +65,7 @@ import { plainPreview, roomBadge } from "@/lib/rooms/list";
 import { ROOM_TEXT_MAX } from "@/lib/rooms/text";
 import { NICK_MAX, suggestNickname } from "@/lib/rooms/nickname";
 import { backAtLabel, hideUntilFor } from "@/lib/rooms/button";
-import type { RoomMessageView, RoomQuestionView } from "@/lib/rooms/view";
+import { keepInsights, type RoomMessageView, type RoomQuestionView } from "@/lib/rooms/view";
 import type { RoomListItem } from "@/lib/rooms/list";
 import { groupRoomItems, systemLineText } from "@/lib/rooms/systemLines";
 import type { RoomReportReason } from "@/lib/rooms/validate";
@@ -590,7 +592,7 @@ function JoinRoom({
           <p className="text-lg font-bold">{name} circle</p>
           <p className="max-w-xs text-sm text-muted-foreground">
             For students preparing for {name}. Ask doubts on past questions and
-            solve the daily question together.
+            solve the day&apos;s questions together.
           </p>
         </div>
         <ul className="space-y-3 text-sm">
@@ -599,10 +601,10 @@ function JoinRoom({
               <Pin className="h-4 w-4" aria-hidden />
             </span>
             <span>
-              <strong className="font-semibold">A daily question</strong>
+              <strong className="font-semibold">Three questions a day</strong>
               <br />
               <span className="text-muted-foreground">
-                A past {name} question, pinned every morning.
+                Past {name} questions at 7 am, 1 pm and 7 pm.
               </span>
             </span>
           </li>
@@ -779,7 +781,8 @@ function RoomChat({
           );
           if (page.messages.length) lastNewAt = Date.now();
           absorb(page.messages);
-          setPinned(page.pinned);
+          // A poll does not re-read the lines under an answered question.
+          setPinned((prev) => keepInsights(prev, page.pinned));
           const fresh = page.reactions;
           if (fresh) {
             const ids = fresh.ids.filter(
@@ -1774,6 +1777,21 @@ function QuestionCard({
         <p className="text-xs text-muted-foreground">
           The answer shows once you pick.
         </p>
+      )}
+      {answered?.pct && (
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <Users className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          {answered.pct}
+        </p>
+      )}
+      {answered?.repeat && (
+        <RepeatLineView
+          line={answered.repeat}
+          questionId={question.id}
+          from="room"
+          record="all"
+          correct={answered.correct}
+        />
       )}
       {answered?.solution && (
         <div className="rounded-lg bg-muted p-2.5">

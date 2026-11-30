@@ -1,11 +1,13 @@
 name: Rooms daily question
 
-# Pin each open exam room's question of the day (migration 0289). Picks the
-# exam's Most Asked "asked again" questions first, never one the room has had,
-# else the one it had longest ago. A room already pinned today is skipped, so
-# a re-run is safe. scripts/rooms/daily.ts.
+# Post each open exam circle's question for the slot (migrations 0289, 0304).
+# Three slots a day since 2026-11-30 (owner): 07:00, 13:00 and 19:00 IST. Picks
+# the exam's Most Asked "asked again" questions first, never one the room has
+# had, else the one it had longest ago. A room that already has the slot's
+# question is skipped, so a re-run, or a schedule that fires late, is safe.
+# scripts/rooms/daily.ts, lib/rooms/slots.ts.
 #
-# 01:30 UTC IS 07:00 IST, before students' morning study.
+# 01:30 / 07:30 / 13:30 UTC ARE 07:00 / 13:00 / 19:00 IST.
 #
 # --apply lives HERE and nowhere else, so `npm run rooms:daily` by hand stays
 # a dry run.
@@ -13,6 +15,8 @@ name: Rooms daily question
 on:
   schedule:
     - cron: "30 1 * * *"
+    - cron: "30 7 * * *"
+    - cron: "30 13 * * *"
   workflow_dispatch: # run on demand from the Actions tab
 
 jobs:
@@ -30,7 +34,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Pin the daily questions
+      - name: Post the slot's questions
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

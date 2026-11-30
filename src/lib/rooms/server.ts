@@ -14,6 +14,8 @@ import { checkNickname } from "./nickname";
 import { embeddedName, questionLabel, toMessageView, type RoomMessageRow, type RoomMessageView, type RoomQuestionView } from "./view";
 import type { RoomReportReason } from "./validate";
 import { tallyReactions, type ReactionKey, type ReactionView } from "./reactions";
+import { loadRepeatLinesSafe } from "@/lib/questions/repeatQuery";
+import { loadRoomPctLines } from "./pctServer";
 
 export const ROOM_PAGE = 50;
 
@@ -212,19 +214,27 @@ export async function leaveRoom(db: SupabaseClient, userId: string, slug: string
   if (error) throw new Error(`rooms leave: ${error.message}`);
 }
 
+/**
+ * The question cards of these messages. `insights` adds the two lines under an
+ * answered question (repeat + share right): on the page load and the answer,
+ * never on a poll, which re-reads the pinned question every few seconds.
+ */
 async function loadQuestions(
   db: SupabaseClient,
   userId: string,
-  rows: readonly RoomMessageRow[]
+  rows: readonly RoomMessageRow[],
+  insights: boolean
 ): Promise<Map<number, RoomQuestionView>> {
   const withQ = rows.filter((r) => r.question_id);
   const out = new Map<number, RoomQuestionView>();
   if (withQ.length === 0) return out;
   const qIds = [...new Set(withQ.map((r) => r.question_id as string))];
-  const [qs, opts, answers] = await Promise.all([
+  const [qs, opts, answers, repeats, pcts] = await Promise.all([
     db.from("questions").select("id, text, context, solution, pyq_year, subject:subjects(name), chapter:chapters(name)").in("id", qIds),
     db.from("options").select("id, question_id, label, text, is_correct").in("question_id", qIds).order("label"),
     db.from("exam_room_answers").select("message_id, option_id, correct").eq("user_id", userId).in("message_id", withQ.map((r) => r.id)),
+    insights ? loadRepeatLinesSafe(db, qIds) : null,
+    insights ? loadRoomPctLines(db, qIds) : null,
   ]);
   if (qs.error || opts.error || answers.error) throw new Error(`rooms questions: ${(qs.error ?? opts.error ?? answers.error)!.message}`);
   const qById = new Map((qs.data ?? []).map((q) => [q.id as string, q]));
@@ -253,6 +263,7 @@ async function loadQuestions(
             correct: Boolean(a.correct),
             correctOptionId: options.find((o) => o.is_correct)?.id ?? null,
             solution: (q.solution as string | null) ?? null,
+            ...(insights ? { repeat: repeats?.get(q.id as string) ?? null, pct: pcts?.get(q.id as string) ?? null } : {}),
           }
         : null,
     });
@@ -271,7 +282,7 @@ async function reactionCounts(db: SupabaseClient, userId: string, slug: string, 
   return tallyReactions((data ?? []) as { message_id: number; reaction: string; n: number; mine: boolean }[]);
 }
 
-async function viewsOf(db: SupabaseClient, userId: string, slug: string, rows: RoomMessageRow[]): Promise<RoomMessageView[]> {
+async function viewsOf(db: SupabaseClient, userId: string, slug: string, rows: RoomMessageRow[], insights: boolean): Promise<RoomMessageView[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
   const missingParents = [...new Set(rows.map((r) => r.reply_to).filter((id): id is number => id != null && !ids.includes(id)))];
@@ -280,7 +291,7 @@ async function viewsOf(db: SupabaseClient, userId: string, slug: string, rows: R
     missingParents.length
       ? db.from("exam_room_messages").select("id, display_name, body").in("id", missingParents).is("hidden_at", null)
       : Promise.resolve({ data: [], error: null }),
-    loadQuestions(db, userId, rows),
+    loadQuestions(db, userId, rows, insights),
     reactionCounts(db, userId, slug, rows.filter((r) => r.author_kind !== "system").map((r) => r.id)),
   ]);
   if (vReplies.error) throw new Error(`rooms v replies: ${vReplies.error.message}`);
@@ -331,7 +342,7 @@ export async function loadMessages(
   const pinInPage = pinRow ? rows.some((r) => r.id === pinRow.id) : false;
 
   const [views, polled] = await Promise.all([
-    viewsOf(db, userId, slug, pinRow && !pinInPage ? [...rows, pinRow] : rows),
+    viewsOf(db, userId, slug, pinRow && !pinInPage ? [...rows, pinRow] : rows, !cursor.after),
     reactionIds.length ? reactionCounts(db, userId, slug, reactionIds) : Promise.resolve(null),
   ]);
   const pinned = pinRow ? views.find((v) => v.id === pinRow.id) ?? null : null;
@@ -380,7 +391,7 @@ export async function postMessage(
     .select(MESSAGE_COLUMNS)
     .single();
   if (error) return { dbError: error.message };
-  const [view] = await viewsOf(db, userId, slug, normalise([data]));
+  const [view] = await viewsOf(db, userId, slug, normalise([data]), false);
   return { view };
 }
 
@@ -427,7 +438,7 @@ export async function answerDaily(
     .from("exam_room_answers")
     .upsert({ message_id: messageId, user_id: userId, option_id: optionId, correct: false }, { onConflict: "message_id,user_id", ignoreDuplicates: true });
   if (error) return { dbError: error.message };
-  const q = (await loadQuestions(db, userId, [msg])).get(msg.id);
+  const q = (await loadQuestions(db, userId, [msg], true)).get(msg.id);
   if (!q) throw new Error("rooms answer: question vanished");
   return { question: q };
 }
@@ -468,7 +479,7 @@ export async function postVReply(
     .select(MESSAGE_COLUMNS)
     .single();
   if (error) return { dbError: error.message };
-  const [view] = await viewsOf(db, userId, slug, normalise([data]));
+  const [view] = await viewsOf(db, userId, slug, normalise([data]), false);
   return { view };
 }
 

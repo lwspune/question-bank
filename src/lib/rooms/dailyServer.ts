@@ -6,20 +6,25 @@
  * then its other PUBLIC past-year MCQs, newest sitting first. Only questions a
  * chat card can show whole: an MCQ with options, no figure on the stem or an
  * option. lib/rooms/daily picks one never posted in the room, else the oldest.
- * A room that already has today's (IST) pin is left alone, so a re-run is safe.
+ * Three a day since 2026-11-30 (07:00, 13:00, 19:00 IST, lib/rooms/slots): a
+ * room that already has the current slot's question is left alone, so a
+ * re-run, or a late one, is safe. Within Most Asked and within the rest,
+ * questions already answered often enough come first, so the card can say how
+ * many got them right (lib/rooms/pctLine).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { readInChunks } from "@/lib/supabase/readInChunks";
-import { pickDailyQuestion, standsAlone } from "./daily";
+import { orderCandidates, pickDailyQuestion, standsAlone } from "./daily";
+import { slotStart } from "./slots";
+import { ROOM_PCT_MIN } from "./pctLine";
+import { answerTally } from "./pctServer";
 import { dailyRooms } from "./alert";
 import { roomName } from "./server";
 
 export const DAILY_BODY = "Today's question. Answer first, then discuss.";
 const MAX_STEM = 700;
 const FALLBACK = 300;
-
-const IST_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
 
 export type DailyPlan = { slug: string; questionId: string | null; skipped: string | null };
 
@@ -83,17 +88,27 @@ export async function dailyCandidates(db: SupabaseClient, examId: string): Promi
     .order("pyq_year", { ascending: false, nullsFirst: false })
     .limit(FALLBACK);
   if (rest.error) throw new Error(`rooms daily fallback: ${rest.error.message}`);
-  const ordered = [...new Set([...mostAsked, ...(rest.data ?? []).map((r) => r.id as string)])];
-  const ok = await usable(db, ordered);
-  return ordered.filter((id) => ok.has(id));
+  const restIds = (rest.data ?? []).map((r) => r.id as string);
+  const ok = await usable(db, [...new Set([...mostAsked, ...restIds])]);
+  const usableMostAsked = mostAsked.filter((id) => ok.has(id));
+  const usableRest = restIds.filter((id) => ok.has(id));
+  const tally = await answerTally(db, [...usableMostAsked, ...usableRest]);
+  const withData = new Set([...tally].filter(([, t]) => t.answered >= ROOM_PCT_MIN).map(([id]) => id));
+  return orderCandidates(usableMostAsked, usableRest, withData);
 }
 
-/** Which question one room gets today, or why none. Writes nothing. */
+/** Which question one room gets in the slot running at `now`, or why none. Writes nothing. */
 export async function planRoom(db: SupabaseClient, slug: string, now: Date): Promise<DailyPlan> {
-  const pin = await db.from("exam_room_messages").select("created_at").eq("exam_slug", slug).eq("pinned", true).maybeSingle();
-  if (pin.data && IST_DAY.format(new Date(pin.data.created_at as string)) === IST_DAY.format(now)) {
-    return { slug, questionId: null, skipped: "already pinned today" };
-  }
+  const since = slotStart(now).toISOString();
+  const inSlot = await db
+    .from("exam_room_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("exam_slug", slug)
+    .eq("author_kind", "team")
+    .not("question_id", "is", null)
+    .gte("created_at", since);
+  if (inSlot.error) throw new Error(`rooms daily slot: ${inSlot.error.message}`);
+  if ((inSlot.count ?? 0) > 0) return { slug, questionId: null, skipped: "already has this slot's question" };
   const examId = await examIdOf(db, slug);
   if (!examId) return { slug, questionId: null, skipped: "exam not found" };
   const candidates = await dailyCandidates(db, examId);
@@ -138,27 +153,30 @@ export async function ensureRoom(db: SupabaseClient, slug: string): Promise<void
 }
 
 /**
- * Pin a question unless the room already has today's (migration 0291: checked
- * under a lock in the database, so a join racing the morning run, or two joins
- * at once, never pin twice). The message id, or null when one was already there.
+ * Pin a question unless the room already has the slot's (migrations 0291,
+ * 0304: checked under a lock in the database, so a join racing the cron, or
+ * two joins at once, never post twice). The message id, or null when one was
+ * already there.
  */
-export async function pinDailyIfMissing(db: SupabaseClient, slug: string, questionId: string): Promise<number | null> {
+export async function pinDailyIfMissing(db: SupabaseClient, slug: string, questionId: string, now: Date): Promise<number | null> {
   const { data, error } = await db.rpc("post_exam_room_daily_if_missing", {
     p_exam_slug: slug,
     p_question_id: questionId,
     p_body: DAILY_BODY,
+    p_since: slotStart(now).toISOString(),
   });
   if (error) throw new Error(`rooms daily pin ${slug}: ${error.message}`);
   return data == null ? null : Number(data);
 }
 
 /**
- * A room's first student joined after the morning run (owner, 2026-11-26): give
- * the room today's question now, not tomorrow. Skips a room already pinned today.
+ * A student joined a room with no question in the current slot (owner,
+ * 2026-11-26): give it one now, not at the next slot. Skips a room that has
+ * the slot's question.
  */
 export async function pinTodayIfMissing(db: SupabaseClient, slug: string, now: Date): Promise<number | null> {
   const plan = await planRoom(db, slug, now);
-  return plan.questionId ? pinDailyIfMissing(db, slug, plan.questionId) : null;
+  return plan.questionId ? pinDailyIfMissing(db, slug, plan.questionId, now) : null;
 }
 
 /** The team's swap: replaces the room's pin even when it is today's. */
