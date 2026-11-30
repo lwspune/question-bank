@@ -106,5 +106,7 @@ describe("myQuestionTools", () => {
     const out = await save.run({ question_id: A });
     expect(out).toContain("You have saved 100 questions.");
     expect(out).toContain("/pricing");
+    // Either www pass lifts it (the Practice Pass covers every online limit), so V names neither.
+    expect(out).not.toMatch(/premium|practice pass/i);
   });
 });

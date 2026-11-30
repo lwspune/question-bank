@@ -171,9 +171,9 @@ Learn lesson for this idea: ${lesson.href} (${lesson.title}). If they got it wro
         if (check.kind === "limit") {
           if (d.onLimit) {
             d.onLimit(check.limit);
-            return `The student has used today's ${check.limit} free answers. Tell them kindly in one short sentence and give no answer or hint. A Premium Pass offer with its price is shown to them under your reply, so give no link and no price; you may say more free answers come tomorrow.`;
+            return `The student has used today's ${check.limit} free answers. Tell them kindly in one short sentence and give no answer or hint. A pass offer with its price is shown to them under your reply, so do not name the pass and give no link and no price; you may say more free answers come tomorrow.`;
           }
-          return `The student has used today's ${check.limit} free answers. Tell them kindly, give no answer or hint, and say the Premium Pass at /pricing gives unlimited answers.`;
+          return `The student has used today's ${check.limit} free answers. Tell them kindly, give no answer or hint, and say a pass at /pricing gives unlimited answers.`;
         }
         d.onExplained(q.id);
         const learn = await learnLine(q);
