@@ -34,6 +34,14 @@ on:
         description: "MEASUREMENT ONLY: blank the notes content out of the built server (notes pages break)"
         type: boolean
         default: false
+      save_build:
+        description: "Save the built output as an artifact (only if no secret value is inside it), so later tests need no new build"
+        type: boolean
+        default: false
+      measure_memory:
+        description: "MEASUREMENT ONLY: run the Worker in the local Workers engine and read one copy's memory"
+        type: boolean
+        default: false
       isolate_probe:
         description: "MEASUREMENT ONLY: deploy with scripts/deploy/trial-entry.mjs (a header that shows whether a copy of the Worker is reused)"
         type: boolean
@@ -247,6 +255,79 @@ jobs:
             echo "::error::The service key's value is in the built output (files above). Not deploying."
             exit 1
           fi
+
+      # Run 11 proved a copy of the Worker is thrown away once it loads the server (Cloudflare's
+      # behaviour past 128 MB a copy). Every further test (lighter page lists, several Workers)
+      # can start from THIS build instead of a new one, which reads production. The repository is
+      # public, so the artifact can be downloaded by other GitHub users: it is saved only when no
+      # setting's secret value is inside it (scripts/deploy/check-build-secrets.mjs).
+      - name: Check the build for secrets, then pack it for saving
+        id: savebuild
+        if: inputs.save_build == true
+        run: |
+          set -o pipefail
+          ex="--exclude=.next/cache --exclude=.open-next/cache --exclude=.next/trace --exclude=.next/trace-build --exclude=.next/diagnostics"
+          if node --max-old-space-size=4096 scripts/deploy/check-build-secrets.mjs "$RUNNER_TEMP/worker-env.json" $ex .next .open-next | tee secrets-check.log; then
+            dir=/mnt/trial
+            if ! { sudo mkdir -p "$dir" && sudo chown "$USER" "$dir"; }; then dir="$RUNNER_TEMP/trial"; mkdir -p "$dir"; fi
+            tar -I 'zstd -T0 -3' -cf "$dir/trial-build.tar.zst" $ex .next .open-next wrangler.jsonc open-next.config.ts
+            ls -la "$dir"
+            echo "dir=$dir" >> "$GITHUB_OUTPUT"
+            echo "saved=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::A secret value is in the built output; the build is NOT saved."
+          fi
+          {
+            echo "### Saved build"
+            echo '```'
+            cat secrets-check.log
+            ls -la /mnt/trial "$RUNNER_TEMP/trial" 2>/dev/null | grep tar || echo "(nothing saved)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the built output
+        if: steps.savebuild.outputs.saved == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial-build
+          path: ${{ steps.savebuild.outputs.dir }}/trial-build.tar.zst
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: warn
+
+      # Cloudflare shows no memory figure for a copy. The same engine run locally does, through
+      # the DevTools protocol (scripts/deploy/measure-worker-memory.mjs). The settings file is
+      # written only for this step, after the build is packed and saved, and removed again.
+      - name: Memory of one copy (local Workers engine)
+        if: inputs.measure_memory == true
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          node scripts/deploy/write-dev-vars.mjs "$RUNNER_TEMP/worker-env.json" .dev.vars
+          OPEN_NEXT_DEPLOY=true WRANGLER_SEND_METRICS=false npx wrangler dev scripts/deploy/trial-entry.mjs --port 8787 --inspector-port 9229 --ip 127.0.0.1 --show-interactive-dev-session=false > dev.log 2>&1 &
+          dp=$!
+          node scripts/deploy/measure-worker-memory.mjs "$RUNNER_TEMP/first-page-profile.json" > memory.md 2> memory.err || true
+          kill $dp 2>/dev/null || true
+          pkill -f workerd 2>/dev/null || true
+          rm -f .dev.vars
+          cat memory.md
+          head -c 800 memory.err
+          echo "--- local engine log (start and error lines):"
+          grep -i -E "error|exception|ready on|listening|warn" dev.log | sed -E 's/[A-Za-z0-9_-]{40,}/[long]/g' | tail -n 25 | cut -c1-300 || true
+          cat memory.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the local settings file
+        if: always()
+        run: rm -f .dev.vars
+
+      - name: Keep the first-page profile
+        if: inputs.measure_memory == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-profile
+          path: ${{ runner.temp }}/first-page-profile.json
+          retention-days: 7
+          if-no-files-found: ignore
 
       # A new account has no workers.dev subdomain, and a deploy to workers.dev fails without one.
       # Read it; register "pyqvault" only if there is none (the address becomes
