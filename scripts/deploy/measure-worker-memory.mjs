@@ -66,16 +66,38 @@ class Cdp {
   }
 }
 
+// Run 46340678320: the first attempt (Node's own WebSocket, the address exactly as listed)
+// failed with no reason given. The listed address may name `localhost` (which can resolve to
+// ::1 while the proxy listens on 127.0.0.1), and wrangler's inspector proxy may check the
+// Origin header. Try each combination with the `ws` library, which reports why one fails.
 async function connect() {
+  const { default: WS } = await import("ws");
   const list = await (await fetch(`${INSPECT}/json`)).json();
+  console.error(`inspector targets: ${list.map((t) => `${t.title ?? t.id} -> ${t.webSocketDebuggerUrl}`).join(" | ")}`);
   const target = list.find((t) => t.webSocketDebuggerUrl);
   if (!target) throw new Error("no inspector target");
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.addEventListener("open", resolve, { once: true });
-    ws.addEventListener("error", () => reject(new Error("inspector connection failed")), { once: true });
-  });
-  return new Cdp(ws);
+  const listed = target.webSocketDebuggerUrl;
+  const pinned = listed.replace("//localhost", `//${new URL(INSPECT).hostname}`);
+  const urls = [...new Set([pinned, listed])];
+  const origins = [undefined, "devtools://devtools", INSPECT];
+  const failures = [];
+  for (const url of urls) {
+    for (const origin of origins) {
+      try {
+        const ws = new WS(url, { headers: origin ? { origin } : {}, handshakeTimeout: 15000 });
+        await new Promise((resolve, reject) => {
+          ws.once("open", resolve);
+          ws.once("unexpected-response", (_req, res) => reject(new Error(`HTTP ${res.statusCode}`)));
+          ws.once("error", (e) => reject(e));
+        });
+        console.error(`inspector connected: ${url} (origin ${origin ?? "none"})`);
+        return new Cdp(ws);
+      } catch (e) {
+        failures.push(`${url} origin ${origin ?? "none"}: ${String(e && e.message)}`);
+      }
+    }
+  }
+  throw new Error("inspector connection failed: " + failures.join(" ; "));
 }
 
 async function heap(cdp, collect) {
