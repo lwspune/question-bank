@@ -365,6 +365,38 @@ Rule from the owner (2026-11-30): the move must not affect SEO. Same addresses, 
 
 Workflow inputs: `deploy`, `stub_notes`, `skip_cache_upload`, `isolate_probe`, `take_down_after`, `save_build`, `measure_memory`.
 
+### B.7 The lab: tests from a saved build, and the fix they found (2026-11-30)
+
+Run 46340678320 saved its built output as the artifact `trial-build` (519 MB, kept 7 days). Before saving, `check-build-secrets.mjs` searched all 66,688 files for the value of each secret setting and found none. `.github/workflows/cf-lab.yml` starts from that saved build, so a lab run needs no new build. It runs on a push to the branch `lab/cf` only; the experiments are in `scripts/deploy/lab-run.sh`.
+
+**Memory of one copy, read in the local Workers engine** (`measure-worker-memory.mjs`):
+
+| Moment | As first built | With the fix below |
+|---|---|---|
+| Worker loaded, no work done | 114.2 MiB | 59.6 MiB |
+| After the first real page | 143.9 MiB | 89.2 MiB |
+| After seven page types | about 220 MiB | 109 to 120 MiB |
+
+The limit is 128 MB. The readings after several pages include memory not yet cleaned up, because the engine does not let a test force a clean-up.
+
+**The cause.** The engine keeps a program's text at one byte a character only while every character is in the basic Western set. A single character outside it makes the engine keep the whole text at two bytes a character. Our 54.6 MiB of code held 496 such characters in 57 million (long dashes, curly quotes, a Hindi character range), so it was held as 109 MiB. The bundler's own "ASCII" setting does not remove them, because it leaves search patterns as written.
+
+**The fix.** `scripts/deploy/asciify-js.mjs` rewrites every such character in the built files as an escape, which means the same thing to the program. It runs after the pack and before the deploy. Afterwards the code holds none.
+
+**On real Cloudflare** (lab run 46346320450, deployed from the saved build, taken down by the run):
+
+| | Before the fix (B.3) | After |
+|---|---|---|
+| Pages one copy served | exactly 1 | 45 and counting, across 8 page types |
+| Time to the first part of the answer | 2 to 4 seconds | middle value about 350 ms from India, about 400 ms from the US |
+| A request that lands on a brand-new copy | every request | some; these take about 2.3 to 3.7 seconds |
+
+Not tested yet: hours of real traffic across hundreds of page types, the real notes content (every run used the blanked build), the stored page cache, and the page-by-page comparison for SEO.
+
+### B.8 Cloudflare as a cache in front of Vercel, sized (2026-11-30)
+
+From the billing export (pace of 21 to 23 November): about $127 to $136 a month, of which $40 is fixed. A cache in front can only reduce the reads of cached pages and the transfer they cause, about $33 a month, and only the repeat reads. Estimated saving: $13 to $24 a month, plus avoiding the jump to the $100 request tier. So it is a side benefit of the DNS move, not a route by itself. The large saving comes from taking the server off Vercel.
+
 ## 10. Next step
 
-Phase 1 is done; Appendix B has what it found. The Worker fits Cloudflare's size and start-up limits once the notes content is out, but the loaded server is over the 128 MB a copy may use, so every request reloads it. Next: measure the loaded server's memory, then try the lightening steps in B.5 from a saved build (no new build, no production read), in the order 1, 2, 3. Phase 2 (notes out of the code) is needed either way and ships on Vercel first.
+Phase 1 is done; Appendix B has what it found. With the notes content out and the escape fix in B.7, the Worker fits Cloudflare's size, start-up and memory limits and answers in about a third of a second. Next, in order: (1) Phase 2 for real, moving the notes content out of the code, shipped on Vercel first; (2) `asciify-js.mjs` as a step of the Cloudflare pipeline; (3) a longer test on the test address with the real content, watching how often a new copy starts; (4) answering cached pages without loading the server, to cut the slow first request of a new copy. Every step is held to the SEO rule in B.5.
