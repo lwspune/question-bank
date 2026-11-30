@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GALLERY_LOADERS } from "@/lib/gallery/galleryIndex.generated";
+import { loadGallerySubject } from "@/lib/gallery/gallerySource";
 
 /**
  * GET /visuals/<subject>/thumbs (2026-11-23): one subject's tile pictures,
@@ -17,9 +17,9 @@ export function generateStaticParams() {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ subjectRoute: string }> }) {
   const { subjectRoute } = await params;
-  const load = GALLERY_LOADERS[subjectRoute];
-  if (!load) return NextResponse.json({ error: "Unknown subject." }, { status: 404 });
-  const { THUMBS } = await load();
+  const data = await loadGallerySubject(subjectRoute);
+  if (!data) return NextResponse.json({ error: "Unknown subject." }, { status: 404 });
+  const { THUMBS } = data;
   return NextResponse.json(THUMBS, {
     headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" },
   });

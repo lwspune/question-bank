@@ -14,7 +14,8 @@ import { describe, it, expect } from "vitest";
 import { renderDiagramMarkup } from "@/lib/ebooks/diagrams";
 import { buildGalleryIndex } from "@/lib/gallery/build";
 import { galleryBuildInputs, gallerySubjectsOf, galleryNavOf } from "@/lib/gallery/buildInputs";
-import { GALLERY_SUBJECTS, GALLERY_LOADERS } from "@/lib/gallery/galleryIndex.generated";
+import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
+import { GALLERY_LOADERS } from "@/lib/gallery/galleryLoaders.generated";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
 import type { VisualizationSlug } from "@/app/notes/_types";
 

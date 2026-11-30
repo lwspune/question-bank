@@ -30,7 +30,10 @@ export const CONTENT_KINDS = {
  * imports are not followed). Pinned by tests/notes-chapter-source.test.ts (the guard's shape, the
  * single importer); proved on a build by scripts/notes/check-build.ts.
  */
-export const DEV_ONLY_FILES: ReadonlySet<string> = new Set(["src/lib/notes/chapterLoaders.generated.ts"]);
+export const DEV_ONLY_FILES: ReadonlySet<string> = new Set([
+  "src/lib/notes/chapterLoaders.generated.ts",
+  "src/lib/gallery/galleryLoaders.generated.ts", // the same shape: src/lib/gallery/gallerySource.ts (step 4)
+]);
 
 export type ContentKind = keyof typeof CONTENT_KINDS;
 export const KIND_NAMES = Object.keys(CONTENT_KINDS) as ContentKind[];

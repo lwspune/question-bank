@@ -71,9 +71,10 @@ scripts/mh-ssc-10-text/data/*.mcq-blind.json
 # already lists it among the paths a change to which cannot affect a build.
 generated-papers/
 
-# Notes content as data files, written by `npm run notes:content-files` from the .ts source
-# (src/lib/notes/contentFiles.ts). 784 files, ~33 MB; the build writes them fresh each time.
-generated/notes-content/
+# Content as data files, written by `npm run notes:content-files` (which `npm run build` runs):
+# generated/notes-content/ (784 chapters, ~33 MB; src/lib/notes/contentFiles.ts) and
+# generated/gallery-content/ (27 Visuals subjects, ~6 MB; src/lib/gallery/gallerySource.ts).
+/generated/
 
 # Teaching-plan rendered outputs — regenerable from the JSON via build-docx.py
 teaching-plan/*.docx

@@ -14,11 +14,18 @@ import { entriesReaching, type ReadFile } from "./importGraph";
 import { DEV_ONLY_FILES } from "./notesContentReach";
 
 export const CHAPTER_SOURCE = "src/lib/notes/chapterSource.ts";
+/** The Visuals gallery's reader of generated/gallery-content/ (step 4, 2026-11-30). */
+export const GALLERY_SOURCE = "src/lib/gallery/gallerySource.ts";
 
-/** The route files whose value imports reach chapterSource.ts (development-only files are leaves). */
-export function routesReadingContentFiles(entries: readonly string[], read: ReadFile): string[] {
+/** The route files whose value imports reach `source` (development-only files are leaves). */
+export function routesReading(entries: readonly string[], read: ReadFile, source: string): string[] {
   const leafRead: ReadFile = (f) => (DEV_ONLY_FILES.has(f) ? (read(f) === null ? null : "") : read(f));
-  return entriesReaching(entries, leafRead, (f) => f === CHAPTER_SOURCE, { valueOnly: true });
+  return entriesReaching(entries, leafRead, (f) => f === source, { valueOnly: true });
+}
+
+/** The route files whose value imports reach chapterSource.ts. */
+export function routesReadingContentFiles(entries: readonly string[], read: ReadFile): string[] {
+  return routesReading(entries, read, CHAPTER_SOURCE);
 }
 
 /**

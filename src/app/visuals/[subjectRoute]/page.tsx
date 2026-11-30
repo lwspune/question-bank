@@ -4,7 +4,8 @@ import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getExamBySlug } from "@/lib/exam/examContext";
-import { GALLERY_LOADERS, GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
+import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
+import { loadGallerySubject } from "@/lib/gallery/gallerySource";
 import { loadPracticeByConcept } from "@/lib/gallery/practice";
 import GalleryView from "./GalleryView";
 
@@ -42,10 +43,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function GallerySubjectPage({ params }: Params) {
   const { subjectRoute } = await params;
   const subject = GALLERY_SUBJECTS.find((x) => x.subjectRoute === subjectRoute);
-  const load = GALLERY_LOADERS[subjectRoute];
-  if (!subject || !load) notFound();
+  const data = subject ? await loadGallerySubject(subjectRoute) : null;
+  if (!subject || !data) notFound();
 
-  const { VISUALS } = await load();
+  const { VISUALS } = data;
   // Best effort: without them a visual simply offers no practice button.
   const practice = await loadPracticeByConcept(createSupabaseAnonClient(), VISUALS).catch((e) => {
     console.error("gallery practice read failed", e instanceof Error ? e.message : e);

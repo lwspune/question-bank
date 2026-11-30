@@ -26,23 +26,22 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 /** Every chapter's file text, by file name, and the manifest. Throws if two chapters share a file. */
 export function buildContentFiles(chapters: readonly ChapterForFiles[]): { files: Map<string, string>; manifest: ContentManifest } {
   const files = new Map<string, string>();
-  const entries: [string, { bytes: number; sha256: string }][] = [];
   for (const c of chapters) {
     const name = contentFileName(c.subjectRoute, c.chapterSlug);
     if (files.has(name)) throw new Error(`notes content ${name}: two chapters would write it twice`);
-    const text = serializeChapterContent({ chapter: c.chapter, notes: c.notes });
-    files.set(name, text);
-    entries.push([name, { bytes: Buffer.byteLength(text), sha256: sha256(text) }]);
+    files.set(name, serializeChapterContent({ chapter: c.chapter, notes: c.notes }));
   }
-  entries.sort((a, b) => a[0].localeCompare(b[0]));
   return {
     files,
-    manifest: {
-      about: "Written by `npm run notes:content-files` from src/lib/notes/chapters.ts. Do not edit. Why: src/lib/notes/contentFiles.ts.",
-      count: entries.length,
-      files: Object.fromEntries(entries),
-    },
+    manifest: manifestOf(files, "Written by `npm run notes:content-files` from src/lib/notes/chapters.ts. Do not edit. Why: src/lib/notes/contentFiles.ts."),
   };
+}
+
+/** The manifest of a set of files: each name with its size and sha256, sorted by name. */
+export function manifestOf(files: ReadonlyMap<string, string>, about: string): ContentManifest {
+  const entries = [...files].map(([name, text]): [string, { bytes: number; sha256: string }] => [name, { bytes: Buffer.byteLength(text), sha256: sha256(text) }]);
+  entries.sort((a, b) => a[0].localeCompare(b[0]));
+  return { about, count: entries.length, files: Object.fromEntries(entries) };
 }
 
 /** What is wrong with the files on disk against a manifest, sorted; empty when they match. */
