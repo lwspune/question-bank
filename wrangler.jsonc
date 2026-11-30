@@ -7,7 +7,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pyqvault",
-  "main": ".open-next/worker.js",
+  // OpenNext's Worker (.open-next/worker.js) behind one guard: /_content/* is never served to
+  // the public (scripts/deploy/worker-entry.mjs).
+  "main": "scripts/deploy/worker-entry.mjs",
   "compatibility_date": "2026-11-01",
   // nodejs_compat: Node APIs (Buffer, crypto, process.env) that Next and supabase-js use.
   // global_fetch_strictly_public: a fetch to our own hostname goes out to the internet, never
@@ -25,14 +27,24 @@
   // the logs instead.
   "upload_source_maps": false,
   // Plain settings, part of the deploy (not secrets). HOST_PLATFORM makes readCountry trust
-  // Cloudflare's cf-ipcountry header instead of Vercel's (src/lib/acquisition/country.ts).
+  // Cloudflare's cf-ipcountry header instead of Vercel's (src/lib/acquisition/country.ts), and
+  // the content reader read the ASSETS binding instead of a disk (src/lib/notes/contentRead.ts).
   "vars": {
     "HOST_PLATFORM": "cloudflare"
   },
   "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // The notes and gallery content files sit under /_content/ (copied in after the pack,
+    // scripts/deploy/cloudflare-content-assets.ts) for the server to read through ASSETS.
+    // Running the Worker first for them is what lets its entry refuse them to the public;
+    // otherwise Cloudflare serves a static asset before the Worker runs.
+    "run_worker_first": ["/_content/*"],
+    // OpenNext's build demands both once any path runs the Worker first (ensureAssetsConfig):
+    // Next serves public files only at their exact path. public/ holds no .html files.
+    "html_handling": "none",
+    "not_found_handling": "none"
   },
   // Live logs in the dashboard and through `wrangler tail` (Workers Paid includes 20M a month).
   "observability": {

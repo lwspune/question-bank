@@ -10,8 +10,9 @@
 // and answers /__isolate itself, WITHOUT loading the server, as the control: a copy that has
 // only answered /__isolate is small. If its `n` climbs across requests while a real page always
 // arrives with n=1 and a new id, the server's weight is what ends each copy.
-import inner from "../../.open-next/worker.js";
-export * from "../../.open-next/worker.js";
+// Wraps the real entry, so the probe keeps /_content/* private too.
+import inner from "./worker-entry.mjs";
+export * from "./worker-entry.mjs";
 
 let id = "";
 let born = 0;

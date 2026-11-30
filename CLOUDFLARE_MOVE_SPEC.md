@@ -358,12 +358,14 @@ Rule from the owner (2026-11-30): the move must not affect SEO. Same addresses, 
 |---|---|
 | `scripts/deploy/mem-watchdog.sh` | stops a build step before the machine runs out of memory, and names the process |
 | `scripts/deploy/worker-breakdown.mjs` | what fills the Worker, from the adapter's build map |
-| `scripts/deploy/stub-notes-content.mjs` | measurement only: blanks the notes content out of a built server |
+| `scripts/deploy/worker-entry.mjs` | the Worker entry: OpenNext's Worker with a guard that keeps `/_content/*` private (Phase 2 step 5; the blanking script `stub-notes-content.mjs` went with it) |
+| `scripts/deploy/cloudflare-content-assets.ts` | copies the notes and gallery content files into the static assets under `_content/`, each checked against its manifest |
+| `scripts/deploy/asciify-js.mjs` | writes every character above 127 in the built code as an escape (B.7) |
 | `scripts/deploy/trial-entry.mjs` | measurement only: shows whether a copy of the Worker is reused |
 | `scripts/deploy/check-build-secrets.mjs` | refuses to save a build that holds a secret setting's value |
 | `scripts/deploy/measure-worker-memory.mjs` | reads one copy's memory and a processor profile from the local Workers engine |
 
-Workflow inputs: `deploy`, `stub_notes`, `skip_cache_upload`, `isolate_probe`, `take_down_after`, `save_build`, `measure_memory`.
+Workflow inputs: `deploy`, `skip_cache_upload`, `isolate_probe`, `take_down_after`, `save_build`, `measure_memory`.
 
 ### B.7 The lab: tests from a saved build, and the fix they found (2026-11-30)
 

@@ -30,10 +30,6 @@ on:
         description: "Deploy to workers.dev after building (off = build, measure and stop)"
         type: boolean
         default: false
-      stub_notes:
-        description: "MEASUREMENT ONLY: blank the notes content out of the built server (notes pages break)"
-        type: boolean
-        default: false
       save_build:
         description: "Save the built output as an artifact (only if no secret value is inside it), so later tests need no new build"
         type: boolean
@@ -138,16 +134,6 @@ jobs:
           trap 'kill $wd 2>/dev/null || true' EXIT
           /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npm run build -- --webpack 2>&1 | tee next-build.log
 
-      # MEASUREMENT ONLY (2026-11-30). Cloudflare's limit is 64 MiB uncompressed and a 1 second
-      # start. Run 8's Worker was 117.6 MB, about 47 MB of it notes content. Before Phase 2 moves
-      # that content out of the code for real, this replaces each built content module with an
-      # empty stand-in, so the run can measure the size and the start-up time Phase 2 would give.
-      # Notes pages do not work on a Worker built this way.
-      - name: Blank the notes content (measurement only)
-        if: inputs.stub_notes == true
-        run: |
-          node --max-old-space-size=6144 scripts/deploy/stub-notes-content.mjs .next/server .next/standalone/.next/server | tee stub.log
-
       # Run 3 (46270751853): the pack step's own node process grew to 14.2 GB in ~80 s and the
       # watchdog stopped it. The runner has 16 GB RAM + 4 GB swap; add 20 GB of swap so the pack
       # can finish (slower) and the trial gets its Worker size. Put on the disk with most room.
@@ -180,8 +166,27 @@ jobs:
           trap 'kill $wd 2>/dev/null || true' EXIT
           /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/worker-env.json" npx opennextjs-cloudflare build --skipNextBuild 2>&1 | tee pack.log
 
-      # The trial's first pass mark: the Worker's size against Cloudflare's limit (10 MiB
-      # compressed on Workers Paid). A dry run bundles exactly what deploy would upload.
+      # Phase 2 (2026-11-30): the notes and gallery content is no longer in the server's code. The
+      # build wrote it to generated/ (npm run build runs notes:content-files first); on Cloudflare
+      # it ships as static assets under /_content/, read through the ASSETS binding
+      # (src/lib/notes/contentRead.ts) and refused to the public by scripts/deploy/worker-entry.mjs.
+      # Every file is checked against its manifest; any mismatch stops the run here.
+      - name: Content files into the Worker's static assets
+        run: |
+          set -o pipefail
+          npx tsx scripts/deploy/cloudflare-content-assets.ts | tee content-assets.log
+
+      # Lab run 46344218628: one character above code point 255 makes V8 hold a script's WHOLE
+      # text at two bytes a character, and one copy of the Worker used 114 MiB before any work
+      # (Cloudflare allows 128 MB a copy). Written as \uXXXX escapes it held 59.6 MiB
+      # (CLOUDFLARE_MOVE_SPEC.md Appendix B). Static assets are skipped (not JavaScript run here).
+      - name: Escape characters above 127 in the Worker's code
+        run: |
+          set -o pipefail
+          node --max-old-space-size=6144 scripts/deploy/asciify-js.mjs .open-next | tail -n 1 | tee asciify.log
+
+      # The Worker's size against Cloudflare's limit (64 MiB uncompressed on Workers Paid; the
+      # gzip limit went 2026-09-04). A dry run bundles exactly what deploy would upload.
       - name: Worker size
         if: always()
         continue-on-error: true
@@ -194,10 +199,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/maps"
           gzip -c .open-next/server-functions/default/handler.mjs.meta.json > "$RUNNER_TEMP/maps/server-bundle-meta.json.gz" || true
           gzip -c "$RUNNER_TEMP/meta.json" > "$RUNNER_TEMP/maps/worker-meta.json.gz" || true
-          if [ -f stub.log ]; then
-            echo "Content modules still in the packed server (expect 0):"
-            node --max-old-space-size=6144 scripts/deploy/stub-notes-content.mjs .open-next/server-functions/default/.next/server --dry | tee stub-after.log
-          fi
           echo "Inlined manifests (what load-manifest carries):"
           find .open-next/server-functions/default/.next \( -name '*-manifest.json' -o -name 'required-server-files.json' -o -name 'prefetch-hints.json' \) -printf '%s %p\n' | sort -rn | head -n 12
           find .open-next/server-functions/default/.next -name '*_client-reference-manifest.js' -printf '%s\n' | awk '{s+=$1; n++} END {printf "client-reference manifests: %d files, %.1f MB before sharing\n", n, s/1e6}'
@@ -208,7 +209,8 @@ jobs:
             echo "### Worker size"
             echo '```'
             grep -E "Total Upload|gzip" size.log || echo "(no size line found)"
-            cat stub.log stub-after.log 2>/dev/null
+            cat content-assets.log asciify.log 2>/dev/null
+            echo "Notes teaching text left in the server's code (expect 0): $(grep -rlF 'oneLineDefinition:"' .open-next/server-functions 2>/dev/null | wc -l) files"
             echo '```'
             for f in next-build pack; do
               echo "$f: peak memory $(grep -h 'Maximum resident' $f.log 2>/dev/null || echo 'not logged'); time $(grep -h 'Elapsed (wall clock)' $f.log 2>/dev/null || echo 'not logged'); lowest free $(grep -h '\[mem\]' $f.log 2>/dev/null | tail -n 1 | grep -oE 'lowest so far [0-9]+ MB' || echo 'not logged')"
@@ -390,12 +392,22 @@ jobs:
           {
             echo "### Page check ($base)"
             echo '```'
-            for p in /robots.txt / /browse /mock /pricing /questions /question-papers /guide /notes /notes/nda; do
+            for p in /robots.txt / /browse /mock /pricing /questions /question-papers /guide /notes /notes/nda \
+                     /notes/nda-maths/statistics/dispersion /notes/cbse-12-physics/electrostatic-potential-and-capacitance \
+                     /visuals /visuals/cds-maths /formula; do
               for n in 1 2; do
                 curl -s -o "$RUNNER_TEMP/body.html" -D "$RUNNER_TEMP/head.txt" -w "%{http_code} %{time_total}s %{size_download}B" --max-time 60 "$base$p" > "$RUNNER_TEMP/line.txt" || true
                 robots=$(grep -i '^x-robots-tag' "$RUNNER_TEMP/head.txt" | tr -d '\r' | head -n 1)
                 echo "$p #$n: $(cat "$RUNNER_TEMP/line.txt") ${robots:-no x-robots-tag}"
               done
+            done
+            # The notes page must carry its teaching text, read from /_content through ASSETS.
+            n=$(curl -s --max-time 60 "$base/notes/nda-maths/statistics/dispersion" | grep -oi 'standard deviation' | wc -l)
+            echo "dispersion page mentions 'standard deviation' $n times (live site: 7)"
+            echo "The content files must NOT be public (each expect 404):"
+            for p in /_content/notes/nda-maths/statistics.json /_content/gallery/cds-maths.json /%5Fcontent/notes/nda-maths/statistics.json \
+                     /_CONTENT/notes/nda-maths/statistics.json //_content/notes/nda-maths/statistics.json /_content/notes/_manifest.json; do
+              echo "  $p -> $(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base$p")"
             done
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
