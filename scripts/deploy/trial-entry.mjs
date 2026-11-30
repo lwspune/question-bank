@@ -41,14 +41,15 @@ const worker = {
     const started = Date.now();
     const url = new URL(request.url);
     if (url.pathname === "/__isolate") {
-      return new Response(stamp(0) + "\n", {
+      return new Response(`${stamp(0)};colo=${request.cf?.colo ?? "?"}\n`, {
         headers: { "content-type": "text/plain", "x-robots-tag": "noindex, nofollow", "cache-control": "no-store" },
       });
     }
     pages++;
     const res = await inner.fetch(request, env, ctx);
     const out = new Response(res.body, res);
-    out.headers.set("x-isolate", stamp(Date.now() - started));
+    // colo: the Cloudflare data centre that ran this copy (lab experiment 5: where placement put it).
+    out.headers.set("x-isolate", `${stamp(Date.now() - started)};colo=${request.cf?.colo ?? "?"}`);
     return out;
   },
 };
