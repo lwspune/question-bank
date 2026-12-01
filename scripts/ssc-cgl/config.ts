@@ -720,6 +720,8 @@ export const HELD: Record<string, number[]> = {
   "chsl-t1-2024-07-09-s1": [56],
   // CHSL 10 Jul 2024 Q72 and Q75: the question line under each chart is washed out entirely.
   "chsl-t1-2024-07-10-s1": [72, 75],
+  // CGL 1 Oct 2026 S3 Q15: odd-one-out by shape, but SSC's print draws three of the four shapes as blank boxes.
+  "t1-2026-10-01-s3": [15],
 };
 
 // gitignored: page images, geometry, reading sheets. SSC_CGL_OUT moves it (a

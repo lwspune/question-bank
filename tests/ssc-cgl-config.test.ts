@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG, DAYS, EXAMS, LAYOUTS, SECTION_SUBJECTS, SHIFTS, SUBJECTS, layoutOf, sectionSubjects, shiftSections, subjectFor, renderFiles, tcsFiles, tierOf } from "../scripts/ssc-cgl/config";
+import { CATALOG, DAYS, EXAMS, HELD, LAYOUTS, SECTION_SUBJECTS, SHIFTS, SUBJECTS, layoutOf, sectionSubjects, shiftSections, subjectFor, renderFiles, tcsFiles, tierOf } from "../scripts/ssc-cgl/config";
 
 describe("SSC CGL sections and subjects", () => {
   it("maps each Tier I part to its subjects, General Awareness split CDS-style plus Static GK", () => {
@@ -127,6 +127,10 @@ describe("SSC CGL 2026 Tier I (Prepp's print, one file per shift)", () => {
     expect(Object.keys(SHIFTS).filter((s) => s.startsWith("t1-2026-")).length).toBe(29);
     expect(DAYS["t1-2026-09-30"].present).toEqual([2, 3]);
     expect(Object.keys(SHIFTS)).not.toContain("t1-2026-09-30-s1");
+  });
+
+  it("holds back the 2026 questions SSC's print leaves unanswerable", () => {
+    expect(HELD["t1-2026-10-01-s3"]).toEqual([15]); // three of the four shapes print as blank boxes
   });
 
   it("leaves out the days Prepp hosts only as its own TYPED copy (not a source)", () => {
