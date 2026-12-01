@@ -185,7 +185,7 @@ function SiblingLinks({ siblings }: { siblings: ChapterLanding[] }) {
  */
 function MoreQuestions({ links }: { links: { href: string; text: string }[] }) {
   return (
-    <details className="group mt-10">
+    <details id="more-questions" className="group mt-10 scroll-mt-20">
       <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
         More questions with full solutions ({links.length})
         <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
