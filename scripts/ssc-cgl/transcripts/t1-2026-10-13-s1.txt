@@ -1,0 +1,1729 @@
+SSC CGL 2026 Tier I, 13 October 2026, Shift 1. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Blood Relations
+subtopic: Spoken Relation Chains
+difficulty: EASY
+answer: D
+blind: C
+note: our blind answer read A as male (the usual reading, giving Uncle); SSC's key takes A's gender as unknown, since a female A would be B's mother herself. The bank carries SSC's answer
+stem:
+A says: "B is the son of my father's only daughter." How is A related to B?
+A: Father
+B: Cousin
+C: Uncle
+D: Cannot be determined
+solution:
+"My father's only daughter" is either A herself (if A is female) or A's sister (if A is male). The statement does not give A's gender.
+
+If A is female, B is A's son and A is B's mother; if A is male, B is the son of A's sister and A is B's uncle. With two possible relations, the answer cannot be determined.
+
+=== 2
+chapter: Series
+subtopic: Number Series
+difficulty: EASY
+answer: B
+stem:
+Which of the following numbers will replace the question mark (?) in the given series?
+5, 31, 161, 811, ?
+A: 3450
+B: 4061
+C: 3870
+D: 4456
+solution:
+Each term is 5 times the previous term plus 6: \(5 \times 5 + 6 = 31\), \(31 \times 5 + 6 = 161\), \(161 \times 5 + 6 = 811\).
+
+Next term: \(811 \times 5 + 6 = 4055 + 6 = 4061\).
+
+=== 3
+chapter: Alphabet and Number Tests
+subtopic: Letter Position and Alphabet Test
+difficulty: EASY
+answer: B
+stem:
+If in the word KEYBOARD the first and second letters are interchanged, in the same way the third and fourth, fifth and sixth and so on are interchanged, then what will be the 3rd letter from the right?
+A: D
+B: O
+C: A
+D: Y
+solution:
+KE YB OA RD become EK BY AO DR, giving EKBYAODR.
+
+From the right: R (1st), D (2nd), O (3rd). The 3rd letter from the right is O.
+
+=== 4
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: B
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 3 | 10 | 27 |
+|---|---|---|
+| 6 | 8 | 42 |
+| 7 | 9 | ? |
+A: 42
+B: 56
+C: 64
+D: 70
+solution:
+In each row, third number = first \(\times\) second \(-\) first.
+
+Row 1: \(3 \times 10 - 3 = 27\). Row 2: \(6 \times 8 - 6 = 42\).
+
+Row 3: \(7 \times 9 - 7 = 63 - 7 = 56\).
+
+=== 5
+chapter: Blood Relations
+subtopic: Spoken Relation Chains
+difficulty: MODERATE
+answer: B
+blind: A
+flawed: yes
+note: The father of the wife's only brother is the man's father-in-law, whose grandsons can be the man's son (through his daughter) or the brother's son (the man's nephew); "only grandson" does not say which, so Son and Nephew are both defensible. Son is taken as the intended route through the man's own wife. SSC's key takes Nephew, the grandson through the brother; the bank carries SSC's answer.
+notice: The person could be the man's son or his nephew, so two options can be defended. The answer shown follows SSC's answer key.
+stem:
+Pointing to a portrait, a man says, "The person in the portrait is the only grandson of the father of my wife's only brother." If the man has no siblings, how is the person in the portrait related to the man?
+A: Son
+B: Nephew
+C: Cousin
+D: Father
+solution:
+The father of the man's wife's only brother is the wife's father, the man's father-in-law.
+
+A son of the man and his wife would also be a grandson of the father-in-law, which is why "Son" can be argued too.
+
+The grandson through the father-in-law's only son (the wife's brother) is the son of the man's brother-in-law, that is, the man's nephew. So the person in the portrait is the man's nephew.
+
+=== 6
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: B
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 30 | 60 | 50 |
+|---|---|---|
+| 18 | 45 | 35 |
+| 12 | 25 | 20 |
+| 24 | 40 | ? |
+A: 25
+B: 35
+C: 45
+D: 55
+solution:
+In each column, fourth number = first \(-\) second \(+\) third.
+
+Column 1: \(30 - 18 + 12 = 24\). Column 2: \(60 - 45 + 25 = 40\).
+
+Column 3: \(50 - 35 + 20 = 35\).
+
+=== 7
+chapter: Blood Relations
+subtopic: Direct Relations
+difficulty: EASY
+answer: A
+stem:
+A is the male child of C. C and Q are sisters. Z is the mother of Q. P is the son of Z. Based on the given information, which of the following options is correct?
+A: P is the maternal uncle of A.
+B: A and P are cousins.
+C: P is the brother of A.
+D: A is the paternal uncle of P.
+solution:
+Z is the mother of Q, and C is Q's sister, so Z is also C's mother. P is the son of Z, so P is the brother of C and Q.
+
+C is A's mother, so P, her brother, is A's maternal uncle.
+
+=== 8
+chapter: Alphabet and Number Tests
+subtopic: Digit Operations
+difficulty: EASY
+answer: A
+stem:
+Roll numbers are assigned such that the middle two digits represent the sum of the first two digits. Identify the invalid roll number.
+A: 381022
+B: 450912
+C: 720955
+D: 661284
+solution:
+381022: \(3 + 8 = 11\), but the middle digits are 10, so it is invalid.
+
+450912: \(4 + 5 = 9\), middle 09. 720955: \(7 + 2 = 9\), middle 09. 661284: \(6 + 6 = 12\), middle 12. These are valid.
+
+=== 9
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+DEP, ZFL, VGH, ?
+A: RHD
+B: RGD
+C: RHC
+D: RHE
+solution:
+First letters: D, Z, V, each 4 places back, so next is R.
+
+Second letters: E, F, G, each 1 place forward, so next is H.
+
+Third letters: P, L, H, each 4 places back, so next is D. The answer is RHD.
+
+=== 10
+chapter: Classification
+subtopic: Number Pairs
+difficulty: EASY
+answer: D
+stem:
+Select the odd number pair from the given alternatives.
+A: 45, 2070
+B: 38, 1482
+C: 24, 600
+D: 17, 308
+solution:
+In each pair the second number is \(n \times (n + 1)\): \(45 \times 46 = 2070\), \(38 \times 39 = 1482\), \(24 \times 25 = 600\).
+
+But \(17 \times 18 = 306\), not 308, so 17, 308 is the odd pair.
+
+=== 11
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: D
+stem:
+Read the question carefully and choose the most appropriate option.
+You are a school teacher. Two parents are arguing during a parent-teacher meeting and their disagreement is affecting the overall atmosphere. What would you do?
+A: Ask both parents to leave immediately without hearing their concerns.
+B: Ignore the argument and continue the meeting as usual instead.
+C: End the meeting early and postpone all discussions indefinitely later.
+D: Listen to both sides calmly and help resolve the disagreement.
+solution:
+Listening to both sides calmly and helping them settle the disagreement restores the atmosphere and keeps the meeting useful.
+
+Sending them away unheard (A) is dismissive, ignoring the argument (B) lets it spoil the meeting, and ending the meeting (C) helps no one.
+
+=== 12
+chapter: Analogy
+subtopic: Letter, Word and Number Analogies
+difficulty: EASY
+answer: D
+stem:
+Choose the best alternative.
+
+\(\Diamond\)1 : \(\blacklozenge\)3 :: \(\circ\)2 : ?
+A: \(\blacklozenge\)4
+B: \(\bullet\)5
+C: \(\blacklozenge\)6
+D: \(\bullet\)6
+solution:
+The hollow shape becomes the same shape filled: a hollow diamond becomes a filled diamond, so a hollow circle becomes a filled circle.
+
+The number is multiplied by 3: \(1 \times 3 = 3\), so \(2 \times 3 = 6\). The answer is a filled circle with 6.
+
+=== 13
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: D
+stem:
+**If L means '\(\div\)', M means '\(\times\)', N means '+', and O means '-', which of the following statement(s) is/are NOT correct?**
+**Statement I:** 40 L 8 N 10 M 2 = 25
+**Statement II:** 15 M 3 O 10 L 5 = 43
+A: Only I
+B: Only II
+C: Both I and II
+D: Neither I nor II
+solution:
+Statement I: \(40 \div 8 + 10 \times 2 = 5 + 20 = 25\). Correct.
+
+Statement II: \(15 \times 3 - 10 \div 5 = 45 - 2 = 43\). Correct.
+
+Both statements are correct, so neither is NOT correct.
+
+=== 14
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: EASY
+answer: D
+stem:
+What should come in place of the question mark (?) in the following analogy?
+
+A2C5E : B3D6F :: G8I11K : ?
+A: H10J12L
+B: I9J12L
+C: H9K12L
+D: H9J12L
+solution:
+Every letter moves one place forward and every number increases by 1: A2C5E becomes B3D6F.
+
+So G8I11K becomes H9J12L.
+
+=== 15
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: A
+stem:
+In the given question, a few statements have been given followed by conclusions based on them. Consider the statements to be true and answer which of the given conclusions logically follow the statement.
+
+Statements
+1. Every nation that respects rights is democratic.
+2. No authoritarian regime respects rights.
+3. Country Z is not democratic.
+
+Conclusions
+I. Country Z does not respect rights.
+II. Country Z is an authoritarian regime.
+III. Some authoritarian regimes may become democratic.
+IV. All democratic nations respect rights.
+A: Only I follows
+B: Only I and II follow
+C: I and III follow
+D: Only II follows
+solution:
+I: Every nation that respects rights is democratic. Z is not democratic, so Z cannot respect rights. I follows.
+
+II: Not respecting rights does not make Z an authoritarian regime; no statement says every non-democratic nation is authoritarian. II does not follow.
+
+III: The statements say nothing about regimes changing over time. III does not follow.
+
+IV: This reverses statement 1, which is not valid. IV does not follow. Only I follows.
+
+=== 16
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: D
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+The government has increased investment in renewable energy to reduce dependence on fossil fuels.
+**Conclusions:**
+I. Fossil fuels will be completely banned in the near future.
+II. Renewable energy is considered important for the future.
+A: Only Conclusion I follows
+B: Neither conclusion I nor II follows
+C: Both Conclusions I and II follow
+D: Only Conclusion II follows
+solution:
+Raising investment in renewable energy shows that the government considers it important, so II follows.
+
+The aim is to reduce dependence, not to ban fossil fuels completely, so I does not follow.
+
+=== 17
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: D
+stem:
+If '\(\bigstar\)' means +, '\(\blacklozenge\)' means \(-\), '\(\circ\)' means \(\times\), and '\(\triangle\)' means \(\div\), find \([(18 \triangle 6) \blacklozenge 2] \circ [(4 \bigstar 2) \circ 3]\).
+A: 12
+B: 14
+C: 16
+D: 18
+solution:
+Replacing the symbols: \([(18 \div 6) - 2] \times [(4 + 2) \times 3]\).
+
+\(= (3 - 2) \times (6 \times 3) = 1 \times 18 = 18\).
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: B
+stem:
+**Read the given conditions carefully and determine the appropriate outcome for the case provided. If any exception applies, identify the authority to whom the case should be referred.**
+**Criteria for Industrial Safety Certification:**
+(i) Must have 3+ years of field experience.
+(ii) Must have completed a certified safety course.
+**Exceptions:**
+**Exception (A):** If field experience is exactly 2 years and the candidate is a mechanical engineer, refer the case to the Safety Director.
+**Exception (B):** If the candidate meets both criteria (i) and (ii) but has previously failed a safety inspection audit, refer the case to the Internal Audit Committee.
+**Case:** The candidate has 2 years of field experience, is a mechanical engineer, and has completed the certified safety course.
+A: Certification to be approved
+B: Case to be referred to the Safety Director
+C: Application to be rejected
+D: Case to be referred to the Internal Audit Committee
+solution:
+The candidate fails criterion (i) (2 years, not 3+), so the certification cannot be approved directly.
+
+Exception (A) applies: the experience is exactly 2 years and the candidate is a mechanical engineer. So the case goes to the Safety Director.
+
+=== 19
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+In a certain code language, "NUMBER" is written as "NvMcEs" How will "POCKET" be written in the same code language?
+A: PpClEu
+B: PpClEv
+C: PqClEu
+D: PpCmEu
+solution:
+Letters in odd places stay as they are (N, M, E). Letters in even places move one place forward and are written in lower case: U to v, B to c, R to s.
+
+POCKET: P stays, O to p, C stays, K to l, E stays, T to u, giving PpClEu.
+
+=== 20
+chapter: Syllogism
+subtopic: Two-Statement Syllogism
+difficulty: EASY
+answer: B
+stem:
+In the following question two statements are given and these statements are followed by two conclusions. You have to take the given two statements to be true even if they seem to be at variance from commonly known facts. Read the conclusions and then decide which of the given conclusions logically follows from the two given statements.
+**Statements:**
+Some apples are fruits.
+Some fruits are sweet.
+**Conclusions:**
+I. All sweet are fruits.
+II. Some sweet are fruits.
+A: Only conclusion I follows
+B: Only conclusion II follows
+C: Both conclusions I and II follow
+D: Neither conclusion I nor conclusion II follows
+solution:
+"Some fruits are sweet" converts to "Some sweet are fruits", so II follows.
+
+Nothing says every sweet thing is a fruit, so I does not follow.
+
+=== 21
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: EASY
+answer: B
+stem:
+In the following question, three statements are given followed by three conclusions. Consider the statements to be true even if they differ from commonly known facts. Read the conclusions carefully and decide which of the conclusions logically follow from the given statements.
+**Statements:**
+Some mangoes are fruits.
+All fruits are foods.
+No food is a liquid.
+**Conclusions:**
+I. Some mangoes are foods.
+II. All mangoes are foods.
+III. Some foods are not liquids.
+A: Both conclusions I and II follow
+B: Both conclusions I and III follow
+C: All conclusions follow
+D: Both conclusions II and III follow
+solution:
+Some mangoes are fruits and all fruits are foods, so some mangoes are foods. I follows.
+
+Only some mangoes are known to be fruits, so "all mangoes are foods" is not certain. II does not follow.
+
+No food is a liquid, so the foods that exist are not liquids: some foods are not liquids. III follows.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: B
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+The municipal council should provide tax incentives to companies that adopt a four-day workweek to reduce overall energy consumption in office buildings.
+**Assumptions:**
+I. A four-day workweek will lead to a measurable reduction in energy usage in office environments.
+II. Businesses are motivated by financial tax incentives to adjust their operational work schedules.
+A: Only Assumption I is implicit
+B: Both Assumptions I and II are implicit
+C: Only Assumption II is implicit
+D: Neither Assumption I nor II is implicit
+solution:
+The proposal aims to cut energy use through a four-day workweek, so it assumes such a week reduces energy use. I is implicit.
+
+It offers tax incentives to get companies to adopt it, so it assumes incentives move businesses to change their schedules. II is implicit.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: D
+stem:
+A visa-on-arrival is granted only if the traveler holds an eligible-country passport, has a return ticket, and shows funds of at least \$ 500 — unless the traveler already holds a pre-approved e-visa, in which case it is granted regardless of the other conditions.
+
+Traveler: eligible passport, return ticket present, funds shown \$ 300, no e-visa.
+A: Visa granted
+B: Visa granted with a funds bond
+C: Referred to the immigration officer's discretion
+D: Visa denied
+solution:
+The traveler has no e-visa, so all three conditions must be met.
+
+The funds shown (\$ 300) are below the required \$ 500, so the condition fails and the visa is denied. The rule mentions no bond or discretion.
+
+=== 24
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: D
+stem:
+Select the option that is related to the third word in the same way as the second word is related to the first word. (The words must be considered as meaningful English words and must not be related to each other based on the number of letters/number of consonants/vowels in the word.)
+
+Sericulture : Silk :: Apiculture : ?
+A: Leather
+B: Wool
+C: Milk
+D: Honey
+solution:
+Sericulture is the rearing of silkworms to produce silk. Apiculture is the rearing of honeybees, which produces honey.
+
+=== 25
+chapter: Classification
+subtopic: Word Classification
+difficulty: EASY
+answer: D
+stem:
+In each of the following questions, four options have been given, of which three are alike in some way and one is different. Choose the odd one out.
+A: Canberra – Australia
+B: Ottawa – Canada
+C: Washington, D.C. – USA
+D: Istanbul – Turkey
+solution:
+Canberra, Ottawa and Washington, D.C. are the capitals of their countries.
+
+The capital of Turkey is Ankara, not Istanbul, so Istanbul - Turkey is the odd pair.
+
+=== 26
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Infrastructure, Transport and Cultural Schemes
+difficulty: EASY
+answer: B
+stem:
+The "PM Gati Shakti National Master Plan" aims to bring together various infrastructure projects. Which of the following is a primary objective of this initiative?
+A: To promote renewable energy adoption across the country.
+B: To create a unified and integrated infrastructure development framework.
+C: To enhance digital connectivity in rural areas.
+D: To boost agricultural productivity through better irrigation facilities.
+solution:
+PM Gati Shakti (launched October 2021) is a GIS-based digital platform that brings 16 ministries, including Railways and Roads, together for integrated planning and coordinated execution of infrastructure projects for multimodal connectivity. Its aim is a unified, integrated infrastructure framework, not renewable energy, rural digital connectivity or irrigation.
+
+=== 27
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: EASY
+answer: B
+stem:
+The "concept of 'One Nation, One Ration Card'" is aimed at ensuring food security for migrant workers and their families. Which of the following technologies or systems is primarily used to facilitate the seamless implementation of this initiative across the country?
+A: Blockchain technology for tracking foodgrain distribution.
+B: Biometric authentication through Aadhaar for beneficiary identification.
+C: Satellite imagery for monitoring the movement of ration trucks.
+D: Mobile applications for online registration of beneficiaries.
+solution:
+Under One Nation, One Ration Card a beneficiary can draw ration from any fair price shop in the country. This portability works because ration cards are seeded with Aadhaar and the beneficiary is verified biometrically on an electronic Point of Sale (ePoS) device at the shop.
+
+=== 28
+subject: Static GK
+chapter: Sports and Games
+subtopic: Indian Sportspersons and Medal Firsts
+difficulty: EASY
+answer: A
+stem:
+Who became the first Indian fencer to qualify for the Olympics?
+A: Bhavani Devi
+B: Mary Kom
+C: Dipa Karmakar
+D: Anshu Malik
+solution:
+C. A. Bhavani Devi of Tamil Nadu became the first Indian fencer to qualify for the Olympics, competing in sabre at Tokyo 2020. Mary Kom is a boxer, Dipa Karmakar a gymnast and Anshu Malik a wrestler.
+
+=== 29
+subject: History
+chapter: Medieval India
+subtopic: Medieval Literature and Texts
+difficulty: HARD
+answer: B
+stem:
+Which ancient Indian treatise extensively details the rules and strategies of traditional wrestling, known as Malla-yuddha?
+A: Arthashastra
+B: Manasollasa
+C: Agni Purana
+D: Vishnu Purana
+solution:
+The Manasollasa (also called Abhilashitartha Chintamani), the 12th-century encyclopaedic text of the Western Chalukya king Someshvara III, describes Malla-yuddha in detail: the classes of wrestlers, their training, diet and techniques. The Arthashastra deals with statecraft, and the Agni and Vishnu Puranas are religious texts.
+
+=== 30
+subject: Static GK
+chapter: Sports and Games
+subtopic: Cricket Rules, Terms and World Cups
+difficulty: EASY
+answer: A
+stem:
+In which city was the final of the 2011 Cricket World Cup contested?
+A: Mumbai
+B: Delhi
+C: Kolkata
+D: Chennai
+solution:
+The 2011 ICC Cricket World Cup final was played on 2 April 2011 at the Wankhede Stadium, Mumbai, where India beat Sri Lanka by six wickets.
+
+=== 31
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: MODERATE
+answer: D
+stem:
+During the first Five-Year Plan, which of the following most accurately represents the trade balance scenario?
+A: India consistently maintained a trade surplus driven by robust export performance
+B: Trade data is unavailable for this period
+C: The trade balance remained neutral, with exports and imports being roughly equal
+D: India generally experienced trade deficits due to large-scale imports for industrialization
+solution:
+In the early plan years India's exports (jute, tea, cotton textiles) were small and slow-growing, while imports of food grains, capital goods and machinery for development were large. India therefore ran trade deficits, financed largely by drawing down its sterling balances and by foreign aid. So there was no surplus and no balance, and trade data for the period exists.
+
+=== 32
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: D
+stem:
+What does the Bharatiya Nagarik Suraksha Sanhita (BNSS), prescribe regarding “mercy petitions” in death sentence cases?
+A: No mercy petitions allowed post-trial
+B: The President alone decides without input from states
+C: Multiple petitions allowed across jurisdictions
+D: Clear timelines for filing and disposal
+solution:
+Section 472 of the BNSS, 2023 sets time limits for mercy petitions in death sentence cases: the convict files with the Governor within 30 days of being told the Supreme Court's appeal is dismissed, and with the President within 60 days of the Governor's rejection; the State and Central governments must send their comments within set periods. So it lays down clear timelines. Mercy petitions remain allowed, the State's views are sought, and there is no provision for petitions across jurisdictions.
+
+=== 33
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: International Organizations and Multilateral Bodies
+difficulty: MODERATE
+answer: C
+stem:
+Who was elected as the President of the Inter-Parliamentary Union (IPU) in 2023?
+A: Duarte Pacheco
+B: Shirin Chaudhry
+C: Tulia Ackson
+D: Om Birla
+solution:
+Tulia Ackson, Speaker of the National Assembly of Tanzania, was elected President of the IPU at its 147th Assembly in Luanda, Angola, in October 2023. She succeeded Duarte Pacheco of Portugal (President 2020-2023). Om Birla is the Speaker of the Lok Sabha.
+
+=== 34
+subject: History
+chapter: Ancient India
+subtopic: Ancient Indian Literature and Inscriptions
+difficulty: EASY
+answer: C
+stem:
+Who among the following is the author of the Sanskrit play Mudrarakshasa?
+A: Kalidasa
+B: Banabhatta
+C: Vishakadatta
+D: Brihatratha
+solution:
+Mudrarakshasa, a political drama about Chanakya and Chandragupta Maurya's rise, was written by Vishakhadatta (Gupta period), who also wrote Devichandraguptam. Kalidasa wrote Abhijnanashakuntalam, Banabhatta wrote Harshacharita and Kadambari, and Brihadratha was the last Maurya king.
+
+=== 35
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Population, Census and Urbanisation
+difficulty: MODERATE
+answer: C
+stem:
+The rapid growth phase of the Indian Population was lying between which of the following time periods?
+A: 1901-1921
+B: 1921-1951
+C: 1951-1981
+D: 1981-2001
+solution:
+India's population growth falls into four phases: 1901-1921 stagnant or stationary, 1921-1951 steady growth, 1951-1981 rapid high growth (the population explosion, as death rates fell fast while birth rates stayed high), and 1981 onwards high growth with definite signs of slowing down.
+
+=== 36
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: MODERATE
+answer: B
+stem:
+Which legislative authority was granted under the Regulating Act of 1773?
+A: Only the Court of Directors could issue laws.
+B: Governor General and Council could make rules for Fort William.
+C: Civil regulations could only be passed by the British Parliament.
+D: Military laws required Crown approval.
+solution:
+The Regulating Act of 1773 empowered the Governor-General and his Council to make rules, ordinances and regulations for the good order and civil government of the settlement at Fort William (Bengal), registered with the Supreme Court. This was the first grant of legislative power to the Company's government in India.
+
+=== 37
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Judiciary — Supreme Court and High Courts
+difficulty: MODERATE
+answer: C
+stem:
+Which Article of the Indian Constitution prohibits Parliament from discussing the conduct of a Supreme Court or High Court judge in the discharge of their duties?
+A: Article 119
+B: Article 120
+C: Article 121
+D: Article 122
+solution:
+Article 121 bars any discussion in Parliament on the conduct of a judge of the Supreme Court or a High Court in the discharge of duties, except on a motion for the judge's removal. Article 119 deals with regulation by law of financial business, Article 120 with the language used in Parliament, and Article 122 bars courts from inquiring into proceedings of Parliament.
+
+=== 38
+subject: Physics
+chapter: Laws of Motion and Forces
+subtopic: Types of Forces
+difficulty: EASY
+answer: C
+stem:
+**Fill in the blank:**
+Kinetic friction is generally _______ than the maximum static friction.
+A: greater
+B: equal
+C: less
+D: unrelated
+solution:
+The coefficient of kinetic friction is usually smaller than the coefficient of static friction, so once a body starts sliding the friction on it drops below the maximum (limiting) static friction. That is why it takes more force to start pushing a box than to keep it moving.
+
+=== 39
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: EASY
+answer: B
+stem:
+The 2025 International Booker Prize winner Banu Mushtaq wrote her original work in which language?
+A: Malayalam
+B: Kannada
+C: Telugu
+D: Marathi
+solution:
+Banu Mushtaq won the 2025 International Booker Prize for "Heart Lamp", a collection of short stories she wrote in Kannada, translated into English by Deepa Bhasthi. It was the first Kannada book to win the prize.
+
+=== 40
+subject: History
+chapter: Ancient India
+subtopic: Harappan and Indus Valley Civilization
+difficulty: MODERATE
+answer: D
+stem:
+What distinguishes the Harappan bronze female figurine from the steatite statue?
+A: She wears detailed garments.
+B: She lacks any body jewellery.
+C: She has short hair fillets.
+D: She is largely unclad.
+solution:
+The bronze "Dancing Girl" of Mohenjo-daro is nude apart from her ornaments: a necklace and a large number of bangles covering one arm. The steatite "Priest-King" bust, by contrast, wears a trefoil-patterned shawl and a fillet band on the head. So she is largely unclad, while A, B and C describe the steatite figure or are wrong (she wears plenty of jewellery).
+
+=== 41
+subject: Geography
+chapter: World and Human Geography
+subtopic: World Political Geography — Countries, Borders and Regions
+difficulty: MODERATE
+answer: C
+stem:
+Among the following Indian Ocean island nations, which is located closest to the African coast?
+A: Mauritius
+B: Maldives
+C: Seychelles
+D: Sri Lanka
+solution:
+Seychelles lies about 1,300 to 1,500 km east of the coast of Kenya and Tanzania. Mauritius is about 2,000 km off the south-east coast of Africa (east of Madagascar), while the Maldives and Sri Lanka lie off southern India, far from Africa.
+
+=== 42
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: HARD
+answer: B
+stem:
+A Judicial Magistrate of First Class (JMFC) sentences an accused to three years’ imprisonment (the maximum within his sentencing power) and a fine of ₹50,000. In default of payment of the fine, the court further directs that the accused shall undergo one year of imprisonment. Which of the following is most accurate under the Bharatiya Nagarik Suraksha Sanhita, 2023 in India?
+A: Valid, because default imprisonment is separate from substantive punishment.
+B: Invalid, because default imprisonment cannot exceed one-fourth of substantive imprisonment competence.
+C: Invalid, because a Magistrate First Class cannot award imprisonment once maximum substantive imprisonment is imposed.
+D: Valid only if approved by the Sessions Court.
+solution:
+Under BNSS Section 23 a JMFC can award up to 3 years' imprisonment and a fine up to ₹50,000. Section 24 lets a Magistrate add imprisonment in default of fine, even on top of the maximum substantive term (so C is wrong), but where imprisonment is part of the substantive sentence, the default term cannot exceed one-fourth of the imprisonment the Magistrate is competent to award for the offence.
+
+One-fourth of 3 years = 9 months, so a default term of one year exceeds the limit and is invalid. No Sessions Court approval is involved.
+
+=== 43
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Federal Structure — States, UTs and Finance
+difficulty: MODERATE
+answer: D
+stem:
+Under Article 3 of the Constitution of India, what is the time period within which the President must refer a Bill affecting the area, boundaries, or name of a State to the concerned State Legislature for its views?
+A: A constitutionally fixed period of six months
+B: A period specified by Parliament
+C: One session of the state legislature
+D: Such a period as the president may specify
+solution:
+The proviso to Article 3 says such a Bill is referred by the President to the State Legislature for expressing its views "within such period as may be specified in the reference or within such further period as the President may allow". So the President fixes the period; the Constitution sets no fixed term, and the State's views are not binding.
+
+=== 44
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: A
+stem:
+Under the economic reforms introduced since 1991, which of the following pairs of Central Public Sector Enterprises (CPSEs) has been granted Maharatna status?
+A: Indian Oil Corporation Limited and Steel Authority of India Limited
+B: Hindustan Aeronautics Limited and Mahanagar Telephone Nigam Limited
+C: Bharat Sanchar Nigam Limited and Airports Authority of India
+D: Tourism Corporation Limited and Mahanagar Telephone Nigam Limited
+solution:
+Indian Oil Corporation and SAIL were among the first CPSEs given Maharatna status when the category was created in 2009-10 (with NTPC, ONGC, Coal India). HAL is a Navratna, while MTNL, BSNL and the Airports Authority of India hold no Maharatna status.
+
+=== 45
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: B
+stem:
+Which of the following was the primary stabilisation measures taken under the New Economic Policy (NEP) of 1991?
+A: Long-term measures to improve efficiency
+B: Short-term measures to control inflation
+C: Measures to increase international competitiveness
+D: Measures to remove rigidities in the economy
+solution:
+The NEP of 1991 had two groups of measures. Stabilisation measures were short-term, meant to correct the balance of payments crisis and bring inflation under control. Structural reform measures were long-term, meant to improve efficiency, raise international competitiveness and remove rigidities in the economy, which is what A, C and D describe.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Poverty, Unemployment and Human Development
+difficulty: EASY
+answer: D
+stem:
+Which dimension of Human Development Index (HDI) is most directly linked with longevity?
+A: Knowledge
+B: Income
+C: Employment
+D: Health
+solution:
+The HDI has three dimensions: a long and healthy life (health, measured by life expectancy at birth), knowledge (years of schooling) and a decent standard of living (GNI per capita). Longevity is the health dimension. Employment is not an HDI dimension.
+
+=== 47
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Poverty, Unemployment and Human Development
+difficulty: EASY
+answer: A
+stem:
+In the calculation of the Human Development Index (HDI), purchasing power parity (PPP) is primarily used to:
+A: Compare income levels across countries after accounting for differences in the cost of living
+B: Compare unemployment levels across countries after accounting for differences in labour-force participation
+C: Compare population growth rates across countries after accounting for differences in demographic trends
+D: Compare literacy levels across countries after accounting for differences in educational systems
+solution:
+The income dimension of the HDI uses GNI per capita in PPP dollars. PPP converts incomes at rates that equalise the purchasing power of currencies, so incomes can be compared across countries after allowing for differences in the cost of living.
+
+=== 48
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: MODERATE
+answer: C
+stem:
+What primary mandate was given to the Planning Commission of India upon its establishment in March 1950?
+A: Conducting national demographic census surveys
+B: Managing direct foreign investment flows
+C: Formulating balanced national resource utilization
+D: Operating basic and heavy industries
+solution:
+The resolution of 15 March 1950 set up the Planning Commission to assess the country's material, capital and human resources and to formulate a Plan for their most effective and balanced utilisation. The census is the Registrar General's work, FDI is handled by ministries and the RBI, and industries are run by enterprises, not the Commission.
+
+=== 49
+subject: History
+chapter: Modern India
+subtopic: 19th Century Social and Religious Reform
+difficulty: MODERATE
+answer: B
+stem:
+The Hindu Widows’ Remarriage Act was passed during the tenure of which Governor-General of India?
+A: Lord Cornwallis
+B: Lord Canning
+C: Lord William Bentinck
+D: Lord Ripon
+solution:
+The Hindu Widows' Remarriage Act was enacted on 26 July 1856, after Lord Canning had taken over as Governor-General (February 1856). It was drafted under Lord Dalhousie following Ishwar Chandra Vidyasagar's campaign. Bentinck abolished Sati (1829), Cornwallis brought the Permanent Settlement (1793) and Ripon came in 1880.
+
+=== 50
+subject: Biology
+chapter: Human Physiology
+subtopic: Immune System — Antibody Production
+difficulty: EASY
+answer: B
+stem:
+A vaccine may introduce weakened or inactive microbes, or parts of them, into the body. What is the main purpose of vaccination?
+A: Increase blood pressure
+B: Develop immunity against a specific disease
+C: Destroy red blood cells
+D: Temporarily stop digestion
+solution:
+A vaccine's weakened or killed microbes (or their antigens) make the immune system produce antibodies and memory cells without causing the disease. If the real pathogen later enters, the body responds quickly, so vaccination gives active immunity against that specific disease.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: C
+stem:
+The base of a right prism is a rhombus with diagonals 8 cm and 10 cm. The height of the prism is 12 cm. Find the volume.
+A: 384 \(\text{cm}^3\)
+B: 420 \(\text{cm}^3\)
+C: 480 \(\text{cm}^3\)
+D: 540 \(\text{cm}^3\)
+solution:
+Base area of the rhombus \(= \frac{1}{2} \times 8 \times 10 = 40\ \text{cm}^2\).
+
+Volume \(= 40 \times 12 = 480\ \text{cm}^3\).
+
+Check: the rhombus is half of an \(8 \times 10\) rectangle, so the prism is half of an \(8 \times 10 \times 12 = 960\ \text{cm}^3\) cuboid, which is 480.
+
+=== 52
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: C
+stem:
+In a triangle, the centroid divides each median in the ratio 2:1. What is the distance between the centroid and the incenter in an equilateral triangle?
+A: Equal to the altitude
+B: Half the altitude
+C: Zero
+D: One-third of the altitude
+solution:
+In an equilateral triangle each median is also the angle bisector, the altitude and the perpendicular bisector, so the centroid, incentre, circumcentre and orthocentre are the same point.
+
+So the distance between the centroid and the incentre is zero.
+
+Check: both lie on every median at \(\frac{1}{3}\) of the altitude from the base (inradius \(= \frac{h}{3}\), centroid at \(\frac{h}{3}\) from the base), so they coincide.
+
+=== 53
+chapter: Number System
+subtopic: Perfect Squares, Cubes and Difference of Squares
+difficulty: EASY
+answer: B
+stem:
+What is the smallest number that is a perfect square and is also divisible by 6, 15, and 20?
+A: 700
+B: 900
+C: 600
+D: 800
+solution:
+LCM of 6, 15 and 20 \(= 60 = 2^2 \times 3 \times 5\).
+
+To make it a perfect square, multiply by \(3 \times 5 = 15\): \(60 \times 15 = 900 = 30^2\).
+
+Check: \(900 \div 6 = 150\), \(900 \div 15 = 60\), \(900 \div 20 = 45\); and 600, 700, 800 are not perfect squares.
+
+=== 54
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: A
+stem:
+A and B started a business by investing capital in the ratio 5 : 3. At the end of 6 months, C joined them with an investment equal to the average of A and B. If the profit at the end of the year is ₹18,000, find C's share.
+A: ₹3,600
+B: ₹4,200
+C: ₹5,000
+D: ₹6,100
+solution:
+Take A = 5 and B = 3; C invests \(\frac{5 + 3}{2} = 4\).
+
+Capital-months: A \(= 5 \times 12 = 60\), B \(= 3 \times 12 = 36\), C \(= 4 \times 6 = 24\). Total \(= 120\).
+
+C's share \(= \frac{24}{120} \times 18000\) = ₹3,600.
+
+Check: A gets ₹9,000 and B ₹5,400; \(9000 + 5400 + 3600 = 18000\).
+
+=== 55
+chapter: Simple and Compound Interest
+subtopic: Compound Interest
+difficulty: EASY
+answer: D
+stem:
+An amount of ₹5,000 is invested at 12% compound interest. What will be the amount after 2 years?
+A: ₹5972
+B: ₹6172
+C: ₹6072
+D: ₹6272
+solution:
+Amount \(= 5000 \times (1.12)^2 = 5000 \times 1.2544\) = ₹6272.
+
+Check year by year: after year 1, \(5000 + 600 = 5600\); after year 2, \(5600 + 672 = 6272\).
+
+=== 56
+chapter: Mensuration 2D
+subtopic: Areas of Triangles
+difficulty: MODERATE
+answer: A
+stem:
+A large room has an area of \(24\sqrt{3}\ \text{m}^2\). It is to be covered with regular hexagonal tiles of side 20 cm. How many full tiles are required to cover the area (ignoring gaps)?
+A: 400 tiles
+B: 435 tiles
+C: 390 tiles
+D: 455 tiles
+solution:
+A regular hexagon is six equilateral triangles, so its area is \(\frac{3\sqrt{3}}{2}a^2\).
+
+With \(a = 20\ \text{cm} = 0.2\ \text{m}\): tile area \(= \frac{3\sqrt{3}}{2} \times 0.04 = 0.06\sqrt{3}\ \text{m}^2\).
+
+Number of tiles \(= \frac{24\sqrt{3}}{0.06\sqrt{3}} = 400\).
+
+Check in \(\text{cm}^2\): tile \(= 600\sqrt{3}\), room \(= 240000\sqrt{3}\), and \(240000 \div 600 = 400\).
+
+=== 57
+chapter: Mensuration 3D
+subtopic: Cones
+difficulty: MODERATE
+answer: C
+stem:
+A cone-shaped tank has a radius of 5 cm and a slant height of 14 cm. If the cost of painting is ₹18 per \(\text{cm}^2\), find the approximate cost to paint the tank.(\(\pi = 3.14\))
+A: ₹6,000
+B: ₹6,369
+C: ₹5,369
+D: ₹5,400
+solution:
+Painting the whole tank means its total surface: \(\pi r(l + r) = 3.14 \times 5 \times (14 + 5) = 3.14 \times 95 = 298.3\ \text{cm}^2\).
+
+Cost \(= 298.3 \times 18 = 5369.4\), about ₹5,369.
+
+Check: curved surface \(= 3.14 \times 5 \times 14 = 219.8\) and base \(= 3.14 \times 25 = 78.5\); \(219.8 + 78.5 = 298.3\). The curved surface alone would cost about ₹3,956, which is not an option.
+
+=== 58
+chapter: Mensuration 2D
+subtopic: Sector Area
+difficulty: EASY
+answer: D
+stem:
+If the area of a quadrant of a circle is \(16\pi\ \text{cm}^2\), find the radius of the circle.
+A: 4 cm
+B: 3 cm
+C: 7 cm
+D: 8 cm
+solution:
+Quadrant area \(= \frac{\pi r^2}{4} = 16\pi\), so \(r^2 = 64\) and \(r = 8\) cm.
+
+Check: \(\frac{\pi \times 64}{4} = 16\pi\).
+
+=== 59
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: MODERATE
+answer: D
+stem:
+An article is sold at 20% profit. If its cost price and selling price are both reduced by ₹100, the profit would be 4% more. Find the original cost price.
+A: ₹200
+B: ₹400
+C: ₹800
+D: ₹600
+solution:
+Let CP = x, so SP = 1.2x and the profit is 0.2x. Reducing both prices by ₹100 keeps the profit at 0.2x, and the new profit percent is \(20 + 4 = 24\%\).
+
+\(\frac{0.2x}{x - 100} = 0.24\), so \(0.2x = 0.24x - 24\) and \(x = 600\).
+
+Check: CP ₹600, SP ₹720; new CP ₹500, new SP ₹620, profit \(\frac{120}{500} = 24\%\).
+
+=== 60
+chapter: Percentage, Profit and Loss
+subtopic: Faulty Weights and Article Counts
+difficulty: MODERATE
+answer: B
+stem:
+By selling 45 apples for ₹160, a vendor loses 20%. How many apples should he sell for ₹112 to gain 20% in the entire transaction?
+A: 24
+B: 21
+C: 26
+D: 28
+solution:
+At a 20% loss, the cost of 45 apples \(= \frac{160}{0.8}\) = ₹200, so one apple costs \(\frac{200}{45}\) = ₹\(\frac{40}{9}\).
+
+For a 20% gain on ₹112, the cost of the apples sold \(= \frac{112}{1.2}\) = ₹\(\frac{280}{3}\).
+
+Number of apples \(= \frac{280}{3} \div \frac{40}{9} = \frac{280 \times 9}{3 \times 40} = 21\).
+
+Check: 21 apples cost \(21 \times \frac{40}{9} = \frac{280}{3}\), about ₹93.33, and \(93.33 \times 1.2 = 112\).
+
+=== 61
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: MODERATE
+answer: D
+stem:
+A man standing on a tower sees a train approaching. The angle of depression changes from \(30^\circ\) to \(60^\circ\) in 14 minutes. Find the time taken by the train to reach the base of the tower.
+A: 6 minutes
+B: 10 minutes
+C: 9 minutes
+D: 7 minutes
+solution:
+Let the height be h. At \(30^\circ\) the train is \(h\sqrt{3}\) from the base; at \(60^\circ\) it is \(\frac{h}{\sqrt{3}}\).
+
+Distance covered in 14 minutes \(= h\sqrt{3} - \frac{h}{\sqrt{3}} = \frac{2h}{\sqrt{3}}\).
+
+The remaining \(\frac{h}{\sqrt{3}}\) is half of that, so it takes \(\frac{14}{2} = 7\) minutes.
+
+Check with \(h = \sqrt{3}\): distances 3 and 1, so 2 units in 14 minutes, the last 1 unit in 7 minutes.
+
+=== 62
+chapter: Lines, Angles and Polygons
+subtopic: Lines, Angles and Parallels
+difficulty: MODERATE
+answer: C
+stem:
+Angles x and y are supplementary. y is \(40^\circ\) more than one-fourth of its supplementary angle. Find the value of the complement of half of x.
+A: \(22^\circ\)
+B: \(90^\circ\)
+C: \(34^\circ\)
+D: \(45^\circ\)
+solution:
+y's supplementary angle is x, so \(y = \frac{x}{4} + 40\) and \(x + y = 180\).
+
+\(x + \frac{x}{4} + 40 = 180\), so \(\frac{5x}{4} = 140\) and \(x = 112^\circ\) (then \(y = 68^\circ\)).
+
+Half of x \(= 56^\circ\); its complement \(= 90 - 56 = 34^\circ\).
+
+Check: \(\frac{112}{4} + 40 = 68\) and \(112 + 68 = 180\).
+
+=== 63
+chapter: Trigonometric Ratios and Identities
+subtopic: Simplifying and Proving Identities
+difficulty: MODERATE
+answer: A
+stem:
+If \(0^\circ < \theta < 90^\circ\), find the value of\(1 + \sqrt{\frac{\tan\theta + \sin\theta}{\tan\theta - \sin\theta}}\).
+A: \(1 + \text{cosec}\,\theta + \cot\theta\)
+B: \(1 + \text{cosec}\,\theta - \cot\theta\)
+C: \(1 + \sec\theta + \tan\theta\)
+D: \(1 + \sec\theta - \tan\theta\)
+solution:
+\(\tan\theta \pm \sin\theta = \frac{\sin\theta(1 \pm \cos\theta)}{\cos\theta}\), so the fraction is \(\frac{1 + \cos\theta}{1 - \cos\theta} = \frac{(1 + \cos\theta)^2}{1 - \cos^2\theta} = \frac{(1 + \cos\theta)^2}{\sin^2\theta}\).
+
+Its square root \(= \frac{1 + \cos\theta}{\sin\theta} = \text{cosec}\,\theta + \cot\theta\) (positive in the first quadrant).
+
+Value \(= 1 + \text{cosec}\,\theta + \cot\theta\).
+
+Check at \(\theta = 60^\circ\): \(\frac{\sqrt{3} + \frac{\sqrt{3}}{2}}{\sqrt{3} - \frac{\sqrt{3}}{2}} = 3\), root \(\sqrt{3}\); and \(\text{cosec}\,60^\circ + \cot 60^\circ = \frac{2}{\sqrt{3}} + \frac{1}{\sqrt{3}} = \sqrt{3}\).
+
+=== 64
+chapter: Mensuration 3D
+subtopic: Melting and Recasting
+difficulty: EASY
+answer: B
+stem:
+If a solid sphere of radius 9 cm is melted and recast into a cylinder with a base radius of 3 cm, what will be the height of the cylinder?
+A: 102 cm
+B: 108 cm
+C: 254 cm
+D: 274 cm
+solution:
+Volumes are equal: \(\frac{4}{3}\pi \times 9^3 = \pi \times 3^2 \times h\).
+
+\(972 = 9h\), so \(h = 108\) cm.
+
+Check: \(\pi \times 9 \times 108 = 972\pi\) and \(\frac{4}{3} \times 729 = 972\).
+
+=== 65
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: EASY
+answer: B
+stem:
+In triangle ABC, points D and E lie on AB and AC such that DE is parallel to BC. If \(\frac{AD}{DB} = \frac{1}{2}\) and AE = 6 cm, find AC.
+A: 14 cm
+B: 18 cm
+C: 20 cm
+D: 22 cm
+solution:
+By the basic proportionality theorem, \(\frac{AE}{EC} = \frac{AD}{DB} = \frac{1}{2}\), so EC = 12 cm.
+
+AC = AE + EC = 6 + 12 = 18 cm.
+
+Check: \(\frac{AE}{AC} = \frac{AD}{AB} = \frac{1}{3}\), and \(6 \times 3 = 18\).
+
+=== 66
+chapter: Surds, Indices and Simplification
+subtopic: Indices and Square Roots
+difficulty: EASY
+answer: B
+stem:
+The square root of \(1.44 \times 0.81\) is:
+A: 0.98
+B: 1.08
+C: 1.18
+D: 1.28
+solution:
+\(\sqrt{1.44 \times 0.81} = \sqrt{1.44} \times \sqrt{0.81} = 1.2 \times 0.9 = 1.08\).
+
+Check: \(1.44 \times 0.81 = 1.1664\) and \(1.08^2 = 1.1664\).
+
+=== 67
+chapter: Simple and Compound Interest
+subtopic: Simple Interest
+difficulty: MODERATE
+answer: B
+stem:
+A medium-sized furniture manufacturer borrowed a certain amount from a nationalized bank to expand its production unit. The loan was sanctioned at a fixed rate of simple interest. After 8 years, the total amount repaid was ₹7,20,000, which included ₹2,40,000 as interest. Had the company borrowed ₹1,50,000 more at the same rate and for the same duration, determine the total repayment amount.
+A: ₹8,66,000
+B: ₹9,45,000
+C: ₹7,22,000
+D: ₹6,66,000
+solution:
+Principal \(= 720000 - 240000\) = ₹4,80,000. Interest over 8 years is \(\frac{240000}{480000} = \frac{1}{2}\) of the principal (rate 6.25% a year).
+
+New principal \(= 480000 + 150000\) = ₹6,30,000; interest \(= \frac{1}{2} \times 630000\) = ₹3,15,000.
+
+Repayment \(= 630000 + 315000\) = ₹9,45,000.
+
+Check: the amount is 1.5 times the principal, and \(1.5 \times 630000 = 945000\); equally \(720000 + 1.5 \times 150000 = 945000\).
+
+=== 68
+chapter: Time and Work
+subtopic: Pipes and Cisterns
+difficulty: MODERATE
+answer: D
+stem:
+Pipe X can fill a tank in 16 minutes and pipe Y can fill it in in 24 minutes. A drainpipe Z can empty it in x minutes. All the three pipes are opened simultaneously at a particular point of time and after 8 minutes, pipe Z is closed. The tank becomes exactly full 4 minutes later. Find the time taken by pipe Z to empty the entirely filled tank alone.
+A: 25 minutes
+B: 28 minutes
+C: 30 minutes
+D: 32 minutes
+solution:
+X and Y run for \(8 + 4 = 12\) minutes and fill \(12 \times \left(\frac{1}{16} + \frac{1}{24}\right) = 12 \times \frac{5}{48} = \frac{5}{4}\) of the tank.
+
+So Z drained \(\frac{5}{4} - 1 = \frac{1}{4}\) of the tank in 8 minutes, and empties it alone in \(8 \times 4 = 32\) minutes.
+
+Check with a 48-litre tank: X 3 L/min, Y 2 L/min, Z 1.5 L/min. First 8 minutes: \(8 \times 3.5 = 28\) L; next 4 minutes: \(4 \times 5 = 20\) L; total 48 L.
+
+=== 69
+chapter: Time and Work
+subtopic: Working on Alternate Days
+difficulty: HARD
+answer: D
+stem:
+Two drones, Alpha and Beta, are tasked with mapping a large valley. Alpha can map the entire valley alone in 10 hrs of flight, while Beta alone can do that in 15 hours of flight. Alpha's battery lasts for exactly 2 hours of continuous flight, after which it requires 1 hour of recharge. Beta's battery lasts for 3 hours of continuous flight, after which it requires 2 hours of recharge. Both start the mapping at the same time in fully charged condition. How much time will it take to completely map the valley?
+A: 6 hrs
+B: 9 hrs
+C: 7 hrs
+D: 8 hrs
+solution:
+Take the valley as 30 units: Alpha maps 3 units an hour, Beta 2.
+
+Alpha flies in hours 0-2, 3-5, 6-8; Beta flies in hours 0-3, 5-8.
+
+Hour by hour: 0-1 both (5), 1-2 both (10), 2-3 Beta (12), 3-4 Alpha (15), 4-5 Alpha (18), 5-6 Beta (20), 6-7 both (25), 7-8 both (30).
+
+The valley is mapped at 8 hours.
+
+Check by flight hours: in 8 hours Alpha flies 6 hours (18 units) and Beta 6 hours (12 units), total 30.
+
+=== 70
+chapter: Trigonometric Ratios and Identities
+subtopic: Trigonometric Equations
+difficulty: EASY
+answer: C
+stem:
+If \(\cos^2\theta = \frac{1}{2}\) and \(0^\circ \le \theta \le 90^\circ\), how many distinct values of \(\theta\) satisfy this equation?
+A: 2
+B: 3
+C: 1
+D: 6
+solution:
+In \(0^\circ\) to \(90^\circ\), \(\cos\theta \ge 0\), so \(\cos\theta = \frac{1}{\sqrt{2}}\) and \(\theta = 45^\circ\) only.
+
+Check: cosine falls steadily from 1 to 0 on this interval, so it takes the value \(\frac{1}{\sqrt{2}}\) exactly once. One value.
+
+=== 71
+chapter: Trigonometric Ratios and Identities
+subtopic: Complementary and Allied Angles
+difficulty: EASY
+answer: B
+stem:
+Evaluate: \(\tan 42^\circ \tan 48^\circ - \cot 48^\circ \cot 42^\circ\)
+A: 1
+B: 0
+C: 2
+D: \(-1\)
+solution:
+\(\tan 48^\circ = \cot 42^\circ\), so \(\tan 42^\circ \tan 48^\circ = 1\).
+
+Likewise \(\cot 48^\circ = \tan 42^\circ\), so \(\cot 48^\circ \cot 42^\circ = 1\).
+
+Value \(= 1 - 1 = 0\).
+
+Check: \(\tan 42^\circ \approx 0.900\), \(\tan 48^\circ \approx 1.111\); product \(\approx 1\), and the cot product is the reciprocal of it, also 1.
+
+=== 72
+chapter: Algebraic Identities and Simplification
+subtopic: Sums and Products of Three Variables
+difficulty: MODERATE
+answer: B
+stem:
+If \(a + b + c = 17\) and \(ab + bc + ca = 21\), what is the value of \(a^3 + b^3 + c^3 - 3abc\)?
+A: 3100
+B: 3842
+C: 4022
+D: 5032
+solution:
+\(a^2 + b^2 + c^2 = 17^2 - 2 \times 21 = 289 - 42 = 247\).
+
+\(a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca) = 17 \times (247 - 21) = 17 \times 226 = 3842\).
+
+Check with the other form: \((a + b + c)^3 - 3(a + b + c)(ab + bc + ca) = 4913 - 3 \times 17 \times 21 = 4913 - 1071 = 3842\).
+
+=== 73
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: D
+stem:
+If \(a + b = 17\) and \(ab = 60\), then find the value of \((a-b)^4\).
+A: 83521
+B: 28561
+C: 49
+D: 2401
+solution:
+\((a - b)^2 = (a + b)^2 - 4ab = 289 - 240 = 49\).
+
+\((a - b)^4 = 49^2 = 2401\).
+
+Check: a and b are 12 and 5, so \(a - b = \pm 7\) and \(7^4 = 2401\).
+
+=== 74
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: MODERATE
+answer: A
+stem:
+A regular hexagonal prism has a base side length of 5 m and a height of 10 m. A regular hexagonal pyramid with a height of 4 m shares the top base of the prism. Find the total volume of the resulting composite solid.
+A: \(425\sqrt{3}\ \text{m}^3\)
+B: \(424\sqrt{2}\ \text{m}^3\)
+C: \(354\sqrt{2}\ \text{m}^3\)
+D: \(368\sqrt{3}\ \text{m}^3\)
+solution:
+Hexagon area \(= \frac{3\sqrt{3}}{2} \times 5^2 = \frac{75\sqrt{3}}{2}\ \text{m}^2\).
+
+Prism \(= \frac{75\sqrt{3}}{2} \times 10 = 375\sqrt{3}\); pyramid \(= \frac{1}{3} \times \frac{75\sqrt{3}}{2} \times 4 = 50\sqrt{3}\).
+
+Total \(= 425\sqrt{3}\ \text{m}^3\).
+
+Check: the solid has the volume of a prism of height \(10 + \frac{4}{3} = \frac{34}{3}\) on the same base: \(\frac{75\sqrt{3}}{2} \times \frac{34}{3} = 425\sqrt{3}\).
+
+=== 75
+chapter: Algebraic Identities and Simplification
+subtopic: Cubes of a Binomial
+difficulty: MODERATE
+answer: A
+stem:
+If \(a = \sqrt{5 + 2\sqrt{6}}\) and \(b = \sqrt{5 - 2\sqrt{6}}\), evaluate the value of the following expression:
+\(a^6 + b^6\).
+A: 970
+B: 1000
+C: 1030
+D: 940
+solution:
+\(a^2 = 5 + 2\sqrt{6}\), \(b^2 = 5 - 2\sqrt{6}\), so \(a^2 + b^2 = 10\) and \(a^2b^2 = 25 - 24 = 1\).
+
+\(a^6 + b^6 = (a^2 + b^2)^3 - 3a^2b^2(a^2 + b^2) = 1000 - 3 \times 1 \times 10 = 970\).
+
+Check: \(a^6 + b^6 = (5 + 2\sqrt{6})^3 + (5 - 2\sqrt{6})^3 = 2(125 + 3 \times 5 \times 24) = 2(125 + 360) = 970\).
+
+=== 76
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Choose the correct transformation of the sentence into direct speech.
+
+She wondered if she should apply for the scholarship.
+A: She asked, "Do I apply for the scholarship?"
+B: She said, "Should I apply for the scholarship?"
+C: She wondered, "Will I apply for the scholarship?"
+D: She said, "I should apply for the scholarship."
+solution:
+"Wondered if" reports a question, so the direct speech is a question; "she" becomes "I" and the modal "should" stays "should": "Should I apply for the scholarship?" A and C change the modal ("do", "will"), and D turns the question into a statement.
+
+=== 77
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: B
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+The Nobel Prize in Literature
+P. for its powerful storytelling and deep philosophical insights
+Q. was awarded to the renowned author
+R. whose latest novel explores human resilience
+S. in the face of adversity and historical struggles
+A: PRSQ
+B: QRSP
+C: PRQS
+D: QSPR
+solution:
+The subject "The Nobel Prize in Literature" needs its verb: Q "was awarded to the renowned author". R "whose latest novel explores human resilience" describes the author, S "in the face of adversity and historical struggles" completes "resilience", and P "for its powerful storytelling ..." gives the reason, "its" pointing back to the novel: QRSP.
+
+=== 78
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: EASY
+answer: A
+stem:
+People who do not lay out their money carefully, soon come to grief.What does "come to grief" mean?
+A: To experience failure or trouble
+B: To become very rich
+C: To achieve great success
+D: To find unexpected luck
+solution:
+To come to grief is to meet with disaster or fail. People who spend carelessly end up in trouble, so A fits; B, C and D are the opposite of the sense.
+
+=== 79
+chapter: Grammar
+subtopic: One-Word Grammar Blanks
+difficulty: MODERATE
+answer: D
+stem:
+Complete the sentence by choosing a suitable word to fill in the blank.
+
+That she, of all people, _____ the one to criticize others is baffling.
+A: are
+B: be
+C: were
+D: is
+solution:
+The noun clause "That she ... the one to criticize others" states a fact and is the subject of "is baffling". Inside it, the singular subject "she" takes the present indicative "is": "That she, of all people, is the one to criticize others is baffling." "Are" and "were" do not agree with "she", and the bare "be" is not used after a plain "that" clause stating a fact.
+
+=== 80
+chapter: Spotting Errors
+subtopic: Prepositions Fixed by the Word Before
+difficulty: EASY
+answer: B
+stem:
+Identify the word in this sentence that contains an error.
+
+He was accused for cheating in the final exam.
+A: cheating
+B: for
+C: accused
+D: final
+solution:
+"Accuse" takes the preposition "of": "He was accused of cheating in the final exam." So "for" is the error.
+
+=== 81
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: B
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. Many birds migrate seasonally, traveling thousands of kilometers to find suitable breeding or feeding grounds.
+2. Scientists have discovered that birds use a combination of celestial navigation, Earth's magnetic field, and learned landmarks to guide their journeys.
+3. This behavior is often triggered by changes in daylight duration and temperature, signaling the need to relocate.
+4. Some species, such as the Arctic Tern, undertake the longest migration, covering distances between the Arctic and Antarctic.
+5. Understanding bird migration patterns is crucial for conservation efforts, as climate change and habitat destruction pose growing threats.
+A: 2-1-4-3-5
+B: 1-3-2-4-5
+C: 3-4-2-5-1
+D: 3-2-1-5-4
+solution:
+Sentence 1 introduces migration, 3 ("This behavior") explains what triggers it, 2 describes how birds navigate, 4 gives an example of the longest migration, and 5 closes with why understanding migration matters for conservation: 1-3-2-4-5. Options C and D open with 3, whose "This behavior" has nothing to point back to.
+
+=== 82
+chapter: Grammar
+subtopic: Prepositional Idioms and Fixed Phrases
+difficulty: EASY
+answer: D
+stem:
+Improve the sentence by selecting the appropriate preposition from the following options.
+
+We need to plan carefully to stay _____of our competition.
+A: for
+B: in
+C: beyond
+D: ahead
+solution:
+The fixed phrase is "stay ahead of", meaning keep in front of rivals: "We need to plan carefully to stay ahead of our competition." The other words do not form a phrase with "of" here.
+
+=== 83
+chapter: Vocabulary
+subtopic: Word Meaning: Single Words
+difficulty: EASY
+answer: B
+stem:
+Which of the following is the correct definition of the word "protege"?
+A: A mentor or advisor
+B: A young person under the guidance of an older, more experienced person
+C: A person who offers help or support
+D: A competitor or rival
+solution:
+A protege is a person guided and helped by an older, more experienced one. A describes the mentor (the other side of the relationship), C a supporter or patron, and D a rival.
+
+=== 84
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: MODERATE
+answer: A
+stem:
+Select the most appropriate antonym of the given word. **Ignominious**
+A: Honorable
+B: Shameful
+C: Disgraceful
+D: Infamous
+solution:
+Ignominious means deserving or causing public disgrace. Its opposite is honorable; shameful, disgraceful and infamous are all close to its meaning.
+
+=== 85
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: MODERATE
+answer: C
+stem:
+Choose the correct meaning of idiom:
+**To kick against the pricks**
+A: To act with excessive caution
+B: To challenge injustice successfully
+C: To resist futilely against authority
+D: To support power without question
+solution:
+To kick against the pricks (like an ox kicking the goad) is to resist something one cannot change, hurting only oneself: a futile resistance to authority. B adds success, which the idiom denies; A and D are unrelated.
+
+=== 86
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: C
+stem:
+Spot the **correct spelling** of 'the process where particles form clumps or flocs'.
+A: Floculation
+B: Flocullation
+C: Flocculation
+D: Flokkulation
+solution:
+The word is "flocculation": double "c", single "l" (from "floccule").
+
+=== 87
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: MODERATE
+answer: A
+stem:
+Choose the correct **one-word substitute** for: 'Fear of the number thirteen'.
+A: Triskaidekaphobia
+B: Hexakosioihexekontahexaphobia
+C: Pyrophobia
+D: Aichmophobia
+solution:
+Triskaidekaphobia is the fear of the number thirteen (Greek "triskaideka", thirteen). Hexakosioihexekontahexaphobia is fear of the number 666, pyrophobia fear of fire, and aichmophobia fear of sharp or pointed objects.
+
+=== 88
+chapter: Grammar
+subtopic: Fixed Prepositions after Verbs, Adjectives and Nouns
+difficulty: EASY
+answer: B
+stem:
+**Select the correct option:**
+The grant allowed researchers to delve ___ topics previously considered fringe.
+A: onto
+B: into
+C: in
+D: about
+solution:
+"Delve" takes "into": to delve into a subject is to examine it closely. "The grant allowed researchers to delve into topics previously considered fringe."
+
+=== 89
+chapter: Spotting Errors
+subtopic: Tenses and Verb Forms
+difficulty: EASY
+answer: B
+stem:
+**Find the part of the sentence that contains an error:**
+The judge not only dismissed the petition (1)/ but also reprimanding the lawyer (2)/ for misrepresenting facts (3)/ during the cross-examination. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+"Not only ... but also" joins parallel parts, so the verb after "but also" must match "dismissed": "but also reprimanded the lawyer". The error is "reprimanding" in part (2).
+
+=== 90
+chapter: Spotting Errors
+subtopic: Agreement and Pronouns
+difficulty: HARD
+answer: B
+stem:
+**Find the part of the sentence that contains an error:**
+While the director had hoped for clarity, (1)/ what emerged instead were overlapping interpretations (2)/ that undermined the coherence (3)/ of the original draft. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+The subject is the noun clause "what emerged instead", which is singular, so by the rule this question tests the verb should be "was": "what emerged instead was overlapping interpretations". Parts (1), (3) and (4) are correct as printed. (Many usage guides also accept the plural "were" before a plural complement, but no other part has an error, so (2) is the intended answer.)
+
+=== 91
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: A
+stem:
+**Change the following from active to passive:**
+Who wrote this poem?
+A: By whom was this poem written?
+B: By whom is this poem written?
+C: By whom has this poem been written?
+D: By whom was this poem being written?
+solution:
+"Who" becomes "By whom", and the simple past "wrote" becomes "was written": "By whom was this poem written?" B, C and D change the tense.
+
+=== 92
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: A
+stem:
+**Change the following from active to passive:**
+The speaker’s tone conveyed more than the actual words.
+A: More than the actual words were conveyed by the speaker’s tone.
+B: The speaker’s tone has conveyed more than just words.
+C: What was conveyed by the speaker was more than actual words.
+D: The speaker’s tone was conveyed more than the actual words.
+solution:
+The object "more than the actual words" becomes the subject, the simple past "conveyed" becomes "were conveyed", and the doer "the speaker’s tone" follows "by". Only A does this. B stays active and changes the tense, C drops "tone", and D makes the tone the thing conveyed.
+
+=== 93
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: A
+stem:
+**A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.**
+The doctor said that no sooner had the treatment begun than the symptoms improved.
+A: “No sooner had the treatment begun than the symptoms improved,” said the doctor.
+B: “As soon as the treatment began, symptoms improved,” said the doctor.
+C: “No sooner the treatment began, the symptoms improved,” said the doctor.
+D: “The symptoms improved once treatment began,” said the doctor.
+solution:
+A keeps the doctor’s "No sooner had ... than ..." structure and words. C drops the inversion and "than", which is ungrammatical, while B and D rephrase the statement instead of reporting it.
+
+=== 94
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: EASY
+answer: C
+stem:
+**Choose the most appropriate synonym of the underlined word.**
+
+The instructions were \(\underline{\textbf{ambiguous}}\) and caused confusion.
+A: Clear
+B: Certain
+C: Vague
+D: Exact
+solution:
+Ambiguous means open to more than one meaning, unclear; vague is the synonym. Clear, certain and exact are its opposites.
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: B
+stem:
+**In the following question, the first and last parts of the sentence (1 and 6) are given. The rest of the sentence is split into four parts and named A, B, C, and D. These four parts are not given in their proper order. Read the sentence and find out which of the four combinations is correct.**
+
+**1. Modern architects are increasingly**
+A. to combat rising pollution
+B. designing vertical forests that
+C. integrate lush vegetation into
+D. high-rise residential buildings
+**6. and improve the local biodiversity.**
+A: ACDB
+B: BCDA
+C: DACB
+D: BADC
+solution:
+"Modern architects are increasingly" needs a participle: B "designing vertical forests that", then the verb of "that", C "integrate lush vegetation into", whose object is D "high-rise residential buildings", then the purpose A "to combat rising pollution", joined to 6 "and improve the local biodiversity": BCDA.
+
+=== 96
+chapter: Reading Comprehension
+subtopic: RC: Finding the Fact
+difficulty: EASY
+answer: C
+context:
+Read the following passage carefully and answer the questions that follow.
+
+As Dorothy and her companions approached the Emerald City, admiration was tempered by uneasiness. From afar, its towers gleamed like precious stones, creating an impression of extraordinary wealth. At the gate, however, every visitor was compelled to wear green spectacles. The Guardian claimed that the glasses protected the eyes from the city’s dazzling brilliance, but the travellers suspected a subtler purpose: the lenses might manipulate perception and make the city appear more magnificent than it actually was.
+Within the walls, green dominated every aspect of life. Buildings seemed to be made of green marble, emeralds glittered on the walls, citizens wore green garments, and even the goods in the shops conformed to the same carefully maintained colour scheme. The uniformity suggested not merely decoration, but deliberate control over appearances.
+Yet the splendour failed to quiet the travellers’ anxiety. Dorothy wished to return home, the Scarecrow sought intelligence, the Tin Woodman desired a heart, and the Lion longed for courage. Their private deficiencies mattered more than the city’s outward grandeur. Their hopes rested on the mysterious Wizard, although no citizen could clearly describe him. When informed that they would meet him separately, they felt increasingly vulnerable, for they had expected to draw courage from one another’s presence.
+stem:
+What did the compulsory use of green spectacles lead the travellers to suspect?
+A: The city was genuinely too bright for ordinary vision.
+B: Visitors were required to follow local customs unquestioningly.
+C: The Guardian intended to manipulate visitors’ perception of the city.
+D: The Guardian wanted to distinguish citizens from outsiders.
+solution:
+"The travellers suspected a subtler purpose: the lenses might manipulate perception and make the city appear more magnificent than it actually was." That is C. A is the Guardian’s own claim, which they doubted; B and D are not in the passage.
+
+=== 97
+chapter: Reading Comprehension
+subtopic: RC: Words in the Passage
+difficulty: EASY
+answer: B
+context_from: 96
+stem:
+The phrase “admiration was tempered by uneasiness” means that the travellers’ admiration was:
+A: completely replaced by fear.
+B: reduced or restrained by anxiety.
+C: strengthened by uncertainty.
+D: concealed from the citizens.
+solution:
+To temper something is to moderate or soften it, so their admiration was held back by unease, not removed (A), increased (C) or hidden (D): B.
+
+=== 98
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: D
+context_from: 96
+stem:
+What can be inferred from the uniform use of green throughout the city?
+A: Other colours were unavailable to the citizens.
+B: The city depended mainly on the emerald trade.
+C: The city promoted individuality among its citizens.
+D: The uniformity suggested deliberate control over appearances.
+solution:
+The passage says "The uniformity suggested not merely decoration, but deliberate control over appearances", which is D. Nothing supports A or B, and uniformity is the opposite of individuality (C).
+
+=== 99
+chapter: Reading Comprehension
+subtopic: RC: Finding the Fact
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+Why did the travellers feel vulnerable when asked to meet the Wizard separately?
+A: They believed that the Wizard would reject individual requests.
+B: They feared that the Guardian had deceived them.
+C: They would lose the emotional support of their companions.
+D: They had forgotten how to explain their personal needs.
+solution:
+"They felt increasingly vulnerable, for they had expected to draw courage from one another’s presence." Meeting him alone took away that support: C. The other reasons are not given.
+
+=== 100
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: MODERATE
+answer: A
+context_from: 96
+stem:
+Which statement best expresses the central idea of the passage?
+A: External magnificence may conceal uncertainty and manipulation.
+B: Friendship is valuable only in dangerous situations.
+C: Personal desires prevent people from appreciating beauty.
+D: Wealth and authority always produce fear among visitors.
+solution:
+The passage sets the city’s dazzling surface against the green spectacles that may distort perception, the control over appearances, and the travellers’ unresolved anxiety about a Wizard no one can describe: splendour hiding uncertainty and manipulation, option A. B, C and D overstate or narrow single details ("only", "always").
+

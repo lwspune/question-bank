@@ -1,0 +1,1727 @@
+SSC CGL 2026 Tier I, 13 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Dice and Cubes
+subtopic: Cube Nets
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+A cube is formed by folding the given sheet. Which of the following pairs of numbers do not come opposite to each other after a cube is formed?
+A: 59 - 97
+B: 23 - 73
+C: 31 - 59
+D: 89 - 31
+solution:
+The sheet has a column of four squares, 23, 31, 73 and 89 from top to bottom, with 59 to the right of 23 and 97 to the left of 89.
+
+In a column of four, alternate faces are opposite: 23 opposite 73 and 31 opposite 89. The two side flaps (59 and 97) fold onto the two remaining faces, which are opposite each other, so 59 is opposite 97.
+
+Opposite pairs: 23-73, 31-89, 59-97. The pair 31-59 is not opposite (they are adjacent).
+
+=== 2
+chapter: Mirror and Water Images
+subtopic: Figures in a Mirror
+difficulty: MODERATE
+answer: C
+figure: stem+options
+stem:
+Select the CORRECT mirror image of the given combination when the mirror is placed at line MN as shown.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The mirror MN lies horizontally below the figure, so the image is the figure turned upside down (top and bottom swap, left and right stay).
+
+The horizontal line with its flagged stub stays on the right; it moves to the upper part of the diamond, and the stub now rises above the line with its small triangle at the bottom. Option D is wrong because it moves this line to the left.
+
+The zigzag at the top goes to the bottom. In the figure its long end stroke rises towards the right, so in the image it must fall towards the right. Only option C shows this; in A the long stroke still rises to the right, and B has a flagged stub at the bottom instead of a zigzag.
+
+=== 3
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: MODERATE
+answer: A
+figure: stem+options
+stem:
+Which answer figure will complete the pattern in the question figure?
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The top-right quarter is the mirror image of the top-left quarter, and the bottom-left quarter is the top-left quarter turned upside down. So the missing bottom-right quarter is the top-right quarter turned upside down.
+
+Turning the top-right quarter upside down puts the half-shaded circle (open half on the left, black half on the right) in the lower left, the two small rectangles at the top-left corner with the white one on the left and the black one on the right, and the chain of diamonds running from the bottom-right corner, which keeps its black corner triangle.
+
+Option A has all of these. C and D have the small rectangles the other way round (black on the left), and B and C lose the black triangle at the bottom-right corner.
+
+=== 4
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: EASY
+answer: D
+figure: stem+options
+stem:
+Select the image that embeds the following figure.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The given figure is a square.
+
+Option D, a large square divided into four smaller squares, contains it (each small square, and the outer square). The star of lines (A), the triangle (B) and the irregular quadrilateral (C) contain no square.
+
+=== 5
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: A
+stem:
+In a class of 100 students, 60 like tea, 50 like coffee, and 30 like both. How many like only tea?
+A: 30
+B: 40
+C: 45
+D: 35
+solution:
+Only tea = those who like tea - those who like both = 60 - 30 = 30.
+
+Check: only coffee = 50 - 30 = 20, and 30 + 20 + 30 = 80 like at least one drink, which is within 100.
+
+=== 6
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: A
+stem:
+Among 30 students, 18 like Math, 12 like Science, and 6 like both. How many like only Science?
+A: 6
+B: 12
+C: 9
+D: 10
+solution:
+Only Science = those who like Science - those who like both = 12 - 6 = 6.
+
+Check: only Math = 18 - 6 = 12, and 12 + 6 + 6 = 24, which is within 30.
+
+=== 7
+chapter: Arithmetic Reasoning
+subtopic: Calculation and Number Facts
+difficulty: EASY
+answer: D
+stem:
+The sum of even numbers up to 242 is?
+A: 14755
+B: 14423
+C: 14000
+D: 14762
+solution:
+The even numbers 2, 4, ..., 242 are \(2 \times (1 + 2 + \dots + 121)\), so there are 121 of them.
+
+Sum = \(2 \times \frac{121 \times 122}{2} = 121 \times 122 = 14762\).
+
+Check: the sum of an even count of evens must be even, and only 14762 and 14000 are even; \(121 \times 122\) ends in 2, so 14762.
+
+=== 8
+chapter: Series
+subtopic: Number Series
+difficulty: EASY
+answer: B
+stem:
+Find the missing number in the following series:
+9, 9, 12, ?, 35, 59
+A: 18
+B: 20
+C: 22
+D: 28
+solution:
+The differences are \(1^2 - 1, 2^2 - 1, 3^2 - 1, \dots\), that is 0, 3, 8, 15, 24.
+
+9 + 0 = 9, 9 + 3 = 12, 12 + 8 = 20, 20 + 15 = 35, 35 + 24 = 59.
+
+The missing number is 20.
+
+=== 9
+chapter: Order, Ranking and Arrangement
+subtopic: Ranking and Position
+difficulty: EASY
+answer: C
+stem:
+Anil stands 10th from the top and 21st from the bottom. How many students are there in the class?
+A: 31
+B: 29
+C: 30
+D: 28
+solution:
+Total = position from top + position from bottom - 1 = 10 + 21 - 1 = 30.
+
+Check: 9 students are above Anil and 20 below him, so 9 + 1 + 20 = 30.
+
+=== 10
+chapter: Mathematical Operations
+subtopic: Interchanging Two Signs
+difficulty: EASY
+answer: D
+stem:
+**Which two signs should be interchanged to make the given equation correct?**
+\(40 \div 8 \times 5 + 15 - 2 = 30\)
+A: \(\times\) and +
+B: \(\div\) and +
+C: + and -
+D: \(\times\) and -
+solution:
+Interchange \(\times\) and -: \(40 \div 8 - 5 + 15 \times 2 = 5 - 5 + 30 = 30\). Correct.
+
+Check the others: interchanging \(\times\) and + gives \(5 + 75 - 2 = 78\); \(\div\) and + gives \(40 + 8 \times 5 \div 15 - 2\), not a whole number; + and - gives \(25 - 15 + 2 = 12\).
+
+=== 11
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: D
+stem:
+In the following question a statement is given followed by some assumptions. Read the assumptions carefully and choose the appropriate option.
+**Statement:**
+Kindly save a backup of all project files before updating the software.
+**Assumptions:**
+I. Updating the software may affect existing files.
+II. Preserving project files is important.
+A: Only I is implicit.
+B: Only II is implicit.
+C: Neither I nor II is implicit.
+D: Both I and II are implicit.
+solution:
+A backup is advised only because the update might damage or change the existing files, so I is assumed.
+
+Asking for a backup of all project files also assumes that keeping these files safe matters, so II is assumed.
+
+Both I and II are implicit.
+
+=== 12
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: MODERATE
+answer: A
+blind: C
+note: the option glyphs are small and differ only in fine detail; our blind reading picked C, SSC's key A. The bank carries SSC's answer
+figure: stem+options
+stem:
+If a mirror is placed on the line MN, which figure will be the mirror  image of the question figure?
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The question figure is "tw29e5" with a vertical mirror MN on its right. The image reverses the order (5 e 9 2 w t from left to right) and flips every character left to right; nothing turns upside down.
+
+Option B turns the characters upside down, and option D turns the "t" upside down. Of the two that flip each character left to right only, option A is the true mirror image, with every character reversed in place.
+
+=== 13
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: EASY
+answer: B
+figure: stem+options
+stem:
+Complete the pattern in fig. (X) by selecting one of the figures from the four alternatives :
+Figure(X):
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Figure (X) is a grid of 4 rows and 8 columns. Rows 1 and 3 run black square, white square with a right arrow, repeated; rows 2 and 4 run white square with a left arrow, black square, repeated. The missing part is columns 3 to 6 of rows 2 and 3.
+
+Row 2 there: left arrow, black, left arrow, black. Row 3 there: black, right arrow, black, right arrow.
+
+Option B matches. A has a right arrow in its top row, C an upward arrow and D a left arrow in its bottom row.
+
+=== 14
+chapter: Classification
+subtopic: Number Triads and Sets
+difficulty: EASY
+answer: C
+stem:
+Which of the following rows/columns are connected/related with each other in some way?
+| Rows | I | II | III | IV | V |
+|---|---|---|---|---|---|
+| 1 | 21 | 42 | 3 | 15 | 30 |
+| 2 | 18 | 42 | 4 | 20 | 40 |
+| 3 | 24 | 48 | 5 | 25 | 50 |
+| 4 | 27 | 54 | 6 | 30 | 60 |
+| 5 | 30 | 60 | 7 | 35 | 70 |
+A: Columns II, III and V
+B: Columns II, IV and V
+C: Columns III, IV and V
+D: Columns I, III and V
+solution:
+In every row, column IV = 5 \(\times\) column III and column V = 10 \(\times\) column III (for example 3, 15, 30 and 7, 35, 70).
+
+So columns III, IV and V are related.
+
+Column II is not tied to column III (42 goes with both 3 and 4), so options A and B fail, and column I is not tied to column III either (21 goes with 3 but 18 with 4), so D fails.
+
+=== 15
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: A
+stem:
+From a psychological perspective, which type of individual is typically the hardest to manipulate or influence?
+A: Someone who possesses deep self-awareness of their own motives and values.
+B: Someone who acts purely on emotional impulses.
+C: Someone who is highly conforming to social proof.
+D: Someone who is currently confused and looking for direction.
+solution:
+A person who clearly knows their own motives and values can recognise when someone is trying to steer them and test the pressure against what they actually want, so they are the hardest to manipulate.
+
+Acting on emotional impulses (B), following the crowd (C) and looking for direction while confused (D) are exactly the openings a manipulator uses.
+
+=== 16
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Analyse the provided images and choose the one that is different from the rest.
+A: A
+B: B
+C: C
+D: D
+solution:
+Figures A, B and D are the same figure turned: a single-outline square with a small grey square at its centre and a small black square at one corner (A upright, B and D turned by \(45^\circ\) and then by \(180^\circ\)).
+
+Figure C has a double outline and a large grey square inside, so it is the odd one.
+
+=== 17
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+Select the image that is different from the others.
+A: A
+B: B
+C: C
+D: D
+solution:
+Each figure is a rocket: a body with one rounded end, a nozzle with flames at the other end, and a black dot.
+
+In A, C and D the dot is near the rounded nose, away from the flames; these are the same rocket turned to point right, left and up.
+
+In B the dot sits near the flames at the flat end, away from the rounded end. B is the odd one.
+
+=== 18
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Analogy
+difficulty: HARD
+answer: B
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 1
+B: 3
+C: 2
+D: 5
+solution:
+In figure (A) a line leaves the top-left corner of the square going up, then left, then down. In figure (B) the same line leaves that corner going left, then up, then right, while the square and its diagonal (top-left to bottom-right) stay as they are. So (B) is (A) reflected in the diagonal of the square: what ran up now runs left, and what ran left now runs up.
+
+Reflect figure (C) the same way. Its hook at the top (pointing up) moves to the left as a small upward-open hook, the large arc that bulges to the left now bulges upwards, and the curl at its bottom moves to the right.
+
+So the answer has the small hook on the left and the large loop with its curl on the right: answer figure (3). Figures (1), (4) and (5) keep the loop on the left, and (2) has its hook opening downwards.
+
+=== 19
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Analogy
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 2
+B: 1
+C: 5
+D: 4
+solution:
+Figure (B) is figure (A) turned upside down (its water image).
+
+Figure (C) is a right-angled triangle with its vertical side on the right and its point at the bottom, with a stem rising from its top edge and a foot turning right. Turned upside down, the vertical side stays on the right, the point goes to the top-right, and the stem hangs below the bottom edge with its foot still turning right.
+
+That is answer figure (2). Figure (4) has the foot turning left, and (1), (3) and (5) have the vertical side on the left.
+
+=== 20
+chapter: Series
+subtopic: Letter Series with Blanks
+difficulty: EASY
+answer: B
+stem:
+Fill in the blanks (_) using one of the following four options such that the series follows a specific pattern in the given order.
+m_om mn_m _nom mn_m
+A: onmo
+B: nomo
+C: monm
+D: nnmo
+solution:
+The group "mnom" repeats: mnom mnom mnom mnom.
+
+The blanks are filled by n, o, m, o, that is "nomo".
+
+=== 21
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: HARD
+answer: C
+figure: stem
+stem:
+Carefully observe Figure (X) and identify the answer figure in which Figure (X) is embedded in the same or rotated form.
+Figure X:
+Answer Figures:
+A: 4
+B: 3
+C: 2
+D: 1
+solution:
+Figure (X) is a V whose two arms end below a horizontal bar of the same width, a vertical stem from the middle of the bar down to the point of the V, and a vertical line hanging down from the top of the left arm.
+
+In answer figure (2) (a square in four columns and two rows, each half-row crossed by diagonals), take the point of the V at the middle of the bottom edge, with its arms running up the diagonals to the left and right corners of the middle line. The middle vertical line is the stem, running up past the arms to the top edge, which is the bar, exactly as wide as the V. The left edge below the middle line is the line hanging from the left arm.
+
+In figures (3) and (4) every V with a vertical stem has its arms ending on the bar itself, so the gap between the arms and the bar cannot be found, and (1) has no such V.
+
+=== 22
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Series
+difficulty: MODERATE
+answer: B
+figure: stem+options
+stem:
+Select a figure from amongst the alternatives that will continue the same series as established by the Problem Figures.
+Problem Figures:
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Four symbols sit on a diagonal, in positions 1 (bottom-left) to 4 (top-right).
+
+Figure 1: arrow, \(\times\), =, triangle. Figure 2: \(\times\), arrow, triangle, =. Figure 3: triangle, =, \(\times\), arrow. Figure 4: =, triangle, arrow, \(\times\). Figure 5: arrow, \(\times\), =, triangle.
+
+The steps alternate: swap positions 1-2 and 3-4, then swap the two pairs (1 with 3, 2 with 4). Figure 5 is figure 1 again, so figure 6 is figure 2: \(\times\), arrow, triangle, = from bottom-left to top-right. That is option B.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Read the given situation carefully and consider all the relevant facts, conditions and constraints. Choose the option that represents the most appropriate, practical and logical decision based solely on the information provided.
+
+A non-profit foundation provides medical treatment grants to senior citizens who are above 60 years old, do not have any active health insurance policy and have an annual household income under \$15,000. Mrs. Sharma is 67 years old, does not have any health insurance coverage and has a documented annual household income of \$12,500.
+
+What decision should the foundation take?
+A: The application should be referred to the Trust Chairman.
+B: The senior citizen should be rejected for the medical grant.
+C: The senior citizen should be selected for the medical grant.
+D: The data provided is inadequate to take a decision.
+solution:
+Check each condition: age 67 is above 60, she has no health insurance, and her income of \$12,500 is under \$15,000.
+
+She meets all three conditions, so she should be selected for the grant. Nothing in the rules calls for a referral, and no data is missing.
+
+=== 24
+chapter: Classification
+subtopic: Letter Classification
+difficulty: EASY
+answer: C
+stem:
+Choose the odd group.
+A: ACEG
+B: BDFH
+C: CEGJ
+D: DFHJ
+solution:
+ACEG, BDFH and DFHJ each move two letters forward at every step (A, C, E, G; B, D, F, H; D, F, H, J).
+
+In CEGJ the last step is G to J, three letters forward (CEGI would fit). CEGJ is the odd group.
+
+=== 25
+chapter: Paper Folding and Cutting
+subtopic: Paper Folding and Punching
+difficulty: MODERATE
+answer: D
+figure: stem
+stem:
+A piece of paper is folded and punched as shown below. From the given answer figures indicate how it will appear when opened?
+A: A
+B: B
+C: C
+D: D
+solution:
+The sheet is folded top half down, then right half onto the left, and the shape (a star with a chevron pointing right at its lower right) is punched in the bottom-left quarter.
+
+Unfolding the second fold puts a left-right mirror copy in the bottom-right quarter (chevron pointing left). Unfolding the first fold mirrors both bottom quarters into the top quarters upside down: top-left has the star at the bottom and the chevron at the top pointing right, top-right has the chevron at the top pointing left.
+
+Only figure D shows the four quarters this way. A, B and C repeat the shape without these mirror flips.
+
+=== 26
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Money, the RBI and Monetary Policy
+difficulty: EASY
+answer: C
+stem:
+In open market operations, the RBI buys and sells _________ to regulate the money supply.
+A: shares
+B: debentures
+C: government securities
+D: bonds
+solution:
+Open market operations (OMOs) are the RBI's purchase and sale of government securities (G-secs and treasury bills). Buying them injects liquidity into the banking system; selling them absorbs it. The RBI does not trade company shares or debentures for monetary policy, and "bonds" alone is too vague: the instrument is government securities.
+
+=== 27
+subject: History
+chapter: Medieval India
+subtopic: Delhi Sultanate
+difficulty: EASY
+answer: B
+stem:
+Which Sultan of Delhi introduced the token currency made of copper and brass in 1329 AD?
+A: Firoz Shah Tughlaq
+B: Muhammad bin Tughlaq
+C: Alauddin Khalji
+D: Ghiyasuddin Tughlaq
+solution:
+Muhammad bin Tughlaq (1325-1351) introduced token currency of copper and brass in 1329-30, to be accepted at the value of silver coins. Widespread forgery made it fail, and the coins were withdrawn. Alauddin Khalji is known for market reforms, Ghiyasuddin Tughlaq founded the dynasty, and Firoz Shah Tughlaq came after Muhammad bin Tughlaq.
+
+=== 28
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Institutions, Organisations and Headquarters
+difficulty: EASY
+answer: A
+stem:
+Which one of the following countries is NOT a member of BIMSTEC?
+A: Maldives
+B: Bhutan
+C: Myanmar
+D: Sri Lanka
+solution:
+BIMSTEC (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation, 1997, secretariat in Dhaka) has seven members: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka and Thailand. The Maldives is a SAARC member but not a BIMSTEC member.
+
+=== 29
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: MODERATE
+answer: C
+stem:
+Which government initiative primarily focuses on improving the nutritional outcomes for children, pregnant women, and lactating mothers?
+A: National Health Mission (NHM)
+B: Integrated Child Development Services (ICDS) Scheme
+C: Poshan Abhiyaan (National Nutrition Mission)
+D: Pradhan Mantri Matru Vandana Yojana (PMMVY)
+solution:
+Poshan Abhiyaan (launched 2018) is the government's flagship mission whose primary aim is to improve nutritional outcomes for children up to 6 years, adolescent girls, pregnant women and lactating mothers, by reducing stunting, undernutrition, anaemia and low birth weight.
+
+The NHM covers health care broadly, ICDS is a wider child development programme (pre-school education, immunisation, health check-ups as well as supplementary nutrition), and PMMVY is a maternity cash benefit scheme.
+
+=== 30
+subject: Economics
+chapter: Indian Economy
+subtopic: Government Schemes — Agriculture and Livestock
+difficulty: EASY
+answer: C
+stem:
+The "Pradhan Mantri Matsya Sampada Yojana (PMMSY)" focuses on a specific sector of the Indian economy. Which sector does this scheme primarily aim to develop?
+A: Dairy and animal husbandry
+B: Textile and garment industry
+C: Fisheries and aquaculture
+D: Renewable energy generation
+solution:
+"Matsya" means fish. PMMSY (launched 2020, run by the Department of Fisheries) aims at the sustainable development of the fisheries and aquaculture sector: higher fish production, better post-harvest infrastructure and fishers' welfare.
+
+=== 31
+subject: Current Affairs
+chapter: Sports
+subtopic: Cricket — Records, Tournaments and Players
+difficulty: EASY
+answer: A
+stem:
+Which Indian city hosted the first-ever Women's Premier League (WPL) final in 2023, and which team won the trophy?
+A: Mumbai, Mumbai Indians
+B: Delhi, Mumbai Indians
+C: Delhi, Delhi Capitals
+D: Mumbai, Delhi Capitals
+solution:
+The whole first WPL season (2023) was played in Mumbai, and the final at the Brabourne Stadium, Mumbai, was won by Mumbai Indians (captain Harmanpreet Kaur), who beat Delhi Capitals by 7 wickets.
+
+=== 32
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: MODERATE
+answer: C
+flawed: yes
+note: The stem calls the winner an "Indian-origin author", but the 2023 Women's Prize winner for Demon Copperhead, Barbara Kingsolver, is American and not of Indian origin; C is the only option that won the prize for that book.
+notice: The question calls the winner an "Indian-origin author", but Barbara Kingsolver is American. The answer shown follows SSC's answer key, the author who won the prize for this book.
+stem:
+Which Indian-origin author won the Women's Prize for Fiction in 2023 for “Demon Copperhead”, inspired by Dickens’ David Copperfield?
+A: Kamila Shamsie
+B: Arundhati Roy
+C: Barbara Kingsolver
+D: Jhumpa Lahiri
+solution:
+"Demon Copperhead", a retelling of David Copperfield set in Appalachia, is by the American novelist Barbara Kingsolver. It won the Women's Prize for Fiction in 2023 (and the 2023 Pulitzer Prize for Fiction). Kingsolver is not of Indian origin.
+
+Kamila Shamsie won the Women's Prize in 2018 for "Home Fire"; Arundhati Roy and Jhumpa Lahiri did not write this book.
+
+=== 33
+subject: Static GK
+chapter: Sports and Games
+subtopic: Indian Sportspersons and Medal Firsts
+difficulty: MODERATE
+answer: A
+stem:
+Who among the following is the first and only Indian woman to score hat-trick in Hockey in Olympics?
+A: Vandana Katariya
+B: Ritu Rani
+C: Savita Punia
+D: Rani Rampal
+solution:
+Vandana Katariya scored three goals against South Africa at the Tokyo 2020 Olympics (played in 2021), becoming the first Indian woman to score a hat-trick at the Olympics. Savita Punia is a goalkeeper, and Rani Rampal and Ritu Rani are former captains.
+
+=== 34
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Harappa and the Vedic Age
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following pairs are correctly matched?
+
+1. Rigveda – Oldest Vedic text
+2. Dholavira – Evidence of water reservoirs
+3. Ashvamedha – Post-Mauryan ritual
+A: 1 and 2 only
+B: 2 and 3 only
+C: 1 and 3 only
+D: 1, 2, and 3
+solution:
+1 is correct: the Rigveda (about 1500-1000 BCE) is the oldest of the four Vedas.
+
+2 is correct: Dholavira (Kutch, Gujarat) is known for its elaborate water management, with large rock-cut reservoirs, dams and drains.
+
+3 is wrong: the Ashvamedha (horse sacrifice) is a Vedic ritual described in the later Vedic texts (Shatapatha Brahmana). Some post-Mauryan and Gupta kings (Pushyamitra Shunga, Samudragupta) performed it, but it is not a post-Mauryan ritual. So 1 and 2 only.
+
+=== 35
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Forests and Natural Vegetation of India
+difficulty: EASY
+answer: D
+stem:
+Which of the following forest species is not characteristic of Deciduous forests?
+A: Teak
+B: Sal
+C: Sandalwood
+D: Deodar
+solution:
+Teak, sal and sandalwood are trees of India's tropical deciduous (monsoon) forests. Deodar is a conifer of the Himalayan temperate (montane) forests, so it is not characteristic of deciduous forests.
+
+=== 36
+subject: History
+chapter: Ancient India
+subtopic: Mahajanapadas, Magadha and Mauryan Empire
+difficulty: EASY
+answer: D
+stem:
+What is a distinctive feature of the pillars erected by Emperor Ashoka?
+A: Topped with lotus-shaped capitals
+B: Decorated with bronze animal figures
+C: Carved with floral and tribal motifs
+D: Crowned with animal figures
+solution:
+Ashoka's polished monolithic sandstone pillars are crowned with capitals bearing animal figures carved in stone: the four lions of Sarnath (India's national emblem), the bull of Rampurva and the lion of Lauriya Nandangarh. The figures are stone, not bronze; the inverted lotus is only the bell-shaped base below the animal.
+
+=== 37
+subject: Biology
+chapter: Human Physiology
+subtopic: Immune System — Antibody Production
+difficulty: EASY
+answer: A
+stem:
+Which of the below statement(s) is/are incorrect about B-cells:
+1. Produce antibodies
+2. Mature in thymus
+3. Part of adaptive immunity
+4. Derived from bone marrow
+A: 2 only
+B: 1 and 3
+C: 3 and 4
+D: 1,2,3 and 4 all
+solution:
+B-cells (B-lymphocytes) arise and mature in the bone marrow, are part of adaptive (humoral) immunity, and turn into plasma cells that produce antibodies. So 1, 3 and 4 are correct.
+
+Statement 2 is incorrect: it is T-cells that mature in the thymus. So only 2 is incorrect.
+
+=== 38
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Environmental Campaigns, Disasters and Energy
+difficulty: EASY
+answer: B
+stem:
+What was the main goal of the Mangrove Co-Management Committee formed in Navghar under the climate resilience project?
+A: To promote seasonal fishing and crab collection
+B: To protect mangroves and revive local livelihoods
+C: To increase tourism in coastal Maharashtra
+D: To replace mangroves with modern aquaculture farms
+solution:
+Mangrove co-management committees bring local villagers together with the forest department (Maharashtra's Mangrove Cell) to conserve and restore mangroves while creating mangrove-based livelihoods (such as crab and oyster farming and nature tourism), which builds the coastal community's resilience to climate change. The committee's aim is both conservation and livelihoods, not tourism alone, not fishing alone, and certainly not replacing mangroves with farms.
+
+=== 39
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Agriculture, Crops, Soils and Land Use
+difficulty: EASY
+answer: B
+stem:
+Coffee variety mainly grown in India is:
+A: Assamica
+B: Arabica
+C: Liberica
+D: Hybrid
+solution:
+Indian coffee is known for its quality Arabica variety, first brought from Yemen and grown in the Western Ghats (Karnataka, Kerala, Tamil Nadu). India also grows Robusta, which is not among the options. Assamica is a variety of tea, not coffee, and Liberica is hardly grown in India.
+
+=== 40
+subject: Current Affairs
+chapter: Sports
+subtopic: Other Sports and Personalities
+difficulty: MODERATE
+answer: B
+stem:
+What was the total number of gold medals won by India at the 2022 Commonwealth Games?
+A: 16
+B: 22
+C: 26
+D: 30
+solution:
+At the 2022 Commonwealth Games in Birmingham, India won 61 medals: 22 gold, 16 silver and 23 bronze, finishing fourth on the medal table.
+
+=== 41
+subject: History
+chapter: Ancient India
+subtopic: Vedic Age, Society and Literature
+difficulty: EASY
+answer: C
+stem:
+What was the main source of revenue or support for the rajan in early Rigvedic society?
+A: Royal judicial fines
+B: Land tax collection
+C: Voluntary bali offerings
+D: Mandatory currency tribute
+solution:
+In the early Rigvedic period the rajan (tribal chief) had no regular revenue system. He was supported by bali, voluntary offerings (gifts of cattle, grain and booty) made by the people. Bali became a compulsory tax only in the later Vedic period, there was no land tax, and coins were not yet in use.
+
+=== 42
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Government Events, Reports and Announcements
+difficulty: MODERATE
+answer: A
+stem:
+Who is serving as the Chairperson of the Competition Commission of India (CCI) in 2026, responsible for regulating digital markets and preventing anti-competitive practices?
+A: Ravneet Kaur
+B: Sangeeta Verma
+C: Ashok Kumar Gupta
+D: Navneet Munot
+solution:
+Ravneet Kaur, a 1988-batch IAS officer, took charge as CCI Chairperson on 23 May 2023 for five years, the first woman to head the Commission, and continues in 2026. Ashok Kumar Gupta was the previous Chairperson (till October 2022), Sangeeta Verma was a member who acted as Chairperson in between, and Navneet Munot is a mutual-fund executive (MD of HDFC AMC).
+
+=== 43
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: B
+stem:
+A villager becomes aware of a planned offence falling under one of the categories listed in Section 33 of the Bharatiya Nyaya Sanhita, 2023 in India. He deliberately withholds the information and later contends that the prosecution must prove the absence of a reasonable excuse for such non-disclosure. Which of the following statements is legally correct?
+A: The prosecution must prove the absence of a reasonable excuse beyond reasonable doubt.
+B: The burden lies on the accused to prove a reasonable excuse for non-disclosure.
+C: Silence alone cannot attract legal consequences under BNSS (Bharatiya Nagarik Suraksha Sanhita).
+D: The burden shifts to the magistrate conducting the inquiry.
+solution:
+The duty is in Section 33 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (earlier Section 39 of the CrPC): every person aware of the commission of, or of another person's intention to commit, an offence under the listed sections of the Bharatiya Nyaya Sanhita must, "in the absence of any reasonable excuse, the burden of proving which excuse shall lie upon the person so aware", at once inform the nearest magistrate or police officer.
+
+So the burden of proving a reasonable excuse lies on the villager (the accused), not on the prosecution or the magistrate, and deliberate silence can attract consequences.
+
+=== 44
+subject: Polity
+chapter: Fundamental Rights, DPSP and Local Governance
+subtopic: Directive Principles of State Policy
+difficulty: EASY
+answer: C
+stem:
+Which of the following best reflects the intent of Article 44 of the Indian Constitution regarding the Uniform Civil Code (UCC)?
+A: It is impossible due to diversity.
+B: It is already fully implemented.
+C: It requires balanced, inclusive, and gradual implementation.
+D: It should be rejected completely.
+solution:
+Article 44, a Directive Principle, says "The State shall endeavour to secure for the citizens a uniform civil code throughout the territory of India." "Shall endeavour" makes it a goal to be worked towards gradually, not enforceable by courts, so it calls for balanced, inclusive and gradual implementation. It is neither rejected nor impossible, and it is not fully implemented across India.
+
+=== 45
+subject: Static GK
+chapter: Art and Culture
+subtopic: Art, Architecture and Heritage
+difficulty: EASY
+answer: C
+stem:
+Consider the following statements regarding the Dravida style of temple architecture:
+1. Dravida temples are typically enclosed within a compound wall.
+2. The main entrance gateway to the temple complex is known as a Gopuram.
+Which of the statements given above is/are **correct**?
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Unlike the Nagara temple, a Dravida temple is enclosed within a compound wall (prakara), and the entrance gateway in the centre of that wall is the gopuram. Both statements are correct. (Its tower over the sanctum is the vimana.)
+
+=== 46
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Wildlife Conservation and Species
+difficulty: HARD
+answer: D
+stem:
+As per the Animal Discoveries 2025 report released by the Zoological Survey of India (ZSI) in June 2026, what is the total number of new faunal records added to India's biodiversity database?
+A: 226
+B: 353
+C: 483
+D: 709
+solution:
+ZSI's Animal Discoveries 2025 report records 709 additions to India's fauna in 2025, the highest annual count so far: 483 species new to science and 226 species recorded from India for the first time (new records). The total added is therefore 709; 483 and 226 are its two parts. Insects made up 417 of the additions, and Kerala led the states with 98.
+
+=== 47
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Infrastructure, Transport and Cultural Schemes
+difficulty: EASY
+answer: D
+stem:
+Which of the following Government of India missions primarily aims to improve water-supply, sewerage, and septage-management infrastructure in urban areas?
+A: Pradhan Mantri Gram Sadak Yojana (PMGSY)
+B: National Solar Mission (NSM)
+C: Deendayal Antyodaya Yojana-National Urban Livelihoods Mission (DAY-NULM)
+D: Atal Mission for Rejuvenation and Urban Transformation (AMRUT)
+solution:
+AMRUT (launched 2015, AMRUT 2.0 in 2021) focuses on basic urban infrastructure: water supply, sewerage and septage management, storm-water drainage and green spaces. PMGSY builds rural roads, the National Solar Mission promotes solar power, and DAY-NULM supports urban livelihoods.
+
+=== 48
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: D
+stem:
+Which of the following is commonly cited as a major advantage of privatisation?
+A: It guarantees the achievement of all social-welfare objectives and equitable outcomes
+B: It removes competition from the market and reduces market rivalry
+C: It eliminates every form of market failure and economic inefficiency
+D: It may improve organisational accountability and operational efficiency
+solution:
+Privatisation is argued to improve efficiency because private owners face profit incentives, competition and accountability to shareholders, so it may raise organisational accountability and operational efficiency.
+
+A and C are absolute claims ("guarantees all", "eliminates every") that no policy can make, and B is wrong because privatisation usually increases competition rather than removing it.
+
+=== 49
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: National Parks, Wildlife and Environment
+difficulty: MODERATE
+answer: D
+stem:
+Under India’s National Air Quality Index framework, at least one of the pollutants used for calculating Air Quality Index (AQI) must be which of the following?
+A: Ammonia (\(\text{NH}_3\)) or lead (Pb)
+B: Carbon monoxide (CO) or ozone (\(\text{O}_3\))
+C: Sulphur dioxide (\(\text{SO}_2\)) or nitrogen dioxide (\(\text{NO}_2\))
+D: Particulate matter (\(\text{PM}_{2.5}\)) or particulate matter (\(\text{PM}_{10}\))
+solution:
+India's National AQI (launched 2014 by the CPCB) covers eight pollutants: \(\text{PM}_{10}\), \(\text{PM}_{2.5}\), \(\text{NO}_2\), \(\text{SO}_2\), CO, \(\text{O}_3\), \(\text{NH}_3\) and Pb. The AQI is calculated only when data for at least three pollutants are available, and one of them must be \(\text{PM}_{2.5}\) or \(\text{PM}_{10}\).
+
+=== 50
+subject: History
+chapter: Medieval India
+subtopic: Early Medieval Kingdoms
+difficulty: MODERATE
+answer: B
+stem:
+Which emerging powers contributed to the decline of Karkota political influence in northern India after the death of Lalitaditya Muktapida?
+A: The Guptas and the Vardhanas
+B: The Palas and the Gurjara Pratiharas
+C: The Rashtrakutas and the Cholas
+D: The Delhi Sultanate and the Bengal Sultanate
+solution:
+Lalitaditya Muktapida of Kashmir's Karkota dynasty died in the mid-8th century. Soon after, the Palas of Bengal and the Gurjara Pratiharas of western India rose and fought over Kannauj and northern India (the tripartite struggle with the Rashtrakutas), filling the space where Karkota influence had reached.
+
+The Guptas and Vardhanas came before the Karkotas, the Cholas rose later and in the south, and the Delhi and Bengal Sultanates came centuries later.
+
+=== 51
+chapter: Statistics
+subtopic: Frequency Tables and Cumulative Frequency
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+Examine the frequency polygon below to answer the following question.
+
+What is the total number of participants?
+A: 75
+B: 85
+C: 90
+D: 80
+solution:
+The polygon (Number of Participants) reads: 20-30: 15, 30-40: 28, 40-50: 20, 50-60: 12, 60-70: 7, 70-80: 3.
+
+Total \(= 15 + 28 + 20 + 12 + 7 + 3 = 85\).
+
+Check by pairs: \((15 + 28) + (20 + 12) + (7 + 3) = 43 + 32 + 10 = 85\).
+
+=== 52
+chapter: Time, Speed and Distance
+subtopic: Average Speed
+difficulty: MODERATE
+answer: D
+stem:
+Rohit completes four journeys, each covering the same distance. His speed during the first journey is 400 km/h, and for each subsequent journey, his speed becomes half of the previous one. Find the approximate average speed over all four journeys.
+A: 95.70 km/h
+B: 110.75 km/h
+C: 98.90 km/h
+D: 106.67 km/h
+solution:
+The speeds are 400, 200, 100 and 50 km/h over equal distances, so the average speed is their harmonic mean.
+
+Average \(= \frac{4}{\frac{1}{400} + \frac{1}{200} + \frac{1}{100} + \frac{1}{50}} = \frac{4}{\frac{1 + 2 + 4 + 8}{400}} = \frac{1600}{15} \approx 106.67\) km/h.
+
+Check with each distance 400 km: times are 1, 2, 4 and 8 hours, total 15 hours for 1600 km, and \(1600 \div 15 \approx 106.67\).
+
+=== 53
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: C
+stem:
+A, B, and C started a partnership by investing capital such that A’s capital is 125% of B’s capital and B’s capital is 80% of C’s capital. A stayed in the business for the full year, B left after 9 months, and C joined 3 months after the start. Find the ratio of their profit shares at the end of the year.
+A: 4 : 12 : 3
+B: 10 : 9 : 12
+C: 20 : 12 : 15
+D: 9 : 12 : 15
+solution:
+Take C's capital as 100. Then B's is 80 and A's is \(125\% \times 80 = 100\).
+
+A invests for 12 months, B for 9 and C for \(12 - 3 = 9\) months.
+
+Shares \(= 100 \times 12 : 80 \times 9 : 100 \times 9 = 1200 : 720 : 900 = 20 : 12 : 15\).
+
+Check: \(20 \times 60 = 1200\), \(12 \times 60 = 720\), \(15 \times 60 = 900\).
+
+=== 54
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: B
+stem:
+A and B form a partnership by making investments in the ratio of 4 : 7. Five months later, A withdraws Rs. 1,000, and B withdraws Rs. 2,000. After one year, the profit share is 29 : 49. Determine the initial investment made by A.
+A: ₹5,200
+B: ₹3,000
+C: ₹4,500
+D: ₹6,000
+solution:
+Let the investments be 4x and 7x.
+
+A: \(4x \times 5 + (4x - 1000) \times 7 = 48x - 7000\). B: \(7x \times 5 + (7x - 2000) \times 7 = 84x - 14000\).
+
+\(\frac{48x - 7000}{84x - 14000} = \frac{29}{49}\), so \(2352x - 343000 = 2436x - 406000\), giving \(84x = 63000\) and \(x = 750\).
+
+A's initial investment \(= 4 \times 750 = 3000\), that is ₹3,000.
+
+Check: A gives \(15000 + 2000 \times 7 = 29000\) and B (₹5,250) gives \(26250 + 3250 \times 7 = 49000\), a ratio of 29 : 49.
+
+=== 55
+chapter: Averages
+subtopic: Sum and Mean
+difficulty: EASY
+answer: B
+stem:
+The average of 5 numbers is 20. If each number is multiplied by 2, what will be the new average?
+A: 30
+B: 40
+C: 20
+D: 10
+solution:
+Multiplying every number by 2 multiplies the average by 2: \(20 \times 2 = 40\).
+
+Check: the sum is \(5 \times 20 = 100\); doubled it is 200, and \(200 \div 5 = 40\).
+
+=== 56
+chapter: Circles
+subtopic: Circumcircle and Locus
+difficulty: EASY
+answer: C
+stem:
+An equilateral triangle with side 12 cm is inscribed in a circle. What is the radius of the circle?
+A: \(4\sqrt{7}\) cm
+B: \(6\sqrt{7}\) cm
+C: \(4\sqrt{3}\) cm
+D: \(6\sqrt{3}\) cm
+solution:
+For an equilateral triangle of side a, the circumradius is \(\frac{a}{\sqrt{3}}\): \(\frac{12}{\sqrt{3}} = 4\sqrt{3}\) cm.
+
+Check: the height is \(\frac{\sqrt{3}}{2} \times 12 = 6\sqrt{3}\), and the circumcentre lies two-thirds of the way down it: \(\frac{2}{3} \times 6\sqrt{3} = 4\sqrt{3}\).
+
+=== 57
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: EASY
+answer: B
+stem:
+The cost price of two articles is the same. One is sold at a profit of 15% and the other is sold at a profit of 12%. If the difference between their selling prices is \$18, what is the cost price of each article?
+A: \$400
+B: \$600
+C: \$300
+D: \$200
+solution:
+The difference in selling prices is \(15\% - 12\% = 3\%\) of the cost price, so \(3\%\) of CP \(= 18\) and CP \(= \frac{18 \times 100}{3} = 600\), that is \$600.
+
+Check: \(600 \times 1.15 = 690\) and \(600 \times 1.12 = 672\); \(690 - 672 = 18\).
+
+=== 58
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: MODERATE
+answer: B
+stem:
+In \(\Delta ABC\), \(\angle A = 66^\circ\) and \(\angle B = 50^\circ\). If the bisectors of \(\angle B\) and \(\angle C\) meet at P, then find the value of \(\angle BPC - \angle PCA\)?
+A: \(100^\circ\)
+B: \(91^\circ\)
+C: \(60^\circ\)
+D: \(73^\circ\)
+solution:
+\(\angle C = 180^\circ - 66^\circ - 50^\circ = 64^\circ\).
+
+P is the incentre, so \(\angle BPC = 90^\circ + \frac{\angle A}{2} = 90^\circ + 33^\circ = 123^\circ\), and \(\angle PCA = \frac{64^\circ}{2} = 32^\circ\).
+
+Difference \(= 123^\circ - 32^\circ = 91^\circ\).
+
+Check: in triangle BPC, \(\angle PBC = 25^\circ\) and \(\angle PCB = 32^\circ\), so \(\angle BPC = 180^\circ - 57^\circ = 123^\circ\).
+
+=== 59
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: MODERATE
+answer: C
+stem:
+From the top of a lighthouse, a ship is seen approaching. The angle of depression changes from \(45^\circ\) to \(60^\circ\) in 6 minutes. Find the approximate time taken to reach the lighthouse from that position.
+A: 6 mins
+B: 5 mins
+C: 8 mins
+D: 10 mins
+solution:
+Let the height be h. At \(45^\circ\) the ship is h away; at \(60^\circ\) it is \(\frac{h}{\sqrt{3}}\) away.
+
+In 6 minutes it covers \(h - \frac{h}{\sqrt{3}} = \frac{h(\sqrt{3} - 1)}{\sqrt{3}}\); the remaining \(\frac{h}{\sqrt{3}}\) takes \(\frac{6}{\sqrt{3} - 1} = 3(\sqrt{3} + 1) \approx 8.2\) minutes, about 8 minutes.
+
+Check with \(h = 100\sqrt{3} \approx 173.2\): distances 173.2 and 100, so 73.2 in 6 minutes; 100 takes \(\frac{100 \times 6}{73.2} \approx 8.2\) minutes.
+
+=== 60
+chapter: Quadrilaterals
+subtopic: Trapeziums
+difficulty: EASY
+answer: B
+stem:
+In an isosceles trapezium, the parallel sides are 10 cm and 22 cm, and the area is 192 \(\text{cm}^2\). Find the length of the non-parallel sides.
+A: 6 cm
+B: \(6\sqrt{5}\) cm
+C: 3 cm
+D: \(3\sqrt{5}\) cm
+solution:
+Area \(= \frac{10 + 22}{2} \times h = 16h = 192\), so \(h = 12\) cm.
+
+Each slant side spans a horizontal \(\frac{22 - 10}{2} = 6\) cm, so its length is \(\sqrt{12^2 + 6^2} = \sqrt{180} = 6\sqrt{5}\) cm.
+
+Check: \(6\sqrt{5} \approx 13.42\), and \(13.42^2 \approx 180 = 144 + 36\).
+
+=== 61
+chapter: Trigonometric Ratios and Identities
+subtopic: Maximum, Minimum and Impossible Values
+difficulty: MODERATE
+answer: C
+stem:
+If \(3 \sin \theta + 4 \cos \theta = 5\), find the value of \(\sin \theta\).
+A: \(\frac{6}{5}\)
+B: \(\frac{4}{5}\)
+C: \(\frac{3}{5}\)
+D: \(\frac{1}{5}\)
+solution:
+The greatest value of \(3 \sin \theta + 4 \cos \theta\) is \(\sqrt{3^2 + 4^2} = 5\), reached when \(\sin \theta : \cos \theta = 3 : 4\), so \(\sin \theta = \frac{3}{5}\) and \(\cos \theta = \frac{4}{5}\).
+
+Check: \(3 \times \frac{3}{5} + 4 \times \frac{4}{5} = \frac{9 + 16}{5} = 5\). (Squaring method: with \(4 \sin \theta - 3 \cos \theta = k\), \(25 + k^2 = 25\), so \(k = 0\) and \(\tan \theta = \frac{3}{4}\).)
+
+=== 62
+chapter: Trigonometric Ratios and Identities
+subtopic: Maximum, Minimum and Impossible Values
+difficulty: MODERATE
+answer: B
+stem:
+If \(5 \sin \theta + 12 \cos \theta = 13\), then find the value of \(\sin \theta\).
+A: \(\frac{2}{13}\)
+B: \(\frac{5}{13}\)
+C: \(\frac{11}{13}\)
+D: \(\frac{12}{13}\)
+solution:
+The greatest value of \(5 \sin \theta + 12 \cos \theta\) is \(\sqrt{5^2 + 12^2} = 13\), reached when \(\sin \theta = \frac{5}{13}\) and \(\cos \theta = \frac{12}{13}\).
+
+Check: \(5 \times \frac{5}{13} + 12 \times \frac{12}{13} = \frac{25 + 144}{13} = 13\).
+
+=== 63
+chapter: Surds, Indices and Simplification
+subtopic: Square Roots of Surds
+difficulty: MODERATE
+answer: A
+stem:
+Find the value of \(\sqrt{23 - 2\sqrt{132}} - \frac{1}{\sqrt{23 - 2\sqrt{132}}}\).
+A: \(-2\sqrt{11}\)
+B: \(2\sqrt{11}\)
+C: \(-2\sqrt{12}\)
+D: \(2\sqrt{12}\)
+solution:
+\(23 - 2\sqrt{132} = 12 + 11 - 2\sqrt{12 \times 11} = (\sqrt{12} - \sqrt{11})^2\), so the root is \(\sqrt{12} - \sqrt{11}\).
+
+Its reciprocal is \(\frac{1}{\sqrt{12} - \sqrt{11}} = \sqrt{12} + \sqrt{11}\) (since \(12 - 11 = 1\)).
+
+Value \(= (\sqrt{12} - \sqrt{11}) - (\sqrt{12} + \sqrt{11}) = -2\sqrt{11}\).
+
+Check: \(\sqrt{12} - \sqrt{11} \approx 0.1474\), its reciprocal \(\approx 6.7807\); difference \(\approx -6.633 = -2 \times 3.3166\).
+
+=== 64
+chapter: Data Interpretation
+subtopic: One Value as a Percentage of Another
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Study the given histogram that shows the height (in cm) of 100 students in an athletic team and answer the question that follows:
+
+Express the number of students with height less than 170 cm as the percentage (correct to one decimal place) of the number of students with height more than 160 cm.
+A: 53.7%
+B: 29.1%
+C: 46.3%
+D: 73.5%
+solution:
+The histogram reads: 140-150: 6, 150-160: 12, 160-170: 20, 170-180: 24, 180-190: 18, 190-200: 16, 200-210: 4 (total 100).
+
+Less than 170 cm: \(6 + 12 + 20 = 38\). More than 160 cm: \(20 + 24 + 18 + 16 + 4 = 82\).
+
+\(\frac{38}{82} \times 100 \approx 46.3\%\).
+
+Check: more than 160 cm \(= 100 - 6 - 12 = 82\), and \(0.463 \times 82 \approx 38\).
+
+=== 65
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: EASY
+answer: B
+stem:
+A person buys a bag at a 20% discount. If the discount were 30%, the price paid would decrease by ₹150. What is the marked price of the bag?
+A: ₹1200
+B: ₹1500
+C: ₹2100
+D: ₹2500
+solution:
+The extra \(10\%\) discount equals ₹150, so the marked price is \(150 \times 10 = 1500\), that is ₹1500.
+
+Check: at 20% off the price is ₹1200, at 30% off ₹1050; the drop is ₹150.
+
+=== 66
+chapter: Percentage, Profit and Loss
+subtopic: Successive Discounts and Offers
+difficulty: MODERATE
+answer: C
+stem:
+The marked price of an article is ₹1200. It is sold for ₹768 after two successive discounts of x% each. If instead a single discount of 2x% is applied on the same marked price, what will be the selling price of the article?
+A: ₹660
+B: ₹700
+C: ₹720
+D: ₹680
+solution:
+\(1200 \times (1 - \frac{x}{100})^2 = 768\), so \((1 - \frac{x}{100})^2 = 0.64\), \(1 - \frac{x}{100} = 0.8\) and \(x = 20\).
+
+A single discount of \(40\%\) gives \(1200 \times 0.6 = 720\), that is ₹720.
+
+Check: \(1200 \times 0.8 = 960\), then \(960 \times 0.8 = 768\).
+
+=== 67
+chapter: Data Interpretation
+subtopic: Pie Charts
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+The pie chart shows the percentage distribution of literate individuals across different age groups in a survey sample. Study the pie chart carefully and answer the question given below it.
+
+What is the difference between the central angles (in degrees) formed at the center of the pie chart by the (26-35) years age group and the (36-45) years age group?
+A: \(62^\circ\)
+B: \(54^\circ\)
+C: \(48^\circ\)
+D: \(37^\circ\)
+solution:
+The chart (Literacy (%)) reads: 15-25 years 40%, 26-35 years 30%, 36-45 years 15%, 46-55 years 10%, 55+ years 5%.
+
+Difference \(= (30\% - 15\%) \times 360^\circ = 0.15 \times 360^\circ = 54^\circ\).
+
+Check: \(108^\circ - 54^\circ = 54^\circ\).
+
+=== 68
+chapter: Sets
+subtopic: Sets and Set Operations
+difficulty: MODERATE
+answer: B
+stem:
+Let \(A\) = {all finite subsets of N} and \(B\) = {all infinite subsets of N}. Which is correct?
+A: \(|A| = \aleph_0, |B| = \aleph_0\)
+B: \(|A| = \aleph_0, |B| = 2^{\aleph_0}\)
+C: \(|A| = 2^{\aleph_0}, |B| = 2^{\aleph_0}\)
+D: \(|A| = \aleph_1, |B| = 2^{\aleph_0}\)
+solution:
+The finite subsets of N can be listed: for each n there are finitely many subsets of \(\{1, \ldots, n\}\), and a countable union of finite sets is countable. So \(|A| = \aleph_0\).
+
+The power set of N has \(2^{\aleph_0}\) members. Removing the countably many finite subsets leaves the infinite ones, so \(|B| = 2^{\aleph_0}\) as well.
+
+Check: A and B together make up the power set; if B were countable, the power set would be countable too, which it is not (Cantor).
+
+=== 69
+chapter: Surds, Indices and Simplification
+subtopic: Indices and Square Roots
+difficulty: EASY
+answer: C
+stem:
+If \(\sqrt{0.03 \times 0.3 \times a} = 0.3 \times \sqrt{0.3}\), find \(a\).
+A: 0.03
+B: 0.3
+C: 3
+D: 30
+solution:
+Squaring: \(0.009a = 0.09 \times 0.3 = 0.027\), so \(a = 3\).
+
+Check: \(\sqrt{0.03 \times 0.3 \times 3} = \sqrt{0.027}\), and \(0.3 \times \sqrt{0.3} = \sqrt{0.09 \times 0.3} = \sqrt{0.027}\).
+
+=== 70
+chapter: Ratio, Proportion and Variation
+subtopic: Combining and Changing Ratios
+difficulty: MODERATE
+answer: D
+stem:
+Sharanya's bag has 50-paise, 25-paise and 10-paise coins. The ratio of the total monetary value of the 50-paise to the 25-paise coins is 3:2. The ratio of the total number of 25-paise coins to 10-paise coins is 4:5. If the total number of coins in the bag is 480, calculate the total monetary value of all the coins in the bag.
+A: Rs. 160
+B: Rs. 150
+C: Rs. 130
+D: Rs. 120
+solution:
+Values 3 : 2 means numbers \(\frac{3}{50} : \frac{2}{25} = 3 : 4\) for 50-paise : 25-paise.
+
+With 25-paise : 10-paise \(= 4 : 5\), the numbers are \(3 : 4 : 5\), 12 parts \(= 480\), so 40 a part: 120, 160 and 200 coins.
+
+Value \(= 120 \times 0.5 + 160 \times 0.25 + 200 \times 0.1 = 60 + 40 + 20 = \text{Rs. } 120\).
+
+Check: values of 50-paise and 25-paise coins are Rs. 60 and Rs. 40, a ratio of 3 : 2; and \(160 : 200 = 4 : 5\).
+
+=== 71
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: A
+stem:
+If \(p - q = 11\) and \(pq = 30\), find the value of \(p^2 + q^2\).
+A: 181
+B: 61
+C: 91
+D: 121
+solution:
+\(p^2 + q^2 = (p - q)^2 + 2pq = 121 + 60 = 181\).
+
+Check: \(q^2 + 11q - 30 = 0\) gives \(q = \frac{-11 + \sqrt{241}}{2} \approx 2.262\) and \(p \approx 13.262\); \(13.262^2 + 2.262^2 \approx 175.88 + 5.12 = 181\).
+
+=== 72
+chapter: Averages
+subtopic: Sum and Mean
+difficulty: EASY
+answer: C
+stem:
+A student’s average marks in 8 tests were 74. To achieve an average of at least 76 after 9 tests, what minimum marks must the student score in the ninth test?
+A: 76
+B: 90
+C: 92
+D: 94
+solution:
+Total needed after 9 tests \(= 9 \times 76 = 684\). Total so far \(= 8 \times 74 = 592\).
+
+Ninth test \(= 684 - 592 = 92\).
+
+Check: the 9th score must be 76 plus 2 marks for each of the 8 earlier tests: \(76 + 16 = 92\).
+
+=== 73
+chapter: Data Interpretation
+subtopic: Bar and Line Graphs
+difficulty: EASY
+answer: D
+figure: stem
+stem:
+An electronics store compared the sales of two brands of smartphones, Brand A and Brand B over the first four months of a calendar year. The observations are illustrated below in the given bar graph:
+
+What is the total difference in sales between the two brands across the four months? Month-wise, in which month is the sales difference between the two brands the highest? (Answer respectively).
+A: 70 units; January
+B: 60 units; January
+C: 60 units; February
+D: 70 units; February
+solution:
+The graph reads (Brand A, Brand B): January 120, 90; February 150, 110; March 130, 140; April 170, 160.
+
+Totals: A \(= 120 + 150 + 130 + 170 = 570\), B \(= 90 + 110 + 140 + 160 = 500\); difference \(= 70\) units.
+
+Monthly differences: January 30, February 40, March 10, April 10; the highest is February.
+
+Check: \(30 + 40 - 10 + 10 = 70\) (March counts against A), matching the totals.
+
+=== 74
+chapter: Algebraic Identities and Simplification
+subtopic: Cubes and Higher Powers of x ± 1/x
+difficulty: MODERATE
+answer: C
+stem:
+If \(x \ne 0\) and \(x - \frac{1}{x} = 2\), what is the value of \(x^6 + \frac{1}{x^6}\)?
+A: 194
+B: 196
+C: 198
+D: 204
+solution:
+\(x^3 - \frac{1}{x^3} = (x - \frac{1}{x})^3 + 3(x - \frac{1}{x}) = 8 + 6 = 14\).
+
+\(x^6 + \frac{1}{x^6} = (x^3 - \frac{1}{x^3})^2 + 2 = 196 + 2 = 198\).
+
+Check: \(x^2 + \frac{1}{x^2} = 4 + 2 = 6\), and \(x^6 + \frac{1}{x^6} = 6^3 - 3 \times 6 = 216 - 18 = 198\).
+
+=== 75
+chapter: Ratio, Proportion and Variation
+subtopic: Ratio and Proportion
+difficulty: MODERATE
+answer: A
+stem:
+In villages \(P\) and \(Q\), women constitute \(\frac{3}{7}\) and \(\frac{5}{12}\) of their respective populations. The number of men in \(Q\) is \(20\%\) greater than the number of men in \(P\). If the two villages together contain \(3{,}150\) women, what is the total population of village \(P\)?
+A: 3,430
+B: 3,360
+C: 3,500
+D: 3,600
+solution:
+Let P's population be 7k: women 3k, men 4k. Men in Q \(= 1.2 \times 4k = 4.8k\).
+
+In Q, women : men \(= 5 : 7\), so women in Q \(= \frac{5}{7} \times 4.8k = \frac{24k}{7}\).
+
+\(3k + \frac{24k}{7} = \frac{45k}{7} = 3150\), so \(k = 490\) and P's population \(= 7 \times 490 = 3430\).
+
+Check: P has 1,470 women and 1,960 men; Q has \(1.2 \times 1960 = 2352\) men and \(\frac{5}{7} \times 2352 = 1680\) women; \(1470 + 1680 = 3150\).
+
+=== 76
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Choose the correct indirect speech form of the following sentence.
+
+The teacher said, "Go to the classroom."
+A: The teacher told the students that they must go to the classroom.
+B: The teacher ordered the students to go to the classroom.
+C: The teacher asked the students to go to the classroom.
+D: The teacher said to the students going to the classroom.
+solution:
+A command in direct speech is reported with a verb of command and a to-infinitive: "ordered the students to go to the classroom". A plain imperative from a teacher, with no "please", is an order, so "ordered" fits better than "asked" (C), which suits a request. A turns the command into a "that ... must" statement, and D is not a correct sentence.
+
+=== 77
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: B
+stem:
+Complete the collocation by choosing a suitable word to fill in the blank.
+
+The lawyer managed to _______ access to confidential documents.
+A: obtain
+B: gain
+C: receive
+D: attain
+solution:
+The fixed collocation is "gain access (to)". "Receive access" and "attain access" are not used, and "obtain access" is far less idiomatic than "gain access".
+
+=== 78
+chapter: Grammar
+subtopic: Parts of Speech: Prepositions, Conjunctions and Interjections
+difficulty: EASY
+answer: C
+stem:
+Fill in the blank with appropriate parts of speech.
+
+The scientist was awarded a medal _______ her groundbreaking contributions to molecular biology.
+A: because
+B: although
+C: owing to
+D: lest
+solution:
+The blank is followed by a noun phrase ("her groundbreaking contributions"), so it needs a preposition of cause: "owing to". "Because" (A) would need "of" before a noun phrase; "although" (B) and "lest" (D) are conjunctions that need a clause and give the wrong meaning.
+
+=== 79
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: B
+stem:
+Choose the correct phrase for the word highlighted in bold.
+
+Ravi and his neighbour are always **at loggerheads.**
+A: Always in agreement
+B: Constantly in conflict
+C: Supporting each other
+D: Ignoring each other
+solution:
+"At loggerheads" means in strong disagreement or quarrelling, so the two are constantly in conflict. A and C are the opposite, and D (ignoring each other) is not what the idiom says.
+
+=== 80
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: EASY
+answer: C
+stem:
+Choose the option that best improves the sentence by using the correct collocation highlighted in bold.
+
+The manager **gave a suggestion** to cancel the meeting.
+A: created a suggestion
+B: did a suggestion
+C: made a suggestion
+D: offered a suggest
+solution:
+The standard collocation is "make a suggestion": "The manager made a suggestion to cancel the meeting." "Created" and "did" do not collocate with "suggestion", and D uses the verb "suggest" where a noun is needed.
+
+=== 81
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: EASY
+answer: A
+stem:
+Choose the option that best improves the sentence by using the correct collocation highlighted in bold.
+
+She **gave a serious effort** to solve the complex puzzle.
+A: made a serious effort
+B: performed a serious effort
+C: established a serious effort
+D: operated a serious effort
+solution:
+"Effort" collocates with "make": "She made a serious effort to solve the complex puzzle." "Performed", "established" and "operated" are not used with "effort".
+
+=== 82
+chapter: Grammar
+subtopic: Conditionals and Tense Sequence
+difficulty: EASY
+answer: A
+stem:
+Fill in the blank with the appropriate tense.
+
+If technological advancements _________ at the current pace, we will soon witness innovations previously deemed impossible.
+A: continue
+B: continued
+C: had continued
+D: have continued
+solution:
+This is a first conditional: the main clause has "will witness", so the if-clause takes the simple present, "continue" (plural, agreeing with "advancements"). "Continued" (B) and "had continued" (C) belong to the second and third conditionals, and "have continued" (D) does not fit a condition about the future.
+
+=== 83
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: EASY
+answer: B
+stem:
+Read the sentence below and choose the idiom meaning that best fits the context:
+
+“Meeta says she doesn’t want to become a big wheel in the company because she doesn’t want so much responsibility.”
+
+What does the idiom “a big wheel” mean in this context?
+A: A person who does physical work in the company
+B: A person who is important or powerful in an organization
+C: A person who constantly changes jobs in the company
+D: A person who causes problems in the company
+solution:
+"A big wheel" is an important, influential person in an organisation. The context agrees: Meeta avoids becoming one because it would bring "so much responsibility".
+
+=== 84
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom:
+**Put a good face on**
+A: To appear angry despite happiness
+B: To act cheerfully despite adversity
+C: To distort the truth intentionally
+D: To change appearance for attention
+solution:
+To "put a good face on" something is to appear cheerful or make the best of a bad situation, that is, to act cheerfully despite adversity.
+
+=== 85
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+Choose the **correct spelling** of a word meaning 'abundant in growth, especially vegetation'.
+A: Luxuriant
+B: Luxuirant
+C: Luxurient
+D: Luxureant
+solution:
+The word is "luxuriant" (luxur + iant), meaning growing thickly and richly. B swaps "ri" to "ir", C ends in "-ient" and D in "-eant".
+
+=== 86
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Spot the **correct spelling** of a practitioner who treats musculoskeletal issues.
+A: Chiropracter
+B: Kiropractor
+C: Chiropractor
+D: Chirapractor
+solution:
+The correct spelling is "chiropractor" (chiro-, hand + -practor). A ends in "-er", B starts with "K", and D has "a" for "o" after "chir".
+
+=== 87
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: B
+stem:
+Identify the **misspelt** word.
+A: Anathema
+B: Renumeration
+C: Obstreperous
+D: Epistolary
+solution:
+The word for payment is "remuneration" (re-mu-ner-ation, from Latin munus, gift); "renumeration" swaps the m and n. Anathema, obstreperous and epistolary are spelt correctly.
+
+=== 88
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: B
+stem:
+Identify the **misspelt** word.
+A: Disconsolate
+B: Demogoguery
+C: Temerity
+D: Grandiloquent
+solution:
+The correct spelling is "demagoguery" (from "demagogue", with "a" after "dem"). Disconsolate, temerity and grandiloquent are spelt correctly.
+
+=== 89
+chapter: Spotting Errors
+subtopic: Agreement and Pronouns
+difficulty: EASY
+answer: B
+stem:
+**Find the part of the sentence that contains an error:**
+No less than five hundred students (1)/ has enrolled in (2)/ the online preparatory course (3)/ for civil service exams. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+The subject "five hundred students" is plural, so the verb must be "have enrolled", not "has enrolled". The error is in part (2).
+
+=== 90
+chapter: Spotting Errors
+subtopic: Connectors and Word Order
+difficulty: MODERATE
+answer: A
+stem:
+**Find the part of the sentence that contains an error:**
+Rarely the department issues (1)/ such open calls for proposals (2)/ without internal approvals (3)/ from the steering committee. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+A negative adverb such as "rarely" at the start of a sentence needs subject-auxiliary inversion: "Rarely does the department issue ...". The error is in part (1); the other parts are correct.
+
+=== 91
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+The **seal** used on the treaty indicated mutual assent.
+A: The marine biologist studied a wounded seal.
+B: The seal was broken before the parcel arrived.
+C: The office uses a mechanical seal for certification.
+D: He pressed the seal onto the wax to formalize the pact.
+solution:
+In the given sentence "seal" is an official stamp or mark. A homonym is the same word with an unrelated meaning: in A "seal" is the marine animal. B, C and D all use "seal" in the same family of senses (a stamp or a closure that authenticates or secures something).
+
+=== 92
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: HARD
+answer: C
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+The monk noted a red **incipit** at the beginning of the psalm.
+A: The librarian traced the incipit of a Carolingian hymn.
+B: The choir sang the incipit before the full chant began.
+C: The weather forecaster tracked the storm’s incipit.
+D: The scholar cataloged the incipit for liturgical use.
+solution:
+An "incipit" is the opening words of a text, hymn or chant, the sense used in the given sentence and in A, B and D. Only C uses the word with a different meaning, the start or onset of a storm, so C is the sentence that departs from the highlighted word's sense.
+
+=== 93
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: D
+stem:
+**Rearrange the following sentences in correct order to make a logical sentence**
+P: as proxies for social legitimacy Q: Educational credentials R: operate S: in stratified economies
+A: QRSP
+B: PQRS
+C: QPSR
+D: QRPS
+solution:
+The subject Q "Educational credentials" takes the verb R "operate", which is completed by P "as proxies for social legitimacy", and the setting S "in stratified economies" closes the sentence: QRPS. "Operate as" belongs together, so the verb should not be separated from "as proxies" by the place phrase (A).
+
+=== 94
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: C
+stem:
+**Rearrange the following sentences in correct order to make a logical sentence**
+P: in trans-border water negotiations Q: Hydro-political asymmetries R: continue to shape S: regional cooperation outcomes
+A: RQSP
+B: QSPR
+C: QRSP
+D: PQRS
+solution:
+Subject Q "Hydro-political asymmetries", verb R "continue to shape", object S "regional cooperation outcomes", then the setting P "in trans-border water negotiations": QRSP.
+
+=== 95
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: C
+stem:
+**A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.**
+The economist said that had the reforms been implemented sooner, the economy would have recovered faster.
+A: “If the reforms had implemented sooner, the economy would recover faster,” said the economist.
+B: “If the reforms had been implemented sooner, the economy recovered faster,” said the economist.
+C: “Had the reforms been implemented sooner, the economy would have recovered faster,” said the economist.
+D: “If only the reforms had been implemented sooner, the economy will recover faster,” he said.
+solution:
+A third-conditional statement keeps its tenses in reported speech, so the direct form is the same clause: "Had the reforms been implemented sooner, the economy would have recovered faster." A drops the passive "been" and uses "would recover", B uses "recovered" for "would have recovered", and D uses "will recover" and changes the meaning with "If only".
+
+=== 96
+chapter: Cloze Test
+subtopic: Cloze: The Grammar Around the Blank
+difficulty: EASY
+answer: A
+context:
+Complete the following passage by filling in the blanks with the most appropriate words from the options given below.
+
+In contemporary cognitive psychology, attention is regarded as the gateway of perception, ________ (A) the selection and filtering of sensory information before it reaches conscious awareness. This mechanism determines how individuals construct their subjective reality in complex environments, thereby underpinning adaptive behavior and learning efficiency in everyday functioning. ________ (B) researchers have long debated its limitations, recent experimental findings suggest that attention is far more dynamic than previously assumed, particularly under conditions of high cognitive load and environmental uncertainty, which carries significant implications for designing effective cognitive training interventions. Psychologists often ________ (C) elaborate experiments involving divided attention tasks to examine how individuals allocate mental resources under varying conditions, especially when competing stimuli demand simultaneous processing, in both laboratory and real-world multitasking scenarios. Such studies reveal that cognitive overload can distort the mental ________ (D) of decision-making, leading to systematic errors in judgment and memory recall, thereby challenging earlier models of rational cognition within both clinical and educational assessments. Moreover, the role of attention is increasingly examined ________ (E) emotional regulation, highlighting its influence not only on perception but also on affective states, stress response, and interpersonal behaviour in both clinical psychology and applied neurocognitive research.
+stem:
+The correct option to fill in blank (A) is:
+A: governing
+B: governed
+C: to govern
+D: governs
+solution:
+After the comma the blank opens a participle phrase that describes attention: "attention is regarded as the gateway of perception, governing the selection and filtering ...". The active present participle fits because attention does the governing. "Governed" (B) would make attention the thing governed, "governs" (D) is a finite verb with no subject or conjunction, and "to govern" (C) wrongly expresses purpose.
+
+=== 97
+chapter: Cloze Test
+subtopic: Cloze: The Grammar Around the Blank
+difficulty: EASY
+answer: D
+context_from: 96
+stem:
+The correct connector for the blank (B) is:
+A: Since
+B: Because
+C: Unless
+D: While
+solution:
+The two clauses contrast: researchers have debated attention's limitations, yet new findings show it is more dynamic. "While" (meaning although) expresses that contrast. "Since" and "Because" give a cause, and "Unless" a condition, none of which fits.
+
+=== 98
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: B
+context_from: 96
+stem:
+The correct phrasal verb for the blank (C) is:
+A: bring up
+B: carry out
+C: set off
+D: take over
+solution:
+Experiments are "carried out" (conducted): "Psychologists often carry out elaborate experiments". "Bring up" means raise a topic, "set off" means start a journey or trigger, and "take over" means assume control.
+
+=== 99
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: MODERATE
+answer: A
+context_from: 96
+stem:
+The most appropriate word for the blank (D) is:
+A: architecture
+B: apparatus
+C: spectrum
+D: momentum
+solution:
+"The mental architecture of decision-making" is the structure of the cognitive processes behind decisions, which overload can distort and which "earlier models of rational cognition" describe. "Apparatus" suggests physical equipment, "spectrum" a range, and "momentum" a driving force, none of which is "distorted" into systematic errors in this sense.
+
+=== 100
+chapter: Cloze Test
+subtopic: Cloze: The Grammar Around the Blank
+difficulty: EASY
+answer: A
+context_from: 96
+stem:
+The correct prepositional phrase for the blank (E) is:
+A: in relation to
+B: in contrast to
+C: in addition to
+D: on behalf of
+solution:
+Attention "is increasingly examined in relation to emotional regulation", that is, in connection with it, which the rest of the sentence develops (its influence on affective states). "In contrast to" sets them against each other, "in addition to" would need something else being examined, and "on behalf of" makes no sense here.
+
