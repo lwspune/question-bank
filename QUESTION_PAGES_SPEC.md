@@ -1,6 +1,8 @@
 # One page per question: analysis and pilot plan
 
-Written 2026-12-01. **Owner decision the same day: build a pilot, but only AFTER the Cloudflare move ([CLOUDFLARE_MOVE_SPEC.md](CLOUDFLARE_MOVE_SPEC.md)). The move is the priority.** Nothing here has been built. When the move is done, turn section 6 into a full plan (route, data, tests, success rule) and get the owner's OK before writing code.
+Written 2026-12-01. **Owner decision the same day: build a pilot, but only AFTER the Cloudflare move ([CLOUDFLARE_MOVE_SPEC.md](CLOUDFLARE_MOVE_SPEC.md)). The move is the priority.** Later that day the owner asked to start the pilot now, on Vercel ("lets do pilot of per question page"); the page is a plain Next.js route, so it moves with the site.
+
+**Built 2026-12-01 (branch `feat/question-pages`, migration 0305), owner's choices:** all ~14,900 pages at once (JEE Mains 10,045 · MH HSC 12 board 2,131 · SSC CGL 2025 2,743, PUBLIC pyq with a solution of 150+ characters, not cancelled); Bing first (googlebot-only noindex, `GOOGLE_INDEXES_QUESTION_PAGES` in `src/lib/questionPages/pilot.ts`); SSC CGL slice = 2025. Route `src/app/questions/[examSlug]/[subjectSlug]/[chapterSlug]/[questionSlug]/`, pure core + loader `src/lib/questionPages/`, Bing-only sitemap `/questions-sitemap.xml` (`npm run seo:indexnow -- --sitemap=/questions-sitemap.xml --apply` sends it). Growth experiment `question-pages`. **Not in v1:** subtopic weightage (no per-subtopic paper weights exist yet), the common-traps fallback (its 50-page launch read comes first), wrong-option reasons (section 8).
 
 **Section 8, wrong-option reasons (owner, 2026-12-01), runs on its own clock:** the DATA work may start now, alongside the move; the code (table, surfaces) comes later, after a plan and the owner's OK.
 
