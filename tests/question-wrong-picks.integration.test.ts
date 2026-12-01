@@ -14,6 +14,9 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { testRunId } from "./helpers/runId";
+
+const RUN_ID = testRunId();
 
 const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -44,14 +47,14 @@ describe.skipIf(!HAS_ENV)("question_wrong_picks", () => {
     wrong = opts.filter((o) => !o.is_correct).map((o) => o.label).sort();
 
     const { data: u, error: ue } = await admin.auth.admin.createUser({
-      email: `wrong-picks-${Date.now()}@test.local`,
+      email: `wrong-picks-${RUN_ID}@test.local`,
       password: `pw-${Math.random()}`,
       email_confirm: true,
     });
     if (ue) throw new Error(ue.message);
     userId = u.user!.id;
     const { data: u2, error: ue2 } = await admin.auth.admin.createUser({
-      email: `wrong-picks-2-${Date.now()}@test.local`,
+      email: `wrong-picks-2-${RUN_ID}@test.local`,
       password: `pw-${Math.random()}`,
       email_confirm: true,
     });
