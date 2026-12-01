@@ -103,6 +103,10 @@ like CHSL 2025: no `text.txt`, every line in English then Hindi (write the Engli
 numbers stamped by us. Its pages carry a "https://sscstudy.com/" footer and Oliveboard's pale
 watermark: ignore both. CPO is a graduate-level exam: rate difficulty on the Tier I scale. English only.
 
+**CGL 2026 Tier I (`t1-2026-...`)** is the 2025 render as Prepp prints it: read it exactly like a 2025
+shift (no `text.txt`, English only, Prepp's watermark already gone from the sheets). Every stem of a
+passage set is one picture holding the passage and the question; your prompt names the set.
+
 ## Rules
 
 1. **Never open** `questions.json`, `geometry.json`, `rows.json` or anything else under
