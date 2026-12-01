@@ -107,6 +107,15 @@ export const PAPER_PAGES_SIGNUPS_KEEP = 10;
 export const PAPER_PAGES_CHATGPT_KEEP = 2;
 
 /**
+ * "question-pages" (QUESTION_PAGES_SPEC.md section 6): roll the pages out to
+ * every exam if pilot pages bring this many ChatGPT signups in 4 weeks and the
+ * site's Google-indexed count does not fall...
+ */
+export const QUESTION_PAGES_SIGNUPS_KEEP = 30;
+/** ...and drop them under this many. */
+export const QUESTION_PAGES_SIGNUPS_DROP = 10;
+
+/**
  * "notes-titles": keep the student wording on the notes titles if signups
  * whose first page was a /notes page reach this share of all signups in the
  * window. A SHARE, not a count: the four weeks before already held 20 of 511
@@ -700,7 +709,8 @@ export type Readout =
   | "partner-courses"
   | "exam-rooms"
   | "homi-bhabha-score"
-  | "download-pass";
+  | "download-pass"
+  | "question-pages";
 
 export type Experiment = {
   id: string;
@@ -1911,6 +1921,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     status: "running",
   },
   {
+    id: "question-pages",
+    title: "One page per question (pilot)",
+    change:
+      "Every past-year question with a worked solution in JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025 (~14,900) gets its own page under its chapter, /questions/<exam>/<subject>/<chapter>/<first words>-<id>: the stem as the heading, the answer and full solution open with no sign-in, the sitting, the repeat line, the share who got it right, the chapter's weight, the paper's previous and next question and similar questions. Each chapter page's card links it (Question page). Bing first: a googlebot-only noindex, a separate sitemap (/questions-sitemap.xml) sent to Bing and IndexNow, not to Google.",
+    why: "ChatGPT brings ~57% of signups and links chapter pages (897 of ~1,430 ChatGPT signups in the 28 days to 2026-12-01 landed on one), never a question: no page of ours is a close match for a pasted question, the search Allen, Cracku and Competishun each answer with one page per question.",
+    metric:
+      "ChatGPT signups whose first page was a question page (student_profiles.acq_landing with five path segments under /questions), against chapter-page landings for the same exams (baseline 28 days to 2026-12-01: MH HSC 12 223, SSC CGL 134, JEE Mains 55); the pilot's indexed share in Bing Webmaster Tools; the site's Google-indexed count",
+    rule: `Roll out to every exam if pilot pages bring ${QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups in 4 weeks and the site's Google-indexed count does not fall; drop them under ${QUESTION_PAGES_SIGNUPS_DROP}. Proposal: the owner sets the final rule.`,
+    liveSince: "2026-12-01",
+    windowDays: 28,
+    readout: "question-pages",
+    status: "running",
+  },
+  {
     id: "download-pass",
     title: "A short Download Pass after a no at a download box",
     change:
@@ -2123,11 +2147,23 @@ export type ReadingMetric =
   | "v-follow-up"
   | "visual-finished"
   | "visual-still"
-  | "homework-day-visitors";
+  | "homework-day-visitors"
+  | "question-page-signups"
+  | "question-page-bing-indexed";
 
 export type Reading = { on: string; value: number; note?: string };
 
 export const READINGS: Record<ReadingMetric, { label: string; source: string; entries: Reading[] }> = {
+  "question-page-signups": {
+    label: "ChatGPT signups whose first page was a question page",
+    source: "student_profiles (staff excluded) where acq_source ilike '%chatgpt%' and acq_landing has five path segments under /questions, created_at >= the live date",
+    entries: [],
+  },
+  "question-page-bing-indexed": {
+    label: "Question pages indexed by Bing",
+    source: "Bing Webmaster Tools, Sitemaps: /questions-sitemap.xml, indexed URLs (read by hand)",
+    entries: [],
+  },
   "google-indexed": {
     label: "Google indexed pages",
     source: "Search Console → Pages → Indexed",
