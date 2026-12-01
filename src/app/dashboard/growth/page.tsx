@@ -56,6 +56,8 @@ import {
   PRACTICE_TESTS_ANSWERED_KEEP_PCT,
   PRACTICE_TESTS_STARTED_KEEP,
   PAPER_PAGES_SIGNUPS_KEEP,
+  QUESTION_PAGES_SIGNUPS_KEEP,
+  QUESTION_PAGES_SIGNUPS_DROP,
   PYQ_WORDING_IMPRESSIONS_KEEP_RATIO,
   V_FINDER_NOT_FOUND_MAX_PCT,
   V_EXPLAIN_STUDENTS_KEEP,
@@ -1050,6 +1052,19 @@ export default async function GrowthPage() {
             the rooms if {EXAM_ROOMS_JOINERS_KEEP}+ students join, joiners come back on {EXAM_ROOMS_RETURN_LIFT}x+ the days
             of matched non-joiners, and the 3 busiest rooms average {EXAM_ROOMS_MESSAGES_PER_DAY}+ student message a day.
           </p>
+        );
+      case "question-pages":
+        return (
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))}: roll out to every exam if pilot pages bring{" "}
+              {QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups and the site&rsquo;s Google-indexed count does not fall; drop
+              them under {QUESTION_PAGES_SIGNUPS_DROP}.
+            </p>
+            <ReadingsList metric="question-page-signups" />
+            <ReadingsList metric="question-page-bing-indexed" />
+            <ReadingsList metric="google-indexed" />
+          </div>
         );
       case "download-pass":
         return (

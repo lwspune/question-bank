@@ -401,6 +401,10 @@ async function main() {
         // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
         line = "by hand: scripts/partner-courses/readout.sql";
         break;
+      case "question-pages":
+        // Read by hand: ChatGPT signups landing on a question page (student_profiles.acq_landing), Bing Webmaster, GSC.
+        line = "by hand: acq_landing under /questions with five segments + Bing Webmaster + GSC indexed";
+        break;
       case "download-pass":
         // Read by hand: download-box offers shown, passes paid by scope and takings per student (migration 0303).
         line = "by hand: scripts/billing/download-pass-readout.sql";

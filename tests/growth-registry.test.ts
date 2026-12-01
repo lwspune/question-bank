@@ -116,6 +116,7 @@ describe("EXPERIMENTS", () => {
       "practice-trial",
       "premium-limits",
       "pyq-wording",
+      "question-pages",
       "referrals",
       "repeat-line",
       "resource-chips",
