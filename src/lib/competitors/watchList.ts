@@ -3,6 +3,23 @@ import type { WatchItem } from "./model";
 /** Products outside our audiences with something worth borrowing. Newest first. */
 export const WATCH_LIST: WatchItem[] = [
   {
+    id: "pyqbox",
+    name: "PYQBox",
+    url: "https://pyqbox.com/",
+    covers:
+      "Free PYQ practice with no sign-up: 94,900 questions, 1994-2026, from JEE Main and Advanced (16,854), NEET UG (6,284), IISER IAT (480), SSC CGL, CHSL, CPO, MTS, GD and Stenographer (49,083) and GATE ME, CE, EC, CS, EE and DA (22,199), plus 1,863 NExT practice cases it wrote itself. Worked solutions for JEE, NEET and IAT; answer keys only for SSC and GATE",
+    whyNotCompared:
+      "Our only audience table is Maharashtra 12th science, and it has no MHT-CET or board content, so it matches no table. It is on the watch list because it goes after the same students as our JEE, NEET, SSC and GATE banks with the same pitch: free PYQs by chapter, paper and year. Added at the owner's request on 2026-12-01. The domain was registered on 2026-08-16, it runs Google AdSense and sells nothing.",
+    lessons: [
+      "One indexable page per question (about 25,000 in its sitemaps), titled with the sitting ('JEE Main 2022 (25 Jun Shift 2) PYQ') and carrying Quiz, Question and Answer structured data. We index chapters, not questions. Assessed for us on 2026-12-01 and deferred: Google has not yet indexed most of the sitemap we already have, and the incumbents (Allen, Cracku, Competishun) already hold these searches one page per question.",
+      "A wrong answer asks 'Why did you miss it?' (silly mistake, concept gap, forgot formula, misread, calculation error, time pressure) before it goes into the mistake notebook. We record the miss in /review but never its reason, which is the metacognition principle our engagement gate asks for.",
+      "Coverage we lack: JEE Advanced, GATE beyond Computer Science (Mechanical, Civil, Electronics, Electrical, Data Science), and SSC MTS, GD and Stenographer. Candidates for our ingestion list.",
+      "All practice works signed out, with history kept in the browser; signing in only syncs it and opens the study room. The opposite of our signed-out limits. Watch whether students move to it, but do not copy it while our limits are a running experiment.",
+      "Honest labels we already share: SSC and GATE pages say they carry no worked solutions, and the NExT cases are marked 'not previous year questions' and kept out of search.",
+    ],
+    checkedOn: "2026-12-01",
+  },
+  {
     id: "vantagenex",
     name: "VantageNex",
     url: "https://vantagenex.ai/",
