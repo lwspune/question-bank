@@ -43,9 +43,9 @@ describe("AWS lab CloudFormation template", () => {
     expect(Object.keys(buildTemplate(base).Resources)).not.toContain("ImageFunction");
   });
 
-  it("puts the S3 patterns before the server's so _next/static never reaches the server", () => {
+  it("keeps OpenNext's order: CloudFront takes the FIRST match, so _next/data/* must come before _next/*", () => {
     const patterns = dist(buildTemplate(base)).CacheBehaviors.map((b: any) => b.PathPattern);
-    expect(patterns.indexOf("_next/*")).toBeLessThan(patterns.indexOf("_next/data/*"));
+    expect(patterns).toEqual(["_next/data/*", "_next/*", "icons/*", "sw.js"]);
   });
 
   it("marks every answer noindex: every behaviour carries the noindex response headers", () => {
@@ -107,7 +107,7 @@ describe("AWS lab CloudFormation template", () => {
     const env = t.Resources.ServerFunction.Properties.Environment.Variables;
     expect(env.SUPABASE_SERVICE_ROLE_KEY).toEqual({ Ref: "SupabaseServiceKey" });
     expect(env.CACHE_BUCKET_KEY_PREFIX).toBe("_cache");
-    expect(env.HOST_PLATFORM).toBeUndefined();
+    expect(Object.keys(env)).not.toContain("HOST_PLATFORM");
   });
 
   it("caps the server's logs at 7 days", () => {

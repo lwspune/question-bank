@@ -45,10 +45,9 @@ export function buildTemplate({ output, codeMode }) {
   if (!origins.default) throw new Error("OpenNext output has no default server origin");
   const streaming = origins.default.streaming === true;
 
-  const behaviors = (output.behaviors ?? []).filter((b) => b.pattern !== "*" && b.origin !== "imageOptimizer");
-  // S3 first: CloudFront takes the first matching pattern, and `_next/*` must win over anything
-  // the server also matches.
-  const ordered = [...behaviors.filter((b) => b.origin === "s3"), ...behaviors.filter((b) => b.origin !== "s3")];
+  // OpenNext's own order, kept: CloudFront takes the FIRST matching pattern, and OpenNext lists the
+  // server's patterns (`_next/data/*`) before the static folders (`_next/*`), which would swallow them.
+  const ordered = (output.behaviors ?? []).filter((b) => b.pattern !== "*" && b.origin !== "imageOptimizer");
 
   const serverBehavior = (pattern) => ({
     ...(pattern ? { PathPattern: pattern } : {}),
