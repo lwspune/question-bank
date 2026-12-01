@@ -18,16 +18,18 @@ out() { aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].
 clear_failed() {
   local s
   s=$(aws cloudformation describe-stacks --stack-name "$1" --query 'Stacks[0].StackStatus' --output text 2>/dev/null || echo NONE)
-  if [ "$s" = "ROLLBACK_COMPLETE" ]; then
-    echo "stack $1 is ROLLBACK_COMPLETE from an earlier failed create; deleting it"
+  if [ "$s" = "ROLLBACK_COMPLETE" ] || [ "$s" = "CREATE_FAILED" ] || [ "$s" = "ROLLBACK_FAILED" ]; then
+    echo "stack $1 is $s from an earlier failed create; deleting it"
     aws cloudformation delete-stack --stack-name "$1"
     aws cloudformation wait stack-delete-complete --stack-name "$1"
   fi
 }
 
+# Why a create failed: every FAILED event with its reason, one per line. (Run 46641461483 printed
+# only resource names and "None" with --output text + --max-items.)
 events() {
-  aws cloudformation describe-stack-events --stack-name "$1" --max-items 40 \
-    --query 'StackEvents[?contains(ResourceStatus, `FAILED`)].[LogicalResourceId,ResourceStatus,ResourceStatusReason]' --output text || true
+  aws cloudformation describe-stack-events --stack-name "$1" --output json \
+    | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const e of JSON.parse(s).StackEvents.filter(e=>/FAILED/.test(e.ResourceStatus)))console.log(e.LogicalResourceId+" "+e.ResourceStatus+": "+e.ResourceStatusReason)})' || true
 }
 
 echo "== storage stack"
@@ -70,11 +72,14 @@ if [ -d .open-next/cache ]; then
   echo "stored pages: $(find .open-next/cache -type f | wc -l) files"
 fi
 
+echo "== Lambda limits in this account (crawler bursts need concurrency)"
+aws lambda get-account-settings --query 'AccountLimit.{concurrent:ConcurrentExecutions,unreserved:UnreservedConcurrentExecutions,codeSize:TotalCodeSize}' --output text || true
+
 echo "== server stack"
 node scripts/aws/lab-template.mjs .open-next/open-next.output.json "$MODE" "$RUNNER_TEMP/lab-template.json"
 clear_failed "$STACK"
 aws cloudformation deploy --stack-name "$STACK" --template-file "$RUNNER_TEMP/lab-template.json" \
-  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset \
+  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --disable-rollback \
   --parameter-overrides "BucketName=$BUCKET" "CodeRef=$CODE" "SupabaseUrl=$SB_URL" "SupabaseAnonKey=$SB_ANON" "SupabaseServiceKey=$SB_SERVICE" \
   || { events "$STACK"; exit 1; }
 
