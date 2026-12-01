@@ -21,7 +21,7 @@ import type { Metadata } from "next";
 import { cache, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCheck, Lightbulb, Repeat2, Target, Users } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCheck, FileText, Lightbulb, MousePointerClick, Repeat2, Target, Timer, Users } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
@@ -45,10 +45,11 @@ import { examRobots } from "@/lib/seo/examRobots";
 import { SITE_URL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { GOOGLE_INDEXES_QUESTION_PAGES } from "@/lib/questionPages/pilot";
-import { plainStem } from "@/lib/questionPages/slug";
+import { mathSafePrefix } from "@/lib/questionPages/slug";
 import { questionPageDescription, questionPageRobots, questionPageTitle } from "@/lib/questionPages/meta";
 import { questionJsonLd } from "@/lib/questionPages/jsonLd";
 import { loadQuestionPage, type PageLink, type QuestionPageData } from "@/lib/questionPages/query";
+import { paperLine, paperLinks } from "@/lib/questionPages/extras";
 
 /** Kept a week: a question changes rarely, and crawlers come back to one page months apart. */
 export const revalidate = 604800;
@@ -119,9 +120,13 @@ function breadcrumbLd(d: QuestionPageData, title: string) {
   };
 }
 
-function shortText(stem: string, max = 110): string {
-  const plain = plainStem(stem);
-  return plain.length <= max ? plain : `${plain.slice(0, max).replace(/\s+\S*$/, "")}…`;
+/** A linked question's stem as maths, two lines at most: cut before any maths the 400-character read left open. */
+function StemPreview({ text }: { text: string }) {
+  return (
+    <span className="line-clamp-2 font-serif [&_.katex]:max-w-full">
+      <KatexRenderer text={mathSafePrefix(text)} />
+    </span>
+  );
 }
 
 function NeighbourLink({ link, dir }: { link: PageLink; dir: "prev" | "next" }) {
@@ -136,7 +141,7 @@ function NeighbourLink({ link, dir }: { link: PageLink; dir: "prev" | "next" }) 
       {dir === "prev" && <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />}
       <span className="min-w-0">
         <span className="block text-xs font-medium text-muted-foreground">{dir === "prev" ? "Previous question" : "Next question"}</span>
-        <span className="line-clamp-2">{shortText(link.text, 90)}</span>
+        <StemPreview text={link.text} />
       </span>
       {dir === "next" && <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />}
     </Link>
@@ -153,6 +158,8 @@ export default async function QuestionPage(props: Props) {
   const isSubjective = q.questionFormat === "subjective";
   const twins = d.twins.length ? summariseTwins(d.twins, landing.examName) : null;
 
+  const examDisplay = getExamBySlug(landing.examSlug)?.displayName ?? landing.examName;
+  const paper = paperLinks(d.paperHref);
   const practise = landingFilterParams(landing);
   if (q.subtopic) practise.set("subtopicIds", q.subtopic.id);
 
@@ -173,7 +180,9 @@ export default async function QuestionPage(props: Props) {
     });
   }
   if (d.pct) facts.push({ key: "pct", icon: Users, body: d.pct });
+  if (d.wrongPick) facts.push({ key: "wrong-pick", icon: MousePointerClick, body: d.wrongPick });
   if (d.weight) facts.push({ key: "weight", icon: Target, body: d.weight });
+  if (d.subtopicWeight) facts.push({ key: "subtopic-weight", icon: Target, body: d.subtopicWeight });
   if (twins) {
     facts.push({
       key: "twins",
@@ -325,6 +334,30 @@ export default async function QuestionPage(props: Props) {
             </ul>
           )}
 
+          {d.traps.length > 0 && (
+            <section className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50 p-3 text-sm dark:border-amber-500/40 dark:bg-amber-500/10" aria-label="Common traps">
+              <h2 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+                <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+                Common traps
+              </h2>
+              <ul className="mt-2 space-y-2">
+                {d.traps.map((t) => (
+                  <li key={t.title}>
+                    <p className="font-semibold text-foreground">
+                      <KatexRenderer text={t.title} />
+                    </p>
+                    <div className="text-muted-foreground">
+                      <KatexRenderer text={t.body} />
+                    </div>
+                    <Link href={t.href} prefetch={false} className="text-xs font-medium text-brand-accent underline-offset-2 hover:underline">
+                      In the notes
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
             <AskVButton questionId={q.id} chose={null} />
             <ReportQuestionDialog questionId={q.id} isLoggedIn={false} />
@@ -338,14 +371,6 @@ export default async function QuestionPage(props: Props) {
               <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
             </QuietLink>
           </Button>
-          {d.paperHref && (
-            <Button asChild variant="outline" size="wrap">
-              <Link href={d.paperHref}>
-                <ClipboardCheck className="mr-1.5 h-4 w-4 shrink-0" />
-                {q.questionNumber ? `Q${q.questionNumber.replace(/^q\.?\s*/i, "")} of the full paper` : "The full paper"}
-              </Link>
-            </Button>
-          )}
           {d.notes && (
             <Button asChild variant="outline" size="wrap">
               <Link href={d.notes.href}>
@@ -355,6 +380,33 @@ export default async function QuestionPage(props: Props) {
             </Button>
           )}
         </div>
+
+        {q.pyqYear !== null && (
+          <section className="mt-6 rounded-xl border bg-card p-4" aria-label="The paper">
+            <p className="flex items-center gap-2 text-sm font-medium">
+              <ClipboardCheck className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+              {paperLine({ questionNumber: q.questionNumber, examDisplay, sitting: d.sitting, year: q.pyqYear })}
+            </p>
+            {paper && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button asChild variant="outline" size="wrap">
+                  <Link href={paper.read} prefetch={false}>
+                    <FileText className="mr-1.5 h-4 w-4 shrink-0" />
+                    Read the full paper
+                  </Link>
+                </Button>
+                {paper.mock && (
+                  <Button asChild variant="outline" size="wrap">
+                    <Link href={paper.mock} prefetch={false}>
+                      <Timer className="mr-1.5 h-4 w-4 shrink-0" />
+                      Take it as a timed mock
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            )}
+          </section>
+        )}
 
         {(d.prev || d.next) && (
           <nav className="mt-6 flex gap-2" aria-label="This paper">
@@ -377,7 +429,7 @@ export default async function QuestionPage(props: Props) {
                     href={s.href}
                     className="block rounded-lg border bg-card p-3 text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {shortText(s.text)}
+                    <StemPreview text={s.text} />
                   </Link>
                 </li>
               ))}

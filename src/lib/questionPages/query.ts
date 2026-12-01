@@ -16,7 +16,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAnonClient, createTypedAnonClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { readAllPages } from "@/lib/supabase/readAllPages";
-import { listChapterLandings, landingHref, type ChapterLanding } from "@/lib/questions/landing";
+import { listChapterLandings, landingHref, loadLandingSubtopics, type ChapterLanding } from "@/lib/questions/landing";
 import { queryQuestionsByIds, type QuestionRow } from "@/lib/questions/query";
 import { publicPyqNote, sittingLabel } from "@/lib/questions/publicPyqNote";
 import { loadRepeatGroups } from "@/lib/questions/repeatQuery";
@@ -34,11 +34,22 @@ import { MIN_SOLUTION_CHARS, QUESTION_PAGE_PILOT, isPilotQuestion, pilotEntryFor
 import { idRange, parseQuestionSegment, questionPageHref } from "./slug";
 import { resolveQuestionRequest, type QuestionResolution } from "./resolve";
 import { paperNeighbours } from "./neighbours";
+import { moreQuestionLinks, pickTraps, subtopicWeightLine, topWrongPick, wrongPickLine, type PageTrap } from "./extras";
+import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterIndex.generated";
+import { loadChapterContent } from "@/lib/notes/chapterSource";
+import type { ChapterWeight } from "@/lib/me/startNext";
 
 /** How many questions the "similar" list shows. */
 const SIMILAR_MAX = 6;
 
-/** A question_page_pool row (migration 0305). */
+/**
+ * The common-traps fallback (spec section 6) waits on the owner's launch rule:
+ * read 50 random pilot pages and switch it on only if 10% or fewer of the traps
+ * miss their question. Off until that read is done and recorded.
+ */
+export const CONCEPT_TRAPS_ON = false;
+
+/** A question_page_pool row (migrations 0305, 0306). */
 export type PoolRow = {
   id: string;
   chapter_id: string;
@@ -53,6 +64,7 @@ type PoolFilters = {
   subtopicId?: string;
   pyqNote?: string;
   ids?: string[];
+  chapterId?: string;
 };
 
 /** The pilot questions of one exam (or a slice of it), every page of them. */
@@ -67,6 +79,7 @@ export async function readPool(db: SupabaseClient, entry: PilotEntry, examId: st
         p_subtopic_id: f.subtopicId ?? null,
         p_pyq_note: f.pyqNote ?? null,
         p_ids: f.ids ?? null,
+        p_chapter_id: f.chapterId ?? null,
       })
       .range(from, to)
   );
@@ -103,6 +116,24 @@ export async function listQuestionPageUrls(examSlug: string): Promise<string[]> 
     if (href) out.push(href);
   }
   return out;
+}
+
+/**
+ * The chapter page's "More questions with full solutions": the chapter's
+ * questions with a page that the page does not show (its first 50 are by
+ * subtopic, then date added, so SSC CGL's 2025 rows were linked from nowhere).
+ * Best-effort: a failed read shows no list.
+ */
+export async function loadMoreQuestionLinks(landing: ChapterLanding, shownIds: ReadonlySet<string>): Promise<{ href: string; text: string }[]> {
+  const entry = QUESTION_PAGE_PILOT.find((p) => p.examSlug === landing.examSlug);
+  if (!entry) return [];
+  return soft("more questions", [] as { href: string; text: string }[], async () =>
+    moreQuestionLinks(
+      await readPool(createSupabaseAnonClient(), entry, landing.examId, { chapterId: landing.chapterId }),
+      shownIds,
+      landingHref(landing)
+    )
+  );
 }
 
 /**
@@ -154,6 +185,12 @@ export type QuestionPageData = {
   weight: string | null;
   /** "62% students got this right", 5+ answers only. */
   pct: string | null;
+  /** "Most students who miss this pick B.", 5+ wrong picks with one option clearly ahead. */
+  wrongPick: string | null;
+  /** "Ellipse: about 3 marks a paper (1%)", subtopics of 10+ questions only. */
+  subtopicWeight: string | null;
+  /** The common-traps fallback, at most 2 (CONCEPT_TRAPS_ON). */
+  traps: PageTrap[];
   notes: { href: string; label: string } | null;
 };
 
@@ -228,7 +265,8 @@ export async function loadQuestionPage(params: {
     return href ? { href, text: r.stem } : null;
   };
 
-  const [paperLinks, sittingRows, similar, twins, weight, pct] = await Promise.all([
+  const correctLabels = question.options.filter((o) => o.isCorrect).map((o) => o.label);
+  const [paperLinks, sittingRows, similar, twins, weights, pct, wrongPick, subtopics, traps] = await Promise.all([
     soft("paper link", new Map<string, string>(), () => getPaperLinksForQuestions(db, [question])),
     raw.pyq_note
       ? soft("paper neighbours", [] as PoolRow[], () =>
@@ -237,9 +275,15 @@ export async function loadQuestionPage(params: {
       : Promise.resolve([] as PoolRow[]),
     soft("similar", { kind: "subtopic" as const, items: [] as PageLink[] }, () => loadSimilar(db, entry, raw, question, toLink)),
     soft("twins", [] as TwinLink[], async () => (await getTwinsForQuestions(createTypedAnonClient(), [raw.id])).links[raw.id] ?? []),
-    soft("weight", null as string | null, () => loadWeight(db, raw, landing)),
+    soft("weight", { line: null, chapter: null } as WeightRead, () => loadWeight(db, raw, landing)),
     soft("pct", null as string | null, async () => (await loadRoomPctLines(createSupabaseAdminClient(), [raw.id])).get(raw.id) ?? null),
+    question.questionFormat === "mcq" || question.questionFormat === undefined
+      ? soft("wrong pick", null as string | null, () => loadWrongPick(raw.id, correctLabels))
+      : Promise.resolve(null),
+    question.subtopic ? soft("subtopics", [] as { name: string; count: number }[], () => loadLandingSubtopics(landing)) : Promise.resolve([]),
+    CONCEPT_TRAPS_ON ? soft("traps", [] as PageTrap[], () => loadQuestionTraps(raw.id)) : Promise.resolve([] as PageTrap[]),
   ]);
+  const subtopicCount = subtopics.find((t) => t.name === question.subtopic?.name)?.count ?? 0;
 
   const { prev, next } = paperNeighbours(
     sittingRows.map((r) => ({ id: r.id, questionNumber: r.question_number })),
@@ -267,8 +311,18 @@ export async function loadQuestionPage(params: {
       next: neighbour(next),
       similar,
       twins,
-      weight,
+      weight: weights.line,
       pct,
+      wrongPick,
+      subtopicWeight: question.subtopic
+        ? subtopicWeightLine({
+            subtopicName: question.subtopic.name,
+            subtopicCount,
+            chapterCount: landing.questionCount,
+            chapterWeight: weights.chapter,
+          })
+        : null,
+      traps,
       notes: notes ? { href: notes.href, label: notes.label } : null,
     },
   };
@@ -308,10 +362,51 @@ async function loadSimilar(
   return { kind: "subtopic", items: pick(await readPool(db, entry, raw.exam_id, { subtopicId: question.subtopic.id })) };
 }
 
+type WeightRead = { line: string | null; chapter: ChapterWeight | null };
+
 /** The chapter's weight in the exam's published papers; for a board paper, the marks it printed. */
-async function loadWeight(db: SupabaseClient, raw: Candidate, landing: ChapterLanding): Promise<string | null> {
+async function loadWeight(db: SupabaseClient, raw: Candidate, landing: ChapterLanding): Promise<WeightRead> {
   const weights = await loadChapterWeights(raw.exam_id);
   const w = weights.filter((x) => x.chapterId === landing.chapterId).sort((a, b) => b.marksPerPaper - a.marksPerPaper)[0];
-  if (w) return `${landing.chapterName}: ${weightLine(w)}`;
-  return marksLine(await loadPaperMarks(db, raw.id));
+  if (w) return { line: `${landing.chapterName}: ${weightLine(w)}`, chapter: w };
+  return { line: marksLine(await loadPaperMarks(db, raw.id)), chapter: null };
+}
+
+/** question_wrong_picks (0306, service role: counts only) through topWrongPick. */
+async function loadWrongPick(questionId: string, correctLabels: readonly string[]): Promise<string | null> {
+  const { data, error } = await createSupabaseAdminClient().rpc("question_wrong_picks", { p_question_ids: [questionId] });
+  if (error) throw new Error(error.message);
+  const picks = ((data ?? []) as { label: string; picks: number }[]).map((r) => ({ label: r.label, n: r.picks }));
+  const label = topWrongPick(picks, correctLabels);
+  return label ? wrongPickLine(label) : null;
+}
+
+/**
+ * The traps of the question's tagged notes concepts (question_concept_tags),
+ * at most 2. Subtopic slugs are unique across every notes chapter, so the
+ * generated chapter index finds each one's chapter, and only those chapters'
+ * content is read.
+ */
+export async function loadQuestionTraps(questionId: string): Promise<PageTrap[]> {
+  const { data, error } = await createSupabaseAnonClient()
+    .from("question_concept_tags")
+    .select("subtopic_slug, concept_slug")
+    .eq("question_id", questionId)
+    .order("tagged_at");
+  if (error) throw new Error(error.message);
+  const tags = (data ?? []).map((t) => ({ subtopicSlug: t.subtopic_slug as string, conceptSlug: t.concept_slug as string }));
+  const traps = new Map<string, { href: string; traps: { title: string; body: string }[] }>();
+  for (const subtopicSlug of new Set(tags.map((t) => t.subtopicSlug))) {
+    const meta = NOTES_CHAPTER_INDEX.find((c) => c.slugs.includes(subtopicSlug));
+    if (!meta) continue;
+    const content = await loadChapterContent(meta.subjectRoute, meta.chapterSlug);
+    const note = content.notes[subtopicSlug];
+    for (const concept of note?.concepts ?? []) {
+      traps.set(`${subtopicSlug}/${concept.slug}`, {
+        href: `/notes/${meta.subjectRoute}/${meta.chapterSlug}/${subtopicSlug}#${concept.slug}`,
+        traps: (concept.traps ?? []).map((t) => ({ title: t.title, body: t.body })),
+      });
+    }
+  }
+  return pickTraps(tags, traps);
 }
