@@ -78,6 +78,9 @@ jobs:
           OPEN_NEXT_DEPLOY=true npx wrangler delete --name pyqvault --force 2>&1 | tail -n 3 || true
           sleep 5
           echo "/ now answers: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://pyqvault.connect-pyqvault.workers.dev/ || true)" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Experiment 6: deleting the Worker removes its custom domain (record and certificate).
+          sleep 20
+          echo "cf.pyqvault.com now answers: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://cf.pyqvault.com/ || echo 'nothing')" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the settings file
         if: always()
