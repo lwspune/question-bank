@@ -1,0 +1,1714 @@
+SSC CGL 2026 Tier I, 15 October 2026, Shift 1. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Calendar and Clock
+subtopic: Calendar
+difficulty: EASY
+answer: D
+stem:
+The Chennai seminar was on \(4^{th}\) July, and the Guwahati on \(10^{th}\) July. The Ahmedabad seminar happened on a date divisible by 4 between them. Pick the CORRECT date.
+A: \(5^{th}\) July
+B: \(6^{th}\) July
+C: \(7^{th}\) July
+D: \(8^{th}\) July
+solution:
+The dates strictly between 4 July and 10 July are 5, 6, 7, 8 and 9 July.
+
+Of these, only 8 is divisible by 4. So the Ahmedabad seminar was on 8th July.
+
+=== 2
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: EASY
+answer: B
+stem:
+If A = 2, B = 4, C = 6, then E = ?
+A: 8
+B: 10
+C: 12
+D: 14
+solution:
+Each letter is coded as twice its position in the alphabet: A (1) = 2, B (2) = 4, C (3) = 6.
+
+E is the 5th letter, so E = 2 \(\times\) 5 = 10.
+
+=== 3
+chapter: Coding-Decoding
+subtopic: Number and Symbol Coding
+difficulty: EASY
+answer: A
+stem:
+In a certain code, 541X1082 is a valid roll number. What is the rule?
+A: Second number is twice the first
+B: Second number is double first minus 1
+C: Second number is double first plus 1
+D: Second number is first number squared
+solution:
+541 \(\times\) 2 = 1082, which is exactly the second number. So the second number is twice the first.
+
+Double minus 1 would give 1081 and double plus 1 would give 1083; 541 squared is far larger.
+
+=== 4
+chapter: Arithmetic Reasoning
+subtopic: Calculation and Number Facts
+difficulty: EASY
+answer: A
+stem:
+The HCF of two numbers is 12 and their LCM is 180. If one number is 60, what is the other?
+A: 36
+B: 24
+C: 40
+D: 90
+solution:
+Product of the two numbers = HCF \(\times\) LCM = 12 \(\times\) 180 = 2160.
+
+Other number = 2160 \(\div\) 60 = 36.
+
+Check: HCF(60, 36) = 12 and LCM(60, 36) = 180.
+
+=== 5
+chapter: Arithmetic Reasoning
+subtopic: Percentages and Interest
+difficulty: EASY
+answer: D
+stem:
+A shopkeeper marked an item 25% above cost price and allowed a discount of 10%. What is his profit percentage?
+A: 15%
+B: 10%
+C: 20%
+D: 12.5%
+solution:
+Let the cost price be 100. Marked price = 125.
+
+Selling price = 125 less 10% = 112.5.
+
+Profit = 12.5 on 100, so 12.5%.
+
+Check: 25 - 10 - \(\frac{25 \times 10}{100}\) = 12.5.
+
+=== 6
+chapter: Series
+subtopic: Number Series
+difficulty: EASY
+answer: A
+stem:
+What comes next? **5, 17, 37, 65, 101, ?**
+A: 145
+B: 139
+C: 137
+D: 130
+solution:
+Differences: 12, 20, 28, 36, rising by 8 each time. The next difference is 44, so the next term is 101 + 44 = 145.
+
+Check: the terms are \(4n^2 + 1\): 5, 17, 37, 65, 101, and for n = 6, 4 \(\times\) 36 + 1 = 145.
+
+=== 7
+chapter: Order, Ranking and Arrangement
+subtopic: Scheduling and Puzzles
+difficulty: HARD
+answer: B
+stem:
+Direction: Read the following information carefully and answer the questions given below.
+
+Nine different color boxes, viz, Red, Black, Pink, Blue, White, Orange, Green, Yellow and Brown are placed one above the other but not necessarily in the same order. Five boxes are placed between the Red and Blue box. The orange color box is placed immediately above the blue box. Only three boxes are between the Orange color box and the White box. As many boxes are placed between Red and White as between Black and Orange. The Green color box is placed below the Black box but not at the bottom. More than four boxes are placed between Orange and Green. One box is between Green and Yellow. The pink box is placed above the Brown box.
+Which of the following statements is FALSE regarding the White color box?
+A: Only one box is placed between the White box and Pink box.
+B: Blue box is placed below White box.
+C: Brown box is immediately below the White box.
+D: White color box is placed exactly in the middle.
+solution:
+Number the positions 1 (top) to 9 (bottom). Red and Blue are 6 apart, and Orange is directly above Blue.
+
+Blue at 7, 8 or 9 (Red at 1, 2 or 3) fails: Orange would be at 6, 7 or 8, and Green, needing more than four boxes between it and Orange while not at the bottom and below Black, has no place, or the Red-White and Black-Orange gaps do not match.
+
+Blue at 3 with Red at 9 fails: Orange 2, White 6, Green 8, Black 5, and Yellow would have to be at 6, which is White.
+
+So Blue is at 2 and Red at 8: Orange 1, White 5, Green 7 (more than four boxes from Orange, not at the bottom). Two boxes lie between Red and White, so two lie between Black and Orange: Black 4. Yellow is two places from Green: 9. Pink above Brown: Pink 3, Brown 6.
+
+Order from top: Orange, Blue, Pink, Black, White, Brown, Green, Red, Yellow.
+
+White is 5th (the middle), Brown is directly below it, and only Black lies between White and Pink. Blue is at 2, ABOVE White, so "Blue box is placed below White box" is false.
+
+=== 8
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: EASY
+answer: A
+stem:
+Find the group of letters that best completes the analogy. Use alphabetical positions and reverse position logic where necessary.
+**ADMS : ZWNH :: BCFK : ?**
+A: YXUP
+B: YXUL
+C: YXTP
+D: YXTL
+solution:
+Each letter is replaced by its opposite letter (position n becomes 27 - n): A to Z, D to W, M to N, S to H.
+
+BCFK: B (2) to Y (25), C (3) to X (24), F (6) to U (21), K (11) to P (16), giving YXUP.
+
+=== 9
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: C
+stem:
+In the questions given below, there are three statements followed by three conclusions I, II, and III. You have to take the given three statements to be true, even if they seem to be at variance from commonly known facts.
+
+Read all the conclusions and then decide which of the given conclusions logically follows from the given statements, disregarding commonly known facts.
+
+**Statements:**
+Some Drain are Leakage
+All Leakage are Hole
+No Leakage are Dump
+**Conclusion:**
+
+I. No Hole are Dump
+II. Some Hole can be Dump
+III. Some Drain are Hole
+A: Only conclusion I follows
+B: Only conclusions I and II follow
+C: Only conclusions II and III follow
+D: All the conclusions follow
+solution:
+Some Drain are Leakage and all Leakage are Hole, so the Drains that are Leakage are Hole: Some Drain are Hole. III follows.
+
+Dump is kept away only from Leakage. The part of Hole outside Leakage may or may not meet Dump, so "Some Hole can be Dump" is a valid possibility (II follows) and "No Hole are Dump" is not certain (I does not follow).
+
+So only II and III follow.
+
+=== 10
+chapter: Coding-Decoding
+subtopic: Letter Coding
+difficulty: EASY
+answer: A
+stem:
+In a certain code, OBJECT is written as OTBJEC. How is MARKET written?
+A: MTARKE
+B: MERKAT
+C: MREKAT
+D: MTAKRE
+solution:
+OBJECT to OTBJEC: the first letter stays and the last letter (T) moves to second place, the rest following in order (O, T, B, J, E, C).
+
+MARKET: M stays, T moves to second place, then A, R, K, E, giving MTARKE.
+
+=== 11
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+If PLANE is coded as QMBOF, how is QMBOF coded?
+A: RNCPG
+B: PLNED
+C: RMCPG
+D: QMBNF
+solution:
+Each letter moves one place forward: P to Q, L to M, A to B, N to O, E to F.
+
+QMBOF: Q to R, M to N, B to C, O to P, F to G, giving RNCPG.
+
+=== 12
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: MODERATE
+answer: D
+stem:
+In a certain code language, "CHARACTERISTIC" is written as "CIASADTFRJSUID". How will "ADMINISTRATION" be written?
+A: AEMJNSRUJBTJOO
+B: AEMJNJSURJBOTO
+C: AEMJNSJURBTJOO
+D: AEMJNJSURBTJOO
+solution:
+Letters in odd places stay; letters in even places move one place forward: C, H to I, A, R to S, A, C to D, T, E to F, R, I to J, S, T to U, I, C to D.
+
+ADMINISTRATION: A, D to E, M, I to J, N, I to J, S, T to U, R, A to B, T, I to J, O, N to O.
+
+Code: AEMJNJSURBTJOO.
+
+=== 13
+chapter: Series
+subtopic: Squares, Cubes and Primes
+difficulty: MODERATE
+answer: A
+stem:
+Find the missing number in the following series:
+61, 211, ?, 991, 1717
+A: 505
+B: 515
+C: 525
+D: 545
+solution:
+61 = \(4^3 - 3\), 211 = \(6^3 - 5\), 991 = \(10^3 - 9\), 1717 = \(12^3 - 11\).
+
+The missing term is \(8^3 - 7\) = 512 - 7 = 505.
+
+=== 14
+chapter: Alphabet and Number Tests
+subtopic: Letter Position and Alphabet Test
+difficulty: EASY
+answer: B
+stem:
+How many such S are there which are immediately preceded by T and immediately followed by Q?
+Sequence:
+TSQTSQTSSQTQ
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+The sequence is T S Q T S Q T S S Q T Q. The S's are at places 2, 5, 8 and 9.
+
+S at 2: T before, Q after (counts). S at 5: T before, Q after (counts). S at 8: followed by S (no). S at 9: preceded by S (no).
+
+So there are 2 such S.
+
+=== 15
+chapter: Blood Relations
+subtopic: Family Puzzles
+difficulty: EASY
+answer: B
+stem:
+P has three children. Q is R’s brother, and R is S’s sister. T, the wife of P, is S’s mother. There is only one daughter of P. What is the relation of S with Q?
+A: Paternal  Uncle
+B: Brother
+C: Nephew
+D: Cousin
+solution:
+The three children of P (and T) are Q, R and S. Q is male (a brother) and R is female (a sister).
+
+P has only one daughter, R, so S is a son.
+
+S and Q are both sons of P, so S is Q's brother.
+
+=== 16
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: B
+stem:
+In the following question, a matrix of characters is given. These characters follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing character accordingly.
+| 7 | 3 | 11 |
+|---|---|---|
+| 4 | 9 | 23 |
+| 11 | 7 | ? |
+A: 43
+B: 59
+C: 65
+D: 71
+solution:
+In each row, third number = (first \(\times\) second) - (first + second).
+
+Row 1: 21 - 10 = 11. Row 2: 36 - 13 = 23.
+
+Row 3: 77 - 18 = 59.
+
+Check: the same rule is (first - 1)(second - 1) - 1: 6 \(\times\) 2 - 1 = 11, 3 \(\times\) 8 - 1 = 23, 10 \(\times\) 6 - 1 = 59.
+
+=== 17
+chapter: Alphabet and Number Tests
+subtopic: Word Formation
+difficulty: EASY
+answer: A
+stem:
+A meaningful word starting with A is formed using the 2nd, 3rd, 4th and 7th letters of the word HARMONY. Which is the second letter of the new word  formed?
+A: R
+B: M
+C: A
+D: Y
+solution:
+HARMONY: 2nd letter A, 3rd R, 4th M, 7th Y.
+
+The word starting with A is ARMY, whose second letter is R.
+
+=== 18
+chapter: Classification
+subtopic: Number Pairs
+difficulty: EASY
+answer: D
+stem:
+Select the odd number pair from the given alternatives.
+A: 8, 512
+B: 11, 1331
+C: 13, 2197
+D: 15, 3380
+solution:
+In each pair the second number is the cube of the first: \(8^3\) = 512, \(11^3\) = 1331, \(13^3\) = 2197.
+
+But \(15^3\) = 3375, not 3380. So 15, 3380 is the odd pair.
+
+=== 19
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: D
+stem:
+You have arranged a dance party at your apartment for a Diwali celebration. At 10:30 PM, a neighbour requests that you switch off the loudspeakers due to the late hour. What is the most responsible and neighborly action to take in this situation?
+A: Politely ask the neighbor to adjust their expectations and tolerate the noise, arguing that the Diwali festival occurs only once per year.
+B: Switch the loudspeakers off temporarily to appease the neighbor, but secretly turn them back on again immediately after the neighbor leaves your vicinity.
+C: Along with your gathered friends, aggressively threaten to physically intimidate the neighbor if they do not leave your apartment area immediately.
+D: Immediately switch off the loudspeakers to respect local noise regulations and sincerely apologize to the neighbor for the unintended inconvenience caused.
+solution:
+The request is reasonable at a late hour, and noise rules apply. Switching off the loudspeakers and apologising respects both the neighbour and the law.
+
+Asking the neighbour to tolerate it (A) ignores their request, switching back on secretly (B) is dishonest, and threats (C) are unlawful.
+
+=== 20
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: MODERATE
+answer: C
+stem:
+You are an auditor. You discover that the branch manager, who is also the person who mentored you into your current senior role, has been slightly inflating travel reimbursement claims for three years. The total amount is small, but it is a clear violation of company policy. The manager is currently the favourite to become the next Chief Operating Officer, a role that would be a huge benefit to your entire department. What is the most emotionally intelligent path for you to take?
+A: Ignore the findings to safeguard your mentor and the department, as the amount is minor.
+B: Submit an anonymous report to the internal compliance team to remove your personal involvement while ensuring the issue is resolved.
+C: Arrange a private meeting to present audit evidence objectively, allowing the manager to explain before finalising the documentation.
+D: Confront the manager in a team meeting to show everyone that no one is above the rules.
+solution:
+An auditor must not hide a policy violation, but emotional intelligence means handling it with fairness and respect. Presenting the evidence privately and objectively, and letting the manager explain before the report is finalised, does both.
+
+Ignoring it (A) breaks the auditor's duty, an anonymous report (B) dodges the auditor's own responsibility, and a public confrontation (D) humiliates the manager.
+
+=== 21
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: A
+stem:
+**Read the given conditions carefully and determine the appropriate outcome for the case provided.**
+**Criteria for Admission to Executive MBA:**
+1. The candidate must have a bachelor’s degree with at least fifty percent marks.
+2. The candidate must have at least five years of managerial experience.
+3. The candidate must provide two letters of recommendation from current employers.
+**Exception:** If the candidate has ten years of experience, only one recommendation letter is required.
+**Case:** Sunita has a bachelor’s degree with 55% marks and 12 years of managerial experience. She has submitted one recommendation letter.
+A: Admitted
+B: Not Admitted
+C: Data Inadequate
+D: Application Pending Review
+solution:
+Condition 1: 55% is at least 50%, satisfied.
+
+Condition 2: 12 years is at least five years, satisfied.
+
+Condition 3: she gave only one letter, but she has more than ten years of experience, so the exception needs only one letter. Satisfied.
+
+All conditions are met, so she is admitted.
+
+=== 22
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: B
+stem:
+**Select the option that is related to the third word in the same way as the second word is related to the first word.**
+Melt : Liquid :: Freeze : ?
+A: Ice
+B: Solid
+C: Vapor
+D: Condense
+solution:
+Melting turns a substance into a liquid, the state of matter it produces.
+
+Freezing turns a substance into a solid. Ice is only one example of a solid (frozen water), while the pair names the state, so the answer is Solid.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: C
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+A national environmental authority has restricted industrial discharge into river systems following reports of deteriorating aquatic biodiversity.
+**Conclusions:**
+I. Industrial discharge contributes to water pollution.
+II. Aquatic ecosystems are under environmental stress.
+A: Only conclusion I follows
+B: Neither conclusion I nor conclusion II follows
+C: Both conclusions I and II follow
+D: Only conclusion II follows
+solution:
+The authority restricted industrial discharge as its response to river damage, which means industrial discharge is treated as a cause of the pollution. I follows.
+
+Aquatic biodiversity is reported to be deteriorating, which means the aquatic ecosystems are under stress. II follows.
+
+=== 24
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: MODERATE
+answer: A
+stem:
+**Select the option that is related to the third word in the same way as the second word is related to the first word.**
+North-East : South :: South-East : ?
+A: West
+B: North-West
+C: North-East
+D: East
+solution:
+Going clockwise, North-East to South is a turn of \(135^\circ\) (North-East, East, South-East, South).
+
+Turning \(135^\circ\) clockwise from South-East: South, South-West, West. So the answer is West.
+
+Check: the anticlockwise reading (\(225^\circ\)) also takes South-East to West.
+
+=== 25
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: A
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+Unless the government provides direct financial assistance to small-scale farmers for crop insurance, the migration of rural labor to urban centers will continue unabated.
+**Assumptions:**
+I. Financial instability due to crop failure is a primary driver of rural-to-urban migration.
+II. Crop insurance is the only mechanism that can prevent labor migration.
+A: Only Assumption I is implicit
+B: Only Assumption II is implicit
+C: Both Assumptions I and II are implicit
+D: Neither Assumption I nor II is implicit
+solution:
+The statement links crop insurance support to stopping migration, so it assumes that the financial risk of crop failure is a main reason people migrate. I is implicit.
+
+The statement says insurance support is needed, not that it is the only possible remedy. "Only mechanism" goes beyond it, so II is not implicit.
+
+=== 26
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Poverty, Unemployment and Human Development
+difficulty: MODERATE
+answer: A
+stem:
+The Human Development Index (HDI) uses logarithmic transformation for Gross National Income (GNI) per capita, and aims to:
+A: Reduce the impact of extremely high incomes.
+B: Give more weight to higher incomes.
+C: Exclude income from natural resource extraction.
+D: Adjust for inflation.
+solution:
+The HDI takes the natural logarithm of GNI per capita because income has diminishing returns for human development: each extra dollar matters less at high incomes. The log scale therefore damps the effect of very high incomes. It does not give them more weight, does not exclude resource income, and inflation is handled by using constant PPP dollars, not by the log.
+
+=== 27
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: National Parks, Wildlife and Environment
+difficulty: EASY
+answer: C
+stem:
+The concept of "secondary pollutants" in the Air Quality Index (AQI) is best illustrated by:
+A: Direct emissions of particulate matter from industrial sources.
+B: Sulfur dioxide emitted from power plants.
+C: Ozone formed from the interaction of NOx and VOCs.
+D: Carbon monoxide from vehicle exhaust.
+solution:
+A secondary pollutant is not emitted directly but forms in the air from other pollutants. Ground-level ozone forms when nitrogen oxides and volatile organic compounds react in sunlight. Particulate matter from industry, sulfur dioxide from power plants and carbon monoxide from exhaust are all emitted directly, so they are primary pollutants.
+
+=== 28
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: EASY
+answer: D
+stem:
+The name of the lander used in Chandrayaan-3 mission is:
+A: Aryabhata
+B: Mangal
+C: Pragyan
+D: Vikram
+solution:
+Chandrayaan-3's lander was Vikram (named after Vikram Sarabhai), which landed near the lunar south pole on 23 August 2023. Pragyan was the rover it carried. Aryabhata was India's first satellite (1975).
+
+=== 29
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: Space and Science Milestones
+difficulty: EASY
+answer: A
+stem:
+Which ISRO mission is focused on Earth observation to monitor climate and environmental changes?
+A: RISAT series
+B: Mangalyaan
+C: Gaganyaan
+D: Chandrayaan-1
+solution:
+The RISAT (Radar Imaging Satellite) series are Earth observation satellites whose radar images the Earth's surface in all weather, day and night, for agriculture, forestry, floods and environmental monitoring. Mangalyaan went to Mars, Gaganyaan is the human spaceflight programme and Chandrayaan-1 went to the Moon.
+
+=== 30
+subject: History
+chapter: Medieval India
+subtopic: Delhi Sultanate
+difficulty: EASY
+answer: A
+stem:
+In which year did Timur invade India, plundering Delhi?
+A: 1398 CE
+B: 1401 CE
+C: 1389 CE
+D: 1405 CE
+solution:
+Timur (Tamerlane) invaded India in 1398 CE, during the reign of the Tughlaq Sultan Nasiruddin Mahmud Shah, and sacked Delhi in December 1398. He died in 1405.
+
+=== 31
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following constituted the core thrust areas of the Rolling Plan (1978-1980), which superseded the Fifth Five-Year Plan in its policy orientation?
+A: Rural development and social welfare programme
+B: Space technology development
+C: Strategic disinvestment and privatization of state-owned enterprises
+D: Promotion of outward-looking, export-driven economic strategies
+solution:
+The Janata government ended the Fifth Plan in 1978 and adopted the Rolling Plan (1978-80), which stressed agriculture, rural development, employment, small and cottage industries and minimum needs (social welfare). Disinvestment, privatisation and export-led strategies belong to the reforms after 1991.
+
+=== 32
+subject: Static GK
+chapter: Awards and Honours
+subtopic: Nobel, Grammy and Film Awards
+difficulty: EASY
+answer: A
+stem:
+Which Tanzanian-born British author won the Nobel Prize in Literature in 2021?
+A: Abdulrazak Gurnah
+B: Chinua Achebe
+C: Ngugi wa Thiong'o
+D: Ben Okri
+solution:
+Abdulrazak Gurnah, born in Zanzibar (Tanzania) and living in Britain, won the 2021 Nobel Prize in Literature. Chinua Achebe was Nigerian and never won the Nobel, Ngugi wa Thiong'o is Kenyan and Ben Okri is a Nigerian-born British writer.
+
+=== 33
+subject: Static GK
+chapter: Sports and Games
+subtopic: Indian Sportspersons and Medal Firsts
+difficulty: EASY
+answer: B
+stem:
+Who won the first medal for India at the 2020 Tokyo Olympics?
+A: Ravi Kumar Dahiya
+B: Mirabai Chanu
+C: PV Sindhu
+D: Bajrang Punia
+solution:
+Weightlifter Mirabai Chanu won silver in the women's 49 kg on 24 July 2021, the first day of competition, giving India its first medal of the Tokyo Games. Ravi Kumar Dahiya (silver), PV Sindhu (bronze) and Bajrang Punia (bronze) won theirs later.
+
+=== 34
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of South and West India
+difficulty: MODERATE
+answer: A
+stem:
+Which tribe celebrates the Nagoba Jatara festival in Telangana?
+A: Gond
+B: Lambadi
+C: Banjara
+D: Koya
+solution:
+Nagoba Jatara is the festival of the Mesram clan of the Gond tribe, held at Keslapur in Adilabad district, where they worship the serpent god Nagoba. The Koya tribe's big festival is the Sammakka Saralamma (Medaram) Jatara.
+
+=== 35
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: EASY
+answer: C
+stem:
+The primary aim of the "Arms Act" passed by the British government in 1878 was to:
+A: Encourage Indians to join the British Indian Army.
+B: Regulate the manufacturing and sale of firearms by Europeans in India.
+C: Prevent Indians from possessing firearms without a license.
+D: Promote the development of indigenous arms manufacturing in India.
+solution:
+Lord Lytton's Indian Arms Act, 1878 made it a crime for Indians to keep, carry or deal in arms without a licence, while Europeans and Anglo-Indians were exempt. It was a measure to disarm Indians after 1857, not to encourage recruitment or Indian arms making.
+
+=== 36
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Health Technology, Science Awards and Anniversaries
+difficulty: MODERATE
+answer: C
+stem:
+In September 2022, who was named to serve as the Director General of the Indian Council of Medical Research (ICMR)?
+A: Dr. Soumya Swaminathan
+B: Dr. Priya Abraham
+C: Dr. Rajiv Bahl
+D: Dr. Nivedita Gupta
+solution:
+Dr. Rajiv Bahl was appointed Director General of ICMR (and Secretary, Department of Health Research) in September 2022, succeeding Dr. Balram Bhargava. Dr. Soumya Swaminathan was WHO's Chief Scientist and a former ICMR DG, Dr. Priya Abraham headed the National Institute of Virology, and Dr. Nivedita Gupta is an ICMR scientist.
+
+=== 37
+subject: Static GK
+chapter: Sports and Games
+subtopic: Hockey, Football, Kabaddi and Court Games
+difficulty: EASY
+answer: C
+stem:
+Who among the following is known as the 'Wizard of hockey'?
+A: Dhanraj Pillay
+B: Balbir Singh
+C: Dhyan Chand
+D: Leslie Claudius
+solution:
+Major Dhyan Chand, who won Olympic gold with India in 1928, 1932 and 1936, is called the Wizard (Magician) of Hockey. His birthday, 29 August, is National Sports Day.
+
+=== 38
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Manufacturing Industries
+difficulty: EASY
+answer: B
+stem:
+Which one of the following industries uses limestone as a principal raw material?
+A: Aluminium
+B: Cement
+C: Fertiliser
+D: Ferromanganese
+solution:
+Cement is made by burning limestone with clay (and adding gypsum), so limestone is its principal raw material. Aluminium uses bauxite, ferromanganese uses manganese ore, and fertilisers use natural gas, naphtha, rock phosphate and similar inputs.
+
+=== 39
+subject: Static GK
+chapter: Sports and Games
+subtopic: Sports Terms, Rules and Equipment
+difficulty: EASY
+answer: C
+stem:
+In artistic gymnastics, which of the following apparatus is used only in men's events at the international level?
+A: Balance Beam
+B: Uneven Bars
+C: Rings
+D: Floor
+solution:
+Men's artistic gymnastics uses floor, pommel horse, rings, vault, parallel bars and horizontal bar; women's uses vault, uneven bars, balance beam and floor. So rings are men only; the beam and uneven bars are women only, and floor is used by both.
+
+=== 40
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: India's Foreign Policy and Bilateral Relations
+difficulty: MODERATE
+answer: A
+stem:
+**Consider the following statements regarding India-Nepal cooperation on transboundary rivers:**
+1) India and Nepal have jointly established the Pancheshwar Development Authority (PDA) to execute the Mahakali Treaty provisions on the Sarda River.
+2) The Flood Forecasting & Early Warning System between India and Nepal is updated quarterly during monsoon seasons.
+Which of the above is/are **correct?**
+A: Only 1
+B: Only 2
+C: 1 and 2 both are correct
+D: Neither 1 nor 2 is correct
+solution:
+Statement 1 is correct: under the 1996 Mahakali Treaty, India and Nepal set up the Pancheshwar Development Authority (2014) to develop the Pancheshwar project on the Mahakali, which is called the Sarda (Sharda) in India. Statement 2 is wrong: under the flood forecasting arrangement, hydrological and rainfall data are shared in real time (hourly or daily) during the monsoon, not quarterly.
+
+=== 41
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: EASY
+answer: C
+flawed: yes
+note: 'Tomb of Sand' won the International Booker Prize in 2022, not 2023 as the stem says; Geetanjali Shree is still the only option that fits.
+notice: Tomb of Sand won the International Booker Prize in 2022, not 2023 as the question says. The answer shown follows SSC's answer key.
+stem:
+Which Indian author won the 2023 International Booker Prize for 'Tomb of Sand'?
+A: Arundhati Roy
+B: Krishna Sobti
+C: Geetanjali Shree
+D: Kiran Desai
+solution:
+Geetanjali Shree's Hindi novel Ret Samadhi, translated as Tomb of Sand by Daisy Rockwell, won the International Booker Prize (announced in May 2022), the first book translated from an Indian language to win it. Arundhati Roy (1997) and Kiran Desai (2006) won the Booker Prize, not the International Booker.
+
+=== 42
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Economic Indices and Reports
+difficulty: EASY
+answer: C
+stem:
+Which statement best reflects the methodology and global scope of the 2024 Corruption Perceptions Index (CPI)?
+A: The CPI ranks countries based on actual criminal convictions
+B: The index includes only developed countries
+C: The CPI scores are based on perceived public sector corruption and range from 0 (highly corrupt) to 100 (very clean)
+D: It ranks nations based on private sector ethical practices
+solution:
+Transparency International's CPI scores about 180 countries and territories on the perceived level of public sector corruption, drawn from expert and business surveys, on a scale of 0 (highly corrupt) to 100 (very clean). It does not use convictions, is not limited to developed countries and does not measure the private sector.
+
+=== 43
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Parliament — Composition, Procedures and Powers
+difficulty: EASY
+answer: B
+stem:
+What is the maximum number of members nominated by the President to the Rajya Sabha according to Article 80 of the Indian Constitution?
+A: Ten members of the Council
+B: Twelve members of the Council
+C: Fourteen members of the Council
+D: Fifteen members of the Council
+solution:
+Article 80(1)(a) lets the President nominate twelve members to the Council of States from persons with special knowledge or practical experience in literature, science, art and social service. The Rajya Sabha has at most 250 members: 238 elected and 12 nominated.
+
+=== 44
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Parliament — Composition, Procedures and Powers
+difficulty: EASY
+answer: B
+stem:
+As per Article 83(2), what is the normal duration of the House of the People (Lok Sabha) from the date of its first meeting?
+A: Four years from its first meeting
+B: Five years from its first meeting
+C: Six years from its first meeting
+D: It is a permanent body of Parliament
+solution:
+Article 83(2) says the House of the People, unless sooner dissolved, continues for five years from the date of its first meeting. It may be extended by a year at a time only during an emergency. The Rajya Sabha (Article 83(1)) is the permanent body, its members serving six years.
+
+=== 45
+subject: Geography
+chapter: Earth in Space, Maps and Coordinates
+subtopic: Earth's Shape, Rotation and Motion
+difficulty: MODERATE
+answer: A
+stem:
+What is the approximate distance between the Earth and the Sun during 'Perihelion'?
+A: 147 million kilometers
+B: 142 million kilometers
+C: 152 million kilometers
+D: 160 million kilometers
+solution:
+At perihelion (about 3 January) the Earth is nearest the Sun, about 147 million km away. At aphelion (about 4 July) it is farthest, about 152 million km. The mean distance is about 150 million km.
+
+=== 46
+subject: Geography
+chapter: Earth's Structure, Landforms and Geological Time
+subtopic: Earthquakes and Seismic Waves
+difficulty: EASY
+answer: A
+stem:
+Regarding the Earth's mantle dynamics, which statement **correctly** describes the nature of seismic wave propagation?
+A: S-waves cannot traverse the liquid outer core.
+B: P-waves accelerate rapidly through the Earth's mantle.
+C: Rayleigh waves travel faster than all body waves.
+D: Seismic waves maintain constant velocity in mantle.
+solution:
+S-waves are shear waves and cannot pass through liquids, so they do not cross the liquid outer core; this gives the S-wave shadow zone beyond about 105 degrees from the focus. Wave speeds change with depth and density in the mantle, so they are not constant, and Rayleigh (surface) waves are slower than P and S body waves.
+
+=== 47
+subject: History
+chapter: Ancient India
+subtopic: Temple and Rock-Cut Architecture
+difficulty: EASY
+answer: B
+stem:
+Which group of monuments at Mamallapuram was carved from individual masses of rock and is an example of monolithic architecture?
+A: Shore Temple
+B: Pancha Rathas
+C: Brihadishvara Temple
+D: Sun Temple at Konark
+solution:
+The Pancha Rathas, built under the Pallava king Narasimhavarman I in the 7th century, are five chariot-shaped shrines each cut from a single mass of granite. The Shore Temple is a structural temple of dressed stone, and the Brihadishvara Temple (Thanjavur) and the Konark Sun Temple are not at Mamallapuram.
+
+=== 48
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Institutions, Organisations and Headquarters
+difficulty: EASY
+answer: C
+stem:
+Which international organisation, established in 1995 as the successor to the General Agreement on Tariffs and Trade (GATT), regulates global trade rules?
+A: International Monetary Fund
+B: United Nations Conference on Trade and Development
+C: World Trade Organization
+D: Organisation for Economic Co-operation and Development
+solution:
+The World Trade Organization, set up on 1 January 1995 under the Marrakesh Agreement and headquartered in Geneva, replaced GATT (1947) and administers the rules of world trade. The IMF dates from 1945, UNCTAD from 1964 and the OECD from 1961.
+
+=== 49
+subject: Physics
+chapter: Electricity and Magnetism
+subtopic: Magnetism and Magnetic Effects of Current
+difficulty: EASY
+answer: C
+stem:
+The magnetic flux through a single-turn conducting loop changes uniformly from 8 Wb(weber) to 2 Wb(weber) in 0.5 s (second). What is the magnitude of the average induced emf (electromotive force) in the loop?
+A: 3 (Volt)
+B: 6 (Volt)
+C: 12 (Volt)
+D: 18 (Volt)
+solution:
+By Faraday's law, \(|e| = N\frac{\Delta\Phi}{\Delta t}\).
+
+\(\Delta\Phi = 8 - 2 = 6\) Wb, \(N = 1\), \(\Delta t = 0.5\) s.
+
+\(|e| = \frac{6}{0.5} = 12\) V.
+
+Check: the flux falls at 12 Wb every second, and 12 Wb/s is 12 V.
+
+=== 50
+subject: Biology
+chapter: Cell Biology
+subtopic: Cell Division and DNA Replication
+difficulty: EASY
+answer: D
+stem:
+A bacterial culture initially contains 200 bacteria and doubles in size every hour. How many bacteria will be present after 3 hours?
+A: 400
+B: 800
+C: 1200
+D: 1600
+solution:
+Each hour the count doubles (bacteria divide by binary fission): \(200 \times 2^3 = 200 \times 8 = 1600\).
+
+Check hour by hour: 200, 400, 800, 1600.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Melting and Recasting
+difficulty: MODERATE
+answer: A
+stem:
+A solid metallic sphere is converted into a wire of radius 0.2 cm and length 240 m. What was the radius of the sphere?
+A: 8.94 cm
+B: 2.54 cm
+C: 6.28 cm
+D: 5.45 cm
+solution:
+Length of wire \(= 240 \text{ m} = 24000 \text{ cm}\). Volume of wire \(= \pi (0.2)^2 \times 24000 = 960\pi \ \text{cm}^3\).
+
+Volume of sphere \(= \frac{4}{3}\pi r^3 = 960\pi\), so \(r^3 = 720\) and \(r \approx 8.96\) cm, which is nearest to 8.94 cm.
+
+Check: \(8.94^3 \approx 714.5\), close to 720, while \(6.28^3 \approx 247.7\) and \(5.45^3 \approx 161.9\) are far off.
+
+=== 52
+chapter: Trigonometric Ratios and Identities
+subtopic: Ratios in a Right Triangle
+difficulty: EASY
+answer: C
+stem:
+If \(\sin A = \frac{3}{5}\), and A is acute, find the value of \(\sin^2 A + \cos^2 A + \tan^2 A\).
+A: 3
+B: 2
+C: \(\frac{25}{16}\)
+D: 5
+solution:
+\(\sin^2 A + \cos^2 A = 1\). With \(\sin A = \frac{3}{5}\), \(\cos A = \frac{4}{5}\), so \(\tan A = \frac{3}{4}\) and \(\tan^2 A = \frac{9}{16}\).
+
+Value \(= 1 + \frac{9}{16} = \frac{25}{16}\).
+
+Check: \(\frac{9}{25} + \frac{16}{25} + \frac{9}{16} = 1 + 0.5625 = 1.5625 = \frac{25}{16}\).
+
+=== 53
+chapter: Mensuration 3D
+subtopic: Scaling and Comparing Solids
+difficulty: EASY
+answer: A
+stem:
+The ratio of the volumes of two cones is 2:3, and the ratio of the radii of their bases is 4:5. What is the ratio of their heights?
+A: 25 : 24
+B: 19 : 16
+C: 16 : 25
+D: 17 : 18
+solution:
+\(V = \frac{1}{3}\pi r^2 h\), so \(\frac{h_1}{h_2} = \frac{V_1}{V_2} \times \frac{r_2^2}{r_1^2} = \frac{2}{3} \times \frac{25}{16} = \frac{50}{48} = \frac{25}{24}\).
+
+Check: \(\frac{16 \times 25}{25 \times 24} = \frac{16}{24} = \frac{2}{3}\), the given volume ratio.
+
+=== 54
+chapter: Mensuration 3D
+subtopic: Scaling and Comparing Solids
+difficulty: EASY
+answer: B
+stem:
+If the radius of a cone is reduced by 20% while the height remains the same, by what percentage does its volume decrease?
+A: 20%
+B: 36%
+C: 40%v
+D: 48%
+solution:
+Volume varies as \(r^2\) when the height is fixed. New volume \(= (0.8)^2 = 0.64\) of the old, a decrease of 36%.
+
+Check by successive change: \(-20 - 20 + \frac{(-20)(-20)}{100} = -36\%\).
+
+=== 55
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: MODERATE
+answer: B
+stem:
+If \(\frac{(1.6)^3 - K}{(1.6)^2 + 0.8 + 0.25} = 1.1\), find the value of \(K\).
+A: 1.345
+B: 0.125
+C: 0.565
+D: 1.785
+solution:
+With \(a = 1.6\), \(b = 0.5\): the denominator is \(a^2 + ab + b^2\) (since \(1.6 \times 0.5 = 0.8\) and \(0.5^2 = 0.25\)).
+
+\(\frac{a^3 - b^3}{a^2 + ab + b^2} = a - b = 1.1\), which matches, so \(K = b^3 = 0.125\).
+
+Check: denominator \(= 2.56 + 0.8 + 0.25 = 3.61\); \(3.61 \times 1.1 = 3.971\); \(K = 4.096 - 3.971 = 0.125\).
+
+=== 56
+chapter: Time and Work
+subtopic: Workers Joining and Leaving
+difficulty: EASY
+answer: B
+stem:
+A can complete a certain work in 20 days, while B can complete the same work in 30 days. Both start working together and continue for 6 days, after which A stops working. How many more days will B need to complete the remaining work on his own?
+A: 12 days
+B: 15 days
+C: 18 days
+D: 24 days
+solution:
+Together they do \(\frac{1}{20} + \frac{1}{30} = \frac{1}{12}\) of the work a day, so in 6 days they finish \(\frac{6}{12} = \frac{1}{2}\).
+
+B does the remaining \(\frac{1}{2}\) in \(\frac{1}{2} \times 30 = 15\) days.
+
+Check with total work 60 units: A 3 a day, B 2 a day; 6 days together give 30 units, and the other 30 units take B \(30 \div 2 = 15\) days.
+
+=== 57
+chapter: Linear Equations
+subtopic: Word Problems and Applications
+difficulty: MODERATE
+answer: C
+stem:
+Riya and Supriti have two glasses of equal volume. Both have some milk in their glasses. Riya says to Supriti, "Give me half of the milk in your glass so that my glass will be full of milk." Supriti says to Riya, "Instead, you give me one-fourth of the milk in your glass so that my glass will be full of milk." Find the ratio of volumes of milk in their glasses.
+A: 1:3
+B: 3:4
+C: 2:3
+D: 1:2
+solution:
+Let Riya have r, Supriti s, and each glass hold V. Then \(r + \frac{s}{2} = V\) and \(s + \frac{r}{4} = V\).
+
+Equating: \(r + \frac{s}{2} = s + \frac{r}{4}\), so \(\frac{3r}{4} = \frac{s}{2}\) and \(r : s = 2 : 3\).
+
+Check with r = 2, s = 3: \(2 + 1.5 = 3.5\) and \(3 + 0.5 = 3.5\), both fill a glass of 3.5.
+
+=== 58
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: B
+stem:
+Partnership between A and B is such that A invests ₹2,500 more than B. B's investment period is 6 months, whereas A's is 10 months. Out of the total profit of ₹5,300, A's profit share comes to ₹3,500. What was B's investment?
+A: ₹18,000
+B: ₹15,000
+C: ₹24,000
+D: ₹20,000
+solution:
+B's share \(= 5300 - 3500 = 1800\), so the profit ratio A : B \(= 3500 : 1800 = 35 : 18\).
+
+With B's investment x: \(\frac{10(x + 2500)}{6x} = \frac{35}{18}\), so \(180(x + 2500) = 210x\), \(30x = 450000\) and \(x = 15000\).
+
+Check: A invests ₹17,500; \(17500 \times 10 : 15000 \times 6 = 175000 : 90000 = 35 : 18\).
+
+=== 59
+chapter: Percentage, Profit and Loss
+subtopic: Percentage Word Problems
+difficulty: EASY
+answer: C
+stem:
+Rohit spends 25% of his annual income on groceries, 30% on rent, and 20% on miscellaneous expenses. If his yearly savings are ₹75,600, find his annual income.
+A: ₹2,52,800
+B: ₹1,24,000
+C: ₹3,02,400
+D: ₹4,30,600
+solution:
+Spending \(= 25 + 30 + 20 = 75\%\), so savings are 25% of income.
+
+Income \(= 75600 \div 0.25 = 302400\), that is ₹3,02,400.
+
+Check: 25% of 3,02,400 is 75,600.
+
+=== 60
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: MODERATE
+answer: C
+stem:
+A sum of money amounts to ₹9,440 in 3 years and to ₹10,400 in 5 years at a certain rate of simple interest. If the interest rate increases by 2%, in how many years will the original principal double?
+A: 10 years 4 months
+B: 12 years 8 months
+C: 12 years 6 months
+D: 10 years 2 months
+solution:
+Interest for 2 years \(= 10400 - 9440 = 960\), so ₹480 a year. Principal \(= 9440 - 3 \times 480 = 8000\); rate \(= \frac{480}{8000} \times 100 = 6\%\).
+
+New rate 8%. To double, interest must equal the principal: \(\frac{100}{8} = 12.5\) years, that is 12 years 6 months.
+
+Check: \(8000 \times 8\% \times 12.5 = 8000\).
+
+=== 61
+chapter: Mensuration 2D
+subtopic: Inscribed and Circumscribed Figures
+difficulty: EASY
+answer: A
+stem:
+An equilateral triangle is inscribed in a circle of radius 6 cm. Find the area of the triangle.
+A: \(27\sqrt{3}\ \text{cm}^2\)
+B: \(27\sqrt{7}\ \text{cm}^2\)
+C: \(21\sqrt{3}\ \text{cm}^2\)
+D: \(21\sqrt{7}\ \text{cm}^2\)
+solution:
+Circumradius of an equilateral triangle \(R = \frac{a}{\sqrt{3}}\), so \(a = 6\sqrt{3}\) cm.
+
+Area \(= \frac{\sqrt{3}}{4} a^2 = \frac{\sqrt{3}}{4} \times 108 = 27\sqrt{3}\ \text{cm}^2\).
+
+Check: height \(= \frac{3}{2}R = 9\); area \(= \frac{1}{2} \times 6\sqrt{3} \times 9 = 27\sqrt{3}\).
+
+=== 62
+chapter: Mensuration 2D
+subtopic: Circumference, Wheels and Rings
+difficulty: EASY
+answer: A
+stem:
+A wheel of diameter 1.4 m makes 250 revolutions. Find the distance travelled (in meters). (Take \(\pi = \frac{22}{7}\))
+A: 1100 m
+B: 900 m
+C: 1200 m
+D: 600 m
+solution:
+Circumference \(= \pi d = \frac{22}{7} \times 1.4 = 4.4\) m.
+
+Distance \(= 4.4 \times 250 = 1100\) m.
+
+Check: \(1100 \div 250 = 4.4\) and \(4.4 \div 1.4 = \frac{22}{7}\).
+
+=== 63
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: EASY
+answer: B
+stem:
+Two wristwatches were sold for ₹1,980 each. One was sold at a 10% profit and the other at a 10% loss. What was the total loss in the transaction?
+A: ₹20
+B: ₹40
+C: ₹60
+D: ₹80
+solution:
+Cost prices: \(1980 \div 1.1 = 1800\) and \(1980 \div 0.9 = 2200\); total 4000. Selling price total \(= 3960\).
+
+Loss \(= 4000 - 3960 = 40\), that is ₹40.
+
+Check: equal SPs at \(\pm 10\%\) give a loss of \(\frac{10^2}{100} = 1\%\) of the total CP: 1% of 4000 = 40.
+
+=== 64
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: EASY
+answer: A
+stem:
+A shopkeeper allows a 20% discount on the marked price. What should be the marked price of an article costing ₹4000 to earn 25% profit?
+A: ₹6250
+B: ₹4990
+C: ₹7400
+D: ₹5870
+solution:
+Required SP \(= 4000 \times 1.25 = 5000\). SP is 80% of the MP, so MP \(= 5000 \div 0.8 = 6250\).
+
+Check: 20% off ₹6250 is ₹5000, a profit of ₹1000 on ₹4000, which is 25%.
+
+=== 65
+chapter: Trigonometric Ratios and Identities
+subtopic: Simplifying and Proving Identities
+difficulty: EASY
+answer: A
+stem:
+If \(\tan \theta = 2\), find the value of \(\frac{\sec^2 \theta - \text{cosec}^2 \theta}{\sec^2 \theta + \text{cosec}^2 \theta}\).
+A: \(\frac{3}{5}\)
+B: \(\frac{2}{5}\)
+C: \(-\frac{3}{5}\)
+D: \(-\frac{2}{5}\)
+solution:
+\(\sec^2 \theta = 1 + \tan^2 \theta = 5\) and \(\text{cosec}^2 \theta = 1 + \cot^2 \theta = 1 + \frac{1}{4} = \frac{5}{4}\).
+
+Value \(= \frac{5 - \frac{5}{4}}{5 + \frac{5}{4}} = \frac{15/4}{25/4} = \frac{3}{5}\).
+
+Check: dividing through by \(\text{cosec}^2 \theta\) gives \(\frac{\tan^2 \theta - 1}{\tan^2 \theta + 1} = \frac{4 - 1}{4 + 1} = \frac{3}{5}\).
+
+=== 66
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: EASY
+answer: B
+stem:
+If \(\sqrt{5} = 2.236\), then find the value of \(\frac{10 - \sqrt{5}}{\sqrt{5}}\).
+A: 1.452
+B: 3.472
+C: 4.587
+D: 5.256
+solution:
+\(\frac{10 - \sqrt{5}}{\sqrt{5}} = \frac{10}{\sqrt{5}} - 1 = 2\sqrt{5} - 1 = 4.472 - 1 = 3.472\).
+
+Check directly: \(\frac{10 - 2.236}{2.236} = \frac{7.764}{2.236} \approx 3.472\).
+
+=== 67
+chapter: Algebraic Identities and Simplification
+subtopic: Reciprocal Sums x ± 1/x
+difficulty: MODERATE
+answer: A
+stem:
+If \(x + \frac{1}{x} = \sqrt{5}\), then find the value of \(x^2 - \frac{1}{x^2}\).
+A: \(\pm\sqrt{5}\)
+B: \(\pm\sqrt{7}\)
+C: \(\pm\sqrt{8}\)
+D: \(\pm\sqrt{3}\)
+solution:
+\((x - \frac{1}{x})^2 = (x + \frac{1}{x})^2 - 4 = 5 - 4 = 1\), so \(x - \frac{1}{x} = \pm 1\).
+
+\(x^2 - \frac{1}{x^2} = (x + \frac{1}{x})(x - \frac{1}{x}) = \sqrt{5} \times (\pm 1) = \pm\sqrt{5}\).
+
+Check: the roots of \(x^2 - \sqrt{5}x + 1 = 0\) are \(\frac{\sqrt{5} \pm 1}{2}\); for \(x = \frac{\sqrt{5} + 1}{2} \approx 1.618\), \(x^2 - \frac{1}{x^2} \approx 2.618 - 0.382 = 2.236 = \sqrt{5}\).
+
+=== 68
+chapter: Lines, Angles and Polygons
+subtopic: Regular Polygons
+difficulty: EASY
+answer: D
+stem:
+An exterior angle of a regular polygon is \(36^\circ\). What is the total number of diagonals that can be drawn in this polygon?
+A: 21
+B: 18
+C: 39
+D: 35
+solution:
+Number of sides \(= \frac{360}{36} = 10\).
+
+Diagonals \(= \frac{n(n - 3)}{2} = \frac{10 \times 7}{2} = 35\).
+
+Check: \(\binom{10}{2} - 10 = 45 - 10 = 35\).
+
+=== 69
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: MODERATE
+answer: C
+stem:
+In triangle \(\triangle ABC\), points D and E lie on sides AC and BC, respectively, such that DE is parallel to AB. A point F is located on segment CE, and DF is parallel to AE. If CE = 6 cm and CF = 2.5 cm, find the length of BC.
+A: 13.8 cm
+B: 17 cm
+C: 14.4 cm
+D: 18 cm
+solution:
+In triangle CAB, DE is parallel to AB, so \(\frac{CD}{CA} = \frac{CE}{CB}\).
+
+In triangle CAE, DF is parallel to AE, so \(\frac{CD}{CA} = \frac{CF}{CE}\).
+
+Hence \(\frac{CE}{CB} = \frac{CF}{CE}\), so \(CB = \frac{CE^2}{CF} = \frac{36}{2.5} = 14.4\) cm.
+
+Check: \(\frac{CF}{CE} = \frac{2.5}{6} = \frac{5}{12}\) and \(\frac{CE}{CB} = \frac{6}{14.4} = \frac{5}{12}\), the same ratio.
+
+=== 70
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: EASY
+answer: B
+stem:
+A circle has diameter 58 cm. Two equal chords PQ and RS are parallel. PS is a diameter. If PQ is 20 cm from the centre, find the length of RS.
+A: 28 cm
+B: 42 cm
+C: 56 cm
+D: 84 cm
+solution:
+Radius \(= 29\) cm. Half of PQ \(= \sqrt{29^2 - 20^2} = \sqrt{841 - 400} = \sqrt{441} = 21\) cm, so PQ = 42 cm.
+
+RS is equal to PQ, so RS = 42 cm (it is the reflection of PQ through the centre, also 20 cm from it).
+
+Check: \(20^2 + 21^2 = 400 + 441 = 841 = 29^2\).
+
+=== 71
+chapter: Circles
+subtopic: Tangents from an External Point
+difficulty: EASY
+answer: A
+stem:
+Tangents PA and PB are drawn to a circle with center O from point P outside the circle. If the angle between the tangents \(\angle APB = 60^\circ\) and the radius OA = 10 cm, find the length of the chord AB.
+A: \(10\sqrt{3}\) cm
+B: 12 cm
+C: \(14\sqrt{3}\) cm
+D: 18 cm
+solution:
+\(\angle AOB = 180^\circ - 60^\circ = 120^\circ\), so \(AB = 2r \sin 60^\circ = 2 \times 10 \times \frac{\sqrt{3}}{2} = 10\sqrt{3}\) cm.
+
+Check: \(PA = PB = r \cot 30^\circ = 10\sqrt{3}\), and with \(\angle APB = 60^\circ\) triangle APB is equilateral, so \(AB = 10\sqrt{3}\).
+
+=== 72
+chapter: Mensuration 2D
+subtopic: Arc Length and Sector Perimeter
+difficulty: EASY
+answer: C
+stem:
+A pendulum of length 75 cm swings through an angle of \(24^\circ\). What is the length of the arc traced by its bob? (Use \(\pi = 3.14\))
+A: 25.6 cm
+B: 28.4 cm
+C: 31.4 cm
+D: 38.6 cm
+solution:
+Arc \(= \frac{24}{360} \times 2\pi r = \frac{1}{15} \times 2 \times 3.14 \times 75 = \frac{471}{15} = 31.4\) cm.
+
+Check: in radians, \(24^\circ = \frac{2\pi}{15}\), and \(75 \times \frac{2 \times 3.14}{15} = 10 \times 3.14 = 31.4\).
+
+=== 73
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: MODERATE
+answer: C
+stem:
+Two circles of different radii intersect at two points, A and B. A direct common tangent touches the circles at points P and Q. If the extension of the common chord AB meets the tangent line PQ at point X, and PX=6 cm, find the length of the segment PQ in centimeters.
+A: 9 cm
+B: 10 cm
+C: 12 cm
+D: 16 cm
+solution:
+By the tangent-secant theorem from X: \(XP^2 = XA \times XB\) for one circle and \(XQ^2 = XA \times XB\) for the other.
+
+So \(XP = XQ = 6\) cm: the common chord produced bisects the common tangent. \(PQ = 6 + 6 = 12\) cm.
+
+=== 74
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: D
+stem:
+Given that \(m - n = 7\) and \(mn = 18\), find the value of \((m + n)^2\).
+A: 49
+B: 324
+C: 72
+D: 121
+solution:
+\((m + n)^2 = (m - n)^2 + 4mn = 49 + 72 = 121\).
+
+Check: m = 9, n = 2 give \(m - n = 7\), \(mn = 18\) and \((9 + 2)^2 = 121\).
+
+=== 75
+chapter: Ratio, Proportion and Variation
+subtopic: Mixture Quantities and Replacement
+difficulty: MODERATE
+answer: A
+stem:
+A tank initially contains 200 litres of a mixture of alcohol and water in the ratio 9:11. A certain volume of the mixture is removed and replaced with an equal volume of pure alcohol, making the new ratio of alcohol to water 3:2. Approximately how many litres of the mixture were replaced (rounded to two decimal places)?
+A: 54.55 litres
+B: 51.25 litres
+C: 67.05 litres
+D: 35.55 litres
+solution:
+Water at first \(= \frac{11}{20} \times 200 = 110\) litres. Only the removal changes the water: removing x litres takes away \(0.55x\) of water.
+
+The total stays 200, so new water \(= \frac{2}{5} \times 200 = 80\) litres: \(110 - 0.55x = 80\), \(x = \frac{30}{0.55} \approx 54.55\) litres.
+
+Check: alcohol \(= 90 - 0.45 \times 54.55 + 54.55 = 90 + 0.55 \times 54.55 = 120\) litres; \(120 : 80 = 3 : 2\).
+
+=== 76
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: D
+stem:
+Which of the following is incorrectly spelled?
+A: Viceregal
+B: Egregious
+C: Magnanimity
+D: Opprobreum
+solution:
+The correct spelling is "opprobrium" (public disgrace or harsh criticism), ending in "-ium", not "-eum". Viceregal, Egregious and Magnanimity are all spelled correctly.
+
+=== 77
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: D
+stem:
+Fill in the blank with the correctly spelt word.
+
+The team proposed a _________ solution that addressed all major concerns.
+A: comprihensive
+B: comprehansive
+C: comprehenzive
+D: comprehensive
+solution:
+The word is "comprehensive" (complete, covering everything): compre-hen-sive. The others misspell a vowel ("compri-", "-hansive") or use z for s.
+
+=== 78
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: B
+stem:
+Fill in the blank with the correctly spelt word.
+
+Their argument was weakened by _________ assumptions not supported by data.
+A: tenious
+B: tenuous
+C: tenuos
+D: tennuous
+solution:
+"Tenuous" (weak, slight) is spelled t-e-n-u-o-u-s, with one n and "-uous". "Tenious", "tenuos" and "tennuous" are misspellings.
+
+=== 79
+chapter: Grammar
+subtopic: Articles: A, An and The
+difficulty: EASY
+answer: B
+flawed: yes
+note: SSC's provisional key gives D ("the, the"), but "a host of" is a fixed phrase meaning many; "the host of ethical dilemmas" would need a particular, already named set. Ours kept.
+notice: SSC's answer key gives option D, which we believe is wrong; the answer shown is ours, and the solution explains why.
+stem:
+Fill in the blanks with the appropriate article.
+
+Although ______ emergence of artificial intelligence promises significant benefits, it also raises ______ host of ethical dilemmas.
+A: a, the
+B: the, a
+C: an, the
+D: the, the
+solution:
+"Emergence" is made definite by "of artificial intelligence", so it takes "the": "the emergence of artificial intelligence". The fixed phrase "a host of" means a large number of: "raises a host of ethical dilemmas". So the pair is "the, a".
+
+=== 80
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: D
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+As global debt levels reached an all-time high,
+P. raising concerns over potential defaults and economic downturns,
+Q. developing nations struggled to service their loans due to rising interest rates,
+R. while major economies implemented austerity measures to curb fiscal imbalances
+S. prompting international financial institutions to consider restructuring debt repayment plans,
+A: SRPQ
+B: PQSR
+C: RPQS
+D: QSPR
+solution:
+After the opening clause the sentence needs its main clause: "developing nations struggled to service their loans..." (Q). Its result follows: "prompting international financial institutions to consider restructuring..." (S), then "raising concerns over potential defaults..." (P). R is the only part without a closing comma, so it ends the sentence: QSPR. Only D starts with the main clause Q.
+
+=== 81
+chapter: Spotting Errors
+subtopic: Word Improvement in Context
+difficulty: MODERATE
+answer: B
+stem:
+Improve the sentence by selecting the appropriate adverb of the underlined word.
+
+He \(\underline{\text{deeply}}\) agreed to the proposal after much thought.
+A: immediately
+B: reluctantly
+C: suddenly
+D: eagerly
+solution:
+"Deeply" does not go with "agreed". The phrase "after much thought" shows a slow, hesitant agreement, so "reluctantly" (unwillingly, after hesitation) fits. "Immediately" and "suddenly" contradict "after much thought", and "eagerly" does not suit agreement reached only after long deliberation.
+
+=== 82
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: A
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+Recent medical trials,
+P. previously considered untreatable
+Q. in targeting rare genetic disorders
+R. have yielded promising results
+S. involving mRNA technology,
+A: SRQP
+B: PSRQ
+C: QPRS
+D: RSPQ
+solution:
+"Recent medical trials, involving mRNA technology," (S) completes the subject phrase, then the verb "have yielded promising results" (R), "in targeting rare genetic disorders" (Q), and P describes the disorders: "previously considered untreatable". SRQP.
+
+=== 83
+chapter: Spotting Errors
+subtopic: Prepositions Fixed by the Word Before
+difficulty: EASY
+answer: D
+stem:
+Identify the error in the sentence.
+
+He came across with an old friend at the conference.
+A: friend
+B: came
+C: across
+D: with
+solution:
+"Come across" (meet by chance) takes its object directly: "He came across an old friend at the conference." The extra "with" is the error.
+
+=== 84
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: C
+stem:
+Which of the following options is NOT one of the meanings of the homonym 'tender'?
+A: An offer to carry out work or supply goods at a stated price
+B: Showing gentleness or concern
+C: A legal document authorizing someone to conduct a trial
+D: A small boat used to ferry people or supplies to a larger ship
+solution:
+"Tender" means a formal offer to do work or supply goods at a price (A), gentle or caring (B), and a small boat serving a larger ship (D). It does not mean a legal document authorizing a trial (that would be something like a warrant or a commission), so C is not a meaning.
+
+=== 85
+chapter: Reading Comprehension
+subtopic: Sentence Pairs: Premise, Extension, Degree and Word Use
+difficulty: MODERATE
+answer: A
+context:
+Read the passage and answer the questions:
+
+The menstrual cycle, frequently distilled into reductive explanations within mainstream discourse, constitutes a complex, finely-tuned hormonal symphony that underpins female reproductive viability. Typically spanning around 28 days—though significant interindividual variability persists—the cycle is anatomically and biochemically demarcated into four sequential phases: menstruation, the follicular phase, ovulation, and the luteal phase.
+
+Menstruation initiates with the systematic desquamation of the functional layer of the endometrium, an event precipitated by the precipitous decline in circulating levels of estrogen and progesterone following an unfertilized ovulatory event. Thereafter, during the follicular phase, anterior pituitary secretion of follicle-stimulating hormone (FSH) catalyses the recruitment and maturation of ovarian follicles. A single dominant follicle subsequently prevails, secreting escalating quantities of estrogen to promote proliferative thickening of the endometrial lining in anticipation of potential zygote implantation.
+
+Mid-cycle, ovulation ensues, triggered by an acute surge of luteinizing hormone (LH), culminating in the release of an oocyte into the fallopian tube — a transient but critical window of maximal fertility. In the absence of fertilization, the luteal phase commences: the residual follicular structure, now termed the corpus luteum, secretes progesterone to stabilize the endometrial architecture. Without embryonic implantation, corpus luteum regression ensues, hormonal concentrations diminish sharply, and the cyclical endometrial shedding recommences.
+
+Despite the endogenous predictability of this sequence, the menstrual cycle exhibits considerable vulnerability to extrinsic perturbations — including psychosocial stressors, systemic illnesses, and environmental variables — underscoring the intricate interplay between endocrine function and broader homeostatic mechanisms.
+stem:
+Identify the correct transformation of the sentence.
+
+**"Menstruation initiates with the systematic desquamation of the functional layer of the endometrium."**
+
+Which option correctly transforms it into a **passive voice** without changing the meaning?
+A: The functional layer of the endometrium is systematically desquamated, initiating menstruation.
+B: Menstruation is initiating by the desquamation of the functional layer.
+C: The systematic endometrium desquamates itself to initiate menstruation.
+D: The menstruation systematically desquamates the functional layer of the endometrium.
+solution:
+The underlying action is that the functional layer of the endometrium is shed (desquamated), and this begins menstruation. A puts that layer as the subject of a passive verb, "is systematically desquamated", and keeps the meaning: the shedding initiates menstruation. B is ungrammatical ("is initiating by" is not a passive form) and drops "systematic" and "endometrium". C makes "the systematic endometrium" do the shedding, and D makes menstruation the doer; both are active and change the meaning.
+
+=== 86
+chapter: Reading Comprehension
+subtopic: Word Meaning in Context
+difficulty: EASY
+answer: B
+context_from: 85
+stem:
+What is the closest synonym for the word **"precipitous"** as used in the passage?
+A: Gradual
+B: Abrupt
+C: Moderate
+D: Predictable
+solution:
+"The precipitous decline in circulating levels of estrogen and progesterone" is a sudden, steep drop, which the passage later calls hormones that "diminish sharply". Abrupt matches. Gradual and Moderate are the opposite, and Predictable does not mean steep or sudden.
+
+=== 87
+chapter: Reading Comprehension
+subtopic: Locating the Answer Line
+difficulty: EASY
+answer: B
+context_from: 85
+stem:
+According to the passage, what is the **primary** function of the **corpus luteum** during the luteal phase?
+A: To trigger menstruation by lowering progesterone.
+B: To secrete hormones that maintain endometrial integrity.
+C: To stimulate another round of follicle maturation.
+D: To dissolve immediately after ovulation.
+solution:
+The passage says the corpus luteum "secretes progesterone to stabilize the endometrial architecture", that is, it secretes a hormone that keeps the lining intact. Menstruation follows only when it regresses (not its function), follicle maturation belongs to FSH in the follicular phase, and it does not dissolve immediately: it regresses only without implantation.
+
+=== 88
+chapter: Reading Comprehension
+subtopic: Word Hunts, Antonyms and Word Forms
+difficulty: EASY
+answer: A
+context_from: 85
+stem:
+Choose the correct form of the **verb** for the blank:
+
+"Despite the endogenous predictability of this sequence, the menstrual cycle ______ considerable vulnerability to extrinsic perturbations."
+A: exhibits
+B: exhibit
+C: exhibiting
+D: exhibited
+solution:
+The subject "the menstrual cycle" is singular and the passage is in the simple present, so the verb is "exhibits", as in the passage itself. "Exhibit" does not agree with a singular subject, "exhibiting" leaves the clause without a finite verb, and "exhibited" breaks the present tense of the passage.
+
+=== 89
+chapter: Reading Comprehension
+subtopic: Word Meaning in Context
+difficulty: EASY
+answer: B
+context_from: 85
+stem:
+What does **"desquamation"** most closely mean in the context of the passage?
+A: Thickening of the uterine lining
+B: Shedding of the surface layer
+C: Hormone secretion
+D: Cell multiplication
+solution:
+Desquamation is the shedding of an outer layer. The passage confirms it: menstruation begins with the "desquamation of the functional layer of the endometrium", later called "the cyclical endometrial shedding". Thickening is the follicular phase's proliferation, the opposite process; hormone secretion and cell multiplication are other events in the cycle.
+
+=== 90
+chapter: Vocabulary
+subtopic: Synonyms: Feelings, Speech and Persuasion
+difficulty: EASY
+answer: C
+stem:
+Select the most appropriate synonym of the given word: **LAUD**
+A: Ridicule
+B: Mockery
+C: Praise
+D: Criticism
+solution:
+**Laud** means to praise highly. Praise is the synonym. Ridicule, Mockery and Criticism are near opposites.
+
+=== 91
+chapter: Vocabulary
+subtopic: Antonyms: Speech and Argument
+difficulty: MODERATE
+answer: A
+stem:
+Select the most appropriate antonym of the given word. **Vituperative**
+A: Complimentary
+B: Abusive
+C: Scolding
+D: Vindictive
+solution:
+**Vituperative** means bitterly abusive or harshly critical in speech. Its opposite is Complimentary (expressing praise). Abusive and Scolding are synonyms, and Vindictive (wanting revenge) is close in tone, not opposite.
+
+=== 92
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: MODERATE
+answer: A
+stem:
+Choose the correct meaning of idiom:
+
+**Gild the lily**
+A: To beautify something already perfect
+B: To plant lilies in spring
+C: To decorate unnecessarily
+D: To misrepresent reality
+solution:
+"To gild the lily" (from Shakespeare's "to gild refined gold, to paint the lily") means to try to improve or adorn something that is already beautiful or perfect. A states exactly that. C, "to decorate unnecessarily", is close but loses the key point that the thing is already perfect; B is literal, and D is unrelated.
+
+=== 93
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom:
+
+**The die is cast**
+A: A new choice is offered
+B: An irreversible decision has been made
+C: There’s a risk involved
+D: The plan has failed
+solution:
+"The die is cast" (Caesar crossing the Rubicon) means a decision has been taken that cannot be undone. A risk may be involved, but the idiom's point is that there is no turning back.
+
+=== 94
+chapter: Vocabulary
+subtopic: Antonyms: People and Character
+difficulty: MODERATE
+answer: C
+stem:
+Select the most appropriate antonym of the given word. **Acquiescent**
+A: Agreeable
+B: Obliging
+C: Obdurate
+D: Obsequious
+solution:
+**Acquiescent** means ready to accept or agree without protest. Its opposite is Obdurate (stubbornly refusing to change one's mind). Agreeable and Obliging are synonyms, and Obsequious (excessively eager to please) is even further in the same direction.
+
+=== 95
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: A
+stem:
+Choose the correct **one-word substitute** for: 'A person who believes that people are motivated purely by self-interest'
+A: Cynic
+B: Fatalist
+C: Stoic
+D: Epicure
+solution:
+A cynic believes people act only out of self-interest and distrusts their sincerity. A fatalist believes events are fixed by fate, a stoic endures hardship without complaint, and an epicure takes delight in fine food and drink.
+
+=== 96
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: A
+stem:
+**Change the following from active to passive:**
+
+Fire destroyed the warehouse last night.
+A: The warehouse was destroyed last night.
+B: The warehouse is destroyed last night.
+C: The warehouse had been destroyed last night.
+D: The warehouse has been destroyed last night.
+solution:
+The active verb "destroyed" is simple past, so the passive is "was destroyed": "The warehouse was destroyed (by fire) last night." The agent may be dropped. "Is destroyed" is present, and "has been destroyed" cannot go with "last night"; "had been destroyed" is past perfect, a tense the original does not have.
+
+=== 97
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: HARD
+answer: B
+stem:
+**Convert the sentence provided below from its passive voice structure to an active voice structure:**
+
+She is known to have been mentoring interns remotely throughout the year.
+A: It is known that she has mentored interns remotely this year.
+B: She has been mentoring interns remotely, it is known.
+C: Interns were known to be remotely mentored by her.
+D: She is known to mentor interns remotely during the year.
+solution:
+The passive "is known" hides its agent, so the faithful rewrite makes "she" the doer of an active clause, keeping the perfect continuous of "to have been mentoring": "she has been mentoring interns remotely", with "it is known" kept as a comment. B does exactly that. A turns "has been mentoring" into "has mentored" (a finished action, not an ongoing one) and changes "throughout the year" to "this year". C is still passive and moves to the past, and D is still passive and drops the perfect continuous.
+
+=== 98
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: A
+stem:
+**Convert the sentence provided below from its passive voice structure to an active voice structure:**
+
+The accused was understood to have been acting under pressure from influential figures.
+A: It was understood that the accused had been acting under pressure.
+B: The understanding was that the pressure caused the accused to act.
+C: The accused understood to act under pressure.
+D: Influential figures acted through the accused, as was understood.
+solution:
+"Was understood to have been acting" opens out into a that-clause in which the accused is the active doer: "it was understood that the accused had been acting under pressure", with "to have been acting" after a past verb becoming the past perfect continuous "had been acting". A keeps that meaning and tense. B turns the meaning into a claim about causation, C makes the accused the one who understood, and D says the influential figures did the acting.
+
+=== 99
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: C
+stem:
+**A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.**
+
+They said, “We are watching a movie.”
+A: They said they are watching a movie.
+B: They said they had watched a movie.
+C: They said that they were watching a movie.
+D: They said that we watched a movie.
+solution:
+The reporting verb "said" is past, so the present continuous "are watching" shifts back to the past continuous "were watching", and "we" becomes "they": "They said that they were watching a movie." A keeps the present tense, B changes the continuous action into a completed one, and D keeps "we" and the wrong tense.
+
+=== 100
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: D
+stem:
+**Rearrange the following sentences in correct order to make a logical passage.**
+
+1. Therefore, critical thinking skills are increasingly valued.
+2. In the modern information age, data is abundant.
+3. However, discerning reliable information from misinformation is challenging.
+4. Education systems are adapting to cultivate these abilities.
+A: 2-1-3-4
+B: 2-4-1-3
+C: 3-4-2-1
+D: 2-3-1-4
+solution:
+2 sets the scene: data is abundant. 3 ("However") gives the difficulty, telling reliable information from misinformation. 1 ("Therefore") draws the consequence, critical thinking is valued, and 4 ("these abilities") follows from 1: 2-3-1-4.
+

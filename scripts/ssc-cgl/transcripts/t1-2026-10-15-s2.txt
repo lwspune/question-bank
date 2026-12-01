@@ -1,0 +1,1747 @@
+SSC CGL 2026 Tier I, 15 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Statement-Based Reasoning
+subtopic: Statement and Arguments
+difficulty: EASY
+answer: B
+stem:
+A publishing firm observed that books released with digital marketing campaigns achieved higher early sales than books promoted traditionally. Executives concluded that digital campaigns directly increased sales performance.
+
+Which of the following, if true, would most weaken the executives’ conclusion?
+A: Digital advertisements reach audiences across multiple platforms.
+B: Most digitally promoted books were written by already popular authors.
+C: Traditional advertising expenses increased over the past year.
+D: Book sales generally rise during holiday seasons.
+solution:
+The conclusion says the digital campaign caused the higher sales. It is weakened most by another explanation for the same difference.
+
+If most digitally promoted books were by already popular authors, the authors' popularity, not the campaign, could explain the higher early sales.
+
+A supports the campaign, C is about cost, and D affects both groups alike.
+
+=== 2
+chapter: Statement-Based Reasoning
+subtopic: Statement and Arguments
+difficulty: EASY
+answer: A
+stem:
+A software company observed that teams using agile management methods completed projects faster than teams using traditional planning methods. Management concluded that agile methods directly increased project speed.
+
+Which of the following, if true, would most weaken the management’s conclusion?
+A: Agile teams were assigned projects with shorter development cycles.
+B: Traditional planning methods require detailed documentation.
+C: Several teams received additional technical support recently.
+D: Employees reported positive experiences with agile meetings.
+solution:
+The conclusion says agile methods caused the faster completion. It is weakened most by another reason for the difference.
+
+If agile teams were given projects with shorter development cycles, their projects would finish sooner anyway, whatever the method.
+
+B tends to support the conclusion, C does not say which teams got the support, and D is about feelings, not speed.
+
+=== 3
+chapter: Order, Ranking and Arrangement
+subtopic: Ranking and Position
+difficulty: EASY
+answer: B
+stem:
+In a row of students, Aman is 7th from the left, and Raj is 13th from the right. After exchanging their positions, Aman becomes 19th from the left. How many students are there in the row?
+A: 30
+B: 31
+C: 32
+D: 33
+solution:
+After the exchange Aman stands at Raj's old place, so that place is 19th from the left and 13th from the right.
+
+Total = 19 + 13 - 1 = 31.
+
+=== 4
+chapter: Order, Ranking and Arrangement
+subtopic: Scheduling and Puzzles
+difficulty: MODERATE
+answer: C
+stem:
+In a five-city round-robin tournament, each city plays every other city exactly once. No matches end in a tie. City P won more games than any other city. City Q lost its match against P but won all of its remaining matches.
+
+How many games did Q win?
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+Each city plays the other 4 cities once, so Q plays 4 matches.
+
+Q lost only to P and won the other 3 matches, so Q won 3 games.
+
+Check: P must win more than Q's 3, so P won all 4 of its matches, which fits Q losing to P.
+
+=== 5
+chapter: Figure Counting
+subtopic: Counting Squares and Other Figures
+difficulty: MODERATE
+answer: D
+figure: stem
+stem:
+How many squares are there in the given figure?
+A: 5
+B: 6
+C: 8
+D: 9
+solution:
+The figure is a row of 5 squares, each with both diagonals drawn.
+
+The 5 small squares count first.
+
+Between two neighbouring squares, the half-diagonals meeting at the top and bottom of their common side and at the two centres form a tilted square (a square standing on its corner). There are 4 such pairs.
+
+Total = 5 + 4 = 9.
+
+=== 6
+chapter: Figure Counting
+subtopic: Counting Triangles
+difficulty: HARD
+answer: C
+figure: stem
+stem:
+How many triangles are there in the given figure?
+A: 50
+B: 54
+C: 58
+D: 52
+solution:
+The figure is a row of 6 rectangles, each with both diagonals drawn.
+
+Inside one rectangle: 4 small triangles (meeting at the centre) and 4 triangles made of two small ones (each half cut off by a diagonal), so 8. For 6 rectangles: 6 \(\times\) 8 = 48.
+
+Across two neighbouring rectangles: the top edge of the pair with the two diagonals that meet at the bottom of their common side makes one large triangle, and the bottom edge with the two diagonals meeting at the top of the common side makes another. There are 5 pairs, so 5 \(\times\) 2 = 10.
+
+Total = 48 + 10 = 58.
+
+=== 7
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: MODERATE
+answer: B
+figure: stem+options
+stem:
+Complete the pattern in fig. (X) by selecting one of the figures from the four alternatives :
+Figure(X):
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The hexagon is cut into four quarters, each filled with black and white diagonal stripes. The bottom-left quarter is the top-right quarter turned through 180 degrees (both have a black triangle at the centre), so the missing bottom-right quarter is the top-left quarter turned through 180 degrees.
+
+Turned round, the top-left quarter has stripes running up to the right, a small white triangle in its corner at the centre of the hexagon, then black, white, black, white stripes and a black corner at the far end.
+
+Option B shows exactly this. C has too few stripes, D starts with a black corner at the centre, and A has bent stripes.
+
+=== 8
+chapter: Mathematical Operations
+subtopic: Interchanging Signs and Numbers
+difficulty: EASY
+answer: A
+stem:
+**Find the correct value of the given expression if the operators ‘+’ becomes ‘\(\times\)’,‘\(-\)’ becomes ‘+’, ‘\(\times\)’ becomes ‘\(\div\)’, and ‘\(\div\)’ becomes ‘\(-\)’.**
+\(46 + 2 \times 4 - 8 \div 3\)
+A: 28
+B: 32
+C: 30
+D: 26
+solution:
+After the changes the expression is \(46 \times 2 \div 4 + 8 - 3\).
+
+\(46 \times 2 = 92\), \(92 \div 4 = 23\).
+
+\(23 + 8 - 3 = 28\).
+
+=== 9
+chapter: Mathematical Operations
+subtopic: Signs to Balance an Equation
+difficulty: EASY
+answer: B
+stem:
+**Choose the correct sequence of mathematical operators to replace the asterisks (*) in order to make the following expression a valid equation.**
+72 * 12 * 3 * 15 * 6 * 27
+A: \(\times, \div, +, -, =\)
+B: \(\div, \times, +, -, =\)
+C: \(\div, \times, -, +, =\)
+D: \(+, \div, \times, -, =\)
+solution:
+Option B gives \(72 \div 12 \times 3 + 15 - 6 = 27\).
+
+\(72 \div 12 = 6\), \(6 \times 3 = 18\), \(18 + 15 - 6 = 27\). True.
+
+Check the others: A gives \(864 \div 3 + 15 - 6 = 297\), C gives \(18 - 15 + 6 = 9\), D gives \(72 + 60 - 6 = 126\).
+
+=== 10
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: B
+stem:
+In the following question, one statement is given, followed by certain inferences. Consider the statement to be true even if it seems to contradict commonly known facts. Read the inferences carefully and decide which of them logically follow from the given statement.
+**Statement:**
+National Expressway-A is the widest expressway and is used by a few people. When people find a wide, empty road, they drive at high speed, leading to accidents.
+**Inference:**
+I. All accidents happen due to over-speeding.
+II. High speed increases the risk of an accident.
+A: Only Inference I follows.
+B: Only Inference II follows.
+C: Both Inferences I and II follow.
+D: Neither Inference I nor Inference II follows.
+solution:
+The statement says high speed on a wide, empty road leads to accidents, so high speed raises the risk of an accident: II follows.
+
+It does not say that every accident is caused by over-speeding. "All" goes beyond the statement, so I does not follow.
+
+=== 11
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+A newly hired employee rarely speaks up or shares their thoughts during large team brainstorming meetings. However, during one-on-one check-ins, they consistently share highly innovative ideas that successfully solve project bottlenecks.
+
+Which of the following actions taken by the team leader best demonstrates high emotional intelligence (EQ)?
+A: Assume the employee lacks overall competence and professional confidence, and assign them simpler tasks that require less strategic thinking.
+B: Call on the employee unexpectedly during the next large meeting and force them to speak publicly to break them out of their comfort zone.
+C: Recognize their introverted or reflective working style, and create alternative, lower-pressure avenues for them to contribute their ideas before or after meetings.
+D: Exclude the employee from future strategic project meetings entirely since they do not actively participate in the group setting.
+solution:
+The employee has strong ideas but is quiet in large groups. A leader with high EQ recognises this working style and gives the employee other, lower-pressure ways to contribute, so the team keeps the ideas.
+
+A misjudges a capable employee, B puts them under pressure in public, and D shuts them out.
+
+=== 12
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+A team head notices a sudden, sharp decline in the performance and engagement of a previously excellent employee who has a multi-year track record of high achievement.
+
+Which of the following responses by the team head demonstrates the strongest emotional intelligence (EQ)?
+A: Assume laziness due to past success and immediately issue a formal written disciplinary warning.
+B: Schedule a private meeting to express support, actively listen, and collaboratively investigate root causes.
+C: Compare their falling metrics to peers publicly during a team meeting to spark competition.
+D: Reduce their core responsibilities and reassign major projects without any prior discussion.
+solution:
+A sudden drop in a long-time high performer suggests something has changed for them. Meeting privately, offering support, listening and looking for the cause together shows empathy and good judgement.
+
+A and D act without finding out the cause, and C embarrasses the employee in public.
+
+=== 13
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: EASY
+answer: A
+figure: stem+options
+stem:
+If a mirror is placed on the line  XY, which figure will be the mirror  image of the question figure?
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The figure shows 135ZWT with a vertical mirror XY on its right. A vertical mirror reverses left and right: the order becomes T, W, Z, 5, 3, 1 and each character is flipped sideways, but none is turned upside down.
+
+Option A shows this: T, W, a reversed Z, a reversed 5, a reversed 3 and a 1 with its flag pointing right.
+
+B and D keep the wrong order, and C turns the T upside down.
+
+=== 14
+chapter: Classification
+subtopic: Number Triads and Sets
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following rows/columns are connected/related with each other in some way?
+| Rows | Columns | | | | |
+|---|---|---|---|---|---|
+| | I | II | III | IV | V |
+| 1 | 2 | 8 | 6 | 4 | 10 |
+| 2 | 3 | 27 | 7 | 9 | 12 |
+| 3 | 4 | 64 | 9 | 16 | 14 |
+| 4 | 5 | 125 | 11 | 25 | 16 |
+| 5 | 6 | 216 | 13 | 36 | 18 |
+A: Columns I, III and IV
+B: Columns II, III and V
+C: Columns I, II and IV
+D: Columns II, III and IV
+solution:
+Column II is the cube of Column I: \(2^3 = 8\), \(3^3 = 27\), \(4^3 = 64\), \(5^3 = 125\), \(6^3 = 216\).
+
+Column IV is the square of Column I: \(2^2 = 4\), \(3^2 = 9\), \(4^2 = 16\), \(5^2 = 25\), \(6^2 = 36\).
+
+So Columns I, II and IV are related. Column III (6, 7, 9, 11, 13) does not follow Column I in the same way.
+
+=== 15
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Series
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+The following question consists of four Problem Figures marked A, B, C and D and five Answer Figures marked 1, 2, 3, 4 and 5. Select a figure from amongst the Answer Figures which will continue the series established by the four Problem Figures.
+Problem figures:
+Answer figures:
+A: 1
+B: 3
+C: 4
+D: 2
+solution:
+Each square is cut by a vertical, a horizontal and two diagonal lines into 8 triangular sections. Each figure has two identical shapes in opposite sections, and the pair moves one section clockwise each time.
+
+A: circles in the top section to the right of the vertical line and the opposite bottom section. B: rectangles, one section further on. C: triangles, one more. D: diamonds, one more (top section left of the vertical line and its opposite).
+
+The next figure has two identical shapes back in A's sections: the top section right of the vertical line and the bottom section left of it. Answer Figure 3 has two pentagons there. Figures 1, 2, 4 and 5 put their shapes in other sections, or mix two different shapes.
+
+=== 16
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: EASY
+answer: B
+figure: stem+options
+stem:
+Select the correct mirror image of the given combination when the mirror is placed at MN as shown.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The figure shows k45d2j with a vertical mirror MN on its right. A vertical mirror reverses left and right: the order becomes j, 2, d, 5, 4, k and each character is flipped sideways, but none is turned upside down.
+
+Option B shows this: a j with its hook pointing right, a reversed 2, a b (the flipped d), a reversed 5, a reversed 4 and a reversed k.
+
+A shows the d as a p, and C and D show it as a q (turned upside down); D also turns the j upside down.
+
+=== 17
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: MODERATE
+answer: C
+stem:
+In a survey of 200 candidates, 70 prefer Coffee, 80 prefer Tea, and 90 prefer Milk. 30 candidates prefer both Coffee and Tea, 40 prefer both Tea and Milk, and 50 prefer both Coffee and Milk. If 20 candidates prefer all three, how many candidates prefer **NONE** of the three beverages?
+A: 40
+B: 50
+C: 60
+D: 70
+solution:
+At least one beverage = 70 + 80 + 90 - 30 - 40 - 50 + 20 = 140.
+
+None = 200 - 140 = 60.
+
+Check by regions: Coffee only = 70 - 30 - 50 + 20 = 10, Tea only = 80 - 30 - 40 + 20 = 30, Milk only = 90 - 40 - 50 + 20 = 20, exactly two = 10 + 20 + 30 = 60, all three = 20. Sum = 10 + 30 + 20 + 60 + 20 = 140.
+
+=== 18
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Analogy
+difficulty: EASY
+answer: A
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+From the first figure to the second, the left and right columns swap: the top-left symbol goes to the top-right and the top-right to the top-left, and the same in the bottom row. The symbols themselves do not change.
+
+The third figure has a small square in the top-left and bottom-right corners and a spoked wheel in the top-right and bottom-left. Swapping the columns gives a wheel in the top-left and bottom-right and a small square in the top-right and bottom-left.
+
+That is Answer Figure 1.
+
+=== 19
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: HARD
+answer: B
+figure: stem
+stem:
+Check carefully and identify the figure that does NOT belong to the group.
+A: A
+B: B
+C: C
+D: D
+solution:
+Each figure has one grey and two white circles overlapping round a black dot. A, C and D are the same figure turned: in each, the grey circle lies on top of the next circle clockwise from it, and the circle before it (anticlockwise) lies on top of the grey circle.
+
+In A the grey circle (top left) covers the circle on its right. In B, set the same way round, the right-hand white circle covers the grey circle instead, so B cannot be a turned copy of the others.
+
+B is the odd one.
+
+=== 20
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: EASY
+answer: A
+figure: stem
+stem:
+Find the image that does NOT belong to the group.
+A: A
+B: B
+C: C
+D: D
+solution:
+In B, C and D the dot inside the shape is solid and the two dots outside it are hollow.
+
+In A it is the other way round: the dot inside the hexagon is hollow and the two outside dots are solid. So A is the odd one.
+
+=== 21
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: MODERATE
+answer: D
+figure: stem+options
+stem:
+Carefully observe Figure (X) and identify the option figure in which Figure (X) is embedded exactly as shown.
+Figure X:
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Figure (X) is a right-angled triangle (right angle at bottom left) overlapping a square that sits a little above and to the right of it, with the slanting side of the triangle cutting off the square's bottom-left corner.
+
+In option D the triangle's vertical side lies to the left of a square cell of the grid, its top is just below the cell's top, its bottom is below the cell's bottom, and its slanting side cuts the cell's bottom-left corner, exactly as in (X).
+
+In A and C the triangle shares sides with the grid lines, and in B it hangs from a horizontal line, so the overlap of (X) is not there.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: B
+stem:
+Scenario: A department head tells their team, "I appreciate how quickly we launched the marketing campaign. However, several client complaints indicate we rushed the quality assurance process, so we must adjust our timeline parameters moving forward."
+
+Question: Which of the following must be true based only on the department head's statement?
+A: The marketing campaign was a financial failure for the company.
+B: Speed was prioritized over thoroughness during the launch preparation.
+C: The team will be given an extension for their current active projects.
+D: Clients are generally unhappy with the company's overall services.
+solution:
+The head says the campaign was launched quickly and the quality assurance was rushed. So speed came before thoroughness in the launch.
+
+Nothing is said about money (A), current projects (C) or the company's services in general (D); the complaints were about this campaign.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: A
+stem:
+Read the given situation carefully and consider all the relevant facts, conditions and constraints. Choose the option that represents the most appropriate, practical and logical decision based solely on the information provided.
+
+A commercial airline screens applicants for the role of First Officer under these rules: The candidate must hold a valid commercial pilot license (CPL), must have logged a minimum of 200 flying hours and must pass a strict medical fitness evaluation. Akash holds a valid CPL and passed his medical fitness evaluation, but has logged only 185 flying hours.
+
+What decision should the airline's recruitment board take?
+A: The candidate should be rejected for the position.
+B: The candidate should be selected for the position.
+C: The application should be referred to the Chief Pilot.
+D: The data provided is inadequate to take a decision.
+solution:
+All three conditions are compulsory. Akash meets the CPL and medical conditions but has only 185 of the required 200 flying hours.
+
+No exception or referral rule is given, so he fails a compulsory condition and should be rejected.
+
+=== 24
+chapter: Logical Sequence of Words
+subtopic: Logical Sequence of Words
+difficulty: EASY
+answer: A
+stem:
+Find the missing term (?) in the following series.
+
+Millennium \(\rightarrow\) Century \(\rightarrow\) Decade \(\rightarrow\) ?
+A: Year
+B: Second
+C: Epoch
+D: Season
+solution:
+Each period is one-tenth of the one before: a millennium is 10 centuries, a century is 10 decades, and a decade is 10 years.
+
+So the next term is Year.
+
+=== 25
+chapter: Dice and Cubes
+subtopic: Cube Nets
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+Which face will be opposite the face with two dots when the given figure is folded into a cube?
+A: 4
+B: 8
+C: 6
+D: 3
+solution:
+The net has a column of four faces (6, 4, 3 and 5 dots from top to bottom), an 8-dot face to the left of the 4-dot face and a 2-dot face to the right of the 5-dot face.
+
+In the column, alternate faces are opposite: 6 opposite 3, and 4 opposite 5.
+
+The two side faces, 8 and 2, fold onto opposite sides of the column, so the 8-dot face is opposite the 2-dot face.
+
+=== 26
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Rivers, Lakes and Water Resources
+difficulty: EASY
+answer: C
+stem:
+The "Indira Gandhi Canal" receives its water from which river(s)?
+A: Satluj only
+B: Beas only
+C: Satluj and Beas
+D: Ravi and Chenab
+solution:
+The Indira Gandhi Canal (earlier the Rajasthan Canal) starts at the Harike Barrage in Punjab, just below the confluence of the Satluj and the Beas, so it carries the waters of both rivers into the Thar desert of Rajasthan.
+
+=== 27
+subject: Physics
+chapter: Units, Measurement and Dimensions
+subtopic: Units and Dimensions
+difficulty: EASY
+answer: C
+stem:
+Ampere-second is a unit of which physical quantity?
+A: Electric current
+B: Electric potential
+C: Electric charge
+D: Electric resistance
+solution:
+Charge = current \(\times\) time, so one ampere flowing for one second carries one ampere-second, which is one coulomb, the SI unit of electric charge. Current is in amperes, potential in volts and resistance in ohms.
+
+=== 28
+subject: Polity
+chapter: Fundamental Rights, DPSP and Local Governance
+subtopic: Fundamental Rights
+difficulty: EASY
+answer: C
+stem:
+Under which Article of the Indian Constitution are safeguards against arbitrary arrest and detention provided?
+A: Article 17
+B: Article 20
+C: Article 22
+D: Article 32
+solution:
+Article 22 protects against arrest and detention: the right to be told the grounds of arrest, to consult a lawyer, and to be produced before a magistrate within 24 hours, with limits on preventive detention. Article 17 abolishes untouchability, Article 20 protects in respect of conviction for offences, and Article 32 is the right to constitutional remedies.
+
+=== 29
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: MODERATE
+answer: A
+stem:
+The Chumpha Festival is celebrated by which of the following communities?
+A: Tangkhul Nagas
+B: Lepcha Tribe
+C: Angami Nagas
+D: Zeliang Nagas
+solution:
+Chumpha is a post-harvest festival of the Tangkhul Nagas of Manipur (Ukhrul district), held in December and known for the special part women play in it. The Angami Nagas of Nagaland celebrate Sekrenyi, and the Lepchas of Sikkim celebrate Namsoong and Tendong Lho Rum Faat.
+
+=== 30
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of South and West India
+difficulty: EASY
+answer: A
+stem:
+Which of the following pairs (Festival – State/Union Territory) is **correctly** matched?
+A: Pooram Festival – Kerala
+B: Oottu Thirunal – Goa
+C: Matho Nagrang – Andhra Pradesh
+D: Dosmoche Festival – Himachal Pradesh
+solution:
+Pooram is the temple festival of Kerala, the best known being Thrissur Pooram. Matho Nagrang (Matho monastery) and Dosmoche (Leh) are festivals of Ladakh, not Andhra Pradesh or Himachal Pradesh, and Oottu (Ottu) temple festivals belong to Kerala, not Goa.
+
+=== 31
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: EASY
+answer: B
+stem:
+Group Captain Shubhanshu Shukla was selected in 2025 for which space mission?
+A: Gaganyaan-1 (Orbital Mission)
+B: Axiom-4 mission to the International Space Station
+C: Chandrayaan-4 Sample Return
+D: Aditya-L1 maintenance mission
+solution:
+Shubhanshu Shukla was the pilot of Axiom Mission 4 (Ax-4), which flew to the International Space Station in June 2025, making him the first Indian to visit the ISS and the second Indian in space after Rakesh Sharma. Chandrayaan-4 and Aditya-L1 are uncrewed missions, and the first Gaganyaan flights are uncrewed tests.
+
+=== 32
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: MODERATE
+answer: B
+stem:
+Consider the following statements regarding the Charter Acts passed by the British Parliament and choose the **correct** option:
+1. The Charter Act of 1813 completely ended the East India Company's trade monopoly in India, including its exclusive trade in tea and trade with China.
+2. The Charter Act of 1833 added a Law Member to the Governor-General's Council, with Lord Macaulay being the first person appointed to this post.
+A: Only 1
+B: Only 2
+C: Both 1 and 2 are correct
+D: Neither 1 nor 2 is correct
+solution:
+Statement 1 is wrong: the Charter Act of 1813 ended the Company's trade monopoly in India but kept its monopoly over the tea trade and trade with China. Those were ended only by the Charter Act of 1833.
+
+Statement 2 is right: the Charter Act of 1833 added a fourth (law) member to the Governor-General's Council, and Thomas Babington Macaulay was the first Law Member.
+
+=== 33
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following statements is/are **correct** about the Behdienkhlam Festival?
+Statement 1: This festival is traditionally celebrated in the state of Meghalaya.
+Statement 2: It is celebrated annually in July after the sowing period.
+A: Only Statement 1
+B: Only Statement 2
+C: Both Statement 1 and Statement 2
+D: Neither Statement 1 nor Statement 2
+solution:
+Behdienkhlam ("chasing away the demon of cholera") is the festival of the Pnar (Jaintia) people of Meghalaya, held at Jowai in the Jaintia Hills every year in July, after the sowing is done, to pray for a good harvest and drive away disease. Both statements are correct.
+
+=== 34
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Governance, Policy and Union Territory Reform
+difficulty: MODERATE
+answer: A
+stem:
+As of 2026, who is serving as the Secretary of the \(16^{th}\) Finance Commission of India?
+A: Ritvik Ranjanam Pandey
+B: Arvind Virmani
+C: T.V. Somanathan
+D: V. Anantha Nageswaran
+solution:
+Ritvik Ranjanam Pandey, an IAS officer, was appointed Secretary of the 16th Finance Commission, which is chaired by Arvind Panagariya. Arvind Virmani is a member of NITI Aayog, T.V. Somanathan was Finance and then Cabinet Secretary, and V. Anantha Nageswaran is the Chief Economic Adviser.
+
+=== 35
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: EASY
+answer: B
+stem:
+Pradhan Mantri Awas Yojana (Urban) 2.0, approved in India in 2024, seeks to provide housing assistance to which group of beneficiaries?
+A: Only the rural homeless
+B: 1 Crore urban poor and middle-class families
+C: Only government employees in Metro cities
+D: Residents of unauthorized colonies only
+solution:
+PMAY-U 2.0, approved by the Union Cabinet in August 2024, aims to help 1 crore urban poor and middle-class families build, buy or rent a house over five years. Rural housing is under PMAY-Gramin, and the scheme is not limited to government employees or unauthorised colonies.
+
+=== 36
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: MODERATE
+answer: C
+stem:
+In India, under the NAMASTE (National Action for Mechanized Sanitation Ecosystem) scheme, which card is issued to sanitation workers to provide health insurance coverage under Ayushman Bharat–Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)?
+A: Ayushman Bharat Golden Card
+B: Ayushman Mitra Card
+C: Ayushman Health Card
+D: Ayushman Suraksha Card
+solution:
+Under NAMASTE, sewer and septic tank workers and waste pickers are given PPE kits and Ayushman (health) cards, which bring them and their families under AB-PMJAY health insurance cover of ₹5 lakh a year. An Ayushman Mitra is a helpdesk person in an empanelled hospital, not a card, and there is no Ayushman Suraksha Card.
+
+=== 37
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: MODERATE
+answer: B
+stem:
+Under India's PM Vidyalaxmi Scheme, eligible students from families with an annual income between ₹4.5 lakh and ₹8 lakh are entitled to what rate of interest subvention during the moratorium period?
+A: 1% for loans up to ₹5 Lakh
+B: 3% for loans up to ₹10 Lakh
+C: 5% for loans up to ₹15 Lakh
+D: Full interest subvention for all loans
+solution:
+PM Vidyalaxmi (approved November 2024) gives students admitted to quality higher education institutions collateral-free education loans. Students from families earning up to ₹8 lakh a year, not covered by other schemes, get 3% interest subvention on loans up to ₹10 lakh during the moratorium period. Families earning up to ₹4.5 lakh already get full interest subvention under the PM-USP Central Sector Interest Subsidy scheme.
+
+=== 38
+subject: Geography
+chapter: World and Human Geography
+subtopic: World Ports, Straits and Maritime Geography
+difficulty: EASY
+answer: A
+stem:
+Which Indian Ocean country is known for the port of Hambantota?
+A: Sri Lanka
+B: Myanmar
+C: Maldives
+D: Indonesia
+solution:
+Hambantota is a deep-sea port on the southern coast of Sri Lanka, built with Chinese loans and leased to a Chinese company in 2017 for 99 years. Myanmar's Chinese-backed port is Kyaukphyu.
+
+=== 39
+subject: Geography
+chapter: World and Human Geography
+subtopic: World — Coordinates, Time and Place
+difficulty: MODERATE
+answer: A
+stem:
+Which Indian Ocean country is located entirely south of the equator?
+A: Mauritius
+B: Oman
+C: Maldives
+D: Sri Lanka
+solution:
+Mauritius lies at about 20 degrees south, wholly in the Southern Hemisphere. Oman and Sri Lanka are wholly north of the equator, and the Maldives straddles it (most atolls are north of the equator, while Addu and Fuvahmulah are south of it).
+
+=== 40
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: HARD
+answer: C
+stem:
+At trial, the defendant admits liability in written pleadings but later attempts to withdraw the admission. The plaintiff argues that no further evidence is required. What is the correct legal position under the Bharatiya Sakshya Adhiniyam, 2023, in India?
+A: Admission is conclusive and cannot be ignored.
+B: The court is bound by admission and cannot require proof.
+C: The court may still require proof despite admission.
+D: Admission is irrelevant unless repeated in court orally.
+solution:
+Under the Bharatiya Sakshya Adhiniyam, 2023 (Section 53, the old Section 58 of the Indian Evidence Act), facts admitted by the parties in their pleadings need not be proved, but the court may, in its discretion, require the admitted facts to be proved otherwise than by the admission. Admissions are also not conclusive proof of the matters admitted (old Section 31). So the court is not bound and may still require proof.
+
+=== 41
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Emergency Provisions
+difficulty: EASY
+answer: C
+stem:
+In India, which constitutional authority can recommend the imposition of President’s Rule in a State by sending a report to the President under Article 356?
+A: Election Commission
+B: Chief Minister of the State
+C: Governor of the State
+D: Chief Justice of India
+solution:
+Under Article 356, the President may impose President's Rule on receiving a report from the Governor of the State (or otherwise) that the government of the State cannot be carried on in accordance with the Constitution.
+
+=== 42
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Parliament — Composition, Procedures and Powers
+difficulty: EASY
+answer: D
+stem:
+The Rajya Sabha in the Constitution of India represents:
+A: The people of India directly
+B: The local bodies of India
+C: The judiciary of India
+D: The States and Union Territories of India
+solution:
+The Rajya Sabha (Council of States) represents the States and Union Territories: its members are elected by the elected members of the State Legislative Assemblies (and of the UTs with legislatures), plus 12 nominated by the President. The Lok Sabha represents the people directly.
+
+=== 43
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: EASY
+answer: D
+stem:
+Which of the following is NOT included among the astronaut-designates selected for the Indian Space Research Organisation (ISRO) Gaganyaan mission?
+A: Prasanth Balakrishnan Nair
+B: Ajit Krishnan
+C: Shubhanshu Shukla
+D: Rakesh Sharma
+solution:
+The four Gaganyaan astronaut-designates, named in February 2024, are IAF officers Prasanth Balakrishnan Nair, Ajit Krishnan, Angad Pratap and Shubhanshu Shukla. Rakesh Sharma is the first Indian in space (Soyuz T-11, 1984), not a Gaganyaan astronaut.
+
+=== 44
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Making and Features of the Constitution
+difficulty: EASY
+answer: C
+stem:
+Which historical document significantly influenced the extensive length of the Indian Constitution?
+A: Government of India Act of 1919
+B: Indian Independence Act of 1947
+C: Government of India Act of 1935
+D: Regulating Act of 1773
+solution:
+Much of the Constitution's structure and detail (federal scheme, Governor's office, emergency provisions, public service commissions, administrative details) was taken from the Government of India Act, 1935, which is a main reason the Constitution is so long.
+
+=== 45
+subject: Economics
+chapter: Indian Economy
+subtopic: International Trade and Finance
+difficulty: EASY
+answer: B
+stem:
+Devaluation of the rupee in 1991 led to which of the following outcomes?
+A: Decrease in exports of goods
+B: Increase in foreign exchange inflow
+C: Decrease in foreign investment
+D: Increase in import restrictions
+solution:
+The rupee was devalued by about 18-19% in July 1991 during the balance of payments crisis. A cheaper rupee makes Indian goods cheaper abroad, so exports rise, and with the reforms it drew foreign investment and remittances, raising foreign exchange inflow. It did not cut exports or investment, and the reforms reduced import restrictions rather than adding them.
+
+=== 46
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Infrastructure, Transport and Cultural Schemes
+difficulty: EASY
+answer: A
+stem:
+Under India’s Smart Cities Mission, which of the following urban management systems is commonly described as the “brain” of a smart city?
+A: Integrated Command and Control Center (ICCC)
+B: Urban Mobility Management System (UMMS)
+C: Atal Mission for Rejuvenation and Urban Transformation  (AMRUT)
+D: Geographic Information System (GIS) portal
+solution:
+The Integrated Command and Control Centre brings together data from traffic, surveillance, water, power and other city services in one place for real-time monitoring and response, so it is called the "brain and nervous system" of a smart city. AMRUT is a separate mission, and mobility systems and GIS portals feed the ICCC.
+
+=== 47
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: EASY
+answer: B
+stem:
+Which structural shift marked the initiation of the Second Five-Year Plan in India (1956–1961)?
+A: Maximizing rural employment opportunities
+B: Prioritizing heavy basic industries
+C: Achieving absolute food self-sufficiency
+D: Reducing complete reliance on imports
+solution:
+The First Plan focused on agriculture. The Second Plan, based on the P.C. Mahalanobis model, shifted the priority to rapid industrialisation through heavy and basic industries (steel plants at Bhilai, Durgapur and Rourkela).
+
+=== 48
+subject: Physics
+chapter: Gravitation
+subtopic: Newton's Law of Gravitation
+difficulty: MODERATE
+answer: A
+stem:
+An asteroid has a semi-major axis (orbital radius) of 9 AU (Astronomical Units). According to Kepler’s third law, what is the asteroid’s orbital period?
+A: 27 years
+B: 18 years
+C: 17 years
+D: 81 years
+solution:
+For a body orbiting the Sun, with the period T in years and the semi-major axis a in AU, Kepler's third law gives \(T^2 = a^3\).
+
+\(T^2 = 9^3 = 729\), so \(T = \sqrt{729} = 27\) years.
+
+Check: \(27^2 = 729 = 9^3\).
+
+=== 49
+subject: Geography
+chapter: World and Human Geography
+subtopic: Population and Settlements
+difficulty: EASY
+answer: B
+stem:
+Which statement best reflects a major paradox associated with industrialization?
+A: Industrialisation decreases urban migration and reduces population concentration.
+B: Economic growth may occur and be accompanied by ecological damage and inequality.
+C: Industrial development reduces consumerism and limits material consumption.
+D: Urban centres are self-sufficient and function as independent ecosystems.
+solution:
+The paradox of industrialisation is that the same process that brings economic growth and prosperity also brings pollution, ecological damage and inequality. The other statements are simply false: industrialisation increases urban migration and consumption, and cities depend on their hinterlands for food, water and raw materials.
+
+=== 50
+subject: Economics
+chapter: Microeconomics — Demand, Supply and Market Structure
+subtopic: Demand, Supply and Elasticity
+difficulty: EASY
+answer: C
+stem:
+Why is the demand for salt generally less price-elastic than the demand for branded chocolates?
+A: Salt has more close substitutes than branded chocolates.
+B: Salt accounts for a larger proportion of consumers’ income.
+C: Salt is a necessity and has relatively few close substitutes.
+D: Branded chocolates are inferior goods.
+solution:
+Demand is inelastic for necessities with few substitutes that take a small share of income. Salt is such a good, so a price change hardly changes the quantity bought. Branded chocolates are a non-essential with many substitutes, so their demand is more elastic. A and B state the opposite of the facts, and chocolates are normal, not inferior, goods.
+
+=== 51
+chapter: Time, Speed and Distance
+subtopic: Speed Changes and Equations
+difficulty: EASY
+answer: B
+stem:
+A car's speed is decreased by 20%, and it reaches its destination 15 minutes later than the scheduled time. What is the usual time (in minutes) taken by the car to cover the journey.
+A: 40 minutes
+B: 60 minutes
+C: 80 minutes
+D: 100 minutes
+solution:
+Speed becomes \(\frac{4}{5}\) of usual, so time becomes \(\frac{5}{4}\) of usual: the extra time is \(\frac{1}{4}\) of the usual time.
+
+\(\frac{1}{4}T = 15\), so \(T = 60\) minutes.
+
+Check: at speed 5 the trip takes 60 minutes; at speed 4 it takes \(60 \times \frac{5}{4} = 75\) minutes, 15 minutes more.
+
+=== 52
+chapter: Time and Work
+subtopic: Work Rates
+difficulty: EASY
+answer: C
+stem:
+Akhil can complete a work in 24 days. Shyam can complete the same work in 12 days. If both of them work together, in how many days can they complete the same work?
+A: 4 days
+B: 6 days
+C: 8 days
+D: 10 days
+solution:
+Together they do \(\frac{1}{24} + \frac{1}{12} = \frac{3}{24} = \frac{1}{8}\) of the work a day, so 8 days.
+
+Check: take the work as 24 units; Akhil does 1 and Shyam 2 a day, 3 together, and \(24 \div 3 = 8\).
+
+=== 53
+chapter: Time, Speed and Distance
+subtopic: Speed Changes and Equations
+difficulty: MODERATE
+answer: D
+stem:
+A man traveling at 24 km/h reaches his destination 5 minutes late. If he increases his speed to 30 km/h, he arrives 4 minutes before the scheduled time. Find the time taken (in minutes) by him to cover the same distance at a speed of 27 km/h.
+A: 20 minutes
+B: 55 minutes
+C: 35 minutes
+D: 40 minutes
+solution:
+The two times differ by \(5 + 4 = 9\) minutes \(= \frac{9}{60}\) h.
+
+\(\frac{d}{24} - \frac{d}{30} = \frac{d}{120} = \frac{9}{60}\), so \(d = 18\) km.
+
+At 27 km/h: \(\frac{18}{27}\) h \(= \frac{2}{3}\) h \(= 40\) minutes.
+
+Check: at 24 km/h the trip takes 45 minutes and at 30 km/h 36 minutes, so the scheduled time is 40 minutes from both (45 - 5 and 36 + 4).
+
+=== 54
+chapter: Coordinate Geometry
+subtopic: Slope and Equation of a Line
+difficulty: EASY
+answer: A
+stem:
+The line described by the equation y=mx+c passes through the points (1,4) and (−2, −5). Determine the values of m and c.
+A: m=3, c=1
+B: m=1, c=3
+C: m=3, c=-1
+D: m=-3, c=7
+solution:
+\(m = \frac{4 - (-5)}{1 - (-2)} = \frac{9}{3} = 3\). Then \(4 = 3(1) + c\), so \(c = 1\).
+
+Check with the other point: \(3(-2) + 1 = -5\).
+
+=== 55
+chapter: Coordinate Geometry
+subtopic: Lines, Distance and Area
+difficulty: MODERATE
+answer: A
+stem:
+Find the area of the region bounded by the graphs y = 2x + 4, y = -x + 7, and the y-axis.
+A: 1.5 sq. units
+B: 2.5 sq. units
+C: 3.5 sq. units
+D: 4.5 sq. units
+solution:
+The lines meet where \(2x + 4 = -x + 7\), so \(x = 1\) and \(y = 6\): the point (1, 6).
+
+They cut the y-axis at (0, 4) and (0, 7). The triangle has base \(7 - 4 = 3\) on the y-axis and height 1 (the x-coordinate of (1, 6)).
+
+Area \(= \frac{1}{2} \times 3 \times 1 = 1.5\) sq. units.
+
+Check by the coordinate formula with (0, 4), (0, 7), (1, 6): \(\frac{1}{2}|0(7 - 6) + 0(6 - 4) + 1(4 - 7)| = \frac{3}{2}\).
+
+=== 56
+chapter: Circles
+subtopic: Angles in a Circle
+difficulty: EASY
+answer: B
+stem:
+A chord of a circle subtends an angle of \(70^\circ\) at the centre. What angle does the same chord subtend at a point on the circumference lying in the opposite segment of the circle?
+A: \(140^\circ\)
+B: \(35^\circ\)
+C: \(125^\circ\)
+D: \(55^\circ\)
+solution:
+The angle at the centre is twice the angle at the circumference on the remaining arc, so the angle is \(\frac{70^\circ}{2} = 35^\circ\).
+
+Check: a point on the other (minor) arc would see \(180^\circ - 35^\circ = 145^\circ\), not an option; \(140^\circ\) doubles instead of halving.
+
+=== 57
+chapter: Heights and Distances
+subtopic: Observer Above the Ground
+difficulty: MODERATE
+answer: C
+stem:
+From the top of a building 50 m high, the angles of depression of the top and bottom of a tower are \(45^\circ\) and \(60^\circ\) respectively. Find the approximate  height of the tower.
+A: 16 m
+B: 31 m
+C: 21 m
+D: 29 m
+solution:
+Distance between them: \(d = \frac{50}{\tan 60^\circ} = \frac{50}{\sqrt{3}} \approx 28.87\) m.
+
+The top of the tower lies \(d \tan 45^\circ = 28.87\) m below the top of the building.
+
+Height of the tower \(= 50 - 28.87 \approx 21.13 \approx 21\) m.
+
+Check: exactly \(50 - \frac{50}{\sqrt{3}} = \frac{50(3 - \sqrt{3})}{3} = \frac{50 \times 1.268}{3} \approx 21.1\) m.
+
+=== 58
+chapter: Mensuration 3D
+subtopic: Scaling and Comparing Solids
+difficulty: EASY
+answer: D
+stem:
+The volume of a cube is increased to 172.8%. By what percentage is the side of the cube increased?
+A: 14.5%
+B: 17%
+C: 11.5%
+D: 20%
+solution:
+New volume \(= 1.728\) times the old, so the side becomes \(\sqrt[3]{1.728} = 1.2\) times the old: an increase of 20%.
+
+Check: \(1.2^3 = 1.44 \times 1.2 = 1.728\).
+
+=== 59
+chapter: Mensuration 2D
+subtopic: Rectangles, Squares and Other Quadrilaterals
+difficulty: EASY
+answer: A
+stem:
+The perimeter of a rhombus is 40 cm and one of its angles is \(60^\circ\). Find the area of the rhombus.
+A: \(50\sqrt{3}\ \text{cm}^2\)
+B: \(25\sqrt{3}\ \text{cm}^2\)
+C: \(75\sqrt{3}\ \text{cm}^2\)
+D: \(60\sqrt{3}\ \text{cm}^2\)
+solution:
+Side \(= \frac{40}{4} = 10\) cm. Area \(= a^2 \sin 60^\circ = 100 \times \frac{\sqrt{3}}{2} = 50\sqrt{3}\ \text{cm}^2\).
+
+Check: the shorter diagonal cuts it into two equilateral triangles of side 10, each \(\frac{\sqrt{3}}{4} \times 100 = 25\sqrt{3}\), total \(50\sqrt{3}\).
+
+=== 60
+chapter: Trigonometric Ratios and Identities
+subtopic: Power Identities and Given Sums
+difficulty: MODERATE
+answer: A
+stem:
+If \(\frac{(7\sin\theta + 4\cos\theta)}{(9\sin\theta - 2\cos\theta)} = \frac{5}{4}\), then the value of \(\frac{(\tan^2\theta + 5)}{(\tan^2\theta - 5)}\).
+A: \(-\frac{2121}{769}\)
+B: \(\frac{2121}{769}\)
+C: \(\frac{769}{2121}\)
+D: \(-\frac{769}{2121}\)
+solution:
+Divide top and bottom by \(\cos\theta\): \(\frac{7t + 4}{9t - 2} = \frac{5}{4}\) with \(t = \tan\theta\).
+
+\(28t + 16 = 45t - 10\), so \(17t = 26\) and \(t = \frac{26}{17}\), \(t^2 = \frac{676}{289}\).
+
+\(\frac{t^2 + 5}{t^2 - 5} = \frac{676 + 1445}{676 - 1445} = \frac{2121}{-769} = -\frac{2121}{769}\).
+
+Check the sign: \(t^2 \approx 2.34 < 5\), so the denominator is negative and the value is about \(\frac{7.34}{-2.66} \approx -2.76\), and \(\frac{2121}{769} \approx 2.76\).
+
+=== 61
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: MODERATE
+answer: A
+stem:
+A right prism has a regular hexagonal base. The capacity of the prism is \(405\sqrt{3}\ \text{cm}^3\) and its height is 15 cm. What is the total lateral surface area of this hexagonal prism (in \(\text{cm}^2\))?
+A: \(270\sqrt{2}\ \text{cm}^2\)
+B: \(190\sqrt{2}\ \text{cm}^2\)
+C: \(310\sqrt{3}\ \text{cm}^2\)
+D: \(210\sqrt{3}\ \text{cm}^2\)
+solution:
+Base area \(= \frac{405\sqrt{3}}{15} = 27\sqrt{3}\).
+
+For a regular hexagon of side a, area \(= \frac{3\sqrt{3}}{2}a^2 = 27\sqrt{3}\), so \(a^2 = 18\) and \(a = 3\sqrt{2}\) cm.
+
+Lateral surface area \(= 6a \times h = 6 \times 3\sqrt{2} \times 15 = 270\sqrt{2}\ \text{cm}^2\).
+
+Check: \(\frac{3\sqrt{3}}{2} \times 18 \times 15 = 405\sqrt{3}\), the given capacity.
+
+=== 62
+chapter: Averages
+subtopic: Weighted and Combined Averages
+difficulty: MODERATE
+answer: B
+stem:
+In a society, men, women and children live. The average ages of men, women, and children are 48, 42, and 12, respectively. The average age of men and women is 46, while the average age of women and children is 30. So what will be the average age of children and men?
+A: 24 years
+B: 39 years
+C: 42 years
+D: 45 years
+solution:
+Men and women: \(48M + 42W = 46(M + W)\), so \(2M = 4W\) and \(M = 2W\).
+
+Women and children: \(42W + 12C = 30(W + C)\), so \(12W = 18C\) and \(C = \frac{2}{3}W\).
+
+Take \(W = 3\): \(M = 6\), \(C = 2\). Average of children and men \(= \frac{48 \times 6 + 12 \times 2}{8} = \frac{312}{8} = 39\) years.
+
+Check by alligation: men : children \(= 6 : 2 = 3 : 1\), so the average is \(12 + \frac{3}{4}(48 - 12) = 12 + 27 = 39\).
+
+=== 63
+chapter: Mensuration 3D
+subtopic: Cylinders
+difficulty: EASY
+answer: B
+stem:
+Two right circular cylinders have equal volumes. If the ratio of their radii is 3: 5, find the ratio of their heights.
+A: 9:25
+B: 25:9
+C: 9:20
+D: 20:9
+solution:
+\(\pi r_1^2 h_1 = \pi r_2^2 h_2\), so \(\frac{h_1}{h_2} = \frac{r_2^2}{r_1^2} = \frac{25}{9}\).
+
+Check: radii 3 and 5 with heights 25 and 9 give \(9 \times 25 = 225\) and \(25 \times 9 = 225\).
+
+=== 64
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: EASY
+answer: C
+stem:
+A shopkeeper earns a profit of ₹60 after giving a discount of 10% on an article. If his profit percentage is 20%, what is the marked price of the article?
+A: ₹320
+B: ₹440
+C: ₹400
+D: ₹350
+solution:
+20% of CP \(= 60\), so CP = ₹300 and SP = ₹360.
+
+SP is 90% of MP: MP = \(\frac{360}{0.9}\) = ₹400.
+
+Check: 10% off ₹400 is ₹360, and ₹360 - ₹300 = ₹60, which is 20% of ₹300.
+
+=== 65
+chapter: Data Interpretation
+subtopic: Pie Charts
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+The pie-chart presented below illustrates the percentage-wise distribution of various transportation modes used. Analyse the chart carefully and answer the question that follows.
+
+Suppose the city intends to increase the share of 'Metro Rail' by 5% while decreasing the share of 'Public Bus' by 5%, keeping all other modes of transport unchanged. What will be the resulting ratio of 'Metro Rail' users to 'Walking/Cycling' users?
+A: 2:1
+B: 5:2
+C: 4:1
+D: 3:2
+solution:
+The chart reads: Public Bus 40%, Metro Rail 20%, Personal Car 15%, Two-Wheeler 15%, Walking/Cycling 10%.
+
+Metro Rail becomes \(20\% + 5\% = 25\%\); Walking/Cycling stays 10%.
+
+Ratio \(= 25 : 10 = 5 : 2\).
+
+Check: Public Bus drops to 35%, and \(35 + 25 + 15 + 15 + 10 = 100\), so the shares still add up.
+
+=== 66
+chapter: Data Interpretation
+subtopic: Bar and Line Graphs
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+Read the following frequency polygon which represents class interval (Time Spent in Mall (Minutes)) on the x-axis and frequency (Number of Visitors) on the y-axis, and answer the following question:
+
+Suppose the mall management charges a dynamic parking fee based on the time spent by visitors: ₹50 for under 60 minutes, ₹100 for 60–120 minutes, and ₹200 for over 120 minutes. What is the ratio of the total revenue collected on the Weekend compared to Weekdays from these mapped cohorts?
+A: \(\frac{139}{102}\)
+B: \(\frac{149}{102}\)
+C: \(\frac{149}{155}\)
+D: \(\frac{139}{155}\)
+solution:
+The polygons read (0-30, 30-60, 60-90, 90-120, 120-150, 150-180, 180-210): Weekday 0, 34, 100, 85, 30, 22, 0; Weekend 0, 20, 65, 120, 95, 31, 0.
+
+Weekday: under 60: \(34 \times 50 = 1700\); 60-120: \((100 + 85) \times 100 = 18500\); over 120: \((30 + 22) \times 200 = 10400\). Total ₹30,600.
+
+Weekend: under 60: \(20 \times 50 = 1000\); 60-120: \((65 + 120) \times 100 = 18500\); over 120: \((95 + 31) \times 200 = 25200\). Total ₹44,700.
+
+Ratio \(= \frac{44700}{30600} = \frac{447}{306} = \frac{149}{102}\).
+
+Check in ₹50 units: Weekday \(34 + 370 + 208 = 612\), Weekend \(20 + 370 + 504 = 894\); \(\frac{894}{612} = \frac{149}{102}\) (dividing by 6).
+
+=== 67
+chapter: Simple and Compound Interest
+subtopic: Compound Interest
+difficulty: EASY
+answer: D
+stem:
+₹40,000 is invested with annual compounding. The interest rate is 8% for the first year, 12% for the second year, and 10% for the third year. Find the compound interest earned.
+A: ₹14,666.90
+B: ₹12,444.40
+C: ₹11,111.20
+D: ₹13,222.40
+solution:
+Amount \(= 40000 \times 1.08 \times 1.12 \times 1.10\): \(40000 \times 1.08 = 43200\), \(43200 \times 1.12 = 48384\), \(48384 \times 1.10 = 53222.40\).
+
+CI = \(53222.40 - 40000\) = ₹13,222.40.
+
+Check year by year: interest 3200, then \(43200 \times 0.12 = 5184\), then \(48384 \times 0.10 = 4838.40\); \(3200 + 5184 + 4838.40 = 13222.40\).
+
+=== 68
+chapter: Number System
+subtopic: Perfect Squares, Cubes and Difference of Squares
+difficulty: EASY
+answer: C
+stem:
+The difference between the squares of two consecutive even numbers is 84. Find the square root of their sum.
+A: \(\sqrt{20}\)
+B: \(\sqrt{22}\)
+C: \(\sqrt{42}\)
+D: \(\sqrt{45}\)
+solution:
+\((n + 2)^2 - n^2 = 4n + 4 = 84\), so \(n = 20\): the numbers are 20 and 22.
+
+Their sum is 42, so the square root of the sum is \(\sqrt{42}\).
+
+Check: \(22^2 - 20^2 = 484 - 400 = 84\); also difference of squares \(= 2 \times\) sum, so the sum is \(84 \div 2 = 42\).
+
+=== 69
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: MODERATE
+answer: C
+stem:
+Pratiksha is preparing the soil for a new batch of strawberry planters and uses two different types of organic potting mix: Mix A contains coco peat and vermicompost in the ratio 3:4, while mix B contains coco peat and vermicompost in the ratio 5:9. If Pratiksha takes equal weights of Mixes A and B to blend them together, what will be the new ratio of coco peat to vermicompost in the final blend?
+A: 2:3
+B: 4:11
+C: 11:17
+D: 13:19
+solution:
+Take 14 kg of each. Mix A (3:4) gives 6 kg coco peat and 8 kg vermicompost; Mix B (5:9) gives 5 kg and 9 kg.
+
+Blend: coco peat \(6 + 5 = 11\), vermicompost \(8 + 9 = 17\), ratio 11 : 17.
+
+Check by fractions: coco peat \(= \frac{1}{2}(\frac{3}{7} + \frac{5}{14}) = \frac{11}{28}\), so vermicompost is \(\frac{17}{28}\).
+
+=== 70
+chapter: Probability
+subtopic: Classical Probability
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+A survey was conducted among 100 students at a senior secondary school to find out the average time they spend on mobile phones each day. The data collected is shown in the graph below:
+
+A school counsellor randomly selects 1 student from this surveyed group of 100 to discuss screen time habits. What is the probability that the chosen student is a heavy user (spending 4 or more hours daily)?
+A: \(\frac{9}{100}\)
+B: \(\frac{3}{10}\)
+C: \(\frac{7}{10}\)
+D: \(\frac{18}{100}\)
+solution:
+The histogram reads (hours): 0-1: 8, 1-2: 15, 2-3: 22, 3-4: 25, 4-5: 18, 5-6: 9, 6-7: 3.
+
+Students with 4 or more hours: \(18 + 9 + 3 = 30\). Probability \(= \frac{30}{100} = \frac{3}{10}\).
+
+Check from the other side: under 4 hours \(8 + 15 + 22 + 25 = 70\), and \(1 - \frac{70}{100} = \frac{3}{10}\).
+
+=== 71
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: EASY
+answer: B
+stem:
+In \(\triangle ABD\), the angle bisector of \(\angle B\) meets AD at E. If AB = 10 units and BD = 6 units, find the ratio AE : ED.
+A: 3 : 2
+B: 5 : 3
+C: 4 : 3
+D: 2 : 1
+solution:
+By the angle bisector theorem, \(\frac{AE}{ED} = \frac{AB}{BD} = \frac{10}{6} = \frac{5}{3}\).
+
+Check by areas: triangles ABE and DBE share the height from B, and with the equal angles at B their areas are in the ratio \(AB : BD = 10 : 6\), which is also AE : ED.
+
+=== 72
+chapter: Surds, Indices and Simplification
+subtopic: Indices and Square Roots
+difficulty: EASY
+answer: D
+stem:
+Simplify the following decimal radical expression completely:
+
+\(\sqrt{6.25} - \sqrt{2.25} + \sqrt{0.25}\)
+A: \(\frac{1}{2}\)
+B: \(\frac{5}{2}\)
+C: \(\frac{7}{2}\)
+D: \(\frac{3}{2}\)
+solution:
+\(\sqrt{6.25} = 2.5\), \(\sqrt{2.25} = 1.5\), \(\sqrt{0.25} = 0.5\).
+
+\(2.5 - 1.5 + 0.5 = 1.5 = \frac{3}{2}\).
+
+Check as fractions: \(\frac{5}{2} - \frac{3}{2} + \frac{1}{2} = \frac{3}{2}\).
+
+=== 73
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: B
+stem:
+Let \(x = \sqrt{5} + \sqrt{3}\) and \(y = \sqrt{5} - \sqrt{3}\). What is the value of \(\frac{x^2 + y^2}{xy}\)?
+A: 12
+B: 8
+C: 16
+D: 24
+solution:
+\(x^2 + y^2 = 2(5 + 3) = 16\) and \(xy = 5 - 3 = 2\), so the value is \(\frac{16}{2} = 8\).
+
+Check: \(x^2 = 8 + 2\sqrt{15}\), \(y^2 = 8 - 2\sqrt{15}\); their sum is 16.
+
+=== 74
+chapter: Data Interpretation
+subtopic: Bar and Line Graphs
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+A heavy machinery manufacturing plant closely monitors its factory output volume of essential car components across six consecutive working shifts. The observations are illustrated in the bar graph below:
+
+The factory operates under a strict optimization baseline target requiring exactly 80 individual components to be produced during each shift. Shorter tallies introduce a deficit, while output above 80 introduces a surplus that can mitigate existing deficits.
+Find the net final component deficit remaining at the end of all six shifts, expressed as a percentage of the total baseline target for all six shifts combined, rounded to two decimal places.
+A: 7.66%
+B: 8.33%
+C: 9.09%
+D: 12.50%
+solution:
+The bars read: Shift 1: 60, Shift 2: 75, Shift 3: 60, Shift 4: 101, Shift 5: 83, Shift 6: 61.
+
+Total produced \(= 440\); total target \(= 6 \times 80 = 480\). Net deficit \(= 40\).
+
+As a percentage of the target: \(\frac{40}{480} \times 100 = 8.33\%\).
+
+Check shift by shift: deficits \(20 + 5 + 20 + 19 = 64\), surpluses \(21 + 3 = 24\), net \(64 - 24 = 40\).
+
+=== 75
+chapter: Algebraic Identities and Simplification
+subtopic: Sums and Products of Three Variables
+difficulty: EASY
+answer: C
+stem:
+If \(x + y + z = 7\), \(xy + yz + zx = 14\) and \(xyz = 8\), what is the value of \(x^3 + y^3 + z^3\)?
+A: 67
+B: 71
+C: 73
+D: 77
+solution:
+\(x^2 + y^2 + z^2 = 49 - 28 = 21\).
+
+\(x^3 + y^3 + z^3 = 3xyz + (x + y + z)(x^2 + y^2 + z^2 - (xy + yz + zx)) = 24 + 7(21 - 14) = 24 + 49 = 73\).
+
+Check: x, y, z are the roots of \(t^3 - 7t^2 + 14t - 8 = 0\), which are 1, 2 and 4; \(1 + 8 + 64 = 73\).
+
+=== 76
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: D
+stem:
+**Select the wrongly spelt word out of the four alternatives.**
+A: Occurrence
+B: Reference
+C: Preference
+D: Diferrence
+solution:
+The correct spelling is "Difference": one r after the double f ("diff-er-ence"). "Diferrence" swaps the doubled letter. Occurrence, Reference and Preference are spelt correctly.
+
+=== 77
+chapter: Vocabulary
+subtopic: Antonyms: Size, Worth and Law
+difficulty: EASY
+answer: D
+stem:
+**Choose the most appropriate antonym of the underlined word.**
+
+The teacher gave the students \(\underline{\textbf{ample}}\) time to complete the examination.
+A: Plentiful
+B: Sufficient
+C: Abundant
+D: Meagre
+solution:
+"Ample" means more than enough. Its opposite is "meagre" (scanty, too little). Plentiful, sufficient and abundant are all close in meaning to ample.
+
+=== 78
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: D
+stem:
+**Select the wrongly spelt word out of the four alternatives.**
+A: Liquefy
+B: Stupefy
+C: Putrefy
+D: Pacifiy
+solution:
+The correct spelling is "Pacify"; "Pacifiy" has an extra i. Liquefy, Stupefy and Putrefy are the correct (-efy) spellings.
+
+=== 79
+chapter: Vocabulary
+subtopic: Antonyms: Time, Change and Action
+difficulty: EASY
+answer: D
+stem:
+**Choose the most appropriate antonym of the underlined word.**
+
+The Chairman decided to \(\underline{\textbf{convene}}\) a meeting of all the board members.
+A: Gather
+B: Assemble
+C: Summon
+D: Disperse
+solution:
+"Convene" means to call people together for a meeting. Its opposite is "disperse" (to scatter or send away). Gather, assemble and summon are near synonyms of convene.
+
+=== 80
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+**Select the correctly spelt word to replace the highlighted word in the given sentence.**
+
+His \(\underline{\textbf{ecentricity}}\) was noted by his peers.
+A: Eccentricity
+B: Ecentricity
+C: Eccantricity
+D: Eccentriccity
+solution:
+The word is "eccentricity" (from "eccentric": double c, then -tricity). B drops a c, C has "a" for "e", and D doubles the second c.
+
+=== 81
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: D
+stem:
+**Select the correctly spelt word to replace the highlighted word in the given sentence.**
+
+That remark was an \(\underline{\textbf{inuendo}}\) about her career.
+A: Inuendo
+B: Innuendoe
+C: Innuenndo
+D: Innuendo
+solution:
+The word is "innuendo": double n at the start, single n before "do". A drops an n, B adds a final e, C doubles the second n.
+
+=== 82
+chapter: Grammar
+subtopic: Conditionals and Tense Sequence
+difficulty: MODERATE
+answer: A
+stem:
+**Choose the most appropriate option to fill the blank in the given sentence.**
+
+I _______ the defective laptop to the store before I realized I had left my charger at home.
+A: had returned
+B: returned
+C: was returning
+D: have returned
+solution:
+Of two past actions, the one completed first takes the past perfect. The returning was finished before the realisation (simple past "realized"), so "I had returned the laptop ... before I realized". D (present perfect) cannot sit with a past-time clause, and C (past continuous) does not show a completed earlier action.
+
+=== 83
+chapter: Grammar
+subtopic: Conditionals and Tense Sequence
+difficulty: EASY
+answer: B
+stem:
+**Choose the most appropriate option to fill the blank in the given sentence.**
+
+I _______ the local market this weekend to restock the pantry before the busy work week begins.
+A: would visit
+B: will visit
+C: visiting
+D: visited
+solution:
+"This weekend" and "before the busy work week begins" point to a future plan, so the simple future "will visit" fits. "Visited" is past, "visiting" needs an auxiliary, and "would visit" is conditional or past-habitual.
+
+=== 84
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: MODERATE
+answer: B
+stem:
+Pick out the homonym from the given options that can suitably complete both Sentence (P) and Sentence (Q) given below.
+
+(P) Astrophysicists observed that the atmospheric ________ of solar radiation by dense greenhouse gas compounds altered the planet's thermodynamic equilibrium over geological eras.
+
+(Q) In cognitive research, a participant's profound ________ in an immersive virtual simulation can temporarily diminish their conscious awareness of external physical stimuli.
+A: retention
+B: absorption
+C: assignation
+D: immersion
+solution:
+In (P), gases take in radiation: "absorption of solar radiation". In (Q), "absorption" also means deep engrossment in an activity: "a participant's profound absorption in ... a simulation". "Immersion" fits (Q) but not "immersion of solar radiation" in (P); "retention" fits (P) loosely but not (Q); "assignation" fits neither.
+
+=== 85
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: MODERATE
+answer: A
+stem:
+Select the option(s) in which the underlined homonym “configuration” is used with the same meaning as in the sentence below.
+
+Organic chemists observed that the geometric \(\underline{\text{configuration}}\) around the carbon-carbon double bond prevented the molecule from rotating freely, forcing the substituents into a rigid cis-orientation that fundamentally altered its physical melting point.
+A: X-ray crystallography revealed that the complex macromolecule adopted a unique spatial \(\underline{\text{configuration}}\) when exposed to thermal stress, breaking the hydrogen bonds that stabilised its original structural geometry.
+B: The database administrator altered the memory allocation \(\underline{\text{configuration}}\) within the root directory, significantly optimising query response times during peak transactional traffic.
+C: Early Renaissance astronomers relied on rudimentary astrolabes to chart the shifting planetary \(\underline{\text{configuration}}\), attempting to reconcile geocentric models with empirical observations of retrograde motion.
+D: The doctor utilised advanced psychometric assessments to map the patient’s internal personality \(\underline{\text{configuration}}\), identifying how deeply ingrained archetype patterns influenced their interpersonal communication style.
+solution:
+In the given sentence "configuration" is the chemical sense: the spatial arrangement of atoms in a molecule. Option A uses the same sense (the spatial arrangement of a macromolecule's structure). B is the computing sense (system settings), C the astronomical sense (relative positions of planets), and D a figurative sense (the make-up of a personality).
+
+=== 86
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: EASY
+answer: C
+stem:
+Select the option that shows the grammatically and lexically correct form of the idiom meaning “to confess something fully to relieve one's conscience.”
+A: To make a light chest of something
+B: To make a clear chest of something
+C: To make a clean breast of something
+D: To make a light breast of something
+solution:
+The fixed idiom is "to make a clean breast of something": to confess it fully. The other options alter its words ("light", "clear", "chest") and are not idioms.
+
+=== 87
+chapter: Spotting Errors
+subtopic: Word Choice and Word Form
+difficulty: MODERATE
+answer: A
+stem:
+The sentence given below is divided into four segments labelled P, Q, R, and S. Read the sentence carefully to determine which segment contains a lexical error. Select the letter corresponding to that specific segment as your answer. (Note: The sentence contains exactly one error. Ignore errors of punctuation, if any.)
+
+(P) As the affix body governing international aviation safety, the organisation possesses / (Q) the unilateral authority to ground entire commercial fleets if a systemic manufacturing defect / (R) is uncovered within critical propulsion or avionics architectures, forcing / (S) global aerospace manufacturers into immediate, mandatory retrofitting cycles.
+A: P
+B: Q
+C: R
+D: S
+solution:
+The highest governing organisation is the "apex body", not the "affix body" (an affix is a prefix or suffix). So segment P has the wrong word. Q, R and S use their words correctly.
+
+=== 88
+chapter: Spotting Errors
+subtopic: Word Choice and Word Form
+difficulty: MODERATE
+answer: B
+stem:
+The sentence given below is divided into four segments labelled P, Q, R, and S. Read the sentence carefully to determine which segment contains a lexical error. Select the letter corresponding to that specific segment as your answer. (Note: The sentence contains exactly one error. Ignore errors of punctuation, if any.)
+
+(P) According to the criminal profiling matrix, behavioural analysts noted that / (Q) the serial arsonist's distinct bogus operandi involved using highly refined chemical accelerants / (R) inside abandoned industrial warehouses, establishing a predictable tactical signature / (S) that ultimately allowed law enforcement to map and predict future geographic targets.
+A: P
+B: Q
+C: R
+D: S
+solution:
+A criminal's characteristic method is his "modus operandi"; "bogus operandi" is not a phrase. So segment Q has the wrong word. The other segments are correct.
+
+=== 89
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: HARD
+answer: C
+stem:
+Read the provided passive voice sentence carefully. From the multiple-choice options listed below, select the single alternative that represents the grammatically correct and accurate transformation into the active voice.
+
+It is suggested by a responsible veteran that violent behaviour be interpreted by the authority figure as harmless play only until the events of the isolated setting are explained, the deep disconnect between appearance and hidden structural decay thereby being underscored.
+A: A responsible veteran suggested that the authority figure interpret violent behaviour as harmless play only until someone explains the events of the isolated setting, thereby underscoring the deep disconnect between appearance and hidden structural decay.
+B: A responsible veteran suggested that the authority figure interpret violent behaviour as harmless play only until someone explains the events of the isolated setting, thereby underscored the deep disconnect between appearance and hidden structural decay.
+C: A responsible veteran suggests that the authority figure interpret violent behaviour as harmless play only until someone explains the events of the isolated setting, thereby underscoring the deep disconnect between appearance and hidden structural decay.
+D: A responsible veteran suggests that the authority figure interpret violent behaviour as harmless play only until someone explains the events of the isolated setting, thereby underscored the deep disconnect between appearance and hidden structural decay.
+solution:
+"It is suggested by a responsible veteran" is present tense, so the active main verb is "suggests" (not "suggested", ruling out A and B). "Are explained" (present) becomes "someone explains", and the absolute phrase "thereby being underscored" becomes the participle "thereby underscoring". D wrongly uses "explained" and "underscored". So C.
+
+=== 90
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: EASY
+answer: B
+stem:
+Read the sentence thoroughly, with special attention to the underlined segment. Choose the most appropriate substitution from A, B, or C. If the sentence is fine as it is, select D (No improvement required).
+
+The counterintelligence unit’s tracking sweep caught the deep-cover operative \(\underline{\text{simply as she had failed to intercepted}}\) the encrypted microdot quickly enough.
+A: since because she failed in intercepting
+B: simply because she failed to intercept
+C: due to her failing the intercept of
+D: No improvement required
+solution:
+"To" is followed by the base form, so "failed to intercepted" is wrong; it must be "failed to intercept", and the reason is introduced by "simply because". A doubles the connector ("since because"), and C is ungrammatical ("failing the intercept of").
+
+=== 91
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: MODERATE
+answer: D
+stem:
+Read the sentence thoroughly, with special attention to the underlined segment. Choose the most appropriate substitution from A, B, or C. If the sentence is fine as it is, select D (No improvement required).
+
+The theocratic state's draconian blasphemy laws \(\underline{\text{failed to deter the radical philosopher, who openly launched}}\) a challenge against the orthodox assembly.
+A: fail deterring the radical philosopher, who had openly launch
+B: fail to deter the radical philosopher, which had been openly launched
+C: failed in deterrence the radical philosopher, who openly launch
+D: No improvement required
+solution:
+"Failed to deter" is the correct pattern (fail + to-infinitive), "who" correctly refers to a person, and "openly launched" is the right past tense. A ("fail deterring", "had openly launch"), B ("which" for a person, passive "had been launched") and C ("failed in deterrence the philosopher", "launch") are all faulty.
+
+=== 92
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: B
+stem:
+**Select the correct passive form of the given sentence.**
+
+Everyone knows that the Earth revolves around the Sun.
+A: It was known by everyone that the Earth revolves around the Sun.
+B: It is known by everyone that the Earth revolves around the Sun.
+C: The Earth is known to revolving around the Sun by everyone.
+D: That the Earth revolved around the Sun is known by everyone.
+solution:
+"Knows" is simple present, so the passive is "is known": "It is known by everyone that the Earth revolves around the Sun." A changes the tense to "was known", C has "to revolving", and D changes "revolves" to "revolved".
+
+=== 93
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: C
+stem:
+The following sentence has been divided into four parts (P, Q, R, and S). The last part (S5) is fixed. Rearrange the remaining parts to form a grammatically correct and meaningful sentence, and choose the correct sequence.
+
+S1: The colossal statues of Egypt are wonderful on account of their vast weight and size, with
+P: the most famous being two forty-seven-foot-high colossi standing on the west bank of the Nile at Thebes, each occupying
+Q: a third statue representing King Rameses II, which is still larger, weighing eight hundred and eighty-seven tons, made from a single stone that
+R: was moved a distance of one hundred and thirty-eight miles from Assouan to Thebes, making it wonderful to consider moving
+S: eleven thousand five hundred cubic feet and made from single blocks of stone not found within several days' journey of their location, and
+S5: such a mass over that great distance and raising the question as to how the sculptors could work on such statues.
+A: RQSP
+B: QSPR
+C: PSQR
+D: SQRP
+solution:
+"with" in S1 leads to P "the most famous being two ... colossi ..., each occupying", which needs its object in S "eleven thousand five hundred cubic feet ..., and". The "and" brings in Q "a third statue ... made from a single stone that", whose "that" takes the verb in R "was moved ... making it wonderful to consider moving", and R's "moving" is completed by S5 "such a mass". So PSQR.
+
+=== 94
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: A
+stem:
+**Select the correct passive form of the given sentence.**
+
+The village council used to resolve all minor land disputes through open discussions among the community elders.
+A: All minor land disputes used to be resolved through open discussions among the community elders by the village council.
+B: All minor land disputes were resolved through open discussions among the community elders by the village council.
+C: All minor land disputes had been resolved through open discussions among the community elders by the village council.
+D: All minor land disputes were used to be resolved through open discussions among the community elders by the village council.
+solution:
+"Used to + verb" becomes "used to be + past participle" in the passive: "All minor land disputes used to be resolved ... by the village council." B and C lose the habitual "used to", and D wrongly adds "were".
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: C
+stem:
+In this question, five sentence fragments – P, Q, R, S, T – are provided in a jumbled manner. While four of these fragments can be rearranged to construct a single grammatically and logically coherent sentence, one of the fragments does not fit into the logic or structure of the sentence. Ignoring the irrelevant fragment, rearrange the other parts to form a grammatically and logically coherent sentence. Choose the correct sequence from the options provided
+
+P: mapping odour molecules requires a much bigger and more diverse data set, one that includes data from non-expert noses, to better reflect
+Q: because if it does not move fast enough, it risks the more dangerous outcome of death by necrosis, which is an explosive and
+R: when a hazard such as ultraviolet light, ionising radiation, or certain chemicals damages DNA, the cell needs to respond at breakneck speed
+S: uncontrolled death that damages its neighbours, or passing mutated DNA to its descendants, which could develop into cancer
+T: to ideally either repair the damage to its genomic information repository or sacrifice itself through a controlled cell death process
+A: PSQR
+B: QTRS
+C: RTQS
+D: SPQT
+solution:
+P (about mapping odour molecules) has nothing to do with DNA damage, so it is the odd fragment. R opens ("when a hazard ... damages DNA, the cell needs to respond at breakneck speed"), T says what the response is for ("to ideally either repair the damage ... or sacrifice itself through a controlled cell death"), Q gives the reason ("because if it does not move fast enough, it risks ... necrosis, which is an explosive and"), and S completes it ("uncontrolled death ... could develop into cancer"). So RTQS.
+
+=== 96
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: C
+context:
+As the proportion of elderly citizens in India's population gradually increases, the pressure on the country's healthcare and social support systems will become increasingly (1)_____. Many older individuals, particularly those in rural areas, lack access to (2)_____ pension arrangements or formal employment benefits capable of providing them financial security in old age. The burden of elder care continues to fall (3)_____ on families and particularly on women whose own professional opportunities may be significantly curtailed as a result. Governments must develop (4)_____ policies that acknowledge the dignity of the elderly while creating affordable and accessible care options across diverse income levels. Without proactive planning, rapid demographic change risks (5)_____ social and economic systems that are insufficiently prepared to meet its escalating demands.
+stem:
+(1)
+A: Minimal
+B: Manageable
+C: Acute
+D: Irrelevant
+solution:
+A growing elderly share puts rising pressure on the systems, so the pressure becomes "increasingly acute" (severe). Minimal, manageable and irrelevant contradict the worried tone of the passage.
+
+=== 97
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: B
+context_from: 96
+stem:
+(2)
+A: Excessive
+B: Adequate
+C: Complicated
+D: Experimental
+solution:
+The people "lack access to" pension arrangements "capable of providing them financial security", so what they lack is "adequate" pensions. Lacking excessive, complicated or experimental pensions would not be a problem.
+
+=== 98
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: D
+context_from: 96
+stem:
+(3)
+A: Insignificantly
+B: Temporarily
+C: Voluntarily
+D: Disproportionately
+solution:
+The burden falls on families "and particularly on women" whose careers are curtailed, so it falls unequally: "disproportionately". Insignificantly contradicts "significantly curtailed", and temporarily or voluntarily do not fit "continues to fall".
+
+=== 99
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: A
+context_from: 96
+stem:
+(4)
+A: Comprehensive
+B: Simplistic
+C: Temporary
+D: Reactionary
+solution:
+Policies that cover dignity and affordable, accessible care "across diverse income levels" are wide-ranging: "comprehensive". Simplistic, temporary and reactionary policies contradict the call for proactive planning.
+
+=== 100
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+(5)
+A: Strengthening
+B: Simplifying
+C: Overwhelming
+D: Bypassing
+solution:
+Without planning, the change risks swamping systems "insufficiently prepared to meet its escalating demands": "overwhelming" them. Strengthening and simplifying are positive, and bypassing makes no sense with demands the systems must meet.
+
