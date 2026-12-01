@@ -43,6 +43,9 @@ describe("wrangler.jsonc", () => {
   it("sends the real entry and the trial probe through the guard", () => {
     const entry = fs.readFileSync(path.join(REPO, "scripts/deploy/worker-entry.mjs"), "utf8");
     expect(entry).toMatch(/isPrivateContentPath/);
+    // Step C0: every host but the real domains gets noindex (tests/cloudflare-host-guard.test.ts).
+    expect(entry).toMatch(/isProductionHost\(url\.host\)/);
+    expect(entry).toMatch(/"x-robots-tag", "noindex, nofollow"/);
     const probe = fs.readFileSync(path.join(REPO, "scripts/deploy/trial-entry.mjs"), "utf8");
     expect(probe).toMatch(/from "\.\/worker-entry\.mjs"/);
   });
