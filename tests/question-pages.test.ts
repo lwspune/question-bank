@@ -13,6 +13,7 @@ import {
 } from "@/lib/questionPages/pilot";
 import {
   plainStem,
+  mathSafePrefix,
   questionSlug,
   idPrefix,
   questionSegment,
@@ -88,6 +89,31 @@ describe("plainStem", () => {
       "Study the table. Which is larger?"
     );
     expect(plainStem("![figure](q/123.png) Identify the circuit.")).toBe("Identify the circuit.");
+  });
+});
+
+describe("plainStem reads maths as a student would", () => {
+  it("turns the common LaTeX commands into symbols, never leaving command names or braces", () => {
+    expect(plainStem("Let \\(\\overrightarrow{c}\\) and \\(\\vec{d}\\) be vectors")).toBe("Let c⃗ and d⃗ be vectors");
+    expect(plainStem("the points \\(A(-\\sqrt{3}a, 0)\\) and \\(B(0, \\sqrt{2x+1})\\)")).toBe("the points A(-√3a, 0) and B(0, √(2x+1))");
+    expect(plainStem("Let \\(P_{1}: y^{2} = 4x\\) and \\(P_2\\)")).toBe("Let P₁: y² = 4x and P₂");
+    expect(plainStem("\\(\\alpha + \\beta \\le \\pi\\), \\(x \\in \\mathbb{R}\\), \\(\\theta \\to \\infty\\)")).toBe("α + β ≤ π, x ∈ R, θ → ∞");
+    expect(plainStem("\\(\\widehat{i} + \\hat{j}\\)")).toBe("î + ĵ");
+    expect(plainStem("expands by \\(3\\text{ L}\\) at \\(\\mathrm{CH_3COONa}\\)")).toBe("expands by 3 L at CH₃COONa");
+    expect(plainStem("Let \\(\\left[ x \\right]\\) denote \\(\\lbrack x \\rbrack\\) and \\(\\{1,2\\}\\)")).toBe("Let [ x ] denote [ x ] and {1,2}");
+  });
+
+  it("leaves no backslash, brace or command word behind", () => {
+    const out = plainStem("If \\(\\left| \\frac{z-1}{z+1} \\right| = 1\\) and \\(\\cos^{-1}x \\ne \\dfrac{\\pi}{2}\\)");
+    expect(out).not.toMatch(/[\\{}]|\b(left|right|frac|dfrac|ne)\b/);
+  });
+});
+
+describe("mathSafePrefix", () => {
+  it("drops a maths zone the cut left open, so a renderer never shows raw code", () => {
+    expect(mathSafePrefix("Find \\(x^2\\) when \\(y = \\frac{1}{")).toBe("Find \\(x^2\\) when");
+    expect(mathSafePrefix("Find \\(x^2\\) and \\(y\\)")).toBe("Find \\(x^2\\) and \\(y\\)");
+    expect(mathSafePrefix("A \\[ \\int_0^1")).toBe("A");
   });
 });
 
@@ -195,6 +221,13 @@ describe("head tags", () => {
     expect(questionPageTitle({ stem: "Define a matrix.", examDisplay: "MH HSC 12", year: 2025, sitting: null })).toBe(
       "Define a matrix. | MH HSC 12 2025 PYQ"
     );
+  });
+
+  it("never prints the year twice when the sitting names it", () => {
+    expect(questionPageTitle({ stem: "Find x.", examDisplay: "JEE Mains", year: 2023, sitting: "6 April 2023" })).toBe(
+      "Find x. | JEE Mains 2023 (6 April) PYQ"
+    );
+    expect(questionPageTitle({ stem: "Find x.", examDisplay: "SSC CGL", year: 2025, sitting: "2025" })).toBe("Find x. | SSC CGL 2025 PYQ");
   });
 
   it("cuts a long stem at a word with an ellipsis", () => {

@@ -19,7 +19,9 @@ function cut(text: string, max: number): string {
 }
 
 export function questionPageTitle(input: { stem: string; examDisplay: string; year: number | null; sitting: string | null }): string {
-  const when = [input.year, input.sitting ? `(${input.sitting})` : null].filter(Boolean).join(" ");
+  // "6 April 2023" beside the year 2023 reads "2023 (6 April)": the year is said once.
+  const sitting = input.year ? input.sitting?.replace(new RegExp(`\\s*\\b${input.year}\\b\\s*`), " ").trim() : input.sitting?.trim();
+  const when = [input.year, sitting ? `(${sitting})` : null].filter(Boolean).join(" ");
   return `${cut(plainStem(input.stem), TITLE_STEM_MAX)} | ${input.examDisplay}${when ? ` ${when}` : ""} PYQ`;
 }
 

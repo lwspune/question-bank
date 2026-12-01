@@ -8,7 +8,8 @@
  * question's id are what finds it. So correcting a stem changes the words, the
  * old URL 308s to the new one (lib/questionPages/resolve), and no link breaks.
  */
-import { plainPreview } from "@/lib/rooms/list";
+import { latexToPlain } from "./plainMath";
+export { mathSafePrefix } from "./plainMath";
 import { slugifyName } from "@/lib/questions/slugs";
 
 const SLUG_WORDS = 8;
@@ -24,7 +25,7 @@ export function plainStem(text: string): string {
     .join(" ");
   const noImages = lines.replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
   const noEmphasis = noImages.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*\s][^*]*)\*/g, "$1");
-  return plainPreview(noEmphasis);
+  return latexToPlain(noEmphasis);
 }
 
 export function questionSlug(text: string): string {
