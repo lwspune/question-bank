@@ -97,8 +97,26 @@ Collecting answers one page at a time is slow and costly, so it is no real threa
 
 ## 6. Pilot sketch (to become a plan after the move)
 
-- **Questions:** Maharashtra HSC Class 12 board PYQs with a solution (2,131), plus one slice of SSC CGL (one year of shifts). Optionally the HSC textbook exercises later, to test the homework-paste pool on its own.
-- **Page:** stem with figure, options, answer and full solution shown openly, sitting, repeat line, "n% got this right" where we have 5+ answers (the circle insight from migration 0304 already pools these), link back to the chapter, "Practise the next 10" into `/browse`, and V's "Ask V" on the question.
+- **Questions (owner, 2026-12-01):** Maharashtra HSC Class 12 board PYQs with a solution (2,131), one slice of SSC CGL (one year of shifts), **and JEE Mains** (10,045 with a solution: the largest pool, 65% of it in repeat groups). Optionally the HSC textbook exercises later, to test the homework-paste pool on its own.
+- **Page (owner's list, 2026-12-01).** Every part comes from data we already hold. A part with no data for that question is left out, never filled with a guess ("no wrong suggestions"). Coverage measured 2026-12-01 on the pilot pool:
+
+  | Part | Source | HSC 12 (2,131) | SSC CGL (8,371) | JEE Mains (10,045) |
+  |---|---|---|---|---|
+  | Stem (the page heading), figure, options, answer, full worked solution, all shown openly | `questions` + options | all | all | all |
+  | Exam, year, shift, question number | `pyq_note`, `question_number`, through `publicPyqNote` | all | all | all |
+  | "Asked n times" | repeat groups (0216) through `repeatLine.ts`, the same wording as the card's repeat line | 1,460 | 4,428 | 6,479 |
+  | "n% students got this right" | `question_answer_tally` (0304); hidden under 5 answers | few* | few* | few* |
+  | Same question in other exams | `exam_twins` only (today: NDA Maths and the boards) | 147 | 0 | 0 |
+  | Similar questions below | members of the repeat group, linking to their own pages; with no group, "More from this subtopic", labelled that way | as "asked n times" | | |
+  | Chapter weightage | `marksPerPaper` (`lib/guide/marks.ts`): "about X marks a paper (Y%)", over the exam's own sittings; board exams use each question's printed marks | all | all | all |
+  | Subtopic weightage | the same, **only when the subtopic has 10+ questions** (owner, 2026-12-01); below that, name and link the subtopic only | | | |
+  | Common traps (proposed, awaiting the owner's OK) | the `traps` of the concept(s) the question is tagged with (`question_concept_tags`), at most 2, linking to that notes concept | 1,662 tagged | 7,899 | 9,588 |
+
+  \*Mock answers alone reach 5 on 38 / 76 / 94 of these. 0304's pooled count (bank, board, drill, circles) is higher, but most pages will start without the line.
+
+  **Not built for the page:** vector "similar" search (`embeddings` has 0 rows, and an unchecked look-alike list breaks "no wrong suggestions"); a per-option split (0304 chose a plain %); view counts; comments.
+
+  **Also on the page:** "Q14 of the March 2025 paper" with links to the paper and to it as a timed mock, plus previous / next question in that paper; "Practise 10 like this" into `/browse` (normal limits there); V's "Ask V" (and a V `NAV_FACTS` line for the new page); a small "Report an error" (existing question reports). A question carried by two exams gets one canonical page.
 - **URL:** under the chapter, for example `/questions/<exam>/<subject>/<chapter>/<short-stem-slug>-<id-prefix>`. The id prefix keeps the URL stable when a stem is corrected.
 - **Structured data:** `Quiz` / `Question` / `Answer` and breadcrumbs, as PYQBox and Allen do.
 - **How crawlers find it:** each question on its chapter page links to its own page; a separate sitemap shard; an IndexNow ping on publish.
