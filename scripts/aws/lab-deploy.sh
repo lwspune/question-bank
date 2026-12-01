@@ -73,7 +73,9 @@ if [ -d .open-next/cache ]; then
 fi
 
 echo "== Lambda limits in this account (crawler bursts need concurrency)"
-aws lambda get-account-settings --query 'AccountLimit.{concurrent:ConcurrentExecutions,unreserved:UnreservedConcurrentExecutions,codeSize:TotalCodeSize}' --output text || true
+# (--output text printed only one of three fields on run 46645797152, so print the JSON's numbers.)
+aws lambda get-account-settings --output json \
+  | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const l=JSON.parse(s).AccountLimit;console.log("concurrent executions "+l.ConcurrentExecutions+", unreserved "+l.UnreservedConcurrentExecutions+", code storage "+Math.round(l.TotalCodeSize/1e9)+" GB")})' || true
 
 echo "== server stack"
 node scripts/aws/lab-template.mjs .open-next/open-next.output.json "$MODE" "$RUNNER_TEMP/lab-template.json"
