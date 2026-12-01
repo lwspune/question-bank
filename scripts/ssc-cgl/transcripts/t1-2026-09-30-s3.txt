@@ -1,0 +1,1745 @@
+SSC CGL 2026 Tier I, 30 September 2026, Shift 3. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: B
+stem:
+**Address A:** Plot No. 89, Industrial Area, Phase II, Chandigarh - 160002.
+**Address B:** Plot No. 98, Industrial Area, Phase II, Chandigarh - 160002.
+Are these addresses likely to be the same?
+A: Yes
+B: No, plot differs
+C: No, phase differs
+D: No, pin code differs
+solution:
+The area (Industrial Area), the phase (Phase II), the city and the pin code (160002) are the same in both.
+
+The plot numbers differ: 89 in A and 98 in B. So the addresses are not the same because the plot differs.
+
+=== 2
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+In a certain code language, "PEACE" is written as "ODZBD." How will "SMILE" be written in the same code language?
+A: RLHKD
+B: RHLKD
+C: RHMDK
+D: RHKDC
+solution:
+Each letter moves one place back: P to O, E to D, A to Z, C to B, E to D.
+
+SMILE: S to R, M to L, I to H, L to K, E to D, giving RLHKD.
+
+=== 3
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: MODERATE
+answer: B
+stem:
+In a certain code language, "DEVELOPMENT" is written as "EEWEMOQMFNU". How will "MANAGEMENT" be written?
+A: NBOAHENFOT
+B: NAOAHENEOT
+C: NAPAHFNEOT
+D: NAOBHFNEOT
+solution:
+The letters in odd places move one place forward and the letters in even places stay: D to E, E stays, V to W, E stays, L to M, O stays, P to Q, M stays, E to F, N stays, T to U.
+
+MANAGEMENT: M to N, A stays, N to O, A stays, G to H, E stays, M to N, E stays, N to O, T stays, giving NAOAHENEOT.
+
+=== 4
+chapter: Figure Counting
+subtopic: Counting Triangles
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+How many triangles are there in the given figure?
+A: 23
+B: 25
+C: 27
+D: 29
+solution:
+The figure is a large triangle divided into 4 rows of small triangles (side of 4 small units), with every line drawn.
+
+Upright triangles: side 1: 10, side 2: 6, side 3: 3, side 4: 1, total 20.
+
+Inverted triangles: side 1: 6, side 2: 1, total 7.
+
+Total = 20 + 7 = 27.
+
+=== 5
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: MODERATE
+answer: C
+figure: stem+options
+stem:
+Complete the pattern in fig. (X) by selecting one of the figures from the four alternatives :
+Figure(X):
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The figure is symmetric about its vertical line, so the missing bottom-right quarter is the mirror image of the bottom-left quarter.
+
+It must hold one arc of the big circle, the two small arcs of the central circles at its top-left corner, one horizontal and one vertical line of the rectangles, and the two star edges: a nearly horizontal line from the right star point (top-right corner) and a steep line from the bottom star point (bottom-left corner), meeting near the centre.
+
+Option C has exactly these. A and D carry an extra slanting line, and B carries an extra second arc.
+
+=== 6
+chapter: Order, Ranking and Arrangement
+subtopic: Ranking and Position
+difficulty: EASY
+answer: C
+stem:
+Among W, X, Y, Z and V, X is taller than W but shorter than Y. W is taller than only V. Z is taller than Y. Who will be in the middle if they stand from shortest to tallest?
+A: Y
+B: Z
+C: X
+D: W
+solution:
+W is taller than only V, so V is the shortest and W is second.
+
+X is taller than W but shorter than Y, and Z is taller than Y. Shortest to tallest: V, W, X, Y, Z.
+
+The middle (third) person is X.
+
+=== 7
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+You are an administrative officer in a district where a planned vaccination drive is being actively resisted by a community due to widespread misinformation. What is the most effective approach?
+A: Mandate that local police authorities forcefully compel all district residents to participate in the vaccination drive to ensure full compliance with official health directives.
+B: Organize collaborative community meetings with trusted local influencers to share accurate, evidence-based health information and address specific community-level concerns directly.
+C: Systematically post informative educational flyers throughout the entire residential area and passively assume that the residents will eventually choose to get vaccinated independently.
+D: Suspend the planned vaccination drive temporarily to proactively avoid potential social conflict and wait for the central government to provide additional supportive resources.
+solution:
+The resistance comes from misinformation, so the cure is trusted, accurate information that answers the community's own concerns. Meetings with trusted local influencers do exactly that.
+
+Force (A) deepens distrust, passive flyers (C) do not engage anyone, and suspending the drive (D) abandons the goal.
+
+=== 8
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+You are leading a high-profile public infrastructure project. During a live, televised press conference, a journalist presents a leaked, out-of-context document and aggressively accuses your team of financial corruption. You feel a sudden surge of intense anger and your heart rate spikes. Which of the following actions demonstrates the highest level of Emotional Intelligence?
+A: Immediately counter-attack the journalist's credibility to protect your department's reputation before the audience shifts.
+B: Maintain absolute silence, refuse to answer any further questions, and abruptly terminate the press conference to avoid saying something incriminating.
+C: Take a deep breath, acknowledge the document calmly, and state that you will provide a verified, point-by-point clarification by evening.
+D: Smile broadly and laugh off the accusation as a humorous misunderstanding to show the audience that you are completely unbothered.
+solution:
+Emotional intelligence means managing your own anger and still responding constructively. Taking a deep breath, acknowledging the document calmly and promising a verified clarification does both.
+
+Counter-attacking (A) acts on the anger, walking out (B) looks evasive, and laughing it off (D) dismisses a serious charge.
+
+=== 9
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+Two of your senior team members, both exceptional performers, have developed a deep professional animosity. Their constant bickering during project design sessions is beginning to force junior employees to take sides, splintering the department's unity. What is the most emotionally intelligent course of action for you to take?
+A: Issue a formal warning letter to both individuals, stating that their annual performance appraisal scores will be slashed by 20% if another argument occurs.
+B: Call both individuals into a private meeting, explain the impact on junior staff, and have them co-create a professional boundary framework.
+C: Transfer the less experienced member of the two to a different department to completely eliminate the physical point of friction.
+D: Step back and let them naturally resolve their differences, assuming that two mature adults will eventually self-correct to save their careers.
+solution:
+A private meeting that shows them the harm to junior staff and makes them build the working rules together addresses the conflict directly while keeping both valued performers.
+
+A threat (A) breeds resentment, a transfer (C) loses a good performer without solving anything, and stepping back (D) lets the department keep splintering.
+
+=== 10
+chapter: Mathematical Operations
+subtopic: Hidden Operation Rules
+difficulty: EASY
+answer: C
+stem:
+If 4 + 5 = 7, 16 + 3 = 7, and 64 + 2 = 10, then what is the value of 121 + 4 ?
+A: 7
+B: 4
+C: 15
+D: 11
+solution:
+The rule is (square root of the first number) + second number: \(\sqrt{4} + 5 = 2 + 5 = 7\), \(\sqrt{16} + 3 = 4 + 3 = 7\), \(\sqrt{64} + 2 = 8 + 2 = 10\).
+
+So 121 + 4 gives \(\sqrt{121} + 4 = 11 + 4 = 15\).
+
+=== 11
+chapter: Mathematical Operations
+subtopic: Signs to Balance an Equation
+difficulty: MODERATE
+answer: B
+stem:
+**Choose the correct sequence of mathematical operators to replace the asterisks (*) in order to make the following expression a valid equation.**
+14 * 6 * 40 * 5 * 18 = 44
+A: \(\div, +, \times, -\)
+B: \(+, \times, \div, -\)
+C: \(-, +, \times, \div\)
+D: \(\times, \div, +, -\)
+solution:
+Option B gives \(14 + 6 \times 40 \div 5 - 18\).
+
+\(6 \times 40 = 240\), \(240 \div 5 = 48\), so \(14 + 48 - 18 = 44\). This matches.
+
+Check the others: A gives \(14 \div 6 + 200 - 18\), not a whole number; C gives \(8 + 200 \div 18\), not 44; D gives \(84 \div 40 + 5 - 18\), negative.
+
+=== 12
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: MODERATE
+answer: B
+blind: C
+note: judgement item (whether discouraging purchases is the government's aim or only an effect). SSC's key takes only II; our blind answer also took I. The bank carries SSC's answer
+stem:
+In the following question, one statement is given, followed by certain inferences. Consider the statement to be true even if it seems to contradict commonly known facts. Read the inferences carefully and decide which of them logically follow from the given statement.
+**Statement:**
+The government has introduced a new tax policy that raises taxes on luxury items.
+**Inferences:**
+I. The government wants to discourage people from buying luxury goods.
+II. The government aims to increase revenue through taxation.
+III. The government aims to reduce income inequality by imposing higher taxes on luxury goods.
+A: Only Inference I follows.
+B: Only Inference II follows.
+C: Only Inferences I and II follow.
+D: Only Inferences I and III follow.
+solution:
+Raising a tax rate is a direct way of collecting more revenue, so II follows.
+
+A higher tax may make some people buy fewer luxury items, but that is a possible effect, not something the statement says the government wants, so I does not follow.
+
+Nothing in the statement links the policy to income inequality, so III is a step beyond it. Only II follows.
+
+=== 13
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: EASY
+answer: B
+figure: stem+options
+stem:
+If a mirror is placed on the line PQ, which figure will be the mirror  image of the question figure?
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The figure shows fj5W2r with a vertical mirror PQ on its right. A vertical mirror reverses left and right: the order becomes r, 2, W, 5, j, f and each character is flipped sideways, but none is turned upside down.
+
+Option B shows this: the r with its hook pointing left, a reversed 2, W, a reversed 5, a reversed j and an f with its hook pointing left.
+
+Option A turns r and f upside down, while C and D leave the r unreversed.
+
+=== 14
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+During a school field trip, you're a chaperone and notice that one student seems to be deliberately excluded from group activities by their peers, though no one says anything overtly unkind. What should you do?
+A: Wait to see if the situation resolves on its own, since no rules are technically being broken.
+B: Check in privately, offer help joining a group, and encourage inclusion.
+C: Immediately separate the group of students who are excluding the other student as a punishment.
+D: Report the entire group to the school administration for bullying.
+solution:
+The student needs quiet support, and the group needs nudging towards inclusion. Checking in privately and helping the student join a group does both without embarrassing anyone.
+
+Waiting (A) ignores the problem, while punishing (C) or reporting the whole group (D) is out of proportion when nothing overtly unkind has happened.
+
+=== 15
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Analogy
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 2
+B: 1
+C: 3
+D: 4
+solution:
+In the first pair a hexagon stands between two vertical lines; in the second figure its bulging ends are turned inwards, so the shape now pinches towards the middle instead of bulging out.
+
+The third figure is a circle between two vertical lines. Turning its curved halves inwards gives two curves pinching towards the middle, the curved hourglass shape of answer figure (2).
+
+Figure (1) has straight lines, which would come from a polygon, not a circle.
+
+=== 16
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Analogy
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 1
+B: 2
+C: 4
+D: 3
+solution:
+The second figure is the first turned upside down: the small circle at the top goes to the bottom, the two circles at the bottom go to the top, and the shaded parts swap top and bottom with their shading kept.
+
+So the missing figure turned upside down must give the fourth figure (dotted circle at the top, striped triangles at the top, black circles at the bottom). It is the fourth figure turned upside down: black circles at the top, striped triangles at the bottom, dotted circle at the bottom. That is answer figure (1).
+
+=== 17
+chapter: Venn Diagrams
+subtopic: Logical Venn Diagrams
+difficulty: MODERATE
+answer: D
+figure: options
+stem:
+Identify the Venn diagram that represents the relationship between "Taxpayers, Females, and Billionaires".
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Some females are taxpayers and some are not, so Females overlaps Taxpayers. Some billionaires are females, so Females overlaps Billionaires. Some billionaires pay tax here and some may not, so Billionaires overlaps Taxpayers, and some female billionaires are taxpayers.
+
+Three mutually overlapping circles, option D, show this.
+
+A puts every female inside Taxpayers, B nests all three, and C keeps Taxpayers and Billionaires apart.
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: D
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+To reduce the backlog of pending legal cases, the high court has decided to implement an automated digital filing system.
+**Assumptions:**
+I. The entire backlog is caused solely by the manual filing of paper documents.
+II. All lawyers and judges in the court are already experts in using digital filing systems.
+A: Only Assumption II is implicit
+B: Both Assumptions I and II are implicit
+C: Only Assumption I is implicit
+D: Neither Assumption I nor II is implicit
+solution:
+The court only assumes that digital filing will help reduce the backlog, not that manual filing is its sole cause, so I is too extreme.
+
+A new system does not require everyone to be an expert already; people can be trained. So II is not implicit either. Neither is implicit.
+
+=== 19
+chapter: Dice and Cubes
+subtopic: Opposite Faces of a Dice
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Four different positions of the same dice are shown. Select the number that will be on the face opposite to the one showing '4'.
+A: 5
+B: 6
+C: 1
+D: 3
+solution:
+The four positions show the faces (1, 3, 5), (2, 5, 3), (4, 3, 1) and (3, 4, 2).
+
+3 appears with 1, 5, 2 and 4, so 3 is opposite 6.
+
+4 appears with 3, 1 and 2. Of the remaining faces 5 and 6, 6 is opposite 3, so 4 is opposite 5.
+
+Check: 5 appears with 1, 3 and 2 but never with 4, which fits.
+
+=== 20
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+In the following question, out of the five figures marked (a), (b), (c), (d), and (e), four are similar in a certain manner. However, one figure is not like the other four. Choose the figure which is different from the rest.
+A: a
+B: c
+C: d
+D: e
+solution:
+Each square is cut into eight triangles by its diagonals and midlines; one triangle is shaded black and a dot sits in another.
+
+In (a), (b), (d) and (e) the dot lies in the triangle directly opposite the black one (black top-left with dot bottom-right, black top-right with dot bottom-left, and so on).
+
+In (c) the black triangle is at the top right but the dot is at the upper left, not in the opposite triangle. So (c) is the odd one.
+
+=== 21
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: HARD
+answer: A
+figure: stem
+stem:
+In the following question, out of the five figures marked (a), (b), (c), (d), and (e), four are similar in a certain manner. However, one figure is not like the other four. Choose the figure which is different from the rest.
+A: c
+B: a
+C: b
+D: e
+solution:
+Each figure is a hexagon with a line from its centre dot to one side, a pair of parallel lines outside one side and a curl at one corner.
+
+In (a), (b), (d) and (e) the parallel lines sit on the side next to the line's side going anticlockwise, and the curl sits next to it going clockwise: they are rotations of the same figure. For example (a) has the line to the top side, the parallel lines on the upper-left side and the curl at the upper right, and (b) is (a) turned through 180 degrees.
+
+In (c) the line goes to the lower-left side and the parallel lines sit on that same lower-left side, so (c) is the odd one.
+
+=== 22
+chapter: Classification
+subtopic: Number Triads and Sets
+difficulty: MODERATE
+answer: D
+stem:
+Which of the following rows/columns are connected/related with each other in some way?
+| Rows | Columns | | | | |
+|---|---|---|---|---|---|
+| | I | II | III | IV | V |
+| I | 2 | 5 | 3 | 4 | 6 |
+| II | 4 | 16 | 9 | 16 | 14 |
+| III | 8 | 56 | 27 | 64 | 132 |
+| IV | 16 | 115 | 81 | 256 | 180 |
+| V | 32 | 120 | 243 | 1024 | 508 |
+A: Columns I, II and III
+B: Columns I, II and IV
+C: Columns II, IV and V
+D: Columns I, III and IV
+solution:
+Column I: 2, 4, 8, 16, 32 are the first five powers of 2.
+
+Column III: 3, 9, 27, 81, 243 are the first five powers of 3.
+
+Column IV: 4, 16, 64, 256, 1024 are the first five powers of 4.
+
+Columns II (5, 16, 56, 115, 120) and V (6, 14, 132, 180, 508) follow no such rule. So Columns I, III and IV are related.
+
+=== 23
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: MODERATE
+answer: B
+figure: stem+options
+stem:
+Carefully observe Figure (X) and identify the option figure in which Figure (X) is embedded exactly as shown.
+Figure X:
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Figure (X) is a long line sloping down to the right with a shorter line rising from the lower left to meet it at its middle.
+
+In option B the inner square's line from the top-left corner through the centre to the bottom-right corner is the long line, and the line from the bottom-left corner to the centre is the shorter one, so (X) is embedded there.
+
+In A the two slanting lines meet at a point where neither continues, C has a single line sloping the other way, and D has only a vertical line.
+
+=== 24
+chapter: Series
+subtopic: Letter Series with Blanks
+difficulty: EASY
+answer: B
+stem:
+Fill in the blanks (_) using one of the following four options such that the series follows a specific pattern in the given order.
+p _ rt _ srtps _ tp _ rt
+A: prps
+B: sprs
+C: srtp
+D: prst
+solution:
+Filling the blanks with s, p, r, s gives psrt psrt psrt psrt: the group "psrt" repeats four times.
+
+So the blanks are s, p, r, s, which is option B (sprs).
+
+=== 25
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Series
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+Select a figure from amongst the Answer Figures which will continue the same series as established by the Problem Figures.
+Problem Figures:
+Answer Figures:
+A: A
+B: B
+C: C
+D: D
+solution:
+Each figure carries three elements on the diagonals: a stick with a black dot, a full arrow and a half arrow (one barb).
+
+The fifth problem figure is the same as the first (dot inside at top left, half arrow pointing out at top right, arrow pointing in at bottom right), so the series repeats every four figures.
+
+The sixth figure must therefore match the second: half arrow pointing in at top left, arrow pointing out at top right, and the dot stick at bottom left with the dot outside. That is answer figure B. Figure D has its top-right arrow pointing inwards.
+
+=== 26
+subject: Polity
+chapter: Fundamental Rights, DPSP and Local Governance
+subtopic: Fundamental Rights
+difficulty: EASY
+answer: C
+stem:
+The Father of the Indian Constitution, Dr. B.R. Ambedkar, termed which right as the "Heart and Soul" of the Constitution?
+A: Right to economic and social equality
+B: Right to freedom
+C: Right to constitutional remedies
+D: Right to religious freedom
+solution:
+Ambedkar called Article 32, the Right to Constitutional Remedies, the "heart and soul" of the Constitution, because it lets a citizen move the Supreme Court directly to enforce every other Fundamental Right. The right to freedom (Articles 19-22) and to freedom of religion (Articles 25-28) are rights enforced through it, and "economic and social equality" is not a separate Fundamental Right.
+
+=== 27
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Centre-State Relations
+difficulty: EASY
+answer: B
+stem:
+The Inter-State Council is established under which Article of the Constitution?
+A: Article 262 of the Indian Constitution
+B: Article 263 of the Indian Constitution
+C: Article 280 of the Indian Constitution
+D: Article 243 of the Indian Constitution
+solution:
+Article 263 lets the President set up an Inter-State Council to advise on disputes and subjects of common interest between States and the Centre; it was set up in 1990 on the Sarkaria Commission's advice. Article 262 deals with inter-state river water disputes, Article 280 with the Finance Commission, and Article 243 with definitions for Panchayats (Part IX).
+
+=== 28
+subject: Geography
+chapter: Earth in Space, Maps and Coordinates
+subtopic: Time Zones and International Date Line
+difficulty: MODERATE
+answer: B
+stem:
+When it is midnight at the IST meridian, a place observes 6 a.m. Calculate meridian of that place.
+A: \(277^\circ 31'\) E
+B: \(172^\circ 30'\) E
+C: \(37^\circ 30'\) E
+D: \(127^\circ 30'\) W
+solution:
+The IST meridian is \(82^\circ 30'\) E. The place is 6 hours ahead, so it lies east of it.
+
+Each hour equals \(15^\circ\) of longitude, so 6 hours \(= 6 \times 15^\circ = 90^\circ\).
+
+Meridian \(= 82^\circ 30' + 90^\circ = 172^\circ 30'\) E.
+
+Check: \(172^\circ 30'\) E is \(11\frac{1}{2}\) hours ahead of Greenwich and IST is \(5\frac{1}{2}\) hours ahead, a difference of 6 hours.
+
+=== 29
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Parliament — Composition, Procedures and Powers
+difficulty: MODERATE
+answer: C
+stem:
+Which article of the Indian Constitution empowers Parliament to determine the salaries and allowances of its members?
+A: Article 102
+B: Article 104
+C: Article 106
+D: Article 108
+solution:
+Article 106 says members of either House shall receive the salaries and allowances that Parliament determines by law. Article 102 lists disqualifications for membership, Article 104 the penalty for sitting or voting when not qualified, and Article 108 the joint sitting of both Houses.
+
+=== 30
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Emergency Provisions
+difficulty: EASY
+answer: C
+stem:
+Financial Emergency in India comes under which Article of the Constitution?
+A: Article 352
+B: Article 356
+C: Article 360
+D: Article 368
+solution:
+Article 360 provides for a Financial Emergency when the financial stability or credit of India is threatened; it has never been declared. Article 352 is the National Emergency, Article 356 President's Rule in a State, and Article 368 the procedure for amending the Constitution.
+
+=== 31
+subject: Physics
+chapter: Electricity and Magnetism
+subtopic: Magnetism and Magnetic Effects of Current
+difficulty: EASY
+answer: D
+stem:
+Which of the following is the SI unit of magnetic flux?
+A: Farad
+B: Henry
+C: Pascal
+D: Weber
+solution:
+Magnetic flux is measured in weber (Wb), where 1 Wb = 1 tesla \(\times\) 1 \(\text{m}^2\). The farad is the unit of capacitance, the henry of inductance, and the pascal of pressure.
+
+=== 32
+subject: Geography
+chapter: Earth in Space, Maps and Coordinates
+subtopic: Latitude, Longitude and Geographical Grid
+difficulty: EASY
+answer: B
+stem:
+Which ocean contains the point where the Equator intersects the Prime Meridian?
+A: Pacific Ocean
+B: Atlantic Ocean
+C: Indian Ocean
+D: Arctic Ocean
+solution:
+The point at \(0^\circ\) latitude and \(0^\circ\) longitude lies in the Gulf of Guinea, off the coast of West Africa, which is part of the Atlantic Ocean.
+
+=== 33
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Agriculture, Crops, Soils and Land Use
+difficulty: MODERATE
+answer: C
+stem:
+Cereals cover approximately what percentage of the total cropped area in India?
+A: 25%
+B: 45%
+C: 54%
+D: 80%
+solution:
+The NCERT geography text (India: People and Economy) says cereals occupy about 54 per cent of the total cropped area of India, with rice and wheat the largest shares.
+
+=== 34
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Ecosystems, Biomes and Ecological Interactions
+difficulty: EASY
+answer: A
+stem:
+Which of the following best describes the primary ecological function of a food web within a natural habitat?
+A: It shows a series of branching lines of interconnected food chains
+B: It shows the seasonal migration routes of various animal species in a region
+C: It estimates the total biomass of producers present at a given trophic level
+D: It identifies the dominant predators that control the population sizes of other species
+solution:
+A food web is a network of many interconnected food chains, showing the alternative feeding paths through which energy flows in an ecosystem. Biomass at each trophic level is shown by an ecological pyramid, not a food web, and a food web says nothing about migration routes.
+
+=== 35
+subject: Physics
+chapter: Light and Optics
+subtopic: Human Eye and Optical Instruments
+difficulty: EASY
+answer: C
+stem:
+Excessive curvature of the eye lens causes which defect?
+A: Presbyopia
+B: Hypermetropia
+C: Myopia
+D: Night blindness
+solution:
+Too much curvature makes the eye lens too converging (focal length too short), so images of distant objects form in front of the retina: myopia (near-sightedness), corrected with a concave lens. Hypermetropia comes from too little converging power or a short eyeball, presbyopia from the weakening of the ciliary muscles with age, and night blindness from vitamin A deficiency.
+
+=== 36
+subject: Static GK
+chapter: Art and Culture
+subtopic: Hindustani and Carnatic Music
+difficulty: MODERATE
+answer: C
+stem:
+Consider the following pairs of legendary musicians and their associated Gharanas:
+1. Ustad Ali Akbar Khan – Maihar Gharana
+2. Pandit Bhimsen Joshi – Kirana Gharana
+Which of the pairs given above is/are **correctly** matched?
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Sarod maestro Ustad Ali Akbar Khan was the son and disciple of Baba Allauddin Khan, founder of the Maihar (Maihar-Senia) gharana. Pandit Bhimsen Joshi, disciple of Sawai Gandharva, was the best-known vocalist of the Kirana gharana. Both pairs are correct.
+
+=== 37
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Information Technology and Railway Safety
+difficulty: EASY
+answer: B
+stem:
+What is the main objective of the BHASHINI Mission under the National Language Translation Mission (NLTM)?
+A: Teaching Sanskrit in all schools
+B: Real-time AI language translation
+C: Translating ancient manuscripts
+D: Regulating social media content
+solution:
+BHASHINI (BHASHa INterface for India), launched by the Ministry of Electronics and IT in 2022 under the National Language Translation Mission, builds AI-based tools for real-time translation and speech services across Indian languages, so that digital services are available in every citizen's own language.
+
+=== 38
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: International Organizations and Multilateral Bodies
+difficulty: EASY
+answer: C
+stem:
+The emphasis on “South-South Cooperation” within BRICS (Brazil, Russia, India, China, and South Africa) primarily implies cooperation among:
+A: Developed industrial economies
+B: Socialist states only
+C: Developing and emerging economies
+D: Northern Hemisphere countries
+solution:
+"South-South Cooperation" means cooperation among the developing countries of the Global South (as opposed to North-South ties with developed countries). BRICS is a grouping of major emerging economies, so the term refers to developing and emerging economies, not to geography in the Northern Hemisphere or to a political system.
+
+=== 39
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: International Organizations and Multilateral Bodies
+difficulty: EASY
+answer: C
+stem:
+BRICS (Brazil, Russia, India, China, and South Africa) summits are generally characterized by:
+A: Enforcement sanctions on member states
+B: Judicial dispute settlement mechanisms
+C: Consensus-based political declarations
+D: Legally binding treaty negotiations
+solution:
+BRICS has no charter or treaty secretariat; its annual summits take decisions by consensus and end with joint political declarations (such as the Johannesburg or Kazan Declarations). It has no power to impose sanctions on members, no judicial dispute mechanism, and its declarations are not legally binding treaties.
+
+=== 40
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: C
+stem:
+A sees B attempting to kidnap C into a vehicle. A shoots B dead to prevent the kidnapping. Which of the following is the strongest legal justification under the Bharatiya Nyaya Sanhita, 2023 in India?
+A: The act would be justified only if B were armed.
+B: The act exceeds private defence because kidnapping is not punishable by death.
+C: Private defence extends to death in kidnapping assaults.
+D: A may only use non-lethal force unless C is actually abducted.
+solution:
+Section 38 of the Bharatiya Nyaya Sanhita, 2023 (Section 100 of the old IPC) lists the assaults against which the right of private defence of the body extends to causing death; one of them is an assault with the intention of kidnapping or abducting. The right also extends to defending another person's body (Section 34), so A is protected. The law does not require B to be armed, does not tie the right to the punishment of the offence, and does not make A wait until the abduction is complete.
+
+=== 41
+subject: Current Affairs
+chapter: Defence and Military Exercises
+subtopic: Armed Forces — Organisation, Commands and Operations
+difficulty: EASY
+answer: B
+stem:
+Who has been appointed as the 27th Chief of the Naval Staff (CNS) of the Indian Navy in May 2026?
+A: Admiral Dinesh Kumar Tripathi
+B: Admiral Krishna Swaminathan
+C: Admiral Radhakrishnan Hari Kumar
+D: Vice Admiral Sanjay Vatsayan
+solution:
+Admiral Krishna Swaminathan, earlier Flag Officer Commanding-in-Chief of the Western Naval Command, took charge as the 27th Chief of the Naval Staff on 31 May 2026. He succeeded Admiral Dinesh Kumar Tripathi (the 26th CNS, from April 2024), who had in turn succeeded Admiral R. Hari Kumar (the 25th).
+
+=== 42
+subject: Current Affairs
+chapter: Sports
+subtopic: Tennis
+difficulty: EASY
+answer: C
+stem:
+Which Indian tennis player, at age 43, set the Open Era record by winning the Australian Open 2024 men’s doubles title?
+A: Leander Paes
+B: Mahesh Bhupathi
+C: Rohan Bopanna
+D: Sumit Nagal
+solution:
+Rohan Bopanna won the 2024 Australian Open men's doubles with Matthew Ebden of Australia, becoming at 43 the oldest man in the Open Era to win a Grand Slam title; he also became the oldest player to reach world No. 1 in doubles.
+
+=== 43
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Wildlife Conservation and Species
+difficulty: MODERATE
+answer: C
+stem:
+In June 2026, which of the following protected areas in Assam recorded its first-ever sighting of the Yellow-throated Marten?
+A: Manas National Park
+B: Nameri National Park
+C: Kaziranga National Park
+D: Dibru-Saikhowa National Park
+solution:
+In early June 2026 the Assam government announced that the yellow-throated marten (Martes flavigula) had been recorded for the first time in Kaziranga National Park and Tiger Reserve, photographed in a routine camera trap.
+
+=== 44
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: MODERATE
+answer: C
+stem:
+Which ISRO launch vehicle is being upgraded with the Semicryogenic Engine (SE2000)?
+A: Polar Satellite Launch Vehicle (PSLV)
+B: Geosynchronous Satellite Launch Vehicle (GSLV Mk II)
+C: Launch Vehicle Mark-3 (LVM3)
+D: Small Satellite Launch Vehicle (SSLV)
+solution:
+The SE2000 is a 2,000 kN semicryogenic engine (liquid oxygen and kerosene) developed by ISRO's Liquid Propulsion Systems Centre. It will power a new semicryogenic stage (SC120) that replaces the L110 liquid core stage of LVM3, raising its payload to geosynchronous transfer orbit.
+
+=== 45
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: National Income Accounting
+difficulty: EASY
+answer: B
+stem:
+Which of the following statement regarding Net Domestic Product (NDP) at market prices is **correct**? (GDP =Gross Domestic Product)
+A: Net Domestic Product at market prices exceeds GDP at market prices by the amount of depreciation.
+B: Net Domestic Product at market prices equals GDP at market prices after deducting depreciation.
+C: Net Domestic Product at market prices equals GDP at market prices after adding indirect taxes.
+D: Net Domestic Product at market prices excludes both depreciation and net factor income abroad.
+solution:
+\(\text{NDP}_{MP} = \text{GDP}_{MP} - \text{depreciation}\), so NDP is smaller than GDP by the depreciation (A is wrong). Adding or removing net indirect taxes changes market prices to factor cost, not gross to net (C). D describes going from GNP to NDP; the relation between NDP and GDP at market prices, which the question asks about, is the deduction of depreciation alone, since neither GDP nor NDP contains net factor income from abroad.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: B
+stem:
+During the 1991 economic crisis, India's foreign exchange reserves dropped to a level that was sufficient to finance imports for only how long?
+A: One month
+B: Two weeks
+C: One week
+D: Three months
+solution:
+In 1991 India's foreign exchange reserves fell to about US\$1 billion, enough to pay for only about two weeks of imports (NCERT, Indian Economic Development). The crisis led to pledging gold and to the LPG reforms of July 1991.
+
+=== 47
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Infrastructure, Transport and Cultural Schemes
+difficulty: MODERATE
+answer: A
+stem:
+Which technology is primarily emphasized in the URDPFI (Urban and Regional Development Plans Formulation and Implementation) Guidelines for improving the speed and efficiency of urban planning and spatial analysis?
+A: Remote Sensing and GIS (Geographic Information System)
+B: Blockchain
+C: Robotics
+D: IoT (Internet of Things)
+solution:
+The URDPFI Guidelines (Ministry of Housing and Urban Affairs, 2014) recommend remote sensing and GIS for base maps, land-use surveys and spatial analysis, so that master plans can be prepared faster and more accurately. Blockchain, robotics and IoT are not the planning tools the guidelines stress.
+
+=== 48
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: HARD
+answer: B
+stem:
+Which of the following policy shifts characterized the Tenth Five-Year Plan (2002–2007) in terms of target setting?
+A: Phasing out centrally sponsored schemes
+B: Introducing eleven core monitorable targets
+C: Restricting foreign direct investment
+D: Eliminating fiscal deficit targets entirely
+solution:
+Besides its 8% growth target, the Tenth Plan set monitorable targets for key indicators of development (eleven of them: cutting the poverty ratio, gainful employment, schooling for all children, literacy, gender gaps in literacy and wages, population growth, infant and maternal mortality, forest cover, drinking water and cleaning of rivers). It did not abolish fiscal deficit targets or restrict FDI, and centrally sponsored schemes continued.
+
+=== 49
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: MODERATE
+answer: C
+stem:
+Under the Indian Independence Act, full legislative authority in each Dominion was vested in which body?
+A: British Parliament
+B: Governor General
+C: Constituent Assembly
+D: Secretary of State
+solution:
+The Indian Independence Act, 1947 ended the British Parliament's authority over India and abolished the office of the Secretary of State. Full legislative power in each Dominion went to its own legislature, and until a new constitution came into force the Constituent Assembly of each Dominion exercised that power, acting also as the Dominion Legislature. The Governor-General became only a constitutional head.
+
+=== 50
+subject: History
+chapter: Modern India
+subtopic: 19th Century Social and Religious Reform
+difficulty: EASY
+answer: B
+stem:
+Which Governor-General of India abolished the practice of sati through Regulation XVII?
+A: Lord Ripon
+B: Lord William Bentinck
+C: Lord Dalhousie
+D: Lord Cornwallis
+solution:
+Lord William Bentinck passed Bengal Regulation XVII of 1829 declaring sati illegal, supported by the campaign of Raja Ram Mohan Roy. Cornwallis (1786-93) is known for the Permanent Settlement, Dalhousie (1848-56) for the Doctrine of Lapse, and Ripon (1880-84) for local self-government.
+
+=== 51
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: A
+stem:
+**Simplify:**\([(1.25 \times 1.25 \times 1.25 - 1) \div (1.25 \times 1.25 + 1.25 + 1)] + 0.75\).
+A: 1
+B: 0
+C: 3
+D: 5
+solution:
+With \(a = 1.25\): \(a^3 - 1 = (a - 1)(a^2 + a + 1)\), so the division gives \(a - 1 = 0.25\).
+
+Value \(= 0.25 + 0.75 = 1\).
+
+Check: \(1.25^3 - 1 = 0.953125\) and \(1.5625 + 1.25 + 1 = 3.8125\); \(0.953125 \div 3.8125 = 0.25\).
+
+=== 52
+chapter: Surds, Indices and Simplification
+subtopic: Equations with Surds
+difficulty: EASY
+answer: C
+stem:
+If \(\sqrt{1 + \frac{x}{49}} = \frac{8}{7}\), find the value of x.
+A: 10
+B: 13
+C: 15
+D: 18
+solution:
+Squaring: \(1 + \frac{x}{49} = \frac{64}{49}\), so \(\frac{x}{49} = \frac{15}{49}\) and \(x = 15\).
+
+Check: \(\sqrt{\frac{49 + 15}{49}} = \sqrt{\frac{64}{49}} = \frac{8}{7}\).
+
+=== 53
+chapter: Time and Work
+subtopic: Pipes and Cisterns
+difficulty: EASY
+answer: B
+stem:
+Working alone, Pipe P can fill 15% of a tank in 4 hours, and Pipe Q can fill 18% of the same tank in 4 hours. If both pipes are opened together, what percentage of the tank will be filled in 4 hours?
+A: 25%
+B: 33%
+C: 42%
+D: 56%
+solution:
+In the same 4 hours the two pipes together fill \(15\% + 18\% = 33\%\) of the tank.
+
+Check by rates: P fills \(3.75\%\) and Q \(4.5\%\) an hour, together \(8.25\% \times 4 = 33\%\).
+
+=== 54
+chapter: Ratio, Proportion and Variation
+subtopic: Fourth, Third and Mean Proportionals
+difficulty: MODERATE
+answer: D
+stem:
+When x is subtracted from each of 20, 28, 25, and 35, the numbers so obtained are in proportion. Find the mean proportional between (x + 2) and (3x + 1).
+A: \(\sqrt{3}\)
+B: \(3\sqrt{2}\)
+C: \(2\sqrt{3}\)
+D: \(\sqrt{2}\)
+solution:
+In proportion, product of extremes = product of means: \((20 - x)(35 - x) = (28 - x)(25 - x)\).
+
+\(700 - 55x + x^2 = 700 - 53x + x^2\), so \(2x = 0\) and \(x = 0\).
+
+Then \(x + 2 = 2\) and \(3x + 1 = 1\); mean proportional \(= \sqrt{2 \times 1} = \sqrt{2}\).
+
+Check: \(20 : 28 = 5 : 7\) and \(25 : 35 = 5 : 7\), so \(x = 0\) works.
+
+=== 55
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: EASY
+answer: C
+stem:
+A man invests ₹4,000 for 3 years at a certain rate of simple interest. If the principal is increased by ₹2,000 and the rate is kept the same, the interest increases by ₹360. What was the original rate of interest?
+A: 5%
+B: 8%
+C: 6%
+D: 10%
+solution:
+The extra ₹360 is the interest on the extra ₹2,000 for 3 years: \(\frac{2000 \times R \times 3}{100} = 360\), so \(60R = 360\) and \(R = 6\%\).
+
+Check: at 6%, interest on ₹4,000 is ₹720 and on ₹6,000 is ₹1,080, a rise of ₹360.
+
+=== 56
+chapter: Algebraic Identities and Simplification
+subtopic: Reciprocal Sums x ± 1/x
+difficulty: MODERATE
+answer: A
+stem:
+If \(x(7 - \frac{3}{x}) = \frac{7}{x}\), then find the value of \(x^2 + \frac{1}{x^2}\).
+A: \(\frac{107}{49}\)
+B: \(\frac{53}{49}\)
+C: \(\frac{125}{49}\)
+D: \(\frac{47}{49}\)
+solution:
+\(7x - 3 = \frac{7}{x}\), so \(7x - \frac{7}{x} = 3\) and \(x - \frac{1}{x} = \frac{3}{7}\).
+
+\(x^2 + \frac{1}{x^2} = (x - \frac{1}{x})^2 + 2 = \frac{9}{49} + 2 = \frac{107}{49}\).
+
+Check: \(7x^2 - 3x - 7 = 0\) has root \(x = \frac{3 + \sqrt{205}}{14} \approx 1.237\); then \(x^2 + \frac{1}{x^2} \approx 1.530 + 0.654 = 2.184\), and \(\frac{107}{49} \approx 2.184\).
+
+=== 57
+chapter: Coordinate Geometry
+subtopic: Slope and Equation of a Line
+difficulty: EASY
+answer: C
+stem:
+Which type of line has a slope equal to zero?
+A: Vertical line
+B: Line making \(45^\circ\) with x-axis
+C: Horizontal line
+D: Oblique line
+solution:
+Slope \(= \tan \theta\), where \(\theta\) is the angle with the x-axis. A horizontal line has \(\theta = 0^\circ\), so its slope is \(\tan 0^\circ = 0\).
+
+A vertical line has an undefined slope, a \(45^\circ\) line has slope 1, and any other oblique line has a non-zero slope.
+
+=== 58
+chapter: Simple and Compound Interest
+subtopic: Rate Changes and Part Repayments
+difficulty: MODERATE
+answer: C
+stem:
+₹2,50,000 is invested at 8% compound interest. After 1 year, ₹40,000 is withdrawn. Find the amount after 2 years.
+A: ₹2,98,400
+B: ₹2,78,400
+C: ₹2,48,400
+D: ₹2,08,400
+solution:
+After 1 year: \(250000 \times 1.08 = 270000\). After the withdrawal: \(270000 - 40000 = 230000\).
+
+After the 2nd year: \(230000 \times 1.08 = 248400\), so ₹2,48,400.
+
+Check: without the withdrawal the amount is \(250000 \times 1.1664 = 291600\); the ₹40,000 taken out would have grown to \(43200\), and \(291600 - 43200 = 248400\).
+
+=== 59
+chapter: Mensuration 3D
+subtopic: Solids Inside Solids
+difficulty: EASY
+answer: A
+stem:
+A rectangular box has dimensions 150 cm \(\times\) 60 cm \(\times\) 30 cm.  Small cubes of side 5 cm are packed inside without leaving space. How many cubes can be packed?
+A: 2160
+B: 2250
+C: 1730
+D: 1400
+solution:
+Cubes along each edge: \(\frac{150}{5} = 30\), \(\frac{60}{5} = 12\), \(\frac{30}{5} = 6\).
+
+Number \(= 30 \times 12 \times 6 = 2160\).
+
+Check by volume: \(\frac{150 \times 60 \times 30}{5^3} = \frac{270000}{125} = 2160\).
+
+=== 60
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: EASY
+answer: B
+stem:
+A chord of a circle subtends an angle of \(60^\circ\) at the center. If the radius of the circle is 10 cm, find the length of the chord.
+A: 5 cm
+B: 10 cm
+C: 15 cm
+D: 20 cm
+solution:
+The two radii and the chord form an isosceles triangle with apex angle \(60^\circ\), so it is equilateral and the chord equals the radius, 10 cm.
+
+Check: chord \(= 2r \sin 30^\circ = 2 \times 10 \times \frac{1}{2} = 10\) cm.
+
+=== 61
+chapter: Quadrilaterals
+subtopic: General Quadrilaterals and their Diagonals
+difficulty: EASY
+answer: B
+stem:
+In a quadrilateral ABCD, the diagonal AC is 20 cm. The perpendiculars from vertices B and D to AC are 9 cm and 11 cm respectively. Find the area of ABCD.
+A: 180 \(\text{cm}^2\)
+B: 200 \(\text{cm}^2\)
+C: 220 \(\text{cm}^2\)
+D: 240 \(\text{cm}^2\)
+solution:
+Area \(= \frac{1}{2} \times AC \times (9 + 11) = \frac{1}{2} \times 20 \times 20 = 200\ \text{cm}^2\).
+
+Check: triangle ABC \(= \frac{1}{2} \times 20 \times 9 = 90\) and triangle ADC \(= \frac{1}{2} \times 20 \times 11 = 110\); total 200.
+
+=== 62
+chapter: Trigonometric Ratios and Identities
+subtopic: Simplifying and Proving Identities
+difficulty: MODERATE
+answer: D
+stem:
+Evaluate the following expression:
+\((\frac{\sin\theta}{1+\cos\theta} + \frac{1+\cos\theta}{\sin\theta})(\frac{1}{\tan\theta+\cot\theta})\).
+A: \(2 \sin \theta\)
+B: \(2 \tan \theta\)
+C: \(\tan \theta\)
+D: \(2 \cos \theta\)
+solution:
+First bracket: \(\frac{\sin^2\theta + (1 + \cos\theta)^2}{\sin\theta(1 + \cos\theta)} = \frac{2 + 2\cos\theta}{\sin\theta(1 + \cos\theta)} = \frac{2}{\sin\theta}\).
+
+Second bracket: \(\tan\theta + \cot\theta = \frac{1}{\sin\theta \cos\theta}\), so its reciprocal is \(\sin\theta \cos\theta\).
+
+Product \(= \frac{2}{\sin\theta} \times \sin\theta \cos\theta = 2\cos\theta\).
+
+Check with \(\theta = 60^\circ\): \(\frac{\sqrt{3}/2}{3/2} + \frac{3/2}{\sqrt{3}/2} = \frac{1}{\sqrt{3}} + \sqrt{3} = \frac{4}{\sqrt{3}}\); \(\tan + \cot = \frac{4}{\sqrt{3}}\); product \(= 1 = 2\cos 60^\circ\).
+
+=== 63
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: B
+stem:
+The base of a prism is a right-angled isosceles triangle whose hypotenuse is \(5\sqrt{2}\) cm. If the height of the prism is 10 cm, find the volume of the prism.
+A: 110 \(\text{cm}^3\)
+B: 125 \(\text{cm}^3\)
+C: 150 \(\text{cm}^3\)
+D: 135 \(\text{cm}^3\)
+solution:
+Each equal side \(= \frac{5\sqrt{2}}{\sqrt{2}} = 5\) cm, so the base area \(= \frac{1}{2} \times 5 \times 5 = 12.5\ \text{cm}^2\).
+
+Volume \(= 12.5 \times 10 = 125\ \text{cm}^3\).
+
+Check: \(5^2 + 5^2 = 50 = (5\sqrt{2})^2\).
+
+=== 64
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: EASY
+answer: A
+stem:
+**Solve:** \(\frac{1}{\sqrt{9}-\sqrt{8}} - \frac{1}{\sqrt{8}-\sqrt{7}} + \frac{1}{\sqrt{7}-\sqrt{6}}\)
+A: \(3 + \sqrt{6}\)
+B: \(3 - \sqrt{6}\)
+C: \(3 + \sqrt{5}\)
+D: 3
+solution:
+Rationalising, \(\frac{1}{\sqrt{n+1} - \sqrt{n}} = \sqrt{n+1} + \sqrt{n}\).
+
+So the value \(= (3 + \sqrt{8}) - (\sqrt{8} + \sqrt{7}) + (\sqrt{7} + \sqrt{6}) = 3 + \sqrt{6}\).
+
+Check numerically: \(5.828 - 5.474 + 5.095 = 5.449\), and \(3 + \sqrt{6} = 5.449\).
+
+=== 65
+chapter: Triangles
+subtopic: Congruent Triangles
+difficulty: MODERATE
+answer: D
+stem:
+In triangle ABC, points D and E lie on side BC such that AD = AE and \(\angle BAD = \angle EAC\). If \(AB = (3x + 1)\) cm, BD = 9 cm, AC = 34 cm, and \(EC = (y + 1)\) cm, then find the value of (x + y).
+A: 11
+B: 12
+C: 16
+D: 19
+solution:
+AD = AE makes \(\angle ADE = \angle AED\), so their supplements are equal: \(\angle ADB = \angle AEC\).
+
+With \(\angle BAD = \angle EAC\) and AD = AE, triangles ABD and ACE are congruent (ASA).
+
+So AB = AC: \(3x + 1 = 34\), \(x = 11\). And BD = EC: \(y + 1 = 9\), \(y = 8\).
+
+\(x + y = 19\).
+
+Check: the triangle is isosceles (AB = AC = 34) and BD = EC = 9, symmetric about the altitude from A, as the equal angles require.
+
+=== 66
+chapter: Statistics
+subtopic: Mean, Median and Mode of Grouped Data
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Read the following frequency polygon which represents class interval (Living Area (Square Meters) ) on the x-axis and frequency (Number of Units Sold) on the y-axis, and answer the following question:
+
+If the median apartment size is defined as the interval containing the middle unit, which interval is the median class?
+A: 60–80 sq m
+B: 100–120 sq m
+C: 80–100 sq m
+D: 120–140 sq m
+solution:
+The polygon reads: 20-40: 0, 40-60: 22, 60-80: 42, 80-100: 60, 100-120: 37, 120-140: 21, 140-160: 7, 160-180: 0. Total \(= 189\) units.
+
+The middle unit is the \(\frac{189 + 1}{2} = 95^{th}\).
+
+Cumulative: 22, 64, 124, ... The \(95^{th}\) unit falls after 64 and by 124, so in 80-100 sq m.
+
+Check from the top: \(37 + 21 + 7 = 65\) units lie above 100, fewer than 95, and \(65 + 60 = 125 \ge 95\), so again 80-100.
+
+=== 67
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: MODERATE
+answer: D
+stem:
+Two circles of radii 25 cm and 17 cm intersect such that the length of their common chord is 30 cm. Find the distance between the centers of the two circles, given that the centers lie on opposite sides of the chord.
+A: 12 cm
+B: 21 cm
+C: 24 cm
+D: 28 cm
+solution:
+The line of centres bisects the common chord at right angles, so half the chord is 15 cm.
+
+Distance of each centre from the chord: \(\sqrt{25^2 - 15^2} = 20\) cm and \(\sqrt{17^2 - 15^2} = 8\) cm.
+
+On opposite sides, the distance \(= 20 + 8 = 28\) cm.
+
+Check: on the same side it would be \(20 - 8 = 12\) cm (option A), which the question rules out.
+
+=== 68
+chapter: Statistics
+subtopic: Mean, Median and Mode of Grouped Data
+difficulty: EASY
+answer: D
+figure: stem
+stem:
+Study the given histogram that shows the height (in cm) of 100 students in an athletic team and answer the question that follows:
+
+If 10 students from the 170–180 group shift to 150–160, which becomes the new modal class?
+A: 150-160
+B: 160-170
+C: 170-180
+D: 180-190
+solution:
+The histogram reads: 140-150: 4, 150-160: 8, 160-170: 16, 170-180: 30, 180-190: 22, 190-200: 14, 200-210: 6 (total 100).
+
+After the shift: 170-180 becomes \(30 - 10 = 20\) and 150-160 becomes \(8 + 10 = 18\).
+
+The highest frequency is now 22, in 180-190, so that is the new modal class.
+
+Check: the total stays \(4 + 18 + 16 + 20 + 22 + 14 + 6 = 100\).
+
+=== 69
+chapter: Ratio, Proportion and Variation
+subtopic: Mixture Quantities and Replacement
+difficulty: MODERATE
+answer: D
+stem:
+A can contains a mixture of two liquids P and Q in the ratio 8:7. If 5 liters of the mixture is taken out and the remaining part of the can is filled with Q, then the ratio of P and Q becomes 2:3. Find how many liters of liquid P was there in the can initially?
+A: \(\frac{17}{3}\) liters
+B: \(\frac{22}{3}\) liters
+C: \(\frac{28}{3}\) liters
+D: \(\frac{32}{3}\) liters
+solution:
+Let P \(= 8k\) and Q \(= 7k\). The 5 litres removed carry \(\frac{8}{3}\) L of P and \(\frac{7}{3}\) L of Q; then 5 L of Q is added.
+
+\(\frac{8k - \frac{8}{3}}{7k - \frac{7}{3} + 5} = \frac{2}{3}\) gives \(24k - 8 = 14k + \frac{16}{3}\), so \(10k = \frac{40}{3}\) and \(k = \frac{4}{3}\).
+
+P initially \(= 8k = \frac{32}{3}\) litres.
+
+Check: the can holds 20 L (P \(\frac{32}{3}\), Q \(\frac{28}{3}\)). Removing 5 L (a quarter) leaves P 8 and Q 7; adding 5 L of Q gives \(8 : 12 = 2 : 3\).
+
+=== 70
+chapter: Mensuration 3D
+subtopic: Scaling and Comparing Solids
+difficulty: EASY
+answer: C
+stem:
+If the radius of a right circular cylinder is tripled and the height is one-third, then find the ratio between the new volume and the previous volume of the cylinder?
+A: 1 : 3
+B: 9 : 1
+C: 3 : 1
+D: 1 : 9
+solution:
+\(V = \pi r^2 h\). New volume \(= \pi (3r)^2 \times \frac{h}{3} = 3\pi r^2 h\).
+
+New : previous \(= 3 : 1\).
+
+Check with \(r = 1, h = 3\): old \(3\pi\), new \(\pi \times 9 \times 1 = 9\pi\), ratio 3 : 1.
+
+=== 71
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: EASY
+answer: C
+stem:
+A shopkeeper marks the price of an article 25% above its cost price. He gives a discount of 10% on the marked price. Find his profit percentage.
+A: 10.5%
+B: 15%
+C: 12.5%
+D: 17%
+solution:
+Take CP \(= 100\). MP \(= 125\); SP \(= 125 \times 0.9 = 112.5\).
+
+Profit \(= 12.5\%\).
+
+Check by the successive formula: \(25 - 10 - \frac{25 \times 10}{100} = 12.5\%\).
+
+=== 72
+chapter: Data Interpretation
+subtopic: Pie Charts
+difficulty: EASY
+answer: A
+figure: stem
+stem:
+The following pie-chart presents the percentage distribution of different forest types within a specific geographical area. Analyze the data provided and answer the following question based on the chart.
+
+What is the total combined central angle (in degrees) formed at the center for the Tropical Evergreen and Alpine sectors?
+A: \(162^\circ\)
+B: \(174^\circ\)
+C: \(150^\circ\)
+D: \(148^\circ\)
+solution:
+The chart gives Tropical Evergreen 30% and Alpine 15% (with Deciduous 35%, Scrub 10%, Mangrove 10%).
+
+Combined share \(= 45\%\), so the angle \(= \frac{45}{100} \times 360^\circ = 162^\circ\).
+
+Check: \(30\% = 108^\circ\) and \(15\% = 54^\circ\); \(108 + 54 = 162\).
+
+=== 73
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: MODERATE
+answer: A
+stem:
+From a point on the ground, the angle of elevation of the top of a tower is \(30^\circ\). After walking 40 m towards the tower, the angle of elevation becomes \(60^\circ\). Find the height of the tower.
+A: \(20\sqrt{3}\) m
+B: \(10\sqrt{3}\) m
+C: \(30\sqrt{3}\) m
+D: \(40\sqrt{3}\) m
+solution:
+Let the height be h. Distances from the foot: \(h\sqrt{3}\) (at \(30^\circ\)) and \(\frac{h}{\sqrt{3}}\) (at \(60^\circ\)).
+
+\(h\sqrt{3} - \frac{h}{\sqrt{3}} = 40\) gives \(\frac{2h}{\sqrt{3}} = 40\), so \(h = 20\sqrt{3}\) m.
+
+Check: the distances are 60 m and 20 m, which differ by 40 m; \(\tan 60^\circ = \frac{20\sqrt{3}}{20} = \sqrt{3}\).
+
+=== 74
+chapter: Averages
+subtopic: Averages of Consecutive Numbers
+difficulty: EASY
+answer: C
+stem:
+What is the average of the first 20 positive multiples of 7?
+A: 70.5
+B: 71.5
+C: 73.5
+D: 77
+solution:
+The multiples are \(7 \times 1, \ldots, 7 \times 20\), so the average \(= 7 \times \frac{1 + 20}{2} = 7 \times 10.5 = 73.5\).
+
+Check: average of first and last term \(= \frac{7 + 140}{2} = 73.5\).
+
+=== 75
+chapter: Data Interpretation
+subtopic: One Value as a Percentage of Another
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+An automobile manufacturer tracks the production of Electric Vehicles (EVs) and Internal Combustion Engine (ICE) vehicles over three consecutive years. The relevant data is illustrated in the bar graph given below:
+
+In which year did the production of EVs make up more than 35% of the total vehicle production (EV + ICE vehicles), and what is the percentage value rounded to two decimal places?
+A: 2024, 33.33%
+B: 2025, 46.32%
+C: 2025, 48.28%
+D: 2023, 36.25%
+solution:
+The graph (in thousands) gives EV / ICE: 2023: 40 / 160, 2024: 70 / 140, 2025: 112 / 120.
+
+EV share: 2023: \(\frac{40}{200} = 20\%\); 2024: \(\frac{70}{210} = 33.33\%\); 2025: \(\frac{112}{232} = 48.28\%\).
+
+Only 2025 exceeds 35%, at 48.28%.
+
+Check: \(232 \times 0.4828 = 112.0\).
+
+=== 76
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+**Select the wrongly spelt word out of the four alternatives.**
+A: Prejudise
+B: Ignorant
+C: Repulsive
+D: Ancestor
+solution:
+The correct spelling is **prejudice** (ending "-ice", not "-ise"). Ignorant, repulsive and ancestor are spelt correctly.
+
+=== 77
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+**Select the wrongly spelt word out of the four alternatives.**
+A: Anesthetic
+B: Intricate
+C: Unexpectid
+D: Creeping
+solution:
+The correct spelling is **unexpected** (ending "-ed"). Anesthetic (the American spelling of anaesthetic), intricate and creeping are spelt correctly.
+
+=== 78
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: MODERATE
+answer: B
+stem:
+**Choose the most appropriate antonym of the underlined word.**
+
+The professor was known for his \(\underline{\textbf{abstruse}}\) lecturing style.
+A: Complex
+B: Simple
+C: Recondite
+D: Obscure
+solution:
+Abstruse means difficult to understand. Complex, recondite and obscure are near-synonyms; simple is the opposite.
+
+=== 79
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: HARD
+answer: B
+stem:
+**Choose the most appropriate antonym of the underlined word.**
+
+His speech was marred by a certain \(\underline{\textbf{infelicity}}\) of expression that confused the audience.
+A: Unhappiness
+B: Appropriateness
+C: Misfortune
+D: Awkwardness
+solution:
+Infelicity of expression is an inappropriate or awkward choice of words, so its opposite is appropriateness (felicity). Awkwardness is a near-synonym, and unhappiness and misfortune belong to the other, older sense of the word, which does not fit "of expression".
+
+=== 80
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+**Select the correctly spelt word to replace the highlighted word in the given sentence.**
+
+The gardens are \(\underline{\textbf{perenially}}\) beautiful and lush.
+A: Perennially
+B: Perenially
+C: Perenialy
+D: Perennialy
+solution:
+The word is spelt **perennially**: double n in "perennial", then "-ly" added to "-al" gives a double l.
+
+=== 81
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: A
+stem:
+**Select the correctly spelt word to replace the highlighted word in the given sentence.**
+
+The climate there is very \(\underline{\textbf{salubrius}}\).
+A: Salubrious
+B: Salubrius
+C: Salubreeous
+D: Salubreous
+solution:
+The word is spelt **salubrious** ("-ious"), meaning health-giving, which fits a climate.
+
+=== 82
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: C
+stem:
+**In the following question, the first and last parts of the sentence (1 and 6) are given. The rest of the sentence is split into four parts and named P, Q, R, and S. These four parts are not given in their proper order. Read the sentence and find out which of the four combinations is correct.**
+
+**1. Lack of sleep**
+P. and negatively affects
+Q. not only impairs
+R. but also weakens
+S. cognitive functions
+**6. the immune system.**
+A: PQRS
+B: RQSP
+C: QSRP
+D: SQRP
+solution:
+"Not only impairs" (Q) needs its object "cognitive functions" (S) before the paired "but also weakens" (R); "and negatively affects" (P) then leads into the ending "the immune system": Lack of sleep not only impairs cognitive functions but also weakens and negatively affects the immune system. QSRP.
+
+=== 83
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: A
+stem:
+**In the following question, the first and last parts of the sentence (1 and 6) are given. The rest of the sentence is split into four parts and named P, Q, R, and S. These four parts are not given in their proper order. Read the sentence and find out which of the four combinations is correct.**
+
+**1. If we do not**
+P. of our natural resources
+Q. take immediate steps
+R. then future generations
+S. for the conservation
+**6. will have to face severe crises.**
+A: QSPR
+B: PSQR
+C: QRPS
+D: RSQP
+solution:
+"If we do not" needs its verb, "take immediate steps" (Q), then "for the conservation" (S) "of our natural resources" (P), and the result clause "then future generations" (R) leads into "will have to face severe crises". QSPR.
+
+=== 84
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: C
+stem:
+**Choose the most appropriate option to fill the blank in the given sentence.**
+
+When the lights went out, we spent a ______ evening talking by the ______ light of a few candles.
+A: noiseless, waving
+B: silent, blinking
+C: quiet, flickering
+D: still, shaking
+solution:
+A calm evening is a "quiet evening", and candlelight "flickers": a quiet evening by the flickering light of a few candles. Candlelight is not said to wave, blink or shake, and "noiseless evening" is not idiomatic.
+
+=== 85
+chapter: Grammar
+subtopic: Parts of Speech: Adjectives and Determiners
+difficulty: EASY
+answer: D
+stem:
+**Choose the most appropriate option to fill the blank in the given sentence.**
+
+This year’s costumes are ______ than last year's, but they were also ______ to prepare.
+A: elaborater, difficulter
+B: most elaborate, most difficult
+C: elaborate, difficult
+D: more elaborate, more difficult
+solution:
+"Than" calls for the comparative, and long adjectives such as elaborate and difficult form it with "more": more elaborate, more difficult. "Elaborater" and "difficulter" are not words, and the superlative "most" cannot take "than".
+
+=== 86
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+From the given options, select the homonym that corresponds to both Definition (P) and Definition (Q).
+
+(P) A company's legal financial debts or monetary obligations owed to outside parties
+
+(Q) A person or thing whose presence or behaviour creates a disadvantageous burden
+A: Liability
+B: Arrears
+C: Onus
+D: Impediment
+solution:
+**Liability** means both a financial obligation or debt (P) and a person or thing that is a disadvantage or burden ("he is a liability to the team", Q). Arrears are only overdue debts, onus is only a duty or burden, and an impediment is only an obstacle.
+
+=== 87
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: B
+stem:
+Which of the following options most accurately expresses the meaning of the idiom “to hit a purple patch”?
+A: To experience a highly volatile period of civil unrest and institutional friction triggered by sudden austerity measures.
+B: To enjoy an extended, highly successful period of outstanding performance, immense creativity, or exceptional good fortune.
+C: To navigate an ideological gridlock within a legislative body where opposing parties refuse to reach an equitable policy compromise.
+D: To have been luckily allotted a highly fertile piece of agricultural land that consistently yields an exceptionally bountiful crop.
+solution:
+To hit a purple patch is to enter a run of great success or good form, as a batsman scoring heavily in match after match does.
+
+=== 88
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: MODERATE
+answer: B
+stem:
+Read the sentences below carefully and identify which one contains a grammatical or structural error.
+
+(P) Professor Ali’s latest historical monograph is more comprehensive than concise, offering exhaustive archival data at the expense of brevity.
+
+(Q) The lead prosecutor remarked that the defendant's sudden courtroom confession was ready than calculated, catching the entire defence team off guard.
+A: Only P
+B: Only Q
+C: Both P and Q
+D: Neither P nor Q
+solution:
+When two qualities of the same thing are compared, English uses "more X than Y" with the positive form of both adjectives, as P does correctly ("more comprehensive than concise"). Q has "than" with no comparative at all: "was ready than calculated" needs "more" ("was more spontaneous/ready than calculated"). So only Q has an error.
+
+=== 89
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: HARD
+answer: D
+stem:
+Read the following sentences carefully and identify which one contains a grammatical or structural error.
+
+(P) The department seeks an administrative director more capable of managing international logistics than of drafting internal fiscal policies.
+
+(Q) A legal framework less adaptive to technological disruption than intent on preserving historical precedents will inevitably stifle industrial innovation.
+A: Only P
+B: Only Q
+C: Both P and Q
+D: Neither P nor Q
+solution:
+P compares two abilities in parallel form, "more capable of managing ... than of drafting", which is correct. Q compares two qualities of one framework with "less X than Y", again with the positive form of both and parallel structure ("adaptive to ..." against "intent on ..."), which is also correct, and its verb "will stifle" agrees with "A legal framework". Neither sentence has an error.
+
+=== 90
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: A
+stem:
+Convert the following passive sentence into active voice. Select the option that correctly identifies the true actor and uses the appropriate active transitive verb.
+
+A fierce exchange of mutual misunderstanding is generated by alternative ways of thinking and different systems of value, while the individual is left entirely trapped within a rigid, unforgiving worldview.
+A: Alternative ways of thinking and different systems of value generate a fierce exchange of mutual misunderstanding, while a rigid, unforgiving worldview leaves the individual entirely trapped.
+B: Alternative ways of thought and different systems of value generate a fierce exchange of mutual misunderstanding, while a rigid, unforgiving worldview leaves the individual entirely trapped.
+C: Alternative ways of thought and different systems of value generate a fiery exchanged of mutual misunderstanding, while a rigid, unforgiving worldview leaves the individual entirely trapped.
+D: Alternative ways of thinking and different systems of value generating a fierce exchange of mutual misunderstanding, while a rigid, unforgiving worldview leaving the individual entirely trapping.
+solution:
+The agents "alternative ways of thinking and different systems of value" become the subject of "generate", and the worldview becomes the subject of "leaves", keeping the present tense and the original words. B and C change "thinking" to "thought" (C also has "fiery exchanged"), and D uses participles ("generating", "leaving") with no finite verb and "trapping" for "trapped".
+
+=== 91
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: D
+stem:
+Choose the statement that represents the indirect narration of the given direct narration.
+
+Ritam said to Asha, “The local groups shouted at me, ‘You had better move away because we are not going to tolerate your relative's community activism regarding cultural heritage and migration!’”
+A: Ritam told Asha that the local groups shouted at him that he had better move away because they were not going to tolerate his relative's community activism regarding cultural heritage and migration.
+B: Ritam told Asha that the local groups shouted at him that he had better moved away because they were not going to tolerate his relative's community activism regarding cultural heritage and migration.
+C: Ritam told Asha that the local groups had shouted at him that he had better been moving away because they were not going to tolerate his relative's community activism regarding cultural heritage and migration.
+D: Ritam told Asha that the local groups had shouted at him that he had better move away because they were not going to tolerate his relative's community activism regarding cultural heritage and migration.
+solution:
+With the past reporting verb "said to" (told), the simple past "shouted" moves back to the past perfect "had shouted"; "had better" keeps its base verb "move"; "we are" becomes "they were" and "me/your" become "him/his". A keeps "shouted" unshifted, B has "had better moved" and C "had better been moving".
+
+=== 92
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: HARD
+answer: D
+stem:
+Read the sentence below carefully. Choose the option (A/B/C) that best improves the sentence. If the sentence is already correct, select Option D (No improvement required).
+
+The planetary geologist hypothesised that ancient Martian liquid water could have fostered microbial life; consequently, early organic matter might still survive within deep subsurface caves today.
+A: A hypothesis was made by the planetary geologist that if liquid water flowed on the ancient Martian surface, microbial life will have emerged, indicating that early organic matter will survive within deep subsurface caves today.
+B: The planetary geologist hypothesised that if liquid water had flown on the ancient Martian surface, microbial life should have emerged – a possibility indicating that early organic matter might have survive within deep subsurface caves today.
+C: According to the planetary geologist’s hypothesis, had ancient Martian liquid water fostered microbial life, consequently, early organic matter shall still be surviving within deep subsurface caves today.
+D: No improvement required
+solution:
+The sentence is correct: "could have fostered" states a past possibility, the semicolon with "consequently" joins two independent clauses properly, and "might still survive ... today" is a present possibility. A mixes "flowed" with "will have emerged" and "will survive"; B uses "had flown" (the past participle of flow is flowed) and "might have survive"; C leaves the "had ..." clause hanging with "consequently" and uses "shall still be surviving".
+
+=== 93
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: MODERATE
+answer: A
+stem:
+Read the sentence below carefully. Choose the option (A/B/C) that best improves the sentence. If the sentence is already correct, select Option D (No improvement required).
+
+The core reason why the global tech conglomerate decided to withdraw its investment from the region is because a massive supply chain disruption was suffered by its manufacturing division during the previous fiscal quarter.
+A: The global tech conglomerate decided to withdraw its investment from the region because its manufacturing division suffered a massive supply chain disruption during the previous fiscal quarter.
+B: The reason why the global tech conglomerate decided to withdraw its investment from the region was owing to its manufacturing division suffering a massive supply chain disruption during the previous fiscal quarter.
+C: The global tech conglomerate decided on withdrawing its investment from the region on account of a massive supply chain disruption being suffered by its manufacturing division during the previous fiscal quarter.
+D: No improvement required
+solution:
+"The reason why ... is because" is redundant (reason and because say the same thing), and the passive "was suffered by" is clumsy. A drops the redundancy and uses the active "its manufacturing division suffered". B keeps the redundancy ("The reason why ... was owing to"), and C keeps the awkward passive "being suffered by".
+
+=== 94
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: C
+stem:
+**Select the correct passive form of the given sentence.**
+
+The board had already selected the new candidate before the announcement.
+A: The new candidate was already selected by the board before the announcement.
+B: The new candidate has already been selected by the board before the announcement.
+C: The new candidate had already been selected by the board before the announcement.
+D: The new candidate was being selected by the board before the announcement.
+solution:
+The past perfect active "had selected" becomes the past perfect passive "had been selected": The new candidate had already been selected by the board before the announcement. A, B and D change the tense.
+
+=== 95
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: B
+stem:
+The following sentence is given in Indirect Speech. Select the option that correctly expresses it in Direct Speech.
+
+Mr. Casaubon bluntly asked Dorothea whether she would faithfully continue compiling his sprawling, unfinished mythological notes after his death.
+A: Mr. Casaubon bluntly asked Dorothea, “whether she would faithfully continue compiling his sprawling, unfinished mythological notes after his death.”
+B: Mr. Casaubon bluntly said to Dorothea, “Will you faithfully continue compiling my sprawling, unfinished mythological notes after my death?”
+C: Mr. Casaubon bluntly told Dorothea, “Would you faithfully continue compiling my sprawling, unfinished mythological notes after my death!”
+D: Mr. Casaubon bluntly questioned Dorothea, “You will faithfully continue compiling my sprawling, unfinished mythological notes after my death?”
+solution:
+"Asked ... whether she would" comes from a yes/no question in the future: "Will you ...?", with "she" becoming "you" and "his" becoming "my", and a question mark. A only adds quotation marks to the reported form, C has "told" and an exclamation mark, and D keeps statement order.
+
+=== 96
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: A
+context:
+Complete the following passage by filling in the blanks with the most appropriate words or phrases from the options given below.
+
+The global transition toward renewable energy has become both an environmental and economic necessity. Nations investing in solar, wind, and green hydrogen technologies can reduce carbon emissions and strengthen energy security. However, the pace of transition varies because governments must balance environmental goals with financial realities. Policymakers are often required to (A) _____ substantial public investment against immediate fiscal constraints, a task that demands both political resolve and economic foresight.
+
+Technological innovation has improved the efficiency of renewable systems; (B) _____, the intermittent nature of sunlight and wind continues to pose operational challenges for power grids. Energy storage solutions are promising, but their large-scale deployment depends on sustained research and affordable manufacturing. Experts also argue that renewable projects should not be evaluated solely on short-term costs but on the broader economic benefits they (C) _____ over several decades.
+
+Public enthusiasm alone cannot guarantee success. Effective implementation requires governments, industries, researchers, and citizens to (D) _____ their efforts rather than pursuing isolated initiatives. Without such cooperation, even well-designed policies may fail to achieve their intended objectives. Ultimately, the renewable energy revolution will succeed only if societies remain committed to innovation while refusing to (E) _____ complacency in the face of evolving environmental challenges.
+stem:
+Fill in the blank (A) with the most appropriate word.
+A: weigh
+B: estimate
+C: measure
+D: fathom
+solution:
+"Weigh X against Y" is the fixed phrase for comparing the merits of two things: policymakers weigh public investment against fiscal constraints. Estimate, measure and fathom do not take "against" in this sense.
+
+=== 97
+chapter: Cloze Test
+subtopic: Linkers and Clause Openers
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+Fill in the blank (B) with the most appropriate word.
+A: therefore
+B: moreover
+C: nevertheless
+D: consequently
+solution:
+The two clauses contrast: efficiency has improved, yet intermittency still poses challenges. A contrast needs "nevertheless". Therefore and consequently signal a result, and moreover an addition.
+
+=== 98
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: MODERATE
+answer: B
+context_from: 96
+stem:
+Fill in the blank (C) with the most appropriate word.
+A: incur
+B: yield
+C: derive
+D: consume
+solution:
+"They" are the renewable projects, and projects produce or "yield" benefits over the decades. One incurs costs, not benefits; "derive" would need the beneficiaries (people derive benefits from projects), not the projects; and projects do not consume benefits.
+
+=== 99
+chapter: Cloze Test
+subtopic: Meaning from the Passage
+difficulty: EASY
+answer: A
+context_from: 96
+stem:
+Fill in the blank (D) with the most appropriate word.
+A: pool
+B: scatter
+C: divide
+D: withdraw
+solution:
+The sentence contrasts joint action with "pursuing isolated initiatives" and the next sentence speaks of "such cooperation", so the groups must combine, or pool, their efforts. Scatter, divide and withdraw are the opposite of cooperation.
+
+=== 100
+chapter: Cloze Test
+subtopic: Cloze: Meaning and the Precise Word
+difficulty: EASY
+answer: A
+context_from: 96
+stem:
+Fill in the blank (E) with the most appropriate phrase.
+A: succumb to
+B: aspire to
+C: adhere to
+D: resort to
+solution:
+Societies must refuse to give in to complacency: "succumb to" means to yield to a temptation or weakness, which collocates with complacency. One does not aspire to, adhere to or resort to complacency in this sense.
+
