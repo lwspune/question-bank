@@ -1,0 +1,1685 @@
+SSC CGL 2026 Tier I, 5 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: A
+stem:
+In the following question, select the related word from the given alternatives.
+**Doctor : Diagnosis :: Judge : ?**
+A: Verdict
+B: Lawyer
+C: Argument
+D: Law
+solution:
+A doctor examines a case and gives a diagnosis, the doctor's conclusion.
+
+A judge hears a case and gives a verdict, the judge's conclusion. Lawyer, argument and law are parts of the trial, not what the judge delivers.
+
+=== 2
+chapter: Order, Ranking and Arrangement
+subtopic: Scheduling and Puzzles
+difficulty: EASY
+answer: D
+stem:
+A seminar was held each day from \(11^{th}\) to \(18^{th}\) Feb in the following sequence: Raipur, Patna, Jamshedpur, Rourkela, Durgapur, Warangal, Tiruchirappalli, Calicut. How many days after the seminar in Patna did the seminar in Warangal occur?
+A: 5 days
+B: 6 days
+C: 3 days
+D: 4 days
+solution:
+Raipur 11th, Patna 12th, Jamshedpur 13th, Rourkela 14th, Durgapur 15th, Warangal 16th.
+
+Warangal came 16 - 12 = 4 days after Patna.
+
+=== 3
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: EASY
+answer: A
+stem:
+If M = 13, O = 15, Q = 17, then S = ?
+A: 19
+B: 18
+C: 20
+D: 21
+solution:
+Each letter is given its place in the alphabet: M is 13th, O is 15th, Q is 17th.
+
+S is the 19th letter, so S = 19.
+
+=== 4
+chapter: Alphabet and Number Tests
+subtopic: Word Formation
+difficulty: EASY
+answer: C
+stem:
+Given in the table are the number codes for the given letters. Select the combination of numbers so that the letters arranged accordingly will form a meaningful word.
+
+| 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| A | E | C | R | T | U |
+A: 3, 4, 2, 1, 5, 6, 6, 2
+B: 3, 2, 2, 1, 5, 6, 4, 2
+C: 3, 4, 2, 1, 5, 6, 4, 2
+D: 3, 4, 2, 5, 5, 6, 4, 2
+solution:
+Decode each option with 1 = A, 2 = E, 3 = C, 4 = R, 5 = T, 6 = U.
+
+C: 3, 4, 2, 1, 5, 6, 4, 2 gives C R E A T U R E, CREATURE.
+
+A gives CREATUUE, B gives CEEATURE and D gives CRETTURE, none of them words.
+
+=== 5
+chapter: Arithmetic Reasoning
+subtopic: Counting, Chance and Shapes
+difficulty: EASY
+answer: C
+stem:
+If the radius of a circle is doubled, what will happen to its area?
+A: Double
+B: Triple
+C: Four times
+D: No change
+solution:
+Area = \(\pi r^2\). With radius 2r the area is \(\pi (2r)^2 = 4\pi r^2\).
+
+So the area becomes four times.
+
+=== 6
+chapter: Arithmetic Reasoning
+subtopic: Arithmetic Word Problems
+difficulty: EASY
+answer: B
+stem:
+The average of 5 consecutive odd numbers is 41. What is the largest number?
+A: 43
+B: 45
+C: 47
+D: 49
+solution:
+For consecutive odd numbers the average is the middle one, so the numbers are 37, 39, 41, 43, 45.
+
+The largest is 45. Check: 37 + 39 + 41 + 43 + 45 = 205 = 5 \(\times\) 41.
+
+=== 7
+chapter: Series
+subtopic: Number Series
+difficulty: EASY
+answer: A
+stem:
+What comes next**: 0, 1, 1, 2, 3, 5, 8, ?**
+A: 13
+B: 12
+C: 11
+D: 14
+solution:
+Each term is the sum of the two before it (the Fibonacci series): 3 + 5 = 8.
+
+Next term = 5 + 8 = 13.
+
+=== 8
+chapter: Order, Ranking and Arrangement
+subtopic: Scheduling and Puzzles
+difficulty: MODERATE
+answer: B
+stem:
+Direction: Read the given information carefully and answer the following questionEight persons S, T, U, V, W, X, Y and Z live in an eight storey building such that ground floor is numbered as 1 and the top floor is numbered as 8. X lives on an even numbered floor below the floor number 6. More than two persons live between X and S. S does not live on an odd numbered floor. The number of person living above S is the same as the number of person living below V. Two people live between Y and T. T lives just above X. Only one person lives between U and Z. Z lives on one of the floors above Y.
+Who among the following lives just below W?
+A: X
+B: T
+C: Z
+D: U
+solution:
+X is on floor 2 or 4, and T is just above X.
+
+Persons above S = 8 - S and persons below V = V - 1, so V = 9 - S.
+
+Case X = 4, T = 5: S is even with at least 3 people between it and X, so S = 8 and V = 1. Y is 3 floors from T, so Y = 2. Floors 3, 6, 7 are left for U, Z, W with one floor between U and Z: no pair (3, 6, 7) works. Rejected.
+
+Case X = 2, T = 3: S is 6 or 8. S = 6 gives V = 3, already T, so S = 8 and V = 1. Y = 3 + 3 = 6. Z is above Y and floor 8 is S, so Z = 7. One person between U and Z gives U = 5. W takes floor 4.
+
+Order from 1 to 8: V, X, T, W, U, Y, Z, S. Just below W (floor 4) is T (floor 3).
+
+=== 9
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Read the following statement carefully and identify the conclusion that follows.
+
+Statement: The bank has announced a 0% interest loan scheme for students.
+
+Conclusions:
+
+I. Students will be encouraged to pursue higher education.
+II. The bank is not concerned about making profits.
+A: Only I follows
+B: Only II follows
+C: Both I and II follow
+D: Neither I nor II follows
+solution:
+An interest-free loan for students lowers the cost of study, so students are encouraged to pursue higher education. I follows.
+
+One scheme without interest does not show that the bank does not care about profit at all; it may be a social or promotional scheme. II is too sweeping and does not follow.
+
+=== 10
+chapter: Analogy
+subtopic: Letter, Word and Number Analogies
+difficulty: EASY
+answer: A
+stem:
+Find the number that best completes the analogy. **E : 40 :: K : ?**
+A: 88
+B: 90
+C: 86
+D: 78
+solution:
+E is the 5th letter and 40 = 5 \(\times\) 8.
+
+K is the 11th letter, so K gives 11 \(\times\) 8 = 88.
+
+=== 11
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: D
+stem:
+Choose the correct option to complete the series.
+Microscope : Magnify :: Speaker : ?
+A: Listen
+B: Reduce
+C: Quiet
+D: Amplify
+solution:
+A microscope magnifies (enlarges) an image; that is its function.
+
+A speaker amplifies (enlarges) a sound, so the answer is Amplify.
+
+=== 12
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Select the letter cluster from among the given options that can replace the question mark (?) in the following series.
+
+GDR, CHN, YLJ, ?, QTB
+A: UPF
+B: UDH
+C: VPE
+D: VMF
+solution:
+First letters: G, C, Y, U, Q, each 4 back (C - 4 wraps to Y).
+
+Second letters: D, H, L, P, T, each 4 forward.
+
+Third letters: R, N, J, F, B, each 4 back.
+
+The missing cluster is UPF.
+
+=== 13
+chapter: Series
+subtopic: Number Series
+difficulty: EASY
+answer: C
+stem:
+What is the 8th term of the series?
+2, 6, 10, 14, ...?
+A: 26
+B: 28
+C: 30
+D: 32
+solution:
+The terms rise by 4 each time, first term 2.
+
+8th term = 2 + 7 \(\times\) 4 = 30. Listing: 2, 6, 10, 14, 18, 22, 26, 30.
+
+=== 14
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+If POCKET is coded as QPDLFU, how is QPDLFU coded?
+A: RQEMGV
+B: RQEMFU
+C: RPDMGV
+D: RPEMGV
+solution:
+Each letter moves one place forward: P to Q, O to P, C to D, K to L, E to F, T to U.
+
+QPDLFU: Q to R, P to Q, D to E, L to M, F to G, U to V, giving RQEMGV.
+
+=== 15
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: MODERATE
+answer: A
+stem:
+In a certain code language, "INTERNATIONAL" is written as "IOTFROAUIPNBL". How will "COMMUNICATION" be written?
+A: CPMNUOIDAUIPN
+B: CPNMUOIDUAIPN
+C: CPMNIUODIUAPN
+D: CPMUNODIAUIPN
+solution:
+Letters in odd places stay and letters in even places move one place forward: I stays, N to O, T stays, E to F, R stays, N to O, A stays, T to U, I stays, O to P, N stays, A to B, L stays.
+
+COMMUNICATION: C stays, O to P, M stays, M to N, U stays, N to O, I stays, C to D, A stays, T to U, I stays, O to P, N stays, giving CPMNUOIDAUIPN.
+
+=== 16
+chapter: Alphabet and Number Tests
+subtopic: Arranging Letters and Digits
+difficulty: EASY
+answer: C
+stem:
+If in the word EDUCATION the first and second letters are interchanged, in the same way the third and fourth, fifth and sixth and so on are interchanged, then what will be the 5th letter from the right?
+A: U
+B: C
+C: T
+D: E
+solution:
+EDUCATION in pairs: ED, UC, AT, IO, N. Swapping each pair gives DE CU TA OI N, that is DECUTAOIN.
+
+From the right: N, I, O, A, T. The 5th letter from the right is T.
+
+=== 17
+chapter: Alphabet and Number Tests
+subtopic: Arranging Letters and Digits
+difficulty: EASY
+answer: A
+stem:
+How many letters will remain at the same position in the word ‘TEACHING’ when the letters are arranged in reverse English alphabetical order from left to right?
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+TEACHING: T, E, A, C, H, I, N, G.
+
+In reverse alphabetical order: T, N, I, H, G, E, C, A.
+
+Comparing place by place, only T (1st) stays. So 1 letter.
+
+=== 18
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: C
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 6 | 5 | 19 |
+|---|---|---|
+| 8 | 2 | 6 |
+| 9 | 4 | ? |
+A: 11
+B: 19
+C: 23
+D: 31
+solution:
+In each row, third number = product of the first two minus their sum.
+
+Row 1: 6 \(\times\) 5 - (6 + 5) = 30 - 11 = 19. Row 2: 8 \(\times\) 2 - (8 + 2) = 16 - 10 = 6.
+
+Row 3: 9 \(\times\) 4 - (9 + 4) = 36 - 13 = 23.
+
+Check with the same rule written as (a - 1)(b - 1) - 1: 8 \(\times\) 3 - 1 = 23.
+
+=== 19
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: EASY
+answer: A
+stem:
+In a coded family relationship system:
+P @ Q indicates that P is the mother of Q.
+P # Q indicates that P is the father of Q.
+P \$ Q indicates that P is the brother of Q.
+P % Q indicates that P is the sister of Q.
+Which of the following expressions indicates that M is the maternal uncle of R?
+A: M \$ S @ R
+B: M % S @ R
+C: M # S \$ R
+D: M \$ S # R
+solution:
+A maternal uncle is the mother's brother.
+
+M \$ S @ R: M is the brother of S and S is the mother of R, so M is R's maternal uncle.
+
+B makes M the maternal aunt, C makes M the father, and D makes M the paternal uncle.
+
+=== 20
+chapter: Classification
+subtopic: Number Pairs
+difficulty: MODERATE
+answer: A
+stem:
+Select the odd number pair from the given alternatives.
+A: 28, 816
+B: 37, 1406
+C: 51, 2652
+D: 64, 4160
+solution:
+In each pair the second number is the first times the next number.
+
+37 \(\times\) 38 = 1406, 51 \(\times\) 52 = 2652, 64 \(\times\) 65 = 4160.
+
+But 28 \(\times\) 29 = 812, not 816. So 28, 816 is the odd pair.
+
+=== 21
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Due to a sudden corporate merger, your senior role is eliminated. You are offered a choice: take a 30% salary cut and report directly to a manager who is ten years younger than you and has far less field experience or leave the firm tomorrow without another job lined up. You feel an intense wave of public shame. Which reaction shows the highest level of emotional resilience**?**
+A: Resign instantly on the spot to protect your self-respect, regardless of your personal home loan liabilities.
+B: Force yourself to feel completely happy and enthusiastic about reporting to the younger manager to prove you have a positive corporate attitude.
+C: Accept the role quietly to stay financially secure, process your feelings privately, and use the frustration to pursue external senior opportunities.
+D: Accept the role, but quietly spread negative gossip about the new manager's lack of experience to protect your reputation among peers.
+solution:
+Resilience means absorbing the setback without acting on the hurt, and turning it into a constructive plan. Accepting the role for security, dealing with the feelings privately and using them to look for a better opening does that.
+
+Resigning on the spot (A) acts on the shame, forcing happiness (B) suppresses the feeling instead of processing it, and gossip (D) is harmful and unprofessional.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: D
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+The Civil Tribunal has appealed to the citizens for cooperation to prevent blatant theft of power in the area.
+**Conclusion:**
+I. Local civic groups will respond to this request by forming teams of people to investigate such power issues.
+II. Those who steal power will stop stealing power due to fear of rebuke from society.
+A: Only Conclusion I follows
+B: Only Conclusion II follows
+C: Both Conclusions I and II follow
+D: Neither Conclusion I nor II follows
+solution:
+The statement only says an appeal was made. How anyone will respond is not stated.
+
+I assumes civic groups will form investigating teams, and II assumes thieves will stop out of fear; both are guesses about the future that the statement does not support. Neither follows.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: A
+stem:
+A florist specialises in grand wedding arrangements, which creates irregular demand. She wants to ensure her shop remains profitable and busy on a standard workday. What should she implement?
+A: Launching a weekly subscription service for small home bouquets.
+B: Targeting only luxury event planners for massive gala projects.
+C: Stocking only rare exotic flowers imported from other nations.
+D: Renovating the storefront to look like an upscale wedding hall.
+solution:
+The problem is irregular demand from big one-off weddings. A weekly subscription for small home bouquets brings steady, recurring orders that keep the shop busy on ordinary days.
+
+B and D lean further on big events, and C raises costs without creating regular demand.
+
+=== 24
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: D
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+To combat the rising threat of cybercrime, the government must pass legislation requiring all online service providers to implement multi-factor authentication for every user account.
+**Assumptions:**
+I. Multi-factor authentication is a reliable method for enhancing the security of digital user accounts.
+II. Current security measures employed by service providers are insufficient to stop cybercriminals.
+A: Only Assumption I is implicit
+B: Only Assumption II is implicit
+C: Neither Assumption I nor II is implicit
+D: Both Assumptions I and II are implicit
+solution:
+Prescribing multi-factor authentication to combat cybercrime assumes it actually improves account security. I is implicit.
+
+Calling for a law to force a new measure, because of a rising threat, assumes the measures now in place are not enough. II is implicit too.
+
+=== 25
+chapter: Classification
+subtopic: Letter Classification
+difficulty: EASY
+answer: D
+stem:
+Select the group of letters that is different from the other three.
+A: ACEG
+B: BDFH
+C: CEGI
+D: DFIK
+solution:
+ACEG, BDFH and CEGI each step forward by 2: +2, +2, +2.
+
+DFIK goes D to F (+2), F to I (+3), I to K (+2). So DFIK is different.
+
+=== 26
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Economic Indices and Reports
+difficulty: MODERATE
+answer: C
+stem:
+What is the typical rating scale used in the Gallup survey for happiness?
+A: 1 to 5
+B: 0 to 100
+C: 0 to 10
+D: 1 to 20
+solution:
+The Gallup World Poll measures life evaluation with the Cantril ladder: respondents rate their life on a ladder from 0 (worst possible life) to 10 (best possible life). The World Happiness Report ranks countries on the average of these 0 to 10 scores.
+
+=== 27
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Environmental Campaigns, Disasters and Energy
+difficulty: EASY
+answer: B
+stem:
+What is the name of the system that provides location-specific air quality and weather forecasting?
+A: NAMASTE
+B: SAFAR
+C: VARSHA
+D: MAUSAM
+solution:
+SAFAR (System of Air Quality and Weather Forecasting And Research), developed by the Indian Institute of Tropical Meteorology, Pune under the Ministry of Earth Sciences, gives location-specific air quality and weather forecasts for major Indian cities. NAMASTE is a scheme for sanitation workers, and Mausam is the IMD's weather app and journal, not an air quality system.
+
+=== 28
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Judiciary — Supreme Court and High Courts
+difficulty: MODERATE
+answer: A
+stem:
+What is a key difficulty in establishing efficient Alternative Dispute Resolution (ADR) processes to boost business operations in regions with fragile legal systems?
+A: Limited access to experienced ADR professionals and problems with enforcing arbitration rulings.
+B: Strong dependence on traditional court systems for resolving trade-related disputes.
+C: Extensive use of common international arbitration standards.
+D: Widespread reliance on informal methods of conflict resolution.
+solution:
+ADR (arbitration, mediation, conciliation) works only if there are trained arbitrators and mediators and if courts will enforce the awards. Where the legal system is fragile, both are missing: few experienced professionals and weak enforcement of arbitral awards. Common international standards (C) help ADR rather than hinder it, and B and D describe the setting, not the difficulty in building ADR.
+
+=== 29
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Famous Personalities and Titles
+difficulty: EASY
+answer: A
+stem:
+__________ known as the "Rocket Woman of India", played a key role as the Deputy Operations Director of Mangalyaan.
+A: Ritu Karidhal
+B: K. Sivan
+C: Kalpana Chawla
+D: Tessy Thomas
+solution:
+Ritu Karidhal, an ISRO scientist, is called the "Rocket Woman of India"; she was Deputy Operations Director of the Mars Orbiter Mission (Mangalyaan, 2013) and later mission director of Chandrayaan-2. Tessy Thomas of DRDO is the "Missile Woman of India", K. Sivan was ISRO chairman, and Kalpana Chawla was a NASA astronaut.
+
+=== 30
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: Space and Science Milestones
+difficulty: EASY
+answer: C
+stem:
+Which of the following reflects a social impact of ISRO's satellite technology in India?
+A: Study of black holes
+B: Deep space exploration
+C: Improved remote education in rural areas
+D: Discovery of exoplanets
+solution:
+Satellites such as EDUSAT (2004) and the earlier SITE experiment carried tele-education to rural and remote areas, a direct social benefit. Black holes, deep space exploration and exoplanets are scientific pursuits, not social impacts.
+
+=== 31
+subject: History
+chapter: Medieval India
+subtopic: Temple and Monument Architecture
+difficulty: MODERATE
+answer: C
+flawed: yes
+note: Ibrahim Rauza was built for Ibrahim Adil Shah II, but Gol Gumbaz is the tomb of his son Muhammad Adil Shah, who is not among the options; C is the best fit.
+notice: Gol Gumbaz was built by Muhammad Adil Shah, not by the Sultan named in the answer, who built Ibrahim Rauza. The answer shown follows SSC's answer key, the closest of the four.
+stem:
+The Bijapur Sultan who patronized Ibrahim Rauza and Gol Gumbaz was:
+A: Yusuf Adil Shah
+B: Ibrahim Adil Shah I
+C: Ibrahim Adil Shah II
+D: Ali Adil Shah
+solution:
+Ibrahim Rauza at Bijapur was built (c. 1626) as the tomb of Ibrahim Adil Shah II, the great patron of art and architecture of the Adil Shahi dynasty. Gol Gumbaz is the tomb of his son Muhammad Adil Shah, completed about 1656. Of the options, only Ibrahim Adil Shah II is linked to these monuments; Yusuf Adil Shah founded the dynasty, and Ibrahim Adil Shah I and Ali Adil Shah ruled earlier.
+
+=== 32
+subject: Geography
+chapter: World and Human Geography
+subtopic: World Agriculture and Farming Systems
+difficulty: EASY
+answer: A
+stem:
+Which BRICS (Brazil, Russia, India, China, and South Africa) member is the largest producer of tea?
+A: China
+B: India
+C: Brazil
+D: South Africa
+solution:
+China is the world's largest producer of tea, ahead of India (second). Brazil and South Africa produce very little tea, so among BRICS members China leads.
+
+=== 33
+subject: Static GK
+chapter: Art and Culture
+subtopic: Art, Architecture and Heritage
+difficulty: EASY
+answer: B
+stem:
+By which of the following buildings is the Gothic Revival architecture introduced during British rule in India best represented ?
+A: Rashtrapati Bhavan, New Delhi
+B: Chhatrapati Shivaji Maharaj Terminus (formerly Victoria Terminus), Mumbai
+C: Gateway of India, Mumbai
+D: Victoria Memorial, Kolkata
+solution:
+Chhatrapati Shivaji Maharaj Terminus (designed by F. W. Stevens, completed 1888) is the finest example of Victorian Gothic Revival architecture in India and a UNESCO World Heritage Site. Rashtrapati Bhavan (Lutyens) blends classical and Indian styles, the Gateway of India is Indo-Saracenic, and the Victoria Memorial is Indo-Saracenic with Renaissance elements.
+
+=== 34
+subject: Static GK
+chapter: Awards and Honours
+subtopic: Nobel, Grammy and Film Awards
+difficulty: EASY
+answer: C
+stem:
+Who among the following was NOT awarded the Nobel Prize for Literature?
+A: Rabindranath Tagore
+B: V.S. Naipaul
+C: R.K. Narayan
+D: Kazuo Ishiguro
+solution:
+Tagore won the Nobel Prize in Literature in 1913, V. S. Naipaul in 2001 and Kazuo Ishiguro in 2017. R. K. Narayan, author of Malgudi Days, never won it (he received the Sahitya Akademi Award and the Padma Vibhushan).
+
+=== 35
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Banking, RBI and Financial Institutions
+difficulty: MODERATE
+answer: D
+stem:
+Which of the following Indian institutions established during the 6th Five-Year Plan was tasked with strengthening external trade financing?
+A: State Bank of India (SBI)
+B: Small Industries Development Bank of India (SIDBI)
+C: Insurance Regulatory and Development Authority of India (IRDA )
+D: The Export-Import Bank of India (EXIM Bank)
+solution:
+The Sixth Five-Year Plan ran from 1980 to 1985. The EXIM Bank was set up in 1982 to finance, facilitate and promote India's foreign trade. SBI dates from 1955, SIDBI from 1990 and IRDA from 1999/2000, and none of them is a trade-finance body.
+
+=== 36
+subject: Static GK
+chapter: Awards and Honours
+subtopic: Nobel, Grammy and Film Awards
+difficulty: MODERATE
+answer: B
+stem:
+Which Polish author was awarded the Nobel Prize in Literature in 2018 for her narrative imagination?
+A: Wisława Szymborska
+B: Olga Tokarczuk
+C: Dorota Masłowska
+D: Hanna Krall
+solution:
+Olga Tokarczuk received the 2018 Nobel Prize in Literature (announced in 2019, along with the 2019 prize to Peter Handke) "for a narrative imagination that with encyclopedic passion represents the crossing of boundaries as a form of life". Wisława Szymborska, also Polish, won it in 1996 for poetry.
+
+=== 37
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of East and Central India
+difficulty: EASY
+answer: A
+stem:
+At the confluence of which two water bodies do thousands of pilgrims gather to take a holy dip during the Ganga Sagar Mela?
+A: Ganga and the Bay of Bengal
+B: Yamuna and Arabian Sea
+C: Brahmaputra and Bay of Bengal
+D: Narmada and Indian Ocean
+solution:
+The Gangasagar Mela is held on Makar Sankranti at Sagar Island, West Bengal, where the Ganga (Hooghly) meets the Bay of Bengal.
+
+=== 38
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: MODERATE
+answer: B
+stem:
+The "Wood's Despatch" of 1854 is considered a landmark in the history of Indian education because it:
+A: Advocated for the complete withdrawal of government support from education.
+B: Proposed the establishment of universities in the presidency towns of Calcutta, Bombay, and Madras.
+C: Recommended that Sanskrit and Persian should be the primary languages of instruction.
+D: Led to the immediate implementation of free and compulsory primary education across India.
+solution:
+Charles Wood's Despatch (1854), the "Magna Carta of English education in India", recommended universities on the London model in Calcutta, Bombay and Madras (set up in 1857), along with grants-in-aid and a department of education in each province. It increased government responsibility (not A), favoured English for higher and vernaculars for primary education (not C), and did not bring free compulsory primary education (not D).
+
+=== 39
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Information Technology and Railway Safety
+difficulty: MODERATE
+answer: A
+stem:
+Which is the first state in the country to have its own Internet Service Provider (ISP) license from the Department of Telecommunications?
+A: Kerala
+B: Andhra Pradesh
+C: Delhi
+D: Punjab
+solution:
+Kerala became the first state with its own ISP licence when the DoT granted one to the Kerala Fibre Optic Network (KFON) in 2022, for its project to give internet access to every household.
+
+=== 40
+subject: Static GK
+chapter: Sports and Games
+subtopic: Racket Sports and Chess
+difficulty: MODERATE
+answer: D
+stem:
+With 18 Grand Slam titles, who among the following is considered India's most successful tennis players?
+A: Rohan Bopanna
+B: Sania Mirza
+C: Mahesh Bhupati
+D: Leander Paes
+solution:
+Leander Paes won 18 Grand Slam titles: 8 in men's doubles and 10 in mixed doubles. Mahesh Bhupathi has 12, Sania Mirza 6, and Rohan Bopanna 2 (one mixed doubles and the 2024 Australian Open men's doubles).
+
+=== 41
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Energy and Industries — Power, Petroleum, Iron and Steel
+difficulty: EASY
+answer: A
+stem:
+Natural gas reserves of India occur in which of the following regions?
+A: The western offshore region near Maharashtra
+B: The coalfields of Jharkhand and West Bengal
+C: The Deccan Plateau in Karnataka
+D: The Himalayan foothills in Uttarakhand
+solution:
+India's major natural gas reserves lie in sedimentary basins, chiefly the western offshore region (Mumbai High and Bassein near Maharashtra), along with the Krishna-Godavari basin and Assam. The Deccan Plateau is old crystalline and basalt rock without petroleum, and the Jharkhand and West Bengal fields are coal, not gas, reserves.
+
+=== 42
+subject: Static GK
+chapter: Sports and Games
+subtopic: Athletics, Swimming and Combat Sports
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following is not included in the women's heptathlon?
+A: 100 metres hurdles
+B: Javelin throw
+C: 400 metres
+D: Shot put
+solution:
+The women's heptathlon has seven events: 100 m hurdles, high jump, shot put and 200 m on day one, and long jump, javelin throw and 800 m on day two. The 400 m is part of the men's decathlon, not the heptathlon.
+
+=== 43
+subject: Current Affairs
+chapter: Sports
+subtopic: Other Sports and Personalities
+difficulty: HARD
+answer: A
+stem:
+**Consider the following statements about the Beach Games 2024 held in Diu:**
+1) Madhya Pradesh topped the medal tally with 18 medals, including 7 golds.
+2) Maharashtra won the gold medal in Beach Soccer by defeating Lakshadweep in the final.
+Which of the statements is/are **correct?**
+A: Only 1 is Correct
+B: Only 2 is Correct
+C: 1 and 2 are Correct
+D: Neither 1 nor 2 is Correct
+solution:
+At the first Beach Games held in Diu (4 to 11 January 2024), Madhya Pradesh was overall champion with 18 medals, 7 of them gold, so statement 1 is correct. In beach soccer it was Lakshadweep that won gold, beating Maharashtra 5-4 in the final, so statement 2 reverses the result and is wrong.
+
+=== 44
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Federal Structure — States, UTs and Finance
+difficulty: MODERATE
+answer: B
+stem:
+Consider the following statements:
+1. India is a federal state as it has a written constitution.
+2. The term 'quasi-federal' was used by K.C. Wheare to describe India's federalism.
+Which of the statements is/are **correct**?
+A: Only 1
+B: Only 2
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Statement 2 is correct: K. C. Wheare described the Indian Constitution as "quasi-federal". Statement 1 is wrong as reasoning: a written constitution is one feature of a federation, but it does not by itself make a state federal (many unitary states have written constitutions). India is federal because powers are divided between the Union and the states under a supreme constitution with an independent judiciary, and the Constitution itself calls India a "Union of States".
+
+=== 45
+subject: Polity
+chapter: Fundamental Rights, DPSP and Local Governance
+subtopic: Local Self-Government and Panchayati Raj
+difficulty: EASY
+answer: C
+stem:
+Which Schedule of the Indian Constitution contains provisions related to the Panchayati Raj system?
+A: 9th Schedule
+B: 10th Schedule
+C: 11th Schedule
+D: 12th Schedule
+solution:
+The 73rd Amendment (1992) added the Eleventh Schedule, listing 29 subjects for panchayats. The Twelfth Schedule (74th Amendment) covers municipalities, the Tenth is the anti-defection law and the Ninth protects land reform laws.
+
+=== 46
+subject: Geography
+chapter: Earth's Structure, Landforms and Geological Time
+subtopic: Earth's Interior, Crust and Plate Tectonics
+difficulty: EASY
+answer: B
+stem:
+According to the theory of continental drift, what was the name of the single large landmass that originally existed on Earth?
+A: Panthalassa
+B: Pangaea
+C: Gondwanaland
+D: Laurasia
+solution:
+Alfred Wegener (1912) proposed that all continents formed one supercontinent, Pangaea, surrounded by the ocean Panthalassa. Pangaea later split into Laurasia in the north and Gondwanaland in the south.
+
+=== 47
+subject: Geography
+chapter: Climatology, Atmosphere and Weather
+subtopic: Atmospheric Layers, Composition and Aurora
+difficulty: EASY
+answer: A
+stem:
+Consider the following statements about the exosphere:
+1. Gas particles in this layer are so less in numbers that collisions between them are extremely rare.
+2. This layer has high air density and significant weather activity.
+Which of the statements given is/are **correct**?
+A: Only 1
+B: Only 2
+C: Both 1 and 2 are correct
+D: Neither 1 nor 2 is correct
+solution:
+The exosphere is the outermost layer, where air is extremely thin and gas particles are so few that they rarely collide; some escape into space. So statement 1 is correct. Weather and dense air belong to the troposphere, the lowest layer, so statement 2 is wrong.
+
+=== 48
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: C
+stem:
+Which development during the post-1991 reform period enabled services such as accounting, banking, music recording, film editing and clinical advice to be outsourced to India?
+A: Expansion of digital communication networks
+B: Liberalisation of foreign trade policies
+C: Improvement in telecommunication links
+D: Growth of public sector enterprises
+solution:
+The NCERT account of outsourcing after 1991 says services such as record keeping, accountancy, banking, music recording, film editing, book transcription and clinical advice are outsourced to India because, with the help of modern telecommunication links including the Internet, their data is digitised and sent in real time across continents. Trade liberalisation concerns goods, and public sector growth has nothing to do with outsourcing.
+
+=== 49
+subject: Physics
+chapter: Electricity and Magnetism
+subtopic: Electrostatics
+difficulty: EASY
+answer: C
+stem:
+Two identical point charges separated by a distance (d) exert an electrostatic force (F) on each other. If the distance between them is reduced to \(\frac{d}{3}\), while the charges and the surrounding medium remain unchanged, what will be the new electrostatic force?
+A: 3 (force)
+B: 6(force)
+C: 9 (force)
+D: 27 (force)
+solution:
+By Coulomb's law \(F = \frac{kq^2}{d^2}\), so \(F \propto \frac{1}{d^2}\).
+
+New force \(= \frac{kq^2}{(d/3)^2} = 9 \times \frac{kq^2}{d^2} = 9F\).
+
+=== 50
+subject: Biology
+chapter: Human Physiology
+subtopic: Digestive System and Enzymes
+difficulty: MODERATE
+answer: B
+stem:
+Which mechanism is primarily responsible for the continuous renewal of the small intestinal epithelium?
+A: Uniform division across villi and crypts
+B: Stem cell proliferation in crypts producing migrating cells
+C: Villus tip cells re-entering the cell cycle
+D: Paneth cells dividing to generate all lineages
+solution:
+Stem cells at the base of the crypts of Lieberkuhn divide continuously; their daughter cells migrate up the villus while differentiating and are shed at the villus tip, renewing the lining every few days. Villus cells are differentiated and do not divide, and Paneth cells are secretory (antimicrobial) cells that support the stem cells rather than generate the other lineages.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Scaling and Comparing Solids
+difficulty: MODERATE
+answer: A
+stem:
+A sphere has a volume of \(512\pi\ \text{cm}^3\). By what percentage must its radius be increased for the volume to become \(2048\pi\ \text{cm}^3\)?
+A: 59%
+B: 100%
+C: 150%
+D: 200%
+solution:
+Volume varies as \(r^3\). The volume grows by a factor \(\frac{2048}{512} = 4\), so the radius grows by \(\sqrt[3]{4} \approx 1.587\).
+
+Increase \(\approx 58.7\% \approx 59\%\).
+
+Check with radii: \(\frac{4}{3}\pi r^3 = 512\pi\) gives \(r^3 = 384\), \(r \approx 7.27\); \(\frac{4}{3}\pi R^3 = 2048\pi\) gives \(R^3 = 1536\), \(R \approx 11.54\); \(\frac{11.54}{7.27} \approx 1.587\).
+
+=== 52
+chapter: Mensuration 2D
+subtopic: Circumference, Wheels and Rings
+difficulty: EASY
+answer: A
+stem:
+A wire of length 132 cm is bent into the shape of a circle. Find its radius.
+A: 21 cm
+B: 18 cm
+C: 22 cm
+D: 14 cm
+solution:
+\(2\pi r = 132\), so \(r = \frac{132 \times 7}{2 \times 22} = 21\) cm.
+
+Check: \(2 \times \frac{22}{7} \times 21 = 132\).
+
+=== 53
+chapter: Trigonometric Ratios and Identities
+subtopic: Simplifying and Proving Identities
+difficulty: EASY
+answer: C
+stem:
+Simplify: \((1 - \cos^2\theta)(1 + \tan^2\theta)\)
+A: 1
+B: \(\cot^2\theta\)
+C: \(\sin^2\theta \cdot \sec^2\theta\)
+D: \(\sec^2\theta\)
+solution:
+\(1 - \cos^2\theta = \sin^2\theta\) and \(1 + \tan^2\theta = \sec^2\theta\), so the product is \(\sin^2\theta \cdot \sec^2\theta\) (which equals \(\tan^2\theta\)).
+
+Check at \(\theta = 60^\circ\): \((1 - \frac{1}{4})(1 + 3) = 3\), and \(\sin^2 60^\circ \cdot \sec^2 60^\circ = \frac{3}{4} \times 4 = 3\), while 1, \(\cot^2 60^\circ = \frac{1}{3}\) and \(\sec^2 60^\circ = 4\) all differ.
+
+=== 54
+chapter: Mensuration 3D
+subtopic: Cones
+difficulty: EASY
+answer: D
+stem:
+The volume of a right circular cone with a height of 27 cm is \(81\pi\ \text{cm}^3\). What is the diameter of its base?
+A: 8 cm
+B: 16 cm
+C: 7 cm
+D: 6 cm
+solution:
+\(\frac{1}{3}\pi r^2 \times 27 = 81\pi\), so \(9r^2 = 81\), \(r = 3\) cm and the diameter is 6 cm.
+
+Check: \(\frac{1}{3}\pi \times 9 \times 27 = 81\pi\).
+
+=== 55
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: D
+stem:
+Find the volume of a triangular pyramid whose base has sides 5 cm, 5 cm, and 6 cm, and whose height is 8 cm.
+A: \(16\ \text{cm}^3\)
+B: \(18\ \text{cm}^3\)
+C: \(10\ \text{cm}^3\)
+D: \(32\ \text{cm}^3\)
+solution:
+The base is isosceles: the altitude to the side 6 is \(\sqrt{25 - 9} = 4\), so base area \(= \frac{1}{2} \times 6 \times 4 = 12\ \text{cm}^2\).
+
+Volume \(= \frac{1}{3} \times 12 \times 8 = 32\ \text{cm}^3\).
+
+Check base area by Heron: \(s = 8\), \(\sqrt{8 \times 3 \times 3 \times 2} = \sqrt{144} = 12\).
+
+=== 56
+chapter: Algebraic Identities and Simplification
+subtopic: Squares and Cubes of a Binomial
+difficulty: EASY
+answer: B
+stem:
+What is the value of \(\frac{p^3 - q^3}{p - q} - 3pq\), if \(p = 7.85\) and \(q = 2.15\)?
+A: 18.76
+B: 32.49
+C: 25.87
+D: 49.87
+solution:
+\(\frac{p^3 - q^3}{p - q} = p^2 + pq + q^2\), so the expression is \(p^2 - 2pq + q^2 = (p - q)^2\).
+
+\((7.85 - 2.15)^2 = 5.7^2 = 32.49\).
+
+Check: \(p^2 + q^2 = 61.6225 + 4.6225 = 66.245\) and \(2pq = 33.755\); \(66.245 - 33.755 = 32.49\).
+
+=== 57
+chapter: Ratio, Proportion and Variation
+subtopic: Ratios in Income, Savings and Ages
+difficulty: EASY
+answer: D
+stem:
+40% of Asha's income is equal to 50% of Neha's income. If Asha's income is reduced by ₹200, while Neha's income remains unchanged, the ratio of their new incomes becomes 3: 4. Find Neha's income.
+A: ₹350
+B: ₹700
+C: ₹630
+D: ₹400
+solution:
+\(0.4A = 0.5N\), so \(A : N = 5 : 4\); write \(A = 5k\), \(N = 4k\).
+
+\(\frac{5k - 200}{4k} = \frac{3}{4}\) gives \(5k - 200 = 3k\), \(k = 100\), so Neha's income is ₹400.
+
+Check: Asha ₹500, \(40\% = 200 = 50\%\) of 400; \(500 - 200 = 300\) and \(300 : 400 = 3 : 4\).
+
+=== 58
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: EASY
+answer: D
+stem:
+Three partners, P, Q, and R, have established a business venture. P invests three times the amount invested by Q, who, in turn, invests two-thirds of the amount of R. Given that the total annual profit earned from the business is ₹1,32,000, find the share of Q in the profit.
+A: ₹20,000
+B: ₹48,000
+C: ₹36,000
+D: ₹24,000
+solution:
+Take R = 3, then Q = 2 and P = 6, so P : Q : R = 6 : 2 : 3 (total 11).
+
+Q's share \(= \frac{2}{11} \times 132000 = 24000\), that is ₹24,000.
+
+Check: P gets ₹72,000 and R ₹36,000; \(72000 + 24000 + 36000 = 132000\), and \(72000 = 3 \times 24000\), \(24000 = \frac{2}{3} \times 36000\).
+
+=== 59
+chapter: Percentage, Profit and Loss
+subtopic: Percentage Word Problems
+difficulty: MODERATE
+answer: D
+stem:
+During an election, 18% of the voters did not vote and 72 voters cast invalid votes. There were only two candidates. The winner obtained 51% of the total voters and won by 432 votes. Find the total number of voters.
+A: 1200
+B: 2400
+C: 3200
+D: 1800
+solution:
+Let the total be N. Valid votes \(= 0.82N - 72\). Winner \(= 0.51N\), so loser \(= 0.82N - 72 - 0.51N = 0.31N - 72\).
+
+Margin: \(0.51N - (0.31N - 72) = 0.2N + 72 = 432\), so \(0.2N = 360\) and \(N = 1800\).
+
+Check: 1476 voted, 1404 valid; winner 918, loser 486; \(918 - 486 = 432\).
+
+=== 60
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: MODERATE
+answer: B
+stem:
+A sum of money lent at simple interest amounts to 1.6 times the principal after a certain time. If the rate of interest is numerically double the time (in years), find the approximate annual rate of interest.
+A: 9%
+B: 11%
+C: 16%
+D: 14%
+solution:
+Interest \(= 0.6P = \frac{P \times R \times T}{100}\), so \(RT = 60\). With \(R = 2T\): \(2T^2 = 60\), \(T = \sqrt{30} \approx 5.48\) years.
+
+\(R = 2\sqrt{30} \approx 10.95\% \approx 11\%\).
+
+Check: \(R^2 = 2RT = 120\), \(R = \sqrt{120} \approx 10.95\).
+
+=== 61
+chapter: Mensuration 2D
+subtopic: Inscribed and Circumscribed Figures
+difficulty: EASY
+answer: D
+stem:
+A regular hexagon is inscribed inside a circle of radius 14 cm. Find the area of the hexagon.
+A: \(287\sqrt{3}\ \text{cm}^2\)
+B: \(259\sqrt{7}\ \text{cm}^2\)
+C: \(224\sqrt{3}\ \text{cm}^2\)
+D: \(294\sqrt{3}\ \text{cm}^2\)
+solution:
+The side of the inscribed hexagon equals the radius, 14 cm. It is six equilateral triangles: area \(= 6 \times \frac{\sqrt{3}}{4} \times 14^2 = 6 \times 49\sqrt{3} = 294\sqrt{3}\ \text{cm}^2\).
+
+Check: \(\frac{3\sqrt{3}}{2} \times 196 = 294\sqrt{3}\).
+
+=== 62
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: EASY
+answer: C
+stem:
+By selling an article for ₹720, a person incurs a loss of 10%. At what price should he sell it to gain 5%?
+A: ₹750
+B: ₹640
+C: ₹840
+D: ₹650
+solution:
+Cost price \(= \frac{720}{0.9} = 800\), that is ₹800. Selling price for a 5% gain \(= 800 \times 1.05 = 840\), that is ₹840.
+
+Check: \(720 \times \frac{105}{90} = 840\).
+
+=== 63
+chapter: Time and Work
+subtopic: Work Rates
+difficulty: MODERATE
+answer: C
+stem:
+A and B are the rivals. A is hired to do some work, A does the work while B destroys it. If A started at 2 pm and B started destroying at 3 pm, then the work finishes at 10 pm. Instead, if A started at 2 pm and B started destroying at 4 pm, then the work finishes at 6 pm. If B does not destroyed at all, find the time (in minutes) that A alone would take to complete the work.
+A: 120 minutes
+B: 224 minutes
+C: 144 minutes
+D: 184 minutes
+solution:
+Let A build a and B destroy b units an hour. First case: A works 8 hours, B 7 hours, so work \(= 8a - 7b\). Second case: A 4 hours, B 2 hours, so work \(= 4a - 2b\).
+
+\(8a - 7b = 4a - 2b\) gives \(4a = 5b\), \(b = 0.8a\). Work \(= 4a - 1.6a = 2.4a\), so A alone takes 2.4 hours \(= 144\) minutes.
+
+Check the first case: \(8a - 5.6a = 2.4a\), the same work.
+
+=== 64
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: EASY
+answer: D
+stem:
+A shopkeeper marks his goods 40% above the cost price and offers a 15% discount on the marked price. Find the actual profit percentage.
+A: 15%
+B: 27%
+C: 23%
+D: 19%
+solution:
+On cost 100: marked price 140, selling price \(140 \times 0.85 = 119\). Profit = 19%.
+
+Check by formula: \(40 - 15 - \frac{40 \times 15}{100} = 25 - 6 = 19\%\).
+
+=== 65
+chapter: Quadrilaterals
+subtopic: Cyclic Quadrilaterals
+difficulty: EASY
+answer: D
+stem:
+In a cyclic quadrilateral ABCD, \(\angle A = (4x + 20)^\circ\) and \(\angle C = (3x - 15)^\circ\). Find the value of x.
+A: 18
+B: 21
+C: 27
+D: 25
+solution:
+Opposite angles of a cyclic quadrilateral add to \(180^\circ\): \(4x + 20 + 3x - 15 = 180\), so \(7x = 175\) and \(x = 25\).
+
+Check: \(\angle A = 120^\circ\), \(\angle C = 60^\circ\), sum \(180^\circ\).
+
+=== 66
+chapter: Trigonometric Ratios and Identities
+subtopic: Power Identities and Given Sums
+difficulty: MODERATE
+answer: D
+flawed: yes
+note: No real angle satisfies the condition: \(\sin\theta + \cos\theta\) is at most \(\sqrt{2} \approx 1.414\), less than \(\frac{3}{2}\). D is the value the identities give formally.
+notice: No real angle has \(\sin\theta + \cos\theta = \frac{3}{2}\), since the sum is never more than \(\sqrt{2}\). The answer shown follows SSC's answer key, the value the identities give.
+stem:
+If \(\sin\theta + \cos\theta = \frac{3}{2}\), find the value of \(\tan\theta + \cot\theta\).
+A: \(\frac{5}{8}\)
+B: \(\frac{3}{4}\)
+C: \(\frac{4}{3}\)
+D: \(\frac{8}{5}\)
+solution:
+Squaring: \(1 + 2\sin\theta\cos\theta = \frac{9}{4}\), so \(\sin\theta\cos\theta = \frac{5}{8}\).
+
+\(\tan\theta + \cot\theta = \frac{\sin^2\theta + \cos^2\theta}{\sin\theta\cos\theta} = \frac{1}{\sin\theta\cos\theta} = \frac{8}{5}\).
+
+Note: \(\sin\theta + \cos\theta\) can never exceed \(\sqrt{2}\), so no real \(\theta\) gives \(\frac{3}{2}\) (equally, \(\sin\theta\cos\theta = \frac{5}{8}\) is above its maximum \(\frac{1}{2}\)); \(\frac{8}{5}\) is the value the identities give.
+
+=== 67
+chapter: Algebraic Identities and Simplification
+subtopic: Reciprocal Sums x ± 1/x
+difficulty: EASY
+answer: D
+stem:
+If \(x = 5 + 2\sqrt{6}\), what is the value of \(x^2 + \frac{1}{x^2}\)?
+A: 64
+B: 87
+C: 92
+D: 98
+solution:
+\(\frac{1}{x} = \frac{1}{5 + 2\sqrt{6}} = 5 - 2\sqrt{6}\) (since \(25 - 24 = 1\)), so \(x + \frac{1}{x} = 10\).
+
+\(x^2 + \frac{1}{x^2} = 10^2 - 2 = 98\).
+
+Check: \(x^2 = 49 + 20\sqrt{6}\) and \(\frac{1}{x^2} = 49 - 20\sqrt{6}\); sum 98.
+
+=== 68
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: EASY
+answer: C
+stem:
+If \(\sqrt{2} = 1.414\), then find the value of \(\frac{8\sqrt{2} + 4}{\sqrt{2}}\).
+A: 4.564
+B: 8.452
+C: 10.828
+D: 12.456
+solution:
+\(\frac{8\sqrt{2} + 4}{\sqrt{2}} = 8 + \frac{4}{\sqrt{2}} = 8 + 2\sqrt{2} = 8 + 2.828 = 10.828\).
+
+Check directly: \(\frac{11.312 + 4}{1.414} = \frac{15.312}{1.414} \approx 10.829\).
+
+=== 69
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: MODERATE
+answer: B
+stem:
+In triangle ABC, let D be any point on side AC. Points P, Q, X, and Y are the midpoints of AB, BC, AD, and DC, respectively. What is the ratio of the lengths PX and QY?
+A: 2:3
+B: 1:1
+C: 1:2
+D: 3:2
+solution:
+In triangle ABD, P and X are midpoints of AB and AD, so \(PX = \frac{1}{2}BD\) by the midpoint theorem.
+
+In triangle CBD, Q and Y are midpoints of BC and DC, so \(QY = \frac{1}{2}BD\).
+
+So \(PX : QY = 1 : 1\), whatever the position of D.
+
+Check with D at the midpoint of AC in an equilateral triangle of side 2: BD \(= \sqrt{3}\), and both segments are \(\frac{\sqrt{3}}{2}\).
+
+=== 70
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: EASY
+answer: B
+stem:
+The circumference of a circle is \(100\pi\) cm. A chord in this circle has a length of 60 cm. What is the distance of this chord from the centre?
+A: 20 cm
+B: 40 cm
+C: 60 cm
+D: 80 cm
+solution:
+\(2\pi r = 100\pi\), so \(r = 50\) cm. The perpendicular from the centre halves the chord: distance \(= \sqrt{50^2 - 30^2} = \sqrt{1600} = 40\) cm.
+
+Check: \(30^2 + 40^2 = 900 + 1600 = 2500 = 50^2\).
+
+=== 71
+chapter: Circles
+subtopic: Angles in a Circle
+difficulty: EASY
+answer: B
+stem:
+AT is a tangent to a circle at A, and ABC is an inscribed triangle with BC as a chord. If the angle between the tangent and chord AC is \(\angle CAT = 50^\circ\), what is the inscribed angle \(\angle ABC\)?
+A: \(30^\circ\)
+B: \(50^\circ\)
+C: \(70^\circ\)
+D: \(90^\circ\)
+solution:
+By the alternate segment theorem, the angle between a tangent and a chord equals the angle the chord subtends in the alternate segment. So \(\angle ABC = \angle CAT = 50^\circ\).
+
+Check: chord AC subtends \(2 \times 50^\circ = 100^\circ\) at the centre (the tangent-chord angle is half the arc), and the inscribed angle on that arc is \(\frac{100^\circ}{2} = 50^\circ\).
+
+=== 72
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: C
+stem:
+Two circles of radii 6 cm and 4 cm have their centres 20 cm apart. The transverse common tangent intersects the line joining the centres at point P. Find the distance of P from the centre of the larger circle.
+A: 8 cm
+B: 10 cm
+C: 12 cm
+D: 14 cm
+solution:
+The transverse common tangent divides the line of centres internally in the ratio of the radii, \(6 : 4\).
+
+Distance from the larger centre \(= \frac{6}{10} \times 20 = 12\) cm.
+
+Check by similar triangles: \(\frac{12}{6} = \frac{8}{4} = 2\), and \(12 + 8 = 20\).
+
+=== 73
+chapter: Mensuration 2D
+subtopic: Arc Length and Sector Perimeter
+difficulty: EASY
+answer: C
+stem:
+Two circles have radii in the ratio 3 : 5. The arc of the smaller circle subtends \(75^\circ\) at its centre, and the arc of the larger circle subtends \(45^\circ\) at its centre. What is the ratio of their arc lengths (smaller : larger)?
+A: 3:5
+B: 5:3
+C: 1:1
+D: 2:3
+solution:
+Arc length is proportional to \(r \times \theta\): \(3 \times 75 : 5 \times 45 = 225 : 225 = 1 : 1\).
+
+Check with radii 3 and 5: \(\frac{75}{360} \times 2\pi \times 3 = 1.25\pi\) and \(\frac{45}{360} \times 2\pi \times 5 = 1.25\pi\).
+
+=== 74
+chapter: Algebraic Identities and Simplification
+subtopic: Cubes and Higher Powers of x ± 1/x
+difficulty: EASY
+answer: C
+stem:
+If \(x + \frac{1}{x} = 8\), then find the value of \(x^4 + \frac{1}{x^4}\).
+A: 3846
+B: 3844
+C: 3842
+D: 3840
+solution:
+\(x^2 + \frac{1}{x^2} = 8^2 - 2 = 62\).
+
+\(x^4 + \frac{1}{x^4} = 62^2 - 2 = 3844 - 2 = 3842\).
+
+Check: \(x = 4 + \sqrt{15} \approx 7.873\); \(x^4 \approx 3841.9997\) and \(\frac{1}{x^4} \approx 0.0003\), total 3842.
+
+=== 75
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: MODERATE
+answer: B
+stem:
+Two varieties of wheat costing ₹36/kg and ₹54/kg are mixed to obtain a mixture worth ₹45/kg. If 6 kg of the cheaper wheat are added to the mixture, the ratio of cheaper wheat to costlier wheat becomes 3:2. Find the original quantity of costlier wheat.
+A: 8 kg
+B: 12 kg
+C: 14 kg
+D: 6 kg
+solution:
+By alligation, cheaper : costlier \(= (54 - 45) : (45 - 36) = 9 : 9 = 1 : 1\). Let each be x kg.
+
+\(\frac{x + 6}{x} = \frac{3}{2}\) gives \(2x + 12 = 3x\), so \(x = 12\) kg.
+
+Check: 12 kg at ₹36 and 12 kg at ₹54 cost ₹1,080 for 24 kg, ₹45/kg; adding 6 kg gives \(18 : 12 = 3 : 2\).
+
+=== 76
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: B
+stem:
+Fill in the blank with the correctly spelt word.
+
+You must always _________ your luggage before the flight.
+A: recieve
+B: receive
+C: receeve
+D: receve
+solution:
+The correct spelling is "receive": e before i after c. "Recieve", "receeve" and "receve" are misspellings.
+
+=== 77
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: D
+stem:
+Which of the following is the correct spelling of the word?
+A: Disenfranchaisement
+B: Desenfranchisement
+C: Disinfranchisement
+D: Disenfranchisement
+solution:
+The word is built as dis + enfranchise + ment: "Disenfranchisement", the taking away of a right such as the vote. A adds an extra "a", B starts with "Des-" and C with "Disin-".
+
+=== 78
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: A
+stem:
+Which of the following is a one-word substitution for a life-sized model of the human body used to display clothes?
+A: Mannequin
+B: Sculptor
+C: Tailor
+D: Designer
+solution:
+A mannequin is a life-sized dummy of the human body on which shops display clothes. A sculptor carves statues, a tailor stitches clothes and a designer creates them.
+
+=== 79
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: A
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+With the awarding of the 2024 Nobel Prize in Physics,
+P. for their pioneering work in quantum materials,
+Q. as scientists hailed the breakthrough for its potential applications in next-generation computing and renewable energy
+R. the recipients sparked renewed interest in the study of exotic electronic properties,
+S. while debates emerged over the accessibility of high-cost experimental setups required for further research.
+A: PRQS
+B: PSQR
+C: RPQS
+D: QPRS
+solution:
+The prize is awarded "for their pioneering work in quantum materials" (P), so P follows the opening phrase. Then comes the main clause with its subject and verb, "the recipients sparked renewed interest..." (R). Q ("as scientists hailed the breakthrough") gives the reaction, and S, the only part ending in a full stop, closes the sentence with the debate: PRQS. In C, "the recipients sparked renewed interest ... for their pioneering work" tears the reason away from the award it explains.
+
+=== 80
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: A
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+The geopolitical landscape
+P. necessitating strategic alliances and diplomatic interventions
+Q. has been reshaped by emerging superpowers,
+R. as nations navigate complex economic and military rivalries
+S. to maintain regional stability and global influence
+A: QPRS
+B: SRPQ
+C: RSPQ
+D: SQPR
+solution:
+The subject "The geopolitical landscape" needs its verb, "has been reshaped by emerging superpowers" (Q). The reshaping is "necessitating strategic alliances and diplomatic interventions" (P), needed "as nations navigate complex economic and military rivalries" (R) "to maintain regional stability and global influence" (S): QPRS. Only A begins with Q.
+
+=== 81
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: MODERATE
+answer: D
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. Fossil evidence suggests that whales evolved from land-dwelling ancestors that gradually adapted to aquatic life.
+2. Over millions of years, their limbs transformed into flippers, and their nostrils shifted to the top of their heads, forming blowholes.
+3. This transformation is considered one of the most remarkable examples of evolutionary adaptation in the animal kingdom.
+4. The discovery of transitional fossils, such as *Ambulocetus*, provides crucial insights into this evolutionary shift.
+5. The ancestors of modern whales were hoofed mammals that once roamed the land before returning to the sea.
+A: 2-4-3-5-1
+B: 2-4-5-1-3
+C: 4-2-1-3-5
+D: 5-1-2-4-3
+solution:
+Sentence 5 introduces the subject, the hoofed land ancestors of whales. 1 adds the fossil evidence for that origin and the gradual adaptation, 2 describes the changes ("their limbs ... their nostrils"), 4 refers back to "this evolutionary shift", and 3 ("This transformation is considered one of the most remarkable examples") sums up: 5-1-2-4-3. A, B and C open with 2 or 4, whose "their" and "this evolutionary shift" have nothing to point back to.
+
+=== 82
+chapter: Grammar
+subtopic: Phrasal Verbs with Prepositions and Particles
+difficulty: EASY
+answer: C
+stem:
+Improve the sentence using the correct phrasal verb of the underlined words.
+
+We must \(\underline{\text{bring out}}\) a solution to this problem quickly.
+A: bring up
+B: bring over
+C: bring about
+D: bring out
+solution:
+"Bring about" means to cause something to happen or to produce it, which suits finding a solution quickly. "Bring out" means to publish or reveal, "bring up" means to raise a topic or rear a child, and "bring over" means to carry someone or something across.
+
+=== 83
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: EASY
+answer: B
+stem:
+Choose the correct idiom for the word highlighted in bold.
+
+"The voters know very little about Mr. Singh, but he’s a **dark horse** and I think he’ll win the election."
+A: A dishonest candidate who hides the truth
+B: A person who is not expected to succeed but ends up doing well
+C: A candidate who is very experienced and well-known
+D: A person who refuses to take part in the competition
+solution:
+A dark horse is a little-known contestant who unexpectedly does well. The sentence fits: the voters know little about him, yet the speaker expects him to win.
+
+=== 84
+chapter: Vocabulary
+subtopic: Word Meaning: Single Words
+difficulty: MODERATE
+answer: D
+stem:
+Which of the following options is NOT one of the meanings of the homonym 'impertinent'?
+A: Irrelevant or not related to the matter at hand
+B: Inappropriate in a given context
+C: Rude or disrespectful, especially towards someone older or in authority
+D: Very eager or passionate about a subject
+solution:
+"Impertinent" usually means rude or disrespectful (C), and in its older, formal sense means not pertinent: irrelevant (A) or inappropriate to the context (B). It never means very eager or passionate, which is the NOT-meaning asked for.
+
+=== 85
+chapter: Reading Comprehension
+subtopic: Word Meaning in Context
+difficulty: MODERATE
+answer: D
+context:
+Read the passage and answer the questions:
+
+"Normal science, the activity in which most scientists inevitably spend almost all their time, is based on the assumption that the scientific community knows what the world is like. Scientists take great pains to defend that assumption, often restricting their vision to the phenomena that the existing paradigm has defined as relevant. When research proceeds in this fashion, findings tend to be incremental, reinforcing the established framework rather than challenging it. Yet, over time, anomalies—empirical observations that cannot be explained within the current paradigm—accumulate. Initially, these anomalies are dismissed as errors or as problems to be solved within the existing theoretical structure. However, as these anomalies grow in number and significance, they begin to erode confidence in the prevailing paradigm.
+
+The resolution of such crises is not a straightforward process of falsification, as Popper might suggest, but rather a transformation in the very way scientists see the world. Scientific revolutions occur when a new paradigm emerges—one that is not merely an extension of the old but a fundamental reconceptualization of reality. This shift is not purely logical or empirical; it involves a radical change in perspective, akin to a gestalt switch. The Copernican Revolution, for example, did not merely adjust astronomical calculations; it redefined the very framework through which celestial motion was understood. Similarly, Einstein’s theory of relativity did not just modify Newtonian mechanics but replaced its foundational assumptions about space and time.
+stem:
+What is the best synonym for **“incommensurable”** in the sentence:
+
+“What makes these revolutions particularly striking is that competing paradigms are often incommensurable.”
+A: Comparable
+B: Parallel
+C: Disjointed
+D: Irreconcilable
+solution:
+Incommensurable means having no common standard of measurement, so the two cannot be compared or reconciled. The passage supports this: a new paradigm is "not merely an extension of the old but a fundamental reconceptualization", so the rival paradigms cannot be fitted together. Irreconcilable is the synonym. Comparable and Parallel say the opposite, and Disjointed means broken up or incoherent, which describes a single thing, not two rival frameworks that cannot be squared.
+
+=== 86
+chapter: Reading Comprehension
+subtopic: Meaning of a Phrase or Image
+difficulty: EASY
+answer: C
+context_from: 85
+stem:
+What does the word **“gestalt switch”** imply in this context?
+A: A subtle expansion of an existing model
+B: A shift from general to specific thinking
+C: A fundamental change in perception
+D: A reversal in cause-effect reasoning
+solution:
+The passage calls the shift "a radical change in perspective, akin to a gestalt switch", a change in "the very way scientists see the world". So a gestalt switch is a fundamental change in perception. A contradicts the passage ("not merely an extension of the old"), and B and D are not mentioned.
+
+=== 87
+chapter: Reading Comprehension
+subtopic: Why Questions: The Passage's Reason
+difficulty: MODERATE
+answer: C
+context_from: 85
+stem:
+According to the passage, why do scientific revolutions represent a rupture rather than a continuation of prior science?
+A: Because scientists abandon objectivity and turn to speculation
+B: Because new paradigms invalidate all previous findings
+C: Because competing paradigms redefine questions and methods, making continuity impossible
+D: Because scientists stop collecting empirical data
+solution:
+The passage says a new paradigm is "not merely an extension of the old but a fundamental reconceptualization of reality" that "redefined the very framework" (Copernicus) and "replaced its foundational assumptions" (Einstein). The new paradigm changes the framework itself, so it cannot simply continue the old: C. B overstates ("all previous findings"), and A and D are not in the passage, which stresses empirical anomalies.
+
+=== 88
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: B
+context_from: 85
+stem:
+**Identify the voice used in the sentence:**
+
+"Anomalies are dismissed as errors or as problems to be solved within the existing theoretical structure."
+A: Active voice
+B: Passive voice
+C: Middle voice
+D: Reflexive voice
+solution:
+"Are dismissed" is "be" + past participle, and the subject "Anomalies" receives the action (someone dismisses them; the doer is left out). That is the passive voice.
+
+=== 89
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: MODERATE
+answer: C
+context_from: 85
+stem:
+**What type of clause is used in the sentence:**
+
+“Yet, over time, anomalies that cannot be explained within the current paradigm accumulate.”
+A: Noun clause
+B: Adverbial clause
+C: Relative clause
+D: Independent clause
+solution:
+"That cannot be explained within the current paradigm" is introduced by the relative pronoun "that" and describes the noun "anomalies", so it is a relative (adjective) clause. The question asks for the clause the sentence uses beyond its main frame "anomalies ... accumulate"; it is neither a noun clause nor an adverbial clause.
+
+=== 90
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: C
+stem:
+Fill in the blank with the correctly spelt word.
+
+The ritual had a distinctly _________ feel to it.
+A: hieratick
+B: hieretical
+C: hieratic
+D: hiearatic
+solution:
+"Hieratic" (of or used by priests; formal and solemn) is the correct spelling and suits a ritual. "Hieratick", "hieretical" and "hiearatic" are misspellings.
+
+=== 91
+chapter: Idioms and Phrases
+subtopic: Idioms: Speech and Opinion
+difficulty: MODERATE
+answer: C
+stem:
+Choose the correct meaning of idiom:
+**Cried up**
+A: Ignored intentionally
+B: Exposed harshly
+C: Praised extravagantly
+D: Rejected summarily
+solution:
+To cry up someone or something is to praise it highly, often more than it deserves. The opposite is "cry down" (to disparage).
+
+=== 92
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: MODERATE
+answer: B
+stem:
+Choose the correct meaning of idiom:
+**Ride roughshod over**
+A: Travel very quickly
+B: Disregard others’ feelings or rights
+C: Improve something drastically
+D: Face obstacles bravely
+solution:
+To ride roughshod over people is to act without any regard for their feelings, wishes or rights (a roughshod horse has nails sticking out of its shoes and tramples whatever it crosses).
+
+=== 93
+chapter: Vocabulary
+subtopic: Antonyms: Speech and Argument
+difficulty: HARD
+answer: D
+stem:
+Select the most appropriate antonym of the given word. **Sententious**
+A: Moralistic
+B: Terse
+C: Concise
+D: Unpretentious
+solution:
+Sententious means given to pompous moralising, fond of solemn maxims. Moralistic is a synonym. Terse and Concise echo its older sense of pithy, so they are near-synonyms too. Unpretentious, plain and without show, is the opposite of the pompous, preachy tone.
+
+=== 94
+chapter: Vocabulary
+subtopic: Antonyms: Speech and Argument
+difficulty: MODERATE
+answer: D
+stem:
+Select the most appropriate antonym of the given word. **Jejune**
+A: Insipid
+B: Bland
+C: Dull
+D: Interesting
+solution:
+Jejune means dull, lacking interest or substance (also naive). Insipid, Bland and Dull are synonyms; Interesting is the antonym.
+
+=== 95
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: C
+stem:
+**Select the correct option:**
+Given the proliferation of misinformation, it becomes all the more imperative to ___ sources before dissemination.
+A: ameliorate
+B: fabricate
+C: corroborate
+D: incriminate
+solution:
+With misinformation spreading, sources must be confirmed before information is shared: corroborate means to confirm or support with evidence. Ameliorate (improve), fabricate (invent falsely) and incriminate (charge with a crime) do not fit.
+
+=== 96
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: B
+stem:
+**Change the following from active to passive:**
+Did they approve your application?
+A: Is your application approved by them?
+B: Was your application approved by them?
+C: Has your application been approved by them?
+D: Had your application been approved by them?
+solution:
+"Did ... approve" is simple past, so the passive is "was" + past participle, with the question order: Was your application approved by them? A is present, C present perfect and D past perfect.
+
+=== 97
+chapter: Spotting Errors
+subtopic: Agreement and Pronouns
+difficulty: MODERATE
+answer: B
+stem:
+**Find the part of the sentence that contains an error:**
+The professor recommended that each of the selected candidates (1)/ submit their thesis proposal by next Friday (2)/ failing which the slot would be offered to waitlisted scholars. (3)/ No error (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+The subject is "each", which is singular, so the pronoun referring to it should be singular as well: "submit his or her thesis proposal". "Their" is the error in part (2). "Submit" without -s is correct, the subjunctive after "recommended that".
+
+=== 98
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: C
+stem:
+**Convert the sentence provided below from its passive voice structure to an active voice structure:**
+The player is rumored to be considering early retirement after this season.
+A: The player considers retiring early after the season, as rumored.
+B: Early retirement is being rumored by the player.
+C: Rumor has it that the player is considering early retirement.
+D: It is rumored that the season caused early retirement.
+solution:
+"Is rumored" is passive; the active form makes "rumor" the subject: "Rumor has it that the player is considering early retirement." A turns the rumour into a fact and changes the tense, B is still passive and changes the meaning, and D changes the meaning altogether.
+
+=== 99
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: B
+stem:
+**Convert the sentence provided below from its passive voice structure to an active voice structure:**
+The evidence is believed to have been planted before the investigation began.
+A: The investigation believed that the evidence had been planted earlier.
+B: It is believed that someone planted the evidence before the investigation began.
+C: It is believed that the investigation planted the evidence.
+D: Someone had believed the evidence to be planted before the investigation.
+solution:
+The planting is the passive action with no named doer, so the active form supplies "someone": "someone planted the evidence before the investigation began", keeping "it is believed" and the time clause. A and C make the investigation the believer or the planter, and D changes the tense and makes "someone" the believer.
+
+=== 100
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: A
+stem:
+**A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.**
+She said, “I hope he will arrive on time.”
+A: She hoped he would arrive on time.
+B: She said that I hope he will arrive on time.
+C: She said that she hoped he arrived on time.
+D: She said that she hoped he will arrive on time.
+solution:
+In indirect speech after a past reporting verb, "I" becomes "she", "hope" becomes "hoped" and "will" becomes "would": She hoped he would arrive on time. B keeps "I" and the present tense, C changes "will arrive" to "arrived", and D leaves "will" unshifted.
+

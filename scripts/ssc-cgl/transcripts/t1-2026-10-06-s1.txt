@@ -1,0 +1,1762 @@
+SSC CGL 2026 Tier I, 6 October 2026, Shift 1. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Blood Relations
+subtopic: Spoken Relation Chains
+difficulty: EASY
+answer: C
+stem:
+Pointing to a girl, Rohan said, “She is the daughter of the only child of my father.” How is the girl related to Rohan?
+A: Sister
+B: Niece
+C: Daughter
+D: Cousin
+solution:
+The only child of Rohan's father is Rohan himself.
+
+So the girl is the daughter of Rohan.
+
+=== 2
+chapter: Syllogism
+subtopic: Two-Statement Syllogism
+difficulty: EASY
+answer: A
+stem:
+In question below, some statements are given followed by some conclusions. Taking the given statements to be true, decide which conclusion logically follows.
+
+**Statements:**
+All doctors are educated.
+All educated people read books.
+
+**Conclusions:**
+I. All doctors read books.
+II. Some educated people are doctors.
+III. All book readers are doctors.
+IV. Some doctors are not educated.
+A: Only I and II follow
+B: Only II follows
+C: Only III follows
+D: Only I and IV follow
+solution:
+All doctors are educated and all educated people read books, so all doctors read books: I follows.
+
+"All doctors are educated" converts to "Some educated people are doctors": II follows.
+
+Book readers may include people who are not doctors, so III does not follow, and IV contradicts the first statement.
+
+Only I and II follow.
+
+=== 3
+chapter: Series
+subtopic: Number Series
+difficulty: MODERATE
+answer: B
+stem:
+Find the missing number in the following series:
+11, 19, 59, 115, 347, ?
+A: 683
+B: 691
+C: 707
+D: 713
+solution:
+The terms alternate between "\(\times 2 - 3\)" and "\(\times 3 + 2\)":
+
+\(11 \times 2 - 3 = 19\), \(19 \times 3 + 2 = 59\), \(59 \times 2 - 3 = 115\), \(115 \times 3 + 2 = 347\).
+
+Next: \(347 \times 2 - 3 = 691\).
+
+=== 4
+chapter: Alphabet and Number Tests
+subtopic: Arranging Letters and Digits
+difficulty: EASY
+answer: B
+stem:
+How many letters will remain at the same position in the word ‘BALANCE’ when arranged alphabetically?
+A: 0
+B: 1
+C: 2
+D: 3
+solution:
+BALANCE: B A L A N C E.
+
+Alphabetical order: A A B C E L N.
+
+Comparing place by place, only the second letter (A) stays in the same position. So 1 letter.
+
+=== 5
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: MODERATE
+answer: C
+stem:
+**Answer the given question based on the given information:**
+1. P # Q means P is the son of Q.
+2. P & Q means P is the sister of Q.
+3. P ^ Q means P is the father of Q.
+Which of the following options shows the relation that X is the granddaughter of Z?
+A: X # Y ^ W ^ Z
+B: Y ^ W ^ Z # X
+C: X & Y # W # Z
+D: Z # Y ^ W ^ X
+solution:
+C: X & Y means X is the sister of Y; Y # W means Y is the son of W; W # Z means W is the son of Z.
+
+So X is a daughter of W, and W is the son of Z: X is the granddaughter of Z.
+
+A makes X a son (male), B makes X a parent of Z, and D makes X a grandchild of Y, not of Z.
+
+=== 6
+chapter: Blood Relations
+subtopic: Direct Relations
+difficulty: EASY
+answer: A
+stem:
+M is the husband of N. V is the daughter of M. L is the husband of V. K is the daughter of L. How is K related to N?
+A: Maternal Granddaughter
+B: Paternal Granddaughter
+C: Maternal Aunt
+D: Paternal Aunt
+solution:
+V is the daughter of M and N. K is the daughter of L and his wife V.
+
+So K is the daughter of N's daughter: N's maternal granddaughter.
+
+=== 7
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: D
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 5 | 3 | 4 | 64 |
+|---|---|---|---|
+| 6 | 2 | 5 | 65 |
+| 2 | 7 | 3 | ? |
+A: 63
+B: 57
+C: 71
+D: 45
+solution:
+In each row, the fourth number = product of the first three + the third number.
+
+Row 1: \(5 \times 3 \times 4 + 4 = 60 + 4 = 64\).
+
+Row 2: \(6 \times 2 \times 5 + 5 = 60 + 5 = 65\).
+
+Row 3: \(2 \times 7 \times 3 + 3 = 42 + 3 = 45\).
+
+=== 8
+chapter: Alphabet and Number Tests
+subtopic: Digit Operations
+difficulty: EASY
+answer: C
+stem:
+Roll numbers are assigned where the middle two digits are the product of the first and last digits. Identify the invalid entry.
+A: 3186
+B: 4205
+C: 2122
+D: 5306
+solution:
+3186: \(3 \times 6 = 18\), valid. 4205: \(4 \times 5 = 20\), valid. 5306: \(5 \times 6 = 30\), valid.
+
+2122: \(2 \times 2 = 4\), but the middle digits are 12. So 2122 is invalid.
+
+=== 9
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+HAB, LZF, PYJ, ?
+A: TXN
+B: TOX
+C: TVN
+D: TXM
+solution:
+First letters: H, L, P, T (+4 each time).
+
+Second letters: A, Z, Y, X (one back each time).
+
+Third letters: B, F, J, N (+4 each time).
+
+The next term is TXN.
+
+=== 10
+chapter: Classification
+subtopic: Number Pairs
+difficulty: EASY
+answer: B
+stem:
+Select the odd number pair from the given alternatives.
+A: 11, 132
+B: 24, 608
+C: 30, 930
+D: 27, 756
+solution:
+In each pair the second number is \(n \times (n + 1)\):
+
+\(11 \times 12 = 132\), \(30 \times 31 = 930\), \(27 \times 28 = 756\).
+
+But \(24 \times 25 = 600\), not 608. So the pair 24, 608 is the odd one.
+
+=== 11
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: C
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 42 | 44 | 38 |
+|---|---|---|
+| 28 | 55 | 23 |
+| 39 | ? | 37 |
+A: 11
+B: 33
+C: 22
+D: 44
+solution:
+In each row, the middle number = (first number - third number) \(\times 11\).
+
+Row 1: \((42 - 38) \times 11 = 4 \times 11 = 44\).
+
+Row 2: \((28 - 23) \times 11 = 5 \times 11 = 55\).
+
+Row 3: \((39 - 37) \times 11 = 2 \times 11 = 22\).
+
+=== 12
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: D
+stem:
+**Read the question carefully and choose the most appropriate option.**
+You are a municipal officer. Residents are protesting against the construction of a waste treatment plant near their locality because they fear health problems. The project is important for the city. What would you do?
+A: Start the construction immediately without informing the residents further.
+B: Cancel the project completely to avoid opposition from the residents.
+C: Request a transfer so that another officer handles the situation instead.
+D: Explain the safeguards involved and address the residents' concerns openly.
+solution:
+The project is needed and the residents' fear is about health, so the right step is to explain the safeguards and answer their concerns openly. This keeps the project going and wins the residents' trust.
+
+Starting without informing them (A) ignores their concerns, cancelling (B) gives up an important project, and seeking a transfer (C) avoids responsibility.
+
+=== 13
+chapter: Analogy
+subtopic: Letter, Word and Number Analogies
+difficulty: EASY
+answer: A
+stem:
+Choose the best alternative.
+
+A1 : B3 :: C5 : ?
+A: D7
+B: D6
+C: E7
+D: D8
+solution:
+The letter moves one place forward (A to B) and the number increases by 2 (1 to 3).
+
+So C5 becomes D7.
+
+=== 14
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: EASY
+answer: B
+stem:
+What should come in place of the question mark (?) in the following analogy?
+
+ABYZ : CDWX :: EFUV : ?
+A: SGHT
+B: GHST
+C: GHTU
+D: FGST
+solution:
+The first two letters move two places forward and the last two move two places back: A to C, B to D, Y to W, Z to X.
+
+EFUV: E to G, F to H, U to S, V to T, giving GHST.
+
+=== 15
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: A
+stem:
+In the given question, a few statements have been given followed by conclusions based on them. Consider the statements to be true and answer which of the given conclusions logically follow the statement.
+
+Statements
+1. No optimist ignores challenges.
+2. Some leaders are optimists.
+3. All those who ignore challenges fail.
+
+Conclusions
+I. Some leaders do not ignore challenges.
+II. Some leaders do not fail.
+III. No optimist fails.
+IV. Some optimists are leaders.
+A: Only I and IV follow
+B: Only I, II and IV follow
+C: Only I follows
+D: I, II, III and IV follow
+solution:
+Some leaders are optimists, and no optimist ignores challenges, so those leaders do not ignore challenges: I follows.
+
+"Some leaders are optimists" converts to "Some optimists are leaders": IV follows.
+
+The statements say only that those who ignore challenges fail; they say nothing about whether those who do not ignore challenges fail. So optimists (and those leaders) may or may not fail: II and III do not follow.
+
+Only I and IV follow.
+
+=== 16
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: C
+stem:
+In the given question, a few statements have been given followed by conclusions based on them. Consider the statements to be true and answer which of the given conclusions logically follow the statement.
+
+Statements
+1. No urban area lacks infrastructure.
+2. All developed zones are urban areas.
+3. Some industrial regions are developed zones.
+
+Conclusions
+I. No developed zone lacks infrastructure.
+II. Some industrial regions do not lack infrastructure.
+III. Some industrial regions are urban areas.
+IV. All industrial regions are developed zones.
+A: Only I, II and IV follow
+B: Only I and II follow
+C: Only I, II and III follow
+D: All four follow
+solution:
+All developed zones are urban areas and no urban area lacks infrastructure, so no developed zone lacks infrastructure: I follows.
+
+Some industrial regions are developed zones, which are all urban areas: III follows. Those industrial regions do not lack infrastructure: II follows.
+
+Only some industrial regions are developed zones, so IV does not follow.
+
+Only I, II and III follow.
+
+=== 17
+chapter: Mathematical Operations
+subtopic: Interchanging Two Signs
+difficulty: EASY
+answer: B
+stem:
+**Which two signs should be interchanged to make the given equation correct?**
+\(36 - 12 \times 6 \div 3 + 4 = 34\)
+A: \(-\) and \(+\)
+B: \(\times\) and \(\div\)
+C: \(\times\) and \(+\)
+D: \(\div\) and \(+\)
+solution:
+Interchanging \(\times\) and \(\div\): \(36 - 12 \div 6 \times 3 + 4 = 36 - 6 + 4 = 34\). Correct.
+
+Check the others: A gives \(36 + 24 - 4 = 56\); C gives \(36 - 12 + 6 \div 3 \times 4 = 32\); D gives \(36 - 72 + 0.75\). Only B works.
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+Due to travel restrictions imposed during the global health crisis, the team missed several important away fixtures, which affected their overall league performance.
+**Conclusions:**
+I. Travel restrictions had an impact on the team’s performance.
+II. The team would have definitely won the league without restrictions.
+A: Only Conclusion I follows
+B: Only Conclusion II follows
+C: Both Conclusions I and II follow
+D: Neither conclusion I nor II follows
+solution:
+The statement says the restrictions made the team miss fixtures, which affected its performance: I follows directly.
+
+Nothing says the team would surely have won the league; "definitely" goes beyond the statement, so II does not follow.
+
+=== 19
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: D
+stem:
+In the following question a statement is given followed by some assumptions. Read the assumptions carefully and choose the appropriate option.
+**Statement:**
+Before signing any agreement with a new supplier, please discuss it with the legal team.
+**Assumptions:**
+I. A legal issue may arise if the agreement is signed without discussion.
+II. It is important to avoid legal complications.
+A: Only I is implicit.
+B: Only II is implicit.
+C: Neither I nor II is implicit.
+D: Both I and II are implicit.
+solution:
+The advice to consult the legal team first assumes that signing without that discussion could lead to a legal problem (I), and that avoiding such legal complications matters (II).
+
+Both I and II are implicit.
+
+=== 20
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: C
+stem:
+If ‘♦’ means +, ‘△’ means -, ‘★’ means \(\times\), and ‘○’ means \(\div\), find (2 ★ 8) ♦ [(54 ○ 6) △ (1 ★ 4)] ★ 3.
+A: 12
+B: 18
+C: 31
+D: 36
+solution:
+Replacing the symbols: \((2 \times 8) + [(54 \div 6) - (1 \times 4)] \times 3\).
+
+\(= 16 + [9 - 4] \times 3 = 16 + 15 = 31\).
+
+=== 21
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: B
+stem:
+**Read the given conditions carefully and determine the appropriate outcome for the case provided. If any exception applies, identify the authority to whom the case should be referred.**
+**Criteria for Professional Pilot License Renewal:**
+(i) Must have a valid medical certificate.
+(ii) Must have 500+ flying hours.
+**Exceptions:**
+**Exception (A):** If flying hours are between 400–500 but the medical certificate is 'Class 1', refer the case to the Aviation Authority.
+**Exception (B):** If the candidate meets criteria (i) and (ii) but has a recorded flight safety violation in the last 2 years, refer the case to the Review Board.
+**Case:** The candidate has 450 flying hours and a 'Class 1' medical certificate.
+A: License renewal to be approved
+B: Case to be referred to the Aviation Authority
+C: License renewal to be rejected
+D: Case to be referred to the Review Board
+solution:
+With 450 flying hours the candidate fails criterion (ii), so the renewal cannot be approved directly.
+
+The hours lie between 400 and 500 and the medical certificate is 'Class 1', so Exception (A) applies: the case goes to the Aviation Authority.
+
+=== 22
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: B
+stem:
+**Select the option that is related to the third word in the same way as the second word is related to the first word.**
+Needle : Stitch :: Scythe : ?
+A: Dig
+B: Mow
+C: Prune
+D: Plant
+solution:
+A needle is used to stitch; a scythe is used to mow (cut grass or crops).
+
+=== 23
+chapter: Coding-Decoding
+subtopic: Letter Coding
+difficulty: MODERATE
+answer: C
+stem:
+In a specific letter-casing pattern, every alternate letter in the English alphabet, starting from B, is written in lowercase, while all other letters are written in uppercase (i.e., A, b, C, d, E, f, ...). Under this rule, how will the word 'SEPTEMBER' be written?
+A: SeptEMbEr
+B: SeptemBer
+C: SEptEMbEr
+D: SeptembeR
+solution:
+Letters at even alphabet positions (B, D, F, ...) are lowercase; letters at odd positions are uppercase.
+
+S (19) upper, E (5) upper, P (16) lower, T (20) lower, E upper, M (13) upper, B (2) lower, E upper, R (18) lower.
+
+So SEPTEMBER is written SEptEMbEr.
+
+=== 24
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: A
+stem:
+A competitive exam allows candidates with a recognized bachelor's degree scoring \(\ge 50\%\) (\(\ge 45\%\) for reserved category). The age limit is between 21–30 years, with a 5-year upper age relaxation for the reserved category. All eligibility is calculated as of August \(1^{st}\).
+
+Candidate Profile: Belongs to the reserved category, is exactly 34 years old on August \(1^{st}\), and secured \(48\%\) marks in their bachelor's degree.
+
+Determine the eligibility status.
+A: Eligible
+B: Not eligible — age exceeds limit
+C: Not eligible — marks below cutoff
+D: Not eligible on both counts
+solution:
+For the reserved category the upper age limit is \(30 + 5 = 35\) years, so 34 years is within the limit.
+
+The marks cutoff for the reserved category is \(45\%\), and the candidate has \(48\%\).
+
+Both conditions are met, so the candidate is eligible.
+
+=== 25
+chapter: Classification
+subtopic: Number Classification
+difficulty: EASY
+answer: D
+stem:
+Which fraction is different from the others?
+A: \(\frac{8}{12}\)
+B: \(\frac{10}{15}\)
+C: \(\frac{14}{21}\)
+D: \(\frac{16}{28}\)
+solution:
+\(\frac{8}{12} = \frac{10}{15} = \frac{14}{21} = \frac{2}{3}\).
+
+But \(\frac{16}{28} = \frac{4}{7}\). So \(\frac{16}{28}\) is different.
+
+=== 26
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Economic Indices and Reports
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following represents the most comprehensive institutional reform underpinning the “Resolving Insolvency” component in the Ease of Doing Business Index?
+A: Debt Recovery Tribunal Act, 1993
+B: SEBI (Listing Obligations) Regulations, 2015
+C: IBC (Insolvency and Bankruptcy Code), 2016
+D: SICA (Sick Industrial Companies Act), 1985
+solution:
+The Insolvency and Bankruptcy Code, 2016 replaced a patchwork of laws (SICA, the DRT Act, parts of the Companies Act) with one time-bound process run by resolution professionals, the NCLT and the IBBI. It is the reform credited with India's jump on the World Bank's "Resolving Insolvency" indicator (from 136th in 2017 to 52nd in 2020).
+
+The DRT Act and SICA were the older, piecemeal laws the IBC replaced or absorbed, and the SEBI listing regulations deal with disclosure by listed companies, not insolvency.
+
+=== 27
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Banks, Microfinance and Financial Inclusion
+difficulty: EASY
+answer: A
+stem:
+The "JAM Trinity" is often cited as a key strategy for direct benefit transfer in India. Which of the following correctly identifies the three pillars of this trinity?
+A: Jan Dhan accounts, Aadhaar cards, Mobile numbers
+B: Jan Dhan accounts, Aadhaar cards, MGNREGA job cards
+C: Jan Dhan accounts, Ayushman Bharat cards, Mobile numbers
+D: Jan Dhan accounts, Aadhaar cards, PAN cards
+solution:
+JAM stands for Jan Dhan (bank accounts), Aadhaar (unique identity) and Mobile (phone numbers). Linking the three lets subsidies and benefits go straight into the right person's bank account.
+
+=== 28
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: MODERATE
+answer: B
+stem:
+Which government scheme aims to provide social security and pension benefits to workers in the unorganized sector?
+A: Atal Pension Yojana (APY)
+B: Pradhan Mantri Shram Yogi Maandhan (PMSYM)
+C: National Pension System (NPS)
+D: Employees' Provident Fund Organisation (EPFO) schemes
+solution:
+Pradhan Mantri Shram Yogi Maan-dhan (2019) is the pension scheme made specifically for unorganised workers (street vendors, rickshaw pullers, domestic and agricultural workers and the like) aged 18 to 40 earning up to ₹15,000 a month: a matching contribution from the Centre and an assured pension of ₹3,000 a month after 60.
+
+Atal Pension Yojana is open to any citizen aged 18 to 40 with a bank account, NPS is a general pension system for all citizens, and EPFO schemes cover organised-sector employees.
+
+=== 29
+subject: Static GK
+chapter: Sports and Games
+subtopic: Sports Terms, Rules and Equipment
+difficulty: EASY
+answer: C
+stem:
+How many active players are there per team in a regulation water polo match?
+A: 5
+B: 6
+C: 7
+D: 8
+solution:
+A water polo team has seven players in the water at a time: six field players and one goalkeeper.
+
+=== 30
+subject: Static GK
+chapter: Sports and Games
+subtopic: Trophies, Tournaments and Venues
+difficulty: MODERATE
+answer: B
+stem:
+In which year did the National Games of India take place in Jharkhand?
+A: 2009
+B: 2011
+C: 2013
+D: 2015
+solution:
+The 34th National Games were held in Jharkhand (Ranchi, with Dhanbad and Jamshedpur) in February 2011. The 35th Games were held in Kerala in 2015.
+
+=== 31
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: C
+stem:
+Under the Bharatiya Sakshya Adhiniyam, which of the following is considered a primary source of evidence in the digital era?
+A: Printouts of WhatsApp chats without digital signature verification
+B: Newspaper reports about a digital crime
+C: Certified copies of electronic records with hash value authentication
+D: Oral confessions made to a police officer
+solution:
+The Bharatiya Sakshya Adhiniyam, 2023 treats electronic or digital records as primary evidence, and an electronic record is admitted on a certificate (Section 63) that carries its hash value, which proves the record has not been altered.
+
+An unverified printout is not authenticated, a newspaper report is hearsay, and a confession made to a police officer is not admissible against the accused at all.
+
+=== 32
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Civilian Awards and Honours
+difficulty: MODERATE
+answer: A
+stem:
+Which Indian President received the "Grand Order of the Chain of the Yellow Star" in 2023?
+A: Droupadi Murmu
+B: Ram Nath Kovind
+C: Dr. A. P. J. Abdul Kalam
+D: Pratibha Patil
+solution:
+The Grand Order of the Chain of the Yellow Star is Suriname's highest civilian honour. President Droupadi Murmu received it during her state visit to Suriname in June 2023. Kalam, Patil and Kovind had all left office by then.
+
+=== 33
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Constitutional Bodies and Offices
+difficulty: EASY
+answer: B
+stem:
+Who was the first Chairman of the Union Public Service Commission (UPSC)?
+A: Rose Millian Bathew
+B: Ross Barker
+C: Manoj Soni
+D: Preeti Sudan
+solution:
+The Public Service Commission was set up on 1 October 1926 with Sir Ross Barker as its first Chairman; it became the UPSC after 1950. Rose Millian Bathew (Kharbuli) was its first woman Chairperson, and Manoj Soni and Preeti Sudan are recent Chairpersons.
+
+=== 34
+subject: History
+chapter: Ancient India
+subtopic: Harappan and Indus Valley Civilization
+difficulty: MODERATE
+answer: B
+stem:
+Which among the following Harappan cities was divided into three parts, unlike other cities that are usually divided into two parts?
+A: Harappa
+B: Dholavira
+C: Mohenjo-Daro
+D: Lothal
+solution:
+Dholavira (Kachchh, Gujarat) was laid out in three parts: a citadel, a middle town and a lower town. Most Harappan cities, such as Harappa and Mohenjo-Daro, had two parts, a citadel and a lower town.
+
+=== 35
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Population and Census 2011
+difficulty: MODERATE
+answer: C
+stem:
+As per Census 2011, the concentration of Scheduled Caste population (going by percentage of Scheduled Caste population to total population of the state) is the highest in the state of:
+A: Uttar Pradesh
+B: Himachal Pradesh
+C: Punjab
+D: Haryana
+solution:
+Punjab has the highest share of Scheduled Castes in its population, about 31.9% in Census 2011. Himachal Pradesh (about 25.2%) is next among states. Uttar Pradesh has the largest SC population in absolute numbers (about 20.7%), and Haryana about 20.2%.
+
+=== 36
+subject: Static GK
+chapter: Sports and Games
+subtopic: Athletics, Swimming and Combat Sports
+difficulty: HARD
+answer: B
+stem:
+Consider the following statements about the grip and placement of the shot in the gliding technique in Shot Put:
+1) The shot is held primarily in the palm with fingers loosely wrapped around it.
+2) The shot is placed near the jaw bone, just below the ear and over the collar bone.
+3) Fingers are spread apart slightly with the thumb providing support while holding the shot.
+Which of the statements given above are **correct?**
+A: Only 1 and 2 are Correct
+B: Only 2 and 3 are Correct
+C: Only 1 and 3 are correct
+D: 1, 2 and 3 are Correct
+solution:
+In the shot put grip the shot rests on the base of the fingers, not in the palm, with the fingers slightly spread and the thumb supporting it from the side. So statement 1 is wrong and statement 3 is right.
+
+The shot is then pressed against the neck, under the jaw bone, just below the ear and above the collar bone, so statement 2 is right. Only 2 and 3 are correct.
+
+=== 37
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: MODERATE
+answer: C
+stem:
+What accurately describes the British policy and outcome regarding slavery in India up to 1843?
+A: The Company promptly abolished slavery under the 1811 law
+B: Slavery ended through mass resistance by Indian peasants
+C: Abolition came slowly through delayed legislation and limited enforcement
+D: Slavery was banned immediately after Britain's 1820 reforms
+solution:
+The Company moved cautiously: early regulations (such as the 1811 ban on importing slaves) touched only the slave trade, the Charter Act of 1833 asked for steps to end slavery, and slavery was abolished in India only by the Indian Slavery Act (Act V) of 1843, which was itself weakly enforced. So abolition came slowly, by delayed law and limited enforcement, not promptly, by peasant resistance, or straight after any 1820 reform.
+
+=== 38
+subject: History
+chapter: Ancient India
+subtopic: Post-Mauryan Kingdoms and the Sangam Age
+difficulty: EASY
+answer: A
+stem:
+Which of the following explains the meaning of the term “Sangam” in ancient South Indian history, as derived from Sanskrit?
+A: An association of poets
+B: A gathering of priests
+C: An assembly of warriors
+D: A collection of traders
+solution:
+Sangam (from Sanskrit sangha, an assembly or association) refers to the assemblies or academies of Tamil poets held at Madurai under Pandya patronage. The poetry they produced is the Sangam literature.
+
+=== 39
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: EASY
+answer: B
+stem:
+Article 54 of the Indian Constitution deals with the:
+A: Term of the President
+B: Election of the President
+C: Impeachment of the President
+D: Oath of the President
+solution:
+Article 54 provides for the election of the President by an electoral college of the elected members of both Houses of Parliament and of the State Legislative Assemblies. The term is Article 56, the oath Article 60 and impeachment Article 61.
+
+=== 40
+subject: Physics
+chapter: Work, Energy and Power
+subtopic: Work and Work Done
+difficulty: EASY
+answer: A
+stem:
+Which physical quantity is given by the product of force and the displacement in the direction of that force?
+A: Work
+B: Momentum
+C: Impulse
+D: Power
+solution:
+Work done = force \(\times\) displacement in the direction of the force (\(W = Fs\cos\theta\)). Momentum is mass times velocity, impulse is force times time, and power is work done per unit time.
+
+=== 41
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: India's Foreign Policy and Bilateral Relations
+difficulty: EASY
+answer: D
+stem:
+Which Indian initiative emphasizes maritime cooperation and security in the Indian Ocean Region?
+A: Operation Flood (OF)
+B: Act Far East (AFE)
+C: Look West Policy (LWP)
+D: Security and Growth for All in the Region (SAGAR)
+solution:
+SAGAR (Security and Growth for All in the Region), announced in 2015, is India's vision for maritime security and cooperation in the Indian Ocean Region; in 2025 it was widened into MAHASAGAR. Operation Flood was the dairy programme, and the other two are not India's Indian Ocean maritime initiatives.
+
+=== 42
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: C
+stem:
+A catches B committing simple theft of a bicycle. B begins running away without violence. A shoots and kills B solely to recover the bicycle. Which of the following is correct under the Bharatiya Nyaya Sanhita, 2023 in India?
+A: A is justified because private defence of property always includes killing a thief.
+B: A is justified because the theft had already occurred.
+C: A is not justified since the right didn’t extend to causing death here.
+D: A is justified because the property had not yet been recovered.
+solution:
+Under the BNS (Section 41) the right of private defence of property extends to causing death only against robbery, house-breaking by night, mischief by fire, or theft, mischief or house-trespass that causes reasonable fear of death or grievous hurt. A simple theft by a thief running away without violence is none of these, so the right extends only to harm short of death (Section 42). Killing B is not justified.
+
+=== 43
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Centre-State Finance and GST
+difficulty: EASY
+answer: C
+stem:
+Under which constitutional provision of the Constitution of India is the Goods and Services Tax (GST) Council established?
+A: Article 246A
+B: Article 269A
+C: Article 279A
+D: Article 280
+solution:
+Article 279A, added by the 101st Amendment (2016), provides for the GST Council. Article 246A gives Parliament and the states the power to levy GST, Article 269A covers GST on inter-state supply, and Article 280 is the Finance Commission.
+
+=== 44
+subject: Economics
+chapter: Indian Economy
+subtopic: International Trade and Finance
+difficulty: EASY
+answer: A
+stem:
+Which reform under globalisation reduces custom duties, quotas and quantitative restrictions to facilitate the free flow of goods and services?
+A: Trade liberalisation
+B: Industrial licensing
+C: Fiscal consolidation
+D: Financial regulation
+solution:
+Trade liberalisation removes barriers to imports and exports: it cuts customs duties (tariffs), and removes quotas and quantitative restrictions. Industrial licensing controls who may produce, fiscal consolidation cuts the fiscal deficit, and financial regulation governs banks and markets.
+
+=== 45
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Banking, RBI and Financial Institutions
+difficulty: MODERATE
+answer: B
+stem:
+Which committee was appointed in 1993 to examine insurance sector reforms following the 1991 economic reforms?
+A: Chelliah Committee
+B: Malhotra Committee
+C: Tandon Committee
+D: Rajan Committee
+solution:
+The R. N. Malhotra Committee was set up in 1993 to recommend reforms in the insurance sector; its 1994 report led to opening insurance to private companies and to the IRDA. The Chelliah Committee was on tax reforms, the Tandon Committee on bank lending (working capital), and the Rajan Committee on financial sector reforms (2008).
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Poverty, Unemployment and Human Development
+difficulty: EASY
+answer: C
+stem:
+In the capability approach to human development, the term “capabilities” primarily refers to:
+A: What nations can export and compete
+B: What governments can spend and provide
+C: What people can do and become
+D: What nations can achieve in military strength
+solution:
+In Amartya Sen's capability approach, capabilities are the real freedoms people have to do and to be what they value, that is, what people can do and become. Development means widening these capabilities, not just raising income.
+
+=== 47
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: MODERATE
+answer: B
+stem:
+Which institution was envisaged to play a greater role in the planning process under the Tenth Five-Year Plan to promote balanced development?
+A: Reserve Bank of India
+B: Panchayati Raj Institutions
+C: International Monetary Fund
+D: Central Public Sector Enterprises
+solution:
+The Tenth Plan (2002-07) stressed decentralised planning and gave Panchayati Raj Institutions a greater role in planning and carrying out development at the local level, for balanced, regionally even growth. The RBI, the IMF and CPSEs are not planning bodies at the grassroots.
+
+=== 48
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: EASY
+answer: B
+stem:
+Which field did the Hunter Commission examine?
+A: Judiciary
+B: Education
+C: Police reforms
+D: Agriculture
+solution:
+The Hunter Commission (1882), the Indian Education Commission under William Wilson Hunter, reviewed the working of Wood's Despatch and stressed primary and secondary education. (A separate Hunter Committee of 1919 inquired into the Jallianwala Bagh massacre, but none of the options fits that.)
+
+=== 49
+subject: Biology
+chapter: Cell Biology
+subtopic: Cell Division and DNA Replication
+difficulty: EASY
+answer: C
+stem:
+A single bacterial cell reproduces by binary fission, causing the number of cells to double every 20 minutes. How many bacterial cells will be present after 1 hour?
+A: 4 cells
+B: 6 cells
+C: 8 cells
+D: 16 cells
+solution:
+1 hour = 60 minutes = 3 doubling periods of 20 minutes.
+
+Cells = \(1 \times 2^3 = 8\).
+
+Check: 1, then 2 at 20 minutes, 4 at 40 minutes and 8 at 60 minutes.
+
+=== 50
+subject: Chemistry
+chapter: Chemical Reactions
+subtopic: Oxidation and Reduction
+difficulty: MODERATE
+answer: A
+stem:
+In a hydrogen–oxygen fuel cell, why are porous electrodes coated or impregnated with a catalyst primarily used?
+A: To provide large surface area and enhance reaction kinetics
+B: To increase mechanical strength of the electrodes
+C: To store hydrogen and oxygen inside the electrode permanently
+D: To prevent formation of water during the reaction
+solution:
+In the hydrogen-oxygen fuel cell, hydrogen and oxygen are bubbled through porous carbon electrodes impregnated with a catalyst (finely divided platinum or palladium). The pores give a large surface area where gas, electrolyte and electrode meet, and the catalyst speeds up the electrode reactions, so the cell runs at a useful rate. Water is the product the cell is meant to form, and the electrodes do not store the gases.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: A
+stem:
+A right prism has a triangular base with sides 3 cm, 4 cm, and 5 cm. If the height of the prism is 6 cm, what is its volume?
+A: 36 \(\text{cm}^3\)
+B: 48 \(\text{cm}^3\)
+C: 54 \(\text{cm}^3\)
+D: 60 \(\text{cm}^3\)
+solution:
+Since \(3^2 + 4^2 = 5^2\), the base is a right triangle with legs 3 cm and 4 cm, so its area is \(\frac{1}{2} \times 3 \times 4 = 6\ \text{cm}^2\).
+
+Volume \(= \text{base area} \times \text{height} = 6 \times 6 = 36\ \text{cm}^3\).
+
+Check by Heron: \(s = 6\), area \(= \sqrt{6 \times 3 \times 2 \times 1} = 6\ \text{cm}^2\).
+
+=== 52
+chapter: Surds, Indices and Simplification
+subtopic: Indices and Square Roots
+difficulty: EASY
+answer: D
+stem:
+Simplify: \(\sqrt{900} + \sqrt{0.0625} - \sqrt{16.81}\).
+A: 14.37
+B: 19.65
+C: 23.06
+D: 26.15
+solution:
+\(\sqrt{900} = 30\), \(\sqrt{0.0625} = 0.25\) and \(\sqrt{16.81} = 4.1\).
+
+Value \(= 30 + 0.25 - 4.1 = 26.15\).
+
+Check: \(0.25^2 = 0.0625\) and \(4.1^2 = 16.81\).
+
+=== 53
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: C
+stem:
+In \(\triangle\)ABC, the medians AD, BE, and CF intersect at the centroid G. If the length of median AD is 12 cm, what is the length of the segment GD?
+A: 1 cm
+B: 2.5 cm
+C: 4 cm
+D: 6.1 cm
+solution:
+The centroid divides each median in the ratio \(2 : 1\) from the vertex, so \(GD = \frac{1}{3} \times AD = \frac{12}{3} = 4\) cm.
+
+Check: \(AG = 8\) cm and \(AG : GD = 8 : 4 = 2 : 1\), with \(8 + 4 = 12\).
+
+=== 54
+chapter: Number System
+subtopic: Perfect Squares, Cubes and Difference of Squares
+difficulty: EASY
+answer: B
+stem:
+Find the smallest perfect square divisible by 10, 12, 15, and 18.
+A: 600
+B: 900
+C: 500
+D: 400
+solution:
+LCM of 10, 12, 15 and 18 \(= 2^2 \times 3^2 \times 5 = 180\).
+
+To make it a perfect square, the single 5 needs another 5: \(180 \times 5 = 900 = 30^2\).
+
+Check: \(900 \div 10 = 90\), \(900 \div 12 = 75\), \(900 \div 15 = 60\), \(900 \div 18 = 50\). Of the other options, 400 and 500 and 600 are not divisible by 18 (and 500, 600 are not squares).
+
+=== 55
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: B
+stem:
+Two individuals, A and B, share their profit in a ratio of 3:2. A third person, C, is given a one-fourth share of the profit and contributes ₹12,000 as his capital to the business. What is the capital contribution of B?
+A: ₹18,000
+B: ₹14,400
+C: ₹21,600
+D: ₹15,000
+solution:
+C takes \(\frac{1}{4}\) of the profit, so A and B share the other \(\frac{3}{4}\) in \(3 : 2\): A gets \(\frac{3}{4} \times \frac{3}{5} = \frac{9}{20}\) and B gets \(\frac{3}{4} \times \frac{2}{5} = \frac{6}{20}\), while C gets \(\frac{5}{20}\).
+
+With equal time, capital is in the ratio of profit shares, \(A : B : C = 9 : 6 : 5\).
+
+C's 5 parts = ₹12,000, so 1 part = ₹2,400 and B's capital \(= 6 \times 2,400 = 14,400\), that is ₹14,400.
+
+Check: total capital \(= 20 \times 2,400 = 48,000\) rupees, and C's \(12,000\) is \(\frac{1}{4}\) of it.
+
+=== 56
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: MODERATE
+answer: D
+stem:
+The amount of a sum at the end of the 1st year is ₹4,500 and at the end of the 2nd year is ₹4,950. Find its approximate principal.
+A: ₹3981
+B: ₹4001
+C: ₹3801
+D: ₹4091
+solution:
+At compound interest, the second year's interest \(4,950 - 4,500 = 450\) rupees is earned on ₹4,500, so the rate is \(\frac{450}{4500} \times 100 = 10\%\).
+
+Principal \(= \frac{4500}{1.1} \approx 4,090.9\), about ₹4091.
+
+Check: \(4091 \times 1.1 = 4500.1\) and \(4500.1 \times 1.1 \approx 4950\). (At simple interest the principal would be \(4500 - 450 = 4,050\) rupees, which is not an option, so compound interest is meant.)
+
+=== 57
+chapter: Mensuration 2D
+subtopic: Equal Perimeters and Re-bent Wires
+difficulty: MODERATE
+answer: D
+stem:
+A regular hexagon and a square having the same perimeter. If the area of the square is 196 \(\text{cm}^2\), find the exact area of the hexagon.
+A: \(\frac{203\sqrt{7}}{3}\) \(\text{cm}^2\)
+B: \(\frac{323\sqrt{3}}{5}\) \(\text{cm}^2\)
+C: \(\frac{210\sqrt{3}}{9}\) \(\text{cm}^2\)
+D: \(\frac{392\sqrt{3}}{3}\) \(\text{cm}^2\)
+solution:
+Side of the square \(= \sqrt{196} = 14\) cm, so the perimeter is 56 cm.
+
+Side of the hexagon \(= \frac{56}{6} = \frac{28}{3}\) cm.
+
+Area of a regular hexagon \(= \frac{3\sqrt{3}}{2}a^2 = \frac{3\sqrt{3}}{2} \times \frac{784}{9} = \frac{392\sqrt{3}}{3}\ \text{cm}^2\).
+
+Check: \(\frac{392 \times 1.732}{3} \approx 226.3\ \text{cm}^2\), more than the square's 196, as a hexagon with the same perimeter should be.
+
+=== 58
+chapter: Mensuration 2D
+subtopic: Inscribed and Circumscribed Figures
+difficulty: EASY
+answer: A
+stem:
+A circle has a radius of 7 cm, and a square is drawn around it such that the circle touches all four sides. Find the area of the square.
+A: 196 \(\text{cm}^2\)
+B: 126 \(\text{cm}^2\)
+C: 183 \(\text{cm}^2\)
+D: 191 \(\text{cm}^2\)
+solution:
+The side of the square equals the diameter of the circle, \(2 \times 7 = 14\) cm.
+
+Area \(= 14^2 = 196\ \text{cm}^2\).
+
+Check: area \(= 4r^2 = 4 \times 49 = 196\ \text{cm}^2\).
+
+=== 59
+chapter: Mensuration 2D
+subtopic: Sector Area
+difficulty: EASY
+answer: C
+stem:
+If the area of a quadrant of a circle is \(\frac{\pi}{16}\) \(\text{m}^2\), find the radius (in meters).
+A: \(\frac{1}{4}\) m
+B: 1 m
+C: \(\frac{1}{2}\) m
+D: 2 m
+solution:
+\(\frac{\pi r^2}{4} = \frac{\pi}{16}\), so \(r^2 = \frac{1}{4}\) and \(r = \frac{1}{2}\) m.
+
+Check: \(\frac{\pi}{4} \times \frac{1}{4} = \frac{\pi}{16}\).
+
+=== 60
+chapter: Mensuration 3D
+subtopic: Cones
+difficulty: EASY
+answer: A
+stem:
+A cone has a volume of \(192\pi\) \(\text{cm}^3\) and a height of 12 cm. Find the radius of its base.
+A: \(4\sqrt{3}\) cm
+B: \(2\sqrt{3}\) cm
+C: \(5\sqrt{3}\) cm
+D: \(6\sqrt{3}\) cm
+solution:
+\(\frac{1}{3}\pi r^2 \times 12 = 192\pi\), so \(4r^2 = 192\), \(r^2 = 48\) and \(r = 4\sqrt{3}\) cm.
+
+Check: \((4\sqrt{3})^2 = 48\) and \(\frac{1}{3} \times 48 \times 12 = 192\).
+
+=== 61
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: EASY
+answer: D
+stem:
+A shopkeeper makes 15% profit by selling a book at a certain price. If he charges ₹12 more, he would gain 20%. What was the original selling price of the book?
+A: ₹296
+B: ₹250
+C: ₹280
+D: ₹276
+solution:
+The extra ₹12 is \(20\% - 15\% = 5\%\) of the cost price, so CP \(= \frac{12}{0.05} = 240\) rupees.
+
+Original SP \(= 240 \times 1.15 = 276\) rupees.
+
+Check: \(276 + 12 = 288 = 240 \times 1.2\).
+
+=== 62
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: MODERATE
+answer: B
+stem:
+A shopkeeper marks up his goods by 60%. He sells 25% of the stock at the marked price, 50% of the stock at a 20% discount on the marked price, and the remaining stock at a 50% discount on the marked price. Find his overall profit percentage.
+A: 28%
+B: 24%
+C: 32%
+D: 45%
+solution:
+Take the cost of the whole stock as 100; the marked price is 160.
+
+Sales: 25% at 160 gives \(0.25 \times 160 = 40\); 50% at \(160 \times 0.8 = 128\) gives \(0.5 \times 128 = 64\); 25% at \(160 \times 0.5 = 80\) gives \(0.25 \times 80 = 20\).
+
+Total \(= 40 + 64 + 20 = 124\), a profit of 24%.
+
+Check: average selling factor \(= 0.25 \times 1 + 0.5 \times 0.8 + 0.25 \times 0.5 = 0.775\), and \(1.6 \times 0.775 = 1.24\).
+
+=== 63
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: MODERATE
+answer: D
+stem:
+The angles of elevation of the top of a tower from two points on the same line are \(45^\circ\) and \(60^\circ\). The points are 20 m apart. Find the approximate  height of the tower.
+A: 57.3 m
+B: 43.3 m
+C: 51.3 m
+D: 47.3 m
+solution:
+Let the height be h. The \(60^\circ\) point is \(\frac{h}{\sqrt{3}}\) from the foot and the \(45^\circ\) point is h from the foot, so \(h - \frac{h}{\sqrt{3}} = 20\).
+
+\(h = \frac{20\sqrt{3}}{\sqrt{3} - 1} = 10\sqrt{3}(\sqrt{3} + 1) = 30 + 10\sqrt{3} \approx 47.3\) m.
+
+Check: with \(h = 47.32\), the near point is \(47.32 \div 1.732 \approx 27.32\) m away, and \(47.32 - 27.32 = 20\) m.
+
+=== 64
+chapter: Lines, Angles and Polygons
+subtopic: Lines, Angles and Parallels
+difficulty: EASY
+answer: A
+stem:
+The measure of supplement of \(\angle\)p is \(60^\circ\) more than four times the measure of complement of \(\angle\)p. Find the sum in degree of the supplement and complement of \(\angle\)p.
+A: \(110^\circ\)
+B: \(170^\circ\)
+C: \(180^\circ\)
+D: \(140^\circ\)
+solution:
+\(180 - p = 4(90 - p) + 60 = 420 - 4p\), so \(3p = 240\) and \(p = 80^\circ\).
+
+Supplement \(= 100^\circ\), complement \(= 10^\circ\); sum \(= 110^\circ\).
+
+Check: \(4 \times 10 + 60 = 100\). Also, the sum is always \(270^\circ - 2p = 270 - 160 = 110^\circ\).
+
+=== 65
+chapter: Trigonometric Ratios and Identities
+subtopic: Power Identities and Given Sums
+difficulty: MODERATE
+answer: B
+stem:
+If \(\sin A - \cos A = \frac{\sqrt{2}}{2}\) and angle A lies in the first quadrant, find the value of \(\sin A + \cos A\).
+A: \(\frac{\sqrt{3}}{2}\)
+B: \(\frac{\sqrt{6}}{2}\)
+C: 1
+D: \(\frac{\sqrt{2}}{2}\)
+solution:
+Squaring: \(1 - 2\sin A\cos A = \frac{1}{2}\), so \(2\sin A\cos A = \frac{1}{2}\).
+
+\((\sin A + \cos A)^2 = 1 + \frac{1}{2} = \frac{3}{2}\); in the first quadrant the sum is positive, so \(\sin A + \cos A = \sqrt{\frac{3}{2}} = \frac{\sqrt{6}}{2}\).
+
+Check: \((\sin A + \cos A)^2 + (\sin A - \cos A)^2 = 2\): \(\frac{6}{4} + \frac{2}{4} = 2\).
+
+=== 66
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: B
+stem:
+What is the value of \(\frac{5\text{cosec}^2 30^\circ - 3\cot^2 30^\circ + 16\cos^4 45^\circ}{2\sqrt{3}\tan 60^\circ + 4\sin^2 60^\circ}\)?
+A: 1
+B: \(\frac{5}{3}\)
+C: \(\frac{1}{2}\)
+D: 0
+solution:
+Numerator: \(5 \times 4 - 3 \times 3 + 16 \times \frac{1}{4} = 20 - 9 + 4 = 15\).
+
+Denominator: \(2\sqrt{3} \times \sqrt{3} + 4 \times \frac{3}{4} = 6 + 3 = 9\).
+
+Value \(= \frac{15}{9} = \frac{5}{3}\).
+
+Check: \(\cos^4 45^\circ = (\frac{1}{\sqrt{2}})^4 = \frac{1}{4}\) and \(\sin^2 60^\circ = \frac{3}{4}\).
+
+=== 67
+chapter: Mensuration 3D
+subtopic: Melting and Recasting
+difficulty: EASY
+answer: B
+stem:
+Three solid metallic spheres of radii 4 cm, 3 cm, and 5 cm are melted to form a single large sphere. What is the radius of the new sphere?
+A: 3 cm
+B: 6 cm
+C: 8 cm
+D: 9 cm
+solution:
+Volumes add, so \(R^3 = 4^3 + 3^3 + 5^3 = 64 + 27 + 125 = 216\) and \(R = 6\) cm.
+
+Check: \(6^3 = 216\).
+
+=== 68
+chapter: Triangles
+subtopic: Similar Triangles
+difficulty: EASY
+answer: C
+stem:
+Triangles XYZ and PQR are similar. In \(\Delta\)XYZ, the side lengths are XY = 10 cm, YZ = 15 cm, and ZX = 20 cm. If the ratio of the areas of \(\Delta\)XYZ and \(\Delta\)PQR is 25: 36, what is the length of side QR in \(\Delta\)PQR?
+A: 12 cm
+B: 14 cm
+C: 18 cm
+D: 20 cm
+solution:
+Sides are in the ratio of the square roots of the areas: \(5 : 6\).
+
+QR corresponds to YZ, so \(QR = 15 \times \frac{6}{5} = 18\) cm.
+
+Check: \((\frac{15}{18})^2 = \frac{25}{36}\).
+
+=== 69
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: EASY
+answer: C
+stem:
+A cooperative housing society borrowed ₹4,50,000 to repair its buildings. The society paid back ₹6,12,000 after 9 years. Find the rate of simple interest and determine how much interest was paid every year.
+A: Rate of Simple Interest = 5% per annum; Interest paid every year = ₹21,000
+B: Rate of Simple Interest = 2% per annum; Interest paid every year = ₹19,000
+C: Rate of Simple Interest = 4% per annum; Interest paid every year = ₹18,000
+D: Rate of Simple Interest = 3% per annum; Interest paid every year = ₹17,000
+solution:
+Total interest \(= 6,12,000 - 4,50,000 = 1,62,000\) rupees, so each year \(= \frac{1,62,000}{9} = 18,000\) rupees.
+
+Rate \(= \frac{18,000}{4,50,000} \times 100 = 4\%\) per annum.
+
+Check: \(\frac{4,50,000 \times 4 \times 9}{100} = 1,62,000\).
+
+=== 70
+chapter: Time and Work
+subtopic: Work Rates
+difficulty: HARD
+answer: A
+stem:
+An expert potter can craft a batch of pottery in 24 hours, while his apprentice can do the same in 40 hours. They receive a large high-profile order of a batch from the owner of a hotel and decide to work on it together. However, a strict quality inspector is sent by the hotel owner at the exact end of every 4-hour joint shift. The inspector rejects exactly 20% of the pottery completed during those specific 4-hour shifts due to minor imperfections. Any final remaining items needed after the last shift are crafted under direct guidance with 0% defects. How many total hours will it take them to complete the order successfully?
+A: 18.2 hrs
+B: 17.4 hrs
+C: 16.8 hrs
+D: 15.5 hrs
+solution:
+Together they make \(\frac{1}{24} + \frac{1}{40} = \frac{5 + 3}{120} = \frac{1}{15}\) of the batch an hour.
+
+One 4-hour shift makes \(\frac{4}{15}\); 80% passes, so each shift adds \(\frac{4}{15} \times \frac{4}{5} = \frac{16}{75}\).
+
+After 4 shifts (16 hours): \(\frac{64}{75}\) done; a fifth shift would overshoot (\(\frac{80}{75}\)), so the rest is finished with no defects.
+
+Remaining \(\frac{11}{75}\) at \(\frac{1}{15}\) an hour takes \(\frac{11}{75} \times 15 = 2.2\) hours. Total \(= 16 + 2.2 = 18.2\) hours.
+
+Check in units: take the batch as 75 pieces; together they make 5 an hour, 20 a shift, 16 accepted. 4 shifts give 64, and the last 11 take \(11 \div 5 = 2.2\) hours.
+
+=== 71
+chapter: Time and Work
+subtopic: Workers Joining and Leaving
+difficulty: MODERATE
+answer: C
+stem:
+A team of linguists is translating the text on an ancient monolith. Linguist A and linguist B working together can translate it in 12 days, linguist B and linguist C working together can do it in 15 days, while A and C working together can do it in 20 days. All three of them work together on the monolith for 6 days. Then, A and B are relocated to another site. How many more days will be required by C to finish the remaining task alone?
+A: 20 days
+B: 22 days
+C: 24 days
+D: 25 days
+solution:
+Take the work as 60 units: \(A + B = 5\), \(B + C = 4\), \(A + C = 3\) units a day.
+
+Adding: \(2(A + B + C) = 12\), so \(A + B + C = 6\) and \(C = 6 - 5 = 1\) unit a day.
+
+In 6 days all three do 36 units; the remaining 24 units take C \(24 \div 1 = 24\) days.
+
+Check: \(A = 6 - 4 = 2\), \(B = 6 - 3 = 3\), \(C = 1\): \(A + B = 5\), \(B + C = 4\), \(A + C = 3\).
+
+=== 72
+chapter: Trigonometric Ratios and Identities
+subtopic: Complementary and Allied Angles
+difficulty: EASY
+answer: A
+stem:
+Evaluate: \(\frac{\sin 35^\circ}{\cos 55^\circ}\)
+A: 1
+B: 0
+C: \(-1\)
+D: 2
+solution:
+\(\cos 55^\circ = \cos(90^\circ - 35^\circ) = \sin 35^\circ\), so the ratio is 1.
+
+Check: \(\sin 35^\circ \approx 0.5736\) and \(\cos 55^\circ \approx 0.5736\).
+
+=== 73
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: D
+stem:
+Evaluate the following numerical expression using an appropriate algebraic identity:
+
+\(\frac{5.37 \times 5.37 - 4.63 \times 4.63}{0.74}\)
+A: 1
+B: 7.3
+C: 4.6
+D: 10
+solution:
+\(a^2 - b^2 = (a + b)(a - b)\) with \(a = 5.37\), \(b = 4.63\): \(a + b = 10\) and \(a - b = 0.74\).
+
+Value \(= \frac{10 \times 0.74}{0.74} = 10\).
+
+Check: \(5.37^2 = 28.8369\), \(4.63^2 = 21.4369\), difference \(7.4\), and \(7.4 \div 0.74 = 10\).
+
+=== 74
+chapter: Algebraic Identities and Simplification
+subtopic: Cubes of a Binomial
+difficulty: EASY
+answer: B
+stem:
+If \(a + b = 18\) and \(ab = 46\), compute \(a^3 + b^3\).
+A: 2484
+B: 3348
+C: 4328
+D: 5832
+solution:
+\(a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 18^3 - 3 \times 46 \times 18 = 5832 - 2484 = 3348\).
+
+Check: \(a^3 + b^3 = (a + b)(a^2 - ab + b^2)\), where \(a^2 + b^2 = 324 - 92 = 232\); \(18 \times (232 - 46) = 18 \times 186 = 3348\).
+
+=== 75
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: MODERATE
+answer: C
+stem:
+Simplify the following expression completely:
+
+\(\frac{3}{\sqrt{5} + \sqrt{2}} + \frac{2}{\sqrt{5} - \sqrt{2}}\)
+A: \(\frac{5\sqrt{5} + \sqrt{2}}{3}\)
+B: \(\frac{\sqrt{5} - 5\sqrt{2}}{3}\)
+C: \(\frac{5\sqrt{5} - \sqrt{2}}{3}\)
+D: \(\frac{5}{2\sqrt{5}}\)
+solution:
+\((\sqrt{5} + \sqrt{2})(\sqrt{5} - \sqrt{2}) = 3\), so \(\frac{3}{\sqrt{5} + \sqrt{2}} = \sqrt{5} - \sqrt{2}\) and \(\frac{2}{\sqrt{5} - \sqrt{2}} = \frac{2(\sqrt{5} + \sqrt{2})}{3}\).
+
+Sum \(= \frac{3\sqrt{5} - 3\sqrt{2} + 2\sqrt{5} + 2\sqrt{2}}{3} = \frac{5\sqrt{5} - \sqrt{2}}{3}\).
+
+Check numerically: \(\frac{3}{3.650} + \frac{2}{0.822} \approx 0.822 + 2.433 = 3.255\), and \(\frac{5 \times 2.236 - 1.414}{3} \approx 3.255\).
+
+=== 76
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: C
+blind: B
+note: our blind answer took the polite question; the textbook rule reads "asked me to + verb" as the report of an imperative, so the direct form is "Tell me ...". The bank carries SSC's answer
+stem:
+Choose the accurate direct speech version of the following sentence.
+
+She asked me to tell her the location of the guest house.
+A: She said, "I was wondering if you could possibly tell me the location of the guest house?"
+B: She asked, “Could you tell me the location of the guest house?”
+C: She said, "Tell me the location of the guest house."
+D: She asked, "Could you possibly tell me the location of the guest house?"
+solution:
+In indirect speech an imperative ("Tell me ...") is reported with "asked/told + object + to + verb". So "She asked me to tell her the location of the guest house" goes back to the imperative: She said, "Tell me the location of the guest house." A, B and D turn it into questions ("Could you ...", "I was wondering if ..."), which would be reported with "asked if I could ...", not "asked me to tell her".
+
+=== 77
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: B
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+The recent advancements in space exploration
+P. and paving the way for future Mars colonization
+Q. unlocking new possibilities for interplanetary travel,
+R. have been driven by international collaborations,
+S. focused on developing sustainable lunar habitats
+A: PSQR
+B: RQSP
+C: SRPQ
+D: QPSR
+solution:
+The subject "The recent advancements in space exploration" needs its verb first: R "have been driven by international collaborations,". The advancements are then described by two participle phrases: Q "unlocking new possibilities for interplanetary travel," and the S-P pair "focused on developing sustainable lunar habitats and paving the way for future Mars colonization", where "and" in P joins it to S. So RQSP. Every other option starts with a part that cannot follow the subject directly.
+
+=== 78
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: EASY
+answer: A
+stem:
+Choose the correct phrase for the word highlighted in bold.
+
+"He expects his subordinates to be always **at his beck and call**"?
+A: To be constantly available to obey orders
+B: To challenge authority frequently
+C: To work only when convenient
+D: To ignore requests deliberately
+solution:
+"At someone's beck and call" means always ready to do whatever that person asks, so A. The other options describe the opposite (B, D) or only partial availability (C).
+
+=== 79
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: MODERATE
+answer: B
+stem:
+Fill in the blank with an appropriate phrasal verb.
+
+Despite initial enthusiasm, investors began to _______ when the project’s viability was questioned.
+A: backwash
+B: backpedal
+C: backlash
+D: backburn
+solution:
+"Backpedal" means to retreat from an earlier position or commitment, which is what investors do once doubts arise after "initial enthusiasm". "Backwash" is the water pushed back by a wave, "backlash" is a strong negative reaction (a noun that does not fit "began to ___" here), and "backburn" is a controlled fire set against a wildfire.
+
+=== 80
+chapter: Spotting Errors
+subtopic: Articles, Determiners and Comparison
+difficulty: EASY
+answer: B
+stem:
+Identify the error in the sentence.
+
+She’s reading an Times of India editorial.
+A: India
+B: an
+C: editorial
+D: reading
+solution:
+"An" is used before a vowel sound; "Times" begins with the consonant sound /t/, so the article must be "a": "She’s reading a Times of India editorial." The error is "an".
+
+=== 81
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: C
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. However, rising ocean temperatures and acidification are causing coral bleaching, threatening reef survival.
+2. Corals have a symbiotic relationship with algae, which provide them with nutrients and vibrant colors.
+3. When stressed by environmental changes, corals expel the algae, leading to their pale, bleached appearance.
+4. Coral reefs are among the most biodiverse ecosystems, providing habitat for thousands of marine species.
+5. Scientists are exploring conservation strategies, including artificial reefs and selective breeding of heat-resistant coral species.
+A: 2-3-1-4-5
+B: 3-1-4-2-5
+C: 4-2-1-3-5
+D: 5-4-1-3-2
+solution:
+Sentence 4 introduces coral reefs. Sentence 2 describes their relationship with algae, 1 turns with "However" to the threat of bleaching, 3 explains how bleaching happens (corals expel the algae), and 5 closes with the conservation response. So 4-2-1-3-5.
+
+=== 82
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: EASY
+answer: B
+stem:
+Improve the sentence by choosing the correct degree of comparison that replaces the word highlighted in bold.
+
+This road is **narrow** than the one we took yesterday.
+A: more narrower
+B: narrower
+C: most narrow
+D: narrowest
+solution:
+"Than" calls for the comparative degree. "Narrow" forms it with "-er": "narrower". A doubles the comparative, and C and D are superlatives.
+
+=== 83
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: A
+stem:
+Select the most appropriate antonym of the given word. **Zealous**
+A: Apathetic
+B: Ardent
+C: Fervent
+D: Eager
+solution:
+"Zealous" means full of eager enthusiasm. Its opposite is "apathetic" (showing no interest or concern). Ardent, fervent and eager are all synonyms.
+
+=== 84
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom:
+**Give someone the slip**
+A: To insult someone subtly
+B: To evade or escape from someone unnoticed
+C: To forgive after insult
+D: To follow and copy someone
+solution:
+To "give someone the slip" is to get away from someone who is following or watching you, without their noticing. So B.
+
+=== 85
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Spot the **correct spelling** of a word meaning "gold or silver in bulk form".
+A: Bullian
+B: Bullon
+C: Bullion
+D: Bulyon
+solution:
+Gold or silver in bulk (bars or ingots) is "bullion", spelt b-u-l-l-i-o-n. The others are misspellings.
+
+=== 86
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: B
+stem:
+Choose the correct **one-word substitute** for: 'A false name used by an author.'
+A: Acronym
+B: Pseudonym
+C: Homonym
+D: Patronym
+solution:
+A false name used by an author is a "pseudonym" (pen name). An acronym is a word formed from initials, a homonym a word with the same spelling or sound but a different meaning, and a patronym a name derived from the father's name.
+
+=== 87
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: MODERATE
+answer: C
+stem:
+Choose the correct **one-word substitute** for: 'Excessively idealistic; impractical.'
+A: Visionary
+B: Pragmatic
+C: Quixotic
+D: Dogmatic
+solution:
+"Quixotic" (from Don Quixote) means exceedingly idealistic and unrealistic or impractical. "Pragmatic" is the opposite, "dogmatic" means rigidly insisting on one's beliefs, and "visionary" means imaginative about the future without the sense of impracticality the definition requires.
+
+=== 88
+chapter: Grammar
+subtopic: Discourse Markers and Connectors
+difficulty: EASY
+answer: A
+stem:
+**Select the correct option:**
+The document was classified; ___, it could not be circulated publicly.
+A: therefore
+B: however
+C: nonetheless
+D: otherwise
+solution:
+Not being circulated publicly is the result of being classified, so the connector shows cause and effect: "therefore". "However" and "nonetheless" signal contrast, and "otherwise" would mean the opposite condition.
+
+=== 89
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: MODERATE
+answer: A
+stem:
+**Find the part of the sentence that contains an error:**
+She wore a stunning red silk long scarf (1) that complemented her traditional attire (2) during the award ceremony (3) at the convention centre. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+Adjectives before a noun follow the order opinion, size, colour, material: "a stunning long red silk scarf". Part (1) puts the size word "long" after the colour and material, so the error is in (1). The other parts are correct.
+
+=== 90
+chapter: Spotting Errors
+subtopic: Connectors and Word Order
+difficulty: MODERATE
+answer: C
+stem:
+**Find the part of the sentence that contains an error:**
+It seems as though the department is reluctant (1)/ not because of the cost implications, (2)/ but because that it might signal (3)/ a policy shift they are not ready to make. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+"Because" is itself a conjunction and takes a clause directly; "because that" is wrong. Part (3) should read "but because it might signal", matching the "not because of ... but because ..." pattern. So the error is in (3).
+
+=== 91
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: D
+stem:
+**Change the following from active to passive:**
+They will have been scrutinizing the proposal all afternoon.
+A: The proposal will have scrutinized all afternoon.
+B: The proposal will have had been been scrutinized all afternoon.
+C: The proposal will have be being scrutinized all afternoon.
+D: The proposal will have been being scrutinized all afternoon.
+solution:
+The active verb is future perfect continuous ("will have been scrutinizing"). Its passive keeps "will have been" and adds "being" + past participle: "will have been being scrutinized". A is active in form, and B and C are ungrammatical verb strings.
+
+=== 92
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: C
+stem:
+**Change the following from active to passive:**
+Legal advisors urged the firm to amend the draft immediately.
+A: It was urged that the firm amend the draft immediately.
+B: The draft was urged by legal advisors to be amended.
+C: The firm was urged by legal advisors to amend the draft immediately.
+D: Legal advice was urging amendment of the draft.
+solution:
+The object of "urged" is "the firm", so it becomes the subject: "The firm was urged by legal advisors to amend the draft immediately." A drops the agent, B makes "the draft" the one urged, and D changes the subject and the tense; B and D also lose "immediately".
+
+=== 93
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: A
+stem:
+**A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.**
+She said that she had hardly begun the speech when the microphone failed.
+A: “Hardly had I begun the speech when the microphone failed,” she said.
+B: “I hardly began the speech when the microphone failed,” she said.
+C: “The microphone failed as I started speaking,” she said.
+D: “The microphone failed just after I began,” she said.
+solution:
+The "hardly ... when" construction takes the past perfect ("had begun"), and when "hardly" opens the clause the verb inverts: "Hardly had I begun the speech when the microphone failed." The reported "had hardly begun" stays past perfect because of this construction. B uses the simple past with "hardly ... when", and C and D paraphrase rather than give her words.
+
+=== 94
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: EASY
+answer: C
+stem:
+**Choose the most appropriate synonym of the underlined word.**
+
+The app’s interface is \(\underline{\textbf{concise}}\) and user-friendly.
+A: Lengthy
+B: Detailed
+C: Brief
+D: Confusing
+solution:
+"Concise" means brief and to the point, without unnecessary detail. So "brief". "Lengthy" and "detailed" are near opposites, and "confusing" is unrelated.
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: A
+stem:
+**In the following question, the first and last parts of the sentence (1 and 6) are given. The rest of the sentence is split into four parts and named P, Q, R, and S. These four parts are not given in their proper order. Read the sentence and find out which of the four combinations is correct.**
+
+**1. Not only did**
+P. the socio-economic conditions
+Q. but it also highlighted
+R. the revolution improve
+S. of the working class
+**6. the inherent flaws of the monarchy.**
+A: RPSQ
+B: SQRP
+C: RQSP
+D: PQRS
+solution:
+"Not only did" needs its subject and base verb: R "the revolution improve". Its object follows: P "the socio-economic conditions" S "of the working class". Then Q "but it also highlighted" leads into 6 "the inherent flaws of the monarchy". So RPSQ.
+
+=== 96
+chapter: Reading Comprehension
+subtopic: RC: Finding the Fact
+difficulty: EASY
+answer: D
+context:
+Read the following passage carefully and answer the questions that follow.
+
+Few people truly understand the hidden life of the street. Even when we enter it, we often fail to recognise the unique individuals who belong to it—the wanderers and nomads who have preserved their secrets through generations. We understand even less about the street at night, when it resembles a great house whose doors are locked.
+Charles Dickens, however, understood the street deeply. He seemed to possess the key to its hidden world. The street lamps were his stars, and the ordinary person on the street was his hero. He could reveal its innermost character and enter its secret passages, lined with houses and roofed with stars.
+Facts that are merely observed do not remain permanently fixed in memory. To remember a place forever, one must experience it completely and become so deeply absorbed in it that one temporarily forgets oneself as a separate observer.
+For Dickens, the streets remained deeply romantic because they were associated with the powerful experiences and tragedies of his youth. They were also filled with memories of sunsets that could never return. This emotional connection explains the unusual realism with which he brought the dark and ordinary corners of London to life. In his descriptions, even minor details—a window, a railing or the keyhole of a door—acquire an intense and lifelike vitality. Through his imagination, ordinary objects appear more vivid and real than they normally do.
+stem:
+According to the passage, what distinguished Dickens’s understanding of the street?
+A: He studied the architectural features of London in great detail.
+B: He viewed the street mainly as a setting for dramatic events.
+C: He observed street life from a safe and emotional distance.
+D: He understood the hidden life and character of the street deeply.
+solution:
+Against the "few people" who understand the hidden life of the street, the passage says "Charles Dickens, however, understood the street deeply", possessing "the key to its hidden world" and able to "reveal its innermost character". That is D. The passage says nothing of architecture (A) or dramatic events (B), and C contradicts its point that he was absorbed, not distant.
+
+=== 97
+chapter: Reading Comprehension
+subtopic: Meaning of a Phrase or Image
+difficulty: MODERATE
+answer: C
+context_from: 96
+stem:
+What does the comparison of the street at night to “a great house whose doors are locked” suggest?
+A: The street becomes physically inaccessible after sunset.
+B: The buildings appear safer and more impressive at night.
+C: The hidden life of the street becomes mysterious and difficult to understand.
+D: The residents deliberately prevent strangers from entering the street.
+solution:
+The image follows "We understand even less about the street at night": a house with locked doors keeps what is inside hidden, so the street's hidden life at night is even harder to understand. That is C. The image is figurative, not about physical access (A) or residents shutting people out (D), and nothing suggests safety or grandeur (B).
+
+=== 98
+chapter: Reading Comprehension
+subtopic: RC: Finding the Fact
+difficulty: EASY
+answer: D
+context_from: 96
+stem:
+According to the author, how can a person remember a place permanently?
+A: By recording all its visible features accurately.
+B: By visiting it repeatedly at different times of the day.
+C: By comparing it with other familiar surroundings.
+D: By becoming completely absorbed in the experience of the place.
+solution:
+"To remember a place forever, one must experience it completely and become so deeply absorbed in it that one temporarily forgets oneself as a separate observer." That is D. A is ruled out by "Facts that are merely observed do not remain permanently fixed in memory", and B and C are not mentioned.
+
+=== 99
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: A
+context_from: 96
+stem:
+What is implied by the association of the streets with the powerful experiences and tragedies of Dickens’s youth?
+A: Dickens’s emotional experiences gave the streets lasting personal and romantic significance.
+B: The streets were decorated with colours commonly associated with youthful celebrations.
+C: Dickens regarded the streets as symbols of political and social decline.
+D: The appearance of the streets changed mainly because of the setting sun.
+solution:
+"For Dickens, the streets remained deeply romantic because they were associated with the powerful experiences and tragedies of his youth", and the passage calls this an "emotional connection". So his experiences gave the streets lasting personal, romantic meaning: A. Decorations (B), political decline (C) and the setting sun changing their appearance (D) are not in the passage; the sunsets are memories, not a physical change.
+
+=== 100
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: MODERATE
+answer: B
+context_from: 96
+stem:
+Which statement best explains the unusual realism in Dickens’s descriptions?
+A: He exaggerated the unpleasant features of London to criticise society.
+B: He gave ordinary physical details an intense and lifelike vitality.
+C: He replaced realistic locations with imaginary and mysterious landscapes.
+D: He focused only on factual accuracy and avoided emotional associations.
+solution:
+The passage ties his "unusual realism" to his description of the city: even minor details such as a window, a railing or a keyhole "acquire an intense and lifelike vitality", so ordinary objects "appear more vivid and real than they normally do". That is B. D contradicts the "emotional connection" the passage gives as the source of that realism, and A and C have no support.
+
