@@ -99,6 +99,7 @@ describe.skipIf(!HAS_ENV)("question_page_pool", () => {
           p_subtopic_id: null,
           p_pyq_note: null,
           p_ids: null,
+          p_chapter_id: null,
           ...args,
         })
         .range(from, to)
@@ -135,6 +136,10 @@ describe.skipIf(!HAS_ENV)("question_page_pool", () => {
       );
     }
     expect((await pool({ p_ids: [q.id] })).map((r) => r.id)).toEqual([q.id]);
+    // 0306: the chapter page's "more questions" list.
+    expect((await pool({ p_chapter_id: q.chapter_id })).map((r) => r.id).sort()).toEqual(
+      expected(1, null, (r) => r.chapter_id === q.chapter_id)
+    );
   });
 
   it("carries the fields the lists need, the stem cut to 400 characters", async () => {
