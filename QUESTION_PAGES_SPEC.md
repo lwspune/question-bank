@@ -2,6 +2,8 @@
 
 Written 2026-12-01. **Owner decision the same day: build a pilot, but only AFTER the Cloudflare move ([CLOUDFLARE_MOVE_SPEC.md](CLOUDFLARE_MOVE_SPEC.md)). The move is the priority.** Nothing here has been built. When the move is done, turn section 6 into a full plan (route, data, tests, success rule) and get the owner's OK before writing code.
 
+**Section 8, wrong-option reasons (owner, 2026-12-01), runs on its own clock:** the DATA work may start now, alongside the move; the code (table, surfaces) comes later, after a plan and the owner's OK.
+
 ## 1. Where the idea came from
 
 PYQBox (pyqbox.com, domain registered 2026-08-16, AdSense-funded, nothing for sale) puts every past-year question on its own indexable page, for example `/jee/main/physics/semiconductors/identify-the-logic-operation-performed-by-the-given-8b5c6cd8/`. Each page:
@@ -110,7 +112,8 @@ Collecting answers one page at a time is slow and costly, so it is no real threa
   | Similar questions below | members of the repeat group, linking to their own pages; with no group, "More from this subtopic", labelled that way | as "asked n times" | | |
   | Chapter weightage | `marksPerPaper` (`lib/guide/marks.ts`): "about X marks a paper (Y%)", over the exam's own sittings; board exams use each question's printed marks | all | all | all |
   | Subtopic weightage | the same, **only when the subtopic has 10+ questions** (owner, 2026-12-01); below that, name and link the subtopic only | | | |
-  | Common traps (proposed, awaiting the owner's OK) | the `traps` of the concept(s) the question is tagged with (`question_concept_tags`), at most 2, linking to that notes concept | 1,662 tagged | 7,899 | 9,588 |
+  | Why each wrong option is tempting (owner, 2026-12-01) | the per-option reasons of section 8; plus "Most students who miss this pick B" once 5+ wrong picks agree | built over time (section 8) | | |
+  | Fallback: common traps | only when section 8 has no reasons for the question: the `traps` of its tagged concept(s) (`question_concept_tags`), at most 2, linking to that notes concept. **Launch condition:** read 50 random pilot pages; ship if 10% or fewer traps miss their question, else run a per-question "does this trap apply?" check first | 1,662 tagged | 7,899 | 9,588 |
 
   \*Mock answers alone reach 5 on 38 / 76 / 94 of these. 0304's pooled count (bank, board, drill, circles) is higher, but most pages will start without the line.
 
@@ -149,3 +152,80 @@ group by 1 order by 2 desc;
 ```
 
 Staff accounts were not excluded in these counts. Exclude them (`platform_admins`, `org_members`) when the readout needs to be exact.
+
+## 8. Wrong-option reasons: why a student picks each wrong option
+
+**Owner decision, 2026-12-01:** build, for every MCQ, a short reason for each WRONG option: the mistake or confusion that leads a student to it. This is a data asset built over months, and the owner sees it as our moat. Concept traps (section 6) are only the fallback while a question has no reasons. **Data work may start now, alongside the Cloudflare move; coding comes later**, after a plan and the owner's OK.
+
+### 8.1 Why it is hard to copy
+
+A question, its answer and its solution can be scraped (PYQBox, Allen) or solved by ChatGPT. Two things here cannot be copied:
+
+1. **Each reason is checked against the key.** For a numerical question, "this mistake gives exactly B" can be recomputed.
+2. **Our own pick data.** Every wrong pick is recorded: mocks in `attempt_answers.selected_label`, bank/board/drill in `user_activity` (`kind='answer_wrong'`, `metadata.chose`). Measured 2026-12-01: **39,014 wrong picks over 17,500 questions; 1,742 questions have 5+; the top 5,000 questions carry 61% of all wrong picks.** So we can say "most students who miss this pick B" only where it is true, and spend the work where students actually go wrong.
+
+### 8.2 Where students see it
+
+1. **First surface (owner, 2026-12-01): right after a wrong answer in `/browse` and drill.** "You picked B. Students who pick B usually ..." This is immediate feedback on the exact mistake (engagement gate: immediate feedback, deliberate practice). It does not wait for question pages or the move.
+2. **The question page:** the reason for every wrong option, after the solution (section 6).
+3. Later: mock review, and V (which can quote the reason for the option the student chose).
+
+Never during a running mock. A question with no reasons shows nothing new on the answer surfaces; on the question page it falls back to concept traps.
+
+### 8.3 Data model (sketch, to become a migration in the coding plan)
+
+A new table, one row per (question, wrong option), separate from `options` (the `exam_twins` pattern: provenance and review run on each row):
+
+- `question_id`, `option_label`;
+- `reason` (the student-facing sentence) or **`no_common_reason = true`** (filler option: nothing is shown);
+- `mistake_kind`: calculation slip · sign or units · misread the question · partial answer (stopped one step early) · mixed-up fact or term · rule misapplied · other;
+- `checked_how` (recomputed · fact checked · both passes agreed · settled by hand), `review_run`, `created_at`;
+- **`content_hash` of the question when the reason was written.** If the question is later corrected, the hashes differ and the reason hides until it is re-checked.
+
+Database rules: the label must be a WRONG option of that question (trigger, like `exam_twins_guard`); a length cap; the 0280 method-notes CHECK (no "verified by", no "the solver"); service-role writes only; read only where the question is PUBLIC. Numeric and written questions have no options and are out of scope (numeric could later get "common wrong numbers").
+
+**Until the table exists**, settled batches are committed as data files, `scripts/option-reasons/batches/<batch>.json`, one entry per (question_id, label, content_hash, reason | no_common_reason, mistake_kind, checked_how). The later commit script loads them, so nothing settled is lost and nothing is re-done.
+
+### 8.4 Writing rules
+
+- **Never invent a reason.** If no real mistake or confusion leads to the option, record `no_common_reason`. A plausible story that is wrong is worse than nothing ("no wrong suggestions").
+- Simple English, one or two sentences, about 200 characters at most. Name the mistake, not the student: "Forgetting to square the 2 gives 6, which is B."
+- No method notes, no em dashes, LaTeX only inside `\( \)`.
+- The pick-share line ("Most students who miss this pick B") only at 5+ wrong picks, and only when one option has clearly the most.
+
+### 8.5 How reasons are written and checked
+
+- **Agents may be used (owner, 2026-12-01)**, the way ingestion uses them: at most 3 running at once; each takes one slice and writes a DRAFT file; agents never write to the database or touch git, and the checker never sees the writer's draft.
+- **Two blind passes.** A writer drafts a reason per wrong option; a checker, working blind, decides independently which mistake leads to each option. The main session compares the two, settles every disagreement and spot-checks agreed rows, as with `exam_twins`.
+- **Check by subject:**
+  - Maths, Physics, Chemistry numericals: the named mistake must REPRODUCE that option. Recompute it; if it does not land exactly on the option, the reason fails.
+  - GK, Biology, Polity, Geography, English: the reason states what the wrong option really is or what it is confused with, checked as a fact.
+- **Key audit as a side effect.** Explaining why each option is wrong re-checks the key. A wrong key found is fixed in place with the lane's hash builder; anything unsure goes to `scripts/visuals/NEEDS_OWNER.md`.
+
+### 8.6 Order of work
+
+1. **Calibration batch:** the ~200 most-missed questions (query below), across subjects. The owner reads about 30 and sets tone, length and the quality bar. Measure: writer/checker agreement, the share of `no_common_reason`, wrong keys found, and questions an hour, so the rest can be sized.
+2. **By real wrong picks:** the 1,742 questions with 5+ wrong picks, then down the list (top 5,000 = 61% of wrong picks).
+3. **The question-page pilot pool:** JEE Mains, MH HSC 12 board PYQs, the SSC CGL slice.
+4. Then the rest of the bank, exam by exam, by traffic.
+
+### 8.7 How to know it works (for the coding plan)
+
+On the `/browse` and drill surface: among students shown a reason, the miss rate when they meet the same question or the same concept again within 14 days, against a matched control (the method of the `repeat-line` experiment). Register it in `src/lib/growth/registry.ts` when it ships.
+
+### 8.8 Picking the questions
+
+Most-missed questions, both pick sources (re-run before each batch; restrict to PUBLIC MCQs when building it):
+
+```sql
+with picks as (
+  select aa.question_id qid, aa.selected_label lab from attempt_answers aa
+   join options o on o.question_id = aa.question_id and o.label::text = aa.selected_label and not o.is_correct
+  union all
+  select ua.ref_id::uuid, ua.metadata->>'chose' from user_activity ua
+   where ua.kind = 'answer_wrong' and ua.metadata ? 'chose')
+select qid, count(*) wrong_picks, mode() within group (order by lab) top_wrong
+from picks group by qid order by wrong_picks desc limit 200;
+```
+
+Staff picks are included; exclude `platform_admins` and `org_members` users when the counts must be exact.
