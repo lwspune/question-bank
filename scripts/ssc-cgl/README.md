@@ -375,6 +375,11 @@ anywhere (`is_prepp`), so the 2025 days read byte-for-byte as before (checked on
   extra "cell" (Q4 read 6 cells). SSC's own pictures are under 1000 px, so anything 1200 px or
   wider is dropped. The watermark is its own layer: the question pictures are clean.
 - **Q100's key column is 65 pt wide** ("Q.No: 100"), past the 62 pt band; Prepp allows 70.
+- **Figures** come from SSC's own image objects, as for the TCS print (`figures.ts` accepts the
+  2025 render since 2026-12-01, `figuresFromImageObjects`): run `figures.ts <shiftId>` after the
+  transcript is settled, then look at a contact sheet of `figures/<shiftId>/`. A 2026 stem is one
+  picture holding the sentence AND the figure, so stemTrim does real work here (14 of 15 trimmed
+  on 30 Sep S3, all clean).
 - **A passage set's copies are not byte-identical** (each stem is one picture, passage and
   question together): compare pixel ROWS from the top, as above.
 
@@ -453,7 +458,5 @@ npx tsx scripts/ssc-cgl/hi-commit.ts <shiftId> [--apply]   # DRY RUN by default
 
 ## Not built yet
 
-- **Figures for the 2025 render.** The TCS lane attaches figures (above); a 2025 question is
-  all pictures, so its figures would need cropping from the render. None was needed so far.
 - **Hindi for 2023 and 2024, and Hindi solutions.** The TCS sheets print Hindi too, in a
   text layer.

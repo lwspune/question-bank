@@ -1,5 +1,5 @@
 /**
- * Figures for SSC CGL rows (TCS shifts): which of SSC's own image objects a transcript's
+ * Figures for SSC CGL rows (TCS shifts and the 2025 render): which of SSC's own image objects a transcript's
  * `figure:` line stands for, and how a figure row is hashed and stored.
  *
  *   npx tsx scripts/ssc-cgl/figures.ts <shiftId>     # writes figures/<shiftId>/qNNN[-X].png
@@ -35,6 +35,16 @@ export function figureAwareHash(textHash: string, figures: Buffer[]): string {
   const h = createHash("sha256").update(textHash);
   for (const f of figures) h.update("\n").update(createHash("sha256").update(f).digest("hex"));
   return h.digest("hex");
+}
+
+/**
+ * Which prints carry each question as SSC's own image objects, so a figure is one of them:
+ * the TCS print ("tcs") and the 2025 render (no format; CGL 2026 as Prepp prints it too).
+ * The challenge-module scans and the raster print are page pictures, cropped by their own
+ * scripts (challenge_figures.py, raster_figures.py).
+ */
+export function figuresFromImageObjects(format: string | undefined): boolean {
+  return format === undefined || format === "tcs";
 }
 
 export function optionTextForBank(text: string): string {
@@ -104,7 +114,7 @@ async function main() {
   };
   const shift = requireShift(process.argv[2]);
   const sheetFile = JSON.parse(readFileSync(join(OUT, shift.id, "questions.json"), "utf8"));
-  if (sheetFile.format !== "tcs") throw new Error(`${shift.id} is not a TCS shift; its figures are not built from image objects`);
+  if (!figuresFromImageObjects(sheetFile.format)) throw new Error(`${shift.id} is a "${sheetFile.format}" print; its figures are not built from image objects`);
   const byNumber = new Map<number, SheetQ>(sheetFile.questions.map((q: SheetQ) => [q.number, q]));
   const transcript = parseTranscript(readFileSync(join(TRANSCRIPTS, `${shift.id}.txt`), "utf8"));
   const dir = join(FIGURES, shift.id);
