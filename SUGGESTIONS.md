@@ -160,6 +160,28 @@ Standing list of **new learnings that may apply to EXISTING/shipped work** — s
 
 **Status: owner decided 2026-12-01 to pilot it once the Cloudflare move is done (the move is the priority).** The full analysis, evidence, risks and pilot sketch are in **[QUESTION_PAGES_SPEC.md](QUESTION_PAGES_SPEC.md)**. Seen on PYQBox (competitors watch list): every PYQ on its own indexable page with the stem as its title. Measured the same day: 897 of about 1,430 ChatGPT signups in 28 days landed on `/questions` chapter pages, always the chapter and never a question in it, so we do not compete for a pasted question at all today. Pilot: Maharashtra HSC 12 board PYQs with solutions (2,131) plus a slice of SSC CGL, answer and solution shown openly, Bing first, 4 weeks. **When the move is done:** turn the spec's section 6 into a plan and ask the owner.
 
+### Exams and years PYQBox has that we do not (ingestion candidates; not started)
+
+**Owner 2026-12-01: "we can use them as source".** Only as a MAP, not as a source. Under the 2026-10-13 rule a transcribed copy is never a source (only BITSAT and FMGE are exceptions), and PYQBox is a transcription with its own solutions. Use its list to see which papers exist and which years we lack, then ingest each from the exam body's own paper and key (or a re-host of the original print, as with SSC). Their counts are their claims as of 2026-12-01; ours are PUBLIC pyq rows the same day.
+
+| Gap | PYQBox | Us | Original source to look for |
+|---|---|---|---|
+| **JEE Advanced** (new exam for us) | 2,418 q, 2006-2026 | none | the organising IIT's papers and keys; check jeeadv.ac.in's archive first (not checked yet) |
+| **GATE Mechanical, Civil, Electronics, Electrical, Data Science & AI** (new branches) | ME 4,879 · CE 4,822 · EC 4,332 · EE 3,785 · DA 325 | CS only | the organising IIT's papers and final keys (the same lane as GATE CS, `scripts/gate/`) |
+| **GATE CS earlier years** | 4,056 q, 1994-2026 | 390 q, 2024-2026 | Wave 2 (2012-2023) is already parked in `scripts/gate/`; 1994-2011 have no official online copy that we know of |
+| **SSC MTS** (new) | 4,781 q, 2017-2026 | none | already #1 on our ingestion list (MTS & Havaldar 2025, TCS response sheets) |
+| **SSC GD Constable** (new) | 3,951 q, 2019-2025 | none | already #2 on our list (2025 final key); Hindi-heavy |
+| **SSC Stenographer** (new) | 9,561 q, 2011-2025 | none | was judged "small pool" on our list; their 9,561 says the papers can be found, so re-check |
+| **SSC CGL Tier I earlier years** | 11,951 q, 2014-2025 | 11,234 q, 2023-2025 | 2022 sheets are built but not ingested; 2014-2021 need re-hosted response sheets |
+| **SSC CHSL earlier years** | 9,190 q, 2015-2025 | 2,385 q, 2024-2025 | re-hosted response sheets |
+| **SSC CPO earlier years** | 9,649 q, 2011-2025 | 3,195 q, 2024-2025 | re-hosted response sheets |
+| **JEE Main missing years** | 14,436 q, 2010-2026 | 10,502 q; have 2012-14, 2017, 2019-26 | 2010-2011 (AIEEE), 2015, 2016, 2018 missing; whether NTA or CBSE (which ran AIEEE and JEE Main to 2018) still host those papers is not checked |
+| **NEET earlier years** | 6,284 q, 2002-2026 | 1,539 q, 2021-2026 | 2002-2020 (AIPMT and NEET); official copies not checked yet |
+
+**Not gaps:** IISER IAT (we have 539 q, 2017-2026, more than their 480); NExT (their 1,863 are cases they wrote for an exam not yet held, not past papers).
+
+**Ordering:** the owner's 2026-11-15 rule is traffic first: big pools from official sources. CTET is already next (2026-11-28). Of this list, JEE Advanced and the NEET back years fit our JEE/NEET audience and have official papers. The GATE branches reuse the GATE CS lane. The SSC back years depend on finding re-hosted originals.
+
 ## 2026-11-25
 
 ### Learn: record how far a student got through a lesson's slides (BUILT 2026-11-25, branch feat/learn-visit)
