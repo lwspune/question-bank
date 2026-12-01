@@ -53,6 +53,7 @@ import { canonicalFor } from "@/lib/sites/intl";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
 import { chipLabel } from "@/lib/links/chipLabel";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
+import { questionPageLinks } from "@/lib/questionPages/query";
 
 
 /** Rebuilt daily; new chapters appear without a deploy. */
@@ -209,6 +210,8 @@ export default async function ChapterQuestionsPage(props: Params) {
   ]);
   // Each question's source pill opens the paper it came from.
   const paperLinks = await getPaperLinksForQuestions(createSupabaseAnonClient(), questions.rows);
+  // Each pilot question links its own page (QUESTION_PAGES_SPEC.md): decided from these rows, no read.
+  const pageLinks = questionPageLinks(questions.rows, landingHref(landing));
 
   // The quotable header: every line is a fact the bank can back, and a line
   // the bank cannot back is null and simply not rendered.
@@ -341,6 +344,7 @@ export default async function ChapterQuestionsPage(props: Params) {
               includeExam={false}
               breadcrumbFixed={{ subject: true, chapter: true }}
               paperLinks={paperLinks}
+              pageLinks={pageLinks}
             />
           )}
         </div>

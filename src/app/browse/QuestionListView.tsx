@@ -25,6 +25,8 @@ type Props = {
   /** question id -> the full past paper it came from (lib/questions/paperLinks);
    *  that question's source pill opens it. */
   paperLinks?: Map<string, string>;
+  /** question id -> its own page (the question-page pilot, lib/questionPages); the card links it. */
+  pageLinks?: Map<string, string>;
   /** Surface the exam name in each card's breadcrumb. Pass true when no exam filter is set. */
   includeExam: boolean;
   /** Levels every card on this page shares (the chapter on a chapter page, the
@@ -71,6 +73,7 @@ export default function QuestionListView({
   resourcesById,
   itemStats,
   paperLinks,
+  pageLinks,
   hideCart = false,
   teachNotesHref = null,
 }: Props) {
@@ -104,6 +107,7 @@ export default function QuestionListView({
             teachNotesHref={teachNotesHref}
             itemStats={itemStats?.get(group.question.id)}
             paperHref={paperLinks?.get(group.question.id)}
+            pageHref={pageLinks?.get(group.question.id)}
             hideCart={hideCart}
           />
         </li>
@@ -131,6 +135,7 @@ export default function QuestionListView({
                   teachNotesHref={teachNotesHref}
                   itemStats={itemStats?.get(q.id)}
                   paperHref={paperLinks?.get(q.id)}
+                  pageHref={pageLinks?.get(q.id)}
                   hideCart={hideCart}
                 />
               </li>
