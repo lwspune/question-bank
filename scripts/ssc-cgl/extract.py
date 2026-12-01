@@ -17,6 +17,15 @@ Judgement lives in lib.ts (tested). This only measures:
           (18/19 Sep at 842 pt wide with the edge at x=78-82, 16 Sep at 1224 pt with it
           at x=104).
   marker  "Q.No: n", "PART-X (...)" and the "(Shift-n)" header, with page + y.
+
+Prepp's print (CGL 2026, one file per shift) is the same SSC sheet drawn by another
+printer: its rules are grey (PREPP_RULES), its Q100 key column is 65 pt wide, and it lays
+DECORATION images over the page (a shadow frame round each question, 2370 px; a diagonal
+logo, 3906 px; a header logo, 1490 px). SSC's own images are screen resolution (under
+1000 px), so anything DECORATION_PX wide or more, or with an upside-down or wider-than-page
+box, is never read as part of a question. These rules apply ONLY to a Prepp file (one with
+no tan BORDER drawn anywhere, see is_prepp): grey is also SSC's "not answered" fill, and
+widening the key band changed 16 and 18 Sep 2025's cells when it was tried on every file.
 """
 import json
 import os
@@ -26,12 +35,18 @@ import sys
 import fitz  # PyMuPDF
 
 BORDER = (0.83, 0.79, 0.71)
+PREPP_RULES = {(0.17, 0.17, 0.17), (0.5, 0.5, 0.5)}
+DECORATION_PX = 1200
+# Set once per file by main(): the AglaSem print keeps exactly its old reading.
+BORDERS = {BORDER}
+X1_MAX_PREPP = 70.0  # Prepp's Q100 key column is 65 pt wide
+PREPP = False
 WHITE = (1.0, 1.0, 1.0)
 FILLS = {(0.0, 0.5, 0.0): "G", (1.0, 1.0, 0.0): "Y", (1.0, 0.0, 0.0): "R", (0.5, 0.5, 0.5): "N"}
 # Bands relative to the table edge L (see table_edge). Measured: x0 within L-4..L+6, the
 # column's right edge 36..62 pt to the right of L.
 X0_BAND = (-4.0, 6.0)
-X1_BAND = (20.0, 62.0)  # key cell widths seen: 41-53 pt, 35 pt (23 Sep 2025), 24 pt (24 Sep landscape)
+X1_BAND = (20.0, 62.0)  # key cell widths seen: 41-53 pt, 35 pt (23 Sep 2025), 24 pt (24 Sep landscape); Prepp: X1_MAX_PREPP
 COLUMN_GAP = 200.0  # BORDER x0s further apart than this are separate columns
 LABEL_BAND = 10.0  # a "Q.No: n" label starts within this many points of L
 Q_RE = re.compile(r"Q\.No:\s*(\d+)")
@@ -46,14 +61,14 @@ def rgb(c):
 def table_edge(page):
     """x of the page's leftmost border rule: where every question table starts. None on a
     page with no table (the cover)."""
-    xs = [dr["rect"].x0 for dr in page.get_drawings() if rgb(dr.get("fill")) == BORDER]
+    xs = [dr["rect"].x0 for dr in page.get_drawings() if rgb(dr.get("fill")) in BORDERS]
     return min(xs) if xs else None
 
 
 def table_edges(page):
     """x of each column's table edge, left to right. One on a normal page; two on a 24 Sep
     2025 Shift 1 page, which prints two A4 pages side by side on one landscape sheet."""
-    xs = sorted(dr["rect"].x0 for dr in page.get_drawings() if rgb(dr.get("fill")) == BORDER)
+    xs = sorted(dr["rect"].x0 for dr in page.get_drawings() if rgb(dr.get("fill")) in BORDERS)
     if not xs:
         return []
     if page.rect.width <= page.rect.height:
@@ -66,13 +81,27 @@ def table_edges(page):
 
 
 def in_left_column(r, edge):
-    return edge + X0_BAND[0] <= r.x0 <= edge + X0_BAND[1] and edge + X1_BAND[0] <= r.x1 <= edge + X1_BAND[1]
+    x1_max = X1_MAX_PREPP if PREPP else X1_BAND[1]
+    return edge + X0_BAND[0] <= r.x0 <= edge + X0_BAND[1] and edge + X1_BAND[0] <= r.x1 <= edge + x1_max
+
+
+def is_prepp(doc):
+    """Prepp's print: no page draws AglaSem's tan BORDER (every AglaSem file does)."""
+    return not any(rgb(dr.get("fill")) == BORDER for page in doc for dr in page.get_drawings())
+
+
+def is_decoration(block, page):
+    if not PREPP:
+        return False
+    x0, y0, x1, y1 = block["bbox"]
+    return block["width"] >= DECORATION_PX or y1 <= y0 or x1 - x0 > page.rect.width
 
 
 def page_images(page, pno, img_dir):
-    """Every image block on the page, saved as PNG, with its bbox."""
+    """Every image block on the page, saved as PNG, with its bbox. Decoration (see the
+    module note) is left out, so it can never become a cell."""
     out = []
-    blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 1]
+    blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 1 and not is_decoration(b, page)]
     for i, b in enumerate(blocks):
         name = f"p{pno:03d}_{i:02d}.png"
         path = os.path.join(img_dir, name)
@@ -96,7 +125,7 @@ def cells_of(page, pno, images, edge, right=float("inf")):
         if not in_left_column(r, edge):
             continue
         f = rgb(dr.get("fill"))
-        if f == BORDER and r.height < 1.5:
+        if f in BORDERS and r.height < 1.5:
             ys += [r.y0, r.y1]
         elif f == WHITE and r.height > 6:
             boxes += [r.y0, r.y1]
@@ -162,6 +191,9 @@ def main():
     img_dir = os.path.join(out_dir, "img")
     os.makedirs(img_dir, exist_ok=True)
     doc = fitz.open(pdf)
+    global PREPP, BORDERS
+    PREPP = is_prepp(doc)
+    BORDERS = {BORDER} | PREPP_RULES if PREPP else {BORDER}
     cells, markers = [], []
     for pno, page in enumerate(doc):
         if not first - 1 <= pno <= last - 1:
@@ -185,7 +217,7 @@ def main():
         json.dump({"pdf": os.path.basename(pdf), "pages": doc.page_count, "cells": cells, "markers": markers}, f, indent=1)
     shifts = sorted({m["shift"] for m in markers if m["kind"] == "shift"})
     qs = sum(1 for m in markers if m["kind"] == "q")
-    print(f"{day}: {doc.page_count} pages, shifts {shifts}, {qs} question labels, {len(cells)} cells -> {out_dir}")
+    print(f"{day}: {'Prepp print, ' if PREPP else ''}{doc.page_count} pages, shifts {shifts}, {qs} question labels, {len(cells)} cells -> {out_dir}")
 
 
 if __name__ == "__main__":

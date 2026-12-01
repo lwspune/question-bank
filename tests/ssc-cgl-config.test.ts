@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG, DAYS, EXAMS, LAYOUTS, SECTION_SUBJECTS, SHIFTS, SUBJECTS, layoutOf, sectionSubjects, shiftSections, subjectFor, tcsFiles, tierOf } from "../scripts/ssc-cgl/config";
+import { CATALOG, DAYS, EXAMS, LAYOUTS, SECTION_SUBJECTS, SHIFTS, SUBJECTS, layoutOf, sectionSubjects, shiftSections, subjectFor, renderFiles, tcsFiles, tierOf } from "../scripts/ssc-cgl/config";
 
 describe("SSC CGL sections and subjects", () => {
   it("maps each Tier I part to its subjects, General Awareness split CDS-style plus Static GK", () => {
@@ -114,6 +114,46 @@ describe("SSC CGL 2022 Tier I (one TCS file per shift)", () => {
     const f = tcsFiles().find((x) => x.dir === "t1-2022-12-08-s2");
     expect(f).toMatchObject({ shift: 2, file: d.shiftFiles![2].file });
     expect(SHIFTS["t1-2022-12-08-s4"]).toMatchObject({ sourceFile: "SSC_CGL_T1_2022-12-08_S4", pyqNote: "Tier I, 8 Dec 2022, Shift 4" });
+  });
+});
+
+describe("SSC CGL 2026 Tier I (Prepp's print, one file per shift)", () => {
+  const days2026 = Object.keys(DAYS).filter((d) => d.startsWith("t1-2026-"));
+
+  it("registers the 10 days SSC's own sheet exists for, 29 shifts in all (30 Sep has no Shift 1 anywhere)", () => {
+    expect(days2026.sort()).toEqual(
+      ["09-30", "10-01", "10-05", "10-06", "10-07", "10-13", "10-14", "10-15", "10-16", "10-22"].map((d) => `t1-2026-${d}`)
+    );
+    expect(Object.keys(SHIFTS).filter((s) => s.startsWith("t1-2026-")).length).toBe(29);
+    expect(DAYS["t1-2026-09-30"].present).toEqual([2, 3]);
+    expect(Object.keys(SHIFTS)).not.toContain("t1-2026-09-30-s1");
+  });
+
+  it("leaves out the days Prepp hosts only as its own TYPED copy (not a source)", () => {
+    for (const d of ["10-08", "10-09", "10-10", "10-12", "10-23", "10-24", "10-27", "10-28"]) expect(DAYS[`t1-2026-${d}`]).toBeUndefined();
+  });
+
+  it("reads each day as the 2025 render (extract.py + assemble.ts), one file per shift, on the provisional key", () => {
+    const d = DAYS["t1-2026-10-14"];
+    expect(d).toMatchObject({ tier: 1, date: "2026-10-14", shifts: 3, provisionalKey: true });
+    expect(d.format).toBeUndefined();
+    expect(Object.keys(d.shiftFiles ?? {})).toEqual(["1", "2", "3"]);
+    expect(d.shiftFiles![2].file).toMatch(/2026_Tier1.SSC_CGL_2026_Tier1_14Oct_S2_Prepp\.pdf$/);
+    expect(d.shiftFiles![2].url).toMatch(/^https:\/\/cdn-images\.prepp\.in\/.*-oct-14-2026-shift-2-\d+\.pdf$/);
+    expect(DAYS["t1-2026-09-30"].shiftFiles![3].url).toMatch(/-sep-30-2026-shift-3-\d+\.pdf$/);
+    // extract.py runs once per FILE: a per-shift day reads into out/<day>-s<n>/, a 2025 day file into out/<day>/
+    expect(renderFiles("t1-2026-09-30")).toEqual([
+      { dir: "t1-2026-09-30-s2", file: DAYS["t1-2026-09-30"].shiftFiles![2].file, shift: 2 },
+      { dir: "t1-2026-09-30-s3", file: DAYS["t1-2026-09-30"].shiftFiles![3].file, shift: 3 },
+    ]);
+    expect(renderFiles("t1-2025-09-18")).toEqual([{ dir: "t1-2025-09-18", file: DAYS["t1-2025-09-18"].file }]);
+    expect(() => renderFiles("t1-2024-09-10")).toThrow(/tcs/);
+    expect(SHIFTS["t1-2026-10-14-s2"]).toMatchObject({
+      sourceFile: "SSC_CGL_T1_2026-10-14_S2",
+      pyqYear: 2026,
+      pyqMonth: "October",
+      pyqNote: "Tier I, 14 Oct 2026, Shift 2",
+    });
   });
 });
 

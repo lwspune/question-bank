@@ -242,6 +242,37 @@ const t1_2025 = (dd: string, mon: "Sep" | "Oct", docId: string, extra: Partial<D
 });
 
 /**
+ * 2026 Tier I (30 Sep - 28 Oct 2026): the 2025 challenge-module render as PREPP prints it, one
+ * file per SHIFT (AglaSem hosts none). extract.py reads Prepp's grey rules and skips its
+ * decoration (its module note); run it per shift into out/<day>-s<n>/, then assemble.ts <day>.
+ * The key is PROVISIONAL (SSC's challenge window, 4-7 Nov 2026). Days Prepp hosts only as its
+ * own TYPED copy (8, 9, 10, 12, 23, 24, 27, 28 Oct; `2026_Tier1\typed_not_source`) are not a
+ * source and are not registered; 30 Sep Shift 1 is hosted nowhere.
+ */
+const PREPP_2026 = "https://cdn-images.prepp.in/public/image/ssc-cgl-2026-tier-1-question-paper-and-answer-key-pdf-";
+const t1_2026 = (dd: string, mon: "Sep" | "Oct", ids: Record<number, string>): Day => {
+  const present = Object.keys(ids).map(Number);
+  return {
+    tier: 1,
+    date: `2026-${mon === "Sep" ? "09" : "10"}-${dd}`,
+    shifts: 3,
+    file: "",
+    url: "",
+    provisionalKey: true,
+    ...(present.length < 3 ? { present } : {}),
+    shiftFiles: Object.fromEntries(
+      Object.entries(ids).map(([n, id]) => [
+        Number(n),
+        {
+          file: join(SOURCE_ROOT, "2026_Tier1", `SSC_CGL_2026_Tier1_${dd}${mon}_S${n}_Prepp.pdf`),
+          url: `${PREPP_2026}${mon.toLowerCase()}-${dd}-2026-shift-${n}-${id}.pdf`,
+        },
+      ])
+    ),
+  };
+};
+
+/**
  * 2024 Tier I: AglaSem hosts one TCS file per exam day (English). A file runs past its own
  * day (the 10 Sep file ends with 11 Sep 9 AM), so assemble-tcs.ts reads EVERY 2024 file and
  * files each sheet under the Exam Date it prints. The key is the response sheet's, released
@@ -543,6 +574,17 @@ export const DAYS: Record<string, Day> = {
     url: "https://cdn.aglasem.com/aglasem-doc/2d8e69ce-8c19-11f1-8775-0aa932765c8b/2d8e69ce-8c19-11f1-8775-0aa932765c8b.pdf",
     provisionalKey: true,
   },
+  // SSC CGL 2026 Tier I: Prepp's per-shift files (ids = the number at the end of each URL).
+  "t1-2026-09-30": t1_2026("30", "Sep", { 2: "1794920033", 3: "1794920033" }),
+  "t1-2026-10-01": t1_2026("01", "Oct", { 1: "1794920033", 2: "1794920034", 3: "1794920024" }),
+  "t1-2026-10-05": t1_2026("05", "Oct", { 1: "1794920027", 2: "1794920007", 3: "1794920035" }),
+  "t1-2026-10-06": t1_2026("06", "Oct", { 1: "1794920009", 2: "1794920034", 3: "1794920012" }),
+  "t1-2026-10-07": t1_2026("07", "Oct", { 1: "1794920027", 2: "1794920008", 3: "1794920035" }),
+  "t1-2026-10-13": t1_2026("13", "Oct", { 1: "1794920028", 2: "1794920033", 3: "1794920012" }),
+  "t1-2026-10-14": t1_2026("14", "Oct", { 1: "1794920033", 2: "1794920033", 3: "1794920008" }),
+  "t1-2026-10-15": t1_2026("15", "Oct", { 1: "1794920035", 2: "1794920025", 3: "1794920012" }),
+  "t1-2026-10-16": t1_2026("16", "Oct", { 1: "1794920033", 2: "1794920023", 3: "1794920022" }),
+  "t1-2026-10-22": t1_2026("22", "Oct", { 1: "1794920035", 2: "1794920033", 3: "1794920033" }),
   // SSC CHSL 2024 Tier I. The 1 Jul sheet prints no "Section : English Language" over Q1.
   "chsl-t1-2024-07-01": chsl_2024("01", "4cc8415c-88e0-11f1-b862-0aa932765c8b", { untitledFirstSection: true }),
   "chsl-t1-2024-07-02": chsl_2024("02", "4bd66742-88e0-11f1-a004-0aa932765c8b"),
@@ -606,6 +648,19 @@ export const SHIFTS: Record<string, Shift> = Object.fromEntries(
     });
   })
 );
+
+/**
+ * A 2025-render day's files (extract.py + assemble.ts), each with its out/ folder: the day file
+ * into out/<day>/, or, for a day hosted one file per shift (2026, Prepp), each shift's file into
+ * out/<day>-s<n>/.
+ */
+export function renderFiles(dayId: string): { dir: string; file: string; shift?: number }[] {
+  const day = DAYS[dayId];
+  if (!day) throw new Error(`unknown day "${dayId}"`);
+  if (day.format) throw new Error(`${dayId} is a "${day.format}" file, not the 2025 render`);
+  if (!day.shiftFiles) return [{ dir: dayId, file: day.file }];
+  return Object.entries(day.shiftFiles).map(([n, f]) => ({ dir: `${dayId}-s${n}`, file: f.file, shift: Number(n) }));
+}
 
 /**
  * Every TCS file, in day order: `dir` is its out/ folder (tcs_extract.py's dayId). A day
