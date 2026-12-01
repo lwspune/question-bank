@@ -226,21 +226,12 @@ Standing list of **new learnings that may apply to EXISTING/shipped work** — s
 
 ### SSC Static GK: what the move left for later
 
-**Status: open.** The move (932 SSC questions out of Current Affairs into a new Static GK subject, `scripts/ssc-cgl/static-gk/README.md`) made them findable in the bank and in mocks. Three follow-ups make it pay off:
+**Status: DONE 2026-12-01.** The move (932 SSC questions out of Current Affairs into a new Static GK subject, `scripts/ssc-cgl/static-gk/README.md`) made them findable in the bank and in mocks. Its follow-ups:
 
 - **Static GK notes for SSC CGL**: DONE 2026-11-19, `/notes/ssc-cgl-static-gk`, 7 chapters, 29 pages, all 582 CGL rows tagged.
-
-**Rows the notes drafters doubted (tagged, never featured; decide a notice or a fix).** Reports: `generated-papers/_prep-ssc-s*.md` in the notes worktree, gone after cleanup, so the list is here:
-- `003836b3` "first petrochemical company": key IPCL (1969); NOCIL (1961, private) is the more common answer and is printed as option D.
-- `a27bec8c` calls Bhimsen Joshi the "first vocalist" to get the Bharat Ratna: false (M. S. Subbulakshmi 1998, Lata Mangeshkar 2001). Key still the only fitting option.
-- `7fcceda2` calls Tamladu a Buddhist festival: it is a Digaru Mishmi festival. Key stands.
-- `3f93e3a5` calls Bastar Dussehra "ten-day": it runs about 75 days. Key stands.
-- `130c8c20` (Being Indian): the key rests on a Crossword Book Award the drafter could not confirm; if false, the answer is D.
-- `76719238` (Vishu): option C (Kerala and Karnataka) also has a case.
-- `828f9860`, `7cf8099c`, `3d8e351b`, `bac4866d`, `77702cd1`: two printed options defensible or a false premise (sports; details in the commit's long form).
-- Solution errors, key unaffected: `a0d6682c` (LAM is the Liquid Apogee Motor, the photometer is LAP), `6b39b0e0` (Discovery of India written 1944, published 1946), `ee105447` (Calcutta also hosted the World Table Tennis Championships, 1975), `fbb71b56` (Bonalu plague year 1813 in many sources).
-- **A Static GK daily homework plan**: BUILT 2026-11-19, UNPUBLISHED until the owner looks (`ssc-cgl-static-gk` 548 items, `ssc-chsl-static-gk` 141, `ssc-cpo-static-gk` 191; data in `scripts/homework/data/`). Publish: `npx tsx scripts/homework/build-plan.ts scripts/homework/data/<slug>.json --apply --publish`.
-- **Static GK in the SSC General Awareness ebook**: WIRED 2026-11-19 (`planSubjects` + chapter order in `src/lib/ebooks/paperBooks.ts`). The build reads PUBLISHED plans only, so rebuild after `ssc-cgl-static-gk` is published: `npm run ebooks:build -- --book=ssc-cgl-general-awareness-repeated-pyqs --apply` (the book is inactive, no buyers).
+- **A Static GK daily homework plan**: DONE, all three published (`ssc-cgl-static-gk` 548 items, `ssc-chsl-static-gk` 141, `ssc-cpo-static-gk` 191).
+- **Static GK in the SSC General Awareness ebook**: DONE, rebuilt 2026-11-19 03:07 UTC, after the plans were published; the book is active.
+- **The 15 rows the notes drafters doubted**: SETTLED 2026-12-01 (owner OK). Solutions corrected in place (live rows + their CGL transcripts, guarded on the old text): `a0d6682c` (LAM is the Liquid Apogee Motor), `6b39b0e0` (written 1944, published 1946), `ee105447` (Calcutta also hosted, 1975), `a27bec8c` (first Hindustani classical vocalist, not first vocalist), `3f93e3a5` (about 75 days, not ten), `7cf8099c` (1952 series drawn; first series win 1961-62), `77702cd1` (Pritchard 1900 aside). Notice + grace (`flawed: yes` in the transcript, `src/lib/mocks/flawed.json`, regraced in each one's published mock): `003836b3` (IPCL or NOCIL), `76719238` (Vishu also in Karnataka as Bisu), `3d8e351b` (20 m or 30 m since 2018), `fbb71b56` (1813 epidemic: plague or cholera), `130c8c20` (`Being Indian` is not on Wikipedia's Crossword Book Award winners list, so statement 1 looks false; the key stays SSC's A). No change: `7fcceda2` and `bac4866d` (the solutions already explain the stem's slip), `828f9860` ("trophy" points to the Asian Champions Trophy; the solution covers the Asia Cup).
 
 ## 2026-11-17
 
