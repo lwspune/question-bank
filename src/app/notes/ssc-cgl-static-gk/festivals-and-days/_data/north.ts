@@ -6,7 +6,7 @@ export const SSC_SFD_NORTH_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The Buddhist monastery festivals of Ladakh and Bhutan, the hill festivals of Himachal Pradesh and Uttarakhand, and the fairs and festivals of Uttar Pradesh.",
   whyItMatters:
-    "16 questions in the bank, and the Hemis festival alone was asked four times: its religion, its place (twice) and what its masks stand for. The hill festivals of Uttarakhand and Himachal Pradesh came up six times, half of them as \"which state?\", so the region is half the answer.",
+    "17 questions in the bank, and the Hemis festival alone was asked four times: its religion, its place (twice) and what its masks stand for. The hill festivals of Uttarakhand and Himachal Pradesh came up six times, half of them as \"which state?\", so the region is half the answer.",
   concepts: [
     {
       kind: "reference" as const,

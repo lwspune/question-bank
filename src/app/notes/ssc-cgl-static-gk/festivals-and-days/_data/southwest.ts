@@ -6,7 +6,7 @@ export const SSC_SFD_SOUTHWEST_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The temple festivals and new years of Tamil Nadu and Kerala, the festivals of Karnataka, Andhra Pradesh and Telangana, and the fairs of Maharashtra and Rajasthan.",
   whyItMatters:
-    "14 questions in the bank, and 9 of them name a festival and ask its state. The four southern states are each other's favourite wrong options, so for every festival learn the one detail that pins it to its state: a temple town, a language, a deity.",
+    "20 questions in the bank, and most of them name a festival and ask its state. The four southern states are each other's favourite wrong options, so for every festival learn the one detail that pins it to its state: a temple town, a language, a deity.",
   concepts: [
     {
       kind: "reference" as const,
