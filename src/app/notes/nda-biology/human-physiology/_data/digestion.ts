@@ -85,14 +85,13 @@ export const DIGESTION_NOTE: SubtopicNote = {
         "- **Liver / gallbladder** — produces and stores **bile**, which emulsifies fat (no enzymes).",
       authoredExample: {
         prompt:
-          "Acid-secreting cells in a patient's stomach are damaged. Why is BOTH protein and carbohydrate digestion affected, not just one?",
+          "Acid-secreting cells in a patient's stomach are damaged. Which digestion suffers: protein, carbohydrate, or both?",
         steps: [
-          "Stomach acid (HCl) does two jobs.",
-          "First, it activates pepsinogen into pepsin — without acid, protein digestion in the stomach stalls.",
-          "Second, the strongly acidic environment also affects the action on starch begun by salivary amylase and the overall processing of food.",
-          "So losing acid secretion harms both protein and carbohydrate digestion — a broader effect than 'protein only'.",
+          "Stomach acid (HCl) activates pepsinogen into pepsin and gives pepsin the acidic medium it works in. Without acid, protein digestion in the stomach stalls.",
+          "Carbohydrate digestion does not need stomach acid: starch is broken down by salivary amylase in the mouth and pancreatic amylase in the small intestine. The acid actually stops salivary amylase.",
+          "So losing acid secretion harms protein digestion, not carbohydrate digestion.",
         ],
-        answer: "Acid both activates pepsin (protein) and conditions carbohydrate digestion — so both are affected.",
+        answer: "Protein digestion only: the acid is what activates pepsin.",
       },
       selfCheckExample: {
         prompt:
@@ -110,7 +109,7 @@ export const DIGESTION_NOTE: SubtopicNote = {
         { prompt: "Name the three enzyme classes the pancreas secretes.", answer: "Lipase, amylase, protease" },
         { prompt: "Which organ makes bile?", answer: "Liver (stored in gallbladder)" },
       ],
-      pyqExampleId: "61e34b98-4891-490b-b080-2d54c63914f2", // HARD — acid cells → protein + carb
+      pyqExampleId: "61e34b98-4891-490b-b080-2d54c63914f2", // HARD: acid cells, protein only
       traps: [
         {
           title: "The pancreas is an enzyme factory, not a bile store",
