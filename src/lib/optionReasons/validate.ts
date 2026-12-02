@@ -20,7 +20,8 @@ export const MISTAKE_KINDS = [
 ] as const;
 export type MistakeKind = (typeof MISTAKE_KINDS)[number];
 
-export const CHECKED_HOW = ["recomputed", "fact_checked", "both_agreed", "settled_by_hand"] as const;
+/** verifier_passed: one writer, and a verifier read the row and did not flag it (batch 5 on, VERIFY_BRIEF.md). */
+export const CHECKED_HOW = ["recomputed", "fact_checked", "both_agreed", "verifier_passed", "settled_by_hand"] as const;
 export type CheckedHow = (typeof CHECKED_HOW)[number];
 
 /** One or two sentences: about 200 characters at most (8.4). */

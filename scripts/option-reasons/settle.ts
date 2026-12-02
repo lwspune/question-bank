@@ -25,6 +25,12 @@
  * disagreement about the slip. The main session still reads every such row on
  * the settle sheet and overrides by decision.
  *
+ * `--mode=verified` (batch 5 on, VERIFY_BRIEF.md): one writer and a verifier.
+ * The writer's rows are the base; every row the verifier flags in
+ * verify-<slice>.json needs a decision (take "writer" to keep it, "own", or
+ * "suggested" for the verifier's suggestion), and a key_doubt flag ("label":
+ * "*") needs a key decision like any other doubt.
+ *
  * A decision's question_id may be the 8-character prefix the settle sheet
  * shows; it must match exactly one question of the slice.
  */
@@ -44,7 +50,7 @@ type Row = DraftRow & { content_hash: string; checked_how?: CheckedHow; key_doub
 type Decision = {
   question_id: string;
   label: string;
-  take?: "writer" | "checker" | "own";
+  take?: "writer" | "checker" | "own" | "suggested";
   reason?: string | null;
   no_common_reason?: boolean;
   mistake_kind?: MistakeKind | null;
@@ -57,8 +63,13 @@ const batch = arg("batch");
 const sliceNo = arg("slice");
 const dir = join("generated-papers", "option-reasons", batch);
 const slice = JSON.parse(readFileSync(join(dir, `slice-${sliceNo}.json`), "utf8")) as SliceQuestion[];
+const mode = arg("mode", "blind");
+type Flag = { question_id: string; label: string; flag: string; note?: string; suggested?: string };
 const writer = JSON.parse(readFileSync(join(dir, `writer-${sliceNo}.json`), "utf8")) as Row[];
-const checker = JSON.parse(readFileSync(join(dir, `checker-${sliceNo}.json`), "utf8")) as Row[];
+// Verified mode has no second author: the writer stands in for the checker, so every row "agrees"
+// and the verifier's flags are what need deciding.
+const checker = mode === "verified" ? writer : (JSON.parse(readFileSync(join(dir, `checker-${sliceNo}.json`), "utf8")) as Row[]);
+const flags = mode === "verified" ? (JSON.parse(readFileSync(join(dir, `verify-${sliceNo}.json`), "utf8")) as Flag[]) : [];
 const decisionsPath = join(dir, `decisions-${sliceNo}.json`);
 const decisions = existsSync(decisionsPath) ? (JSON.parse(readFileSync(decisionsPath, "utf8")) as Decision[]) : [];
 const prefer = arg("prefer", "checker");
@@ -72,6 +83,12 @@ const decided = new Map(decisions.map((d) => [`${fullId(d.question_id)} ${d.labe
 
 const { rows } = compareDrafts(writer, checker);
 const doubted = new Set([...writer, ...checker].filter((r) => r.key_doubt).map((r) => r.question_id));
+const flagged = new Map<string, Flag>();
+for (const f of flags) {
+  const id = fullId(f.question_id);
+  if (f.label === "*" || f.flag === "key_doubt") doubted.add(id);
+  else flagged.set(`${id} ${f.label}`, f);
+}
 const problems: string[] = [];
 const out: ReasonEntry[] = [];
 const heldOut: string[] = [];
@@ -100,7 +117,18 @@ for (const q of slice) {
     const w = r.writer as Row | null;
     const c = r.checker as Row | null;
     let pick: { reason: string | null; no_common_reason: boolean; mistake_kind: MistakeKind | null; checked_how: CheckedHow } | null = null;
-    if (d?.take === "own") {
+    if (d?.take === "suggested") {
+      const f = flagged.get(`${r.question_id} ${r.label}`);
+      const sug = f?.suggested?.trim();
+      if (!sug) {
+        problems.push(`${r.question_id} ${r.label}: take "suggested" but the flag has no suggestion`);
+        continue;
+      }
+      pick =
+        sug === "no_common_reason"
+          ? { reason: null, no_common_reason: true, mistake_kind: null, checked_how: "settled_by_hand" }
+          : { reason: sug, no_common_reason: false, mistake_kind: d.mistake_kind ?? w?.mistake_kind ?? "other", checked_how: "settled_by_hand" };
+    } else if (d?.take === "own") {
       pick = {
         reason: d.reason ?? null,
         no_common_reason: !!d.no_common_reason,
@@ -113,10 +141,13 @@ for (const q of slice) {
     } else if (r.verdict === "kind_differs" && (kindDiffers === "checker" || kindDiffers === "writer") && w && c) {
       const src = kindDiffers === "writer" ? w : c;
       pick = { reason: src.reason, no_common_reason: false, mistake_kind: src.mistake_kind, checked_how: "settled_by_hand" };
+    } else if (flagged.has(`${r.question_id} ${r.label}`) && !d) {
+      problems.push(`${r.question_id} ${r.label}: flagged ${flagged.get(`${r.question_id} ${r.label}`)!.flag}, no decision`);
+      continue;
     } else if (r.verdict === "agree" && w && c) {
       const src = prefer === "writer" ? w : c;
       const recomputed = w.checked_how === "recomputed" || c.checked_how === "recomputed";
-      pick = { reason: src.reason, no_common_reason: src.no_common_reason, mistake_kind: src.mistake_kind, checked_how: recomputed ? "recomputed" : "both_agreed" };
+      pick = { reason: src.reason, no_common_reason: src.no_common_reason, mistake_kind: src.mistake_kind, checked_how: recomputed ? "recomputed" : mode === "verified" ? "verifier_passed" : "both_agreed" };
     }
     if (!pick) {
       problems.push(`${r.question_id} ${r.label}: ${r.verdict}, no decision`);

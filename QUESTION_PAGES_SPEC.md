@@ -213,6 +213,8 @@ Database rules: the label must be a WRONG option of that question (trigger, like
 3. **The question-page pilot pool:** JEE Mains, MH HSC 12 board PYQs, the SSC CGL slice.
 4. Then the rest of the bank, exam by exam, by traffic.
 
+**Status: PARKED after batch 4 (owner, 2026-12-02: "finish this and park the rest; not sure about the value add").** Four batches of the most-missed questions are settled in `scripts/option-reasons/batches/` (calibration-1, batch-2, batch-3, batch-4): 734 questions, 2,202 rows (1,758 reasons, 444 `no_common_reason`). Writer/checker agreement ran 68-91% a slice, and nearly every disagreement was the same slip under another label. 66 questions were held out on a key doubt or a defect as printed; the list went to the owner on 2026-12-02 and no key was changed. **Nothing is in the database and no page shows a reason:** the table (8.3) and the surfaces (8.2) are not built. A cheaper lane, one writer plus a verifier that flags only bad rows, is written (`VERIFY_BRIEF.md`, `settle.ts --mode=verified`) but was never run. Before restarting, decide the value first: ship batch 1-4's reasons on `/browse` and the question pages, and read 8.7 on them.
+
 ### 8.7 How to know it works (for the coding plan)
 
 On the `/browse` and drill surface: among students shown a reason, the miss rate when they meet the same question or the same concept again within 14 days, against a matched control (the method of the `repeat-line` experiment). Register it in `src/lib/growth/registry.ts` when it ships.

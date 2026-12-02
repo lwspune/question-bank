@@ -42,7 +42,7 @@ describe("the shape", () => {
       "rule_misapplied",
       "other",
     ]);
-    expect(CHECKED_HOW).toEqual(["recomputed", "fact_checked", "both_agreed", "settled_by_hand"]);
+    expect(CHECKED_HOW).toEqual(["recomputed", "fact_checked", "both_agreed", "verifier_passed", "settled_by_hand"]);
     expect(REASON_MAX).toBe(200);
   });
 
