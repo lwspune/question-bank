@@ -1,0 +1,1734 @@
+SSC CGL 2026 Tier I, 16 October 2026, Shift 1. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: MODERATE
+answer: D
+figure: stem+options
+stem:
+Select the figure from the options that can replace the question mark (?) and complete the given pattern.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The left column is symmetric about its middle horizontal line: the upper half (a narrow square with an upright triangle above a wide band of upright triangles) is reflected below as the same parts pointing down. So the right column must also be symmetric about the middle line.
+
+The top-right cell holds a wide rectangle with inverted triangles, and below it a closed square inside a U-shaped frame that is open at the bottom. Its reflection in the bottom-right cell must hold a wide rectangle with upright triangles at the bottom, and above it a closed square inside a U-shaped frame open at the top, with the black fill on the same (left) side.
+
+Option D has exactly this. B is the top cell copied without reflecting, C has no closed inner square, and A has a closed outer rectangle with a black band.
+
+=== 2
+chapter: Arithmetic Reasoning
+subtopic: Ratio and Mixtures
+difficulty: EASY
+answer: C
+stem:
+Two numbers are in the ratio 3:4. If their LCM is 240, find the numbers.
+A: 90, 120
+B: 45, 60
+C: 60, 80
+D: 30, 40
+solution:
+Let the numbers be \(3k\) and \(4k\). Their LCM is \(12k\).
+
+\(12k = 240\), so \(k = 20\) and the numbers are 60 and 80.
+
+Check: LCM(60, 80) = 240, and \(60 : 80 = 3 : 4\).
+
+=== 3
+chapter: Analogy
+subtopic: Square and Cube Rules
+difficulty: MODERATE
+answer: C
+stem:
+Find the missing number: **6 : 208 :: 5 : ?**
+A: 120
+B: 125
+C: 117
+D: 110
+solution:
+\(6^3 - 8 = 216 - 8 = 208\).
+
+So \(5^3 - 8 = 125 - 8 = 117\).
+
+=== 4
+chapter: Paper Folding and Cutting
+subtopic: Unfolding a Quarter
+difficulty: MODERATE
+answer: D
+figure: stem+options
+stem:
+The sequence of folding a piece of paper and the manner in which the folded paper has been cut is shown below. Choose a figure that would most closely resemble the unfolded form of the paper.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The paper is folded left half onto the right half, then the bottom half up, so the cut is made in the top-right quarter. The cut shape there points upward, with its black fill on the right.
+
+Unfolding the upward fold reflects it into the bottom-right quarter (pointing downward). Unfolding the left-right fold then reflects both into the left quarters as mirror images.
+
+So the top row must show two upward-pointing shapes that are mirror images of each other, and the bottom row the same shapes pointing downward. Only option D shows this. A has a bottom-right shape still pointing up, B has the left and right columns pointing in opposite directions, and C has all four pointing down.
+
+=== 5
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: A
+stem:
+If 'A' means '+', 'B' means '\(-\)', and 'C' means '\(\times\)'
+
+what is the value of the following expression?
+
+**5 A 3 C 2=?**
+A: 11
+B: 16
+C: 10
+D: 8
+solution:
+The expression becomes \(5 + 3 \times 2\).
+
+Multiplication first: \(3 \times 2 = 6\), and \(5 + 6 = 11\).
+
+=== 6
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: A
+stem:
+In a survey, 25 people like Tea, 20 like Coffee, and 10 like both. How many like only Tea?
+A: 15
+B: 10
+C: 13
+D: 12
+solution:
+Only Tea = those who like Tea minus those who like both = \(25 - 10 = 15\).
+
+=== 7
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+If JOURNAL is coded as KPVSOBM, how is KPVSOBM coded?
+A: LQWTPCN
+B: LQWUPCN
+C: LQWTPCO
+D: LQWTPCM
+solution:
+Each letter moves one place forward: J to K, O to P, U to V, R to S, N to O, A to B, L to M.
+
+KPVSOBM: K to L, P to Q, V to W, S to T, O to P, B to C, M to N, giving LQWTPCN.
+
+=== 8
+chapter: Series
+subtopic: Squares, Cubes and Primes
+difficulty: EASY
+answer: B
+stem:
+What is the next number in the series?
+
+121, 144, 169, 196, 225, ?
+A: 255
+B: 256
+C: 275
+D: 289
+solution:
+The terms are \(11^2, 12^2, 13^2, 14^2, 15^2\).
+
+The next term is \(16^2 = 256\).
+
+=== 9
+chapter: Coding-Decoding
+subtopic: Reversal and Opposite Letters
+difficulty: MODERATE
+answer: C
+stem:
+In a certain code language, "WRITING" is written as "HOJUJSX." How will "READERS" be written?
+A: TSEFBFS
+B: TSFFBES
+C: TSFEBFS
+D: TSEEBFS
+solution:
+Reverse WRITING to get GNITIRW, then move each letter one place forward: H, O, J, U, J, S, X, giving HOJUJSX.
+
+Reverse READERS to get SREDAER, then move each letter one place forward: T, S, F, E, B, F, S, giving TSFEBFS.
+
+=== 10
+chapter: Classification
+subtopic: Word Classification
+difficulty: EASY
+answer: D
+stem:
+In this following question, four words have been given, out of which three are alike in some manner and the fourth one is different. Choose odd one out.
+A: Lok Sabha
+B: Rajya Sabha
+C: Legislative Assembly
+D: Supreme Court
+solution:
+Lok Sabha, Rajya Sabha and the Legislative Assembly are law-making bodies (the legislature).
+
+The Supreme Court belongs to the judiciary, so it is the odd one out.
+
+=== 11
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: MODERATE
+answer: C
+stem:
+If A + B means A is the brother of B, A \(\div\) B means A is the father of B, and A \(\times\) B means A is the sister of B — which of the following means M is the uncle of P?
+A: \(N \times P + M\)
+B: \(M + S \div R \div P\)
+C: \(M + N \div P\)
+D: \(M + K + T \times P\)
+solution:
+An uncle of P is a brother of P's father.
+
+C: M + N means M is the brother of N, and N \(\div\) P means N is the father of P. So M is the brother of P's father, that is, P's uncle.
+
+Check the others: A makes M the brother of P. B makes M the brother of P's grandfather. D makes M the brother of P.
+
+=== 12
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+HNA, FOY, DPW, ?
+A: BQU
+B: BPU
+C: BQT
+D: BQV
+solution:
+First letters: H, F, D, B (two places back each time).
+
+Second letters: N, O, P, Q (one place forward).
+
+Third letters: A, Y, W, U (two places back).
+
+The next set is BQU.
+
+=== 13
+chapter: Alphabet and Number Tests
+subtopic: Word Formation
+difficulty: EASY
+answer: D
+stem:
+From the letters of the word 'BLACKBOARD', identify which of the given options cannot be formed, using each letter only as many times as it appears in the original word.
+A: BACKLOAD
+B: ABROAD
+C: BLOCK
+D: CLOCK
+solution:
+BLACKBOARD has B twice, A twice, and L, C, K, O, R, D once each.
+
+CLOCK needs two Cs, but BLACKBOARD has only one C, so CLOCK cannot be formed.
+
+BACKLOAD (two As, one B), ABROAD (two As) and BLOCK all fit within the available letters.
+
+=== 14
+chapter: Classification
+subtopic: Letter, Number and Symbol Groups
+difficulty: EASY
+answer: C
+stem:
+Which centre code does not follow the pattern of "three digits in ascending order"?
+A: 123A
+B: 456B
+C: 785C
+D: 234D
+solution:
+123, 456 and 234 are in ascending order.
+
+In 785, 8 is followed by 5, so the digits are not in ascending order.
+
+=== 15
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: D
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 5 | 8 | 20 | 32 |
+|---|---|---|---|
+| 3 | 6 | 21 | 42 |
+| 7 | 2 | 35 | ? |
+A: 14
+B: 20
+C: 21
+D: 10
+solution:
+In each row the fourth number is the second times the third, divided by the first:
+
+\(\frac{8 \times 20}{5} = 32\) and \(\frac{6 \times 21}{3} = 42\).
+
+Last row: \(\frac{2 \times 35}{7} = 10\).
+
+=== 16
+chapter: Mathematical Operations
+subtopic: Hidden Operation Rules
+difficulty: MODERATE
+answer: A
+stem:
+If 14#3 = 45 and 18#4 = 58, find the value of 22#5.
+A: 71
+B: 68
+C: 76
+D: 82
+solution:
+The rule is a#b = \(3a + b\):
+
+\(3 \times 14 + 3 = 45\) and \(3 \times 18 + 4 = 58\).
+
+So 22#5 = \(3 \times 22 + 5 = 71\).
+
+=== 17
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: C
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+A boy says to his friend, "Look at the sign on the road; it indicates that this is a one-way road."
+**Conclusions:**
+I. Vehicles are permitted to move only in the direction indicated by the arrow on the signboard.
+II. The boy is familiar with traffic signs.
+A: Only Conclusion I follows
+B: Only Conclusion II follows
+C: Both Conclusions I and II follow
+D: Neither conclusion I nor II follows
+solution:
+A one-way road means vehicles may move in only one direction, the one the sign shows. So I follows.
+
+The boy reads the sign and explains its meaning to his friend, so he knows traffic signs. II follows too.
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+The school has decided to increase the number of library books and extend library hours to encourage reading habits among students.
+**Conclusions:**
+I. The school wishes to promote reading among students.
+II. The school believes greater access to books may encourage reading habits.
+A: Both conclusions I and II follow
+B: Only conclusion II follows
+C: Only conclusion I follows
+D: Neither conclusion I nor conclusion II follows
+solution:
+The stated aim is to encourage reading habits, so I follows.
+
+The means chosen (more books, longer hours) is greater access to books, chosen because the school expects it to encourage reading. So II follows too.
+
+=== 19
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: A
+stem:
+Pahi is exploring extracurricular opportunities offered by her school. She is particularly drawn to activities that encourage artistic expression, imagination, and hands-on creativity. At the same time, she has little interest in physically demanding or highly competitive sports.
+
+Considering her interests and preferences, which of the following clubs would be the most suitable for her to join?
+A: An Art and Craft Club that focuses on painting, sketching, design, and creative projects.
+B: A Boxing Club that emphasizes combat techniques, endurance, and competitive matches.
+C: A Football Club that requires teamwork, athletic training, and regular competitive play.
+D: A Wrestling Club that involves physical conditioning, grappling skills, and tournament participation.
+solution:
+Pahi likes artistic, imaginative, hands-on creative work and does not want physically demanding or competitive sport.
+
+The Art and Craft Club matches exactly. Boxing, football and wrestling are all physically demanding, competitive sports.
+
+=== 20
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: C
+stem:
+In the following question, three statements are given, followed by two conclusions. Consider the statements to be true even if they differ from commonly known facts. Read the conclusions carefully and decide which of the conclusions logically follow from the given statements.
+**Statements:**
+Only a few mirrors are combs.
+Some combs are brushes.
+No brush is a dryer.
+**Conclusions:**
+I. All mirrors can be combs is a possibility.
+II. All combs can be mirrors is a possibility.
+A: Only conclusion I follows
+B: Both conclusions I and II follow
+C: Only conclusion II follows
+D: Either conclusion I or conclusion II follows
+solution:
+"Only a few mirrors are combs" means some mirrors are combs and some mirrors are not combs. So all mirrors being combs is impossible, and I does not follow.
+
+Nothing stops every comb from being a mirror (the combs that are brushes can also be mirrors), so II is a possibility and follows.
+
+=== 21
+chapter: Venn Diagrams
+subtopic: Logical Venn Diagrams
+difficulty: EASY
+answer: D
+figure: options
+stem:
+Identify the Venn diagram that accurately depicts the logical relationships between the given categories.
+Snake, Reptiles, Lizard
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Snakes and lizards are both reptiles, and no snake is a lizard.
+
+So two separate small circles (Snake, Lizard) lie inside one big circle (Reptiles), as in option D.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: A
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+The government has decided to offer tax incentives to companies that set up manufacturing plants in rural areas to stimulate local employment.
+**Assumptions:**
+I. Companies are likely to be motivated by financial incentives to expand their operations into rural regions.
+II. There is a lack of adequate manufacturing infrastructure currently available in urban regions.
+A: Only Assumption I is implicit
+B: Only Assumption II is implicit
+C: Both Assumptions I and II are implicit
+D: Neither Assumption I nor II is implicit
+solution:
+Offering tax incentives only makes sense if the government assumes companies respond to financial incentives. So I is implicit.
+
+The aim is rural employment; nothing in the statement suggests urban areas lack manufacturing infrastructure. II is not implicit.
+
+=== 23
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: EASY
+answer: D
+figure: stem+options
+stem:
+Choose the alternative which most closely resembles the mirror image of the given combination when mirror is placed at the right side of the image.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The combination is "5gsdfnck" with the mirror PQ on its right. The image reverses the left-right order and flips each character sideways, so it reads (left to right) the mirrored k, c, n, f, d, s, g, 5, every character the right way up.
+
+Option D shows this. A turns the g and the 5 upside down, B shows the d as a P and the f wrongly, and C shows the n as a u.
+
+=== 24
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: MODERATE
+answer: D
+figure: stem+options
+stem:
+Choose the alternative which most closely resembles the mirror image of the given combination when mirror is placed at the right side of the image.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The combination is 7, D, I, S, small c, H, an inverted A, small r, G, E, 5, with the mirror PQ on its right. The image reverses the order and flips each character sideways: mirrored 5, E, G, small r, inverted A, H, small c, S, I, D, 7.
+
+Option D shows this, with the mirrored r just after the G and the mirrored c just after the H.
+
+A swaps the places of the mirrored c and r. B and C keep the original left-to-right order, so they are not mirror images in a mirror on the right.
+
+=== 25
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Series
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.
+Problem Figures:
+Answer Figures:
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+The four symbols (arrow, cross, equals sign, circle) sit on a diagonal from bottom-left to top-right.
+
+Figure A, from bottom-left: arrow, cross, equals, circle. B: cross, arrow, circle, equals. C: circle, equals, cross, arrow. D: equals, circle, arrow, cross. E: arrow, cross, equals, circle, the same as A.
+
+So the series repeats every four figures and the next figure equals B: cross, arrow, circle, equals from bottom-left. Answer Figure 1 shows exactly this.
+
+=== 26
+subject: History
+chapter: Medieval India
+subtopic: Delhi Sultanate
+difficulty: EASY
+answer: A
+stem:
+After consolidating his power, which grand title did Sultan Ghiyasuddin Balban assume?
+A: Zill-e-Ilahi
+B: Tuti-e-Hind
+C: Kaisar-e-Hind
+D: Din-e-Ilahi
+solution:
+Balban put forward the theory of kingship as divine and took the title Zill-e-Ilahi (Shadow of God). Tuti-e-Hind (Parrot of India) was Amir Khusrau's title, Kaisar-e-Hind was taken by Queen Victoria in 1877, and Din-e-Ilahi was the faith Akbar founded in 1582.
+
+=== 27
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Stone Age and Rock Art
+difficulty: MODERATE
+answer: C
+stem:
+Which site in Tamil Nadu has produced notable evidence of the South Indian Neolithic culture?
+A: Utnur
+B: Kupgal
+C: Paiyyampalli
+D: Sanganakallu
+solution:
+Paiyampalli in Vellore (now Tirupattur) district of Tamil Nadu is the best known Neolithic site of the state. Utnur is in Andhra Pradesh (Telangana region), and Kupgal and Sanganakallu are in Bellary district of Karnataka.
+
+=== 28
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Stone Age and Rock Art
+difficulty: EASY
+answer: A
+stem:
+In which Neolithic site did people live in deep pits to stay warm during the cold winter?
+A: Burzahom
+B: Mehrgarh
+C: Palavoy
+D: Brahmagiri
+solution:
+At Burzahom in Kashmir, Neolithic people lived in pit dwellings dug into the ground, which protected them from the cold. Mehrgarh (Balochistan) had mud-brick houses, and Palavoy and Brahmagiri are South Indian sites.
+
+=== 29
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Indian Rivers, Lakes and Water Bodies
+difficulty: EASY
+answer: C
+stem:
+Which significant Peninsular River is known for forming an estuary at its mouth instead of a delta?
+A: Ganga
+B: Godavari
+C: Narmada
+D: Padma
+solution:
+The Narmada flows west through a rift valley into the Gulf of Khambhat and forms an estuary, not a delta (the Tapi does the same). The Godavari forms a delta in the Bay of Bengal, and the Ganga and Padma are Himalayan rivers that form the Ganga-Brahmaputra delta.
+
+=== 30
+subject: Physics
+chapter: Kinematics and Motion
+subtopic: Equations of Motion and Graphs
+difficulty: EASY
+answer: A
+stem:
+Which physical quantity is represented by the slope of a distance-time graph?
+A: Speed
+B: Force
+C: Acceleration
+D: Displacement
+solution:
+Slope = change in distance / change in time, which is speed. The slope of a velocity-time graph gives acceleration.
+
+=== 31
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Minerals and Mining
+difficulty: MODERATE
+answer: B
+stem:
+Which of the following pairs of districts in West Bengal is known for possessing mica reserves?
+A: Kolkata and Howrah
+B: Purulia and Bankura
+C: Darjeeling and Jalpaiguri
+D: Medinipur and Bardhaman
+solution:
+The mica of West Bengal occurs in Purulia and Bankura, on the eastern edge of the Chotanagpur plateau that holds the Koderma-Giridih mica belt of Jharkhand. Kolkata and Howrah are on the alluvial delta, Darjeeling and Jalpaiguri are known for tea, and Bardhaman is known for coal (Raniganj).
+
+=== 32
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: MODERATE
+answer: B
+stem:
+The Chumpha Festival is celebrated in which Indian state?
+A: Nagaland
+B: Manipur
+C: Meghalaya
+D: Mizoram
+solution:
+Chumpha is the post-harvest festival of the Tangkhul Nagas of Ukhrul in Manipur, celebrated for about seven days in December.
+
+=== 33
+subject: Current Affairs
+chapter: Sports
+subtopic: Cricket — Records, Tournaments and Players
+difficulty: MODERATE
+answer: B
+stem:
+In March 2026, Arundhati Reddy was recognized for which achievement?
+A: Arjuna Award
+B: International Cricket Council (ICC) Women’s Player of the Month
+C: Twenty20 (T20) series win as captain
+D: One Day International (ODI) world record
+solution:
+On 23 March 2026 the ICC named India seamer Arundhati Reddy its Women's Player of the Month for February 2026, after she was the top wicket-taker in India's 2-1 T20I series win in Australia (best 4/22 at Sydney). She was not the captain.
+
+=== 34
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Governance, Policy and Union Territory Reform
+difficulty: MODERATE
+answer: B
+stem:
+Praveen Kumar Srivastava holds which statutory anti-corruption position in India as of 2026?
+A: Chief Information Commissioner (CIC) of India
+B: Central Vigilance Commissioner (CVC) of India
+C: Director of Central Bureau of Investigation (CBI)
+D: Director of Enforcement in India
+solution:
+Praveen Kumar Srivastava, a retired IAS officer, was sworn in as Central Vigilance Commissioner in May 2023. The CVC heads the Central Vigilance Commission, the statutory anti-corruption body under the CVC Act, 2003.
+
+=== 35
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Environment and Biodiversity
+difficulty: MODERATE
+answer: B
+stem:
+With reference to Earth’s biosphere, consider the following statements and choose the **correct** option:
+1. Photosynthesis is the primary process responsible for oxygen production.
+2. Forests are the only natural source of oxygen on Earth.
+3. Marine ecosystems play a major role in maintaining atmospheric oxygen levels.
+Which of the statements above is/are **correct**?
+A: Only 1
+B: 1 and 3 are correct
+C: 2 and 3 are correct
+D: 1, 2 and 3 all are correct
+solution:
+Statement 1 is correct: photosynthesis releases almost all of the free oxygen in the atmosphere.
+
+Statement 2 is wrong: grasslands, crops, algae and above all ocean phytoplankton also produce oxygen.
+
+Statement 3 is correct: marine phytoplankton produce roughly half of Earth's oxygen. So 1 and 3.
+
+=== 36
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: MODERATE
+answer: B
+stem:
+Under India’s Prime Minister's Overarching Scheme for Holistic Nourishment 2.0 (Poshan) in India initiative, the Supplementary Nutrition Programme has been aligned with which set of programmes as part of the Integrated Nutrition Support Programme?
+A: National Health Mission (NHM), Ayushman Bharat, Swachh Bharat Mission
+B: Anganwadi Services Scheme, Scheme for Adolescent Girls, POSHAN Abhiyaan
+C: Mission Indradhanush, Janani Suraksha Yojana, PM Matru Vandana Yojana
+D: Mid-Day Meal Scheme, Skill India Mission, Digital India Programme
+solution:
+Mission Saksham Anganwadi and Poshan 2.0 (2021) brought the Supplementary Nutrition Programme under the Anganwadi Services, the Scheme for Adolescent Girls and POSHAN Abhiyaan together as one Integrated Nutrition Support Programme of the Ministry of Women and Child Development. The other sets belong to the health, sanitation, education and skills ministries.
+
+=== 37
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: HARD
+answer: B
+stem:
+Which Maithili memoir won the Sahitya Akademi Award 2025?
+A: Jeete Jee Allahabad
+B: Dhatri Paat San Gaam
+C: Karhi Khelar Sadhu
+D: Banaras Aa Hum
+solution:
+The Sahitya Akademi Awards 2025 (announced 16 March 2026) gave the Maithili award to Mahendra (Malangia) for the memoir Dhatri Paat San Gaam. Jeete Jee Allahabad is Mamta Kalia's Hindi memoir, and Banaras Aa Hum is Neha Jha Mani's Maithili poetry collection that won the Yuva Puraskar 2025.
+
+=== 38
+subject: Geography
+chapter: Earth's Structure, Landforms and Geological Time
+subtopic: Rocks, Minerals and Geological Time
+difficulty: EASY
+answer: B
+stem:
+Archean rocks contain abundant deposits of all except:
+A: Manganese
+B: Petroleum
+C: Copper
+D: Gold
+solution:
+Archean rocks are the oldest crystalline (igneous and metamorphic) rocks and are rich in metallic minerals such as iron, manganese, copper and gold. Petroleum forms from organic matter buried in much younger sedimentary rocks, so it is not found in Archean rocks.
+
+=== 39
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: HARD
+answer: C
+stem:
+A attacks Z under grave and sudden provocation, reducing the offence to culpable homicide not amounting to murder. B, who secretly hated Z and was not provoked, joins A and intentionally helps kill Z. What is the correct legal position under Section 3(9) of the Bharatiya Nyaya Sanhita, 2023 in India?
+A: Both A and B are guilty only of culpable homicide.
+B: Both A and B are guilty of murder because they acted together.
+C: A is guilty of culpable homicide, while B is guilty of murder.
+D: A is innocent due to provocation, while B alone is guilty of murder.
+solution:
+Section 3(9) BNS (old IPC Section 38) says that where several persons are engaged in a criminal act, they may be guilty of different offences by means of that act. Its own illustration is this case: A, acting under grave and sudden provocation, is guilty only of culpable homicide not amounting to murder, while B, who intended to kill Z and was not provoked, is guilty of murder.
+
+=== 40
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Famous Personalities and Titles
+difficulty: EASY
+answer: A
+stem:
+Which environmentalist from Assam is known for creating a forest single-handedly and is popularly referred to as the “Forest Man of India”?
+A: Jadav Payeng
+B: Sunderlal Bahuguna
+C: Medha Patkar
+D: Chandi Prasad Bhatt
+solution:
+Jadav Payeng planted the Molai forest on a sandbar of the Brahmaputra near Majuli, Assam, and was given the Padma Shri in 2015. Sunderlal Bahuguna and Chandi Prasad Bhatt led the Chipko movement in Uttarakhand, and Medha Patkar led the Narmada Bachao Andolan.
+
+=== 41
+subject: Static GK
+chapter: Sports and Games
+subtopic: Indian Sportspersons and Medal Firsts
+difficulty: EASY
+answer: A
+stem:
+Who is the Indian boxer who became the first Indian woman to win six AIBA (Association Internationale de Boxe Amateur) World Boxing Championship titles?
+A: Mary Kom
+B: Lovlina Borgohain
+C: Nikhat Zareen
+D: Sarita Devi
+solution:
+M. C. Mary Kom won world titles in 2002, 2005, 2006, 2008, 2010 and 2018, the sixth making her the first woman (of any country) to win six. Nikhat Zareen has two world titles, Sarita Devi one, and Lovlina Borgohain is a world and Olympic bronze medallist.
+
+=== 42
+subject: History
+chapter: World History
+subtopic: Renaissance, Exploration and Scientific Revolution
+difficulty: MODERATE
+answer: A
+stem:
+Which architectural element was successfully minimized in the construction of Gothic cathedrals?
+A: The thick solid walls
+B: The tall glass windows
+C: The thin stone ribs
+D: The ornate pointed arches
+solution:
+Gothic builders carried the roof's weight on pointed arches, ribbed vaults and flying buttresses, so the walls no longer had to bear it. The thick solid walls of Romanesque churches were therefore reduced and opened up for tall stained glass windows. The windows, ribs and pointed arches were the features Gothic added, not reduced.
+
+=== 43
+subject: Current Affairs
+chapter: Sports
+subtopic: Cricket — Records, Tournaments and Players
+difficulty: EASY
+answer: A
+stem:
+Which countries jointly hosted the 2025 Women’s Cricket World Cup?
+A: India and Sri Lanka
+B: India and Bangladesh
+C: India and Nepal
+D: India and Pakistan
+solution:
+The ICC Women's Cricket World Cup 2025 (September to November 2025) was co-hosted by India and Sri Lanka; Pakistan played its matches in Colombo. India won it, beating South Africa in the final at Navi Mumbai.
+
+=== 44
+subject: Current Affairs
+chapter: Sports
+subtopic: Other Sports and Personalities
+difficulty: MODERATE
+answer: C
+stem:
+In which city did the 2025 Men’s Hockey Asia Cup, hosted by India, conclude?
+A: Ranchi
+B: Chennai
+C: Rajgir
+D: Bhubaneswar
+solution:
+The 2025 Men's Hockey Asia Cup was held at Rajgir, Bihar, and ended there on 7 September 2025 with India beating South Korea 4-1 in the final, which also gave India a place at the 2026 World Cup.
+
+=== 45
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: National Income and Sectoral Composition
+difficulty: EASY
+answer: D
+stem:
+What does the increased contribution of the service sector after India’s 1991 economic reforms primarily indicate?
+A: A structural collapse of the agricultural sector
+B: A structural decline in the industrial sector
+C: A structural reduction in labour productivity
+D: A structural transformation of the economy
+solution:
+A shift in the share of output from agriculture and industry towards services is structural transformation of the economy. Agriculture and industry kept growing in absolute terms, so neither collapsed, and productivity did not fall.
+
+=== 46
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Governance, Policy and Union Territory Reform
+difficulty: EASY
+answer: B
+stem:
+What is the primary objective of the Business Reforms Action Plan (BRAP)?
+A: Improve the defence business regulatory environment in States and Union Territories
+B: Improve the business regulatory environment in States and Union Territories
+C: Improve the agricultural business regulatory environment in States and Union Territories
+D: Improve the banking business regulatory environment in States and Union Territories
+solution:
+BRAP, run by DPIIT since 2014, ranks States and UTs on reforms that ease doing business, to improve the overall business regulatory environment, not that of one sector.
+
+=== 47
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: B
+stem:
+Following the economic reforms introduced in India in 1991, why did many domestic industries face stronger competition in the Indian market?
+A: Due to expansion of public sector manufacturing enterprises
+B: Due to greater availability of cheaper imported goods
+C: Due to increase in industrial licensing requirements
+D: Due to higher minimum support prices nationwide
+solution:
+The 1991 reforms cut import tariffs and quantitative restrictions, so cheaper imported goods entered the Indian market and competed with domestic industry. Licensing was abolished for most industries, not increased, and the public sector was reduced.
+
+=== 48
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Environment and Biodiversity
+difficulty: EASY
+answer: C
+stem:
+Large-scale environmental degradation in modern societies resulted primarily from which of the following?
+A: Rejecting all forms of traditional environmental knowledge.
+B: Using technological innovations that produced no economic benefits.
+C: Economic growth was pursued without considering ecological consequences.
+D: Establishing wildlife sanctuaries that restricted industrial development.
+solution:
+Modern environmental degradation came mainly from industrialisation and economic growth pursued without regard to their ecological costs (pollution, deforestation, resource depletion). Sanctuaries protect the environment, and the technologies involved did bring economic benefits.
+
+=== 49
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Environment and Biodiversity
+difficulty: EASY
+answer: C
+stem:
+Which of the following conclusions can be inferred from India’s traditional practices of respecting and conserving nature?
+A: Conservation in India is solely the responsibility of governments.
+B: Human survival in India is independent of ecosystem functioning.
+C: Environmental ethics are deeply rooted in Indian traditions.
+D: Urbanisation in India completely disconnects people from nature.
+solution:
+Sacred groves, worship of trees, rivers and animals, and community movements such as the Bishnois show that respect for nature is part of Indian tradition, so environmental ethics are rooted in it. The other options are extreme claims the practices contradict.
+
+=== 50
+subject: Economics
+chapter: Microeconomics — Demand, Supply and Market Structure
+subtopic: Demand, Supply and Elasticity
+difficulty: EASY
+answer: D
+stem:
+Which of the following factors would increase the demand for laptops and shift their demand curve to the right?
+A: An increase in the price of laptops
+B: A decrease in consumer income, assuming laptops are normal goods
+C: An increase in the price of internet services used with laptops
+D: An increase in consumers’ preference for online education
+solution:
+A greater preference for online education raises the demand for laptops at every price, shifting the curve right. A change in the laptop's own price (A) only moves along the curve; lower income for a normal good (B) and a dearer complement such as internet service (C) shift the curve left.
+
+=== 51
+chapter: Statistics
+subtopic: Data, Scales and Presentation
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+**Examine the frequency polygon below to answer the following question.**
+
+**What are the x-axis values (class midpoints) used to plot the frequency polygon?**
+A: 0, 50, 100, 150, 200
+B: 25, 75, 125, 175, 225
+C: 50, 100, 150, 200, 250
+D: 10, 30, 50, 70, 90
+solution:
+The polygon (Number of Days) is drawn over the classes 0-50, 50-100, 100-150, 150-200 and 200-250, with frequencies 4, 10, 18, 12 and 6 plotted at each class's middle.
+
+Class midpoint \(= \frac{\text{lower limit} + \text{upper limit}}{2}\): \(\frac{0 + 50}{2} = 25\), then 75, 125, 175, 225.
+
+Check: the classes are 50 wide, so the midpoints start at 25 and go up in steps of 50; options A and C are the class limits, not the midpoints.
+
+=== 52
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: A
+stem:
+Convert \(\pi\) radians to degrees.
+A: \(180^\circ\)
+B: \(90^\circ\)
+C: \(360^\circ\)
+D: \(270^\circ\)
+solution:
+Degrees \(= \text{radians} \times \frac{180^\circ}{\pi}\), so \(\pi \times \frac{180^\circ}{\pi} = 180^\circ\).
+
+Check: a full turn is \(2\pi\) radians \(= 360^\circ\), and \(\pi\) is half of it, \(180^\circ\).
+
+=== 53
+chapter: Data Interpretation
+subtopic: Bar and Line Graphs
+difficulty: EASY
+answer: A
+figure: stem
+stem:
+**Examine the bar graph below to , answer the following question.**
+
+Which city has the lowest average value across all three zones?
+A: Mumbai
+B: Chennai
+C: Kolkata
+D: Lucknow
+solution:
+The graph (City-wise zone data, Zones A, B, C) reads about: Delhi 320, 310, 330; Mumbai 220, 210, 215; Kolkata 290, 280, 275; Chennai 250, 240, 245; Lucknow 310, 305, 315.
+
+Mumbai's average \(= \frac{220 + 210 + 215}{3} = 215\), the lowest (Chennai 245, Kolkata about 282, Lucknow 310, Delhi 320).
+
+Check: every one of Mumbai's three bars is shorter than every bar of any other city, so its average must be the lowest.
+
+=== 54
+chapter: Surds, Indices and Simplification
+subtopic: Fractions and Decimals
+difficulty: EASY
+answer: B
+stem:
+If \(\frac{3}{4}\) of a number is 72, then what is \(\frac{2}{3}\) of that same number?
+A: 54
+B: 64
+C: 74
+D: 84
+solution:
+The number \(= 72 \times \frac{4}{3} = 96\).
+
+\(\frac{2}{3} \times 96 = 64\).
+
+Check: \(\frac{2}{3} \div \frac{3}{4} = \frac{8}{9}\), and \(72 \times \frac{8}{9} = 64\).
+
+=== 55
+chapter: Time, Speed and Distance
+subtopic: Speed Changes and Equations
+difficulty: EASY
+answer: C
+stem:
+Ramesh travels from his home to college at 40 km/h and arrives 25 minutes late. On the following day, he increases his speed to 50 km/h but is still 10 minutes late. Find the distance between his home and college.
+A: 30 km
+B: 40 km
+C: 50 km
+D: 60 km
+solution:
+The two journeys differ by \(25 - 10 = 15\) minutes \(= \frac{1}{4}\) hour.
+
+\(\frac{d}{40} - \frac{d}{50} = \frac{1}{4}\), so \(\frac{d}{200} = \frac{1}{4}\) and \(d = 50\) km.
+
+Check: 50 km takes 75 minutes at 40 km/h and 60 minutes at 50 km/h, a difference of 15 minutes.
+
+=== 56
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: D
+stem:
+Find the value of \(\frac{(0.87)^3 - (0.13)^3}{(0.87)^2 + 0.1131 + (0.13)^2}\).
+A: 0.48
+B: 0.56
+C: 0.24
+D: 0.74
+solution:
+With \(a = 0.87\) and \(b = 0.13\): \(ab = 0.1131\), so the denominator is \(a^2 + ab + b^2\).
+
+\(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\), so the value is \(a - b = 0.87 - 0.13 = 0.74\).
+
+Check: \(0.87^3 - 0.13^3 = 0.658503 - 0.002197 = 0.656306\) and \(0.7569 + 0.1131 + 0.0169 = 0.8869\); \(0.8869 \times 0.74 = 0.656306\).
+
+=== 57
+chapter: Number System
+subtopic: Divisibility Rules and Missing Digits
+difficulty: MODERATE
+answer: B
+stem:
+If a 6-digit number 4x57y2 is divisible by 72, then what is the value of (x + y)?
+A: 8
+B: 9
+C: 10
+D: 7
+solution:
+\(72 = 8 \times 9\), so the number must be divisible by both 8 and 9.
+
+By 8: the last three digits 7y2 must be divisible by 8. Of 702, 712, ..., 792 only 712, 752 and 792 are, so \(y = 1, 5\) or 9.
+
+By 9: the digit sum \(4 + x + 5 + 7 + y + 2 = 18 + x + y\) must be a multiple of 9, so \(x + y = 9\) or 18 (or 0, impossible as \(y \ge 1\)).
+
+With \(y = 1\), \(x = 8\); with \(y = 5\), \(x = 4\): both give \(x + y = 9\), the only value among the options.
+
+Check: \(485712 = 72 \times 6746\).
+
+=== 58
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: C
+stem:
+A, B, and C started a business with capital in the ratio 2:3:5. At the end of 4 months, A increases his capital by 50%, and B decreases his capital by \(33\frac{1}{3}\%\). Find the profit ratio at the end of the year.
+A: 11 : 13 : 20
+B: 14 : 13 : 30
+C: 8 : 7 : 15
+D: 8 : 9 : 15
+solution:
+Take capitals 2, 3, 5. After 4 months A has \(2 \times 1.5 = 3\) and B has \(3 \times \frac{2}{3} = 2\) for the remaining 8 months.
+
+A: \(2 \times 4 + 3 \times 8 = 32\). B: \(3 \times 4 + 2 \times 8 = 28\). C: \(5 \times 12 = 60\).
+
+Ratio \(= 32 : 28 : 60 = 8 : 7 : 15\).
+
+Check with capitals 20, 30, 50: A \(80 + 240 = 320\), B \(120 + 160 = 280\), C \(600\); \(320 : 280 : 600 = 8 : 7 : 15\).
+
+=== 59
+chapter: Averages
+subtopic: Sum and Mean
+difficulty: EASY
+answer: B
+stem:
+Given that the average of five numbers is 27, and that excluding one number results in an average of 25 for the remaining four numbers, determine the value of the excluded number.
+A: 45
+B: 35
+C: 55
+D: 75
+solution:
+Sum of five \(= 5 \times 27 = 135\); sum of four \(= 4 \times 25 = 100\).
+
+Excluded number \(= 135 - 100 = 35\).
+
+Check: the excluded number is 2 above the old average and lifts each of the other four by 2, so it is \(27 + 4 \times 2 = 35\).
+
+=== 60
+chapter: Coordinate Geometry
+subtopic: Lines, Distance and Area
+difficulty: MODERATE
+answer: C
+stem:
+Determine the area of the region formed by the graph of the equation \(y=|x-1|\) and the line \(y=3\).
+A: 6 sq. units
+B: 12 sq. units
+C: 9 sq. units
+D: 18 sq. units
+solution:
+\(y = |x - 1|\) is a V with its vertex at (1, 0). It meets \(y = 3\) where \(|x - 1| = 3\), at \(x = -2\) and \(x = 4\).
+
+The region is a triangle with base \(4 - (-2) = 6\) and height 3: area \(= \frac{1}{2} \times 6 \times 3 = 9\) sq. units.
+
+Check: the triangle splits into two right triangles with legs 3 and 3, each \(\frac{9}{2}\); together 9.
+
+=== 61
+chapter: Mensuration 3D
+subtopic: Melting and Recasting
+difficulty: EASY
+answer: C
+stem:
+If a cube has a diagonal of \(18\sqrt{3}\) cm and is melted to form a cuboid, its length is equal to the side of the cube, and its breadth is 9 cm. Find the height of the cuboid.
+A: 44 cm
+B: 27 cm
+C: 36 cm
+D: 49 cm
+solution:
+Cube diagonal \(= a\sqrt{3} = 18\sqrt{3}\), so the side \(a = 18\) cm and the volume is \(18^3 = 5832\ \text{cm}^3\).
+
+Cuboid: \(18 \times 9 \times h = 5832\), so \(h = \frac{5832}{162} = 36\) cm.
+
+Check: length is the cube's side, so \(9 \times h = 18 \times 18\), giving \(h = 36\).
+
+=== 62
+chapter: Trigonometric Ratios and Identities
+subtopic: Reciprocal Pairs — sec ± tan and cosec ± cot
+difficulty: MODERATE
+answer: A
+stem:
+If \(\text{cosec}\,\theta + \cot\theta = \frac{5}{2}\), find the value of \(\tan\theta\).
+A: \(\frac{20}{21}\)
+B: \(\frac{2}{5}\)
+C: \(\frac{21}{20}\)
+D: \(\frac{5}{2}\)
+solution:
+\(\text{cosec}^2\theta - \cot^2\theta = 1\), so \(\text{cosec}\,\theta - \cot\theta = \frac{2}{5}\).
+
+Subtracting: \(2\cot\theta = \frac{5}{2} - \frac{2}{5} = \frac{21}{10}\), so \(\cot\theta = \frac{21}{20}\) and \(\tan\theta = \frac{20}{21}\).
+
+Check: \(\text{cosec}\,\theta = \frac{29}{20}\) (adding), and \(\left(\frac{29}{20}\right)^2 - \left(\frac{21}{20}\right)^2 = \frac{841 - 441}{400} = 1\).
+
+=== 63
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: MODERATE
+answer: D
+stem:
+If \(X = \sqrt{\frac{\sqrt{10}+3}{\sqrt{10}-3}}\), then what is the value of \(X^2 + \frac{1}{X^2}\)?
+A: 16
+B: 25
+C: 32
+D: 38
+solution:
+\(X^2 = \frac{\sqrt{10} + 3}{\sqrt{10} - 3} = \frac{(\sqrt{10} + 3)^2}{10 - 9} = 19 + 6\sqrt{10}\).
+
+\(\frac{1}{X^2} = \frac{\sqrt{10} - 3}{\sqrt{10} + 3} = 19 - 6\sqrt{10}\).
+
+\(X^2 + \frac{1}{X^2} = 38\).
+
+Check: \(\sqrt{10} \approx 3.1623\), so \(X^2 \approx \frac{6.1623}{0.1623} \approx 37.97\) and \(\frac{1}{X^2} \approx 0.026\); sum about 38.
+
+=== 64
+chapter: Triangles
+subtopic: Congruent Triangles
+difficulty: EASY
+answer: A
+stem:
+Triangles \(\triangle ABC\) and \(\triangle PQR\) satisfy the conditions AB = PQ and \(\angle B = \angle Q\). Under what additional condition can we conclude that \(\triangle ABC \cong \triangle PQR\) by the SAS congruence criterion?
+A: BC = QR
+B: AC = PR
+C: AC = QR
+D: BC = PQ
+solution:
+SAS needs the equal angle to lie between the two equal sides. \(\angle B\) lies between AB and BC, and \(\angle Q\) between PQ and QR.
+
+With AB = PQ already given, the second pair must be BC = QR.
+
+Check: AC = PR would give SSA, which is not a congruence criterion; C and D pair non-corresponding sides.
+
+=== 65
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: MODERATE
+answer: D
+stem:
+A gold biscuit weighing 11 kg contained only 82% gold and the rest copper. If it was alloyed with another gold biscuit and the resulting alloy had a mass of 28 kg and contained 90% gold, then find the approximate percentage of gold in the second biscuit?
+A: 90.5%
+B: 92.7%
+C: 94.8%
+D: 95.2%
+solution:
+Gold in the first biscuit \(= 0.82 \times 11 = 9.02\) kg; gold in the alloy \(= 0.9 \times 28 = 25.2\) kg.
+
+The second biscuit weighs \(28 - 11 = 17\) kg and holds \(25.2 - 9.02 = 16.18\) kg of gold: \(\frac{16.18}{17} \times 100 \approx 95.18\% \approx 95.2\%\).
+
+Check by alligation: \((p - 90) : (90 - 82) = 11 : 17\), so \(p - 90 = \frac{88}{17} \approx 5.18\) and \(p \approx 95.2\%\).
+
+=== 66
+chapter: Data Interpretation
+subtopic: Pie Charts
+difficulty: EASY
+answer: A
+figure: stem
+stem:
+The following pie-chart shows the percentage distribution of the annual budget allocation across various departments. Study the pie-chart carefully and answer the question based on it.
+
+If the company decides to double the budget for 'Research & Development' by reducing the budget for 'Miscellaneous' and 'Infrastructure' equally, what will be the new percentage share of 'Miscellaneous' in the budget?
+A: 0%
+B: 5%
+C: 2.5%
+D: 4.5%
+solution:
+The chart gives Salaries 25%, Marketing 25%, Research & Development 20%, Infrastructure 20% and Miscellaneous 10%.
+
+Doubling R&D needs 20% more, taken equally: 10% from Miscellaneous and 10% from Infrastructure.
+
+Miscellaneous becomes \(10\% - 10\% = 0\%\).
+
+Check: new shares 25 + 25 + 40 + 10 + 0 = 100%.
+
+=== 67
+chapter: Simple and Compound Interest
+subtopic: Sums Lent at Two Rates
+difficulty: EASY
+answer: D
+stem:
+An engineer splits an investment of ₹6,00,000 into two equal parts. The first part is invested at an annual simple interest rate of 8%, and the second part is invested at an annual simple interest rate of 11%. If both parts are invested for a duration of 5 years, calculate the total simple interest earned from both investments combined.
+A: ₹2,00,000
+B: ₹2,25,000
+C: ₹2,22,000
+D: ₹2,85,000
+solution:
+Each part is ₹3,00,000. Interest at 8%: \(\frac{300000 \times 8 \times 5}{100} = 1,20,000\). At 11%: \(\frac{300000 \times 11 \times 5}{100} = 1,65,000\).
+
+Total \(= 1,20,000 + 1,65,000 = 2,85,000\), so ₹2,85,000.
+
+Check: equal parts earn the average rate, 9.5%, on the whole: \(\frac{600000 \times 9.5 \times 5}{100} = 2,85,000\).
+
+=== 68
+chapter: Trigonometric Ratios and Identities
+subtopic: Standard Values and Simple Equations
+difficulty: EASY
+answer: A
+stem:
+If \(\cos A = \frac{1}{2}\) and \(\sin B = \frac{1}{2}\), where A and B are acute angles, then find the value of \(A - B\).
+A: \(30^\circ\)
+B: \(45^\circ\)
+C: \(60^\circ\)
+D: \(90^\circ\)
+solution:
+\(\cos A = \frac{1}{2}\) gives \(A = 60^\circ\); \(\sin B = \frac{1}{2}\) gives \(B = 30^\circ\).
+
+\(A - B = 30^\circ\).
+
+Check: \(\cos 60^\circ = \sin 30^\circ = \frac{1}{2}\), and \(60^\circ + 30^\circ = 90^\circ\) as expected for complementary angles.
+
+=== 69
+chapter: Time and Work
+subtopic: Man-Days and Man-Hours
+difficulty: EASY
+answer: A
+stem:
+A team of 15 volunteers can plant a plot of saplings in 8 hours. On the day of the project, 5 volunteers do not show up. Assuming all volunteers work at the same pace, how long will it take the remaining team to complete the planting?
+A: 12 hrs
+B: 11.5 hrs
+C: 10 hrs
+D: 9.6 hrs
+solution:
+Work \(= 15 \times 8 = 120\) volunteer-hours. With \(15 - 5 = 10\) volunteers: \(\frac{120}{10} = 12\) hours.
+
+Check: the team is \(\frac{2}{3}\) the size, so the time is \(\frac{3}{2} \times 8 = 12\) hours.
+
+=== 70
+chapter: Trigonometric Ratios and Identities
+subtopic: Complementary and Allied Angles
+difficulty: MODERATE
+answer: B
+stem:
+If \(\tan A = \cot B\) and \(\cos A = \sin(90^\circ - 2B)\) for acute angles, find A and B.
+A: \(A=30^\circ, B=60^\circ\)
+B: \(A=60^\circ, B=30^\circ\)
+C: \(A=45^\circ, B=45^\circ\)
+D: \(A=50^\circ, B=40^\circ\)
+solution:
+\(\tan A = \cot B = \tan(90^\circ - B)\), so \(A + B = 90^\circ\).
+
+\(\cos A = \sin(90^\circ - 2B) = \cos 2B\), so \(A = 2B\).
+
+Then \(3B = 90^\circ\): \(B = 30^\circ\), \(A = 60^\circ\).
+
+Check: \(\tan 60^\circ = \sqrt{3} = \cot 30^\circ\), and \(\sin(90^\circ - 60^\circ) = \sin 30^\circ = \frac{1}{2} = \cos 60^\circ\).
+
+=== 71
+chapter: Algebraic Identities and Simplification
+subtopic: Sums and Products of Three Variables
+difficulty: EASY
+answer: B
+stem:
+If p + q + r = 24 and pq + qr + rp = 65, then find the value of \(p^2 + q^2 + r^2\).
+A: 412
+B: 446
+C: 486
+D: 526
+solution:
+\(p^2 + q^2 + r^2 = (p + q + r)^2 - 2(pq + qr + rp) = 576 - 130 = 446\).
+
+Check: \(446 + 2 \times 65 = 576 = 24^2\), as \((p + q + r)^2 = p^2 + q^2 + r^2 + 2(pq + qr + rp)\) requires.
+
+=== 72
+chapter: Surds, Indices and Simplification
+subtopic: Indices and Square Roots
+difficulty: MODERATE
+answer: B
+stem:
+Which of the following is true?
+A: \(\sqrt[4]{10} > \sqrt[3]{6}\)
+B: \(\sqrt[3]{6} > \sqrt[4]{10}\)
+C: \(\sqrt[3]{6}\) and \(\sqrt[4]{10}\) cannot be compared
+D: \(\sqrt[3]{6} = \sqrt[4]{10}\)
+solution:
+Raise both to the 12th power (LCM of 3 and 4): \((\sqrt[3]{6})^{12} = 6^4 = 1296\) and \((\sqrt[4]{10})^{12} = 10^3 = 1000\).
+
+\(1296 > 1000\), so \(\sqrt[3]{6} > \sqrt[4]{10}\).
+
+Check: \(\sqrt[3]{6} \approx 1.817\) and \(\sqrt[4]{10} \approx 1.778\).
+
+=== 73
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: B
+stem:
+Two intersecting circles have a common tangent line and a common chord. The line segment joining the centers of these two circles is always perpendicular to:
+A: The common tangent line, only if the two circles have equal radii.
+B: The common chord of the two circles.
+C: The tangent drawn from an external point to only one circle.
+D: The common tangent line, regardless of the radii of the circles.
+solution:
+Each centre is equidistant from the two ends of the common chord, so both centres lie on its perpendicular bisector. The line of centres is therefore always perpendicular to the common chord (and bisects it).
+
+Check: for equal radii a direct common tangent is parallel to the line of centres, not perpendicular, so A and D fail; C names no fixed line.
+
+=== 74
+chapter: Simple and Compound Interest
+subtopic: Instalments and Difference of SI and CI
+difficulty: MODERATE
+answer: A
+stem:
+A laptop is available for ₹66,550 by cash payment or by paying ₹50,000 as down payment and the balance in three equal annual instalments. If interest is charged at 10% per annum compounded annually, what is the amount of each instalment?
+A: ₹6,655
+B: ₹6,500
+C: ₹6,750
+D: ₹6,810
+solution:
+Balance \(= 66550 - 50000 = 16550\), so ₹16,550 is the present value of the three instalments x.
+
+\(\frac{x}{1.1} + \frac{x}{1.21} + \frac{x}{1.331} = 16550\). Multiplying by 1.331: \(x(1.21 + 1.1 + 1) = 3.31x = 22028.05\), so \(x = 6655\).
+
+Check: \(\frac{6655}{1.1} = 6050\), \(\frac{6655}{1.21} = 5500\), \(\frac{6655}{1.331} = 5000\); \(6050 + 5500 + 5000 = 16550\).
+
+=== 75
+chapter: Ratio, Proportion and Variation
+subtopic: Combining and Changing Ratios
+difficulty: MODERATE
+answer: C
+stem:
+Boxes A, B and C initially contain items in the ratio 3 : 4 : 5. A gives one-third of its items to B; B then gives one-fourth of its new total to C. What is the final ratio A : B : C?
+A: 8 : 20 : 24
+B: 6 : 15 : 25
+C: 8 : 15 : 25
+D: 8 : 15 : 20
+solution:
+Take A = 36, B = 48, C = 60. A gives 12 to B: A = 24, B = 60.
+
+B gives \(\frac{60}{4} = 15\) to C: B = 45, C = 75.
+
+Final ratio \(= 24 : 45 : 75 = 8 : 15 : 25\).
+
+Check: the total stays \(36 + 48 + 60 = 144\), and \(24 + 45 + 75 = 144\).
+
+=== 76
+chapter: Grammar
+subtopic: Agreement, Determiners and Set Phrases
+difficulty: EASY
+answer: C
+context:
+Read the passage and answer the questions:
+
+The pyramids, most famously epitomized by the colossal structures at Giza, remain one of humanity's most astonishing architectural feats. Constructed over 4,500 years ago, these geometric marvels continue to baffle engineers, historians, and archaeologists alike. Despite centuries of scrutiny, the exact methodologies employed in their construction elude definitive explanation.
+
+The prevailing theories suggest that a combination of ingenuity, rudimentary tools, and sheer human determination enabled the transportation and placement of multi-ton limestone blocks with astonishing precision. However, emerging hypotheses propose that the ancient Egyptians may have leveraged techniques far more sophisticated than previously acknowledged, including the potential use of water to reduce friction on desert sands or the employment of lost materials like early forms of concrete.
+
+Beyond the mechanics of their assembly, the pyramids encapsulate profound cultural and religious significance. They were not merely tombs, but cosmic monuments designed to ensure the pharaohs’ transcendence into the afterlife, aligning meticulously with celestial bodies to reflect a deeper metaphysical order. The internal labyrinths, adorned with cryptic hieroglyphs and symbolic chambers, further attest to a civilization whose understanding of mathematics, astronomy, and theology was remarkably advanced.
+
+Today, while modern technology such as satellite imaging and muon radiography peels back some layers of mystery, the pyramids still guard many of their secrets. They stand not merely as relics of a bygone era, but as enduring testaments to humanity’s timeless pursuit of greatness, ingenuity, and the eternal enigma of existence itself.
+stem:
+**Identify the correct form of the verb that should fill the blank:**
+
+"The pyramids, most famously epitomized by the colossal structures at Giza, ___ one of humanity's most astonishing architectural feats."
+A: is
+B: was
+C: are
+D: were
+solution:
+The subject is the plural "The pyramids" (the phrase between the commas does not change it), and the pyramids still stand today, so the plural present "are" fits. "Is" and "was" are singular, and "were" would wrongly put a lasting fact in the past.
+
+=== 77
+chapter: Grammar
+subtopic: Connectors and Clause Joining
+difficulty: EASY
+answer: A
+context_from: 76
+stem:
+**Choose the correct conjunction to complete the sentence:**
+
+"The pyramids were not merely tombs, ___ cosmic monuments designed to ensure the pharaohs’ transcendence."
+A: but
+B: and
+C: or
+D: for
+solution:
+"Not merely ... but" is the paired form (not only ... but also), and the passage itself reads "They were not merely tombs, but cosmic monuments". And, or and for do not complete the pair.
+
+=== 78
+chapter: Reading Comprehension
+subtopic: Word Meaning in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+What is the meaning of **"transcendence"** as used in the passage?
+A: Fall from power
+B: Rising above normal limits
+C: Physical transformation
+D: Intellectual decline
+solution:
+Transcendence is going beyond ordinary limits; the pyramids were meant to carry the pharaohs beyond earthly life into the afterlife. Fall from power and intellectual decline are opposites in direction, and the passage speaks of a spiritual passage, not a physical transformation.
+
+=== 79
+chapter: Reading Comprehension
+subtopic: Word Hunts, Antonyms and Word Forms
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+Which word in the passage is closest in meaning to **"hypotheses"**?
+A: Proofs
+B: Theories
+C: Facts
+D: Questions
+solution:
+A hypothesis is a proposed explanation not yet proved, that is, a theory; the passage pairs "The prevailing theories" with "emerging hypotheses". Proofs and facts are established, the opposite of a hypothesis, and questions are not explanations.
+
+=== 80
+chapter: Reading Comprehension
+subtopic: Finding Facts in the Passage
+difficulty: MODERATE
+answer: C
+context_from: 76
+stem:
+According to the passage, which of the following best describes the primary cultural significance of the pyramids?
+A: They symbolized military power.
+B: They represent spiritual power.
+C: They represented a metaphysical journey linked to celestial alignment.
+D: They were primarily built to showcase wealth to rival civilizations.
+solution:
+The third paragraph calls them cosmic monuments meant to ensure the pharaohs' transcendence into the afterlife, aligned with celestial bodies to reflect a deeper metaphysical order: a metaphysical journey linked to celestial alignment. The passage never mentions military power, wealth or rivals, and "spiritual power" is vaguer than what it says.
+
+=== 81
+chapter: Spotting Errors
+subtopic: Tenses and Verb Forms
+difficulty: MODERATE
+answer: C
+stem:
+Improve the sentence by selecting the appropriate tense of the underlined words.
+
+While he \(\underline{\text{deliver}}\) his speech, the audience \(\underline{\text{listened}}\) attentively.
+A: delivers, listens
+B: delivered, listened
+C: was delivering, was listening
+D: had delivered, had listened
+solution:
+"While" joins two actions going on at the same time over a stretch of the past, which takes the past continuous in both clauses: While he was delivering his speech, the audience was listening attentively. "Deliver" cannot stay in the present beside a past verb, the simple present (A) breaks the past time, and the past perfect (D) would put both actions before some other past event.
+
+=== 82
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: EASY
+answer: C
+stem:
+Select the most appropriate synonym of the given word. **ELOQUENCE**
+A: Halting
+B: Hesitant
+C: Fluency
+D: Stammering
+solution:
+Eloquence is fluent, persuasive speaking, so fluency is the synonym. Halting, hesitant and stammering describe the opposite, broken speech.
+
+=== 83
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: EASY
+answer: B
+stem:
+Select the most appropriate synonym of the given word. **SYCOPHANT**
+A: Advisor
+B: Flatterer
+C: Companion
+D: Advocate
+solution:
+A sycophant is a person who flatters someone powerful to win favour: a flatterer. An advisor, companion or advocate need not flatter anyone.
+
+=== 84
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: B
+stem:
+Select the most appropriate antonym of the given word. **Rehabilitation**
+A: Recuperation
+B: Deterioration
+C: Restoration
+D: Adjustment
+solution:
+Rehabilitation is restoring someone or something to a good condition; its opposite is deterioration, becoming worse. Recuperation and restoration are near-synonyms, and adjustment is unrelated.
+
+=== 85
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: C
+stem:
+Convert the below given passive voice sentence into active voice.
+
+"The national award was presented to the artist by the President of India".
+A: The President of India presents the national award to the artist
+B: The President of India is presenting the national award to the artist
+C: The President of India presented the national award to the artist
+D: The President of India has presented the national award to the artist
+solution:
+"Was presented" is the simple past passive, so the active keeps the simple past: The President of India presented the national award to the artist. A is simple present, B present continuous and D present perfect.
+
+=== 86
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: B
+stem:
+Four parts of a sentence are given below in a jumbled order.
+
+When arranged correctly, they form a complete and meaningful sentence.
+
+While multiple combinations may appear grammatically correct, choose the one that best conveys the intended meaning as per the given options.
+
+A. to ensure faster delivery
+B. across departments
+C. services are being digitised
+D. through the Digital India program
+A: D-B-C-A
+B: C-B-D-A
+C: B-D-A-C
+D: A-C-B-D
+solution:
+C carries the subject and verb, "services are being digitised"; B says where, "across departments"; D says how, "through the Digital India program"; and A gives the purpose: Services are being digitised across departments through the Digital India program to ensure faster delivery. C-B-D-A.
+
+=== 87
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: B
+stem:
+Which of the following words is **misspelt**?
+A: Juxtaposition
+B: Sychophant
+C: Obfuscate
+D: Quandary
+solution:
+The correct spelling is **sycophant** (no h after the first c). Juxtaposition, obfuscate and quandary are spelt correctly.
+
+=== 88
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: HARD
+answer: C
+blind: D
+note: judgement item: our blind answer took the narrower art term verism, read from "mundane or trivial subjects"; SSC's key takes the general term for portraying everyday life as it is. The bank carries SSC's answer
+stem:
+Which term refers to **"The portrayal of realistic and detailed scenes of everyday life, often focusing on mundane or trivial subjects"**?
+A: Impressionism
+B: Surrealism
+C: Realism
+D: Verism
+solution:
+Impressionism records fleeting impressions of light and colour, and surrealism depicts dreamlike, irrational images, so neither fits. Verism is a narrow later label for an extreme strain of the same tendency.
+
+Realism is the movement in art and literature that portrays ordinary, everyday life truthfully and in detail, choosing commonplace subjects over idealised or heroic ones. That is exactly the definition given, so the term is Realism.
+
+=== 89
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+
+**"The sword of Damocles"**
+A: A lucky opportunity
+B: A constant threat hanging over someone
+C: A weapon of power
+D: A tool for justice
+solution:
+In the Greek tale, Damocles sat beneath a sword hung by a single hair, so the sword of Damocles is an ever-present danger hanging over someone.
+
+=== 90
+chapter: Grammar
+subtopic: Parts of Speech: Adjectives and Determiners
+difficulty: EASY
+answer: A
+stem:
+**Fill in the blank with the most appropriate option:**
+
+His recent paper is as ___ as any ever published in the journal's history.
+A: insightful
+B: more insightful
+C: most insightful
+D: insightfully
+solution:
+The comparison of equality "as ... as" takes the positive degree of the adjective: as insightful as. The comparative and superlative cannot sit inside "as ... as", and the adverb "insightfully" cannot follow "is" to describe the paper.
+
+=== 91
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: B
+stem:
+**Fill in the blank with the most appropriate option:**
+
+The speaker’s tone, marked by sarcastic inflections, stood in stark ___ to the solemnity of the occasion.
+A: proportion
+B: contrast
+C: parallel
+D: deference
+solution:
+A sarcastic tone is the opposite of a solemn occasion, and the fixed phrase is "in stark contrast to". Proportion, parallel and deference do not go with "stark" or give that meaning.
+
+=== 92
+chapter: Idioms and Phrases
+subtopic: Idioms: Feelings and States of Mind
+difficulty: EASY
+answer: D
+stem:
+What does the idiom "To have a chip on one's shoulder" mean?
+A: To be overly cautious
+B: To be very confident in one's abilities
+C: To be unaware of one's surroundings
+D: To hold a grudge or be easily offended
+solution:
+To have a chip on one's shoulder is to carry a grievance, feeling resentful and quick to take offence.
+
+=== 93
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: MODERATE
+answer: B
+blind: C
+note: judgement item: our blind answer took the past perfect to mark the verifying as earlier than the paper's state; SSC's key takes the simple past, which matches the main clause and is standard when "because" already makes the order plain. The bank carries SSC's answer
+stem:
+**Choose the most suitable option to replace the underlined part of the sentence. If the sentence is already correct, select ‘No substitution required:**
+
+The research paper was full of errors because the data \(\underline{\text{is not verified}}\) by any expert.
+A: has not been verified
+B: was not verified
+C: had not been verified
+D: No substitution required
+solution:
+The present "is not verified" clashes with the past main clause, and the present perfect "has not been verified" ties the verifying to the present, which also breaks the past time of the sentence.
+
+The main clause is in the simple past ("was full of errors"), so the reason clause takes the simple past too: the data was not verified by any expert. "Because" already shows which came first, so no other tense is needed.
+
+=== 94
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: D
+stem:
+Choose the correctly spelt word that best completes the sentence meaningfully.
+
+The company's new marketing strategy has received _________ feedback from customers.
+A: positiv
+B: posotive
+C: positve
+D: positive
+solution:
+The correct spelling is **positive**: received positive feedback. Positiv drops the final e, posotive has o for i, and positve drops the second i.
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: B
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage.**
+
+1. The sample is then placed for testing.
+
+2. A detailed report is generated after analysis.
+
+3. The test begins after the equipment is confirmed ready.
+
+4. The technician calibrates the instrument using standard samples.
+A: 1-4-3-2
+B: 4-1-3-2
+C: 3-4-2-1
+D: 2-1-4-3
+solution:
+The procedure opens with calibrating the instrument (4); "then" in 1 follows it, placing the sample; the test begins once all is ready (3); and the report comes last, after analysis (2). 4-1-3-2.
+
+=== 96
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: A
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage.**
+
+1. The Panchayat submits its annual development plan as per the bottom-up planning mandate.
+
+2. Delays in fund release from the state treasury lead to stalled work mid-cycle.
+
+3. The District Planning Committee forwards the plan to the state department.
+
+4. Budget approvals are issued after prolonged scrutiny and conditionalities.
+A: 1-3-4-2
+B: 2-4-3-1
+C: 3-1-2-4
+D: 4-1-3-2
+solution:
+Bottom-up planning starts at the Panchayat (1), the District Planning Committee forwards "the plan" upward (3), the state approves the budget after scrutiny (4), and delays in releasing funds then stall the work (2). 1-3-4-2.
+
+=== 97
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: C
+stem:
+Select the most appropriate antonym of the given word. **Euphoria**
+A: Bliss
+B: Elation
+C: Despair
+D: Joy
+solution:
+Euphoria is intense happiness; its opposite is despair, a complete loss of hope. Bliss, elation and joy are synonyms.
+
+=== 98
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: A
+stem:
+Spot the **correct spelling** of a five-year interval term.
+A: Quinquennial
+B: Quinquenniel
+C: Quinquenial
+D: Quinquannial
+solution:
+The word is **quinquennial** (Latin quinque, five, and annus, year): double n and the ending "-ial". Quinquenniel has the wrong ending, quinquenial drops an n, and quinquannial has a for e.
+
+=== 99
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: A
+stem:
+Choose the correct **one-word substitute** for: 'A person who is excessively concerned with minor details and rules'.
+A: Pedant
+B: Recluse
+C: Egoist
+D: Stoic
+solution:
+A pedant is overly concerned with minor details and rules. A recluse lives apart from others, an egoist is self-centred, and a stoic bears hardship without complaint.
+
+=== 100
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: MODERATE
+answer: C
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+
+The professor gave a long **lecture** on postmodernism.
+A: The lecture began at 2 PM.
+B: The lecture hall was packed.
+C: He will lecture the students on discipline.
+D: Students attended the lecture daily.
+solution:
+In the given sentence "lecture" is a noun, a formal talk. A homonym is the same word with a different meaning, and only C uses it differently, as a verb meaning to scold or reprimand at length. A, B and D all use the noun sense of a talk.
+
