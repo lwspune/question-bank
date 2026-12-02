@@ -4,7 +4,9 @@
  * staff left out; the lesson of migration 0307: one student re-answering in
  * drill is not "most students"). Read-only.
  *
- *   npx tsx scripts/option-reasons/build-batch.ts --name=calibration-1 [--size=200] [--slices=6] [--min=5]
+ *   npx tsx scripts/option-reasons/build-batch.ts --name=calibration-1 [--size=200] [--slices=6] [--min=5] [--exclude=calibration-1,batch-2]
+ *
+ * --exclude names earlier batches whose manifests list questions already done (settled or held out).
  *
  * Writes:
  *   scripts/option-reasons/batches/<name>.manifest.json  (committed: ids, content_hash, picks per option)
@@ -14,7 +16,7 @@
  * an agent cannot see the figure, so its reasons would be guesses.
  * Needs SUPABASE_DB_URL in the environment.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "pg";
 
@@ -27,6 +29,7 @@ const NAME = arg("name", "");
 const SIZE = Number(arg("size", "200"));
 const SLICES = Number(arg("slices", "6"));
 const MIN = Number(arg("min", "5"));
+const EXCLUDE = arg("exclude", "").split(",").filter(Boolean);
 
 const SQL = `
 with staff as (select user_id from platform_admins union select user_id from org_members),
@@ -95,14 +98,19 @@ async function main() {
     await db.query("set transaction read only").catch(() => undefined);
     const { rows } = await db.query<Row>(SQL, [MIN]);
     const withFigure = rows.filter((r) => r.image_url || r.options.some((o) => o.image_url));
-    const usable = rows.filter((r) => !withFigure.includes(r));
+    const done = new Set<string>();
+    for (const b of EXCLUDE) {
+      const m = JSON.parse(readFileSync(join("scripts", "option-reasons", "batches", `${b}.manifest.json`), "utf8")) as { questions: { id: string }[] };
+      for (const q of m.questions) done.add(q.id);
+    }
+    const usable = rows.filter((r) => !withFigure.includes(r) && !done.has(r.id));
     const batch = usable.slice(0, SIZE);
 
     const manifest = {
       name: NAME,
       built: new Date().toISOString(),
       rule: `PUBLIC MCQs, not cancelled, ${MIN}+ students with a wrong pick (staff out), most first; no figure`,
-      pool: { qualifying: rows.length, withFigureSkipped: withFigure.length, usable: usable.length },
+      pool: { qualifying: rows.length, withFigureSkipped: withFigure.length, alreadyDone: done.size, excluded: EXCLUDE, usable: usable.length },
       questions: batch.map((r) => ({ id: r.id, content_hash: r.content_hash, exam: r.exam, subject: r.subject, students: r.students, picks: r.picks ?? {} })),
     };
     const batchDir = join("scripts", "option-reasons", "batches");

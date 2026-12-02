@@ -19,6 +19,12 @@
  *
  *   npx tsx scripts/option-reasons/settle.ts --batch=calibration-1 --slice=3
  *
+ * `--kind-differs=checker` (or writer) settles a row where both passes give a
+ * reason and differ only in mistake_kind by taking that pass's row: from batch
+ * 2 on, both passes lead with the pull, and a label difference is not a
+ * disagreement about the slip. The main session still reads every such row on
+ * the settle sheet and overrides by decision.
+ *
  * A decision's question_id may be the 8-character prefix the settle sheet
  * shows; it must match exactly one question of the slice.
  */
@@ -56,6 +62,7 @@ const checker = JSON.parse(readFileSync(join(dir, `checker-${sliceNo}.json`), "u
 const decisionsPath = join(dir, `decisions-${sliceNo}.json`);
 const decisions = existsSync(decisionsPath) ? (JSON.parse(readFileSync(decisionsPath, "utf8")) as Decision[]) : [];
 const prefer = arg("prefer", "checker");
+const kindDiffers = arg("kind-differs", "");
 const fullId = (id: string): string => {
   const hits = slice.filter((q) => q.question_id.startsWith(id));
   if (hits.length !== 1) throw new Error(`decision id ${id} matches ${hits.length} questions in slice ${sliceNo}`);
@@ -103,6 +110,9 @@ for (const q of slice) {
     } else if (d?.take === "writer" || d?.take === "checker") {
       const src = d.take === "writer" ? w : c;
       if (src) pick = { reason: src.reason, no_common_reason: src.no_common_reason, mistake_kind: src.mistake_kind, checked_how: d.checked_how ?? "settled_by_hand" };
+    } else if (r.verdict === "kind_differs" && (kindDiffers === "checker" || kindDiffers === "writer") && w && c) {
+      const src = kindDiffers === "writer" ? w : c;
+      pick = { reason: src.reason, no_common_reason: false, mistake_kind: src.mistake_kind, checked_how: "settled_by_hand" };
     } else if (r.verdict === "agree" && w && c) {
       const src = prefer === "writer" ? w : c;
       const recomputed = w.checked_how === "recomputed" || c.checked_how === "recomputed";
