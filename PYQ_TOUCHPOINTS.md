@@ -125,6 +125,11 @@ makes wrong.
 
 ## 6. After every ingest, in order
 
+0. `npm run ingest:touchpoints -- --exam=<slug> [--with-private]` from the main checkout: the
+   GAP rows for that exam in one read (sittings no mock or paper carries, plans behind, ebooks
+   built before the newest question, pilot years, blog and V year ranges, the exam's commands).
+   `--with-private` counts committed-but-unpublished rows, so run it BEFORE publishing to plan
+   the follow-up. Triage: a held sitting shows as "not carried" on purpose.
 1. Section 1 steps 1-9.
 2. Section 2: rebuild what lists the exam (mocks, chapter tests, papers, plans, ebooks,
    books, matrices, words, twins, pilot pages, IndexNow).
