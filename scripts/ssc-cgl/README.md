@@ -260,6 +260,13 @@ npx tsx scripts/ssc-cgl/commit.ts <shiftId> --apply        # uploads figure pict
   stacked into one picture. A figure row is hashed with its picture bytes (figureAwareHash), so
   two mirror-image items with the same stock wording and answer letter are not filed as repeats
   of each other; `[figure]` options are stored as empty text beside `options.image_url`.
+- **Watermark gate** (2026-12-02): `commit.ts` scores every figure file with the shared check
+  (`scripts/lib/figures/watermark.ts`) before writing; one over the threshold is a validation
+  error (dry run shows it, `--apply` refuses). SSC charts are often blue (461 of 3,960 figures trip
+  it with no watermark), so LOOK at a flagged figure and, when clean, add `<shift>/<file>` to
+  `watermark-clean.json`. Only figures a person has looked at go there (52 so far). A hosting
+  site's watermark normally sits on the page, not in SSC's pictures; it gets in when a lane reads
+  the page as a photo (CHSL 2025, CPO 2025) or crops the rendered page.
 - **Stem pictures carry the question sentence** (found 2026-10-27): SSC often printed the whole
   question as one picture, so the page showed the sentence twice. `figures.ts` now trims it
   (`stemTrim.ts`: left-margin text lines in the sentence's type size, never a centred chart title,
