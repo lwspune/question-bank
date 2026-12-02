@@ -64,6 +64,7 @@ describe("FUNNEL_EVENTS", () => {
       "visuals_link_click",
       "play_round_end",
       "signin_session_check",
+      "past_paper_open",
     ]);
   });
 

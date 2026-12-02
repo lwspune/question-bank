@@ -282,6 +282,14 @@ export const FUNNEL_EVENTS = [
    * sign-in sends nothing, so new accounts in the database are its scale.
    */
   "signin_session_check",
+  /**
+   * A paper was opened from an exam's past-papers list (2026-12-02,
+   * lib/mocks/paperOpen); props: exam (slug), via ("read" | "mock" |
+   * "download", the last = the download box tapped). Once per paper per way
+   * per page view. The page's Vercel views are its scale: the baseline for the
+   * "at a glance" change around that list.
+   */
+  "past_paper_open",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
