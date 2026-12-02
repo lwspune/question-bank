@@ -28,7 +28,14 @@ Students who pick B usually ..."), so it must name THEIR likely slip.
    wrong option really is or what it is confused with ("Fort William was built
    by the British, not the Mughals"; "'Ephemeral' means short-lived; 'eternal'
    is its opposite"). The fact must be true; put your basis in `working`.
-4. Simple English. Name the mistake, not the student: never "you" or "your".
+4. **Lead with the pull, then the fact.** The student has just picked this
+   option: first say what makes it LOOK right, then what is actually true.
+   Not "In metaphase the spindle fibres, already formed in prophase, attach to
+   the centromeres" (only why it is wrong), but "Spindle fibres are most
+   visible in metaphase, when they line the chromosomes up, but they start
+   forming in prophase." A reason that only states the correct fact is not a
+   reason.
+4a. Simple English. Name the mistake, not the student: never "you" or "your".
    "Forgetting to square the 2 gives 6, which is B." 
 5. No em dash (—), en dash (–) or " -- "; use a full stop, comma or colon.
    A minus sign in maths is fine.
