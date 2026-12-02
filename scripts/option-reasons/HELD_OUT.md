@@ -155,7 +155,14 @@ The six NDA-I 2026 ones agree with UPSC's provisional key (`scripts/nda-gat/data
 
 The re-grade of `nda-2026-apr-gat` and `nda-2026-apr-maths` also applied two earlier changes that had never been re-graded: Q41's key (A to B, UPSC provisional key, 2026-11-17) and the Q67/Q68 graces.
 
-**Still open:** the other 44 held-out questions above (two-answer, misprinted or arguable items).
+**The other 43, settled 2026-12-02 (owner: "go ahead" on the proposal):**
+- **No change, already settled (7):** aea74ee6, 9a98e589, c2164fe5, 4b2e4791, 371fe787, f2f7a399 already had a note and grace; 86d25d0c had its note, and its chapter test now graces it too.
+- **No change, official key stands (8):** ab7f6eef (CBSE), 3b546033, 75d4b924, 06f93402 (MPSC final keys), 4d22fcb7, bef94714, 08fa1844 (SSC keys), c00e2d3e (UPSC 2026-I).
+- **No change, doubt does not hold (3):** 4b235405, 02227ce3, 18eb2b43.
+- **Key fixed with a rewritten solution (9, `scripts/grounding/data/held-out-43.keyfix.json`):** 64c9396e A, 74b7c7a1 C, 61e34b98 A, fc52a8ea B, 871a9711 D, 7c5e45f2 B, 5e2c0e7a B, 245cd649 A, a345eee1 D. The digestion notes' worked example now teaches 61e34b98's answer (protein only).
+- **Note above the solution + grace, key kept (16, added to `src/lib/mocks/flawed.json`):** 349094d6, 66713053, f05159b9, 86b7fac1, 75edaacd, 2efedc36, 53963b05, bc64397f, 2f50cd83, 016d090d, 89d48348, 33f648a1, b15c24d3, 174ceefd, 2604a840, 3efc73d3 (66713053 and 2604a840 rewritten whole).
+- Every mock holding any of them re-graded with `--allow-lower`.
+
 
 **NDA-I 2026 against UPSC's provisional key (owner: "Fix those 10", 2026-12-02):** nine keys moved to UPSC's (`scripts/grounding/data/upsc-2026-1-provisional.keyfix.json`): GAT Q29 C, Q73 D, Q74 B, Q149 D; Maths Q28 B, Q79 A, Q82 D, Q86 C, Q104 C, each re-derived (Q74 needed the printed "from inside": total reflection at AB). GAT Q58 KEEPS C, against UPSC's A: kinetic energy, and so its change, depends on the frame (in S' the change is mgh + mv sqrt(2gh)); its solution now opens with a note saying UPSC's key gives (A). Both 2026-I mocks re-graded. Bank vs UPSC: GAT 149/150 (Q58), Maths 120/120. Re-check Q58, Q82 and Q86 when UPSC's FINAL key appears.
 
