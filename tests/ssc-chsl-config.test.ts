@@ -79,8 +79,10 @@ describe("SSC CGL registry, untouched by CHSL", () => {
   // Fingerprints taken on 2026-11-13, before the lane learned a second exam. File paths are
   // hashed with "/" separators: `join()` builds them from a Windows root, so on the Linux CI
   // runner the same path comes out half "\" and half "/" and a raw hash cannot match.
+  // CGL 2026 Tier I (29 shifts, Prepp's print) joined the registry on 2026-12-01; it is pinned
+  // by its own tests in ssc-cgl-config.test.ts, so this fingerprint stays the 2026-11-13 set.
   it("keeps every CGL shift and every CGL TCS file exactly as before", () => {
-    const cglShifts = Object.entries(SHIFTS).filter(([id]) => examOf(id) === "cgl").sort();
+    const cglShifts = Object.entries(SHIFTS).filter(([id]) => examOf(id) === "cgl" && !id.startsWith("t1-2026-")).sort();
     expect(cglShifts).toHaveLength(156);
     expect(createHash("sha256").update(JSON.stringify(cglShifts)).digest("hex").slice(0, 16)).toBe("64309f4c0c25d4e7");
     const files = tcsFiles()

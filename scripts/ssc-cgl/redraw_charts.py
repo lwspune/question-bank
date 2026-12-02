@@ -35,17 +35,25 @@ CHARTS = [
     ("t1-2024-09-24-s3", 59, "pie", "Expenditure in thousands", "%", [
         ("Dance", 5, "#4472C4"), ("Music", 6, "#ED7D31"), ("Guitar", 34, "#A5A5A5"), ("Keyboard", 22, "#FFC000"),
         ("Drama", 14, "#5B9BD5"), ("Drawing", 19, "#70AD47")], 100),
+    ("t1-2026-10-05-s3", 54, "pie", "TECHNOLOGY IN EDUCATION SECTOR PERCENTAGE", "%", [
+        ("EdTech", 40, "#5A5A5A"), ("AR/VR Learning", 25, "#A6A6A6"), ("Online Tutors", 15, "#444444"),
+        ("Exam Portals", 10, "#6F6F6F"), ("Skill Platforms", 10, "#858585")], 100),
     ("t1-2024-09-12-s3", 65, "bar", "Percentage Distribution of Total Expenditure of a Company", "", [
         ("Infrastructure", 20, "#7F7F7F"), ("Transport", 12.5, "#7F7F7F"), ("Advertisement", 15, "#7F7F7F"), ("Taxes", 10, "#7F7F7F"),
         ("R&D", 5, "#7F7F7F"), ("Salary", 20, "#7F7F7F"), ("Interest on Loans", 17.5, "#7F7F7F")], 100),
 ]
 
 
+# Charts whose slice names are too long to sit inside the slices: every label goes outside, in
+# black, as SSC's own chart printed them (callouts round the pie).
+OUTSIDE = {("t1-2026-10-05-s3", 54)}
+
+
 def num(v):
     return f"{v:g}"
 
 
-def pie(ax, rows, unit):
+def pie(ax, rows, unit, outside=False):
     vals = [v for _, v, _ in rows]
     wedges, _ = ax.pie(vals, colors=[c for _, _, c in rows], startangle=90, counterclock=False,
                        wedgeprops={"edgecolor": "white", "linewidth": 1})
@@ -53,7 +61,7 @@ def pie(ax, rows, unit):
 
     for w, (label, v, _) in zip(wedges, rows):
         mid = math.radians((w.theta1 + w.theta2) / 2)
-        small = v / total < 0.07
+        small = outside or v / total < 0.07
         r = 1.22 if small else 0.66
         x, y = r * math.cos(mid), r * math.sin(mid)
         # Dark text on a pale slice or outside the pie, white text on a dark slice.
@@ -62,6 +70,9 @@ def pie(ax, rows, unit):
         ax.text(x, y, f"{label}\n{num(v)}{unit}", ha="center", va="center", fontsize=7.5, fontweight="bold",
                 color="white" if dark and not small else "black")
     ax.set_aspect("equal")
+    if outside:
+        ax.set_xlim(-1.75, 1.75)
+        ax.set_ylim(-1.45, 1.45)
 
 
 def bar(ax, rows):
@@ -87,7 +98,7 @@ def main():
         width = 3.2 if kind == "pie" else 4.2
         fig, ax = plt.subplots(figsize=(width, H), dpi=DPI)
         if kind == "pie":
-            pie(ax, rows, unit)
+            pie(ax, rows, unit, (shift, n) in OUTSIDE)
         else:
             bar(ax, rows)
         if title:
