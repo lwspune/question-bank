@@ -13,6 +13,7 @@ import type { ParsedRowPayload, OptionLabel, Difficulty } from "../../src/lib/up
 export { latexImbalances } from "../stateboard/lib";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { probeBoardAnswer, isNumericalStem, type StyleFinding } from "../lib/boardAnswerStyle";
+import { devanagariShare } from "./marathi";
 
 const LABELS: OptionLabel[] = ["A", "B", "C", "D"];
 const DIFFICULTIES: Difficulty[] = ["EASY", "MODERATE", "HARD"];
@@ -218,5 +219,55 @@ export function answerStyleIssues(q: PaperQuestion): StyleFinding[] {
     if (f.severity === "error") out.push(f);
   }
   if (sol.includes(EM_DASH)) err("em dash in authored text (use a full stop, colon, comma or brackets)", EM_DASH);
+  return out;
+}
+
+// ── Answers from a second lane (join-answers.ts) ──────────────────────────────
+// The Marathi language paper is transcribed by one lane and answered by another,
+// which writes { ref, solution } pairs. A stray, repeated or empty answer is a
+// mistake to stop on; a question still without one is returned in `missing`.
+
+export type RefAnswer = { ref: string; solution: string };
+
+export function joinAnswers(
+  questions: PaperQuestion[],
+  answers: RefAnswer[],
+): { questions: PaperQuestion[]; missing: string[] } {
+  const refs = new Set(questions.map((q) => q.ref));
+  const byRef = new Map<string, string>();
+  for (const a of answers) {
+    if (!refs.has(a.ref)) throw new Error(`answer for "${a.ref}", which is not a question in this paper`);
+    if (byRef.has(a.ref)) throw new Error(`two answers for "${a.ref}"`);
+    if (!a.solution?.trim()) throw new Error(`empty answer for "${a.ref}"`);
+    byRef.set(a.ref, a.solution);
+  }
+  const missing: string[] = [];
+  const out = questions.map((q) => {
+    const solution = byRef.get(q.ref);
+    if (solution === undefined) {
+      missing.push(q.ref);
+      return q;
+    }
+    return { ...q, solution };
+  });
+  return { questions: out, missing };
+}
+
+// ── Language gate (merge.ts, papers with `language: "mr"`) ────────────────────
+// The Marathi language paper is printed in Marathi only, so a stem, passage or
+// answer that is mostly Latin letters is a translation or a slip, never the print.
+// Same rule and threshold as the Marathi-medium checker (marathi.ts), whose
+// devanagariShare masks maths and says nothing (null) about a near-empty text.
+
+export type LanguageIssue = { ref: string; field: "stem" | "context" | "solution"; share: number };
+
+export function languageIssues(q: PaperQuestion): LanguageIssue[] {
+  const out: LanguageIssue[] = [];
+  for (const field of ["stem", "context", "solution"] as const) {
+    const text = q[field];
+    if (!text) continue;
+    const share = devanagariShare(text);
+    if (share !== null && share < 0.5) out.push({ ref: q.ref, field, share });
+  }
   return out;
 }

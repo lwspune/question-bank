@@ -40,7 +40,8 @@ describe("mh-ssc-10 PAPERS — supplementary sittings", () => {
   });
 
   it("registers all 18 supplementary papers, six subjects at each of three sittings", () => {
-    const supp = Object.keys(PAPERS).filter((id) => /-(jul|jun)$/.test(id));
+    // The Marathi language paper's own sittings are pinned in mh-ssc-10-marathi-language.test.ts.
+    const supp = Object.keys(PAPERS).filter((id) => /-(jul|jun)$/.test(id) && !id.startsWith("mar1-"));
     expect(supp).toHaveLength(18);
     for (const s of ["2024-jul", "2025-jul", "2026-jun"]) {
       expect(supp.filter((id) => id.endsWith(s))).toHaveLength(6);
