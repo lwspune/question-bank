@@ -151,7 +151,7 @@ export const EARTHQUAKES_SEISMIC_NOTE: SubtopicNote = {
         { prompt: "The P-wave shadow zone lies between which angles?", answer: "About 105° and 145°" },
         { prompt: "Which shadow zone is larger, P or S?", answer: "S-wave shadow zone" },
       ],
-      pyqExampleId: "62199b79-2faa-415b-85d9-ac6ce91d5f6d", // shadow zone statements (neither correct)
+      pyqExampleId: "62199b79-2faa-415b-85d9-ac6ce91d5f6d", // shadow zone statements (1 only)
       traps: [
         {
           title: "The S-shadow is the BIGGER one",
