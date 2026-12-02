@@ -20,8 +20,10 @@ plainly wrong key keeps our answer with a notice (1 Oct S2 Q80, 1 Oct S3 Q46 and
 RE-KEY against SSC's FINAL key when it lands. 8, 9, 10, 12, 23, 24, 27, 28 Oct exist only as Prepp's
 TYPED copy (not a source, parked); 30 Sep Shift 1 is hosted nowhere. See "2026: Prepp's print" below.
 `commit.ts` created a subtopic for every new topic name; 728 rows were moved into an existing
-subtopic that fits and 93 kept where none fits. Check `--dry` output for new subtopic names before
-the next `--apply`.**
+subtopic that fits and 93 kept where none fits. It also made four new CHAPTERS (Probability, Logical
+Sequence of Words, Oscillations and Waves, Work, Energy and Power), which the ebooks' pinned order
+(`SSC_ORDER`, lib/ebooks/paperBooks.ts) then refused. Check `--dry` output for new chapter and
+subtopic names before the next `--apply`; a new chapter also needs its place in `SSC_ORDER`.**
 
 **Tier II Paper 1, CGL 2019-2025 (2026-10-17/18): 12 sittings, 1,600 rows, 1,598 PUBLIC, under its
 own exam "SSC CGL Tier II" (`ssc-cgl-tier-2`), grouped with Tier I as picker family "SSC CGL". CGL
