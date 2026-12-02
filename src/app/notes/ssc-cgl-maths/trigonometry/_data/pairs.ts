@@ -6,7 +6,7 @@ export const SSC_TG_PAIRS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Given one combination such as sec θ + tan θ or sin θ + cos θ, an identity hands you its partner, and the partner gives every other value asked for.",
   whyItMatters:
-    "45 questions in the bank, 17 of them MODERATE. Eighteen turn on the sec θ ± tan θ or cosec θ ± cot θ pair, which appears in every year of the bank; most of the rest give a sum and want a square or a higher power. All of them reward one recognition, and none needs the angle itself.",
+    "55 questions in the bank, 22 of them MODERATE. Many turn on the sec θ ± tan θ or cosec θ ± cot θ pair, which appears in every year of the bank; most of the rest give a sum and want a square or a higher power. All of them reward one recognition, and none needs the angle itself.",
   concepts: [
     {
       kind: "formula" as const,

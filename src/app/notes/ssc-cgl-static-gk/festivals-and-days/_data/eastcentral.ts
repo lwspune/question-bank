@@ -6,7 +6,7 @@ export const SSC_SFD_EASTCENTRAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Odisha's Rath Yatra, Nuakhai and Raja Parba, the festivals of Bihar and West Bengal, the tribal festivals of Jharkhand, and those of Chhattisgarh and Madhya Pradesh.",
   whyItMatters:
-    "18 questions in the bank, 10 of them from the 2025 shifts, and those 10 went deep: a tribal festival's ritual, its priest, its symbol. So beyond the state, each row below gives the one ritual detail SSC has asked.",
+    "19 questions in the bank, 10 of them from the 2025 shifts, and those 10 went deep: a tribal festival's ritual, its priest, its symbol. So beyond the state, each row below gives the one ritual detail SSC has asked.",
   concepts: [
     {
       kind: "reference" as const,

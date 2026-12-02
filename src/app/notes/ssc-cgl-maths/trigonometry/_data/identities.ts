@@ -6,7 +6,7 @@ export const SSC_TG_IDENTITIES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Three Pythagorean identities, used to simplify an expression to one ratio or a number, to spot a false identity, and to remove θ from a pair of equations.",
   whyItMatters:
-    "49 questions in the bank, and 18 of them are MODERATE, more than on any earlier page. Nearly every one ends in sin²θ + cos²θ = 1 or one of its two cousins. When the options are expressions in θ, putting in one angle settles most of them faster than the algebra.",
+    "58 questions in the bank, and 21 of them are MODERATE, more than on any earlier page. Nearly every one ends in sin²θ + cos²θ = 1 or one of its two cousins. When the options are expressions in θ, putting in one angle settles most of them faster than the algebra.",
   concepts: [
     {
       kind: "formula" as const,

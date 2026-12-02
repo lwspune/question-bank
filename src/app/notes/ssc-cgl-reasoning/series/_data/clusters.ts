@@ -6,7 +6,7 @@ export const SSC_RSE_CLUSTERS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A cluster series is three or four letter series running side by side: read the first letters down the list, then the second, then the third, and each column gives one letter of the answer.",
   whyItMatters:
-    "The biggest group in the chapter: 119 questions in the bank, 33 from the 2023 shifts, 32 from the 2024 shifts and 54 from the 2025 shifts, with 97 EASY and 22 MODERATE. In 37 every letter moves by the same step, in 78 each column has a step of its own, and in four a column's step grows or runs through the vowels. Done column by column, each one is under half a minute.",
+    "The biggest group in the chapter: 134 questions in the bank, 33 from the 2023 shifts, 32 from the 2024 shifts, 54 from the 2025 shifts and 15 from the 2026 shifts, with 108 EASY and 26 MODERATE. In most, each column has a step of its own; in many every letter moves by the same step, and in a few a column's step grows or runs through the vowels. Done column by column, each one is under half a minute.",
   concepts: [
     {
       kind: "formula" as const,

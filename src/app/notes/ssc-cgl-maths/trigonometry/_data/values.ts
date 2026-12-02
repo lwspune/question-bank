@@ -6,7 +6,7 @@ export const SSC_TG_VALUES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The six ratios of an angle, their exact values at 0°, 30°, 45°, 60° and 90°, and how to turn degrees into radians and back.",
   whyItMatters:
-    "34 questions in the bank, 32 of them EASY. Nine ask you to move between degrees and radians, and eight of those nine are from 2025, so the conversion is a recent favourite. The rest are a line of arithmetic once the table is in your head: the cheapest marks in the chapter, provided the table comes out in seconds.",
+    "47 questions in the bank, 45 of them EASY. Moving between degrees and radians is a recent favourite: nearly every such question is from the 2025 and 2026 shifts. The rest are a line of arithmetic once the table is in your head: the cheapest marks in the chapter, provided the table comes out in seconds.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const SSC_PP_SUCCESSIVE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each percentage change multiplies the current value by a factor, so several changes in a row multiply together instead of adding.",
   whyItMatters:
-    "28 questions in the bank, 15 of them MODERATE: a price that rises then falls, money spent out of what is left, a value worked back to where it started, and price against consumption. One idea solves all of them, and it is the same idea the profit and discount pages lean on later, so learn it here first.",
+    "29 questions in the bank, 16 of them MODERATE: a price that rises then falls, money spent out of what is left, a value worked back to where it started, and price against consumption. One idea solves all of them, and it is the same idea the profit and discount pages lean on later, so learn it here first.",
   concepts: [
     {
       kind: "formula" as const,

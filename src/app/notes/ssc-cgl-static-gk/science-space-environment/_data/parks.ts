@@ -6,7 +6,7 @@ export const SSC_SSE_PARKS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "National parks and reserves with their states and best-known animals, Project Tiger, the bands of India's Air Quality Index and the two kinds of climate response.",
   whyItMatters:
-    "10 questions in the bank: 6 on a park, a reserve or Project Tiger, and 4 on air quality and climate. Three of the four from the 2025 shifts were Assertion and Reason items, so learn the step-by-step check as well as the facts.",
+    "17 questions in the bank, most on a park, a reserve or Project Tiger and the rest on air quality and climate. Three of the four from the 2025 shifts were Assertion and Reason items, so learn the step-by-step check as well as the facts.",
   concepts: [
     {
       kind: "reference" as const,

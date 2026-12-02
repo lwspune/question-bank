@@ -4,7 +4,7 @@ export const SSC_ALGEBRAIC_IDENTITIES_CHAPTER: ChapterNote = {
   chapterName: "Algebraic Identities and Simplification",
   title: "Algebraic Identities: SSC CGL Quantitative Aptitude",
   intro:
-    "Algebraic Identities and Simplification has 172 questions in the SSC CGL Tier I bank, and only six of them are HARD: 97 are EASY and 69 MODERATE. " +
+    "Algebraic Identities and Simplification has 216 questions in the SSC CGL Tier I bank, and only six of them are HARD: 129 are EASY and 81 MODERATE. " +
     "Almost every question is one identity used once, so with about 36 seconds a question the skill is recognising which identity the numbers are dressed in. " +
     "Two habits carry most of the chapter. First, rewrite what you are given in the form an identity wants: a sum and a product, x + 1/x, or three numbers that add to zero. " +
     "Second, when the options are expressions, put small numbers into the question and the options and keep the one that matches. " +
