@@ -1,0 +1,1729 @@
+SSC CGL 2026 Tier I, 22 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Analogy
+subtopic: Square and Cube Rules
+difficulty: EASY
+answer: D
+stem:
+If 103 \(\rightarrow\) 1092727, 104 \(\rightarrow\) 1124864, then 105 \(\rightarrow\) ?
+A: 1165455
+B: 1174100
+C: 1165800
+D: 1157625
+solution:
+Each number maps to its cube: \(103^3 = 1092727\) and \(104^3 = 1124864\).
+
+So 105 maps to \(105^3 = 105 \times 11025 = 1157625\).
+
+Check: a cube of a number ending in 5 ends in 125 or 625; only 1157625 qualifies.
+
+=== 2
+chapter: Arithmetic Reasoning
+subtopic: Percentages and Interest
+difficulty: EASY
+answer: D
+stem:
+A shopkeeper marks his goods 20% above the cost price and allows a discount of 10%. Find his gain percent.
+A: 15%
+B: 12%
+C: 10%
+D: 8%
+solution:
+Let the cost price be 100. Marked price = 120.
+
+Selling price = 120 \(\times\) 0.9 = 108, so the gain is 8%.
+
+Check: net change = 20 - 10 - \(\frac{20 \times 10}{100}\) = 8%.
+
+=== 3
+chapter: Series
+subtopic: Multiplication Series
+difficulty: EASY
+answer: C
+stem:
+Which number should replace the question mark? **: 1, 2, 6, 24, ?, 720**
+A: 100
+B: 150
+C: 120
+D: 144
+solution:
+Each term is the previous term multiplied by 2, 3, 4, 5, 6 in turn: 1 \(\times\) 2 = 2, 2 \(\times\) 3 = 6, 6 \(\times\) 4 = 24, 24 \(\times\) 5 = 120, 120 \(\times\) 6 = 720.
+
+The missing number is 120.
+
+=== 4
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: B
+stem:
+In a group of 40 children, 28 like Ice Cream, 18 like Cake, and 10 like both. How many children like only Cake?
+A: 10
+B: 8
+C: 18
+D: 28
+solution:
+Only Cake = those who like Cake minus those who like both = 18 - 10 = 8.
+
+=== 5
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+In a certain code If **CLEAR** is coded as **DMFBS,** how is **DMFBS** coded?
+A: ENGCT
+B: DMFCT
+C: ENFCS
+D: CLEAR
+solution:
+Each letter moves one place forward: C to D, L to M, E to F, A to B, R to S.
+
+DMFBS: D to E, M to N, F to G, B to C, S to T, giving ENGCT.
+
+=== 6
+chapter: Series
+subtopic: Alphanumeric and Pattern Series
+difficulty: EASY
+answer: C
+stem:
+In the sequence, what follows next: 2P, 5M, 10J, 17G, ?
+A: 22 O
+B: 24 P
+C: 26 D
+D: 11 M
+solution:
+Numbers: 2, 5, 10, 17 are \(1^2+1, 2^2+1, 3^2+1, 4^2+1\), so the next is \(5^2+1 = 26\) (differences 3, 5, 7, 9).
+
+Letters: P, M, J, G move three places back each time, so the next is D.
+
+The next term is 26 D.
+
+=== 7
+chapter: Coding-Decoding
+subtopic: Reversal and Opposite Letters
+difficulty: MODERATE
+answer: D
+stem:
+In a certain code language, "PLANNER" is written as "SFOOBMQ." How will "DRAWING" be written?
+A: HOIXBSE
+B: HOXIBSF
+C: HOXJBSF
+D: HOJXBSE
+solution:
+PLANNER written backwards is R, E, N, N, A, L, P. Moving each letter one place forward gives S, F, O, O, B, M, Q, that is SFOOBMQ.
+
+DRAWING reversed is G, N, I, W, A, R, D. One place forward: H, O, J, X, B, S, E, giving HOJXBSE.
+
+=== 8
+chapter: Classification
+subtopic: Word Classification
+difficulty: MODERATE
+answer: D
+stem:
+Four options are given below, out of which three are similar in a certain way while one is different. Identify the option that is different from the others.
+A: Fleet
+B: Convoy
+C: Armada
+D: Caravan
+solution:
+Fleet, convoy and armada are words for groups of ships (an armada is a fleet of warships, a convoy a group of ships sailing together under escort).
+
+A caravan is a group of travellers with animals or vehicles journeying over land, so it is the odd one out.
+
+=== 9
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: EASY
+answer: C
+stem:
+A + B means A is the father of B. A = B means A is the wife of B. A \(\times\) B means A is the brother of B. A \(\div\) B means A is the daughter of B.
+
+If P \(\div\) R + S + Q, which of the following is true?
+A: P is the daughter of Q.
+B: Q is the aunt of P.
+C: P is the aunt of Q.
+D: P is the mother of Q.
+solution:
+P \(\div\) R: P is the daughter of R. R + S: R is the father of S. S + Q: S is the father of Q.
+
+So P and S are children of R: P is the sister of S, Q's father. Hence P is the aunt of Q.
+
+=== 10
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+FIE, IHH, LGK, OFN, ?
+A: REQ
+B: RDF
+C: REG
+D: PEG
+solution:
+First letters: F, I, L, O move three places forward, so next is R.
+
+Second letters: I, H, G, F move one place back, so next is E.
+
+Third letters: E, H, K, N move three places forward, so next is Q.
+
+The next set is REQ.
+
+=== 11
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: EASY
+answer: A
+figure: stem+options
+stem:
+Complete the pattern in fig. (X) by selecting one of the figures from the four alternatives :
+Figure(X):
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Going clockwise from the top left, the cells hold a triangle (3 sides), a square (4 sides), the missing cell, then a hexagon (6 sides), each with a black dot inside.
+
+So the missing cell (bottom right) holds a 5-sided figure, a pentagon, with a dot inside.
+
+Option A shows exactly this. B has no dot, C has an extra diagonal line, and D is a rounded square.
+
+=== 12
+chapter: Logical Sequence of Words
+subtopic: Logical Sequence of Words
+difficulty: EASY
+answer: A
+stem:
+Arrange the following according to the stages of construction.
+
+1. Painting
+2. Designing
+3. Foundation
+4. Roofing
+A: 2, 3, 4, 1
+B: 3, 2, 4, 1
+C: 2, 4, 3, 1
+D: 3, 4, 2, 1
+solution:
+A building is first designed, then its foundation is laid, then the roof is put on, and painting comes last.
+
+Order: Designing (2), Foundation (3), Roofing (4), Painting (1), that is 2, 3, 4, 1.
+
+=== 13
+chapter: Classification
+subtopic: Letter, Number and Symbol Groups
+difficulty: EASY
+answer: C
+stem:
+Which of the following centre code does not maintain the pattern of "one letter followed by three digits"?
+A: A123
+B: B456
+C: 789C
+D: D012
+solution:
+A123, B456 and D012 each start with one letter followed by three digits.
+
+789C has the three digits first and the letter last, so it breaks the pattern.
+
+=== 14
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: B
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 7 | 9 | 21 | 27 |
+|---|---|---|---|
+| 4 | 2 | 36 | 18 |
+| 9 | 4 | 54 | ? |
+A: 18
+B: 24
+C: 36
+D: 48
+solution:
+In each row the third and fourth numbers are the first and second multiplied by the same number.
+
+Row 1: 7 \(\times\) 3 = 21 and 9 \(\times\) 3 = 27. Row 2: 4 \(\times\) 9 = 36 and 2 \(\times\) 9 = 18.
+
+Row 3: 9 \(\times\) 6 = 54, so the missing number is 4 \(\times\) 6 = 24.
+
+Check: 54 : 24 = 9 : 4, the same ratio as the first two numbers.
+
+=== 15
+chapter: Mathematical Operations
+subtopic: Hidden Operation Rules
+difficulty: EASY
+answer: C
+stem:
+If 9 @ 3 = 54 and 7 @ 2 = 35, what is the value of 11 @ 4?
+A: 64
+B: 72
+C: 77
+D: 88
+solution:
+The rule is a @ b = a \(\times\) (b + 3): 9 \(\times\) 6 = 54 and 7 \(\times\) 5 = 35.
+
+So 11 @ 4 = 11 \(\times\) 7 = 77.
+
+=== 16
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+A public library has introduced a new service that allows members to check out tablets and e-readers in addition to traditional books.
+**Conclusions:**
+I. The library considers digital learning resources to be useful for its members.
+II. The library has decided to discontinue lending printed books.
+A: Only conclusion I follows
+B: Only conclusion II follows
+C: Either conclusion I or II follows
+D: Neither conclusion I nor II follows
+solution:
+The library added tablets and e-readers for its members, which shows it values digital resources for them, so I follows.
+
+The devices are offered "in addition to" traditional books, so books are still lent: II does not follow.
+
+=== 17
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: B
+blind: D
+note: judgement item: our blind answer read "did not harm the performance as much as anticipated" as only a smaller loss; SSC's key reads it as England doing well in that Test despite Archer's absence. The bank carries SSC's answer
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+England have received a boost with Jofra Archer back in the squad after serving his suspension for the final Test. He was unavailable for the second Test due to a breach of COVID-19 protocols, but his absence did not harm England's performance as much as had been anticipated.
+**Conclusions:**
+I. Archer was suspended for applying saliva to the ball in violation of new playing rules introduced by the COVID-19 pandemic.
+II. England was able to secure a favourable result in the second test match.
+A: Only Conclusion I follows
+B: Only Conclusion II follows
+C: Both Conclusions I and II follow
+D: Neither conclusion I nor II follows
+solution:
+The statement says only that Archer breached COVID-19 protocols; it does not say how, so the saliva reason in I is not supported.
+
+England had expected to be hurt by Archer's absence in the second Test, and the statement says it was not hurt as much as feared: England did well in that match without him. So II follows.
+
+Only conclusion II follows.
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: D
+stem:
+In the following question, one statement is given, followed by certain inferences. Consider the statement to be true even if it seems to contradict commonly known facts. Read the inferences carefully and decide which of them logically follow from the given statement.
+**Statement:**
+The municipal corporation has warned that citizens caught wasting water by washing cars or driveways with hosepipes during the peak summer months will face a heavy penalty of ₹5,000.
+**Inferences:**
+I. The city is likely facing a water scarcity or supply crunch during the summer.
+II. Imposing a fine of ₹5,000 will completely stop the wastage of water in the city.
+A: Neither Inference I nor Inference II follows.
+B: Only Inference II follows.
+C: Both Inferences I and II follow.
+D: Only Inference I follows.
+solution:
+A heavy fine on wasting water, aimed at the peak summer months, suggests water is short in summer, so I follows.
+
+A fine discourages wastage but nothing says it will stop it completely, so II does not follow.
+
+=== 19
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+A multinational corporation has identified excessive paper usage as a significant contributor to operational cost and environmental waste. The management has decided to implement a long-term sustainability strategy aimed at minimizing dependence on physical documents while maintaining efficiency and accessibility of records.
+
+Which of the following policies would most effectively help the organization achieve this objective?
+A: Require employees to print all electronic communications and correspondence for record-keeping purposes.
+B: Increase the procurement of paper supplies to ensure uninterrupted availability across departments.
+C: Transition to a comprehensive digital documentation system for storing, sharing, and managing organizational records.
+D: Mandate the creation of multiple hard-copy duplicates of every official document.
+solution:
+The goal is to depend less on physical documents while keeping records efficient and accessible. A digital documentation system does both.
+
+Printing all communications (A), buying more paper (B) and making extra hard copies (D) all increase paper use.
+
+=== 20
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: B
+stem:
+In the following question, three statements are given, followed by two conclusions. Consider the statements to be true even if they differ from commonly known facts. Read the conclusions carefully and decide which of the conclusions logically follow from the given statements.
+**Statements:**
+Only a few files are folders.
+Some folders are documents.
+No document is a book.
+**Conclusions:**
+I. All files can be folders is a possibility.
+II. All folders can be files is a possibility.
+A: Either conclusion I or conclusion II follows
+B: Only conclusion II follows
+C: Both conclusions I and II follow
+D: Only conclusion I follows
+solution:
+"Only a few files are folders" means some files are folders and some files are not folders.
+
+So all files can never be folders: I does not follow.
+
+Nothing stops every folder from being a file (the folder circle can sit inside the file circle, with some files outside it), so II is a possibility and follows.
+
+=== 21
+chapter: Venn Diagrams
+subtopic: Logical Venn Diagrams
+difficulty: EASY
+answer: B
+figure: options
+stem:
+Identify the Venn diagram that accurately depicts the logical relationships between the given categories.
+Table, Transistor, Furniture
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Every table is furniture, so the Table circle lies inside the Furniture circle. A transistor is an electronic component, neither table nor furniture, so its circle stands apart.
+
+Option B shows one circle inside another and a third separate circle.
+
+A puts both small circles inside the big one, C makes the third circle overlap, and D overlaps all three.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: A
+stem:
+To address the significant decline in foot traffic at the downtown shopping district, the local chamber of commerce has proposed pedestrianizing the area to encourage leisure walking. Which assumption underlies this proposal?
+A: Pedestrian-only zones significantly increase the likelihood of spontaneous spending by casual visitors.
+B: The lack of pedestrian access is the single most important factor deterring shoppers from the area.
+C: Every business located in the downtown district is capable of adapting their storefront for pedestrians.
+D: Implementing this change will immediately restore the district to its peak historical sales levels.
+solution:
+The chamber wants leisure walking because it expects people who stroll through a pedestrian zone to stop and spend, reviving the shopping district. That expectation is option A.
+
+B ("single most important factor"), C ("every business") and D ("immediately restore ... peak") are extreme claims the proposal does not need.
+
+=== 23
+chapter: Mirror and Water Images
+subtopic: Figures in a Mirror
+difficulty: MODERATE
+answer: B
+figure: stem+options
+stem:
+Choose the alternative which most closely resembles the mirror image of the given combination when mirror is placed at the right side of the image.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+A mirror on the right reverses left and right. In the figure the tall column with a black top is on the left; the box beside it has a right-pointing arrow at top left and an up arrow at right; the strip below is white on the left and black on the right; the oval at the bottom is white on the left and black on the right.
+
+In the image the column (black top) moves to the right, the arrow points left at top right with the up arrow on the left, the strip is black on the left, and the oval is black on the left and white on the right.
+
+Option B shows all of this. A keeps the arrow pointing right, C keeps the oval black on the right, and D moves the black block to the bottom of the column.
+
+=== 24
+chapter: Mirror and Water Images
+subtopic: Letters and Numbers in a Mirror
+difficulty: MODERATE
+answer: B
+figure: stem+options
+stem:
+Choose the alternative which most closely resembles the mirror image of the given combination when mirror PQ is placed at the right side of the image.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The figure shows 346512 with a vertical mirror PQ on its right. A vertical mirror reverses the order (2, 1, 5, 6, 4, 3 from the left) and flips each digit sideways, without turning any upside down.
+
+Option B shows this: a reversed 2, a 1 with its flag to the right, a reversed 5, a reversed 6, a reversed 4 and a reversed 3.
+
+A draws the 6 as a 9 (upside down), C turns the 4 upside down, and D turns the 2 and the 5 upside down.
+
+=== 25
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Series
+difficulty: MODERATE
+answer: D
+figure: stem
+stem:
+Select a figure from amongst the Answer Figures (1,2,3,4) which will continue the same series as established by the five Problem Figures.
+Problem Figures:
+Answer Figures:
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+Dots: 5, 4, 4, 3, 3, and they move one side clockwise each step (top, right, bottom, left, top). Next: 2 dots on the right side.
+
+Arrows: 1, 1, 2, 2, 3, and they also move one side clockwise each step (right side pointing down, bottom pointing left, left pointing up, top pointing right, right pointing down). Next: 3 arrows at the bottom pointing left.
+
+Answer figure 4 has 3 left-pointing arrows and 2 dots on the right. Figure 1 has 4 arrows, figure 2 has arrows pointing right, and figure 3 has 3 dots and 4 down arrows.
+
+=== 26
+subject: History
+chapter: Ancient India
+subtopic: Harappan and Indus Valley Civilization
+difficulty: MODERATE
+answer: B
+stem:
+Which tiny settlement of the Harappan Civilization was almost exclusively devoted to craft production, including bead-making?
+A: Mohenjodaro
+B: Chanhudaro
+C: Kalibangan
+D: Banawali
+solution:
+Chanhudaro, in Sindh, is a very small settlement (under 7 hectares) given over almost entirely to crafts: bead-making, shell-cutting, metal-working, seal-making and weight-making. Mohenjodaro is the largest Harappan city, Kalibangan (Rajasthan) is known for its ploughed field and fire altars, and Banawali (Haryana) for its toy plough and fortified town.
+
+=== 27
+subject: History
+chapter: Medieval India
+subtopic: Delhi Sultanate
+difficulty: MODERATE
+answer: B
+stem:
+During Qutbuddin Aibak’s reign, which city served as his administrative capital?
+A: Ghazni
+B: Lahore
+C: Delhi
+D: Multan
+solution:
+Qutbuddin Aibak (1206-1210) ruled from Lahore, which was his capital; he died there after a fall from his horse while playing chaugan. Iltutmish later made Delhi the capital of the Sultanate. Ghazni was the seat of Muhammad Ghori's home kingdom, and Multan was held by his rival Qubacha.
+
+=== 28
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Stone Age and Rock Art
+difficulty: EASY
+answer: C
+stem:
+In which modern-day country is the Neolithic site of Mehrgarh located?
+A: India
+B: Iran
+C: Pakistan
+D: Afghanistan
+solution:
+Mehrgarh lies near the Bolan Pass in Balochistan, Pakistan. It is one of the earliest Neolithic farming sites in South Asia, with evidence of wheat and barley cultivation and of domesticated sheep and goats.
+
+=== 29
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Energy and Industries — Power, Petroleum, Iron and Steel
+difficulty: EASY
+answer: B
+stem:
+In which state is the Idukki Hydroelectric Project, known for its unique double-curvature arch dam, located?
+A: Tamil Nadu
+B: Kerala
+C: Karnataka
+D: Andhra Pradesh
+solution:
+The Idukki Dam is a double-curvature arch dam built across the Periyar River between the Kuravanmala and Kurathimala hills in Idukki district, Kerala, and feeds the Idukki hydroelectric power station.
+
+=== 30
+subject: Physics
+chapter: Kinematics and Motion
+subtopic: Kinds of Motion and Rotation
+difficulty: EASY
+answer: A
+stem:
+Which quantity is calculated by dividing the total distance travelled by the total time interval?
+A: Average speed
+B: Average velocity
+C: Average acceleration
+D: Instantaneous speed
+solution:
+Average speed = total distance travelled / total time taken. Average velocity uses the total displacement instead of distance, average acceleration is change in velocity over time, and instantaneous speed is the speed at a single moment.
+
+=== 31
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Minerals and Mining
+difficulty: EASY
+answer: A
+stem:
+Which of the following locations in India is known for brown coal (lignite) deposits?
+A: Neyveli, Tamil Nadu
+B: Korba, Chhattisgarh
+C: Talcher, Odisha
+D: Darangiri, Gujarat
+solution:
+Neyveli in Tamil Nadu holds India's largest lignite (brown coal) reserves and is worked by NLC India for power generation. Korba and Talcher are Gondwana bituminous coalfields, and Darangiri is a coalfield in the Garo Hills of Meghalaya, not Gujarat (Gujarat's lignite is at Panandhro and Umarsar).
+
+=== 32
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: EASY
+answer: B
+stem:
+In which Indian state is the traditional festival of Pang-Lhabsol associated?
+A: Nagaland
+B: Sikkim
+C: Assam
+D: Mizoram
+solution:
+Pang Lhabsol is a festival unique to Sikkim. It honours Mount Khangchendzonga as the guardian deity of Sikkim and commemorates the blood-brotherhood treaty between the Lepchas and the Bhutias; it is marked by the warrior dance (Pangtoed Chaam).
+
+=== 33
+subject: Current Affairs
+chapter: National Events, Persons and India General Knowledge
+subtopic: National Institutions, Milestones and History
+difficulty: EASY
+answer: B
+stem:
+In July 2025, Parag Jain assumed charge as the head of which external intelligence agency of India?
+A: Intelligence Bureau (IB)
+B: Research and Analysis Wing (R&AW)
+C: Defense Intelligence Agency (DIA)
+D: National Technical Research Organisation (NTRO)
+solution:
+Parag Jain, a 1989-batch IPS officer of the Punjab cadre, took over as Secretary (R&AW) on 1 July 2025, succeeding Ravi Sinha. R&AW is India's external intelligence agency; the IB handles internal intelligence, the DIA serves the armed forces, and NTRO handles technical intelligence.
+
+=== 34
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: MODERATE
+answer: B
+stem:
+Dr. V. Narayanan, former Director of ISRO's (Indian Space Research Organisation) Liquid Propulsion Systems Centre, played a key role in which major space technology achievement?
+A: Launching Mangalyaan-2
+B: Developing the CE-20 cryogenic engine for heavy rockets
+C: Designing the LUPEX (LUnar Polar EXploration) rover
+D: Headlining the Gaganyaan parachute tests
+solution:
+V. Narayanan, a cryogenic propulsion specialist who became ISRO Chairman in January 2025, was project director of the C25 cryogenic project, which developed the CE-20 cryogenic engine and upper stage for the GSLV Mk III (LVM3). Mangalyaan-2 has not been launched, LUPEX is a joint ISRO-JAXA mission whose rover is Japanese, and the Gaganyaan parachute tests are not his work.
+
+=== 35
+subject: Geography
+chapter: Climatology, Atmosphere and Weather
+subtopic: Atmospheric Layers, Composition and Aurora
+difficulty: MODERATE
+answer: A
+stem:
+Consider the following statements about the troposphere:
+1. The troposphere is called the “changing sphere” because air in this layer is always in motion.
+2. The temperature in the troposphere decreases with height at a rate of about \(1^\circ\text{C}\) per 265 metres, known as the Fast lapse rate.
+Which of the statements above is/are **correct**?
+A: 1 only
+B: 2 only
+C: Both 1 and 2 are correct
+D: Neither 1 nor 2 is correct
+solution:
+Statement 1 is correct: "tropos" means turning or change, and the troposphere is the layer of constant mixing and weather changes.
+
+Statement 2 is wrong: temperature in the troposphere falls by about \(1^\circ\text{C}\) for every 165 metres of height (about \(6.5^\circ\text{C}\) per km), and this is called the normal lapse rate, not a "Fast" lapse rate.
+
+So only statement 1 is correct.
+
+=== 36
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Infrastructure, Transport and Cultural Schemes
+difficulty: MODERATE
+answer: B
+stem:
+The Prime Minister’s Development Initiative for North East Region (PM-DevINE) in India is fully funded by which organization?
+A: Reserve Bank of India
+B: Government of India
+C: National Development Council (NDC), India
+D: NITI Aayog, India
+solution:
+PM-DevINE, announced in the Union Budget 2022-23, is a Central Sector Scheme with 100% central funding from the Government of India, implemented through the Ministry of Development of North Eastern Region (DoNER). The RBI, the NDC and NITI Aayog do not fund schemes.
+
+=== 37
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: MODERATE
+answer: B
+stem:
+Which Hindi memoir won the Sahitya Akademi Award 2025?
+A: Karhi Khelar Sadhu
+B: Jeete Jee Allahabad
+C: Dada Seerisu Tande
+D: Safar Jaari Hai
+solution:
+The Sahitya Akademi Award 2025 in Hindi went to Mamta Kalia for her memoir *Jeete Jee Allahabad*, about her years in Allahabad (now Prayagraj). The other titles are works in other languages, not the Hindi award.
+
+=== 38
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Mountains, Plateaus and Plains of India
+difficulty: EASY
+answer: B
+stem:
+What type of geographical unit are the Northern Plains and the Himalayas considered to be?
+A: Volcanic landforms
+B: Most recent landforms
+C: Oldest landforms of India
+D: Most stable landforms
+solution:
+The Himalayas are young fold mountains and the Northern Plains are formed of recent alluvial deposits, so geologically they are the most recent landforms of India. The Peninsular Plateau is the oldest and most stable landmass.
+
+=== 39
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: B
+stem:
+A judicial magistrate's local jurisdiction extends partly into another district where he does not ordinarily hold court. A legal provision refers to “the Court of Session having jurisdiction”. How should this expression be interpreted under the Bharatiya Nagarik Suraksha Sanhita, 2023 in India?
+A: It refers only to the sessions court where the magistrate physically sits.
+B: It refers to the Sessions Court exercising jurisdiction over the concerned area.
+C: It automatically refers to the High Court.
+D: It refers to any sessions court chosen by the state government.
+solution:
+The BNSS provision on the local jurisdiction of Judicial Magistrates (carried over from Section 14(3) of the old CrPC) says that where a magistrate's local jurisdiction extends to an area beyond the district in which he ordinarily holds court, any reference to the Court of Session in relation to him is to be read as a reference to the Court of Session exercising jurisdiction over that area. It does not mean the court where he sits, the High Court, or a court of the State's choosing.
+
+=== 40
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Firsts in India
+difficulty: EASY
+answer: B
+stem:
+At just 13 years old, who became the youngest girl in the world to scale Mount Everest and later also scaled Mount Elbrus?
+A: Kaamya Karthikeyan
+B: Malavath Poorna
+C: Arunima Sinha
+D: Bachendri Pal
+solution:
+Malavath Poorna of Telangana climbed Mount Everest on 25 May 2014 at 13 years and 11 months, becoming the youngest girl in the world to do so; she later climbed Elbrus and other Seven Summits peaks. Kaamya Karthikeyan climbed Everest at 16, Arunima Sinha was the first female amputee to climb it, and Bachendri Pal was the first Indian woman to climb it (1984).
+
+=== 41
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Civilian Awards and Honours
+difficulty: MODERATE
+answer: B
+stem:
+Which Indian violin virtuoso was honored with the Padma Vibhushan in the 2025 Republic Day honors?
+A: Vyjayanthimala Bali
+B: L. Subramaniam
+C: Vishwa Mohan Bhatt
+D: Amjad Ali Khan
+solution:
+Violinist Dr. L. Subramaniam received the Padma Vibhushan in the 2025 Padma awards. Vyjayanthimala Bali is a dancer and actress (Padma Vibhushan 2024), Vishwa Mohan Bhatt plays the mohan veena, and Amjad Ali Khan is a sarod maestro (Padma Vibhushan 2001).
+
+=== 42
+subject: History
+chapter: Ancient India
+subtopic: Art, Painting and Sculpture
+difficulty: MODERATE
+answer: A
+stem:
+Which physical characteristic best defines the human figures depicted in the Amaravati school of art?
+A: Tall, slender bodies
+B: Short, bulky builds
+C: Extremely muscular physiques
+D: Proportionately oversized heads
+solution:
+The Amaravati school (Andhra, under the Satavahanas) carved its figures in white marble as tall, slim and graceful bodies with long limbs, shown in lively, twisting poses. Heavy, bulky figures are more typical of early Mathura work.
+
+=== 43
+subject: Current Affairs
+chapter: Sports
+subtopic: Cricket — Records, Tournaments and Players
+difficulty: MODERATE
+answer: B
+stem:
+The International Cricket Council (ICC) Women's Cricket World Cup 2025 was scheduled to be held during which period?
+A: 25 September – 31 October 2025
+B: 30 September – 2 November 2025
+C: 1 October – 5 November 2025
+D: 5 October – 10 November 2025
+solution:
+The ICC Women's Cricket World Cup 2025, co-hosted by India and Sri Lanka, ran from 30 September to 2 November 2025; India beat South Africa in the final at Navi Mumbai on 2 November to win its first title.
+
+=== 44
+subject: Current Affairs
+chapter: Sports
+subtopic: Other Sports and Personalities
+difficulty: MODERATE
+answer: B
+stem:
+The 2025 Men's Federation Internationale de Hockey (FIH) Hockey Junior World Cup, hosted by India, started on 28 November 2025 in which state?
+A: Odisha
+B: Tamil Nadu
+C: Bihar
+D: Uttar Pradesh
+solution:
+The FIH Hockey Men's Junior World Cup 2025 was played in Tamil Nadu, at Chennai and Madurai, from 28 November to 10 December 2025, with 24 teams. Odisha (Bhubaneswar) hosted the 2021 edition.
+
+=== 45
+subject: Economics
+chapter: Indian Economy
+subtopic: International Trade and Finance
+difficulty: EASY
+answer: D
+stem:
+The shift from an officially administered exchange-rate system to a market-determined exchange-rate system is an example of which type of reform?
+A: Industrial exchange policy reform
+B: Public-sector exchange ownership reform
+C: Fiscal exchange policy reform
+D: Foreign exchange reform
+solution:
+Under the 1991 reforms the rupee was devalued and India moved (by 1993) from an officially fixed exchange rate to one set by demand and supply in the foreign exchange market. This is a foreign exchange reform, part of the external sector reforms.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: A
+stem:
+Which of the following is a key principle underlying Ease of Doing Business (EoDB) reforms?
+A: Promoting transparency and efficiency in regulatory processes
+B: Promoting secrecy and inefficiency in regulatory processes
+C: Promoting complexity and delays in regulatory processes
+D: Promoting multiple approvals and duplication in regulatory processes
+solution:
+Ease of Doing Business reforms aim to make regulation simple, transparent and quick: fewer procedures, single-window clearances, online approvals and time limits. Secrecy, complexity, delays and duplicate approvals are exactly what they try to remove.
+
+=== 47
+subject: Economics
+chapter: Indian Economy
+subtopic: International Trade and Finance
+difficulty: MODERATE
+answer: B
+stem:
+As a result of post-1991 agricultural reforms, Indian policy encouraged a shift away from food grain production for domestic consumption. Under these new policy strategies, which of the following became the primary market for agricultural production?
+A: Domestic consumer market
+B: International export market
+C: Regulated wholesale market
+D: Cooperative procurement market
+solution:
+After 1991, reforms reduced protection and encouraged farmers to move from food grains for the home market to cash crops and other produce for the export market. So the international export market became the focus of agricultural production under the new strategy.
+
+=== 48
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Environment and Biodiversity
+difficulty: EASY
+answer: C
+stem:
+Which statement most accurately captures the relationship between biodiversity and human survival described?
+A: Biodiversity has aesthetic value but no economic importance.
+B: Human societies function independently of ecosystems.
+C: Biodiversity provides essential ecosystem services.
+D: Only domesticated species support human welfare.
+solution:
+Human survival depends on biodiversity because it provides ecosystem services such as food, clean water, pollination, soil fertility, climate regulation and medicines. Biodiversity has great economic value, human societies depend on ecosystems, and wild species also support human welfare, so A, B and D are wrong.
+
+=== 49
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Rivers, Lakes and Water Resources
+difficulty: EASY
+answer: C
+stem:
+Large dams are often described as creating a “development paradox” because they:
+A: Completely fail to generate electricity and provide irrigation benefits.
+B: Improve agricultural productivity and generate electricity without causing ecological damage.
+C: Promote economic growth while causing ecological and social disruption.
+D: Reduce irrigation efficiency and limit water availability in all regions.
+solution:
+Large dams bring irrigation, power, flood control and growth, but they also displace people, submerge forests and farmland, disturb river ecology and sediment flow, and can cause disputes. That mix of benefit and harm is the paradox. A and D deny the benefits, and B denies the damage.
+
+=== 50
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Transport and Ports
+difficulty: EASY
+answer: B
+stem:
+Why is the demand for transportation regarded as a derived demand?
+A: Transport demand arises from independent activities.
+B: Transport demand arises from other activities.
+C: Transport demand arises from luxury activities.
+D: Transport demand arises from government policies.
+solution:
+People rarely travel or move goods for its own sake; the need for transport arises from other activities such as work, trade, production and education. Because it depends on the demand for those activities, transport demand is called a derived demand.
+
+=== 51
+chapter: Statistics
+subtopic: Mean, Median and Mode of Grouped Data
+difficulty: EASY
+answer: A
+figure: stem
+stem:
+Examine the frequency polygon showing student scores on a Math Test (out of 100). Answer the following question.
+
+What is the midpoint of the class interval with the highest frequency in this data set?
+A: 52.5
+B: 52
+C: 45.2
+D: 60.5
+solution:
+The polygon reads: 0-15: 2, 15-30: 5, 30-45: 10, 45-60: 18, 60-75: 15, 75-90: 7, 90-100: 3.
+
+The highest frequency, 18, is at 45-60. Its midpoint \(= \frac{45 + 60}{2} = 52.5\).
+
+Check: the next highest point, 15 at 60-75, has midpoint 67.5, not an option; 52.5 is the only option that is the midpoint of any class.
+
+=== 52
+chapter: Surds, Indices and Simplification
+subtopic: Fractions and Decimals
+difficulty: EASY
+answer: D
+stem:
+Which of the following is the correct fractional representation of the recurring decimal \(0.12\overline{3}\)?
+A: \(\frac{111}{990}\)
+B: \(\frac{123}{999}\)
+C: \(\frac{41}{333}\)
+D: \(\frac{37}{300}\)
+solution:
+The bar is over the 3 only, so the number is \(0.12333...\)
+
+\(0.12\overline{3} = \frac{123 - 12}{900} = \frac{111}{900} = \frac{37}{300}\).
+
+Check: \(37 \div 300 = 0.12333...\) Options B and C both equal \(0.\overline{123}\) (bar over all three digits), and A has 990 in place of 900.
+
+=== 53
+chapter: Time, Speed and Distance
+subtopic: Speed Changes and Equations
+difficulty: EASY
+answer: B
+stem:
+A bus runs at 40 km/h and reaches its destination 18 minutes late. When its speed is increased to 50 km/h, it reaches 6 minutes early. Find the distance covered by the bus.
+A: 60 km
+B: 80 km
+C: 100 km
+D: 120 km
+solution:
+The two journey times differ by \(18 + 6 = 24\) minutes \(= \frac{2}{5}\) hour.
+
+\(\frac{d}{40} - \frac{d}{50} = \frac{2}{5}\), so \(\frac{d}{200} = \frac{2}{5}\) and \(d = 80\) km.
+
+Check: 80 km takes 2 h at 40 km/h and 1.6 h (96 minutes) at 50 km/h, a difference of 24 minutes.
+
+=== 54
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: B
+stem:
+Find the value of \(\frac{(2.3)^3 - (0.3)^3}{(2.3)^2 + 0.69 + (0.3)^2}\).
+A: 4
+B: 2
+C: 6
+D: 8
+solution:
+With \(a = 2.3\), \(b = 0.3\): \(ab = 0.69\), so the expression is \(\frac{a^3 - b^3}{a^2 + ab + b^2} = a - b = 2\).
+
+Check: \(12.167 - 0.027 = 12.14\) and \(5.29 + 0.69 + 0.09 = 6.07\); \(12.14 \div 6.07 = 2\).
+
+=== 55
+chapter: Number System
+subtopic: Division Algorithm and Multiples
+difficulty: EASY
+answer: B
+stem:
+How many numbers are there from 100 to 300 which are divisible by both 4 and 6?
+A: 16
+B: 17
+C: 18
+D: 20
+solution:
+Divisible by both 4 and 6 means divisible by LCM(4, 6) = 12.
+
+Multiples of 12 up to 300: \(\lfloor \frac{300}{12} \rfloor = 25\); up to 99: \(\lfloor \frac{99}{12} \rfloor = 8\). Count \(= 25 - 8 = 17\).
+
+Check: they run 108, 120, ..., 300, and \(\frac{300 - 108}{12} + 1 = 16 + 1 = 17\).
+
+=== 56
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: C
+stem:
+A, B, and C are partners in a business. A invested a certain amount for 6 months and claims \(\frac{1}{8}\) of the profit. B invested a certain amount for 9 months and claims \(\frac{1}{3}\) of the profit. C invested ₹1,560 for 12 months. Find the amount invested by A.
+A: ₹800
+B: ₹780
+C: ₹720
+D: ₹640
+solution:
+C's share of the profit \(= 1 - \frac{1}{8} - \frac{1}{3} = \frac{13}{24}\).
+
+Profit shares follow capital \(\times\) time. C's capital-time \(= 1560 \times 12 = 18720\), which is \(\frac{13}{24}\) of the total, so the total \(= 18720 \times \frac{24}{13} = 34560\).
+
+A's capital-time \(= \frac{1}{8} \times 34560 = 4320\), so A invested \(\frac{4320}{6} = 720\), that is ₹720.
+
+Check: ratio A : C \(= 720 \times 6 : 1560 \times 12 = 4320 : 18720 = 3 : 13\), and \(\frac{1}{8} : \frac{13}{24} = 3 : 13\).
+
+=== 57
+chapter: Averages
+subtopic: Sum and Mean
+difficulty: EASY
+answer: B
+stem:
+If the average temperature for Monday, Tuesday, and Wednesday was \(40^\circ\)C. The average for Tuesday, Wednesday, and Thursday was \(40^\circ\)C. If the temperature on Thursday was \(40^\circ\)C, what was the temperature on Monday?
+A: \(50^\circ\)C
+B: \(40^\circ\)C
+C: \(30^\circ\)C
+D: \(20^\circ\)C
+solution:
+Mon + Tue + Wed \(= 120\) and Tue + Wed + Thu \(= 120\).
+
+Subtracting: Mon \(-\) Thu \(= 0\), so Monday \(=\) Thursday \(= 40^\circ\)C.
+
+Check: with Tue + Wed \(= 80\), both triples sum to 120.
+
+=== 58
+chapter: Coordinate Geometry
+subtopic: Lines, Distance and Area
+difficulty: EASY
+answer: B
+stem:
+A line L has a slope of -1 and passes through the point (4, 4). What is the area of the triangle formed by this line and the coordinate axes?
+A: 24 square units
+B: 32 square units
+C: 16 square units
+D: 64 square units
+solution:
+Line: \(y - 4 = -(x - 4)\), so \(x + y = 8\). It meets the axes at (8, 0) and (0, 8).
+
+Area \(= \frac{1}{2} \times 8 \times 8 = 32\) square units.
+
+Check: in intercept form \(\frac{x}{8} + \frac{y}{8} = 1\), and (4, 4) satisfies it.
+
+=== 59
+chapter: Mensuration 3D
+subtopic: Melting and Recasting
+difficulty: EASY
+answer: B
+stem:
+A cube with diagonal \(30\sqrt{3}\) cm is melted to make a cuboid. The length of the cuboid is equal to the side of the cube and the breadth is 15 cm. Find the height.
+A: 38 cm
+B: 60 cm
+C: 45 cm
+D: 52 cm
+solution:
+Diagonal of a cube \(= a\sqrt{3}\), so the side \(a = 30\) cm and the volume \(= 27000\ \text{cm}^3\).
+
+Cuboid: \(30 \times 15 \times h = 27000\), so \(h = 60\) cm.
+
+Check: the breadth is half the side, so the height must be double the side: \(2 \times 30 = 60\).
+
+=== 60
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: D
+stem:
+A machine rotates at \(30\pi\) radians per second. Find the number of revolutions it makes in one minute.
+A: 400
+B: 600
+C: 500
+D: 900
+solution:
+One revolution \(= 2\pi\) radians, so \(30\pi\) rad/s \(= 15\) revolutions per second.
+
+In one minute: \(15 \times 60 = 900\) revolutions.
+
+Check: \(900 \times 2\pi = 1800\pi\) radians in 60 s, which is \(30\pi\) per second.
+
+=== 61
+chapter: Trigonometric Ratios and Identities
+subtopic: Reciprocal Pairs — sec ± tan and cosec ± cot
+difficulty: EASY
+answer: B
+stem:
+If \(\sin \theta = \frac{8}{17}\) and \(\theta\) is an acute angle, find the value of \(6(\text{cosec}\, \theta - \cot \theta)\).
+A: \(\frac{1}{3}\)
+B: \(\frac{3}{2}\)
+C: \(\frac{4}{3}\)
+D: \(\frac{5}{2}\)
+solution:
+\(\cos \theta = \frac{15}{17}\), so \(\text{cosec}\, \theta = \frac{17}{8}\) and \(\cot \theta = \frac{15}{8}\).
+
+\(\text{cosec}\, \theta - \cot \theta = \frac{2}{8} = \frac{1}{4}\), and \(6 \times \frac{1}{4} = \frac{3}{2}\).
+
+Check: \(\text{cosec}\, \theta - \cot \theta = \frac{1 - \cos \theta}{\sin \theta} = \frac{2/17}{8/17} = \frac{1}{4}\).
+
+=== 62
+chapter: Surds, Indices and Simplification
+subtopic: Equations with Surds
+difficulty: MODERATE
+answer: B
+stem:
+If \(\frac{\sqrt{10 + y} + \sqrt{10 - y}}{\sqrt{10 + y} - \sqrt{10 - y}} = 4\),then find the value of \(y\).
+A: \(\frac{1}{2}\)
+B: \(\frac{80}{17}\)
+C: \(\frac{40}{19}\)
+D: \(\frac{3}{4}\)
+solution:
+By componendo and dividendo: \(\frac{\sqrt{10 + y}}{\sqrt{10 - y}} = \frac{4 + 1}{4 - 1} = \frac{5}{3}\).
+
+Squaring: \(\frac{10 + y}{10 - y} = \frac{25}{9}\), so \(90 + 9y = 250 - 25y\), \(34y = 160\) and \(y = \frac{80}{17}\).
+
+Check: \(10 + y = \frac{250}{17}\) and \(10 - y = \frac{90}{17}\), whose ratio is \(\frac{25}{9}\); square roots in ratio 5 : 3 give \(\frac{5 + 3}{5 - 3} = 4\).
+
+=== 63
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: EASY
+answer: C
+stem:
+Tea costing ₹126 per kg and ₹135 per kg are mixed with a third variety in the ratio 1: 1: 2. If the resulting mixture is valued at ₹153 per kg, find the price per kg of the third variety.
+A: ₹167.50 per kg
+B: ₹170 per kg
+C: ₹175.50 per kg
+D: ₹180 per kg
+solution:
+For 4 kg of mixture: \(126 + 135 + 2x = 4 \times 153 = 612\), so \(2x = 351\) and \(x = 175.50\).
+
+Check: the first two average ₹130.50 and the mixture is 1 : 1 between that and the third, so the third \(= 2 \times 153 - 130.50 = 175.50\).
+
+=== 64
+chapter: Data Interpretation
+subtopic: Pie Charts
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+The pie chart shows the percentage distribution of corporate staff members across different functional departments in an organization. Study the following pie chart carefully and answer the question that follows.
+
+If the total number of employees in the HR department is 120, what is the difference between the combined number of employees in the Engineering and Sales departments and the combined number of employees in the Marketing and Operations departments?
+A: 240
+B: 360
+C: 480
+D: 560
+solution:
+The chart "Staff Share (%)" reads: Engineering 35%, Sales 25%, Marketing 15%, Operations 15%, HR 10% (total 100%).
+
+HR is 10% = 120, so 1% = 12 employees.
+
+Engineering + Sales \(= 60\%\) and Marketing + Operations \(= 30\%\); the difference is \(30\% = 30 \times 12 = 360\).
+
+Check: total 1200; \(720 - 360 = 360\).
+
+=== 65
+chapter: Trigonometric Ratios and Identities
+subtopic: Simplifying and Proving Identities
+difficulty: MODERATE
+answer: A
+stem:
+If \(\sin \theta + \cos \theta = \sqrt{2} \cos \theta\) for an acute angle \(\theta\), then what is the value of \(\cos \theta - \sin \theta\)?
+A: \(\sqrt{2} \sin \theta\)
+B: \(\sqrt{2} \cos \theta\)
+C: \(\frac{1}{\sqrt{2}} \sin \theta\)
+D: \(\sqrt{3} \cos \theta\)
+solution:
+\(\sin \theta = (\sqrt{2} - 1) \cos \theta\). Multiply both sides by \(\sqrt{2} + 1\): \(\cos \theta = (\sqrt{2} + 1) \sin \theta\).
+
+So \(\cos \theta - \sin \theta = \sqrt{2} \sin \theta\).
+
+Check: \(\tan \theta = \sqrt{2} - 1\) gives \(\theta = 22.5^\circ\); \(\cos 22.5^\circ - \sin 22.5^\circ \approx 0.9239 - 0.3827 = 0.5412\) and \(\sqrt{2} \times 0.3827 \approx 0.5412\).
+
+=== 66
+chapter: Time and Work
+subtopic: Workers Joining and Leaving
+difficulty: EASY
+answer: A
+stem:
+Machine X can purify a batch of chemicals in 12 hours. Machine Y can purify the same batch in 16 hours. A lab technician turns on Machine X and leaves the room. She returns after 5 hours and turns on Machine Y also to assist. From that point, how many hours will it take to complete purifying the rest of the batch?
+A: 4 hrs
+B: 6 hrs
+C: 8 hrs
+D: 9 hrs
+solution:
+Take the batch as 48 units: X does 4 units/h and Y 3 units/h.
+
+In 5 hours X does 20 units; 28 remain. Together they do 7 units/h, so \(\frac{28}{7} = 4\) hours.
+
+Check: X works 9 hours in all (\(\frac{9}{12} = \frac{3}{4}\)) and Y 4 hours (\(\frac{4}{16} = \frac{1}{4}\)); \(\frac{3}{4} + \frac{1}{4} = 1\).
+
+=== 67
+chapter: Trigonometric Ratios and Identities
+subtopic: Eliminating θ and Substitution Chains
+difficulty: EASY
+answer: B
+stem:
+If \(x = A \sin \theta\) and \(y = A \cos \theta\), find \(x^2 + y^2\).
+A: A
+B: \(A^2\)
+C: \(2A^2\)
+D: 0
+solution:
+\(x^2 + y^2 = A^2 \sin^2 \theta + A^2 \cos^2 \theta = A^2 (\sin^2 \theta + \cos^2 \theta) = A^2\).
+
+Check: at \(\theta = 0^\circ\), \(x = 0\) and \(y = A\), so \(x^2 + y^2 = A^2\).
+
+=== 68
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: MODERATE
+answer: C
+stem:
+If a + b = 12, ab = 20, find \(a^4 + b^4\).
+A: 10000
+B: 10816
+C: 10016
+D: 11616
+solution:
+\(a^2 + b^2 = (a + b)^2 - 2ab = 144 - 40 = 104\).
+
+\(a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2 = 10816 - 800 = 10016\).
+
+Check: a and b are the roots of \(t^2 - 12t + 20 = 0\), that is 10 and 2; \(10^4 + 2^4 = 10000 + 16 = 10016\).
+
+=== 69
+chapter: Triangles
+subtopic: Sides, Bisectors and Midpoints
+difficulty: EASY
+answer: A
+stem:
+In \(\triangle ABC\), the angle bisector of \(\angle A\) is also a median of the triangle. Which of the following statements must always be true?
+A: AB = AC
+B: \(\angle A = 90^\circ\)
+C: BC = 2AB
+D: AB = 2AC
+solution:
+Let the bisector meet BC at D. By the angle bisector theorem, \(\frac{BD}{DC} = \frac{AB}{AC}\).
+
+As AD is also a median, BD = DC, so AB = AC.
+
+Check: an equilateral triangle has this property but \(\angle A = 60^\circ\), so B need not hold; there BC = AB, so C and D fail too.
+
+=== 70
+chapter: Surds, Indices and Simplification
+subtopic: Simplification of Expressions
+difficulty: EASY
+answer: D
+stem:
+Simplify the following expression completely:
+
+\((\sqrt{7} + \sqrt{3})^2 - (\sqrt{7} - \sqrt{3})^2\)
+A: 0
+B: \(2\sqrt{21}\)
+C: \(6\sqrt{21}\)
+D: \(4\sqrt{21}\)
+solution:
+\((a + b)^2 - (a - b)^2 = 4ab = 4\sqrt{7}\sqrt{3} = 4\sqrt{21}\).
+
+Check: \((10 + 2\sqrt{21}) - (10 - 2\sqrt{21}) = 4\sqrt{21}\).
+
+=== 71
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: A
+stem:
+Two concentric coplanar circles have radii 4 cm and 9 cm. How many common tangents can be drawn to these circles?
+A: 0
+B: 1
+C: 2
+D: 4
+solution:
+The smaller circle lies wholly inside the larger one. Any tangent to the smaller circle is at distance 4 cm from the common centre, so it cuts the larger circle (radius 9 cm) and cannot touch it.
+
+So no common tangent exists: 0.
+
+Check: common tangents need the distance from the centre to equal both 4 and 9 at once, which is impossible.
+
+=== 72
+chapter: Statistics
+subtopic: Mean, Median and Mode of Ungrouped Data
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+A psychological research study analyzes the frequency distribution of spatial-coordination errors made by participants using a complex flight simulator layout. The observations are illustrated in the bar graph below:
+
+Find the absolute difference between the median value and the arithmetic (weighted) mean of the given distribution.
+A: 0.36
+B: 0.43
+C: 0.55
+D: 0.60
+solution:
+The bar graph reads (errors: participants): 0: 8, 1: 15, 2: 22, 3: 30, 4: 17, 5: 8. Total \(= 100\).
+
+Mean \(= \frac{0 + 15 + 44 + 90 + 68 + 40}{100} = \frac{257}{100} = 2.57\).
+
+Median: the \(50^{th}\) and \(51^{st}\) values. Cumulative: 8, 23, 45, 75, ... so both lie at 3 errors and the median is 3.
+
+Difference \(= 3 - 2.57 = 0.43\).
+
+Check the mean from 3: deviations \(8(-3) + 15(-2) + 22(-1) + 0 + 17(1) + 8(2) = -76 + 33 = -43\), so the mean \(= 3 - 0.43 = 2.57\).
+
+=== 73
+chapter: Simple and Compound Interest
+subtopic: Sums Lent at Two Rates
+difficulty: MODERATE
+answer: A
+stem:
+Anurag and Bhavya have equal savings. Anurag invests all his savings at \(10\%\) compound interest per annum for \(2\) years. Bhavya invests \(66\frac{2}{3}\%\) of her savings at \(R\%\) simple interest per annum and the remaining \(33\frac{1}{3}\%\) at \(6\%\) simple interest per annum, both for \(2\) years. If their interests are equal, what is \(R + 7\frac{1}{4}\)?
+A: 20%
+B: 18%
+C: 21%
+D: 22%
+solution:
+Let each have ₹300. Anurag's CI \(= 300 \times (1.21 - 1) = 63\).
+
+Bhavya: ₹200 at R% and ₹100 at 6%, for 2 years: \(\frac{200 \times R \times 2}{100} + \frac{100 \times 6 \times 2}{100} = 4R + 12\).
+
+\(4R + 12 = 63\), so \(R = 12.75\) and \(R + 7\frac{1}{4} = 12.75 + 7.25 = 20\).
+
+Check: at 12.75%, ₹200 earns ₹51 in 2 years and ₹100 earns ₹12; total ₹63, equal to 21% of ₹300.
+
+=== 74
+chapter: Ratio, Proportion and Variation
+subtopic: Combining and Changing Ratios
+difficulty: MODERATE
+answer: D
+stem:
+A prize fund is divided among P, Q and R directly in proportion to the squares of their scores and inversely in proportion to their ages. Their scores are in the ratio 2 : 3 : 4 and their ages in the ratio 3 : 4 : 5. If R receives ₹33,600 more than P, how much does Q receive?
+A: ₹ 38,400
+B: ₹39,600
+C: ₹40,000
+D: ₹40,500
+solution:
+Shares \(\propto \frac{\text{score}^2}{\text{age}}\): \(\frac{4}{3} : \frac{9}{4} : \frac{16}{5}\). Multiplying by 60: \(80 : 135 : 192\).
+
+R \(-\) P \(= 192 - 80 = 112\) parts = ₹33,600, so 1 part = ₹300.
+
+Q \(= 135 \times 300 = 40500\), that is ₹40,500.
+
+Check: P = ₹24,000 and R = ₹57,600, a difference of ₹33,600.
+
+=== 75
+chapter: Simple and Compound Interest
+subtopic: Instalments and Difference of SI and CI
+difficulty: HARD
+answer: A
+stem:
+A loan of ₹18,000 is repaid in 11 equal monthly instalments of ₹1,800 each, payable at the end of successive months starting from the first month. If interest is simple, what annual rate of interest is implied by these instalments under the standard average-due-date method?
+A: 20%
+B: 18%
+C: 22%
+D: 24%
+solution:
+Total repaid \(= 11 \times 1800 = 19800\) rupees, so the interest is ₹1,800.
+
+Average due date of the instalments \(= \frac{1 + 2 + \dots + 11}{11} = \frac{66}{11} = 6\) months.
+
+So ₹18,000 earns ₹1,800 in 6 months: rate \(= \frac{1800 \times 100}{18000 \times \frac{1}{2}} = 20\%\) per annum.
+
+Check: at 20%, ₹18,000 for half a year earns \(18000 \times 0.20 \times \frac{1}{2} = 1800\), exactly the excess paid.
+
+=== 76
+chapter: Grammar
+subtopic: Fixed Prepositions after Verbs, Adjectives and Nouns
+difficulty: EASY
+answer: A
+stem:
+Improve the sentence by selecting the appropriate preposition from the following options.
+
+The manager sent an email _____ the upcoming policy changes affecting all departments.
+A: regarding
+B: following
+C: through
+D: around
+solution:
+The email is about the policy changes, and "regarding" means "about". Following would mean "after", and through and around make no sense with the subject of an email.
+
+=== 77
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: MODERATE
+answer: C
+stem:
+Select the most appropriate synonym of the given word. **OBEISANCE**
+A: Acceptance
+B: Worship
+C: Bow
+D: Servitude
+solution:
+Obeisance is a gesture of deep respect, such as a bow or curtsy, so "bow" is the synonym. Worship is reverence for a deity, servitude is slavery, and acceptance is unrelated.
+
+=== 78
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: D
+stem:
+Convert the below given passive voice sentence into active voice.
+
+"The classrooms were decorated by the students for Independence Day celebrations".
+A: The students decorate the classrooms for Independence Day celebrations
+B: The students are decorating the classrooms for Independence Day celebrations
+C: The students have decorated the classrooms for Independence Day celebrations
+D: The students decorated the classrooms for Independence Day celebrations
+solution:
+"Were decorated" is simple past passive, so the active is in the simple past: "The students decorated the classrooms". A is simple present, B present continuous and C present perfect.
+
+=== 79
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Select the correctly spelt word meaning **'a person who loves and collects books'.**
+A: Biblophile
+B: Bibliophyle
+C: Bibliophile
+D: Bibliofeal
+solution:
+The word is **bibliophile**: "biblio-" (book) plus "-phile" (lover). A drops an i, B writes "-phyle" and D "-feal".
+
+=== 80
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: D
+stem:
+Four parts of a sentence are given below in a jumbled order.
+
+When arranged correctly, they form a complete and meaningful sentence.
+
+While multiple combinations may appear grammatically correct, choose the one that best conveys the intended meaning as per the given options.
+
+A. aims to position
+B. the country as a global leader
+C. on artificial intelligence
+D. India's National Strategy
+A: A-D-C-B
+B: C-B-D-A
+C: B-D-C-A
+D: D-A-B-C
+solution:
+The subject comes first: "India's National Strategy" (D). Its verb follows: "aims to position" (A), with its object "the country as a global leader" (B), and "on artificial intelligence" (C) closes it: "India's National Strategy aims to position the country as a global leader on artificial intelligence." Only D-A-B-C starts with the subject.
+
+=== 81
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: D
+stem:
+Identify the **misspelt** word:
+A: Entrepreneur
+B: Surveillance
+C: Judgement
+D: Embarrasment
+solution:
+The correct spelling is **embarrassment**, with double r and double s. Entrepreneur and surveillance are correct, and judgement is the accepted British spelling.
+
+=== 82
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: C
+stem:
+What is the one-word substitute for:
+
+**"A person who pretends to be knowledgeable or skilled but is actually a fraud."**
+A: Savant
+B: Virtuoso
+C: Charlatan
+D: Visionary
+solution:
+A charlatan falsely claims knowledge or skill. A savant is genuinely learned, a virtuoso is genuinely skilled (usually in music), and a visionary has foresight.
+
+=== 83
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: A
+stem:
+What is the antonym of the word "mendacious"?
+A: Truthful
+B: Hidden
+C: Joyful
+D: Depressed
+solution:
+Mendacious means lying or untruthful, so its opposite is truthful. The other words are unrelated to honesty.
+
+=== 84
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: MODERATE
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+
+**"Ride roughshod over"**
+A: Treat with extreme care
+B: Disregard others' rights or feelings
+C: Assist someone compassionately
+D: Move slowly
+solution:
+To ride roughshod over someone is to act without any regard for their rights, wishes or feelings. A and C are close to the opposite, and D is unrelated.
+
+=== 85
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: C
+stem:
+**Fill in the blank with the most appropriate option:**
+
+No strategy was found to be ___ than diversification during the crisis.
+A: effective
+B: most effective
+C: more effective
+D: effectively
+solution:
+"Than" calls for the comparative degree, so the blank needs "more effective". The positive "effective", the superlative "most effective" and the adverb "effectively" cannot be followed by "than" here.
+
+=== 86
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: A
+stem:
+**Fill in the blank with the most appropriate option:**
+
+The treaty was hailed as a breakthrough despite its ___ language that allowed for multiple interpretations.
+A: ambiguous
+B: concise
+C: forthright
+D: implicit
+solution:
+Language that allows multiple interpretations is ambiguous, and "despite" signals this weakness. Concise and forthright are virtues that do not create multiple readings, and implicit means implied, not open to several meanings.
+
+=== 87
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: EASY
+answer: C
+stem:
+What is meant by the idiom "In hot water"?
+A: To experience a sudden burst of energy
+B: To relax and enjoy oneself
+C: To be in trouble
+D: To seek advice from someone
+solution:
+To be in hot water is to be in trouble or difficulty, usually for having done something wrong.
+
+=== 88
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: EASY
+answer: A
+stem:
+**Choose the most suitable option to replace the underlined part of the sentence. If the sentence is already correct, select 'No substitution required:**
+
+He explained the concept so \(\underline{\text{precise}}\) that everyone grasped it immediately.
+A: precisely
+B: precision
+C: precised
+D: No substitution required
+solution:
+The word modifies the verb "explained", so it must be the adverb "precisely": "explained the concept so precisely that ...". Precise is an adjective, precision a noun, and "precised" is not a standard verb form here.
+
+=== 89
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: MODERATE
+answer: B
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage.**
+
+1. Final budget was uploaded to the department portal.
+2. Initial estimates were gathered from field officers.
+3. Proposals were revised based on input.
+4. The finance team consolidated the entries.
+A: 2-3-4-1
+B: 2-4-3-1
+C: 1-3-4-2
+D: 3-2-4-1
+solution:
+The process opens with the "initial" estimates (2) and ends with the "final" budget being uploaded (1). "The entries" in 4 are the estimates just gathered, so consolidation follows 2; the consolidated proposals are then revised on input (3) before the final upload. Order: 2-4-3-1.
+
+=== 90
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: D
+context:
+**Read the following passage and answer the questions based on the passage:**
+
+Over the past few years, Indian destination weddings have grown into a thriving economic trend, pushing the traditional boundaries between festivals and enterprises. Exclusive domain of royal dynasties and Bollywood royalty earlier, today, such grand affairs are aspiring to be undertaken by a new generation of prosperous businesspeople and NRIs. Udaipur, Jaipur, and Kovalam have become top locations, providing a carefully designed synthesis of history, hospitality, and spectacle.
+
+The ripple effect of such weddings on the economy is profound. A single lavish wedding can create a supply chain from hotels to caterers to artisans to transportation providers and even bouquet sellers in the neighbourhood. Industry estimates place the Indian wedding industry's contribution at close to ₹3.7 lakh crore each year, with destination weddings making up a large portion of it.
+
+But there are conditions. Local infrastructure gets strained during peak season, especially in small towns that have not been designed for high-density tourism. Furthermore, environmental issues—such as over-exploitation of resources, waste, and energy use—are not addressed adequately. State governments are keen on the economic boost, but regulatory frameworks do not keep pace, being set more to facilitate business than ensure sustainability.
+
+Essentially, Indian destination weddings walk the tightrope between cultural spectacle and business venture. The economic impetus that they generate in the short term is certain, but concerns regarding their ecological impact as well as their inclusivity persist to command policy scrutiny.
+stem:
+What does the passage primarily emphasize about destination weddings in India?
+A: They are losing popularity
+B: They burden urban spaces
+C: They are eco-friendly
+D: They combine culture and commerce
+solution:
+The passage presents destination weddings as pushing the boundary "between festivals and enterprises" and concludes that they "walk the tightrope between cultural spectacle and business venture". They are growing, not losing popularity; the strain is on small towns, not urban spaces; and their ecological impact is a concern, so they are not eco-friendly.
+
+=== 91
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: B
+context_from: 90
+stem:
+Which of the following best describes the tone of the author in the passage?
+A: Sarcastic
+B: Analytical
+C: Indifferent
+D: Euphoric
+solution:
+The author weighs the economic benefits against infrastructure and environmental costs in measured language, which is an analytical tone. There is no mockery (sarcastic), the author clearly cares about the issues (not indifferent), and the concerns raised rule out euphoric.
+
+=== 92
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: C
+context_from: 90
+stem:
+Which of the following best illustrates the paradox of destination weddings, as discussed in the passage?
+A: They are economically beneficial but culturally irrelevant
+B: They promote tradition but discourage tourism
+C: They boost the economy but strain local resources
+D: They reduce employment but raise income levels
+solution:
+The passage says the ripple effect on the economy is profound, "But there are conditions": local infrastructure is strained and resources over-exploited. That is C. They are called a cultural spectacle (not irrelevant), they drive tourism, and they create a supply chain of jobs rather than reduce employment.
+
+=== 93
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: C
+context_from: 90
+stem:
+Why does the author mention regulatory mechanisms in the context of destination weddings?
+A: To highlight efficient government intervention
+B: To show the decline of legal oversight
+C: To critique the lack of sustainability focus
+D: To explain GST complications
+solution:
+The author says regulatory frameworks "do not keep pace, being set more to facilitate business than ensure sustainability", a criticism of their lack of sustainability focus. The passage does not praise the regulation, does not describe oversight declining, and never mentions GST.
+
+=== 94
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: C
+context_from: 90
+stem:
+What is the author's central recommendation regarding destination weddings and public policy?
+A: Encourage more private investment
+B: Limit weddings to off-season only
+C: Integrate sustainability into regulation
+D: Promote international venues instead
+solution:
+The author faults regulation for serving business rather than sustainability and says ecological and inclusivity concerns "command policy scrutiny", which points to building sustainability into regulation. Nothing in the passage suggests more private investment, an off-season limit or foreign venues.
+
+=== 95
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: MODERATE
+answer: B
+stem:
+Select the most appropriate synonym of the given word: **DISINGENUOUS**
+A: Naive
+B: Deceitful
+C: Honest
+D: Open
+solution:
+Disingenuous means not sincere, pretending to know less or to be more candid than one is, so "deceitful" is the synonym. Naive is close to "ingenuous", and honest and open are antonyms.
+
+=== 96
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: B
+stem:
+Select the most appropriate antonym of the given word. **Trivial**
+A: Insignificant
+B: Vital
+C: Petty
+D: Small
+solution:
+Trivial means of little importance, so its opposite is vital (extremely important). Insignificant, petty and small are near-synonyms.
+
+=== 97
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: C
+stem:
+Spot the **correct spelling** of a word meaning "impossible to compare".
+A: Incommensurabel
+B: Incomensurable
+C: Incommensurable
+D: Incommensuarable
+solution:
+The word is **incommensurable**: "in-" + "commensurable" (double m, "-able"). A ends "-abel", B has a single m, and D inserts an extra a.
+
+=== 98
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: MODERATE
+answer: A
+flawed: yes
+note: The exact one-word substitute for "one who is indifferent to pleasure or pain" is "stoic", which is not among the options; ascetic (one who renounces pleasure) is the nearest.
+notice: The usual word for this definition is "stoic", which is not among the options. The answer shown is the nearest option, as SSC's answer key has it.
+stem:
+Choose the correct **one-word substitute** for: 'One who is indifferent to pleasure or pain'.
+A: Ascetic
+B: Skeptic
+C: Optimist
+D: Masochist
+solution:
+The standard word for one indifferent to pleasure or pain is "stoic", which is missing. Of the options, an ascetic renounces worldly pleasures and endures hardship, so it comes nearest. A skeptic doubts, an optimist expects the best, and a masochist takes pleasure in pain, which is the reverse of indifference.
+
+=== 99
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: MODERATE
+answer: A
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+
+He offered his **resignation** without protest.
+A: Her face showed resignation to fate.
+B: The resignation letter was printed.
+C: They accepted his resignation.
+D: The manager signed the resignation note.
+solution:
+A homonym is the same word with a different meaning. In the given sentence "resignation" means formally giving up a job. In A it means calm acceptance of something unwelcome (resignation to fate), a different meaning. B, C and D all use the job sense, so they are the same word in the same meaning.
+
+=== 100
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: A
+stem:
+**Rearrange the following sentences to form a coherent paragraph:**
+
+1. The most prevalent of these is the peer review process, where a manuscript is evaluated by other experts in the same field.
+2. The integrity of scientific publications is upheld by a series of rigorous checks and balances.
+3. The goal of this process is to validate the methodology, findings, and conclusions of the research before it is made public.
+4. This external scrutiny helps to ensure that only high-quality, credible research is disseminated to the scientific community.
+A: 2, 1, 3, 4
+B: 1, 2, 3, 4
+C: 3, 4, 1, 2
+D: 4, 3, 2, 1
+solution:
+Sentence 2 introduces the topic ("a series of rigorous checks"). Sentence 1 picks out "the most prevalent of these", the peer review process. Sentence 3 gives "the goal of this process", and sentence 4 sums up "this external scrutiny". Order: 2, 1, 3, 4.
+
