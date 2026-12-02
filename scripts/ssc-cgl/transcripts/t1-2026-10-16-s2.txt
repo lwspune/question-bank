@@ -1,0 +1,1692 @@
+SSC CGL 2026 Tier I, 16 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Series
+subtopic: Multiplication Series
+difficulty: EASY
+answer: C
+stem:
+Replace the question mark (?) in the series given below with suitable options.
+
+4,10,25,62.5,156.25,?
+A: 145.25
+B: 72.25
+C: 390.625
+D: 290
+solution:
+Each term is 2.5 times the one before: \(4 \times 2.5 = 10\), \(10 \times 2.5 = 25\), \(25 \times 2.5 = 62.5\), \(62.5 \times 2.5 = 156.25\).
+
+Next term = \(156.25 \times 2.5 = 390.625\).
+
+=== 2
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: EASY
+answer: C
+stem:
+Choose the option that has the same relationship with the third term as the second term has with the first.
+
+BE:G : :IL:?
+A: T
+B: R
+C: U
+D: S
+solution:
+B = 2 and E = 5; 2 + 5 = 7 = G.
+
+I = 9 and L = 12; 9 + 12 = 21 = U.
+
+=== 3
+chapter: Classification
+subtopic: Number Pairs
+difficulty: EASY
+answer: B
+stem:
+Each question has four options. Three of them go together based on a common idea or rule. One is different.
+Identify the one that is different.
+A: 23 – 29
+B: 19 – 25
+C: 13 – 17
+D: 3 – 5
+solution:
+In 23 - 29, 13 - 17 and 3 - 5 both numbers are primes (and consecutive primes).
+
+In 19 - 25, 25 is not a prime (\(25 = 5 \times 5\)). So 19 - 25 is different.
+
+=== 4
+chapter: Alphabet and Number Tests
+subtopic: Letter Position and Alphabet Test
+difficulty: EASY
+answer: B
+note: The wording is loose: once the letters at positions 3, 7 and 8 (Q, M, W) are taken out only 7 letters remain, so there is no 9th letter after removal. The only reading with an answer is the 9th letter of the given sequence, O.
+stem:
+In the sequence 'VGQCRKMWON', identify the letter at the 9th position after extracting letters from indices 3, 7, 8.
+A: M
+B: O
+C: N
+D: Z
+solution:
+Positions: 1 V, 2 G, 3 Q, 4 C, 5 R, 6 K, 7 M, 8 W, 9 O, 10 N.
+
+The letters at indices 3, 7 and 8 are Q, M and W. The letter at the 9th position of the sequence is O.
+
+=== 5
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Problem Statement: A software company's customer support manager notices that response times are increasing as customer volume grows. The team can either hire more support staff (increasing costs) or implement automated chatbots (potentially reducing service quality). Customer satisfaction surveys show mixed reactions to automation.
+How should the manager approach this capacity decision?
+A: Hire more support staff to maintain personal service quality
+B: Implement chatbots to manage costs and scale efficiently
+C: Analyze customer inquiry types to determine optimal mix of automated and human support
+D: Increase response time targets to manage expectations
+solution:
+Both pure options have a real cost (higher spending or lower quality), and the surveys are mixed. Studying which inquiries suit automation and which need a person lets the manager use each where it works best.
+
+Option D only lowers the standard without solving the problem.
+
+=== 6
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: MODERATE
+answer: C
+stem:
+In a certain code language, if ECONOMIC = 56 and EFFICIENCY = 90, then what is the value of MANAGEMENT?
+A: 100
+B: 120
+C: 90
+D: 80
+solution:
+ECONOMIC has 8 letters: \(8 \times 7 = 56\).
+
+EFFICIENCY has 10 letters: \(10 \times 9 = 90\).
+
+MANAGEMENT has 10 letters: \(10 \times 9 = 90\).
+
+=== 7
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Assuming that the data given in the statement are definitely true which of the following conclusions can be logically deducted from given statements.
+Statement: “Smoking is prohibited in public areas.” – A law.
+Conclusions:
+I. Authorities are concerned about public health.
+II. People have completely stopped smoking.
+A: Only I follows
+B: Only II follows
+C: Both follow
+D: Neither follows
+solution:
+A law banning smoking in public areas shows concern for public health, so I follows.
+
+A ban does not mean everyone has stopped smoking, so II does not follow.
+
+=== 8
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+Some social issues, problem and their solution is provided to you as a statement you have to mark the logical action that can be taken under these conditions.
+When communicating with someone from a different generation, the most effective approach is to:
+A: Use only your preferred communication style
+B: Adapt your communication style to bridge generational differences
+C: Avoid communication to prevent misunderstandings
+D: Speak louder and slower
+solution:
+Adapting one's style to the listener bridges the gap between generations. Using only one's own style, avoiding talk, or speaking louder and slower do not address the differences.
+
+=== 9
+chapter: Series
+subtopic: Difference Series
+difficulty: EASY
+answer: A
+stem:
+What should come at the place of question mark? : **3, 4, 6, 9, 13, 18, ?**
+A: 24
+B: 25
+C: 26
+D: 27
+solution:
+The differences are 1, 2, 3, 4, 5, so the next difference is 6.
+
+18 + 6 = 24.
+
+=== 10
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: C
+note: SSC prints the stem starting with a lowercase "some"; capitalised here because the render lint rejects a lowercase opener.
+stem:
+Some of the equations are provided below with symbols and mathematical relations you have to check which of the following combination is correct
+If A ⚓ B = \((A^2 + B) \times B\), find 3 ⚓ 2.
+A: 20
+B: 18
+C: 22
+D: 16
+solution:
+3 ⚓ 2 = \((3^2 + 2) \times 2 = (9 + 2) \times 2 = 11 \times 2 = 22\).
+
+=== 11
+chapter: Alphabet and Number Tests
+subtopic: Word Formation
+difficulty: EASY
+answer: D
+stem:
+Directions: From the given alternative words, select the word which can not be formed using the letters of the given word.ABSOLUTELY.
+A: ABSOLUTE
+B: BALLUTES
+C: OBLATELY
+D: OBLAATELY
+solution:
+ABSOLUTELY has one A, one B, one S, one O, two L, one U, one T, one E and one Y.
+
+OBLAATELY needs two A's, but ABSOLUTELY has only one A. So it cannot be formed.
+
+ABSOLUTE, BALLUTES (two L's) and OBLATELY (two L's) can all be formed.
+
+=== 12
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: B
+stem:
+Direction: Read the statement carefully and determine which of the given conclusions logically follows.
+
+Statement:
+The retail chain redesigned its mobile application after customer feedback highlighted difficulties in navigation and slow payment processing during online purchases.
+
+Conclusions:
+I. Customers prefer shopping only through mobile applications.
+II. Problems in navigation and payment processing affected customer experience.
+A: Only I follows
+B: Only II follows
+C: Both follow
+D: Neither follows
+solution:
+The feedback complained about navigation and payment, and the app was redesigned for that reason, so II follows.
+
+Nothing says customers shop only through mobile apps, so I does not follow.
+
+=== 13
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: C
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 8 | 11 | 80 |
+|---|---|---|
+| 5 | 6 | 25 |
+| 4 | 13 | ? |
+A: 64
+B: 36
+C: 48
+D: 52
+solution:
+In each row, third number = first \(\times\) (second \(-\) 1).
+
+Row 1: \(8 \times (11 - 1) = 80\). Row 2: \(5 \times (6 - 1) = 25\).
+
+Row 3: \(4 \times (13 - 1) = 48\).
+
+=== 14
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+**Choose the option which is exactly similar to:** Dr. Sophia J., 15-08-1947, Flat-3B, Mount Road, Madras-600002
+A: Dr. Sophia J., 15-08-1947, Flat-3B, Mount Road, Madras-600002
+B: Dr. Sophia J., 15/08/1947, Flat-3B, Mount Road, Madras-600002
+C: Dr. Sophia J, 15-08-1947, Flat-3B, Mount Road, Madras-600002
+D: Dr. Sophia J., 15-08-1947, Flat-3B, Mount Road, Madras-600001
+solution:
+Option A matches the given entry exactly.
+
+B writes the date with slashes, C drops the full stop after J, and D has the pin code 600001.
+
+=== 15
+chapter: Mathematical Operations
+subtopic: Interchanging Two Signs
+difficulty: MODERATE
+answer: B
+stem:
+**Which of the given interchanges of signs would make the equation correct?**
+5 + 3 \(\times\) 8 - 12 \(\div\) 4 = 3
+A: + and -
+B: - and \(\div\)
+C: + and \(\times\)
+D: \(\times\) and -
+solution:
+Interchanging - and \(\div\): 5 + 3 \(\times\) 8 \(\div\) 12 - 4 = 5 + 2 - 4 = 3. Correct.
+
+Check the others: A gives 5 - 24 + 3 = -16; C gives 15 + 8 - 3 = 20; D gives 5 + 3 - 24 = -16.
+
+=== 16
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: D
+stem:
+In the following question a statement is given followed by some assumptions. Read the assumptions carefully and choose the appropriate option.
+**Statement:**
+Before announcing the festival schedule, please confirm the dates with the local authorities.
+**Assumptions:**
+I. The announced dates may be incorrect if not confirmed.
+II. It is important that the public receives accurate information.
+A: Only I is implicit.
+B: Only II is implicit.
+C: Neither I nor II is implicit.
+D: Both I and II are implicit.
+solution:
+Asking for the dates to be confirmed assumes unconfirmed dates could be wrong (I), and that getting accurate information to the public matters (II). Both are implicit.
+
+=== 17
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: B
+stem:
+In the following question, one statement is given, followed by certain inferences. Consider the statement to be true even if it seems to contradict commonly known facts. Read the inferences carefully and decide which of them logically follow from the given statement.
+**Statement:**
+The agriculture department has launched training programs to educate farmers about modern irrigation techniques and efficient water management.
+**Inferences:**
+I. The department believes efficient irrigation can benefit agriculture.
+II. All farmers currently use outdated farming methods.
+III. Water management is considered important for agricultural productivity.
+A: Only inferences I and II follow.
+B: Only inferences I and III follow.
+C: Only inferences II and III follow.
+D: All inferences follow.
+solution:
+Training farmers in efficient irrigation and water management shows the department values both for agriculture, so I and III follow.
+
+"All farmers" use outdated methods is too sweeping, so II does not follow.
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: MODERATE
+answer: C
+stem:
+In the following question, one statement is given, followed by certain inferences. Consider the statement to be true even if it seems to contradict commonly known facts. Read the inferences carefully and decide which of them logically follow from the given statement.
+**Statement:**
+The government reduced import duties on essential raw materials to support domestic manufacturing, even though it may widen the trade deficit in the short term.
+**Inferences:**
+I. The government prioritises domestic manufacturing over short-term trade balance concerns.
+II. Reduction in import duties always improves the trade balance.
+III. Domestic manufacturing depends on imported raw materials.
+A: Only Inferences I and II follow.
+B: Only Inferences II and III follow.
+C: Only Inferences I and III follow.
+D: Only Inference III follows.
+solution:
+The government accepted a wider trade deficit to help manufacturing, so I follows.
+
+Cutting duties on imported raw materials helps manufacturing only if manufacturing uses those imports, so III follows.
+
+The statement says the cut may widen the deficit, which contradicts II.
+
+=== 19
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: D
+stem:
+During a strategic planning session, a normally composed and highly professional colleague suddenly becomes intensely emotional and visibly defensive when a flaw in their proposal is constructively criticized. The reaction appears heavily disproportionate to the situation, and the room becomes highly uncomfortable.
+
+What course of action by the group leader demonstrates the highest level of emotional intelligence (EQ)?
+A: Pretend nothing happened and aggressively push forward with the agenda to stay on schedule.
+B: Halt the meeting immediately and publicly demand they explain their extreme emotional overreaction.
+C: Permanently remove the colleague from all future strategic planning assemblies to protect the department.
+D: Briefly acknowledge the tension, maintain a calm environment to finish the meeting, and check in privately later.
+solution:
+Acknowledging the tension calmly, finishing the meeting and speaking to the colleague privately respects both the group and the colleague. Ignoring it, confronting them publicly or removing them permanently are poor responses for a normally composed colleague.
+
+=== 20
+chapter: Statement-Based Reasoning
+subtopic: Inferences
+difficulty: EASY
+answer: B
+stem:
+**Read the given conditions carefully and determine the appropriate outcome for the case provided. If any exception applies, identify the authority to whom the case should be referred.**
+**Criteria for Urban Housing Board Allotment:**
+(i) Must be a first-time home buyer.
+(ii) Annual income must be below ₹8 Lakh.
+**Exceptions:**
+**Exception (A):** If the candidate is not a first-time buyer but the income is below ₹4 Lakh, refer the case to the Board Chairman.
+**Exception (B):** If the candidate meets both criteria (i) and (ii) but is currently residing in a state-sponsored housing unit, refer the case to the Relocation Committee.
+**Case:** The candidate is not a first-time buyer and has an annual income of ₹3 Lakh.
+A: Allotment to be approved
+B: Case to be referred to the Board Chairman
+C: Allotment application to be rejected
+D: Case to be referred to the Relocation Committee
+solution:
+The candidate fails criterion (i), not being a first-time buyer, but the income of ₹3 Lakh is below ₹4 Lakh. Exception (A) applies, so the case goes to the Board Chairman.
+
+=== 21
+chapter: Syllogism
+subtopic: Two-Statement Syllogism
+difficulty: EASY
+answer: D
+stem:
+In the following question two statements are given and these statements are followed by two conclusions. You have to take the given two statements to be true even if they seem to be at variance from commonly known facts. Read the conclusions and then decide which of the given conclusions logically follows from the two given statements.
+**Statements:**
+Some rivers are lakes.
+Some lakes are seas.
+**Conclusions:**
+I. All seas are lakes.
+II. Some seas are lakes.
+A: Only conclusion I follows
+B: Neither conclusion I nor conclusion II follows
+C: Both conclusions I and II follow
+D: Only conclusion II follows
+solution:
+"Some lakes are seas" converts to "Some seas are lakes", so II follows.
+
+Only some seas are known to be lakes, so "All seas are lakes" does not follow.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Direction:
+Choose the most appropriate course of action.
+
+An airline must decide whether to continue operating a route that serves remote communities but generates financial losses. The route provides essential connectivity and has limited alternatives.
+A: Discontinue the route because financial performance should be the only criterion.
+B: Continue operating indefinitely without assessing long-term sustainability concerns.
+C: Evaluate social value, operational costs, and possible support mechanisms jointly.
+D: Reduce service frequency immediately without studying passenger requirements.
+solution:
+The route matters to remote communities but loses money, so a balanced decision weighs its social value, its costs and possible support (such as subsidies) together. The other options look at one side only or act without study.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: C
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+Public libraries must adopt advanced artificial intelligence systems to manage book inventory and improve user accessibility to rare research materials.
+**Assumptions:**
+I. Contemporary library inventory management systems lack the requisite scalability to address the demands of modern data processing.
+II. The incorporation of artificial intelligence is poised to substantially optimize the research experience for end-users.
+A: Only Assumption I is implicit
+B: Both Assumptions I and II are implicit
+C: Only Assumption II is implicit
+D: Neither Assumption I nor II is implicit
+solution:
+The statement recommends AI to improve users' access to rare research materials, which assumes AI will improve their research experience, so II is implicit.
+
+It says nothing about present systems lacking scalability for modern data processing; AI may simply do better. So I is not implicit.
+
+=== 24
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+What is the next term in the sequence?
+
+ZAB, YBC, XCD, WDE, VEF, UFG, ______
+A: TGH
+B: SGHC
+C: THID
+D: TFG
+solution:
+The first letter goes back one each time: Z, Y, X, W, V, U, T.
+
+The last two letters go forward one each time: AB, BC, CD, DE, EF, FG, GH.
+
+Next term: TGH.
+
+=== 25
+chapter: Classification
+subtopic: Word Classification
+difficulty: EASY
+answer: C
+stem:
+In each of the following questions, four options have been given, of which three are alike in some way and one is different. Choose the odd one out.
+A: Egypt – Cairo
+B: Kenya – Nairobi
+C: Nigeria – Lagos
+D: Ethiopia – Addis Ababa
+solution:
+Cairo, Nairobi and Addis Ababa are the capitals of Egypt, Kenya and Ethiopia.
+
+The capital of Nigeria is Abuja; Lagos is its largest city but not the capital. So Nigeria - Lagos is the odd one.
+
+=== 26
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Mountains, Plateaus and Plains of India
+difficulty: EASY
+answer: B
+stem:
+The Meghalaya Plateau is geologically considered an extension of which major physiographic division?
+A: The Himalayan Range
+B: The Peninsular Plateau
+C: The Indo-Gangetic Plain
+D: The Northern Mountains
+solution:
+The Meghalaya (Shillong) Plateau is an extension of the Peninsular Plateau. It is made of the same ancient rocks and was cut off from the main block (the Chotanagpur Plateau) by the Malda gap, a faulted area later filled by sediments of the Ganga and Brahmaputra. The Himalayas and other Northern Mountains are young fold mountains, and the Indo-Gangetic Plain is alluvial.
+
+=== 27
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Judiciary — Supreme Court and High Courts
+difficulty: MODERATE
+answer: B
+stem:
+Whose previous consent is mandatory for the appointment of an ad hoc Judge under Article 127 of the Indian Constitution?
+A: The Prime Minister of India
+B: The President of India
+C: The Union Law Minister
+D: The Collegium of Supreme Court
+solution:
+Under Article 127, when there is no quorum of judges in the Supreme Court, the Chief Justice of India may, with the previous consent of the President and after consulting the Chief Justice of the High Court concerned, request a High Court judge qualified for the Supreme Court to sit as an ad hoc judge. The Prime Minister, the Law Minister and the collegium have no such role in the Article.
+
+=== 28
+subject: Physics
+chapter: Kinematics and Motion
+subtopic: Equations of Motion and Graphs
+difficulty: EASY
+answer: C
+stem:
+Which physical quantity is represented by the slope of a line on a velocity-time graph?
+A: Speed
+B: Distance
+C: Acceleration
+D: Displacement
+solution:
+The slope of a velocity-time graph is the change in velocity divided by the time taken, which is acceleration. The area under the velocity-time graph gives displacement, and the slope of a distance-time graph gives speed.
+
+=== 29
+subject: Physics
+chapter: Laws of Motion and Forces
+subtopic: Newton's Laws of Motion
+difficulty: EASY
+answer: A
+stem:
+Which physical reaction occurs in passengers inside a moving bus when it suddenly comes to a halt?
+A: They fall forward abruptly
+B: They fall backwards abruptly
+C: They move upward abruptly
+D: They move sideways abruptly
+solution:
+This is inertia of motion (Newton's first law). When the bus stops, the lower body in contact with the bus stops with it, but the upper body tends to keep moving forward, so passengers fall forward. They fall backwards when a bus suddenly starts.
+
+=== 30
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Agriculture, Crops, Soils and Land Use
+difficulty: EASY
+answer: C
+stem:
+Which pulse is also called pigeon pea?
+A: Gram
+B: Moong
+C: Arhar
+D: Masur
+solution:
+Arhar (tur or toor dal) is the pigeon pea. Gram is chickpea, moong is green gram, and masur is lentil.
+
+=== 31
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Features, Parts and Schedules of Constitution
+difficulty: EASY
+answer: C
+stem:
+The provisions relating to anti-defection are contained in which Schedule of the Indian Constitution?
+A: Eighth Schedule
+B: Ninth Schedule
+C: Tenth Schedule
+D: Eleventh Schedule
+solution:
+The Tenth Schedule, added by the 52nd Amendment Act, 1985, holds the anti-defection law. The Eighth Schedule lists the official languages, the Ninth protects certain laws from judicial review, and the Eleventh lists the subjects of Panchayats.
+
+=== 32
+subject: Static GK
+chapter: Sports and Games
+subtopic: Sports Terms, Rules and Equipment
+difficulty: MODERATE
+answer: B
+stem:
+Which of the following actions is classified as tampering under the doping control regulations?
+A: Training
+B: Bribing
+C: Coaching
+D: Testing
+solution:
+The World Anti-Doping Code defines tampering as conduct that subverts doping control, and it names offering or accepting a bribe to do or not do something in the doping control process as tampering. Training, coaching and testing are normal parts of sport and of doping control, not violations.
+
+=== 33
+subject: Static GK
+chapter: Sports and Games
+subtopic: Olympic, Paralympic and Asian Games
+difficulty: EASY
+answer: C
+stem:
+In which Olympic Games did India achieve its highest-ever total medal count of 7 medals?
+A: Beijing 2008
+B: London 2012
+C: Tokyo 2020
+D: Paris 2024
+solution:
+India won 7 medals at Tokyo 2020 (1 gold, 2 silver, 4 bronze), its best ever, with Neeraj Chopra's javelin gold. India won 3 medals at Beijing 2008, 6 at London 2012 and 6 at Paris 2024.
+
+=== 34
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Civilian Awards and Honours
+difficulty: MODERATE
+answer: B
+stem:
+DR. Bhim Singh Bhavesh, who was honoured with the Padma Shri in 2025, is known for his social work in which Indian state?
+A: Uttar Pradesh
+B: Bihar
+C: Madhya Pradesh
+D: Jharkhand
+solution:
+Dr. Bhim Singh Bhavesh of Bhojpur district, Bihar, received the Padma Shri in 2025 for social work, chiefly for the education and welfare of the Musahar community in Bihar.
+
+=== 35
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: MODERATE
+answer: A
+stem:
+The Heikru Hitongba festival is primarily associated with which of the following events?
+A: Traditional boat race
+B: Flower decoration event
+C: Music dance festival
+D: Harvest food celebration
+solution:
+Heikru Hitongba is a festival of Manipur held in September at the Bijoy Govinda moat in Imphal. Its main event is a traditional boat race in long narrow boats, with an offering of heikru (Indian gooseberry) for well-being.
+
+=== 36
+subject: History
+chapter: Ancient India
+subtopic: Harappan and Indus Valley Civilization
+difficulty: MODERATE
+answer: A
+stem:
+Why is post-collapse continuity rejected in harappan culture?
+A: Cities and script vanished
+B: Kushans invaded immediately
+C: North India was abandoned
+D: Writing evolved smoothly
+solution:
+After about 1900 BCE the Harappan cities were deserted and the Harappan script, seals and standard weights went out of use, so urban life and writing did not continue into later cultures; that break is why continuity is rejected. The Kushans came some two thousand years later, north India was never abandoned (rural Late Harappan settlements went on), and writing did not evolve smoothly: the script vanished and India had no deciphered writing until the Brahmi of the Mauryan period.
+
+=== 37
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: International Organizations and Multilateral Bodies
+difficulty: MODERATE
+answer: C
+stem:
+What is the designation of Parvathaneni Harish in 2026, who made headlines in 2025 for advocating India’s stance on United Nations Security Council (UNSC) reforms at the United Nations General Assembly (UNGA)?
+A: Foreign Secretary of India
+B: Ambassador of India to the United States
+C: Permanent Representative of India to the United Nations
+D: High Commissioner of India to the United Kingdom
+solution:
+Parvathaneni Harish, an IFS officer, has been India's Permanent Representative to the United Nations in New York since 2024, and he speaks for India in the UNGA debates on Security Council reform. The Foreign Secretary is Vikram Misri, and the posts in Washington and London are held by others.
+
+=== 38
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Environmental Campaigns, Disasters and Energy
+difficulty: EASY
+answer: B
+stem:
+Under the MISHTI (Mangrove Initiative for Shoreline Habitats & Tangible Incomes) initiative, which resource is prioritized for conservation and plantation along India’s shoreline?
+A: Medicinal herbs in the Himalayas
+B: Mangroves along India’s coastline
+C: Sandalwood trees in Southern India
+D: Bamboo clusters in the North East
+solution:
+MISHTI, announced in the 2023-24 Union Budget and launched on World Environment Day 2023, aims to plant and restore mangroves along India's coastline and on salt pan lands, as its name says. The other options are not coastal and not part of the scheme.
+
+=== 39
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Health, Education and Welfare Schemes
+difficulty: MODERATE
+answer: B
+stem:
+What is the daily stipend provided during the training period under the PM Vishwakarma Scheme in India?
+A: ₹200 per day
+B: ₹500 per day
+C: ₹750 per day
+D: ₹1,000 per day
+solution:
+PM Vishwakarma (launched 17 September 2023) pays artisans and craftspeople a stipend of ₹500 a day during skill training. It also gives a ₹15,000 toolkit incentive and collateral-free loans of up to ₹3 lakh in two tranches (₹1 lakh and ₹2 lakh) at 5% interest.
+
+=== 40
+subject: Economics
+chapter: Indian Economy
+subtopic: International Trade and Finance
+difficulty: EASY
+answer: A
+stem:
+The term “BRIC,” referring to Brazil, Russia, India, and China as major emerging economies, was originally coined by:
+A: Jim O’Neill
+B: Joseph Stiglitz
+C: Nouriel Roubini
+D: Jeffrey Sachs
+solution:
+Jim O'Neill, then chief economist at Goldman Sachs, coined "BRIC" in his 2001 paper "Building Better Global Economic BRICs". South Africa joined in 2010, making it BRICS. Stiglitz, Roubini and Sachs are economists known for other work.
+
+=== 41
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: HARD
+answer: C
+stem:
+A was earlier convicted under Chapter XVII with imprisonment for 4 years. After release, A again commits another offence under the same chapter punishable with imprisonment for 4 years. Which of the following is legally correct under the Bharatiya Nyaya Sanhita, 2023 in India?
+A: A must necessarily be sentenced to life imprisonment.
+B: A cannot be sentenced beyond 4 years because punishment cannot exceed that prescribed for the offence.
+C: A becomes liable to either life imprisonment or imprisonment up to 10 years.
+D: The previous conviction is irrelevant unless both offences are identical.
+solution:
+Section 13 of the BNS (old Section 75 IPC) deals with enhanced punishment after a previous conviction. A person once convicted of an offence under Chapter X (coin, currency and stamps) or Chapter XVII (offences against property) punishable with imprisonment of three years or more, who again commits an offence under either chapter punishable the same way, is liable for every later offence to imprisonment for life or imprisonment up to ten years.
+
+Both of A's offences are under Chapter XVII and carry 4 years, so C is right. Life imprisonment is a possible sentence, not a compulsory one (A is wrong); the section lets the sentence exceed 4 years (B is wrong); and the offences need only fall under the named chapters, not be identical (D is wrong).
+
+=== 42
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: HARD
+answer: B
+stem:
+A statute authorizes a "magistrate" to suspend licences for public safety reasons. The function is purely administrative and involves no adjudication of guilt or appreciation of evidence. Under Section 3 of the Bharatiya Nagarik Suraksha Sanhita, 2023 in India, who should ordinarily exercise this power?
+A: Judicial magistrate only
+B: Executive magistrate only
+C: High Court
+D: Police Commissioner automatically
+solution:
+Section 3 of the BNSS (old Section 3 CrPC) says how references to a "Magistrate" in other laws are read. Where the function involves appreciating or sifting evidence, or a decision that exposes a person to punishment, it is exercised by a Judicial Magistrate. Where it is administrative or executive, such as granting, suspending or cancelling a licence, it is exercised by an Executive Magistrate.
+
+Suspending licences for public safety without any adjudication is an administrative function, so it goes to an Executive Magistrate. A High Court and a Police Commissioner are not what the word "magistrate" refers to here.
+
+=== 43
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Firsts in India
+difficulty: EASY
+answer: A
+stem:
+Who is recognized as India’s first female elephant mahout?
+A: Parbati Baruah
+B: Rupa Bai
+C: Velliyamma
+D: Sudha Murthy
+solution:
+Parbati Baruah of Assam, known as the "Haathi ki Pari", is India's first female elephant mahout; she received the Padma Shri in 2024 for her work on human-elephant conflict. Sudha Murthy is an author and philanthropist.
+
+=== 44
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Ramsar Sites, Wetlands and Protected Areas
+difficulty: HARD
+answer: A
+stem:
+Which Wildlife Sanctuary hosted the national-level celebration of World Wetlands Day 2026?
+A: Asola Bhatti Wildlife Sanctuary
+B: Burachapori Wildlife Sanctuary
+C: Gir Wildlife Sanctuary
+D: Kaimur Wildlife Sanctuary
+solution:
+The Ministry of Environment, Forest and Climate Change held the national World Wetlands Day event on 2 February 2026 at the Asola Bhatti Wildlife Sanctuary in New Delhi, on the theme "Wetlands and Traditional Knowledge: Celebrating Cultural Heritage". Burachapori is in Assam, Gir in Gujarat and Kaimur in Bihar.
+
+=== 45
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: National Income and Sectoral Composition
+difficulty: EASY
+answer: D
+stem:
+Which structural change in the sectoral composition of India’s national income is most consistent with the post-1991 reform period?
+A: Decline in industry’s and services’ shares, rise in agriculture’s share
+B: Equalisation of agriculture’s, industry’s, and services’ shares
+C: Rise in agriculture’s share, decline in industry’s and services’ shares
+D: Decline in agriculture’s share, rise in industry and services
+solution:
+After 1991 agriculture's share of GDP kept falling (from about 30% to under 20%), while services grew fastest and became over half of GDP, with industry also growing. Options A and C describe the opposite trend, and the three sectors' shares never became equal.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: D
+stem:
+What does the Business Reforms Action Plan (BRAP) framework primarily encourage States and Union Territories to do?
+A: Restrict investments by imposing additional regulatory controls
+B: Increase business compliance costs by introducing more procedures
+C: Avoid adopting digital systems for delivering regulatory services
+D: Promote competitive federalism by implementing business regulatory reforms
+solution:
+BRAP, run by DPIIT since 2014, ranks States and UTs on how many business regulatory reforms they carry out (single-window clearances, online services, fewer inspections), to improve ease of doing business and promote competitive federalism. The other options are the opposite of what it aims at.
+
+=== 47
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: World Leaders, Elections and Global Events
+difficulty: HARD
+answer: D
+stem:
+According to the World Happiness Report 2026, how many countries recorded statistically significant gains in life evaluation between the 2006–2010 base period and 2023–2025?
+A: 136
+B: 21
+C: 41
+D: 79
+solution:
+The World Happiness Report 2026 compares life evaluations in 2023-2025 with the 2006-2010 base period for the 136 countries ranked: 79 show significant gains and 41 significant losses. 21 is the number of countries that gained a full point or more on the 0-10 scale, and 136 is the number of countries ranked.
+
+=== 48
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: World Leaders, Elections and Global Events
+difficulty: HARD
+answer: B
+stem:
+According to the World Happiness Report 2026, which factor was associated with a greater improvement in life satisfaction than reducing social media use among girls in the United Kingdom and Ireland?
+A: Increased physical exercise
+B: Greater school belonging
+C: Higher household income
+D: Urban residence
+solution:
+The World Happiness Report 2026, whose theme was happiness and social media, used PISA data and found that for girls in the UK and Ireland the gain in life satisfaction from a strong sense of belonging at school was several times larger than the gain from going from heavy to light social media use.
+
+=== 49
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Ecosystems, Biomes and Ecological Interactions
+difficulty: EASY
+answer: C
+stem:
+Which statement best distinguishes abiotic components from biotic components in an ecosystem?
+A: Soil bacteria are abiotic because they are microscopic.
+B: Organic compounds belong exclusively to biotic components.
+C: Temperature and topography affect species distribution.
+D: Producers are abiotic because they convert solar energy.
+solution:
+Abiotic components are the non-living physical and chemical factors, such as temperature, light, water, soil and topography, and they decide where living (biotic) species can live. Soil bacteria and producers are living, so they are biotic, and organic compounds such as humus are also counted among the abiotic components of an ecosystem.
+
+=== 50
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Ecosystems, Biomes and Ecological Interactions
+difficulty: EASY
+answer: B
+stem:
+A wetland ecosystem is invaded by aquatic weeds after nutrient enrichment from fertilizers. Which sequence correctly describes the ecological process?
+A: Oxygen enrichment \(\rightarrow\) fish proliferation \(\rightarrow\) reduced decomposition \(\rightarrow\) algal decline
+B: Nutrient loading \(\rightarrow\) eutrophication \(\rightarrow\) oxygen depletion \(\rightarrow\) aquatic mortality
+C: Weed invasion \(\rightarrow\) salinity increase \(\rightarrow\) coral bleaching \(\rightarrow\) reef degradation
+D: Nutrient reduction \(\rightarrow\) increased decomposition \(\rightarrow\) oxygen depletion \(\rightarrow\) fish extinction
+solution:
+Fertilizer run-off adds nitrates and phosphates (nutrient loading), which feed rapid growth of weeds and algae (eutrophication). When these die, bacteria decomposing them use up the dissolved oxygen, and fish and other aquatic animals die. Option D starts with nutrient reduction, which contradicts the stem, and coral bleaching (C) belongs to marine reefs, not a wetland.
+
+=== 51
+chapter: Number System
+subtopic: Divisibility Rules and Missing Digits
+difficulty: MODERATE
+answer: A
+stem:
+If a nine-digit number 489x6378y is divisible by 72, then the value of \(\sqrt{8x + 6y}\) will be:
+A: 8
+B: 4
+C: 6
+D: 2
+solution:
+\(72 = 8 \times 9\). For 8, the last three digits 78y must be divisible by 8: \(784 = 8 \times 98\), so \(y = 4\) (780 to 789 holds no other multiple of 8).
+
+For 9, the digit sum \(4 + 8 + 9 + x + 6 + 3 + 7 + 8 + 4 = 49 + x\) must be a multiple of 9, so \(x = 5\).
+
+\(\sqrt{8 \times 5 + 6 \times 4} = \sqrt{64} = 8\).
+
+Check: 489563784 has digit sum 54 and ends in 784, so it is divisible by both 9 and 8.
+
+=== 52
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: A
+stem:
+Convert \(3\pi\) radians to degrees.
+A: \(540^\circ\)
+B: \(50^\circ\)
+C: \(510^\circ\)
+D: \(70^\circ\)
+solution:
+\(\pi\) radians \(= 180^\circ\), so \(3\pi\) radians \(= 3 \times 180^\circ = 540^\circ\).
+
+Check: \(540 \times \frac{\pi}{180} = 3\pi\).
+
+=== 53
+chapter: Trigonometric Ratios and Identities
+subtopic: Reciprocal Pairs and Given Sums
+difficulty: EASY
+answer: A
+stem:
+If \(\tan\theta + \cot\theta = 2\), then what is the value of \(\tan^2\theta + \cot^2\theta\)?
+A: 2
+B: 4
+C: 6
+D: 8
+solution:
+Squaring: \(\tan^2\theta + \cot^2\theta + 2\tan\theta\cot\theta = 4\), and \(\tan\theta\cot\theta = 1\), so \(\tan^2\theta + \cot^2\theta = 4 - 2 = 2\).
+
+Check: \(\theta = 45^\circ\) gives \(1 + 1 = 2\) for the sum and \(1 + 1 = 2\) for the squares.
+
+=== 54
+chapter: Mensuration 3D
+subtopic: Cones
+difficulty: EASY
+answer: B
+stem:
+The total surface area of a cone is 616 \(\text{cm}^2\), and its radius is 7 cm. Find the height of the cone.
+A: 15 cm
+B: 19.8 cm
+C: 20.50 cm
+D: 24.6 cm
+solution:
+Total surface area \(= \pi r(l + r) = \frac{22}{7} \times 7 \times (l + 7) = 22(l + 7) = 616\), so \(l + 7 = 28\) and \(l = 21\) cm.
+
+Height \(= \sqrt{l^2 - r^2} = \sqrt{441 - 49} = \sqrt{392} = 14\sqrt{2} \approx 19.8\) cm.
+
+Check: \(19.8^2 = 392.04\), close to 392.
+
+=== 55
+chapter: Ratio, Proportion and Variation
+subtopic: Ratio Basics
+difficulty: EASY
+answer: C
+stem:
+If a: b: c = 3: 4: 5 and a + 2b + c = 48, find the value of c.
+A: 10
+B: 12
+C: 15
+D: 18
+solution:
+Let a = 3k, b = 4k, c = 5k. Then \(3k + 8k + 5k = 16k = 48\), so \(k = 3\) and \(c = 15\).
+
+Check: a = 9, b = 12, c = 15 gives \(9 + 24 + 15 = 48\).
+
+=== 56
+chapter: Ratio, Proportion and Variation
+subtopic: Ratios in Income, Savings and Ages
+difficulty: MODERATE
+answer: C
+stem:
+Sixty per cent of Anil's monthly income is equal to seventy-five per cent of Sunil's monthly income. If Anil's income is reduced by ₹300 while Sunil's income remains unchanged, the ratio of their new incomes becomes 7: 6. Find Sunil's monthly income.
+A: ₹2900
+B: ₹5000
+C: ₹3600
+D: ₹4200
+solution:
+\(0.6A = 0.75S\), so \(A = 1.25S\).
+
+\(\frac{1.25S - 300}{S} = \frac{7}{6}\), so \(7.5S - 1800 = 7S\), giving \(0.5S = 1800\) and \(S = 3600\): Sunil earns ₹3600.
+
+Check: Anil earns \(1.25 \times 3600 = 4500\) rupees; \(60\%\) of 4500 = 2700 = \(75\%\) of 3600, and \((4500 - 300) : 3600 = 4200 : 3600 = 7 : 6\).
+
+=== 57
+chapter: Number System
+subtopic: Division Algorithm and Multiples
+difficulty: EASY
+answer: C
+stem:
+Determine the number of integers between 200 and 600 that are divisible by both 5 and 7.
+A: 10
+B: 11
+C: 12
+D: 13
+solution:
+Divisible by both 5 and 7 means divisible by 35.
+
+The first multiple of 35 above 200 is \(210 = 35 \times 6\) and the last below 600 is \(595 = 35 \times 17\), so there are \(17 - 6 + 1 = 12\).
+
+Check: \(\lfloor 600/35 \rfloor - \lfloor 200/35 \rfloor = 17 - 5 = 12\).
+
+=== 58
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: EASY
+answer: C
+stem:
+A certain sum of money amounts to ₹5,832 in 2 years at 8% per annum compound interest. Find the principal.
+A: ₹4000
+B: ₹4700
+C: ₹5000
+D: ₹5500
+solution:
+\(P = \frac{5832}{(1.08)^2} = \frac{5832}{1.1664} = 5000\), so the principal is ₹5000.
+
+Check: 5000 grows to 5400 after one year and 5832 after two.
+
+=== 59
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: MODERATE
+answer: C
+stem:
+A tower of height 210 m observes two points on the same line at angles of depression \(30^\circ\) and \(60^\circ\). Find the approximate distance between the points.(Use \(\sqrt{3}\)=1.732)
+A: 248 m
+B: 252 m
+C: 242 m
+D: 239 m
+solution:
+The points are on the same side of the tower. Their distances from the foot are \(210\cot 30^\circ = 210\sqrt{3}\) and \(210\cot 60^\circ = \frac{210}{\sqrt{3}} = 70\sqrt{3}\).
+
+Distance between them \(= 210\sqrt{3} - 70\sqrt{3} = 140\sqrt{3} = 140 \times 1.732 = 242.48 \approx 242\) m.
+
+Check: \(363.72 - 121.24 = 242.48\). Points on opposite sides would give \(280\sqrt{3} \approx 485\) m, which is not offered.
+
+=== 60
+chapter: Quadrilaterals
+subtopic: Rhombus and Kite
+difficulty: EASY
+answer: A
+stem:
+A rhombus has a perimeter of 52 cm, and one of its diagonals measures 10 cm. Calculate the area of the rhombus.
+A: 120 \(\text{cm}^2\)
+B: 130 \(\text{cm}^2\)
+C: 240 \(\text{cm}^2\)
+D: 260 \(\text{cm}^2\)
+solution:
+Side \(= 52 \div 4 = 13\) cm. The diagonals bisect at right angles, so half the other diagonal \(= \sqrt{13^2 - 5^2} = 12\) and the other diagonal is 24 cm.
+
+Area \(= \frac{1}{2} \times 10 \times 24 = 120\) \(\text{cm}^2\).
+
+Check: \(d_1^2 + d_2^2 = 100 + 576 = 676 = 4 \times 13^2\).
+
+=== 61
+chapter: Surds, Indices and Simplification
+subtopic: Square Roots of Surds
+difficulty: MODERATE
+answer: A
+stem:
+Find the value of \(\sqrt{5 - 2\sqrt{6}} - \frac{1}{\sqrt{5 - 2\sqrt{6}}}\).
+A: \(-2\sqrt{2}\)
+B: \(2\sqrt{2}\)
+C: \(-2\sqrt{3}\)
+D: \(2\sqrt{3}\)
+solution:
+\(5 - 2\sqrt{6} = (\sqrt{3} - \sqrt{2})^2\), so \(\sqrt{5 - 2\sqrt{6}} = \sqrt{3} - \sqrt{2}\).
+
+Its reciprocal is \(\sqrt{3} + \sqrt{2}\) (since \((\sqrt{3} - \sqrt{2})(\sqrt{3} + \sqrt{2}) = 1\)).
+
+Value \(= (\sqrt{3} - \sqrt{2}) - (\sqrt{3} + \sqrt{2}) = -2\sqrt{2}\).
+
+Check: \(\sqrt{3} - \sqrt{2} \approx 0.318\) and \(1/0.318 \approx 3.146\); \(0.318 - 3.146 = -2.828 = -2\sqrt{2}\).
+
+=== 62
+chapter: Surds, Indices and Simplification
+subtopic: Square Roots of Surds
+difficulty: MODERATE
+answer: A
+stem:
+Find the value of \(\sqrt{15 - 2\sqrt{56}} - \frac{1}{\sqrt{15 - 2\sqrt{56}}}\).
+A: \(-2\sqrt{7}\)
+B: \(2\sqrt{7}\)
+C: \(-2\sqrt{8}\)
+D: \(2\sqrt{8}\)
+solution:
+\(15 - 2\sqrt{56} = (\sqrt{8} - \sqrt{7})^2\), since \(8 + 7 = 15\) and \(8 \times 7 = 56\). So \(\sqrt{15 - 2\sqrt{56}} = \sqrt{8} - \sqrt{7}\).
+
+Its reciprocal is \(\sqrt{8} + \sqrt{7}\), because \(8 - 7 = 1\).
+
+Value \(= (\sqrt{8} - \sqrt{7}) - (\sqrt{8} + \sqrt{7}) = -2\sqrt{7}\).
+
+Check: \(\sqrt{8} - \sqrt{7} \approx 0.1827\), reciprocal \(\approx 5.474\); difference \(\approx -5.292 = -2\sqrt{7}\).
+
+=== 63
+chapter: Mensuration 3D
+subtopic: Frustums and Combined Solids
+difficulty: MODERATE
+answer: B
+stem:
+A hemisphere is carved out of a wooden block of side 14 cm. What is the maximum possible surface area of the resulting solid?
+A: 1176 \(\text{cm}^2\)
+B: 1330 \(\text{cm}^2\)
+C: 1078 \(\text{cm}^2\)
+D: 1232 \(\text{cm}^2\)
+solution:
+The cube's surface is \(6 \times 14^2 = 1176\) \(\text{cm}^2\). Carving a hemisphere of radius r from a face removes a circle \(\pi r^2\) and adds the curved surface \(2\pi r^2\), a net gain of \(\pi r^2\).
+
+The largest hemisphere has \(r = 7\) cm: gain \(= \frac{22}{7} \times 49 = 154\).
+
+Maximum surface area \(= 1176 + 154 = 1330\) \(\text{cm}^2\).
+
+Check: \(1176 - 154 + 308 = 1330\).
+
+=== 64
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: EASY
+answer: C
+stem:
+A chord of length 12 cm is at a distance of 8 cm from the center of a circle. What is the radius of the circle?
+A: 5 cm
+B: 8 cm
+C: 10 cm
+D: 12 cm
+solution:
+The perpendicular from the centre bisects the chord, so the half-chord is 6 cm.
+
+\(r = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\) cm.
+
+Check: 6, 8, 10 is a Pythagorean triple.
+
+=== 65
+chapter: Number System
+subtopic: Rational and Irrational Numbers
+difficulty: HARD
+answer: C
+stem:
+Let \(f : Q \to Q\) be a field automorphism. How many such automorphisms exist?
+A: Uncountably many
+B: Exactly 2 (identity and negation)
+C: Exactly 1 (the identity)
+D: Countably infinitely many
+solution:
+A field automorphism keeps 1 fixed: \(f(1) = 1\). Adding gives \(f(n) = n\) for every integer n, and \(f(p/q) = f(p)/f(q) = p/q\), so f fixes every rational number. The identity is the only one.
+
+Negation is not an automorphism: it sends 1 to \(-1\), and \(f(1 \times 1) = -1\) while \(f(1) \times f(1) = 1\).
+
+=== 66
+chapter: Number System
+subtopic: Perfect Squares, Cubes and Difference of Squares
+difficulty: EASY
+answer: C
+stem:
+What is the difference between the squares of the consecutive numbers 51 and 50?
+A: 99
+B: 100
+C: 101
+D: 111
+solution:
+\(51^2 - 50^2 = (51 - 50)(51 + 50) = 101\).
+
+Check: \(2601 - 2500 = 101\).
+
+=== 67
+chapter: Simple and Compound Interest
+subtopic: Simple Interest
+difficulty: MODERATE
+answer: A
+stem:
+A textile trader borrowed ₹1,25,000 and agreed to repay the loan under simple interest terms. After 4 years, he repaid ₹1,65,000. If he had borrowed ₹2,00,000 at the same rate for 7 years, calculate the amount he would have repaid.
+A: ₹3,12,000
+B: ₹3,55,000
+C: ₹3,88,000
+D: ₹3,19,000
+solution:
+Interest for 4 years = ₹1,65,000 - ₹1,25,000 = ₹40,000, so rate \(= \frac{40000 \times 100}{125000 \times 4} = 8\%\).
+
+Interest on ₹2,00,000 for 7 years at 8% \(= 200000 \times 0.08 \times 7 = 112000\), that is ₹1,12,000.
+
+Amount = ₹2,00,000 + ₹1,12,000 = ₹3,12,000.
+
+Check by scaling: the interest is \(40000 \times \frac{200000}{125000} \times \frac{7}{4} = 40000 \times 1.6 \times 1.75 = 112000\).
+
+=== 68
+chapter: Trigonometric Ratios and Identities
+subtopic: Power Identities and Given Sums
+difficulty: EASY
+answer: B
+stem:
+If \(\sec^2 x + \text{cosec}^2 x = 4\), what is the value of \(\sin x \cos x\)? (Assume \(x\) is an acute angle.)
+A: \(\frac{1}{4}\)
+B: \(\frac{1}{2}\)
+C: 1
+D: 2
+solution:
+\(\sec^2 x + \text{cosec}^2 x = \frac{\sin^2 x + \cos^2 x}{\sin^2 x \cos^2 x} = \frac{1}{\sin^2 x \cos^2 x} = 4\).
+
+So \(\sin^2 x \cos^2 x = \frac{1}{4}\), and for acute x, \(\sin x \cos x = \frac{1}{2}\).
+
+Check: \(x = 45^\circ\) gives \(2 + 2 = 4\) and \(\frac{1}{\sqrt{2}} \times \frac{1}{\sqrt{2}} = \frac{1}{2}\).
+
+=== 69
+chapter: Time and Work
+subtopic: Efficiency Ratios
+difficulty: MODERATE
+answer: C
+stem:
+Mechanics X, Y and Z can assemble an engine alone in 15 days, 20 days and 30 days, respectively. A floor supervisor D does no physical assembling. However, due to her expertise, X's efficiency increases by 20%, that of Y increases by 25 % and that of Z increases by 50%, whenever D supervises them individually. D can supervise only one person at a time, but all the three mechanics work simultaneously from start to end. Find out who should D supervise so that the assembling gets completed in the absolute minimum number of days and find the time required in that case, respectively.
+A: D should supervise X; 5 days
+B: D should supervise Y; 6 days
+C: D should supervise Z; 6 days
+D: D can supervise any of the three; 4 days
+solution:
+Take the work as 60 units (LCM of 15, 20, 30): X does 4, Y 3 and Z 2 units a day, together 9.
+
+Supervision adds: X \(20\%\) of 4 = 0.8, Y \(25\%\) of 3 = 0.75, Z \(50\%\) of 2 = 1 unit a day. Z gains most.
+
+Supervising Z: \(4 + 3 + 3 = 10\) units a day, so \(60 \div 10 = 6\) days.
+
+Check: supervising X gives \(60 \div 9.8 \approx 6.12\) days and Y gives \(60 \div 9.75 \approx 6.15\) days, both longer.
+
+=== 70
+chapter: Mensuration 2D
+subtopic: Arc Length and Sector Perimeter
+difficulty: EASY
+answer: A
+stem:
+If the radii of two circles are in the ratio 2:3 and arcs of equal length on them subtend angles \(\theta_1\) and \(\theta_2\) at their centers, find \(\frac{\theta_1}{\theta_2}\).
+A: \(\frac{3}{2}\)
+B: \(\frac{2}{3}\)
+C: 1
+D: \(\frac{4}{9}\)
+solution:
+Arc length \(= r\theta\). Equal arcs give \(r_1\theta_1 = r_2\theta_2\), so \(\frac{\theta_1}{\theta_2} = \frac{r_2}{r_1} = \frac{3}{2}\).
+
+Check: radii 2 and 3 with angles 3 and 2 radians give arcs 6 and 6.
+
+=== 71
+chapter: Trigonometric Ratios and Identities
+subtopic: Complementary and Allied Angles
+difficulty: EASY
+answer: C
+stem:
+If A + B = \(90^\circ\), what is tan A \(\cdot\) tan B equal to?
+A: 2
+B: 0
+C: 1
+D: \(\cot^2\)A
+solution:
+\(B = 90^\circ - A\), so \(\tan B = \cot A\) and \(\tan A \tan B = \tan A \cot A = 1\).
+
+Check: \(A = 30^\circ\), \(B = 60^\circ\): \(\frac{1}{\sqrt{3}} \times \sqrt{3} = 1\).
+
+=== 72
+chapter: Algebraic Identities and Simplification
+subtopic: Reciprocal Sums x ± 1/x
+difficulty: EASY
+answer: B
+stem:
+If \(x^2 + \frac{1}{x^2} = 62\), what is the positive value of \(x + \frac{1}{x}\)?
+A: 7
+B: 8
+C: 9
+D: 10
+solution:
+\(\left(x + \frac{1}{x}\right)^2 = x^2 + \frac{1}{x^2} + 2 = 64\), so the positive value is 8.
+
+Check: \(8^2 - 2 = 62\).
+
+=== 73
+chapter: Circles
+subtopic: Tangents from an External Point
+difficulty: MODERATE
+answer: C
+stem:
+A circle is inscribed in a quadrilateral ABCD touching all its sides. If the line segments joining the center O to the vertices A and B form \(\triangle AOB\), and the consecutive angles satisfy (\(\angle C + \angle D = 180^\circ\)) (a trapezium configuration), what is the measure of \(\angle AOB\)?
+A: \(45^\circ\)
+B: \(60^\circ\)
+C: \(90^\circ\)
+D: \(120^\circ\)
+solution:
+The centre of the incircle lies on every angle bisector, so OA and OB bisect \(\angle A\) and \(\angle B\).
+
+In \(\triangle AOB\): \(\angle AOB = 180^\circ - \frac{\angle A + \angle B}{2}\).
+
+The angles of ABCD sum to \(360^\circ\) and \(\angle C + \angle D = 180^\circ\), so \(\angle A + \angle B = 180^\circ\) and \(\angle AOB = 180^\circ - 90^\circ = 90^\circ\).
+
+Check: for an incircle, \(\angle AOB + \angle COD = 180^\circ\), and \(\angle COD = 180^\circ - 90^\circ = 90^\circ\) by the same working, which agrees.
+
+=== 74
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: C
+stem:
+In \(\triangle\) ABC, AB = AC = 10 units and BC = 12 units. A line is drawn through the centroid G parallel to BC, meeting AB at P and AC at Q. Find the length of PQ.
+A: 6 units
+B: 7 units
+C: 8 units
+D: 9 units
+solution:
+The centroid divides the median from A in the ratio 2 : 1, so G is \(\frac{2}{3}\) of the way from A to BC.
+
+\(\triangle APQ \sim \triangle ABC\) with ratio \(\frac{2}{3}\), so \(PQ = \frac{2}{3} \times 12 = 8\) units.
+
+Check with coordinates: A(0, 8), B(\(-6\), 0), C(6, 0); G = (0, \(\frac{8}{3}\)); at height \(\frac{8}{3}\) the sides are at \(x = \pm 4\), so PQ = 8.
+
+=== 75
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: D
+stem:
+Two coplanar circles with radii 2 cm and 5 cm have their centers 11 cm apart. How many common tangents can be drawn to these circles?
+A: 0
+B: 1
+C: 2
+D: 4
+solution:
+Sum of radii \(= 2 + 5 = 7\) cm \(< 11\) cm, so the circles lie wholly outside each other.
+
+Two separate circles have 2 direct and 2 transverse common tangents, 4 in all.
+
+Check: 3 tangents would need the distance to equal 7 (touching outside); 2 would need it between 3 and 7.
+
+=== 76
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: MODERATE
+answer: C
+stem:
+Choose the correct one-word substitution for the italicized phrase:
+
+"After a long day, Maya sat by the window *in a state of being pleasantly lost in her thoughts*."
+A: Euphoria
+B: Solitude
+C: Reverie
+D: Delirium
+solution:
+A **reverie** is a state of being pleasantly lost in one's thoughts, a daydream. Euphoria is intense happiness, solitude is being alone, and delirium is a disturbed, confused state of mind.
+
+=== 77
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: D
+stem:
+Convert the below given active voice sentence into passive voice.
+"They celebrate Independence Day with great enthusiasm."
+A: Independence Day was celebrated with great enthusiasm by them
+B: Independence Day has been celebrated with great enthusiasm by them
+C: Independence Day is being celebrated with great enthusiasm by them
+D: Independence Day is celebrated with great enthusiasm by them
+solution:
+The active verb "celebrate" is simple present, so the passive is "is celebrated" (is + past participle). A is past, B present perfect and C present continuous.
+
+=== 78
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: C
+stem:
+Convert the below given indirect speech into direct speech appropriately:
+
+She said that she had been living in Mumbai for three years.
+A: She said, "I live in Mumbai for three years".
+B: She said, "I had lived in Mumbai for three years".
+C: She said, "I have been living in Mumbai for three years".
+D: She said, "I will be living in Mumbai for three years".
+solution:
+In reported speech after a past reporting verb, the present perfect continuous "have been living" moves back to the past perfect continuous "had been living". Reversing it, the direct speech is "I have been living in Mumbai for three years", and "she" becomes "I".
+
+=== 79
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: B
+stem:
+Which spelling correctly refers to **'a skilled legal professional'?**
+A: Attourney
+B: Attorney
+C: Atourney
+D: Attorny
+solution:
+The correct spelling is **attorney** (double t, "-orney"). The others add a "u" or drop the "e".
+
+=== 80
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: C
+stem:
+Four parts of a sentence are given below in a jumbled order. When arranged correctly, they form a complete and meaningful sentence. While multiple combinations may appear grammatically correct, choose the one that best conveys the intended meaning as per the given options.
+
+A. in digital transactions
+B. through UPI platforms
+C. there has been exponential growth
+D. in the last five years
+A: B-D-A-C
+B: A-C-D-B
+C: C-A-B-D
+D: D-B-C-A
+solution:
+The sentence opens with the main clause "there has been exponential growth" (C), followed by what grew, "in digital transactions" (A), how, "through UPI platforms" (B), and when, "in the last five years" (D): There has been exponential growth in digital transactions through UPI platforms in the last five years. C-A-B-D.
+
+=== 81
+chapter: Idioms and Phrases
+subtopic: Idioms: Meaning and Use
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+**“Turn the page”**
+A: Publish a new chapter
+B: Forget the past and start anew
+C: Add suspense to a story
+D: Reveal a plot twist
+solution:
+To "turn the page" is to put a past experience behind you and make a fresh start. The other options take the words literally, as about books and stories.
+
+=== 82
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: EASY
+answer: D
+stem:
+Choose the correct meaning of idiom given below :
+**“Skeleton in the closet”**
+A: A hidden treasure
+B: An unknown character in a book
+C: A family heirloom
+D: A hidden shame or scandal
+solution:
+A "skeleton in the closet" is an embarrassing or shameful secret that someone keeps hidden. It has nothing to do with treasure, heirlooms or books.
+
+=== 83
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+**“Bark is worse than bite”**
+A: Looks better than it is
+B: Threat is worse than action
+C: Sound is louder
+D: Dog is angry
+solution:
+Someone whose "bark is worse than their bite" sounds threatening but does far less harm in action than the threats suggest. The other options are literal or unrelated.
+
+=== 84
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: A
+stem:
+**Find the part of the sentence that contains an error:**
+Despite of the warnings (1)/ he ventured into the forest (2)/ without any gear (3)/ or backup plan. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+"Despite" is itself a preposition and never takes "of": write "Despite the warnings" (or "In spite of the warnings"). The other parts are correct.
+
+=== 85
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: MODERATE
+answer: D
+stem:
+**Find the part of the sentence that contains an error:**
+The diplomat tried to brush off (1)/ the allegations but the press (2)/ kept pressing on (3)/ until he broke out. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+"Break out" means to escape or to start suddenly (a war breaks out); it cannot describe a person giving way under pressure. The phrasal verb needed is "broke down": until he broke down. "Brush off" (dismiss) and "kept pressing on" are acceptable.
+
+=== 86
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: MODERATE
+answer: B
+stem:
+**Fill in the blank with the most appropriate option:**
+The speaker’s rhetoric was replete with appeals to emotion but lacked the ___ of empirical substantiation.
+A: depth
+B: rigor
+C: tone
+D: validity
+solution:
+The contrast is between emotional appeal and careful, evidence-based argument. "Rigor" (strict thoroughness and precision) collocates with evidence: the rigor of empirical substantiation. Tone does not fit, and depth and validity describe the argument itself rather than the discipline of supporting it with evidence.
+
+=== 87
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: D
+stem:
+Choose the appropriate one-word substitution for:
+
+A person who cannot hear.
+A: Blind
+B: Speechless
+C: Mute
+D: Deaf
+solution:
+A person who cannot hear is **deaf**. Blind is unable to see, mute is unable to speak, and speechless is temporarily unable to speak from shock.
+
+=== 88
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Which of these is NOT a misspelt word?
+A: Definately
+B: Definetely
+C: Definitely
+D: Definitly
+solution:
+The correct spelling is **definitely** (from "definite": d-e-f-i-n-i-t-e-l-y). The others misplace an "a" or an "e", or drop the "e".
+
+=== 89
+chapter: Spotting Errors
+subtopic: Word Improvement in Context
+difficulty: EASY
+answer: B
+blind: D
+flawed: yes
+note: option B repeats the underlined word unchanged, so B and D both leave the same, correct sentence; our blind answer took D, SSC's key takes B. The bank carries SSC's answer, as for other same-answer option pairs
+notice: Options B and D give the same sentence: B repeats the underlined word unchanged. The answer shown follows SSC's answer key.
+stem:
+**Choose the most suitable option to replace the underlined part of the sentence. If the sentence is already correct, select ‘No substitution required :**
+Her actions were seen as \(\underline{\text{complementary}}\) rather than conflicting.
+A: complimentary
+B: complementary
+C: complimented
+D: No substitution required
+solution:
+"Complementary" means completing or going well with each other, the natural opposite of "conflicting", so the sentence is already correct. "Complimentary" means expressing praise or free of charge, and "complimented" is a verb form. 
+
+So the right word is the one already underlined, "complementary", which option B gives.
+
+=== 90
+chapter: Spotting Errors
+subtopic: Sentence Improvement
+difficulty: MODERATE
+answer: A
+stem:
+**Choose the most suitable option to replace the underlined part of the sentence :**
+Not only \(\underline{\text{the minister has denied}}\) the allegations, but also filed a counter-suit.
+A: did the minister deny
+B: the minister has denied
+C: did the minister denied
+D: had the minister deny
+solution:
+When "Not only" opens a sentence, the subject and auxiliary invert: "Not only did the minister deny the allegations, but also filed a counter-suit." After "did" the verb takes its base form, so "did ... denied" (C) is wrong, and "had ... deny" (D) mixes the perfect auxiliary with a base form.
+
+=== 91
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: C
+stem:
+**Change the following from active to passive:**
+The panel will have finalized the report.
+A: The report would be finalized by the panel.
+B: The report has been finalized by the panel.
+C: The report will have been finalized by the panel.
+D: The report will be finalizing by the panel.
+solution:
+The active verb is future perfect, "will have finalized", whose passive is "will have been finalized" (will have been + past participle). A, B and D change the tense or use an active form.
+
+=== 92
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: HARD
+answer: A
+stem:
+**A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.**
+The linguist noted that the prioritization of grammatical purity over communicative intent often marginalizes dialects that embody rich socio-cultural realities.
+A: “When we prioritize grammar over meaning, we push out dialects that carry culture,” the linguist said.
+B: “Focusing too much on grammar sidelines dialects full of cultural depth,” the linguist observed.
+C: “Strict grammar norms marginalize dialects that carry sociocultural meaning,” she noted.
+D: “Grammar obsession causes linguistic exclusion,” said the linguist.
+solution:
+The reported idea has three parts: grammar is put ahead of communicative intent (meaning), this pushes aside (marginalizes) dialects, and those dialects carry socio-cultural reality. Only A keeps all three: "prioritize grammar over meaning", "push out dialects", "that carry culture", with the speaker kept as "the linguist". B drops the comparison with meaning, C replaces prioritization over intent with "strict grammar norms" and turns the linguist into an unnamed "she", and D loses the dialects altogether.
+
+=== 93
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: A
+stem:
+**Rearrange the following sentences in correct order to make a meaningful sentence**
+P: in emerging democracies Q: media literacy R: must be integrated S: into school curricula
+A: QRSP
+B: QSRP
+C: RQPS
+D: RPQS
+solution:
+The subject "media literacy" (Q) takes the verb "must be integrated" (R), which is completed by "into school curricula" (S), and "in emerging democracies" (P) closes the sentence: Media literacy must be integrated into school curricula in emerging democracies. QRSP.
+
+=== 94
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: A
+stem:
+**Rearrange the following sentences in correct order to make a meaningful sentence**
+**P.** after a decade of legal deliberations and forensic analysis **Q.** was conclusively settled by the supreme adjudicating body **R.** the dispute over land ownership **S.** in favor of the indigenous claimants
+A: RQPS
+B: RPSQ
+C: QRSP
+D: QPRS
+solution:
+The subject "the dispute over land ownership" (R) comes first, then its verb "was conclusively settled by the supreme adjudicating body" (Q), then when, "after a decade of legal deliberations and forensic analysis" (P), and the outcome "in favor of the indigenous claimants" (S). Options C and D start with a verb that has no subject, and B separates the subject from its verb with two modifiers. RQPS.
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Time Order and Lists
+difficulty: EASY
+answer: B
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage.**
+1. A barcode is scanned at the billing counter.
+2. Items are bagged after successful payment.
+3. The system generates an itemized receipt.
+4. The customer proceeds to exit with the purchase.
+A: 2-1-3-4
+B: 1-3-2-4
+C: 3-2-1-4
+D: 1-2-3-4
+solution:
+Billing follows the checkout sequence: the barcode is scanned (1), the system generates the itemized bill (3), payment is made and the items are bagged (2), and the customer leaves (4). 1-3-2-4.
+
+=== 96
+chapter: Reading Comprehension
+subtopic: RC: Finding the Fact
+difficulty: EASY
+answer: C
+context:
+**Read the following passage and answer the questions based on the passage:** In an era of saturation with new media, the dissemination of counterfeit information in the media has become an irreversible threat to social cohesion. Though disinformation in the past was at least contained by geography and language, fabricated fiction in the present sweeps around the world in a matter of seconds—presenting themselves as respectful journalism, falsified photos, or taken-out-of-context morsels of fact. The pervasiveness of social media has made fact-checking more of a reactive than a proactive role and generally permits distortions to become established before correction can occur.
+
+The effects extend far beyond simple confusion. Manipulated media drive political action, fuel communal tensions, and erode trust in democratic institutions. If citizens cannot tell good sources of information from bad, democratic processes suffer, as public opinion is shaped by vetted facts rather than viral disinformation. In worst-case scenarios, disinformation has even prompted violence or destroyed health initiatives, as witnessed around the global pandemic.
+
+Added to this problem is also the emergence of algorithm-fed aggregation of content, which further enriches echo chambers. The user is constantly given information that will most likely reinforce their current beliefs, creating a loop of feedback that legitimates falsity and bars dissonant truths. In the meantime, deepfakes and AI-generated content introduced an aspect of novelty in the crisis wherein fabrication is basically rendered indistinguishable from truth.
+
+To combat this threat, however, calls for more than simply technical counter-response; it calls for media literacy, institutional disclosure, and a recasting of how truth is built and presented in a post-truth world. Without profound systemic change, the distinction between information and manipulation will always be blurry, threatening the very foundations of informed citizenship.
+stem:
+According to the passage, what has made fake media a uniquely modern threat?
+A: State-imposed censorship
+B: Restricted TV access
+C: Instant global digital diffusion
+D: Misuse of print journalism
+solution:
+The first paragraph contrasts the past, when disinformation "was at least contained by geography and language", with the present, when fabricated fiction "sweeps around the world in a matter of seconds". That is instant global digital spread. Censorship, TV access and print journalism are not mentioned as causes.
+
+=== 97
+chapter: Reading Comprehension
+subtopic: RC: Main Idea, Tone and Inference
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+What does the author suggest is the greatest danger if fake media continues unchecked?
+A: Decline of entertainment media
+B: Increase in fake literature
+C: Erosion of informed citizenship
+D: Loss of academic freedom
+solution:
+The last sentence says that without systemic change the line between information and manipulation stays blurry, "threatening the very foundations of informed citizenship". Entertainment, literature and academic freedom are not discussed.
+
+=== 98
+chapter: Reading Comprehension
+subtopic: RC: Words in the Passage
+difficulty: MODERATE
+answer: B
+context_from: 96
+stem:
+The author uses the term “post-truth world” to highlight:
+A: A decline in reading habits
+B: A preference for emotion over fact
+C: A total collapse of media
+D: An age without news
+solution:
+"Post-truth" describes a climate in which beliefs and feelings shape opinion more than objective facts do, matching the passage's echo chambers that "reinforce their current beliefs" and legitimate falsity. The passage says nothing about reading habits, a total collapse of media or an absence of news.
+
+=== 99
+chapter: Reading Comprehension
+subtopic: RC: Words in the Passage
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+What is meant by “recasting how truth is built and presented”?
+A: Creating new media outlets
+B: Promoting independent journalism only
+C: Rethinking media systems and knowledge legitimacy
+D: Encouraging AI journalism
+solution:
+To recast is to reshape or rethink. Recasting how truth is built and presented means rethinking the systems that produce information and decide what counts as credible knowledge, the "profound systemic change" the passage calls for. New outlets, independent journalism alone or AI journalism are narrower and not what the passage says.
+
+=== 100
+chapter: Reading Comprehension
+subtopic: RC: Finding the Fact
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+How do algorithm-driven platforms exacerbate the fake media problem?
+A: They flag offensive content
+B: They ignore political content
+C: They reinforce user biases via echo chambers
+D: They encourage random viewpoints
+solution:
+The third paragraph says algorithm-fed aggregation "further enriches echo chambers": users are given information that will "reinforce their current beliefs", creating a feedback loop that legitimates falsity. That is reinforcing user biases through echo chambers.
+
