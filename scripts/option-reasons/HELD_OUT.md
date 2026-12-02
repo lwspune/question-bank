@@ -147,8 +147,18 @@ Generated 2026-12-02 from the batch drafts. One line per question: exam and sitt
   - A, \(\frac{2}{b}\), equals \(\frac{1}{a}+\frac{1}{c}\) for any HP, so A and B are both correct. / 2/b equals 1/a+1/c for an HP, so A is also correct.
 - `f05159b9` NDA 2022 Q98 · key **A** · The amplitude of sound waves is measured in the units of
   - Displacement amplitude in metres is also a valid measure, so B is defensible. / Displacement amplitude is a distance in metres, so B is also defensible.
+## Outcome, 2026-12-02 (owner: fix the clear wrong keys, re-grade every mock including lowered scores)
+
+**22 keys fixed** in place (`scripts/grounding/data/held-out-2026-12-02.keyfix.json`, applied by `apply-key-fix.ts`; review rows `grounding:held-out-2026-12-02:keyfix`), each with a rewritten solution, and the ten mocks holding them re-graded with `--allow-lower`:
+1e76ff0d C · 5db2243e C · 6ac6d285 C · 7692b499 B · 7acf7e7e A · 8e12e1ff A · 8f34b21d B · 94310278 D · c7168f6e D · d1614bb0 D · d218c5e1 B · d52afcd1 C · 207ffa59 A · 25a6ee40 C · 2f797eba B · 62199b79 A · 6364858d C · 6f348959 C · 81c35a28 C · 8d1e6eec D · 990d7cec D · b4b3ccbf D.
+The six NDA-I 2026 ones agree with UPSC's provisional key (`scripts/nda-gat/data/upsc-keys/2026-1-provisional.json`). The Vindhyachal, Assam and shadow-zone notes were corrected to match.
+
+The re-grade of `nda-2026-apr-gat` and `nda-2026-apr-maths` also applied two earlier changes that had never been re-graded: Q41's key (A to B, UPSC provisional key, 2026-11-17) and the Q67/Q68 graces.
+
+**Still open:** the other 44 held-out questions above (two-answer, misprinted or arguable items), and ten NDA-I 2026 questions where our key differs from UPSC's provisional key: GAT Q29 28b0fd8a (UPSC C), Q58 10aa9f07 (A; our C may be right, work-energy is frame-dependent), Q73 ad7f0a37 (D), Q74 cf479505 (B), Q149 08aaffcb (D); Maths Q28 8d0e1f74 (B), Q79 8030d689 (A), Q82 a71579ca (D), Q86 702fd673 (C), Q104 bf0d894d (C).
+
 ## Wrong stored solutions found on the way (key right, explanation wrong)
 
 - `5ba1d25a` (NDA current affairs, evacuation operations): the solution dates Operation Indravati (Haiti) to 2010; it was 2024.
 - Lapse-rate question (batch-4 slice 5, key B, tropopause): the solution says the temperature reaches 0 °C at the tropopause; it is the RATE of fall that drops to zero there.
-- `d218c5e1`, `6ac6d285`, `7acf7e7e` (held out above): their solutions are wrong as well as their keys (precedence order; "a non-zero determinant" that is 0; Kerala named as Ranji winner).
+- `d218c5e1`, `6ac6d285`, `7acf7e7e`: solutions were wrong as well as keys; both FIXED 2026-12-02 with the keys.

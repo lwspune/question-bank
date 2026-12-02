@@ -149,12 +149,12 @@ export const ENERGY_INDUSTRIES_NOTE: SubtopicNote = {
       slug: "power-plants-dams",
       name: "Thermal plants, hydel plants and dams",
       intuition:
-        "Power geography comes as match-lists. THERMAL plants: Panki (UP), Parli (Maharashtra), Vijayawada (Andhra Pradesh), Vanakbori (Gujarat). HYDEL plants of the north-east: Doyang (Nagaland), Gumti (Tripura), Kapili (Assam), Ranganadi (Arunachal Pradesh). DAMS: Hirakud (Odisha), Panchet (Jharkhand), Kosi (Bihar), Ukai (Gujarat). The Vindhyachal NTPC plant serves UP, MP, Maharashtra, Gujarat — Goa is the non-beneficiary trap.",
+        "Power geography comes as match-lists. THERMAL plants: Panki (UP), Parli (Maharashtra), Vijayawada (Andhra Pradesh), Vanakbori (Gujarat). HYDEL plants of the north-east: Doyang (Nagaland), Gumti (Tripura), Kapili (Assam), Ranganadi (Arunachal Pradesh). DAMS: Hirakud (Odisha), Panchet (Jharkhand), Kosi (Bihar), Ukai (Gujarat). The Vindhyachal NTPC plant is a Western Region station: it serves MP, Chhattisgarh, Gujarat, Maharashtra and Goa, and Uttar Pradesh, a Northern Region state, is the non-beneficiary trap.",
       definition:
         "- **Thermal**: Panki → **UP**, Parli → **Maharashtra**, Vijayawada → **Andhra Pradesh**, Vanakbori → **Gujarat**.\n" +
         "- **Hydel (NE)**: Doyang → **Nagaland**, Gumti → **Tripura**, Kapili → **Assam**, Ranganadi → **Arunachal Pradesh**.\n" +
         "- **Dams**: Hirakud → **Odisha**, Panchet → **Jharkhand**, Kosi → **Bihar**, Ukai → **Gujarat**.\n" +
-        "- **Vindhyachal (NTPC)** beneficiaries: UP, MP, Maharashtra, Gujarat — **Goa is NOT** a beneficiary.",
+        "- **Vindhyachal (NTPC)** beneficiaries: the Western Region (MP, Chhattisgarh, Gujarat, Maharashtra, Goa). **Uttar Pradesh is NOT** a beneficiary.",
       table: {
         columns: ["Plant / dam", "State"],
         rows: [
@@ -163,25 +163,25 @@ export const ENERGY_INDUSTRIES_NOTE: SubtopicNote = {
           { cells: ["Hirakud dam", "Odisha"] },
           { cells: ["Ukai dam", "Gujarat"] },
           {
-            cells: ["Vindhyachal NTPC", "Serves UP/MP/Maharashtra/Gujarat (NOT Goa)"],
-            noteAmber: "NDA 2025 (Sep) — Goa is the non-beneficiary state.",
+            cells: ["Vindhyachal NTPC", "Serves the Western Region: MP, Chhattisgarh, Gujarat, Maharashtra, Goa (NOT UP)"],
+            noteAmber: "NDA 2025 (Sep): Uttar Pradesh is the non-beneficiary state. Goa, far from Singrauli, looks like the odd one out, but it is in the Western Region grid.",
           },
         ],
       },
       selfCheckExample: {
         prompt: "Which state is NOT a beneficiary of the Vindhyachal Power Plant (NTPC): Gujarat, Goa, Maharashtra, Uttar Pradesh?",
         steps: [
-          "Vindhyachal in MP serves the western and northern grid — UP, MP, Maharashtra, Gujarat.",
-          "Goa, on the west coast far south, is not on its beneficiary list.",
+          "Vindhyachal, at Singrauli in MP, is an NTPC station of the Western Region: its power goes to MP, Chhattisgarh, Gujarat, Maharashtra and Goa.",
+          "Uttar Pradesh is in the Northern Region, so it is not on the list.",
         ],
-        answer: "Goa.",
+        answer: "Uttar Pradesh.",
       },
       practiceSet: [
         { prompt: "Doyang hydel plant is in which state?", answer: "Nagaland" },
         { prompt: "Hirakud dam is on which state's Mahanadi?", answer: "Odisha" },
         { prompt: "Ukai dam state?", answer: "Gujarat" },
       ],
-      pyqExampleId: "b4b3ccbf-fa2c-4be3-897c-01f5f2558b64", // Vindhyachal not Goa
+      pyqExampleId: "b4b3ccbf-fa2c-4be3-897c-01f5f2558b64", // Vindhyachal: not UP
     },
 
     // 5. other industries -- textiles, industry-place pairs (REFERENCE)
