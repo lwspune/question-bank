@@ -27,6 +27,15 @@ const MTG = "https://mtg.in/engineering-entrance-exams/mht-cet-10-years-chapterw
 const DISHA =
   "https://dishapublication.com/products/disha-target-mht-cet-2027-online-engineering-test-11-year-pyqs-2026-2016-7-mock-tests-9th-edition-mht-cet-solved-papers";
 
+const AGLA_PAPERS = "https://admission.aglasem.com/mht-cet-question-papers/";
+const AGLA_MOCKS = "https://mocktest.aglasem.com/exam/mht-cet";
+const AGLA_MOCK_HOME = "https://mocktest.aglasem.com/";
+const AGLA_HSC = "https://docs.aglasem.com/org/maharashtra-board/mh-class-12/question-paper?year=2026";
+const AGLA_CUTOFF = "https://admission.aglasem.com/maharashtra-cet-cut-off-b-tech/";
+const AGLA_KEY = "https://admission.aglasem.com/mht-cet-answer-key/";
+const AGLA_COINS = "https://auth.aglasem.com/aglasem-coin/coins-benefits";
+const AGLA_VIEWER = "https://docs.aglasem.com/view/cc2b2ed2-a50f-11ec-8b6f-0a5e36bc6706";
+
 const unknown = { mark: "unknown" } as const;
 const no = { mark: "no" } as const;
 
@@ -92,6 +101,15 @@ export const MH_12_SCIENCE: Audience = {
       summary:
         "The print habit we compete with. Target's new Triumph edition (Sep 2026) adds a 'Chapter Lens': subtopic PYQ trends 2021-2026 and weightage before each chapter. Disha's 2027 book has 11 years of papers (2016-2026) and 7 mocks.",
     },
+    {
+      id: "aglasem",
+      name: "AglaSem",
+      url: AGLA_PAPERS,
+      kind: "content-site",
+      price: "Free, with ads; coins (earned or bought) and a Premium plan unlock paid mocks and PDFs (price shown only after sign-in)",
+      summary:
+        "Added 2026-12-02 at the owner's request and read that day. A Delhi site since 2009 covering 198 exams: free PDF papers, exam news (dates, answer key, result, cut-offs) and 2,234 mocks written for the site. For this audience: MHT CET papers stop at 2023 (2022-2023 partly memory-based) with no solutions; 113 HSC 12th papers 2017-2026 as PDFs; 5 MHT CET mocks, one paid. Also the source of our SSC CGL, CHSL 2024 and UGC NET papers.",
+    },
   ],
   features: [
     {
@@ -107,6 +125,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "no", note: "paper-wise PDFs; no chapter-wise MHT-CET set found" },
         examside: { mark: "yes", evidence: EXAMSIDE },
         books: { mark: "yes", evidence: MTG, note: "10 years, chapter-wise" },
+        aglasem: { mark: "no", note: "paper PDFs only" },
       },
     },
     {
@@ -123,6 +142,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "partial", evidence: C360_MOCK, note: "memory-based PDFs only" },
         examside: unknown,
         books: { mark: "yes", evidence: DISHA, note: "2027 edition goes to 2026" },
+        aglasem: { mark: "partial", evidence: AGLA_HSC, note: "HSC 2026 (March and June) yes; MHT CET stops at 2023, memory-based" },
       },
     },
     {
@@ -138,6 +158,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: no,
         books: unknown,
+        aglasem: unknown,
       },
     },
     {
@@ -153,6 +174,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "partial", evidence: C360_HSC, note: "3 years, free sign-up" },
         examside: { mark: "no", note: "CBSE 12 only" },
         books: unknown,
+        aglasem: { mark: "partial", evidence: AGLA_HSC, note: "113 PDFs 2017-2026, no solutions seen" },
       },
     },
     {
@@ -168,6 +190,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "partial", evidence: C360_MOCK, note: "free eBooks" },
         examside: unknown,
         books: unknown,
+        aglasem: unknown,
       },
     },
     {
@@ -182,6 +205,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: unknown,
       },
     },
     {
@@ -197,6 +221,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: unknown,
+        aglasem: { mark: "no", note: "Hindi mocks for national exams; MHT CET mocks English only" },
       },
     },
     {
@@ -213,6 +238,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "yes", evidence: C360_MOCK, note: "one free mock" },
         examside: { mark: "partial", evidence: EXAMSIDE, note: "links out to ExamGOAL" },
         books: { mark: "partial", evidence: DISHA, note: "mocks in the book, a few online" },
+        aglasem: { mark: "yes", evidence: AGLA_MOCKS, note: "5 mocks written for the site, 1 paid; not real past papers" },
       },
     },
     {
@@ -228,6 +254,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: { mark: "no", note: "subject-wise tests only" },
       },
     },
     {
@@ -243,6 +270,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: unknown,
       },
     },
     {
@@ -258,6 +286,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: unknown,
       },
     },
     {
@@ -273,6 +302,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: unknown,
       },
     },
     {
@@ -288,6 +318,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: no,
         examside: unknown,
         books: no,
+        aglasem: { mark: "no", note: "a daily VISIT streak for coins, not a practice set" },
       },
     },
     {
@@ -303,6 +334,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: { mark: "yes", evidence: AGLA_MOCK_HOME, note: "score, accuracy, time per question, weakest subjects" },
       },
     },
     {
@@ -319,6 +351,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: { mark: "yes", evidence: TARGET_LENS, note: "Target's 'Chapter Lens', 2021-2026" },
+        aglasem: unknown,
       },
     },
     {
@@ -335,6 +368,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: unknown,
+        aglasem: unknown,
       },
     },
     {
@@ -351,6 +385,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "yes", evidence: C360_PERCENTILE, note: "marks-vs-percentile tables" },
         examside: unknown,
         books: no,
+        aglasem: { mark: "partial", evidence: AGLA_MOCK_HOME, note: "percentile among its own test-takers, not an MHT CET percentile" },
       },
     },
     {
@@ -365,6 +400,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "yes", evidence: C360_MOCK, note: "free" },
         examside: unknown,
         books: no,
+        aglasem: { mark: "partial", evidence: AGLA_CUTOFF, note: "2026 CAP closing percentiles by college, no predictor" },
       },
     },
     {
@@ -379,6 +415,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: { mark: "yes", evidence: AGLA_MOCK_HOME, note: "rank on every mock" },
       },
     },
     {
@@ -395,6 +432,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "partial", evidence: C360_QA, note: "community Q&A, slow" },
         examside: unknown,
         books: no,
+        aglasem: unknown,
       },
     },
     {
@@ -410,6 +448,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: no,
         examside: no,
         books: no,
+        aglasem: no,
       },
     },
     {
@@ -424,6 +463,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: no,
         examside: no,
         books: no,
+        aglasem: { mark: "no", note: "none in its menus" },
       },
     },
     {
@@ -439,6 +479,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "partial", evidence: C360_HSC, note: "some downloads need a sign-up" },
         examside: { mark: "yes", evidence: EXAMSIDE },
         books: no,
+        aglasem: { mark: "yes", evidence: AGLA_VIEWER, note: "view and download every PDF, no sign-in" },
       },
     },
     {
@@ -455,6 +496,7 @@ export const MH_12_SCIENCE: Audience = {
         careers360: unknown,
         examside: unknown,
         books: no,
+        aglasem: unknown,
       },
     },
     {
@@ -470,10 +512,58 @@ export const MH_12_SCIENCE: Audience = {
         careers360: { mark: "partial", evidence: C360_QA, note: "community 'best app' threads, not its own pages" },
         examside: unknown,
         books: no,
+        aglasem: unknown,
+      },
+    },
+    {
+      id: "exam-alerts",
+      group: "access",
+      name: "Exam alerts: answer key, result, admission dates",
+      ours: "partial",
+      oursWhere: "/school-exams and /learn (exam dates), browser notifications (due-questions reminder only)",
+      oursNote: "We hold the dates and can send notifications, but nothing tells a student 'the MHT CET key is out'",
+      marks: {
+        mathongo: unknown,
+        pw: unknown,
+        shaalaa: unknown,
+        careers360: { mark: "partial", evidence: C360_MOCK, note: "news articles, no alert sign-up seen" },
+        examside: unknown,
+        books: no,
+        aglasem: { mark: "yes", evidence: AGLA_KEY, note: "'Get MHT CET alerts' on every exam page, plus answer-key and result pages" },
+      },
+    },
+    {
+      id: "rewards-coins",
+      group: "access",
+      name: "Coins, visit streaks and scratch cards",
+      ours: "missing",
+      marks: {
+        mathongo: unknown,
+        pw: unknown,
+        shaalaa: unknown,
+        careers360: unknown,
+        examside: unknown,
+        books: no,
+        aglasem: { mark: "yes", evidence: AGLA_COINS, note: "coins for a daily visit, birthday and festival scratch cards, reviews" },
       },
     },
   ],
   ideas: [
+    {
+      id: "exam-alerts",
+      title: "Exam alerts: 'MHT CET answer key is out', result day, CAP round dates",
+      featureIds: ["exam-alerts"],
+      demand: 3,
+      fit: 4,
+      cost: 2,
+      why: "It brings a student back on the days they care most, and it is honest, unlike a streak. We already have the exam dates table and browser notifications; only the alert itself is missing.",
+      demandEvidence: [
+        "AglaSem puts a 'Get MHT CET alerts' sign-up on every exam page, and its MHT CET answer-key page is kept current (updated 17 Nov 2026).",
+        "Careers360 ranks for answer-key and result searches with news articles.",
+      ],
+      next: "Plan first: which events (key, result, CAP rounds), where each date comes from (the exam dates table), push first, email only within the daily quota.",
+      status: "proposed",
+    },
     {
       id: "comparison-pages",
       title: "Honest comparison pages: 'PYQ Vault vs MARKS', 'best free MHT-CET PYQ site'",
@@ -560,6 +650,7 @@ export const MH_12_SCIENCE: Audience = {
       why: "Every content site has one and it draws heavy search in June and July. It is outside our PYQ core and needs a new dataset (DTE CAP cutoffs).",
       demandEvidence: [
         "Free predictors at Careers360, Collegedunia (collegedunia.com/mht-cet-college-predictor), Vision Academy, FindUrCollege and PredictCollege.",
+        "AglaSem publishes the 2026 CAP closing percentiles by college (admission.aglasem.com/maharashtra-cet-cut-off-b-tech/), so the cut-off lists are public.",
       ],
       next: "Check that CAP round cutoffs can be downloaded cleanly. Build before results season (by May) or not at all.",
       status: "proposed",
@@ -608,6 +699,11 @@ export const MH_12_SCIENCE: Audience = {
         "Our engagement rules forbid leaderboards: they put off the bottom half of a stressed exam cohort. Rivals having one does not change that.",
     },
     {
+      featureId: "rewards-coins",
+      reason:
+        "Visit streaks, scratch cards and coins for reviews are on our engagement gate's forbidden list (streaks and variable rewards). A reward must be a real learning achievement.",
+    },
+    {
       featureId: "lectures",
       reason: "We are a PYQ product, not coaching. Lectures would make us a weaker PW, not a better PYQ Vault.",
     },
@@ -618,6 +714,8 @@ export const MH_12_SCIENCE: Audience = {
     "Board and entrance in one place: Shaalaa is strong on HSC, MARKS on entrance. Of the six, only Careers360 covers both, and only as PDFs. An NPS reply praised exactly this ('everything at one place').",
     "Two things none of the six showed: checked written answers, and all 26 MHT-CET 2026 shifts as free, real papers.",
     "Our biggest gap may be finding, not building: students ask V for chapter weightage we already publish.",
+    "AglaSem (added 2026-12-02) wins on breadth and exam news, not on answers: its MHT CET papers stop at 2023 with no solutions. ChatGPT names it for 'free MHT CET papers', and its papers page explains the paper (at a glance, how it changed, how to use it), which ours does not.",
+    "We depend on AglaSem: it is the source of our SSC CGL, CHSL 2024 and UGC NET papers, and its coins page lists unlocking past papers as a coin spend. If it gates them, those lanes lose their source for future years.",
   ],
   toCheckByHand: [
     "Shaalaa blocked our fetches: open shaalaa.com on a phone and check its MHT-CET tests, app and any paid plan.",
