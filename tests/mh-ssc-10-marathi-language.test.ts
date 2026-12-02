@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { PAPERS, CATALOG, paperCatalogs } from "../scripts/mh-ssc-10/config";
+import { existsSync, readFileSync } from "node:fs";
+import { PAPERS, CATALOG, paperCatalogs, questionsJsonPath } from "../scripts/mh-ssc-10/config";
+import { MH_PATTERNS, sscPatternFor } from "../scripts/question-papers/mhPatterns";
+import { mhManifest } from "../src/lib/questionPapers/mhPattern";
 import { buildPaperRecords, answerStyleIssues, languageIssues, joinAnswers, type PaperQuestion } from "../scripts/mh-ssc-10/lib";
 import { slugify } from "../src/lib/slug";
 import { slugifyName } from "../src/lib/questions/slugs";
@@ -156,4 +159,33 @@ describe("joinAnswers", () => {
   it("refuses an empty answer", () => {
     expect(() => joinAnswers([q("Q1")], [{ ref: "Q1", solution: "  " }])).toThrow(/Q1/);
   });
+});
+
+// /question-papers prints each paper with its marks. The Marathi paper prints 80:
+// प्रश्न 1 [18], 2 [16], 3 any two [6], 4 [16], 5 [24]. Every transcribed paper of
+// this family must fit sscMarathiFirst exactly, or papers:build refuses it.
+describe("mh-ssc-10 Marathi first-language papers on /question-papers", () => {
+  const fp = (q: { ref: string }) => q.ref;
+  for (const paper of Object.values(PAPERS).filter((p) => p.id.startsWith("mar1-"))) {
+    const path = questionsJsonPath(paper.id);
+    it.skipIf(!existsSync(path))(`${paper.id} fits its marks pattern and scores 80`, () => {
+      const name = sscPatternFor(paper.id);
+      expect(name).toBe("sscMarathiFirst");
+      const questions = JSON.parse(readFileSync(path, "utf8")) as Array<{ ref: string; stem: string }>;
+      const res = mhManifest(
+        {
+          slug: `marathi-first-language-${paper.year}`,
+          groupSlug: String(paper.year),
+          title: paper.id,
+          year: paper.year,
+          sitting: paper.month,
+          paperCode: paper.paperCode ?? null,
+          questions: questions as never,
+        },
+        MH_PATTERNS[name!],
+        fp as never,
+      );
+      expect(res.ok ? "ok" : res.reason).toBe("ok");
+    });
+  }
 });

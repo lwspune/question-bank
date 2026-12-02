@@ -18,6 +18,12 @@ describe("sscPatternFor — supplementary ids", () => {
     expect(sscPatternFor("geog-2024")).toBe("sscGeography2024");
   });
 
+  it("gives the Marathi first-language papers their own pattern, every sitting", () => {
+    expect(sscPatternFor("mar1-2026")).toBe("sscMarathiFirst");
+    expect(sscPatternFor("mar1-2024-jul")).toBe("sscMarathiFirst");
+    expect(sscPatternFor("mar1-2025-jun")).toBe("sscMarathiFirst");
+  });
+
   it("refuses an id it does not recognise", () => {
     expect(sscPatternFor("alg-2024-dec")).toBeNull();
     expect(sscPatternFor("alg")).toBeNull();
