@@ -161,6 +161,6 @@ The re-grade of `nda-2026-apr-gat` and `nda-2026-apr-maths` also applied two ear
 
 ## Wrong stored solutions found on the way (key right, explanation wrong)
 
-- `5ba1d25a` (NDA current affairs, evacuation operations): the solution dates Operation Indravati (Haiti) to 2010; it was 2024.
-- Lapse-rate question (batch-4 slice 5, key B, tropopause): the solution says the temperature reaches 0 °C at the tropopause; it is the RATE of fall that drops to zero there.
+- `5ba1d25a` (NDA current affairs, evacuation operations): the solution dated Operation Indravati (Haiti) to 2010; it was 2024. FIXED 2026-12-02.
+- `47d0a514` lapse-rate question (NDA 2019 Q125, key B, tropopause): the solution said the temperature reaches 0 °C at the tropopause; it is the RATE of fall that drops to zero there. FIXED 2026-12-02.
 - `d218c5e1`, `6ac6d285`, `7acf7e7e`: solutions were wrong as well as keys; both FIXED 2026-12-02 with the keys.
