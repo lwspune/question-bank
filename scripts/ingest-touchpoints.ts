@@ -8,7 +8,7 @@
  *   - ebooks built before the exam's newest question
  *   - years the question pages pilot leaves out
  *   - blog articles and V's facts whose year ranges end before the newest sitting
- *   - the commands this exam's other touchpoints need (matrices, words, twins, intros)
+ *   - the commands this exam's other touchpoints need (matrices, twins, intros)
  * `--with-private` counts committed-but-unpublished rows too, to see what a publish
  * WILL leave stale before it happens.
  *
@@ -47,7 +47,7 @@ async function pageAll<T>(fetchPage: (from: number, to: number) => PromiseLike<{
   }
 }
 
-type QRow = { id: string; source_file: string | null; pyq_year: number | null; created_at: string; subject_id: string };
+type QRow = { id: string; source_file: string | null; pyq_year: number | null; created_at: string };
 
 async function main() {
   const slug = process.argv.find((a) => a.startsWith("--exam="))?.split("=")[1];
@@ -62,7 +62,7 @@ async function main() {
   const examId = examRow.id as string;
 
   const rows = await pageAll<QRow>((a, b) => {
-    let q = client.from("questions").select("id,source_file,pyq_year,created_at,subject_id").eq("exam_id", examId).eq("question_kind", "pyq");
+    let q = client.from("questions").select("id,source_file,pyq_year,created_at").eq("exam_id", examId).eq("question_kind", "pyq");
     if (!withPrivate) q = q.eq("visibility", "PUBLIC");
     return q.order("id").range(a, b);
   });
@@ -143,8 +143,6 @@ async function main() {
   console.log(`  npm run notes:intro -- ${slug}        (notes intro counts)`);
   console.log(`  npm run guide:prose                    (guide counts)`);
   console.log(`  npm run twins:pending                  (exam twins)`);
-  const { data: subs } = await client.from("subjects").select("id,name").in("id", [...new Set(rows.map((r) => r.subject_id))].slice(0, CHUNK));
-  if ((subs ?? []).some((s) => /english/i.test(String(s.name)))) console.log("  npm run play:words -- --check           (word games)");
   console.log("  docs: CLAUDE.md exam table, CORPUS.md, MOCKS.md, the lane README (PYQ_TOUCHPOINTS.md section 3)");
 }
 

@@ -49,7 +49,6 @@ a command (RUN), carries text that goes stale (TEXT), or is checked by nothing (
 | /books curation | `book_questions` | `npx tsx scripts/books/sync.ts --book=<slug> --apply` (only adds) | `books-registry` (taxonomy names only) |
 | Exam twins ("Asked in NDA") | `exam_twins` | `npm run twins:pending`, runbook `scripts/cross-exam/README.md` | GAP |
 | Guide trend matrices | `src/app/guide/*/_data/matrix.generated.ts` | `mhtcet:matrix`, `cds:matrix`, `jee:matrix` (`-- --check` = drift) | GAP (deliberately not in prepush) |
-| Word games | `public/data/play-daily-words.json` | `npm run play:words` after an English ingest or key fix | GAP |
 | Question pages pilot | `entry(exam, year)` list in `src/lib/questionPages/pilot.ts` | add the new year by hand if it should get pages; then IndexNow | GAP |
 | Learn links to bank chapters | `src/lib/learn/bankLinks.generated.ts` | `learn:links` (taxonomy changes) | `learn-v-links-live` (daily) |
 | Quizzes | `quizzes.questions` (snapshot, no FK) | snapshots by design; re-assemble only if wrong | GAP |
@@ -119,7 +118,7 @@ behind the bank, notes intro counts, registry flags vs the bank, books and Learn
 taxonomy, guide drill targets, three blog posts' numbers, the visuals gate, the exam calendar.
 
 Does NOT catch (the GAP rows above): a new paper with no mock or chapter test, /question-papers,
-ebooks, twins, guide matrices, word games, question pages coverage, board revision sheets,
+ebooks, twins, guide matrices, question pages coverage, board revision sheets,
 most blog posts, exam pages and OG text, V's facts, docs, and anything a REWORDED question
 makes wrong.
 
@@ -132,7 +131,7 @@ makes wrong.
    the follow-up. Triage: a held sitting shows as "not carried" on purpose.
 1. Section 1 steps 1-9.
 2. Section 2: rebuild what lists the exam (mocks, chapter tests, papers, plans, ebooks,
-   books, matrices, words, twins, pilot pages, IndexNow).
+   books, matrices, twins, pilot pages, IndexNow).
 3. Section 3: fix every count and year range for the exam (notes:intro, guide:prose, blog,
    exam page, V's facts, docs).
 4. `npm run test:prod-contract` (or wait for the daily run) and read every failure.
