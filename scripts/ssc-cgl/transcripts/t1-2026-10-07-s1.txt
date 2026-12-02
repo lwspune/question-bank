@@ -257,10 +257,9 @@ The Chief Justice heads the judiciary, so it is the odd one out.
 chapter: Missing Number
 subtopic: Missing Number in Grids
 difficulty: EASY
-answer: C
-flawed: yes
-note: SSC's provisional key gives B (7), but no row or column rule we could find gives 7; the row sums fall by one (19, 18, 17), which gives 5. Ours kept.
-notice: SSC's answer key gives option B, which we believe is wrong; the answer shown is ours, and the solution explains why.
+answer: B
+blind: C
+note: our blind answer read falling row sums (19, 18, so 17), which fits only the first two rows; re-derived 2026-12-02: each row read as a three-digit number is a perfect square (784 = 28 squared, 729 = 27 squared, so 676 = 26 squared), the rule SSC's key uses. The bank carries SSC's answer
 stem:
 In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
 
@@ -273,9 +272,11 @@ B: 7
 C: 5
 D: 3
 solution:
-Row sums: \(7 + 8 + 4 = 19\) and \(7 + 2 + 9 = 18\), so each row adds to one less than the row above.
+Read each row as a three-digit number: 784 and 729.
 
-The third row adds to 17: \(6 + ? + 6 = 17\), giving ? = 5.
+\(784 = 28^2\) and \(729 = 27^2\): consecutive squares, counting down.
+
+So the third row is \(26^2 = 676\), which reads 6, 7, 6. The missing number is 7.
 
 === 16
 chapter: Blood Relations
