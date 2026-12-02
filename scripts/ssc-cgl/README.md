@@ -12,10 +12,18 @@ PUBLIC since 2026-10-17 (`publish.ts`), with 111 mocks (one per shift; 16 Sep 20
 2025 S2 are held, their hosted files lack a whole PART). `EXAM_REGISTRY` slug `ssc-cgl`. 2022 Tier I
 (31 shifts, sheets built) is not ingested (owner: "till 2023 only").**
 
-**Tier I 2026 (started 2026-12-01, branch `feat/ssc-cgl-2026-t1`): 29 shifts registered, 30 Sep to
-22 Oct, from Prepp's per-shift files (AglaSem hosts none). Not yet drafted or committed; the key is
-SSC's PROVISIONAL one. 8, 9, 10, 12, 23, 24, 27, 28 Oct exist only as Prepp's TYPED copy (not a
-source, parked); 30 Sep Shift 1 is hosted nowhere. See "2026: Prepp's print" below.**
+**Tier I 2026 (PUBLIC 2026-12-02): 29 shifts, 30 Sep to 22 Oct, from Prepp's per-shift files of
+SSC's own print (AglaSem hosts none): 2,893 rows (7 more are word-for-word repeats of CGL 2025, kept
+on their old rows via `repeats.json`), 2,892 PUBLIC, 1 HELD (1 Oct S3 Q15); 29 mocks, so 140 in all.
+Keyed on SSC's PROVISIONAL key: every judgement disagreement takes the key (`blind:` + note), a
+plainly wrong key keeps our answer with a notice (1 Oct S2 Q80, 1 Oct S3 Q46 and Q97, 15 Oct S1 Q79).
+RE-KEY against SSC's FINAL key when it lands. 8, 9, 10, 12, 23, 24, 27, 28 Oct exist only as Prepp's
+TYPED copy (not a source, parked); 30 Sep Shift 1 is hosted nowhere. See "2026: Prepp's print" below.
+`commit.ts` created a subtopic for every new topic name; 728 rows were moved into an existing
+subtopic that fits and 93 kept where none fits. It also made four new CHAPTERS (Probability, Logical
+Sequence of Words, Oscillations and Waves, Work, Energy and Power), which the ebooks' pinned order
+(`SSC_ORDER`, lib/ebooks/paperBooks.ts) then refused. Check `--dry` output for new chapter and
+subtopic names before the next `--apply`; a new chapter also needs its place in `SSC_ORDER`.**
 
 **Tier II Paper 1, CGL 2019-2025 (2026-10-17/18): 12 sittings, 1,600 rows, 1,598 PUBLIC, under its
 own exam "SSC CGL Tier II" (`ssc-cgl-tier-2`), grouped with Tier I as picker family "SSC CGL". CGL

@@ -185,10 +185,10 @@ const SSC_ORDER: Record<string, readonly string[]> = {
     "Ratio, Proportion and Variation", "Percentage, Profit and Loss", "Simple and Compound Interest", "Averages",
     "Time and Work", "Time, Speed and Distance", "Lines, Angles and Polygons", "Triangles", "Quadrilaterals", "Circles",
     "Coordinate Geometry", "Mensuration 2D", "Mensuration 3D", "Trigonometric Ratios and Identities",
-    "Heights and Distances", "Statistics", "Data Interpretation",
+    "Heights and Distances", "Statistics", "Probability", "Data Interpretation",
   ],
   Reasoning: [
-    "Analogy", "Classification", "Series", "Missing Number", "Coding-Decoding", "Alphabet and Number Tests",
+    "Analogy", "Classification", "Series", "Logical Sequence of Words", "Missing Number", "Coding-Decoding", "Alphabet and Number Tests",
     "Mathematical Operations", "Arithmetic Reasoning", "Blood Relations", "Order, Ranking and Arrangement",
     "Calendar and Clock", "Inequalities", "Syllogism", "Statement-Based Reasoning", "Venn Diagrams", "Dice and Cubes",
     "Figure Counting", "Mirror and Water Images", "Paper Folding and Cutting", "Embedded Figures and Pattern Completion",
@@ -214,8 +214,8 @@ const SSC_ORDER: Record<string, readonly string[]> = {
     "Money, Banking and Public Finance", "Indian Economy",
   ],
   Physics: [
-    "Units, Measurement and Dimensions", "Kinematics and Motion", "Laws of Motion and Forces", "Gravitation",
-    "Fluid Mechanics and Properties of Matter", "Heat and Thermodynamics", "Sound", "Light and Optics",
+    "Units, Measurement and Dimensions", "Kinematics and Motion", "Laws of Motion and Forces", "Work, Energy and Power", "Gravitation",
+    "Fluid Mechanics and Properties of Matter", "Heat and Thermodynamics", "Oscillations and Waves", "Sound", "Light and Optics",
     "Electricity and Magnetism", "Modern Physics", "Electronics and Computer Fundamentals", "Energy Sources",
     "Astronomy and Space",
   ],
