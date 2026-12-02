@@ -136,7 +136,7 @@ import { deriveMainsSittings, mainsBlueprint } from "./mpscMainsSittings";
 import { PAPERS as MPSC_MAINS_PAPERS } from "../mpsc-mains/config";
 import { deriveUpscSittings } from "./upscSittings";
 import { PAPERS as UPSC_PAPERS } from "../upsc/config";
-import { chslSittings, cpoSittings, sscSittings, sscT2Sittings, t2Rows, withHeld, type ChslSitting } from "./sscSittings";
+import { chslSittings, cpoSittings, sscSittings, sscT2Sittings, t2Rows, withHeld, type ChslSitting, type SscSitting } from "./sscSittings";
 import { spiSittings } from "./spiSittings";
 import { imatSittings } from "./imatSittings";
 import { uceedSittings } from "./uceedSittings";
@@ -759,8 +759,8 @@ async function buildMpscMains(db: SupabaseClient, run: RunState) {
  * word has no row under this shift, so it comes back at its own slot by id; then every
  * flawed question, repeats included, rides as grace.
  */
-function sscCglSittings(): SourceFileSitting[] {
-  return sscSittings().map((s) => ({
+function sscCglSittings(list: SscSitting[] = sscSittings()): SourceFileSitting[] {
+  return list.map((s) => ({
     key: s.key,
     sourceFile: s.sourceFile,
     year: s.year,
@@ -1172,7 +1172,14 @@ async function main() {
     await buildFromSourceFiles(db, MPSC_ASP_PAPER, mpscSittings(asp(false), serviceMockTitle), run, "mpscSittings.ts");
     await buildFromSourceFiles(db, MPSC_ASP_200_PAPER, mpscSittings(asp(true), serviceMockTitle), run, "mpscSittings.ts");
   }
-  if (runSsc) await buildFromSourceFiles(db, SSC_CGL_T1_PAPER, sscCglSittings(), run, "sscSittings.ts");
+  if (runSsc) {
+    // A sitting with a HELD question is served without it, its section one short (withHeld).
+    const all = sscSittings();
+    await buildFromSourceFiles(db, SSC_CGL_T1_PAPER, sscCglSittings(all.filter((s) => !s.heldSubjects)), run, "sscSittings.ts");
+    for (const s of all.filter((x) => x.heldSubjects)) {
+      await buildFromSourceFiles(db, withHeld(SSC_CGL_T1_PAPER, s.heldSubjects!), sscCglSittings([s]), run, "sscSittings.ts");
+    }
+  }
   if (runSscT2) await buildSscT2(db, run);
   if (runChsl) await buildChsl(db, run);
   if (runCpo) await buildCpo(db, run);
