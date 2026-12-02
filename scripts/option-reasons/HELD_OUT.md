@@ -155,7 +155,9 @@ The six NDA-I 2026 ones agree with UPSC's provisional key (`scripts/nda-gat/data
 
 The re-grade of `nda-2026-apr-gat` and `nda-2026-apr-maths` also applied two earlier changes that had never been re-graded: Q41's key (A to B, UPSC provisional key, 2026-11-17) and the Q67/Q68 graces.
 
-**Still open:** the other 44 held-out questions above (two-answer, misprinted or arguable items), and ten NDA-I 2026 questions where our key differs from UPSC's provisional key: GAT Q29 28b0fd8a (UPSC C), Q58 10aa9f07 (A; our C may be right, work-energy is frame-dependent), Q73 ad7f0a37 (D), Q74 cf479505 (B), Q149 08aaffcb (D); Maths Q28 8d0e1f74 (B), Q79 8030d689 (A), Q82 a71579ca (D), Q86 702fd673 (C), Q104 bf0d894d (C).
+**Still open:** the other 44 held-out questions above (two-answer, misprinted or arguable items).
+
+**NDA-I 2026 against UPSC's provisional key (owner: "Fix those 10", 2026-12-02):** nine keys moved to UPSC's (`scripts/grounding/data/upsc-2026-1-provisional.keyfix.json`): GAT Q29 C, Q73 D, Q74 B, Q149 D; Maths Q28 B, Q79 A, Q82 D, Q86 C, Q104 C, each re-derived (Q74 needed the printed "from inside": total reflection at AB). GAT Q58 KEEPS C, against UPSC's A: kinetic energy, and so its change, depends on the frame (in S' the change is mgh + mv sqrt(2gh)); its solution now opens with a note saying UPSC's key gives (A). Both 2026-I mocks re-graded. Bank vs UPSC: GAT 149/150 (Q58), Maths 120/120. Re-check Q58, Q82 and Q86 when UPSC's FINAL key appears.
 
 ## Wrong stored solutions found on the way (key right, explanation wrong)
 
