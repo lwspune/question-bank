@@ -4,8 +4,8 @@ export const SSC_NUMBER_SYSTEM_CHAPTER: ChapterNote = {
   chapterName: "Number System",
   title: "Number System: SSC CGL Quantitative Aptitude",
   intro:
-    "Number System has 91 questions in the SSC CGL Tier I bank: 77 EASY, 14 MODERATE and none HARD. " +
-    "Forty-eight of them hand you a number, often with a digit missing, and ask whether it passes a divisibility test, so the tests are worth practising until you can run them without writing anything down. " +
+    "Number System has 115 questions in the SSC CGL Tier I bank: 93 EASY, 20 MODERATE and two HARD. " +
+    "Fifty-six of them hand you a number, often with a digit missing, and ask whether it passes a divisibility test, so the tests are worth practising until you can run them without writing anything down. " +
     "The questions from the 2025 shifts lean the other way: twelve of the thirteen ask what kind of number something is, and each needs one fact. " +
     "Everywhere else in the chapter, one prime factorisation or one swap of a number for its remainder does the work of a long calculation, which matters when Tier I gives you about 36 seconds a question.",
   cardBlurb:

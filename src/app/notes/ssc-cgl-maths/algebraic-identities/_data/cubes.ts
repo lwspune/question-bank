@@ -6,7 +6,7 @@ export const SSC_AI_CUBES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The cube of a sum or a difference, the sum and difference of two cubes, and the number fractions those factors cancel.",
   whyItMatters:
-    "31 questions in the bank, and almost half of them are MODERATE. Three shapes repeat: two numbers given by a sum or difference and a product, an expanded cube to spot, and a fraction whose top is a sum or difference of cubes and whose bottom is the matching quadratic. The fractions look like heavy arithmetic and take five seconds once you see the pattern.",
+    "37 questions in the bank, and almost half of them are MODERATE. Three shapes repeat: two numbers given by a sum or difference and a product, an expanded cube to spot, and a fraction whose top is a sum or difference of cubes and whose bottom is the matching quadratic. The fractions look like heavy arithmetic and take five seconds once you see the pattern.",
   concepts: [
     {
       kind: "formula" as const,

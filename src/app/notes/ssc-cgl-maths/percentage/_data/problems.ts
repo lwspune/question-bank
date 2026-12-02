@@ -6,7 +6,7 @@ export const SSC_PP_PROBLEMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Elections, exam marks, savings and mixed groups: long stories that reduce to a chain of percentages or a weighted average.",
   whyItMatters:
-    "43 questions in the bank, 29 of them MODERATE, and elections alone account for 15. The stems are long but the arithmetic is short once you see the chain. Reading carefully which total each percentage is taken of is where these marks are won or lost.",
+    "52 questions in the bank, 35 of them MODERATE, and elections are the most common setting. The stems are long but the arithmetic is short once you see the chain. Reading carefully which total each percentage is taken of is where these marks are won or lost.",
   concepts: [
     {
       kind: "formula" as const,
