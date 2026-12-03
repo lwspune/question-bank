@@ -197,13 +197,17 @@ jobs:
           PADDLE_WEBHOOK_SECRET: ${{ secrets.PADDLE_WEBHOOK_SECRET }}
           QUIZ_IMPORT_SECRET: ${{ secrets.QUIZ_IMPORT_SECRET }}
           RAZORPAY_WEBHOOK_SECRET: ${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
+          DOMAINS: ${{ inputs.domains }}
         run: |
           node -e '
             const fs = require("fs");
             const names = ["ANTHROPIC_API_KEY","GOPOST_LEADS_SECRET","NDA_TRACKER_IMPORT_URL","PADDLE_WEBHOOK_SECRET","QUIZ_IMPORT_SECRET","RAZORPAY_WEBHOOK_SECRET"];
             const s = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
             const missing = names.filter((n) => !process.env[n] && !s[n]);
-            if (missing.length) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
+            // Before the switch nothing sends webhooks or leads to the test address, so a gap is a
+            // warning; with the real domains on, it stops the deploy.
+            if (missing.length && process.env.DOMAINS) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
+            if (missing.length) console.log("::warning::Not set yet (needed before the switch): " + missing.join(", "));
             for (const n of names) if (process.env[n]) s[n] = process.env[n];
             fs.writeFileSync(process.argv[2], JSON.stringify(s), { mode: 0o600 });
             console.log("server settings: " + Object.keys(s).length + " (" + Object.keys(s).sort().join(", ") + ")");
