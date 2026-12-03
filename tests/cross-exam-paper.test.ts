@@ -23,9 +23,32 @@ describe("twinPaper", () => {
     });
   });
 
+  it("names a JEE Mains paper by its day (and shift from 2026), ordered by the date in the note", () => {
+    // JEE rows carry no pyq_month: the date lives in the note alone.
+    expect(twinPaper("JEE Mains", 2024, null, "29 January 2024")).toEqual({
+      examLabel: "JEE Mains",
+      paper: "JEE Mains 29 Jan 2024",
+      paperOrder: 202401.29,
+    });
+    expect(twinPaper("JEE Mains", 2026, null, "2 Apr 2026 Shift 1")).toMatchObject({
+      paper: "JEE Mains 2 Apr 2026 S1",
+      paperOrder: 202604.02,
+    });
+    expect(twinPaper("JEE Mains", 2022, null, "14 June 2022").paper).toBe("JEE Mains 14 Jun 2022");
+    expect(twinPaper("JEE Mains", 2021, null, "2021 Compilation Paper 13")).toMatchObject({
+      paper: "JEE Mains 2021 Paper 13",
+      paperOrder: 202100,
+    });
+    // A later day of the same month sorts as newer.
+    const a = twinPaper("JEE Mains", 2025, null, "22 Jan 2025").paperOrder;
+    const b = twinPaper("JEE Mains", 2025, null, "29 Jan 2025").paperOrder;
+    expect(b).toBeGreaterThan(a);
+    expect(twinPaper("JEE Mains", 2025, null, "2 Apr 2025").paperOrder).toBeGreaterThan(b);
+  });
+
   it("falls back to exam, month and year for an exam without its own labeller", () => {
-    expect(twinPaper("JEE Mains", 2024, "January", "29 Jan Shift 2").paper).toBe("JEE Mains Jan 2024");
     expect(twinPaper("NEET", 2023, null, null)).toMatchObject({ paper: "NEET 2023", paperOrder: 202300 });
+    expect(twinPaper("JEE Mains", 2019, null, "year-only reprint")).toMatchObject({ paper: "JEE Mains 2019", paperOrder: 201900 });
   });
 
   it("never throws on a row its labeller cannot read", () => {

@@ -10,21 +10,26 @@
  * own exam (the qb_exam cookie) is read after mount, because a cached page is
  * one copy for everyone: the first paint names exams in the default order.
  *
- * The panel shows the past question and its options, never the answer: that
- * stays behind the practice link, where the free daily answer limit applies.
+ * "See it" opens a panel (2026-12-03, owner: "see it as panel"; was a box in
+ * the card): full screen on a phone, sliding in from the right above that, one
+ * tab per exam (lib/crossExam/panel). It shows each past question and its
+ * options, never the answer: that stays behind the practice link, where the
+ * free daily answer limit applies.
  */
-import { createContext, useContext, useId, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Target } from "lucide-react";
+import { ArrowRight, ChevronRight, Target } from "lucide-react";
 import BlockText from "@/components/math/BlockText";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import { ZoomableImage } from "@/app/board/BoardQuestionItem";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { readExamSlugFromCookieString } from "@/lib/exam/examNav";
-import { chapterTwinLine, summariseTwins, tallyChapterTwins, type TwinKind, type TwinLink } from "@/lib/crossExam/summary";
-import type { QuestionTwins } from "@/lib/crossExam/query";
+import { chapterTwinLine, summariseTwins, tallyChapterTwins, type TwinKind, type TwinLink, type TwinSummary } from "@/lib/crossExam/summary";
+import { twinPanelTabs } from "@/lib/crossExam/panel";
+import type { QuestionTwins, TwinTarget } from "@/lib/crossExam/query";
 import { reportTwinOpened } from "./twinBeacon";
 
 type Ctx = { twins: QuestionTwins; supabaseUrl: string; preferred: string | null };
@@ -66,15 +71,14 @@ export function ExamTwinLine({ questionId }: { questionId: string }) {
   const links = ctx?.twins.links[questionId];
   const summary = useMemo(() => (links ? summariseTwins(links, ctx?.preferred) : null), [links, ctx?.preferred]);
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState(0);
-  const panelId = useId();
+  // Mounted on the first open and kept, so closing animates and hands focus
+  // back to "See it"; a page of cards never builds a panel nobody opened.
+  const [everOpened, setEverOpened] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
   if (!ctx || !summary) return null;
 
-  const shown: TwinLink = summary.links[Math.min(selected, summary.links.length - 1)];
-  const target = ctx.twins.targets[shown.targetId];
-
   return (
-    <div className="space-y-2">
+    <>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
         {summary.tone === "asked" ? (
           <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 font-semibold text-brand-accent">
@@ -86,74 +90,167 @@ export function ExamTwinLine({ questionId }: { questionId: string }) {
         )}
         {summary.detail && <span className="text-muted-foreground">{summary.detail}</span>}
         <button
+          ref={opener}
           type="button"
           onClick={() => {
-            if (!open) reportTwinOpened();
-            setOpen(!open);
+            reportTwinOpened();
+            setEverOpened(true);
+            setOpen(true);
           }}
-          aria-expanded={open}
-          aria-controls={panelId}
+          aria-haspopup="dialog"
           className="inline-flex items-center gap-0.5 rounded font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {open ? "Hide" : "See it"}
-          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform motion-reduce:transition-none", open && "rotate-180")} aria-hidden />
+          See it
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         </button>
       </div>
+      {everOpened && (
+        <ExamTwinPanel
+          open={open}
+          onOpenChange={setOpen}
+          summary={summary}
+          targets={ctx.twins.targets}
+          supabaseUrl={ctx.supabaseUrl}
+          preferred={ctx.preferred}
+          returnFocusTo={opener}
+        />
+      )}
+    </>
+  );
+}
 
-      {open && target && (
-        <div id={panelId} className="space-y-2.5 rounded-md border border-dashed bg-background p-3">
-          <p className="text-xs font-semibold text-muted-foreground">
-            {shown.paper} · {KIND_WORD[shown.kind]}
-          </p>
-          {target.context && (
-            <div className="font-serif text-sm text-muted-foreground [&_.katex]:max-w-full">
-              <BlockText text={target.context} />
-            </div>
-          )}
-          <div className="font-serif text-[15px] leading-relaxed [&_.katex]:max-w-full">
-            <BlockText text={target.text} />
-          </div>
-          {target.imageUrl && <ZoomableImage src={publicImageUrl(ctx.supabaseUrl, target.imageUrl)} alt={`${shown.paper} figure`} />}
-          {target.options.length > 0 && (
-            <ol className="grid gap-1.5 sm:grid-cols-2">
-              {target.options.map((o) => (
-                <li key={o.label} className="flex items-start gap-2 rounded-md border bg-card px-2.5 py-1.5">
-                  <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-muted-foreground">{o.label}.</span>
-                  <div className="min-w-0 flex-1 font-serif [&_.katex]:max-w-full">
-                    <KatexRenderer text={o.text} />
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          {summary.links.length > 1 && (
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Papers that asked this">
-              {summary.links.map((l, i) => (
+/** The panel: one tab per exam, asked questions first, similar ones under their own heading. */
+function ExamTwinPanel({
+  open,
+  onOpenChange,
+  summary,
+  targets,
+  supabaseUrl,
+  preferred,
+  returnFocusTo,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  summary: TwinSummary;
+  targets: Record<string, TwinTarget>;
+  supabaseUrl: string;
+  preferred: string | null;
+  returnFocusTo: RefObject<HTMLButtonElement | null>;
+}) {
+  const tabs = useMemo(
+    () =>
+      twinPanelTabs(summary.links, preferred)
+        .map((t) => ({ ...t, asked: t.asked.filter((l) => targets[l.targetId]), similar: t.similar.filter((l) => targets[l.targetId]) }))
+        .filter((t) => t.asked.length + t.similar.length > 0),
+    [summary.links, preferred, targets]
+  );
+  const [tabIndex, setTabIndex] = useState(0);
+  const tab = tabs[Math.min(tabIndex, tabs.length - 1)];
+  const first = tab ? targets[(tab.asked[0] ?? tab.similar[0]).targetId] : null;
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent
+        side="right"
+        className="flex flex-col gap-0 p-0 sm:max-w-[30rem]"
+        onCloseAutoFocus={(e) => {
+          if (!returnFocusTo.current) return;
+          e.preventDefault();
+          returnFocusTo.current.focus();
+        }}
+        closeClassName="right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl border bg-card opacity-100"
+      >
+        <div className="border-b px-4 pb-3 pt-4 pr-16 font-sans">
+          <SheetTitle className="flex items-center gap-2 text-base font-bold">
+            <Target className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+            {summary.tone === "asked" ? "Asked in past papers" : "Similar past questions"}
+          </SheetTitle>
+          <SheetDescription className="mt-1 text-[13px] leading-snug">
+            {summary.label}
+            {summary.detail ? ` · ${summary.detail}` : ""}
+          </SheetDescription>
+          {tabs.length > 1 && (
+            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Exams">
+              {tabs.map((t, i) => (
                 <button
-                  key={l.targetId}
+                  key={t.examName}
                   type="button"
-                  onClick={() => setSelected(i)}
-                  aria-pressed={l === shown}
+                  onClick={() => setTabIndex(i)}
+                  aria-pressed={t === tab}
                   className={cn(
-                    "rounded-full border px-2.5 py-0.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    l === shown ? "border-brand bg-brand/10 text-brand-accent" : "bg-card text-foreground hover:bg-accent"
+                    "min-h-9 rounded-full border px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    t === tab ? "border-brand bg-brand/10 text-brand-accent" : "bg-card text-foreground hover:bg-accent"
                   )}
                 >
-                  {l.paper}
-                  {l.kind === "similar" && <span className="text-muted-foreground"> · similar</span>}
+                  {t.examLabel} <span className="font-normal text-muted-foreground">{t.count}</span>
                 </button>
               ))}
             </div>
           )}
-          <Link
-            href={target.practiseHref}
-            prefetch={false}
-            className="inline-flex items-center gap-1 rounded text-xs font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Practise {shown.examLabel} {target.chapterName} questions
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
         </div>
+
+        <div className="flex-1 space-y-4 overflow-y-auto bg-background px-4 py-4">
+          {tab?.asked.map((l) => (
+            <TwinQuestion key={l.targetId} link={l} target={targets[l.targetId]} supabaseUrl={supabaseUrl} />
+          ))}
+          {tab && tab.similar.length > 0 && (
+            <>
+              {/* Only under asked questions: alone, the title already says "Similar". */}
+              {tab.asked.length > 0 && (
+                <p className="pt-1 font-sans text-xs font-semibold uppercase tracking-wide text-muted-foreground">Similar</p>
+              )}
+              {tab.similar.map((l) => (
+                <TwinQuestion key={l.targetId} link={l} target={targets[l.targetId]} supabaseUrl={supabaseUrl} />
+              ))}
+            </>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t px-4 py-1 font-sans">
+          <span className="text-xs text-muted-foreground">Close to go back to your question</span>
+          {tab && first && (
+            <Link
+              href={first.practiseHref}
+              prefetch={false}
+              className="inline-flex min-h-11 items-center gap-1 rounded-sm text-right text-sm font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Practise {tab.examLabel} {first.chapterName} questions
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            </Link>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+/** One past question: its paper and kind, the passage, the stem, a figure and the options. Never the answer. */
+function TwinQuestion({ link, target, supabaseUrl }: { link: TwinLink; target: TwinTarget; supabaseUrl: string }) {
+  return (
+    <div className="space-y-2.5 rounded-md border bg-card p-3">
+      <p className="font-sans text-xs font-semibold text-muted-foreground">
+        {link.paper} · {KIND_WORD[link.kind]}
+      </p>
+      {target.context && (
+        <div className="font-serif text-sm text-muted-foreground [&_.katex]:max-w-full">
+          <BlockText text={target.context} />
+        </div>
+      )}
+      <div className="font-serif text-[15px] leading-relaxed [&_.katex]:max-w-full">
+        <BlockText text={target.text} />
+      </div>
+      {target.imageUrl && <ZoomableImage src={publicImageUrl(supabaseUrl, target.imageUrl)} alt={`${link.paper} figure`} />}
+      {target.options.length > 0 && (
+        <ol className="grid gap-1.5 sm:grid-cols-2">
+          {target.options.map((o) => (
+            <li key={o.label} className="flex items-start gap-2 rounded-md border bg-background px-2.5 py-1.5">
+              <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-muted-foreground">{o.label}.</span>
+              <div className="min-w-0 flex-1 font-serif [&_.katex]:max-w-full">
+                <KatexRenderer text={o.text} />
+              </div>
+            </li>
+          ))}
+        </ol>
       )}
     </div>
   );
