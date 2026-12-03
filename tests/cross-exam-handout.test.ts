@@ -127,6 +127,21 @@ describe("buildHandoutModel", () => {
     expect(m.sections[0].rows[2].statement).toBe("Prove that: x = y");
     expect(m.sections[0].rows[0].statement).toBe("stem b2");
   });
+  it("joins a sub-part to its prompt without doubled punctuation", () => {
+    const one = (context: string, text: string) =>
+      buildHandoutModel({
+        board: [bq("z", "Ex 3.1 Q4(i)", 1, "T", { context, text })],
+        twins: [{ source: "z", target: "n1", kind: "exact" }],
+        targets,
+        chapterNo: "3",
+      }).sections[0].rows[0].statement;
+    expect(one("How many if repetitions (i) are allowed, (ii) are not allowed?", "Repetitions are allowed.")).toBe(
+      "How many if repetitions (i) are allowed, (ii) are not allowed? Repetitions are allowed."
+    );
+    expect(one("Letters of HISTORY can be arranged as,", "Y and T are together")).toBe("Letters of HISTORY can be arranged as: Y and T are together");
+    expect(one("Arranged in such a ways that,:", "all brothers sit together.")).toBe("Arranged in such a ways that: all brothers sit together.");
+    expect(one("Find the value of : ", "x")).toBe("Find the value of: x");
+  });
   it("refuses a chapter with no settled twins", () => {
     expect(() => buildHandoutModel({ board, twins: [], targets: [], chapterNo: "3" })).toThrow(/no settled/i);
   });

@@ -98,9 +98,16 @@ export function topicWord(chapterName: string): string {
 /** Visible text carries no em dashes (owner, 2026-10-05). */
 const noDash = (s: string) => s.replace(/\s*—\s*/g, ": ");
 
+/**
+ * A sub-part printed under its prompt: "<prompt>: <sub-part>". A prompt that
+ * ends in a question keeps its "?" and is followed by a space; any trailing
+ * ":", "," or "." is replaced by the one colon (prompts print "as," and
+ * "that,:" before their sub-parts).
+ */
 function statementOf(q: HandoutBoardQuestion): string {
-  const ctx = q.context?.trim().replace(/\s*[:.]\s*$/, "");
-  return ctx ? `${ctx}: ${q.text}` : q.text;
+  const ctx = q.context?.trim().replace(/[\s:.,]+$/, "");
+  if (!ctx) return q.text;
+  return ctx.endsWith("?") ? `${ctx} ${q.text}` : `${ctx}: ${q.text}`;
 }
 
 export function buildHandoutModel(input: {
