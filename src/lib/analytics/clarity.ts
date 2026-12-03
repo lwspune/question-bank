@@ -92,3 +92,21 @@ export function buildClaritySnippet(projectId: string): string {
     `})(window, document, "clarity", "script", "${projectId}");`
   );
 }
+
+/**
+ * The `window.clarity(...)` calls that record one funnel event (AWS move, 2026-12-03: Vercel Web
+ * Analytics goes with Vercel, so funnel events are also sent to Clarity, side by side until the
+ * switch). A Clarity custom event carries only its name, so each property is set as a session tag
+ * first; a null property is left out. In Clarity: Filters -> Custom events / Custom tags.
+ */
+export type ClarityCall = [command: "set", key: string, value: string] | [command: "event", name: string];
+
+export function clarityFunnelCommands(
+  name: string,
+  props?: Record<string, string | number | boolean | null>
+): ClarityCall[] {
+  const tags: ClarityCall[] = Object.entries(props ?? {})
+    .filter(([, v]) => v !== null)
+    .map(([k, v]) => ["set", k, String(v)]);
+  return [...tags, ["event", name]];
+}

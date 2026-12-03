@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import { clarityFunnelCommands } from "./clarity";
 import {
   buildFunnelEvent,
   isFunnelAnalyticsEnabled,
@@ -46,6 +47,21 @@ export function trackFunnel(name: FunnelEvent, props?: FunnelProps): void {
     track(built.value.name, built.value.props);
   } catch {
     /* ad blocker, offline, hostile environment — a lost count is not an error */
+  }
+  sendToClarity(built.value.name, built.value.props);
+}
+
+/**
+ * The same event to Clarity, when its tag is on the page (www only, never staff pages: see
+ * ClarityScript). Separate from `track` so one blocked client never costs the other its count.
+ */
+function sendToClarity(name: FunnelEvent, props?: FunnelProps): void {
+  try {
+    const clarity: unknown = typeof window === "undefined" ? undefined : Reflect.get(window, "clarity");
+    if (typeof clarity !== "function") return;
+    for (const call of clarityFunnelCommands(name, props)) (clarity as (...a: unknown[]) => void)(...call);
+  } catch {
+    /* same as above: telemetry never breaks the page */
   }
 }
 

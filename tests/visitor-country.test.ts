@@ -57,6 +57,22 @@ describe("readCountry", () => {
       expect(readCountry(new Headers({ "cf-ipcountry": code }), onCloudflare)).toBeNull();
     }
   });
+
+  // AWS (CloudFront in front of Lambda): CloudFront sets CloudFront-Viewer-Country and overwrites
+  // one a visitor sends. HOST_PLATFORM=aws is a Lambda setting, not settable by a visitor.
+  const onAws = { HOST_PLATFORM: "aws" };
+  const all = new Headers({ "cloudfront-viewer-country": "SA", "cf-ipcountry": "AE", "x-vercel-ip-country": "IN" });
+
+  it("on AWS reads CloudFront-Viewer-Country and ignores the other hosts' headers", () => {
+    expect(readCountry(all, onAws)).toBe("SA");
+    expect(readCountry(new Headers({ "CloudFront-Viewer-Country": " us " }), onAws)).toBe("US");
+    expect(readCountry(new Headers({ "x-vercel-ip-country": "IN", "cf-ipcountry": "AE" }), onAws)).toBeNull();
+  });
+
+  it("off AWS ignores a CloudFront-Viewer-Country a visitor sent", () => {
+    expect(readCountry(new Headers({ "cloudfront-viewer-country": "SA" }), {})).toBeNull();
+    expect(readCountry(new Headers({ "cloudfront-viewer-country": "SA" }), onCloudflare)).toBeNull();
+  });
 });
 
 describe("withCountry", () => {
