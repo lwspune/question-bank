@@ -12,7 +12,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { METHOD_NOTE_OPENINGS, hasMethodNote, splitMethodNotes } from "@/lib/questions/methodNotes";
+import { METHOD_NOTE_OPENINGS, chapterVoiceHits, hasMethodNote, splitMethodNotes } from "@/lib/questions/methodNotes";
 
 const NOTES = [
   "[Answer worked out by PYQ Vault: MSTA has not published a key for this paper. Two independent solutions agreed.]",
@@ -95,4 +95,80 @@ describe("no script writes a method note into a solution", () => {
       );
     expect(hits).toEqual([]);
   }, 180_000);
+});
+
+/**
+ * Chapter voice (owner, 2026-12-03): a solution that talks ABOUT the textbook
+ * instead of answering ("(p13)", "the chapter does not mention X", "a short note
+ * cannot be written from this lesson") tells a student how the answer was
+ * sourced, not the answer. ~260 MH textbook rows shipped like this.
+ */
+const VOICE_FLAGGED: [string, string][] = [
+  ["a page citation", 'glucose is oxidized in three steps" (p13). Those three steps'],
+  ["a page range", "the chart (pp. 42-43) lists them"],
+  ["a list of pages", "the main cause of harm (p39, p42)."],
+  ["a printed page in prose", "a box on printed p41, which says"],
+  ["a bare page in prose", "The consequence is given on p20: crossing over occurs"],
+  ["the chapter does not mention", "[Note: the chapter does not mention *Riccia*; it is matched by elimination.]"],
+  ["the textbook never states", "The textbook never states the reason directly."],
+  ["this lesson does not describe", "This chapter does not describe the Chipko Movement."],
+  ["cannot be written from this lesson", "so a short note on it cannot be written from this lesson."],
+  ["the book doesn't", "The book doesn't say why the reading falls."],
+];
+
+const VOICE_LEFT_ALONE: [string, string][] = [
+  ["a textbook-key note", "[Textbook note: the book prints the answer as 2.25 m/s squared; it should read 2.25 m/s.]"],
+  ["a misprint note", "[Note: the question asks for the change in capacitance, but all four options give the new value.]"],
+  ["maths with p and a number", "Put \(p(2) = 0\), so \(p = 2\) (p is a prime)."],
+  ["a plain answer", "**Metaphase.** All chromosomes lie on the equatorial plane."],
+  ["a photosystem name", "Light excites the reaction centre (P680) of photosystem II."],
+  ["a labelled person", "Seat the persons (P1) to (P6) in a row."],
+];
+
+describe("chapterVoiceHits", () => {
+  it.each(VOICE_FLAGGED)("flags %s", (_label, text) => {
+    expect(chapterVoiceHits(text).length).toBeGreaterThan(0);
+  });
+
+  it.each(VOICE_LEFT_ALONE)("leaves %s alone", (_label, text) => {
+    expect(chapterVoiceHits(text)).toEqual([]);
+  });
+
+  it("returns nothing for an empty solution", () => {
+    expect(chapterVoiceHits(null)).toEqual([]);
+  });
+});
+
+/**
+ * Migration 0308 is the same rule in the database. Its patterns are read out of
+ * the SQL and turned into JS regexes (Postgres word edges \m \M -> \b, the
+ * POSIX class [[:space:]] -> \s, a doubled quote -> one; `~*` adds the i flag),
+ * so the CHECK and chapterVoiceHits must agree on every example above.
+ */
+describe("migration 0308 refuses the same chapter voice", () => {
+  const sql = readFileSync("supabase/migrations/0308_no_chapter_voice.sql", "utf8");
+  const checks = [...sql.matchAll(/CHECK \(([\s\S]*?)\n  \);/g)].map((m) =>
+    [...m[1].matchAll(/solution (!~\*?) '((?:[^']|'')*)'/g)].map((p) => ({ op: p[1], src: p[2] }))
+  );
+  const toJs = ({ op, src }: { op: string; src: string }) =>
+    new RegExp(
+      src.replace(/''/g, "'").replace(/\\[mM]/g, "\\b").replace(/\[\[:space:\]\]/g, "\\s"),
+      op === "!~*" ? "i" : ""
+    );
+
+  it("puts the same five patterns on questions and on translations", () => {
+    expect(checks).toHaveLength(2);
+    expect(checks[0]).toHaveLength(5);
+    expect(checks[1]).toEqual(checks[0]);
+    expect(sql).toMatch(/ALTER TABLE public\.questions\s+ADD CONSTRAINT questions_solution_no_chapter_voice/);
+    expect(sql).toMatch(/ALTER TABLE public\.question_translations\s+ADD CONSTRAINT question_translations_solution_no_chapter_voice/);
+  });
+
+  it.each(VOICE_FLAGGED)("refuses %s", (_label, text) => {
+    expect(checks[0].map(toJs).some((re) => re.test(text))).toBe(true);
+  });
+
+  it.each(VOICE_LEFT_ALONE)("lets %s through", (_label, text) => {
+    expect(checks[0].map(toJs).some((re) => re.test(text))).toBe(false);
+  });
 });

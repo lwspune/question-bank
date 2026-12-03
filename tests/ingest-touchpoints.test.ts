@@ -3,7 +3,9 @@ import {
   pilotYearsMissing,
   staleBuilds,
   staleYearRanges,
+  subjectsWithoutTwinPlan,
   textClaims,
+  twinPlansFor,
   uncoveredSources,
 } from "../scripts/lib/ingestTouchpoints";
 
@@ -90,5 +92,50 @@ describe("textClaims: counts and year ranges written into prose", () => {
 describe("staleYearRanges: a range that ends before the newest sitting", () => {
   it("returns only the ranges ending before the given year", () => {
     expect(staleYearRanges("2023-2025 here, 2022-2026 there", 2026).map((r) => r.text)).toEqual(["2023-2025"]);
+  });
+});
+
+describe("twinPlansFor: the exam-twin plans an ingest into this exam leaves work for", () => {
+  const plans = [
+    { file: "nda-physics-sb.json", exam: "NDA", subject: "Physics", boardExams: { X1: "Maharashtra State Board Class 10", XI: "Maharashtra State Board Class 11" } },
+    { file: "nda-maths-cbse.json", exam: "NDA", subject: "Mathematics", boardExams: { XI: "CBSE Class 11", XII: "CBSE Class 12" } },
+    { file: "nda-biology-cbse.json", exam: "NDA", subject: "Biology", boardExams: { X: "CBSE Class 10" } },
+  ];
+
+  it("names every plan whose exam side is this exam", () => {
+    expect(twinPlansFor(plans, "NDA").map((p) => `${p.side}:${p.plan.file}`)).toEqual([
+      "exam:nda-biology-cbse.json",
+      "exam:nda-maths-cbse.json",
+      "exam:nda-physics-sb.json",
+    ]);
+  });
+
+  it("names a plan whose board side is this exam, so a board ingest is caught too", () => {
+    expect(twinPlansFor(plans, "CBSE Class 10").map((p) => `${p.side}:${p.plan.file}`)).toEqual(["board:nda-biology-cbse.json"]);
+  });
+
+  it("names a plan once even when two class keys map to the same board exam", () => {
+    const twice = [{ file: "p.json", exam: "NDA", subject: "Physics", boardExams: { X1: "MH 10", X2: "MH 10" } }];
+    expect(twinPlansFor(twice, "MH 10")).toHaveLength(1);
+  });
+
+  it("returns nothing for an exam no plan names", () => {
+    expect(twinPlansFor(plans, "JEE Mains")).toEqual([]);
+  });
+});
+
+describe("subjectsWithoutTwinPlan: what a twin check cannot cover", () => {
+  const plans = [
+    { file: "a.json", exam: "NDA", subject: "Physics", boardExams: {} },
+    { file: "b.json", exam: "NDA", subject: "Physics", boardExams: {} },
+    { file: "c.json", exam: "CDS", subject: "English", boardExams: {} },
+  ];
+
+  it("lists this exam's subjects that no exam-side plan names, sorted, once each", () => {
+    expect(subjectsWithoutTwinPlan(["Physics", "English", "Geography", "English"], plans, "NDA")).toEqual(["English", "Geography"]);
+  });
+
+  it("does not count another exam's plan for the same subject", () => {
+    expect(subjectsWithoutTwinPlan(["English"], plans, "NDA")).toEqual(["English"]);
   });
 });

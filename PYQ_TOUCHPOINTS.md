@@ -47,7 +47,7 @@ a command (RUN), carries text that goes stale (TEXT), or is checked by nothing (
 | Top 10 PYQs tab, the repeat line, exam circles' Most Asked | read LIVE from the plan order | rebuild the plan (a rebuild re-ranks them) | via the plan |
 | Ebooks (48 live: chapterwise, repeats, papers, pyq; 17,211 questions frozen in PDFs) | `ebooks` + PDFs in the `ebooks` bucket | `npm run ebooks:build -- --book=<slug> --apply` | GAP |
 | /books curation | `book_questions` | `npx tsx scripts/books/sync.ts --book=<slug> --apply` (only adds) | `books-registry` (taxonomy names only) |
-| Exam twins ("Asked in NDA") | `exam_twins` | `npm run twins:pending`, runbook `scripts/cross-exam/README.md` | GAP |
+| Exam twins ("Asked in NDA") | `exam_twins` | `ingest:touchpoints` lists the runs with questions not yet compared (exam side or board side) and the subjects no plan covers; `npm run twins:pending` = every plan; runbook `scripts/cross-exam/README.md` | Probe (since 2026-12-03); the comparisons are read by hand |
 | Guide trend matrices | `src/app/guide/*/_data/matrix.generated.ts` | `mhtcet:matrix`, `cds:matrix`, `jee:matrix` (`-- --check` = drift) | GAP (deliberately not in prepush) |
 | Question pages pilot | `entry(exam, year)` list in `src/lib/questionPages/pilot.ts` | add the new year by hand if it should get pages; then IndexNow | GAP |
 | Learn links to bank chapters | `src/lib/learn/bankLinks.generated.ts` | `learn:links` (taxonomy changes) | `learn-v-links-live` (daily) |
@@ -118,7 +118,7 @@ behind the bank, notes intro counts, registry flags vs the bank, books and Learn
 taxonomy, guide drill targets, three blog posts' numbers, the visuals gate, the exam calendar.
 
 Does NOT catch (the GAP rows above): a new paper with no mock or chapter test, /question-papers,
-ebooks, twins, guide matrices, question pages coverage, board revision sheets,
+ebooks, twins (`ingest:touchpoints` lists them), guide matrices, question pages coverage, board revision sheets,
 most blog posts, exam pages and OG text, V's facts, docs, and anything a REWORDED question
 makes wrong.
 
@@ -126,7 +126,10 @@ makes wrong.
 
 0. `npm run ingest:touchpoints -- --exam=<slug> [--with-private]` from the main checkout: the
    GAP rows for that exam in one read (sittings no mock or paper carries, plans behind, ebooks
-   built before the newest question, pilot years, blog and V year ranges, the exam's commands).
+   built before the newest question, pilot years, blog and V year ranges, exam-twin runs with new
+   questions to compare and subjects no twin plan covers, the exam's commands). Every run it lists
+   under EXAM TWINS is redone with its printed `prep.ts` command (owner, 2026-12-03: a new NDA
+   paper always goes through twin finding).
    `--with-private` counts committed-but-unpublished rows, so run it BEFORE publishing to plan
    the follow-up. Triage: a held sitting shows as "not carried" on purpose.
 1. Section 1 steps 1-9.
