@@ -177,7 +177,7 @@ export type ClientEvent =
       points: number;
       cleared: boolean;
     }
-  | { kind: "play_round"; game: "number_rain"; world: number; score: number; blasts: number; missed: number }
+  | { kind: "play_round"; game: "number_rain"; start: number; world: number; score: number; blasts: number; missed: number }
   | { kind: "play_round"; game: "word_groups"; puzzle: number; won: boolean; mistakes: number }
   | { kind: "play_round"; game: "launch"; level: number; hit: boolean; shots: number }
   | { kind: "play_round"; game: "element_hunt"; world: number; score: number; right: number; wrong: number }

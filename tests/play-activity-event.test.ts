@@ -81,9 +81,15 @@ describe("play_round for the arcade games (2026-11-18)", () => {
       ok: true,
       value: { kind: "play_round", metadata: { game: "number_rain", world: 3, score: 420, blasts: 30, missed: 3 } },
     });
-    for (const bad of [{ world: 9 }, { score: -1 }, { missed: 4 }, { blasts: 1.5 }, { extra: 1 }]) {
+    for (const bad of [{ world: 9 }, { score: -1 }, { missed: 100 }, { blasts: 1.5 }, { extra: 1 }, { start: 0 }, { start: 4 }]) {
       expect(parse({ game: "number_rain", world: 3, score: 420, blasts: 30, missed: 3, ...bad }).ok, JSON.stringify(bad)).toBe(false);
     }
+  });
+
+  it("records a Number Rain round that carried on into later worlds (2026-12-03): start world, more than 3 missed", () => {
+    // 5 lives in world 1, hearts and a second chance: a round can now miss more than 3 sums.
+    const round = { game: "number_rain", start: 1, world: 3, score: 900, blasts: 80, missed: 7 };
+    expect(parse(round)).toEqual({ ok: true, value: { kind: "play_round", metadata: round } });
   });
 
   it("records Word Groups, Launch, Element Hunt and Pin It within what a game can reach", () => {

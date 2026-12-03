@@ -663,10 +663,19 @@ const PLACE_PACK_IDS = new Set(PLACE_PACKS.map((p) => p.id));
  * game can produce; anything else, or an extra field, is refused. Ceilings
  * are generous (a game has no clock limit) but finite.
  */
-const ARCADE: Record<string, { keys: string[]; check: (r: Record<string, unknown>) => boolean }> = {
+const ARCADE: Record<string, { keys: string[]; optional?: string[]; check: (r: Record<string, unknown>) => boolean }> = {
   number_rain: {
+    // 2026-12-03: `start` = the world the round began in (the rain carries on
+    // into the world it opens); 5 lives in world 1, hearts and a second chance
+    // let a round miss more than 3 sums.
     keys: ["world", "score", "blasts", "missed"],
-    check: (r) => levelById(r.world) !== undefined && isCount(r.score, 100_000) && isCount(r.blasts, 5000) && isCount(r.missed, 3),
+    optional: ["start"],
+    check: (r) =>
+      levelById(r.world) !== undefined &&
+      (r.start === undefined || (levelById(r.start) !== undefined && (r.start as number) <= (r.world as number))) &&
+      isCount(r.score, 100_000) &&
+      isCount(r.blasts, 5000) &&
+      isCount(r.missed, 99),
   },
   word_groups: {
     keys: ["puzzle", "won", "mistakes"],
@@ -690,10 +699,11 @@ const ARCADE: Record<string, { keys: string[]; check: (r: Record<string, unknown
 function parseArcadeGame(raw: Record<string, unknown>): ParseClientEventResult {
   const spec = typeof raw.game === "string" ? ARCADE[raw.game] : undefined;
   if (!spec) return { ok: false, error: "Unknown game." };
-  const allowed = new Set(["kind", "game", ...spec.keys]);
+  const allowed = new Set(["kind", "game", ...spec.keys, ...(spec.optional ?? [])]);
   if (Object.keys(raw).some((k) => !allowed.has(k))) return { ok: false, error: "Unknown field on a play round." };
   if (!spec.check(raw)) return { ok: false, error: "Invalid play round." };
   const metadata: Record<string, unknown> = { game: raw.game };
+  for (const k of spec.optional ?? []) if (raw[k] !== undefined) metadata[k] = raw[k];
   for (const k of spec.keys) metadata[k] = raw[k];
   return { ok: true, value: { kind: "play_round", metadata } };
 }

@@ -160,6 +160,11 @@
 .pa-meteor-near { border-color: var(--pa-coral); box-shadow: 0 0 20px var(--pa-coral); }
 .pa-meteor-gold { color: var(--pa-mango-ink); background: var(--pa-mango); border-color: #fff4; box-shadow: 0 0 18px var(--pa-mango); }
 .pa-meteor-gold::before { background: linear-gradient(to top, #ffb238aa, #ffb23800); }
+/* 2026-12-03: a heart gives a life back. Dark ink on coral passes AA (play-arcade-contrast). */
+.pa-meteor-heart { color: #2a0710; background: var(--pa-coral); border-color: #fff6; box-shadow: 0 0 0 3px #ff6b8055, 0 0 20px var(--pa-coral); }
+.pa-meteor-heart::before { background: linear-gradient(to top, #ff6b80aa, #ff6b8000); }
+/* The second chance: covers the sky, leaves the keypad free. */
+.pa-rescue { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1rem; text-align: center; background: #140f33e8; }
 .pa-city { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: flex-end; gap: 10px; padding: 0 12px; }
 .pa-bld { flex: 1; border-radius: 6px 6px 0 0; background-color: #2f2582; background-image: radial-gradient(circle, #ffd27a 1.6px, transparent 2px); background-size: 12px 12px; background-position: 4px 6px; border-top: 3px solid var(--pa-sky); transition: height 0.35s, filter 0.35s; }
 .pa-bld-down { height: 10px !important; filter: grayscale(1) brightness(0.55); border-top-color: var(--pa-coral); background-image: none; }
