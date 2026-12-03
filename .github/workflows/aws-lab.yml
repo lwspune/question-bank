@@ -14,6 +14,9 @@ name: AWS lab
 on:
   push:
     branches: [lab/aws]
+    # A push that only asks for a production build (aws-prod.yml) must not also build the lab:
+    # two builds back to back would read the production database twice.
+    paths-ignore: [".github/aws-prod-build"]
   workflow_dispatch:
     inputs:
       from_run:
