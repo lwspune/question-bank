@@ -6,7 +6,7 @@
  *   layout and data shape once, so a render bug in the shared page fails the
  *   build. Why: on 2026-10-04 two back-to-back local builds took the production
  *   database down; the notes subtopic pages were the bulk of each build's queries.
- * - `hot` (a Vercel build, since 2026-11-05): the first subtopic of each chapter
+ * - `hot` (a hosted build: Vercel's, or `HOSTED_BUILD=1` on AWS/Cloudflare, since 2026-11-05): the first subtopic of each chapter
  *   plus every subtopic read 2+ times in the measured window
  *   (src/lib/seo/prerenderHotPaths.ts; TECH_DEBT_SPEC.md 2.3, owner decision D2 c).
  *   923 of 2,314 pages. The rest render on their first visit (~2-2.6 s for that
@@ -21,7 +21,7 @@ export type NotesPrerenderMode = "sample" | "hot" | "all";
 
 export function notesPrerenderMode(env: Record<string, string | undefined> = process.env): NotesPrerenderMode {
   if (env.NOTES_FULL_PRERENDER === "1" || env.PRERENDER_ALL === "1") return "all";
-  return env.VERCEL ? "hot" : "sample";
+  return env.VERCEL || env.HOSTED_BUILD ? "hot" : "sample";
 }
 
 /** `chapterKey` is `<subjectRoute>/<chapterSlug>`, the hot list's prefix. */
