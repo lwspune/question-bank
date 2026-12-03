@@ -28,6 +28,8 @@ import {
 } from "@/lib/drill/query";
 import { attachRefs, dueQuestions, scopeToChapter, selectDrill, weakChapters, DRILL_SIZE } from "@/lib/drill/select";
 import { fillUnseen } from "@/lib/drill/compose";
+import { composeDailySet } from "@/lib/drill/fill";
+import { checkBacksDue, fixesSummary } from "@/lib/drill/recheck";
 
 const LIMIT = Number(process.argv[2] ?? 8);
 
@@ -81,6 +83,29 @@ async function main() {
     }
     for (const q of questions) {
       console.log(`     ${q.chapter} · ${q.subtopic}  (${q.options.length} options)`);
+    }
+
+    // Check-backs (2026-12-03, lib/drill/recheck): a fix due a check is never a
+    // waiting mistake, the card's counts add up, and a check never pushes a
+    // waiting mistake out of the set.
+    const checks = checkBacksDue(events, now);
+    const fixes = fixesSummary(events, now);
+    console.log(
+      `     fixes: fixed=${fixes.fixed} held=${fixes.held} slipped=${fixes.slipped} notChecked=${fixes.notChecked} dueNow=${fixes.dueNow} checkBacks=${checks.length}`
+    );
+    const dueIds = new Set(due.map((d) => d.questionId));
+    if (checks.some((c) => dueIds.has(c.questionId))) {
+      console.error("  !! a check-back is also a waiting mistake");
+      process.exitCode = 1;
+    }
+    if (fixes.fixed !== fixes.held + fixes.slipped + fixes.notChecked || fixes.dueNow !== checks.length || fixes.slipped > due.length) {
+      console.error("  !! the Your fixes counts do not add up");
+      process.exitCode = 1;
+    }
+    const set = composeDailySet(picked, fresh, DRILL_SIZE, checks.map((c) => c.questionId));
+    if (set.filter((x) => x.origin === "due").length !== Math.min(picked.length, DRILL_SIZE)) {
+      console.error("  !! a check-back pushed a waiting mistake out of the set");
+      process.exitCode = 1;
     }
 
     // /me's Weak spots (2026-11-06): each row names its chapter and where it

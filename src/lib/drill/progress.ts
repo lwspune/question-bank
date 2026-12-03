@@ -12,21 +12,34 @@ import type { QuestionState } from "./select";
 import { crowdMessage, type CrowdTier } from "@/lib/celebrate/crowd";
 import { milestoneMessage } from "@/lib/celebrate/milestones";
 
-export type AnswerProgress = "wrong" | "fixed" | "right";
+/** `held` and `slipped` (2026-12-03) are answers to a question that was
+ *  ALREADY fixed: a check-back (lib/drill/recheck). */
+export type AnswerProgress = "wrong" | "fixed" | "right" | "held" | "slipped";
 
 /**
  * A right answer is "fixed" only when the log, read back after the write, says
  * so. A lost write leaves the question due, and the student is told "right":
  * the drill never claims a fix it did not record.
  */
-export function answerProgress(input: { correct: boolean; stateAfter: QuestionState }): AnswerProgress {
+export function answerProgress(input: {
+  correct: boolean;
+  stateAfter: QuestionState;
+  /** Where the question stood before this answer, when the caller read it. */
+  stateBefore?: QuestionState;
+}): AnswerProgress {
+  if (input.stateBefore === "retired") return input.correct ? "held" : "slipped";
   if (!input.correct) return "wrong";
   return input.stateAfter === "retired" ? "fixed" : "right";
 }
 
-/** The line under the options once the answer is in. */
-export function progressLine(p: AnswerProgress): string {
+/** The line under the options once the answer is in. `age` is how long ago a
+ *  check-back was fixed ("3 weeks"), when the drill served it as one. */
+export function progressLine(p: AnswerProgress, opts: { age?: string } = {}): string {
   switch (p) {
+    case "held":
+      return opts.age ? `It held. Still fixed after ${opts.age}.` : "It held. Still fixed.";
+    case "slipped":
+      return "It slipped. It's back on your list.";
     case "fixed":
       return "Fixed: it's off your list. Miss it again and it comes back.";
     case "right":

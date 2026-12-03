@@ -409,6 +409,10 @@ async function main() {
         // Read by hand: download-box offers shown, passes paid by scope and takings per student (migration 0303).
         line = "by hand: scripts/billing/download-pass-readout.sql";
         break;
+      case "fix-checks":
+        // Read by hand: drill answers with metadata.check (held/slipped) and drill completion within 2 hours.
+        line = "by hand: scripts/drill/fix-checks-readout.sql";
+        break;
       case "practice-trial":
         // Read by hand: offers, activations and purchases after the 7-day trial (migration 0273).
         line = "by hand: scripts/billing/practice-trial-readout.sql";

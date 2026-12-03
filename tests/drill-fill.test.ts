@@ -82,3 +82,30 @@ describe("composeDailySet", () => {
     expect(set.map((s) => s.questionId)).toEqual(["x", "y"]);
   });
 });
+
+describe("composeDailySet with check-backs (2026-12-03)", () => {
+  it("puts check-backs after the waiting mistakes and before new questions", () => {
+    const set = composeDailySet([due("d1")], ["n1", "n2", "n3"], 5, ["c1", "c2"]);
+    expect(set.map((s) => s.questionId)).toEqual(["d1", "c1", "c2", "n1", "n2"]);
+    expect(set.map((s) => s.origin)).toEqual(["due", "check", "check", "new", "new"]);
+  });
+
+  it("never pushes out a waiting mistake: a full set of waiting ones takes no check-back", () => {
+    const set = composeDailySet(["a", "b", "c", "d", "e"].map(due), [], 5, ["c1"]);
+    expect(set.every((s) => s.origin === "due")).toBe(true);
+  });
+
+  it("takes at most two check-backs in a set, however many are offered", () => {
+    const set = composeDailySet([], ["n1", "n2", "n3"], 5, ["c1", "c2", "c3", "c4"]);
+    expect(set.map((s) => s.origin)).toEqual(["check", "check", "new", "new", "new"]);
+  });
+
+  it("with no new questions to fill, the set is just shorter, never more check-backs", () => {
+    expect(composeDailySet([], [], 5, ["c1", "c2", "c3"]).map((s) => s.questionId)).toEqual(["c1", "c2"]);
+  });
+
+  it("never serves the same question twice across the three lists", () => {
+    const set = composeDailySet([due("x")], ["x", "y"], 5, ["x", "z"]);
+    expect(set.map((s) => s.questionId)).toEqual(["x", "z", "y"]);
+  });
+});

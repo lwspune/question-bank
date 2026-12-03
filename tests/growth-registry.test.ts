@@ -85,6 +85,7 @@ describe("EXPERIMENTS", () => {
       "enem-interest",
       "exam-guess-card",
       "exam-rooms",
+      "fix-checks",
       "fix-points",
       "flashcards",
       "formula-pages",

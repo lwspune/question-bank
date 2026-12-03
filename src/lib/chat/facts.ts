@@ -14,6 +14,7 @@ import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
+import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
 import type { VPageContext } from "./pageContext";
 import { GUIDE_CATALOG } from "@/lib/guide/guideCatalog";
@@ -243,7 +244,7 @@ export const NAV_FACTS: readonly string[] = [
   "/start: how PYQ Vault works: sit a real past paper, fix what you missed five questions at a time, and watch your chapter map fill.",
   "/blog: exam news, dates and paper analysis; every date links to the official notice.",
   "/results: PYQ Vault students who cleared their exams, shown with their permission.",
-  "/drill: practise the questions you got wrong (needs a free account).",
+  `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
   "/saved: the questions a student saved to come back to (needs a free account).",
   "/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account).",
@@ -275,7 +276,7 @@ export const NAV_FACTS: readonly string[] = [
  */
 export const INTL_NAV_FACTS: readonly string[] = [
   "/browse: filter and preview the question bank by exam, subject, chapter and year (free, no account needed).",
-  "/drill: practise the questions you got wrong (needs a free account).",
+  `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
   "/saved: the questions a student saved to come back to (needs a free account).",
   "/me/map: a student's own progress: results, chapter by chapter, and what to work on (needs a free account).",
