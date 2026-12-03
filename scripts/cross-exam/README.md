@@ -168,6 +168,24 @@ Read alone by the main session (owner, 2026-12-03: no agents): `prep.ts --single
 `-a` folder, the session writes its verdicts as that pass's drafts, and `settle.ts --single`
 accepts its firm pairs and lists its "unsure" ones for a second look.
 
+Added for Chemistry and Biology (NDA against MH Class 9 Science and Technology, 2026-12-03; pilots
+Acids, Bases and Salts and plant and animal tissues). Nearly all NDA Chemistry and Biology is
+one-fact questions, so the Physics reading carries over, with these settled by the pilots:
+- **exact**: the board answer states the NDA answer, even when the board asks for more (a table of
+  acids by basicity whose tribasic row is phosphoric acid, against "which is a tribasic acid?"; a
+  table of hormones whose thyroid row says thyroxine controls metabolism). Check the board
+  ANSWER in the data file before calling it exact: the evidence shows only the question.
+- **numbers** is rare: NDA asks almost no Class 9 sums. The two found are molar mass and mass of
+  n moles (Measurement of Matter). The Class 9 concentration and pH sums have no NDA twin.
+- **similar**: the board answer carries the fact as one line of a longer note or a reason in an
+  odd-one-out, or answers one statement of an NDA set. An odd-one-out whose justification names
+  the fact (no water of crystallisation in common salt) is similar, not exact: its task is
+  sorting.
+- **NDA files facts under other chapters than the board does.** Lime water sits under Chemical
+  Reactions, hard water under Hydrogen and Water, radioactive isotopes under Atomic Structure,
+  and biogas under both Chemistry in Everyday Life and Biology's Ecology. Read the NDA chapter
+  list for each board chapter's facts before fixing a run's targets, not the chapter names.
+
 ### E. What this does not cover
 
 - **A question whose wording is corrected after a run.** Its pairs were judged on the old text and
@@ -339,3 +357,40 @@ simple circuits, but not buoyancy and relative density (0/16; MH teaches it in C
 questions about everyday objects, or evaporation and boiling; the
 human eye (taught in CBSE Class 10, already in the bank, not yet run), and static charge and
 lightning (Class 8). Scientists, acronyms and astronomy have no board chapter at all.
+
+### NDA Chemistry against MH Class 9 (plan `pairs/nda-chemistry-sb.json`, 2026-12-03)
+
+MH State Board Class 9 Science and Technology only; Classes 10-12 and NCERT not run yet. Matched by
+chapter and subtopic name (see the plan's note); read by the main session alone, no agents
+(owner); Acids, Bases and Salts first as the pilot.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-chemistry-acids-2026-12-03` | Acids, Bases and Salts, Chemical Reactions | IX Acids, Bases and Salts | 13 (3 exact, 0 numbers, 10 similar) | 11 | 11 (3 exact or numbers) |
+| `nda-chemistry-matter-2026-12-03` | Mole Concept, Atomic Structure, Chemical Bonding | IX Measurement of Matter | 7 (1 exact, 2 numbers, 4 similar) | 7 | 6 (3 exact or numbers) |
+| `nda-chemistry-carbon-2026-12-03` (+ `-2`) | Carbon and Its Compounds, Industrial and Applied Chemistry, Chemical Reactions; Chemistry in Everyday Life in `-2` | IX Carbon: An Important Element | 19 (3 exact, 0 numbers, 16 similar) | 11 | 17 (3 exact or numbers) |
+| `nda-chemistry-substances-2026-12-03` | Chemistry in Everyday Life, Industrial and Applied Chemistry, Acids, Bases and Salts, Carbon and Its Compounds, Hydrogen and Water, Atomic Structure | IX Substances in Common Use | 17 (4 exact, 0 numbers, 13 similar) | 10 | 13 (2 exact or numbers) |
+
+**NDA Chemistry (2026-12-03):** 56 pairs (11 exact, 2 numbers, 43 similar); 47 of NDA's 277
+PUBLIC Chemistry questions (17%) have a Class 9 twin. Class 9 does not reach redox and oxidation
+numbers, reaction types, isoelectronic species, cement, glass, paints or fertilisers: those are
+for the Class 10-12 runs.
+
+### NDA Biology against MH Class 9 (plan `pairs/nda-biology-sb.json`, 2026-12-03)
+
+Same scope and method; plant and animal tissues first as the pilot.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-biology-tissues-2026-12-03` | Plant Biology, Human Physiology | IX Introduction to Biotechnology | 12 (3 exact, 0 numbers, 9 similar) | 9 | 11 (3 exact or numbers) |
+| `nda-biology-life-processes-2026-12-03` | Human Physiology, Plant Biology | IX Life Processes in Living Organisms | 9 (3 exact, 0 numbers, 6 similar) | 5 | 9 (3 exact or numbers) |
+| `nda-biology-heredity-2026-12-03` | Genetics and Evolution, Cell Biology, Reproduction | IX Heredity and Variation | 4 (2 exact, 0 numbers, 2 similar) | 3 | 4 (2 exact or numbers) |
+| `nda-biology-microbes-2026-12-03` | Microbiology and Disease, Biochemistry, Biodiversity and Classification | IX Useful and Harmful Microbes | 6 (3 exact, 0 numbers, 3 similar) | 5 | 6 (3 exact or numbers) |
+| `nda-biology-classification-2026-12-03` | Biodiversity and Classification, Plant Biology, Reproduction | IX Classification of Plants | 4 (1 exact, 0 numbers, 3 similar) | 3 | 4 (1 exact or numbers) |
+| `nda-biology-ecology-2026-12-03` | Ecology and Environment | IX Energy Flow in an Ecosystem, Environmental Management, Carbon: An Important Element | 4 (1 exact, 0 numbers, 3 similar) | 3 | 3 (1 exact or numbers) |
+
+**NDA Biology (2026-12-03):** 39 pairs (13 exact, 26 similar); 37 of NDA's 199 PUBLIC Biology
+questions (19%) have a Class 9 twin. Class 9 has no cell organelles, digestion, vitamins, blood
+and circulation, respiration volumes, the eye, photosynthesis or flower reproduction, which hold
+most of NDA Biology: those are Class 10-11 (or CBSE Class 9) runs. Its genetic-disorder and
+Mendel questions have no NDA twin.

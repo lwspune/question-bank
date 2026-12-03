@@ -1,0 +1,33 @@
+{
+  "note": "NDA Chemistry chapters -> the MH State Board chapters that teach them. Class 9 only for now (MH State Board Class 9 Science and Technology, ingested 2026-12-03), matched by chapter and subtopic name: Acids, Bases and Salts to NDA Acids, Bases and Salts plus Chemical Reactions (electrolysis, neutralisation); Measurement of Matter to Mole Concept, Atomic Structure (valency, atomicity) and Chemical Bonding (valency, formulae); Carbon: An Important Element to Carbon and Its Compounds, Industrial and Applied Chemistry (fuels, gases) Chemical Reactions (lime water, combustion) and Chemistry in Everyday Life (biogas, fuels; added as run -2); Substances in Common Use to Chemistry in Everyday Life, Industrial and Applied Chemistry, Acids, Bases and Salts (common salts) Carbon and Its Compounds (soaps and detergents), Hydrogen and Water (hard water) and Atomic Structure (radioactive isotopes). Classes 10-12 and NCERT not run yet. Read by the main session alone, one pass, no agents (owner, 2026-12-03); Acids first as the pilot. Run name = <slug>-<settled date>.",
+  "exam": "NDA",
+  "subject": "Chemistry",
+  "boardExams": {
+    "IX": "Maharashtra State Board Class 9"
+  },
+  "boardSubjects": {
+    "IX": "Science and Technology"
+  },
+  "runs": [
+    {
+      "slug": "nda-chemistry-acids",
+      "targets": ["Acids, Bases and Salts", "Chemical Reactions"],
+      "board": ["IX|Acids, Bases and Salts"]
+    },
+    {
+      "slug": "nda-chemistry-matter",
+      "targets": ["Mole Concept and Stoichiometry", "Atomic Structure and Periodic Classification", "Chemical Bonding"],
+      "board": ["IX|Measurement of Matter"]
+    },
+    {
+      "slug": "nda-chemistry-carbon",
+      "targets": ["Carbon and Its Compounds", "Industrial and Applied Chemistry", "Chemical Reactions", "Chemistry in Everyday Life"],
+      "board": ["IX|Carbon: An Important Element"]
+    },
+    {
+      "slug": "nda-chemistry-substances",
+      "targets": ["Chemistry in Everyday Life", "Industrial and Applied Chemistry", "Acids, Bases and Salts", "Carbon and Its Compounds", "Hydrogen and Water", "Atomic Structure and Periodic Classification"],
+      "board": ["IX|Substances in Common Use"]
+    }
+  ]
+}
