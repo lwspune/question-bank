@@ -36,6 +36,10 @@ const FORWARD_HOST_CODE = `function handler(event) {
 
 const FUNCTION_NAME = "pyqvault-lab-server";
 
+// One shared cache beside the server (Mumbai). Without it a page's first visit at each US edge
+// went to the server itself over a fresh connection: 716-847 ms (lab 12-03).
+const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
+
 /**
  * @param {{ output: any, codeMode: "zip" | "image" }} input
  */
@@ -229,12 +233,14 @@ export function buildTemplate({ output, codeMode }) {
                 OriginPath: "/_assets",
                 S3OriginConfig: { OriginAccessIdentity: "" },
                 OriginAccessControlId: { "Fn::GetAtt": ["AssetsAccess", "Id"] },
+                OriginShield: ORIGIN_SHIELD,
               },
               {
                 Id: "server",
                 // https://<id>.lambda-url.<region>.on.aws/ -> <id>.lambda-url.<region>.on.aws
                 DomainName: { "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] }] }] },
                 CustomOriginConfig: { OriginProtocolPolicy: "https-only", OriginSSLProtocols: ["TLSv1.2"], OriginReadTimeout: 30 },
+                OriginShield: ORIGIN_SHIELD,
               },
             ],
             DefaultCacheBehavior: serverBehavior(null),

@@ -181,6 +181,21 @@ jobs:
           aws-region: ap-south-1
           role-session-name: aws-lab-${{ github.run_id }}
 
+      # A new account's Lambda limit can be 10 requests at once (this one is). Crawlers alone need
+      # far more, so ask for AWS's default of 1,000 once; later runs only print where it stands.
+      - name: Lambda concurrency (ask for 1,000 once)
+        continue-on-error: true
+        run: |
+          now=$(aws service-quotas get-service-quota --service-code lambda --quota-code L-B99A9384 --query 'Quota.Value' --output text)
+          echo "Lambda concurrent executions now: $now"
+          open=$(aws service-quotas list-requested-service-quota-change-history-by-quota --service-code lambda --quota-code L-B99A9384 \
+            --query "RequestedQuotas[?Status=='PENDING' || Status=='CASE_OPENED'].[Id,DesiredValue,Status]" --output text)
+          if [ "${now%.*}" -ge 1000 ]; then echo "already 1,000 or more"
+          elif [ -n "$open" ]; then echo "request already open: $open"
+          else aws service-quotas request-service-quota-increase --service-code lambda --quota-code L-B99A9384 --desired-value 1000 \
+                 --query 'RequestedQuota.[Id,DesiredValue,Status]' --output text
+          fi | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Deploy to the lab
         timeout-minutes: 40
         env:

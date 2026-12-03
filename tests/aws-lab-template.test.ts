@@ -110,6 +110,14 @@ describe("AWS lab CloudFormation template", () => {
     expect(Object.keys(env)).not.toContain("HOST_PLATFORM");
   });
 
+  // Lab 12-03: a page's first visit at a US edge took 716-847 ms (Vercel 49-334): every US edge
+  // opened its own connection to the server in Mumbai. Origin Shield puts one shared cache beside
+  // the server, so a US edge's miss is usually a hit there, over a kept-open connection.
+  it("puts Origin Shield in Mumbai in front of the server and the static files", () => {
+    const origins = dist(buildTemplate(base)).Origins;
+    for (const o of origins) expect(o.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
+  });
+
   it("caps the server's logs at 7 days", () => {
     const r = buildTemplate(base).Resources;
     expect(r.ServerLogs.Properties.RetentionInDays).toBe(7);
