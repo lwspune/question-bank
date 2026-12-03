@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -19,20 +19,41 @@ const WARNING = "SHARED folder";
 let root: string;
 let repo: string;
 
+/**
+ * This file runs inside the pre-push gate, i.e. inside a git HOOK, and a hook started from a
+ * linked worktree exports GIT_DIR (+ GIT_INDEX_FILE etc.). Passed through, `git init <tmp>`
+ * re-initialised the SHARED repo as bare and `git config core.hooksPath` wrote this worktree's
+ * absolute .githooks into it: every checkout broke (2026-11-25, 2026-12-03). So every git call
+ * here gets an environment with no GIT_* variable.
+ */
+export function gitFreeEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return Object.fromEntries(Object.entries(env).filter(([k]) => !k.startsWith("GIT_"))) as NodeJS.ProcessEnv;
+}
+
 function git(cwd: string, args: string[]) {
   const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@test.local", ...args], {
     cwd,
     encoding: "utf8",
-    env: { ...process.env, CI: "" },
+    env: { ...gitFreeEnv(process.env), CI: "" },
   });
   if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${r.stderr}`);
   return r.stderr;
 }
 
+// Stand-in for the repository a hook would name: if anything below leaks into GIT_DIR, it lands
+// here, and the last test sees it.
+const hookRoot = mkdtempSync(path.join(tmpdir(), "post-checkout-hookenv-"));
+execFileSync("git", ["init", "-q", hookRoot], { env: gitFreeEnv(process.env) });
+const hookGitDir = path.join(hookRoot, ".git");
+const hookConfigBefore = readFileSync(path.join(hookGitDir, "config"), "utf8");
+const savedEnv = { GIT_DIR: process.env.GIT_DIR, GIT_INDEX_FILE: process.env.GIT_INDEX_FILE };
+process.env.GIT_DIR = hookGitDir;
+process.env.GIT_INDEX_FILE = path.join(hookGitDir, "index");
+
 beforeAll(() => {
   root = mkdtempSync(path.join(tmpdir(), "post-checkout-"));
   repo = path.join(root, "repo");
-  execFileSync("git", ["init", "-q", "-b", "main", repo]);
+  execFileSync("git", ["init", "-q", "-b", "main", repo], { env: gitFreeEnv(process.env) });
   git(repo, ["config", "core.hooksPath", HOOKS]);
   writeFileSync(path.join(repo, "a.txt"), "a\n");
   git(repo, ["add", "a.txt"]);
@@ -40,7 +61,12 @@ beforeAll(() => {
 });
 
 afterAll(() => {
+  for (const [k, v] of Object.entries(savedEnv)) {
+    if (v === undefined) delete process.env[k];
+    else process.env[k] = v;
+  }
   rmSync(root, { recursive: true, force: true });
+  rmSync(hookRoot, { recursive: true, force: true });
 });
 
 describe("post-checkout hook", () => {
@@ -68,5 +94,12 @@ describe("post-checkout hook", () => {
 
   it("is quiet for a file checkout", () => {
     expect(git(repo, ["checkout", "-q", "--", "a.txt"])).not.toContain(WARNING);
+  });
+
+  it("never touches the repository a surrounding hook names in GIT_DIR", () => {
+    const after = readFileSync(path.join(hookGitDir, "config"), "utf8");
+    expect(after).toBe(hookConfigBefore);
+    expect(after).not.toMatch(/bare = true/);
+    expect(after).not.toMatch(/hooksPath/);
   });
 });
