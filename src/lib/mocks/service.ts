@@ -582,6 +582,8 @@ export type ReviewItem = {
   marksEarned: number;
   /** Seconds the student spent on it (0 = never opened); the review's time line. */
   timeSpentSecs?: number;
+  /** Flagged "not sure" in the runner (Marks you gave back counts how those did). */
+  isFlagged?: boolean;
   solution: string | null;
   solutionImageUrl: string | null;
   /** Animated solution (0184), already checked; null when there is none. */
@@ -684,6 +686,7 @@ export async function getAttemptReview(
         partial: outcome.partial,
         marksEarned: outcome.marks,
         timeSpentSecs: saved?.timeSpentSecs ?? 0,
+        isFlagged: saved?.isFlagged ?? false,
         solution: c?.solution ?? null,
         solutionImageUrl: c?.solutionImageUrl ?? null,
         solutionVisual: c?.solutionVisual ?? null,

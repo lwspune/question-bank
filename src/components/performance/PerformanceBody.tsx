@@ -65,6 +65,7 @@ export default function PerformanceBody({
   headerAction,
   showExamRow = true,
   trend,
+  answerOrSkip,
 }: {
   perf: Performance;
   nav: LaneNav;
@@ -87,6 +88,8 @@ export default function PerformanceBody({
   /** The marks line for the subject on screen (the student page, 2026-11-10),
    *  shown between the pills and the subject's detail. */
   trend?: ReactNode;
+  /** Answer or skip for the subject on screen (the student page, 2026-12-03). */
+  answerOrSkip?: ReactNode;
 }) {
   const { summary } = perf;
   const examRow = showExamRow && nav.exams.length > 1;
@@ -163,6 +166,7 @@ export default function PerformanceBody({
       )}
 
       {selected && trend}
+      {selected && answerOrSkip}
       {selected && <LaneView lane={selected} links={links} viewer={viewer} />}
     </>
   );

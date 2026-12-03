@@ -39,6 +39,8 @@ import { masteryTile } from "@/lib/performance/masteryMap";
 import { forSite } from "@/lib/sites/siteScope";
 import { getUserAttempts } from "@/lib/mocks/query";
 import { summarizeUserMocks } from "@/lib/mocks/perf";
+import AnswerOrSkipCard from "@/components/performance/AnswerOrSkipCard";
+import { answerOrSkip } from "@/lib/performance/answerOrSkip";
 
 /**
  * A student's own performance diagnosis — the same readout staff have had since
@@ -147,6 +149,24 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
   ]);
   const projectionLocked = showGate ? <ProjectionGate state={access} pass={pass} /> : undefined;
 
+  // Answer or skip (2026-12-03): the subject on screen, penalty papers only.
+  const aos = nav.selected ? answerOrSkip(payload, nav.selected.exam, nav.selected.subject) : null;
+  if (aos) {
+    const seen = surfaceViewedEvent(user.id, "answer_or_skip", now);
+    await logActivityOnce(db, user.id, {
+      ...seen,
+      dedupeKey: `${seen.dedupeKey}:progress`,
+      metadata: {
+        ...seen.metadata,
+        action: "shown",
+        where: "progress",
+        tryMore: aos.tryMore.length,
+        costing: aos.costing.length,
+        quick: aos.quick.length,
+      },
+    });
+  }
+
   const sheets = cardSheetRows(ownSheets, { kind: "self" });
   // The marks line for the subject on screen (2026-11-10): that subject's
   // paper, its last few finished full papers with the same total.
@@ -181,6 +201,11 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
                   trend={trend}
                   className=""
                 />
+              ) : undefined
+            }
+            answerOrSkip={
+              aos && nav.selected ? (
+                <AnswerOrSkipCard data={aos} exam={nav.selected.exam} subject={nav.selected.subject} links={links} />
               ) : undefined
             }
             headerAction={allPapers("bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20")}
