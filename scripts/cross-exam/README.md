@@ -281,3 +281,30 @@ matches (3 re-labelled numbers -> similar), settled the 22 unsure (12 kept, 10 r
 missed pairs. The calibration then added 9 more and moved one numbers -> similar (a matrix that is
 its own inverse). What NDA asks that the board books do not drill: property shortcuts (|adj A|,
 det(kA), cyclic determinants, triangle-trig determinants, counting matrices).
+
+### NDA Physics against the State Board (plan `pairs/nda-physics-sb.json`, 2026-12-03)
+
+MH State Board Class 10 (Science and Technology I and II), Class 11 and Class 12, mapped from the
+syllabus rulings' `stateBoard.coveredBy` plus four chapters added by the owner (see the plan's
+note). Read by the main session alone, one pass, no agents (owner); Optics first as the pilot.
+Class 9 not run: the bank has no Class 9 Science.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-physics-optics-2026-12-03` | Light and Optics | SB XI Optics, SSC X Refraction of Light, Lenses, Reflection of Light | 104 (20 exact, 21 numbers, 63 similar) | 60 | 46 (19 exact or numbers) |
+| `nda-physics-em-spectrum-2026-12-03` | Light and Optics | SB XI Electromagnetic Waves and Communication System | 9 (1 exact, 0 numbers, 8 similar) | 6 | 7 (1 exact or numbers) |
+| `nda-physics-electricity-2026-12-03` | Electricity and Magnetism, Units | SB XI Electric Current, Electrostatics, Magnetism; HSC XII Current Electricity, Electrostatics, Magnetic Fields due to Electric Current, Magnetic Materials, Electromagnetic Induction; SSC X Effects of Electric Current, Current Electricity | 85 (17 exact, 9 numbers, 59 similar) | 64 | 68 (21 exact or numbers) |
+| `nda-physics-mechanics-2026-12-03` | Kinematics, Laws of Motion, Work Energy and Power, Units | SB XI Mathematical Methods, Motion in a Plane, Laws of Motion, Mechanical Properties of Solids; HSC XII Rotational Dynamics | 67 (3 exact, 9 numbers, 55 similar) | 47 | 63 (12 exact or numbers) |
+| `nda-physics-waves-modern-2026-12-03` | Oscillations and Waves, Sound, Modern Physics | SB XI Sound, Electromagnetic Waves; HSC XII Oscillations, Superposition of Waves, Dual Nature, Structure of Atoms and Nuclei | 52 (11 exact, 3 numbers, 38 similar) | 38 | 40 (12 exact or numbers) |
+| `nda-physics-heat-2026-12-03` | Heat and Thermodynamics | SB XI Thermal Properties of Matter; HSC XII Thermodynamics, Kinetic Theory of Gases and Radiation; SSC X Heat | 29 (2 exact, 1 numbers, 26 similar) | 20 | 25 (3 exact or numbers) |
+| `nda-physics-gravitation-2026-12-03` (+ `-2`) | Gravitation, Astronomy, Units | SB XI Gravitation; SSC X Gravitation, Space Missions | 37 (3 exact, 13 numbers, 21 similar) | 34 | 13 (8 exact or numbers) |
+| `nda-physics-fluids-2026-12-03` | Fluid Mechanics and Properties of Matter | HSC XII Mechanical Properties of Fluids | 8 (0 exact, 1 numbers, 7 similar) | 5 | 5 (1 exact or numbers) |
+| `nda-physics-units-2026-12-03` | Units, Measurement and Dimensions | SB XI Units and Measurements | 4 (3 exact, 0 numbers, 1 similar) | 2 | 4 (3 exact or numbers) |
+| `nda-physics-energy-2026-12-03` | Energy Sources | SSC X Towards Green Energy | 1 (0 exact, 0 numbers, 1 similar) | 1 | 1 (0 exact or numbers) |
+
+**NDA Physics, all runs (2026-12-03):** 396 pairs (60 exact, 57 numbers, 279 similar). 271
+of NDA's 473 PUBLIC Physics questions (57%) now have a twin. Where the books stop: NDA asks Class 9
+material the State Board books 10-12 do not drill (buoyancy and relative density 0/16, Newton's
+first law and inertia, the sound frequency bands, evaporation and boiling), plane mirrors and the
+human eye (taught in CBSE Class 10, already in the bank, not yet run), and static charge and
+lightning (Class 8). Scientists, acronyms and astronomy have no board chapter at all.

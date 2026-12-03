@@ -1,5 +1,5 @@
 {
- "note": "NDA Physics chapters -> the MH State Board chapters that teach them. Classes XI/XII from scripts/syllabus/data/phy-nda-rulings.json (stateBoard.coveredBy, rolled up from NDA subtopics to chapters), keeping a board chapter cited by 2+ subtopics or the only one cited, plus XII Rotational Dynamics (circular motion: banking, vertical circle) and, by owner decision 2026-12-03, XII Electromagnetic Induction (transformers, generators: NDA's 'Electrical Devices') and XII Kinetic Theory of Gases and Radiation, which the rulings do not cite. XI Electromagnetic Waves and Communication System is read against Light and Optics too (run nda-physics-em-spectrum): NDA files its EM-spectrum questions (X-ray wavelengths, infrared, properties of EM waves) under Light and Optics. Class X (SSC Science and Technology I and II, no rulings spine) matched by chapter name. Runs that share a board chapter are grouped, so each board question is read once against every NDA chapter it may match. Not run (no board chapter): the Modern Physics subtopics Scientific Acronyms and Scientists and Discoveries. Board chapters not run: XI Semiconductors, XII Semiconductor Devices, XII AC Circuits (no NDA subtopic cites them). Class 9 not run: the bank has no Class 9 Science (owner, 2026-12-03: skip for now). Read by the main session alone, one pass (owner, 2026-12-03: no agents). Run name = <slug>-<settled date>.",
+ "note": "NDA Physics chapters -> the MH State Board chapters that teach them. Classes XI/XII from scripts/syllabus/data/phy-nda-rulings.json (stateBoard.coveredBy, rolled up from NDA subtopics to chapters), keeping a board chapter cited by 2+ subtopics or the only one cited, plus XII Rotational Dynamics (circular motion: banking, vertical circle) and, by owner decision 2026-12-03, XII Electromagnetic Induction (transformers, generators: NDA's 'Electrical Devices') and XII Kinetic Theory of Gases and Radiation, which the rulings do not cite. XI Electromagnetic Waves and Communication System is read against Light and Optics too (run nda-physics-em-spectrum): NDA files its EM-spectrum questions (X-ray wavelengths, infrared, properties of EM waves) under Light and Optics. NDA's Units chapter asks the units of quantities taught in other chapters (G, kWh, dyne, henry, impulse), so it is also a target of the gravitation, mechanics and electricity runs. Class X (SSC Science and Technology I and II, no rulings spine) matched by chapter name. Runs that share a board chapter are grouped, so each board question is read once against every NDA chapter it may match. Not run (no board chapter): the Modern Physics subtopics Scientific Acronyms and Scientists and Discoveries. Board chapters not run: XI Semiconductors, XII Semiconductor Devices, XII AC Circuits (no NDA subtopic cites them). Class 9 not run: the bank has no Class 9 Science (owner, 2026-12-03: skip for now). Read by the main session alone, one pass (owner, 2026-12-03: no agents). Run name = <slug>-<settled date>.",
  "exam": "NDA",
  "subject": "Physics",
  "boardExams": {
@@ -37,7 +37,8 @@
   {
    "slug": "nda-physics-electricity",
    "targets": [
-    "Electricity and Magnetism"
+    "Electricity and Magnetism",
+    "Units, Measurement and Dimensions"
    ],
    "board": [
     "XI|Electric Current Through Conductors",
@@ -57,7 +58,8 @@
    "targets": [
     "Kinematics and Motion",
     "Laws of Motion and Forces",
-    "Work, Energy and Power"
+    "Work, Energy and Power",
+    "Units, Measurement and Dimensions"
    ],
    "board": [
     "XI|Mathematical Methods",
@@ -99,7 +101,8 @@
    "slug": "nda-physics-gravitation",
    "targets": [
     "Gravitation",
-    "Astronomy and Space"
+    "Astronomy and Space",
+    "Units, Measurement and Dimensions"
    ],
    "board": [
     "XI|Gravitation",
