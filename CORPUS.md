@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## MH SSC Class 10 Marathi First Language (`mh-ssc-10`, PUBLIC 2026-12-02)
+
+**Source.** The board's own Marathi first-language papers (code 01, textbook कुमारभारती), March and June/July sittings of 2024, 2025 and 2026: six papers, 80 marks each, Marathi only. No English version exists and none is made: the rows are canonical Marathi, not translations.
+
+**Outcome.** 218 rows PUBLIC, all written answers, chapters = the paper's five sections (गद्य, पद्य, स्थूलवाचन, भाषाभ्यास, उपयोजित लेखन). Transcribed and answered in the main session, never by agents (owner). The board publishes no key, so every answer is ours, written against the textbook (lesson text, glossary meanings for idioms and technical terms). Each paper is on /question-papers (`marathi-first-language-<year>[-june|-july]`). Brief: `scripts/mh-ssc-10/MARATHI_LANGUAGE_BRIEF.md`.
+
+**Traps.** (1) The board repeats questions across sittings word for word (e.g. 'माणसे पेरा। माणुसकी उगवेल', the 2025 yoga ad), so a commit skips the duplicate and the paper page reuses the earlier row; 4 rows are shared this way. (2) The join gate rejects an answer that is mostly Latin letters, which a two-word technical-terms answer can trip: add the Marathi meaning in brackets.
+
 ## SSC CGL (pilot, PRIVATE, 2026-10-16)
 
 **Source.** SSC never posts its papers; the only official copy is a candidate's challenge-module response sheet (one fixed order per shift, key coloured into each option's left cell). AglaSem hosts these printed to PDF, one file per exam day (`C:\Vilas\LWS_Pune\SSC\CGL\`). Every sheet says "for personal use"; the owner decided to ingest (2026-10-16). The 2025 Tier I key is SSC's PROVISIONAL one. Runbook: `scripts/ssc-cgl/README.md`.
