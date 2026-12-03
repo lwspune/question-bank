@@ -82,10 +82,18 @@ if [ -d .open-next/cache ]; then
 fi
 
 echo "== server stack"
-node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json"
-CRON_SECRET=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).CRON_SECRET||"")' "$SETTINGS")
-[ -n "$CRON_SECRET" ] || { echo "::error::CRON_SECRET is not in the settings file"; exit 1; }
+# The cron's bearer: AWS's schedule and AWS's server only have to agree with each other (Vercel Cron
+# keeps its own until the switch), so it is made once and kept, like the origin secret.
+if ! CRON_SECRET=$(aws ssm get-parameter --name /pyqvault-prod/cron-secret --with-decryption --query Parameter.Value --output text 2>/dev/null); then
+  CRON_SECRET=$(openssl rand -hex 32)
+  aws ssm put-parameter --name /pyqvault-prod/cron-secret --type SecureString --value "$CRON_SECRET" >/dev/null
+  echo "made a new cron secret"
+fi
+echo "::add-mask::$CRON_SECRET"
+CS="$CRON_SECRET" node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));s.CRON_SECRET=process.env.CS;fs.writeFileSync(process.argv[1],JSON.stringify(s),{mode:0o600})' "$SETTINGS"
 export BUCKET CODE REVAL INIT ORIGIN_SECRET CRON_SECRET
+# After CRON_SECRET joins the settings: the template takes its parameter names from that file.
+node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json"
 node -e '
   const fs = require("fs");
   fs.writeFileSync(process.argv[1], JSON.stringify({

@@ -187,21 +187,20 @@ jobs:
 
       # ---------- deploy ----------
       # The server's settings: the build's file plus the settings Vercel locks and GitHub must hold.
+      # (CRON_SECRET is made by the deploy; PADDLE_ENV is read by no code, so neither is here.)
       # Kept out of the build (and so out of the saved artifact); a missing one stops the deploy.
       - name: Server settings
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
           GOPOST_LEADS_SECRET: ${{ secrets.GOPOST_LEADS_SECRET }}
           NDA_TRACKER_IMPORT_URL: ${{ secrets.NDA_TRACKER_IMPORT_URL }}
-          PADDLE_ENV: ${{ secrets.PADDLE_ENV }}
           PADDLE_WEBHOOK_SECRET: ${{ secrets.PADDLE_WEBHOOK_SECRET }}
           QUIZ_IMPORT_SECRET: ${{ secrets.QUIZ_IMPORT_SECRET }}
           RAZORPAY_WEBHOOK_SECRET: ${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
         run: |
           node -e '
             const fs = require("fs");
-            const names = ["ANTHROPIC_API_KEY","CRON_SECRET","GOPOST_LEADS_SECRET","NDA_TRACKER_IMPORT_URL","PADDLE_ENV","PADDLE_WEBHOOK_SECRET","QUIZ_IMPORT_SECRET","RAZORPAY_WEBHOOK_SECRET"];
+            const names = ["ANTHROPIC_API_KEY","GOPOST_LEADS_SECRET","NDA_TRACKER_IMPORT_URL","PADDLE_WEBHOOK_SECRET","QUIZ_IMPORT_SECRET","RAZORPAY_WEBHOOK_SECRET"];
             const s = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
             const missing = names.filter((n) => !process.env[n] && !s[n]);
             if (missing.length) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
