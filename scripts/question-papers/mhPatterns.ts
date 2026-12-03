@@ -225,6 +225,29 @@ export const MH_PATTERNS = {
       { ref: "Q5(इ)", each: 8, attempt: 1 },
     ],
   },
+  /** SSC English (first language), 2024 on: six sections in seven questions, 80
+   *  marks, 3 hours. Each grammar item, passage activity and writing task is a
+   *  row; the A1/A2 or B1/B2 of a writing task are the two sides of an OR. */
+  sscEnglishFirst: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(A)(A1)", each: 1, attempt: 4 },
+      { ref: "Q1(A)(A2)", each: 2, attempt: 2 },
+      { ref: "Q1(B)", each: 2, attempt: 1 },
+      { ref: "Q2(A)", marks: [2, 2, 2, 2, 2] },
+      { ref: "Q2(B)", marks: [2, 2, 2, 2, 2] },
+      { ref: "Q3(A)", marks: [2, 2, 1] },
+      { ref: "Q3(B)", each: 5 },
+      { ref: "Q4(A)", marks: [2, 2, 2, 2, 2] },
+      { ref: "Q4(B)", each: 5 },
+      { ref: "Q5(A)", each: 5, or: true },
+      { ref: "Q6(A)", each: 5, or: true },
+      { ref: "Q6(B)", each: 5, or: true },
+      { ref: "Q7(A)", each: 5, or: true },
+      { ref: "Q7(B)", each: 5, or: true },
+    ],
+  },
 } satisfies Record<string, MarksPattern>;
 
 export type PatternName = keyof typeof MH_PATTERNS;
@@ -254,5 +277,6 @@ export function sscPatternFor(id: string): PatternName | null {
   if (subj === "geog") return year === 2022 ? "sscGeography2022" : year === 2024 ? "sscGeography2024" : "sscGeography";
   if (subj === "hist") return "sscHistory";
   if (subj === "mar1") return "sscMarathiFirst";
+  if (subj === "eng1") return "sscEnglishFirst";
   return null;
 }
