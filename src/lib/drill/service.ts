@@ -20,7 +20,9 @@ import { getExamIdMap } from "@/lib/exam/examIdMap";
 import { loadFocus } from "@/lib/me/focusServer";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { composeDailySet, fillUnseen, loadOwnPool } from "./compose";
-import { fixedCount, questionState, scopeToAttempt, scopeToChapter, scopeToExam, selectDrill, DRILL_SIZE, type DrillEvent, type DueQuestion } from "./select";
+import { ageText, checkBacksDue, MAX_CHECKS_IN_FILL, type CheckBack } from "./recheck";
+import { onSite } from "@/lib/sites/siteScope";
+import { fixedCount, questionState, scopeToAttempt, scopeToChapter, scopeToExam, selectDrill, DRILL_SIZE, type DrillEvent, type DueQuestion, type QuestionState } from "./select";
 import type { DrillScope } from "./scope";
 import { answerProgress, type AnswerProgress } from "./progress";
 import { awardAnsweredMilestone } from "@/lib/celebrate/service";
@@ -34,11 +36,11 @@ import { ensureTodayExemptions } from "@/lib/path/service";
 import { canAnswerDrillQuestion, drillAllowance, servedCount, type DrillAllowance, type DrillAllowanceInput } from "./allowance";
 import {
   gradeDrillAnswer,
-  hasPriorWrong,
   loadDrillAnsweredToday,
   loadDrillEvents,
   loadDrillQuestions,
   loadQuestionEvents,
+  loadQuestionRefs,
   loadWrittenAnswer,
   type DrillQuestion,
   type DrillVerdict,
@@ -55,8 +57,9 @@ export const DRILL_SURFACE = "drill";
 
 /** A served question, flagged when it is NEW to this student (the daily-set
  *  fill, ENGAGEMENT_SPEC.md B2) rather than one they got wrong before. */
-/** `repeat`: the "Asked in 3 papers" line shown after the answer (lib/questions/repeatLine). */
-export type ServedQuestion = DrillQuestion & { isNew: boolean; repeat: RepeatLine | null };
+/** `repeat`: the "Asked in 3 papers" line shown after the answer (lib/questions/repeatLine).
+ *  `check`: served as a check-back (lib/drill/recheck), with how long ago it was fixed. */
+export type ServedQuestion = DrillQuestion & { isNew: boolean; repeat: RepeatLine | null; check: { age: string } | null };
 
 export type OwnDrill = {
   questions: ServedQuestion[];
@@ -108,8 +111,34 @@ async function readDrillAllowanceInput(
   return { limit: limits.drillPerDay, hasPass: false, answeredToday: today.rows, exempt: path.drillIds };
 }
 
+/** How many of the oldest check-backs to resolve taxonomy for: enough to fill a
+ *  five-question set after the ineligible ones drop out, without reading a
+ *  heavy student's whole history of fixes on every drill. */
+const CHECK_CANDIDATES = 40;
+
+/**
+ * Check-backs this student can be served HERE: still a drillable PUBLIC
+ * question (the same eligibility gate as the due pool), on this site, and in
+ * the exam focus when there is one. Oldest fix first.
+ */
+async function eligibleCheckBacks(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  events: readonly DrillEvent[],
+  now: Date,
+  intl: boolean,
+  focusExamName: string | null
+): Promise<CheckBack[]> {
+  const due = checkBacksDue(events, now).slice(0, CHECK_CANDIDATES);
+  if (due.length === 0) return [];
+  const refs = await loadQuestionRefs(db, due.map((c) => c.questionId));
+  return due.filter((c) => {
+    const ref = refs.get(c.questionId);
+    return ref !== undefined && onSite(ref.exam, intl) && (!focusExamName || ref.exam === focusExamName);
+  });
+}
+
 export async function getOwnDrill(
-  opts: { attemptId?: string | null; chapterId?: string | null; path?: boolean; now?: Date; intl?: boolean } = {}
+  opts: { attemptId?: string | null; chapterId?: string | null; path?: boolean; checks?: boolean; now?: Date; intl?: boolean } = {}
 ): Promise<OwnDrill | null> {
   // intl.pyqvault.com drills the international exams alone (2026-11-06).
   const intl = opts.intl ?? false;
@@ -120,7 +149,7 @@ export async function getOwnDrill(
   } = await db.auth.getUser();
   if (!user) return null;
 
-  const unscoped = !opts.path && !opts.attemptId && !opts.chapterId;
+  const unscoped = !opts.path && !opts.attemptId && !opts.chapterId && !opts.checks;
   const [pool, allowanceInput, focus] = await Promise.all([
     loadOwnPool(db, user.id, now, intl),
     readDrillAllowanceInput(db, user.id, now, intl),
@@ -188,6 +217,17 @@ export async function getOwnDrill(
     }
   }
 
+  // Check-backs only (the Review tab's "Check now", 2026-12-03): fixed
+  // questions due a check, oldest fix first, and nothing else.
+  if (opts.checks && !opts.path && !opts.attemptId && !opts.chapterId) {
+    const checks = await eligibleCheckBacks(db, pool.events, now, intl, null);
+    scope = { kind: "checks" };
+    if (size === 0 || checks.length === 0) return { questions: [], fresh: 0, dueTotal: checks.length, scope, allowance, focusExam };
+    const ids = checks.slice(0, size).map((c) => c.questionId);
+    const questions = await serve(db, ids, new Set(), new Map(checks.map((c) => [c.questionId, c.fixedAt])), now);
+    return { questions, fresh: 0, dueTotal: checks.length, scope, allowance, focusExam };
+  }
+
   if (size === 0) return { questions: [], fresh: 0, dueTotal: drillable.length, scope, allowance, focusExam };
 
   const picked = selectDrill(drillable, size);
@@ -197,25 +237,33 @@ export async function getOwnDrill(
   // their target exam. A scoped drill ("fix these from this paper") is not
   // filled — it promised that paper's mistakes and nothing else.
   let fresh: string[] = [];
+  // Check-backs (lib/drill/recheck) take places waiting mistakes left empty,
+  // before new questions; the general drill only, as with the fill.
+  let checks: CheckBack[] = [];
   if (!scope && picked.length < size) {
+    checks = await eligibleCheckBacks(db, pool.events, now, intl, focus?.filterExamName ?? null);
+  }
+  const checkIds = checks.map((c) => c.questionId);
+  const checkSlots = Math.min(checkIds.length, MAX_CHECKS_IN_FILL, Math.max(0, size - picked.length));
+  if (!scope && picked.length + checkSlots < size) {
     // A focused drill tops up from the focus exam, never another one.
     const { targetExams } = focus?.selected && focus.filterExamName ? { targetExams: [focus.selected] } : await getOnboardingState(db, user.id);
     const slug = siteFillExam(targetExams, intl);
     const examId = slug ? ((await getExamIdMap())[slug] ?? null) : null;
-    fresh = await fillUnseen(db, user.id, pool.events, size - picked.length, examId, intl, focus?.filterExamName ?? null);
+    fresh = await fillUnseen(db, user.id, pool.events, size - picked.length - checkSlots, examId, intl, focus?.filterExamName ?? null);
   }
 
-  const set = composeDailySet(picked, fresh, size);
+  const set = composeDailySet(picked, fresh, size, checkIds);
   if (set.length === 0) return { questions: [], fresh: 0, dueTotal: drillable.length, scope, allowance, focusExam };
 
-  const ids = set.map((s) => s.questionId);
-  const [loaded, repeats] = await Promise.all([loadDrillQuestions(db, ids), loadRepeatLinesSafe(db, ids)]);
-  const origin = new Map(set.map((s) => [s.questionId, s.origin]));
-  const questions: ServedQuestion[] = loaded.map((q) => ({
-    ...q,
-    isNew: origin.get(q.id) === "new",
-    repeat: repeats.get(q.id) ?? null,
-  }));
+  const fixedAt = new Map(checks.map((c) => [c.questionId, c.fixedAt]));
+  const questions = await serve(
+    db,
+    set.map((s) => s.questionId),
+    new Set(set.filter((s) => s.origin === "new").map((s) => s.questionId)),
+    new Map(set.filter((s) => s.origin === "check").map((s) => [s.questionId, fixedAt.get(s.questionId)!])),
+    now
+  );
 
   return {
     questions,
@@ -225,6 +273,27 @@ export async function getOwnDrill(
     allowance,
     focusExam,
   };
+}
+
+/** The served questions for these ids, in the loader's order, each marked new
+ *  or check-back. */
+async function serve(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  ids: string[],
+  fresh: ReadonlySet<string>,
+  checkFixedAt: ReadonlyMap<string, string>,
+  now: Date
+): Promise<ServedQuestion[]> {
+  const [loaded, repeats] = await Promise.all([loadDrillQuestions(db, ids), loadRepeatLinesSafe(db, ids)]);
+  return loaded.map((q) => {
+    const fixedAt = checkFixedAt.get(q.id);
+    return {
+      ...q,
+      isNew: fresh.has(q.id),
+      repeat: repeats.get(q.id) ?? null,
+      check: fixedAt ? { age: ageText(fixedAt, now) } : null,
+    };
+  });
 }
 
 /** The free daily allowance is used up; the route answers 402. */
@@ -299,8 +368,11 @@ export async function recordDrillAnswer(
     typeof answer === "string"
       ? gradeDrillAnswer(db, questionId, answer)
       : selfMarkVerdict(db, questionId, answer.selfMark),
-    hasPriorWrong(db, userId, questionId).then(
-      (yes) => ({ ok: true as const, yes }),
+    // The question's history BEFORE this answer: "missed before?" for a
+    // right answer, and whether it was already fixed (a check-back, 2026-12-03,
+    // lib/drill/recheck), which makes the answer "held" or "slipped".
+    loadQuestionEvents(db, userId, questionId).then(
+      (events) => ({ ok: true as const, yes: events.some((e) => !e.correct), before: questionState(events, now) }),
       (e: unknown) => ({ ok: false as const, e })
     ),
   ]);
@@ -322,6 +394,10 @@ export async function recordDrillAnswer(
     kind = priorWrong.yes ? "answer_correct" : "question_practiced";
   }
 
+  // A check-back's answer says so on its row, for the fix-checks readout.
+  const stateBefore = priorWrong.ok ? priorWrong.before : undefined;
+  const check = stateBefore === "retired" ? (verdict.correct ? "held" : "slipped") : null;
+
   // ROUND 2, the write. A self-mark carries `selfMark` where a pick carries
   // `chose`, so a read can always tell a self-judged answer from a graded one,
   // and its tap is recorded beside it (kind self_mark, migration 0196).
@@ -335,6 +411,7 @@ export async function recordDrillAnswer(
         surface: DRILL_SURFACE,
         ...(picked ? { chose: answer.toUpperCase() } : { selfMark: answer.selfMark }),
         ...(kind === "question_practiced" ? { correct: true } : {}),
+        ...(check ? { check } : {}),
       },
     }),
     picked
@@ -356,7 +433,7 @@ export async function recordDrillAnswer(
   // whose passes take no discount.
   const pays = kind === "answer_correct" && picked && !opts.intl;
   const [readBack, milestone, tiers, earned] = await Promise.all([
-    readProgress(db, userId, questionId, kind, verdict.correct, now),
+    readProgress(db, userId, questionId, kind, verdict.correct, now, stateBefore),
     awardAnsweredMilestone(db, userId),
     verdict.correct && picked ? crowdTiers([questionId]) : Promise.resolve(new Map<string, CrowdTier>()),
     pays
@@ -409,8 +486,14 @@ async function readProgress(
   questionId: string,
   kind: "answer_wrong" | "answer_correct" | "question_practiced",
   correct: boolean,
-  now: Date
+  now: Date,
+  stateBefore?: QuestionState
 ): Promise<{ progress: AnswerProgress; fixedTotal: number | null }> {
+  // Already fixed before this answer: a check-back held or slipped. Nothing
+  // was newly fixed, so no running total.
+  if (stateBefore === "retired") {
+    return { progress: answerProgress({ correct, stateAfter: correct ? "retired" : "due", stateBefore }), fixedTotal: null };
+  }
   let progress: AnswerProgress = correct ? "right" : "wrong";
   let fixedTotal: number | null = null;
   if (kind !== "answer_correct") return { progress, fixedTotal };

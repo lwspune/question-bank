@@ -23,6 +23,7 @@
  * No I/O. Spec: tests/drill-fill.test.ts.
  */
 import type { DueQuestion } from "./select";
+import { MAX_CHECKS_IN_FILL } from "./recheck";
 
 /** How many weak subtopics the fill draws from. Two: enough to interleave,
  *  few enough that a subtopic gets a real run of practice. */
@@ -58,28 +59,32 @@ export function pickUnseen(candidates: readonly string[], seen: ReadonlySet<stri
   return out;
 }
 
-export type SetItem = { questionId: string; origin: "due" | "new" };
+export type SetItem = { questionId: string; origin: "due" | "new" | "check" };
 
-/** Due questions first (already interleaved by selectDrill), then new ones
- *  to fill the gap, never past `size`, never the same question twice. */
+/** Due questions first (already interleaved by selectDrill), then up to
+ *  MAX_CHECKS_IN_FILL check-backs (lib/drill/recheck, 2026-12-03), then new
+ *  ones to fill the gap, never past `size`, never the same question twice. A
+ *  check-back only takes a place a waiting mistake left empty. */
 export function composeDailySet(
   due: readonly DueQuestion[],
   fresh: readonly string[],
-  size: number
+  size: number,
+  checks: readonly string[] = []
 ): SetItem[] {
   const out: SetItem[] = [];
   const taken = new Set<string>();
-  for (const d of due) {
-    if (out.length >= size) break;
-    if (taken.has(d.questionId)) continue;
-    taken.add(d.questionId);
-    out.push({ questionId: d.questionId, origin: "due" });
+  const add = (questionId: string, origin: SetItem["origin"]) => {
+    if (out.length >= size || taken.has(questionId)) return false;
+    taken.add(questionId);
+    out.push({ questionId, origin });
+    return true;
+  };
+  for (const d of due) add(d.questionId, "due");
+  let checked = 0;
+  for (const id of checks) {
+    if (checked >= MAX_CHECKS_IN_FILL) break;
+    if (add(id, "check")) checked += 1;
   }
-  for (const id of fresh) {
-    if (out.length >= size) break;
-    if (taken.has(id)) continue;
-    taken.add(id);
-    out.push({ questionId: id, origin: "new" });
-  }
+  for (const id of fresh) add(id, "new");
   return out;
 }

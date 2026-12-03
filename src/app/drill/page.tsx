@@ -64,6 +64,8 @@ export default async function DrillPage(
   // `?scope=path`: today's Fix task on the board path (2026-11-07). The
   // questions are the server's stored pick, never taken from the URL.
   const path = !attemptId && !chapterId && searchParams?.scope === "path";
+  // `?scope=checks`: check-backs only, fixes due a check (2026-12-03, lib/drill/recheck).
+  const checks = !attemptId && !chapterId && searchParams?.scope === "checks";
 
   // Which link brought them (lib/drill/from): recorded, never acted on.
   const from = parseDrillFrom(searchParams?.from);
@@ -71,7 +73,7 @@ export default async function DrillPage(
   // On intl.pyqvault.com the drill holds the international exams alone.
   const intl = isIntlHost((await headers()).get("host"));
   const [drill, profile] = await Promise.all([
-    getOwnDrill({ attemptId, chapterId, path, intl }),
+    getOwnDrill({ attemptId, chapterId, path, checks, intl }),
     getOnboardingState(createSupabaseServerClient(), user.id),
   ]);
   if (!drill) redirect("/login?next=/drill");
@@ -90,7 +92,8 @@ export default async function DrillPage(
         kind: "drill_started",
         refId: drill.scope?.kind === "attempt" ? drill.scope.attemptId : drill.scope?.kind === "chapter" ? drill.scope.chapterId : undefined,
         refKind: drill.scope?.kind === "attempt" ? "mock_attempt" : drill.scope?.kind === "chapter" ? "chapter" : undefined,
-        metadata: { count: drill.questions.length, scoped: Boolean(drill.scope), from },
+        // `checks`: how many were check-backs (lib/drill/recheck), for the fix-checks readout.
+        metadata: { count: drill.questions.length, scoped: Boolean(drill.scope), from, checks: drill.questions.filter((q) => q.check).length },
       });
     }
   }
@@ -121,7 +124,7 @@ export default async function DrillPage(
           </span>
           <div className="min-w-0">
             <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              {drill.scope ? "Fix these mistakes" : "Fix your mistakes"}
+              {drill.scope?.kind === "checks" ? "Check your fixes" : drill.scope ? "Fix these mistakes" : "Fix your mistakes"}
             </h1>
             <p className="line-clamp-2 text-sm text-muted-foreground">
               {drill.scope
@@ -203,7 +206,9 @@ function ScopedEmptyState({ scope }: { scope: DrillScope }) {
       </span>
       <p className="mt-3 font-semibold">{copy.emptyTitle}</p>
       <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-        Every mistake {copy.unit} is either fixed or resting until its check comes round.
+        {scope.kind === "checks"
+          ? "Every fix you've made is either under two weeks old or already checked."
+          : `Every mistake ${copy.unit} is either fixed or resting until its check comes round.`}
       </p>
       <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
         <Link
