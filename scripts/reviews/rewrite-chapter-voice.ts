@@ -18,12 +18,18 @@
  * What --apply does, per draft row that passes --check:
  *  1. refuses if the live solution is no longer the one dumped (someone edited it);
  *  2. writes every touched row's live solution to backups/ (gitignored) first;
- *  3. updates `solution` (no content hash takes it: src/lib/upload/hash.ts);
+ *  3. updates `solution` (no content hash takes it: src/lib/upload/hash.ts), and
+ *     re-ties an animated solution to the new text in the SAME write
+ *     (lib/visuals/retie); a row whose animation cannot be re-tied is refused;
  *  4. records a question_reviews row (solution_audit / solution_rewritten);
  *  5. writes the new text into every *.solutions.json in scripts/ that holds the
  *     row's id, so a lane's apply-solutions run cannot put the old text back.
  * Safe to repeat: a rewritten row no longer matches its dumped solution, so it is
  * reported as already done.
+ *
+ *   npx tsx scripts/reviews/rewrite-chapter-voice.ts --retie backups/<file>.json [--apply]
+ * re-ties the animations of rows an earlier --apply wrote before step 3 re-tied
+ * them (the backup holds the old text). Dry run unless --apply.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,6 +37,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { chapterVoiceHits, hasMethodNote } from "../../src/lib/questions/methodNotes";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { findLatexImbalance } from "../practice/lib";
+import { retieVisual } from "../../src/lib/visuals/retie";
+import { solutionFingerprint } from "../../src/lib/visuals/visual";
+import type { SolutionVisual } from "../../src/lib/visuals/types";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
@@ -335,18 +344,33 @@ async function apply(only?: string) {
   if (passing.length === 0) return;
   const db = client();
   const live = new Map<string, string>();
+  const visuals = new Map<string, SolutionVisual>();
   const ids = passing.map((p) => p.row.id);
   for (let i = 0; i < ids.length; i += CHUNK) {
-    const { data, error } = await db.from("questions").select("id,solution").in("id", ids.slice(i, i + CHUNK));
+    const { data, error } = await db.from("questions").select("id,solution,solution_visual").in("id", ids.slice(i, i + CHUNK));
     if (error) throw new Error(error.message);
-    for (const r of data ?? []) live.set(r.id as string, r.solution as string);
+    for (const r of data ?? []) {
+      live.set(r.id as string, r.solution as string);
+      if (r.solution_visual) visuals.set(r.id as string, r.solution_visual as SolutionVisual);
+    }
   }
+  const retied = new Map<string, SolutionVisual>();
   const todo = passing.filter(({ row, draft }) => {
     const now = live.get(row.id);
     if (now === draft.solution) return false;
     if (now !== row.solution) {
       console.log(`  SKIP ${row.id.slice(0, 8)}: live solution changed since the dump`);
       return false;
+    }
+    const v = visuals.get(row.id);
+    if (v && v.fingerprint === solutionFingerprint(now)) {
+      const r = retieVisual(v, now, draft.solution);
+      if (!r.ok) {
+        console.log(`  SKIP ${row.id.slice(0, 8)}: its animation cannot be re-tied (${r.reason})`);
+        return false;
+      }
+      if (r.kept < 0.75 || r.folded) console.log(`  LOOK ${row.id.slice(0, 8)}: animation re-tied, ${Math.round(r.kept * 100)}% of sentences kept, ${r.folded} step(s) folded`);
+      retied.set(row.id, r.visual);
     }
     return true;
   });
@@ -361,7 +385,11 @@ async function apply(only?: string) {
   console.log(`backup: ${backup}`);
   let files = 0;
   for (const { row, draft } of todo) {
-    const { error } = await db.from("questions").update({ solution: draft.solution }).eq("id", row.id);
+    const visual = retied.get(row.id);
+    const { error } = await db
+      .from("questions")
+      .update(visual ? { solution: draft.solution, solution_visual: visual } : { solution: draft.solution })
+      .eq("id", row.id);
     if (error) throw new Error(`${row.id}: ${error.message}`);
     const { error: rErr } = await db.from("question_reviews").insert({
       question_id: row.id,
@@ -377,14 +405,51 @@ async function apply(only?: string) {
     for (const f of row.files) if (writeSolutionFile(f, row.id, draft.solution)) files++;
   }
   console.log(`written: ${todo.length} solution(s), ${files} repo file record(s); ${done} already done or skipped`);
-  const visual = todo.filter(({ row }) => row.hasVisual).length;
+  const stale = todo.filter(({ row }) => row.hasVisual && !retied.has(row.id)).length;
   const tr = todo.filter(({ row }) => row.translations > 0).length;
-  if (visual) console.log(`  ${visual} have an animated solution: npm run visuals:coverage`);
+  if (retied.size) console.log(`  ${retied.size} animation(s) re-tied in the same write`);
+  if (stale) console.log(`  ${stale} animation(s) were already out of step with the old text: npm run visuals:coverage`);
   if (tr) console.log(`  ${tr} have a translation: its solution needs the same rewrite`);
+}
+
+/** Re-tie the animations of rows written from a backup's old text to their live text. */
+async function retieFromBackup(file: string, write: boolean) {
+  const old = JSON.parse(readFileSync(file, "utf8")) as { id: string; solution: string }[];
+  const db = client();
+  let n = 0;
+  for (let i = 0; i < old.length; i += CHUNK) {
+    const part = old.slice(i, i + CHUNK);
+    const { data, error } = await db.from("questions").select("id,solution,solution_visual").in("id", part.map((r) => r.id));
+    if (error) throw new Error(error.message);
+    for (const r of data ?? []) {
+      const v = r.solution_visual as SolutionVisual | null;
+      const before = part.find((o) => o.id === r.id)!.solution;
+      const after = r.solution as string;
+      if (!v || v.fingerprint === solutionFingerprint(after)) continue;
+      if (v.fingerprint !== solutionFingerprint(before)) {
+        console.log(`  ${String(r.id).slice(0, 8)}: animation out of step with both texts; left as it is`);
+        continue;
+      }
+      const t = retieVisual(v, before, after);
+      if (!t.ok) {
+        console.log(`  ${String(r.id).slice(0, 8)}: cannot re-tie (${t.reason})`);
+        continue;
+      }
+      console.log(`  ${String(r.id).slice(0, 8)}: re-tied, ${Math.round(t.kept * 100)}% of sentences kept, ${t.folded} step(s) folded`);
+      if (write) {
+        const { error: uErr } = await db.from("questions").update({ solution_visual: t.visual }).eq("id", r.id).eq("solution", after);
+        if (uErr) throw new Error(`${r.id}: ${uErr.message}`);
+      }
+      n++;
+    }
+  }
+  console.log(`${write ? "re-tied" : "would re-tie"} ${n} animation(s)`);
 }
 
 async function main() {
   const args = process.argv.slice(2);
+  const retieAt = args.indexOf("--retie");
+  if (retieAt >= 0) return retieFromBackup(args[retieAt + 1], args.includes("--apply"));
   const only = args.find((a) => !a.startsWith("--"));
   if (args.includes("--dump")) return dump();
   if (args.includes("--apply")) return apply(only);
