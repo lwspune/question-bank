@@ -3,6 +3,14 @@ import { seededRng } from "@/lib/play/generate";
 import { LEVELS } from "@/lib/play/levels";
 import {
   START_LIVES,
+  WORLD1_LIVES,
+  HEART_CHANCE,
+  RESCUE_RIGHT,
+  startLivesFor,
+  endRescue,
+  segScore,
+  rainSegments,
+  recordRainRound,
   FREEZE_MS,
   SPEED_UP_EVERY,
   WORLD_TARGET,
@@ -37,20 +45,21 @@ function isNoCarry(prompt: string): boolean {
 }
 
 /** A state with the given drops on screen and no spawn due. */
-function withDrops(s: RainState, drops: { prompt: string; answer: number; y: number; gold?: boolean }[]): RainState {
+function withDrops(s: RainState, drops: { prompt: string; answer: number; y: number; gold?: boolean; heart?: boolean }[]): RainState {
   return {
     ...s,
     sinceSpawn: 0,
-    drops: drops.map((d, i) => ({ id: i + 1, x: 0.1 * (i + 1), gold: false, ...d })),
+    drops: drops.map((d, i) => ({ id: i + 1, x: 0.1 * (i + 1), gold: false, heart: false, ...d })),
     nextId: drops.length + 1,
   };
 }
 
 describe("Number Rain: a fresh game", () => {
-  it("starts with 3 lives, no score and an empty sky", () => {
-    const s = startRain(1);
+  it("starts with 3 lives (5 in world 1), no score and an empty sky", () => {
+    const s = startRain(2);
     expect(START_LIVES).toBe(3);
     expect(s.lives).toBe(3);
+    expect(s.maxLives).toBe(3);
     expect(s.score).toBe(0);
     expect(s.drops).toEqual([]);
     expect(s.over).toBe(false);
@@ -82,15 +91,15 @@ describe("falling", () => {
   it("a drop that reaches the ground costs a life, ends the combo and is listed as missed", () => {
     const s = { ...withDrops(startRain(1), [{ prompt: "9 + 8", answer: 17, y: 0.999 }]), combo: 4 };
     const { state, events } = tick(s, 500, rng());
-    expect(state.lives).toBe(2);
+    expect(state.lives).toBe(s.lives - 1);
     expect(state.combo).toBe(0);
     expect(state.missed).toEqual([{ prompt: "9 + 8", answer: 17 }]);
     expect(state.drops.find((d) => d.prompt === "9 + 8")).toBeUndefined();
     expect(events.some((e) => e.type === "landed")).toBe(true);
   });
 
-  it("the last life lost ends the game, and an ended game no longer moves", () => {
-    const s = { ...withDrops(startRain(1), [{ prompt: "9 + 8", answer: 17, y: 0.999 }]), lives: 1 };
+  it("the last life lost ends the game once the second chance is used, and an ended game no longer moves", () => {
+    const s = { ...withDrops(startRain(1), [{ prompt: "9 + 8", answer: 17, y: 0.999 }]), lives: 1, rescueUsed: true };
     const end = tick(s, 500, rng());
     expect(end.state.over).toBe(true);
     expect(end.events.some((e) => e.type === "over")).toBe(true);
@@ -103,7 +112,7 @@ describe("falling", () => {
     const r = rng();
     for (let i = 0; i < 400; i++) {
       s = tick(s, 400, r).state;
-      if (s.over) s = { ...s, over: false, lives: 3 };
+      if (s.over || s.rescue) s = { ...s, over: false, rescue: null, lives: 3 };
       const answers = s.drops.map((d) => d.answer);
       expect(new Set(answers).size).toBe(answers.length);
     }
@@ -161,7 +170,7 @@ describe("the two-digit worlds (2026-11-23: two strong players scored 0 to 80 in
           checked++;
           if (e.drop.id <= EASY_FIRST_SUMS) expect(isNoCarry(e.drop.prompt), e.drop.prompt).toBe(true);
         }
-        s = t.state.over ? { ...t.state, over: false, lives: 3 } : t.state;
+        s = t.state.over || t.state.rescue ? { ...t.state, over: false, rescue: null, lives: 3 } : t.state;
       }
       expect(checked).toBeGreaterThan(EASY_FIRST_SUMS);
     }
@@ -282,5 +291,171 @@ describe("worlds and best scores (kept in the browser)", () => {
     expect(parseRainProgress(serializeRainProgress(p))).toEqual(p);
     expect(parseRainProgress("not json")).toEqual(parseRainProgress(null));
     expect(parseRainProgress('{"v":1,"best":{"1":-5}}')).toEqual(parseRainProgress(null));
+  });
+});
+
+// --- 2026-12-03: more players through world 1 and on to world 2 ------------------
+// Data (17 Nov-3 Dec): 15 of 34 players never reached 300 in world 1; 19 did,
+// but only ~7 ever played world 2.
+
+/** Blast every sum on screen (by typing its answer) until the score reaches `atLeast`. */
+function playTo(s0: RainState, atLeast: number): { state: RainState; events: ReturnType<typeof tick>["events"] } {
+  let s = s0;
+  const all: ReturnType<typeof tick>["events"] = [];
+  const r = rng();
+  for (let i = 0; i < 2000 && s.score < atLeast; i++) {
+    const t = tick(s, 50, r);
+    s = t.state;
+    all.push(...t.events);
+    for (const d of [...s.drops]) {
+      const a = typeAnswer(s, String(d.answer), r);
+      s = a.state;
+      all.push(...a.events);
+      if (s.score >= atLeast) break;
+    }
+  }
+  return { state: s, events: all };
+}
+
+describe("five lives in world 1", () => {
+  it("world 1 starts with 5 lives; every other world with 3", () => {
+    expect(WORLD1_LIVES).toBe(5);
+    expect(startLivesFor(1)).toBe(5);
+    for (const l of LEVELS.slice(1)) expect(startLivesFor(l.id)).toBe(START_LIVES);
+    const s = startRain(1);
+    expect(s.lives).toBe(5);
+    expect(s.maxLives).toBe(5);
+  });
+});
+
+describe("heart drops", () => {
+  it("a heart can fall only while a life is missing, never in the gentle start, one at a time", () => {
+    expect(HEART_CHANCE).toBeGreaterThan(0);
+    expect(HEART_CHANCE).toBeLessThan(0.1);
+    const always = () => 0; // every chance roll succeeds
+    // A gold sum already falling, so the next sum cannot be gold and the heart roll decides.
+    const full = { ...withDrops(startRain(2), [{ prompt: "2 × 3", answer: 6, y: 0.1, gold: true }]), blasts: GENTLE_BLASTS + 1, sinceSpawn: 99_999 };
+    expect(tick(full, 16, always).state.drops.some((d) => d.heart)).toBe(false);
+    const hurt = { ...full, lives: 2 };
+    const one = tick(hurt, 16, always).state;
+    expect(one.drops.filter((d) => d.heart)).toHaveLength(1);
+    expect(one.drops.some((d) => d.heart && d.gold)).toBe(false);
+    const again = tick({ ...one, sinceSpawn: 99_999 }, 16, always).state;
+    expect(again.drops.filter((d) => d.heart)).toHaveLength(1);
+    const gentle = { ...hurt, blasts: 0 };
+    expect(tick(gentle, 16, always).state.drops.some((d) => d.heart)).toBe(false);
+  });
+
+  it("blasting a heart gives back a life, never above the start count", () => {
+    const s = { ...withDrops(startRain(2), [{ prompt: "6 × 7", answer: 42, y: 0.3, heart: true }]), lives: 1 };
+    const r = typeAnswer(s, "42", rng());
+    expect(r.state.lives).toBe(2);
+    expect(r.events.some((e) => e.type === "heart")).toBe(true);
+    const full = { ...s, lives: 3 };
+    expect(typeAnswer(full, "42", rng()).state.lives).toBe(3);
+  });
+
+  it("a heart that lands costs a life like any sum", () => {
+    const s = { ...withDrops(startRain(2), [{ prompt: "6 × 7", answer: 42, y: 0.999, heart: true }]), lives: 2 };
+    expect(tick(s, 500, rng()).state.lives).toBe(1);
+  });
+});
+
+describe("one second chance a round", () => {
+  const lastLife = () => ({ ...withDrops(startRain(2), [{ prompt: "9 × 8", answer: 72, y: 0.999 }]), lives: 1 });
+
+  it("losing the last life the first time asks for 3 in a row instead of ending", () => {
+    expect(RESCUE_RIGHT).toBe(3);
+    const { state, events } = tick(lastLife(), 500, rng());
+    expect(state.over).toBe(false);
+    expect(state.rescueUsed).toBe(true);
+    expect(state.rescue).toMatchObject({ done: 0 });
+    expect(state.drops).toEqual([]);
+    expect(events.some((e) => e.type === "rescue")).toBe(true);
+    // Nothing falls while the question waits.
+    expect(tick(state, 5000, rng()).state).toBe(state);
+  });
+
+  it("3 right in a row brings one building back and the rain carries on", () => {
+    let s = tick(lastLife(), 500, rng()).state;
+    const r = rng();
+    for (let i = 1; i <= RESCUE_RIGHT; i++) {
+      const res = typeAnswer(s, String(s.rescue!.answer), r);
+      expect(res.result).toBe("blast");
+      s = res.state;
+      if (i < RESCUE_RIGHT) expect(s.rescue!.done).toBe(i);
+      else expect(res.events.some((e) => e.type === "rescued")).toBe(true);
+    }
+    expect(s.rescue).toBeNull();
+    expect(s.lives).toBe(1);
+    expect(s.over).toBe(false);
+  });
+
+  it("the start of an answer waits; a wrong answer ends the game and lists the sum", () => {
+    const s = tick(lastLife(), 500, rng()).state;
+    const ans = String(s.rescue!.answer);
+    if (ans.length > 1) expect(typeAnswer(s, ans[0], rng()).result).toBe("partial");
+    const wrongDigit = String((Number(ans[0]) + 5) % 10);
+    const bad = typeAnswer(s, wrongDigit === ans[0] ? "0" : wrongDigit, rng());
+    expect(bad.result).toBe("wrong");
+    expect(bad.state.over).toBe(true);
+    expect(bad.state.missed.at(-1)).toEqual({ prompt: s.rescue!.prompt, answer: s.rescue!.answer });
+  });
+
+  it("End game ends it; a second chance never comes twice in a round", () => {
+    const s = tick(lastLife(), 500, rng()).state;
+    expect(endRescue(s).over).toBe(true);
+    const again = { ...withDrops({ ...s, rescue: null, lives: 1 }, [{ prompt: "9 × 8", answer: 72, y: 0.999 }]) };
+    expect(tick(again, 500, rng()).state.over).toBe(true);
+  });
+});
+
+describe("the rain carries on into the world it opens", () => {
+  it("at the first star in a world whose next world was shut, the round moves on into it", () => {
+    const { state, events } = playTo(startRain(1, { carryOn: true }), WORLD_TARGET);
+    expect(state.world).toBe(2);
+    expect(events.some((e) => e.type === "advance" && e.world === 2)).toBe(true);
+    expect(state.segments).toEqual([{ world: 1, score: state.segStartScore }]);
+    expect(state.segStartScore).toBeGreaterThanOrEqual(WORLD_TARGET);
+    expect(segScore(state)).toBe(state.score - state.segStartScore);
+    expect(state.speedLevel).toBe(0);
+    expect(state.startWorld).toBe(1);
+  });
+
+  it("keeps the lives the player has, and does not move on when the next world was already open", () => {
+    const moved = playTo(startRain(1, { carryOn: true }), WORLD_TARGET).state;
+    expect(moved.world).toBe(2);
+    expect(moved.lives).toBe(WORLD1_LIVES);
+    expect(moved.maxLives).toBe(WORLD1_LIVES);
+    const stay = playTo(startRain(1), WORLD_TARGET + 50).state;
+    expect(stay.world).toBe(1);
+    expect(stay.segments).toEqual([]);
+  });
+
+  it("world 8 has nowhere to go", () => {
+    const s = playTo(startRain(8, { carryOn: true }), WORLD_TARGET + 20).state;
+    expect(s.world).toBe(8);
+  });
+
+  it("a new two-digit world gets its gentle crowd and no-carry sums again", () => {
+    const at4 = { ...startRain(3, { carryOn: true }), blasts: 200, nextId: 400 };
+    const moved = playTo(at4, WORLD_TARGET).state;
+    expect(moved.world).toBe(4);
+    let s = { ...moved, drops: [] as RainState["drops"], sinceSpawn: 99_999 };
+    const r = rng();
+    for (let i = 0; i < 40; i++) s = { ...tick(s, 16, r).state, sinceSpawn: 99_999 };
+    expect(s.drops.length).toBeLessThanOrEqual(4);
+    for (const d of s.drops.filter((x) => !x.prompt.includes("×"))) expect(isNoCarry(d.prompt), d.prompt).toBe(true);
+  });
+
+  it("the round records each world it passed through, and names every world it opened", () => {
+    const s: RainState = { ...startRain(1, { carryOn: true }), world: 3, score: 900, segStartScore: 640, segments: [{ world: 1, score: 320 }, { world: 2, score: 320 }] };
+    expect(rainSegments(s)).toEqual([{ world: 1, score: 320 }, { world: 2, score: 320 }, { world: 3, score: 260 }]);
+    const r = recordRainRound({ v: 1, best: {} }, s);
+    expect(r.progress.best).toEqual({ 1: 320, 2: 320, 3: 260 });
+    expect(r.opened).toBe(3);
+    expect(r.newBest).toBe(true);
+    expect(r.best).toBe(260);
+    expect(isWorldOpen(r.progress, 4)).toBe(false);
   });
 });

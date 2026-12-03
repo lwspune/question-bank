@@ -18,6 +18,11 @@ import {
   serializeHuntProgress,
   recordHunt,
   isHuntWorldOpen,
+  WARMUP_CLUES,
+  COMBO_BONUS_EVERY,
+  COMBO_BONUS_MS,
+  isWarmUp,
+  huntNextGoal,
 } from "@/lib/play/elements";
 
 describe("the table", () => {
@@ -131,5 +136,83 @@ describe("worlds and best scores", () => {
     expect(recordHunt(r.progress, 1, 10).newBest).toBe(false);
     expect(parseHuntProgress(serializeHuntProgress(r.progress))).toEqual(r.progress);
     expect(parseHuntProgress("[")).toEqual(p0);
+  });
+});
+
+// --- 2026-12-03: a reachable world 2 ----------------------------------------------
+// Data (17 Nov-3 Dec): first rounds averaged 83 points (8 right, 4 wrong); 11 of 26
+// players reached 120 in world 1, about 4 reached 250, and only 2 played world 2.
+
+describe("world 2 opens at 120", () => {
+  it("the target is 120, so a good first round can reach it", () => {
+    expect(HUNT_TARGET).toBe(120);
+    expect(recordHunt(parseHuntProgress(null), 1, 119).opened).toBeNull();
+    expect(recordHunt(parseHuntProgress(null), 1, 120).opened).toBe(2);
+  });
+
+  it("a player whose best was already 120 or more finds world 2 open", () => {
+    expect(isHuntWorldOpen(parseHuntProgress(JSON.stringify({ v: 1, best: { 1: 150 } })), 2)).toBe(true);
+  });
+});
+
+describe("warm-up: the first clues name the element", () => {
+  it("the first 5 clues of a round are names, then any kind can come", () => {
+    expect(WARMUP_CLUES).toBe(5);
+    for (let seed = 1; seed <= 20; seed++) {
+      const rng = seededRng(seed);
+      let s = startHunt(2, rng);
+      const kinds: string[] = [];
+      for (let i = 0; i < 40; i++) {
+        kinds.push(s.clue.kind);
+        expect(isWarmUp(s)).toBe(i < WARMUP_CLUES);
+        // Alternate right and wrong taps: both move to the next clue.
+        const z = i % 2 ? s.clue.answers[0] : elementsForWorld(2).find((e) => !s.clue.answers.includes(e.z))!.z;
+        s = { ...tapElement(s, z, rng).state, leftMs: HUNT_MS, over: false };
+      }
+      expect(kinds.slice(0, WARMUP_CLUES).every((k) => k === "name")).toBe(true);
+      expect(kinds.slice(WARMUP_CLUES).some((k) => k !== "name")).toBe(true);
+    }
+  });
+
+  it("nextClue gives a name clue when asked for the warm-up", () => {
+    const rng = seededRng(9);
+    for (let i = 0; i < 50; i++) expect(nextClue(3, rng, undefined, true).kind).toBe("name");
+  });
+});
+
+describe("a run of right answers buys time", () => {
+  it("every 5th right answer in a row adds 2 seconds, never past the full minute", () => {
+    expect(COMBO_BONUS_EVERY).toBe(5);
+    expect(COMBO_BONUS_MS).toBe(2000);
+    const s = { ...startHunt(1, seededRng(2)), leftMs: 30_000, combo: 4 };
+    const r = tapElement(s, s.clue.answers[0], seededRng(5));
+    expect(r.bonusMs).toBe(2000);
+    expect(r.state.leftMs).toBe(32_000);
+    const next = tapElement(r.state, r.state.clue.answers[0], seededRng(6));
+    expect(next.bonusMs).toBe(0);
+    expect(next.state.leftMs).toBe(32_000);
+    const nearFull = { ...s, leftMs: HUNT_MS - 500 };
+    expect(tapElement(nearFull, nearFull.clue.answers[0], seededRng(5)).state.leftMs).toBe(HUNT_MS);
+  });
+
+  it("a wrong tap still costs 3 seconds and earns no bonus", () => {
+    const s = { ...startHunt(1, seededRng(2)), leftMs: 30_000, combo: 4 };
+    const wrongZ = elementsForWorld(1).find((e) => !s.clue.answers.includes(e.z))!.z;
+    const r = tapElement(s, wrongZ, seededRng(5));
+    expect(r.bonusMs).toBe(0);
+    expect(r.state.leftMs).toBe(30_000 - WRONG_PENALTY_MS);
+  });
+});
+
+describe("the end card names the next world", () => {
+  it("says how many points are left to open the next world", () => {
+    const p = parseHuntProgress(JSON.stringify({ v: 1, best: { 1: 83 } }));
+    expect(huntNextGoal(p, 1)).toEqual({ world: 2, left: 37, frac: 83 / 120 });
+    expect(huntNextGoal(parseHuntProgress(null), 1)).toEqual({ world: 2, left: 120, frac: 0 });
+  });
+
+  it("says nothing once the next world is open, or in the last world", () => {
+    expect(huntNextGoal(parseHuntProgress(JSON.stringify({ v: 1, best: { 1: 130 } })), 1)).toBeNull();
+    expect(huntNextGoal(parseHuntProgress(JSON.stringify({ v: 1, best: { 3: 10 } })), 3)).toBeNull();
   });
 });

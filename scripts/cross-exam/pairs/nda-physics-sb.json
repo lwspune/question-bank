@@ -1,0 +1,150 @@
+{
+ "note": "NDA Physics chapters -> the MH State Board chapters that teach them. Classes XI/XII from scripts/syllabus/data/phy-nda-rulings.json (stateBoard.coveredBy, rolled up from NDA subtopics to chapters), keeping a board chapter cited by 2+ subtopics or the only one cited, plus XII Rotational Dynamics (circular motion: banking, vertical circle) and, by owner decision 2026-12-03, XII Electromagnetic Induction (transformers, generators: NDA's 'Electrical Devices') and XII Kinetic Theory of Gases and Radiation, which the rulings do not cite. XI Electromagnetic Waves and Communication System is read against Light and Optics too (run nda-physics-em-spectrum): NDA files its EM-spectrum questions (X-ray wavelengths, infrared, properties of EM waves) under Light and Optics. NDA's Units chapter asks the units of quantities taught in other chapters (G, kWh, dyne, henry, impulse), so it is also a target of the gravitation, mechanics and electricity runs. Class X (SSC Science and Technology I and II, no rulings spine) matched by chapter name. Runs that share a board chapter are grouped, so each board question is read once against every NDA chapter it may match. Not run (no board chapter): the Modern Physics subtopics Scientific Acronyms and Scientists and Discoveries. Board chapters not run: XI Semiconductors, XII Semiconductor Devices, XII AC Circuits (no NDA subtopic cites them). Class 9 (MH State Board Class 9 Science and Technology, ingested 2026-12-03) added the same day, matched by chapter name: Laws of Motion and Work and Energy to mechanics, Reflection of Light to optics, Current Electricity to electricity, Study of Sound to waves-modern, and Observing Space: Telescopes to both optics (telescopes) and gravitation (astronomy, space missions). Its chemistry and biology chapters belong to the Chemistry and Biology plans. Read by the main session alone, one pass (owner, 2026-12-03: no agents). Run name = <slug>-<settled date>.",
+ "exam": "NDA",
+ "subject": "Physics",
+ "boardExams": {
+  "X1": "Maharashtra State Board Class 10",
+  "X2": "Maharashtra State Board Class 10",
+  "XI": "Maharashtra State Board Class 11",
+  "XII": "Maharashtra HSC Class 12",
+  "IX": "Maharashtra State Board Class 9"
+ },
+ "boardSubjects": {
+  "X1": "Science and Technology I",
+  "X2": "Science and Technology II",
+  "IX": "Science and Technology"
+ },
+ "runs": [
+  {
+   "slug": "nda-physics-optics",
+   "targets": [
+    "Light and Optics"
+   ],
+   "board": [
+    "XI|Optics",
+    "X1|Refraction of Light",
+    "X1|Lenses",
+    "X1|Reflection of Light",
+    "IX|Reflection of Light",
+    "IX|Observing Space: Telescopes"
+   ]
+  },
+  {
+   "slug": "nda-physics-em-spectrum",
+   "targets": [
+    "Light and Optics"
+   ],
+   "board": [
+    "XI|Electromagnetic Waves and Communication System"
+   ]
+  },
+  {
+   "slug": "nda-physics-electricity",
+   "targets": [
+    "Electricity and Magnetism",
+    "Units, Measurement and Dimensions"
+   ],
+   "board": [
+    "XI|Electric Current Through Conductors",
+    "XI|Electrostatics",
+    "XI|Magnetism",
+    "XII|Current Electricity",
+    "XII|Electrostatics",
+    "XII|Magnetic Fields due to Electric Current",
+    "XII|Magnetic Materials",
+    "XII|Electromagnetic Induction",
+    "X1|Effects of Electric Current",
+    "X1|Current Electricity",
+    "IX|Current Electricity"
+   ]
+  },
+  {
+   "slug": "nda-physics-mechanics",
+   "targets": [
+    "Kinematics and Motion",
+    "Laws of Motion and Forces",
+    "Work, Energy and Power",
+    "Units, Measurement and Dimensions"
+   ],
+   "board": [
+    "XI|Mathematical Methods",
+    "XI|Motion in a Plane",
+    "XI|Laws of Motion",
+    "XI|Mechanical Properties of Solids",
+    "XII|Rotational Dynamics",
+    "IX|Laws of Motion",
+    "IX|Work and Energy"
+   ]
+  },
+  {
+   "slug": "nda-physics-waves-modern",
+   "targets": [
+    "Oscillations and Waves",
+    "Sound",
+    "Modern Physics"
+   ],
+   "board": [
+    "XI|Sound",
+    "XI|Electromagnetic Waves and Communication System",
+    "XII|Oscillations",
+    "XII|Superposition of Waves",
+    "XII|Dual Nature of Radiation and Matter",
+    "XII|Structure of Atoms and Nuclei",
+    "IX|Study of Sound"
+   ]
+  },
+  {
+   "slug": "nda-physics-heat",
+   "targets": [
+    "Heat and Thermodynamics"
+   ],
+   "board": [
+    "XI|Thermal Properties of Matter",
+    "XII|Thermodynamics",
+    "XII|Kinetic Theory of Gases and Radiation",
+    "X1|Heat"
+   ]
+  },
+  {
+   "slug": "nda-physics-gravitation",
+   "targets": [
+    "Gravitation",
+    "Astronomy and Space",
+    "Units, Measurement and Dimensions"
+   ],
+   "board": [
+    "XI|Gravitation",
+    "X1|Gravitation",
+    "X1|Space Missions",
+    "IX|Observing Space: Telescopes"
+   ]
+  },
+  {
+   "slug": "nda-physics-fluids",
+   "targets": [
+    "Fluid Mechanics and Properties of Matter"
+   ],
+   "board": [
+    "XII|Mechanical Properties of Fluids"
+   ]
+  },
+  {
+   "slug": "nda-physics-units",
+   "targets": [
+    "Units, Measurement and Dimensions"
+   ],
+   "board": [
+    "XI|Units and Measurements"
+   ]
+  },
+  {
+   "slug": "nda-physics-energy",
+   "targets": [
+    "Energy Sources"
+   ],
+   "board": [
+    "X2|Towards Green Energy"
+   ]
+  }
+ ]
+}

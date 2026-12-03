@@ -15,6 +15,19 @@ import { makeNoCarryTwoDigit, makeProblem, type Rng } from "./generate";
  */
 
 export const START_LIVES = 3;
+/**
+ * World 1 starts with more lives (2026-12-03: 15 of 34 players never reached
+ * its first star, and a quarter of first games ended under 90 points).
+ */
+export const WORLD1_LIVES = 5;
+/** Lives a game in this world starts with. */
+export function startLivesFor(world: LevelId): number {
+  return world === 1 ? WORLD1_LIVES : START_LIVES;
+}
+/** Chance a new sum falls as a heart, while a life is missing (2026-12-03). */
+export const HEART_CHANCE = 0.04;
+/** Right answers in a row that win the one second chance a round (2026-12-03). */
+export const RESCUE_RIGHT = 3;
 export const FREEZE_MS = 3000;
 /** Every this many blasts the rain falls faster. */
 export const SPEED_UP_EVERY = 8;
@@ -37,14 +50,33 @@ export const EASY_FIRST_SUMS = 8;
 const GOLD_CHANCE = 0.08;
 const POINTS = 10;
 
-export type Drop = { id: number; prompt: string; answer: number; x: number; y: number; gold: boolean };
+export type Drop = { id: number; prompt: string; answer: number; x: number; y: number; gold: boolean; heart: boolean };
+/** A world the round has finished passing through, and the points scored there. */
+export type Segment = { world: LevelId; score: number };
 export type Missed = { prompt: string; answer: number };
 
 export type RainState = {
+  /** The world the sums come from now. */
   world: LevelId;
+  /** The world the round began in. */
+  startWorld: LevelId;
   drops: Drop[];
   lives: number;
+  /** Lives the round started with; a heart never gives more. */
+  maxLives: number;
+  /** Points this round, across every world it passed through. */
   score: number;
+  /** Worlds already passed through this round (the rain carries on: 2026-12-03). */
+  segments: Segment[];
+  /** The round's score, blasts and next drop id when the current world began. */
+  segStartScore: number;
+  segStartBlasts: number;
+  segStartId: number;
+  /** Move on into the next world at its first star (it was shut when the round began). */
+  carryOn: boolean;
+  /** The second chance, while it is being played: the sum asked and right answers so far. */
+  rescue: { prompt: string; answer: number; done: number } | null;
+  rescueUsed: boolean;
   /** Blasts in a row now. */
   combo: number;
   bestCombo: number;
@@ -66,6 +98,16 @@ export type RainEvent =
   | { type: "faster" }
   /** The gentle start is over: the rain comes properly now. */
   | { type: "ramp" }
+  /** A heart was blasted: one life back. */
+  | { type: "heart" }
+  /** The last life went: the second chance begins. */
+  | { type: "rescue" }
+  /** A right answer in the second chance (`done` of RESCUE_RIGHT). */
+  | { type: "rescueStep"; done: number }
+  /** The second chance was won: one building back, the rain carries on. */
+  | { type: "rescued" }
+  /** The first star in this world: the round moves on into `world`. */
+  | { type: "advance"; world: LevelId }
   | { type: "over" };
 
 /**
@@ -86,7 +128,7 @@ function speedOf(s: RainState): number {
 
 function maxOnScreen(s: RainState): number {
   if (gentle(s)) return 1;
-  if (s.world >= 4 && s.blasts < CROWD_BLASTS) return CROWD_CAP;
+  if (s.world >= 4 && s.blasts - s.segStartBlasts < CROWD_BLASTS) return CROWD_CAP;
   return MAX_ON_SCREEN;
 }
 
@@ -99,12 +141,33 @@ export function rainMultiplier(k: number): number {
   return Math.min(5, 1 + Math.floor((Math.max(1, k) - 1) / 3));
 }
 
-export function startRain(world: LevelId): RainState {
+/** The points scored in the current world this round. */
+export function segScore(s: RainState): number {
+  return s.score - s.segStartScore;
+}
+
+/** Every world this round passed through, the current one last, with its points. */
+export function rainSegments(s: RainState): Segment[] {
+  return [...s.segments, { world: s.world, score: segScore(s) }];
+}
+
+/** `carryOn`: the next world was shut when the round began, so its first star moves the round on into it. */
+export function startRain(world: LevelId, opts: { carryOn?: boolean } = {}): RainState {
+  const lives = startLivesFor(world);
   return {
     world,
+    startWorld: world,
     drops: [],
-    lives: START_LIVES,
+    lives,
+    maxLives: lives,
     score: 0,
+    segments: [],
+    segStartScore: 0,
+    segStartBlasts: 0,
+    segStartId: 1,
+    carryOn: opts.carryOn ?? false,
+    rescue: null,
+    rescueUsed: false,
     combo: 0,
     bestCombo: 0,
     blasts: 0,
@@ -121,7 +184,7 @@ function spawn(s: RainState, rng: Rng): { state: RainState; drop: Drop } | null 
   if (s.drops.length >= maxOnScreen(s)) return null;
   const onScreen = new Set(s.drops.map((d) => d.answer));
   const prompts = new Set(s.drops.map((d) => d.prompt));
-  const make = () => (s.world === 4 && s.nextId <= EASY_FIRST_SUMS ? makeNoCarryTwoDigit(rng) : makeProblem(s.world, rng));
+  const make = () => (s.world === 4 && s.nextId - s.segStartId < EASY_FIRST_SUMS ? makeNoCarryTwoDigit(rng) : makeProblem(s.world, rng));
   let p = make();
   for (let i = 0; i < 30 && (onScreen.has(p.answer) || prompts.has(p.prompt)); i++) p = make();
   if (onScreen.has(p.answer)) return null;
@@ -129,13 +192,14 @@ function spawn(s: RainState, rng: Rng): { state: RainState; drop: Drop } | null 
   let x = 0.06 + rng() * 0.62;
   for (const d of s.drops) if (d.y < 0.2 && Math.abs(d.x - x) < 0.24) x = (x + 0.32) % 0.68 + 0.06;
   const gold = s.blasts >= 4 && !s.drops.some((d) => d.gold) && rng() < GOLD_CHANCE;
-  const drop: Drop = { id: s.nextId, prompt: p.prompt, answer: p.answer, x, y: 0, gold };
+  const heart = !gold && !gentle(s) && s.lives < s.maxLives && !s.drops.some((d) => d.heart) && rng() < HEART_CHANCE;
+  const drop: Drop = { id: s.nextId, prompt: p.prompt, answer: p.answer, x, y: 0, gold, heart };
   return { state: { ...s, drops: [...s.drops, drop], nextId: s.nextId + 1, sinceSpawn: 0 }, drop };
 }
 
 /** Advance the game by `dtMs`: drops fall, new sums drop in, landed sums cost lives. */
 export function tick(s: RainState, dtMs: number, rng: Rng): { state: RainState; events: RainEvent[] } {
-  if (s.over) return { state: s, events: [] };
+  if (s.over || s.rescue) return { state: s, events: [] };
   const events: RainEvent[] = [];
   if (s.frozenMs > 0) {
     return { state: { ...s, frozenMs: Math.max(0, s.frozenMs - dtMs) }, events };
@@ -157,6 +221,12 @@ export function tick(s: RainState, dtMs: number, rng: Rng): { state: RainState; 
   }
   state = { ...state, drops: kept };
   if (state.lives <= 0) {
+    if (!state.rescueUsed) {
+      // The one second chance a round: nothing falls while it is played.
+      events.push({ type: "rescue" });
+      const q = makeProblem(state.world, rng);
+      return { state: { ...state, lives: 0, drops: [], combo: 0, rescueUsed: true, rescue: { prompt: q.prompt, answer: q.answer, done: 0 } }, events };
+    }
     events.push({ type: "over" });
     return { state: { ...state, lives: 0, over: true }, events };
   }
@@ -168,6 +238,29 @@ export function tick(s: RainState, dtMs: number, rng: Rng): { state: RainState; 
     }
   }
   return { state, events };
+}
+
+/** One life back for a blasted heart, never above the start count. */
+function heartBack(s: RainState, d: Drop, events: RainEvent[]): RainState {
+  if (!d.heart) return s;
+  events.push({ type: "heart" });
+  return { ...s, lives: Math.min(s.maxLives, s.lives + 1) };
+}
+
+/** The first star in a world whose next world was shut: the round moves on into it. */
+function maybeAdvance(s: RainState, events: RainEvent[]): RainState {
+  const next = levelById(s.world + 1);
+  if (!s.carryOn || !next || segScore(s) < WORLD_TARGET) return s;
+  events.push({ type: "advance", world: next.id });
+  return {
+    ...s,
+    segments: [...s.segments, { world: s.world, score: segScore(s) }],
+    world: next.id,
+    segStartScore: s.score,
+    segStartBlasts: s.blasts,
+    segStartId: s.nextId,
+    speedLevel: 0,
+  };
 }
 
 function blastOne(s: RainState, d: Drop, events: RainEvent[]): RainState {
@@ -182,15 +275,52 @@ function blastOne(s: RainState, d: Drop, events: RainEvent[]): RainState {
     events.push({ type: "faster" });
   }
   if (blasts === GENTLE_BLASTS) events.push({ type: "ramp" });
+  return heartBack(
+    {
+      ...s,
+      drops: s.drops.filter((x) => x.id !== d.id),
+      score: s.score + points,
+      combo,
+      bestCombo: Math.max(s.bestCombo, combo),
+      blasts,
+      speedLevel,
+    },
+    d,
+    events
+  );
+}
+
+/** The second chance: RESCUE_RIGHT right in a row win one building back; anything wrong ends the game. */
+function answerRescue(
+  s: RainState,
+  typed: string,
+  rng: Rng
+): { state: RainState; result: "blast" | "partial" | "wrong"; events: RainEvent[] } {
+  const q = s.rescue!;
+  const events: RainEvent[] = [];
+  if (String(q.answer) === typed) {
+    const done = q.done + 1;
+    events.push({ type: "rescueStep", done });
+    if (done >= RESCUE_RIGHT) {
+      events.push({ type: "rescued" });
+      return { state: { ...s, rescue: null, lives: 1, sinceSpawn: 0 }, result: "blast", events };
+    }
+    let next = makeProblem(s.world, rng);
+    for (let i = 0; i < 10 && next.prompt === q.prompt; i++) next = makeProblem(s.world, rng);
+    return { state: { ...s, rescue: { prompt: next.prompt, answer: next.answer, done } }, result: "blast", events };
+  }
+  if (String(q.answer).startsWith(typed)) return { state: s, result: "partial", events };
+  events.push({ type: "over" });
   return {
-    ...s,
-    drops: s.drops.filter((x) => x.id !== d.id),
-    score: s.score + points,
-    combo,
-    bestCombo: Math.max(s.bestCombo, combo),
-    blasts,
-    speedLevel,
+    state: { ...s, rescue: null, over: true, missed: [...s.missed, { prompt: q.prompt, answer: q.answer }] },
+    result: "wrong",
+    events,
   };
+}
+
+/** "End game" during the second chance. */
+export function endRescue(s: RainState): RainState {
+  return { ...s, rescue: null, over: true };
 }
 
 /**
@@ -204,6 +334,7 @@ export function typeAnswer(
 ): { state: RainState; result: "blast" | "partial" | "wrong"; events: RainEvent[] } {
   const events: RainEvent[] = [];
   if (s.over || typed === "") return { state: s, result: "partial", events };
+  if (s.rescue) return answerRescue(s, typed, rng);
   const hit = s.drops
     .filter((d) => String(d.answer) === typed)
     .sort((a, b) => b.y - a.y)[0];
@@ -219,11 +350,12 @@ export function typeAnswer(
         for (const d of [...state.drops]) {
           events.push({ type: "blast", drop: d, points: POINTS, multiplier: 1 });
           state = { ...state, drops: state.drops.filter((x) => x.id !== d.id), score: state.score + POINTS, blasts: state.blasts + 1 };
+          state = heartBack(state, d, events);
         }
         state = { ...state, combo };
       }
     }
-    return { state, result: "blast", events };
+    return { state: maybeAdvance(state, events), result: "blast", events };
   }
   if (s.drops.some((d) => String(d.answer).startsWith(typed))) return { state: s, result: "partial", events };
   return { state: { ...s, combo: 0 }, result: "wrong", events };
@@ -287,6 +419,27 @@ export function recordRainScore(
   const next = levelById(world + 1);
   const opened = next && !isWorldOpen(p, next.id) && isWorldOpen(progress, next.id) ? next.id : null;
   return { progress, newBest, opened };
+}
+
+/**
+ * Fold a whole round into progress: every world it passed through keeps its
+ * best. `newBest` and `best` are for the world the round ended in; `opened` is
+ * the highest world this round opened.
+ */
+export function recordRainRound(
+  p: RainProgress,
+  s: RainState
+): { progress: RainProgress; newBest: boolean; best: number; opened: LevelId | null } {
+  let progress = p;
+  let opened: LevelId | null = null;
+  let newBest = false;
+  for (const seg of rainSegments(s)) {
+    const r = recordRainScore(progress, seg.world, seg.score);
+    progress = r.progress;
+    if (r.opened) opened = r.opened;
+    newBest = r.newBest;
+  }
+  return { progress, newBest, best: progress.best[s.world] ?? 0, opened };
 }
 
 export const WORLDS = LEVELS;

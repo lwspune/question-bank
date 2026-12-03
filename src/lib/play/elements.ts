@@ -128,9 +128,20 @@ export function cluesForWorld(w: HuntWorld): Clue[] {
   return out;
 }
 
-/** The next clue: a fact or family one time in three, never the same text twice in a row. */
-export function nextClue(w: HuntWorld, rng: Rng, prev?: Clue): Clue {
+/**
+ * The next clue: a fact or family one time in three, never the same text twice
+ * in a row. `warm`: only a clue that names the element (the warm-up).
+ */
+export function nextClue(w: HuntWorld, rng: Rng, prev?: Clue, warm = false): Clue {
   const all = cluesForWorld(w);
+  if (warm) {
+    const names = all.filter((c) => c.kind === "name");
+    for (let i = 0; i < 20; i++) {
+      const c = pick(rng, names);
+      if (c.text !== prev?.text) return c;
+    }
+    return pick(rng, names);
+  }
   const special = all.filter((c) => c.kind === "family" || c.kind === "fact");
   const plain = all.filter((c) => c.kind !== "family" && c.kind !== "fact");
   for (let i = 0; i < 20; i++) {
@@ -144,6 +155,13 @@ export function nextClue(w: HuntWorld, rng: Rng, prev?: Clue): Clue {
 
 export const HUNT_MS = 60_000;
 export const WRONG_PENALTY_MS = 3000;
+/**
+ * 2026-12-03: first rounds averaged 8 right and 4 wrong. The first clues of a
+ * round name the element, and a run of right answers buys time.
+ */
+export const WARMUP_CLUES = 5;
+export const COMBO_BONUS_EVERY = 5;
+export const COMBO_BONUS_MS = 2000;
 
 export type HuntState = {
   world: HuntWorld;
@@ -155,14 +173,25 @@ export type HuntState = {
   wrong: number;
   missed: { clue: string; answers: number[] }[];
   over: boolean;
+  /** Clues served this round, the one showing included. */
+  served: number;
 };
+
+/** The clue showing is one of the warm-up's. */
+export function isWarmUp(s: HuntState): boolean {
+  return s.served <= WARMUP_CLUES;
+}
+
+function next(s: HuntState, rng: Rng): Pick<HuntState, "clue" | "served"> {
+  return { clue: nextClue(s.world, rng, s.clue, s.served < WARMUP_CLUES), served: s.served + 1 };
+}
 
 export function huntMultiplier(k: number): number {
   return Math.min(5, 1 + Math.floor((Math.max(1, k) - 1) / 3));
 }
 
 export function startHunt(w: HuntWorld, rng: Rng): HuntState {
-  return { world: w, clue: nextClue(w, rng), leftMs: HUNT_MS, score: 0, combo: 0, right: 0, wrong: 0, missed: [], over: false };
+  return { world: w, clue: nextClue(w, rng, undefined, true), leftMs: HUNT_MS, score: 0, combo: 0, right: 0, wrong: 0, missed: [], over: false, served: 1 };
 }
 
 export function tickHunt(s: HuntState, dtMs: number): HuntState {
@@ -171,15 +200,17 @@ export function tickHunt(s: HuntState, dtMs: number): HuntState {
   return { ...s, leftMs, over: leftMs === 0 };
 }
 
-export function tapElement(s: HuntState, z: number, rng: Rng): { state: HuntState; right: boolean; points: number } {
-  if (s.over) return { state: s, right: false, points: 0 };
+export function tapElement(s: HuntState, z: number, rng: Rng): { state: HuntState; right: boolean; points: number; bonusMs: number } {
+  if (s.over) return { state: s, right: false, points: 0, bonusMs: 0 };
   if (s.clue.answers.includes(z)) {
     const combo = s.combo + 1;
     const points = 10 * huntMultiplier(combo);
+    const leftMs = combo % COMBO_BONUS_EVERY === 0 ? Math.min(HUNT_MS, s.leftMs + COMBO_BONUS_MS) : s.leftMs;
     return {
-      state: { ...s, score: s.score + points, combo, right: s.right + 1, clue: nextClue(s.world, rng, s.clue) },
+      state: { ...s, score: s.score + points, combo, right: s.right + 1, leftMs, ...next(s, rng) },
       right: true,
       points,
+      bonusMs: leftMs - s.leftMs,
     };
   }
   const leftMs = Math.max(0, s.leftMs - WRONG_PENALTY_MS);
@@ -191,18 +222,22 @@ export function tapElement(s: HuntState, z: number, rng: Rng): { state: HuntStat
       leftMs,
       over: leftMs === 0,
       missed: [...s.missed, { clue: s.clue.text, answers: s.clue.answers }],
-      clue: nextClue(s.world, rng, s.clue),
+      ...next(s, rng),
     },
     right: false,
     points: 0,
+    bonusMs: 0,
   };
 }
 
 // --- progress, kept in the browser ------------------------------------------
 
 export const HUNT_KEY = "pyqv-element-hunt-v1";
-/** A world's best score at or above this opens the next. A first guess. */
-export const HUNT_TARGET = 250;
+/**
+ * A world's best score at or above this opens the next. 2026-12-03: was 250,
+ * which 4 of 26 players reached in world 1; 11 reached 120.
+ */
+export const HUNT_TARGET = 120;
 export type HuntProgress = { v: 1; best: Partial<Record<HuntWorld, number>> };
 
 export function parseHuntProgress(raw: string | null): HuntProgress {
@@ -241,4 +276,13 @@ export function recordHunt(p: HuntProgress, w: HuntWorld, score: number): { prog
   const next = w < 3 ? ((w + 1) as HuntWorld) : null;
   const opened = next && !isHuntWorldOpen(p, next) && isHuntWorldOpen(progress, next) ? next : null;
   return { progress, newBest, opened };
+}
+
+/** How far the next world is, for the end card; null once it is open or there is none. */
+export function huntNextGoal(p: HuntProgress, w: HuntWorld): { world: HuntWorld; left: number; frac: number } | null {
+  if (w === 3) return null;
+  const nextW = (w + 1) as HuntWorld;
+  if (isHuntWorldOpen(p, nextW)) return null;
+  const best = p.best[w] ?? 0;
+  return { world: nextW, left: HUNT_TARGET - best, frac: best / HUNT_TARGET };
 }

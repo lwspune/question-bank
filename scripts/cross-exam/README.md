@@ -143,6 +143,49 @@ Added while settling NDA Maths against CBSE (2026-11-10):
   statement named in `why`; when the board answer is the whole of what NDA asks, use the stronger
   kind.
 
+Added for Physics (NDA Physics against the State Board, Classes 10-12, 2026-12-03). Most of NDA
+Physics is one-fact questions ("twinkling of stars is due to"), so the kinds read like this:
+- **exact** for a fact: the board question asks the same thing and its answer is the NDA answer,
+  in any format ("What is the reason for twinkling of stars?" against "Twinkling of stars is due
+  to atmospheric ___"). A part of a longer board question that asks it counts, as in Maths
+  ("Explain the formation of a primary rainbow" against NDA's statements on the primary rainbow).
+- **numbers**: a calculation with the same ask and other values (power of a lens of focal length
+  20 cm against 50 cm; a concave lens against a convex one is still numbers). A match-the-columns
+  of the same pairs with one item more or less is numbers.
+- **similar**: the board question explains or lists the phenomenon the NDA question names, but asks
+  it another way ("A rainbow is the combined effect of refraction, dispersion and total internal
+  reflection. Explain." against "A rainbow is produced due to ___"); or the same calculation
+  with a different ask (lenses in contact: total power against focal length of the combination).
+- **A one-formula question turned round is no match.** Power from focal length against focal length
+  from power, refractive index from speed against speed from refractive index: the one line you
+  would write is the formula, which is a topic. The same formula asked the same way is numbers.
+- **A definition is no match for a calculation or a property** ("define focal power" against "power
+  of a lens of focal length 25 cm"; "define relative refractive index" against a speed ratio).
+- **The same cause of a different phenomenon is no match** (stars look higher than they are, and
+  the Sun is seen before sunrise: both atmospheric refraction, different questions).
+
+Read alone by the main session (owner, 2026-12-03: no agents): `prep.ts --single` writes only the
+`-a` folder, the session writes its verdicts as that pass's drafts, and `settle.ts --single`
+accepts its firm pairs and lists its "unsure" ones for a second look.
+
+Added for Chemistry and Biology (NDA against MH Class 9 Science and Technology, 2026-12-03; pilots
+Acids, Bases and Salts and plant and animal tissues). Nearly all NDA Chemistry and Biology is
+one-fact questions, so the Physics reading carries over, with these settled by the pilots:
+- **exact**: the board answer states the NDA answer, even when the board asks for more (a table of
+  acids by basicity whose tribasic row is phosphoric acid, against "which is a tribasic acid?"; a
+  table of hormones whose thyroid row says thyroxine controls metabolism). Check the board
+  ANSWER in the data file before calling it exact: the evidence shows only the question.
+- **numbers** is rare: NDA asks almost no Class 9 sums. The two found are molar mass and mass of
+  n moles (Measurement of Matter). The Class 9 concentration and pH sums have no NDA twin.
+- **similar**: the board answer carries the fact as one line of a longer note or a reason in an
+  odd-one-out, or answers one statement of an NDA set. An odd-one-out whose justification names
+  the fact (no water of crystallisation in common salt) is similar, not exact: its task is
+  sorting.
+- **NDA files facts under other chapters than the board does.** Lime water sits under Chemical
+  Reactions, hard water under Hydrogen and Water, radioactive isotopes under Atomic Structure,
+  and biogas under both Chemistry in Everyday Life and Biology's Ecology. Read the NDA chapter
+  list for each board chapter's facts before fixing a run's targets, not the chapter names.
+
 ### E. What this does not cover
 
 - **A question whose wording is corrected after a run.** Its pairs were judged on the old text and
@@ -158,6 +201,30 @@ The working folders (`generated-papers/cross-exam/<slug>-a`, `-b`, the review sh
 decisions files) are only needed until the run is committed. Delete them after the push, as the
 owner's cleanup rule asks. The settled files in `data/` are the permanent record, and
 `twins:pending` reads only them.
+
+### G. Student handout for one chapter (Word)
+
+When the owner asks for "the questions from <book chapter> that appeared in NDA" as a Word file
+for students:
+
+```sh
+npm run twins:handout -- --chapter=<board chapter uuid> --chapter-no=<printed chapter number> --out=<file.docx> [--topic=<word>]
+```
+
+Run it from the main checkout (it reads `.env.local` for a read-only service-role query). It
+reads only settled `exam_twins` pairs, so a chapter must have been through a run first; one with
+no pairs, or pairs into more than one exam, stops with a message. `--topic` overrides the word in
+"a large part of NDA <topic>" (default: the chapter name, part number dropped, lower case).
+
+**The format is the owner's edit of 2026-12-03** (MH SB XI Trigonometry - II): a centred title and
+subtitle, the counts, the three labels, a "How to use" line, then one table per topic in book
+order (Book question · Question · Asked in NDA). The owner REMOVED the exact-match list, the NDA
+questions in full, the "not in this chapter" note and the answer key, so they stay out. A4, 0.5"
+margins, PYQ Vault footer. Order, labels and counts are the pure model in
+`src/lib/crossExam/handout.ts` (`tests/cross-exam-handout.test.ts`): `section_seq` numbers book
+SECTIONS, not questions, so rows sort by section, then question number, then roman sub-part.
+
+Check the file before sending it: open it in Word (or export it to PDF) and look at the pages.
 
 ## Scaling (owner, 2026-11-06)
 
@@ -256,3 +323,134 @@ matches (3 re-labelled numbers -> similar), settled the 22 unsure (12 kept, 10 r
 missed pairs. The calibration then added 9 more and moved one numbers -> similar (a matrix that is
 its own inverse). What NDA asks that the board books do not drill: property shortcuts (|adj A|,
 det(kA), cyclic determinants, triangle-trig determinants, counting matrices).
+
+### NDA Physics against the State Board (plan `pairs/nda-physics-sb.json`, 2026-12-03)
+
+MH State Board Class 10 (Science and Technology I and II), Class 11 and Class 12, mapped from the
+syllabus rulings' `stateBoard.coveredBy` plus four chapters added by the owner (see the plan's
+note). Read by the main session alone, one pass, no agents (owner); Optics first as the pilot.
+MH State Board Class 9 Science and Technology (ingested 2026-12-03) was added the same day as
+five `-2` runs (gravitation `-3`), matched by chapter name; only the new Class 9 questions were read.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-physics-optics-2026-12-03` | Light and Optics | SB XI Optics, SSC X Refraction of Light, Lenses, Reflection of Light | 104 (20 exact, 21 numbers, 63 similar) | 60 | 46 (19 exact or numbers) |
+| `nda-physics-em-spectrum-2026-12-03` | Light and Optics | SB XI Electromagnetic Waves and Communication System | 9 (1 exact, 0 numbers, 8 similar) | 6 | 7 (1 exact or numbers) |
+| `nda-physics-electricity-2026-12-03` | Electricity and Magnetism, Units | SB XI Electric Current, Electrostatics, Magnetism; HSC XII Current Electricity, Electrostatics, Magnetic Fields due to Electric Current, Magnetic Materials, Electromagnetic Induction; SSC X Effects of Electric Current, Current Electricity | 85 (17 exact, 9 numbers, 59 similar) | 64 | 68 (21 exact or numbers) |
+| `nda-physics-mechanics-2026-12-03` | Kinematics, Laws of Motion, Work Energy and Power, Units | SB XI Mathematical Methods, Motion in a Plane, Laws of Motion, Mechanical Properties of Solids; HSC XII Rotational Dynamics | 67 (3 exact, 9 numbers, 55 similar) | 47 | 63 (12 exact or numbers) |
+| `nda-physics-waves-modern-2026-12-03` | Oscillations and Waves, Sound, Modern Physics | SB XI Sound, Electromagnetic Waves; HSC XII Oscillations, Superposition of Waves, Dual Nature, Structure of Atoms and Nuclei | 52 (11 exact, 3 numbers, 38 similar) | 38 | 40 (12 exact or numbers) |
+| `nda-physics-heat-2026-12-03` | Heat and Thermodynamics | SB XI Thermal Properties of Matter; HSC XII Thermodynamics, Kinetic Theory of Gases and Radiation; SSC X Heat | 29 (2 exact, 1 numbers, 26 similar) | 20 | 25 (3 exact or numbers) |
+| `nda-physics-gravitation-2026-12-03` (+ `-2`) | Gravitation, Astronomy, Units | SB XI Gravitation; SSC X Gravitation, Space Missions | 37 (3 exact, 13 numbers, 21 similar) | 34 | 13 (8 exact or numbers) |
+| `nda-physics-fluids-2026-12-03` | Fluid Mechanics and Properties of Matter | HSC XII Mechanical Properties of Fluids | 8 (0 exact, 1 numbers, 7 similar) | 5 | 5 (1 exact or numbers) |
+| `nda-physics-units-2026-12-03` | Units, Measurement and Dimensions | SB XI Units and Measurements | 4 (3 exact, 0 numbers, 1 similar) | 2 | 4 (3 exact or numbers) |
+| `nda-physics-energy-2026-12-03` | Energy Sources | SSC X Towards Green Energy | 1 (0 exact, 0 numbers, 1 similar) | 1 | 1 (0 exact or numbers) |
+| `nda-physics-optics-2026-12-03-2` | Light and Optics | IX Reflection of Light, Observing Space: Telescopes | 16 (1 exact, 0 numbers, 15 similar) | 7 | 14 (1 exact or numbers) |
+| `nda-physics-electricity-2026-12-03-2` | Electricity and Magnetism, Units | IX Current Electricity | 7 (1 exact, 0 numbers, 6 similar) | 6 | 7 (1 exact or numbers) |
+| `nda-physics-mechanics-2026-12-03-2` | Kinematics, Laws of Motion, Work Energy and Power, Units | IX Laws of Motion, Work and Energy | 16 (1 exact, 5 numbers, 10 similar) | 15 | 14 (5 exact or numbers) |
+| `nda-physics-waves-modern-2026-12-03-2` | Oscillations and Waves, Sound, Modern Physics | IX Study of Sound | 11 (4 exact, 0 numbers, 7 similar) | 6 | 11 (4 exact or numbers) |
+| `nda-physics-gravitation-2026-12-03-3` | Gravitation, Astronomy, Units | IX Observing Space: Telescopes | 0 | 0 | 0 |
+
+**NDA Physics, all runs (2026-12-03):** 446 pairs (67 exact, 62 numbers, 317 similar), 50 of
+them from Class 9. 291 of NDA's 473 PUBLIC Physics questions (62%) now have a twin (271 before
+Class 9). Where the books stop: Class 9 covers motion, work and energy, sound, mirrors and
+simple circuits, but not buoyancy and relative density (0/16; MH teaches it in Class 8), inertia
+questions about everyday objects, or evaporation and boiling; the
+human eye (taught in CBSE Class 10, run below), and static charge and
+lightning (Class 8). Scientists, acronyms and astronomy have no board chapter at all.
+
+### NDA Physics against CBSE Class 10 (plan `pairs/nda-physics-cbse.json`, 2026-12-03)
+
+The two light chapters of NCERT Class 10 Science (the CBSE board papers and textbook questions on
+them), read against NDA Light and Optics in one run so each board question is read once. Read by
+the main session alone, no agents (owner). Not run yet: Electricity and Magnetic Effects of
+Electric Current.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-physics-cbse-light-2026-12-03` | Light and Optics | X Light: Reflection and Refraction, The Human Eye and the Colourful World | 64 (37 exact, 8 numbers, 19 similar) | 55 | 42 (28 exact or numbers) |
+
+Most of those 42 already had a State Board twin: NDA Physics with any twin went 291 to 298 of 473
+(63%). What CBSE adds is firmness: 37 of its 64 pairs are exact, against 20 of 104 in the State
+Board optics run.
+
+### NDA Chemistry against MH Class 9 (plan `pairs/nda-chemistry-sb.json`, 2026-12-03)
+
+MH State Board Class 9 Science and Technology (Classes 10-12 follow below; NCERT not run yet). Matched by
+chapter and subtopic name (see the plan's note); read by the main session alone, no agents
+(owner); Acids, Bases and Salts first as the pilot.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-chemistry-acids-2026-12-03` | Acids, Bases and Salts, Chemical Reactions | IX Acids, Bases and Salts | 13 (3 exact, 0 numbers, 10 similar) | 11 | 11 (3 exact or numbers) |
+| `nda-chemistry-matter-2026-12-03` | Mole Concept, Atomic Structure, Chemical Bonding | IX Measurement of Matter | 7 (1 exact, 2 numbers, 4 similar) | 7 | 6 (3 exact or numbers) |
+| `nda-chemistry-carbon-2026-12-03` (+ `-2`) | Carbon and Its Compounds, Industrial and Applied Chemistry, Chemical Reactions; Chemistry in Everyday Life in `-2` | IX Carbon: An Important Element | 19 (3 exact, 0 numbers, 16 similar) | 11 | 17 (3 exact or numbers) |
+| `nda-chemistry-substances-2026-12-03` | Chemistry in Everyday Life, Industrial and Applied Chemistry, Acids, Bases and Salts, Carbon and Its Compounds, Hydrogen and Water, Atomic Structure | IX Substances in Common Use | 17 (4 exact, 0 numbers, 13 similar) | 10 | 13 (2 exact or numbers) |
+
+**NDA Chemistry (2026-12-03):** 56 pairs (11 exact, 2 numbers, 43 similar); 47 of NDA's 277
+PUBLIC Chemistry questions (17%) have a Class 9 twin. Class 9 does not reach redox and oxidation
+numbers, reaction types, isoelectronic species, cement, glass, paints or fertilisers: those are
+for the Class 10-12 runs.
+
+### NDA Chemistry against MH Classes 10-12 (same plan, 2026-12-03)
+
+SSC Class 10 Science and Technology I, State Board Class 11 and HSC Class 12 Chemistry, matched by
+chapter name; same method, one pass, no agents (owner). Six runs, one per group of NDA chapters.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-chemistry-sb-acids-2026-12-03` | Acids, Bases and Salts, Hydrogen and Water, Mole Concept and Stoichiometry, Chemical Reactions, Industrial and Applied Chemistry, Carbon and Its Compounds | SSC X Acids, Bases and Salts, Environmental Pollution; HSC XII Ionic Equilibria; SB XI Introduction to Analytical Chemistry | 15 (2 exact, 0 numbers, 13 similar) | 14 | 13 (2 exact or numbers) |
+| `nda-chemistry-sb-structure-2026-12-03` | Atomic Structure and Periodic Classification, Mole Concept and Stoichiometry, Chemical Bonding, Matter and Its States | SB XI Some Basic Concepts, Structure of Atom, Modern Periodic Table, Chemical Bonding, Nuclear Chemistry and Radioactivity; SSC X Periodic Classification | 35 (11 exact, 7 numbers, 17 similar) | 28 | 25 (14 exact or numbers) |
+| `nda-chemistry-sb-reactions-2026-12-03` | Chemical Reactions, Metals and Non-Metals, Matter and Its States | SB XI Redox Reactions, Chemical Equilibrium; SSC X Chemical Reactions and Equations; HSC XII Chemical Thermodynamics, Electrochemistry | 23 (9 exact, 0 numbers, 14 similar) | 21 | 17 (6 exact or numbers) |
+| `nda-chemistry-sb-elements-2026-12-03` | Metals and Non-Metals, Industrial and Applied Chemistry, Acids, Bases and Salts, Hydrogen and Water, Carbon and Its Compounds, Chemistry in Everyday Life, Atomic Structure and Periodic Classification, Chemical Reactions | SB XI Group 1 and 2, Group 13-15; HSC XII Groups 16-18, Transition and Inner Transition; SSC X Metallurgy | 38 (11 exact, 0 numbers, 27 similar) | 31 | 30 (9 exact or numbers) |
+| `nda-chemistry-sb-organic-2026-12-03` | Carbon and Its Compounds, Chemistry in Everyday Life, Industrial and Applied Chemistry | SB XI Basic Principles of Organic Chemistry, Hydrocarbons; HSC XII Alcohols, Phenols and Ethers, Coordination Compounds; SSC X Carbon Compounds | 10 (5 exact, 1 numbers, 4 similar) | 9 | 8 (5 exact or numbers) |
+| `nda-chemistry-sb-matter-2026-12-03` | Matter and Its States, Hydrogen and Water, Chemistry in Everyday Life, Carbon and Its Compounds, Practical Chemistry, Industrial and Applied Chemistry, Metals and Non-Metals | SB XI States of Matter, Adsorption and Colloids, Some Analytical Techniques, Chemistry in Everyday Life, Introduction to Analytical Chemistry; HSC XII Solutions, Solid State | 11 (1 exact, 1 numbers, 9 similar) | 11 | 11 (2 exact or numbers) |
+
+**NDA Chemistry, all runs (2026-12-03):** 188 pairs (50 exact, 11 numbers, 127 similar). 127 of
+NDA's 277 PUBLIC Chemistry questions (46%) now have a twin, 44 of them exact or numbers (47 with
+Class 9 alone). Still bare: cement, glass, paints, fertilisers and most industrial processes,
+which no board chapter asks about.
+
+### NDA Biology against MH Class 9 (plan `pairs/nda-biology-sb.json`, 2026-12-03)
+
+Same scope and method; plant and animal tissues first as the pilot.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-biology-tissues-2026-12-03` | Plant Biology, Human Physiology | IX Introduction to Biotechnology | 12 (3 exact, 0 numbers, 9 similar) | 9 | 11 (3 exact or numbers) |
+| `nda-biology-life-processes-2026-12-03` | Human Physiology, Plant Biology | IX Life Processes in Living Organisms | 9 (3 exact, 0 numbers, 6 similar) | 5 | 9 (3 exact or numbers) |
+| `nda-biology-heredity-2026-12-03` | Genetics and Evolution, Cell Biology, Reproduction | IX Heredity and Variation | 4 (2 exact, 0 numbers, 2 similar) | 3 | 4 (2 exact or numbers) |
+| `nda-biology-microbes-2026-12-03` | Microbiology and Disease, Biochemistry, Biodiversity and Classification | IX Useful and Harmful Microbes | 6 (3 exact, 0 numbers, 3 similar) | 5 | 6 (3 exact or numbers) |
+| `nda-biology-classification-2026-12-03` | Biodiversity and Classification, Plant Biology, Reproduction | IX Classification of Plants | 4 (1 exact, 0 numbers, 3 similar) | 3 | 4 (1 exact or numbers) |
+| `nda-biology-ecology-2026-12-03` | Ecology and Environment | IX Energy Flow in an Ecosystem, Environmental Management, Carbon: An Important Element | 4 (1 exact, 0 numbers, 3 similar) | 3 | 3 (1 exact or numbers) |
+
+**NDA Biology (2026-12-03):** 39 pairs (13 exact, 26 similar); 37 of NDA's 199 PUBLIC Biology
+questions (19%) have a Class 9 twin. Class 9 has no cell organelles, digestion, vitamins, blood
+and circulation, respiration volumes, the eye, photosynthesis or flower reproduction, which hold
+most of NDA Biology: those are Class 10-11 (or CBSE Class 9) runs. Its genetic-disorder and
+Mendel questions have no NDA twin.
+
+### NDA Biology against MH Classes 10-12 and CBSE Class 10 (2026-12-03)
+
+SSC Class 10 Science and Technology II, State Board Class 11 and HSC Class 12 Biology (same plan,
+nine `nda-biology-sb-*` runs, matched by chapter name), plus one CBSE run (plan
+`pairs/nda-biology-cbse.json`): The Human Eye and the Colourful World against Human Physiology,
+because NDA asks the eye's parts (cornea, retina, cones) as Biology. Same method, one pass, no
+agents (owner). Not run: SSC X Disaster Management and Towards Green Energy.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-biology-sb-body-2026-12-03` | Human Physiology, Biochemistry, Cell Biology | SSC X Life Processes Part 1, Control and Co-ordination; SB XI Animal Tissue, Biomolecules, Human Nutrition, Excretion and Osmoregulation, Skeleton and Movement | 23 (7 exact, 0 numbers, 16 similar) | 21 | 18 (7 exact or numbers) |
+| `nda-biology-sb-systems-2026-12-03` | Human Physiology, Biochemistry | HSC XII Respiration and Circulation, Control and Coordination | 19 (11 exact, 0 numbers, 8 similar) | 17 | 15 (10 exact or numbers) |
+| `nda-biology-sb-plants-2026-12-03` | Plant Biology, Reproduction, Biodiversity and Classification | SB XI Photosynthesis, Respiration and Energy Transfer, Plant Tissues and Anatomy, Morphology of Flowering Plants; HSC XII Plant Water Relation, Plant Growth and Mineral Nutrition, Reproduction in Lower and Higher Plants | 20 (9 exact, 0 numbers, 11 similar) | 14 | 16 (8 exact or numbers) |
+| `nda-biology-sb-cell-2026-12-03` | Cell Biology, Biochemistry, Genetics and Evolution | SSC X Cell Biology and Biotechnology; SB XI Cell Structure and Organization, Cell Division; HSC XII Biotechnology | 12 (7 exact, 0 numbers, 5 similar) | 7 | 9 (6 exact or numbers) |
+| `nda-biology-sb-genetics-2026-12-03` | Genetics and Evolution, Cell Biology | SSC X Heredity and Evolution; HSC XII Inheritance and Variation, Molecular Basis of Inheritance, Origin and Evolution of Life | 5 (3 exact, 0 numbers, 2 similar) | 5 | 4 (2 exact or numbers) |
+| `nda-biology-sb-reproduction-2026-12-03` | Reproduction, Human Physiology | SSC X Life Processes Part 2; HSC XII Reproduction in Lower and Higher Animals | 15 (6 exact, 0 numbers, 9 similar) | 12 | 13 (6 exact or numbers) |
+| `nda-biology-sb-classification-2026-12-03` | Biodiversity and Classification | SSC X Animal Classification; SB XI Living World, Systematics of Living Organisms, Kingdom Plantae, Kingdom Animalia, Study of Animal Type: Cockroach | 8 (2 exact, 0 numbers, 6 similar) | 8 | 8 (2 exact or numbers) |
+| `nda-biology-sb-health-2026-12-03` (+ `-2`) | Microbiology and Disease, Human Physiology; Ecology and Environment in `-2` | SSC X Introduction to Microbiology, Social Health; HSC XII Human Health and Diseases, Enhancement of Food Production | 20 (12 exact, 0 numbers, 8 similar) | 18 | 13 (7 exact or numbers) |
+| `nda-biology-sb-ecology-2026-12-03` | Ecology and Environment, Biodiversity and Classification | SSC X Environmental Management; HSC XII Biodiversity, Conservation and Environmental Issues, Ecosystems and Energy Flow, Organisms and Populations | 7 (1 exact, 0 numbers, 6 similar) | 7 | 5 (1 exact or numbers) |
+| `nda-biology-cbse-eye-2026-12-03` | Human Physiology | CBSE X The Human Eye and the Colourful World | 4 (3 exact, 0 numbers, 1 similar) | 4 | 2 (2 exact or numbers) |
+
+**NDA Biology, all runs (2026-12-03):** 172 pairs (74 exact, 98 similar). 105 of NDA's 199
+PUBLIC Biology questions (53%) now have a twin, 53 of them exact (37 with Class 9 alone). The
+Classes 10-12 books are pitched above NDA: most of their pairs are one fact inside a longer
+answer, so similar outnumbers exact.
