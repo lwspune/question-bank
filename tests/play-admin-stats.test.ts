@@ -256,5 +256,16 @@ describe("the arcade games (2026-11-18) on /dashboard/play", () => {
     });
     expect(s.games.map((g) => g.game)).toEqual(["number_rain", "launch"]);
     expect(s.recent.find((r) => r.game === "launch")).toMatchObject({ result: "Level 4 · 2 shots", cleared: true });
+    expect(s.recent.find((r) => r.game === "number_rain")).toMatchObject({ result: "World 2 · 340 points, 25 blasted" });
+  });
+
+  it("names the worlds a Number Rain round passed through (2026-12-03: the rain carries on)", () => {
+    const s = buildPlayStats({
+      rounds: [{ userId: "a", createdAt: "2026-12-03T06:00:00Z", metadata: { game: "number_rain", start: 1, world: 3, score: 900, blasts: 80, missed: 7 } }],
+      study: [],
+      names: new Map(),
+      now: new Date("2026-12-03T12:00:00Z"),
+    });
+    expect(s.recent[0]).toMatchObject({ result: "Worlds 1 to 3 · 900 points, 80 blasted" });
   });
 });

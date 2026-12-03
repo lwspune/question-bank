@@ -184,6 +184,30 @@ decisions files) are only needed until the run is committed. Delete them after t
 owner's cleanup rule asks. The settled files in `data/` are the permanent record, and
 `twins:pending` reads only them.
 
+### G. Student handout for one chapter (Word)
+
+When the owner asks for "the questions from <book chapter> that appeared in NDA" as a Word file
+for students:
+
+```sh
+npm run twins:handout -- --chapter=<board chapter uuid> --chapter-no=<printed chapter number> --out=<file.docx> [--topic=<word>]
+```
+
+Run it from the main checkout (it reads `.env.local` for a read-only service-role query). It
+reads only settled `exam_twins` pairs, so a chapter must have been through a run first; one with
+no pairs, or pairs into more than one exam, stops with a message. `--topic` overrides the word in
+"a large part of NDA <topic>" (default: the chapter name, part number dropped, lower case).
+
+**The format is the owner's edit of 2026-12-03** (MH SB XI Trigonometry - II): a centred title and
+subtitle, the counts, the three labels, a "How to use" line, then one table per topic in book
+order (Book question · Question · Asked in NDA). The owner REMOVED the exact-match list, the NDA
+questions in full, the "not in this chapter" note and the answer key, so they stay out. A4, 0.5"
+margins, PYQ Vault footer. Order, labels and counts are the pure model in
+`src/lib/crossExam/handout.ts` (`tests/cross-exam-handout.test.ts`): `section_seq` numbers book
+SECTIONS, not questions, so rows sort by section, then question number, then roman sub-part.
+
+Check the file before sending it: open it in Word (or export it to PDF) and look at the pages.
+
 ## Scaling (owner, 2026-11-06)
 
 Full mapping (NDA, MHT-CET, JEE, NEET against CBSE and State Board, Class 11 and 12) is about

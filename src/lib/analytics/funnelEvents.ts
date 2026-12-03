@@ -267,8 +267,9 @@ export const FUNNEL_EVENTS = [
   "visuals_link_click",
   /**
    * A /play game finished, signed in or not (components/play/report); props:
-   * game (number_rain | word_groups | daily_word | launch | element_hunt |
-   * timeline | pin_it since 2026-11-18), signedIn, and a score or result.
+   * game (number_rain | word_groups | launch | element_hunt | pin_it; also
+   * daily_word and timeline from 2026-11-18 until they left on 2026-12-03),
+   * signedIn, and a score or result.
    * Before 2026-11-18: level + cleared for the speed game, and Word Builder and
    * Daily Word sent word_game_end. Signed-in ones are also user_activity
    * play_round (migration 0267).

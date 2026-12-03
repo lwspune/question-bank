@@ -3,10 +3,8 @@ import { LEVELS } from "./levels";
 import { isWorldOpen, type RainProgress } from "./rain";
 import { MISTAKES, puzzleIndexForDay, type GroupsProgress } from "./groups";
 import { PUZZLES } from "./data/wordGroups";
-import { dayState, MAX_GUESSES, type DailyProgress } from "./words/daily";
 import { LAUNCH_LEVELS, isLaunchOpen, type LaunchProgress } from "./launch";
 import { HUNT_WORLDS, isHuntWorldOpen, type HuntProgress } from "./elements";
-import type { TimelineProgress } from "./timeline";
 import { PLACES_PER_ROUND, type PinProgress } from "./pin";
 
 /**
@@ -16,7 +14,7 @@ import { PLACES_PER_ROUND, type PinProgress } from "./pin";
  * Spec: tests/play-hub.test.ts.
  */
 
-export type GameKey = "number_rain" | "word_groups" | "daily_word" | "launch" | "element_hunt" | "timeline" | "pin_it";
+export type GameKey = "number_rain" | "word_groups" | "launch" | "element_hunt" | "pin_it";
 
 export type PlayGameCard = {
   key: GameKey;
@@ -51,10 +49,7 @@ export const PLAY_SUBJECTS: PlaySubject[] = [
     face: "Aa",
     tagline: "Words from real past papers",
     color: "#3ee6b0",
-    games: [
-      { key: "word_groups", name: "Word Groups", blurb: "Find four groups of four words", href: "/play/word-groups" },
-      { key: "daily_word", name: "Daily Word", blurb: "One past-paper word a day, 6 tries", href: "/play/daily-word" },
-    ],
+    games: [{ key: "word_groups", name: "Word Groups", blurb: "Find four groups of four words", href: "/play/word-groups" }],
   },
   {
     key: "physics",
@@ -71,14 +66,6 @@ export const PLAY_SUBJECTS: PlaySubject[] = [
     tagline: "The periodic table",
     color: "#b48cff",
     games: [{ key: "element_hunt", name: "Element Hunt", blurb: "Find elements on the table, fast", href: "/play/element-hunt" }],
-  },
-  {
-    key: "history",
-    name: "History",
-    face: "1857",
-    tagline: "Events in order",
-    color: "#ff8a9a",
-    games: [{ key: "timeline", name: "Timeline", blurb: "Put events in order, 3 lives", href: "/play/timeline" }],
   },
   {
     key: "geography",
@@ -125,10 +112,8 @@ export function nearestVirtual(from: number, want: number, n: number, total: num
 export type SavedPlay = {
   rain: RainProgress;
   groups: GroupsProgress;
-  daily: DailyProgress;
   launch: LaunchProgress;
   hunt: HuntProgress;
-  timeline: TimelineProgress;
   pin: PinProgress;
 };
 
@@ -136,10 +121,8 @@ export function emptySaved(): SavedPlay {
   return {
     rain: { v: 1, best: {} },
     groups: { v: 1, done: {} },
-    daily: { v: 1, days: {} },
     launch: { v: 1, stars: {} },
     hunt: { v: 1, best: {} },
-    timeline: { v: 1, best: {} },
     pin: { v: 1, best: {} },
   };
 }
@@ -163,13 +146,6 @@ export function gameStatus(game: GameKey, saved: SavedPlay, today: string): stri
       const spare = MISTAKES - d.mistakes;
       return spare === MISTAKES ? "Solved today with no mistakes" : `Solved today with ${spare} mistakes to spare`;
     }
-    case "daily_word": {
-      const d = dayState(saved.daily, today);
-      if (d.solved) return `Solved today in ${d.guesses.length}`;
-      if (d.done) return "Not solved today: new word tomorrow";
-      if (d.guesses.length > 0) return `${d.guesses.length} of ${MAX_GUESSES} tries used`;
-      return "Today's word: not played";
-    }
     case "launch": {
       const won = Object.keys(saved.launch.stars).length;
       if (won === 0) return "Start at level 1";
@@ -182,10 +158,6 @@ export function gameStatus(game: GameKey, saved: SavedPlay, today: string): stri
       if (Object.keys(saved.hunt.best).length === 0) return `Start with ${HUNT_WORLDS[0].name.toLowerCase()}`;
       const open = HUNT_WORLDS.filter((w) => isHuntWorldOpen(saved.hunt, w.id)).pop()!;
       return `${open.name} open · best ${maxOf(saved.hunt.best)}`;
-    }
-    case "timeline": {
-      const best = maxOf(saved.timeline.best);
-      return best === 0 ? "Start with Modern India" : `Best: ${plural(best, "card")} placed`;
     }
     case "pin_it": {
       const best = maxOf(saved.pin.best);
