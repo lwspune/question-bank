@@ -1,43 +1,207 @@
 {
-  "note": "NDA Biology chapters -> the MH State Board chapters that teach them. Class 9 only for now (MH State Board Class 9 Science and Technology, ingested 2026-12-03), matched by chapter and subtopic name: Introduction to Biotechnology (plant and animal tissues) to Plant Biology and Human Physiology; Life Processes in Living Organisms (transport, excretion, nerves, hormones, plant coordination) to Human Physiology and Plant Biology; Heredity and Variation to Genetics and Evolution, Cell Biology and Reproduction; Useful and Harmful Microbes to Microbiology and Disease, Biochemistry and Biodiversity and Classification (fungi); Classification of Plants to Biodiversity and Classification, Plant Biology and Reproduction; Energy Flow in an Ecosystem and Environmental Management to Ecology and Environment, with Carbon: An Important Element read there too because NDA files its biogas questions under Ecology. Weather and monsoon questions in Environmental Management belong to NDA Geography, not run here. Classes 10-12 and NCERT not run yet. Read by the main session alone, one pass, no agents (owner, 2026-12-03); tissues first as the pilot. Run name = <slug>-<settled date>.",
+  "note": "NDA Biology chapters -> the MH State Board chapters that teach them. Class 9 only for now (MH State Board Class 9 Science and Technology, ingested 2026-12-03), matched by chapter and subtopic name: Introduction to Biotechnology (plant and animal tissues) to Plant Biology and Human Physiology; Life Processes in Living Organisms (transport, excretion, nerves, hormones, plant coordination) to Human Physiology and Plant Biology; Heredity and Variation to Genetics and Evolution, Cell Biology and Reproduction; Useful and Harmful Microbes to Microbiology and Disease, Biochemistry and Biodiversity and Classification (fungi); Classification of Plants to Biodiversity and Classification, Plant Biology and Reproduction; Energy Flow in an Ecosystem and Environmental Management to Ecology and Environment, with Carbon: An Important Element read there too because NDA files its biogas questions under Ecology. Weather and monsoon questions in Environmental Management belong to NDA Geography, not run here. Classes 10-12 and NCERT not run yet. Read by the main session alone, one pass, no agents (owner, 2026-12-03); tissues first as the pilot. Run name = <slug>-<settled date>. Classes 10-12 added 2026-12-03 as the nine `nda-biology-sb-*` runs, matched by chapter name (no rulings spine for Biology): Class X is SSC Science and Technology II; XI and XII are the Biology books. Not run: X Disaster Management and Towards Green Energy (no NDA Biology content).",
   "exam": "NDA",
   "subject": "Biology",
   "boardExams": {
-    "IX": "Maharashtra State Board Class 9"
+    "IX": "Maharashtra State Board Class 9",
+    "X1": "Maharashtra State Board Class 10",
+    "X2": "Maharashtra State Board Class 10",
+    "XI": "Maharashtra State Board Class 11",
+    "XII": "Maharashtra HSC Class 12"
   },
   "boardSubjects": {
-    "IX": "Science and Technology"
+    "IX": "Science and Technology",
+    "X1": "Science and Technology I",
+    "X2": "Science and Technology II"
   },
   "runs": [
     {
       "slug": "nda-biology-tissues",
-      "targets": ["Plant Biology", "Human Physiology"],
-      "board": ["IX|Introduction to Biotechnology"]
+      "targets": [
+        "Plant Biology",
+        "Human Physiology"
+      ],
+      "board": [
+        "IX|Introduction to Biotechnology"
+      ]
     },
     {
       "slug": "nda-biology-life-processes",
-      "targets": ["Human Physiology", "Plant Biology"],
-      "board": ["IX|Life Processes in Living Organisms"]
+      "targets": [
+        "Human Physiology",
+        "Plant Biology"
+      ],
+      "board": [
+        "IX|Life Processes in Living Organisms"
+      ]
     },
     {
       "slug": "nda-biology-heredity",
-      "targets": ["Genetics and Evolution", "Cell Biology", "Reproduction"],
-      "board": ["IX|Heredity and Variation"]
+      "targets": [
+        "Genetics and Evolution",
+        "Cell Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "IX|Heredity and Variation"
+      ]
     },
     {
       "slug": "nda-biology-microbes",
-      "targets": ["Microbiology and Disease", "Biochemistry", "Biodiversity and Classification"],
-      "board": ["IX|Useful and Harmful Microbes"]
+      "targets": [
+        "Microbiology and Disease",
+        "Biochemistry",
+        "Biodiversity and Classification"
+      ],
+      "board": [
+        "IX|Useful and Harmful Microbes"
+      ]
     },
     {
       "slug": "nda-biology-classification",
-      "targets": ["Biodiversity and Classification", "Plant Biology", "Reproduction"],
-      "board": ["IX|Classification of Plants"]
+      "targets": [
+        "Biodiversity and Classification",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "IX|Classification of Plants"
+      ]
     },
     {
       "slug": "nda-biology-ecology",
-      "targets": ["Ecology and Environment"],
-      "board": ["IX|Energy Flow in an Ecosystem", "IX|Environmental Management", "IX|Carbon: An Important Element"]
+      "targets": [
+        "Ecology and Environment"
+      ],
+      "board": [
+        "IX|Energy Flow in an Ecosystem",
+        "IX|Environmental Management",
+        "IX|Carbon: An Important Element"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-body",
+      "targets": [
+        "Human Physiology",
+        "Biochemistry",
+        "Cell Biology"
+      ],
+      "board": [
+        "X2|Life Processes in Living Organisms Part 1",
+        "X2|Control and Co-ordination",
+        "XI|Animal Tissue",
+        "XI|Biomolecules",
+        "XI|Human Nutrition",
+        "XI|Excretion and Osmoregulation",
+        "XI|Skeleton and Movement"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-systems",
+      "targets": [
+        "Human Physiology",
+        "Biochemistry"
+      ],
+      "board": [
+        "XII|Respiration and Circulation",
+        "XII|Control and Coordination"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-plants",
+      "targets": [
+        "Plant Biology",
+        "Reproduction",
+        "Biodiversity and Classification"
+      ],
+      "board": [
+        "XI|Photosynthesis",
+        "XI|Respiration and Energy Transfer",
+        "XI|Plant Tissues and Anatomy",
+        "XI|Morphology of Flowering Plants",
+        "XII|Plant Water Relation",
+        "XII|Plant Growth and Mineral Nutrition",
+        "XII|Reproduction in Lower and Higher Plants"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-cell",
+      "targets": [
+        "Cell Biology",
+        "Biochemistry",
+        "Genetics and Evolution"
+      ],
+      "board": [
+        "X2|Cell Biology and Biotechnology",
+        "XI|Cell Structure and Organization",
+        "XI|Cell Division",
+        "XII|Biotechnology"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-genetics",
+      "targets": [
+        "Genetics and Evolution",
+        "Cell Biology"
+      ],
+      "board": [
+        "X2|Heredity and Evolution",
+        "XII|Inheritance and Variation",
+        "XII|Molecular Basis of Inheritance",
+        "XII|Origin and Evolution of Life"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-reproduction",
+      "targets": [
+        "Reproduction",
+        "Human Physiology"
+      ],
+      "board": [
+        "X2|Life Processes in Living Organisms Part 2",
+        "XII|Reproduction in Lower and Higher Animals"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-classification",
+      "targets": [
+        "Biodiversity and Classification"
+      ],
+      "board": [
+        "X2|Animal Classification",
+        "XI|Living World",
+        "XI|Systematics of Living Organisms",
+        "XI|Kingdom Plantae",
+        "XI|Kingdom Animalia",
+        "XI|Study of Animal Type: Cockroach"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-health",
+      "targets": [
+        "Microbiology and Disease",
+        "Human Physiology",
+        "Ecology and Environment"
+      ],
+      "board": [
+        "X2|Introduction to Microbiology",
+        "X2|Social Health",
+        "XII|Human Health and Diseases",
+        "XII|Enhancement of Food Production"
+      ]
+    },
+    {
+      "slug": "nda-biology-sb-ecology",
+      "targets": [
+        "Ecology and Environment",
+        "Biodiversity and Classification"
+      ],
+      "board": [
+        "X2|Environmental Management",
+        "XII|Biodiversity, Conservation and Environmental Issues",
+        "XII|Ecosystems and Energy Flow",
+        "XII|Organisms and Populations"
+      ]
     }
   ]
 }
