@@ -311,7 +311,8 @@ det(kA), cyclic determinants, triangle-trig determinants, counting matrices).
 MH State Board Class 10 (Science and Technology I and II), Class 11 and Class 12, mapped from the
 syllabus rulings' `stateBoard.coveredBy` plus four chapters added by the owner (see the plan's
 note). Read by the main session alone, one pass, no agents (owner); Optics first as the pilot.
-Class 9 not run: the bank has no Class 9 Science.
+MH State Board Class 9 Science and Technology (ingested 2026-12-03) was added the same day as
+five `-2` runs (gravitation `-3`), matched by chapter name; only the new Class 9 questions were read.
 
 | run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
 |---|---|---|---|---|---|
@@ -325,10 +326,16 @@ Class 9 not run: the bank has no Class 9 Science.
 | `nda-physics-fluids-2026-12-03` | Fluid Mechanics and Properties of Matter | HSC XII Mechanical Properties of Fluids | 8 (0 exact, 1 numbers, 7 similar) | 5 | 5 (1 exact or numbers) |
 | `nda-physics-units-2026-12-03` | Units, Measurement and Dimensions | SB XI Units and Measurements | 4 (3 exact, 0 numbers, 1 similar) | 2 | 4 (3 exact or numbers) |
 | `nda-physics-energy-2026-12-03` | Energy Sources | SSC X Towards Green Energy | 1 (0 exact, 0 numbers, 1 similar) | 1 | 1 (0 exact or numbers) |
+| `nda-physics-optics-2026-12-03-2` | Light and Optics | IX Reflection of Light, Observing Space: Telescopes | 16 (1 exact, 0 numbers, 15 similar) | 7 | 14 (1 exact or numbers) |
+| `nda-physics-electricity-2026-12-03-2` | Electricity and Magnetism, Units | IX Current Electricity | 7 (1 exact, 0 numbers, 6 similar) | 6 | 7 (1 exact or numbers) |
+| `nda-physics-mechanics-2026-12-03-2` | Kinematics, Laws of Motion, Work Energy and Power, Units | IX Laws of Motion, Work and Energy | 16 (1 exact, 5 numbers, 10 similar) | 15 | 14 (5 exact or numbers) |
+| `nda-physics-waves-modern-2026-12-03-2` | Oscillations and Waves, Sound, Modern Physics | IX Study of Sound | 11 (4 exact, 0 numbers, 7 similar) | 6 | 11 (4 exact or numbers) |
+| `nda-physics-gravitation-2026-12-03-3` | Gravitation, Astronomy, Units | IX Observing Space: Telescopes | 0 | 0 | 0 |
 
-**NDA Physics, all runs (2026-12-03):** 396 pairs (60 exact, 57 numbers, 279 similar). 271
-of NDA's 473 PUBLIC Physics questions (57%) now have a twin. Where the books stop: NDA asks Class 9
-material the State Board books 10-12 do not drill (buoyancy and relative density 0/16, Newton's
-first law and inertia, the sound frequency bands, evaporation and boiling), plane mirrors and the
+**NDA Physics, all runs (2026-12-03):** 446 pairs (67 exact, 62 numbers, 317 similar), 50 of
+them from Class 9. 291 of NDA's 473 PUBLIC Physics questions (62%) now have a twin (271 before
+Class 9). Where the books stop: Class 9 covers motion, work and energy, sound, mirrors and
+simple circuits, but not buoyancy and relative density (0/16; MH teaches it in Class 8), inertia
+questions about everyday objects, or evaporation and boiling; the
 human eye (taught in CBSE Class 10, already in the bank, not yet run), and static charge and
 lightning (Class 8). Scientists, acronyms and astronomy have no board chapter at all.
