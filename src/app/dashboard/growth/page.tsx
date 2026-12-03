@@ -133,6 +133,9 @@ import {
   PLAY_PLAYERS_MIN,
   NOTES_VISUALS_OPENERS_KEEP,
   NOTES_VISUALS_PRACTISE_PCT,
+  FIX_CHECKS_ANSWERED_MIN,
+  FIX_CHECKS_COMPLETION_BASELINE_PCT,
+  FIX_CHECKS_COMPLETION_DROP_POINTS,
   PARTNER_COURSE_TAPPERS_KEEP,
   EXAM_ROOMS_JOINERS_KEEP,
   EXAM_ROOMS_RETURN_LIFT,
@@ -1073,6 +1076,14 @@ export default async function GrowthPage() {
             keep the Download Pass if {DOWNLOAD_PASS_KEEP_PAID_PCT}%+ of students shown a download box&rsquo;s offer pay
             ({DOWNLOAD_PASS_BASELINE_PAID_PCT}% before) and takings per student stay at Rs{" "}
             {DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET}+; switch its plan off if takings per student fall below that.
+          </p>
+        );
+      case "fix-checks":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/drill/fix-checks-readout.sql:
+            keep check-backs if {FIX_CHECKS_ANSWERED_MIN}+ are answered and drill completion stays within{" "}
+            {FIX_CHECKS_COMPLETION_DROP_POINTS} points of {FIX_CHECKS_COMPLETION_BASELINE_PCT}%.
           </p>
         );
       case "practice-trial":

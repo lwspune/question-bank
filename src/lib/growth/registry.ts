@@ -598,6 +598,15 @@ export const ME_CLASS_OFFER_YES_KEEP_PCT = 5;
 export const NOTES_VISUALS_OPENERS_KEEP = 100;
 export const NOTES_VISUALS_PRACTISE_PCT = 20;
 /**
+ * "fix-checks": drills started in the 30 days to 2026-12-03 (staff left out)
+ * that reached drill_completed within 2 hours: 936 of 1,632 (57%). Check-backs
+ * must not cost more than FIX_CHECKS_COMPLETION_DROP_POINTS of it.
+ */
+export const FIX_CHECKS_COMPLETION_BASELINE_PCT = 57;
+export const FIX_CHECKS_COMPLETION_DROP_POINTS = 2;
+/** Check-backs answered in 4 weeks for the read to mean anything. */
+export const FIX_CHECKS_ANSWERED_MIN = 100;
+/**
  * "partner-courses": different students (accounts, else browsers; staff left
  * out) who tap a partner course on /store in 6 weeks, for the trial to be taken
  * to Defence Mania as a commission or coupon deal (owner, 2026-11-17).
@@ -710,7 +719,8 @@ export type Readout =
   | "exam-rooms"
   | "homi-bhabha-score"
   | "download-pass"
-  | "question-pages";
+  | "question-pages"
+  | "fix-checks";
 
 export type Experiment = {
   id: string;
@@ -2045,6 +2055,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-23",
     windowDays: 28,
     readout: "notes-visuals",
+    status: "running",
+  },
+  {
+    id: "fix-checks",
+    title: "Check-backs: a fixed mistake comes back once to see if it held",
+    change:
+      "A question fixed in the drill (right after a miss) comes back once, 14+ days later, in a free place of Fix your mistakes (at most 2 in a drill, never pushing out a waiting mistake, never counted as waiting). It carries a Check-back pill and \"You fixed this 3 weeks ago. Is it still fixed?\"; right says \"It held\", wrong puts it back on the list (the old rule). /drill?scope=checks serves check-backs alone.",
+    why: "A question got wrong and then right was right again 82% of the time when it came back within a week and 59% after a week or more: about 4 in 10 fixes fade. On 2026-12-03, 469 students had 3,312 fixes 14+ days old that nothing had checked, and only 117 fixes had ever been seen again that late (43 held, 74 slipped).",
+    metric:
+      "Check-backs answered (drill answers with metadata.check), the share held, and slipped ones fixed again within 14 days; drill completion (drill_completed within 2 hours of drill_started) against the 57% before. scripts/drill/fix-checks-readout.sql",
+    rule: `Read at 4 weeks. Keep if ${FIX_CHECKS_ANSWERED_MIN}+ check-backs are answered and drill completion stays within ${FIX_CHECKS_COMPLETION_DROP_POINTS} points of ${FIX_CHECKS_COMPLETION_BASELINE_PCT}%. If completion falls further, bring it to the owner with a choice: 1 check-back a drill, or check-backs only on /drill?scope=checks.`,
+    liveSince: "2026-12-03",
+    windowDays: 28,
+    readout: "fix-checks",
     status: "running",
   },
 ];
