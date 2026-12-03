@@ -1171,9 +1171,9 @@
     "difficulty": "MODERATE",
     "context": "In \\(\\Delta ABC\\) prove that",
     "setLabel": "3.5 SolvedEx.1",
-    "stem": "\\(\\cot A\\,\\cot B + \\cot B\\,\\cot + \\cot C\\,\\cot A = 1\\)",
+    "stem": "\\(\\cot A\\,\\cot B + \\cot B\\,\\cot C + \\cot C\\,\\cot A = 1\\)",
     "solution": "In \\(\\Delta ABC\\), \\(A + B + C = \\pi\\)\n\n\\(\\therefore A + B = \\pi - C\\)\n\n\\(\\therefore \\tan(A + B) = \\tan(\\pi - C)\\)\n\n\\(\\therefore \\dfrac{\\tan A + \\tan B}{1 - \\tan A\\,\\tan B} = \\tan(\\pi - C)\\)\n\n\\(\\therefore \\tan A + \\tan B = -\\tan C + \\tan A\\,\\tan B\\,\\tan C\\)\n\n\\(\\therefore \\tan A + \\tan B + \\tan C = \\tan A\\,\\tan B\\,\\tan C\\)\n\n\\(\\therefore \\dfrac{1}{\\cot A} + \\dfrac{1}{\\cot B} + \\dfrac{1}{\\cot C} = \\dfrac{1}{\\cot A}\\cdot\\dfrac{1}{\\cot B}\\cdot\\dfrac{1}{\\cot C}\\)\n\n\\(\\therefore \\cot A\\,\\cot B + \\cot B\\,\\cot C + \\cot C\\,\\cot A = 1\\)",
-    "_note": "Printed defect in the STATEMENT, transcribed as-is: the book prints \"cotA cot B + cot B cot + cot C  cotA = 1\" — the second product's second factor is missing, i.e. \"cot B cot\" has no angle after it. The intended statement is cotA cotB + cotB cotC + cotC cotA = 1, which is exactly what the book's own final line of this solution prints."
+    "_note": "Printed defect in the STATEMENT, CORRECTED here 2026-12-03 (owner asked; was transcribed as printed until then, and the live row was fixed in place with its hash recomputed by buildRecords): the book prints \"cotA cot B + cot B cot + cot C  cotA = 1\" — the second product's second factor is missing, i.e. \"cot B cot\" has no angle after it. The intended statement is cotA cotB + cotB cotC + cotC cotA = 1, which is exactly what the book's own final line of this solution prints."
   },
   {
     "ref": "3.5 SolvedEx.1(v)",

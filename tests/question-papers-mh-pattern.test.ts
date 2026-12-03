@@ -32,6 +32,18 @@ describe("parseRef / printedNumber — the board's own question numbers", () => 
     expect(printedNumber(["2", "A", "1"])).toBe("2 (A) (1)");
     expect(printedNumber(["3"])).toBe("3");
   });
+  // The SSC Marathi language paper numbers its groups in Devanagari letters and
+  // prints a choice of two as columns; the transcription keeps each as its own
+  // row, suffixed "पर्याय N" (scripts/mh-ssc-10/MARATHI_LANGUAGE_BRIEF.md).
+  it("reads the Marathi paper's Devanagari groups and its alternatives", () => {
+    expect(parseRef("Q1(अ)(1)")).toEqual(["1", "अ", "1"]);
+    expect(parseRef("Q4(आ)(1)(4)")).toEqual(["4", "आ", "1", "4"]);
+    expect(parseRef("Q2(इ)")).toEqual(["2", "इ"]);
+    expect(parseRef("Q2(आ) पर्याय 1")).toEqual(["2", "आ", "पर्याय 1"]);
+    expect(parseRef("Q5(अ)(1) पर्याय 2")).toEqual(["5", "अ", "1", "पर्याय 2"]);
+    expect(printedNumber(["2", "आ", "पर्याय 1"])).toBe("2 (आ) पर्याय 1");
+    expect(printedNumber(["1", "अ", "1"])).toBe("1 (अ) (1)");
+  });
 });
 
 // An HSC-shaped paper: Section A of separate one-markers, a section of
