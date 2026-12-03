@@ -60,3 +60,29 @@ export function splitMethodNotes(solution: string | null | undefined): { solutio
     .trim();
   return { solution: tidy.length ? tidy : null, notes };
 }
+
+/**
+ * Chapter voice (owner, 2026-12-03): a solution that talks ABOUT the textbook
+ * instead of answering. A page citation ("(p13)"), "the chapter does not
+ * mention X", "a short note cannot be written from this lesson" all tell a
+ * student how the answer was sourced, which is a method note in prose. A note on
+ * a misprint or on a textbook key that differs is NOT this: it changes what the
+ * student does with the question.
+ */
+const CHAPTER_VOICE_RES = [
+  // Lowercase only: "(P680)" is a photosystem and "(P1)" a labelled person.
+  /\(pp?\.? ?\d+(?:\s?-\s?\d+)?\)/,
+  /\b(?:the|this) (?:chapter|lesson|textbook|book)(?:'s)? (?:does not|doesn't|never|nowhere) (?:mention|state|name|describe|use|print|give|define|say|explain|cover|list|discuss)/i,
+  /cannot be written from (?:this|the) (?:lesson|chapter|textbook|book)/i,
+];
+
+/** The chapter-voice phrases in a solution (empty when it answers in its own voice). */
+export function chapterVoiceHits(solution: string | null | undefined): string[] {
+  if (!solution) return [];
+  const hits: string[] = [];
+  for (const re of CHAPTER_VOICE_RES) {
+    const m = solution.match(re);
+    if (m) hits.push(m[0]);
+  }
+  return hits;
+}

@@ -12,7 +12,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { METHOD_NOTE_OPENINGS, hasMethodNote, splitMethodNotes } from "@/lib/questions/methodNotes";
+import { METHOD_NOTE_OPENINGS, chapterVoiceHits, hasMethodNote, splitMethodNotes } from "@/lib/questions/methodNotes";
 
 const NOTES = [
   "[Answer worked out by PYQ Vault: MSTA has not published a key for this paper. Two independent solutions agreed.]",
@@ -95,4 +95,40 @@ describe("no script writes a method note into a solution", () => {
       );
     expect(hits).toEqual([]);
   }, 180_000);
+});
+
+/**
+ * Chapter voice (owner, 2026-12-03): a solution that talks ABOUT the textbook
+ * instead of answering ("(p13)", "the chapter does not mention X", "a short note
+ * cannot be written from this lesson") tells a student how the answer was
+ * sourced, not the answer. ~260 MH textbook rows shipped like this.
+ */
+describe("chapterVoiceHits", () => {
+  it.each([
+    ["a page citation", 'glucose is oxidized in three steps" (p13). Those three steps'],
+    ["a page range", "the chart (pp. 42-43) lists them"],
+    ["the chapter does not mention", "[Note: the chapter does not mention *Riccia*; it is matched by elimination.]"],
+    ["the textbook never states", "The textbook never states the reason directly."],
+    ["this lesson does not describe", "This chapter does not describe the Chipko Movement."],
+    ["cannot be written from this lesson", "so a short note on it cannot be written from this lesson."],
+  ])("flags %s", (_label, text) => {
+    expect(chapterVoiceHits(text).length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ["a textbook-key note", "[Textbook note: the book prints the answer as 2.25 m/s squared; it should read 2.25 m/s.]"],
+    ["a misprint note", "[Note: the question asks for the change in capacitance, but all four options give the new value.]"],
+    ["maths with p and a number", "Put \(p(2) = 0\), so \(p = 2\) (p is a prime)."],
+    ["a plain answer", "**Metaphase.** All chromosomes lie on the equatorial plane."],
+    ["a photosystem name", "Light excites the reaction centre (P680) of photosystem II."],
+    ["a labelled person", "Seat the persons (P1) to (P6) in a row."],
+    ["a photosystem name", "Light excites the reaction centre (P680) of photosystem II."],
+    ["a labelled person", "Seat the persons (P1) to (P6) in a row."],
+  ])("leaves %s alone", (_label, text) => {
+    expect(chapterVoiceHits(text)).toEqual([]);
+  });
+
+  it("returns nothing for an empty solution", () => {
+    expect(chapterVoiceHits(null)).toEqual([]);
+  });
 });
