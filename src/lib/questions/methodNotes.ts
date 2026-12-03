@@ -73,6 +73,7 @@ const CHAPTER_VOICE_RES = [
   // Lowercase only: "(P680)" is a photosystem and "(P1)" a labelled person.
   /\((?:printed )?pp?\.? ?\d+(?:\s?[-–,]\s?p?\d+)*\)/,
   /\bprinted pp?\.? ?\d+/,
+  /\bon pp?\.? ?\d+\b/,
   /\b(?:the|this) (?:chapter|lesson|textbook|book)(?:'s)? (?:does not|doesn't|never|nowhere) (?:mention|state|name|describe|use|print|give|define|say|explain|cover|list|discuss)/i,
   /cannot be written from (?:this|the) (?:lesson|chapter|textbook|book)/i,
 ];

@@ -46,6 +46,7 @@ const PREFILTERS = [
   String.raw`\(pp?\.? ?[0-9]+`,
   String.raw`(chapter|lesson|textbook|book)('s)? (does not|doesn't|never|nowhere) (mention|state|name|describe|use|print|give|define|say|explain|cover|list|discuss)`,
   "cannot be written from",
+  String.raw`(printed|on) pp?\.? ?[0-9]`,
 ];
 
 type Row = {
@@ -189,8 +190,16 @@ const CITE_RE = / ?\((?:printed )?pp?\.? ?\d+(?:\s?[-–,]\s?p?\d+)*\)/g;
  * "<<<" fragment (which must occur exactly once) replaced by its ">>>" text.
  * Returns the new text, or an error.
  */
+/** "The definition, on printed p140, is short" -> "The definition is short"; "states on printed p141:" -> "states:". */
+const PAGE_REF = String.raw`(?:printed )?pp?\.? ?\d+(?:\s?[-–]\s?\d+)?`;
+const INLINE_CITES: [RegExp, string][] = [
+  [new RegExp(String.raw`, on ${PAGE_REF},`, "g"), ""],
+  [new RegExp(String.raw` (?:on|at) ${PAGE_REF}\b`, "g"), ""],
+];
+
 function applyEdits(old: string, body: string): { solution: string } | { error: string } {
   let s = old.replace(CITE_RE, "");
+  for (const [re, to] of INLINE_CITES) s = s.replace(re, to);
   const ops = body.split(/^<<<\n/m).slice(1);
   for (const op of ops) {
     const [from, to = ""] = op.split(/^>>>\n?/m);

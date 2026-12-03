@@ -109,6 +109,7 @@ describe("chapterVoiceHits", () => {
     ["a page range", "the chart (pp. 42-43) lists them"],
     ["a list of pages", "the main cause of harm (p39, p42)."],
     ["a printed page in prose", "a box on printed p41, which says"],
+    ["a bare page in prose", "The consequence is given on p20: crossing over occurs"],
     ["the chapter does not mention", "[Note: the chapter does not mention *Riccia*; it is matched by elimination.]"],
     ["the textbook never states", "The textbook never states the reason directly."],
     ["this lesson does not describe", "This chapter does not describe the Chipko Movement."],
