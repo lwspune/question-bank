@@ -231,7 +231,7 @@ function readDrafts(only?: string, rows?: Map<string, Row>): { batch: string; dr
   const all = rows ?? readRows();
   const ids = [...all.keys()];
   return readdirSync(DRAFTS)
-    .filter((f) => f.endsWith(".txt") && (!only || f === `${only}.txt`))
+    .filter((f) => f.endsWith(".txt") && (!only || f.startsWith(only)))
     .map((f) => {
       const text = readFileSync(join(DRAFTS, f), "utf8").replace(/\r\n/g, "\n");
       const errors: string[] = [];
