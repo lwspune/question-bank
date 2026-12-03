@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildProdTemplate, settingParamName, NOINDEX_CODE } from "../scripts/aws/prod-template.mjs";
+import { buildProdTemplate, settingParamName, NOINDEX_CODE, VIEWER_REQUEST_CODE } from "../scripts/aws/prod-template.mjs";
 
 /**
  * AWS production stack (Step 2, owner 2026-12-03). Built from OpenNext's output like the lab's,
@@ -133,5 +133,71 @@ describe("cron and alarms", () => {
       "Fn::If": ["HasAlertEmail", [{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }], { Ref: "AWS::NoValue" }],
     });
     expect(t.Parameters.AlertEmail.Default).toBe("");
+  });
+});
+
+/**
+ * On Vercel the middleware runs BEFORE the CDN cache; here CloudFront answers from cache before the
+ * middleware runs. So the cache key must carry every input the middleware reads where it picks
+ * between cached copies: the host (www vs intl), and for / and /browse the sign-in cookie, the
+ * qb_exam cookie and (for /browse) the country. Keyed on the INPUTS, never the decision, so a key
+ * can only be too fine (an extra miss), never too coarse (someone else's copy).
+ */
+describe("cache key", () => {
+  const run = (uri: string, opts: { cookies?: Record<string, string>; country?: string; host?: string } = {}) => {
+    const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
+    const headers: any = { host: { value: opts.host ?? "www.pyqvault.com" } };
+    if (opts.country) headers["cloudfront-viewer-country"] = { value: opts.country };
+    const cookies: any = {};
+    for (const [k, v] of Object.entries(opts.cookies ?? {})) cookies[k] = { value: v };
+    const req = handler({ request: { uri, headers, cookies } });
+    return { host: req.headers["x-forwarded-host"]?.value, variant: req.headers["x-pv-variant"]?.value };
+  };
+
+  it("keys every server page on the host and the variant header", () => {
+    const h = R(buildProdTemplate(base)).ServerCachePolicy.Properties.CachePolicyConfig.ParametersInCacheKeyAndForwardedToOrigin.HeadersConfig.Headers;
+    expect(h).toContain("x-forwarded-host");
+    expect(h).toContain("x-pv-variant");
+    expect(h.length).toBeLessThanOrEqual(10);
+    expect(run("/notes", { host: "intl.pyqvault.com" }).host).toBe("intl.pyqvault.com");
+  });
+
+  it("leaves other pages one shared copy, whatever the cookies or country", () => {
+    expect(run("/notes", { cookies: { qb_exam: "nda", "sb-x-auth-token": "t" }, country: "US" }).variant).toBeUndefined();
+  });
+
+  it("splits / by sign-in cookie and chosen exam, not by country", () => {
+    const anon = run("/").variant;
+    expect(run("/", { cookies: { qb_exam: "nda" } }).variant).not.toBe(anon);
+    expect(run("/", { cookies: { "sb-abc-auth-token.0": "t" } }).variant).not.toBe(anon);
+    expect(run("/", { cookies: { other: "x" } }).variant).toBe(anon);
+    expect(run("/", { country: "US" }).variant).toBe(run("/", { country: "IN" }).variant);
+  });
+
+  it("splits /browse by country as well", () => {
+    expect(run("/browse", { country: "US" }).variant).not.toBe(run("/browse", { country: "IN" }).variant);
+    expect(run("/browse", { country: "IN", cookies: { qb_exam: "cds" } }).variant).not.toBe(run("/browse", { country: "IN" }).variant);
+  });
+
+  it("bounds a strange exam cookie to one value, so it cannot make endless copies", () => {
+    const a = run("/", { cookies: { qb_exam: "<script>" } }).variant;
+    expect(a).toBe(run("/", { cookies: { qb_exam: "x".repeat(200) } }).variant);
+    expect(a).not.toMatch(/script/);
+  });
+
+  it("caches robots and sitemaps at CloudFront for an hour, though Next sends max-age=0", () => {
+    const t: any = buildProdTemplate(base);
+    const d = dist(t);
+    const pats = d.CacheBehaviors.map((b: any) => b.PathPattern);
+    for (const p of ["/robots.txt", "/sitemap*", "/questions-sitemap*"]) {
+      const b = d.CacheBehaviors.find((x: any) => x.PathPattern === p);
+      expect(b, p).toBeDefined();
+      expect(b.TargetOriginId).toBe("server");
+      expect(b.CachePolicyId).toEqual({ Ref: "FeedCachePolicy" });
+      expect(pats.indexOf(p)).toBeLessThan(pats.indexOf("_next/*"));
+    }
+    const c = R(t).FeedCachePolicy.Properties.CachePolicyConfig;
+    expect(c.MinTTL).toBe(3600);
+    expect(c.ParametersInCacheKeyAndForwardedToOrigin.HeadersConfig.Headers).toContain("x-forwarded-host");
   });
 });

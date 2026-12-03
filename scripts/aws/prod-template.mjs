@@ -28,13 +28,39 @@ const ALL_VIEWER_EXCEPT_HOST = "b689b0a8-53d0-40ab-baf2-68738e2966ac";
 const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
 const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com"];
 
-const FORWARD_HOST_CODE = `function handler(event) {
+// Viewer request: copy the Host into x-forwarded-host (the server's host), and for the two pages
+// whose middleware picks between cached copies (/ by sign-in and chosen exam, bare /browse by those
+// and the country: routeHome, browseLandingRewrite) put the middleware's INPUTS into x-pv-variant.
+// Both headers are in the cache key. On Vercel the middleware ran before the CDN; here CloudFront
+// answers first, so without this one visitor's copy would be served to the rest.
+export const VIEWER_REQUEST_CODE = `function handler(event) {
   var request = event.request;
-  request.headers["x-forwarded-host"] = request.headers.host;
+  var headers = request.headers;
+  headers["x-forwarded-host"] = { value: headers.host ? headers.host.value : "" };
+  delete headers["x-pv-variant"];
+  if (request.uri === "/" || request.uri === "/browse") {
+    var cookies = request.cookies || {};
+    var signedIn = "0";
+    for (var name in cookies) {
+      if (name.indexOf("sb-") === 0 && name.indexOf("auth-token") !== -1) signedIn = "1";
+    }
+    var exam = cookies.qb_exam ? cookies.qb_exam.value : "";
+    if (!/^[a-z0-9-]{1,40}$/.test(exam)) exam = exam ? "?" : "-";
+    var country = "-";
+    if (request.uri === "/browse" && headers["cloudfront-viewer-country"]) {
+      country = headers["cloudfront-viewer-country"].value;
+    }
+    headers["x-pv-variant"] = { value: "s" + signedIn + ";e" + exam + ";c" + country };
+  }
   return request;
 }`;
 
-/** viewer-response: noindex on every host that is not one of ours (exact match). */
+/** Added to Next's own cache-key headers: the host and the variant above. Ten at most (AWS). */
+const KEY_HEADERS = [...SERVER_CACHE_HEADERS, "x-forwarded-host", "x-pv-variant"];
+
+/** robots and sitemaps: Next sends max-age=0, which Vercel's CDN overrides and CloudFront obeys. */
+const FEED_PATTERNS = ["/robots.txt", "/sitemap*", "/questions-sitemap*"];
+
 export const NOINDEX_CODE = `function handler(event) {
   var ours = ${JSON.stringify(OUR_DOMAINS)};
   var h = event.request.headers.host;
@@ -67,14 +93,14 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
   const fnAssociations = [
     { EventType: "viewer-response", FunctionARN: { "Fn::GetAtt": ["NoIndex", "FunctionARN"] } },
   ];
-  const serverBehavior = (pattern) => ({
+  const serverBehavior = (pattern, policy = "ServerCachePolicy") => ({
     ...(pattern ? { PathPattern: pattern } : {}),
     TargetOriginId: "server",
     ViewerProtocolPolicy: "redirect-to-https",
     AllowedMethods: ["GET", "HEAD", "OPTIONS", "PUT", "PATCH", "POST", "DELETE"],
     CachedMethods: ["GET", "HEAD"],
     Compress: true,
-    CachePolicyId: { Ref: "ServerCachePolicy" },
+    CachePolicyId: { Ref: policy },
     OriginRequestPolicyId: ALL_VIEWER_EXCEPT_HOST,
     FunctionAssociations: [
       { EventType: "viewer-request", FunctionARN: { "Fn::GetAtt": ["ForwardHost", "FunctionARN"] } },
@@ -308,9 +334,27 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
             ParametersInCacheKeyAndForwardedToOrigin: {
               EnableAcceptEncodingGzip: true,
               EnableAcceptEncodingBrotli: true,
-              HeadersConfig: { HeaderBehavior: "whitelist", Headers: SERVER_CACHE_HEADERS },
+              HeadersConfig: { HeaderBehavior: "whitelist", Headers: KEY_HEADERS },
               CookiesConfig: { CookieBehavior: "none" },
               QueryStringsConfig: { QueryStringBehavior: "all" },
+            },
+          },
+        },
+      },
+      FeedCachePolicy: {
+        Type: "AWS::CloudFront::CachePolicy",
+        Properties: {
+          CachePolicyConfig: {
+            Name: `${PREFIX}-feeds`,
+            MinTTL: 3600,
+            DefaultTTL: 3600,
+            MaxTTL: 86400,
+            ParametersInCacheKeyAndForwardedToOrigin: {
+              EnableAcceptEncodingGzip: true,
+              EnableAcceptEncodingBrotli: true,
+              HeadersConfig: { HeaderBehavior: "whitelist", Headers: ["x-forwarded-host"] },
+              CookiesConfig: { CookieBehavior: "none" },
+              QueryStringsConfig: { QueryStringBehavior: "none" },
             },
           },
         },
@@ -320,8 +364,8 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
         Properties: {
           Name: `${PREFIX}-forward-host`,
           AutoPublish: true,
-          FunctionConfig: { Comment: "Copy the viewer's Host into x-forwarded-host", Runtime: "cloudfront-js-2.0" },
-          FunctionCode: FORWARD_HOST_CODE,
+          FunctionConfig: { Comment: "Host into x-forwarded-host; cache variant for / and /browse", Runtime: "cloudfront-js-2.0" },
+          FunctionCode: VIEWER_REQUEST_CODE,
         },
       },
       NoIndex: {
@@ -374,7 +418,10 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
               },
             ],
             DefaultCacheBehavior: serverBehavior(null),
-            CacheBehaviors: ordered.map((b) => (b.origin === "s3" ? s3Behavior(b.pattern) : serverBehavior(b.pattern))),
+            CacheBehaviors: [
+              ...FEED_PATTERNS.map((p) => serverBehavior(p, "FeedCachePolicy")),
+              ...ordered.map((b) => (b.origin === "s3" ? s3Behavior(b.pattern) : serverBehavior(b.pattern))),
+            ],
           },
         },
       },
