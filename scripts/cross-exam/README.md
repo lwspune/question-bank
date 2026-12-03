@@ -143,6 +143,31 @@ Added while settling NDA Maths against CBSE (2026-11-10):
   statement named in `why`; when the board answer is the whole of what NDA asks, use the stronger
   kind.
 
+Added for Physics (NDA Physics against the State Board, Classes 10-12, 2026-12-03). Most of NDA
+Physics is one-fact questions ("twinkling of stars is due to"), so the kinds read like this:
+- **exact** for a fact: the board question asks the same thing and its answer is the NDA answer,
+  in any format ("What is the reason for twinkling of stars?" against "Twinkling of stars is due
+  to atmospheric ___"). A part of a longer board question that asks it counts, as in Maths
+  ("Explain the formation of a primary rainbow" against NDA's statements on the primary rainbow).
+- **numbers**: a calculation with the same ask and other values (power of a lens of focal length
+  20 cm against 50 cm; a concave lens against a convex one is still numbers). A match-the-columns
+  of the same pairs with one item more or less is numbers.
+- **similar**: the board question explains or lists the phenomenon the NDA question names, but asks
+  it another way ("A rainbow is the combined effect of refraction, dispersion and total internal
+  reflection. Explain." against "A rainbow is produced due to ___"); or the same calculation
+  with a different ask (lenses in contact: total power against focal length of the combination).
+- **A one-formula question turned round is no match.** Power from focal length against focal length
+  from power, refractive index from speed against speed from refractive index: the one line you
+  would write is the formula, which is a topic. The same formula asked the same way is numbers.
+- **A definition is no match for a calculation or a property** ("define focal power" against "power
+  of a lens of focal length 25 cm"; "define relative refractive index" against a speed ratio).
+- **The same cause of a different phenomenon is no match** (stars look higher than they are, and
+  the Sun is seen before sunrise: both atmospheric refraction, different questions).
+
+Read alone by the main session (owner, 2026-12-03: no agents): `prep.ts --single` writes only the
+`-a` folder, the session writes its verdicts as that pass's drafts, and `settle.ts --single`
+accepts its firm pairs and lists its "unsure" ones for a second look.
+
 ### E. What this does not cover
 
 - **A question whose wording is corrected after a run.** Its pairs were judged on the old text and
