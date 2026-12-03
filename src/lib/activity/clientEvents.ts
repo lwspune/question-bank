@@ -17,7 +17,6 @@ import { TEACH_CHAPTER_FROM } from "@/lib/chat/teachChapter";
 import { levelById } from "@/lib/play/levels";
 import { PUZZLES } from "@/lib/play/data/wordGroups";
 import { LAUNCH_LEVELS, MAX_REPORTED_SHOTS } from "@/lib/play/launch";
-import { TIMELINE_PACKS } from "@/lib/play/data/timeline";
 import { PLACE_PACKS } from "@/lib/play/data/places";
 import { PLACES_PER_ROUND } from "@/lib/play/pin";
 import { MAX_SLIDES, MAX_VISIT_SECONDS, MIN_VISIT_SECONDS } from "@/lib/learn/visit";
@@ -636,7 +635,6 @@ const PLAY_KEYS = new Set(["kind", "level", "correct", "wrong", "points", "clear
 /** A Word Builder round asks 10 words; first-try right + wrong cannot pass that. */
 const WORD_ROUND_MAX = 10;
 const WORD_KEYS = new Set(["kind", "game", "correct", "wrong", "mastered"]);
-const DAILY_KEYS = new Set(["kind", "game", "solved", "guesses"]);
 
 /**
  * The English games (2026-11-17) carry a `game` field; a maths round never
@@ -654,22 +652,10 @@ function parseWordGame(raw: Record<string, unknown>): ParseClientEventResult {
     if (!count(mastered, WORD_ROUND_MAX)) return { ok: false, error: "Invalid mastered." };
     return { ok: true, value: { kind: "play_round", metadata: { game: "word_builder", correct, wrong, mastered } } };
   }
-  if (raw.game === "daily_word") {
-    if (Object.keys(raw).some((k) => !DAILY_KEYS.has(k))) return { ok: false, error: "Unknown field on a play round." };
-    const { solved, guesses } = raw;
-    if (typeof solved !== "boolean") return { ok: false, error: "Invalid solved." };
-    if (typeof guesses !== "number" || !Number.isInteger(guesses) || guesses < 1 || guesses > 6) {
-      return { ok: false, error: "Invalid guesses." };
-    }
-    // An unsolved word only ends when the sixth guess is used.
-    if (!solved && guesses !== 6) return { ok: false, error: "Invalid guesses." };
-    return { ok: true, value: { kind: "play_round", metadata: { game: "daily_word", solved, guesses } } };
-  }
   return parseArcadeGame(raw);
 }
 
 const isCount = (v: unknown, max: number): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= max;
-const TIMELINE_PACK_IDS = new Set(TIMELINE_PACKS.map((p) => p.id));
 const PLACE_PACK_IDS = new Set(PLACE_PACKS.map((p) => p.id));
 
 /**
@@ -694,10 +680,6 @@ const ARCADE: Record<string, { keys: string[]; check: (r: Record<string, unknown
   element_hunt: {
     keys: ["world", "score", "right", "wrong"],
     check: (r) => [1, 2, 3].includes(r.world as number) && isCount(r.score, 20_000) && isCount(r.right, 500) && isCount(r.wrong, 200),
-  },
-  timeline: {
-    keys: ["pack", "placed", "won"],
-    check: (r) => typeof r.pack === "string" && TIMELINE_PACK_IDS.has(r.pack) && isCount(r.placed, 100) && typeof r.won === "boolean",
   },
   pin_it: {
     keys: ["pack", "score"],

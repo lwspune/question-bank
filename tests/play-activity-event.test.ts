@@ -63,18 +63,8 @@ describe("play_round for the English games (2026-11-17)", () => {
     }
   });
 
-  it("records a finished Daily Word: solved and how many guesses", () => {
-    expect(parseClientEvent(dw, "u1", NOW)).toEqual({
-      ok: true,
-      value: { kind: "play_round", metadata: { game: "daily_word", solved: true, guesses: 3 } },
-    });
-  });
-
-  it("refuses a Daily Word outside 1 to 6 guesses, or unsolved short of 6", () => {
-    for (const bad of [{ guesses: 0 }, { guesses: 7 }, { guesses: 2.5 }, { solved: "yes" }, { solved: false, guesses: 4 }, { correct: 1 }]) {
-      expect(parseClientEvent({ ...dw, ...bad }, "u1", NOW).ok).toBe(false);
-    }
-    expect(parseClientEvent({ ...dw, solved: false, guesses: 6 }, "u1", NOW).ok).toBe(true);
+  it("refuses a Daily Word round: the game left /play on 2026-12-03 (old rows stay readable)", () => {
+    expect(parseClientEvent(dw, "u1", NOW).ok).toBe(false);
   });
 
   it("refuses an unknown game", () => {
@@ -96,13 +86,12 @@ describe("play_round for the arcade games (2026-11-18)", () => {
     }
   });
 
-  it("records Word Groups, Launch, Element Hunt, Timeline and Pin It within what a game can reach", () => {
+  it("records Word Groups, Launch, Element Hunt and Pin It within what a game can reach", () => {
     const good = [
       { game: "word_groups", puzzle: 7, won: true, mistakes: 2 },
       { game: "launch", level: 12, hit: true, shots: 2 },
       { game: "launch", level: 3, hit: false, shots: 14 },
       { game: "element_hunt", world: 2, score: 380, right: 30, wrong: 4 },
-      { game: "timeline", pack: "modern-india", placed: 17, won: false },
       { game: "pin_it", pack: "parks", score: 3120 },
     ];
     for (const g of good) {
@@ -117,7 +106,8 @@ describe("play_round for the arcade games (2026-11-18)", () => {
       { game: "launch", level: 3, hit: true, shots: 0 },
       { game: "launch", level: 3, hit: true, shots: 1000 },
       { game: "element_hunt", world: 4, score: 10, right: 1, wrong: 0 },
-      { game: "timeline", pack: "mars", placed: 3, won: false },
+      // Timeline left /play on 2026-12-03: even a real pack is refused now.
+      { game: "timeline", pack: "modern-india", placed: 17, won: false },
       { game: "pin_it", pack: "parks", score: 5001 },
       { game: "pin_it", pack: "parks", score: 100, extra: true },
     ];

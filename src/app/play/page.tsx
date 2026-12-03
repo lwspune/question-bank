@@ -16,7 +16,7 @@ import PlayHub from "./PlayHub";
 export const metadata: Metadata = {
   title: "Play: free learning games for exam prep",
   description:
-    "Free games that train exam skills: Number Rain for quick sums, Word Groups and Daily Word for vocabulary, Launch for projectiles, Element Hunt for the periodic table, Timeline for history dates and Pin It for the map of India.",
+    "Free games that train exam skills: Number Rain for quick sums, Word Groups for vocabulary, Launch for projectiles, Element Hunt for the periodic table and Pin It for the map of India.",
   alternates: { canonical: "/play" },
 };
 
