@@ -1,0 +1,477 @@
+// AWS PRODUCTION: the CloudFront + Lambda stack (Mumbai), as a CloudFormation template built from
+// what OpenNext wrote (.open-next/open-next.output.json). AWS plan Step 2 (owner 2026-12-03).
+//
+//   node scripts/aws/prod-template.mjs <open-next.output.json> <zip|image> <settings.json> <out.json>
+//
+// <settings.json> is the build's settings file; only its NAMES are read here (each becomes a hidden
+// stack parameter and a server setting). The values go to CloudFormation at deploy time.
+//
+// Beyond the lab (lab-template.mjs):
+// - the tag table (DynamoDB) and rebuild queue (SQS FIFO + its function), so `revalidateTag` and
+//   `revalidate` work as on Vercel; the deploy seeds the table through the init function.
+// - the origin guard: CloudFront sends x-origin-verify, the server refuses anything without it
+//   (scripts/aws/originGuard.ts).
+// - noindex on any host but ours (a viewer-response function), so the stack can be proved on its
+//   cloudfront.net address and keeps working unchanged once the domains point at it.
+// - the domains, only when a certificate (us-east-1) is given.
+// - the payment-check cron every 30 minutes, OFF until the switch (Vercel's runs until then).
+// - alarm emails on server errors and throttling.
+import { readFileSync, writeFileSync } from "node:fs";
+import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
+
+const RUNTIME = "nodejs24.x";
+const PREFIX = "pyqvault-prod";
+const SERVER_NAME = `${PREFIX}-server`;
+
+const CACHING_OPTIMIZED = "658327ea-f89d-4fab-a63d-7e88639e58f6";
+const ALL_VIEWER_EXCEPT_HOST = "b689b0a8-53d0-40ab-baf2-68738e2966ac";
+const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
+const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com"];
+
+const FORWARD_HOST_CODE = `function handler(event) {
+  var request = event.request;
+  request.headers["x-forwarded-host"] = request.headers.host;
+  return request;
+}`;
+
+/** viewer-response: noindex on every host that is not one of ours (exact match). */
+export const NOINDEX_CODE = `function handler(event) {
+  var ours = ${JSON.stringify(OUR_DOMAINS)};
+  var h = event.request.headers.host;
+  var host = h && h.value ? h.value.toLowerCase() : "";
+  var response = event.response;
+  if (ours.indexOf(host) === -1) response.headers["x-robots-tag"] = { value: "noindex, nofollow" };
+  return response;
+}`;
+
+/** Names the stack sets itself, or that belong to AWS or Vercel: never taken from the settings file. */
+const RESERVED = /^(AWS_|LAMBDA_|_HANDLER$|VERCEL|HOST_PLATFORM$|ORIGIN_VERIFY_SECRET$|CACHE_|REVALIDATION_|BUCKET_|OPEN_NEXT_|NODE_ENV$)/;
+
+export function settingParamName(name) {
+  return `Set${name.replace(/[^A-Za-z0-9]/g, "")}`;
+}
+
+/**
+ * @param {{ output: any, codeMode: "zip" | "image", settingNames: string[] }} input
+ */
+export function buildProdTemplate({ output, codeMode, settingNames }) {
+  const origins = output?.origins ?? {};
+  if (!origins.s3) throw new Error("OpenNext output has no s3 origin");
+  if (!origins.default) throw new Error("OpenNext output has no default server origin");
+  for (const n of settingNames) {
+    if (!/^[A-Z][A-Z0-9_]*$/.test(n) || RESERVED.test(n)) throw new Error(`setting name not allowed: ${n}`);
+  }
+  const streaming = origins.default.streaming === true;
+  const ordered = (output.behaviors ?? []).filter((b) => b.pattern !== "*" && b.origin !== "imageOptimizer");
+
+  const fnAssociations = [
+    { EventType: "viewer-response", FunctionARN: { "Fn::GetAtt": ["NoIndex", "FunctionARN"] } },
+  ];
+  const serverBehavior = (pattern) => ({
+    ...(pattern ? { PathPattern: pattern } : {}),
+    TargetOriginId: "server",
+    ViewerProtocolPolicy: "redirect-to-https",
+    AllowedMethods: ["GET", "HEAD", "OPTIONS", "PUT", "PATCH", "POST", "DELETE"],
+    CachedMethods: ["GET", "HEAD"],
+    Compress: true,
+    CachePolicyId: { Ref: "ServerCachePolicy" },
+    OriginRequestPolicyId: ALL_VIEWER_EXCEPT_HOST,
+    FunctionAssociations: [
+      { EventType: "viewer-request", FunctionARN: { "Fn::GetAtt": ["ForwardHost", "FunctionARN"] } },
+      ...fnAssociations,
+    ],
+  });
+  const s3Behavior = (pattern) => ({
+    PathPattern: pattern,
+    TargetOriginId: "s3",
+    ViewerProtocolPolicy: "redirect-to-https",
+    AllowedMethods: ["GET", "HEAD", "OPTIONS"],
+    CachedMethods: ["GET", "HEAD"],
+    Compress: true,
+    CachePolicyId: CACHING_OPTIMIZED,
+    FunctionAssociations: fnAssociations,
+  });
+
+  const serverCode =
+    codeMode === "image"
+      ? { PackageType: "Image", Code: { ImageUri: { Ref: "CodeRef" } } }
+      : { Runtime: RUNTIME, Handler: "index.handler", Code: { S3Bucket: { Ref: "BucketName" }, S3Key: { Ref: "CodeRef" } } };
+  const zipCode = (key) => ({ Runtime: RUNTIME, Handler: "index.handler", Code: { S3Bucket: { Ref: "BucketName" }, S3Key: { Ref: key } } });
+
+  const cacheEnv = {
+    CACHE_BUCKET_NAME: { Ref: "BucketName" },
+    CACHE_BUCKET_KEY_PREFIX: "_cache",
+    CACHE_BUCKET_REGION: { Ref: "AWS::Region" },
+    CACHE_DYNAMO_TABLE: { Ref: "TagTable" },
+  };
+  const settingParams = Object.fromEntries(settingNames.map((n) => [settingParamName(n), { Type: "String", NoEcho: true }]));
+  const settingEnv = Object.fromEntries(settingNames.map((n) => [n, { Ref: settingParamName(n) }]));
+
+  const role = (name, statements) => ({
+    Type: "AWS::IAM::Role",
+    Properties: {
+      AssumeRolePolicyDocument: {
+        Version: "2012-10-17",
+        Statement: [{ Effect: "Allow", Principal: { Service: "lambda.amazonaws.com" }, Action: "sts:AssumeRole" }],
+      },
+      ManagedPolicyArns: ["arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"],
+      Policies: [{ PolicyName: name, PolicyDocument: { Version: "2012-10-17", Statement: statements } }],
+    },
+  });
+  const bucketRw = [
+    { Effect: "Allow", Action: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"], Resource: { "Fn::Sub": "arn:aws:s3:::${BucketName}/*" } },
+    { Effect: "Allow", Action: ["s3:ListBucket"], Resource: { "Fn::Sub": "arn:aws:s3:::${BucketName}" } },
+  ];
+  const tableRw = {
+    Effect: "Allow",
+    Action: ["dynamodb:GetItem", "dynamodb:Query", "dynamodb:PutItem", "dynamodb:BatchWriteItem", "dynamodb:BatchGetItem"],
+    Resource: [{ "Fn::GetAtt": ["TagTable", "Arn"] }, { "Fn::Sub": "${TagTable.Arn}/index/*" }],
+  };
+  const logGroup = (name) => ({ Type: "AWS::Logs::LogGroup", Properties: { LogGroupName: `/aws/lambda/${name}`, RetentionInDays: 14 } });
+  const alarm = (metric, threshold, description, fn = "ServerFunction") => ({
+    Type: "AWS::CloudWatch::Alarm",
+    Properties: {
+      AlarmDescription: description,
+      Namespace: "AWS/Lambda",
+      MetricName: metric,
+      Dimensions: [{ Name: "FunctionName", Value: { Ref: fn } }],
+      Statistic: "Sum",
+      Period: 300,
+      EvaluationPeriods: 1,
+      Threshold: threshold,
+      ComparisonOperator: "GreaterThanOrEqualToThreshold",
+      TreatMissingData: "notBreaching",
+      AlarmActions: [{ Ref: "AlertTopic" }],
+    },
+  });
+
+  return {
+    AWSTemplateFormatVersion: "2010-09-09",
+    Description: "PYQ Vault production: CloudFront + Lambda (Mumbai). AWS plan Step 2.",
+    Parameters: {
+      BucketName: { Type: "String" },
+      CodeRef: { Type: "String", Description: "S3 key of the server zip, or the image URI" },
+      RevalidationCodeKey: { Type: "String" },
+      InitCodeKey: { Type: "String" },
+      OriginSecret: { Type: "String", NoEcho: true, MinLength: 32 },
+      CronSecret: { Type: "String", NoEcho: true },
+      CronEnabled: { Type: "String", AllowedValues: ["true", "false"], Default: "false" },
+      AlertEmail: { Type: "String" },
+      Domains: { Type: "String", Default: "", Description: "Comma-separated, e.g. www.pyqvault.com,pyqvault.com" },
+      CertificateArn: { Type: "String", Default: "", Description: "ACM certificate in us-east-1 covering Domains" },
+      ...settingParams,
+    },
+    Conditions: {
+      HasDomains: { "Fn::Not": [{ "Fn::Equals": [{ Ref: "CertificateArn" }, ""] }] },
+      CronOn: { "Fn::Equals": [{ Ref: "CronEnabled" }, "true"] },
+    },
+    Resources: {
+      ServerLogs: logGroup(SERVER_NAME),
+      RevalidationLogs: logGroup(`${PREFIX}-revalidation`),
+      InitLogs: logGroup(`${PREFIX}-init`),
+
+      TagTable: {
+        Type: "AWS::DynamoDB::Table",
+        Properties: {
+          TableName: `${PREFIX}-tags`,
+          BillingMode: "PAY_PER_REQUEST",
+          AttributeDefinitions: [
+            { AttributeName: "tag", AttributeType: "S" },
+            { AttributeName: "path", AttributeType: "S" },
+            { AttributeName: "revalidatedAt", AttributeType: "N" },
+          ],
+          KeySchema: [
+            { AttributeName: "tag", KeyType: "HASH" },
+            { AttributeName: "path", KeyType: "RANGE" },
+          ],
+          GlobalSecondaryIndexes: [
+            {
+              IndexName: "revalidate",
+              KeySchema: [
+                { AttributeName: "path", KeyType: "HASH" },
+                { AttributeName: "revalidatedAt", KeyType: "RANGE" },
+              ],
+              Projection: { ProjectionType: "ALL" },
+            },
+          ],
+        },
+      },
+      RevalidationQueue: {
+        Type: "AWS::SQS::Queue",
+        Properties: {
+          QueueName: `${PREFIX}-revalidation.fifo`,
+          FifoQueue: true,
+          ReceiveMessageWaitTimeSeconds: 20,
+          VisibilityTimeout: 60,
+        },
+      },
+
+      ServerRole: role("server", [
+        ...bucketRw,
+        tableRw,
+        { Effect: "Allow", Action: ["sqs:SendMessage"], Resource: { "Fn::GetAtt": ["RevalidationQueue", "Arn"] } },
+      ]),
+      ServerFunction: {
+        Type: "AWS::Lambda::Function",
+        DependsOn: ["ServerLogs"],
+        Properties: {
+          FunctionName: SERVER_NAME,
+          Role: { "Fn::GetAtt": ["ServerRole", "Arn"] },
+          ...serverCode,
+          ...(codeMode === "image" ? {} : { Runtime: RUNTIME }),
+          Architectures: ["x86_64"],
+          MemorySize: 2048,
+          Timeout: 60,
+          Environment: {
+            Variables: {
+              ...settingEnv,
+              HOST_PLATFORM: "aws",
+              ORIGIN_VERIFY_SECRET: { Ref: "OriginSecret" },
+              ...cacheEnv,
+              BUCKET_NAME: { Ref: "BucketName" },
+              BUCKET_KEY_PREFIX: "_assets",
+              REVALIDATION_QUEUE_URL: { Ref: "RevalidationQueue" },
+              REVALIDATION_QUEUE_REGION: { Ref: "AWS::Region" },
+            },
+          },
+        },
+      },
+      ServerUrl: {
+        Type: "AWS::Lambda::Url",
+        Properties: {
+          TargetFunctionArn: { "Fn::GetAtt": ["ServerFunction", "Arn"] },
+          AuthType: "NONE",
+          InvokeMode: streaming ? "RESPONSE_STREAM" : "BUFFERED",
+        },
+      },
+      ServerUrlPermission: {
+        Type: "AWS::Lambda::Permission",
+        Properties: { FunctionName: { Ref: "ServerFunction" }, Action: "lambda:InvokeFunctionUrl", Principal: "*", FunctionUrlAuthType: "NONE" },
+      },
+      ServerInvokePermission: {
+        Type: "AWS::Lambda::Permission",
+        Properties: { FunctionName: { Ref: "ServerFunction" }, Action: "lambda:InvokeFunction", Principal: "*", InvokedViaFunctionUrl: true },
+      },
+
+      RevalidationRole: role("revalidation", [
+        {
+          Effect: "Allow",
+          Action: ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes", "sqs:ChangeMessageVisibility"],
+          Resource: { "Fn::GetAtt": ["RevalidationQueue", "Arn"] },
+        },
+      ]),
+      RevalidationFunction: {
+        Type: "AWS::Lambda::Function",
+        DependsOn: ["RevalidationLogs"],
+        Properties: {
+          FunctionName: `${PREFIX}-revalidation`,
+          Role: { "Fn::GetAtt": ["RevalidationRole", "Arn"] },
+          ...zipCode("RevalidationCodeKey"),
+          Architectures: ["x86_64"],
+          MemorySize: 256,
+          Timeout: 30,
+        },
+      },
+      RevalidationMapping: {
+        Type: "AWS::Lambda::EventSourceMapping",
+        Properties: {
+          EventSourceArn: { "Fn::GetAtt": ["RevalidationQueue", "Arn"] },
+          FunctionName: { Ref: "RevalidationFunction" },
+          BatchSize: 5,
+        },
+      },
+
+      InitRole: role("init", [tableRw]),
+      InitFunction: {
+        Type: "AWS::Lambda::Function",
+        DependsOn: ["InitLogs"],
+        Properties: {
+          FunctionName: `${PREFIX}-init`,
+          Role: { "Fn::GetAtt": ["InitRole", "Arn"] },
+          ...zipCode("InitCodeKey"),
+          Architectures: ["x86_64"],
+          MemorySize: 1024,
+          Timeout: 300,
+          Environment: { Variables: { ...cacheEnv } },
+        },
+      },
+
+      ServerCachePolicy: {
+        Type: "AWS::CloudFront::CachePolicy",
+        Properties: {
+          CachePolicyConfig: {
+            Name: `${PREFIX}-server`,
+            MinTTL: 0,
+            DefaultTTL: 0,
+            MaxTTL: 31536000,
+            ParametersInCacheKeyAndForwardedToOrigin: {
+              EnableAcceptEncodingGzip: true,
+              EnableAcceptEncodingBrotli: true,
+              HeadersConfig: { HeaderBehavior: "whitelist", Headers: SERVER_CACHE_HEADERS },
+              CookiesConfig: { CookieBehavior: "none" },
+              QueryStringsConfig: { QueryStringBehavior: "all" },
+            },
+          },
+        },
+      },
+      ForwardHost: {
+        Type: "AWS::CloudFront::Function",
+        Properties: {
+          Name: `${PREFIX}-forward-host`,
+          AutoPublish: true,
+          FunctionConfig: { Comment: "Copy the viewer's Host into x-forwarded-host", Runtime: "cloudfront-js-2.0" },
+          FunctionCode: FORWARD_HOST_CODE,
+        },
+      },
+      NoIndex: {
+        Type: "AWS::CloudFront::Function",
+        Properties: {
+          Name: `${PREFIX}-noindex`,
+          AutoPublish: true,
+          FunctionConfig: { Comment: "noindex on any host but ours", Runtime: "cloudfront-js-2.0" },
+          FunctionCode: NOINDEX_CODE,
+        },
+      },
+      AssetsAccess: {
+        Type: "AWS::CloudFront::OriginAccessControl",
+        Properties: {
+          OriginAccessControlConfig: { Name: `${PREFIX}-assets`, OriginAccessControlOriginType: "s3", SigningBehavior: "always", SigningProtocol: "sigv4" },
+        },
+      },
+      Distribution: {
+        Type: "AWS::CloudFront::Distribution",
+        Properties: {
+          DistributionConfig: {
+            Enabled: true,
+            Comment: "PYQ Vault production",
+            HttpVersion: "http2and3",
+            IPV6Enabled: true,
+            PriceClass: "PriceClass_All",
+            Aliases: { "Fn::If": ["HasDomains", { "Fn::Split": [",", { Ref: "Domains" }] }, { Ref: "AWS::NoValue" }] },
+            ViewerCertificate: {
+              "Fn::If": [
+                "HasDomains",
+                { AcmCertificateArn: { Ref: "CertificateArn" }, SslSupportMethod: "sni-only", MinimumProtocolVersion: "TLSv1.2_2021" },
+                { CloudFrontDefaultCertificate: true },
+              ],
+            },
+            Origins: [
+              {
+                Id: "s3",
+                DomainName: { "Fn::Sub": "${BucketName}.s3.${AWS::Region}.amazonaws.com" },
+                OriginPath: "/_assets",
+                S3OriginConfig: { OriginAccessIdentity: "" },
+                OriginAccessControlId: { "Fn::GetAtt": ["AssetsAccess", "Id"] },
+                OriginShield: ORIGIN_SHIELD,
+              },
+              {
+                Id: "server",
+                DomainName: { "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] }] }] },
+                CustomOriginConfig: { OriginProtocolPolicy: "https-only", OriginSSLProtocols: ["TLSv1.2"], OriginReadTimeout: 60 },
+                OriginCustomHeaders: [{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }],
+                OriginShield: ORIGIN_SHIELD,
+              },
+            ],
+            DefaultCacheBehavior: serverBehavior(null),
+            CacheBehaviors: ordered.map((b) => (b.origin === "s3" ? s3Behavior(b.pattern) : serverBehavior(b.pattern))),
+          },
+        },
+      },
+      AssetsBucketPolicy: {
+        Type: "AWS::S3::BucketPolicy",
+        Properties: {
+          Bucket: { Ref: "BucketName" },
+          PolicyDocument: {
+            Version: "2012-10-17",
+            Statement: [
+              {
+                Effect: "Allow",
+                Principal: { Service: "cloudfront.amazonaws.com" },
+                Action: "s3:GetObject",
+                Resource: { "Fn::Sub": "arn:aws:s3:::${BucketName}/_assets/*" },
+                Condition: { StringEquals: { "AWS:SourceArn": { "Fn::Sub": "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}" } } },
+              },
+            ],
+          },
+        },
+      },
+
+      // The payment check (Vercel Cron until the switch): every 30 minutes, GET with the bearer.
+      CronConnection: {
+        Type: "AWS::Events::Connection",
+        Properties: {
+          AuthorizationType: "API_KEY",
+          AuthParameters: { ApiKeyAuthParameters: { ApiKeyName: "Authorization", ApiKeyValue: { "Fn::Sub": "Bearer ${CronSecret}" } } },
+        },
+      },
+      CronDestination: {
+        Type: "AWS::Events::ApiDestination",
+        Properties: {
+          ConnectionArn: { "Fn::GetAtt": ["CronConnection", "Arn"] },
+          HttpMethod: "GET",
+          InvocationEndpoint: {
+            "Fn::If": [
+              "HasDomains",
+              { "Fn::Sub": ["https://${D}/api/cron/payment-check", { D: { "Fn::Select": [0, { "Fn::Split": [",", { Ref: "Domains" }] }] } }] },
+              { "Fn::Sub": "https://${Distribution.DomainName}/api/cron/payment-check" },
+            ],
+          },
+          InvocationRateLimitPerSecond: 1,
+        },
+      },
+      CronRole: {
+        Type: "AWS::IAM::Role",
+        Properties: {
+          AssumeRolePolicyDocument: {
+            Version: "2012-10-17",
+            Statement: [{ Effect: "Allow", Principal: { Service: "events.amazonaws.com" }, Action: "sts:AssumeRole" }],
+          },
+          Policies: [
+            {
+              PolicyName: "invoke-cron",
+              PolicyDocument: {
+                Version: "2012-10-17",
+                Statement: [{ Effect: "Allow", Action: "events:InvokeApiDestination", Resource: { "Fn::GetAtt": ["CronDestination", "Arn"] } }],
+              },
+            },
+          ],
+        },
+      },
+      PaymentCheckRule: {
+        Type: "AWS::Events::Rule",
+        Properties: {
+          ScheduleExpression: "rate(30 minutes)",
+          State: { "Fn::If": ["CronOn", "ENABLED", "DISABLED"] },
+          Targets: [{ Id: "payment-check", Arn: { "Fn::GetAtt": ["CronDestination", "Arn"] }, RoleArn: { "Fn::GetAtt": ["CronRole", "Arn"] } }],
+        },
+      },
+
+      AlertTopic: {
+        Type: "AWS::SNS::Topic",
+        Properties: { TopicName: `${PREFIX}-alerts`, Subscription: [{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }] },
+      },
+      ServerErrorsAlarm: alarm("Errors", 10, "Server: 10+ errors in 5 minutes"),
+      ServerThrottlesAlarm: alarm("Throttles", 1, "Server throttled: concurrency limit reached"),
+      RevalidationErrorsAlarm: alarm("Errors", 10, "Page rebuilds: 10+ errors in 5 minutes", "RevalidationFunction"),
+    },
+    Outputs: {
+      SiteUrl: { Value: { "Fn::Sub": "https://${Distribution.DomainName}" } },
+      DistributionId: { Value: { Ref: "Distribution" } },
+      DistributionDomain: { Value: { "Fn::GetAtt": ["Distribution", "DomainName"] } },
+      FunctionUrl: { Value: { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] } },
+      InitFunctionName: { Value: { Ref: "InitFunction" } },
+    },
+  };
+}
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop())) {
+  const [file, codeMode, settingsFile, out] = process.argv.slice(2);
+  if (!file || !["zip", "image"].includes(codeMode) || !settingsFile || !out) {
+    console.error("usage: prod-template.mjs <open-next.output.json> <zip|image> <settings.json> <out.json>");
+    process.exit(2);
+  }
+  const settingNames = Object.keys(JSON.parse(readFileSync(settingsFile, "utf8"))).filter((n) => !RESERVED.test(n)).sort();
+  const t = buildProdTemplate({ output: JSON.parse(readFileSync(file, "utf8")), codeMode, settingNames });
+  writeFileSync(out, JSON.stringify(t, null, 1));
+  console.log(`template: ${codeMode}, ${settingNames.length} settings (names only): ${settingNames.join(" ")}`);
+}

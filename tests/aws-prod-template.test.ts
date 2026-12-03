@@ -1,0 +1,134 @@
+import { describe, it, expect } from "vitest";
+import { buildProdTemplate, settingParamName, NOINDEX_CODE } from "../scripts/aws/prod-template.mjs";
+
+/**
+ * AWS production stack (Step 2, owner 2026-12-03). Built from OpenNext's output like the lab's,
+ * plus what the lab left out: the tag table and rebuild queue, the origin guard, real settings,
+ * the domains, the payment-check cron and alarms. Node 24 (AWS ends Node 22 before 2027-05-30).
+ */
+const output = {
+  origins: { s3: {}, default: { streaming: true } },
+  behaviors: [
+    { pattern: "_next/data/*", origin: "default" },
+    { pattern: "_next/*", origin: "s3" },
+    { pattern: "*", origin: "default" },
+  ],
+};
+const base = { output, codeMode: "zip" as const, settingNames: ["NEXT_PUBLIC_SUPABASE_URL", "RAZORPAY_KEY_SECRET"] };
+const R = (t: any) => t.Resources;
+const dist = (t: any) => R(t).Distribution.Properties.DistributionConfig;
+const env = (t: any) => R(t).ServerFunction.Properties.Environment.Variables;
+
+describe("functions", () => {
+  it("runs every function on Node 24", () => {
+    const t = buildProdTemplate(base);
+    const fns = Object.values(R(t)).filter((r: any) => r.Type === "AWS::Lambda::Function") as any[];
+    expect(fns.length).toBeGreaterThanOrEqual(3);
+    for (const f of fns) expect(f.Properties.Runtime).toBe("nodejs24.x");
+  });
+
+  it("tells the server it is on AWS and where its caches are", () => {
+    const e = env(buildProdTemplate(base));
+    expect(e.HOST_PLATFORM).toBe("aws");
+    expect(e.CACHE_DYNAMO_TABLE).toEqual({ Ref: "TagTable" });
+    expect(e.REVALIDATION_QUEUE_URL).toEqual({ Ref: "RevalidationQueue" });
+    expect(e.REVALIDATION_QUEUE_REGION).toEqual({ Ref: "AWS::Region" });
+    expect(e.CACHE_BUCKET_KEY_PREFIX).toBe("_cache");
+  });
+
+  it("gives each app setting its own hidden parameter, and refuses names AWS or Vercel own", () => {
+    const t: any = buildProdTemplate(base);
+    const p = settingParamName("RAZORPAY_KEY_SECRET");
+    expect(p).toMatch(/^[A-Za-z0-9]+$/);
+    expect(t.Parameters[p]).toEqual({ Type: "String", NoEcho: true });
+    expect(env(t).RAZORPAY_KEY_SECRET).toEqual({ Ref: p });
+    for (const bad of ["AWS_REGION", "VERCEL", "VERCEL_ENV", "HOST_PLATFORM", "ORIGIN_VERIFY_SECRET"]) {
+      expect(() => buildProdTemplate({ ...base, settingNames: [bad] }), bad).toThrow();
+    }
+  });
+});
+
+describe("caches", () => {
+  it("has the tag table OpenNext's dynamodb-lite reads: tag + path, and the revalidate index", () => {
+    const p = R(buildProdTemplate(base)).TagTable.Properties;
+    expect(p.BillingMode).toBe("PAY_PER_REQUEST");
+    expect(p.KeySchema).toEqual([
+      { AttributeName: "tag", KeyType: "HASH" },
+      { AttributeName: "path", KeyType: "RANGE" },
+    ]);
+    const gsi = p.GlobalSecondaryIndexes[0];
+    expect(gsi.IndexName).toBe("revalidate");
+    expect(gsi.KeySchema).toEqual([
+      { AttributeName: "path", KeyType: "HASH" },
+      { AttributeName: "revalidatedAt", KeyType: "RANGE" },
+    ]);
+  });
+
+  it("feeds a FIFO queue (sqs-lite sends group + dedupe ids) to the rebuild function", () => {
+    const t = buildProdTemplate(base);
+    expect(R(t).RevalidationQueue.Properties.FifoQueue).toBe(true);
+    const m = R(t).RevalidationMapping.Properties;
+    expect(m.EventSourceArn).toEqual({ "Fn::GetAtt": ["RevalidationQueue", "Arn"] });
+    expect(m.FunctionName).toEqual({ Ref: "RevalidationFunction" });
+  });
+});
+
+describe("CloudFront", () => {
+  it("puts Origin Shield in Mumbai in front of both origins", () => {
+    for (const o of dist(buildProdTemplate(base)).Origins) {
+      expect(o.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
+    }
+  });
+
+  it("sends the secret to the server, and the server holds the same secret", () => {
+    const t = buildProdTemplate(base);
+    const server = dist(t).Origins.find((o: any) => o.Id === "server");
+    expect(server.OriginCustomHeaders).toEqual([{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }]);
+    expect(t.Parameters.OriginSecret.NoEcho).toBe(true);
+    expect(env(t).ORIGIN_VERIFY_SECRET).toEqual({ Ref: "OriginSecret" });
+  });
+
+  it("marks noindex on every host but ours, so the cloudfront.net address is never indexed", () => {
+    const run = (host: string) => {
+      const handler = new Function(`${NOINDEX_CODE}; return handler;`)();
+      const res = handler({ request: { headers: { host: { value: host } } }, response: { headers: {} } });
+      return res.headers["x-robots-tag"]?.value;
+    };
+    expect(run("d123.cloudfront.net")).toBe("noindex, nofollow");
+    expect(run("www.pyqvault.com")).toBeUndefined();
+    expect(run("pyqvault.com")).toBeUndefined();
+    expect(run("intl.pyqvault.com")).toBeUndefined();
+    expect(run("evil-pyqvault.com")).toBe("noindex, nofollow");
+    const assoc = (b: any) => b.FunctionAssociations.map((f: any) => f.EventType);
+    const d = dist(buildProdTemplate(base));
+    for (const b of [d.DefaultCacheBehavior, ...d.CacheBehaviors]) expect(assoc(b)).toContain("viewer-response");
+  });
+
+  it("serves the domains only once a certificate is given", () => {
+    expect(dist(buildProdTemplate(base)).Aliases).toEqual({
+      "Fn::If": ["HasDomains", { "Fn::Split": [",", { Ref: "Domains" }] }, { Ref: "AWS::NoValue" }],
+    });
+    expect(buildProdTemplate(base).Conditions.HasDomains).toBeDefined();
+  });
+});
+
+describe("cron and alarms", () => {
+  it("calls the payment check every 30 minutes with the cron secret, OFF until the switch", () => {
+    const t = buildProdTemplate(base);
+    expect(R(t).PaymentCheckRule.Properties.ScheduleExpression).toBe("rate(30 minutes)");
+    expect(R(t).PaymentCheckRule.Properties.State).toEqual({ "Fn::If": ["CronOn", "ENABLED", "DISABLED"] });
+    expect(t.Parameters.CronEnabled.Default).toBe("false");
+    const auth = R(t).CronConnection.Properties.AuthParameters.ApiKeyAuthParameters;
+    expect(auth.ApiKeyName).toBe("Authorization");
+    expect(auth.ApiKeyValue).toEqual({ "Fn::Sub": "Bearer ${CronSecret}" });
+  });
+
+  it("emails on server errors and throttling", () => {
+    const t = buildProdTemplate(base);
+    const alarms = Object.values(R(t)).filter((r: any) => r.Type === "AWS::CloudWatch::Alarm") as any[];
+    const metrics = alarms.map((a) => a.Properties.MetricName);
+    expect(metrics).toEqual(expect.arrayContaining(["Errors", "Throttles"]));
+    for (const a of alarms) expect(a.Properties.AlarmActions).toEqual([{ Ref: "AlertTopic" }]);
+    expect(R(t).AlertTopic.Properties.Subscription).toEqual([{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }]);
+  });
+});
