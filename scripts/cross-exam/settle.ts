@@ -2,6 +2,8 @@
 //
 //   npx tsx scripts/cross-exam/settle.ts <plan file> <slug>              # write the review sheet
 //   npx tsx scripts/cross-exam/settle.ts <plan file> <slug> --write      # write the settled run
+//   add --single for a run read by the main session alone (prep.ts --single; no agents): its
+//   firm pairs are accepted and its "unsure" pairs are listed for a second look.
 //
 // Reads generated-papers/cross-exam/<slug>-a and -b (both passes, all slices validated,
 // both prepared by prep.ts from the same evidence).
@@ -18,24 +20,24 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { nextRunName, type IdSets } from "@/lib/crossExam/pending";
-import { validateSettled, type SettledFile, type SettledPair } from "@/lib/crossExam/settled";
+import { sortPasses, type Pass } from "@/lib/crossExam/passes";
+import { validateSettled, type SettledFile } from "@/lib/crossExam/settled";
 import type { TwinKind } from "@/lib/crossExam/summary";
 import { DATA_DIR, WORK_DIR, dataFileNames, planRun, readPlan, runRefs } from "./bank";
 
-type Draft = { matches: { board: string; target: string; kind: TwinKind; why: string }[] };
-
 const KINDS = ["exact", "numbers", "similar", "reject"] as const;
 
-function readPass(dir: string): Map<string, { kind: TwinKind; why: string }> {
-  const out = new Map<string, { kind: TwinKind; why: string }>();
+function readPass(dir: string): Pass {
   const evidence = readdirSync(join(dir, "evidence")).filter((f) => /^board-\d+\.md$/.test(f)).length;
   const drafts = readdirSync(join(dir, "out")).filter((f) => /^board-\d+\.json$/.test(f));
   if (drafts.length !== evidence) throw new Error(`${dir}: ${drafts.length} drafts for ${evidence} slices`);
+  const pass: Pass = { matches: [], unsure: [] };
   for (const f of drafts) {
-    const d = JSON.parse(readFileSync(join(dir, "out", f), "utf8")) as Draft;
-    for (const m of d.matches) out.set(`${m.board}>${m.target}`, { kind: m.kind, why: m.why });
+    const d = JSON.parse(readFileSync(join(dir, "out", f), "utf8")) as Pass;
+    pass.matches.push(...d.matches);
+    pass.unsure.push(...(d.unsure ?? []));
   }
-  return out;
+  return pass;
 }
 
 function readIds(dir: string): IdSets {
@@ -66,30 +68,22 @@ function main() {
   const plan = readPlan(planPath);
   const refs = runRefs(plan, planRun(plan, slug));
 
+  const single = process.argv.includes("--single");
   const dirA = join(WORK_DIR, `${slug}-a`);
-  const dirB = join(WORK_DIR, `${slug}-b`);
   const read = readIds(dirA);
-  const readB = readIds(dirB);
-  if (!sameSet(read.targets, readB.targets) || !sameSet(read.board, readB.board))
-    throw new Error(`${slug}: the two passes read different questions; prepare both with one prep.ts run`);
-
-  const A = readPass(dirA);
-  const B = readPass(dirB);
-  const accepted: SettledPair[] = [];
-  const review: { source: string; target: string; a?: TwinKind; b?: TwinKind; why: string }[] = [];
-  for (const key of new Set([...A.keys(), ...B.keys()])) {
-    const a = A.get(key);
-    const b = B.get(key);
-    const [source, target] = key.split(">");
-    if (a && b && a.kind === b.kind) accepted.push({ source, target, kind: a.kind, why: a.why });
-    else review.push({ source, target, a: a?.kind, b: b?.kind, why: (a ?? b)!.why });
+  let B: Pass | null = null;
+  if (!single) {
+    const dirB = join(WORK_DIR, `${slug}-b`);
+    const readB = readIds(dirB);
+    if (!sameSet(read.targets, readB.targets) || !sameSet(read.board, readB.board))
+      throw new Error(`${slug}: the two passes read different questions; prepare both with one prep.ts run`);
+    B = readPass(dirB);
   }
-  // Grouped by exam question, so every board question proposed for one exam question is read together.
-  review.sort((x, y) => x.target.localeCompare(y.target) || x.source.localeCompare(y.source));
+  const { accepted, review } = sortPasses(readPass(dirA), B);
 
   if (!write) {
     const q = questions(dirA);
-    let s = `# ${slug}: ${accepted.length} accepted (both passes, same kind); ${review.length} to read\n\n`;
+    let s = `# ${slug}: ${accepted.length} accepted (${single ? "one pass, firm" : "both passes, same kind"});${review.length} to read\n\n`;
     s += `Answer in ${WORK_DIR}/${slug}-decisions.json: { "1": "numbers", ... } with exact | numbers | similar | reject.\n`;
     let last = "";
     review.forEach((r, i) => {

@@ -2,7 +2,7 @@
 // reference every agent reads in full) and the board questions, split into
 // slices (one agent each). Runbook: scripts/cross-exam/README.md.
 //
-//   npx tsx scripts/cross-exam/prep.ts --plan=scripts/cross-exam/pairs/<plan>.json --run=<slug> [--slices=N] [--force]
+//   npx tsx scripts/cross-exam/prep.ts --plan=scripts/cross-exam/pairs/<plan>.json --run=<slug> [--slices=N] [--force] [--single]
 //
 // Plan mode (the normal way) reads the run's chapters from the plan and prepares
 // ONLY the comparisons no settled run has made (src/lib/crossExam/pending.ts):
@@ -13,7 +13,8 @@
 // Writes the same evidence to generated-papers/cross-exam/<slug>-a and -b (the
 // two passes): evidence/target.md, evidence/board-<n>.md, evidence/ids.json
 // (what settle.ts records as read) and an empty out/. Refuses to overwrite a
-// folder that already holds agent drafts unless --force.
+// folder that already holds agent drafts unless --force. --single writes only -a: one pass,
+// read by the main session itself (no agents; settle.ts --single).
 //
 //   npx tsx scripts/cross-exam/prep.ts --target="Exam|Subject|Chapter" [...] --board="Exam|Subject|Chapter" [...] --out=<dir>
 //
@@ -73,6 +74,7 @@ async function main() {
   const value = (k: string) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
   const slices = Number(value("slices") ?? 0) || 0;
   const force = args.includes("--force");
+  const single = args.includes("--single");
   const c = serviceClient();
 
   let targets: ChapterRef[];
@@ -93,7 +95,7 @@ async function main() {
     only = parts[0];
     const later = parts.slice(1).map((p, i) => `part ${i + 2}: ${p.targets.length} exam x ${p.board.length} board`);
     console.log(`${slug}: part 1 of ${parts.length} (${only.targets.length} exam x ${only.board.length} board)${later.length ? `; after it is committed, run prep again for ${later.join("; ")}` : ""}`);
-    dirs = [join(WORK_DIR, `${slug}-a`), join(WORK_DIR, `${slug}-b`)];
+    dirs = single ? [join(WORK_DIR, `${slug}-a`)] : [join(WORK_DIR, `${slug}-a`), join(WORK_DIR, `${slug}-b`)];
   } else {
     targets = args.filter((a) => a.startsWith("--target=")).map((a) => parseRef(a.slice(9)));
     boards = args.filter((a) => a.startsWith("--board=")).map((a) => parseRef(a.slice(8)));
