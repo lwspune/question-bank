@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   CLARITY_EXCLUDED_PREFIXES,
   buildClaritySnippet,
+  clarityFunnelCommands,
   clarityCommandFor,
   isClarityHost,
   resolveClarityProjectId,
@@ -120,5 +121,32 @@ describe("buildClaritySnippet", () => {
     expect(s).toContain('"https://www.clarity.ms/tag/"+i');
     expect(s).toContain('window, document, "clarity", "script", "yqft2ktqvu"');
     expect(s).not.toContain("<script");
+  });
+});
+
+/**
+ * Funnel events to Clarity (AWS move, Step 1, owner 2026-12-03): Vercel Web Analytics goes with
+ * Vercel, so every funnel event is also sent to Clarity, side by side until the switch. A Clarity
+ * custom event carries only its name, so each property rides as a session tag set just before it.
+ */
+describe("clarityFunnelCommands", () => {
+  it("sets each property as a tag, then sends the event", () => {
+    expect(clarityFunnelCommands("reveal_wall_hit", { surface: "bank", exam: "NDA" })).toEqual([
+      ["set", "surface", "bank"],
+      ["set", "exam", "NDA"],
+      ["event", "reveal_wall_hit"],
+    ]);
+  });
+
+  it("sends numbers and booleans as text and leaves out a null", () => {
+    expect(clarityFunnelCommands("teacher_gate_shown", { signedIn: false, count: 3, mode: null })).toEqual([
+      ["set", "signedIn", "false"],
+      ["set", "count", "3"],
+      ["event", "teacher_gate_shown"],
+    ]);
+  });
+
+  it("is the event alone when there are no properties", () => {
+    expect(clarityFunnelCommands("chat_launcher_click")).toEqual([["event", "chat_launcher_click"]]);
   });
 });

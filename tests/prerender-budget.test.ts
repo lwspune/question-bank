@@ -48,6 +48,13 @@ describe("notesPrerenderMode", () => {
     expect(notesPrerenderMode({ NOTES_FULL_PRERENDER: "1" })).toBe("all");
     expect(notesPrerenderMode({ NOTES_FULL_PRERENDER: "true" })).toBe("sample");
   });
+
+  // The AWS and Cloudflare builds set HOSTED_BUILD, not VERCEL. Read only VERCEL, they built the
+  // local sample (one subtopic a chapter) while prerenderBudgetActive said "hosted".
+  it("keeps hot pages on any hosted build, the same rule as prerenderBudgetActive", () => {
+    expect(notesPrerenderMode({ HOSTED_BUILD: "1" })).toBe("hot");
+    expect(notesPrerenderMode({ HOSTED_BUILD: "1", PRERENDER_ALL: "1" })).toBe("all");
+  });
 });
 
 describe("notesPrerenderParams in hot mode", () => {

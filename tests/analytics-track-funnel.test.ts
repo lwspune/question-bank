@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 /**
  * Behavioural test for the kill switch and the send path.
@@ -95,6 +95,51 @@ describe("trackFunnelOnce", () => {
     const { trackFunnelOnce } = await loadWithFlag(undefined);
     trackFunnelOnce("reveal_wall_hit", "bank", { surface: "bank", exam: "NDA" });
     trackFunnelOnce("reveal_wall_signin_click", "bank", { surface: "bank" });
+    expect(trackSpy).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("trackFunnel also sends to Clarity (AWS move: Vercel Analytics goes with Vercel)", () => {
+  const g = globalThis as unknown as { window?: { clarity?: (...a: unknown[]) => void } };
+  afterEach(() => {
+    delete g.window;
+  });
+
+  it("calls window.clarity with the tags and the event, beside Vercel's track", async () => {
+    const { trackFunnel } = await loadWithFlag(undefined);
+    const clarity = vi.fn();
+    g.window = { clarity };
+    trackFunnel("reveal_wall_hit", { surface: "bank", exam: "NDA" });
+    expect(trackSpy).toHaveBeenCalledTimes(1);
+    expect(clarity.mock.calls).toEqual([
+      ["set", "surface", "bank"],
+      ["set", "exam", "NDA"],
+      ["event", "reveal_wall_hit"],
+    ]);
+  });
+
+  it("sends nothing to Clarity when the flag is off or the event is invalid", async () => {
+    const clarity = vi.fn();
+    const off = await loadWithFlag("off");
+    g.window = { clarity };
+    off.trackFunnel("reveal_wall_hit", { surface: "bank" });
+    const on = await loadWithFlag(undefined);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    on.trackFunnel("quiz_gate_submitted", { quizSlug: "9876543210" });
+    warn.mockRestore();
+    expect(clarity).not.toHaveBeenCalled();
+  });
+
+  it("still sends to Vercel when Clarity is not loaded or throws", async () => {
+    const { trackFunnel } = await loadWithFlag(undefined);
+    g.window = {};
+    expect(() => trackFunnel("chat_launcher_click")).not.toThrow();
+    g.window = {
+      clarity: () => {
+        throw new Error("blocked");
+      },
+    };
+    expect(() => trackFunnel("chat_launcher_click")).not.toThrow();
     expect(trackSpy).toHaveBeenCalledTimes(2);
   });
 });
