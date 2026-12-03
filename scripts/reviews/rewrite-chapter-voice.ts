@@ -6,6 +6,7 @@
  * lesson". The rule is `chapterVoiceHits` (src/lib/questions/methodNotes.ts).
  *
  *   npx tsx scripts/reviews/rewrite-chapter-voice.ts --dump            # rows -> generated-papers/chapter-voice/rows.json
+ *   npx tsx scripts/reviews/rewrite-chapter-voice.ts --dump --private  # every visibility (migration 0308 refuses all of them)
  *   npx tsx scripts/reviews/rewrite-chapter-voice.ts --check [batch]   # validate drafts, writes nothing
  *   npx tsx scripts/reviews/rewrite-chapter-voice.ts --apply [batch]   # back up, write DB + repo files, record
  *
@@ -126,15 +127,17 @@ async function names(db: SupabaseClient, table: string, ids: string[]): Promise<
   return out;
 }
 
-async function dump() {
+/** --private: every visibility (a CHECK needs every row clean), not just PUBLIC. */
+async function dump(allVisibilities = false) {
   const db = client();
   const raw = new Map<string, Record<string, unknown>>();
   for (const re of PREFILTERS) {
     for (let from = 0; ; from += PAGE) {
-      const { data, error } = await db
+      let q = db
         .from("questions")
-        .select("id,question_number,question_format,text,context,solution,content_hash,solution_visual,exam_id,subject_id,chapter_id,options(label,text,is_correct)")
-        .eq("visibility", "PUBLIC")
+        .select("id,question_number,question_format,text,context,solution,content_hash,solution_visual,exam_id,subject_id,chapter_id,options(label,text,is_correct)");
+      if (!allVisibilities) q = q.eq("visibility", "PUBLIC");
+      const { data, error } = await q
         .filter("solution", "imatch", re)
         .order("id")
         .range(from, from + PAGE - 1);
@@ -451,7 +454,7 @@ async function main() {
   const retieAt = args.indexOf("--retie");
   if (retieAt >= 0) return retieFromBackup(args[retieAt + 1], args.includes("--apply"));
   const only = args.find((a) => !a.startsWith("--"));
-  if (args.includes("--dump")) return dump();
+  if (args.includes("--dump")) return dump(args.includes("--private"));
   if (args.includes("--apply")) return apply(only);
   if (args.includes("--check")) return void check(only);
   throw new Error("pass --dump, --check [batch] or --apply [batch]");
