@@ -181,18 +181,51 @@ function readRows(): Map<string, Row> {
   return new Map((JSON.parse(readFileSync(ROWS, "utf8")) as Row[]).map((r) => [r.id, r]));
 }
 
+/** A page citation with the space before it: " (p13)", " (printed p41)", " (p37–38)", " (pp 36–46)". */
+const CITE_RE = / ?\((?:printed )?pp?\.? ?\d+(?:\s?[-–,]\s?p?\d+)*\)/g;
+
+/**
+ * Edit mode: the old solution with every page citation cut, then each
+ * "<<<" fragment (which must occur exactly once) replaced by its ">>>" text.
+ * Returns the new text, or an error.
+ */
+function applyEdits(old: string, body: string): { solution: string } | { error: string } {
+  let s = old.replace(CITE_RE, "");
+  const ops = body.split(/^<<<\n/m).slice(1);
+  for (const op of ops) {
+    const [from, to = ""] = op.split(/^>>>\n?/m);
+    const a = from.replace(/\n$/, "");
+    const b = to.replace(/\n$/, "");
+    if (!a) return { error: "an empty <<< fragment" };
+    const n = s.split(a).length - 1;
+    if (n !== 1) return { error: `fragment found ${n} times: ${a.slice(0, 60)}` };
+    s = s.replace(a, () => b);
+  }
+  return { solution: s.replace(/\n{3,}/g, "\n\n").trim() };
+}
+
 /**
  * A draft file is plain text, so LaTeX needs no JSON escaping:
  *   === <id or its first 8 characters>
  *   <the new solution, any number of lines>
+ * or, to keep the old text and change parts of it (page citations go by themselves):
+ *   === <id8>
+ *   <<<
+ *   old fragment
+ *   >>>
+ *   new fragment (empty = delete)
+ * A body of just "<<<" with nothing after it would be an error; a body "=cites"
+ * means: only cut the page citations.
  */
-function readDrafts(only?: string, rows?: Map<string, Row>): { batch: string; drafts: Draft[] }[] {
+function readDrafts(only?: string, rows?: Map<string, Row>): { batch: string; drafts: Draft[]; errors: string[] }[] {
   if (!existsSync(DRAFTS)) return [];
-  const ids = [...(rows ?? readRows()).keys()];
+  const all = rows ?? readRows();
+  const ids = [...all.keys()];
   return readdirSync(DRAFTS)
     .filter((f) => f.endsWith(".txt") && (!only || f === `${only}.txt`))
     .map((f) => {
       const text = readFileSync(join(DRAFTS, f), "utf8").replace(/\r\n/g, "\n");
+      const errors: string[] = [];
       const drafts = text
         .split(/^=== /m)
         .slice(1)
@@ -200,9 +233,20 @@ function readDrafts(only?: string, rows?: Map<string, Row>): { batch: string; dr
           const nl = part.indexOf("\n");
           const key = part.slice(0, nl).trim();
           const full = ids.filter((id) => id.startsWith(key));
-          return { id: full.length === 1 ? full[0] : key, solution: part.slice(nl + 1).trim() };
+          const id = full.length === 1 ? full[0] : key;
+          const body = part.slice(nl + 1).replace(/\s+$/, "") + "\n";
+          const row = all.get(id);
+          if (row && (body.startsWith("<<<\n") || body.trim() === "=cites")) {
+            const r = applyEdits(row.solution, body.trim() === "=cites" ? "" : body);
+            if ("error" in r) {
+              errors.push(`${id.slice(0, 8)}: ${r.error}`);
+              return { id, solution: "" };
+            }
+            return { id, solution: r.solution };
+          }
+          return { id, solution: body.trim() };
         });
-      return { batch: f.slice(0, -4), drafts };
+      return { batch: f.slice(0, -4), drafts, errors };
     });
 }
 
@@ -219,7 +263,9 @@ function problems(row: Row | undefined, d: Draft): string[] {
   if (hasMethodNote(s)) out.push("method note");
   const latex = findLatexImbalance(s);
   if (latex) out.push(`latex: ${latex}`);
-  if (/—|\s–\s|\s--\s/.test(s)) out.push("dash");
+  // Dashes already in the old text are a separate backlog; a rewrite must not add any.
+  const dashes = (t: string) => (t.match(/—|\s–\s|\s--\s/g) ?? []).length;
+  if (dashes(s) > dashes(row.solution)) out.push("adds a dash");
   if (normalizeNewlines(s) !== s) out.push("literal \\n");
   if (row.format === "mcq") {
     const key = row.options.filter((o) => o.is_correct).map((o) => o.label);
@@ -234,10 +280,13 @@ function check(only?: string): { row: Row; draft: Draft }[] {
   const rows = readRows();
   const ok: { row: Row; draft: Draft }[] = [];
   let bad = 0;
-  for (const { batch, drafts } of readDrafts(only, rows)) {
+  for (const { batch, drafts, errors } of readDrafts(only, rows)) {
+    for (const e of errors) console.log(`  ${batch} ${e}`);
     const seen = new Set<string>();
     for (const d of drafts) {
       const row = rows.get(d.id);
+      // SHOW=<id8> prints that draft's final text, to read an edited row before applying it.
+      if (process.env.SHOW && d.id.startsWith(process.env.SHOW)) console.log(`----- ${d.id}\n${d.solution}\n-----`);
       const p = problems(row, d);
       if (seen.has(d.id)) p.push("twice in the batch");
       seen.add(d.id);

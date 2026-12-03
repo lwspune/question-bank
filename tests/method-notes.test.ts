@@ -107,6 +107,8 @@ describe("chapterVoiceHits", () => {
   it.each([
     ["a page citation", 'glucose is oxidized in three steps" (p13). Those three steps'],
     ["a page range", "the chart (pp. 42-43) lists them"],
+    ["a list of pages", "the main cause of harm (p39, p42)."],
+    ["a printed page in prose", "a box on printed p41, which says"],
     ["the chapter does not mention", "[Note: the chapter does not mention *Riccia*; it is matched by elimination.]"],
     ["the textbook never states", "The textbook never states the reason directly."],
     ["this lesson does not describe", "This chapter does not describe the Chipko Movement."],
