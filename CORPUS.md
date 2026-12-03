@@ -134,6 +134,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The board repeats questions across sittings word for word (e.g. 'माणसे पेरा। माणुसकी उगवेल', the 2025 yoga ad), so a commit skips the duplicate and the paper page reuses the earlier row; 4 rows are shared this way. (2) The join gate rejects an answer that is mostly Latin letters, which a two-word technical-terms answer can trip: add the Marathi meaning in brackets.
 
+## MH SSC Class 10 English First Language (`mh-ssc-10`, PUBLIC 2026-12-03)
+
+**Source.** The board's own English first-language papers (code 03), March and June/July sittings of 2024, 2025 and 2026: six papers, 80 marks each. The June/July papers have a text layer; the March papers are scans read from the page images.
+
+**Outcome.** 240 rows PUBLIC (40 a paper), all written answers, chapters = the paper's six sections (Language Study, Textual Passages, Poetry, Non-textual Passage, Writing Skills, Creative Writing). Every OR choice is its own row; passages ride as `context`. Transcribed and answered in the main session, no agents (owner). No key exists, so every answer is ours. On /question-papers as `english-first-language-<year>[-june|-july]`.
+
+**Traps.** (1) `merge.ts` rewrites `questions.json` WITHOUT solutions: re-run `join-answers.ts` after any re-merge, or the commit ships unanswered rows. (2) Underlines on the text-layer papers are thin drawn rectangles under the words, not font flags: find them from the page drawings. (3) The board's misprints are kept as printed (e.g. 'He of the might limb', 'unobstructed over flow'); answers work with them.
+
 ## SSC CGL (pilot, PRIVATE, 2026-10-16)
 
 **Source.** SSC never posts its papers; the only official copy is a candidate's challenge-module response sheet (one fixed order per shift, key coloured into each option's left cell). AglaSem hosts these printed to PDF, one file per exam day (`C:\Vilas\LWS_Pune\SSC\CGL\`). Every sheet says "for personal use"; the owner decided to ingest (2026-10-16). The 2025 Tier I key is SSC's PROVISIONAL one. Runbook: `scripts/ssc-cgl/README.md`.
