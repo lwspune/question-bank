@@ -79,7 +79,63 @@ def jee_charge_time():
     im.save(os.path.join(HERE, "jee-2025-jan28-q1-charge-time.png"), optimize=True)
 
 
+BALBHARATI_SCI_9 = (
+    "C:/Vilas/LWS_Pune/NDA_Subjects_Content/Subjects/State-Board/01. 9th/9th_Sci_SB.pdf"
+)
+
+
+def ssc_brain():
+    """MH SSC Science II March 2017 Q3(1): "Write the names of the indicated
+    parts 1 to 6". The board's figure (a sagittal section of the human brain)
+    is in no copy of the paper on this machine. The artwork is Balbharati Std IX
+    Science fig. 15.11 (book page 173; its printed labels are separate text, so
+    the embedded picture carries none). The numbers point where the board's
+    figure put them: 1 medulla oblongata, 2 pons, 3 corpus callosum,
+    4 cerebrum, 5 pineal body, 6 cerebellum."""
+    import io
+    import fitz
+
+    doc = fitz.open(BALBHARATI_SCI_9)
+    pm = fitz.Pixmap(doc, 1326)  # on page index 182: the 521 x 406 section drawing
+    if (pm.width, pm.height) != (521, 406):
+        raise SystemExit(f"unexpected brain image {pm.width}x{pm.height}")
+    if pm.n - pm.alpha > 3:
+        pm = fitz.Pixmap(fitz.csRGB, pm)
+    src = Image.open(io.BytesIO(pm.tobytes("png"))).convert("RGB")
+    k = 2
+    src = src.resize((src.width * k, src.height * k), Image.LANCZOS)
+    left, right, top, bottom = 130, 130, 30, 90
+    W, H = src.width + left + right, src.height + top + bottom
+    im = Image.new("RGB", (W, H), "white")
+    im.paste(src, (left, top))
+    d = ImageDraw.Draw(im)
+    num = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 40)
+    cap = ImageFont.truetype("C:/Windows/Fonts/timesbd.ttf", 44)
+    # (number, side, label y, target), in the source drawing's pixels
+    parts = [
+        ("1", "L", 322, (302, 322)),  # medulla oblongata
+        ("2", "L", 275, (243, 275)),  # pons
+        ("3", "L", 20, (245, 131)),  # corpus callosum
+        ("4", "R", 20, (420, 75)),  # cerebrum
+        ("5", "R", 160, (287, 174)),  # pineal body
+        ("6", "R", 300, (400, 285)),  # cerebellum
+    ]
+    for lab, side, ly, (x, y) in parts:
+        tx, ty = left + x * k, top + y * k
+        sy = top + ly * k
+        sx, lx = (75, 30) if side == "L" else (W - 75, W - 58)
+        for w, col in ((9, "white"), (3, "black")):
+            d.line([(sx, sy), (tx, ty)], fill=col, width=w)
+        r = 7
+        d.ellipse([tx - r - 2, ty - r - 2, tx + r + 2, ty + r + 2], fill="white")
+        d.ellipse([tx - r, ty - r, tx + r, ty + r], fill="black")
+        d.text((lx, sy), lab, font=num, fill="black", anchor="lm")
+    d.text((W // 2, H - 45), "Human Brain", font=cap, fill="black", anchor="mm")
+    im.save(os.path.join(HERE, "mh-ssc-10-sci2-2017-q3-1-brain.png"), optimize=True)
+
+
 if __name__ == "__main__":
     neet_disc()
     jee_charge_time()
+    ssc_brain()
     print("drawn")
