@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Deploy the built .open-next output to AWS PRODUCTION (CloudFront + Lambda in ap-south-1).
+# AWS plan Step 2 (owner 2026-12-03). Run by .github/workflows/aws-prod.yml with AWS credentials
+# from the GitHub deploy role (no keys) and these in the environment:
+#   SETTINGS       path of the build's settings file (every app setting, JSON); values never echoed
+#   CRON_ENABLED   "true" only from the switch on (Vercel Cron runs the payment check until then)
+#   DOMAINS, CERT_ARN   empty until the switch; then the domains and their us-east-1 certificate
+#   ALERT_EMAIL    where alarm emails go (may be empty)
+# Writes the site address to $RUNNER_TEMP/site-url.txt and the function URL to function-url.txt.
+set -euo pipefail
+
+REGION=ap-south-1
+STORAGE=pyqvault-prod-storage
+STACK=pyqvault-prod
+SERVER=.open-next/server-functions/default
+export AWS_REGION=$REGION AWS_DEFAULT_REGION=$REGION
+
+out() { aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue" --output text; }
+
+clear_failed() {
+  local s
+  s=$(aws cloudformation describe-stacks --stack-name "$1" --query 'Stacks[0].StackStatus' --output text 2>/dev/null || echo NONE)
+  if [ "$s" = "ROLLBACK_COMPLETE" ] || [ "$s" = "CREATE_FAILED" ] || [ "$s" = "ROLLBACK_FAILED" ]; then
+    echo "stack $1 is $s from an earlier failed create; deleting it"
+    aws cloudformation delete-stack --stack-name "$1"
+    aws cloudformation wait stack-delete-complete --stack-name "$1"
+  fi
+}
+
+events() {
+  aws cloudformation describe-stack-events --stack-name "$1" --output json \
+    | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const e of JSON.parse(s).StackEvents.filter(e=>/FAILED/.test(e.ResourceStatus)).slice(0,20))console.log(e.LogicalResourceId+" "+e.ResourceStatus+": "+e.ResourceStatusReason)})' || true
+}
+
+for d in .open-next/revalidation-function .open-next/dynamodb-provider; do
+  [ -d "$d" ] || { echo "::error::$d is missing: was the build made with open-next.aws.prod.config.ts?"; exit 1; }
+done
+
+echo "== storage stack"
+clear_failed "$STORAGE"
+aws cloudformation deploy --stack-name "$STORAGE" --template-file scripts/aws/prod-storage.json --no-fail-on-empty-changeset || { events "$STORAGE"; exit 1; }
+BUCKET=$(out "$STORAGE" BucketName)
+REPO=$(out "$STORAGE" RepositoryUri)
+echo "bucket $BUCKET"
+
+echo "== origin secret (made once, kept in Parameter Store; changing it on every deploy would 403 the site while CloudFront and Lambda update at different moments)"
+if ! ORIGIN_SECRET=$(aws ssm get-parameter --name /pyqvault-prod/origin-secret --with-decryption --query Parameter.Value --output text 2>/dev/null); then
+  ORIGIN_SECRET=$(openssl rand -hex 24)
+  aws ssm put-parameter --name /pyqvault-prod/origin-secret --type SecureString --value "$ORIGIN_SECRET" >/dev/null
+  echo "made a new one"
+fi
+echo "::add-mask::$ORIGIN_SECRET"
+
+echo "== code"
+tag="r${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
+zip_up() { (cd "$1" && zip -qr -X "$RUNNER_TEMP/$2.zip" .) && aws s3 cp "$RUNNER_TEMP/$2.zip" "s3://$BUCKET/_code/$tag-$2.zip" --only-show-errors; echo "_code/$tag-$2.zip"; }
+size_mb=$(du -sm "$SERVER" | cut -f1)
+if [ "$size_mb" -le 240 ]; then
+  MODE=zip
+  CODE=$(zip_up "$SERVER" server | tail -n 1)
+else
+  MODE=image
+  printf 'FROM public.ecr.aws/lambda/nodejs:24\nCOPY . ${LAMBDA_TASK_ROOT}/\nCMD ["index.handler"]\n' > "$RUNNER_TEMP/Dockerfile"
+  aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}" >/dev/null
+  docker build -q -f "$RUNNER_TEMP/Dockerfile" -t "$REPO:$tag" "$SERVER"
+  docker push -q "$REPO:$tag" >/dev/null
+  CODE="$REPO@$(aws ecr describe-images --repository-name pyqvault-prod-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)"
+fi
+REVAL=$(zip_up .open-next/revalidation-function revalidation | tail -n 1)
+INIT=$(zip_up .open-next/dynamodb-provider init | tail -n 1)
+echo "server ${size_mb} MB unzipped -> $MODE ($CODE); rebuild $REVAL; init $INIT"
+echo "$MODE ${size_mb}" > "$RUNNER_TEMP/code-mode.txt"
+
+echo "== static files and stored pages"
+aws s3 sync .open-next/assets "s3://$BUCKET/_assets/" --only-show-errors --delete --exclude "_next/*" \
+  --cache-control "public,max-age=0,s-maxage=31536000,must-revalidate"
+aws s3 sync .open-next/assets/_next "s3://$BUCKET/_assets/_next/" --only-show-errors \
+  --cache-control "public,max-age=31536000,immutable"
+if [ -d .open-next/cache ]; then
+  aws s3 sync .open-next/cache "s3://$BUCKET/_cache/" --only-show-errors
+  echo "stored pages: $(find .open-next/cache -type f | wc -l) files"
+fi
+
+echo "== server stack"
+node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json"
+CRON_SECRET=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).CRON_SECRET||"")' "$SETTINGS")
+[ -n "$CRON_SECRET" ] || { echo "::error::CRON_SECRET is not in the settings file"; exit 1; }
+export BUCKET CODE REVAL INIT ORIGIN_SECRET CRON_SECRET
+node -e '
+  const fs = require("fs");
+  fs.writeFileSync(process.argv[1], JSON.stringify({
+    BucketName: process.env.BUCKET, CodeRef: process.env.CODE, RevalidationCodeKey: process.env.REVAL,
+    InitCodeKey: process.env.INIT, OriginSecret: process.env.ORIGIN_SECRET, CronSecret: process.env.CRON_SECRET,
+    CronEnabled: process.env.CRON_ENABLED || "false", AlertEmail: process.env.ALERT_EMAIL || "",
+    Domains: process.env.DOMAINS || "", CertificateArn: process.env.CERT_ARN || "",
+  }), { mode: 0o600 });' "$RUNNER_TEMP/fixed.json"
+node scripts/aws/prod-params.mjs "$SETTINGS" "$RUNNER_TEMP/fixed.json" "$RUNNER_TEMP/params.args"
+mapfile -d '' PARAMS < "$RUNNER_TEMP/params.args"
+clear_failed "$STACK"
+aws cloudformation deploy --stack-name "$STACK" --template-file "$RUNNER_TEMP/prod-template.json" \
+  --s3-bucket "$BUCKET" --s3-prefix _templates \
+  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset \
+  --parameter-overrides "${PARAMS[@]}" \
+  || { events "$STACK"; exit 1; }
+rm -f "$RUNNER_TEMP/fixed.json" "$RUNNER_TEMP/params.args"
+
+echo "== seed the tag table from this build"
+aws lambda invoke --function-name "$(out "$STACK" InitFunctionName)" --cli-binary-format raw-in-base64-out \
+  --payload '{"requestType":"update"}' "$RUNNER_TEMP/init.json" --query 'FunctionError' --output text
+cat "$RUNNER_TEMP/init.json"; echo
+grep -q '"resourceId":"dynamodb-cache"' "$RUNNER_TEMP/init.json" || { echo "::error::tag table seed failed"; exit 1; }
+
+SITE=$(out "$STACK" SiteUrl)
+DIST=$(out "$STACK" DistributionId)
+echo "$SITE" > "$RUNNER_TEMP/site-url.txt"
+out "$STACK" FunctionUrl > "$RUNNER_TEMP/function-url.txt"
+aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query 'Invalidation.Id' --output text
+echo "site: $SITE"

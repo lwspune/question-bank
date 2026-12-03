@@ -1,0 +1,264 @@
+# AWS PRODUCTION (AWS plan Step 2, owner 2026-12-03): the stack that will serve www.pyqvault.com,
+# CloudFront in front, the server on Lambda in Mumbai. Until the switch it answers on its own
+# cloudfront.net address with noindex (any host but ours); www and Vercel are untouched.
+# Runbook: scripts/aws/README.md.
+#
+# Started by hand, or by a push that changes .github/aws-prod-build. Without from_run it BUILDS, and the build reads the production database
+# like every build: run it only with the owner's OK, never two back to back. With
+# `from_run=<run id>` it deploys that run's saved build and reads nothing from production.
+#
+# AWS access: the role github-deploy-pyqvault (GitHub OIDC, trusted for `lab/aws` only for now).
+name: AWS production
+
+on:
+  # A push builds ONLY when it changes .github/aws-prod-build (a build request, owner's OK first);
+  # this is also what registers the workflow, since it is not on the default branch.
+  push:
+    branches: [lab/aws]
+    paths: [".github/aws-prod-build"]
+  workflow_dispatch:
+    inputs:
+      from_run:
+        description: "Deploy the saved build of this run id instead of building (no production read)"
+        type: string
+        default: ""
+      cron_enabled:
+        description: "Run the payment check from AWS (only from the switch on; Vercel Cron runs it until then)"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+      domains:
+        description: "Comma-separated domains to serve (empty until the switch)"
+        type: string
+        default: ""
+      cert_arn:
+        description: "ACM certificate (us-east-1) covering the domains"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: aws-prod
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  VERCEL_CLI: vercel@62.4.0
+  AWS_ROLE: arn:aws:iam::094813111570:role/github-deploy-pyqvault
+
+jobs:
+  prod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Pull Vercel's production settings
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Fill locked settings from GitHub secrets
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          NEXT_PUBLIC_FUNNEL_ANALYTICS: ${{ secrets.NEXT_PUBLIC_FUNNEL_ANALYTICS }}
+          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+          PADDLE_API_KEY: ${{ secrets.PADDLE_API_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+        run: npx tsx scripts/deploy/fill-vercel-env.ts
+
+      # The same settings file the Cloudflare trial used, written outside the project.
+      - name: Build settings (names only in the log)
+        run: npx tsx scripts/deploy/cloudflare-env.ts "$RUNNER_TEMP/build-env.json"
+
+      - name: No .env file in the project
+        if: inputs.from_run == ''
+        run: |
+          if ls -a | grep -E '^\.env' | grep -v '\.example$'; then
+            echo "::error::A .env file is in the project (above); its values could be copied into the server bundle."
+            exit 1
+          fi
+
+      - name: Extra swap
+        if: inputs.from_run == ''
+        run: |
+          dir=/mnt; [ -w /mnt ] || dir=/
+          sudo fallocate -l 12G "$dir/extra.swap" && sudo chmod 600 "$dir/extra.swap"
+          sudo mkswap "$dir/extra.swap" >/dev/null && sudo swapon "$dir/extra.swap"
+          free -m
+
+      # OpenNext AWS runs the Next build itself (buildCommand in open-next.aws.prod.config.ts: npm run
+      # build with webpack), then packs the server. HOSTED_BUILD: pre-build only the pages people
+      # read, 4 at a time, as on Vercel.
+      - name: Build (Next + OpenNext AWS)
+        if: inputs.from_run == ''
+        timeout-minutes: 70
+        env:
+          HOSTED_BUILD: "1"
+          NODE_OPTIONS: --max-old-space-size=8192
+          WATCH_PATTERN: node_modules/next|next build|jest-worker|open-next|esbuild
+          MEM_COUNT_SWAP: "1"
+          MEM_FLOOR_MB: "1500"
+        run: |
+          set -o pipefail
+          bash scripts/deploy/mem-watchdog.sh & wd=$!
+          trap 'kill $wd 2>/dev/null || true' EXIT
+          /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/build-env.json" npx open-next build --config-path open-next.aws.prod.config.ts 2>&1 | tee build.log
+
+      - name: Sizes
+        if: inputs.from_run == ''
+        run: |
+          S=.open-next/server-functions/default
+          {
+            echo "### Build"
+            echo '```'
+            echo "peak memory $(grep -h 'Maximum resident' build.log || echo '?'); time $(grep -h 'Elapsed (wall clock)' build.log || echo '?')"
+            echo "server bundle (unzipped, Lambda zip limit 250 MB): $(du -sm $S | cut -f1) MB"
+            du -sm $S/* $S/.next 2>/dev/null | sort -rn | head -n 12
+            echo "biggest packages in the server bundle:"
+            du -sm $S/node_modules/* $S/node_modules/@*/* 2>/dev/null | sort -rn | head -n 12
+            echo "notes content files in the bundle: $(find $S -path '*generated/notes-content/*' -name '*.json' | wc -l)"
+            echo "gallery content files in the bundle: $(find $S -path '*generated/gallery-content/*' -name '*.json' | wc -l)"
+            echo "static assets: $(du -sm .open-next/assets | cut -f1) MB; stored pages: $(du -sm .open-next/cache 2>/dev/null | cut -f1) MB, $(find .open-next/cache -type f 2>/dev/null | wc -l) files"
+            echo "other outputs:"; du -sm .open-next/* | sort -rn
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          node -e 'const o=require("./.open-next/open-next.output.json");console.log("origins:",Object.keys(o.origins).join(", "),"| streaming:",o.origins.default.streaming,"| behaviours:",o.behaviors.map(b=>b.pattern+">"+b.origin).join(" "))' | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: No placeholder or service key in the built output
+        if: inputs.from_run == ''
+        env:
+          SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if grep -rlF "[SENSITIVE]" .open-next; then echo "::error::[SENSITIVE] in the built output (files above)."; exit 1; fi
+          [ -n "$SERVICE_KEY" ] || { echo "::error::SUPABASE_SERVICE_ROLE_KEY secret missing"; exit 1; }
+          if grep -rlF -- "$SERVICE_KEY" .open-next; then echo "::error::The service key's value is in the built output (files above)."; exit 1; fi
+
+      # The repository is public, so a saved artifact can be downloaded by anyone: it is saved,
+      # and the build deployed, only when no setting's secret value is inside it.
+      - name: Check every setting's value is absent, then pack the build
+        if: inputs.from_run == ''
+        run: |
+          set -o pipefail
+          node --max-old-space-size=4096 scripts/deploy/check-build-secrets.mjs "$RUNNER_TEMP/build-env.json" .open-next | tee secrets-check.log
+          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/aws-prod-build.tar.zst" .open-next
+          ls -la "$RUNNER_TEMP/aws-prod-build.tar.zst"
+
+      - name: Keep the build
+        if: inputs.from_run == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: aws-prod-build
+          path: ${{ runner.temp }}/aws-prod-build.tar.zst
+          retention-days: 7
+          compression-level: 0
+
+      # ---------- or: a saved build ----------
+      - name: Fetch a saved build
+        if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: aws-prod-build
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/saved
+
+      - name: Unpack it
+        if: inputs.from_run != ''
+        run: |
+          tar -I zstd -xf "$RUNNER_TEMP/saved/aws-prod-build.tar.zst"
+          du -sm .open-next
+
+      # ---------- deploy ----------
+      # The server's settings: the build's file plus the settings Vercel locks and GitHub must hold.
+      # Kept out of the build (and so out of the saved artifact); a missing one stops the deploy.
+      - name: Server settings
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          GOPOST_LEADS_SECRET: ${{ secrets.GOPOST_LEADS_SECRET }}
+          NDA_TRACKER_IMPORT_URL: ${{ secrets.NDA_TRACKER_IMPORT_URL }}
+          PADDLE_ENV: ${{ secrets.PADDLE_ENV }}
+          PADDLE_WEBHOOK_SECRET: ${{ secrets.PADDLE_WEBHOOK_SECRET }}
+          QUIZ_IMPORT_SECRET: ${{ secrets.QUIZ_IMPORT_SECRET }}
+          RAZORPAY_WEBHOOK_SECRET: ${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const names = ["ANTHROPIC_API_KEY","CRON_SECRET","GOPOST_LEADS_SECRET","NDA_TRACKER_IMPORT_URL","PADDLE_ENV","PADDLE_WEBHOOK_SECRET","QUIZ_IMPORT_SECRET","RAZORPAY_WEBHOOK_SECRET"];
+            const s = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const missing = names.filter((n) => !process.env[n] && !s[n]);
+            if (missing.length) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
+            for (const n of names) if (process.env[n]) s[n] = process.env[n];
+            fs.writeFileSync(process.argv[2], JSON.stringify(s), { mode: 0o600 });
+            console.log("server settings: " + Object.keys(s).length + " (" + Object.keys(s).sort().join(", ") + ")");
+          ' "$RUNNER_TEMP/build-env.json" "$RUNNER_TEMP/server-env.json"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+          role-session-name: aws-prod-${{ github.run_id }}
+
+      - name: Deploy production stack
+        timeout-minutes: 45
+        env:
+          SETTINGS: ${{ runner.temp }}/server-env.json
+          CRON_ENABLED: ${{ inputs.cron_enabled }}
+          DOMAINS: ${{ inputs.domains }}
+          CERT_ARN: ${{ inputs.cert_arn }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+        run: bash scripts/aws/prod-deploy.sh
+
+      # Pages through CloudFront (status, time, cache, noindex), then the guard: the function URL
+      # called directly, without CloudFront's secret, must answer 403.
+      - name: Page check
+        run: |
+          base=$(cat "$RUNNER_TEMP/site-url.txt")
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/robots.txt" || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          {
+            echo "### Page check ($base, code: $(cat "$RUNNER_TEMP/code-mode.txt") MB)"
+            echo '```'
+            for p in /robots.txt / /browse /mock /pricing /questions /notes /notes/nda /notes/nda-maths/statistics/dispersion /formula /sitemap.xml; do
+              for n in 1 2; do
+                curl -s -o /dev/null -D "$RUNNER_TEMP/head.txt" -w "%{http_code} %{time_total}s %{size_download}B" --max-time 60 "$base$p" > "$RUNNER_TEMP/line.txt" || true
+                h() { grep -i "^$1:" "$RUNNER_TEMP/head.txt" | tr -d '\r' | head -n 1 | sed 's/^[^:]*: //'; }
+                echo "$p #$n: $(cat "$RUNNER_TEMP/line.txt") pop=$(h x-amz-cf-pop) cache=$(h x-cache) next=$(h x-nextjs-cache) robots=$(h x-robots-tag)"
+              done
+            done
+            direct=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$(cat "$RUNNER_TEMP/function-url.txt")" || true)
+            echo "function URL called directly (must be 403): $direct"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$direct" = "403" ] || { echo "::error::the server answered $direct to a request that skipped CloudFront"; exit 1; }
+
+      - name: Server log (errors)
+        if: always()
+        continue-on-error: true
+        run: |
+          for g in pyqvault-prod-server pyqvault-prod-revalidation pyqvault-prod-init; do
+            echo "== $g"
+            aws logs filter-log-events --log-group-name /aws/lambda/$g --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+              --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \
+              | sed -E 's/[A-Za-z0-9_-]{40,}/[long]/g' | cut -c1-300 | head -n 40 || true
+          done

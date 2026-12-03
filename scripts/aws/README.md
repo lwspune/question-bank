@@ -23,3 +23,29 @@ before any switch. Every answer is `X-Robots-Tag: noindex, nofollow`. www and Ve
   Logs are kept 7 days. Idle, the lab costs nothing measurable (pay per request).
 - **Take down:** `aws cloudformation delete-stack --stack-name pyqvault-lab`, then empty the bucket
   and delete `pyqvault-lab-storage` (region ap-south-1).
+
+## Production (AWS plan Step 2, owner 2026-12-03)
+
+The stack that will serve www.pyqvault.com: `pyqvault-prod` (+ `pyqvault-prod-storage`), same
+account and region. Until the switch it answers on its own cloudfront.net address, noindex on any
+host but ours; www and Vercel are untouched.
+
+- **Run:** `.github/workflows/aws-prod.yml`, by hand (`from_run=<run id>` = a saved build, no
+  production read) or by a push to `lab/aws` that changes `.github/aws-prod-build` (a build: reads
+  production, owner's OK first). Inputs `domains`, `cert_arn`, `cron_enabled` stay empty/false
+  until the switch.
+- **Beyond the lab:** Node 24; the tag table (`pyqvault-prod-tags`) and FIFO rebuild queue, so
+  `revalidateTag` and `revalidate` work as on Vercel (`open-next.aws.prod.config.ts`); the deploy
+  seeds the table through `pyqvault-prod-init`; every app setting as a hidden stack parameter;
+  the payment-check cron (EventBridge, off until the switch); alarm emails (`ALERT_EMAIL`).
+- **Origin guard:** CloudFront sends `x-origin-verify` (a secret made once, Parameter Store
+  `/pyqvault-prod/origin-secret`); the server answers 403 to anything without it
+  (`originGuard.ts`, `guardedStreamingWrapper.ts`), so nobody can call the public function URL
+  with a forged CloudFront-Viewer-Country (price) or -Address (rate limits). The page check
+  fails the run if the function URL answers anything but 403.
+- **Settings:** the build gets the 12 Vercel settings it needs; the 8 Vercel locks (ANTHROPIC_API_KEY,
+  CRON_SECRET, GOPOST_LEADS_SECRET, NDA_TRACKER_IMPORT_URL, PADDLE_ENV, PADDLE_WEBHOOK_SECRET,
+  QUIZ_IMPORT_SECRET, RAZORPAY_WEBHOOK_SECRET) join only at deploy time, from GitHub secrets; a
+  missing one stops the deploy.
+- **Files:** `prod-template.mjs` (spec `tests/aws-prod-template.test.ts`), `prod-params.mjs`,
+  `prod-deploy.sh`, `prod-storage.json`.

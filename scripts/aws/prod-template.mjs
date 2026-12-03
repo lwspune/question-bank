@@ -45,7 +45,7 @@ export const NOINDEX_CODE = `function handler(event) {
 }`;
 
 /** Names the stack sets itself, or that belong to AWS or Vercel: never taken from the settings file. */
-const RESERVED = /^(AWS_|LAMBDA_|_HANDLER$|VERCEL|HOST_PLATFORM$|ORIGIN_VERIFY_SECRET$|CACHE_|REVALIDATION_|BUCKET_|OPEN_NEXT_|NODE_ENV$)/;
+export const RESERVED = /^(AWS_|LAMBDA_|_HANDLER$|VERCEL|HOST_PLATFORM$|ORIGIN_VERIFY_SECRET$|CACHE_|REVALIDATION_|BUCKET_|OPEN_NEXT_|NODE_ENV$)/;
 
 export function settingParamName(name) {
   return `Set${name.replace(/[^A-Za-z0-9]/g, "")}`;
@@ -156,7 +156,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
       OriginSecret: { Type: "String", NoEcho: true, MinLength: 32 },
       CronSecret: { Type: "String", NoEcho: true },
       CronEnabled: { Type: "String", AllowedValues: ["true", "false"], Default: "false" },
-      AlertEmail: { Type: "String" },
+      AlertEmail: { Type: "String", Default: "", Description: "Alarm emails go here (AWS sends a confirm link first)" },
       Domains: { Type: "String", Default: "", Description: "Comma-separated, e.g. www.pyqvault.com,pyqvault.com" },
       CertificateArn: { Type: "String", Default: "", Description: "ACM certificate in us-east-1 covering Domains" },
       ...settingParams,
@@ -164,6 +164,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
     Conditions: {
       HasDomains: { "Fn::Not": [{ "Fn::Equals": [{ Ref: "CertificateArn" }, ""] }] },
       CronOn: { "Fn::Equals": [{ Ref: "CronEnabled" }, "true"] },
+      HasAlertEmail: { "Fn::Not": [{ "Fn::Equals": [{ Ref: "AlertEmail" }, ""] }] },
     },
     Resources: {
       ServerLogs: logGroup(SERVER_NAME),
@@ -448,7 +449,10 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
 
       AlertTopic: {
         Type: "AWS::SNS::Topic",
-        Properties: { TopicName: `${PREFIX}-alerts`, Subscription: [{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }] },
+        Properties: {
+          TopicName: `${PREFIX}-alerts`,
+          Subscription: { "Fn::If": ["HasAlertEmail", [{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }], { Ref: "AWS::NoValue" }] },
+        },
       },
       ServerErrorsAlarm: alarm("Errors", 10, "Server: 10+ errors in 5 minutes"),
       ServerThrottlesAlarm: alarm("Throttles", 1, "Server throttled: concurrency limit reached"),

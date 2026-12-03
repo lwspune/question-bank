@@ -129,6 +129,9 @@ describe("cron and alarms", () => {
     const metrics = alarms.map((a) => a.Properties.MetricName);
     expect(metrics).toEqual(expect.arrayContaining(["Errors", "Throttles"]));
     for (const a of alarms) expect(a.Properties.AlarmActions).toEqual([{ Ref: "AlertTopic" }]);
-    expect(R(t).AlertTopic.Properties.Subscription).toEqual([{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }]);
+    expect(R(t).AlertTopic.Properties.Subscription).toEqual({
+      "Fn::If": ["HasAlertEmail", [{ Protocol: "email", Endpoint: { Ref: "AlertEmail" } }], { Ref: "AWS::NoValue" }],
+    });
+    expect(t.Parameters.AlertEmail.Default).toBe("");
   });
 });
