@@ -147,6 +147,18 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // 2026-12-03: Daily Word and Timeline, the two least played games
+        // (7 and 8 players in two weeks), left /play; old links land on the hub.
+        source: "/play/daily-word",
+        destination: "/play",
+        permanent: true,
+      },
+      {
+        source: "/play/timeline",
+        destination: "/play",
+        permanent: true,
+      },
+      {
         // 2026-11-07: every exam has /exams/<slug>, but /exams itself was a
         // 404. The list of exams is the homepage's "Choose your exam".
         source: "/exams",

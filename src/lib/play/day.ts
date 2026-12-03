@@ -1,5 +1,5 @@
 /**
- * India dates for the daily /play games (Daily Word, Word Groups): a new
+ * India dates for the daily /play game (Word Groups): a new
  * puzzle at midnight India time, whatever the device's clock zone. Pure.
  */
 

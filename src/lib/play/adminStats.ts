@@ -190,7 +190,11 @@ function resultLine(r: Round): { result: string; cleared: boolean | null } {
       ? { result: `Solved in ${g} ${g === 1 ? "guess" : "guesses"}`, cleared: true }
       : { result: `Not solved in ${g} guesses`, cleared: false };
   }
-  if (r.game === "number_rain") return { result: `World ${num(m.world) ?? "?"} · ${num(m.score) ?? 0} points, ${num(m.blasts) ?? 0} blasted`, cleared: null };
+  if (r.game === "number_rain") {
+    const start = num(m.start);
+    const where = start !== null && start !== num(m.world) ? `Worlds ${start} to ${num(m.world) ?? "?"}` : `World ${num(m.world) ?? "?"}`;
+    return { result: `${where} · ${num(m.score) ?? 0} points, ${num(m.blasts) ?? 0} blasted`, cleared: null };
+  }
   if (r.game === "word_groups") return { result: `Puzzle ${num(m.puzzle) ?? "?"} · ${num(m.mistakes) ?? 0} mistakes`, cleared: m.won === true };
   if (r.game === "launch") return { result: `Level ${num(m.level) ?? "?"} · ${num(m.shots) ?? 0} shots`, cleared: m.hit === true };
   if (r.game === "element_hunt")

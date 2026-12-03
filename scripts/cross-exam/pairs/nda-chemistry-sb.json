@@ -1,0 +1,174 @@
+{
+  "note": "NDA Chemistry chapters -> the MH State Board chapters that teach them. Class 9 only for now (MH State Board Class 9 Science and Technology, ingested 2026-12-03), matched by chapter and subtopic name: Acids, Bases and Salts to NDA Acids, Bases and Salts plus Chemical Reactions (electrolysis, neutralisation); Measurement of Matter to Mole Concept, Atomic Structure (valency, atomicity) and Chemical Bonding (valency, formulae); Carbon: An Important Element to Carbon and Its Compounds, Industrial and Applied Chemistry (fuels, gases) Chemical Reactions (lime water, combustion) and Chemistry in Everyday Life (biogas, fuels; added as run -2); Substances in Common Use to Chemistry in Everyday Life, Industrial and Applied Chemistry, Acids, Bases and Salts (common salts) Carbon and Its Compounds (soaps and detergents), Hydrogen and Water (hard water) and Atomic Structure (radioactive isotopes). Classes 10-12 added 2026-12-03 as the six `nda-chemistry-sb-*` runs, mapped from the syllabus rulings' `stateBoard.coveredBy` (scripts/syllabus/data/chem-nda-rulings.json, rolled up to chapters) plus Class X (SSC Science and Technology I and II, no rulings spine) by chapter name; XI Nuclear Chemistry and Radioactivity added for NDA's isotope questions and X Environmental Pollution for acid rain. Board chapters grouped so each is read once. Not run: XII Chemical Kinetics, Halogen Derivatives, Aldehydes Ketones and Carboxylic Acids, Amines, Biomolecules, Polymers, Green Chemistry (no NDA subtopic cites them). NCERT not run yet. Read by the main session alone, one pass, no agents (owner, 2026-12-03); Acids first as the pilot. Run name = <slug>-<settled date>.",
+  "exam": "NDA",
+  "subject": "Chemistry",
+  "boardExams": {
+    "IX": "Maharashtra State Board Class 9",
+    "X1": "Maharashtra State Board Class 10",
+    "X2": "Maharashtra State Board Class 10",
+    "XI": "Maharashtra State Board Class 11",
+    "XII": "Maharashtra HSC Class 12"
+  },
+  "boardSubjects": {
+    "IX": "Science and Technology",
+    "X1": "Science and Technology I",
+    "X2": "Science and Technology II"
+  },
+  "runs": [
+    {
+      "slug": "nda-chemistry-acids",
+      "targets": [
+        "Acids, Bases and Salts",
+        "Chemical Reactions"
+      ],
+      "board": [
+        "IX|Acids, Bases and Salts"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-matter",
+      "targets": [
+        "Mole Concept and Stoichiometry",
+        "Atomic Structure and Periodic Classification",
+        "Chemical Bonding"
+      ],
+      "board": [
+        "IX|Measurement of Matter"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-carbon",
+      "targets": [
+        "Carbon and Its Compounds",
+        "Industrial and Applied Chemistry",
+        "Chemical Reactions",
+        "Chemistry in Everyday Life"
+      ],
+      "board": [
+        "IX|Carbon: An Important Element"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-substances",
+      "targets": [
+        "Chemistry in Everyday Life",
+        "Industrial and Applied Chemistry",
+        "Acids, Bases and Salts",
+        "Carbon and Its Compounds",
+        "Hydrogen and Water",
+        "Atomic Structure and Periodic Classification"
+      ],
+      "board": [
+        "IX|Substances in Common Use"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-sb-acids",
+      "targets": [
+        "Acids, Bases and Salts",
+        "Hydrogen and Water",
+        "Mole Concept and Stoichiometry",
+        "Chemical Reactions",
+        "Industrial and Applied Chemistry",
+        "Carbon and Its Compounds"
+      ],
+      "board": [
+        "X1|Acids, Bases and Salts",
+        "X1|Environmental Pollution",
+        "XII|Ionic Equilibria",
+        "XI|Introduction to Analytical Chemistry"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-sb-structure",
+      "targets": [
+        "Atomic Structure and Periodic Classification",
+        "Mole Concept and Stoichiometry",
+        "Chemical Bonding",
+        "Matter and Its States"
+      ],
+      "board": [
+        "XI|Some Basic Concepts of Chemistry",
+        "XI|Structure of Atom",
+        "XI|Modern Periodic Table",
+        "XI|Chemical Bonding",
+        "XI|Nuclear Chemistry and Radioactivity",
+        "X1|Periodic Classification of Elements"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-sb-reactions",
+      "targets": [
+        "Chemical Reactions",
+        "Metals and Non-Metals",
+        "Matter and Its States"
+      ],
+      "board": [
+        "XI|Redox Reactions",
+        "X1|Chemical Reactions and Equations",
+        "X2|Chemical Reactions and Equations",
+        "XII|Chemical Thermodynamics",
+        "XII|Electrochemistry",
+        "XI|Chemical Equilibrium"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-sb-elements",
+      "targets": [
+        "Metals and Non-Metals",
+        "Industrial and Applied Chemistry",
+        "Acids, Bases and Salts",
+        "Hydrogen and Water",
+        "Carbon and Its Compounds",
+        "Chemistry in Everyday Life",
+        "Atomic Structure and Periodic Classification",
+        "Chemical Reactions"
+      ],
+      "board": [
+        "XI|Elements of Group 1 and 2",
+        "XI|Elements of Group 13, 14 and 15",
+        "XII|Elements of Groups 16, 17 and 18",
+        "XII|Transition and Inner Transition Elements",
+        "X1|Metallurgy",
+        "X2|Metallurgy"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-sb-organic",
+      "targets": [
+        "Carbon and Its Compounds",
+        "Chemistry in Everyday Life",
+        "Industrial and Applied Chemistry"
+      ],
+      "board": [
+        "XI|Basic Principles of Organic Chemistry",
+        "XI|Hydrocarbons",
+        "XII|Alcohols, Phenols and Ethers",
+        "XII|Coordination Compounds",
+        "X1|Carbon Compounds",
+        "X2|Carbon Compounds"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-sb-matter",
+      "targets": [
+        "Matter and Its States",
+        "Hydrogen and Water",
+        "Chemistry in Everyday Life",
+        "Carbon and Its Compounds",
+        "Practical Chemistry",
+        "Industrial and Applied Chemistry",
+        "Metals and Non-Metals"
+      ],
+      "board": [
+        "XI|States of Matter",
+        "XI|Adsorption and Colloids",
+        "XI|Some Analytical Techniques",
+        "XI|Chemistry in Everyday Life",
+        "XII|Solutions",
+        "XII|Solid State",
+        "XI|Introduction to Analytical Chemistry"
+      ]
+    }
+  ]
+}
