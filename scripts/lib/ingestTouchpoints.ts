@@ -66,3 +66,27 @@ export function textClaims(text: string): { counts: string[]; yearRanges: YearRa
 export function staleYearRanges(text: string, newestYear: number): YearRange[] {
   return textClaims(text).yearRanges.filter((r) => r.to < newestYear);
 }
+
+/** The part of an exam-twin plan (scripts/cross-exam/pairs/*.json) these checks read. */
+export type TwinPlanInfo = { file: string; exam: string; subject: string; boardExams: Record<string, string | undefined> };
+export type TwinPlanHit<P> = { side: "exam" | "board"; plan: P };
+
+/**
+ * The twin plans an ingest into this exam leaves work for: those whose exam side
+ * is this exam (new past questions to compare) and those whose board side is
+ * (new board questions to compare). Sorted by file.
+ */
+export function twinPlansFor<P extends TwinPlanInfo>(plans: readonly P[], examName: string): TwinPlanHit<P>[] {
+  const hits: TwinPlanHit<P>[] = [];
+  for (const plan of plans) {
+    if (plan.exam === examName) hits.push({ side: "exam", plan });
+    else if (Object.values(plan.boardExams).includes(examName)) hits.push({ side: "board", plan });
+  }
+  return hits.sort((a, b) => a.plan.file.localeCompare(b.plan.file));
+}
+
+/** This exam's subjects that no exam-side twin plan names: no twin check reaches them. */
+export function subjectsWithoutTwinPlan(subjects: readonly string[], plans: readonly TwinPlanInfo[], examName: string): string[] {
+  const planned = new Set(plans.filter((p) => p.exam === examName).map((p) => p.subject));
+  return [...new Set(subjects)].filter((s) => !planned.has(s)).sort((a, b) => a.localeCompare(b));
+}

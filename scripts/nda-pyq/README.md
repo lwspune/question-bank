@@ -121,6 +121,8 @@ npx tsx scripts/nda-pyq/reconcile-key.ts    2026-2    # work list; applies NOTHI
 npx tsx scripts/nda-pyq/apply-adjudication.ts 2026-2 --apply
 npx tsx scripts/nda-pyq/stamp-provenance.ts 2026-2 --apply
 npx tsx scripts/nda-pyq/flip-public.ts      2026-2 --apply
+npm run ingest:touchpoints -- --exam=nda   # from the main checkout, after the flip: rebuild what it
+#   lists, and run every EXAM TWINS line through scripts/cross-exam (owner, 2026-12-03)
 npx tsx scripts/mocks/build.ts --paper=maths --only=2026-Sep --apply --publish
 npx tsx scripts/reviews/record-nda-2026-2-key-crosscheck.ts --apply
 

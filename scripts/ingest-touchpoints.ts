@@ -8,7 +8,9 @@
  *   - ebooks built before the exam's newest question
  *   - years the question pages pilot leaves out
  *   - blog articles and V's facts whose year ranges end before the newest sitting
- *   - the commands this exam's other touchpoints need (matrices, twins, intros)
+ *   - exam-twin runs with questions not yet compared (the twins:pending rule),
+ *     and this exam's subjects that no twin plan covers
+ *   - the commands this exam's other touchpoints need (matrices, intros)
  * `--with-private` counts committed-but-unpublished rows too, to see what a publish
  * WILL leave stale before it happens.
  *
@@ -17,13 +19,23 @@
  * Limits: questions carry no updated_at and no publish time, so a fix made in
  * place, or a publish after an ebook build, is not seen by the ebook check.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getExamBySlug } from "../src/lib/exam/examContext";
 import { QUESTION_PAGE_PILOT } from "../src/lib/questionPages/pilot";
 import { describeUnplanned, readPlanCoverage, readPlanFiles } from "./lib/homeworkCoverage";
-import { pilotYearsMissing, staleBuilds, staleYearRanges, textClaims, uncoveredSources } from "./lib/ingestTouchpoints";
+import { pendingWork } from "../src/lib/crossExam/pending";
+import { PLAN_DIR, currentIds, doneSets, readPlan, runRefs } from "./cross-exam/bank";
+import {
+  pilotYearsMissing,
+  staleBuilds,
+  staleYearRanges,
+  subjectsWithoutTwinPlan,
+  textClaims,
+  twinPlansFor,
+  uncoveredSources,
+} from "./lib/ingestTouchpoints";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
@@ -47,7 +59,7 @@ async function pageAll<T>(fetchPage: (from: number, to: number) => PromiseLike<{
   }
 }
 
-type QRow = { id: string; source_file: string | null; pyq_year: number | null; created_at: string };
+type QRow = { id: string; source_file: string | null; pyq_year: number | null; created_at: string; subject_id: string };
 
 async function main() {
   const slug = process.argv.find((a) => a.startsWith("--exam="))?.split("=")[1];
@@ -62,7 +74,7 @@ async function main() {
   const examId = examRow.id as string;
 
   const rows = await pageAll<QRow>((a, b) => {
-    let q = client.from("questions").select("id,source_file,pyq_year,created_at").eq("exam_id", examId).eq("question_kind", "pyq");
+    let q = client.from("questions").select("id,source_file,pyq_year,created_at,subject_id").eq("exam_id", examId).eq("question_kind", "pyq");
     if (!withPrivate) q = q.eq("visibility", "PUBLIC");
     return q.order("id").range(a, b);
   });
@@ -137,12 +149,40 @@ async function main() {
     for (const h of hits) console.log(`  src/lib/chat/facts.ts:${h.n}`);
   }
 
-  // 6. Touchpoints with their own command.
+  // 6. Exam twins: runs with questions not yet compared (the same rule as twins:pending).
+  const twinPlans = readdirSync(PLAN_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .map((file) => ({ file, ...readPlan(join(PLAN_DIR, file)) }));
+  const mine = twinPlansFor(twinPlans, exam.examName);
+  const subjectIds = [...new Set(rows.map((r) => r.subject_id))];
+  const subjectNames: string[] = [];
+  if (subjectIds.length) {
+    const { data: subs, error: sErr } = await client.from("subjects").select("name").in("id", subjectIds);
+    if (sErr) throw new Error(sErr.message);
+    subjectNames.push(...(subs ?? []).map((x) => x.name as string));
+  }
+  const unplanned = subjectsWithoutTwinPlan(subjectNames, twinPlans, exam.examName);
+  console.log(`\nEXAM TWINS  ${mine.length} plan(s) name this exam`);
+  let waiting = 0;
+  for (const { side, plan } of mine) {
+    for (const run of plan.runs) {
+      const parts = pendingWork(await currentIds(client, runRefs(plan, run)), doneSets(run.slug));
+      if (parts.length === 0) continue;
+      waiting++;
+      const n = parts.reduce((t, x) => t + x.targets.length * x.board.length, 0);
+      console.log(`  ${run.slug} (${side} side): ${n} comparisons waiting -> npx tsx scripts/cross-exam/prep.ts --plan=scripts/cross-exam/pairs/${plan.file} --run=${run.slug}`);
+    }
+  }
+  if (mine.length > 0 && waiting === 0) console.log("  every run is up to date");
+  if (unplanned.length > 0 && mine.some((m) => m.side === "exam")) console.log(`  no twin plan for: ${unplanned.join(", ")}`);
+  if (withPrivate) console.log("  (twin runs read PUBLIC questions only, so run this again after the publish)");
+  if (mine.length > 0) console.log("  runbook: scripts/cross-exam/README.md");
+
+  // 7. Touchpoints with their own command.
   console.log("\nRUN FOR THIS EXAM");
   for (const m of MATRICES[slug] ?? []) console.log(`  npm run ${m}`);
   console.log(`  npm run notes:intro -- ${slug}        (notes intro counts)`);
   console.log(`  npm run guide:prose                    (guide counts)`);
-  console.log(`  npm run twins:pending                  (exam twins)`);
   console.log("  docs: CLAUDE.md exam table, CORPUS.md, MOCKS.md, the lane README (PYQ_TOUCHPOINTS.md section 3)");
 }
 
