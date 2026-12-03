@@ -222,6 +222,14 @@ export function answerStyleIssues(q: PaperQuestion): StyleFinding[] {
   return out;
 }
 
+/** The rows merge.ts holds to the board-answer format: on a paper answered in a
+ *  second lane (a language paper) only those that already carry an answer, since
+ *  the rest are answered later and checked again by join-answers.ts; on any
+ *  other paper every row. */
+export function mergeGateRows(paper: { answersLater?: true }, rows: PaperQuestion[]): PaperQuestion[] {
+  return paper.answersLater ? rows.filter((q) => q.solution) : rows;
+}
+
 // ── Answers from a second lane (join-answers.ts) ──────────────────────────────
 // The Marathi language paper is transcribed by one lane and answered by another,
 // which writes { ref, solution } pairs. A stray, repeated or empty answer is a

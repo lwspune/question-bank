@@ -540,6 +540,55 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       ],
     },
   },
+  // ── The ENGLISH LANGUAGE paper (first language, code 03, book English
+  // Kumarbharati), sat by English-medium students. A subject of its own, like
+  // the Marathi first-language paper: chapters = its six printed sections,
+  // subtopics = the kinds of task they print. The second-language English paper
+  // (code 17) is a different paper and is not this subject.
+  "English (First Language)": {
+    subjectName: "English (First Language)",
+    chapters: {
+      "Language Study": [
+        "Verbs and Verb Forms",
+        "Tenses",
+        "Voice and Speech",
+        "Sentence Types and Transformation",
+        "Clauses and Phrases",
+        "Word Building and Vocabulary",
+        "Punctuation",
+      ],
+      "Textual Passages": [
+        "Comprehension Activities",
+        "Vocabulary",
+        "Grammar in Context",
+        "Personal Response",
+      ],
+      Poetry: [
+        "Comprehension Activities",
+        "Poetic Devices",
+        "Poem Appreciation",
+      ],
+      "Non-textual Passage": [
+        "Comprehension Activities",
+        "Vocabulary",
+        "Grammar in Context",
+        "Personal Response",
+        "Summary Writing",
+      ],
+      "Writing Skills": [
+        "Letter Writing",
+        "Information Transfer",
+        "Speech Writing",
+        "Views and Counter-views",
+      ],
+      "Creative Writing": [
+        "Expansion of Ideas",
+        "News Report",
+        "Story Writing",
+        "Narrating an Experience",
+      ],
+    },
+  },
 };
 
 export function requireCatalog(subjectName: string): SubjectCatalog {
@@ -576,6 +625,10 @@ export type Paper = {
    *  mostly Latin letters (lib.ts languageIssues): an English row there is a
    *  translation or a slip, never the print. Absent on every English paper. */
   language?: "mr";
+  /** A language paper, transcribed by one lane and answered by a second
+   *  (join-answers.ts): merge.ts then checks the answer format only on rows that
+   *  already carry an answer (lib.ts mergeGateRows). */
+  answersLater?: true;
 };
 
 // After the 2026-07-21 canonical rename, every source PDF is named exactly
@@ -589,6 +642,9 @@ const FILE_SUBJECT: Record<string, string> = {
   Geography: "Geography",
   History: "History",
   "Marathi (First Language)": "Marathi_First_Language",
+  // The English paper's files were named before the second-language paper was
+  // in view: "English" is the FIRST-language paper (code 03), read from each cover.
+  "English (First Language)": "English",
 };
 // ⚠ "geo" is GEOMETRY. Geography is "geog" — the two subjects are distinct and
 // a shared prefix would collide their paper ids AND their data/<id>.*.json.
@@ -600,6 +656,7 @@ const ID_PREFIX: Record<string, string> = {
   Geography: "geog",
   History: "hist",
   "Marathi (First Language)": "mar1",
+  "English (First Language)": "eng1",
 };
 const PAPER_LABEL: Record<string, string> = {
   Algebra: "Algebra (Mathematics Part I)",
@@ -609,6 +666,7 @@ const PAPER_LABEL: Record<string, string> = {
   Geography: "Social Sciences Paper II — Geography",
   History: "Social Sciences Paper I — History and Political Science",
   "Marathi (First Language)": "Marathi First Language",
+  "English (First Language)": "English First Language",
 };
 // A printed paper that carries more than one discipline. Keyed by the PRIMARY
 // subject; order is paper order (History Q1-5, then Political Science Q6-9).
@@ -749,6 +807,27 @@ function mkMarathiFirstLanguagePaper(year: number, paperCode: string, sitting?: 
     note: `Maharashtra State Board Class 10 (SSC), Marathi first language, ${sitting ?? "March"} ${year} board paper`,
     answerStyle: "board",
     language: "mr",
+    answersLater: true,
+  };
+}
+
+// The ENGLISH LANGUAGE paper (first language, code 03). March 2024-2026 are scans
+// on disk (no text layer); the supplementary sittings are the board's own PDFs
+// from mahahsscboard.in, downloaded 2026-12-03, with a text layer. Code, date and
+// sitting from each cover: the board lists N 682 under "July 2025", but its cover
+// prints `2025 VI 30`, so the sitting is June.
+const ENGLISH_FIRST_LANGUAGE = "English (First Language)";
+const ENGLISH_FIRST_LANGUAGE_SPECS: Array<[number, string, Sitting?]> = [
+  [2024, "N 580"], [2024, "N 382", "July"],
+  [2025, "N 815"], [2025, "N 682", "June"],
+  [2026, "N 915"], [2026, "N 382", "June"],
+];
+function mkEnglishFirstLanguagePaper(year: number, paperCode: string, sitting?: Sitting): Paper {
+  return {
+    ...mkPaper(ENGLISH_FIRST_LANGUAGE, year, paperCode, sitting),
+    note: `Maharashtra State Board Class 10 (SSC), English first language, ${sitting ?? "March"} ${year} board paper`,
+    answerStyle: "board",
+    answersLater: true,
   };
 }
 
@@ -760,6 +839,9 @@ export const PAPERS: Record<string, Paper> = Object.fromEntries(
     ),
     ...MARATHI_FIRST_LANGUAGE_SPECS.map(([year, paperCode, sitting]) =>
       mkMarathiFirstLanguagePaper(year, paperCode, sitting),
+    ),
+    ...ENGLISH_FIRST_LANGUAGE_SPECS.map(([year, paperCode, sitting]) =>
+      mkEnglishFirstLanguagePaper(year, paperCode, sitting),
     ),
   ].map((paper) => [paper.id, paper]),
 );
