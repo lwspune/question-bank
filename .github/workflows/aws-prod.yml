@@ -249,11 +249,11 @@ jobs:
                 echo "$p #$n: $(cat "$RUNNER_TEMP/line.txt") pop=$(h x-amz-cf-pop) cache=$(h x-cache) next=$(h x-nextjs-cache) robots=$(h x-robots-tag)"
               done
             done
-            direct=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$(cat "$RUNNER_TEMP/function-url.txt")" || true)
+            curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$(cat "$RUNNER_TEMP/function-url.txt")" > "$RUNNER_TEMP/direct.txt" || true; direct=$(cat "$RUNNER_TEMP/direct.txt")
             echo "function URL called directly (must be 403): $direct"
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$direct" = "403" ] || { echo "::error::the server answered $direct to a request that skipped CloudFront"; exit 1; }
+          direct=$(cat "$RUNNER_TEMP/direct.txt"); [ "$direct" = "403" ] || { echo "::error::the server answered $direct to a request that skipped CloudFront"; exit 1; }
 
       - name: Server log (errors)
         if: always()
