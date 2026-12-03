@@ -1,0 +1,282 @@
+[
+  {
+    "ref": "Ex Q1(A)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Domestic Electrical Connections",
+    "difficulty": "EASY",
+    "context": "The accompanying figure shows some electrical appliances connected in a circuit in a house. Answer the following questions.",
+    "setLabel": "Ex Q1",
+    "stem": "By which method are the appliances connected?",
+    "solution": "The appliances are connected **in parallel**. Each appliance is plugged into its own socket and is connected separately between the live wire and the neutral wire."
+  },
+  {
+    "ref": "Ex Q1(B)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Domestic Electrical Connections",
+    "difficulty": "EASY",
+    "context": "The accompanying figure shows some electrical appliances connected in a circuit in a house. Answer the following questions.",
+    "setLabel": "Ex Q1",
+    "stem": "What must be the potential difference across individual appliances?",
+    "solution": "In a parallel connection the potential difference across every appliance is the same. Each appliance is connected between the live and neutral wires, so the potential difference across each one is equal to the supply voltage, which in India is about 220 V."
+  },
+  {
+    "ref": "Ex Q1(C)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Domestic Electrical Connections",
+    "difficulty": "MODERATE",
+    "context": "The accompanying figure shows some electrical appliances connected in a circuit in a house. Answer the following questions.",
+    "setLabel": "Ex Q1",
+    "stem": "Will the current passing through each appliance be the same? Justify your answer.",
+    "solution": "No. The potential difference V across every appliance is the same, but the appliances have different resistances R. By Ohm's law, the current through an appliance is \\(I = \\frac{V}{R}\\), so the current through each appliance is inversely proportional to its resistance: an appliance with a smaller resistance draws a larger current. The total current drawn from the mains is the sum of the currents through the individual appliances."
+  },
+  {
+    "ref": "Ex Q1(D)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Domestic Electrical Connections",
+    "difficulty": "MODERATE",
+    "context": "The accompanying figure shows some electrical appliances connected in a circuit in a house. Answer the following questions.",
+    "setLabel": "Ex Q1",
+    "stem": "Why are the domestic appliances connected in this way?",
+    "solution": "Domestic appliances are connected in parallel because:\n1. Every appliance gets the same, full supply voltage (about 220 V), which it needs to work properly.\n2. Each appliance can be switched on or off independently of the others.\n3. If one appliance stops working, the circuit does not break, because current still flows through the other paths, so the other appliances keep working.\n4. Each appliance draws only the current it needs, according to its own resistance.\nIn a series connection the voltage would be shared among the appliances, and if any one failed, all the others would stop."
+  },
+  {
+    "ref": "Ex Q1(E)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Domestic Electrical Connections",
+    "difficulty": "EASY",
+    "context": "The accompanying figure shows some electrical appliances connected in a circuit in a house. Answer the following questions.",
+    "setLabel": "Ex Q1",
+    "stem": "If the T.V. stops working, will the other appliances also stop working? Explain your answer.",
+    "solution": "No. The appliances are connected in parallel, so each one is on a separate path between the live and neutral wires. If the T.V. stops working, only its own path is broken; current continues to flow through the other paths, so the other appliances keep working."
+  },
+  {
+    "ref": "Ex Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Electric Circuits and their Symbols",
+    "difficulty": "MODERATE",
+    "stem": "The following figure shows the symbols for components used in the accompanying electrical circuit. Place them at proper places and complete the circuit.\nWhich law can you prove with the help of the above circuit?",
+    "solution": "The symbols shown are: a resistor, a cell, an ammeter, a voltmeter, a key (plug key) and a variable resistance (rheostat).\nThe circuit is completed as follows:\n1. The cell, the key, the ammeter, the resistor and the variable resistance are all connected **in series** in the gaps of the circuit, so that the same current flows through all of them. The positive terminal of the ammeter is joined towards the positive terminal of the cell.\n2. The voltmeter is connected **in parallel** across the two ends of the resistor, so that it measures the potential difference across the resistor.\nWhen the key is closed, the ammeter reads the current I through the resistor and the voltmeter reads the potential difference V across it. By changing the variable resistance, several pairs of readings of V and I are taken.\nThe ratio \\(\\frac{V}{I}\\) is found to be the same for every pair. So this circuit proves **Ohm's law**: the current flowing through a conductor is directly proportional to the potential difference across its ends, provided its physical state (such as temperature) remains the same, \\(V = IR\\)."
+  },
+  {
+    "ref": "Ex Q3(A)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "MODERATE",
+    "context": "Umesh has two bulbs having resistances of 15 \\(\\Omega\\) and 30 \\(\\Omega\\). He wants to connect them in a circuit, but if he connects them one at a time the filament gets burnt. Answer the following.",
+    "setLabel": "Ex Q3",
+    "stem": "Which method should he use to connect the bulbs?",
+    "solution": "He should connect the two bulbs **in series**. When connected one at a time, each bulb's resistance is too small and too much current flows, which burns the filament. In series, the resistances add up, so the effective resistance of the circuit increases and the current through the filaments decreases."
+  },
+  {
+    "ref": "Ex Q3(B)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "MODERATE",
+    "context": "Umesh has two bulbs having resistances of 15 \\(\\Omega\\) and 30 \\(\\Omega\\). He wants to connect them in a circuit, but if he connects them one at a time the filament gets burnt. Answer the following.",
+    "setLabel": "Ex Q3",
+    "stem": "What are the characteristics of this way of connecting the bulbs depending on the answer of question A above?",
+    "solution": "In a series connection:\n1. The same current flows through both bulbs.\n2. The effective resistance is the sum of the individual resistances, \\(R_s = R_1 + R_2\\), so it is greater than either resistance. This arrangement is used to increase the resistance in a circuit.\n3. The potential difference of the source is divided between the bulbs in proportion to their resistances, so the 30 \\(\\Omega\\) bulb gets twice the potential difference of the 15 \\(\\Omega\\) bulb. The sum of the potential differences across the two bulbs equals the potential difference of the source.\n4. If one bulb stops working, the circuit breaks and the other bulb also goes off.\n5. Each bulb gives less light than it would if it were connected individually."
+  },
+  {
+    "ref": "Ex Q3(C)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Umesh has two bulbs having resistances of 15 \\(\\Omega\\) and 30 \\(\\Omega\\). He wants to connect them in a circuit, but if he connects them one at a time the filament gets burnt. Answer the following.",
+    "setLabel": "Ex Q3",
+    "stem": "What will be the effective resistance in the above circuit?",
+    "solution": "The bulbs are in series, so\n\\(R_s = R_1 + R_2 = 15 + 30 = 45\\ \\Omega\\)\nThe effective resistance of the circuit is 45 \\(\\Omega\\)."
+  },
+  {
+    "ref": "Ex Q4(a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Ohm's Law and Resistance",
+    "difficulty": "MODERATE",
+    "context": "The following table shows current in Amperes and potential difference in Volts.\n\n| V (Volts) | I (Amp) |\n|---|---|\n| 4 | 9 |\n| 5 | 11.25 |\n| 6 | 13.5 |",
+    "setLabel": "Ex Q4",
+    "stem": "Find the average resistance.",
+    "solution": "By Ohm's law, \\(R = \\frac{V}{I}\\).\nReading 1: \\(R = \\frac{4}{9} = 0.444\\ \\Omega\\)\nReading 2: \\(R = \\frac{5}{11.25} = 0.444\\ \\Omega\\)\nReading 3: \\(R = \\frac{6}{13.5} = 0.444\\ \\Omega\\)\nAverage resistance \\(= \\frac{0.444 + 0.444 + 0.444}{3} = 0.444\\ \\Omega\\)\nAnswer: the average resistance is \\(\\frac{4}{9}\\ \\Omega\\), about 0.44 \\(\\Omega\\)."
+  },
+  {
+    "ref": "Ex Q4(b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Ohm's Law and Resistance",
+    "difficulty": "EASY",
+    "context": "The following table shows current in Amperes and potential difference in Volts.\n\n| V (Volts) | I (Amp) |\n|---|---|\n| 4 | 9 |\n| 5 | 11.25 |\n| 6 | 13.5 |",
+    "setLabel": "Ex Q4",
+    "stem": "What will be the nature of the graph between the current and potential difference? (Do not draw a graph.)",
+    "solution": "The ratio \\(\\frac{V}{I}\\) is the same (about 0.44 \\(\\Omega\\)) for every reading, so the current is directly proportional to the potential difference. The graph between the current and the potential difference will be a **straight line passing through the origin**."
+  },
+  {
+    "ref": "Ex Q4(c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Ohm's Law and Resistance",
+    "difficulty": "MODERATE",
+    "context": "The following table shows current in Amperes and potential difference in Volts.\n\n| V (Volts) | I (Amp) |\n|---|---|\n| 4 | 9 |\n| 5 | 11.25 |\n| 6 | 13.5 |",
+    "setLabel": "Ex Q4",
+    "stem": "Which law will the graph prove? Explain the law.",
+    "solution": "The graph proves **Ohm's law**.\nOhm's law: if the physical state of a conductor (such as its temperature) remains unchanged, the current I flowing through it is directly proportional to the potential difference V between its ends:\n\\(I \\propto V\\), that is, \\(\\frac{V}{I} = R\\) (a constant), or \\(V = IR\\).\nThe constant R is the resistance of the conductor. Its SI unit is the ohm (\\(\\Omega\\)): if a current of 1 A flows through a conductor when a potential difference of 1 V is applied across its ends, its resistance is 1 \\(\\Omega\\). In the table, V/I is the same for every reading, which is exactly what Ohm's law states."
+  },
+  {
+    "ref": "Ex Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Ohm's Law and Resistance",
+    "difficulty": "MODERATE",
+    "stem": "Match the pairs\n\n| 'A' Group | 'B' Group |\n|---|---|\n| 1. Free electrons | a. V/ R |\n| 2. Current | b. Increases the resistance in the circuit |\n| 3. Resistivity | c. Weakly attached |\n| 4. Resistances in series | d. VA/LI |",
+    "solution": "| 'A' Group | 'B' Group |\n|---|---|\n| 1. Free electrons | c. Weakly attached |\n| 2. Current | a. V/ R |\n| 3. Resistivity | d. VA/LI |\n| 4. Resistances in series | b. Increases the resistance in the circuit |\n\n1. Free electrons are weakly attached to the atoms of a conductor, so they can move easily through it.\n2. By Ohm's law, \\(I = \\frac{V}{R}\\).\n3. \\(R = \\rho\\frac{L}{A}\\), so \\(\\rho = \\frac{RA}{L}\\); with \\(R = \\frac{V}{I}\\), \\(\\rho = \\frac{VA}{LI}\\).\n4. In series the effective resistance is the sum of the resistances, so connecting resistances in series increases the resistance in the circuit."
+  },
+  {
+    "ref": "Ex Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistivity, Conductors and Insulators",
+    "difficulty": "MODERATE",
+    "stem": "The resistance of a conductor of length x is r. If its area of cross-section is a, what is its resistivity? What is its unit?",
+    "solution": "The resistance R of a conductor is directly proportional to its length L and inversely proportional to its area of cross-section A:\n\\(R = \\rho\\frac{L}{A}\\), where \\(\\rho\\) is the resistivity.\nHere \\(R = r\\), \\(L = x\\) and \\(A = a\\), so\n\\(r = \\rho\\frac{x}{a}\\)\n\\(\\rho = \\frac{ra}{x}\\)\nUnit: \\(\\rho = \\frac{\\Omega \\times \\text{m}^2}{\\text{m}} = \\Omega\\,\\text{m}\\). The SI unit of resistivity is the ohm metre (\\(\\Omega\\,\\text{m}\\))."
+  },
+  {
+    "ref": "Ex Q7(a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "HARD",
+    "context": "Resistances \\(R_1\\), \\(R_2\\), \\(R_3\\) and \\(R_4\\) are connected as shown in the figure. S1 and S2 are two keys. Discuss the current flowing in the circuit in the following cases.",
+    "setLabel": "Ex Q7",
+    "stem": "Both \\(S_1\\) and \\(S_2\\) are closed.",
+    "solution": "In the figure, \\(R_1\\) (with the ammeter) and \\(R_2\\) both start from the left wire ABC. Key \\(S_1\\) joins point E (the end of \\(R_2\\)) to point D (the end of \\(R_1\\)). Key \\(S_2\\) joins F to G, directly across \\(R_4\\), which lies between H and I.\nWith \\(S_1\\) closed, \\(R_1\\) and \\(R_2\\) are connected in parallel between the left wire and D.\nWith \\(S_2\\) closed, current takes the path F to G through the key, which has almost no resistance, so no current flows through \\(R_4\\) (it is short-circuited).\nThe current from the cell therefore flows through \\(R_3\\), then divides between \\(R_1\\) and \\(R_2\\), joins again at D and returns through \\(S_2\\) to the cell.\nEffective resistance \\(= R_3 + \\frac{R_1R_2}{R_1 + R_2}\\), and the current is \\(I = \\frac{V}{R_3 + \\frac{R_1R_2}{R_1 + R_2}}\\).\nThis is the smallest resistance of the three cases, so the current is the largest. The ammeter shows only the part of the current that flows through \\(R_1\\)."
+  },
+  {
+    "ref": "Ex Q7(b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "HARD",
+    "context": "Resistances \\(R_1\\), \\(R_2\\), \\(R_3\\) and \\(R_4\\) are connected as shown in the figure. S1 and S2 are two keys. Discuss the current flowing in the circuit in the following cases.",
+    "setLabel": "Ex Q7",
+    "stem": "Both \\(S_1\\) and \\(S_2\\) are open.",
+    "solution": "With \\(S_1\\) open, the path through \\(R_2\\) is broken at E, so no current flows through \\(R_2\\).\nWith \\(S_2\\) open, the current cannot go from F to G through the key, so it must flow through \\(R_4\\) (H to I).\nSo \\(R_3\\), \\(R_1\\) and \\(R_4\\) are connected in series with the cell, and the same current flows through all three (and through the ammeter).\nEffective resistance \\(= R_1 + R_3 + R_4\\), and the current is \\(I = \\frac{V}{R_1 + R_3 + R_4}\\).\nThis is the largest resistance of the three cases, so the current is the smallest."
+  },
+  {
+    "ref": "Ex Q7(c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "HARD",
+    "context": "Resistances \\(R_1\\), \\(R_2\\), \\(R_3\\) and \\(R_4\\) are connected as shown in the figure. S1 and S2 are two keys. Discuss the current flowing in the circuit in the following cases.",
+    "setLabel": "Ex Q7",
+    "stem": "\\(S_1\\) is closed but \\(S_2\\) is open.",
+    "solution": "With \\(S_1\\) closed, \\(R_1\\) and \\(R_2\\) are connected in parallel between the left wire and D.\nWith \\(S_2\\) open, the current must pass through \\(R_4\\).\nSo the parallel pair \\(R_1\\), \\(R_2\\) is in series with \\(R_3\\) and \\(R_4\\). The current divides between \\(R_1\\) and \\(R_2\\), and the whole current passes through \\(R_3\\) and \\(R_4\\).\nEffective resistance \\(= R_3 + R_4 + \\frac{R_1R_2}{R_1 + R_2}\\), and the current is \\(I = \\frac{V}{R_3 + R_4 + \\frac{R_1R_2}{R_1 + R_2}}\\).\nThe resistance is more than in case (a) (because \\(R_4\\) is now in the circuit) but less than in case (b) (because \\(R_1\\) and \\(R_2\\) in parallel have less resistance than \\(R_1\\) alone). So the current is less than in case (a) and more than in case (b)."
+  },
+  {
+    "ref": "Ex Q8(a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Three resistances \\(x_1\\), \\(x_2\\) and \\(x_3\\) are connected in a circuit in different ways. x is the effective resistance. The properties observed for these different ways of connecting \\(x_1\\), \\(x_2\\) and \\(x_3\\) are given below. Write the way in which they are connected in each case. (I-current, V-potential difference, x-effective resistance)",
+    "setLabel": "Ex Q8",
+    "stem": "Current I flows through \\(x_1\\), \\(x_2\\) and \\(x_3\\)",
+    "solution": "**In series.** When resistances are connected one after another, the same current I flows through each of them."
+  },
+  {
+    "ref": "Ex Q8(b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Three resistances \\(x_1\\), \\(x_2\\) and \\(x_3\\) are connected in a circuit in different ways. x is the effective resistance. The properties observed for these different ways of connecting \\(x_1\\), \\(x_2\\) and \\(x_3\\) are given below. Write the way in which they are connected in each case. (I-current, V-potential difference, x-effective resistance)",
+    "setLabel": "Ex Q8",
+    "stem": "x is larger than \\(x_1\\), \\(x_2\\) and \\(x_3\\)",
+    "solution": "**In series.** In series the effective resistance is the sum of the individual resistances, so it is larger than each of them."
+  },
+  {
+    "ref": "Ex Q8(c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Three resistances \\(x_1\\), \\(x_2\\) and \\(x_3\\) are connected in a circuit in different ways. x is the effective resistance. The properties observed for these different ways of connecting \\(x_1\\), \\(x_2\\) and \\(x_3\\) are given below. Write the way in which they are connected in each case. (I-current, V-potential difference, x-effective resistance)",
+    "setLabel": "Ex Q8",
+    "stem": "x is smaller than \\(x_1\\), \\(x_2\\) and \\(x_3\\)",
+    "solution": "**In parallel.** The effective resistance of resistances connected in parallel is less than the least of the individual resistances."
+  },
+  {
+    "ref": "Ex Q8(d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Three resistances \\(x_1\\), \\(x_2\\) and \\(x_3\\) are connected in a circuit in different ways. x is the effective resistance. The properties observed for these different ways of connecting \\(x_1\\), \\(x_2\\) and \\(x_3\\) are given below. Write the way in which they are connected in each case. (I-current, V-potential difference, x-effective resistance)",
+    "setLabel": "Ex Q8",
+    "stem": "The potential difference across \\(x_1\\), \\(x_2\\) and \\(x_3\\) is the same",
+    "solution": "**In parallel.** In a parallel connection the ends of all the resistances are joined to the same two points, so the potential difference across each of them is the same."
+  },
+  {
+    "ref": "Ex Q8(e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Three resistances \\(x_1\\), \\(x_2\\) and \\(x_3\\) are connected in a circuit in different ways. x is the effective resistance. The properties observed for these different ways of connecting \\(x_1\\), \\(x_2\\) and \\(x_3\\) are given below. Write the way in which they are connected in each case. (I-current, V-potential difference, x-effective resistance)",
+    "setLabel": "Ex Q8",
+    "stem": "\\(x = x_1 + x_2 + x_3\\)",
+    "solution": "**In series.** In series the effective resistance is the sum of the individual resistances: \\(x = x_1 + x_2 + x_3\\)."
+  },
+  {
+    "ref": "Ex Q8(f)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "EASY",
+    "context": "Three resistances \\(x_1\\), \\(x_2\\) and \\(x_3\\) are connected in a circuit in different ways. x is the effective resistance. The properties observed for these different ways of connecting \\(x_1\\), \\(x_2\\) and \\(x_3\\) are given below. Write the way in which they are connected in each case. (I-current, V-potential difference, x-effective resistance)",
+    "setLabel": "Ex Q8",
+    "stem": "\\(x = \\frac{1}{\\frac{1}{x_1} + \\frac{1}{x_2} + \\frac{1}{x_3}}\\)",
+    "solution": "**In parallel.** In parallel the inverse of the effective resistance is the sum of the inverses of the individual resistances: \\(\\frac{1}{x} = \\frac{1}{x_1} + \\frac{1}{x_2} + \\frac{1}{x_3}\\), which is the same as the given expression."
+  },
+  {
+    "ref": "Ex Q9(A)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistivity, Conductors and Insulators",
+    "difficulty": "MODERATE",
+    "context": "Solve the following problems.",
+    "setLabel": "Ex Q9",
+    "stem": "The resistance of a 1m long nichrome wire is 6 \\(\\Omega\\). If we reduce the length of the wire to 70 cm. what will its resistance be?",
+    "solution": "Given: \\(L_1 = 1\\ \\text{m}\\), \\(R_1 = 6\\ \\Omega\\), \\(L_2 = 70\\ \\text{cm} = 0.7\\ \\text{m}\\); the material and area of cross-section are unchanged.\nFormula: \\(R = \\rho\\frac{L}{A}\\), so for the same wire \\(R \\propto L\\), and \\(\\frac{R_2}{R_1} = \\frac{L_2}{L_1}\\).\nSubstitution: \\(R_2 = 6 \\times \\frac{0.7}{1}\\)\nAnswer: \\(R_2 = 4.2\\ \\Omega\\)"
+  },
+  {
+    "ref": "Ex Q9(B)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Resistors in Series and Parallel",
+    "difficulty": "HARD",
+    "context": "Solve the following problems.",
+    "setLabel": "Ex Q9",
+    "stem": "When two resistors are connected in series, their effective resistance is 80 \\(\\Omega\\). When they are connected in parallel, their effective resistance is 20 \\(\\Omega\\). What are the values of the two resistances?",
+    "solution": "Let the two resistances be \\(R_1\\) and \\(R_2\\).\nIn series: \\(R_1 + R_2 = 80\\) ...... (1)\nIn parallel: \\(\\frac{R_1R_2}{R_1 + R_2} = 20\\)\n\\(R_1R_2 = 20 \\times 80 = 1600\\) ...... (2)\n\\((R_1 - R_2)^2 = (R_1 + R_2)^2 - 4R_1R_2 = 6400 - 6400 = 0\\)\nSo \\(R_1 = R_2\\), and from (1), \\(R_1 = R_2 = 40\\ \\Omega\\).\nCheck: in series \\(40 + 40 = 80\\ \\Omega\\); in parallel \\(\\frac{40 \\times 40}{80} = 20\\ \\Omega\\).\nAnswer: the two resistances are 40 \\(\\Omega\\) and 40 \\(\\Omega\\)."
+  },
+  {
+    "ref": "Ex Q9(C)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Electric Current",
+    "difficulty": "EASY",
+    "context": "Solve the following problems.",
+    "setLabel": "Ex Q9",
+    "stem": "If a charge of 420 C flows through a conducting wire in 5 minutes what is the value of the current?",
+    "solution": "Given: \\(Q = 420\\ \\text{C}\\), \\(t = 5\\ \\text{min} = 5 \\times 60 = 300\\ \\text{s}\\)\nFormula: \\(I = \\frac{Q}{t}\\)\nSubstitution: \\(I = \\frac{420}{300}\\)\nAnswer: \\(I = 1.4\\ \\text{A}\\)"
+  }
+]

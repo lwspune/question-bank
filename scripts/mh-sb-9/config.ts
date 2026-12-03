@@ -59,6 +59,16 @@ const HIST = join(SOURCE_ROOT, "9th_Hist_SB.pdf"); // History + Political Scienc
 // answer", "identify the landforms in the diagrams") are unanswerable without the
 // printed graphic, unlike the humanities book where one figure was optional colour.
 const GEOG = join(SOURCE_ROOT, "9th_Geog_SB.pdf"); // Geography
+// Science and Technology: ONE book, 18 chapters (physics, chemistry, biology and
+// ICT together), ONE bank subject "Science and Technology" (owner, 2026-12-03).
+// Same +9 offset (printed p1 = index 10). Each chapter ends in one "Exercise"
+// block; only that block is in scope, as in the Class 10 Science layer (solved
+// examples and "Use your brain power" boxes in the body are not). The book has
+// NO answers section; a few numericals print "(Ans: ...)" inline, and those are
+// what our derived answers are checked against. Text layer: exponents flatten
+// (m/s2, v2 = u2 + 2as) and some symbols fall to U+FFFD, so transcribe from the
+// page images (SCIENCE_BRIEF.md).
+const SCI = join(SOURCE_ROOT, "9th_Sci_SB.pdf"); // Science and Technology
 
 export type Chapter = {
   id: string; // slug → data/<id>.* + source_file
@@ -1891,6 +1901,309 @@ export const CHAPTERS: Record<string, Chapter> = {
       "Domestic and International Tourism",
       "Importance and Development of Tourism in India",
       "Effects of Tourism",
+    ],
+  },
+
+  "laws-of-motion-9": {
+    id: "laws-of-motion-9",
+    chapterName: "Laws of Motion",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Laws_of_Motion.pdf",
+    pdf: SCI,
+    pages: range(10, 26), // printed pp 1-17
+    note: "Maharashtra State Board (Class 9) \u2014 Laws of Motion (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Distance and Displacement",
+      "Speed, Velocity and Acceleration",
+      "Graphs of Motion",
+      "Equations of Motion",
+      "Uniform Circular Motion",
+      "Newton's Laws of Motion",
+      "Momentum and its Conservation",
+    ],
+  },
+
+  "work-and-energy-9": {
+    id: "work-and-energy-9",
+    chapterName: "Work and Energy",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Work_and_Energy.pdf",
+    pdf: SCI,
+    pages: range(27, 38), // printed pp 18-29
+    note: "Maharashtra State Board (Class 9) \u2014 Work and Energy (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Work",
+      "Kinetic and Potential Energy",
+      "Law of Conservation of Energy",
+      "Free Fall",
+      "Power",
+    ],
+  },
+
+  "current-electricity-9": {
+    id: "current-electricity-9",
+    chapterName: "Current Electricity",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Current_Electricity.pdf",
+    pdf: SCI,
+    pages: range(39, 54), // printed pp 30-45
+    note: "Maharashtra State Board (Class 9) \u2014 Current Electricity (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Potential and Potential Difference",
+      "Electric Current",
+      "Ohm's Law and Resistance",
+      "Resistivity, Conductors and Insulators",
+      "Electric Circuits and their Symbols",
+      "Resistors in Series and Parallel",
+      "Domestic Electrical Connections",
+    ],
+  },
+
+  "measurement-of-matter-9": {
+    id: "measurement-of-matter-9",
+    chapterName: "Measurement of Matter",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Measurement_of_Matter.pdf",
+    pdf: SCI,
+    pages: range(55, 66), // printed pp 46-57
+    note: "Maharashtra State Board (Class 9) \u2014 Measurement of Matter (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Laws of Chemical Combination",
+      "Atoms: Size, Mass and Symbols",
+      "Molecular Mass and the Mole",
+      "Valency and Radicals",
+      "Chemical Formulae of Compounds",
+    ],
+  },
+
+  "acids-bases-salts-9": {
+    id: "acids-bases-salts-9",
+    chapterName: "Acids, Bases and Salts",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Acids_Bases_and_Salts.pdf",
+    pdf: SCI,
+    pages: range(67, 83), // printed pp 58-74
+    note: "Maharashtra State Board (Class 9) \u2014 Acids, Bases and Salts (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Ionic Compounds and their Dissociation",
+      "Arrhenius Theory and Types of Acids and Bases",
+      "Concentration of Acids and Bases",
+      "pH and Indicators",
+      "Reactions of Acids and Bases",
+      "Salts and Water of Crystallisation",
+      "Electrolysis",
+    ],
+  },
+
+  "classification-of-plants-9": {
+    id: "classification-of-plants-9",
+    chapterName: "Classification of Plants",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Classification_of_Plants.pdf",
+    pdf: SCI,
+    pages: range(84, 89), // printed pp 75-80
+    note: "Maharashtra State Board (Class 9) \u2014 Classification of Plants (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Basis of Classification of Plants",
+      "Cryptogams",
+      "Gymnosperms",
+      "Angiosperms: Dicots and Monocots",
+    ],
+  },
+
+  "energy-flow-ecosystem-9": {
+    id: "energy-flow-ecosystem-9",
+    chapterName: "Energy Flow in an Ecosystem",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Energy_Flow_in_an_Ecosystem.pdf",
+    pdf: SCI,
+    pages: range(90, 96), // printed pp 81-87
+    note: "Maharashtra State Board (Class 9) \u2014 Energy Flow in an Ecosystem (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Food Chains and Food Webs",
+      "Energy Pyramid and Trophic Levels",
+      "Biogeochemical Cycles",
+    ],
+  },
+
+  "useful-harmful-microbes-9": {
+    id: "useful-harmful-microbes-9",
+    chapterName: "Useful and Harmful Microbes",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Useful_and_Harmful_Microbes.pdf",
+    pdf: SCI,
+    pages: range(97, 104), // printed pp 88-95
+    note: "Maharashtra State Board (Class 9) \u2014 Useful and Harmful Microbes (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Useful Microorganisms",
+      "Antibiotics and Bioremediation",
+      "Harmful Microorganisms",
+      "Spread and Prevention of Disease",
+    ],
+  },
+
+  "environmental-management-9": {
+    id: "environmental-management-9",
+    chapterName: "Environmental Management",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Environmental_Management.pdf",
+    pdf: SCI,
+    pages: range(105, 116), // printed pp 96-107
+    note: "Maharashtra State Board (Class 9) \u2014 Environmental Management (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Weather and Climate",
+      "Meteorology and Monsoon Prediction",
+      "Solid Waste Management",
+      "Disaster Management and First Aid",
+    ],
+  },
+
+  "ict-9": {
+    id: "ict-9",
+    chapterName: "Information Communication Technology (ICT)",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__ICT.pdf",
+    pdf: SCI,
+    pages: range(117, 123), // printed pp 108-114
+    note: "Maharashtra State Board (Class 9) \u2014 Information Communication Technology (ICT) (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Components of a Computer",
+      "Using Software: Word, Excel and PowerPoint",
+      "ICT in Science and Technology",
+      "Careers in Computers",
+    ],
+  },
+
+  "reflection-of-light-9": {
+    id: "reflection-of-light-9",
+    chapterName: "Reflection of Light",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Reflection_of_Light.pdf",
+    pdf: SCI,
+    pages: range(124, 136), // printed pp 115-127
+    note: "Maharashtra State Board (Class 9) \u2014 Reflection of Light (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Reflection and Plane Mirrors",
+      "Spherical Mirrors and Ray Diagrams",
+      "Images Formed by Concave and Convex Mirrors",
+      "Uses of Spherical Mirrors",
+      "Mirror Formula and Magnification",
+    ],
+  },
+
+  "study-of-sound-9": {
+    id: "study-of-sound-9",
+    chapterName: "Study of Sound",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Study_of_Sound.pdf",
+    pdf: SCI,
+    pages: range(137, 146), // printed pp 128-137
+    note: "Maharashtra State Board (Class 9) \u2014 Study of Sound (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Sound Waves",
+      "Velocity of Sound",
+      "Audible Sound, Infrasound and Ultrasound",
+      "Reflection of Sound and Echo",
+      "Uses of Ultrasound: SONAR and Sonography",
+      "The Human Ear",
+    ],
+  },
+
+  "carbon-9": {
+    id: "carbon-9",
+    chapterName: "Carbon: An Important Element",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Carbon.pdf",
+    pdf: SCI,
+    pages: range(147, 158), // printed pp 138-149
+    note: "Maharashtra State Board (Class 9) \u2014 Carbon: An Important Element (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Occurrence and Properties of Carbon",
+      "Allotropes of Carbon",
+      "Hydrocarbons",
+      "Carbon Dioxide",
+      "Methane and Biogas",
+    ],
+  },
+
+  "substances-common-use-9": {
+    id: "substances-common-use-9",
+    chapterName: "Substances in Common Use",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Substances_in_Common_Use.pdf",
+    pdf: SCI,
+    pages: range(159, 171), // printed pp 150-162
+    note: "Maharashtra State Board (Class 9) \u2014 Substances in Common Use (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Important Salts in Daily Life",
+      "Radioactive Substances",
+      "Chemical Substances in Daily Life",
+    ],
+  },
+
+  "life-processes-9": {
+    id: "life-processes-9",
+    chapterName: "Life Processes in Living Organisms",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Life_Processes.pdf",
+    pdf: SCI,
+    pages: range(172, 187), // printed pp 163-178
+    note: "Maharashtra State Board (Class 9) \u2014 Life Processes in Living Organisms (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Transportation in Plants",
+      "Excretion in Plants and Humans",
+      "Coordination in Plants",
+      "The Human Nervous System",
+      "Endocrine Glands",
+    ],
+  },
+
+  "heredity-variation-9": {
+    id: "heredity-variation-9",
+    chapterName: "Heredity and Variation",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Heredity_and_Variation.pdf",
+    pdf: SCI,
+    pages: range(188, 202), // printed pp 179-193
+    note: "Maharashtra State Board (Class 9) \u2014 Heredity and Variation (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Heredity and Inherited Traits",
+      "Chromosomes, DNA and RNA",
+      "Mendel's Laws of Inheritance",
+      "Genetic Disorders",
+    ],
+  },
+
+  "biotechnology-9": {
+    id: "biotechnology-9",
+    chapterName: "Introduction to Biotechnology",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Introduction_to_Biotechnology.pdf",
+    pdf: SCI,
+    pages: range(203, 217), // printed pp 194-208
+    note: "Maharashtra State Board (Class 9) \u2014 Introduction to Biotechnology (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Animal Tissues",
+      "Plant Tissues",
+      "Biotechnology and Tissue Culture",
+      "Biotechnology in Agriculture",
+      "Agritourism and Agro-complementary Occupations",
+    ],
+  },
+
+  "observing-space-9": {
+    id: "observing-space-9",
+    chapterName: "Observing Space: Telescopes",
+    subjectName: "Science and Technology",
+    sourceFile: "StateBoard_09_Sci__Observing_Space_Telescopes.pdf",
+    pdf: SCI,
+    pages: range(218, 223), // printed pp 209-214
+    note: "Maharashtra State Board (Class 9) \u2014 Observing Space: Telescopes (Balbharati textbook, Science and Technology)",
+    subtopics: [
+      "Forms of Light",
+      "Optical Telescopes",
+      "Radio Telescopes",
+      "Telescopes in Space and ISRO",
     ],
   },
 };
