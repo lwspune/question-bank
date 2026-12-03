@@ -46,7 +46,8 @@ const SUBTITLE_SIZE = 24; // 12pt
 const NUM_REF = "questions";
 const MARKER_PREFIX = "OMML_";
 
-type Builder = { ommlByIndex: string[] };
+/** Collects the OMML for each math zone; `mathRuns` fills it and `finalize` swaps it in. */
+export type Builder = { ommlByIndex: string[] };
 
 const sectionProperties = {
   page: {
@@ -792,7 +793,13 @@ function detectImageType(bytes: Buffer): "png" | "jpg" {
   return "png";
 }
 
-function mathRuns(text: string, builder: Builder): ParagraphChild[] {
+/**
+ * Text with `\(...\)` math as Word runs. Exported for documents built outside
+ * this module (scripts/cross-exam/handout.ts): build with these runs, then
+ * pass the Document through `finalize` with the same builder, or every
+ * formula prints as a placeholder.
+ */
+export function mathRuns(text: string, builder: Builder): ParagraphChild[] {
   const segments = textWithMathToOmmlSegments(text);
   const out: ParagraphChild[] = [];
   for (const seg of segments) {
@@ -902,7 +909,7 @@ const MATH_PR_BLOCK =
   '<m:naryLim m:val="undOvr"/>' +
   "</m:mathPr>";
 
-async function finalize(doc: Document, builder: Builder): Promise<Buffer> {
+export async function finalize(doc: Document, builder: Builder): Promise<Buffer> {
   const buf = (await Packer.toBuffer(doc)) as Buffer;
   return patchZip(buf, builder.ommlByIndex);
 }
