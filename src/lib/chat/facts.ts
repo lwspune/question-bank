@@ -16,6 +16,7 @@ import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
+import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
 import type { VPageContext } from "./pageContext";
 import { GUIDE_CATALOG } from "@/lib/guide/guideCatalog";
@@ -226,7 +227,7 @@ function learnLine(): string {
  *  was no homework section). A page that changes what it does keeps its
  *  address, so update its line here in the same branch. */
 export const NAV_FACTS: readonly string[] = [
-  "/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover.",
+  `/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover. ${COMMON_TRAP_V_FACT}`,
   "/mock: real past papers as timed, auto-graded online tests.",
   "/questions: every chapter's question page, listed exam by exam and subject by subject. For JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025, each past-year question with a worked solution also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.",
   "/question-papers: whole board past papers (CBSE Class 12, Maharashtra HSC and SSC) with marks and answers.",

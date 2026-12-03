@@ -6,9 +6,9 @@ import { matchesReviewFilter, reviewFilterCounts, type ReviewFilter } from "@/li
 
 /** `partial`: a multiple-select answer with partial credit. Its verdict is -1, so it sits
  *  under Wrong (still to review), drawn amber like its card. */
-type Item = { position: number; verdict: 1 | -1 | 0; partial?: boolean };
+type Item = { position: number; verdict: 1 | -1 | 0; partial?: boolean; trap?: boolean };
 
-const LABEL: Record<ReviewFilter, string> = { all: "All", wrong: "Wrong", left: "Left", right: "Right" };
+const LABEL: Record<ReviewFilter, string> = { all: "All", wrong: "Wrong", left: "Left", right: "Right", traps: "Traps" };
 const VERDICT_NAME = { 1: "right", [-1]: "wrong", 0: "left" } as const;
 
 /**
@@ -45,7 +45,8 @@ export default function ReviewFilterShell({ items, children }: { items: Item[]; 
   return (
     <>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Show questions">
-        {(["all", "wrong", "left", "right"] as const).map((f) => (
+        {/* Traps only when the paper has one (lib/questions/commonTrap, 2026-12-03). */}
+        {(["all", "wrong", "left", "right", ...(counts.traps > 0 ? (["traps"] as const) : [])] as const).map((f) => (
           <button
             key={f}
             type="button"

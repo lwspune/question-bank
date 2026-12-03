@@ -9,6 +9,7 @@ import SolutionViews from "@/components/visuals/SolutionViews";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
 import type { AnswerOutcome, ServedQuestion } from "@/lib/drill/service";
+import TrapLine from "@/components/reveal/TrapLine";
 import { invalidatePulse } from "@/lib/viewer/usePulse";
 import { drillVSays, progressLine } from "@/lib/drill/progress";
 import { dueCountLine, scopeCopy, type DrillScope as Scope } from "@/lib/drill/scope";
@@ -407,6 +408,8 @@ export default function DrillRunner({
                   {progressLine(answered.progress, { age: question.check?.age })}
                 </p>
               )}
+              {/* The common trap (lib/questions/commonTrap): the wrong option most others pick. */}
+              {answered?.trap && <TrapLine label={answered.trap} />}
               {question.repeat && (
                 <RepeatLineView line={question.repeat} questionId={question.id} from="drill" record="all" correct={answered?.correct ?? null} />
               )}

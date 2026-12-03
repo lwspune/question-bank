@@ -584,6 +584,8 @@ export type ReviewItem = {
   timeSpentSecs?: number;
   /** Flagged "not sure" in the runner (Marks you gave back counts how those did). */
   isFlagged?: boolean;
+  /** A wrong pick of the common trap (lib/questions/commonTrap), set by the result page. */
+  trap?: boolean;
   solution: string | null;
   solutionImageUrl: string | null;
   /** Animated solution (0184), already checked; null when there is none. */

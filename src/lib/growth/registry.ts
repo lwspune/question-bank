@@ -613,6 +613,13 @@ export const FIX_CHECKS_ANSWERED_MIN = 100;
  */
 export const ANSWER_OR_SKIP_WRONG_DROP_POINTS = 3;
 /**
+ * "common-trap": bank wrong answers that picked the trap option, 42 to 14 days
+ * before 2026-12-03 (staff left out): 622 by 263 students, 22.3% answered
+ * right within 14 days. The line must lift that by COMMON_TRAP_KEEP_POINTS.
+ */
+export const COMMON_TRAP_FIXED_BASELINE_PCT = 22.3;
+export const COMMON_TRAP_KEEP_POINTS = 5;
+/**
  * "partner-courses": different students (accounts, else browsers; staff left
  * out) who tap a partner course on /store in 6 weeks, for the trial to be taken
  * to Defence Mania as a commission or coupon deal (owner, 2026-11-17).
@@ -727,7 +734,8 @@ export type Readout =
   | "download-pass"
   | "question-pages"
   | "fix-checks"
-  | "answer-or-skip";
+  | "answer-or-skip"
+  | "common-trap";
 
 export type Experiment = {
   id: string;
@@ -1279,7 +1287,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
       "On a bank question card, a miss on a question the student had missed before says so as the one line under the answer: \"You picked B here last time too (12 Nov).\", or names the other option, or the mock it was missed in. The line is one of the teaching moments (lib/questions/teachingMoment), which show at most one per answer; it comes before the stuck offer. The Fix nudge (every 5th miss) was retired in the same change.",
     why: "Owner's call after the 2026-11-14 teaching-moments research: about 170 of these a month on the bank, and 59% picked the same wrong option again. Naming the repeat costs no new content and points the student at the step they keep missing.",
     metric:
-      "Lines shown (surface_viewed teaching_moment, metadata.moment same_mistake); of those moments, the share answered right on the same question within 14 days, and the share with no answer within 20 minutes. Before/after, no held-back group (owner's call).",
+      "Lines shown (surface_viewed teaching_moment, metadata.moment same_mistake); of those moments, the share answered right on the same question within 14 days, and the share with no answer within 20 minutes. Before/after, no held-back group (owner's call). From 2026-12-03 the common trap line (experiment common-trap) can sit beside it on the same answer: read moments before and after that date apart",
     rule: `Keep it if fixed-within-14-days rises 5+ points above ${SAME_MISTAKE_FIXED_BASELINE_PCT}% without leaving rising 5+ points above ${SAME_MISTAKE_LEAVE_BASELINE_PCT}%. Drop it if leaving rises 5+ points. About 150 moments a month, so a change under 5 points is noise.`,
     liveSince: "2026-11-15",
     windowDays: 42,
@@ -2090,6 +2098,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-03",
     windowDays: 42,
     readout: "answer-or-skip",
+    status: "running",
+  },
+  {
+    id: "common-trap",
+    title: "The common trap: your wrong answer is the one most others pick",
+    change:
+      "After a wrong answer on the bank, in Fix your mistakes and in a mock's review, one quiet line when the option picked is the question's common trap: \"Most students who miss this pick B too. It's this question's common trap.\" The rule is the question pages': 5+ other students wrong (the student asking is left out, migration 0309), one option at least half of their picks and 1.5x the next. The mock review adds a summary line, a Traps filter and a tag on each such card. No button, never before an answer, never in a running mock.",
+    why: "On 440 questions with 8+ students wrong, 60% picked the same option; in the 28 days to 2026-12-03, 1,237 bank wrong answers by 459 students were that option. Knowing a slip is the known one points the student at the step the solution is about.",
+    metric:
+      "Lines shown (surface_viewed common_trap: from bank, drill, mock_review); of bank and drill lines 14+ days old, the share whose question the student answered right within 14 days, against 22.3% before (bank only). scripts/questions/common-trap-readout.sql",
+    rule: `Read at 6 weeks. Keep if fixed-within-14-days on trap lines rises ${COMMON_TRAP_KEEP_POINTS}+ points above ${COMMON_TRAP_FIXED_BASELINE_PCT}%. If it does not move, bring it to the owner: the line costs nothing to show, so keeping it as information is a fair choice. About 600 moments a month on the bank, so under 5 points is noise.`,
+    liveSince: "2026-12-03",
+    windowDays: 42,
+    readout: "common-trap",
     status: "running",
   },
 ];
