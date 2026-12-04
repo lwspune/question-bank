@@ -18,6 +18,7 @@ const SEEDED_BUT_RESET: Record<string, string> = {
   mock_question_papers: "0238 backfills it from mock_tests, which testdb:reset empties too; its trigger refills it as mocks are written",
   student_profiles: "0258 backfills tutor-interest answers of existing students, whose auth users testdb:reset deletes",
   reveal_limit_days: "0273 backfills existing students' days at the answer limit, whose auth users testdb:reset deletes",
+  answer_check_credits: "0317 backfills the free check of students who already sent a sheet, whose auth users testdb:reset deletes",
 };
 
 function seededTables(): Map<string, string[]> {

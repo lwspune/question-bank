@@ -68,7 +68,7 @@ COMMENT ON TABLE public.answer_check_credits IS
 ALTER TABLE public.answer_check_credits ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY answer_check_credits_select_own ON public.answer_check_credits
-  FOR SELECT TO authenticated USING (user_id = auth.uid());
+  FOR SELECT TO authenticated USING (user_id = (select auth.uid()));
 
 -- Put a check on an unfinished upload: the free one if the student never had
 -- it, else the oldest ready one (a check given back by a rejected sheet is

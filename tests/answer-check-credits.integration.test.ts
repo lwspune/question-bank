@@ -13,6 +13,8 @@ import { mustSignIn } from "./helpers/fixture";
 import { finishSubmission, startSubmission } from "@/lib/answerSheets/service";
 import { grantAnswerCheck, readCheckState, revokeAnswerCheck } from "@/lib/answerSheets/credits";
 import { testRunId } from "./helpers/runId";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
+import { takeSettingsTurn } from "./helpers/settingsTurn";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -58,7 +60,12 @@ describe.skipIf(!HAS_ENV)("answer-sheet checks (migration 0317)", () => {
     admin = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
     anon = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
 
-    const { data: seed } = await admin.from("questions").select("id, exam_id, subject_id").eq("visibility", "PUBLIC").limit(200);
+    const { data: seed } = await admin
+      .from("questions")
+      .select("id, exam_id, subject_id")
+      .eq("visibility", "PUBLIC")
+      .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
+      .limit(200);
     const rows = (seed ?? []) as Q[];
     const first = rows[0];
     if (!first) throw new Error("no PUBLIC question in the test project");
@@ -227,9 +234,16 @@ describe.skipIf(!HAS_ENV)("answer-sheet checks (migration 0317)", () => {
   });
 
   it("prices a check from the pricing settings", async () => {
-    const { data, error } = await admin.from("paywall_settings").select("answer_check_price_paise").eq("id", true).single();
-    expect(error).toBeNull();
-    expect(data!.answer_check_price_paise).toBeGreaterThanOrEqual(100);
-    expect((await admin.from("paywall_settings").update({ answer_check_price_paise: 0 }).eq("id", true)).error).not.toBeNull();
+    // The refused write below still touches the shared row, so take its turn.
+    let releaseSettings: (() => void) | null = null;
+    try {
+      releaseSettings = await takeSettingsTurn("answer-check-credits.integration");
+      const { data, error } = await admin.from("paywall_settings").select("answer_check_price_paise").eq("id", true).single();
+      expect(error).toBeNull();
+      expect(data!.answer_check_price_paise).toBeGreaterThanOrEqual(100);
+      expect((await admin.from("paywall_settings").update({ answer_check_price_paise: 0 }).eq("id", true)).error).not.toBeNull();
+    } finally {
+      releaseSettings?.();
+    }
   });
 });
