@@ -14,13 +14,12 @@ import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Flame, SlidersHorizontal, Target } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import QuestionList from "@/app/browse/QuestionList";
 import { examRobots } from "@/lib/seo/examRobots";
-import { getQuestionResources } from "@/lib/links/questionResources";
+import { getQuestionResources, resolveResourcesById } from "@/lib/links/questionResources";
 import { getPaperLinksForQuestions } from "@/lib/questions/paperLinks";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getExamBySlug } from "@/lib/exam/examContext";
@@ -29,11 +28,11 @@ import {
   listChapterLandings,
   getChapterLanding,
   getSiblingLandings,
-  loadLandingQuestions,
   loadLandingSubtopics,
   browseHrefFor,
   landingHref,
-  LANDING_PAGE_SIZE,
+  listExamChapters,
+  MIN_QUESTIONS_FOR_LANDING,
   type ChapterLanding,
 } from "@/lib/questions/landing";
 import {
@@ -55,6 +54,18 @@ import { chipLabel } from "@/lib/links/chipLabel";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { loadMoreQuestionLinks, questionPageLinks } from "@/lib/questionPages/query";
 import { plainStem } from "@/lib/questionPages/slug";
+import { loadChapterWeights } from "@/lib/me/startNextServer";
+import type { ChapterWeight } from "@/lib/me/startNext";
+import { buildExamSubjects, nextChapterByMarks, chapterWeightLines, toExamChapterInputs } from "@/lib/pyqs/examChapters";
+import { chapterMarksLine, topicLine } from "@/lib/pyqs/topics";
+import { loadChapterTopics } from "@/lib/pyqs/chapterServer";
+import { pyqsExamHref } from "@/lib/pyqs/tabHref";
+import { getSubjectChapterTop } from "@/lib/homework/query";
+import { topChapterHref } from "@/lib/homework/links";
+import { slugify } from "@/lib/slug";
+import ChapterTopics, { type ChapterTopic } from "@/app/questions/_components/ChapterTopics";
+import ChapterProgress from "@/app/questions/_components/ChapterProgress";
+import RememberPyqChapter from "@/app/questions/_components/RememberPyqChapter";
 
 
 /** Rebuilt daily; new chapters appear without a deploy. */
@@ -223,6 +234,46 @@ function ChipText({ full, short }: { full: string; short: string }) {
   );
 }
 
+/** The chapter's Top 10 PYQs page, where its subject has a published homework plan; null otherwise or on a failed read. */
+async function loadTopTenHref(landing: ChapterLanding): Promise<string | null> {
+  try {
+    const top = await getSubjectChapterTop(createSupabaseAnonClient(), {
+      examId: landing.examId,
+      subjectId: landing.subjectId,
+      chapterId: landing.chapterId,
+    });
+    return top && top.items.length > 0 ? topChapterHref(top.planSlug, slugify(landing.chapterName)) : null;
+  } catch (e) {
+    console.error("questions top 10 read failed", landing.chapterId, e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
+/** The chapter after this one by marks a paper, in its subject (the exam page's order). */
+async function loadNextChapter(
+  landing: ChapterLanding,
+  weights: readonly ChapterWeight[]
+): Promise<{ name: string; href: string; line: string; byMarks: boolean } | null> {
+  try {
+    const rows = await listExamChapters(landing.examSlug);
+    const subjects = buildExamSubjects(toExamChapterInputs(rows, MIN_QUESTIONS_FOR_LANDING), weights);
+    const next = nextChapterByMarks(subjects, landing.chapterId);
+    if (!next) return null;
+    const noun = landing.practiceOnly ? "questions" : "PYQs";
+    const marks = chapterWeightLines(next.weight)?.marks;
+    return {
+      name: next.name,
+      href: next.href,
+      line: marks ? `${marks} · ${next.count} ${noun}` : `${next.count} ${noun}`,
+      // An exam with no published papers orders its chapters by size, not marks.
+      byMarks: Boolean(marks),
+    };
+  } catch (e) {
+    console.error("questions next chapter failed", landing.chapterId, e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 export default async function ChapterQuestionsPage(props: Params) {
   const params = await props.params;
   const landing = await getChapterLanding(
@@ -232,18 +283,51 @@ export default async function ChapterQuestionsPage(props: Params) {
   );
   if (!landing) notFound();
 
-  const [questions, siblings, subtopics, chapterTests] = await Promise.all([
-    loadLandingQuestions(landing),
+  const kind = landing.practiceOnly ? "practice" : "pyq";
+  const noun = landing.practiceOnly ? "questions" : "PYQs";
+  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref] = await Promise.all([
+    loadChapterTopics(landing.chapterId, kind),
     getSiblingLandings(landing),
     loadLandingSubtopics(landing),
     listChapterTests(),
+    landing.practiceOnly ? Promise.resolve([] as ChapterWeight[]) : loadChapterWeights(landing.examId),
+    loadTopTenHref(landing),
   ]);
+  const rows = [...chapter.rows.values()];
   // Each question's source pill opens the paper it came from.
-  const paperLinks = await getPaperLinksForQuestions(createSupabaseAnonClient(), questions.rows);
+  const paperLinks = await getPaperLinksForQuestions(createSupabaseAnonClient(), rows);
   // Each pilot question links its own page (QUESTION_PAGES_SPEC.md): decided from these rows, no read.
-  const pageLinks = questionPageLinks(questions.rows, landingHref(landing));
+  const pageLinks = questionPageLinks(rows, landingHref(landing));
   // The chapter's other questions with a page, so every one is a link away from here.
-  const moreLinks = await loadMoreQuestionLinks(landing, new Set(questions.rows.map((q) => q.id)));
+  const [moreLinks, next] = await Promise.all([
+    loadMoreQuestionLinks(landing, new Set(rows.map((q) => q.id))),
+    loadNextChapter(landing, weights),
+  ]);
+
+  // The chapter's weight at its heaviest paper (as the exam page lists it).
+  const weight = weights
+    .filter((w) => w.chapterId === landing.chapterId)
+    .reduce<ChapterWeight | null>((best, w) => (!best || w.marksPerPaper > best.marksPerPaper ? w : best), null);
+  const marksLine = chapterMarksLine({
+    weight,
+    count: landing.questionCount,
+    noun,
+    minYear: landing.practiceOnly ? null : landing.profile?.minYear ?? null,
+    maxYear: landing.practiceOnly ? null : landing.profile?.maxYear ?? null,
+  });
+
+  const topics: ChapterTopic[] = chapter.topics.map((t, i) => ({
+    subtopicId: t.subtopicId,
+    name: t.name,
+    line: topicLine({ count: t.count, chapterCount: landing.questionCount, weight, noun }),
+    count: t.count,
+    rows: t.questionIds.slice(0, chapter.plan[i]).flatMap((id) => chapter.rows.get(id) ?? []),
+  }));
+  const named = chapter.topics.filter((t) => t.subtopicId !== null);
+  const topicsHeading =
+    named.length === 0
+      ? null
+      : `${named.length} ${named.length === 1 ? "topic" : "topics"}${named.length > 1 ? (named.some((t) => t.taught) ? ", in teaching order" : ", biggest first") : ""}`;
 
   // The quotable header: every line is a fact the bank can back, and a line
   // the bank cannot back is null and simply not rendered.
@@ -268,9 +352,6 @@ export default async function ChapterQuestionsPage(props: Params) {
     subtopicName: null,
   });
 
-  const showing = Math.min(questions.rows.length, LANDING_PAGE_SIZE);
-  const hasMore = questions.totalCount > showing;
-
   return (
     <>
       <AppHeader />
@@ -280,10 +361,15 @@ export default async function ChapterQuestionsPage(props: Params) {
           title={`${landing.examName} ${landing.subjectName}: ${landing.chapterName}`}
           kind="chapter"
         />
+        <RememberPyqChapter
+          examSlug={landing.examSlug}
+          href={landingHref(landing)}
+          title={`${landing.chapterName} · ${landing.subjectName}`}
+        />
         <Breadcrumbs
           items={[
-            { href: "/questions", label: "Questions" },
             { href: examHomeHref(landing.examSlug), label: landing.examName },
+            { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs" },
             { label: landing.subjectName },
           ]}
         />
@@ -291,6 +377,11 @@ export default async function ChapterQuestionsPage(props: Params) {
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">
           {landing.chapterName}
         </h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          {marksLine.marks && <strong className="font-semibold text-foreground">{marksLine.marks}</strong>}
+          {marksLine.marks && " · "}
+          {marksLine.rest}
+        </p>
         <p className="mt-2 text-muted-foreground">{landingLead(landing)}</p>
         {/* Folded (owner, 2026-10-10): on a phone these lines pushed the first
             question below the fold. <details> keeps them in the HTML, so the
@@ -309,13 +400,17 @@ export default async function ChapterQuestionsPage(props: Params) {
           </details>
         )}
 
+        <ChapterProgress examId={landing.examId} chapterId={landing.chapterId} kind={kind} total={landing.questionCount} />
+
         <div className="mt-5 flex flex-wrap gap-2">
-          <Button asChild variant="brand" size="wrap" className={PHONE_CHIP}>
-            <Link href={browseHrefFor(landing)}>
-              Filter all {landing.questionCount} in the question bank
-              <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
-            </Link>
-          </Button>
+          {topTenHref && (
+            <Button asChild variant="outline" size="wrap" className={`${PHONE_CHIP} border-orange-200 bg-orange-50 text-orange-900 hover:bg-orange-100 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-100`}>
+              <Link href={topTenHref} prefetch={false}>
+                <Flame className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
+                Top 10 most asked
+              </Link>
+            </Button>
+          )}
           {resources.notes && (
             <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
               <Link href={resources.notes.href} aria-label={resources.notes.label}>
@@ -340,6 +435,14 @@ export default async function ChapterQuestionsPage(props: Params) {
               </Link>
             </Button>
           )}
+          <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+            {/* Quiet (2026-11-28): a filtered /browse is a live render, so it
+                is fetched on a tap, never just because it is on screen. */}
+            <QuietLink href={browseHrefFor(landing)} aria-label={`Filter or download all ${landing.questionCount} in the question bank`}>
+              <SlidersHorizontal className="mr-1.5 h-4 w-4 shrink-0" />
+              <ChipText full="Filter or download" short="Filter" />
+            </QuietLink>
+          </Button>
         </div>
 
         {/* The product's promise, where most new students first land (54% of
@@ -349,7 +452,7 @@ export default async function ChapterQuestionsPage(props: Params) {
             the sentence asks them to sign in, which they have. Swapped in the
             browser, so the cached copy is the sentence for everyone. */}
         <StudyContext chapterId={landing.chapterId} />
-        {questions.rows.length > 0 && (
+        {rows.length > 0 && (
           <ChapterFixLine chapterId={landing.chapterId} from={CHAPTER_FIX_FROM.questions} className="mt-6">
             <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
               <Target className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
@@ -361,40 +464,39 @@ export default async function ChapterQuestionsPage(props: Params) {
           </ChapterFixLine>
         )}
 
-        <div className="mt-4">
-          {questions.rows.length === 0 ? (
+        <div className="mt-6">
+          {rows.length === 0 ? (
             <p className="rounded-md border p-6 text-muted-foreground">
               No public questions here yet.
             </p>
           ) : (
-            <QuestionList
-              questions={questions.rows}
-              pageOffset={0}
-              canEdit={false}
-              isLoggedIn={false}
-              supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
-              includeExam={false}
-              breadcrumbFixed={{ subject: true, chapter: true }}
-              paperLinks={paperLinks}
-              pageLinks={pageLinks}
-            />
+            <>
+              {topicsHeading && <h2 className="section-title mb-3">{topicsHeading}</h2>}
+              <ChapterTopics
+                topics={topics}
+                chapter={{ examSlug: landing.examSlug, subjectSlug: landing.subjectSlug, chapterSlug: landing.chapterSlug }}
+                resourcesById={resolveResourcesById(rows)}
+                paperLinks={Object.fromEntries(paperLinks)}
+                pageLinks={Object.fromEntries(pageLinks)}
+                supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
+              />
+            </>
           )}
         </div>
 
-        {hasMore && (
-          <div className="mt-8 rounded-md border p-6 text-center">
-            <p className="text-muted-foreground">
-              Showing the first {showing} of {questions.totalCount}.
-            </p>
-            <Button asChild className="mt-3" variant="brand">
-              {/* Quiet (2026-11-28): a filtered /browse is a live render, and
-                  this button was preloaded on every chapter page view. */}
-              <QuietLink href={browseHrefFor(landing)}>
-                See all {questions.totalCount} questions
-                <ArrowRight className="ml-1.5 h-4 w-4" />
-              </QuietLink>
-            </Button>
-          </div>
+        {next && (
+          <Link
+            href={next.href}
+            prefetch={false}
+            className="mt-8 flex items-center gap-3 rounded-xl bg-primary px-4 py-3.5 text-primary-foreground transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-semibold uppercase tracking-wide opacity-80">{next.byMarks ? "Next chapter by marks" : "Next chapter"}</span>
+              <span className="block text-[15px] font-semibold">{next.name}</span>
+              <span className="block text-sm opacity-80">{next.line}</span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          </Link>
         )}
 
         {moreLinks.length > 0 && <MoreQuestions links={moreLinks} />}

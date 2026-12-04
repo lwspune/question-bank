@@ -31,6 +31,8 @@ export type Topic = {
   count: number;
   /** The ids fetched for the page, newest paper first. */
   questionIds: string[];
+  /** Has a teaching order (from the /notes chapter); false = placed by size. */
+  taught: boolean;
 };
 
 export const OTHER_QUESTIONS_LABEL = "Other questions";
@@ -53,6 +55,7 @@ export function buildTopics(rows: readonly TopicPageRow[]): Topic[] {
           name: r.subtopic_id === null ? OTHER_QUESTIONS_LABEL : r.subtopic_name ?? OTHER_QUESTIONS_LABEL,
           count: Number(r.topic_count),
           questionIds: [],
+          taught: r.subtopic_id !== null && r.subtopic_order !== null,
         },
         order: r.subtopic_id === null ? null : r.subtopic_order,
         ranked: [],

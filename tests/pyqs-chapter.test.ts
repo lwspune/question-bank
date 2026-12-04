@@ -14,6 +14,7 @@ const topic = (n: number, count: number, fetched = Math.min(count, 14)): Topic =
   name: `Topic ${n}`,
   count,
   questionIds: Array.from({ length: fetched }, (_, i) => `t${n}q${i}`),
+  taught: false,
 });
 
 const weight = (qPerPaper: number, marksPerPaper = qPerPaper * 2.5): ChapterWeight => ({

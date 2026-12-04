@@ -184,6 +184,7 @@ describe("buildTopics: a chapter's topics", () => {
       row("big", "Big", null, 40, "c", 1),
     ]);
     expect(topics.map((t) => t.name)).toEqual(["Taught", "Big", "Small"]);
+    expect(topics.map((t) => t.taught)).toEqual([true, false, false]);
   });
 
   it("orders a chapter with no teaching order biggest first, ties by name", () => {
@@ -201,7 +202,7 @@ describe("buildTopics: a chapter's topics", () => {
     expect(TOPIC_FIRST_SHOWN).toBe(10);
     expect(TOPIC_OTHERS_SHOWN).toBe(5);
     const ids = Array.from({ length: 14 }, (_, i) => `q${i}`);
-    const topic = { subtopicId: "t", name: "T", count: 90, questionIds: ids };
+    const topic = { subtopicId: "t", name: "T", count: 90, questionIds: ids, taught: true };
     expect(shownInTopic(topic, 0)).toHaveLength(10);
     expect(shownInTopic(topic, 3)).toHaveLength(5);
     expect(shownInTopic({ ...topic, questionIds: ["a", "b"], count: 2 }, 0)).toEqual(["a", "b"]);
