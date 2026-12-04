@@ -1,21 +1,20 @@
-# AWS PRODUCTION (AWS plan Step 2, owner 2026-12-03): the stack that will serve www.pyqvault.com,
-# CloudFront in front, the server on Lambda in Mumbai. Until the switch it answers on its own
-# cloudfront.net address with noindex (any host but ours); www and Vercel are untouched.
-# Runbook: scripts/aws/README.md.
+# AWS PRODUCTION: www.pyqvault.com, pyqvault.com and intl.pyqvault.com since the switch (2026-12-04,
+# owner): CloudFront in front, the server on Lambda in Mumbai, DNS in Route 53. Runbook:
+# scripts/aws/README.md.
 #
-# Started by hand, or by a push that changes .github/aws-prod-build. Without from_run it BUILDS, and the build reads the production database
-# like every build: run it only with the owner's OK, never two back to back. With
-# `from_run=<run id>` it deploys that run's saved build and reads nothing from production.
+# Every push to main BUILDS here and goes live (the build reads the production database, as every
+# build does). Vercel, the fallback until about 2026-12-18, deploys the same commit AFTER this run
+# ends (deploy.yml, workflow_run), so the two builds never read production at once.
+# By hand: `from_run=<run id>` redeploys that run's saved build and reads nothing from production;
+# the other inputs check speed, move DNS, make the certificate or set the role's trust. Domains,
+# certificate and cron left empty KEEP what the live stack has (scripts/aws/prod-params.mjs).
 #
 # AWS access: the role github-deploy-pyqvault (GitHub OIDC; trusted branches in scripts/aws/trust-policy.mjs).
 name: AWS production
 
 on:
-  # A push builds ONLY when it changes .github/aws-prod-build (a build request, owner's OK first);
-  # this is also what registers the workflow, since it is not on the default branch.
   push:
-    branches: [lab/aws]
-    paths: [".github/aws-prod-build"]
+    branches: [main]
   workflow_dispatch:
     inputs:
       from_run:
