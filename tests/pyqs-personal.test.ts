@@ -1,0 +1,320 @@
+/**
+ * The personal PYQs pages, pure rules (2026-12-04, owner: "thats the most
+ * viewed tab. it needs personalisation. we have 50+ exams. students will be
+ * lost").
+ *
+ *  - forYou: the exam page's four cards (Continue, mistakes waiting, Start
+ *    next, weak spot) and each chapter row's chip.
+ *  - examPicker: the short "Which exam are you preparing for?" list for a
+ *    student with no exam, and the Exams menu with the student's exams first.
+ *  - chapterMarks: a chapter page's own answers: the mark on each card, each
+ *    topic's done count, the topic to open, "Show more" skipping what is done.
+ *  - yearChoices: the chapter page's year buttons.
+ */
+import { describe, it, expect } from "vitest";
+import type { ChapterWeight } from "@/lib/me/startNext";
+import {
+  buildForYou,
+  chapterChip,
+  WEAK_MIN_GRADED,
+  type ChapterProgress,
+  type ForYouChapter,
+} from "@/lib/pyqs/forYou";
+import { examMenu, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
+import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
+import { yearChoices } from "@/lib/pyqs/yearChoices";
+
+const w = (chapterId: string, marksPerPaper: number, qPerPaper = marksPerPaper / 2): ChapterWeight => ({
+  chapterId,
+  chapter: chapterId,
+  subject: "Maths",
+  exam: "NDA",
+  paperCode: "I",
+  papers: 10,
+  qPerPaper,
+  marksPerPaper,
+  paperMarks: 300,
+});
+
+const ch = (chapterId: string, count: number, weight: ChapterWeight | null = null): ForYouChapter => ({
+  chapterId,
+  name: `Chapter ${chapterId}`,
+  subjectName: "Maths",
+  href: `/questions/nda/mathematics/${chapterId}`,
+  count,
+  weight,
+});
+
+const prog = (chapterId: string, answered: number, graded: number, right: number, lastAt: string): ChapterProgress => ({
+  chapterId,
+  answered,
+  graded,
+  right,
+  lastAt,
+});
+
+describe("forYou: Continue", () => {
+  const chapters = [ch("prob", 120, w("prob", 22)), ch("trig", 80, w("trig", 8)), ch("mat", 60, w("mat", 14))];
+
+  it("is the chapter answered most recently, from answers on any device", () => {
+    const fy = buildForYou({
+      chapters,
+      progress: [prog("trig", 5, 5, 3, "2026-12-01T10:00:00Z"), prog("prob", 34, 30, 21, "2026-12-03T10:00:00Z")],
+      chapterDue: null,
+      local: null,
+    });
+    expect(fy.continueAt?.chapter.chapterId).toBe("prob");
+    expect(fy.continueAt?.answered).toBe(34);
+  });
+
+  it("takes this device's chapter when it is newer", () => {
+    const fy = buildForYou({
+      chapters,
+      progress: [prog("prob", 34, 30, 21, "2026-12-03T10:00:00Z")],
+      chapterDue: null,
+      local: { href: "/questions/nda/mathematics/mat", at: Date.parse("2026-12-04T09:00:00Z") },
+    });
+    expect(fy.continueAt?.chapter.chapterId).toBe("mat");
+    expect(fy.continueAt?.answered).toBe(0);
+  });
+
+  it("ignores a remembered page that is not one of the exam's chapters", () => {
+    const fy = buildForYou({
+      chapters,
+      progress: [],
+      chapterDue: null,
+      local: { href: "/browse?chapter=x", at: Date.now() },
+    });
+    expect(fy.continueAt).toBeNull();
+  });
+
+  it("signed out: this device only", () => {
+    const fy = buildForYou({
+      chapters,
+      progress: [],
+      chapterDue: null,
+      local: { href: "/questions/nda/mathematics/trig", at: 1 },
+    });
+    expect(fy.continueAt?.chapter.chapterId).toBe("trig");
+  });
+});
+
+describe("forYou: mistakes waiting", () => {
+  const chapters = [ch("prob", 120), ch("trig", 80)];
+
+  it("adds up the exam's chapters only", () => {
+    const fy = buildForYou({ chapters, progress: [], chapterDue: { prob: 3, trig: 2, otherExam: 9 }, local: null });
+    expect(fy.mistakes).toEqual({ count: 5, chapters: 2 });
+  });
+
+  it("is nothing with none waiting, or before the pulse arrives", () => {
+    expect(buildForYou({ chapters, progress: [], chapterDue: { otherExam: 4 }, local: null }).mistakes).toBeNull();
+    expect(buildForYou({ chapters, progress: [], chapterDue: null, local: null }).mistakes).toBeNull();
+  });
+});
+
+describe("forYou: Start next", () => {
+  it("is the not-started chapter worth the most marks a paper", () => {
+    const chapters = [ch("prob", 120, w("prob", 22)), ch("mat", 60, w("mat", 14)), ch("trig", 80, w("trig", 8))];
+    const fy = buildForYou({ chapters, progress: [prog("prob", 3, 3, 3, "2026-12-01T00:00:00Z")], chapterDue: null, local: null });
+    expect(fy.startNext?.chapterId).toBe("mat");
+  });
+
+  it("is nothing when the exam has no past-paper weights", () => {
+    const fy = buildForYou({ chapters: [ch("a", 50), ch("b", 40)], progress: [], chapterDue: null, local: null });
+    expect(fy.startNext).toBeNull();
+  });
+
+  it("skips a chapter asked less than once a paper", () => {
+    const fy = buildForYou({ chapters: [ch("rare", 10, w("rare", 1, 0.4))], progress: [], chapterDue: null, local: null });
+    expect(fy.startNext).toBeNull();
+  });
+});
+
+describe("forYou: weak spot", () => {
+  const chapters = [ch("prob", 120, w("prob", 22)), ch("trig", 80, w("trig", 8)), ch("mat", 60, w("mat", 14))];
+
+  it("needs enough GRADED answers: a reveal is not a miss", () => {
+    // 30 answered but only 5 with a pick: not enough to call it weak.
+    const fy = buildForYou({ chapters, progress: [prog("trig", 30, 5, 1, "2026-12-01T00:00:00Z")], chapterDue: null, local: null });
+    expect(fy.weakSpot).toBeNull();
+    expect(WEAK_MIN_GRADED).toBe(10);
+  });
+
+  it("is the chapter losing the most marks a paper, right / graded under 60%", () => {
+    const fy = buildForYou({
+      chapters,
+      progress: [
+        prog("trig", 22, 22, 9, "2026-12-01T00:00:00Z"), // 41%, 8 marks: loses ~4.7
+        prog("mat", 20, 20, 10, "2026-11-30T00:00:00Z"), // 50%, 14 marks: loses 7
+        prog("prob", 12, 12, 11, "2026-12-03T00:00:00Z"), // 92%: not weak, and the Continue
+      ],
+      chapterDue: null,
+      local: null,
+    });
+    expect(fy.weakSpot?.chapter.chapterId).toBe("mat");
+    expect(fy.weakSpot).toMatchObject({ graded: 20, right: 10 });
+  });
+
+  it("is never the Continue chapter", () => {
+    const fy = buildForYou({ chapters, progress: [prog("trig", 22, 22, 9, "2026-12-03T00:00:00Z")], chapterDue: null, local: null });
+    expect(fy.continueAt?.chapter.chapterId).toBe("trig");
+    expect(fy.weakSpot).toBeNull();
+  });
+
+  it("without weights, goes by the lowest share right", () => {
+    const fy = buildForYou({
+      chapters: [ch("a", 50), ch("b", 40), ch("c", 30)],
+      progress: [
+        prog("c", 1, 1, 1, "2026-12-03T00:00:00Z"),
+        prog("a", 15, 15, 8, "2026-12-01T00:00:00Z"),
+        prog("b", 15, 15, 3, "2026-12-01T00:00:00Z"),
+      ],
+      chapterDue: null,
+      local: null,
+    });
+    expect(fy.weakSpot?.chapter.chapterId).toBe("b");
+  });
+});
+
+describe("chapterChip", () => {
+  it("says Not started before any answer", () => {
+    expect(chapterChip(undefined, 120)).toEqual({ label: "Not started", tone: "none" });
+  });
+
+  it("shows done and % right over graded answers only", () => {
+    expect(chapterChip(prog("x", 34, 30, 21, ""), 120)).toEqual({ label: "34/120 · 70% right", tone: "progress" });
+  });
+
+  it("shows done alone when nothing was graded (written or numeric chapters)", () => {
+    expect(chapterChip(prog("x", 34, 0, 0, ""), 120)).toEqual({ label: "34/120 done", tone: "progress" });
+  });
+
+  it("marks a weak chapter", () => {
+    expect(chapterChip(prog("x", 22, 22, 9, ""), 80)).toEqual({ label: "22/80 · 41% right", tone: "weak" });
+  });
+
+  it("marks a finished chapter, never more done than there are", () => {
+    expect(chapterChip(prog("x", 60, 58, 51, ""), 58)).toEqual({ label: "58/58 · 88% right", tone: "done" });
+  });
+});
+
+describe("examPicker", () => {
+  const exams: PickerExam[] = [
+    { slug: "nda", tier: "senior" },
+    { slug: "jee-mains", tier: "senior" },
+    { slug: "neet", tier: "senior" },
+    { slug: "mht-cet", tier: "senior" },
+    { slug: "cbse-12", tier: "senior" },
+    { slug: "mh-hsc-12", tier: "senior" },
+    { slug: "clat", tier: "senior" },
+    { slug: "cbse-10", tier: "school" },
+    { slug: "spi", tier: "school" },
+    { slug: "cds", tier: "graduate" },
+    { slug: "ssc-cgl", tier: "graduate" },
+  ];
+  const counts: PickCount[] = [
+    { examSlug: "jee-mains", stage: "class-12", students: 90 },
+    { examSlug: "mht-cet", stage: "class-12", students: 70 },
+    { examSlug: "nda", stage: "class-12", students: 40 },
+    { examSlug: "nda", stage: "college", students: 300 },
+    { examSlug: "cbse-12", stage: "class-12", students: 30 },
+    { examSlug: "cds", stage: "college", students: 120 },
+    { examSlug: "ssc-cgl", stage: null, students: 80 },
+    { examSlug: "cbse-10", stage: "class-9-10", students: 50 },
+    { examSlug: "gone-exam", stage: "class-12", students: 999 },
+  ];
+
+  it("with a stage: that stage's exams, by how many students at that stage chose them", () => {
+    const p = pickerChoices({ stage: "class-12", counts, exams });
+    expect(p.tabs).toHaveLength(1);
+    expect(p.tabs[0].tier).toBe("senior");
+    expect(p.tabs[0].slugs).toEqual(["jee-mains", "mht-cet", "nda", "cbse-12", "neet", "mh-hsc-12"]);
+    expect(p.tabs[0].slugs).toHaveLength(PICKER_SIZE);
+  });
+
+  it("never offers an exam that is not live", () => {
+    const p = pickerChoices({ stage: "class-12", counts, exams });
+    expect(p.tabs[0].slugs).not.toContain("gone-exam");
+  });
+
+  it("without a stage: three tabs, each by every student's choices", () => {
+    const p = pickerChoices({ stage: null, counts, exams });
+    expect(p.tabs.map((t) => t.tier)).toEqual(["school", "senior", "graduate"]);
+    expect(p.tabs[1].slugs.slice(0, 3)).toEqual(["nda", "jee-mains", "mht-cet"]);
+    expect(p.tabs[2].slugs).toEqual(["cds", "ssc-cgl"]);
+    expect(p.tabs[0].slugs).toEqual(["cbse-10", "spi"]);
+  });
+
+  it("the Exams menu lists the student's exams first, in their order", () => {
+    const items = [
+      { href: "/questions", label: "All exams" },
+      { href: "/questions/nda", label: "NDA", slug: "nda" },
+      { href: "/questions/mht-cet", label: "MHT-CET", slug: "mht-cet" },
+      { href: "/questions/cds", label: "CDS", slug: "cds" },
+    ];
+    const m = examMenu(items, ["cds", "nda"]);
+    expect(m.mine.map((i) => i.label)).toEqual(["CDS", "NDA"]);
+    expect(m.rest.map((i) => i.label)).toEqual(["All exams", "MHT-CET"]);
+    expect(examMenu(items, []).mine).toEqual([]);
+  });
+});
+
+describe("chapterMarks", () => {
+  const ans = (questionId: string, subtopicId: string | null, isRight: boolean | null, chose: string | null): MyAnswer => ({
+    questionId,
+    subtopicId,
+    isRight,
+    chose,
+  });
+
+  it("marks a card right, wrong with the option chosen, or seen", () => {
+    expect(cardMark(ans("q", "t", true, "C"))).toEqual({ kind: "right", chose: "C" });
+    expect(cardMark(ans("q", "t", false, "B"))).toEqual({ kind: "wrong", chose: "B" });
+    expect(cardMark(ans("q", "t", null, null))).toEqual({ kind: "seen", chose: null });
+    expect(cardMark(undefined)).toBeNull();
+  });
+
+  it("counts each topic's done questions, the no-topic group included", () => {
+    const done = topicDone([ans("a", "t1", true, "A"), ans("b", "t1", null, null), ans("c", null, false, "D")]);
+    expect(done.get("t1")).toBe(2);
+    expect(done.get(null)).toBe(1);
+  });
+
+  it("opens the first topic with questions left, or none when all are done", () => {
+    const topics = [
+      { subtopicId: "t1", count: 2 },
+      { subtopicId: "t2", count: 5 },
+      { subtopicId: null, count: 1 },
+    ];
+    expect(firstUnfinished(topics, new Map([["t1", 2]]))).toBe(1);
+    expect(firstUnfinished(topics, new Map())).toBe(0);
+    expect(firstUnfinished(topics, new Map<string | null, number>([["t1", 2], ["t2", 5], [null, 1]]))).toBeNull();
+  });
+
+  it("Show more skips what is done", () => {
+    expect(skipDone(["a", "b", "c"], new Set(["b"]))).toEqual(["a", "c"]);
+  });
+});
+
+describe("yearChoices", () => {
+  it("All · Last 5 · Last 3 · the latest year", () => {
+    const years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+    expect(yearChoices(years)).toEqual([
+      { key: "all", label: "All years", from: null, to: null },
+      { key: "last5", label: "Last 5 years", from: 2022, to: null },
+      { key: "last3", label: "Last 3 years", from: 2024, to: null },
+      { key: "latest", label: "2026", from: 2026, to: 2026 },
+    ]);
+  });
+
+  it("drops a choice that would be the same as All", () => {
+    expect(yearChoices([2026, 2024, 2025, 2025]).map((c) => c.key)).toEqual(["all", "latest"]);
+    expect(yearChoices([2022, 2023, 2024, 2025]).map((c) => c.key)).toEqual(["all", "last3", "latest"]);
+  });
+
+  it("offers nothing with one year or none", () => {
+    expect(yearChoices([2026])).toEqual([]);
+    expect(yearChoices([])).toEqual([]);
+  });
+});
