@@ -14,13 +14,13 @@
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Gift } from "lucide-react";
+import { Check, Copy, Gift, Video } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { buildWhatsappHref, type ShareChannel } from "@/lib/mocks/share";
 import { useFixPoints } from "@/components/billing/useFixPoints";
 import InfoRowPanel from "@/components/home/InfoRowPanel";
-import { referralOfferLine, referralPanelSubtitle } from "@/lib/referrals/referral";
+import { CREATOR_CARD_TITLE, referralOfferLine, referralPanelSubtitle } from "@/lib/referrals/referral";
 
 type Card = {
   code: string | null;
@@ -127,12 +127,13 @@ export default function InviteFriendCard() {
   }
 
   const offer = card.offer ?? referralOfferLine();
-  const title = card.creator ? "Your creator link" : "Invite a friend";
+  const title = card.creator ? CREATOR_CARD_TITLE : "Invite a friend";
+  const Icon = card.creator ? Video : Gift;
   return (
     <InfoRowPanel
       id="invite"
-      icon={<Gift className="h-4 w-4 text-brand-accent" />}
-      headerIcon={<Gift className="h-4 w-4 text-white" />}
+      icon={<Icon className="h-4 w-4 text-brand-accent" />}
+      headerIcon={<Icon className="h-4 w-4 text-white" />}
       label={title}
       title={title}
       subtitle={card.subtitle ?? referralPanelSubtitle()}

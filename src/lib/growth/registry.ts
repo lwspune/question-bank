@@ -1815,7 +1815,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
       "Up to 100 creators (students and teachers who make short videos about PYQ Vault, recruited by the owner) each get their invite link as a creator link: it can open any page of ours (/r/<code>?to=<page>), gives no 25% off, and pays the creator 50% of every purchase their students make, on the amount less Razorpay's fee, paid monthly by UPI (migration 0316, npm run creators). Every video says it is a paid partnership.",
     why: "Distribution, not product, is the bottleneck, and our own Instagram brought 3 tagged sign-ups in 60 days. Studley AI grew by 3.5M users in a year on many student creators posting short videos. Paying on sales, not per video, costs nothing until a student pays: a sign-up is worth about Rs 10 at our conversion.",
     metric:
-      "Per creator: students who joined through their link (referrals.via_creator) and purchases those students made, from scripts/creators/readout.sql and npm run creators -- report; creator sign-ups also show as their own channel (utm_source creator)",
+      "Per creator: students who joined through their link (referrals.via_creator) and purchases those students made, from scripts/creators/readout.sql and the creators report script (scripts/creators/cli.ts); creator sign-ups also show as their own channel (utm_source creator)",
     rule: `Keep and open more seats if ${CREATORS_ACTIVE_KEEP}+ creators each bring ${CREATORS_SIGNUPS_EACH}+ sign-ups and creators' students make ${CREATORS_SALES_KEEP}+ purchases within 6 weeks of the first creator starting; otherwise end the programme. If no creator has started by the check date, re-date it from the first start.`,
     liveSince: "2026-12-04",
     windowDays: 42,

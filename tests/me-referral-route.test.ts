@@ -59,9 +59,13 @@ describe("GET /api/me/referral", () => {
   // and share message promise no discount and no free days.
   it("gives a creator their own card: counts, and no discount in the share message", async () => {
     vi.mocked(readReferralCode).mockResolvedValueOnce("K7QM2XPA");
-    vi.mocked(readCreatorCard).mockResolvedValueOnce({ joined: 12, buyers: 3 });
+    vi.mocked(readCreatorCard).mockResolvedValueOnce({ pct: 50, joined: 12, buyers: 3 });
     const body = await (await GET(req("GET"))).json();
-    expect(body).toMatchObject({ creator: true, line: "12 students joined through your link · 3 bought" });
+    expect(body).toMatchObject({
+      creator: true,
+      subtitle: "50% of what your students buy",
+      line: "12 students joined through your link · 3 bought",
+    });
     expect(body.shareText).toContain("https://www.pyqvault.com/r/K7QM2XPA");
     expect(body.shareText).not.toContain("% off");
     expect(body.offer).not.toContain("% off");
@@ -79,7 +83,7 @@ describe("GET /api/me/referral", () => {
 
 describe("POST /api/me/referral", () => {
   it("answers a creator's link without a discount in the message", async () => {
-    vi.mocked(readCreatorCard).mockResolvedValueOnce({ joined: 0, buyers: 0 });
+    vi.mocked(readCreatorCard).mockResolvedValueOnce({ pct: 50, joined: 0, buyers: 0 });
     const body = await (await POST(req("POST"))).json();
     expect(body.shareText).not.toContain("% off");
   });

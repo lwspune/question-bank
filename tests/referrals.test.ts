@@ -22,6 +22,7 @@ import {
   shouldAttachReferral,
   orderCarriesReferral,
   referralLanding,
+  CREATOR_CARD_TITLE,
   creatorOfferLine,
   creatorPanelSubtitle,
   creatorShareText,
@@ -240,17 +241,28 @@ describe("where a link lands", () => {
 // the creator is paid in cash, so their card and share message say neither.
 describe("a creator's card", () => {
   it("promises no discount and no free days", () => {
-    for (const line of [creatorOfferLine(), creatorPanelSubtitle(), creatorShareText("K7QM2XPA")]) {
+    for (const line of [creatorOfferLine(50), creatorPanelSubtitle(50), creatorShareText("K7QM2XPA")]) {
       expect(line).not.toContain("% off");
       expect(line).not.toContain("free days");
     }
     expect(creatorShareText("K7QM2XPA")).toContain("/r/K7QM2XPA");
   });
 
+  // The mockup's wording, approved by the owner on 2026-12-04.
+  it("is titled Creator program and names the creator's own share", () => {
+    expect(CREATOR_CARD_TITLE).toBe("Creator program");
+    expect(creatorPanelSubtitle(50)).toBe("50% of what your students buy");
+    expect(creatorPanelSubtitle(40)).toBe("40% of what your students buy");
+    expect(creatorOfferLine(50)).toBe(
+      "Students who sign up with your link are counted for you. You earn 50% of every purchase they make, paid monthly by UPI."
+    );
+    expect(creatorOfferLine(50)).not.toMatch(/discount/i);
+  });
+
   it("counts students who joined and who bought", () => {
-    expect(creatorStatusLine({ joined: 0, buyers: 0 })).toBe(creatorOfferLine());
-    expect(creatorStatusLine({ joined: 1, buyers: 0 })).toBe("1 student joined through your link · 0 bought");
-    expect(creatorStatusLine({ joined: 12, buyers: 3 })).toBe("12 students joined through your link · 3 bought");
+    expect(creatorStatusLine({ pct: 50, joined: 0, buyers: 0 })).toBe(creatorOfferLine(50));
+    expect(creatorStatusLine({ pct: 50, joined: 1, buyers: 0 })).toBe("1 student joined through your link · 0 bought");
+    expect(creatorStatusLine({ pct: 50, joined: 12, buyers: 3 })).toBe("12 students joined through your link · 3 bought");
   });
 
   it("V knows a creator's link carries no discount", () => {

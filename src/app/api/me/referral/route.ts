@@ -61,7 +61,12 @@ export async function GET(request: NextRequest) {
       readCreatorCard(admin, user.id),
     ]);
     const words = creator
-      ? { creator: true, offer: creatorOfferLine(), subtitle: creatorPanelSubtitle(), line: creatorStatusLine(creator) }
+      ? {
+          creator: true,
+          offer: creatorOfferLine(creator.pct),
+          subtitle: creatorPanelSubtitle(creator.pct),
+          line: creatorStatusLine(creator),
+        }
       : { creator: false, offer: referralOfferLine(), subtitle: referralPanelSubtitle(), line: referralStatusLine(stats) };
     return NextResponse.json(
       { eligible: true, ...linkFields(code, creator !== null), ...words, stats },

@@ -98,11 +98,11 @@ export function referralLanding(raw: string | null | undefined): string | null {
   if (decoded.startsWith("//") || /[\\\s]/.test(decoded) || hasControlChar(decoded)) return null;
   let url: URL;
   try {
-    url = new URL(raw, "https://www.pyqvault.com");
+    url = new URL(raw, SITE_URL);
   } catch {
     return null;
   }
-  if (url.origin !== "https://www.pyqvault.com") return null;
+  if (url.origin !== new URL(SITE_URL).origin) return null;
   const path = url.pathname + url.search;
   return LANDING_BLOCKED.test(path) ? null : path;
 }
@@ -189,20 +189,23 @@ export function referralStatusLine(s: { joined: number; bought: number; rewards:
 
 /* ---------- a creator's card (creator programme, 2026-12-04) ---------- */
 
-/** A creator is paid in cash: their card promises no discount and no free days. */
-export function creatorOfferLine(): string {
-  return "Your creator link. Every student who signs up with it is counted for your commission.";
+/** The card's title, row label and panel title alike (owner, 2026-12-04). */
+export const CREATOR_CARD_TITLE = "Creator program";
+
+/** A creator is paid in cash: the line names their share, never a discount or free days. */
+export function creatorOfferLine(pct: number): string {
+  return `Students who sign up with your link are counted for you. You earn ${pct}% of every purchase they make, paid monthly by UPI.`;
 }
 
-export function creatorPanelSubtitle(): string {
-  return "Your creator link";
+export function creatorPanelSubtitle(pct: number): string {
+  return `${pct}% of what your students buy`;
 }
 
 export function creatorShareText(code: string): string {
   return `I'm practising past-year papers on PYQ Vault. Try it: ${referralLink(code)}`;
 }
 
-export function creatorStatusLine(s: { joined: number; buyers: number }): string {
-  if (s.joined <= 0) return creatorOfferLine();
+export function creatorStatusLine(s: { pct: number; joined: number; buyers: number }): string {
+  if (s.joined <= 0) return creatorOfferLine(s.pct);
   return `${plural(s.joined, "student", "students")} joined through your link · ${s.buyers} bought`;
 }

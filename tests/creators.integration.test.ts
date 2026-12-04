@@ -152,7 +152,7 @@ describe.skipIf(!HAS_ENV)("creator programme", () => {
     expect(byId[`pay_c1_${RUN_ID}`]).toMatchObject({ kind: "pass", amountPaise: 25000, refunded: false, provider: "razorpay", currency: "INR" });
     expect(byId[`pay_c1r_${RUN_ID}`].refunded).toBe(true);
     if (book) expect(byId[`pay_c1e_${RUN_ID}`]).toMatchObject({ kind: "ebook", amountPaise: 9900, refunded: false });
-    expect(await readCreatorCard(admin, ids.creator)).toEqual({ joined: 1, buyers: 1 });
+    expect(await readCreatorCard(admin, ids.creator)).toEqual({ pct: 50, joined: 1, buyers: 1 });
     expect(await readCreatorCard(admin, ids.student)).toBeNull();
   });
 
