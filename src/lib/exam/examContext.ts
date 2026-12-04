@@ -745,9 +745,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // Kannada print is not stored. NOT boardExam, for the isc-12 reason: no
     // textbook-structured corpus.
     mixedFormats: true,
-    // Chapter tests (scripts/mocks/build-sectional.ts --exam=karnataka-12):
-    // built as drafts, published with the push that ships this entry.
-    hasMocks: true,
+    // No mocks: Part A prints 15 MCQs a paper, so no chapter holds the 10 a
+    // chapter test needs (4 at most across both 2026 sittings).
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "Karnataka Board",
     std: 12,
