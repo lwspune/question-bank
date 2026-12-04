@@ -115,6 +115,14 @@ describe("paperIssues", () => {
     expect(paperIssues(paper([pe], { subject: "chemistry" }), catalog, "transcribed")).toEqual([]);
   });
 
+  it("checks that an OR alternative names a row of the paper", () => {
+    const base = written({ ref: "Q46", questionNumber: "46", section: "E" });
+    const alt = written({ ref: "Q46OR", questionNumber: "46 (OR)", section: "E", alternativeTo: "Q46" });
+    expect(paperIssues(paper([base, alt], { subject: "maths" }), catalog, "transcribed")).toEqual([]);
+    const stray = written({ ref: "Q47OR", questionNumber: "47 (OR)", section: "E", alternativeTo: "Q47" });
+    expect(paperIssues(paper([base, stray], { subject: "maths" }), catalog, "transcribed").join("\n")).toMatch(/Q47OR: alternativeTo "Q47" names no row/);
+  });
+
   it("keeps answers out of a transcription and demands them once solved", () => {
     expect(paperIssues(paper([mcq({ answer: "C" })]), catalog, "transcribed").join()).toMatch(/answer at the transcribed stage/);
     const solved = paperIssues(paper([mcq(), written()]), catalog, "solved").join("\n");

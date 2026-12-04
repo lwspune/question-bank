@@ -27,11 +27,13 @@ function main() {
   const mcq = paper.questions.filter((q) => q.format === "mcq").length;
   const byPart = new Map<string, { n: number; marks: number }>();
   for (const q of paper.questions) {
+    if (q.alternativeTo) continue; // an OR alternative adds no marks to its part
     const s = byPart.get(q.section) ?? { n: 0, marks: 0 };
     byPart.set(q.section, { n: s.n + 1, marks: s.marks + q.marks });
   }
   console.log(`${id} (${subject.key}, ${stage}): ${paper.questions.length} rows, ${mcq} mcq, ${paper.questions.length - mcq} written`);
   console.log(`  parts: ${[...byPart].map(([s, v]) => `${s} ${v.n} q / ${v.marks} marks`).join(" · ")}`);
+  console.log(`  OR alternatives: ${paper.questions.filter((q) => q.alternativeTo).map((q) => q.ref).join(", ") || "none"}`);
   console.log(`  figures: ${paper.questions.filter((q) => q.figure).map((q) => q.ref).join(", ") || "none"}`);
   if (issues.length) {
     console.log(`ERRORS (${issues.length}):`);

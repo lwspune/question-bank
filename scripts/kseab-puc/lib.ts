@@ -49,6 +49,8 @@ export type KaQuestion = {
   /** The question's printed figure: 1-based page of the English print, box as page fractions. */
   figure?: { page: number; region?: [number, number, number, number]; note?: string };
   /** What the transcriber saw and did not "fix": a misprint, an unclear digit. */
+  /** An OR alternative: the ref of the printed question it replaces (UP convention, read by papers:build). */
+  alternativeTo?: string;
   _flag?: string;
 };
 
@@ -122,6 +124,7 @@ export function paperIssues(p: KaPaper, catalog: Map<string, string[]>, stage: S
     else if (!subs.includes(q.subtopic)) out.push(`${id}: subtopic "${q.subtopic}" is not under ${q.chapter}`);
     if (!["EASY", "MODERATE", "HARD"].includes(q.difficulty)) out.push(`${id}: difficulty "${q.difficulty}" (want EASY, MODERATE or HARD)`);
     if (!(q.marks > 0)) out.push(`${id}: marks ${q.marks}`);
+    if (q.alternativeTo && !refs.has(q.alternativeTo)) out.push(`${id}: alternativeTo "${q.alternativeTo}" names no row`);
 
     if (q.format === "mcq") {
       const labels = (q.options ?? []).map((o) => o.label);
