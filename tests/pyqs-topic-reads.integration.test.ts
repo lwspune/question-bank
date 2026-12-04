@@ -1,5 +1,6 @@
 /**
- * PYQs tab reads (migration 0311), against the TEST Supabase project.
+ * PYQs tab reads (migrations 0311 + 0312's year range), against the TEST
+ * Supabase project.
  *
  *  - get_chapter_topic_page: a chapter's first questions in every topic,
  *    newest paper first, with each topic's size. PUBLIC rows of one kind only.
@@ -262,6 +263,57 @@ describe.skipIf(!HAS_ENV)("PYQs tab reads (0311)", () => {
   it("keeps a page of more between 1 and 20", async () => {
     expect(await more(topic.t3, 0, 500)).toHaveLength(16);
     expect(await more(topic.t3, 0, 0)).toHaveLength(1);
+  });
+
+  // The chapter page's year choice (0312): All · Last 5 · Last 3 · one year.
+  const pageIn = async (from: number | null, to: number | null, kind: "pyq" | "practice" = "pyq") => {
+    const { data, error } = await anon.rpc("get_chapter_topic_page", {
+      p_chapter_id: chapterId,
+      p_kind: kind,
+      p_per_topic: 14,
+      p_year_from: from,
+      p_year_to: to,
+    });
+    if (error) throw new Error(error.message);
+    return (data ?? []) as PageRow[];
+  };
+
+  it("narrows every topic, and its size, to a year range", async () => {
+    const rows = await pageIn(2024, null);
+    const t1 = inTopic(rows, topic.t1);
+    expect(t1.map((r) => r.question_id)).toEqual([q.t1y2026, q.t1y2025, q.t1y2024]);
+    expect(Number(t1[0].topic_count)).toBe(3);
+    // A topic with nothing in the range is not returned at all.
+    expect(inTopic(rows, topic.t2)).toEqual([]);
+    expect(inTopic(rows, topic.t3)).toEqual([]);
+    expect(inTopic(rows, null)).toEqual([]);
+  });
+
+  it("reads one year when from and to are the same", async () => {
+    const t1 = inTopic(await pageIn(2025, 2025), topic.t1);
+    expect(t1.map((r) => r.question_id)).toEqual([q.t1y2025]);
+    expect(Number(t1[0].topic_count)).toBe(1);
+  });
+
+  it("drops rows with no year once a range is set", async () => {
+    expect(await pageIn(2000, null, "practice")).toEqual([]);
+    // No range: practice rows (no year) are all there, as before.
+    expect((await pageIn(null, null, "practice")).map((r) => r.question_id)).toEqual([q.t1practice]);
+  });
+
+  it("pages one topic inside the same year range", async () => {
+    const { data, error } = await anon.rpc("get_chapter_topic_more", {
+      p_chapter_id: chapterId,
+      p_kind: "pyq",
+      p_subtopic_id: topic.t1,
+      p_offset: 1,
+      p_limit: 5,
+      p_year_from: 2024,
+      p_year_to: null,
+    });
+    if (error) throw new Error(error.message);
+    const rows = ((data ?? []) as MoreRow[]).sort((a, b) => a.rn - b.rn);
+    expect(rows.map((r) => r.question_id)).toEqual([q.t1y2025, q.t1y2024]);
   });
 
   const progress = async (db: SupabaseClient, kind: "pyq" | "practice" = "pyq") => {
