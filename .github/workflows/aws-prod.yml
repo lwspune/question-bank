@@ -318,15 +318,18 @@ jobs:
         with:
           role-to-assume: ${{ env.AWS_ROLE }}
           aws-region: ap-south-1
-      - name: Zone and the records that never move
-        run: |
-          node scripts/aws/dns-template.mjs template dns.json
-          aws cloudformation deploy --stack-name pyqvault-dns --template-file dns.json --no-fail-on-empty-changeset
-      - name: Point the web names at ${{ inputs.dns_target }}
+      - name: Point the web names at ${{ inputs.dns_target }}, and the records that never move
         env:
           TARGET: ${{ inputs.dns_target }}
         run: |
           out() { aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue" --output text; }
+          stack() {
+            node scripts/aws/dns-template.mjs template dns.json
+            aws cloudformation deploy --stack-name pyqvault-dns --template-file dns.json --no-fail-on-empty-changeset
+          }
+          # The web names move FIRST when the zone exists: the stack's CAA on www and intl cannot be
+          # added while either is still a CNAME (a CNAME shares its name with no other record).
+          if ! aws cloudformation describe-stacks --stack-name pyqvault-dns > /dev/null 2>&1; then stack; fi
           zone=$(out pyqvault-dns HostedZoneId)
           dist=-
           if [ "$TARGET" = "aws" ]; then
@@ -344,6 +347,7 @@ jobs:
           change=$(aws route53 change-resource-record-sets --hosted-zone-id "$zone" --change-batch file://batch.json --query ChangeInfo.Id --output text)
           aws route53 wait resource-record-sets-changed --id "$change"
           echo "applied $change"
+          stack
       - name: Ask Route 53's own name server
         run: |
           ns=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='NameServers'].OutputValue" --output text)

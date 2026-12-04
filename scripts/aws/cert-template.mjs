@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 export const CERT_DOMAINS = ["pyqvault.com", "www.pyqvault.com", "intl.pyqvault.com"];
 
 /** ACM returns the same certificate for a repeated request with this token (for about an hour). */
-const TOKEN = "pyqvault2026";
+const TOKEN = "pyqvault2026b"; // 2026b: the first request FAILED on CAA (dns-template.mjs VERCEL_A)
 
 export function requestArgs() {
   return [

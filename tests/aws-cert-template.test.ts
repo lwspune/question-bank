@@ -15,7 +15,7 @@ describe("certificate request", () => {
       "--domain-name", "pyqvault.com",
       "--subject-alternative-names", "www.pyqvault.com", "intl.pyqvault.com",
       "--validation-method", "DNS",
-      "--idempotency-token", "pyqvault2026",
+      "--idempotency-token", "pyqvault2026b",
     ]);
   });
 });

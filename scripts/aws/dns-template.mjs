@@ -2,7 +2,8 @@
 // "DNS only", none proxied; Cloudflare "Auto" TTL = 300) and checked against public DNS on 2026-12-04.
 //
 // The stack (buildDnsTemplate) holds the 15 records that never move: mail, DKIM, SPF, DMARC and
-// site verification. The three web names are set by webChanges as ONE atomic Route 53 change:
+// site verification, plus CAA on www and intl (below). The three web names are set by webChanges
+// as ONE atomic Route 53 change:
 // CloudFormation cannot swap a CNAME for an A record on the same name (it creates before it
 // deletes), and a later stack update must never put Vercel back by accident.
 //
@@ -12,9 +13,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 /** CloudFront's fixed hosted zone id for alias records (the same for every distribution). */
 export const CLOUDFRONT_ZONE_ID = "Z2FDTNDATAQYW2";
-/** Vercel's address for this project (Cloudflare's www and intl CNAME). */
+/** Vercel's name for this project: Cloudflare's www and intl CNAME until 2026-12-04. */
 export const VERCEL = "8a63181ab779f5c5.vercel-dns-017.com";
-const VERCEL_APEX = "216.198.79.1";
+/**
+ * Vercel's address. www and intl point here as A records, not the CNAME above: a certificate
+ * authority's CAA check follows a CNAME, and Vercel's name allows only Vercel's four authorities,
+ * so Amazon could not issue CloudFront's certificate (ACM FAILED, 2026-12-04). An A record lets
+ * the name carry its own CAA (a CNAME cannot share its name with any other record).
+ */
+export const VERCEL_A = "216.198.79.1";
+/** Who may issue for www and intl: Amazon (CloudFront) and the four Vercel uses to renew. */
+export const CAA_ISSUERS = ["amazon.com", "amazontrust.com", "letsencrypt.org", "pki.goog", "sectigo.com", "globalsign.com"];
 const APEX = "pyqvault.com.";
 const WEB_NAMES = [APEX, "www.pyqvault.com.", "intl.pyqvault.com."];
 
@@ -42,6 +51,10 @@ export const STATIC_RECORDS = [
     type: "TXT", name: "resend._domainkey.pyqvault.com.", ttl: 3600,
     values: [q("p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCWHM2eaDMDL81X6ivS34y3n+jdCH/q5d+Tz5gcxQiG+AY+4IL7sO9zNvHdYylGYWkhHaNfwTQ+JJutSo1NaBnJT9nVZlp+srAHpqup7gGgjVq+w+Sfrgj+yULPcomtj/zbLFFcvtlyhjIh2cd4AWtwcgJj2vdErn/qIWPzGPL9ZQIDAQAB")],
   },
+  // Not on the apex: it never had a CAA, and an apex record would also bind every other name.
+  ...["www.pyqvault.com.", "intl.pyqvault.com."].map((name) => ({
+    type: "CAA", name, ttl: 3600, values: CAA_ISSUERS.map((i) => `0 issue ${q(i)}`),
+  })),
 ];
 
 const logicalId = (r) => `${r.type}${r.name.replace(/[^A-Za-z0-9]/g, "")}`;
@@ -69,11 +82,7 @@ export function buildDnsTemplate() {
 
 function wanted(target, dist) {
   if (target === "vercel") {
-    return [
-      { Name: APEX, Type: "A", TTL: 300, ResourceRecords: [{ Value: VERCEL_APEX }] },
-      { Name: "www.pyqvault.com.", Type: "CNAME", TTL: 300, ResourceRecords: [{ Value: VERCEL }] },
-      { Name: "intl.pyqvault.com.", Type: "CNAME", TTL: 300, ResourceRecords: [{ Value: VERCEL }] },
-    ];
+    return WEB_NAMES.map((Name) => ({ Name, Type: "A", TTL: 300, ResourceRecords: [{ Value: VERCEL_A }] }));
   }
   if (target === "aws") {
     if (!dist || !/^[a-z0-9]+\.cloudfront\.net$/.test(dist)) throw new Error(`aws needs the CloudFront address (*.cloudfront.net), got ${dist}`);

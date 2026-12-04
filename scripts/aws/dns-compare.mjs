@@ -22,6 +22,7 @@ async function answer(type, name) {
       case "CNAME": return (await resolver.resolveCname(n)).map(bare);
       case "MX": return (await resolver.resolveMx(n)).map((m) => `${m.priority} ${bare(m.exchange)}`).sort();
       case "TXT": return (await resolver.resolveTxt(n)).map((p) => `"${p.join("")}"`).sort();
+      case "CAA": return (await resolver.resolveCaa(n)).filter((c) => c.issue).map((c) => `${c.critical} issue "${c.issue}"`).sort();
       case "SRV": return (await resolver.resolveSrv(n)).map((s) => `${s.priority} ${s.weight} ${s.port} ${bare(s.name)}`).sort();
     }
   } catch (e) {
@@ -31,7 +32,7 @@ async function answer(type, name) {
 }
 
 const ours = [
-  ...STATIC_RECORDS.map((r) => ({ type: r.type, name: r.name, values: r.values.map((v) => (r.type === "TXT" ? v : bare(v))) })),
+  ...STATIC_RECORDS.map((r) => ({ type: r.type, name: r.name, values: r.values.map((v) => (["TXT", "CAA"].includes(r.type) ? v : bare(v))) })),
   ...webChanges([], "vercel", null).map(({ ResourceRecordSet: s }) => ({
     type: s.Type, name: s.Name, values: s.ResourceRecords.map((x) => bare(x.Value)),
   })),
