@@ -44,7 +44,8 @@ echo "| price check | host | prices shown |"
 echo "|---|---|---|"
 for p in /browse /pricing; do
   for h in "$site" "$live"; do
-    shown=$(curl -s "$h$p" | grep -oE 'tracking-tight">[^<]{1,12}<' | sed -E 's/tracking-tight">//; s/<$//' | grep -E '[0-9]' | sort -u | tr '\n' ' ')
+    # The pass prices in the page's data ("price":"₹499"); `|| true` so a page with none prints "none".
+    shown=$( { curl -s "$h$p" | grep -oE 'price\\?":\\?"[^"\\]{1,14}' | sed -E 's/.*"//' | sort -u | head -n 8 | tr '\n' ' '; } || true)
     echo "| $p | ${h#https://} | ${shown:-none} |"
   done
 done
