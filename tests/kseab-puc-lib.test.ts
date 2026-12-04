@@ -6,6 +6,7 @@ import {
   paperIssues,
   buildRows,
   keySummary,
+  keyReviews,
   applySolutions,
   type KaPaper,
   type KaQuestion,
@@ -181,6 +182,34 @@ describe("applySolutions", () => {
 
   it("refuses a row with no solution", () => {
     expect(() => applySolutions(p, { Q1: "C", Q2: "B" }, { Q1: "C", Q2: "B" }, { Q1: "x", Q2: "y" }, {})).toThrow(/Q21: no solution/);
+  });
+});
+
+describe("keyReviews", () => {
+  const solved = (answer: "A" | "B" | "C" | "D" | undefined, over: Partial<KaQuestion> = {}) => mcq({ answer, solution: "s", ...over });
+
+  it("confirms an MCQ where the blind pass, the scheme and the stored key agree", () => {
+    const out = keyReviews(paper([solved("C"), written({ solution: "t" })]), { Q1: "C" }, { Q1: "C" }, {}, "36_MP_EX2_2027.pdf");
+    expect(out).toEqual([
+      { ref: "Q1", verdict: "confirmed", note: "Blind pass agreed with KSEAB's scheme of evaluation (36_MP_EX2_2027.pdf): (c)." },
+    ]);
+  });
+
+  it("names a dispute the scheme won, and a scheme that also accepted another option", () => {
+    const out = keyReviews(paper([solved("B")]), { Q1: "A" }, { Q1: "B" }, { Q1: ["C"] }, "k.pdf");
+    expect(out[0].verdict).toBe("confirmed");
+    expect(out[0].note).toMatch(/Blind pass gave \(a\); the scheme \(k\.pdf\) gives \(b\), and the stored key follows it\./);
+    expect(out[0].note).toMatch(/The scheme also gave the mark for \(c\)\./);
+  });
+
+  it("marks a row whose stored answer departs from the scheme as a preserved defect", () => {
+    const out = keyReviews(paper([solved(undefined, { noCorrectOption: true, grace: "No option is right." })]), { Q1: null }, { Q1: "B" }, {}, "k.pdf");
+    expect(out[0].verdict).toBe("defect_preserved");
+    expect(out[0].note).toMatch(/Stored with no correct option \(grace\): No option is right\./);
+  });
+
+  it("refuses an MCQ the scheme does not key", () => {
+    expect(() => keyReviews(paper([solved("C")]), { Q1: "C" }, {}, {}, "k.pdf")).toThrow(/Q1: no key/);
   });
 });
 

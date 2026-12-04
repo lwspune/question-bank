@@ -232,6 +232,47 @@ export function applySolutions(
   return { ...p, questions };
 }
 
+export type KeyReview = { ref: string; verdict: "confirmed" | "defect_preserved"; note: string };
+
+const opt = (l: string) => `(${l.toLowerCase()})`;
+
+/**
+ * One question_reviews verdict (method source_key_crosscheck) per MCQ of a
+ * SOLVED paper: how the blind pass and the stored key stand against the
+ * scheme. `alsoAccepted` lists options the scheme printed as a second answer.
+ * Throws on an MCQ the scheme does not key: a review needs its ground truth.
+ */
+export function keyReviews(
+  p: KaPaper,
+  blind: Record<string, Label | null>,
+  key: Record<string, Label>,
+  alsoAccepted: Record<string, Label[]>,
+  schemeFile: string
+): KeyReview[] {
+  const out: KeyReview[] = [];
+  for (const q of p.questions) {
+    if (q.format !== "mcq") continue;
+    const k = key[q.ref];
+    if (!k) throw new Error(`${q.ref}: no key in the scheme`);
+    const b = blind[q.ref] ?? null;
+    const parts: string[] = [];
+    if (b === k) parts.push(`Blind pass agreed with KSEAB's scheme of evaluation (${schemeFile}): ${opt(k)}.`);
+    else parts.push(`Blind pass gave ${b ? opt(b) : "no answer"}; the scheme (${schemeFile}) gives ${opt(k)}`);
+    let verdict: KeyReview["verdict"] = "confirmed";
+    if (q.answer === k) {
+      if (b !== k) parts[0] += ", and the stored key follows it.";
+    } else {
+      verdict = "defect_preserved";
+      parts[0] += b === k ? "" : ".";
+      parts.push(q.noCorrectOption ? `Stored with no correct option (grace): ${q.grace ?? ""}`.trim() : `Stored key ${q.answer ? opt(q.answer) : "none"} departs from the scheme.`);
+    }
+    const extra = alsoAccepted[q.ref] ?? [];
+    if (extra.length) parts.push(`The scheme also gave the mark for ${extra.map(opt).join(" and ")}.`);
+    out.push({ ref: q.ref, verdict, note: parts.join(" ") });
+  }
+  return out;
+}
+
 /** A solved paper -> the rows commitStaged takes. Throws on an unsolved MCQ. */
 export function buildRows(p: KaPaper, subject: KaSubject): ParsedRowPayload[] {
   return p.questions.map((q, i) => {
