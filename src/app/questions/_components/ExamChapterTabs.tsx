@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ChevronDown, FileText, NotebookPen } from "lucide-react";
-import { useSignedIn } from "@/components/auth/useSignedIn";
-import { createTypedBrowserClient } from "@/lib/supabase/client";
+import { chapterChip, type ChipTone } from "@/lib/pyqs/forYou";
+import { useMyPyqProgress } from "@/lib/pyqs/useMyPyqProgress";
 
 export type TabChapter = {
   chapterId: string;
@@ -26,6 +26,13 @@ export type TabSubject = {
   chapters: TabChapter[];
 };
 
+const CHIP_TONE: Record<ChipTone, string> = {
+  none: "bg-muted text-muted-foreground",
+  progress: "bg-brand/10 text-brand-accent",
+  weak: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
+  done: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200",
+};
+
 /** Chapters shown before "Show all": the rest are in the HTML, hidden, so crawlers still reach every link. */
 const SHOWN = 12;
 
@@ -33,9 +40,10 @@ const SHOWN = 12;
  * An exam's chapters, one tab per subject, in order of marks a paper: the
  * PYQs exam page (/questions/<exam>, 2026-12-04), shaped like the board hub
  * (BoardHubTabs). Every panel and link is in the cached HTML; the chosen tab
- * is remembered on this device. A signed-in student's "N done" per chapter is
- * read here, after load (get_my_chapter_progress, migration 0311), so the
- * page stays one cached copy for everyone.
+ * is remembered on this device. A signed-in student's chip per chapter ("Not
+ * started", "34/120 · 70% right") is read after load (get_my_pyq_progress,
+ * migrations 0312 + 0313, shared with the For you cards), so the page stays
+ * one cached copy for everyone.
  */
 export default function ExamChapterTabs({
   examSlug,
@@ -57,9 +65,9 @@ export default function ExamChapterTabs({
 }) {
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  const [done, setDone] = useState<Map<string, number>>(new Map());
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const { signedIn, loading } = useSignedIn();
+  const { progress } = useMyPyqProgress(examId, kind);
+  const byChapter = new Map((progress ?? []).map((p) => [p.chapterId, p]));
   const storageKey = `qb_pyqs_tab:${examSlug}`;
 
   useEffect(() => {
@@ -70,25 +78,6 @@ export default function ExamChapterTabs({
       /* storage unavailable: start on the first tab */
     }
   }, [storageKey, subjects]);
-
-  useEffect(() => {
-    if (loading || !signedIn) return;
-    let live = true;
-    (async () => {
-      const { data, error } = await createTypedBrowserClient().rpc("get_my_chapter_progress", {
-        p_exam_id: examId,
-        p_kind: kind,
-      });
-      if (error) {
-        console.error("pyqs exam page: progress read failed", error.message);
-        return;
-      }
-      if (live) setDone(new Map((data ?? []).map((r) => [r.chapter_id, Number(r.answered)])));
-    })();
-    return () => {
-      live = false;
-    };
-  }, [loading, signedIn, examId, kind]);
 
   function choose(i: number, focus = false) {
     setActive(i);
@@ -185,7 +174,7 @@ export default function ExamChapterTabs({
 
             <ul className="overflow-hidden rounded-lg border border-b-0 bg-card sm:grid sm:grid-cols-2 [&>li]:border-b">
               {s.chapters.map((c, j) => {
-                const answered = done.get(c.chapterId) ?? 0;
+                const chip = progress ? chapterChip(byChapter.get(c.chapterId), c.count) : null;
                 return (
                   <li key={c.chapterId} className={!open && j >= SHOWN ? "hidden" : undefined}>
                     {/* prefetch off: a subject lists up to ~30 chapters, and each
@@ -213,10 +202,10 @@ export default function ExamChapterTabs({
                             <span className="block h-1.5 rounded-full bg-brand" style={{ width: `${c.pct}%` }} />
                           </span>
                         )}
-                        {answered > 0 && (
-                          <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                            <Check className="h-3.5 w-3.5" aria-hidden />
-                            {answered} done
+                        {chip && (
+                          <span className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${CHIP_TONE[chip.tone]}`}>
+                            {chip.tone === "done" && <Check className="h-3.5 w-3.5" aria-hidden />}
+                            {chip.label}
                           </span>
                         )}
                       </span>

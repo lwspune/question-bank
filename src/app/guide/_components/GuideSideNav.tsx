@@ -14,6 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { sideNavSegments, type SideNavGroup } from "@/lib/nav/sideNavGroups";
+import { mineFirstItems } from "@/lib/pyqs/examMenu";
+import { useMyExams } from "@/lib/viewer/useMyExams";
 
 export type SideNavItem = {
   href: string;
@@ -24,6 +26,8 @@ export type SideNavItem = {
   /** A heading to list this item under (2026-11-04, /homework's exams). Items
    *  without one render as before; see lib/nav/sideNavGroups. */
   group?: SideNavGroup;
+  /** The exam this item opens, for a menu that lists the viewer's exams first (`mineFirst`). */
+  slug?: string;
 };
 
 type Props = {
@@ -36,6 +40,10 @@ type Props = {
   /** The phone button's label; "Sections" unless the list is something else
    *  (the mock pages list exams). */
   sheetLabel?: string;
+  /** An exams menu: after load, the viewer's own exams first under "Your
+   *  exams" (2026-12-04, the PYQs pages). The first render is the plain list,
+   *  so the cached page is the same for everyone. */
+  mineFirst?: boolean;
 };
 
 /**
@@ -112,8 +120,18 @@ function NavList({
   );
 }
 
+/** The list with the viewer's exams first; plain until the session arrives. */
+function MineFirstNavList(props: { items: SideNavItem[]; landingHref?: string; onNavigate?: () => void }) {
+  const { slugs } = useMyExams();
+  return <NavList {...props} items={mineFirstItems(props.items, slugs)} />;
+}
+
+function List({ mineFirst, ...props }: { items: SideNavItem[]; landingHref?: string; onNavigate?: () => void; mineFirst?: boolean }) {
+  return mineFirst ? <MineFirstNavList {...props} /> : <NavList {...props} />;
+}
+
 /** Below `lg`: a small "Sections" button that opens the list in a Sheet. */
-export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel = "Sections" }: Props) {
+export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel = "Sections", mineFirst }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -128,7 +146,7 @@ export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel =
           <SheetTitle>{guideTitle}</SheetTitle>
         </SheetHeader>
         <nav className="p-4">
-          <NavList items={items} landingHref={landingHref} onNavigate={() => setOpen(false)} />
+          <List items={items} landingHref={landingHref} onNavigate={() => setOpen(false)} mineFirst={mineFirst} />
         </nav>
       </SheetContent>
     </Sheet>
@@ -136,7 +154,7 @@ export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel =
 }
 
 /** From `lg` up: the sticky left rail. */
-export function GuideSideNavRail({ guideTitle, items, landingHref }: Props) {
+export function GuideSideNavRail({ guideTitle, items, landingHref, mineFirst }: Props) {
   return (
     <aside className="hidden lg:block">
       <div className="sticky top-20 space-y-3">
@@ -144,7 +162,7 @@ export function GuideSideNavRail({ guideTitle, items, landingHref }: Props) {
           {guideTitle}
         </p>
         <nav>
-          <NavList items={items} landingHref={landingHref} />
+          <List items={items} landingHref={landingHref} mineFirst={mineFirst} />
         </nav>
       </div>
     </aside>

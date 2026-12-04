@@ -4,17 +4,15 @@
  * The PYQs tab opens here when the student has no chapter to go back to.
  *
  * Cached for everyone (no cookies, no session): the student's own parts, the
- * "Continue" card and each chapter's "N done", are client islands that fill in
- * after load. Small chapters (under the landing floor) are listed too and open
+ * "For you" cards, each chapter's chip and "Your exams" first in the Exams
+ * menu, are client islands that fill in after load (2026-12-04). Small chapters (under the landing floor) are listed too and open
  * in the question tool, so the page is the whole exam, not just the big ones.
  */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
-import AppHeader from "@/components/AppHeader";
-import Footer from "@/components/Footer";
-import Breadcrumbs from "@/components/nav/Breadcrumbs";
+import GuideShell from "@/app/guide/_components/GuideShell";
 import { getExamBySlug, resolveBankHref, type ExamSlug } from "@/lib/exam/examContext";
 import { examHomeHref } from "@/lib/exam/examHome";
 import { listExamChapters, listExamsWithChapters, MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landing";
@@ -23,11 +21,13 @@ import { loadExamPaperFactsOnly } from "@/lib/mocks/paperFactsServer";
 import { mockTypeHref } from "@/lib/mocks/catalogue";
 import { buildExamSubjects, chapterWeightLines, paperStrip, toExamChapterInputs } from "@/lib/pyqs/examChapters";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
+import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
+import type { ForYouChapter } from "@/lib/pyqs/forYou";
 import { canonicalFor } from "@/lib/sites/intl";
 import { examRobots } from "@/lib/seo/examRobots";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
 import ExamChapterTabs, { type TabSubject } from "../_components/ExamChapterTabs";
-import PyqsContinueCard from "../_components/PyqsContinueCard";
+import PyqsForYou from "../_components/PyqsForYou";
 
 /** Rebuilt daily, with the chapter list it reads. */
 export const revalidate = 86400;
@@ -88,7 +88,7 @@ export default async function PyqsExamPage(props: Params) {
 
   const practice = exam.practiceOnly === true;
   const examId = rows[0].examId;
-  const [weights, paperFacts] = await Promise.all([
+  const [weights, paperFacts, examsWithChapters] = await Promise.all([
     practice ? Promise.resolve([]) : loadChapterWeights(examId),
     practice
       ? Promise.resolve(null)
@@ -96,6 +96,7 @@ export default async function PyqsExamPage(props: Params) {
           console.error("pyqs exam page: paper facts failed", e instanceof Error ? e.message : e);
           return null;
         }),
+    listExamsWithChapters(),
   ]);
 
   const subjects = buildExamSubjects(toExamChapterInputs(rows, MIN_QUESTIONS_FOR_LANDING), weights);
@@ -121,59 +122,69 @@ export default async function PyqsExamPage(props: Params) {
     };
   });
 
+  const forYouChapters: ForYouChapter[] = subjects.flatMap((s) =>
+    s.chapters.map((c) => ({
+      chapterId: c.chapterId,
+      name: c.name,
+      subjectName: s.subjectName,
+      href: c.href,
+      count: c.count,
+      weight: c.weight ?? null,
+    }))
+  );
+
   const total = rows.reduce((n, r) => n + r.questionCount, 0);
   const years = practice ? null : yearsOf(rows);
   const byMarks = subjects.some((s) => s.orderedBy === "marks");
   const hasPapers = (paperFacts?.paperCount ?? 0) > 0;
 
   return (
-    <>
-      <AppHeader />
-      <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:p-8">
-        <Breadcrumbs
-          className="mb-4"
-          items={[
-            { href: examHomeHref(examSlug), label: exam.displayName },
-            { label: practice ? "Questions" : "PYQs" },
-          ]}
+    <GuideShell
+      guideTitle={practice ? "Questions" : "PYQs"}
+      sideNavLabel="Exams"
+      sideNav={pyqsSideNav(examsWithChapters, examSlug)}
+      mineFirst
+      wide
+      breadcrumbs={[
+        { href: examHomeHref(examSlug), label: exam.displayName },
+        { label: practice ? "Questions" : "PYQs" },
+      ]}
+    >
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        {practice ? `${exam.displayName} questions by chapter` : `${exam.displayName} PYQs, chapter-wise`}
+      </h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        {total.toLocaleString("en-IN")} {practice ? "questions" : "previous year questions"}
+        {years ? ` from ${years}` : ""} in {rows.length} chapters, with answers and worked solutions.{" "}
+        {byMarks
+          ? "Chapters are in order of the marks they carry in a real paper, so the top of each list is where your time pays most."
+          : "Chapters are in order of how many questions each has."}
+      </p>
+
+      <div className="mt-6">
+        <PyqsForYou examSlug={examSlug} examId={examId} kind={practice ? "practice" : "pyq"} chapters={forYouChapters} />
+        <ExamChapterTabs
+          examSlug={examSlug}
+          examId={examId}
+          kind={practice ? "practice" : "pyq"}
+          noun={practice ? "questions" : "PYQs"}
+          pastPapersHref={hasPapers ? mockTypeHref(examSlug, "past-papers") : null}
+          notesHref={exam.notesPath}
+          subjects={tabSubjects}
         />
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          {practice ? `${exam.displayName} questions by chapter` : `${exam.displayName} PYQs, chapter-wise`}
-        </h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          {total.toLocaleString("en-IN")} {practice ? "questions" : "previous year questions"}
-          {years ? ` from ${years}` : ""} in {rows.length} chapters, with answers and worked solutions.{" "}
-          {byMarks
-            ? "Chapters are in order of the marks they carry in a real paper, so the top of each list is where your time pays most."
-            : "Chapters are in order of how many questions each has."}
-        </p>
+      </div>
 
-        <div className="mt-6">
-          <PyqsContinueCard examSlug={examSlug} />
-          <ExamChapterTabs
-            examSlug={examSlug}
-            examId={examId}
-            kind={practice ? "practice" : "pyq"}
-            noun={practice ? "questions" : "PYQs"}
-            pastPapersHref={hasPapers ? mockTypeHref(examSlug, "past-papers") : null}
-            notesHref={exam.notesPath}
-            subjects={tabSubjects}
-          />
-        </div>
-
-        <p className="mt-6 text-sm text-muted-foreground">
-          Want to pick by year, difficulty or topic?{" "}
-          <Link
-            href={resolveBankHref(examId)}
-            prefetch={false}
-            className="inline-flex items-center gap-1 font-medium text-brand-accent hover:underline"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
-            Filter all {exam.displayName} questions
-          </Link>
-        </p>
-      </main>
-      <Footer />
-    </>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Want to pick by year, difficulty or topic?{" "}
+        <Link
+          href={resolveBankHref(examId)}
+          prefetch={false}
+          className="inline-flex items-center gap-1 font-medium text-brand-accent hover:underline"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
+          Filter all {exam.displayName} questions
+        </Link>
+      </p>
+    </GuideShell>
   );
 }

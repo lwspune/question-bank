@@ -55,9 +55,4 @@ export function pickerChoices(input: {
   return { tabs: TIER_ORDER.map((t) => ({ tier: t, slugs: order(t, null) })).filter((t) => t.slugs.length > 0) };
 }
 
-/** The Exams menu: the student's exams first (in their own order), then the rest as they were. */
-export function examMenu<T extends { slug?: string }>(items: readonly T[], mySlugs: readonly string[]): { mine: T[]; rest: T[] } {
-  const mine = mySlugs.flatMap((s) => items.filter((i) => i.slug === s));
-  const taken = new Set(mine);
-  return { mine, rest: items.filter((i) => !taken.has(i)) };
-}
+export { examMenu, mineFirstItems, MY_EXAMS_GROUP, OTHER_EXAMS_GROUP, type MenuGroup } from "@/lib/pyqs/examMenu";

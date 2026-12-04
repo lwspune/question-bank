@@ -22,6 +22,8 @@ type Props = {
   wide?: boolean;
   /** The phone side-nav button's label (default "Sections"). */
   sideNavLabel?: string;
+  /** An exams menu that lists the viewer's own exams first after load (the PYQs pages). */
+  mineFirst?: boolean;
 };
 
 /**
@@ -38,6 +40,7 @@ export default function GuideShell({
   rail,
   wide,
   sideNavLabel,
+  mineFirst,
 }: Props) {
   return (
     <>
@@ -47,7 +50,7 @@ export default function GuideShell({
             as its own full-width row it pushed every page's content down. */}
         <div className="flex items-center justify-between gap-2">
           <Breadcrumbs items={breadcrumbs} className="min-w-0 flex-1" />
-          <GuideSideNavSheet guideTitle={guideTitle} items={sideNav} landingHref={landingHref} sheetLabel={sideNavLabel} />
+          <GuideSideNavSheet guideTitle={guideTitle} items={sideNav} landingHref={landingHref} sheetLabel={sideNavLabel} mineFirst={mineFirst} />
         </div>
         <div
           className={cn(
@@ -55,7 +58,7 @@ export default function GuideShell({
             rail && "xl:grid-cols-[14rem_minmax(0,1fr)_12rem] xl:gap-8"
           )}
         >
-          <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} />
+          <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} />
           <article className={cn("min-w-0", wide ? "max-w-none" : "max-w-3xl")}>{children}</article>
           {rail && <aside className="hidden xl:block">{rail}</aside>}
         </div>

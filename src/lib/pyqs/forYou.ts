@@ -46,7 +46,8 @@ export const WEAK_MAX_SHARE = 0.6;
 
 export type ForYou = {
   continueAt: { chapter: ForYouChapter; answered: number } | null;
-  mistakes: { count: number; chapters: number } | null;
+  /** `top`: the chapter with the most waiting, which the card opens in Review. */
+  mistakes: { count: number; chapters: number; top: ForYouChapter } | null;
   startNext: ForYouChapter | null;
   weakSpot: { chapter: ForYouChapter; graded: number; right: number } | null;
 };
@@ -80,13 +81,16 @@ export function buildForYou(input: {
   if (input.chapterDue) {
     let count = 0;
     let chapters = 0;
+    let top: { chapter: ForYouChapter; n: number } | null = null;
     for (const [id, n] of Object.entries(input.chapterDue)) {
-      if (n > 0 && byId.has(id)) {
+      const chapter = byId.get(id);
+      if (n > 0 && chapter) {
         count += n;
         chapters++;
+        if (!top || n > top.n) top = { chapter, n };
       }
     }
-    if (count > 0) mistakes = { count, chapters };
+    if (top) mistakes = { count, chapters, top: top.chapter };
   }
 
   // Start next.

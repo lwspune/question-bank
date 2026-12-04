@@ -20,7 +20,8 @@ import {
   type ChapterProgress,
   type ForYouChapter,
 } from "@/lib/pyqs/forYou";
-import { examMenu, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
+import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
+import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
 import { yearChoices } from "@/lib/pyqs/yearChoices";
 
@@ -104,7 +105,12 @@ describe("forYou: mistakes waiting", () => {
 
   it("adds up the exam's chapters only", () => {
     const fy = buildForYou({ chapters, progress: [], chapterDue: { prob: 3, trig: 2, otherExam: 9 }, local: null });
-    expect(fy.mistakes).toEqual({ count: 5, chapters: 2 });
+    expect(fy.mistakes).toMatchObject({ count: 5, chapters: 2 });
+  });
+
+  it("opens the chapter with the most waiting", () => {
+    const fy = buildForYou({ chapters, progress: [], chapterDue: { prob: 1, trig: 4 }, local: null });
+    expect(fy.mistakes?.top.chapterId).toBe("trig");
   });
 
   it("is nothing with none waiting, or before the pulse arrives", () => {
@@ -316,5 +322,38 @@ describe("yearChoices", () => {
   it("offers nothing with one year or none", () => {
     expect(yearChoices([2026])).toEqual([]);
     expect(yearChoices([])).toEqual([]);
+  });
+});
+
+describe("the PYQs Exams menu", () => {
+  const items = [
+    { href: "/questions", label: "All exams" },
+    { href: "/questions/nda", label: "NDA", slug: "nda" },
+    { href: "/questions/mht-cet", label: "MHT-CET", slug: "mht-cet" },
+    { href: "/questions/cds", label: "CDS", slug: "cds" },
+  ];
+
+  it("with no exams of the student's own, the menu is exactly as it was", () => {
+    expect(mineFirstItems(items, [])).toEqual(items);
+    expect(mineFirstItems(items, ["upsc-cse"])).toEqual(items);
+  });
+
+  it("puts the student's exams under 'Your exams', the rest under 'Other exams', All exams on top", () => {
+    const out = mineFirstItems(items, ["cds", "nda"]);
+    expect(out.map((i) => [i.label, i.group?.label ?? null])).toEqual([
+      ["All exams", null],
+      ["CDS", "Your exams"],
+      ["NDA", "Your exams"],
+      ["MHT-CET", "Other exams"],
+    ]);
+  });
+
+  it("lists every exam with chapters in registry order, the international ones only on an international exam", () => {
+    const nav = pyqsSideNav(["cds", "nda", "imat", "no-such-exam"], "nda");
+    expect(nav[0]).toEqual({ href: "/questions", label: "All exams" });
+    expect(nav.slice(1).map((i) => i.slug)).toEqual(["nda", "cds"]);
+    expect(nav[1].href).toBe("/questions/nda");
+    const intl = pyqsSideNav(["cds", "nda", "imat"], "imat");
+    expect(intl.slice(1).map((i) => i.slug)).toEqual(["imat"]);
   });
 });
