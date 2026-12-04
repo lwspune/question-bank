@@ -36,6 +36,17 @@ const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com"];
 export const VIEWER_REQUEST_CODE = `function handler(event) {
   var request = event.request;
   var headers = request.headers;
+  // Vercel sent the apex to www with a 308 (a domain setting); without it every page has two copies.
+  if (headers.host && headers.host.value.toLowerCase() === "pyqvault.com") {
+    var parts = [];
+    var qs = request.querystring || {};
+    for (var key in qs) {
+      var values = qs[key].multiValue || [qs[key]];
+      for (var i = 0; i < values.length; i++) parts.push(values[i].value === "" ? key : key + "=" + values[i].value);
+    }
+    var location = "https://www.pyqvault.com" + request.uri + (parts.length ? "?" + parts.join("&") : "");
+    return { statusCode: 308, statusDescription: "Permanent Redirect", headers: { location: { value: location } } };
+  }
   headers["x-forwarded-host"] = { value: headers.host ? headers.host.value : "" };
   delete headers["x-pv-variant"];
   if (request.uri === "/" || request.uri === "/browse") {

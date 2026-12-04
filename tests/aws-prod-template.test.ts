@@ -156,6 +156,38 @@ describe("cron and alarms", () => {
  * qb_exam cookie and (for /browse) the country. Keyed on the INPUTS, never the decision, so a key
  * can only be too fine (an extra miss), never too coarse (someone else's copy).
  */
+/**
+ * Vercel answered pyqvault.com with a 308 to www (a domain setting, not the app). CloudFront has no
+ * such setting, so the request function does it: without it every page has two indexable copies.
+ */
+describe("apex redirect", () => {
+  const run = (host: string, uri: string, querystring: Record<string, any> = {}) => {
+    const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
+    return handler({ request: { uri, headers: { host: { value: host } }, cookies: {}, querystring } });
+  };
+
+  it("sends pyqvault.com to www with a 308, keeping the path", () => {
+    const r = run("pyqvault.com", "/notes/nda-maths");
+    expect(r.statusCode).toBe(308);
+    expect(r.headers.location.value).toBe("https://www.pyqvault.com/notes/nda-maths");
+  });
+
+  it("keeps the query string, repeated keys and bare keys included", () => {
+    const r = run("PyqVault.com", "/browse", {
+      exam: { value: "nda" },
+      year: { value: "2024", multiValue: [{ value: "2024" }, { value: "2025" }] },
+      q: { value: "a%20b" },
+      flag: { value: "" },
+    });
+    expect(r.headers.location.value).toBe("https://www.pyqvault.com/browse?exam=nda&year=2024&year=2025&q=a%20b&flag");
+  });
+
+  it("leaves www and intl alone", () => {
+    for (const host of ["www.pyqvault.com", "intl.pyqvault.com", "d3epy8z90bjp0g.cloudfront.net"])
+      expect(run(host, "/").statusCode).toBeUndefined();
+  });
+});
+
 describe("cache key", () => {
   const run = (uri: string, opts: { cookies?: Record<string, string>; country?: string; host?: string } = {}) => {
     const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
