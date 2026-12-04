@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "vitest";
 import type { ChapterWeight } from "@/lib/me/startNext";
-import { chapterMarksLine, moreLabel, renderPlan, topicLine, type Topic } from "@/lib/pyqs/topics";
+import { chapterMarksLine, moreLabel, renderPlan, topicLine, topUpRequests, type Topic } from "@/lib/pyqs/topics";
 import { parseTopicMoreRequest } from "@/lib/pyqs/topicRequest";
 
 const topic = (n: number, count: number, fetched = Math.min(count, 14)): Topic => ({
@@ -48,6 +48,50 @@ describe("renderPlan: questions each topic puts in the page", () => {
     const plan = renderPlan(many, 50);
     expect(plan[0]).toBe(10);
     expect(plan.slice(1).every((n) => n === 5)).toBe(true);
+  });
+});
+
+describe("topUpRequests: more ids for a chapter with few topics (2026-12-04)", () => {
+  // The page read hands out 14 a topic, so 3 topics put 42 in the page where
+  // the chapter page always carried 50 (SSC CGL Grammar; 274 chapters short).
+  it("tops three big topics up alike until the page holds 50", () => {
+    const topics = [topic(1, 300), topic(2, 200), topic(3, 53)];
+    expect(topUpRequests(topics, 50)).toEqual([
+      { index: 0, offset: 14, limit: 3 },
+      { index: 1, offset: 14, limit: 3 },
+      { index: 2, offset: 14, limit: 3 },
+    ]);
+  });
+
+  it("splits a request past 20, the most one read hands out", () => {
+    expect(topUpRequests([topic(1, 553)], 50)).toEqual([
+      { index: 0, offset: 14, limit: 20 },
+      { index: 0, offset: 34, limit: 16 },
+    ]);
+  });
+
+  it("asks only a topic that has more than it fetched", () => {
+    // Topic 2 holds 6 in all: the extra comes from topic 1 alone.
+    // 44 + 6 = 50, so topic 1 needs 30 past its 14: 20, then 10.
+    expect(topUpRequests([topic(1, 100), topic(2, 6)], 50)).toEqual([
+      { index: 0, offset: 14, limit: 20 },
+      { index: 0, offset: 34, limit: 10 },
+    ]);
+  });
+
+  it("asks nothing when the fetched ids already fill the page, or the chapter is small", () => {
+    expect(topUpRequests([topic(1, 90), topic(2, 25), topic(3, 17), topic(4, 31), topic(5, 13)], 50)).toEqual([]);
+    expect(topUpRequests([topic(1, 8), topic(2, 6)], 50)).toEqual([]);
+    expect(topUpRequests([], 50)).toEqual([]);
+  });
+
+  it("brings the page to 50 once the extra ids are in", () => {
+    const topics = [topic(1, 300), topic(2, 200), topic(3, 53)];
+    const grown = topics.map((t, i) => {
+      const extra = topUpRequests(topics, 50).filter((r) => r.index === i).reduce((n, r) => n + r.limit, 0);
+      return topic(i + 1, t.count, t.questionIds.length + extra);
+    });
+    expect(renderPlan(grown, 50).reduce((a, b) => a + b, 0)).toBeGreaterThanOrEqual(50);
   });
 });
 

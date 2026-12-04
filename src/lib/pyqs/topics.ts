@@ -101,6 +101,35 @@ export function renderPlan(topics: readonly Topic[], target: number = TOPICS_IN_
   return topics.map((t, i) => Math.min(t.questionIds.length, Math.max(floor[i], cap)));
 }
 
+/** The most ids one get_chapter_topic_more read hands out (migration 0311 holds p_limit to 1..20). */
+export const TOPIC_MORE_MAX = 20;
+
+/**
+ * The extra reads that bring a chapter with few topics up to `target`
+ * questions in the page (2026-12-04). The page read hands out 14 a topic, so
+ * three topics put 42 in the page where it always carried 50. Plans the page
+ * as if every topic had fetched all its questions, then asks each topic for
+ * what it lacks, at most TOPIC_MORE_MAX a read. Empty when the fetched ids
+ * already fill the page or no topic has more.
+ */
+export function topUpRequests(
+  topics: readonly Topic[],
+  target: number = TOPICS_IN_PAGE
+): { index: number; offset: number; limit: number }[] {
+  const whole = topics.map((t) => ({ ...t, questionIds: Array.from({ length: Math.max(t.count, t.questionIds.length) }, (_, k) => String(k)) }));
+  const want = renderPlan(whole, target);
+  const out: { index: number; offset: number; limit: number }[] = [];
+  topics.forEach((t, index) => {
+    let offset = t.questionIds.length;
+    while (offset < want[index]) {
+      const limit = Math.min(TOPIC_MORE_MAX, want[index] - offset);
+      out.push({ index, offset, limit });
+      offset += limit;
+    }
+  });
+  return out;
+}
+
 /** "about 5 a paper", or "about 1 every 3 papers" below half a question a paper. */
 function perPaper(q: number): string {
   if (q >= 0.5) return `about ${Math.max(1, Math.round(q))} a paper`;

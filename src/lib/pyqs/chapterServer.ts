@@ -10,7 +10,7 @@
  */
 import { createSupabaseAnonClient, createTypedAnonClient } from "@/lib/supabase/server";
 import { queryQuestionsByIds, type QuestionRow } from "@/lib/questions/query";
-import { buildTopics, renderPlan, TOPIC_MORE_STEP, type Topic } from "@/lib/pyqs/topics";
+import { buildTopics, renderPlan, TOPIC_MORE_STEP, topUpRequests, type Topic } from "@/lib/pyqs/topics";
 
 /** Ids fetched per topic for the page: the most 0311 hands out (68 topics x 14 stays under PostgREST's 1,000 rows). */
 const PER_TOPIC = 14;
@@ -31,6 +31,14 @@ export async function loadChapterTopics(chapterId: string, kind: "pyq" | "practi
   });
   if (error) throw new Error(`chapter topics: ${error.message}`);
   const topics = buildTopics(data ?? []);
+  // A chapter with few topics: more of each, so the page still holds 50.
+  const extra = topUpRequests(topics);
+  if (extra.length > 0) {
+    const pages = await Promise.all(
+      extra.map((r) => readTopicIds({ chapterId, kind, subtopicId: topics[r.index].subtopicId, offset: r.offset, limit: r.limit }))
+    );
+    extra.forEach((r, k) => topics[r.index].questionIds.push(...pages[k]));
+  }
   const plan = renderPlan(topics);
   const ids = topics.flatMap((t, i) => t.questionIds.slice(0, plan[i]));
   const fetched = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true });
@@ -44,17 +52,28 @@ export async function loadTopicMore(input: {
   subtopicId: string | null;
   offset: number;
 }): Promise<QuestionRow[]> {
+  const ids = await readTopicIds({ ...input, limit: TOPIC_MORE_STEP });
+  const rows = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true });
+  const byId = new Map(rows.map((q) => [q.id, q]));
+  return ids.flatMap((id) => byId.get(id) ?? []);
+}
+
+/** One topic's ids from `offset`, in the page's order (at most 20: migration 0311). */
+async function readTopicIds(input: {
+  chapterId: string;
+  kind: "pyq" | "practice";
+  subtopicId: string | null;
+  offset: number;
+  limit: number;
+}): Promise<string[]> {
   const { data, error } = await createTypedAnonClient().rpc("get_chapter_topic_more", {
     p_chapter_id: input.chapterId,
     p_kind: input.kind,
     // The generated type says string; null asks for the questions with no topic (0311: IS NOT DISTINCT FROM).
     p_subtopic_id: input.subtopicId as string,
     p_offset: input.offset,
-    p_limit: TOPIC_MORE_STEP,
+    p_limit: input.limit,
   });
-  if (error) throw new Error(`topic more: ${error.message}`);
-  const ids = [...(data ?? [])].sort((a, b) => Number(a.rn) - Number(b.rn)).map((r) => r.question_id);
-  const rows = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true });
-  const byId = new Map(rows.map((q) => [q.id, q]));
-  return ids.flatMap((id) => byId.get(id) ?? []);
+  if (error) throw new Error(`topic ids: ${error.message}`);
+  return [...(data ?? [])].sort((a, b) => Number(a.rn) - Number(b.rn)).map((r) => r.question_id);
 }
