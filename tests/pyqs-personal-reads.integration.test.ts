@@ -2,8 +2,10 @@
  * Personal PYQs reads (migration 0312), against the TEST Supabase project.
  *
  *  - get_my_pyq_progress: per chapter, how many questions the signed-in
- *    student has answered and got right, WHEN they last answered there and in
- *    which exam. One exam, or every exam when the exam is null (the PYQs home
+ *    student has answered, how many of those they answered by PICKING an
+ *    option (graded: a written answer or a bare reveal has no right or wrong,
+ *    so "% right" is right / graded), how many they got right, WHEN they last
+ *    answered there and in which exam (0312; graded since 0313). One exam, or every exam when the exam is null (the PYQs home
  *    lists each of the student's exams with where they left off).
  *  - get_my_chapter_answers: per question of one chapter, the student's own
  *    latest answer: right, wrong, or revealed without a pick, and the option
@@ -28,7 +30,7 @@ const HAS_ENV =
 
 const RUN = testRunId();
 
-type ProgressRow = { exam_id: string; chapter_id: string; answered: number; right: number; last_at: string };
+type ProgressRow = { exam_id: string; chapter_id: string; answered: number; graded: number; right: number; last_at: string };
 type AnswerRow = {
   question_id: string;
   subtopic_id: string | null;
@@ -188,9 +190,12 @@ describe.skipIf(!HAS_ENV)("personal PYQs reads (0312)", () => {
     // A: a1 (right), a2 (wrong), a3 (revealed). Not PRIVATE, not practice, not another student's.
     expect(a).toMatchObject({ exam_id: examId });
     expect(Number(a!.answered)).toBe(3);
+    // Graded: a1 and a2 had a pick; a3 was only revealed.
+    expect(Number(a!.graded)).toBe(2);
     expect(Number(a!.right)).toBe(1);
     expect(new Date(a!.last_at).toISOString()).toBe(at(5));
     expect(Number(b!.answered)).toBe(1);
+    expect(Number(b!.graded)).toBe(1);
     expect(new Date(b!.last_at).toISOString()).toBe(at(8));
   });
 
