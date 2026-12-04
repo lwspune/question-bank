@@ -9,7 +9,14 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { recordExportEvent } from "@/lib/export/log";
-import { getPlanChapterTop, getPlanChapters, getPlanGroup, listPublishedPlans, loadPlanItems } from "@/lib/homework/query";
+import {
+  getPlanChapterTop,
+  getPlanChapters,
+  getPlanGroup,
+  getSubjectChapterTopSlug,
+  listPublishedPlans,
+  loadPlanItems,
+} from "@/lib/homework/query";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -254,6 +261,41 @@ describe.skipIf(!HAS_ENV)("homework plans", () => {
     const elsewhere = other?.chapter_id ?? randomUUID();
     expect((await getPlanChapterTop(anon, slug, elsewhere))?.items ?? []).toEqual([]);
     expect(await getPlanChapterTop(anon, `${slug}-missing`, qs[0].chapter_id)).toBeNull();
+  });
+
+  it("names the subject's plan for a chapter it holds, in one read, for the PYQs chapter page's Top 10 link (2026-12-04)", async () => {
+    const ids = { examId: qs[0].exam_id, subjectId: qs[0].subject_id };
+    // The first published plan of the subject, by slug, that holds the chapter:
+    // the test project can carry another run's plan for the same subject.
+    const { data: plans } = await admin
+      .from("homework_plans")
+      .select("id, slug")
+      .eq("exam_id", ids.examId)
+      .eq("subject_id", ids.subjectId)
+      .eq("published", true)
+      .order("slug");
+    const holding: string[] = [];
+    for (const p of plans ?? []) {
+      const { data: hit } = await admin
+        .from("homework_plan_items")
+        .select("day, question:questions!inner(chapter_id)")
+        .eq("plan_id", p.id)
+        .eq("sub", 1)
+        .eq("question.chapter_id", qs[0].chapter_id)
+        .limit(1);
+      if ((hit ?? []).length > 0) holding.push(p.slug as string);
+    }
+    expect(holding).toContain(slug);
+    expect(await getSubjectChapterTopSlug(anon, { ...ids, chapterId: qs[0].chapter_id })).toBe(holding[0]);
+    expect(await getSubjectChapterTopSlug(anon, { ...ids, chapterId: randomUUID() })).toBeNull();
+    // Hidden while the plan is unpublished, like the list itself.
+    await admin.from("homework_plans").update({ published: false }).eq("id", planId);
+    try {
+      const rest = holding.filter((s) => s !== slug);
+      expect(await getSubjectChapterTopSlug(anon, { ...ids, chapterId: qs[0].chapter_id })).toBe(rest[0] ?? null);
+    } finally {
+      await admin.from("homework_plans").update({ published: true }).eq("id", planId);
+    }
   });
 
   it("logs a top PYQs download with its plan and chapter, and a chapter only on such a row (0154)", async () => {

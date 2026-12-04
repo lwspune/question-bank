@@ -60,7 +60,7 @@ import { buildExamSubjects, nextChapterByMarks, chapterWeightLines, toExamChapte
 import { chapterMarksLine, topicLine } from "@/lib/pyqs/topics";
 import { loadChapterTopics } from "@/lib/pyqs/chapterServer";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
-import { getSubjectChapterTop } from "@/lib/homework/query";
+import { getSubjectChapterTopSlug } from "@/lib/homework/query";
 import { topChapterHref } from "@/lib/homework/links";
 import { slugify } from "@/lib/slug";
 import ChapterTopics, { type ChapterTopic } from "@/app/questions/_components/ChapterTopics";
@@ -237,12 +237,12 @@ function ChipText({ full, short }: { full: string; short: string }) {
 /** The chapter's Top 10 PYQs page, where its subject has a published homework plan; null otherwise or on a failed read. */
 async function loadTopTenHref(landing: ChapterLanding): Promise<string | null> {
   try {
-    const top = await getSubjectChapterTop(createSupabaseAnonClient(), {
+    const planSlug = await getSubjectChapterTopSlug(createSupabaseAnonClient(), {
       examId: landing.examId,
       subjectId: landing.subjectId,
       chapterId: landing.chapterId,
     });
-    return top && top.items.length > 0 ? topChapterHref(top.planSlug, slugify(landing.chapterName)) : null;
+    return planSlug ? topChapterHref(planSlug, slugify(landing.chapterName)) : null;
   } catch (e) {
     console.error("questions top 10 read failed", landing.chapterId, e instanceof Error ? e.message : e);
     return null;

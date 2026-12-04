@@ -372,6 +372,34 @@ export async function getSubjectChapterTop(
   return plan ? loadChapterTop(client, plan, opts.chapterId) : null;
 }
 
+/**
+ * The slug of the subject's published plan when it holds a question of the
+ * chapter, else null: all the PYQs chapter page needs for its "Top 10 most
+ * asked" link (2026-12-04). One read of one row, where getSubjectChapterTop
+ * reads the whole list (3 reads, ~12 KB) and the page would throw it away.
+ * Each subject has one plan in production (checked 2026-12-04), so this is
+ * the plan getSubjectChapterTop reads; were there two, it names the first by
+ * slug that holds the chapter.
+ */
+export async function getSubjectChapterTopSlug(
+  client: SupabaseClient,
+  opts: { examId: string; subjectId: string; chapterId: string }
+): Promise<string | null> {
+  const { data, error } = await client
+    .from("homework_plan_items")
+    .select("plan:homework_plans!inner(slug), question:questions!inner(chapter_id)")
+    .eq("plan.exam_id", opts.examId)
+    .eq("plan.subject_id", opts.subjectId)
+    .eq("question.chapter_id", opts.chapterId)
+    .eq("sub", 1)
+    // First plan by slug, so a cached page never flips between two plans.
+    .order("plan(slug)")
+    .limit(1);
+  if (error) throw new Error(`homework top pyqs link: ${error.message}`);
+  const row = (data ?? [])[0] as unknown as { plan: { slug: string } | null } | undefined;
+  return row?.plan?.slug ?? null;
+}
+
 export type PlanGroupPage = {
   plan: { id: string; slug: string; title: string; examName: string; subjectName: string };
   group: { n: number; tier: "repeat" | "type"; label: string; sittings: string[] };
