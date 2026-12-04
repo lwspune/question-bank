@@ -10,7 +10,13 @@
  * - Each file runs in its own transaction; the first failure stops the run
  *   with the file name + error so it can be fixed and resumed.
  *
- * Usage:  npx tsx scripts/testdb/migrate.ts [--dry]
+ * Usage:  npx tsx scripts/testdb/migrate.ts [--dry] [--force <file>]
+ *
+ * `--force <file>` is for a migration still being written: edit it, re-apply
+ * it here, re-run its tests. Only a file not yet applied to PRODUCTION should
+ * ever be edited (migrations are append-only once live). Until 2026-12-04 the
+ * flag was documented above but never read, so a re-run silently kept the
+ * old SQL and the tests passed against it.
  */
 import { config } from "dotenv";
 import * as fs from "node:fs";
@@ -21,6 +27,8 @@ import { ALLOWED_TEST_REFS, extractDbUrlRef } from "../../tests/helpers/testdb";
 config({ path: path.join(process.cwd(), ".env.test.local") });
 
 const DRY = process.argv.includes("--dry");
+const forceAt = process.argv.indexOf("--force");
+const FORCE: string | null = forceAt >= 0 ? process.argv[forceAt + 1] ?? "" : null;
 
 async function main(): Promise<void> {
   const dbUrl = process.env.TEST_SUPABASE_DB_URL;
@@ -54,7 +62,11 @@ async function main(): Promise<void> {
     );
     const applied = new Set(rows.map((r) => r.name));
 
-    const pending = files.filter((f) => !applied.has(f));
+    if (FORCE !== null) {
+      if (!files.includes(FORCE)) throw new Error(`--force: no migration named "${FORCE}" in ${dir}`);
+      if (!applied.has(FORCE)) throw new Error(`--force: ${FORCE} is not applied yet; run without --force`);
+    }
+    const pending = files.filter((f) => !applied.has(f) || f === FORCE);
     console.log(`${files.length} migration files, ${applied.size} applied, ${pending.length} pending`);
     if (DRY) {
       for (const f of pending) console.log(`  would apply ${f}`);
@@ -67,7 +79,10 @@ async function main(): Promise<void> {
       try {
         await client.query("begin");
         await client.query(sql);
-        await client.query("insert into public.testdb_migrations (name) values ($1)", [f]);
+        await client.query(
+          "insert into public.testdb_migrations (name) values ($1) on conflict (name) do update set applied_at = now()",
+          [f]
+        );
         await client.query("commit");
         console.log("ok");
       } catch (err) {
