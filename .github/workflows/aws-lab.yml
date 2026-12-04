@@ -1,0 +1,246 @@
+# AWS lab (AWS plan phase 2, 2026-12-01): the site on a cloudfront.net address, CloudFront in
+# front, the server on Lambda in Mumbai (ap-south-1), to measure India routing, speed and SEO
+# parity against Vercel before any switch. Every answer is noindex. www.pyqvault.com and Vercel
+# are untouched. Runbook: scripts/aws/README.md.
+#
+# A push to `lab/aws` BUILDS (the build reads the production database, like every build: push
+# only when a build is wanted, with the owner's OK) and deploys. Started by hand with
+# `from_run=<run id>`, it deploys a saved build instead and reads nothing from production.
+#
+# AWS access: the role github-deploy-pyqvault in account 094813111570, trusted for this
+# repository's `lab/aws` branch only (GitHub OIDC; no AWS keys anywhere).
+name: AWS lab
+
+on:
+  push:
+    branches: [lab/aws]
+    # A push that only asks for a production build (aws-prod.yml) must not also build the lab:
+    # two builds back to back would read the production database twice.
+    paths-ignore: [".github/aws-prod-build"]
+  workflow_dispatch:
+    inputs:
+      from_run:
+        description: "Deploy the saved build of this run id instead of building (no production read)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: aws-lab
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  VERCEL_CLI: vercel@62.4.0
+  AWS_ROLE: arn:aws:iam::094813111570:role/github-deploy-pyqvault
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      # ---------- build (skipped when deploying a saved build) ----------
+      - name: Pull Vercel's production settings
+        if: inputs.from_run == ''
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Fill locked settings from GitHub secrets
+        if: inputs.from_run == ''
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          NEXT_PUBLIC_FUNNEL_ANALYTICS: ${{ secrets.NEXT_PUBLIC_FUNNEL_ANALYTICS }}
+          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+          PADDLE_API_KEY: ${{ secrets.PADDLE_API_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+        run: npx tsx scripts/deploy/fill-vercel-env.ts
+
+      # The same settings file the Cloudflare trial used, written outside the project.
+      - name: Build settings (names only in the log)
+        if: inputs.from_run == ''
+        run: npx tsx scripts/deploy/cloudflare-env.ts "$RUNNER_TEMP/build-env.json"
+
+      - name: No .env file in the project
+        if: inputs.from_run == ''
+        run: |
+          if ls -a | grep -E '^\.env' | grep -v '\.example$'; then
+            echo "::error::A .env file is in the project (above); its values could be copied into the server bundle."
+            exit 1
+          fi
+
+      - name: Extra swap
+        if: inputs.from_run == ''
+        run: |
+          dir=/mnt; [ -w /mnt ] || dir=/
+          sudo fallocate -l 12G "$dir/extra.swap" && sudo chmod 600 "$dir/extra.swap"
+          sudo mkswap "$dir/extra.swap" >/dev/null && sudo swapon "$dir/extra.swap"
+          free -m
+
+      # OpenNext AWS runs the Next build itself (buildCommand in open-next.aws.config.ts: npm run
+      # build with webpack), then packs the server. HOSTED_BUILD: pre-build only the pages people
+      # read, 4 at a time, as on Vercel.
+      - name: Build (Next + OpenNext AWS)
+        if: inputs.from_run == ''
+        timeout-minutes: 70
+        env:
+          HOSTED_BUILD: "1"
+          NODE_OPTIONS: --max-old-space-size=8192
+          WATCH_PATTERN: node_modules/next|next build|jest-worker|open-next|esbuild
+          MEM_COUNT_SWAP: "1"
+          MEM_FLOOR_MB: "1500"
+        run: |
+          set -o pipefail
+          bash scripts/deploy/mem-watchdog.sh & wd=$!
+          trap 'kill $wd 2>/dev/null || true' EXIT
+          /usr/bin/time -v node scripts/deploy/run-with-env.mjs "$RUNNER_TEMP/build-env.json" npx open-next build --config-path open-next.aws.config.ts 2>&1 | tee build.log
+
+      - name: Sizes
+        if: inputs.from_run == ''
+        run: |
+          S=.open-next/server-functions/default
+          {
+            echo "### Build"
+            echo '```'
+            echo "peak memory $(grep -h 'Maximum resident' build.log || echo '?'); time $(grep -h 'Elapsed (wall clock)' build.log || echo '?')"
+            echo "server bundle (unzipped, Lambda zip limit 250 MB): $(du -sm $S | cut -f1) MB"
+            du -sm $S/* $S/.next 2>/dev/null | sort -rn | head -n 12
+            echo "biggest packages in the server bundle:"
+            du -sm $S/node_modules/* $S/node_modules/@*/* 2>/dev/null | sort -rn | head -n 12
+            echo "notes content files in the bundle: $(find $S -path '*generated/notes-content/*' -name '*.json' | wc -l)"
+            echo "gallery content files in the bundle: $(find $S -path '*generated/gallery-content/*' -name '*.json' | wc -l)"
+            echo "static assets: $(du -sm .open-next/assets | cut -f1) MB; stored pages: $(du -sm .open-next/cache 2>/dev/null | cut -f1) MB, $(find .open-next/cache -type f 2>/dev/null | wc -l) files"
+            echo "other outputs:"; du -sm .open-next/* | sort -rn
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          node -e 'const o=require("./.open-next/open-next.output.json");console.log("origins:",Object.keys(o.origins).join(", "),"| streaming:",o.origins.default.streaming,"| behaviours:",o.behaviors.map(b=>b.pattern+">"+b.origin).join(" "))' | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: No placeholder or service key in the built output
+        if: inputs.from_run == ''
+        env:
+          SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if grep -rlF "[SENSITIVE]" .open-next; then echo "::error::[SENSITIVE] in the built output (files above)."; exit 1; fi
+          [ -n "$SERVICE_KEY" ] || { echo "::error::SUPABASE_SERVICE_ROLE_KEY secret missing"; exit 1; }
+          if grep -rlF -- "$SERVICE_KEY" .open-next; then echo "::error::The service key's value is in the built output (files above)."; exit 1; fi
+
+      # The repository is public, so a saved artifact can be downloaded by anyone: it is saved,
+      # and the build deployed, only when no setting's secret value is inside it.
+      - name: Check every setting's value is absent, then pack the build
+        if: inputs.from_run == ''
+        run: |
+          set -o pipefail
+          node --max-old-space-size=4096 scripts/deploy/check-build-secrets.mjs "$RUNNER_TEMP/build-env.json" .open-next | tee secrets-check.log
+          tar -I 'zstd -T0 -3' -cf "$RUNNER_TEMP/aws-build.tar.zst" .open-next
+          ls -la "$RUNNER_TEMP/aws-build.tar.zst"
+
+      - name: Keep the build
+        if: inputs.from_run == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: aws-build
+          path: ${{ runner.temp }}/aws-build.tar.zst
+          retention-days: 7
+          compression-level: 0
+
+      # ---------- or: a saved build ----------
+      - name: Fetch a saved build
+        if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: aws-build
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/saved
+
+      - name: Unpack it
+        if: inputs.from_run != ''
+        run: |
+          tar -I zstd -xf "$RUNNER_TEMP/saved/aws-build.tar.zst"
+          du -sm .open-next
+
+      # ---------- deploy ----------
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+          role-session-name: aws-lab-${{ github.run_id }}
+
+      # A new account's Lambda limit can be 10 requests at once (this one is). Crawlers alone need
+      # far more, so ask for AWS's default of 1,000 once; later runs only print where it stands.
+      - name: Lambda concurrency (ask for 1,000 once)
+        continue-on-error: true
+        run: |
+          now=$(aws service-quotas get-service-quota --service-code lambda --quota-code L-B99A9384 --query 'Quota.Value' --output text)
+          echo "Lambda concurrent executions now: $now"
+          open=$(aws service-quotas list-requested-service-quota-change-history-by-quota --service-code lambda --quota-code L-B99A9384 \
+            --query "RequestedQuotas[?Status=='PENDING' || Status=='CASE_OPENED'].[Id,DesiredValue,Status]" --output text)
+          if [ "${now%.*}" -ge 1000 ]; then echo "already 1,000 or more"
+          elif [ -n "$open" ]; then echo "request already open: $open"
+          else aws service-quotas request-service-quota-increase --service-code lambda --quota-code L-B99A9384 --desired-value 1000 \
+                 --query 'RequestedQuota.[Id,DesiredValue,Status]' --output text
+          fi | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy to the lab
+        timeout-minutes: 40
+        env:
+          SB_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SB_ANON: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SB_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: bash scripts/aws/lab-deploy.sh
+
+      # Status, time, cache and edge for a few pages, each asked twice; the noindex header; the
+      # notes teaching text (read from the bundled content files).
+      - name: Page check
+        continue-on-error: true
+        run: |
+          base=$(cat "$RUNNER_TEMP/site-url.txt")
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/robots.txt" || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          {
+            echo "### Page check ($base, code: $(cat "$RUNNER_TEMP/code-mode.txt") MB)"
+            echo '```'
+            for p in /robots.txt / /browse /mock /pricing /questions /question-papers /guide /notes /notes/nda \
+                     /notes/nda-maths/statistics/dispersion /notes/cbse-12-physics/electrostatic-potential-and-capacitance \
+                     /visuals /visuals/cds-maths /formula /sitemap.xml; do
+              for n in 1 2; do
+                curl -s -o "$RUNNER_TEMP/body.html" -D "$RUNNER_TEMP/head.txt" -w "%{http_code} %{time_total}s %{size_download}B" --max-time 60 "$base$p" > "$RUNNER_TEMP/line.txt" || true
+                h() { grep -i "^$1:" "$RUNNER_TEMP/head.txt" | tr -d '\r' | head -n 1 | sed 's/^[^:]*: //'; }
+                echo "$p #$n: $(cat "$RUNNER_TEMP/line.txt") pop=$(h x-amz-cf-pop) cache=$(h x-cache) next=$(h x-nextjs-cache) robots=$(h x-robots-tag)"
+              done
+            done
+            n=$(curl -s --max-time 60 "$base/notes/nda-maths/statistics/dispersion" | grep -oi 'standard deviation' | wc -l)
+            echo "dispersion page mentions 'standard deviation' $n times (live site: 7)"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Server log (errors)
+        if: always()
+        continue-on-error: true
+        run: |
+          aws logs filter-log-events --log-group-name /aws/lambda/pyqvault-lab-server --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+            --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \
+            | sed -E 's/[A-Za-z0-9_-]{40,}/[long]/g' | cut -c1-300 | head -n 60 || true
+          aws logs filter-log-events --log-group-name /aws/lambda/pyqvault-lab-server --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+            --filter-pattern 'REPORT' --max-items 20 --query 'events[].message' --output text 2>/dev/null | cut -c1-260 | head -n 20 || true
