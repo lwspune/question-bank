@@ -19,7 +19,7 @@ import { getExamBySlug, resolveBankHref, type ExamSlug } from "@/lib/exam/examCo
 import { examHomeHref } from "@/lib/exam/examHome";
 import { listExamChapters, listExamsWithChapters, MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landing";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
-import { loadExamPaperFacts } from "@/lib/mocks/paperFactsServer";
+import { loadExamPaperFactsOnly } from "@/lib/mocks/paperFactsServer";
 import { mockTypeHref } from "@/lib/mocks/catalogue";
 import { buildExamSubjects, chapterWeightLines, paperStrip, toExamChapterInputs } from "@/lib/pyqs/examChapters";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
@@ -92,7 +92,7 @@ export default async function PyqsExamPage(props: Params) {
     practice ? Promise.resolve([]) : loadChapterWeights(examId),
     practice
       ? Promise.resolve(null)
-      : loadExamPaperFacts(exam.slug as ExamSlug, rows[0].examName).catch((e) => {
+      : loadExamPaperFactsOnly(exam.slug as ExamSlug, examId).catch((e) => {
           console.error("pyqs exam page: paper facts failed", e instanceof Error ? e.message : e);
           return null;
         }),
@@ -124,7 +124,7 @@ export default async function PyqsExamPage(props: Params) {
   const total = rows.reduce((n, r) => n + r.questionCount, 0);
   const years = practice ? null : yearsOf(rows);
   const byMarks = subjects.some((s) => s.orderedBy === "marks");
-  const hasPapers = (paperFacts?.papers.length ?? 0) > 0;
+  const hasPapers = (paperFacts?.paperCount ?? 0) > 0;
 
   return (
     <>

@@ -6,7 +6,7 @@
  */
 import { cache } from "react";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
-import { getPublishedMocks } from "./query";
+import { getPublishedMocks, getPublishedMocksOfExam } from "./query";
 import { mocksOfType } from "./catalogue";
 import { getBlueprint } from "./blueprints";
 import { paperFacts, paperTrends, type PaperFact, type TrendCard } from "./pastPapersPage";
@@ -48,4 +48,18 @@ export async function loadExamPaperFacts(examSlug: ExamSlug, examName: string): 
   const examId = papers.length > 0 ? (await getExamIdMap())[examSlug] : null;
   const trends = examId ? paperTrends(await loadChapterWeights(examId), facts, await chapterHrefs(examName)) : [];
   return { papers, facts, trends };
+}
+
+/**
+ * Only the paper facts (no papers kept, no trend cards), read by exam id, for
+ * the PYQs exam page's "papers" line per subject (2026-12-04). loadExamPaperFacts
+ * reads every published mock in the bank (~720 KB) and works out trend cards
+ * that page never shows; this reads one exam's papers.
+ */
+export async function loadExamPaperFactsOnly(
+  examSlug: ExamSlug,
+  examId: string
+): Promise<{ facts: PaperFact[]; paperCount: number }> {
+  const papers = mocksOfType(await getPublishedMocksOfExam(createSupabaseAnonClient(), examId), "past-papers");
+  return { facts: paperFacts(papers, (code) => getBlueprint(examSlug, code)), paperCount: papers.length };
 }

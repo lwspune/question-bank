@@ -131,13 +131,25 @@ function mapMock(r: Record<string, unknown>): MockRow {
  * last 27, the undated chapter tests and practice papers that sort to the end.
  */
 export async function getPublishedMocks(db: SupabaseClient): Promise<MockListItem[]> {
+  return readPublishedMocks(db, null, "getPublishedMocks");
+}
+
+/**
+ * One exam's published mocks, in the same order as getPublishedMocks
+ * (2026-12-04). For a page that needs only its own exam's papers: the whole
+ * list is ~720 KB, one exam's a few KB.
+ */
+export async function getPublishedMocksOfExam(db: SupabaseClient, examId: string): Promise<MockListItem[]> {
+  return readPublishedMocks(db, examId, "getPublishedMocksOfExam");
+}
+
+async function readPublishedMocks(db: SupabaseClient, examId: string | null, name: string): Promise<MockListItem[]> {
   let rows: Record<string, unknown>[];
   try {
-    rows = await readAllPages<Record<string, unknown>>((from, to) =>
-      db
-        .from("mock_tests")
-        .select(MOCK_LIST_SELECT)
-        .eq("status", "published")
+    rows = await readAllPages<Record<string, unknown>>((from, to) => {
+      let q = db.from("mock_tests").select(MOCK_LIST_SELECT).eq("status", "published");
+      if (examId) q = q.eq("exam_id", examId);
+      return q
         // nullsFirst: false — Postgres puts NULLs FIRST on a DESC order, so
         // without it every undated row (practice / sectional, migration 0088)
         // would lead the list ahead of the newest real sitting.
@@ -145,10 +157,10 @@ export async function getPublishedMocks(db: SupabaseClient): Promise<MockListIte
         .order("pyq_month", { ascending: true })
         // Unique tie-break: paging over a sort with ties can repeat or skip rows.
         .order("id", { ascending: true })
-        .range(from, to)
-    );
+        .range(from, to);
+    });
   } catch (e) {
-    throw new Error(`getPublishedMocks: ${e instanceof Error ? e.message : String(e)}`);
+    throw new Error(`${name}: ${e instanceof Error ? e.message : String(e)}`);
   }
   return rows.map((r) => mapMockListItem(r));
 }
