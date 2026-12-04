@@ -21,6 +21,12 @@
  * An alternative may run over several rows (Chemistry 6 (a) OR (i)-(v)); each
  * names the same question it replaces, and the page prints OR once above them
  * (PaperViewItem.orBefore).
+ *
+ * Karnataka II PUC papers (scripts/kseab-puc, 2026-12-04) print their choice
+ * over WHOLE questions instead ("III. Answer any FIVE of the following",
+ * Q21-Q27): those are `blocks`, each a list of refs answered `attempt` times at
+ * their one shared mark. They print "Part A" where UP prints "Section A"
+ * (`sectionWord`).
  */
 import type { ManifestResult, PaperItem, PaperSection } from "./manifest";
 
@@ -42,6 +48,10 @@ export type UpRules = {
   minutes: number;
   /** Questions that offer a choice of parts, by ref prefix. */
   groups?: Record<string, { attempt: number; each: number }>;
+  /** Runs of whole questions answered `attempt` of (Karnataka's "Answer any FIVE"). */
+  blocks?: { refs: string[]; attempt: number }[];
+  /** The word before each section key: "Section" (default) or the paper's own "Part". */
+  sectionWord?: string;
 };
 
 export type UpPaperMeta = { slug: string; groupSlug: string; title: string; year: number; paperCode: string | null };
@@ -113,8 +123,24 @@ export function upManifest(meta: UpPaperMeta, rows: UpSourceRow[], fingerprints:
     reachable += rule.attempt * rule.each;
   }
 
+  // 2b. Each block of whole questions: every ref on the paper, one shared mark,
+  //     `attempt` within reach.
+  const blocks = rules.blocks ?? [];
+  const byRef = new Map(rows.map((r) => [r.ref, r]));
+  const inBlock = new Set<string>();
+  for (const b of blocks) {
+    const name = `block ${b.refs[0]}-${b.refs[b.refs.length - 1]}`;
+    const missing = b.refs.find((ref) => !byRef.has(ref));
+    if (missing) return refuse(`block names ${missing}, which is not on the paper`);
+    const marks = [...new Set(b.refs.map((ref) => byRef.get(ref)!.marks))];
+    if (marks.length !== 1) return refuse(`${name} mixes ${marks.join(" and ")} marks`);
+    if (b.attempt > b.refs.length) return refuse(`${name} asks for ${b.attempt} of ${b.refs.length} questions`);
+    reachable += b.attempt * marks[0];
+    for (const ref of b.refs) inBlock.add(ref);
+  }
+
   // 3. Everything else counts once; an alternative not at all.
-  for (const r of rows) if (!r.alternativeTo && !groupOf(r.ref, prefixes)) reachable += r.marks;
+  for (const r of rows) if (!r.alternativeTo && !groupOf(r.ref, prefixes) && !inBlock.has(r.ref)) reachable += r.marks;
   if (reachable !== rules.maxMarks) {
     return refuse(`a student can score ${reachable} under these rules, the paper prints ${rules.maxMarks}`);
   }
@@ -127,12 +153,18 @@ export function upManifest(meta: UpPaperMeta, rows: UpSourceRow[], fingerprints:
     const marks = new Set(mine.map((r) => r.marks));
     const notes: string[] = [];
     const choices = Object.entries(groups).filter(([g]) => mine.some((r) => groupOf(r.ref, prefixes) === g));
-    if (marks.size === 1 && choices.length === 0) notes.push(`${marksWord([...marks][0])} each`);
+    const myBlocks = blocks.filter((b) => mine.some((r) => b.refs.includes(r.ref)));
+    if (marks.size === 1 && choices.length === 0 && myBlocks.length === 0) notes.push(`${marksWord([...marks][0])} each`);
     for (const [g, rule] of choices) {
       const n = parts.get(g)!.size;
       notes.push(`Q.${g.replace(/^[A-Z]/, "")}: attempt any ${rule.attempt} of ${n} parts`);
     }
-    return { key, title: key === NO_SECTION ? "Questions" : `Section ${key}`, note: notes.join("; ") };
+    for (const b of myBlocks) {
+      const first = byRef.get(b.refs[0])!.questionNumber;
+      const last = byRef.get(b.refs[b.refs.length - 1])!.questionNumber;
+      notes.push(`Answer any ${b.attempt} of Q.${first} to Q.${last}`);
+    }
+    return { key, title: key === NO_SECTION ? "Questions" : `${rules.sectionWord ?? "Section"} ${key}`, note: notes.join("; ") };
   });
 
   return {

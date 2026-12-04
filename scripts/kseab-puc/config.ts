@@ -82,3 +82,21 @@ export function subtopicCatalog(subject: KaSubject): Map<string, string[]> {
   }
   return out;
 }
+
+/**
+ * Each subject's printed choice, read off the 2026 papers (Exam 1 and Exam 2
+ * print the same pattern): blocks of whole questions as [first, last, any N].
+ * Everything outside a block is compulsory; an OR alternative counts once.
+ * /question-papers (scripts/question-papers/build.ts) refuses a paper whose
+ * best score under these rules misses `maxMarks`, so a wrong range cannot ship.
+ */
+export const PAPER_RULES: Record<KaSubjectKey, { maxMarks: number; minutes: number; blocks: [number, number, number][] }> = {
+  // III any 5 (2 marks), IV any 5 (3), V any 3 (5), VI any 2 numerical problems (5).
+  physics: { maxMarks: 70, minutes: 180, blocks: [[21, 28, 5], [29, 36, 5], [37, 41, 3], [42, 45, 2]] },
+  // III any 3 (2), IV any 3 (3), V any 2 (3), VI any 4 (5), VII any 3 problems (3).
+  chemistry: { maxMarks: 70, minutes: 180, blocks: [[21, 25, 3], [26, 30, 3], [31, 34, 2], [35, 40, 4], [41, 46, 3]] },
+  // III any 6 (2), IV any 6 (3), V any 4 (5); Part E (Q46, Q47, each with an OR) compulsory.
+  maths: { maxMarks: 80, minutes: 180, blocks: [[21, 29, 6], [30, 38, 6], [39, 45, 4]] },
+  // III any 5 (2), IV any 5 (3), V any 4 (5), VI any 1 (5).
+  biology: { maxMarks: 70, minutes: 180, blocks: [[21, 27, 5], [28, 34, 5], [35, 41, 4], [42, 44, 1]] },
+};
