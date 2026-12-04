@@ -22,6 +22,7 @@ import {
 } from "@/lib/pyqs/forYou";
 import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
 import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
+import { examIndexCards, searchExams, startWith } from "@/lib/pyqs/examIndex";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
 import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
 
@@ -252,6 +253,12 @@ describe("examPicker", () => {
     expect(p.tabs[0].slugs).toEqual(["cbse-10", "spi"]);
   });
 
+  it("opens on the tab most students chose, not always the first", () => {
+    expect(pickerChoices({ stage: null, counts, exams }).openTier).toBe("senior");
+    expect(pickerChoices({ stage: null, counts: [], exams }).openTier).toBe("school");
+    expect(pickerChoices({ stage: "college", counts, exams }).openTier).toBe("graduate");
+  });
+
   it("the Exams menu lists the student's exams first, in their order", () => {
     const items = [
       { href: "/questions", label: "All exams" },
@@ -361,5 +368,78 @@ describe("the PYQs Exams menu", () => {
     expect(nav[1].href).toBe("/questions/nda");
     const intl = pyqsSideNav(["cds", "nda", "imat"], "imat");
     expect(intl.slice(1).map((i) => i.slug)).toEqual(["imat"]);
+  });
+});
+
+describe("startWith: the PYQs index's line under each exam", () => {
+  const chapters = [
+    { chapterId: "prob", name: "Probability", href: "/questions/nda/mathematics/probability", count: 176 },
+    { chapterId: "mat", name: "Matrices", href: "/questions/nda/mathematics/matrices", count: 181 },
+    { chapterId: "lim", name: "Limits", href: "/questions/nda/mathematics/limits", count: 40 },
+  ];
+
+  it("the chapter worth the most marks a paper", () => {
+    expect(startWith(chapters, [w("prob", 23), w("mat", 24), w("lim", 6)])).toEqual({
+      name: "Matrices",
+      href: "/questions/nda/mathematics/matrices",
+      byMarks: true,
+    });
+  });
+
+  it("ignores a weighed chapter the page does not list", () => {
+    expect(startWith(chapters, [w("gone", 90), w("prob", 23)])?.name).toBe("Probability");
+  });
+
+  it("with no paper weights, the biggest chapter", () => {
+    expect(startWith(chapters, [])).toEqual({ name: "Matrices", href: "/questions/nda/mathematics/matrices", byMarks: false });
+  });
+
+  it("nothing with no chapters", () => {
+    expect(startWith([], [])).toBeNull();
+  });
+});
+
+describe("examIndexCards: one card per exam on the PYQs index", () => {
+  const row = (examSlug: string, chapterId: string, questionCount: number, practiceOnly = false) => ({
+    examSlug,
+    examName: examSlug.toUpperCase(),
+    chapterId,
+    questionCount,
+    practiceOnly,
+  });
+
+  it("totals questions and chapters per exam, in the order the exams first appear", () => {
+    const cards = examIndexCards([row("nda", "a", 40), row("cds", "c", 10), row("nda", "b", 2)]);
+    expect(cards).toEqual([
+      { slug: "nda", name: "NDA", questions: 42, chapters: 2, practiceOnly: false },
+      { slug: "cds", name: "CDS", questions: 10, chapters: 1, practiceOnly: false },
+    ]);
+  });
+
+  it("carries a practice-only exam's flag, so its card says questions, not PYQs", () => {
+    expect(examIndexCards([row("foundation-course", "f", 5, true)])[0].practiceOnly).toBe(true);
+  });
+});
+
+describe("searchExams: the picker's search box", () => {
+  const exams = [
+    { slug: "nda", name: "NDA" },
+    { slug: "jee-mains", name: "JEE Mains" },
+    { slug: "mht-cet", name: "MHT-CET" },
+    { slug: "mh-hsc-12", name: "Maharashtra HSC Class 12" },
+  ];
+
+  it("matches any part of the name or slug, ignoring case, spaces and dashes", () => {
+    expect(searchExams(exams, "jee").map((e) => e.slug)).toEqual(["jee-mains"]);
+    expect(searchExams(exams, "mhtcet").map((e) => e.slug)).toEqual(["mht-cet"]);
+    expect(searchExams(exams, "class 12").map((e) => e.slug)).toEqual(["mh-hsc-12"]);
+  });
+
+  it("puts names that start with the search first", () => {
+    expect(searchExams(exams, "m").map((e) => e.slug)).toEqual(["mht-cet", "mh-hsc-12", "jee-mains"]);
+  });
+
+  it("returns nothing for an empty search", () => {
+    expect(searchExams(exams, "  ")).toEqual([]);
   });
 });

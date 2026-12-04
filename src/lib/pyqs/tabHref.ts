@@ -21,10 +21,15 @@ export function pyqsTabHref(input: { examSlug: string | null; stored: LastChapte
   return pyqsExamHref(examSlug);
 }
 
+/** The PYQs index, where a student with no exam picks one (2026-12-04). */
+export const PYQS_INDEX_HREF = "/questions";
+
 /**
  * The header's PYQs tab once the browser has read the remembered chapters:
  * the chapter, where the tab points at this exam's PYQs page; anything else
- * (no exam, an intl exam's bank) is left as it is.
+ * (an intl exam's bank) is left as it is. With no exam the new half goes to
+ * the exam picker on /questions (2026-12-04; it was the bare bank). Staff
+ * (teachers and admins) always get the bank: they build papers there.
  */
 export function pyqsTabFromNav(input: {
   bankHref: string;
@@ -33,9 +38,12 @@ export function pyqsTabFromNav(input: {
   /** The split (lib/pyqs/tabSplit): the old half keeps the filtered bank. */
   arm?: PyqsTabArm;
   browseHref?: string;
+  isStaff?: boolean;
 }): string {
   const { bankHref, examSlug, stored } = input;
-  if (!examSlug || bankHref !== pyqsExamHref(examSlug)) return bankHref;
+  if (input.isStaff && input.browseHref) return input.browseHref;
+  if (!examSlug) return input.arm === "new" ? PYQS_INDEX_HREF : bankHref;
+  if (bankHref !== pyqsExamHref(examSlug)) return bankHref;
   if (input.arm === "old" && input.browseHref) return input.browseHref;
   return pyqsTabHref({ examSlug, stored, fallback: bankHref });
 }

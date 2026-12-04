@@ -95,7 +95,7 @@ const REPEAT_LINE_FROM_SET: ReadonlySet<string> = new Set(REPEAT_LINE_FROM);
  *  the notes) or left for /browse; from a concept card or the topic's Drill all. */
 export const NOTES_DRILL_ACTIONS: ReadonlySet<string> = new Set(["open", "more", "close", "full_page"]);
 /** Where a PYQs tab tap went (lib/pyqs/tabSplit pyqsTabDestination). */
-export const PYQS_TAB_DESTINATIONS: ReadonlySet<string> = new Set(["browse", "exam", "chapter"]);
+export const PYQS_TAB_DESTINATIONS: ReadonlySet<string> = new Set(["browse", "exam", "chapter", "index"]);
 export const NOTES_DRILL_LINKS = ["concept", "topic"] as const;
 export type NotesDrillLink = (typeof NOTES_DRILL_LINKS)[number];
 const NOTES_DRILL_LINK_SET: ReadonlySet<string> = new Set(NOTES_DRILL_LINKS);

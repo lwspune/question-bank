@@ -75,11 +75,30 @@ describe("pyqsTabFromNav with the split", () => {
   });
 });
 
+describe("pyqsTabFromNav for a student with no exam, and for staff (2026-12-04)", () => {
+  const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
+  const browseHref = "/browse?examId=x";
+
+  it("sends the new half with no exam to the PYQs exam picker, the old half to the bank", () => {
+    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "new", browseHref: "/browse" })).toBe("/questions");
+    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "old", browseHref: "/browse" })).toBe("/browse");
+  });
+
+  it("always sends staff to the bank, whichever half, with or without an exam", () => {
+    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, arm: "new", browseHref, isStaff: true })).toBe(browseHref);
+    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "new", browseHref: "/browse", isStaff: true })).toBe("/browse");
+  });
+});
+
 describe("pyqsTabDestination: where a tap went, for the tap event", () => {
   it("names the bank, the exam page or a chapter", () => {
     expect(pyqsTabDestination("/browse?examId=x", "nda")).toBe("browse");
     expect(pyqsTabDestination("/browse", null)).toBe("browse");
     expect(pyqsTabDestination("/questions/nda", "nda")).toBe("exam");
     expect(pyqsTabDestination("/questions/nda/mathematics/probability", "nda")).toBe("chapter");
+  });
+
+  it("names the exam picker (/questions) apart from the bank", () => {
+    expect(pyqsTabDestination("/questions", null)).toBe("index");
   });
 });

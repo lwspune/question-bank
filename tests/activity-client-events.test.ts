@@ -820,6 +820,8 @@ describe("parseClientEvent - a PYQs tab tap (experiment pyqs-tab, 2026-12-04)", 
     const r = parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "exam", arm: "new" }, OLD_ID, NOW);
     expect(r.ok && r.value.metadata).toEqual({ surface: "pyqs_tab", to: "exam", arm: "old" });
     expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "home" }, OLD_ID, NOW).ok).toBe(false);
+    // The exam picker (/questions), where the new half with no exam goes (2026-12-04).
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "index" }, OLD_ID, NOW).ok).toBe(true);
     expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab" }, OLD_ID, NOW).ok).toBe(false);
   });
 });

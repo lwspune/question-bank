@@ -28,8 +28,9 @@ export function viewerTabArm(input: { loading: boolean; arm: PyqsTabArm | null }
 }
 
 /** Where a tap on the tab went, for its event. */
-export function pyqsTabDestination(href: string, examSlug: string | null): "browse" | "exam" | "chapter" {
+export function pyqsTabDestination(href: string, examSlug: string | null): "browse" | "exam" | "chapter" | "index" {
   const path = href.split("?")[0];
+  if (path === "/questions") return "index";
   if (examSlug && path === `/questions/${examSlug}`) return "exam";
   if (path.startsWith("/questions/")) return "chapter";
   return "browse";

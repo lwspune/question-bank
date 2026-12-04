@@ -7,7 +7,8 @@
  *    one list: that stage's exams by how many students AT THAT STAGE chose
  *    them. Without one, three lists (School · Class 11-12 · Graduate), each by
  *    every student's choices. An exam nobody chose still fills a short list,
- *    in the registry's order. Counts: get_exam_pick_counts (migration 0312).
+ *    in the registry's order. Without a stage the picker opens on the tab
+ *    most students chose. Counts: get_exam_pick_counts (migration 0312).
  *  - examMenu: the Exams side menu with the student's own exams first.
  *
  * Pure. Spec: tests/pyqs-personal.test.ts.
@@ -30,7 +31,7 @@ export function pickerChoices(input: {
   stage: Stage | null;
   counts: readonly PickCount[];
   exams: readonly PickerExam[];
-}): { tabs: PickerTab[] } {
+}): { tabs: PickerTab[]; openTier: ExamTier | null } {
   const total = new Map<string, number>();
   const atStage = new Map<string, number>();
   for (const c of input.counts) {
@@ -51,8 +52,17 @@ export function pickerChoices(input: {
       .slice(0, PICKER_SIZE);
 
   const tier = tierOfStage(input.stage);
-  if (tier) return { tabs: [{ tier, slugs: order(tier, atStage) }] };
-  return { tabs: TIER_ORDER.map((t) => ({ tier: t, slugs: order(t, null) })).filter((t) => t.slugs.length > 0) };
+  if (tier) return { tabs: [{ tier, slugs: order(tier, atStage) }], openTier: tier };
+  const tabs = TIER_ORDER.map((t) => ({ tier: t, slugs: order(t, null) })).filter((t) => t.slugs.length > 0);
+  // Open on the stage most students chose (the first tab on a tie or no counts).
+  const tierOf = new Map(input.exams.map((e) => [e.slug, e.tier]));
+  const byTier = new Map<ExamTier, number>();
+  for (const [slug, n] of total) {
+    const t = tierOf.get(slug);
+    if (t) byTier.set(t, (byTier.get(t) ?? 0) + n);
+  }
+  const openTier = tabs.reduce<ExamTier | null>((best, t) => (best === null || (byTier.get(t.tier) ?? 0) > (byTier.get(best) ?? 0) ? t.tier : best), null);
+  return { tabs, openTier };
 }
 
 export { examMenu, mineFirstItems, MY_EXAMS_GROUP, OTHER_EXAMS_GROUP, type MenuGroup } from "@/lib/pyqs/examMenu";

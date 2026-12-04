@@ -160,6 +160,13 @@ export async function listExamChapters(examSlug: string): Promise<ExamChapterInd
   return all.filter((r) => r.examSlug === examSlug.toLowerCase());
 }
 
+/** Every exam's chapters, every one with a question: the PYQs index's exam cards (2026-12-04). */
+export function listAllChapterRows(): Promise<ExamChapterIndexRow[]> {
+  return singleFlight("questions-all-chapters", loadAllChapterRows, {
+    rememberFailureMs: buildFailureMemoMs(),
+  });
+}
+
 /** The exams with at least one chapter, for the exam pages' static build. */
 export async function listExamsWithChapters(): Promise<string[]> {
   const all = await singleFlight("questions-all-chapters", loadAllChapterRows, {
