@@ -15,6 +15,8 @@ import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
+import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
+import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
 import type { VPageContext } from "./pageContext";
 import { GUIDE_CATALOG } from "@/lib/guide/guideCatalog";
@@ -225,7 +227,7 @@ function learnLine(): string {
  *  was no homework section). A page that changes what it does keeps its
  *  address, so update its line here in the same branch. */
 export const NAV_FACTS: readonly string[] = [
-  "/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover.",
+  `/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover. ${COMMON_TRAP_V_FACT}`,
   "/mock: real past papers as timed, auto-graded online tests.",
   "/questions: every chapter's question page, listed exam by exam and subject by subject. For JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025, each past-year question with a worked solution also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.",
   "/question-papers: whole board past papers (CBSE Class 12, Maharashtra HSC and SSC) with marks and answers.",
@@ -247,7 +249,7 @@ export const NAV_FACTS: readonly string[] = [
   `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
   "/saved: the questions a student saved to come back to (needs a free account).",
-  "/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account).",
+  `/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account). ${ANSWER_OR_SKIP_V_FACT}`,
   "/me/map: a student's mastery map, chapter by chapter (needs a free account).",
   "/me: a student's own home page: what to do next (needs a free account).",
   "Exam circles (2026-11-26: renamed from Exam rooms; call them circles): the round chat button at the bottom left of every page (signed-in students; V is the one at the bottom right), also in the account menu as Exam circles. One group chat per exam, and a student sees the circles for the exams on their profile, each with Join. A student picks a circle nickname when joining (other students never see their real name) and can change it from the circle's menu. Each circle gets three past questions a day, at 7 am, 1 pm and 7 pm (India time), the newest one pinned; earlier ones stay in the chat and can still be answered. After answering, the card says what share of students got it right (every answer to it on PYQ Vault: mocks, the bank, drill, circles) and, for a question that keeps coming back, how often it was asked in past papers. Then students' doubts and replies, and an Ask V button on a doubt that gets V's answer posted in the circle. A message asking for tips on a subject (\"Tips for maths\", \"how to get full marks in physics\") gets V's link to our tips post for that exam and subject straight away, when one exists. Any message can get a reaction: press and hold it (or tap its smiley) and pick one of six (thumbs up, heart, laughing, surprised, thank you, fire); one per student per message, tap it again to take it away, and students see how many gave each, not who. Phone numbers, emails, links and social media handles cannot be posted, and Report hides a message after 3 reports. For focused study the button can be hidden for 2 hours or until turned back on, from the circles list's menu or on /account; the circles stay open from the account menu. To see another exam's circle, add that exam on /account.",

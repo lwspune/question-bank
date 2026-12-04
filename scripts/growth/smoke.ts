@@ -413,6 +413,14 @@ async function main() {
         // Read by hand: drill answers with metadata.check (held/slipped) and drill completion within 2 hours.
         line = "by hand: scripts/drill/fix-checks-readout.sql";
         break;
+      case "answer-or-skip":
+        // Read by hand: who saw the card, Fix taps, and papers before vs after the first view.
+        line = "by hand: scripts/performance/answer-or-skip-readout.sql";
+        break;
+      case "common-trap":
+        // Read by hand: trap lines shown and whether those questions were fixed within 14 days.
+        line = "by hand: scripts/questions/common-trap-readout.sql";
+        break;
       case "practice-trial":
         // Read by hand: offers, activations and purchases after the 7-day trial (migration 0273).
         line = "by hand: scripts/billing/practice-trial-readout.sql";

@@ -9,6 +9,8 @@
  *     metadata.chose (a mock's answer_wrong row carries no `chose`, and the
  *     'question_practiced' twin of every bank pick is NOT counted, so nothing
  *     is counted twice).
+ * 0309 adds p_exclude_user: the common trap line asks "do OTHER students
+ * pick this?", so the student asking is left out of every count.
  * Fixtures are written on the test project and removed after. Service role, as
  * the page reads it. Skipped when env is missing.
  */
@@ -109,6 +111,20 @@ describe.skipIf(!HAS_ENV)("question_wrong_picks", () => {
     const got = new Map(((data ?? []) as { question_id: string; label: string; picks: number }[]).map((r) => [r.label, r.picks]));
     expect(got.has(key)).toBe(false);
     expect(Object.fromEntries(got)).toEqual(Object.fromEntries(expected));
+  });
+
+  it("leaves out the student named in p_exclude_user, and only that student", async () => {
+    const read = async (exclude?: string) => {
+      const args = exclude ? { p_question_ids: [questionId], p_exclude_user: exclude } : { p_question_ids: [questionId] };
+      const { data, error } = await admin.rpc("question_wrong_picks", args);
+      expect(error).toBeNull();
+      return new Map(((data ?? []) as { label: string; picks: number }[]).map((r) => [r.label, r.picks]));
+    };
+    const all = await read();
+    const without2 = await read(userId2);
+    // Student 2 picked wrong[0] and wrong[1]: each count drops by one.
+    expect(without2.get(wrong[0]) ?? 0).toBe((all.get(wrong[0]) ?? 0) - 1);
+    expect(without2.get(wrong[1]) ?? 0).toBe((all.get(wrong[1]) ?? 0) - 1);
   });
 
   it("is service-role only", async () => {

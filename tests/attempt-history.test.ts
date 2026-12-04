@@ -178,7 +178,7 @@ describe("the review filter", () => {
   const items = [{ verdict: 1 as const }, { verdict: -1 as const }, { verdict: 0 as const }, { verdict: 1 as const }];
 
   it("counts each filter", () => {
-    expect(reviewFilterCounts(items)).toEqual({ all: 4, wrong: 1, left: 1, right: 2 });
+    expect(reviewFilterCounts(items)).toEqual({ all: 4, wrong: 1, left: 1, right: 2, traps: 0 });
   });
 
   it("matches by verdict", () => {
@@ -186,6 +186,12 @@ describe("the review filter", () => {
     expect(items.filter((i) => matchesReviewFilter(i, "left"))).toHaveLength(1);
     expect(items.filter((i) => matchesReviewFilter(i, "right"))).toHaveLength(2);
     expect(items.filter((i) => matchesReviewFilter(i, "all"))).toHaveLength(4);
+  });
+
+  it("Traps: the wrong answers that picked the common trap (2026-12-03)", () => {
+    const withTraps = [{ verdict: -1 as const, trap: true }, { verdict: -1 as const }, { verdict: 1 as const }];
+    expect(reviewFilterCounts(withTraps).traps).toBe(1);
+    expect(withTraps.filter((i) => matchesReviewFilter(i, "traps"))).toHaveLength(1);
   });
 });
 

@@ -42,6 +42,7 @@ export const DRILL_FROM = [
   "score_plan", // "How to raise your score" on a full paper's result (2026-11-10, lib/mocks/scorePlan)
   "v_day", // V's "Your day" card, the first open of the day (2026-11-15, lib/chat/dayCard)
   "v_checkin", // V's "How's your study going?" after 4+ days away (2026-11-21, lib/chat/checkIn)
+  "answer_or_skip", // a chapter's Fix link in Answer or skip on /performance (2026-12-03, lib/performance/answerOrSkip)
 ] as const;
 
 /** The chapter line's tag on each page it sits on. */

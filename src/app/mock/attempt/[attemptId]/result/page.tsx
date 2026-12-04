@@ -24,6 +24,11 @@ import WhatsappOptIn from "./WhatsappOptIn";
 import PushOptIn from "@/components/push/PushOptIn";
 import Findings from "./Findings";
 import ScorePlanCard from "./ScorePlanCard";
+import GivenBackCard from "./GivenBackCard";
+import { readTraps } from "@/lib/questions/commonTrapServer";
+import { trapSummary } from "@/lib/questions/commonTrap";
+import TrapLine from "@/components/reveal/TrapLine";
+import { resultGivenBack, type ResultGivenBack } from "@/lib/performance/answerOrSkip";
 import { buildScorePlan, type ScorePlan } from "@/lib/mocks/scorePlan";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
 import ScoreCard from "./ScoreCard";
@@ -110,9 +115,46 @@ export default async function MockResultPage(props: { params: Promise<Params> })
   // Past the gate → a mobile is on file. Load any existing feedback (to render
   // the widget vs a filled state) and decide whether to offer the WhatsApp opt-in.
   const feedback = await getMockFeedback(db, params.attemptId);
-  const { report, plan } = await loadFindings(params.attemptId, mock.slug);
+  const flaggedIds = res.review!.items.filter((i) => i.isFlagged).map((i) => i.questionId);
+  const { report, plan, givenBack } = await loadFindings(params.attemptId, mock.slug, flaggedIds);
   // An intl paper's result links to intl's own progress page (2026-11-15).
   const progressHref = progressPathFor(planSiteForPath(`/mock/${mock.slug}`));
+  if (givenBack) {
+    const seen = surfaceViewedEvent(user.id, "answer_or_skip", new Date(), params.attemptId);
+    await logActivityOnce(db, user.id, {
+      ...seen,
+      dedupeKey: `${seen.dedupeKey}:result:${params.attemptId}`,
+      metadata: { ...seen.metadata, action: "shown", where: "result", tryMore: givenBack.tryMore ? 1 : 0, flagged: givenBack.flagged ? 1 : 0 },
+    });
+  }
+  // The common trap in the review (2026-12-03, lib/questions/commonTrap): which
+  // wrong picks chose the option most OTHER students who miss that question
+  // pick. One service-role read of counts; a failure shows no trap.
+  const wrongPicks = res.review!.items.filter((i) => i.verdict === -1 && i.format === "mcq" && i.selectedLabel && !i.grace);
+  const traps = wrongPicks.length
+    ? await readTraps(createSupabaseAdminClient(), wrongPicks.map((i) => i.questionId), user.id).catch((e: unknown) => {
+        console.error("mock review common trap read failed", e instanceof Error ? e.message : e);
+        return new Map<string, string>();
+      })
+    : new Map<string, string>();
+  for (const i of wrongPicks) if (traps.get(i.questionId) === i.selectedLabel) i.trap = true;
+  const trapCount = wrongPicks.filter((i) => i.trap).length;
+  const trapLine = trapSummary(trapCount, res.review!.items.filter((i) => i.verdict === -1).length);
+  if (trapCount > 0) {
+    const seen = surfaceViewedEvent(user.id, "common_trap", new Date(), params.attemptId);
+    await logActivityOnce(db, user.id, {
+      ...seen,
+      dedupeKey: `${seen.dedupeKey}:mock_review:${params.attemptId}`,
+      metadata: { ...seen.metadata, action: "shown", from: "mock_review", count: trapCount },
+    });
+  }
+  // "See where you earn and lose marks" opens the subject on /performance; intl has none.
+  const givenBackHref =
+    givenBack && progressHref === "/performance"
+      ? givenBack.tryMore
+        ? `/performance?${new URLSearchParams({ exam: givenBack.tryMore.exam, subject: givenBack.tryMore.subject })}`
+        : "/performance"
+      : null;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const multiSection = mock.sections.length > 1;
   // The headline is about what they ATTEMPTED (lib/mocks/resultHeadline.ts).
@@ -197,6 +239,7 @@ export default async function MockResultPage(props: { params: Promise<Params> })
         ) : (
           report && <Findings report={report} progressHref={progressHref} />
         )}
+        {givenBack && <GivenBackCard data={givenBack} progressHref={givenBackHref} />}
 
         {together && <TogetherCard state={together} />}
 
@@ -230,7 +273,14 @@ export default async function MockResultPage(props: { params: Promise<Params> })
         )}
 
         <h2 className="mt-8 text-lg font-semibold">Review your answers</h2>
-        <ReviewFilterShell items={res.review!.items.map((i) => ({ position: i.position, verdict: i.verdict, partial: i.partial }))}>
+        {trapLine && (
+          <div className="mt-2">
+            <TrapLine text={trapLine} />
+          </div>
+        )}
+        <ReviewFilterShell
+          items={res.review!.items.map((i) => ({ position: i.position, verdict: i.verdict, partial: i.partial, trap: i.trap }))}
+        >
           <QuestionLangDefaultProvider value={examDefaultLang(getExamByName(mock.examName))}>
             <AttemptReviewList
               items={res.review!.items}
@@ -263,10 +313,16 @@ export default async function MockResultPage(props: { params: Promise<Params> })
  * QUESTION; it never says anything about a person, which is the line the
  * engagement gate draws. Best-effort like the rest of this loader.
  */
-async function loadFindings(attemptId: string, mockSlug: string): Promise<{ report: MockReport | null; plan: ScorePlan | null }> {
+async function loadFindings(
+  attemptId: string,
+  mockSlug: string,
+  flaggedIds: readonly string[]
+): Promise<{ report: MockReport | null; plan: ScorePlan | null; givenBack: ResultGivenBack | null }> {
   try {
     const payload = await getOwnPerformance();
-    if (!payload) return { report: null, plan: null };
+    if (!payload) return { report: null, plan: null, givenBack: null };
+    // "Marks you gave back" (2026-12-03, lib/performance/answerOrSkip): penalty papers only.
+    const givenBack = resultGivenBack(payload, attemptId, flaggedIds);
     const mine = payload.facts.filter((f) => f.a === attemptId).map((f) => f.q);
     const admin = createSupabaseAdminClient();
     const peer = await readPeerAccuracy(admin, mine).catch(() => new Map());
@@ -281,9 +337,9 @@ async function loadFindings(attemptId: string, mockSlug: string): Promise<{ repo
     } catch (e) {
       console.error("mock result score plan failed", e);
     }
-    return { report, plan };
+    return { report, plan, givenBack };
   } catch (e) {
     console.error("mock result findings failed", e);
-    return { report: null, plan: null };
+    return { report: null, plan: null, givenBack: null };
   }
 }

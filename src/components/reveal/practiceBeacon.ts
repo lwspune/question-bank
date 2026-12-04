@@ -12,6 +12,8 @@ import { crowdMessage, type CrowdTier } from "@/lib/celebrate/crowd";
 import { celebrateInTurn, type VMessage } from "@/components/celebrate/celebrate";
 import { invalidatePulse } from "@/lib/viewer/usePulse";
 import { showMoment } from "./momentStore";
+import { showTrap } from "./trapStore";
+import { parseTrap } from "@/lib/questions/commonTrap";
 import { parseMoment } from "@/lib/questions/teachingMoment";
 import { noteStudyQuestion } from "@/lib/studyTime/clientStore";
 
@@ -123,7 +125,10 @@ function send(json: string, useBeacon: boolean): void {
       .then(async (res) => {
         // 204 is the normal reply; only a 200 carries a milestone.
         if (res.status !== 200) return;
-        const reply = (await res.json()) as { milestone?: unknown; crowd?: unknown; moment?: unknown };
+        const reply = (await res.json()) as { milestone?: unknown; crowd?: unknown; moment?: unknown; trap?: unknown };
+        // The common trap (lib/questions/commonTrap): a fact line beside the moment.
+        const trap = parseTrap(reply.trap);
+        if (trap) showTrap(trap);
         // The one line under the answer (lib/questions/teachingMoment).
         const moment = parseMoment(reply.moment);
         if (moment) showMoment(moment);

@@ -134,6 +134,9 @@ import {
   NOTES_VISUALS_OPENERS_KEEP,
   NOTES_VISUALS_PRACTISE_PCT,
   FIX_CHECKS_ANSWERED_MIN,
+  ANSWER_OR_SKIP_WRONG_DROP_POINTS,
+  COMMON_TRAP_FIXED_BASELINE_PCT,
+  COMMON_TRAP_KEEP_POINTS,
   FIX_CHECKS_COMPLETION_BASELINE_PCT,
   FIX_CHECKS_COMPLETION_DROP_POINTS,
   PARTNER_COURSE_TAPPERS_KEEP,
@@ -1084,6 +1087,22 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/drill/fix-checks-readout.sql:
             keep check-backs if {FIX_CHECKS_ANSWERED_MIN}+ are answered and drill completion stays within{" "}
             {FIX_CHECKS_COMPLETION_DROP_POINTS} points of {FIX_CHECKS_COMPLETION_BASELINE_PCT}%.
+          </p>
+        );
+      case "answer-or-skip":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/performance/answer-or-skip-readout.sql:
+            keep it if students who saw it cut wrong answers per answered question {ANSWER_OR_SKIP_WRONG_DROP_POINTS}+ points
+            more than students who never saw it, with their score share holding up.
+          </p>
+        );
+      case "common-trap":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/questions/common-trap-readout.sql:
+            keep the line if wrong answers that picked the trap get fixed within 14 days {COMMON_TRAP_KEEP_POINTS}+ points more
+            often than before ({COMMON_TRAP_FIXED_BASELINE_PCT}%).
           </p>
         );
       case "practice-trial":

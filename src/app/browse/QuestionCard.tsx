@@ -43,6 +43,7 @@ import RevealLockedLink from "@/components/reveal/RevealLockedLink";
 import { RevealDailyLink, RevealDailyPrompt } from "@/components/reveal/RevealDailyLimit";
 import RepeatLineView from "@/components/question/RepeatLineView";
 import MomentLine from "@/components/reveal/MomentLine";
+import BankTrapLine from "@/components/reveal/BankTrapLine";
 import BackFromNotesLine from "@/components/reveal/BackFromNotesLine";
 import { dismissMoment } from "@/components/reveal/momentStore";
 import { clearBackTrip, readBackTrip, saveBackTrip } from "@/components/reveal/backToQuestionStore";
@@ -693,6 +694,10 @@ export default function QuestionCard({
                 correct={picked ? correctLabels.includes(picked) : null}
               />
             )}
+
+            {/* The common trap (lib/questions/commonTrap): after a wrong bank answer
+                that picked the option most other students who miss it pick. */}
+            {surface === "bank" && revealed && <BankTrapLine questionId={question.id} />}
 
             {/* The one line under a bank answer (lib/questions/teachingMoment):
                 at most one teaching moment, chosen by the practice route. */}

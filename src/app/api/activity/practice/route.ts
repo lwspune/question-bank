@@ -51,12 +51,20 @@
  * Fix nudge ("5 wrong today", 2026-10-05) was retired here: a wrong answer
  * already goes to Fix your mistakes.
  *
+ * THE COMMON TRAP (2026-12-03, lib/questions/commonTrap): the same card may
+ * also carry `trap` when the option picked is the one most OTHER students who
+ * miss the question pick. A fact about the question, not an offer, so it sits
+ * beside the one line rather than competing with it.
+ *
  * Otherwise responses stay terse (204/400/401): from sendBeacon nothing reads
  * the body.
  */
 import { readStuckOffer } from "@/lib/questions/stuckOfferServer";
 import { readPriorMiss } from "@/lib/questions/sameMistakeServer";
 import { pickMoment, sameMistakeFor, type PriorMiss } from "@/lib/questions/teachingMoment";
+import { readTraps } from "@/lib/questions/commonTrapServer";
+import type { TrapHit } from "@/lib/questions/commonTrap";
+import { surfaceViewedEvent } from "@/lib/activity/views";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -182,7 +190,7 @@ export async function POST(request: NextRequest) {
     // The stuck offer (2026-11-10, lib/questions/stuckOffer): 3 of the last 4 on a subtopic wrong,
     // on the answer that makes it true. Read only when Same mistake again has not taken the line.
     const stuckFor = sameMistake ? undefined : lineFor;
-    const [milestone, tiers, stuck] = await Promise.all([
+    const [milestone, tiers, stuck, traps] = await Promise.all([
       awardAnsweredMilestone(db, user.id),
       right.length > 0 ? crowdTiers(right) : Promise.resolve(new Map()),
       stuckFor
@@ -191,15 +199,32 @@ export async function POST(request: NextRequest) {
             return null;
           })
         : Promise.resolve(null),
+      // The common trap: other students' picks only (the asker is left out).
+      lineFor && lineVerdict?.chose
+        ? readTraps(createSupabaseAdminClient(), [lineFor], user.id).catch((e) => {
+            console.error("common trap read failed", e);
+            return new Map<string, string>();
+          })
+        : Promise.resolve(new Map<string, string>()),
     ]);
     const crowd = topTier(tiers);
     const moment = pickMoment({ sameMistake, stuck });
-    if (milestone !== null || crowd !== null || moment !== null) {
+    const trapLabel = lineFor ? traps.get(lineFor) : undefined;
+    const trap: TrapHit | null =
+      lineFor && trapLabel && trapLabel === lineVerdict?.chose ? { questionId: lineFor, label: trapLabel } : null;
+    if (trap) {
+      const seen = surfaceViewedEvent(user.id, "common_trap", now, trap.questionId);
+      await logActivityBatchOnce(db, user.id, [
+        { ...seen, dedupeKey: `${seen.dedupeKey}:${trap.questionId}`, metadata: { ...seen.metadata, action: "shown", from: "bank", questionId: trap.questionId } },
+      ]);
+    }
+    if (milestone !== null || crowd !== null || moment !== null || trap !== null) {
       return NextResponse.json(
         {
           ...(milestone !== null ? { milestone } : {}),
           ...(crowd !== null ? { crowd } : {}),
           ...(moment !== null ? { moment } : {}),
+          ...(trap !== null ? { trap } : {}),
         },
         { status: 200 }
       );

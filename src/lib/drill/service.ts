@@ -11,6 +11,7 @@ import { loadRepeatLinesSafe } from "@/lib/questions/repeatQuery";
 import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { logActivity, logActivityOnce } from "@/lib/activity/service";
+import { surfaceViewedEvent } from "@/lib/activity/views";
 import { selfMarkDedupeKey, type SelfMark } from "@/lib/questions/selfMark";
 import { regradeAttempt, MockError } from "@/lib/mocks/service";
 import { getOnboardingState } from "@/lib/profile/service";
@@ -20,6 +21,7 @@ import { getExamIdMap } from "@/lib/exam/examIdMap";
 import { loadFocus } from "@/lib/me/focusServer";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { composeDailySet, fillUnseen, loadOwnPool } from "./compose";
+import { readTraps } from "@/lib/questions/commonTrapServer";
 import { ageText, checkBacksDue, MAX_CHECKS_IN_FILL, type CheckBack } from "./recheck";
 import { onSite } from "@/lib/sites/siteScope";
 import { fixedCount, questionState, scopeToAttempt, scopeToChapter, scopeToExam, selectDrill, DRILL_SIZE, type DrillEvent, type DueQuestion, type QuestionState } from "./select";
@@ -314,6 +316,8 @@ export type AnswerOutcome = DrillVerdict & {
   crowd: CrowdTier | null;
   /** THIS answer earned a Vault Point (migration 0245): "next" for a pass holder, whose points lower their next pass. */
   vaultPoint: "pass" | "next" | null;
+  /** The common trap's option when a wrong pick chose it (lib/questions/commonTrap), else null. */
+  trap: string | null;
 };
 
 /** The ladder total, alongside the due pool, for the pulse (2026-10-04). Same
@@ -432,19 +436,39 @@ export async function recordDrillAnswer(
   // student's own word, so it moves the drill but pays nothing. Not on intl,
   // whose passes take no discount.
   const pays = kind === "answer_correct" && picked && !opts.intl;
-  const [readBack, milestone, tiers, earned] = await Promise.all([
+  // The common trap (2026-12-03): a wrong PICK that chose the option most other
+  // students who miss this question pick. Best effort: a failed read shows no line.
+  const chose = typeof answer === "string" ? answer.toUpperCase() : null;
+  const [readBack, milestone, tiers, earned, trap] = await Promise.all([
     readProgress(db, userId, questionId, kind, verdict.correct, now, stateBefore),
     awardAnsweredMilestone(db, userId),
     verdict.correct && picked ? crowdTiers([questionId]) : Promise.resolve(new Map<string, CrowdTier>()),
     pays
       ? awardFixPoints(createSupabaseAdminClient(), { userId, questionIds: [questionId], source: "drill", now })
       : Promise.resolve([] as string[]),
+    !verdict.correct && chose
+      ? readTraps(createSupabaseAdminClient(), [questionId], userId)
+          .then((m) => (m.get(questionId) === chose ? chose : null))
+          .catch((e: unknown) => {
+            console.error("drill common trap read failed", e instanceof Error ? e.message : e);
+            return null;
+          })
+      : Promise.resolve(null),
   ]);
+  if (trap) {
+    const seen = surfaceViewedEvent(userId, "common_trap", now, questionId);
+    await logActivityOnce(db, userId, {
+      ...seen,
+      dedupeKey: `${seen.dedupeKey}:${questionId}`,
+      metadata: { ...seen.metadata, action: "shown", from: "drill", questionId },
+    });
+  }
 
   return {
     ...verdict,
     recorded: true,
     ...readBack,
+    trap,
     milestone,
     crowd: tiers.get(questionId) ?? null,
     // A pass holder's point still counts toward their next pass, but "1% off

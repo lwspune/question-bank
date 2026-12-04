@@ -69,6 +69,7 @@ describe("EXPERIMENTS", () => {
     expect(readouts).toEqual([
       "answer-limit",
       "answer-limit-copy",
+      "answer-or-skip",
       "blog-posts",
       "board-path",
       "box-buy",
@@ -79,6 +80,7 @@ describe("EXPERIMENTS", () => {
       "checkout-followup",
       "checkout-return",
       "clat",
+      "common-trap",
       "download-pass",
       "ebook-store",
       "email-cap",
