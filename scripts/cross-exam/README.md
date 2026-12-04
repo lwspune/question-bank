@@ -454,3 +454,121 @@ agents (owner). Not run: SSC X Disaster Management and Towards Green Energy.
 PUBLIC Biology questions (53%) now have a twin, 53 of them exact (37 with Class 9 alone). The
 Classes 10-12 books are pitched above NDA: most of their pairs are one fact inside a longer
 answer, so similar outnumbers exact.
+
+### JEE Mains against the State Board (plans `pairs/jee-{maths,physics,chemistry}-sb.json`, 2026-12-03 to 12-04)
+
+JEE Mains Mathematics, Physics and Chemistry against MH State Board Class 11 and HSC Class 12,
+matched by chapter name (each plan's note says which board chapter rides with which JEE chapter,
+and why: no rulings spine covers JEE Physics or Chemistry, and the Maths rulings name topics the
+bank no longer has). Read by the main session alone, one pass, no agents (owner, 2026-12-03);
+order Maths, Physics, Chemistry. On a board page the line reads "Asked in JEE Mains" with the
+paper's day and shift, and "See it" opens the panel, one tab per exam.
+
+**Calls made while settling JEE** (on top of section D):
+- **JEE is mostly similar, by design.** A JEE question is a board question's idea under a new
+  setting, a list to match or two statements to judge, so exact is rare (24 pairs in all three
+  subjects) and numbers needs the same steps on other data.
+- **A group of JEE questions on one idea links one or two board items, never the whole chapter.**
+  Ten JEE questions on spin only magnetic moments get the two board questions that teach it, not
+  every board question that mentions unpaired electrons.
+- **A reverse ask is similar.** The board names the amide that gives ethanamine; JEE names the
+  product of propanamide: same reaction, the other way round.
+- **A multi-part board item is similar,** unless its printed part is the JEE question with other
+  numbers (section D's rule), as in the AgCl counts for cobalt ammine chlorides.
+- **Two-statement and match-the-list questions** pair on the idea the statements test; the board
+  has no such format, so they are never exact.
+
+#### Mathematics
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `jee-maths-application-of-derivatives-2026-12-03` | Application of Derivatives | HSC XII Application of Derivatives | 39 (1 exact, 6 numbers, 32 similar) | 23 | 32 (5 exact or numbers) |
+| `jee-maths-binomial-theorem-2026-12-03` | Binomial Theorem | SB XI Binomial Theorem | 127 (0 exact, 74 numbers, 53 similar) | 45 | 44 (10 exact or numbers) |
+| `jee-maths-complex-2026-12-03` | Complex Numbers, Quadratic Equations | SB XI Complex Numbers | 30 (1 exact, 0 numbers, 29 similar) | 20 | 20 (1 exact or numbers) |
+| `jee-maths-conics-2026-12-03` | Conic Sections | SB XI Circle, SB XI Conic Sections | 111 (0 exact, 16 numbers, 95 similar) | 55 | 69 (9 exact or numbers) |
+| `jee-maths-definite-integration-2026-12-03` | Definite Integration, Application of Integrals | HSC XII Definite Integration, HSC XII Application of Definite Integration | 65 (1 exact, 16 numbers, 48 similar) | 37 | 46 (14 exact or numbers) |
+| `jee-maths-differential-equations-2026-12-03` | Differential Equations | HSC XII Differential Equations | 68 (0 exact, 21 numbers, 47 similar) | 46 | 48 (14 exact or numbers) |
+| `jee-maths-functions-2026-12-03` | Relations and Functions | SB XI Sets and Relations, SB XI Functions | 42 (0 exact, 2 numbers, 40 similar) | 29 | 35 (2 exact or numbers) |
+| `jee-maths-indefinite-integration-2026-12-03` | Indefinite Integration | HSC XII Indefinite Integration | 18 (0 exact, 1 numbers, 17 similar) | 17 | 11 (1 exact or numbers) |
+| `jee-maths-limits-differentiation-2026-12-03` | Limits and Continuity, Differentiation | SB XI Limits, SB XI Continuity, SB XI Differentiation, HSC XII Differentiation | 58 (0 exact, 10 numbers, 48 similar) | 29 | 34 (8 exact or numbers) |
+| `jee-maths-lines-2026-12-03` | Straight Lines | SB XI Straight Line, HSC XII Pair of Straight Lines | 41 (0 exact, 9 numbers, 32 similar) | 25 | 25 (6 exact or numbers) |
+| `jee-maths-matrices-2026-12-03` | Matrices, Determinants | SB XI Determinants and Matrices, HSC XII Matrices | 59 (1 exact, 1 numbers, 57 similar) | 51 | 24 (2 exact or numbers) |
+| `jee-maths-permutation-combination-2026-12-03` | Permutations and Combinations | SB XI Permutations and Combination | 73 (0 exact, 19 numbers, 54 similar) | 39 | 52 (12 exact or numbers) |
+| `jee-maths-probability-2026-12-03` | Probability | SB XI Probability, HSC XII Probability Distributions, HSC XII Binomial Distribution | 102 (0 exact, 16 numbers, 86 similar) | 46 | 69 (13 exact or numbers) |
+| `jee-maths-reasoning-2026-12-03` | Mathematical Reasoning | HSC XII Mathematical Logic | 69 (1 exact, 3 numbers, 65 similar) | 19 | 43 (3 exact or numbers) |
+| `jee-maths-sequence-series-2026-12-03` | Sequences and Series | SB XI Sequences and Series | 79 (1 exact, 2 numbers, 76 similar) | 37 | 41 (3 exact or numbers) |
+| `jee-maths-statistics-2026-12-03` | Statistics | SB XI Measures of Dispersion | 62 (0 exact, 26 numbers, 36 similar) | 14 | 59 (23 exact or numbers) |
+| `jee-maths-trigonometry-2026-12-03` | Trigonometric Identities, Trigonometric Equations, Inverse Trigonometric Functions, Properties of Triangle, Height & Distance | SB XI Angle and its Measurement, SB XI Trigonometry - I, SB XI Trigonometry - II, HSC XII Trigonometric Functions | 108 (2 exact, 12 numbers, 94 similar) | 70 | 72 (11 exact or numbers) |
+| `jee-maths-vectors-3d-2026-12-03` | Vector Algebra, Three Dimensional Geometry | HSC XII Vectors, HSC XII Line and Planes | 218 (0 exact, 64 numbers, 154 similar) | 72 | 168 (39 exact or numbers) |
+
+**JEE Mathematics, all 18 runs (2026-12-03):** 1,369 pairs (8 exact, 298 numbers, 1,063 similar)
+linking 674 board questions to 892 of the 3,565 JEE Maths questions read (25%); 176 (5%) were
+asked as a board question, exact or with new numbers. Quadratic Equations has no board chapter
+of its own and rides with XI Complex Numbers (see the plan's note).
+
+#### Physics
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `jee-physics-current-2026-12-03` | Current Electricity | SB XI Electric Current Through Conductors, HSC XII Current Electricity | 131 (1 exact, 9 numbers, 121 similar) | 43 | 87 (10 exact or numbers) |
+| `jee-physics-electrostatics-2026-12-03` | Electrostatics | SB XI Electrostatics, HSC XII Electrostatics | 126 (1 exact, 13 numbers, 112 similar) | 58 | 91 (14 exact or numbers) |
+| `jee-physics-em-waves-2026-12-03` | Electromagnetic Waves, Communication Systems | SB XI Electromagnetic Waves and Communication System | 100 (0 exact, 21 numbers, 79 similar) | 32 | 68 (12 exact or numbers) |
+| `jee-physics-emi-ac-2026-12-03` | Electromagnetic Induction, Alternating Current | HSC XII Electromagnetic Induction, HSC XII AC Circuits | 190 (2 exact, 8 numbers, 180 similar) | 69 | 116 (9 exact or numbers) |
+| `jee-physics-fluids-2026-12-03` | Mechanical Properties of Fluids | HSC XII Mechanical Properties of Fluids | 80 (0 exact, 15 numbers, 65 similar) | 22 | 79 (15 exact or numbers) |
+| `jee-physics-gravitation-2026-12-03` | Gravitation | SB XI Gravitation | 97 (0 exact, 15 numbers, 82 similar) | 29 | 92 (15 exact or numbers) |
+| `jee-physics-heat-2026-12-03` | Thermal Properties of Matter, Kinetic Theory, Thermodynamics | SB XI Thermal Properties of Matter, HSC XII Kinetic Theory of Gases and Radiation, HSC XII Thermodynamics | 113 (2 exact, 15 numbers, 96 similar) | 36 | 106 (17 exact or numbers) |
+| `jee-physics-laws-of-motion-2026-12-03` | Laws of Motion, Work, Energy and Power | SB XI Laws of Motion | 119 (0 exact, 12 numbers, 107 similar) | 32 | 105 (7 exact or numbers) |
+| `jee-physics-magnetism-2026-12-03` | Moving Charges and Magnetism, Magnetism and Matter | SB XI Magnetism, HSC XII Magnetic Fields due to Electric Current, HSC XII Magnetic Materials | 187 (1 exact, 11 numbers, 175 similar) | 68 | 115 (7 exact or numbers) |
+| `jee-physics-modern-2026-12-04` | Dual Nature of Radiation and Matter, Atoms, Nuclei | HSC XII Dual Nature of Radiation and Matter, HSC XII Structure of Atoms and Nuclei | 285 (0 exact, 26 numbers, 259 similar) | 107 | 187 (19 exact or numbers) |
+| `jee-physics-optics-2026-12-04` | Ray Optics, Wave Optics | SB XI Optics, HSC XII Wave Optics | 230 (0 exact, 20 numbers, 210 similar) | 104 | 145 (13 exact or numbers) |
+| `jee-physics-oscillations-2026-12-03` | Oscillations | HSC XII Oscillations | 87 (1 exact, 15 numbers, 71 similar) | 44 | 67 (12 exact or numbers) |
+| `jee-physics-rotation-2026-12-03` | System of Particles and Rotational Motion | HSC XII Rotational Dynamics | 85 (0 exact, 2 numbers, 83 similar) | 25 | 69 (2 exact or numbers) |
+| `jee-physics-semiconductors-2026-12-04` | Semiconductor Electronics | SB XI Semiconductors, HSC XII Semiconductor Devices | 158 (0 exact, 0 numbers, 158 similar) | 49 | 85 (0 exact or numbers) |
+| `jee-physics-solids-2026-12-03` | Mechanical Properties of Solids | SB XI Mechanical Properties of Solids | 65 (0 exact, 11 numbers, 54 similar) | 16 | 57 (11 exact or numbers) |
+| `jee-physics-units-kinematics-2026-12-03` | Units and Measurements, Motion in a Straight Line, Motion in a Plane | SB XI Units and Measurements, SB XI Mathematical Methods, SB XI Motion in a Plane | 204 (0 exact, 28 numbers, 176 similar) | 59 | 173 (26 exact or numbers) |
+| `jee-physics-waves-2026-12-03` | Waves | SB XI Sound, HSC XII Superposition of Waves | 82 (0 exact, 23 numbers, 59 similar) | 42 | 64 (19 exact or numbers) |
+
+**JEE Physics, all 17 runs (2026-12-03):** 2,339 pairs (8 exact, 244 numbers, 2,087 similar)
+linking 835 board questions to 1,706 of the 3,482 JEE Physics questions read (49%); 208 (6%)
+were asked as a board question, exact or with new numbers. Gaps: JEE's banking and circular
+motion questions are taught in XII Rotational Dynamics, not XI Laws of Motion; XI centre of
+mass was not cross-mapped; galvanometer conversion has no board pair; the board has no RC
+circuits.
+
+#### Chemistry
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `jee-chemistry-alcohols-2026-12-04` | Alcohols, Phenols and Ethers | HSC XII Alcohols, Phenols and Ethers | 95 (0 exact, 0 numbers, 95 similar) | 32 | 56 (0 exact or numbers) |
+| `jee-chemistry-amines-2026-12-04` | Amines | HSC XII Amines | 173 (0 exact, 0 numbers, 173 similar) | 34 | 91 (0 exact or numbers) |
+| `jee-chemistry-atom-2026-12-04` | Structure of Atom | SB XI Structure of Atom | 95 (0 exact, 2 numbers, 93 similar) | 34 | 77 (2 exact or numbers) |
+| `jee-chemistry-basic-concepts-2026-12-04` | Some Basic Concepts of Chemistry | SB XI Some Basic Concepts of Chemistry, SB XI Introduction to Analytical Chemistry, SB XI Redox Reactions | 193 (3 exact, 19 numbers, 171 similar) | 75 | 103 (16 exact or numbers) |
+| `jee-chemistry-biomolecules-polymers-2026-12-04` | Biomolecules, Polymers | HSC XII Biomolecules, HSC XII Introduction to Polymer Chemistry | 229 (0 exact, 1 numbers, 228 similar) | 57 | 144 (1 exact or numbers) |
+| `jee-chemistry-bonding-2026-12-04` | Chemical Bonding and Molecular Structure | SB XI Chemical Bonding | 155 (0 exact, 0 numbers, 155 similar) | 39 | 90 (0 exact or numbers) |
+| `jee-chemistry-carbonyl-2026-12-04` | Aldehydes, Ketones and Carboxylic Acids | HSC XII Aldehydes, Ketones and Carboxylic Acids | 121 (0 exact, 0 numbers, 121 similar) | 35 | 68 (0 exact or numbers) |
+| `jee-chemistry-coordination-2026-12-04` | Coordination Compounds | HSC XII Coordination Compounds | 315 (0 exact, 3 numbers, 312 similar) | 40 | 179 (3 exact or numbers) |
+| `jee-chemistry-d-block-2026-12-04` | The d- and f-Block Elements, General Principles and Processes of Isolation of Elements | HSC XII Transition and Inner Transition Elements | 329 (1 exact, 3 numbers, 325 similar) | 51 | 197 (2 exact or numbers) |
+| `jee-chemistry-electrochemistry-2026-12-04` | Electrochemistry | HSC XII Electrochemistry | 209 (0 exact, 15 numbers, 194 similar) | 49 | 118 (9 exact or numbers) |
+| `jee-chemistry-equilibrium-2026-12-04` | Equilibrium | SB XI Chemical Equilibrium, HSC XII Ionic Equilibria | 193 (0 exact, 3 numbers, 190 similar) | 39 | 110 (2 exact or numbers) |
+| `jee-chemistry-everyday-environment-2026-12-04` | Chemistry in Everyday Life, Environmental Chemistry | SB XI Chemistry in Everyday Life, HSC XII Green Chemistry and Nanochemistry | 50 (1 exact, 0 numbers, 49 similar) | 17 | 28 (1 exact or numbers) |
+| `jee-chemistry-halogen-2026-12-04` | Haloalkanes and Haloarenes | HSC XII Halogen Derivatives | 130 (0 exact, 1 numbers, 129 similar) | 36 | 67 (1 exact or numbers) |
+| `jee-chemistry-hydrocarbons-2026-12-04` | Hydrocarbons | SB XI Hydrocarbons | 100 (0 exact, 0 numbers, 100 similar) | 20 | 69 (0 exact or numbers) |
+| `jee-chemistry-kinetics-2026-12-04` | Chemical Kinetics | HSC XII Chemical Kinetics | 224 (1 exact, 13 numbers, 210 similar) | 39 | 126 (13 exact or numbers) |
+| `jee-chemistry-organic-basics-2026-12-04` | Organic Chemistry - Some Basic Principles and Techniques, Organic Reaction Mechanisms | SB XI Basic Principles of Organic Chemistry, SB XI Some Analytical Techniques | 251 (1 exact, 0 numbers, 250 similar) | 42 | 132 (1 exact or numbers) |
+| `jee-chemistry-p-block-2026-12-04` | The p-Block Elements | SB XI Elements of Group 13, 14 and 15, HSC XII Elements of Groups 16, 17 and 18 | 263 (0 exact, 0 numbers, 263 similar) | 51 | 177 (0 exact or numbers) |
+| `jee-chemistry-periodic-2026-12-04` | Classification of Elements and Periodicity | SB XI Modern Periodic Table | 147 (0 exact, 0 numbers, 147 similar) | 34 | 88 (0 exact or numbers) |
+| `jee-chemistry-s-block-2026-12-04` | The s-Block Elements, Hydrogen | SB XI Elements of Group 1 and 2 | 113 (0 exact, 1 numbers, 112 similar) | 27 | 79 (1 exact or numbers) |
+| `jee-chemistry-solid-state-2026-12-04` | Solid State | HSC XII Solid State | 54 (1 exact, 6 numbers, 47 similar) | 28 | 33 (5 exact or numbers) |
+| `jee-chemistry-solutions-2026-12-04` | Solutions | HSC XII Solutions | 210 (0 exact, 12 numbers, 198 similar) | 38 | 109 (8 exact or numbers) |
+| `jee-chemistry-surface-2026-12-04` | Surface Chemistry | SB XI Adsorption and Colloids | 114 (0 exact, 0 numbers, 114 similar) | 24 | 63 (0 exact or numbers) |
+| `jee-chemistry-thermodynamics-2026-12-04` | Chemical Thermodynamics | HSC XII Chemical Thermodynamics | 187 (0 exact, 15 numbers, 172 similar) | 50 | 104 (10 exact or numbers) |
+
+**JEE Chemistry, all 23 runs (2026-12-04):** 3,950 pairs (8 exact, 94 numbers, 3,848 similar)
+linking 891 board questions to 2,308 of the 3,455 JEE Chemistry questions read (67%); 75 (2%)
+were asked as a board question, exact or with new numbers. Chemistry reaches most JEE questions
+but almost none firmly: the board asks a reaction or a reason in words, JEE asks the same idea as
+an order to arrange or a list to match. Gaps: JEE Hydrogen and Isolation of Elements have no
+board chapter (read in the s-block and d-block runs); XI States of Matter and XI Nuclear
+Chemistry have no JEE chapter; JEE Environmental Chemistry (smog, ozone, BOD) has no board
+counterpart at all, so that run pairs only drugs, detergents and green chemistry; the
+quantitative estimations (Carius, Dumas, Kjeldahl) and Lassaigne's tests are not in the books.
