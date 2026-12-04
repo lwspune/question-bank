@@ -58,6 +58,7 @@ import { chapterOverviewTool, type ChapterOverviewDeps } from "./chapterOverview
 import type { VLesson } from "./lesson";
 import { notesPageOf } from "./notesItem";
 import { languageTool, type VLanguage } from "./language";
+import { feedbackTool } from "./feedbackTool";
 
 /** Profile slugs as the exam names V's facts use; a retired or unknown slug is dropped. */
 export function profileExamNames(slugs: readonly string[]): string[] {
@@ -141,6 +142,8 @@ export async function loadVContext(
     language?: VLanguage | null;
     /** Saves a language asked for every reply (set_language); absent when signed out. */
     saveLanguage?: ((lang: VLanguage) => Promise<boolean>) | null;
+    /** Passes a request or problem to the team (send_feedback, 0314); absent when signed out. */
+    sendFeedback?: ((input: { kind: "feature" | "problem"; message: string }) => Promise<boolean>) | null;
     /** The site V answers on (2026-11-19): www (the default) or intl.pyqvault.com. */
     site?: ChatSite;
     /** The signed-in student's own pass rows (2026-11-27), for THEIR PASS in the tail; absent when signed out. */
@@ -265,7 +268,9 @@ export async function loadVContext(
   const mine = myQuestionTools({ ...(opts.myQuestions ?? SIGNED_OUT_QUESTIONS), signedIn: Boolean(opts.myQuestions) });
   // Always offered (the tool list is cached); signed out it saves nothing and says so.
   const language = languageTool({ signedIn: Boolean(opts.saveLanguage), save: opts.saveLanguage ?? (async () => false) });
-  const tools = [findChaptersTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, ...mine, ...plan, language];
+  // Always offered (the tool list is cached); signed out it sends nothing and says so (2026-12-04).
+  const feedback = feedbackTool({ signedIn: Boolean(opts.sendFeedback), send: opts.sendFeedback ?? (async () => false) });
+  const tools = [findChaptersTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, ...mine, ...plan, language, feedback];
   if (opts.questionTools) {
     tools.push(
       ...questionTools({
