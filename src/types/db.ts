@@ -6466,6 +6466,7 @@ export type Database = {
         Args: { p_reason: string; p_submission: string }
         Returns: undefined
       }
+      auth_user_id_by_email: { Args: { p_email: string }; Returns: string }
       auth_user_names: {
         Args: { p_ids: string[] }
         Returns: {
