@@ -125,7 +125,7 @@ Collecting answers one page at a time is slow and costly, so it is no real threa
 
   **Also on the page:** "Q14 of the March 2025 paper" with links to the paper and to it as a timed mock, plus previous / next question in that paper; "Practise 10 like this" into `/browse` (normal limits there); V's "Ask V" (and a V `NAV_FACTS` line for the new page); a small "Report an error" (existing question reports). A question carried by two exams gets one canonical page.
 
-  **Mockup, OK'd by the owner 2026-12-01:** https://claude.ai/artifact/NBy6f7tQJpAHLKQYe8pBni (JEE Main 31 Jan 2024 Q94, real bank data; its three wrong-option reasons were written for the mockup). Layout as drawn: answer open at the top; "18% got this right" and "Most who miss it pick D" under the options; solution; a "Why students pick the wrong options" card (most-picked first); Practise 10 / Ask V; paper navigation (previous / next question, full paper, take it as a mock); report link. Side panel on desktop, below the main column on a phone: chapter and subtopic weightage, similar questions. In `/browse` after a wrong answer, only the chosen option's reason shows, in a "Why D is tempting" box above the solution button.
+  **Mockup, OK'd by the owner 2026-12-01:** https://claude.ai/artifact/NBy6f7tQJpAHLKQYe8pBni (JEE Main 31 Jan 2024 Q94, real bank data; its three wrong-option reasons were written for the mockup). Layout as drawn: answer open at the top; "18% got this right" and "Most who miss it pick D" under the options; solution; a "Why students pick the wrong options" card (most-picked first); Practise 10 / Ask V; paper navigation (previous / next question, full paper, take it as a mock); report link. Side panel on desktop, below the main column on a phone: chapter and subtopic weightage, similar questions. In `/browse` after a wrong answer, only the chosen option's reason shows, in a "Why D is tempting" box above the solution button. The reasons card and that box depend on section 8, which was parked on 2026-12-02, so neither was built. "Most who miss it pick D" was built (wrong-pick counts, migration 0306, and the common-trap line).
 - **URL:** under the chapter, for example `/questions/<exam>/<subject>/<chapter>/<short-stem-slug>-<id-prefix>`. The id prefix keeps the URL stable when a stem is corrected.
 - **Structured data:** `Quiz` / `Question` / `Answer` and breadcrumbs, as PYQBox and Allen do.
 - **How crawlers find it:** each question on its chapter page links to its own page; a separate sitemap shard; an IndexNow ping on publish.
@@ -160,6 +160,8 @@ group by 1 order by 2 desc;
 Staff accounts were not excluded in these counts. Exclude them (`platform_admins`, `org_members`) when the readout needs to be exact.
 
 ## 8. Wrong-option reasons: why a student picks each wrong option
+
+**Status: PARKED by the owner on 2026-12-02** ("finish this and park the rest; not sure about the value add"), after 734 questions (2,202 rows) in `scripts/option-reasons/batches/`. Nothing is in the database and no page shows them. The plan below is kept for if it is picked up again.
 
 **Owner decision, 2026-12-01:** build, for every MCQ, a short reason for each WRONG option: the mistake or confusion that leads a student to it. This is a data asset built over months, and the owner sees it as our moat. Concept traps (section 6) are only the fallback while a question has no reasons. **Data work may start now, alongside the Cloudflare move; coding comes later**, after a plan and the owner's OK.
 
