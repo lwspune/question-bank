@@ -198,6 +198,17 @@ Then save any plan at `/dashboard/pricing` (or wait a day) so the cached plan li
 - **Ebook rows** carry no parent link (a parent's page sells passes only) and no exam; the price is the one checkout would charge (a Premium holder's 20% off).
 - **Experiment `checkout-followup`:** readout `scripts/billing/checkout-followup-readout.sql` (students with a mobile against without, paid within 7 days).
 
+### Creator programme (migration 0316, 2026-12-04)
+
+Creators are students or teachers who post short videos about PYQ Vault. Each earns **50% of every purchase** (passes and ebooks) made by a student who signed up through their link, on the amount paid **less Razorpay's fee** (no GST: not registered), until their end date. A creator link gives **no 25% off** and the creator gets **no free days**. **100 seats** in the first programme; a creator who leaves keeps their seat. Everything runs from the main checkout with `npm run creators` (dry run until `--apply`):
+
+- **Add:** `npm run creators -- add --email=<their account email> --handle=<instagram handle> --apply` (they must have an account first). It prints their link. A link can open any page of ours: `<link>?to=/questions/<exam>/<subject>/<chapter>`. Give them a free pass yourself at `/dashboard/entitlements` if agreed.
+- **Monthly payout:** `npm run creators -- report` (add `--lines` for every sale) shows per creator: cleared (paid more than 15 days ago, so refunds have fallen out), held, paid so far and **OWED NOW**. Pay that by UPI, then `npm run creators -- payout --handle=<h> --amount=<rupees> --ref=<UPI ref> --apply`. A negative figure means a refund came after a payout: it comes off the next one. Sales under "to check" (Paddle, dollars, a fee Razorpay did not return) pay nothing until you settle them by hand; run the report again for a missed fee.
+- **End:** `npm run creators -- end --handle=<h> --apply`: no commission on purchases from that moment, and new sign-ups through their link become ordinary invites (25% off).
+- **More seats:** `update public.creator_settings set seat_cap = <n>;` (psql).
+- **Readout:** `scripts/creators/readout.sql` (sign-ups, buyers, purchases per creator); experiment `creators` on `/dashboard/growth`.
+- **Not code, the owner's agreement:** 18+, "#ad" or "paid partnership with PYQ Vault" on every video, their own account, no promised marks; TDS on commission is for the CA.
+
 ### Exam rooms (migration 0289, 2026-11-25)
 
 - **Students and staff see them as "Exam circles"** (renamed 2026-11-26). Addresses, tables and code still say rooms: `/dashboard/rooms`, `exam_room_*`, `npm run rooms:daily`.
