@@ -14,15 +14,24 @@
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Gift } from "lucide-react";
+import { Check, Copy, Gift, Video } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { buildWhatsappHref, type ShareChannel } from "@/lib/mocks/share";
 import { useFixPoints } from "@/components/billing/useFixPoints";
 import InfoRowPanel from "@/components/home/InfoRowPanel";
-import { referralOfferLine, referralPanelSubtitle } from "@/lib/referrals/referral";
+import { CREATOR_CARD_TITLE, referralOfferLine, referralPanelSubtitle } from "@/lib/referrals/referral";
 
-type Card = { code: string | null; link: string | null; shareText: string | null; line: string };
+type Card = {
+  code: string | null;
+  link: string | null;
+  shareText: string | null;
+  line: string;
+  /** A creator's card (0316): their own words, no discount. Absent from an older server: the student card. */
+  creator?: boolean;
+  offer?: string;
+  subtitle?: string;
+};
 
 async function readCard(): Promise<Card | null> {
   try {
@@ -117,15 +126,17 @@ export default function InviteFriendCard() {
     }
   }
 
-  const offer = referralOfferLine();
+  const offer = card.offer ?? referralOfferLine();
+  const title = card.creator ? CREATOR_CARD_TITLE : "Invite a friend";
+  const Icon = card.creator ? Video : Gift;
   return (
     <InfoRowPanel
       id="invite"
-      icon={<Gift className="h-4 w-4 text-brand-accent" />}
-      headerIcon={<Gift className="h-4 w-4 text-white" />}
-      label="Invite a friend"
-      title="Invite a friend"
-      subtitle={referralPanelSubtitle()}
+      icon={<Icon className="h-4 w-4 text-brand-accent" />}
+      headerIcon={<Icon className="h-4 w-4 text-white" />}
+      label={title}
+      title={title}
+      subtitle={card.subtitle ?? referralPanelSubtitle()}
       open={open}
       onOpenChange={(next) => {
         setOpen(next);

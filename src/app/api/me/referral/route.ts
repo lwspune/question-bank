@@ -9,12 +9,27 @@
  *
  * Service-role reads: both tables have no student grant. A failed read is
  * 503 and the card stays hidden. Rupee passes only, so not on the intl site.
+ *
+ * A creator (0316) gets their own card: counts of students who joined and
+ * bought, and a share message without the 25% off, since creator links carry
+ * none. `creator`, `offer` and `subtitle` tell the card which words to show.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getOrCreateReferralCode, readReferralCode, readReferralStats } from "@/lib/referrals/service";
-import { referralLink, referralShareText, referralStatusLine } from "@/lib/referrals/referral";
+import { readCreatorCard } from "@/lib/creators/service";
+import {
+  creatorOfferLine,
+  creatorPanelSubtitle,
+  creatorShareText,
+  creatorStatusLine,
+  referralLink,
+  referralOfferLine,
+  referralPanelSubtitle,
+  referralShareText,
+  referralStatusLine,
+} from "@/lib/referrals/referral";
 import { isIntlHost } from "@/lib/sites/intl";
 
 export const dynamic = "force-dynamic";
@@ -29,8 +44,9 @@ async function sessionUser() {
   }
 }
 
-function linkFields(code: string | null) {
-  return { code, link: code ? referralLink(code) : null, shareText: code ? referralShareText(code) : null };
+function linkFields(code: string | null, creator: boolean) {
+  const share = creator ? creatorShareText : referralShareText;
+  return { code, link: code ? referralLink(code) : null, shareText: code ? share(code) : null };
 }
 
 export async function GET(request: NextRequest) {
@@ -39,9 +55,21 @@ export async function GET(request: NextRequest) {
   if (isIntlHost(request.headers.get("host"))) return NextResponse.json({ eligible: false });
   try {
     const admin = createSupabaseAdminClient();
-    const [code, stats] = await Promise.all([readReferralCode(admin, user.id), readReferralStats(admin, user.id)]);
+    const [code, stats, creator] = await Promise.all([
+      readReferralCode(admin, user.id),
+      readReferralStats(admin, user.id),
+      readCreatorCard(admin, user.id),
+    ]);
+    const words = creator
+      ? {
+          creator: true,
+          offer: creatorOfferLine(creator.pct),
+          subtitle: creatorPanelSubtitle(creator.pct),
+          line: creatorStatusLine(creator),
+        }
+      : { creator: false, offer: referralOfferLine(), subtitle: referralPanelSubtitle(), line: referralStatusLine(stats) };
     return NextResponse.json(
-      { eligible: true, ...linkFields(code), line: referralStatusLine(stats), stats },
+      { eligible: true, ...linkFields(code, creator !== null), ...words, stats },
       { headers: NO_STORE }
     );
   } catch (e) {
@@ -55,8 +83,9 @@ export async function POST(request: NextRequest) {
   const user = await sessionUser();
   if (!user) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
   try {
-    const code = await getOrCreateReferralCode(createSupabaseAdminClient(), user.id);
-    return NextResponse.json(linkFields(code), { headers: NO_STORE });
+    const admin = createSupabaseAdminClient();
+    const [code, creator] = await Promise.all([getOrCreateReferralCode(admin, user.id), readCreatorCard(admin, user.id)]);
+    return NextResponse.json(linkFields(code, creator !== null), { headers: NO_STORE });
   } catch (e) {
     console.error("referral code create failed", e);
     return NextResponse.json({ error: "Could not make your link. Try again." }, { status: 503 });
