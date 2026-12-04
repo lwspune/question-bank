@@ -96,7 +96,7 @@ export default async function MockCatalogue() {
       wide
       guideTitle="Mock Tests"
       sideNavLabel="Exams"
-      sideNav={mockSideNav()}
+      sideNav={mockSideNav()} mineFirst
       breadcrumbs={[{ href: "/mock", label: "Mocks" }, { label: "All exams" }]}
     >
       <GuideJsonLd

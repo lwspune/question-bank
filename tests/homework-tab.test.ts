@@ -107,8 +107,8 @@ describe("homeworkSideNav", () => {
   it("lists only exams on the hub, each opening its homework page", () => {
     expect(homeworkSideNav(plans)).toEqual([
       { href: "/homework", label: "All exams" },
-      { href: "/homework/exam/cbse-12", label: "CBSE Class 12" },
-      { href: "/homework/exam/nda", label: "NDA" },
+      { href: "/homework/exam/cbse-12", label: "CBSE Class 12", slug: "cbse-12" },
+      { href: "/homework/exam/nda", label: "NDA", slug: "nda" },
     ]);
   });
 
@@ -156,7 +156,7 @@ describe("homeworkSideNav on intl (2026-11-17)", () => {
   it("leaves IMAT out of the www hub menu", () => {
     expect(homeworkSideNav(plans)).toEqual([
       { href: "/homework", label: "All exams" },
-      { href: "/homework/exam/nda", label: "NDA" },
+      { href: "/homework/exam/nda", label: "NDA", slug: "nda" },
     ]);
   });
 

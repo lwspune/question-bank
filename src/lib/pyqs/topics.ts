@@ -176,3 +176,17 @@ export function chapterMarksLine(input: {
   const lines = chapterWeightLines(weight);
   return lines ? { marks: lines.marks, rest: `${lines.questions} · ${tail}` } : { marks: null, rest: tail };
 }
+
+/**
+ * The line above a chapter's topics ("5 topics, in teaching order"), counted
+ * over the topics of the view on screen: a year view lists only the topics
+ * with questions in those years, so it can hold fewer (2026-12-04). The
+ * unnamed group ("Other questions") is not a topic; with no named topic there
+ * is no line. `taught` is the chapter's order, the same in every view.
+ */
+export function topicsHeading(topics: readonly { subtopicId: string | null }[], taught: boolean): string | null {
+  const n = topics.filter((t) => t.subtopicId !== null).length;
+  if (n === 0) return null;
+  if (n === 1) return "1 topic";
+  return `${n} topics, ${taught ? "in teaching order" : "biggest first"}`;
+}

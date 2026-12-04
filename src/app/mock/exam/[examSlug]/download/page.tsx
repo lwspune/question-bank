@@ -116,7 +116,7 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
 
   return (
     <QuestionLangDefaultProvider value={langDefault}>
-    <GuideShell guideTitle="Mock Tests" sideNavLabel="Exams" sideNav={mockSideNav(params.examSlug)} breadcrumbs={breadcrumbs}>
+    <GuideShell guideTitle="Mock Tests" sideNavLabel="Exams" sideNav={mockSideNav(params.examSlug)} mineFirst breadcrumbs={breadcrumbs}>
       <script
         type="application/ld+json"
         // Server-rendered from this page's own data; `<` escaped by serializeJsonLd.

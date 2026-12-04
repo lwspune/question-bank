@@ -1255,7 +1255,7 @@ function RoomChat({
               type="button"
               onClick={() => setReplyTo(null)}
               aria-label="Cancel reply"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-card"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-[hsl(var(--card))]"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>

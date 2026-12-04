@@ -82,8 +82,8 @@ type NavPlan = { slug: string; title?: string; examName: string; subjectName: st
 export function homeworkSideNav(
   plans: readonly NavPlan[],
   examName: string | null = null
-): { href: string; label: string; group?: SideNavGroup }[] {
-  const items: { href: string; label: string; group?: SideNavGroup }[] = [{ href: HOMEWORK_HUB, label: "All exams" }];
+): { href: string; label: string; group?: SideNavGroup; slug?: string }[] {
+  const items: { href: string; label: string; group?: SideNavGroup; slug?: string }[] = [{ href: HOMEWORK_HUB, label: "All exams" }];
   // Each site lists its own exams (2026-11-17): an intl plan's menu holds the
   // intl exams, every other menu (the www hub too) leaves them out.
   const intl = examName !== null && isIntlExamName(examName);
@@ -92,7 +92,8 @@ export function homeworkSideNav(
   if (examName === null) {
     for (const g of groups) {
       const exam = registry.find((e) => e.examName === g.examName);
-      items.push({ href: exam ? examHomeworkPageHref(exam.slug) : planHref(g.plans[0].slug), label: exam?.displayName ?? g.examName });
+      // The slug lets the hub's menu list the student's own exams first (2026-12-04).
+      items.push({ href: exam ? examHomeworkPageHref(exam.slug) : planHref(g.plans[0].slug), label: exam?.displayName ?? g.examName, slug: exam?.slug });
     }
     return items;
   }

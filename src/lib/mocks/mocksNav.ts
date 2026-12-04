@@ -110,24 +110,28 @@ const familyMembers = (f: MockFamilyNav) => f.stages.flatMap((s) => s.members);
  */
 export function mockSideNav(
   currentExamSlug?: string
-): { href: string; label: string; alsoActive?: string[] }[] {
+): { href: string; label: string; alsoActive?: string[]; slug?: string; members?: string[] }[] {
   // On an international exam's page (intl.pyqvault.com) the switcher lists the
   // international exams only; "All exams" is the intl home there.
   const intl = getExamBySlug(currentExamSlug)?.site === "intl";
-  const out: { href: string; label: string; alsoActive?: string[] }[] = [
+  // Each exam carries its slug (a family its members) so the menu can list the
+  // student's own exams first (GuideShell `mineFirst`, 2026-12-04).
+  const out: { href: string; label: string; alsoActive?: string[]; slug?: string; members?: string[] }[] = [
     { href: intl ? "/" : "/mock", label: "All exams" },
   ];
   const seen = new Set<string>();
   for (const e of getMockExams(intl ? LIVE_INTL_EXAMS : PYQVAULT_EXAMS)) {
     const fam = mockFamilyOf(e.slug);
     if (!fam) {
-      out.push({ href: `/mock/exam/${e.slug}`, label: e.displayName });
+      out.push({ href: `/mock/exam/${e.slug}`, label: e.displayName, slug: e.slug });
     } else if (!seen.has(fam.slug)) {
       seen.add(fam.slug);
       out.push({
         href: `/mock/exam/${fam.slug}`,
         label: fam.name,
         alsoActive: familyMembers(fam).map((m) => `/mock/exam/${m.slug}`),
+        slug: fam.slug,
+        members: familyMembers(fam).map((m) => m.slug),
       });
     }
   }

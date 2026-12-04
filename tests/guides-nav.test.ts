@@ -61,7 +61,7 @@ describe("buildGuideSideNav", () => {
     const groups = getGuideExamGroups();
     expect(nav).toHaveLength(groups.length + 1);
     for (const g of groups) {
-      expect(nav).toContainEqual({ href: g.guidesPath, label: g.displayName });
+      expect(nav).toContainEqual({ href: g.guidesPath, label: g.displayName, slug: g.slug });
     }
   });
 

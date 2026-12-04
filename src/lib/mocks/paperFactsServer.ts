@@ -8,6 +8,7 @@ import { cache } from "react";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getPublishedMocks, getPublishedMocksOfExam } from "./query";
 import { mocksOfType } from "./catalogue";
+import { examIdForName } from "./ownExam";
 import { getBlueprint } from "./blueprints";
 import { paperFacts, paperTrends, type PaperFact, type TrendCard } from "./pastPapersPage";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
@@ -15,11 +16,19 @@ import { loadChapterWeights } from "@/lib/me/startNextServer";
 import { landingHref, listChapterLandings } from "@/lib/questions/landing";
 import type { ExamSlug } from "@/lib/exam/examContext";
 
-/** One read per request, shared by a page's metadata and its body. */
+/**
+ * One read per request, shared by a page's metadata and its body. Reads only
+ * this exam's mocks (2026-12-04; the whole list is ~720 KB, one exam's a few
+ * KB); an exam the id map does not know falls back to the whole list, filtered.
+ */
 export const pastPapersOf = cache(async (examName: string) => {
-  const all = await getPublishedMocks(createSupabaseAnonClient());
+  const db = createSupabaseAnonClient();
+  const examId = examIdForName(examName, await getExamIdMap());
+  const mine = examId
+    ? await getPublishedMocksOfExam(db, examId)
+    : await getPublishedMocks(db);
   return mocksOfType(
-    all.filter((m) => m.examName === examName),
+    mine.filter((m) => m.examName === examName),
     "past-papers"
   );
 });
@@ -53,8 +62,7 @@ export async function loadExamPaperFacts(examSlug: ExamSlug, examName: string): 
 /**
  * Only the paper facts (no papers kept, no trend cards), read by exam id, for
  * the PYQs exam page's "papers" line per subject (2026-12-04). loadExamPaperFacts
- * reads every published mock in the bank (~720 KB) and works out trend cards
- * that page never shows; this reads one exam's papers.
+ * also works out trend cards, which that page never shows.
  */
 export async function loadExamPaperFactsOnly(
   examSlug: ExamSlug,
