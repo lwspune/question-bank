@@ -35,6 +35,10 @@ import ScoreCard from "./ScoreCard";
 import { displayMockTitle } from "@/lib/mocks/hub";
 import ReviewFilterShell from "./ReviewFilterShell";
 import { getUserAttempts } from "@/lib/mocks/query";
+import { summarizeUserMocks } from "@/lib/mocks/perf";
+import { getLastNpsAt } from "@/lib/feedback/service";
+import { needsNps } from "@/lib/feedback/nps";
+import { NpsCard } from "@/app/me/FeedbackCards";
 import { formatElapsed, previousComparable } from "@/lib/mocks/attemptHistory";
 import PulseRefresh from "./PulseRefresh";
 import CelebrateOnMount from "@/components/celebrate/CelebrateOnMount";
@@ -169,6 +173,12 @@ export default async function MockResultPage(props: { params: Promise<Params> })
     console.error("mock result history failed", e);
     return [];
   });
+  // The 0 to 10 question (2026-12-04): asked HERE, where a student who has
+  // sat 2+ mocks just finished one, by the same rule as /me (needsNps: 2+
+  // graded mocks, not asked in 90 days). On /me alone it sat at the foot of
+  // the page and drew 30 answers in all time. Best effort: a failed read asks
+  // nothing.
+  const showNps = await npsDue(db, user.id, history);
   const self = history.find((a) => a.attemptId === params.attemptId);
   const delta = previousComparable(history, params.attemptId)?.delta ?? null;
   const elapsed = self?.durationSecs ? formatElapsed(self.startedAt, self.submittedAt, self.durationSecs) : null;
@@ -289,9 +299,27 @@ export default async function MockResultPage(props: { params: Promise<Params> })
             />
           </QuestionLangDefaultProvider>
         </ReviewFilterShell>
+
+        {/* After the review, not beside the difficulty rating: one ask at a time. */}
+        {showNps && (
+          <div className="mt-8">
+            <NpsCard />
+          </div>
+        )}
       </main>
     </>
   );
+}
+
+/** Whether to ask the 0 to 10 question here (needsNps, the /me rule). A failed read asks nothing. */
+async function npsDue(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  userId: string,
+  history: Parameters<typeof summarizeUserMocks>[0]
+): Promise<boolean> {
+  const lastNpsAt = await getLastNpsAt(db, userId).catch(() => undefined);
+  if (lastNpsAt === undefined) return false;
+  return needsNps({ completedMocks: summarizeUserMocks(history).completed, lastNpsAt, now: Date.now() });
 }
 
 /**
