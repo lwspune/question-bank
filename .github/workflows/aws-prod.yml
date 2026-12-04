@@ -294,6 +294,8 @@ jobs:
         with:
           role-to-assume: ${{ env.AWS_ROLE }}
           aws-region: ap-south-1
+      - name: Payment-check schedule (rule, counters, server log)
+        run: bash scripts/aws/cron-status.sh | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Sample pages, AWS vs Vercel, from a US runner
         run: |
           site=$(aws cloudformation describe-stacks --stack-name pyqvault-prod --query "Stacks[0].Outputs[?OutputKey=='SiteUrl'].OutputValue" --output text)
