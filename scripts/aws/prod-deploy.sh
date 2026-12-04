@@ -3,8 +3,9 @@
 # AWS plan Step 2 (owner 2026-12-03). Run by .github/workflows/aws-prod.yml with AWS credentials
 # from the GitHub deploy role (no keys) and these in the environment:
 #   SETTINGS       path of the build's settings file (every app setting, JSON); values never echoed
-#   CRON_ENABLED   "true" only from the switch on (Vercel Cron runs the payment check until then)
-#   DOMAINS, CERT_ARN   empty until the switch; then the domains and their us-east-1 certificate
+#   CRON_ENABLED   "true"/"false"; empty keeps the live stack's value (on since the switch, 2026-12-04)
+#   DOMAINS, CERT_ARN   the domains and their us-east-1 certificate; empty keeps the live stack's,
+#                  "none" clears them (liveSettings in prod-params.mjs)
 #   ALERT_EMAIL    where alarm emails go (may be empty)
 # Writes the site address to $RUNNER_TEMP/site-url.txt and the function URL to function-url.txt.
 set -euo pipefail
@@ -94,6 +95,15 @@ CS="$CRON_SECRET" node -e 'const fs=require("fs");const s=JSON.parse(fs.readFile
 export BUCKET CODE REVAL INIT ORIGIN_SECRET CRON_SECRET
 # After CRON_SECRET joins the settings: the template takes its parameter names from that file.
 node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json"
+# Domains, certificate, cron: an empty input KEEPS the live stack's value (prod-params.mjs liveSettings).
+# Since the switch (2026-12-04) an empty Domains would take pyqvault.com off CloudFront.
+aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Parameters" --output json > "$RUNNER_TEMP/live.json" 2>/dev/null || echo "[]" > "$RUNNER_TEMP/live.json"
+LIVE=$(node scripts/aws/prod-params.mjs live "$RUNNER_TEMP/live.json") || exit 1
+DOMAINS=$(node -e 'console.log(JSON.parse(process.argv[1]).Domains)' "$LIVE")
+CERT_ARN=$(node -e 'console.log(JSON.parse(process.argv[1]).CertificateArn)' "$LIVE")
+CRON_ENABLED=$(node -e 'console.log(JSON.parse(process.argv[1]).CronEnabled)' "$LIVE")
+echo "domains: ${DOMAINS:-none} · cron: $CRON_ENABLED"
+export DOMAINS CERT_ARN CRON_ENABLED
 node -e '
   const fs = require("fs");
   fs.writeFileSync(process.argv[1], JSON.stringify({

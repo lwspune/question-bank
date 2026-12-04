@@ -19,6 +19,24 @@ export function buildParamArgs(settings, fixed) {
   return args;
 }
 
+/**
+ * The domains, certificate and cron switch for this deploy. An empty input KEEPS the live stack's
+ * value (every push to main leaves them empty, and since the switch on 2026-12-04 an empty Domains
+ * would take pyqvault.com off CloudFront); "none" clears domains or certificate on purpose.
+ * `live` is `aws cloudformation describe-stacks ... Parameters` ([] for a new stack).
+ */
+export function liveSettings({ domains, certArn, cron }, live) {
+  const now = Object.fromEntries((live ?? []).map((p) => [p.ParameterKey, p.ParameterValue ?? ""]));
+  const pick = (given, key, fallback) => (given === "none" ? "" : given || now[key] || fallback);
+  const out = {
+    Domains: pick(domains, "Domains", ""),
+    CertificateArn: pick(certArn, "CertificateArn", ""),
+    CronEnabled: cron || now.CronEnabled || "false",
+  };
+  if (out.Domains && !out.CertificateArn) throw new Error("domains need a certificate: give cert_arn, or domains=none");
+  return out;
+}
+
 export function maskLines(settings, extra = []) {
   return [...Object.values(settings), ...extra]
     .map(String)
@@ -26,7 +44,13 @@ export function maskLines(settings, extra = []) {
     .map((v) => `::add-mask::${v}`);
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop())) {
+const isCli = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop());
+if (isCli && process.argv[2] === "live") {
+  // node prod-params.mjs live <describe-stacks Parameters json>   (env DOMAINS, CERT_ARN, CRON_ENABLED)
+  const live = JSON.parse(readFileSync(process.argv[3], "utf8").trim() || "[]");
+  const env = process.env;
+  console.log(JSON.stringify(liveSettings({ domains: env.DOMAINS ?? "", certArn: env.CERT_ARN ?? "", cron: env.CRON_ENABLED ?? "" }, live)));
+} else if (isCli) {
   const [settingsFile, fixedFile, out] = process.argv.slice(2);
   if (!settingsFile || !fixedFile || !out) {
     console.error("usage: prod-params.mjs <settings.json> <fixed.json> <out.args>");

@@ -7,7 +7,7 @@
 # like every build: run it only with the owner's OK, never two back to back. With
 # `from_run=<run id>` it deploys that run's saved build and reads nothing from production.
 #
-# AWS access: the role github-deploy-pyqvault (GitHub OIDC, trusted for `lab/aws` only for now).
+# AWS access: the role github-deploy-pyqvault (GitHub OIDC; trusted branches in scripts/aws/trust-policy.mjs).
 name: AWS production
 
 on:
@@ -26,6 +26,10 @@ on:
         description: "Deploy nothing: crawl sample pages from a US runner (AWS vs Vercel) and read the server's run times"
         type: boolean
         default: false
+      trust_main:
+        description: "Deploy nothing: let main (and lab/aws) assume the deploy role (scripts/aws/trust-policy.mjs)"
+        type: boolean
+        default: false
       make_cert:
         description: "Deploy nothing else: make the us-east-1 certificate for pyqvault.com, www and intl (after the nameservers move)"
         type: boolean
@@ -36,16 +40,16 @@ on:
         options: [none, vercel, aws]
         default: none
       cron_enabled:
-        description: "Run the payment check from AWS (only from the switch on; Vercel Cron runs it until then)"
+        description: "Run the payment check from AWS every 30 minutes (keep = as the live stack has it)"
         type: choice
-        options: ["false", "true"]
-        default: "false"
+        options: ["keep", "true", "false"]
+        default: "keep"
       domains:
-        description: "Comma-separated domains to serve (empty until the switch)"
+        description: "Comma-separated domains to serve; empty keeps the live stack's, none clears them"
         type: string
         default: ""
       cert_arn:
-        description: "ACM certificate (us-east-1) covering the domains"
+        description: "ACM certificate (us-east-1) covering the domains; empty keeps the live stack's"
         type: string
         default: ""
 
@@ -66,7 +70,7 @@ env:
 
 jobs:
   prod:
-    if: ${{ !inputs.check_only && !inputs.make_cert && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
+    if: ${{ !inputs.check_only && !inputs.make_cert && !inputs.trust_main && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -211,17 +215,14 @@ jobs:
           PADDLE_WEBHOOK_SECRET: ${{ secrets.PADDLE_WEBHOOK_SECRET }}
           QUIZ_IMPORT_SECRET: ${{ secrets.QUIZ_IMPORT_SECRET }}
           RAZORPAY_WEBHOOK_SECRET: ${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
-          DOMAINS: ${{ inputs.domains }}
         run: |
           node -e '
             const fs = require("fs");
             const names = ["ANTHROPIC_API_KEY","GOPOST_LEADS_SECRET","NDA_TRACKER_IMPORT_URL","PADDLE_WEBHOOK_SECRET","QUIZ_IMPORT_SECRET","RAZORPAY_WEBHOOK_SECRET"];
             const s = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
             const missing = names.filter((n) => !process.env[n] && !s[n]);
-            // Before the switch nothing sends webhooks or leads to the test address, so a gap is a
-            // warning; with the real domains on, it stops the deploy.
-            if (missing.length && process.env.DOMAINS) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
-            if (missing.length) console.log("::warning::Not set yet (needed before the switch): " + missing.join(", "));
+            // Live since the switch (2026-12-04): a missing one stops the deploy.
+            if (missing.length) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
             for (const n of names) if (process.env[n]) s[n] = process.env[n];
             fs.writeFileSync(process.argv[2], JSON.stringify(s), { mode: 0o600 });
             console.log("server settings: " + Object.keys(s).length + " (" + Object.keys(s).sort().join(", ") + ")");
@@ -237,7 +238,7 @@ jobs:
         timeout-minutes: 45
         env:
           SETTINGS: ${{ runner.temp }}/server-env.json
-          CRON_ENABLED: ${{ inputs.cron_enabled }}
+          CRON_ENABLED: ${{ inputs.cron_enabled != 'keep' && inputs.cron_enabled || '' }}
           DOMAINS: ${{ inputs.domains }}
           CERT_ARN: ${{ inputs.cert_arn }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
@@ -397,3 +398,23 @@ jobs:
           status=$(aws acm describe-certificate --region us-east-1 --certificate-arn "$arn" --query Certificate.Status --output text)
           echo "certificate: $arn ($status)" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$status" = "ISSUED" ] || { echo "::error::certificate is $status"; exit 1; }
+
+  # Who may deploy (owner 2026-12-04): main joins lab/aws, since a push to main deploys AWS.
+  trust:
+    if: ${{ inputs.trust_main }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+      - name: Trust policy
+        run: |
+          node scripts/aws/trust-policy.mjs 094813111570 trust.json
+          aws iam update-assume-role-policy --role-name github-deploy-pyqvault --policy-document file://trust.json
+          aws iam get-role --role-name github-deploy-pyqvault --query 'Role.AssumeRolePolicyDocument.Statement[0].Condition' --output json | tee -a "$GITHUB_STEP_SUMMARY"
