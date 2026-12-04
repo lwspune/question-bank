@@ -6655,6 +6655,34 @@ export type Database = {
           sittings: number
         }[]
       }
+      get_chapter_topic_more: {
+        Args: {
+          p_chapter_id: string
+          p_kind: Database["public"]["Enums"]["question_kind"]
+          p_limit: number
+          p_offset: number
+          p_subtopic_id: string
+        }
+        Returns: {
+          question_id: string
+          rn: number
+        }[]
+      }
+      get_chapter_topic_page: {
+        Args: {
+          p_chapter_id: string
+          p_kind: Database["public"]["Enums"]["question_kind"]
+          p_per_topic: number
+        }
+        Returns: {
+          question_id: string
+          rn: number
+          subtopic_id: string
+          subtopic_name: string
+          subtopic_order: number
+          topic_count: number
+        }[]
+      }
       get_dashboard_stats: { Args: { p_org_id: string }; Returns: Json }
       get_exam_feature_coverage: {
         Args: Record<PropertyKey, never>
@@ -6680,6 +6708,17 @@ export type Database = {
           p_weeks: number
         }
         Returns: Json
+      }
+      get_my_chapter_progress: {
+        Args: {
+          p_exam_id: string
+          p_kind: Database["public"]["Enums"]["question_kind"]
+        }
+        Returns: {
+          answered: number
+          chapter_id: string
+          right: number
+        }[]
       }
       get_own_answer_totals: {
         Args: Record<PropertyKey, never>
