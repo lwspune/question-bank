@@ -42,7 +42,7 @@ const EXPECT_MCQ = 15;
 /** The model that wrote the blind pass the reviews rest on. */
 const DERIVED_MODEL = "claude-opus-5-5";
 /** Exam 1 sat in March 2026, Exam 2 in April (the scheme's own header). */
-const MONTH: Record<string, number> = { "1": 3, "2": 4 };
+const MONTH: Record<string, string> = { "1": "March", "2": "April" };
 
 export const figurePath = (paperId: string, ref: string) => join(__dirname, "figures", paperId, `${ref}.png`);
 const FLAWED = join(__dirname, "..", "..", "src", "lib", "mocks", "flawed.json");
