@@ -108,8 +108,11 @@ describe("paperIssues", () => {
   it("refuses Part E where the paper prints it for visually-challenged students only", () => {
     const pe = written({ ref: "Q44", questionNumber: "44", section: "E" });
     expect(paperIssues(paper([pe]), catalog, "transcribed").join("\n")).toMatch(/Part E/);
-    // Mathematics prints a regular Part E that every candidate answers.
+    expect(paperIssues(paper([pe], { subject: "biology" }), catalog, "transcribed").join("\n")).toMatch(/Part E/);
+    // Mathematics and Chemistry print a regular Part E that every candidate answers
+    // (Chemistry's is its numerical problems).
     expect(paperIssues(paper([pe], { subject: "maths" }), catalog, "transcribed")).toEqual([]);
+    expect(paperIssues(paper([pe], { subject: "chemistry" }), catalog, "transcribed")).toEqual([]);
   });
 
   it("keeps answers out of a transcription and demands them once solved", () => {

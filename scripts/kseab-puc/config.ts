@@ -14,9 +14,10 @@
 // ── SCOPE (owner, 2026-12-04) ─────────────────────────────────────────────────
 // The pilot of six state boards: 2026 Exam 1 (March) and Exam 2 (April-May),
 // Physics (33), Chemistry (34), Mathematics (35), Biology (36). Two different
-// papers a subject. Part E of the Physics/Chemistry/Biology papers is printed
-// for visually-challenged students only (it replaces diagram questions), so it
-// is LEFT OUT; Mathematics prints a regular Part E every candidate answers.
+// papers a subject. Part E of the Physics and Biology papers is printed for
+// visually-challenged students only (it replaces diagram questions), so it is
+// LEFT OUT; Chemistry (its numerical problems) and Mathematics print a regular
+// Part E every candidate answers, which is kept.
 //
 // ── LANGUAGE ──────────────────────────────────────────────────────────────────
 // Each paper prints Kannada, then English. ENGLISH ONLY (owner, 2026-12-04): no
@@ -57,7 +58,7 @@ export type KaSubject = {
 
 export const SUBJECTS: Record<KaSubjectKey, KaSubject> = {
   physics: { key: "physics", code: "33", subjectName: "Physics", regularPartE: false },
-  chemistry: { key: "chemistry", code: "34", subjectName: "Chemistry", regularPartE: false },
+  chemistry: { key: "chemistry", code: "34", subjectName: "Chemistry", regularPartE: true },
   maths: { key: "maths", code: "35", subjectName: "Mathematics", regularPartE: true },
   biology: { key: "biology", code: "36", subjectName: "Biology", regularPartE: false },
 };
