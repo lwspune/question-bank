@@ -390,6 +390,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-04 (fourth) — NDA Physics, Chemistry and Biology twins on CBSE Classes 10-12: 19 runs, 1,605 pairs (no migration).**
+  - **Why:** a CBSE board question NDA has asked now says "Asked in NDA". Two agent passes per run (up to 10 at once); the main session settled every dispute.
+  - **Every run reads ALL of a subject's NDA questions:** NDA files facts under other chapters than the book. NDA questions with a twin: Physics 70%, Chemistry 66%, Biology 74% (both boards).
+  - **A fact turned round is similar, never exact; a pair whose board answer names another option than the NDA key is dropped.** Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-04 (third) — The site moved from Vercel to AWS: CloudFront + Lambda in Mumbai, DNS in Route 53 (no migration).**
   - **Why:** Jio and Airtel reached Cloudflare abroad; AWS sits beside the database. OpenNext build (`aws-prod.yml`, `scripts/aws/`).
   - **CloudFront answers before the middleware**, so the cache key carries what it reads (host; on / and /browse sign-in, exam, country).

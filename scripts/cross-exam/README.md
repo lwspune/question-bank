@@ -316,6 +316,9 @@ CBSE Class 11 and 12 (NCERT exercises, plus the CBSE Class 12 board papers 2022-
 | `nda-maths-cbse-trigonometry-2026-11-10` | Trigonometric Identities, Properties of Triangle | CBSE XI Trigonometric Functions | 62 (0 exact, 4 numbers, 58 similar) | 32 | 23 (4 exact or numbers) |
 | `nda-maths-cbse-vectors-3d-2026-11-10` | Vectors, 3D Geometry | CBSE XI Introduction to Three Dimensional Geometry, CBSE XII Vector Algebra, CBSE XII Three Dimensional Geometry | 301 (20 exact, 116 numbers, 165 similar) | 210 | 83 (54 exact or numbers) |
 
+`nda-maths-cbse-pc-binomial-2026-12-04` read the one Binomial Theorem question NDA added after the
+runs above against the same CBSE chapters: no twin.
+
 **NDA Mathematics against CBSE, all 17 runs (2026-11-10):** 2,282 pairs (83 exact, 634 numbers, 1,565 similar) linking 1,437 CBSE questions to 705 of NDA's 2,280 PUBLIC Maths questions (31%); **337 (15%) were asked as a CBSE question, exact or with new numbers.** The CBSE board papers (1,766 of the 4,349 questions read) give 36 of the 83 exact pairs, about their share (CBSE 2026 printed NDA 1 2025's A² − 4A on the same matrix). Not run: Binary Numbers, Trigonometric Equations and Quadratic Equations (the rationalised NCERT books carry neither), Height & Distance (Class 10). Thin by design: Sequence & Series (the rationalised Class 11 book has no arithmetic progressions) and Linear Inequalities (1 pair). **Both boards together: 1,029 of 2,280 NDA Maths questions (45%) have a twin, 544 (24%) exact or with new numbers.** Next candidates: a Class 10 plan (Quadratic Equations, Height & Distance and arithmetic progressions sit in CBSE 10 and SSC 10).
 
 Pilot method: 3 agents, then the main session read all 185 proposed pairs: kept all 163 firm
@@ -362,8 +365,8 @@ lightning (Class 8). Scientists, acronyms and astronomy have no board chapter at
 
 The two light chapters of NCERT Class 10 Science (the CBSE board papers and textbook questions on
 them), read against NDA Light and Optics in one run so each board question is read once. Read by
-the main session alone, no agents (owner). Not run yet: Electricity and Magnetic Effects of
-Electric Current.
+the main session alone, no agents (owner). The rest of CBSE Classes 10-12 followed on 2026-12-04
+(below).
 
 | run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
 |---|---|---|---|---|---|
@@ -454,6 +457,52 @@ agents (owner). Not run: SSC X Disaster Management and Towards Green Energy.
 PUBLIC Biology questions (53%) now have a twin, 53 of them exact (37 with Class 9 alone). The
 Classes 10-12 books are pitched above NDA: most of their pairs are one fact inside a longer
 answer, so similar outnumbers exact.
+
+### NDA Physics, Chemistry and Biology against CBSE Classes 10-12 (2026-12-04)
+
+Plans `pairs/nda-{physics,chemistry,biology}-cbse.json`. Every NCERT chapter that teaches a fact
+NDA asks, read against ALL of that subject's NDA questions (NDA files a fact under other chapters
+than the book does). Two agent passes per run, up to 10 agents at once (owner); the main session
+read every disputed pair and every exact pair against the board answer. Class 12 Ecology was read
+by the main session alone (one pass, `--single`) after the owner stopped the agents.
+
+**Calls made while settling** (on top of the science rules in section D):
+- **A fact asked the other way round is similar**, never exact (the board gives ploidy and asks
+  the cells; NDA gives the cells and asks the ploidy). 13 exact pairs were demoted this way.
+- **An open "what is X" or "find out about X" question is similar**, even when X's definition
+  carries the NDA fact: the student can answer it without the fact.
+- **A pair whose board answer names an option other than the NDA key is dropped**, even if the
+  topic matches (NDA's key for neutralising stomach acid is pancreatic juice, not bile).
+- **A board item that only states the NDA fact in its stem and asks something else** is no match.
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `nda-physics-cbse-electricity-2026-12-04` | Electricity and Magnetism, Units | X Electricity, Magnetic Effects; XII Electric Charges to Alternating Current (7 chapters) | 333 (62 exact, 42 numbers, 229 similar) | 249 | 70 (33 exact or numbers) |
+| `nda-physics-cbse-optics-2026-12-04` | Light and Optics, Modern Physics | XII Ray Optics, Electromagnetic Waves | 132 (16 exact, 12 numbers, 104 similar) | 84 | 37 (15 exact or numbers) |
+| `nda-physics-cbse-modern-2026-12-04` | Modern Physics | XII Dual Nature, Atoms, Nuclei | 19 (3 exact, 0 numbers, 16 similar) | 19 | 5 (2 exact or numbers) |
+| `nda-physics-cbse-mechanics-2026-12-04` | Kinematics to Gravitation (6 chapters) | XI Units to Gravitation (7 chapters) | 52 (3 exact, 16 numbers, 33 similar) | 44 | 42 (16 exact or numbers) |
+| `nda-physics-cbse-matter-heat-2026-12-04` | Fluids and Matter, Heat | XI Solids, Fluids, Thermal Properties, Thermodynamics, Kinetic Theory | 9 (1 exact, 2 numbers, 6 similar) | 8 | 8 (2 exact or numbers) |
+| `nda-physics-cbse-waves-2026-12-04` | Oscillations and Waves, Sound | XI Oscillations, Waves | 13 (2 exact, 1 numbers, 10 similar) | 7 | 10 (3 exact or numbers) |
+| `nda-chemistry-cbse-x-acids-reactions-2026-12-04` | all 12 | X Acids, Bases and Salts, Chemical Reactions and Equations | 300 (42 exact, 0 numbers, 258 similar) | 173 | 73 (23 exact or numbers) |
+| `nda-chemistry-cbse-x-metals-carbon-2026-12-04` | all 12 | X Metals and Non-metals, Carbon and its Compounds, Periodic Classification | 203 (22 exact, 2 numbers, 179 similar) | 129 | 55 (15 exact or numbers) |
+| `nda-chemistry-cbse-structure-2026-12-04` | Mole Concept, Atomic Structure, Bonding and 3 more | XI Basic Concepts, Structure of Atom, Periodicity, Bonding | 40 (0 exact, 12 numbers, 28 similar) | 25 | 24 (7 exact or numbers) |
+| `nda-chemistry-cbse-equilibrium-redox-2026-12-04` | Acids, Reactions and 5 more | XI Thermodynamics, Equilibrium, Redox; XII Solutions, Electrochemistry, Surface Chemistry | 46 (1 exact, 2 numbers, 43 similar) | 26 | 21 (2 exact or numbers) |
+| `nda-chemistry-cbse-organic-2026-12-04` | Carbon and 5 more | XI Organic Basics, Hydrocarbons; XII Alcohols, Phenols and Ethers | 3 (0 exact, 1 numbers, 2 similar) | 3 | 3 (1 exact or numbers) |
+| `nda-chemistry-cbse-elements-2026-12-04` | Metals and 6 more | XII d- and f-Block, Coordination Compounds | 0 | 0 | 0 |
+| `nda-biology-cbse-x-life-2026-12-04` | all 9 | X Life Processes, Control and Coordination | 156 (15 exact, 0 numbers, 141 similar) | 119 | 31 (7 exact or numbers) |
+| `nda-biology-cbse-x-heredity-2026-12-04` | all 9 | X How do Organisms Reproduce, Heredity, Our Environment | 84 (22 exact, 0 numbers, 62 similar) | 59 | 16 (8 exact or numbers) |
+| `nda-biology-cbse-xi-2026-12-04` | all 9 | all of CBSE XI Biology | 73 (2 exact, 0 numbers, 71 similar) | 44 | 58 (2 exact or numbers) |
+| `nda-biology-cbse-xii-reproduction-2026-12-04` | all 9 | XII Reproduction in Flowering Plants, Human Reproduction, Reproductive Health | 51 (14 exact, 0 numbers, 37 similar) | 42 | 13 (5 exact or numbers) |
+| `nda-biology-cbse-xii-genetics-2026-12-04` | all 9 | XII Inheritance, Molecular Basis, Evolution | 3 (1 exact, 0 numbers, 2 similar) | 3 | 1 (1 exact or numbers) |
+| `nda-biology-cbse-xii-health-biotech-2026-12-04` | all 9 | XII Human Health, Microbes, both Biotechnology chapters | 69 (16 exact, 0 numbers, 53 similar) | 51 | 18 (8 exact or numbers) |
+| `nda-biology-cbse-xii-ecology-2026-12-04` | all 9 | XII Organisms and Populations, Ecosystem, Biodiversity | 19 (0 exact, 0 numbers, 19 similar) | 19 | 5 (0 exact or numbers) |
+
+**All three subjects (2026-12-04):** 1,605 pairs. Physics 558, Chemistry 592, Biology 455. NDA
+questions with any twin, State Board and CBSE together: **Physics 329 of 473 (70%, was 298),
+Chemistry 184 of 277 (66%, was 127), Biology 148 of 199 (74%, was 105).** Class 10 carries most
+of it: NDA asks at Class 10 depth, so the Class 11-12 chapters add mostly similar pairs (a fact
+inside a longer answer). Bare by design: Class 12 genetics, biotechnology, populations and
+d-block chemistry, which NDA does not ask.
 
 ### JEE Mains against the State Board (plans `pairs/jee-{maths,physics,chemistry}-sb.json`, 2026-12-03 to 12-04)
 
