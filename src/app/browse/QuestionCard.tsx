@@ -75,7 +75,6 @@ export default function QuestionCard({
   question,
   index,
   canEdit,
-  isLoggedIn,
   supabaseUrl,
   hideContext = false,
   includeExam = false,
@@ -93,8 +92,6 @@ export default function QuestionCard({
   index: number;
   /** True when the viewer can edit questions (ADMIN or TEACHER per migration 0025). */
   canEdit: boolean;
-  /** True when ANY signed-in user (TEACHER or ADMIN) — drives Report dialog behaviour. */
-  isLoggedIn: boolean;
   supabaseUrl: string;
   hideContext?: boolean;
   /** Surface the exam in the breadcrumb (used when no exam filter is active). */
@@ -846,7 +843,7 @@ export default function QuestionCard({
                     Edit question
                   </Link>
                 )}
-                <ReportQuestionDialog questionId={question.id} isLoggedIn={isLoggedIn} />
+                <ReportQuestionDialog questionId={question.id} />
               </div>
             </div>
           </div>

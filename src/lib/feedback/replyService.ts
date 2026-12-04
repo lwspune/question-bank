@@ -46,7 +46,8 @@ export async function saveFeedbackReply(
     .eq("id", input.feedbackId)
     .maybeSingle();
   if (reqErr) throw new Error(`saveFeedbackReply request: ${reqErr.message}`);
-  if (!request || request.kind !== "feature" || !request.message) {
+  // A feature request or, since 0314, a problem: both get replies. Never an NPS score.
+  if (!request || (request.kind !== "feature" && request.kind !== "problem") || !request.message) {
     return { ok: false, status: 404, error: "No such request." };
   }
 
@@ -64,6 +65,8 @@ export async function saveFeedbackReply(
       {
         feedback_id: input.feedbackId,
         user_id: request.user_id,
+        // Part of the composite FK to user_feedback (0243): it must be the request's kind.
+        kind: request.kind,
         status: input.reply.status,
         note: input.reply.note,
         replied_by: input.repliedBy,
@@ -75,7 +78,7 @@ export async function saveFeedbackReply(
     if (error) throw new Error(`saveFeedbackReply write: ${error.message}`);
   }
 
-  const email = await mailReply(admin, request.user_id, input.feedbackId, request.message, input.reply, deps);
+  const email = await mailReply(admin, request.user_id, input.feedbackId, request.message, request.kind, input.reply, deps);
   return { ok: true, email };
 }
 
@@ -84,6 +87,7 @@ async function mailReply(
   userId: string,
   feedbackId: string,
   message: string,
+  kind: "feature" | "problem",
   reply: Reply,
   deps: Deps
 ): Promise<ReplyEmailOutcome> {
@@ -104,6 +108,7 @@ async function mailReply(
   const built = buildFeedbackReplyEmail({
     name: (meta.full_name ?? meta.name ?? "").trim(),
     request: message,
+    kind,
     status: reply.status,
     note: reply.note,
   });
@@ -148,13 +153,13 @@ type OwnRow = {
     | null;
 };
 
-/** The student's own feature requests, newest first, each with its reply. A
- *  student sends a handful, so one page of 100 is the whole list. */
+/** The student's own feature requests and problems (0314), newest first, each
+ *  with its reply. A student sends a handful, so one page of 100 is the whole list. */
 export async function listOwnRequests(db: SupabaseClient): Promise<OwnRequest[]> {
   const { data, error } = await db
     .from("user_feedback")
     .select("id, message, created_at, feedback_replies(status, note, replied_at, seen_at)")
-    .eq("kind", "feature")
+    .in("kind", ["feature", "problem"])
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) throw new Error(`listOwnRequests: ${error.message}`);

@@ -26,6 +26,8 @@ import type { ExportViewerAccess } from "@/lib/export/viewerAccess";
 import PassOffer from "@/app/browse/PassOffer";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import type { CheckoutSurface } from "@/components/billing/useCheckout";
+import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
+import { downloadRef } from "@/lib/feedback/studyMoments";
 
 /**
  * A chapter sheet's PDF download box: the /notes formula sheet (2026-10-10)
@@ -88,6 +90,8 @@ export default function SheetDownload({
   const [access, setAccess] = useState<ExportViewerAccess | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [wantPass, setWantPass] = useState(false);
+  // A file was saved in this dialog: "How was this sheet?" may show (0314).
+  const [downloaded, setDownloaded] = useState(false);
   const [justBought, setJustBought] = useState(false);
   const [busy, setBusy] = useState(false);
   const [here, setHere] = useState<string | undefined>(undefined);
@@ -162,6 +166,7 @@ export default function SheetDownload({
       a.remove();
       URL.revokeObjectURL(url);
       toast.success(successToast);
+      setDownloaded(true);
       if (onFree) {
         trackFunnel("free_download_used", { kind });
         void loadAccess();
@@ -258,6 +263,15 @@ export default function SheetDownload({
             </DialogFooter>
             {/* Under the buttons, in the download view only (lib/profile/userRole). */}
             <RoleQuestion box={kind} enabled={signedIn && !access?.isStaff} className="shrink-0" />
+            {/* "How was this?" (0314): after a file is saved, one prompt a day at most. */}
+            {downloaded && (
+              <StudyMomentPrompt
+                moment="download"
+                item={downloadRef("sheet", fallbackFilename)}
+                question="How was this sheet?"
+                className="mx-6 mb-4 shrink-0"
+              />
+            )}
           </>
         ) : pass ? (
           <PassOffer

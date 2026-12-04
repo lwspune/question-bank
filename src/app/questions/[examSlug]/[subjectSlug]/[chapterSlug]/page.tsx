@@ -371,7 +371,6 @@ export default async function ChapterQuestionsPage(props: Params) {
               questions={questions.rows}
               pageOffset={0}
               canEdit={false}
-              isLoggedIn={false}
               supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
               includeExam={false}
               breadcrumbFixed={{ subject: true, chapter: true }}

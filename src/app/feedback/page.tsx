@@ -98,7 +98,7 @@ function YourSuggestions({ requests }: { requests: OwnRequest[] }) {
   return (
     <section aria-labelledby="your-suggestions" className="space-y-3">
       <h2 id="your-suggestions" className="text-sm font-semibold">
-        Your suggestions
+        What you sent us
       </h2>
       <ul className="space-y-3">
         {requests.map((r) => (

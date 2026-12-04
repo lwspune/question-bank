@@ -61,4 +61,7 @@ export function isReportStatus(value: unknown): value is ReportStatus {
 }
 
 export const REPORT_DETAILS_MAX = 2000;
+
+/** Reports one student may file in 24 hours (migration 0314's trigger; staff are not capped). */
+export const REPORTS_PER_DAY = 30;
 export const REPORT_RESOLUTION_NOTE_MAX = 2000;

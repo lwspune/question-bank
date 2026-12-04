@@ -31,6 +31,8 @@ import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "@/app/browse/PassOffer";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import { cn } from "@/lib/utils";
+import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
+import { downloadRef } from "@/lib/feedback/studyMoments";
 
 type Kind = "paper" | "key";
 
@@ -86,6 +88,8 @@ export default function PaperDownload({
   const [wantPass, setWantPass] = useState(false);
   const [justBought, setJustBought] = useState(false);
   const [busyKind, setBusyKind] = useState<Kind | null>(null);
+  // A file was saved in this dialog: "How was this paper?" may show (0314).
+  const [downloaded, setDownloaded] = useState(false);
   const [here, setHere] = useState<string | undefined>(undefined);
   const [lang, setLang] = useQuestionLang(altLang);
   const mobilePrompt = useMobilePrompt();
@@ -175,6 +179,7 @@ export default function PaperDownload({
       a.remove();
       URL.revokeObjectURL(url);
       toast.success(kind === "paper" ? "Question paper downloaded" : "Answer key downloaded");
+      setDownloaded(true);
       if (onFree) {
         trackFunnel("free_download_used", { kind });
         void loadAccess();
@@ -307,6 +312,15 @@ export default function PaperDownload({
             </DialogFooter>
             {/* Under the buttons, in the download view only (lib/profile/userRole). */}
             <RoleQuestion box={box} enabled={signedIn && !access?.isStaff} className="shrink-0" />
+            {/* "How was this?" (0314): after a file is saved, one prompt a day at most. */}
+            {downloaded && (
+              <StudyMomentPrompt
+                moment="download"
+                item={downloadRef(boardPaper ? "board" : "mock", slug)}
+                question="How was this paper?"
+                className="mx-6 mb-4 shrink-0"
+              />
+            )}
           </>
         ) : pass ? (
           <PassOffer

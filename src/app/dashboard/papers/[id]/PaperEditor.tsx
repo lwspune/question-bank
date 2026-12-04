@@ -446,7 +446,6 @@ export default function PaperEditor({
                               question={q}
                               index={i + 1}
                               canEdit={canEditContent}
-                              isLoggedIn
                               includeExam
                               hideCart
                               supabaseUrl={supabaseUrl}
