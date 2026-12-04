@@ -1,0 +1,27 @@
+{
+ "note": "MHT-CET Mathematics chapters -> the MH State Board Class 11 and HSC Class 12 chapters that teach them, matched by chapter name (2026-12-04): MHT-CET is set on the Balbharati syllabus, so the names mostly agree. Runs that share a board chapter are grouped, so each board question is read once against every CET chapter it may match. Quadratic Equations (6) has no board chapter of its own and rides with XI Complex Numbers; CET files continuity under Limits and Differentiation, so XI Continuity rides with the limits-differentiation run. Not run: XI Binomial Theorem (no CET chapter). Read by the main session alone, one pass (owner, 2026-12-04: no agents); Determinants and Matrices first as the pilot. Run name = <slug>-<settled date>.",
+ "exam": "MHT-CET",
+ "subject": "Maths",
+ "boardExams": { "XI": "Maharashtra State Board Class 11", "XII": "Maharashtra HSC Class 12" },
+ "boardSubjects": { "XI": "Mathematics", "XII": "Mathematics" },
+ "runs": [
+  { "slug": "mht-cet-maths-matrices", "targets": ["Determinants and Matrices"], "board": ["XI|Determinants and Matrices", "XII|Matrices"] },
+  { "slug": "mht-cet-maths-complex", "targets": ["Complex Numbers", "Quadratic Equations"], "board": ["XI|Complex Numbers"] },
+  { "slug": "mht-cet-maths-permutation-combination", "targets": ["Permutations and Combinations"], "board": ["XI|Permutations and Combination"] },
+  { "slug": "mht-cet-maths-sequence-series", "targets": ["Sequences and Series"], "board": ["XI|Sequences and Series"] },
+  { "slug": "mht-cet-maths-functions", "targets": ["Sets, Relations and Functions"], "board": ["XI|Sets and Relations", "XI|Functions"] },
+  { "slug": "mht-cet-maths-trigonometry", "targets": ["Trigonometric Functions", "Trigonometry - II"], "board": ["XI|Angle and its Measurement", "XI|Trigonometry - I", "XI|Trigonometry - II", "XII|Trigonometric Functions"] },
+  { "slug": "mht-cet-maths-lines", "targets": ["Straight Line", "Pair of Straight Lines"], "board": ["XI|Straight Line", "XII|Pair of Straight Lines"] },
+  { "slug": "mht-cet-maths-conics", "targets": ["Circle", "Conic Sections"], "board": ["XI|Circle", "XI|Conic Sections"] },
+  { "slug": "mht-cet-maths-limits-differentiation", "targets": ["Limits", "Differentiation"], "board": ["XI|Limits", "XI|Continuity", "XI|Differentiation", "XII|Differentiation"] },
+  { "slug": "mht-cet-maths-application-of-derivatives", "targets": ["Applications of Derivative"], "board": ["XII|Application of Derivatives"] },
+  { "slug": "mht-cet-maths-indefinite-integration", "targets": ["Indefinite Integration"], "board": ["XII|Indefinite Integration"] },
+  { "slug": "mht-cet-maths-definite-integration", "targets": ["Definite Integration", "Applications of Definite Integral"], "board": ["XII|Definite Integration", "XII|Application of Definite Integration"] },
+  { "slug": "mht-cet-maths-differential-equations", "targets": ["Differential Equations"], "board": ["XII|Differential Equations"] },
+  { "slug": "mht-cet-maths-vectors-3d", "targets": ["Vectors", "Line and Plane"], "board": ["XII|Vectors", "XII|Line and Planes"] },
+  { "slug": "mht-cet-maths-probability", "targets": ["Probability Distribution", "Binomial Distribution"], "board": ["XI|Probability", "XII|Probability Distributions", "XII|Binomial Distribution"] },
+  { "slug": "mht-cet-maths-statistics", "targets": ["Measures of Dispersion"], "board": ["XI|Measures of Dispersion"] },
+  { "slug": "mht-cet-maths-reasoning", "targets": ["Mathematical Logic"], "board": ["XII|Mathematical Logic"] },
+  { "slug": "mht-cet-maths-linear-programming", "targets": ["Linear Programming"], "board": ["XII|Linear Programming"] }
+ ]
+}
