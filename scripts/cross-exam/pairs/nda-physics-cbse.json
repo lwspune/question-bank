@@ -1,9 +1,11 @@
 {
-  "note": "NDA Physics chapters -> the CBSE Class 10 (NCERT) Science chapters that teach them. Started 2026-12-03 with the two light chapters, Light: Reflection and Refraction and The Human Eye and the Colourful World, read against NDA Light and Optics (one run, so each board question is read once). Matched by chapter name. Not run yet: Electricity and Magnetic Effects of Electric Current, and the eye's anatomy, which NDA files under Biology (Human Physiology). Read by the main session alone, one pass, no agents (owner, 2026-12-03). Run name = <slug>-<settled date>.",
+  "note": "NDA Physics chapters -> the CBSE Class 10 (NCERT) Science chapters that teach them. Started 2026-12-03 with the two light chapters, Light: Reflection and Refraction and The Human Eye and the Colourful World, read against NDA Light and Optics (one run, so each board question is read once). Matched by chapter name. Not run yet: Electricity and Magnetic Effects of Electric Current, and the eye's anatomy, which NDA files under Biology (Human Physiology). Read by the main session alone, one pass, no agents (owner, 2026-12-03). Run name = <slug>-<settled date>. Classes 10-12 completed 2026-12-04 (owner: agents, up to 10 at once): Class X Electricity and Magnetic Effects of Electric Current, and the CBSE Class 11 and 12 Physics books (NCERT exercises, plus the 2022-2026 Class 12 board papers), mapped from the syllabus rulings' ncert.coveredBy (scripts/syllabus/data/phy-nda-rulings.json, rolled up to chapters), plus XII Electromagnetic Induction and Alternating Current for NDA's Electrical Devices (generators, transformers), as the State Board plan did by owner decision. Every Class 11 chapter is run. Not run (no NDA subtopic cites them): XII Wave Optics, XII Semiconductor Electronics. Two passes per slice and the main session settles, per the README.",
   "exam": "NDA",
   "subject": "Physics",
   "boardExams": {
-    "X": "CBSE Class 10"
+    "X": "CBSE Class 10",
+    "XI": "CBSE Class 11",
+    "XII": "CBSE Class 12"
   },
   "boardSubjects": {
     "X": "Science"
@@ -17,6 +19,91 @@
       "board": [
         "X|Light — Reflection and Refraction",
         "X|The Human Eye and the Colourful World"
+      ]
+    },
+    {
+      "slug": "nda-physics-cbse-electricity",
+      "targets": [
+        "Electricity and Magnetism",
+        "Units, Measurement and Dimensions"
+      ],
+      "board": [
+        "X|Electricity",
+        "X|Magnetic Effects of Electric Current",
+        "XII|Electric Charges and Fields",
+        "XII|Electrostatic Potential and Capacitance",
+        "XII|Current Electricity",
+        "XII|Moving Charges and Magnetism",
+        "XII|Magnetism and Matter",
+        "XII|Electromagnetic Induction",
+        "XII|Alternating Current"
+      ]
+    },
+    {
+      "slug": "nda-physics-cbse-optics",
+      "targets": [
+        "Light and Optics",
+        "Modern Physics"
+      ],
+      "board": [
+        "XII|Ray Optics and Optical Instruments",
+        "XII|Electromagnetic Waves"
+      ]
+    },
+    {
+      "slug": "nda-physics-cbse-modern",
+      "targets": [
+        "Modern Physics"
+      ],
+      "board": [
+        "XII|Dual Nature of Radiation and Matter",
+        "XII|Atoms",
+        "XII|Nuclei"
+      ]
+    },
+    {
+      "slug": "nda-physics-cbse-mechanics",
+      "targets": [
+        "Kinematics and Motion",
+        "Laws of Motion and Forces",
+        "Work, Energy and Power",
+        "Units, Measurement and Dimensions",
+        "Gravitation",
+        "Astronomy and Space"
+      ],
+      "board": [
+        "XI|Units and Measurement",
+        "XI|Motion in a Straight Line",
+        "XI|Motion in a Plane",
+        "XI|Laws of Motion",
+        "XI|Work, Energy and Power",
+        "XI|System of Particles and Rotational Motion",
+        "XI|Gravitation"
+      ]
+    },
+    {
+      "slug": "nda-physics-cbse-matter-heat",
+      "targets": [
+        "Fluid Mechanics and Properties of Matter",
+        "Heat and Thermodynamics"
+      ],
+      "board": [
+        "XI|Mechanical Properties of Solids",
+        "XI|Mechanical Properties of Fluids",
+        "XI|Thermal Properties of Matter",
+        "XI|Thermodynamics",
+        "XI|Kinetic Theory"
+      ]
+    },
+    {
+      "slug": "nda-physics-cbse-waves",
+      "targets": [
+        "Oscillations and Waves",
+        "Sound"
+      ],
+      "board": [
+        "XI|Oscillations",
+        "XI|Waves"
       ]
     }
   ]
