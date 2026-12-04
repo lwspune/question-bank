@@ -109,12 +109,13 @@ export default function HeaderBar({
 
   const examNav = resolveExamNav(examSlug, examIds, notesExamSlugs, soleGuides);
   // The split (lib/pyqs/tabSplit, experiment pyqs-tab): half of signed-in
-  // students keep the filtered bank for the trial. Staff always keep it.
+  // students keep the filtered bank for the trial. Staff always keep it; a
+  // superadmin always gets the new tab.
   const arm = viewerTabArm({ loading: sessionLoading, arm: session?.pyqsTabArm ?? null });
   const browseHref = resolveBankHref(examSlug ? examIds[examSlug] ?? null : null);
   const nav = {
     ...examNav,
-    bankHref: pyqsTabFromNav({ bankHref: examNav.bankHref, examSlug, stored: lastChapters, arm, browseHref, isStaff: !!session?.isStaff }),
+    bankHref: pyqsTabFromNav({ bankHref: examNav.bankHref, examSlug, stored: lastChapters, arm, browseHref, isStaff: !!session?.isStaff, isSuperadmin: !!session?.isSuperadmin }),
   };
   // Signed-in taps only: the readout compares students, and anon is not split.
   const onBankTap = session ? () => sendActivity({ kind: "surface_viewed", surface: "pyqs_tab", to: pyqsTabDestination(nav.bankHref, examSlug) }) : undefined;

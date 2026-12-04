@@ -88,6 +88,13 @@ describe("pyqsTabFromNav for a student with no exam, and for staff (2026-12-04)"
     expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, arm: "new", browseHref, isStaff: true })).toBe(browseHref);
     expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "new", browseHref: "/browse", isStaff: true })).toBe("/browse");
   });
+
+  it("gives a superadmin the new tab, whichever half their account falls in (owner, 2026-12-04)", () => {
+    const su = { stored, browseHref, isStaff: true, isSuperadmin: true };
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "old" })).toBe("/questions/nda/mathematics/probability");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "new" })).toBe("/questions/nda/mathematics/probability");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/browse", examSlug: null, arm: "old" })).toBe("/questions");
+  });
 });
 
 describe("pyqsTabDestination: where a tap went, for the tap event", () => {

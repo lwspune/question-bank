@@ -29,7 +29,9 @@ export const PYQS_INDEX_HREF = "/questions";
  * the chapter, where the tab points at this exam's PYQs page; anything else
  * (an intl exam's bank) is left as it is. With no exam the new half goes to
  * the exam picker on /questions (2026-12-04; it was the bare bank). Staff
- * (teachers and admins) always get the bank: they build papers there.
+ * (teachers and admins) always get the bank: they build papers there. A
+ * superadmin always gets the new tab, whichever half (owner, 2026-12-04: the
+ * owner sees what students see; staff are left out of the readout anyway).
  */
 export function pyqsTabFromNav(input: {
   bankHref: string;
@@ -39,11 +41,13 @@ export function pyqsTabFromNav(input: {
   arm?: PyqsTabArm;
   browseHref?: string;
   isStaff?: boolean;
+  isSuperadmin?: boolean;
 }): string {
   const { bankHref, examSlug, stored } = input;
-  if (input.isStaff && input.browseHref) return input.browseHref;
-  if (!examSlug) return input.arm === "new" ? PYQS_INDEX_HREF : bankHref;
+  const arm = input.isSuperadmin ? "new" : input.arm;
+  if (input.isStaff && !input.isSuperadmin && input.browseHref) return input.browseHref;
+  if (!examSlug) return arm === "new" ? PYQS_INDEX_HREF : bankHref;
   if (bankHref !== pyqsExamHref(examSlug)) return bankHref;
-  if (input.arm === "old" && input.browseHref) return input.browseHref;
+  if (arm === "old" && input.browseHref) return input.browseHref;
   return pyqsTabHref({ examSlug, stored, fallback: bankHref });
 }
