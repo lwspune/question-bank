@@ -572,6 +572,7 @@ describe("exam tiers", () => {
       "cbse-12",
       "isc-12",
       "up-board-12",
+      "karnataka-12",
       "mh-sb-11",
       "mh-hsc-12",
       "ipmat-indore",

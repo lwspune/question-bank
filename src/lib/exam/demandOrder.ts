@@ -49,6 +49,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "MH Scholarship", // added 2026-11-20 (Class 4 and 7 public), no demand data yet
   "gate-cs", // added 2026-11-23 (GATE CS Wave 1), no demand data yet; the "GATE" family key once a second branch joins
   "CTET", // added 2026-11-29 (Paper I and Paper II), no demand data yet
+  "karnataka-12", // added 2026-12-04 (II PUC; a one-class board shows as an exam card, not a family), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {
