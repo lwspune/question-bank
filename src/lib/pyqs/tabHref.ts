@@ -1,0 +1,21 @@
+/**
+ * Where the PYQs tab goes (owner, 2026-12-04): the chapter the student was
+ * last on in their exam, else that exam's page, else the exam picker.
+ *
+ * The server renders the tab with the exam page (no storage on the server,
+ * and the header is cached for everyone); the browser then swaps in the
+ * remembered chapter. Pure. Spec: tests/pyqs-core.test.ts.
+ */
+import { isOwnChapterHref, type LastChapters } from "@/lib/pyqs/lastChapter";
+
+export function pyqsExamHref(examSlug: string): string {
+  return `/questions/${examSlug}`;
+}
+
+export function pyqsTabHref(input: { examSlug: string | null; stored: LastChapters; fallback: string }): string {
+  const { examSlug, stored, fallback } = input;
+  if (!examSlug) return fallback;
+  const last = stored[examSlug];
+  if (last && isOwnChapterHref(examSlug, last.href)) return last.href;
+  return pyqsExamHref(examSlug);
+}
