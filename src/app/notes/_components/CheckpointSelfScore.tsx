@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
 import { fetchOwnProgressRow, postProgress } from "./progressClient";
 
 /**
@@ -24,6 +25,9 @@ export default function CheckpointSelfScore({
 }) {
   const [saved, setSaved] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  // Set by a save in THIS visit, not by a score loaded from before: the
+  // "How were these notes?" prompt follows the checkpoint, not a revisit.
+  const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -44,6 +48,7 @@ export default function CheckpointSelfScore({
     try {
       await postProgress({ subtopicSlug, chapterSlug, subjectRoute, checkpoint: { score, total } });
       toast.success(`Saved — ${score}/${total}`);
+      setJustSaved(true);
     } catch {
       setSaved(prev);
       toast.error("Couldn't save your score.");
@@ -80,6 +85,14 @@ export default function CheckpointSelfScore({
         <p className="mt-2 text-xs text-muted-foreground">
           Saved: {saved}/{total} — updates your progress.
         </p>
+      )}
+      {justSaved && (
+        <StudyMomentPrompt
+          moment="notes_checkpoint"
+          item={`${subjectRoute}/${chapterSlug}/${subtopicSlug}`}
+          question="How were these notes?"
+          className="mt-4"
+        />
       )}
     </div>
   );

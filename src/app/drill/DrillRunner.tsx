@@ -5,6 +5,8 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowRight, Check, Clock, Loader2, RefreshCw, RotateCcw, X } from "lucide-react";
 import BlockText from "@/components/math/BlockText";
+import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
+import { drillRef } from "@/lib/feedback/studyMoments";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
@@ -152,6 +154,13 @@ export default function DrillRunner({
             body="One notification a day at most, only when mistakes are waiting. Never on a day you already practised."
           />
         )}
+        {/* "How was this?" (0314): asked as the drill ends, one prompt a day at most. */}
+        <StudyMomentPrompt
+          moment="drill"
+          item={drillRef(questions.map((q) => q.id))}
+          question="How was this drill?"
+          className="mt-4"
+        />
       </>
     );
   }
