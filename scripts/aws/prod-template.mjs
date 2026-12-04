@@ -14,7 +14,8 @@
 // - noindex on any host but ours (a viewer-response function), so the stack can be proved on its
 //   cloudfront.net address and keeps working unchanged once the domains point at it.
 // - the domains, only when a certificate (us-east-1) is given.
-// - the payment-check cron every 30 minutes, OFF until the switch (Vercel's runs until then).
+// - the payment-check cron every 30 minutes, OFF until the switch (Vercel's runs until then): a small
+//   function that calls the URL (CRON_CODE), never an EventBridge connection (see CRON_CODE).
 // - alarm emails on server errors and throttling.
 import { readFileSync, writeFileSync } from "node:fs";
 import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
@@ -74,6 +75,23 @@ const KEY_HEADERS = [...SERVER_CACHE_HEADERS, "x-forwarded-host", "x-pv-variant"
 
 /** robots and sitemaps: Next sends max-age=0, which Vercel's CDN overrides and CloudFront obeys. */
 const FEED_PATTERNS = ["/robots.txt", "/sitemap*", "/questions-sitemap*"];
+
+/**
+ * The payment-check caller: the schedule runs it every 30 minutes. It replaced an EventBridge
+ * connection (2026-12-04), which a single 401 switched off for good, and which kept getting 401
+ * while the same token sent by hand got 200. A failed call is logged and thrown (the alarm counts
+ * it), and the next slot simply tries again. CommonJS, inline: no build, no package.
+ */
+export const CRON_CODE = `exports.handler = async () => {
+  const res = await fetch(process.env.CRON_URL, {
+    headers: { authorization: "Bearer " + process.env.CRON_SECRET },
+    signal: AbortSignal.timeout(50000),
+  });
+  const body = (await res.text()).slice(0, 500);
+  console.log("payment check: HTTP " + res.status + " " + body);
+  if (!res.ok) throw new Error("payment check failed: HTTP " + res.status);
+};
+`;
 
 export const NOINDEX_CODE = `function handler(event) {
   var ours = ${JSON.stringify(OUR_DOMAINS)};
@@ -464,53 +482,64 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
         },
       },
 
-      // The payment check (Vercel Cron until the switch): every 30 minutes, GET with the bearer.
-      CronConnection: {
-        Type: "AWS::Events::Connection",
-        Properties: {
-          AuthorizationType: "API_KEY",
-          AuthParameters: { ApiKeyAuthParameters: { ApiKeyName: "Authorization", ApiKeyValue: { "Fn::Sub": "Bearer ${CronSecret}" } } },
-        },
-      },
-      CronDestination: {
-        Type: "AWS::Events::ApiDestination",
-        Properties: {
-          ConnectionArn: { "Fn::GetAtt": ["CronConnection", "Arn"] },
-          HttpMethod: "GET",
-          InvocationEndpoint: {
-            "Fn::If": [
-              "HasDomains",
-              { "Fn::Sub": ["https://${D}/api/cron/payment-check", { D: { "Fn::Select": [0, { "Fn::Split": [",", { Ref: "Domains" }] }] } }] },
-              { "Fn::Sub": "https://${Distribution.DomainName}/api/cron/payment-check" },
-            ],
-          },
-          InvocationRateLimitPerSecond: 1,
-        },
-      },
-      CronRole: {
+      // The payment check (Vercel Cron until the switch): every 30 minutes, its function GETs with the bearer.
+      CronLogs: logGroup(`${PREFIX}-payment-check`),
+      // Logs only: the function needs nothing in AWS, just the internet.
+      CronFunctionRole: {
         Type: "AWS::IAM::Role",
         Properties: {
           AssumeRolePolicyDocument: {
             Version: "2012-10-17",
-            Statement: [{ Effect: "Allow", Principal: { Service: "events.amazonaws.com" }, Action: "sts:AssumeRole" }],
+            Statement: [{ Effect: "Allow", Principal: { Service: "lambda.amazonaws.com" }, Action: "sts:AssumeRole" }],
           },
-          Policies: [
-            {
-              PolicyName: "invoke-cron",
-              PolicyDocument: {
-                Version: "2012-10-17",
-                Statement: [{ Effect: "Allow", Action: "events:InvokeApiDestination", Resource: { "Fn::GetAtt": ["CronDestination", "Arn"] } }],
+          ManagedPolicyArns: ["arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"],
+        },
+      },
+      CronFunction: {
+        Type: "AWS::Lambda::Function",
+        DependsOn: ["CronLogs"],
+        Properties: {
+          FunctionName: `${PREFIX}-payment-check`,
+          Role: { "Fn::GetAtt": ["CronFunctionRole", "Arn"] },
+          Runtime: RUNTIME,
+          Handler: "index.handler",
+          Code: { ZipFile: CRON_CODE },
+          Architectures: ["arm64"],
+          MemorySize: 128,
+          Timeout: 60,
+          Environment: {
+            Variables: {
+              CRON_SECRET: { Ref: "CronSecret" },
+              CRON_URL: {
+                "Fn::If": [
+                  "HasDomains",
+                  { "Fn::Sub": ["https://${D}/api/cron/payment-check", { D: { "Fn::Select": [0, { "Fn::Split": [",", { Ref: "Domains" }] }] } }] },
+                  { "Fn::Sub": "https://${Distribution.DomainName}/api/cron/payment-check" },
+                ],
               },
             },
-          ],
+          },
         },
+      },
+      CronRetries: {
+        Type: "AWS::Lambda::EventInvokeConfig",
+        Properties: { FunctionName: { Ref: "CronFunction" }, Qualifier: "$LATEST", MaximumRetryAttempts: 0 },
       },
       PaymentCheckRule: {
         Type: "AWS::Events::Rule",
         Properties: {
           ScheduleExpression: "rate(30 minutes)",
           State: { "Fn::If": ["CronOn", "ENABLED", "DISABLED"] },
-          Targets: [{ Id: "payment-check", Arn: { "Fn::GetAtt": ["CronDestination", "Arn"] }, RoleArn: { "Fn::GetAtt": ["CronRole", "Arn"] } }],
+          Targets: [{ Id: "payment-check", Arn: { "Fn::GetAtt": ["CronFunction", "Arn"] } }],
+        },
+      },
+      CronPermission: {
+        Type: "AWS::Lambda::Permission",
+        Properties: {
+          FunctionName: { Ref: "CronFunction" },
+          Action: "lambda:InvokeFunction",
+          Principal: "events.amazonaws.com",
+          SourceArn: { "Fn::GetAtt": ["PaymentCheckRule", "Arn"] },
         },
       },
 
@@ -524,6 +553,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
       ServerErrorsAlarm: alarm("Errors", 10, "Server: 10+ errors in 5 minutes"),
       ServerThrottlesAlarm: alarm("Throttles", 1, "Server throttled: concurrency limit reached"),
       RevalidationErrorsAlarm: alarm("Errors", 10, "Page rebuilds: 10+ errors in 5 minutes", "RevalidationFunction"),
+      PaymentCheckErrorsAlarm: alarm("Errors", 1, "Payment check failed (next try in 30 minutes; Vercel Cron until the switch)", "CronFunction"),
     },
     Outputs: {
       SiteUrl: { Value: { "Fn::Sub": "https://${Distribution.DomainName}" } },
