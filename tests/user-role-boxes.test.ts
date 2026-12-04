@@ -14,7 +14,8 @@ const ROOT = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 
 const BOXES: { file: string; box: RegExp }[] = [
-  { file: "src/app/browse/DownloadDialog.tsx", box: /<RoleQuestion[^>]*box="browse"/ },
+  // Its box is a prop since 2026-12-04: browse, a PYQs chapter page or the cart.
+  { file: "src/app/browse/DownloadDialog.tsx", box: /<RoleQuestion[^>]*box=\{box\}/ },
   { file: "src/app/mock/_components/PaperDownload.tsx", box: /<RoleQuestion[^>]*box=\{box\}/ },
   { file: "src/app/homework/_components/HomeworkDownload.tsx", box: /<RoleQuestion[^>]*box="homework"/ },
   { file: "src/components/export/SheetDownload.tsx", box: /<RoleQuestion[^>]*box=\{kind\}/ },
