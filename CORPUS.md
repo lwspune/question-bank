@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## Karnataka II PUC PCMB (`karnataka-12`, PRIVATE 2026-12-04)
+
+**Source.** KSEAB's own PDFs from its II PUC student corner: the 2026 Exam 1 (March) and Exam 2 (April) papers for Physics, Chemistry, Mathematics and Biology, each with KSEAB's scheme of evaluation. The site keeps only the latest cycle, so 2025 is gone. Papers print Kannada then English; English only (owner). Runbook: `scripts/kseab-puc/README.md`.
+
+**Outcome.** 367 rows PRIVATE (120 MCQ, 40 fill-in-the-blank, the rest written), 6 figures. Every MCQ and blank solved blind before the scheme was opened: 120/120 and 40/40. Biology Exam 1 Q5: the scheme prints (b) OR (c); keyed (c), the textbook's answer. Chemistry Exam 1 Q5 = Exam 2 Q11 word for word, one row.
+
+**Traps.** (1) Part E in Physics and Biology is for visually-challenged candidates only (it replaces diagram questions) and is left out; Chemistry's and Maths' Part E are regular parts. (2) KSEAB's choice is over WHOLE questions ("Answer any FIVE", Q21-Q27), so `upManifest` gained `blocks`. (3) The PDF file names say 2027 (the cycle the page serves); the papers were sat in 2026.
+
 ## MH SSC Class 10 Marathi First Language (`mh-ssc-10`, PUBLIC 2026-12-02)
 
 **Source.** The board's own Marathi first-language papers (code 01, textbook कुमारभारती), March and June/July sittings of 2024, 2025 and 2026: six papers, 80 marks each, Marathi only. No English version exists and none is made: the rows are canonical Marathi, not translations.
