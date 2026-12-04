@@ -66,8 +66,11 @@ export const VIEWER_REQUEST_CODE = `function handler(event) {
   return request;
 }`;
 
-/** Added to Next's own cache-key headers: the host and the variant above. Ten at most (AWS). */
-const KEY_HEADERS = [...SERVER_CACHE_HEADERS, "x-forwarded-host", "x-pv-variant"];
+/** Added to Next's own cache-key headers: the host, the variant above and authorization. Ten at most (AWS). */
+// authorization: CloudFront DROPS it from GET and HEAD to a function URL unless it is in the cache
+// key, which broke every GET with a bearer (payment check, GoPost leads, nda-tracker by-ids) on
+// 2026-12-04. In the key it is also never served across tokens.
+const KEY_HEADERS = [...SERVER_CACHE_HEADERS, "x-forwarded-host", "x-pv-variant", "authorization"];
 
 /** robots and sitemaps: Next sends max-age=0, which Vercel's CDN overrides and CloudFront obeys. */
 const FEED_PATTERNS = ["/robots.txt", "/sitemap*", "/questions-sitemap*"];

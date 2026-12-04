@@ -207,6 +207,14 @@ describe("cache key", () => {
     expect(run("/notes", { host: "intl.pyqvault.com" }).host).toBe("intl.pyqvault.com");
   });
 
+  it("passes Authorization on GET, which CloudFront drops unless it is in the cache key", () => {
+    // The payment-check schedule, GoPost's lead pull and nda-tracker's question fetch are GETs with
+    // a bearer; without this each answered 401 on AWS (found 2026-12-04, no AWS run of the check).
+    const h = R(buildProdTemplate(base)).ServerCachePolicy.Properties.CachePolicyConfig.ParametersInCacheKeyAndForwardedToOrigin.HeadersConfig.Headers;
+    expect(h).toContain("authorization");
+    expect(h.length).toBeLessThanOrEqual(10);
+  });
+
   it("leaves other pages one shared copy, whatever the cookies or country", () => {
     expect(run("/notes", { cookies: { qb_exam: "nda", "sb-x-auth-token": "t" }, country: "US" }).variant).toBeUndefined();
   });
