@@ -10,6 +10,7 @@ import StageNudge from "./StageNudge";
 import ResultCheckCard from "./ResultCheckCard";
 import StudyTimeCard from "./StudyTimeCard";
 import ClassOfferCard from "./ClassOfferCard";
+import AnswerCheckCard from "./AnswerCheckCard";
 import ScoreCalcPromo from "@/components/ScoreCalcPromo";
 import { promotedCalculator } from "@/lib/scoreCalc/score";
 import type { MeData } from "@/lib/me/load";
@@ -131,6 +132,11 @@ export default function MeView({
         ) : (
           <ClassOfferCard data={data.classOffer} />
         ))}
+
+      {/* Answer-sheet checking (2026-12-04): a board student who has never
+          sent a sheet is pointed at their exam's past papers. A link only, so
+          the staff view shows it as the student sees it. */}
+      {data.answerCheck && <AnswerCheckCard exam={data.answerCheck} />}
 
       {/* The reminder ask, one row, only while mistakes are waiting and
           only until it is answered on any screen (2026-10-05). */}

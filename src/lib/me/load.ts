@@ -36,6 +36,7 @@ import { firstMockHref, firstNotesHref } from "@/lib/exam/examLinks";
 import { loadStudyCard, studyExamOf, type StudyExam } from "@/lib/studyTime/reportServer";
 import type { StudyCard } from "@/lib/studyTime/report";
 import { loadClassOffer, type ClassOfferCardData } from "@/lib/classes/meOfferServer";
+import { answerCheckHomeExam } from "@/lib/answerSheets/promo";
 
 /** The header fields (greeting, exams, focus) plus the Home tab's own cards. */
 export type MeData = MeHeaderData & {
@@ -65,6 +66,10 @@ export type MeData = MeHeaderData & {
    *  Class 10 student, offline NDA classes for an NDA student, or null.
    *  Optional so older fixtures stay small. */
   classOffer?: ClassOfferCardData | null;
+  /** Answer-sheet checking (2026-12-04): the exam whose past papers to write,
+   *  for a board student who has never sent a sheet; else null. Optional so
+   *  older fixtures stay small. */
+  answerCheck?: { slug: string; name: string; href: string } | null;
 };
 
 export async function loadMe(
@@ -119,7 +124,7 @@ export async function loadMe(
   // ROUND 2: the reads that need round 1 (the focus, the exams), at once.
   // Each is best effort: a failed read costs its card, never the page.
   const studySlug = startNextExam({ focusSlug, targets });
-  const [continueItems, resultChecked, startNext, studyCard, classOffer] = await Promise.all([
+  const [continueItems, resultChecked, startNext, studyCard, classOffer, sentASheet] = await Promise.all([
     // Where they were last working, across the bank, /board, notes and
     // homework (2026-11-06).
     loadContinue(
@@ -160,6 +165,12 @@ export async function loadMe(
       console.error("class offer read failed", e instanceof Error ? e.message : e);
       return null;
     }),
+    // Answer-sheet checking (2026-12-04): has this student ever sent a sheet?
+    // A failed read counts as yes, so the card is left out rather than wrong.
+    hasSentAnswerSheet(db, user.id).catch((e) => {
+      console.error("answer sheets read failed", e instanceof Error ? e.message : e);
+      return true;
+    }),
   ]);
   const cont = continueItems[0];
   const resultCheck = resultChecked.check;
@@ -192,5 +203,17 @@ export async function loadMe(
     startNext,
     study: studyCard ? { card: studyCard, exam: studyExamOf(studySlug) } : null,
     classOffer,
+    answerCheck: answerCheckHomeExam(linkOrder, sentASheet),
   };
+}
+
+/** Any sheet sent for checking, ever (an unfinished upload is not one). */
+async function hasSentAnswerSheet(db: SupabaseClient, userId: string): Promise<boolean> {
+  const { count, error } = await db
+    .from("answer_submissions")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .neq("status", "uploading");
+  if (error) throw new Error(error.message);
+  return (count ?? 0) > 0;
 }

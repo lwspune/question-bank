@@ -25,6 +25,9 @@ import { loadChapterTopPyqs } from "@/lib/homework/chapterTop";
 import { loadRevisionSheet } from "@/lib/board/revision/registry";
 import type { RevisionSheet } from "@/lib/board/revision/types";
 import BoardRevisionSheet from "@/app/board/_components/BoardRevisionSheet";
+import PaperCheckCard from "@/app/board/_components/PaperCheckCard";
+import { getPublishedPapers } from "@/lib/questionPapers/query";
+import { subjectPapersHref } from "@/lib/answerSheets/promo";
 import { hotOnly } from "@/lib/seo/prerenderBudget";
 import { getTwinsForQuestions, type QuestionTwins } from "@/lib/crossExam/query";
 import { ExamTwinChapterLine, ExamTwinsProvider } from "@/components/crossExam/ExamTwins";
@@ -198,7 +201,16 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
     ...data.pyqSittings.flatMap((s) => s.questions.map((q) => q.id)),
     ...(data.top?.slots ?? []).flatMap((s) => s.questions.map((q) => q.id)),
   ];
-  const [twins, printedMarks] = await Promise.all([loadTwins(questionIds), loadMarks(pyqIds)]);
+  const [twins, printedMarks, papers] = await Promise.all([
+    loadTwins(questionIds),
+    loadMarks(pyqIds),
+    // Answer-sheet checking (2026-12-04). A failed read only loses the card.
+    getPublishedPapers().catch((err) => {
+      console.error("board chapter: past papers unavailable", err);
+      return [];
+    }),
+  ]);
+  const papersHref = subjectPapersHref(papers, params.examSlug, data.examName, chapter.subjectName);
 
   return (
     <>
@@ -254,6 +266,8 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
             printedMarks={printedMarks}
           />
         </ExamTwinsProvider>
+
+        {papersHref && <PaperCheckCard href={papersHref} />}
       </main>
       <Footer />
     </>

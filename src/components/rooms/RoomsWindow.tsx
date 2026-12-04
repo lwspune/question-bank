@@ -44,6 +44,7 @@ import {
   X,
 } from "lucide-react";
 import RepeatLineView from "@/components/question/RepeatLineView";
+import CircleCheckCard from "./CircleCheckCard";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
 import {
@@ -1141,6 +1142,9 @@ function RoomChat({
           )}
         </div>
       )}
+
+      {/* Answer-sheet checking, in a board exam's circle (2026-12-04). */}
+      <CircleCheckCard slug={slug} onOpen={onClose} />
 
       <div
         ref={listRef}
