@@ -5,6 +5,7 @@
  * the attempt-first answer reveal. Shared by /board (BoardReader) and
  * /question-papers (PaperReader, 2026-10-09), so the two read the same.
  */
+import CartToggle from "@/components/cart/CartToggle";
 import type { ReactNode } from "react";
 import { Check, Maximize2, X } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
@@ -50,6 +51,7 @@ export default function BoardQuestionItem({
   meta,
   marks,
   selfMarked = null,
+  cart = false,
 }: {
   q: BoardQuestion;
   supabaseUrl: string;
@@ -75,6 +77,8 @@ export default function BoardQuestionItem({
   /** The student's earlier Understood / Review later on this question, where
    *  the page knows it (a homework day). */
   selfMarked?: SelfMark | null;
+  /** Show the + (add to the download cart, 2026-12-04): /board and Most Asked. Off on the paper readers, which download the whole paper. */
+  cart?: boolean;
 }) {
   const hasAnswer = questionHasAnswer(q);
   // The server is deciding this new answer (claim_reveal, 0228): a busy cursor.
@@ -104,6 +108,7 @@ export default function BoardQuestionItem({
           {bi ? <BilingualStem q={bi} field="text" /> : <BlockText text={q.text} />}
         </div>
         <PresentButton question={present} order={order} className="ml-auto mt-0.5" surface="board" />
+        {cart && <CartToggle questionId={q.id} />}
       </div>
 
       {q.imageUrl && (

@@ -236,6 +236,15 @@ describe("--click", () => {
     expect(clickScript("Chat with V")).toContain("aria-label");
   });
 
+  // 2026-12-04: the site-wide cart pill could not be tapped. A position:fixed
+  // element has offsetParent null, so an offsetParent test called every
+  // floating button (the cart pill, V's launcher) invisible.
+  it("can tap a floating (position: fixed) button: visibility is read from its boxes, not offsetParent", () => {
+    const js = clickScript("Open paper");
+    expect(js).not.toContain("offsetParent");
+    expect(js).toContain("getClientRects");
+  });
+
   // 2026-10-20: a button far down a long page (a notes practice rep) was clicked off screen, so the
   // shot showed the page top. It is scrolled to the middle of the screen first.
   it("can open a collapsed <details> section by its summary (notes 'Practice this concept')", () => {

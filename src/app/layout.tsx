@@ -12,6 +12,7 @@ import RoomsLauncher from "@/components/rooms/RoomsLauncher";
 import PendingSelfMarkSaver from "@/components/reveal/PendingSelfMarkSaver";
 import AppInstallCapture from "@/components/install/AppInstallCapture";
 import { CartProvider } from "@/lib/cart/CartProvider";
+import SiteCartPill from "@/components/cart/SiteCartPill";
 import { BookmarksProvider } from "@/lib/bookmarks/BookmarksProvider";
 import { MobilePromptProvider } from "@/lib/profile/MobilePromptProvider";
 import "./globals.css";
@@ -142,6 +143,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               browser from the auth cookie; no server read at render, so
               prerendered routes stay cached. */}
           <RoomsLauncher />
+          {/* The download cart on every page but /browse (its own) and focus
+              surfaces (2026-12-04). Renders and loads nothing until the cart
+              (localStorage) has a question; no server read at render. */}
+          <SiteCartPill />
           {/* Saves a signed-out "Review later" tap once the visitor is back
               signed in. One localStorage read per page; no server read at
               render, so prerendered routes stay cached. */}

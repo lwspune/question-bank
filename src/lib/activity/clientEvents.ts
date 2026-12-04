@@ -155,7 +155,7 @@ export type PaywallStep = (typeof PAYWALL_STEPS)[number];
  * chapter page's Download (2026-12-04): the same box as /browse's, told apart
  * so the two can be read together or alone.
  */
-export const DOWNLOAD_BOXES = ["browse", "pyqs", "mock", "board_paper", "homework", "top_pyqs", "formula", "revision"] as const;
+export const DOWNLOAD_BOXES = ["browse", "pyqs", "cart", "mock", "board_paper", "homework", "top_pyqs", "formula", "revision"] as const;
 export type DownloadBox = (typeof DOWNLOAD_BOXES)[number];
 const BOX_SET: ReadonlySet<string> = new Set(DOWNLOAD_BOXES);
 

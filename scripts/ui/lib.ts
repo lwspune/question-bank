@@ -251,9 +251,12 @@ export function clickScript(text: string): string {
   const scope = dialogs.length ? dialogs[dialogs.length - 1] : document;
   const pick = (root) => [...root.querySelectorAll("button, a, [role=button], summary")];
   const els = [...pick(scope), ...(scope === document ? [] : pick(document))];
+  // Visible = has a box on screen. Not the offset-parent test, which fails for a
+  // position:fixed element, so a floating button (the cart pill) never matched.
+  const shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
   // Visible text first, then aria-label, which is all an icon-only button has.
-  const el = els.find((e) => e.offsetParent !== null && (e.textContent || "").trim().startsWith(want))
-    || els.find((e) => e.offsetParent !== null && (e.getAttribute("aria-label") || "").startsWith(want));
+  const el = els.find((e) => shown(e) && (e.textContent || "").trim().startsWith(want))
+    || els.find((e) => shown(e) && (e.getAttribute("aria-label") || "").startsWith(want));
   if (!el) return false;
   // A button far down a long page would be tapped off screen and the shot would show the top.
   el.scrollIntoView({ block: "center" });

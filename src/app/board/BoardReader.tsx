@@ -502,6 +502,7 @@ function PyqSitting({
                 </div>
               )}
               <BoardQuestionItem
+                cart
                 q={q}
                 supabaseUrl={supabaseUrl}
                 present={fromBoardQuestion(q, {
@@ -642,6 +643,7 @@ function BlockSection({
               </div>
             )}
             <BoardQuestionItem
+              cart
               q={q}
               supabaseUrl={supabaseUrl}
               present={fromBoardQuestion(q, {

@@ -35,6 +35,8 @@ describe("offerTitle", () => {
     expect(offerTitle("browse", 12345)).toBe("Get these 12,345 questions as a PDF");
     // A PYQs chapter page offers its questions the same way.
     expect(offerTitle("pyqs", 176)).toBe("Get these 176 questions as a PDF");
+    // The site-wide cart (2026-12-04): the questions picked with +.
+    expect(offerTitle("cart", 12)).toBe("Get these 12 questions as a PDF");
   });
 
   it("names a paper on the paper boxes", () => {

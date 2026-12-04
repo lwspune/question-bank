@@ -131,6 +131,7 @@ export default function HomeworkSlotList({
                       </div>
                     )}
                     <BoardQuestionItem
+                      cart
                       q={q}
                       supabaseUrl={supabaseUrl}
                       present={fromBoardQuestion(

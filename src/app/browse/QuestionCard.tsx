@@ -14,10 +14,8 @@ import {
   Lightbulb,
   NotebookPen,
   Pencil,
-  Plus,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import { stripCodeFences } from "@/components/math/parseTableBlocks";
 import BlockText from "@/components/math/BlockText";
@@ -32,6 +30,7 @@ import { sourceTag } from "@/lib/questions/sourceTag";
 import { DIFFICULTY_LABEL, DIFFICULTY_TEXT } from "@/lib/questions/difficultyPill";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { useCart } from "@/lib/cart/CartProvider";
+import CartToggle from "@/components/cart/CartToggle";
 import type { QuestionResources } from "@/lib/links/questionResources";
 import { useCardRevealMeter } from "@/components/reveal/useRevealMeter";
 import { gradePick } from "@/lib/questions/bankVerdict";
@@ -346,19 +345,6 @@ export default function QuestionCard({
     });
   }
 
-  function onToggleCart() {
-    if (inCart) {
-      cart.remove(question.id);
-      return;
-    }
-    if (cart.isFull) {
-      toast.error(`Paper is full (${cart.limit} questions max).`);
-      return;
-    }
-    const ok = cart.add(question.id);
-    if (ok) toast.success("Added to paper");
-  }
-
   const tag = sourceTag(question);
   const toggleLabel = isNumeric
     ? showSolution ? "Hide answer" : "Show answer"
@@ -441,13 +427,7 @@ export default function QuestionCard({
           )}
           <PresentButton question={presentable} order={index} surface={surface} />
           <BookmarkButton questionId={question.id} />
-          {!hideCart && (
-            <CartToggle
-              inCart={inCart}
-              disabled={cart.isFull && !inCart}
-              onClick={onToggleCart}
-            />
-          )}
+          {!hideCart && <CartToggle questionId={question.id} />}
         </div>
 
         {/* Difficulty and the image mark sit on this line since 2026-11-10: in
@@ -864,52 +844,6 @@ export default function QuestionCard({
         </div>
       </div>
     </div>
-  );
-}
-
-function CartToggle({
-  inCart,
-  disabled,
-  onClick,
-}: {
-  inCart: boolean;
-  disabled: boolean;
-  onClick: () => void;
-}) {
-  const label = inCart ? "Remove from paper" : disabled ? "Paper is full" : "Add to paper";
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-pressed={inCart}
-      aria-label={label}
-      title={label}
-      className={cn(
-        // Icon-only on phones (label hidden) so the breadcrumb keeps its width
-        // and the card reads content-first; "+ Add" / "✓ Added" returns from sm: up.
-        // On a phone it is a borderless round icon like the two beside it
-        // (2026-11-10); from sm up, with its label, it keeps its outline.
-        "inline-flex h-9 min-w-9 shrink-0 select-none items-center justify-center gap-1.5 rounded-full border border-transparent text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed sm:rounded-md sm:px-3",
-        inCart
-          ? "bg-primary/10 text-primary hover:bg-primary/15 sm:border-primary/40"
-          : disabled
-          ? "text-muted-foreground/50 sm:border-input sm:bg-background"
-          : "text-foreground hover:bg-accent sm:border-input sm:bg-background"
-      )}
-    >
-      {inCart ? (
-        <>
-          <Check className="h-4 w-4" aria-hidden />
-          <span className="hidden sm:inline">Added</span>
-        </>
-      ) : (
-        <>
-          <Plus className="h-4 w-4" aria-hidden />
-          <span className="hidden sm:inline">Add</span>
-        </>
-      )}
-    </button>
   );
 }
 

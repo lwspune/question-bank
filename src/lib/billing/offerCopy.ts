@@ -12,6 +12,7 @@ export function offerTitle(box: DownloadBox, count = 0): string {
   switch (box) {
     case "browse":
     case "pyqs":
+    case "cart":
       if (count === 1) return "Get this question as a PDF";
       return `Get these ${count.toLocaleString("en-IN")} questions as a PDF`;
     case "mock":

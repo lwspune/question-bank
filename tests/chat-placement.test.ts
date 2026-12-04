@@ -1,7 +1,27 @@
 import { describe, it, expect } from "vitest";
-import { vPlacement } from "@/lib/chat/placement";
+import { siteCartPillShown, vPlacement } from "@/lib/chat/placement";
 
 const empty = { hydrated: true, count: 0 };
+
+describe("siteCartPillShown: where the site-wide cart pill may show (2026-12-04)", () => {
+  it("shows on ordinary pages", () => {
+    for (const p of ["/", "/questions/nda/mathematics/probability", "/board/cbse-12/physics/optics", "/homework", "/review", "/formula/x", "/notes/nda"]) {
+      expect(siteCartPillShown(p)).toBe(true);
+    }
+  });
+
+  it("not on /browse, which mounts its own pill with the page's download settings", () => {
+    expect(siteCartPillShown("/browse")).toBe(false);
+  });
+
+  it("not on focus surfaces or the paper editor, which hides the + too", () => {
+    for (const p of ["/mock/nda-2024-i-maths/attempt/abc", "/drill", "/drill/x", "/welcome", "/play/number-rain", "/dashboard/papers/abc-123"]) {
+      expect(siteCartPillShown(p)).toBe(false);
+    }
+    expect(siteCartPillShown("/play")).toBe(true);
+    expect(siteCartPillShown("/dashboard/papers")).toBe(true);
+  });
+});
 
 describe("vPlacement", () => {
   it("shows V unlifted on an ordinary page", () => {
@@ -45,7 +65,14 @@ describe("vPlacement", () => {
     expect(vPlacement("/playbook", empty).hidden).toBe(false);
   });
 
-  it("does not lift V off /browse, where no cart pill is mounted", () => {
-    expect(vPlacement("/notes/nda", { hydrated: true, count: 3 }).aboveCart).toBe(false);
+  it("lifts V above the site-wide cart pill on other pages too (2026-12-04)", () => {
+    expect(vPlacement("/notes/nda", { hydrated: true, count: 3 }).aboveCart).toBe(true);
+    expect(vPlacement("/questions/nda/mathematics/probability", { hydrated: true, count: 1 }).aboveCart).toBe(true);
+    expect(vPlacement("/notes/nda", { hydrated: true, count: 0 }).aboveCart).toBe(false);
+  });
+
+  it("does not lift V where the pill is not shown (the paper editor, focus surfaces)", () => {
+    expect(vPlacement("/dashboard/papers/abc-123", { hydrated: true, count: 3 }).aboveCart).toBe(false);
+    expect(vPlacement("/drill", { hydrated: true, count: 3 }).aboveCart).toBe(false);
   });
 });

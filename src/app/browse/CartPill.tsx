@@ -11,10 +11,12 @@ import {
   Download,
   FilePlus2,
   ListPlus,
+  Loader2,
   ShoppingCart,
   Trash2,
   X,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -67,6 +69,7 @@ type SortMode = "insertion" | "by-chapter";
 export default function CartPill({
   isOrgMember = false,
   download,
+  beforeDownload,
 }: {
   /**
    * Signed-in org member (ADMIN/TEACHER) — unlocks "Add to paper" and lets
@@ -76,11 +79,17 @@ export default function CartPill({
    * cannot own a paper at all.
    */
   isOrgMember?: boolean;
-  /** The page-level DownloadDialog's props; the cart opens it in cart mode. */
+  /**
+   * The page-level DownloadDialog's props; the cart opens it in cart mode.
+   * null until known: the site-wide pill (components/cart/SiteCartPill) sits
+   * on cached pages and reads who is looking only when Download is tapped.
+   */
   download: Omit<
     ComponentProps<typeof DownloadDialog>,
     "initialMode" | "externalOpen" | "onExternalOpenChange" | "hideTrigger"
-  >;
+  > | null;
+  /** Run before the download box opens (reads the viewer's access); a throw keeps it shut. */
+  beforeDownload?: () => Promise<void>;
 }) {
   const cart = useCart();
   const [open, setOpen] = useState(false);
@@ -88,6 +97,7 @@ export default function CartPill({
   const [addPaperOpen, setAddPaperOpen] = useState(false);
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
+  const [downloadBusy, setDownloadBusy] = useState(false);
   const [previews, setPreviews] = useState<Preview[]>([]);
   const [sortMode, setSortMode] = useState<SortMode>("insertion");
   const [loading, setLoading] = useState(false);
@@ -156,6 +166,23 @@ export default function CartPill({
       .map((id) => byId.get(id))
       .filter((p): p is Preview => p !== undefined);
   }, [previews, sortMode, cart.ids]);
+
+  async function openDownload() {
+    if (!beforeDownload) {
+      setDownloadOpen(true);
+      return;
+    }
+    setDownloadBusy(true);
+    try {
+      await beforeDownload();
+      setDownloadOpen(true);
+    } catch (e) {
+      console.error("cart download: access read failed", e instanceof Error ? e.message : e);
+      toast.error("Could not open the download. Check your connection and try again.");
+    } finally {
+      setDownloadBusy(false);
+    }
+  }
 
   if (!cart.hydrated || cart.count === 0) return null;
 
@@ -256,10 +283,14 @@ export default function CartPill({
             <Button
               variant={isOrgMember ? "outline" : "brand"}
               className="flex-1"
-              onClick={() => setDownloadOpen(true)}
-              disabled={cart.count === 0}
+              onClick={openDownload}
+              disabled={cart.count === 0 || downloadBusy}
             >
-              <Download className="h-4 w-4" aria-hidden />
+              {downloadBusy ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              ) : (
+                <Download className="h-4 w-4" aria-hidden />
+              )}
               Download
             </Button>
             {isOrgMember && (
@@ -290,13 +321,15 @@ export default function CartPill({
         </SheetContent>
       </Sheet>
 
-      <DownloadDialog
-        {...download}
-        initialMode="cart"
-        externalOpen={downloadOpen}
-        onExternalOpenChange={setDownloadOpen}
-        hideTrigger
-      />
+      {download && (
+        <DownloadDialog
+          {...download}
+          initialMode="cart"
+          externalOpen={downloadOpen}
+          onExternalOpenChange={setDownloadOpen}
+          hideTrigger
+        />
+      )}
 
       {isOrgMember && (
         <>

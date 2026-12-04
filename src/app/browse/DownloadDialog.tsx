@@ -76,7 +76,7 @@ export default function DownloadDialog({
   downloadPass = null,
   /** The filtered exam's second print language (MPSC Marathi, SSC Hindi): offer a print language. */
   altLang = null,
-  /** Which box this is, for the paywall events: /browse's, or a PYQs chapter page's (2026-12-04). */
+  /** Which box this is, for the paywall events: /browse's, a PYQs chapter page's, or the site-wide cart's (2026-12-04). */
   box = "browse",
   /** Said instead of the filters line when the selection is over the cap (the chapter page names its year buttons). */
   overCapHint,
@@ -99,7 +99,7 @@ export default function DownloadDialog({
   freeDownloadLeft?: boolean;
   downloadPass?: PassCta | null;
   altLang?: AltLang | null;
-  box?: Extract<DownloadBox, "browse" | "pyqs">;
+  box?: Extract<DownloadBox, "browse" | "pyqs" | "cart">;
   overCapHint?: string;
   onRecheck?: () => void;
 }) {
@@ -177,7 +177,7 @@ export default function DownloadDialog({
     trackFunnelOnce("teacher_gate_shown", mode, { signedIn: isSignedIn, mode });
     if (isSignedIn)
       sendActivityOnce(`teacher_gate:${mode}`, { kind: "paywall_event", step: "shown", gate: "teacher", box });
-  }, [open, step, mode, isSignedIn]);
+  }, [open, step, mode, isSignedIn, box]);
 
   // What a signed-in student met in the download view: a paper they can take,
   // or the cap's greyed-out buttons. Tells "left" apart from "was stopped".

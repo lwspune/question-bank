@@ -141,6 +141,7 @@ describe("paywall events — the download box", () => {
     expect(checkoutBox("homework")).toBe("homework");
     // The PYQs chapter page's box (2026-12-04), told apart from /browse's.
     expect(checkoutBox("pyqs")).toBe("pyqs");
+    expect(checkoutBox("cart")).toBe("cart");
     expect(checkoutBox("vip")).toBeUndefined();
     expect(checkoutBox(undefined)).toBeUndefined();
   });

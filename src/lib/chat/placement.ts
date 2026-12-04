@@ -15,20 +15,34 @@ const WELCOME = /^\/welcome\/?$/;
 // the other games' controls. The /play hub keeps V.
 const PLAY_GAME = /^\/play\/[^/]+\/?$/;
 
+// The paper editor: staff build the paper there, and its cards hide the + too.
+const PAPER_EDITOR = /^\/dashboard\/papers\/[^/]+\/?$/;
+
+/**
+ * Where the site-wide cart pill (components/cart/SiteCartPill, 2026-12-04)
+ * may show: everywhere but the focus surfaces V also leaves, the paper editor,
+ * and /browse, which mounts its own pill with the page's download settings.
+ */
+export function siteCartPillShown(pathname: string): boolean {
+  if (pathname === "/browse") return false;
+  return !(MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname) || PAPER_EDITOR.test(pathname));
+}
+
 export type CartState = { hydrated: boolean; count: number };
 
 export type VPlacement = {
   /** Focus surfaces: a timed exam, /drill whose bottom bar V would cover, the
    *  /welcome sign-up step, and a /play game. */
   hidden: boolean;
-  /** /browse's CartPill owns the same corner; V sits above it while it shows. */
+  /** A cart pill owns the same corner; V sits above it while it shows. */
   aboveCart: boolean;
 };
 
 export function vPlacement(pathname: string, cart: CartState): VPlacement {
   const hidden = MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname);
   // Mirrors CartPill's own render condition (`!cart.hydrated || count === 0`
-  // renders nothing), and CartPill is only mounted on /browse.
-  const aboveCart = pathname === "/browse" && cart.hydrated && cart.count > 0;
+  // renders nothing): /browse's own pill, or the site-wide one elsewhere.
+  const pillHere = pathname === "/browse" || siteCartPillShown(pathname);
+  const aboveCart = pillHere && cart.hydrated && cart.count > 0;
   return { hidden, aboveCart };
 }
