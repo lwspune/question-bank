@@ -25,6 +25,8 @@ type Props = {
    *  to anyone else would dead-end them. The gate is chrome — the real
    *  boundary is requireSuperadmin() on the pages themselves. */
   showBooks?: boolean;
+  /** Called on a tap of the PYQs tab (the split's tap event, lib/pyqs/tabSplit). */
+  onBankTap?: () => void;
 };
 
 type Tab = {
@@ -47,6 +49,7 @@ export default function PrimaryNav({
   fifth = "board",
   showPapers = false,
   showBooks = false,
+  onBankTap,
 }: Props) {
   const pathname = usePublicPathname();
   const active = getActiveTab(pathname);
@@ -126,6 +129,7 @@ export default function PrimaryNav({
             prefetch={quiet ? undefined : prefetch}
             aria-current={isActive ? "page" : undefined}
             aria-label={label}
+            onClick={id === "bank" ? onBankTap : undefined}
             className={
               // Labels are unconditional here: this nav no longer renders on a
               // phone, so there is nothing to win by hiding them. It used to go

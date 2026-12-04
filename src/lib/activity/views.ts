@@ -119,6 +119,10 @@ export const SURFACES = [
   // The one line under a bank answer (2026-11-14, lib/questions/teachingMoment):
   // metadata.moment (same_mistake), metadata.action (shown) and metadata.questionId.
   "teaching_moment",
+  // The PYQs tab tapped (2026-12-04, lib/pyqs/tabSplit, experiment pyqs-tab):
+  // metadata.to (browse, exam, chapter) and metadata.arm (old, new), the half
+  // worked out on the server from the account id.
+  "pyqs_tab",
   // "Are you a teacher or a student?" under a download box's buttons (2026-11-15,
   // migration 0258, lib/profile/userRole), with metadata.box. Written by
   // GET /api/profile/role when it says to ask: the answer rate's denominator.

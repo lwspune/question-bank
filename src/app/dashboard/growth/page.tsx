@@ -137,6 +137,7 @@ import {
   ANSWER_OR_SKIP_WRONG_DROP_POINTS,
   COMMON_TRAP_FIXED_BASELINE_PCT,
   COMMON_TRAP_KEEP_POINTS,
+  PYQS_TAB_KEEP_PCT,
   FIX_CHECKS_COMPLETION_BASELINE_PCT,
   FIX_CHECKS_COMPLETION_DROP_POINTS,
   PARTNER_COURSE_TAPPERS_KEEP,
@@ -1103,6 +1104,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/questions/common-trap-readout.sql:
             keep the line if wrong answers that picked the trap get fixed within 14 days {COMMON_TRAP_KEEP_POINTS}+ points more
             often than before ({COMMON_TRAP_FIXED_BASELINE_PCT}%).
+          </p>
+        );
+      case "pyqs-tab":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} (first look at 14 days) with
+            scripts/pyqs/tab-split-readout.sql: keep the new tab if the new half answers {PYQS_TAB_KEEP_PCT}%+ more PYQs
+            per student (capped at 50) than the old half.
           </p>
         );
       case "practice-trial":

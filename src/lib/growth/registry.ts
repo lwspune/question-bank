@@ -620,6 +620,13 @@ export const ANSWER_OR_SKIP_WRONG_DROP_POINTS = 3;
 export const COMMON_TRAP_FIXED_BASELINE_PCT = 22.3;
 export const COMMON_TRAP_KEEP_POINTS = 5;
 /**
+ * "pyqs-tab": the split. PYQ answers per student capped at 50, the new half
+ * against the old. Two halves on the SAME tab came out 7% apart over 14 days
+ * (7.41 vs 8.00, 2026-12-04), so only a gap past PYQS_TAB_KEEP_PCT is read as
+ * the tab's doing.
+ */
+export const PYQS_TAB_KEEP_PCT = 15;
+/**
  * "partner-courses": different students (accounts, else browsers; staff left
  * out) who tap a partner course on /store in 6 weeks, for the trial to be taken
  * to Defence Mania as a commission or coupon deal (owner, 2026-11-17).
@@ -735,7 +742,8 @@ export type Readout =
   | "question-pages"
   | "fix-checks"
   | "answer-or-skip"
-  | "common-trap";
+  | "common-trap"
+  | "pyqs-tab";
 
 export type Experiment = {
   id: string;
@@ -2112,6 +2120,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-03",
     windowDays: 42,
     readout: "common-trap",
+    status: "running",
+  },
+  {
+    id: "pyqs-tab",
+    title: "The PYQs tab opens the exam's PYQs page, split 50/50",
+    change:
+      "The PYQs tab opens the exam's PYQs page (/questions/<exam>: chapters by marks a paper, per subject), or the chapter the student was last on there on this device; each chapter page now groups its questions by topic, 10 at a time. Half of signed-in students (even last character of the account id) keep the old tab, the filtered bank, for the trial; the new pages are there for everyone.",
+    why: "The bank is the most used place (1,386 students answered 34,800 PYQs in the 30 days to 2026-12-04) but opens on a filter form; the board reader, which opens on the book's chapters, holds its readers as well per head with far fewer pages. A tab that opens on what to study next should get more questions answered.",
+    metric:
+      "PYQ answers (question_practiced) per signed-in student, capped at 50, new half against old; also the same for students who tapped the tab (surface_viewed pyqs_tab), share answering, share with 10+, days active, each half against its own window before launch. scripts/pyqs/tab-split-readout.sql",
+    rule: `First look at 14 days, decision at 28. Keep the new tab for everyone if the new half answers ${PYQS_TAB_KEEP_PCT}%+ more (capped) than the old, both among students who tapped the tab and not lower overall. Within ${PYQS_TAB_KEEP_PCT}% either way: bring it to the owner (the pages cost less to serve, so keeping them is a fair call). The new half ${PYQS_TAB_KEEP_PCT}%+ lower: put the old tab back.`,
+    liveSince: "2026-12-05",
+    windowDays: 28,
+    readout: "pyqs-tab",
     status: "running",
   },
 ];

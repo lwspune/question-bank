@@ -8,6 +8,7 @@
  * can vouch for. Impressions are deduped per student per gate per IST day at
  * parse time, so a page that re-renders cannot count twice.
  */
+import { pyqsTabArm } from "@/lib/pyqs/tabSplit";
 import { istDayKey } from "@/lib/email/dueNudge";
 import { AFTER_CHECKOUT_ONLY, isDeclineReason, type DeclineReason } from "@/lib/billing/declineReasons";
 import { isFailureKind } from "@/lib/billing/paymentFailure";
@@ -93,6 +94,8 @@ const REPEAT_LINE_FROM_SET: ReadonlySet<string> = new Set(REPEAT_LINE_FROM);
 /** The notes drill panel (2026-11-15, lib/notes/drillPanel): opened, Show more, closed (back on
  *  the notes) or left for /browse; from a concept card or the topic's Drill all. */
 export const NOTES_DRILL_ACTIONS: ReadonlySet<string> = new Set(["open", "more", "close", "full_page"]);
+/** Where a PYQs tab tap went (lib/pyqs/tabSplit pyqsTabDestination). */
+export const PYQS_TAB_DESTINATIONS: ReadonlySet<string> = new Set(["browse", "exam", "chapter"]);
 export const NOTES_DRILL_LINKS = ["concept", "topic"] as const;
 export type NotesDrillLink = (typeof NOTES_DRILL_LINKS)[number];
 const NOTES_DRILL_LINK_SET: ReadonlySet<string> = new Set(NOTES_DRILL_LINKS);
@@ -450,6 +453,20 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "repeat_line", questionId: raw.questionId, action: raw.action, from: raw.from },
           dedupeKey: `view:repeat_line:${raw.action}:${raw.from}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // The PYQs tab tapped (2026-12-04, experiment pyqs-tab): where it went, per
+    // destination and day. The half is worked out here from the id, never taken
+    // from the browser, so the readout cannot be fed a wrong one.
+    if (raw.surface === "pyqs_tab") {
+      if (typeof raw.to !== "string" || !PYQS_TAB_DESTINATIONS.has(raw.to)) return { ok: false, error: "Unknown destination." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "pyqs_tab", to: raw.to, arm: pyqsTabArm(userId) },
+          dedupeKey: `view:pyqs_tab:${raw.to}:${userId}:${istDayKey(now)}`,
         },
       };
     }

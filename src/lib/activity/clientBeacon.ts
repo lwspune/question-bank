@@ -77,6 +77,12 @@ export type ClientEvent =
       course?: string;
     }
   | {
+      /** The PYQs tab tapped (lib/pyqs/tabSplit, experiment pyqs-tab); the server adds the half. */
+      kind: "surface_viewed";
+      surface: "pyqs_tab";
+      to: "browse" | "exam" | "chapter";
+    }
+  | {
       /** The Download Pass offer after a no at a download box, seen or tapped (lib/billing/downloadPass). */
       kind: "surface_viewed";
       surface: "download_pass";

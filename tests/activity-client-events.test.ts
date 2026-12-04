@@ -796,3 +796,28 @@ describe("parseClientEvent - teach a chapter", () => {
     for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
   });
 });
+
+describe("parseClientEvent - a PYQs tab tap (experiment pyqs-tab, 2026-12-04)", () => {
+  const OLD_ID = "0f8fad5b-d9cb-469f-a165-708677289500";
+  const NEW_ID = "0f8fad5b-d9cb-469f-a165-708677289501";
+
+  it("records where the tap went and the student's half, worked out from their id on the server", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "chapter" }, NEW_ID, NOW)).toEqual({
+      ok: true,
+      value: {
+        kind: "surface_viewed",
+        metadata: { surface: "pyqs_tab", to: "chapter", arm: "new" },
+        dedupeKey: `view:pyqs_tab:chapter:${NEW_ID}:2026-09-27`,
+      },
+    });
+    const old = parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "browse" }, OLD_ID, NOW);
+    expect(old.ok && old.value.metadata).toEqual({ surface: "pyqs_tab", to: "browse", arm: "old" });
+  });
+
+  it("ignores a half the browser claims, and refuses an unknown destination", () => {
+    const r = parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "exam", arm: "new" }, OLD_ID, NOW);
+    expect(r.ok && r.value.metadata).toEqual({ surface: "pyqs_tab", to: "exam", arm: "old" });
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "home" }, OLD_ID, NOW).ok).toBe(false);
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab" }, OLD_ID, NOW).ok).toBe(false);
+  });
+});

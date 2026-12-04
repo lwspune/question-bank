@@ -45,7 +45,7 @@ const ICONS: Record<MobileTabId, typeof Compass> = {
   homework: Flame,
 };
 
-export default function MobileTabBar({ nav, fifth }: { nav: ExamNav; fifth: FifthTab }) {
+export default function MobileTabBar({ nav, fifth, onBankTap }: { nav: ExamNav; fifth: FifthTab; onBankTap?: () => void }) {
   const pathname = usePublicPathname();
   const active = getActiveTab(pathname);
   const tabs = resolveMobileTabs(nav, fifth);
@@ -74,6 +74,7 @@ export default function MobileTabBar({ nav, fifth }: { nav: ExamNav; fifth: Fift
             // /drill is built fresh per student: never preload it from every page.
             prefetch={id === "fix" ? false : undefined}
             aria-current={isActive ? "page" : undefined}
+            onClick={id === "bank" ? onBankTap : undefined}
             className={
               // 56px tall — comfortably past the 44px minimum touch target,
               // and at 360px each tab gets 72px of width.

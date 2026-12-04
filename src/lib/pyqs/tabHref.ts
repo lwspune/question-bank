@@ -7,6 +7,7 @@
  * remembered chapter. Pure. Spec: tests/pyqs-core.test.ts.
  */
 import { isOwnChapterHref, type LastChapters } from "@/lib/pyqs/lastChapter";
+import type { PyqsTabArm } from "@/lib/pyqs/tabSplit";
 
 export function pyqsExamHref(examSlug: string): string {
   return `/questions/${examSlug}`;
@@ -25,8 +26,16 @@ export function pyqsTabHref(input: { examSlug: string | null; stored: LastChapte
  * the chapter, where the tab points at this exam's PYQs page; anything else
  * (no exam, an intl exam's bank) is left as it is.
  */
-export function pyqsTabFromNav(input: { bankHref: string; examSlug: string | null; stored: LastChapters }): string {
+export function pyqsTabFromNav(input: {
+  bankHref: string;
+  examSlug: string | null;
+  stored: LastChapters;
+  /** The split (lib/pyqs/tabSplit): the old half keeps the filtered bank. */
+  arm?: PyqsTabArm;
+  browseHref?: string;
+}): string {
   const { bankHref, examSlug, stored } = input;
   if (!examSlug || bankHref !== pyqsExamHref(examSlug)) return bankHref;
+  if (input.arm === "old" && input.browseHref) return input.browseHref;
   return pyqsTabHref({ examSlug, stored, fallback: bankHref });
 }

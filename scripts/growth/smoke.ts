@@ -421,6 +421,10 @@ async function main() {
         // Read by hand: trap lines shown and whether those questions were fixed within 14 days.
         line = "by hand: scripts/questions/common-trap-readout.sql";
         break;
+      case "pyqs-tab":
+        // Read by hand: the split's two halves, PYQ answers capped at 50, taps by destination.
+        line = "by hand: scripts/pyqs/tab-split-readout.sql";
+        break;
       case "practice-trial":
         // Read by hand: offers, activations and purchases after the 7-day trial (migration 0273).
         line = "by hand: scripts/billing/practice-trial-readout.sql";

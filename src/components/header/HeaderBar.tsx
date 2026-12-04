@@ -17,7 +17,7 @@ import {
   readExamSlugFromCookieString,
   type ExamIdMap,
 } from "@/lib/exam/examNav";
-import { type ExamSlug } from "@/lib/exam/examContext";
+import { resolveBankHref, type ExamSlug } from "@/lib/exam/examContext";
 import { resolveHomeHref } from "@/lib/header-session";
 import { useViewerSession } from "@/lib/viewer/useViewerSession";
 import { usePulse } from "@/lib/viewer/usePulse";
@@ -30,6 +30,8 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import { galleryHrefFor } from "@/lib/gallery/gallery";
 import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type LastChapters } from "@/lib/pyqs/lastChapter";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
+import { pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
+import { sendActivity } from "@/lib/activity/clientBeacon";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
 
 /**
@@ -106,7 +108,16 @@ export default function HeaderBar({
   }, []);
 
   const examNav = resolveExamNav(examSlug, examIds, notesExamSlugs, soleGuides);
-  const nav = { ...examNav, bankHref: pyqsTabFromNav({ bankHref: examNav.bankHref, examSlug, stored: lastChapters }) };
+  // The split (lib/pyqs/tabSplit, experiment pyqs-tab): half of signed-in
+  // students keep the filtered bank for the trial.
+  const arm = viewerTabArm({ loading: sessionLoading, arm: session?.pyqsTabArm ?? null });
+  const browseHref = resolveBankHref(examSlug ? examIds[examSlug] ?? null : null);
+  const nav = {
+    ...examNav,
+    bankHref: pyqsTabFromNav({ bankHref: examNav.bankHref, examSlug, stored: lastChapters, arm, browseHref }),
+  };
+  // Signed-in taps only: the readout compares students, and anon is not split.
+  const onBankTap = session ? () => sendActivity({ kind: "surface_viewed", surface: "pyqs_tab", to: pyqsTabDestination(nav.bankHref, examSlug) }) : undefined;
   // Board, or Fix for a graduate student. Board until the session arrives, so
   // the cached HTML is the same for everyone (see lib/nav/fifthTab).
   const fifth = fifthTabFor(session);
@@ -166,6 +177,7 @@ export default function HeaderBar({
             fifth={fifth}
             showPapers={!!session?.isStaff}
             showBooks={!!session?.isSuperadmin}
+            onBankTap={onBankTap}
           />
 
           <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
@@ -222,7 +234,7 @@ export default function HeaderBar({
 
       {/* Phone navigation. Rendered here so both navs share one resolution of
           the exam cookie and the session — see MobileTabBar. */}
-      <MobileTabBar nav={nav} fifth={fifth} />
+      <MobileTabBar nav={nav} fifth={fifth} onBankTap={onBankTap} />
     </>
   );
 }
