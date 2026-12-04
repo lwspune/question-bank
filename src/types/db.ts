@@ -6662,6 +6662,8 @@ export type Database = {
           p_limit: number
           p_offset: number
           p_subtopic_id: string
+          p_year_from?: number
+          p_year_to?: number
         }
         Returns: {
           question_id: string
@@ -6673,6 +6675,8 @@ export type Database = {
           p_chapter_id: string
           p_kind: Database["public"]["Enums"]["question_kind"]
           p_per_topic: number
+          p_year_from?: number
+          p_year_to?: number
         }
         Returns: {
           question_id: string
@@ -6687,6 +6691,14 @@ export type Database = {
       get_exam_feature_coverage: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      get_exam_pick_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          exam_slug: string
+          stage: string
+          students: number
+        }[]
       }
       get_format_mix: {
         Args: Record<PropertyKey, never>
@@ -6709,6 +6721,19 @@ export type Database = {
         }
         Returns: Json
       }
+      get_my_chapter_answers: {
+        Args: {
+          p_chapter_id: string
+          p_kind: Database["public"]["Enums"]["question_kind"]
+        }
+        Returns: {
+          chose: string
+          is_right: boolean
+          last_at: string
+          question_id: string
+          subtopic_id: string
+        }[]
+      }
       get_my_chapter_progress: {
         Args: {
           p_exam_id: string
@@ -6717,6 +6742,20 @@ export type Database = {
         Returns: {
           answered: number
           chapter_id: string
+          right: number
+        }[]
+      }
+      get_my_pyq_progress: {
+        Args: {
+          p_exam_id?: string
+          p_kind: Database["public"]["Enums"]["question_kind"]
+        }
+        Returns: {
+          answered: number
+          chapter_id: string
+          exam_id: string
+          graded: number
+          last_at: string
           right: number
         }[]
       }
