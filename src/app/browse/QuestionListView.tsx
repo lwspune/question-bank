@@ -15,8 +15,6 @@ type Props = {
   pageOffset: number;
   /** True when the viewer can edit questions (ADMIN or TEACHER per migration 0025) — surfaces the Edit link. */
   canEdit: boolean;
-  /** True when ANY signed-in user (TEACHER or ADMIN) — drives the Report dialog. */
-  isLoggedIn: boolean;
   supabaseUrl: string;
   /**
    * Pooled student performance per question. Staff only — the page does not
@@ -69,7 +67,6 @@ export default function QuestionListView({
   questions,
   pageOffset,
   canEdit,
-  isLoggedIn,
   supabaseUrl,
   includeExam,
   breadcrumbFixed,
@@ -103,7 +100,6 @@ export default function QuestionListView({
             question={group.question}
             index={idToIndex.get(group.question.id)!}
             canEdit={canEdit}
-            isLoggedIn={isLoggedIn}
             supabaseUrl={supabaseUrl}
             includeExam={includeExam}
             breadcrumbFixed={breadcrumbFixed}
@@ -131,7 +127,6 @@ export default function QuestionListView({
                   question={q}
                   index={idToIndex.get(q.id)!}
                   canEdit={canEdit}
-                  isLoggedIn={isLoggedIn}
                   supabaseUrl={supabaseUrl}
                   hideContext
                   includeExam={includeExam}

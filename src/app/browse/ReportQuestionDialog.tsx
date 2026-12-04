@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import SignInLink from "@/components/reveal/SignInLink";
+import { useSignedIn } from "@/components/auth/useSignedIn";
 import { Flag, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT_EMAIL } from "@/lib/brand";
@@ -23,23 +24,27 @@ import {
 /**
  * "Report question" affordance + dialog.
  *
- * Logged-in users: opens a form to pick a category + add optional details,
- * POSTs to /api/questions/[id]/reports, toasts on success.
+ * Signed-in users (students too, since 2026-12-04): a form to pick a category
+ * + add optional details, POSTs to /api/questions/[id]/reports, toasts on
+ * success.
  *
- * Anon users: opens a small dialog explaining sign-in is required, with
- * a mailto fallback so the existing email path remains discoverable.
+ * Signed out: a small dialog explaining sign-in is required, with a mailto
+ * fallback so the email path remains discoverable.
+ *
+ * The dialog reads the session ITSELF, once opened (useSignedIn inside the
+ * content, which mounts only while open). Pages used to pass `isLoggedIn`,
+ * and every one passed something other than "signed in": /browse passed
+ * isStaff, question pages `false` (they are cached), so a signed-in student
+ * was told to sign in. A page of 25 cards now costs no session reads at all
+ * until a Report is tapped.
  */
 type Props = {
   questionId: string;
-  isLoggedIn: boolean;
 };
 
 const REPORT_EMAIL = CONTACT_EMAIL;
 
-export default function ReportQuestionDialog({
-  questionId,
-  isLoggedIn,
-}: Props) {
+export default function ReportQuestionDialog({ questionId }: Props) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<ReportCategory>("wrong-answer");
   const [details, setDetails] = useState("");
@@ -114,15 +119,43 @@ export default function ReportQuestionDialog({
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-md">
-        {isLoggedIn ? (
+        <SignedInSwitch
+          loading={<p className="text-sm text-muted-foreground">Loading…</p>}
+          signedOut={
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-base font-semibold tracking-tight">Sign in to report</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  Reports need a free account, so we can reach you if we have a question.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <Button asChild size="sm">
+                  <SignInLink>Sign in</SignInLink>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <a
+                    href={`mailto:${REPORT_EMAIL}?subject=Report%20question&body=Question%20ID%3A%20${encodeURIComponent(
+                      questionId
+                    )}%0A%0A`}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden />
+                    Or report via email
+                  </a>
+                </Button>
+              </div>
+            </div>
+          }
+        >
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
               <h2 className="text-base font-semibold tracking-tight">
                 Report this question
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Help us keep the bank accurate. Reports go to the admins who own
-                this question.
+                Help us keep the bank accurate. Your report goes straight to our
+                team.
               </p>
             </div>
 
@@ -187,37 +220,23 @@ export default function ReportQuestionDialog({
               </Button>
             </div>
           </form>
-        ) : (
-          <div className="space-y-4">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight">
-                Sign in to report
-              </h2>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                In-app reports require a signed-in account so we can follow up
-                if needed.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <Button asChild size="sm">
-                <SignInLink>Sign in</SignInLink>
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <a
-                  href={`mailto:${REPORT_EMAIL}?subject=Report%20question&body=Question%20ID%3A%20${encodeURIComponent(
-                    questionId
-                  )}%0A%0A`}
-                  className="inline-flex items-center gap-1.5"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden />
-                  Or report via email
-                </a>
-              </Button>
-            </div>
-          </div>
-        )}
+        </SignedInSwitch>
       </DialogContent>
     </Dialog>
   );
+}
+
+/** Renders by sign-in state. Mounted inside the dialog content, so the session is read only once a Report is opened. */
+function SignedInSwitch({
+  loading,
+  signedOut,
+  children,
+}: {
+  loading: React.ReactNode;
+  signedOut: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const { signedIn, loading: busy } = useSignedIn();
+  if (busy) return <>{loading}</>;
+  return <>{signedIn ? children : signedOut}</>;
 }

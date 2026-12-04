@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as Popover from "@radix-ui/react-popover";
-import { BookMarked, BookOpen, Bookmark, GraduationCap, Building2, CreditCard, FileCheck2, FileText, LayoutDashboard, Lightbulb, LogOut, MessageSquarePlus, PenLine, School, ShieldCheck, TrendingUp, User, Target } from "lucide-react";
+import { BookMarked, BookOpen, Bookmark, GraduationCap, Building2, CreditCard, FileCheck2, FileText, Gem, LayoutDashboard, Lightbulb, LogOut, MessageSquarePlus, PenLine, School, ShieldCheck, TrendingUp, User, Target } from "lucide-react";
 import { toast } from "sonner";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { totalsLine, type Pulse } from "@/lib/pulse/cache";
@@ -92,7 +92,8 @@ export default function UserMenu({
         <Popover.Content
           align="end"
           sideOffset={8}
-          className="z-50 w-64 rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+          collisionPadding={8}
+          className="z-50 max-h-[var(--radix-popover-content-available-height)] w-64 overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
         >
           <div className="border-b px-3 py-2">
             <p className="flex items-center gap-2 text-sm font-medium">
@@ -273,6 +274,14 @@ export default function UserMenu({
           >
             <CreditCard className="h-4 w-4" aria-hidden />
             Account &amp; access
+          </Link>
+          {/* Pricing (owner, 2026-12-04), for every account. */}
+          <Link
+            href="/pricing"
+            className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+          >
+            <Gem className="h-4 w-4" aria-hidden />
+            Pricing
           </Link>
           {/* Offline classes in Pune (owner, 2026-11-23): moved here from the
               header, so only signed-in visitors reach the lead form, and only

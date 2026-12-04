@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { optionMark } from "@/lib/questions/optionMark";
 import { dailyRevealLimit, useRevealPending } from "@/components/reveal/useRevealMeter";
 import RevealSignInPrompt from "@/components/reveal/RevealSignInPrompt";
+import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import AskVButton from "@/components/chat/AskVButton";
 import { RevealDailyPrompt } from "@/components/reveal/RevealDailyLimit";
 import { asBilingual, type BoardQuestion } from "@/lib/board/query";
@@ -209,6 +210,9 @@ export default function BoardQuestionItem({
             </button>
           )}
           <AskVButton questionId={q.id} chose={pick} className="ml-3 align-middle" />
+          <span className="ml-3 inline-flex align-middle">
+            <ReportQuestionDialog questionId={q.id} />
+          </span>
           {blocked &&
             !revealed &&
             // A daily quota is loaded only for a signed-in free student.

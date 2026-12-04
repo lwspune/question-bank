@@ -133,4 +133,14 @@ DIST=$(out "$STACK" DistributionId)
 echo "$SITE" > "$RUNNER_TEMP/site-url.txt"
 out "$STACK" FunctionUrl > "$RUNNER_TEMP/function-url.txt"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query 'Invalidation.Id' --output text
+
+# The payment check is a small function on a 30-minute schedule (an EventBridge connection before
+# 2026-12-04, which one 401 switched off for good). With the schedule on, call it once now, so a
+# deploy proves it at once instead of half an hour later. Only the HTTP status is printed: the
+# answer names payments and this log is public.
+if [ "$CRON_ENABLED" = "true" ]; then
+  CRON_FN=$(aws cloudformation describe-stack-resource --stack-name "$STACK" --logical-resource-id CronFunction --query StackResourceDetail.PhysicalResourceId --output text)
+  aws lambda invoke --function-name "$CRON_FN" --log-type Tail --query LogResult --output text "$RUNNER_TEMP/cron-out.json"     | base64 -d | grep -oE 'payment check: HTTP [0-9]+|payment check failed: HTTP [0-9]+' | head -1 || echo "payment check: no answer logged"
+  rm -f "$RUNNER_TEMP/cron-out.json"
+fi
 echo "site: $SITE"

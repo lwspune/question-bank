@@ -129,4 +129,18 @@ describe("buildFeedbackReplyEmail", () => {
       expect(e.text + e.subject).not.toMatch(/—/);
     }
   });
+
+  it("a problem (0314) is not called a suggestion, and 'done' says fixed", () => {
+    for (const status of REPLY_STATUSES) {
+      const e = buildFeedbackReplyEmail({ ...base, status, kind: "problem", request: "The timer froze" });
+      expect(e.text + e.subject + e.html).not.toMatch(/suggestion/i);
+    }
+    const done = buildFeedbackReplyEmail({ ...base, status: "done", kind: "problem", request: "The timer froze" });
+    expect(done.subject).toMatch(/fixed/i);
+    expect(done.text).toContain("You told us about this problem:");
+  });
+
+  it("a request without a kind still reads as a suggestion", () => {
+    expect(buildFeedbackReplyEmail(base).text).toContain("You sent us this suggestion:");
+  });
 });

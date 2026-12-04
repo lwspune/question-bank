@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -21,6 +21,8 @@
  *     fingerprints from the lane's own buildRows, and each paper's printed
  *     "attempt any N parts" rules from data/attempt-rules.json
  *     (src/lib/questionPapers/upManifest.ts).
+ *   - Karnataka II PUC (scripts/kseab-puc/data): the same manifest, with each
+ *     subject's printed "Answer any N" blocks from that lane's PAPER_RULES.
  *
  * A paper is REFUSED, never written short: marks that do not reach the printed
  * maximum, a question outside its pattern, or a question that is not a PUBLIC
@@ -54,9 +56,13 @@ import { buildPaperRecords as sscRecords } from "../mh-ssc-10/lib";
 import { upManifest, type UpRules } from "../../src/lib/questionPapers/upManifest";
 import { SUBJECTS as UP_SUBJECTS, type UpSubjectKey } from "../up-board/config";
 import { buildRows as upRows, type UpPaper } from "../up-board/lib";
+import { PAPER_RULES as KA_RULES, SUBJECTS as KA_SUBJECTS } from "../kseab-puc/config";
+import { buildRows as kaRows, type KaPaper } from "../kseab-puc/lib";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
 const UP_DIR = join(process.cwd(), "scripts/up-board/data");
+/** Found from this script's folder, like the lane itself (its commit runs from the main checkout). */
+const KA_DIR = join(__dirname, "..", "kseab-puc", "data");
 /** CBSE's paper-code prefix → the exam and the bank's subject name (scripts/cbse-12-pyq/config.ts). */
 const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: string }> = {
   "55": { exam: "cbse-12", subject: "Physics" },
@@ -74,6 +80,7 @@ const EXAMS: Record<string, string> = {
   "mh-ssc-10": "Maharashtra State Board Class 10",
   "up-board-10": "UP Board Class 10",
   "up-board-12": "UP Board Class 12",
+  "karnataka-12": "Karnataka II PUC",
 };
 
 const args = process.argv.slice(2);
@@ -296,6 +303,47 @@ function upSources(): Candidate[] {
   return out;
 }
 
+/**
+ * Karnataka II PUC papers: marks on every row, OR alternatives named by ref,
+ * and each subject's "Answer any N" blocks (scripts/kseab-puc/config.ts
+ * PAPER_RULES), which must reach the printed maximum or the paper is refused.
+ */
+function kaSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(KA_DIR).filter((f) => /^\d{4}-\d{2}-EX\d\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(KA_DIR, file), "utf8")) as KaPaper;
+    const subject = KA_SUBJECTS[paper.subject];
+    const rules = KA_RULES[paper.subject];
+    const [code, exam] = paper.paper.split("-EX");
+    const ref = (n: number) => `Q${n}`;
+    const blocks = rules.blocks.map(([first, last, attempt]) => ({
+      refs: Array.from({ length: last - first + 1 }, (_, i) => ref(first + i)),
+      attempt,
+    }));
+    const r = upManifest(
+      {
+        slug: `${paper.year}-${code}-exam-${exam}`,
+        groupSlug: `${paper.year}-${code}-exam-${exam}`,
+        title: `${EXAMS["karnataka-12"]} ${subject.subjectName} ${paper.year} (Exam ${exam})`,
+        year: paper.year,
+        paperCode: `Exam ${exam}`,
+      },
+      paper.questions.map((q) => ({
+        ref: q.ref,
+        questionNumber: q.questionNumber,
+        section: q.section,
+        marks: q.marks,
+        alternativeTo: q.alternativeTo ?? null,
+      })),
+      kaRows(paper, subject).map((row) => row.contentHash),
+      { maxMarks: rules.maxMarks, minutes: rules.minutes, blocks, sectionWord: "Part" }
+    );
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "karnataka-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
 async function idsByHash(admin: SupabaseClient, examId: string, hashes: string[]): Promise<Map<string, { id: string; subjectId: string }>> {
   const out = new Map<string, { id: string; subjectId: string }>();
   // "row:<id>" is a reviewed resolve (see resolvedRows): look the row up by id,
@@ -336,6 +384,7 @@ async function main() {
     ...(wanted("mh-hsc-12") ? hscSources() : []),
     ...(wanted("mh-ssc-10") ? sscSources() : []),
     ...(wanted("up-board-10") || wanted("up-board-12") ? upSources() : []),
+    ...(wanted("karnataka-12") ? kaSources() : []),
   ].filter((c) => !ONLY || c.manifest.slug === ONLY || c.manifest.groupSlug === ONLY);
 
   const built: Built[] = [];

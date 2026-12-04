@@ -42,6 +42,8 @@ import { downloadBoxStep, overCapCopy } from "@/lib/export/downloadBoxStep";
 import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "./PassOffer";
 import RoleQuestion from "@/components/profile/RoleQuestion";
+import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
+import { downloadRef } from "@/lib/feedback/studyMoments";
 
 type Mode = "filters" | "cart";
 type Kind = "paper" | "key" | "tags" | "ppt";
@@ -151,6 +153,8 @@ export default function DownloadDialog({
   // Shared with the cards: a teacher reading in Marathi prints in Marathi.
   const [lang, setLang] = useQuestionLang(altLang);
   const [busyKind, setBusyKind] = useState<Kind | null>(null);
+  // A file was saved in this dialog: "How was this paper?" may show (0314).
+  const [downloaded, setDownloaded] = useState(false);
   // Bought in this box: the refreshed page grants the pass, and the download
   // view says so once, so the buyer knows the next tap is a file.
   const [justBought, setJustBought] = useState(false);
@@ -236,6 +240,7 @@ export default function DownloadDialog({
       a.remove();
       URL.revokeObjectURL(url);
       toast.success(`${meta.label} downloaded`);
+      setDownloaded(true);
       if (onFree) {
         trackFunnel("free_download_used", { kind });
         if (onRecheck) onRecheck();
@@ -526,6 +531,15 @@ export default function DownloadDialog({
         {/* Under the buttons, in the download view only (lib/profile/userRole). */}
         {showDownloadView && step === "download" && (
           <RoleQuestion box={box} enabled={isSignedIn && !isStaff} className="shrink-0" />
+        )}
+        {/* "How was this?" (0314): after a file is saved, one prompt a day at most. */}
+        {downloaded && (
+          <StudyMomentPrompt
+            moment="download"
+            item={downloadRef("browse", title)}
+            question="How was this paper?"
+            className="mx-6 mb-4 shrink-0"
+          />
         )}
       </DialogContent>
     </Dialog>

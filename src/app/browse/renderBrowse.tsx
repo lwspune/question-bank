@@ -498,10 +498,6 @@ export default async function renderBrowse(req: BrowseRequest) {
                 questions={questionsResult.rows}
                 pageOffset={(filters.page - 1) * DEFAULT_PAGE_SIZE}
                 canEdit={canEditContent}
-                // Pre-existing semantics: this prop was `!!member` (org staff),
-                // not "any signed-in account". Kept as-is — isStaff is the exact
-                // same boolean, only sourced from the single identity call now.
-                isLoggedIn={isStaff}
                 supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
                 includeExam={!filters.examId}
                 breadcrumbFixed={{

@@ -37,7 +37,7 @@ describe("offerForExam", () => {
   });
 
   it("maps every Class 12 board to the 12th Board course", () => {
-    for (const s of ["cbse-12", "mh-hsc-12", "isc-12", "up-board-12"]) expect(offerForExam(s)).toBe("board-12");
+    for (const s of ["cbse-12", "mh-hsc-12", "isc-12", "up-board-12", "karnataka-12"]) expect(offerForExam(s)).toBe("board-12");
   });
 
   it("has no course for other exams", () => {

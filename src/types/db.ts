@@ -5421,6 +5421,40 @@ export type Database = {
         }
         Relationships: []
       }
+      study_feedback: {
+        Row: {
+          comment: string | null
+          created_at: string
+          id: string
+          moment: string
+          rating: string
+          ref: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          moment: string
+          rating: string
+          ref: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          moment?: string
+          rating?: string
+          ref?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       study_path_covered: {
         Row: {
           chapter_id: string
@@ -6035,6 +6069,7 @@ export type Database = {
           kind: string
           message: string | null
           score: number | null
+          source: string
           user_id: string
         }
         ComputedFields: never
@@ -6044,6 +6079,7 @@ export type Database = {
           kind: string
           message?: string | null
           score?: number | null
+          source?: string
           user_id: string
         }
         Update: {
@@ -6052,6 +6088,7 @@ export type Database = {
           kind?: string
           message?: string | null
           score?: number | null
+          source?: string
           user_id?: string
         }
         Relationships: []

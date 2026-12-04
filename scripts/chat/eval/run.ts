@@ -208,6 +208,8 @@ async function main() {
       onLesson: () => {},
       // Writes nothing: the tool is offered as live, so a case can see V save a language.
       saveLanguage: c.signed_in ? async () => true : null,
+      // Writes nothing, like saveLanguage: a case can see V pass feedback on.
+      sendFeedback: c.signed_in ? async () => true : null,
       loadOwnProgress: c.signed_in
         ? async () => buildPerformance({ userId: "v-eval", ...EMPTY_PERFORMANCE }, new Date())
         : undefined,

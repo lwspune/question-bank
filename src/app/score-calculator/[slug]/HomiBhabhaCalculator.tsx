@@ -522,7 +522,7 @@ function ReviewCard({
         )}
         <div className="flex items-center justify-between gap-2 border-t pt-3">
           <span className="text-xs text-muted-foreground">Think our answer is wrong?</span>
-          <ReportQuestionDialog questionId={q.id} isLoggedIn={signedIn} />
+          <ReportQuestionDialog questionId={q.id} />
         </div>
       </div>
     </details>

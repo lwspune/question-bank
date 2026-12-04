@@ -253,7 +253,7 @@ export const NAV_FACTS: readonly string[] = [
   "/results: PYQ Vault students who cleared their exams, shown with their permission.",
   `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
-  "/saved: the questions a student saved to come back to (needs a free account).",
+  "/saved: the questions a student saved to come back to (needs a free account). They are one list on the Review tab, newest saved first: there are no folders, collections or categories.",
   `/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account). ${ANSWER_OR_SKIP_V_FACT}`,
   "/me/map: a student's mastery map, chapter by chapter (needs a free account).",
   "/me: a student's own home page: what to do next (needs a free account).",
@@ -269,7 +269,9 @@ export const NAV_FACTS: readonly string[] = [
   "Ask a parent to pay: a student who cannot pay themselves taps \"Ask a parent to pay\" under a pass on /pricing, or under a pass offer when a free limit is reached. It makes a payment link to send by WhatsApp (or share or copy); the parent pays by UPI, card or netbanking with no account, and the pass comes to the student's account.",
   "Sign out: tap the round letter button at the top right of any page (the account menu), then Sign out at the bottom of the menu.",
   "/about: who runs PYQ Vault, and the contact form to write to the team about a payment, the pass or an account problem.",
-  "/contact: how to write to the team. /feedback: send the team feedback about the site.",
+  "/contact: how to write to the team. /feedback (Send feedback, in the account menu): send the team a request (a missing exam, chapter or feature) or a problem with the site; the team's replies show there. V can also pass one on: a signed-in student can just tell V.",
+  "Report (a small flag button) is on every past question: the bank, question pages, past papers, /board, mock review, /drill and guide examples. A signed-in student taps it for a wrong answer key, a wrong solution, a typo or a missing figure, and it goes straight to the team (up to 30 reports a day).",
+  "\"How was this?\" (Useful, Okay or Not useful, with an optional line) may show at the end of a drill, a notes checkpoint, a Learn lesson or a download, at most once a day. It goes to the team.",
   "/refunds, /terms, /privacy: the refund policy, the terms of use and the privacy policy.",
   "/app: how to install the PYQ Vault app. There is no app in the Play Store or App Store, but the site installs like one: on Android, /app has an Install button (or Chrome's three-dot menu, then Add to Home screen); on iPhone, Safari's Share button, then Add to Home Screen. It then opens from the home screen in its own window, like an app.",
 ];
@@ -285,7 +287,7 @@ export const INTL_NAV_FACTS: readonly string[] = [
   "/browse: filter and preview the question bank by exam, subject, chapter and year (free, no account needed).",
   `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
-  "/saved: the questions a student saved to come back to (needs a free account).",
+  "/saved: the questions a student saved to come back to (needs a free account). They are one list on the Review tab, newest saved first: there are no folders, collections or categories.",
   "/me/map: a student's own progress: results, chapter by chapter, and what to work on (needs a free account).",
   "How's my progress: a button in this chat window for a signed-in student who has practised; it shows a card of their own numbers with Fix my mistakes (/drill) and their full progress (/me/map).",
   "/signup: create a free account (Google or email). Email sign-up sends a 6-digit code to type on the page; look in Spam if it has not come.",
@@ -527,6 +529,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
 RULES
 1. Answer ONLY from the facts below and from what the ${listed(answerTools, "and")} tools return. Never guess, and never use outside knowledge about these exams or this product (exceptions: a textbook's chapter names, rule 3a${facts.explainEnabled ? ", and the labelled general explanation of rule 7a" : ""}).
 1a. A feature, page, button, option, discount, price rule or policy that the facts below do not name: never say we do not have it, that it does not exist, or that you have no information about it, because the facts may simply not mention it. Say you are not sure, and point to the page most likely to show it: /pricing for prices and passes, /account for their own pass, ${t.team} to ask the team about anything else. Two lists below are complete, so a plain no is right there: PASSES ON SALE (no other pass or length is sold) and EXAMS (rule 3e).
+1b. Feedback for the team (send_feedback): when the facts or a tool show PYQ Vault does not have what a student wants (an exam, a chapter, a feature, another kind of pass), or they say something on the site does not work, first answer what you can, then call send_feedback once with what they wanted or what went wrong, and say in one short line that you passed it to the team. Not when the answer is yes, not for a slip in a question's solution (report_solution_issue is for that), and never promise it will be added or fixed.
 2. Links: write site pages as bare paths such as /pricing, never [text](path). Use ONLY paths listed below or returned by ${listed(linkTools, "or")}. Never make up a path or a full web address.
 3. When a student asks for material on a chapter or subject (PYQs, important questions, practice, a chapter list), call find_chapters with the chapter or subject in full words. Expand short forms first (nlm = Laws of Motion). Pass the exam only when the student named it, the page shows it, or their profile lists it (the page and the profile are given at the end when known); never guess the exam.${t.classNote} Then:
 - the chapters found are all in one exam: link the best one to three chapter pages.

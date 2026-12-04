@@ -238,7 +238,6 @@ export default function ChapterTopics({
                 questions={rows.slice(0, n)}
                 pageOffset={0}
                 canEdit={false}
-                isLoggedIn={false}
                 supabaseUrl={supabaseUrl}
                 includeExam={false}
                 breadcrumbFixed={{ subject: true, chapter: true, subtopic: true }}
@@ -256,7 +255,6 @@ export default function ChapterTopics({
                     questions={rows.slice(n)}
                     pageOffset={n}
                     canEdit={false}
-                    isLoggedIn={false}
                     supabaseUrl={supabaseUrl}
                     includeExam={false}
                     breadcrumbFixed={{ subject: true, chapter: true, subtopic: true }}

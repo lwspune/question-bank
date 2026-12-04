@@ -37,7 +37,11 @@ host but ours; www and Vercel are untouched.
 - **Beyond the lab:** Node 24; the tag table (`pyqvault-prod-tags`) and FIFO rebuild queue, so
   `revalidateTag` and `revalidate` work as on Vercel (`open-next.aws.prod.config.ts`); the deploy
   seeds the table through `pyqvault-prod-init`; every app setting as a hidden stack parameter;
-  the payment-check cron (EventBridge, off until the switch); alarm emails (`ALERT_EMAIL`).
+  the payment-check cron (on since the switch: an EventBridge schedule runs `pyqvault-prod-payment-check`,
+  a small function that GETs `/api/cron/payment-check` with the bearer and logs only the status; a deploy
+  calls it once; `cron-status.sh` in the check job reads it); alarm emails (`ALERT_EMAIL`). **Not an
+  EventBridge connection:** on 2026-12-04 one 401 switched that off for good, and after it was turned
+  back on it still got 401 where the same token by hand got 200.
 - **Origin guard:** CloudFront sends `x-origin-verify` (a secret made once, Parameter Store
   `/pyqvault-prod/origin-secret`); the server answers 403 to anything without it
   (`originGuard.ts`, `guardedStreamingWrapper.ts`), so nobody can call the public function URL

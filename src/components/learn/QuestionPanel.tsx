@@ -5,6 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState, useTransition } from "reac
 import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
 import type { AnswerResult } from "@/lib/learn/answer";
 import { nextItem } from "@/lib/learn/engine/nextItem";
 import { displayOrder } from "@/lib/learn/engine/optionOrder";
@@ -221,6 +222,15 @@ export function QuestionPanel({
             Keep practising
           </Button>
         </div>
+        {/* "How was this?" (0314): signed-in only, one prompt a day at most. */}
+        {signedIn && (
+          <StudyMomentPrompt
+            moment="learn_lesson"
+            item={`${chapter}/${conceptSlug}`}
+            question="How was this lesson?"
+            className="mx-auto mt-6 max-w-md"
+          />
+        )}
         {!signedIn && (
           <div className="mx-auto mt-8 max-w-sm border-t pt-6">
             <p className="font-semibold">This progress isn&apos;t saved yet</p>
