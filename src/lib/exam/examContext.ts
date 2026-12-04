@@ -28,6 +28,7 @@ export type ExamSlug =
   | "icse-10"
   | "up-board-10"
   | "up-board-12"
+  | "karnataka-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -79,7 +80,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -728,6 +729,26 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     hasMocks: true,
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "UP Board",
+    std: 12,
+  },
+  {
+    slug: "karnataka-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Karnataka II PUC",
+    examName: "Karnataka II PUC", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // KSEAB's II PUC papers of 2026 (Exam 1, March; Exam 2, April), Physics,
+    // Chemistry, Mathematics and Biology, keyed from KSEAB's own scheme of
+    // evaluation (scripts/kseab-puc/). English only (owner, 2026-12-04): the
+    // Kannada print is not stored. NOT boardExam, for the isc-12 reason: no
+    // textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Part A prints 15 MCQs a paper, so no chapter holds the 10 a
+    // chapter test needs (4 at most across both 2026 sittings).
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Karnataka Board",
     std: 12,
   },
   {
