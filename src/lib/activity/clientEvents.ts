@@ -151,9 +151,11 @@ export type PaywallStep = (typeof PAYWALL_STEPS)[number];
 /**
  * Which download box met the student (2026-10-14). The "teacher" gate is one
  * gate on several boxes, so without this the offer's pages could not be told
- * apart (the free paper's `set_key` was the only clue).
+ * apart (the free paper's `set_key` was the only clue). "pyqs" = a PYQs
+ * chapter page's Download (2026-12-04): the same box as /browse's, told apart
+ * so the two can be read together or alone.
  */
-export const DOWNLOAD_BOXES = ["browse", "mock", "board_paper", "homework", "top_pyqs", "formula", "revision"] as const;
+export const DOWNLOAD_BOXES = ["browse", "pyqs", "mock", "board_paper", "homework", "top_pyqs", "formula", "revision"] as const;
 export type DownloadBox = (typeof DOWNLOAD_BOXES)[number];
 const BOX_SET: ReadonlySet<string> = new Set(DOWNLOAD_BOXES);
 

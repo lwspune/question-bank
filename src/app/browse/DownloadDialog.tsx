@@ -39,6 +39,7 @@ import { pricingHref } from "@/lib/billing/checkoutReturn";
 import { gatePriceLine, selectionTitle } from "@/lib/billing/gateCopy";
 import { offerLine, offerTitle } from "@/lib/billing/offerCopy";
 import { downloadBoxStep, overCapCopy } from "@/lib/export/downloadBoxStep";
+import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "./PassOffer";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 
@@ -75,6 +76,16 @@ export default function DownloadDialog({
   downloadPass = null,
   /** The filtered exam's second print language (MPSC Marathi, SSC Hindi): offer a print language. */
   altLang = null,
+  /** Which box this is, for the paywall events: /browse's, or a PYQs chapter page's (2026-12-04). */
+  box = "browse",
+  /** Said instead of the filters line when the selection is over the cap (the chapter page names its year buttons). */
+  overCapHint,
+  /**
+   * Ask again who is looking, after a sign-in, a payment or the free download.
+   * Default: re-render the server page (/browse). A box on a CACHED page
+   * passes its own, since a refresh re-serves the same copy.
+   */
+  onRecheck,
 }: {
   filters: Filters;
   totalCount: number;
@@ -88,6 +99,9 @@ export default function DownloadDialog({
   freeDownloadLeft?: boolean;
   downloadPass?: PassCta | null;
   altLang?: AltLang | null;
+  box?: Extract<DownloadBox, "browse" | "pyqs">;
+  overCapHint?: string;
+  onRecheck?: () => void;
 }) {
   // Paper + key need org staff or the pass; anyone else sees the pass offer
   // instead — derived from the same gate the API enforces. `who` is typed so a
@@ -150,7 +164,8 @@ export default function DownloadDialog({
   // Which step the box shows. Over the cap, nobody is asked to sign in or pay
   // for a paper that cannot be made (2026-10-12, lib/export/downloadBoxStep).
   const step = downloadBoxStep({ canDownload, wantPass, count: activeCount, passOnSale: downloadPass !== null });
-  const overCapText = overCapCopy(mode, activeCount);
+  const overCapBase = overCapCopy(mode, activeCount);
+  const overCapText = mode === "filters" && overCapHint ? { ...overCapBase, body: overCapHint } : overCapBase;
 
   // The download gate was seen: the denominator for pass clicks, counted only
   // when the offer is really shown. The event names still say "teacher" (the
@@ -161,7 +176,7 @@ export default function DownloadDialog({
     if (!open || step !== "offer") return;
     trackFunnelOnce("teacher_gate_shown", mode, { signedIn: isSignedIn, mode });
     if (isSignedIn)
-      sendActivityOnce(`teacher_gate:${mode}`, { kind: "paywall_event", step: "shown", gate: "teacher", box: "browse" });
+      sendActivityOnce(`teacher_gate:${mode}`, { kind: "paywall_event", step: "shown", gate: "teacher", box });
   }, [open, step, mode, isSignedIn]);
 
   // What a signed-in student met in the download view: a paper they can take,
@@ -223,7 +238,8 @@ export default function DownloadDialog({
       toast.success(`${meta.label} downloaded`);
       if (onFree) {
         trackFunnel("free_download_used", { kind });
-        router.refresh();
+        if (onRecheck) onRecheck();
+        else router.refresh();
       }
       // Value moment: nudge a signed-in student with no mobile on file to add it.
       mobilePrompt.requestPrompt("download");
@@ -269,7 +285,7 @@ export default function DownloadDialog({
               ? `Download ${activeCount} question${activeCount === 1 ? "" : "s"}`
               : downloadPass
               ? isSignedIn
-                ? offerTitle("browse", activeCount)
+                ? offerTitle(box, activeCount)
                 : selectionTitle(activeCount)
               : "Download papers with the pass"}
           </DialogTitle>
@@ -292,7 +308,7 @@ export default function DownloadDialog({
             ) : downloadPass ? (
               !isSignedIn
                 ? "The Question Paper and its Answer Key."
-                : offerLine("browse")
+                : offerLine(box)
             ) : (
               "Downloading question papers needs a pass."
             )}
@@ -313,9 +329,13 @@ export default function DownloadDialog({
               freeAfterSignIn={!isSignedIn}
               returnTo={here}
               mode={mode}
-              box="browse"
+              box={box}
               onCancel={() => setOpen(false)}
-              onBought={() => setJustBought(true)}
+              onBought={() => {
+                setJustBought(true);
+                onRecheck?.();
+              }}
+              onSignedIn={onRecheck}
             />
           ) : (
             <div className="flex-1 space-y-3 overflow-y-auto px-6 py-4 text-sm text-muted-foreground">
@@ -378,7 +398,7 @@ export default function DownloadDialog({
               Too many questions for one export (cap is 200).{" "}
               {mode === "cart"
                 ? "Remove some from your selection, then try again."
-                : "Add a chapter or subtopic filter, then try again."}
+                : overCapHint ?? "Add a chapter or subtopic filter, then try again."}
             </div>
           )}
           <div className="space-y-1.5">
@@ -505,7 +525,7 @@ export default function DownloadDialog({
         )}
         {/* Under the buttons, in the download view only (lib/profile/userRole). */}
         {showDownloadView && step === "download" && (
-          <RoleQuestion box="browse" enabled={isSignedIn && !isStaff} className="shrink-0" />
+          <RoleQuestion box={box} enabled={isSignedIn && !isStaff} className="shrink-0" />
         )}
       </DialogContent>
     </Dialog>
