@@ -6,9 +6,8 @@
  *    newest paper first, with each topic's size. PUBLIC rows of one kind only.
  *  - get_chapter_topic_more: the next questions of ONE topic ("Show 10 more"),
  *    empty past the end, never an error.
- *  - get_my_chapter_progress: per chapter, how many questions the signed-in
- *    student has answered in practice and how many they got right (their
- *    latest graded answer), from their own rows only.
+ *  - get_my_chapter_progress: dropped in 0315 (no caller after 0312's
+ *    get_my_pyq_progress, tested in its own file); this checks it is gone.
  *
  * The chapter, its topics and its questions are this run's own, so another
  * session's fixtures on the shared test project cannot move the numbers.
@@ -35,7 +34,6 @@ type PageRow = {
   rn: number;
 };
 type MoreRow = { question_id: string; rn: number };
-type ProgressRow = { chapter_id: string; answered: number; right: number };
 
 describe.skipIf(!HAS_ENV)("PYQs tab reads (0311)", () => {
   let admin: SupabaseClient;
@@ -316,29 +314,8 @@ describe.skipIf(!HAS_ENV)("PYQs tab reads (0311)", () => {
     expect(rows.map((r) => r.question_id)).toEqual([q.t1y2025, q.t1y2024]);
   });
 
-  const progress = async (db: SupabaseClient, kind: "pyq" | "practice" = "pyq") => {
-    const { data, error } = await db.rpc("get_my_chapter_progress", { p_exam_id: examId, p_kind: kind });
-    if (error) throw new Error(error.message);
-    return (data ?? []) as ProgressRow[];
-  };
-
-  it("counts my answered and right questions per chapter, from my own rows", async () => {
-    const mine = (await progress(client)).find((r) => r.chapter_id === chapterId);
-    // Answered: 2026, 2025, 2024, 2023. Not the PRIVATE one, not a mock's
-    // answer_wrong, not another student's. Right: 2025 and 2023 (latest graded
-    // answer right); 2026's latest is wrong, 2024 was only revealed.
-    expect(mine).toBeDefined();
-    expect(Number(mine!.answered)).toBe(4);
-    expect(Number(mine!.right)).toBe(2);
-  });
-
-  it("counts only questions of the kind asked for", async () => {
-    expect((await progress(client, "practice")).find((r) => r.chapter_id === chapterId)).toBeUndefined();
-  });
-
-  it("returns nothing signed out", async () => {
-    const { data, error } = await anon.rpc("get_my_chapter_progress", { p_exam_id: examId, p_kind: "pyq" });
-    // Not granted to anon: either refused or empty, never someone's numbers.
-    if (!error) expect(data ?? []).toEqual([]);
+  it("get_my_chapter_progress is gone (0315): get_my_pyq_progress (0312) replaced it", async () => {
+    const { error } = await client.rpc("get_my_chapter_progress", { p_exam_id: examId, p_kind: "pyq" });
+    expect(error).not.toBeNull();
   });
 });
