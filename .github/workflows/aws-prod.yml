@@ -22,6 +22,10 @@ on:
         description: "Deploy the saved build of this run id instead of building (no production read)"
         type: string
         default: ""
+      check_only:
+        description: "Deploy nothing: crawl sample pages from a US runner (AWS vs Vercel) and read the server's run times"
+        type: boolean
+        default: false
       cron_enabled:
         description: "Run the payment check from AWS (only from the switch on; Vercel Cron runs it until then)"
         type: choice
@@ -53,6 +57,7 @@ env:
 
 jobs:
   prod:
+    if: ${{ !inputs.check_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -265,3 +270,25 @@ jobs:
               --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \
               | sed -E 's/[A-Za-z0-9_-]{40,}/[long]/g' | cut -c1-300 | head -n 40 || true
           done
+
+
+  # Step 3 proof (owner 2026-12-04). Deploys nothing and reads nothing beyond what the pages
+  # themselves read: ~50 sample pages fetched once from each host.
+  check:
+    if: ${{ inputs.check_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+      - name: Sample pages, AWS vs Vercel, from a US runner
+        run: |
+          site=$(aws cloudformation describe-stacks --stack-name pyqvault-prod --query "Stacks[0].Outputs[?OutputKey=='SiteUrl'].OutputValue" --output text)
+          bash scripts/aws/speed-sample.sh "$site" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Server run times (last 24 h)
+        run: |
+          sleep 60
+          bash scripts/aws/run-times.sh | tee -a "$GITHUB_STEP_SUMMARY"
