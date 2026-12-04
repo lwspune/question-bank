@@ -24,6 +24,6 @@ describe("deploy role trust", () => {
       "repo:lwspune/question-bank:ref:refs/heads/lab/aws",
     ]);
     expect(JSON.stringify(p)).not.toContain("*");
-    expect(s.Condition.StringLike).toBeUndefined();
+    expect(Object.keys(s.Condition)).toEqual(["StringEquals"]);
   });
 });
