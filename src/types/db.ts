@@ -6771,17 +6771,6 @@ export type Database = {
           subtopic_id: string
         }[]
       }
-      get_my_chapter_progress: {
-        Args: {
-          p_exam_id: string
-          p_kind: Database["public"]["Enums"]["question_kind"]
-        }
-        Returns: {
-          answered: number
-          chapter_id: string
-          right: number
-        }[]
-      }
       get_my_pyq_progress: {
         Args: {
           p_exam_id?: string
