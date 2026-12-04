@@ -36,4 +36,16 @@ for (const host of [...new Set(rows.map((r) => r[0]))]) {
   }
 }
 EOF
+
+# The country price: each host should show THIS runner's country price (dollars from the US).
+# On AWS this proves the country reaches CloudFront's request function (the /browse cache key).
+echo
+echo "| price check | host | prices shown |"
+echo "|---|---|---|"
+for p in /browse /pricing; do
+  for h in "$site" "$live"; do
+    shown=$(curl -s "$h$p" | grep -oE 'tracking-tight">[^<]{1,12}<' | sed -E 's/tracking-tight">//; s/<$//' | grep -E '[0-9]' | sort -u | tr '\n' ' ')
+    echo "| $p | ${h#https://} | ${shown:-none} |"
+  done
+done
 rm -rf "$work"
