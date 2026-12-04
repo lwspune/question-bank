@@ -42,12 +42,14 @@ export function getGuideExamGroups(): GuideExamGroup[] {
  * item and exact-matches that one, so any other order leaves "All exams"
  * highlighted on every per-exam hub.
  */
-export function buildGuideSideNav(): { href: string; label: string }[] {
+export function buildGuideSideNav(): { href: string; label: string; slug?: string }[] {
   return [
     { href: "/guide", label: "All exams" },
+    // The slug lets the menu list the student's own exams first (2026-12-04).
     ...getGuideExamGroups().map((g) => ({
       href: g.guidesPath,
       label: g.displayName,
+      slug: g.slug,
     })),
   ];
 }

@@ -81,7 +81,7 @@ export default async function MockTypeList(props: { params: Promise<Params> }) {
     <GuideShell
       guideTitle="Mock Tests"
       sideNavLabel="Exams"
-      sideNav={mockSideNav(params.examSlug)}
+      sideNav={mockSideNav(params.examSlug)} mineFirst
       breadcrumbs={[
         { href: "/mock", label: "Mocks" },
         ...(parent ? [{ href: `/mock/exam/${parent.slug}`, label: parent.name }] : []),

@@ -28,6 +28,8 @@ export type SideNavItem = {
   group?: SideNavGroup;
   /** The exam this item opens, for a menu that lists the viewer's exams first (`mineFirst`). */
   slug?: string;
+  /** A collapsed family's member exams (/mock's MPSC): it is the viewer's when one of these is. */
+  members?: string[];
 };
 
 type Props = {

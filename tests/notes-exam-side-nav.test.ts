@@ -16,7 +16,7 @@ describe("notesExamSideNav", () => {
   it("lists only international exams on an intl hub, with the intl home as All exams", () => {
     expect(notesExamSideNav("imat")).toEqual([
       { href: "/", label: "All exams" },
-      { href: "/notes/imat", label: "IMAT" },
+      { href: "/notes/imat", label: "IMAT", slug: "imat" },
     ]);
   });
 });

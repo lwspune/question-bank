@@ -6,9 +6,21 @@
  * Pure. Spec: tests/pyqs-personal.test.ts.
  */
 
-/** The Exams menu: the student's exams first (in their own order), then the rest as they were. */
-export function examMenu<T extends { slug?: string }>(items: readonly T[], mySlugs: readonly string[]): { mine: T[]; rest: T[] } {
-  const mine = mySlugs.flatMap((s) => items.filter((i) => i.slug === s));
+/** An exam's entry, or a collapsed family's (the /mock menu's MPSC) with its member exams. */
+type MenuEntry = { slug?: string; members?: readonly string[] };
+
+/**
+ * The Exams menu: the student's exams first (in their own order), then the
+ * rest as they were. A family entry counts as theirs when one of its member
+ * exams is, and is listed once.
+ */
+export function examMenu<T extends MenuEntry>(items: readonly T[], mySlugs: readonly string[]): { mine: T[]; rest: T[] } {
+  const mine: T[] = [];
+  for (const s of mySlugs) {
+    for (const i of items) {
+      if ((i.slug === s || i.members?.includes(s)) && !mine.includes(i)) mine.push(i);
+    }
+  }
   const taken = new Set(mine);
   return { mine, rest: items.filter((i) => !taken.has(i)) };
 }
@@ -23,7 +35,7 @@ export const OTHER_EXAMS_GROUP: MenuGroup = { label: "Other exams" };
  * none of the student's exams in the menu it is returned as it was, so the
  * first render (no session yet) matches the cached page.
  */
-export function mineFirstItems<T extends { slug?: string }>(
+export function mineFirstItems<T extends MenuEntry>(
   items: readonly T[],
   mySlugs: readonly string[]
 ): (T & { group?: MenuGroup })[] {

@@ -34,7 +34,7 @@ export default async function HomeworkIndex() {
     <GuideShell
       wide
       guideTitle={MOST_ASKED}
-      sideNav={homeworkSideNav(plans)}
+      sideNav={homeworkSideNav(plans)} mineFirst
       breadcrumbs={[{ label: MOST_ASKED }]}
     >
       <GuideHero

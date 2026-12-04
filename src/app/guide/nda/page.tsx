@@ -24,7 +24,7 @@ export default function NdaGuideIndex() {
   return (
     <GuideShell
       guideTitle="Strategy Guides"
-      sideNav={buildGuideSideNav()}
+      sideNav={buildGuideSideNav()} mineFirst
       breadcrumbs={[{ href: "/guide", label: "Guides" }, { label: "NDA" }]}
     >
         <GuideJsonLd

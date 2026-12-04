@@ -127,7 +127,7 @@ export default async function NotesExamHub(props: { params: Promise<Params> }) {
   return (
     <GuideShell
       guideTitle={`${group.displayName} Notes`}
-      sideNav={sideNav}
+      sideNav={sideNav} mineFirst
       breadcrumbs={[{ href: "/notes", label: "Notes" }, { label: group.displayName }]}
     >
       <GuideJsonLd

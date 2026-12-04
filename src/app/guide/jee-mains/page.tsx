@@ -27,7 +27,7 @@ export default function JeeMainsGuideIndex() {
   return (
     <GuideShell
       guideTitle="Strategy Guides"
-      sideNav={buildGuideSideNav()}
+      sideNav={buildGuideSideNav()} mineFirst
       breadcrumbs={[{ href: "/guide", label: "Guides" }, { label: "JEE Mains" }]}
     >
       <GuideJsonLd

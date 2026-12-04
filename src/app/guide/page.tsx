@@ -100,7 +100,7 @@ export default async function GuideIndex() {
     <GuideShell
       wide
       guideTitle="Strategy Guides"
-      sideNav={buildGuideSideNav()}
+      sideNav={buildGuideSideNav()} mineFirst
       breadcrumbs={[{ label: "Guides" }]}
     >
       <GuideJsonLd

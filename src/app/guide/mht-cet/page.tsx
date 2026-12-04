@@ -29,7 +29,7 @@ export default function MhtCetGuideIndex() {
   return (
     <GuideShell
       guideTitle="Strategy Guides"
-      sideNav={buildGuideSideNav()}
+      sideNav={buildGuideSideNav()} mineFirst
       breadcrumbs={[{ href: "/guide", label: "Guides" }, { label: "MHT-CET" }]}
     >
       <GuideJsonLd

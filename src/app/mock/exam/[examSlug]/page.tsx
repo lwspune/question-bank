@@ -152,7 +152,7 @@ async function MockFamilyPage({ family }: { family: MockFamilyNav }) {
     <GuideShell
       guideTitle="Mock Tests"
       sideNavLabel="Exams"
-      sideNav={mockSideNav(family.slug)}
+      sideNav={mockSideNav(family.slug)} mineFirst
       breadcrumbs={[{ href: "/mock", label: "Mocks" }, { label: family.name }]}
     >
       <GuideHero
@@ -244,7 +244,7 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
     <GuideShell
       guideTitle="Mock Tests"
       sideNavLabel="Exams"
-      sideNav={mockSideNav(params.examSlug)}
+      sideNav={mockSideNav(params.examSlug)} mineFirst
       breadcrumbs={[
         { href: "/mock", label: "Mocks" },
         ...(parent ? [{ href: `/mock/exam/${parent.slug}`, label: parent.name }] : []),

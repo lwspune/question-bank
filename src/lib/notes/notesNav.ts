@@ -104,11 +104,12 @@ export function notesExamSlugs(): ExamSlug[] {
  * international ones, with the intl home as "All exams". Chosen by the exam,
  * never by the host, so the hub stays cacheable.
  */
-export function notesExamSideNav(currentExamSlug: string): { href: string; label: string }[] {
+export function notesExamSideNav(currentExamSlug: string): { href: string; label: string; slug?: string }[] {
   const intl = getExamBySlug(currentExamSlug)?.site === "intl";
   const registry = intl ? EXAM_REGISTRY.filter((e) => e.site === "intl") : PYQVAULT_EXAMS;
   return [
     { href: intl ? "/" : "/notes", label: "All exams" },
-    ...getNotesExamGroups(registry).map((g) => ({ href: `/notes/${g.slug}`, label: g.displayName })),
+    // The slug lets the menu list the student's own exams first (2026-12-04).
+    ...getNotesExamGroups(registry).map((g) => ({ href: `/notes/${g.slug}`, label: g.displayName, slug: g.slug })),
   ];
 }
