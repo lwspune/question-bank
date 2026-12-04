@@ -41,7 +41,7 @@ export const DATA = join(__dirname, "data"); // committed: transcriptions + answ
 export const DERIVED = join(__dirname, "derived"); // committed: the blind pass + the key as read
 
 /** Filled by seed-exam.ts --apply. Empty means "not seeded yet" and commit refuses. */
-export const EXAM_ID_KA_12 = "";
+export const EXAM_ID_KA_12 = "51d1605e-bf68-463d-8b99-869ae2792aa1";
 export const EXAM_NAME_KA_12 = "Karnataka II PUC";
 
 export type KaSubjectKey = "physics" | "chemistry" | "maths" | "biology";
