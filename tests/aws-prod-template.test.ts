@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildProdTemplate, settingParamName, NOINDEX_CODE, VIEWER_REQUEST_CODE } from "../scripts/aws/prod-template.mjs";
+import { buildProdTemplate, settingParamName, NOINDEX_CODE, VIEWER_REQUEST_CODE, CRON_CODE } from "../scripts/aws/prod-template.mjs";
 
 /**
  * AWS production stack (Step 2, owner 2026-12-03). Built from OpenNext's output like the lab's,
@@ -126,14 +126,65 @@ describe("CloudFront", () => {
 });
 
 describe("cron and alarms", () => {
-  it("calls the payment check every 30 minutes with the cron secret, OFF until the switch", () => {
+  it("calls the payment check every 30 minutes through its own function, OFF until the switch", () => {
     const t = buildProdTemplate(base);
-    expect(R(t).PaymentCheckRule.Properties.ScheduleExpression).toBe("rate(30 minutes)");
-    expect(R(t).PaymentCheckRule.Properties.State).toEqual({ "Fn::If": ["CronOn", "ENABLED", "DISABLED"] });
+    const rule = R(t).PaymentCheckRule.Properties;
+    expect(rule.ScheduleExpression).toBe("rate(30 minutes)");
+    expect(rule.State).toEqual({ "Fn::If": ["CronOn", "ENABLED", "DISABLED"] });
     expect(t.Parameters.CronEnabled.Default).toBe("false");
-    const auth = R(t).CronConnection.Properties.AuthParameters.ApiKeyAuthParameters;
-    expect(auth.ApiKeyName).toBe("Authorization");
-    expect(auth.ApiKeyValue).toEqual({ "Fn::Sub": "Bearer ${CronSecret}" });
+    expect(rule.Targets).toEqual([{ Id: "payment-check", Arn: { "Fn::GetAtt": ["CronFunction", "Arn"] } }]);
+    const fn = R(t).CronFunction.Properties;
+    expect(fn.Code.ZipFile).toBe(CRON_CODE);
+    expect(fn.Environment.Variables.CRON_SECRET).toEqual({ Ref: "CronSecret" });
+    expect(fn.Environment.Variables.CRON_URL["Fn::If"][0]).toBe("HasDomains");
+    expect(R(t).CronPermission.Properties).toMatchObject({
+      Action: "lambda:InvokeFunction",
+      Principal: "events.amazonaws.com",
+      SourceArn: { "Fn::GetAtt": ["PaymentCheckRule", "Arn"] },
+    });
+    // A failed call waits for the next slot rather than retrying at once.
+    expect(R(t).CronRetries.Properties.MaximumRetryAttempts).toBe(0);
+  });
+
+  it("has no EventBridge connection: one 401 switched it off for good (2026-12-04)", () => {
+    const types = Object.values(R(buildProdTemplate(base))).map((r: any) => r.Type);
+    expect(types).not.toContain("AWS::Events::Connection");
+    expect(types).not.toContain("AWS::Events::ApiDestination");
+  });
+
+  it("the function sends the bearer, logs the answer and fails on anything but 2xx", async () => {
+    const run = async (status: number) => {
+      const calls: any[] = [];
+      const lines: string[] = [];
+      const mod: any = { exports: {} };
+      const env = { CRON_URL: "https://www.pyqvault.com/api/cron/payment-check", CRON_SECRET: "s3cret" };
+      const fakeFetch = async (url: string, init: any) => {
+        calls.push({ url, init });
+        return { status, ok: status >= 200 && status < 300, text: async () => '{"ok":true}' };
+      };
+      new Function("exports", "module", "process", "fetch", "console", "AbortSignal", CRON_CODE)(
+        mod.exports, mod, { env }, fakeFetch, { log: (l: string) => lines.push(l) }, AbortSignal,
+      );
+      const handler = mod.exports.handler;
+      let error: unknown = null;
+      try { await handler(); } catch (e) { error = e; }
+      return { calls, lines, error };
+    };
+    const ok = await run(200);
+    expect(ok.calls[0].url).toBe("https://www.pyqvault.com/api/cron/payment-check");
+    expect(ok.calls[0].init.headers.authorization).toBe("Bearer s3cret");
+    expect(ok.lines.join(" ")).toContain("HTTP 200");
+    expect(ok.lines.join(" ")).not.toContain("s3cret");
+    expect(ok.error).toBeNull();
+    const bad = await run(401);
+    expect(String(bad.error)).toContain("401");
+  });
+
+  it("emails when the payment check fails", () => {
+    const a = R(buildProdTemplate(base)).PaymentCheckErrorsAlarm.Properties;
+    expect(a.MetricName).toBe("Errors");
+    expect(a.Dimensions).toEqual([{ Name: "FunctionName", Value: { Ref: "CronFunction" } }]);
+    expect(a.AlarmActions).toEqual([{ Ref: "AlertTopic" }]);
   });
 
   it("emails on server errors and throttling", () => {
