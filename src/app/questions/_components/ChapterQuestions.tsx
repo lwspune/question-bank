@@ -7,6 +7,7 @@ import type { QuestionResources } from "@/lib/links/questionResources";
 import type { YearChoice, YearChoiceKey } from "@/lib/pyqs/yearChoices";
 import { topicYearsQuery } from "@/lib/pyqs/topicRequest";
 import { yearsBetween } from "@/lib/pyqs/yearChoices";
+import { topicsHeading } from "@/lib/pyqs/topics";
 import type { AltLang } from "@/lib/i18n/bilingual";
 import ChapterTopics, { type ChapterTopic } from "./ChapterTopics";
 import ChapterDownload from "./ChapterDownload";
@@ -36,6 +37,7 @@ export default function ChapterQuestions({
   subjectId,
   maxYear,
   altLang,
+  taught,
   ...all
 }: View & {
   choices: YearChoice[];
@@ -46,6 +48,8 @@ export default function ChapterQuestions({
   /** The chapter's latest year, the end of an open "Last N years" range in a download. */
   maxYear: number | null;
   altLang: AltLang | null;
+  /** The chapter's topics are in teaching order (else biggest first). */
+  taught: boolean;
   chapter: { examSlug: string; subjectSlug: string; chapterSlug: string };
   supabaseUrl: string;
 }) {
@@ -85,6 +89,7 @@ export default function ChapterQuestions({
   const view = views[picked] ?? all;
   const choice = choices.find((c) => c.key === picked);
   const count = view.topics.reduce((n, t) => n + t.count, 0);
+  const heading = topicsHeading(view.topics, taught);
   const downloadYears =
     choice && choice.from !== null
       ? yearsBetween(choice.from, choice.to ?? maxYear)
@@ -92,6 +97,7 @@ export default function ChapterQuestions({
 
   return (
     <>
+      {heading && <h2 className="section-title mb-3">{heading}</h2>}
       <div className="mb-3 flex items-start justify-end gap-2">
         {choices.length > 0 && (
           <div

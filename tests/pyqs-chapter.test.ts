@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "vitest";
 import type { ChapterWeight } from "@/lib/me/startNext";
-import { chapterMarksLine, moreLabel, renderPlan, topicLine, topUpRequests, type Topic } from "@/lib/pyqs/topics";
+import { chapterMarksLine, moreLabel, renderPlan, topicLine, topicsHeading, topUpRequests, type Topic } from "@/lib/pyqs/topics";
 import { parseTopicMoreRequest, parseTopicYearsRequest, topicMoreQuery, topicYearsQuery } from "@/lib/pyqs/topicRequest";
 import { practiceLink } from "@/lib/pyqs/practiceLink";
 
@@ -242,5 +242,25 @@ describe("practiceLink: a PYQ chapter's practice questions", () => {
     expect(practiceLink({ ...landing, practiceCount: 0 }, { boardExam: true })).toBeNull();
     expect(practiceLink({ ...landing, practiceCount: undefined }, { boardExam: true })).toBeNull();
     expect(practiceLink({ ...landing, practiceOnly: true }, { boardExam: true })).toBeNull();
+  });
+});
+
+describe("topicsHeading: the line above a chapter's topics, for the view on screen (2026-12-04)", () => {
+  const t = (id: string | null) => ({ subtopicId: id });
+
+  it("counts the topics of the view, so a year view with fewer topics says fewer", () => {
+    expect(topicsHeading([t("a"), t("b"), t("c"), t("d"), t("e")], true)).toBe("5 topics, in teaching order");
+    expect(topicsHeading([t("a"), t("c"), t("e")], true)).toBe("3 topics, in teaching order");
+  });
+
+  it("names the order only when there is more than one topic", () => {
+    expect(topicsHeading([t("a"), t("b")], false)).toBe("2 topics, biggest first");
+    expect(topicsHeading([t("a")], true)).toBe("1 topic");
+  });
+
+  it("leaves out the unnamed group and says nothing when no topic is named", () => {
+    expect(topicsHeading([t("a"), t(null)], true)).toBe("1 topic");
+    expect(topicsHeading([t(null)], true)).toBeNull();
+    expect(topicsHeading([], true)).toBeNull();
   });
 });

@@ -328,11 +328,8 @@ export default async function ChapterQuestionsPage(props: Params) {
     count: t.count,
     rows: t.questionIds.slice(0, chapter.plan[i]).flatMap((id) => chapter.rows.get(id) ?? []),
   }));
-  const named = chapter.topics.filter((t) => t.subtopicId !== null);
-  const topicsHeading =
-    named.length === 0
-      ? null
-      : `${named.length} ${named.length === 1 ? "topic" : "topics"}${named.length > 1 ? (named.some((t) => t.taught) ? ", in teaching order" : ", biggest first") : ""}`;
+  // The chapter's topic order; the line above the topics is counted per view.
+  const taught = chapter.topics.some((t) => t.subtopicId !== null && t.taught);
 
   // The quotable header: every line is a fact the bank can back, and a line
   // the bank cannot back is null and simply not rendered.
@@ -491,8 +488,8 @@ export default async function ChapterQuestionsPage(props: Params) {
             </p>
           ) : (
             <>
-              {topicsHeading && <h2 className="section-title mb-3">{topicsHeading}</h2>}
               <ChapterQuestions
+                taught={taught}
                 choices={
                   landing.practiceOnly ? [] : yearChoices(yearsBetween(landing.profile?.minYear ?? null, landing.profile?.maxYear ?? null))
                 }
