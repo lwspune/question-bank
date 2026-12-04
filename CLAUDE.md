@@ -390,6 +390,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-04 (second) — MHT-CET twins on the State Board: 59 runs, 1,632 pairs (no migration).**
+  - **Why:** a board question CET has asked now says "Asked in MHT-CET". The main session read every pair, no agents (owner).
+  - **CET lifts the book, so exact is common:** Maths has 293 exact pairs (JEE Maths 8). The book's item with entries hidden, or a simple combination of its answer (pOH for pH), is exact; the same stem with other options is similar; halved numbers are numbers.
+  - **Candidates from word overlap, read by hand:** Physics and Chemistry were found from the board side, so their links are fewer and firmer than JEE's (a floor). Rows and gaps: `scripts/cross-exam/README.md`; long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-04 — JEE Mains twins on the State Board: 58 runs, 7,658 pairs; "See it" opens a panel, one tab per exam (no migration).**
   - **Why:** a board question JEE has asked now says "Asked in JEE Mains", the paper named by day and shift, as NDA's do. The main session read every pair, no agents (owner).
   - **Mostly similar, by design:** 24 exact pairs in three subjects. JEE asks the board's idea as a list to match or two statements, and doubt goes to the weaker kind; Chemistry reaches 67% of the JEE questions read, 2% firmly.
