@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Memory watchdog for a build step on a GitHub runner (deploy-cloudflare.yml).
+# Memory watchdog for a build step on a GitHub runner (aws-prod.yml, aws-lab.yml).
 #
 # Why: on 2026-11-29 the Cloudflare trial's build used up the runner's memory and the
 # runner died ("lost communication with the server"). A dead runner keeps NO log of the
