@@ -66,7 +66,7 @@ records one `question_reviews` row per MCQ (`source_key_crosscheck`, run label
 
 ## Publishing
 
-After the owner's OK: flip the rows PUBLIC, then
+After the owner's OK: `flip-public.ts --all --apply` (dry run without), then
 `npm run papers:build -- --exam=karnataka-12 --apply --publish`. Each subject's
 "Answer any N" blocks are `PAPER_RULES` in `config.ts`; a paper whose best score
 misses the printed maximum (70, Maths 80) is refused.
