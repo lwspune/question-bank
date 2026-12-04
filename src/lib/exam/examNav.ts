@@ -27,6 +27,7 @@ import {
 import { mockCatalogueHref, notesHubHref } from "@/lib/exam/examLinks";
 import { LEARN_HUB } from "@/lib/learn/links";
 import { HOMEWORK_HUB, examHomeworkPageHref } from "@/lib/homework/links";
+import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 
 export const EXAM_COOKIE_NAME = "qb_exam";
 
@@ -69,7 +70,7 @@ export function resolveExamNav(
 ): ExamNav {
   const slug: ExamSlug | null = isExamSlug(rawSlug) ? rawSlug : null;
   return {
-    bankHref: resolveBankHref(slug ? examIds[slug] ?? null : null),
+    bankHref: pyqsTabBase(slug, examIds),
     guidesHref: (slug && soleGuides[slug]) || resolveGuidesHref(slug),
     notesHref: notesHubHref(slug, new Set(notesSlugs)),
     mockHref: mockCatalogueHref(slug),
@@ -77,6 +78,20 @@ export function resolveExamNav(
     learnHref: (slug && getExamBySlug(slug)?.learnPath) || LEARN_HUB,
     homeworkHref: slug ? examHomeworkPageHref(slug) : HOMEWORK_HUB,
   };
+}
+
+/**
+ * The PYQs tab's address before the browser swaps in the student's last
+ * chapter (lib/pyqs/tabHref): the exam's PYQs page, chapters by marks a paper
+ * (owner, 2026-12-04; it was the filtered /browse). An exam not yet seeded keeps
+ * the bare bank, and an intl.pyqvault.com exam keeps its filtered bank: the
+ * intl nav is its own decision, and its pages live on the other host.
+ */
+function pyqsTabBase(slug: ExamSlug | null, examIds: ExamIdMap): string {
+  const id = slug ? examIds[slug] ?? null : null;
+  if (!slug || !id) return resolveBankHref(null);
+  if (getExamBySlug(slug)?.site === "intl") return resolveBankHref(id);
+  return pyqsExamHref(slug);
 }
 
 /**

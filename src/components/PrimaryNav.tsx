@@ -52,9 +52,11 @@ export default function PrimaryNav({
   const active = getActiveTab(pathname);
 
   const tabs: Tab[] = [
-    // Quiet since 2026-11-28: with an exam chosen this is /browse?examId=...,
-    // a live render every time, and prefetching it from every page view made
-    // /browse a quarter of all function calls (tests/browse-quiet-links).
+    // Quiet since 2026-11-28, when this was /browse?examId=..., a live render
+    // that prefetching from every page view made a quarter of all function
+    // calls (tests/browse-quiet-links). Since 2026-12-04 it is the exam's PYQs
+    // page or last chapter (cached), but /browse for a visitor with no exam and
+    // for an intl exam, so it stays quiet.
     { id: "bank", label: "PYQs", href: bankHref, Icon: Compass, quiet: true },
     // Guides left this nav for the avatar menu at every width (owner,
     // 2026-11-18): the tabs ran under Ebooks, Classes and Play on a ~1000 px

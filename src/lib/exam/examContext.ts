@@ -1791,6 +1791,9 @@ export type ActiveTab =
 export function getActiveTab(pathname: string): ActiveTab | null {
   const path = pathname.split("?")[0].split("#")[0];
   if (matchesSegment(path, "/browse")) return "bank";
+  // The PYQs pages (2026-12-04): the exam page, its chapters and their
+  // question pages. Not the old /questions/<id>/edit, which redirects to staff tooling.
+  if (matchesSegment(path, "/questions") && !/\/edit\/?$/.test(path)) return "bank";
   if (matchesSegment(path, "/guide")) return "guides";
   if (matchesSegment(path, "/notes")) return "notes";
   if (matchesSegment(path, "/board")) return "board";

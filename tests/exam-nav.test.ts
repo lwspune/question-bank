@@ -26,8 +26,16 @@ const IDS = {
 } as Record<string, string | null>;
 
 describe("resolveExamNav", () => {
-  it("points the Bank tab at the active exam's filtered view", () => {
-    expect(resolveExamNav("nda", IDS).bankHref).toBe(`/browse?examId=${IDS.nda}`);
+  it("points the PYQs tab at the active exam's PYQs page (2026-12-04)", () => {
+    // Was the filtered /browse until the PYQs tab became the board-style reader.
+    expect(resolveExamNav("nda", IDS).bankHref).toBe("/questions/nda");
+    expect(resolveExamNav("cbse-12", IDS).bankHref).toBe("/questions/cbse-12");
+  });
+
+  it("keeps an intl.pyqvault.com exam on the filtered bank (its nav is its own decision)", () => {
+    expect(resolveExamNav("imat", { ...IDS, imat: "44444444-4444-4444-4444-444444444444" }).bankHref).toBe(
+      "/browse?examId=44444444-4444-4444-4444-444444444444"
+    );
   });
 
   it("falls back to the bare bank when the exam has no seeded UUID", () => {

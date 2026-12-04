@@ -19,3 +19,14 @@ export function pyqsTabHref(input: { examSlug: string | null; stored: LastChapte
   if (last && isOwnChapterHref(examSlug, last.href)) return last.href;
   return pyqsExamHref(examSlug);
 }
+
+/**
+ * The header's PYQs tab once the browser has read the remembered chapters:
+ * the chapter, where the tab points at this exam's PYQs page; anything else
+ * (no exam, an intl exam's bank) is left as it is.
+ */
+export function pyqsTabFromNav(input: { bankHref: string; examSlug: string | null; stored: LastChapters }): string {
+  const { bankHref, examSlug, stored } = input;
+  if (!examSlug || bankHref !== pyqsExamHref(examSlug)) return bankHref;
+  return pyqsTabHref({ examSlug, stored, fallback: bankHref });
+}

@@ -30,7 +30,7 @@ import {
   serializeLastChapters,
   MAX_REMEMBERED_EXAMS,
 } from "@/lib/pyqs/lastChapter";
-import { pyqsTabHref } from "@/lib/pyqs/tabHref";
+import { pyqsTabFromNav, pyqsTabHref } from "@/lib/pyqs/tabHref";
 
 const w = (chapterId: string, marks: number, q: number, paperMarks = 300, paperCode = "maths"): ChapterWeight => ({
   chapterId,
@@ -319,5 +319,19 @@ describe("paperStrip: the subject's paper, in words", () => {
   it("is nothing for a subject with no paper or a paper not found", () => {
     expect(paperStrip(null, [fact()])).toBeNull();
     expect(paperStrip({ code: "zzz", marks: 1 }, [fact()])).toBeNull();
+  });
+});
+
+describe("pyqsTabFromNav: the header's PYQs tab after load", () => {
+  const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
+
+  it("swaps the exam page for the chapter the student was last on", () => {
+    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored })).toBe("/questions/nda/mathematics/probability");
+  });
+
+  it("leaves any other tab address alone: no exam, an intl exam, an exam with no chapter remembered", () => {
+    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored })).toBe("/browse");
+    expect(pyqsTabFromNav({ bankHref: "/browse?examId=x", examSlug: "nda", stored })).toBe("/browse?examId=x");
+    expect(pyqsTabFromNav({ bankHref: "/questions/cds", examSlug: "cds", stored })).toBe("/questions/cds");
   });
 });

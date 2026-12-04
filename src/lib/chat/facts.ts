@@ -17,6 +17,7 @@ import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
+import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
 import type { VPageContext } from "./pageContext";
 import { GUIDE_CATALOG } from "@/lib/guide/guideCatalog";
@@ -97,10 +98,11 @@ const TIER_PROSE: Record<ChatExamFact["tier"], string> = {
   graduate: "graduate stage",
 };
 
-/** The page listing every chapter of an exam: its /exams home, except NDA, whose
- *  hand-built /nda home lists guides, so its chapters sit under /questions. */
+/** The page listing every chapter of an exam: its PYQs page (2026-12-04), the
+ *  exam's chapters subject by subject in order of marks a paper. Before it
+ *  existed this was the /exams home, and /questions for NDA. */
 function chapterListHref(slug: string): string {
-  return slug === "nda" ? "/questions" : `/exams/${slug}`;
+  return pyqsExamHref(slug);
 }
 
 /**
@@ -229,6 +231,7 @@ function learnLine(): string {
 export const NAV_FACTS: readonly string[] = [
   `/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover. ${COMMON_TRAP_V_FACT}`,
   "/mock: real past papers as timed, auto-graded online tests.",
+  "/questions/<exam> (such as /questions/nda or /questions/jee-mains): an exam's PYQs page, and where the PYQs tab in the header goes: the exam's chapters subject by subject, in order of the marks each carries in a real paper (such as \"23 of 300 marks a paper\"), with the exam's past papers and notes linked. A chapter page shows its questions grouped by topic, the first topic open, with Show 10 more under each, and Top 10 most asked and the next chapter by marks. The PYQs tab opens the chapter the student was last on in their exam on this device, else this page; with no exam chosen it opens /browse. /browse is still where to filter by year, difficulty or topic, build a paper or download.",
   "/questions: every chapter's question page, listed exam by exam and subject by subject. For JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025, each past-year question with a worked solution also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.",
   "/question-papers: whole board past papers (CBSE Class 12, Maharashtra HSC and SSC) with marks and answers.",
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",

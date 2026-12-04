@@ -15,6 +15,9 @@
 
 export const LAST_PYQ_CHAPTER_KEY = "qb_last_pyq_chapter";
 
+/** Fired on window after a chapter page saves itself, so the header's PYQs tab follows at once. */
+export const LAST_PYQ_CHAPTER_EVENT = "qb:last-pyq-chapter";
+
 /** Exams remembered at most; the oldest goes first. */
 export const MAX_REMEMBERED_EXAMS = 12;
 

@@ -138,7 +138,8 @@ describe("mobile tab bar — hrefs mirror the desktop nav", () => {
       Object.fromEntries(
         resolveMobileTabs(resolveExamNav(slug, EXAM_IDS, ["nda"])).map((t) => [t.id, t.href])
       );
-    expect(byId("nda").bank).toContain("examId=");
+    // The exam's PYQs page since 2026-12-04 (was the filtered /browse).
+    expect(byId("nda").bank).toBe("/questions/nda");
     expect(byId("nda").notes).toBe("/notes/nda");
     expect(byId("neet").notes).toBe("/notes");
   });
@@ -148,6 +149,9 @@ describe("mobile tab bar — active state", () => {
   it("lights exactly one tab for a primary route", () => {
     const cases: Array<[string, string]> = [
       ["/browse", "bank"],
+      // The PYQs pages light the PYQs tab since 2026-12-04.
+      ["/questions/nda", "bank"],
+      ["/questions/nda/maths/vectors", "bank"],
       ["/notes/nda-physics/sound", "notes"],
       ["/mock/nda-2024-apr-maths", "mock"],
       ["/board/mh-sb-9", "board"],
@@ -164,10 +168,10 @@ describe("mobile tab bar — active state", () => {
   });
 
   it("lights nothing on a route the bar does not own", () => {
-    // /dashboard, /account and the question landing pages own no tab today,
-    // /guide has had none on a phone since 2026-10-28 and /learn since
-    // 2026-11-04 (both in the account menu).
-    for (const path of ["/dashboard", "/account", "/questions/nda/maths/vectors", "/guide/nda-maths", "/learn/cbse-12-maths"]) {
+    // /dashboard and /account own no tab, /guide has had none on a phone since
+    // 2026-10-28 and /learn since 2026-11-04 (both in the account menu). The
+    // question landing pages joined the PYQs tab on 2026-12-04.
+    for (const path of ["/dashboard", "/account", "/guide/nda-maths", "/learn/cbse-12-maths"]) {
       const active = getActiveTab(path);
       expect(MOBILE_TAB_IDS.some((id) => isMobileTabActive(id, active))).toBe(false);
     }

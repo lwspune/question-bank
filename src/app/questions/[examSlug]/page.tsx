@@ -10,7 +10,7 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
@@ -25,6 +25,7 @@ import { buildExamSubjects, chapterWeightLines, paperStrip, toExamChapterInputs 
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import { canonicalFor } from "@/lib/sites/intl";
 import { examRobots } from "@/lib/seo/examRobots";
+import { getExamIdMap } from "@/lib/exam/examIdMap";
 import ExamChapterTabs, { type TabSubject } from "../_components/ExamChapterTabs";
 import PyqsContinueCard from "../_components/PyqsContinueCard";
 
@@ -77,7 +78,13 @@ export default async function PyqsExamPage(props: Params) {
   const exam = getExamBySlug(examSlug);
   if (!exam) notFound();
   const rows = await listExamChapters(examSlug);
-  if (rows.length === 0) notFound();
+  if (rows.length === 0) {
+    // A chosen exam with no public chapters yet (the PYQs tab points here for
+    // every exam): its filtered bank, which says what it holds, not a 404.
+    const id = (await getExamIdMap())[exam.slug];
+    if (id) redirect(resolveBankHref(id));
+    notFound();
+  }
 
   const practice = exam.practiceOnly === true;
   const examId = rows[0].examId;

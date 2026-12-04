@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import {
+  LAST_PYQ_CHAPTER_EVENT,
   LAST_PYQ_CHAPTER_KEY,
   parseLastChapters,
   rememberLastChapter,
@@ -18,6 +19,7 @@ export default function RememberPyqChapter({ examSlug, href, title }: { examSlug
     try {
       const map = parseLastChapters(window.localStorage.getItem(LAST_PYQ_CHAPTER_KEY));
       window.localStorage.setItem(LAST_PYQ_CHAPTER_KEY, serializeLastChapters(rememberLastChapter(map, { examSlug, href, title }, Date.now())));
+      window.dispatchEvent(new Event(LAST_PYQ_CHAPTER_EVENT));
     } catch {
       /* storage unavailable: nothing remembered, the tab opens the exam page */
     }

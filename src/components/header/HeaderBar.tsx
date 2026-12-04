@@ -28,6 +28,8 @@ import IntlHeaderBar from "./IntlHeaderBar";
 import CheckoutReturnBar from "@/components/billing/CheckoutReturnBar";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
 import { galleryHrefFor } from "@/lib/gallery/gallery";
+import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type LastChapters } from "@/lib/pyqs/lastChapter";
+import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
 
 /**
@@ -85,7 +87,26 @@ export default function HeaderBar({
 
   const intl = useIntlSite();
 
-  const nav = resolveExamNav(examSlug, examIds, notesExamSlugs, soleGuides);
+  // The PYQs tab opens the chapter the student was last on in their exam
+  // (owner, 2026-12-04; on this device only). The cached HTML carries the exam
+  // page; the chapter is swapped in here, after load, and again whenever a
+  // chapter page saves itself (it fires LAST_PYQ_CHAPTER_EVENT).
+  const [lastChapters, setLastChapters] = useState<LastChapters>({});
+  useEffect(() => {
+    const read = () => {
+      try {
+        setLastChapters(parseLastChapters(window.localStorage.getItem(LAST_PYQ_CHAPTER_KEY)));
+      } catch {
+        /* storage unavailable: the tab stays on the exam page */
+      }
+    };
+    read();
+    window.addEventListener(LAST_PYQ_CHAPTER_EVENT, read);
+    return () => window.removeEventListener(LAST_PYQ_CHAPTER_EVENT, read);
+  }, []);
+
+  const examNav = resolveExamNav(examSlug, examIds, notesExamSlugs, soleGuides);
+  const nav = { ...examNav, bankHref: pyqsTabFromNav({ bankHref: examNav.bankHref, examSlug, stored: lastChapters }) };
   // Board, or Fix for a graduate student. Board until the session arrives, so
   // the cached HTML is the same for everyone (see lib/nav/fifthTab).
   const fifth = fifthTabFor(session);

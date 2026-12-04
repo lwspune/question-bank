@@ -423,6 +423,12 @@ describe("getActiveTab", () => {
     expect(getActiveTab("/dashboard/papers/abc-123")).toBe("papers");
   });
 
+  it("returns 'bank' for the PYQs pages under /questions (2026-12-04)", () => {
+    expect(getActiveTab("/questions")).toBe("bank");
+    expect(getActiveTab("/questions/nda")).toBe("bank");
+    expect(getActiveTab("/questions/nda/mathematics/probability")).toBe("bank");
+  });
+
   it("returns null for routes not owned by a primary surface", () => {
     expect(getActiveTab("/")).toBeNull();
     // bare /dashboard is admin tooling, not a primary tab

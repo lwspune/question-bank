@@ -49,8 +49,9 @@ describe("buildExamFacts", () => {
   // 2026-10-18: a student asked for "all chapters" five times and V listed names every time, no link.
   it("gives each exam its page that lists every chapter, so V can link it for \"all\"", () => {
     const facts = buildExamFacts(exams);
-    expect(facts.find((f) => f.startsWith("NDA"))).toContain("every chapter listed at /questions");
-    expect(facts.find((f) => f.startsWith("MH State Board Class 10"))).toContain("every chapter listed at /exams/mh-ssc-10");
+    // Since 2026-12-04 each exam's PYQs page (/questions/<exam>) lists every chapter, by marks a paper.
+    expect(facts.find((f) => f.startsWith("NDA"))).toContain("every chapter listed at /questions/nda");
+    expect(facts.find((f) => f.startsWith("MH State Board Class 10"))).toContain("every chapter listed at /questions/mh-ssc-10");
   });
 
   it("flags a board exam as pointing to /board", () => {
