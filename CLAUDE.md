@@ -390,6 +390,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-04 (fifth) — Feedback out in the open: "How was this?" after four study moments, Report for students, 0-10 on the mock result, V's send_feedback (migration 0314).**
+  - **Why:** the mock result's one-tap rating drew 155 answers, the /me form 15. Same tap now ends a drill, notes checkpoint, mastered Learn lesson and download; one prompt a day per device (`lib/feedback/studyMoments.ts`).
+  - **Report was staff-only by accident** (`getSessionMember` + `isStaff` passed as signed-in); now any signed-in student, 30 a day capped by a DB trigger, not app code.
+  - **V's send_feedback writes `user_feedback` source 'v'** (kind feature or new 'problem'); the students' insert policy requires source 'form', so only the server writes 'v'. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-04 (fourth) — NDA Physics, Chemistry and Biology twins on CBSE Classes 10-12: 19 runs, 1,605 pairs (no migration).**
   - **Why:** a CBSE board question NDA has asked now says "Asked in NDA". Two agent passes per run (up to 10 at once); the main session settled every dispute.
   - **Every run reads ALL of a subject's NDA questions:** NDA files facts under other chapters than the book. NDA questions with a twin: Physics 70%, Chemistry 66%, Biology 74% (both boards).
