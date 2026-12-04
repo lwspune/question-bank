@@ -396,8 +396,10 @@ export async function getSubjectChapterTopSlug(
     .order("plan(slug)")
     .limit(1);
   if (error) throw new Error(`homework top pyqs link: ${error.message}`);
-  const row = (data ?? [])[0] as unknown as { plan: { slug: string } | null } | undefined;
-  return row?.plan?.slug ?? null;
+  // The embed comes back as an object here; read it without trusting its type.
+  const plan: unknown = data?.[0]?.plan;
+  const slug = plan && typeof plan === "object" && "slug" in plan ? plan.slug : null;
+  return typeof slug === "string" ? slug : null;
 }
 
 export type PlanGroupPage = {
