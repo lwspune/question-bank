@@ -29,6 +29,13 @@ export type ChapterLanding = {
   /** Practice-only exams (textbook/worksheet banks) have no PYQ corpus. */
   practiceOnly: boolean;
   /**
+   * A PYQ chapter's PUBLIC practice questions, for the page's "Practice
+   * questions" link (2026-12-04), from the same stats call. 0 on a
+   * practice-only exam, whose page is its practice bank. Optional because a
+   * table cached before it was added has none: read it as `?? 0`.
+   */
+  practiceCount?: number;
+  /**
    * ISO timestamp of the newest PUBLIC question in this chapter. This is the
    * page's honest last-modified date: a landing page changes when questions are
    * ingested into its chapter.
@@ -116,6 +123,9 @@ export function buildChapterLandings(input: LandingTableInput): ChapterLanding[]
           chapterId: chapter.id,
           questionCount,
           practiceOnly: exam.practiceOnly,
+          practiceCount: exam.practiceOnly
+            ? 0
+            : (statsByKey.get(`${examId}|${subject.id}|${chapter.id}|practice`)?.q_count ?? 0),
           lastAdded: row.last_added,
           profile: {
             minYear: row.min_year,

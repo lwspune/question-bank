@@ -23,7 +23,7 @@ import {
 import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
 import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
-import { yearChoices } from "@/lib/pyqs/yearChoices";
+import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
 
 const w = (chapterId: string, marksPerPaper: number, qPerPaper = marksPerPaper / 2): ChapterWeight => ({
   chapterId,
@@ -317,6 +317,12 @@ describe("yearChoices", () => {
   it("drops a choice that would be the same as All", () => {
     expect(yearChoices([2026, 2024, 2025, 2025]).map((c) => c.key)).toEqual(["all", "latest"]);
     expect(yearChoices([2022, 2023, 2024, 2025]).map((c) => c.key)).toEqual(["all", "last3", "latest"]);
+  });
+
+  it("a chapter's years run from its first to its latest", () => {
+    expect(yearsBetween(2022, 2026)).toEqual([2022, 2023, 2024, 2025, 2026]);
+    expect(yearsBetween(null, 2026)).toEqual([]);
+    expect(yearsBetween(2026, 2020)).toEqual([]);
   });
 
   it("offers nothing with one year or none", () => {

@@ -7,6 +7,7 @@ import type { QuestionResources } from "@/lib/links/questionResources";
 import { PresentRegistry } from "@/components/present/PresentRegistry";
 import QuestionCard from "./QuestionCard";
 import type { ItemStatAggregate } from "@/lib/itemStats/types";
+import type { CardMark } from "@/lib/pyqs/chapterMarks";
 
 type Props = {
   questions: QuestionRow[];
@@ -39,6 +40,8 @@ type Props = {
   hideCart?: boolean;
   /** The notes page these cards sit on (the notes drill panel): Teach me the idea opens it when a card has no notes link of its own. */
   teachNotesHref?: string | null;
+  /** The viewer's own answers by question id (a PYQs chapter page), read after load. */
+  marks?: Map<string, CardMark>;
 };
 
 /**
@@ -76,6 +79,7 @@ export default function QuestionListView({
   pageLinks,
   hideCart = false,
   teachNotesHref = null,
+  marks,
 }: Props) {
   const groups = groupBySet(questions);
   const idToIndex = new Map<string, number>();
@@ -109,6 +113,7 @@ export default function QuestionListView({
             paperHref={paperLinks?.get(group.question.id)}
             pageHref={pageLinks?.get(group.question.id)}
             hideCart={hideCart}
+            mark={marks?.get(group.question.id) ?? null}
           />
         </li>
       );
@@ -137,6 +142,7 @@ export default function QuestionListView({
                   paperHref={paperLinks?.get(q.id)}
                   pageHref={pageLinks?.get(q.id)}
                   hideCart={hideCart}
+                  mark={marks?.get(q.id) ?? null}
                 />
               </li>
             ))}

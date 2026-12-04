@@ -7,7 +7,8 @@
 import { describe, it, expect } from "vitest";
 import type { ChapterWeight } from "@/lib/me/startNext";
 import { chapterMarksLine, moreLabel, renderPlan, topicLine, topUpRequests, type Topic } from "@/lib/pyqs/topics";
-import { parseTopicMoreRequest } from "@/lib/pyqs/topicRequest";
+import { parseTopicMoreRequest, parseTopicYearsRequest, topicMoreQuery, topicYearsQuery } from "@/lib/pyqs/topicRequest";
+import { practiceLink } from "@/lib/pyqs/practiceLink";
 
 const topic = (n: number, count: number, fetched = Math.min(count, 14)): Topic => ({
   subtopicId: `t${n}`,
@@ -156,7 +157,27 @@ describe("parseTopicMoreRequest: Show more, checked before any read", () => {
       chapterSlug: "probability",
       subtopicId: ID,
       offset: 10,
+      yearFrom: null,
+      yearTo: null,
     });
+  });
+
+  it("reads a year range, and refuses a bad one", () => {
+    const base = `exam=nda&subject=m&chapter=p&topic=${ID}&offset=0`;
+    const r = q(`${base}&from=2022`);
+    expect(r.ok && [r.yearFrom, r.yearTo]).toEqual([2022, null]);
+    const one = q(`${base}&from=2026&to=2026`);
+    expect(one.ok && [one.yearFrom, one.yearTo]).toEqual([2026, 2026]);
+    expect(q(`${base}&from=26`).ok).toBe(false);
+    expect(q(`${base}&from=2026&to=2024`).ok).toBe(false);
+    expect(q(`${base}&to=1800`).ok).toBe(false);
+  });
+
+  it("builds the same query the route reads", () => {
+    const input = { examSlug: "nda", subjectSlug: "m", chapterSlug: "p", subtopicId: null, offset: 10, yearFrom: 2022, yearTo: null };
+    const r = q(topicMoreQuery(input));
+    expect(r).toEqual({ ok: true, ...input });
+    expect(topicMoreQuery({ ...input, yearFrom: null })).not.toContain("from=");
   });
 
   it("reads 'none' as the questions with no topic", () => {
@@ -171,5 +192,55 @@ describe("parseTopicMoreRequest: Show more, checked before any read", () => {
     expect(q(`exam=nda&subject=m&chapter=p&topic=${ID}&offset=1.5`).ok).toBe(false);
     expect(q(`exam=nda&subject=m&chapter=p&topic=${ID}&offset=5001`).ok).toBe(false);
     expect(q(`exam=nda&chapter=p&topic=${ID}&offset=0`).ok).toBe(false);
+  });
+});
+
+describe("parseTopicYearsRequest: a chapter's topics for some years", () => {
+  const q = (s: string) => parseTopicYearsRequest(new URLSearchParams(s));
+
+  it("reads the chapter and the years, and round-trips its own query", () => {
+    const input = { examSlug: "nda", subjectSlug: "mathematics", chapterSlug: "probability", yearFrom: 2024, yearTo: null };
+    expect(q(topicYearsQuery(input))).toEqual({ ok: true, ...input });
+  });
+
+  it("needs a year: All years is the page itself", () => {
+    expect(q("exam=nda&subject=m&chapter=p").ok).toBe(false);
+  });
+
+  it("refuses a bad slug or year", () => {
+    expect(q("exam=NDA!&subject=m&chapter=p&from=2024").ok).toBe(false);
+    expect(q("exam=nda&subject=m&chapter=p&from=2025&to=2024").ok).toBe(false);
+    expect(q("exam=nda&subject=m&chapter=p&from=abcd").ok).toBe(false);
+  });
+});
+
+describe("practiceLink: a PYQ chapter's practice questions", () => {
+  const landing = {
+    examSlug: "mh-hsc-12",
+    examId: "e1",
+    subjectId: "s1",
+    chapterId: "c1",
+    subjectName: "Mathematics",
+    chapterName: "Matrices & Determinants",
+    practiceOnly: false,
+    practiceCount: 42,
+  };
+
+  it("opens the book reader on a board exam", () => {
+    expect(practiceLink(landing, { boardExam: true })).toEqual({
+      href: "/board/mh-hsc-12/mathematics/matrices-determinants",
+      count: 42,
+    });
+  });
+
+  it("opens the bank's practice questions elsewhere", () => {
+    const l = practiceLink({ ...landing, examSlug: "nda" }, { boardExam: false });
+    expect(l?.href).toBe("/browse?examId=e1&subjectId=s1&chapterIds=c1&kind=practice");
+  });
+
+  it("is nothing without practice questions, or on a practice-only exam", () => {
+    expect(practiceLink({ ...landing, practiceCount: 0 }, { boardExam: true })).toBeNull();
+    expect(practiceLink({ ...landing, practiceCount: undefined }, { boardExam: true })).toBeNull();
+    expect(practiceLink({ ...landing, practiceOnly: true }, { boardExam: true })).toBeNull();
   });
 });

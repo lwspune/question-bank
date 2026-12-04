@@ -14,15 +14,14 @@ import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Flame, SlidersHorizontal, Target } from "lucide-react";
-import AppHeader from "@/components/AppHeader";
-import Footer from "@/components/Footer";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Dumbbell, Flame, SlidersHorizontal, Target } from "lucide-react";
+import GuideShell from "@/app/guide/_components/GuideShell";
 import { Button } from "@/components/ui/button";
 import { examRobots } from "@/lib/seo/examRobots";
 import { getQuestionResources, resolveResourcesById } from "@/lib/links/questionResources";
 import { getPaperLinksForQuestions } from "@/lib/questions/paperLinks";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
-import { getExamBySlug } from "@/lib/exam/examContext";
+import { examAltLang, getExamBySlug } from "@/lib/exam/examContext";
 import { questionsLandingTitle } from "@/lib/seo/pageTitles";
 import {
   listChapterLandings,
@@ -32,6 +31,7 @@ import {
   browseHrefFor,
   landingHref,
   listExamChapters,
+  listExamsWithChapters,
   MIN_QUESTIONS_FOR_LANDING,
   type ChapterLanding,
 } from "@/lib/questions/landing";
@@ -46,7 +46,6 @@ import { mockCta } from "@/lib/notes/keepGoing";
 import { mockCtaCopy, withChapterTest } from "@/lib/mocks/chapterTests";
 import { listChapterTests } from "@/lib/mocks/chapterTestsQuery";
 import { examHomeHref } from "@/lib/exam/examHome";
-import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import RememberVisit from "@/components/visits/RememberVisit";
 import { canonicalFor } from "@/lib/sites/intl";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
@@ -60,10 +59,14 @@ import { buildExamSubjects, nextChapterByMarks, chapterWeightLines, toExamChapte
 import { chapterMarksLine, topicLine } from "@/lib/pyqs/topics";
 import { loadChapterTopics } from "@/lib/pyqs/chapterServer";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
+import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
 import { getSubjectChapterTopSlug } from "@/lib/homework/query";
 import { topChapterHref } from "@/lib/homework/links";
 import { slugify } from "@/lib/slug";
-import ChapterTopics, { type ChapterTopic } from "@/app/questions/_components/ChapterTopics";
+import type { ChapterTopic } from "@/app/questions/_components/ChapterTopics";
+import ChapterQuestions from "@/app/questions/_components/ChapterQuestions";
+import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
+import { practiceLink } from "@/lib/pyqs/practiceLink";
 import ChapterProgress from "@/app/questions/_components/ChapterProgress";
 import RememberPyqChapter from "@/app/questions/_components/RememberPyqChapter";
 
@@ -285,13 +288,15 @@ export default async function ChapterQuestionsPage(props: Params) {
 
   const kind = landing.practiceOnly ? "practice" : "pyq";
   const noun = landing.practiceOnly ? "questions" : "PYQs";
-  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref] = await Promise.all([
+  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref, examsWithChapters] = await Promise.all([
     loadChapterTopics(landing.chapterId, kind),
     getSiblingLandings(landing),
     loadLandingSubtopics(landing),
     listChapterTests(),
     landing.practiceOnly ? Promise.resolve([] as ChapterWeight[]) : loadChapterWeights(landing.examId),
     loadTopTenHref(landing),
+    // The Exams menu; a failed read leaves it with All exams only, never fails the page.
+    listExamsWithChapters().catch(() => [] as string[]),
   ]);
   const rows = [...chapter.rows.values()];
   // Each question's source pill opens the paper it came from.
@@ -343,6 +348,9 @@ export default async function ChapterQuestionsPage(props: Params) {
     landing.chapterName
   );
 
+  const examEntry = getExamBySlug(landing.examSlug);
+  const practice = practiceLink(landing, { boardExam: examEntry?.boardExam === true });
+
   // Reuse the same chapter→notes/guide mapping the /browse cards use, so a
   // rename stays a one-place fix rather than drifting between surfaces.
   const resources = getQuestionResources({
@@ -353,9 +361,19 @@ export default async function ChapterQuestionsPage(props: Params) {
   });
 
   return (
-    <>
-      <AppHeader />
-      <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:p-8">
+    <GuideShell
+      guideTitle={landing.practiceOnly ? "Questions" : "PYQs"}
+      sideNavLabel="Exams"
+      sideNav={pyqsSideNav(examsWithChapters, landing.examSlug)}
+      mineFirst
+      wide
+      breadcrumbs={[
+        { href: examHomeHref(landing.examSlug), label: landing.examName },
+        { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs" },
+        { label: landing.subjectName },
+      ]}
+    >
+      <div className="max-w-4xl">
         <RememberVisit
           href={landingHref(landing)}
           title={`${landing.examName} ${landing.subjectName}: ${landing.chapterName}`}
@@ -366,15 +384,8 @@ export default async function ChapterQuestionsPage(props: Params) {
           href={landingHref(landing)}
           title={`${landing.chapterName} · ${landing.subjectName}`}
         />
-        <Breadcrumbs
-          items={[
-            { href: examHomeHref(landing.examSlug), label: landing.examName },
-            { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs" },
-            { label: landing.subjectName },
-          ]}
-        />
 
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        <h1 className="text-3xl font-semibold tracking-tight">
           {landing.chapterName}
         </h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
@@ -400,7 +411,7 @@ export default async function ChapterQuestionsPage(props: Params) {
           </details>
         )}
 
-        <ChapterProgress examId={landing.examId} chapterId={landing.chapterId} kind={kind} total={landing.questionCount} />
+        <ChapterProgress chapterId={landing.chapterId} kind={kind} total={landing.questionCount} />
 
         <div className="mt-5 flex flex-wrap gap-2">
           {topTenHref && (
@@ -435,12 +446,21 @@ export default async function ChapterQuestionsPage(props: Params) {
               </Link>
             </Button>
           )}
+          {practice && (
+            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+              {/* Quiet: off a board exam it opens a filtered /browse, a live render. */}
+              <QuietLink href={practice.href} aria-label={`Practice questions (${practice.count})`}>
+                <Dumbbell className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
+                <ChipText full={`Practice questions (${practice.count})`} short={`Practice (${practice.count})`} />
+              </QuietLink>
+            </Button>
+          )}
           <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
             {/* Quiet (2026-11-28): a filtered /browse is a live render, so it
                 is fetched on a tap, never just because it is on screen. */}
-            <QuietLink href={browseHrefFor(landing)} aria-label={`Filter or download all ${landing.questionCount} in the question bank`}>
+            <QuietLink href={browseHrefFor(landing)} aria-label={`More filters for all ${landing.questionCount} in the question bank`}>
               <SlidersHorizontal className="mr-1.5 h-4 w-4 shrink-0" />
-              <ChipText full="Filter or download" short="Filter" />
+              <ChipText full="More filters" short="Filters" />
             </QuietLink>
           </Button>
         </div>
@@ -472,8 +492,17 @@ export default async function ChapterQuestionsPage(props: Params) {
           ) : (
             <>
               {topicsHeading && <h2 className="section-title mb-3">{topicsHeading}</h2>}
-              <ChapterTopics
+              <ChapterQuestions
+                choices={
+                  landing.practiceOnly ? [] : yearChoices(yearsBetween(landing.profile?.minYear ?? null, landing.profile?.maxYear ?? null))
+                }
                 topics={topics}
+                chapterId={landing.chapterId}
+                kind={kind}
+                examId={landing.examId}
+                subjectId={landing.subjectId}
+                maxYear={landing.practiceOnly ? null : landing.profile?.maxYear ?? null}
+                altLang={examAltLang(examEntry)}
                 chapter={{ examSlug: landing.examSlug, subjectSlug: landing.subjectSlug, chapterSlug: landing.chapterSlug }}
                 resourcesById={resolveResourcesById(rows)}
                 paperLinks={Object.fromEntries(paperLinks)}
@@ -502,8 +531,7 @@ export default async function ChapterQuestionsPage(props: Params) {
         {moreLinks.length > 0 && <MoreQuestions links={moreLinks} />}
 
         <SiblingLinks siblings={siblings} />
-      </main>
-      <Footer />
-    </>
+      </div>
+    </GuideShell>
   );
 }

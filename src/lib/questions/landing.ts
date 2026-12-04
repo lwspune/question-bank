@@ -106,7 +106,7 @@ export async function readChapterLandingsUncached(
   });
 }
 
-const loadChapterLandings = unstable_cache(readChapterLandingsUncached, ["questions-landing", "chapter-index"], {
+const loadChapterLandings = unstable_cache(readChapterLandingsUncached, ["questions-landing", "chapter-index-v2"], {
   revalidate: LANDING_TTL_SECONDS,
 });
 

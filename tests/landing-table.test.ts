@@ -99,6 +99,34 @@ describe("buildChapterLandings", () => {
     expect(out[0]).toMatchObject({ chapterId: "c-light", questionCount: 30, practiceOnly: true });
   });
 
+  it("carries a PYQ chapter's practice questions for its 'Practice questions' link (2026-12-04)", () => {
+    const out = buildChapterLandings({
+      exams,
+      examIdByName,
+      subjects: [
+        { id: "s-maths", name: "Mathematics", exam_id: "e-nda" },
+        { id: "s-fc-sci", name: "Science", exam_id: "e-fc" },
+      ],
+      chapters: [
+        { id: "c-alg", name: "Algebra", subject_id: "s-maths" },
+        { id: "c-trig", name: "Trigonometry", subject_id: "s-maths" },
+        { id: "c-light", name: "Light", subject_id: "s-fc-sci" },
+      ],
+      stats: [
+        stat({ subject_id: "s-maths", chapter_id: "c-alg", q_count: 20 }),
+        stat({ subject_id: "s-maths", chapter_id: "c-alg", question_kind: "practice", q_count: 40 }),
+        stat({ subject_id: "s-maths", chapter_id: "c-trig", q_count: 20 }),
+        stat({ exam_id: "e-fc", subject_id: "s-fc-sci", chapter_id: "c-light", question_kind: "practice", q_count: 30 }),
+      ],
+      minQuestions: MIN,
+    });
+    const by = new Map(out.map((l) => [l.chapterId, l.practiceCount]));
+    expect(by.get("c-alg")).toBe(40);
+    expect(by.get("c-trig")).toBe(0);
+    // A practice-only exam's page IS its practice bank: nothing more to link.
+    expect(by.get("c-light")).toBe(0);
+  });
+
   it("drops chapters under the minimum and chapters with no stats row", () => {
     const out = buildChapterLandings({
       exams,
@@ -188,6 +216,7 @@ describe("buildChapterLandings", () => {
         chapterId: "c-alg",
         questionCount: 42,
         practiceOnly: false,
+        practiceCount: 0,
         lastAdded: "2026-11-19T07:48:00.123456+00:00",
         profile: { minYear: null, maxYear: null, sittings: 0, easy: 1, moderate: 2, hard: 3 },
       },

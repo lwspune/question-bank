@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Loader2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import QuestionListView from "@/app/browse/QuestionListView";
 import type { QuestionRow } from "@/lib/questions/query";
@@ -10,6 +10,11 @@ import { readBackTrip } from "@/components/reveal/backToQuestionStore";
 import { returnsTo } from "@/lib/browse/backToQuestion";
 import { moreLabel, TOPIC_FIRST_SHOWN, TOPIC_MORE_STEP, TOPIC_OTHERS_SHOWN } from "@/lib/pyqs/topics";
 import { topicMoreQuery } from "@/lib/pyqs/topicRequest";
+import { cardMark, firstUnfinished, topicDone, type CardMark } from "@/lib/pyqs/chapterMarks";
+import { useMyChapterAnswers } from "@/lib/pyqs/useMyChapterAnswers";
+
+/** "Hide questions I've done", remembered on this device for every chapter. */
+const HIDE_DONE_KEY = "qb_pyqs_hide_done";
 
 export type ChapterTopic = {
   subtopicId: string | null;
@@ -33,6 +38,12 @@ type MoreBody = { rows: QuestionRow[]; resourcesById: Record<string, QuestionRes
  * is in the HTML, hidden or not, so search engines read the same page as
  * before. "Show more" first reveals the hidden ones, then fetches 10 at a
  * time from GET /api/questions/topic.
+ *
+ * A signed-in student's own answers (2026-12-04, useMyChapterAnswers, read
+ * after load): a mark on each card, each topic's done count, the first
+ * unfinished topic opened as "Up next", and "Hide questions I've done"
+ * (remembered on this device), with Show more skipping what is done. Done
+ * counts are per topic over all years, so a year view shows marks only.
  */
 export default function ChapterTopics({
   topics,
@@ -41,6 +52,9 @@ export default function ChapterTopics({
   paperLinks,
   pageLinks,
   supabaseUrl,
+  years = { yearFrom: null, yearTo: null },
+  chapterId,
+  kind,
 }: {
   topics: ChapterTopic[];
   chapter: { examSlug: string; subjectSlug: string; chapterSlug: string };
@@ -48,6 +62,10 @@ export default function ChapterTopics({
   paperLinks: Links;
   pageLinks: Links;
   supabaseUrl: string;
+  /** The year button picked (ChapterQuestions); Show more stays within it. */
+  years?: { yearFrom: number | null; yearTo: number | null };
+  chapterId: string;
+  kind: "pyq" | "practice";
 }) {
   const [open, setOpen] = useState<boolean[]>(() => topics.map((_, i) => i === 0));
   const [shown, setShown] = useState<number[]>(() =>
@@ -57,6 +75,49 @@ export default function ChapterTopics({
   const [more, setMore] = useState<Omit<MoreBody, "rows">>({ resourcesById: {}, paperLinks: {}, pageLinks: {} });
   const [done, setDone] = useState<boolean[]>(() => topics.map(() => false));
   const [busy, setBusy] = useState<number | null>(null);
+
+  const allYears = years.yearFrom === null && years.yearTo === null;
+  const answers = useMyChapterAnswers(chapterId, kind);
+  const doneIds = useMemo(() => new Set((answers ?? []).map((a) => a.questionId)), [answers]);
+  const marks = useMemo(
+    () => new Map((answers ?? []).flatMap((a) => { const m = cardMark(a); return m ? [[a.questionId, m] as [string, CardMark]] : []; })),
+    [answers]
+  );
+  const doneByTopic = useMemo(() => topicDone(answers ?? []), [answers]);
+  const [hideDone, setHideDone] = useState(false);
+  const [upNext, setUpNext] = useState<number | null>(null);
+  const placed = useRef(false);
+
+  useEffect(() => {
+    try {
+      setHideDone(window.localStorage.getItem(HIDE_DONE_KEY) === "1");
+    } catch {
+      /* storage unavailable: everything shows */
+    }
+  }, []);
+
+  // Up next, once the answers arrive: the first topic with questions left.
+  // When the first topic is all done it closes and that one opens instead.
+  useEffect(() => {
+    if (!answers || answers.length === 0 || !allYears || placed.current) return;
+    placed.current = true;
+    const i = firstUnfinished(topics, doneByTopic);
+    if (i === null || i === 0) return;
+    setUpNext(i);
+    setOpen((o) => o.map((v, j) => (j === i ? true : j === 0 ? false : v)));
+  }, [answers, allYears, topics, doneByTopic]);
+
+  function toggleHideDone() {
+    const next = !hideDone;
+    setHideDone(next);
+    try {
+      window.localStorage.setItem(HIDE_DONE_KEY, next ? "1" : "0");
+    } catch {
+      /* not remembered, still applied */
+    }
+  }
+
+  const visibleOf = (rows: QuestionRow[]) => (hideDone ? rows.filter((q) => !doneIds.has(q.id)) : rows);
 
   const resources = useMemo(() => ({ ...resourcesById, ...more.resourcesById }), [resourcesById, more.resourcesById]);
   const papers = useMemo(() => new Map(Object.entries({ ...paperLinks, ...more.paperLinks })), [paperLinks, more.paperLinks]);
@@ -78,15 +139,16 @@ export default function ChapterTopics({
   async function showMore(i: number) {
     const t = topics[i];
     const all = [...t.rows, ...extra[i]];
+    const visible = visibleOf(all);
     const target = shown[i] + TOPIC_MORE_STEP;
     // Enough already in the page (or nothing more to fetch): reveal them.
-    if (all.length >= target || all.length >= t.count || done[i]) {
-      setShown((s) => s.map((v, j) => (j === i ? Math.min(all.length, target) : v)));
+    if (visible.length >= target || all.length >= t.count || done[i]) {
+      setShown((s) => s.map((v, j) => (j === i ? Math.min(visible.length, target) : v)));
       return;
     }
     setBusy(i);
     try {
-      const res = await fetch(`/api/questions/topic?${topicMoreQuery({ ...chapter, subtopicId: t.subtopicId, offset: all.length })}`);
+      const res = await fetch(`/api/questions/topic?${topicMoreQuery({ ...chapter, subtopicId: t.subtopicId, offset: all.length, ...years })}`);
       if (!res.ok) throw new Error(String(res.status));
       const body = (await res.json()) as MoreBody;
       const have = new Set(all.map((q) => q.id));
@@ -97,7 +159,8 @@ export default function ChapterTopics({
         pageLinks: { ...m.pageLinks, ...body.pageLinks },
       }));
       setExtra((e) => e.map((v, j) => (j === i ? [...v, ...fresh] : v)));
-      setShown((s) => s.map((v, j) => (j === i ? Math.min(all.length + fresh.length, target) : v)));
+      const freshVisible = visibleOf(fresh).length;
+      setShown((s) => s.map((v, j) => (j === i ? Math.min(visible.length + freshVisible, target) : v)));
       // Short of a full page: the topic has no more (some may have gone private since the page was cached).
       if (body.rows.length < TOPIC_MORE_STEP) setDone((d) => d.map((v, j) => (j === i ? true : v)));
     } catch (e) {
@@ -110,10 +173,29 @@ export default function ChapterTopics({
 
   return (
     <div className="space-y-3">
+      {answers && answers.length > 0 && (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={hideDone}
+          onClick={toggleHideDone}
+          className="inline-flex min-h-10 items-center gap-2.5 rounded-full text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <span className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${hideDone ? "bg-brand" : "bg-muted-foreground/40"}`} aria-hidden>
+            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${hideDone ? "left-[18px]" : "left-0.5"}`} />
+          </span>
+          Hide questions I&apos;ve done
+        </button>
+      )}
       {topics.map((t, i) => {
-        const rows = [...t.rows, ...extra[i]];
+        const raw = [...t.rows, ...extra[i]];
+        const rows = visibleOf(raw);
         const n = shown[i];
-        const label = moreLabel(done[i] ? rows.length : Math.max(t.count, rows.length), n);
+        const total = done[i] ? raw.length : Math.max(t.count, raw.length);
+        const doneHere = allYears
+          ? Math.min(doneByTopic.get(t.subtopicId) ?? 0, total)
+          : raw.filter((q) => doneIds.has(q.id)).length;
+        const label = moreLabel(hideDone ? total - doneHere : total, n);
         const id = `topic-${i + 1}`;
         return (
           <section key={t.subtopicId ?? "other"} aria-labelledby={`${id}-name`} className="overflow-hidden rounded-xl border bg-card">
@@ -132,6 +214,22 @@ export default function ChapterTopics({
                   </span>
                   <span className="text-sm font-normal text-muted-foreground">{t.line}</span>
                 </span>
+                {upNext === i && (
+                  <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-brand-foreground">Up next</span>
+                )}
+                {allYears && answers && doneHere > 0 && (
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                      doneHere >= t.count
+                        ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200"
+                        : "bg-brand/10 text-brand-accent"
+                    }`}
+                  >
+                    {doneHere >= t.count && <Check className="h-3.5 w-3.5" aria-hidden />}
+                    {doneHere}/{t.count}
+                    <span className="sr-only"> done</span>
+                  </span>
+                )}
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open[i] ? "rotate-180" : ""}`} aria-hidden />
               </button>
             </h3>
@@ -147,7 +245,11 @@ export default function ChapterTopics({
                 resourcesById={resources}
                 paperLinks={papers}
                 pageLinks={pages}
+                marks={marks}
               />
+              {hideDone && rows.length === 0 && !label && (
+                <p className="py-2 text-sm text-muted-foreground">You have done every question here.</p>
+              )}
               {rows.length > n && (
                 <div hidden>
                   <QuestionListView
@@ -161,6 +263,7 @@ export default function ChapterTopics({
                     resourcesById={resources}
                     paperLinks={papers}
                     pageLinks={pages}
+                    marks={marks}
                   />
                 </div>
               )}

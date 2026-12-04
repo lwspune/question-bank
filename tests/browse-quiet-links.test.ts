@@ -8,7 +8,7 @@
  * built a whole /browse for the tab, about twice for a signed-in visitor.
  * Measured on 2026-11-28 (Vercel, last 24 h): /browse took 26K function calls,
  * about a quarter of the site's, 0% cached, against ~800 real /browse views a
- * day (Web Analytics). The /questions chapter page's "Filter or download" chip
+ * day (Web Analytics). The /questions chapter page's "More filters" chip (was "Filter or download")
  * (its "See all N questions" button until 2026-12-04) is the same shape: a
  * filtered /browse on every chapter page.
  *
@@ -47,12 +47,16 @@ describe("the PYQs tab is a quiet link", () => {
   });
 });
 
-describe("a chapter page's Filter or download chip is a quiet link", () => {
+describe("a chapter page's More filters chip is a quiet link", () => {
   it("on /questions/<exam>/<subject>/<chapter>", () => {
     const src = read("src", "app", "questions", "[examSlug]", "[subjectSlug]", "[chapterSlug]", "page.tsx");
     expect(src).toMatch(/import QuietLink from "@\/components\/QuietLink"/);
     expect(src).toMatch(/<QuietLink href=\{browseHrefFor\(landing\)\}[\s>]/);
     // No other link on the page may lead to the filtered /browse.
     expect(src).not.toMatch(/<Link[^>]*href=\{browseHrefFor\(landing\)\}/);
+    // The Practice questions chip can open a filtered /browse too (2026-12-04).
+    expect(src).toMatch(/<QuietLink href=\{practice\.href\}/);
+    // The Practice questions chip can open a filtered /browse too (2026-12-04).
+    expect(src).toMatch(/<QuietLink href=\{practice\.href\}/);
   });
 });

@@ -4,9 +4,10 @@
  * students on /browse used its year filter, the most used there, nearly all
  * for the latest papers (last 5: 36, the latest year: 23, last 3: 19).
  *
- * "Last N" counts the exam's own paper years, newest first, as /browse's
- * presets do (lib/questions/selectRecentYears), so a gap year is skipped. A
- * choice that would show the same as All is left out; with one year or none
+ * "Last N" counts the years given, newest first (lib/questions/selectRecentYears).
+ * The chapter page gives its chapter's first to latest year (yearsBetween), so
+ * "Last 3 years" is the last three calendar years of that chapter. A choice
+ * that would show the same as All is left out; with one year or none
  * there is nothing to choose. `from` / `to` feed get_chapter_topic_page's
  * p_year_from / p_year_to (migration 0312).
  *
@@ -25,4 +26,14 @@ export function yearChoices(years: readonly number[]): YearChoice[] {
   if (recent.length > 3) out.push({ key: "last3", label: "Last 3 years", from: recent[2], to: null });
   out.push({ key: "latest", label: String(recent[0]), from: recent[0], to: recent[0] });
   return out;
+}
+
+/**
+ * A chapter's years, its first to its latest (the landing table's profile).
+ * Every year between, gap or not: "Last 3 years" then means the last three
+ * calendar years of the chapter, and the latest year always holds a question.
+ */
+export function yearsBetween(min: number | null, max: number | null): number[] {
+  if (min === null || max === null || min > max) return [];
+  return Array.from({ length: max - min + 1 }, (_, i) => min + i);
 }

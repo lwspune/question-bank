@@ -37,6 +37,7 @@ import { useCardRevealMeter } from "@/components/reveal/useRevealMeter";
 import { gradePick } from "@/lib/questions/bankVerdict";
 import { shouldAutoOpenSolution } from "@/lib/questions/autoOpen";
 import type { PracticeSurface } from "@/lib/questions/practiceBatch";
+import type { CardMark } from "@/lib/pyqs/chapterMarks";
 import { useMobilePrompt } from "@/lib/profile/MobilePromptProvider";
 import RevealSignInPrompt from "@/components/reveal/RevealSignInPrompt";
 import RevealLockedLink from "@/components/reveal/RevealLockedLink";
@@ -88,6 +89,7 @@ export default function QuestionCard({
   defaultExpanded = false,
   paperHref,
   pageHref,
+  mark = null,
 }: {
   question: QuestionRow;
   index: number;
@@ -134,6 +136,9 @@ export default function QuestionCard({
   /** The question's own page (the question-page pilot, lib/questionPages). Set, the action row links it,
    *  in the HTML even while the card is closed, so a crawler finds the page from its chapter. */
   pageHref?: string;
+  /** The viewer's own last answer here (a PYQs chapter page, 2026-12-04):
+   *  right or wrong with the option picked, or only seen. Read after load. */
+  mark?: CardMark | null;
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [showSolution, setShowSolution] = useState(false);
@@ -454,6 +459,12 @@ export default function QuestionCard({
           <span className={cn("font-semibold", DIFFICULTY_TEXT[question.difficulty])}>
             {DIFFICULTY_LABEL[question.difficulty]}
           </span>
+          {mark && (
+            <>
+              <span aria-hidden> · </span>
+              <MarkText mark={mark} />
+            </>
+          )}
           {question.imageUrl && (
             <>
               <span aria-hidden> · </span>
@@ -937,3 +948,21 @@ function ResourceChip({
   );
 }
 
+
+/** "Right (B)" / "You chose B" / "Answer seen": the viewer's own last answer on this question. */
+function MarkText({ mark }: { mark: CardMark }) {
+  if (mark.kind === "seen") return <span className="font-semibold">Answer seen</span>;
+  if (mark.kind === "right")
+    return (
+      <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+        <Check className="mr-0.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
+        Right{mark.chose ? ` (${mark.chose})` : ""}
+      </span>
+    );
+  return (
+    <span className="font-semibold text-rose-700 dark:text-rose-400">
+      <X className="mr-0.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
+      {mark.chose ? `You chose ${mark.chose}` : "Wrong"}
+    </span>
+  );
+}

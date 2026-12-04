@@ -2,7 +2,9 @@
  * GET /api/questions/topic (2026-12-04): the next 10 questions of one topic on
  * a PYQs chapter page, for its "Show more" button (ChapterTopics).
  *
- *   ?exam=<slug>&subject=<slug>&chapter=<slug>&topic=<uuid|none>&offset=N
+ *   ?exam=<slug>&subject=<slug>&chapter=<slug>&topic=<uuid|none>&offset=N[&from=Y][&to=Y]
+ *
+ * from / to: the year button the student picked (2026-12-04).
  *
  * The chapter resolves from the cached landing table, so an unknown one costs
  * no read. The anon client: PUBLIC questions only, nothing personal, so the
@@ -35,6 +37,8 @@ export async function GET(request: NextRequest) {
       kind: landing.practiceOnly ? "practice" : "pyq",
       subtopicId: req.subtopicId,
       offset: req.offset,
+      yearFrom: req.yearFrom,
+      yearTo: req.yearTo,
     });
     const paperLinks = await getPaperLinksForQuestions(createSupabaseAnonClient(), rows);
     return NextResponse.json(
