@@ -6995,7 +6995,7 @@ export type Database = {
         }[]
       }
       question_wrong_picks: {
-        Args: { p_question_ids: string[] }
+        Args: { p_exclude_user?: string; p_question_ids: string[] }
         Returns: {
           label: string
           picks: number
