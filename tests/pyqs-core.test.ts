@@ -10,7 +10,10 @@ import {
   buildExamSubjects,
   chapterWeightLines,
   nextChapterByMarks,
+  paperStrip,
+  toExamChapterInputs,
   type ExamChapterInput,
+  type PaperStripFact,
 } from "@/lib/pyqs/examChapters";
 import {
   buildTopics,
@@ -244,5 +247,62 @@ describe("pyqsTabHref: where the PYQs tab goes", () => {
 
   it("opens the exam picker when no exam is chosen", () => {
     expect(pyqsTabHref({ examSlug: null, stored, fallback: "/browse" })).toBe("/browse");
+  });
+});
+
+describe("toExamChapterInputs: each chapter's link", () => {
+  const row = (chapterSlug: string, questionCount: number) => ({
+    examSlug: "nda",
+    subjectSlug: "mathematics",
+    subjectName: "Mathematics",
+    chapterSlug,
+    chapterName: chapterSlug,
+    chapterId: `id-${chapterSlug}`,
+    questionCount,
+  });
+
+  it("links a chapter with a page to it, and a smaller one to the question tool", () => {
+    const [big, small] = toExamChapterInputs([row("probability", 176), row("binary-numbers", 14)], 15);
+    expect(big).toEqual({
+      chapterId: "id-probability",
+      name: "probability",
+      subjectName: "Mathematics",
+      count: 176,
+      href: "/questions/nda/mathematics/probability",
+    });
+    expect(small.href).toBe("/go/chapter/nda/mathematics/binary-numbers");
+  });
+
+  it("leaves out a chapter with no questions", () => {
+    expect(toExamChapterInputs([row("empty", 0)], 15)).toEqual([]);
+  });
+});
+
+describe("paperStrip: the subject's paper, in words", () => {
+  const fact = (over: Partial<PaperStripFact> = {}): PaperStripFact => ({
+    codes: ["maths"],
+    label: "Paper I, Mathematics",
+    questions: 120,
+    marks: 300,
+    marking: { kind: "one", line: "+2.5 for a right answer, -0.83 for a wrong one (a third of its marks)" },
+    ...over,
+  });
+
+  it("names the paper with its marks, questions and marking", () => {
+    expect(paperStrip({ code: "maths", marks: 300 }, [fact()])).toEqual({
+      title: "Paper I, Mathematics",
+      line: "300 marks · 120 questions",
+      marking: "+2.5 for a right answer, -0.83 for a wrong one (a third of its marks)",
+    });
+  });
+
+  it("finds a paper printed under several codes, and leaves out a marking that varies by section", () => {
+    const strip = paperStrip({ code: "gat-old", marks: 600 }, [fact({ codes: ["gat", "gat-old"], label: "Paper II", marks: 600, questions: 150, marking: { kind: "by-section" } })]);
+    expect(strip).toEqual({ title: "Paper II", line: "600 marks · 150 questions", marking: null });
+  });
+
+  it("is nothing for a subject with no paper or a paper not found", () => {
+    expect(paperStrip(null, [fact()])).toBeNull();
+    expect(paperStrip({ code: "zzz", marks: 1 }, [fact()])).toBeNull();
   });
 });

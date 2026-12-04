@@ -74,7 +74,9 @@ export type { ChapterLanding } from "@/lib/questions/landingTable";
  * slow (2026-10-06), two thirds of that build's requests.
  */
 /** The routing table, uncached: for scripts outside Next (no incremental cache). Pages use listChapterLandings. */
-export async function readChapterLandingsUncached(): Promise<ChapterLanding[]> {
+export async function readChapterLandingsUncached(
+  minQuestions: number = MIN_QUESTIONS_FOR_LANDING
+): Promise<ChapterLanding[]> {
   const db = createSupabaseAnonClient();
 
   const [examRes, subjects, chapters, statsRes] = await Promise.all([
@@ -100,7 +102,7 @@ export async function readChapterLandingsUncached(): Promise<ChapterLanding[]> {
     subjects,
     chapters,
     stats: (statsRes.data ?? []) as LandingStatsRow[],
-    minQuestions: MIN_QUESTIONS_FOR_LANDING,
+    minQuestions,
   });
 }
 
@@ -112,6 +114,58 @@ export function listChapterLandings(): Promise<ChapterLanding[]> {
   return singleFlight("questions-landing", loadChapterLandings, {
     rememberFailureMs: buildFailureMemoMs(),
   });
+}
+
+/**
+ * EVERY chapter with at least one question, for the PYQs exam page
+ * (/questions/<exam>, 2026-12-04), which lists the small chapters too: they
+ * link to the question tool rather than to a page (lib/pyqs/examChapters).
+ *
+ * The same five bulk reads as the landing table, with no 15-question floor,
+ * under a cache of its own: the landing list, the sitemap and their cache are
+ * untouched. Slim rows, so the cached copy stays well under the data cache's
+ * 2 MB entry limit (~3,450 chapters).
+ */
+export type ExamChapterIndexRow = Pick<
+  ChapterLanding,
+  "examSlug" | "examName" | "subjectSlug" | "subjectName" | "chapterSlug" | "chapterName" | "chapterId" | "examId" | "questionCount" | "practiceOnly"
+> & { minYear: number | null; maxYear: number | null };
+
+async function readAllChapterRowsUncached(): Promise<ExamChapterIndexRow[]> {
+  return (await readChapterLandingsUncached(1)).map((l) => ({
+    examSlug: l.examSlug,
+    examName: l.examName,
+    subjectSlug: l.subjectSlug,
+    subjectName: l.subjectName,
+    chapterSlug: l.chapterSlug,
+    chapterName: l.chapterName,
+    chapterId: l.chapterId,
+    examId: l.examId,
+    questionCount: l.questionCount,
+    practiceOnly: l.practiceOnly,
+    minYear: l.profile?.minYear ?? null,
+    maxYear: l.profile?.maxYear ?? null,
+  }));
+}
+
+const loadAllChapterRows = unstable_cache(readAllChapterRowsUncached, ["questions-landing", "all-chapter-index"], {
+  revalidate: LANDING_TTL_SECONDS,
+});
+
+/** One exam's chapters, every one with a question, from the shared daily copy. */
+export async function listExamChapters(examSlug: string): Promise<ExamChapterIndexRow[]> {
+  const all = await singleFlight("questions-all-chapters", loadAllChapterRows, {
+    rememberFailureMs: buildFailureMemoMs(),
+  });
+  return all.filter((r) => r.examSlug === examSlug.toLowerCase());
+}
+
+/** The exams with at least one chapter, for the exam pages' static build. */
+export async function listExamsWithChapters(): Promise<string[]> {
+  const all = await singleFlight("questions-all-chapters", loadAllChapterRows, {
+    rememberFailureMs: buildFailureMemoMs(),
+  });
+  return [...new Set(all.map((r) => r.examSlug))];
 }
 
 /**

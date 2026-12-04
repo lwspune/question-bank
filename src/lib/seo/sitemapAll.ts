@@ -42,6 +42,7 @@ import { SCHOOL_CLASSES, classHref } from "@/lib/schoolExams/select";
 import { getNotesExamGroups } from "@/lib/notes/notesNav";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { listChapterLandings, landingHref } from "@/lib/questions/landing";
+import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import { getMockExams } from "@/lib/mocks/mocksNav";
 import {
   buildMockSitemapEntries,
@@ -95,6 +96,16 @@ function withContentDates(
 }
 
 /** /homework and each published homework plan (DB). Guarded like the quizzes. */
+/** Each exam's newest chapter date (ISO strings compare as dates), in first-seen order. */
+function newestByExam(landings: readonly { examSlug: string; lastAdded: string | null }[]): Map<string, string | null> {
+  const out = new Map<string, string | null>();
+  for (const l of landings) {
+    const have = out.get(l.examSlug);
+    if (!out.has(l.examSlug) || (l.lastAdded && (!have || new Date(l.lastAdded) > new Date(have)))) out.set(l.examSlug, l.lastAdded ?? have ?? null);
+  }
+  return out;
+}
+
 async function homeworkEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
   try {
     const db = createSupabaseAdminClient();
@@ -699,6 +710,14 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
       // The real signal: each chapter page's date is the newest PUBLIC question
       // ingested into that chapter (migration 0072). An ingest now moves exactly
       // the pages it touched, instead of every URL on the site.
+      // Each exam's PYQs page (/questions/<exam>, 2026-12-04), dated by its
+      // newest chapter, so an ingest moves the exam page with its chapters.
+      ...[...newestByExam(landings)].map(([examSlug, lastAdded]) => ({
+        url: `${SITE_URL}${pyqsExamHref(examSlug)}`,
+        lastModified: parseIsoDate(lastAdded, buildDate),
+        changeFrequency: "weekly" as const,
+        priority: 0.75,
+      })),
       ...landings.map((l) => ({
         url: `${SITE_URL}${landingHref(l)}`,
         lastModified: parseIsoDate(l.lastAdded, buildDate),

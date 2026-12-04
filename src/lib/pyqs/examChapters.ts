@@ -117,3 +117,58 @@ export function nextChapterByMarks(subjects: readonly ExamSubject[], chapterId: 
   }
   return null;
 }
+
+/** One chapter of the exam as the routing table reads it (landing.ts listExamChapters). */
+export type ExamChapterRow = {
+  examSlug: string;
+  subjectSlug: string;
+  subjectName: string;
+  chapterSlug: string;
+  chapterName: string;
+  chapterId: string;
+  questionCount: number;
+};
+
+/**
+ * Each chapter with its link: its /questions page when it has one (minLanding
+ * questions or more), else /go/chapter/..., which opens it filtered in the
+ * question tool (lib/questions/shortChapters). A chapter with no questions is left out.
+ */
+export function toExamChapterInputs(rows: readonly ExamChapterRow[], minLanding: number): ExamChapterInput[] {
+  return rows
+    .filter((r) => r.questionCount > 0)
+    .map((r) => ({
+      chapterId: r.chapterId,
+      name: r.chapterName,
+      subjectName: r.subjectName,
+      count: r.questionCount,
+      href:
+        r.questionCount >= minLanding
+          ? `/questions/${r.examSlug}/${r.subjectSlug}/${r.chapterSlug}`
+          : `/go/chapter/${r.examSlug}/${r.subjectSlug}/${r.chapterSlug}`,
+    }));
+}
+
+/** The parts of a past paper's facts (lib/mocks/pastPapersPage PaperFact) the strip reads. */
+export type PaperStripFact = {
+  codes: string[];
+  label: string;
+  questions: number;
+  marks: number;
+  marking: { kind: "one"; line: string } | { kind: "by-section" };
+};
+
+/** "Paper I, Mathematics" · "300 marks · 120 questions" · its marking; null when the subject has no paper we can name. */
+export function paperStrip(
+  paper: ExamSubject["paper"],
+  facts: readonly PaperStripFact[]
+): { title: string; line: string; marking: string | null } | null {
+  if (!paper) return null;
+  const fact = facts.find((f) => f.codes.includes(paper.code));
+  if (!fact) return null;
+  return {
+    title: fact.label,
+    line: `${fact.marks} marks · ${fact.questions} questions`,
+    marking: fact.marking.kind === "one" ? fact.marking.line : null,
+  };
+}
