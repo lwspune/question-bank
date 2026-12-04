@@ -1,0 +1,47 @@
+[
+  {
+    "id": "8d0e1f74-0d53-4942-90bf-9788327e25df",
+    "new_label": "B",
+    "solution": "**(B)** \\(x-y+xy+1=0\\)\n\nWrite \\(x=\\dfrac{1-\\sin\\theta}{\\cos\\theta}\\) and \\(y=\\dfrac{1+\\cos\\theta}{\\sin\\theta}\\), and put everything over \\(\\sin\\theta\\cos\\theta\\):\n\n- \\(x-y=\\dfrac{\\sin\\theta-\\sin^2\\theta-\\cos\\theta-\\cos^2\\theta}{\\sin\\theta\\cos\\theta}=\\dfrac{\\sin\\theta-\\cos\\theta-1}{\\sin\\theta\\cos\\theta}\\)\n- \\(xy=\\dfrac{(1-\\sin\\theta)(1+\\cos\\theta)}{\\sin\\theta\\cos\\theta}=\\dfrac{1+\\cos\\theta-\\sin\\theta-\\sin\\theta\\cos\\theta}{\\sin\\theta\\cos\\theta}\\)\n\nAdding, \\(x-y+xy=\\dfrac{-\\sin\\theta\\cos\\theta}{\\sin\\theta\\cos\\theta}=-1\\), so \\(x-y+xy+1=0\\)."
+  },
+  {
+    "id": "28b0fd8a-f2de-46b4-ab27-937c39970594",
+    "new_label": "C",
+    "solution": "**(C)** Prepositional phrase\n\n\"By dint of\" is a group of words that works as a single preposition, like \"because of\" or \"in spite of\". It takes an object, here \"perseverance and sheer hard work\", and links it to the verb \"succeeded\".\n\nThe whole group \"by dint of perseverance and sheer hard work\" tells how he succeeded, but only \"by dint of\" is underlined, and that part on its own is a prepositional phrase."
+  },
+  {
+    "id": "ad7f0a37-cca4-419f-81c0-c9124c79ac8e",
+    "new_label": "D",
+    "solution": "**(D)** Diagram (d)\n\n- **First face:** the ray meets the face along the normal (the 90° mark), so it enters without bending.\n- **Second face:** inside an equilateral prism, a ray normal to one face meets the next face at an angle of incidence equal to the prism angle, \\(60^\\circ\\). The critical angle of glass is about \\(42^\\circ\\) (\\(\\sin C = 1/1.5\\)), and \\(60^\\circ > 42^\\circ\\), so the ray is totally internally reflected; none of it leaves through this face.\n- **Base:** the reflected ray travels straight down, so it meets the base along the normal and leaves without bending.\n\nDiagram (d) shows exactly this: total internal reflection at the second face and a straight, normal exit through the base."
+  },
+  {
+    "id": "cf479505-b6b7-4777-a35a-61f83d492c36",
+    "new_label": "B",
+    "solution": "**(B)** \\(\\pi/3\\)\n\nInside the glass, the light meets AB at \\(60^\\circ\\) to the normal. The critical angle for \\(\\mu = 1.5\\) is about \\(42^\\circ\\), so the light is totally reflected at AB. It leaves AB at \\(60^\\circ\\) to the normal, that is, at \\(30^\\circ\\) to the surface AB.\n\nTo retrace its path after striking the mirror BC, the light must meet BC along the normal, at \\(90^\\circ\\) to BC.\n\nThe ray, AB and BC then form a triangle with angles \\(30^\\circ\\) at AB, \\(90^\\circ\\) at BC and \\(\\theta\\) at B, so \\(\\theta = 180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ = \\pi/3\\)."
+  },
+  {
+    "id": "8030d689-3a95-4baa-be7e-2b9f5ceda84e",
+    "new_label": "A",
+    "solution": "**(A)** \\(\\cos\\!\\left(\\dfrac{y-q}{x}\\right)=p\\)\n\n\\(\\cos\\!\\left(\\dfrac{dy}{dx}\\right)=p\\) means the slope is a constant: \\(\\dfrac{dy}{dx}=\\cos^{-1}p\\).\n\nIntegrating, \\(y=x\\cos^{-1}p+c\\), and \\(y(0)=q\\) gives \\(c=q\\). So \\(\\dfrac{y-q}{x}=\\cos^{-1}p\\).\n\nTaking the cosine of both sides: \\(\\cos\\!\\left(\\dfrac{y-q}{x}\\right)=p\\), option (A). Option (C) would mean \\(\\dfrac{y-q}{x}=\\cos p\\), which is a different equation."
+  },
+  {
+    "id": "a71579ca-af14-4bec-b62b-66b9cb054147",
+    "new_label": "D",
+    "solution": "**(D)** \\(\\dfrac{y_0e^{y_0}}{1-e^{y_0}}\\)\n\n\\((e^y)^x=y\\) means \\(e^{xy}=y\\), so \\(xy=\\ln y\\). Differentiate with respect to \\(x\\):\n\n\\(y+x\\dfrac{dy}{dx}=\\dfrac{1}{y}\\dfrac{dy}{dx}\\), so \\(\\dfrac{dy}{dx}=\\dfrac{y^2}{1-xy}\\).\n\nAt \\(x=1\\), \\(y=y_0\\): the given relation reads \\(e^{y_0}=y_0\\). So \\(y_0^2=y_0e^{y_0}\\) and \\(1-xy=1-y_0=1-e^{y_0}\\), giving \\(\\dfrac{dy}{dx}=\\dfrac{y_0e^{y_0}}{1-e^{y_0}}\\).\n\n(No real number satisfies \\(e^{y_0}=y_0\\), so the item works only as a formal substitution; the form above is the intended answer.)"
+  },
+  {
+    "id": "702fd673-32f6-4edf-8a13-811028e9d292",
+    "new_label": "C",
+    "solution": "**(C)** \\((2,3)\\)\n\n\\(f'(x)=x^2-5x+6=(x-2)(x-3)\\).\n\n- \\(f'(x)<0\\) for \\(2<x<3\\), so \\(f\\) decreases there.\n- \\(f'(x)>0\\) for \\(x<2\\) and \\(x>3\\), so \\(f\\) increases there (the set \\(T\\)).\n\nSo \\(S=(2,3)\\). At \\(x=2\\) and \\(x=3\\) the derivative is zero; under the non-strict definition of decreasing, the closed interval \\([2,3]\\) can also be called decreasing, but the answer intended here is the open interval, matching \\(T=\\{x<2\\}\\cup\\{x>3\\}\\)."
+  },
+  {
+    "id": "bf0d894d-33ef-4810-a152-6525d6e06af0",
+    "new_label": "C",
+    "solution": "**(C)** \\(\\dfrac{1}{4}\\)\n\n**Total:** the first digit cannot be 0, so there are \\(4\\times4\\times3\\times2=96\\) four-digit numbers.\n\n**Divisible by 3:** the digits 0 to 4 add up to 10. Leaving out one digit must leave a multiple of 3, so the digit left out is 1 (sum 9) or 4 (sum 6). The digit sets are \\(\\{0,2,3,4\\}\\) and \\(\\{0,1,2,3\\}\\).\n\n**Divisible by 2 as well (last digit even, first digit not 0):**\n\n- \\(\\{0,2,3,4\\}\\): ending in 0 gives \\(3!=6\\); ending in 2 gives \\(2\\times2=4\\) (first digit 3 or 4); ending in 4 gives 4. Total 14.\n- \\(\\{0,1,2,3\\}\\): ending in 0 gives 6; ending in 2 gives \\(2\\times2=4\\) (first digit 1 or 3). Total 10.\n\nSo 24 numbers are divisible by 6, and the probability is \\(\\dfrac{24}{96}=\\dfrac{1}{4}\\)."
+  },
+  {
+    "id": "08aaffcb-ac26-41e3-a3dc-e6656692e28d",
+    "new_label": "D",
+    "solution": "**(D)** I, II, III and IV\n\nGermanwatch's Climate Risk Index 2026 (covering 1995-2024) sorts the most affected countries into two groups: those hit by a few exceptional disasters, such as Dominica, Myanmar, Honduras and Libya, and those hit by recurring extreme events. The second group names Haiti, the Philippines, Nicaragua and India, so all four are correct."
+  }
+]

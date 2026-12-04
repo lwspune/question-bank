@@ -13,8 +13,8 @@ describe("COMP_SCOPE_OPTIONS", () => {
   // The dialog offers only scopes something in code enforces; `all` first because
   // it is the default a one-click comp should reach for.
   it("offers all, mocks, practice, teacher — all first", () => {
-    // The IMAT and MCAT passes (2026-10-30) and the Practice Pass (2026-11-03) can be comped like the www pass.
-    expect(COMP_SCOPE_OPTIONS.map((o) => o.value)).toEqual([SCOPE_ALL, SCOPE_MOCKS, "practice", SCOPE_TEACHER, "imat", "mcat"]);
+    // The IMAT and MCAT passes (2026-10-30), the Practice Pass (2026-11-03) and the Download Pass (2026-11-30) can be comped like the www pass.
+    expect(COMP_SCOPE_OPTIONS.map((o) => o.value)).toEqual([SCOPE_ALL, SCOPE_MOCKS, "practice", SCOPE_TEACHER, "imat", "mcat", "download_pass"]);
   });
 });
 

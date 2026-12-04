@@ -6,7 +6,7 @@ export const SSC_SSP_INDIA_NOTE: SubtopicNote = {
   oneLineDefinition:
     "India's eight Olympic hockey golds, its individual Olympic firsts from 1900 to London 2012, and the players SSC names with their sports and their Asian, Commonwealth and world firsts.",
   whyItMatters:
-    "The largest page of the chapter: 34 questions, 28 of them from the 2024 and 2025 shifts. The later papers ask more than a player's sport: the Games, the event, even how the medal was won. So learn each medal with its Games, its sport and its event.",
+    "The largest page of the chapter: 43 questions, 28 of them from the 2024 and 2025 shifts and 9 from 2026. The later papers ask more than a player's sport: the Games, the event, even how the medal was won. So learn each medal with its Games, its sport and its event.",
   concepts: [
     {
       kind: "reference" as const,

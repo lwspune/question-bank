@@ -53,6 +53,8 @@ import { canonicalFor } from "@/lib/sites/intl";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
 import { chipLabel } from "@/lib/links/chipLabel";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
+import { loadMoreQuestionLinks, questionPageLinks } from "@/lib/questionPages/query";
+import { plainStem } from "@/lib/questionPages/slug";
 
 
 /** Rebuilt daily; new chapters appear without a deploy. */
@@ -176,6 +178,35 @@ function SiblingLinks({ siblings }: { siblings: ChapterLanding[] }) {
 }
 
 /**
+ * Every other question of the chapter that has a page of its own (the
+ * question-page pilot, QUESTION_PAGES_SPEC.md). Folded, so a student scrolls
+ * past one line; the links are in the HTML either way, which is the point:
+ * a crawler reaches each question page from its chapter. Not preloaded.
+ */
+function MoreQuestions({ links }: { links: { href: string; text: string }[] }) {
+  return (
+    <details id="more-questions" className="group mt-10 scroll-mt-20">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+        More questions with full solutions ({links.length})
+        <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <ul className="mt-3 space-y-1.5 text-sm">
+        {links.map((l) => {
+          const text = plainStem(l.text);
+          return (
+            <li key={l.href}>
+              <Link href={l.href} prefetch={false} className="line-clamp-1 text-brand-accent underline-offset-2 hover:underline">
+                {text.length > 110 ? `${text.slice(0, 110).replace(/\s+\S*$/, "")}…` : text}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+/**
  * On a phone the chapter's buttons are compact pills (2026-11-07, owner OK'd
  * on a mockup): three full-width buttons took three rows above the questions.
  * From sm up they are the usual buttons.
@@ -209,6 +240,10 @@ export default async function ChapterQuestionsPage(props: Params) {
   ]);
   // Each question's source pill opens the paper it came from.
   const paperLinks = await getPaperLinksForQuestions(createSupabaseAnonClient(), questions.rows);
+  // Each pilot question links its own page (QUESTION_PAGES_SPEC.md): decided from these rows, no read.
+  const pageLinks = questionPageLinks(questions.rows, landingHref(landing));
+  // The chapter's other questions with a page, so every one is a link away from here.
+  const moreLinks = await loadMoreQuestionLinks(landing, new Set(questions.rows.map((q) => q.id)));
 
   // The quotable header: every line is a fact the bank can back, and a line
   // the bank cannot back is null and simply not rendered.
@@ -341,6 +376,7 @@ export default async function ChapterQuestionsPage(props: Params) {
               includeExam={false}
               breadcrumbFixed={{ subject: true, chapter: true }}
               paperLinks={paperLinks}
+              pageLinks={pageLinks}
             />
           )}
         </div>
@@ -360,6 +396,8 @@ export default async function ChapterQuestionsPage(props: Params) {
             </Button>
           </div>
         )}
+
+        {moreLinks.length > 0 && <MoreQuestions links={moreLinks} />}
 
         <SiblingLinks siblings={siblings} />
       </main>

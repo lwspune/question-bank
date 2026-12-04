@@ -9,7 +9,8 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
-import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type PlanCurrency } from "@/lib/billing/plans";
+import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
+import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
@@ -151,8 +152,10 @@ export function buildPlanFacts(plans: readonly ChatPlanFact[]): string[] {
  * changes what V says. Before, V knew only list prices and called a student's
  * own ₹300 upgrade price a payment outside the site.
  */
-export function buildPassRuleFacts(): string[] {
-  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, PASS_RENEWAL_V_FACT];
+export function buildPassRuleFacts(downloadPass: Plan | null = null): string[] {
+  // The Download Pass (2026-11-30) is not on /pricing, so not in PASSES ON SALE: V hears of it here.
+  const dp = downloadPassVFact(downloadPass);
+  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, PASS_RENEWAL_V_FACT, ...(dp ? [dp] : [])];
 }
 
 /** What a free account gets today, from the live limits. A limit that is off is unlimited. */
@@ -223,7 +226,7 @@ function learnLine(): string {
 export const NAV_FACTS: readonly string[] = [
   "/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover.",
   "/mock: real past papers as timed, auto-graded online tests.",
-  "/questions: every chapter's question page, listed exam by exam and subject by subject.",
+  "/questions: every chapter's question page, listed exam by exam and subject by subject. For JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025, each past-year question with a worked solution also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.",
   "/question-papers: whole board past papers (CBSE Class 12, Maharashtra HSC and SSC) with marks and answers.",
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
   "/notes: teaching notes per chapter, free to read.",
@@ -246,7 +249,7 @@ export const NAV_FACTS: readonly string[] = [
   "/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account).",
   "/me/map: a student's mastery map, chapter by chapter (needs a free account).",
   "/me: a student's own home page: what to do next (needs a free account).",
-  "Exam circles (2026-11-26: renamed from Exam rooms; call them circles): the round chat button at the bottom left of every page (signed-in students; V is the one at the bottom right), also in the account menu as Exam circles. One group chat per exam, and a student sees the circles for the exams on their profile, each with Join. A student picks a circle nickname when joining (other students never see their real name) and can change it from the circle's menu. Each circle has a past question pinned every morning, students' doubts and replies, and an Ask V button on a doubt that gets V's answer posted in the circle. A message asking for tips on a subject (\"Tips for maths\", \"how to get full marks in physics\") gets V's link to our tips post for that exam and subject straight away, when one exists. Any message can get a reaction: press and hold it (or tap its smiley) and pick one of six (thumbs up, heart, laughing, surprised, thank you, fire); one per student per message, tap it again to take it away, and students see how many gave each, not who. Phone numbers, emails, links and social media handles cannot be posted, and Report hides a message after 3 reports. For focused study the button can be hidden for 2 hours or until turned back on, from the circles list's menu or on /account; the circles stay open from the account menu. To see another exam's circle, add that exam on /account.",
+  "Exam circles (2026-11-26: renamed from Exam rooms; call them circles): the round chat button at the bottom left of every page (signed-in students; V is the one at the bottom right), also in the account menu as Exam circles. One group chat per exam, and a student sees the circles for the exams on their profile, each with Join. A student picks a circle nickname when joining (other students never see their real name) and can change it from the circle's menu. Each circle gets three past questions a day, at 7 am, 1 pm and 7 pm (India time), the newest one pinned; earlier ones stay in the chat and can still be answered. After answering, the card says what share of students got it right (every answer to it on PYQ Vault: mocks, the bank, drill, circles) and, for a question that keeps coming back, how often it was asked in past papers. Then students' doubts and replies, and an Ask V button on a doubt that gets V's answer posted in the circle. A message asking for tips on a subject (\"Tips for maths\", \"how to get full marks in physics\") gets V's link to our tips post for that exam and subject straight away, when one exists. Any message can get a reaction: press and hold it (or tap its smiley) and pick one of six (thumbs up, heart, laughing, surprised, thank you, fire); one per student per message, tap it again to take it away, and students see how many gave each, not who. Phone numbers, emails, links and social media handles cannot be posted, and Report hides a message after 3 reports. For focused study the button can be hidden for 2 hours or until turned back on, from the circles list's menu or on /account; the circles stay open from the account menu. To see another exam's circle, add that exam on /account.",
   "Build a practice test: a button in this chat window; V builds a test from the chapters, length and difficulty the student picks.",
   "How's my progress: a button beside it in this chat window for a signed-in student who has practised; it shows a card of their own numbers (this week's answers, mistakes fixed, exam covered, mocks, chapters, notes read) with Fix my mistakes (/drill) and View full performance (/performance).",
   "My plan for today: a button in this chat window for a student already on the board plan; it pins today's card of board plan tasks at the top of this chat for the day, each task linked to its work. The board plan is only in this chat and takes no new starters.",

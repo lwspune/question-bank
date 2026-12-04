@@ -4,8 +4,8 @@ export const SSC_CLASSIFICATION_CHAPTER: ChapterNote = {
   chapterName: "Classification",
   title: "Classification: SSC CGL Reasoning",
   intro:
-    "Classification has 212 questions in the SSC CGL Tier I bank: 79 from the 2025 shifts, 74 from the 2024 shifts and 59 from the 2023 shifts. " +
-    "There are 153 EASY, 58 MODERATE and just one HARD, and every one asks the same thing: three options follow one rule and the fourth does not. " +
+    "Classification has 252 questions in the SSC CGL Tier I bank: 79 from the 2025 shifts, 74 from the 2024 shifts, 59 from the 2023 shifts and 40 from the 2026 shifts. " +
+    "There are 184 EASY, 67 MODERATE and just one HARD, and every one asks the same thing: three options follow one rule and the fourth does not. " +
     "The rule changes from question to question, so what wins the mark is a fixed order of tests. Turn letters into numbers first, write every step or gap, and keep testing until a rule splits the options three against one. " +
     "Read the last line of each stem too: a few ask for the option that keeps the rule, not the one that breaks it.",
   cardBlurb:

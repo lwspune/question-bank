@@ -6,7 +6,7 @@ export const SSC_TG_TRIANGLE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Given one ratio or two sides, draw the right triangle, find the third side by Pythagoras, and read off any other ratio.",
   whyItMatters:
-    "59 questions in the bank, the most of any page in this chapter, and 52 of them are EASY. 20 are from 2025, more than from either earlier year. Fifteen are a fraction in sin θ and cos θ with tan θ given, which one division turns into a single line.",
+    "72 questions in the bank, the second largest page in this chapter, and 59 of them are EASY: 20 each from 2023 and 2025, 19 from 2024 and 13 from 2026. Many are a fraction in sin θ and cos θ with tan θ given, which one division turns into a single line.",
   concepts: [
     {
       kind: "formula" as const,

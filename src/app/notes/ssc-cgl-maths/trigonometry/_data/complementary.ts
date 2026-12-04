@@ -6,7 +6,7 @@ export const SSC_TG_COMPLEMENTARY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Angles that add to 90° swap sin for cos, tan for cot and sec for cosec; any larger or negative angle reduces to an acute one with a sign fixed by its quadrant.",
   whyItMatters:
-    "61 questions in the bank, the largest page in the chapter, with 49 EASY and 18 from 2025. Most look long (a product of five tangents, a sum of eight squares) and are really one pairing step that collapses to 1 or 0. The 15 on quadrants and large angles carry most of this page's MODERATE questions, and the marks there go on signs.",
+    "75 questions in the bank, the largest page in the chapter, with 62 EASY and 18 from 2025. Most look long (a product of five tangents, a sum of eight squares) and are really one pairing step that collapses to 1 or 0. The 15 on quadrants and large angles carry most of this page's MODERATE questions, and the marks there go on signs.",
   concepts: [
     {
       kind: "formula" as const,

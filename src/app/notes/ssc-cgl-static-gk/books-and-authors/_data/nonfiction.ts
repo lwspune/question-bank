@@ -6,7 +6,7 @@ export const SSC_SBA_NONFICTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Books by freedom fighters and leaders, the classic books on Indian music, and modern writing on India's history, nature and society, each with its author.",
   whyItMatters:
-    "11 questions in the bank, and 9 of them turn on who wrote a book. The options are other real authors from the same shelf (Tharoor against Sanyal and Das, Paluskar against Bhatkhande), so learn each book with its author and one fact about it.",
+    "12 questions in the bank, and most of them turn on who wrote a book. The options are other real authors from the same shelf (Tharoor against Sanyal and Das, Paluskar against Bhatkhande), so learn each book with its author and one fact about it.",
   concepts: [
     {
       kind: "reference" as const,

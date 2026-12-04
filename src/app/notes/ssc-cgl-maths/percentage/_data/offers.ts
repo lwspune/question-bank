@@ -6,7 +6,7 @@ export const SSC_PP_OFFERS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Two or more discounts one after another, and offers such as 'buy 5, get 2 free', each turned into a single equal discount so they can be priced and compared.",
   whyItMatters:
-    "54 questions in the bank and 47 of them EASY, so this is the quickest page in the chapter to master. The work is always the share of the price that is kept, multiplied through. The only real traps are adding discounts and reading a free-item offer over the wrong total.",
+    "58 questions in the bank and 50 of them EASY, so this is the quickest page in the chapter to master. The work is always the share of the price that is kept, multiplied through. The only real traps are adding discounts and reading a free-item offer over the wrong total.",
   concepts: [
     {
       kind: "formula" as const,

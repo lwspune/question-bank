@@ -1,0 +1,1714 @@
+SSC CGL 2026 Tier I, 1 October 2026, Shift 3. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Series
+subtopic: Wrong Term Series
+difficulty: MODERATE
+answer: A
+stem:
+Find the WRONG number in the series.
+11.2, 16.8, 42, 146, 661.5
+A: 146
+B: 16.8
+C: 42
+D: 11.2
+solution:
+Each term is the one before it multiplied by 1.5, 2.5, 3.5, 4.5 in turn.
+
+\(11.2 \times 1.5 = 16.8\), \(16.8 \times 2.5 = 42\), \(42 \times 3.5 = 147\), \(147 \times 4.5 = 661.5\).
+
+So the fourth term should be 147, not 146. Check: \(146 \times 4.5 = 657\), which does not give 661.5, while 147 fits both sides.
+
+=== 2
+chapter: Dice and Cubes
+subtopic: Cube Nets
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+A cube is formed by folding the sheet. Which letter would be on the face opposite to 'M'?
+A: E
+B: K
+C: U
+D: G
+solution:
+The net has S, M, U in one column, with E beside U, and E, K, G in the next column going down.
+
+In a straight run of three squares, the first and third are opposite: S is opposite U (S, M, U) and E is opposite G (E, K, G).
+
+The two faces left, M and K, are opposite each other.
+
+=== 3
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: C
+stem:
+Choose the roll number with even digits only.
+A: 234X446
+B: 135X357
+C: 468x864
+D: 579X975
+solution:
+In 468x864 every digit (4, 6, 8, 8, 6, 4) is even.
+
+A has the odd digit 3, and B and D have only odd digits.
+
+=== 4
+chapter: Classification
+subtopic: Word Classification
+difficulty: EASY
+answer: D
+stem:
+Find the odd one out.
+Ganga, Yamuna, Godavari, Everest
+A: Ganga
+B: Yamuna
+C: Godavari
+D: Everest
+solution:
+Ganga, Yamuna and Godavari are rivers. Everest is a mountain peak, so it is the odd one out.
+
+=== 5
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+**Statements:**
+1.The Indian Museum in Kolkata, established in 1814, is one of the oldest and most important museums in India.
+2.It is fully funded and managed by the Central Government, under the Ministry of Culture.
+**Conclusions:**
+I. The Indian Museum is a centrally administered cultural institution.
+II. All museums in India were established before 1900 is funded by central Government .
+A: Only conclusion I follows
+B: Only conclusion II follows
+C: Neither conclusion I nor II follows
+D: Both conclusion I and II follow
+solution:
+The museum is fully funded and managed by the Central Government under the Ministry of Culture, so it is a centrally administered cultural institution: I follows.
+
+The statements speak about one museum only, so nothing can be said about all museums in India established before 1900: II does not follow.
+
+=== 6
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: A
+stem:
+**Instruction:** Identify the assumptions that must hold for the statement to be valid, then choose the correct option.
+**Statement:** Despite the challenges faced by renewable energy sources, they are the only long-term solution to our dependency on fossil fuels.
+**Assumptions:**
+I. Renewable energy sources face certain challenges.
+II. Fossil fuels are not a sustainable long-term solution.
+III. Renewable energy sources can entirely replace fossil fuels.
+A: Only I and II are implicit
+B: Only II and III are implicit
+C: All are implicit
+D: Only I is implicit
+solution:
+"Despite the challenges faced by renewable energy sources" takes it for granted that they face challenges, so I is implicit.
+
+Calling something a solution to our dependency on fossil fuels takes it for granted that fossil fuels themselves cannot serve in the long run, so II is implicit.
+
+The statement says renewables are the only long-term solution, not that they can replace fossil fuels entirely; "entirely" goes beyond it, so III is not implicit. Only I and II are implicit.
+
+=== 7
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+**Which of the following is/are identical to the address given:** Shruti Mehta 3/6, Lotus Avenue, Lucknow, 226007
+1. Shruti Mehta 3/6, Lotus Avenue, Lucknow, 226007
+2. Shruti Mehta 3/6, Lotus Avenue, Lucknow, 226007
+3. Shruti Mehta 3/6, Lotus Avenue, Lucknow, 226008
+4. Shruti Mehta 3/6, Lotus Avenue, New Lucknow, 226007
+A: 1 and 2
+B: 1 and 3
+C: 2 and 4
+D: 3 and 4
+solution:
+Addresses 1 and 2 match the given address exactly.
+
+Address 3 has the pin code 226008 instead of 226007, and address 4 has New Lucknow instead of Lucknow.
+
+=== 8
+chapter: Series
+subtopic: Squares, Cubes and Primes
+difficulty: EASY
+answer: B
+stem:
+Find the next number in the sequence.
+2, 5, 10, 17, ?
+A: 24
+B: 26
+C: 28
+D: 30
+solution:
+The differences are 3, 5, 7, so the next difference is 9: 17 + 9 = 26.
+
+Check: the terms are \(n^2 + 1\) for n = 1, 2, 3, 4, so the next is \(5^2 + 1 = 26\).
+
+=== 9
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: D
+stem:
+Find the most suitable pair:
+Ramayana – Ved Vyasa, Macbeth – Leo Tolstoy, Hamlet – Charles Dickens, War and Peace – William Shakespeare, Gitanjali – Rabindranath Tagore
+A: Hamlet – Charles Dickens
+B: Macbeth – Leo Tolstoy
+C: War and Peace – William Shakespeare
+D: Gitanjali – Rabindranath Tagore
+solution:
+Gitanjali was written by Rabindranath Tagore, so that pair is correct.
+
+Hamlet and Macbeth are by William Shakespeare, War and Peace is by Leo Tolstoy (and the Ramayana is by Valmiki), so the other pairs are wrong.
+
+=== 10
+chapter: Series
+subtopic: Alphanumeric and Pattern Series
+difficulty: EASY
+answer: A
+stem:
+Complete the series.
+Z9, X8, V7, T6, ?
+A: R5
+B: S5
+C: Q5
+D: P5
+solution:
+The letters move two places back: Z, X, V, T, so the next letter is R.
+
+The numbers go down by 1: 9, 8, 7, 6, so the next number is 5. The term is R5.
+
+=== 11
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: EASY
+answer: C
+stem:
+If "SUN" is coded as "19 21 14", how will "MOON" be coded?
+A: 12 14 14 13
+B: 14 16 16 15
+C: 13 15 15 14
+D: 11 13 13 12
+solution:
+Each letter is written as its position in the alphabet: S = 19, U = 21, N = 14.
+
+MOON: M = 13, O = 15, O = 15, N = 14, giving 13 15 15 14.
+
+=== 12
+chapter: Series
+subtopic: Wrong Term Series
+difficulty: EASY
+answer: C
+stem:
+Find the INCORRECT number in the series.
+5, 15, 45, 125, 405
+A: 15
+B: 45
+C: 125
+D: 405
+solution:
+Each term is the one before it multiplied by 3: 5, 15, 45, 135, 405.
+
+So 125 should be 135. Check: \(135 \times 3 = 405\), while \(125 \times 3 = 375\).
+
+=== 13
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+What is the total number of people surveyed?
+A: 450
+B: 550
+C: 650
+D: 750
+solution:
+The diagram shows Hindi (450) and English (300) as circle totals, with E+H (200) in the overlap and Neither (100) outside.
+
+People who speak at least one language = 450 + 300 - 200 = 550.
+
+Total surveyed = 550 + 100 = 650.
+
+=== 14
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+How many students study only Physics?
+A: 25
+B: 30
+C: 20
+D: 15
+solution:
+The diagram gives Physics (60) as the circle total, Physics and Chemistry (20), Physics and Math (15) and all three (5). Each pair figure includes the 5 who study all three.
+
+Students in Physics who study another subject too = 20 + 15 - 5 = 30.
+
+Only Physics = 60 - 30 = 30.
+
+=== 15
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Classification
+difficulty: EASY
+answer: A
+flawed: yes
+note: the print shows three identical hollow rectangles and one black square, in the stem and the options alike; the hollow ones look like symbols the print failed to render, so the intended shapes cannot be checked
+notice: SSC's print shows these shapes as blank boxes, so the question cannot be checked as printed. The answer shown follows SSC's answer key.
+figure: stem+options
+stem:
+Identify the figure that does not belong to the group, based on shape.
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Three of the figures are hollow rectangles and one is a solid black square.
+
+The black square (option A) is the one that differs from the other three, so it does not belong to the group.
+
+=== 16
+chapter: Arithmetic Reasoning
+subtopic: Calculation and Number Facts
+difficulty: EASY
+answer: A
+stem:
+A shop sells pens at ₹12 each and notebooks at ₹30 each. If a customer buys 3 pens and 2 notebooks, what’s the total cost?
+A: ₹96
+B: ₹114
+C: ₹102
+D: ₹108
+solution:
+Pens: \(3 \times 12 = 36\). Notebooks: \(2 \times 30 = 60\).
+
+Total = 36 + 60 = ₹96.
+
+=== 17
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: MODERATE
+answer: C
+stem:
+In the following question, two groups of letters are related by a specific pattern. Identify the same pattern and apply it to the second group to find the missing letters.
+ACD : BFJ :: FGH : ?
+A: GIN
+B: GJO
+C: GJN
+D: HIL
+solution:
+A (1) + 1 = B (2), C (3) + 3 = F (6), D (4) + 6 = J (10). The shifts are +1, +3, +6.
+
+FGH: F (6) + 1 = G (7), G (7) + 3 = J (10), H (8) + 6 = N (14), giving GJN.
+
+=== 18
+chapter: Alphabet and Number Tests
+subtopic: Arranging Letters and Digits
+difficulty: EASY
+answer: A
+stem:
+How many letters will remain at the same position in the word ‘PROBLEM’ when the letters are arranged in alphabetical order from left to right?
+A: 0
+B: 1
+C: 2
+D: 3
+solution:
+PROBLEM: P R O B L E M.
+
+In alphabetical order: B E L M O P R.
+
+Position by position: P/B, R/E, O/L, B/M, L/O, E/P, M/R. No letter keeps its place, so the answer is 0.
+
+=== 19
+chapter: Coding-Decoding
+subtopic: Number and Symbol Coding
+difficulty: EASY
+answer: C
+stem:
+Identify the alternative set of numbers that correctly codes the word. The code uses **[Row, Column] format.**
+|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| 1 | F | R | J | E | M | D | S |
+| 2 | B | O | T | T | L | E | R |
+| 3 | C | A | N | D | I | E | P |
+| 4 | J | U | M | B | L | Y | O |
+| 5 | W | O | N | D | E | R | S |
+| 6 | G | A | R | D | E | N | X |
+| 7 | P | L | A | N | E | T | Q |
+What is the correct code for **"MANIFEST"**?
+A: (4,3)(3,2)(7,4)(3,5)(3,1)(2,5)(5,7)(4,3)
+B: (4,3)(3,2)(7,4)(3,5)(1,4)(2,6)(5,6)(2,4)
+C: (4,3)(3,2)(7,4)(3,5)(1,1)(2,6)(5,7)(2,3)
+D: (4,3)(3,2)(7,4)(3,5)(4,1)(3,1)(5,6)(2,7)
+solution:
+All options share M (4,3), A (3,2), N (7,4), I (3,5), so check F, E, S, T.
+
+Option C: (1,1) = F, (2,6) = E, (5,7) = S, (2,3) = T. All correct.
+
+A has (3,1) = C, B has (1,4) = E for F, and D has (4,1) = J, so they fail.
+
+=== 20
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+You're working on a team project, and a colleague asks you to cover for them by saying they were in a meeting with you yesterday afternoon, when in fact they left early without informing the manager. What should you do?
+A: Agree to cover for them since they're a friend and would do the same for you.
+B: Politely decline, and tell them you're not comfortable being dishonest if asked.
+C: Immediately report your colleague to the manager.
+D: Ignore the request and avoid the colleague going forward.
+solution:
+Covering for the colleague means lying, so you should not agree. Politely declining and saying you will not be dishonest if asked keeps your integrity without turning on a colleague.
+
+Agreeing (A) is dishonest, reporting at once (C) is harsher than needed, and ignoring and avoiding them (D) leaves the matter unaddressed and harms the working relationship.
+
+=== 21
+chapter: Non-Verbal Series and Analogy
+subtopic: Symbol Grids
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 3
+B: 2
+C: 1
+D: 4
+solution:
+The first figure has TT top-left, XX top-right, OO bottom-left and VV bottom-right. The second has VV top-left, OO top-right, XX bottom-left and TT bottom-right: each pair has moved to the opposite quarter, the figure turned through \(180^\circ\).
+
+The third figure has OO top-left, VV top-right, XX bottom-left and TT bottom-right. Turned through \(180^\circ\) it gives TT top-left, XX top-right, VV bottom-left and OO bottom-right.
+
+That is answer figure (3).
+
+=== 22
+chapter: Non-Verbal Series and Analogy
+subtopic: Counting Elements
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+**Answer Figures:**
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+One circle shaded on its left becomes two circles in a row shaded on their top half: the number doubles and the shading turns from the left to the top.
+
+So two squares shaded on their left become four squares in a row shaded on their top half. That is answer figure (1).
+
+Figure (2) shades the bottom halves, and figures (3) and (4) do not place the squares in a row.
+
+=== 23
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+In the following question, select the alternative figure which is embedded in the given fig. (X).
+Figure(X):
+Alternative figures:
+A: 2
+B: 3
+C: 4
+D: 1
+solution:
+In fig. (X) two slanting lines rise from the lower part of the circle to its upper edge, and from their tops two lines come down to meet the vertical line, forming an M. Two diagonals from the bottom ends of these slanting lines meet at the centre of the circle.
+
+Together these lines close the shape of figure (3): an M on top with a V-shaped notch cut into its base by the two diagonals.
+
+Figure (2) needs an arc and figure (4) a parallelogram, which fig. (X) does not have.
+
+=== 24
+chapter: Figure Counting
+subtopic: Counting Triangles
+difficulty: HARD
+answer: A
+figure: stem
+stem:
+How many triangles are there in the given figure?
+A: 27
+B: 25
+C: 19
+D: 15
+solution:
+The figure has a large inverted triangle, an upright triangle with its apex at the middle of the large triangle's top edge, a small inverted triangle with its apex at the middle of the upright triangle's base, and a vertical line from top to bottom through the centre.
+
+Mark every point where two lines meet (18 points) and count each set of three points joined pairwise by lines and not on one line. This gives 27 triangles.
+
+The figure is symmetric about the vertical line, so the count splits into equal left and right halves plus the triangles the vertical line cuts across, which is a quick way to recheck it.
+
+=== 25
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Carefully observe Figure (X) and identify the option figure in which Figure (X) is embedded exactly as shown.
+Figure X:
+Answer Figures:
+A: 3
+B: 2
+C: 1
+D: 4
+solution:
+Figure (X) is a W whose outer arms are long and steep and whose middle point rises to about half the height.
+
+In answer figure (3) the two slanting sides of the trapezium go down to the bottom corners, and the two crossing lines rise from those corners to meet at the middle. The left side, the two crossing lines up to their meeting point and the right side trace exactly this W.
+
+The other figures do not contain this W in the same proportions.
+
+=== 26
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Harappa and the Vedic Age
+difficulty: EASY
+answer: A
+stem:
+In which period did humans first start making and using pottery?
+A: Neolithic Age
+B: Mesolithic Age
+C: Palaeolithic Age
+D: Chalcolithic Age
+solution:
+Pottery came into regular use in the Neolithic (New Stone Age), along with farming, domesticated animals, polished stone tools and settled village life. Palaeolithic and Mesolithic people were mainly hunter-gatherers, and the Chalcolithic Age came later, when copper was used alongside stone.
+
+=== 27
+subject: History
+chapter: Ancient India
+subtopic: Post-Mauryan Kingdoms and the Sangam Age
+difficulty: MODERATE
+answer: C
+stem:
+To which of these groups did the ambassador Heliodorus, who built the pillar at Vidisha, belong?
+A: The Parthian Kingdom
+B: The Kushan Kingdom
+C: The Indo-Greek Kingdom
+D: The Indo-Scythian Kingdom
+solution:
+Heliodorus was the Greek ambassador of the Indo-Greek king Antialcidas of Taxila at the court of the Shunga ruler Bhagabhadra. He set up the Garuda pillar (Heliodorus pillar) at Besnagar near Vidisha in honour of Vasudeva, calling himself a Bhagavata.
+
+=== 28
+subject: History
+chapter: Medieval India
+subtopic: Mughal Empire and Administration
+difficulty: MODERATE
+answer: B
+stem:
+What does the term “jama” refer to in the Mughal revenue system?
+A: Actual revenue collected during the year.
+B: Estimated revenue assessed from an area.
+C: Tax-free land grant to religious institutions.
+D: Revenue assigned to jagirdars.
+solution:
+In Mughal revenue administration, jama was the amount of revenue assessed (estimated) from an area, while hasil was the amount actually collected. Tax-free grants to religious men were madad-i-maash (suyurghal), and revenue assignments to mansabdars were jagirs.
+
+=== 29
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: EASY
+answer: C
+stem:
+According to Article 60 of the Indian Constitution, who administers the oath of office to the President of India?
+A: Prime Minister
+B: Vice President
+C: Chief Justice of India
+D: Speaker of the Lok Sabha
+solution:
+Under Article 60 the President takes the oath in the presence of the Chief Justice of India, who administers it; in the CJI's absence, the senior-most judge of the Supreme Court available does so.
+
+=== 30
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: MODERATE
+answer: C
+stem:
+Which article of the Constitution of India states that a person must have completed the age of 35 years to be eligible for election as President?
+A: Article 52
+B: Article 66
+C: Article 58
+D: Article 84
+solution:
+Article 58 lays down the qualifications for election as President: a citizen of India, at least 35 years old, qualified for election to the Lok Sabha, and holding no office of profit. Article 52 says there shall be a President, Article 66 is the election of the Vice-President, and Article 84 is the qualification for membership of Parliament.
+
+=== 31
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: MODERATE
+answer: B
+stem:
+Under Article 111 of the Indian Constitution, what does the President's "Suspensive Veto" power allow him to do in relation to a Bill passed by Parliament?
+A: Withhold the Bill indefinitely
+B: Return the Bill for reconsideration
+C: Reject the Bill permanently
+D: Refer the Bill to the Supreme Court
+solution:
+Under Article 111 the President may return a Bill (other than a Money Bill) to Parliament for reconsideration. If Parliament passes it again, with or without amendments, the President must give assent, so the veto only suspends the Bill. Withholding it permanently is the absolute veto, and sitting on it indefinitely is the pocket veto.
+
+=== 32
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: HARD
+answer: B
+stem:
+In which month was Pitt's India Act of 1784 passed?
+A: June
+B: August
+C: September
+D: March
+solution:
+Pitt's India Act (the East India Company Act, 1784) received royal assent on 13 August 1784. It set up the Board of Control to supervise the Company's civil, military and revenue affairs, creating dual control.
+
+=== 33
+subject: Geography
+chapter: Climatology, Atmosphere and Weather
+subtopic: Pressure, Winds and Storms
+difficulty: EASY
+answer: B
+stem:
+**Fill in the blank:**
+The ________ effect describes the deflection of moving objects (like winds and ocean currents) to the right in the Northern Hemisphere due to Earth's rotation.
+A: Doppler
+B: Coriolis
+C: Greenhouse
+D: Tyndall
+solution:
+The Coriolis effect (Coriolis force) arises from Earth's rotation and deflects winds and currents to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. The Doppler effect is a change in observed frequency, the greenhouse effect is heat trapping by gases, and the Tyndall effect is scattering of light by colloids.
+
+=== 34
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: MODERATE
+answer: B
+stem:
+In which of the following states is the Anthurium Festival celebrated?
+A: Kerala
+B: Mizoram
+C: Sikkim
+D: West Bengal
+solution:
+The Anthurium Festival is held in Mizoram (at Reiek, near Aizawl), showcasing the anthurium flowers grown in the state along with Mizo culture and tourism.
+
+=== 35
+subject: Static GK
+chapter: Sports and Games
+subtopic: Sports Terms, Rules and Equipment
+difficulty: MODERATE
+answer: B
+stem:
+Which principle makes an athlete responsible for any substance found in their sample?
+A: Negligence
+B: Strict Liability
+C: Intentionality
+D: Consent
+solution:
+Under the anti-doping code (WADA), strict liability applies: an athlete is responsible for any prohibited substance found in their sample, and a violation is established whether or not they intended to use it or were at fault.
+
+=== 36
+subject: Static GK
+chapter: Art and Culture
+subtopic: Folk Dances of Central, East and North-East India
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following pairs of traditional folk dance and its associated state is **correctly** matched?
+A: Gendi - Chhattisgarh
+B: Cheraw - Kerala
+C: Hojagiri - Sikkim
+D: Baredi – Nagaland
+solution:
+Gendi is a stilt dance of the Muria Gonds of Chhattisgarh. Cheraw (bamboo dance) belongs to Mizoram, Hojagiri to the Reang community of Tripura, and Baredi to the Bundelkhand region of Madhya Pradesh.
+
+=== 37
+subject: Static GK
+chapter: Art and Culture
+subtopic: Hindustani and Carnatic Music
+difficulty: EASY
+answer: C
+stem:
+Which of the following terms refers to the primary form of compositions in the Carnatic music tradition?
+A: Bandish
+B: Ghazal
+C: Kriti
+D: Thumri
+solution:
+The kriti (with pallavi, anupallavi and charanam) is the main composition form of Carnatic music, perfected by composers such as Tyagaraja. Bandish and thumri belong to Hindustani music, and the ghazal is a poetic form sung in light music.
+
+=== 38
+subject: Current Affairs
+chapter: National Events, Persons and India General Knowledge
+subtopic: Indian Economy, Geography and Resources
+difficulty: EASY
+answer: B
+stem:
+What is the main objective of RBI’s (Reserve Bank of India) Unified Lending Interface (ULI) initiative in India?
+A: To replace UPI for digital payments
+B: To enable inclusive and frictionless access to credit
+C: To regulate global cryptocurrency transactions
+D: To manage central bank recruitment
+solution:
+The Unified Lending Interface, developed by the RBI (through the Reserve Bank Innovation Hub), lets lenders pull consented financial and non-financial data from many sources in one place, so that credit appraisal is faster and loans reach small borrowers, farmers and MSMEs. Its aim is frictionless, inclusive credit; it does not replace UPI.
+
+=== 39
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: HARD
+answer: C
+stem:
+Which of the following author-language pairs (Poetry category) for the Sahitya Akademi Award 2025 is **correctly** matched?
+A: Sadhu Bhadreshdas – Urdu
+B: Pritpal Singh Betab – Sanskrit
+C: Nandini Sidha Reddy – Telugu
+D: Khajur Singh Thakur – Gujarati
+solution:
+Nandini Sidha Reddy won the Sahitya Akademi Award 2025 in Telugu for his poetry collection "Animesha". The others are mismatched: Mahamahopadhyaya Sadhu Bhadreshdas won in Sanskrit, Pritpal Singh Betab in Urdu ("Safar Jaari Hai") and Khajur Singh Thakur in Dogri.
+
+=== 40
+subject: Static GK
+chapter: Sports and Games
+subtopic: Athletics, Swimming and Combat Sports
+difficulty: HARD
+answer: B
+stem:
+Which of the following **correctly** matches the width measurements of the pommel horse in gymnastics?
+A: Top – 30 cm, Bottom – 35 cm
+B: Top – 35 cm, Bottom – 30 cm
+C: Top – 40 cm, Bottom – 35 cm
+D: Top – 25 cm, Bottom – 30 cm
+solution:
+By the FIG Apparatus Norms, the body of the pommel horse is 35 cm wide at the top and 30 cm wide at the bottom (each within 1 cm), so it narrows downwards. Its length is 160 cm at the top and its upper surface stands 115 cm above the floor.
+
+=== 41
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Institutions, Organisations and Headquarters
+difficulty: EASY
+answer: B
+stem:
+The inclusion of Myanmar transformed BIST-EC (Bangladesh, India, Sri Lanka, Thailand Economic Cooperation) into:
+A: BBIN (Bangladesh, Bhutan, India, Nepal)
+B: BIMST-EC (Bangladesh, India, Myanmar, Sri Lanka, Thailand Economic Cooperation)
+C: ASEAN-EC (Association of Southeast Asian Nations Economic Cooperation)
+D: BIMSTEC Plus (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation Plus)
+solution:
+BIST-EC was formed in June 1997 by the Bangkok Declaration. Myanmar joined in December 1997 and the group became BIMST-EC. With Nepal and Bhutan joining in 2004 it was renamed BIMSTEC (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation).
+
+=== 42
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: EASY
+answer: C
+stem:
+Which of the following best defines a “document” under the Bharatiya Sakshya Adhiniyam, 2023?
+A: Only written paper records signed by parties
+B: Only electronic records generated by computers
+C: Any matter recorded by letters, figures, marks, or electronic or digital means intended for recording matter
+D: Only officially certified records
+solution:
+Section 2 of the Bharatiya Sakshya Adhiniyam, 2023 defines a document as any matter expressed, described or recorded on any substance by letters, figures or marks or any other means (including electronic and digital records), intended to be used for recording that matter. It is not limited to signed paper, computer records or certified copies.
+
+=== 43
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Government Events, Reports and Announcements
+difficulty: MODERATE
+answer: B
+stem:
+Who was appointed as Executive Director of the Reserve Bank of India with effect from March 3, 2026?
+A: Ajay Seth
+B: Sanjay Kumar Hansda
+C: Rajeshwar Rao
+D: T. Rabi Sankar
+solution:
+Sanjay Kumar Hansda, earlier Adviser in the RBI's Department of Economic and Policy Research and Senior Advisor to the ED (India) at the IMF, was promoted as Executive Director of the RBI to oversee economic and policy research. T. Rabi Sankar is a Deputy Governor, M. Rajeshwar Rao is a former Deputy Governor, and Ajay Seth is a central government civil servant (former Finance and Economic Affairs Secretary), not an RBI officer.
+
+=== 44
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Population and Census 2011
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following **correctly** identifies speech area overlap between Dravidian and Indo-Aryan groups?
+A: Bihar appears in both Dravidian and Indo-Aryan lists
+B: Kerala appears in both Dravidian and Sino-Tibetan lists
+C: Assam appears in both Austric and Indo-Aryan lists
+D: Tamil Nadu appears in both Austric and Dravidian lists
+solution:
+In the NCERT classification of Indian languages by family, the Northern Dravidian languages (Kurukh, Malto) are spoken in Bihar, Jharkhand, Odisha and West Bengal, and Bihar is also an Eastern Indo-Aryan speech area (Bhojpuri, Maithili, Magahi). Kerala appears only under Dravidian, Assam under Sino-Tibetan and Indo-Aryan (not Austric), and Tamil Nadu only under Dravidian.
+
+=== 45
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: C
+stem:
+**Fill in the blank:**
+
+Privatisation of public sector enterprises by selling off part of the equity of Public Sector Enterprise (PSE) to the public is known as_____.
+A: nationalisation
+B: globalisation
+C: disinvestment
+D: investment
+solution:
+Selling part of the government's equity in a public sector enterprise to the public is disinvestment, one of the routes of privatisation under the 1991 reforms. Nationalisation is the opposite (the state taking over private firms).
+
+=== 46
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: National Parks, Wildlife and Environment
+difficulty: HARD
+answer: D
+flawed: yes
+note: SSC's provisional key gives A (ammonia), but ammonia has a 24-hour standard and is one of the eight AQI pollutants; benzene is the one with only an annual standard. Ours kept.
+notice: SSC's answer key gives option A, which we believe is wrong; the answer shown is ours, and the solution explains why.
+stem:
+Which of the following pollutants has only an annual National Ambient Air Quality Standard and is therefore not included in India’s routine Air Quality Index (AQI) calculation?
+A: Ammonia(\(\text{NH}_3\))
+B: Ozone(\(\text{O}_3\))
+C: Carbon monoxide (CO)
+D: Benzene (\(\text{C}_6\text{H}_6\))
+solution:
+India's NAAQS (2009) cover 12 pollutants, but the National AQI uses only the eight with short-term (up to 24-hour) standards: PM10, PM2.5, \(\text{NO}_2\), \(\text{SO}_2\), CO, \(\text{O}_3\), \(\text{NH}_3\) and lead. Benzene (like benzo(a)pyrene, arsenic and nickel) has only an annual standard, so it is left out of the AQI. Ammonia has a 24-hour standard, and ozone and CO have 1-hour and 8-hour standards.
+
+=== 47
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: HARD
+answer: C
+stem:
+How much did the payload performance of the Small Satellite Launch Vehicle increase due to the first carbon-epoxy solid motor case used in its Solid Stage-3 motor during ISRO's 2025 Technology Demonstration tests?
+A: 40 kg
+B: 60 kg
+C: 90 kg
+D: 120 kg
+solution:
+In December 2025 ISRO static-tested an improved SSLV third stage (SS3) whose motor case is made of filament-wound carbon-epoxy composite. The lighter stage raises the payload capability of SSLV by about 90 kg.
+
+=== 48
+subject: History
+chapter: Medieval India
+subtopic: Temple and Monument Architecture
+difficulty: EASY
+answer: C
+stem:
+What was a major architectural purpose of intricate jali work in Indo-Islamic buildings?
+A: To increase structural weight and stability
+B: To display abundant construction materials and wealth
+C: To filter light while providing ventilation and privacy
+D: To determine building height and proportion
+solution:
+Jalis are perforated stone or marble screens. They let in air and soft, filtered light, cut glare and heat, and screen the inside from view, giving privacy, as in Sidi Saiyyed's mosque or Salim Chishti's tomb.
+
+=== 49
+subject: History
+chapter: Modern India
+subtopic: Company Conquest and Land Revenue
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following was not one of the principal reasons for Siraj-ud-Daula’s hostility towards the English East India Company in 1756?
+A: The Company fortified Calcutta without the Nawab’s permission.
+B: The Company gave asylum to Krishna Das, the son of Raj Ballabh.
+C: The Company demanded the abolition of all inland duties on the salt trade.
+D: The Company misused its trade privileges, causing financial losses to the Nawab.
+solution:
+Siraj-ud-Daula objected that the English fortified Calcutta without his permission, misused the dastaks (trade privileges) of 1717 for private trade and so cost him revenue, and sheltered Krishna Das (Krishna Ballabh), son of Raj Ballabh, who had fled with treasure. No demand to abolish all inland duties on salt was among these causes; disputes over inland duties came later, under Mir Qasim.
+
+=== 50
+subject: Biology
+chapter: Human Physiology
+subtopic: Organ Systems of the Body
+difficulty: EASY
+answer: C
+stem:
+During physical exercise, a person’s pulse rate rises from 70 beats per minute to 110 beats per minute. By how many beats per minute does the pulse rate increase?
+A: 20 beats per minute
+B: 30 beats per minute
+C: 40 beats per minute
+D: 50 beats per minute
+solution:
+Increase = 110 \(-\) 70 = 40 beats per minute.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Spheres, Hemispheres and Shells
+difficulty: EASY
+answer: C
+stem:
+If the volume of the sphere is \(697\frac{4}{21}\ \text{cm}^3\) then find the radius of the sphere.
+A: 6.5 cm
+B: 5.8 cm
+C: 5.5 cm
+D: 4.5 cm
+solution:
+\(697\frac{4}{21} = \frac{14641}{21}\). With \(\pi = \frac{22}{7}\): \(\frac{4}{3} \times \frac{22}{7} \times r^3 = \frac{88}{21} r^3 = \frac{14641}{21}\).
+
+So \(r^3 = \frac{14641}{88} = 166.375 = 5.5^3\), and \(r = 5.5\) cm.
+
+Check: \(\frac{88}{21} \times 166.375 = \frac{14641}{21} = 697.19\), and \(697\frac{4}{21} = 697.19\).
+
+=== 52
+chapter: Mensuration 2D
+subtopic: Areas of Triangles
+difficulty: EASY
+answer: A
+stem:
+The sides of a triangle are in the ratio 4:7:7. If the perimeter is 90 cm, what is the area of the triangle?
+A: \(150\sqrt{5}\ \text{cm}^2\)
+B: \(250\sqrt{5}\ \text{cm}^2\)
+C: \(350\sqrt{5}\ \text{cm}^2\)
+D: \(90\sqrt{5}\ \text{cm}^2\)
+solution:
+One part \(= \frac{90}{18} = 5\), so the sides are 20, 35 and 35 cm (isosceles).
+
+Height to the base 20: \(\sqrt{35^2 - 10^2} = \sqrt{1125} = 15\sqrt{5}\). Area \(= \frac{1}{2} \times 20 \times 15\sqrt{5} = 150\sqrt{5}\ \text{cm}^2\).
+
+Check by Heron: \(s = 45\), area \(= \sqrt{45 \times 25 \times 10 \times 10} = \sqrt{112500} = 150\sqrt{5}\).
+
+=== 53
+chapter: Lines, Angles and Polygons
+subtopic: Regular Polygons
+difficulty: EASY
+answer: C
+stem:
+Congruent triangles are joined to form a six-sided polygon in which all sides are equal and each interior angle is obtuse. How would you classify this polygon?
+A: Regular octagon
+B: Regular decagon
+C: Regular hexagon
+D: Regular pentagon
+solution:
+A polygon with six sides is a hexagon; equal sides made from congruent (equilateral) triangles give equal angles of \(120^\circ\), which are obtuse. So it is a regular hexagon.
+
+Check: interior angle of a regular hexagon \(= \frac{(6 - 2) \times 180^\circ}{6} = 120^\circ\). An octagon, decagon and pentagon do not have six sides.
+
+=== 54
+chapter: Data Interpretation
+subtopic: Reading Tables and Graphs
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+Examine the frequency polygon on math Exam Scores (out of 100),Groups: Batch A vs. Batch B and answer the following question.
+
+In the frequency polygon comparison of Batch A and Batch B, at which score interval is the difference in frequencies between the two batches the greatest?
+A: 0 – 20
+B: 20 – 40
+C: 80 – 100
+D: 40 – 60
+solution:
+The polygon reads: Batch A 0-20: 5, 20-40: 12, 40-60: 25, 60-80: 18, 80-100: 10; Batch B 0-20: 10, 20-40: 18, 40-60: 22, 60-80: 15, 80-100: 5.
+
+Differences: 0-20: 5, 20-40: 6, 40-60: 3, 60-80: 3, 80-100: 5.
+
+The greatest difference, 6, is at 20-40.
+
+Check: the two lines are farthest apart at 20-40 (12 against 18); at 0-20 and 80-100 the gap is only 5.
+
+=== 55
+chapter: Trigonometric Ratios and Identities
+subtopic: Simplifying and Proving Identities
+difficulty: EASY
+answer: A
+stem:
+If \(\sin A = \frac{3}{5}\) and A is acute, find the value of \((1 + \tan^2 A) / \sec^2 A\).
+A: 1
+B: \(\frac{9}{16}\)
+C: \(\frac{25}{16}\)
+D: \(\frac{4}{3}\)
+solution:
+\(1 + \tan^2 A = \sec^2 A\) for every A, so the ratio is 1.
+
+Check: \(\tan A = \frac{3}{4}\), so \(1 + \frac{9}{16} = \frac{25}{16}\); \(\sec A = \frac{5}{4}\), so \(\sec^2 A = \frac{25}{16}\); ratio \(= 1\).
+
+=== 56
+chapter: Circles
+subtopic: Angles in a Circle
+difficulty: EASY
+answer: B
+stem:
+If in a circle with center O, two chords PQ & RS are equal such that \(\angle POQ = 70^\circ\) & \(\angle ORS = p^\circ\).. Calculate \(3p^\circ - 50^\circ\).
+A: \(105^\circ\)
+B: \(115^\circ\)
+C: \(125^\circ\)
+D: \(135^\circ\)
+solution:
+Equal chords subtend equal angles at the centre, so \(\angle ROS = 70^\circ\).
+
+Triangle ORS is isosceles (OR = OS), so \(\angle ORS = \frac{180^\circ - 70^\circ}{2} = 55^\circ\), and p = 55.
+
+\(3p - 50 = 165 - 50 = 115^\circ\).
+
+Check: \(55 + 55 + 70 = 180\).
+
+=== 57
+chapter: Data Interpretation
+subtopic: One Value as a Percentage of Another
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Using the provided bar graph, which shows the number of students in each class, answer the following questions.
+
+If Class IV is split into two sections with an equal number of students, and Class III merges with one of these sections, what percentage of the total students would be in that merged section?
+A: 30%
+B: 32%
+C: 34%
+D: 36%
+solution:
+The graph reads: Class I 45, Class II 50, Class III 40, Class IV 60, Class V 40. Total \(= 235\).
+
+Each section of Class IV has 30 students; merged with Class III: \(30 + 40 = 70\).
+
+Share \(= \frac{70}{235} \times 100 \approx 29.8\% \approx 30\%\).
+
+Check: \(30\%\) of 235 is 70.5, closest to 70; \(32\%\) would need about 75.
+
+=== 58
+chapter: Data Interpretation
+subtopic: Reading Tables and Graphs
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Examine the bar graph below to , answer the following question.
+
+What is the total number of internet users across all five states, and what approximate percentage of them are urban users?
+A: 309 million total; 61% urban
+B: 309 million total; 59% urban
+C: 314 million total; 60% urban
+D: 307 million total; 63% urban
+solution:
+The graph reads (urban, rural, in millions): UP 40, 25; Maharashtra 50, 30; Tamil Nadu 35, 28; Bihar 25, 18; Kerala 38, 20.
+
+Urban total \(= 40 + 50 + 35 + 25 + 38 = 188\); rural total \(= 25 + 30 + 28 + 18 + 20 = 121\). Total \(= 309\) million.
+
+Urban share \(= \frac{188}{309} \times 100 \approx 60.8\% \approx 61\%\).
+
+Check: rural share \(= \frac{121}{309} \approx 39.2\%\), and \(60.8 + 39.2 = 100\).
+
+=== 59
+chapter: Data Interpretation
+subtopic: Pie Charts and Shares of a Total
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Carefully study the pie chart showing the distribution of favorite colors. Then answer the following questions.
+
+Which three categories combined account for the same percentage as Rent?
+A: Utilities, Transportation, Entertainment
+B: Groceries, Entertainment, Savings
+C: Transportation, Entertainment, Savings
+D: Rent, Transportation, Savings
+solution:
+The chart (Monthly Household Budget Allocation) gives Rent 35%, Groceries 20%, Utilities 10%, Transportation 10%, Entertainment 10%, Savings 15%.
+
+Transportation + Entertainment + Savings \(= 10 + 10 + 15 = 35\%\), the same as Rent.
+
+Others: A gives 30%, B gives 45%, and D includes Rent itself (60%).
+
+=== 60
+chapter: Data Interpretation
+subtopic: Reading Tables and Graphs
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Examine the histogram showing how many employees fall within various salary ranges (in thousands of dollars). Use this data to answer the questions below.
+
+Which of the following salary ranges has **no employees**?
+A: 80–90 thousand
+B: 0–10 thousand
+C: 90–100 thousand
+D: 60–70 thousand
+solution:
+The histogram reads: 0-10: 100, 10-20: 200, 20-30: 200, 30-40: 300, 40-50: 450, 50-60: 400, 60-70: 300, 70-80: 200, 80-90: 100, and no bar over 90-100.
+
+So 90-100 thousand has no employees; 80-90 has 100, 0-10 has 100 and 60-70 has 300.
+
+=== 61
+chapter: Linear Equations
+subtopic: Word Problems and Applications
+difficulty: EASY
+answer: B
+stem:
+A student was asked to multiply a number by \(\frac{5}{9}\), but instead, he divided it by \(\frac{5}{9}\). If his answer was 56 more than the correct answer, find the number.
+A: 54
+B: 45
+C: 76
+D: 85
+solution:
+Let the number be x. Dividing by \(\frac{5}{9}\) gives \(\frac{9x}{5}\); the correct answer is \(\frac{5x}{9}\).
+
+\(\frac{9x}{5} - \frac{5x}{9} = \frac{81x - 25x}{45} = \frac{56x}{45} = 56\), so \(x = 45\).
+
+Check: \(45 \times \frac{9}{5} = 81\) and \(45 \times \frac{5}{9} = 25\); \(81 - 25 = 56\).
+
+=== 62
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: MODERATE
+answer: D
+stem:
+Find the value of K if \(\frac{(0.9)^6 - (0.4)^6}{(0.9)^4 + 0.1296 + (0.4)^4} = K\).
+A: 0.35
+B: 0.45
+C: 0.25
+D: 0.65
+solution:
+With \(a = 0.9\), \(b = 0.4\): \(a^2 b^2 = 0.81 \times 0.16 = 0.1296\), so the denominator is \(a^4 + a^2 b^2 + b^4\).
+
+\(a^6 - b^6 = (a^2 - b^2)(a^4 + a^2 b^2 + b^4)\), so \(K = a^2 - b^2 = 0.81 - 0.16 = 0.65\).
+
+Check: numerator \(= 0.531441 - 0.004096 = 0.527345\); denominator \(= 0.6561 + 0.1296 + 0.0256 = 0.8113\); \(0.527345 \div 0.8113 = 0.65\).
+
+=== 63
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: B
+stem:
+Find the remainder when \((6.8^3 - 0.008)\) is divided by \((6.8^2 + 1.36 + 0.04)\).
+A: 1
+B: 0
+C: 3
+D: 5
+solution:
+With \(a = 6.8\), \(b = 0.2\): \(0.008 = b^3\), \(1.36 = ab\) and \(0.04 = b^2\).
+
+\(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\), so the division is exact: quotient \(a - b = 6.6\), remainder 0.
+
+Check: \(6.8^3 - 0.008 = 314.432 - 0.008 = 314.424\); divisor \(= 46.24 + 1.36 + 0.04 = 47.64\); \(47.64 \times 6.6 = 314.424\).
+
+=== 64
+chapter: Ratio, Proportion and Variation
+subtopic: Fourth, Third and Mean Proportionals
+difficulty: EASY
+answer: D
+stem:
+Find the mean proportional between 0.81 and 4.41. (Round off to one decimal place.)
+A: 2.1
+B: 3.6
+C: 4.7
+D: 1.9
+solution:
+Mean proportional \(= \sqrt{0.81 \times 4.41} = 0.9 \times 2.1 = 1.89 \approx 1.9\).
+
+Check: \(0.81 : 1.89 = 0.4286\) and \(1.89 : 4.41 = 0.4286\), equal ratios.
+
+=== 65
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: EASY
+answer: B
+stem:
+An item is sold at 25% profit. If the cost price decreases by 10% and the selling price also decreases by 10%, the new profit percentage will be:
+A: 45%
+B: 25%
+C: 35%
+D: 65%
+solution:
+Both prices fall by the same 10%, so their ratio, and hence the profit percentage, stays 25%.
+
+Check: CP 100, SP 125; new CP 90, new SP 112.5; profit \(= \frac{22.5}{90} \times 100 = 25\%\).
+
+=== 66
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: MODERATE
+answer: D
+stem:
+In \(\Delta PQR\), I is a point which is equidistant from all the sides of a \(\Delta\). If \(\angle PRQ = 30^\circ\), then find \(\angle QIR + \angle PIR\).
+A: \(275^\circ\)
+B: \(225^\circ\)
+C: \(295^\circ\)
+D: \(255^\circ\)
+solution:
+A point equidistant from all three sides is the incentre.
+
+\(\angle QIR = 90^\circ + \frac{\angle P}{2}\) and \(\angle PIR = 90^\circ + \frac{\angle Q}{2}\), so the sum \(= 180^\circ + \frac{\angle P + \angle Q}{2} = 180^\circ + \frac{150^\circ}{2} = 255^\circ\).
+
+Check: the three angles at I add to \(360^\circ\), and \(\angle PIQ = 90^\circ + \frac{30^\circ}{2} = 105^\circ\); \(360 - 105 = 255\).
+
+=== 67
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: EASY
+answer: D
+stem:
+The angle of elevation of the top of a tower from two points at distances a and b from the base of the tower and in the same straight line with it are \(30^\circ\) and \(60^\circ\) respectively. If the height of the tower is h, find h in terms of b.
+A: \(h = b\sqrt{2}\)
+B: \(b = h\sqrt{3}\)
+C: \(h * b = \sqrt{3}\)
+D: \(h = b\sqrt{3}\)
+solution:
+At distance b the angle is \(60^\circ\): \(\tan 60^\circ = \frac{h}{b}\), so \(h = b\sqrt{3}\).
+
+Check: option B would mean \(\tan 60^\circ = \frac{1}{\sqrt{3}}\), which is \(\tan 30^\circ\); and from the other point \(h = \frac{a}{\sqrt{3}}\), giving \(a = 3b\), consistent with the farther point having the smaller angle.
+
+=== 68
+chapter: Mensuration 2D
+subtopic: Rectangles, Squares and Other Quadrilaterals
+difficulty: EASY
+answer: B
+stem:
+A square lawn is enclosed by a path of uniform width 2.5 m. Given that the area of the path is 165 \(\text{m}^2\), determine the side length of the square lawn.
+A: 12 m
+B: 14 m
+C: 17 m
+D: 19 m
+solution:
+Let the side be s. The outer square has side \(s + 5\).
+
+\((s + 5)^2 - s^2 = 10s + 25 = 165\), so \(s = 14\) m.
+
+Check: \(19^2 - 14^2 = 361 - 196 = 165\).
+
+=== 69
+chapter: Circles
+subtopic: Angles in a Circle
+difficulty: EASY
+answer: B
+stem:
+In a circle, chord AB subtends an angle of \(42^\circ\) at point P on the circumference. Find the angle subtended by the same chord at another point Q lying on the same segment.
+A: \(21^\circ\)
+B: \(42^\circ\)
+C: \(69^\circ\)
+D: \(111^\circ\)
+solution:
+Angles in the same segment are equal, so the angle at Q is \(42^\circ\).
+
+Check: both equal half the central angle on AB, \(\frac{84^\circ}{2} = 42^\circ\). A point in the other segment would give \(180^\circ - 42^\circ = 138^\circ\), not an option.
+
+=== 70
+chapter: Triangles
+subtopic: Congruent Triangles
+difficulty: EASY
+answer: B
+stem:
+In two congruent right-angled triangles ABC and PQR, angles A and P are \(90^\circ\). If BC = 15 cm and PR = 9 cm, find AB.
+A: 15 cm
+B: 12 cm
+C: 9 cm
+D: 6 cm
+solution:
+With \(\Delta ABC \cong \Delta PQR\), AC = PR = 9 cm, and BC = 15 cm is the hypotenuse.
+
+\(AB = \sqrt{15^2 - 9^2} = \sqrt{144} = 12\) cm.
+
+Check: \(9^2 + 12^2 = 81 + 144 = 225 = 15^2\).
+
+=== 71
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: MODERATE
+answer: D
+stem:
+Two circles of radii 13 cm and 15 cm intersect, and the distance between their centers is 14 cm. Find the length of their common chord.
+A: 5 cm
+B: 12 cm
+C: 17 cm
+D: 24 cm
+solution:
+The centres and one end of the chord form a triangle with sides 13, 15 and 14. Its area (Heron, \(s = 21\)) \(= \sqrt{21 \times 8 \times 6 \times 7} = 84\).
+
+Half the chord is the height on the side 14: \(\frac{2 \times 84}{14} = 12\). Chord \(= 24\) cm.
+
+Check: the foot of the chord is x from the first centre with \(13^2 - x^2 = 15^2 - (14 - x)^2\), so \(x = 5\); half chord \(= \sqrt{169 - 25} = 12\).
+
+=== 72
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: EASY
+answer: C
+stem:
+A merchant has a total of 1000 kg of sugar. He sells part of it at a profit of 8% and the remaining at a profit of 18%. If his overall profit is 14%, how much of the sugar was sold at 18% profit?
+A: 400 kg
+B: 560 kg
+C: 600 kg
+D: 640 kg
+solution:
+By alligation, (8% part) : (18% part) \(= (18 - 14) : (14 - 8) = 4 : 6\).
+
+Sugar at 18% \(= \frac{6}{10} \times 1000 = 600\) kg.
+
+Check: \(\frac{400 \times 8 + 600 \times 18}{1000} = \frac{3200 + 10800}{1000} = 14\%\).
+
+=== 73
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: A
+stem:
+Two circles have radii 8 cm and 5 cm. If the length of their transverse common tangent is 16 cm, find the distance between their centers (in cm).
+A: \(5\sqrt{17}\) cm
+B: \(7\sqrt{13}\) cm
+C: 9 cm
+D: 18 cm
+solution:
+Transverse tangent: \(L^2 = d^2 - (r_1 + r_2)^2\), so \(d^2 = 16^2 + 13^2 = 256 + 169 = 425\).
+
+\(d = \sqrt{425} = 5\sqrt{17}\) cm.
+
+Check: \(5\sqrt{17} \approx 20.6\), more than \(8 + 5 = 13\), as a transverse tangent needs separate circles.
+
+=== 74
+chapter: Data Interpretation
+subtopic: Pie Charts and Shares of a Total
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+The following pie-chart shows the percentage distribution of energy consumption from various sources. Study the pie-chart carefully and answer the question based on it.
+
+The total energy consumed is 10,000 units. The contribution from 'Coal' is reduced by one-fifth of its current amount. To keep the total energy consumption unchanged, the usage of 'Natural Gas' must be increased. Determine the percentage by which 'Natural Gas' consumption should be raised to compensate for the reduction in 'Coal'.
+A: 45%
+B: 40%
+C: 30%
+D: 35%
+solution:
+The chart gives Coal 30%, Natural Gas 20%, Petroleum 20%, Hydroelectric 15%, Solar & Wind 15%.
+
+Coal \(= 3000\) units; the cut is \(\frac{1}{5} \times 3000 = 600\) units. Natural Gas \(= 2000\) units must rise by 600.
+
+Rise \(= \frac{600}{2000} \times 100 = 30\%\).
+
+Check in shares: coal drops 6 points of the total, and 6 is \(30\%\) of gas's 20.
+
+=== 75
+chapter: Percentage, Profit and Loss
+subtopic: Percentage Word Problems
+difficulty: MODERATE
+answer: B
+stem:
+In a corporate shareholder election, 60% of the voters were male, and the rest were female. 40% of the male voters and 70% of the female voters voted for Proposal A. If the total number of voters who did not vote for Proposal A is 1,200, find the total number of shareholders who cast a vote.
+A: 2,400
+B: 2,500
+C: 2,600
+D: 2,800
+solution:
+Share not voting for A: males \(60\% \times 60\% = 36\%\), females \(40\% \times 30\% = 12\%\), total \(48\%\).
+
+\(0.48N = 1200\), so \(N = 2500\).
+
+Check: 1,500 males (900 not for A) and 1,000 females (300 not for A); \(900 + 300 = 1200\).
+
+=== 76
+chapter: Cloze Test
+subtopic: Grammar of the Blank
+difficulty: EASY
+answer: B
+context:
+In the following question, a sentence with a blank is given, followed by five words labeled (1), (2), (3), (4), and (5).
+Choose the word that fills the blank appropriately in the context of the passage.
+
+Once a revered ritual, letter writing has steadily **(1)** ____ into a relic of bygone eras, displaced by the relentless immediacy of digital communication. There was a time when a single envelope, ink-smudged and weatherworn, **(2)** ____ profound intimacies across continents, preserving sentiments too sacred to entrust to fleeting conversations. Today’s sterile texts and hastily composed emails seldom replicate the tactility that imbued handwritten letters with gravitas; every flourish, every hesitant stroke, bore the **(3) vestiges** of a soul laid bare. It is not merely nostalgia that compels some to cling to this endangered practice, but recognition that certain articulations of the heart **(4)** ____ better when filtered through the slowness of ink and parchment. Indeed, the act of penning a letter demands a kind of **(5) deliberateness** rare in an age characterized by impulsivity and ephemerality. Though the world races ever forward, perhaps in the margins of our modern lives, the art of letter-writing will preserve a fragile thread tethering us to a slower, richer past.
+stem:
+Choose correct tense.(1)
+A: diminish
+B: diminished
+C: diminishing
+D: had diminished
+solution:
+The blank follows "has steadily", so it needs the past participle to complete the present perfect: "has steadily diminished into a relic". "Diminish" is the base form, "diminishing" would need "has been", and "had diminished" cannot follow "has".
+
+=== 77
+chapter: Cloze Test
+subtopic: Grammar of the Blank
+difficulty: EASY
+answer: C
+context_from: 76
+stem:
+Choose correct verb form.(2)
+A: convey
+B: conveying
+C: conveyed
+D: had conveying
+solution:
+"There was a time when a single envelope ... ____ profound intimacies" describes the past and the subject "a single envelope" needs a finite verb, so the simple past "conveyed" fits. "Convey" would be present tense and does not agree with a singular subject, "conveying" is not a finite verb, and "had conveying" is ungrammatical.
+
+=== 78
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+The word “vestiges” most nearly means: (3)
+A: Polished embellishments
+B: Remaining traces
+C: Heavy burdens
+D: Concealed meanings
+solution:
+A vestige is a trace or remnant of something. Each stroke of a handwritten letter bore the traces of "a soul laid bare". Embellishments, burdens and concealed meanings are not what the word means.
+
+=== 79
+chapter: Cloze Test
+subtopic: Grammar of the Blank
+difficulty: MODERATE
+answer: C
+context_from: 76
+stem:
+Choose correct tense.(4)
+A: transpires
+B: have transpired
+C: transpire
+D: transpired
+solution:
+The subject "certain articulations of the heart" is plural, and the clause states a general truth in the present ("recognition that ... ____ better when filtered through the slowness of ink"), so the plural simple present "transpire" fits. "Transpires" is singular, "have transpired" and "transpired" place a general truth in the past.
+
+=== 80
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+The word “deliberateness” most nearly means: (5)
+A: Spontaneity
+B: Careful intention
+C: Rapid decision
+D: Emotional outburst
+solution:
+Deliberateness is the quality of acting carefully and on purpose. The passage sets it against "impulsivity and ephemerality", so it means careful intention. Spontaneity, a rapid decision and an emotional outburst are the opposite.
+
+=== 81
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: C
+stem:
+What is the correct one-word substitution for "descent from an ancestor; family or ancestral line"?
+A: Heritage
+B: Dynasty
+C: Lineage
+D: Legacy
+solution:
+Lineage is direct descent from an ancestor, one's line of ancestry. Heritage is what is inherited (traditions, property), a dynasty is a line of rulers, and a legacy is something handed down by a predecessor.
+
+=== 82
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: MODERATE
+answer: D
+stem:
+Fill in the blank with the appropriate adverb.
+
+The technology has ________ transformed the field of molecular biology.
+A: marginally
+B: ostensibly
+C: consecutively
+D: irreversibly
+solution:
+"Transformed" means changed completely, and "irreversibly transformed" (changed for good, with no going back) is the natural collocation. "Marginally" (slightly) contradicts a transformation, "ostensibly" (apparently, but perhaps not really) undercuts the statement, and "consecutively" (one after another) makes no sense here.
+
+=== 83
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: D
+stem:
+Choose the correct direct speech form of the following sentence.
+
+They asked if I enjoyed working in a fast-paced environment.
+A: They said, "Do they enjoy working in a fast-paced environment?"
+B: They said, "Do you like working in fast-paced environments?"
+C: They said, "Did you like working in a fast-paced environment?"
+D: They said, "Do you enjoy working in a fast-paced environment?"
+solution:
+The reported question "if I enjoyed" goes back to a yes/no question in the present: the past "enjoyed" becomes present "enjoy", "I" (the listener) becomes "you", and "if" becomes the auxiliary "Do". So: "Do you enjoy working in a fast-paced environment?" A changes the pronoun, B and C change the verb (and B the noun), and C keeps the past tense.
+
+=== 84
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: B
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+The expansion of space programs
+P. has led to discussions on regulatory frameworks,
+Q. as technological capabilities advance at an unprecedented pace
+R. among major spacefaring nations and private entities
+S. ensuring peaceful exploration and equitable resource distribution
+A: QPSR
+B: PSRQ
+C: SRPQ
+D: RPQS
+solution:
+The subject "The expansion of space programs" needs its verb at once: "has led to discussions on regulatory frameworks," (P). The comma after P leads into the participle phrase "ensuring peaceful exploration and equitable resource distribution" (S), whose distribution is "among major spacefaring nations and private entities" (R), and the time clause "as technological capabilities advance at an unprecedented pace" (Q) closes the sentence: PSRQ. Only B starts with the verb P.
+
+=== 85
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: A
+stem:
+What does the idiom "Best of both worlds" mean?
+A: Experiencing the advantages of two different situations at the same time
+B: Choosing between two difficult situations
+C: Losing both opportunities due to indecision
+D: Sacrificing one thing to gain another
+solution:
+To have the best of both worlds is to enjoy the benefits of two different things at once without giving either up. B describes a dilemma, C falling between two stools, and D a trade-off, which is the opposite.
+
+=== 86
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: EASY
+answer: A
+stem:
+Identify the error in the sentence.
+
+He was late to an meeting scheduled at 9 AM.
+A: an
+B: late
+C: meeting
+D: scheduled
+solution:
+"Meeting" begins with a consonant sound, so it takes "a", not "an": "He was late to a meeting scheduled at 9 AM." The other words are correct.
+
+=== 87
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: A
+stem:
+What does the idiom "A bolt from the blue" mean?
+A: A sudden and unexpected event
+B: A predictable outcome
+C: A slow and gradual change
+D: A clear and sunny day
+solution:
+A bolt from the blue is something sudden and completely unexpected, like lightning from a clear sky. B and C are the opposite, and D is the literal picture, not the meaning.
+
+=== 88
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: A
+stem:
+Improve the sentence by choosing the correct parts of speech.
+
+In the beginning of the meeting, there were several misunderstandings due to unclear communication from the head of the department.
+A: At the beginning of the meeting, there were several misunderstandings due to unclear communication from the head of the department.
+B: In the beginning of the meeting, there was several misunderstanding due to unclear communication from the head of the department.
+C: At begin of the meeting, there were several misunderstandings due to unclear communication from the head of the department.
+D: While beginning of the meeting, there were several misunderstanding due to unclear communication from the head of the department.
+solution:
+A particular point in time, the start of a specific event, takes "at": "at the beginning of the meeting" ("in the beginning" means "at first", with no "of" phrase). B keeps "in" and breaks agreement ("was several misunderstanding"), C uses the verb "begin" as a noun without "the", and D uses "while" and the singular "misunderstanding" after "several".
+
+=== 89
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: MODERATE
+answer: C
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. Some theories suggest that language evolved as a tool for social bonding, replacing grooming behavior seen in primates.
+2. The development of complex language is considered one of the most defining traits of Homo sapiens.
+3. Archaeological evidence shows that early humans created symbolic representations, such as cave paintings, which indicate the ability to communicate abstract ideas.
+4. The emergence of language enabled cooperation, cultural transmission, and the rapid expansion of human societies.
+5. Scientists continue to study the origins of language using genetics, neurology, and comparative studies of primates.
+A: 3-2-1-5-4
+B: 1-3-4-2-5
+C: 2-1-3-4-5
+D: 4-3-2-1-5
+solution:
+Sentence 2 introduces the topic, complex language as a defining trait of Homo sapiens. Sentence 1 gives a theory of how it evolved, and 3 adds the archaeological evidence for early abstract communication. Sentence 4 states what language made possible, and 5 closes with ongoing research. So 2-1-3-4-5. The other options open mid-argument with a theory, evidence or a consequence.
+
+=== 90
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: D
+stem:
+Which of the following pairs of homonyms can be used to fill in the blanks most suitably?
+
+The two knights engaged in a fierce _____, using swords with _____ edges.
+A: dual, duel
+B: duel, duel
+C: dual, dual
+D: duel, dual
+solution:
+A duel is a fight between two people, so the knights engaged in a fierce "duel". "Dual" means having two parts, so swords with "dual" (double) edges. Hence duel, dual.
+
+=== 91
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: EASY
+answer: A
+stem:
+Identify the error in the sentence.
+
+He is more smarter than anyone else in class.
+A: more
+B: anyone
+C: class
+D: smarter
+solution:
+"Smarter" is already the comparative form, so adding "more" makes a double comparative. Remove "more": "He is smarter than anyone else in class."
+
+=== 92
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+Fill in the blank with the correctly spelt word.
+
+His ________ mannerisms made him a target for ridicule.
+A: grotesque
+B: grotisque
+C: grottesque
+D: groteseque
+solution:
+The correct spelling is "grotesque" (g-r-o-t-e-s-q-u-e), meaning comically or repulsively ugly or distorted. The others misspell the middle: "grotisque", a double "t" in "grottesque", an extra "e" in "groteseque".
+
+=== 93
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: MODERATE
+answer: B
+stem:
+Select the most appropriate antonym of the given word. **Intransigent**
+A: Unyielding
+B: Flexible
+C: Dogmatic
+D: Obstinate
+solution:
+Intransigent means refusing to change one's views or to compromise. Its opposite is flexible, willing to adapt. Unyielding, dogmatic and obstinate are all synonyms.
+
+=== 94
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: A
+stem:
+Identify the **misspelt** word.
+A: Licencious
+B: Obsequious
+C: Countenance
+D: Vouchsafe
+solution:
+The correct spelling is "licentious" (with "t", from "licentia"), meaning sexually unrestrained, so "Licencious" is misspelt. Obsequious, countenance and vouchsafe are spelt correctly.
+
+=== 95
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+Spot the **correct spelling** of blood-vessel narrowing.
+A: Vasoconstriction
+B: Vasokonstruction
+C: Vasioconstriction
+D: Vasoconstriktian
+solution:
+The narrowing of blood vessels is "vasoconstriction": "vaso-" (vessel) plus "constriction". B uses "k" and "u", C adds an "i", and D uses "k" and "-tian".
+
+=== 96
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: MODERATE
+answer: D
+stem:
+Choose the correct **one-word substitute** for: 'Travelling from place to place for work.'
+A: Premedieval
+B: Wayfarer
+C: Sedentary
+D: Peripatetic
+solution:
+Peripatetic means travelling from place to place, especially working in various places for short periods (a peripatetic teacher). A wayfarer is a person who travels on foot, a noun naming a traveller rather than describing travelling for work. Sedentary is the opposite, and premedieval means before the Middle Ages.
+
+=== 97
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: HARD
+answer: A
+flawed: yes
+note: SSC's provisional key gives B, but "colophon" has no sense as part of an insect's antenna; the printer's colophon (a publisher's emblem) in A is the word's one real second meaning. Ours kept.
+notice: SSC's answer key gives option B, which we believe is wrong; the answer shown is ours, and the solution explains why.
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+The manuscript bore a **colophon** detailing the scribe’s name.
+A: The typesetter inserted a printer’s colophon on the final page.
+B: The insect’s antenna ended in a segmented colophon.
+C: The medieval colophon praised the patron.
+D: The librarian studied the Syriac colophon.
+solution:
+In the given sentence "colophon" is the inscription at the end of a manuscript giving details such as the scribe's name. A homonym is the same word with a different meaning. In A it is the printer's colophon, the publisher's emblem or logo, a different sense. C and D use the same sense as the given sentence (an end inscription praising a patron, a Syriac manuscript's colophon), and B is not a meaning of the word at all.
+
+=== 98
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: EASY
+answer: C
+stem:
+Choose the most suitable option to replace the highlighted part of the sentence:
+She ***sings good*** for her age.
+A: sings greatly
+B: sings nicely
+C: sings well
+D: sings better
+solution:
+"Sings" is a verb and needs an adverb; the adverb of "good" is "well": "She sings well for her age." "Greatly" means to a great extent, not skilfully, "nicely" is informal and weaker, and "better" is a comparative with nothing compared.
+
+=== 99
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: C
+stem:
+**A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.**
+He said, “What time does the train arrive?”
+A: He asked what time does the train arrive.
+B: He said what time the train had arrived.
+C: He asked what time the train arrived.
+D: He asked what time the train has arrived.
+solution:
+A question is reported with "asked", the question word "what time" is kept, the order becomes statement order (no "does"), and the present simple "arrives" moves back to the past simple "arrived": "He asked what time the train arrived." A keeps question order, B uses "said" and the past perfect, and D uses the present perfect.
+
+=== 100
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: A
+stem:
+**A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.**
+I said to her, “What are your plans for tomorrow?”
+A: I asked her what her plans for the next day were.
+B: I told her what were her plans for the next day.
+C: I asked her what are her plans for tomorrow.
+D: I asked her what her plans were for tomorrow.
+solution:
+"Said to" becomes "asked", "your" becomes "her", "are" moves back to "were" in statement order, and "tomorrow" becomes "the next day": "I asked her what her plans for the next day were." B uses "told" and question order, C keeps "are" and "tomorrow", and D keeps "tomorrow".
+

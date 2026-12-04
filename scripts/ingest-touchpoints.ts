@@ -1,0 +1,152 @@
+/**
+ * `npm run ingest:touchpoints -- --exam=<slug> [--with-private]` (PYQ_TOUCHPOINTS.md, 2026-12-02).
+ *
+ * Read-only. For one exam, reports the touchpoints that no daily prod-contract
+ * test watches and that an ingest or a correction leaves stale:
+ *   - sittings (source files) no published mock or paper carries
+ *   - homework plans behind the bank (the homework:coverage core)
+ *   - ebooks built before the exam's newest question
+ *   - years the question pages pilot leaves out
+ *   - blog articles and V's facts whose year ranges end before the newest sitting
+ *   - the commands this exam's other touchpoints need (matrices, twins, intros)
+ * `--with-private` counts committed-but-unpublished rows too, to see what a publish
+ * WILL leave stale before it happens.
+ *
+ * Triage, exits 0: a hit is a question to look at (a sitting can be held out of
+ * mocks on purpose). Run from the MAIN checkout (it reads .env.local there).
+ * Limits: questions carry no updated_at and no publish time, so a fix made in
+ * place, or a publish after an ebook build, is not seen by the ebook check.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { getExamBySlug } from "../src/lib/exam/examContext";
+import { QUESTION_PAGE_PILOT } from "../src/lib/questionPages/pilot";
+import { describeUnplanned, readPlanCoverage, readPlanFiles } from "./lib/homeworkCoverage";
+import { pilotYearsMissing, staleBuilds, staleYearRanges, textClaims, uncoveredSources } from "./lib/ingestTouchpoints";
+
+require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
+
+const PAGE = 1000;
+const CHUNK = 200;
+
+/** Guide matrices that are built from an exam's bank (CLAUDE.md commands). */
+const MATRICES: Record<string, string[]> = {
+  "mht-cet": ["mhtcet:matrix -- --check", "mhtcet:matrix -- --check --subject=Physics", "mhtcet:matrix -- --check --subject=Chemistry"],
+  cds: ["cds:matrix -- --check"],
+  "jee-mains": ["jee:matrix -- --check", "jee:matrix -- --check --subject=Chemistry", "jee:matrix -- --check --subject=Physics"],
+};
+
+async function pageAll<T>(fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await fetchPage(from, from + PAGE - 1);
+    if (error) throw new Error(error.message);
+    out.push(...(data ?? []));
+    if (!data || data.length < PAGE) return out;
+  }
+}
+
+type QRow = { id: string; source_file: string | null; pyq_year: number | null; created_at: string };
+
+async function main() {
+  const slug = process.argv.find((a) => a.startsWith("--exam="))?.split("=")[1];
+  const withPrivate = process.argv.includes("--with-private");
+  const exam = getExamBySlug(slug);
+  if (!exam || !slug) throw new Error("usage: ingest:touchpoints -- --exam=<slug> [--with-private]");
+  const client: SupabaseClient = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false },
+  });
+  const { data: examRow, error: eErr } = await client.from("exams").select("id").eq("name", exam.examName).maybeSingle();
+  if (eErr || !examRow) throw new Error(`exam row for ${exam.examName}: ${eErr?.message ?? "not found"}`);
+  const examId = examRow.id as string;
+
+  const rows = await pageAll<QRow>((a, b) => {
+    let q = client.from("questions").select("id,source_file,pyq_year,created_at").eq("exam_id", examId).eq("question_kind", "pyq");
+    if (!withPrivate) q = q.eq("visibility", "PUBLIC");
+    return q.order("id").range(a, b);
+  });
+  const latestChange = rows.reduce<string | null>((m, r) => (!m || r.created_at > m ? r.created_at : m), null);
+  const years = rows.map((r) => r.pyq_year).filter((y): y is number => typeof y === "number");
+  const newestYear = years.length ? Math.max(...years) : null;
+
+  console.log(`${exam.examName} (${slug}): ${rows.length} ${withPrivate ? "past-year rows, PRIVATE included" : "PUBLIC past-year rows"}`);
+  console.log(`newest question created ${latestChange?.slice(0, 10) ?? "-"}, newest sitting year ${newestYear ?? "-"}\n`);
+
+  // 1. Sittings no published mock or paper carries.
+  const covered = new Set<string>();
+  const mocks = await pageAll<{ questions: { questionId: string }[] }>((a, b) =>
+    client.from("mock_tests").select("questions").eq("exam_id", examId).eq("status", "published").order("id").range(a, b),
+  );
+  for (const m of mocks) for (const q of m.questions ?? []) covered.add(q.questionId);
+  const papers = await pageAll<{ id: string }>((a, b) =>
+    client.from("board_papers").select("id").eq("exam_id", examId).eq("published", true).order("id").range(a, b),
+  );
+  for (let i = 0; i < papers.length; i += CHUNK) {
+    const ids = papers.slice(i, i + CHUNK).map((p) => p.id);
+    const items = await pageAll<{ question_id: string }>((a, b) =>
+      client.from("board_paper_items").select("question_id").in("paper_id", ids).order("question_id").range(a, b),
+    );
+    for (const it of items) covered.add(it.question_id);
+  }
+  const unc = uncoveredSources(
+    rows.filter((r) => r.source_file).map((r) => ({ id: r.id, sourceFile: r.source_file as string })),
+    covered,
+  );
+  console.log(`MOCKS/PAPERS  ${mocks.length} published mocks, ${papers.length} published papers`);
+  if (unc.length === 0) console.log("  every sitting is carried");
+  for (const u of unc) console.log(`  not carried: ${u.sourceFile} (${u.missing} of ${u.total} rows in no mock or paper)`);
+
+  // 2. Homework plans behind the bank.
+  const plans = readPlanFiles().filter((p) => p.examName === exam.examName);
+  console.log(`\nHOMEWORK  ${plans.length} plan file(s)`);
+  for (const plan of plans) {
+    const c = await readPlanCoverage(client, plan);
+    if (c.unplanned.length) console.log(`  behind: ${c.slug}: ${describeUnplanned(c.unplanned)}  -> npm run homework:new -- ${c.slug}`);
+  }
+
+  // 3. Ebooks built before the newest question.
+  const { data: ebooks, error: bErr } = await client.from("ebooks").select("slug,built_at").eq("active", true).like("slug", `${slug}-%`);
+  if (bErr) throw new Error(bErr.message);
+  const stale = staleBuilds((ebooks ?? []).map((e) => ({ slug: e.slug as string, builtAt: e.built_at as string | null })), latestChange);
+  console.log(`\nEBOOKS  ${ebooks?.length ?? 0} live`);
+  for (const e of stale) console.log(`  built before the newest question: ${e.slug} (${e.builtAt?.slice(0, 10) ?? "never"}) -> npm run ebooks:build -- --book=${e.slug}`);
+
+  // 4. Question pages pilot.
+  const entry = QUESTION_PAGE_PILOT.find((p) => p.examSlug === slug);
+  const missing = pilotYearsMissing({ inPilot: !!entry, year: entry?.year ?? null }, years);
+  console.log(`\nQUESTION PAGES  ${entry ? `in the pilot (${entry.year ?? "every year"})` : "not in the pilot"}`);
+  if (missing.length) console.log(`  years the pilot leaves out: ${missing.join(", ")} (src/lib/questionPages/pilot.ts, owner's call)`);
+
+  // 5. Prose: blog articles and V's facts.
+  if (newestYear) {
+    const { data: arts, error: aErr } = await client.from("articles").select("slug,body").eq("exam_slug", slug).eq("status", "published");
+    if (aErr) throw new Error(aErr.message);
+    console.log(`\nBLOG  ${arts?.length ?? 0} published article(s) for this exam`);
+    for (const a of arts ?? []) {
+      const body = String(a.body ?? "");
+      const old = staleYearRanges(body, newestYear);
+      const counts = textClaims(body).counts.length;
+      if (old.length || counts) console.log(`  /blog/${a.slug}: ${counts} count(s)${old.length ? `, ranges ending before ${newestYear}: ${old.map((r) => r.text).join(", ")}` : ""}`);
+    }
+    const facts = readFileSync(join(__dirname, "..", "src", "lib", "chat", "facts.ts"), "utf8").split("\n");
+    const hits = facts
+      .map((line, i) => ({ line, n: i + 1 }))
+      .filter(({ line }) => line.includes(exam.examName) && (staleYearRanges(line, newestYear).length > 0 || /\b20[12]\d\b/.test(line)));
+    console.log(`\nV'S FACTS  ${hits.length} line(s) name this exam with a year (read each against ${newestYear})`);
+    for (const h of hits) console.log(`  src/lib/chat/facts.ts:${h.n}`);
+  }
+
+  // 6. Touchpoints with their own command.
+  console.log("\nRUN FOR THIS EXAM");
+  for (const m of MATRICES[slug] ?? []) console.log(`  npm run ${m}`);
+  console.log(`  npm run notes:intro -- ${slug}        (notes intro counts)`);
+  console.log(`  npm run guide:prose                    (guide counts)`);
+  console.log(`  npm run twins:pending                  (exam twins)`);
+  console.log("  docs: CLAUDE.md exam table, CORPUS.md, MOCKS.md, the lane README (PYQ_TOUCHPOINTS.md section 3)");
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

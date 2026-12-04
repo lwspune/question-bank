@@ -6,7 +6,7 @@ export const SSC_AI_POWERS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Cubes of x ± 1/x, sixth and eighth powers built from squares and cubes, and the product rule that gives fifth and seventh powers.",
   whyItMatters:
-    "30 questions in the bank, and all six HARD questions of the chapter sit on this page. They are long only in arithmetic: each higher power comes from two smaller ones by one product rule. Write the small values (x + 1/x, x² + 1/x², x³ + 1/x³) in a row first, and every higher power is a product of two of them.",
+    "33 questions in the bank, and all six HARD questions of the chapter sit on this page. They are long only in arithmetic: each higher power comes from two smaller ones by one product rule. Write the small values (x + 1/x, x² + 1/x², x³ + 1/x³) in a row first, and every higher power is a product of two of them.",
   concepts: [
     {
       kind: "formula" as const,

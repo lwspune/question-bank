@@ -1,9 +1,10 @@
 /**
- * npm run rooms:daily: pin the question of the day in the circle of every exam
- * students have, joined or not (migrations 0289, 0292; lib/rooms/dailyServer). DRY RUN by default: prints the plan. `--apply`
- * lives ONLY in .github/workflows/rooms-daily.yml (01:30 UTC = 07:00 IST), so
- * running this by hand never posts. A room already pinned today is skipped,
- * so a re-run is safe.
+ * npm run rooms:daily: post the slot's question in the circle of every exam
+ * students have, joined or not (migrations 0289, 0292, 0304; lib/rooms/dailyServer).
+ * Three slots a day: 07:00, 13:00 and 19:00 IST (lib/rooms/slots). DRY RUN by
+ * default: prints the plan. `--apply` lives ONLY in .github/workflows/rooms-daily.yml
+ * (one cron line per slot), so running this by hand never posts. A room that
+ * already has the slot's question is skipped, so a re-run is safe.
  */
 import { config } from "dotenv";
 config({ path: ".env.local" });
@@ -15,7 +16,8 @@ async function main() {
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false },
   });
-  const plan = await planDaily(db, new Date());
+  const now = new Date();
+  const plan = await planDaily(db, now);
   let failed = 0;
   for (const p of plan) {
     if (!p.questionId) {
@@ -28,7 +30,7 @@ async function main() {
     }
     try {
       await ensureRoom(db, p.slug);
-      const id = await pinDailyIfMissing(db, p.slug, p.questionId);
+      const id = await pinDailyIfMissing(db, p.slug, p.questionId, now);
       console.log(id == null ? `${p.slug}: skipped (pinned meanwhile)` : `${p.slug}: pinned ${p.questionId} (message ${id})`);
     } catch (e) {
       failed++;

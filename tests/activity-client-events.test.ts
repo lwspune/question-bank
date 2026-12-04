@@ -613,7 +613,8 @@ describe("parseClientEvent - the repeat line", () => {
     // close and full_page (2026-11-15): See all opens a panel on the page; did they come back or leave?
     for (const action of ["shown", "see_all", "close", "full_page"]) {
       // homework, board_top, notes_top (2026-11-16): the homework list's See all, which opens the same panel.
-      for (const from of ["card", "drill", "mock_review", "homework", "board_top", "notes_top"]) {
+      // room (2026-11-30): the line under an answered circle question.
+      for (const from of ["card", "drill", "mock_review", "homework", "board_top", "notes_top", "room"]) {
         expect(
           parseClientEvent({ kind: "surface_viewed", surface: "repeat_line", questionId: RQ, action, from }, "u1", NOW)
         ).toEqual({

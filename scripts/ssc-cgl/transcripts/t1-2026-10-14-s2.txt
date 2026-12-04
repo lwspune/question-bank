@@ -1,0 +1,1757 @@
+SSC CGL 2026 Tier I, 14 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Arithmetic Reasoning
+subtopic: Percentages and Interest
+difficulty: EASY
+answer: A
+stem:
+A sum triples in 8 years at simple interest. Find the rate per annum.
+A: 25%
+B: 33%
+C: 50%
+D: 15%
+solution:
+If the sum P triples, the amount is 3P, so the simple interest is 3P - P = 2P.
+
+Rate = \(\frac{2P \times 100}{P \times 8}\) = 25% per annum.
+
+Check: at 25% a year, 8 years give 200% interest, so the sum becomes 300% of itself, that is, it triples.
+
+=== 2
+chapter: Series
+subtopic: Difference Series
+difficulty: EASY
+answer: B
+stem:
+What is the next number in the series?
+
+2, 6, 12, 20, 30, ?
+A: 36
+B: 42
+C: 38
+D: 40
+solution:
+The differences are 4, 6, 8, 10, so the next difference is 12: 30 + 12 = 42.
+
+The terms are also \(1 \times 2, 2 \times 3, 3 \times 4, 4 \times 5, 5 \times 6\), so the next is \(6 \times 7 = 42\).
+
+=== 3
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: A
+stem:
+In a certain code language, "GRAPE" is written as "IUCSG." How will "APPLE" be written in the same code language?
+A: CSROG
+B: CRSOG
+C: GSROC
+D: GRSOC
+solution:
+The letters move forward by +2, +3, +2, +3, +2 in turn: G to I, R to U, A to C, P to S, E to G.
+
+APPLE: A + 2 = C, P + 3 = S, P + 2 = R, L + 3 = O, E + 2 = G, giving CSROG.
+
+=== 4
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: D
+stem:
+Direction: Study the statement and determine which of the given conclusions logically follows.
+
+Statement:
+The city administration expanded public Wi-Fi services after surveys indicated increasing digital service usage among commuters in transportation hubs.
+
+Conclusions:
+I. Every commuter uses digital services regularly.
+II. Public Wi-Fi services completely replace mobile internet networks.
+A: Only I follows
+B: Only II follows
+C: Both follow
+D: Neither follows
+solution:
+The surveys show that digital usage is increasing among commuters, not that every commuter uses digital services regularly, so I does not follow.
+
+Nothing in the statement says public Wi-Fi replaces mobile networks, let alone completely, so II does not follow either.
+
+=== 5
+chapter: Arithmetic Reasoning
+subtopic: Speed, Time and Work
+difficulty: EASY
+answer: B
+stem:
+A train 240 m long crosses another train 360 m long moving in the opposite direction in 12 seconds. If the speed of the first train is 54 km/h, what is the speed of the second train?
+A: 108 km/h
+B: 126 km/h
+C: 144 km/h
+D: 162 km/h
+solution:
+To cross each other the trains cover 240 + 360 = 600 m in 12 s, so the relative speed is 50 m/s = \(50 \times \frac{18}{5}\) = 180 km/h.
+
+Moving in opposite directions, the speeds add: second train = 180 - 54 = 126 km/h.
+
+Check: 54 km/h = 15 m/s and 126 km/h = 35 m/s; together 50 m/s, and 600 / 50 = 12 s.
+
+=== 6
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: MODERATE
+answer: D
+stem:
+Choose the option that perfectly matches the given address.
+
+Original Address:
+Residence Unit–IX/27The Eminence Royale, Phase–IIIMahatma Gandhi Rd. ExtensionPuducherry 605001India
+A: Residence Unit–IX/27The Eminenc Royale, Phase IIIMahatma Gandhi Rd. ExtensionPuducherry 605001India
+B: Residence Unit-IX/27The Eminence Royale, Phase–IIIMahatma Gandhi Rd,ExtensionPuducherry 605001India
+C: Residence Unit–IX/27The Eminence Royale. Phase–IIIMahatma Gandhi Rd. ExtensionPuducherry 605001India
+D: Residence Unit–IX/27The Eminence Royale, Phase–IIIMahatma Gandhi Rd. ExtensionPuducherry 605001India
+solution:
+Option D matches the original in every character.
+
+A spells "Eminenc" and drops the dash after "Phase". B has a short hyphen in "Unit-IX" and "Rd," in place of "Rd. ". C has a full stop after "Royale" in place of the comma.
+
+=== 7
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: D
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 4 | 3 | 5 |
+|---|---|---|
+| 6 | 7 | 2 |
+| 9 | 2 | 8 |
+| 50 | 11 | ? |
+A: 21
+B: 33
+C: 40
+D: 11
+solution:
+Down each column, the product of the second and third numbers minus the first gives the bottom number.
+
+Column 1: \(6 \times 9 - 4 = 50\). Column 2: \(7 \times 2 - 3 = 11\).
+
+Column 3: \(2 \times 8 - 5 = 11\).
+
+=== 8
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: EASY
+answer: A
+stem:
+If P \(\div\) Q means P is the father of Q; P * Q means P is the mother of Q; P + Q means P is the brother of Q; P - Q means P is the sister of Q, how is S related to T in the expression 'S + R \(\div\) V - T'?
+A: Paternal Uncle
+B: Brother
+C: Father
+D: Nephew
+solution:
+S + R: S is the brother of R. R \(\div\) V: R is the father of V. V - T: V is the sister of T.
+
+So R is the father of T too, and S, R's brother, is T's paternal uncle.
+
+=== 9
+chapter: Classification
+subtopic: Letter Classification
+difficulty: EASY
+answer: C
+stem:
+Which of the following centre code does not follow the pattern of "two uppercase letters followed by their reverse alphabetical order"?
+A: ABBA
+B: CDDC
+C: EFGF
+D: GHHG
+solution:
+ABBA, CDDC and GHHG are two consecutive letters followed by the same two letters reversed.
+
+EFGF would need to be EFFE; it has G in the third place, so it breaks the pattern.
+
+=== 10
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: A
+stem:
+During a team lunch, a colleague who is fasting for religious reasons politely declines food. Another team member makes repeated jokes about their choice, claiming they are "just teasing." What is the most professional and respectful way to handle this situation?
+A: Calmly remind the team that all individual religious practices and personal choices should be fully respected.
+B: Participate by laughing along with the jokes to keep the atmosphere light and comfortable for everyone.
+C: Choose to do absolutely nothing unless the colleague who is fasting specifically complains about the behavior.
+D: Advise the colleague who is fasting that they should simply ignore the jokes to avoid creating tension.
+solution:
+A calm reminder that religious practices and personal choices deserve respect stops the jokes without humiliating anyone.
+
+Laughing along (B) joins the disrespect, doing nothing (C) leaves the burden on the person being teased, and telling that person to ignore it (D) blames the wrong person.
+
+=== 11
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+**Choose the option which is exactly similar to:** 04-03-2026, 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+A: 04-03-2026, 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+B: 04-03-2026, 55-E, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+C: 04-03-2025, 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+D: 03-04-2026, 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+solution:
+Option A matches every character.
+
+B has 55-E for 55-C, C has the year 2025 for 2026, and D swaps the day and month (03-04 for 04-03).
+
+=== 12
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: MODERATE
+answer: C
+stem:
+What should come in place of question mark (?) in the following analogy?
+
+EJO : TYD :: INS : ?
+A: WCH
+B: XCG
+C: XCH
+D: XBH
+solution:
+Each letter moves 15 places forward, counting round from Z to A: E (5) + 15 = T (20), J (10) + 15 = Y (25), O (15) + 15 = 30, that is D (4).
+
+INS: I (9) + 15 = X (24), N (14) + 15 = 29, that is C (3), S (19) + 15 = 34, that is H (8). So the answer is XCH.
+
+=== 13
+chapter: Syllogism
+subtopic: Three-Statement Syllogism
+difficulty: MODERATE
+answer: A
+stem:
+In the given question, a few statements have been given followed by conclusions based on them. Consider the statements to be true and answer which of the given conclusions logically follow the statement.
+
+Statements
+1. All diamonds are gems.
+2. Some gems are synthetic.
+3. No synthetic material is biodegradable.
+
+Conclusions
+I. Some diamonds may be synthetic.
+II. No biodegradable material is a gem.
+III. Some gems are not biodegradable.
+IV. All diamonds are biodegradable.
+A: Only I and III follow
+B: Only II and III follow
+C: Only III follows
+D: Only I, II and III follow
+solution:
+I: nothing rules out the synthetic gems including some diamonds, so the possibility "some diamonds may be synthetic" follows.
+
+II: gems that are not synthetic may be biodegradable, so "no biodegradable material is a gem" is not certain. It does not follow.
+
+III: the gems that are synthetic cannot be biodegradable, so some gems are not biodegradable. It follows.
+
+IV: nothing says diamonds are biodegradable. It does not follow.
+
+So only I and III follow.
+
+=== 14
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: A
+stem:
+A teacher notices that one student is doing most of the work in a group project while other team members contribute very little. To demonstrate pedagogical leadership, encourage collaborative conflict resolution, and constructively understand the root cause of the unequal participation, what is the best action for the teacher to take?
+A: Facilitate a supportive discussion with the entire group to review task allocation and discover why contribution levels are unequal.
+B: Publicly humiliate the inactive students in front of the classroom to force them into working.
+C: Ignore the imbalance completely and assign the exact same grade to all members without any intervention.
+D: Expel the inactive students from the group immediately without checking if they faced technical or personal barriers.
+solution:
+The question asks for collaborative resolution and finding the root cause. A supportive group discussion on task allocation does both.
+
+Humiliation (B), ignoring the problem (C) and expelling students without asking why (D) find no cause and resolve nothing.
+
+=== 15
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: D
+stem:
+In the following question, one statement is given, followed by certain inferences. Consider the statement to be true even if it seems to contradict commonly known facts. Read the inferences carefully and decide which of them logically follow from the given statement.
+**Statement:**
+In recent months, sales figures for Panasonic television sets have increased noticeably across various urban and semi-urban markets. The company has reported a steady rise in demand due to improved features and competitive pricing.
+**Inferences:**
+I. The increase in Panasonic's television sales has led to a corresponding decrease in the sales of television sets of other companies.
+II. Earlier, Panasonic did not sell any television sets in the market.
+A: Only Inference I follows.
+B: Only Inference II follows.
+C: Both Inferences I and II follow.
+D: Neither Inference I nor Inference II follows.
+solution:
+The statement says nothing about other companies' sales; the market as a whole may have grown. So I does not follow.
+
+Sales "increased", which means Panasonic was already selling television sets earlier. II contradicts the statement.
+
+=== 16
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: D
+stem:
+Among the four given combinations, one has error. Identify it.
+
+(a) Dr. Raghavendra Rao Subramaniam, Flat No. Bc-1108, Prestige Tall Lakeside Habitat, Whitefield, Bengaluru – 560066
+(b) Dr. Raghavendra Rao Subramaniam, Flat No. Bc-1108, Prestige Tall Lakeside Habitat, Whitefield, Bengaluru – 560066
+(c) Dr. Raghavendra Rao Subramaniam, Flat No. Bc-1108, Prestige Tall Lakeside Habitat, Whitefield, Bengaluru – 560066
+(d) Dr. Raghavendra Rao Subramaniam, Flat No. Bc-1108, Prestige Tall Lakeside Habitate, Whitefield, Bengaluru – 560066
+A: a
+B: b
+C: c
+D: d
+solution:
+(a), (b) and (c) are identical. (d) spells "Habitate" where the others have "Habitat", so (d) has the error.
+
+=== 17
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+A project manager notices a growing interpersonal conflict between two key team members during a high-stakes project. One member is visibly frustrated and vocal, while the other has completely shut down and is withdrawing from team discussions.
+
+Which response by the project manager demonstrates the highest emotional intelligence (EI)?
+A: Ignore the tension entirely to let them naturally resolve the issue on their own.
+B: Reassign one team member immediately to eliminate the discomfort of workplace friction.
+C: Schedule private, separate one-on-one meetings to understand both perspectives before facilitating a resolution.
+D: Publicly side with the vocal team member because their frustration indicates higher engagement.
+solution:
+Emotional intelligence means recognising both people's feelings and dealing with them. Private one-on-one meetings let the frustrated member and the withdrawn member each be heard before a resolution is brokered.
+
+Ignoring it (A) lets it grow, reassigning (B) avoids the problem, and siding publicly with the louder member (D) ignores the quieter one.
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+Pollution levels are rising, affecting public health and increasing healthcare costs. What would you suggest to the government to mitigate this crisis?
+A: Increase taxes on industrial units.
+B: Adopt green energy technology solutions.
+C: Ban all private vehicle usage.
+D: Construct many more urban clinics.
+solution:
+Green energy technology cuts pollution at its source, which in turn eases the health burden and its costs.
+
+Taxing industry (A) does not by itself reduce emissions, a ban on all private vehicles (C) is extreme and impractical, and more clinics (D) treat the effects, not the cause.
+
+=== 19
+chapter: Classification
+subtopic: Number Classification
+difficulty: EASY
+answer: C
+stem:
+Which of the following rows/columns are connected/related with each other in some way?
+
+| Rows | Columns | | | | |
+|---|---|---|---|---|---|
+| | I | II | III | IV | V |
+| 1 | 3 | 27 | 6 | 9 | 10 |
+| 2 | 4 | 64 | 7 | 16 | 13 |
+| 3 | 5 | 125 | 9 | 25 | 15 |
+| 4 | 6 | 216 | 11 | 36 | 16 |
+| 5 | 7 | 343 | 13 | 49 | 18 |
+A: Columns I, III and V
+B: Columns I, III and IV
+C: Columns I, II and IV
+D: Columns I, IV and V
+solution:
+Column I holds 3, 4, 5, 6, 7. Column II holds their cubes (27, 64, 125, 216, 343) and Column IV their squares (9, 16, 25, 36, 49).
+
+Columns III and V follow no rule tied to Column I, so the related columns are I, II and IV.
+
+=== 20
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: MODERATE
+answer: D
+stem:
+In a certain code language, "FROZEN" is written as "FsOaEo". How will "MARKET" be written in the same code language?
+A: MbRlEv
+B: MbRlFu
+C: MbRkEu
+D: MbRlEu
+solution:
+FROZEN: the letters in odd places stay as they are (F, O, E), and the letters in even places move one place forward and become small letters: R to s, Z to a, N to o.
+
+MARKET: M stays, A to b, R stays, K to l, E stays, T to u, giving MbRlEu.
+
+=== 21
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: MODERATE
+answer: B
+stem:
+In a certain code language, "FINGER" is written as "FjNhEs" How will "GARDEN" be written in the same code language?
+A: GbReFo
+B: GbReEo
+C: GbRdEo
+D: GcReEo
+solution:
+FINGER: the letters in odd places stay (F, N, E), and the letters in even places move one place forward as small letters: I to j, G to h, R to s.
+
+GARDEN: G stays, A to b, R stays, D to e, E stays, N to o, giving GbReEo.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Direction:
+Select the best course of action.
+
+A company has a limited budget and must choose between upgrading cybersecurity systems or expanding customer service operations. Internal reports indicate moderate cybersecurity risks and growing customer complaints.
+A: Allocate all resources to customer service because complaints are immediately visible.
+B: Allocate all resources to cybersecurity because security risks can become severe.
+C: Assess the relative impact of both risks and distribute resources according to priority.
+D: Delay both initiatives until a larger budget becomes available.
+solution:
+Both problems are real, so the sound course is to weigh their relative impact and divide the budget by priority.
+
+Putting everything into one area (A, B) ignores the other risk, and delaying both (D) lets both get worse.
+
+=== 23
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+MOM, JSJ, GWG, DAD, ?
+A: AEA
+B: GDA
+C: CBC
+D: ACA
+solution:
+The first and last letters go back 3 each time: M, J, G, D, so next is A.
+
+The middle letter goes forward 4 each time, counting round from Z to A: O, S, W, A, so next is E.
+
+The next group is AEA.
+
+=== 24
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: C
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+To alleviate the severe shortage of parking spaces in the city centre, the municipal corporation plans to impose a heavy 'congestion surcharge' on all private vehicles entering the downtown area during peak hours.
+**Assumptions:**
+I. The current parking shortage is primarily driven by the excessive volume of private vehicles commuting to the city centre, rather than a lack of parking infrastructure.
+II. A significant percentage of commuters will choose alternative modes of transport or adjust their travel times to avoid paying the additional congestion surcharge.
+A: Only Assumption II is implicit
+B: Neither Assumption I nor II is implicit
+C: Both Assumptions I and II are implicit
+D: Only Assumption I is implicit
+solution:
+The corporation tackles the parking shortage by cutting the number of private vehicles, not by building parking. That choice only makes sense if it takes the shortage to be caused mainly by too many vehicles, so I is implicit.
+
+A surcharge can only reduce the vehicles if a good share of commuters respond to it by switching mode or changing their travel time, so II is implicit too.
+
+=== 25
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: A
+stem:
+Select the option that is related to the third word in the same way as the second word is related to the first word. (The words must be considered as meaningful English words and must not be related to each other based on the number of letters/number of consonants/vowels in the word.)
+
+Anemometer : Wind Speed :: Seismograph : ?
+A: Earthquake Vibrations
+B: Rainfall
+C: Ocean Currents
+D: Air Pressure
+solution:
+An anemometer measures wind speed; a seismograph records earthquake vibrations.
+
+Rainfall is measured by a rain gauge, and air pressure by a barometer.
+
+=== 26
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Budget, Fiscal Policy and Taxation
+difficulty: EASY
+answer: B
+stem:
+Which of the following ministries prepared the budget in India?
+A: Commerce and Industry
+B: Finance
+C: Planning
+D: Corporate affairs
+solution:
+The Union Budget (the Annual Financial Statement under Article 112) is prepared by the Budget Division of the Department of Economic Affairs in the Ministry of Finance, and the Finance Minister presents it in Parliament.
+
+=== 27
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Money, the RBI and Monetary Policy
+difficulty: EASY
+answer: C
+stem:
+In money supply, M3 refers to which of the following?
+A: M1 + savings deposits with post office savings banks
+B: M1 - savings deposits with post office savings banks
+C: M1 + net time deposits of banks
+D: M1 - net time deposits of banks
+solution:
+M3 (broad money) = M1 + net time deposits of banks. M1 + savings deposits with post office savings banks is M2, so A describes M2, not M3.
+
+=== 28
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: International Summits, Initiatives and Forums
+difficulty: EASY
+answer: B
+stem:
+What is a key element of the IMEC (India-Middle East-Europe Economic Corridor) infrastructure?
+A: Space elevators
+B: Pipelines
+C: Zeppelin routes
+D: Underground hyperloops
+solution:
+IMEC, announced at the G20 New Delhi summit in September 2023, links India to Europe through the Gulf by ship-to-rail routes, and its plan also includes pipelines (for clean hydrogen), electricity cables and digital data cables. The other options are not part of the plan.
+
+=== 29
+subject: Static GK
+chapter: Sports and Games
+subtopic: Sports Terms, Rules and Equipment
+difficulty: EASY
+answer: C
+stem:
+How many players are on a standard team in a game of Ultimate Frisbee?
+A: 5
+B: 6
+C: 7
+D: 8
+solution:
+A standard Ultimate (Ultimate Frisbee) game is played seven-a-side on the field.
+
+=== 30
+subject: Static GK
+chapter: Sports and Games
+subtopic: Olympic, Paralympic and Asian Games
+difficulty: MODERATE
+answer: B
+stem:
+In which Indian city did the 2016 South Asian Games' table tennis events primarily take place?
+A: Bhopal
+B: Guwahati
+C: Imphal
+D: Aizawl
+solution:
+The 12th South Asian Games (February 2016) were held in Guwahati (Assam) and Shillong (Meghalaya), and the table tennis events were held in Guwahati. Bhopal, Imphal and Aizawl were not host cities.
+
+=== 31
+subject: Static GK
+chapter: Sports and Games
+subtopic: Indian Sports Bodies, Trophies and Awards
+difficulty: EASY
+answer: B
+stem:
+Which organization, abbreviated as NADA, is responsible for monitoring and ensuring fair play in sports through anti-doping measures in India?
+A: National Athletic Drug Agency
+B: National Anti-Doping Agency
+C: National Association of Drug Analysis
+D: National Athlete Development Authority
+solution:
+NADA is the National Anti-Doping Agency, set up in 2005 and now a statutory body under the National Anti-Doping Act, 2022. It carries out dope testing and anti-doping education in India in line with the WADA Code.
+
+=== 32
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: EASY
+answer: A
+stem:
+Who is the 15th President of India?
+A: Droupadi Murmu
+B: Pranab Mukherjee
+C: Ram Nath Kovind
+D: Pratibha Patil
+solution:
+Droupadi Murmu took office on 25 July 2022 as the 15th President of India. Pratibha Patil was the 12th, Pranab Mukherjee the 13th and Ram Nath Kovind the 14th.
+
+=== 33
+subject: History
+chapter: Ancient India
+subtopic: Temple and Rock-Cut Architecture
+difficulty: EASY
+answer: B
+stem:
+Which among the following is NOT a feature of a stupa?
+A: Harmika
+B: Artha Mandapa
+C: Pradakshina Patha
+D: Torana
+solution:
+A stupa has the dome (anda), the harmika (railed platform on top), the pradakshina patha (circumambulation path) and the toranas (gateways). The ardha mandapa (here "Artha Mandapa") is the entrance porch of a Hindu temple, not part of a stupa.
+
+=== 34
+subject: Static GK
+chapter: Art and Culture
+subtopic: Hindustani and Carnatic Music
+difficulty: MODERATE
+answer: C
+stem:
+Which musical form from the Dhrupad tradition involves a slow improvisational introduction with emphasis on the 'alap,' followed by a rhythmic section with a fixed composition?
+A: Thumri
+B: Khyal
+C: Dhrupad
+D: Tappa
+solution:
+A Dhrupad performance opens with a long, slow alap (unmetered, with no words), followed by the fixed composition sung to the pakhawaj in a tala. Khyal, Thumri and Tappa are later, lighter forms, not the Dhrupad form itself.
+
+=== 35
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Rivers, Lakes and Water Resources
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following places does the Chenab river originate?
+A: Lahaul valley
+B: Near Rohtang Pass
+C: Near Manasarovar Lake
+D: Verinag
+solution:
+The Chenab is formed by the Chandra and the Bhaga, which rise near the Baralacha La and meet at Tandi in the Lahaul valley of Himachal Pradesh. The Beas rises near the Rohtang Pass, the Jhelum at Verinag, and the Sutlej, Indus and Brahmaputra near Manasarovar.
+
+=== 36
+subject: History
+chapter: Ancient India
+subtopic: Mahajanapadas, Magadha and Mauryan Empire
+difficulty: EASY
+answer: B
+stem:
+Which Mahajanapada was located at the modern location of Munger and Bhagalpur with its capital at Champa?
+A: The Vatsa Mahajanapada
+B: The Anga Mahajanapada
+C: The Magadh Mahajanapada
+D: The Kasi Mahajanapada
+solution:
+Anga covered the Munger and Bhagalpur districts of Bihar, with its capital at Champa. Vatsa's capital was Kaushambi, Magadha's Rajagriha (later Pataliputra) and Kasi's Varanasi.
+
+=== 37
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: EASY
+answer: C
+stem:
+Under Article 65 of the Constitution of India, who acts as President when a vacancy occurs due to death, resignation, or removal of the President?
+A: Prime Minister
+B: Chief Justice of India
+C: Vice-President
+D: Speaker of Lok Sabha
+solution:
+Article 65(1) says the Vice-President acts as President until a new President is elected (within six months). The Chief Justice of India acts only when both offices are vacant, under the President (Discharge of Functions) Act, 1969.
+
+=== 38
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Agriculture and the Green Revolution
+difficulty: EASY
+answer: C
+stem:
+Which crop is included in the Rabi season in Northern India?
+A: Cotton
+B: Bajra
+C: Gram
+D: Maize
+solution:
+Rabi crops are sown in winter (October to December) and harvested in spring: wheat, barley, gram, mustard and peas. Cotton, bajra and maize are kharif crops.
+
+=== 39
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Manufacturing Industries
+difficulty: EASY
+answer: C
+stem:
+Which of the following industries is an example of a Basic Industry?
+A: Toothpaste industry
+B: Soap industry
+C: Iron and steel industry
+D: Textiles and Apparel  industry
+solution:
+A basic (key) industry supplies its products as raw material to other industries. Iron and steel feeds engineering, construction, machinery and transport, so it is the classic basic industry. Toothpaste, soap and textiles make consumer goods.
+
+=== 40
+subject: Static GK
+chapter: Sports and Games
+subtopic: Indian Sports Bodies, Trophies and Awards
+difficulty: HARD
+answer: B
+stem:
+In which year did the National Games of India officially adopt its current name (shifting from "Indian Olympic Games")?
+A: 1924
+B: 1940
+C: 1947
+D: 1952
+solution:
+The games began as the Indian Olympic Games in 1924 and were renamed the National Games at the 1940 edition held in Bombay. 1924 is the year of the first edition, not of the renaming.
+
+=== 41
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Mountains, Plateaus and Plains of India
+difficulty: MODERATE
+answer: C
+stem:
+Which two geological zones are separated by the Main Central Thrust?
+A: Plains and Shiwaliks
+B: Greater Himalayas and Trans-Himalayas
+C: Greater and Lesser Himalayas
+D: Shiwaliks and Lesser Himalayas
+solution:
+The Main Central Thrust separates the Greater Himalaya (Himadri) from the Lesser Himalaya (Himachal). The Main Boundary Thrust separates the Lesser Himalaya from the Shiwaliks, and the Himalayan Frontal Thrust separates the Shiwaliks from the plains. The Trans-Himalaya is separated by the Indus-Tsangpo Suture Zone.
+
+=== 42
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: State Legislatures and Governors
+difficulty: EASY
+answer: A
+stem:
+A State Legislature in India is said to be bicameral when it consists of:
+A: Legislative Assembly and Legislative Council
+B: Governor and Council of Ministers
+C: High Court and Assembly
+D: Governor and Assembly
+solution:
+Bicameral means two Houses. Under Article 168 a state with a bicameral legislature has a Legislative Assembly (Vidhan Sabha) and a Legislative Council (Vidhan Parishad); the Governor is part of the legislature but is not a House.
+
+=== 43
+subject: Current Affairs
+chapter: Environment, Ecology and Energy
+subtopic: Ramsar Sites, Wetlands and Protected Areas
+difficulty: MODERATE
+answer: C
+stem:
+Consider the following statements about Chhari-Dhand wetland:
+1. It is located in the Kutch district of Gujarat and was designated as a Ramsar site in January 2026.
+2. The wetland is home to endangered species such as the Dalmatian Pelican, Oriental Darter, and Indian Skimmer
+Which of the statements given above is/are **correct**?
+A: Only 1
+B: Only 2
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Statement 1 is correct: Chhari-Dhand, between the Banni grasslands and the salt flats of Kutch, was added to India's Ramsar list on 31 January 2026 (with Patna Bird Sanctuary, Etah), becoming Gujarat's fifth Ramsar site and Kutch's first.
+
+Statement 2 is correct: the wetland hosts threatened waterbirds including the Dalmatian Pelican, Oriental Darter and Indian Skimmer.
+
+=== 44
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Making and Features of the Constitution
+difficulty: MODERATE
+answer: C
+stem:
+The term “constitution” originates from the Latin word constituere. What does constituere mean?
+A: To rule or govern
+B: To divide or separate
+C: To establish or set up
+D: To protect or defend
+solution:
+The Latin constituere means to establish, set up or found (con- "together" + statuere "to set up"). A constitution is the document that establishes a state's government.
+
+=== 45
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: B
+stem:
+What was the primary objective of token privatisation or disinvestment under the economic reforms of 1991?
+A: Expanding public ownership across industries
+B: Obtaining revenue to reduce budget deficits
+C: Increasing industrial licensing requirements nationally
+D: Promoting administrative control over prices
+solution:
+After 1991 the government sold small parts of the equity of public sector enterprises (token privatisation), and the proceeds were used mainly as revenue to reduce the fiscal (budget) deficit. Expanding public ownership, more licensing and price controls are the opposite of the 1991 reforms.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: B
+stem:
+In 1991, what was the primary aim of introducing liberalisation?
+A: Restricting more sectors of economy
+B: Opening up various sectors of economy
+C: Nationalising more industries
+D: Reducing foreign investment
+solution:
+Liberalisation in 1991 removed restrictions such as industrial licensing and opened various sectors of the economy to private and foreign investment. The other options describe more control, not liberalisation.
+
+=== 47
+subject: Geography
+chapter: World and Human Geography
+subtopic: Population and Settlements
+difficulty: EASY
+answer: C
+stem:
+The shift of a society from high mortality and high fertility rates to low mortality and low fertility rates is known as:
+A: Occupational mobility
+B: Rural urbanisation
+C: Demographic transition
+D: Population stagnation
+solution:
+The demographic transition theory describes a society moving from high birth and death rates (rural, pre-industrial) to low birth and death rates (urban, industrial).
+
+=== 48
+subject: History
+chapter: Ancient India
+subtopic: Ancient Indian Literature and Inscriptions
+difficulty: EASY
+answer: B
+stem:
+Which of the following best describes the principal subject matter of the Charaka Samhita?
+A: Surgery, anatomy, and surgical procedures
+B: Medicine, diagnosis, and internal medicine
+C: Astronomy, planetary studies, and celestial observations
+D: Warfare, military tactics, and strategic planning
+solution:
+The Charaka Samhita is the foundational Ayurvedic text on medicine: diagnosis, treatment and internal medicine (kayachikitsa). Surgery is the subject of the Sushruta Samhita, and astronomy of works such as Aryabhatiya.
+
+=== 49
+subject: Physics
+chapter: Oscillations and Waves
+subtopic: Simple Harmonic Motion and General Waves
+difficulty: MODERATE
+answer: C
+stem:
+A particle performs simple harmonic motion with amplitude A. When its displacement from the mean position is \(\frac{A}{2}\) what percentage of its total mechanical energy is kinetic energy?
+A: 25% of total
+B: 50% of total
+C: 75%  of total
+D: 100%  of total
+solution:
+Total energy \(E = \frac{1}{2}kA^2\) and potential energy \(U = \frac{1}{2}kx^2\).
+
+At \(x = \frac{A}{2}\): \(U = \frac{1}{2}k\frac{A^2}{4} = \frac{E}{4}\), so \(U\) is 25% of \(E\).
+
+Kinetic energy \(K = E - U = \frac{3E}{4}\), which is 75% of the total.
+
+=== 50
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: EASY
+answer: A
+stem:
+The Second Five-Year Plan was based on which economic model, and what was its primary objective?
+A: Mahalanobis model; Rapid industrialization
+B: Harrod–Domar model; Agricultural development
+C: Keynesian model; Demand management
+D: Classical model; Trade expansion
+solution:
+The Second Plan (1956-61) followed P. C. Mahalanobis's model and aimed at rapid industrialisation, with stress on heavy and basic industries. The Harrod-Domar model was the basis of the First Plan, which stressed agriculture.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: C
+stem:
+A right prism has base perimeter 18 cm and height 5 cm. Lateral surface area?
+A: 80 \(\text{cm}^2\)
+B: 85 \(\text{cm}^2\)
+C: 90 \(\text{cm}^2\)
+D: 95 \(\text{cm}^2\)
+solution:
+Lateral surface area of a right prism \(=\) base perimeter \(\times\) height \(= 18 \times 5 = 90\ \text{cm}^2\).
+
+Check: each lateral face is a rectangle of height 5 cm, and their widths add up to the perimeter 18 cm, so the faces total \(5 \times 18 = 90\ \text{cm}^2\).
+
+=== 52
+chapter: Mensuration 2D
+subtopic: Areas of Triangles
+difficulty: EASY
+answer: C
+stem:
+In a triangle, two sides measure 17 cm and 10 cm, and the included angle is \(30^\circ\). Find the area of the triangle.
+A: 55.5 \(\text{cm}^2\)
+B: 44.5 \(\text{cm}^2\)
+C: 42.5 \(\text{cm}^2\)
+D: 32.5 \(\text{cm}^2\)
+solution:
+Area \(= \frac{1}{2}ab\sin C = \frac{1}{2} \times 17 \times 10 \times \sin 30^\circ = 85 \times \frac{1}{2} = 42.5\ \text{cm}^2\).
+
+Check: the height on the 17 cm side is \(10 \sin 30^\circ = 5\) cm, so area \(= \frac{1}{2} \times 17 \times 5 = 42.5\ \text{cm}^2\).
+
+=== 53
+chapter: Mensuration 3D
+subtopic: Cylinders
+difficulty: EASY
+answer: B
+stem:
+Given a cylinder with a diameter of 14 cm (so radius = 7 cm) and a height of 5 cm, what is its total surface area?
+A: 748 \(\text{cm}^2\)
+B: 528 \(\text{cm}^2\)
+C: 616 \(\text{cm}^2\)
+D: 572 \(\text{cm}^2\)
+solution:
+TSA \(= 2\pi r(r + h) = 2 \times \frac{22}{7} \times 7 \times (7 + 5) = 44 \times 12 = 528\ \text{cm}^2\).
+
+Check: curved surface \(= 2 \times \frac{22}{7} \times 7 \times 5 = 220\), two ends \(= 2 \times \frac{22}{7} \times 49 = 308\); \(220 + 308 = 528\ \text{cm}^2\).
+
+=== 54
+chapter: Ratio, Proportion and Variation
+subtopic: Partnership
+difficulty: MODERATE
+answer: C
+stem:
+Business partners A and B have made an initial investment of ₹4,000 and ₹5,000, respectively. A increased his investment after four months by ₹1,000, while B decreased his investment after four months by ₹1,000. C joined after another four months with ₹6,000. Determine the ratio of profits to be shared amongst A, B, and C at the end of the year.
+A: 14 : 13 : 12
+B: 12 : 11 : 2
+C: 14 : 13 : 6
+D: 11 : 12 : 6
+solution:
+A: \(4000 \times 4 + 5000 \times 8 = 16000 + 40000 = 56000\).
+
+B: \(5000 \times 4 + 4000 \times 8 = 20000 + 32000 = 52000\).
+
+C joins at the end of month 8, so invests for 4 months: \(6000 \times 4 = 24000\).
+
+Ratio \(= 56000 : 52000 : 24000 = 14 : 13 : 6\).
+
+Check: \(14 \times 4000 = 56000\), \(13 \times 4000 = 52000\), \(6 \times 4000 = 24000\).
+
+=== 55
+chapter: Simple and Compound Interest
+subtopic: Doubling, Part Years and Instalments
+difficulty: MODERATE
+answer: B
+stem:
+Find the compound interest on ₹20,000 at 15% per annum for 2 years 4 months, compounded annually.
+A: ₹8072.50
+B: ₹7772.50
+C: ₹8772.50
+D: ₹7072.50
+solution:
+For 2 full years: \(20000 \times 1.15^2 = 20000 \times 1.3225 = 26450\).
+
+For the remaining 4 months (\(\frac{1}{3}\) year) the rate is \(\frac{15}{3} = 5\%\): \(26450 \times 1.05 = 27772.50\).
+
+CI \(= 27772.50 - 20000 = 7772.50\), that is ₹7772.50.
+
+Check year by year: interest \(3000\), then \(15\%\) of \(23000 = 3450\), then \(5\%\) of \(26450 = 1322.50\); total \(3000 + 3450 + 1322.50 = 7772.50\).
+
+=== 56
+chapter: Mensuration 2D
+subtopic: Inscribed and Circumscribed Figures
+difficulty: EASY
+answer: D
+stem:
+A circle having a radius of 7 cm. A regular hexagon is drawn inside it. Find the area of the hexagon.
+A: \(\frac{162\sqrt{3}}{12}\ \text{cm}^2\)
+B: \(\frac{117\sqrt{3}}{2}\ \text{cm}^2\)
+C: \(\frac{157\sqrt{13}}{2}\ \text{cm}^2\)
+D: \(\frac{147\sqrt{3}}{2}\ \text{cm}^2\)
+solution:
+A regular hexagon inscribed in a circle has side equal to the radius, 7 cm.
+
+Area \(= \frac{3\sqrt{3}}{2} a^2 = \frac{3\sqrt{3}}{2} \times 49 = \frac{147\sqrt{3}}{2}\ \text{cm}^2\).
+
+Check: the hexagon is 6 equilateral triangles of side 7, each \(\frac{\sqrt{3}}{4} \times 49\); \(6 \times \frac{49\sqrt{3}}{4} = \frac{147\sqrt{3}}{2}\).
+
+=== 57
+chapter: Averages
+subtopic: Parts of a Total
+difficulty: EASY
+answer: B
+stem:
+The average of 7 numbers is 30. If the average of the first three numbers is 25 and the average of the last three numbers is 35, what is the value of the fourth number?
+A: 40
+B: 30
+C: 50
+D: 60
+solution:
+Total of 7 numbers \(= 7 \times 30 = 210\).
+
+First three \(= 3 \times 25 = 75\); last three \(= 3 \times 35 = 105\).
+
+Fourth number \(= 210 - 75 - 105 = 30\).
+
+Check by deviations from 30: the first three are \(3 \times (-5) = -15\) and the last three \(3 \times 5 = +15\), which cancel, so the fourth sits at the mean, 30.
+
+=== 58
+chapter: Mensuration 2D
+subtopic: Circumference, Wheels and Rings
+difficulty: EASY
+answer: B
+stem:
+The diameter of a circular wheel is 84 cm. How far (in meters) will it travel in 100 revolutions? (Take \(\pi = \frac{22}{7}\))
+A: 234 m
+B: 264 m
+C: 214 m
+D: 254 m
+solution:
+Circumference \(= \pi d = \frac{22}{7} \times 84 = 264\) cm.
+
+In 100 revolutions: \(264 \times 100 = 26400\) cm \(= 264\) m.
+
+Check: \(84\) cm \(= 0.84\) m, and \(\frac{22}{7} \times 0.84 \times 100 = 22 \times 12 = 264\) m.
+
+=== 59
+chapter: Mensuration 3D
+subtopic: Cones
+difficulty: EASY
+answer: A
+stem:
+A cone has height 8 cm and volume \(96\pi\ \text{cm}^3\). Find its curved surface area.
+A: \(60\pi\ \text{cm}^2\)
+B: \(55\pi\ \text{cm}^2\)
+C: \(65\pi\ \text{cm}^2\)
+D: \(70\pi\ \text{cm}^2\)
+solution:
+\(\frac{1}{3}\pi r^2 \times 8 = 96\pi\), so \(r^2 = 36\) and \(r = 6\) cm.
+
+Slant height \(l = \sqrt{6^2 + 8^2} = 10\) cm.
+
+CSA \(= \pi r l = \pi \times 6 \times 10 = 60\pi\ \text{cm}^2\).
+
+Check: \(\frac{1}{3}\pi \times 36 \times 8 = 96\pi\), as given.
+
+=== 60
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: EASY
+answer: D
+stem:
+From a point exactly midway between two towers A and B, the angles of elevation of their tops are \(45^\circ\) and \(60^\circ\) respectively. Find the ratio of the height of A to that of B.
+A: \(\sqrt{3} : 1\)
+B: \(2 : \sqrt{3}\)
+C: \(\sqrt{3} : 2\)
+D: \(1 : \sqrt{3}\)
+solution:
+Let the point be at distance d from each tower.
+
+Height of A \(= d \tan 45^\circ = d\); height of B \(= d \tan 60^\circ = \sqrt{3}d\).
+
+Ratio \(= d : \sqrt{3}d = 1 : \sqrt{3}\).
+
+Check: the steeper angle (\(60^\circ\)) belongs to B at the same distance, so B must be the taller tower; only \(1 : \sqrt{3}\) makes A shorter by the factor \(\tan 60^\circ\).
+
+=== 61
+chapter: Circles
+subtopic: Tangents from an External Point
+difficulty: MODERATE
+answer: C
+stem:
+AB is a chord in a circle with center O, and C is a point on the minor arc AB between A and B. Tangents drawn at points A and B meet at point D. If \(\angle ACB = 116^\circ\), find \(\angle ADB\).
+A: \(65^\circ\)
+B: \(48^\circ\)
+C: \(52^\circ\)
+D: \(74^\circ\)
+solution:
+C is on the minor arc, so the angle subtended by AB at any point of the major arc is \(180^\circ - 116^\circ = 64^\circ\) (cyclic quadrilateral).
+
+Central angle \(\angle AOB = 2 \times 64^\circ = 128^\circ\).
+
+In quadrilateral OADB, \(\angle OAD = \angle OBD = 90^\circ\), so \(\angle ADB = 180^\circ - 128^\circ = 52^\circ\).
+
+Check: reflex \(\angle AOB = 360^\circ - 128^\circ = 232^\circ = 2 \times 116^\circ\), consistent with C on the minor arc.
+
+=== 62
+chapter: Trigonometric Ratios and Identities
+subtopic: Ratios in a Right Triangle
+difficulty: MODERATE
+answer: B
+stem:
+If \(\sqrt{13}\sin\theta = 2\), find the value of \(\frac{3\tan\theta + \sqrt{13}\sin\theta}{\sqrt{13}\cos\theta - 3\tan\theta}\).
+A: 6
+B: 4
+C: 3
+D: 2
+solution:
+\(\sin\theta = \frac{2}{\sqrt{13}}\), so \(\cos\theta = \frac{3}{\sqrt{13}}\) (sides 2, 3, \(\sqrt{13}\)) and \(\tan\theta = \frac{2}{3}\).
+
+Numerator \(= 3 \times \frac{2}{3} + \sqrt{13} \times \frac{2}{\sqrt{13}} = 2 + 2 = 4\).
+
+Denominator \(= \sqrt{13} \times \frac{3}{\sqrt{13}} - 3 \times \frac{2}{3} = 3 - 2 = 1\).
+
+Value \(= \frac{4}{1} = 4\).
+
+Check: \(\sin^2\theta + \cos^2\theta = \frac{4}{13} + \frac{9}{13} = 1\).
+
+=== 63
+chapter: Mensuration 3D
+subtopic: Melting, Recasting and Water
+difficulty: EASY
+answer: B
+stem:
+A spherical iron ball of radius 9 cm is melted and recast into a cone of base radius 6 cm. What is the height of the cone?
+A: 78 cm
+B: 81 cm
+C: 86 cm
+D: 92 cm
+solution:
+Volumes are equal: \(\frac{4}{3}\pi \times 9^3 = \frac{1}{3}\pi \times 6^2 \times h\).
+
+\(4 \times 729 = 36h\), so \(h = \frac{2916}{36} = 81\) cm.
+
+Check: \(\frac{1}{3} \times 36 \times 81 = 972\) and \(\frac{4}{3} \times 729 = 972\).
+
+=== 64
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: MODERATE
+answer: C
+stem:
+In triangle ABC, DE is parallel to BC, AD = x + 2, DB = 3x, AE = 4x + 1, EC = 7x. Find the value of x (x > 0).
+A: 4
+B: \(\frac{17}{5}\)
+C: \(\frac{11}{5}\)
+D: 5
+solution:
+By the basic proportionality theorem, \(\frac{AD}{DB} = \frac{AE}{EC}\): \(\frac{x + 2}{3x} = \frac{4x + 1}{7x}\).
+
+Since \(x > 0\), cancel x: \(7(x + 2) = 3(4x + 1)\), so \(7x + 14 = 12x + 3\) and \(x = \frac{11}{5}\).
+
+Check: AD \(= \frac{21}{5}\), DB \(= \frac{33}{5}\), ratio \(\frac{7}{11}\); AE \(= \frac{49}{5}\), EC \(= \frac{77}{5}\), ratio \(\frac{7}{11}\).
+
+=== 65
+chapter: Ratio, Proportion and Variation
+subtopic: Mixture Quantities and Replacement
+difficulty: MODERATE
+answer: B
+stem:
+A container holds a mixture of milk and water in the ratio 7:5. A worker draws off 24 liters of this mixture and refills the container with 24 liters of a pre-mixed blend of milk and water in a 1:1 ratio. If the final ratio of milk to water in the container becomes 17:13, what was the initial volume of the mixture (in liters.)?
+A: 108
+B: 120
+C: 144
+D: 180
+solution:
+Let the initial volume be V and \(k = \frac{V - 24}{12}\). After drawing off 24 litres, milk \(= 7k\) and water \(= 5k\).
+
+Adding 12 litres of each: \(\frac{7k + 12}{5k + 12} = \frac{17}{13}\), so \(91k + 156 = 85k + 204\), \(6k = 48\) and \(k = 8\).
+
+\(V = 12 \times 8 + 24 = 120\) litres.
+
+Check: 120 litres holds 70 milk and 50 water; drawing 24 removes 14 and 10, leaving 56 and 40; adding 12 and 12 gives 68 : 52 \(= 17 : 13\).
+
+=== 66
+chapter: Time and Work
+subtopic: Workers Joining and Leaving
+difficulty: MODERATE
+answer: A
+stem:
+X is 50% more efficient than Y, Z takes twice as much time as X and Y working together to complete a job. X, Y and Z start working together but after 4 days, Z leaves. The remaining work is completed by X and Y. If X alone can complete the entire job in 20 days, determine the total time taken to complete the work in the given scenario.
+A: 10 days
+B: 12 days
+C: 15 days
+D: 18 days
+solution:
+X takes 20 days; X is 1.5 times as efficient as Y, so Y takes 30 days.
+
+X and Y together: \(\frac{1}{20} + \frac{1}{30} = \frac{1}{12}\), i.e. 12 days. Z takes twice that, 24 days.
+
+All three: \(\frac{1}{12} + \frac{1}{24} = \frac{1}{8}\) a day; in 4 days they do \(\frac{4}{8} = \frac{1}{2}\).
+
+The other \(\frac{1}{2}\) by X and Y takes \(\frac{1}{2} \times 12 = 6\) days. Total \(= 4 + 6 = 10\) days.
+
+Check with 120 units: X 6, Y 4, Z 5 a day; 4 days \(\times 15 = 60\); the remaining 60 at 10 a day take 6 days.
+
+=== 67
+chapter: Trigonometric Ratios and Identities
+subtopic: Complementary and Allied Angles
+difficulty: EASY
+answer: D
+stem:
+Solve for acute \(\theta\): \(\cos 3\theta = \sin 2\theta\)
+A: \(45^\circ\)
+B: \(30^\circ\)
+C: \(22.5^\circ\)
+D: \(18^\circ\)
+solution:
+\(\sin 2\theta = \cos(90^\circ - 2\theta)\), so \(3\theta = 90^\circ - 2\theta\) and \(\theta = 18^\circ\).
+
+Check: \(\cos 54^\circ = \sin 36^\circ\), since \(54^\circ + 36^\circ = 90^\circ\). The others fail: at \(30^\circ\), \(\cos 90^\circ = 0 \ne \sin 60^\circ\).
+
+=== 68
+chapter: Trigonometric Ratios and Identities
+subtopic: Complementary and Allied Angles
+difficulty: EASY
+answer: B
+stem:
+Evaluate: \(\cos^2 10^\circ + \cos^2 20^\circ + \cos^2 30^\circ + \cos^2 40^\circ + \cos^2 50^\circ + \cos^2 60^\circ + \cos^2 70^\circ + \cos^2 80^\circ\)
+A: 3
+B: 4
+C: 5
+D: 2
+solution:
+\(\cos^2 80^\circ = \sin^2 10^\circ\), so \(\cos^2 10^\circ + \cos^2 80^\circ = 1\). Likewise the pairs (20, 70), (30, 60) and (40, 50) each give 1.
+
+Sum \(= 4 \times 1 = 4\).
+
+Check one pair: \(\cos^2 30^\circ + \cos^2 60^\circ = \frac{3}{4} + \frac{1}{4} = 1\).
+
+=== 69
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: A
+stem:
+Evaluate the following expression without direct calculation by using an appropriate algebraic identity:
+
+\(\frac{(3.75)^2 - (1.25)^2}{(3.75)^2 + 2(3.75)(1.25) + (1.25)^2}\)
+A: \(\frac{1}{2}\)
+B: \(\frac{1}{3}\)
+C: \(\frac{1}{4}\)
+D: \(\frac{1}{5}\)
+solution:
+With \(a = 3.75\), \(b = 1.25\): \(\frac{a^2 - b^2}{(a + b)^2} = \frac{(a - b)(a + b)}{(a + b)^2} = \frac{a - b}{a + b}\).
+
+\(= \frac{2.5}{5} = \frac{1}{2}\).
+
+Check: \(14.0625 - 1.5625 = 12.5\) and \((5)^2 = 25\); \(\frac{12.5}{25} = \frac{1}{2}\).
+
+=== 70
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: D
+stem:
+If m - n = 15 and mn = 26, find the value of \((m + n)^2\).
+A: 229
+B: 119
+C: 239
+D: 329
+solution:
+\((m + n)^2 = (m - n)^2 + 4mn = 225 + 104 = 329\).
+
+Check: \(m + n = \sqrt{329}\) and \(m - n = 15\) give \(mn = \frac{(m + n)^2 - (m - n)^2}{4} = \frac{329 - 225}{4} = 26\).
+
+=== 71
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: EASY
+answer: B
+stem:
+Simplify the following expression completely:
+
+\((2\sqrt{3} - \sqrt{2})(2\sqrt{3} + \sqrt{2})\)
+A: 14
+B: 10
+C: 12
+D: 4
+solution:
+\((a - b)(a + b) = a^2 - b^2 = (2\sqrt{3})^2 - (\sqrt{2})^2 = 12 - 2 = 10\).
+
+Check by expanding: \(12 + 2\sqrt{6} - 2\sqrt{6} - 2 = 10\).
+
+=== 72
+chapter: Surds, Indices and Simplification
+subtopic: Square Roots of Surds and Surd Equations
+difficulty: MODERATE
+answer: B
+stem:
+Simplify the following expression completely:
+
+\(\frac{\sqrt{10 + \sqrt{84}} + \sqrt{10 - \sqrt{84}}}{\sqrt{14 + \sqrt{96}} - \sqrt{14 - \sqrt{96}}}\)
+A: \(\frac{\sqrt{7}}{2}\)
+B: \(\frac{\sqrt{14}}{2}\)
+C: \(\frac{\sqrt{7}}{\sqrt{3}}\)
+D: \(\sqrt{(\frac{7}{3})}\)
+solution:
+\(10 + \sqrt{84} = 7 + 3 + 2\sqrt{21} = (\sqrt{7} + \sqrt{3})^2\), so the numerator is \((\sqrt{7} + \sqrt{3}) + (\sqrt{7} - \sqrt{3}) = 2\sqrt{7}\).
+
+\(14 + \sqrt{96} = 12 + 2 + 2\sqrt{24} = (\sqrt{12} + \sqrt{2})^2\), so the denominator is \((\sqrt{12} + \sqrt{2}) - (\sqrt{12} - \sqrt{2}) = 2\sqrt{2}\).
+
+Value \(= \frac{2\sqrt{7}}{2\sqrt{2}} = \frac{\sqrt{7}}{\sqrt{2}} = \frac{\sqrt{14}}{2}\).
+
+Check numerically: \(\sqrt{19.165} + \sqrt{0.835} \approx 4.378 + 0.914 = 5.292\); \(\sqrt{23.798} - \sqrt{4.202} \approx 4.878 - 2.050 = 2.828\); \(\frac{5.292}{2.828} \approx 1.871 = \frac{\sqrt{14}}{2}\).
+
+=== 73
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: MODERATE
+answer: C
+stem:
+A trader mixes two grades of dry fruits costing ₹600 per kg and ₹900 per kg, respectively. The resulting mixture is sold at ₹1000 per kg, yielding a profit of 25%. If the quantity of the costlier grade exceeds the quantity of the cheaper grade by 12 kg, find the total quantity of the mixture.
+A: 18 kg
+B: 24 kg
+C: 36 kg
+D: 48 kg
+solution:
+Cost price of the mixture \(= \frac{1000}{1.25} = 800\), that is ₹800 per kg.
+
+Alligation: cheaper : costlier \(= (900 - 800) : (800 - 600) = 1 : 2\).
+
+The difference of 1 part is 12 kg, so the total of 3 parts is 36 kg.
+
+Check: 12 kg at ₹600 \(= 7200\) and 24 kg at ₹900 \(= 21600\); \(\frac{28800}{36} = 800\), and \(800 \times 1.25 = 1000\).
+
+=== 74
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: A
+stem:
+If a straight line acts as a common tangent to two different circles, the perpendicular distance from the center of each circle to this line is equal to
+A: the radius of the respective circle
+B: the sum of the radii
+C: the difference of the radii
+D: half the sum of the radii
+solution:
+A tangent is perpendicular to the radius at the point of contact, so the perpendicular distance from a circle's centre to any of its tangents equals its radius.
+
+The common tangent touches each circle, so each centre is at a distance equal to its own radius. The sum and difference of the radii are distances between centres for touching circles, not distances to the tangent.
+
+=== 75
+chapter: Percentage, Profit and Loss
+subtopic: Percentage Word Problems
+difficulty: EASY
+answer: A
+stem:
+A test has 90 questions: 10 numerical, 35 reasoning and 45 general-awareness questions. A candidate answers 80%, 60% and 60% of the respective sections correctly. With no negative marking, at least 70% of all questions must be correct to qualify. What is the minimum number of additional wrong answers that must be corrected?
+A: 7
+B: 6
+C: 8
+D: 9
+solution:
+Correct now: \(80\%\) of 10 \(= 8\), \(60\%\) of 35 \(= 21\), \(60\%\) of 45 \(= 27\); total \(= 56\).
+
+Needed: \(70\%\) of 90 \(= 63\). Additional \(= 63 - 56 = 7\).
+
+Check: \(\frac{56}{90} \approx 62.2\%\) falls short, \(\frac{62}{90} \approx 68.9\%\) still short, \(\frac{63}{90} = 70\%\) qualifies.
+
+=== 76
+chapter: Cloze Test
+subtopic: Grammar of the Blank
+difficulty: EASY
+answer: B
+context:
+In the following question, a sentence with a blank is given, followed by five words labeled (1), (2), (3), (4), and (5).
+Choose the word that fills the blank appropriately in the context of the passage.
+
+The rapid proliferation of artificial intelligence (AI) technologies **(1)** _____ profound ethical quandaries, necessitating an urgent reevaluation of longstanding moral frameworks. While AI has demonstrably enhanced efficiency across industries, its deployment **(2)** _____ contentious debates surrounding privacy, accountability, and autonomy. One critical concern is the opacity of algorithmic decision-making, wherein even developers may be unable to fully elucidate how outcomes are generated.
+
+This phenomenon, often termed the "black box" problem, undermines **(3) transparency**, a principle integral to ethical governance. Moreover, AI systems trained on biased datasets risk perpetuating and even exacerbating systemic inequalities.
+Compounding these challenges is the issue of agency: when machines perform autonomous actions, determining liability **(4)** _____ complex and ambiguous. Beyond technical considerations, the ethical dilemmas posed by AI interrogate deeper philosophical questions about what it means to be human, to choose freely, and to coexist responsibly with non-human intelligences.
+
+Thus, a multidisciplinary approach, encompassing philosophy, computer science, law, and sociology, is imperative to ensure that technological advancement remains **(5) benign** in its societal impact. Unless proactive governance mechanisms are implemented, humanity risks ceding essential elements of moral agency to entities whose operations it neither fully understands nor adequately controls.
+stem:
+Choose correct tense.**(1)**
+A: have posed
+B: poses
+C: posed
+D: had posed
+solution:
+The subject is "The rapid proliferation", which is singular (the "of" phrase does not change it), and the passage describes a present situation ("necessitating an urgent reevaluation", "has demonstrably enhanced", "undermines"). So the simple present singular "poses" fits. "Have posed" is plural, while "posed" and "had posed" put the problem in the past.
+
+=== 77
+chapter: Cloze Test
+subtopic: Grammar of the Blank
+difficulty: EASY
+answer: A
+context_from: 76
+stem:
+Choose correct subject-verb agreement.**(2)**
+A: is sparking
+B: are sparking
+C: sparked
+D: sparking
+solution:
+The subject "its deployment" is singular and the sentence speaks of what is happening now, so the singular present continuous "is sparking" is correct. "Are sparking" is plural, "sparked" breaks the present time of the passage, and "sparking" alone has no helping verb, leaving the clause without a finite verb.
+
+=== 78
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+In this context, 'transparency' most nearly refers to: **(3)**
+A: Maintaining secrecy
+B: Complete openness and clarity
+C: Computational complexity
+D: Unpredictable variability
+solution:
+The "black box" problem is that even developers cannot explain how outcomes are generated; this undermines transparency, the openness and clarity about how decisions are made. Secrecy is the opposite, and complexity or variability are causes of the problem, not the meaning of the word.
+
+=== 79
+chapter: Cloze Test
+subtopic: Grammar of the Blank
+difficulty: MODERATE
+answer: D
+blind: C
+note: judgement item: the simple present "becomes" (our blind answer) and the present perfect "has become" both fit; SSC's key reads the sentence as a change that has come about. The bank carries SSC's answer
+context_from: 76
+stem:
+Choose correct verb form.**(4)**
+A: become
+B: becoming
+C: becomes
+D: has become
+solution:
+The subject is the gerund phrase "determining liability", which takes a singular verb, so "become" (plural) is out, and "becoming" is not a finite verb. The passage describes how the rise of AI has changed things, so the present perfect fits: "determining liability has become complex and ambiguous", a state that has come about and holds now.
+
+=== 80
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+The word 'benign' most nearly means: **(5)**
+A: Harmful and destructive
+B: Beneficial and gentle
+C: Overly complex
+D: Artificially constructed
+solution:
+Benign means kind, gentle and not harmful; the passage wants technology to remain beneficial in its societal impact. "Harmful and destructive" is the opposite (malign), and the other two have nothing to do with the word.
+
+=== 81
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Complete the following sentence in indirect speech with the correct option.
+
+Kavyana said, "I am thirsty."
+
+Kavyana said that she ___ thirsty.
+A: is
+B: was
+C: had been
+D: will be
+solution:
+The reporting verb "said" is in the past, so the simple present "am" moves back to the simple past "was": Kavyana said that she was thirsty. "Had been" is the shift for a past or present perfect verb, and "is" and "will be" ignore the change of tense.
+
+=== 82
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Choose the correct option to complete the sentence in indirect speech.
+
+He said, “Have you ever been to the Marshall Islands?”
+
+He asked me if I ___ ever been to the Marshall Islands.
+A: have
+B: had
+C: was
+D: would
+solution:
+With a past reporting verb, the present perfect "have been" becomes the past perfect "had been": He asked me if I had ever been to the Marshall Islands. "Have" keeps the direct tense, and "was been" and "would been" are not English.
+
+=== 83
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+blind: C
+note: judgement item: our blind answer kept "asked me" in the reporting clause; SSC's key takes the standard direct-speech reporting verb "said" with the question restored to the present. The bank carries SSC's answer
+stem:
+Choose the correct direct speech transformation of the sentence.
+
+Darci asked me if my father was at the office.
+A: Darci said, "Was your father at the office?"
+B: Darci said, "Is your father at the office?"
+C: Darci asked me, "Is your father at the office?"
+D: Darci asked me, "Was your father at the office?"
+solution:
+In indirect speech "was" is the past form of the original present "is" (the tense moved back because of the past reporting verb), so the direct question is "Is your father at the office?". In direct speech the reporting verb goes back to "said": Darci said, "Is your father at the office?". A and D keep the backshifted "was", and C keeps the indirect-speech verb "asked me".
+
+=== 84
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: EASY
+answer: B
+stem:
+Complete the collocation by choosing a suitable word to fill in the blank.
+
+Many professionals find it difficult to ______ a balance between work and personal life.
+A: keep
+B: strike
+C: set
+D: form
+solution:
+The fixed collocation is "strike a balance", meaning to find a fair middle point between two things. "Keep a balance" is used for steadiness or accounts, not for reaching a compromise between two demands, and "set" and "form" do not go with "a balance".
+
+=== 85
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: EASY
+answer: A
+stem:
+Choose the correct idiom for the word highlighted in bold.
+
+This is so simple that even **a man in the street** can understand it.
+A: A common or ordinary person
+B: A homeless person
+C: A wealthy businessman
+D: A police officer
+solution:
+"The man in the street" means an ordinary person with no special knowledge; the sentence says the matter is so simple that even an ordinary person can understand it. The idiom has nothing to do with homelessness, wealth or the police.
+
+=== 86
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: MODERATE
+answer: A
+stem:
+Fill in the blank with an appropriate phrasal verb.
+
+The committee agreed to ______ the lesser clauses to prevent unnecessary complications.
+A: pare down
+B: pluck out
+C: plow through
+D: peel back
+solution:
+To pare down is to cut back or reduce something by trimming the less important parts, which is what a committee does with the lesser clauses of a draft to avoid complications. "Plow through" means to work through something laboriously, "peel back" means to remove a layer, and "pluck out" means to pull out physically (a hair, a feather); none is the usual verb for trimming clauses.
+
+=== 87
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: D
+stem:
+Identify the word in this sentence that contains an error.
+
+This information is irrelevant with our current topic.
+A: current
+B: irrelevant
+C: topic
+D: with
+solution:
+"Irrelevant" (like "relevant") takes the preposition "to": This information is irrelevant to our current topic. So "with" is the wrong word.
+
+=== 88
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: D
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. This groundbreaking finding has led archaeologists to reconsider the role of religious practices in shaping early human societies.
+2. Recent excavations at Göbekli Tepe in Turkey have challenged conventional theories about the development of civilization.
+3. The discovery of massive, intricately carved stone pillars suggests that organized religion may have preceded the advent of agriculture.
+4. Previously, scholars believed that settled farming communities were necessary for the rise of large-scale social structures.
+5. The site, dating back over 11,000 years, predates Stonehenge and the Egyptian pyramids by several millennia.
+A: 1-3-2-4-5
+B: 3-4-5-2-1
+C: 3-2-4-1-5
+D: 2-4-3-5-1
+solution:
+Sentence 2 introduces Göbekli Tepe and says it challenged conventional theories; 4 states the old theory ("Previously, scholars believed"); 3 gives the discovery that overturns it; 5 adds the site's great age; and 1 closes with the effect of "This groundbreaking finding": 2-4-3-5-1.
+
+=== 89
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: B
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+The recent excavation
+P. shedding light on lost civilizations
+Q. dating back over two thousand years
+R. with unique linguistic patterns
+S. unearthed inscriptions and artifacts
+A: QRSP
+B: SPRQ
+C: PSQR
+D: QSPR
+solution:
+"The recent excavation" needs its verb next: "unearthed inscriptions and artifacts" (S). "Shedding light on lost civilizations" (P) describes the finds, "with unique linguistic patterns" (R) describes those civilizations, and "dating back over two thousand years" (Q) closes the sentence: The recent excavation unearthed inscriptions and artifacts shedding light on lost civilizations with unique linguistic patterns dating back over two thousand years. SPRQ. Options starting with Q would make the "recent" excavation itself two thousand years old, which contradicts "recent".
+
+=== 90
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: B
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. It relies on measuring the decay of carbon-14, a radioactive isotope found in organic materials.
+2. Carbon dating is a scientific method used to determine the age of ancient artifacts.
+3. Despite its accuracy, carbon dating has limitations when applied to very old or non-organic materials.
+4. Archaeologists use this technique to estimate the age of fossils, tools, and historical objects.
+A: 1-3-2-4
+B: 2-1-4-3
+C: 3-1-2-4
+D: 4-2-1-3
+solution:
+Sentence 2 defines carbon dating; 1 explains how "It" works; 4 says who uses "this technique"; and 3 closes with its limitations ("Despite its accuracy"): 2-1-4-3.
+
+=== 91
+chapter: Idioms and Phrases
+subtopic: Idioms: Speech and Opinion
+difficulty: MODERATE
+answer: C
+stem:
+Choose the correct meaning of idiom:
+**Hung on his lips**
+A: Argued relentlessly
+B: Was emotionally unstable
+C: Listened with deep admiration
+D: Spoke in riddles
+solution:
+To hang on someone's lips (or words) is to listen to them eagerly and with great attention, usually out of admiration. It describes listening, so arguing, instability and speaking in riddles do not fit.
+
+=== 92
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: MODERATE
+answer: B
+stem:
+Select the most appropriate synonym of the given word: **OBFUSCATE**
+A: Explain
+B: Confuse
+C: Clarify
+D: Simplify
+solution:
+To obfuscate is to make something unclear or hard to understand, that is, to confuse. Explain, clarify and simplify all mean the opposite.
+
+=== 93
+chapter: Spotting Errors
+subtopic: Tenses and Verb Forms
+difficulty: MODERATE
+answer: B
+stem:
+**Find the part of the sentence that contains an error:**
+The management had the interns (1)/ to submit their reports (2)/ before the review committee (3)/ arrived for evaluation. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+The causative "have someone do something" takes the bare infinitive, without "to": The management had the interns submit their reports before the review committee arrived for evaluation. So the error is "to submit" in part (2).
+
+=== 94
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: C
+stem:
+**Change the following from active to passive:**
+The teacher had been praising the student.
+A: The student had been praising by the teacher.
+B: The student has been being praised by the teacher.
+C: The student had been being praised by the teacher.
+D: The student was being praised by the teacher.
+solution:
+The active verb is past perfect continuous, "had been praising". Its passive keeps the tense and adds "being" + past participle: "had been being praised". So: The student had been being praised by the teacher. A lacks the passive participle, B changes the tense to present perfect, and D to past continuous.
+
+=== 95
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: D
+stem:
+**Change the following from active to passive:**
+The company will refund the money.
+A: The money is refunded by the company.
+B: The money will be being refunded by the company.
+C: The money will have been refunded by the company.
+D: The money will be refunded by the company.
+solution:
+Simple future active "will refund" becomes "will be" + past participle in the passive: The money will be refunded by the company. A is present tense, B is future continuous, and C is future perfect.
+
+=== 96
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: MODERATE
+answer: A
+flawed: yes
+note: No option is in the active voice; A ("It is assumed that...") is still passive, only the impersonal form of the same sentence. A truly active version would need an agent, such as "People assume that the manager had prior knowledge of the breach." A is the only option that keeps the meaning, so it is the intended answer.
+notice: None of the options is in the active voice; A is the impersonal form of the same passive. The answer shown follows SSC's answer key, the closest of the four.
+stem:
+**Convert the sentence provided below from its passive voice structure to an active voice structure:**
+The manager is assumed to have had prior knowledge of the breach.
+A: It is assumed that the manager knew about the breach.
+B: The breach assumed the manager knew it.
+C: Prior knowledge of the breach is assumed for the manager.
+D: The manager assumes knowledge about the breach.
+solution:
+The sentence says that someone (unnamed) assumes the manager already knew about the breach. A keeps exactly that meaning, with "to have had prior knowledge" turned into the clause "that the manager knew about the breach". B makes the breach do the assuming, C keeps a passive and garbles the meaning, and D makes the manager the one who assumes. Note that A is itself the impersonal passive form ("It is assumed that..."); a strictly active version, "People assume that the manager had prior knowledge of the breach", is not among the options.
+
+=== 97
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: B
+stem:
+**Convert the sentence provided below from its passive voice structure to an active voice structure:**
+Was the new protocol being tested when the issue was reported?
+A: Was the issue reporting the new protocol while it was tested?
+B: Was someone testing the new protocol when the issue was reported?
+C: Did the issue test the protocol during reporting?
+D: Was testing done on the issue because of the new protocol?
+solution:
+"Was the new protocol being tested" is a past continuous passive question with no agent, so the active supplies one: "Was someone testing the new protocol...?" The time clause "when the issue was reported" is kept. The other options make the issue the doer or change the meaning.
+
+=== 98
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: A
+flawed: yes
+note: The highlighted part includes "is" ("is capable to do"), but no option keeps "is", so every option leaves the sentence without its verb ("He capable of doing the task"). A gives the right preposition and verb form and is the intended answer.
+notice: Every option drops the verb "is" from the highlighted part, so none fits the sentence exactly. The answer shown follows SSC's answer key, which corrects the preposition.
+stem:
+Choose the most suitable option to replace the highlighted part of the sentence:
+He ***is capable to do*** the task.
+A: capable of doing
+B: capable for doing
+C: capable in doing
+D: capable at doing
+solution:
+"Capable" takes "of" followed by a gerund: He is capable of doing the task. "Capable to do", "capable for", "capable in" and "capable at" are all wrong. Since the highlighted part includes "is" and the options drop it, the corrected sentence needs "is" kept: "He is capable of doing the task."
+
+=== 99
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: B
+stem:
+**A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.**
+He said that if it were not raining, they would go out.
+A: “If it was not raining, we would go out,” he said.
+B: “If it were not raining, we would go out,” he said.
+C: “If it didn’t rain, we would go out,” he said.
+D: “If it were raining, we won’t go out,” said he.
+solution:
+An unreal (second) conditional keeps its tenses when reported, so the direct speech uses the same "if it were not raining, ... would go out", with "they" turning back into "we": "If it were not raining, we would go out," he said. A uses the informal "was" in place of the subjunctive "were", C changes the continuous "were not raining" to "didn't rain", and D reverses the meaning and mixes tenses.
+
+=== 100
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: D
+stem:
+**In the following question, the first and last parts of the sentence (1 and 6) are given. The rest of the sentence is split into four parts and named P, Q, R, and S. These four parts are not given in their proper order. Read the sentence and find out which of the four combinations is correct.**
+
+**1. Moisturisers for the face**
+P. as oily ones may block
+Q. in greater concentration on the face
+R. the oil glands found
+S. should be chosen carefully
+**6. and cause pimple/acne to break out.**
+A: RSQP
+B: PQRS
+C: SRPQ
+D: SPRQ
+solution:
+The subject "Moisturisers for the face" needs its verb: "should be chosen carefully" (S). The reason follows, "as oily ones may block" (P), whose object is "the oil glands found" (R), placed "in greater concentration on the face" (Q), then the ending "and cause pimple/acne to break out": Moisturisers for the face should be chosen carefully as oily ones may block the oil glands found in greater concentration on the face and cause pimple/acne to break out. SPRQ.
+

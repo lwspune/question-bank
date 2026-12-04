@@ -1,0 +1,1694 @@
+SSC CGL 2026 Tier I, 7 October 2026, Shift 1. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+Choose the address that is the same as the one given below.
+
+C-12, Ashok Vihar,New Delhi,Delhi - 110052
+A: C-12, Ashok Vihar, New Delhi, Delhi - 110052
+B: C-12, Ashok Vihar, New Delhi, Delhi - 110051
+C: C-12, Ashok Vihar, New Delhi, Delhi - 111052
+D: C-12, Ashok Vihar, New Delhi, Delhi - 110002
+solution:
+The house number, locality, city and state are the same in every option, so compare the pin code: 110052.
+
+B has 110051, C has 111052 and D has 110002. Only A has 110052.
+
+=== 2
+chapter: Order, Ranking and Arrangement
+subtopic: Scheduling and Puzzles
+difficulty: EASY
+answer: D
+stem:
+The seminar in Nagpur happened 1 day before Bhopal. Raipur's seminar was 2 days after Nagpur, and Jabalpur had its seminar 1 day before Raipur. If Bhopal's seminar was on \(15^{th}\) July, when was Jabalpur's?
+A: \(12^{th}\) July
+B: \(13^{th}\) July
+C: \(14^{th}\) July
+D: \(15^{th}\) July
+solution:
+Bhopal was on 15 July, so Nagpur was on 14 July.
+
+Raipur was 2 days after Nagpur: 16 July. Jabalpur was 1 day before Raipur: 15 July.
+
+=== 3
+chapter: Mathematical Operations
+subtopic: Hidden Operation Rules
+difficulty: EASY
+answer: A
+stem:
+If 12 @ 4 = 3, 18 @ 6 = 3, then 20 @ 5 = ?
+A: 4
+B: 3
+C: 5
+D: 2
+solution:
+Here @ means division: \(12 \div 4 = 3\) and \(18 \div 6 = 3\).
+
+So \(20 \div 5 = 4\).
+
+=== 4
+chapter: Analogy
+subtopic: Square and Cube Rules
+difficulty: MODERATE
+answer: D
+stem:
+If 111 \(\rightarrow\) 1367631, 112 \(\rightarrow\) 1404928, then 113 \(\rightarrow\) ?
+A: 1436812
+B: 1445000
+C: 1435100
+D: 1442897
+solution:
+Each number maps to its cube: \(111^3 = 1367631\) and \(112^3 = 1404928\).
+
+So \(113^3 = 113^2 \times 113 = 12769 \times 113 = 1442897\).
+
+Check: the last digit of \(3^3 = 27\) is 7, and only D ends in 7.
+
+=== 5
+chapter: Analogy
+subtopic: Square and Cube Rules
+difficulty: EASY
+answer: B
+stem:
+Consider the following analogy:
+If (15:225::12:144), then which of the following completes the analogy 18 : ?
+A: 306
+B: 324
+C: 361
+D: 289
+solution:
+Each number is paired with its square: \(15^2 = 225\) and \(12^2 = 144\).
+
+So \(18^2 = 324\).
+
+=== 6
+chapter: Arithmetic Reasoning
+subtopic: Ratio and Mixtures
+difficulty: EASY
+answer: B
+stem:
+A 40-liter mixture contains milk and water in the ratio 7:1. How much water must be added to make the ratio 3:1?
+A: 5 liters
+B: 6.67 liters
+C: 8 liters
+D: 10 liters
+solution:
+Milk = \(\frac{7}{8} \times 40 = 35\) liters and water = 5 liters.
+
+For milk : water = 3 : 1 the water must be \(\frac{35}{3} \approx 11.67\) liters.
+
+Water to add = 11.67 - 5 = 6.67 liters.
+
+Check: \(35 : 11.67 = 3 : 1\).
+
+=== 7
+chapter: Classification
+subtopic: Number Classification
+difficulty: EASY
+answer: B
+stem:
+Choose the group in which all numbers belong to the same category:
+A: 4, 9, 27, 49
+B: 11, 13, 17, 19
+C: 8, 27, 64,81
+D: 2, 3, 5, 9
+solution:
+11, 13, 17 and 19 are all prime numbers.
+
+In A, 27 is a cube among squares. In C, 81 is not a cube. In D, 9 is not prime.
+
+=== 8
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: A
+stem:
+**Instruction:** Identify the judgements that must hold for the statement to be valid, then choose the correct option.
+**Statement:** The government has announced a massive digitalization program aimed at providing all public services through online platforms to reduce bureaucracy and improve accessibility.
+**Judgements:**
+1. Digitalization will make public services more efficient, accessible, and transparent, improving citizen satisfaction.
+2. A rapid shift to digital platforms could exclude those without internet access or digital literacy, disproportionately affecting rural or economically disadvantaged populations.
+A: Only judgement 1 follows
+B: Only judgement 2 follows
+C: Both 1 and 2 follow
+D: Neither 1 nor 2 follows
+solution:
+The program is launched to reduce bureaucracy and improve accessibility, so it rests on the belief that moving services online will make them more efficient and accessible. Judgement 1 must hold.
+
+Judgement 2 is a possible drawback of the program, not something the statement needs to be valid. So only judgement 1 follows.
+
+=== 9
+chapter: Series
+subtopic: Alphanumeric and Pattern Series
+difficulty: EASY
+answer: C
+stem:
+Complete the series.
+D3, F5, H7, J9, ?
+A: K11
+B: M11
+C: L11
+D: N11
+solution:
+The letters move two places forward: D, F, H, J, L.
+
+The numbers go up by 2: 3, 5, 7, 9, 11.
+
+So the next term is L11.
+
+=== 10
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: EASY
+answer: B
+stem:
+If 'LION' is coded as '12-9-15-14, ' how is 'BEAR' coded?
+A: 2-5-1-17
+B: 2-5-1-18
+C: 3-5-1-18
+D: 2-6-1-18
+solution:
+Each letter is written as its position in the alphabet: L = 12, I = 9, O = 15, N = 14.
+
+BEAR: B = 2, E = 5, A = 1, R = 18, giving 2-5-1-18.
+
+=== 11
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: D
+stem:
+**Instruction:** Choose the inference that are clearly supported by the statement.
+**Statement:** The country's agricultural output has seen a decrease due to erratic weather patterns and a lack of advanced farming techniques, despite efforts to improve irrigation and provide financial subsidies to farmers.
+**Inference:**
+I. Irrigation and financial subsidies alone are insufficient to address the challenges faced by the agriculture sector.
+II. The weather patterns have become more unpredictable, directly affecting crop yield.
+III. The efforts to improve the agriculture sector are likely to succeed in the long term, despite current challenges.
+A: If only I follows
+B: If only II follows
+C: If both II and III follow
+D: If both I and II follow
+solution:
+Output fell despite better irrigation and subsidies, so those measures alone have not been enough. I follows.
+
+The fall is blamed on erratic (unpredictable) weather, which directly cut the output. II follows.
+
+Nothing in the statement says the efforts will succeed in the long term, so III does not follow. Both I and II follow.
+
+=== 12
+chapter: Series
+subtopic: Squares, Cubes and Primes
+difficulty: EASY
+answer: C
+stem:
+What is the next number in the series?
+
+2, 5, 10, 17, 26, ?
+A: 35
+B: 36
+C: 37
+D: 38
+solution:
+Each term is \(n^2 + 1\): \(1 + 1 = 2\), \(4 + 1 = 5\), \(9 + 1 = 10\), \(16 + 1 = 17\), \(25 + 1 = 26\).
+
+Next: \(36 + 1 = 37\).
+
+Check: the differences are 3, 5, 7, 9, so the next difference is 11 and 26 + 11 = 37.
+
+=== 13
+chapter: Coding-Decoding
+subtopic: Letter Shifts
+difficulty: EASY
+answer: C
+stem:
+In a certain code language, "FACTORY" is written as "DYARMPW." How will "HOSPITAL" be written?
+A: FNQMGRYJ
+B: GNROHSZK
+C: FMQNGRYJ
+D: GHRONSZK
+solution:
+Each letter moves two places back: F to D, A to Y, C to A, T to R, O to M, R to P, Y to W.
+
+HOSPITAL: H to F, O to M, S to Q, P to N, I to G, T to R, A to Y, L to J, giving FMQNGRYJ.
+
+=== 14
+chapter: Classification
+subtopic: Word Classification
+difficulty: EASY
+answer: D
+stem:
+In this following question, four words have been given, out of which three are alike in some manner and the fourth one is different. Choose odd one out.
+A: Cabinet Minister
+B: Prime Minister
+C: Chief Minister
+D: Chief Justice
+solution:
+The Cabinet Minister, the Prime Minister and the Chief Minister are all ministers in the executive.
+
+The Chief Justice heads the judiciary, so it is the odd one out.
+
+=== 15
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: EASY
+answer: B
+blind: C
+note: our blind answer read falling row sums (19, 18, so 17), which fits only the first two rows; re-derived 2026-12-02: each row read as a three-digit number is a perfect square (784 = 28 squared, 729 = 27 squared, so 676 = 26 squared), the rule SSC's key uses. The bank carries SSC's answer
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 7 | 8 | 4 |
+|---|---|---|
+| 7 | 2 | 9 |
+| 6 | ? | 6 |
+A: 1
+B: 7
+C: 5
+D: 3
+solution:
+Read each row as a three-digit number: 784 and 729.
+
+\(784 = 28^2\) and \(729 = 27^2\): consecutive squares, counting down.
+
+So the third row is \(26^2 = 676\), which reads 6, 7, 6. The missing number is 7.
+
+=== 16
+chapter: Blood Relations
+subtopic: Family Puzzles
+difficulty: MODERATE
+answer: A
+stem:
+There are six members in the family who include P, Q, R, S, T, and U. There are two couples in the family. From the family, it can be understood that Q is a doctor and the father of T. U is a contractor and grandfather of R. S is a housewife and the grandmother of T. The family includes one doctor, one contractor, one nurse, one housewife, and two students belong to the family. Based on this information, identify which pair is definitely a married couple.
+A: U and S
+B: Q and R
+C: T and U
+D: P and R
+solution:
+U is a grandfather and S a grandmother, so they form the first generation. Q is the father of T, so Q is in the middle generation, and T and R are the grandchildren (the two students).
+
+With two couples among six people over three generations, the grandparents U and S are one couple, and Q and the nurse P are the other.
+
+So U and S are definitely married.
+
+=== 17
+chapter: Series
+subtopic: Wrong Term Series
+difficulty: EASY
+answer: D
+stem:
+Examine the following roll number series of a batch. Which entry is inconsistent with the pattern that follows an arithmetic progression with a common difference of 6?
+A: 441005231
+B: 441005237
+C: 441005243
+D: 441005248
+solution:
+Adding 6 each time: 441005231, 441005237, 441005243, 441005249.
+
+The last entry should be 441005249, but 441005248 is given. So D is inconsistent.
+
+=== 18
+chapter: Alphabet and Number Tests
+subtopic: Word Formation
+difficulty: EASY
+answer: C
+stem:
+Which word cannot be formed from the letters of the word EDUCATION, using each letter only as many times as it appears in the original word?
+A: ACTION
+B: CAUTION
+C: NOTATION
+D: DONATE
+solution:
+EDUCATION has each of E, D, U, C, A, T, I, O, N exactly once.
+
+NOTATION needs two N, two O and two T, so it cannot be formed. ACTION, CAUTION and DONATE use each letter only once.
+
+=== 19
+chapter: Alphabet and Number Tests
+subtopic: Word Formation
+difficulty: EASY
+answer: A
+stem:
+Rearrange the letters 'OCRHNOLOGY' to form a meaningful word.
+
+Identify the correct option.
+A: CHRONOLOGY
+B: ARCHEOLOGY
+C: CHRONICAL
+D: ORNITHOLOGY
+solution:
+OCRHNOLOGY has C, H, R, N, L, G, Y once each and O three times.
+
+CHRONOLOGY uses exactly these letters. The other options need letters (A, E, I, T) that are not there.
+
+=== 20
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+**Choose the option which is exactly similar to:** 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+A: 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+B: 55-E, Vidhan Sabha Marg, Hazratganj, Lucknow-226001
+C: 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow-226002
+D: 55-C, Vidhan Sabha Marg, Hazratganj, Lucknow 226001
+solution:
+B has 55-E instead of 55-C, C has the pin 226002, and D drops the hyphen before the pin code.
+
+Only A matches exactly.
+
+=== 21
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Read the statements carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statements:**
+1. The Internet has become an integral part of our lives.
+2. Yet there is ongoing debate over whether the Internet is a boon or a curse.
+**Conclusions:**
+I. It is difficult to imagine life without the Internet.
+II. The constant debate on the Internet is unnecessary.
+A: Only Conclusion I follows
+B: Neither conclusion I nor II follows
+C: Both Conclusions I and II follow
+D: Only Conclusion II follows
+solution:
+Something that is an integral part of our lives is hard to imagine life without, so I follows.
+
+The statements only report that the debate exists; they make no judgement that it is unnecessary. II does not follow.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: B
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+The government has adversely affected several top-ranking financial institutions by appointing bureaucrats as their directors rather than domain experts.
+**Conclusions:**
+I. The government should appoint directors of financial institutions based on their expertise in the field of finance.
+II. The director of a financial institution must possess expertise that matches the financial operations handled by the institution.
+A: Only Conclusion I follows
+B: Both Conclusions I and II follow
+C: Only Conclusion II follows
+D: Neither conclusion I nor II follows
+solution:
+The institutions suffered because directors were bureaucrats rather than domain experts. So directors should be chosen for their expertise in finance: I follows.
+
+The same cause shows that a director needs expertise matching the institution's financial work: II follows. Both follow.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: A
+stem:
+**Examine the eligibility guidelines set for the government tablet distribution scheme by assessing the applications of Student X and Student Y against the stated criteria. Identify which student meets the selection requirements considering the budget constraint given.**
+**Eligibility:** A government scheme: "Free tablet computers are provided to students who score 90%+ in Class 10 AND belong to a family with an income < ₹2L/year."
+**Student X:** Scored 92%, family income ₹1.9L/year.
+**Student Y:** Scored 89%, family income ₹1.5L/year.
+**Budget Constraint:** The remaining tablets are only enough for 1 student.
+A: Give to Student X because they met the academic criteria.
+B: Give to Student Y because they are financially weaker.
+C: Give to neither, as both do not satisfy all criteria.
+D: Split the cost and provide a cheaper device to both.
+solution:
+Student X scored 92% (90%+) and has a family income of ₹1.9L, below ₹2L, so X meets both conditions.
+
+Student Y scored 89%, below 90%, so Y is not eligible however low the income.
+
+Only one tablet is left and only X qualifies, so it goes to X. Y is ineligible (B), X is eligible (C is wrong), and splitting (D) is outside the scheme.
+
+=== 24
+chapter: Syllogism
+subtopic: Two-Statement Syllogism
+difficulty: EASY
+answer: A
+stem:
+In the following question two statements are given and these statements are followed by two conclusions. You have to take the given two statements to be true even if they seem to be at variance from commonly known facts. Read the conclusions and then decide which of the given conclusions logically follows from the two given statements.
+**Statements:**
+All pens are laptops.
+All laptops are computers.
+**Conclusions:**
+I. All pens are computers.
+II. All laptops are pens.
+A: Only conclusion I follows
+B: Both conclusions I and II follow
+C: Only conclusion II follows
+D: Neither conclusion I nor conclusion II follows
+solution:
+Pens lie inside laptops and laptops inside computers, so all pens are computers: I follows.
+
+"All pens are laptops" does not reverse to "all laptops are pens"; there may be laptops that are not pens. II does not follow.
+
+=== 25
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: C
+stem:
+The regional education board has mandated a compulsory course on personal investment and debt management for all final-year high school students. Which assumption underlies this mandate?
+A: Formal education is the only method through which students can acquire reliable financial knowledge.
+B: High school students possess the necessary mathematical foundation to understand complex market trends.
+C: Early exposure to financial management concepts will lead to better economic decision-making in adulthood.
+D: Implementing this course will guarantee that no student will ever face significant financial hardship.
+solution:
+A board makes such a course compulsory because it believes that learning money management early will help students decide better about money as adults. That is C.
+
+A ("the only method") and D ("guarantee", "never") are too extreme, and B is about complex market trends, which a course on personal investment and debt does not need.
+
+=== 26
+subject: History
+chapter: Medieval India
+subtopic: Mughal Empire and Administration
+difficulty: MODERATE
+answer: B
+stem:
+The arrival of Babur into the Indian subcontinent led to which of the following developments?
+1. Introduction of paper currency in the Indian subcontinent.
+2. Establishment of the Timurid dynasty in the region.
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Babur, a descendant of Timur on his father's side, won the First Battle of Panipat in 1526 and founded the Mughal dynasty, which was a Timurid line ruling in India. So statement 2 is correct.
+
+Statement 1 is wrong: Babur did not introduce paper currency. The best known currency experiment of medieval India was Muhammad bin Tughlaq's token currency of copper and brass in the fourteenth century.
+
+=== 27
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: National Parks, Wildlife and Environment
+difficulty: EASY
+answer: B
+stem:
+The Neora Valley National Park is situated in which state?
+A: Himachal Pradesh
+B: West Bengal
+C: Sikkim
+D: Arunachal Pradesh
+solution:
+Neora Valley National Park lies in the Kalimpong district of West Bengal, in the Darjeeling Himalaya, bordering Sikkim and Bhutan. It is known for the red panda.
+
+=== 28
+subject: Physics
+chapter: Units, Measurement and Dimensions
+subtopic: Units, Dimensions and Measuring
+difficulty: EASY
+answer: C
+stem:
+Which of the following pairs **correctly** matches the physical quantity with its SI unit?
+A: Magnetic flux density – Weber
+B: Magnetic flux – Tesla
+C: Inductance – Henry
+D: Electric charge – Volt
+solution:
+The SI unit of inductance is the henry (H).
+
+The others are wrong: magnetic flux density is measured in tesla and magnetic flux in weber (A and B swap them), and electric charge is measured in coulomb, while the volt is the unit of potential difference.
+
+=== 29
+subject: Geography
+chapter: Earth in Space, Maps and Coordinates
+subtopic: Earth's Shape, Rotation and Motion
+difficulty: EASY
+answer: B
+stem:
+Which force causes the Earth to bulge at the equator?
+A: Tidal force
+B: Centrifugal force
+C: Gravitational force
+D: Magnetic force
+solution:
+The Earth's rotation produces a centrifugal effect that is greatest at the equator, where the surface moves fastest. It pushes material outward there, so the Earth is an oblate spheroid, bulging at the equator and flattened at the poles. Gravity pulls towards the centre and would make the Earth a sphere; tidal and magnetic forces do not cause the bulge.
+
+=== 30
+subject: Geography
+chapter: Climatology, Atmosphere and Weather
+subtopic: Atmosphere and Temperature
+difficulty: EASY
+answer: B
+stem:
+Which statement **accurately** describes the behavior of the ionosphere during solar activity?
+A: Ionosphere remains completely shielded from solar plasma.
+B: Ionospheric density fluctuates with solar flare events.
+C: Ultraviolet rays stabilize the ionospheric electron density.
+D: Ionospheric layers expand only during the lunar night.
+solution:
+The ionosphere is ionised by solar ultraviolet and X-ray radiation, so its electron density rises and falls with solar activity. A solar flare suddenly increases ionisation (especially in the D layer), which can cause radio blackouts.
+
+A is wrong (it is directly affected by solar radiation and plasma), C is wrong (UV creates the ionisation and its changes make the density vary, not stay stable), and D is wrong (the ionosphere changes between day and night with the Sun, not with the Moon).
+
+=== 31
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Minerals and Energy
+difficulty: EASY
+answer: C
+stem:
+Which state has rich deposits of bauxite in the Patlands of Lohardaga?
+A: Odisha
+B: Chhattisgarh
+C: Jharkhand
+D: Madhya Pradesh
+solution:
+Lohardaga is a district of Jharkhand. The flat-topped plateaus (pats or patlands) of the Lohardaga region on the Chota Nagpur Plateau hold rich bauxite deposits.
+
+=== 32
+subject: Current Affairs
+chapter: Defence and Military Exercises
+subtopic: Armed Forces — Organisation, Commands and Operations
+difficulty: MODERATE
+answer: C
+stem:
+Admiral Dinesh Kumar Tripathi is the ____ Chief of Naval Staff of India in 2024.
+A: \(24^{th}\)
+B: \(25^{th}\)
+C: \(26^{th}\)
+D: \(27^{th}\)
+solution:
+Admiral Dinesh Kumar Tripathi took over as the 26th Chief of the Naval Staff on 30 April 2024, succeeding Admiral R. Hari Kumar, the 25th.
+
+=== 33
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Government Events, Reports and Announcements
+difficulty: EASY
+answer: C
+stem:
+Which of the following top-level bureaucratic positions does T. V. Somanathan hold in the Indian government as of 2026?
+A: Foreign Secretary of India
+B: Home Secretary of India
+C: Cabinet Secretary of India
+D: Finance Secretary of India
+solution:
+T. V. Somanathan, earlier the Finance Secretary, became the Cabinet Secretary of India on 30 August 2025, succeeding Rajiv Gauba. So as of 2026 he is the Cabinet Secretary; Finance Secretary was his earlier post.
+
+=== 34
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of South and West India
+difficulty: HARD
+answer: C
+stem:
+What is the name of the annual water festival held at the Elankavu Bhagavathy Temple in Kerala?
+A: Thrissur Pooram
+B: Arattu Mahotsavam
+C: Attuvela Mahotsavam
+D: Navaratri Mandapam
+solution:
+Attuvela Mahotsavam is the annual water festival of the Elankavu Bhagavathy Temple at Vadayar in Kottayam district, Kerala: illuminated replicas of the temple ride on boats along the river.
+
+Thrissur Pooram is the temple festival of Thrissur (Vadakkunnathan temple), and Arattu is the ritual bath that ends many Kerala temple festivals.
+
+=== 35
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Harappa and the Vedic Age
+difficulty: EASY
+answer: C
+stem:
+What underpins the modern academic consensus regarding the end of the Indus civilization?
+A: A single catastrophic tectonic event
+B: Explanations relying purely on human warfare
+C: A mixture of natural and human factors
+D: Total certainty regarding river diversion
+solution:
+Historians now see the decline of the Harappan civilization as gradual and caused by several factors together: climate change and weaker monsoons, drying or shifting rivers (such as the Ghaggar-Hakra), floods, ecological strain and decline of trade. No single cause (a catastrophe, an Aryan invasion or certain river diversion) is accepted on its own.
+
+=== 36
+subject: Economics
+chapter: Indian Economy
+subtopic: Green Revolution and Farm Schemes
+difficulty: EASY
+answer: B
+stem:
+What is the main goal of the PM-PRANAM (PM Programme for Restoration, Awareness Generation, Nourishment and Amelioration of Mother Earth) scheme launched by the Government of India?
+A: Promoting rural arts and music
+B: Promoting sustainable fertilizer use
+C: Providing free legal aid to tribal women
+D: Renovating ancient religious monuments
+solution:
+PM-PRANAM (announced in the 2023-24 Budget) encourages states to cut the use of chemical fertilisers and adopt balanced use with alternatives such as organic and bio-fertilisers, rewarding them with a share of the fertiliser subsidy they save. Its aim is to restore soil health.
+
+=== 37
+subject: Economics
+chapter: Indian Economy
+subtopic: Green Revolution and Farm Schemes
+difficulty: EASY
+answer: B
+stem:
+What is the total annual financial assistance provided to eligible farmers under the PM-KISAN (Pradhan Mantri Kisan Samman Nidhi) scheme in India?
+A: ₹4,000 per year
+B: ₹6,000 per year
+C: ₹8,000 per year
+D: ₹10,000 per year
+solution:
+PM-KISAN (launched February 2019) gives eligible farmer families ₹6,000 a year as income support, paid in three instalments of ₹2,000 each by direct benefit transfer.
+
+=== 38
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: HARD
+answer: B
+stem:
+Who is the author of the poetry collection “Animesha”, which received the Sahitya Akademi Award 2025?
+A: Sa. Tamilselvan
+B: Nandini Sidha Reddy
+C: Pritpal Singh Betab
+D: Girijakumar Baliyar Singh
+solution:
+Among the Sahitya Akademi Awards 2025 (announced March 2026), the Telugu award went to Nandini Sidha Reddy for the poetry collection Animesha.
+
+Pritpal Singh Betab won the Urdu award (poetry, Safar Jaari Hai).
+
+=== 39
+subject: Current Affairs
+chapter: Awards, Honours, Books and Culture
+subtopic: Books, Literature and Authors
+difficulty: MODERATE
+answer: A
+stem:
+Who is the author of the short story collection “Bharkhama”, which received the Sahitya Akademi Award 2025?
+A: Jitender Kumar Soni
+B: Nandini Sidha Reddy
+C: Pritpal Singh Betab
+D: Girijakumar Baliyar Singh
+solution:
+The Rajasthani award among the Sahitya Akademi Awards 2025 went to Jitender (Jitendra) Kumar Soni, an IAS officer and then Jaipur District Collector, for his short story collection Bharkhama.
+
+Nandini Sidha Reddy won the Telugu award (poetry, Animesha) and Pritpal Singh Betab the Urdu award.
+
+=== 40
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: B
+stem:
+A surgeon performs a risky operation on Z with Z’s valid consent. The surgeon knows death is likely but acts in good faith solely to cure Z, without intending death. Z dies during surgery. Which of the following best reflects the legal principle under the Bharatiya Nyaya Sanhita, 2023 in India?
+A: The surgeon is guilty because knowledge of likely death always creates liability.
+B: The Surgeon protected as act was in good faith with Z’s consent for Z’s benefit.
+C: The surgeon is protected only if death was impossible to foresee.
+D: Consent is irrelevant where death occurs.
+solution:
+Under the general exceptions of the BNS (Section 26, the old IPC Section 88), an act not intended to cause death, done in good faith for a person's benefit with that person's consent, is no offence even if the doer knows it is likely to cause death. The BNS illustration is exactly this: a surgeon operating on Z with consent, knowing the operation is likely to cause death but not intending it.
+
+So knowledge of likely death does not create liability here (A, C wrong), and consent is the very thing that protects the surgeon (D wrong).
+
+=== 41
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Government Events, Reports and Announcements
+difficulty: EASY
+answer: B
+stem:
+Who became the first woman to be appointed as the Chairperson and Chief Executive Officer (CEO) of the Railway Board in September 2023?
+A: Soma Mondal
+B: Jaya Varma Sinha
+C: Madhabi Puri Buch
+D: Alka Mittal
+solution:
+Jaya Varma Sinha took charge as Chairperson and CEO of the Railway Board on 1 September 2023, the first woman in the post.
+
+Soma Mondal was the first woman chairperson of SAIL, Madhabi Puri Buch the first woman chairperson of SEBI, and Alka Mittal the first woman CMD of ONGC (interim).
+
+=== 42
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Government Events, Reports and Announcements
+difficulty: EASY
+answer: B
+stem:
+Who was continued as Principal Secretary to the Prime Minister of India in June 2024?
+A: Nripendra Misra
+B: P.K. Mishra
+C: Pramod Kumar Sharma
+D: Tarun Bajaj
+solution:
+After the new government took office in June 2024, Dr P. K. Mishra was re-appointed Principal Secretary to Prime Minister Narendra Modi, a post he has held since 2019. Nripendra Misra held the post from 2014 to 2019.
+
+=== 43
+subject: History
+chapter: Medieval India
+subtopic: Temple and Monument Architecture
+difficulty: MODERATE
+answer: C
+stem:
+Consider the following statements regarding Indo-Islamic architecture:
+1. It is conventionally divided into the Imperial, Provincial, Mughal, and Deccani styles.
+2. The Provincial style includes the architectural traditions of Gujarat, Bengal, and Jaunpur.
+Which of the statements given above is/are **correct**?
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Indo-Islamic architecture is conventionally grouped into the Imperial style (Delhi Sultanate), the Provincial style, the Mughal style and the Deccani style (Bijapur, Golconda). So statement 1 is correct.
+
+The Provincial style covers the regional kingdoms such as Mandu (Malwa), Gujarat, Bengal and Jaunpur, so statement 2 is also correct.
+
+=== 44
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: B
+stem:
+Which of the following industries continued to remain under industrial licensing even after the economic reforms initiated in 1991?
+A: Automobile and textile industries
+B: Alcohol and hazardous chemicals
+C: Cement and chemical fertiliser
+D: Sugar and paper manufacturing
+solution:
+The New Industrial Policy of 1991 abolished licensing for most industries but kept it for a short list: alcohol, cigarettes, hazardous chemicals, industrial explosives, electronics and aerospace, and drugs and pharmaceuticals (the list later shrank further).
+
+Automobiles, textiles, cement, fertilisers, sugar and paper were delicensed.
+
+=== 45
+subject: Current Affairs
+chapter: Sports
+subtopic: Cricket — Records, Tournaments and Players
+difficulty: EASY
+answer: B
+stem:
+The Indian Premier League (IPL) 2025 final, in which Royal Challengers Bengaluru won their maiden title, was played on 3 June 2025 at which of the following venues?
+A: Eden Gardens, Kolkata
+B: Narendra Modi Stadium, Ahmedabad
+C: Wankhede Stadium, Mumbai
+D: Muthiah Annamalai Chidambaram Stadium, Chennai
+solution:
+The IPL 2025 final was played at the Narendra Modi Stadium in Ahmedabad on 3 June 2025, where Royal Challengers Bengaluru beat Punjab Kings by 6 runs for their first title.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Poverty, Unemployment and Human Development
+difficulty: HARD
+answer: C
+stem:
+Adult literacy rate was replaced in Human Development Index (HDI) methodology mainly because:
+A: It did not receive adequate acceptance from most countries.
+B: It did not adequately reflect the education dimension.
+C: It did not adequately capture differences in educational attainment.
+D: It did not provide reliable calculations for developing countries.
+solution:
+In the 2010 Human Development Report, UNDP replaced adult literacy (and gross enrolment) with mean years of schooling and expected years of schooling. Literacy is a yes-or-no measure: it records only whether a person can read and write, and many countries were already near 100%, so it could not show differences in how much education people actually have. Years of schooling capture those differences in educational attainment.
+
+=== 47
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: A
+stem:
+Which government department coordinates the Business Reforms Action Plan (BRAP) exercise in India?
+A: Department for Promotion of Industry and Internal Trade
+B: Department for National Planning and Institutional Transformation
+C: Department for Securities Regulation and Investor Protection
+D: Department for Banking Regulation and Monetary Policy
+solution:
+The Business Reforms Action Plan, which ranks states and union territories on ease of doing business reforms, is run by the Department for Promotion of Industry and Internal Trade (DPIIT) under the Ministry of Commerce and Industry, started in 2014 with the World Bank. The other three are not real government departments.
+
+=== 48
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: D
+stem:
+What is the primary objective of the Central Inspection System under the Business Reforms Action Plan?
+A: Introduce inspection free regulatory procedures
+B: Introduce privately managed inspection procedures
+C: Introduce more frequent inspection procedures
+D: Introduce integrated risk based inspections
+solution:
+Under BRAP, states set up a Central Inspection System so that inspections by different departments are synchronised (joint inspections) and selected by risk, with computerised allocation of inspectors. The aim is integrated, risk-based inspection that cuts the inspection burden on businesses, not doing away with inspections, privatising them or making them more frequent.
+
+=== 49
+subject: Biology
+chapter: Ecology and Environment
+subtopic: Ecosystems, Adaptations and Environment
+difficulty: EASY
+answer: B
+stem:
+Why are pollinators such as insects, birds, and bats considered ecologically important?
+A: They are more economically valuable than entire forest ecosystems.
+B: They demonstrate the ecological interdependence between forests and agriculture.
+C: They are the primary species threatened by tourism.
+D: They directly support industrial manufacturing processes.
+solution:
+Pollinators that live in forests and natural habitats also pollinate nearby crops, so crop yields depend on healthy forests around farms. This shows the ecological interdependence of forests and agriculture. The other options are exaggerations or unrelated claims.
+
+=== 50
+subject: Economics
+chapter: Microeconomics — Demand, Supply and Market Structure
+subtopic: Basic Concepts, Demand and Elasticity
+difficulty: EASY
+answer: B
+stem:
+Why does the fundamental economic problem of scarcity arise?
+A: Because governments intentionally limit all production
+B: Because wants exceed available resources
+C: Because firms always attempt to maximise profits
+D: Because the prices of all goods remain high
+solution:
+Scarcity arises because human wants are unlimited while the resources to satisfy them are limited and have alternative uses. This forces choice, which is the central problem of economics.
+
+=== 51
+chapter: Lines, Angles and Polygons
+subtopic: Angles, Parallels and Polygon Sums
+difficulty: MODERATE
+answer: D
+stem:
+In a polygon, the largest angle is \(12^\circ\) more than the average of all its interior angles. If the largest angle measures 4/3 of a right angle, find the number of sides of the polygon.
+A: 8
+B: 7
+C: 6
+D: 5
+solution:
+Largest angle \(= \frac{4}{3} \times 90^\circ = 120^\circ\), so the average interior angle is \(120^\circ - 12^\circ = 108^\circ\).
+
+Average interior angle of an n-sided polygon \(= \frac{(n - 2) \times 180^\circ}{n} = 108^\circ\), so \(180n - 360 = 108n\), \(72n = 360\) and \(n = 5\).
+
+Check: a pentagon's angle sum is \(540^\circ\), and \(540 \div 5 = 108^\circ\).
+
+=== 52
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: B
+stem:
+What is the inradius of an equilateral triangle with a side length of 6 cm?
+A: 1.11 cm
+B: 1.73 cm
+C: 3.37 cm
+D: 2.21 cm
+solution:
+Inradius of an equilateral triangle \(= \frac{a}{2\sqrt{3}} = \frac{6}{2\sqrt{3}} = \sqrt{3} \approx 1.73\) cm.
+
+Check: height \(= \frac{\sqrt{3}}{2} \times 6 = 3\sqrt{3}\), and the incentre lies one third of the way up, \(\frac{3\sqrt{3}}{3} = \sqrt{3}\).
+
+=== 53
+chapter: Linear Equations
+subtopic: Solving Linear Systems
+difficulty: EASY
+answer: D
+stem:
+Find the value of k, if x = 1, y = 2 is a solution of the equation 2x + 3y = k.
+A: -8
+B: 4
+C: 6
+D: 8
+solution:
+Substituting: \(k = 2(1) + 3(2) = 2 + 6 = 8\).
+
+Check: \(2x + 3y = 8\) at \(x = 1\) gives \(3y = 6\), \(y = 2\).
+
+=== 54
+chapter: Coordinate Geometry
+subtopic: Parallel and Perpendicular Lines
+difficulty: EASY
+answer: A
+stem:
+If two lines are perpendicular and one has a slope of a/b, what is the slope of the other?
+A: -b/a
+B: -a/b
+C: 0
+D: 1
+solution:
+For perpendicular lines \(m_1 m_2 = -1\), so \(m_2 = -\frac{1}{a/b} = -\frac{b}{a}\).
+
+Check: \(\frac{a}{b} \times (-\frac{b}{a}) = -1\).
+
+=== 55
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: B
+stem:
+If \(\theta = 2\pi/3\) radians, find the quadrant in which \(\theta\) lies.
+A: I
+B: II
+C: III
+D: IV
+solution:
+\(\frac{2\pi}{3} = \frac{2 \times 180^\circ}{3} = 120^\circ\), which lies between \(90^\circ\) and \(180^\circ\): the second quadrant.
+
+Check: \(\sin 120^\circ > 0\) and \(\cos 120^\circ < 0\), the signs of quadrant II.
+
+=== 56
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: C
+stem:
+Determine the number to be added to \(144p^2 - 72p\) so that it becomes a perfect square.
+A: \(\frac{1}{4}\)
+B: 3
+C: 9
+D: \(\frac{1}{16}\)
+solution:
+\(144p^2 - 72p = (12p)^2 - 2(12p)(3)\), so the missing term is \(3^2 = 9\).
+
+Check: \((12p - 3)^2 = 144p^2 - 72p + 9\).
+
+=== 57
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: B
+stem:
+**Simplify the following expression:** \(\frac{0.65 \times 0.65 \times 0.65 - 0.13 \times 0.13 \times 0.13}{0.65 \times 0.65 + 0.65 \times 0.13 + 0.13 \times 0.13}\).
+A: 0.28
+B: 0.52
+C: 0.45
+D: 0.76
+solution:
+With \(a = 0.65\), \(b = 0.13\): \(\frac{a^3 - b^3}{a^2 + ab + b^2} = a - b = 0.65 - 0.13 = 0.52\).
+
+Check: numerator \(= 0.274625 - 0.002197 = 0.272428\); denominator \(= 0.4225 + 0.0845 + 0.0169 = 0.5239\); \(0.272428 \div 0.5239 = 0.52\).
+
+=== 58
+chapter: Surds, Indices and Simplification
+subtopic: BODMAS and Brackets
+difficulty: EASY
+answer: B
+stem:
+When a whole number x is added to 2026 and the same number x is subtracted from 2026, what is the sum of the two numbers so obtained?
+A: 1452
+B: 4052
+C: 3564
+D: 2458
+solution:
+\((2026 + x) + (2026 - x) = 4052\), whatever x is.
+
+Check with \(x = 10\): \(2036 + 2016 = 4052\).
+
+=== 59
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: EASY
+answer: B
+stem:
+Money is invested at simple interest for 3 years at a certain rate. If the rate were increased by 2%, the interest earned would increase by ₹540. Find the principal (sum of money).
+A: ₹8,500
+B: ₹9,000
+C: ₹7,000
+D: ₹8,000
+solution:
+The extra interest is the interest at 2% for 3 years: \(\frac{P \times 2 \times 3}{100} = 540\), so \(6P = 54000\) and \(P = 9000\).
+
+Check: 2% of ₹9,000 is ₹180 a year, and \(180 \times 3 = 540\).
+
+=== 60
+chapter: Simple and Compound Interest
+subtopic: Compound Interest
+difficulty: EASY
+answer: B
+stem:
+An investment of ₹2,500 earns compound interest at 10% per annum. What will be the amount after 4 years?
+A: ₹3360.25
+B: ₹3660.25
+C: ₹3460.25
+D: ₹3560.25
+solution:
+Amount \(= 2500 \times (1.1)^4 = 2500 \times 1.4641 = 3660.25\).
+
+Check year by year: 2750, 3025, 3327.50, 3660.25.
+
+=== 61
+chapter: Mensuration 2D
+subtopic: Circumference, Wheels and Rings
+difficulty: EASY
+answer: C
+stem:
+A wheel of diameter 105 cm makes 40 revolutions. Find the distance covered (in meters). (Take \(\pi = \frac{22}{7}\))
+A: 184 m
+B: 208 m
+C: 132 m
+D: 216 m
+solution:
+Circumference \(= \pi d = \frac{22}{7} \times 105 = 330\) cm.
+
+Distance \(= 330 \times 40 = 13200\) cm \(= 132\) m.
+
+Check: \(132 \div 40 = 3.3\) m per turn, and \(3.3 \div \frac{22}{7} = 1.05\) m, the diameter.
+
+=== 62
+chapter: Circles
+subtopic: Tangents from an External Point
+difficulty: MODERATE
+answer: D
+stem:
+In a circle with centre O, PQ is a chord, and T lies on the minor arc PQ. Tangents at points P and Q meet at point A. If \(\angle PTQ = 160^\circ\), then what is the measure of \(\angle PAQ\)?
+A: \(40^\circ\)
+B: \(70^\circ\)
+C: \(100^\circ\)
+D: \(140^\circ\)
+solution:
+T on the minor arc sees the major arc, so the angle any point on the major arc makes is \(180^\circ - 160^\circ = 20^\circ\) (cyclic quadrilateral). The minor arc PQ therefore subtends \(\angle POQ = 2 \times 20^\circ = 40^\circ\) at the centre.
+
+In quadrilateral OPAQ the angles at P and Q are \(90^\circ\), so \(\angle PAQ = 180^\circ - 40^\circ = 140^\circ\).
+
+Check: the reflex angle POQ is \(320^\circ\), and \(\angle PTQ = \frac{320^\circ}{2} = 160^\circ\), as given.
+
+=== 63
+chapter: Trigonometric Ratios and Identities
+subtopic: Trigonometric Equations and Maximum Values
+difficulty: MODERATE
+answer: C
+stem:
+If \(20 \sin \theta + 21 \cos \theta = 29\), find the value of \(\sin \theta\).
+A: \(\frac{21}{29}\)
+B: \(\frac{9}{29}\)
+C: \(\frac{20}{29}\)
+D: \(\frac{12}{29}\)
+solution:
+The greatest value of \(20 \sin \theta + 21 \cos \theta\) is \(\sqrt{20^2 + 21^2} = \sqrt{841} = 29\), so the equation holds only at that maximum, where \(\sin \theta = \frac{20}{29}\) and \(\cos \theta = \frac{21}{29}\).
+
+Check: \(20 \times \frac{20}{29} + 21 \times \frac{21}{29} = \frac{400 + 441}{29} = \frac{841}{29} = 29\).
+
+=== 64
+chapter: Algebraic Identities and Simplification
+subtopic: Reciprocal Sums x ± 1/x
+difficulty: MODERATE
+answer: D
+stem:
+If \(X = \sqrt{\frac{10 + 3\sqrt{11}}{10 - 3\sqrt{11}}}\), then what is the value of \(X + \frac{1}{X}\)?
+A: 12
+B: 14
+C: 16
+D: 20
+solution:
+\((10 + 3\sqrt{11})(10 - 3\sqrt{11}) = 100 - 99 = 1\), so \(\frac{10 + 3\sqrt{11}}{10 - 3\sqrt{11}} = (10 + 3\sqrt{11})^2\) and \(X = 10 + 3\sqrt{11}\).
+
+Then \(\frac{1}{X} = 10 - 3\sqrt{11}\) and \(X + \frac{1}{X} = 20\).
+
+Check: \(X^2 = 199 + 60\sqrt{11}\), so \(X^2 + \frac{1}{X^2} = 398\), and \((X + \frac{1}{X})^2 = 398 + 2 = 400\).
+
+=== 65
+chapter: Triangles
+subtopic: Congruent Triangles
+difficulty: EASY
+answer: B
+stem:
+If \(\triangle ABC \cong \triangle PQR\) and \(\angle ABC = (x + 60)^\circ\), \(\angle PQR = (85 - 4x)^\circ\), and \(\angle RPQ = (3x + 65)^\circ\), then what is the value of \(\angle ABC\) (in degrees)?
+A: \(45^\circ\)
+B: \(65^\circ\)
+C: \(25^\circ\)
+D: \(55^\circ\)
+solution:
+B corresponds to Q, so \(\angle ABC = \angle PQR\): \(x + 60 = 85 - 4x\), \(5x = 25\), \(x = 5\).
+
+\(\angle ABC = 5 + 60 = 65^\circ\).
+
+Check: \(\angle PQR = 85 - 20 = 65^\circ\) and \(\angle RPQ = 15 + 65 = 80^\circ\); the third angle is \(35^\circ\), a valid triangle.
+
+=== 66
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: MODERATE
+answer: B
+stem:
+In \(\triangle ABC\), the internal bisector of \(\angle A\) meets BC at D. A point E lies on AC such that \(DE \parallel AB\). If the length of AB = c, AC = b, and BC = a, determine the ratio of the area of \(\triangle CDE\) to the area of \(\triangle ABC\) in terms of b and c.
+A: \(\left(\frac{c}{b+c}\right)^2\)
+B: \(\left(\frac{b}{b+c}\right)^2\)
+C: \(\frac{b}{b+c}\)
+D: \(\frac{c}{b+c}\)
+solution:
+By the angle bisector theorem \(\frac{BD}{DC} = \frac{c}{b}\), so \(DC = \frac{ab}{b+c}\) and \(\frac{CD}{CB} = \frac{b}{b+c}\).
+
+\(DE \parallel AB\) makes \(\triangle CDE \sim \triangle CBA\) with ratio \(\frac{CD}{CB}\), so the area ratio is \(\left(\frac{b}{b+c}\right)^2\).
+
+Check with an isosceles case \(b = c\): D is the midpoint of BC, DE is a midline, and the area ratio is \(\frac{1}{4} = \left(\frac{1}{2}\right)^2\).
+
+=== 67
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: B
+stem:
+Two circles have radii of 10 cm and 4 cm, with the distance between their centers measuring 17 cm. Calculate the length of their transverse common tangent in centimeters.
+A: \(\sqrt{83}\) cm
+B: \(\sqrt{93}\) cm
+C: 15 cm
+D: 20 cm
+solution:
+Transverse common tangent \(= \sqrt{d^2 - (r_1 + r_2)^2} = \sqrt{17^2 - 14^2} = \sqrt{289 - 196} = \sqrt{93}\) cm.
+
+Check: the direct tangent would be \(\sqrt{289 - 36} = \sqrt{253}\), longer, as it must be; the transverse one uses the sum of the radii.
+
+=== 68
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: C
+stem:
+If two angles of a triangle are \(\frac{\pi}{3}\) radians and \(45^\circ\), find the third angle in degrees.
+A: \(55^\circ\)
+B: \(65^\circ\)
+C: \(75^\circ\)
+D: \(85^\circ\)
+solution:
+\(\frac{\pi}{3} = 60^\circ\), so the third angle is \(180^\circ - 60^\circ - 45^\circ = 75^\circ\).
+
+Check: \(60 + 45 + 75 = 180\).
+
+=== 69
+chapter: Trigonometric Ratios and Identities
+subtopic: Ratios in a Right Triangle
+difficulty: EASY
+answer: A
+stem:
+If \(\sin A = \frac{4}{5}\) and \(\cos B = \frac{5}{13}\), where A and B are acute angles, then what is the value of \(\sin A \cos B\)?
+A: \(\frac{20}{65}\)
+B: \(\frac{-20}{65}\)
+C: \(\frac{16}{65}\)
+D: \(\frac{56}{65}\)
+solution:
+\(\sin A \cos B = \frac{4}{5} \times \frac{5}{13} = \frac{20}{65}\).
+
+Check: both factors are positive for acute angles, so the product is positive; \(\frac{20}{65} = \frac{4}{13}\).
+
+=== 70
+chapter: Trigonometric Ratios and Identities
+subtopic: Ratios in a Right Triangle
+difficulty: EASY
+answer: D
+stem:
+In triangle PQR, right-angled at Q, if tan P = \(\frac{1}{\sqrt{3}}\), find sin R.
+A: \(\frac{1}{\sqrt{2}}\)
+B: \(\frac{1}{2}\)
+C: 1
+D: \(\frac{\sqrt{3}}{2}\)
+solution:
+\(\tan P = \frac{1}{\sqrt{3}}\) gives \(P = 30^\circ\), so \(R = 90^\circ - 30^\circ = 60^\circ\) and \(\sin R = \frac{\sqrt{3}}{2}\).
+
+Check by sides: QR = 1, PQ = \(\sqrt{3}\), PR = 2; \(\sin R = \frac{PQ}{PR} = \frac{\sqrt{3}}{2}\).
+
+=== 71
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: MODERATE
+answer: D
+stem:
+If a + b = 20, ab = 84, then find \(a^4 + b^4\).
+A: 39012
+B: 39112
+C: 39332
+D: 39712
+solution:
+\(a^2 + b^2 = (a + b)^2 - 2ab = 400 - 168 = 232\).
+
+\(a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2 = 53824 - 14112 = 39712\).
+
+Check: a and b are 6 and 14; \(6^4 + 14^4 = 1296 + 38416 = 39712\).
+
+=== 72
+chapter: Circles
+subtopic: Tangents from an External Point
+difficulty: EASY
+answer: A
+stem:
+A circle has a radius of 13 cm. A tangent from an external point P has a length of 84 cm. The distance from the center of the circle to P is:
+A: 85 cm
+B: 83 cm
+C: 97 cm
+D: 90 cm
+solution:
+The radius is perpendicular to the tangent, so distance \(= \sqrt{13^2 + 84^2} = \sqrt{169 + 7056} = \sqrt{7225} = 85\) cm.
+
+Check: 13, 84, 85 is a Pythagorean triple.
+
+=== 73
+chapter: Averages
+subtopic: Members Joining and Leaving
+difficulty: MODERATE
+answer: D
+stem:
+The average monthly expenditure of 36 families in a housing complex is ₹25,000. If 9 families, whose average expenditure is 40% higher than the overall initial average, move out, what is the percentage decrease in the overall average expenditure of the remaining families?
+A: 8.00%
+B: 10.00%
+C: 12.50%
+D: 13.33%
+solution:
+Total \(= 36 \times 25000 = 900000\). The 9 families average \(1.4 \times 25000 = 35000\), a total of 315000.
+
+The remaining 27 spend \(900000 - 315000 = 585000\), an average of \(\frac{585000}{27} = 21666.67\).
+
+Decrease \(= \frac{25000 - 21666.67}{25000} \times 100 = 13.33\%\).
+
+Check: the 9 leavers carried \(9 \times 10000 = 90000\) above average; spread over 27 that is 3333.33 below, and \(\frac{3333.33}{25000} = \frac{2}{15} = 13.33\%\).
+
+=== 74
+chapter: Percentage, Profit and Loss
+subtopic: Marked Price and Discount
+difficulty: EASY
+answer: C
+stem:
+A shopkeeper gains 25% after allowing a 20% discount on the marked price. By what percentage is the marked price higher than the cost price?
+A: 42.5%
+B: 59.66%
+C: 56.25%
+D: 62.2%
+solution:
+\(0.8 \times MP = 1.25 \times CP\), so \(MP = \frac{1.25}{0.8} CP = 1.5625\, CP\): 56.25% above the cost price.
+
+Check with CP = 100: MP = 156.25, less 20% is 125, a 25% gain.
+
+=== 75
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: EASY
+answer: A
+stem:
+Simplify the following nested radical expression completely:
+
+\(\frac{1}{\sqrt{4+2\sqrt{3}}}\)
+A: \(\frac{\sqrt{3}-1}{2}\)
+B: \(\sqrt{3} - 1\)
+C: \(\sqrt{3} + 1\)
+D: \(\frac{1-\sqrt{3}}{2}\)
+solution:
+\(4 + 2\sqrt{3} = 3 + 1 + 2\sqrt{3} = (\sqrt{3} + 1)^2\), so \(\sqrt{4 + 2\sqrt{3}} = \sqrt{3} + 1\).
+
+\(\frac{1}{\sqrt{3} + 1} = \frac{\sqrt{3} - 1}{(\sqrt{3} + 1)(\sqrt{3} - 1)} = \frac{\sqrt{3} - 1}{2}\).
+
+Check: \(\sqrt{4 + 3.464} = \sqrt{7.464} \approx 2.732\), and \(\frac{1}{2.732} \approx 0.366 = \frac{0.732}{2}\).
+
+=== 76
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: MODERATE
+answer: A
+context:
+Read the passage and answer the questions:
+
+The menstrual cycle, frequently distilled into reductive explanations within mainstream discourse, constitutes a complex, finely-tuned hormonal symphony that underpins female reproductive viability. Typically spanning around 28 days—though significant interindividual variability persists—the cycle is anatomically and biochemically demarcated into four sequential phases: menstruation, the follicular phase, ovulation, and the luteal phase.
+
+Menstruation initiates with the systematic desquamation of the functional layer of the endometrium, an event precipitated by the precipitous decline in circulating levels of estrogen and progesterone following an unfertilized ovulatory event. Thereafter, during the follicular phase, anterior pituitary secretion of follicle-stimulating hormone (FSH) catalyses the recruitment and maturation of ovarian follicles. A single dominant follicle subsequently prevails, secreting escalating quantities of estrogen to promote proliferative thickening of the endometrial lining in anticipation of potential zygote implantation.
+
+Mid-cycle, ovulation ensues, triggered by an acute surge of luteinizing hormone (LH), culminating in the release of an oocyte into the fallopian tube — a transient but critical window of maximal fertility. In the absence of fertilization, the luteal phase commences: the residual follicular structure, now termed the corpus luteum, secretes progesterone to stabilize the endometrial architecture. Without embryonic implantation, corpus luteum regression ensues, hormonal concentrations diminish sharply, and the cyclical endometrial shedding recommences.
+
+Despite the endogenous predictability of this sequence, the menstrual cycle exhibits considerable vulnerability to extrinsic perturbations — including psychosocial stressors, systemic illnesses, and environmental variables — underscoring the intricate interplay between endocrine function and broader homeostatic mechanisms.
+stem:
+**Identify the correct transformation of the sentence.**
+**"Menstruation initiates with the systematic desquamation of the functional layer of the endometrium."** Which option correctly transforms it into a **passive voice** without changing the meaning?
+A: The functional layer of the endometrium is systematically desquamated, initiating menstruation.
+B: Menstruation is initiating by the desquamation of the functional layer.
+C: The systematic endometrium desquamates itself to initiate menstruation.
+D: The menstruation systematically desquamates the functional layer of the endometrium.
+solution:
+The passive needs "be + past participle", with the layer as the thing acted on: "The functional layer of the endometrium is systematically desquamated", and the participle phrase "initiating menstruation" keeps the original meaning that the shedding begins menstruation. B is not passive ("is initiating" is continuous) and drops "systematic"; C wrongly makes the endometrium shed itself and calls it systematic; D is active and says menstruation sheds the layer, which changes the meaning.
+
+=== 77
+chapter: Reading Comprehension
+subtopic: Finding Facts in the Passage
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+According to the passage, what is the **primary** function of the **corpus luteum** during the luteal phase?
+A: To trigger menstruation by lowering progesterone.
+B: To secrete hormones that maintain endometrial integrity.
+C: To stimulate another round of follicle maturation.
+D: To dissolve immediately after ovulation.
+solution:
+The third paragraph says the corpus luteum "secretes progesterone to stabilize the endometrial architecture", which is option B. Menstruation follows its regression, not its function (A); follicle maturation is driven by FSH in the follicular phase (C); and it regresses only without implantation, not immediately after ovulation (D).
+
+=== 78
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: A
+context_from: 76
+stem:
+**Choose the correct form of the verb for the blank:**
+
+"Despite the endogenous predictability of this sequence, the menstrual cycle ______ considerable vulnerability to extrinsic perturbations."
+A: exhibits
+B: exhibit
+C: exhibiting
+D: exhibited
+solution:
+The subject "the menstrual cycle" is singular and the passage describes a general truth in the simple present, so the verb is "exhibits", as the passage itself prints. "Exhibit" is plural, "exhibiting" is not a finite verb, and "exhibited" is past.
+
+=== 79
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: MODERATE
+answer: B
+context_from: 76
+stem:
+What does **"desquamation"** most closely mean in the context of the passage?
+A: Thickening of the uterine lining
+B: Shedding of the surface layer
+C: Hormone secretion
+D: Cell multiplication
+solution:
+Desquamation is the shedding of the outer layer of a surface; the passage uses it for the shedding of the functional layer of the endometrium at menstruation, and later calls it "endometrial shedding". Thickening is what estrogen does in the follicular phase, and hormone secretion and cell multiplication are different processes.
+
+=== 80
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: A
+context_from: 76
+stem:
+What is the closest synonym for the word **"precipitous"** as used in the passage?
+A: Abrupt
+B: Gradual
+C: Moderate
+D: Predictable
+solution:
+Precipitous means sudden and steep; the passage speaks of a "precipitous decline" in estrogen and progesterone, a sharp, sudden fall. Gradual and moderate are the opposite, and predictable does not mean sudden.
+
+=== 81
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: A
+stem:
+Identify the correct active voice transformation of the following sentence.
+
+The vase had been shattered by the cat.
+A: The cat had shattered the vase.
+B: The cat shatters the vase.
+C: The vase had shattered the cat.
+D: The cat shattered the vase.
+solution:
+"Had been + past participle" is the past perfect passive, so the active keeps the past perfect: the agent "the cat" becomes the subject and "the vase" the object, giving "The cat had shattered the vase." B is simple present, D simple past, and C swaps the doer and the object.
+
+=== 82
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: EASY
+answer: C
+stem:
+Select the most appropriate synonym of the given word. **PANACEA**
+A: Remedy
+B: Solution
+C: Universal cure
+D: Treatment
+solution:
+A panacea is a remedy for all ills, a universal cure. Remedy, solution and treatment are close but lack the "for everything" sense that defines the word.
+
+=== 83
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: EASY
+answer: B
+stem:
+Select the most appropriate synonym of the given word. **CONVICTION**
+A: Doubt
+B: Certainty
+C: Confusion
+D: Hesitation
+solution:
+Conviction means a firmly held belief, certainty. Doubt, confusion and hesitation are its opposites.
+
+=== 84
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: MODERATE
+answer: A
+stem:
+Select the most appropriate antonym of the given word. **Tacit**
+A: Expressed
+B: Implied
+C: Informed
+D: Understood
+solution:
+Tacit means understood or implied without being stated. Its opposite is expressed (stated openly). Implied and understood are synonyms, and informed is unrelated.
+
+=== 85
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+**Choose the sentence containing the homonym of the underlined word:**
+She had a bright \(\underline{\textbf{pupil}}\) in her class.
+A: The pupil of his eye was dilated.
+B: The pupil was late for school.
+C: The new pupil performed well.
+D: The pupil solved the problem quickly.
+solution:
+In the given sentence "pupil" means a student. A homonym is the same word with a different meaning: in A it is the dark opening in the centre of the eye. In B, C and D "pupil" still means a student.
+
+=== 86
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: B
+stem:
+Convert the below given passive voice sentence into active voice.
+
+"The new policy was announced by the minister during the press conference".
+A: The minister announces the new policy during the press conference
+B: The minister announced the new policy during the press conference
+C: The minister is announcing the new policy during the press conference
+D: The minister had announced the new policy during the press conference
+solution:
+"Was announced" is the simple past passive, so the active is simple past: "The minister announced the new policy during the press conference." A is present, C present continuous, D past perfect.
+
+=== 87
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: C
+stem:
+Four parts of a sentence are given below in a jumbled order. When arranged correctly, they form a complete and meaningful sentence. While multiple combinations may appear grammatically correct, choose the one that best conveys the intended meaning as per the given options.
+
+A. in Tamil Nadu
+B. was inaugurated
+C. a new desalination plant
+D. by the Prime Minister
+A: B-D-C-A
+B: D-C-B-A
+C: C-B-D-A
+D: C-D-B-A
+solution:
+The subject "a new desalination plant" (C) takes the passive verb "was inaugurated" (B), followed by the agent "by the Prime Minister" (D) and the place "in Tamil Nadu" (A): "A new desalination plant was inaugurated by the Prime Minister in Tamil Nadu." So C-B-D-A.
+
+=== 88
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: B
+stem:
+Four parts of a sentence are given below in a jumbled order. When arranged correctly, they form a complete and meaningful sentence. While multiple combinations may appear grammatically correct, choose the one that best conveys the intended meaning as per the given options.
+
+A. due to better crop prices
+B. rural consumption
+C. in recent years
+D. has seen steady growth
+A: C-B-D-A
+B: B-D-C-A
+C: A-D-B-C
+D: D-A-B-C
+solution:
+The subject "rural consumption" (B) takes the verb "has seen steady growth" (D), then the time "in recent years" (C) and the reason "due to better crop prices" (A): "Rural consumption has seen steady growth in recent years due to better crop prices." So B-D-C-A. Option A (C-B-D-A) is also grammatical ("In recent years rural consumption has seen steady growth due to better crop prices"), but B-D-C-A is the natural subject-first order the question asks for.
+
+=== 89
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Identify the **misspelt** word:
+A: Magnanimous
+B: Gregarious
+C: Perserverance
+D: Meticulous
+solution:
+The correct spelling is "perseverance" (per-se-ver-ance), with no "r" after the first "e" of "sev". Magnanimous, gregarious and meticulous are spelt correctly.
+
+=== 90
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: EASY
+answer: B
+stem:
+Fill in the blank with the correct degree of comparison:
+
+This project is far ________ than the previous one.
+A: easy
+B: easier
+C: easiest
+D: more easiest
+solution:
+"Than" compares two things, so the comparative is needed: "far easier than". Easy is the positive degree, easiest the superlative, and "more easiest" is a double comparison and always wrong.
+
+=== 91
+chapter: Idioms and Phrases
+subtopic: Idioms: Work and Money
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+**“Put the cart before the horse”**
+A: Prioritize tasks logically
+B: Reverse the proper order
+C: Show urgency
+D: Delegate responsibility
+solution:
+To put the cart before the horse is to do things in the wrong order, reversing the proper sequence. Prioritizing logically is the opposite, and urgency and delegation are unrelated.
+
+=== 92
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+**“ Break new ground”**
+A: Create a mess
+B: Innovate or pioneer
+C: Destroy something
+D: Start agriculture
+solution:
+To break new ground is to do something new that has not been done before, to innovate or pioneer. The other options take the words literally or are unrelated.
+
+=== 93
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+Choose the correctly spelt word that best completes the sentence meaningfully.
+
+His ________ car blocked the main road for hours, causing a major traffic jam.
+A: stationary
+B: stationery
+C: statuary
+D: statutory
+solution:
+Stationary means not moving; a car that does not move blocks the road. Stationery is writing material, statuary means statues, and statutory means fixed by law.
+
+=== 94
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: EASY
+answer: A
+stem:
+**Fill in the blank with the most appropriate option:**
+He was reprimanded not for the error itself, but for his evasion ___ responsibility thereafter.
+A: of
+B: for
+C: to
+D: towards
+solution:
+The noun "evasion" takes "of": evasion of responsibility, as in "evade responsibility". The other prepositions do not collocate with "evasion".
+
+=== 95
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: MODERATE
+answer: C
+stem:
+**Fill in the blank with the most appropriate option:**
+The analyst’s conclusion, while mathematically valid, was marred by a glaring ___ of contextual variables.
+A: abstinence
+B: integration
+C: omission
+D: alignment
+solution:
+"Marred by a glaring ___" needs a fault, and "while mathematically valid" says the flaw lay outside the maths: the conclusion left out the contextual variables, a glaring omission. Integration and alignment would be strengths, not something that mars it, and abstinence is refraining from indulgence, which does not fit.
+
+=== 96
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: B
+stem:
+Choose the correct one-word substitution for:
+
+A person who engages in espionage.
+A: Diplomat
+B: Spy
+C: Proprietor
+D: Investigator
+solution:
+Espionage is spying, so a person who engages in it is a spy. A diplomat represents a country abroad, a proprietor owns a business, and an investigator inquires into matters openly.
+
+=== 97
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: EASY
+answer: C
+flawed: yes
+note: The underline covers only "with silent", so swapping in "silently" literally gives "silently steps"; the intended replacement is clearly for "with silent steps". Read literally, only A ("with silenced steps") is grammatical, though it changes the sense.
+notice: The underline in SSC's print covers only "with silent", not "steps". The answer shown follows SSC's answer key, which replaces the whole phrase.
+stem:
+**Choose the most suitable option to replace the underlined part of the sentence:**
+She walked into the room \(\underline{\text{with silent}}\) steps.
+A: with silenced
+B: in silence
+C: silently
+D: silence
+solution:
+"With silent steps" describes the manner of her walking, which an adverb expresses most concisely: "She walked into the room silently." Replacing only the underlined words leaves "steps" behind, so read the option as replacing the phrase "with silent steps", which is the only way any option fits. "With silenced steps" changes the meaning (as if someone silenced them), and "in silence steps" and "silence steps" are ungrammatical.
+
+=== 98
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: A
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage.**
+1. Next, the patient is given a mild sedative.
+2. First, the doctor checks vital signs.
+3. After the procedure, the patient is monitored for side effects.
+4. Then, the injection is administered.
+A: 2-1-4-3
+B: 2-3-1-4
+C: 1-2-4-3
+D: 1-2-3-4
+solution:
+The sequence words settle it: "First" (2), "Next" (1), "Then" (4), "After the procedure" (3). So 2-1-4-3.
+
+=== 99
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: MODERATE
+answer: D
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage**
+1. A new cohort of civil officers is inducted through lateral recruitment streams.
+2. Training schedules are personalized via role-specific benchmarks.
+3. Induction records are submitted for background standardization.
+4. Cross-department placements are finalized.
+A: 4-3-2-1
+B: 3-2-1-4
+C: 2-1-4-3
+D: 1-3-2-4
+solution:
+The officers must first be inducted (1); their induction records are then submitted (3); training is personalized (2); and only after training are the placements finalized (4). So 1-3-2-4. Every other option puts a later step (placements, records or training) before the induction it depends on.
+
+=== 100
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+She caught the **train** just before it departed.
+A: He had to train hard for the marathon.
+B: The train was unusually delayed.
+C: They boarded the overnight train.
+D: The steam train whistled loudly.
+solution:
+In the given sentence "train" is a noun, a railway train. The homonym with a different meaning is in A, where "train" is a verb meaning to practise or prepare. In B, C and D it is still a railway train.
+

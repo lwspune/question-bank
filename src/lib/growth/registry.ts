@@ -107,6 +107,15 @@ export const PAPER_PAGES_SIGNUPS_KEEP = 10;
 export const PAPER_PAGES_CHATGPT_KEEP = 2;
 
 /**
+ * "question-pages" (QUESTION_PAGES_SPEC.md section 6): roll the pages out to
+ * every exam if pilot pages bring this many ChatGPT signups in 4 weeks and the
+ * site's Google-indexed count does not fall...
+ */
+export const QUESTION_PAGES_SIGNUPS_KEEP = 30;
+/** ...and drop them under this many. */
+export const QUESTION_PAGES_SIGNUPS_DROP = 10;
+
+/**
  * "notes-titles": keep the student wording on the notes titles if signups
  * whose first page was a /notes page reach this share of all signups in the
  * window. A SHARE, not a count: the four weeks before already held 20 of 511
@@ -485,6 +494,15 @@ export const PRACTICE_TRIAL_BASELINE_PCT = 6;
  */
 export const V_INTL_ASKERS_KEEP = 10;
 export const V_INTL_RETURNERS_KEEP = 3;
+/**
+ * "download-pass": of students (staff left out) shown a download box's pass
+ * offer from 3 Nov to 30 Nov 2026, the share who then paid for a pass (16 of
+ * 403: 9 Premium, 7 Practice) and the takings per student shown (Rs 5,866).
+ */
+export const DOWNLOAD_PASS_BASELINE_PAID_PCT = 4.0;
+export const DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET = 14.6;
+/** "download-pass": keep at this share of students shown the offer paying, or more (with takings per student not below the baseline). */
+export const DOWNLOAD_PASS_KEEP_PAID_PCT = 6;
 /** "practice-trial": keep at this share of offered students buying, or more. */
 export const PRACTICE_TRIAL_KEEP_PCT = 10;
 /** "practice-trial": switch off at this share or less. */
@@ -690,7 +708,9 @@ export type Readout =
   | "notes-visuals"
   | "partner-courses"
   | "exam-rooms"
-  | "homi-bhabha-score";
+  | "homi-bhabha-score"
+  | "download-pass"
+  | "question-pages";
 
 export type Experiment = {
   id: string;
@@ -1721,7 +1741,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "exam-rooms",
     title: "Exam rooms: does an in-app group chat bring students back?",
     change:
-      "A bubble at the bottom left (V keeps the right) opens Exam rooms for every signed-in student: one room per exam, listing only the exams on their profile, each with Join and the room's rules. In a room: a past question pinned every morning (Most Asked first, the team can swap it), doubts and replies, Ask V on a doubt (V answers in the room, 5 a day per student), Report (3 reports hide a message), and no member counts, ranks or links. The owner reviews reports at /dashboard/rooms and gets an evening email.",
+      "A bubble at the bottom left (V keeps the right) opens Exam rooms for every signed-in student: one room per exam, listing only the exams on their profile, each with Join and the room's rules. In a room: a past question pinned every morning (Most Asked first, the team can swap it), doubts and replies, Ask V on a doubt (V answers in the room, 5 a day per student), Report (3 reports hide a message), and no member counts, ranks or links. The owner reviews reports at /dashboard/rooms and gets an evening email. From 2026-11-30 (owner, after two CBSE 12 students asked for more questions) three questions a day at 07:00, 13:00 and 19:00 IST instead of one, and under an answered one \"n% students got this right\" (every answer to it anywhere: mocks, bank, board, drill, V, circles, classroom) plus the repeat line: read joiners' answers per day before and after that date apart.",
     why: "Owner's call (2026-11-25), on the TotalGadha model: students sit in Telegram and WhatsApp exam groups for daily questions and doubts, and every one of those visits happens outside PYQ Vault. Claude first advised against it (thin rooms across many exams, students who come in bursts, the friends-only study circle at 3.8% Yes on 15 Nov); the owner chose every exam on day one over a pilot.",
     metric:
       "From exam_room_members, exam_room_messages and user_activity (scripts/rooms/readout.sql; staff left out): students who joined, joiners' active days in the 14 days after joining vs students active on the same days before who did not join, student messages a day per room, Ask V uses, reports and hides",
@@ -1898,6 +1918,34 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-29",
     windowDays: 63,
     readout: "homi-bhabha-score",
+    status: "running",
+  },
+  {
+    id: "question-pages",
+    title: "One page per question (pilot)",
+    change:
+      "Every past-year question with a worked solution in JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025 (~14,900) gets its own page under its chapter, /questions/<exam>/<subject>/<chapter>/<first words>-<id>: the stem as the heading, the answer and full solution open with no sign-in, the sitting, the repeat line, the share who got it right, the chapter's weight, the paper's previous and next question and similar questions. Each chapter page's card links it (Question page). Bing first: a googlebot-only noindex, a separate sitemap (/questions-sitemap.xml) sent to Bing and IndexNow, not to Google.",
+    why: "ChatGPT brings ~57% of signups and links chapter pages (897 of ~1,430 ChatGPT signups in the 28 days to 2026-12-01 landed on one), never a question: no page of ours is a close match for a pasted question, the search Allen, Cracku and Competishun each answer with one page per question.",
+    metric:
+      "ChatGPT signups whose first page was a question page (student_profiles.acq_landing with five path segments under /questions), against chapter-page landings for the same exams (baseline 28 days to 2026-12-01: MH HSC 12 223, SSC CGL 134, JEE Mains 55); the pilot's indexed share in Bing Webmaster Tools; the site's Google-indexed count",
+    rule: `Roll out to every exam if pilot pages bring ${QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups in 4 weeks and the site's Google-indexed count does not fall; drop them under ${QUESTION_PAGES_SIGNUPS_DROP}. Proposal: the owner sets the final rule.`,
+    liveSince: "2026-12-01",
+    windowDays: 28,
+    readout: "question-pages",
+    status: "running",
+  },
+  {
+    id: "download-pass",
+    title: "A short Download Pass after a no at a download box",
+    change:
+      "When a student taps a reason for not buying under a download box's Premium Pass offer (/browse, mock and board papers, homework, formula and revision sheets), the box adds \"Just need papers for a few days?\" with the Download Pass: PDF downloads only, 7 days for Rs 79 at launch (scope download_pass, migration 0303). It lifts no online limit and is never a wall's first offer or a /pricing card. It shows only while its plan is active at /dashboard/pricing.",
+    why: "From 3 to 30 Nov 403 students met the download box's offer and 16 paid (4.0%), while 129 told us why not. Download buyers come for one paper before a test (median 1 answer revealed before paying, 2 after), and Rs 499 for 6 months is more than that need. Shown only after a no, it should add buyers without taking Premium's.",
+    metric:
+      "Of students shown a download box's offer, the share who pay for any pass and the takings per student shown, against 4.0% and Rs 14.6 before; plus the offer's seen, tapped and checkout counts. scripts/billing/download-pass-readout.sql (set its window).",
+    rule: `Read at 4 weeks. Keep if ${DOWNLOAD_PASS_KEEP_PAID_PCT}%+ of students shown the offer pay and takings per student stay at Rs ${DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET}+; switch the plan off at /dashboard/pricing if takings per student fall below that (Premium buyers moved down). In between, run 4 more weeks. Small numbers (about 100 students a week), so a rough read.`,
+    liveSince: "2026-12-01",
+    windowDays: 28,
+    readout: "download-pass",
     status: "running",
   },
   {
@@ -2099,11 +2147,23 @@ export type ReadingMetric =
   | "v-follow-up"
   | "visual-finished"
   | "visual-still"
-  | "homework-day-visitors";
+  | "homework-day-visitors"
+  | "question-page-signups"
+  | "question-page-bing-indexed";
 
 export type Reading = { on: string; value: number; note?: string };
 
 export const READINGS: Record<ReadingMetric, { label: string; source: string; entries: Reading[] }> = {
+  "question-page-signups": {
+    label: "ChatGPT signups whose first page was a question page",
+    source: "student_profiles (staff excluded) where acq_source ilike '%chatgpt%' and acq_landing has five path segments under /questions, created_at >= the live date",
+    entries: [],
+  },
+  "question-page-bing-indexed": {
+    label: "Question pages indexed by Bing",
+    source: "Bing Webmaster Tools, Sitemaps: /questions-sitemap.xml, indexed URLs (read by hand)",
+    entries: [],
+  },
   "google-indexed": {
     label: "Google indexed pages",
     source: "Search Console → Pages → Indexed",

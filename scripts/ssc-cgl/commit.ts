@@ -26,7 +26,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { commitStaged } from "../../src/lib/upload/commit";
 import { CREATED_BY, DAYS, ORG_ID, OUT, requireExamIdOf, requireShift } from "./config";
-import { parseCommitRows, type CommitRow as Row } from "./rows";
+import { figureFiles, parseCommitRows, type CommitRow as Row } from "./rows";
+import { checkFigureFile } from "../lib/figures/watermark";
+import { type ScoredFigure, watermarkErrors } from "./watermarkGate";
 
 function loadEnv() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -53,6 +55,22 @@ async function main() {
   // The sheet (assemble.ts) is the count: 100, less any questions DAYS declares the source lacks.
   const sheetCount: number = JSON.parse(readFileSync(join(OUT, shift.id, "questions.json"), "utf8")).questions.length;
   if (rows.length !== sheetCount) errs.push(`expected ${sheetCount} rows (the sheet's count), found ${rows.length}`);
+
+  // Watermark gate (watermarkGate.ts): every figure is scored before anything is written.
+  const cleanFile = join(__dirname, "watermark-clean.json");
+  const clean = new Set<string>(existsSync(cleanFile) ? JSON.parse(readFileSync(cleanFile, "utf8")) : []);
+  const scored: ScoredFigure[] = [];
+  for (const r of rows) {
+    for (const f of figureFiles(r)) {
+      // rows.json holds absolute paths from wherever build.ts ran: a moved or removed worktree leaves them dangling.
+      if (!existsSync(f)) errs.push(`Q${r.questionNumber} figure file missing: ${f} (re-run build.ts ${shift.id} here)`);
+      else scored.push({ shift: shift.id, file: f, fraction: await checkFigureFile(f) });
+    }
+  }
+  const wm = watermarkErrors(scored, clean);
+  for (const e of wm) console.log(`  - ${e}`);
+  errs.push(...wm);
+  console.log(`watermark check: ${scored.length} figure file(s), ${wm.length} to look at`);
 
   if (!apply) {
     console.log("\n[dry-run] pass --apply to write. Nothing inserted.");

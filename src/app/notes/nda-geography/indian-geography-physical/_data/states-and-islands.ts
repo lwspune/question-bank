@@ -24,7 +24,7 @@ export const STATES_AND_ISLANDS_NOTE: SubtopicNote = {
         rows: [
           {
             cells: ["Assam's borders", "**2 countries (Bhutan, Bangladesh), 7 Indian states**"],
-            noteAmber: "NDA 2025 NDA-2 keyed this as '3 countries, 7 states' (option C). Geographically Assam borders only 2 countries — it does NOT touch China (that is Arunachal). Treat the official answer as a paper quirk; the correct count is 2.",
+            noteAmber: "NDA 2025 (Sep) offered '3 countries, 7 states' as a trap. Assam borders only 2 countries: it does NOT touch China (that is Arunachal Pradesh) or Myanmar.",
             pyqExampleId: "8f34b21d-43f1-4912-9925-8ce36db572d8",
           },
           {

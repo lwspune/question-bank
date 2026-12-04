@@ -1,0 +1,1799 @@
+SSC CGL 2026 Tier I, 5 October 2026, Shift 3. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: MODERATE
+answer: A
+stem:
+In the following question, select the related word from the given alternatives.
+**Corundum: Sapphire:: Carbon:?**
+A: Graphene
+B: Rhombohedral
+C: Anatomy
+D: Gold
+solution:
+Sapphire is a form (a gem variety) of the mineral corundum, which is aluminium oxide.
+
+In the same way we need a form of carbon. Graphene is an allotrope of carbon (a single layer of carbon atoms).
+
+Rhombohedral is a crystal system, anatomy has nothing to do with carbon, and gold is a different element.
+
+=== 2
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: A
+stem:
+If @ \(\rightarrow\) A is added to B
+^ \(\rightarrow\) A is multiplied by B
+% \(\rightarrow\) A is divided by B
+\$ \(\rightarrow\) B is subtracted from A
+Then: **[(144 % 12) @ (7 ^ 2)] \$ [64 % 8]**
+A: 18
+B: 20
+C: 22
+D: 24
+solution:
+Replace the symbols: [(144 \(\div\) 12) + (7 \(\times\) 2)] \(-\) [64 \(\div\) 8].
+
+144 \(\div\) 12 = 12 and 7 \(\times\) 2 = 14, so the first bracket is 12 + 14 = 26.
+
+64 \(\div\) 8 = 8.
+
+26 \(-\) 8 = 18.
+
+=== 3
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+You are reporting to a newly appointed manager who is noticeably younger and has less professional experience than you. You find some of their decisions lacking in strategic depth.
+**Question:** What is the most constructive way to respond while maintaining professionalism and team harmony?
+A: Regularly question and oppose their decisions to assert your seniority
+B: Raise concerns with upper management without first attempting resolution
+C: Offer thoughtful, experience-based input in a respectful and supportive manner
+D: Subtly discredit their authority to regain influence among peers
+solution:
+Sharing your experience respectfully helps the manager make better decisions and keeps the team working together.
+
+Opposing every decision (A) and discrediting the manager (D) damage harmony, and going over the manager's head without first talking to them (B) is unprofessional.
+
+=== 4
+chapter: Syllogism
+subtopic: Two-Statement Syllogism
+difficulty: EASY
+answer: D
+flawed: yes
+note: Option B ("Some fruits may be red") is also valid as a possibility, since nothing rules it out; D is the only definite conclusion.
+notice: Option B is also true as a possibility, so two options can be defended. The answer shown follows SSC's answer key, the only definite conclusion.
+stem:
+**If some fruits are apples and some apples are red,** what logically follows?
+A: Some red things are fruits
+B: Some fruits may be red
+C: All red things are apples
+D: Some apples are fruits
+solution:
+"Some fruits are apples" can be reversed: some apples are fruits. So D follows for certain.
+
+The apples that are red need not be the apples that are fruits, so "Some red things are fruits" (A) is not certain, and nothing says all red things are apples (C).
+
+B only states a possibility. It is not contradicted, but it is not a definite conclusion; the one conclusion that must follow is D.
+
+=== 5
+chapter: Arithmetic Reasoning
+subtopic: Calculation and Number Facts
+difficulty: EASY
+answer: C
+flawed: yes
+note: Two options violate the condition: 2701049 ends in 9 and 2701064 ends in 4, and neither 9 nor 4 is prime (read as two-digit endings, 49 and 64 are not prime either).
+notice: Two options (B and C) break the rule as printed. The answer shown follows SSC's answer key.
+stem:
+In MH (27), roll numbers must end in prime digits in Room 01.
+**Question:** Which number violates this condition?
+A: 2701023
+B: 2701049
+C: 2701064
+D: 2701097
+solution:
+The prime digits are 2, 3, 5 and 7.
+
+2701023 ends in 3 and 2701097 ends in 7, both prime.
+
+2701064 ends in 4, which is even and not prime, so it violates the condition.
+
+2701049 ends in 9 (= 3 \(\times\) 3), which is not prime either, so this number also violates the condition; the question has two such options. The even ending 4 is the clearest violation.
+
+=== 6
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: B
+stem:
+**Statement:** "Sustainable development cannot be achieved without balancing environmental concerns with economic growth."
+**Conclusions:**
+I. Environmental sustainability and economic growth are mutually exclusive.
+II. Both environment and economy must be considered to achieve sustainability.
+A: Only I follows
+B: Only II follows
+C: Both follow
+D: Neither follows
+solution:
+The statement says the two must be balanced, which means both have to be considered together. So II follows.
+
+If they were mutually exclusive they could not be balanced, so I contradicts the statement and does not follow.
+
+=== 7
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: C
+stem:
+If # means square of number, @ means cube of number, % means subtract 5, and & means add 2, then what is value of: 3 @ % & = ?
+A: 20
+B: 22
+C: 24
+D: 25
+solution:
+3 @ = \(3^3\) = 27.
+
+27 % = 27 \(-\) 5 = 22.
+
+22 & = 22 + 2 = 24.
+
+=== 8
+chapter: Order, Ranking and Arrangement
+subtopic: Scheduling and Puzzles
+difficulty: MODERATE
+answer: C
+stem:
+Eight friends — P, Q, R, S, T, U, V, and W — are sitting around a square table, with one person on each side and one at each corner. P and S are seated opposite each other, as are Q and T. V is seated to the left of S, while U is to the right of S. W is directly opposite V. R occupies one of the corner seats. Based on this arrangement, who is seated diagonally opposite to R?
+A: P
+B: Q
+C: U
+D: T
+solution:
+Number the 8 seats 1 to 8 around the table, so that seat k is opposite seat k + 4.
+
+Put S in seat 1 and P opposite in seat 5. V and U are the neighbours of S: V in seat 2 and U in seat 8.
+
+W is opposite V, so W is in seat 6. Seats 3, 4 and 7 are left for Q, T and R. Q and T must be opposite each other, and only seats 3 and 7 are opposite, so R is in seat 4.
+
+R sits at a corner, so the even seats 2, 4, 6, 8 are the corners (V, R, W, U) and S, Q, P, T sit on the sides.
+
+The corner diagonally opposite seat 4 is seat 8, which is U.
+
+=== 9
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: D
+stem:
+Solve: If ‘+’ means ‘\(-\)’, ‘\(-\)’ means ‘\(\times\)’, ‘\(\times\)’ means ‘\(\div\)’, and ‘\(\div\)’ means ‘+’,
+**then what is the value of: \(36 - 3 \times 4 + 2 \div 1 = ?\)**
+A: 23
+B: 24
+C: 25
+D: 26
+solution:
+Replace the signs: \(36 \times 3 \div 4 - 2 + 1\).
+
+\(36 \times 3 = 108\) and \(108 \div 4 = 27\).
+
+\(27 - 2 + 1 = 26\).
+
+=== 10
+chapter: Mathematical Operations
+subtopic: Signs to Balance an Equation
+difficulty: MODERATE
+answer: C
+stem:
+If \(+ = \div\), \(- = +\), \(\times = -\), and \(\div = \times\), then which of the following equations is correct?
+A: \(180 + 30 - 10 \times 4 = 35\)
+B: \(256 \div 8 + 12 - 4 = 224\)
+C: \(144 \times 12 - 6 + 3 = 134\)
+D: \(196 - 49 + 14 \times 2 = 200\)
+solution:
+Replace the signs in each option.
+
+A: \(180 \div 30 + 10 - 4 = 6 + 10 - 4 = 12\), not 35.
+
+B: \(256 \times 8 \div 12 + 4 = 2048 \div 12 + 4\), not a whole number, not 224.
+
+C: \(144 - 12 + 6 \div 3 = 144 - 12 + 2 = 134\). Correct.
+
+D: \(196 + 49 \div 14 - 2 = 196 + 3.5 - 2 = 197.5\), not 200.
+
+=== 11
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+**Read the following scenario carefully and choose the most appropriate transportation option that fulfills all the given criteria.**
+Ravi wants to learn photography in his spare time but prefers flexibility and can’t travel often due to a tight job schedule. Which learning method should he choose?
+A: Enroll in a full-time diploma course.
+B: Subscribe to a structured online course with flexible deadlines.
+C: Attend daily workshops at a local academy.
+D: Wait until he can take long leave and join a studio.
+solution:
+Ravi needs flexibility and cannot travel often. An online course with flexible deadlines needs no travel and fits around his job.
+
+A full-time course (A) and daily workshops (C) clash with his job and need travel, and waiting for long leave (D) puts off learning instead of fitting it into his spare time.
+
+=== 12
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: A
+stem:
+**Match the following Emotional Intelligence dimensions with their characteristics:**
+| List I (EI Dimensions): | List II (Characteristics): |
+|---|---|
+| Self-awareness | Ability to guide others' emotions and actions |
+| Self-management | Being able to sense what others feel and want |
+| Self-motivation | Knowledge of true feelings at the moment |
+| Empathy | Handling one's emotions to facilitate tasks |
+| Social skills | Staying on course towards desired goals |
+A: a-iii, b-iv, c-v, d-ii, e-i
+B: a-i, b-ii, c-iii, d-v, e-iv
+C: a-v, b-iv, c-ii, d-i, e-iii
+D: a-ii, b-iii, c-iv, d-v, e-i
+solution:
+The lists are read in printed order: List I as a to e and List II as i to v.
+
+a. Self-awareness is knowing your true feelings at the moment: iii.
+
+b. Self-management is handling your emotions so that they help the task: iv.
+
+c. Self-motivation is staying on course towards your goals: v.
+
+d. Empathy is sensing what others feel and want: ii.
+
+e. Social skills are guiding others' emotions and actions: i.
+
+So a-iii, b-iv, c-v, d-ii, e-i.
+
+=== 13
+chapter: Arithmetic Reasoning
+subtopic: Calculation and Number Facts
+difficulty: EASY
+answer: B
+stem:
+In a group of 120 students, every 8th student knows French, and every 10th knows Spanish.
+How many students know both the languages?
+A: 2
+B: 3
+C: 4
+D: 5
+solution:
+A student knows both if their position is a multiple of both 8 and 10, that is a multiple of LCM(8, 10) = 40.
+
+The multiples of 40 up to 120 are 40, 80 and 120, so 3 students know both.
+
+=== 14
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: D
+stem:
+Pick the correct inference:
+Studies show people who walk daily are less likely to develop heart conditions.
+A: Walking daily guarantees a healthy heart
+B: Heart health depends solely on walking
+C: People who don’t walk are always unhealthy
+D: Regular walking may reduce the risk of heart issues
+solution:
+"Less likely" speaks of a lower risk, not a certainty. So regular walking may reduce the risk of heart issues.
+
+A ("guarantees"), B ("solely") and C ("always") claim far more than the studies show.
+
+=== 15
+chapter: Non-Verbal Series and Analogy
+subtopic: Figure Analogy
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Examine the first set of figures in Image X. There is a particular relationship between the first and second figures. Using the same connection, select the missing figure from Image Y's options for the second pair.
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+In the first pair, a square holding a small upright triangle becomes a large upright triangle holding a small shaded square: the inner and outer shapes swap places and the new inner square is shaded.
+
+The second figure is a square holding a small inverted triangle, so the answer is a large inverted triangle holding a small shaded square. That is figure 3.
+
+Figure 1 is upright, figure 2 has an unshaded square, and figure 4 holds a triangle instead of a square.
+
+=== 16
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Based on the Venn diagram given in the image, how many educated women are employed?
+
+Note: In the Venn diagram, the big circle represents "Employed women", small circle represents "Backward women", and the triangle represents "Educated women".
+A: 22
+B: 6
+C: 18
+D: 12
+solution:
+The triangle (educated) holds 16, 22, 6 and 12. The big circle (employed) holds 12, 6, 10 and 14.
+
+The regions inside both the triangle and the big circle are 12 (educated and employed, not backward) and 6 (educated, employed and backward).
+
+Educated women who are employed = 12 + 6 = 18.
+
+=== 17
+chapter: Paper Folding and Cutting
+subtopic: Other Folds and Transparent Sheets
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+In Image X, a set of three figures, 1, 2 and 3, showing a sequence of folding a piece of paper. Figure 3 illustrates the process of cutting the folded paper. Select a figure from Image Y that most closely resembles the unfolded form of figure 3.
+A: A
+B: B
+C: C
+D: D
+solution:
+The paper is folded in three: the left and right strips are folded onto the middle strip (figure 1). The strip is then folded in half from top to bottom (figure 2), leaving the lower half of the middle strip.
+
+On it a triangle pointing left is cut, and a round notch is cut at the bottom edge.
+
+Unfolding the half fold mirrors the cuts upward: two left-pointing triangles in the middle strip, and notches at both the top and the bottom edge (opening upward at the top, downward at the bottom).
+
+Unfolding the side strips mirrors the middle strip to the left and right: those strips get right-pointing triangles and notches at both edges too.
+
+So the sheet shows triangles in the order right, left, right in two rows, with notches opening up along the top and down along the bottom. That is figure C; A and B have the notches turned sideways, and D has the triangles the other way round.
+
+=== 18
+chapter: Non-Verbal Series and Analogy
+subtopic: Moving Round the Box
+difficulty: HARD
+answer: C
+figure: stem
+stem:
+Choose the appropriate figure from Image Y to follow the pattern in Image X.
+A: A
+B: B
+C: C
+D: D
+solution:
+The first figure has four parts round its centre: a single point on the left, a two-peaked M on top, a single point on the right and a short bent stub at the bottom.
+
+From figure to figure these parts turn one by one through 90 degrees anticlockwise: the M becomes a two-pointed zigzag on the left, the bottom stub becomes the L-shaped stub on the right, and the right point turns towards the top (the forked shape in figure 4).
+
+The last part to turn is the left point, which ends at the bottom, and the top part settles as a single point. The next figure is therefore the first figure turned 90 degrees anticlockwise: zigzag on the left, a single point on top, a straight stub on the right and a point at the bottom.
+
+That is figure C.
+
+=== 19
+chapter: Non-Verbal Series and Analogy
+subtopic: Counting Elements
+difficulty: EASY
+answer: D
+figure: stem
+stem:
+Choose the figure that stands out from the rest of the figures in the given image.
+A: A
+B: B
+C: C
+D: D
+solution:
+In A a square (4 sides) holds a pentagon (5 sides), in B a triangle (3) holds a square (4), and in C a pentagon (5) holds a hexagon (6). In each, the inner shape has one side more than the outer shape.
+
+In D a square (4 sides, standing on a corner) holds a triangle (3 sides): the inner shape has one side fewer. So D stands out.
+
+=== 20
+chapter: Non-Verbal Series and Analogy
+subtopic: Moving Round the Box
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Choose the figure that is different from the rest of the figures shown in the given image.
+A: A
+B: B
+C: C
+D: D
+solution:
+Each figure is a circle with three radii, making two narrow sectors side by side, and a dot in one of them.
+
+Going clockwise round the circle, in B, C and D the dot is in the first of the two sectors.
+
+In A the dot is in the second sector (the figure is a mirror image of the others), so A is different.
+
+=== 21
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: MODERATE
+answer: A
+figure: stem+options
+stem:
+In the following question, complete the missing portion of the question figure by selecting from the given answer figures (a), (b), (c) and (d).
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+The figure is a circle centred at the meeting point of the four squares, with four petals (lens shapes) along the lines from the centre. Each square holds a quarter of the circle and half of two petals.
+
+The missing bottom-right square has the centre at its top-left corner. It must hold a quarter arc from the top edge (near the right) to the left edge (near the bottom), and two half petals: one along the top edge bulging down, one along the left edge bulging right, both starting at the top-left corner.
+
+Option A has exactly this. B, C and D have their arcs meeting at the bottom-right corner instead.
+
+=== 22
+chapter: Venn Diagrams
+subtopic: Logical Venn Diagrams
+difficulty: EASY
+answer: C
+figure: options
+stem:
+Select the Venn diagram that best illustrates the relationship between the following classes.
+Bat, Human, Mammals
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Bats and humans are both mammals, but no bat is a human.
+
+So two separate circles (bat and human) lie inside one big circle (mammals). That is diagram C.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: MODERATE
+answer: B
+stem:
+In these type of questions, a set of necessary conditions and qualifications required to be fulfilled by the candidate for a certain vacancy in job/promotion/admission in a college etc conditions along with the biodata of certain candidates who have applied for the same is given. You are required to evaluate and assess a candidate's eligibility and thereby decide upon the appropriate course of action to taken from among the given alternatives.
+
+A hospital is hiring candidates for the role of Clinical Operations Coordinator. The selection will be made based on the following criteria:
+(i) Age must be between 27 and 40 years as on 01/06/2024.
+(ii) Must possess a Master’s degree in Hospital Administration or MBA in Healthcare Management.
+(iii) Must have at least 5 years of hospital administration experience.
+(iv) Must be trained in ERP hospital software.
+(v) Must be certified in Advanced First Aid or Emergency Response Management.
+
+Exceptions:
+(1) If the candidate has 3–4 years of hospital experience but has worked in a JCI-accredited hospital, a probationary appointment may be offered.
+(2) If the candidate holds a Postgraduate Diploma (instead of a Master's) but has 6+ year’s experience and all other criteria, the case can be referred to the HR Board.
+
+'Joseph D’Mello, born September 22, 1982, holds a Master’s in Healthcare, 5 year’s experience in a private clinic, not trained in ERP, but holds Emergency certification.'
+A: Selected
+B: Not Selected
+C: Refer to HR Board
+D: Probation appointment
+solution:
+Born on 22 September 1982, Joseph is 41 years old on 01/06/2024, above the limit of 40, so he fails condition (i).
+
+He is also not trained in ERP, so he fails condition (iv), and his experience is in a private clinic rather than hospital administration.
+
+Neither exception covers age or ERP training, so he is not selected.
+
+=== 24
+chapter: Dice and Cubes
+subtopic: Cube Nets
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+Select the dice that can be formed by folding the given sheet in the form of a cube.
+A: Only 2 can be formed
+B: Only 3 can be formed
+C: None can be formed
+D: 1 and 4 can be formed
+solution:
+The sheet has D, B, E in the top row and A, F, C in the bottom row, with C under D.
+
+In the row A, F, C, A and C are one face apart, so they are opposite. In the row D, B, E, D and E are opposite. The faces left, F and B, are opposite.
+
+Dice 1 shows A and C together, dice 2 shows D and E together, dice 3 shows D and E together, and dice 4 shows F and B together. Each shows a pair of opposite faces side by side, so none can be formed.
+
+=== 25
+chapter: Series
+subtopic: Letter Series with Blanks
+difficulty: EASY
+answer: B
+stem:
+Fill in the blanks (_) using one of the following four options such that the series follows a specific pattern in the given order.
+b a _ a b _ b a _ a b a b a b _
+A: abab
+B: baba
+C: aabb
+D: bbaa
+solution:
+The series is "ba" repeated: b a b a b a b a b a b a b a b a.
+
+The blanks are in places 3, 6, 9 and 16, which need b, a, b and a.
+
+So the answer is baba.
+
+=== 26
+subject: Current Affairs
+chapter: Defence and Military Exercises
+subtopic: Armed Forces — Organisation, Commands and Operations
+difficulty: MODERATE
+answer: B
+stem:
+Who was the Director General of Air operations during Operation Sindoor?
+A: AN Pramod
+B: A.K Bharti
+C: S.S. Sharda
+D: Bipin rawat
+solution:
+Air Marshal A.K. Bharti was the Director General of Air Operations (DGAO) during Operation Sindoor (May 2025) and briefed the media with the DGMO and DGNO. Air Marshal A.N. Pramod held the post before him, and General Bipin Rawat was India's first Chief of Defence Staff (died 2021).
+
+=== 27
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Agriculture and the Green Revolution
+difficulty: EASY
+answer: B
+stem:
+If a region has a Net Sown Area (NSA) of 80,000 hectares and a Gross Cropped Area (GCA) of 120,000 hectares, what is the cropping intensity?
+A: 125%
+B: 150%
+C: 160%
+D: 180%
+solution:
+Cropping intensity = \(\frac{\text{GCA}}{\text{NSA}} \times 100\) = \(\frac{120000}{80000} \times 100\) = 150%.
+
+=== 28
+subject: Polity
+chapter: Fundamental Rights, DPSP and Local Governance
+subtopic: Directive Principles of State Policy
+difficulty: EASY
+answer: A
+stem:
+**Consider the below statements:**
+1. Promotion of international peace is a part of DPSP.
+2. The DPSPs are enforceable by courts.
+3. Protection of monuments is a fundamental right.
+Which is/are **true**?
+A: Only 1
+B: 1 and 2 only
+C: 2 and 3 only
+D: 1,2 and 3 all
+solution:
+Statement 1 is true: Article 51 (a DPSP) asks the State to promote international peace and security.
+
+Statement 2 is false: Article 37 says the DPSPs are not enforceable by any court.
+
+Statement 3 is false: protection of monuments is a DPSP (Article 49), not a fundamental right.
+
+So only 1 is true.
+
+=== 29
+subject: Static GK
+chapter: Sports and Games
+subtopic: Olympic, Paralympic and Asian Games
+difficulty: EASY
+answer: B
+stem:
+Which Indian city hosted the 2010 Commonwealth Games?
+A: Mumbai
+B: New Delhi
+C: Hyderabad
+D: Chennai
+solution:
+The XIX Commonwealth Games were held in New Delhi in October 2010, the first time India hosted the Games.
+
+=== 30
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Firsts and Famous Personalities
+difficulty: MODERATE
+answer: A
+stem:
+**Find incorrect pairs of Indian Famous persons with their field :**
+1. Kailash Satyarthi: Film Director
+2. Lala Lajpat Rai: Freedom Fighter
+3. Murlikant Petkar: Book Writer
+4. Lata Mangeshkar: Playback Singer
+A: 1 and 3
+B: 1 only
+C: 3 only
+D: 2 only
+solution:
+Kailash Satyarthi is a child rights activist (Nobel Peace Prize 2014), not a film director, so pair 1 is incorrect.
+
+Murlikant Petkar is a para swimmer, India's first Paralympic gold medallist (Heidelberg 1972), not a book writer, so pair 3 is incorrect.
+
+Lala Lajpat Rai (freedom fighter) and Lata Mangeshkar (playback singer) are correct. So 1 and 3 are incorrect.
+
+=== 31
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Making and Features of the Constitution
+difficulty: EASY
+answer: B
+stem:
+**Match the following Schedules with their subject matter:**
+
+| Column A (Schedule) | Column B (Subject Matter) |
+|---|---|
+| A. Seventh Schedule | 1. Languages recognized by the Constitution |
+| B. Eighth Schedule | 2. Distribution of powers between Union and States |
+| C. Eleventh Schedule | 3. Municipalities: Functional items |
+| D. Twelfth Schedule | 4. Panchayats: Functional items |
+A: A–1, B–2, C–3, D–4
+B: A–2, B–1, C–4, D–3
+C: A–4, B–3, C–1, D–2
+D: A–3, B–4, C–2, D–1
+solution:
+Seventh Schedule: Union, State and Concurrent Lists (distribution of powers), so A-2.
+
+Eighth Schedule: the 22 languages recognised by the Constitution, so B-1.
+
+Eleventh Schedule: 29 functional items of Panchayats (73rd Amendment), so C-4.
+
+Twelfth Schedule: 18 functional items of Municipalities (74th Amendment), so D-3.
+
+=== 32
+subject: Static GK
+chapter: Art and Culture
+subtopic: Music, Musicians and Instruments
+difficulty: MODERATE
+answer: A
+stem:
+Maand, a traditional raga-turned-folk form associated with royal courts, belongs to which Indian state?
+A: Rajasthan
+B: Uttar Pradesh
+C: Gujarat
+D: Madhya Pradesh
+solution:
+Maand is a Rajasthani singing style that grew in the courts of the Rajput rulers; "Kesariya Balam" is its best-known song and Allah Jilai Bai its famous exponent.
+
+=== 33
+subject: Static GK
+chapter: Art and Culture
+subtopic: Folk Dances of Central, East and North-East India
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following statements about the tribal dance form 'Dhimsa' is/are **correct?**
+1. Dhimsa originated in Koraput district of Odisha.
+2. It reflects daily tribal activities such as farming and collecting leaves.
+3. It is now primarily performed in urban centres of Tamil Nadu.
+A: 1 and 2 only
+B: 1,2 and 3
+C: 2 and 3 only
+D: 1 and 3 only
+solution:
+Dhimsa is a tribal group dance of the Koraput region of Odisha (also danced in the Araku valley of Andhra Pradesh), performed at festivals and weddings, with movements drawn from daily life such as farming and gathering. It is not a dance of Tamil Nadu's cities, so statement 3 is wrong. Statements 1 and 2 are correct.
+
+=== 34
+subject: Static GK
+chapter: Art and Culture
+subtopic: Instruments and Maestros
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following pairs is **correctly** matched regarding the instrument and its region of origin?
+1. Ravanahatha - Rajasthan
+2. Pung - Manipur
+3. Taus - Punjab
+4. Chenda - Assam
+A: 1 and 3 only
+B: 2 and 4 only
+C: 1, 2 and 3 only
+D: 1,2,3 and 4
+solution:
+Ravanahatha is a bowed string instrument of Rajasthan, Pung is the drum of Manipur (played in Pung Cholom), and Taus is a bowed instrument of Punjab, so 1, 2 and 3 are correct. Chenda is the cylindrical drum of Kerala, not Assam, so 4 is wrong.
+
+=== 35
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Economic Indices and Reports
+difficulty: EASY
+answer: C
+stem:
+The Global Innovation Index (GII) is published by:
+A: United Nations Development Programme (UNDP)
+B: World Trade Organization (WTO)
+C: World Intellectual Property Organization (WIPO)
+D: International Monetary Fund (IMF)
+solution:
+The Global Innovation Index is published every year by the World Intellectual Property Organization (WIPO), Geneva. UNDP publishes the Human Development Index; WTO and IMF publish trade and economic outlooks, not the GII.
+
+=== 36
+subject: Static GK
+chapter: Science, Space and Environment Facts
+subtopic: Space and Science Milestones
+difficulty: EASY
+answer: C
+stem:
+Which of the following is a major advantage of India's PSLV (Polar Satellite Launch Vehicle)?
+A: Designed exclusively for crewed space missions
+B: Specialized in launching satellites only into geostationary orbit
+C: Able to deploy several satellites into distinct orbits within one launch.
+D: Requires nuclear propulsion for upper stage separation
+solution:
+PSLV can carry many satellites and place them in different orbits in one flight (it launched 104 satellites in 2017, and its restartable fourth stage allows multi-orbit missions). It is not a crewed vehicle, it mainly serves polar and sun-synchronous orbits rather than only geostationary orbit, and it uses solid and liquid stages, not nuclear propulsion.
+
+=== 37
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Rivers, Lakes and Water Resources
+difficulty: EASY
+answer: A
+stem:
+**Match the following rivers with their originating states:**
+
+| List I (River) | List II (State) |
+|---|---|
+| A. Mahanadi | 1. Karnataka |
+| B. Kaveri | 2. Madhya Pradesh |
+| C. Krishna | 3. Chhattisgarh |
+| D. Narmada | 4. Maharashtra |
+A: A–3, B–1, C–4, D–2
+B: A-2, B-3, C-1, D-4
+C: A-3, B-1, C-2, D-4
+D: A-4, B-2, C-3, D-1
+solution:
+Mahanadi rises near Sihawa in Dhamtari, Chhattisgarh (A-3); Kaveri at Talakaveri in Kodagu, Karnataka (B-1); Krishna near Mahabaleshwar, Maharashtra (C-4); Narmada at Amarkantak, Madhya Pradesh (D-2).
+
+=== 38
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Population and Census 2011
+difficulty: HARD
+answer: A
+stem:
+Consider the following statements regarding population growth and demographic trends in India as per Census data:
+1.) Kerala recorded the lowest decadal population growth rate (9.4%) during 1991–2001 among all Indian states.
+2.) During 2001–2011, all six most populous Indian states showed a decadal growth rate higher than the previous decade.
+3.) The adolescent population (aged 10–19 years) in India constituted approximately 20.9% in 2011, with a higher share of males than females.
+4.) Puducherry registered a lower decadal population growth in 2001–2011 compared to 1991–2001.
+Which of the above statements is/are **correct?**
+A: 1 and 3 only
+B: 2 and 4 only
+C: 1, 3 and 4 only
+D: 1 and 2 only
+solution:
+Statement 1 is correct: in 1991-2001 Kerala had the lowest growth rate, about 9.4%.
+
+Statement 2 is wrong: the six most populous states (Uttar Pradesh, Maharashtra, Bihar, West Bengal, Andhra Pradesh, Madhya Pradesh) all grew more slowly in 2001-2011 than in 1991-2001.
+
+Statement 3 is correct: adolescents (10-19 years) were about 20.9% of the population in 2011, and males outnumbered females among them.
+
+Statement 4 is wrong: Puducherry's growth rose in 2001-2011 (about 27.7%) over 1991-2001 (about 20.6%).
+
+So 1 and 3 only.
+
+=== 39
+subject: Static GK
+chapter: Art and Culture
+subtopic: Art, Architecture and Heritage
+difficulty: EASY
+answer: C
+stem:
+Which of the following styles is seen in Bombay's Chhatrapati Shivaji Maharaj Terminus (CSMT) Railway Station?
+A: Indo-Islamic
+B: Mughal
+C: Gothic Revival
+D: Buddhist
+solution:
+CSMT (formerly Victoria Terminus), designed by F.W. Stevens and completed in 1888, is the finest example of Victorian Gothic Revival architecture in India, blended with Indian elements; it is a UNESCO World Heritage Site.
+
+=== 40
+subject: Current Affairs
+chapter: Sports
+subtopic: Other Sports and Personalities
+difficulty: HARD
+answer: D
+stem:
+National Team Chess Championship 2024-25 held in ________.
+A: Pune
+B: New Delhi
+C: Chandigarh
+D: Ahmedabad
+solution:
+The All India Chess Federation's 44th National Team Chess Championship (Open) and 22nd Women's championship for 2024-25 were held in Ahmedabad, Gujarat, in March 2025, hosted by the Gujarat State Chess Association.
+
+=== 41
+subject: Static GK
+chapter: Art and Culture
+subtopic: Art, Architecture and Heritage
+difficulty: MODERATE
+answer: C
+stem:
+**Read the two short statements and choose the correct option.**
+1. Victoria Memorial was conceived by Lord Curzon as a tribute to Queen Victoria.
+2. The monument is built of white Makrana marble in the Indo-Saracenic style.
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Lord Curzon proposed the Victoria Memorial in Kolkata after Queen Victoria's death in 1901 as a memorial to her. Designed by William Emerson, it is built of white Makrana marble from Rajasthan in the Indo-Saracenic revival style, mixing British, Mughal and other elements. Both statements are correct.
+
+=== 42
+subject: Geography
+chapter: Indian Geography — Physical Features
+subtopic: Rivers, Lakes and Water Resources
+difficulty: EASY
+answer: C
+stem:
+Which of the following is considered the largest river system among the Deccan rivers in India?
+A: Cauvery
+B: Krishna
+C: Godavari
+D: Mahanadi
+solution:
+The Godavari, rising at Trimbakeshwar (Nashik) and about 1,465 km long, has the largest basin of the peninsular rivers and is called the Dakshin Ganga. Krishna is second, followed by Mahanadi and Cauvery.
+
+=== 43
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: C
+stem:
+According to BNSS, what does the term "bail" mean?
+A: Arrest under judicial supervision
+B: Police custody under specific terms
+C: Release from custody on conditions imposed by Court or officer
+D: Removal of charges before trial
+solution:
+Section 2(1)(b) of the Bharatiya Nagarik Suraksha Sanhita, 2023 defines bail as the release of a person accused or suspected of an offence from custody, on certain conditions imposed by an officer or Court, on execution of a bond or bail bond. Bail neither arrests nor drops the charges.
+
+=== 44
+subject: Geography
+chapter: Earth in Space, Maps and Coordinates
+subtopic: Planets and Solar System
+difficulty: EASY
+answer: B
+stem:
+Which of the following does not belong to the solar system?
+A: Planet
+B: Galaxy
+C: Meteor
+D: Comet
+solution:
+Planets, meteors (meteoroids burning in the atmosphere) and comets are members of the solar system. A galaxy is a huge system of billions of stars; the solar system itself lies inside the Milky Way galaxy, not the other way round.
+
+=== 45
+subject: Physics
+chapter: Kinematics and Motion
+subtopic: Vectors and Position
+difficulty: EASY
+answer: D
+stem:
+Which of the following is a scalar quantity?
+A: Displacement
+B: Velocity
+C: Acceleration
+D: Speed
+solution:
+Speed has magnitude only, so it is a scalar. Displacement, velocity and acceleration have both magnitude and direction, so they are vectors.
+
+=== 46
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Institutions, Organisations and Headquarters
+difficulty: EASY
+answer: B
+stem:
+What does BIMSTEC stand for?
+A: Bay of Islands Multi-Sectoral Technical and Economic Cooperation
+B: Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation
+C: Bangladesh, India, Myanmar, Sri Lanka, Thailand, Egypt, and China
+D: Bay of Bengal International Maritime Security and Trade Council
+solution:
+BIMSTEC is the Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation, set up in 1997 (Bangkok Declaration). Its seven members are Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka and Thailand; its secretariat is in Dhaka.
+
+=== 47
+subject: History
+chapter: Medieval India
+subtopic: Temple and Monument Architecture
+difficulty: EASY
+answer: D
+stem:
+Which of the following monuments was NOT built by Emperor Shah Jahan?
+A: Taj Mahal
+B: Red Fort, Delhi
+C: Jama Masjid, Delhi
+D: Humayun's Tomb
+solution:
+Humayun's Tomb in Delhi was built in the 1560s under Akbar, commissioned by Humayun's widow Bega Begum. The Taj Mahal, the Red Fort of Delhi and the Jama Masjid of Delhi were all built by Shah Jahan.
+
+=== 48
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: EASY
+answer: C
+stem:
+The procedure for impeachment of the President of India is laid down under Article ________ of the Indian Constitution.
+A: 59
+B: 60
+C: 61
+D: 62
+solution:
+Article 61 lays down the procedure for impeaching the President for violation of the Constitution. Article 59 sets the conditions of the President's office, Article 60 the oath, and Article 62 the time for holding elections to fill a vacancy.
+
+=== 49
+subject: Economics
+chapter: Money, Banking and Public Finance
+subtopic: Banks, Microfinance and Financial Inclusion
+difficulty: EASY
+answer: B
+stem:
+Under PMMY, a business planning to start a tailoring shop should approach which financial body for credit?
+A: RBI
+B: MUDRA Bank
+C: NABARD
+D: SEBI
+solution:
+Pradhan Mantri MUDRA Yojana (2015) gives collateral-free loans to micro and small non-farm enterprises such as tailoring shops, through MUDRA (Micro Units Development and Refinance Agency), which refinances banks and microfinance lenders for these loans. RBI is the central bank, NABARD serves agriculture and rural development, and SEBI regulates securities markets.
+
+=== 50
+subject: Current Affairs
+chapter: Government Schemes, Policy and Governance
+subtopic: Government Events, Reports and Announcements
+difficulty: EASY
+answer: C
+stem:
+Who has been appointed as the Chairman of the 16th Finance Commission of India (2023–2028)?
+A: N. K. Singh
+B: Suman Bery
+C: Arvind Panagariya
+D: Raghuram Rajan
+solution:
+Arvind Panagariya, former Vice-Chairman of NITI Aayog, was appointed Chairman of the 16th Finance Commission, constituted on 31 December 2023 (its award covers 2026-31). N.K. Singh chaired the 15th Finance Commission, and Suman Bery is a Vice-Chairman of NITI Aayog.
+
+=== 51
+chapter: Surds, Indices and Simplification
+subtopic: Fractions and Decimals
+difficulty: MODERATE
+answer: B
+stem:
+A number \(x = 0.363636... + \frac{5}{12}\) is expressed as a simplified fraction \(\frac{p}{q}\). What is the value of \(p + q\)?
+A: 230
+B: 235
+C: 240
+D: 220
+solution:
+\(0.363636... = \frac{36}{99} = \frac{4}{11}\).
+
+\(x = \frac{4}{11} + \frac{5}{12} = \frac{48 + 55}{132} = \frac{103}{132}\). 103 is prime and does not divide 132, so the fraction is simplified.
+
+\(p + q = 103 + 132 = 235\).
+
+Check: \(0.363636 + 0.416667 = 0.780303\) and \(103 \div 132 = 0.780303\).
+
+=== 52
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: A
+stem:
+Two real numbers together produce a total of 9. The total of their squared values is 45. Determine the multiplication outcome of the two numbers.
+A: 18
+B: 16
+C: 21
+D: 14
+solution:
+\((a + b)^2 = a^2 + b^2 + 2ab\), so \(81 = 45 + 2ab\) and \(ab = 18\).
+
+Check: the numbers are 6 and 3: \(6 + 3 = 9\), \(36 + 9 = 45\), \(6 \times 3 = 18\).
+
+=== 53
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: MODERATE
+answer: C
+stem:
+A certain amount becomes ₹27,000 in 3 years when compounded annually. It is known that the cube root of the amount and the square root of the principal are both natural numbers. What is the rate of interest per annum?
+A: 10%
+B: 15%
+C: 20%
+D: 25%
+solution:
+\(27000 = P(1 + \frac{r}{100})^3\), and \(\sqrt[3]{27000} = 30\).
+
+At 20%: \(P = \frac{27000}{1.2^3} = \frac{27000}{1.728} = 15625 = 125^2\), a perfect square.
+
+Check the others: at 10%, \(27000 \div 1.331\) is not a whole number; at 15%, \(27000 \div 1.520875\) is not whole; at 25%, \(P = 27000 \div 1.953125 = 13824\), which is not a perfect square (\(117^2 = 13689\), \(118^2 = 13924\)). So only 20% works.
+
+=== 54
+chapter: Data Interpretation
+subtopic: Pie Charts and Shares of a Total
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+**Using the information in the pie chart, answer the following question.**
+
+**If a total of ₹12,00,000 was invested across all sectors shown in the pie chart, how much more was spent on EdTech than on AR/VR Learning?**
+A: ₹1,20,000
+B: ₹1,50,000
+C: ₹1,80,000
+D: ₹2,00,000
+solution:
+The pie chart (Technology in Education Sector Percentage) reads: EdTech 40%, AR/VR Learning 25%, Online Tutors 15%, Exam Portals 10%, Skill Platforms 10% (total 100%).
+
+Difference \(= (40\% - 25\%)\) of ₹12,00,000 \(= 15\% \times 1200000\) = ₹1,80,000.
+
+Check: EdTech ₹4,80,000 and AR/VR ₹3,00,000; \(480000 - 300000 = 180000\).
+
+=== 55
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: C
+stem:
+Consider an arbitrary triangle ABC. Which of the following statements about its centers is always true, regardless of the type of triangle (e.g., equilateral, isosceles, right-angled, scalene)?
+A: The incenter, circumcenter, centroid, and orthocenter all coincide.
+B: The orthocenter is always located inside the triangle.
+C: The incenter is equidistant from all sides of the triangle.
+D: The circumcenter is equidistant from all vertices of the triangle and is always inside the triangle.
+solution:
+The incenter is where the angle bisectors meet, and every point on an angle bisector is equidistant from the two sides of that angle, so the incenter is equidistant from all three sides in every triangle.
+
+The others fail: the centres coincide only in an equilateral triangle; the orthocenter lies outside an obtuse triangle (at a vertex of a right triangle); the circumcenter lies outside an obtuse triangle (on the hypotenuse of a right triangle).
+
+=== 56
+chapter: Time and Work
+subtopic: Workers Joining and Leaving
+difficulty: MODERATE
+answer: C
+stem:
+40 men can complete a job in 30 days. 60 men start the work and continue for x days. Then 20 men leave, and the remaining men complete the work in 9 days. Find the value of x.
+A: 12
+B: 13
+C: 14
+D: 15
+solution:
+Total work \(= 40 \times 30 = 1200\) man-days.
+
+\(60x + 40 \times 9 = 1200\), so \(60x = 840\) and \(x = 14\).
+
+Check: \(60 \times 14 = 840\) and \(40 \times 9 = 360\); \(840 + 360 = 1200\).
+
+=== 57
+chapter: Mensuration 3D
+subtopic: Scaling and Comparing Solids
+difficulty: EASY
+answer: B
+stem:
+The radius of a cylinder is increased by 20%, height decreased by 10%. Find approximate percentage change in volume.
+A: 25.6% increase
+B: 29.6% increase
+C: 18% decrease
+D: 12% decrease
+solution:
+\(V = \pi r^2 h\), so the new volume is \(1.2^2 \times 0.9 = 1.44 \times 0.9 = 1.296\) times the old: a 29.6% increase.
+
+Check by successive change: \(r^2\) rises \(20 + 20 + \frac{20 \times 20}{100} = 44\%\); then \(44 - 10 - \frac{44 \times 10}{100} = 29.6\%\).
+
+=== 58
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: C
+stem:
+A regular square pyramid having a base side length of 18 m. If its total surface area is 864 \(\text{m}^2\), and its slant height is 15 m, find the height of the pyramid.
+A: 8 m
+B: 10 m
+C: 12 m
+D: 14 m
+solution:
+The height, half the base side and the slant height form a right triangle: \(h = \sqrt{15^2 - 9^2} = \sqrt{225 - 81} = \sqrt{144} = 12\) m.
+
+Check the given area: \(18^2 + 4 \times \frac{1}{2} \times 18 \times 15 = 324 + 540 = 864\ \text{m}^2\), consistent.
+
+=== 59
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: HARD
+answer: A
+stem:
+A regular square pyramid has a volume of 384 \(\text{cm}^3\) and its height-to-base-edge ratio is 2:3. Find the radius of the sphere inscribed within it.
+A: 3 cm
+B: 4cm
+C: 5cm
+D: 10cm
+solution:
+Let the base edge be \(a\), so \(h = \frac{2a}{3}\). \(V = \frac{1}{3}a^2 \times \frac{2a}{3} = \frac{2a^3}{9} = 384\), so \(a^3 = 1728\), \(a = 12\) cm and \(h = 8\) cm.
+
+Slant height \(= \sqrt{8^2 + 6^2} = 10\) cm. Total surface area \(= 144 + 4 \times \frac{1}{2} \times 12 \times 10 = 384\ \text{cm}^2\).
+
+Inradius \(r = \frac{3V}{\text{TSA}} = \frac{3 \times 384}{384} = 3\) cm.
+
+Check with the cross-section through the apex parallel to a base edge: a triangle with base 12 and sides 10, 10; its incircle is the sphere's great circle. \(r = \frac{\text{area}}{s} = \frac{\frac{1}{2} \times 12 \times 8}{16} = \frac{48}{16} = 3\) cm.
+
+=== 60
+chapter: Mensuration 3D
+subtopic: Prisms and Pyramids
+difficulty: EASY
+answer: A
+stem:
+A right prism has a square base of side s cm and height h cm. If the volume is 256 \(\text{cm}^3\) and height is double the side length, find s.
+A: \(4\sqrt[3]{2}\) cm,
+B: \(12\sqrt[3]{2}\) cm
+C: \(2\sqrt[3]{2}\) cm
+D: \(5\sqrt{5}\) cm
+solution:
+\(V = s^2 \times 2s = 2s^3 = 256\), so \(s^3 = 128 = 64 \times 2\) and \(s = 4\sqrt[3]{2}\) cm.
+
+Check: \((4\sqrt[3]{2})^3 = 64 \times 2 = 128\), and \(2 \times 128 = 256\).
+
+=== 61
+chapter: Heights and Distances
+subtopic: One Line of Sight
+difficulty: EASY
+answer: D
+stem:
+The length of the shadow of a tower is 9 m when the sun's altitude is \(30^\circ\). What is the height of the tower?
+A: \(4\frac{1}{2}\) m
+B: \(9\sqrt{3}\) m
+C: \(\frac{(9\sqrt{3})}{2m}\)
+D: \(3\sqrt{3}\) m
+solution:
+\(\tan 30^\circ = \frac{h}{9}\), so \(h = \frac{9}{\sqrt{3}} = 3\sqrt{3}\) m.
+
+Check: \(\frac{3\sqrt{3}}{9} = \frac{\sqrt{3}}{3} = \frac{1}{\sqrt{3}} = \tan 30^\circ\).
+
+=== 62
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: D
+stem:
+Simplify \((3x - 4y)^2 + (3x + 4y)^2\).
+A: \(18x^2 + 16y^2\)
+B: \(18x^2 - 32y^2\)
+C: \(36x^2 + 32y^2\)
+D: \(18x^2 + 32y^2\)
+solution:
+\((a - b)^2 + (a + b)^2 = 2(a^2 + b^2)\), so the sum is \(2(9x^2 + 16y^2) = 18x^2 + 32y^2\).
+
+Check with \(x = y = 1\): \((-1)^2 + 7^2 = 50\) and \(18 + 32 = 50\).
+
+=== 63
+chapter: Algebraic Identities and Simplification
+subtopic: Cubes of a Binomial
+difficulty: EASY
+answer: D
+stem:
+Simplify the expression \((a + b)^3 - (a - b)^3\).
+A: \(6a^2b + 2a^3\)
+B: \(6ab^2 + 2a^3\)
+C: \(2b^3 + 6ab\)
+D: \(6a^2b + 2b^3\)
+solution:
+\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\) and \((a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3\).
+
+The difference is \(6a^2b + 2b^3\).
+
+Check with \(a = 2, b = 1\): \(27 - 1 = 26\) and \(6 \times 4 \times 1 + 2 = 26\).
+
+=== 64
+chapter: Coordinate Geometry
+subtopic: Slope and Equation of a Line
+difficulty: EASY
+answer: B
+stem:
+For the equation \(5x - 2y = 10\), what is the slope of the line?
+A: \(\frac{5}{3}\)
+B: \(\frac{5}{2}\)
+C: \(\frac{3}{2}\)
+D: \(\frac{1}{2}\)
+solution:
+\(2y = 5x - 10\), so \(y = \frac{5}{2}x - 5\) and the slope is \(\frac{5}{2}\).
+
+Check: the line passes through \((2, 0)\) and \((0, -5)\); slope \(= \frac{0 - (-5)}{2 - 0} = \frac{5}{2}\).
+
+=== 65
+chapter: Simple and Compound Interest
+subtopic: Finding the Rate, Time or Principal
+difficulty: EASY
+answer: A
+stem:
+The compound interest on a sum for 2 years at 12% per annum compounded annually is ₹2,544.
+
+What is the principal amount?
+A: ₹10,000
+B: ₹12,000
+C: ₹13,000
+D: ₹11,500
+solution:
+\(CI = P(1.12^2 - 1) = 0.2544P = 2544\), so P = ₹10,000.
+
+Check: ₹10,000 grows to ₹11,200 after one year and ₹12,544 after two; interest ₹2,544.
+
+=== 66
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: EASY
+answer: B
+stem:
+A Mumbai grocer has rice at ₹30/kg and ₹50/kg.
+
+In what ratio should he mix them so that he can sell the mixture at ₹36/kg with no profit or loss?
+A: 4:1
+B: 7:3
+C: 6:1
+D: 9:4
+solution:
+By alligation, cheaper : dearer \(= (50 - 36) : (36 - 30) = 14 : 6 = 7 : 3\).
+
+Check: \(\frac{7 \times 30 + 3 \times 50}{10} = \frac{210 + 150}{10} = 36\).
+
+=== 67
+chapter: Statistics
+subtopic: Data, Scales and Presentation
+difficulty: EASY
+answer: C
+stem:
+When comparing unemployment rates across five states using a bar diagram, what is important to maintain for accuracy?
+A: Different scales for clarity
+B: Varying bar widths
+C: Same scale on the y-axis and equal bar width
+D: Use different bar colours only
+solution:
+In a bar diagram only the bar heights carry the values, so all bars must share one scale on the y-axis and have equal widths; otherwise the comparison is distorted.
+
+Different scales or varying widths mislead the eye, and colours alone do not ensure accuracy.
+
+=== 68
+chapter: Statistics
+subtopic: Data, Scales and Presentation
+difficulty: EASY
+answer: B
+stem:
+In a histogram, what does the height of each bar represent?
+A: Class width
+B: Frequency density
+C: Class midpoint
+D: None of these
+solution:
+In a histogram the AREA of a bar represents the frequency, so its height is frequency divided by class width: the frequency density. (With equal class widths the height is proportional to the frequency.)
+
+Class width is the bar's width and the class midpoint is the centre of its base, not its height.
+
+=== 69
+chapter: Trigonometric Ratios and Identities
+subtopic: Degree, Radian and Standard Values
+difficulty: EASY
+answer: B
+stem:
+If \(\cos\theta = 0\), then \(\sin^2\theta = ?\)
+A: 0
+B: 1
+C: 2
+D: 3
+solution:
+\(\sin^2\theta = 1 - \cos^2\theta = 1 - 0 = 1\).
+
+Check: \(\cos 90^\circ = 0\) and \(\sin^2 90^\circ = 1\).
+
+=== 70
+chapter: Time, Speed and Distance
+subtopic: Trains and Relative Speed
+difficulty: EASY
+answer: D
+stem:
+If a train takes 20 seconds to cross a platform of 180 m and the train's length is 120 m, what is its speed?
+A: 45 km/h
+B: 50 km/h
+C: 60 km/h
+D: 54 km/h
+solution:
+Distance covered \(= 120 + 180 = 300\) m in 20 s, so the speed is 15 m/s.
+
+\(15 \times \frac{18}{5} = 54\) km/h.
+
+Check: 54 km/h is \(\frac{54000}{3600} = 15\) m/s, and \(15 \times 20 = 300\) m.
+
+=== 71
+chapter: Time and Work
+subtopic: Work Rates
+difficulty: EASY
+answer: A
+stem:
+A can complete a work in 10 days and B in 15 days.
+
+How long will it take them to finish the work if they work together?
+A: 6 days
+B: 7 days
+C: 8 days
+D: 9 days
+solution:
+Together they do \(\frac{1}{10} + \frac{1}{15} = \frac{3 + 2}{30} = \frac{1}{6}\) of the work a day, so 6 days.
+
+Check with total work 30 units: A does 3 and B 2 units a day, 5 together; \(30 \div 5 = 6\) days.
+
+=== 72
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: MODERATE
+answer: C
+stem:
+In a circular pavilion, a support beam acts as a chord connecting two columns. The chord is 20 m, and the height from the chord to the top of the arc is 5 m. Find the radius of the circular roof.
+A: 13 m
+B: 14 m
+C: 12.5 m
+D: 16 m
+solution:
+The perpendicular from the centre bisects the chord, so half the chord is 10 m and the centre is \(r - 5\) m from the chord.
+
+\(r^2 = 10^2 + (r - 5)^2\), so \(r^2 = 100 + r^2 - 10r + 25\), giving \(10r = 125\) and \(r = 12.5\) m.
+
+Check with intersecting chords: \(10 \times 10 = 5 \times (2r - 5)\), so \(2r - 5 = 20\) and \(r = 12.5\) m.
+
+=== 73
+chapter: Trigonometric Ratios and Identities
+subtopic: Compound and Multiple Angles
+difficulty: MODERATE
+answer: C
+stem:
+A projectile launch angle satisfies sine twice the angle is 0.8 and cosine twice the angle is 0.6. Calculate sum of fourth powers of sine and cosine of the launch angle to predict range stability.
+A: 1
+B: 0.6
+C: 0.68
+D: 0.72
+solution:
+\(\sin^4\theta + \cos^4\theta = 1 - 2\sin^2\theta\cos^2\theta = 1 - \frac{\sin^2 2\theta}{2} = 1 - \frac{0.64}{2} = 0.68\).
+
+Check: \(\cos 2\theta = 0.6\) gives \(\cos^2\theta = \frac{1 + 0.6}{2} = 0.8\) and \(\sin^2\theta = 0.2\); \(0.64 + 0.04 = 0.68\).
+
+=== 74
+chapter: Trigonometric Ratios and Identities
+subtopic: Compound and Multiple Angles
+difficulty: HARD
+answer: C
+stem:
+In an optical system, two light beams hit a lens at angles x and y. The system's calibration requires finding the product of the sums of sine and cosine of these angles to optimize the focus. The engineers know that the difference of squares of their sine values is \(\frac{1}{4}\), and the difference of their sine and cosine products is 0. Given: \(\sin^2 x - \sin^2 y = \frac{1}{4}\)
+\(\sin x \cos x - \sin y \cos y = 0\)
+Find the value of \((\sin x + \cos x) \times (\sin y + \cos y)\).
+A: 1.5
+B: 1.775
+C: 1.968
+D: 2.25
+solution:
+\(\sin x \cos x = \sin y \cos y\) gives \(\sin 2x = \sin 2y\). As \(x \ne y\) (their sines differ), \(2x + 2y = 180^\circ\), so \(y = 90^\circ - x\): \(\sin y = \cos x\) and \(\cos y = \sin x\).
+
+Then \(\sin^2 x - \cos^2 x = \frac{1}{4}\), so \(\cos 2x = -\frac{1}{4}\) and \(\sin 2x = \sqrt{1 - \frac{1}{16}} = \frac{\sqrt{15}}{4} \approx 0.968\).
+
+The product is \((\sin x + \cos x)^2 = 1 + \sin 2x \approx 1 + 0.968 = 1.968\).
+
+Check numerically: \(2x \approx 104.48^\circ\), \(x \approx 52.24^\circ\), \(y \approx 37.76^\circ\). \(\sin x + \cos x \approx 0.7907 + 0.6123 = 1.4030\), the same for y, and \(1.4030^2 \approx 1.968\).
+
+=== 75
+chapter: Data Interpretation
+subtopic: Reading Tables and Graphs
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+This histogram represents the weights (in kg) of 45 people in a fitness club.
+
+Which weight interval represents approximately one-fourth of the total people?
+A: 40-45 kg
+B: 50-55 kg
+C: 55-60 kg
+D: 60-65 kg
+solution:
+The histogram reads: 40-45: 5, 45-50: 8, 50-55: 12, 55-60: 10, 60-65: 7, 65-70: 3 (total 45).
+
+One-fourth of 45 is 11.25; the nearest bar is 50-55 kg with 12 people.
+
+Check the other options: 40-45 has 5, 55-60 has 10 (1.25 away, against 0.75 for 12), 60-65 has 7.
+
+=== 76
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: B
+stem:
+Select the most appropriate antonym of the given word. **Enigmatic**
+A: Obscure
+B: Lucid
+C: Arcane
+D: Ambiguous
+solution:
+"Enigmatic" means mysterious and hard to understand. "Lucid" means clear and easy to understand, its opposite. Obscure, arcane and ambiguous are all close in meaning to "enigmatic".
+
+=== 77
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+**Choose the sentence containing the homonym of the underlined word:**
+
+The \(\underline{\textbf{match}}\) was very exciting.
+A: He used a match to light the candle.
+B: The match was watched by millions.
+C: That match ended in a draw.
+D: Football matches are thrilling.
+solution:
+In the given sentence "match" means a game or contest. A homonym is the same word with a different meaning: in A "match" is a small stick used to light a fire. In B, C and D "match" still means a game.
+
+=== 78
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: C
+stem:
+Convert the below given direct speech into indirect speech appropriately.
+
+She said, "I need some rest now".
+A: She said that she needs some rest now
+B: She said that she is needing some rest now
+C: She said that she needed some rest then
+D: She said that she needs some rest then
+solution:
+With a past reporting verb ("said"), the present "need" becomes the past "needed", "I" becomes "she" and "now" becomes "then": "She said that she needed some rest then". A, B and D keep the present tense, and A and B also keep "now".
+
+=== 79
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Convert the below given indirect speech into direct speech appropriately:
+
+She said that she had completed the task.
+A: She said, "I completes the task".
+B: She said, "I completed the task".
+C: She said, "I would have completed the task".
+D: She said, "I will complete the task".
+solution:
+The past perfect "had completed" in reported speech goes back to a simple past (or present perfect) in direct speech, and "she" becomes "I": "I completed the task". A is ungrammatical ("I completes") and in the present, C changes the meaning to a condition, and D puts it in the future.
+
+=== 80
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: D
+stem:
+Four parts of a sentence are given below in a jumbled order. When arranged correctly, they form a complete and meaningful sentence. While multiple combinations may appear grammatically correct, choose the one that best conveys the intended meaning as per the given options.
+
+A. affordable medicines
+B. through Jan Aushadhi Kendras
+C. are being made available
+D. to the public
+A: D-B-C-A
+B: B-A-D-C
+C: A-D-C-B
+D: A-C-D-B
+solution:
+The subject A "affordable medicines" takes the verb C "are being made available", followed by D "to the public" and then the means B "through Jan Aushadhi Kendras": "Affordable medicines are being made available to the public through Jan Aushadhi Kendras." That is A-C-D-B.
+
+=== 81
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Spot the **spelling error:**
+A: Irrefutable
+B: Hieroglyphics
+C: Anomally
+D: Euphemism
+solution:
+The correct spelling is "Anomaly", with one "l". Irrefutable, Hieroglyphics and Euphemism are spelt correctly.
+
+=== 82
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: EASY
+answer: D
+stem:
+Fill in the blank with the correct degree of comparison:
+
+India is one of the _________ growing economies in the world, attracting significant foreign investments.
+A: more fast
+B: most fast
+C: faster
+D: fastest
+solution:
+"One of the ..." is followed by a superlative and a plural noun. The superlative of the one-syllable "fast" is "fastest", so "one of the fastest growing economies". "More fast" and "most fast" are not standard forms, and "faster" is a comparative.
+
+=== 83
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: A
+stem:
+Identify the option that best corrects the highlighted part of the sentence for proper grammar and usage.
+
+He prevented me to go outside.
+A: from going outside
+B: with going outside
+C: for going outside
+D: by going outside
+solution:
+"Prevent" takes the pattern "prevent someone from doing something": "He prevented me from going outside." The other prepositions do not go with "prevent".
+
+=== 84
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: B
+stem:
+Identify the option that best corrects the highlighted part of the sentence for proper grammar and usage.
+
+He is angry on his friend for the mistake.
+A: angry for
+B: angry with
+C: angry in
+D: angry by
+solution:
+One is "angry with" a person and "angry at" or "about" a thing: "He is angry with his friend for the mistake." "Angry on", "angry in" and "angry by" are not standard, and "angry for his friend" changes the sense.
+
+=== 85
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: A
+stem:
+Spot the error in the following sentence and identify the INCORRECT part.
+
+He has been afraid from spiders since childhood.
+A: afraid from
+B: spiders
+C: since childhood
+D: No error
+solution:
+"Afraid" takes the preposition "of": "He has been afraid of spiders since childhood." "Since childhood" correctly goes with the present perfect "has been".
+
+=== 86
+chapter: Spotting Errors
+subtopic: Tenses and Verb Forms
+difficulty: EASY
+answer: B
+stem:
+Spot the error in the following sentence and identify the INCORRECT part.
+
+She always avoids to speak during the meetings because she is shy.
+A: always avoids
+B: to speak
+C: during the meetings
+D: No error
+solution:
+"Avoid" is followed by a gerund, not an infinitive: "She always avoids speaking during the meetings." So the incorrect part is "to speak".
+
+=== 87
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: C
+stem:
+There are four jumbled sentences given below.
+
+Your task is to rearrange them into a logically coherent and meaningful paragraph and choose the correct sequence from the given options.
+
+1. Students are encouraged to work on real-life problem-solving.
+2. The Atal Innovation Mission promotes start-up culture in schools and colleges.
+3. It provides funding and mentoring for innovation labs.
+4. This has led to student-led projects in rural technology and healthcare.
+A: 2-1-3-4
+B: 1-3-2-4
+C: 2-3-1-4
+D: 1-3-4-2
+solution:
+Sentence 2 names the Atal Innovation Mission and opens the paragraph. "It" in 3 refers to the Mission, so 3 follows 2. Sentence 1 tells what students do in those labs, and 4 ("This has led to ...") gives the result: 2-3-1-4. In 2-1-3-4, "It" in 3 would wrongly point to the students.
+
+=== 88
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: D
+stem:
+What is the antonym of the word "sophisticated"?
+A: Controlled
+B: Cultured
+C: Refined
+D: Simple
+solution:
+"Sophisticated" means complex or worldly and refined. Its opposite is "simple". Cultured and refined are near synonyms, and "controlled" is unrelated.
+
+=== 89
+chapter: Idioms and Phrases
+subtopic: Idioms: People and Character
+difficulty: EASY
+answer: C
+stem:
+Choose the correct meaning of idiom given below :
+
+**“Bury the hatchet”**
+A: Hide evidence of wrongdoing
+B: Bury something literally
+C: End a conflict and make peace
+D: Start a new quarrel
+solution:
+To "bury the hatchet" is to stop quarrelling and make peace. B is the literal reading, D is the opposite, and A confuses it with hiding something.
+
+=== 90
+chapter: Idioms and Phrases
+subtopic: Idioms: Work and Money
+difficulty: EASY
+answer: B
+stem:
+Choose the correct meaning of idiom given below:
+
+**“Go the whole hog”**
+A: Refuse to try
+B: Do something completely
+C: Be lazy
+D: Plan early
+solution:
+To "go the whole hog" is to do something thoroughly or completely, without holding back. A and C are the opposite, and D is unrelated.
+
+=== 91
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: D
+stem:
+Choose the appropriate one-word substitution for:
+
+A person who composes music.
+A: Vocalist
+B: Singer
+C: Lyricist
+D: Composer
+solution:
+A person who composes music is a composer. A vocalist or singer performs songs, and a lyricist writes the words of songs.
+
+=== 92
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: D
+stem:
+**Rearrange the following sentences in correct order to make a meaningful passage.**
+
+1. Final version was published online.
+2. Experts were consulted for feedback.
+3. A preliminary draft was circulated.
+4. Comments were incorporated and edits were made.
+A: 1-2-3-4
+B: 4-1-2-3
+C: 4-2-1-3
+D: 3-2-4-1
+solution:
+The steps run in time order: a preliminary draft is circulated (3), experts give feedback (2), their comments are incorporated (4), and the final version is published (1): 3-2-4-1.
+
+=== 93
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: B
+blind: D
+note: judgement item: PRSQ (our blind answer) and RSPQ are both grammatical; SSC's key takes the subject-first order. The bank carries SSC's answer
+stem:
+**Rearrange the following sentences in correct order to make a meaningful sentence**
+
+**P.** as part of a nationwide public health intervention **Q.** through mobile diagnostic units **R.** regular screening camps **S.** were conducted in remote and underserved areas
+A: RQSP
+B: RSPQ
+C: QPRS
+D: PRSQ
+solution:
+Start with the subject R "regular screening camps" and its verb S "were conducted in remote and underserved areas". P "as part of a nationwide public health intervention" then gives the purpose, and Q "through mobile diagnostic units" ends the sentence with the means: "Regular screening camps were conducted in remote and underserved areas as part of a nationwide public health intervention through mobile diagnostic units." That is RSPQ. RQSP splits the subject from its verb, and QPRS begins with a phrase that has nothing to attach to. PRSQ, which opens with the purpose phrase, is also grammatical, but the subject-first order RSPQ is the answer.
+
+=== 94
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: EASY
+answer: A
+stem:
+**Rearrange the following sentences in correct order to make a meaningful sentence**
+
+**P.** by integrating machine learning diagnostics **Q.** to minimize false negatives **R.** the AI-powered screening tool **S.** has significantly improved early disease detection
+A: RSPQ
+B: RQPS
+C: PQRS
+D: RPSQ
+solution:
+The subject R "the AI-powered screening tool" takes the verb S "has significantly improved early disease detection". P gives the means ("by integrating machine learning diagnostics") and Q the purpose of those diagnostics ("to minimize false negatives"): "The AI-powered screening tool has significantly improved early disease detection by integrating machine learning diagnostics to minimize false negatives." That is RSPQ.
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: B
+stem:
+**Rearrange the following sentences in correct order to make a meaningful sentence**
+
+**P.** reflecting the precarious balance between economic development and environmental conservation **Q.** the recent Supreme Court judgment on mining activities in forest regions **R.** has set a legal precedent **S.** for all future industrial clearance protocols
+A: QPRS
+B: QRSP
+C: RQPS
+D: QSRP
+solution:
+The subject Q "the recent Supreme Court judgment ..." takes the verb R "has set a legal precedent", completed by S "for all future industrial clearance protocols". The participle phrase P "reflecting the precarious balance ..." then comments on the judgment: QRSP. QPRS would wedge a long participle phrase between subject and verb without commas, C starts with a verb that has no subject, and D separates "precedent" from "for ... protocols".
+
+=== 96
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: MODERATE
+answer: B
+context:
+**In the passage below, certain words have been removed. Read the passage thoroughly and choose the most suitable option to complete each blank appropriately.**
+
+The domain of outer space, once a sublime expanse emblematic of universal aspiration, has morphed into a **(1)** ____ terrain, rife with techno-nationalistic rivalries and juridical lacunae. As states and non-state actors alike pursue orbital hegemony, the narrative has shifted from exploration to securitization. The proliferation of constellations, kinetic kill vehicles, and cyber-vulnerable architectures has **(2)** ____ erstwhile doctrinal separations between civilian and military enterprises. Multilateral compacts, such as the Outer Space Treaty, now appear **(3)** ____ in the face of unilateral adventurism and semantic exploitation of treaty ambiguities. The ethos of cooperative multilateralism is steadily eclipsed by strategic opacity and regime fragmentation. Resource extraction from asteroids and prospective Mars colonization introduce a lexicon of planetary commodification, propelling a new phase of **(4)** ____ governance, where legitimacy is brokered not by consensus but by technological primacy. Increasingly, legal constructs are subordinated to hardware capability, and soft power is reconstituted through launch cadence, orbital coverage, and downstream data monopolies. In this milieu, techno-diplomacy must evolve beyond hortatory platitudes to a **(5)** ____ apparatus for strategic calibration, deterrence, and geopolitical signaling in an emergent multipolar cosmodynamic order.
+stem:
+What should come in the place of blank number 1?
+A: sanctified
+B: labyrinthine
+C: terrestrial
+D: homogenized
+solution:
+Space has turned into a terrain "rife with techno-nationalistic rivalries and juridical lacunae", that is, tangled and hard to find one's way through: "labyrinthine". "Sanctified" (made holy) and "homogenized" (made uniform) contradict the rivalries and gaps, and "terrestrial" (of the Earth) does not describe outer space.
+
+=== 97
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: HARD
+answer: A
+context_from: 96
+stem:
+What should come in the place of blank number 2?
+A: elided
+B: accentuated
+C: punctuated
+D: amalgamated
+solution:
+Dual-use technologies blur the old line between civilian and military space, so they have "elided" (erased, removed) the erstwhile separations. "Accentuated" would mean the separations grew sharper, the opposite. "Punctuated" does not fit, and one does not "amalgamate" separations.
+
+=== 98
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: MODERATE
+answer: B
+context_from: 96
+stem:
+What should come in the place of blank number 3?
+A: inviolate
+B: vestigial
+C: implacable
+D: fungible
+solution:
+In the face of unilateral adventurism and exploitation of treaty ambiguities, the treaties now look like leftovers with little real force: "vestigial". "Inviolate" (unbroken, secure) is the opposite, "implacable" (unrelenting) does not suit an agreement being eroded, and "fungible" (interchangeable) is unrelated.
+
+=== 99
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: HARD
+answer: A
+context_from: 96
+stem:
+What should come in the place of blank number 4?
+A: extractivist
+B: fiduciary
+C: anachronistic
+D: restitutive
+solution:
+The sentence is about resource extraction from asteroids and "planetary commodification", driving governance by technological power: "extractivist" governance, centred on extracting resources. "Fiduciary" (based on trust), "anachronistic" (out of date) and "restitutive" (restoring) do not follow from extraction and commodification.
+
+=== 100
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: HARD
+answer: C
+context_from: 96
+stem:
+What should come in the place of blank number 5?
+A: palliative
+B: perfunctory
+C: prophylactic
+D: prosaic
+solution:
+Techno-diplomacy must move beyond "hortatory platitudes" (mere exhortation) to an apparatus for "strategic calibration, deterrence": a preventive one, "prophylactic". "Palliative" only eases symptoms, "perfunctory" means done carelessly, and "prosaic" means dull, none of which is a step up from platitudes or fits deterrence.
+

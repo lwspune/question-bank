@@ -33,6 +33,22 @@ const SHIFTS = {
   "t1-2025-09-13-s1": shift("2025-09-13", 1),
 };
 
+describe("deriveSscSittings: a HELD question (CGL 2026, 1 Oct S3 Q15)", () => {
+  it("names each held question's bank subject, so withHeld takes one off its section", () => {
+    const [s] = deriveSscSittings(SHIFTS, { "t1-2025-09-12-s1": [q(15), q(60, { subject: "Physics" })] }, {}, {}, { "t1-2025-09-12-s1": [15, 60] });
+    expect(s.heldSubjects).toEqual(["Reasoning", "Physics"]);
+  });
+
+  it("adds nothing to a sitting with no held question", () => {
+    const [s] = deriveSscSittings(SHIFTS, { "t1-2025-09-12-s1": [q(1)] }, {}, {}, { "t1-2025-09-12-s2": [3] });
+    expect(s).not.toHaveProperty("heldSubjects");
+  });
+
+  it("refuses a held number the transcript does not hold", () => {
+    expect(() => deriveSscSittings(SHIFTS, { "t1-2025-09-12-s1": [q(1)] }, {}, {}, { "t1-2025-09-12-s1": [9] })).toThrow(/HELD names Q9/);
+  });
+});
+
 describe("deriveSscSittings", () => {
   it("makes one sitting per transcribed shift, slugged and titled from the shift, skipping shifts with no transcript", () => {
     const s = deriveSscSittings(SHIFTS, { "t1-2025-09-12-s1": [q(1)] }, {}, {});
