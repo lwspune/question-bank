@@ -10,12 +10,13 @@ import { grantExpiry, grantLengthLabel } from "./plans";
 import { listActivePlans } from "./plansQuery";
 import { emailParentPaid } from "./parentPayService";
 import { grantRazorpayEntitlement } from "./grant";
-import type { WebhookDecision } from "./webhook";
 import { grantEbookPurchase } from "@/lib/ebooks/grant";
+import { grantAnswerCheck } from "@/lib/answerSheets/credits";
 import { completeReferral } from "@/lib/referrals/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import type { GrantDecision } from "./webhook";
 
-export type GrantDecision = Extract<WebhookDecision, { action: "grant" | "grant_ebook" }>;
+export type { GrantDecision };
 
 export type ApplyPaidOrderResult =
   | { kind: "ok" | "already_granted" }
@@ -28,6 +29,15 @@ export async function applyPaidOrder(decision: GrantDecision): Promise<ApplyPaid
       userId: decision.userId,
       paymentId: decision.paymentId,
       ebookSlug: decision.grant.ebookSlug,
+      amountPaise: decision.grant.amountPaise,
+    });
+    return result.kind === "error" ? { kind: "error", stage: "grant", message: result.message } : result;
+  }
+  // One answer-sheet check (migration 0317).
+  if (decision.action === "grant_answer_check") {
+    const result = await grantAnswerCheck({
+      userId: decision.userId,
+      paymentId: decision.paymentId,
       amountPaise: decision.grant.amountPaise,
     });
     return result.kind === "error" ? { kind: "error", stage: "grant", message: result.message } : result;

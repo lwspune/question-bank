@@ -18,6 +18,7 @@
 import { fetchOrder, fetchOrderPayments } from "./razorpay";
 import { decidePaidOrder } from "./reconcile";
 import { applyPaidOrder } from "./applyPaidOrder";
+import { isGrantDecision } from "./webhook";
 import type { PaidOrder } from "./plans";
 
 /**
@@ -47,7 +48,7 @@ export async function confirmPaidOrder(orderId: string, owns: (order: PaidOrder)
   if (!captured) return "unpaid";
 
   const decision = decidePaidOrder(fetched.order, captured.id);
-  if (decision.action !== "grant" && decision.action !== "grant_ebook") {
+  if (!isGrantDecision(decision)) {
     console.error("return check: order refused", decision.action === "skip" ? decision.reason : decision.action);
     return "error";
   }

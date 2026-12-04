@@ -74,7 +74,7 @@ export function buildAnswerRejectedEmail(input: AnswerRejectedEmailInput): Built
   const who = greetingName(input.name);
   const subject = `We could not check your answer sheet: ${input.paperTitle}`;
   const lead = `We could not check your answers to ${input.paperTitle}.`;
-  const after = "It did not use up your free sheet for the day, so you can send it again.";
+  const after = "The check it used comes back to you, so you can send it again free.";
   const text = [
     who ? `Hi ${who},` : "Hi,",
     "",

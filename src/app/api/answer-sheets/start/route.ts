@@ -24,11 +24,9 @@ export async function POST(request: NextRequest) {
     const paper = await findPublishedPaper(admin, parsed.value.examSlug, parsed.value.paperSlug);
     if (!paper) return NextResponse.json({ error: "This paper is not available." }, { status: 404 });
     const outcome = await startSubmission(admin, data.user.id, paper.id, parsed.value.files);
-    if (outcome.kind === "limit") {
-      return NextResponse.json(
-        { error: "You have already sent one answer sheet today. Send the next one tomorrow." },
-        { status: 409 }
-      );
+    if (outcome.kind === "needs-payment") {
+      // The box pays first, then starts again (migration 0317).
+      return NextResponse.json({ error: "Pay for this check first.", needsPayment: true }, { status: 402 });
     }
     return NextResponse.json({ ok: true, submissionId: outcome.submissionId, uploads: outcome.uploads });
   } catch (e) {

@@ -81,12 +81,25 @@ function withLiveLimits(plan: Plan, limits: FreeLimits | null): Plan {
 
 /** The numbers a perk's placeholders stand for (migration 0152); null if unreadable. */
 export async function readFreeLimits(client: SupabaseClient): Promise<FreeLimits | null> {
+  return freeLimitsFromRow(await readFreeLimitsRow(client));
+}
+
+/**
+ * free_limits() as it comes back, for a reader wanting more than the perk
+ * numbers (V also takes the answer-check price from it, 0317); null if unreadable.
+ */
+export async function readFreeLimitsRow(client: SupabaseClient): Promise<Record<string, unknown> | null> {
   const { data, error } = await client.rpc("free_limits");
   if (error || !data || typeof data !== "object") {
     if (error) console.error("free_limits:", error.message);
     return null;
   }
-  const row = data as Record<string, unknown>;
+  return data as Record<string, unknown>;
+}
+
+/** The perk numbers in a free_limits() row; null for no row. */
+export function freeLimitsFromRow(row: Record<string, unknown> | null): FreeLimits | null {
+  if (!row) return null;
   const limits = {} as FreeLimits;
   for (const name of PERK_PLACEHOLDERS) {
     const v = row[name];

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import type { BrandingParts } from "@/lib/export/branding";
+import { MAX_ANSWER_CHECK_RUPEES } from "@/lib/answerSheets/checkout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
@@ -201,6 +202,18 @@ export default function PricingAdminClient({ initialPlans, initialSettings, load
     return false;
   }
 
+  async function saveCheckPrice(rupees: number): Promise<void> {
+    setBusy(true);
+    const res = await callApi({ action: "saveAnswerCheckPrice", rupees });
+    setBusy(false);
+    if (res.ok) {
+      toast.success(`Answer-sheet check: ₹${rupees} a sheet. New checkouts charge it.`);
+      await refresh();
+      return;
+    }
+    toast.error(res.error || "Could not save the price.");
+  }
+
   return (
     <div className="space-y-6">
       {loadError && (
@@ -283,6 +296,15 @@ export default function PricingAdminClient({ initialPlans, initialSettings, load
             <LimitRow key={row.which} row={row} settings={settings} busy={busy} onSave={saveLimit} />
           ))}
           <BrandingSwitches settings={settings} busy={busy} onSave={saveBranding} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Answer-sheet checking</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <AnswerCheckPrice pricePaise={settings.answerCheckPricePaise} busy={busy} onSave={saveCheckPrice} />
         </CardContent>
       </Card>
 
@@ -662,6 +684,55 @@ function LimitRow({
             : row.appliesToAll
               ? `On: ${current} ${row.unit}, for every account, pass holders and staff included.`
               : `On: ${current} ${row.unit}. Pass holders and staff are never limited.`}
+      </p>
+    </form>
+  );
+}
+
+/**
+ * The price of checking one answer sheet (migration 0317). Each student's
+ * first sheet is free whatever this says; no pass includes it.
+ */
+function AnswerCheckPrice({
+  pricePaise,
+  busy,
+  onSave,
+}: {
+  pricePaise: number;
+  busy: boolean;
+  onSave: (rupees: number) => Promise<void>;
+}) {
+  const [rupees, setRupees] = useState(String(pricePaise / 100));
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void onSave(Number(rupees));
+      }}
+      className="space-y-3"
+    >
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="space-y-1">
+          <Label htmlFor="answer-check-price">Rupees a sheet</Label>
+          <Input
+            id="answer-check-price"
+            type="number"
+            min={1}
+            max={MAX_ANSWER_CHECK_RUPEES}
+            step={1}
+            value={rupees}
+            onChange={(e) => setRupees(e.target.value)}
+            className="w-28"
+          />
+        </div>
+        <Button type="submit" disabled={busy}>
+          {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
+          Save
+        </Button>
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Now ₹{pricePaise / 100} a sheet. Each student&apos;s first sheet is free, and no pass includes checking. A change
+        applies to the next checkout; one already open keeps its price.
       </p>
     </form>
   );

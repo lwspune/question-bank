@@ -9,7 +9,8 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS } from "@/lib/exam/examContext";
-import { listActivePlans, readFreeLimits } from "@/lib/billing/plansQuery";
+import { freeLimitsFromRow, listActivePlans, readFreeLimitsRow } from "@/lib/billing/plansQuery";
+import { answerCheckPriceFromRow, answerCheckVFact } from "@/lib/answerSheets/vFact";
 import { plansForBuyer } from "@/lib/billing/plans";
 import { downloadPassFor } from "@/lib/billing/downloadPass";
 import { getCachedExamCatalog, type ExamCatalog } from "@/lib/exam/allExamStats";
@@ -159,9 +160,9 @@ export async function loadVContext(
   const registry = intl ? LIVE_INTL_EXAMS : PYQVAULT_EXAMS;
   // The bank total comes from the cached catalogue too (2026-11-08): it was its
   // own uncached count of every PUBLIC question on every message.
-  const [plans, limits, catalog, ownPasses] = await Promise.all([
+  const [plans, limitsRow, catalog, ownPasses] = await Promise.all([
     listActivePlans(anon),
-    readFreeLimits(anon),
+    readFreeLimitsRow(anon),
     (opts.loadExamCatalog ?? (() => getCachedExamCatalog(registry)))().catch((err) => {
       console.error("V: exam catalogue unavailable", err);
       return null;
@@ -174,6 +175,7 @@ export async function loadVContext(
         })
       : Promise.resolve(null),
   ]);
+  const limits = freeLimitsFromRow(limitsRow);
   const pyqBySlug = catalog ? new Map(catalog.exams.map((e) => [e.slug, e.counts.pyq] as const)) : null;
 
   const exams = buildExamFacts(registry.map((e) => examFactFromEntry(e, pyqBySlug)), site);
@@ -193,7 +195,13 @@ export async function loadVContext(
     site,
     exams,
     plans: buildPlanFacts(onSale),
-    passRules: intl ? [] : buildPassRuleFacts(downloadPassFor(plans, site, opts.country ?? null)),
+    // Answer-sheet checking (0317) is www's board papers, sold apart from every pass.
+    passRules: intl
+      ? []
+      : [
+          ...buildPassRuleFacts(downloadPassFor(plans, site, opts.country ?? null)),
+          answerCheckVFact(answerCheckPriceFromRow(limitsRow)),
+        ],
     payBy: payMethods(onSale),
     free: intl ? buildIntlFreeFacts(limits) : buildFreeFacts(limits),
     // On intl, its own exams' total (the catalogue of LIVE_INTL_EXAMS); on www, every PUBLIC question.

@@ -80,7 +80,8 @@ export type CheckoutSurface =
   | "reveal_wall"
   | "v_chat"
   | "v_hourly"
-  | "checkout_return";
+  | "checkout_return"
+  | "answer_check";
 
 /** The paywall gate the server logs for each surface (see checkoutGate). */
 export const GATE: Record<CheckoutSurface, "teacher" | "pricing" | "reveals" | "v_hourly" | "return"> = {
@@ -95,6 +96,8 @@ export const GATE: Record<CheckoutSurface, "teacher" | "pricing" | "reveals" | "
   v_hourly: "v_hourly",
   // "Your checkout didn't complete" on a later day (2026-11-12, lib/billing/leftCheckout).
   checkout_return: "return",
+  // One answer-sheet check (2026-12-04): not a pass, so like an ebook it logs no paywall event.
+  answer_check: "pricing",
 };
 
 const SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
@@ -121,6 +124,14 @@ export function loadRazorpay(): Promise<void> {
 
 export type CheckoutOutcome = "paid" | "pending";
 
+/** The thanks after a payment, in the words of what was bought. */
+function paidMessage(ebookSlug: string | undefined, answerCheck: boolean | undefined, how: "received" | "successful"): string {
+  const lead = `Payment ${how}.`;
+  if (answerCheck) return `${lead} Sending your answer sheet.`;
+  if (ebookSlug) return `${lead} Your book is ready to download.`;
+  return `${lead} Access unlocked!`;
+}
+
 /**
  * Checkout, shared by /pricing and the download box. Creates the order (the
  * ORDER is the contract: the server stamps price, scope and length into it),
@@ -133,6 +144,7 @@ export type CheckoutOutcome = "paid" | "pending";
 export function useCheckout({
   planId,
   ebookSlug,
+  answerCheck,
   surface,
   box,
   onDone,
@@ -141,6 +153,8 @@ export function useCheckout({
   planId?: string;
   /** Or an ebook (2026-10-20); the server prices it for this buyer. */
   ebookSlug?: string;
+  /** Or one answer-sheet check (migration 0317); the server prices it. */
+  answerCheck?: boolean;
   surface: CheckoutSurface;
   /** Which download box the checkout started from, for the paywall_event rows. */
   box?: DownloadBox;
@@ -172,7 +186,7 @@ export function useCheckout({
     onPaid: () => {
       rzpRef.current?.close?.();
       trackFunnel("checkout_paid", { surface, via: "return_check" });
-      toast.success(ebookSlug ? "Payment received. Your book is ready to download." : "Payment received. Access unlocked!");
+      toast.success(paidMessage(ebookSlug, answerCheck, "received"));
       setBusy(false);
       invalidatePulse();
       onDoneRef.current("paid");
@@ -206,7 +220,9 @@ export function useCheckout({
       const orderRes = await fetch("/api/billing/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(ebookSlug ? { ebookSlug } : { planId, gate: GATE[surface], box }),
+        body: JSON.stringify(
+          answerCheck ? { answerCheck: true } : ebookSlug ? { ebookSlug } : { planId, gate: GATE[surface], box }
+        ),
       });
       const order = (await orderRes.json()) as {
         /** Which gateway the server chose for this plan and buyer (0271). */
@@ -297,7 +313,7 @@ export function useCheckout({
             const verify = (await verifyRes.json()) as { ok?: boolean; error?: string };
             if (verifyRes.ok && verify.ok) {
               trackFunnel("checkout_paid", funnelProps);
-              toast.success(ebookSlug ? "Payment successful. Your book is ready to download." : "Payment successful. Access unlocked!");
+              toast.success(paidMessage(ebookSlug, answerCheck, "successful"));
               setBusy(false);
               finish("paid");
             } else if (verifyRes.status === 202) {
@@ -340,7 +356,7 @@ export function useCheckout({
     } catch (err) {
       fail(err instanceof Error ? err.message : "Checkout failed");
     }
-  }, [planId, ebookSlug, surface, onDone]);
+  }, [planId, ebookSlug, answerCheck, surface, onDone]);
 
   useEffect(() => {
     startRef.current = start;

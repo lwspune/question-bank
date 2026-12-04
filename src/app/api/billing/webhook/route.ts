@@ -5,6 +5,7 @@ import { revokeRazorpayEntitlement } from "@/lib/billing/grant";
 import { decideWebhook, type WebhookBody } from "@/lib/billing/webhook";
 import { applyPaidOrder } from "@/lib/billing/applyPaidOrder";
 import { revokeEbookPurchase } from "@/lib/ebooks/grant";
+import { revokeAnswerCheck } from "@/lib/answerSheets/credits";
 import { revokeReferralReward } from "@/lib/referrals/service";
 import { razorpayReceipt } from "@/lib/billing/webhookAlarm";
 import { recordWebhookReceipt } from "@/lib/billing/webhookReceipts";
@@ -57,27 +58,29 @@ export async function POST(request: NextRequest) {
   }
 
   if (decision.action === "revoke") {
-    // A payment buys either a pass or an ebook; revoking both by payment id
-    // ends whichever it was, and the other finds nothing. A friend's refunded
-    // pass also ends the inviter's free days it earned (0249).
-    const [pass, book, reward] = await Promise.all([
+    // A payment buys a pass, an ebook or an answer-sheet check; revoking all
+    // three by payment id ends whichever it was, and the others find nothing.
+    // A friend's refunded pass also ends the inviter's free days it earned (0249).
+    const [pass, book, check, reward] = await Promise.all([
       revokeRazorpayEntitlement(decision.paymentId),
       revokeEbookPurchase(decision.paymentId),
+      revokeAnswerCheck(decision.paymentId),
       revokeReferralReward(createSupabaseAdminClient(), decision.paymentId).then(
         (n) => ({ kind: "ok" as const, revoked: n }),
         (e: unknown) => ({ kind: "error" as const, message: e instanceof Error ? e.message : String(e) })
       ),
     ]);
-    if (pass.kind === "error" || book.kind === "error" || reward.kind === "error") {
+    if (pass.kind === "error" || book.kind === "error" || check.kind === "error" || reward.kind === "error") {
       console.error(
         "billing webhook: revoke failed",
         pass.kind === "error" ? pass.message : "",
         book.kind === "error" ? book.message : "",
+        check.kind === "error" ? check.message : "",
         reward.kind === "error" ? reward.message : ""
       );
       return NextResponse.json({ error: "revoke failed" }, { status: 500 });
     }
-    return NextResponse.json({ received: true, revoked: pass.revoked + book.revoked });
+    return NextResponse.json({ received: true, revoked: pass.revoked + book.revoked + check.revoked });
   }
 
   // The pass or ebook, the referral reward and the parent email, shared with
@@ -89,7 +92,8 @@ export async function POST(request: NextRequest) {
       console.error("billing webhook: referral reward failed", result.message);
       return NextResponse.json({ error: "referral reward failed" }, { status: 500 });
     }
-    const what = decision.action === "grant_ebook" ? "ebook grant" : "grant";
+    const what =
+      decision.action === "grant_ebook" ? "ebook grant" : decision.action === "grant_answer_check" ? "answer check grant" : "grant";
     console.error(`billing webhook: ${what} failed`, result.message);
     return NextResponse.json({ error: "grant failed" }, { status: 500 });
   }

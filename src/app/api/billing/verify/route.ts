@@ -10,6 +10,8 @@ import { paywallEvent } from "@/lib/activity/clientEvents";
 import { readCountry, withCountry } from "@/lib/acquisition/country";
 import { ebookForPaidOrder, isEbookOrder } from "@/lib/ebooks/order";
 import { grantEbookPurchase } from "@/lib/ebooks/grant";
+import { answerCheckForPaidOrder, isAnswerCheckOrder } from "@/lib/answerSheets/checkOrder";
+import { grantAnswerCheck } from "@/lib/answerSheets/credits";
 import { orderCarriesReferral } from "@/lib/referrals/referral";
 import { completeReferral } from "@/lib/referrals/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -85,6 +87,28 @@ export async function POST(request: NextRequest) {
     if (granted.kind === "error") {
       console.error("ebook grant after verify failed:", granted.message);
       return NextResponse.json({ error: "Could not activate your book" }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  // One answer-sheet check (migration 0317): the box sends the sheet once this answers ok.
+  if (isAnswerCheckOrder(fetched.order.notes)) {
+    const check = answerCheckForPaidOrder(fetched.order, user.id);
+    if (!check.ok && check.reason === "order not paid") {
+      return NextResponse.json({ error: "Payment received. Your check will be ready shortly." }, { status: 202 });
+    }
+    if (!check.ok) {
+      console.error("verify: answer check order refused", check.reason);
+      return NextResponse.json({ error: "Payment verification failed" }, { status: 400 });
+    }
+    const granted = await grantAnswerCheck({
+      userId: user.id,
+      paymentId: body.razorpay_payment_id,
+      amountPaise: check.grant.amountPaise,
+    });
+    if (granted.kind === "error") {
+      console.error("answer check grant after verify failed:", granted.message);
+      return NextResponse.json({ error: "Could not record your payment. It will be ready shortly." }, { status: 500 });
     }
     return NextResponse.json({ ok: true });
   }

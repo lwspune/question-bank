@@ -22,11 +22,9 @@ export async function POST(_request: NextRequest, props: { params: Promise<{ id:
     if (outcome === "missing-files") {
       return NextResponse.json({ error: "Some files did not upload. Please try again." }, { status: 409 });
     }
-    if (outcome === "limit") {
-      return NextResponse.json(
-        { error: "You have already sent one answer sheet today. Send the next one tomorrow." },
-        { status: 409 }
-      );
+    if (outcome === "no-check") {
+      // The payment behind this sheet was refunded while it uploaded (migration 0317).
+      return NextResponse.json({ error: "This check was refunded, so the sheet was not sent." }, { status: 402 });
     }
     return NextResponse.json({ ok: true });
   } catch (e) {

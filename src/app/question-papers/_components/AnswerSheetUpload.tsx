@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Camera, CheckCircle2, FileText, ImageIcon, Loader2, PenLine, Upload, X } from "lucide-react";
+import { Camera, CheckCircle2, FileText, ImageIcon, Loader2, Lock, PenLine, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,8 +23,13 @@ import {
   cameraPageName,
   validateStartRequest,
 } from "@/lib/answerSheets/upload";
+import { useCheckout, type CheckoutOutcome } from "@/components/billing/useCheckout";
+import { formatPrice } from "@/lib/billing/plans";
 
-type Status = { signedIn: boolean; submittedToday: boolean };
+/** What /api/answer-sheets/status says about the viewer (migration 0317). */
+type Status =
+  | { signedIn: false }
+  | { signedIn: true; freeAvailable: boolean; ready: number; pricePaise: number };
 
 function fmtBytes(n: number): string {
   return n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / (1024 * 1024)).toFixed(1)} MB`;
@@ -34,6 +39,12 @@ function fmtBytes(n: number): string {
  * "Get your answers checked" on a board paper (migration 0153). The student
  * writes the paper on paper, uploads photos or a PDF, and gets a report within
  * 48 hours, graded by hand (scripts/grading/GRADING.md).
+ *
+ * Each sheet is paid for by one check (migration 0317): the student's first is
+ * free, every other one is a Razorpay payment taken HERE, before the upload,
+ * at the price the status read returns. A check that is ready (paid while an
+ * upload failed, or given back by a sheet we could not read) is used first,
+ * with nothing to pay. The price shows only in this box, never on the card.
  *
  * It sits on a cached page shared by everyone, so it asks /api/answer-sheets/
  * status who is looking when it opens. Files go straight to private storage
@@ -78,7 +89,27 @@ export default function AnswerSheetUpload({
     void loadStatus();
   }, [open, loadStatus]);
 
-  const busy = progress !== null;
+  const needsPayment = status?.signedIn === true && !status.freeAvailable && status.ready === 0;
+  const price = status?.signedIn ? formatPrice(status.pricePaise, "INR") : "";
+
+  // Pay first, then send: the checkout calls back once the money is taken,
+  // and the latest onSend (with the files picked) runs then.
+  const sendRef = useRef<() => Promise<void>>(async () => undefined);
+  const afterPayment = useCallback(
+    (outcome: CheckoutOutcome) => {
+      if (outcome === "paid") {
+        void sendRef.current();
+        return;
+      }
+      // Paid, but the grant comes from the webhook in a moment.
+      toast.info("Payment received. Tap Send for checking again in a minute.");
+      void loadStatus();
+    },
+    [loadStatus]
+  );
+  const checkout = useCheckout({ answerCheck: true, surface: "answer_check", onDone: afterPayment });
+
+  const busy = progress !== null || checkout.busy;
   const check = validateStartRequest({
     examSlug,
     paperSlug,
@@ -111,6 +142,14 @@ export default function AnswerSheetUpload({
       toast.error(check.error);
       return;
     }
+    if (needsPayment) {
+      await checkout.start();
+      return;
+    }
+    await sendFiles();
+  }
+
+  async function sendFiles() {
     setProgress({ done: 0, total: files.length });
     try {
       const startRes = await fetch("/api/answer-sheets/start", {
@@ -125,9 +164,15 @@ export default function AnswerSheetUpload({
       });
       const started = (await startRes.json().catch(() => ({}))) as {
         error?: string;
+        needsPayment?: boolean;
         submissionId?: string;
         uploads?: { path: string; token: string }[];
       };
+      if (started.needsPayment) {
+        // The status read was stale (the free check went on another tab): show the price.
+        void loadStatus();
+        throw new Error("This sheet needs a check. Pay for it to send your sheet.");
+      }
       if (!startRes.ok || !started.submissionId || !started.uploads) {
         throw new Error(started.error ?? `Upload could not start (${startRes.status})`);
       }
@@ -150,10 +195,15 @@ export default function AnswerSheetUpload({
       toast.success("Answer sheet sent. Your report will be ready within 48 hours.");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Upload failed");
+      // A paid check stays the student's whatever failed: show it as ready.
+      void loadStatus();
     } finally {
       setProgress(null);
     }
   }
+  useEffect(() => {
+    sendRef.current = sendFiles;
+  });
 
   return (
     <div className="rounded-lg border bg-card p-4">
@@ -162,7 +212,7 @@ export default function AnswerSheetUpload({
           <PenLine className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold text-foreground">Get your answers checked, free</h2>
+          <h2 className="text-sm font-semibold text-foreground">Get your answers checked</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Write this paper on paper, timed, then upload photos or a PDF of your answers. You get marks for every
             question, what earned them and what was missing, within 48 hours.
@@ -213,28 +263,46 @@ export default function AnswerSheetUpload({
                 </div>
               ) : !status.signedIn ? (
                 <div className="space-y-3 px-6 py-4 text-sm text-muted-foreground">
-                  <p>Sign in to upload your answers. Checking is free while we launch: one answer sheet a day.</p>
+                  <p>Sign in to upload your answers. Your first sheet is checked free.</p>
                   <Button asChild variant="brand" className="w-full sm:w-auto">
                     <Link href={`/login?next=${encodeURIComponent(here)}`}>Sign in</Link>
-                  </Button>
-                </div>
-              ) : status.submittedToday ? (
-                <div className="space-y-3 px-6 py-4 text-sm text-muted-foreground">
-                  <p>
-                    You have sent today&apos;s answer sheet. Checking is free while we launch, one sheet a day, so send
-                    the next one tomorrow.
-                  </p>
-                  <Button asChild variant="outline" className="w-full sm:w-auto">
-                    <Link href="/me/answer-sheets">My answer sheets</Link>
                   </Button>
                 </div>
               ) : (
                 <>
                   <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-4 text-sm">
+                    {status.freeAvailable ? (
+                      <p className="rounded-md border border-emerald-600/30 bg-emerald-50 p-3 font-medium text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100">
+                        Your first sheet is free. After that, each sheet is {price}.
+                      </p>
+                    ) : status.ready > 0 ? (
+                      <p className="flex items-start gap-2 rounded-md border border-emerald-600/30 bg-emerald-50 p-3 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                        <span>
+                          <span className="font-semibold">
+                            You have {status.ready === 1 ? "1 check" : `${status.ready} checks`} ready.
+                          </span>{" "}
+                          Send your sheet with it, nothing more to pay.
+                        </span>
+                      </p>
+                    ) : (
+                      <div className="space-y-2 rounded-md border p-3">
+                        <p className="flex items-baseline justify-between gap-3">
+                          <span className="font-semibold text-foreground">Checking this sheet</span>
+                          <span className="text-lg font-bold text-foreground">{price}</span>
+                        </p>
+                        <ul className="list-disc space-y-0.5 pl-5 text-muted-foreground">
+                          <li>Marks for every question, what earned them and what was missing</li>
+                          <li>Red-pen marks on your own pages, and a report PDF</li>
+                          <li>Ready within 48 hours</li>
+                          <li>If we cannot read your pages, you upload again free</li>
+                        </ul>
+                      </div>
+                    )}
+
                     <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
                       <li>One page per photo, in page order, flat and in good light. A scanner app that makes a PDF works best.</li>
                       <li>Up to {MAX_FILES} files, 20 MB each. JPG, PNG or PDF.</li>
-                      <li>Free while we launch: one answer sheet a day.</li>
                     </ul>
 
                     <div>
@@ -348,13 +416,23 @@ export default function AnswerSheetUpload({
                             ? `Uploading ${progress.done + 1} of ${progress.total}`
                             : "Sending"}
                         </>
+                      ) : needsPayment ? (
+                        <>
+                          <Lock className="h-4 w-4" aria-hidden />
+                          Pay {price} and send
+                        </>
                       ) : (
                         <>
                           <Upload className="h-4 w-4" aria-hidden />
-                          Send for checking
+                          {status.freeAvailable ? "Send for checking, free" : "Send for checking"}
                         </>
                       )}
                     </Button>
+                    {needsPayment && (
+                      <p className="text-center text-xs text-muted-foreground sm:hidden">
+                        UPI, card or net banking. Paid once, nothing renews.
+                      </p>
+                    )}
                   </DialogFooter>
                 </>
               )}

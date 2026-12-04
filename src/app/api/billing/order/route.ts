@@ -19,6 +19,10 @@ import { loadEntitlements } from "@/lib/entitlements/query";
 import { stampUpgradeNotes, upgradeFor, type Upgrade } from "@/lib/billing/upgrade";
 import { getOwnMobile } from "@/lib/profile/service";
 import { razorpayContact } from "@/lib/profile/mobile";
+import { readPaywallSettings } from "@/lib/billing/admin";
+import { readCheckState } from "@/lib/answerSheets/credits";
+import { answerCheckOrderTerms } from "@/lib/answerSheets/checkout";
+import { stampAnswerCheckOrderNotes } from "@/lib/answerSheets/checkOrder";
 
 export const maxDuration = 30;
 
@@ -40,6 +44,8 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as {
     planId?: string;
     ebookSlug?: string;
+    /** One answer-sheet check (migration 0317); the server prices it. */
+    answerCheck?: unknown;
     gate?: unknown;
     box?: unknown;
   } | null;
@@ -74,6 +80,41 @@ export async function POST(request: NextRequest) {
       currency: result.currency,
       keyId,
       planLabel: terms.title,
+      email: user.email,
+      ...(contact ? { contact } : {}),
+    });
+  }
+
+  // One answer-sheet check (2026-12-04): today's price, sold only to a
+  // student with no check left to send with.
+  if (body?.answerCheck === true) {
+    if (!keyId) return notConfigured();
+    const admin = createSupabaseAdminClient();
+    const [settings, state] = await Promise.all([readPaywallSettings(), readCheckState(admin, user.id)]);
+    if (settings.kind === "error") {
+      console.error("order: answer check price read failed", settings.message);
+      return NextResponse.json({ error: "Could not start checkout" }, { status: 502 });
+    }
+    const terms = answerCheckOrderTerms(state, settings.settings.answerCheckPricePaise);
+    if (!terms.ok) return NextResponse.json({ error: terms.error }, { status: terms.status });
+    const result = await createOrder({
+      amountPaise: terms.amountPaise,
+      currency: "INR",
+      receipt: `qb_check_${user.id.slice(0, 8)}`,
+      notes: stampDeviceNotes(stampAnswerCheckOrderNotes(terms.amountPaise, user.id), request.headers.get("user-agent")),
+    });
+    if (!result.ok) {
+      console.error("razorpay createOrder (answer check) failed:", result.error);
+      return NextResponse.json({ error: "Could not start checkout" }, { status: 502 });
+    }
+    const contact = await contactRead;
+    return NextResponse.json({
+      provider: "razorpay",
+      orderId: result.orderId,
+      amount: result.amount,
+      currency: result.currency,
+      keyId,
+      planLabel: "Answer sheet check",
       email: user.email,
       ...(contact ? { contact } : {}),
     });
