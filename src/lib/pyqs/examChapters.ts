@@ -52,6 +52,14 @@ function byWorth(a: ExamChapter, b: ExamChapter): number {
   return marks || b.count - a.count || a.name.localeCompare(b.name);
 }
 
+/** Subjects worth the same marks go in the order students know (owner, 2026-12-04); any other subject after them. */
+const SCHOOL_ORDER = ["physics", "chemistry", "mathematics", "maths", "biology"];
+
+function schoolRank(subjectName: string): number {
+  const i = SCHOOL_ORDER.indexOf(subjectName.toLowerCase());
+  return i < 0 ? SCHOOL_ORDER.length : i;
+}
+
 export function buildExamSubjects(chapters: readonly ExamChapterInput[], weights: readonly ChapterWeight[]): ExamSubject[] {
   const best = heaviest(weights);
   const orderedBy = best.size > 0 ? "marks" : "count";
@@ -90,7 +98,15 @@ export function buildExamSubjects(chapters: readonly ExamChapterInput[], weights
     });
   }
 
-  subjects.sort((a, b) => b.marks - a.marks || b.total - a.total || a.subjectName.localeCompare(b.subjectName));
+  // Whole marks: JEE's three subjects come out 100.02 / 100.00 / 99.98 of 300,
+  // and a hundredth of a mark must not decide which tab a student sees first.
+  subjects.sort(
+    (a, b) =>
+      Math.round(b.marks) - Math.round(a.marks) ||
+      schoolRank(a.subjectName) - schoolRank(b.subjectName) ||
+      b.total - a.total ||
+      a.subjectName.localeCompare(b.subjectName)
+  );
   return subjects.map(({ marks: _marks, total: _total, ...s }) => s);
 }
 

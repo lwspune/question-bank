@@ -91,6 +91,20 @@ describe("buildExamSubjects: chapters by marks a paper", () => {
     expect(subjects.map((s) => s.subjectName)).toEqual(["English", "Maths", "Static GK"]);
   });
 
+  it("puts subjects worth the same whole marks in school order: Physics, Chemistry, Maths, Biology", () => {
+    // JEE Main 2026-12-04: Chemistry 100.02, Maths 100.00, Physics 99.98 of 300.
+    const subjects = buildExamSubjects(
+      [ch("c1", "Chemistry", 50), ch("m1", "Maths", 900), ch("p1", "Physics", 10)],
+      [w("c1", 100.02, 25, 300, "p1"), w("m1", 100, 25, 300, "p1"), w("p1", 99.98, 25, 300, "p1")]
+    );
+    expect(subjects.map((s) => s.subjectName)).toEqual(["Physics", "Chemistry", "Maths"]);
+    const neet = buildExamSubjects(
+      [ch("b1", "Biology", 10), ch("c1", "Chemistry", 10), ch("p1", "Physics", 10)],
+      [w("b1", 360, 90, 720, "neet"), w("c1", 180, 45, 720, "neet"), w("p1", 180, 45, 720, "neet")]
+    );
+    expect(neet.map((s) => s.subjectName)).toEqual(["Biology", "Physics", "Chemistry"]);
+  });
+
   it("names the paper a subject's marks mostly come from", () => {
     const [s] = buildExamSubjects([ch("m1", "Maths", 100)], [w("m1", 24, 9.5, 300, "maths")]);
     expect(s.paper).toEqual({ code: "maths", marks: 300 });
