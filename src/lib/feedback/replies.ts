@@ -69,6 +69,14 @@ const SUBJECTS: Record<ReplyStatus, string> = {
   not_now: "About your suggestion",
 };
 
+/** A problem (migration 0314: told to V, kind 'problem') is not a suggestion. */
+const PROBLEM_SUBJECTS: Record<ReplyStatus, string> = {
+  received: "We read your message",
+  planned: "We are working on the problem you told us about",
+  done: "The problem you told us about is fixed",
+  not_now: "About the problem you told us about",
+};
+
 /** The request as quoted in the email: one line, cut at a word near 300. */
 const QUOTE_MAX = 300;
 function quote(request: string): string {
@@ -84,6 +92,8 @@ export type FeedbackReplyEmailInput = {
   request: string;
   status: ReplyStatus;
   note: string | null;
+  /** What they sent; absent reads as a feature request (the form's only kind before 0314). */
+  kind?: "feature" | "problem";
 };
 
 export function buildFeedbackReplyEmail(input: FeedbackReplyEmailInput): BuiltEmail {
@@ -91,17 +101,20 @@ export function buildFeedbackReplyEmail(input: FeedbackReplyEmailInput): BuiltEm
   const url = `${SITE_URL}/feedback`;
   const asked = quote(input.request);
   const label = STATUS_LABELS[input.status];
-  const subject = SUBJECTS[input.status];
+  const problem = input.kind === "problem";
+  const subject = (problem ? PROBLEM_SUBJECTS : SUBJECTS)[input.status];
+  const intro = problem ? "You told us about this problem:" : "You sent us this suggestion:";
+  const seeAll = problem ? "See your messages" : "See your suggestions";
   const text = [
     who ? `Hi ${who},` : "Hi,",
     "",
-    "You sent us this suggestion:",
+    intro,
     `"${asked}"`,
     "",
     `Our reply: ${label}.`,
     ...(input.note ? ["", input.note] : []),
     "",
-    `See all your suggestions: ${url}`,
+    `${seeAll}: ${url}`,
     "",
     "Thank you for telling us. You can reply to this email too.",
     "",
@@ -112,11 +125,11 @@ export function buildFeedbackReplyEmail(input: FeedbackReplyEmailInput): BuiltEm
     : "";
   const html = `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:520px;margin:0 auto;color:${INK};line-height:1.55">
   <p style="margin:0 0 16px">${who ? `Hi ${escapeHtml(who)},` : "Hi,"}</p>
-  <p style="margin:0 0 8px">You sent us this suggestion:</p>
+  <p style="margin:0 0 8px">${intro}</p>
   <p style="margin:0 0 16px;padding-left:12px;border-left:3px solid ${MUTED};color:${MUTED}">${escapeHtml(asked)}</p>
   <p style="margin:0 0 16px">Our reply: <strong>${escapeHtml(label)}</strong>.</p>
   ${noteHtml}
-  <p style="margin:0 0 24px"><a href="${url}" style="background:${ACCENT};color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;display:inline-block;font-weight:600">See your suggestions</a></p>
+  <p style="margin:0 0 24px"><a href="${url}" style="background:${ACCENT};color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;display:inline-block;font-weight:600">${seeAll}</a></p>
   <p style="margin:0 0 24px;color:${MUTED};font-size:14px">Thank you for telling us. You can reply to this email too.</p>
   <p style="margin:0">${BRAND}</p>
 </div>`;

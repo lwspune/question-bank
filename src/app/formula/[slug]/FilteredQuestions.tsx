@@ -171,7 +171,6 @@ export default function FilteredQuestions({
             questions={shown}
             pageOffset={0}
             canEdit={false}
-            isLoggedIn={false}
             supabaseUrl={supabaseUrl}
             includeExam={examsInView.size > 1}
             resourcesById={resourcesById}

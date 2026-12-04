@@ -17,12 +17,16 @@ export type CreateReportInput = {
 export type CreateReportResult =
   | { kind: "ok"; id: string }
   | { kind: "duplicate_open_report" }
+  /** Over the 30-a-day cap (migration 0314). */
+  | { kind: "daily_limit" }
   | { kind: "question_not_found" }
   | { kind: "invalid_category" }
   | { kind: "invalid_details" }
   | { kind: "error"; message: string };
 
 const UNIQUE_VIOLATION = "23505";
+/** The message migration 0314's cap trigger raises. */
+const DAILY_LIMIT = "report_daily_limit";
 
 /**
  * Creates a question_reports row on behalf of the authenticated caller.
@@ -77,6 +81,9 @@ export async function createReport(
   if (insErr) {
     if (insErr.code === UNIQUE_VIOLATION) {
       return { kind: "duplicate_open_report" };
+    }
+    if (insErr.message?.includes(DAILY_LIMIT)) {
+      return { kind: "daily_limit" };
     }
     return { kind: "error", message: insErr.message };
   }

@@ -8,6 +8,7 @@ import PresentButton from "@/components/present/PresentButton";
 import { PresentRegistry } from "@/components/present/PresentRegistry";
 import { fromReviewItem } from "@/lib/present/viewModel";
 import type { ReviewItem } from "@/lib/mocks/service";
+import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import AskVButton from "@/components/chat/AskVButton";
 import { askedFromReview } from "@/lib/chat/askVEvent";
 import { BilingualOption, BilingualSolution, BilingualStem, QuestionLangSwitch } from "@/components/i18n/BilingualText";
@@ -27,7 +28,9 @@ import RepeatLineView from "@/components/question/RepeatLineView";
  * web and Word paths drifted for a year.
  *
  * It renders a ReviewItem and nothing else: no ownership check, no gates, no
- * feedback widgets. Authorization belongs to the two routes, which resolve the
+ * feedback widgets. The one exception is Report (2026-12-04), which reads the
+ * VIEWER's own session when tapped, so it is right on both callers.
+ * Authorization belongs to the two routes, which resolve the
  * attempt through different clients (anon + own-row RLS vs service-role behind
  * a superadmin gate).
  *
@@ -259,7 +262,13 @@ function ReviewCard({
       )}
       {/* Not on a grace question: it has no valid key to explain. */}
       {/* What they picked, entered or skipped, so V does not ask a skipper "which option did you pick?" (2026-10-24). */}
-      {!item.grace && <AskVButton questionId={item.questionId} {...askedFromReview(item)} className="mt-3" />}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        {!item.grace && <AskVButton questionId={item.questionId} {...askedFromReview(item)} />}
+        {/* Reviewing a mock is where a wrong key is noticed (2026-12-04). */}
+        <span className="ml-auto">
+          <ReportQuestionDialog questionId={item.questionId} />
+        </span>
+      </div>
     </li>
   );
 }

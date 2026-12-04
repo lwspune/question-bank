@@ -360,7 +360,7 @@ export default async function QuestionPage(props: Props) {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
             <AskVButton questionId={q.id} chose={null} />
-            <ReportQuestionDialog questionId={q.id} isLoggedIn={false} />
+            <ReportQuestionDialog questionId={q.id} />
           </div>
         </article>
 

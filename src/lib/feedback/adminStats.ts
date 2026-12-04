@@ -4,7 +4,11 @@
  * Names resolved through the paged auth-user read. Paged for the 1000-row cap
  * as feedback grows.
  *
- * Both channels live here. Until 2026-09-27 this page read only user_feedback
+ * Every channel lives here. Since 2026-12-04 (migration 0314) that includes
+ * "How was this?" at the end of a drill, notes checkpoint, Learn lesson or
+ * download (study_feedback), and problems + requests V passed on (source 'v').
+ *
+ * Until 2026-09-27 this page read only user_feedback
  * (NPS + suggestions, 7 rows) while the post-mock ratings (67 rows) were shown
  * only one mock at a time, so the Feedback page read as empty.
  */
@@ -14,6 +18,7 @@ import { namesForUsers } from "@/lib/supabase/authUsers";
 import { summarizeMockRatings, type MockRatingRow, type MockRatingsSummary } from "@/lib/mocks/feedback";
 import { computeNps, type NpsRollup } from "./nps";
 import { isReplyStatus, type ReplyStatus } from "./replies";
+import { summarizeStudyFeedback, type StudyFeedbackSummary } from "./studyMoments";
 
 const PAGE = 1000;
 
@@ -21,8 +26,18 @@ type FeedbackRow = {
   id: string;
   user_id: string;
   kind: string;
+  source: string;
   score: number | null;
   message: string | null;
+  created_at: string;
+};
+
+type StudyFeedbackDbRow = {
+  user_id: string;
+  moment: string;
+  ref: string;
+  rating: string;
+  comment: string | null;
   created_at: string;
 };
 
@@ -41,9 +56,12 @@ export type FeedbackItem = {
   createdAt: string;
 };
 
-/** A feature request with our reply to it (migration 0243), if any. */
+/** A feature request or problem with our reply to it (migration 0243), if any. */
 export type FeatureRequestItem = FeedbackItem & {
   id: string;
+  kind: "feature" | "problem";
+  /** Typed in the /feedback form, or passed on by V (0314). */
+  source: "form" | "v";
   reply: { status: ReplyStatus; note: string | null; repliedAt: string; seen: boolean } | null;
 };
 
@@ -56,6 +74,7 @@ export type FeedbackOverview = {
   npsComments: FeedbackItem[];
   featureRequests: FeatureRequestItem[];
   mockRatings: MockRatingsSummary<MockRatingItem>;
+  studyMoments: StudyFeedbackSummary;
 };
 
 async function readAll<T>(
@@ -77,11 +96,11 @@ async function readAll<T>(
 export async function getFeedbackOverview(): Promise<FeedbackOverview> {
   const db = createSupabaseAdminClient();
 
-  const [rows, ratingRows, replyRows] = await Promise.all([
+  const [rows, ratingRows, replyRows, studyRows] = await Promise.all([
     readAll<FeedbackRow>("user_feedback", (from, to) =>
       db
         .from("user_feedback")
-        .select("id, user_id, kind, score, message, created_at")
+        .select("id, user_id, kind, source, score, message, created_at")
         .order("created_at", { ascending: false })
         .range(from, to)
     ),
@@ -99,10 +118,17 @@ export async function getFeedbackOverview(): Promise<FeedbackOverview> {
         .order("feedback_id")
         .range(from, to)
     ),
+    readAll<StudyFeedbackDbRow>("study_feedback", (from, to) =>
+      db
+        .from("study_feedback")
+        .select("user_id, moment, ref, rating, comment, created_at")
+        .order("created_at", { ascending: false })
+        .range(from, to)
+    ),
   ]);
   const replies = new Map(replyRows.map((r) => [r.feedback_id, r]));
 
-  const names = await namesForUsers(db, new Set([...rows, ...ratingRows].map((r) => r.user_id)));
+  const names = await namesForUsers(db, new Set([...rows, ...ratingRows, ...studyRows].map((r) => r.user_id)));
   const who = (id: string) => names.get(id) ?? "(unknown)";
 
   const npsRows = rows.filter((r) => r.kind === "nps" && r.score != null);
@@ -112,12 +138,14 @@ export async function getFeedbackOverview(): Promise<FeedbackOverview> {
     .slice(0, 30)
     .map((r) => ({ who: who(r.user_id), score: r.score, message: r.message, createdAt: r.created_at }));
   const featureRequests = rows
-    .filter((r) => r.kind === "feature" && r.message)
+    .filter((r) => (r.kind === "feature" || r.kind === "problem") && r.message)
     .slice(0, 50)
     .map((r) => {
       const rep = replies.get(r.id);
       return {
         id: r.id,
+        kind: r.kind as "feature" | "problem",
+        source: (r.source === "v" ? "v" : "form") as "form" | "v",
         who: who(r.user_id),
         score: null,
         message: r.message,
@@ -143,5 +171,16 @@ export async function getFeedbackOverview(): Promise<FeedbackOverview> {
     })
   );
 
-  return { nps, npsComments, featureRequests, mockRatings };
+  const studyMoments = summarizeStudyFeedback(
+    studyRows.map((r) => ({
+      moment: r.moment,
+      ref: r.ref,
+      rating: r.rating,
+      comment: r.comment,
+      createdAt: r.created_at,
+      who: who(r.user_id),
+    }))
+  );
+
+  return { nps, npsComments, featureRequests, mockRatings, studyMoments };
 }

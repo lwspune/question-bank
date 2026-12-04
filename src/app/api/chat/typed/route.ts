@@ -29,6 +29,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { saveVFeedback } from "@/lib/feedback/vFeedback";
 import { createSupabaseAnonClient, createSupabaseServerClient } from "@/lib/supabase/server";
 import { getOwnPracticeCounts } from "@/lib/activity/practiceCounts";
 import { profileFieldsFromRow } from "@/lib/header-session";
@@ -425,6 +426,18 @@ export async function POST(request: NextRequest) {
             loadOwnPasses: ownId ? () => loadEntitlements(admin, ownId) : null,
             language: profile?.language ?? null,
             saveLanguage: ownId ? (lang) => saveVLanguage(ownId, lang) : null,
+            // A request or complaint V hears goes to /dashboard/feedback as theirs (0314).
+            sendFeedback: ownId
+              ? async (f) => {
+                  try {
+                    await saveVFeedback(admin, ownId, f);
+                    return true;
+                  } catch (err) {
+                    console.error("V feedback save failed", err);
+                    return false;
+                  }
+                }
+              : null,
             question: asked,
             notesBrief,
             // Only its stem: V is told which question it explained, and its memory holds the explanation.

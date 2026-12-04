@@ -35,7 +35,8 @@ async function postFeedback(body: Record<string, unknown>): Promise<boolean> {
   }
 }
 
-function NpsCard() {
+/** Also asked on the mock result page (2026-12-04), by the same needsNps rule. */
+export function NpsCard() {
   const [score, setScore] = useState<number | null>(null);
   const [comment, setComment] = useState("");
   const [saving, setSaving] = useState(false);
