@@ -1,0 +1,848 @@
+{
+  "paper": "33-EX2",
+  "year": 2026,
+  "subject": "physics",
+  "pages": "1-8 Kannada version; 9-16 English version (9-13 Part A, 13-14 Part B, 14 Part C, 14-16 Part D); Part E on p16 is for visually-challenged students only and is left out",
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Charge and its Basic Properties",
+      "difficulty": "EASY",
+      "stem": "Which of the following is not a basic property of electric charge?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Charge is quantised"
+        },
+        {
+          "label": "B",
+          "text": "Charge is conserved"
+        },
+        {
+          "label": "C",
+          "text": "Charge is vector"
+        },
+        {
+          "label": "D",
+          "text": "Charge is additive"
+        }
+      ],
+      "solution": "Charge is a **scalar**: it has magnitude only, and charges add algebraically. Quantisation (\\(q = ne\\)), conservation and additivity are its basic properties. So \"charge is vector\" is not a property of charge.\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+      "difficulty": "MODERATE",
+      "stem": "The values of electric field (E) and electric potential (V) at any point on the equatorial plane of an electric dipole are such that",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(E = 0\\) and \\(V = 0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(E \\neq 0\\) and \\(V = 0\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(E = 0\\) and \\(V \\neq 0\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(E \\neq 0\\) and \\(V \\neq 0\\)"
+        }
+      ],
+      "solution": "At a point on the equatorial plane, the point is equidistant from \\(+q\\) and \\(-q\\), so the potentials cancel: \\(V = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{q}{r} - \\frac{q}{r}\\right) = 0\\).\nThe fields of the two charges do not cancel: their components along the axis add, giving \\(E = \\frac{1}{4\\pi\\varepsilon_0}\\frac{p}{(r^2 + a^2)^{3/2}}\\), directed opposite to \\(\\vec{p}\\). So \\(E \\neq 0\\) and \\(V = 0\\).\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "EASY",
+      "stem": "A Wheatstone bridge is said to be balanced only if",
+      "options": [
+        {
+          "label": "A",
+          "text": "The current through the galvanometer is zero."
+        },
+        {
+          "label": "B",
+          "text": "All the four resistances in the bridge must be equal."
+        },
+        {
+          "label": "C",
+          "text": "The current through the galvanometer is non-zero."
+        },
+        {
+          "label": "D",
+          "text": "The potential difference across the galvanometer is non-zero."
+        }
+      ],
+      "solution": "A Wheatstone bridge is balanced when the points across the galvanometer are at the same potential, so **no current flows through the galvanometer**; then \\(\\frac{P}{Q} = \\frac{R}{S}\\). The four resistances need not be equal.\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "MODERATE",
+      "stem": "If the number of turns in a moving coil galvanometer is doubled, then",
+      "options": [
+        {
+          "label": "A",
+          "text": "both current sensitivity and voltage sensitivity double"
+        },
+        {
+          "label": "B",
+          "text": "both current sensitivity and voltage sensitivity remain same"
+        },
+        {
+          "label": "C",
+          "text": "current sensitivity doubles and voltage sensitivity remains same"
+        },
+        {
+          "label": "D",
+          "text": "current sensitivity remains same and voltage sensitivity doubles"
+        }
+      ],
+      "solution": "Current sensitivity \\(\\frac{\\phi}{I} = \\frac{NAB}{k}\\) is proportional to \\(N\\), so it doubles.\nVoltage sensitivity \\(\\frac{\\phi}{V} = \\frac{NAB}{kR}\\). Doubling the turns doubles the length of wire, so the coil's resistance \\(R\\) also doubles, and the ratio \\(N/R\\) is unchanged. Voltage sensitivity stays the same.\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetism and Gauss's Law",
+      "difficulty": "EASY",
+      "stem": "Consider the following statements:\nStatement I: The net magnetic flux through any closed surface is zero.\nStatement II: The number of magnetic field lines leaving a closed surface is balanced by the number of magnetic field lines entering the surface.\nAmong the above two statements,",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both the statements are false"
+        },
+        {
+          "label": "B",
+          "text": "Both the statements are true"
+        },
+        {
+          "label": "C",
+          "text": "Statement I is true and Statement II is false"
+        },
+        {
+          "label": "D",
+          "text": "Statement I is false and Statement II is true"
+        }
+      ],
+      "solution": "Gauss's law for magnetism: \\(\\oint \\vec{B} \\cdot d\\vec{A} = 0\\). Magnetic field lines form closed loops (there are no magnetic monopoles), so every line that leaves a closed surface also enters it. Both statements are true, and Statement II is the reason for Statement I.\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Lenz's Law and Conservation of Energy",
+      "difficulty": "EASY",
+      "stem": "Lenz's law is the consequence of law of conservation of __________.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Energy"
+        },
+        {
+          "label": "B",
+          "text": "Charge"
+        },
+        {
+          "label": "C",
+          "text": "Mass"
+        },
+        {
+          "label": "D",
+          "text": "Momentum"
+        }
+      ],
+      "solution": "The induced current opposes the change that produces it, so work must be done against the opposing force to keep the change going; that work appears as electrical energy. Lenz's law is a consequence of the **conservation of energy**.\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to a Resistor",
+      "difficulty": "MODERATE",
+      "stem": "When an alternating voltage is applied to a resistor, which of the following statements is wrong?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The average current over a complete cycle is zero"
+        },
+        {
+          "label": "B",
+          "text": "The average voltage over a complete cycle is zero"
+        },
+        {
+          "label": "C",
+          "text": "The phase difference between voltage and current is zero"
+        },
+        {
+          "label": "D",
+          "text": "The average power dissipated by the resistor over a complete cycle is zero"
+        }
+      ],
+      "solution": "For \\(v = v_m \\sin\\omega t\\) across a resistor, \\(i = i_m \\sin\\omega t\\): current and voltage are in phase, and each averages to zero over a cycle, so (a), (b) and (c) are true.\nThe power \\(p = i^2 R = i_m^2 R \\sin^2\\omega t\\) is never negative; its average is \\(\\bar{P} = \\frac{1}{2} i_m^2 R = I_{rms}^2 R \\neq 0\\). So statement (d) is wrong.\n\n**Answer: (d)**",
+      "answer": "D"
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Spectrum",
+      "difficulty": "EASY",
+      "stem": "Which of the following electromagnetic waves are suitable for RADAR systems used in aircraft navigation?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Microwaves"
+        },
+        {
+          "label": "B",
+          "text": "X-rays"
+        },
+        {
+          "label": "C",
+          "text": "Ultraviolet rays"
+        },
+        {
+          "label": "D",
+          "text": "Gamma rays"
+        }
+      ],
+      "solution": "RADAR used in aircraft navigation works with **microwaves** (wavelength about 1 mm to 0.3 m): they travel in straight lines, pass through clouds and reflect well from metal bodies.\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "The graph plotted between angle of deviation versus angle of incidence for a triangular prism is as shown below. What is the angle of minimum deviation?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(30^\\circ\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(38^\\circ\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(42^\\circ\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(45^\\circ\\)"
+        }
+      ],
+      "figure": {
+        "page": 11,
+        "region": [
+          0.175,
+          0.29,
+          0.5,
+          0.5
+        ],
+        "note": "deviation vs incidence curve: 42 deg at i = 30 deg, minimum 38 deg at i = 45 deg"
+      },
+      "solution": "The angle of minimum deviation is the lowest point of the \\(\\delta\\)–\\(i\\) curve. On the graph that is \\(38^\\circ\\), reached at an angle of incidence of \\(45^\\circ\\). (The \\(42^\\circ\\) is the deviation at \\(i = 30^\\circ\\).)\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "When compared to the eyepiece, the objective lens of refracting telescope must have",
+      "options": [
+        {
+          "label": "A",
+          "text": "Larger focal length and larger aperture"
+        },
+        {
+          "label": "B",
+          "text": "Larger focal length and smaller aperture"
+        },
+        {
+          "label": "C",
+          "text": "Smaller focal length and larger aperture"
+        },
+        {
+          "label": "D",
+          "text": "Smaller focal length and smaller aperture"
+        }
+      ],
+      "solution": "Magnifying power of a telescope is \\(m = \\frac{f_o}{f_e}\\), so the objective needs a **large focal length**. A **large aperture** gathers more light and gives better resolving power.\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "EASY",
+      "stem": "Two light sources are said to be coherent, when both the sources emit light of",
+      "options": [
+        {
+          "label": "A",
+          "text": "Same speed"
+        },
+        {
+          "label": "B",
+          "text": "Same intensity"
+        },
+        {
+          "label": "C",
+          "text": "Same amplitude"
+        },
+        {
+          "label": "D",
+          "text": "Same wavelength and constant phase difference"
+        }
+      ],
+      "solution": "Two sources are coherent when they emit waves of the **same frequency (wavelength)** with a **constant phase difference**; only then is the interference pattern steady.\n\n**Answer: (d)**",
+      "answer": "D"
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "MODERATE",
+      "stem": "An electron (e), a proton (p), a neutron (n) and an alpha (\\(\\alpha\\)) particles are moving with same speed. Which of these particles has the shortest de Broglie wavelength?\n(Given: Masses are \\(m_e < m_p < m_n < m_\\alpha\\))",
+      "options": [
+        {
+          "label": "A",
+          "text": "Electron"
+        },
+        {
+          "label": "B",
+          "text": "Proton"
+        },
+        {
+          "label": "C",
+          "text": "Neutron"
+        },
+        {
+          "label": "D",
+          "text": "Alpha particle"
+        }
+      ],
+      "solution": "de Broglie wavelength \\(\\lambda = \\frac{h}{mv}\\). At the same speed, \\(\\lambda \\propto \\frac{1}{m}\\), so the heaviest particle has the shortest wavelength. Since \\(m_\\alpha\\) is the largest, the alpha particle has the shortest de Broglie wavelength.\n\n**Answer: (d)**",
+      "answer": "D"
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "The minimum energy required to free an electron from the ground state of hydrogen atom is called _________.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Work function"
+        },
+        {
+          "label": "B",
+          "text": "Binding energy"
+        },
+        {
+          "label": "C",
+          "text": "Ionization energy"
+        },
+        {
+          "label": "D",
+          "text": "Excitation energy"
+        }
+      ],
+      "solution": "The minimum energy needed to remove an electron from the ground state of an atom is its **ionization energy** (13.6 eV for hydrogen). Work function refers to the surface of a metal.\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "Match the following:\n\n| Column – I | Column – II |\n|---|---|\n| (i) Isotopes | (p) \\(^{3}_{1}\\mathrm{H}\\) and \\(^{4}_{2}\\mathrm{He}\\) |\n| (ii) Isobars | (q) \\(^{1}_{1}\\mathrm{H}\\) and \\(^{2}_{1}\\mathrm{H}\\) |\n| (iii) Isotones | (r) \\(^{3}_{1}\\mathrm{H}\\) and \\(^{3}_{2}\\mathrm{He}\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(i) → (r), (ii) → (p), (iii) → (q)"
+        },
+        {
+          "label": "B",
+          "text": "(i) → (q), (ii) → (r), (iii) → (p)"
+        },
+        {
+          "label": "C",
+          "text": "(i) → (p), (ii) → (q), (iii) → (r)"
+        },
+        {
+          "label": "D",
+          "text": "(i) → (p), (ii) → (r), (iii) → (q)"
+        }
+      ],
+      "solution": "- Isotopes: same atomic number \\(Z\\): \\(^{1}_{1}\\mathrm{H}\\) and \\(^{2}_{1}\\mathrm{H}\\), so (i) → (q).\n- Isobars: same mass number \\(A\\): \\(^{3}_{1}\\mathrm{H}\\) and \\(^{3}_{2}\\mathrm{He}\\), so (ii) → (r).\n- Isotones: same neutron number \\(N = A - Z\\): \\(^{3}_{1}\\mathrm{H}\\) (\\(N = 2\\)) and \\(^{4}_{2}\\mathrm{He}\\) (\\(N = 2\\)), so (iii) → (p).\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "Which of the following elements has to be doped with silicon to obtain n-type semiconductor?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Aluminium"
+        },
+        {
+          "label": "B",
+          "text": "Boron"
+        },
+        {
+          "label": "C",
+          "text": "Phosphorus"
+        },
+        {
+          "label": "D",
+          "text": "Indium"
+        }
+      ],
+      "solution": "An n-type semiconductor is made by doping silicon with a **pentavalent** impurity, which donates a free electron. Phosphorus is pentavalent (group 15); aluminium, boron and indium are trivalent and give p-type.\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetisation and Magnetic Intensity",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer given in the bracket: [Diffraction, Magnetisation, Polarisation, AC generator, Photon, Transformer]",
+      "stem": "The net magnetic moment per unit volume of a sample is called ________.",
+      "solution": "**Magnetisation.** The net magnetic moment per unit volume, \\(\\vec{M} = \\frac{\\vec{m}_{net}}{V}\\), is the magnetisation of the sample (SI unit A/m)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "AC Generator",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer given in the bracket: [Diffraction, Magnetisation, Polarisation, AC generator, Photon, Transformer]",
+      "stem": "The device which converts mechanical energy into electrical energy is _________.",
+      "solution": "**AC generator.** It rotates a coil in a magnetic field, and the changing flux induces an emf: mechanical energy becomes electrical energy."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer given in the bracket: [Diffraction, Magnetisation, Polarisation, AC generator, Photon, Transformer]",
+      "stem": "The device which works on the principle of mutual induction is _____________.",
+      "solution": "**Transformer.** An alternating current in the primary coil changes the flux linked with the secondary coil and induces an emf in it: mutual induction."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer given in the bracket: [Diffraction, Magnetisation, Polarisation, AC generator, Photon, Transformer]",
+      "stem": "The bending of light around the sharp edges and its entry into expected geometrical shadow is called __________.",
+      "solution": "**Diffraction.** The bending of light around sharp edges and its spreading into the region of the geometrical shadow is diffraction."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer given in the bracket: [Diffraction, Magnetisation, Polarisation, AC generator, Photon, Transformer]",
+      "stem": "The tiny packet of energy of light is called _____________.",
+      "solution": "**Photon.** Light energy is carried in discrete packets (quanta) of energy \\(E = h\\nu\\), called photons."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "EASY",
+      "stem": "Two identical point charges are separated by a distance 0.2 m in air repel each other with a force \\(9 \\times 10^{9}\\) N. Find the magnitude of each charge.\n(Given: \\(\\frac{1}{4\\pi\\varepsilon_0} = 9 \\times 10^{9}\\ \\mathrm{N\\,m^2/C^2}\\))",
+      "solution": "By Coulomb's law, with \\(q_1 = q_2 = q\\) and \\(r = 0.2\\) m:\n\\(F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2}{r^2}\\)\n\\(9 \\times 10^{9} = 9 \\times 10^{9} \\times \\frac{q^2}{(0.2)^2}\\)\n\\(q^2 = (0.2)^2\\), so \\(q = 0.2\\ \\mathrm{C}\\).\n\nEach charge is **0.2 C**."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "Name any two factors on which the capacitance of a parallel plate capacitor depends.",
+      "solution": "For a parallel plate capacitor \\(C = \\frac{\\varepsilon_0 K A}{d}\\). It depends on (any two):\n- the area \\(A\\) of each plate (\\(C \\propto A\\));\n- the distance \\(d\\) between the plates (\\(C \\propto \\frac{1}{d}\\));\n- the dielectric constant \\(K\\) of the medium between the plates."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Temperature Dependence of Resistivity",
+      "difficulty": "EASY",
+      "stem": "Graphically represent the variation of resistivity with absolute temperature for the following materials:\ni) Copper\nii) Silicon",
+      "solution": "Draw resistivity \\(\\rho\\) on the vertical axis against absolute temperature \\(T\\) on the horizontal axis.\n\ni) **Copper (a metal):** \\(\\rho\\) rises with \\(T\\). The graph is nearly a straight line sloping upward over the usual range, \\(\\rho_T = \\rho_0[1 + \\alpha(T - T_0)]\\), curving slightly at low temperature and leaving a small non-zero value near 0 K.\n\nii) **Silicon (a semiconductor):** \\(\\rho\\) falls as \\(T\\) rises. The graph is a curve that starts very high at low temperature and drops steeply (roughly exponentially), because more electrons are freed into the conduction band."
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "EASY",
+      "stem": "Obtain an expression for the radius of circular path described by a charged particle moving perpendicular to the uniform magnetic field.",
+      "solution": "Let a particle of mass \\(m\\) and charge \\(q\\) move with speed \\(v\\) perpendicular to a uniform field \\(B\\). The magnetic force \\(qvB\\) is always perpendicular to the velocity, so it provides the centripetal force:\n\\(qvB = \\frac{mv^2}{r}\\)\nso the radius of the circular path is\n\\(r = \\frac{mv}{qB}\\)"
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "MODERATE",
+      "stem": "How does the self inductance of a solenoid change if\ni) an iron rod is inserted into it?\nii) current through it is increased?",
+      "solution": "Self inductance of a solenoid: \\(L = \\mu_r \\mu_0 n^2 A l\\).\n\ni) Inserting an iron rod increases the relative permeability \\(\\mu_r\\) of the core greatly, so the self inductance **increases**.\nii) \\(L\\) depends only on the geometry and the core material, not on the current, so it **does not change** when the current increases."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Displacement Current",
+      "difficulty": "EASY",
+      "stem": "What is displacement current? Write the mathematical form of 'Ampere-Maxwell law'.",
+      "solution": "**Displacement current** is the current that arises from a changing electric field (changing electric flux) with time, even where no charges flow, for example between the plates of a charging capacitor:\n\\(i_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}\\)\n\n**Ampere-Maxwell law:**\n\\(\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_c + \\mu_0 \\varepsilon_0 \\frac{d\\Phi_E}{dt}\\)\nwhere \\(i_c\\) is the conduction current."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "Give two limitations of Bohr's model of hydrogen atom.",
+      "solution": "Any two:\n1. Bohr's model applies only to hydrogen-like (single-electron) atoms; it cannot explain atoms with two or more electrons.\n2. It cannot explain the relative intensities of the spectral lines emitted by hydrogen-like atoms.\n3. It cannot explain the fine structure of spectral lines."
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "Distinguish between intrinsic and extrinsic semiconductors.",
+      "solution": "| Intrinsic semiconductor | Extrinsic semiconductor |\n|---|---|\n| Pure semiconductor, with no impurity added | Semiconductor doped with a suitable impurity |\n| Number of free electrons equals number of holes, \\(n_e = n_h\\) | \\(n_e \\neq n_h\\) |\n| Conductivity is low | Conductivity is much higher |\n| Conductivity depends only on temperature | Conductivity depends on temperature and on the amount of impurity |\n\n(Any two differences.)"
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Dipole and Dipole in a Uniform Field",
+      "difficulty": "MODERATE",
+      "stem": "Derive an expression for the torque experienced by an electric dipole placed in a uniform electric field.",
+      "solution": "Consider a dipole of charges \\(+q\\) and \\(-q\\) separated by \\(2a\\) (dipole moment \\(p = 2aq\\)) placed in a uniform field \\(\\vec{E}\\), with its axis at angle \\(\\theta\\) to the field.\n\nThe forces on the charges are \\(+q\\vec{E}\\) and \\(-q\\vec{E}\\): equal and opposite, so the net force is zero. Their lines of action are separated by the perpendicular distance \\(2a\\sin\\theta\\), so they form a couple.\n\nTorque = force × perpendicular distance\n\\(\\tau = qE \\times 2a\\sin\\theta = (2aq)E\\sin\\theta = pE\\sin\\theta\\)\n\nIn vector form, \\(\\vec{\\tau} = \\vec{p} \\times \\vec{E}\\). The torque tends to align the dipole along the field."
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "EASY",
+      "stem": "List out the three important results regarding electrostatics of conductors.",
+      "solution": "Any three:\n1. Inside a conductor, the electrostatic field is zero.\n2. At the surface of a charged conductor, the electrostatic field is normal to the surface at every point.\n3. In the static situation, the interior of a conductor has no excess charge; any excess charge resides on its surface.\n4. The electrostatic potential is constant throughout the volume of the conductor and has the same value on its surface.\n5. The field just outside a charged conductor is \\(\\vec{E} = \\frac{\\sigma}{\\varepsilon_0}\\hat{n}\\), where \\(\\sigma\\) is the surface charge density."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+      "difficulty": "EASY",
+      "stem": "State and explain Biot-Savart law with relevant diagram.",
+      "solution": "**Statement:** the magnetic field \\(dB\\) at a point due to a small current element \\(I\\,d\\vec{l}\\) is proportional to the current \\(I\\), to the length \\(dl\\) and to \\(\\sin\\theta\\), and inversely proportional to the square of the distance \\(r\\) of the point from the element:\n\\(dB = \\frac{\\mu_0}{4\\pi}\\frac{I\\,dl\\sin\\theta}{r^2}\\), or in vector form \\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l} \\times \\vec{r}}{r^3}\\)\n\n**Diagram:** draw a conductor carrying current \\(I\\), mark a small element \\(d\\vec{l}\\) on it, and join the element to the point P by the position vector \\(\\vec{r}\\), with \\(\\theta\\) the angle between \\(d\\vec{l}\\) and \\(\\vec{r}\\).\n\n**Explanation:** \\(\\theta\\) is the angle between \\(d\\vec{l}\\) and \\(\\vec{r}\\). The direction of \\(d\\vec{B}\\) is perpendicular to the plane containing \\(d\\vec{l}\\) and \\(\\vec{r}\\), given by the right-hand rule for the cross product. \\(\\mu_0 = 4\\pi \\times 10^{-7}\\ \\mathrm{T\\,m/A}\\) is the permeability of free space. The field is zero at points along the line of the element (\\(\\theta = 0\\))."
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetic Properties of Materials",
+      "difficulty": "EASY",
+      "stem": "Write the three differences between diamagnetic and ferromagnetic materials.",
+      "solution": "| Diamagnetic materials | Ferromagnetic materials |\n|---|---|\n| Weakly repelled by a magnet; move from stronger to weaker field | Strongly attracted by a magnet |\n| Susceptibility is small and negative (\\(\\chi < 0\\)) | Susceptibility is large and positive (\\(\\chi \\gg 0\\)) |\n| Relative permeability slightly less than 1 (\\(0 \\le \\mu_r < 1\\)) | Relative permeability very large (\\(\\mu_r \\gg 1\\)) |\n| No domains are formed | Domains are formed |\n| Atoms have no net magnetic moment | Atoms have a net magnetic moment |\n\n(Any three differences.)"
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "Describe the coil and bar magnet experiment to demonstrate the phenomenon of electromagnetic induction.",
+      "solution": "Connect a coil to a sensitive galvanometer, with no battery in the circuit.\n\n1. When the north pole of a bar magnet is pushed towards the coil, the galvanometer deflects, showing a current in the coil.\n2. The deflection lasts only while the magnet is moving. When the magnet is held still, there is no deflection.\n3. When the magnet is pulled away, the galvanometer deflects in the opposite direction. Using the south pole reverses the deflections.\n4. Moving the magnet faster gives a larger deflection. The same effect is seen if the coil is moved and the magnet held still.\n\n**Conclusion:** it is the relative motion between the magnet and the coil, that is, the change of magnetic flux linked with the coil, that induces an emf and a current in it. This is electromagnetic induction."
+    },
+    {
+      "ref": "Q34",
+      "questionNumber": "34",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Reflection by Spherical Mirrors",
+      "difficulty": "EASY",
+      "stem": "Give the three Cartesian sign conventions used in spherical mirrors.",
+      "solution": "Cartesian sign convention for spherical mirrors (any three):\n1. All distances are measured from the pole of the mirror.\n2. Distances measured in the direction of the incident light are positive; distances measured opposite to it are negative.\n3. Heights measured upward from the principal axis, perpendicular to it, are positive; heights measured downward are negative.\n(The object is placed on the left, so incident light travels from left to right.)"
+    },
+    {
+      "ref": "Q35",
+      "questionNumber": "35",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "stem": "The work function of Caesium is 2.14 eV. When light of frequency \\(6 \\times 10^{14}\\) Hz is incident on Caesium surface, find the maximum kinetic energy of photoelectrons emitted.\n(Given: Planck's constant, \\(h = 6.63 \\times 10^{-34}\\) J s and \\(e = 1.6 \\times 10^{-19}\\) C).",
+      "solution": "Energy of a photon:\n\\(h\\nu = 6.63 \\times 10^{-34} \\times 6 \\times 10^{14} = 3.978 \\times 10^{-19}\\ \\mathrm{J}\\)\nIn electronvolts: \\(\\frac{3.978 \\times 10^{-19}}{1.6 \\times 10^{-19}} = 2.49\\ \\mathrm{eV}\\)\n\nBy Einstein's photoelectric equation:\n\\(K_{max} = h\\nu - \\phi_0 = 2.49 - 2.14 = 0.35\\ \\mathrm{eV}\\)\n\\(= 0.35 \\times 1.6 \\times 10^{-19} \\approx 5.6 \\times 10^{-20}\\ \\mathrm{J}\\)\n\nMaximum kinetic energy of the photoelectrons ≈ **0.35 eV** (\\(5.6 \\times 10^{-20}\\) J)."
+    },
+    {
+      "ref": "Q36",
+      "questionNumber": "36",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Nuclear Force",
+      "difficulty": "EASY",
+      "stem": "Mention the three features of nuclear force.",
+      "solution": "Any three:\n1. Nuclear force is the strongest force in nature, much stronger than the Coulomb force between protons.\n2. It is a short-range force: it acts only up to a few femtometres and is negligible beyond that.\n3. It is attractive between nucleons separated by more than about 0.8 fm and strongly repulsive at smaller separations.\n4. It is charge independent: the force between two protons, two neutrons, or a proton and a neutron is nearly the same.\n5. It is not a central force."
+    },
+    {
+      "ref": "Q37",
+      "questionNumber": "37",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Applications of Gauss's Law",
+      "difficulty": "MODERATE",
+      "stem": "State Gauss's law in electrostatics. Using it arrive at the expression for the electric field due to an infinitely long straight uniformly-charged conducting wire.",
+      "solution": "**Gauss's law:** the total electric flux through any closed surface is \\(\\frac{1}{\\varepsilon_0}\\) times the net charge enclosed by it:\n\\(\\oint \\vec{E} \\cdot d\\vec{S} = \\frac{q_{enc}}{\\varepsilon_0}\\)\n\n**Field of an infinitely long straight charged wire:** let the wire carry a uniform linear charge density \\(\\lambda\\). By symmetry the field is radial (perpendicular to the wire) and has the same magnitude at all points at the same distance \\(r\\).\n\nTake a Gaussian surface: a coaxial cylinder of radius \\(r\\) and length \\(l\\).\n- Over the two flat ends, \\(\\vec{E}\\) is parallel to the surface, so the flux through them is zero.\n- Over the curved surface, \\(\\vec{E}\\) is normal to the surface and constant in magnitude, so the flux is \\(E \\times 2\\pi r l\\).\n\nCharge enclosed \\(= \\lambda l\\). By Gauss's law:\n\\(E \\times 2\\pi r l = \\frac{\\lambda l}{\\varepsilon_0}\\)\n\\(E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\)\n\nIn vector form \\(\\vec{E} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\hat{n}\\), where \\(\\hat{n}\\) is the radial unit vector; the field falls off as \\(\\frac{1}{r}\\)."
+    },
+    {
+      "ref": "Q38",
+      "questionNumber": "38",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Cells, EMF and Internal Resistance",
+      "difficulty": "MODERATE",
+      "stem": "Obtain the expressions for equivalent emf and equivalent internal resistance, when two different cells are connected in series.",
+      "solution": "Let two cells of emfs \\(\\varepsilon_1\\), \\(\\varepsilon_2\\) and internal resistances \\(r_1\\), \\(r_2\\) be joined in series (positive of the first to negative of the second) between points A, B and C, carrying current \\(I\\).\n\nPotential difference across the first cell: \\(V_{AB} = V_A - V_B = \\varepsilon_1 - I r_1\\)\nAcross the second cell: \\(V_{BC} = V_B - V_C = \\varepsilon_2 - I r_2\\)\n\nAcross the combination:\n\\(V_{AC} = V_{AB} + V_{BC} = (\\varepsilon_1 + \\varepsilon_2) - I(r_1 + r_2)\\)\n\nIf the combination is replaced by one cell of emf \\(\\varepsilon_{eq}\\) and internal resistance \\(r_{eq}\\):\n\\(V_{AC} = \\varepsilon_{eq} - I r_{eq}\\)\n\nComparing the two expressions:\n\\(\\varepsilon_{eq} = \\varepsilon_1 + \\varepsilon_2\\) and \\(r_{eq} = r_1 + r_2\\)\n\n(If the second cell is connected the other way round, \\(\\varepsilon_{eq} = \\varepsilon_1 - \\varepsilon_2\\), with \\(r_{eq}\\) unchanged.)"
+    },
+    {
+      "ref": "Q39",
+      "questionNumber": "39",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Force Between Parallel Currents",
+      "difficulty": "MODERATE",
+      "stem": "Derive an expression for the force per unit length between two infinitely long straight parallel current carrying conductors placed in vacuum. Hence define the unit \"ampere\".",
+      "solution": "Let two long straight parallel conductors a and b, a distance \\(d\\) apart in vacuum, carry currents \\(I_a\\) and \\(I_b\\) in the same direction.\n\nField produced by conductor a at every point of conductor b (by Ampere's circuital law):\n\\(B_a = \\frac{\\mu_0 I_a}{2\\pi d}\\), directed perpendicular to b.\n\nForce on a length \\(L\\) of conductor b:\n\\(F_{ba} = I_b L B_a = \\frac{\\mu_0 I_a I_b L}{2\\pi d}\\)\n\nForce per unit length:\n\\(f = \\frac{F}{L} = \\frac{\\mu_0 I_a I_b}{2\\pi d}\\)\n\nBy the right-hand rule the force is directed towards a: parallel currents in the same direction attract, and currents in opposite directions repel. Conductor a feels an equal and opposite force.\n\n**Definition of the ampere:** putting \\(I_a = I_b = 1\\) A and \\(d = 1\\) m gives \\(f = 2 \\times 10^{-7}\\ \\mathrm{N/m}\\). One ampere is that steady current which, flowing in each of two very long straight parallel conductors 1 m apart in vacuum, produces between them a force of \\(2 \\times 10^{-7}\\) newton per metre of length."
+    },
+    {
+      "ref": "Q40",
+      "questionNumber": "40",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Refraction and Reflection of Plane Waves",
+      "difficulty": "MODERATE",
+      "stem": "i) Using Huygen's Principle, show that the angle of incidence is equal to the angle of reflection when a plane wavefront is reflected by a plane surface. (3)\nii) Mention two uses of polaroids. (2)",
+      "solution": "i) Let a plane wavefront AB be incident on the reflecting surface MN at angle \\(i\\), with A touching the surface. Let \\(v\\) be the speed of the wave and \\(\\tau\\) the time the wavefront takes to advance from B to C on the surface, so \\(BC = v\\tau\\).\n\nBy Huygens' principle, draw a secondary wavelet of radius \\(AE = v\\tau\\) centred at A. The tangent CE drawn from C to this wavelet is the reflected wavefront, and it makes angle \\(r\\) with the surface.\n\nIn triangles EAC and BAC:\n- \\(AC\\) is common,\n- \\(AE = BC = v\\tau\\),\n- \\(\\angle AEC = \\angle ABC = 90^\\circ\\).\n\nSo the triangles are congruent, and \\(\\angle BAC = \\angle ECA\\). These are the angles the incident and reflected wavefronts make with the surface, equal to \\(i\\) and \\(r\\). Hence \\(i = r\\): the angle of incidence equals the angle of reflection.\n\nii) Uses of polaroids (any two): in sunglasses to cut glare; in camera filters; in window panes of trains and aircraft to control the light entering; in 3-D movie viewing glasses."
+    },
+    {
+      "ref": "Q41",
+      "questionNumber": "41",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Application of Junction Diode as a Rectifier",
+      "difficulty": "MODERATE",
+      "stem": "i) What is a rectifier? (1)\nii) Draw the circuit diagram and input-output waveforms for half-wave rectifier. (2)\niii) Explain the working of half-wave rectifier. (2)",
+      "solution": "i) A **rectifier** is a circuit that converts alternating current (AC) into direct current (DC), using one or more p-n junction diodes.\n\nii) **Circuit:** the AC input is applied to the primary of a transformer; one end of the secondary is connected through a p-n junction diode to a load resistance \\(R_L\\), which is joined back to the other end of the secondary. The output is taken across \\(R_L\\).\n**Waveforms:** the input is a full sine wave; the output is only the positive half-cycles, with zero output during the negative half-cycles.\n\niii) **Working:** during the positive half-cycle of the input, the diode is forward biased and conducts, so current flows through \\(R_L\\) and an output voltage appears across it. During the negative half-cycle the diode is reverse biased and does not conduct (apart from a negligible reverse current), so there is no output. The current through \\(R_L\\) therefore flows in one direction only: a pulsating DC. Because only one half of each cycle is used, this is a half-wave rectifier."
+    },
+    {
+      "ref": "Q42",
+      "questionNumber": "42",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Potential Energy of a System of Charges",
+      "difficulty": "HARD",
+      "stem": "Three point charges \\(+4\\ \\mu\\mathrm{C}\\), \\(-6\\ \\mu\\mathrm{C}\\) and \\(+8\\ \\mu\\mathrm{C}\\) are placed at the corners A, B and C respectively of a square ABCD of side 10 cm. Calculate the work done to transfer a point charge \\(+3\\) nC from the corner D to the centre O of the square.\n(Given: \\(\\frac{1}{4\\pi\\varepsilon_0} = 9 \\times 10^{9}\\ \\mathrm{N\\,m^2/C^2}\\))",
+      "solution": "Side of the square \\(a = 0.1\\) m; diagonal \\(= 0.1\\sqrt{2} = 0.1414\\) m; distance of each corner from the centre \\(= \\frac{0.1414}{2} = 0.0707\\) m. D is adjacent to A and C and diagonally opposite B.\n\n**Potential at D:**\n\\(V_D = 9 \\times 10^{9}\\left(\\frac{4 \\times 10^{-6}}{0.1} - \\frac{6 \\times 10^{-6}}{0.1414} + \\frac{8 \\times 10^{-6}}{0.1}\\right)\\)\n\\(= 9 \\times 10^{9}(4 \\times 10^{-5} - 4.243 \\times 10^{-5} + 8 \\times 10^{-5}) = 9 \\times 10^{9} \\times 7.757 \\times 10^{-5} \\approx 6.98 \\times 10^{5}\\ \\mathrm{V}\\)\n\n**Potential at O:**\n\\(V_O = 9 \\times 10^{9} \\times \\frac{(4 - 6 + 8) \\times 10^{-6}}{0.0707} = 9 \\times 10^{9} \\times 8.485 \\times 10^{-5} \\approx 7.64 \\times 10^{5}\\ \\mathrm{V}\\)\n\n**Work done** to bring \\(q = 3 \\times 10^{-9}\\) C from D to O:\n\\(W = q(V_O - V_D) = 3 \\times 10^{-9} \\times (7.64 - 6.98) \\times 10^{5} = 3 \\times 10^{-9} \\times 6.6 \\times 10^{4}\\)\n\\(W \\approx 1.98 \\times 10^{-4}\\ \\mathrm{J}\\)"
+    },
+    {
+      "ref": "Q43",
+      "questionNumber": "43",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "MODERATE",
+      "stem": "A copper wire of length 50 cm and cross-sectional area \\(0.30\\ \\mathrm{mm^2}\\) carries a current of 1.5 A. The number density of free electrons in copper is \\(8.5 \\times 10^{28}\\ \\mathrm{m^{-3}}\\). Determine the drift velocity of free electrons and the current density in the wire.\n(Given \\(e = 1.6 \\times 10^{-19}\\) C).",
+      "solution": "\\(A = 0.30\\ \\mathrm{mm^2} = 0.30 \\times 10^{-6}\\ \\mathrm{m^2}\\), \\(I = 1.5\\) A, \\(n = 8.5 \\times 10^{28}\\ \\mathrm{m^{-3}}\\).\n\n**Drift velocity:** \\(I = neAv_d\\), so\n\\(v_d = \\frac{I}{neA} = \\frac{1.5}{8.5 \\times 10^{28} \\times 1.6 \\times 10^{-19} \\times 0.30 \\times 10^{-6}} = \\frac{1.5}{4.08 \\times 10^{3}}\\)\n\\(v_d \\approx 3.68 \\times 10^{-4}\\ \\mathrm{m/s}\\)\n\n**Current density:**\n\\(J = \\frac{I}{A} = \\frac{1.5}{0.30 \\times 10^{-6}} = 5 \\times 10^{6}\\ \\mathrm{A/m^2}\\)\n\n(The length of the wire is not needed for either quantity.)"
+    },
+    {
+      "ref": "Q44",
+      "questionNumber": "44",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "MODERATE",
+      "stem": "A series LCR circuit with \\(L = 0.5\\) H, \\(C = 8\\ \\mu\\mathrm{F}\\), \\(R = 20\\ \\Omega\\) is connected to a variable frequency 220 V AC source.\ni) Determine the source frequency that drives the circuit into resonance.\nii) Obtain the impedance and amplitude of current at resonance.",
+      "solution": "i) At resonance \\(X_L = X_C\\), so\n\\(\\nu_0 = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\pi\\sqrt{0.5 \\times 8 \\times 10^{-6}}} = \\frac{1}{2\\pi \\times 2 \\times 10^{-3}} \\approx 79.6\\ \\mathrm{Hz} \\approx 80\\ \\mathrm{Hz}\\)\n\nii) At resonance the reactances cancel, so the impedance equals the resistance:\n\\(Z = R = 20\\ \\Omega\\)\nThe source voltage 220 V is the rms value, so \\(I_{rms} = \\frac{V_{rms}}{Z} = \\frac{220}{20} = 11\\ \\mathrm{A}\\)\nAmplitude of the current: \\(I_0 = \\sqrt{2}\\,I_{rms} = 1.414 \\times 11 \\approx 15.6\\ \\mathrm{A}\\)"
+    },
+    {
+      "ref": "Q45",
+      "questionNumber": "45",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "The radii of curvature of two surfaces of a convex lens are 20 cm and 22 cm. Find the focal length and power of the lens.\n(Given Refractive index of material of lens is 1.5).",
+      "solution": "For a convex lens, \\(R_1 = +20\\) cm and \\(R_2 = -22\\) cm, \\(n = 1.5\\). By the lens maker's formula:\n\\(\\frac{1}{f} = (n - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0.5\\left(\\frac{1}{20} + \\frac{1}{22}\\right) = 0.5 \\times \\frac{42}{440} = \\frac{21}{440}\\)\n\\(f = \\frac{440}{21} \\approx 20.95\\ \\mathrm{cm} \\approx 21\\ \\mathrm{cm}\\)\n\nPower: \\(P = \\frac{1}{f\\ (\\mathrm{m})} = \\frac{1}{0.2095} \\approx 4.8\\ \\mathrm{D}\\)\n\nFocal length ≈ **21 cm**, power ≈ **+4.8 D** (converging)."
+    }
+  ]
+}
