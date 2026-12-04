@@ -141,6 +141,9 @@ import {
   FIX_CHECKS_COMPLETION_BASELINE_PCT,
   FIX_CHECKS_COMPLETION_DROP_POINTS,
   PARTNER_COURSE_TAPPERS_KEEP,
+  CREATORS_ACTIVE_KEEP,
+  CREATORS_SIGNUPS_EACH,
+  CREATORS_SALES_KEEP,
   EXAM_ROOMS_JOINERS_KEEP,
   EXAM_ROOMS_RETURN_LIFT,
   EXAM_ROOMS_MESSAGES_PER_DAY,
@@ -1050,6 +1053,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with{" "}
             <code>scripts/partner-courses/readout.sql</code>: take the courses to Defence Mania as a deal if{" "}
             {PARTNER_COURSE_TAPPERS_KEEP}+ different students tap one; otherwise take the course shelves down.
+          </p>
+        );
+      case "creators":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/creators/readout.sql</code>:
+            keep the programme if {CREATORS_ACTIVE_KEEP}+ creators each bring {CREATORS_SIGNUPS_EACH}+ sign-ups and their
+            students make {CREATORS_SALES_KEEP}+ purchases; otherwise end it.
           </p>
         );
       case "exam-rooms":

@@ -169,6 +169,38 @@ export async function fetchOrder(
   }
 }
 
+/**
+ * Razorpay's own fee for one payment, in paise, the GST on that fee included
+ * (Razorpay's `fee`; `tax` is the GST part of it). Read by the creator report
+ * (scripts/creators/cli.ts): a creator's 50% is on the amount less this fee.
+ * No fee in the answer is an error, never a zero.
+ */
+export async function fetchPaymentFee(
+  paymentId: string
+): Promise<{ ok: true; feePaise: number } | { ok: false; error: string }> {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) return { ok: false, error: "Razorpay keys not configured" };
+  if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) return { ok: false, error: "not a Razorpay payment id" };
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  try {
+    const res = await fetch(`https://api.razorpay.com/v1/payments/${paymentId}`, {
+      headers: { Authorization: `Basic ${auth}` },
+      cache: "no-store",
+    });
+    const data = (await res.json().catch(() => null)) as
+      | { fee?: number | null; error?: { description?: string } }
+      | null;
+    if (!res.ok || !data) return { ok: false, error: data?.error?.description ?? `Razorpay error ${res.status}` };
+    if (typeof data.fee !== "number" || !Number.isInteger(data.fee) || data.fee < 0) {
+      return { ok: false, error: "Razorpay sent no fee for this payment" };
+    }
+    return { ok: true, feePaise: data.fee };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 /** The payments made against one order (a buyer may have tried more than once). */
 export type OrderPayment = { id: string; status: string };
 
