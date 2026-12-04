@@ -67,7 +67,7 @@ export default function PyqsExamPicker({ exams, counts }: { exams: PickerExamCar
       </p>
 
       {tabs.length > 1 && !query.trim() && (
-        <div role="group" aria-label="Your stage" className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1">
+        <div role="group" aria-label="Your stage" className="mt-4 flex flex-wrap gap-2">
           {tabs.map((t) => {
             const on = t.tier === tab.tier;
             return (
