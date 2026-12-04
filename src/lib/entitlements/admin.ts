@@ -86,12 +86,15 @@ export async function grantEntitlement(
   const email = input.email.trim().toLowerCase();
 
   try {
-    // Resolve the email → auth user. Require-signup-first: no auto-create.
-    const { data: usersPage, error: listErr } =
-      await admin.auth.admin.listUsers({ perPage: 1000 });
-    if (listErr) return { kind: "error", message: listErr.message };
-    const user = usersPage.users.find((u) => u.email?.toLowerCase() === email);
-    if (!user) return { kind: "user_not_found" };
+    // Resolve the email → auth user in the database (migration 0310), never by
+    // listing accounts: one listUsers page is the newest 1,000 only, which
+    // missed every older student. Require-signup-first: no auto-create.
+    const { data: userId, error: lookupErr } = await admin.rpc("auth_user_id_by_email", {
+      p_email: email,
+    });
+    if (lookupErr) return { kind: "error", message: lookupErr.message };
+    if (!userId) return { kind: "user_not_found" };
+    const user = { id: userId as string };
 
     const { data: inserted, error: insErr } = await admin
       .from("entitlements")
@@ -142,11 +145,18 @@ export async function listEntitlements(): Promise<ListEntitlementsResult> {
       .order("granted_at", { ascending: false });
     if (error) return { kind: "error", message: error.message };
 
-    // Hydrate emails from auth.users (single page — our scale is small).
-    const { data: usersPage, error: listErr } =
-      await admin.auth.admin.listUsers({ perPage: 1000 });
-    if (listErr) return { kind: "error", message: listErr.message };
-    const emailById = new Map(usersPage.users.map((u) => [u.id, u.email ?? "(unknown)"]));
+    // Emails for the granted accounts only (migration 0300 auth_user_names),
+    // not a listUsers page, which held only the newest 1,000 accounts.
+    const ids = [...new Set((rows ?? []).map((r) => r.user_id as string))];
+    const emailById = new Map<string, string>();
+    if (ids.length > 0) {
+      // An RPC sends its arguments in the POST body, so the id list is not URL-bound.
+      const { data: users, error: namesErr } = await admin.rpc("auth_user_names", { p_ids: ids });
+      if (namesErr) return { kind: "error", message: namesErr.message };
+      for (const u of (users ?? []) as { id: string; email: string | null }[]) {
+        emailById.set(u.id, u.email ?? "(unknown)");
+      }
+    }
 
     const result: EntitlementAdminRow[] = (rows ?? []).map((r) => ({
       id: r.id as string,
