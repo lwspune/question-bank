@@ -104,6 +104,19 @@ describe("CloudFront", () => {
     for (const b of [d.DefaultCacheBehavior, ...d.CacheBehaviors]) expect(assoc(b)).toContain("viewer-response");
   });
 
+  it("shows the country and cache variant CloudFront saw, on the test address only", () => {
+    const handler = new Function(`${NOINDEX_CODE}; return handler;`)();
+    const run = (host: string) =>
+      handler({
+        request: { headers: { host: { value: host }, "cloudfront-viewer-country": { value: "IN" }, "x-pv-variant": { value: "s0;e-;cIN" } } },
+        response: { headers: {} },
+      }).headers;
+    expect(run("d123.cloudfront.net")["x-pv-country"]?.value).toBe("IN");
+    expect(run("d123.cloudfront.net")["x-pv-variant"]?.value).toBe("s0;e-;cIN");
+    expect(run("www.pyqvault.com")["x-pv-country"]).toBeUndefined();
+    expect(run("www.pyqvault.com")["x-pv-variant"]).toBeUndefined();
+  });
+
   it("serves the domains only once a certificate is given", () => {
     expect(dist(buildProdTemplate(base)).Aliases).toEqual({
       "Fn::If": ["HasDomains", { "Fn::Split": [",", { Ref: "Domains" }] }, { Ref: "AWS::NoValue" }],

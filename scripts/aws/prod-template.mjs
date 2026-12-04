@@ -66,7 +66,13 @@ export const NOINDEX_CODE = `function handler(event) {
   var h = event.request.headers.host;
   var host = h && h.value ? h.value.toLowerCase() : "";
   var response = event.response;
-  if (ours.indexOf(host) === -1) response.headers["x-robots-tag"] = { value: "noindex, nofollow" };
+  if (ours.indexOf(host) === -1) {
+    response.headers["x-robots-tag"] = { value: "noindex, nofollow" };
+    // Test address only: what CloudFront saw, so the country and cache variant can be checked.
+    var req = event.request.headers;
+    if (req["cloudfront-viewer-country"]) response.headers["x-pv-country"] = { value: req["cloudfront-viewer-country"].value };
+    if (req["x-pv-variant"]) response.headers["x-pv-variant"] = { value: req["x-pv-variant"].value };
+  }
   return response;
 }`;
 
