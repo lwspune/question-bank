@@ -69,12 +69,19 @@ export async function attachReferral(
 
 /**
  * The friend's referral discount now: REFERRAL_FRIEND_PCT while they have a
- * referral not yet used and have never bought a pass, else 0. THROWS on a
- * failed read; the order route then sells at the list price.
+ * referral not yet used and have never bought a pass, else 0. A friend who
+ * joined through a creator's link (via_creator, set by 0316's trigger) gets
+ * none: creators are paid in cash instead. THROWS on a failed read; the order
+ * route then sells at the list price.
  */
 export async function readReferralDiscount(admin: SupabaseClient, userId: string): Promise<number> {
   const [ref, bought] = await Promise.all([
-    admin.from("referrals").select("friend_id").eq("friend_id", userId).is("paid_payment_id", null).maybeSingle(),
+    admin
+      .from("referrals")
+      .select("friend_id, via_creator")
+      .eq("friend_id", userId)
+      .is("paid_payment_id", null)
+      .maybeSingle(),
     admin
       .from("entitlements")
       .select("id", { count: "exact", head: true })
@@ -83,10 +90,12 @@ export async function readReferralDiscount(admin: SupabaseClient, userId: string
   ]);
   if (ref.error) throw new Error(`referral read: ${ref.error.message}`);
   if (bought.error) throw new Error(`referral purchase read: ${bought.error.message}`);
-  return ref.data && (bought.count ?? 0) === 0 ? REFERRAL_FRIEND_PCT : 0;
+  const r = ref.data as { via_creator?: boolean } | null;
+  return r && !r.via_creator && (bought.count ?? 0) === 0 ? REFERRAL_FRIEND_PCT : 0;
 }
 
-export type ReferralOutcome = "rewarded" | "capped" | "none";
+/** 'creator': a creator's friend paid; recorded, no free days (0316: creators are paid in cash). */
+export type ReferralOutcome = "rewarded" | "capped" | "creator" | "none";
 
 /**
  * After the friend's pass is granted from an order that carried the referral:

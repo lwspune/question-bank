@@ -401,6 +401,10 @@ async function main() {
         // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
         line = "by hand: scripts/partner-courses/readout.sql";
         break;
+      case "creators":
+        // Read by hand: referrals.via_creator + purchases per creator (migration 0316); money via npm run creators -- report.
+        line = "by hand: scripts/creators/readout.sql";
+        break;
       case "question-pages":
         // Read by hand: ChatGPT signups landing on a question page (student_profiles.acq_landing), Bing Webmaster, GSC.
         line = "by hand: acq_landing under /questions with five segments + Bing Webmaster + GSC indexed";

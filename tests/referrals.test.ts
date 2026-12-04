@@ -21,6 +21,12 @@ import {
   referralPanelSubtitle,
   shouldAttachReferral,
   orderCarriesReferral,
+  referralLanding,
+  creatorOfferLine,
+  creatorPanelSubtitle,
+  creatorShareText,
+  creatorStatusLine,
+  REFERRAL_V_FACT,
 } from "@/lib/referrals/referral";
 import { discountPct, fixPointsView, stampDiscountNotes, vaultPointsOfferNote } from "@/lib/billing/fixPoints";
 import type { Plan } from "@/lib/billing/plans";
@@ -184,5 +190,71 @@ describe("the inviter's card", () => {
     expect(referralStatusLine({ joined: 9, bought: REFERRAL_MAX_REWARDS, rewards: REFERRAL_MAX_REWARDS })).toBe(
       "9 friends joined · 6 bought a pass · all 180 free days earned. Friends still get 25% off."
     );
+  });
+});
+
+// A link can open a chosen page (creator programme, 2026-12-04): a video about
+// one question sends its viewers to that question, not to the sign-up form.
+// Only our own pages, so the link cannot send anyone to another site.
+describe("where a link lands", () => {
+  it("keeps a page of ours, with its query", () => {
+    expect(referralLanding("/questions/nda/mathematics/matrices")).toBe("/questions/nda/mathematics/matrices");
+    expect(referralLanding("/browse?exam=nda&chapter=x")).toBe("/browse?exam=nda&chapter=x");
+    expect(referralLanding("/")).toBe("/");
+  });
+
+  it("drops a fragment", () => {
+    expect(referralLanding("/notes/nda-maths#q3")).toBe("/notes/nda-maths");
+  });
+
+  it("refuses anything that leaves the site", () => {
+    for (const bad of [
+      "//evil.example",
+      "https://evil.example/x",
+      "/\\evil.example",
+      "\\evil.example",
+      "javascript:alert(1)",
+      "evil.example",
+      "/%2F%2Fevil.example",
+      " /questions",
+      "/questions\nSet-Cookie: x",
+    ]) {
+      expect(referralLanding(bad)).toBeNull();
+    }
+  });
+
+  it("refuses pages a link should never open", () => {
+    for (const bad of ["/api/billing/order", "/r/K7QM2XPA", "/dashboard", "/dashboard/creators", "/superadmin"]) {
+      expect(referralLanding(bad)).toBeNull();
+    }
+  });
+
+  it("refuses nothing, junk and the over-long", () => {
+    expect(referralLanding(null)).toBeNull();
+    expect(referralLanding("")).toBeNull();
+    expect(referralLanding("/" + "a".repeat(400))).toBeNull();
+  });
+});
+
+// A creator's link gives no discount and no free days (owner, 2026-12-04):
+// the creator is paid in cash, so their card and share message say neither.
+describe("a creator's card", () => {
+  it("promises no discount and no free days", () => {
+    for (const line of [creatorOfferLine(), creatorPanelSubtitle(), creatorShareText("K7QM2XPA")]) {
+      expect(line).not.toContain("% off");
+      expect(line).not.toContain("free days");
+    }
+    expect(creatorShareText("K7QM2XPA")).toContain("/r/K7QM2XPA");
+  });
+
+  it("counts students who joined and who bought", () => {
+    expect(creatorStatusLine({ joined: 0, buyers: 0 })).toBe(creatorOfferLine());
+    expect(creatorStatusLine({ joined: 1, buyers: 0 })).toBe("1 student joined through your link · 0 bought");
+    expect(creatorStatusLine({ joined: 12, buyers: 3 })).toBe("12 students joined through your link · 3 bought");
+  });
+
+  it("V knows a creator's link carries no discount", () => {
+    expect(REFERRAL_V_FACT).toMatch(/creator/i);
+    expect(REFERRAL_V_FACT).toMatch(/no discount/i);
   });
 });

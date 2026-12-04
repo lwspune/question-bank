@@ -16,8 +16,10 @@ vi.mock("@/lib/referrals/service", () => ({
   getOrCreateReferralCode: vi.fn(async () => "K7QM2XPA"),
   readReferralStats: vi.fn(async () => ({ joined: 0, bought: 0, rewards: 0 })),
 }));
+vi.mock("@/lib/creators/service", () => ({ readCreatorCard: vi.fn(async () => null) }));
 
 import { getOrCreateReferralCode, readReferralCode, readReferralStats } from "@/lib/referrals/service";
+import { readCreatorCard } from "@/lib/creators/service";
 import { GET, POST } from "@/app/api/me/referral/route";
 
 const req = (method: "GET" | "POST", host = "www.pyqvault.com") =>
@@ -53,6 +55,18 @@ describe("GET /api/me/referral", () => {
     expect(body.shareText).toContain("https://www.pyqvault.com/r/K7QM2XPA");
   });
 
+  // Creator programme (2026-12-04): a creator is paid in cash, so their card
+  // and share message promise no discount and no free days.
+  it("gives a creator their own card: counts, and no discount in the share message", async () => {
+    vi.mocked(readReferralCode).mockResolvedValueOnce("K7QM2XPA");
+    vi.mocked(readCreatorCard).mockResolvedValueOnce({ joined: 12, buyers: 3 });
+    const body = await (await GET(req("GET"))).json();
+    expect(body).toMatchObject({ creator: true, line: "12 students joined through your link · 3 bought" });
+    expect(body.shareText).toContain("https://www.pyqvault.com/r/K7QM2XPA");
+    expect(body.shareText).not.toContain("% off");
+    expect(body.offer).not.toContain("% off");
+  });
+
   it("is 503 when it cannot read", async () => {
     vi.mocked(readReferralCode).mockRejectedValueOnce(new Error("db down"));
     expect((await GET(req("GET"))).status).toBe(503);
@@ -64,6 +78,12 @@ describe("GET /api/me/referral", () => {
 });
 
 describe("POST /api/me/referral", () => {
+  it("answers a creator's link without a discount in the message", async () => {
+    vi.mocked(readCreatorCard).mockResolvedValueOnce({ joined: 0, buyers: 0 });
+    const body = await (await POST(req("POST"))).json();
+    expect(body.shareText).not.toContain("% off");
+  });
+
   it("makes the code and answers the link", async () => {
     const res = await POST(req("POST"));
     expect(res.status).toBe(200);
