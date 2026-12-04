@@ -26,6 +26,11 @@ on:
         description: "Deploy nothing: crawl sample pages from a US runner (AWS vs Vercel) and read the server's run times"
         type: boolean
         default: false
+      dns_target:
+        description: "Deploy nothing else: set up pyqvault.com in Route 53 and point the web names at vercel or aws"
+        type: choice
+        options: [none, vercel, aws]
+        default: none
       cron_enabled:
         description: "Run the payment check from AWS (only from the switch on; Vercel Cron runs it until then)"
         type: choice
@@ -57,7 +62,7 @@ env:
 
 jobs:
   prod:
-    if: ${{ !inputs.check_only }}
+    if: ${{ !inputs.check_only && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -292,3 +297,54 @@ jobs:
         run: |
           sleep 60
           bash scripts/aws/run-times.sh | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # pyqvault.com in Route 53 (owner 2026-12-04). dns_target=vercel makes the zone answer exactly what
+  # Cloudflare answers today (safe before and after the nameservers move); dns_target=aws points the
+  # three web names at CloudFront, and vercel again is the way back. Each switch is one atomic change.
+  dns:
+    if: ${{ inputs.dns_target == 'vercel' || inputs.dns_target == 'aws' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+      - name: Zone and the records that never move
+        run: |
+          node scripts/aws/dns-template.mjs template dns.json
+          aws cloudformation deploy --stack-name pyqvault-dns --template-file dns.json --no-fail-on-empty-changeset
+      - name: Point the web names at ${{ inputs.dns_target }}
+        env:
+          TARGET: ${{ inputs.dns_target }}
+        run: |
+          out() { aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue" --output text; }
+          zone=$(out pyqvault-dns HostedZoneId)
+          dist=-
+          if [ "$TARGET" = "aws" ]; then
+            dist=$(out pyqvault-prod DistributionDomain)
+            id=$(out pyqvault-prod DistributionId)
+            # Never point the domain at a distribution that does not serve it: visitors would get a
+            # certificate error. The production stack must have been deployed with the domains first.
+            aliases=$(aws cloudfront get-distribution-config --id "$id" --query 'DistributionConfig.Aliases.Items' --output text)
+            for d in pyqvault.com www.pyqvault.com intl.pyqvault.com; do
+              echo "$aliases" | tr '\t' '\n' | grep -qx "$d" || { echo "::error::the distribution does not serve $d yet: deploy aws-prod with domains + cert_arn first"; exit 1; }
+            done
+          fi
+          aws route53 list-resource-record-sets --hosted-zone-id "$zone" --output json > current.json
+          node scripts/aws/dns-template.mjs changes current.json "$TARGET" "$dist" batch.json
+          change=$(aws route53 change-resource-record-sets --hosted-zone-id "$zone" --change-batch file://batch.json --query ChangeInfo.Id --output text)
+          aws route53 wait resource-record-sets-changed --id "$change"
+          echo "applied $change"
+      - name: Ask Route 53's own name server
+        run: |
+          ns=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='NameServers'].OutputValue" --output text)
+          echo "### Route 53 name servers for pyqvault.com" >> "$GITHUB_STEP_SUMMARY"
+          echo "$ns" | tr ',' '\n' | sed 's/^/- /' | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.dns_target }}" = "vercel" ]; then
+            node scripts/aws/dns-compare.mjs "$(echo "$ns" | cut -d, -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
