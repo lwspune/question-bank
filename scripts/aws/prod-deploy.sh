@@ -133,4 +133,17 @@ DIST=$(out "$STACK" DistributionId)
 echo "$SITE" > "$RUNNER_TEMP/site-url.txt"
 out "$STACK" FunctionUrl > "$RUNNER_TEMP/function-url.txt"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query 'Invalidation.Id' --output text
+
+# EventBridge switches a connection off (DEAUTHORIZED) after a 401 and never re-checks: the payment
+# check failed every half hour on 2026-12-04 after CloudFront dropped its Authorization header once.
+# Supplying the key again turns it back on; every deploy does that when it finds it off.
+CONN=$(aws cloudformation describe-stack-resource --stack-name "$STACK" --logical-resource-id CronConnection --query StackResourceDetail.PhysicalResourceId --output text)
+CONN=${CONN##*/}
+state=$(aws events describe-connection --name "$CONN" --query ConnectionState --output text)
+if [ "$state" = "DEAUTHORIZED" ]; then
+  CS="$CRON_SECRET" node -e 'console.log(JSON.stringify({ ApiKeyAuthParameters: { ApiKeyName: "Authorization", ApiKeyValue: "Bearer " + process.env.CS } }))' > "$RUNNER_TEMP/conn-auth.json"
+  aws events update-connection --name "$CONN" --authorization-type API_KEY --auth-parameters "file://$RUNNER_TEMP/conn-auth.json" --query ConnectionState --output text
+  rm -f "$RUNNER_TEMP/conn-auth.json"
+fi
+echo "payment-check connection: $(aws events describe-connection --name "$CONN" --query ConnectionState --output text)"
 echo "site: $SITE"
