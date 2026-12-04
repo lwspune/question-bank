@@ -26,6 +26,10 @@ on:
         description: "Deploy nothing: crawl sample pages from a US runner (AWS vs Vercel) and read the server's run times"
         type: boolean
         default: false
+      make_cert:
+        description: "Deploy nothing else: make the us-east-1 certificate for pyqvault.com, www and intl (after the nameservers move)"
+        type: boolean
+        default: false
       dns_target:
         description: "Deploy nothing else: set up pyqvault.com in Route 53 and point the web names at vercel or aws"
         type: choice
@@ -62,7 +66,7 @@ env:
 
 jobs:
   prod:
-    if: ${{ !inputs.check_only && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
+    if: ${{ !inputs.check_only && !inputs.make_cert && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -348,3 +352,30 @@ jobs:
           if [ "${{ inputs.dns_target }}" = "vercel" ]; then
             node scripts/aws/dns-compare.mjs "$(echo "$ns" | cut -d, -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+
+  # The certificate for the real domains (owner 2026-12-04), in us-east-1 because CloudFront takes
+  # certificates only from there. Validated in our Route 53 zone, so run it only once the .com
+  # registry names Route 53's servers; the deploy waits until ACM has issued it.
+  cert:
+    if: ${{ inputs.make_cert }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+      - name: Certificate (us-east-1)
+        run: |
+          zone=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='HostedZoneId'].OutputValue" --output text)
+          node scripts/aws/cert-template.mjs cert.json
+          aws cloudformation deploy --region us-east-1 --stack-name pyqvault-cert --template-file cert.json \
+            --parameter-overrides "HostedZoneId=$zone" --no-fail-on-empty-changeset
+          arn=$(aws cloudformation describe-stacks --region us-east-1 --stack-name pyqvault-cert --query "Stacks[0].Outputs[?OutputKey=='CertificateArn'].OutputValue" --output text)
+          status=$(aws acm describe-certificate --region us-east-1 --certificate-arn "$arn" --query Certificate.Status --output text)
+          echo "certificate: $arn ($status)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$status" = "ISSUED" ] || { echo "::error::certificate is $status"; exit 1; }
