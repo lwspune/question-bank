@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowRight, Check, Clock, Loader2, RefreshCw, RotateCcw, X } from "lucide-react";
 import BlockText from "@/components/math/BlockText";
+import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
@@ -440,6 +441,10 @@ export default function DrillRunner({
                   }
                 />
               )}
+              {/* Students spot a wrong key here first (2026-12-04). */}
+              <div className="mt-3 flex justify-end">
+                <ReportQuestionDialog questionId={question.id} />
+              </div>
             </div>
           )}
         </div>

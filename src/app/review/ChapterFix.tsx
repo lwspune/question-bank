@@ -94,7 +94,7 @@ export default function ChapterFix({
           return (
             <li key={q.id} className="space-y-1.5">
               {item && <Why item={item} mockTitle={item.mockId ? (titles.get(item.mockId) ?? null) : null} />}
-              <QuestionCard question={q} index={i + 1} canEdit={canEdit} isLoggedIn includeExam supabaseUrl={supabaseUrl} />
+              <QuestionCard question={q} index={i + 1} canEdit={canEdit} includeExam supabaseUrl={supabaseUrl} />
             </li>
           );
         })}

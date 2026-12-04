@@ -30,7 +30,7 @@ export default function SavedList({
     <ol className="space-y-3">
       {cards.map((q, i) => (
         <li key={q.id}>
-          <QuestionCard question={q} index={i + 1} canEdit={canEdit} isLoggedIn includeExam supabaseUrl={supabaseUrl} />
+          <QuestionCard question={q} index={i + 1} canEdit={canEdit} includeExam supabaseUrl={supabaseUrl} />
         </li>
       ))}
     </ol>

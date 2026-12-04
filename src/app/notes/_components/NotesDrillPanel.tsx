@@ -173,7 +173,6 @@ export default function NotesDrillPanel({
                 questions={data.rows}
                 pageOffset={0}
                 canEdit={false}
-                isLoggedIn={signedIn}
                 supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}
                 includeExam={false}
                 breadcrumbFixed={{ subject: true, chapter: true }}
