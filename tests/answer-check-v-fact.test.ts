@@ -20,10 +20,10 @@ describe("answerCheckVFact", () => {
     expect(answerCheckVFact(9900)).toMatch(/not part of any pass/i);
   });
 
-  it("promises a free re-upload for a sheet we cannot read, never a refund", () => {
+  it("says a paid check is never refunded, and an unreadable sheet goes again free", () => {
     const fact = answerCheckVFact(9900);
     expect(fact).toMatch(/upload again free/i);
-    expect(fact).not.toMatch(/refund/i);
+    expect(fact).toMatch(/not refundable, used or not/i);
   });
 
   it("quotes no price it could not read", () => {

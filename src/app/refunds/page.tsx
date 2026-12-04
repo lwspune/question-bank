@@ -63,9 +63,10 @@ export default async function RefundsPage() {
       <LegalH2>Answer-sheet checks</LegalH2>
       <LegalP>
         Paying to have an answer sheet checked is a one-time payment for one sheet, and is not
-        part of any pass. If we cannot read your sheet, the check comes back to you and you
-        upload it again free, instead of a refund. A duplicate payment, or one that did not give
-        you a check, is always refunded, as above.
+        part of any pass. It is not refundable, used or not: the {REFUND_DAYS}-day refund is for
+        passes. If we cannot read your sheet, the check comes back to you and you upload it
+        again free. A duplicate payment, or one that did not give you a check, is always
+        refunded, as above.
       </LegalP>
 
       <LegalH2>How to ask</LegalH2>

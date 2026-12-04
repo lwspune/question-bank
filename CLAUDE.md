@@ -396,7 +396,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 - **2026-12-04 (eighth) — Checking an answer sheet is paid: first sheet free, then a price per sheet, apart from every pass (migration 0317).**
   - **Why:** 3 sheets in 8 weeks while free; checking costs a person's time per sheet. Price is data (`/dashboard/pricing`); Premium pays too; unreadable = free re-upload, not a refund; cards that point at it never name a price.
   - **A check is a row** (`answer_check_credits`): one free per student, one per payment, joined to its sheet by `submission_id` (SET NULL). A failed upload keeps its paid check; a rejected sheet gives it back.
-  - **The database refuses a sheet with no check** (trigger, `QB402`). Every grant path (verify, webhook, return check, payment check) knows `grant_answer_check`; a refund revokes. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+  - **The database refuses a sheet with no check** (trigger, `QB402`). Every grant path knows `grant_answer_check`. Owner: no creator commission on checks, never refunded. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-04 (seventh) — The creator programme: paid student creators get 50% of their students' purchases (migration 0316).**
   - **Why:** our Instagram brought 3 sign-ups in 60 days; Studley AI grew 3.5M users in a year on student creators. A sign-up is worth ~Rs 10, so paying per sale, not per video, is the only shape that cannot lose money.
   - **Owner's terms:** 50% of every purchase (passes + ebooks, not only the first) less Razorpay's fee (no GST: not registered); no 25% off and no free days on a creator link; commission stops at a creator's end date; 100 seats, a leaver keeps theirs.

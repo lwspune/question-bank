@@ -18,7 +18,7 @@ export function answerCheckVFact(pricePaise: number | null): string {
     "Every question is marked, with what earned the marks and what was missing, within 48 hours; the report is at /me/answer-sheets.",
     `A student's first sheet is checked free; ${price}.`,
     "It is not part of any pass, so a Premium Pass holder pays for a sheet too.",
-    "If we cannot read a sheet, they can upload again free.",
+    "A paid check is not refundable, used or not; if we cannot read a sheet, they can upload again free.",
     "Mention the price or the free first sheet only when asked about cost.",
   ].join(" ");
 }
