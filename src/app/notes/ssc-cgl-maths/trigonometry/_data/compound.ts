@@ -6,7 +6,7 @@ export const SSC_TG_COMPOUND_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The formulas for sin, cos and tan of A ± B, the double, half and triple angle forms that follow from them, and the rules that turn products into sums.",
   whyItMatters:
-    "28 questions in the bank, and 16 of them are MODERATE, the highest share of any page. They test two things: recalling the right formula (several simply ask which option equals sin(A + B) or tan of a half angle) and recognising a printed expression as one side of a formula, so that it collapses to a single value such as sin 30° or cos 90°.",
+    "32 questions in the bank, and 19 of them are MODERATE, the highest share of any page. They test two things: recalling the right formula (several simply ask which option equals sin(A + B) or tan of a half angle) and recognising a printed expression as one side of a formula, so that it collapses to a single value such as sin 30° or cos 90°.",
   concepts: [
     {
       kind: "formula" as const,

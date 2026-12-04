@@ -1,0 +1,174 @@
+{
+  "note": "NDA Biology chapters -> the CBSE Class 10 (NCERT) Science chapters that teach them. Started 2026-12-03 with The Human Eye and the Colourful World against NDA Human Physiology, which holds NDA's questions on the eye's parts (cornea, retina, cones); the optics of the same chapter is run in nda-physics-cbse.json. Matched by chapter name. Read by the main session alone, one pass, no agents (owner, 2026-12-03). Run name = <slug>-<settled date>. Classes 10-12 completed 2026-12-04 (owner: agents, up to 10 at once): the other five Class X Science biology chapters and every CBSE Class 11 and 12 Biology chapter (NCERT exercises, plus the 2022-2026 Class 12 board papers), matched by chapter name (no rulings spine for Biology). Each run's targets are ALL nine NDA Biology chapters, because NDA files a fact under another chapter than the book does (the Class 9 pilots' lesson) and its 199 past questions are short. Two passes per slice and the main session settles, per the README.",
+  "exam": "NDA",
+  "subject": "Biology",
+  "boardExams": {
+    "X": "CBSE Class 10",
+    "XI": "CBSE Class 11",
+    "XII": "CBSE Class 12"
+  },
+  "boardSubjects": {
+    "X": "Science"
+  },
+  "runs": [
+    {
+      "slug": "nda-biology-cbse-eye",
+      "targets": [
+        "Human Physiology"
+      ],
+      "board": [
+        "X|The Human Eye and the Colourful World"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-x-life",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "X|Life Processes",
+        "X|Control and Coordination"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-x-heredity",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "X|How do Organisms Reproduce?",
+        "X|Heredity",
+        "X|Our Environment"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-xi",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "XI|The Living World",
+        "XI|Biological Classification",
+        "XI|Plant Kingdom",
+        "XI|Animal Kingdom",
+        "XI|Morphology of Flowering Plants",
+        "XI|Anatomy of Flowering Plants",
+        "XI|Structural Organisation in Animals",
+        "XI|Cell: The Unit of Life",
+        "XI|Biomolecules",
+        "XI|Cell Cycle and Cell Division",
+        "XI|Photosynthesis in Higher Plants",
+        "XI|Respiration in Plants",
+        "XI|Plant Growth and Development",
+        "XI|Breathing and Exchange of Gases",
+        "XI|Body Fluids and Circulation",
+        "XI|Excretory Products and their Elimination",
+        "XI|Locomotion and Movement",
+        "XI|Neural Control and Coordination",
+        "XI|Chemical Coordination and Integration"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-xii-reproduction",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "XII|Sexual Reproduction in Flowering Plants",
+        "XII|Human Reproduction",
+        "XII|Reproductive Health"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-xii-genetics",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "XII|Principles of Inheritance and Variation",
+        "XII|Molecular Basis of Inheritance",
+        "XII|Evolution"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-xii-health-biotech",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "XII|Human Health and Disease",
+        "XII|Microbes in Human Welfare",
+        "XII|Biotechnology: Principles and Processes",
+        "XII|Biotechnology and its Applications"
+      ]
+    },
+    {
+      "slug": "nda-biology-cbse-xii-ecology",
+      "targets": [
+        "Biochemistry",
+        "Biodiversity and Classification",
+        "Cell Biology",
+        "Ecology and Environment",
+        "Genetics and Evolution",
+        "Human Physiology",
+        "Microbiology and Disease",
+        "Plant Biology",
+        "Reproduction"
+      ],
+      "board": [
+        "XII|Organisms and Populations",
+        "XII|Ecosystem",
+        "XII|Biodiversity and Conservation",
+        "XII|Organism and its Environment [Outdated]"
+      ]
+    }
+  ]
+}

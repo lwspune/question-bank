@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { scopeCopy, type DrillScope } from "@/lib/drill/scope";
+import { dueCountLine, scopeCopy, type DrillScope } from "@/lib/drill/scope";
 
 /**
  * A scoped drill names what it is scoped to. Until 2026-11-06 the only scope
@@ -42,5 +42,27 @@ describe("scopeCopy", () => {
       otherLabel: "Fix mistakes from other chapters",
       emptyTitle: "Today's mistakes are fixed",
     });
+  });
+});
+
+describe("check-backs scope (2026-12-03)", () => {
+  const checks: DrillScope = { kind: "checks" };
+
+  it("its own words, and another five check-backs", () => {
+    expect(scopeCopy(checks)).toEqual({
+      from: "Mistakes you fixed weeks ago",
+      unit: "to check",
+      again: "/drill?scope=checks&from=again",
+      anotherLabel: "Check another five",
+      otherLabel: "Fix your waiting mistakes",
+      emptyTitle: "No check-backs due",
+    });
+  });
+
+  it("counts what is left in each scope's own words", () => {
+    expect(dueCountLine(checks, 3)).toBe("3 to check");
+    expect(dueCountLine(null, 7)).toBe("7 to fix in all");
+    expect(dueCountLine(chapter, 2)).toBe("2 to fix from this chapter");
+    expect(dueCountLine(null, 0)).toBe("");
   });
 });

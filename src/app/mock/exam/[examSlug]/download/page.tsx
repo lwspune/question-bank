@@ -21,6 +21,7 @@ import { loadExamPaperFacts, pastPapersOf } from "@/lib/mocks/paperFactsServer";
 import { pastPapersJsonLd, serializeJsonLd } from "@/lib/mocks/pastPapersJsonLd";
 import { getSubjectGuides } from "@/lib/guide/guideCatalog";
 import PaperDownload from "../../../_components/PaperDownload";
+import PastPaperOpenTracker from "../../../_components/PastPaperOpenTracker";
 import PaperFactsList from "../../../_components/PaperFactsList";
 import PaperTrendCards, { trendsTitle as titleForTrends } from "../../../_components/PaperTrendCards";
 import { canonicalFor } from "@/lib/sites/intl";
@@ -166,6 +167,7 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
             <h2 id="all-papers" className={SECTION_TITLE}>
               All {paperCountLabel(papers.length)}, newest first
             </h2>
+            <PastPaperOpenTracker exam={exam.slug}>
             <div className="mt-4 space-y-3">
               {groups.map((group) => (
                 <details key={group.key} open={open.has(group.key)} className="group rounded-lg border bg-card">
@@ -189,6 +191,8 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
                           <div className="min-w-0">
                             <Link
                               href={paperPageHref(m.slug)}
+                              data-paper-open="read"
+                              data-paper-slug={m.slug}
                               className="font-semibold leading-snug hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                               {/* The stored title's dashes become commas, as on the paper's own page. */}
@@ -202,6 +206,8 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
                             <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
                               <Link
                                 href={paperPageHref(m.slug)}
+                                data-paper-open="read"
+                                data-paper-slug={m.slug}
                                 className="rounded-sm text-brand-accent underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 aria-label={`Read ${plainPaperTitle(m.title)} online`}
                               >
@@ -209,6 +215,8 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
                               </Link>
                               <Link
                                 href={`/mock/${m.slug}`}
+                                data-paper-open="mock"
+                                data-paper-slug={m.slug}
                                 className="rounded-sm text-brand-accent underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 aria-label={`Sit ${plainPaperTitle(m.title)} as a timed mock`}
                               >
@@ -216,7 +224,7 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
                               </Link>
                             </p>
                           </div>
-                          <div className="shrink-0">
+                          <div className="shrink-0" data-paper-open="download" data-paper-slug={m.slug}>
                             <PaperDownload slug={m.slug} paperTitle={plainPaperTitle(m.title)} altLang={altLang} variant="row" />
                           </div>
                         </li>
@@ -226,6 +234,7 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
                 </details>
               ))}
             </div>
+            </PastPaperOpenTracker>
           </section>
 
           {trends.length > 0 && (

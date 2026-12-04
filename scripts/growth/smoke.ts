@@ -401,9 +401,25 @@ async function main() {
         // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
         line = "by hand: scripts/partner-courses/readout.sql";
         break;
+      case "question-pages":
+        // Read by hand: ChatGPT signups landing on a question page (student_profiles.acq_landing), Bing Webmaster, GSC.
+        line = "by hand: acq_landing under /questions with five segments + Bing Webmaster + GSC indexed";
+        break;
       case "download-pass":
         // Read by hand: download-box offers shown, passes paid by scope and takings per student (migration 0303).
         line = "by hand: scripts/billing/download-pass-readout.sql";
+        break;
+      case "fix-checks":
+        // Read by hand: drill answers with metadata.check (held/slipped) and drill completion within 2 hours.
+        line = "by hand: scripts/drill/fix-checks-readout.sql";
+        break;
+      case "answer-or-skip":
+        // Read by hand: who saw the card, Fix taps, and papers before vs after the first view.
+        line = "by hand: scripts/performance/answer-or-skip-readout.sql";
+        break;
+      case "common-trap":
+        // Read by hand: trap lines shown and whether those questions were fixed within 14 days.
+        line = "by hand: scripts/questions/common-trap-readout.sql";
         break;
       case "practice-trial":
         // Read by hand: offers, activations and purchases after the 7-day trial (migration 0273).

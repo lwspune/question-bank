@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { FIGURE_OPTION, figureAwareHash, figurePlan, optionTextForBank } from "../scripts/ssc-cgl/figures";
+import { FIGURE_OPTION, figureAwareHash, figurePlan, figuresFromImageObjects, optionTextForBank } from "../scripts/ssc-cgl/figures";
+
+describe("figuresFromImageObjects", () => {
+  it("builds figures from SSC's image objects for the TCS print and the 2025 render (no format), never a page-picture print", () => {
+    expect(figuresFromImageObjects("tcs")).toBe(true);
+    expect(figuresFromImageObjects(undefined)).toBe(true); // 2025 render, and CGL 2026 as Prepp prints it
+    expect(figuresFromImageObjects("challenge")).toBe(false); // challenge_figures.py crops the scan
+    expect(figuresFromImageObjects("raster")).toBe(false); // raster_figures.py
+  });
+});
 
 describe("figureAwareHash", () => {
   const h = "a".repeat(64);

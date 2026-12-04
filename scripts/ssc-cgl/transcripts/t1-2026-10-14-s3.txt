@@ -1,0 +1,1742 @@
+SSC CGL 2026 Tier I, 14 October 2026, Shift 3. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: B
+stem:
+Read the following statement carefully and identify the conclusion that follows.
+
+Statement: Majority of the population now prefers digital payments over cash.
+Conclusions:
+I. Cash transactions are becoming obsolete.
+II. Technology adoption has increased significantly.
+A: Only Conclusion I follows
+B: Only Conclusion II follows
+C: Both I and II follow
+D: Neither I nor II follows
+solution:
+If the majority now prefers digital payments, more people have taken up the technology, so II follows.
+
+A preference of the majority does not mean cash is going out of use altogether; a minority still prefers cash. I is too strong, so it does not follow.
+
+=== 2
+chapter: Series
+subtopic: Difference Series
+difficulty: EASY
+answer: A
+stem:
+Every morning, the temperature rose in the below sequence. Find next.
+
+\(15^\circ\)C, \(17^\circ\)C, \(19^\circ\)C, \(21^\circ\)C, ?
+A: \(23^\circ\)C
+B: \(22^\circ\)C
+C: \(25^\circ\)C
+D: \(27^\circ\)C
+solution:
+The temperature rises by 2 degrees each morning: 15, 17, 19, 21.
+
+Next = 21 + 2 = \(23^\circ\)C.
+
+=== 3
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: EASY
+answer: A
+stem:
+If "KING" = "11 9 14 7", how is "QUEEN" coded?
+A: 17 21 5 5 14
+B: 16 22 4 6 13
+C: 18 23 3 7 12
+D: 19 24 2 8 11
+solution:
+Each letter is written as its position in the alphabet: K = 11, I = 9, N = 14, G = 7.
+
+QUEEN: Q = 17, U = 21, E = 5, E = 5, N = 14, giving 17 21 5 5 14.
+
+=== 4
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: A
+stem:
+In a survey, 70 people liked cricket, 60 liked football, and 30 liked both. How many liked only football?
+A: 30
+B: 20
+C: 10
+D: 25
+solution:
+Only football = football - both = 60 - 30 = 30.
+
+=== 5
+chapter: Venn Diagrams
+subtopic: Counting from a Venn Diagram
+difficulty: EASY
+answer: C
+stem:
+Among 300 students, 180 like English, 150 like Hindi, 120 like both. How many like exactly one language?
+A: 30
+B: 60
+C: 90
+D: 100
+solution:
+Only English = 180 - 120 = 60. Only Hindi = 150 - 120 = 30.
+
+Exactly one language = 60 + 30 = 90.
+
+Check: 180 + 150 - 2 \(\times\) 120 = 90.
+
+=== 6
+chapter: Arithmetic Reasoning
+subtopic: Speed, Time and Work
+difficulty: EASY
+answer: B
+stem:
+A, B, and C together can complete a piece of work in 10 days. A alone can do it in 20 days, and B in 30 days.
+
+How many days will C alone take to complete the work?
+A: 40
+B: 60
+C: 50
+D: 45
+solution:
+C's one-day work = \(\frac{1}{10} - \frac{1}{20} - \frac{1}{30} = \frac{6 - 3 - 2}{60} = \frac{1}{60}\).
+
+So C alone takes 60 days.
+
+Check with total work 60 units: A does 3, B does 2 and all three do 6 a day, so C does 1 a day and needs 60 days.
+
+=== 7
+chapter: Classification
+subtopic: Word Classification
+difficulty: EASY
+answer: D
+stem:
+In this following question, four words have been given, out of which three are alike in some manner and the fourth one is different. Choose odd one out.
+A: Voltmeter
+B: Ammeter
+C: Galvanometer
+D: Microscope
+solution:
+A voltmeter, an ammeter and a galvanometer are electrical instruments that measure or detect voltage and current.
+
+A microscope is an optical instrument for viewing small objects, so it is the odd one out.
+
+=== 8
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: D
+stem:
+Choose the option that perfectly matches the given address.
+
+Original Address:
+Unit No. 7–C/11The Emperor’s Court Residency, Block–VIIIDr. A.P.J. Abdul Kalam MargNew Delhi – 110021India | Asia
+A: Unit No. 7–C/11The Emperor's Court Residency, Block–VIIIDr. A.P.J. Abdul Kalam MargNew Delhi – 110012India | Asia
+B: Unit No. 7–C/11The Emperor’s Court Residency, Block-VIIDr. A.P.J. Abdul Kalam MargNew Delhi – 110021India | Asia
+C: Unit No. 7–C/11The Emperor’s Court Residency. Block–VIIIDr. A.P.J. Abdul Kalam MargNew Delhi – 110021India | Asia
+D: Unit No. 7–C/11The Emperor’s Court Residency, Block–VIIIDr. A.P.J. Abdul Kalam MargNew Delhi – 110021India | Asia
+solution:
+A has the pin code 110012 instead of 110021.
+
+B has Block VII instead of Block VIII.
+
+C has a full stop after "Residency" instead of a comma.
+
+D matches the original address exactly.
+
+=== 9
+chapter: Figure Counting
+subtopic: Counting Triangles
+difficulty: HARD
+answer: D
+flawed: yes
+note: Counting every triangle in the figure as printed gives 37, which is not among the options; 33 is the closest and is kept as the best answer.
+notice: A careful count of the figure as printed gives 37 triangles, which is not among the options. The answer shown follows SSC's answer key.
+figure: stem
+stem:
+How many triangles are there in the given figure?
+A: 22
+B: 26
+C: 30
+D: 33
+solution:
+The figure is a right triangle (right angle at the bottom left). Inside it are three rectangles with both diagonals drawn, each with its top-right corner on the slanting side: a large one at the bottom left, a small one above it and a small one to its right.
+
+Each rectangle with both diagonals gives 8 triangles: 3 \(\times\) 8 = 24.
+
+Top part: the small corner triangle above the small rectangle (1), the triangle between the small rectangle and the slanting side (1), and three larger ones on the top edge of the large rectangle: the half of the big triangle above it, the one from its top-left corner to the small rectangle's top-right corner and up to the apex, and the one from that same point across to the large rectangle's top-right corner (3). That is 5.
+
+Right part: the same 5 by symmetry.
+
+Whole figure: the big triangle itself and the two triangles cut from it by the large rectangle's rising diagonal (3).
+
+Total = 24 + 5 + 5 + 3 = 37. No option gives 37; 33 is the nearest.
+
+=== 10
+chapter: Alphabet and Number Tests
+subtopic: Letter Position and Alphabet Test
+difficulty: EASY
+answer: C
+stem:
+If in the word LANGUAGE the first and second letters are interchanged, in the same way the third and fourth, fifth and sixth and so on are interchanged, then what will be the 4th letter from the left?
+A: G
+B: U
+C: N
+D: A
+solution:
+LANGUAGE in pairs: LA, NG, UA, GE.
+
+Interchanging each pair: AL, GN, AU, EG, giving ALGNAUEG.
+
+The 4th letter from the left is N.
+
+=== 11
+chapter: Series
+subtopic: Letter Clusters
+difficulty: MODERATE
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+BHA, ZIY, XJW, ?
+A: VKU
+B: VJU
+C: VKT
+D: VKV
+solution:
+First letters: B, Z, X, each two places back (wrapping round): next is V.
+
+Second letters: H, I, J, each one place forward: next is K.
+
+Third letters: A, Y, W, each two places back (wrapping round): next is U.
+
+The next set is VKU.
+
+=== 12
+chapter: Classification
+subtopic: Letter, Number and Symbol Groups
+difficulty: EASY
+answer: C
+stem:
+Which of the following centre codes does not follow the pattern where the numeric value equals the sum of the positions of the two letters in the alphabet?
+A: AD5
+B: BE7
+C: CF8
+D: DG11
+solution:
+AD: 1 + 4 = 5, correct. BE: 2 + 5 = 7, correct. DG: 4 + 7 = 11, correct.
+
+CF: 3 + 6 = 9, but the code shows 8. So CF8 does not follow the pattern.
+
+=== 13
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: EASY
+answer: A
+stem:
+What should come in place of the question mark (?) in the following analogy?
+
+ACE : FHJ :: MOQ : ?
+A: RTV
+B: STV
+C: RTU
+D: SUW
+solution:
+Each letter moves 5 places forward: A to F, C to H, E to J.
+
+MOQ: M to R, O to T, Q to V, giving RTV.
+
+=== 14
+chapter: Embedded Figures and Pattern Completion
+subtopic: Pattern Completion
+difficulty: MODERATE
+answer: D
+figure: stem+options
+stem:
+Complete the pattern in fig. (X) by selecting one of the figures from the four alternatives :
+Figure(X):
+A: [figure]
+B: [figure]
+C: [figure]
+D: [figure]
+solution:
+Figure (X) is a downward arrow that is symmetric about its vertical centre line, so the missing right part is the mirror image of the left part.
+
+On the left, going from the top corner of the shaft towards the centre, the bands run: a small white corner, a black stripe, a white stripe, a black stripe, a white stripe, then the black curved piece with a thin white bar beside it. The arrowhead below carries black and white stripes.
+
+The missing piece must show the same in mirror order: a white tip at the top followed by alternating black and white stripes, the white bar and black piece in the middle, and a striped (not solid black) arrowhead. Option D has all of these.
+
+A starts with a black tip, B has a solid black arrowhead, and C has no white bar.
+
+=== 15
+chapter: Mathematical Operations
+subtopic: Interchanging Two Signs
+difficulty: EASY
+answer: C
+stem:
+**Which of the interchanges of signs will make the given mathematical statement logically correct?**
+\(54 \div 9 - 3 \times 4 + 2 = 16\)
+A: + and \(\times\)
+B: \(\div\) and \(\times\)
+C: \(-\) and +
+D: \(\div\) and \(-\)
+solution:
+Interchanging \(-\) and +: \(54 \div 9 + 3 \times 4 - 2 = 6 + 12 - 2 = 16\). Correct.
+
+Check the others: A gives \(54 \div 9 - 3 + 4 \times 2 = 6 - 3 + 8 = 11\); B gives \(54 \times 9 - 3 \div 4 + 2\), far above 16; D gives \(54 - 9 \div 3 \times 4 + 2 = 54 - 12 + 2 = 44\).
+
+=== 16
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+**Read the eligibility criteria given for the post carefully and answer the question that follows.**
+
+**Eligibility Criteria for Field Inspector:**
+**1.** Graduate in Science stream.
+**2.**Minimum 3 years of work experience in field research.
+**3.**Age: Not exceeding 35 years.
+**Case:** Amit is 32 years old, has a bachelor’s degree in physics, and has 4 years of experience in field research.
+What should be done in Amit’s case?
+A: Eligible
+B: Not Eligible (Educational background)
+C: Not Eligible (Experience less)
+D: Not Eligible (Age more)
+solution:
+A bachelor's degree in physics is a Science graduation, so condition 1 is met.
+
+4 years of field research is at least 3 years, so condition 2 is met.
+
+32 years does not exceed 35, so condition 3 is met.
+
+Amit meets every condition, so he is eligible.
+
+=== 17
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: MODERATE
+answer: A
+blind: B
+note: the alternative figures are small and their jagged lines hard to make out; our blind reading picked figure 2, SSC's key figure 4. The bank carries SSC's answer
+figure: stem
+stem:
+In the following question, a figure (X) is given, followed by four alternative figures (1), (2), (3), and (4) such that figure (X) is embedded in one of them. Trace out the alternative figure that contains fig. (X) as part of it.
+Figure(X):
+
+Alternative figures:
+A: 4
+B: 2
+C: 1
+D: 3
+solution:
+Figure (X) is a square with a long slanting line from a point on its left side up to its top edge, a bent line from that top point down a little and then out to the right side, and a bent line from the same left point to the bottom edge.
+
+Look for all three lines, at the same slopes and in the same arrangement, inside one of the alternative figures. Figure (4) contains them, so fig. (X) is embedded in figure (4).
+
+=== 18
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: MODERATE
+answer: C
+blind: D
+note: judgement item: our blind answer read the leave as preventive (only II); SSC's key reads a call for mandatory leave as assuming stress is already a problem (both). The bank carries SSC's answer
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+Organizations should provide mandatory mental health leave to their employees to foster a supportive and healthy working environment for everyone involved.
+**Assumptions:**
+I. Employees are currently facing significant levels of stress that affect their performance.
+II. Offering mental health leave will lead to an overall improvement in the well-being of staff.
+A: Only Assumption I is implicit
+B: Neither Assumption I nor II is implicit
+C: Both Assumptions I and II are implicit
+D: Only Assumption II is implicit
+solution:
+The statement recommends the leave as a way to foster a healthy working environment, so it takes for granted that the leave will improve staff well-being. II is implicit.
+
+Making such leave mandatory only makes sense if stress is already affecting employees enough to need it, so the statement also takes I for granted. Both assumptions are implicit.
+
+=== 19
+chapter: Non-Verbal Series and Analogy
+subtopic: Moving Round the Box
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+In the following question, out of the five figures marked (a), (b), (c), (d), and (e), four are similar in a certain manner. However, one figure is not like the other four. Choose the figure which is different from the rest.
+A: c
+B: e
+C: d
+D: b
+solution:
+Each figure is a square divided into eight triangles by its diagonals and centre lines. One triangle is shaded black, and the two triangles on either side of it carry one mark each.
+
+In (a), (b), (c) and (e) the two marks are black dots. In (d) the two marks are small black squares, so (d) is different.
+
+=== 20
+chapter: Non-Verbal Series and Analogy
+subtopic: Moving Round the Box
+difficulty: HARD
+answer: B
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+
+**Answer Figures:**
+A: 1
+B: 3
+C: 2
+D: 5
+solution:
+From (A) to (B), the three elements line up on the right edge, with the arrow-cross on top, the trapezium in the middle and the pin at the bottom. The trapezium is turned upside down, the pin turns \(90^\circ\) clockwise (ball at the bottom becomes ball on the left), and the arrow-cross turns so that its arrow points up-right with the dot below.
+
+(C) is (A) turned \(90^\circ\) clockwise in its symbols: the trapezium is inverted, the pin has its ball on top and the arrow points left with the dot at the top right. So (D) must be (B) turned the same way: the trapezium upright, the pin with its ball on the right, and the arrow pointing down-right with the dot on the left.
+
+Answer figure (3) shows exactly this. (1) has the trapezium inverted and the ball on the left; (2) and (5) have the dot on top.
+
+=== 21
+chapter: Non-Verbal Series and Analogy
+subtopic: Moving Round the Box
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+**In the following question, there is a specific relationship between the first two figures. Establish a similar relationship between the third and fourth figures by selecting a suitable figure from the given Answer Figures to replace the question mark (?).**
+**Question Figures:**
+
+**Answer Figures:**
+A: 1
+B: 2
+C: 3
+D: 4
+solution:
+In (A), three lines meet at a point and end in dots at the top. In (B), the dots stay where they were, the lines come off them and are turned over (the V opening upward becomes an inverted V lower down).
+
+(C) is a "<" made of two lines ending in dots at the right edge. So (D) keeps the two dots at the right edge and the lines, detached and turned over, form a ">" to their left, with no extra line.
+
+Answer figure (3) shows this. (1) has an extra line, (2) has three dots, and (4) and (5) keep the "<" unturned.
+
+=== 22
+chapter: Series
+subtopic: Letter Series with Blanks
+difficulty: EASY
+answer: D
+stem:
+Fill in the blanks (_) using one of the following four options such that the series follows a specific pattern in the given order.
+_mm_nm_nn_mn_mmn
+A: nmnmn
+B: mmmnn
+C: nnnmm
+D: nnmmn
+solution:
+Filling n, n, m, m, n gives nmmn nmmn nmmn nmmn: the group "nmmn" repeats.
+
+=== 23
+chapter: Embedded Figures and Pattern Completion
+subtopic: Embedded Figures
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+Carefully observe Figure (X) and identify the answer figure in which Figure (X) is embedded in the same or rotated form.
+Figure X:
+
+Answer Figures:
+A: 2
+B: 3
+C: 1
+D: 4
+solution:
+Figure (X) is a Z (a top line, a slant down to the left, a middle line) with a slant from the right end of the middle line down to a point straight below its left end, closed by a vertical line.
+
+In figure (3), the top of the flag is the top line, the flag's slanting edge is the slant down to the left, the top edge of the large triangle is the middle line, the inner line from its right corner down to the vertical is the lower slant, and the vertical line closes it. So fig. (X) is embedded in figure (3), in the same position.
+
+=== 24
+chapter: Classification
+subtopic: Number Classification
+difficulty: EASY
+answer: A
+stem:
+Identify the odd one out: 343, 512, 1000, 1331, 1500, 2197
+A: 1500
+B: 1331
+C: 1000
+D: 2197
+solution:
+\(343 = 7^3\), \(512 = 8^3\), \(1000 = 10^3\), \(1331 = 11^3\), \(2197 = 13^3\).
+
+1500 lies between \(11^3\) and \(12^3 = 1728\), so it is not a perfect cube and is the odd one out.
+
+=== 25
+chapter: Series
+subtopic: Difference Series
+difficulty: MODERATE
+answer: B
+stem:
+Find the next term of the series:
+
+5, 18, 11, 30, 19, 46, 29, 66, ?
+A: 39
+B: 41
+C: 43
+D: 45
+solution:
+The terms in odd places are 5, 11, 19, 29: differences 6, 8, 10, so the next difference is 12.
+
+Next term = 29 + 12 = 41.
+
+The even places (18, 30, 46, 66, differences 12, 16, 20) follow their own rule and do not affect the answer.
+
+=== 26
+subject: History
+chapter: Ancient India
+subtopic: Prehistory, Harappa and the Vedic Age
+difficulty: EASY
+answer: B
+stem:
+The important Neolithic site of Mehrgarh is located on the bank of which river?
+A: Indus
+B: Bolan
+C: Ghagra
+D: Belan
+solution:
+Mehrgarh lies on the Kachi plain of Balochistan (Pakistan), on the bank of the Bolan river near the Bolan Pass. It is one of the earliest Neolithic farming sites in South Asia (about 7000 BCE). The Belan valley (Uttar Pradesh) is a different prehistoric site.
+
+=== 27
+subject: History
+chapter: Medieval India
+subtopic: Delhi Sultanate
+difficulty: MODERATE
+answer: C
+stem:
+What did the term 'Fawazil' represent during the Sultanate period?
+A: Additional extra payment specially given to the nobles.
+B: Land revenue regularly assigned in lieu of salary.
+C: Excess amount paid to the exchequer by the Iqtadars.
+D: Illegal exactions forcibly extracted from the peasants.
+solution:
+Under the Delhi Sultanate, an iqtadar collected the revenue of his iqta, met his own salary and the cost of his troops from it, and had to send the surplus (fawazil) to the central treasury. Land revenue assigned in lieu of salary is the iqta itself.
+
+=== 28
+subject: History
+chapter: Ancient India
+subtopic: Post-Mauryan Kingdoms and the Sangam Age
+difficulty: EASY
+answer: B
+stem:
+What major doctrinal change occurred during the fourth Buddhist council held under the reign of the King Kanishka?
+A: Abolished the varna system
+B: Split Buddhism in two sects
+C: Adopted the Middle Path
+D: Banned all animal sacrifices
+solution:
+The Fourth Buddhist Council was held in Kashmir (Kundalvana) under Kanishka, presided over by Vasumitra with Ashvaghosha. At this council Buddhism divided into two sects, Hinayana and Mahayana. The Middle Path was taught by the Buddha himself.
+
+=== 29
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: EASY
+answer: B
+stem:
+Which commission was appointed in 1882 to review the progress of education since Wood’s Despatch?
+A: Sadler Commission
+B: Hunter Commission
+C: Raleigh Commission
+D: Hartog Committee
+solution:
+The Indian Education Commission of 1882, headed by William Wilson Hunter under Lord Ripon, reviewed the progress since Wood's Despatch (1854) and stressed primary education. The Raleigh Commission was 1902, the Sadler Commission 1917 and the Hartog Committee 1929.
+
+=== 30
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Union Executive and Constitutional Bodies
+difficulty: EASY
+answer: C
+stem:
+Article 63 of the Indian Constitution provides for the office of the:
+A: President
+B: Prime Minister
+C: Vice-President
+D: Speaker
+solution:
+Article 63 says "There shall be a Vice-President of India." The President is Article 52, the Prime Minister (with the Council of Ministers) Article 74-75, and the Speaker Article 93.
+
+=== 31
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: Parliament
+difficulty: EASY
+answer: C
+stem:
+Under Article 110 of the Indian Constitution, whose decision is final on the question of whether a Bill is a "Money Bill" or not?
+A: President of India
+B: Finance Minister of India
+C: Speaker of the Lok Sabha
+D: Chairman of the Rajya Sabha
+solution:
+Article 110(3): if a question arises whether a Bill is a Money Bill, the decision of the Speaker of the House of the People (Lok Sabha) on it is final, and the Speaker certifies it as such.
+
+=== 32
+subject: Geography
+chapter: Earth in Space, Maps and Coordinates
+subtopic: Planets and Solar System
+difficulty: MODERATE
+answer: A
+stem:
+Which planet has the highest orbital eccentricity?
+A: Mercury
+B: Venus
+C: Earth
+D: Neptune
+solution:
+Mercury's orbit has an eccentricity of about 0.21, the highest of the eight planets. Venus (about 0.007) and Neptune (about 0.009) have nearly circular orbits, and Earth's is about 0.017.
+
+=== 33
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Constitutional Amendments
+difficulty: EASY
+answer: B
+stem:
+Which constitutional amendment accorded constitutional status to cooperative societies in India?
+A: 91\(^{\text{st}}\) Amendment
+B: 97\(^{\text{th}}\) Amendment
+C: 101\(^{\text{st}}\) Amendment
+D: 103\(^{\text{rd}}\) Amendment
+solution:
+The 97th Constitutional Amendment Act, 2011 gave cooperative societies constitutional status: it added "cooperative societies" to Article 19(1)(c), Article 43B to the Directive Principles and Part IXB (Articles 243ZH to 243ZT). The 91st limited the size of the council of ministers, the 101st brought GST and the 103rd the EWS reservation.
+
+=== 34
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of North-East India
+difficulty: EASY
+answer: C
+stem:
+The Pawl Kut festival is a major traditional festival celebrated in which of the following states?
+A: Nagaland
+B: Sikkim
+C: Mizoram
+D: Meghalaya
+solution:
+Pawl Kut is the post-harvest festival of the Mizos of Mizoram, held around December and January. Mizoram's other major Kuts are Chapchar Kut and Mim Kut.
+
+=== 35
+subject: Current Affairs
+chapter: Sports
+subtopic: Other Sports and Personalities
+difficulty: EASY
+answer: C
+stem:
+Who became the first Indian athlete to win two medals at a single edition of the Olympic Games during Paris 2024?
+A: Neeraj Chopra
+B: PV Sindhu
+C: Manu Bhaker
+D: Mirabai Chanu
+solution:
+Shooter Manu Bhaker won bronze in the women's 10 m air pistol and bronze in the 10 m air pistol mixed team (with Sarabjot Singh) at Paris 2024, becoming the first Indian since Independence to win two medals at one Olympic Games. Neeraj Chopra won one medal (silver) there.
+
+=== 36
+subject: Static GK
+chapter: Books and Authors
+subtopic: Non-Fiction Books and Their Authors
+difficulty: EASY
+answer: C
+stem:
+"Playing It My Way" is the autobiography of which legendary Indian cricketer?
+A: Sunil Gavaskar
+B: Sourav Ganguly
+C: Sachin Tendulkar
+D: Kapil Dev
+solution:
+"Playing It My Way" (2014) is Sachin Tendulkar's autobiography, written with Boria Majumdar. Gavaskar wrote "Sunny Days", Ganguly "A Century Is Not Enough" and Kapil Dev "Straight from the Heart".
+
+=== 37
+subject: Static GK
+chapter: Art and Culture
+subtopic: Folk Dances of Central, East and North-East India
+difficulty: MODERATE
+answer: A
+stem:
+Which of the following is a **correctly** matched pair of a traditional folk dance with its corresponding state?
+A: Khamba Thoibi - Manipur
+B: Bhortal Nritya - Meghalaya
+C: Pung Cholom - Mizoram
+D: Chang Lo - Tripura
+solution:
+Khamba Thoibi is a duet folk dance of Manipur. Bhortal Nritya belongs to Assam, Pung Cholom (the drum dance of Manipuri Sankirtana) to Manipur, and Chang Lo (Sua Lua) to the Chang Nagas of Nagaland.
+
+=== 38
+subject: Static GK
+chapter: Art and Culture
+subtopic: Music, Musicians and Instruments
+difficulty: EASY
+answer: D
+stem:
+Bhatiali is a traditional music genre associated with which Indian state?
+A: Assam
+B: Bihar
+C: Odisha
+D: West Bengal
+solution:
+Bhatiali is the river song of the boatmen of Bengal, sung while rowing downstream; in India it belongs to West Bengal (and it is also sung in Bangladesh).
+
+=== 39
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Information Technology and Railway Safety
+difficulty: MODERATE
+answer: B
+stem:
+Under the National Quantum Mission (NQM), (2023–2031), India aims to develop intermediate-scale quantum computers with how many physical qubits?
+A: 10-20 Physical Qubits
+B: 50-1000 Physical Qubits
+C: 1000-5000 Physical Qubits
+D: 1 Million Physical Qubits
+solution:
+The National Quantum Mission, approved by the Union Cabinet in April 2023 (about Rs 6,003 crore, 2023-24 to 2030-31), aims to develop intermediate-scale quantum computers with 50-1000 physical qubits in eight years on platforms such as superconducting and photonic technology.
+
+=== 40
+subject: Geography
+chapter: World and Human Geography
+subtopic: World Geography
+difficulty: EASY
+answer: D
+stem:
+Which strategic chokepoint links the Indian Ocean route to the Red Sea, forming part of the maritime route to the Mediterranean Sea?
+A: Bosporus Strait
+B: Strait-of-Malacca
+C: Strait-of-Hormuz
+D: Bab-el-Mandeb
+solution:
+The Bab-el-Mandeb strait, between Yemen and Djibouti/Eritrea, joins the Gulf of Aden (Indian Ocean) to the Red Sea, which leads through the Suez Canal to the Mediterranean. The Bosporus joins the Black Sea to the Sea of Marmara, Malacca joins the Indian Ocean to the South China Sea, and Hormuz joins the Persian Gulf to the Gulf of Oman.
+
+=== 41
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: B
+stem:
+In a dispute over the genuineness of a will under the Bharatiya Sakshya Adhiniyam, 2023 (BSA), a party introduces evidence that the deceased consulted a lawyer and prepared multiple earlier wills before finalising the disputed will. This evidence is relevant because:
+A: It proves fraud directly.
+B: It is relevant as preparation and conduct under Section 6.
+C: It is conclusive proof of execution.
+D: It is irrelevant since it is prior in time.
+solution:
+Section 6 of the Bharatiya Sakshya Adhiniyam, 2023 (Section 8 of the old Evidence Act) makes relevant any fact showing motive or preparation for a fact in issue, and the previous or subsequent conduct of a party. Consulting a lawyer and drafting earlier wills are preparation and conduct, so they are relevant. They do not prove fraud or execution conclusively, and being earlier in time does not make them irrelevant.
+
+=== 42
+subject: Current Affairs
+chapter: National Events, Persons and India General Knowledge
+subtopic: National Institutions, Milestones and History
+difficulty: MODERATE
+answer: B
+stem:
+Who became the first woman in India to be appointed as the Director General (DG) of the Central Industrial Security Force (CISF) in December 2023?
+A: Rashmi Shukla
+B: Nina Singh
+C: Aruna Bahuguna
+D: Meera Borwankar
+solution:
+Nina Singh, a 1989-batch IPS officer of the Rajasthan cadre, was appointed Director General of the CISF in December 2023, the first woman to head the force. Rashmi Shukla became Maharashtra's first woman DGP, Aruna Bahuguna was the first woman to head a police academy (SVPNPA), and Meera Borwankar was Pune's first woman police commissioner.
+
+=== 43
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Population and Census 2011
+difficulty: MODERATE
+answer: B
+stem:
+According to the Census 2011, what was the total Christian population in India and what percentage did it constitute of the country's total population?
+A: 20.8 million and 1.7%
+B: 27.8 million and 2.3%
+C: 27.8 million and 1.7%
+D: 17.2 million and 2.3%
+solution:
+Census 2011 counted about 2.78 crore (27.8 million) Christians out of 121.09 crore people, which is 2.3% of the population. Sikhs, about 2.08 crore (20.8 million), were 1.7%.
+
+=== 44
+subject: History
+chapter: Ancient India
+subtopic: Temple and Rock-Cut Architecture
+difficulty: MODERATE
+answer: C
+blind: A
+note: judgement item: our blind answer read "the tallest tower" as including the gateway gopurams of the great Dravida temples; SSC's key reads it as the temple's own main tower over the sanctum, the textbook rule (re-checked 2026-12-02). The bank carries SSC's answer
+stem:
+Consider the following statements regarding Indian temple architecture:
+1. Nagara-style temples usually have a curvilinear Shikhara.
+2. The Garbhagriha always lies directly below the tallest tower.
+Which of the statements given above is/are **correct**?
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: Neither 1 nor 2
+solution:
+Statement 1 is correct: the Nagara (north Indian) temple has a curvilinear shikhara (rekha-prasada) that rises over the sanctum.
+
+Statement 2 is the basic rule of the Hindu temple plan: the garbhagriha, the sanctum holding the main deity, is built directly beneath the temple's main tower, the shikhara in the Nagara style and the vimana in the Dravida style.
+
+So both statements are correct.
+
+=== 45
+subject: Current Affairs
+chapter: Science and Technology
+subtopic: Space Technology and Astronomy
+difficulty: MODERATE
+answer: C
+stem:
+Which of the following propellant combinations is used by ISRO's Semicryogenic Engine (SE2000)?
+A: Liquid Hydrogen and Liquid Oxygen
+B: Hydrazine and Nitrogen Tetroxide
+C: Liquid Oxygen and Kerosene
+D: Methane and Liquid Oxygen
+solution:
+ISRO's semicryogenic engine SE2000 (about 2,000 kN thrust, being developed for LVM3's upgraded booster stage) burns liquid oxygen with refined kerosene (ISROsene). Liquid hydrogen with liquid oxygen is the fully cryogenic combination (CE-20), and hydrazine-type fuels with nitrogen tetroxide are the storable propellants of the Vikas engine.
+
+=== 46
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: MODERATE
+answer: A
+stem:
+The improvement in food demand after the 1991 reforms was mainly attributed to:
+A: Higher economic growth
+B: Increased farm subsidies
+C: Higher import duties
+D: Expanded irrigation
+solution:
+After the 1991 reforms the economy grew faster, raising incomes and purchasing power, and that rise in incomes is what lifted the demand for food (especially for higher-value foods). Subsidies, import duties and irrigation act on supply or prices, not mainly on demand.
+
+=== 47
+subject: History
+chapter: Ancient India
+subtopic: Ancient Indian Literature and Inscriptions
+difficulty: MODERATE
+answer: B
+stem:
+The Jataka stories, which narrate the previous lives of the Buddha, are included in which Pitaka of the Pali Canon?
+A: Vinaya Pitaka
+B: Sutta Pitaka
+C: Abhidhamma Pitaka
+D: Jataka Pitaka
+solution:
+The Jatakas form part of the Khuddaka Nikaya of the Sutta Pitaka. The Vinaya Pitaka holds the monastic rules, the Abhidhamma Pitaka the philosophical analysis, and there is no "Jataka Pitaka" among the three Pitakas.
+
+=== 48
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Poverty, Unemployment and Human Development
+difficulty: EASY
+answer: A
+stem:
+Which indicator is used to measure the standard-of-living dimension of the Human Development Index (HDI)?
+A: Gross National Income (GNI) per capita Purchasing Power Parity (PPP)
+B: Gross Domestic Product (GDP) per capita Purchasing Power Parity (PPP)
+C: Net National Product (NNP) per capita Purchasing Power Parity (PPP)
+D: Disposable income per capita Purchasing Power Parity (PPP)
+solution:
+Since 2010 UNDP measures the HDI's standard-of-living dimension by GNI per capita in PPP dollars (it used GDP per capita before 2010). The other two dimensions are life expectancy at birth and education (mean and expected years of schooling).
+
+=== 49
+subject: History
+chapter: Modern India
+subtopic: Gandhi and the Mass Movements
+difficulty: MODERATE
+answer: B
+stem:
+Under the Communal Award, what electoral right was granted to the Depressed Classes?
+A: Contest local and provincial elections
+B: Vote in separate and general electorates
+C: Form separate provinces and administrative regions
+D: Boycott legislatures and elections
+solution:
+Ramsay MacDonald's Communal Award (August 1932) treated the Depressed Classes as a minority and gave them separate electorates, while also letting them vote in the general constituencies (a double vote). Gandhi's fast against it led to the Poona Pact (September 1932), which replaced separate electorates with reserved seats.
+
+=== 50
+subject: Biology
+chapter: Microbiology and Disease
+subtopic: Pathogens and Diseases
+difficulty: EASY
+answer: B
+stem:
+A village community uses contaminated pond water for drinking and other daily activities. After a few days, many residents develop severe diarrhoea and vomiting. Which disease is most likely spreading through the contaminated water?
+A: Malaria
+B: Cholera
+C: Tuberculosis
+D: Rabies
+solution:
+Cholera, caused by the bacterium Vibrio cholerae, spreads through contaminated water and food and causes severe watery diarrhoea and vomiting. Malaria spreads through mosquitoes, tuberculosis through the air, and rabies through animal bites.
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Spheres, Hemispheres and Shells
+difficulty: EASY
+answer: D
+stem:
+The cost of whitewashing a sphere is Rs. 1232 at a rate of Rs. 2 per \(\text{cm}^2\). What is the volume of the sphere?
+A: \(\frac{1342}{3}\text{cm}^3\)
+B: \(\frac{2342}{3}\text{cm}^3\)
+C: \(\frac{3412}{3}\text{cm}^3\)
+D: \(\frac{4312}{3}\text{cm}^3\)
+solution:
+Surface area \(= \frac{1232}{2} = 616\ \text{cm}^2\), so \(4 \times \frac{22}{7} \times r^2 = 616\), giving \(r^2 = 49\) and \(r = 7\) cm.
+
+Volume \(= \frac{4}{3} \times \frac{22}{7} \times 7^3 = \frac{4 \times 22 \times 49}{3} = \frac{4312}{3}\ \text{cm}^3\).
+
+Check: \(\frac{4312}{3} \approx 1437.3\), and \(\frac{4}{3}\pi(343) \approx 1436.8\) with \(\pi = 3.1416\), matching to the rounding of \(\pi\).
+
+=== 52
+chapter: Lines, Angles and Polygons
+subtopic: Regular Polygons
+difficulty: EASY
+answer: D
+stem:
+If each interior angle of a regular polygon is 11 times its exterior angle, how many sides does the polygon have?
+A: 26
+B: 38
+C: 25
+D: 24
+solution:
+Interior + exterior \(= 180^\circ\), so \(12 \times\) exterior \(= 180^\circ\) and the exterior angle is \(15^\circ\).
+
+Number of sides \(= \frac{360}{15} = 24\).
+
+Check: interior angle \(= \frac{(24 - 2) \times 180}{24} = 165^\circ = 11 \times 15^\circ\).
+
+=== 53
+chapter: Triangles
+subtopic: Parallels, Midpoints and the Bisector Theorem
+difficulty: EASY
+answer: C
+stem:
+A triangular canvas frame has sides 20 m, 21 m, and 29 m. A smaller triangle is drawn inside it by connecting the midpoints of each side. What percentage of the original area is saved if only the inner triangle is used for painting?
+A: 50%
+B: 62.50%
+C: 75%
+D: 87.50%
+solution:
+The triangle joining the midpoints has sides half as long, so its area is \(\frac{1}{4}\) of the original.
+
+Area saved \(= 1 - \frac{1}{4} = \frac{3}{4} = 75\%\).
+
+Check with the actual areas: \(20^2 + 21^2 = 841 = 29^2\), so the frame is right-angled with area \(\frac{1}{2} \times 20 \times 21 = 210\ \text{m}^2\). The inner triangle has legs 10 and 10.5, area \(52.5\ \text{m}^2\); saved \(= \frac{157.5}{210} = 75\%\).
+
+=== 54
+chapter: Trigonometric Ratios and Identities
+subtopic: Reciprocal Pairs and Given Sums
+difficulty: EASY
+answer: B
+stem:
+If \(\sec^2 A + \tan^2 A = 10\), then find \(\sec^4 A - \tan^4 A\).
+A: 1
+B: 10
+C: 20
+D: 25
+solution:
+\(\sec^4 A - \tan^4 A = (\sec^2 A + \tan^2 A)(\sec^2 A - \tan^2 A) = 10 \times 1 = 10\).
+
+Check: \(\sec^2 A - \tan^2 A = 1\) with the given sum gives \(\sec^2 A = 5.5\), \(\tan^2 A = 4.5\); \(30.25 - 20.25 = 10\).
+
+=== 55
+chapter: Statistics
+subtopic: Frequency Tables and Cumulative Frequency
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+Examine the frequency polygon Comparison of the number of units sold per day for two different products over a month. to answer the following question.
+
+What is the modal class (interval with the highest frequency) for Product X and Product Y respectively?
+A: . Product X: 11–20, Product Y: 31–40
+B: Product X: 21–30, Product Y: 21–30
+C: Product X: 21–30, Product Y: 31–40
+D: Product X: 11–20, Product Y: 21–30
+solution:
+The polygon reads: Product X: 0-10: 5, 11-20: 10, 21-30: 15, 31-40: 5, 41-50: 0. Product Y: 0-10: 5, 11-20: 5, 21-30: 15, 31-40: 10, 41-50: 5.
+
+Both polygons peak at 15 in the interval 21-30, so the modal class is 21-30 for both products.
+
+Check: Product Y's 31-40 (10) and Product X's 11-20 (10) are second highest, which is what options A, C and D pick.
+
+=== 56
+chapter: Data Interpretation
+subtopic: Averages from Data
+difficulty: MODERATE
+answer: A
+figure: stem
+stem:
+Using the provided bar graph, which shows the number of students in each class, answer the following questions.
+
+Suppose the average score of students in each class is as follows:
+Class I – 60, Class II – 70, Class III – 55, Class IV – 65, Class V – 75.
+What is the overall average score of all students combined?
+A: 65.1
+B: 64.6
+C: 64.2
+D: 63.8
+solution:
+The graph reads: Class I 45, Class II 50, Class III 40, Class IV 60, Class V 40 students; total \(= 235\).
+
+Total score \(= 45 \times 60 + 50 \times 70 + 40 \times 55 + 60 \times 65 + 40 \times 75 = 2700 + 3500 + 2200 + 3900 + 3000 = 15300\).
+
+Overall average \(= \frac{15300}{235} \approx 65.1\).
+
+Check by deviations from 65: \(45(-5) + 50(5) + 40(-10) + 60(0) + 40(10) = -225 + 250 - 400 + 400 = 25\), so average \(= 65 + \frac{25}{235} \approx 65.11\).
+
+=== 57
+chapter: Data Interpretation
+subtopic: Reading Tables and Graphs
+difficulty: MODERATE
+answer: B
+figure: stem
+stem:
+Examine the bar graph below to , answer the following question.
+
+What is the total fuel consumption (petrol + diesel) for all vehicle types combined, and which vehicle type contributes the least to it?
+A: 465 L; Bus
+B: 465 L; Bike
+C: 470 L; Van
+D: 475 L; Bike
+solution:
+The graph reads (petrol, diesel in L): Car 45, 60; Bus 10, 90; Bike 50, 5; Truck 15, 100; Van 30, 60.
+
+Vehicle totals: Car 105, Bus 100, Bike 55, Truck 115, Van 90. Sum \(= 465\) L, and Bike (55 L) contributes the least.
+
+Check by fuel: petrol \(45 + 10 + 50 + 15 + 30 = 150\), diesel \(60 + 90 + 5 + 100 + 60 = 315\); \(150 + 315 = 465\).
+
+=== 58
+chapter: Surds, Indices and Simplification
+subtopic: Fractions and Decimals
+difficulty: EASY
+answer: C
+stem:
+**Find the value of** \(0.4\overline{7} + 0.5\overline{8}\).
+A: \(1.0\overline{5}\)
+B: \(2.06\overline{5}\)
+C: \(1.0\overline{6}\)
+D: \(2.0\overline{6}\)
+solution:
+\(0.4\overline{7} = \frac{47 - 4}{90} = \frac{43}{90}\) and \(0.5\overline{8} = \frac{58 - 5}{90} = \frac{53}{90}\).
+
+Sum \(= \frac{96}{90} = \frac{16}{15} = 1.0666\ldots = 1.0\overline{6}\).
+
+Check: \(0.4777\ldots + 0.5888\ldots = 1.0666\ldots\)
+
+=== 59
+chapter: Surds, Indices and Simplification
+subtopic: Simplification Shortcuts
+difficulty: EASY
+answer: B
+stem:
+**Simplify:**\(\frac{\left(\frac{1}{0.2}\right)^3 - \left(\frac{1}{0.5}\right)^3}{\left(\frac{1}{0.2}\right)^2 + \left(\frac{1}{0.2 \times 0.5}\right) + \left(\frac{1}{0.5}\right)^2}\).
+A: 1
+B: 3
+C: 2
+D: 4
+solution:
+With \(a = \frac{1}{0.2} = 5\) and \(b = \frac{1}{0.5} = 2\), the expression is \(\frac{a^3 - b^3}{a^2 + ab + b^2} = a - b = 3\).
+
+Check: \(\frac{125 - 8}{25 + 10 + 4} = \frac{117}{39} = 3\).
+
+=== 60
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: C
+stem:
+An equilateral triangle has an inradius (r) of 5 cm. What is the length of its circumradius (R)?
+A: 7 cm
+B: 3 cm
+C: 10 cm
+D: 13 cm
+solution:
+In an equilateral triangle the centroid, incentre and circumcentre coincide and divide each median in the ratio \(2 : 1\), so \(R = 2r = 10\) cm.
+
+Check: \(r = \frac{a}{2\sqrt{3}} = 5\) gives \(a = 10\sqrt{3}\), and \(R = \frac{a}{\sqrt{3}} = 10\) cm.
+
+=== 61
+chapter: Number System
+subtopic: Missing Digits
+difficulty: MODERATE
+answer: D
+stem:
+Find the value of x + y if the number 985x3678y is divisible by 72.
+A: 5
+B: 12
+C: 9
+D: 8
+solution:
+\(72 = 8 \times 9\).
+
+Divisible by 8: the last three digits 78y must be a multiple of 8. Among 780 to 789 only \(784 = 8 \times 98\), so \(y = 4\).
+
+Divisible by 9: digit sum \(9 + 8 + 5 + x + 3 + 6 + 7 + 8 + 4 = 50 + x\) must be a multiple of 9, so \(x = 4\).
+
+\(x + y = 8\).
+
+Check: 985436784 has digit sum 54 and ends in 784, so it is divisible by both 9 and 8.
+
+=== 62
+chapter: Percentage, Profit and Loss
+subtopic: Profit and Loss
+difficulty: MODERATE
+answer: B
+stem:
+An article was sold at a 15% loss. If the selling price had been increased by \$30.60, a profit of 9% would have been achieved. Determine the selling price required to achieve a 10% profit.
+A: \$180.25
+B: \$140.25
+C: \$250.25
+D: \$280.25
+solution:
+Going from a 15% loss to a 9% profit is a change of 24% of the cost price, so \(0.24 \times CP = 30.60\) and \(CP = 127.50\).
+
+SP for a 10% profit \(= 1.1 \times 127.50 = \$140.25\).
+
+Check: \(0.85 \times 127.50 = 108.375\) and \(1.09 \times 127.50 = 138.975\); the difference is \(30.60\).
+
+=== 63
+chapter: Circles
+subtopic: Angles in a Circle
+difficulty: EASY
+answer: D
+stem:
+A chord AB of a circle subtends an angle of \(70^\circ\) at a point on the major arc. What is the angle subtended by the same chord at the centre of the circle?
+A: \(35^\circ\)
+B: \(70^\circ\)
+C: \(125^\circ\)
+D: \(140^\circ\)
+solution:
+The angle at the centre is twice the angle at the circumference on the major arc: \(2 \times 70^\circ = 140^\circ\).
+
+Check: the angle on the minor arc is then \(180^\circ - 70^\circ = 110^\circ\), half of the reflex angle \(220^\circ = 360^\circ - 140^\circ\).
+
+=== 64
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: EASY
+answer: B
+stem:
+Two observers on the same side of a tower see its top at angles \(30^\circ\) and \(45^\circ\). The height of the tower is 90 m. Find the approximate distance between them. Take (\(\sqrt{3} = 1.732\)}
+A: 73 m
+B: 66 m
+C: 60 m
+D: 71 m
+solution:
+Distance of the \(45^\circ\) observer \(= \frac{90}{\tan 45^\circ} = 90\) m; of the \(30^\circ\) observer \(= \frac{90}{\tan 30^\circ} = 90\sqrt{3} = 155.88\) m.
+
+Distance between them \(= 90(\sqrt{3} - 1) = 90 \times 0.732 = 65.88 \approx 66\) m.
+
+Check: \(155.88 - 90 = 65.88\).
+
+=== 65
+chapter: Mensuration 2D
+subtopic: Rectangles, Squares and Other Quadrilaterals
+difficulty: EASY
+answer: B
+stem:
+The perimeter of an isosceles trapezium is 58 cm. If the non-parallel sides are each 13 cm and the height is 12 cm, find its area.
+A: 180 \(\text{cm}^2\)
+B: 192 \(\text{cm}^2\)
+C: 204 \(\text{cm}^2\)
+D: 216 \(\text{cm}^2\)
+solution:
+Sum of the parallel sides \(= 58 - 2 \times 13 = 32\) cm.
+
+Area \(= \frac{1}{2} \times 32 \times 12 = 192\ \text{cm}^2\).
+
+Check the shape exists: each leg projects \(\sqrt{13^2 - 12^2} = 5\) cm, so the parallel sides differ by 10: 21 cm and 11 cm, summing to 32.
+
+=== 66
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: MODERATE
+answer: D
+stem:
+A chord of a circle has a length of 12 cm. The angle subtended by the chord at the circumference of the circle is \(30^\circ\). What is the distance from the centre of the circle to the chord?
+A: 3 cm
+B: \(3\sqrt{3}\) cm
+C: 6 cm
+D: \(6\sqrt{3}\) cm
+solution:
+The chord subtends \(2 \times 30^\circ = 60^\circ\) at the centre, so the triangle formed by the chord and two radii is equilateral: radius \(= 12\) cm.
+
+Distance from the centre \(= \sqrt{12^2 - 6^2} = \sqrt{108} = 6\sqrt{3}\) cm.
+
+Check: distance \(= r\cos 30^\circ = 12 \times \frac{\sqrt{3}}{2} = 6\sqrt{3}\) cm.
+
+=== 67
+chapter: Triangles
+subtopic: Congruent Triangles
+difficulty: EASY
+answer: D
+stem:
+It is given that \(\triangle ABC\) is congruent to \(\triangle PQR\). In \(\triangle ABC\), AB = 5 cm, \(\angle A = 80^\circ\), and \(\angle B = 40^\circ\). Which of the following options is correct?
+A: PQ = 5 cm and \(\angle P = 60^\circ\)
+B: QR = 5 cm and \(\angle R = 60^\circ\)
+C: QR = 5 cm and \(\angle Q = 60^\circ\)
+D: PQ = 5 cm and \(\angle R = 60^\circ\)
+solution:
+\(\angle C = 180^\circ - 80^\circ - 40^\circ = 60^\circ\).
+
+Under the correspondence \(A \leftrightarrow P\), \(B \leftrightarrow Q\), \(C \leftrightarrow R\): PQ = AB = 5 cm and \(\angle R = \angle C = 60^\circ\).
+
+Check the others: \(\angle P = 80^\circ\) and \(\angle Q = 40^\circ\), and QR = BC is not 5 cm (it is opposite the \(80^\circ\) angle, so longer than AB).
+
+=== 68
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: EASY
+answer: B
+stem:
+A circle with centre O has radius 15 cm. D is a point on the circle such that a 24 cm long chord AB is bisected by OD at point C. Find the length of CD (in cm).
+A: 3 cm
+B: 6 cm
+C: 9 cm
+D: 12 cm
+solution:
+OC is perpendicular to AB and AC \(= 12\) cm, so \(OC = \sqrt{15^2 - 12^2} = 9\) cm.
+
+CD \(= OD - OC = 15 - 9 = 6\) cm.
+
+Check: \(9^2 + 12^2 = 225 = 15^2\).
+
+=== 69
+chapter: Ratio, Proportion and Variation
+subtopic: Mixtures and Alligation
+difficulty: EASY
+answer: D
+stem:
+A milkman sells his milk at the cost price but mixes water to earn a 25% profit. What percentage of the final mixture is water?
+A: 25%
+B: 40%
+C: 50%
+D: 20%
+solution:
+For a 25% profit at cost price, every 100 units of milk are sold as 125 units of mixture, so 25 units are water.
+
+Water share \(= \frac{25}{125} = 20\%\).
+
+Check: 80 L milk + 20 L water sold at the milk price brings in 100 for a cost of 80, a profit of \(\frac{20}{80} = 25\%\).
+
+=== 70
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: B
+stem:
+Three circles are drawn on a flat surface. None of the circles touch or cross each other, and none of them are inside one another. What is the maximum number of common tangents (lines that touch the circles at just one point) that can be drawn for all three pairs of circles combined?
+A: 16
+B: 12
+C: 10
+D: 14
+solution:
+Two circles that lie outside each other without touching have 4 common tangents (2 direct, 2 transverse).
+
+Three circles form 3 pairs, so \(3 \times 4 = 12\).
+
+Check: touching externally would give only 3 per pair (9), and intersecting 2 per pair (6), so separate circles give the maximum, 12.
+
+=== 71
+chapter: Probability
+subtopic: Classical Probability
+difficulty: EASY
+answer: B
+figure: stem
+stem:
+Read the given histogram carefully which shows daily wages (in ₹) of workers along with the number of workers (frequency) in each class interval and answer the question that follows:
+
+Find the probability of selecting a worker whose wage lies in the modal class. (round to two decimal places)
+A: 0.14
+B: 0.22
+C: 0.31
+D: 0.43
+solution:
+The histogram reads: 150-160: 55, 160-170: 80, 170-180: 108, 180-190: 117, 190-200: 150, 200-210: 105, 210-220: 70. Total \(= 685\) workers.
+
+The modal class is 190-200 with 150 workers. Probability \(= \frac{150}{685} \approx 0.219 \approx 0.22\).
+
+Check: \(0.22 \times 685 = 150.7\), close to 150; 0.14, 0.31 and 0.43 would need about 96, 212 and 295 workers.
+
+=== 72
+chapter: Probability
+subtopic: Classical Probability
+difficulty: EASY
+answer: C
+figure: stem
+stem:
+Study the pie chart carefully that shows the percentage distribution of employees across different departments in an organization, namely Engineering, Sales, Marketing, HR, and Operations and answer the question that follows:
+
+If one employee is selected at random, what is the probability that the employee works in either HR or Operations?
+A: 0.50
+B: 0.18
+C: 0.25
+D: 0.36
+solution:
+The chart reads: Engineering 35%, Sales 25%, Marketing 15%, HR 10%, Operations 15%.
+
+P(HR or Operations) \(= 10\% + 15\% = 25\% = 0.25\).
+
+Check: the other three departments make \(35 + 25 + 15 = 75\%\), and \(1 - 0.75 = 0.25\).
+
+=== 73
+chapter: Data Interpretation
+subtopic: Pie Charts and Shares of a Total
+difficulty: MODERATE
+answer: C
+figure: stem
+stem:
+The pie chart shows the percentage distribution of different water sources used for irrigation in a region. Study the given pie chart carefully and answer the question that follows.
+
+If the total volume of water used from Canals is 14,000 litres more than the volume of water used from Tube Wells, calculate the approximate total combined volume of water used from Tanks and Rainwater Harvesting combined.
+A: 31,300 litres
+B: 36,220 litres
+C: 23,333 litres
+D: 26,233 litres
+solution:
+The chart reads: Canal 45%, Tube Well 30%, Tank 15%, Rainwater Harvesting 10%.
+
+Canal minus Tube Well \(= 15\%\) of the total \(= 14000\) litres.
+
+Tank + Rainwater \(= 25\%\) of the total \(= \frac{25}{15} \times 14000 = 23333.3 \approx 23,333\) litres.
+
+Check: total \(= \frac{14000}{0.15} = 93333.3\) litres, and \(0.25 \times 93333.3 = 23333.3\).
+
+=== 74
+chapter: Percentage, Profit and Loss
+subtopic: Percentage Word Problems
+difficulty: MODERATE
+answer: B
+stem:
+A commercial bakery faces a supply chain shock that increases the market price of organic flour by 25%. The bakery's management decides they can only absorb an absolute increase of 5% on their total procurement expenditure for this raw material. By what percentage must the bakery reduce its consumption volume of organic flour to stay within this strict budget constraint?
+A: 20%
+B: 16%
+C: 25%
+D: 10%
+solution:
+Expenditure = price \(\times\) consumption. New consumption \(= \frac{1.05}{1.25} = 0.84\) of the old.
+
+Reduction \(= 1 - 0.84 = 16\%\).
+
+Check: price 100 per kg for 100 kg costs 10000; new price 125 for 84 kg costs 10500, which is exactly 5% more.
+
+=== 75
+chapter: Linear Equations
+subtopic: Word Problems and Applications
+difficulty: MODERATE
+answer: B
+stem:
+Pranita is an animal-rights activist and houses certain number of dogs, cats and birds in her farm. The total number of heads of all these three species in the farm counts to 79. If the number of birds is 250% of the number of cats and the total number of legs of the three species in the farm (combined) is 236, what is the ratio of the number of cats, birds and dogs respectively?
+A: 20:50:9
+B: 16:40:23
+C: 12:60:7
+D: 11:55:13
+solution:
+Let cats \(= c\), birds \(= 2.5c\), dogs \(= d\).
+
+Heads: \(3.5c + d = 79\). Legs: \(4c + 2(2.5c) + 4d = 9c + 4d = 236\).
+
+From the first, \(4d = 316 - 14c\); so \(9c + 316 - 14c = 236\), giving \(c = 16\), birds \(= 40\), dogs \(= 23\).
+
+Ratio cats : birds : dogs \(= 16 : 40 : 23\).
+
+Check: heads \(16 + 40 + 23 = 79\); legs \(64 + 80 + 92 = 236\).
+
+=== 76
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Choose the correct option to complete the sentence in indirect speech.
+
+Ruhi says, “I don’t drink coffee.”
+
+Ruhi says that she ___ drink coffee.
+A: didn’t
+B: doesn’t
+C: hadn’t
+D: won’t
+solution:
+The reporting verb "says" is in the present tense, so the tense of the reported words does not change. "I don’t" becomes "she doesn’t" to agree with the third-person subject. "Didn’t" and "hadn’t" would be a backshift that a present reporting verb does not allow, and "won’t" changes the meaning to the future.
+
+=== 77
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: EASY
+answer: B
+stem:
+Choose the correct option to convert the following sentence into indirect speech.
+
+Popi said, "I’ve lived in India for a long time."
+
+Popi said that she ___ in India for a long time.
+A: has lived
+B: had lived
+C: lived
+D: was living
+solution:
+The reporting verb "said" is in the past, so the present perfect "have lived" shifts back to the past perfect "had lived". "Has lived" keeps the direct-speech tense, and "lived" and "was living" are not the backshift of the present perfect.
+
+=== 78
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: A
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+Traditional folk music
+P. reflecting historical narratives and local traditions
+Q. shaping the cultural identity of diverse communities
+R. while preserving indigenous languages and artistic expressions
+S. continues to evolve in response to contemporary influences,
+A: SPRQ
+B: QPRS
+C: PRSQ
+D: RPQS
+solution:
+The subject "Traditional folk music" needs its main verb next, and only S has one: "continues to evolve in response to contemporary influences,". The comma after S leads into the participle phrase P "reflecting historical narratives and local traditions", then R "while preserving indigenous languages and artistic expressions", and Q "shaping the cultural identity of diverse communities" closes the sentence: SPRQ. It is also the only option that puts S right after the subject.
+
+=== 79
+chapter: Spotting Errors
+subtopic: Articles, Adjectives and Comparison
+difficulty: EASY
+answer: A
+stem:
+Identify the error in the sentence.
+
+She is a honest leader with integrity.
+A: a
+B: leader
+C: integrity
+D: honest
+solution:
+The "h" in "honest" is silent, so the word begins with a vowel sound and takes "an": "She is an honest leader with integrity." The error is the article "a".
+
+=== 80
+chapter: Idioms and Phrases
+subtopic: Idioms: Trouble and Success
+difficulty: EASY
+answer: A
+stem:
+What does the idiom "Rise like a phoenix" mean?
+A: To recover and become successful after a setback
+B: To disappear without a trace
+C: To remain in the same place without progress
+D: To lose everything permanently
+solution:
+The phoenix of legend is reborn from its own ashes, so to rise like a phoenix is to recover and succeed again after a failure or disaster. B, C and D describe vanishing, standing still and permanent loss, the opposite of a comeback.
+
+=== 81
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: MODERATE
+answer: A
+stem:
+Fill in the blank with the appropriate tense.
+
+Were the data _________ earlier, corrective measures could have been implemented.
+A: analyzed thoroughly
+B: had analyzed thoroughly
+C: were analyzed thoroughly
+D: analyze thoroughly
+solution:
+"Were the data ... earlier" is an inverted conditional ("If the data were analyzed thoroughly earlier"). The auxiliary "were" is already in place, so the blank needs only the past participle: "Were the data analyzed thoroughly earlier". C repeats "were", B makes the data the doers ("had analyzed"), and D uses the base form, which cannot follow "were".
+
+=== 82
+chapter: Idioms and Phrases
+subtopic: Idioms: Feelings and States of Mind
+difficulty: EASY
+answer: A
+stem:
+What does the idiom "to smell a rat" mean?
+A: To suspect something is wrong
+B: To have a keen sense of smell
+C: To admire someone’s intelligence
+D: To clean up a messy situation
+solution:
+To smell a rat is to sense that something is wrong or that someone is being deceitful. B takes the words literally; C and D are unrelated.
+
+=== 83
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: B
+stem:
+Choose the most appropriate homonym to fill in the blank.
+
+A lovely maiden sat by the stream, weaving tiny wildflowers into her long ______.
+A: brayed
+B: braid
+C: bread
+D: bred
+solution:
+A braid is a length of hair woven into a plait, and flowers are woven into it. "Brayed" (the cry of a donkey) sounds the same but means something else; "bread" and "bred" do not fit the sentence.
+
+=== 84
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: B
+stem:
+Fill in the blank with the correctly spelt word.
+
+The environmental impact of the project was assessed using _________ models.
+A: stocastic
+B: stochastic
+C: stocchastic
+D: stochhastic
+solution:
+The correct spelling is "stochastic" (s-t-o-c-h-a-s-t-i-c), meaning involving random variables. A drops the h, C doubles the c and D doubles the h.
+
+=== 85
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: C
+stem:
+Select the most appropriate antonym of the given word. **Magnanimous**
+A: Noble
+B: Forgiving
+C: Petty
+D: Generous
+solution:
+Magnanimous means generous and forgiving, especially towards a rival or someone weaker. Its opposite is petty, small-minded and mean. Noble, forgiving and generous are close to its meaning.
+
+=== 86
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: A
+stem:
+Spot the **correct spelling** of a phase-change term for absorbing moisture from air.
+A: Deliquescence
+B: Deliquesence
+C: Deliquessence
+D: Deliquescense
+solution:
+The correct spelling is "deliquescence" (d-e-l-i-q-u-e-s-c-e-n-c-e), from "deliquesce", the process by which a solid absorbs moisture from the air and dissolves in it. B drops the c of "sc", C writes "ss" for "sc", and D ends in "-ense".
+
+=== 87
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: MODERATE
+answer: A
+stem:
+Identify the **misspelt** word.
+A: Reprihensible
+B: Idiosyncratic
+C: Obstreperous
+D: Lamentable
+solution:
+The correct spelling is "reprehensible" (r-e-p-r-e-h-e-n-s-i-b-l-e), from "reprehend". "Idiosyncratic", "obstreperous" and "lamentable" are spelt correctly.
+
+=== 88
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: A
+stem:
+Choose the correct **one-word substitution** for: ‘A person who hates mankind’.
+A: Misanthrope
+B: Pessimist
+C: Skeptic
+D: Misogynist
+solution:
+A misanthrope (Greek "misein", to hate, and "anthropos", man) hates or distrusts humankind. A pessimist expects the worst, a skeptic doubts, and a misogynist hates women in particular.
+
+=== 89
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: MODERATE
+answer: B
+stem:
+Choose the correct **one-word substitute** for: 'The invention or use of new words or expressions.'
+A: Neology
+B: Neologism
+C: Coinage
+D: Jargon
+solution:
+Neologism is the standard one-word substitute for the coining or use of new words, and also for such a new word itself. Neology is a rarer word with the same sense, and coinage is the general word for inventing a word; neither is the usual answer for this definition. Jargon is the special vocabulary of a profession, not new words.
+
+=== 90
+chapter: Spotting Errors
+subtopic: Agreement and Pronouns
+difficulty: MODERATE
+answer: D
+stem:
+**Find the part of the sentence that contains an error:**
+The economic indicators, though initially showing signs of recovery, (1)/ were eventually deemed insufficiently compelling (2)/ to warrant an upward revision of interest rates (3)/ by most analysts who had doubted its trajectory. (4)
+A: (1)
+B: (2)
+C: (3)
+D: (4)
+solution:
+The pronoun refers to "the economic indicators", which is plural, so it must be "their trajectory", not "its trajectory". Parts (1) to (3) are correct: "were" agrees with the plural subject.
+
+=== 91
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: MODERATE
+answer: C
+flawed: yes
+note: "Motet" has one meaning only (a choral composition); it has no legal sense, so no option truly uses a homonym. C is the only option where the word is not the musical piece, apparently a confusion with "motion" (a legal application filed in court), so it is the intended answer.
+notice: "Motet" has only one meaning, so no option truly uses a homonym. The answer shown follows SSC's answer key.
+stem:
+**Select the sentence containing the homonym of the highlighted word:**
+The choir sang a **motet** written for Advent.
+A: The motet featured complex polyphonic layering.
+B: The musicologist analyzed a 14th-century motet.
+C: The legal clerk filed a motet to the high court.
+D: The cathedral’s motet was accompanied by lute.
+solution:
+In the given sentence a motet is a short sacred choral composition. A, B and D use the word in the same musical sense. Only C uses it in a different sense, a document filed in court, so C is the option meant to show the word with another meaning. (No dictionary gives "motet" a legal sense; the word for that is "motion".)
+
+=== 92
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: B
+flawed: yes
+note: The highlighted part is "for stealing", but every option begins with "accused" and none contains "stealing", so no option can literally replace the highlighted words. The question clearly tests the preposition after "accused", and B ("accused of") is the intended answer.
+notice: No option replaces the highlighted words exactly, since every option begins with "accused". The answer shown follows SSC's answer key.
+stem:
+Choose the most suitable option to replace the highlighted part of the sentence:
+He was accused ***for stealing*** money.
+A: accused to
+B: accused of
+C: accused about
+D: accused by
+solution:
+"Accuse" takes the preposition "of" for the charge: "He was accused of stealing money." "Accused by" names the accuser, and "accused to" and "accused about" are not used.
+
+=== 93
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: EASY
+answer: A
+stem:
+Choose the most suitable option to replace the highlighted part of the sentence:
+They reached the station ***in time to catch the train.***
+A: just in time to catch the train
+B: at the time to catch the train
+C: on time for catching the train
+D: timely to catch the train
+solution:
+"In time" means early enough, and "just in time" stresses that they were barely early enough: "They reached the station just in time to catch the train." "At the time" refers to a particular moment, "on time" means punctual (and "for catching" is awkward), and "timely" is an adjective that cannot be used this way.
+
+=== 94
+chapter: Grammar
+subtopic: Direct and Indirect Speech
+difficulty: MODERATE
+answer: B
+stem:
+**A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.**
+The neurologist speculated that the patient might have regained partial synaptic plasticity had the therapy commenced earlier.
+A: The neurologist speculated, "The patient might regain partial synaptic plasticity if therapy commenced earlier."
+B: The neurologist speculated, "Had the therapy commenced earlier, the patient might have regained partial synaptic plasticity."
+C: The neurologist speculated, "If therapy was commenced earlier, plasticity might regain."
+D: The neurologist speculated, "If therapy had commenced earlier, the patient might regain synaptic plasticity."
+solution:
+The reported sentence is a third conditional about the past ("might have regained ... had the therapy commenced earlier"). A third conditional does not change between direct and indirect speech, so the direct form keeps "had the therapy commenced" and "might have regained", and keeps "partial": option B. A and C turn it into a second conditional about the present, C and D drop words, and D mixes "had commenced" with "might regain".
+
+=== 95
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: D
+stem:
+**Rearrange the following sentences to form a meaningful passage:**
+1. Augmented reality (AR) enhances user interaction by overlaying digital elements onto the physical world. 2. It has applications in gaming, education, and training. 3. AR uses devices like smartphones and AR glasses to deliver experiences. 4. However, widespread adoption is limited due to the cost of AR hardware.
+A: 2-4-1-3
+B: 3-2-1-4
+C: 4-1-3-2
+D: 1-3-2-4
+solution:
+Sentence 1 introduces augmented reality in full, "Augmented reality (AR)", so it opens. Sentence 3 explains how AR delivers experiences, and 2 ("It has applications ...") lists where it is used. Sentence 4, beginning "However", gives the limitation and closes the passage: 1-3-2-4. Options A, B and C start with a sentence that uses "It", "AR" or "However" before AR has been introduced.
+
+=== 96
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: EASY
+answer: C
+context:
+The spread of misinformation in the digital age has made critical thinking more (1)_____ than ever before. Without the ability to (2)_____ facts from falsehoods, citizens cannot make informed decisions about public affairs or hold their elected representatives accountable. Political leaders who rely on emotional (3)_____ rather than rational argument may succeed in the short term, but they gradually erode the quality of public discourse and weaken democratic institutions. Educational systems must therefore (4)_____ analytical skills in students from the earliest stages of their schooling. A democracy deprived of critical thinkers becomes progressively (5)_____ to manipulation and division, ultimately threatening the very foundations of free and fair governance.
+stem:
+(1)
+A: Optional
+B: Trivial
+C: Imperative
+D: Redundant
+solution:
+Because misinformation is spreading, critical thinking has become more necessary than ever: "more imperative than ever before". Optional, trivial and redundant all say it matters less, which contradicts the rest of the passage.
+
+=== 97
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: EASY
+answer: A
+context_from: 96
+stem:
+(2)
+A: Discern
+B: Conceal
+C: Embellish
+D: Dismiss
+solution:
+"Discern facts from falsehoods" means to tell them apart, which is what citizens need to make informed decisions. Conceal, embellish and dismiss do not take "from" in this sense and give the wrong meaning.
+
+=== 98
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: EASY
+answer: D
+context_from: 96
+stem:
+(3)
+A: Empathy
+B: Guidance
+C: Restraint
+D: Rhetoric
+solution:
+The blank is contrasted with "rational argument", and both describe how leaders persuade. "Emotional rhetoric" is persuasive language that appeals to feeling rather than reason, and it erodes public discourse. Empathy, guidance and restraint would not harm discourse.
+
+=== 99
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: EASY
+answer: B
+context_from: 96
+stem:
+(4)
+A: Suppress
+B: Cultivate
+C: Simplify
+D: Eliminate
+solution:
+Since critical thinking is needed, schools must develop analytical skills: "cultivate analytical skills in students". Suppress and eliminate say the opposite, and "simplify analytical skills" makes no sense here.
+
+=== 100
+chapter: Cloze Test
+subtopic: Word Partners and the Precise Word
+difficulty: EASY
+answer: C
+context_from: 96
+stem:
+(5)
+A: Immune
+B: Indifferent
+C: Vulnerable
+D: Resilient
+solution:
+A democracy without critical thinkers is easily manipulated, and the sentence ends by "threatening the very foundations" of governance, so it becomes "vulnerable to manipulation". Immune and resilient say the opposite, and "indifferent to manipulation" does not fit the threat described.
+

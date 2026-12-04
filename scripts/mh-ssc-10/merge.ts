@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { DATA, questionsJsonPath, requirePaper } from "./config";
-import { answerStyleIssues, type PaperQuestion } from "./lib";
+import { answerStyleIssues, languageIssues, mergeGateRows, type PaperQuestion } from "./lib";
 
 function main() {
   const id = process.argv[2];
@@ -51,11 +51,23 @@ function main() {
 
   // The brief's "Model answers" format, enforced for papers authored under it.
   // Refuse rather than write: a merged file is what commit.ts ships.
+  // A language paper is merged BEFORE its answers exist (a second lane writes
+  // them; join-answers.ts folds them in through this same gate), so there only
+  // rows that already carry an answer are checked here.
   if (paper.answerStyle === "board") {
-    const issues = all.flatMap(answerStyleIssues);
+    const issues = mergeGateRows(paper, all).flatMap(answerStyleIssues);
     if (issues.length) {
       for (const f of issues) console.error(`  ${f.ref}: ${f.reason}${f.quote ? `  [${f.quote}]` : ""}`);
       throw new Error(`${issues.length} model answer(s) break the board-answer format; nothing written`);
+    }
+  }
+
+  // A paper printed in Marathi only (the Marathi language paper) must stay Marathi.
+  if (paper.language === "mr") {
+    const issues = all.flatMap(languageIssues);
+    if (issues.length) {
+      for (const f of issues) console.error(`  ${f.ref}: ${f.field} is mostly Latin letters (Devanagari ${Math.round(f.share * 100)}%)`);
+      throw new Error(`${issues.length} field(s) are not Marathi on a Marathi-only paper; nothing written`);
     }
   }
 

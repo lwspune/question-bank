@@ -44,17 +44,27 @@ describe.skipIf(!HAS_ENV)("homework progress", () => {
     client = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
     await mustSignIn("homework progress student", client, { email: EMAIL, password: PASSWORD });
 
+    // Oldest first, so the seeded rows come before any question another test file
+    // inserts while this one runs; and any exam + subject with two rows will do.
+    // Unordered and keyed on the first row alone, a parallel file's fresh fixture
+    // could come first with no partner and fail the whole file (2026-12-02).
     const { data: seed, error } = await admin
       .from("questions")
       .select("*")
       .eq("visibility", "PUBLIC")
       .eq("question_format", "mcq")
-      .limit(50);
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true })
+      .limit(200);
     if (error) throw new Error(`seed: ${error.message}`);
-    const rows = (seed ?? []) as Record<string, unknown>[];
-    const first = rows[0];
-    const same = rows.filter((r) => r.exam_id === first.exam_id && r.subject_id === first.subject_id);
-    if (same.length < 2) throw new Error("need 2 PUBLIC MCQs of one exam and subject in the test project");
+    const groups = new Map<string, Record<string, unknown>[]>();
+    for (const r of (seed ?? []) as Record<string, unknown>[]) {
+      const key = `${r.exam_id}|${r.subject_id}`;
+      groups.set(key, [...(groups.get(key) ?? []), r]);
+    }
+    const same = [...groups.values()].find((g) => g.length >= 2);
+    if (!same) throw new Error("need 2 PUBLIC MCQs of one exam and subject in the test project");
+    const first = same[0];
     mcqA = same[0].id as string;
     mcqB = same[1].id as string;
 

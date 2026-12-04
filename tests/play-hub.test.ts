@@ -23,9 +23,11 @@ describe("PLAY_SUBJECTS: the subjects on the /play ring", () => {
     for (const h of hrefs) expect(h).toMatch(/^\/play\/[a-z-]+$/);
   });
 
-  it("has six subjects, and Word Builder is gone", () => {
-    expect(PLAY_SUBJECTS.map((s) => s.key)).toEqual(["maths", "english", "physics", "chemistry", "history", "geography"]);
-    expect(PLAY_SUBJECTS.flatMap((s) => s.games.map((g) => g.href))).not.toContain("/play/word-builder");
+  it("has five subjects; Word Builder, Daily Word and Timeline are gone (2026-12-03: the least played)", () => {
+    expect(PLAY_SUBJECTS.map((s) => s.key)).toEqual(["maths", "english", "physics", "chemistry", "geography"]);
+    const hrefs = PLAY_SUBJECTS.flatMap((s) => s.games.map((g) => g.href));
+    for (const gone of ["/play/word-builder", "/play/daily-word", "/play/timeline"]) expect(hrefs).not.toContain(gone);
+    expect(PLAY_SUBJECTS.flatMap((s) => s.games.map((g) => g.key))).toEqual(["number_rain", "word_groups", "launch", "element_hunt", "pin_it"]);
   });
 
   it("subjectIndex finds a subject and falls back to the first", () => {

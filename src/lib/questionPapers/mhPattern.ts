@@ -60,19 +60,24 @@ export type MhPaperMeta = {
 /**
  * "Q. 31(ii)" → ["31", "ii"]; "Q1(A)(i)" → ["1", "A", "i"]; "Q.1.i" (HSC
  * Chemistry's transcription) → ["1", "i"]; null if unreadable.
+ *
+ * The SSC Marathi language paper letters its groups in Devanagari ("Q1(अ)(1)")
+ * and keeps each side of a printed choice as its own row, "Q2(आ) पर्याय 1":
+ * that alternative is the last token, "पर्याय 1".
  */
 export function parseRef(ref: string): string[] | null {
   const dotted = /^Q\.?\s*(\d+)((?:\.[A-Za-z0-9]+)+)$/.exec(ref.trim());
   if (dotted) return [dotted[1], ...dotted[2].split(".").filter(Boolean)];
-  const m = /^Q\.?\s*(\d+)\.?\s*((?:\(\s*[A-Za-z0-9]+\s*\)\s*)*)$/.exec(ref.trim());
+  const m = /^Q\.?\s*(\d+)\.?\s*((?:\(\s*[A-Za-z0-9ऀ-ॿ]+\s*\)\s*)*)(पर्याय\s*\d+)?$/.exec(ref.trim());
   if (!m) return null;
-  const subs = [...m[2].matchAll(/\(\s*([A-Za-z0-9]+)\s*\)/g)].map((x) => x[1]);
-  return [m[1], ...subs];
+  const subs = [...m[2].matchAll(/\(\s*([A-Za-z0-9ऀ-ॿ]+)\s*\)/g)].map((x) => x[1]);
+  const alternative = m[3] ? [m[3].replace(/\s+/g, " ")] : [];
+  return [m[1], ...subs, ...alternative];
 }
 
-/** ["2", "A", "1"] → "2 (A) (1)", as the paper prints it. */
+/** ["2", "A", "1"] → "2 (A) (1)", as the paper prints it; an alternative ("पर्याय 1") unbracketed. */
 export function printedNumber(tokens: string[]): string {
-  return [tokens[0], ...tokens.slice(1).map((t) => `(${t})`)].join(" ");
+  return [tokens[0], ...tokens.slice(1).map((t) => (t.includes(" ") ? t : `(${t})`))].join(" ");
 }
 
 function marksWord(n: number): string {

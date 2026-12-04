@@ -1,0 +1,1726 @@
+SSC CGL 2026 Tier I, 6 October 2026, Shift 2. Read from SSC's challenge-module
+sheet as Prepp prints it; answers and solutions are our own, derived before the key was compared
+(scripts/ssc-cgl/build.ts). Format: scripts/ssc-cgl/lib.ts.
+
+=== 1
+chapter: Analogy
+subtopic: Number Analogy
+difficulty: EASY
+answer: B
+stem:
+Find the missing number: **36 : 108 :: 49 : ?**
+A: 145
+B: 147
+C: 141
+D: 146
+solution:
+\(36 \times 3 = 108\), so the second number is three times the first.
+
+\(49 \times 3 = 147\).
+
+=== 2
+chapter: Arithmetic Reasoning
+subtopic: Ratio and Mixtures
+difficulty: EASY
+answer: D
+stem:
+A bag contains coins of Rs. 1, Rs. 2 and Rs. 5 in the ratio 5:3:2. If the total money is Rs. 420, find the number of Rs. 2 coins.
+A: 36
+B: 28
+C: 24
+D: 60
+solution:
+Let the numbers of coins be 5k, 3k and 2k. Their value is \(5k \times 1 + 3k \times 2 + 2k \times 5 = 21k\).
+
+\(21k = 420\), so \(k = 20\).
+
+Number of Rs. 2 coins = \(3k = 60\).
+
+Check: 100 coins of Rs. 1 (Rs. 100) + 60 of Rs. 2 (Rs. 120) + 40 of Rs. 5 (Rs. 200) = Rs. 420.
+
+=== 3
+chapter: Syllogism
+subtopic: Two-Statement Syllogism
+difficulty: EASY
+answer: A
+stem:
+Read the following statement carefully and identify the conclusion that follows.
+
+Statement:
+Some flowers are red. All red things are attractive.
+
+**Conclusions:**
+I. Some flowers are attractive.
+II. All flowers are attractive.
+A: Only I follows
+B: Only II follows
+C: Both I and II follow
+D: Neither I nor II follows
+solution:
+Some flowers are red, and every red thing is attractive, so those red flowers are attractive: some flowers are attractive. I follows.
+
+Flowers that are not red may or may not be attractive, so "All flowers are attractive" does not follow.
+
+=== 4
+chapter: Series
+subtopic: Multiplication Series
+difficulty: EASY
+answer: D
+stem:
+What is the next number in the series?
+7, 21, 63, ___
+A: 183
+B: 190
+C: 201
+D: 189
+solution:
+Each term is three times the previous one: \(7 \times 3 = 21\), \(21 \times 3 = 63\), \(63 \times 3 = 189\).
+
+=== 5
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: MODERATE
+answer: A
+stem:
+'A # B' means 'A is the brother of B'.
+'A @ B' means 'A is the father of B'.
+'A & B' means 'A is the sister of B'.
+'A % B' means 'A is the daughter of B'.
+If 'T @ M & F # R & G % K', then how is K related to R?
+A: Mother
+B: Father-in-law
+C: Brother-in-law
+D: Grandmother
+solution:
+T @ M: T is the father of M. M & F: M is the sister of F. F # R: F is the brother of R. R & G: R is the sister of G. So M, F, R and G are siblings and T is their father.
+
+G % K: G is the daughter of K, so K is a parent of G and so of R.
+
+The father is T, so K is the mother of R.
+
+=== 6
+chapter: Mathematical Operations
+subtopic: Symbol Substitution
+difficulty: EASY
+answer: D
+stem:
+If '+' means '\(\times\)', '-' means '+', '\(\times\)' means '\(\div\)', and '\(\div\)' means '-', then \(6 + 3 - 2 \times 2\) = ?
+A: 15
+B: 20
+C: 12
+D: 19
+solution:
+After replacing the signs: \(6 \times 3 + 2 \div 2\).
+
+\(= 18 + 1 = 19\).
+
+=== 7
+chapter: Coding-Decoding
+subtopic: Position Values and Sums
+difficulty: EASY
+answer: A
+stem:
+If "HOUSE" is coded as 8-15-21-19-5, how will "SHOE" be coded?
+A: 19-8-15-5
+B: 19-8-5-15
+C: 8-19-15-5
+D: 8-15-19-5
+solution:
+Each letter is written as its place in the alphabet: H = 8, O = 15, U = 21, S = 19, E = 5.
+
+SHOE: S = 19, H = 8, O = 15, E = 5, giving 19-8-15-5.
+
+=== 8
+chapter: Coding-Decoding
+subtopic: Reversal and Opposite Letters
+difficulty: EASY
+answer: A
+stem:
+In a certain code language, "APPLE" is represented as "ELPPA." What does "MANGO" look like in that code?
+A: OGNAM
+B: ONMAG
+C: MANGOG
+D: OGAMN
+solution:
+The word is written backwards: APPLE becomes ELPPA.
+
+MANGO backwards is OGNAM.
+
+=== 9
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+**Which of the following alternatives matches the given address exactly?**
+Mr. R. Khanna
+Flat No. 1204, Silver Crest Towers, 11th Floor, Sector 62
+Noida, Uttar Pradesh - 201309
+
+**Alternatives:**
+A) Mr. R. Khanna, Flat No. 1204, Silver Crest Towers, 11th Floor, Sector 62, Noida, Uttar Pradesh - 201309
+B) Mr. R. Khanna, Flat No. 1204, Silver Crest Towers, 11th Floor, Sector 64, Noida, Uttar Pradesh - 201309
+C) Mr. R. Khanna, Flat No. 1204, Silver Crest Towers, 11th Floor, Sector 62, Noida, Uttar Pradesh - 201309
+D) Mr. R. Khanna, Flat No. 1204, Silver Crest Towers, 12th Floor, Sector 62, Noida, Uttar Pradesh - 201309
+E) Mr. R. Khanna, Flat No. 1204, Silver Crest Towers, 11th Floor, Sector 26, Noida, Uttar Pradesh - 201309
+F) Mr. R. Khanna, Flat No. 1204, Silver Crest Towers, 11th Floor, Sector 62, Noida, Uttar Pradesh - 201390
+A: A and C
+B: C and E
+C: A and F
+D: D and B
+solution:
+Alternatives A and C match the address in every part.
+
+B has Sector 64, D has the 12th Floor, E has Sector 26 and F has the pin code 201390, so each of them differs.
+
+=== 10
+chapter: Coding-Decoding
+subtopic: Reversal and Opposite Letters
+difficulty: MODERATE
+answer: B
+stem:
+In a certain code language, "COMPUTATION" is written as "OOITATUPMOD". How will "RECOGNITION" be written?
+A: OIOTINGCOES
+B: OOITINGOCES
+C: NOIITNGCOER
+D: NOTIINCGOER
+solution:
+COMPUTATION written backwards is NOITATUPMOC. In the code, its first letter N moves one place forward to O and its last letter C moves one place forward to D; the middle stays: OOITATUPMOD.
+
+RECOGNITION backwards is NOITINGOCER. First letter N to O, last letter R to S: OOITINGOCES.
+
+=== 11
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: MODERATE
+answer: D
+stem:
+Choose the option that perfectly matches the given address.
+
+Original Address:
+Flat No. \(\Omega\)–17/BRésidence d’Élite, Tower–XIVSt. Michael’s Crescent, Sector–09Navi Mumbai, Maharashtra 400706India | Asia
+A: Flat No. \(\Omega\)–17/BRésidence d'Elite, Tower–XIVSt. Michael’s Crescent, Sector–09Navi Mumbai, Maharashtra 400706India | Asia
+B: Flat No. \(\Omega\)–17-BRésidence d’Élite, Tower–XIVSt. Michael’s Crescent, Sector–09Navi Mumbai, Maharashtra 400706India | Asia
+C: Flat No. \(\Omega\)–17/BRésidence d’Élite, Tower–XIVSt. Michael’s Crescent, Sector–09Navi Mumbai, Maharashtra 400760India | Asia
+D: Flat No. \(\Omega\)–17/BRésidence d’Élite, Tower–XIVSt. Michael’s Crescent, Sector–09Navi Mumbai, Maharashtra 400706India | Asia
+solution:
+Option D matches the original in every character.
+
+A writes "d'Elite" (a plain E without the accent and a straight apostrophe) instead of "d’Élite", B writes "17-B" instead of "17/B", and C has the pin code 400760 instead of 400706.
+
+=== 12
+chapter: Blood Relations
+subtopic: Coded Relations
+difficulty: EASY
+answer: A
+stem:
+If 'A \$ B' means 'A is the brother of B', 'A # B' means 'A is the mother of B', and 'A * B' means 'A is the daughter of B', which of the following options means 'M is the maternal uncle of N'?
+A: M \$ O # N
+B: M \$ O * N
+C: M # O \$ N
+D: M * O \$ N
+solution:
+A maternal uncle is the mother's brother.
+
+M \$ O # N: M is the brother of O, and O is the mother of N. So M is the brother of N's mother, the maternal uncle of N.
+
+B makes O the daughter of N, C makes M the mother of O, and D makes M a daughter, so none of them fits.
+
+=== 13
+chapter: Alphabet and Number Tests
+subtopic: Arranging Letters and Digits
+difficulty: EASY
+answer: D
+stem:
+A batch of roll number follows the pattern [Even Number]-[Odd Number]-[Even Number] for the first three digits. Identify the invalid roll number.
+A: 694-11-22
+B: 472-99-05
+C: 258-44-11
+D: 386-55-10
+solution:
+Check the first three digits as even, odd, even:
+
+694: 6 even, 9 odd, 4 even. Valid.
+
+472: 4 even, 7 odd, 2 even. Valid.
+
+258: 2 even, 5 odd, 8 even. Valid.
+
+386: 3 is odd, so the first digit breaks the pattern. 386-55-10 is invalid.
+
+=== 14
+chapter: Series
+subtopic: Letter Clusters
+difficulty: EASY
+answer: A
+stem:
+Study the pattern in the given series and find the next set of letters in the series.
+DHI, HGM, LFQ, ?
+A: PEU
+B: PDU
+C: PEV
+D: PET
+solution:
+First letters: D, H, L, P (each +4).
+
+Second letters: H, G, F, E (each -1).
+
+Third letters: I, M, Q, U (each +4).
+
+The next set is PEU.
+
+=== 15
+chapter: Missing Number
+subtopic: Missing Number in Grids
+difficulty: MODERATE
+answer: C
+blind: B
+note: two rules fit the full rows: ours (third minus middle = 14) gives 22; SSC's key reads the middle as (first minus third) written twice (3 -> 33, 4 -> 44, 3 -> 33). The bank carries SSC's answer
+stem:
+In the following question, a matrix of numbers is given. These numbers follow a certain pattern either row-wise or column-wise. Identify this pattern and choose the missing number accordingly.
+
+| 50 | 33 | 47 |
+|---|---|---|
+| 62 | 44 | 58 |
+| 39 | ? | 36 |
+A: 11
+B: 22
+C: 33
+D: 44
+solution:
+In each row, subtract the third number from the first and write the difference twice to get the middle number: \(50 - 47 = 3\), giving 33; \(62 - 58 = 4\), giving 44.
+
+Third row: \(39 - 36 = 3\), giving 33.
+
+=== 16
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Your superior, a highly demanding director, drops a massive, unvetted data analysis task on your desk at 5:30 PM, demanding the final report by 9:00 AM tomorrow. You already have a critical, pre-scheduled medical appointment for your dependent parent at 7:00 PM tonight. Which response represents the most emotionally intelligent negotiation?
+A: Accept the task silently, cancel your parent’s medical appointment, and stay up all night to finish it to prove your absolute loyalty.
+B: Refuse the task flatly on the spot, telling the director that expecting work outside office hours is toxic and violates your work-life balance.
+C: Acknowledge the urgency and propose a staggered timeline to complete data organisation overnight and share final insights by the next morning.
+D: Take the file, leave at 5:45 PM for your appointment, and email at midnight explaining it couldn’t be done due to a family emergency.
+solution:
+An emotionally intelligent negotiation respects the director's urgency and your own commitment. Acknowledging the urgency and proposing a staggered timeline does both: the work moves forward and there is room for the appointment.
+
+Silently cancelling a parent's medical care (A) ignores your own obligations, a flat refusal (B) is confrontational, and leaving without a word and excusing yourself at midnight (D) is evasive.
+
+=== 17
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: B
+stem:
+You are a branch manager. Worker Kiran is a single parent whose child is undergoing long-term medical treatments. Out of sympathy, you have overlooked Kiran's chronic lateness for four months. However, the rest of the team has now started complaining because they have to stay late every evening to finish Kiran's pending customer queries. How do you resolve this situation emotionally intelligently?
+A: Tell the complaining team members that they lack empathy and must continue to cover Kiran's shift out of human decency.
+B: Privately meet Kiran, acknowledge their stress, note the team impact, and adjust their shift or reassign to a non-live role.
+C: Give Kiran an immediate formal warning that family issues do not excuse missed office hours.
+D: Quietly handle Kiran's leftover work yourself every evening to keep everyone happy.
+solution:
+The answer must be fair to both Kiran and the team. Meeting Kiran privately, acknowledging the stress, naming the impact on the team and changing the shift or role solves the problem for everyone.
+
+Blaming the team (A) ignores their fair complaint, a formal warning (C) ignores Kiran's situation, and doing the work yourself (D) hides the problem without fixing it.
+
+=== 18
+chapter: Alphabet and Number Tests
+subtopic: Address and Data Matching
+difficulty: EASY
+answer: A
+stem:
+**Choose the option which is exactly similar to:** Prof. V. K. Malhotra, Dept. of Economics, DU, Delhi-110007
+A: Prof. V. K. Malhotra, Dept. of Economics, DU, Delhi-110007
+B: Prof. V K. Malhotra, Dept. of Economics, DU, Delhi-110007
+C: Prof V. K. Malhotra, Dept. of Economics, DU, Delhi-110007
+D: Prof. V. K. Malhotra, Dept. of Economics, UD, Delhi-110007
+solution:
+Option A matches exactly.
+
+B drops the full stop after V, C drops the full stop after Prof, and D writes UD instead of DU.
+
+=== 19
+chapter: Analogy
+subtopic: Letter Analogy
+difficulty: EASY
+answer: C
+stem:
+What should come in place of the question mark (?) in the following analogy?
+
+KMO : QSU :: EGI : ?
+A: KNO
+B: LNP
+C: KMO
+D: JLM
+solution:
+Each letter moves six places forward: K to Q, M to S, O to U.
+
+EGI: E to K, G to M, I to O, giving KMO.
+
+=== 20
+chapter: Mathematical Operations
+subtopic: Interchanging Signs and Numbers
+difficulty: EASY
+answer: B
+stem:
+**Interchange the indicated signs and solve to find the result for both equations (I) and (II) respectively.**
+**Interchange signs:** - and +
+I. \(64 \div 8 - 4 \times 2 + 10\)
+II. \(48 \times 2 \div 8 + 16 - 4\)
+A: 8 and 2
+B: 6 and 0
+C: 6 and 4
+D: 10 and 0
+solution:
+I becomes \(64 \div 8 + 4 \times 2 - 10 = 8 + 8 - 10 = 6\).
+
+II becomes \(48 \times 2 \div 8 - 16 + 4 = 12 - 16 + 4 = 0\).
+
+So the results are 6 and 0.
+
+=== 21
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: C
+stem:
+**Read the given conditions carefully and determine the appropriate outcome for the case provided. If any exception applies, identify the authority to whom the case should be referred.**
+**Criteria for Advanced Research Grant Allocation:**
+(i) Must have published 3+ papers.
+(ii) Must be currently enrolled in a PhD program.
+**Exceptions:**
+**Exception (A):** If the candidate has published 5+ papers but is not enrolled in a PhD, refer the case to the Grant Committee.
+**Exception (B):** If the candidate meets criteria (i) and (ii) but has a project scope exceeding the budget limit, refer the case to the Finance Oversight Board.
+**Case:** The candidate has published 6 papers and is not enrolled in a PhD program.
+A: Grant to be approved
+B: Grant application to be rejected
+C: Case to be referred to the Grant Committee
+D: Case to be referred to the Finance Oversight Board
+solution:
+The candidate meets (i) with 6 papers but fails (ii), not being enrolled in a PhD.
+
+Exception (A) covers exactly this: 5 or more papers and not enrolled. So the case goes to the Grant Committee.
+
+=== 22
+chapter: Statement-Based Reasoning
+subtopic: Cause, Effect and Courses of Action
+difficulty: EASY
+answer: C
+stem:
+Your company has a policy prohibiting the use of office resources for personal projects. You have a small, urgent personal task that would take 10 minutes and requires a company printer. What do you do?
+A: Use the printer quickly, as it is a minor task.
+B: Ask for special permission from your manager for this one time.
+C: Seek an alternative solution outside the office to comply with policy.
+D: Use the printer but pay the company for the paper and ink used.
+solution:
+The policy forbids office resources for personal work, so the right course is to get the task done elsewhere and stay within the policy.
+
+Using the printer anyway (A, D) breaks the policy however small the task or whatever is paid back, and asking the manager to set the policy aside for a personal errand (B) seeks an exception the policy does not allow.
+
+=== 23
+chapter: Statement-Based Reasoning
+subtopic: Statement and Conclusions
+difficulty: EASY
+answer: A
+stem:
+Read the statement carefully and assume it to be true. Then examine the two conclusions given below it and decide which conclusion(s), if any, logically follow from the statement.
+**Statement:**
+After analysing customer feedback, a smartphone manufacturer decided to extend software support for its premium devices from three years to five years.
+**Conclusions:**
+I. The manufacturer believes longer software support may increase customer satisfaction.
+II. All customers purchase smartphones primarily because of software support duration.
+A: Only conclusion I follows
+B: Only conclusion II follows
+C: Neither conclusion I nor conclusion II follows
+D: Both conclusions I and II follow
+solution:
+The decision followed customer feedback, so the manufacturer expects longer support to please customers. I follows.
+
+II is a sweeping claim about all customers and their main reason for buying; nothing in the statement supports it.
+
+=== 24
+chapter: Statement-Based Reasoning
+subtopic: Statement and Assumptions
+difficulty: EASY
+answer: B
+stem:
+Read the given statement carefully and the following assumptions based on it. Decide which of the assumptions are implicit in the statement.
+**Statement:**
+To reduce traffic congestion during peak hours, the municipal corporation should introduce a congestion charge on all private vehicles entering the city centre.
+**Assumptions:**
+I. Charging a fee for entering the city centre will discourage many private vehicle owners from using that route.
+II. Heavy traffic congestion adversely affects the smooth functioning of the city.
+A: Only Assumption I is implicit
+B: Both Assumptions I and II are implicit
+C: Only Assumption II is implicit
+D: Neither Assumption I nor II is implicit
+solution:
+The charge is proposed as a way to cut congestion, which assumes it will keep many private vehicles away. I is implicit.
+
+The suggestion to reduce congestion at all assumes congestion is a problem for the city. II is implicit.
+
+=== 25
+chapter: Analogy
+subtopic: Word Analogy
+difficulty: EASY
+answer: C
+stem:
+Select the option that is related to the third word in the same way as the second word is related to the first word. (The words must be considered as meaningful English words and must not be related to each other based on the number of letters/number of consonants/vowels in the word.)
+
+Ornithology : Birds :: Ichthyology : ?
+A: Reptiles
+B: Amphibians
+C: Fish
+D: Insects
+solution:
+Ornithology is the study of birds, and ichthyology is the study of fish.
+
+Reptiles and amphibians are studied in herpetology, and insects in entomology.
+
+=== 26
+subject: History
+chapter: Medieval India
+subtopic: Delhi Sultanate
+difficulty: MODERATE
+answer: C
+stem:
+Who among the following did NOT ascend the throne of the Delhi Sultanate?
+A: Razia Sultana
+B: Khizr Khan
+C: Malik Kafur
+D: Alauddin Khalji
+solution:
+Malik Kafur was Alauddin Khalji's general and, after Alauddin's death in 1316, the regent who ruled through a child king (Shihabuddin Umar); he never took the throne himself and was killed within weeks. Razia Sultana (1236-1240, Mamluk), Alauddin Khalji (1296-1316) and Khizr Khan (1414-1421, founder of the Sayyid dynasty) all ruled the Sultanate.
+
+=== 27
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: Institutions, Organisations and Headquarters
+difficulty: MODERATE
+answer: D
+stem:
+Where was the 1st BRICS summit held?
+A: USA
+B: China
+C: France
+D: Russia
+solution:
+The first summit of the grouping (then BRIC: Brazil, Russia, India, China) was held at Yekaterinburg, Russia, in June 2009. South Africa joined in 2010, and China hosted the third summit (Sanya, 2011). The USA and France are not BRICS members.
+
+=== 28
+subject: Current Affairs
+chapter: International Affairs and Relations
+subtopic: International Summits, Initiatives and Forums
+difficulty: EASY
+answer: A
+stem:
+The IMEC (India-Middle East-Europe Economic Corridor) project is designed to increase __________ between the participating nations.
+A: economic integration
+B: military alliances
+C: population exchanges
+D: cultural uniformity
+solution:
+IMEC, announced at the G20 summit in New Delhi in September 2023, is a planned network of rail, shipping, energy and digital links from India through the Gulf to Europe. Its aim is trade and connectivity, that is, economic integration between the participating nations, not a military or cultural arrangement.
+
+=== 29
+subject: Static GK
+chapter: Sports and Games
+subtopic: Cricket Rules, Terms and World Cups
+difficulty: EASY
+answer: B
+stem:
+With which sport is the term "googly" traditionally associated?
+A: Hockey
+B: Cricket
+C: Football
+D: Kabaddi
+solution:
+A googly is a cricket delivery by a wrist spinner (leg-spinner) that turns the opposite way to the stock leg-break. It is credited to the English bowler Bernard Bosanquet.
+
+=== 30
+subject: Static GK
+chapter: Books and Authors
+subtopic: Novels, Authors and Literary Prizes
+difficulty: MODERATE
+answer: D
+blind: B
+note: our blind answer took the 1956 publication (Train to Pakistan); SSC's key takes The Guide, which R. K. Narayan wrote in 1956 (published 1958). The stem says "written", so the key stands. The bank carries SSC's answer
+stem:
+Which Indian English novel, written in 1956, is often cited as the first modern English novel from India?
+A: Untouchable
+B: Train to Pakistan
+C: The Serpent and the Rope
+D: The Guide
+solution:
+R. K. Narayan wrote The Guide in 1956, during a stay in the United States, and it was published in 1958; it won the Sahitya Akademi Award, the first for an English novel. Khushwant Singh's Train to Pakistan was published in 1956, Mulk Raj Anand's Untouchable in 1935 and Raja Rao's The Serpent and the Rope in 1960.
+
+=== 31
+subject: Economics
+chapter: Indian Economy
+subtopic: Five Year Plans and Indian Planning
+difficulty: EASY
+answer: D
+stem:
+According to the Seventh Five-Year Plan (1985-1990), why was the railway system considered vital to the Indian economy?
+A: It was the only mode of transport available
+B: It reduced the need for road transport
+C: It primarily supported urban development
+D: It was the backbone of the country's transport infrastructure
+solution:
+The Seventh Plan treated the railways as the backbone of India's transport system, carrying the bulk of long-distance freight (coal, steel, foodgrains) and passengers, and gave priority to modernising them. Railways were never the only mode, did not replace road transport, and served the whole economy rather than mainly urban development.
+
+=== 32
+subject: Static GK
+chapter: Sports and Games
+subtopic: Hockey, Football, Kabaddi and Court Games
+difficulty: MODERATE
+answer: C
+stem:
+In Kabaddi, what is the maximum number of substitutions per team?
+A: 3
+B: 4
+C: 5
+D: 6
+solution:
+A kabaddi team has 12 players: 7 on the court and 5 substitutes. Up to 5 substitutions can be made, with the referee's permission, during a time-out or the interval.
+
+=== 33
+subject: Static GK
+chapter: Festivals, Fairs and Important Days
+subtopic: Festivals of South and West India
+difficulty: EASY
+answer: A
+stem:
+The Pushkar Mela, known for its camel trade and vibrant cultural events is celebrated in which state of India?
+A: Rajasthan
+B: Uttar Pradesh
+C: Gujarat
+D: Maharashtra
+solution:
+The Pushkar Camel Fair is held every year in Kartik (October-November) at Pushkar, near Ajmer in Rajasthan, ending on Kartik Purnima.
+
+=== 34
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: C
+stem:
+What does the Bharatiya Nyaya Sanhita (BNS), 2023 propose regarding the role of digital evidence in criminal cases?
+A: Digital evidence can only be used if it is manually compiled
+B: Digital evidence is not admissible in court without physical copies
+C: Digital evidence must be verified and authenticated for it to be used in court
+D: All digital evidence is automatically accepted in legal proceedings
+solution:
+Under the 2023 criminal laws, electronic and digital records are admissible as evidence (they count as documents, even as primary evidence), but they must be authenticated, for example with a certificate as to their source and integrity, before a court relies on them. So digital evidence is neither automatically accepted nor dependent on physical or manually compiled copies. Strictly, these evidence rules sit in the companion Bharatiya Sakshya Adhiniyam, 2023, not the BNS itself.
+
+=== 35
+subject: History
+chapter: Modern India
+subtopic: Quit India and Independence
+difficulty: EASY
+answer: A
+stem:
+During the Indian freedom struggle, who organized the 'Secret Congress Radio' that broadcasted recorded messages from Gandhiji?
+A: Usha Mehta
+B: Alluri Sitarama Raju
+C: Kanuri Lakshmibai
+D: Oruganti Mahalakshmamma
+solution:
+During the Quit India Movement in 1942, Usha Mehta and her associates ran the underground Congress Radio from Bombay, broadcasting messages of Gandhi and other leaders until it was seized in November 1942. Alluri Sitarama Raju led the Rampa rebellion (1922-24).
+
+=== 36
+subject: Static GK
+chapter: Firsts, Symbols and Institutions
+subtopic: National Symbols
+difficulty: EASY
+answer: C
+stem:
+Rabindranath Tagore is the author of national anthems of India and which other country?
+A: Nepal
+B: Sri lanka
+C: Bangladesh
+D: Bhutan
+solution:
+Tagore wrote Jana Gana Mana (India) and Amar Shonar Bangla (Bangladesh). Sri Lanka's anthem was written by Ananda Samarakoon, a student of Tagore, but Tagore is not its author.
+
+=== 37
+subject: Geography
+chapter: Earth's Structure, Landforms and Geological Time
+subtopic: Earth's Interior, Rocks and Earthquakes
+difficulty: MODERATE
+answer: A
+stem:
+The States of Jammu and Kashmir, Himachal Pradesh and Uttaranchal are highly vulnerable to earthquakes because:
+
+1. The Indian plate is slowly moving towards the north and north-eastern direction, which is obstructed by the Eurasian plate.
+
+2. Most of the active volcanoes in India lie in the northern region of the country, which is frequently affected by magma and seismic movements.
+
+Which of the above statements is/are CORRECT?
+A: 1 only
+B: 2 only
+C: Both 1 and 2
+D: None of these
+solution:
+Statement 1 is correct: the Indian plate moves north and north-east into the Eurasian plate, and the stress built up along the Himalayan collision zone is released as earthquakes.
+
+Statement 2 is wrong: the Himalayan states have no active volcanoes. India's only active volcano is Barren Island in the Andaman Sea.
+
+=== 38
+subject: History
+chapter: Ancient India
+subtopic: The Guptas and Their Successors
+difficulty: HARD
+answer: C
+stem:
+What was the primary duty of the city **mayor (Nagara-Rakshaka or Pustapala)** in the Gupta dynasty's administration?
+A: Managing military security and palace guards.
+B: Supervising temple rituals and offerings.
+C: Recording land dimensions and urban governance.
+D: Leading merchant caravans on foreign trade missions.
+solution:
+In Gupta administration the city was run by an officer in charge of the town (Purapala or Nagara-rakshaka), and the Pustapala was the keeper of records, including records of land and its transfers. Together these cover keeping land records and governing the town, which is option C. Military guards, temple rituals and trade caravans were not the city officer's duty.
+
+=== 39
+subject: Static GK
+chapter: Sports and Games
+subtopic: Olympic, Paralympic and Asian Games
+difficulty: MODERATE
+answer: A
+stem:
+At which Summer Olympics did the Indian men's hockey team fail to win a medal for the first time since 1928?
+A: Montreal 1976
+B: Munich 1972
+C: Moscow 1980
+D: Los Angeles 1984
+solution:
+India won a hockey medal at every Olympics from 1928 to 1972 (bronze at Munich 1972). At Montreal 1976, the first Olympics on artificial turf, India finished seventh, its first Games without a medal. India won gold again at Moscow 1980.
+
+=== 40
+subject: Static GK
+chapter: Books and Authors
+subtopic: Novels, Authors and Literary Prizes
+difficulty: MODERATE
+answer: D
+stem:
+Which of the following statements correctly describes the award recognition received by the book 'The Mistress of Spices' written by Chitra Divakaruni?
+A: Received Booker Prize for South Asian politics
+B: Won Sahitya Akademi Award for Indian English literature
+C: Honored with Pulitzer Prize for immigrant struggles
+D: Shortlisted for Women's Prize for Fiction for magical realism and diaspora.
+solution:
+Chitra Banerjee Divakaruni's The Mistress of Spices (1997), a magical-realist novel about an Indian spice-shop owner in California, was shortlisted for the Orange Prize for Fiction, now called the Women's Prize for Fiction. It did not win the Booker, the Sahitya Akademi Award or a Pulitzer.
+
+=== 41
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Agriculture and the Green Revolution
+difficulty: EASY
+answer: C
+stem:
+Which of the following crop-season combinations is **incorrectly** matched?
+A: Rice – Kharif
+B: Wheat – Rabi
+C: Cotton – Zaid
+D: Mustard – Rabi
+solution:
+Cotton is a kharif crop, sown with the monsoon and harvested in autumn, so Cotton - Zaid is wrong. Zaid crops are short summer crops such as watermelon, muskmelon, cucumber and fodder. Rice is kharif, and wheat and mustard are rabi crops.
+
+=== 42
+subject: Geography
+chapter: Indian Geography — Economy, Resources and Transport
+subtopic: Minerals and Energy
+difficulty: EASY
+answer: D
+stem:
+Why are thermal power plants in India commonly established close to coal mining areas?
+A: For safety considerations
+B: To minimize water consumption
+C: To reduce environmental pollution
+D: To lower transport costs
+solution:
+Coal is bulky and is burnt in huge quantities, so carrying it long distances is costly. Pithead plants near the mines (as in the Damodar valley and Singrauli) save on that transport cost. Being near a mine does nothing for safety, water use or pollution.
+
+=== 43
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Constitutional Amendments
+difficulty: EASY
+answer: B
+stem:
+Which amendment introduced Article 246A to the Constitution?
+A: 100th Amendment
+B: 101st Amendment
+C: 97th Amendment
+D: 99th Amendment
+solution:
+The Constitution (One Hundred and First Amendment) Act, 2016 brought in GST and inserted Article 246A (the special power of Parliament and the States to tax goods and services), along with Articles 269A and 279A. The 100th Amendment (2015) was the India-Bangladesh land boundary agreement, the 99th (2014) the NJAC, and the 97th (2011) concerned co-operative societies.
+
+=== 44
+subject: History
+chapter: Modern India
+subtopic: British Administration, Acts and Legislation
+difficulty: MODERATE
+answer: C
+stem:
+How many members constituted the Board of Control under Pitt's India Act?
+A: Four members
+B: Five members
+C: Six members
+D: Seven members
+solution:
+Pitt's India Act, 1784 set up a Board of Control of six members (commissioners): the Chancellor of the Exchequer, a Secretary of State and four Privy Councillors appointed by the Crown. It controlled the Company's civil, military and revenue affairs in India.
+
+=== 45
+subject: Polity
+chapter: Fundamental Rights, DPSP and Local Governance
+subtopic: Local Self-Government and Panchayati Raj
+difficulty: MODERATE
+answer: D
+stem:
+Under which article of the Indian Constitution is it mandatory to constitute a District Planning Committee (DPC) in every State?
+A: Article 243ZA
+B: Article 243ZB
+C: Article 243ZC
+D: Article 243ZD
+solution:
+Article 243ZD (added by the 74th Amendment, 1992) requires every State to constitute a District Planning Committee at the district level to consolidate the plans of the panchayats and municipalities. Article 243ZA covers elections to municipalities, 243ZB application to Union Territories and 243ZC areas to which Part IXA does not apply.
+
+=== 46
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Centre-State Finance and GST
+difficulty: EASY
+answer: B
+stem:
+Under which article of the Indian Constitution are both Parliament and State Legislatures granted the simultaneous power to make laws with respect to Goods and Services Tax (GST)?
+A: Article 243B
+B: Article 246A
+C: Article 248
+D: Article 254
+solution:
+Article 246A, inserted by the 101st Amendment (2016), gives Parliament and every State Legislature the power to make laws on goods and services tax, with Parliament alone covering inter-State supply. Article 243B is about panchayats, 248 about residuary powers of Parliament, and 254 about inconsistency between Union and State laws.
+
+=== 47
+subject: Polity
+chapter: Indian Constitution — Making, Foundation and Amendments
+subtopic: Centre-State Relations
+difficulty: EASY
+answer: C
+stem:
+Under the Constitution of India, in which list of the Seventh Schedule does "Public Order" fall?
+A: Residuary powers
+B: Concurrent List
+C: State List
+D: Union List
+solution:
+Public order is Entry 1 of List II (State List) in the Seventh Schedule, together with police (Entry 2). Maintaining law and order is therefore primarily a State subject.
+
+=== 48
+subject: Polity
+chapter: Government Structure — Parliament, Judiciary and Constitutional Bodies
+subtopic: New Criminal Laws and Other Acts
+difficulty: MODERATE
+answer: B
+stem:
+A warrant is issued for execution by a private person (not a police officer). During its execution, nearby civilians voluntarily assist because the person executing the warrant is actively pursuing the accused. Which of the following statements is legally correct under the Bharatiya Nagarik Suraksha Sanhita, 2023 in India?
+A: Civilians cannot assist because only police may execute warrants.
+B: Assistance is lawful if the person to whom the warrant is directed is near at hand and acting in execution.
+C: Civilian assistance requires prior magistrate approval.
+D: Only executive magistrates may assist in non-police warrant execution.
+solution:
+The BNSS keeps the old CrPC rule (Section 38 there) on aid to a person other than a police officer executing a warrant: when a warrant is directed to such a person, any other person may aid in its execution, if the person to whom the warrant is directed is near at hand and acting in the execution of the warrant. A warrant can be directed to a private person, and no magistrate's approval is needed for the help.
+
+=== 49
+subject: Economics
+chapter: National Income, Growth and Development Indicators
+subtopic: Industrial Policy and Reforms
+difficulty: EASY
+answer: A
+stem:
+Under India's economic reforms since 1991, disinvestment was undertaken mainly to achieve which of the following objectives?
+A: Improve financial discipline and facilitate modernisation
+B: Expand industrial licensing and increase public ownership
+C: Promote import substitution and restrict private investment
+D: Increase budgetary support and reduce market competition
+solution:
+Disinvestment (selling part of the government's equity in public sector enterprises) was meant to improve their financial discipline and efficiency, raise resources and help them modernise. Options B, C and D describe the pre-1991 policy that the reforms moved away from.
+
+=== 50
+subject: Physics
+chapter: Oscillations and Waves
+subtopic: Simple Harmonic Motion and General Waves
+difficulty: EASY
+answer: C
+stem:
+If the amplitude of an object undergoing simple harmonic motion is doubled while all other system parameters remain unchanged, how does its total mechanical energy change?
+A: It remains the same
+B: It becomes twice its original value
+C: It becomes four times its original value
+D: It becomes eight times its original value
+solution:
+Total energy in SHM is \(E = \frac{1}{2}kA^2\), so it varies as the square of the amplitude.
+
+Doubling \(A\) gives \(E' = \frac{1}{2}k(2A)^2 = 4 \times \frac{1}{2}kA^2 = 4E\).
+
+=== 51
+chapter: Mensuration 3D
+subtopic: Spheres, Hemispheres and Shells
+difficulty: EASY
+answer: D
+stem:
+What is the volume of a sphere whose diameter is 56 cm?
+A: 92849.33 \(\text{cm}^3\)
+B: 86989.33 \(\text{cm}^3\)
+C: 81989.33 \(\text{cm}^3\)
+D: 91989.33 \(\text{cm}^3\)
+solution:
+Radius \(= 28\) cm. Volume \(= \frac{4}{3} \times \frac{22}{7} \times 28^3 = \frac{4}{3} \times 22 \times 4 \times 784 = \frac{4}{3} \times 68992 = \frac{275968}{3} = 91989.33\ \text{cm}^3\).
+
+Check: \(\frac{\pi d^3}{6} = \frac{22 \times 175616}{42} = 91989.33\).
+
+=== 52
+chapter: Mensuration 3D
+subtopic: Cubes and Cuboids
+difficulty: EASY
+answer: A
+stem:
+The space diagonal of a cuboid with dimensions 3 cm, 4 cm, and 12 cm is:
+A: 13 cm
+B: 14 cm
+C: 11 cm
+D: 5 cm
+solution:
+Diagonal \(= \sqrt{3^2 + 4^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13\) cm.
+
+Check: the face diagonal of the 3 by 4 face is 5, and \(\sqrt{5^2 + 12^2} = 13\).
+
+=== 53
+chapter: Mensuration 2D
+subtopic: Areas of Triangles
+difficulty: EASY
+answer: B
+stem:
+The perimeter of an isosceles right-angled triangle is \(2 + \sqrt{2}\) cm. What is its area?
+A: 1 \(\text{cm}^2\)
+B: 0.5 \(\text{cm}^2\)
+C: 2 \(\text{cm}^2\)
+D: 3 \(\text{cm}^2\)
+solution:
+With equal legs a, the hypotenuse is \(a\sqrt{2}\), so the perimeter is \(a(2 + \sqrt{2}) = 2 + \sqrt{2}\), giving \(a = 1\) cm.
+
+Area \(= \frac{1}{2} \times 1 \times 1 = 0.5\ \text{cm}^2\).
+
+Check: sides 1, 1, \(\sqrt{2}\) add to \(2 + \sqrt{2}\), and \(1^2 + 1^2 = (\sqrt{2})^2\).
+
+=== 54
+chapter: Algebraic Identities and Simplification
+subtopic: Cubes of a Binomial
+difficulty: EASY
+answer: D
+stem:
+If x + y = 20 and xy = 10, then find the value of\(x^3 + y^3\).
+A: 2100
+B: 2500
+C: 7100
+D: 7400
+solution:
+\(x^3 + y^3 = (x + y)^3 - 3xy(x + y) = 8000 - 3 \times 10 \times 20 = 8000 - 600 = 7400\).
+
+Check: \(x^2 + y^2 = 400 - 20 = 380\), and \(x^3 + y^3 = (x + y)(x^2 - xy + y^2) = 20 \times 370 = 7400\).
+
+=== 55
+chapter: Mensuration 3D
+subtopic: Cones
+difficulty: EASY
+answer: D
+stem:
+What is the curved surface area of a cone with a radius of 7 cm and a slant height of 20 cm?
+A: 520 \(\text{cm}^2\)
+B: 304 \(\text{cm}^2\)
+C: 340 \(\text{cm}^2\)
+D: 440 \(\text{cm}^2\)
+solution:
+Curved surface area \(= \pi r l = \frac{22}{7} \times 7 \times 20 = 440\ \text{cm}^2\).
+
+Check: \(22 \times 20 = 440\).
+
+=== 56
+chapter: Time, Speed and Distance
+subtopic: Speed, Time and Distance Basics
+difficulty: EASY
+answer: C
+stem:
+A person travels a certain distance at a speed of 5 km/h and completes the journey in 6 hours. If the speed is increased to 10 km/h, how much time will be taken to cover the same distance?
+A: 2 hours
+B: 5 hours
+C: 3 hours
+D: 6 hours
+solution:
+Distance \(= 5 \times 6 = 30\) km. Time at 10 km/h \(= \frac{30}{10} = 3\) hours.
+
+Check: for a fixed distance time varies inversely with speed; doubling the speed halves 6 hours to 3 hours.
+
+=== 57
+chapter: Surds, Indices and Simplification
+subtopic: Fractions and Decimals
+difficulty: EASY
+answer: D
+stem:
+**Find the value of:** \(2 + \frac{1}{1 + \frac{1}{1 + \frac{1}{3}}}\).
+A: \(\frac{6}{7}\)
+B: \(\frac{13}{7}\)
+C: \(\frac{1}{5}\)
+D: \(\frac{18}{7}\)
+solution:
+\(1 + \frac{1}{3} = \frac{4}{3}\), so \(\frac{1}{4/3} = \frac{3}{4}\).
+
+\(1 + \frac{3}{4} = \frac{7}{4}\), so \(\frac{1}{7/4} = \frac{4}{7}\).
+
+Value \(= 2 + \frac{4}{7} = \frac{18}{7}\).
+
+Check: the value is more than 2, and \(\frac{18}{7}\) is the only option above 2.
+
+=== 58
+chapter: Surds, Indices and Simplification
+subtopic: Indices and Square Roots
+difficulty: EASY
+answer: C
+stem:
+If \(\sqrt{7^n} = 343\), then the value of n is:
+A: 3
+B: 8
+C: 6
+D: 5
+solution:
+\(7^{n/2} = 343 = 7^3\), so \(\frac{n}{2} = 3\) and \(n = 6\).
+
+Check: \(7^6 = 117649\) and \(\sqrt{117649} = 343\).
+
+=== 59
+chapter: Number System
+subtopic: Missing Digits
+difficulty: MODERATE
+answer: D
+stem:
+If the 6-digit number 5z3x4y is divisible by 7, 11, and 13, find the value of (x + y - z).
+A: 3
+B: 2
+C: 1
+D: 4
+solution:
+\(7 \times 11 \times 13 = 1001\). A 6-digit number abcabc equals \(abc \times 1001\), so the number must repeat its first three digits: \(5z3\,x4y = 5z3\,5z3\).
+
+So x = 5, z = 4 and y = 3: the number is 543543.
+
+\(x + y - z = 5 + 3 - 4 = 4\).
+
+Check: \(543543 = 543 \times 1001 = 543 \times 7 \times 11 \times 13\).
+
+=== 60
+chapter: Triangles
+subtopic: Centres of a Triangle
+difficulty: EASY
+answer: A
+stem:
+In \(\triangle\)XYZ, G is the centroid and ZM is a median. If the segment GZ is 6 cm, what is the total length of the median ZM?
+A: 9 cm
+B: 5 cm
+C: 2 cm
+D: 10 cm
+solution:
+The centroid divides a median in the ratio 2 : 1 from the vertex, so \(GZ = \frac{2}{3} ZM\).
+
+\(ZM = \frac{3}{2} \times 6 = 9\) cm.
+
+Check: GM \(= 9 - 6 = 3\) cm, and \(6 : 3 = 2 : 1\).
+
+=== 61
+chapter: Number System
+subtopic: Number Types, Primes and Squares
+difficulty: EASY
+answer: C
+stem:
+How many prime numbers p exist such that 120 < p < 150?
+A: 4
+B: 7
+C: 5
+D: 6
+solution:
+Odd numbers from 121 to 149 not divisible by 3, 5, 7 or 11 (enough, since \(13^2 = 169 > 150\)): removing 121 = \(11^2\), 133 = \(7 \times 19\) and 143 = \(11 \times 13\) leaves 127, 131, 137, 139, 149.
+
+So there are 5 primes.
+
+Check: the others are composite: 123, 129, 141, 147 (by 3), 125, 135, 145 (by 5).
+
+=== 62
+chapter: Time, Speed and Distance
+subtopic: Relative Speed: Chasing and Meeting
+difficulty: MODERATE
+answer: B
+stem:
+Ram and Shyam start moving simultaneously from points A and B toward each other at 9:00 a.m. After they cross paths, Ram takes 80 minutes to reach point B and Shyam takes 45 minutes to reach point A. At what specific time did they meet?
+A: 9 : 30 am
+B: 10 : 00 am
+C: 10 : 30 am
+D: 11 : 00 am
+solution:
+If they meet t minutes after starting, then \(t^2 = 80 \times 45 = 3600\), so \(t = 60\) minutes. They meet at 10:00 am.
+
+Check: let Ram's speed be r and Shyam's s. Before meeting Ram covers 60r, which Shyam later covers in 45 min: \(60r = 45s\). Shyam's 60s is covered by Ram in 80 min: \(60s = 80r\). Both give \(\frac{r}{s} = \frac{3}{4}\), consistent.
+
+=== 63
+chapter: Time and Work
+subtopic: Workers Joining and Leaving
+difficulty: MODERATE
+answer: C
+stem:
+A can complete a certain work alone in 10 days, while B can complete the same work in 5 days. They work together for 2 days, after which B leaves and C joins A. A and C then complete the remaining work in 3 days. Find the number of days C would take to complete 40% of the work if working alone.
+A: 8 days
+B: 10 days
+C: 12 days
+D: 16 days
+solution:
+Take the work as 10 units: A does 1 unit a day and B 2 units a day.
+
+In 2 days A and B do \(2 \times 3 = 6\) units, leaving 4 units.
+
+A and C do 4 units in 3 days, so together \(\frac{4}{3}\) units a day and C alone \(\frac{4}{3} - 1 = \frac{1}{3}\) unit a day. C alone takes 30 days for the whole work.
+
+40% of the work is 4 units: \(4 \div \frac{1}{3} = 12\) days.
+
+Check: \(0.4 \times 30 = 12\).
+
+=== 64
+chapter: Trigonometric Ratios and Identities
+subtopic: Trigonometric Equations and Maximum Values
+difficulty: MODERATE
+answer: C
+stem:
+Find the value of \(\theta (0^\circ < \theta < 90^\circ)\) if \(\frac{\cos \theta}{1 - \sin \theta} + \frac{\cos \theta}{1 + \sin \theta} = 4\).
+A: \(30^\circ\)
+B: \(45^\circ\)
+C: \(60^\circ\)
+D: \(75^\circ\)
+solution:
+\(\cos \theta \cdot \frac{(1 + \sin \theta) + (1 - \sin \theta)}{1 - \sin^2 \theta} = \frac{2 \cos \theta}{\cos^2 \theta} = \frac{2}{\cos \theta} = 4\).
+
+So \(\cos \theta = \frac{1}{2}\) and \(\theta = 60^\circ\).
+
+Check: at \(60^\circ\), \(\frac{0.5}{1 - 0.866} + \frac{0.5}{1.866} = 3.732 + 0.268 = 4\).
+
+=== 65
+chapter: Heights and Distances
+subtopic: Two Angles of Elevation or Depression
+difficulty: MODERATE
+answer: D
+stem:
+A vertical tower stands on a horizontal plane and is surmounted by a vertical flagstaff of height 6 m. At a point on the plane, the angle of elevation of the bottom of the flagstaff is \(45^\circ\) and that of the top of the flagstaff is \(60^\circ\). Find the height of the tower.
+A: \(4(\sqrt{3} + 1)\) m
+B: \(2(\sqrt{3} + 1)\) m
+C: \((\frac{3}{\sqrt{3}} + 1)\) m
+D: \(3(\sqrt{3} + 1)\) m
+solution:
+Let the tower be h m. The \(45^\circ\) angle to its top means the point is h m from the foot.
+
+\(\tan 60^\circ = \frac{h + 6}{h} = \sqrt{3}\), so \(h(\sqrt{3} - 1) = 6\) and \(h = \frac{6}{\sqrt{3} - 1} = \frac{6(\sqrt{3} + 1)}{2} = 3(\sqrt{3} + 1)\) m.
+
+Check: \(h \approx 8.196\); \(\frac{14.196}{8.196} \approx 1.732 = \sqrt{3}\).
+
+=== 66
+chapter: Trigonometric Ratios and Identities
+subtopic: Ratios in a Right Triangle
+difficulty: EASY
+answer: C
+stem:
+If \(\tan \theta = \sqrt{5}\), find the value of \(\frac{\text{cosec}^2 \theta + \sec^2 \theta}{\text{cosec}^2 \theta - \sec^2 \theta}\).
+A: \(\frac{3}{2}\)
+B: \(-\frac{4}{5}\)
+C: \(-\frac{3}{2}\)
+D: \(\frac{4}{5}\)
+solution:
+\(\tan^2 \theta = 5\), so \(\sec^2 \theta = 1 + 5 = 6\) and \(\text{cosec}^2 \theta = 1 + \frac{1}{5} = \frac{6}{5}\).
+
+Value \(= \frac{\frac{6}{5} + 6}{\frac{6}{5} - 6} = \frac{36/5}{-24/5} = -\frac{3}{2}\).
+
+Check: dividing top and bottom by \(\text{cosec}^2 \theta\) gives \(\frac{1 + \tan^2 \theta}{1 - \tan^2 \theta} = \frac{6}{-4} = -\frac{3}{2}\).
+
+=== 67
+chapter: Surds, Indices and Simplification
+subtopic: Surds and Rationalisation
+difficulty: EASY
+answer: A
+stem:
+Given \(x = \frac{1}{2 - \sqrt{3}}\), find the value of \(x - \frac{1}{x}\).
+A: \(2\sqrt{3}\)
+B: \(\sqrt{3}\)
+C: \(5\sqrt{3}\)
+D: \(\sqrt{2}\)
+solution:
+\(x = \frac{2 + \sqrt{3}}{(2 - \sqrt{3})(2 + \sqrt{3})} = 2 + \sqrt{3}\), and \(\frac{1}{x} = 2 - \sqrt{3}\).
+
+\(x - \frac{1}{x} = (2 + \sqrt{3}) - (2 - \sqrt{3}) = 2\sqrt{3}\).
+
+Check: \(3.732 - 0.268 = 3.464 = 2\sqrt{3}\).
+
+=== 68
+chapter: Circles
+subtopic: Chords and Perpendiculars
+difficulty: EASY
+answer: A
+stem:
+Two equal parallel chords of a circle lie on opposite sides of the centre. The perpendicular distance between the chords is 6 cm. If the radius of the circle is 5 cm, find the length of each chord (in cm).
+A: 8 cm
+B: 10 cm
+C: 12 cm
+D: 16 cm
+solution:
+Equal chords are equidistant from the centre, so each is \(\frac{6}{2} = 3\) cm from it.
+
+Half chord \(= \sqrt{5^2 - 3^2} = 4\) cm, so each chord is 8 cm.
+
+Check: 3, 4, 5 is a right triangle.
+
+=== 69
+chapter: Mensuration 3D
+subtopic: Spheres, Hemispheres and Shells
+difficulty: MODERATE
+answer: C
+stem:
+The volume of a hemispherical bowl is \(718\frac{2}{3}\ \text{cm}^3\). A sphere is dropped into it such that the sphere's diameter is equal to the bowl's diameter. How much volume of the sphere remains outside the bowl? (Use \(\pi = \frac{22}{7}\))
+A: \(811\frac{2}{3}\ \text{cm}^3\)
+B: \(820\frac{1}{3}\ \text{cm}^3\)
+C: \(718\frac{2}{3}\ \text{cm}^3\)
+D: \(732\frac{1}{3}\ \text{cm}^3\)
+solution:
+\(\frac{2}{3} \times \frac{22}{7} \times r^3 = \frac{2156}{3}\), so \(r^3 = \frac{2156 \times 7}{44} = 343\) and \(r = 7\) cm.
+
+A sphere of the same diameter sits with its lower half filling the bowl, so the part outside is the upper hemisphere, equal in volume to the bowl: \(718\frac{2}{3}\ \text{cm}^3\).
+
+Check: sphere volume \(= \frac{4}{3} \times \frac{22}{7} \times 343 = 1437\frac{1}{3}\), and \(1437\frac{1}{3} - 718\frac{2}{3} = 718\frac{2}{3}\).
+
+=== 70
+chapter: Circles
+subtopic: Tangents from an External Point
+difficulty: EASY
+answer: A
+stem:
+If the angle between two tangents drawn from a point P to a circle of radius 3 cm is \(60^\circ\), what is the length of each tangent?
+A: \(3\sqrt{3}\) cm
+B: 5 cm
+C: \(4\sqrt{2}\) cm
+D: 7 cm
+solution:
+The line from P to the centre O bisects the \(60^\circ\) angle, and the radius meets the tangent at \(90^\circ\). In that right triangle \(\tan 30^\circ = \frac{3}{L}\), so \(L = 3\sqrt{3}\) cm.
+
+Check: \(OP = \frac{3}{\sin 30^\circ} = 6\), and \(\sqrt{6^2 - 3^2} = \sqrt{27} = 3\sqrt{3}\).
+
+=== 71
+chapter: Time, Speed and Distance
+subtopic: Clocks and Angles
+difficulty: EASY
+answer: A
+stem:
+The hour hand of a clock moves from 3:00 to 7:00. What angle does it sweep in radians?
+A: \(\frac{2\pi}{3}\) radians
+B: \(\frac{\pi}{3}\) radians
+C: \(\frac{2\pi}{7}\) radians
+D: \(\frac{\pi}{7}\) radians
+solution:
+The hour hand turns \(30^\circ\) an hour, so in 4 hours it sweeps \(120^\circ = 120 \times \frac{\pi}{180} = \frac{2\pi}{3}\) radians.
+
+Check: 4 hours is \(\frac{4}{12} = \frac{1}{3}\) of a full turn, and \(\frac{1}{3} \times 2\pi = \frac{2\pi}{3}\).
+
+=== 72
+chapter: Time and Work
+subtopic: Man-Days and Man-Hours
+difficulty: HARD
+answer: B
+stem:
+Three friends, namely Krish, John and Leena, can do a particular work with equal efficiency. Krish works 'x' hours a day for 'x' days and then stops working. Then, John works 'y' hours a day for 'y' days. Then, Leena works 16 hours a day for 16 days and finally the work gets completed. Now, Leena alone can complete the work in 29 days by working 16 hours each day. If Krish, John and Leena together start doing the work with their respective per day working hours as mentioned, in how many days will the work be done (approximately)?
+
+[Consider both 'x' and 'y' are integers]
+A: 11
+B: 13
+C: 15
+D: 16
+solution:
+With equal efficiency, count work in person-hours. The whole work is \(29 \times 16 = 464\) hours.
+
+\(x^2 + y^2 + 16^2 = 464\), so \(x^2 + y^2 = 208\). The only integer split is \(144 + 64\), so x and y are 12 and 8.
+
+Together they put in \(12 + 8 + 16 = 36\) hours a day, so the work takes \(\frac{464}{36} \approx 12.9\), about 13 days.
+
+Check: \(36 \times 13 = 468 \ge 464\) while \(36 \times 12 = 432 < 464\), so the work ends in the 13th day.
+
+=== 73
+chapter: Algebraic Identities and Simplification
+subtopic: Squares of a Binomial
+difficulty: EASY
+answer: A
+stem:
+If \(a^2 + b^2 = 57\) and \(ab = 16\), what is the absolute value of \(a - b\)?
+A: 5
+B: 57
+C: 9
+D: 73
+solution:
+\((a - b)^2 = a^2 + b^2 - 2ab = 57 - 32 = 25\), so \(|a - b| = 5\).
+
+Check: \((a + b)^2 = 57 + 32 = 89\); with \(a + b = \sqrt{89}\) and \(a - b = 5\), \(ab = \frac{89 - 25}{4} = 16\).
+
+=== 74
+chapter: Surds, Indices and Simplification
+subtopic: Fractions and Decimals
+difficulty: EASY
+answer: B
+stem:
+Express the recurring decimal \(0.41\overline{6}\) (i.e., 0.41666...) as a fraction in its lowest terms.
+A: \(\frac{41}{99}\)
+B: \(\frac{5}{12}\)
+C: \(\frac{41}{90}\)
+D: \(\frac{41}{100}\)
+solution:
+\(0.41\overline{6} = \frac{416 - 41}{900} = \frac{375}{900} = \frac{5}{12}\).
+
+Check: \(5 \div 12 = 0.41666...\).
+
+=== 75
+chapter: Circles
+subtopic: Common Tangents and Common Chords
+difficulty: EASY
+answer: B
+stem:
+Two circles with radii 6 cm and 3 cm have their centers 15 cm apart. How many common tangents can be drawn to these circles?
+A: 2
+B: 4
+C: 1
+D: 5
+solution:
+The distance between centres, 15 cm, is more than the sum of the radii, \(6 + 3 = 9\) cm, so the circles lie wholly outside each other.
+
+Such circles have 4 common tangents: 2 direct and 2 transverse.
+
+Check: touching externally (distance 9) would give 3, and intersecting circles give 2; 15 > 9 is the separate case.
+
+=== 76
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: MODERATE
+answer: B
+flawed: yes
+note: The object of "offers" is "access", so the strict passive is "Access to careers in banking, corporate law, investment analysis, and entrepreneurship is offered by Commerce." No option keeps "access"; B is the only well-formed passive and the intended answer.
+notice: None of the options keeps "access", the true object of the sentence. The answer shown follows SSC's answer key, the closest of the four.
+context:
+Read the passage and answer the questions:
+
+In the landscape of modern education, the choice between Arts, Commerce, and Science is not merely academic; it profoundly influences professional trajectories. Each stream offers a spectrum of career opportunities, responding to the evolving demands of the global economy.
+
+The Arts stream, traditionally associated with creativity and critical thinking, leads to professions in journalism, law, international relations, and public policy. Graduates often assume roles such as content strategists, political analysts, legal advisors, and communication specialists. With interdisciplinary skills, Arts students increasingly permeate sectors once reserved for technical expertise, such as business consulting and digital marketing.
+
+Commerce, characterized by its focus on trade, finance, and business management, offers access to careers in banking, corporate law, investment analysis, and entrepreneurship. Posts like chartered accountants, financial advisors, auditors, and marketing managers are quintessential to this domain. In an age of globalization, commerce graduates are pivotal to driving economic innovation and regulatory compliance.
+
+Meanwhile, the Science stream remains the cornerstone of technological advancement and empirical research. From engineering and medicine to data science and biotechnology, science graduates occupy posts like research scientists, software developers, environmental consultants, and healthcare practitioners. Moreover, interdisciplinary branches such as AI and environmental engineering illustrate how scientific expertise continually adapts to societal needs.
+
+While each field traditionally attracted distinct student profiles, contemporary career landscapes increasingly value hybrid skill sets. Thus, a student’s ability to integrate analytical rigor with creative and managerial acumen often defines success, blurring the once rigid lines between Arts, Commerce, and Science.
+stem:
+**Identify the correct transformation of this sentence into passive voice:**
+
+"Commerce offers access to careers in banking, corporate law, investment analysis, and entrepreneurship."
+A: Careers are accessed in banking, corporate law, investment analysis, and entrepreneurship by Commerce.
+B: Careers in banking, corporate law, investment analysis, and entrepreneurship are offered by Commerce.
+C: Careers are banking, corporate law, investment analysis, and entrepreneurship are offered by Commerce.
+D: Careers are offering commerce access in banking, corporate law, investment analysis, and entrepreneurship.
+solution:
+In the passive the object of "offers" becomes the subject, the verb becomes "be + past participle" in the same tense (simple present: "is/are offered"), and the doer follows "by": "... are offered by Commerce." B follows this pattern with "Careers in banking, corporate law, investment analysis, and entrepreneurship" as the subject. A changes the verb to "accessed", C has two "are" and is ungrammatical, and D is an active continuous sentence. (Strictly the object is "access to careers", so the exact passive would be "Access to careers ... is offered by Commerce"; B is the closest option.)
+
+=== 77
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: C
+context_from: 76
+stem:
+Choose the option where the use of the relative pronoun is grammatically incorrect.
+A: Graduates who pursue interdisciplinary skills are highly valued.
+B: Posts which involve financial planning require precision.
+C: Students whom excel at both analysis and creativity are rare.
+D: Professionals whose expertise spans multiple domains are in demand.
+solution:
+In C the relative pronoun is the subject of "excel", so it must be the subjective "who", not the objective "whom": "Students who excel at both analysis and creativity are rare." "Who" for people as subject (A), "which" for things (B) and possessive "whose" (D) are used correctly.
+
+=== 78
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+Choose the word that is closest in meaning to "permeate" as used in the passage.
+A: Exclude
+B: Spread
+C: Conceal
+D: Defeat
+solution:
+To permeate is to spread through or penetrate something; the passage says Arts students increasingly spread into sectors once reserved for technical expertise. Exclude is the opposite, and conceal and defeat do not fit.
+
+=== 79
+chapter: Reading Comprehension
+subtopic: Words and Phrases in Context
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+In the phrase "interdisciplinary branches," what does "interdisciplinary" most nearly mean?
+A: Related to one subject only
+B: Combining multiple areas of study
+C: Opposing different disciplines
+D: Excluding sciences and arts
+solution:
+"Inter-" means between or among, so interdisciplinary means involving or combining two or more academic disciplines; AI and environmental engineering draw on several fields. A is the opposite, and C and D are not what the word means.
+
+=== 80
+chapter: Reading Comprehension
+subtopic: Main Idea and Inference
+difficulty: EASY
+answer: B
+context_from: 76
+stem:
+Which of the following best reflects the main idea of the passage?
+A: Science students have better career options than Arts students.
+B: Arts, Commerce, and Science fields are now overlapping, and hybrid skills are becoming important.
+C: Commerce dominates the modern economy.
+D: Career paths have remained rigidly tied to educational streams.
+solution:
+The passage describes the careers each stream leads to and concludes that contemporary careers value hybrid skill sets, "blurring the once rigid lines between Arts, Commerce, and Science". So B states the main idea. The passage does not rank the streams (A, C), and D contradicts its conclusion.
+
+=== 81
+chapter: Fill in the Blanks
+subtopic: Sentence Fill-in-Blanks
+difficulty: MODERATE
+answer: A
+stem:
+Complete the collocation by choosing a suitable word to fill in the blank.
+
+The researchers meticulously ______ the parameters for the study.
+A: delineated
+B: decorated
+C: deviated
+D: deliberated
+solution:
+To delineate is to describe or mark out precisely, and "delineate the parameters" is a standard collocation that fits "meticulously". Decorated does not fit parameters, deviated is intransitive (deviate from), and deliberated means discussed or considered (deliberated on/over), not defined.
+
+=== 82
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: D
+blind: C
+note: judgement item: QSPR (our blind answer) and QPSR both read correctly; SSC's key puts the contrast (P) before the reason (S). The bank carries SSC's answer
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+Following the approval of a groundbreaking cancer therapy,
+P. while skeptics warned of the long-term side effects and limited accessibility for low-income patients,
+Q. oncologists and researchers hailed the innovation as a paradigm shift in cancer treatment,
+R. leading to global discussions on the affordability and regulatory challenges of the new treatment
+S. as early trials demonstrated unprecedented success in eliminating aggressive tumors,
+A: PQRS
+B: SQRP
+C: QSPR
+D: QPSR
+solution:
+After the opening phrase the main clause with subject and verb comes first: "oncologists and researchers hailed the innovation..." (Q). P sets the contrasting view against it ("while skeptics warned..."), S gives the evidence behind the debate ("as early trials demonstrated..."), and R, with no comma at its end, closes the sentence with the result ("leading to global discussions..."): QPSR.
+
+=== 83
+chapter: Grammar
+subtopic: Sentence Grammar
+difficulty: EASY
+answer: A
+stem:
+Fill in the blank with an appropriate phrasal verb.
+
+If you’re serious about your goals, you must ______ all distractions.
+A: cast off
+B: cast down
+C: caste away
+D: caste over
+solution:
+To cast off is to get rid of or free oneself from something, so "cast off all distractions" fits. "Cast down" means to make someone sad or to throw down, and "caste" is a noun (a social class), so "caste away" and "caste over" are not phrasal verbs.
+
+=== 84
+chapter: Sentence Rearrangement
+subtopic: Ordering the Parts of a Sentence
+difficulty: MODERATE
+answer: C
+blind: A
+note: judgement item: QPRS (our blind answer) and PRQS both read correctly; SSC's key attaches Q to "regulatory frameworks". The bank carries SSC's answer
+stem:
+Rearrange the parts of the sentence in the correct order.
+
+The ethical dilemmas in scientific research
+P. have sparked ongoing debates among scholars,
+Q. concerning genetic modifications and bioengineering,
+R. as technological advancements outpace regulatory frameworks
+S. raising concerns about moral boundaries and unintended consequences
+A: QPRS
+B: SPRQ
+C: PRQS
+D: SQPR
+solution:
+P supplies the verb straight after the subject ("have sparked ongoing debates among scholars,"). R gives the reason ("as technological advancements outpace regulatory frameworks"), Q says which frameworks ("concerning genetic modifications and bioengineering,"), and S, the participle phrase with no comma after it, ends the sentence: PRQS.
+
+=== 85
+chapter: Idioms and Phrases
+subtopic: Idioms: Time and Company
+difficulty: EASY
+answer: A
+stem:
+What does the idiom "Red letter day" mean?
+A: A day of great significance or celebration
+B: A day of financial loss
+C: A day of regret and sadness
+D: A day of strict discipline
+solution:
+A red letter day is a memorable, important or happy day; the phrase comes from the custom of marking feast days and holidays in red on calendars.
+
+=== 86
+chapter: Spotting Errors
+subtopic: Prepositions, Word Choice and Idioms
+difficulty: MODERATE
+answer: C
+blind: A
+flawed: yes
+note: two fixes work: "heavy" replaced ("paid a sincere apology", SSC's key) or "apology" replaced ("paid a heavy price", our blind answer). The bank carries SSC's answer
+notice: Changing "apology" to "price" also corrects the sentence, so two options can be defended. The answer shown follows SSC's answer key.
+stem:
+Identify the error in the sentence.
+
+He paid a heavy apology after the incident.
+A: apology
+B: paid
+C: heavy
+D: incident
+solution:
+An apology is not "heavy": the adjective does not go with the noun. With a fitting adjective the sentence is correct: "He paid a sincere apology after the incident." So the error is "heavy".
+
+=== 87
+chapter: Vocabulary
+subtopic: Homophones and Word Meaning
+difficulty: EASY
+answer: A
+stem:
+Which of the following options is NOT one of the meanings of the homonym 'subject'?
+A: To freely exclude oneself from external governance or control
+B: A branch of knowledge studied or taught in school or university
+C: A person under the rule of a monarch or sovereign state
+D: To cause or force someone to undergo an unpleasant experience
+solution:
+"Subject" means a branch of study (B), a person under a monarch's rule (C), and as a verb to make someone undergo something unpleasant (D). It never means freeing oneself from control; A is nearly the opposite, since being subject to something means being under its control.
+
+=== 88
+chapter: Idioms and Phrases
+subtopic: Idioms: Feelings and States of Mind
+difficulty: EASY
+answer: B
+stem:
+Choose the correct idiom for the word highlighted in bold.
+
+"Kavita told her manager that she planned to leave the company, but after the manager offered her a pay raise, she had **a change of heart** and agreed to stay."
+A: To become physically unwell due to stress
+B: To change one’s feelings or decision about something
+C: To get emotional during a conversation
+D: To start working harder to get promoted
+solution:
+A change of heart is a change in one's opinion or decision; Kavita had planned to leave but decided to stay after the pay raise.
+
+=== 89
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: MODERATE
+answer: B
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. Philosophers debate the role of experience, reason and perception in the acquisition of knowledge.
+2. The nature of knowledge is a central concern in philosophy, particularly in the field of epistemology.
+3. Some argue that knowledge comes from sensory experiences, while others believe in the primacy of reason or innate ideas.
+4. Epistemology explores the sources, limits and validity of knowledge, asking questions like “What can we know?”
+5. Ultimately, understanding knowledge involves examining the relationship between the knower, the known and the process of knowing.
+A: 3-1-2-4-5
+B: 2-4-1-3-5
+C: 4-3-1-2-5
+D: 5-2-1-3-4
+solution:
+Sentence 2 introduces the topic and names epistemology; 4 defines epistemology; 1 says philosophers debate the role of experience and reason; 3 gives the two sides of that debate ("Some argue ... while others"); and 5, opening with "Ultimately", concludes: 2-4-1-3-5.
+
+=== 90
+chapter: Sentence Rearrangement
+subtopic: Ordering Sentences in a Paragraph
+difficulty: EASY
+answer: D
+stem:
+**Which of the given options arranges the following sentences in the most logical sequence to form a meaningful paragraph?**
+
+1. Predators evolve sharper claws, faster speeds, or enhanced hunting techniques to catch prey more effectively.
+2. This cycle of adaptation and counter-adaptation drives the continuous evolution of both groups.
+3. In response, prey species develop defensive adaptations such as camouflage, speed, or toxic chemicals.
+4. The concept of an evolutionary arms race describes the ongoing adaptations between predators and prey.
+5. Such evolutionary arms races are seen in species like cheetahs and gazelles or venomous snakes and resistant prey.
+A: 3-4-2-1-5
+B: 1-4-5-3-2
+C: 2-1-3-5-4
+D: 4-1-3-2-5
+solution:
+Sentence 4 introduces the concept of an evolutionary arms race; 1 describes the predators' adaptations; 3 ("In response") gives the prey's counter-adaptations; 2 ("This cycle") sums up the two; and 5 ("Such evolutionary arms races") gives examples: 4-1-3-2-5.
+
+=== 91
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: MODERATE
+answer: C
+stem:
+Select the most appropriate synonym of the given word: **MENDACIOUS**
+A: Honest
+B: Truthful
+C: Dishonest
+D: Candid
+solution:
+Mendacious means untruthful or given to lying, so its synonym is dishonest. Honest, truthful and candid are its opposites.
+
+=== 92
+chapter: Vocabulary
+subtopic: Synonyms
+difficulty: HARD
+answer: B
+stem:
+Select the most appropriate synonym of the given word: **IMBRUE**
+A: To cleanse
+B: To soak
+C: To purify
+D: To expel
+solution:
+To imbrue is to soak or stain, especially with blood ("hands imbrued in blood"). Cleanse and purify are nearly opposite, and expel means to drive out.
+
+=== 93
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: EASY
+answer: C
+stem:
+Select the most appropriate antonym of the given word. **Altruism**
+A: Selflessness
+B: Generosity
+C: Egoism
+D: Charity
+solution:
+Altruism is selfless concern for the welfare of others; its opposite is egoism, concern for oneself. Selflessness, generosity and charity are close in meaning to altruism.
+
+=== 94
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: A
+stem:
+Which is the **correct spelling** for a word meaning 'without equal or unmatched'?
+A: Incomparable
+B: Incomparible
+C: Incompareable
+D: Incomperable
+solution:
+The word is "incomparable": in + compar + able, with "compar" (not "comper") and the ending "-able" (not "-ible"), and no "e" before "-able".
+
+=== 95
+chapter: Vocabulary
+subtopic: Spelling
+difficulty: EASY
+answer: C
+stem:
+Identify the **misspelt** word.
+A: Apostrophize
+B: Ethereal
+C: Munificense
+D: Penumbra
+solution:
+The correct spelling is "munificence" (generosity), ending in "-cence". Apostrophize, ethereal and penumbra are spelt correctly.
+
+=== 96
+chapter: Vocabulary
+subtopic: One-Word Substitution
+difficulty: EASY
+answer: C
+stem:
+Choose the correct **one-word substitute** for: 'A person who cannot be tired'.
+A: Infallible
+B: Invincible
+C: Indefatigable
+D: Incurable
+solution:
+Indefatigable means never tiring, persisting tirelessly. Infallible means incapable of error, invincible cannot be defeated, and incurable cannot be cured.
+
+=== 97
+chapter: Grammar
+subtopic: Active and Passive Voice
+difficulty: EASY
+answer: A
+stem:
+**Change the following from active to passive:**
+Someone has sent me a gift.
+A: I have been sent a gift.
+B: A gift is sent to me.
+C: A gift was sent to me.
+D: I was sent a gift.
+solution:
+The verb "has sent" is present perfect, so the passive uses "has/have been + sent". With the indirect object "me" as subject: "I have been sent a gift" (the agent "someone" is dropped). B is simple present and C and D are simple past, so they change the tense.
+
+=== 98
+chapter: Spotting Errors
+subtopic: Tenses and Verb Forms
+difficulty: MODERATE
+answer: C
+flawed: yes
+note: A ("He said he would come later") is also correct, since "that" after "said" is optional; C is chosen because it changes only "told" and "will" and keeps "that".
+notice: Option A is also correct, since "that" after "said" can be left out. The answer shown follows SSC's answer key.
+stem:
+Choose the most suitable option to replace the highlighted part of the sentence:
+He ***told that he will come*** later.
+A: said he would come
+B: told that he would came
+C: said that he would come
+D: said that he will come
+solution:
+"Told" needs an object (told me/him), so with no listener named the verb must be "said"; and in reported speech after the past "said", "will" becomes "would": "He said that he would come later." B keeps "told" and has "would came", and D keeps "will". A is also grammatical, since "that" can be dropped after "said", so two options are acceptable; C is the fuller form of the reported statement.
+
+=== 99
+chapter: Spotting Errors
+subtopic: Tenses and Verb Forms
+difficulty: EASY
+answer: C
+stem:
+Choose the most suitable option to replace the highlighted part of the sentence:
+The students ***enjoyed to play in the rain.***
+A: enjoyed play in the rain
+B: were enjoying play
+C: enjoyed playing in the rain
+D: enjoyed to be playing
+solution:
+"Enjoy" is followed by a gerund, not a "to"-infinitive: "The students enjoyed playing in the rain." A and B use the bare form "play", and D keeps the infinitive.
+
+=== 100
+chapter: Vocabulary
+subtopic: Antonyms
+difficulty: MODERATE
+answer: A
+stem:
+**Choose the most appropriate antonym of the underlined word.**
+
+The committee’s \(\underline{\textbf{admonition}}\) regarding the safety breach was taken seriously by the staff.
+A: Commendation
+B: Counsel
+C: Forewarning
+D: Reprimand
+solution:
+An admonition is a firm warning or reprimand; its opposite is commendation, formal praise. Reprimand is a synonym, and counsel and forewarning are close to the "advice" or "warning" sense.
+

@@ -12,7 +12,9 @@ export type DrillScope =
   | { kind: "attempt"; attemptId: string; title: string; mockSlug: string }
   | { kind: "chapter"; chapterId: string; title: string }
   // Today's Fix task on the board path (MENTOR_SPEC.md §4, 2026-11-07).
-  | { kind: "path" };
+  | { kind: "path" }
+  // Check-backs only (2026-12-03, lib/drill/recheck): the Review tab's "Check now".
+  | { kind: "checks" };
 
 export type ScopeCopy = {
   /** Under the page heading: "From <paper or chapter>". */
@@ -28,6 +30,16 @@ export type ScopeCopy = {
 }
 
 export function scopeCopy(scope: DrillScope): ScopeCopy {
+  if (scope.kind === "checks") {
+    return {
+      from: "Mistakes you fixed weeks ago",
+      unit: "to check",
+      again: "/drill?scope=checks&from=again",
+      anotherLabel: "Check another five",
+      otherLabel: "Fix your waiting mistakes",
+      emptyTitle: "No check-backs due",
+    };
+  }
   if (scope.kind === "path") {
     return {
       from: "From today's plan",
@@ -56,4 +68,11 @@ export function scopeCopy(scope: DrillScope): ScopeCopy {
     otherLabel: "Fix mistakes from other papers",
     emptyTitle: "Nothing left to fix from this paper",
   };
+}
+
+/** The count beside the drill's progress bar: what is left in this scope. */
+export function dueCountLine(scope: DrillScope | null, n: number): string {
+  if (n <= 0) return "";
+  if (scope?.kind === "checks") return `${n} to check`;
+  return `${n} to fix ${scope ? scopeCopy(scope).unit : "in all"}`;
 }

@@ -135,3 +135,29 @@ describe("drillVSays — what V says inside the drill's answer panel", () => {
     });
   });
 });
+
+describe("check-backs: held and slipped (2026-12-03)", () => {
+  it("a right answer to a question that was ALREADY fixed held, it did not fix anything", () => {
+    expect(answerProgress({ correct: true, stateAfter: "retired", stateBefore: "retired" })).toBe("held");
+  });
+
+  it("a wrong answer to a question that was already fixed slipped", () => {
+    expect(answerProgress({ correct: false, stateAfter: "due", stateBefore: "retired" })).toBe("slipped");
+  });
+
+  it("without the state before, nothing changes", () => {
+    expect(answerProgress({ correct: true, stateAfter: "retired" })).toBe("fixed");
+    expect(answerProgress({ correct: false, stateAfter: "due" })).toBe("wrong");
+    expect(answerProgress({ correct: true, stateAfter: "retired", stateBefore: "due" })).toBe("fixed");
+  });
+
+  it("says how long it held when the age is known, and that a slip goes back on the list", () => {
+    expect(progressLine("held", { age: "3 weeks" })).toBe("It held. Still fixed after 3 weeks.");
+    expect(progressLine("held")).toBe("It held. Still fixed.");
+    expect(progressLine("slipped")).toBe("It slipped. It's back on your list.");
+  });
+
+  it("V never says 'Fixed!' for a question that was already fixed", () => {
+    expect(drillVSays({ correct: true, progress: "held", fixedTotal: null, crowd: null, milestone: null })).toBeNull();
+  });
+});

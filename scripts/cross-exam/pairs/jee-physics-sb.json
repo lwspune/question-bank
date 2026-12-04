@@ -1,0 +1,26 @@
+{
+ "note": "JEE Mains Physics chapters -> the MH State Board Class 11 and HSC Class 12 chapters that teach them, matched by chapter name (2026-12-03; no rulings spine covers JEE Physics). XI Mathematical Methods (vectors, errors, calculus tools) rides with units and kinematics. MH XI Laws of Motion also teaches work, energy and collisions, so Work, Energy and Power shares its run. Heat is one run: XI Thermal Properties of Matter, XII Kinetic Theory of Gases and Radiation and XII Thermodynamics against the three JEE heat chapters. Circular motion questions JEE files under Motion in a Plane are taught in XII Rotational Dynamics; they are read in the rotation run only when JEE files them under rotation. Every JEE Physics chapter has a board chapter. Runs that share a board chapter are grouped, so each board question is read once against every JEE chapter it may match. Read by the main session alone, one pass (owner, 2026-12-03: no agents). Run name = <slug>-<settled date>.",
+ "exam": "JEE Mains",
+ "subject": "Physics",
+ "boardExams": { "XI": "Maharashtra State Board Class 11", "XII": "Maharashtra HSC Class 12" },
+ "boardSubjects": { "XI": "Physics", "XII": "Physics" },
+ "runs": [
+  { "slug": "jee-physics-units-kinematics", "targets": ["Units and Measurements", "Motion in a Straight Line", "Motion in a Plane"], "board": ["XI|Units and Measurements", "XI|Mathematical Methods", "XI|Motion in a Plane"] },
+  { "slug": "jee-physics-laws-of-motion", "targets": ["Laws of Motion", "Work, Energy and Power"], "board": ["XI|Laws of Motion"] },
+  { "slug": "jee-physics-rotation", "targets": ["System of Particles and Rotational Motion"], "board": ["XII|Rotational Dynamics"] },
+  { "slug": "jee-physics-gravitation", "targets": ["Gravitation"], "board": ["XI|Gravitation"] },
+  { "slug": "jee-physics-solids", "targets": ["Mechanical Properties of Solids"], "board": ["XI|Mechanical Properties of Solids"] },
+  { "slug": "jee-physics-fluids", "targets": ["Mechanical Properties of Fluids"], "board": ["XII|Mechanical Properties of Fluids"] },
+  { "slug": "jee-physics-heat", "targets": ["Thermal Properties of Matter", "Kinetic Theory", "Thermodynamics"], "board": ["XI|Thermal Properties of Matter", "XII|Kinetic Theory of Gases and Radiation", "XII|Thermodynamics"] },
+  { "slug": "jee-physics-oscillations", "targets": ["Oscillations"], "board": ["XII|Oscillations"] },
+  { "slug": "jee-physics-waves", "targets": ["Waves"], "board": ["XI|Sound", "XII|Superposition of Waves"] },
+  { "slug": "jee-physics-electrostatics", "targets": ["Electrostatics"], "board": ["XI|Electrostatics", "XII|Electrostatics"] },
+  { "slug": "jee-physics-current", "targets": ["Current Electricity"], "board": ["XI|Electric Current Through Conductors", "XII|Current Electricity"] },
+  { "slug": "jee-physics-magnetism", "targets": ["Moving Charges and Magnetism", "Magnetism and Matter"], "board": ["XI|Magnetism", "XII|Magnetic Fields due to Electric Current", "XII|Magnetic Materials"] },
+  { "slug": "jee-physics-emi-ac", "targets": ["Electromagnetic Induction", "Alternating Current"], "board": ["XII|Electromagnetic Induction", "XII|AC Circuits"] },
+  { "slug": "jee-physics-em-waves", "targets": ["Electromagnetic Waves", "Communication Systems"], "board": ["XI|Electromagnetic Waves and Communication System"] },
+  { "slug": "jee-physics-optics", "targets": ["Ray Optics", "Wave Optics"], "board": ["XI|Optics", "XII|Wave Optics"] },
+  { "slug": "jee-physics-modern", "targets": ["Dual Nature of Radiation and Matter", "Atoms", "Nuclei"], "board": ["XII|Dual Nature of Radiation and Matter", "XII|Structure of Atoms and Nuclei"] },
+  { "slug": "jee-physics-semiconductors", "targets": ["Semiconductor Electronics"], "board": ["XI|Semiconductors", "XII|Semiconductor Devices"] }
+ ]
+}

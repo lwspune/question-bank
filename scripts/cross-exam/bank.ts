@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ChapterRef, SettledFile } from "@/lib/crossExam/settled";
 import { isRunOf, type IdSets } from "@/lib/crossExam/pending";
+import { planRefs, type Plan, type PlanRun } from "@/lib/crossExam/plan";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
@@ -12,8 +13,7 @@ export const DATA_DIR = join(process.cwd(), "scripts/cross-exam/data");
 export const PLAN_DIR = join(process.cwd(), "scripts/cross-exam/pairs");
 export const WORK_DIR = "generated-papers/cross-exam";
 
-export type PlanRun = { slug: string; targets: string[]; board: string[] };
-export type Plan = { exam: string; subject: string; boardExams: Record<string, string>; runs: PlanRun[] };
+export type { Plan, PlanRun } from "@/lib/crossExam/plan";
 
 export function readPlan(path: string): Plan {
   return JSON.parse(readFileSync(path, "utf8")) as Plan;
@@ -25,18 +25,8 @@ export function planRun(plan: Plan, slug: string): PlanRun {
   return run;
 }
 
-/** The plan's chapter names as full references. A board entry is "<class key>|<chapter>". */
-export function runRefs(plan: Plan, run: PlanRun): { targets: ChapterRef[]; board: ChapterRef[] } {
-  return {
-    targets: run.targets.map((chapter) => ({ exam: plan.exam, subject: plan.subject, chapter })),
-    board: run.board.map((b) => {
-      const [cls, chapter] = b.split("|");
-      const exam = plan.boardExams[cls];
-      if (!exam) throw new Error(`board "${b}": no boardExams entry for "${cls}"`);
-      return { exam, subject: plan.subject, chapter };
-    }),
-  };
-}
+/** The plan's chapter names as full references (src/lib/crossExam/plan.ts). */
+export const runRefs = planRefs;
 
 /** Every settled run of a slug, as written in scripts/cross-exam/data. */
 export function settledRuns(slug: string): SettledFile[] {

@@ -8,9 +8,7 @@ import {
   ChevronRight,
   CloudRain,
   FlaskConical,
-  Grid3x3,
   LayoutGrid,
-  ListOrdered,
   MapPin,
   Target,
   type LucideIcon,
@@ -34,10 +32,8 @@ import {
 import { istDay } from "@/lib/play/day";
 import { RAIN_KEY, parseRainProgress } from "@/lib/play/rain";
 import { GROUPS_KEY, parseGroupsProgress } from "@/lib/play/groups";
-import { DAILY_KEY, parseDaily } from "@/lib/play/words/daily";
 import { LAUNCH_KEY, parseLaunchProgress } from "@/lib/play/launch";
 import { HUNT_KEY, parseHuntProgress } from "@/lib/play/elements";
-import { TIMELINE_KEY, parseTimelineProgress } from "@/lib/play/timeline";
 import { PIN_KEY, parsePinProgress } from "@/lib/play/pin";
 
 /**
@@ -50,33 +46,27 @@ import { PIN_KEY, parsePinProgress } from "@/lib/play/pin";
 const GAME_ICON: Record<GameKey, LucideIcon> = {
   number_rain: CloudRain,
   word_groups: LayoutGrid,
-  daily_word: Grid3x3,
   launch: Target,
   element_hunt: FlaskConical,
-  timeline: ListOrdered,
   pin_it: MapPin,
 };
 
 function useSaved() {
   const rain = useLocalStore(RAIN_KEY);
   const groups = useLocalStore(GROUPS_KEY);
-  const daily = useLocalStore(DAILY_KEY);
   const launch = useLocalStore(LAUNCH_KEY);
   const hunt = useLocalStore(HUNT_KEY);
-  const timeline = useLocalStore(TIMELINE_KEY);
   const pin = useLocalStore(PIN_KEY);
   const loaded = rain !== undefined;
   const saved = useMemo(
     () => ({
       rain: parseRainProgress(rain ?? null),
       groups: parseGroupsProgress(groups ?? null),
-      daily: parseDaily(daily ?? null),
       launch: parseLaunchProgress(launch ?? null),
       hunt: parseHuntProgress(hunt ?? null),
-      timeline: parseTimelineProgress(timeline ?? null),
       pin: parsePinProgress(pin ?? null),
     }),
-    [rain, groups, daily, launch, hunt, timeline, pin]
+    [rain, groups, launch, hunt, pin]
   );
   return { loaded, saved };
 }

@@ -1,0 +1,27 @@
+{
+ "note": "JEE Mains Mathematics chapters -> the MH State Board Class 11 and HSC Class 12 chapters that teach them, matched by chapter name (2026-12-03). scripts/syllabus/data/maths-jee-rulings.json was written against an older JEE topic list: 101 of its 112 topic names no longer exist in the bank, so it confirms only a few chapters (Matrices: XI 4 + XII 2; Complex Numbers; Application of Derivatives; Probability; Properties of Triangle: XII 3). Quadratic Equations has no State Board chapter of its own; the XI Complex Numbers chapter solves quadratics and cube roots of unity, so it is a target of the complex run. Height & Distance (15, dropped from JEE in 2025) and Properties of Triangle ride with trigonometry. Runs that share a board chapter are grouped, so each board question is read once against every JEE chapter it may match. Read by the main session alone, one pass (owner, 2026-12-03: no agents); Matrices + Determinants first as the pilot. Run name = <slug>-<settled date>.",
+ "exam": "JEE Mains",
+ "subject": "Maths",
+ "boardExams": { "XI": "Maharashtra State Board Class 11", "XII": "Maharashtra HSC Class 12" },
+ "boardSubjects": { "XI": "Mathematics", "XII": "Mathematics" },
+ "runs": [
+  { "slug": "jee-maths-matrices", "targets": ["Matrices", "Determinants"], "board": ["XI|Determinants and Matrices", "XII|Matrices"] },
+  { "slug": "jee-maths-complex", "targets": ["Complex Numbers", "Quadratic Equations"], "board": ["XI|Complex Numbers"] },
+  { "slug": "jee-maths-binomial-theorem", "targets": ["Binomial Theorem"], "board": ["XI|Binomial Theorem"] },
+  { "slug": "jee-maths-permutation-combination", "targets": ["Permutations and Combinations"], "board": ["XI|Permutations and Combination"] },
+  { "slug": "jee-maths-sequence-series", "targets": ["Sequences and Series"], "board": ["XI|Sequences and Series"] },
+  { "slug": "jee-maths-functions", "targets": ["Relations and Functions"], "board": ["XI|Sets and Relations", "XI|Functions"] },
+  { "slug": "jee-maths-trigonometry", "targets": ["Trigonometric Identities", "Trigonometric Equations", "Inverse Trigonometric Functions", "Properties of Triangle", "Height & Distance"], "board": ["XI|Angle and its Measurement", "XI|Trigonometry - I", "XI|Trigonometry - II", "XII|Trigonometric Functions"] },
+  { "slug": "jee-maths-lines", "targets": ["Straight Lines"], "board": ["XI|Straight Line", "XII|Pair of Straight Lines"] },
+  { "slug": "jee-maths-conics", "targets": ["Conic Sections"], "board": ["XI|Circle", "XI|Conic Sections"] },
+  { "slug": "jee-maths-limits-differentiation", "targets": ["Limits and Continuity", "Differentiation"], "board": ["XI|Limits", "XI|Continuity", "XI|Differentiation", "XII|Differentiation"] },
+  { "slug": "jee-maths-application-of-derivatives", "targets": ["Application of Derivatives"], "board": ["XII|Application of Derivatives"] },
+  { "slug": "jee-maths-indefinite-integration", "targets": ["Indefinite Integration"], "board": ["XII|Indefinite Integration"] },
+  { "slug": "jee-maths-definite-integration", "targets": ["Definite Integration", "Application of Integrals"], "board": ["XII|Definite Integration", "XII|Application of Definite Integration"] },
+  { "slug": "jee-maths-differential-equations", "targets": ["Differential Equations"], "board": ["XII|Differential Equations"] },
+  { "slug": "jee-maths-vectors-3d", "targets": ["Vector Algebra", "Three Dimensional Geometry"], "board": ["XII|Vectors", "XII|Line and Planes"] },
+  { "slug": "jee-maths-probability", "targets": ["Probability"], "board": ["XI|Probability", "XII|Probability Distributions", "XII|Binomial Distribution"] },
+  { "slug": "jee-maths-statistics", "targets": ["Statistics"], "board": ["XI|Measures of Dispersion"] },
+  { "slug": "jee-maths-reasoning", "targets": ["Mathematical Reasoning"], "board": ["XII|Mathematical Logic"] }
+ ]
+}

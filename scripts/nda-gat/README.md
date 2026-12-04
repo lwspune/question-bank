@@ -134,6 +134,8 @@ npm run audit:underlines
 # --- WHEN AN ANSWER KEY ARRIVES ----------------------------------------------
 # parse-key / reconcile-key / apply-adjudication / stamp-provenance / flip-public
 # then:  npx tsx scripts/mocks/build.ts --paper=gat --only=2026-Sep --apply --publish
+# then:  npm run ingest:touchpoints -- --exam=nda   (main checkout): rebuild what it lists,
+#        and run every EXAM TWINS line through scripts/cross-exam (owner, 2026-12-03)
 
 # --- THE FOUR-SERIES SOLUTION BOOK (after the bank is published) --------------
 npx tsx scripts/nda-gat/render.ts             2026-2 --series=B

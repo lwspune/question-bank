@@ -12,6 +12,19 @@ PUBLIC since 2026-10-17 (`publish.ts`), with 111 mocks (one per shift; 16 Sep 20
 2025 S2 are held, their hosted files lack a whole PART). `EXAM_REGISTRY` slug `ssc-cgl`. 2022 Tier I
 (31 shifts, sheets built) is not ingested (owner: "till 2023 only").**
 
+**Tier I 2026 (PUBLIC 2026-12-02): 29 shifts, 30 Sep to 22 Oct, from Prepp's per-shift files of
+SSC's own print (AglaSem hosts none): 2,893 rows (7 more are word-for-word repeats of CGL 2025, kept
+on their old rows via `repeats.json`), 2,892 PUBLIC, 1 HELD (1 Oct S3 Q15); 29 mocks, so 140 in all.
+Keyed on SSC's PROVISIONAL key: every judgement disagreement takes the key (`blind:` + note), a
+plainly wrong key keeps our answer with a notice (1 Oct S2 Q80, 1 Oct S3 Q46 and Q97, 15 Oct S1 Q79).
+RE-KEY against SSC's FINAL key when it lands. 8, 9, 10, 12, 23, 24, 27, 28 Oct exist only as Prepp's
+TYPED copy (not a source, parked); 30 Sep Shift 1 is hosted nowhere. See "2026: Prepp's print" below.
+`commit.ts` created a subtopic for every new topic name; 728 rows were moved into an existing
+subtopic that fits and 93 kept where none fits. It also made four new CHAPTERS (Probability, Logical
+Sequence of Words, Oscillations and Waves, Work, Energy and Power), which the ebooks' pinned order
+(`SSC_ORDER`, lib/ebooks/paperBooks.ts) then refused. Check `--dry` output for new chapter and
+subtopic names before the next `--apply`; a new chapter also needs its place in `SSC_ORDER`.**
+
 **Tier II Paper 1, CGL 2019-2025 (2026-10-17/18): 12 sittings, 1,600 rows, 1,598 PUBLIC, under its
 own exam "SSC CGL Tier II" (`ssc-cgl-tier-2`), grouped with Tier I as picker family "SSC CGL". CGL
 2019-2021 are Quantitative Abilities alone (100 q); CGL 2022 on, the five modules (150 q). 20 mocks.
@@ -255,6 +268,13 @@ npx tsx scripts/ssc-cgl/commit.ts <shiftId> --apply        # uploads figure pict
   stacked into one picture. A figure row is hashed with its picture bytes (figureAwareHash), so
   two mirror-image items with the same stock wording and answer letter are not filed as repeats
   of each other; `[figure]` options are stored as empty text beside `options.image_url`.
+- **Watermark gate** (2026-12-02): `commit.ts` scores every figure file with the shared check
+  (`scripts/lib/figures/watermark.ts`) before writing; one over the threshold is a validation
+  error (dry run shows it, `--apply` refuses). SSC charts are often blue (461 of 3,960 figures trip
+  it with no watermark), so LOOK at a flagged figure and, when clean, add `<shift>/<file>` to
+  `watermark-clean.json`. Only figures a person has looked at go there (52 so far). A hosting
+  site's watermark normally sits on the page, not in SSC's pictures; it gets in when a lane reads
+  the page as a photo (CHSL 2025, CPO 2025) or crops the rendered page.
 - **Stem pictures carry the question sentence** (found 2026-10-27): SSC often printed the whole
   question as one picture, so the page showed the sentence twice. `figures.ts` now trims it
   (`stemTrim.ts`: left-margin text lines in the sentence's type size, never a centred chart title,
@@ -344,6 +364,40 @@ Q111, Q118.
 
 Mocks (2026-10-17, owner): two per five-module sitting, built by `scripts/mocks/sscSittings.ts` `sscT2Sittings`: Sections I and II as ranked (130 q, 390 marks, 2 hours, +3/-1) and Computer Knowledge alone (20 q, 15 min), since SSC marks it qualifying only. A HELD question is left out and its section counted one short. CGL 2019-2021 (Quantitative Abilities alone) get one mock each on `SSC_CGL_T2_QUANT_PAPER` (100 q, 200 marks, 2 hours, +2/-0.5). Rebuild: `npx tsx scripts/mocks/build.ts --paper=ssc-cgl-tier-2 --apply --publish`.
 
+## 2026: Prepp's print of the 2025 render
+
+Prepp (`prepp.in/ssc-cgl-exam/question-paper-2026`, a page that refuses plain curl; read its links
+in a browser) hosts one PDF per SHIFT, saved as `C:\Vilas\LWS_Pune\SSC\CGL\2026_Tier1\SSC_CGL_2026_Tier1_<dd><Mon>_S<n>_Prepp.pdf`.
+Half its list is SSC's own sheet (header "CANDIDATE RESPONSE SHEET/GRIEVANCE SYSTEM", `Q.No: n`
+text labels, picture stems and options, the key a green cell); the other half is Prepp's TYPED
+copy (questions numbered from 1401, "Correct Ans:" lines, garbled Hindi, short of 100), kept apart
+in `2026_Tier1\typed_not_source\` and never read. Check a new file's first page before trusting it.
+
+The sheet is the 2025 render, so it goes through `extract.py` + `assemble.ts`, per shift file:
+
+```sh
+python -P scripts/ssc-cgl/extract.py t1-2026-10-14-s2 "<shift pdf>"   # one per file: renderFiles() in config.ts lists them
+npx tsx scripts/ssc-cgl/assemble.ts t1-2026-10-14                     # every shift file of the day
+python -P scripts/ssc-cgl/sheets.py t1-2026-10-14-s2
+```
+
+What differs from AglaSem's print, all handled in `extract.py` ONLY for a file with no tan border
+anywhere (`is_prepp`), so the 2025 days read byte-for-byte as before (checked on 16, 18, 23, 24 Sep):
+- **Rules are grey** (0.17 and 0.5 fills), not tan: without them no table edge is found and the
+  file reads 0 questions. Grey 0.5 is also SSC's "not answered" fill, which is why it is Prepp-only.
+- **Decoration images**: a shadow frame round every question (2370 px wide), a diagonal logo
+  (3906 px), a header logo (1490 px), and frame slices with upside-down boxes. Each became an
+  extra "cell" (Q4 read 6 cells). SSC's own pictures are under 1000 px, so anything 1200 px or
+  wider is dropped. The watermark is its own layer: the question pictures are clean.
+- **Q100's key column is 65 pt wide** ("Q.No: 100"), past the 62 pt band; Prepp allows 70.
+- **Figures** come from SSC's own image objects, as for the TCS print (`figures.ts` accepts the
+  2025 render since 2026-12-01, `figuresFromImageObjects`): run `figures.ts <shiftId>` after the
+  transcript is settled, then look at a contact sheet of `figures/<shiftId>/`. A 2026 stem is one
+  picture holding the sentence AND the figure, so stemTrim does real work here (14 of 15 trimmed
+  on 30 Sep S3, all clean).
+- **A passage set's copies are not byte-identical** (each stem is one picture, passage and
+  question together): compare pixel ROWS from the top, as above.
+
 ## CHSL 2025: the challenge-module scan
 
 SSC posted no CHSL 2025 response sheets anyone re-hosts as text; the only copies are PW's 17 Drive
@@ -419,7 +473,5 @@ npx tsx scripts/ssc-cgl/hi-commit.ts <shiftId> [--apply]   # DRY RUN by default
 
 ## Not built yet
 
-- **Figures for the 2025 render.** The TCS lane attaches figures (above); a 2025 question is
-  all pictures, so its figures would need cropping from the render. None was needed so far.
 - **Hindi for 2023 and 2024, and Hindi solutions.** The TCS sheets print Hindi too, in a
   text layer.

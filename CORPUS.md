@@ -126,11 +126,29 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## MH SSC Class 10 Marathi First Language (`mh-ssc-10`, PUBLIC 2026-12-02)
+
+**Source.** The board's own Marathi first-language papers (code 01, textbook कुमारभारती), March and June/July sittings of 2024, 2025 and 2026: six papers, 80 marks each, Marathi only. No English version exists and none is made: the rows are canonical Marathi, not translations.
+
+**Outcome.** 218 rows PUBLIC, all written answers, chapters = the paper's five sections (गद्य, पद्य, स्थूलवाचन, भाषाभ्यास, उपयोजित लेखन). Transcribed and answered in the main session, never by agents (owner). The board publishes no key, so every answer is ours, written against the textbook (lesson text, glossary meanings for idioms and technical terms). Each paper is on /question-papers (`marathi-first-language-<year>[-june|-july]`). Brief: `scripts/mh-ssc-10/MARATHI_LANGUAGE_BRIEF.md`.
+
+**Traps.** (1) The board repeats questions across sittings word for word (e.g. 'माणसे पेरा। माणुसकी उगवेल', the 2025 yoga ad), so a commit skips the duplicate and the paper page reuses the earlier row; 4 rows are shared this way. (2) The join gate rejects an answer that is mostly Latin letters, which a two-word technical-terms answer can trip: add the Marathi meaning in brackets.
+
+## MH SSC Class 10 English First Language (`mh-ssc-10`, PUBLIC 2026-12-03)
+
+**Source.** The board's own English first-language papers (code 03), March and June/July sittings of 2024, 2025 and 2026: six papers, 80 marks each. The June/July papers have a text layer; the March papers are scans read from the page images.
+
+**Outcome.** 240 rows PUBLIC (40 a paper), all written answers, chapters = the paper's six sections (Language Study, Textual Passages, Poetry, Non-textual Passage, Writing Skills, Creative Writing). Every OR choice is its own row; passages ride as `context`. Transcribed and answered in the main session, no agents (owner). No key exists, so every answer is ours. On /question-papers as `english-first-language-<year>[-june|-july]`.
+
+**Traps.** (1) `merge.ts` rewrites `questions.json` WITHOUT solutions: re-run `join-answers.ts` after any re-merge, or the commit ships unanswered rows. (2) Underlines on the text-layer papers are thin drawn rectangles under the words, not font flags: find them from the page drawings. (3) The board's misprints are kept as printed (e.g. 'He of the might limb', 'unobstructed over flow'); answers work with them.
+
 ## SSC CGL (pilot, PRIVATE, 2026-10-16)
 
 **Source.** SSC never posts its papers; the only official copy is a candidate's challenge-module response sheet (one fixed order per shift, key coloured into each option's left cell). AglaSem hosts these printed to PDF, one file per exam day (`C:\Vilas\LWS_Pune\SSC\CGL\`). Every sheet says "for personal use"; the owner decided to ingest (2026-10-16). The 2025 Tier I key is SSC's PROVISIONAL one. Runbook: `scripts/ssc-cgl/README.md`.
 
 **Outcome.** Tier I, 18 and 19 Sep 2025, all six shifts: 600 rows PRIVATE (19 Sep: 12 agent parts, blind 97/99/97, 5 flawed held: S1 Q37, Q88; S2 Q22, Q95; S3 Q88). 18 Sep, all three shifts: 300 rows PRIVATE, 11 subjects (General Awareness split CDS-style). Shift 3 was drafted by four agents (one PART each, key never shown) and reviewed in the main session: blind 97/100, keys adopted on Q44, Q50, Q99, flawed Q12, Q44, Q54. Shifts 1 and 2: blind answers agreed with the key 98/100 in each shift; SSC's key adopted on 3 (two judgement items, one fact we guessed, each with a `blind:` line); 3 rows flawed and held: one where we think the key is wrong (S2 Q87), one asking a 2024 winner whose options fit 2023 (S1 Q48), one with no true homonym (S1 Q88). No figure questions in the pilot; figures, Hindi and mocks are not built.
+
+**CGL 2026 Tier I (PUBLIC 2026-12-02).** 29 shifts (30 Sep to 22 Oct) from Prepp's per-shift files of SSC's own response-sheet print; 2,892 PUBLIC, 1 held, 29 mocks. Three traps: (1) Prepp also hosts a TYPED copy of 24 shifts, which is Prepp's retyping, not a source (parked); (2) the key is SSC's PROVISIONAL one, so the lane takes the key on every judgement call and keeps our answer, with a notice, only where the key is plainly wrong; re-key on the final key; (3) the 2026 papers used topic names 2023-2025 never did, and `commit.ts` made a new subtopic for each (204), so 728 rows were moved into a fitting existing subtopic by hand and 93 kept where none fits. Runbook: `scripts/ssc-cgl/README.md`.
 
 ## MPSC Group B & C Prelims (`mpsc-group-b-c`, added 2026-09-26)
 

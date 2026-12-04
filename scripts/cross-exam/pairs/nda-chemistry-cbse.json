@@ -1,0 +1,127 @@
+{
+  "note": "NDA Chemistry chapters -> the CBSE (NCERT) chapters that teach them, 2026-12-04 (owner: agents, up to 10 at once). Class X Science chemistry chapters (the level NDA asks) are read against ALL twelve NDA Chemistry chapters, because NDA files a fact under another chapter than the book does (lime water under Chemical Reactions, hard water under Hydrogen and Water). Classes XI and XII (NCERT exercises, plus the 2022-2026 Class 12 board papers) are mapped from the syllabus rulings' ncert.coveredBy (scripts/syllabus/data/chem-nda-rulings.json, rolled up to chapters), each run's targets widened to the NDA chapters that file the same facts. XII Surface Chemistry [Outdated] (10 old board questions) is read for NDA's colloids. Not run (no NDA subtopic cites them, or one partial citation beside a Class XI chapter): XII Chemical Kinetics, Haloalkanes and Haloarenes, Aldehydes Ketones and Carboxylic Acids, Amines, Biomolecules. Board chapters grouped so each is read once. Two passes per slice and the main session settles, per the README. Run name = <slug>-<settled date>.",
+  "exam": "NDA",
+  "subject": "Chemistry",
+  "boardExams": {
+    "X": "CBSE Class 10",
+    "XI": "CBSE Class 11",
+    "XII": "CBSE Class 12"
+  },
+  "boardSubjects": {
+    "X": "Science"
+  },
+  "runs": [
+    {
+      "slug": "nda-chemistry-cbse-x-acids-reactions",
+      "targets": [
+        "Acids, Bases and Salts",
+        "Atomic Structure and Periodic Classification",
+        "Carbon and Its Compounds",
+        "Chemical Bonding",
+        "Chemical Reactions",
+        "Chemistry in Everyday Life",
+        "Hydrogen and Water",
+        "Industrial and Applied Chemistry",
+        "Matter and Its States",
+        "Metals and Non-Metals",
+        "Mole Concept and Stoichiometry",
+        "Practical Chemistry"
+      ],
+      "board": [
+        "X|Acids, Bases and Salts",
+        "X|Chemical Reactions and Equations"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-cbse-x-metals-carbon",
+      "targets": [
+        "Acids, Bases and Salts",
+        "Atomic Structure and Periodic Classification",
+        "Carbon and Its Compounds",
+        "Chemical Bonding",
+        "Chemical Reactions",
+        "Chemistry in Everyday Life",
+        "Hydrogen and Water",
+        "Industrial and Applied Chemistry",
+        "Matter and Its States",
+        "Metals and Non-Metals",
+        "Mole Concept and Stoichiometry",
+        "Practical Chemistry"
+      ],
+      "board": [
+        "X|Metals and Non-metals",
+        "X|Carbon and its Compounds",
+        "X|Periodic Classification of Elements [Outdated]"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-cbse-structure",
+      "targets": [
+        "Mole Concept and Stoichiometry",
+        "Atomic Structure and Periodic Classification",
+        "Chemical Bonding",
+        "Matter and Its States",
+        "Hydrogen and Water",
+        "Chemical Reactions"
+      ],
+      "board": [
+        "XI|Some Basic Concepts of Chemistry",
+        "XI|Structure of Atom",
+        "XI|Classification of Elements and Periodicity in Properties",
+        "XI|Chemical Bonding and Molecular Structure"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-cbse-equilibrium-redox",
+      "targets": [
+        "Acids, Bases and Salts",
+        "Chemical Reactions",
+        "Hydrogen and Water",
+        "Matter and Its States",
+        "Metals and Non-Metals",
+        "Mole Concept and Stoichiometry",
+        "Industrial and Applied Chemistry"
+      ],
+      "board": [
+        "XI|Thermodynamics",
+        "XI|Equilibrium",
+        "XI|Redox Reactions",
+        "XII|Solutions",
+        "XII|Electrochemistry",
+        "XII|Surface Chemistry [Outdated]"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-cbse-organic",
+      "targets": [
+        "Carbon and Its Compounds",
+        "Chemistry in Everyday Life",
+        "Industrial and Applied Chemistry",
+        "Matter and Its States",
+        "Practical Chemistry",
+        "Acids, Bases and Salts"
+      ],
+      "board": [
+        "XI|Organic Chemistry – Some Basic Principles and Techniques",
+        "XI|Hydrocarbons",
+        "XII|Alcohols, Phenols and Ethers"
+      ]
+    },
+    {
+      "slug": "nda-chemistry-cbse-elements",
+      "targets": [
+        "Metals and Non-Metals",
+        "Industrial and Applied Chemistry",
+        "Hydrogen and Water",
+        "Carbon and Its Compounds",
+        "Atomic Structure and Periodic Classification",
+        "Chemistry in Everyday Life",
+        "Chemical Bonding"
+      ],
+      "board": [
+        "XII|The d-and f-Block Elements",
+        "XII|Coordination Compounds"
+      ]
+    }
+  ]
+}

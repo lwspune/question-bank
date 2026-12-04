@@ -1,4 +1,4 @@
-import { Check, CircleDot, Clock, X, Minus, Gift } from "lucide-react";
+import { Check, CircleDot, Clock, X, Minus, Gift, Users } from "lucide-react";
 import { questionTimeLine } from "@/lib/mocks/startPage";
 import { formatNumericKey } from "@/lib/questions/formatKey";
 import KatexRenderer from "@/components/math/KatexRenderer";
@@ -93,7 +93,7 @@ function ReviewCard({
     /* The findings card at the top of the result page links to #q<n>, so each
        card is the anchor for its own question. Position, not question id: it
        is what the student saw on the paper and what the card names. */
-    <li id={`q${item.position}`} data-verdict={item.verdict} className={cn("scroll-mt-20 rounded-lg border border-l-4 bg-card p-4", border)}>
+    <li id={`q${item.position}`} data-verdict={item.verdict} data-trap={item.trap ? "1" : undefined} className={cn("scroll-mt-20 rounded-lg border border-l-4 bg-card p-4", border)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-xs text-muted-foreground">Q{item.position}</span>
         <PresentButton
@@ -122,6 +122,12 @@ function ReviewCard({
           <VerdictBadge verdict={item.verdict} partial={item.partial} marks={item.marksEarned} />
         )}
       </div>
+      {item.trap && item.selectedLabel && (
+        <span className="mt-2 inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+          <Users className="h-3.5 w-3.5" aria-hidden />
+          You picked {item.selectedLabel}, the common trap
+        </span>
+      )}
       {item.cancelledNote && <CancelledNotice note={item.cancelledNote} alt={altLangOf(item)} className="mt-2" />}
       {item.grace && !item.cancelledNote && (
         <p className="mt-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300">

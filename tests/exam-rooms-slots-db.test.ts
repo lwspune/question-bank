@@ -54,10 +54,16 @@ describe.skipIf(!HAS_ENV)("exam room daily slots + answer tally (0304)", () => {
     if (rooms.error) throw new Error(rooms.error.message);
     const { data: qs } = await admin.from("questions").select("id").eq("question_format", "mcq").like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`).order("id").limit(2);
     [questionId, otherQuestionId] = qs!.map((q) => q.id as string);
+    // A run whose assertion failed left its rows behind, and the tally counts every run's
+    // rows on the same seed question, so clear every earlier run's before this one counts.
+    await admin.from("user_activity").delete().like("dedupe_key", "slots-test-%");
+    await admin.from("question_item_stats").delete().like("source_ref", "slots-test-%");
   });
 
   afterAll(async () => {
     if (!admin) return;
+    await admin.from("user_activity").delete().like("dedupe_key", `slots-test-${RUN_ID}-%`);
+    await admin.from("question_item_stats").delete().like("source_ref", `slots-test-${RUN_ID}-%`);
     await admin.from("exam_rooms").delete().in("exam_slug", [ROOM, ROOM2]); // cascades
     if (mockId) await admin.from("mock_tests").delete().eq("id", mockId); // cascades to attempts and answers
     for (const id of users) await admin.auth.admin.deleteUser(id);
@@ -185,8 +191,5 @@ describe.skipIf(!HAS_ENV)("exam room daily slots + answer tally (0304)", () => {
     // 2 of 3 (circles) + 1 of 2 (activity) + 4 of 10 (tracker, current text only) + 1 of 2 (mocks).
     expect(byQ.get(questionId)).toMatchObject({ answered: 17, correct: 8 });
     expect(byQ.has(otherQuestionId)).toBe(false);
-
-    await admin.from("user_activity").delete().like("dedupe_key", `slots-test-${RUN_ID}-%`);
-    await admin.from("question_item_stats").delete().like("source_ref", `slots-test-${RUN_ID}-%`);
   });
 });

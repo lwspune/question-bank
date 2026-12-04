@@ -6,7 +6,7 @@ export const SSC_PP_WEIGHTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A seller who hands over less than he charges for gains on quantity as well as on price; both effects multiply, and 'cost of x articles equals selling price of y' is the same idea counted in pieces.",
   whyItMatters:
-    "28 questions in the bank, 20 of them MODERATE, which makes this the hardest page of the chapter for its size. Every one is the same comparison of what the customer pays for against what the seller gives, so learn the one factor and the dishonest-dealer questions become two-line sums.",
+    "29 questions in the bank, 21 of them MODERATE, which makes this the hardest page of the chapter for its size. Every one is the same comparison of what the customer pays for against what the seller gives, so learn the one factor and the dishonest-dealer questions become two-line sums.",
   concepts: [
     {
       kind: "formula" as const,

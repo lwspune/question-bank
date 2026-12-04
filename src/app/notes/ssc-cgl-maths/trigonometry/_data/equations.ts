@@ -6,7 +6,7 @@ export const SSC_TG_EQUATIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Solve for θ by turning the equation into a single ratio and reading the table, and find how large or small an expression in sin θ and cos θ can be.",
   whyItMatters:
-    "15 questions in the bank, 12 of them from 2024. The equations almost always land on 30°, 45° or 60°, so with angle options the quickest check is to put each option in. The greatest-value questions rest on one fact: a sin θ + b cos θ never passes √(a² + b²).",
+    "21 questions in the bank, 12 of them from 2024 and 6 from 2026. The equations almost always land on 30°, 45° or 60°, so with angle options the quickest check is to put each option in. The greatest-value questions rest on one fact: a sin θ + b cos θ never passes √(a² + b²).",
   concepts: [
     {
       kind: "formula" as const,

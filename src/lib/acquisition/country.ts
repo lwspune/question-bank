@@ -9,6 +9,12 @@ export const COUNTRY_HEADER = "x-vercel-ip-country";
  */
 export const CF_COUNTRY_HEADER = "cf-ipcountry";
 
+/**
+ * The header CloudFront sets on every request it forwards (AWS move, 2026-12-03), same format.
+ * Read instead of Vercel's only when the Lambda's own settings say HOST_PLATFORM=aws.
+ */
+export const AWS_COUNTRY_HEADER = "cloudfront-viewer-country";
+
 /** Cloudflare's two-letter codes that name no country: XX unknown, T1 Tor. */
 const NOT_A_COUNTRY = new Set(["XX", "T1"]);
 
@@ -21,13 +27,19 @@ const NOT_A_COUNTRY = new Set(["XX", "T1"]);
  * any header with a request, and the country picks the price at checkout, so a
  * header the host does not overwrite must never be trusted. Vercel's by default
  * (Vercel, local dev, tests); Cloudflare's when `HOST_PLATFORM` is "cloudflare",
- * which only the Worker's wrangler.jsonc `vars` set.
+ * which only the Worker's wrangler.jsonc `vars` set; CloudFront's when it is "aws",
+ * which only the Lambda's settings set.
  */
 export function readCountry(
   headers: Pick<Headers, "get">,
   env: Record<string, string | undefined> = process.env
 ): string | null {
-  const name = env.HOST_PLATFORM === "cloudflare" ? CF_COUNTRY_HEADER : COUNTRY_HEADER;
+  const name =
+    env.HOST_PLATFORM === "cloudflare"
+      ? CF_COUNTRY_HEADER
+      : env.HOST_PLATFORM === "aws"
+        ? AWS_COUNTRY_HEADER
+        : COUNTRY_HEADER;
   const v = headers.get(name)?.trim().toUpperCase();
   return v && /^[A-Z]{2}$/.test(v) && !NOT_A_COUNTRY.has(v) ? v : null;
 }

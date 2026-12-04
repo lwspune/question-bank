@@ -6,7 +6,7 @@ export const SSC_AI_RECIPROCAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "From x + 1/x or x − 1/x to their squares and fourth powers, switching between the two signs, and getting x + 1/x out of an equation or a surd.",
   whyItMatters:
-    "35 questions in the bank, and seven of them come from the 2025 shifts. Every one rests on one fact: x times 1/x is 1, so when you square x ± 1/x the cross term is just 2. Learn the ladder and the sign rule and most of these take a single line.",
+    "44 questions in the bank, and seven of them come from the 2025 shifts. Every one rests on one fact: x times 1/x is 1, so when you square x ± 1/x the cross term is just 2. Learn the ladder and the sign rule and most of these take a single line.",
   concepts: [
     {
       kind: "formula" as const,

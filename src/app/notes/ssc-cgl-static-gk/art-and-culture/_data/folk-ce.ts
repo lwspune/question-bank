@@ -6,7 +6,7 @@ export const SSC_SAC_FOLK_CE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The folk dances of Chhattisgarh, Madhya Pradesh and Jharkhand, of Odisha with the three styles of Chhau, and of the North-East and Sikkim, each with its state, its people and one detail.",
   whyItMatters:
-    "33 questions in the bank: 14 from the 2023 shifts, 5 from 2024 and 14 from 2025. Chhattisgarh's Panthi alone is asked four times and Tripura's Hojagiri three times. The three match-the-following questions of this chapter sit here because they pair these dances with the western ones of the page before.",
+    "37 questions in the bank: 14 from the 2023 shifts, 5 from 2024, 14 from 2025 and 4 from 2026. Chhattisgarh's Panthi alone is asked four times and Tripura's Hojagiri three times. The three match-the-following questions of this chapter sit here because they pair these dances with the western ones of the page before.",
   concepts: [
     {
       kind: "reference" as const,

@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { ArrowRight, Check, Clock, Loader2, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Check, Clock, Loader2, RefreshCw, RotateCcw, X } from "lucide-react";
 import BlockText from "@/components/math/BlockText";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
 import type { AnswerOutcome, ServedQuestion } from "@/lib/drill/service";
+import TrapLine from "@/components/reveal/TrapLine";
 import { invalidatePulse } from "@/lib/viewer/usePulse";
 import { drillVSays, progressLine } from "@/lib/drill/progress";
-import { scopeCopy, type DrillScope as Scope } from "@/lib/drill/scope";
+import { dueCountLine, scopeCopy, type DrillScope as Scope } from "@/lib/drill/scope";
 import { drillHref } from "@/lib/drill/from";
 import PushOptIn from "@/components/push/PushOptIn";
 import RepeatLineView from "@/components/question/RepeatLineView";
@@ -165,7 +166,7 @@ export default function DrillRunner({
           {index + 1} <span className="text-muted-foreground">of {questions.length}</span>
         </span>
         <span className="text-xs text-muted-foreground">
-          {dueTotal > 0 ? `${dueTotal} to fix ${scope ? scopeCopy(scope).unit : "in all"}` : ""}
+          {dueCountLine(scope, dueTotal)}
           {dueTotal > 0 && fresh > 0 ? " \u00b7 " : ""}
           {fresh > 0 ? `${fresh} new` : ""}
         </span>
@@ -192,7 +193,18 @@ export default function DrillRunner({
               New
             </span>
           )}
+          {question.check && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-brand-accent">
+              <RefreshCw className="h-3 w-3" aria-hidden />
+              Check-back
+            </span>
+          )}
         </p>
+        {question.check && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            You fixed this {question.check.age} ago. Is it still fixed?
+          </p>
+        )}
 
         {question.context && (
           <div className="mt-3 border-l-2 border-muted pl-3 font-serif text-sm italic text-muted-foreground">
@@ -393,9 +405,11 @@ export default function DrillRunner({
                     answered.correct ? "text-emerald-700 dark:text-emerald-400" : "text-red-600"
                   )}
                 >
-                  {progressLine(answered.progress)}
+                  {progressLine(answered.progress, { age: question.check?.age })}
                 </p>
               )}
+              {/* The common trap (lib/questions/commonTrap): the wrong option most others pick. */}
+              {answered?.trap && <TrapLine label={answered.trap} />}
               {question.repeat && (
                 <RepeatLineView line={question.repeat} questionId={question.id} from="drill" record="all" correct={answered?.correct ?? null} />
               )}

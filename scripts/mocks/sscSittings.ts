@@ -37,6 +37,8 @@ export type SscSitting = {
   graceNumbers: number[];
   overrides: SscOverride[];
   hold?: string;
+  /** Bank subjects of questions HELD keeps PRIVATE; withHeld() takes them off their sections. */
+  heldSubjects?: string[];
 };
 type Repeat = { number: number; questionId: string; first: string };
 
@@ -59,7 +61,8 @@ export function deriveSscSittings(
   shifts: Record<string, Shift>,
   transcripts: Record<string, TranscriptQuestion[]>,
   repeats: Record<string, Repeat[]>,
-  missing: Record<string, Record<number, number[]> | undefined>
+  missing: Record<string, Record<number, number[]> | undefined>,
+  held: Record<string, number[]> = {}
 ): SscSitting[] {
   return Object.entries(shifts)
     // Tier II is its own exam (SSC CGL Tier II) with its own marking: never a Tier I mock.
@@ -74,6 +77,11 @@ export function deriveSscSittings(
         return { questionNumber: r.number, questionId: r.questionId, subjectName: q.subject ?? SECTION_SUBJECTS[part][0], answer: q.answer };
       });
       const lacks = missing[s.day]?.[s.shift] ?? [];
+      const heldSubjects = (held[id] ?? []).map((n) => {
+        const q = byNumber.get(n);
+        if (!q) throw new Error(`${id}: HELD names Q${n}, which its transcript does not hold`);
+        return q.subject ?? SECTION_SUBJECTS[PARTS[Math.floor((n - 1) / 25)]][0];
+      });
       return {
         key: id,
         sourceFile: s.sourceFile,
@@ -83,6 +91,7 @@ export function deriveSscSittings(
         graceNumbers: blocks.filter((q) => q.flawed).map((q) => q.number),
         overrides,
         ...(lacks.length ? { hold: `${runs(lacks)} are not in the hosted file (${lacks.length} of 100)` } : {}),
+        ...(heldSubjects.length ? { heldSubjects } : {}),
       };
     });
 }
@@ -96,7 +105,7 @@ export function sscSittings(): SscSitting[] {
   }
   const repeats: Record<string, Repeat[]> = JSON.parse(readFileSync(join(TRANSCRIPTS, "..", "repeats.json"), "utf8"));
   const missing = Object.fromEntries(Object.entries(DAYS).map(([day, d]) => [day, d.missing]));
-  return deriveSscSittings(SHIFTS, transcripts, repeats, missing);
+  return deriveSscSittings(SHIFTS, transcripts, repeats, missing, HELD);
 }
 
 /**

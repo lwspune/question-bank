@@ -107,6 +107,15 @@ export const PAPER_PAGES_SIGNUPS_KEEP = 10;
 export const PAPER_PAGES_CHATGPT_KEEP = 2;
 
 /**
+ * "question-pages" (QUESTION_PAGES_SPEC.md section 6): roll the pages out to
+ * every exam if pilot pages bring this many ChatGPT signups in 4 weeks and the
+ * site's Google-indexed count does not fall...
+ */
+export const QUESTION_PAGES_SIGNUPS_KEEP = 30;
+/** ...and drop them under this many. */
+export const QUESTION_PAGES_SIGNUPS_DROP = 10;
+
+/**
  * "notes-titles": keep the student wording on the notes titles if signups
  * whose first page was a /notes page reach this share of all signups in the
  * window. A SHARE, not a count: the four weeks before already held 20 of 511
@@ -589,6 +598,28 @@ export const ME_CLASS_OFFER_YES_KEEP_PCT = 5;
 export const NOTES_VISUALS_OPENERS_KEEP = 100;
 export const NOTES_VISUALS_PRACTISE_PCT = 20;
 /**
+ * "fix-checks": drills started in the 30 days to 2026-12-03 (staff left out)
+ * that reached drill_completed within 2 hours: 936 of 1,632 (57%). Check-backs
+ * must not cost more than FIX_CHECKS_COMPLETION_DROP_POINTS of it.
+ */
+export const FIX_CHECKS_COMPLETION_BASELINE_PCT = 57;
+export const FIX_CHECKS_COMPLETION_DROP_POINTS = 2;
+/** Check-backs answered in 4 weeks for the read to mean anything. */
+export const FIX_CHECKS_ANSWERED_MIN = 100;
+/**
+ * "answer-or-skip": points by which students who saw the card must cut wrong
+ * answers per answered question MORE than students who never saw it (their
+ * papers before vs after the first view), with score share holding up.
+ */
+export const ANSWER_OR_SKIP_WRONG_DROP_POINTS = 3;
+/**
+ * "common-trap": bank wrong answers that picked the trap option, 42 to 14 days
+ * before 2026-12-03 (staff left out): 622 by 263 students, 22.3% answered
+ * right within 14 days. The line must lift that by COMMON_TRAP_KEEP_POINTS.
+ */
+export const COMMON_TRAP_FIXED_BASELINE_PCT = 22.3;
+export const COMMON_TRAP_KEEP_POINTS = 5;
+/**
  * "partner-courses": different students (accounts, else browsers; staff left
  * out) who tap a partner course on /store in 6 weeks, for the trial to be taken
  * to Defence Mania as a commission or coupon deal (owner, 2026-11-17).
@@ -700,7 +731,11 @@ export type Readout =
   | "partner-courses"
   | "exam-rooms"
   | "homi-bhabha-score"
-  | "download-pass";
+  | "download-pass"
+  | "question-pages"
+  | "fix-checks"
+  | "answer-or-skip"
+  | "common-trap";
 
 export type Experiment = {
   id: string;
@@ -1224,7 +1259,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
       "Every mock's instructions page gets a \"Before you start\" card computed from that paper's own marking: on JEE, NEET, SSC, MPSC Prelims and CLAT even a blind guess gains; on NDA, CDS, UPSC and SSC Tier II rule out one option first; on MHT-CET and board chapter tests a wrong answer costs nothing; JEE numeric answers cost 1 mark. Plus the paper's strategy guide where one exists. The Instructions' \"skip if unsure\" went: it was wrong wherever a blind guess gains.",
     why: "Fair full attempts in the 60 days to 2026-11-11 left 51.6% of questions blank on papers where a blind guess gains, and 52.6% on papers with no penalty at all, where a blank is never better than a guess. Guide insight surfaced where it can still change the score (owner, 2026-11-11).",
     metric:
-      "Blank share (skipped_count over all questions) on fair full attempts (40%+ of the time used, a fifth answered), split by the card's line: blind guess gains, rule out one, no penalty. Baseline 51.6% / 59.3% / 52.6% (25, 15, 7 attempts). Blanks include questions never reached, which the card cannot fix",
+      "Blank share (skipped_count over all questions) on fair full attempts (40%+ of the time used, a fifth answered), split by the card's line: blind guess gains, rule out one, no penalty. Baseline 51.6% / 59.3% / 52.6% (25, 15, 7 attempts). Blanks include questions never reached, which the card cannot fix. From 2026-12-03 Answer or skip (experiment answer-or-skip) also tells students on penalty papers where to answer more: read blind-gain papers before and after that date apart (no-penalty papers are untouched by it)",
     rule: "Keep it if the blank share on blind-gain and no-penalty papers falls by 5+ points with no fall in score per attempt; small numbers, so read it with the attempt counts.",
     liveSince: "2026-11-11",
     windowDays: 42,
@@ -1252,7 +1287,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
       "On a bank question card, a miss on a question the student had missed before says so as the one line under the answer: \"You picked B here last time too (12 Nov).\", or names the other option, or the mock it was missed in. The line is one of the teaching moments (lib/questions/teachingMoment), which show at most one per answer; it comes before the stuck offer. The Fix nudge (every 5th miss) was retired in the same change.",
     why: "Owner's call after the 2026-11-14 teaching-moments research: about 170 of these a month on the bank, and 59% picked the same wrong option again. Naming the repeat costs no new content and points the student at the step they keep missing.",
     metric:
-      "Lines shown (surface_viewed teaching_moment, metadata.moment same_mistake); of those moments, the share answered right on the same question within 14 days, and the share with no answer within 20 minutes. Before/after, no held-back group (owner's call).",
+      "Lines shown (surface_viewed teaching_moment, metadata.moment same_mistake); of those moments, the share answered right on the same question within 14 days, and the share with no answer within 20 minutes. Before/after, no held-back group (owner's call). From 2026-12-03 the common trap line (experiment common-trap) can sit beside it on the same answer: read moments before and after that date apart",
     rule: `Keep it if fixed-within-14-days rises 5+ points above ${SAME_MISTAKE_FIXED_BASELINE_PCT}% without leaving rising 5+ points above ${SAME_MISTAKE_LEAVE_BASELINE_PCT}%. Drop it if leaving rises 5+ points. About 150 moments a month, so a change under 5 points is noise.`,
     liveSince: "2026-11-15",
     windowDays: 42,
@@ -1720,7 +1755,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
       "A Play button in the header (after Ebooks and Classes) opens /play: 60-second rounds of whole-number sums in 8 levels (add and subtract to 20, tables, division, two-digit sums, tables to 20, bigger times and divide, order of operations, two-digit times two-digit). A level is cleared by enough right answers at 80%+ and opens the next. Fun without rankings: a combo, a personal best and a race against your own best round. Anyone can play; progress is kept in the browser. To fit Play on a 360 px phone the words \"PYQ Vault\" now hide below 640 px (logo stays) and the header pills are 4 px narrower.",
     why: "The owner sees students slip on everyday calculation in class, and studying is a chore, so a game may bring them back. The real question is whether it brings them back to STUDY, not just to the game.",
     metric:
-      "Signed-in students with a play_round (migration 0267), rounds each, levels cleared; for players, study days (mocks, drill, bank answers) in the 7 days after their first round vs the 7 days before (scripts/play/readout.sql). Header Play taps (play_link_click) and every round signed in or out (play_round_end) in Vercel by hand. Classes and Ebooks are header buttons too: read their taps across 2026-11-16 with care. From 2026-11-17 /play is a hub (a ring of subjects) and the maths game moved to /play/maths, one tap further from the header; two English word games joined it (play_round with metadata.game word_builder or daily_word). Every game counts as playing; the readout also splits players by game. Read across 2026-11-17 with care. From 2026-11-18 /play is seven arcade games (Number Rain replaces the speed game at /play/maths; Word Builder is gone; play_round metadata.game number_rain, word_groups, daily_word, launch, element_hunt, timeline, pin_it), so read across 2026-11-18 with care too. From the deploy after 2026-11-23 Number Rain and Launch changed after the first rounds showed early drop-off: Number Rain got a gentle start, slower two-digit worlds (15 s+, at most 4 sums on screen for the first 10) and 3 stars a world; Launch keeps earlier shots on screen, aims by pulling back, shows aim help on levels 1-5, and shots never run out, so a Launch play_round is now one go at a level (reported on the hit, or as a miss when the player leaves the level) where it was 3 shots: read Launch rounds and clear rates across that deploy with care",
+      "Signed-in students with a play_round (migration 0267), rounds each, levels cleared; for players, study days (mocks, drill, bank answers) in the 7 days after their first round vs the 7 days before (scripts/play/readout.sql). Header Play taps (play_link_click) and every round signed in or out (play_round_end) in Vercel by hand. Classes and Ebooks are header buttons too: read their taps across 2026-11-16 with care. From 2026-11-17 /play is a hub (a ring of subjects) and the maths game moved to /play/maths, one tap further from the header; two English word games joined it (play_round with metadata.game word_builder or daily_word). Every game counts as playing; the readout also splits players by game. Read across 2026-11-17 with care. From 2026-11-18 /play is seven arcade games (Number Rain replaces the speed game at /play/maths; Word Builder is gone; play_round metadata.game number_rain, word_groups, daily_word, launch, element_hunt, timeline, pin_it), so read across 2026-11-18 with care too. From the deploy after 2026-11-23 Number Rain and Launch changed after the first rounds showed early drop-off: Number Rain got a gentle start, slower two-digit worlds (15 s+, at most 4 sums on screen for the first 10) and 3 stars a world; Launch keeps earlier shots on screen, aims by pulling back, shows aim help on levels 1-5, and shots never run out, so a Launch play_round is now one go at a level (reported on the hit, or as a miss when the player leaves the level) where it was 3 shots: read Launch rounds and clear rates across that deploy with care. From the deploy after 2026-12-03 Daily Word and Timeline are gone (the least played: 7 and 8 players in two weeks; History leaves the ring), and Number Rain and Element Hunt changed to get more players past world 1: Number Rain has 5 lives in world 1, hearts that give a life back, one second chance a round, and a round now carries on into the world it opens (play_round gains a start field, the world it began in; world is where it ended and score is the whole round's); Element Hunt opens world 2 at 120 (was 250), names the element in the first 5 clues and adds 2 s per 5 right in a row. Read play counts and world-1 clear rates across it with care",
     rule: `Read once ${PLAY_PLAYERS_MIN}+ signed-in students have played. Keep Play in the header if players' study days after their first round are at least the days before (median) and a quarter or more play on 2+ days; if study days fall, the game is replacing study: move it off the header. Below ${PLAY_PLAYERS_MIN} players at the check, take the button out and link /play from mock results only.`,
     liveSince: "2026-11-16",
     windowDays: 28,
@@ -1911,6 +1946,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     status: "running",
   },
   {
+    id: "question-pages",
+    title: "One page per question (pilot)",
+    change:
+      "Every past-year question with a worked solution in JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025 (~14,900) gets its own page under its chapter, /questions/<exam>/<subject>/<chapter>/<first words>-<id>: the stem as the heading, the answer and full solution open with no sign-in, the sitting, the repeat line, the share who got it right, the chapter's weight, the paper's previous and next question and similar questions. Each chapter page's card links it (Question page). Bing first: a googlebot-only noindex, a separate sitemap (/questions-sitemap.xml) sent to Bing and IndexNow, not to Google.",
+    why: "ChatGPT brings ~57% of signups and links chapter pages (897 of ~1,430 ChatGPT signups in the 28 days to 2026-12-01 landed on one), never a question: no page of ours is a close match for a pasted question, the search Allen, Cracku and Competishun each answer with one page per question.",
+    metric:
+      "ChatGPT signups whose first page was a question page (student_profiles.acq_landing with five path segments under /questions), against chapter-page landings for the same exams (baseline 28 days to 2026-12-01: MH HSC 12 223, SSC CGL 134, JEE Mains 55); the pilot's indexed share in Bing Webmaster Tools; the site's Google-indexed count",
+    rule: `Roll out to every exam if pilot pages bring ${QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups in 4 weeks and the site's Google-indexed count does not fall; drop them under ${QUESTION_PAGES_SIGNUPS_DROP}. Proposal: the owner sets the final rule.`,
+    liveSince: "2026-12-01",
+    windowDays: 28,
+    readout: "question-pages",
+    status: "running",
+  },
+  {
     id: "download-pass",
     title: "A short Download Pass after a no at a download box",
     change:
@@ -2023,6 +2072,48 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "notes-visuals",
     status: "running",
   },
+  {
+    id: "fix-checks",
+    title: "Check-backs: a fixed mistake comes back once to see if it held",
+    change:
+      "A question fixed in the drill (right after a miss) comes back once, 14+ days later, in a free place of Fix your mistakes (at most 2 in a drill, never pushing out a waiting mistake, never counted as waiting). It carries a Check-back pill and \"You fixed this 3 weeks ago. Is it still fixed?\"; right says \"It held\", wrong puts it back on the list (the old rule). /drill?scope=checks serves check-backs alone.",
+    why: "A question got wrong and then right was right again 82% of the time when it came back within a week and 59% after a week or more: about 4 in 10 fixes fade. On 2026-12-03, 469 students had 3,312 fixes 14+ days old that nothing had checked, and only 117 fixes had ever been seen again that late (43 held, 74 slipped).",
+    metric:
+      "Check-backs answered (drill answers with metadata.check), the share held, and slipped ones fixed again within 14 days; drill completion (drill_completed within 2 hours of drill_started) against the 57% before. scripts/drill/fix-checks-readout.sql",
+    rule: `Read at 4 weeks. Keep if ${FIX_CHECKS_ANSWERED_MIN}+ check-backs are answered and drill completion stays within ${FIX_CHECKS_COMPLETION_DROP_POINTS} points of ${FIX_CHECKS_COMPLETION_BASELINE_PCT}%. If completion falls further, bring it to the owner with a choice: 1 check-back a drill, or check-backs only on /drill?scope=checks.`,
+    liveSince: "2026-12-03",
+    windowDays: 28,
+    readout: "fix-checks",
+    status: "running",
+  },
+  {
+    id: "answer-or-skip",
+    title: "Answer or skip: where answering earns marks and where it costs them",
+    change:
+      "On /performance, for the subject on screen (penalty papers only), a card from the student's own first sittings: marks earned vs given back to wrong answers, chapters to try more in (sure above break-even by a 90% bound over 1.6x, 3+ left blank), chapters costing marks so far (net below zero), and quick guesses (under 45% right with a median answer under a third of the time allowed). Each chapter needs 8+ answers. On a mock result, \"Marks you gave back\": that paper's cost, the chapter to try more in, and how the answers flagged \"not sure\" did (5+).",
+    why: "Measured 2026-12-03 on first sittings: students give back 29% of the marks they earn to wrong answers; 217 of 301 are clearly above break-even in some chapter and still skip there; 40 have a chapter that has lost marks. A score cannot show any of it. On 400 students the card names a chapter on 206 of 538 subject cards, and a result card fits 785 papers.",
+    metric:
+      "Students shown it (surface_viewed answer_or_skip, where progress / result) and Fix taps (drill from answer_or_skip). For students with papers before and after their first view: wrong answers per answered question, blank share and score share of max, against students who never saw it over the same dates. scripts/performance/answer-or-skip-readout.sql",
+    rule: `Read at 6 weeks. Keep if students who saw it cut wrong answers per answered question ${ANSWER_OR_SKIP_WRONG_DROP_POINTS}+ points more than those who never saw it, and their score share does not fall against them. If nothing moves, bring the numbers to the owner (keep it as information, or take the result card off). Small numbers: a rough read.`,
+    liveSince: "2026-12-03",
+    windowDays: 42,
+    readout: "answer-or-skip",
+    status: "running",
+  },
+  {
+    id: "common-trap",
+    title: "The common trap: your wrong answer is the one most others pick",
+    change:
+      "After a wrong answer on the bank, in Fix your mistakes and in a mock's review, one quiet line when the option picked is the question's common trap: \"Most students who miss this pick B too. It's this question's common trap.\" The rule is the question pages': 5+ other students wrong (the student asking is left out, migration 0309), one option at least half of their picks and 1.5x the next. The mock review adds a summary line, a Traps filter and a tag on each such card. No button, never before an answer, never in a running mock.",
+    why: "On 440 questions with 8+ students wrong, 60% picked the same option; in the 28 days to 2026-12-03, 1,237 bank wrong answers by 459 students were that option. Knowing a slip is the known one points the student at the step the solution is about.",
+    metric:
+      "Lines shown (surface_viewed common_trap: from bank, drill, mock_review); of bank and drill lines 14+ days old, the share whose question the student answered right within 14 days, against 22.3% before (bank only). scripts/questions/common-trap-readout.sql",
+    rule: `Read at 6 weeks. Keep if fixed-within-14-days on trap lines rises ${COMMON_TRAP_KEEP_POINTS}+ points above ${COMMON_TRAP_FIXED_BASELINE_PCT}%. If it does not move, bring it to the owner: the line costs nothing to show, so keeping it as information is a fair choice. About 600 moments a month on the bank, so under 5 points is noise.`,
+    liveSince: "2026-12-03",
+    windowDays: 42,
+    readout: "common-trap",
+    status: "running",
+  },
 ];
 
 export type DecidedAgainst = { title: string; decision: string; on: string; why: string };
@@ -2123,11 +2214,23 @@ export type ReadingMetric =
   | "v-follow-up"
   | "visual-finished"
   | "visual-still"
-  | "homework-day-visitors";
+  | "homework-day-visitors"
+  | "question-page-signups"
+  | "question-page-bing-indexed";
 
 export type Reading = { on: string; value: number; note?: string };
 
 export const READINGS: Record<ReadingMetric, { label: string; source: string; entries: Reading[] }> = {
+  "question-page-signups": {
+    label: "ChatGPT signups whose first page was a question page",
+    source: "student_profiles (staff excluded) where acq_source ilike '%chatgpt%' and acq_landing has five path segments under /questions, created_at >= the live date",
+    entries: [],
+  },
+  "question-page-bing-indexed": {
+    label: "Question pages indexed by Bing",
+    source: "Bing Webmaster Tools, Sitemaps: /questions-sitemap.xml, indexed URLs (read by hand)",
+    entries: [],
+  },
   "google-indexed": {
     label: "Google indexed pages",
     source: "Search Console → Pages → Indexed",

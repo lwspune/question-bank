@@ -56,6 +56,8 @@ import {
   PRACTICE_TESTS_ANSWERED_KEEP_PCT,
   PRACTICE_TESTS_STARTED_KEEP,
   PAPER_PAGES_SIGNUPS_KEEP,
+  QUESTION_PAGES_SIGNUPS_KEEP,
+  QUESTION_PAGES_SIGNUPS_DROP,
   PYQ_WORDING_IMPRESSIONS_KEEP_RATIO,
   V_FINDER_NOT_FOUND_MAX_PCT,
   V_EXPLAIN_STUDENTS_KEEP,
@@ -131,6 +133,12 @@ import {
   PLAY_PLAYERS_MIN,
   NOTES_VISUALS_OPENERS_KEEP,
   NOTES_VISUALS_PRACTISE_PCT,
+  FIX_CHECKS_ANSWERED_MIN,
+  ANSWER_OR_SKIP_WRONG_DROP_POINTS,
+  COMMON_TRAP_FIXED_BASELINE_PCT,
+  COMMON_TRAP_KEEP_POINTS,
+  FIX_CHECKS_COMPLETION_BASELINE_PCT,
+  FIX_CHECKS_COMPLETION_DROP_POINTS,
   PARTNER_COURSE_TAPPERS_KEEP,
   EXAM_ROOMS_JOINERS_KEEP,
   EXAM_ROOMS_RETURN_LIFT,
@@ -1051,6 +1059,19 @@ export default async function GrowthPage() {
             of matched non-joiners, and the 3 busiest rooms average {EXAM_ROOMS_MESSAGES_PER_DAY}+ student message a day.
           </p>
         );
+      case "question-pages":
+        return (
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))}: roll out to every exam if pilot pages bring{" "}
+              {QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups and the site&rsquo;s Google-indexed count does not fall; drop
+              them under {QUESTION_PAGES_SIGNUPS_DROP}.
+            </p>
+            <ReadingsList metric="question-page-signups" />
+            <ReadingsList metric="question-page-bing-indexed" />
+            <ReadingsList metric="google-indexed" />
+          </div>
+        );
       case "download-pass":
         return (
           <p className="text-sm text-muted-foreground">
@@ -1058,6 +1079,30 @@ export default async function GrowthPage() {
             keep the Download Pass if {DOWNLOAD_PASS_KEEP_PAID_PCT}%+ of students shown a download box&rsquo;s offer pay
             ({DOWNLOAD_PASS_BASELINE_PAID_PCT}% before) and takings per student stay at Rs{" "}
             {DOWNLOAD_PASS_BASELINE_RUPEES_PER_MET}+; switch its plan off if takings per student fall below that.
+          </p>
+        );
+      case "fix-checks":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/drill/fix-checks-readout.sql:
+            keep check-backs if {FIX_CHECKS_ANSWERED_MIN}+ are answered and drill completion stays within{" "}
+            {FIX_CHECKS_COMPLETION_DROP_POINTS} points of {FIX_CHECKS_COMPLETION_BASELINE_PCT}%.
+          </p>
+        );
+      case "answer-or-skip":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/performance/answer-or-skip-readout.sql:
+            keep it if students who saw it cut wrong answers per answered question {ANSWER_OR_SKIP_WRONG_DROP_POINTS}+ points
+            more than students who never saw it, with their score share holding up.
+          </p>
+        );
+      case "common-trap":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/questions/common-trap-readout.sql:
+            keep the line if wrong answers that picked the trap get fixed within 14 days {COMMON_TRAP_KEEP_POINTS}+ points more
+            often than before ({COMMON_TRAP_FIXED_BASELINE_PCT}%).
           </p>
         );
       case "practice-trial":

@@ -2,16 +2,20 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Delete, Heart, Lock, Star, Zap } from "lucide-react";
-import { LEVELS, type LevelId } from "@/lib/play/levels";
+import { LEVELS, levelById, type LevelId } from "@/lib/play/levels";
 import {
   RAIN_KEY,
+  RESCUE_RIGHT,
   WORLD_TARGET,
+  WORLD1_LIVES,
+  endRescue,
   isWorldOpen,
   nextStarAt,
   rainStars,
   parseRainProgress,
   rainMultiplier,
-  recordRainScore,
+  recordRainRound,
+  segScore,
   serializeRainProgress,
   startRain,
   tick,
@@ -29,6 +33,8 @@ import { useViewerSession } from "@/lib/viewer/useViewerSession";
  * The rules are lib/play/rain; this draws them and owns the clock.
  * 2026-11-23: sums fall as meteors over a city of three buildings, one per
  * life; a tip on the first world 1 game; stars per world.
+ * 2026-12-03: 5 lives in world 1, hearts that give a life back, one second
+ * chance a round, and the rain carries on into a world it opens.
  */
 
 const MAX_TYPED = 4;
@@ -42,7 +48,21 @@ const place = (x: number, y: number, w: number, h: number) => ({ left: x * w, to
 /** For effects fired from events: measures the arena now. */
 const posIn = (a: HTMLElement | null, x: number, y: number) => place(x, y, a?.clientWidth ?? 320, a?.clientHeight ?? 400);
 
-type End = { score: number; world: LevelId; newBest: boolean; best: number; opened: LevelId | null; missed: RainState["missed"]; bestCombo: number };
+/** `score` is the points in the world the round ended in; `total` the whole round's. */
+type End = {
+  score: number;
+  total: number;
+  startWorld: LevelId;
+  world: LevelId;
+  newBest: boolean;
+  best: number;
+  opened: LevelId | null;
+  missed: RainState["missed"];
+  bestCombo: number;
+};
+
+/** Building heights, one per life (world 1 has 5). */
+const BUILDINGS = [40, 50, 34, 46, 38];
 
 /** Three stars, the first `n` filled. */
 function Stars({ n, className }: { n: number; className: string }) {
@@ -72,7 +92,10 @@ export default function NumberRain() {
   const rng = useRef(Math.random);
 
   const begin = (world: LevelId) => {
-    const s = startRain(world);
+    // The rain carries on into the next world only when the round opens it.
+    const next = levelById(world + 1);
+    const carryOn = !!next && !isWorldOpen(parseRainProgress(readLocal(RAIN_KEY)), next.id);
+    const s = startRain(world, { carryOn });
     stateRef.current = s;
     setState(s);
     setT("");
@@ -94,15 +117,26 @@ export default function NumberRain() {
 
   const finish = useCallback(
     (s: RainState) => {
-      const r = recordRainScore(parseRainProgress(readLocal(RAIN_KEY)), s.world, s.score);
+      const r = recordRainRound(parseRainProgress(readLocal(RAIN_KEY)), s);
       writeLocal(RAIN_KEY, serializeRainProgress(r.progress));
-      setEnd({ score: s.score, world: s.world, newBest: r.newBest, best: r.progress.best[s.world] ?? 0, opened: r.opened, missed: s.missed, bestCombo: s.bestCombo });
+      const here = segScore(s);
+      setEnd({
+        score: here,
+        total: s.score,
+        startWorld: s.startWorld,
+        world: s.world,
+        newBest: r.newBest,
+        best: r.best,
+        opened: r.opened,
+        missed: s.missed,
+        bestCombo: s.bestCombo,
+      });
       setView("over");
       sfx.lose();
-      if (r.newBest && s.score > 0) setTimeout(() => confetti(stageRef.current, 60), 150);
+      if (r.newBest && here > 0) setTimeout(() => confetti(stageRef.current, 60), 150);
       reportRound(
         !!session,
-        { kind: "play_round", game: "number_rain", world: s.world, score: s.score, blasts: s.blasts, missed: s.missed.length },
+        { kind: "play_round", game: "number_rain", start: s.startWorld, world: s.world, score: s.score, blasts: s.blasts, missed: s.missed.length },
         { world: s.world, score: s.score }
       );
     },
@@ -135,6 +169,24 @@ export default function NumberRain() {
         floatText(arenaRef.current, "Faster!", "pa-banner");
       } else if (e.type === "ramp") {
         floatText(arenaRef.current, "Here it comes!", "pa-banner", undefined, undefined, "var(--pa-mango)");
+      } else if (e.type === "heart") {
+        sfx.power();
+        vibrate(30);
+        floatText(arenaRef.current, "+1 life", "pa-banner", undefined, undefined, "var(--pa-coral)");
+      } else if (e.type === "rescue") {
+        sfx.miss();
+        vibrate([80, 40, 80]);
+      } else if (e.type === "rescueStep") {
+        sfx.hit(e.done);
+        vibrate(15);
+      } else if (e.type === "rescued") {
+        sfx.win();
+        floatText(arenaRef.current, "Back in!", "pa-banner", undefined, undefined, "var(--pa-mint)");
+      } else if (e.type === "advance") {
+        sfx.win();
+        vibrate([30, 30, 30]);
+        floatText(arenaRef.current, `World ${e.world}!`, "pa-banner", undefined, undefined, "var(--pa-sky)");
+        confetti(stageRef.current, 40);
       }
     }
   }, []);
@@ -152,7 +204,8 @@ export default function NumberRain() {
     document.addEventListener("visibilitychange", onVis);
     const frame = (t: number) => {
       const s = stateRef.current;
-      if (!s) return;
+      // A game ended by a key (the second chance) is already finished: never record it twice.
+      if (!s || s.over) return;
       if (!hidden) {
         const dt = last ? Math.min(50, t - last) : 16;
         last = t;
@@ -201,6 +254,12 @@ export default function NumberRain() {
       if (r.result === "wrong") {
         stateRef.current = r.state;
         setState(r.state);
+        // A wrong answer in the second chance ends the game.
+        if (r.state.over) {
+          setT("");
+          finish(r.state);
+          return;
+        }
         sfx.bad();
         setBad(true);
         replay(typedRef.current, "pa-shake");
@@ -210,8 +269,18 @@ export default function NumberRain() {
         }, 280);
       }
     },
-    [handle]
+    [handle, finish]
   );
+
+  const giveUp = () => {
+    const s = stateRef.current;
+    if (!s?.rescue) return;
+    const ended = endRescue(s);
+    stateRef.current = ended;
+    setState(ended);
+    setT("");
+    finish(ended);
+  };
 
   useEffect(() => {
     if (view !== "playing") return;
@@ -232,10 +301,13 @@ export default function NumberRain() {
       <div className="space-y-4">
         <div className="pa-stage px-5 py-6 text-center">
           <p className="pa-display text-3xl font-extrabold text-[var(--pa-mango)]">Number Rain</p>
-          <p className="mx-auto mt-1 max-w-xs text-sm pa-dim">Sums fall. Type the answer to blast them before they hit the ground. 3 lives.</p>
+          <p className="mx-auto mt-1 max-w-xs text-sm pa-dim">
+            Sums fall. Type the answer to blast them before they hit the ground. {WORLD1_LIVES} lives in world 1, 3 after.
+          </p>
           <div className="mt-3 flex flex-wrap justify-center gap-1.5">
             <span className="pa-pill">Combos up to x5</span>
             <span className="pa-pill">Gold drops freeze or blast</span>
+            <span className="pa-pill">Hearts win a life back</span>
             <span className="pa-pill">3 stars a world</span>
           </div>
         </div>
@@ -278,11 +350,11 @@ export default function NumberRain() {
   return (
     <div ref={stageRef} className="pa-stage flex h-[min(78dvh,680px)] flex-col">
       <div className="flex items-center justify-between px-4 pb-2 pt-3">
-        <div className="flex gap-1" aria-label={`${state.lives} lives left`} role="img">
-          {[0, 1, 2].map((i) => (
+        <div className="flex gap-0.5" aria-label={`${state.lives} lives left`} role="img">
+          {Array.from({ length: state.maxLives }, (_, i) => (
             <Heart
               key={i}
-              className={`h-6 w-6 transition-all ${i < state.lives ? "fill-[var(--pa-coral)] text-[var(--pa-coral)]" : "scale-75 text-[var(--pa-night-3)]"}`}
+              className={`${state.maxLives > 3 ? "h-5 w-5" : "h-6 w-6"} transition-all ${i < state.lives ? "fill-[var(--pa-coral)] text-[var(--pa-coral)]" : "scale-75 text-[var(--pa-night-3)]"}`}
               aria-hidden
             />
           ))}
@@ -292,11 +364,15 @@ export default function NumberRain() {
             <Zap className="h-3.5 w-3.5" aria-hidden />x{mult} combo
           </span>
         )}
-        <span className="pa-display text-3xl font-extrabold tabular-nums text-[var(--pa-mango)]" aria-live="off">
-          {state.score}
+        <span className="flex items-baseline gap-2">
+          {state.segments.length > 0 && <span className="text-xs font-semibold pa-dim">World {state.world}</span>}
+          <span className="pa-display text-3xl font-extrabold tabular-nums text-[var(--pa-mango)]" aria-live="off">
+            {state.score}
+          </span>
         </span>
       </div>
 
+      <div className="relative flex min-h-0 flex-1 flex-col">
       <div
         ref={arenaRef}
         className="relative flex-1 overflow-hidden"
@@ -306,23 +382,40 @@ export default function NumberRain() {
       >
         {state.drops.map((d) => {
           const p = place(d.x, d.y, size.w, size.h);
-          const near = !d.gold && d.y > 0.68;
+          const near = !d.gold && !d.heart && d.y > 0.68;
           return (
             <div
               key={d.id}
-              className={`pa-meteor pa-display absolute left-0 top-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[1.35rem] font-bold will-change-transform ${d.gold ? "pa-meteor-gold" : ""} ${near ? "pa-meteor-near" : ""}`}
+              className={`pa-meteor pa-display absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[1.35rem] font-bold will-change-transform ${d.gold ? "pa-meteor-gold" : ""} ${d.heart ? "pa-meteor-heart" : ""} ${near ? "pa-meteor-near" : ""}`}
               style={{ transform: `translate(${p.left}px, ${p.top}px)` }}
             >
               {d.gold ? "★ " : ""}
+              {d.heart && <Heart className="h-4 w-4 fill-current" aria-hidden />}
               {d.prompt}
             </div>
           );
         })}
         <div className="pa-city" style={{ height: CITY }}>
-          {[40, 50, 34].map((h, i) => (
+          {BUILDINGS.slice(0, state.maxLives).map((h, i) => (
             <div key={i} className={`pa-bld ${i >= state.lives ? "pa-bld-down" : ""}`} style={{ height: h }} />
           ))}
         </div>
+      </div>
+      {state.rescue && (
+        <div className="pa-rescue" role="dialog" aria-label="Second chance" aria-live="polite">
+          <p className="pa-display text-3xl font-extrabold leading-tight text-[var(--pa-coral)]">Last building down!</p>
+          <p className="text-sm">Answer {RESCUE_RIGHT} in a row to keep going</p>
+          <div className="flex gap-2" role="img" aria-label={`${state.rescue.done} of ${RESCUE_RIGHT} right`}>
+            {Array.from({ length: RESCUE_RIGHT }, (_, i) => (
+              <span key={i} className={`h-6 w-6 rounded-full border-2 border-[var(--pa-mint)] ${i < state.rescue!.done ? "bg-[var(--pa-mint)]" : ""}`} />
+            ))}
+          </div>
+          <p className="pa-display text-4xl font-extrabold">{state.rescue.prompt} = ?</p>
+          <button type="button" className="pa-btn-ghost" onClick={giveUp}>
+            End game
+          </button>
+        </div>
+      )}
       </div>
 
       <div
@@ -361,6 +454,11 @@ export default function NumberRain() {
         <div className="pa-overlay" role="dialog" aria-label="Game over">
           <p className="pa-display text-4xl font-extrabold text-[var(--pa-mango)]">Game over</p>
           <p className="pa-display text-6xl font-extrabold tabular-nums">{end.score}</p>
+          {end.world !== end.startWorld && (
+            <p className="text-sm font-semibold text-[var(--pa-sky)]">
+              in world {end.world} · {end.total} this round, from world {end.startWorld}
+            </p>
+          )}
           <Stars n={rainStars(end.score)} className="h-9 w-9" />
           <p className="text-sm pa-dim">
             {nextStarAt(end.score) === null ? `All 3 stars in world ${end.world}` : `${(nextStarAt(end.score) ?? 0) - end.score} more for the next star`}

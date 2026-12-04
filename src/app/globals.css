@@ -410,7 +410,8 @@ a[data-nav-pending] {
    the rest, so switching filters never re-renders the maths. */
 [data-review-filter="wrong"] [data-verdict]:not([data-verdict="-1"]),
 [data-review-filter="left"] [data-verdict]:not([data-verdict="0"]),
-[data-review-filter="right"] [data-verdict]:not([data-verdict="1"]) {
+[data-review-filter="right"] [data-verdict]:not([data-verdict="1"]),
+[data-review-filter="traps"] [data-verdict]:not([data-trap="1"]) {
   display: none;
 }
 

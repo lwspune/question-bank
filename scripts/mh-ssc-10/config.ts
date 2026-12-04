@@ -488,6 +488,107 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       ],
     },
   },
+  // ── The MARATHI LANGUAGE paper (first language, code 01, book कुमारभारती) ──
+  // A subject of its own, printed in Marathi only, so its rows are Marathi (the
+  // MPSC Mains precedent), never a translation hung off an English row.
+  // Chapters = the paper's five printed sections (students practise it by kind
+  // of task, not by lesson); subtopics = the task types the sections print.
+  // Names lead with Marathi and carry English in brackets: a Devanagari-only
+  // name slugifies to "" and would break the /board and /questions URLs.
+  "Marathi (First Language)": {
+    subjectName: "Marathi (First Language)",
+    chapters: {
+      "गद्य (Prose)": [
+        "आकलन कृती (Comprehension Activities)",
+        "स्वमत (Personal Opinion)",
+        "अपठित गद्य (Unseen Passage)",
+      ],
+      "पद्य (Poetry)": [
+        "आकलन कृती (Comprehension Activities)",
+        "सरळ अर्थ (Simple Meaning)",
+        "काव्यसौंदर्य (Poetic Beauty)",
+        "कवितेवर आधारित कृती (Poem Analysis)",
+        "रसग्रहण (Poem Appreciation)",
+      ],
+      "स्थूलवाचन (Supplementary Reading)": [
+        "स्थूलवाचन कृती (Supplementary Reading Questions)",
+      ],
+      "भाषाभ्यास (Language Study)": [
+        "समास (Compound Words)",
+        "शब्दसिद्धी (Word Formation)",
+        "वाक्प्रचार (Idioms)",
+        "प्रयोग (Voice)",
+        "अलंकार (Figures of Speech)",
+        "वृत्त (Metre)",
+        "सामान्यरूप (Oblique Form)",
+        "वाक्यप्रकार (Sentence Types)",
+        "वाक्यरूपांतर (Sentence Transformation)",
+        "शब्दसंपत्ती (Vocabulary)",
+        "लेखननियम (Spelling Rules)",
+        "विरामचिन्हे (Punctuation)",
+        "पारिभाषिक शब्द (Technical Terms)",
+      ],
+      "उपयोजित लेखन (Applied Writing)": [
+        "पत्रलेखन (Letter Writing)",
+        "सारांशलेखन (Summary Writing)",
+        "जाहिरातलेखन (Advertisement Writing)",
+        "बातमीलेखन (News Writing)",
+        "कथालेखन (Story Writing)",
+        "प्रसंगलेखन (Event Writing)",
+        "आत्मकथन (Autobiography)",
+        "वैचारिक लेखन (Opinion Essay)",
+      ],
+    },
+  },
+  // ── The ENGLISH LANGUAGE paper (first language, code 03, book English
+  // Kumarbharati), sat by English-medium students. A subject of its own, like
+  // the Marathi first-language paper: chapters = its six printed sections,
+  // subtopics = the kinds of task they print. The second-language English paper
+  // (code 17) is a different paper and is not this subject.
+  "English (First Language)": {
+    subjectName: "English (First Language)",
+    chapters: {
+      "Language Study": [
+        "Verbs and Verb Forms",
+        "Tenses",
+        "Voice and Speech",
+        "Sentence Types and Transformation",
+        "Clauses and Phrases",
+        "Word Building and Vocabulary",
+        "Punctuation",
+      ],
+      "Textual Passages": [
+        "Comprehension Activities",
+        "Vocabulary",
+        "Grammar in Context",
+        "Personal Response",
+      ],
+      Poetry: [
+        "Comprehension Activities",
+        "Poetic Devices",
+        "Poem Appreciation",
+      ],
+      "Non-textual Passage": [
+        "Comprehension Activities",
+        "Vocabulary",
+        "Grammar in Context",
+        "Personal Response",
+        "Summary Writing",
+      ],
+      "Writing Skills": [
+        "Letter Writing",
+        "Information Transfer",
+        "Speech Writing",
+        "Views and Counter-views",
+      ],
+      "Creative Writing": [
+        "Expansion of Ideas",
+        "News Report",
+        "Story Writing",
+        "Narrating an Experience",
+      ],
+    },
+  },
 };
 
 export function requireCatalog(subjectName: string): SubjectCatalog {
@@ -519,6 +620,15 @@ export type Paper = {
    *  after that format was written down (the supplementary sittings); the March
    *  papers predate it and would fail on style alone, so they are not gated. */
   answerStyle?: "board";
+  /** "mr": a paper printed in Marathi only (the Marathi language paper). Its
+   *  rows are Marathi, and merge.ts refuses a stem, passage or answer that is
+   *  mostly Latin letters (lib.ts languageIssues): an English row there is a
+   *  translation or a slip, never the print. Absent on every English paper. */
+  language?: "mr";
+  /** A language paper, transcribed by one lane and answered by a second
+   *  (join-answers.ts): merge.ts then checks the answer format only on rows that
+   *  already carry an answer (lib.ts mergeGateRows). */
+  answersLater?: true;
 };
 
 // After the 2026-07-21 canonical rename, every source PDF is named exactly
@@ -531,6 +641,10 @@ const FILE_SUBJECT: Record<string, string> = {
   "Science and Technology II": "Science_II",
   Geography: "Geography",
   History: "History",
+  "Marathi (First Language)": "Marathi_First_Language",
+  // The English paper's files were named before the second-language paper was
+  // in view: "English" is the FIRST-language paper (code 03), read from each cover.
+  "English (First Language)": "English",
 };
 // ⚠ "geo" is GEOMETRY. Geography is "geog" — the two subjects are distinct and
 // a shared prefix would collide their paper ids AND their data/<id>.*.json.
@@ -541,6 +655,8 @@ const ID_PREFIX: Record<string, string> = {
   "Science and Technology II": "sci2",
   Geography: "geog",
   History: "hist",
+  "Marathi (First Language)": "mar1",
+  "English (First Language)": "eng1",
 };
 const PAPER_LABEL: Record<string, string> = {
   Algebra: "Algebra (Mathematics Part I)",
@@ -549,6 +665,8 @@ const PAPER_LABEL: Record<string, string> = {
   "Science and Technology II": "Science and Technology Part II",
   Geography: "Social Sciences Paper II — Geography",
   History: "Social Sciences Paper I — History and Political Science",
+  "Marathi (First Language)": "Marathi First Language",
+  "English (First Language)": "English First Language",
 };
 // A printed paper that carries more than one discipline. Keyed by the PRIMARY
 // subject; order is paper order (History Q1-5, then Political Science Q6-9).
@@ -672,11 +790,58 @@ const SUPPLEMENTARY_SPECS: Array<[string, number, string, Sitting]> = Object.key
   ],
 );
 
+// The MARATHI LANGUAGE paper (first language, code 01): the board's own PDFs from
+// mahahsscboard.in, downloaded 2026-12-02, typeset but with NO Marathi text layer
+// (a non-Unicode font), so read from the image. Code, date and sitting from each
+// cover. The board lists N 601 under "July 2025", but its cover prints
+// `2025 VI 24`: the sitting is June, and the cover wins.
+const MARATHI_FIRST_LANGUAGE = "Marathi (First Language)";
+const MARATHI_FIRST_LANGUAGE_SPECS: Array<[number, string, Sitting?]> = [
+  [2024, "N 501"], [2024, "N 301", "July"],
+  [2025, "N 701"], [2025, "N 601", "June"],
+  [2026, "N 801"], [2026, "N 301", "June"],
+];
+function mkMarathiFirstLanguagePaper(year: number, paperCode: string, sitting?: Sitting): Paper {
+  return {
+    ...mkPaper(MARATHI_FIRST_LANGUAGE, year, paperCode, sitting),
+    note: `Maharashtra State Board Class 10 (SSC), Marathi first language, ${sitting ?? "March"} ${year} board paper`,
+    answerStyle: "board",
+    language: "mr",
+    answersLater: true,
+  };
+}
+
+// The ENGLISH LANGUAGE paper (first language, code 03). March 2024-2026 are scans
+// on disk (no text layer); the supplementary sittings are the board's own PDFs
+// from mahahsscboard.in, downloaded 2026-12-03, with a text layer. Code, date and
+// sitting from each cover: the board lists N 682 under "July 2025", but its cover
+// prints `2025 VI 30`, so the sitting is June.
+const ENGLISH_FIRST_LANGUAGE = "English (First Language)";
+const ENGLISH_FIRST_LANGUAGE_SPECS: Array<[number, string, Sitting?]> = [
+  [2024, "N 580"], [2024, "N 382", "July"],
+  [2025, "N 815"], [2025, "N 682", "June"],
+  [2026, "N 915"], [2026, "N 382", "June"],
+];
+function mkEnglishFirstLanguagePaper(year: number, paperCode: string, sitting?: Sitting): Paper {
+  return {
+    ...mkPaper(ENGLISH_FIRST_LANGUAGE, year, paperCode, sitting),
+    note: `Maharashtra State Board Class 10 (SSC), English first language, ${sitting ?? "March"} ${year} board paper`,
+    answerStyle: "board",
+    answersLater: true,
+  };
+}
+
 export const PAPERS: Record<string, Paper> = Object.fromEntries(
   [
     ...PAPER_SPECS.map(([subjectName, year, paperCode]) => mkPaper(subjectName, year, paperCode)),
     ...SUPPLEMENTARY_SPECS.map(([subjectName, year, paperCode, sitting]) =>
       mkPaper(subjectName, year, paperCode, sitting),
+    ),
+    ...MARATHI_FIRST_LANGUAGE_SPECS.map(([year, paperCode, sitting]) =>
+      mkMarathiFirstLanguagePaper(year, paperCode, sitting),
+    ),
+    ...ENGLISH_FIRST_LANGUAGE_SPECS.map(([year, paperCode, sitting]) =>
+      mkEnglishFirstLanguagePaper(year, paperCode, sitting),
     ),
   ].map((paper) => [paper.id, paper]),
 );

@@ -6,7 +6,7 @@ export const SSC_PP_PROFIT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Profit or loss is the gap between the selling price and the cost price, and its percentage is always taken on the cost price unless the question says otherwise.",
   whyItMatters:
-    "61 questions in the bank, 38 EASY and 23 MODERATE. Most are one division: a cost price from a selling price, or a profit percentage. The MODERATE ones are the 24 that sell several items or lots at different rates, where the overall profit has to be built from totals rather than averaged.",
+    "71 questions in the bank, 44 EASY and 27 MODERATE. Most are one division: a cost price from a selling price, or a profit percentage. The MODERATE ones are mostly those that sell several items or lots at different rates, where the overall profit has to be built from totals rather than averaged.",
   concepts: [
     {
       kind: "formula" as const,

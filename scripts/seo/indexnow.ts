@@ -6,6 +6,7 @@
  *   npm run seo:indexnow -- --only=/guide     # just one subtree
  *   npm run seo:indexnow -- --limit=50        # first N after filtering
  *   npm run seo:indexnow -- --host=intl       # intl.pyqvault.com's sitemap (default www)
+ *   npm run seo:indexnow -- --sitemap=/questions-sitemap.xml   # the question-page pilot's list (QUESTION_PAGES_SPEC.md)
  *   npm run seo:indexnow -- --since=snap.json --save=snap.json
  *        # only URLs new or changed since the saved copy, then save the new one
  *
@@ -82,11 +83,14 @@ function resolveKey(): string {
   );
 }
 
+/** Which sitemap to read: `--sitemap=/questions-sitemap.xml` for the question-page pilot, else the main one. */
+const SITEMAP_PATH = arg("sitemap") ?? "/sitemap.xml";
+
 async function fetchSitemap(): Promise<SitemapSnapshot> {
-  const res = await fetch(`${SITE}/sitemap.xml`, {
+  const res = await fetch(`${SITE}${SITEMAP_PATH}`, {
     headers: { "user-agent": "pyqvault-indexnow/1.0" },
   });
-  if (!res.ok) throw new Error(`sitemap.xml returned ${res.status}`);
+  if (!res.ok) throw new Error(`${SITEMAP_PATH} returned ${res.status}`);
   return parseSitemap(await res.text());
 }
 

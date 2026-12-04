@@ -1,0 +1,112 @@
+[
+  {
+    "id": "1e76ff0d-9c2a-42c2-8dc6-984703d7544b",
+    "new_label": "C",
+    "solution": "**(C)**\n\nInterchanging two rows of a determinant changes its sign, and a second interchange changes it back. Write the rows of the given determinant as \\(R_1=(a,b,c)\\), \\(R_2=(l,m,n)\\), \\(R_3=(p,q,r)\\).\n\n- **(C)** has rows \\(R_3, R_1, R_2\\): a cyclic shift. From \\(R_1,R_2,R_3\\), swap \\(R_1\\leftrightarrow R_3\\) to get \\(R_3,R_2,R_1\\), then swap the last two to get \\(R_3,R_1,R_2\\). Two interchanges, so the value is unchanged.\n- **(A)** has rows \\(R_1, R_3, R_2\\) and **(B)** has rows \\(R_2, R_1, R_3\\): one interchange each, so each equals minus the determinant.\n- **(D)** is the transpose of (A), and a transpose has the same value, so (D) also equals minus the determinant.\n\nOnly (C) equals the given determinant."
+  },
+  {
+    "id": "5db2243e-77a5-444a-ac4b-a82ce0635bdf",
+    "new_label": "C",
+    "solution": "**(C)** 2 3 4 1\n\n- A. Vishnu Shastri Pundit founded the Widow Remarriage Association (2).\n- B. Karsondas Mulji ran the reformist paper Satya Prakash (3).\n- C. Debendranath Tagore founded the Tattvabodhini Sabha (4).\n- D. Raja Ram Mohan Roy goes with the remaining entry (1).\n\nA-2, B-3, C-4, D-1 is the code 2 3 4 1, option (C)."
+  },
+  {
+    "id": "6ac6d285-b829-41d8-ab80-02850d005a28",
+    "new_label": "C",
+    "solution": "**(C)** Statement-I is correct but Statement-II is not correct.\n\nLook at the columns: \\(71 = 23 + 48\\), \\(57 = 28 + 29\\) and \\(65 = 17 + 48\\). So \\(C_1 = C_2 + C_3\\).\n\nThe operation \\(C_1 \\to C_1 - C_2 - C_3\\) does not change the determinant and turns the first column into zeros, so \\(\\det M = 0\\).\n\nA matrix with zero determinant is singular and has no inverse. Statement-I (the inverse does not exist) is true; Statement-II (\\(M\\) is non-singular) is false."
+  },
+  {
+    "id": "7692b499-73c8-4da8-8c1b-e62a7a37c41d",
+    "new_label": "B",
+    "solution": "**(B)** Lucknow\n\nUNESCO named Lucknow a Creative City of Gastronomy on 31 October 2025, at its General Conference in Samarkand, for its Awadhi cuisine and food heritage. It is the second Indian city with this title, after Hyderabad (2019)."
+  },
+  {
+    "id": "7acf7e7e-1f94-4fe1-b523-2ba627e714c3",
+    "new_label": "A",
+    "solution": "**(A)** Vidarbha\n\nVidarbha won the 2024-25 Ranji Trophy, beating Kerala in the final at Nagpur on the first-innings lead. It was Vidarbha's third Ranji title; Kerala, in its first final, finished runner-up."
+  },
+  {
+    "id": "8e12e1ff-aafe-4731-a122-26c418a851d0",
+    "new_label": "A",
+    "solution": "**(A)** 2\n\n\\(\\dfrac{1-i}{1+i} = \\dfrac{(1-i)^2}{(1+i)(1-i)} = \\dfrac{-2i}{2} = -i\\).\n\nThe powers of \\(-i\\) repeat every 4: \\((-i)^1=-i\\), \\((-i)^2=-1\\), \\((-i)^3=i\\), \\((-i)^4=1\\). So \\((-i)^{n^2}=1\\) exactly when \\(n^2\\) is a multiple of 4, that is, when \\(n\\) is even.\n\nThe smallest positive even \\(n\\) is \\(2\\) (then \\(n^2 = 4\\)). Note that 4 is the value of \\(n^2\\), not of \\(n\\)."
+  },
+  {
+    "id": "8f34b21d-43f1-4912-9925-8ce36db572d8",
+    "new_label": "B",
+    "solution": "**(B)** 2 countries and 7 Indian states\n\n- **Countries:** Bhutan to the north and Bangladesh to the south-west. Assam does not touch China or Myanmar; those borders belong to Arunachal Pradesh, Nagaland, Manipur and Mizoram.\n- **States:** Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and West Bengal, which is 7."
+  },
+  {
+    "id": "94310278-bf16-4eab-872f-b268dd57c776",
+    "new_label": "D",
+    "solution": "**(D)** \\(\\dfrac{1}{2}\\)\n\nThere are \\(2^4 = 16\\) equally likely outcomes. List those with no two heads next to each other:\n\n- no head: TTTT\n- one head: HTTT, THTT, TTHT, TTTH\n- two heads, not adjacent: HTHT, HTTH, THTH\n\nThat is \\(1 + 4 + 3 = 8\\) outcomes (three heads in four tosses always puts two side by side). So the probability is \\(\\dfrac{8}{16} = \\dfrac{1}{2}\\)."
+  },
+  {
+    "id": "c7168f6e-853b-4319-81bc-72d8ddc0a196",
+    "new_label": "D",
+    "solution": "**(D)** 4\n\nPut \\(a = r^2\\), \\(b = p^2\\), \\(c = q^2\\). The determinant becomes \\(\\begin{vmatrix}b+c & a & a\\\\ b & c+a & b\\\\ c & c & a+b\\end{vmatrix}\\), a standard determinant whose value is \\(4abc\\).\n\nSo its value is \\(4p^2q^2r^2 = 4(pqr)^2\\). The cube roots of unity are \\(1, \\omega, \\omega^2\\), so \\(pqr = \\omega^3 = 1\\), and the determinant is \\(4\\)."
+  },
+  {
+    "id": "d1614bb0-c7ca-422e-8d9f-eaf3065330de",
+    "new_label": "D",
+    "solution": "**(D)** The force is not parallel to the instantaneous momentum.\n\n\\(\\vec v = \\dfrac{d\\vec r}{dt} = 2\\sqrt3\\,t\\,\\hat i + \\sqrt2\\,\\hat j\\) and \\(\\vec a = \\dfrac{d\\vec v}{dt} = 2\\sqrt3\\,\\hat i\\).\n\nSo \\(\\vec F = m\\vec a = 2\\sqrt3\\,m\\,\\hat i\\) (not zero, so C is out), and \\(\\vec p = m\\vec v\\) always has the \\(\\hat j\\) part \\(\\sqrt2\\,m\\). A vector along \\(\\hat i\\) alone can never be parallel to \\(\\vec p\\), so (D) holds at every instant and (A) never does.\n\n\\(\\vec F\\cdot\\vec p = 12m^2 t\\), which is zero only at \\(t = 0\\). So (B), perpendicular, is true only at that one instant, not in general."
+  },
+  {
+    "id": "d218c5e1-7c31-42dd-b5d6-164860138d3d",
+    "new_label": "B",
+    "solution": "**(B)** I, III, II, IV\n\nIn India's Table of Precedence:\n\n- Vice President: rank 2\n- Prime Minister: rank 3\n- Governors within their respective States: rank 4\n- Speaker of the Lok Sabha: rank 6 (with the Chief Justice of India)\n\nSo the order is Vice President (I), Prime Minister (III), Governors (II), Speaker (IV)."
+  },
+  {
+    "id": "d52afcd1-3fd4-433e-b8ac-431840c5bfaa",
+    "new_label": "C",
+    "solution": "**(C)** Q S P R\n\n\"The beneficial outcome of (Q) a virtuous life is peace of mind (S) and contentment on account of a life lived (P) well without retribution or rebuke (R).\"\n\nQ opens the subject, S gives its verb and complement, P adds a second complement ending in \"a life lived\", and R completes that phrase with \"well\". In D, R comes before P and \"lived\" is left hanging at the end."
+  },
+  {
+    "id": "207ffa59-799d-48d2-b22e-ec1abc757e6b",
+    "new_label": "A",
+    "solution": "**(A)** raise\n\nThe blank has an object, \"air temperatures\": the gases trap heat and ___ air temperatures. That needs a transitive verb.\n\n- **raise** is transitive: to make something higher. \"raise air temperatures\" is correct.\n- **rise** is intransitive and takes no object: temperatures rise, but nothing \"rises temperatures\".\n- **hike** is used for prices and charges, and **balance** changes the meaning."
+  },
+  {
+    "id": "25a6ee40-9123-4080-a476-cefec1b7447e",
+    "new_label": "C",
+    "solution": "**(C)** expect\n\n\"I expect you to be at the party this evening\" follows the pattern **expect + person + to-infinitive**.\n\n- **look forward to** needs a noun or an -ing form: \"I look forward to seeing you at the party\".\n- **hope** takes a clause: \"I hope you will be at the party\".\n- **think** also takes a clause: \"I think you will be at the party\"."
+  },
+  {
+    "id": "2f797eba-d650-4998-bd14-59545ae564cf",
+    "new_label": "B",
+    "solution": "**(B)** Jakarta, Dhaka, Tokyo, New Delhi, Manila\n\nThe UN's World Urbanization Prospects 2025, which measures cities by the Degree of Urbanisation method, ranks Jakarta first (about 42 million), then Dhaka (about 37 million), Tokyo (about 33 million) and New Delhi (about 30 million). Manila (about 25 million) comes lower in the top ten. The new method is why Jakarta and Dhaka now rank above Tokyo."
+  },
+  {
+    "id": "62199b79-2faa-415b-85d9-ac6ce91d5f6d",
+    "new_label": "A",
+    "solution": "**(A)** 1 only\n\n- **Statement 1 is correct.** Seismographs between about 105° and 145° from the epicentre record neither P-waves nor S-waves, so this zone is the shadow zone for both types of waves.\n- **Statement 2 is wrong.** It is the reverse: S-waves cannot pass through the liquid outer core and are absent everywhere beyond about 105°, so the shadow zone of S-waves is much larger than that of P-waves."
+  },
+  {
+    "id": "6364858d-c7ff-4b1d-bae7-b40588aeeb72",
+    "new_label": "C",
+    "solution": "**(C)** Both 1 and 2\n\n- **Statement 1 is correct.** The Coriolis force acts perpendicular to the pressure gradient force.\n- **Statement 2 is correct.** The Coriolis force is zero at the equator, so nothing deflects the wind there and it blows perpendicular to the isobars, straight from high to low pressure."
+  },
+  {
+    "id": "6f348959-5e7a-4281-862c-88a77adcc6d3",
+    "new_label": "C",
+    "solution": "**(C)** 2 only\n\n- **Right to work** is a Directive Principle (Article 41), not a Fundamental Right.\n- **Right to privacy** is a Fundamental Right, part of Article 21 (Puttaswamy case, 2017).\n- **Right to free and compulsory education** under Article 21A covers children aged **six to fourteen**, not six to eighteen. As worded, with six to eighteen, statement 3 is not a Fundamental Right.\n\nSo only statement 2 is correct."
+  },
+  {
+    "id": "81c35a28-9665-4628-83e0-46381c804be1",
+    "new_label": "C",
+    "solution": "**(C)** was running\n\nAt the moment we saw him, the action was in progress: he was in the middle of running for the bus. An action going on at a past moment takes the past continuous: \"When we saw him last, he was running to catch a bus.\"\n\n\"ran\" would describe a completed action, \"had run\" an action finished before we saw him, and \"has run\" does not fit a past time."
+  },
+  {
+    "id": "8d1e6eec-6efb-4fa9-a760-ff6e98c9f362",
+    "new_label": "D",
+    "solution": "**(D)** 5 years\n\nIn the land-use categories of the Land Revenue Records, land left fallow (uncultivated) for **more than five years** is Culturable Waste-Land. Land fallow for one to five years is \"fallow other than current fallow\", and land fallow for a year or less is current fallow."
+  },
+  {
+    "id": "990d7cec-760c-4c44-9521-d97ebf4cbd36",
+    "new_label": "D",
+    "solution": "**(D)** is the statement that is not correct.\n\n- (A) is correct: P-waves are the fastest and arrive first.\n- (B) is correct: P-waves travel through solids, liquids and gases.\n- (C) is correct: beyond 145° from the epicentre, P-waves arrive again after passing through the core, so seismographs there record them.\n- (D) is wrong: the S-wave shadow zone is the larger one, since S-waves are absent everywhere beyond about 105°. The P-wave shadow is only the band from about 105° to 145°."
+  },
+  {
+    "id": "b4b3ccbf-fa2c-4be3-897c-01f5f2558b64",
+    "new_label": "D",
+    "solution": "**(D)** Uttar Pradesh\n\nThe Vindhyachal Super Thermal Power Station, at Singrauli in Madhya Pradesh, is an NTPC station of the Western Region. Its power goes to Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Daman and Diu, and Dadra and Nagar Haveli.\n\nUttar Pradesh is in the Northern Region and draws on other NTPC stations, such as Singrauli and Rihand, so it is not a Vindhyachal beneficiary."
+  }
+]

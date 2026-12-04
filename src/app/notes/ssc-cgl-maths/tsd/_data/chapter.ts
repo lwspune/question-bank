@@ -4,8 +4,8 @@ export const SSC_TSD_CHAPTER: ChapterNote = {
   chapterName: "Time, Speed and Distance",
   title: "Time, Speed and Distance: SSC CGL Quantitative Aptitude",
   intro:
-    "Time, Speed and Distance has 155 questions in the SSC CGL Tier I bank, and 32 of them come from the 2025 shifts. " +
-    "Of the 155, 98 are EASY, 52 MODERATE and only 5 HARD, so the marks go to speed: Tier I gives you about 36 seconds a question. " +
+    "Time, Speed and Distance has 171 questions in the SSC CGL Tier I bank, and 32 of them come from the 2025 shifts. " +
+    "Of the 171, 106 are EASY, 60 MODERATE and only 5 HARD, so the marks go to speed: Tier I gives you about 36 seconds a question. " +
     "The whole chapter is one line, distance equals speed times time, used after one decision: which speed counts, the mover's own, the difference of two speeds or their sum. " +
     "Most marks are lost to unit slips between km/h, m/s and minutes rather than to the method, so the 5/18 rule is worth knowing cold. " +
     "The 2025 shifts asked mostly the plain forms; not one boat or train question comes from them.",

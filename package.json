@@ -177,7 +177,6 @@
     "activity:backfill-correct": "tsx scripts/activity/backfill-answer-correct.ts",
     "mhtcet:matrix": "tsx scripts/mhtcet/trends-matrix.ts",
     "cds:matrix": "tsx scripts/cds-maths/trends-matrix.ts",
-    "play:words": "tsx scripts/play/build-words.ts",
     "jee:matrix": "tsx scripts/jee-maths/trends-matrix.ts",
     "ui:shots": "tsx scripts/ui/shots.ts",
     "katex:assets": "tsx scripts/katex/copy-assets.ts",
@@ -195,6 +194,8 @@
     "revision:evidence": "tsx scripts/board-revision/evidence.ts",
     "revision:registry": "tsx scripts/board-revision/registry.ts",
     "twins:pending": "tsx scripts/cross-exam/pending.ts",
+    "twins:handout": "tsx scripts/cross-exam/handout.ts",
+    "ingest:touchpoints": "tsx scripts/ingest-touchpoints.ts",
     "before-you-start:smoke": "tsx scripts/mocks/before-you-start-smoke.ts"
   },
   "dependencies": {

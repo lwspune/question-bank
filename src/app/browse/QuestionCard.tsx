@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import QuietLink from "@/components/QuietLink";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Check,
   ChevronDown,
   ChevronUp,
+  FileText,
   ImageIcon,
   Lightbulb,
   NotebookPen,
@@ -41,6 +43,7 @@ import RevealLockedLink from "@/components/reveal/RevealLockedLink";
 import { RevealDailyLink, RevealDailyPrompt } from "@/components/reveal/RevealDailyLimit";
 import RepeatLineView from "@/components/question/RepeatLineView";
 import MomentLine from "@/components/reveal/MomentLine";
+import BankTrapLine from "@/components/reveal/BankTrapLine";
 import BackFromNotesLine from "@/components/reveal/BackFromNotesLine";
 import { dismissMoment } from "@/components/reveal/momentStore";
 import { clearBackTrip, readBackTrip, saveBackTrip } from "@/components/reveal/backToQuestionStore";
@@ -84,6 +87,7 @@ export default function QuestionCard({
   surface = "bank",
   defaultExpanded = false,
   paperHref,
+  pageHref,
 }: {
   question: QuestionRow;
   index: number;
@@ -127,6 +131,9 @@ export default function QuestionCard({
   /** The full past paper this question came from (lib/questions/paperLinks).
    *  Set, the source pill opens it; unset, the pill is plain text. */
   paperHref?: string;
+  /** The question's own page (the question-page pilot, lib/questionPages). Set, the action row links it,
+   *  in the HTML even while the card is closed, so a crawler finds the page from its chapter. */
+  pageHref?: string;
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [showSolution, setShowSolution] = useState(false);
@@ -688,6 +695,10 @@ export default function QuestionCard({
               />
             )}
 
+            {/* The common trap (lib/questions/commonTrap): after a wrong bank answer
+                that picked the option most other students who miss it pick. */}
+            {surface === "bank" && revealed && <BankTrapLine questionId={question.id} />}
+
             {/* The one line under a bank answer (lib/questions/teachingMoment):
                 at most one teaching moment, chosen by the practice route. */}
             {surface === "bank" && revealed && (
@@ -813,6 +824,17 @@ export default function QuestionCard({
                     </button>
                   ))}
                 <AskVButton questionId={question.id} chose={picked} />
+                {pageHref && (
+                  /* Quiet: a chapter page holds 50 cards, and a preloaded question page is a live render. */
+                  <QuietLink
+                    href={pageHref}
+                    aria-label="Open this question on its own page"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <FileText className="h-4 w-4" aria-hidden />
+                    Question page
+                  </QuietLink>
+                )}
               </div>
               <div className="flex items-center gap-3">
                 {canEdit && (

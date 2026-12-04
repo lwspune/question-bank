@@ -201,9 +201,9 @@ describe("AUDIENCES (the real data)", () => {
       expect(validateAudience(a)).toEqual([]);
     });
 
-    it(`${a.id} compares 5 to 6 competitors`, () => {
+    it(`${a.id} compares 5 to 7 competitors (cap raised from 6 for AglaSem, owner 2026-12-02)`, () => {
       expect(a.competitors.length).toBeGreaterThanOrEqual(5);
-      expect(a.competitors.length).toBeLessThanOrEqual(6);
+      expect(a.competitors.length).toBeLessThanOrEqual(7);
     });
   }
 });

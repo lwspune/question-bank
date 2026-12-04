@@ -139,6 +139,14 @@ export const SURFACES = [
   // (shown, tap) and metadata.box. The checkout and the sale are read from
   // paywall_event (planId) and entitlements (scope download_pass).
   "download_pass",
+  // Answer or skip (2026-12-03, lib/performance/answerOrSkip, experiment answer-or-skip):
+  // metadata.action shown, metadata.where (progress, result) and the findings shown
+  // (tryMore, costing, quick: chapter counts; flagged on a result).
+  "answer_or_skip",
+  // The common trap line (2026-12-03, lib/questions/commonTrap, experiment common-trap):
+  // metadata.action shown, metadata.from (bank, drill, mock_review), metadata.questionId
+  // (bank, drill) or metadata.count (mock_review: traps among the attempt's wrong answers).
+  "common_trap",
 ] as const;
 
 export type Surface = (typeof SURFACES)[number];

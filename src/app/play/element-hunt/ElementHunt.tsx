@@ -11,10 +11,15 @@ import {
   HUNT_MS,
   HUNT_TARGET,
   HUNT_WORLDS,
+  COMBO_BONUS_EVERY,
+  COMBO_BONUS_MS,
+  WARMUP_CLUES,
   elementByZ,
   elementsForWorld,
   huntMultiplier,
+  huntNextGoal,
   isHuntWorldOpen,
+  isWarmUp,
   parseHuntProgress,
   recordHunt,
   serializeHuntProgress,
@@ -32,9 +37,20 @@ import {
  * lib/play/elements. World 1 shows only its 8 columns so the cells are big;
  * the full table scrolls sideways on a phone rather than shrinking below a
  * tappable size.
+ * 2026-12-03: world 2 opens at 120 (was 250), the first 5 clues name the
+ * element, 5 right in a row add 2 seconds, and the end card shows how far the
+ * next world is.
  */
 
-type End = { score: number; world: HuntWorld; newBest: boolean; best: number; opened: HuntWorld | null; missed: HuntState["missed"] };
+type End = {
+  score: number;
+  world: HuntWorld;
+  newBest: boolean;
+  best: number;
+  opened: HuntWorld | null;
+  missed: HuntState["missed"];
+  goal: ReturnType<typeof huntNextGoal>;
+};
 
 /** Column on the board: world 1 packs groups 1, 2 and 13-18 into 8 columns. */
 const colOf = (e: Element, w: HuntWorld) => (w === 1 ? (e.g <= 2 ? e.g : e.g - 10) : e.g);
@@ -56,7 +72,15 @@ export default function ElementHunt() {
     (s: HuntState) => {
       const r = recordHunt(parseHuntProgress(readLocal(HUNT_KEY)), s.world, s.score);
       writeLocal(HUNT_KEY, serializeHuntProgress(r.progress));
-      setEnd({ score: s.score, world: s.world, newBest: r.newBest, best: r.progress.best[s.world] ?? 0, opened: r.opened, missed: s.missed });
+      setEnd({
+        score: s.score,
+        world: s.world,
+        newBest: r.newBest,
+        best: r.progress.best[s.world] ?? 0,
+        opened: r.opened,
+        missed: s.missed,
+        goal: huntNextGoal(r.progress, s.world),
+      });
       sfx.lose();
       if (r.newBest && s.score > 0) setTimeout(() => confetti(stageRef.current, 60), 150);
       reportRound(
@@ -117,7 +141,11 @@ export default function ElementHunt() {
       mark([e.z], "ok", 450);
       sfx.hit(huntMultiplier(r.state.combo));
       vibrate(15);
-      setLine(`${e.s} · ${e.name} · Z = ${e.z}`);
+      setLine(r.bonusMs > 0 ? `${COMBO_BONUS_EVERY} in a row: +${COMBO_BONUS_MS / 1000} seconds` : `${e.s} · ${e.name} · Z = ${e.z}`);
+      if (r.bonusMs > 0) {
+        sfx.power();
+        floatText(stageRef.current, `+${Math.round(r.bonusMs / 1000)} s`, "pa-float", 44, 6, "var(--pa-mint)");
+      }
       const cell = gridRef.current?.querySelector<HTMLElement>(`[data-z="${e.z}"]`);
       const host = stageRef.current;
       if (cell && host) {
@@ -142,7 +170,7 @@ export default function ElementHunt() {
       <div className="space-y-3">
         <div className="pa-stage px-5 py-5 text-center">
           <p className="pa-display text-3xl font-extrabold text-[var(--pa-lilac)]">Element Hunt</p>
-          <p className="mx-auto mt-1 max-w-xs text-sm pa-dim">60 seconds. Find each element the clue names. A wrong tap costs 3 seconds.</p>
+          <p className="mx-auto mt-1 max-w-xs text-sm pa-dim">60 seconds. Find each element the clue names. A wrong tap costs 3 seconds; {COMBO_BONUS_EVERY} right in a row add {COMBO_BONUS_MS / 1000}.</p>
           <div className="mt-3 flex flex-wrap justify-center gap-1.5">
             <span className="pa-pill">Names</span>
             <span className="pa-pill">Atomic numbers</span>
@@ -191,6 +219,11 @@ export default function ElementHunt() {
         <span className={`pa-display text-2xl font-extrabold tabular-nums ${left <= 10 ? "text-[var(--pa-coral)]" : ""}`} role="timer" aria-label={`${left} seconds left`}>
           {left}
         </span>
+        {state.combo < 4 && isWarmUp(state) && (
+          <span className="rounded-full bg-[var(--pa-sky)] px-2.5 py-0.5 text-sm font-bold text-[#03243a]">
+            Warm-up {state.served} of {WARMUP_CLUES}
+          </span>
+        )}
         {state.combo >= 4 && (
           <span key={huntMultiplier(state.combo)} className="pa-pop flex items-center gap-1 rounded-full bg-[var(--pa-sky)] px-2.5 py-0.5 text-sm font-bold text-[#03243a]">
             <Zap className="h-3.5 w-3.5" aria-hidden />x{huntMultiplier(state.combo)} combo
@@ -243,6 +276,23 @@ export default function ElementHunt() {
           <p className="pa-display text-6xl font-extrabold tabular-nums">{end.score}</p>
           <p className="text-sm">{end.newBest && end.score > 0 ? <b className="text-[var(--pa-mango)]">New best!</b> : `Your best: ${end.best}`}</p>
           {end.opened && <p className="font-semibold text-[var(--pa-mint)]">{HUNT_WORLDS[end.opened - 1].name} is open!</p>}
+          {end.goal && (
+            <div className="w-full max-w-xs">
+              <div
+                className="h-3.5 overflow-hidden rounded-full bg-[var(--pa-night-3)]"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={HUNT_TARGET}
+                aria-valuenow={HUNT_TARGET - end.goal.left}
+                aria-label={`Points toward ${HUNT_WORLDS[end.goal.world - 1].name}`}
+              >
+                <div className="h-full bg-[var(--pa-mint)]" style={{ width: `${Math.round(end.goal.frac * 100)}%` }} />
+              </div>
+              <p className="mt-1 text-sm font-semibold text-[var(--pa-mint)]">
+                {end.goal.left} more opens {HUNT_WORLDS[end.goal.world - 1].name}
+              </p>
+            </div>
+          )}
           {end.missed.length > 0 && (
             <div>
               <p className="text-xs pa-dim">To look at again</p>

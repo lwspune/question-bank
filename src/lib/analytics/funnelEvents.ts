@@ -267,8 +267,9 @@ export const FUNNEL_EVENTS = [
   "visuals_link_click",
   /**
    * A /play game finished, signed in or not (components/play/report); props:
-   * game (number_rain | word_groups | daily_word | launch | element_hunt |
-   * timeline | pin_it since 2026-11-18), signedIn, and a score or result.
+   * game (number_rain | word_groups | launch | element_hunt | pin_it; also
+   * daily_word and timeline from 2026-11-18 until they left on 2026-12-03),
+   * signedIn, and a score or result.
    * Before 2026-11-18: level + cleared for the speed game, and Word Builder and
    * Daily Word sent word_game_end. Signed-in ones are also user_activity
    * play_round (migration 0267).
@@ -282,6 +283,14 @@ export const FUNNEL_EVENTS = [
    * sign-in sends nothing, so new accounts in the database are its scale.
    */
   "signin_session_check",
+  /**
+   * A paper was opened from an exam's past-papers list (2026-12-02,
+   * lib/mocks/paperOpen); props: exam (slug), via ("read" | "mock" |
+   * "download", the last = the download box tapped). Once per paper per way
+   * per page view. The page's Vercel views are its scale: the baseline for the
+   * "at a glance" change around that list.
+   */
+  "past_paper_open",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
