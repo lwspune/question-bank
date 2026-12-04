@@ -572,3 +572,127 @@ board chapter (read in the s-block and d-block runs); XI States of Matter and XI
 Chemistry have no JEE chapter; JEE Environmental Chemistry (smog, ozone, BOD) has no board
 counterpart at all, so that run pairs only drugs, detergents and green chemistry; the
 quantitative estimations (Carius, Dumas, Kjeldahl) and Lassaigne's tests are not in the books.
+
+### MHT-CET against the State Board (plans `pairs/mht-cet-{maths,physics,chemistry}-sb.json`, 2026-12-04)
+
+MHT-CET Mathematics, Physics and Chemistry against MH State Board Class 11 and HSC Class 12,
+matched by chapter name, as JEE was (each plan's note says which board chapter rides with which
+CET chapter). Read by the main session alone, one pass, no agents (owner, 2026-12-04); order
+Maths, Physics, Chemistry. On a board page the line reads "Asked in MHT-CET" with the paper's
+date and shift.
+
+**How the candidates were found.** Maths was read from the CET side: for each CET question, the
+board items closest by shared three-word runs (numbers kept, then blanked). Physics and Chemistry
+were read from the board side: for each board item, the three CET questions closest by weighted
+word overlap, with the passage line and options dropped, and every list read by hand. A board item
+whose wording CET did not reuse can be missed, so Physics and Chemistry carry fewer, firmer links
+than JEE's: read their counts as a floor, not a census. Both lists are working files only (the
+settled JSON records what was read).
+
+**Calls made while settling MHT-CET** (on top of section D and the JEE calls):
+- **CET lifts the book, so exact is common.** A CET question that is the book's own item, with
+  some of its entries hidden behind the book's answer, is exact; so is one that asks a simple
+  combination of the book's answer (a wavenumber for the book's wavelength, pOH for its pH, the
+  ratio of the two wavelengths the book asks for). CET Maths has 293 exact pairs, against JEE
+  Maths' 8.
+- **The same stem with other options is similar,** not exact: "Which has the highest boiling
+  point?" over four other compounds asks the idea, not the item.
+- **A rewrite that halves every number and keeps the answer is numbers,** not exact (1.7 g CaCl2
+  in 1.25 L for the book's 3.4 g in 2.5 L).
+- **A board paper that reprints a textbook item** links to the same CET questions as the textbook
+  item, so a CET question can carry two board twins that are one question.
+
+#### Mathematics
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `mht-cet-maths-application-of-derivatives-2026-12-04` | Applications of Derivative | HSC XII Application of Derivatives | 42 (20 exact, 18 numbers, 4 similar) | 29 | 41 (37 exact or numbers) |
+| `mht-cet-maths-complex-2026-12-04` | Complex Numbers, Quadratic Equations | SB XI Complex Numbers | 41 (10 exact, 12 numbers, 19 similar) | 33 | 40 (21 exact or numbers) |
+| `mht-cet-maths-conics-2026-12-04` | Circle, Conic Sections | SB XI Circle, SB XI Conic Sections | 53 (11 exact, 19 numbers, 23 similar) | 32 | 51 (28 exact or numbers) |
+| `mht-cet-maths-definite-integration-2026-12-04` | Definite Integration, Applications of Definite Integral | HSC XII Definite Integration, HSC XII Application of Definite Integration | 31 (13 exact, 16 numbers, 2 similar) | 23 | 28 (26 exact or numbers) |
+| `mht-cet-maths-differential-equations-2026-12-04` | Differential Equations | HSC XII Differential Equations | 36 (22 exact, 11 numbers, 3 similar) | 33 | 34 (31 exact or numbers) |
+| `mht-cet-maths-functions-2026-12-04` | Sets, Relations and Functions | SB XI Sets and Relations, SB XI Functions | 39 (2 exact, 12 numbers, 25 similar) | 19 | 39 (14 exact or numbers) |
+| `mht-cet-maths-indefinite-integration-2026-12-04` | Indefinite Integration | HSC XII Indefinite Integration | 38 (20 exact, 11 numbers, 7 similar) | 31 | 35 (28 exact or numbers) |
+| `mht-cet-maths-limits-differentiation-2026-12-04` | Limits, Differentiation | SB XI Limits, SB XI Continuity, SB XI Differentiation, HSC XII Differentiation | 66 (45 exact, 11 numbers, 10 similar) | 39 | 57 (47 exact or numbers) |
+| `mht-cet-maths-linear-programming-2026-12-04` | Linear Programming | HSC XII Linear Programming | 51 (3 exact, 6 numbers, 42 similar) | 21 | 46 (8 exact or numbers) |
+| `mht-cet-maths-lines-2026-12-04` | Straight Line, Pair of Straight Lines | SB XI Straight Line, HSC XII Pair of Straight Lines | 52 (11 exact, 27 numbers, 14 similar) | 34 | 50 (36 exact or numbers) |
+| `mht-cet-maths-matrices-2026-12-04` | Determinants and Matrices | SB XI Determinants and Matrices, HSC XII Matrices | 72 (19 exact, 28 numbers, 25 similar) | 44 | 54 (34 exact or numbers) |
+| `mht-cet-maths-permutation-combination-2026-12-04` | Permutations and Combinations | SB XI Permutations and Combination | 51 (6 exact, 16 numbers, 29 similar) | 37 | 50 (22 exact or numbers) |
+| `mht-cet-maths-probability-2026-12-04` | Probability Distribution, Binomial Distribution | SB XI Probability, HSC XII Probability Distributions, HSC XII Binomial Distribution | 26 (15 exact, 8 numbers, 3 similar) | 22 | 24 (21 exact or numbers) |
+| `mht-cet-maths-reasoning-2026-12-04` | Mathematical Logic | HSC XII Mathematical Logic | 14 (8 exact, 3 numbers, 3 similar) | 11 | 12 (9 exact or numbers) |
+| `mht-cet-maths-sequence-series-2026-12-04` | Sequences and Series | SB XI Sequences and Series | 1 (0 exact, 0 numbers, 1 similar) | 1 | 1 (0 exact or numbers) |
+| `mht-cet-maths-statistics-2026-12-04` | Measures of Dispersion | SB XI Measures of Dispersion | 20 (0 exact, 10 numbers, 10 similar) | 9 | 18 (8 exact or numbers) |
+| `mht-cet-maths-trigonometry-2026-12-04` | Trigonometric Functions, Trigonometry - II | SB XI Angle and its Measurement, SB XI Trigonometry - I, SB XI Trigonometry - II, HSC XII Trigonometric Functions | 91 (40 exact, 18 numbers, 33 similar) | 61 | 82 (49 exact or numbers) |
+| `mht-cet-maths-vectors-3d-2026-12-04` | Vectors, Line and Plane | HSC XII Vectors, HSC XII Line and Planes | 98 (48 exact, 40 numbers, 10 similar) | 65 | 94 (84 exact or numbers) |
+
+**MHT-CET Maths, all 18 runs (2026-12-04):** 822 pairs (293 exact, 266 numbers, 263 similar)
+linking 544 board questions to 756 of the 3,388 CET Maths questions read (22%); 503 (15%) were
+asked as a board question, exact or with new numbers. Gaps: CET has only 11 Sequences and Series
+questions, and one of them has a board twin; XI Binomial Theorem has no CET chapter and was not run.
+
+#### Physics
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `mht-cet-physics-current-2026-12-04` | Current Electricity | SB XI Electric Current Through Conductors, HSC XII Current Electricity | 13 (3 exact, 4 numbers, 6 similar) | 12 | 12 (6 exact or numbers) |
+| `mht-cet-physics-electrostatics-2026-12-04` | Electrostatics | SB XI Electrostatics, HSC XII Electrostatics | 21 (4 exact, 7 numbers, 10 similar) | 13 | 21 (11 exact or numbers) |
+| `mht-cet-physics-emi-ac-2026-12-04` | Electromagnetic Induction, AC Circuits | HSC XII Electromagnetic Induction, HSC XII AC Circuits | 33 (9 exact, 6 numbers, 18 similar) | 22 | 30 (14 exact or numbers) |
+| `mht-cet-physics-fluids-2026-12-04` | Mechanical Properties of Fluids | HSC XII Mechanical Properties of Fluids | 16 (2 exact, 2 numbers, 12 similar) | 13 | 14 (4 exact or numbers) |
+| `mht-cet-physics-gravitation-2026-12-04` | Gravitation | SB XI Gravitation | 9 (3 exact, 0 numbers, 6 similar) | 6 | 9 (3 exact or numbers) |
+| `mht-cet-physics-heat-2026-12-04` | Thermal Properties of Matter, Kinetic Theory of Gases, Thermodynamics | SB XI Thermal Properties of Matter, HSC XII Kinetic Theory of Gases and Radiation, HSC XII Thermodynamics | 40 (1 exact, 14 numbers, 25 similar) | 29 | 37 (13 exact or numbers) |
+| `mht-cet-physics-laws-of-motion-2026-12-04` | Laws of Motion | SB XI Laws of Motion | 3 (0 exact, 1 numbers, 2 similar) | 3 | 3 (1 exact or numbers) |
+| `mht-cet-physics-magnetism-2026-12-04` | Magnetic Fields Due to Electric Current, Magnetic Materials | SB XI Magnetism, HSC XII Magnetic Fields due to Electric Current, HSC XII Magnetic Materials | 24 (2 exact, 2 numbers, 20 similar) | 20 | 17 (3 exact or numbers) |
+| `mht-cet-physics-modern-2026-12-04` | Dual Nature of Radiation and Matter, Structure of Atoms and Nuclei | HSC XII Dual Nature of Radiation and Matter, HSC XII Structure of Atoms and Nuclei | 20 (4 exact, 0 numbers, 16 similar) | 15 | 19 (4 exact or numbers) |
+| `mht-cet-physics-optics-2026-12-04` | Optics (Ray), Wave Optics | SB XI Optics, HSC XII Wave Optics | 16 (2 exact, 4 numbers, 10 similar) | 13 | 16 (6 exact or numbers) |
+| `mht-cet-physics-oscillations-2026-12-04` | Oscillations | HSC XII Oscillations | 11 (1 exact, 5 numbers, 5 similar) | 10 | 10 (5 exact or numbers) |
+| `mht-cet-physics-rotation-2026-12-04` | Rotational Dynamics | HSC XII Rotational Dynamics | 7 (0 exact, 0 numbers, 7 similar) | 6 | 7 (0 exact or numbers) |
+| `mht-cet-physics-semiconductors-2026-12-04` | Semiconductor Devices | SB XI Semiconductors, HSC XII Semiconductor Devices | 28 (7 exact, 2 numbers, 19 similar) | 20 | 24 (7 exact or numbers) |
+| `mht-cet-physics-solids-2026-12-04` | Mechanical Properties of Solids | SB XI Mechanical Properties of Solids | 0 (0 exact, 0 numbers, 0 similar) | 0 | 0 (0 exact or numbers) |
+| `mht-cet-physics-units-kinematics-2026-12-04` | Units and Measurement, Motion in a Plane | SB XI Units and Measurements, SB XI Mathematical Methods, SB XI Motion in a Plane | 9 (0 exact, 5 numbers, 4 similar) | 5 | 9 (5 exact or numbers) |
+| `mht-cet-physics-waves-2026-12-04` | Sound, Superposition of Waves | SB XI Sound, HSC XII Superposition of Waves | 22 (5 exact, 7 numbers, 10 similar) | 17 | 22 (12 exact or numbers) |
+
+**MHT-CET Physics, all 16 runs (2026-12-04):** 272 pairs (43 exact, 59 numbers, 170 similar)
+linking 204 board questions to 250 of the 3,390 CET Physics questions read (7%); 94 (3%) were
+asked as a board question, exact or with new numbers. Gaps: the solids run has no pair, because
+CET's 10 questions there are on springs and stored energy, which XI Mechanical Properties of
+Solids does not ask; laws of motion found its 3 pairs only at a lower cut (0.18); XI
+Electromagnetic Waves and Communication System has no CET chapter and was not run.
+
+#### Chemistry
+
+| run | exam chapter | board chapters | pairs | board q matched | exam q with a twin |
+|---|---|---|---|---|---|
+| `mht-cet-chemistry-alcohols-2026-12-04` | Alcohols, Phenols and Ethers | HSC XII Alcohols, Phenols and Ethers | 6 (2 exact, 1 numbers, 3 similar) | 6 | 5 (3 exact or numbers) |
+| `mht-cet-chemistry-amines-2026-12-04` | Amines | HSC XII Amines | 20 (4 exact, 0 numbers, 16 similar) | 15 | 20 (4 exact or numbers) |
+| `mht-cet-chemistry-atom-2026-12-04` | Structure of Atom | SB XI Structure of Atom | 18 (7 exact, 4 numbers, 7 similar) | 12 | 18 (11 exact or numbers) |
+| `mht-cet-chemistry-basic-concepts-2026-12-04` | Some Basic Concepts of Chemistry, Redox Reactions | SB XI Some Basic Concepts of Chemistry, SB XI Introduction to Analytical Chemistry, SB XI Redox Reactions | 23 (11 exact, 7 numbers, 5 similar) | 18 | 23 (18 exact or numbers) |
+| `mht-cet-chemistry-biomolecules-2026-12-04` | Biomolecules | HSC XII Biomolecules | 26 (10 exact, 1 numbers, 15 similar) | 18 | 24 (9 exact or numbers) |
+| `mht-cet-chemistry-bonding-2026-12-04` | Chemical Bonding and Molecular Structure | SB XI Chemical Bonding | 6 (0 exact, 1 numbers, 5 similar) | 5 | 6 (1 exact or numbers) |
+| `mht-cet-chemistry-carbonyls-2026-12-04` | Aldehydes, Ketones and Carboxylic Acids | HSC XII Aldehydes, Ketones and Carboxylic Acids | 21 (4 exact, 0 numbers, 17 similar) | 17 | 18 (4 exact or numbers) |
+| `mht-cet-chemistry-coordination-2026-12-04` | Coordination Compounds | HSC XII Coordination Compounds | 21 (11 exact, 0 numbers, 10 similar) | 17 | 19 (9 exact or numbers) |
+| `mht-cet-chemistry-electrochemistry-2026-12-04` | Electrochemistry | HSC XII Electrochemistry | 55 (11 exact, 16 numbers, 28 similar) | 43 | 45 (24 exact or numbers) |
+| `mht-cet-chemistry-green-2026-12-04` | Green Chemistry and Nanochemistry | HSC XII Green Chemistry and Nanochemistry | 12 (2 exact, 0 numbers, 10 similar) | 9 | 11 (2 exact or numbers) |
+| `mht-cet-chemistry-group-1-2-2026-12-04` | Elements of Group 1 and 2 | SB XI Elements of Group 1 and 2 | 3 (3 exact, 0 numbers, 0 similar) | 3 | 3 (3 exact or numbers) |
+| `mht-cet-chemistry-halogen-2026-12-04` | Halogen Derivatives of Alkanes | HSC XII Halogen Derivatives | 25 (6 exact, 0 numbers, 19 similar) | 14 | 25 (6 exact or numbers) |
+| `mht-cet-chemistry-hydrocarbons-2026-12-04` | Alkanes, Alkenes, Alkynes, Aromatic Compounds | SB XI Hydrocarbons | 4 (0 exact, 0 numbers, 4 similar) | 3 | 4 (0 exact or numbers) |
+| `mht-cet-chemistry-ionic-equilibria-2026-12-04` | Ionic Equilibria | HSC XII Ionic Equilibria, SB XI Chemical Equilibrium | 43 (14 exact, 13 numbers, 16 similar) | 28 | 37 (21 exact or numbers) |
+| `mht-cet-chemistry-kinetics-2026-12-04` | Chemical Kinetics | HSC XII Chemical Kinetics | 57 (25 exact, 12 numbers, 20 similar) | 40 | 44 (27 exact or numbers) |
+| `mht-cet-chemistry-organic-basics-2026-12-04` | Basic Principles of Organic Chemistry | SB XI Basic Principles of Organic Chemistry, SB XI Some Analytical Techniques | 7 (3 exact, 2 numbers, 2 similar) | 6 | 7 (5 exact or numbers) |
+| `mht-cet-chemistry-p-block-2026-12-04` | Elements of Group 13, 14 and 15, Elements of Group 16, 17 and 18 | SB XI Elements of Group 13, 14 and 15, HSC XII Elements of Groups 16, 17 and 18 | 20 (4 exact, 0 numbers, 16 similar) | 16 | 18 (4 exact or numbers) |
+| `mht-cet-chemistry-periodic-table-2026-12-04` | Modern Periodic Table | SB XI Modern Periodic Table | 1 (0 exact, 0 numbers, 1 similar) | 1 | 1 (0 exact or numbers) |
+| `mht-cet-chemistry-polymers-2026-12-04` | Introduction to Polymer Chemistry | HSC XII Introduction to Polymer Chemistry | 24 (9 exact, 0 numbers, 15 similar) | 21 | 22 (8 exact or numbers) |
+| `mht-cet-chemistry-solid-state-2026-12-04` | Solid State | HSC XII Solid State | 34 (9 exact, 10 numbers, 15 similar) | 26 | 31 (18 exact or numbers) |
+| `mht-cet-chemistry-solutions-2026-12-04` | Solutions and Colligative Properties | HSC XII Solutions | 31 (8 exact, 7 numbers, 16 similar) | 26 | 27 (14 exact or numbers) |
+| `mht-cet-chemistry-states-of-matter-2026-12-04` | States of Matter | SB XI States of Matter | 11 (3 exact, 4 numbers, 4 similar) | 10 | 10 (7 exact or numbers) |
+| `mht-cet-chemistry-surface-2026-12-04` | Surface Chemistry | SB XI Adsorption and Colloids | 4 (2 exact, 0 numbers, 2 similar) | 4 | 4 (2 exact or numbers) |
+| `mht-cet-chemistry-thermodynamics-2026-12-04` | Chemical Thermodynamics and Energetics | HSC XII Chemical Thermodynamics | 46 (12 exact, 17 numbers, 17 similar) | 35 | 42 (25 exact or numbers) |
+| `mht-cet-chemistry-transition-2026-12-04` | Transition and Inner Transition Elements | HSC XII Transition and Inner Transition Elements | 20 (6 exact, 5 numbers, 9 similar) | 18 | 17 (8 exact or numbers) |
+
+**MHT-CET Chemistry, all 25 runs (2026-12-04):** 538 pairs (166 exact, 100 numbers, 272
+similar) linking 411 board questions to 481 of the 3,389 CET Chemistry questions read (14%); 233
+(7%) were asked as a board question, exact or with new numbers. Physical chemistry (kinetics,
+electrochemistry, thermodynamics, ionic equilibria, solid state, solutions) carries most of it,
+because CET lifts the book's numericals; the organic and inorganic runs pair few, because CET asks
+a named reaction or an order of properties that the board asks in words. Gaps: the four CET
+hydrocarbon chapters read the one XI Hydrocarbons chapter (4 pairs); XI Nuclear Chemistry and XI
+Chemistry in Everyday Life have no CET chapter and were not run.
