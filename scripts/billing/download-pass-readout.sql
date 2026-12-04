@@ -63,3 +63,38 @@ select
   (select students from offer where action = 'shown') as offer_shown,
   (select students from offer where action = 'tap') as offer_tapped,
   (select students from checkout) as offer_checkout;
+
+-- ---------------------------------------------------------------------------
+-- By box (2026-12-04): which download box met the student, so a change to one
+-- box can be read on its own. /browse and the PYQs chapter pages are ONE
+-- question-download box on two pages ("browse" + "pyqs", read together); the
+-- site-wide cart ("cart") is read apart, since its students chose each
+-- question themselves. A student met in several boxes counts in each, so the
+-- rows do not add up to `met` above. Run this block on its own; set the same
+-- window.
+with win as (
+  select timestamptz '2026-12-01 00:00+05:30' as since, timestamptz '2026-12-29 00:00+05:30' as until
+),
+shown as (
+  select ua.user_id,
+         case when ua.metadata->>'box' in ('browse', 'pyqs') then 'browse+pyqs'
+              else coalesce(ua.metadata->>'box', '(none)') end as box,
+         min(ua.created_at) as first_at
+  from public.user_activity ua, win
+  where ua.kind = 'paywall_event'
+    and ua.metadata->>'step' = 'shown'
+    and ua.metadata->>'gate' = 'teacher'
+    and ua.created_at >= win.since and ua.created_at < win.until
+    and not exists (select 1 from public.org_members m where m.user_id = ua.user_id)
+    and not exists (select 1 from public.platform_admins p where p.user_id = ua.user_id)
+  group by 1, 2
+)
+select s.box,
+       count(distinct s.user_id) as met,
+       count(distinct e.user_id) as paid_students,
+       round(100.0 * count(distinct e.user_id) / nullif(count(distinct s.user_id), 0), 1) as paid_pct
+from shown s
+left join public.entitlements e
+  on e.user_id = s.user_id and e.source = 'razorpay' and e.currency = 'INR' and e.granted_at >= s.first_at
+group by s.box
+order by met desc;

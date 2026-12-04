@@ -56,3 +56,21 @@ describe("the + on question cards (QuestionCard)", () => {
     expect(rooms).not.toMatch(/CartToggle|@\/app\/browse\/QuestionCard/);
   });
 });
+
+describe("V is told (CLAUDE.md: V is told about everything a student can see)", () => {
+  it("about the cart, from the sentence kept beside its code", async () => {
+    const { NAV_FACTS } = await import("@/lib/chat/facts");
+    const { CART_V_FACT } = await import("@/lib/cart/vFact");
+    expect(CART_V_FACT).toMatch(/\+/);
+    expect(CART_V_FACT).toMatch(/Paper/);
+    expect(NAV_FACTS.join("\n")).toContain(CART_V_FACT);
+  });
+
+  it("about the PYQs tab with no exam (the picker on /questions) and the chapter page's year buttons and Download", async () => {
+    const { NAV_FACTS } = await import("@/lib/chat/facts");
+    const all = NAV_FACTS.join("\n");
+    expect(all).not.toMatch(/with no exam chosen it opens \/browse/);
+    expect(all).toMatch(/Which exam are you preparing for/);
+    expect(all).toMatch(/Last 5 years/);
+  });
+});

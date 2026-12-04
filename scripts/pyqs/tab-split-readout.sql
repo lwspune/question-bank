@@ -14,7 +14,9 @@
 -- change of about 15%; the fortnight before, 9.67 vs 9.21 the other way. Hence
 -- section 2 reads each half against ITS OWN previous window as well.
 --
--- 1. Tap check: the old half should only reach /browse, the new half never.
+-- 1. Tap check: the old half should only reach /browse, the new half never:
+--    exam, chapter, or index (/questions, the exam picker, for a student with
+--    no exam; 2026-12-04). Staff are left out (their tab is always /browse).
 -- 2. Everyone (intention to treat): PYQ answers capped at 50, share answering,
 --    share with 10+, days active, against the same window before launch.
 -- 3. Students who tapped the tab (the sharp read): the same numbers, for the
