@@ -7,6 +7,13 @@
 # runner (4 CPUs, 16 GB) is free, and Vercel supports deploying a prebuilt
 # output (`vercel build` + `vercel deploy --prebuilt`).
 #
+# FALLBACK SINCE 2026-12-04. The site moved to AWS (aws-prod.yml); Vercel is kept
+# current for about two weeks in case DNS has to go back. It deploys a push to
+# main AFTER the AWS run for that push ends (workflow_run, any result), building
+# that exact commit, so the two builds never read the production database at
+# once. Only push runs of main start it: never a fork, a pull request or a
+# hand-started AWS job.
+#
 # HOW IT RUNS (live since 2026-10-07). Every push to main builds here and goes
 # live. Vercel's own Git builds are off (vercel.json `git.deploymentEnabled`),
 # so nothing is built twice. To go back to Vercel building, remove the `git`
@@ -33,7 +40,9 @@
 name: Deploy (GitHub build)
 
 on:
-  push:
+  workflow_run:
+    workflows: ["AWS production"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -55,10 +64,13 @@ env:
 
 jobs:
   deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -72,7 +84,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .next/cache/webpack
-          key: nextwebpack-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          key: nextwebpack-${{ hashFiles('package-lock.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}
           restore-keys: nextwebpack-${{ hashFiles('package-lock.json') }}-
 
       - name: Pull Vercel project settings and environment
