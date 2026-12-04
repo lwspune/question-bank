@@ -369,13 +369,27 @@ jobs:
         with:
           role-to-assume: ${{ env.AWS_ROLE }}
           aws-region: ap-south-1
-      - name: Certificate (us-east-1)
+      - name: Certificate (us-east-1, ACM directly; the region policy allows only global services there)
         run: |
           zone=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='HostedZoneId'].OutputValue" --output text)
-          node scripts/aws/cert-template.mjs cert.json
-          aws cloudformation deploy --region us-east-1 --stack-name pyqvault-cert --template-file cert.json \
-            --parameter-overrides "HostedZoneId=$zone" --no-fail-on-empty-changeset
-          arn=$(aws cloudformation describe-stacks --region us-east-1 --stack-name pyqvault-cert --query "Stacks[0].Outputs[?OutputKey=='CertificateArn'].OutputValue" --output text)
+          # Reuse a certificate already made for pyqvault.com unless it failed.
+          arn=$(aws acm list-certificates --region us-east-1 --certificate-statuses PENDING_VALIDATION ISSUED \
+            --query "CertificateSummaryList[?DomainName=='pyqvault.com'].CertificateArn | [0]" --output text)
+          if [ -z "$arn" ] || [ "$arn" = "None" ]; then
+            mapfile -t args < <(node scripts/aws/cert-template.mjs args)
+            arn=$(aws acm request-certificate --region us-east-1 "${args[@]}" --query CertificateArn --output text)
+            echo "requested $arn"
+          fi
+          for i in $(seq 1 30); do
+            aws acm describe-certificate --region us-east-1 --certificate-arn "$arn" --output json > described.json
+            node scripts/aws/cert-template.mjs changes described.json batch.json && break
+            sleep 5
+          done
+          [ -f batch.json ] || { echo "::error::ACM did not give validation records"; exit 1; }
+          change=$(aws route53 change-resource-record-sets --hosted-zone-id "$zone" --change-batch file://batch.json --query ChangeInfo.Id --output text)
+          aws route53 wait resource-record-sets-changed --id "$change"
+          echo "validation records in Route 53; waiting for ACM"
+          aws acm wait certificate-validated --region us-east-1 --certificate-arn "$arn" || true
           status=$(aws acm describe-certificate --region us-east-1 --certificate-arn "$arn" --query Certificate.Status --output text)
           echo "certificate: $arn ($status)" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$status" = "ISSUED" ] || { echo "::error::certificate is $status"; exit 1; }
