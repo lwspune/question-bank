@@ -17,6 +17,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      answer_check_credits: {
+        Row: {
+          amount_paise: number | null
+          created_at: string
+          id: string
+          kind: string
+          payment_id: string | null
+          revoked_at: string | null
+          status: string
+          submission_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise?: number | null
+          created_at?: string
+          id?: string
+          kind: string
+          payment_id?: string | null
+          revoked_at?: string | null
+          status?: string
+          submission_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_paise?: number | null
+          created_at?: string
+          id?: string
+          kind?: string
+          payment_id?: string | null
+          revoked_at?: string | null
+          status?: string
+          submission_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "answer_check_credits_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: true
+            referencedRelation: "answer_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       answer_grade_disputes: {
         Row: {
           created_at: string
@@ -1212,6 +1257,95 @@ export type Database = {
           phone?: string | null
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      creator_payouts: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          creator_id: string | null
+          handle: string
+          id: string
+          note: string | null
+          paid_at: string
+          reference: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          creator_id?: string | null
+          handle: string
+          id?: string
+          note?: string | null
+          paid_at?: string
+          reference: string
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          creator_id?: string | null
+          handle?: string
+          id?: string
+          note?: string | null
+          paid_at?: string
+          reference?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_payouts_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creators"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      creator_settings: {
+        Row: {
+          id: boolean
+          seat_cap: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          seat_cap?: number
+        }
+        Update: {
+          id?: boolean
+          seat_cap?: number
+        }
+        Relationships: []
+      }
+      creators: {
+        Row: {
+          commission_pct: number
+          created_at: string
+          ended_at: string | null
+          handle: string
+          note: string | null
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          commission_pct?: number
+          created_at?: string
+          ended_at?: string | null
+          handle: string
+          note?: string | null
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          commission_pct?: number
+          created_at?: string
+          ended_at?: string | null
+          handle?: string
+          note?: string | null
+          started_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -3790,6 +3924,7 @@ export type Database = {
       }
       paywall_settings: {
         Row: {
+          answer_check_price_paise: number
           brand_name_line: boolean
           brand_site_url: boolean
           brand_watermark: boolean
@@ -3810,6 +3945,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          answer_check_price_paise?: number
           brand_name_line?: boolean
           brand_site_url?: boolean
           brand_watermark?: boolean
@@ -3829,6 +3965,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          answer_check_price_paise?: number
           brand_name_line?: boolean
           brand_site_url?: boolean
           brand_watermark?: boolean
@@ -4976,6 +5113,7 @@ export type Database = {
           paid_payment_id: string | null
           referrer_id: string
           reward_entitlement_id: string | null
+          via_creator: boolean
         }
         ComputedFields: never
         Insert: {
@@ -4985,6 +5123,7 @@ export type Database = {
           paid_payment_id?: string | null
           referrer_id: string
           reward_entitlement_id?: string | null
+          via_creator?: boolean
         }
         Update: {
           created_at?: string
@@ -4993,6 +5132,7 @@ export type Database = {
           paid_payment_id?: string | null
           referrer_id?: string
           reward_entitlement_id?: string | null
+          via_creator?: boolean
         }
         Relationships: [
           {
@@ -5189,6 +5329,61 @@ export type Database = {
           subject_kind?: string
           subject_slug?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      site_events: {
+        Row: {
+          campaign: string | null
+          country: string | null
+          created_at: string
+          day: string
+          device: string
+          event: string
+          id: number
+          medium: string | null
+          path: string
+          props: Json | null
+          referrer_host: string | null
+          site: string
+          source: string | null
+          user_id: string | null
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign?: string | null
+          country?: string | null
+          created_at?: string
+          day?: string
+          device: string
+          event: string
+          id?: never
+          medium?: string | null
+          path: string
+          props?: Json | null
+          referrer_host?: string | null
+          site: string
+          source?: string | null
+          user_id?: string | null
+          visitor_id: string
+        }
+        Update: {
+          campaign?: string | null
+          country?: string | null
+          created_at?: string
+          day?: string
+          device?: string
+          event?: string
+          id?: never
+          medium?: string | null
+          path?: string
+          props?: Json | null
+          referrer_host?: string | null
+          site?: string
+          source?: string | null
+          user_id?: string | null
+          visitor_id?: string
         }
         Relationships: []
       }
@@ -6487,6 +6682,10 @@ export type Database = {
         Returns: Json
       }
       add_study_time: { Args: { p_items: Json }; Returns: number }
+      answer_check_claim: {
+        Args: { p_submission: string; p_user: string }
+        Returns: string
+      }
       answer_grade_commit: {
         Args: {
           p_grades: Json
@@ -6569,6 +6768,7 @@ export type Database = {
         }
         Returns: string
       }
+      creator_is_active: { Args: { p_user: string }; Returns: boolean }
       defence_leads_after: {
         Args: {
           p_after_at: string
@@ -6587,6 +6787,7 @@ export type Database = {
           stage: string
         }[]
       }
+      end_creator: { Args: { p_at?: string; p_user: string }; Returns: boolean }
       exam_room_audience: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -7184,6 +7385,25 @@ export type Database = {
       set_path_covered: {
         Args: { p_chapters: string[]; p_path: string }
         Returns: undefined
+      }
+      site_visitors_daily: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          day: string
+          india_visitors: number
+          page_views: number
+          signed_in_visitors: number
+          signups: number
+          visitors: number
+        }[]
+      }
+      site_visitors_top: {
+        Args: { p_dim: string; p_from: string; p_limit?: number; p_to: string }
+        Returns: {
+          key: string
+          views: number
+          visitors: number
+        }[]
       }
       start_premium_trial: { Args: { p_feature: string }; Returns: string }
       v_search_answers: {

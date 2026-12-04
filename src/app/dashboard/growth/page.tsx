@@ -8,6 +8,8 @@ import { getGrowthSnapshot } from "@/lib/growth/adminStats";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { loadEbookStoreReadout } from "@/lib/ebooks/readout";
 import { loadLearnReadout } from "@/lib/learn/readout";
+import { loadVisitorsReadout } from "@/lib/visitors/readout";
+import VisitorsSection from "./VisitorsSection";
 import { loadTutorInterestReadout, loadTutorPriceReadout } from "@/lib/tutor/readout";
 import { loadStudyCircleReadout } from "@/lib/studyCircle/readout";
 import { STUDY_CIRCLE_MIN_YES, STUDY_CIRCLE_YES_RATE, studyCircleVerdict } from "@/lib/studyCircle/core";
@@ -450,13 +452,14 @@ export default async function GrowthPage() {
 
   const admin = createSupabaseAdminClient();
   const learnSince = EXPERIMENTS.find((e) => e.readout === "learn")?.liveSince ?? "2026-10-28";
-  const [raw, ebookRows, tutor, tutorPrice, learn, studyCircle] = await Promise.all([
+  const [raw, ebookRows, tutor, tutorPrice, learn, studyCircle, visitors] = await Promise.all([
     getGrowthSnapshot(),
     loadEbookStoreReadout(admin),
     loadTutorInterestReadout(admin),
     loadTutorPriceReadout(admin),
     loadLearnReadout(admin, learnSince),
     loadStudyCircleReadout(admin),
+    loadVisitorsReadout(admin),
   ]);
   const today = todayIst();
   const north = viewNorthStar(raw.weeks, today);
@@ -1551,10 +1554,14 @@ export default async function GrowthPage() {
             </li>
             <li>
               Google and Vercel numbers are read by hand and added in code
-              (lib/growth/registry.ts); they are only as fresh as the last reading.
+              (lib/growth/registry.ts); they are only as fresh as the last reading. Since 4 Dec 2026
+              visitors come from our own counter (the Visitors section below), not Vercel.
             </li>
           </ul>
         </section>
+
+        {/* ── Visitors (site_events, migration 0318) ─────────────────────── */}
+        <VisitorsSection readout={visitors} />
 
         {/* ── North Star ─────────────────────────────────────────────────── */}
         <section className="space-y-4 rounded-lg border p-5">
