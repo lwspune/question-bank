@@ -12,7 +12,7 @@
  *
  * www keeps lib/export/access.ts unchanged; the route picks this gate by host.
  */
-import type { ExportKind, PaperFormat } from "@/lib/export/access";
+import type { ExportAccess, ExportKind, PaperFormat } from "@/lib/export/access";
 
 export type TeacherExportAccess =
   | { allowed: true; branded: false; format: PaperFormat; teacherHeader: true }
@@ -48,4 +48,15 @@ export function resolveTeacherExportAccess(input: {
         ? "You've had your free paper. Every paper and answer key, in Word or PDF with your name and logo, comes with the Teacher Plan."
         : "Question paper and answer key downloads come with the Teacher Plan.",
   };
+}
+
+/**
+ * The teacher gate's answer in the shape the export route already handles
+ * (lib/export/access's ExportAccess), plus whether to print the teacher's
+ * header. The free paper keeps `free: true`, so the route claims it as on www.
+ */
+export function asExportAccess(t: TeacherExportAccess): { access: ExportAccess; teacherHeader: boolean } {
+  if (!t.allowed) return { access: t, teacherHeader: false };
+  if (t.branded) return { access: { allowed: true, branded: true, format: "pdf", free: true }, teacherHeader: false };
+  return { access: { allowed: true, branded: false, format: t.format }, teacherHeader: true };
 }

@@ -4,7 +4,7 @@
  * logo; without it, the account's one free paper (+ its key) as a branded PDF.
  */
 import { describe, it, expect } from "vitest";
-import { resolveTeacherExportAccess } from "@/lib/teacher/exportAccess";
+import { asExportAccess, resolveTeacherExportAccess } from "@/lib/teacher/exportAccess";
 
 const base = { isSignedIn: true, isStaff: false, hasTeacherPlan: false, freeDownloadLeft: undefined as boolean | undefined };
 
@@ -59,5 +59,20 @@ describe("resolveTeacherExportAccess", () => {
       const a = resolveTeacherExportAccess({ ...base, kind, hasTeacherPlan: true, freeDownloadLeft: true });
       expect(a).toMatchObject({ allowed: false, status: 403 });
     }
+  });
+});
+
+describe("asExportAccess", () => {
+  it("keeps a refusal as it is", () => {
+    const t = resolveTeacherExportAccess({ ...base, kind: "paper", isSignedIn: false });
+    expect(asExportAccess(t)).toEqual({ access: t, teacherHeader: false });
+  });
+  it("marks the free paper free and headerless, so the route claims it", () => {
+    const t = resolveTeacherExportAccess({ ...base, kind: "paper", freeDownloadLeft: true });
+    expect(asExportAccess(t)).toEqual({ access: { allowed: true, branded: true, format: "pdf", free: true }, teacherHeader: false });
+  });
+  it("gives the plan an unbranded file in the format it chose, with the header", () => {
+    const t = resolveTeacherExportAccess({ ...base, kind: "key", hasTeacherPlan: true, requested: "pdf" });
+    expect(asExportAccess(t)).toEqual({ access: { allowed: true, branded: false, format: "pdf" }, teacherHeader: true });
   });
 });
