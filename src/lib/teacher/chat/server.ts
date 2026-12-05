@@ -6,40 +6,34 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { listChapterSearchRows } from "@/lib/chat/subtopicIndex";
 import type { Difficulty } from "@/lib/questions/filters";
+import { readAllPages } from "@/lib/supabase/readAllPages";
+import { readInChunks } from "@/lib/supabase/readInChunks";
 import { snippetOf, type Candidate } from "./core";
 import type { CandidateFilter, ChatLoaders, LoadedRow } from "./tools";
-
-const PAGE = 1000;
-/** Per chapter: enough to spread a pick across years without reading a whole giant chapter. */
-const MAX_PER_CHAPTER = 3000;
 
 function normalise(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+type CandidateRow = { id: string; chapter_id: string; pyq_year: number | null; difficulty: Difficulty };
+
 async function loadCandidates(db: SupabaseClient, f: CandidateFilter): Promise<Candidate[]> {
-  const out: Candidate[] = [];
-  for (const chapterId of f.chapterIds) {
-    for (let from = 0; from < MAX_PER_CHAPTER; from += PAGE) {
-      let q = db
-        .from("questions")
-        .select("id, chapter_id, pyq_year, difficulty")
-        .eq("chapter_id", chapterId)
-        .eq("visibility", "PUBLIC");
-      if (f.subtopicIds.length > 0) q = q.in("subtopic_id", f.subtopicIds);
-      if (f.difficulties.length > 0) q = q.in("difficulty", f.difficulties);
-      if (f.kind !== "all") q = q.eq("question_kind", f.kind);
-      if (f.format !== "all") q = q.eq("question_format", f.format);
-      if (f.yearFrom !== null) q = q.gte("pyq_year", f.yearFrom);
-      if (f.yearTo !== null) q = q.lte("pyq_year", f.yearTo);
-      const { data, error } = await q.order("id").range(from, from + PAGE - 1);
-      if (error) throw new Error(`teacher chat candidates: ${error.message}`);
-      const rows = (data ?? []) as { id: string; chapter_id: string; pyq_year: number | null; difficulty: Difficulty }[];
-      for (const r of rows) out.push({ id: r.id, chapterId: r.chapter_id, year: r.pyq_year, difficulty: r.difficulty });
-      if (rows.length < PAGE) break;
-    }
-  }
-  return out;
+  // Four short columns a row, so a whole chapter (NDA's biggest is ~1,000) reads in a page or two.
+  const rows = await readAllPages<CandidateRow>((from, to) => {
+    let q = db
+      .from("questions")
+      .select("id, chapter_id, pyq_year, difficulty")
+      .in("chapter_id", f.chapterIds)
+      .eq("visibility", "PUBLIC");
+    if (f.subtopicIds.length > 0) q = q.in("subtopic_id", f.subtopicIds);
+    if (f.difficulties.length > 0) q = q.in("difficulty", f.difficulties);
+    if (f.kind !== "all") q = q.eq("question_kind", f.kind);
+    if (f.format !== "all") q = q.eq("question_format", f.format);
+    if (f.yearFrom !== null) q = q.gte("pyq_year", f.yearFrom);
+    if (f.yearTo !== null) q = q.lte("pyq_year", f.yearTo);
+    return q.order("id").range(from, to);
+  });
+  return rows.map((r) => ({ id: r.id, chapterId: r.chapter_id, year: r.pyq_year, difficulty: r.difficulty }));
 }
 
 async function resolveTopics(db: SupabaseClient, chapterIds: string[], names: string[]) {
@@ -52,33 +46,27 @@ async function resolveTopics(db: SupabaseClient, chapterIds: string[], names: st
   });
 }
 
+type QuestionRow = {
+  id: string;
+  pyq_year: number | null;
+  difficulty: Difficulty;
+  text: string;
+  chapters: { name: string } | { name: string }[] | null;
+};
+
 async function loadRows(db: SupabaseClient, ids: string[]): Promise<LoadedRow[]> {
   if (ids.length === 0) return [];
-  const out: LoadedRow[] = [];
-  // A filter list rides in the URL: ~200 ids a request (CLAUDE.md, the PostgREST pitfall).
-  for (let i = 0; i < ids.length; i += 200) {
-    const { data, error } = await db
-      .from("questions")
-      .select("id, pyq_year, difficulty, text, chapters(name)")
-      .in("id", ids.slice(i, i + 200));
-    if (error) throw new Error(`teacher chat rows: ${error.message}`);
-    for (const r of (data ?? []) as {
-      id: string;
-      pyq_year: number | null;
-      difficulty: Difficulty;
-      text: string;
-      chapters: { name: string } | { name: string }[] | null;
-    }[]) {
-      out.push({
-        id: r.id,
-        chapter: (Array.isArray(r.chapters) ? r.chapters[0]?.name : r.chapters?.name) ?? "Unknown chapter",
-        year: r.pyq_year,
-        difficulty: r.difficulty,
-        snippet: snippetOf(r.text ?? ""),
-      });
-    }
-  }
-  return out;
+  // A filter list rides in the URL, so readInChunks sends ~200 ids a request (CLAUDE.md, the PostgREST pitfall).
+  const rows = await readInChunks<QuestionRow>(ids, (part, from, to) =>
+    db.from("questions").select("id, pyq_year, difficulty, text, chapters(name)").in("id", part).order("id").range(from, to)
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    chapter: (Array.isArray(r.chapters) ? r.chapters[0]?.name : r.chapters?.name) ?? "Unknown chapter",
+    year: r.pyq_year,
+    difficulty: r.difficulty,
+    snippet: snippetOf(r.text ?? ""),
+  }));
 }
 
 export function serverChatLoaders(db: SupabaseClient): ChatLoaders {
