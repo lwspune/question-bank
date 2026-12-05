@@ -29,6 +29,7 @@ import { getExamCatalogForRender } from "@/lib/exam/allExamStats";
 import { countSummary } from "@/lib/exam/questionCounts";
 import { examCardAnchor, homeExamChips } from "@/lib/exam/homeChips";
 import HomeExamChips from "@/components/home/HomeExamChips";
+import { forTeachersLink } from "@/lib/teacher/landing";
 import HowItWorks from "@/components/HowItWorks";
 import ContinueCard from "@/components/visits/ContinueCard";
 import ResultsStrip from "@/components/results/ResultsStrip";
@@ -327,6 +328,9 @@ const HEADLINE = ["Practise", "the", "questions", "your", "exam", "actually", "a
 function showcaseEntry(item: ShowcaseItem) {
   return getExamBySlug(item.slug);
 }
+
+// The closing banner's button: the bank until the teacher site is live, its www page after.
+const teacherLink = forTeachersLink({ href: "/browse", label: "Open the question bank" });
 
 export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null }) {
   // Cached (24h): the page itself is cached too, but a revalidation still
@@ -688,11 +692,11 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
             paper and a separate answer key.
           </p>
           <Link
-            href="/browse"
+            href={teacherLink.href}
             className="mt-4 inline-flex items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Compass className="h-4 w-4" aria-hidden />
-            Open the question bank
+            {teacherLink.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
           </div>

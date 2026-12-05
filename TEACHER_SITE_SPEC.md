@@ -57,7 +57,9 @@ grow (an answer-sheet scanner and more) and be split off later.
    prod-template OUR_DOMAINS; dns-template WEB_NAMES + CAA), then aws-prod.yml
    `make_cert`, a deploy with `domains` + `cert_arn`, and `dns_target=aws`.
    Owner by hand: Supabase Auth redirect URL + Google OAuth JS origin, and the
-   domain in Vercel if the fallback is still kept.
+   domain in Vercel if the fallback is still kept. In the same push: flip
+   `TEACHER_SITE_LIVE` (Phase 4) and let the teacher host be indexed (its
+   robots.txt and home page metadata).
 2. **Builder (branch `feat/teacher-builder`, migration 0321).** Done:
    - **Routes:** the teacher host rewrites `/browse`, `/papers`, `/settings`,
      `/pricing` to `/teacher/...` (query kept). `/teacher/browse` is
@@ -123,5 +125,18 @@ grow (an answer-sheet scanner and more) and be split off later.
      ₹0.05, against V's $0.0008.
    - **Not checkable headless:** a signed-in send (the sheet shows a sample
      conversation put in local storage), the 429 and failure messages, Undo.
-4. **www landing** `/question-paper-generator`, sitemap, one V line.
+4. **www landing (branch `feat/teacher-landing`, no migration).** Done:
+   - **`/question-paper-generator` on www**, for the search "question paper
+     generator" (the teacher host starts at zero in Google). Cached a day, no
+     cookies: hero with the two printed files (`TeacherPaperPreview`), live
+     previous-year counts, four steps (pick, ask, check, download), the price
+     line from the plan row (or "opens soon"), every exam with its count, an
+     FAQ that is also its FAQPage JSON-LD, buttons to the teacher host.
+   - **One switch, `TEACHER_SITE_LIVE`** (`lib/teacher/landing.ts`), off until
+     the teacher host resolves: the page is not indexed and is left out of the
+     sitemap, llms.txt and V's NAV_FACTS (the V coverage test lists it under
+     NOT_FOR_V meanwhile), and the homepage and /nda "For teachers" banners keep
+     their old /browse link. **Flip it in the launch push**: the banners then
+     say "Make a question paper" and open this page (owner, 2026-12-05).
+   - The FAQ names no price, so it cannot disagree with the plan row.
 5. **Later:** the scanner.

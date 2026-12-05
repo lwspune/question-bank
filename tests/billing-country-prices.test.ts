@@ -113,6 +113,8 @@ const COUNTRY_FREE: Record<string, string> = {
   "src/app/pay/[code]/page.tsx": "shows the plan fixed on the link when the student made it",
   "src/app/terms/page.tsx": "lists every pass, each country price saying who it is for (planBuyersNote)",
   "src/app/refunds/page.tsx": "lists every pass, each country price saying who it is for (planBuyersNote)",
+  "src/app/question-paper-generator/page.tsx":
+    "cached for everyone, so it names the Teacher Plan price sold everywhere (no country row); the teacher site's /pricing, where the buyer pays, is country-aware",
 };
 
 function walk(dir: string, out: string[] = []): string[] {

@@ -10,6 +10,7 @@
  */
 import { SITE_URL } from "@/lib/brand";
 import { examHomeHref } from "@/lib/exam/examHome";
+import { teacherLandingHubs } from "@/lib/teacher/landing";
 import { examKindPhrase } from "@/lib/exam/questionCounts";
 
 
@@ -41,6 +42,8 @@ const fmt = (n: number) => n.toLocaleString("en-IN");
 export function buildLlmsTxt(input: {
   exams: readonly LlmsExam[];
   totalPublicQuestions: number;
+  /** The teacher site's landing page joins Sections once the site is live (lib/teacher/landing). */
+  teacherSiteLive?: boolean;
 }): string {
   const exams = input.exams.filter((e) => !e.noPublicContent && e.totalPublicQuestions > 0);
   const lines: string[] = [];
@@ -55,7 +58,7 @@ export function buildLlmsTxt(input: {
   lines.push("");
   lines.push("## Sections");
   lines.push("");
-  for (const [path, title, blurb] of HUBS) {
+  for (const [path, title, blurb] of [...HUBS, ...teacherLandingHubs(input.teacherSiteLive)]) {
     lines.push(`- [${title}](${SITE_URL}${path}): ${blurb}`);
   }
   lines.push("");

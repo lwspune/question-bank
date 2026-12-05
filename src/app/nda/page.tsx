@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { forTeachersLink } from "@/lib/teacher/landing";
 import { fitTitle } from "@/lib/seo/title";
 import Link from "next/link";
 import {
@@ -122,6 +123,8 @@ export default async function NdaHomePage() {
   const supabase = createSupabaseAnonClient();
   const stats = await getExamHomeStats(supabase, "NDA");
   const bankHref = resolveBankHref(stats.examId);
+  // The footer banner: the bank until the teacher site is live, its www page after.
+  const teacherLink = forTeachersLink({ href: bankHref, label: "Build a paper" });
   const mockHref = mockCatalogueHref("nda");
   // Daily homework, the same button every other exam home has. A failed read
   // only drops the link.
@@ -335,11 +338,11 @@ export default async function NdaHomePage() {
             download the Question Paper + Answer Key. Two clicks.
           </p>
           <Link
-            href={bankHref}
+            href={teacherLink.href}
             className="mt-4 inline-flex items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Compass className="h-4 w-4" aria-hidden />
-            Build a paper
+            {teacherLink.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </section>
