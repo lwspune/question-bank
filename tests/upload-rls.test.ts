@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { mustSignIn } from "./helpers/fixture";
+import { mustCreateUser, mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
 
 const HAS_ENV =
@@ -37,19 +37,8 @@ describe.skipIf(!HAS_ENV)("RLS — only ADMIN can write", () => {
 
     admin = createClient(url, serviceRole, { auth: { persistSession: false } });
 
-    const { data: t } = await admin.auth.admin.createUser({
-      email: TEACHER_EMAIL,
-      password: PASSWORD,
-      email_confirm: true,
-    });
-    teacherUserId = t.user!.id;
-
-    const { data: a } = await admin.auth.admin.createUser({
-      email: ADMIN_EMAIL,
-      password: PASSWORD,
-      email_confirm: true,
-    });
-    adminUserId = a.user!.id;
+    teacherUserId = await mustCreateUser("rls teacher", admin, { email: TEACHER_EMAIL, password: PASSWORD, email_confirm: true });
+    adminUserId = await mustCreateUser("rls admin", admin, { email: ADMIN_EMAIL, password: PASSWORD, email_confirm: true });
 
     const { data: org } = await admin
       .from("organizations")

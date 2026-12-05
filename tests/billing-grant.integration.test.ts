@@ -20,7 +20,7 @@ import { grantRazorpayEntitlement, revokeRazorpayEntitlement } from "@/lib/billi
 import { userHasAccess } from "@/lib/entitlements/query";
 import { computeExpiry } from "@/lib/billing/plans";
 import { SCOPE_ALL, SCOPE_MOCKS } from "@/lib/entitlements/access";
-import { mustSignIn } from "./helpers/fixture";
+import { mustCreateUser, mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
 
 const HAS_ENV =
@@ -57,20 +57,10 @@ describe.skipIf(!HAS_ENV)("Razorpay grant → entitlement → access", () => {
 
     admin = createClient(url, serviceRole, { auth: { persistSession: false } });
 
-    const [paid, expired] = await Promise.all([
-      admin.auth.admin.createUser({
-        email: PAID_EMAIL,
-        password: PASSWORD,
-        email_confirm: true,
-      }),
-      admin.auth.admin.createUser({
-        email: EXPIRED_EMAIL,
-        password: PASSWORD,
-        email_confirm: true,
-      }),
+    [paidUserId, expiredUserId] = await Promise.all([
+      mustCreateUser("billing paid", admin, { email: PAID_EMAIL, password: PASSWORD, email_confirm: true }),
+      mustCreateUser("billing expired", admin, { email: EXPIRED_EMAIL, password: PASSWORD, email_confirm: true }),
     ]);
-    paidUserId = paid.data.user!.id;
-    expiredUserId = expired.data.user!.id;
 
     paidClient = createClient(url, anon, { auth: { persistSession: false } });
     expiredClient = createClient(url, anon, { auth: { persistSession: false } });

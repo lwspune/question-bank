@@ -133,6 +133,68 @@ export async function mustSignIn(
   }
 }
 
+type CreateUserClient = {
+  auth: {
+    admin: {
+      createUser(attrs: {
+        email: string;
+        password?: string;
+        email_confirm?: boolean;
+        [k: string]: unknown;
+      }): PromiseLike<{ data: { user: { id: string } | null }; error: { message: string } | null }>;
+    };
+  };
+};
+
+/** A blip on Supabase Auth's side: the same TRANSIENT shapes, plus Auth's own "Database error". */
+const CREATE_TRANSIENT = new RegExp(`${TRANSIENT.source}|Database error`, "i");
+
+/**
+ * Create a fixture user and return its id, or THROW with the label and
+ * Supabase's own message. Many test files read `data.user!.id` with the error
+ * thrown away, so a failed create surfaced as "Cannot read properties of
+ * null" (billing-grant and upload-rls, 2026-12-05). A passing blip is retried
+ * (3 tries); a rate limit is waited out, as in `mustSignIn`. A blip may still
+ * have made the user, so a retry answered "already registered" names the blip.
+ */
+export async function mustCreateUser(
+  label: string,
+  admin: CreateUserClient,
+  attrs: Parameters<CreateUserClient["auth"]["admin"]["createUser"]>[0],
+  opts: SignInWaitOptions & { backoffMs?: number } = {},
+): Promise<string> {
+  const waitMs = opts.waitMs ?? RATE_LIMIT_WAIT_MS;
+  const maxWaits = opts.maxWaits ?? RATE_LIMIT_MAX_WAITS;
+  const backoffMs = opts.backoffMs ?? 500;
+  let waits = 0;
+  let blips = 0;
+  let lastBlip = "";
+  for (;;) {
+    const { data, error } = await admin.auth.admin.createUser(attrs);
+    if (!error) {
+      if (!data?.user) throw new Error(`create user "${label}" failed: no user returned`);
+      return data.user.id;
+    }
+    const msg = error.message;
+    if (/rate limit/i.test(msg) && waits < maxWaits) {
+      waits++;
+      console.warn(`create user "${label}": ${msg} — waiting ${waitMs / 1000}s (${waits}/${maxWaits})`);
+      await sleepMs(waitMs);
+      continue;
+    }
+    if (CREATE_TRANSIENT.test(msg) && blips < 2) {
+      blips++;
+      lastBlip = msg;
+      await sleepMs(backoffMs * blips);
+      continue;
+    }
+    if (lastBlip && /already (been )?registered|already exists/i.test(msg)) {
+      throw new Error(`create user "${label}" failed: ${msg} (after "${lastBlip}", which may have made it)`);
+    }
+    throw new Error(`create user "${label}" failed: ${msg}`);
+  }
+}
+
 /**
  * For a test whose QUESTION is "does this password work?" (a member-create
  * flow must not overwrite an existing account's password). A plain `!error`

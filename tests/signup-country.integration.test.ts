@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { mustSignIn } from "./helpers/fixture";
+import { mustCreateUser, mustSignIn } from "./helpers/fixture";
 import { saveSignupCountry } from "@/lib/profile/service";
 import { testRunId } from "./helpers/runId";
 
@@ -35,12 +35,15 @@ describe.skipIf(!HAS_ENV)("saveSignupCountry", () => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
     const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
     admin = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
-    const { data } = await admin.auth.admin.createUser({ email: EMAIL, password: PASSWORD, email_confirm: true });
-    userId = data.user!.id;
+    userId = await mustCreateUser(EMAIL, admin, { email: EMAIL, password: PASSWORD, email_confirm: true });
     student = createClient(url, anon, { auth: { persistSession: false } });
     await mustSignIn(EMAIL, student, { email: EMAIL, password: PASSWORD });
     const { data: me } = await student.auth.getUser();
-    authUser = me.user! as typeof authUser;
+    // The account as its FIRST sign-in sees it. When mustSignIn waits out a
+    // rate limit (65 s), the real sign-in lands past isNewAccount's 60 s
+    // window and every test here read an "old" account (gate, 2026-12-05).
+    const signedIn = me.user! as typeof authUser;
+    authUser = { ...signedIn, created_at: signedIn.last_sign_in_at ?? signedIn.created_at };
   });
 
   afterAll(async () => {
