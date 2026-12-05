@@ -58,10 +58,39 @@ grow (an answer-sheet scanner and more) and be split off later.
    `make_cert`, a deploy with `domains` + `cert_arn`, and `dns_target=aws`.
    Owner by hand: Supabase Auth redirect URL + Google OAuth JS origin, and the
    domain in Vercel if the fallback is still kept.
-2. **Builder.** /browse view on the teacher host, "My papers" in own tables,
-   download gate (free: one paper + key ever, PDF, branded; plan: Word + PDF,
-   unbranded, teacher's name + logo), pricing page, checkout. Limits enforced in
-   the database.
+2. **Builder (branch `feat/teacher-builder`, migration 0321).** Done:
+   - **Routes:** the teacher host rewrites `/browse`, `/papers`, `/settings`,
+     `/pricing` to `/teacher/...` (query kept). `/teacher/browse` is
+     `renderBrowse` with a `teacher` field: teacher header and footer, teacher
+     hero, no V, no bookmarks, no notes chips, no reveal meter (answers open
+     freely), no student cart pill. Present and Report stay.
+   - **Your paper:** the same localStorage cart (`qb:cart:v1`); the pill opens a
+     sheet with the title, Save to My papers, Download, Untick all. Editing a
+     saved paper loads it into the cart (`replaceCart`) and marks it in
+     `qb:teacher:editing:v1`, so Save updates it instead of making a copy.
+   - **My papers:** `teacher_papers` (0321): title 1-120 chars, `question_ids
+     uuid[]` up to 200, own rows only by RLS, insert only with a teacher
+     account, at most 500 per teacher (trigger). `/papers` lists them,
+     `/papers/<id>` shows the questions in order with Rename and Download.
+   - **Name and logo:** `teacher_accounts.display_name` + `logo_path`, written
+     only by the service role (`/api/teacher/settings`, rate-limited, the logo
+     checked by its first bytes, PNG/JPEG up to 500 KB) into the private
+     `teacher-logos` bucket. Printed at the top of Word and PDF: logo top left,
+     name centred above the title (`lib/export/teacherHeader.ts`).
+   - **Download gate:** `resolveTeacherExportAccess` (teacher host only; www
+     keeps `resolveExportAccess`). Plan or staff: Word (default) or PDF,
+     unbranded, with the header. Anyone else signed in: the free paper, a
+     branded PDF with no header. The free paper is the student one
+     (`free_downloads`, one paper per account, its key counts as the same
+     paper), so a student who used theirs on www has none left here.
+     Slides and the tagged file are refused there. The papers-a-day limit
+     still applies.
+   - **Pricing:** `/pricing` shows `teacherSitePlan(plans)` or "opens soon";
+     checkout is the usual `useCheckout`. The plan row `teacher-pass-1y` still
+     says ₹499 "Teacher Pass" and is off: edit it at launch.
+   - **Not checkable headless:** every signed-in screen (save, rename, delete,
+     the logo upload, a plan download with the header, the free paper,
+     checkout). The owner checks them on a phone after the launch step.
 3. **Chat bar.** Request -> filters -> real questions into the paper; follow-ups
    edit it. 5/day free, 100/day plan, counted per India day in the database.
 4. **www landing** `/question-paper-generator`, sitemap, one V line.
