@@ -27,7 +27,7 @@ describe("the stack's records", () => {
   });
 
   it("never holds a web name, so a stack update cannot undo a switch", () => {
-    for (const name of ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com."])
+    for (const name of ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com.", "createquestionpaper.pyqvault.com."])
       for (const type of ["A", "AAAA", "CNAME"]) expect(find(t, name, type), `${type} ${name}`).toBeUndefined();
   });
 
@@ -35,7 +35,7 @@ describe("the stack's records", () => {
     // ACM failed on 2026-12-04: the CAA check followed www's CNAME to Vercel's domain, which allows
     // only Vercel's authorities. Our own CAA (possible once www is an A record) allows both.
     expect(CAA_ISSUERS).toEqual(["amazon.com", "amazontrust.com", "letsencrypt.org", "pki.goog", "sectigo.com", "globalsign.com"]);
-    for (const name of ["www.pyqvault.com.", "intl.pyqvault.com."])
+    for (const name of ["www.pyqvault.com.", "intl.pyqvault.com.", "createquestionpaper.pyqvault.com."])
       expect(find(t, name, "CAA").Properties.ResourceRecords).toEqual(CAA_ISSUERS.map((i: string) => `0 issue "${i}"`));
     expect(find(t, "pyqvault.com.", "CAA")).toBeUndefined();
   });
@@ -55,7 +55,7 @@ describe("the stack's records", () => {
 
 describe("switching the web names", () => {
   const dist = "d3epy8z90bjp0g.cloudfront.net";
-  const vercelNow = ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com."].map((Name) => ({
+  const vercelNow = ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com.", "createquestionpaper.pyqvault.com."].map((Name) => ({
     Name, Type: "A", TTL: 300, ResourceRecords: [{ Value: VERCEL_A }],
   }));
   // What Cloudflare served, and Route 53 copied, until 2026-12-04.
@@ -68,9 +68,9 @@ describe("switching the web names", () => {
     Name: name, Type: type, AliasTarget: { DNSName: dist, HostedZoneId: CLOUDFRONT_ZONE_ID, EvaluateTargetHealth: false },
   });
 
-  it("points all three names at Vercel's address in an empty zone (target vercel)", () => {
+  it("points all four names at Vercel's address in an empty zone (target vercel)", () => {
     const c = webChanges([], "vercel", null);
-    expect(c.map((x: any) => x.Action)).toEqual(["UPSERT", "UPSERT", "UPSERT"]);
+    expect(c.map((x: any) => x.Action)).toEqual(["UPSERT", "UPSERT", "UPSERT", "UPSERT"]);
     expect(c.map((x: any) => x.ResourceRecordSet)).toEqual(vercelNow);
   });
 
@@ -87,15 +87,15 @@ describe("switching the web names", () => {
     expect(del).toEqual([cnamesBefore[1], cnamesBefore[2]]);
     expect(c.findIndex((x: any) => x.Action === "UPSERT")).toBeGreaterThan(c.findLastIndex((x: any) => x.Action === "DELETE"));
     const up = c.filter((x: any) => x.Action === "UPSERT").map((x: any) => x.ResourceRecordSet);
-    for (const name of ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com."])
+    for (const name of ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com.", "createquestionpaper.pyqvault.com."])
       for (const type of ["A", "AAAA"]) expect(up).toContainEqual(alias(name, type));
   });
 
   it("moves back to Vercel the same way", () => {
-    const awsNow = ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com."].flatMap((n) => [alias(n, "A"), alias(n, "AAAA")]);
+    const awsNow = ["pyqvault.com.", "www.pyqvault.com.", "intl.pyqvault.com.", "createquestionpaper.pyqvault.com."].flatMap((n) => [alias(n, "A"), alias(n, "AAAA")]);
     const c = webChanges(awsNow, "vercel", null);
     const del = c.filter((x: any) => x.Action === "DELETE").map((x: any) => x.ResourceRecordSet);
-    expect(del).toHaveLength(3); // the three AAAA; each A is overwritten
+    expect(del).toHaveLength(4); // the four AAAA; each A is overwritten
     expect(c.filter((x: any) => x.Action === "UPSERT").map((x: any) => x.ResourceRecordSet)).toEqual(vercelNow);
   });
 

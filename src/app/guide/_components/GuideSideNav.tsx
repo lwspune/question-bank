@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { sideNavSegments, type SideNavGroup } from "@/lib/nav/sideNavGroups";
+import { familyRuns, sideNavSegments, type SideNavFamily, type SideNavGroup } from "@/lib/nav/sideNavGroups";
 import { mineFirstItems } from "@/lib/pyqs/examMenu";
 import { useMyExams } from "@/lib/viewer/useMyExams";
 
@@ -30,6 +30,9 @@ export type SideNavItem = {
   slug?: string;
   /** A collapsed family's member exams (/mock's MPSC): it is the viewer's when one of these is. */
   members?: string[];
+  /** The exam family this item belongs to (the PYQs menu, 2026-12-06): inside
+   *  a folding section, 2+ items of one family fold into one row. */
+  family?: SideNavFamily;
 };
 
 type Props = {
@@ -72,8 +75,10 @@ function NavList({
     return pathname === href || pathname.startsWith(href + "/");
   };
 
+  const itemActive = (item: SideNavItem) => isActive(item.href) || (item.alsoActive ?? []).some(isActive);
+
   const link = (item: SideNavItem) => {
-    const active = isActive(item.href) || (item.alsoActive ?? []).some(isActive);
+    const active = itemActive(item);
     return (
       <li key={item.href}>
         <Link
@@ -104,14 +109,35 @@ function NavList({
           // <details>, so every link stays in the HTML for crawlers; open when
           // it holds the page's own link.
           <li key={`group-${seg.group.label}`} className={i > 0 ? "pt-1" : undefined}>
-            <details open={seg.items.some((it) => isActive(it.href) || (it.alsoActive ?? []).some(isActive))} className="group/section">
+            <details open={seg.items.some(itemActive)} className="group/section">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-wider text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                 <span>
                   {seg.group.label} <span className="font-normal text-muted-foreground">({seg.items.length})</span>
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/section:rotate-180" aria-hidden />
               </summary>
-              <ul className="mt-1 space-y-1 border-l pl-2 ml-3">{seg.items.map(link)}</ul>
+              <ul className="mt-1 space-y-1 border-l pl-2 ml-3">
+                {/* An exam family (MPSC's nine exams, SSC's four) folds into
+                    one row inside its stage (owner, 2026-12-06); open when
+                    it holds the page's own link. */}
+                {familyRuns(seg.items).map((run) =>
+                  run.family ? (
+                    <li key={`family-${run.family.key}`}>
+                      <details open={run.items.some(itemActive)} className="group/family">
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                          <span>
+                            {run.family.label} <span className="font-normal">({run.items.length})</span>
+                          </span>
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/family:rotate-180" aria-hidden />
+                        </summary>
+                        <ul className="mt-1 space-y-1 border-l pl-2 ml-3">{run.items.map(link)}</ul>
+                      </details>
+                    </li>
+                  ) : (
+                    run.items.map(link)
+                  )
+                )}
+              </ul>
             </details>
           </li>
         ) : seg.group ? (

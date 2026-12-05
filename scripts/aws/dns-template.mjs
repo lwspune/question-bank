@@ -25,7 +25,9 @@ export const VERCEL_A = "216.198.79.1";
 /** Who may issue for www and intl: Amazon (CloudFront) and the four Vercel uses to renew. */
 export const CAA_ISSUERS = ["amazon.com", "amazontrust.com", "letsencrypt.org", "pki.goog", "sectigo.com", "globalsign.com"];
 const APEX = "pyqvault.com.";
-const WEB_NAMES = [APEX, "www.pyqvault.com.", "intl.pyqvault.com."];
+/** The teacher site (TEACHER_SITE_SPEC.md), joined 2026-12-05. Vercel has no domain for it, so on target vercel it gets Vercel's 404. */
+const TEACHER = "createquestionpaper.pyqvault.com.";
+const WEB_NAMES = [APEX, "www.pyqvault.com.", "intl.pyqvault.com.", TEACHER];
 
 const q = (s) => `"${s}"`;
 export const STATIC_RECORDS = [
@@ -52,7 +54,7 @@ export const STATIC_RECORDS = [
     values: [q("p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCWHM2eaDMDL81X6ivS34y3n+jdCH/q5d+Tz5gcxQiG+AY+4IL7sO9zNvHdYylGYWkhHaNfwTQ+JJutSo1NaBnJT9nVZlp+srAHpqup7gGgjVq+w+Sfrgj+yULPcomtj/zbLFFcvtlyhjIh2cd4AWtwcgJj2vdErn/qIWPzGPL9ZQIDAQAB")],
   },
   // Not on the apex: it never had a CAA, and an apex record would also bind every other name.
-  ...["www.pyqvault.com.", "intl.pyqvault.com."].map((name) => ({
+  ...["www.pyqvault.com.", "intl.pyqvault.com.", TEACHER].map((name) => ({
     type: "CAA", name, ttl: 3600, values: CAA_ISSUERS.map((i) => `0 issue ${q(i)}`),
   })),
 ];
