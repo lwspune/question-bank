@@ -56,3 +56,10 @@ host but ours; www and Vercel are untouched.
   only AWS's schedule and AWS's server use it. PADDLE_ENV is read by no code.
 - **Files:** `prod-template.mjs` (spec `tests/aws-prod-template.test.ts`), `prod-params.mjs`,
   `prod-deploy.sh`, `prod-storage.json`.
+- **Adding a domain** (done once, for createquestionpaper.pyqvault.com, 2026-12-05): add it to
+  `CERT_DOMAINS` with a NEW idempotency token (`cert-template.mjs`), to `WEB_NAMES` + the CAA list
+  (`dns-template.mjs`), to `OUR_DOMAINS` (`prod-template.mjs`, or CloudFront marks it noindex) and
+  to the dns job's alias check; push. Then run `make_cert` (it reuses a certificate only if it
+  covers every name, `cert-template.mjs find`), a deploy with `from_run=<the push's run>`,
+  `domains=` the full list and `cert_arn=` the new certificate, then `dns_target=aws`. Sign-in on
+  the new name also needs its callback in Supabase Auth and its origin in Google (owner).

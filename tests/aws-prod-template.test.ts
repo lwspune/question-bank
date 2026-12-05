@@ -98,6 +98,7 @@ describe("CloudFront", () => {
     expect(run("www.pyqvault.com")).toBeUndefined();
     expect(run("pyqvault.com")).toBeUndefined();
     expect(run("intl.pyqvault.com")).toBeUndefined();
+    expect(run("createquestionpaper.pyqvault.com")).toBeUndefined();
     expect(run("evil-pyqvault.com")).toBe("noindex, nofollow");
     const assoc = (b: any) => b.FunctionAssociations.map((f: any) => f.EventType);
     const d = dist(buildProdTemplate(base));
