@@ -1,4 +1,4 @@
--- 0319_teacher_accounts.sql -- who is a teacher on createquestionpaper.pyqvault.com.
+-- 0320_teacher_accounts.sql -- who is a teacher on createquestionpaper.pyqvault.com.
 --
 -- WHY (owner, 2026-12-05; TEACHER_SITE_SPEC.md): the teacher site is a
 -- question-paper maker on its own host, sold as a ₹1,999 Teacher Plan (the
@@ -26,7 +26,7 @@ CREATE TABLE public.teacher_accounts (
 );
 
 COMMENT ON TABLE public.teacher_accounts IS
-  'Accounts that signed in on the teacher site, createquestionpaper.pyqvault.com (migration 0319). Unverified by design. Left out of student emails and pushes.';
+  'Accounts that signed in on the teacher site, createquestionpaper.pyqvault.com (migration 0320). Unverified by design. Left out of student emails and pushes.';
 
 ALTER TABLE public.teacher_accounts ENABLE ROW LEVEL SECURITY;
 

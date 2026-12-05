@@ -394,7 +394,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
-- **2026-12-05 — The teacher site on createquestionpaper.pyqvault.com, Phase 1: the host and teacher accounts (migration 0319, TEACHER_SITE_SPEC.md).**
+- **2026-12-05 — The teacher site on createquestionpaper.pyqvault.com, Phase 1: the host and teacher accounts (migration 0320, TEACHER_SITE_SPEC.md).**
   - **Why:** a teachers-only paper maker from real PYQs, on its own host so it can become a separate product. ₹1,999/year plan, one free paper.
   - **A third host on the intl pattern** (`lib/sites/teacher.ts`): pages live under `/teacher`, served at the teacher host's root; student pages there 308 to www. Teacher pages render `TeacherHeader` directly: the browser path is `/`.
   - **Anyone who signs in there is a teacher** (`teacher_accounts`, via `/teacher/welcome`) and gets no student email. The plan reuses the `teacher` scope, kept off www by `TEACHER_SITE_SCOPES`. Merged dark: DNS and certificate are a launch step. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).

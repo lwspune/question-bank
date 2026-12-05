@@ -1,5 +1,5 @@
 /**
- * Teacher accounts (migration 0319, TEACHER_SITE_SPEC.md): anyone who signs in
+ * Teacher accounts (migration 0320, TEACHER_SITE_SPEC.md): anyone who signs in
  * on the teacher site is recorded here. Unverified by design.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";

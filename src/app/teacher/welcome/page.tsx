@@ -7,7 +7,7 @@ import { teacherAuthNext, teacherWelcomeDestination } from "@/lib/sites/teacher"
 /**
  * The teacher site's /welcome (the middleware rewrites it here). Every sign-in
  * and sign-up on the teacher host passes it (teacherAuthNext): it records the
- * account as a teacher (migration 0319) and sends them on. PYQ Vault's student
+ * account as a teacher (migration 0320) and sends them on. PYQ Vault's student
  * onboarding (exams, mobile number) never runs here.
  *
  * A page that redirects, not a route handler, so a client navigation (the

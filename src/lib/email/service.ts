@@ -169,7 +169,7 @@ export async function readStudents(
   const { data: members, error: mErr } = await db.from("org_members").select("user_id");
   if (mErr) throw new Error(`readStudents members: ${mErr.message}`);
   const staff = new Set((members ?? []).map((m) => m.user_id as string));
-  // Teacher-site accounts (migration 0319): every job reading this roster is
+  // Teacher-site accounts (migration 0320): every job reading this roster is
   // written for students, so they are left out on both sites.
   const teachers = await readTeacherIds(db);
 

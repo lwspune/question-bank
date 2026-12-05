@@ -1,5 +1,5 @@
 /**
- * Teacher accounts (migration 0319, TEACHER_SITE_SPEC.md): anyone who signs in
+ * Teacher accounts (migration 0320, TEACHER_SITE_SPEC.md): anyone who signs in
  * on createquestionpaper.pyqvault.com is a teacher. The DATABASE keeps who may
  * write that row (only its own user), and the student emails leave teachers out.
  */
@@ -18,7 +18,7 @@ const HAS_ENV =
 const RUN_ID = testRunId();
 const PASSWORD = "teacher-account-test-pw-1234";
 
-describe.skipIf(!HAS_ENV)("teacher accounts (migration 0319)", () => {
+describe.skipIf(!HAS_ENV)("teacher accounts (migration 0320)", () => {
   let admin: SupabaseClient;
   let anon: SupabaseClient;
   const users: { id: string; client: SupabaseClient }[] = [];
