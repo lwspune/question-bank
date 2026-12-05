@@ -27,6 +27,8 @@ import StudyClock from "./StudyClock";
 import IntlHeaderBar from "./IntlHeaderBar";
 import CheckoutReturnBar from "@/components/billing/CheckoutReturnBar";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
+import { useTeacherSite } from "@/lib/sites/useTeacherSite";
+import TeacherHeaderBar from "./TeacherHeaderBar";
 import { galleryHrefFor } from "@/lib/gallery/gallery";
 import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type LastChapters } from "@/lib/pyqs/lastChapter";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
@@ -88,6 +90,7 @@ export default function HeaderBar({
   const pulse = usePulse(!!session);
 
   const intl = useIntlSite();
+  const teacher = useTeacherSite();
 
   // The PYQs tab opens the chapter the student was last on in their exam
   // (owner, 2026-12-04; on this device only). The cached HTML carries the exam
@@ -120,6 +123,11 @@ export default function HeaderBar({
   // Board, or Fix for a graduate student. Board until the session arrives, so
   // the cached HTML is the same for everyone (see lib/nav/fifthTab).
   const fifth = fifthTabFor(session);
+
+  // The teacher site (2026-12-05, TEACHER_SITE_SPEC.md): no student surface at all.
+  if (teacher) {
+    return <TeacherHeaderBar email={session?.email ?? null} sessionLoading={sessionLoading} />;
+  }
 
   // intl.pyqvault.com (2026-10-30): its own header, with no Indian surfaces.
   if (intl) {

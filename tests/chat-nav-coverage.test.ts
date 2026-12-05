@@ -39,6 +39,7 @@ const NOT_FOR_V: Record<string, string> = {
   progress: "redirects to /performance, which V names",
   score: "short link for share cards; redirects to /score-calculator, which V names",
   intl: "intl.pyqvault.com's home page; www's V links intl exams by their /exams page",
+  teacher: "the teacher site (createquestionpaper.pyqvault.com, TEACHER_SITE_SPEC.md): for teachers, not students; V is off there",
   "browse-start": "served at /browse by a rewrite; V names /browse",
   "home-exam": "served at / by a rewrite",
   nda: "the NDA hub; NDA's EXAMS line links its chapters, mocks and notes",
