@@ -91,7 +91,37 @@ grow (an answer-sheet scanner and more) and be split off later.
    - **Not checkable headless:** every signed-in screen (save, rename, delete,
      the logo upload, a plan download with the header, the free paper,
      checkout). The owner checks them on a phone after the launch step.
-3. **Chat bar.** Request -> filters -> real questions into the paper; follow-ups
-   edit it. 5/day free, 100/day plan, counted per India day in the database.
+3. **Chat bar (branch `feat/teacher-chat`, migration 0322).** Done:
+   - **The bar:** fixed at the bottom of Make a paper (`TeacherChatBar`), with a
+     conversation panel above it: each reply, the questions it added (chapter,
+     year, difficulty, the opening with its math) and **Undo last change**.
+     The conversation stays in this browser (`qb:teacher:chat:v1`, like the
+     cart) until **New chat**. Signed out it says "Sign in to ask". "Your
+     paper" sits above the bar at any height (`--teacher-chat-dock`).
+   - **Only real questions, by construction:** the model never sees or names a
+     question id. Three tools (`lib/teacher/chat/tools.ts`): `find_chapters`
+     (V's chapter search plus long words cut short, so "trigonometry" finds
+     Trigonometric Identities, and a whole subject past the search's 20) gives
+     each chapter a C number; `add_questions` asks for N from C numbers with
+     topics, difficulty, years, kind and format, and the SERVER picks PUBLIC
+     questions, spread across chapters and years, never one already in the
+     paper (`pickQuestions`); `remove_questions` drops by position. Changes in
+     one model step run one after the other (two adds at once raced in the
+     first smoke run).
+   - **Route:** `/api/teacher/chat` (POST a message + the paper's ids + the
+     picked exam; GET today's allowance). The message row is written BEFORE
+     the model runs; the reply carries the new paper, which replaces the cart.
+     V's model and loop (`askV`, Haiku 5.5, low effort, cached instructions).
+   - **Limits held by the database (0322):** `teacher_chat_messages`, one row a
+     message, written by the service role only, read by its owner. A trigger
+     refuses a row past 5 an India day, or 100 with a `teacher`/`all`
+     entitlement or as staff (SQLSTATE QB429), under a per-teacher lock; a
+     failed answer is marked failed and gives its turn back. Tokens are kept
+     per row, so the real cost can be read after launch.
+   - **Cost, measured:** `npm run teacher:chat-smoke` (real data and model,
+     writes nothing) ran a 4-message conversation at $0.0006 a message, about
+     ₹0.05, against V's $0.0008.
+   - **Not checkable headless:** a signed-in send (the sheet shows a sample
+     conversation put in local storage), the 429 and failure messages, Undo.
 4. **www landing** `/question-paper-generator`, sitemap, one V line.
 5. **Later:** the scanner.
