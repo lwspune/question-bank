@@ -1,0 +1,178 @@
+/**
+ * npm run costs:aws: the owner's daily AWS cost email (owner, 2026-12-05). This month so far by
+ * service, yesterday, the month-end forecast and last month, read from Cost Explorer.
+ *
+ *   npm run costs:aws -- --from-dir=<dir>          # DRY RUN from saved answers (cost.json, forecast.json)
+ *   npm run costs:aws                              # DRY RUN: ask AWS (needs the aws CLI + credentials), print
+ *   npm run costs:aws -- --sample-to=<email>       # send the email to one address
+ *   npm run costs:aws -- --apply                   # email every superadmin
+ *                                                  # (lives in .github/workflows/aws-costs.yml)
+ *   --save-dir=<dir>  keep AWS's raw answers        --at=<ISO time>  as if run then
+ *
+ * AWS bills each Cost Explorer request $0.01: one cost request (more only if AWS pages the answer)
+ * and one forecast request a day, about $0.60 a month. The cost request failing fails the run; the
+ * forecast failing (AWS has too little history early in a month) is printed as "none (reason)".
+ * Owner mail, not student mail: no email_sends row, one email a day from the shared Resend quota.
+ * Credentials: the read-only role github-costs-pyqvault (scripts/aws/costs-role.mjs).
+ * Pure core: scripts/lib/awsCosts.ts.
+ */
+import { config } from "dotenv";
+config({ path: ".env.local" });
+import { execFileSync } from "node:child_process";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { createClient } from "@supabase/supabase-js";
+import {
+  buildCostEmail,
+  costWindow,
+  summariseCosts,
+  type CostResults,
+  type CostWindow,
+  type Forecast,
+} from "../lib/awsCosts";
+
+function flag(name: string): string | null {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : null;
+}
+
+// Cost Explorer's API lives in us-east-1 whatever region the site runs in.
+function aws(args: string[]): unknown {
+  const out = execFileSync("aws", [...args, "--region", "us-east-1", "--output", "json"], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  return JSON.parse(out);
+}
+
+type CostPage = { ResultsByTime?: CostResults; NextPageToken?: string };
+
+function fetchCosts(w: CostWindow): CostResults {
+  const results: CostResults = [];
+  let token: string | undefined;
+  let pages = 0;
+  do {
+    const page = aws([
+      "ce",
+      "get-cost-and-usage",
+      "--time-period",
+      `Start=${w.start},End=${w.end}`,
+      "--granularity",
+      "DAILY",
+      "--metrics",
+      "UnblendedCost",
+      "--group-by",
+      "Type=DIMENSION,Key=SERVICE",
+      "Type=DIMENSION,Key=RECORD_TYPE",
+      ...(token ? ["--next-page-token", token] : []),
+    ]) as CostPage;
+    results.push(...(page.ResultsByTime ?? []));
+    token = page.NextPageToken || undefined;
+    if (++pages > 20) throw new Error("Cost Explorer returned more than 20 pages; stopping (each page costs $0.01).");
+  } while (token);
+  return results;
+}
+
+const NOT_CREDITS = JSON.stringify({ Not: { Dimensions: { Key: "RECORD_TYPE", Values: ["Credit", "Refund"] } } });
+
+function fetchForecast(w: CostWindow): { raw: unknown; forecast: Forecast } {
+  try {
+    const raw = aws([
+      "ce",
+      "get-cost-forecast",
+      "--time-period",
+      `Start=${w.forecastStart},End=${w.forecastEnd}`,
+      "--metric",
+      "UNBLENDED_COST",
+      "--granularity",
+      "MONTHLY",
+      "--filter",
+      NOT_CREDITS,
+    ]) as { Total?: { Amount?: string } };
+    return { raw, forecast: readForecast(raw) };
+  } catch (e) {
+    const msg = e instanceof Error ? ((e as { stderr?: string }).stderr || e.message) : String(e);
+    const reason = /DataUnavailable/i.test(msg) ? "not enough data yet" : `AWS said: ${msg.trim().split("\n").pop()}`;
+    return { raw: { error: reason }, forecast: { amount: null, reason } };
+  }
+}
+
+function readForecast(raw: unknown): Forecast {
+  const r = raw as { Total?: { Amount?: string }; error?: string };
+  if (r?.error) return { amount: null, reason: r.error };
+  const rest = Number(r?.Total?.Amount);
+  if (!Number.isFinite(rest)) return { amount: null, reason: "AWS gave no amount" };
+  return { amount: rest };
+}
+
+async function main() {
+  const apply = process.argv.includes("--apply");
+  const sampleTo = flag("sample-to");
+  const fromDir = flag("from-dir");
+  const saveDir = flag("save-dir");
+  const at = flag("at");
+  if (apply && sampleTo) throw new Error("--apply and --sample-to do not go together.");
+  if (apply && fromDir) throw new Error("--apply sends real figures: it cannot read saved answers (--from-dir).");
+  const now = at ? new Date(at) : new Date();
+  if (Number.isNaN(now.getTime())) throw new Error(`--at is not a date: ${at}`);
+  const w = costWindow(now);
+
+  let results: CostResults;
+  let forecastRaw: unknown;
+  let forecast: Forecast;
+  if (fromDir) {
+    results = (JSON.parse(readFileSync(join(fromDir, "cost.json"), "utf8")) as CostPage).ResultsByTime ?? [];
+    forecastRaw = JSON.parse(readFileSync(join(fromDir, "forecast.json"), "utf8"));
+    forecast = readForecast(forecastRaw);
+  } else {
+    results = fetchCosts(w);
+    ({ raw: forecastRaw, forecast } = fetchForecast(w));
+  }
+  if (saveDir) {
+    mkdirSync(saveDir, { recursive: true });
+    writeFileSync(join(saveDir, "cost.json"), JSON.stringify({ ResultsByTime: results }, null, 2));
+    writeFileSync(join(saveDir, "forecast.json"), JSON.stringify(forecastRaw, null, 2));
+  }
+
+  // The forecast covers today to month end; add what is already spent so it reads as the whole month.
+  const summary = summariseCosts(results, w);
+  const whole: Forecast =
+    forecast.amount === null ? forecast : { amount: forecast.amount + summary.monthToDate.charges };
+  const email = buildCostEmail(summary, whole, w, now);
+
+  console.log(`Subject: ${email.subject}\n\n${email.text}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${email.subject}\n\n\`\`\`\n${email.text}\n\`\`\`\n`);
+  }
+  if (!apply && !sampleTo) {
+    console.log("\nDry run. Add -- --apply to email every superadmin.");
+    return;
+  }
+
+  // Loaded only when sending, so a dry run needs no database or email settings.
+  const { sendEmail } = await import("../../src/lib/email/resend");
+  let to: string[];
+  if (sampleTo) to = [sampleTo];
+  else {
+    const { readGraderEmails } = await import("../../src/lib/answerSheets/grader");
+    const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+      auth: { persistSession: false },
+    });
+    to = await readGraderEmails(admin);
+  }
+  if (to.length === 0) throw new Error("No superadmin email to send to.");
+  let failed = 0;
+  for (const address of to) {
+    const r = await sendEmail({ to: address, ...email });
+    if (!r.ok) {
+      failed++;
+      console.error(`Send to ${address} failed: ${r.error}`);
+    } else console.log(`Sent to ${address}`);
+  }
+  if (failed > 0) process.exit(1);
+}
+
+main().catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});

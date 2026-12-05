@@ -1,0 +1,187 @@
+/**
+ * Pure core of the daily AWS cost email (npm run costs:aws). The script asks Cost Explorer for
+ * every day from the first of last month to today, grouped by SERVICE and RECORD_TYPE, plus a
+ * month-end forecast; this file turns those answers into a summary and an email. Spec:
+ * tests/aws-costs.test.ts.
+ *
+ * Cost Explorer counts by UTC day and its End date is EXCLUSIVE, so every window here is UTC and
+ * ends on today (= up to and including yesterday). "Charges" are spend before credits: the account
+ * carries promotional credits, so the net figure sits near zero and hides what the site costs.
+ */
+
+export type CostGroup = { Keys: string[]; Metrics: Record<string, { Amount: string; Unit: string }> };
+export type CostDay = {
+  TimePeriod: { Start: string; End: string };
+  Groups?: CostGroup[];
+  Estimated?: boolean;
+};
+export type CostResults = CostDay[];
+
+export type CostWindow = {
+  start: string;
+  end: string;
+  monthStart: string;
+  yesterday: string;
+  forecastStart: string;
+  forecastEnd: string;
+};
+
+export type Bucket = { charges: number; credits: number; tax: number; net: number };
+export type ServiceRow = { service: string; monthToDate: number; lastMonth: number };
+export type CostSummary = {
+  lastMonth: Bucket;
+  monthToDate: Bucket;
+  yesterday: Bucket;
+  byService: ServiceRow[];
+  estimated: boolean;
+};
+export type Forecast = { amount: number; reason?: undefined } | { amount: null; reason: string };
+
+const ymd = (d: Date) => d.toISOString().slice(0, 10);
+const utcDate = (y: number, m: number, d: number) => new Date(Date.UTC(y, m, d));
+const r6 = (x: number) => Math.round(x * 1e6) / 1e6 + 0; // + 0 turns -0 into 0
+
+export function costWindow(now: Date): CostWindow {
+  const y = now.getUTCFullYear();
+  const m = now.getUTCMonth();
+  const today = utcDate(y, m, now.getUTCDate());
+  const yesterday = new Date(today);
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  return {
+    start: ymd(utcDate(y, m - 1, 1)),
+    end: ymd(today),
+    monthStart: ymd(utcDate(y, m, 1)),
+    yesterday: ymd(yesterday),
+    forecastStart: ymd(today),
+    forecastEnd: ymd(utcDate(y, m + 1, 1)),
+  };
+}
+
+function kindOf(recordType: string): keyof Omit<Bucket, "net"> {
+  if (recordType === "Credit" || recordType === "Refund") return "credits";
+  if (recordType === "Tax") return "tax";
+  return "charges";
+}
+
+const emptyBucket = (): Bucket => ({ charges: 0, credits: 0, tax: 0, net: 0 });
+
+function finish(b: Bucket): Bucket {
+  const charges = r6(b.charges);
+  const credits = r6(b.credits);
+  const tax = r6(b.tax);
+  return { charges, credits, tax, net: r6(charges + credits + tax) };
+}
+
+export function summariseCosts(results: CostResults, w: CostWindow): CostSummary {
+  const last = emptyBucket();
+  const mtd = emptyBucket();
+  const yday = emptyBucket();
+  const services = new Map<string, { monthToDate: number; lastMonth: number }>();
+  let estimated = false;
+
+  for (const day of results) {
+    const date = day.TimePeriod.Start;
+    if (date < w.start || date >= w.end) continue;
+    const thisMonth = date >= w.monthStart;
+    if (thisMonth && day.Estimated) estimated = true;
+    for (const g of day.Groups ?? []) {
+      const [service, recordType] = g.Keys;
+      const amount = Number(g.Metrics.UnblendedCost?.Amount ?? 0);
+      if (!Number.isFinite(amount) || amount === 0) continue;
+      const kind = kindOf(recordType ?? "Usage");
+      (thisMonth ? mtd : last)[kind] += amount;
+      if (date === w.yesterday) yday[kind] += amount;
+      if (kind === "charges") {
+        const row = services.get(service) ?? { monthToDate: 0, lastMonth: 0 };
+        if (thisMonth) row.monthToDate += amount;
+        else row.lastMonth += amount;
+        services.set(service, row);
+      }
+    }
+  }
+
+  const byService = [...services.entries()]
+    .map(([service, r]) => ({ service, monthToDate: r6(r.monthToDate), lastMonth: r6(r.lastMonth) }))
+    .filter((r) => r.monthToDate !== 0 || r.lastMonth !== 0)
+    .sort((a, b) => b.monthToDate - a.monthToDate || b.lastMonth - a.lastMonth || a.service.localeCompare(b.service));
+
+  return { lastMonth: finish(last), monthToDate: finish(mtd), yesterday: finish(yday), byService, estimated };
+}
+
+export function formatUsd(x: number): string {
+  if (x > 0 && x < 0.005) return "under $0.01";
+  const cents = Math.round(Math.abs(x) * 100) / 100;
+  if (cents === 0) return "$0.00";
+  return `${x < 0 ? "-" : ""}$${cents.toFixed(2)}`;
+}
+
+const monthName = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** A forecast above 1.5x last month's charges (and above $1, so cents never alarm) is a jump. */
+export function isJump(s: CostSummary, f: Forecast): boolean {
+  return f.amount !== null && f.amount > 1 && f.amount > s.lastMonth.charges * 1.5;
+}
+
+export function buildCostEmail(
+  s: CostSummary,
+  f: Forecast,
+  w: CostWindow,
+  now: Date,
+): { subject: string; text: string; html: string } {
+  const thisMonth = monthName(w.monthStart);
+  const lastMonth = monthName(w.start);
+  const forecastPart = f.amount === null ? "" : `, forecast ${formatUsd(f.amount)}`;
+  const subject = `${isJump(s, f) ? "Cost jump: " : ""}AWS costs: ${formatUsd(s.monthToDate.charges)} so far in ${thisMonth}${forecastPart}`;
+  const sentAt = now.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
+
+  const summaryLines = [
+    `This month so far (${thisMonth}, before credits): ${formatUsd(s.monthToDate.charges)}`,
+    ...(s.monthToDate.credits !== 0 ? [`Credits: ${formatUsd(s.monthToDate.credits)}`] : []),
+    ...(s.monthToDate.tax !== 0 ? [`Tax: ${formatUsd(s.monthToDate.tax)}`] : []),
+    `After credits and tax: ${formatUsd(s.monthToDate.net)}`,
+    `Yesterday (${w.yesterday}, UTC): ${formatUsd(s.yesterday.charges)}`,
+    f.amount === null
+      ? `Forecast: none (${f.reason})`
+      : `Forecast: ${formatUsd(f.amount)} for all of ${thisMonth}, before credits`,
+    `Last month (${lastMonth}): ${formatUsd(s.lastMonth.charges)} (after credits and tax: ${formatUsd(s.lastMonth.net)})`,
+  ];
+  const footer = [
+    ...(s.estimated ? ["The last day or two are AWS estimates and can still change."] : []),
+    `Days are UTC days, as AWS counts them. Sent ${sentAt} IST.`,
+  ];
+  const serviceLines = s.byService.length
+    ? s.byService.map((r) => `  ${r.service}: ${formatUsd(r.monthToDate)} (last month ${formatUsd(r.lastMonth)})`)
+    : ["  No charges yet."];
+
+  const text = [
+    ...summaryLines,
+    "",
+    `By service, ${thisMonth} so far (last month):`,
+    ...serviceLines,
+    "",
+    ...footer,
+  ].join("\n");
+
+  const cell = "padding:4px 12px 4px 0;border-bottom:1px solid #e5e7eb;";
+  const rows = s.byService.length
+    ? s.byService
+        .map(
+          (r) =>
+            `<tr><td style="${cell}">${escapeHtml(r.service)}</td><td style="${cell}text-align:right">${formatUsd(r.monthToDate)}</td><td style="${cell}text-align:right">${formatUsd(r.lastMonth)}</td></tr>`,
+        )
+        .join("")
+    : `<tr><td style="${cell}" colspan="3">No charges yet.</td></tr>`;
+  const html = [
+    `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0F1D4A">`,
+    ...summaryLines.map((l) => `<p style="margin:0 0 6px">${escapeHtml(l)}</p>`),
+    `<table style="border-collapse:collapse;margin:12px 0"><tr><th style="${cell}text-align:left">Service</th><th style="${cell}text-align:right">${escapeHtml(thisMonth)} so far</th><th style="${cell}text-align:right">${escapeHtml(lastMonth)}</th></tr>${rows}</table>`,
+    ...footer.map((l) => `<p style="margin:0 0 4px;color:#4b5563;font-size:12px">${escapeHtml(l)}</p>`),
+    `</div>`,
+  ].join("");
+
+  return { subject, text, html };
+}

@@ -1,0 +1,58 @@
+name: AWS costs
+
+# The owner's daily AWS cost email (2026-12-05): this month so far by service,
+# yesterday, the month-end forecast and last month, read from Cost Explorer.
+# The subject starts "Cost jump:" when the forecast is more than 1.5x last
+# month (and above $1). The figures also show on the run's summary page.
+#
+# Credentials: the read-only role github-costs-pyqvault (Cost Explorer read
+# only; scripts/aws/costs-role.mjs), trusted for runs on main. It is NOT the
+# deploy role, so this job never holds deploy rights.
+#
+# Cost: AWS bills $0.01 per Cost Explorer request, two a day = ~$0.60 a month.
+# Needs RESEND_API_KEY + EMAIL_FROM (the same pair as the other owner emails)
+# and the Supabase pair, which it uses only to read the superadmin addresses.
+
+on:
+  schedule:
+    # 01:30 UTC = 07:00 IST, after AWS has counted most of yesterday.
+    - cron: "30 1 * * *"
+  workflow_dispatch: # run on demand from the Actions tab
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: aws-costs
+  cancel-in-progress: false
+
+jobs:
+  costs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # MUST match ci.yml and package.json engines (">=22"); see db-health.yml.
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::094813111570:role/github-costs-pyqvault
+          aws-region: us-east-1
+          role-session-name: aws-costs-${{ github.run_id }}
+
+      - name: Email the AWS costs
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+        # --apply lives here and nowhere else: running it by hand stays a dry run.
+        run: npm run costs:aws -- --apply
