@@ -6218,6 +6218,67 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_chat_messages: {
+        Row: {
+          added: number
+          cache_read_tokens: number
+          cache_write_1h_tokens: number
+          cache_write_tokens: number
+          conversation_id: string
+          created_at: string
+          id: string
+          ist_day: string
+          message: string
+          removed: number
+          reply: string | null
+          status: string
+          tokens_in: number
+          tokens_out: number
+          tool_calls: Json | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added?: number
+          cache_read_tokens?: number
+          cache_write_1h_tokens?: number
+          cache_write_tokens?: number
+          conversation_id: string
+          created_at?: string
+          id?: string
+          ist_day: string
+          message: string
+          removed?: number
+          reply?: string | null
+          status?: string
+          tokens_in?: number
+          tokens_out?: number
+          tool_calls?: Json | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          added?: number
+          cache_read_tokens?: number
+          cache_write_1h_tokens?: number
+          cache_write_tokens?: number
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          ist_day?: string
+          message?: string
+          removed?: number
+          reply?: string | null
+          status?: string
+          tokens_in?: number
+          tokens_out?: number
+          tool_calls?: Json | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       teacher_papers: {
         Row: {
           created_at: string
@@ -7582,6 +7643,13 @@ export type Database = {
         }[]
       }
       start_premium_trial: { Args: { p_feature: string }; Returns: string }
+      teacher_chat_allowance: {
+        Args: { p_user: string }
+        Returns: {
+          day_limit: number
+          used: number
+        }[]
+      }
       v_search_answers: {
         Args: {
           p_exam_names?: string[]
