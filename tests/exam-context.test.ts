@@ -629,6 +629,17 @@ describe("exam tiers", () => {
     }
   });
 
+  // Owner, 2026-12-05: "Class 9–10" left out the scholarship exams (MH
+  // Scholarship Class 4, AISSEE Class 6). The school label must start at the
+  // youngest class any school exam names.
+  it("names the school tier from its youngest exam's class", () => {
+    const classes = EXAM_REGISTRY.filter((e) => e.tier === "school")
+      .map((e) => /Class (\d+)/.exec(e.displayName)?.[1])
+      .filter((c): c is string => !!c)
+      .map(Number);
+    expect(TIER_LABELS.school).toBe(`Class ${Math.min(...classes)}–10`);
+  });
+
   it("matches the spec's tier table slug by slug", () => {
     for (const t of EXAM_TIERS) {
       expect(

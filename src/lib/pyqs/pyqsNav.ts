@@ -8,24 +8,20 @@
  *
  * On www the exams sit in three sections by stage, each folding (owner,
  * 2026-12-05: ~60 exams in one flat list), from the registry `tier` every
- * exam must declare, the axis students already pick by on /questions and
- * /welcome. The school tier's shared label (TIER_LABELS) names Class 9 and 10, but it also holds
- * Class 4-8 exams (MH Scholarship, AISSEE Class 6), so this menu names its
- * own sections. The international menu (a handful of exams) stays flat.
+ * exam must declare, the axis students already pick by on /questions. The
+ * sections carry the /questions picker's own labels (TIER_LABELS), so the two
+ * name a stage the same way. The international menu (a handful of exams)
+ * stays flat.
  *
  * Pure. Spec: tests/pyqs-personal.test.ts.
  */
-import { EXAM_REGISTRY, getExamBySlug, type ExamTier } from "@/lib/exam/examContext";
+import { EXAM_REGISTRY, EXAM_TIERS, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import type { SideNavGroup } from "@/lib/nav/sideNavGroups";
 
 export type PyqsNavItem = { href: string; label: string; slug?: string; group?: SideNavGroup };
 
-const STAGES: { tier: ExamTier; group: SideNavGroup }[] = [
-  { tier: "school", group: { label: "Up to Class 10", collapsible: true } },
-  { tier: "senior", group: { label: "Class 11, 12 and droppers", collapsible: true } },
-  { tier: "graduate", group: { label: "After graduation", collapsible: true } },
-];
+const STAGES = EXAM_TIERS.map((tier) => ({ tier, group: { label: TIER_LABELS[tier], collapsible: true } as SideNavGroup }));
 
 export function pyqsSideNav(examSlugsWithChapters: readonly string[], currentExamSlug?: string): PyqsNavItem[] {
   const intl = getExamBySlug(currentExamSlug)?.site === "intl";

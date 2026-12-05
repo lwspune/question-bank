@@ -98,5 +98,6 @@ On a phone the exam page spends its first screen on text and cards, a paper box 
 
 1. Bar: **a 4th "Seen" segment**. Built as blue (sky-600 / sky-400), not light blue: a pale segment cannot reach 3:1 on the light track, so the colour is mid blue and a gap in the track colour separates neighbours.
 2. Exam menu: **the three stage sections, Your exams on top: OK.** A section opens when it holds the page's own exam.
+   - **Then (owner, on the sheet): "Class 9–10" should be Class 4 to 10, or the scholarship exams are missed.** The shared `TIER_LABELS.school` became **"Class 4–10"** (it was shown only by the /questions picker), and the menu now uses `TIER_LABELS` too instead of its own wording, so the picker and the menu name a stage the same way: Class 4–10 · Class 11–12 & droppers · Graduation & after. A test pins the school label to its youngest exam's class.
 3. "Same for other pages": **also /notes, /guide and /board.** The PYQs pages are done on `feat/pyqs-page-tidy`; which /notes, /guide and /board intros fold is proposed separately (see the session's proposal) before building.
 4. Phone mockup: **OK, build it.**

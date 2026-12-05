@@ -22,7 +22,7 @@ import {
 } from "@/lib/pyqs/forYou";
 import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
 import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
-import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
+import { EXAM_REGISTRY, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { examIndexCards, searchExams, startWith } from "@/lib/pyqs/examIndex";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
 import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
@@ -376,7 +376,8 @@ describe("the PYQs Exams menu", () => {
   it("puts each exam in one stage section, school first, then Class 11-12, then graduation", () => {
     const withChapters = EXAM_REGISTRY.map((e) => e.slug as string);
     const nav = pyqsSideNav(withChapters, "nda").slice(1);
-    const order = ["Up to Class 10", "Class 11, 12 and droppers", "After graduation"];
+    // The /questions picker's stage labels, so the two cannot drift apart.
+    const order = [TIER_LABELS.school, TIER_LABELS.senior, TIER_LABELS.graduate];
     const seen = nav.map((i) => i.group?.label);
     expect(seen.every((l) => l !== undefined && order.includes(l))).toBe(true);
     // Sections appear in order and each once (one run per section).
@@ -409,8 +410,8 @@ describe("the PYQs Exams menu", () => {
     expect(out.map((i) => [i.slug ?? null, i.group?.label ?? null])).toEqual([
       [null, null],
       ["nda", "Your exams"],
-      ["cbse-10", "Up to Class 10"],
-      ["cds", "After graduation"],
+      ["cbse-10", "Class 4–10"],
+      ["cds", "Graduation & after"],
     ]);
   });
 });
