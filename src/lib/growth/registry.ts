@@ -1817,7 +1817,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Per creator: students who joined through their link (referrals.via_creator) and purchases those students made, from scripts/creators/readout.sql and the creators report script (scripts/creators/cli.ts); creator sign-ups also show as their own channel (utm_source creator)",
     rule: `Keep and open more seats if ${CREATORS_ACTIVE_KEEP}+ creators each bring ${CREATORS_SIGNUPS_EACH}+ sign-ups and creators' students make ${CREATORS_SALES_KEEP}+ purchases within 6 weeks of the first creator starting; otherwise end the programme. If no creator has started by the check date, re-date it from the first start.`,
-    liveSince: "2026-12-04",
+    liveSince: "2026-12-05",
     windowDays: 42,
     readout: "creators",
     status: "running",
@@ -2113,7 +2113,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Check-backs answered (drill answers with metadata.check), the share held, and slipped ones fixed again within 14 days; drill completion (drill_completed within 2 hours of drill_started) against the 57% before. scripts/drill/fix-checks-readout.sql",
     rule: `Read at 4 weeks. Keep if ${FIX_CHECKS_ANSWERED_MIN}+ check-backs are answered and drill completion stays within ${FIX_CHECKS_COMPLETION_DROP_POINTS} points of ${FIX_CHECKS_COMPLETION_BASELINE_PCT}%. If completion falls further, bring it to the owner with a choice: 1 check-back a drill, or check-backs only on /drill?scope=checks.`,
-    liveSince: "2026-12-03",
+    liveSince: "2026-12-05",
     windowDays: 28,
     readout: "fix-checks",
     status: "running",
@@ -2127,7 +2127,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Students shown it (surface_viewed answer_or_skip, where progress / result) and Fix taps (drill from answer_or_skip). For students with papers before and after their first view: wrong answers per answered question, blank share and score share of max, against students who never saw it over the same dates. scripts/performance/answer-or-skip-readout.sql",
     rule: `Read at 6 weeks. Keep if students who saw it cut wrong answers per answered question ${ANSWER_OR_SKIP_WRONG_DROP_POINTS}+ points more than those who never saw it, and their score share does not fall against them. If nothing moves, bring the numbers to the owner (keep it as information, or take the result card off). Small numbers: a rough read.`,
-    liveSince: "2026-12-03",
+    liveSince: "2026-12-05",
     windowDays: 42,
     readout: "answer-or-skip",
     status: "running",
@@ -2141,7 +2141,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Lines shown (surface_viewed common_trap: from bank, drill, mock_review); of bank and drill lines 14+ days old, the share whose question the student answered right within 14 days, against 22.3% before (bank only). scripts/questions/common-trap-readout.sql",
     rule: `Read at 6 weeks. Keep if fixed-within-14-days on trap lines rises ${COMMON_TRAP_KEEP_POINTS}+ points above ${COMMON_TRAP_FIXED_BASELINE_PCT}%. If it does not move, bring it to the owner: the line costs nothing to show, so keeping it as information is a fair choice. About 600 moments a month on the bank, so under 5 points is noise.`,
-    liveSince: "2026-12-03",
+    liveSince: "2026-12-05",
     windowDays: 42,
     readout: "common-trap",
     status: "running",
