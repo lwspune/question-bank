@@ -14,6 +14,10 @@ import { usePulse } from "@/lib/viewer/usePulse";
  * Start next and a weak spot (rules: lib/pyqs/forYou). Nothing is in the
  * cached HTML; the cards appear after load. Signed out, only Continue from
  * this device: everything else comes from the student's own answers.
+ *
+ * On a phone the cards are one row that scrolls sideways, the next card
+ * peeking in (2026-12-05: stacked, three cards took ~550 px of the first
+ * screen); from `sm` up, a grid.
  */
 export default function PyqsForYou({
   examSlug,
@@ -60,7 +64,10 @@ export default function PyqsForYou({
       <h2 id="pyqs-for-you" className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         For you
       </h2>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div
+        aria-label="For you"
+        className="-mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 [&>*]:w-[80%] [&>*]:shrink-0 [&>*]:snap-start [&>*:only-child]:w-full sm:[&>*]:w-auto"
+      >
         {fy.continueAt && (
           <Card
             href={fy.continueAt.chapter.href}
@@ -117,14 +124,15 @@ function Card({ href, icon, title, meta, go }: { href: string; icon: React.React
     <Link
       href={href}
       prefetch={false}
-      className="flex items-center gap-3 rounded-lg border bg-card px-4 py-3 transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex items-center gap-2.5 rounded-lg border bg-card px-3 py-2.5 transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:gap-3 sm:px-4 sm:py-3"
     >
-      <span className="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">{icon}</span>
+      <span className="icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold">{title}</span>
         <span className="block truncate text-sm text-muted-foreground">{meta}</span>
       </span>
       <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-accent">
+        {/* "Review" stays inside the card: the title truncates first. */}
         {go}
         <ArrowRight className="h-4 w-4" aria-hidden />
       </span>
