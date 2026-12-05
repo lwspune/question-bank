@@ -399,6 +399,40 @@ describe("the PYQs Exams menu", () => {
     expect(nav.map((i) => i.slug)).toEqual([...senior, "cds"]);
   });
 
+  // Owner, 2026-12-06: families fold inside their stage (MPSC's nine exams one row).
+  it("tags a family's exams and lists them together, where its first exam sits", () => {
+    const withChapters = EXAM_REGISTRY.map((e) => e.slug as string);
+    const nav = pyqsSideNav(withChapters, "nda").slice(1);
+    const grad = nav.filter((i) => i.group?.label === TIER_LABELS.graduate);
+    const mpsc = grad.filter((i) => i.family?.key === "MPSC");
+    expect(mpsc.length).toBeGreaterThanOrEqual(2);
+    expect(mpsc.every((i) => i.family?.label === "MPSC")).toBe(true);
+    // One unbroken run: no other exam between two MPSC exams.
+    const at = grad.map((i, k) => (i.family?.key === "MPSC" ? k : -1)).filter((k) => k >= 0);
+    expect(at.at(-1)! - at[0]).toBe(at.length - 1);
+    // The run starts where the family's first exam would sit in registry order.
+    const registryGrad = EXAM_REGISTRY.filter((e) => e.site !== "intl" && e.tier === "graduate");
+    const firstMpsc = registryGrad.findIndex((e) => e.family === "MPSC");
+    // Before it: every exam whose own place, or its family's first place, comes earlier.
+    const firstAt = (e: (typeof registryGrad)[number]) =>
+      e.family ? registryGrad.findIndex((x) => x.family === e.family) : registryGrad.indexOf(e);
+    const before = registryGrad.filter((e) => firstAt(e) < firstMpsc).map((e) => e.slug as string);
+    expect(grad.slice(0, at[0]).map((i) => i.slug).sort()).toEqual(before.sort());
+    // An exam in no family carries none.
+    expect(grad.find((i) => i.slug === "cds")?.family).toBeUndefined();
+  });
+
+  it("a family is grouped within a stage only: CBSE Class 10 is alone in Class 4-10", () => {
+    const nav = pyqsSideNav(["cbse-10", "cbse-11", "cbse-12"], "nda").slice(1);
+    expect(nav.find((i) => i.slug === "cbse-10")?.family).toBeUndefined();
+    expect(nav.filter((i) => i.family?.label === "CBSE").map((i) => i.slug)).toEqual(["cbse-11", "cbse-12"]);
+  });
+
+  it("a family with one exam that has chapters is a plain exam", () => {
+    const nav = pyqsSideNav(["ssc-cgl", "cds"], "nda").slice(1);
+    expect(nav.find((i) => i.slug === "ssc-cgl")?.family).toBeUndefined();
+  });
+
   it("leaves the international menu flat", () => {
     const intl = pyqsSideNav(["imat", "nda"], "imat");
     expect(intl.every((i) => !("group" in i) || i.group === undefined)).toBe(true);
