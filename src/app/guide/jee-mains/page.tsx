@@ -38,6 +38,7 @@ export default function JeeMainsGuideIndex() {
       />
 
       <GuideHero
+        foldSubtitle
         eyebrow="JEE Mains guides"
         title="Strategy guides for JEE Mains"
         subtitle={PAGE_INTRO}

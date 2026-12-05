@@ -72,6 +72,7 @@ export default async function CompoundTricks() {
         description="When two principles co-occur in NDA Maths — AM-GM + GP, AP + GP, ω + Vieta, extrema + log — the question is reliably hard (40–67% HARD vs 22.1% bank average). Drill the recipe, not the silos."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Compound Tricks"
         title="4 principle pairs that spike HARD"
         subtitle="When two principles appear together, the question is reliably hard — these compounds run 40–67% HARD vs the 22.1% bank average. Most students lose marks here not because they don't know either principle — but because they didn't see them chained. Drill the recipe, not the silos."

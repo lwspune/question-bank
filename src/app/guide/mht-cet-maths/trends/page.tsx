@@ -147,6 +147,7 @@ export default async function Trends() {
         description={`What changed across ${TOTAL_PAPERS} MHT-CET shifts and ${TOTAL_Q} past-year Maths questions. Measures of Dispersion dropped to zero in 2025 and stayed there in 2026; Conic Sections entered and held. Every comparison is a per-paper rate, because shift counts differ wildly by year.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle={`MHT-CET moved its syllabus for 2025, 2026 kept the move, and it is invisible unless you date your practice papers. One chapter left the paper entirely and another arrived. Everything below is measured across ${TOTAL_PAPERS} shifts and ${TOTAL_Q} questions from ${YEARS[0]} to ${YEARS[YEARS.length - 1]}.`}

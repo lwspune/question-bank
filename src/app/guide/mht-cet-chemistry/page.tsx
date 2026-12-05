@@ -92,6 +92,7 @@ export default async function MhtCetChemistryLanding() {
         description="A 3,389-question analysis of every MHT-CET Chemistry paper from 2021 to 2026. No negative marking, a 90-minute paper shared with Physics, 22 chapter playbooks, a reactions-and-formulas reference, trends and traps."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="MHT-CET Chemistry Guide"
         title="How MHT-CET Chemistry actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of every Chemistry paper from 2021 to 2026, ${OVERVIEW.papers} papers in all. ${paper.questions} questions that share ${paper.durationMinutes} minutes with Physics, and no negative marking, so the whole game is order and time rather than selection. We mapped the ${OVERVIEW.playbooks} chapter playbooks, the formulas, the year-on-year drift and the distractor traps.`}

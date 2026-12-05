@@ -75,6 +75,7 @@ export default async function Trends() {
         description={`What changed across every JEE Mains Maths shift, ${OVERVIEW.firstYear} to ${OVERVIEW.lastYear}: each chapter's weight by year, what rose, what fell and what left the paper.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle={`Every JEE Mains Maths shift from ${OVERVIEW.firstYear} to ${OVERVIEW.lastYear}, chapter by chapter and year by year. The papers changed length in ${RECENT.from}, so each rate is a chapter's share of that year's questions, scaled to one ${PAPER.questions}-question paper.`}

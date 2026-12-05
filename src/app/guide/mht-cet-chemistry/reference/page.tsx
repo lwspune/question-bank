@@ -52,6 +52,7 @@ export default function ReferencePage() {
         description={`The ${FORMULA_STATS.formulas} named reactions, reagents and formulas MHT-CET Chemistry actually tests, grouped across ${FORMULA_STATS.chapters} chapters.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Reference"
         title={`The ${FORMULA_STATS.formulas} reactions and formulas MHT-CET Chemistry actually tests`}
         subtitle={`One page, grouped by chapter in strand order. The Calculate chapters carry their formulas, the Reactions chapters their named reactions and reagents, the Recall chapters their tables. At about 40 seconds a Chemistry question, a reaction you have to work out in the hall is time Physics does not get.`}

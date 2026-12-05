@@ -165,6 +165,7 @@ export default async function MhtCetPhysicsStrategy() {
         description="MHT-CET Physics is 50 questions sharing a 90-minute paper with Chemistry, with no negative marking. How to split the clock, and three strands with a drill posture, must-drill subtopics and study hours per chapter."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ of ${STRATEGY_HEADLINE.totalMarks} in Physics by deciding ORDER and TIME, not what to skip`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} Physics questions × ${STRATEGY_HEADLINE.marksPerCorrect} mark = ${STRATEGY_HEADLINE.totalMarks} marks, inside a ${STRATEGY_HEADLINE.sharedPaperMinutes}-minute paper shared with Chemistry, with a penalty of ${STRATEGY_HEADLINE.penaltyPerWrong} for a wrong answer. Every bubble gets filled; the real decisions are how much of the clock Physics gets, what you answer first, and how long you stay on one question.`}

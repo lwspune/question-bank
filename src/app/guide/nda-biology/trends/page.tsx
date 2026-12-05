@@ -65,6 +65,7 @@ export default async function Trends() {
         description="Year-by-year chapter drift in NDA PART B Biology across 19 papers. The paper has NOT hardened. Cell Biology grew 2022–24, Microbiology faded after 2019, Reproduction had a 2023 spike."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="The most important pattern in NDA Biology trends is the ABSENCE of one — UNLIKE Physics (which hardened 22× per question), Biology has stayed remarkably stable. Only 4 HARDs across 199 q over 10 years. Chapter mix has shifted (Cell Biology grew, Microbiology faded), but the paper's recall-heavy character is the same. Drill all 10 years equally."

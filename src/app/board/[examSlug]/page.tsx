@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import KnowMore from "@/components/KnowMore";
 import AppHeader from "@/components/AppHeader";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import Footer from "@/components/Footer";
@@ -94,10 +95,12 @@ export default async function BoardExamHub(props: { params: Promise<Params> }) {
 
         <header className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">{exam.displayName}: Textbook</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Read each chapter the way the book teaches it: solved examples, then exercises, then the miscellaneous
-            set. Every question has a model answer.
-          </p>
+          <KnowMore className="mt-1.5">
+            <p>
+              Read each chapter the way the book teaches it: solved examples, then exercises, then the miscellaneous
+              set. Every question has a model answer.
+            </p>
+          </KnowMore>
         </header>
 
         {subjects.length === 0 ? (

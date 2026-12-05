@@ -137,7 +137,7 @@ export default async function NotesExamHub(props: { params: Promise<Params> }) {
         description={intro}
       />
 
-      <GuideHero eyebrow={`${group.displayName} · Free chapter-wise notes`} title={title} subtitle={intro} />
+      <GuideHero foldSubtitle eyebrow={`${group.displayName} · Free chapter-wise notes`} title={title} subtitle={intro} />
 
       {/* The exam's score calculator, between its paper and its result (2026-11-29). */}
       <ScoreCalcPromo examSlugs={[group.slug]} variant="outline" className="mb-6" />

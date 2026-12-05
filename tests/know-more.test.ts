@@ -31,3 +31,49 @@ describe("KnowMore keeps the intro in the HTML", () => {
     });
   }
 });
+
+// Owner, 2026-12-05 (second ask): the same fold on /guide, /notes and /board.
+// The shared header (GuideHero) folds its subtitle when asked (`foldSubtitle`);
+// every /guide page and the /notes index, exam and subject pages ask. A /notes
+// CHAPTER keeps its "Read more" clamp (collapsibleSubtitle), which shows the
+// intro's first lines; a subtopic's one-line definition is not an intro.
+import { readdirSync } from "node:fs";
+
+function tsxUnder(dir: string): string[] {
+  return readdirSync(join(__dirname, "..", dir), { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? tsxUnder(`${dir}/${e.name}`) : e.name.endsWith(".tsx") ? [`${dir}/${e.name}`] : []
+  );
+}
+
+describe("intros fold on /guide, /notes and /board", () => {
+  it("GuideHero folds its subtitle into KnowMore when asked", () => {
+    const hero = read("src/app/guide/_components/GuideHero.tsx");
+    expect(hero).toMatch(/foldSubtitle\?: boolean/);
+    expect(hero).toMatch(/<KnowMore\b/);
+  });
+
+  const heroPages = [
+    // Pages, plus the shared playbook routes that draw a playbook page's header.
+    ...tsxUnder("src/app/guide").filter((p) => !p.includes("/_components/") || /\/playbookRoute\w+\.tsx$/.test(p)),
+    "src/app/notes/page.tsx",
+    "src/app/notes/[examSlug]/page.tsx",
+    "src/app/notes/_components/NotesSubjectLanding.tsx",
+  ].filter((p) => read(p).includes("<GuideHero"));
+
+  it("covers every /guide page that has a header", () => {
+    expect(heroPages.length).toBeGreaterThan(90);
+  });
+
+  for (const page of heroPages) {
+    it(`${page} folds its header's intro`, () => {
+      const uses = read(page).match(/<GuideHero\b(\s+\w+)?/g) ?? [];
+      expect(uses.every((u) => /\sfoldSubtitle$/.test(u))).toBe(true);
+    });
+  }
+
+  for (const page of ["src/app/board/page.tsx", "src/app/board/[examSlug]/page.tsx"]) {
+    it(`${page} folds its intro with KnowMore`, () => {
+      expect(read(page)).toMatch(/<KnowMore\b/);
+    });
+  }
+});

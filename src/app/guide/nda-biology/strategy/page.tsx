@@ -97,6 +97,7 @@ export default async function NdaBiologyStrategy() {
         description="Evidence-led NDA PART B Biology preparation: three skill strands matched to the bank's 82%-recall shape, per-chapter must-drill subtopics, test-day attempt order, and a ~28-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in PART B Biology with ~28 hours`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} PART B Biology questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Per-paper max ≈ ${STRATEGY_HEADLINE.totalMarks} marks. Three skill strands matched to the bank's actual shape (69% Recall, 22% Apply, 8% Verify by chapter grouping — most Biology questions ARE recall by question shape, but the strand structure tracks which chapters lean each way).`}

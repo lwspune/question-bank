@@ -117,6 +117,7 @@ export default async function PrincipleDetail(props: { params: Promise<Params> }
         description={principle.summary}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Principle deep dive"
         title={principle.name}
         subtitle={principle.summary}

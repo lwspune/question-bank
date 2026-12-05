@@ -82,6 +82,7 @@ export default async function NdaCurrentAffairsLanding() {
 
         <div className="mt-6 sm:mt-8">
           <GuideHero
+            foldSubtitle
             eyebrow="NDA Current Affairs Guide"
             title="How NDA Current Affairs actually works"
             subtitle={`A ${OVERVIEW.totalQ}-question shape analysis of NDA Current Affairs across every paper from 2017 to 2026. CA is the highest-churn topic on the GAT — about ${OVERVIEW.avgQPerPaper} q per paper, ${OVERVIEW.maxMarksPerPaper} marks at most. This guide names the recurring question SHAPES so you can prep against THIS YEAR's facts, not the bank's historical answers.`}

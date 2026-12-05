@@ -78,6 +78,7 @@ export default async function Traps() {
         description="How candidates who know biology still lose marks. Disease-pathogen swap, vitamin-deficiency swap, hormone-gland swap, RNA-vs-DNA virus identity, monocot-dicot trait flip."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the biology"
         subtitle="Biology distractors are about PAIRED-FACT SWAP — disease↔pathogen, vitamin↔deficiency, hormone↔gland, scientist↔discovery, organelle↔function, virus-vs-bacterium identity. Different from Chemistry (compound identity) and Physics (formula misapplication). Each trap below is illustrated on a real PYQ where one exists."

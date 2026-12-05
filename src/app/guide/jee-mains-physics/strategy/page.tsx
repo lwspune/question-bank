@@ -75,6 +75,7 @@ export default async function JeeMainsPhysicsStrategy() {
     >
       <GuideJsonLd type="Article" path={`${GUIDE_BASE}/strategy`} headline={TITLE} description={DESCRIPTION} />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${h.targetMarks}+ by learning the right chapters first`}
         subtitle={`${h.paperQ} questions × ${h.marksPerCorrect} marks = ${h.totalMarks}, with ${h.penaltyPerWrong} mark lost for each wrong answer, on a clock shared with Chemistry and Maths. Two decisions matter: which chapters to learn first, and on the day, which answers to guess and which to leave blank.`}

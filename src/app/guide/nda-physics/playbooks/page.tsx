@@ -72,6 +72,7 @@ export default function PlaybooksIndex() {
         description="Fourteen playbooks for NDA PART B Physics — one per chapter. Each: how the chapter is tested, the sub-skills, the traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks behind every NDA Physics question`}
         subtitle="One playbook per chapter (subtopics are too fine for English-style per-subtopic playbooks). Grouped by the strategic axis that matters: Recall / Apply / Reason."

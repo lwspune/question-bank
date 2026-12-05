@@ -74,6 +74,7 @@ export default function PlaybooksIndex() {
         description="Twelve playbooks for NDA PART B Chemistry — one per chapter. Each: how the chapter is tested, the sub-skills, the traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks behind every NDA Chemistry question`}
         subtitle="One playbook per chapter (subtopics are well-cleaned but thin — per-subtopic playbooks would proliferate without adding clarity). Grouped by the strategic axis that matters: Recall / Rule / Calculate."

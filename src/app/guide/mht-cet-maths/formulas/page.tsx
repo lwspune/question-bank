@@ -52,6 +52,7 @@ export default function FormulasPage() {
         description={`The ${FORMULA_STATS.formulas} formulas MHT-CET Maths Paper I actually tests, grouped across ${FORMULA_STATS.chapters} chapters. Symbol legend and the recurring trap for each.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Formulas"
         title={`The ${FORMULA_STATS.formulas} formulas MHT-CET Maths actually tests`}
         subtitle={`One page, every formula grouped by chapter and ordered by recent weightage. Each entry shows the formula, the symbol legend, and the trap that costs marks. Paper I gives you ${OVERVIEW.paper.minutesPerQuestion} minutes a question — a formula you have to derive in the hall is a formula you have already lost time to.`}

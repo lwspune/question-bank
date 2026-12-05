@@ -65,6 +65,7 @@ export default async function Trends() {
         description="Year-by-year chapter drift in NDA PART A Geography across 19 papers. The paper has NOT consistently hardened. Climatology grew 2024–25, Earth's Structure has dominated since 2021."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="The most important pattern in NDA Geography trends is the ABSENCE of a monotonic one — UNLIKE Physics (which hardened ~19× per question), Geography has bounced 6% to 42% HARD across the 10-year window with no trajectory. 2018 was an outlier high; 2025 hardened again; 2019 + 2021 were unusually easy. Chapter mix has shifted (Climatology + Earth's Structure grew, World/Human faded), but the difficulty floor is stable. Drill all 10 years equally."

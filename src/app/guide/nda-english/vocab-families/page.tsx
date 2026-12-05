@@ -71,6 +71,7 @@ export default async function VocabFamiliesPage() {
         description="270 words tested across NDA English Synonyms + Antonyms (2017–2026), clustered into 13 themes."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Vocab Families"
         title="13 word families NDA reuses"
         subtitle="Words don't repeat across years — only 5 stems were tested twice in 10 years. So memorising the 270 PYQ-tested words is a losing strategy. Memorising the families they cluster into is the real lever. Each family below is the actual editorial pattern; the specific words rotate, the patterns don't."

@@ -97,6 +97,7 @@ export default async function NdaChemistryStrategy() {
         description="Evidence-led NDA PART B Chemistry preparation: three skill strands matched to the bank's 63%-recall shape, per-chapter must-drill subtopics, test-day attempt order, and a ~36-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in PART B Chemistry with ~36 hours`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} PART B Chemistry questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Three skill strands matched to the bank's actual shape (63% Recall, 42% Rule, 3% Calculate — yes, they add to >100% because some chapters span strands).`}

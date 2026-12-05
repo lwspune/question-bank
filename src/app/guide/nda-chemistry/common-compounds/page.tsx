@@ -51,6 +51,7 @@ export default function CommonCompoundsPage() {
         description="The ~50 chemical name ↔ formula ↔ use pairs NDA PART B Chemistry actually tests, grouped into 6 themed clusters."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Common compounds"
         title={`The ${COMPOUND_STATS.compounds} compounds NDA Chemistry actually tests`}
         subtitle="Single page, every compound grouped by theme. Each entry shows the common name, the formula in plain-text + unicode, the primary use, and a link to the playbook where it most appears. Bookmark and active-recall the morning of the exam."

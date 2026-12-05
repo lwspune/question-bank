@@ -77,6 +77,7 @@ export default async function Traps() {
         description="How students who know the answer still lose marks. Near-synonym confusion, opposite-direction antonyms, literal-idiom interpretation, S-V proximity errors, PQRS opener mismatches."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the answer"
         subtitle="English distractors are linguistic, not numeric — so the shapes are different from Maths' factor-of-2 and sign-flip cells. Each trap below is one mechanism, illustrated on a real past-year question, with the verification habit that defends against it."

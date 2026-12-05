@@ -100,6 +100,7 @@ export default async function NdaPolityStrategy() {
         description="Evidence-led NDA PART A Polity preparation: three chapter-tier strands matched to the bank's actual weights, per-chapter must-drill subtopics, test-day attempt order, and a ~16-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in PART A Polity with ~${totalHours} hours`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} PART A Polity questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Per-paper max ≈ ${STRATEGY_HEADLINE.totalMarks} marks. The smallest GAT section — three chapter-tier strands matched to the bank's actual weights. Government Structure is the cornerstone (40% of bank · 17% HARD · 6 of 17 bank HARDs); Indian Constitution + FR/DPSP are foundation recall (47% · 14% HARD avg); World Polity is the Specialist Wildcard pocket (13% of bank but 42% HARD — small and high-stakes).`}

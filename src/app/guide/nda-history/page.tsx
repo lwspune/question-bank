@@ -56,6 +56,7 @@ export default async function NdaHistoryLanding() {
         description="A 269-question analysis of the History half of GAT PART A, 2017–2026. Cornerstone vs Foundation Recall vs Quick-Win strands, 4 chapter playbooks, ~95-entry timeline + named-pairs reference, and the trap shapes NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA History Guide"
         title="How NDA History actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the History section of GAT PART A from 2017 to 2026. We mapped the 4 chapter playbooks, the ~95 most-tested timeline anchors + named-pair facts, the year-on-year drift (the paper has NOT consistently hardened — Modern dominated 2017–20, Ancient surged 2022–24), and the distractor traps — so you can prep what the exam actually tests.`}

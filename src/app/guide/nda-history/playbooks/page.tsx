@@ -72,6 +72,7 @@ export default function PlaybooksIndex() {
         description="Four playbooks for NDA PART A History — one per chapter. Each: how the chapter is tested, the sub-skills, the traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks behind every NDA History question`}
         subtitle="One playbook per chapter. History's 22 subtopics range 4–56 q — chapter is the natural unit, per-subtopic playbooks would proliferate without adding clarity. Grouped by the strategic axis that matters: Cornerstone / Foundation Recall / Quick-Win."

@@ -52,6 +52,7 @@ export default function ReferenceTablesPage() {
         description="The ~62 named-fact pairs NDA PART A Geography actually tests, grouped into 4 themed clusters."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Reference tables"
         title={`The ${REFERENCE_STATS.facts} named-fact pairs NDA Geography actually tests`}
         subtitle="Single page, every paired fact grouped by domain. Indian Rivers ↔ states ↔ tributaries. Indian Mountain Peaks ↔ ranges. Mineral & Crop ↔ producer states. Local Winds + Climate Zones. Each row links to the playbook where that fact most appears. Bookmark and active-recall the morning of the exam."

@@ -50,6 +50,7 @@ export default function FormulasPage() {
         description="The ~30 formulas NDA PART B Physics actually tests, grouped by chapter. Symbols, units, and the recurring trap for each."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Formulas"
         title="The 32 formulas NDA Physics actually tests"
         subtitle="One page, every formula grouped by chapter. Each entry shows the formula, the symbol legend, and the most-common trap. Bookmark and revise the morning of the exam."

@@ -88,6 +88,7 @@ export default async function NdaMathsStrategy() {
         description="Evidence-led NDA Maths preparation: which chapters to drill, which to skip, and how to attempt the paper. Backed by 2,280 past-year questions across 19 papers."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in NDA Maths with 50 hours of focused prep`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Here's the math, then the chapters.`}

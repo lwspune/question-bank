@@ -95,6 +95,7 @@ export default async function MhtCetMathsLanding() {
         description="A 3,388-question analysis of every MHT-CET Mathematics shift from 2021 to 2026. No negative marking, 1.8 minutes a question, 22 chapter playbooks, formulas, trends and traps."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="MHT-CET Mathematics Guide"
         title="How MHT-CET Maths actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of every Mathematics shift from 2021 to 2026 — ${OVERVIEW.papers} papers in all. ${paper.questions} questions, ${paper.durationMinutes} minutes, and no negative marking, so the whole game is order and time rather than selection. We mapped the ${OVERVIEW.playbooks} chapter playbooks, the formulas, the year-on-year drift and the distractor traps.`}

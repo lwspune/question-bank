@@ -71,6 +71,7 @@ export default async function JeeMainsMathsLanding() {
         description={DESCRIPTION}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="JEE Mains Mathematics Guide"
         title="How JEE Mains Maths actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of every JEE Mains shift from ${OVERVIEW.firstYear} to ${OVERVIEW.lastYear}. ${PAPER.questions} Maths questions, +${PAPER.marksPerCorrect} for a right answer and −${PAPER.penaltyPerWrong} for a wrong one, on one clock shared with Physics and Chemistry. We mapped which chapters the paper leans on now, the ${PLAYBOOKS.length} chapter playbooks, the formulas, what moved since ${OVERVIEW.firstYear}, and the distractor traps.`}

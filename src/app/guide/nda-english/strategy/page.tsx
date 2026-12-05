@@ -88,6 +88,7 @@ export default async function NdaEnglishStrategy() {
         description="Evidence-led NDA English preparation: three skill buckets, per-chapter must-drill subtopics, test-day attempt order, and a 48-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in NDA English with ~48 hours of prep`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} English questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Here's the math, then the three buckets.`}
