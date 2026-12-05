@@ -1,0 +1,148 @@
+// Config for the Bihar Board Class 12 (BSEB Intermediate, Science) BOARD PYQ ingestion.
+//
+// ── SOURCE ────────────────────────────────────────────────────────────────────
+// BSEB (Bihar School Examination Board) posts no past papers: its site carries
+// only next year's model papers. The papers here are SCANS OF THE BOARD'S PRINT
+// (subject code, set letter, booklet serial number on the cover) hosted by
+// selfstudys.com (`/sitepdfs/<id>`, listed on
+// selfstudys.com/books/bihar/state-books/class-12th/{2025/56127,2026/58447}).
+// Each download was OK'd by the owner (2026-12-05/06) and saved under our own
+// names in SOURCE_ROOT. Rejected: 2026 Biology Set A (pages 3-22 retyped, a
+// transcription) and 2025 Maths Set A (the scan stops at Q100).
+//
+// ── SCOPE (owner, 2026-12-04) ─────────────────────────────────────────────────
+// 2025 + 2026 annual exams (February), Physics (117), Chemistry (118),
+// Mathematics (121), Biology (119). Ten sets (A-J) are printed a subject; ONE
+// set each is ingested. English only: the booklet prints Hindi then English for
+// every question; no translation rows.
+//
+// ── ANSWERS ───────────────────────────────────────────────────────────────────
+// BSEB released a set-wise key for 2026 (28 Feb 2026, objections to 6 March) on
+// its roll-number objection portal; no copy is open (searched 2026-12-05), and
+// third-party keys are not the board's. So every MCQ is SOLVED here. The scans
+// carry a reader's pen ticks on many MCQs: they are read into
+// derived/<id>.ticks.json as a second reading, never as a key. Every MCQ where
+// our answer and a tick differ is settled by hand (data/<id>.settled.json).
+// How an answer was got never goes into a solution (owner rule 2026-11-22).
+import { join } from "node:path";
+
+export { ORG_ID, CREATED_BY } from "../practice/config";
+import { CHAPTERS, EXAM_ID_CBSE_12 } from "../ncert/config";
+
+export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\Bihar_Board_12\\PYQPs";
+export const OUT = join(__dirname, "out"); // gitignored: rendered pages
+export const DATA = join(__dirname, "data"); // committed: transcriptions + answers
+export const DERIVED = join(__dirname, "derived"); // committed: the blind pass + the ticks as read
+
+/** Filled by seed-exam.ts --apply. Empty means "not seeded yet" and commit refuses. */
+export const EXAM_ID_BR_12 = "";
+export const EXAM_NAME_BR_12 = "Bihar Board Class 12";
+
+export type BiSubjectKey = "physics" | "chemistry" | "maths" | "biology";
+
+export type BiSubject = {
+  key: BiSubjectKey;
+  /** BSEB's subject code, printed on the cover (Maths prints "121/327"). */
+  code: string;
+  /** The DB subject name (the NCERT/CBSE name, so a chapter reads the same across boards). */
+  subjectName: string;
+};
+
+export const SUBJECTS: Record<BiSubjectKey, BiSubject> = {
+  physics: { key: "physics", code: "117", subjectName: "Physics" },
+  chemistry: { key: "chemistry", code: "118", subjectName: "Chemistry" },
+  maths: { key: "maths", code: "121", subjectName: "Mathematics" },
+  biology: { key: "biology", code: "119", subjectName: "Biology" },
+};
+
+/** Paper id "<year>-<code>-<set>" -> its subject and source file in SOURCE_ROOT. */
+export const PAPERS: Record<string, { subject: BiSubjectKey; file: string }> = {
+  "2026-117-A": { subject: "physics", file: "2026_Physics_117_SetA.pdf" },
+  "2026-118-A": { subject: "chemistry", file: "2026_Chemistry_118_SetA.pdf" },
+  "2026-121-A": { subject: "maths", file: "2026_Mathematics_121_SetA.pdf" },
+  "2026-119-B": { subject: "biology", file: "2026_Biology_119_SetB.pdf" },
+  "2025-117-D": { subject: "physics", file: "2025_Physics_117_SetD.pdf" },
+  "2025-118-D": { subject: "chemistry", file: "2025_Chemistry_118_SetD.pdf" },
+  "2025-121-E": { subject: "maths", file: "2025_Mathematics_121_SetE.pdf" },
+  "2025-119-F": { subject: "biology", file: "2025_Biology_119_SetF.pdf" },
+};
+
+/**
+ * Chapters a Bihar paper may file onto: the NCERT Class 12 chapters (BSEB
+ * teaches from the NCERT books) under CBSE's names, read from the NCERT
+ * ingest's declarations. EXTRA_CHAPTERS adds what a paper examines that NCERT
+ * dropped.
+ */
+export const EXTRA_CHAPTERS: Partial<Record<BiSubjectKey, Record<string, string[]>>> = {
+  // BSEB still examines what the rationalised NCERT Physics book dropped:
+  // communication systems (2026 A29, A55, A69, B1, B10), transistors and logic
+  // gates (A2, B11, B20) and the meter bridge / potentiometer (B22). Subtopic
+  // names follow the old NCERT section titles; the meter bridge name is ISC's.
+  physics: {
+    "Communication Systems": ["Elements of a Communication System", "Propagation of Electromagnetic Waves", "Modulation"],
+    "Semiconductor Electronics: Materials, Devices and Simple Circuits": ["Junction Transistor", "Logic Gates"],
+    "Current Electricity": ["Meter Bridge and Potentiometer"],
+  },
+};
+
+export function subtopicCatalog(subject: BiSubject): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const ch of Object.values(CHAPTERS)) {
+    if (ch.examId !== EXAM_ID_CBSE_12 || ch.subjectName !== subject.subjectName) continue;
+    out.set(ch.chapterName, [...new Set([...(out.get(ch.chapterName) ?? []), ...ch.subtopics])]);
+  }
+  for (const [ch, subs] of Object.entries(EXTRA_CHAPTERS[subject.key] ?? {})) {
+    out.set(ch, [...new Set([...(out.get(ch) ?? []), ...subs])]);
+  }
+  return out;
+}
+
+/**
+ * Each subject's printed choice, read off the covers and section headings:
+ * Section A objective (1 mark each, "answer any N"; the first N marked on the
+ * OMR are evaluated), Section B short then long answers. A block is
+ * [section, first, last, attempt any N, marks each]. /question-papers refuses
+ * a paper whose best score under these rules misses `maxMarks`.
+ */
+export type RuleBlock = { section: "A" | "B"; first: number; last: number; attempt: number; each: number };
+
+export const PAPER_RULES: Record<BiSubjectKey, { maxMarks: number; minutes: number; blocks: RuleBlock[] }> = {
+  // 70 + 20 + 6 = 96 questions; 3 hours 15 minutes.
+  physics: {
+    maxMarks: 70,
+    minutes: 195,
+    blocks: [
+      { section: "A", first: 1, last: 70, attempt: 35, each: 1 },
+      { section: "B", first: 1, last: 20, attempt: 10, each: 2 },
+      { section: "B", first: 21, last: 26, attempt: 3, each: 5 },
+    ],
+  },
+  chemistry: {
+    maxMarks: 70,
+    minutes: 195,
+    blocks: [
+      { section: "A", first: 1, last: 70, attempt: 35, each: 1 },
+      { section: "B", first: 1, last: 20, attempt: 10, each: 2 },
+      { section: "B", first: 21, last: 26, attempt: 3, each: 5 },
+    ],
+  },
+  biology: {
+    maxMarks: 70,
+    minutes: 195,
+    blocks: [
+      { section: "A", first: 1, last: 70, attempt: 35, each: 1 },
+      { section: "B", first: 1, last: 20, attempt: 10, each: 2 },
+      { section: "B", first: 21, last: 26, attempt: 3, each: 5 },
+    ],
+  },
+  // 100 + 30 + 8 = 138 questions.
+  maths: {
+    maxMarks: 100,
+    minutes: 195,
+    blocks: [
+      { section: "A", first: 1, last: 100, attempt: 50, each: 1 },
+      { section: "B", first: 1, last: 30, attempt: 15, each: 2 },
+      { section: "B", first: 31, last: 38, attempt: 4, each: 5 },
+    ],
+  },
+};
