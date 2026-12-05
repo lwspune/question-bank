@@ -5,9 +5,11 @@
  * Phase 3). The teacher types "20 NDA Maths questions on Trigonometry, 5 hard";
  * /api/teacher/chat picks real past questions and sends back the new paper,
  * which replaces "Your paper" (the site cart). Undo puts the paper back as it
- * was before the last change. The conversation is kept for this browser tab
- * (sessionStorage), so follow-ups like "make 3 of them harder" work after a
- * reload; the server reads its own copy of the conversation, never this one.
+ * was before the last change. The conversation is kept in this browser
+ * (localStorage, like "Your paper" itself) until "New chat", so a teacher who
+ * comes back sees how the paper was built and follow-ups like "make 3 of them
+ * harder" still work; the server reads its own copy of the conversation
+ * (the last few messages), never this one.
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -32,7 +34,7 @@ function newConversation(): Stored {
 
 function readStored(): Stored {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     const v = raw ? (JSON.parse(raw) as Partial<Stored>) : null;
     if (v && typeof v.conversationId === "string" && Array.isArray(v.turns)) return { conversationId: v.conversationId, turns: v.turns };
   } catch {
@@ -43,7 +45,7 @@ function readStored(): Stored {
 
 function writeStored(s: Stored): void {
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...s, turns: s.turns.slice(-30) }));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...s, turns: s.turns.slice(-30) }));
   } catch {
     // Private mode or quota: nothing to keep.
   }
@@ -198,9 +200,9 @@ export default function TeacherChatBar({ examId, signedIn }: { examId: string | 
                 </Button>
               </div>
             </div>
-            <div ref={listRef} className="max-h-[45vh] space-y-3 overflow-y-auto pb-3" aria-live="polite">
-              {turns.map((t) => (
-                <TurnView key={t.id} turn={t} />
+            <div ref={listRef} className="max-h-[40vh] sm:max-h-[45vh] space-y-3 overflow-y-auto pb-3" aria-live="polite">
+              {turns.map((t, i) => (
+                <TurnView key={t.id} turn={t} latest={i === turns.length - 1} />
               ))}
               {sending && (
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -265,7 +267,7 @@ export default function TeacherChatBar({ examId, signedIn }: { examId: string | 
   );
 }
 
-function TurnView({ turn }: { turn: Turn }) {
+function TurnView({ turn, latest }: { turn: Turn; latest: boolean }) {
   if (turn.role === "teacher") {
     return (
       <div className="flex justify-end">
@@ -287,7 +289,7 @@ function TurnView({ turn }: { turn: Turn }) {
         )}
       </p>
       {turn.added && turn.added.length > 0 && (
-        <details className="rounded-xl border bg-muted/30 px-3 py-2 text-sm">
+        <details open={latest} className="rounded-xl border bg-muted/30 px-3 py-2 text-sm">
           <summary className="cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             {turn.added.length} question{turn.added.length === 1 ? "" : "s"} added
           </summary>
