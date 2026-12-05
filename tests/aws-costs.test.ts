@@ -9,7 +9,7 @@ import {
 import { costsTrustPolicy, costsPermissionPolicy, COSTS_ROLE_NAME } from "../scripts/aws/costs-role.mjs";
 
 /**
- * Spec for the daily AWS cost email (npm run costs:aws, .github/workflows/aws-costs.yml).
+ * Spec for the daily AWS cost email (npm run costs:aws; its schedule is the "AWS costs" workflow).
  * Cost Explorer counts by UTC day and its End date is EXCLUSIVE; every window below follows that.
  */
 
