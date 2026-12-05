@@ -17,9 +17,10 @@
  */
 import { EXAM_REGISTRY, EXAM_TIERS, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
-import type { SideNavGroup } from "@/lib/nav/sideNavGroups";
+import { groupExamFamilies } from "@/lib/exam/examFamily";
+import type { SideNavFamily, SideNavGroup } from "@/lib/nav/sideNavGroups";
 
-export type PyqsNavItem = { href: string; label: string; slug?: string; group?: SideNavGroup };
+export type PyqsNavItem = { href: string; label: string; slug?: string; group?: SideNavGroup; family?: SideNavFamily };
 
 const STAGES = EXAM_TIERS.map((tier) => ({ tier, group: { label: TIER_LABELS[tier], collapsible: true } as SideNavGroup }));
 
@@ -33,6 +34,12 @@ export function pyqsSideNav(examSlugsWithChapters: readonly string[], currentExa
     { href: intl ? "/" : "/questions", label: "All exams" },
     ...(intl
       ? exams.map(item)
-      : STAGES.flatMap(({ tier, group }) => exams.filter((e) => e.tier === tier).map((e) => ({ ...item(e), group })))),
+      : STAGES.flatMap(({ tier, group }) =>
+          groupExamFamilies(exams.filter((e) => e.tier === tier), (e) => e).flatMap((node) =>
+            node.kind === "flat"
+              ? [{ ...item(node.item), group }]
+              : node.members.map((m) => ({ ...item(m.item), group, family: { key: node.key, label: node.label } }))
+          )
+        )),
   ];
 }
