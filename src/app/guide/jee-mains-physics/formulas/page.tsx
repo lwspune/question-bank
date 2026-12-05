@@ -49,6 +49,7 @@ export default function FormulasPage() {
         description={`The ${FORMULA_STATS.formulas} formulas and results JEE Mains Physics actually tests, grouped across ${FORMULA_STATS.chapters} chapters, each with its symbol legend.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Formulas"
         title={`The ${FORMULA_STATS.formulas} formulas JEE Mains Physics actually tests`}
         subtitle={`One page, grouped by chapter in book order, mechanics first. Each entry has the formula, what the symbols mean, and a note where a slip is common. At about ${PAPER.minutesPerQuestion} minutes a question on a shared clock, a formula you have to work out in the hall costs you a question.`}

@@ -103,7 +103,9 @@ export const EXAM_TIERS: readonly ExamTier[] = ["school", "senior", "graduate"];
 export type ExamGoal = "boards" | "science" | "government" | "defence" | "management" | "law" | "scholarship" | "engineering" | "teaching";
 
 export const TIER_LABELS: Record<ExamTier, string> = {
-  school: "Class 9–10",
+  // From Class 4 (owner, 2026-12-05): the tier also holds the scholarship
+  // and Sainik entrance exams (MH Scholarship Class 4, AISSEE Class 6).
+  school: "Class 4–10",
   senior: "Class 11–12 & droppers",
   graduate: "Graduation & after",
 };

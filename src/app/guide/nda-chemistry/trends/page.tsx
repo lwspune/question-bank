@@ -65,6 +65,7 @@ export default async function Trends() {
         description="Year-by-year chapter drift in NDA PART B Chemistry across 19 papers. The paper has NOT hardened. Industrial doubled in 2024+, Mole Concept faded after 2019, Metals had a 2023 spike."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="The most important pattern in NDA Chemistry trends is the ABSENCE of one — UNLIKE Physics (which hardened 22× per question), Chemistry has stayed remarkably stable. %HARD oscillates 0–14% with no trajectory. Chapter mix has shifted (Industrial grew, Mole Concept faded), but the paper's overall character is the same. Drill all 10 years equally."

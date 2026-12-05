@@ -77,6 +77,7 @@ export default async function Traps() {
         description="How candidates who know the formulas still lose marks. Mirror/lens sign-flip, TIR direction, mass in pendulum, CGS/SI mix, parallel-vs-series swap, latent-heat omission, density mixing mean confusion."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the formula"
         subtitle="Physics distractors are about CONFUSED FORMULA APPLICATION — wrong formula picked, right formula misapplied (sign, unit, direction), or one missing term in a multi-step setup. Different from Maths' factor-of-2 / sign-flip numeric cells and English's near-synonym semantic shapes. Each trap below is illustrated on a real PYQ."

@@ -115,6 +115,7 @@ export default async function NcertMapPage() {
         description="Every NCERT Class 9–12 physics chapter mapped to the NDA Physics chapter that tests it, with a Class-12 watch-list for early syllabus-drift signals."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NCERT Map"
         title="Which NCERT chapter is which NDA chapter"
         subtitle="NDA's 14 physics chapters are broad, exam-shaped buckets — each absorbs several narrower NCERT chapters across Classes 9 to 12. Find your NCERT chapter here, then drill its questions in the bank."

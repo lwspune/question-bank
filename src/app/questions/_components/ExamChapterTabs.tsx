@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, FileText, NotebookPen } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { chapterChip, type ChipTone } from "@/lib/pyqs/forYou";
 import { useMyPyqProgress } from "@/lib/pyqs/useMyPyqProgress";
+import ChapterResultBar, { ChapterResultLegend } from "@/components/pyqs/ChapterResultBar";
 
 export type TabChapter = {
   chapterId: string;
@@ -15,14 +16,11 @@ export type TabChapter = {
   marks: string | null;
   /** "about 10 questions a paper". */
   questions: string | null;
-  /** Bar width against the subject's biggest chapter, 3-100; null when unweighed. */
-  pct: number | null;
 };
 
 export type TabSubject = {
   key: string;
   name: string;
-  strip: { title: string; line: string; marking: string | null } | null;
   chapters: TabChapter[];
 };
 
@@ -43,15 +41,15 @@ const SHOWN = 12;
  * is remembered on this device. A signed-in student's chip per chapter ("Not
  * started", "34/120 · 70% right") is read after load (get_my_pyq_progress,
  * migrations 0312 + 0313, shared with the For you cards), so the page stays
- * one cached copy for everyone.
+ * one cached copy for everyone. With it, one bar per chapter: right · wrong ·
+ * seen · not done (2026-12-05; it replaced a marks-share bar that read as
+ * "done" at 1/333). Signed out, no bar: the marks line says what matters.
  */
 export default function ExamChapterTabs({
   examSlug,
   examId,
   kind,
   noun,
-  pastPapersHref,
-  notesHref,
   subjects,
 }: {
   examSlug: string;
@@ -59,8 +57,6 @@ export default function ExamChapterTabs({
   kind: "pyq" | "practice";
   /** "PYQs", or "questions" on a practice-only exam. */
   noun: string;
-  pastPapersHref: string | null;
-  notesHref: string | null;
   subjects: TabSubject[];
 }) {
   const [active, setActive] = useState(0);
@@ -132,6 +128,8 @@ export default function ExamChapterTabs({
         </div>
       )}
 
+      {progress && <ChapterResultLegend className="mb-2" />}
+
       {subjects.map((s, i) => {
         const open = expanded[s.key] === true;
         return (
@@ -142,36 +140,6 @@ export default function ExamChapterTabs({
             aria-labelledby={multi ? `pyqs-tab-${s.key}` : undefined}
             hidden={i !== active}
           >
-            {(s.strip || pastPapersHref || notesHref) && (
-              <div className="mb-3 rounded-lg bg-accent px-4 py-3 text-sm">
-                {s.strip && (
-                  <>
-                    <p className="font-semibold">{s.strip.title}</p>
-                    <p className="mt-0.5 text-muted-foreground">
-                      {s.strip.line}
-                      {s.strip.marking && <span className="block sm:inline sm:before:content-['_·_']">{s.strip.marking}</span>}
-                    </p>
-                  </>
-                )}
-                {(pastPapersHref || notesHref) && (
-                  <p className={`flex flex-wrap gap-x-5 gap-y-1 font-semibold ${s.strip ? "mt-2" : ""}`}>
-                    {pastPapersHref && (
-                      <Link href={pastPapersHref} prefetch={false} className="inline-flex min-h-8 items-center gap-1.5 text-brand-accent hover:underline">
-                        <FileText className="h-4 w-4" aria-hidden />
-                        Past papers as mocks
-                      </Link>
-                    )}
-                    {notesHref && (
-                      <Link href={notesHref} prefetch={false} className="inline-flex min-h-8 items-center gap-1.5 text-brand-accent hover:underline">
-                        <NotebookPen className="h-4 w-4" aria-hidden />
-                        Notes
-                      </Link>
-                    )}
-                  </p>
-                )}
-              </div>
-            )}
-
             <ul className="overflow-hidden rounded-lg border border-b-0 bg-card sm:grid sm:grid-cols-2 [&>li]:border-b">
               {s.chapters.map((c, j) => {
                 const chip = progress ? chapterChip(byChapter.get(c.chapterId), c.count) : null;
@@ -196,19 +164,21 @@ export default function ExamChapterTabs({
                           {c.questions && ` · ${c.questions}`}
                         </span>
                       )}
-                      <span className="flex items-center gap-3">
-                        {c.pct !== null && (
-                          <span className="h-1.5 flex-1 rounded-full bg-muted" aria-hidden>
-                            <span className="block h-1.5 rounded-full bg-brand" style={{ width: `${c.pct}%` }} />
-                          </span>
-                        )}
-                        {chip && (
-                          <span className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${CHIP_TONE[chip.tone]}`}>
+                      {chip && (
+                        <span className="flex items-center gap-3">
+                          <ChapterResultBar
+                            className="flex-1"
+                            count={c.count}
+                            answered={byChapter.get(c.chapterId)?.answered ?? 0}
+                            graded={byChapter.get(c.chapterId)?.graded ?? 0}
+                            right={byChapter.get(c.chapterId)?.right ?? 0}
+                          />
+                          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${CHIP_TONE[chip.tone]}`}>
                             {chip.tone === "done" && <Check className="h-3.5 w-3.5" aria-hidden />}
                             {chip.label}
                           </span>
-                        )}
-                      </span>
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );

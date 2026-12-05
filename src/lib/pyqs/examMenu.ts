@@ -7,7 +7,7 @@
  */
 
 /** An exam's entry, or a collapsed family's (the /mock menu's MPSC) with its member exams. */
-type MenuEntry = { slug?: string; members?: readonly string[] };
+type MenuEntry = { slug?: string; members?: readonly string[]; group?: MenuGroup };
 
 /**
  * The Exams menu: the student's exams first (in their own order), then the
@@ -25,13 +25,15 @@ export function examMenu<T extends MenuEntry>(items: readonly T[], mySlugs: read
   return { mine, rest: items.filter((i) => !taken.has(i)) };
 }
 
-export type MenuGroup = { label: string };
+export type MenuGroup = { label: string; collapsible?: boolean };
 export const MY_EXAMS_GROUP: MenuGroup = { label: "Your exams" };
 export const OTHER_EXAMS_GROUP: MenuGroup = { label: "Other exams" };
 
 /**
  * The Exams side menu, the student's exams first under "Your exams", the rest
- * under "Other exams"; an item with no exam ("All exams") stays on top. With
+ * under "Other exams", or under their own section where the menu has
+ * sections (the PYQs menu's stages, 2026-12-05); an item with no exam ("All
+ * exams") stays on top. With
  * none of the student's exams in the menu it is returned as it was, so the
  * first render (no session yet) matches the cached page.
  */
@@ -44,6 +46,6 @@ export function mineFirstItems<T extends MenuEntry>(
   return [
     ...rest.filter((i) => !i.slug),
     ...mine.map((i) => ({ ...i, group: MY_EXAMS_GROUP })),
-    ...rest.filter((i) => i.slug).map((i) => ({ ...i, group: OTHER_EXAMS_GROUP })),
+    ...rest.filter((i) => i.slug).map((i) => ({ ...i, group: i.group ?? OTHER_EXAMS_GROUP })),
   ];
 }

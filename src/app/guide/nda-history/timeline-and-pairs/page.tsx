@@ -52,6 +52,7 @@ export default function TimelineAndPairsPage() {
         description="The ~95 chronology anchors + named-pair facts NDA PART A History actually tests, grouped into 5 themed clusters."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Timeline & pairs"
         title={`The ${REFERENCE_STATS.facts} anchors + named pairs NDA History actually tests`}
         subtitle="Single page, chronology + named-pair facts grouped by domain. Era timeline (~42 absolute dates BCE → 1947+). Rulers ↔ dynasty. Reformers ↔ movement ↔ text. Scholars ↔ texts. British Acts + Viceroys ↔ year. Each row links to the playbook where that fact most appears. Bookmark and active-recall the morning of the exam."

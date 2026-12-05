@@ -72,6 +72,7 @@ export default async function CdsMathsLanding() {
         description="A 2,096-question analysis of 21 CDS Elementary Mathematics papers from 2016 to 2026. A third of a mark lost per wrong answer, 1.2 minutes a question, 22 chapter playbooks, formulas, trends and traps."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="CDS Elementary Mathematics Guide"
         title="How CDS Maths actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of every CDS Elementary Mathematics paper from 2016 II to 2026 II — ${OVERVIEW.papers} papers in all. ${paper.questions} questions, ${paper.durationMinutes} minutes, and a third of a mark lost for each wrong answer, so the decision on every question is whether to attempt it. We mapped the ${OVERVIEW.playbooks} chapter playbooks, the formulas, what moved over ten years, and the distractor traps.`}

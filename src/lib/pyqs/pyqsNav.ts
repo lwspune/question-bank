@@ -6,23 +6,33 @@
  * exam's slug, so the menu can put the student's own exams first after load
  * (examPicker mineFirstItems).
  *
+ * On www the exams sit in three sections by stage, each folding (owner,
+ * 2026-12-05: ~60 exams in one flat list), from the registry `tier` every
+ * exam must declare, the axis students already pick by on /questions. The
+ * sections carry the /questions picker's own labels (TIER_LABELS), so the two
+ * name a stage the same way. The international menu (a handful of exams)
+ * stays flat.
+ *
  * Pure. Spec: tests/pyqs-personal.test.ts.
  */
-import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
+import { EXAM_REGISTRY, EXAM_TIERS, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
+import type { SideNavGroup } from "@/lib/nav/sideNavGroups";
 
-export type PyqsNavItem = { href: string; label: string; slug?: string };
+export type PyqsNavItem = { href: string; label: string; slug?: string; group?: SideNavGroup };
+
+const STAGES = EXAM_TIERS.map((tier) => ({ tier, group: { label: TIER_LABELS[tier], collapsible: true } as SideNavGroup }));
 
 export function pyqsSideNav(examSlugsWithChapters: readonly string[], currentExamSlug?: string): PyqsNavItem[] {
   const intl = getExamBySlug(currentExamSlug)?.site === "intl";
   const has = new Set(examSlugsWithChapters);
+  const exams = EXAM_REGISTRY.filter((e) => has.has(e.slug) && (e.site === "intl") === intl);
+  const item = (e: (typeof exams)[number]) => ({ href: pyqsExamHref(e.slug), label: e.displayName, slug: e.slug as string });
   return [
     // The intl site's home is its exam list, as on /mock.
     { href: intl ? "/" : "/questions", label: "All exams" },
-    ...EXAM_REGISTRY.filter((e) => has.has(e.slug) && (e.site === "intl") === intl).map((e) => ({
-      href: pyqsExamHref(e.slug),
-      label: e.displayName,
-      slug: e.slug as string,
-    })),
+    ...(intl
+      ? exams.map(item)
+      : STAGES.flatMap(({ tier, group }) => exams.filter((e) => e.tier === tier).map((e) => ({ ...item(e), group })))),
   ];
 }

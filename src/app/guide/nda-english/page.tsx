@@ -56,6 +56,7 @@ export default async function NdaEnglishLanding() {
         description="A 950-question analysis of the English half of GAT, 2017–2026. Recall vs Rule vs Reason buckets, 16 chapter playbooks, vocabulary word families, and the distractor traps NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA English Guide"
         title="How NDA English actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the English half of GAT from 2017 to 2026. We mapped the chapter playbooks, the vocabulary families, the year-on-year drift, and the distractor traps — so you can study what the exam actually tests.`}

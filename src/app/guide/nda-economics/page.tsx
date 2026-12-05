@@ -69,6 +69,7 @@ export default async function NdaEconomicsLanding() {
 
         <div className="mt-6 sm:mt-8">
           <GuideHero
+            foldSubtitle
             eyebrow="NDA Economics Guide"
             title="How NDA Economics actually works"
             subtitle={`A ${OVERVIEW.totalQ}-question analysis of NDA Economics across every paper from 2017 to 2026. The smallest GAT topic — about ${OVERVIEW.avgQPerPaper} questions per paper, ${OVERVIEW.maxMarksPerPaper} marks at most. We mapped the bank so you can prep proportionally: drill the Five Year Plan timeline, accept the cap, move on.`}

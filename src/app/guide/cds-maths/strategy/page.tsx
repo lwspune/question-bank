@@ -112,6 +112,7 @@ export default async function CdsMathsStrategy() {
         description="CDS Elementary Mathematics deducts a third of a mark per wrong answer, so the decision on each question is whether to attempt it. Three strands with a posture, must-drill subtopics and study hours per chapter, and the guessing rule."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${h.targetMarks}+ by choosing what to attempt`}
         subtitle={`${h.paperQ} questions × ${h.marksPerCorrect} mark = ${h.totalMarks} marks in ${h.durationMin} minutes, and a third of a mark lost for each wrong answer. That makes two decisions matter: which chapters to prepare first, and on the day, which questions to attempt and which to leave.`}

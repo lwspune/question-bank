@@ -72,6 +72,7 @@ export default function PlaybooksIndex() {
         description="Four playbooks for NDA PART A Polity — one per chapter. Each: how the chapter is tested, the sub-skills, the traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks behind every NDA Polity question`}
         subtitle="One playbook per chapter. Polity's 14 subtopics range 2–21 q — chapter is the natural unit, per-subtopic playbooks would proliferate without adding clarity. Grouped by the strategic axis that matters: Cornerstone / Foundation Recall / Specialist Wildcard."

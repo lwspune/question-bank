@@ -99,6 +99,7 @@ export default async function NdaGeographyStrategy() {
         description="Evidence-led NDA PART A Geography preparation: three skill strands matched to the bank's actual shape, per-chapter must-drill subtopics, test-day attempt order, and a ~40-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in PART A Geography with ~${totalHours} hours`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} PART A Geography questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Per-paper max ≈ ${STRATEGY_HEADLINE.totalMarks} marks. Three skill strands matched to the bank's actual shape (50% Recall, 38% Apply, 12% Verify by chapter grouping — the strand structure tracks which chapters lean each way).`}

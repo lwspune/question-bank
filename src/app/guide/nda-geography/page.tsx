@@ -56,6 +56,7 @@ export default async function NdaGeographyLanding() {
         description="A 367-question analysis of the Geography half of GAT PART A, 2017–2026. Recall vs Apply vs Verify strands, 7 chapter playbooks, 62-fact reference, and the trap shapes NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA Geography Guide"
         title="How NDA Geography actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the Geography section of GAT PART A from 2017 to 2026. We mapped the 7 chapter playbooks, the 62 most-tested named-fact pairs, the year-on-year drift (the paper has NOT consistently hardened — 2018 + 2025 were outlier highs), and the distractor traps — so you can prep what the exam actually tests.`}

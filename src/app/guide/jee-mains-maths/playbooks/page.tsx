@@ -70,6 +70,7 @@ export default function PlaybooksIndex() {
     >
       <GuideJsonLd type="CollectionPage" path={`${GUIDE_BASE}/playbooks`} headline={TITLE} description={DESCRIPTION} />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks, one for every chapter still on the paper`}
         subtitle={ROUTES.find((r) => r.slug === "playbooks")?.blurb}

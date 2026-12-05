@@ -42,7 +42,7 @@ export default function NotesIndex() {
         description={NOTES_INDEX_DESCRIPTION}
       />
 
-      <GuideHero eyebrow="Free chapter-wise notes" title={PAGE_TITLE} subtitle={PAGE_LEDE} />
+      <GuideHero foldSubtitle eyebrow="Free chapter-wise notes" title={PAGE_TITLE} subtitle={PAGE_LEDE} />
 
       {/* Signed-in only (client island) — keeps this index page ISR-static. */}
       <YourNotesStrip />

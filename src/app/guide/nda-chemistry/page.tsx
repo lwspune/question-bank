@@ -56,6 +56,7 @@ export default async function NdaChemistryLanding() {
         description="A 277-question analysis of the Chemistry half of GAT PART B, 2017–2026. Recall vs Rule vs Calculate strands, 12 chapter playbooks, 50-compound reference, and the trap shapes NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA Chemistry Guide"
         title="How NDA Chemistry actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the Chemistry half of GAT PART B from 2017 to 2026. We mapped the 12 chapter playbooks, the 50 most-tested chemical compounds, the year-on-year drift (the paper has NOT hardened), and the distractor traps — so you can prep what the exam actually tests.`}

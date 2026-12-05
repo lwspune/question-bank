@@ -13,13 +13,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
-import { getExamBySlug, resolveBankHref, type ExamSlug } from "@/lib/exam/examContext";
+import KnowMore from "@/components/KnowMore";
+import { getExamBySlug, resolveBankHref } from "@/lib/exam/examContext";
 import { examHomeHref } from "@/lib/exam/examHome";
 import { listExamChapters, listExamsWithChapters, MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landing";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
-import { loadExamPaperFactsOnly } from "@/lib/mocks/paperFactsServer";
-import { mockTypeHref } from "@/lib/mocks/catalogue";
-import { buildExamSubjects, chapterWeightLines, paperStrip, toExamChapterInputs } from "@/lib/pyqs/examChapters";
+import { buildExamSubjects, chapterWeightLines, toExamChapterInputs } from "@/lib/pyqs/examChapters";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
 import type { ForYouChapter } from "@/lib/pyqs/forYou";
@@ -88,25 +87,17 @@ export default async function PyqsExamPage(props: Params) {
 
   const practice = exam.practiceOnly === true;
   const examId = rows[0].examId;
-  const [weights, paperFacts, examsWithChapters] = await Promise.all([
+  const [weights, examsWithChapters] = await Promise.all([
     practice ? Promise.resolve([]) : loadChapterWeights(examId),
-    practice
-      ? Promise.resolve(null)
-      : loadExamPaperFactsOnly(exam.slug as ExamSlug, examId).catch((e) => {
-          console.error("pyqs exam page: paper facts failed", e instanceof Error ? e.message : e);
-          return null;
-        }),
     listExamsWithChapters(),
   ]);
 
   const subjects = buildExamSubjects(toExamChapterInputs(rows, MIN_QUESTIONS_FOR_LANDING), weights);
   const slugOf = new Map(rows.map((r) => [r.subjectName, r.subjectSlug]));
   const tabSubjects: TabSubject[] = subjects.map((s) => {
-    const top = Math.max(0, ...s.chapters.map((c) => c.weight?.marksPerPaper ?? 0));
     return {
       key: slugOf.get(s.subjectName) ?? s.subjectName,
       name: s.subjectName,
-      strip: paperStrip(s.paper, paperFacts?.facts ?? []),
       chapters: s.chapters.map((c) => {
         const lines = chapterWeightLines(c.weight);
         return {
@@ -116,7 +107,6 @@ export default async function PyqsExamPage(props: Params) {
           href: c.href,
           marks: lines?.marks ?? null,
           questions: lines?.questions ?? null,
-          pct: c.weight && top > 0 ? Math.max(3, Math.round((c.weight.marksPerPaper / top) * 100)) : null,
         };
       }),
     };
@@ -136,7 +126,6 @@ export default async function PyqsExamPage(props: Params) {
   const total = rows.reduce((n, r) => n + r.questionCount, 0);
   const years = practice ? null : yearsOf(rows);
   const byMarks = subjects.some((s) => s.orderedBy === "marks");
-  const hasPapers = (paperFacts?.paperCount ?? 0) > 0;
 
   return (
     <GuideShell
@@ -153,13 +142,15 @@ export default async function PyqsExamPage(props: Params) {
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
         {practice ? `${exam.displayName} questions by chapter` : `${exam.displayName} PYQs, chapter-wise`}
       </h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
-        {total.toLocaleString("en-IN")} {practice ? "questions" : "previous year questions"}
-        {years ? ` from ${years}` : ""} in {rows.length} chapters, with answers and worked solutions.{" "}
-        {byMarks
-          ? "Chapters are in order of the marks they carry in a real paper, so the top of each list is where your time pays most."
-          : "Chapters are in order of how many questions each has."}
-      </p>
+      <KnowMore className="mt-2 max-w-2xl">
+        <p>
+          {total.toLocaleString("en-IN")} {practice ? "questions" : "previous year questions"}
+          {years ? ` from ${years}` : ""} in {rows.length} chapters, with answers and worked solutions.{" "}
+          {byMarks
+            ? "Chapters are in order of the marks they carry in a real paper, so the top of each list is where your time pays most."
+            : "Chapters are in order of how many questions each has."}
+        </p>
+      </KnowMore>
 
       <div className="mt-6">
         <PyqsForYou examSlug={examSlug} examId={examId} kind={practice ? "practice" : "pyq"} chapters={forYouChapters} />
@@ -168,8 +159,6 @@ export default async function PyqsExamPage(props: Params) {
           examId={examId}
           kind={practice ? "practice" : "pyq"}
           noun={practice ? "questions" : "PYQs"}
-          pastPapersHref={hasPapers ? mockTypeHref(examSlug, "past-papers") : null}
-          notesHref={exam.notesPath}
           subjects={tabSubjects}
         />
       </div>

@@ -74,6 +74,7 @@ export default function JeeMainsChemistryTraps() {
         description="The mistakes that cost marks on JEE Mains Chemistry — the blank MCQ, the blind numeric guess, the count from a list, the swapped reagent, the sign convention — each with the check that avoids it."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How JEE Mains Chemistry costs you marks when you know the chemistry"
         subtitle={`A right answer earns ${h.marksPerCorrect} and a wrong one loses ${h.penaltyPerWrong}, on multiple-choice and numeric questions alike, on a clock shared with two other subjects. So the first traps below are about the paper, not the chemistry. The rest are the slips that produce the wrong options JEE reuses from shift to shift.`}

@@ -63,6 +63,7 @@ export default async function Trends() {
         description="Year-by-year principle drift in NDA Maths across 19 papers. Modulus tripled in 2023 and stayed elevated. Vieta plunged 2025–26. Cube roots of unity spiked 2023–24. Practice recent papers first."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="The bank's principle distribution drifts year over year. A 10-year window shows the real inflections; the most recent papers are the more accurate forecast of the next one."

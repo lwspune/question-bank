@@ -94,6 +94,7 @@ export default async function JeeMainsChemistryLanding() {
         description={DESCRIPTION}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="JEE Mains Chemistry Guide"
         title="How JEE Mains Chemistry actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of every JEE Mains shift from ${OVERVIEW.firstYear} to ${OVERVIEW.lastYear}. ${PAPER.questions} Chemistry questions, +${PAPER.marksPerCorrect} for a right answer and −${PAPER.penaltyPerWrong} for a wrong one, on one clock shared with Physics and Maths. We sorted every chapter by the kind of work its questions ask for, and wrote ${PLAYBOOKS.length} chapter playbooks, a reference sheet, what moved since ${OVERVIEW.firstYear}, and the distractor traps.`}

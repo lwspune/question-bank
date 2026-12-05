@@ -78,6 +78,7 @@ export default async function Traps() {
         description="How candidates who know chemistry still lose marks. Acid-source swap, diamond-graphite property flip, scientist-discovery swap, reducing-vs-oxidising agent confusion."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the chemistry"
         subtitle="Chemistry distractors are about IDENTITY CONFUSION — which compound is which, which acid from which fruit, which oxide type is which, which is the reducing agent vs oxidising agent. Different from Physics (formula misapplication) and English (semantic near-synonyms). Each trap below is illustrated on a real PYQ where one exists."

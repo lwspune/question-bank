@@ -59,6 +59,7 @@ export default function ReportsIndexPage() {
         description={PAGE_DESCRIPTION}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trend reports"
         title="How each exam's papers changed, counted"
         subtitle={PAGE_DESCRIPTION}

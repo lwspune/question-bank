@@ -51,6 +51,7 @@ export default function FormulasPage() {
         description={`The ${FORMULA_STATS.formulas} formulas and results CDS Elementary Mathematics actually tests, grouped across ${FORMULA_STATS.chapters} chapters, each with its symbol legend.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Formulas"
         title={`The ${FORMULA_STATS.formulas} formulas CDS Maths actually tests`}
         subtitle={`One page, grouped by chapter in strategy order — cornerstone first. Each entry has the formula, what the symbols mean, and a note where a slip is common. At ${OVERVIEW.paper.minutesPerQuestion} minutes a question, a formula you have to work out in the hall costs you a question.`}

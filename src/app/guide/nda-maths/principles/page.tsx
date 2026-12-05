@@ -162,6 +162,7 @@ export default async function PrinciplesIndex() {
         description="A catalog of the principles tested in NDA Mathematics. Top cross-chapter principles get deep-dive pages backed by live DB tags; the long tail links to /browse for direct drill."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Principles"
         title={`${totalPrinciples} atoms behind every NDA Maths question`}
         subtitle={`The chapter labels in your textbook hide a smaller, sharper structure. Every question in the bank reduces to a few principles from this catalog. The top ${TOP_PRINCIPLES.length} are genuinely cross-chapter — drill these first.`}

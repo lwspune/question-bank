@@ -179,3 +179,15 @@ describe("stagesForTier", () => {
     for (const s of STAGES) expect(stagesForTier(tierOfStage(s)!)).toContain(s);
   });
 });
+
+// Owner, 2026-12-05: the class question said "Class 9–10", so a Class 4 or
+// Class 6 student (MH Scholarship, AISSEE) had no stage that named them. It
+// reads the school tier's label, the same words as the /questions picker.
+describe("the school stage's label", () => {
+  it("is the school tier's label, Class 4–10", async () => {
+    const { STAGE_LABELS } = await import("@/lib/profile/onboarding");
+    const { TIER_LABELS } = await import("@/lib/exam/examContext");
+    expect(STAGE_LABELS["class-9-10"]).toBe(TIER_LABELS.school);
+    expect(STAGE_LABELS["class-9-10"]).toBe("Class 4–10");
+  });
+});

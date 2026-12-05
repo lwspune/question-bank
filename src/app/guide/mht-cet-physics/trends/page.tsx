@@ -152,6 +152,7 @@ export default async function Trends() {
         description={`What changed across ${TOTAL_PAPERS} MHT-CET papers and ${TOTAL_Q} past-year Physics questions. Gravitation and Ray Optics halved in 2025 and stayed down in 2026; Units and Measurement entered and held. Every comparison is a per-paper rate, because paper counts differ by year.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle={`The 2025 papers weighted Physics differently, and the 26 papers of 2026 kept every change. It is invisible unless you date your practice papers: two chapters halved and one arrived. Everything below is measured across ${TOTAL_PAPERS} papers and ${TOTAL_Q} questions from ${YEARS[0]} to ${YEARS[YEARS.length - 1]}.`}

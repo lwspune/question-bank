@@ -111,6 +111,7 @@ export default async function GuideIndex() {
       />
 
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy guides"
         title="Strategy guides, built by counting the papers"
         subtitle={PAGE_LEDE}

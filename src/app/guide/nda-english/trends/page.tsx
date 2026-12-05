@@ -66,6 +66,7 @@ export default async function Trends() {
         description="Year-by-year chapter drift in NDA English across 19 papers. Grammar exploded post-2024. Spotting Errors went silent 2024–25. Cloze returned in 2024 after a 6-year gap."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="The chapter mix has shifted dramatically over the 10-year window. Grammar exploded, Spotting Errors went quiet, Cloze returned after a 6-year gap. If you only practiced one cohort of papers, you have a blind spot."
