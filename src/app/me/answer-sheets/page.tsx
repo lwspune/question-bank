@@ -38,7 +38,7 @@ export default async function AnswerSheetsPage() {
             <p className="flex items-start gap-2">
               <PenLine className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
               Pick a past paper, write it on paper with the clock running, then upload your answers from the paper&apos;s
-              page. Checking is free while we launch, one sheet a day.
+              page. Every question comes back marked within 48 hours.
             </p>
             <Link
               href="/question-papers"

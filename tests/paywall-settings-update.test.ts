@@ -24,6 +24,7 @@ const REST = {
   brandWatermark: true,
   brandSiteUrl: true,
   brandNameLine: true,
+  answerCheckPricePaise: 9900,
 };
 const off = { freeMockLimit: null, countsFrom: null, ...REST };
 const on = { freeMockLimit: 3, countsFrom: "2026-09-20T00:00:00.000Z", ...REST };
@@ -88,6 +89,7 @@ describe("nextPaywallSettings: the premium limits", () => {
     brandWatermark: true,
     brandSiteUrl: true,
     brandNameLine: true,
+    answerCheckPricePaise: 9900,
   };
 
   it("defaults to the mock limit when `which` is absent (the old form)", () => {

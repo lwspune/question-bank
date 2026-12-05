@@ -31,6 +31,7 @@ const SETTINGS_COLUMNS = {
   brand_watermark: "brandWatermark",
   brand_site_url: "brandSiteUrl",
   brand_name_line: "brandNameLine",
+  answer_check_price_paise: "answerCheckPricePaise",
 } as const satisfies Record<string, keyof PaywallSettings>;
 
 type SettingsColumn = keyof typeof SETTINGS_COLUMNS;
@@ -133,6 +134,16 @@ export async function savePaywallSettings(
     .eq("id", true);
   if (error) return { kind: "error", message: error.message };
   return { kind: "ok", settings: decided.next };
+}
+
+/** The price of checking one answer sheet (migration 0317), in paise. */
+export async function saveAnswerCheckPrice(paise: number): Promise<{ kind: "ok"; settings: PaywallSettings } | Err> {
+  const { error } = await createSupabaseAdminClient()
+    .from("paywall_settings")
+    .update({ answer_check_price_paise: paise, updated_at: new Date().toISOString() })
+    .eq("id", true);
+  if (error) return { kind: "error", message: error.message };
+  return readPaywallSettings();
 }
 
 /** The three download-branding switches (migration 0138), saved together. */

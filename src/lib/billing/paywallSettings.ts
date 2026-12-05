@@ -37,6 +37,8 @@ export type PaywallSettings = {
   brandWatermark: boolean;
   brandSiteUrl: boolean;
   brandNameLine: boolean;
+  /** The price of checking one answer sheet, in paise (migration 0317). Not a limit: always set. */
+  answerCheckPricePaise: number;
 };
 
 export const PAYWALL_LIMITS = [
@@ -77,6 +79,7 @@ export const EMPTY_PAYWALL_SETTINGS: PaywallSettings = {
   brandWatermark: true,
   brandSiteUrl: true,
   brandNameLine: true,
+  answerCheckPricePaise: 9900,
 };
 
 /** The number field and, for a lifetime count, its date field. */

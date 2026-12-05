@@ -31,7 +31,7 @@ export default async function RefundsPage() {
   return (
     <LegalPage
       title="Refund & Cancellation Policy"
-      updated="17 November 2026"
+      updated="4 December 2026"
       intro={
         <>
           This policy covers {passes}. Each is a one-time payment. If a pass is not right for
@@ -58,6 +58,15 @@ export default async function RefundsPage() {
       <LegalP>
         After {REFUND_DAYS} days, a payment is not refundable, except in the cases above. Access
         continues until your pass ends.
+      </LegalP>
+
+      <LegalH2>Answer-sheet checks</LegalH2>
+      <LegalP>
+        Paying to have an answer sheet checked is a one-time payment for one sheet, and is not
+        part of any pass. It is not refundable, used or not: the {REFUND_DAYS}-day refund is for
+        passes. If we cannot read your sheet, the check comes back to you and you upload it
+        again free. A duplicate payment, or one that did not give you a check, is always
+        refunded, as above.
       </LegalP>
 
       <LegalH2>How to ask</LegalH2>

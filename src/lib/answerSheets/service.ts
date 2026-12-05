@@ -7,22 +7,34 @@
  * finish checks the files really arrived before the sheet joins the grading
  * queue. One unfinished upload per student: starting again discards the old
  * one and its files.
+ *
+ * Every sheet is paid for by one check (migration 0317): the student's first
+ * is free, every other one is bought (lib/answerSheets/credits.ts). Start puts
+ * a check on the upload; the database refuses to queue a sheet without one.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { getExamBySlug } from "@/lib/exam/examContext";
+import { getExamBySlug, hasQuestionPapers } from "@/lib/exam/examContext";
 import { istDayKey } from "@/lib/email/dueNudge";
 import { ANSWER_SHEETS_BUCKET, markedPagePath, reportPdfPath, scanPath, type StartRequest } from "./upload";
+import { readCheckState } from "./credits";
+import { canSendWithoutPaying } from "./checkState";
 
 export type PublishedPaperRef = { id: string; title: string };
 
-/** A published board paper by its exam's URL slug and its own slug, or null. */
+/**
+ * A published board paper by its exam's URL slug and its own slug, or null.
+ * Every exam with /question-papers pages takes answer sheets: until
+ * 2026-12-04 this asked for a textbook board only, so UP Board's paper pages
+ * showed the upload box and then refused the upload.
+ */
 export async function findPublishedPaper(
   admin: SupabaseClient,
   examSlug: string,
   paperSlug: string
 ): Promise<PublishedPaperRef | null> {
   const exam = getExamBySlug(examSlug);
-  if (!exam?.boardExam) return null;
+  if (!hasQuestionPapers(exam)) return null;
+  if (!exam) return null;
   const { data: ex, error: exErr } = await admin.from("exams").select("id").eq("name", exam.examName).maybeSingle();
   if (exErr) throw new Error(`answer sheet exam: ${exErr.message}`);
   if (!ex) return null;
@@ -37,18 +49,6 @@ export async function findPublishedPaper(
   return data ? { id: data.id as string, title: data.title as string } : null;
 }
 
-/** Has this student already sent a sheet today (IST)? A rejected one does not count. */
-export async function submittedToday(admin: SupabaseClient, userId: string, now = new Date()): Promise<boolean> {
-  const { count, error } = await admin
-    .from("answer_submissions")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .eq("ist_day", istDayKey(now))
-    .in("status", ["submitted", "graded"]);
-  if (error) throw new Error(`answer sheets today: ${error.message}`);
-  return (count ?? 0) > 0;
-}
-
 async function removeFolder(admin: SupabaseClient, folder: string): Promise<void> {
   const { data } = await admin.storage.from(ANSWER_SHEETS_BUCKET).list(folder, { limit: 100 });
   const paths = (data ?? []).map((f) => `${folder}/${f.name}`);
@@ -56,8 +56,9 @@ async function removeFolder(admin: SupabaseClient, folder: string): Promise<void
 }
 
 export type StartOutcome =
-  | { kind: "ok"; submissionId: string; uploads: { path: string; token: string }[] }
-  | { kind: "limit" };
+  | { kind: "ok"; submissionId: string; uploads: { path: string; token: string }[]; paidWith: "free" | "paid" }
+  /** No free check left and none bought: the box sells one first. */
+  | { kind: "needs-payment" };
 
 /** The paper is resolved by the caller (findPublishedPaper); `files` come from validateStartRequest. */
 export async function startSubmission(
@@ -66,7 +67,8 @@ export async function startSubmission(
   paperId: string,
   files: StartRequest["files"]
 ): Promise<StartOutcome> {
-  if (await submittedToday(admin, userId)) return { kind: "limit" };
+  // An unfinished upload's check counts here: discarding it below gives it back.
+  if (!canSendWithoutPaying(await readCheckState(admin, userId))) return { kind: "needs-payment" };
 
   const { data: stale, error: staleErr } = await admin
     .from("answer_submissions")
@@ -92,6 +94,17 @@ export async function startSubmission(
   if (error) throw new Error(`answer sheet insert: ${error.message}`);
   const submissionId = row!.id as string;
 
+  // The database picks the check: the free one first, else the oldest ready one.
+  const { data: claimed, error: claimErr } = await admin.rpc("answer_check_claim", {
+    p_user: userId,
+    p_submission: submissionId,
+  });
+  if (claimErr || (claimed !== "free" && claimed !== "paid")) {
+    await admin.from("answer_submissions").delete().eq("id", submissionId);
+    if (claimErr) throw new Error(`answer sheet check: ${claimErr.message}`);
+    return { kind: "needs-payment" };
+  }
+
   const uploads: { path: string; token: string }[] = [];
   for (let i = 0; i < files.length; i++) {
     const path = scanPath(userId, submissionId, i, files[i].ext);
@@ -99,10 +112,11 @@ export async function startSubmission(
     if (signErr || !data) throw new Error(`answer sheet upload link: ${signErr?.message ?? "no link"}`);
     uploads.push({ path: data.path, token: data.token });
   }
-  return { kind: "ok", submissionId, uploads };
+  return { kind: "ok", submissionId, uploads, paidWith: claimed };
 }
 
-export type FinishOutcome = "ok" | "not-found" | "missing-files" | "limit";
+/** no-check: the check paying for it was refunded meanwhile (the database refuses, QB402). */
+export type FinishOutcome = "ok" | "not-found" | "missing-files" | "no-check";
 
 /** The files are up: check them and put the sheet in the grading queue. */
 export async function finishSubmission(admin: SupabaseClient, userId: string, submissionId: string): Promise<FinishOutcome> {
@@ -126,7 +140,7 @@ export async function finishSubmission(admin: SupabaseClient, userId: string, su
     .update({ status: "submitted", submitted_at: new Date().toISOString(), ist_day: istDayKey(new Date()) })
     .eq("id", submissionId)
     .eq("status", "uploading");
-  if (upErr?.code === "23505") return "limit";
+  if (upErr?.code === "QB402") return "no-check";
   if (upErr) throw new Error(`answer sheet submit: ${upErr.message}`);
   return "ok";
 }

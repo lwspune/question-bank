@@ -48,7 +48,7 @@ describe("buildGradingQueueEmail", () => {
 });
 
 describe("buildAnswerRejectedEmail", () => {
-  it("gives the reason, says the free day was not used, and links back to the paper", () => {
+  it("gives the reason, says sending it again is free, and links back to the paper", () => {
     const e = buildAnswerRejectedEmail({
       name: "",
       paperTitle: "Maths 2024",
@@ -57,7 +57,8 @@ describe("buildAnswerRejectedEmail", () => {
     });
     expect(e.subject).toMatch(/could not check/i);
     expect(e.text).toContain("Pages 3 to 6 are too dark to read.");
-    expect(e.text).toMatch(/did not use up/);
+    expect(e.text).toMatch(/send it again free/i);
+    expect(e.text).not.toMatch(/for the day/);
     expect(e.text).toContain("/question-papers/cbse-12/mathematics/2024-65-1");
   });
 });

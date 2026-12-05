@@ -7,8 +7,9 @@ import {
   upsertPlan,
   setPlanActive,
   readPaywallSettings,
-  savePaywallSettings, saveBrandingSettings,
+  savePaywallSettings, saveBrandingSettings, saveAnswerCheckPrice,
 } from "@/lib/billing/admin";
+import { parseAnswerCheckPrice } from "@/lib/answerSheets/checkout";
 import type { PlanInput } from "@/lib/billing/plans";
 import { isPaywallLimit } from "@/lib/billing/paywallSettings";
 import { parseBrandingSwitches } from "@/lib/export/branding";
@@ -20,7 +21,8 @@ type Body =
   | { action: "upsert"; plan: PlanInput & { active: boolean } }
   | { action: "setActive"; id: string; active: boolean }
   | { action: "saveSettings"; which?: string; enabled: boolean; limit: number }
-  | { action: "saveBranding"; watermark: boolean; siteUrl: boolean; nameLine: boolean };
+  | { action: "saveBranding"; watermark: boolean; siteUrl: boolean; nameLine: boolean }
+  | { action: "saveAnswerCheckPrice"; rupees: number };
 
 /** Every public page that renders a price or the free-mock number. */
 const PAGES_QUOTING_PLANS = ["/pricing", "/terms", "/refunds"];
@@ -78,6 +80,15 @@ export async function POST(request: NextRequest) {
         const parsed = parseBrandingSwitches(body);
         if (!parsed.ok) return bad(parsed.message);
         const result = await saveBrandingSettings(parsed.parts);
+        if (result.kind === "error") return err500(result.message);
+        return NextResponse.json({ ok: true, settings: result.settings });
+      }
+      case "saveAnswerCheckPrice": {
+        // Checking one answer sheet (migration 0317). Read per order and per
+        // upload box, so the next checkout charges it; no cached page quotes it.
+        const parsed = parseAnswerCheckPrice(body.rupees);
+        if (!parsed.ok) return bad(parsed.message);
+        const result = await saveAnswerCheckPrice(parsed.paise);
         if (result.kind === "error") return err500(result.message);
         return NextResponse.json({ ok: true, settings: result.settings });
       }

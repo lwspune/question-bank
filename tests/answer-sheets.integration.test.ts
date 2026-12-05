@@ -4,7 +4,7 @@
  * The grade checker (lib/answerSheets/grade.ts) runs first, but a grade
  * reaches a student's report, so the database must refuse an impossible one
  * whatever writes it: marks above a question's maximum, a total above the
- * paper's, a second free submission on one day. A student reads only their
+ * paper's. A student reads only their
  * own sheets and grades, and can question a grade but never answer it.
  *
  * Migration 0175 adds a cause to every question that lost marks, and the marks
@@ -117,6 +117,7 @@ describe.skipIf(!HAS_ENV)("answer sheets (migration 0153)", () => {
 
   afterAll(async () => {
     for (const s of students) {
+      await admin.from("answer_check_credits").delete().eq("user_id", s.id);
       await admin.from("answer_submissions").delete().eq("user_id", s.id);
       await admin.auth.admin.deleteUser(s.id);
     }
@@ -139,18 +140,13 @@ describe.skipIf(!HAS_ENV)("answer sheets (migration 0153)", () => {
     await admin.from("answer_submissions").delete().eq("id", id);
   });
 
-  it("allows one free submission a day, and a rejected one does not use it up", async () => {
+  it("no longer limits sheets to one a day: a check pays for each (migration 0317)", async () => {
     const [a] = students;
-    const first = await submitted(a.id);
+    await submitted(a.id);
     const again = await admin
       .from("answer_submissions")
       .insert(submission(a.id, { status: "submitted", submitted_at: new Date().toISOString() }));
-    expect(again.error?.code).toBe("23505");
-
-    const { error: rejErr } = await admin.rpc("answer_submission_reject", { p_submission: first, p_reason: "Photos too dark to read." });
-    expect(rejErr).toBeNull();
-    const second = await submitted(a.id);
-    expect(second).toBeTruthy();
+    expect(again.error).toBeNull();
     await admin.from("answer_submissions").delete().eq("user_id", a.id);
   });
 
@@ -335,10 +331,11 @@ describe.skipIf(!HAS_ENV)("answer sheets (migration 0153)", () => {
     const { data: listed } = await a.client.storage.from("answer-sheets").list(`${a.id}/${started.submissionId}`);
     expect(listed ?? []).toHaveLength(0);
 
-    // The day is used: a second start is refused.
-    expect((await startSubmission(admin, a.id, paperId, files)).kind).toBe("limit");
+    // The free check is used: a second start asks for a payment (migration 0317).
+    expect((await startSubmission(admin, a.id, paperId, files)).kind).toBe("needs-payment");
 
     await admin.storage.from("answer-sheets").remove(started.uploads.map((u) => u.path));
+    await admin.from("answer_check_credits").delete().eq("user_id", a.id);
     await admin.from("answer_submissions").delete().eq("user_id", a.id);
   });
 
@@ -359,6 +356,7 @@ describe.skipIf(!HAS_ENV)("answer sheets (migration 0153)", () => {
     expect(old).toHaveLength(0);
     const { data: oldFiles } = await admin.storage.from("answer-sheets").list(`${b.id}/${first.submissionId}`);
     expect(oldFiles ?? []).toHaveLength(0);
+    await admin.from("answer_check_credits").delete().eq("user_id", b.id);
     await admin.from("answer_submissions").delete().eq("user_id", b.id);
   });
 

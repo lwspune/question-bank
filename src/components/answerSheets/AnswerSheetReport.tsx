@@ -82,7 +82,7 @@ export default function AnswerSheetReport({
           <p className="mt-1 text-muted-foreground">{report.rejectedReason}</p>
           {self && (
             <p className="mt-2 text-muted-foreground">
-              It did not use up your free sheet for the day.{" "}
+              The check it used comes back to you, so you can send it again free.{" "}
               {report.paper?.href && (
                 <Link href={report.paper.href} className="font-medium text-brand-accent hover:underline">
                   Send it again from the paper&apos;s page

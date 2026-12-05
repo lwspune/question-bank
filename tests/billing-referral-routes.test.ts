@@ -40,6 +40,10 @@ vi.mock("@/lib/ebooks/grant", () => ({
   grantEbookPurchase: vi.fn(async () => ({ kind: "ok" })),
   revokeEbookPurchase: vi.fn(async () => ({ kind: "ok", revoked: 0 })),
 }));
+vi.mock("@/lib/answerSheets/credits", () => ({
+  grantAnswerCheck: vi.fn(async () => ({ kind: "ok" })),
+  revokeAnswerCheck: vi.fn(async () => ({ kind: "ok", revoked: 0 })),
+}));
 vi.mock("@/lib/referrals/service", () => ({
   readReferralDiscount: vi.fn(async () => 0),
   completeReferral: vi.fn(async () => "rewarded"),

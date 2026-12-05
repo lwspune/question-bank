@@ -18,6 +18,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { fetchOrder, listPayments } from "./razorpay";
 import { buildStrandedEmail, decidePaidOrder, strandedPayments, type StrandedOutcome } from "./reconcile";
 import { applyPaidOrder } from "./applyPaidOrder";
+import { isGrantDecision } from "./webhook";
 import {
   decidePaddleTransaction,
   isPaddleConfigured,
@@ -62,19 +63,23 @@ export type PaymentCheckResult = {
   failed: boolean;
 };
 
-/** Every payment id among `ids` that a pass or an ebook row already carries. */
+/** Every payment id among `ids` that a pass, an ebook or an answer-sheet check row already carries. */
 async function readGrantedRefs(admin: SupabaseClient, ids: string[]): Promise<Set<string>> {
-  const [passes, books] = await Promise.all([
+  const [passes, books, checks] = await Promise.all([
     readInChunks<{ provider_ref: string | null }>(ids, (part, from, to) =>
       admin.from("entitlements").select("provider_ref").in("provider_ref", part).order("id").range(from, to)
     ),
     readInChunks<{ payment_id: string | null }>(ids, (part, from, to) =>
       admin.from("ebook_purchases").select("payment_id").in("payment_id", part).order("id").range(from, to)
     ),
+    readInChunks<{ payment_id: string | null }>(ids, (part, from, to) =>
+      admin.from("answer_check_credits").select("payment_id").in("payment_id", part).order("id").range(from, to)
+    ),
   ]);
   const granted = new Set<string>();
   for (const r of passes) if (r.provider_ref) granted.add(r.provider_ref);
   for (const r of books) if (r.payment_id) granted.add(r.payment_id);
+  for (const r of checks) if (r.payment_id) granted.add(r.payment_id);
   return granted;
 }
 
@@ -116,12 +121,16 @@ export async function runPaymentCheck(opts: PaymentCheckOptions): Promise<Paymen
       continue;
     }
     const decision = decidePaidOrder(fetched.order, p.id);
-    if (decision.action !== "grant" && decision.action !== "grant_ebook") {
+    if (!isGrantDecision(decision)) {
       outcomes.push({ ...base, result: "skipped", detail: decision.action === "skip" ? decision.reason : decision.action });
       continue;
     }
     const what =
-      decision.action === "grant" ? `${decision.grant.planId} (${decision.grant.scope})` : `ebook ${decision.grant.ebookSlug}`;
+      decision.action === "grant"
+        ? `${decision.grant.planId} (${decision.grant.scope})`
+        : decision.action === "grant_ebook"
+          ? `ebook ${decision.grant.ebookSlug}`
+          : "answer-sheet check";
     if (!apply) {
       outcomes.push({ ...base, what, result: "granted", detail: "dry run: would grant" });
       continue;
