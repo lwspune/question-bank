@@ -21,6 +21,8 @@ import { buildWhatsappHref, type ShareChannel } from "@/lib/mocks/share";
 import { useFixPoints } from "@/components/billing/useFixPoints";
 import InfoRowPanel from "@/components/home/InfoRowPanel";
 import { CREATOR_CARD_TITLE, referralOfferLine, referralPanelSubtitle } from "@/lib/referrals/referral";
+import type { CreatorVideosBlock } from "@/lib/creators/apply";
+import CreatorVideos from "./CreatorVideos";
 
 type Card = {
   code: string | null;
@@ -31,6 +33,8 @@ type Card = {
   creator?: boolean;
   offer?: string;
   subtitle?: string;
+  /** A creator's videos toward the free Practice Pass (0319). */
+  videos?: CreatorVideosBlock;
 };
 
 async function readCard(): Promise<Card | null> {
@@ -203,6 +207,7 @@ export default function InviteFriendCard() {
           {making ? "Making your link…" : "Get my invite link"}
         </Button>
       )}
+      {card.creator && card.videos && <CreatorVideos initial={card.videos} />}
     </InfoRowPanel>
   );
 }

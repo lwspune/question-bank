@@ -43,6 +43,7 @@ import {
   Trophy,
   Upload,
   Users,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 
@@ -54,6 +55,8 @@ export type HubContext = {
   openReports: number;
   openConceptReports: number;
   sheetsWaiting: number;
+  /** Creator applications plus creator videos waiting for a check (0319). */
+  creatorsWaiting: number;
 };
 
 export type HubCard = {
@@ -109,6 +112,12 @@ export const HUB_SECTIONS: readonly HubSection[] = [
           ? `${c.sheetsWaiting} answer ${plural(c.sheetsWaiting, "sheet", "sheets")} waiting to be checked.`
           : "Board papers students sent for checking. Nothing waiting.",
         { badge: (c) => c.sheetsWaiting },
+      ),
+      card("/dashboard/creators", Video, "superadmin", "Creators", (c) =>
+        c.creatorsWaiting > 0
+          ? `${c.creatorsWaiting} creator ${plural(c.creatorsWaiting, "application or video", "applications or videos")} waiting for you.`
+          : "Student creators: sign-ups, sales, what is owed, and their videos. Nothing waiting.",
+        { badge: (c) => c.creatorsWaiting },
       ),
     ],
   },

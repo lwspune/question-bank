@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 import MeHeader, { type MeTab } from "@/components/me/MeHeader";
 import { VaultPointsCard } from "@/components/billing/useFixPoints";
 import InviteFriendCard from "@/components/referrals/InviteFriendCard";
+import CreatorJoinCard from "@/components/referrals/CreatorJoinCard";
 
 /**
  * The body of /me, shared by the student's own /me and the staff view of a
@@ -165,6 +166,13 @@ export default function MeView({
       {/* Invite a friend (referrals, 0249): their link, made on tap, and what
           it has earned. Read for the signed-in viewer, so not in the staff view. */}
       {staff ? <HiddenNote>Here they get their invite link and see the friends it brought.</HiddenNote> : <InviteFriendCard />}
+
+      {/* Join the creator program (0319): graduates only, the API decides. */}
+      {staff ? (
+        <HiddenNote>A graduate who is not a creator yet sees the ask to join the creator program here.</HiddenNote>
+      ) : (
+        <CreatorJoinCard />
+      )}
 
       {/* The highest-value chapters not started (2026-11-09). */}
       <StartNext chapters={data.startNext ?? []} from={staff ? undefined : "home"} />
