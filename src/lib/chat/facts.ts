@@ -94,7 +94,7 @@ export type ChatPlanFact = {
 };
 
 const TIER_PROSE: Record<ChatExamFact["tier"], string> = {
-  school: "school stage (Class 9-10)",
+  school: "school stage (Class 4-10)",
   senior: "senior stage (Class 11-12 & droppers)",
   graduate: "graduate stage",
 };
