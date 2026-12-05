@@ -46,8 +46,11 @@ export function writeEditing(p: EditingPaper | null): void {
 export default function TeacherPaperPill({
   access,
   isTeacher,
+  raised = false,
 }: {
   access: TeacherDownloadAccess;
+  /** Sit above the chat bar on the builder page (Phase 3). */
+  raised?: boolean;
   /** Signed in with a teacher account (saving needs one). */
   isTeacher: boolean;
 }) {
@@ -106,7 +109,8 @@ export default function TeacherPaperPill({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Your paper: ${n} question${n === 1 ? "" : "s"}. Open to save or download.`}
-        className="fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none"
+        style={raised ? { bottom: "calc(var(--teacher-chat-dock, 0px) + 0.75rem)" } : undefined}
+        className={`fixed ${raised ? "" : "bottom-4"} left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none`}
       >
         <FileText className="h-4 w-4" aria-hidden />
         {editing ? `${editing.title}: ` : "Your paper: "}
