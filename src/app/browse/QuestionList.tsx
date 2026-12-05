@@ -30,6 +30,10 @@ type Props = {
   /** Per-question principle + concept tags for the backlink chip row.
    *  Questions absent from the map have no DB-backed tags. */
   resourceTags?: Map<string, ResourceTags>;
+  /** The teacher site: no guide/notes chips (they lead to www), so none are resolved. */
+  teacherSite?: boolean;
+  /** No add-to-paper tick on each card (a saved paper's own page). */
+  hideCart?: boolean;
 };
 
 /**
@@ -44,7 +48,7 @@ export default function QuestionList({ questions, resourceTags, ...rest }: Props
   return (
     <QuestionListView
       questions={questions}
-      resourcesById={resolveResourcesById(questions, resourceTags)}
+      resourcesById={rest.teacherSite ? undefined : resolveResourcesById(questions, resourceTags)}
       {...rest}
     />
   );

@@ -86,8 +86,9 @@ export default function QuestionCard({
   surface = "bank",
   defaultExpanded = false,
   paperHref,
-  pageHref,
+  pageHref: pageHrefProp,
   mark = null,
+  teacherSite = false,
 }: {
   question: QuestionRow;
   index: number;
@@ -135,7 +136,15 @@ export default function QuestionCard({
   /** The viewer's own last answer here (a PYQs chapter page, 2026-12-04):
    *  right or wrong with the option picked, or only seen. Read after load. */
   mark?: CardMark | null;
+  /**
+   * On the teacher site (createquestionpaper.pyqvault.com): the card is a
+   * question to pick for a paper. No bookmark, Ask V, notes chips or links to
+   * www's pages, and answers open without the students' daily meter, recording
+   * nothing as a student's practice.
+   */
+  teacherSite?: boolean;
 }) {
+  const pageHref = teacherSite ? undefined : pageHrefProp;
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [showSolution, setShowSolution] = useState(false);
   // Click-to-reveal: every viewer (including admin) picks an option to
@@ -156,7 +165,7 @@ export default function QuestionCard({
   const isOpenFormat = isSubjective || isNumeric;
   // Where a written answer's Understood / Review later is recorded: the bank
   // lists and the board readers, never the question of the day or a guide.
-  const selfMarkSurface = surface === "bank" || surface === "board" ? surface : null;
+  const selfMarkSurface = !teacherSite && (surface === "bank" || surface === "board") ? surface : null;
   const cart = useCart();
   const inCart = !hideCart && cart.has(question.id);
 
@@ -165,7 +174,11 @@ export default function QuestionCard({
   // Projection view-model for the classroom overlay.
   const presentable = useMemo(() => fromQuestionRow(question), [question]);
   // Card-level: a reveal elsewhere on the page does not redraw this card.
-  const meter = useCardRevealMeter(surface, question.exam.name, question.id);
+  const studentMeter = useCardRevealMeter(surface, question.exam.name, question.id);
+  const meter = useMemo(
+    () => (teacherSite ? { ...studentMeter, locked: false, attemptReveal: async () => true } : studentMeter),
+    [teacherSite, studentMeter]
+  );
   const mobilePrompt = useMobilePrompt();
   const [revealBlocked, setRevealBlocked] = useState(false);
   // Re-keys the prompt on every refused tap so it visibly replays.
@@ -194,7 +207,7 @@ export default function QuestionCard({
       setRevealBlocked(false);
       // Engagement signal for the soft mobile prompt (no-op unless signed-in
       // without a mobile; fires only once, at the reveal threshold).
-      mobilePrompt.notifyReveal();
+      if (!teacherSite) mobilePrompt.notifyReveal();
       return true;
     }
     setRevealBlocked(true);
@@ -423,7 +436,7 @@ export default function QuestionCard({
             </button>
           )}
           <PresentButton question={presentable} order={index} surface={surface} />
-          <BookmarkButton questionId={question.id} />
+          {!teacherSite && <BookmarkButton questionId={question.id} />}
           {!hideCart && <CartToggle questionId={question.id} />}
         </div>
 
@@ -811,7 +824,7 @@ export default function QuestionCard({
                       {showSolution ? <ChevronUp className="h-4 w-4" aria-hidden /> : <ChevronDown className="h-4 w-4" aria-hidden />}
                     </button>
                   ))}
-                <AskVButton questionId={question.id} chose={picked} />
+                {!teacherSite && <AskVButton questionId={question.id} chose={picked} />}
                 {pageHref && (
                   /* Quiet: a chapter page holds 50 cards, and a preloaded question page is a live render. */
                   <QuietLink

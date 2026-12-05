@@ -41,3 +41,8 @@ export function removeFromCart(cart: CartState, id: string): CartState {
 export function isInCart(cart: CartState, id: string): boolean {
   return cart.includes(id);
 }
+
+/** A whole new cart (the teacher site opening a saved paper): order kept, repeats dropped, capped. */
+export function replaceCart(ids: readonly string[]): CartState {
+  return Array.from(new Set(ids)).slice(0, CART_LIMIT);
+}

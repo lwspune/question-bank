@@ -11,6 +11,7 @@ import {
   addToCart,
   removeFromCart,
   isInCart,
+  replaceCart,
 } from "@/lib/cart/storage";
 
 const A = "11111111-1111-1111-1111-111111111111";
@@ -89,5 +90,14 @@ describe("isInCart", () => {
     expect(isInCart([A, B], A)).toBe(true);
     expect(isInCart([A, B], C)).toBe(false);
     expect(isInCart([], A)).toBe(false);
+  });
+});
+
+describe("replaceCart (the teacher site loads a saved paper)", () => {
+  it("keeps the given order, drops repeats and stops at the limit", () => {
+    expect(replaceCart(["b", "a", "b", "c"])).toEqual(["b", "a", "c"]);
+    const many = Array.from({ length: CART_LIMIT + 5 }, (_, i) => `q${i}`);
+    expect(replaceCart(many)).toHaveLength(CART_LIMIT);
+    expect(replaceCart([])).toEqual([]);
   });
 });
