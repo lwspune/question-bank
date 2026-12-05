@@ -13,7 +13,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const TESTS = path.resolve(__dirname);
-const SKIP = new Set(["helpers/runIdRegistry.ts", "test-fixtures-use-run-id.test.ts"]);
+// helpers/fixture.ts: mustCreateUser only passes on the email its CALLER names,
+// and every caller is scanned below as a fixture writer. fixture-create-user:
+// calls it against a FAKE admin, so nothing reaches a database.
+const SKIP = new Set([
+  "helpers/runIdRegistry.ts",
+  "helpers/fixture.ts",
+  "fixture-create-user.test.ts",
+  "test-fixtures-use-run-id.test.ts",
+]);
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -36,7 +44,7 @@ const files = walk(TESTS)
 
 /** Does the file write fixtures that the teardown sweeps by name? */
 function writesNamedFixtures(src: string): boolean {
-  return /\bcreateUser\(/.test(src) || /from\(\s*["']organizations["']\s*\)\s*\.insert/.test(src);
+  return /\b(?:createUser|mustCreateUser)\(/.test(src) || /from\(\s*["']organizations["']\s*\)\s*\.insert/.test(src);
 }
 
 /** Names assigned from testRunId() in the file: `const RUN_ID = testRunId();`. */
