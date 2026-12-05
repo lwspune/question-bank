@@ -1,0 +1,127 @@
+{
+  "A2": {
+    "answer": "B",
+    "solution": "\\(2\\tan^{-1}x = \\tan^{-1}\\frac{2x}{1 - x^2}\\) for \\(|x| < 1\\). With \\(x = \\frac{1}{3}\\): \\(\\frac{2/3}{1 - 1/9} = \\frac{2/3}{8/9} = \\frac{3}{4}\\). So \\(2\\tan^{-1}\\frac{1}{3} = \\tan^{-1}\\frac{3}{4}\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A3": {
+    "answer": "C",
+    "solution": "\\(\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2}\\) for every real \\(x\\), and \\(\\cot\\frac{\\pi}{2} = 0\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A5": {
+    "answer": "C",
+    "solution": "\\(\\tan^{-1}1 = \\frac{\\pi}{4}\\), \\(\\cos^{-1}\\left(-\\frac{1}{2}\\right) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}\\), \\(\\sin^{-1}\\left(-\\frac{1}{2}\\right) = -\\frac{\\pi}{6}\\). Sum \\(= \\frac{3\\pi + 8\\pi - 2\\pi}{12} = \\frac{9\\pi}{12} = \\frac{3\\pi}{4}\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A6": {
+    "answer": "C",
+    "solution": "\\(\\frac{7\\pi}{6}\\) is outside the principal range \\([0, \\pi]\\). Since \\(\\cos\\frac{7\\pi}{6} = \\cos\\left(2\\pi - \\frac{7\\pi}{6}\\right) = \\cos\\frac{5\\pi}{6}\\) and \\(\\frac{5\\pi}{6}\\) lies in \\([0, \\pi]\\), \\(\\cos^{-1}\\left(\\cos\\frac{7\\pi}{6}\\right) = \\frac{5\\pi}{6}\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A8": {
+    "answer": "A",
+    "solution": "Let \\(\\theta = \\cos^{-1}x\\), so \\(\\cos\\theta = x\\) and \\(\\sin\\theta = \\sqrt{1 - x^2}\\) (as \\(\\theta \\in [0, \\pi]\\)). Then \\(\\tan(\\cos^{-1}x) = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{\\sqrt{1 - x^2}}{x}\\) (for \\(x \\ne 0\\)).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A10": {
+    "answer": "C",
+    "solution": "Put \\(x = \\tan\\theta\\). Then \\(\\frac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = \\cos 2\\theta\\), so \\(\\cos^{-1}(\\cos 2\\theta) = 2\\theta = 2\\tan^{-1}x\\) (for \\(0 \\le x \\le 1\\), where \\(2\\theta \\in [0, \\pi]\\)).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A14": {
+    "answer": "B",
+    "solution": "Value \\(= \\cos 15^\\circ\\cos 75^\\circ - \\sin 15^\\circ\\sin 75^\\circ = \\cos(15^\\circ + 75^\\circ) = \\cos 90^\\circ = 0\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A16": {
+    "answer": "C",
+    "solution": "For (mutually) independent events the probability of all three happening is the product of their probabilities: \\(P(A \\cap B \\cap C) = P(A)P(B)P(C)\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A21": {
+    "answer": "A",
+    "solution": "By the chain rule, \\(\\frac{d}{dx}e^{x - a} = e^{x - a} \\cdot \\frac{d}{dx}(x - a) = e^{x - a}\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A25": {
+    "answer": "B",
+    "solution": "\\(\\tan^{-1}t + \\cot^{-1}t = \\frac{\\pi}{2}\\) for every \\(t\\), so the function is the constant \\(\\frac{\\pi}{2}\\) and its derivative is 0.",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A26": {
+    "answer": "B",
+    "solution": "\\(\\frac{d}{dx}\\tan^{-1}x = \\frac{1}{1 + x^2}\\), so \\(\\frac{d}{dx}(2\\tan^{-1}x) = \\frac{2}{1 + x^2}\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A28": {
+    "answer": "B",
+    "solution": "The limit is a number that does not depend on \\(x\\): at \\(x \\to 0\\) it equals \\(\\frac{-a^5}{-a} = a^4\\) (and even read as \\(x \\to a\\) it would be the constant \\(5a^4\\)). The derivative of a constant is 0.",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A29": {
+    "answer": "B",
+    "solution": "Since \\(\\cot^{-1}x = \\frac{\\pi}{2} - \\tan^{-1}x\\), \\(\\frac{d}{dx}\\cot^{-1}x = -\\frac{1}{1 + x^2}\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A36": {
+    "answer": "B",
+    "solution": "\\(\\sin 3x\\cos 5x = \\frac{1}{2}[\\sin 8x + \\sin(-2x)] = \\frac{1}{2}(\\sin 8x - \\sin 2x)\\). Differentiating: \\(\\frac{1}{2}(8\\cos 8x - 2\\cos 2x) = 4\\cos 8x - \\cos 2x\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A44": {
+    "answer": "C",
+    "solution": "Put \\(\\sqrt{x} = t\\), \\(dx = 2t\\,dt\\): \\(\\int 2t\\cos t\\,dt = 2(t\\sin t + \\cos t) + k\\) (by parts). So the integral is \\(2(\\sqrt{x}\\sin\\sqrt{x} + \\cos\\sqrt{x}) + k\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A45": {
+    "answer": "A",
+    "solution": "\\(\\int e^x[f(x) + f'(x)]\\,dx = e^xf(x) + k\\). Here \\(f(x) = \\tan^{-1}x\\) and \\(f'(x) = \\frac{1}{1 + x^2}\\), so the integral is \\(e^x\\tan^{-1}x + k\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A55": {
+    "answer": "C",
+    "solution": "\\(\\cos^2 x = \\frac{1 + \\cos 2x}{2}\\): \\(\\left[\\frac{x}{2} + \\frac{\\sin 2x}{4}\\right]_0^{\\pi/2} = \\frac{\\pi}{4}\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A57": {
+    "answer": "B",
+    "solution": "\\(|\\sin x| = \\sin x\\) on \\([0, \\pi]\\) and \\(-\\sin x\\) on \\([\\pi, 2\\pi]\\). Each part gives 2, so the integral is \\(2 + 2 = 4\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A63": {
+    "answer": "C",
+    "solution": "\\(\\int x^{-1/2}\\,dx = 2\\sqrt{x}\\). So \\(\\left[2\\sqrt{x}\\right]_1^4 = 4 - 2 = 2\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A65": {
+    "answer": "A",
+    "solution": "\\(|x|\\) is even, so the integral is \\(2\\int_0^2 x\\,dx = 2 \\cdot \\frac{4}{2} = 4\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A68": {
+    "answer": "A",
+    "solution": "\\(\\frac{dy}{dx} = e^xe^y \\Rightarrow e^{-y}dy = e^x dx\\). Integrating, \\(-e^{-y} = e^x + c\\), i.e. \\(e^x + e^{-y} = k\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A79": {
+    "answer": "B",
+    "solution": "\\(\\sqrt{3^2 + 4^2 + 7^2} = \\sqrt{9 + 16 + 49} = \\sqrt{74}\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A82": {
+    "answer": "B",
+    "solution": "\\(\\vec{a} \\times \\vec{a} = \\vec{0}\\), so the dot product is 0.",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A93": {
+    "answer": "B",
+    "solution": "The planes are perpendicular when their normals are: \\(1(2) + (-4)(2) + \\lambda(3) = 0 \\Rightarrow 3\\lambda = 6 \\Rightarrow \\lambda = 2\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A97": {
+    "answer": "B",
+    "solution": "\\(1 * 2 = 1 + 8 = 9\\). Then \\(4 * 9 = 64 + 729 = 793\\).",
+    "note": "pen tick C; re-derived, B stands"
+  }
+}

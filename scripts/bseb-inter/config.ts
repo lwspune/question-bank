@@ -83,6 +83,16 @@ export const EXTRA_CHAPTERS: Partial<Record<BiSubjectKey, Record<string, string[
     "Semiconductor Electronics: Materials, Devices and Simple Circuits": ["Junction Transistor", "Logic Gates"],
     "Current Electricity": ["Meter Bridge and Potentiometer"],
   },
+  // BSEB Maths still examines the old NCERT sections the rationalised book
+  // dropped: binary operations (2026 A70, A97), the plane (A92-A95, B28),
+  // tangents (A30) and the binomial distribution (B38). Names are the old
+  // NCERT section titles; "Tangents and Normals" is UP Board's.
+  maths: {
+    "Relations and Functions": ["Binary Operations"],
+    "Three Dimensional Geometry": ["Plane", "Angle Between Two Planes", "Distance of a Point from a Plane", "Angle Between a Line and a Plane"],
+    "Application of Derivatives": ["Tangents and Normals"],
+    Probability: ["Random Variables and their Probability Distributions", "Bernoulli Trials and Binomial Distribution"],
+  },
   // BSEB Chemistry still examines the six chapters the rationalised NCERT book
   // dropped (2026 Set A opens on unit cells and packing). Chapter and subtopic
   // names are the old NCERT Class 12 titles. No "[Outdated]" mark (the CBSE 12
