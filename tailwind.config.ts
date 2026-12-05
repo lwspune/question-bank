@@ -53,6 +53,12 @@ const config: Config = {
           foreground: "hsl(var(--brand-foreground))",
           accent: "hsl(var(--brand-accent))",
         },
+        // The PYQs chapter result bar (ChapterResultBar, 2026-12-05).
+        result: {
+          right: "hsl(var(--result-right))",
+          wrong: "hsl(var(--result-wrong))",
+          seen: "hsl(var(--result-seen))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

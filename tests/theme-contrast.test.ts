@@ -103,3 +103,22 @@ describe("theme tokens follow the logo", () => {
     expect(b).toBeGreaterThan(g + 15);
   });
 });
+
+/**
+ * The PYQs chapter result bar (2026-12-05): right · wrong · seen on the
+ * --muted track. WCAG 1.4.11 asks 3:1 for each part of a graphic against
+ * what it touches. Four colours cannot all be 3:1 against each other, so
+ * ChapterResultBar separates neighbours with a gap in the track colour, and
+ * each segment must clear 3:1 against the track (and the card around it).
+ */
+describe("result bar segments clear 3:1 against the track in both modes", () => {
+  for (const mode of ["light", "dark"] as const) {
+    for (const seg of ["result-right", "result-wrong", "result-seen"]) {
+      for (const bg of ["muted", "card"]) {
+        it(`${mode}: --${seg} on --${bg}`, () => {
+          expect(contrastRatio(rgb(mode, seg), rgb(mode, bg))).toBeGreaterThanOrEqual(3);
+        });
+      }
+    }
+  }
+});

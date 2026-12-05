@@ -5,7 +5,7 @@
  * never again" shape, but the gate signal here is `onboarded_at` (set on BOTH
  * Continue and Skip) rather than a stored value.
  */
-import { isExamSlug, type ExamSlug, type ExamTier } from "@/lib/exam/examContext";
+import { isExamSlug, TIER_LABELS, type ExamSlug, type ExamTier } from "@/lib/exam/examContext";
 
 /** The self-reported stage of preparation. Closed set — mirrored by the DB
  *  CHECK on student_profiles.stage (migration 0048). */
@@ -14,7 +14,10 @@ export type Stage = (typeof STAGES)[number];
 
 /** Human labels for the stage chips (shared by /welcome + /account). */
 export const STAGE_LABELS: Record<Stage, string> = {
-  "class-9-10": "Class 9–10",
+  // The school tier's label (2026-12-05, was "Class 9–10"): the stage also
+  // covers Class 4-8 scholarship and Sainik entrances. The stored value
+  // stays `class-9-10` (migration 0048's CHECK); only the words changed.
+  "class-9-10": TIER_LABELS.school,
   "class-11": "Class 11",
   "class-12": "Class 12",
   dropper: "Repeating a year",

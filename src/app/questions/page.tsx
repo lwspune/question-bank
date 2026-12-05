@@ -15,6 +15,7 @@ import { SITE_URL } from "@/lib/brand";
 import Link from "next/link";
 import type { Metadata } from "next";
 import AppHeader from "@/components/AppHeader";
+import KnowMore from "@/components/KnowMore";
 import Footer from "@/components/Footer";
 import ExamFeedList, { type FeedListItem } from "@/components/exam/ExamFeedList";
 import {
@@ -129,15 +130,17 @@ export default async function QuestionsIndexPage() {
         <h1 className="text-3xl font-semibold tracking-tight">
           Question bank by chapter
         </h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          {totalQuestions.toLocaleString("en-IN")} questions across{" "}
-          {landings.length.toLocaleString("en-IN")} chapters, with answers and worked solutions. Pick your
-          exam to see its past questions chapter by chapter, or{" "}
-          <Link href="/browse" className="text-brand-accent hover:underline">
-            filter the whole bank
-          </Link>
-          .
-        </p>
+        <KnowMore className="mt-2 max-w-2xl">
+          <p>
+            {totalQuestions.toLocaleString("en-IN")} questions across{" "}
+            {landings.length.toLocaleString("en-IN")} chapters, with answers and worked solutions. Pick your
+            exam to see its past questions chapter by chapter, or{" "}
+            <Link href="/browse" className="text-brand-accent hover:underline">
+              filter the whole bank
+            </Link>
+            .
+          </p>
+        </KnowMore>
 
         <PyqsExamPicker exams={pickerExams} counts={counts} />
 

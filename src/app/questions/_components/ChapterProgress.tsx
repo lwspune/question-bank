@@ -1,6 +1,7 @@
 "use client";
 
 import { useMyChapterAnswers } from "@/lib/pyqs/useMyChapterAnswers";
+import ChapterResultBar, { ChapterResultLegend } from "@/components/pyqs/ChapterResultBar";
 
 /**
  * "34 of 120 done · 71% right" on a PYQs chapter page (2026-12-04), for a
@@ -8,7 +9,8 @@ import { useMyChapterAnswers } from "@/lib/pyqs/useMyChapterAnswers";
  * the answers with a pick (migration 0313's rule: a written or numeric
  * reveal has no right or wrong). Read after load (useMyChapterAnswers, shared
  * with the topics), so the page stays one cached copy; nothing shows until
- * then, and nothing for anyone else.
+ * then, and nothing for anyone else. The bar is the exam page's (right ·
+ * wrong · seen · not done, 2026-12-05), so the two pages tell the same story.
  */
 export default function ChapterProgress({
   chapterId,
@@ -24,7 +26,6 @@ export default function ChapterProgress({
   const done = Math.min(answers.length, total);
   const graded = answers.filter((a) => a.isRight !== null);
   const right = graded.filter((a) => a.isRight).length;
-  const pct = Math.min(100, Math.max(2, Math.round((done / Math.max(1, total)) * 100)));
   return (
     <div className="mt-4 rounded-lg border bg-card px-4 py-3">
       <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
@@ -34,16 +35,8 @@ export default function ChapterProgress({
           {graded.length > 0 && ` · ${Math.round((100 * right) / graded.length)}% right`}
         </span>
       </p>
-      <div
-        className="mt-2 h-2 rounded-full bg-muted"
-        role="progressbar"
-        aria-label="Questions done in this chapter"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={done}
-      >
-        <div className="h-2 rounded-full bg-brand" style={{ width: `${pct}%` }} />
-      </div>
+      <ChapterResultBar className="mt-2" count={total} answered={answers.length} graded={graded.length} right={right} />
+      <ChapterResultLegend className="mt-2" />
     </div>
   );
 }

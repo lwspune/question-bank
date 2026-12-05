@@ -10,10 +10,8 @@ import {
   buildExamSubjects,
   chapterWeightLines,
   nextChapterByMarks,
-  paperStrip,
   toExamChapterInputs,
   type ExamChapterInput,
-  type PaperStripFact,
 } from "@/lib/pyqs/examChapters";
 import {
   buildTopics,
@@ -103,13 +101,6 @@ describe("buildExamSubjects: chapters by marks a paper", () => {
       [w("b1", 360, 90, 720, "neet"), w("c1", 180, 45, 720, "neet"), w("p1", 180, 45, 720, "neet")]
     );
     expect(neet.map((s) => s.subjectName)).toEqual(["Biology", "Physics", "Chemistry"]);
-  });
-
-  it("names the paper a subject's marks mostly come from", () => {
-    const [s] = buildExamSubjects([ch("m1", "Maths", 100)], [w("m1", 24, 9.5, 300, "maths")]);
-    expect(s.paper).toEqual({ code: "maths", marks: 300 });
-    const [none] = buildExamSubjects([ch("x", "Maths", 9)], []);
-    expect(none.paper).toBeNull();
   });
 
   it("keeps each chapter's own link, a landing page or the question tool", () => {
@@ -290,35 +281,6 @@ describe("toExamChapterInputs: each chapter's link", () => {
 
   it("leaves out a chapter with no questions", () => {
     expect(toExamChapterInputs([row("empty", 0)], 15)).toEqual([]);
-  });
-});
-
-describe("paperStrip: the subject's paper, in words", () => {
-  const fact = (over: Partial<PaperStripFact> = {}): PaperStripFact => ({
-    codes: ["maths"],
-    label: "Paper I, Mathematics",
-    questions: 120,
-    marks: 300,
-    marking: { kind: "one", line: "+2.5 for a right answer, -0.83 for a wrong one (a third of its marks)" },
-    ...over,
-  });
-
-  it("names the paper with its marks, questions and marking", () => {
-    expect(paperStrip({ code: "maths", marks: 300 }, [fact()])).toEqual({
-      title: "Paper I, Mathematics",
-      line: "300 marks · 120 questions",
-      marking: "+2.5 for a right answer, -0.83 for a wrong one (a third of its marks)",
-    });
-  });
-
-  it("finds a paper printed under several codes, and leaves out a marking that varies by section", () => {
-    const strip = paperStrip({ code: "gat-old", marks: 600 }, [fact({ codes: ["gat", "gat-old"], label: "Paper II", marks: 600, questions: 150, marking: { kind: "by-section" } })]);
-    expect(strip).toEqual({ title: "Paper II", line: "600 marks · 150 questions", marking: null });
-  });
-
-  it("is nothing for a subject with no paper or a paper not found", () => {
-    expect(paperStrip(null, [fact()])).toBeNull();
-    expect(paperStrip({ code: "zzz", marks: 1 }, [fact()])).toBeNull();
   });
 });
 

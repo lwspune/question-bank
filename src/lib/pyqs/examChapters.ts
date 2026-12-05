@@ -29,8 +29,6 @@ export type ExamChapter = ExamChapterInput & {
 
 export type ExamSubject = {
   subjectName: string;
-  /** The paper most of this subject's marks come from; null with no published papers. */
-  paper: { code: string; marks: number } | null;
   orderedBy: "marks" | "count";
   chapters: ExamChapter[];
 };
@@ -73,24 +71,15 @@ export function buildExamSubjects(chapters: readonly ExamChapterInput[], weights
   const subjects: (ExamSubject & { marks: number; total: number })[] = [];
   for (const [subjectName, list] of bySubject) {
     list.sort(byWorth);
-    const marksByPaper = new Map<string, { marks: number; paperMarks: number }>();
+    // The subject's weight is its marks in the paper it carries most of.
+    const marksByPaper = new Map<string, number>();
     for (const c of list) {
       if (!c.weight) continue;
-      const have = marksByPaper.get(c.weight.paperCode) ?? { marks: 0, paperMarks: c.weight.paperMarks };
-      have.marks += c.weight.marksPerPaper;
-      marksByPaper.set(c.weight.paperCode, have);
+      marksByPaper.set(c.weight.paperCode, (marksByPaper.get(c.weight.paperCode) ?? 0) + c.weight.marksPerPaper);
     }
-    let paper: ExamSubject["paper"] = null;
-    let top = -1;
-    for (const [code, p] of marksByPaper) {
-      if (p.marks > top) {
-        top = p.marks;
-        paper = { code, marks: Math.round(p.paperMarks) };
-      }
-    }
+    const top = marksByPaper.size > 0 ? Math.max(...marksByPaper.values()) : -1;
     subjects.push({
       subjectName,
-      paper,
       orderedBy,
       chapters: list,
       marks: Math.max(0, top),
@@ -163,28 +152,4 @@ export function toExamChapterInputs(rows: readonly ExamChapterRow[], minLanding:
           ? `/questions/${r.examSlug}/${r.subjectSlug}/${r.chapterSlug}`
           : `/go/chapter/${r.examSlug}/${r.subjectSlug}/${r.chapterSlug}`,
     }));
-}
-
-/** The parts of a past paper's facts (lib/mocks/pastPapersPage PaperFact) the strip reads. */
-export type PaperStripFact = {
-  codes: string[];
-  label: string;
-  questions: number;
-  marks: number;
-  marking: { kind: "one"; line: string } | { kind: "by-section" };
-};
-
-/** "Paper I, Mathematics" · "300 marks · 120 questions" · its marking; null when the subject has no paper we can name. */
-export function paperStrip(
-  paper: ExamSubject["paper"],
-  facts: readonly PaperStripFact[]
-): { title: string; line: string; marking: string | null } | null {
-  if (!paper) return null;
-  const fact = facts.find((f) => f.codes.includes(paper.code));
-  if (!fact) return null;
-  return {
-    title: fact.label,
-    line: `${fact.marks} marks · ${fact.questions} questions`,
-    marking: fact.marking.kind === "one" ? fact.marking.line : null,
-  };
 }
