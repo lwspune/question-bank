@@ -22,7 +22,9 @@ import { hasMethodNote } from "../../src/lib/questions/methodNotes";
 import type { OptionLabel, ParsedRowPayload } from "../../src/lib/upload/validate";
 import { findLatexImbalance, findTableWithoutSeparator } from "../upsc/lib";
 import { solverVoice } from "../ras/lib";
-import { PAPER_RULES, SUBJECTS, type BiSubject, type BiSubjectKey } from "./config";
+import { upManifest } from "../../src/lib/questionPapers/upManifest";
+import type { ManifestResult } from "../../src/lib/questionPapers/manifest";
+import { EXAM_NAME_BR_12, PAPER_RULES, SUBJECTS, type BiSubject, type BiSubjectKey } from "./config";
 
 export type Label = "A" | "B" | "C" | "D";
 const LABELS: Label[] = ["A", "B", "C", "D"];
@@ -255,4 +257,24 @@ export function buildRows(p: BiPaper, subject: BiSubject): ParsedRowPayload[] {
       contentHash: contentHash(q.stem, opts.map((o) => o.text), q.answer ?? ""),
     };
   });
+}
+
+/**
+ * A committed paper as /question-papers prints it (scripts/question-papers/
+ * build.ts). Its choice is over whole questions, so PAPER_RULES' blocks are
+ * the manifest's `blocks`; a paper whose best score misses the printed maximum
+ * is refused there. Fingerprints are this lane's own buildRows hashes, the ones
+ * its commit wrote.
+ */
+export function biManifest(p: BiPaper): ManifestResult {
+  const subject = SUBJECTS[p.subject];
+  const rules = PAPER_RULES[p.subject];
+  const [code, set] = p.paper.split("-");
+  const slug = `${p.year}-${code}-${set.toLowerCase()}`;
+  return upManifest(
+    { slug, groupSlug: slug, title: `${EXAM_NAME_BR_12} ${subject.subjectName} ${p.year} (${code} Set ${set})`, year: p.year, paperCode: `${code} (Set ${set})` },
+    p.questions.map((q) => ({ ref: q.ref, questionNumber: q.questionNumber, section: q.section, marks: q.marks, alternativeTo: null })),
+    buildRows(p, subject).map((r) => r.contentHash),
+    { maxMarks: rules.maxMarks, minutes: rules.minutes, blocks: paperBlocks(p.subject) }
+  );
 }
