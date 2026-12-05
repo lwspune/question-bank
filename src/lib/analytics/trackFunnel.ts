@@ -1,7 +1,7 @@
 "use client";
 
-import { track } from "@vercel/analytics";
 import { clarityFunnelCommands } from "./clarity";
+import { sendSiteEvent } from "./siteBeacon";
 import {
   buildFunnelEvent,
   isFunnelAnalyticsEnabled,
@@ -11,7 +11,9 @@ import {
 
 /**
  * Client-side sender for the anon funnel events. Thin on purpose — every rule
- * worth testing lives in the pure core next door.
+ * worth testing lives in the pure core next door. Since 2026-12-04 the events
+ * go to our own counter (site_events, migration 0318) through siteBeacon:
+ * Vercel's `track` stopped working when the site left Vercel.
  *
  * BEST EFFORT, like `logActivity`: a lost analytics ping must never surface to
  * a student, and must never break the interaction it is observing. Everything
@@ -23,7 +25,7 @@ import {
  * MEASURED, because the obvious assumption is false: turning the flag off does
  * NOT strip the event names from the client bundle. A build with it `off` still
  * ships all six literals — the bundler cannot prove these calls are dead across
- * the module boundary. Nothing is SENT (this returns before `track`), but do not
+ * the module boundary. Nothing is SENT (this returns before the send), but do not
  * read "the string is absent from the bundle" as the test of whether the switch
  * works; the test is `analytics-track-funnel.test.ts`, which asserts on the call.
  */
@@ -44,7 +46,7 @@ export function trackFunnel(name: FunnelEvent, props?: FunnelProps): void {
   }
 
   try {
-    track(built.value.name, built.value.props);
+    sendSiteEvent(built.value.name, built.value.props);
   } catch {
     /* ad blocker, offline, hostile environment — a lost count is not an error */
   }
@@ -53,7 +55,7 @@ export function trackFunnel(name: FunnelEvent, props?: FunnelProps): void {
 
 /**
  * The same event to Clarity, when its tag is on the page (www only, never staff pages: see
- * ClarityScript). Separate from `track` so one blocked client never costs the other its count.
+ * ClarityScript). Separate from our own send so one blocked client never costs the other its count.
  */
 function sendToClarity(name: FunnelEvent, props?: FunnelProps): void {
   try {

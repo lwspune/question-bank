@@ -124,8 +124,11 @@ export default function PrivacyPage() {
         to retype them. If you are not signed in, local storage also keeps which answers you
         have opened, to count your free answer reveals. Once those are used up we may show
         Google&rsquo;s own sign-in prompt, which loads from Google; Google shares your name and
-        email with us only if you choose to continue. We use Vercel Analytics to count page visits; it does not use
-        advertising cookies. On the public and student pages we also use Microsoft Clarity,
+        email with us only if you choose to continue. We count page visits ourselves: your
+        browser&rsquo;s local storage keeps a random number that stands for this browser, and with
+        each page you open we save the page, the site that sent you, your country and whether
+        you use a phone, tablet or computer. We do not save your IP address or anything you
+        type, and we use no advertising cookies. On the public and student pages we also use Microsoft Clarity,
         which sets its own cookies and records how a page is used (clicks, scrolling, and a
         replay of the screen with typed text masked) so we can see where a page confuses
         people. Clarity is never loaded on staff pages, and we do not send it your name,

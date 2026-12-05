@@ -7,15 +7,17 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
  * NEXT_PUBLIC_FUNNEL_ANALYTICS=off still ships all six event-name literals in
  * the client bundle (the bundler cannot prove the calls dead across the module
  * boundary). Grepping the bundle therefore tests nothing. The only honest test
- * of "is it off" is whether `track` is CALLED.
+ * of "is it off" is whether the sender is CALLED.
  *
  * The flag is read at module scope, so each case resets the module registry and
  * re-imports rather than reassigning a value that has already been captured.
  */
 
+// Since 2026-12-04 the events go to our own counter (/api/v, migration 0318),
+// not Vercel's `track`, which stopped working when the site left Vercel.
 const trackSpy = vi.fn();
-vi.mock("@vercel/analytics", () => ({
-  track: (...args: unknown[]) => trackSpy(...args),
+vi.mock("@/lib/analytics/siteBeacon", () => ({
+  sendSiteEvent: (...args: unknown[]) => trackSpy(...args),
 }));
 
 async function loadWithFlag(flag: string | undefined) {
@@ -99,13 +101,13 @@ describe("trackFunnelOnce", () => {
   });
 });
 
-describe("trackFunnel also sends to Clarity (AWS move: Vercel Analytics goes with Vercel)", () => {
+describe("trackFunnel also sends to Clarity", () => {
   const g = globalThis as unknown as { window?: { clarity?: (...a: unknown[]) => void } };
   afterEach(() => {
     delete g.window;
   });
 
-  it("calls window.clarity with the tags and the event, beside Vercel's track", async () => {
+  it("calls window.clarity with the tags and the event, beside our own counter", async () => {
     const { trackFunnel } = await loadWithFlag(undefined);
     const clarity = vi.fn();
     g.window = { clarity };
@@ -130,7 +132,7 @@ describe("trackFunnel also sends to Clarity (AWS move: Vercel Analytics goes wit
     expect(clarity).not.toHaveBeenCalled();
   });
 
-  it("still sends to Vercel when Clarity is not loaded or throws", async () => {
+  it("still sends to our counter when Clarity is not loaded or throws", async () => {
     const { trackFunnel } = await loadWithFlag(undefined);
     g.window = {};
     expect(() => trackFunnel("chat_launcher_click")).not.toThrow();

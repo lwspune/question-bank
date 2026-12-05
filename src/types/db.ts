@@ -5332,6 +5332,61 @@ export type Database = {
         }
         Relationships: []
       }
+      site_events: {
+        Row: {
+          campaign: string | null
+          country: string | null
+          created_at: string
+          day: string
+          device: string
+          event: string
+          id: number
+          medium: string | null
+          path: string
+          props: Json | null
+          referrer_host: string | null
+          site: string
+          source: string | null
+          user_id: string | null
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign?: string | null
+          country?: string | null
+          created_at?: string
+          day?: string
+          device: string
+          event: string
+          id?: never
+          medium?: string | null
+          path: string
+          props?: Json | null
+          referrer_host?: string | null
+          site: string
+          source?: string | null
+          user_id?: string | null
+          visitor_id: string
+        }
+        Update: {
+          campaign?: string | null
+          country?: string | null
+          created_at?: string
+          day?: string
+          device?: string
+          event?: string
+          id?: never
+          medium?: string | null
+          path?: string
+          props?: Json | null
+          referrer_host?: string | null
+          site?: string
+          source?: string | null
+          user_id?: string | null
+          visitor_id?: string
+        }
+        Relationships: []
+      }
       student_exam_guesses: {
         Row: {
           card_answer: string | null
@@ -7330,6 +7385,25 @@ export type Database = {
       set_path_covered: {
         Args: { p_chapters: string[]; p_path: string }
         Returns: undefined
+      }
+      site_visitors_daily: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          day: string
+          india_visitors: number
+          page_views: number
+          signed_in_visitors: number
+          signups: number
+          visitors: number
+        }[]
+      }
+      site_visitors_top: {
+        Args: { p_dim: string; p_from: string; p_limit?: number; p_to: string }
+        Returns: {
+          key: string
+          views: number
+          visitors: number
+        }[]
       }
       start_premium_trial: { Args: { p_feature: string }; Returns: string }
       v_search_answers: {

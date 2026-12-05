@@ -12,7 +12,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isLikelyBot, dropBotEvent } from "@/lib/analytics/botFilter";
+import { isLikelyBot } from "@/lib/analytics/botFilter";
 
 const PEOPLE = [
   // Android Chrome, the bulk of real traffic
@@ -63,31 +63,18 @@ describe("isLikelyBot", () => {
   });
 });
 
-describe("dropBotEvent", () => {
-  const event = { type: "pageview" as const, url: "https://www.pyqvault.com/browse" };
-
-  it("passes a person's event through unchanged", () => {
-    expect(dropBotEvent(event, { userAgent: PEOPLE[0], webdriver: false })).toBe(event);
-  });
-
-  it("drops a bot's event (null tells Vercel not to send it)", () => {
-    expect(dropBotEvent(event, { userAgent: CRAWLERS[0], webdriver: false })).toBeNull();
-  });
-});
-
-describe("the site's analytics tag uses the filter", () => {
+describe("the site's visitor counter", () => {
   const read = (...p: string[]) => readFileSync(join(process.cwd(), ...p), "utf8");
 
-  it("layout mounts the filtered tag, not Vercel's bare one", () => {
+  it("layout mounts our own counter and no longer Vercel's tag (it 404s off Vercel)", () => {
     const layout = read("src", "app", "layout.tsx");
-    expect(layout).not.toContain('from "@vercel/analytics/next"');
-    expect(layout).toContain("<VercelAnalytics />");
+    expect(layout).not.toContain("@vercel/analytics");
+    expect(layout).not.toContain("VercelAnalytics");
+    expect(layout).toContain("<SiteCounter />");
   });
 
-  it("the tag is a client island that passes beforeSend", () => {
-    const island = read("src", "components", "analytics", "VercelAnalytics.tsx");
-    expect(island.startsWith('"use client"')).toBe(true);
-    expect(island).toMatch(/beforeSend=\{/);
-    expect(island).toContain("dropBotEvent");
+  it("the browser sender checks for bots before sending", () => {
+    const sender = read("src", "lib", "analytics", "siteBeacon.ts");
+    expect(sender).toContain("isLikelyBot(");
   });
 });

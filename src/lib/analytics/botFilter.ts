@@ -1,7 +1,9 @@
 /**
- * Is this browser a bot? Used only to keep bots out of Vercel Web Analytics
- * (every event is billed, and bots inflated visitors 1.7-2x against Clarity).
- * It never refuses a page: AI search bots must keep reaching every page.
+ * Is this browser a bot? Used only to keep bots out of the visitor counter
+ * (site_events, migration 0318; before 2026-12-04, Vercel Web Analytics, where
+ * bots inflated visitors 1.7-2x against Clarity). Checked in the browser before
+ * sending and again on the server. It never refuses a page: AI search bots
+ * must keep reaching every page.
  *
  * Two signals:
  * - `navigator.webdriver`: true in automated browsers (headless Chrome,
@@ -19,12 +21,4 @@ const CRAWLER_UA =
 export function isLikelyBot(userAgent: string | null | undefined, webdriver: boolean | undefined): boolean {
   if (webdriver === true) return true;
   return CRAWLER_UA.test(userAgent ?? "");
-}
-
-/** Vercel's `beforeSend` contract: return the event to send it, null to drop it. */
-export function dropBotEvent<E>(
-  event: E,
-  browser: { userAgent: string | null | undefined; webdriver: boolean | undefined }
-): E | null {
-  return isLikelyBot(browser.userAgent, browser.webdriver) ? null : event;
 }
