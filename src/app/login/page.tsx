@@ -23,6 +23,8 @@ import { sendSignupCode } from "@/lib/auth/emailCode";
 import EmailCodeForm from "@/components/auth/EmailCodeForm";
 import { toast } from "sonner";
 import { readOwnRole } from "@/components/auth/useGoogleOneTap";
+import { useTeacherSite } from "@/lib/sites/useTeacherSite";
+import { teacherAuthNext } from "@/lib/sites/teacher";
 
 export default function LoginPage() {
   return (
@@ -44,7 +46,10 @@ function LoginSection() {
   // the person straight to their own home by role (signedInHome) instead of
   // through /dashboard.
   const asked = safeNextPath(searchParams.get("next"), "");
-  const next = asked === "" ? null : asked;
+  // On the teacher site every sign-in passes its /welcome, which records the
+  // teacher account (TEACHER_SITE_SPEC.md); the host is known after mount.
+  const teacherSite = useTeacherSite();
+  const next = teacherSite ? teacherAuthNext(asked || null) : asked === "" ? null : asked;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);

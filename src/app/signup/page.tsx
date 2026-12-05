@@ -23,6 +23,8 @@ import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { cn } from "@/lib/utils";
 import { REFERRAL_FRIEND_PCT } from "@/lib/referrals/referral";
 import { withNext } from "@/lib/auth/redirect";
+import { useTeacherSite } from "@/lib/sites/useTeacherSite";
+import { teacherAuthNext } from "@/lib/sites/teacher";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -39,10 +41,14 @@ export default function SignupPage() {
   // Honour ?next= (e.g. a quiz CTA → /pricing) and ?utm_source= (attribution:
   // which quiz drove this signup). Read from window to avoid a useSearchParams
   // Suspense boundary on this client page.
-  const [next, setNext] = useState("/browse");
+  const [askedOrDefaultNext, setNext] = useState("/browse");
+  // On the teacher site every sign-up passes its /welcome, which records the
+  // teacher account (TEACHER_SITE_SPEC.md); the host is known after mount.
+  const teacherSite = useTeacherSite();
   // The asked-for next alone, for the "Sign in" links (null = none asked).
   const [askedNext, setAskedNext] = useState<string | null>(null);
   const [signupSource, setSignupSource] = useState<string | undefined>(undefined);
+  const next = teacherSite ? teacherAuthNext(askedNext) : askedOrDefaultNext;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

@@ -40,8 +40,22 @@ export const SELLABLE_SCOPES: readonly string[] = [SCOPE_MOCKS, SCOPE_PRACTICE, 
  */
 export const SECOND_OFFER_SCOPES: readonly string[] = [SCOPE_DOWNLOAD_PASS];
 
+/**
+ * Passes sold only on the teacher site, createquestionpaper.pyqvault.com
+ * (TEACHER_SITE_SPEC.md, 2026-12-05): the ₹1,999 Teacher Plan reuses the
+ * retired Teacher Pass scope. www never offers it, though `teacher` covers
+ * everything Premium does: a student would be sold a teacher's plan.
+ */
+export const TEACHER_SITE_SCOPES: readonly string[] = [SCOPE_TEACHER];
+
+/** A pass www may offer on /pricing and at its walls. */
 function firstOffer(plan: Pick<Plan, "scope">): boolean {
-  return !SECOND_OFFER_SCOPES.includes(plan.scope);
+  return !SECOND_OFFER_SCOPES.includes(plan.scope) && !TEACHER_SITE_SCOPES.includes(plan.scope);
+}
+
+/** The plan the teacher site sells: the active teacher-scope plan, or null while it is switched off. */
+export function teacherSitePlan(plans: readonly Plan[]): Plan | null {
+  return plans.find((p) => p.active && p.site === "pyqvault" && TEACHER_SITE_SCOPES.includes(p.scope)) ?? null;
 }
 
 /**

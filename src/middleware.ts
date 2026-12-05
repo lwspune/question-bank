@@ -10,6 +10,7 @@ import {
   wwwHostDecision,
   type HostDecision,
 } from "@/lib/sites/intl";
+import { isTeacherHost, teacherFromWwwDecision, teacherHostDecision } from "@/lib/sites/teacher";
 
 const SESSION_PREFIXES = ["/dashboard", "/account", "/upload", "/uploads"];
 
@@ -38,6 +39,15 @@ export async function middleware(request: NextRequest) {
   if (isFormerIntlHost(host)) {
     return NextResponse.redirect(new URL(`${pathname}${search}`, INTL_ORIGIN), 308);
   }
+  // createquestionpaper.pyqvault.com (2026-12-05, TEACHER_SITE_SPEC.md): the
+  // teacher site's pages live under /teacher; lib/sites/teacher.ts decides.
+  if (isTeacherHost(host)) {
+    const teacher = apply(request, teacherHostDecision(pathname, search));
+    if (teacher) return teacher;
+    return needsSession(pathname) ? updateSession(request) : NextResponse.next();
+  }
+  const toTeacher = apply(request, teacherFromWwwDecision(host, pathname, search));
+  if (toTeacher) return toTeacher;
   const decision = isIntlHost(host)
     ? intlHostDecision(pathname, search)
     : wwwHostDecision(host, pathname, search);
@@ -109,6 +119,9 @@ export const config = {
     "/signup",
     "/intl",
     "/intl/:path*",
+    // The teacher site's pages (2026-12-05): www moves them to their own host.
+    "/teacher",
+    "/teacher/:path*",
     // IMAT
     "/exams/imat",
     "/notes/imat",

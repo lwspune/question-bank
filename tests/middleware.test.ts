@@ -120,9 +120,13 @@ describe("middleware matcher scope", () => {
       // "/browse" exactly (2026-11-07): its bare landing is cached; the
       // middleware there only reads cookie names (browseLandingRewrite).
       const homepage = entry === "/" || entry === "/browse";
+      // The teacher site's pages (2026-12-05): www moves them to their own host
+      // (lib/sites/teacher; tests/teacher-site.test.ts).
+      const teacherPage = entry === "/teacher" || entry.startsWith("/teacher/");
       expect(
         homepage ||
           intlPage ||
+          teacherPage ||
           AUTH_PAGES.includes(entry) ||
           AUTH_PREFIXES.some(
             (p) => entry === p || entry.startsWith(p + "/")

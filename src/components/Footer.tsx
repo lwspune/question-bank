@@ -1,6 +1,7 @@
 import PyqVaultFooter from "@/components/PyqVaultFooter";
 import IntlFooter from "@/components/footer/IntlFooter";
 import FooterSwitch from "@/components/footer/FooterSwitch";
+import TeacherFooter from "@/components/footer/TeacherFooter";
 
 /**
  * Site-wide footer. Both versions render on the server; FooterSwitch shows the
@@ -8,5 +9,5 @@ import FooterSwitch from "@/components/footer/FooterSwitch";
  * so this stays a server component and every page stays cacheable.
  */
 export default function Footer() {
-  return <FooterSwitch www={<PyqVaultFooter />} intl={<IntlFooter />} />;
+  return <FooterSwitch www={<PyqVaultFooter />} intl={<IntlFooter />} teacher={<TeacherFooter />} />;
 }

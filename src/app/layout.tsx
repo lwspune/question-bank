@@ -8,6 +8,7 @@ import AcquisitionCapture from "@/components/acquisition/AcquisitionCapture";
 import ClarityScript from "@/components/analytics/ClarityScript";
 import NavigationProgress from "@/components/NavigationProgress";
 import ChatLauncher from "@/components/chat/ChatLauncher";
+import StudentSiteOnly from "@/components/StudentSiteOnly";
 import RoomsLauncher from "@/components/rooms/RoomsLauncher";
 import PendingSelfMarkSaver from "@/components/reveal/PendingSelfMarkSaver";
 import AppInstallCapture from "@/components/install/AppInstallCapture";
@@ -138,15 +139,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ClarityScript />
           {/* V, the FAQ helper. No server read at mount — it only calls out when
               opened or a question is clicked — so prerendered routes stay cached. */}
-          <ChatLauncher />
-          {/* Exam rooms, bottom left (migration 0289). Signed-in only, decided in the
-              browser from the auth cookie; no server read at render, so
-              prerendered routes stay cached. */}
-          <RoomsLauncher />
-          {/* The download cart on every page but /browse (its own) and focus
-              surfaces (2026-12-04). Renders and loads nothing until the cart
-              (localStorage) has a question; no server read at render. */}
-          <SiteCartPill />
+          {/* None of these three on the teacher site (TEACHER_SITE_SPEC.md); decided
+              in the browser, so no server read at render. */}
+          <StudentSiteOnly>
+            <ChatLauncher />
+            {/* Exam rooms, bottom left (migration 0289). Signed-in only, decided in the
+                browser from the auth cookie; no server read at render, so
+                prerendered routes stay cached. */}
+            <RoomsLauncher />
+            {/* The download cart on every page but /browse (its own) and focus
+                surfaces (2026-12-04). Renders and loads nothing until the cart
+                (localStorage) has a question; no server read at render. */}
+            <SiteCartPill />
+          </StudentSiteOnly>
           {/* Saves a signed-out "Review later" tap once the visitor is back
               signed in. One localStorage read per page; no server read at
               render, so prerendered routes stay cached. */}
