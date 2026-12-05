@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Check } from "lucide-react";
 import TeacherHeader from "@/components/header/TeacherHeader";
 import TeacherFooter from "@/components/footer/TeacherFooter";
 import { Button } from "@/components/ui/button";
 import { formatPrice, teacherSitePlan } from "@/lib/billing/plans";
 import { listActivePlansCached } from "@/lib/billing/plansQuery";
+import { readCountry } from "@/lib/acquisition/country";
 import { teacherAuthNext } from "@/lib/sites/teacher";
 import { getTeacherViewer } from "@/lib/teacher/viewer";
 import BuyTeacherPlan from "./BuyTeacherPlan";
@@ -25,8 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default async function TeacherPricingPage() {
-  const [viewer, plans] = await Promise.all([getTeacherViewer(), listActivePlansCached()]);
-  const plan = teacherSitePlan(plans);
+  const [viewer, plans, head] = await Promise.all([getTeacherViewer(), listActivePlansCached(), headers()]);
+  // At the buyer's country price, the one the order route will charge.
+  const plan = teacherSitePlan(plans, readCountry(head));
 
   return (
     <>

@@ -45,10 +45,17 @@ describe("the Teacher Plan stays off www", () => {
 
 describe("the teacher site's plan", () => {
   it("is the active teacher-scope plan", () => {
-    expect(teacherSitePlan([premium, teacher])?.id).toBe("teacher-pass-1y");
+    expect(teacherSitePlan([premium, teacher], "IN")?.id).toBe("teacher-pass-1y");
   });
 
   it("is none while that plan is switched off", () => {
-    expect(teacherSitePlan([premium, { ...teacher, active: false }])).toBeNull();
+    expect(teacherSitePlan([premium, { ...teacher, active: false }], "IN")).toBeNull();
+  });
+
+  it("is the buyer's country price where one is set, else the plan sold everywhere", () => {
+    const uae = { ...teacher, id: "teacher-pass-uae", amountPaise: 4999_00, countries: ["AE"] };
+    expect(teacherSitePlan([teacher, uae], "AE")?.id).toBe("teacher-pass-uae");
+    expect(teacherSitePlan([teacher, uae], "IN")?.id).toBe("teacher-pass-1y");
+    expect(teacherSitePlan([uae], "IN")).toBeNull();
   });
 });

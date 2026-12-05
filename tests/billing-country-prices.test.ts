@@ -97,6 +97,7 @@ const COUNTRY_AWARE = [
   "src/app/browse/renderBrowse.tsx",
   "src/app/mock/[slug]/page.tsx",
   "src/app/pricing/page.tsx",
+  "src/app/teacher/pricing/page.tsx",
   // The owner's follow-up message quotes the price the student saw: their country's.
   "src/lib/billing/checkoutFollowupService.ts",
   "src/lib/billing/leftCheckoutService.ts",
