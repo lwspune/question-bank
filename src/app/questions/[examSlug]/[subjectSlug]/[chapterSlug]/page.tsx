@@ -14,7 +14,7 @@ import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Dumbbell, Flame, SlidersHorizontal, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Dumbbell, SlidersHorizontal } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import { Button } from "@/components/ui/button";
 import { examRobots } from "@/lib/seo/examRobots";
@@ -346,6 +346,10 @@ export default async function ChapterQuestionsPage(props: Params) {
     landing.chapterName
   );
 
+  const years = landing.practiceOnly
+    ? { ranges: [], more: [] }
+    : yearChoices(yearsBetween(landing.profile?.minYear ?? null, landing.profile?.maxYear ?? null));
+
   const examEntry = getExamBySlug(landing.examSlug);
   const practice = practiceLink(landing, { boardExam: examEntry?.boardExam === true });
 
@@ -408,75 +412,14 @@ export default async function ChapterQuestionsPage(props: Params) {
 
         <ChapterProgress chapterId={landing.chapterId} kind={kind} total={landing.questionCount} />
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {topTenHref && (
-            <Button asChild variant="outline" size="wrap" className={`${PHONE_CHIP} border-orange-200 bg-orange-50 text-orange-900 hover:bg-orange-100 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-100`}>
-              <Link href={topTenHref} prefetch={false}>
-                <Flame className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
-                Top 10 most asked
-              </Link>
-            </Button>
-          )}
-          {resources.notes && (
-            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-              <Link href={resources.notes.href} aria-label={resources.notes.label}>
-                <BookOpen className="mr-1.5 h-4 w-4 shrink-0" />
-                <ChipText full={resources.notes.label} short={chipLabel(resources.notes.label)} />
-              </Link>
-            </Button>
-          )}
-          {resources.guide && (
-            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-              <Link href={resources.guide.href} aria-label={resources.guide.label}>
-                <Compass className="mr-1.5 h-4 w-4 shrink-0" />
-                <ChipText full={resources.guide.label} short={chipLabel(resources.guide.label)} />
-              </Link>
-            </Button>
-          )}
-          {mock && (
-            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-              <Link href={mock.href} aria-label={mockCtaCopy(mock).short}>
-                <ClipboardCheck className="mr-1.5 h-4 w-4 shrink-0" />
-                <ChipText full={mockCtaCopy(mock).short} short={mockCtaCopy(mock).chip} />
-              </Link>
-            </Button>
-          )}
-          {practice && (
-            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-              {/* Quiet: off a board exam it opens a filtered /browse, a live render. */}
-              <QuietLink href={practice.href} aria-label={`Practice questions (${practice.count})`}>
-                <Dumbbell className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
-                <ChipText full={`Practice questions (${practice.count})`} short={`Practice (${practice.count})`} />
-              </QuietLink>
-            </Button>
-          )}
-          <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-            {/* Quiet (2026-11-28): a filtered /browse is a live render, so it
-                is fetched on a tap, never just because it is on screen. */}
-            <QuietLink href={browseHrefFor(landing)} aria-label={`More filters for all ${landing.questionCount} in the question bank`}>
-              <SlidersHorizontal className="mr-1.5 h-4 w-4 shrink-0" />
-              <ChipText full="More filters" short="Filters" />
-            </QuietLink>
-          </Button>
-        </div>
-
-        {/* The product's promise, where most new students first land (54% of
-            sign-ups in October 2026 started on a chapter page). Same for every
-            visitor, so the page stays cached. A signed-in student with mistakes
-            waiting from this chapter sees the Fix line IN ITS PLACE (2026-11-07):
-            the sentence asks them to sign in, which they have. Swapped in the
-            browser, so the cached copy is the sentence for everyone. */}
+        {/* The Fix line, for a signed-in student with mistakes waiting from
+            this chapter; nothing for anyone else. Swapped in the browser, so
+            the cached copy is the same for everyone. The sentence it used to
+            replace ("Try each question… Sign in…") went 2026-12-06 (owner:
+            not needed, and it asked signed-in students to sign in). */}
         <StudyContext chapterId={landing.chapterId} />
         {rows.length > 0 && (
-          <ChapterFixLine chapterId={landing.chapterId} from={CHAPTER_FIX_FROM.questions} className="mt-6">
-            <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
-              <Target className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
-              <span>
-                Try each question before you open its answer. Sign in, and the ones you get wrong
-                come back in Fix your mistakes until you get them right.
-              </span>
-            </p>
-          </ChapterFixLine>
+          <ChapterFixLine chapterId={landing.chapterId} from={CHAPTER_FIX_FROM.questions} className="mt-6" />
         )}
 
         <div className="mt-6">
@@ -488,9 +431,9 @@ export default async function ChapterQuestionsPage(props: Params) {
             <>
               <ChapterQuestions
                 taught={taught}
-                choices={
-                  landing.practiceOnly ? [] : yearChoices(yearsBetween(landing.profile?.minYear ?? null, landing.profile?.maxYear ?? null))
-                }
+                ranges={years.ranges}
+                more={years.more}
+                topTenHref={topTenHref ?? null}
                 topics={topics}
                 chapterId={landing.chapterId}
                 kind={kind}
@@ -507,6 +450,57 @@ export default async function ChapterQuestionsPage(props: Params) {
             </>
           )}
         </div>
+
+        {/* The chapter's other ways in, moved here from the top (owner,
+            2026-12-06) so a phone's first screen reaches the questions. They
+            stay links on every chapter page, which search engines and
+            ChatGPT read. */}
+        <nav aria-label="More for this chapter" className="mt-8">
+          <h2 className="section-title mb-3">More for this chapter</h2>
+          <div className="flex flex-wrap gap-2">
+            {resources.notes && (
+              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+                <Link href={resources.notes.href} aria-label={resources.notes.label}>
+                  <BookOpen className="mr-1.5 h-4 w-4 shrink-0" />
+                  <ChipText full={resources.notes.label} short={chipLabel(resources.notes.label)} />
+                </Link>
+              </Button>
+            )}
+            {resources.guide && (
+              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+                <Link href={resources.guide.href} aria-label={resources.guide.label}>
+                  <Compass className="mr-1.5 h-4 w-4 shrink-0" />
+                  <ChipText full={resources.guide.label} short={chipLabel(resources.guide.label)} />
+                </Link>
+              </Button>
+            )}
+            {mock && (
+              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+                <Link href={mock.href} aria-label={mockCtaCopy(mock).short}>
+                  <ClipboardCheck className="mr-1.5 h-4 w-4 shrink-0" />
+                  <ChipText full={mockCtaCopy(mock).short} short={mockCtaCopy(mock).chip} />
+                </Link>
+              </Button>
+            )}
+            {practice && (
+              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+                {/* Quiet: off a board exam it opens a filtered /browse, a live render. */}
+                <QuietLink href={practice.href} aria-label={`Practice questions (${practice.count})`}>
+                  <Dumbbell className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
+                  <ChipText full={`Practice questions (${practice.count})`} short={`Practice (${practice.count})`} />
+                </QuietLink>
+              </Button>
+            )}
+            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+              {/* Quiet (2026-11-28): a filtered /browse is a live render, so it
+                  is fetched on a tap, never just because it is on screen. */}
+              <QuietLink href={browseHrefFor(landing)} aria-label={`More filters for all ${landing.questionCount} in the question bank`}>
+                <SlidersHorizontal className="mr-1.5 h-4 w-4 shrink-0" />
+                <ChipText full="More filters" short="Filters" />
+              </QuietLink>
+            </Button>
+          </div>
+        </nav>
 
         {next && (
           <Link

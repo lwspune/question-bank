@@ -312,19 +312,26 @@ describe("chapterMarks", () => {
 });
 
 describe("yearChoices", () => {
-  it("All · Last 5 · Last 3 · the latest year", () => {
+  it("All · Last 5 · Last 3, then every year behind More, newest first (owner, 2026-12-06)", () => {
     const years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
-    expect(yearChoices(years)).toEqual([
+    const { ranges, more } = yearChoices(years);
+    expect(ranges).toEqual([
       { key: "all", label: "All years", from: null, to: null },
       { key: "last5", label: "Last 5 years", from: 2022, to: null },
       { key: "last3", label: "Last 3 years", from: 2024, to: null },
-      { key: "latest", label: "2026", from: 2026, to: 2026 },
     ]);
+    expect(more.map((c) => c.label)).toEqual([
+      "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015",
+    ]);
+    expect(more[0]).toEqual({ key: "y2026", label: "2026", from: 2026, to: 2026 });
+    expect(more.at(-1)).toEqual({ key: "y2015", label: "2015", from: 2015, to: 2015 });
   });
 
-  it("drops a choice that would be the same as All", () => {
-    expect(yearChoices([2026, 2024, 2025, 2025]).map((c) => c.key)).toEqual(["all", "latest"]);
-    expect(yearChoices([2022, 2023, 2024, 2025]).map((c) => c.key)).toEqual(["all", "last3", "latest"]);
+  it("drops a range that would be the same as All; every year is still under More", () => {
+    const three = yearChoices([2026, 2024, 2025, 2025]);
+    expect(three.ranges.map((c) => c.key)).toEqual(["all"]);
+    expect(three.more.map((c) => c.key)).toEqual(["y2026", "y2025", "y2024"]);
+    expect(yearChoices([2022, 2023, 2024, 2025]).ranges.map((c) => c.key)).toEqual(["all", "last3"]);
   });
 
   it("a chapter's years run from its first to its latest", () => {
@@ -334,8 +341,8 @@ describe("yearChoices", () => {
   });
 
   it("offers nothing with one year or none", () => {
-    expect(yearChoices([2026])).toEqual([]);
-    expect(yearChoices([])).toEqual([]);
+    expect(yearChoices([2026])).toEqual({ ranges: [], more: [] });
+    expect(yearChoices([])).toEqual({ ranges: [], more: [] });
   });
 });
 
