@@ -6196,15 +6196,52 @@ export type Database = {
       teacher_accounts: {
         Row: {
           created_at: string
+          display_name: string | null
+          logo_path: string | null
+          updated_at: string | null
           user_id: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          display_name?: string | null
+          logo_path?: string | null
+          updated_at?: string | null
           user_id: string
         }
         Update: {
           created_at?: string
+          display_name?: string | null
+          logo_path?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      teacher_papers: {
+        Row: {
+          created_at: string
+          id: string
+          question_ids: string[]
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          question_ids?: string[]
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          question_ids?: string[]
+          title?: string
+          updated_at?: string
           user_id?: string
         }
         Relationships: []

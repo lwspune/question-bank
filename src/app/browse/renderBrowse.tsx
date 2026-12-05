@@ -64,6 +64,10 @@ import { fetchPapersOfQuestions, paperLinkMap, yearsOf } from "@/lib/questions/p
 import Pagination from "./Pagination";
 import DownloadDialog from "./DownloadDialog";
 import CartPill from "./CartPill";
+import TeacherDownload from "@/components/teacher/TeacherDownload";
+import TeacherPaperPill from "@/components/teacher/TeacherPaperPill";
+import TeacherHeader from "@/components/header/TeacherHeader";
+import TeacherFooter from "@/components/footer/TeacherFooter";
 import BackToNotes from "./BackToNotes";
 import Hero from "./Hero";
 import ActiveFilterChips from "./ActiveFilterChips";
@@ -93,6 +97,13 @@ export type BrowseRequest = {
   hasDownloadPass: boolean;
   /** Whether this account's one free paper is still free for these filters; null when no account. */
   paperFree: ((paperKey: string | null) => Promise<boolean>) | null;
+  /**
+   * The teacher site (createquestionpaper.pyqvault.com, TEACHER_SITE_SPEC.md
+   * Phase 2): the same view as a paper builder, with the teacher header,
+   * download box and "Your paper", and nothing that leads to a student page.
+   * `hasDownloadPass` then means the Teacher Plan.
+   */
+  teacher?: { isTeacher: boolean };
 };
 
 /** The whole query string, every value of every key, for a redirect that keeps it. */
@@ -138,6 +149,7 @@ export default async function renderBrowse(req: BrowseRequest) {
   // its exam, since PYQ Vault's landing lists Indian exams.
   const host = req.host;
   const intl = isIntlHost(host);
+  const teacher = req.teacher ?? null;
   if (intl && !filters.examId && INTL_EXAMS[0]) {
     const examId = await getExamIdByName(INTL_EXAMS[0].examName);
     if (examId) redirect(`/browse${fullQuery(searchParams, examId)}`);
@@ -146,14 +158,14 @@ export default async function renderBrowse(req: BrowseRequest) {
     const examName = await getExamNameById(filters.examId);
     const isIntlExam = examName ? isNicheExam(examName) : false;
     if (intl && !isIntlExam) redirect(`${WWW_ORIGIN}/browse${fullQuery(searchParams)}`);
-    const intlOrigin = !intl && isIntlExam ? intlOriginFor(host) : null;
+    const intlOrigin = !intl && !teacher && isIntlExam ? intlOriginFor(host) : null;
     if (intlOrigin) redirect(`${intlOrigin}/browse${fullQuery(searchParams)}`);
   }
   const supabase = req.supabase;
   // The pass the download dialog offers a non-staff viewer (null = none on sale).
   // The remembered price list (cleared on every price save), started now and
   // awaited after the main batch so it never adds a trip of its own.
-  const plansPromise = isStaff || hasDownloadPass ? null : listActivePlansCached();
+  const plansPromise = isStaff || hasDownloadPass || teacher ? null : listActivePlansCached();
 
   // Practice-only exams (e.g. Foundation Course — no PYQ corpus) default the
   // kind filter to "practice" so the default view isn't an empty PYQ list.
@@ -320,6 +332,12 @@ export default async function renderBrowse(req: BrowseRequest) {
     ? passCta(offerForNeed(await plansPromise, downloadScopesFor(passSite)[0], passSite, req.country))
     : null;
   const freeDownloadLeft = freePromise ? await freePromise : false;
+  // The teacher site's download box: the Teacher Plan (or staff), else the free paper.
+  const teacherAccess = {
+    signedIn: isSignedIn,
+    hasPlan: isStaff || hasDownloadPass,
+    freeLeft: isSignedIn ? freeDownloadLeft : null,
+  };
 
   // Pooled student performance, for the same 25 ids. STAFF ONLY — skipped
   // outright for anon and students, so the hot path and the cached landing
@@ -386,10 +404,10 @@ export default async function renderBrowse(req: BrowseRequest) {
 
   return (
     <QuestionLangDefaultProvider value={examLangDefault}>
-      <AppHeader />
+      {teacher ? <TeacherHeader /> : <AppHeader />}
       <main className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 sm:pb-32">
         {!filtered && (
-          <Hero totalPublicQuestions={landing ? landing.totalPublicQuestions : totalCount} />
+          <Hero totalPublicQuestions={landing ? landing.totalPublicQuestions : totalCount} teacher={!!teacher} />
         )}
 
         {/* Compact on purpose (2026-10-05): on a phone this block was ~205 px,
@@ -428,16 +446,20 @@ export default async function renderBrowse(req: BrowseRequest) {
                 activeCount={activeCount}
               />
             </div>
-            <DownloadDialog
-              filters={filters}
-              totalCount={totalCount}
-              isSignedIn={isSignedIn}
-              isStaff={isStaff}
-              hasDownloadPass={hasDownloadPass}
-              freeDownloadLeft={freeDownloadLeft}
-              downloadPass={downloadPass}
-              altLang={examAlt}
-            />
+            {teacher ? (
+              filtered && <TeacherDownload source={{ filters }} count={totalCount} access={teacherAccess} />
+            ) : (
+              <DownloadDialog
+                filters={filters}
+                totalCount={totalCount}
+                isSignedIn={isSignedIn}
+                isStaff={isStaff}
+                hasDownloadPass={hasDownloadPass}
+                freeDownloadLeft={freeDownloadLeft}
+                downloadPass={downloadPass}
+                altLang={examAlt}
+              />
+            )}
           </div>
         </header>
 
@@ -484,6 +506,7 @@ export default async function renderBrowse(req: BrowseRequest) {
                 chapters={landing.chapters}
                 chapterDirectoryCount={landing.chapterDirectoryCount}
                 chosenSlug={isExamSlug(req.qbExam) ? req.qbExam : null}
+                teacherSite={!!teacher}
               />
             ) : questionsResult.rows.length === 0 ? (
               <EmptyState filtered={filtered} />
@@ -491,7 +514,7 @@ export default async function renderBrowse(req: BrowseRequest) {
               <>
               {/* Filtered to one chapter, signed in, mistakes waiting there
                   (2026-11-07): one line to fix them. Browser-only. */}
-              {filters.chapterIds.length === 1 && (
+              {!teacher && filters.chapterIds.length === 1 && (
                 <ChapterFixLine chapterId={filters.chapterIds[0]} from={CHAPTER_FIX_FROM.browse} className="mb-4" />
               )}
               <QuestionList
@@ -508,6 +531,7 @@ export default async function renderBrowse(req: BrowseRequest) {
                 resourceTags={resourceTags}
                 itemStats={itemStats}
                 paperLinks={paperLinks}
+                teacherSite={!!teacher}
               />
               </>
             )}
@@ -524,21 +548,30 @@ export default async function renderBrowse(req: BrowseRequest) {
           </div>
         </div>
       </main>
-      <BackToNotes />
-      <CartPill
-        isOrgMember={isStaff}
-        download={{
-          filters,
-          totalCount,
-          isSignedIn,
-          isStaff,
-          hasDownloadPass,
-          freeDownloadLeft,
-          downloadPass,
-          altLang: examAlt,
-        }}
-      />
-      <Footer />
+      {teacher ? (
+        <>
+          <TeacherPaperPill access={teacherAccess} isTeacher={teacher.isTeacher} />
+          <TeacherFooter />
+        </>
+      ) : (
+        <>
+          <BackToNotes />
+          <CartPill
+            isOrgMember={isStaff}
+            download={{
+              filters,
+              totalCount,
+              isSignedIn,
+              isStaff,
+              hasDownloadPass,
+              freeDownloadLeft,
+              downloadPass,
+              altLang: examAlt,
+            }}
+          />
+          <Footer />
+        </>
+      )}
     </QuestionLangDefaultProvider>
   );
 }

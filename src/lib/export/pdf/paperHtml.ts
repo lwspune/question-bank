@@ -34,6 +34,7 @@ import { stripPassageCountPhrase } from "../stripPassageCount";
 import { formatSourceTag } from "../sourceTag";
 import { WATERMARK_PNG_BASE64 } from "../watermark.generated";
 import { marksTag, type PrintedLabel } from "../printedLabel";
+import { logoMime, normalizeTeacherHeader, type TeacherHeader } from "../teacherHeader";
 
 export type PaperHtmlInput = {
   title: string;
@@ -60,6 +61,8 @@ export type PaperHtmlInput = {
   brandingParts?: Partial<BrandingParts>;
   /** Font faces + KaTeX stylesheet (./assets.ts). Empty in tests. */
   head: string;
+  /** A Teacher Plan download's own logo + name above the title (lib/export/teacherHeader). */
+  teacherHeader?: TeacherHeader | null;
 };
 
 export type KeyHtmlInput = Omit<PaperHtmlInput, "includeSourceTag"> & {
@@ -177,6 +180,9 @@ body { margin: 0; font-family: "PV Serif", "PV Devanagari", "PV Math", "PV Sans"
 .watermark { position: fixed; top: 50%; left: 50%; width: 125mm; transform: translate(-50%, -50%);
   z-index: -1; opacity: .9; }
 .masthead { border-bottom: 1.5pt solid #1D4ED8; padding-bottom: 7pt; margin-bottom: 14pt; }
+.teacherhead { display: grid; grid-template-columns: 72pt 1fr 72pt; align-items: center; margin-bottom: 6pt; }
+.teacherlogo { display: block; max-width: 72pt; max-height: 45pt; }
+.teachername { text-align: center; font-weight: 700; font-size: 14pt; }
 .brandline { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #1D4ED8; font-weight: 600; }
 h1 { font-size: 17pt; line-height: 1.25; margin: 2pt 0 3pt; color: #0F1D4A; font-weight: 700; }
 .meta { font-size: 9pt; color: #4B5563; }
@@ -240,7 +246,7 @@ function page(
   kindLabel: string,
   count: number,
   body: string,
-  input: { head: string; branded?: boolean; brandingParts?: Partial<BrandingParts> }
+  input: { head: string; branded?: boolean; brandingParts?: Partial<BrandingParts>; teacherHeader?: TeacherHeader | null }
 ): string {
   const brand = brandingParts(input.branded, input.brandingParts);
   const watermark = brand.watermark
@@ -250,9 +256,25 @@ function page(
   return (
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>` +
     `${input.head}<style>${PAPER_CSS}${footerCss(brand.siteUrl)}</style></head><body>${watermark}` +
-    `<header class="masthead">${brandline}<h1>${esc(title)}</h1>` +
+    `<header class="masthead">${brandline}${teacherHeadHtml(input.teacherHeader)}<h1>${esc(title)}</h1>` +
     `<div class="meta">${kindLabel} · ${count} question${count === 1 ? "" : "s"}</div></header>` +
     `<main>${body}</main></body></html>`
+  );
+}
+
+/**
+ * A Teacher Plan download's header: the logo at left, the name centred, an
+ * empty cell as wide as the logo's so the name sits mid-page. Empty when the
+ * header has nothing to print, so a download without one is unchanged.
+ */
+function teacherHeadHtml(header: TeacherHeader | null | undefined): string {
+  const h = normalizeTeacherHeader(header);
+  if (!h) return "";
+  const mime = h.logo ? logoMime(h.logo) : null;
+  const logo = h.logo && mime ? `<img class="teacherlogo" src="data:${mime};base64,${h.logo.toString("base64")}" alt="">` : "";
+  return (
+    `<div class="teacherhead"><div>${logo}</div>` +
+    `<div class="teachername">${h.name ? esc(h.name) : ""}</div><div></div></div>`
   );
 }
 

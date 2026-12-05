@@ -40,6 +40,8 @@ type Props = {
   teachNotesHref?: string | null;
   /** The viewer's own answers by question id (a PYQs chapter page), read after load. */
   marks?: Map<string, CardMark>;
+  /** The teacher site's cards (QuestionCard's `teacherSite`): no chips or links to www. */
+  teacherSite?: boolean;
 };
 
 /**
@@ -77,6 +79,7 @@ export default function QuestionListView({
   hideCart = false,
   teachNotesHref = null,
   marks,
+  teacherSite = false,
 }: Props) {
   const groups = groupBySet(questions);
   const idToIndex = new Map<string, number>();
@@ -103,13 +106,14 @@ export default function QuestionListView({
             supabaseUrl={supabaseUrl}
             includeExam={includeExam}
             breadcrumbFixed={breadcrumbFixed}
-            resources={resourcesById?.[group.question.id]}
+            resources={teacherSite ? undefined : resourcesById?.[group.question.id]}
             teachNotesHref={teachNotesHref}
             itemStats={itemStats?.get(group.question.id)}
-            paperHref={paperLinks?.get(group.question.id)}
+            paperHref={teacherSite ? undefined : paperLinks?.get(group.question.id)}
             pageHref={pageLinks?.get(group.question.id)}
             hideCart={hideCart}
             mark={marks?.get(group.question.id) ?? null}
+            teacherSite={teacherSite}
           />
         </li>
       );
@@ -131,13 +135,14 @@ export default function QuestionListView({
                   hideContext
                   includeExam={includeExam}
                   breadcrumbFixed={breadcrumbFixed}
-                  resources={resourcesById?.[q.id]}
+                  resources={teacherSite ? undefined : resourcesById?.[q.id]}
                   teachNotesHref={teachNotesHref}
                   itemStats={itemStats?.get(q.id)}
-                  paperHref={paperLinks?.get(q.id)}
+                  paperHref={teacherSite ? undefined : paperLinks?.get(q.id)}
                   pageHref={pageLinks?.get(q.id)}
                   hideCart={hideCart}
                   mark={marks?.get(q.id) ?? null}
+                  teacherSite={teacherSite}
                 />
               </li>
             ))}

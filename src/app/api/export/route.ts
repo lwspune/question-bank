@@ -54,6 +54,10 @@ import type { PrintedLabel } from "@/lib/export/printedLabel";
 import { buildTagRows, tagRowsToAoa } from "@/lib/export/tagsSheet";
 import { getResourceTagsForQuestions } from "@/lib/links/getResourceTagsForQuestions";
 import { downloadImage } from "@/lib/storage/images";
+import { isTeacherHost } from "@/lib/sites/teacher";
+import { SCOPE_TEACHER } from "@/lib/entitlements/access";
+import { asExportAccess, resolveTeacherExportAccess } from "@/lib/teacher/exportAccess";
+import { readTeacherHeader } from "@/lib/teacher/profile";
 import * as XLSX from "xlsx";
 
 // 60 s covered every Word export; a PDF also starts a Chromium (a cold one
@@ -149,11 +153,20 @@ export async function POST(request: NextRequest) {
             downloadScopesFor(planSiteForHost(request.headers.get("host")))
           )
         : false;
+    // The teacher site (createquestionpaper.pyqvault.com, TEACHER_SITE_SPEC.md
+    // Phase 2) has its own gate: the Teacher Plan (scope `teacher`) instead of
+    // the Premium Pass, Word or PDF with the teacher's own header.
+    const teacherSite = isTeacherHost(request.headers.get("host"));
+    const hasTeacherPlan =
+      teacherSite && user && !isStaff
+        ? await userHasAnyAccess(createSupabaseServerClient(), user.id, [SCOPE_TEACHER])
+        : false;
+    const paysForDownloads = teacherSite ? hasTeacherPlan : hasDownloadPass;
     const bucket = user
       ? `export:user:${user.id}`
       : `export:anon:${getClientIp(request)}`;
     const limit =
-      isStaff || hasDownloadPass ? AUTHED_LIMIT : isSignedIn ? STUDENT_LIMIT : ANON_LIMIT;
+      isStaff || paysForDownloads ? AUTHED_LIMIT : isSignedIn ? STUDENT_LIMIT : ANON_LIMIT;
 
     const admin = createSupabaseAdminClient();
     const rl = await checkAndIncrement(admin, bucket, {
@@ -306,16 +319,15 @@ export async function POST(request: NextRequest) {
     // The Class 9-10 exams are free online (0210) but their downloads need the
     // pass like every exam's (owner, 2026-11-05: each PDF is printed here).
     const freeDownloadLeft =
-      user && !isStaff && !hasDownloadPass && (kind === "paper" || kind === "key")
+      user && !isStaff && !paysForDownloads && (kind === "paper" || kind === "key")
         ? await isPaperFree(createSupabaseServerClient(), user.id, freeKey)
         : undefined;
-    const access = resolveExportAccess({
-      kind,
-      isSignedIn,
-      isStaff,
-      hasDownloadPass,
-      freeDownloadLeft,
-    });
+    const gate = teacherSite
+      ? asExportAccess(
+          resolveTeacherExportAccess({ kind, isSignedIn, isStaff, hasTeacherPlan, freeDownloadLeft, requested: options.format })
+        )
+      : { access: resolveExportAccess({ kind, isSignedIn, isStaff, hasDownloadPass, freeDownloadLeft }), teacherHeader: false };
+    const access = gate.access;
     if (!access.allowed) {
       return NextResponse.json({ error: access.message }, { status: access.status });
     }
@@ -655,7 +667,13 @@ export async function POST(request: NextRequest) {
 
     // If the PDF fails to print, the Word file is served instead (buildPaperFile),
     // so a student gets a file rather than a 500, and the failure is logged.
-    const format = chooseFormat({ granted: access.format ?? "docx", isStaff, requested: options.format });
+    // The teacher gate has already settled the format (the plan chooses).
+    const format = teacherSite
+      ? (access.format ?? "pdf")
+      : chooseFormat({ granted: access.format ?? "docx", isStaff, requested: options.format });
+    // The teacher's own logo + name, read only for a download that prints them.
+    const teacherHeader =
+      gate.teacherHeader && user ? await readTeacherHeader(createSupabaseAdminClient(), user.id) : null;
     const built = await buildPaperFile(format, {
       buildPdf: async () => {
         const images = await imageDataUris(createSupabaseAdminClient(), kind, questions);
@@ -668,6 +686,7 @@ export async function POST(request: NextRequest) {
           printedOf,
           headingEveryQuestion: !!homework || !!topPyqs,
           branded: access.branded,
+          teacherHeader,
           brandingParts: brandParts,
           head: pdfHead(),
         };
@@ -689,6 +708,7 @@ export async function POST(request: NextRequest) {
               headingEveryQuestion: !!homework || !!topPyqs,
               includeSourceTag,
               branded: access.branded,
+          teacherHeader,
           brandingParts: brandParts,
             })
           : buildAnswerKey({
@@ -699,6 +719,7 @@ export async function POST(request: NextRequest) {
               sectionOf,
               printedOf,
               branded: access.branded,
+          teacherHeader,
           brandingParts: brandParts,
             }),
       onPdfFailure: (err) => console.error("export pdf failed, serving docx", err),

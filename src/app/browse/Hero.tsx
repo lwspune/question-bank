@@ -1,6 +1,9 @@
 export default function Hero({
   totalPublicQuestions,
+  teacher = false,
 }: {
+  /** The teacher site's builder (createquestionpaper.pyqvault.com): a teacher's words. */
+  teacher?: boolean;
   /** null = the count failed to load; the stat is left out, never shown as 0. */
   totalPublicQuestions: number | null;
 }) {
@@ -17,14 +20,15 @@ export default function Hero({
         className="animate-fade-in-up text-2xl font-bold tracking-tight sm:text-4xl"
         style={{ animationDelay: "0ms" }}
       >
-        Practise every previous year question.
+        {teacher ? "Make a question paper from real past-year questions." : "Practise every previous year question."}
       </h1>
       <p
         className="mt-2 max-w-2xl animate-fade-in-up text-sm text-muted-foreground sm:mt-3 sm:text-base"
         style={{ animationDelay: "80ms" }}
       >
-        Filter by exam, chapter, difficulty and year, and reveal answers as you go.
-        Teachers can export any set as a printable paper.
+        {teacher
+          ? "Filter by exam, chapter, difficulty and year, tick the questions you want, then save or download the paper with its answer key."
+          : "Filter by exam, chapter, difficulty and year, and reveal answers as you go. Teachers can export any set as a printable paper."}
       </p>
 
       {/* Stat band — gives the hero weight + the brand accent its first

@@ -15,6 +15,7 @@ import {
   TableCell,
   WidthType,
   BorderStyle,
+  VerticalAlign,
   Header,
   Footer,
   HorizontalPositionAlign,
@@ -34,6 +35,7 @@ import { stripPassageCountPhrase } from "./stripPassageCount";
 import { formatSourceTag } from "./sourceTag";
 import { WATERMARK_PNG_BASE64, WATERMARK_PX } from "./watermark.generated";
 import { marksTag, type PrintedLabel } from "./printedLabel";
+import { LOGO_MAX_PX, normalizeTeacherHeader, type TeacherHeader } from "./teacherHeader";
 
 const MARGIN = 720; // 0.5" in twips
 const COL_SPACE = 720;
@@ -221,6 +223,8 @@ export type QuestionPaperInput = {
   branded?: boolean;
   /** The owner's per-piece switches (lib/export/branding); a piece left out is on. */
   brandingParts?: Partial<BrandingParts>;
+  /** A Teacher Plan download's own logo + name above the title (lib/export/teacherHeader). */
+  teacherHeader?: TeacherHeader | null;
 };
 
 export type AnswerKeyInput = {
@@ -242,6 +246,8 @@ export type AnswerKeyInput = {
   branded?: boolean;
   /** The owner's per-piece switches (lib/export/branding); a piece left out is on. */
   brandingParts?: Partial<BrandingParts>;
+  /** A Teacher Plan download's own logo + name above the title (lib/export/teacherHeader). */
+  teacherHeader?: TeacherHeader | null;
 };
 
 /**
@@ -286,6 +292,7 @@ export async function buildQuestionPaper(
   const builder: Builder = { ommlByIndex: [] };
   const children: (Paragraph | Table)[] = [];
 
+  children.push(...teacherHeaderBlocks(input.teacherHeader));
   children.push(titleParagraph(input.title));
   children.push(blank());
 
@@ -353,6 +360,7 @@ export async function buildAnswerKey(input: AnswerKeyInput): Promise<Buffer> {
   // renders as a native Word table rather than a paragraph.
   const children: (Paragraph | Table)[] = [];
 
+  children.push(...teacherHeaderBlocks(input.teacherHeader));
   children.push(titleParagraph(input.title));
   children.push(
     new Paragraph({
@@ -482,6 +490,43 @@ export async function buildAnswerKey(input: AnswerKeyInput): Promise<Buffer> {
     sections: [brandedSection({ properties: sectionProperties, children }, brandingParts(input.branded, input.brandingParts))],
   });
   return finalize(doc, builder);
+}
+
+/**
+ * A Teacher Plan download's header (lib/export/teacherHeader): with a logo, a
+ * borderless row of logo | name, centred | an empty cell as wide as the logo's,
+ * so the name sits in the middle of the column; the name alone is a centred
+ * line. Nothing for an empty header, so a download without one is unchanged.
+ */
+function teacherHeaderBlocks(header: TeacherHeader | null | undefined): (Paragraph | Table)[] {
+  const h = normalizeTeacherHeader(header);
+  if (!h) return [];
+  const nameParagraph = new Paragraph({
+    alignment: AlignmentType.CENTER,
+    children: h.name ? [new TextRun({ text: h.name, bold: true, size: TITLE_SIZE })] : [],
+  });
+  if (!h.logo) return [nameParagraph, blank()];
+  const natural = readImageDimensions(h.logo) ?? LOGO_MAX_PX;
+  const box = fitWithinBox(natural, LOGO_MAX_PX.width, LOGO_MAX_PX.height);
+  const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" } as const;
+  const cell = (children: Paragraph[], pct: number) =>
+    new TableCell({ width: { size: pct, type: WidthType.PERCENTAGE }, verticalAlign: VerticalAlign.CENTER, children });
+  return [
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
+      rows: [
+        new TableRow({
+          children: [
+            cell([new Paragraph({ children: [new ImageRun({ type: detectImageType(h.logo), data: h.logo, transformation: box })] })], 25),
+            cell([nameParagraph], 50),
+            cell([new Paragraph({})], 25),
+          ],
+        }),
+      ],
+    }),
+    blank(),
+  ];
 }
 
 function titleParagraph(title: string): Paragraph {

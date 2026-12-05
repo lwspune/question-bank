@@ -53,9 +53,17 @@ function firstOffer(plan: Pick<Plan, "scope">): boolean {
   return !SECOND_OFFER_SCOPES.includes(plan.scope) && !TEACHER_SITE_SCOPES.includes(plan.scope);
 }
 
-/** The plan the teacher site sells: the active teacher-scope plan, or null while it is switched off. */
-export function teacherSitePlan(plans: readonly Plan[]): Plan | null {
-  return plans.find((p) => p.active && p.site === "pyqvault" && TEACHER_SITE_SCOPES.includes(p.scope)) ?? null;
+/**
+ * The plan the teacher site sells to a buyer in `country`: the active
+ * teacher-scope plan, at that country's price where one is set (as
+ * passForBuyer), or null while it is switched off. The order route charges by
+ * country, so the page must show the same plan.
+ */
+export function teacherSitePlan(plans: readonly Plan[], country: string | null): Plan | null {
+  const eligible = plans.filter(
+    (p) => p.active && p.site === "pyqvault" && TEACHER_SITE_SCOPES.includes(p.scope) && soldTo(p, country)
+  );
+  return eligible.find((p) => p.countries != null) ?? eligible[0] ?? null;
 }
 
 /**

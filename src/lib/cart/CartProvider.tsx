@@ -13,6 +13,7 @@ import {
   CART_LIMIT,
   addToCart as addToCartPure,
   removeFromCart as removeFromCartPure,
+  replaceCart as replaceCartPure,
   isInCart as isInCartPure,
   parseCart,
   serializeCart,
@@ -30,6 +31,8 @@ type CartContextValue = {
   add: (id: string) => boolean;
   remove: (id: string) => void;
   clear: () => void;
+  /** Replaces the whole cart (the teacher site opening a saved paper). */
+  replace: (ids: readonly string[]) => void;
   has: (id: string) => boolean;
   count: number;
   isFull: boolean;
@@ -78,6 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const clear = useCallback(() => setIds([]), []);
+  const replace = useCallback((next: readonly string[]) => setIds(replaceCartPure(next)), []);
 
   const has = useCallback((id: string) => isInCartPure(ids, id), [ids]);
 
@@ -88,12 +92,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       remove,
       clear,
+      replace,
       has,
       count: ids.length,
       isFull: ids.length >= CART_LIMIT,
       limit: CART_LIMIT,
     }),
-    [ids, hydrated, add, remove, clear, has]
+    [ids, hydrated, add, remove, clear, replace, has]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

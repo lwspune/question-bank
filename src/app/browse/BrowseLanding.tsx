@@ -93,7 +93,10 @@ export default function BrowseLanding({
   chapters,
   chapterDirectoryCount,
   chosenSlug = null,
+  teacherSite = false,
 }: {
+  /** The teacher site: no link to the chapter directory, which is www's. */
+  teacherSite?: boolean;
   exams: ExamStarter[];
   chapters: StarterChapter[];
   chapterDirectoryCount: number;
@@ -174,16 +177,20 @@ export default function BrowseLanding({
         </section>
       )}
 
-      <p className="text-sm text-muted-foreground">
-        Or use the filters to narrow by chapter, difficulty and year, or{" "}
-        <Link
-          href="/questions"
-          className="font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          see all {chapterDirectoryCount.toLocaleString("en-IN")} chapters
-        </Link>
-        .
-      </p>
+      {teacherSite ? (
+        <p className="text-sm text-muted-foreground">Or use the filters to narrow by chapter, difficulty and year.</p>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          Or use the filters to narrow by chapter, difficulty and year, or{" "}
+          <Link
+            href="/questions"
+            className="font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            see all {chapterDirectoryCount.toLocaleString("en-IN")} chapters
+          </Link>
+          .
+        </p>
+      )}
     </div>
   );
 }
