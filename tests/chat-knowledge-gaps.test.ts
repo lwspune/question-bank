@@ -15,6 +15,8 @@ import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT, FIX_POINTS_MAX_PCT } from "@/lib/billing/fixPoints";
 import { PASS_RENEWAL_V_FACT } from "@/lib/billing/plans";
 import { REFERRAL_V_FACT, REFERRAL_FRIEND_PCT } from "@/lib/referrals/referral";
+import { CREATOR_MIN_FOLLOWERS, CREATOR_PASS_VIDEOS, CREATOR_V_FACT } from "@/lib/creators/apply";
+import { CREATOR_COMMISSION_PCT } from "@/lib/creators/commission";
 
 const base = {
   exams: ["NDA: senior stage, has mocks."],
@@ -68,12 +70,19 @@ describe("how pass prices work (buildPassRuleFacts)", () => {
     expect(REFERRAL_V_FACT).toContain("/me");
   });
 
+  it("says how a graduate joins the creator program, with the live numbers", () => {
+    expect(CREATOR_V_FACT).toContain("/me");
+    expect(CREATOR_V_FACT).toContain(`${CREATOR_COMMISSION_PCT}%`);
+    expect(CREATOR_V_FACT).toContain(CREATOR_MIN_FOLLOWERS.toLocaleString("en-IN"));
+    expect(CREATOR_V_FACT).toContain(`${CREATOR_PASS_VIDEOS} `);
+  });
+
   it("names no price, since prices are data edited at /dashboard/pricing", () => {
     expect(UPGRADE_V_FACT).not.toMatch(/₹\d/);
   });
 
   it("reads each sentence from the module it describes, so a change there is a change here", () => {
-    expect(facts).toEqual([UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, PASS_RENEWAL_V_FACT]);
+    expect(facts).toEqual([UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT]);
   });
 
   it("reaches the prompt beside the passes on sale", () => {

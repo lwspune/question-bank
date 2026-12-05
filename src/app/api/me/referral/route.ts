@@ -13,12 +13,16 @@
  * A creator (0316) gets their own card: counts of students who joined and
  * bought, and a share message without the 25% off, since creator links carry
  * none. `creator`, `offer` and `subtitle` tell the card which words to show.
+ * A creator also gets `videos`: the reels they posted toward the free Practice
+ * Pass (0319), each with the owner's check.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getOrCreateReferralCode, readReferralCode, readReferralStats } from "@/lib/referrals/service";
 import { readCreatorCard } from "@/lib/creators/service";
+import { creatorPassActive, readCreatorVideos } from "@/lib/creators/applications";
+import { creatorVideosBlock } from "@/lib/creators/apply";
 import {
   creatorOfferLine,
   creatorPanelSubtitle,
@@ -60,12 +64,17 @@ export async function GET(request: NextRequest) {
       readReferralStats(admin, user.id),
       readCreatorCard(admin, user.id),
     ]);
+    // A creator's videos toward the free Practice Pass (0319), read only for them.
+    const videos = creator
+      ? creatorVideosBlock(...(await Promise.all([readCreatorVideos(admin, user.id), creatorPassActive(admin, user.id)])))
+      : undefined;
     const words = creator
       ? {
           creator: true,
           offer: creatorOfferLine(creator.pct),
           subtitle: creatorPanelSubtitle(creator.pct),
           line: creatorStatusLine(creator),
+          videos,
         }
       : { creator: false, offer: referralOfferLine(), subtitle: referralPanelSubtitle(), line: referralStatusLine(stats) };
     return NextResponse.json(

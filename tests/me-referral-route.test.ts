@@ -17,9 +17,16 @@ vi.mock("@/lib/referrals/service", () => ({
   readReferralStats: vi.fn(async () => ({ joined: 0, bought: 0, rewards: 0 })),
 }));
 vi.mock("@/lib/creators/service", () => ({ readCreatorCard: vi.fn(async () => null) }));
+vi.mock("@/lib/creators/applications", () => ({
+  readCreatorVideos: vi.fn(async () => [
+    { id: "v1", url: "https://www.instagram.com/reel/A1", status: "ok", invalidReason: null, createdAt: "2026-12-05T00:00:00Z" },
+  ]),
+  creatorPassActive: vi.fn(async () => false),
+}));
 
 import { getOrCreateReferralCode, readReferralCode, readReferralStats } from "@/lib/referrals/service";
 import { readCreatorCard } from "@/lib/creators/service";
+import { readCreatorVideos } from "@/lib/creators/applications";
 import { GET, POST } from "@/app/api/me/referral/route";
 
 const req = (method: "GET" | "POST", host = "www.pyqvault.com") =>
@@ -69,6 +76,15 @@ describe("GET /api/me/referral", () => {
     expect(body.shareText).toContain("https://www.pyqvault.com/r/K7QM2XPA");
     expect(body.shareText).not.toContain("% off");
     expect(body.offer).not.toContain("% off");
+    // The free Practice Pass after 5 checked videos (0319).
+    expect(body.videos).toMatchObject({ checked: 1, need: 5, passActive: false });
+    expect(body.videos.items).toEqual([{ url: "https://www.instagram.com/reel/A1", status: "ok", reason: null }]);
+  });
+
+  it("reads no videos for a student who is not a creator", async () => {
+    const body = await (await GET(req("GET"))).json();
+    expect(body.videos).toBeUndefined();
+    expect(readCreatorVideos).not.toHaveBeenCalled();
   });
 
   it("is 503 when it cannot read", async () => {
