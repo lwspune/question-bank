@@ -35,6 +35,7 @@ describe.skipIf(!HAS_ENV)("exam room daily slots + answer tally (0304)", () => {
   const users: string[] = [];
   let questionId = "";
   let otherQuestionId = "";
+  const ownQuestions: string[] = [];
   let mockId = "";
 
   const teamPosts = (slug: string) =>
@@ -52,12 +53,33 @@ describe.skipIf(!HAS_ENV)("exam room daily slots + answer tally (0304)", () => {
       { exam_slug: ROOM2, open: true },
     ]);
     if (rooms.error) throw new Error(rooms.error.message);
-    const { data: qs } = await admin.from("questions").select("id").eq("question_format", "mcq").like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`).order("id").limit(2);
-    [questionId, otherQuestionId] = qs!.map((q) => q.id as string);
-    // A run whose assertion failed left its rows behind, and the tally counts every run's
-    // rows on the same seed question, so clear every earlier run's before this one counts.
-    await admin.from("user_activity").delete().like("dedupe_key", "slots-test-%");
-    await admin.from("question_item_stats").delete().like("source_ref", "slots-test-%");
+    // Two questions of this run's own. The tally counts EVERY answer to a question, and
+    // other files answer the seed questions (circles, mocks, practice) while this runs, so
+    // a borrowed seed question gave 17 + whatever they wrote (2026-12-05). The seed row
+    // lends only its taxonomy; the copies carry no seed prefix, so a killed run's are swept.
+    const { data: seed, error: seedErr } = await admin
+      .from("questions")
+      .select("org_id, exam_id, subject_id, chapter_id, subtopic_id, created_by")
+      .eq("question_format", "mcq")
+      .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
+      .order("id")
+      .limit(1)
+      .single();
+    if (seedErr || !seed) throw new Error(`need a seed MCQ: ${seedErr?.message}`);
+    for (const n of [1, 2]) {
+      const { data: q, error: qErr } = await admin
+        .from("questions")
+        .insert({ ...seed, text: `slots-test ${RUN_ID} question ${n}`, difficulty: "EASY", content_hash: `slots-test-${RUN_ID}-q${n}` })
+        .select("id")
+        .single();
+      if (qErr || !q) throw new Error(`question ${n}: ${qErr?.message}`);
+      ownQuestions.push(q.id as string);
+      const { error: oErr } = await admin
+        .from("options")
+        .insert(["A", "B", "C", "D"].map((label) => ({ question_id: q.id, label, text: label, is_correct: label === "A" })));
+      if (oErr) throw new Error(`options ${n}: ${oErr.message}`);
+    }
+    [questionId, otherQuestionId] = ownQuestions;
   });
 
   afterAll(async () => {
@@ -66,6 +88,7 @@ describe.skipIf(!HAS_ENV)("exam room daily slots + answer tally (0304)", () => {
     await admin.from("question_item_stats").delete().like("source_ref", `slots-test-${RUN_ID}-%`);
     await admin.from("exam_rooms").delete().in("exam_slug", [ROOM, ROOM2]); // cascades
     if (mockId) await admin.from("mock_tests").delete().eq("id", mockId); // cascades to attempts and answers
+    if (ownQuestions.length) await admin.from("questions").delete().in("id", ownQuestions); // cascades to options
     for (const id of users) await admin.auth.admin.deleteUser(id);
   });
 

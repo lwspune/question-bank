@@ -252,10 +252,14 @@ describe.skipIf(!HAS_ENV)("ebook store tables", () => {
     doc.addPage();
     doc.addPage();
     const path = `test/${STAMP}/master.pdf`;
-    const up = await admin.storage.from("ebooks").upload(path, await doc.save(), { contentType: "application/pdf" });
+    const up = await admin.storage.from("ebooks").upload(path, await doc.save(), { contentType: "application/pdf", upsert: true });
     if (up.error) throw new Error(up.error.message);
     await admin.from("ebooks").update({ file_path: path, version: 1 }).eq("slug", BOOK);
 
+    // vitest's retry repeats this test, and the first try's purchase (and its downloads,
+    // which cascade) would answer "already granted" (2026-12-05), so start from none.
+    const clear = await admin.from("ebook_purchases").delete().eq("payment_id", `pay_${STAMP}_dl`);
+    if (clear.error) throw new Error(`clear purchase: ${clear.error.message}`);
     // A fresh buyer, so the earlier cap test's downloads do not count here.
     const fresh = await grantEbookPurchase({ userId: otherId, paymentId: `pay_${STAMP}_dl`, ebookSlug: BOOK, amountPaise: 11900 });
     expect(fresh).toEqual({ kind: "ok" });
@@ -274,7 +278,9 @@ describe.skipIf(!HAS_ENV)("ebook store tables", () => {
     }
     expect(await prepareEbookDownload({ db: other, admin, user, slug: BOOK })).toMatchObject({ ok: false, status: 429 });
     await admin.storage.from("ebooks").remove([path, p1!.stamped_path as string]);
-  });
+    // Six downloads, each a stamp or a signed link, plus two uploads: past 30 s when the
+    // test database is loaded by a full run (2026-12-05).
+  }, 90_000);
 
   it("the database refuses a cover name the cover cannot print", async () => {
     const g = await grantEbookPurchase({ userId: buyerId, paymentId: `pay_${STAMP}_named`, ebookSlug: NAMED, amountPaise: 4900 });
@@ -305,7 +311,7 @@ describe.skipIf(!HAS_ENV)("ebook store tables", () => {
     doc.addPage();
     doc.addPage();
     const path = `test/${STAMP}/named.pdf`;
-    const up = await admin.storage.from("ebooks").upload(path, await doc.save(), { contentType: "application/pdf" });
+    const up = await admin.storage.from("ebooks").upload(path, await doc.save(), { contentType: "application/pdf", upsert: true });
     if (up.error) throw new Error(up.error.message);
     await admin.from("ebooks").update({ file_path: path, version: 1 }).eq("slug", NAMED);
     const user = { id: buyerId, email: `ebook_buyer_${STAMP}@test.invalid`, name: "MOHINEE SHIRKE" };
@@ -319,7 +325,7 @@ describe.skipIf(!HAS_ENV)("ebook store tables", () => {
     const after = (await read()).data!;
     expect(after.stamped_name).toBe("Asha Patil");
     await admin.storage.from("ebooks").remove([path, after.stamped_path as string]);
-  });
+  }, 90_000);
 
   it("download refuses someone who has not bought the book", async () => {
     const r = await prepareEbookDownload({ db: anon, admin, user: { id: "00000000-0000-0000-0000-000000000000", email: "x@y.z" }, slug: BOOK });
