@@ -198,6 +198,17 @@ Then save any plan at `/dashboard/pricing` (or wait a day) so the cached plan li
 - **Ebook rows** carry no parent link (a parent's page sells passes only) and no exam; the price is the one checkout would charge (a Premium holder's 20% off).
 - **Experiment `checkout-followup`:** readout `scripts/billing/checkout-followup-readout.sql` (students with a mobile against without, paid within 7 days).
 
+### Hosting costs: the daily AWS email and the monthly readout (2026-12-05)
+
+`.github/workflows/aws-costs.yml` runs `npm run costs:aws -- --apply` at 01:30 UTC (07:00 IST) and emails every superadmin: this month so far by service (before credits), credits, after credits and tax, yesterday, the month-end forecast and last month. The subject starts **"Cost jump:"** when the forecast is more than 1.5x last month's charges and above $1. The same text is on the run's summary page.
+
+- **Credentials:** role `github-costs-pyqvault` in account 094813111570 (created 2026-12-05 in CloudShell): `ce:GetCostAndUsage` + `ce:GetCostForecast` only, usable only by runs of this repo on `main`. Not the deploy role. Its policies are written down in `scripts/aws/costs-role.mjs` (and tested); change the role there first, then in AWS.
+- **Cost:** AWS bills $0.01 per Cost Explorer request: one cost request + one forecast a day, ~$0.60 a month. The member account reads its own costs; nothing is needed in the management account.
+- **By hand:** `npm run costs:aws` is a dry run but needs the AWS CLI and credentials, which this PC does not have; run the workflow from the Actions tab instead, or save answers with `-- --save-dir=<dir>` and replay them with `-- --from-dir=<dir> [--at=<ISO>]`. `-- --sample-to=<email>` mails one address.
+- **Forecast:** "none (not enough data yet)" until the account has enough history (AWS's DataUnavailableException; true on 2026-12-05, the account began 2026-12-01). Days are AWS's UTC days, and the last few are estimates.
+- **Secrets:** `RESEND_API_KEY` + `EMAIL_FROM`, and the Supabase pair to read the superadmin addresses. One email a day from the shared 100/day Resend quota.
+- **Supabase and Vercel have no cost API we can use:** Supabase's billing endpoints refuse a personal access token ("Unsupported access token", checked 2026-12-05). Once a month, read Supabase's Billing → Usage + Invoices pages (and Vercel's Usage page while Vercel is the fallback) through Claude in Chrome while signed in, and note the figures.
+
 ### Creator programme (migration 0316, 2026-12-04)
 
 Creators are students or teachers who post short videos about PYQ Vault. Each earns **50% of every purchase** (passes and ebooks) made by a student who signed up through their link, on the amount paid **less Razorpay's fee** (no GST: not registered), until their end date. A creator link gives **no 25% off** and the creator gets **no free days**. **100 seats** in the first programme; a creator who leaves keeps their seat. Everything runs from the main checkout with `npm run creators` (dry run until `--apply`):
