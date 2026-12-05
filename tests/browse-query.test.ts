@@ -76,10 +76,16 @@ describe.skipIf(!HAS_ENV)("queryQuestions (against LWS Pune seed)", () => {
     // holds, not the exact total.
     expect(result.totalCount).toBeGreaterThanOrEqual(150);
     expect(result.rows).toHaveLength(25);
-    // Rows come newest first, so rows[0] can be a fixture another suite inserted a moment ago
-    // with no options yet (it failed that way twice after the Vitest 5 upgrade, 2026-11-05).
-    // What this checks is that a page's MCQs arrive with their options attached.
-    expect(result.rows.filter((r) => r.options.length === 4).length).toBeGreaterThan(0);
+  });
+
+  it("brings a page's MCQs with their options attached", async () => {
+    // Rows come newest first, and page 1 can be all fixtures other files inserted a moment
+    // ago with no options yet (2026-11-05 twice, 2026-12-05). The second-last page holds the
+    // oldest rows, the seed, whatever fixtures come and go meanwhile.
+    const first = await queryQuestions(client, orgId, { ...EMPTY_FILTERS, examId }, 25);
+    const page = Math.max(1, Math.ceil(first.totalCount / 25) - 1);
+    const old = await queryQuestions(client, orgId, { ...EMPTY_FILTERS, examId, page }, 25);
+    expect(old.rows.filter((r) => r.options.length === 4).length).toBeGreaterThan(0);
   });
 
   it("hands onPageIds the page's ids, in page order, before the rows come back", async () => {

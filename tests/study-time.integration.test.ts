@@ -9,6 +9,7 @@ import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
 import { mustSignIn } from "./helpers/fixture";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -75,6 +76,10 @@ describe.skipIf(!HAS_ENV)("study time", () => {
       .select("id, chapter_id")
       .eq("visibility", "PUBLIC")
       .not("chapter_id", "is", null)
+      // A SEED question: "any PUBLIC question" could be another file's fixture, deleted
+      // mid-run, after which its time landed in the no-chapter row (CI, 2026-11-29 and 12-05).
+      .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
+      .order("id")
       .limit(1);
     if (qErr || !qs || qs.length === 0) throw new Error(`need a PUBLIC question in the test db: ${qErr?.message}`);
     questionId = qs[0].id as string;
@@ -106,7 +111,14 @@ describe.skipIf(!HAS_ENV)("study time", () => {
     expect(error).not.toBeNull();
   });
 
+  /** Seconds already in today's rows matching `pick`: vitest's retry repeats a test's adds, so tests compare against this. */
+  async function secsNow(pick: (r: Row) => boolean): Promise<number> {
+    return (await own(student)).filter(pick).reduce((n, r) => n + r.secs, 0);
+  }
+
   it("adds reading time to the chapter, and a second call to the same row", async () => {
+    const isReading = (r: Row) => r.kind === "reading" && r.chapter_id === chapterId;
+    const before = await secsNow(isReading);
     const first = await student.rpc("add_study_time", { p_items: [{ k: "r", c: chapterId, s: 30 }] });
     expect(first.error).toBeNull();
     expect(first.data).toBe(30);
@@ -114,22 +126,26 @@ describe.skipIf(!HAS_ENV)("study time", () => {
     const second = await student.rpc("add_study_time", { p_items: [{ k: "r", c: chapterId, s: 45 }] });
     expect(second.error).toBeNull();
 
-    const rows = (await own(student)).filter((r) => r.kind === "reading" && r.chapter_id === chapterId);
+    const rows = (await own(student)).filter(isReading);
     expect(rows).toHaveLength(1);
-    expect(rows[0].secs).toBe(75);
+    expect(rows[0].secs - before).toBe(75);
     expect(rows[0].chapter).toBeTruthy();
     expect(rows[0].exam_id).toBeTruthy();
   });
 
   it("turns a question into its chapter", async () => {
+    const isPractice = (r: Row) => r.kind === "practice" && r.chapter_id === questionChapterId;
+    const before = await secsNow(isPractice);
     const { error } = await student.rpc("add_study_time", { p_items: [{ k: "p", q: questionId, s: 60 }] });
     expect(error).toBeNull();
-    const rows = (await own(student)).filter((r) => r.kind === "practice" && r.chapter_id === questionChapterId);
+    const rows = (await own(student)).filter(isPractice);
     expect(rows).toHaveLength(1);
-    expect(rows[0].secs).toBe(60);
+    expect(rows[0].secs - before).toBe(60);
   });
 
   it("keeps unassigned time, and time on a chapter that no longer exists, without a chapter", async () => {
+    const loosePractice = await secsNow((r) => r.chapter_id === null && r.kind === "practice");
+    const looseReading = await secsNow((r) => r.chapter_id === null && r.kind === "reading");
     const { error } = await student.rpc("add_study_time", {
       p_items: [
         { k: "p", s: 20 },
@@ -138,8 +154,8 @@ describe.skipIf(!HAS_ENV)("study time", () => {
     });
     expect(error).toBeNull();
     const loose = (await own(student)).filter((r) => r.chapter_id === null);
-    expect(loose.find((r) => r.kind === "practice")?.secs).toBe(20);
-    expect(loose.find((r) => r.kind === "reading")?.secs).toBe(10);
+    expect((loose.find((r) => r.kind === "practice")?.secs ?? 0) - loosePractice).toBe(20);
+    expect((loose.find((r) => r.kind === "reading")?.secs ?? 0) - looseReading).toBe(10);
   });
 
   it("adds no more than the time since the student's last call", async () => {
@@ -177,6 +193,7 @@ describe.skipIf(!HAS_ENV)("study time", () => {
   it("adds mock time per chapter from the mock's own answers, at most 10 minutes a question", async () => {
     const { data: mock, error: mErr } = await admin.from("mock_tests").select("id").limit(1).single();
     if (mErr || !mock) throw new Error(`need a mock in the test db: ${mErr?.message}`);
+    const mockBefore = await secsNow((r) => r.kind === "mock" && r.chapter_id === questionChapterId);
     const now = new Date();
     const { data: attempt, error: aErr } = await admin
       .from("mock_attempts")
@@ -197,9 +214,8 @@ describe.skipIf(!HAS_ENV)("study time", () => {
     if (ansErr) throw new Error(`answers: ${ansErr.message}`);
 
     const mocks = (await own(student)).filter((r) => r.kind === "mock");
-    expect(mocks).toEqual([
-      expect.objectContaining({ day: indiaDay(now), chapter_id: questionChapterId, secs: 600 }),
-    ]);
+    expect(mocks).toEqual([expect.objectContaining({ day: indiaDay(now), chapter_id: questionChapterId })]);
+    expect(mocks[0].secs - mockBefore).toBe(600);
   });
 
   it("shows a student only their own time and lets them write none directly", async () => {

@@ -101,7 +101,6 @@ describe("borrowed bank questions: unpinned borrows only go down", () => {
     "review-query.integration.test.ts": 1,
     "same-mistake-route.integration.test.ts": 1,
     "self-mark.integration.test.ts": 1,
-    "study-time.integration.test.ts": 1,
     "v-search-answers.integration.test.ts": 1,
   };
 
