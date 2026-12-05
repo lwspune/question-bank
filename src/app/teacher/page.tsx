@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FileText, KeyRound, ListFilter } from "lucide-react";
 import TeacherHeader from "@/components/header/TeacherHeader";
 import { TEACHER_ORIGIN } from "@/lib/sites/teacher";
+import { teacherIndexing } from "@/lib/teacher/landing";
 import TeacherStartCta from "./TeacherStartCta";
 
 /**
@@ -9,8 +10,7 @@ import TeacherStartCta from "./TeacherStartCta";
  * page at the teacher host's "/", and www's /teacher 308s there, so it has one
  * address. Cached: who is signed in is read in the browser (TeacherStartCta).
  *
- * NOT INDEXED until the paper builder ships (Phase 2): the page says what the
- * site will do, and a search visitor should land on a site that does it.
+ * Indexed once the site is live (TEACHER_SITE_LIVE, lib/teacher/landing).
  */
 export const revalidate = 86400;
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${TEACHER_ORIGIN}/` },
-  robots: { index: false, follow: false },
+  ...teacherIndexing(),
 };
 
 const POINTS = [

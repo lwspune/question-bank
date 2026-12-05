@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { formatPrice, teacherSitePlan } from "@/lib/billing/plans";
 import { listActivePlansCached } from "@/lib/billing/plansQuery";
 import { readCountry } from "@/lib/acquisition/country";
-import { teacherAuthNext } from "@/lib/sites/teacher";
+import { TEACHER_ORIGIN, teacherAuthNext } from "@/lib/sites/teacher";
 import { getTeacherViewer } from "@/lib/teacher/viewer";
+import { teacherIndexing } from "@/lib/teacher/landing";
 import BuyTeacherPlan from "./BuyTeacherPlan";
 
 /**
@@ -23,7 +24,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Teacher Plan",
-  robots: { index: false, follow: false },
+  alternates: { canonical: `${TEACHER_ORIGIN}/pricing` },
+  ...teacherIndexing(),
 };
 
 export default async function TeacherPricingPage() {

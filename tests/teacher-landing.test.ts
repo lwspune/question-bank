@@ -15,7 +15,11 @@ import {
   teacherLandingHubs,
   teacherLandingNavFacts,
   teacherLandingSitemap,
+  teacherHostRobots,
+  teacherHostSitemapXml,
+  teacherIndexing,
   teacherPlanLine,
+  TEACHER_SITE_LIVE,
 } from "@/lib/teacher/landing";
 import { buildLlmsTxt } from "@/lib/seo/llmsTxt";
 import type { Plan } from "@/lib/billing/plans";
@@ -108,5 +112,46 @@ describe("the FAQ", () => {
 
   it("names no price, so it can never disagree with the plan row", () => {
     for (const f of TEACHER_LANDING_FAQ) expect(f.a, f.q).not.toMatch(/₹|\brs\b|rupee/i);
+  });
+});
+
+describe("the teacher host, once live", () => {
+  it("is live (the launch push)", () => {
+    expect(TEACHER_SITE_LIVE).toBe(true);
+  });
+
+  it("closes robots.txt to every crawler until then", () => {
+    expect(teacherHostRobots(false)).toBe("User-agent: *\nDisallow: /\n");
+  });
+
+  it("opens the home and pricing pages once live, never the private pages or the filter space", () => {
+    const r = teacherHostRobots(true);
+    expect(r.startsWith("User-agent: *\nAllow: /\n")).toBe(true);
+    const lines = r.split("\n");
+    for (const p of ["/api/", "/account", "/papers", "/settings", "/welcome", "/browse?"]) {
+      expect(lines).toContain(`Disallow: ${p}`);
+    }
+    expect(lines).not.toContain("Disallow: /");
+    expect(r).toContain("Sitemap: https://createquestionpaper.pyqvault.com/sitemap.xml");
+  });
+
+  it("lists the home alone until live, then the home and pricing", () => {
+    expect(teacherHostSitemapXml(false).match(/<loc>/g)).toHaveLength(1);
+    const live = teacherHostSitemapXml(true);
+    expect(live).toContain("<loc>https://createquestionpaper.pyqvault.com/</loc>");
+    expect(live).toContain("<loc>https://createquestionpaper.pyqvault.com/pricing</loc>");
+  });
+
+  it("indexes the home and pricing pages once live, and nothing before", () => {
+    expect(teacherIndexing(false)).toEqual({ robots: { index: false, follow: false } });
+    expect(teacherIndexing(true)).toEqual({});
+  });
+
+  it("is used by the home and pricing pages, and by robots.txt and the sitemap", () => {
+    const has = (f: string, re: RegExp) => expect(readFileSync(join(process.cwd(), f), "utf8"), f).toMatch(re);
+    has("src/app/teacher/page.tsx", /teacherIndexing\(/);
+    has("src/app/teacher/pricing/page.tsx", /teacherIndexing\(/);
+    has("src/app/teacher/robots.txt/route.ts", /teacherHostRobots\(/);
+    has("src/app/teacher/sitemap.xml/route.ts", /teacherHostSitemapXml\(/);
   });
 });
