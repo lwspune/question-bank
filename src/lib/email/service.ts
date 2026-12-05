@@ -18,6 +18,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { AttemptLite, MockLite, PriorSend, Recipient, StudentLite } from "./recommend";
 import { isIntlOnlyStudent } from "@/lib/sites/intl";
+import { readTeacherIds } from "@/lib/teacher/accounts";
 import { answeredShape } from "@/lib/mocks/answeredShape";
 import { isAnswered } from "@/lib/mocks/answers";
 
@@ -168,6 +169,9 @@ export async function readStudents(
   const { data: members, error: mErr } = await db.from("org_members").select("user_id");
   if (mErr) throw new Error(`readStudents members: ${mErr.message}`);
   const staff = new Set((members ?? []).map((m) => m.user_id as string));
+  // Teacher-site accounts (migration 0319): every job reading this roster is
+  // written for students, so they are left out on both sites.
+  const teachers = await readTeacherIds(db);
 
   const optOutById = new Map<string, boolean>();
   // intl.pyqvault.com students (2026-10-30): every job reading this roster is
@@ -193,7 +197,7 @@ export async function readStudents(
     if (error) throw new Error(`readStudents users: ${error.message}`);
     const batch = data?.users ?? [];
     for (const u of batch) {
-      if (staff.has(u.id) || intlOnly.has(u.id) !== (site === "intl")) continue;
+      if (staff.has(u.id) || teachers.has(u.id) || intlOnly.has(u.id) !== (site === "intl")) continue;
       const meta = (u.user_metadata ?? null) as { full_name?: string; name?: string } | null;
       out.push({
         userId: u.id,
