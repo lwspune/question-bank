@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import Link from "next/link";
+import { ChevronRight, Flame, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import type { QuestionResources } from "@/lib/links/questionResources";
 import type { YearChoice, YearChoiceKey } from "@/lib/pyqs/yearChoices";
@@ -21,14 +23,19 @@ type View = {
 };
 
 /**
- * A PYQs chapter's questions with its year buttons (2026-12-04): All years ·
- * Last 5 years · Last 3 years · the latest year (lib/pyqs/yearChoices). All
- * years is the page's own HTML; another button fetches that view once from
- * GET /api/questions/topics and keeps it, so tapping back is instant. The
- * topics are remounted per view, so each opens fresh at its first topic.
+ * A PYQs chapter's questions, topped by (owner, 2026-12-06):
+ *   [Top 10 most asked] [Download]       Download makes a paper of the years picked
+ *   [All years] [Last 5] [Last 3] [More]  one swipe row; More opens every year, newest first
+ *   N topics, in teaching order          the heading on the topics it names
+ * (lib/pyqs/yearChoices). All years is the page's own HTML; another button
+ * fetches that view once from GET /api/questions/topics and keeps it, so
+ * tapping back is instant. The topics are remounted per view, so each opens
+ * fresh at its first topic.
  */
 export default function ChapterQuestions({
-  choices,
+  ranges,
+  more,
+  topTenHref,
   chapter,
   supabaseUrl,
   chapterId,
@@ -40,7 +47,12 @@ export default function ChapterQuestions({
   taught,
   ...all
 }: View & {
-  choices: YearChoice[];
+  /** All years · Last 5 years · Last 3 years (those that differ from All). */
+  ranges: YearChoice[];
+  /** One choice per year, newest first, shown after a tap on More. */
+  more: YearChoice[];
+  /** The chapter's Top 10 most asked, where it has one. */
+  topTenHref: string | null;
   chapterId: string;
   kind: "pyq" | "practice";
   examId: string;
@@ -58,6 +70,7 @@ export default function ChapterQuestions({
     all,
   });
   const [busy, setBusy] = useState<YearChoiceKey | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   async function pick(c: YearChoice) {
     if (views[c.key]) {
@@ -87,6 +100,7 @@ export default function ChapterQuestions({
   }
 
   const view = views[picked] ?? all;
+  const choices = moreOpen ? [...ranges, ...more] : ranges;
   const choice = choices.find((c) => c.key === picked);
   const count = view.topics.reduce((n, t) => n + t.count, 0);
   const heading = topicsHeading(view.topics, taught);
@@ -95,39 +109,24 @@ export default function ChapterQuestions({
       ? yearsBetween(choice.from, choice.to ?? maxYear)
       : [];
 
+  const chip =
+    "inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-wait";
+
   return (
     <>
-      {heading && <h2 className="section-title mb-3">{heading}</h2>}
-      <div className="mb-3 flex items-start justify-end gap-2">
-        {choices.length > 0 && (
-          <div
-            role="group"
-            aria-label="Years"
-            className="-mx-1 flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 pb-1"
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        {topTenHref && (
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="min-h-10 shrink-0 rounded-full border-orange-200 bg-orange-50 px-4 text-orange-900 hover:bg-orange-100 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-100"
           >
-            {choices.map((c) => {
-              const on = c.key === picked;
-              return (
-                <button
-                  key={c.key}
-                  type="button"
-                  aria-pressed={on}
-                  disabled={busy !== null}
-                  onClick={() => pick(c)}
-                  className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-wait ${
-                    on
-                      ? "border-brand bg-brand text-brand-foreground"
-                      : "bg-card text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {busy === c.key && (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
-                  )}
-                  {c.label}
-                </button>
-              );
-            })}
-          </div>
+            <Link href={topTenHref} prefetch={false}>
+              <Flame className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
+              Top 10 most asked
+            </Link>
+          </Button>
         )}
         <ChapterDownload
           examId={examId}
@@ -136,10 +135,54 @@ export default function ChapterQuestions({
           kind={kind}
           years={downloadYears}
           count={count}
-          hasYearButtons={choices.length > 0}
+          hasYearButtons={ranges.length > 0}
           altLang={altLang}
         />
       </div>
+      {ranges.length > 0 && (
+        <div
+          role="group"
+          aria-label="Years"
+          className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1"
+        >
+          {choices.map((c) => {
+            const on = c.key === picked;
+            return (
+              <button
+                key={c.key}
+                type="button"
+                aria-pressed={on}
+                disabled={busy !== null}
+                onClick={() => pick(c)}
+                className={`${chip} ${
+                  on
+                    ? "border-brand bg-brand text-brand-foreground"
+                    : "bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {busy === c.key && (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                )}
+                {c.label}
+              </button>
+            );
+          })}
+          {!moreOpen && more.length > 0 && (
+            <button
+              type="button"
+              aria-expanded={false}
+              aria-label="More years: one button for each year"
+              disabled={busy !== null}
+              onClick={() => setMoreOpen(true)}
+              className={`${chip} bg-card text-muted-foreground hover:text-foreground`}
+            >
+              More
+              <ChevronRight className="h-4 w-4" aria-hidden />
+            </button>
+          )}
+        </div>
+      )}
+      {heading && <h2 className="section-title mb-3">{heading}</h2>}
       {view.topics.length === 0 ? (
         <p className="rounded-md border p-6 text-muted-foreground">
           No questions from these years yet.
