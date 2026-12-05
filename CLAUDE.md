@@ -409,7 +409,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 - **2026-12-04 (sixth) — The PYQs tab opens your exam's PYQs page, chapters by marks a paper; a 50/50 trial against /browse; a download cart on every page (migrations 0311-0313).**
   - **Why:** the most-viewed tab opened a bare filter page across 50+ exams. Now /questions/<exam> lists every chapter by marks a paper, the chapter page groups by topic, and a student with no exam picks one on /questions.
   - **Personal parts are client islands** (For you, chips, years, ticks, Up next, Hide done), so the cached HTML is the same for everyone. "% right" is right over GRADED answers (0313): a third of answers carry no verdict.
-  - **Trial `pyqs-tab`:** an even last hex digit of the account id keeps /browse. Staff always get /browse (they build papers); a superadmin always gets the new tab.
+  - **Trial `pyqs-tab` ENDED 2026-12-05 (owner, the new tab had problems):** the PYQs tab is /browse for everyone but the superadmin, who keeps the new tab; the pages stay up by address.
   - **The cart pill follows V's hide list** plus the paper editor; its body loads only once the cart holds a question. Box "cart" is read apart from browse+pyqs. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-04 (fifth) — Feedback out in the open: "How was this?" after four study moments, Report for students, 0-10 on the mock result, V's send_feedback (migration 0314).**
   - **Why:** the mock result's one-tap rating drew 155 answers, the /me form 15. Same tap now ends a drill, notes checkpoint, mastered Learn lesson and download; one prompt a day per device (`lib/feedback/studyMoments.ts`).

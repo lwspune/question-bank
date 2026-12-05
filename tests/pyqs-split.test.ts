@@ -4,7 +4,7 @@
  * group, not against last fortnight.
  */
 import { describe, it, expect } from "vitest";
-import { pyqsTabArm, pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
+import { pyqsTabArm, pyqsTabDestination } from "@/lib/pyqs/tabSplit";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
 import { onboardingArm } from "@/lib/growth/snapshot";
 
@@ -39,61 +39,30 @@ describe("pyqsTabArm: which half a student is in", () => {
   });
 });
 
-describe("viewerTabArm: the half the header uses before and after the session", () => {
-  it("uses the session's half once it is there", () => {
-    expect(viewerTabArm({ loading: false, arm: "old" })).toBe("old");
-    expect(viewerTabArm({ loading: false, arm: "new" })).toBe("new");
-  });
-
-  it("keeps the old tab while a signed-in student's session loads, so a quick tap does not cross over", () => {
-    expect(viewerTabArm({ loading: true, arm: null })).toBe("old");
-  });
-
-  it("gives a signed-out visitor (no session, done loading) the new tab", () => {
-    expect(viewerTabArm({ loading: false, arm: null })).toBe("new");
-  });
-});
-
-describe("pyqsTabFromNav with the split", () => {
+describe("pyqsTabFromNav: /browse for everyone but the superadmin (owner, 2026-12-05)", () => {
   const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
   const browseHref = "/browse?examId=x";
 
-  it("sends the old half to the filtered bank", () => {
-    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, arm: "old", browseHref })).toBe(browseHref);
+  it("sends a student, a signed-out visitor and staff to the filtered bank, with or without a remembered chapter", () => {
+    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, browseHref })).toBe(browseHref);
+    expect(pyqsTabFromNav({ bankHref: "/questions/cds", examSlug: "cds", stored, browseHref })).toBe(browseHref);
+    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, browseHref, isSuperadmin: false })).toBe(browseHref);
   });
 
-  it("sends the new half to the remembered chapter or the exam page", () => {
-    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, arm: "new", browseHref })).toBe(
-      "/questions/nda/mathematics/probability"
-    );
-    expect(pyqsTabFromNav({ bankHref: "/questions/cds", examSlug: "cds", stored, arm: "new", browseHref })).toBe("/questions/cds");
+  it("sends a student with no exam to the bare bank, not the exam picker", () => {
+    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, browseHref: "/browse" })).toBe("/browse");
   });
 
-  it("leaves a tab that was never the PYQs page alone in either half (no exam, an intl exam)", () => {
-    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "old", browseHref })).toBe("/browse");
-    expect(pyqsTabFromNav({ bankHref: "/browse?examId=i", examSlug: "imat", stored, arm: "old", browseHref })).toBe("/browse?examId=i");
-  });
-});
-
-describe("pyqsTabFromNav for a student with no exam, and for staff (2026-12-04)", () => {
-  const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
-  const browseHref = "/browse?examId=x";
-
-  it("sends the new half with no exam to the PYQs exam picker, the old half to the bank", () => {
-    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "new", browseHref: "/browse" })).toBe("/questions");
-    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "old", browseHref: "/browse" })).toBe("/browse");
+  it("leaves an intl exam on its own bank", () => {
+    expect(pyqsTabFromNav({ bankHref: "/browse?examId=i", examSlug: "imat", stored, browseHref: "/browse?examId=i" })).toBe("/browse?examId=i");
   });
 
-  it("always sends staff to the bank, whichever half, with or without an exam", () => {
-    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored, arm: "new", browseHref, isStaff: true })).toBe(browseHref);
-    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "new", browseHref: "/browse", isStaff: true })).toBe("/browse");
-  });
-
-  it("gives a superadmin the new tab, whichever half their account falls in (owner, 2026-12-04)", () => {
-    const su = { stored, browseHref, isStaff: true, isSuperadmin: true };
-    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "old" })).toBe("/questions/nda/mathematics/probability");
-    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "new" })).toBe("/questions/nda/mathematics/probability");
-    expect(pyqsTabFromNav({ ...su, bankHref: "/browse", examSlug: null, arm: "old" })).toBe("/questions");
+  it("gives the superadmin the PYQs pages: the remembered chapter, else the exam page, else the picker", () => {
+    const su = { stored, browseHref, isSuperadmin: true };
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda" })).toBe("/questions/nda/mathematics/probability");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/cds", examSlug: "cds" })).toBe("/questions/cds");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/browse", examSlug: null, browseHref: "/browse" })).toBe("/questions");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/browse?examId=i", examSlug: "imat", browseHref: "/browse?examId=i" })).toBe("/browse?examId=i");
   });
 });
 

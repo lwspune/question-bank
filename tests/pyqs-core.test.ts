@@ -322,16 +322,16 @@ describe("paperStrip: the subject's paper, in words", () => {
   });
 });
 
-describe("pyqsTabFromNav: the header's PYQs tab after load", () => {
+describe("pyqsTabFromNav: the superadmin's PYQs tab after load", () => {
   const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
+  const su = { stored, isSuperadmin: true };
 
-  it("swaps the exam page for the chapter the student was last on", () => {
-    expect(pyqsTabFromNav({ bankHref: "/questions/nda", examSlug: "nda", stored })).toBe("/questions/nda/mathematics/probability");
+  it("swaps the exam page for the chapter the superadmin was last on", () => {
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", browseHref: "/browse?examId=n", examSlug: "nda" })).toBe("/questions/nda/mathematics/probability");
   });
 
-  it("leaves any other tab address alone: no exam, an intl exam, an exam with no chapter remembered", () => {
-    expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored })).toBe("/browse");
-    expect(pyqsTabFromNav({ bankHref: "/browse?examId=x", examSlug: "nda", stored })).toBe("/browse?examId=x");
-    expect(pyqsTabFromNav({ bankHref: "/questions/cds", examSlug: "cds", stored })).toBe("/questions/cds");
+  it("leaves any other tab address alone: an intl exam, an exam with no chapter remembered", () => {
+    expect(pyqsTabFromNav({ ...su, bankHref: "/browse?examId=x", browseHref: "/browse?examId=x", examSlug: "nda" })).toBe("/browse?examId=x");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/cds", browseHref: "/browse?examId=c", examSlug: "cds" })).toBe("/questions/cds");
   });
 });
