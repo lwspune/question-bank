@@ -8,6 +8,7 @@ import { fetchPaymentFee } from "@/lib/billing/razorpay";
 import { rupees, type SaleState } from "@/lib/creators/commission";
 import { CREATOR_PASS_VIDEOS, CREATOR_PLATFORM_LABELS, creatorProfileUrl } from "@/lib/creators/apply";
 import { loadCreatorDetail, type CreatorDetail } from "@/lib/creators/dashboardQuery";
+import { whatsappHref } from "@/lib/profile/mobile";
 import { EndCreatorButton, PassButton, PayoutForm, VideoButtons } from "../CreatorActions";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export default async function CreatorDetailPage(props: { params: Promise<{ handl
   const peak = d ? Math.max(1, ...d.days.map((x) => x.n)) : 1;
   const checked = d ? d.videos.filter((v) => v.status === "ok").length : 0;
   const profile = d?.application ? creatorProfileUrl(d.application.platform, d.application.channel) : null;
+  const wa = d?.application ? whatsappHref(d.application.mobile) : null;
 
   return (
     <>
@@ -66,14 +68,18 @@ export default async function CreatorDetailPage(props: { params: Promise<{ handl
                 </p>
                 {d.application && (
                   <p className="mt-1 flex flex-wrap gap-x-3 text-sm">
-                    <a
-                      className="text-brand-accent underline-offset-2 hover:underline"
-                      href={`https://wa.me/91${d.application.mobile}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      WhatsApp {d.application.mobile}
-                    </a>
+                    {wa ? (
+                      <a
+                        className="text-brand-accent underline-offset-2 hover:underline"
+                        href={wa}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        WhatsApp {d.application.mobile}
+                      </a>
+                    ) : (
+                      <span>{d.application.mobile}</span>
+                    )}
                     <span className="text-muted-foreground">
                       {CREATOR_PLATFORM_LABELS[d.application.platform]}, {d.application.followers.toLocaleString("en-IN")} followers
                     </span>

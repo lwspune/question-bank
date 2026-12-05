@@ -8,6 +8,7 @@ import BackToDashboard from "@/app/dashboard/BackToDashboard";
 import { fetchPaymentFee } from "@/lib/billing/razorpay";
 import { rupees } from "@/lib/creators/commission";
 import { CREATOR_PLATFORM_LABELS, creatorProfileUrl } from "@/lib/creators/apply";
+import { whatsappHref } from "@/lib/profile/mobile";
 import { loadCreatorsOverview, type CreatorsOverview } from "@/lib/creators/dashboardQuery";
 import { ApplicationButtons } from "./CreatorActions";
 
@@ -107,6 +108,7 @@ export default async function CreatorsPage() {
                     <tbody>
                       {data.pending.map((a) => {
                         const profile = creatorProfileUrl(a.platform, a.channel);
+                        const wa = whatsappHref(a.mobile);
                         return (
                           <tr key={a.id} className="border-b last:border-0 align-top">
                             <td className="p-3">
@@ -115,14 +117,18 @@ export default async function CreatorsPage() {
                               <p className="text-xs text-muted-foreground">{a.profile}</p>
                             </td>
                             <td className="p-3 tabular-nums">
-                              <a
-                                className="text-brand-accent underline-offset-2 hover:underline"
-                                href={`https://wa.me/91${a.mobile}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {a.mobile}
-                              </a>
+                              {wa ? (
+                                <a
+                                  className="text-brand-accent underline-offset-2 hover:underline"
+                                  href={wa}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {a.mobile}
+                                </a>
+                              ) : (
+                                a.mobile
+                              )}
                             </td>
                             <td className="p-3">{CREATOR_PLATFORM_LABELS[a.platform]}</td>
                             <td className="p-3 break-all">{a.channel}</td>
