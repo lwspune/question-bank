@@ -16,6 +16,7 @@ import {
   type RecentUpload,
 } from "@/lib/dashboard/activity";
 import StatCard from "./StatCard";
+import { countCreatorsWaiting } from "@/lib/creators/applications";
 import { visibleSections, type HubCard, type HubContext } from "./hubCards";
 
 export default async function DashboardPage() {
@@ -36,7 +37,7 @@ export default async function DashboardPage() {
   if (!member) redirect(user ? "/me" : "/browse");
 
   const supabase = createSupabaseServerClient();
-  const [stats, recentUploads, openReportCount, openConceptReportCount, sheetsWaiting] =
+  const [stats, recentUploads, openReportCount, openConceptReportCount, sheetsWaiting, creatorsWaiting] =
     await Promise.all([
       getDashboardStats(supabase, member.orgId),
       member.role === "ADMIN"
@@ -67,6 +68,8 @@ export default async function DashboardPage() {
             .eq("status", "submitted")
             .then(({ count }) => count ?? 0, () => 0)
         : Promise.resolve(0),
+      // Creator applications and videos waiting (0319): same rule as above.
+      superadmin ? countCreatorsWaiting(createSupabaseAdminClient()) : Promise.resolve(0),
     ]);
 
   const isAdmin = member.role === "ADMIN";
@@ -79,6 +82,7 @@ export default async function DashboardPage() {
     openReports: openReportCount,
     openConceptReports: openConceptReportCount,
     sheetsWaiting,
+    creatorsWaiting,
   };
   // The cards live in ./hubCards, grouped into sections; a test there fails if
   // a /dashboard page is not linked.

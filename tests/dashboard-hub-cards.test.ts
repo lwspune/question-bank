@@ -10,6 +10,7 @@ const ctx = (over: Partial<HubContext> = {}): HubContext => ({
   openReports: 0,
   openConceptReports: 0,
   sheetsWaiting: 0,
+  creatorsWaiting: 0,
   ...over,
 });
 
@@ -76,9 +77,12 @@ describe("dashboard hub cards", () => {
       "/dashboard/reports",
       "/dashboard/notes-reports",
       "/dashboard/answer-sheets",
+      "/dashboard/creators",
     ]);
-    const c = ctx({ openReports: 2, openConceptReports: 0, sheetsWaiting: 3 });
-    expect(first.cards.map((card) => card.badge?.(c) ?? 0)).toEqual([2, 0, 3]);
+    const c = ctx({ openReports: 2, openConceptReports: 0, sheetsWaiting: 3, creatorsWaiting: 4 });
+    expect(first.cards.map((card) => card.badge?.(c) ?? 0)).toEqual([2, 0, 3, 4]);
+    expect(first.cards[3].describe(c)).toBe("4 creator applications or videos waiting for you.");
+    expect(first.cards[3].describe(ctx())).toMatch(/^Student creators: sign-ups, sales, what is owed/);
     expect(first.cards[0].describe(c)).toBe("2 open reports need review.");
     expect(first.cards[0].describe(ctx({ openReports: 1 }))).toBe("1 open report needs review.");
   });

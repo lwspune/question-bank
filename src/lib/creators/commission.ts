@@ -37,6 +37,8 @@ export type CreatorSale = {
   refunded: boolean;
   /** Razorpay's fee for this payment, GST on it included; null until read. */
   feePaise: number | null;
+  /** The student who bought it (the owner's page counts buyers). */
+  buyerId?: string;
 };
 
 export type CreatorTerms = { pct: number; startedAt: string; endedAt: string | null };

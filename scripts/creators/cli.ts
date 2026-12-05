@@ -23,13 +23,12 @@
 import { config } from "dotenv";
 config({ path: ".env.local" });
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { CREATOR_HOLD_DAYS, creatorStatement, rupees } from "../../src/lib/creators/commission";
+import { CREATOR_HOLD_DAYS, rupees } from "../../src/lib/creators/commission";
+import { creatorStatementFor } from "../../src/lib/creators/statement";
 import {
   addCreator,
   endCreator,
-  readCreatorSales,
   readCreators,
-  readPaidTotal,
   recordPayout,
   type Creator,
 } from "../../src/lib/creators/service";
@@ -130,15 +129,8 @@ async function report(admin: SupabaseClient) {
   let owedAll = 0;
   console.log(`Creator report, ${asOf.toISOString().slice(0, 10)}. Cleared = paid more than ${CREATOR_HOLD_DAYS} days ago.`);
   for (const c of creators) {
-    const sales = await readCreatorSales(admin, c.userId);
-    for (const s of sales) {
-      if (s.refunded || s.provider !== "razorpay") continue;
-      const fee = await fetchPaymentFee(s.paymentId);
-      if (fee.ok) s.feePaise = fee.feePaise;
-      else console.error(`  fee for ${s.paymentId}: ${fee.error}`);
-    }
-    const paid = await readPaidTotal(admin, c.userId);
-    const st = creatorStatement(sales, { pct: c.pct, startedAt: c.startedAt, endedAt: c.endedAt }, paid, asOf);
+    // The same reader as /dashboard/creators, fees cached (0319).
+    const st = await creatorStatementFor(admin, c, asOf, fetchPaymentFee);
     const counted = st.lines.filter((l) => l.state === "cleared" || l.state === "held").length;
     console.log(`\n${c.handle} (${c.pct}%, ${status(c)})`);
     console.log(`  sales counted ${counted} · cleared ${rupees(st.clearedPaise)} · held ${rupees(st.heldPaise)} · paid ${rupees(st.paidPaise)}`);

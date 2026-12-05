@@ -46,6 +46,8 @@ const SURFACES = [
   join("src", "app", "superadmin", "TeacherRequests.tsx"),
   join("src", "app", "superadmin", "ContactMessages.tsx"),
   join("src", "app", "dashboard", "classes", "ClassLeadsTable.tsx"),
+  join("src", "app", "dashboard", "creators", "page.tsx"),
+  join("src", "app", "dashboard", "creators", "[handle]", "page.tsx"),
 ];
 
 function sourcesUnder(dir: string, out: string[] = []): string[] {

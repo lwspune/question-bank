@@ -53,7 +53,7 @@ const COLS = "user_id, handle, commission_pct, started_at, ended_at, note";
  * 0316), the same function the referral trigger uses, so the two share one
  * clock and can never disagree.
  */
-async function creatorIsActive(admin: SupabaseClient, userId: string): Promise<boolean> {
+export async function creatorIsActive(admin: SupabaseClient, userId: string): Promise<boolean> {
   const { data, error } = await admin.rpc("creator_is_active", { p_user: userId });
   if (error) throw new Error(`creator active read: ${error.message}`);
   return data === true;
@@ -78,6 +78,23 @@ export async function isActiveCreatorCode(admin: SupabaseClient, code: string): 
   if (error) throw new Error(`creator code read: ${error.message}`);
   if (!data) return false;
   return creatorIsActive(admin, (data as { user_id: string }).user_id);
+}
+
+/** The students who joined through a creator, with when (the owner's page charts it). */
+export async function readCreatorFriendJoins(
+  admin: SupabaseClient,
+  creatorId: string
+): Promise<{ friendId: string; joinedAt: string }[]> {
+  const rows = await readAllPages<{ friend_id: string; created_at: string }>((from, to) =>
+    admin
+      .from("referrals")
+      .select("friend_id, created_at")
+      .eq("referrer_id", creatorId)
+      .eq("via_creator", true)
+      .order("friend_id")
+      .range(from, to)
+  );
+  return rows.map((r) => ({ friendId: r.friend_id, joinedAt: r.created_at }));
 }
 
 async function readCreatorFriends(admin: SupabaseClient, creatorId: string): Promise<string[]> {
@@ -138,6 +155,7 @@ export async function readCreatorSales(admin: SupabaseClient, creatorId: string)
       provider: p.payment_provider === "paddle" ? "paddle" : "razorpay",
       refunded: p.status === "revoked",
       feePaise: null,
+      buyerId: p.user_id,
     });
   }
   for (const b of books) {
@@ -150,6 +168,7 @@ export async function readCreatorSales(admin: SupabaseClient, creatorId: string)
       provider: "razorpay",
       refunded: b.status === "revoked",
       feePaise: null,
+      buyerId: b.user_id,
     });
   }
   return sales;
