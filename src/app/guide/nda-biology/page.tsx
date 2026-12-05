@@ -56,6 +56,7 @@ export default async function NdaBiologyLanding() {
         description="A 199-question analysis of the Biology half of GAT PART B, 2017–2026. Recall vs Apply vs Verify strands, 9 chapter playbooks, 50-fact reference, and the trap shapes NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA Biology Guide"
         title="How NDA Biology actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the Biology half of GAT PART B from 2017 to 2026. We mapped the 9 chapter playbooks, the 50 most-tested named-fact pairs, the year-on-year drift (the paper has NOT hardened), and the distractor traps — so you can prep what the exam actually tests.`}

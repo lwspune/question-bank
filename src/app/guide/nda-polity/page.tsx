@@ -56,6 +56,7 @@ export default async function NdaPolityLanding() {
         description="A 99-question analysis of the Polity section of GAT PART A, 2017–2026. Cornerstone vs Foundation Recall vs Specialist Wildcard tier-strands, 4 chapter playbooks, ~80-entry Articles + Amendments + Bodies + Schedules reference, and the trap shapes NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA Polity Guide"
         title="How NDA Polity actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the Polity section of GAT PART A from 2017 to 2026 — the smallest GAT section (avg 5 q/paper). We mapped the 4 chapter playbooks, the ~80 most-tested Articles + Amendments + Constitutional Bodies + Parts/Schedules, the year-on-year drift (paper has NOT consistently hardened — 2026 NDA-1 was the hardest, 2020/2021 the easiest), and the distractor traps — paired-fact swaps + procedural confusion + multi-statement verify — so you can prep what the exam actually tests.`}

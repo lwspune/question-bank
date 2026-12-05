@@ -99,6 +99,7 @@ export default async function NdaHistoryStrategy() {
         description="Evidence-led NDA PART A History preparation: three chapter-tier strands matched to the bank's actual weights, per-chapter must-drill subtopics, test-day attempt order, and a ~31-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in PART A History with ~${totalHours} hours`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} PART A History questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Per-paper max ≈ ${STRATEGY_HEADLINE.totalMarks} marks. Three chapter-tier strands matched to the bank's actual weights — Modern India is the cornerstone (47% of bank · 34% HARD); Ancient + Medieval are foundation recall (37% · 28% HARD avg); World History is the quick-win pocket (16% · 20% HARD).`}

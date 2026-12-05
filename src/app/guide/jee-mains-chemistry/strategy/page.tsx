@@ -81,6 +81,7 @@ export default async function JeeMainsChemistryStrategy() {
     >
       <GuideJsonLd type="Article" path={`${GUIDE_BASE}/strategy`} headline={TITLE} description={DESCRIPTION} />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${h.targetMarks}+ by taking the paper in the right order`}
         subtitle={`${h.paperQ} questions × ${h.marksPerCorrect} marks = ${h.totalMarks}, with ${h.penaltyPerWrong} mark lost for each wrong answer, on a clock shared with Physics and Maths. Chemistry is the section where many questions are answered on sight, so the plan is about order: what to answer first, what to calculate after, and what to guess.`}

@@ -121,6 +121,7 @@ export default function PlaybooksIndex() {
         description="Twenty-two playbooks for MHT-CET Mathematics — one per chapter above 0.9 questions per paper. Each: how the chapter is tested, its sub-skills, its traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks behind ${coveredPerPaper.toFixed(1)} of the ${OVERVIEW.paper.questions} questions`}
         subtitle={playbooksBlurb}

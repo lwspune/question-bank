@@ -73,6 +73,7 @@ export default function PlaybooksIndex() {
         description="Seven playbooks for NDA PART A Geography — one per chapter. Each: how the chapter is tested, the sub-skills, the traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} chapter playbooks behind every NDA Geography question`}
         subtitle="One playbook per chapter (subtopics avg 5 q each — per-subtopic playbooks would proliferate without adding clarity). Grouped by the strategic axis that matters: Recall / Apply / Verify."

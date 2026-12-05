@@ -78,6 +78,7 @@ export default function NdaMathsLanding() {
         description="A 2,280-question analysis of every NDA Maths paper from 2017 to 2026 — principles, strategy, traps, and how to score 100+."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA Mathematics Guide"
         title="How NDA Mathematics actually works"
         subtitle="A 2,280-question analysis of every paper from 2017 to 2026. We mapped the principles, the compound tricks, the year-on-year drift, and the distractor traps — so you can study what the exam actually tests, not what a textbook tells you to."

@@ -73,6 +73,7 @@ export default function CdsMathsTraps() {
         description="The mistakes that cost marks on CDS Elementary Mathematics — the blind guess, the time sink, the average of two speeds, the percentage on the wrong base — each with the check that avoids it."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How CDS Maths costs you marks when you know the maths"
         subtitle={`A wrong answer loses a third of a mark, and there are ${h.minutesPerQuestion} minutes a question. So two of the traps below are about the paper, not the mathematics: guessing blind, and staying too long. The rest are the slips that produce the wrong options CDS reuses from paper to paper.`}

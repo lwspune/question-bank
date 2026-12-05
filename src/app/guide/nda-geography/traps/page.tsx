@@ -78,6 +78,7 @@ export default async function Traps() {
         description="How candidates who know geography still lose marks. Mineral-state swap, river-state misalignment, peak-range swap, Coriolis-direction flip, warm/cold-current swap, rock-classification error."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the geography"
         subtitle="Geography distractors are a MIX — paired-fact swap (state↔river, mineral↔state, peak↔range, crop↔season) dominates Recall; mechanism-direction flips (Coriolis direction, current temperature, plate-boundary outcome) dominate Apply; multi-statement partial-credit + universal-claim traps dominate Verify. Different from Chemistry (compound identity), Physics (formula misapplication), Biology (paired-fact-recall only). Each trap below is illustrated on a real PYQ where one exists."

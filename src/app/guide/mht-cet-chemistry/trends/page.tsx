@@ -137,6 +137,7 @@ export default async function Trends() {
         description={`What changed across ${TOTAL_PAPERS} MHT-CET papers and ${TOTAL_Q} past-year Chemistry questions. EASY fell to 42% in 2025 and came back in 2026; Structure of Atom halved and stayed down; three chapters rose. Every comparison is a per-paper rate.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle={`Since 2025 the papers have weighted Chemistry differently, and 2025 alone made it less easy; neither shows unless you date your practice papers. Everything below is measured across ${TOTAL_PAPERS} papers and ${TOTAL_Q} questions from ${YEARS[0]} to ${YEARS[YEARS.length - 1]}.`}

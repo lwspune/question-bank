@@ -72,6 +72,7 @@ export default function PlaybooksIndex() {
         description="Sixteen playbooks for NDA English — one per major subtopic. Each: how the question is asked, the sub-skills, the traps, and a one-click drill link."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Playbooks"
         title={`${PLAYBOOKS.length} playbooks behind every NDA English question`}
         subtitle="Each chapter of NDA English is a sealed question-type. One playbook per major subtopic, grouped by the strategic axis that matters: Recall / Rule / Reason."

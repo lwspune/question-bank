@@ -44,6 +44,7 @@ export default function ReferencePage() {
     >
       <GuideJsonLd type="Article" path={`${GUIDE_BASE}/reference`} headline={TITLE} description={DESCRIPTION} />
       <GuideHero
+        foldSubtitle
         eyebrow="Reference"
         title={`The ${ENTRIES} formulas, reactions and facts the paper tests`}
         subtitle="One page, grouped by chapter in playbook order. The Calculate chapters carry their formulas, the Reactions chapters their reagents and named reactions, the Structure chapters their orders, rules and tables."

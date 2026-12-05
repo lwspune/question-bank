@@ -88,6 +88,7 @@ export default function MhtCetPhysicsTraps() {
         description="The habits that cost marks in MHT-CET Physics: leaving a bubble blank with no negative marking, letting the shared Paper II clock drift, computing both sides of a ratio question, and figures read from memory."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How MHT-CET Physics loses you marks even when you know the physics"
         subtitle={`Two things make this exam's trap list unlike NDA's or JEE's, and neither is physics. The penalty for a wrong answer is ${STRATEGY_HEADLINE.penaltyPerWrong}, so every reflex built on an exam that deducts for a wrong answer is harmful here — and Physics shares a ${STRATEGY_HEADLINE.sharedPaperMinutes}-minute paper with Chemistry, so several shapes below are TIME traps. At about ${STRATEGY_HEADLINE.minutesPerQuestion} minutes a Physics question, that is where marks are lost.`}

@@ -65,6 +65,7 @@ export default async function Trends() {
         description="Year-by-year chapter drift in NDA PART B Physics across 19 papers. The paper hardened ~19× per question. E&M tripled in 2022. Laws of Motion grew 3× in 2023–24."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="Two structural shifts dominate the 2017–2026 window: a chapter-mix reweighting (E&M tripled, Laws of Motion grew 3×, Modern Physics faded) and — far more important — a difficulty hardening. Per-question, the 2026 paper is ~22× more difficulty-dense than 2021. If you only practiced one cohort of papers, you have a blind spot."

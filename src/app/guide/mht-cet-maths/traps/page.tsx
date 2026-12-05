@@ -88,6 +88,7 @@ export default function MhtCetMathsTraps() {
         description="The habits that cost marks on MHT-CET Paper I: leaving a bubble blank on an exam with no negative marking, the five-minute counting question inside a 1.8-minute budget, one perpendicularity condition written four ways, and a dead chapter every practice paper still contains."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How MHT-CET loses you marks even when you know the maths"
         subtitle={`Two things make this exam's trap list unlike NDA's or JEE's, and both are structural rather than mathematical. The penalty for a wrong answer is ${STRATEGY_HEADLINE.penaltyPerWrong}, so every reflex built on an exam that deducts for a wrong answer is harmful here — and Paper I is ${STRATEGY_HEADLINE.paperQ} questions in ${STRATEGY_HEADLINE.durationMin} minutes, so several of the shapes below are TIME traps rather than mathematical ones. At ${STRATEGY_HEADLINE.minutesPerQuestion} minutes a question, that is where the marks are lost.`}

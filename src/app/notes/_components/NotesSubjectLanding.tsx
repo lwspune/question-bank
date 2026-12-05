@@ -106,7 +106,7 @@ export default async function NotesSubjectLanding({
         description={intro}
       />
 
-      <GuideHero eyebrow={`${first.subjectDisplay} · Free chapter-wise notes`} title={title} subtitle={intro} />
+      <GuideHero foldSubtitle eyebrow={`${first.subjectDisplay} · Free chapter-wise notes`} title={title} subtitle={intro} />
 
       <section className="mt-2 grid gap-4 sm:mt-4">
         <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">

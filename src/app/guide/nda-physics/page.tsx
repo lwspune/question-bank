@@ -56,6 +56,7 @@ export default async function NdaPhysicsLanding() {
         description="A 473-question analysis of the Physics half of GAT PART B, 2017–2026. Recall vs Apply vs Reason strands, 14 chapter playbooks, formula compendium, and the trap shapes NDA reuses."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="NDA Physics Guide"
         title="How NDA Physics actually works"
         subtitle={`A ${OVERVIEW.totalQ.toLocaleString("en-IN")}-question analysis of the Physics half of GAT PART B from 2017 to 2026. We mapped the 14 chapter playbooks, the formula compendium, the year-on-year drift, and the distractor traps — so you can prep what the exam actually tests.`}

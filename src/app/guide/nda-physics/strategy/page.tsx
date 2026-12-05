@@ -118,6 +118,7 @@ export default async function NdaPhysicsStrategy() {
         description="Evidence-led NDA PART B Physics preparation: three skill strands with a %HARD-aware tier overlay, per-chapter must-drill subtopics, test-day attempt order, and a ~50-hour time-budget plan."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ in PART B Physics with ~50 hours`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} PART B Physics questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks − ${STRATEGY_HEADLINE.penaltyPerWrong} per wrong. Three skill strands with a %HARD-aware drill posture per chapter.`}

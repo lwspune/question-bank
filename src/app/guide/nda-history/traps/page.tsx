@@ -80,6 +80,7 @@ export default async function Traps() {
         description="How candidates who know History still lose marks. Reformer-movement swap, ruler-dynasty swap, scholar-text swap, Act-year swap, traveller-by-era out-of-sequence, multi-statement partial-credit."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the history"
         subtitle="History distractors are dominantly PAIRED-FACT SWAPS (king↔dynasty, scholar↔text, viceroy↔era, treaty↔year, reformer↔movement) — same genre as Biology. Plus CHRONOLOGY-SEQUENCE traps (traveller-by-era out-of-order, freedom-event mis-sequencing, EIC date confusion). Plus MULTI-STATEMENT VERIFY (partial-credit, universal-claim, match-list misalignment). Different from Chemistry (compound identity), Physics (formula misapplication), English (near-synonym). Each trap below is illustrated on a real PYQ where one exists."

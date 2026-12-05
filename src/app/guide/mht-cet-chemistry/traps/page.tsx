@@ -88,6 +88,7 @@ export default function MhtCetChemistryTraps() {
         description="The habits that cost marks in MHT-CET Chemistry, a paper that is only 3% HARD: leaving a bubble blank, starting with the calculations, units left unconverted, and look-alike reagents."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How MHT-CET Chemistry loses you marks even when you know the chemistry"
         subtitle={`Only 3% of this paper is HARD, so marks are not lost to difficulty. They are lost to misreading — a look-alike reagent, a unit, an exception — and to time: the penalty for a wrong answer is ${STRATEGY_HEADLINE.penaltyPerWrong}, and Chemistry shares a ${STRATEGY_HEADLINE.sharedPaperMinutes}-minute paper with Physics, at about ${STRATEGY_HEADLINE.minutesPerQuestion} minutes a Chemistry question.`}

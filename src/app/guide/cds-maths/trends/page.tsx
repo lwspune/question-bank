@@ -92,6 +92,7 @@ export default async function Trends() {
         description={`What changed across ${PAPERS.length} CDS Elementary Mathematics papers and ${TOTAL_Q} past-year questions, ${FIRST_YEAR} to ${LAST_YEAR}: chapter weights by period, the HARD share by year, and every chapter paper by paper.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle={`Every CDS Maths paper from ${PAPERS[0].title} to ${PAPERS[PAPERS.length - 1].title}, chapter by chapter. Each paper is 100 questions, so a count in one paper compares directly with a count in another.`}

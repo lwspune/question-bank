@@ -139,7 +139,7 @@ export function makeNdaPlaybookRoute(s: NdaPlaybookSettings) {
             headline={`${playbook.name} — ${s.displayName} playbook`}
             description={playbook.summary}
           />
-          <GuideHero eyebrow="Playbook" title={playbook.name} subtitle={playbook.summary}>
+          <GuideHero foldSubtitle eyebrow="Playbook" title={playbook.name} subtitle={playbook.summary}>
             <StatBlock stats={stats} />
           </GuideHero>
 

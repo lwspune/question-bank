@@ -80,6 +80,7 @@ export default async function Traps() {
         description="How candidates who know Polity still lose marks. Article-subject swap, Amendment-year confusion, body-function swap, Money Bill vs Finance Bill, multi-statement partial-credit."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How NDA loses you marks even when you know the Polity"
         subtitle="Polity distractors split into 3 genres: PAIRED-FACT SWAPS (Article↔subject, Amendment↔year, body↔function, HC↔territorial jurisdiction — same genre as Biology + History recall), PROCEDURAL CONFUSION (Money Bill vs Finance Bill, Speaker vs President powers, original vs appellate jurisdiction, constitutional vs statutory body — Polity-specific institutional-procedure distinctions, unique among NDA subjects), and MULTI-STATEMENT VERIFY (partial-credit, universal-claim, match-list misalignment). Each trap below is illustrated on a real PYQ where one exists."

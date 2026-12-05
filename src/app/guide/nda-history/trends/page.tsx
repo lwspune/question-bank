@@ -65,6 +65,7 @@ export default async function Trends() {
         description="Year-by-year chapter drift in NDA PART A History across 19 papers. The paper has NOT consistently hardened. Modern dominated 2017–2020, Ancient surged 2022–2024."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Trends"
         title={report.claim}
         subtitle="The most important pattern in NDA History trends is the ABSENCE of monotonic hardening — UNLIKE Physics, History bounces 19% to 42% HARD across the 10-year window with no trajectory. 2021 was peak HARD (42%); 2026 NDA-1 was the easiest (10%); recent average ~26%. But the chapter MIX shifted dramatically: Modern dominated 2017–2020 (~55% of paper), Ancient surged 9–10 q/yr from 2022 onwards (was ~2 before). Drill all 10 years equally."

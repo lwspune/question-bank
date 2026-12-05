@@ -74,6 +74,7 @@ export default function JeeMainsMathsTraps() {
         description="The mistakes that cost marks on JEE Mains Mathematics — the blank MCQ, the blind numeric guess, the shifted conic, the signed area — each with the check that avoids it."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="How JEE Mains Maths costs you marks when you know the maths"
         subtitle={`A right answer earns ${h.marksPerCorrect} and a wrong one loses ${h.penaltyPerWrong}, on multiple-choice and numeric questions alike, on a clock shared with two other subjects. So the first traps below are about the paper, not the mathematics. The rest are the slips that produce the wrong options JEE reuses from shift to shift.`}

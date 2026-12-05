@@ -40,6 +40,7 @@ export default function MhtCetGuideIndex() {
       />
 
       <GuideHero
+        foldSubtitle
         eyebrow="MHT-CET guides"
         title="Strategy guides for MHT-CET"
         subtitle={PAGE_INTRO}

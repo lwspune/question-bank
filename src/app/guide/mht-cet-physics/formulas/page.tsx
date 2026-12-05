@@ -52,6 +52,7 @@ export default function FormulasPage() {
         description={`The ${FORMULA_STATS.formulas} formulas MHT-CET Physics actually tests, grouped across ${FORMULA_STATS.chapters} chapters. Symbol legend and the recurring trap for each.`}
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Formulas"
         title={`The ${FORMULA_STATS.formulas} formulas MHT-CET Physics actually tests`}
         subtitle={`One page, every formula grouped by chapter, cornerstones first. Each entry shows the formula, the symbol legend, and the trap that costs marks. Physics gets about a minute a question — a formula you have to derive in the hall is a formula you have already lost time to.`}

@@ -52,6 +52,7 @@ export default function ReferenceTablesPage() {
         description="The ~80 Articles + Constitutional Amendments + Bodies + Parts/Schedules NDA PART A Polity actually tests, grouped into 4 themed clusters."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Reference tables"
         title={`The ${REFERENCE_STATS.facts} Articles + Amendments + Bodies + Parts NDA Polity actually tests`}
         subtitle="Single page, named-fact reference grouped by domain. Key Articles ↔ Subject (~32 article-pair anchors — the bank's #1 cross-chapter lever, 28 q reference Articles). Constitutional Amendments ↔ Year ↔ Theme (~18 entries). Constitutional Bodies ↔ Function ↔ Article (~19 entries — densest CTA target). Parts ↔ Schedules ↔ Content (~11 structural entries). Each row links to the playbook where that fact most appears. Bookmark and active-recall the morning of the exam."

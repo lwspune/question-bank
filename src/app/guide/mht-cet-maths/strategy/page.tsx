@@ -164,6 +164,7 @@ export default async function MhtCetMathsStrategy() {
         description="MHT-CET Paper I is 50 Maths questions in 90 minutes with no negative marking, so the strategic axis is order and time budget. Three strands with a drill posture, must-drill subtopics and study hours per chapter, plus the four tail chapters and the 2025 syllabus move."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Strategy"
         title={`Score ${STRATEGY_HEADLINE.targetMarks}+ on Paper I by deciding ORDER, not what to skip`}
         subtitle={`${STRATEGY_HEADLINE.paperQ} Mathematics questions × ${STRATEGY_HEADLINE.marksPerCorrect} marks = ${STRATEGY_HEADLINE.totalMarks} marks in ${STRATEGY_HEADLINE.durationMin} minutes, with a penalty of ${STRATEGY_HEADLINE.penaltyPerWrong} for a wrong answer. Nothing is deducted here, so every bubble gets filled and the only real decisions are what you answer first and how long you are allowed to stay.`}

@@ -38,6 +38,7 @@ export default function CdsGuideIndex() {
       />
 
       <GuideHero
+        foldSubtitle
         eyebrow="CDS guides"
         title="Strategy guides for CDS"
         subtitle={PAGE_INTRO}

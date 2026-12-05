@@ -100,6 +100,7 @@ export default async function Traps() {
         description="How students who know the math still lose marks. Factor-of-2 errors, sign-flip distractors, quadrant confusion, domain misses — measured against the live bank with worked examples."
       />
       <GuideHero
+        foldSubtitle
         eyebrow="Traps"
         title="Why students who know the math still lose marks"
         subtitle="Most NDA Maths losses aren't from not knowing the formula — they're from factor-of-2 slips, sign-flips, quadrant confusion, and domain misses on the last step. Every claim on this page is measured against the live 2,280-question bank."

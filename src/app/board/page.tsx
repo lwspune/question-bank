@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import KnowMore from "@/components/KnowMore";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import { boardIndexGroups } from "@/lib/board/examIndex";
@@ -25,10 +26,12 @@ export default function BoardIndex() {
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <header className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">Textbook Solutions</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Your board textbook, chapter by chapter, laid out the way the book teaches it. Every solved example,
-            exercise and miscellaneous question has a model answer.
-          </p>
+          <KnowMore className="mt-1.5">
+            <p>
+              Your board textbook, chapter by chapter, laid out the way the book teaches it. Every solved example,
+              exercise and miscellaneous question has a model answer.
+            </p>
+          </KnowMore>
         </header>
 
         <ExamGapNotice

@@ -35,6 +35,7 @@ export default function NdaGuideIndex() {
         />
         <div>
           <GuideHero
+            foldSubtitle
             eyebrow="NDA Guides"
             title="NDA strategy guides"
             subtitle="One guide per NDA subject, ten in all, each built from that subject's own past papers since 2017."
