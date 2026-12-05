@@ -169,6 +169,11 @@ export const EXTRA_CHAPTERS: Partial<Record<BiSubjectKey, Record<string, string[
       "Cleansing Agents",
     ],
   },
+  // BSEB Biology still examines the old NCERT chapter on food production
+  // (2026 Set B: B10, the explant of tissue culture). Old NCERT section titles.
+  biology: {
+    "Strategies for Enhancement in Food Production": ["Animal Husbandry", "Plant Breeding", "Single Cell Proteins", "Tissue Culture"],
+  },
 };
 
 export function subtopicCatalog(subject: BiSubject): Map<string, string[]> {
