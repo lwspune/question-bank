@@ -35,7 +35,7 @@ export const DATA = join(__dirname, "data"); // committed: transcriptions + answ
 export const DERIVED = join(__dirname, "derived"); // committed: the blind pass + the ticks as read
 
 /** Filled by seed-exam.ts --apply. Empty means "not seeded yet" and commit refuses. */
-export const EXAM_ID_BR_12 = "";
+export const EXAM_ID_BR_12 = "d1606b01-c5ea-484f-88dc-bb31cfa32a64";
 export const EXAM_NAME_BR_12 = "Bihar Board Class 12";
 
 export type BiSubjectKey = "physics" | "chemistry" | "maths" | "biology";
