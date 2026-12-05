@@ -1260,6 +1260,71 @@ export type Database = {
         }
         Relationships: []
       }
+      creator_applications: {
+        Row: {
+          channel: string
+          created_at: string
+          decided_at: string | null
+          declared_graduate: boolean
+          followers: number
+          id: string
+          mobile: string
+          name: string
+          platform: string
+          reject_reason: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          created_at?: string
+          decided_at?: string | null
+          declared_graduate: boolean
+          followers: number
+          id?: string
+          mobile: string
+          name: string
+          platform: string
+          reject_reason?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          decided_at?: string | null
+          declared_graduate?: boolean
+          followers?: number
+          id?: string
+          mobile?: string
+          name?: string
+          platform?: string
+          reject_reason?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      creator_payment_fees: {
+        Row: {
+          fee_paise: number
+          payment_id: string
+          read_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          fee_paise: number
+          payment_id: string
+          read_at?: string
+        }
+        Update: {
+          fee_paise?: number
+          payment_id?: string
+          read_at?: string
+        }
+        Relationships: []
+      }
       creator_payouts: {
         Row: {
           amount_paise: number
@@ -1318,6 +1383,45 @@ export type Database = {
         }
         Relationships: []
       }
+      creator_videos: {
+        Row: {
+          created_at: string
+          creator_id: string
+          decided_at: string | null
+          id: string
+          invalid_reason: string | null
+          status: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          creator_id: string
+          decided_at?: string | null
+          id?: string
+          invalid_reason?: string | null
+          status?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          decided_at?: string | null
+          id?: string
+          invalid_reason?: string | null
+          status?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_videos_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creators"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       creators: {
         Row: {
           commission_pct: number
@@ -1325,6 +1429,7 @@ export type Database = {
           ended_at: string | null
           handle: string
           note: string | null
+          pass_entitlement_id: string | null
           started_at: string
           user_id: string
         }
@@ -1335,6 +1440,7 @@ export type Database = {
           ended_at?: string | null
           handle: string
           note?: string | null
+          pass_entitlement_id?: string | null
           started_at?: string
           user_id: string
         }
@@ -1344,10 +1450,19 @@ export type Database = {
           ended_at?: string | null
           handle?: string
           note?: string | null
+          pass_entitlement_id?: string | null
           started_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "creators_pass_entitlement_id_fkey"
+            columns: ["pass_entitlement_id"]
+            isOneToOne: false
+            referencedRelation: "entitlements"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       daily_reveals: {
         Row: {
@@ -6078,6 +6193,22 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_accounts: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       tracker_sync_targets: {
         Row: {
           created_at: string
@@ -6702,6 +6833,10 @@ export type Database = {
         Args: { p_reason: string; p_submission: string }
         Returns: undefined
       }
+      approve_creator_application: {
+        Args: { p_handle: string; p_id: string }
+        Returns: string
+      }
       auth_user_id_by_email: { Args: { p_email: string }; Returns: string }
       auth_user_names: {
         Args: { p_ids: string[] }
@@ -7115,6 +7250,10 @@ export type Database = {
           q_count: number
           subtopic_id: string
         }[]
+      }
+      grant_creator_pass: {
+        Args: { p_by: string; p_user: string }
+        Returns: string
       }
       homework_replace_items: {
         Args: { p_groups?: Json; p_items: Json; p_plan_id: string }
