@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, User } from "lucide-react";
+import { BadgeIndianRupee, FilePlus2, Files, LogOut, Settings, User } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
@@ -52,9 +53,36 @@ export default function TeacherHeaderBar({
           )}
         </div>
       </div>
+      <nav aria-label="Teacher site" className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-2 sm:px-6">
+        {NAV.map((item) => {
+          const active = here === item.href || here.startsWith(`${item.href}/`);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                active ? "bg-brand text-brand-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
+              )}
+            >
+              <item.icon className="h-4 w-4" aria-hidden />
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }
+
+/** The teacher site's own pages (Phase 2): served at the root of the teacher host. */
+const NAV = [
+  { href: "/browse", label: "Make a paper", icon: FilePlus2 },
+  { href: "/papers", label: "My papers", icon: Files },
+  { href: "/settings", label: "Name and logo", icon: Settings },
+  { href: "/pricing", label: "Teacher Plan", icon: BadgeIndianRupee },
+] as const;
 
 function TeacherAccountLinks({ email }: { email: string }) {
   const router = useRouter();
@@ -75,7 +103,7 @@ function TeacherAccountLinks({ email }: { email: string }) {
 
   return (
     <>
-      {/* The student /account page is not a teacher's; a teacher account page comes with the plan (Phase 2). */}
+      {/* The student /account page is not a teacher's: name, logo and plan are their own pages. */}
       <span className="hidden max-w-[16rem] items-center gap-1.5 truncate text-sm text-muted-foreground sm:flex" title={email}>
         <User className="h-4 w-4 shrink-0" aria-hidden />
         <span className="truncate">{email}</span>

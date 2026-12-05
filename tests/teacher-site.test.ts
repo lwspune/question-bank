@@ -74,6 +74,14 @@ describe("what the teacher host does with a request", () => {
     expect(teacherHostDecision("/sitemap.xml", "")).toEqual({ kind: "rewrite", path: "/teacher/sitemap.xml" });
   });
 
+  it("serves the builder, My papers, settings and pricing from the teacher tree, query kept (Phase 2)", () => {
+    expect(teacherHostDecision("/browse", "?examId=x&page=2")).toEqual({ kind: "rewrite", path: "/teacher/browse?examId=x&page=2" });
+    expect(teacherHostDecision("/papers", "")).toEqual({ kind: "rewrite", path: "/teacher/papers" });
+    expect(teacherHostDecision("/papers/3f1c", "")).toEqual({ kind: "rewrite", path: "/teacher/papers/3f1c" });
+    expect(teacherHostDecision("/settings", "")).toEqual({ kind: "rewrite", path: "/teacher/settings" });
+    expect(teacherHostDecision("/pricing", "?from=x")).toEqual({ kind: "rewrite", path: "/teacher/pricing?from=x" });
+  });
+
   it("records the teacher account at its own /welcome, keeping the query", () => {
     expect(teacherHostDecision("/welcome", "?next=%2F")).toEqual({ kind: "rewrite", path: "/teacher/welcome?next=%2F" });
   });
@@ -101,7 +109,7 @@ describe("what the teacher host does with a request", () => {
   });
 
   it("sends every PYQ Vault student page back to www, permanently, query kept", () => {
-    for (const p of ["/browse", "/me", "/notes/nda-maths", "/mock", "/pricing", "/dashboard", "/intl"]) {
+    for (const p of ["/me", "/notes/nda-maths", "/mock", "/dashboard", "/intl", "/papers-extra", "/browse-start"]) {
       expect(teacherHostDecision(p, "?a=1"), p).toEqual({
         kind: "redirect",
         url: `https://www.pyqvault.com${p}?a=1`,

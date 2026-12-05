@@ -11,19 +11,25 @@ export default function TeacherStartCta() {
   if (loading) return <div className="h-10 w-56 rounded-md bg-muted/60" aria-hidden />;
   if (session) {
     return (
-      <p className="text-sm font-medium" role="status">
-        Your teacher account is ready. The paper builder opens here soon.
-      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button asChild>
+          <Link href="/browse">Make a paper</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/papers">My papers</Link>
+        </Button>
+      </div>
     );
   }
-  const next = encodeURIComponent(teacherAuthNext("/"));
+  // A new account goes straight to the builder.
+  const next = encodeURIComponent(teacherAuthNext("/browse"));
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button asChild>
         <Link href={`/signup?next=${next}`}>Create a free teacher account</Link>
       </Button>
       <Button asChild variant="outline">
-        <Link href={`/login?next=${next}`}>Sign in</Link>
+        <Link href={`/login?next=${encodeURIComponent(teacherAuthNext("/"))}`}>Sign in</Link>
       </Button>
     </div>
   );

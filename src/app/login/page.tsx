@@ -220,6 +220,23 @@ function LoginSection() {
 }
 
 function BrandPanel() {
+  const teacherSite = useTeacherSite();
+  // The teacher site (TEACHER_SITE_SPEC.md): a teacher's words, no student pass.
+  if (teacherSite) {
+    return (
+      <AuthBrandPanel
+        heading={
+          <>
+            Real past-year questions.
+            <br />
+            Your own question paper.
+          </>
+        }
+        body="Pick questions by exam, chapter, difficulty and year, and download the paper with its answer key. Your first paper is free."
+        footer="PYQ Vault for teachers."
+      />
+    );
+  }
   return (
     <>
         {/*

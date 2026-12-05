@@ -88,6 +88,9 @@ function isShared(pathname: string): boolean {
 }
 
 /** What the teacher host does with a request for `pathname` (+ its `search`, "?..." or ""). */
+/** The teacher site's own pages, served from /teacher<path> (Phase 2). */
+const TEACHER_PAGES = ["/browse", "/papers", "/settings", "/pricing"] as const;
+
 export function teacherHostDecision(pathname: string, search: string): HostDecision {
   if (pathname === "/") return { kind: "rewrite", path: TEACHER_TREE };
   if (pathname === "/robots.txt") return { kind: "rewrite", path: `${TEACHER_TREE}/robots.txt` };
@@ -95,6 +98,11 @@ export function teacherHostDecision(pathname: string, search: string): HostDecis
   // PYQ Vault's onboarding asks a student for exams and a mobile number; here
   // the handler records the teacher account and sends them on.
   if (pathname === "/welcome") return { kind: "rewrite", path: `${TEACHER_TREE}/welcome${search}` };
+  // Phase 2: the builder (today's /browse view), My papers, the name and logo,
+  // and the Teacher Plan, each under the same address a teacher types.
+  if (TEACHER_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    return { kind: "rewrite", path: `${TEACHER_TREE}${pathname}${search}` };
+  }
   if (isShared(pathname)) return NEXT;
   return { kind: "redirect", url: `${SITE_URL}${pathname}${search}`, permanent: true };
 }
