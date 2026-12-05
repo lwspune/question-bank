@@ -68,15 +68,14 @@ describe("V's explanation does NOT carry the line (removed 2026-11-11, owner: di
   });
 });
 
-describe("on /questions the Fix line takes the place of the sign-in sentence (2026-11-07)", () => {
-  it("passes the sentence as the line's fallback, so a signed-in student with mistakes sees one, not both", () => {
+describe("on /questions the sign-in sentence is gone; the Fix line stays (owner, 2026-12-06)", () => {
+  // The sentence asked a signed-in student to sign in, and the owner found it
+  // not needed. The Fix line still shows when mistakes are waiting, alone.
+  it("renders the Fix line with no fallback", () => {
     const page = read("src", "app", "questions", "[examSlug]", "[subjectSlug]", "[chapterSlug]", "page.tsx");
-    const open = page.indexOf("<ChapterFixLine");
-    const sentence = page.indexOf("Try each question before you open its answer");
-    const close = page.indexOf("</ChapterFixLine>");
-    expect(open).toBeGreaterThan(-1);
-    expect(sentence).toBeGreaterThan(open);
-    expect(close).toBeGreaterThan(sentence);
+    expect(page).not.toContain("Try each question before you open its answer");
+    expect(page).toContain("<ChapterFixLine");
+    expect(page).not.toContain("</ChapterFixLine>");
   });
 
   it("the line renders its fallback when nothing is waiting", () => {

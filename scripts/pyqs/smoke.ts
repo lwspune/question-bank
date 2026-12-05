@@ -121,7 +121,7 @@ async function main() {
     const minYear = big?.profile?.minYear ?? null;
     const maxYear = big?.profile?.maxYear ?? null;
     if (!big || minYear === null || maxYear === null) continue;
-    const choice = yearChoices(yearsBetween(minYear, maxYear)).find((y) => y.key === "last3");
+    const choice = yearChoices(yearsBetween(minYear, maxYear)).ranges.find((y) => y.key === "last3");
     if (!choice || choice.from === null) continue;
     const read = async (from?: number) => {
       const { data, error } = await anon.rpc("get_chapter_topic_page", {
