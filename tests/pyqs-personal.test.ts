@@ -22,6 +22,7 @@ import {
 } from "@/lib/pyqs/forYou";
 import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
 import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
+import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
 import { examIndexCards, searchExams, startWith } from "@/lib/pyqs/examIndex";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
 import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
@@ -368,6 +369,49 @@ describe("the PYQs Exams menu", () => {
     expect(nav[1].href).toBe("/questions/nda");
     const intl = pyqsSideNav(["cds", "nda", "imat"], "imat");
     expect(intl.slice(1).map((i) => i.slug)).toEqual(["imat"]);
+  });
+
+  // Owner, 2026-12-05: ~60 exams in one flat list; group them by stage in
+  // sections that fold, using the registry tier every exam must declare.
+  it("puts each exam in one stage section, school first, then Class 11-12, then graduation", () => {
+    const withChapters = EXAM_REGISTRY.map((e) => e.slug as string);
+    const nav = pyqsSideNav(withChapters, "nda").slice(1);
+    const order = ["Up to Class 10", "Class 11, 12 and droppers", "After graduation"];
+    const seen = nav.map((i) => i.group?.label);
+    expect(seen.every((l) => l !== undefined && order.includes(l))).toBe(true);
+    // Sections appear in order and each once (one run per section).
+    const runs = seen.filter((l, k) => l !== seen[k - 1]);
+    expect(runs).toEqual(order);
+    // Every www exam exactly once, under its own tier's section.
+    const www = EXAM_REGISTRY.filter((e) => e.site !== "intl");
+    expect(nav.map((i) => i.slug).sort()).toEqual(www.map((e) => e.slug as string).sort());
+    for (const i of nav) {
+      const tier = getExamBySlug(i.slug)!.tier;
+      expect(i.group?.label).toBe(order[["school", "senior", "graduate"].indexOf(tier)]);
+      expect(i.group?.collapsible).toBe(true);
+    }
+  });
+
+  it("keeps registry order inside a section", () => {
+    const nav = pyqsSideNav(["cds", "nda", "jee-mains"], "nda").slice(1);
+    const senior = EXAM_REGISTRY.filter((e) => ["nda", "jee-mains"].includes(e.slug)).map((e) => e.slug as string);
+    expect(nav.map((i) => i.slug)).toEqual([...senior, "cds"]);
+  });
+
+  it("leaves the international menu flat", () => {
+    const intl = pyqsSideNav(["imat", "nda"], "imat");
+    expect(intl.every((i) => !("group" in i) || i.group === undefined)).toBe(true);
+  });
+
+  it("with the student's exams, those go under Your exams and the rest keep their section", () => {
+    const nav = pyqsSideNav(["cds", "nda", "cbse-10"], "nda");
+    const out = mineFirstItems(nav, ["nda"]);
+    expect(out.map((i) => [i.slug ?? null, i.group?.label ?? null])).toEqual([
+      [null, null],
+      ["nda", "Your exams"],
+      ["cbse-10", "Up to Class 10"],
+      ["cds", "After graduation"],
+    ]);
   });
 });
 
