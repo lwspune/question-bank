@@ -94,8 +94,9 @@ On a phone the exam page spends its first screen on text and cards, a paper box 
 - Not capturable headless, for the owner to check on the phone: the Exams sheet (scroll + sections), the For you slider and the result bar (both signed-in only).
 - V: no new page or tab, but if V describes the exam page's parts (`src/lib/chat/facts.ts`, the `/questions/<exam>` line), update the wording for the slider, the bar and the removed paper box.
 
-## Open questions for the owner
+## Owner's answers (2026-12-05)
 
-1. Bar: show "Seen, no mark" answers as a 4th light segment, or count them as not done?
-2. Exam menu: the three sections above (Up to Class 10 · Class 11, 12 and droppers · After graduation), with Your exams on top: OK?
-3. "Same for other pages": PYQs pages only, or also the /notes, /guide and /board intros?
+1. Bar: **a 4th "Seen" segment**. Built as blue (sky-600 / sky-400), not light blue: a pale segment cannot reach 3:1 on the light track, so the colour is mid blue and a gap in the track colour separates neighbours.
+2. Exam menu: **the three stage sections, Your exams on top: OK.** A section opens when it holds the page's own exam.
+3. "Same for other pages": **also /notes, /guide and /board.** The PYQs pages are done on `feat/pyqs-page-tidy`; which /notes, /guide and /board intros fold is proposed separately (see the session's proposal) before building.
+4. Phone mockup: **OK, build it.**
