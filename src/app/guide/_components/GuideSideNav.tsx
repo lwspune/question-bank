@@ -143,11 +143,14 @@ export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel =
           {sheetLabel}
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 p-0">
-        <SheetHeader className="border-b px-5 pb-4 pt-6">
+      {/* The list scrolls under a fixed header: the PYQs Exams menu holds ~60
+          exams, and before 2026-12-05 everything below the screen's edge
+          could not be reached on a phone. */}
+      <SheetContent side="left" className="flex w-72 flex-col gap-0 p-0">
+        <SheetHeader className="shrink-0 border-b px-5 pb-4 pt-6">
           <SheetTitle>{guideTitle}</SheetTitle>
         </SheetHeader>
-        <nav className="p-4">
+        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <List items={items} landingHref={landingHref} onNavigate={() => setOpen(false)} mineFirst={mineFirst} />
         </nav>
       </SheetContent>
@@ -159,7 +162,9 @@ export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel =
 export function GuideSideNavRail({ guideTitle, items, landingHref, mineFirst }: Props) {
   return (
     <aside className="hidden lg:block">
-      <div className="sticky top-20 space-y-3">
+      {/* A list taller than the screen scrolls inside the rail; sticky alone
+          left its end out of reach. */}
+      <div className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto overscroll-contain pb-4">
         <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {guideTitle}
         </p>
