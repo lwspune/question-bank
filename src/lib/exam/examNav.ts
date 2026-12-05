@@ -81,9 +81,9 @@ export function resolveExamNav(
 }
 
 /**
- * The PYQs tab's address before the browser swaps in the student's last
- * chapter (lib/pyqs/tabHref): the exam's PYQs page, chapters by marks a paper
- * (owner, 2026-12-04; it was the filtered /browse). An exam not yet seeded keeps
+ * The superadmin's PYQs tab address before the browser swaps in the last
+ * chapter (lib/pyqs/tabHref): the exam's PYQs page, chapters by marks a paper.
+ * Everyone else's tab is the filtered /browse (owner, 2026-12-05). An exam not yet seeded keeps
  * the bare bank, and an intl.pyqvault.com exam keeps its filtered bank: the
  * intl nav is its own decision, and its pages live on the other host.
  */

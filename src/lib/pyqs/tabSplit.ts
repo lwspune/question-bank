@@ -1,9 +1,8 @@
 /**
  * The PYQs tab split (owner, 2026-12-04; experiment `pyqs-tab` in
- * lib/growth/registry.ts). Half of signed-in students keep the old tab, the
- * filtered bank (/browse), so the new tab (the exam's PYQs page, or the
- * chapter they were last on) is judged against a control group rather than
- * against the fortnight before it.
+ * lib/growth/registry.ts). It ENDED on 2026-12-05: the tab is /browse for
+ * everyone but the superadmin (lib/pyqs/tabHref). The half is still stamped on
+ * each tab-tap event, so the day the split ran can be read back.
  *
  * The half comes from the LAST character of the account id. The practice-first
  * split used the first, so the two never line up; the readout recomputes it in
@@ -15,16 +14,6 @@ export type PyqsTabArm = "new" | "old";
 export function pyqsTabArm(userId: string): PyqsTabArm {
   const digit = parseInt(userId.charAt(userId.length - 1), 16);
   return !Number.isNaN(digit) && digit % 2 === 0 ? "old" : "new";
-}
-
-/**
- * The half the header uses. While a signed-in student's session is still
- * loading the tab stays old, so a quick tap cannot cross over; a signed-out
- * visitor (done loading, no session) has the new tab, as they are not measured.
- */
-export function viewerTabArm(input: { loading: boolean; arm: PyqsTabArm | null }): PyqsTabArm {
-  if (input.arm) return input.arm;
-  return input.loading ? "old" : "new";
 }
 
 /** Where a tap on the tab went, for its event. */

@@ -1,4 +1,3 @@
-import { pyqsTabArm } from "@/lib/pyqs/tabSplit";
 import { cookies } from "next/headers";
 import type { User } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -190,7 +189,6 @@ export async function getHeaderIdentity(): Promise<{
     isSuperadmin: superadmin,
     hasPass: hasPassFromEntitlements(entitlements, Date.now()),
     ...profileFieldsFromRow(profile),
-    pyqsTabArm: pyqsTabArm(user.id),
   };
   const country = (profile as { signup_country?: unknown } | null)?.signup_country;
   return { session, user, db: supabase, signupCountry: typeof country === "string" ? country : null };

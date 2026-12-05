@@ -2158,7 +2158,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-05",
     windowDays: 28,
     readout: "pyqs-tab",
-    status: "running",
+    status: "decided",
+    decision:
+      "Ended 2026-12-05, its first day, with no readout: the owner found problems with the new tab and put /browse back as the PYQs tab for everyone (students, signed-out visitors, staff) except the superadmin, who keeps the new tab. The PYQs pages stay up and open by their address; the tab-tap event still records where each tap went.",
   },
 ];
 

@@ -4,7 +4,6 @@
  * request scope (same split as auth-identity.ts).
  */
 import type { ExamSlug } from "@/lib/exam/examContext";
-import type { PyqsTabArm } from "@/lib/pyqs/tabSplit";
 import { isStage, sanitizeTargetExams, type Stage } from "@/lib/profile/onboarding";
 import { hasActiveScope, SCOPE_DOWNLOAD_PASS, type Entitlement } from "@/lib/entitlements/access";
 import { SELLABLE_SCOPES } from "@/lib/billing/plans";
@@ -26,8 +25,6 @@ export type HeaderSession = {
   stage: Stage | null;
   /** Target exams in stored order, sanitised. */
   targetExams: ExamSlug[];
-  /** The student's half of the PYQs tab split (lib/pyqs/tabSplit), from their account id. */
-  pyqsTabArm?: PyqsTabArm;
 };
 
 /**

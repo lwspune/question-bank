@@ -7,7 +7,6 @@
  * remembered chapter. Pure. Spec: tests/pyqs-core.test.ts.
  */
 import { isOwnChapterHref, type LastChapters } from "@/lib/pyqs/lastChapter";
-import type { PyqsTabArm } from "@/lib/pyqs/tabSplit";
 
 export function pyqsExamHref(examSlug: string): string {
   return `/questions/${examSlug}`;
@@ -25,29 +24,29 @@ export function pyqsTabHref(input: { examSlug: string | null; stored: LastChapte
 export const PYQS_INDEX_HREF = "/questions";
 
 /**
- * The header's PYQs tab once the browser has read the remembered chapters:
- * the chapter, where the tab points at this exam's PYQs page; anything else
- * (an intl exam's bank) is left as it is. With no exam the new half goes to
- * the exam picker on /questions (2026-12-04; it was the bare bank). Staff
- * (teachers and admins) always get the bank: they build papers there. A
- * superadmin always gets the new tab, whichever half (owner, 2026-12-04: the
- * owner sees what students see; staff are left out of the readout anyway).
+ * The header's PYQs tab once the browser has read the remembered chapters.
+ *
+ * Everyone but the superadmin gets the filtered bank (owner, 2026-12-05: the
+ * new tab had problems, so the 50/50 trial `pyqs-tab` ended on its first day;
+ * the PYQs pages stay up and anyone can open them by address). Before the
+ * session loads the viewer counts as not superadmin, so the cached HTML holds
+ * the bank for everyone.
+ *
+ * The superadmin keeps the new tab: the chapter last opened, where the tab
+ * points at this exam's PYQs page, else that page; with no exam, the exam
+ * picker on /questions. Anything else (an intl exam's bank) is left as it is.
  */
 export function pyqsTabFromNav(input: {
   bankHref: string;
   examSlug: string | null;
   stored: LastChapters;
-  /** The split (lib/pyqs/tabSplit): the old half keeps the filtered bank. */
-  arm?: PyqsTabArm;
-  browseHref?: string;
-  isStaff?: boolean;
+  /** The filtered bank for the viewer's exam (resolveBankHref). */
+  browseHref: string;
   isSuperadmin?: boolean;
 }): string {
-  const { bankHref, examSlug, stored } = input;
-  const arm = input.isSuperadmin ? "new" : input.arm;
-  if (input.isStaff && !input.isSuperadmin && input.browseHref) return input.browseHref;
-  if (!examSlug) return arm === "new" ? PYQS_INDEX_HREF : bankHref;
+  const { bankHref, examSlug, stored, browseHref } = input;
+  if (!input.isSuperadmin) return browseHref;
+  if (!examSlug) return PYQS_INDEX_HREF;
   if (bankHref !== pyqsExamHref(examSlug)) return bankHref;
-  if (arm === "old" && input.browseHref) return input.browseHref;
   return pyqsTabHref({ examSlug, stored, fallback: bankHref });
 }
