@@ -29,6 +29,7 @@ export type ExamSlug =
   | "up-board-10"
   | "up-board-12"
   | "karnataka-12"
+  | "bihar-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -80,7 +81,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -751,6 +752,26 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // chapter test needs (4 at most across both 2026 sittings).
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "Karnataka Board",
+    std: 12,
+  },
+  {
+    slug: "bihar-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Bihar Board Class 12",
+    examName: "Bihar Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // BSEB's Intermediate (Science) papers of 2025 and 2026 (February), one set
+    // each of Physics, Chemistry, Mathematics and Biology (scripts/bseb-inter/).
+    // No key is open, so every MCQ is solved here. English only (owner,
+    // 2026-12-04): the Hindi print is not stored. NOT boardExam, for the isc-12
+    // reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks yet: Section A is "answer any 35 of 70" on an OMR sheet, so a
+    // whole paper is not a timed MCQ mock; chapter tests are a follow-up.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Bihar Board",
     std: 12,
   },
   {
