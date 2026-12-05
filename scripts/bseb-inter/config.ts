@@ -169,10 +169,23 @@ export const EXTRA_CHAPTERS: Partial<Record<BiSubjectKey, Record<string, string[
       "Cleansing Agents",
     ],
   },
-  // BSEB Biology still examines the old NCERT chapter on food production
-  // (2026 Set B: B10, the explant of tissue culture). Old NCERT section titles.
+  // BSEB Biology still examines the old NCERT chapters on food production
+  // (2026 Set B: B10, the explant of tissue culture), reproduction in organisms
+  // (2025 Set F: A1, A3, A21, A54, A69), environmental issues (A2, A31, B15,
+  // B21) and succession (A51), and 2025 Set F reaches into Class 11 (A27, A28
+  // chlorophyll and C4; A29 gymnosperms; A30 abscisic acid; A39 the word
+  // "biology") and economic botany (A15, A18, A41, B7). Old NCERT section titles,
+  // except "Economically Important Plants", which NCERT never had.
   biology: {
     "Strategies for Enhancement in Food Production": ["Animal Husbandry", "Plant Breeding", "Single Cell Proteins", "Tissue Culture"],
+    "Reproduction in Organisms": ["Life Span", "Asexual Reproduction", "Sexual Reproduction"],
+    "Environmental Issues": ["Air Pollution and Its Control", "Water Pollution and Its Control", "Ozone Depletion in the Stratosphere"],
+    Ecosystem: ["Ecological Succession"],
+    "Photosynthesis in Higher Plants": ["Photosynthetic Pigments", "The C4 Pathway"],
+    "Plant Growth and Development": ["Plant Growth Regulators"],
+    "Plant Kingdom": ["Gymnosperms"],
+    "The Living World": ["What is Living?"],
+    "Plants and Human Welfare": ["Economically Important Plants"],
   },
 };
 
