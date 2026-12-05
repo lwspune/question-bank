@@ -36,6 +36,18 @@ const CHAPTERS: ChapterSearchRow[] = [
     chapterId: "ch-mat",
     subtopicNames: ["Determinants"],
   },
+  {
+    examSlug: "nda",
+    examName: "NDA",
+    subjectSlug: "maths",
+    subjectName: "Mathematics",
+    chapterSlug: "trigonometric-identities",
+    chapterName: "Trigonometric Identities",
+    questionCount: 145,
+    practiceOnly: false,
+    chapterId: "ch-trig-id",
+    subtopicNames: [],
+  },
 ];
 
 const POOL: Candidate[] = [
@@ -90,10 +102,44 @@ describe("buildTeacherChat", () => {
     expect(out).toMatch(/C1: NDA, Mathematics, Trigonometry \(40 questions; topics: Heights and Distances, Identities\)/);
   });
 
-  it("adds questions the server picks, spread across the chapters asked for", async () => {
+  it("finds a chapter whose name ends differently from the word typed (trigonometry, Trigonometric)", async () => {
+    const chat = await buildTeacherChat({ paper: [], loaders: fakeLoaders(), seed: "s" });
+    const out = await tool(chat, "find_chapters").run({ query: "trigonometry", exam: "nda" });
+    expect(out).toMatch(/Trigonometric Identities/);
+  });
+
+  it("lists every chapter of a subject named whole, past the search's cap of 20", async () => {
+    const many: ChapterSearchRow[] = Array.from({ length: 31 }, (_, i) => ({
+      ...CHAPTERS[0],
+      chapterSlug: `ch-${i}`,
+      chapterName: `Chapter ${i}`,
+      chapterId: `id-${i}`,
+      subtopicNames: [],
+    }));
+    const loaders = { ...fakeLoaders(), loadChapters: async () => many };
+    const chat = await buildTeacherChat({ paper: [], loaders, seed: "s" });
+    const out = await tool(chat, "find_chapters").run({ query: "mathematics", exam: "nda" });
+    expect(out).toMatch(/C31: /);
+  });
+
+  it("runs two adds sent at once one after the other, so they never pick the same question", async () => {
     const chat = await buildTeacherChat({ paper: [], loaders: fakeLoaders(), seed: "s" });
     await tool(chat, "find_chapters").run({ query: "trigonometry" });
+    const [a, b] = await Promise.all([
+      tool(chat, "add_questions").run({ chapters: ["C1"], count: 5 }),
+      tool(chat, "add_questions").run({ chapters: ["C1"], count: 5 }),
+    ]);
+    expect(a).toMatch(/The paper now has 5 questions/);
+    expect(b).toMatch(/The paper now has 10 questions/);
+    const { paper } = chat.result();
+    expect(new Set(paper).size).toBe(10);
+  });
+
+  it("adds questions the server picks, spread across the chapters asked for", async () => {
+    const chat = await buildTeacherChat({ paper: [], loaders: fakeLoaders(), seed: "s" });
+    // Matrices first: "trigonometry" also finds Trigonometric Identities, which would take C2.
     await tool(chat, "find_chapters").run({ query: "matrices" });
+    await tool(chat, "find_chapters").run({ query: "trigonometry" });
     const out = await tool(chat, "add_questions").run({ chapters: ["C1", "C2"], count: 6 });
     expect(out).toMatch(/^Added 6: (Trigonometry 3, Matrices 3|Matrices 3, Trigonometry 3)\./);
     const result = chat.result();

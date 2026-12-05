@@ -240,3 +240,39 @@ export function summariseAdded(rows: readonly PaperRow[], ctx: { asked: number; 
       : `Added ${rows.length}`;
   return `${head}: ${chapters}.${yearPart} ${diff}. ${size}`;
 }
+
+const SNIPPET_CHARS = 140;
+// Inline and display math, in the bank's delimiters.
+const MATH_ZONE = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g;
+
+/**
+ * A question's opening for the chat's "added" list: on one line, a table's
+ * pipes as spaces, math kept (the list renders it), and cut at a word or
+ * before a formula, never inside one.
+ */
+export function snippetOf(text: string): string {
+  const flat = text
+    .replace(/^\s*\|?\s*:?-{3,}.*$/gm, " ")
+    .replace(/\*\*|__/g, "")
+    .replace(/\|/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (flat.length <= SNIPPET_CHARS) return flat;
+  // Pieces: plain words and whole formulas, so a cut can only fall between them.
+  const pieces: string[] = [];
+  let last = 0;
+  for (const m of flat.matchAll(MATH_ZONE)) {
+    if (m.index! > last) pieces.push(...flat.slice(last, m.index).split(/(?<= )/));
+    pieces.push(m[0]);
+    last = m.index! + m[0].length;
+  }
+  if (last < flat.length) pieces.push(...flat.slice(last).split(/(?<= )/));
+  let out = "";
+  for (const p of pieces) {
+    if ((out + p).trimEnd().length > SNIPPET_CHARS) break;
+    out += p;
+  }
+  // A question opening on one long formula: show its start as plain text rather than half a formula.
+  const fallback = flat.slice(0, SNIPPET_CHARS).replace(/\\[()[\]]|\$/g, "").trim();
+  return `${out.trim() || fallback}…`;
+}

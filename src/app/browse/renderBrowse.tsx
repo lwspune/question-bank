@@ -66,6 +66,7 @@ import DownloadDialog from "./DownloadDialog";
 import CartPill from "./CartPill";
 import TeacherDownload from "@/components/teacher/TeacherDownload";
 import TeacherPaperPill from "@/components/teacher/TeacherPaperPill";
+import TeacherChatBar from "@/components/teacher/TeacherChatBar";
 import TeacherHeader from "@/components/header/TeacherHeader";
 import TeacherFooter from "@/components/footer/TeacherFooter";
 import BackToNotes from "./BackToNotes";
@@ -550,8 +551,11 @@ export default async function renderBrowse(req: BrowseRequest) {
       </main>
       {teacher ? (
         <>
-          <TeacherPaperPill access={teacherAccess} isTeacher={teacher.isTeacher} />
+          <TeacherPaperPill access={teacherAccess} isTeacher={teacher.isTeacher} raised />
+          {/* Room under the page for the chat bar fixed at the bottom (Phase 3). */}
+          <div className="h-28" aria-hidden />
           <TeacherFooter />
+          <TeacherChatBar examId={filters.examId} signedIn={isSignedIn} />
         </>
       ) : (
         <>

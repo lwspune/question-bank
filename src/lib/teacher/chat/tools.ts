@@ -11,7 +11,7 @@
  * is tested without a database: tests/teacher-chat-tools.test.ts.
  */
 import type { VTool } from "@/lib/chat/anthropic";
-import { findChapters, type ChapterSearchRow } from "@/lib/chat/chapterSearch";
+import { findChapters, nameHasWords, type ChapterHit, type ChapterSearchRow } from "@/lib/chat/chapterSearch";
 import type { Difficulty } from "@/lib/questions/filters";
 import {
   PAPER_LIMIT,
@@ -55,6 +55,43 @@ export type ChatResult = {
 };
 
 const MAX_TOPICS_SHOWN = 8;
+/** A whole subject fits: NDA Mathematics has 31 chapters. */
+const MAX_CHAPTERS_SHOWN = 40;
+
+/** Long words cut short, so "trigonometry" also finds "Trigonometric Identities". */
+function stemmed(query: string): string {
+  return query
+    .split(/\s+/)
+    .map((w) => (w.length >= 7 ? w.slice(0, -2) : w))
+    .join(" ");
+}
+
+/**
+ * V's chapter search (lib/chat/chapterSearch, unchanged) plus two widenings a
+ * teacher needs: the query with long words cut short, and every chapter of a
+ * subject named whole (the search alone stops at 20).
+ */
+export function searchTeacherChapters(
+  rows: readonly ChapterSearchRow[],
+  query: string,
+  exam: string | undefined
+): { hits: ChapterHit[]; missedExam: string | null } {
+  const first = findChapters(rows, { query, exam });
+  const short = stemmed(query);
+  const second = short !== query ? findChapters(rows, { query: short, exam }) : { hits: [], missedExam: null };
+  const out = new Map<string, ChapterHit>();
+  for (const h of [...first.hits, ...second.hits]) if (h.chapterId && !out.has(h.chapterId)) out.set(h.chapterId, h);
+  const subjects = new Set(
+    [...out.values()].filter((h) => nameHasWords(h.subjectName, query)).map((h) => `${h.examSlug}/${h.subjectSlug}`)
+  );
+  for (const r of rows) {
+    if (r.chapterId && !out.has(r.chapterId) && subjects.has(`${r.examSlug}/${r.subjectSlug}`)) out.set(r.chapterId, r);
+  }
+  return {
+    hits: [...out.values()].slice(0, MAX_CHAPTERS_SHOWN),
+    missedExam: first.hits.length > 0 ? first.missedExam : second.missedExam ?? first.missedExam,
+  };
+}
 
 function chapterLine(ref: string, row: ChapterSearchRow, matched: readonly string[] | undefined): string {
   const topics = (matched && matched.length > 0 ? matched : row.subtopicNames ?? []).slice(0, MAX_TOPICS_SHOWN);
@@ -80,11 +117,20 @@ export async function buildTeacherChat(input: {
 
   const paperText = () => describePaper(paper.map((id) => rows.get(id)!));
 
+  // The model may send two changes in one step; they run one after the other,
+  // so the second sees the first's questions and never picks them again.
+  let queue: Promise<unknown> = Promise.resolve();
+  const inTurn = <T>(fn: () => Promise<T>): Promise<T> => {
+    const run = queue.then(fn);
+    queue = run.catch(() => undefined);
+    return run;
+  };
+
   const findTool: VTool = {
     name: "find_chapters",
     logResult: true,
     description:
-      "Find chapters in the question bank by name. Give the chapter, topic or subject in full words (query) and the exam if known (exam). Returns up to 20 chapters, each with a C number to pass to add_questions, its question count and its topics. C numbers last for this message only.",
+      "Find chapters in the question bank by name. Give the chapter, topic or subject in full words (query) and the exam if known (exam). Returns the matching chapters (a whole subject when the query is a subject name), each with a C number to pass to add_questions, its question count and its topics. C numbers last for this message only.",
     input_schema: {
       type: "object",
       properties: {
@@ -98,7 +144,7 @@ export async function buildTeacherChat(input: {
       const query = typeof i.query === "string" ? i.query : "";
       const exam = typeof i.exam === "string" ? i.exam : undefined;
       chaptersCache ??= await loaders.loadChapters();
-      const { hits, missedExam } = findChapters(chaptersCache, { query, exam });
+      const { hits, missedExam } = searchTeacherChapters(chaptersCache, query, exam);
       const usable = hits.filter((h) => h.chapterId);
       if (usable.length === 0) return `No chapter matched "${query}"${exam ? ` in ${exam}` : ""}. Try other words or the subject name.`;
       const lines = usable.map((h) => {
@@ -138,7 +184,7 @@ export async function buildTeacherChat(input: {
       },
       required: ["chapters", "count"],
     },
-    run: async (raw) => {
+    run: (raw) => inTurn(async () => {
       const parsed = parseAddInput(raw, { refs: new Set(refs.keys()), room: PAPER_LIMIT - paper.length });
       if (!parsed.ok) return parsed.message;
       const a = parsed.value;
@@ -174,7 +220,7 @@ export async function buildTeacherChat(input: {
         landed.map((id) => rows.get(id)!),
         { asked: a.count, paperSize: paper.length }
       );
-    },
+    }),
   };
 
   const removeTool: VTool = {
@@ -189,7 +235,7 @@ export async function buildTeacherChat(input: {
         all: { type: "boolean", description: "true to empty the paper." },
       },
     },
-    run: async (raw) => {
+    run: (raw) => inTurn(async () => {
       const parsed = parseRemoveInput(raw, paper.length);
       if (!parsed.ok) return parsed.message;
       const before = paper.length;
@@ -199,7 +245,7 @@ export async function buildTeacherChat(input: {
       paper = next;
       removed += before - paper.length;
       return `Removed ${before - paper.length}. ${paperText()}`;
-    },
+    }),
   };
 
   return {

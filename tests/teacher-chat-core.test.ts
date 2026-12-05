@@ -11,6 +11,7 @@ import {
   parseChatRequest,
   parseRemoveInput,
   pickQuestions,
+  snippetOf,
   summariseAdded,
   type Candidate,
 } from "@/lib/teacher/chat/core";
@@ -163,3 +164,24 @@ describe("describePaper + summariseAdded", () => {
     expect(summariseAdded([], { asked: 5, paperSize: 4 })).toMatch(/^No questions matched/);
   });
 });
+
+describe("snippetOf", () => {
+  const count = (s: string, needle: string) => s.split(needle).length - 1;
+
+  it("keeps short text whole, on one line, math and all", () => {
+    expect(snippetOf("What is\n\\(x^2\\) when  x = 3?")).toBe("What is \\(x^2\\) when x = 3?");
+  });
+
+  it("cuts a long question at a word, never inside a formula", () => {
+    const text = `${"word ".repeat(25)}\\(\\frac{a}{b} + \\frac{c}{d}\\) and more words after it`;
+    const out = snippetOf(text);
+    expect(out.endsWith("…")).toBe(true);
+    expect(count(out, "\\(")).toBe(count(out, "\\)"));
+    expect(out.length).toBeLessThanOrEqual(141);
+  });
+
+  it("turns a table's pipes into spaces", () => {
+    expect(snippetOf("| a | b |\n|---|---|\n| 1 | 2 |")).not.toMatch(/\|/);
+  });
+});
+
