@@ -6193,6 +6193,22 @@ export type Database = {
           finished_at?: string | null
           id?: string
           inserted?: number
+      teacher_accounts: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
           org_id: string
           skipped?: number
           staged_rows?: Json | null
