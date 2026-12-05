@@ -1,5 +1,5 @@
 # AWS PRODUCTION: www.pyqvault.com, pyqvault.com and intl.pyqvault.com since the switch (2026-12-04,
-# owner): CloudFront in front, the server on Lambda in Mumbai, DNS in Route 53. Runbook:
+# owner), and createquestionpaper.pyqvault.com (the teacher site) since 2026-12-05: CloudFront in front, the server on Lambda in Mumbai, DNS in Route 53. Runbook:
 # scripts/aws/README.md.
 #
 # Every push to main BUILDS here and goes live (the build reads the production database, as every
@@ -30,7 +30,7 @@ on:
         type: boolean
         default: false
       make_cert:
-        description: "Deploy nothing else: make the us-east-1 certificate for pyqvault.com, www and intl (after the nameservers move)"
+        description: "Deploy nothing else: make the us-east-1 certificate for pyqvault.com, www, intl and createquestionpaper (after the nameservers move)"
         type: boolean
         default: false
       dns_target:
@@ -340,7 +340,7 @@ jobs:
             # Never point the domain at a distribution that does not serve it: visitors would get a
             # certificate error. The production stack must have been deployed with the domains first.
             aliases=$(aws cloudfront get-distribution-config --id "$id" --query 'DistributionConfig.Aliases.Items' --output text)
-            for d in pyqvault.com www.pyqvault.com intl.pyqvault.com; do
+            for d in pyqvault.com www.pyqvault.com intl.pyqvault.com createquestionpaper.pyqvault.com; do
               echo "$aliases" | tr '\t' '\n' | grep -qx "$d" || { echo "::error::the distribution does not serve $d yet: deploy aws-prod with domains + cert_arn first"; exit 1; }
             done
           fi
@@ -378,10 +378,11 @@ jobs:
       - name: Certificate (us-east-1, ACM directly; the region policy allows only global services there)
         run: |
           zone=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='HostedZoneId'].OutputValue" --output text)
-          # Reuse a certificate already made for pyqvault.com unless it failed.
-          arn=$(aws acm list-certificates --region us-east-1 --certificate-statuses PENDING_VALIDATION ISSUED \
-            --query "CertificateSummaryList[?DomainName=='pyqvault.com'].CertificateArn | [0]" --output text)
-          if [ -z "$arn" ] || [ "$arn" = "None" ]; then
+          # Reuse a certificate already made only if it covers EVERY name in cert-template.mjs (the
+          # first covered three; the teacher site made it four, 2026-12-05).
+          aws acm list-certificates --region us-east-1 --certificate-statuses PENDING_VALIDATION ISSUED --output json > certs.json
+          arn=$(node scripts/aws/cert-template.mjs find certs.json)
+          if [ -z "$arn" ]; then
             mapfile -t args < <(node scripts/aws/cert-template.mjs args)
             arn=$(aws acm request-certificate --region us-east-1 "${args[@]}" --query CertificateArn --output text)
             echo "requested $arn"

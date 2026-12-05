@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { CERT_DOMAINS, requestArgs, validationChanges } from "../scripts/aws/cert-template.mjs";
+import { CERT_DOMAINS, coveringCertificate, requestArgs, validationChanges } from "../scripts/aws/cert-template.mjs";
+import { TEACHER_ORIGIN } from "../src/lib/sites/teacher";
 
 /**
  * The certificate CloudFront serves for the real domains (AWS plan, owner 2026-12-04). CloudFront
@@ -8,15 +9,44 @@ import { CERT_DOMAINS, requestArgs, validationChanges } from "../scripts/aws/cer
  * records are written to our Route 53 zone (global) by validationChanges.
  */
 describe("certificate request", () => {
-  it("covers the apex, www and intl, validated by DNS, with a fixed idempotency token", () => {
-    expect(CERT_DOMAINS).toEqual(["pyqvault.com", "www.pyqvault.com", "intl.pyqvault.com"]);
+  it("covers the apex, www, intl and the teacher site, validated by DNS, with a fixed idempotency token", () => {
+    expect(CERT_DOMAINS).toEqual(["pyqvault.com", "www.pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com"]);
     const a = requestArgs();
     expect(a).toEqual([
       "--domain-name", "pyqvault.com",
-      "--subject-alternative-names", "www.pyqvault.com", "intl.pyqvault.com",
+      "--subject-alternative-names", "www.pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com",
       "--validation-method", "DNS",
-      "--idempotency-token", "pyqvault2026b",
+      // 2026c: a new name list needs a new token, or ACM hands back the 2026b request (three names).
+      "--idempotency-token", "pyqvault2026c",
     ]);
+  });
+
+  it("names the teacher site's host as the app does", () => {
+    expect(CERT_DOMAINS).toContain(new URL(TEACHER_ORIGIN).hostname);
+  });
+});
+
+describe("reusing a certificate already made", () => {
+  // `aws acm list-certificates` summaries: the live three-name certificate and a new four-name one.
+  const old3 = {
+    CertificateArn: "arn:old",
+    DomainName: "pyqvault.com",
+    SubjectAlternativeNameSummaries: ["pyqvault.com", "www.pyqvault.com", "intl.pyqvault.com"],
+    Status: "ISSUED",
+  };
+  const new4 = { ...old3, CertificateArn: "arn:new", SubjectAlternativeNameSummaries: [...CERT_DOMAINS] };
+
+  it("skips a certificate that misses a name (the live three-name one)", () => {
+    expect(coveringCertificate({ CertificateSummaryList: [old3] })).toBeNull();
+  });
+
+  it("reuses one that covers every name", () => {
+    expect(coveringCertificate({ CertificateSummaryList: [old3, new4] })).toBe("arn:new");
+  });
+
+  it("never reuses a failed or expired one", () => {
+    expect(coveringCertificate({ CertificateSummaryList: [{ ...new4, Status: "FAILED" }] })).toBeNull();
+    expect(coveringCertificate({ CertificateSummaryList: [{ ...new4, Status: "EXPIRED" }] })).toBeNull();
   });
 });
 

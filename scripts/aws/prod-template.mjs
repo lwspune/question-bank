@@ -27,7 +27,7 @@ const SERVER_NAME = `${PREFIX}-server`;
 const CACHING_OPTIMIZED = "658327ea-f89d-4fab-a63d-7e88639e58f6";
 const ALL_VIEWER_EXCEPT_HOST = "b689b0a8-53d0-40ab-baf2-68738e2966ac";
 const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
-const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com"];
+const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com"];
 
 // Viewer request: copy the Host into x-forwarded-host (the server's host), and for the two pages
 // whose middleware picks between cached copies (/ by sign-in and chosen exam, bare /browse by those
