@@ -62,12 +62,14 @@ export default function TeacherHeaderBar({
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm sm:px-3 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 active ? "bg-brand text-brand-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
               )}
             >
-              <item.icon className="h-4 w-4" aria-hidden />
-              {item.label}
+              <item.icon className="hidden h-4 w-4 sm:block" aria-hidden />
+              {/* A phone fits four tabs only with the short names (390 px). */}
+              <span className="sm:hidden">{item.short}</span>
+              <span className="hidden sm:inline">{item.label}</span>
             </Link>
           );
         })}
@@ -78,10 +80,10 @@ export default function TeacherHeaderBar({
 
 /** The teacher site's own pages (Phase 2): served at the root of the teacher host. */
 const NAV = [
-  { href: "/browse", label: "Make a paper", icon: FilePlus2 },
-  { href: "/papers", label: "My papers", icon: Files },
-  { href: "/settings", label: "Name and logo", icon: Settings },
-  { href: "/pricing", label: "Teacher Plan", icon: BadgeIndianRupee },
+  { href: "/browse", label: "Make a paper", short: "Make paper", icon: FilePlus2 },
+  { href: "/papers", label: "My papers", short: "My papers", icon: Files },
+  { href: "/settings", label: "Name and logo", short: "Logo", icon: Settings },
+  { href: "/pricing", label: "Teacher Plan", short: "Plan", icon: BadgeIndianRupee },
 ] as const;
 
 function TeacherAccountLinks({ email }: { email: string }) {
