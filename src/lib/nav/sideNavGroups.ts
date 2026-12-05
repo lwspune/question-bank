@@ -34,7 +34,7 @@ export type SideNavFamily = { key: string; label: string };
  * plain item, because a family can be left with one exam (the rest have no
  * chapters yet, or went up to "Your exams").
  */
-export function familyRuns<I extends { family?: SideNavFamily }>(
+export function familyRuns<I extends { href: string; family?: SideNavFamily }>(
   items: readonly I[]
 ): { family: SideNavFamily | null; items: I[] }[] {
   const runs: { family: SideNavFamily | null; items: I[] }[] = [];
