@@ -19,6 +19,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { NAV_FACTS } from "@/lib/chat/facts";
+import { TEACHER_SITE_LIVE } from "@/lib/teacher/landing";
 
 const APP = join(process.cwd(), "src", "app");
 
@@ -47,6 +48,10 @@ const NOT_FOR_V: Record<string, string> = {
   practice: "a practice test a friend sent, opened from the link",
   quiz: "a public quiz, opened from a shared link",
   unsubscribe: "an email's unsubscribe link",
+  // Until launch the page is not indexed and the teacher host does not resolve; then NAV_FACTS names it.
+  ...(TEACHER_SITE_LIVE
+    ? {}
+    : { "question-paper-generator": "the teacher site's www page, held back until the teacher site is live (lib/teacher/landing)" }),
 };
 
 /** Top-level folders under src/app that hold a page anywhere beneath them (route groups and _private skipped). */

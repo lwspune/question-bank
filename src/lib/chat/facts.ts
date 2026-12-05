@@ -9,6 +9,7 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
+import { teacherLandingNavFacts } from "@/lib/teacher/landing";
 import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
@@ -275,6 +276,8 @@ export const NAV_FACTS: readonly string[] = [
   "\"How was this?\" (Useful, Okay or Not useful, with an optional line) may show at the end of a drill, a notes checkpoint, a Learn lesson or a download, at most once a day. It goes to the team.",
   "/refunds, /terms, /privacy: the refund policy, the terms of use and the privacy policy.",
   "/app: how to install the PYQ Vault app. There is no app in the Play Store or App Store, but the site installs like one: on Android, /app has an Install button (or Chrome's three-dot menu, then Add to Home screen); on iPhone, Safari's Share button, then Add to Home Screen. It then opens from the home screen in its own window, like an app.",
+  // The teacher site's www page, once live (lib/teacher/landing TEACHER_SITE_LIVE).
+  ...teacherLandingNavFacts(),
 ];
 
 /**

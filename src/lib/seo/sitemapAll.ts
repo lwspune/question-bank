@@ -1,5 +1,6 @@
 import { LIVE_CALCULATORS } from "@/lib/scoreCalc/score";
 import { SITE_URL } from "@/lib/brand";
+import { teacherLandingSitemap } from "@/lib/teacher/landing";
 import { readAllPages } from "@/lib/supabase/readAllPages";
 import type { MetadataRoute } from "next";
 import { ROUTES } from "@/app/guide/nda-maths/_data/nda-maths";
@@ -872,6 +873,8 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.5,
     },
+    // The teacher site's www page (TEACHER_SITE_SPEC.md Phase 4), once the site is live.
+    ...teacherLandingSitemap(buildDate),
     {
       // The book store (migration 0172). Each book's own page joins once it is
       // on sale; the store page lists them.
