@@ -60,8 +60,16 @@ const paper = (questions: RbseQuestion[], over: Partial<RbsePaper> = {}): RbsePa
 });
 
 describe("config", () => {
-  it("lists the eight papers by year and paper code, with their source file", () => {
+  it("lists the sixteen papers by year and paper code, with their source file", () => {
     expect(Object.keys(PAPERS).sort()).toEqual([
+      "2020-SS15",
+      "2020-SS40",
+      "2020-SS41",
+      "2020-SS42",
+      "2023-SS15",
+      "2023-SS40",
+      "2023-SS41",
+      "2023-SS42",
       "2025-SS15",
       "2025-SS40",
       "2025-SS41",
