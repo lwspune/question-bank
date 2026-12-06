@@ -391,7 +391,7 @@ function biSources(): Candidate[] {
 /** MP Board Class 12 papers (scripts/mpbse-12): the lane's own mpManifest. */
 function mpSources(): Candidate[] {
   const out: Candidate[] = [];
-  for (const file of readdirSync(MP_DIR).filter((f) => /^\d{4}-\d{6}-[A-Z]\.questions\.json$/.test(f)).sort()) {
+  for (const file of readdirSync(MP_DIR).filter((f) => /^\d{4}-[A-Z]?\d{3,6}-[A-Z]\.questions\.json$/.test(f)).sort()) {
     const paper = JSON.parse(readFileSync(join(MP_DIR, file), "utf8")) as MpPaper;
     const subject = MP_SUBJECTS[paper.subject];
     const r = mpManifest(paper);

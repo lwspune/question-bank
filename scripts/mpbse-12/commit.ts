@@ -28,8 +28,8 @@ import { CREATED_BY, EXAM_ID_MP_12, ORG_ID } from "./config";
 import { buildRows, pyqNoteFor, sourceFileFor } from "./lib";
 import { checkPaper } from "./validate";
 
-/** 2026 science papers were sat 13-24 February, 2025's in March (MPBSE date sheets). */
-const monthFor = (year: number) => (year === 2026 ? "February" : "March");
+/** 2026 science papers were sat 13-24 February and 2024's 12-27 February; 2025's and 2023's in March (MPBSE date sheets). */
+const monthFor = (year: number) => (year === 2026 || year === 2024 ? "February" : "March");
 const FLAWED = join(__dirname, "..", "..", "src", "lib", "mocks", "flawed.json");
 
 async function main() {

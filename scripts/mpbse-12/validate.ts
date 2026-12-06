@@ -4,17 +4,15 @@
  *   npx tsx scripts/mpbse-12/validate.ts 2026-265307-A
  *   npx tsx scripts/mpbse-12/validate.ts --all
  *
- * Hard errors: lib.paperIssues (six MCQs a paper), the printed maximum
+ * Hard errors: lib.paperIssues (the MCQ count config.mcqCountFor names), the printed maximum
  * (lib.mpManifest), and every blind/tick disagreement not settled by hand
  * (lib.tickDisputes against data/<id>.settled.json).
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DATA, DERIVED, SUBJECTS, subtopicCatalog } from "./config";
+import { DATA, DERIVED, SUBJECTS, mcqCountFor, subtopicCatalog } from "./config";
 import { mpManifest, paperIssues, tickDisputes, type BlindFile, type MpPaper, type Settled } from "./lib";
 
-/** Q1 prints six multiple-choice parts on every MP paper. */
-export const EXPECT_MCQ = 6;
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
 
 /** Every hard error in paper <id>, with a one-line summary. Shared with commit.ts. */
@@ -23,7 +21,7 @@ export function checkPaper(id: string): { paper: MpPaper; summary: string; error
   if (!existsSync(file)) throw new Error(`${file} not found`);
   const paper = read<MpPaper>(file);
   if (`${paper.year}-${paper.paper}` !== id) throw new Error(`file says ${paper.year}-${paper.paper}, expected ${id}`);
-  const errors = paperIssues(paper, subtopicCatalog(SUBJECTS[paper.subject]), { expectMcq: EXPECT_MCQ });
+  const errors = paperIssues(paper, subtopicCatalog(SUBJECTS[paper.subject]), { expectMcq: mcqCountFor(id) });
   const bFile = join(DERIVED, `${id}.blind.json`);
   if (!existsSync(bFile)) errors.push(`${bFile} not found`);
   else {

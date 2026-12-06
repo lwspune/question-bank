@@ -218,7 +218,7 @@ export function mpManifest(p: MpPaper): ManifestResult {
   const subject = SUBJECTS[p.subject];
   const rules = PAPER_RULES[p.subject];
   const [code, set] = p.paper.split("-");
-  const slug = `${p.year}-${code}-${set.toLowerCase()}`;
+  const slug = `${p.year}-${code.toLowerCase()}-${set.toLowerCase()}`;
   return upManifest(
     { slug, groupSlug: slug, title: `${EXAM_NAME_MP_12} ${subject.subjectName} ${p.year} (${code} Set ${set})`, year: p.year, paperCode: `${code} (Set ${set})` },
     p.questions.map((q) => ({ ref: q.ref, questionNumber: q.questionNumber, section: q.section, marks: q.marks, alternativeTo: q.alternativeTo ?? null })),
