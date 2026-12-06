@@ -10,11 +10,9 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DATA, DERIVED, SUBJECTS, subtopicCatalog } from "./config";
+import { DATA, DERIVED, SUBJECTS, expectMcqFor, subtopicCatalog } from "./config";
 import { rbseManifest, paperIssues, tickDisputes, type BlindFile, type RbsePaper, type Settled } from "./lib";
 
-/** Q1 prints eighteen multiple-choice parts on every RBSE paper. */
-export const EXPECT_MCQ = 18;
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
 
 /** Every hard error in paper <id>, with a one-line summary. Shared with commit.ts. */
@@ -23,9 +21,12 @@ export function checkPaper(id: string): { paper: RbsePaper; summary: string; err
   if (!existsSync(file)) throw new Error(`${file} not found`);
   const paper = read<RbsePaper>(file);
   if (`${paper.year}-${paper.paper}` !== id) throw new Error(`file says ${paper.year}-${paper.paper}, expected ${id}`);
-  const errors = paperIssues(paper, subtopicCatalog(SUBJECTS[paper.subject]), { expectMcq: EXPECT_MCQ });
+  const errors = paperIssues(paper, subtopicCatalog(SUBJECTS[paper.subject]), { expectMcq: expectMcqFor(paper.year, paper.subject) });
   const bFile = join(DERIVED, `${id}.blind.json`);
-  if (!existsSync(bFile)) errors.push(`${bFile} not found`);
+  const hasMcq = paper.questions.some((q) => q.format === "mcq");
+  if (!existsSync(bFile) && !hasMcq) {
+    // nothing to compare: a paper with no MCQ has no blind pass or ticks
+  } else if (!existsSync(bFile)) errors.push(`${bFile} not found`);
   else {
     const sFile = join(DATA, `${id}.settled.json`);
     const settled = existsSync(sFile) ? read<Settled>(sFile) : {};
