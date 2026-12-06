@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## Telangana Board Class 12 PCMB (`telangana-12`, PUBLIC 2026-12-06)
+
+**Source.** TGBIE posts no past papers: scans of the board's print (English version) hosted by Sakshi Education ("Previous Papers-2025"), March 2025 only: Physics (0219), Chemistry (0223), Mathematics Paper IIA (0266) and IIB (0293), Botany (0227) and Zoology (0231), Paper II each. Maths IIB is a phone photo of the print. No 2026 board-print scan was openly available on 2026-12-06 (Sakshi and PW stop at 2025): add 2026 when one appears. Runbook: `scripts/ts-12/README.md`.
+
+**Outcome.** 132 rows PUBLIC, 6 papers on /question-papers, every one written (no MCQs, so no mocks and no key to compare against); every model answer is ours. No figures printed.
+
+**Traps.** (1) Two papers share a DB subject: Maths IIA and IIB are both Mathematics, Botany and Zoology both Biology; a paper's `kind` (config `KINDS`) names it, and its title says which paper. (2) Telangana still teaches what the rationalised NCERT books dropped (quadratic expressions, partial fractions, the binomial theorem for a rational index, transport in plants, mineral nutrition, digestion): `TS_EXTRA` in config, on top of the CBSE 11 + 12 catalog. (3) Sections B and C print "answer any N" with no compulsory question; Maths Section C carries 7 marks a question, science 8.
+
 ## Tamil Nadu Board Class 12 PCMB (`tamil-nadu-12`, PUBLIC 2026-12-06)
 
 **Source.** The DGE posts no past papers: scans of the board's print hosted by selfstudys.com, March 2025 and March 2026, Physics (8317 / 9017), Chemistry (8322 / 9022), Mathematics (8312 / 9012) and the combined Biology paper (8327 / 9027), one set each. Each question prints Tamil above English; English only (owner). The selfstudys 2025 Maths scan lacks printed page 9, read from a padasalai.info scan of the same print. Runbook: `scripts/tn-12/README.md`.
