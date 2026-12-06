@@ -2,7 +2,7 @@
 
 import { useCallback, useContext, useSyncExternalStore } from "react";
 import { defaultLangFor, parseLangPref, type AltLang, type QuestionLang } from "./bilingual";
-import { QuestionLangDefaultContext } from "./QuestionLangDefault";
+import { QuestionLangDefaultContext, QuestionLangPinContext } from "./QuestionLangDefault";
 
 /**
  * The viewer's question-language choice, shared by every card on the page.
@@ -56,4 +56,15 @@ export function useQuestionLang(alt?: AltLang | null): [QuestionLang, (lang: Que
     window.dispatchEvent(new Event(EVENT));
   }, []);
   return [lang, set];
+}
+
+/**
+ * The language a question is READ in: the page's pin when it has one (a
+ * one-language URL), else the reader's choice. Server and client agree, since
+ * the pin is a prop, never storage.
+ */
+export function useReadingLang(alt?: AltLang | null): QuestionLang {
+  const pinned = useContext(QuestionLangPinContext);
+  const [pref] = useQuestionLang(alt);
+  return pinned ?? pref;
 }

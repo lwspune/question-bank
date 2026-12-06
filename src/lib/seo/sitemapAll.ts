@@ -52,11 +52,12 @@ import {
 import type { MockScope, MockSource } from "@/lib/mocks/query";
 import { FORMULA_CHAPTERS, topicsByWeight } from "@/lib/formula";
 import { formulaChapterHref, formulaExamSlugs, listFormulaChapterPages } from "@/lib/formula/chapterPages";
-import { BOARD_EXAMS, EXAM_REGISTRY } from "@/lib/exam/examContext";
+import { BOARD_EXAMS, EXAM_REGISTRY, examDefaultLang, getExamBySlug } from "@/lib/exam/examContext";
 import { examHomeHref } from "@/lib/exam/examHome";
 import { TRENDS_REPORTS, reportUpdatedIso } from "@/lib/guide/trendsReports";
 import { listBoardChapters } from "@/lib/board/query";
-import { getPublishedPapers } from "@/lib/questionPapers/query";
+import { getPaperLanguages, getPublishedPapers } from "@/lib/questionPapers/query";
+import { paperLangSitemapPaths } from "@/lib/questionPapers/paperLanguages";
 import { getAllOutlines } from "@/lib/learn/query";
 import { learnSitemapPaths } from "@/lib/learn/lessonState";
 import { paperSitemapPaths } from "@/lib/questionPapers/listing";
@@ -137,7 +138,17 @@ async function questionPaperEntries(buildDate: Date): Promise<MetadataRoute.Site
   try {
     const papers = await getPublishedPapers();
     const slugOf = (examName: string) => EXAM_REGISTRY.find((e) => e.examName === examName)?.slug ?? null;
-    return paperSitemapPaths(papers, slugOf, (p) => p.examName).map((path) => ({
+    // A fully translated paper's one-language URL (0326, 2026-12-06). Its own
+    // guard: a failed read drops only these, never the papers themselves.
+    let langPaths: string[] = [];
+    try {
+      langPaths = paperLangSitemapPaths(await getPaperLanguages(), papers, slugOf, (slug) =>
+        examDefaultLang(getExamBySlug(slug))
+      );
+    } catch (err) {
+      console.warn(`[sitemap/question-papers] language entries omitted: ${(err as Error).message}`);
+    }
+    return [...paperSitemapPaths(papers, slugOf, (p) => p.examName), ...langPaths].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: buildDate,
       changeFrequency: "monthly" as const,

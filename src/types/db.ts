@@ -7065,6 +7065,15 @@ export type Database = {
           name: string
         }[]
       }
+      board_paper_languages: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          exam_id: string
+          group_slug: string
+          lang: string
+          subject_id: string
+        }[]
+      }
       board_paper_replace: {
         Args: { p_items: Json; p_paper: Json }
         Returns: number

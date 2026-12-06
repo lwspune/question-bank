@@ -67,6 +67,7 @@ describe("FUNNEL_EVENTS", () => {
       "play_round_end",
       "signin_session_check",
       "past_paper_open",
+      "question_lang_switch",
     ]);
   });
 

@@ -295,6 +295,14 @@ export const FUNNEL_EVENTS = [
    * "at a glance" change around that list.
    */
   "past_paper_open",
+  /**
+   * A reader changed the language questions are shown in (2026-12-06);
+   * props: lang ("en" | "hi" | "mr" | "both"), via ("switch" = the in-page
+   * English / Hindi / Both buttons, "link" = the link to a paper's other-
+   * language URL). The page's path says where. Measures whether anyone reads
+   * the second language at all, the question behind the bilingual pages.
+   */
+  "question_lang_switch",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

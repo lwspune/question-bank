@@ -26,7 +26,9 @@ import { useBoardReveal } from "@/app/board/useBoardReveal";
 import PaperDownload from "@/app/mock/_components/PaperDownload";
 import type { PassOfferLead } from "@/lib/billing/passOfferLead";
 import AnswerSheetUpload from "./AnswerSheetUpload";
-import { QuestionLangDefaultProvider } from "@/lib/i18n/QuestionLangDefault";
+import { QuestionLangDefaultProvider, QuestionLangPinProvider } from "@/lib/i18n/QuestionLangDefault";
+import type { PrintedLang } from "@/lib/i18n/bilingual";
+import PaperLangLink, { type PaperLangLinkProps } from "./PaperLangLink";
 import { examDefaultLang, getExamByName } from "@/lib/exam/examContext";
 
 export type PaperSet = {
@@ -45,6 +47,9 @@ export default function PaperReader({
   examSlug,
   supabaseUrl,
   offer = null,
+  pinnedLang = null,
+  langLink = null,
+  orLabel = "OR",
 }: {
   sets: PaperSet[];
   /** The DB exams.name, for the free-answer meter. */
@@ -54,6 +59,16 @@ export default function PaperReader({
   supabaseUrl: string;
   /** What the subject's student is missing, for the pass offer (2026-10-14). */
   offer?: PassOfferLead | null;
+  /**
+   * A one-language URL (`<paper>/en`, `<paper>/mr`, 2026-12-06): every question
+   * reads in this language and the in-page switch is not shown, because the
+   * URL is the choice. Null = the paper's own URL, with its switch.
+   */
+  pinnedLang?: PrintedLang | null;
+  /** The link to this paper in its other language, when it has one. */
+  langLink?: PaperLangLinkProps | null;
+  /** The word printed between the two halves of a choice ("किंवा" on a Marathi page). */
+  orLabel?: string;
 }) {
   const [active, setActive] = useState(0);
   const byId = useMemo(() => {
@@ -69,8 +84,16 @@ export default function PaperReader({
 
   return (
     <QuestionLangDefaultProvider value={examDefaultLang(getExamByName(examName))}>
+    <QuestionLangPinProvider value={pinnedLang}>
     <div className="space-y-6">
-      <BoardLangSwitch questions={byId.values()} />
+      {langLink ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <PaperLangLink {...langLink} />
+          {!pinnedLang && <BoardLangSwitch questions={byId.values()} />}
+        </div>
+      ) : (
+        !pinnedLang && <BoardLangSwitch questions={byId.values()} />
+      )}
       {sets.length > 1 && (
         <div role="tablist" aria-label="Sets of this paper" className="flex flex-wrap gap-2">
           {sets.map((s, i) => (
@@ -126,12 +149,14 @@ export default function PaperReader({
                 picks={picks}
                 onToggleReveal={toggleOne}
                 onPick={pickOne}
+                orLabel={orLabel}
               />
             </PresentRegistry>
           )}
         </div>
       ))}
     </div>
+    </QuestionLangPinProvider>
     </QuestionLangDefaultProvider>
   );
 }
@@ -147,6 +172,7 @@ function PaperSections({
   picks,
   onToggleReveal,
   onPick,
+  orLabel,
 }: {
   set: PaperSet;
   /** The DB exam name, for a flashcard wall's attribution. */
@@ -159,6 +185,7 @@ function PaperSections({
   picks: Map<string, string>;
   onToggleReveal: (id: string) => void;
   onPick: (id: string, label: string) => void;
+  orLabel: string;
 }) {
   const noteOf = new Map(set.sections.map((sec) => [sec.key, sec]));
   const sectionKeys = [...new Set(items.map((it) => it.section))];
@@ -187,7 +214,7 @@ function PaperSections({
                   <li key={it.position}>
                     {it.orBefore && (
                       <p className="my-2 text-center text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                        OR
+                        {orLabel}
                       </p>
                     )}
                     {showContext && (
