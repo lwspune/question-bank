@@ -580,6 +580,7 @@ describe("exam tiers", () => {
       "up-board-12",
       "karnataka-12",
       "bihar-12",
+      "mp-12",
       "mh-sb-11",
       "mh-hsc-12",
       "ipmat-indore",
