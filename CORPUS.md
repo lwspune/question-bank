@@ -132,6 +132,8 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Outcome.** 132 rows PUBLIC, 6 papers on /question-papers, every one written (no MCQs, so no mocks and no key to compare against); every model answer is ours. No figures printed.
 
+**2024 and 2023 (PUBLIC 2026-12-07).** Nine more papers from Sakshi's "Previous Papers-2024/2023" board-print scans: 2024 Physics, Chemistry (a phone photo of a candidate's copy, pen ticks ignored), Botany, Maths IIA; 2023 Physics, Botany, Zoology, Maths IIA, Maths IIB. Not found as a board-print scan anywhere open: 2024 Zoology and Maths IIB, 2023 Chemistry. 198 rows transcribed, 156 new: Telangana repeats questions heavily (2023 Physics shares 12 of 21 with 2024/2025), and a repeat printed word for word copies the earlier row, so `commit.ts` absorbs it under the new paper (42 rows). Every Maths result was re-checked numerically by a script. Now 288 rows PUBLIC, 15 papers on /question-papers.
+
 **Traps.** (1) Two papers share a DB subject: Maths IIA and IIB are both Mathematics, Botany and Zoology both Biology; a paper's `kind` (config `KINDS`) names it, and its title says which paper. (2) Telangana still teaches what the rationalised NCERT books dropped (quadratic expressions, partial fractions, the binomial theorem for a rational index, transport in plants, mineral nutrition, digestion): `TS_EXTRA` in config, on top of the CBSE 11 + 12 catalog. (3) Sections B and C print "answer any N" with no compulsory question; Maths Section C carries 7 marks a question, science 8.
 
 ## Tamil Nadu Board Class 12 PCMB (`tamil-nadu-12`, PUBLIC 2026-12-06)
