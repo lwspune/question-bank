@@ -425,6 +425,11 @@ describe("the PYQs Exams menu", () => {
     expect(nav.map((i) => i.slug)).toEqual(["jee-mains", "mht-cet", "nda", "ssc-cgl", "ssc-chsl", "upsc-cse", "rpsc-ras", "cds"]);
   });
 
+  it("a board with one class in a stage keeps its board's place: ISC and UP Board before Karnataka", () => {
+    const nav = pyqsSideNav(["karnataka-12", "up-board-12", "isc-12", "cbse-12", "cbse-11"], "nda").slice(1);
+    expect(nav.map((i) => i.slug)).toEqual(["cbse-11", "cbse-12", "isc-12", "up-board-12", "karnataka-12"]);
+  });
+
   it("puts Homi Bhabha under Scholarships & olympiads and UGC NET under Teaching (owner, 2026-12-06)", () => {
     const nav = pyqsSideNav(["homi-bhabha-9", "ugc-net", "ctet-paper-1"], "nda").slice(1);
     expect(nav.find((i) => i.slug === "homi-bhabha-9")?.heading?.label).toBe("Scholarships & olympiads");

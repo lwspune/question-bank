@@ -17,7 +17,7 @@
  * its registry `goal` (School boards, Engineering & medical, Government jobs),
  * in a fixed order per stage, so boards and entrance exams are no longer one
  * mixed list. A heading is a label, not a fold. Under a heading, the exams go
- * most-chosen first (sortByDemand, the /browse order), and a family (MPSC,
+ * most-chosen first (the /browse order, byDemand below), and a family (MPSC,
  * SSC, CBSE) stays one run, which the menu folds into one row.
  *
  * Pure. Spec: tests/pyqs-personal.test.ts.
@@ -26,7 +26,8 @@ import { EXAM_REGISTRY, EXAM_TIERS, getExamBySlug, TIER_LABELS, type ExamEntry, 
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import { groupExamFamilies } from "@/lib/exam/examFamily";
 import { GOAL_LABEL, goalOfNode } from "@/lib/exam/examGoals";
-import { sortByDemand } from "@/lib/exam/demandOrder";
+import { EXAM_DEMAND_ORDER } from "@/lib/exam/demandOrder";
+import type { ExamFamilyNode } from "@/lib/exam/examFamily";
 import type { SideNavFamily, SideNavGroup, SideNavHeading } from "@/lib/nav/sideNavGroups";
 
 export type PyqsNavItem = {
@@ -57,6 +58,23 @@ function headingLabel(tier: ExamTier, goal: ExamGoal): string {
   return GOAL_LABEL[goal];
 }
 
+/**
+ * Most-chosen first, as sortByDemand, with one difference: an exam left alone
+ * in its stage (ISC Class 12 without ICSE, UP Board Class 12 without Class 10)
+ * ranks as its board or family, whose name is what EXAM_DEMAND_ORDER lists.
+ */
+function byDemand(nodes: ExamFamilyNode<ExamEntry>[]): ExamFamilyNode<ExamEntry>[] {
+  const rank = (n: ExamFamilyNode<ExamEntry>) => {
+    const keys = n.kind === "family" ? [n.key] : [n.item.slug as string, n.item.family, n.item.board];
+    const at = keys.map((k) => (k ? EXAM_DEMAND_ORDER.indexOf(k) : -1)).find((i) => i >= 0);
+    return at ?? EXAM_DEMAND_ORDER.length;
+  };
+  return nodes
+    .map((node, index) => ({ node, index }))
+    .sort((a, b) => rank(a.node) - rank(b.node) || a.index - b.index)
+    .map((x) => x.node);
+}
+
 const STAGES = EXAM_TIERS.map((tier) => ({ tier, group: { label: TIER_LABELS[tier], collapsible: true } as SideNavGroup }));
 
 export function pyqsSideNav(examSlugsWithChapters: readonly string[], currentExamSlug?: string): PyqsNavItem[] {
@@ -71,7 +89,7 @@ export function pyqsSideNav(examSlugsWithChapters: readonly string[], currentExa
       ? exams.map(item)
       : STAGES.flatMap(({ tier, group }) => {
           const resolve = (e: ExamEntry) => e;
-          const nodes = sortByDemand(groupExamFamilies(exams.filter((e) => e.tier === tier), resolve));
+          const nodes = byDemand(groupExamFamilies(exams.filter((e) => e.tier === tier), resolve));
           return STAGE_GOAL_ORDER[tier].flatMap((goal) => {
             const heading = { key: `${tier}-${goal}`, label: headingLabel(tier, goal) };
             return nodes
