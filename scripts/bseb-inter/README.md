@@ -1,8 +1,9 @@
 # Bihar Board Class 12 papers (`bihar-12`)
 
-BSEB's (Bihar School Examination Board) Intermediate (Science) annual papers
-of 2025 and 2026, Physics (117), Chemistry (118), Mathematics (121) and Biology
-(119), one set per paper. The second of six state boards (owner, 2026-12-04),
+BSEB's (Bihar School Examination Board) Intermediate (Science) annual papers,
+Physics (117), Chemistry (118), Mathematics (121) and Biology (119), one set per
+paper: 2025 and 2026 for all four; 2024 for all four, 2023 Chemistry and
+Maths, and 2022 Physics since round 2 (2026-12-06). The second of six state boards (owner, 2026-12-04),
 in the shape of `scripts/kseab-puc`.
 
 ## Sources
@@ -13,6 +14,10 @@ in the shape of `scripts/kseab-puc`.
   `C:\Vilas\LWS_Pune\Bihar_Board_12\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
 - Rejected: 2026 Biology Set A (pages 3-22 retyped, a transcription) and 2025
   Maths Set A (the scan stops at Q100). Their other sets were used instead.
+- Round 2 (two more years): no open scan of the print exists for 2023 Physics
+  or 2023 Biology. Every copy found was retyped, and selfstudys' 2023 "Physics
+  Set A" is a school's sent-up (pre-board) paper. Physics took 2022 Set I
+  instead; Biology stops at 2024.
 - Each question prints Hindi then English. **English only** (owner): no
   translation rows. Maths stems often print once, in English.
 
@@ -77,3 +82,9 @@ is refused.
 8 papers, 851 rows (Maths 2025 A53 is the same question as 2026 Set A's, so it
 is one row). 8 grace questions: Physics 2026 A5, Chemistry 2026 A21, Physics
 2025 A27, Maths 2025 A15, Biology 2025 A5, A39, A56, A68.
+
+Round 2 (2026-12-06): 7 papers, 745 new rows (BSEB repeats questions across
+years, so 11 refs are rows another paper already holds), PUBLIC with all 15
+papers on /question-papers. 5 grace questions: Physics 2024 A19, A52,
+Chemistry 2024 A35, A51, Maths 2024 A60 (no option right). Maths 2023 B2 prints
+no operation symbol; its solution says so and proves the subtraction case.

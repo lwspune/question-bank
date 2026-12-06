@@ -1,0 +1,132 @@
+{
+  "A1": {
+    "answer": "D",
+    "solution": "By the chain rule, \\(\\frac{d}{dx}\\left(2\\cos\\frac{3x}{4}\\right) = 2\\left(-\\sin\\frac{3x}{4}\\right) \\cdot \\frac{3}{4} = -\\frac{3}{2}\\sin\\frac{3x}{4}\\).",
+    "note": "pen tick A; re-derived, D stands"
+  },
+  "A2": {
+    "answer": "D",
+    "solution": "\\(\\frac{d}{dx}e^{-3x} = e^{-3x} \\cdot \\frac{d}{dx}(-3x) = -3e^{-3x}\\). Option (B) is the integral, not the derivative.",
+    "note": "pen tick B; re-derived, D stands"
+  },
+  "A5": {
+    "answer": "B",
+    "solution": "\\(\\frac{dx}{d\\theta} = -2a\\cos\\theta\\sin\\theta\\) and \\(\\frac{dy}{d\\theta} = 2b\\sin\\theta\\cos\\theta\\). So\n\n\\(\\frac{dy}{dx} = \\frac{2b\\sin\\theta\\cos\\theta}{-2a\\cos\\theta\\sin\\theta} = -\\frac{b}{a}\\)",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A12": {
+    "answer": "A",
+    "solution": "For \\(\\begin{bmatrix} a & b \\ c & d \\end{bmatrix}\\) the adjoint is \\(\\begin{bmatrix} d & -b \\ -c & a \\end{bmatrix}\\): swap the diagonal entries and change the signs of the other two. This gives \\(\\begin{bmatrix} 4 & -2 \\ -3 & 1 \\end{bmatrix}\\).",
+    "note": "pen tick C; re-derived, A stands"
+  },
+  "A16": {
+    "answer": "A",
+    "solution": "Each of the 2 elements of A can be sent to any of the 3 elements of B, so there are \\(3^2 = 9\\) functions.",
+    "note": "pen tick C; re-derived, A stands"
+  },
+  "A20": {
+    "answer": "B",
+    "solution": "\\(\\hat{i} \\times \\hat{j} = \\hat{k}\\), and the cross product changes sign when the order is reversed, so \\(\\hat{j} \\times \\hat{i} = -\\hat{k}\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A23": {
+    "answer": "A",
+    "solution": "\\(\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2}\\), so the expression is \\(\\sin\\left(2 \\cdot \\frac{\\pi}{2}\\right) = \\sin\\pi = 0\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A31": {
+    "answer": "C",
+    "solution": "\\(\\int \\sin ax\\,dx = -\\frac{1}{a}\\cos ax + k\\). With \\(a = \\frac{3}{4}\\): \\(k - \\frac{4}{3}\\cos\\frac{3x}{4}\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A34": {
+    "answer": "C",
+    "solution": "\\(\\int a^x\\,dx = \\frac{a^x}{\\log a} + k\\), so \\(\\int 4^x\\,dx = \\frac{4^x}{\\log 4} + k\\). Check: \\(\\frac{d}{dx}\\frac{4^x}{\\log 4} = \\frac{4^x\\log 4}{\\log 4} = 4^x\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A37": {
+    "answer": "C",
+    "solution": "With \\(f(x) = x^3\\), \\(f'(x) = 3x^2\\), so \\(\\int e^x\\{f(x) + f'(x)\\}\\,dx = e^x f(x) + k = x^3e^x + k\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A38": {
+    "answer": "A",
+    "solution": "With \\(f(x) = \\frac{1}{x}\\), \\(f'(x) = -\\frac{1}{x^2}\\), so the integral is \\(e^x f(x) + k = \\frac{1}{x}e^x + k\\). Check: \\(\\frac{d}{dx}\\frac{e^x}{x} = \\frac{e^x}{x} - \\frac{e^x}{x^2}\\).",
+    "note": "pen tick C; re-derived, A stands"
+  },
+  "A40": {
+    "answer": "A",
+    "solution": "By the chain rule, \\(\\frac{d}{dx}\\sin\\frac{4x}{5} = \\cos\\frac{4x}{5} \\cdot \\frac{4}{5}\\).",
+    "note": "pen tick C; re-derived, A stands"
+  },
+  "A42": {
+    "answer": "C",
+    "solution": "A scalar multiplies every entry: \\(\\begin{bmatrix} 21 & -6 \\\\ 24 & 0 \\end{bmatrix}\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A44": {
+    "answer": "C",
+    "solution": "Corners: (0, 0), (13, 0), (0, 13). \\(Z\\) there: 0, 13 and \\(-39\\). The maximum is 13, at (13, 0).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A45": {
+    "answer": "C",
+    "solution": "Corners: (0, 0), (8, 0), (0, 6). \\(Z\\) there: 0, 56 and 48. The minimum is 0, at the origin.",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A46": {
+    "answer": "A",
+    "solution": "\\((2)(1) + (-3)(0) + (0)(1) = 2\\).",
+    "note": "pen tick C; re-derived, A stands"
+  },
+  "A50": {
+    "answer": "A",
+    "solution": "The principal value of \\(\\sin^{-1}\\) lies in \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), and \\(\\frac{2\\pi}{3}\\) is outside it. Since \\(\\sin\\frac{2\\pi}{3} = \\sin\\left(\\pi - \\frac{2\\pi}{3}\\right) = \\sin\\frac{\\pi}{3}\\), the value is \\(\\frac{\\pi}{3}\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A54": {
+    "answer": "B",
+    "solution": "\\(\\int x^{1/2}\\,dx = \\frac{2}{3}x^{3/2}\\), so \\(3\\int \\sqrt{x}\\,dx = 3 \\cdot \\frac{2}{3}x^{3/2} + k = 2x^{3/2} + k\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A58": {
+    "answer": "B",
+    "solution": "\\(\\int \\sec^2 ax\\,dx = \\frac{1}{a}\\tan ax + k\\), so the answer is \\(\\frac{1}{4}\\tan 4x + k\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A66": {
+    "answer": "A",
+    "solution": "\\(\\int 4\\cos x\\,dx = 4\\sin x\\) and \\(\\int (-5\\sin x)\\,dx = 5\\cos x\\), so the answer is \\(k + 4\\sin x + 5\\cos x\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A80": {
+    "answer": "D",
+    "solution": "\\(\\frac{d}{dx}e^{5x} = 5e^{5x}\\), and differentiating again gives \\(25e^{5x}\\). (C) is only the first derivative.",
+    "note": "pen tick C; re-derived, D stands"
+  },
+  "A84": {
+    "answer": "C",
+    "solution": "\\((1)(7) + (-1)(-8) + (1)(9) = 7 + 8 + 9 = 24\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A90": {
+    "answer": "B",
+    "solution": "\\(P(E \\cap F) = P(E) + P(F) - P(E \\cup F) = \\frac{3}{7} + \\frac{5}{7} - \\frac{6}{7} = \\frac{2}{7}\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A97": {
+    "answer": "A",
+    "solution": "Expanding along the first row: \\(1(4 - 6) - 2(5 - 7) + (-1)(30 - 28) = -2 + 4 - 2 = 0\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A99": {
+    "answer": "A",
+    "solution": "The first matrix is the identity, and \\(IA = A\\). So the product is \\(\\begin{bmatrix} 2 & -3 \\\\ 0 & 4 \\end{bmatrix}\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A100": {
+    "answer": "C",
+    "solution": "A \\(1 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(1 \\times 1\\): \\([6(1) + 5(-1)] = [1]\\).",
+    "note": "pen tick D; re-derived, C stands"
+  }
+}

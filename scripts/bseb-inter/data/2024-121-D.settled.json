@@ -1,0 +1,42 @@
+{
+  "A8": {
+    "answer": "C",
+    "solution": "Every point of the \\(xy\\)-plane has \\(z\\)-coordinate 0, so its equation is \\(z = 0\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A40": {
+    "answer": "C",
+    "solution": "By parts: \\(\\int xe^x\\,dx = xe^x - \\int e^x\\,dx = xe^x - e^x + c = e^x(x - 1) + c\\). (Check: \\(\\frac{d}{dx}[e^x(x - 1)] = e^x(x - 1) + e^x = xe^x\\).)",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A60": {
+    "answer": null,
+    "grace": "k x j = -i, which is not among the printed options",
+    "solution": "**Note:** As printed, no option is right. Since \\(\\vec{j} \\times \\vec{k} = \\vec{i}\\), reversing the order gives \\(\\vec{k} \\times \\vec{j} = -\\vec{i}\\), and \\(-\\vec{i}\\) is not among the options."
+  },
+  "A67": {
+    "answer": "C",
+    "solution": "Squaring both sides: \\(|\\vec{a}|^2 + 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2 = |\\vec{a}|^2 - 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2\\), so \\(4\\vec{a}\\cdot\\vec{b} = 0\\) and \\(\\vec{a}\\cdot\\vec{b} = 0\\). Hence \\(\\vec{a} \\perp \\vec{b}\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A77": {
+    "answer": "B",
+    "solution": "Parallel lines have proportional direction ratios: \\(\\frac{a}{5} = \\frac{b}{3} = \\frac{c}{2}\\). The condition \\(5a + 3b + 2c = 0\\) would make them perpendicular.",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A78": {
+    "answer": "C",
+    "solution": "A line is parallel to a plane when it is perpendicular to the plane's normal \\((a_2, b_2, c_2)\\), so \\(a_1a_2 + b_1b_2 + c_1c_2 = 0\\). Condition (A) makes the line perpendicular to the plane.",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A81": {
+    "answer": "A",
+    "solution": "\\(x \\cdot x - (x + 1)(x - 1) = x^2 - (x^2 - 1) = 1\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A86": {
+    "answer": "B",
+    "solution": "\\(f\\) is onto when every element of \\(B\\) is the image of some element of \\(A\\), that is when the range equals the co-domain: \\(f(A) = B\\). For any function \\(f(A) \\subseteq B\\), so (A) is not the condition.",
+    "note": "pen tick A; re-derived, B stands"
+  }
+}
