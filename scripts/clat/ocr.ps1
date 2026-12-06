@@ -5,9 +5,13 @@
 #   powershell -NoProfile -File scripts/clat/ocr.ps1 <imageDir> <dpi>
 #     reads <imageDir>\pNNN.png, writes <imageDir>\pNNN.words.json
 #
-# Used for CLAT 2022 only: that booklet's text layer substitutes glyphs
+# Used for CLAT 2022: that booklet's text layer substitutes glyphs
 # ("commiVVingVhe" for "committing the"), so the page is read from its picture.
-param([Parameter(Mandatory = $true)][string]$Dir, [int]$Dpi = 300)
+#
+# -Lines also writes <imageDir>\pNNN.lines.json: {angle, lines: [[word box...]...]},
+# the engine's own line grouping and the skew it measured. photo_words.py needs it
+# to flatten a PHOTOGRAPHED page (CLAT 2027), whose lines tilt and curve.
+param([Parameter(Mandatory = $true)][string]$Dir, [int]$Dpi = 300, [switch]$Lines)
 $ErrorActionPreference = "Stop"
 
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -36,15 +40,27 @@ Get-ChildItem -LiteralPath $Dir -Filter 'p*.png' | Sort-Object Name | ForEach-Ob
   $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
   $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
   $words = New-Object System.Collections.ArrayList
+  $lineList = New-Object System.Collections.ArrayList
   foreach ($line in $result.Lines) {
+    $lw = New-Object System.Collections.ArrayList
     foreach ($w in $line.Words) {
       $r = $w.BoundingRect
-      [void]$words.Add(@([math]::Round($r.X * $scale, 2), [math]::Round($r.Y * $scale, 2),
-          [math]::Round(($r.X + $r.Width) * $scale, 2), [math]::Round(($r.Y + $r.Height) * $scale, 2), $w.Text))
+      $box = @([math]::Round($r.X * $scale, 2), [math]::Round($r.Y * $scale, 2),
+          [math]::Round(($r.X + $r.Width) * $scale, 2), [math]::Round(($r.Y + $r.Height) * $scale, 2), $w.Text)
+      [void]$words.Add($box)
+      [void]$lw.Add($box)
     }
+    [void]$lineList.Add($lw.ToArray())
   }
   $stream.Dispose()
+  $utf8 = New-Object System.Text.UTF8Encoding $false
   $out = Join-Path $_.DirectoryName ($_.BaseName + '.words.json')
-  [System.IO.File]::WriteAllText($out, (ConvertTo-Json -InputObject $words.ToArray() -Depth 3 -Compress), (New-Object System.Text.UTF8Encoding $false))
+  [System.IO.File]::WriteAllText($out, (ConvertTo-Json -InputObject $words.ToArray() -Depth 3 -Compress), $utf8)
+  if ($Lines) {
+    $angle = if ($result.TextAngle -ne $null) { [double]$result.TextAngle } else { 0.0 }
+    $payload = [ordered]@{ angle = $angle; lines = $lineList.ToArray() }
+    $lout = Join-Path $_.DirectoryName ($_.BaseName + '.lines.json')
+    [System.IO.File]::WriteAllText($lout, (ConvertTo-Json -InputObject $payload -Depth 5 -Compress), $utf8)
+  }
   Write-Output ("{0}: {1} words" -f $_.Name, $words.Count)
 }
