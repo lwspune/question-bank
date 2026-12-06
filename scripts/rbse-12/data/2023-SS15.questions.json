@@ -1,0 +1,927 @@
+{
+  "paper": "SS15",
+  "year": 2023,
+  "subject": "maths",
+  "pages": "p01-p14 = printed pages 2-15 (no cover), questions Hindi then English; a reader's ticks on the Hindi options of 1(ii), (iii), (vi)-(x)",
+  "questions": [
+    {
+      "ref": "Q1i",
+      "questionNumber": "1(i)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Composition and Invertible Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(f:\\mathbb{R}\\to\\mathbb{R},\\ f(x)=\\sin x\\) and \\(g:\\mathbb{R}\\to\\mathbb{R},\\ g(x)=x^2\\), then \\((f\\circ g)(x)\\) is equal to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sin x^2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sin x\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sin^2 x^2\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sin^2 x\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\((f\\circ g)(x) = f(g(x)) = f(x^2) = \\sin x^2\\)."
+    },
+    {
+      "ref": "Q1ii",
+      "questionNumber": "1(ii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Order and Types of Matrices",
+      "difficulty": "EASY",
+      "stem": "If the order of a matrix is \\(m\\times n\\), then the number of elements in it are",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(m\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(n\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(mn\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(m-n\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "A matrix of order \\(m\\times n\\) has \\(m\\) rows of \\(n\\) elements each, so \\(mn\\) elements."
+    },
+    {
+      "ref": "Q1iii",
+      "questionNumber": "1(iii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Second Order Derivatives",
+      "difficulty": "EASY",
+      "stem": "If \\(y = x\\cdot\\log_e x\\), then the value of \\(\\dfrac{d^2y}{dx^2}\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{1+x}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\log_e(1+x)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(1+\\log_e x\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(\\dfrac{dy}{dx} = \\log_e x + x\\cdot\\dfrac{1}{x} = 1 + \\log_e x\\), so \\(\\dfrac{d^2y}{dx^2} = \\dfrac{1}{x}\\)."
+    },
+    {
+      "ref": "Q1iv",
+      "questionNumber": "1(iv)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "The anti derivative of \\(\\left(\\sqrt{x}+\\dfrac{1}{\\sqrt{x}}\\right)\\) with respect to \\(x\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{3}x^{\\frac{1}{3}}+2x^{\\frac{1}{2}}+C\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{2}{3}x^{\\frac{2}{3}}+\\dfrac{1}{2}x^2+C\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{2}{3}x^{\\frac{3}{2}}+2x^{\\frac{1}{2}}+C\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{3}{2}x^{\\frac{3}{2}}+\\dfrac{1}{2}x^{\\frac{1}{2}}+C\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(\\displaystyle\\int \\left(x^{\\frac{1}{2}}+x^{-\\frac{1}{2}}\\right)dx = \\dfrac{x^{\\frac{3}{2}}}{3/2}+\\dfrac{x^{\\frac{1}{2}}}{1/2}+C = \\dfrac{2}{3}x^{\\frac{3}{2}}+2x^{\\frac{1}{2}}+C\\)."
+    },
+    {
+      "ref": "Q1v",
+      "questionNumber": "1(v)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration using Trigonometric Identities",
+      "difficulty": "EASY",
+      "stem": "The value of \\(\\displaystyle\\int\\cos^2 x\\,dx\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{x}{2}+\\dfrac{1}{4}\\sin 2x+C\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(x^2+\\dfrac{1}{4}\\sin 2x+C\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{x}{4}+\\dfrac{1}{2}\\sin x+C\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{x^2}{2}+\\dfrac{1}{2}\\sin^2 x+C\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(\\cos^2 x = \\dfrac{1+\\cos 2x}{2}\\), so \\(\\displaystyle\\int\\cos^2 x\\,dx = \\dfrac{x}{2}+\\dfrac{\\sin 2x}{4}+C\\)."
+    },
+    {
+      "ref": "Q1vi",
+      "questionNumber": "1(vi)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Bounded by a Curve and a Line",
+      "difficulty": "EASY",
+      "stem": "The area of the region bounded by the curve \\(y=x^2\\) and the line \\(y=4\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{33}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{8}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{32}{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{4}{3}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "The curve meets \\(y=4\\) at \\(x=\\pm 2\\). Area \\(= \\displaystyle\\int_{-2}^{2}(4-x^2)\\,dx = 16-\\dfrac{16}{3} = \\dfrac{32}{3}\\)."
+    },
+    {
+      "ref": "Q1vii",
+      "questionNumber": "1(vii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar Triple Product",
+      "difficulty": "MODERATE",
+      "stem": "The value of \\(\\hat{i}\\cdot(\\hat{j}\\times\\hat{k})+\\hat{j}\\cdot(\\hat{i}\\times\\hat{k})+\\hat{k}\\cdot(\\hat{i}\\times\\hat{j})\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(-1\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(3\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(\\hat{j}\\times\\hat{k}=\\hat{i}\\), \\(\\hat{i}\\times\\hat{k}=-\\hat{j}\\), \\(\\hat{i}\\times\\hat{j}=\\hat{k}\\). So the sum is \\(1+(-1)+1 = 1\\).\n(Watch the middle term: it is \\(\\hat{i}\\times\\hat{k}\\), not \\(\\hat{k}\\times\\hat{i}\\), so it gives \\(-1\\).)"
+    },
+    {
+      "ref": "Q1viii",
+      "questionNumber": "1(viii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "If the magnitude of two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) are \\(\\sqrt{3}\\) and \\(2\\) respectively and \\(\\vec{a}\\cdot\\vec{b}=\\sqrt{6}\\), then the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\pi}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\pi}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\pi}{6}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\pi}{4}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(\\cos\\theta = \\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\dfrac{\\sqrt{6}}{2\\sqrt{3}} = \\dfrac{1}{\\sqrt{2}}\\), so \\(\\theta = \\dfrac{\\pi}{4}\\)."
+    },
+    {
+      "ref": "Q1ix",
+      "questionNumber": "1(ix)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane",
+      "difficulty": "EASY",
+      "stem": "The equation of the plane with intercepts of 2, 3 and 4 on the \\(x\\), \\(y\\) and \\(z\\)-axes respectively is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(4x+6y+3z=12\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(6x+4y+3z=12\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(3x+4y+6z=12\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(5x+4y+3z=0\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "Intercept form: \\(\\dfrac{x}{2}+\\dfrac{y}{3}+\\dfrac{z}{4}=1\\). Multiplying by 12: \\(6x+4y+3z=12\\)."
+    },
+    {
+      "ref": "Q1x",
+      "questionNumber": "1(x)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "If \\(P(A)=\\dfrac{7}{13}\\), \\(P(B)=\\dfrac{9}{13}\\) and \\(P(A\\cap B)=\\dfrac{4}{13}\\), then the value of \\(P(A/B)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{4}{9}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{7}{9}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{5}{9}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{5}{13}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(P(A/B) = \\dfrac{P(A\\cap B)}{P(B)} = \\dfrac{4/13}{9/13} = \\dfrac{4}{9}\\)."
+    },
+    {
+      "ref": "Q1xi",
+      "questionNumber": "1(xi)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "EASY",
+      "stem": "If a pair of dice is thrown, then the probability of getting an even prime number on each die is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{1}{12}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{1}{36}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "The only even prime on a die is 2. Both dice must show 2: \\(\\dfrac{1}{6}\\times\\dfrac{1}{6} = \\dfrac{1}{36}\\)."
+    },
+    {
+      "ref": "Q1xii",
+      "questionNumber": "1(xii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "If a coin is tossed three times, where E: head on third toss; F: heads on first two tosses, then the value of \\(P(E/F)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{8}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{1}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{1}{3}\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(F=\\{HHH, HHT\\}\\), \\(E\\cap F=\\{HHH\\}\\). \\(P(E/F) = \\dfrac{1/8}{2/8} = \\dfrac{1}{2}\\)."
+    },
+    {
+      "ref": "Q2i",
+      "questionNumber": "2(i)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Addition and Scalar Multiplication",
+      "difficulty": "EASY",
+      "stem": "If \\(x\\begin{bmatrix}2\\\\3\\end{bmatrix}+y\\begin{bmatrix}-1\\\\1\\end{bmatrix}=\\begin{bmatrix}10\\\\5\\end{bmatrix}\\), then \\((x+y)=\\) ________.",
+      "solution": "\\(2x-y=10\\) and \\(3x+y=5\\). Adding: \\(5x=15\\), so \\(x=3\\) and \\(y=-4\\). Hence \\(x+y = -1\\)."
+    },
+    {
+      "ref": "Q2ii",
+      "questionNumber": "2(ii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "The derivative of \\(\\cos(\\sqrt{x})\\) with respect to \\(x\\) is ________.",
+      "solution": "By the chain rule, \\(\\dfrac{d}{dx}\\cos\\sqrt{x} = -\\sin\\sqrt{x}\\cdot\\dfrac{1}{2\\sqrt{x}} = -\\dfrac{\\sin\\sqrt{x}}{2\\sqrt{x}}\\)."
+    },
+    {
+      "ref": "Q2iii",
+      "questionNumber": "2(iii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Tangents and Normals",
+      "difficulty": "EASY",
+      "stem": "The slope of the tangent line at \\(x=4\\) to the curve \\(y=3x^4-4x\\) will be ________.",
+      "solution": "\\(\\dfrac{dy}{dx} = 12x^3-4\\). At \\(x=4\\): \\(12(64)-4 = 764\\)."
+    },
+    {
+      "ref": "Q2iv",
+      "questionNumber": "2(iv)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "The value of \\(\\displaystyle\\int x^2\\left(1-\\dfrac{1}{x^2}\\right)dx\\) will be ________.",
+      "solution": "\\(\\displaystyle\\int (x^2-1)\\,dx = \\dfrac{x^3}{3}-x+C\\)."
+    },
+    {
+      "ref": "Q2v",
+      "questionNumber": "2(v)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "MODERATE",
+      "stem": "If the coordinates of the points A, B, C and D are \\((1,2,3)\\), \\((4,5,7)\\), \\((-4,3,-6)\\) and \\((2,9,2)\\) respectively, then the acute angle between the lines AB and CD will be ________.",
+      "solution": "Direction ratios of AB: \\((3,3,4)\\); of CD: \\((6,6,8) = 2(3,3,4)\\). The lines are parallel, so the angle between them is \\(0^\\circ\\)."
+    },
+    {
+      "ref": "Q2vi",
+      "questionNumber": "2(vi)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "If a pair of two unbiased dice is thrown once, then the probability that the sum of the numbers on both the dice is 5 will be ________.",
+      "solution": "Favourable outcomes: \\((1,4),(2,3),(3,2),(4,1)\\), 4 of 36. Probability \\(=\\dfrac{4}{36} = \\dfrac{1}{9}\\)."
+    },
+    {
+      "ref": "Q3i",
+      "questionNumber": "3(i)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "Find the principal value of \\(\\sin^{-1}\\left(-\\dfrac{1}{2}\\right)\\).",
+      "solution": "The principal branch of \\(\\sin^{-1}\\) is \\(\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]\\) and \\(\\sin\\left(-\\dfrac{\\pi}{6}\\right) = -\\dfrac{1}{2}\\), so the principal value is \\(-\\dfrac{\\pi}{6}\\)."
+    },
+    {
+      "ref": "Q3ii",
+      "questionNumber": "3(ii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Equality of Matrices",
+      "difficulty": "EASY",
+      "stem": "Find the values of \\(x\\) and \\(y\\) from the following equation: \\(2\\begin{bmatrix}x & 5\\\\ 7 & y-3\\end{bmatrix}+\\begin{bmatrix}3 & -4\\\\ 1 & 2\\end{bmatrix}=\\begin{bmatrix}7 & 6\\\\ 15 & 14\\end{bmatrix}\\)",
+      "solution": "Comparing entries: \\(2x+3=7\\Rightarrow x=2\\); \\(2(y-3)+2=14\\Rightarrow y=9\\)."
+    },
+    {
+      "ref": "Q3iii",
+      "questionNumber": "3(iii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "Evaluate \\(\\begin{vmatrix}102 & 18 & 36\\\\ 1 & 3 & 4\\\\ 17 & 3 & 6\\end{vmatrix}\\)",
+      "solution": "The first row is 6 times the third row: \\((102,18,36) = 6(17,3,6)\\). A determinant with two proportional rows is 0."
+    },
+    {
+      "ref": "Q3iv",
+      "questionNumber": "3(iv)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Continuity",
+      "difficulty": "EASY",
+      "stem": "Examine the continuity of the function \\(f(x)=2x^2-1\\) at \\(x=3\\).",
+      "solution": "\\(f(3) = 17\\) and \\(\\displaystyle\\lim_{x\\to 3}(2x^2-1) = 17\\). The limit equals the value, so \\(f\\) is continuous at \\(x=3\\)."
+    },
+    {
+      "ref": "Q3v",
+      "questionNumber": "3(v)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "The total revenue in Rupees received from the sale of \\(x\\) units of a product is given by \\(R(x)=13x^2+26x+15\\). Find the marginal revenue, when \\(x=7\\).",
+      "solution": "Marginal revenue \\(= R'(x) = 26x+26\\). At \\(x=7\\): \\(182+26 = \\) Rs 208."
+    },
+    {
+      "ref": "Q3vi",
+      "questionNumber": "3(vi)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "MODERATE",
+      "stem": "Find the area of the region bounded by \\(y^2=9x\\); \\(x=2\\), \\(x=4\\) and the \\(x\\)-axis in the first quadrant.",
+      "solution": "In the first quadrant \\(y = 3\\sqrt{x}\\). Area \\(= \\displaystyle\\int_2^4 3\\sqrt{x}\\,dx = 2\\left[x^{3/2}\\right]_2^4 = 2(8-2\\sqrt{2}) = 16-4\\sqrt{2}\\) square units."
+    },
+    {
+      "ref": "Q3vii",
+      "questionNumber": "3(vii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Addition of Vectors",
+      "difficulty": "EASY",
+      "stem": "Find the position vector of a point R which internally divides the line joining two points P and Q whose position vectors are \\((\\hat{i}+2\\hat{j}-\\hat{k})\\) and \\((-\\hat{i}+\\hat{j}+\\hat{k})\\) respectively in the ratio \\(2:1\\).",
+      "solution": "\\(\\vec{r} = \\dfrac{2(-\\hat{i}+\\hat{j}+\\hat{k})+1(\\hat{i}+2\\hat{j}-\\hat{k})}{3} = -\\dfrac{1}{3}\\hat{i}+\\dfrac{4}{3}\\hat{j}+\\dfrac{1}{3}\\hat{k}\\)."
+    },
+    {
+      "ref": "Q3viii",
+      "questionNumber": "3(viii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "Find the angle between the vectors \\(\\hat{i}-2\\hat{j}+3\\hat{k}\\) and \\(3\\hat{i}-2\\hat{j}+\\hat{k}\\).",
+      "solution": "Dot product \\(= 3+4+3 = 10\\); both magnitudes are \\(\\sqrt{14}\\). \\(\\cos\\theta = \\dfrac{10}{14} = \\dfrac{5}{7}\\), so \\(\\theta = \\cos^{-1}\\dfrac{5}{7}\\)."
+    },
+    {
+      "ref": "Q3ix",
+      "questionNumber": "3(ix)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "EASY",
+      "stem": "Show that the line through the points \\((1,-1,2)\\) and \\((3,4,-2)\\) is perpendicular to the line through the points \\((0,3,2)\\) and \\((3,5,6)\\).",
+      "solution": "Direction ratios: \\((2,5,-4)\\) and \\((3,2,4)\\). \\(2(3)+5(2)+(-4)(4) = 6+10-16 = 0\\), so the lines are perpendicular."
+    },
+    {
+      "ref": "Q3x",
+      "questionNumber": "3(x)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Equation of a Line in Space",
+      "difficulty": "EASY",
+      "stem": "The cartesian equation of a line is \\(\\dfrac{x-5}{3}=\\dfrac{y+4}{7}=\\dfrac{z-6}{2}\\). Write its vector form.",
+      "solution": "The line passes through \\((5,-4,6)\\) with direction \\((3,7,2)\\): \\(\\vec{r} = (5\\hat{i}-4\\hat{j}+6\\hat{k})+\\lambda(3\\hat{i}+7\\hat{j}+2\\hat{k})\\)."
+    },
+    {
+      "ref": "Q3xi",
+      "questionNumber": "3(xi)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane",
+      "difficulty": "EASY",
+      "stem": "Find the intercepts cut off by the plane \\(2x+y-z=5\\) on co-ordinate axes.",
+      "solution": "Dividing by 5: \\(\\dfrac{x}{5/2}+\\dfrac{y}{5}+\\dfrac{z}{-5}=1\\). Intercepts: \\(\\dfrac{5}{2}\\), \\(5\\), \\(-5\\)."
+    },
+    {
+      "ref": "Q3xii",
+      "questionNumber": "3(xii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "EASY",
+      "stem": "An unbiased die is thrown twice. Let the event A be 'odd number on the first throw' and B the event 'odd number on the second throw'. Check the independence of the events A and B.",
+      "solution": "\\(P(A) = P(B) = \\dfrac{1}{2}\\). Both odd: \\(\\dfrac{9}{36} = \\dfrac{1}{4} = P(A)P(B)\\). So A and B are independent."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "Composition and Invertible Functions",
+      "difficulty": "MODERATE",
+      "stem": "If \\(f(x)=\\dfrac{4x+3}{6x-4},\\ x\\neq\\dfrac{2}{3}\\), show that \\((f\\circ f)(x)=x\\) for all \\(x\\neq\\dfrac{2}{3}\\).",
+      "solution": "\\((f\\circ f)(x) = \\dfrac{4f(x)+3}{6f(x)-4}\\).\n\\(4f(x)+3 = \\dfrac{16x+12+18x-12}{6x-4} = \\dfrac{34x}{6x-4}\\); \\(6f(x)-4 = \\dfrac{24x+18-24x+16}{6x-4} = \\dfrac{34}{6x-4}\\).\nSo \\((f\\circ f)(x) = \\dfrac{34x}{34} = x\\)."
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Transpose of a Matrix",
+      "difficulty": "EASY",
+      "stem": "If \\(A=\\begin{bmatrix}\\sin\\alpha & \\cos\\alpha\\\\ -\\cos\\alpha & \\sin\\alpha\\end{bmatrix}\\), then verify that \\(A'A=I\\).",
+      "solution": "\\(A' = \\begin{bmatrix}\\sin\\alpha & -\\cos\\alpha\\\\ \\cos\\alpha & \\sin\\alpha\\end{bmatrix}\\).\n\\(A'A = \\begin{bmatrix}\\sin^2\\alpha+\\cos^2\\alpha & \\sin\\alpha\\cos\\alpha-\\cos\\alpha\\sin\\alpha\\\\ \\cos\\alpha\\sin\\alpha-\\sin\\alpha\\cos\\alpha & \\cos^2\\alpha+\\sin^2\\alpha\\end{bmatrix} = \\begin{bmatrix}1 & 0\\\\ 0 & 1\\end{bmatrix} = I\\)."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(\\begin{vmatrix}-a^2 & ab & ac\\\\ ba & -b^2 & bc\\\\ ca & cb & -c^2\\end{vmatrix}=4a^2b^2c^2\\).",
+      "solution": "Take \\(a, b, c\\) out of \\(R_1, R_2, R_3\\), then \\(a, b, c\\) out of \\(C_1, C_2, C_3\\):\n\\(\\Delta = a^2b^2c^2\\begin{vmatrix}-1 & 1 & 1\\\\ 1 & -1 & 1\\\\ 1 & 1 & -1\\end{vmatrix}\\).\nExpanding: \\(-1(1-1)-1(-1-1)+1(1+1) = 0+2+2 = 4\\). So \\(\\Delta = 4a^2b^2c^2\\)."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Area of a Triangle",
+      "difficulty": "MODERATE",
+      "stem": "Show that the points \\(A(a,b+c)\\), \\(B(b,c+a)\\) and \\(C(c,a+b)\\) are collinear.",
+      "solution": "Area \\(= \\dfrac{1}{2}\\begin{vmatrix}a & b+c & 1\\\\ b & c+a & 1\\\\ c & a+b & 1\\end{vmatrix}\\). Apply \\(C_1\\to C_1+C_2\\): every entry of \\(C_1\\) becomes \\(a+b+c\\).\nThen \\(C_1 = (a+b+c)C_3\\), two proportional columns, so the determinant is 0. The area is 0, so the points are collinear."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Continuity",
+      "difficulty": "EASY",
+      "stem": "Prove that the function \\(f\\) given by \\(f(x)=\\begin{cases}x^2+3, & \\text{if } x\\neq 0\\\\ 1, & \\text{if } x=0\\end{cases}\\) is not continuous at \\(x=0\\).",
+      "solution": "\\(\\displaystyle\\lim_{x\\to 0}f(x) = \\lim_{x\\to 0}(x^2+3) = 3\\), but \\(f(0) = 1\\). The limit is not equal to the value, so \\(f\\) is not continuous at \\(x=0\\)."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Increasing and Decreasing Functions",
+      "difficulty": "EASY",
+      "stem": "Find the intervals in which the function \\(f\\) given by \\(f(x)=x^2-4x+6\\) is (i) Increasing (ii) Decreasing",
+      "solution": "\\(f'(x) = 2x-4\\), zero at \\(x=2\\).\n(i) \\(f'(x)>0\\) for \\(x>2\\): increasing on \\((2,\\infty)\\).\n(ii) \\(f'(x)<0\\) for \\(x<2\\): decreasing on \\((-\\infty,2)\\)."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "Find the approximate change in the volume of a cube of side \\(x\\) meters caused by increasing the side by 2%.",
+      "solution": "\\(V = x^3\\), \\(\\Delta V \\approx \\dfrac{dV}{dx}\\Delta x = 3x^2(0.02x) = 0.06x^3\\) cubic metres (a 6% increase)."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate \\(\\displaystyle\\int\\dfrac{\\sec^2 x}{\\sqrt{\\tan^2 x+4}}\\,dx\\).",
+      "solution": "Put \\(t = \\tan x\\), \\(dt = \\sec^2 x\\,dx\\): \\(\\displaystyle\\int\\dfrac{dt}{\\sqrt{t^2+2^2}} = \\log\\left|t+\\sqrt{t^2+4}\\right|+C = \\log\\left|\\tan x+\\sqrt{\\tan^2 x+4}\\right|+C\\)."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "MODERATE",
+      "stem": "Find the area of the region bounded by the parabola \\(y^2=4ax\\) and its latus rectum.",
+      "solution": "The latus rectum is \\(x=a\\). By symmetry about the \\(x\\)-axis,\nArea \\(= 2\\displaystyle\\int_0^a 2\\sqrt{a}\\sqrt{x}\\,dx = 4\\sqrt{a}\\cdot\\dfrac{2}{3}a^{3/2} = \\dfrac{8a^2}{3}\\) square units."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "General and Particular Solutions",
+      "difficulty": "MODERATE",
+      "stem": "Form the differential equation of the family of circles touching the \\(y\\)-axis at origin.",
+      "solution": "Such a circle has centre \\((a,0)\\) and radius \\(|a|\\): \\(x^2+y^2 = 2ax\\).\nDifferentiating: \\(2x+2y\\dfrac{dy}{dx} = 2a\\), so \\(a = x+y\\dfrac{dy}{dx}\\).\nSubstituting: \\(x^2+y^2 = 2x^2+2xy\\dfrac{dy}{dx}\\), i.e. \\(2xy\\dfrac{dy}{dx}+x^2-y^2 = 0\\)."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Addition of Vectors",
+      "difficulty": "EASY",
+      "stem": "For given vectors, \\(\\vec{a}=2\\hat{i}-\\hat{j}+2\\hat{k}\\) and \\(\\vec{b}=-\\hat{i}+\\hat{j}-\\hat{k}\\), find the unit vector in the direction of the vector \\(\\vec{a}+\\vec{b}\\).",
+      "solution": "\\(\\vec{a}+\\vec{b} = \\hat{i}+\\hat{k}\\), magnitude \\(\\sqrt{2}\\). Unit vector \\(= \\dfrac{1}{\\sqrt{2}}\\hat{i}+\\dfrac{1}{\\sqrt{2}}\\hat{k}\\)."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Planes",
+      "difficulty": "MODERATE",
+      "stem": "Find the angle between the planes whose vector equations are \\(\\vec{r}\\cdot(2\\hat{i}+2\\hat{j}-3\\hat{k})=5\\) and \\(\\vec{r}\\cdot(3\\hat{i}-3\\hat{j}+5\\hat{k})=3\\).",
+      "solution": "Normals \\(\\vec{n}_1 = (2,2,-3)\\), \\(\\vec{n}_2 = (3,-3,5)\\). \\(\\vec{n}_1\\cdot\\vec{n}_2 = 6-6-15 = -15\\); \\(|\\vec{n}_1| = \\sqrt{17}\\), \\(|\\vec{n}_2| = \\sqrt{43}\\).\n\\(\\cos\\theta = \\dfrac{|-15|}{\\sqrt{17}\\sqrt{43}} = \\dfrac{15}{\\sqrt{731}}\\), so \\(\\theta = \\cos^{-1}\\dfrac{15}{\\sqrt{731}}\\)."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Bernoulli Trials and Binomial Distribution",
+      "difficulty": "EASY",
+      "stem": "If a fair coin is tossed 10 times, find the probability of exactly six heads.",
+      "solution": "\\(P(X=6) = {}^{10}C_6\\left(\\dfrac{1}{2}\\right)^{10} = \\dfrac{210}{1024} = \\dfrac{105}{512}\\)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "If \\(\\sin\\left(\\sin^{-1}\\dfrac{1}{5}+\\cos^{-1}x\\right)=1\\), then find the value of \\(x\\).",
+      "solution": "\\(\\sin\\theta = 1\\) gives \\(\\sin^{-1}\\dfrac{1}{5}+\\cos^{-1}x = \\dfrac{\\pi}{2}\\).\nSo \\(\\cos^{-1}x = \\dfrac{\\pi}{2}-\\sin^{-1}\\dfrac{1}{5} = \\cos^{-1}\\dfrac{1}{5}\\), hence \\(x = \\dfrac{1}{5}\\)."
+    },
+    {
+      "ref": "Q17OR",
+      "questionNumber": "17 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "Show that \\(\\sin^{-1}\\dfrac{3}{5}-\\sin^{-1}\\dfrac{8}{17}=\\cos^{-1}\\dfrac{84}{85}\\).",
+      "solution": "Let \\(A = \\sin^{-1}\\dfrac{3}{5}\\), \\(B = \\sin^{-1}\\dfrac{8}{17}\\); then \\(\\cos A = \\dfrac{4}{5}\\), \\(\\cos B = \\dfrac{15}{17}\\).\n\\(\\cos(A-B) = \\cos A\\cos B+\\sin A\\sin B = \\dfrac{60}{85}+\\dfrac{24}{85} = \\dfrac{84}{85}\\).\nSince \\(A>B\\) and both lie in \\(\\left(0,\\dfrac{\\pi}{2}\\right)\\), \\(A-B\\) lies in \\([0,\\pi]\\), so \\(A-B = \\cos^{-1}\\dfrac{84}{85}\\).",
+      "alternativeTo": "Q17"
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "MODERATE",
+      "stem": "Differentiate \\((\\log x)^{\\cos x}\\) with respect to \\(x\\).",
+      "solution": "Let \\(y = (\\log x)^{\\cos x}\\). Then \\(\\log y = \\cos x\\,\\log(\\log x)\\).\n\\(\\dfrac{1}{y}\\dfrac{dy}{dx} = -\\sin x\\,\\log(\\log x)+\\cos x\\cdot\\dfrac{1}{x\\log x}\\).\n\\(\\dfrac{dy}{dx} = (\\log x)^{\\cos x}\\left[\\dfrac{\\cos x}{x\\log x}-\\sin x\\,\\log(\\log x)\\right]\\)."
+    },
+    {
+      "ref": "Q18OR",
+      "questionNumber": "18 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Second Order Derivatives",
+      "difficulty": "EASY",
+      "stem": "If \\(y=500e^{7x}+600e^{-7x}\\), show that \\(\\dfrac{d^2y}{dx^2}=49y\\).",
+      "solution": "\\(\\dfrac{dy}{dx} = 3500e^{7x}-4200e^{-7x}\\).\n\\(\\dfrac{d^2y}{dx^2} = 24500e^{7x}+29400e^{-7x} = 49\\left(500e^{7x}+600e^{-7x}\\right) = 49y\\).",
+      "alternativeTo": "Q18"
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate \\(\\displaystyle\\int\\dfrac{1}{\\sqrt{(x-1)(x-2)}}\\,dx\\).",
+      "solution": "\\((x-1)(x-2) = x^2-3x+2 = \\left(x-\\dfrac{3}{2}\\right)^2-\\left(\\dfrac{1}{2}\\right)^2\\).\n\\(\\displaystyle\\int\\dfrac{dx}{\\sqrt{\\left(x-\\frac{3}{2}\\right)^2-\\left(\\frac{1}{2}\\right)^2}} = \\log\\left|x-\\dfrac{3}{2}+\\sqrt{x^2-3x+2}\\right|+C\\)."
+    },
+    {
+      "ref": "Q19OR",
+      "questionNumber": "19 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Partial Fractions",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate \\(\\displaystyle\\int\\dfrac{x^2+1}{x^2-5x+6}\\,dx\\).",
+      "solution": "\\(\\dfrac{x^2+1}{x^2-5x+6} = 1+\\dfrac{5x-5}{(x-2)(x-3)}\\).\n\\(\\dfrac{5x-5}{(x-2)(x-3)} = \\dfrac{A}{x-2}+\\dfrac{B}{x-3}\\): at \\(x=2\\), \\(A = \\dfrac{5}{-1} = -5\\); at \\(x=3\\), \\(B = \\dfrac{10}{1} = 10\\).\nSo the integral is \\(x-5\\log|x-2|+10\\log|x-3|+C\\).",
+      "alternativeTo": "Q19"
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Addition of Vectors",
+      "difficulty": "MODERATE",
+      "stem": "Show that the vectors \\(2\\hat{i}-\\hat{j}+\\hat{k}\\), \\(\\hat{i}-3\\hat{j}-5\\hat{k}\\) and \\(3\\hat{i}-4\\hat{j}-4\\hat{k}\\) form the vertices of a right angled triangle.",
+      "solution": "Let A, B, C be the three points. \\(\\overrightarrow{AB} = -\\hat{i}-2\\hat{j}-6\\hat{k}\\), \\(\\overrightarrow{BC} = 2\\hat{i}-\\hat{j}+\\hat{k}\\), \\(\\overrightarrow{CA} = -\\hat{i}+3\\hat{j}+5\\hat{k}\\).\n\\(|\\overrightarrow{AB}|^2 = 41\\), \\(|\\overrightarrow{BC}|^2 = 6\\), \\(|\\overrightarrow{CA}|^2 = 35\\), and \\(6+35 = 41\\).\nSo \\(BC^2+CA^2 = AB^2\\): the triangle is right angled at C (also \\(\\overrightarrow{BC}\\cdot\\overrightarrow{CA} = -2-3+5 = 0\\))."
+    },
+    {
+      "ref": "Q20OR",
+      "questionNumber": "20 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector (Cross) Product",
+      "difficulty": "MODERATE",
+      "stem": "Find the area of a triangle having the points \\(A(1,1,1)\\), \\(B(1,2,3)\\) and \\(C(2,3,1)\\) as its vertices.",
+      "solution": "\\(\\overrightarrow{AB} = \\hat{j}+2\\hat{k}\\), \\(\\overrightarrow{AC} = \\hat{i}+2\\hat{j}\\).\n\\(\\overrightarrow{AB}\\times\\overrightarrow{AC} = -4\\hat{i}+2\\hat{j}-\\hat{k}\\), magnitude \\(\\sqrt{21}\\).\nArea \\(= \\dfrac{1}{2}\\sqrt{21}\\) square units.",
+      "alternativeTo": "Q20"
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate \\(\\displaystyle\\int_{-1}^{1}5x^4\\sqrt{x^5+1}\\,dx\\).",
+      "solution": "Put \\(t = x^5+1\\), \\(dt = 5x^4\\,dx\\); \\(x=-1\\Rightarrow t=0\\), \\(x=1\\Rightarrow t=2\\).\n\\(\\displaystyle\\int_0^2\\sqrt{t}\\,dt = \\dfrac{2}{3}\\left[t^{3/2}\\right]_0^2 = \\dfrac{2}{3}\\cdot 2\\sqrt{2} = \\dfrac{4\\sqrt{2}}{3}\\)."
+    },
+    {
+      "ref": "Q21OR",
+      "questionNumber": "21 (OR)",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate \\(\\displaystyle\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}}\\sin^2 x\\,dx\\).",
+      "solution": "\\(\\sin^2 x\\) is even, so the integral is \\(2\\displaystyle\\int_0^{\\pi/4}\\dfrac{1-\\cos 2x}{2}\\,dx = \\left[x-\\dfrac{\\sin 2x}{2}\\right]_0^{\\pi/4} = \\dfrac{\\pi}{4}-\\dfrac{1}{2}\\).",
+      "alternativeTo": "Q21"
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "MODERATE",
+      "stem": "In a bank, principal increases continuously at the rate of 5% per year. An amount of Rs. 1,000 is deposited with this bank. How much will it worth after 10 years \\((e^{0.5}=1.648)\\).",
+      "solution": "\\(\\dfrac{dP}{dt} = \\dfrac{5}{100}P\\), so \\(\\dfrac{dP}{P} = 0.05\\,dt\\) and \\(\\log P = 0.05t+C\\), i.e. \\(P = P_0e^{0.05t}\\).\nWith \\(P_0 = 1000\\) and \\(t = 10\\): \\(P = 1000e^{0.5} = 1000\\times 1.648 = \\) Rs 1648."
+    },
+    {
+      "ref": "Q22OR",
+      "questionNumber": "22 (OR)",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "HARD",
+      "stem": "Find the general solution of the differential equation \\(y\\,dx-(x+2y^2)\\,dy=0\\).",
+      "solution": "Rewrite as \\(\\dfrac{dx}{dy}-\\dfrac{x}{y} = 2y\\), linear in \\(x\\).\nIntegrating factor \\(= e^{-\\int\\frac{1}{y}dy} = \\dfrac{1}{y}\\).\n\\(\\dfrac{d}{dy}\\left(\\dfrac{x}{y}\\right) = 2\\), so \\(\\dfrac{x}{y} = 2y+C\\), i.e. \\(x = 2y^2+Cy\\).",
+      "alternativeTo": "Q22"
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Maximize \\(Z=5x+3y\\) subject to constraints \\(3x+5y\\le 15\\), \\(5x+2y\\le 10\\), \\(x\\ge 0, y\\ge 0\\) by using graphical method.",
+      "solution": "The feasible region has corners \\(O(0,0)\\), \\(A(2,0)\\), \\(C(0,3)\\) and B, where \\(3x+5y=15\\) meets \\(5x+2y=10\\): \\(B\\left(\\dfrac{20}{19},\\dfrac{45}{19}\\right)\\).\n\\(Z(O)=0\\), \\(Z(A)=10\\), \\(Z(C)=9\\), \\(Z(B) = \\dfrac{100}{19}+\\dfrac{135}{19} = \\dfrac{235}{19}\\).\nMaximum \\(Z = \\dfrac{235}{19}\\) at \\(x = \\dfrac{20}{19}\\), \\(y = \\dfrac{45}{19}\\)."
+    },
+    {
+      "ref": "Q23OR",
+      "questionNumber": "23 (OR)",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Minimize \\(Z=200x+500y\\) subject to constraints \\(x+2y\\ge 10\\), \\(3x+4y\\le 24\\), \\(x\\ge 0, y\\ge 0\\) by using graphical method.",
+      "solution": "The lines \\(x+2y=10\\) and \\(3x+4y=24\\) meet at \\((4,3)\\). The feasible region is the triangle with corners \\((0,5)\\), \\((4,3)\\) and \\((0,6)\\).\n\\(Z(0,5) = 2500\\), \\(Z(4,3) = 800+1500 = 2300\\), \\(Z(0,6) = 3000\\).\nMinimum \\(Z = 2300\\) at \\(x=4\\), \\(y=3\\).",
+      "alternativeTo": "Q23"
+    }
+  ]
+}
