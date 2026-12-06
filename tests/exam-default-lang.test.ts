@@ -16,6 +16,7 @@ describe("examDefaultLang", () => {
     expect(examDefaultLang(getExamBySlug("mp-12"))).toBeNull(); // English only (owner, 2026-12-04)
     expect(examDefaultLang(getExamBySlug("rajasthan-12"))).toBeNull(); // English only (owner, 2026-12-06)
     expect(examDefaultLang(getExamBySlug("tamil-nadu-12"))).toBeNull(); // English only (owner, 2026-12-06)
+    expect(examDefaultLang(getExamBySlug("telangana-12"))).toBeNull(); // English only (owner, 2026-12-06)
     expect(examDefaultLang(null)).toBeNull();
   });
 
@@ -44,6 +45,7 @@ describe("hasQuestionPapers", () => {
     expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("mp-12");
     expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("rajasthan-12");
     expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("tamil-nadu-12");
-    expect(QUESTION_PAPER_EXAMS.map((e) => e.slug)).toEqual(expect.arrayContaining(["cbse-12", "up-board-10", "up-board-12", "karnataka-12", "bihar-12", "mp-12", "rajasthan-12", "tamil-nadu-12"]));
+    expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("telangana-12");
+    expect(QUESTION_PAPER_EXAMS.map((e) => e.slug)).toEqual(expect.arrayContaining(["cbse-12", "up-board-10", "up-board-12", "karnataka-12", "bihar-12", "mp-12", "rajasthan-12", "tamil-nadu-12", "telangana-12"]));
   });
 });
