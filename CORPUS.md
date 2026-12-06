@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## Rajasthan Board Class 12 PCMB (`rajasthan-12`, PUBLIC 2026-12-06)
+
+**Source.** BSER posts no past papers: scans of the board's print hosted by selfstudys.com, 2025 (March) and 2026 (February), Physics (SS-40), Chemistry (SS-41), Mathematics (SS-15), Biology (SS-42), one paper each (no sets). Each question prints Hindi then English; English only (owner). Runbook: `scripts/rbse-12/README.md`.
+
+**Outcome.** 467 rows PUBLIC, 8 papers on /question-papers (144 MCQ, 323 written), 9 figures. No key exists, so every answer is ours; pen ticks on three scans are a second reading: 12 disagreed and our answer stood each time (2025 Physics: 8 of 17 ticks wrong). 2026 Biology Q1(xi) is grace (two options are both +/- interactions). 2025 Maths Q11 repeats 2026 Q18 (OR) word for word, so the two papers share one row.
+
+**Traps.** (1) Sections A-D are printed: a row carries its section, and Section A holds every objective part (18 MCQs, fill-ins, one-word answers). (2) Science papers carry half marks (1/2 an MCQ, 1 1/2 a Section B question); `marks` is numeric all the way to the papers table. (3) Where Hindi and English differ, the paper says Hindi is valid: 2025 Biology Q1(xviii) drops a "not" in English, so the stem is kept as printed and a **Note:** gives the Hindi reading. (4) Two scans skip printed page 2 (2026 Chemistry, 2025 Maths); every question is still present, since each paper reaches its printed maximum.
+
 ## MP Board Class 12 PCMB (`mp-12`, PUBLIC 2026-12-06)
 
 **Source.** MPBSE posts no past papers: scans of the board's print hosted by selfstudys.com, Set A of each paper, 2025 (March) and 2026 (February), Physics, Chemistry, Mathematics (2025 "Higher Mathematics"), Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/mpbse-12/README.md`.
