@@ -982,7 +982,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // NTA's final keys (scripts/ugc-net/). Added 2026-11-10 on the owner's call
     // (graduate focus), with no student request yet.
     tier: "graduate",
-    goal: "government",
+    goal: "teaching", // owner 2026-12-06: the college-teaching exam, beside CTET
     displayName: "UGC NET",
     examName: "UGC NET", // must match the `exams` DB row exactly
     // PUBLIC since 2026-11-10: June 2024, 20 shifts, 1,000 q, every one with a
@@ -1578,7 +1578,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // medium. MSTA's own booklets 2010-2024 (scripts/homi-bhabha/README.md);
     // the Marathi booklet is stored as a translation of the English row.
     tier: "school",
-    goal: "science",
+    goal: "scholarship", // owner 2026-12-06: a talent search, with the scholarships, not with JEE and NEET
     displayName: "Homi Bhabha Class 6",
     examName: "Homi Bhabha Class 6", // must match the `exams` DB row exactly
     family: "Homi Bhabha",
@@ -1600,7 +1600,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // chapter of 10+ questions. English only until the Marathi translations
     // land: `bilingual` comes on with them.
     tier: "school",
-    goal: "science",
+    goal: "scholarship", // owner 2026-12-06: a talent search, with the scholarships, not with JEE and NEET
     displayName: "Homi Bhabha Class 9",
     examName: "Homi Bhabha Class 9", // must match the `exams` DB row exactly
     family: "Homi Bhabha",
