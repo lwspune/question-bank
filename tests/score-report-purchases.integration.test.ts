@@ -12,7 +12,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
-import { mustSignIn } from "./helpers/fixture";
+import { mustSignIn, SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -62,7 +62,7 @@ describe.skipIf(!HAS_ENV)("score report purchases (0325)", () => {
       .update({ status: "revoked", revoked_at: new Date().toISOString() })
       .eq("payment_id", `pay_a1_${RUN_ID}`);
     expect((await admin.from("score_report_purchases").insert(row(a.id, `pay_a3_${RUN_ID}`))).error).toBeNull();
-  });
+  }, SIGN_IN_TEST_TIMEOUT_MS);
 
   it("refuses a row without its payment or amount", async () => {
     const b = await mk("b");
@@ -70,7 +70,7 @@ describe.skipIf(!HAS_ENV)("score report purchases (0325)", () => {
     expect(bad.error).not.toBeNull();
     const revokedNoTime = await admin.from("score_report_purchases").insert({ ...row(b.id, `pay_b2_${RUN_ID}`), status: "revoked" });
     expect(revokedNoTime.error).not.toBeNull();
-  });
+  }, SIGN_IN_TEST_TIMEOUT_MS);
 
   it("shows a student their own reports only", async () => {
     const c = await mk("c");
@@ -82,7 +82,7 @@ describe.skipIf(!HAS_ENV)("score report purchases (0325)", () => {
     expect(theirs.data ?? []).toEqual([]);
     const self = await c.client.from("score_report_purchases").insert(row(c.id, `pay_c2_${RUN_ID}`));
     expect(self.error).not.toBeNull();
-  });
+  }, SIGN_IN_TEST_TIMEOUT_MS);
 
   it("carries the price in the settings and in free_limits()", async () => {
     const { data, error } = await admin.rpc("free_limits");

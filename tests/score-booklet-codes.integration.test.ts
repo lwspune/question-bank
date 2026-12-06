@@ -13,7 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
-import { mustSignIn } from "./helpers/fixture";
+import { mustSignIn, SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -23,7 +23,7 @@ const SITTING = `test-${RUN_ID}`.slice(0, 40);
 const PASSWORD = "booklet-test-password-1234";
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
-describe.skipIf(!HAS_ENV)("booklet codes (0324)", () => {
+describe.skipIf(!HAS_ENV)("booklet codes (0324)", { timeout: SIGN_IN_TEST_TIMEOUT_MS }, () => {
   let admin: SupabaseClient;
   let anon: SupabaseClient;
   const users: string[] = [];
