@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## Tamil Nadu Board Class 12 PCMB (`tamil-nadu-12`, PUBLIC 2026-12-06)
+
+**Source.** The DGE posts no past papers: scans of the board's print hosted by selfstudys.com, March 2025 and March 2026, Physics (8317 / 9017), Chemistry (8322 / 9022), Mathematics (8312 / 9012) and the combined Biology paper (8327 / 9027), one set each. Each question prints Tamil above English; English only (owner). The selfstudys 2025 Maths scan lacks printed page 9, read from a padasalai.info scan of the same print. Runbook: `scripts/tn-12/README.md`.
+
+**Outcome.** 372 rows PUBLIC, 8 papers on /question-papers (132 MCQ, 240 written), 3 figures. No key exists, so every answer is ours; pen ticks on three scans are a second reading: 7 disagreed and our answer stood each time (2026 Maths: 5 of its ticks wrong). No grace. The 2026 Biology scan carries a candidate's marks, about half wrong, so it was not read at all.
+
+**Traps.** (1) Parts II and III print "Answer any six. Question No. 24 is compulsory": `PAPER_RULES` blocks carry a `compulsory` ref, said in the section note. (2) Biology is two papers in one (Bio-Botany, Bio-Zoology), each numbered from 1: refs `B<n>` / `Z<n>`, sections `B1`-`Z4` with their own titles. (3) 2026 Maths Q12's English is garbled, so it is read from the Tamil, with a Note. (4) A draft helper that turns a literal `\n` into a line break eats LaTeX `\neg` and `\notin` (24 hits here): scan for a line starting `eg`/`otin` before committing.
+
 ## Rajasthan Board Class 12 PCMB (`rajasthan-12`, PUBLIC 2026-12-06)
 
 **Source.** BSER posts no past papers: scans of the board's print hosted by selfstudys.com, 2025 (March) and 2026 (February), Physics (SS-40), Chemistry (SS-41), Mathematics (SS-15), Biology (SS-42), one paper each (no sets). Each question prints Hindi then English; English only (owner). Runbook: `scripts/rbse-12/README.md`.
