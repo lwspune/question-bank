@@ -100,3 +100,41 @@ export const PAPER_RULES: Record<KaSubjectKey, { maxMarks: number; minutes: numb
   // III any 5 (2), IV any 5 (3), V any 4 (5), VI any 1 (5).
   biology: { maxMarks: 70, minutes: 180, blocks: [[21, 27, 5], [28, 34, 5], [35, 41, 4], [42, 44, 1]] },
 };
+
+/**
+ * Papers with no scheme of evaluation. KSEAB keeps only the latest cycle, so
+ * the 2024 and 2025 Exam 1 papers (A1-2024, X1-2025) come from board-print
+ * scans hosted by selfstudys.com (2026-12-07), with no key anywhere. Their
+ * MCQs are solved twice blind: derived/<id>.second.json stands in for
+ * key.json, every disagreement is settled by hand, and no scheme review is
+ * written (there is no scheme to review against).
+ */
+export const NO_SCHEME = new Set([
+  "2024-33-EX1",
+  "2024-34-EX1",
+  "2024-35-EX1",
+  "2024-36-EX1",
+  "2025-33-EX1",
+  "2025-34-EX1",
+  "2025-35-EX1",
+]);
+export const hasScheme = (id: string): boolean => !NO_SCHEME.has(id);
+
+type Rules = (typeof PAPER_RULES)[KaSubjectKey];
+
+/** A year's printed choice where it differs from the 2026 pattern in PAPER_RULES. */
+export const YEAR_RULES: Record<number, Partial<Record<KaSubjectKey, Rules>>> = {
+  2024: {
+    // 48 questions, 3 h 15 min: III any 5 of 9, IV any 5 of 9, V any 3 of 6, VI any 2 of 4.
+    physics: { maxMarks: 70, minutes: 195, blocks: [[21, 29, 5], [30, 38, 5], [39, 44, 3], [45, 48, 2]] },
+    // 49 questions, 3 h 15 min: III any 3 of 6, IV any 3 of 6, V any 2 of 4, VI any 4 of 7, VII any 3 of 6 problems.
+    chemistry: { maxMarks: 70, minutes: 195, blocks: [[21, 26, 3], [27, 32, 3], [33, 36, 2], [37, 43, 4], [44, 49, 3]] },
+    // 52 questions, 3 h 15 min: B any 6 of 11, C any 6 of 11, D any 4 of 8, E both (each with an OR).
+    maths: { maxMarks: 80, minutes: 195, blocks: [[21, 31, 6], [32, 42, 6], [43, 50, 4]] },
+    // 47 questions, 3 h 15 min: III any 5 of 8, IV any 5 of 8, V any 4 of 8, VI any 1 of 3.
+    biology: { maxMarks: 70, minutes: 195, blocks: [[21, 28, 5], [29, 36, 5], [37, 44, 4], [45, 47, 1]] },
+  },
+};
+
+/** The printed choice of a paper of this year and subject. */
+export const rulesFor = (year: number, subject: KaSubjectKey): Rules => YEAR_RULES[year]?.[subject] ?? PAPER_RULES[subject];
