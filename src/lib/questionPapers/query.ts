@@ -11,6 +11,7 @@ import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { BOARD_QUESTION_COLUMNS, mapBoardQuestion, type BoardQuestion, type RawBoardQuestion } from "@/lib/board/query";
 import { assemblePaper, type PaperItemRow, type PaperListing, type PaperViewItem } from "./listing";
 import { listWithFreshOnMiss } from "./freshOnMiss";
+import type { PaperLangRow } from "./paperLanguages";
 
 const PAPER_COLUMNS =
   "id, exam_id, subject_id, slug, group_slug, set_number, year, sitting, paper_code, title, total_marks, duration_minutes, exams(name), subjects(name)";
@@ -101,6 +102,37 @@ export function getPublishedPapersFor(
   wanted: (p: PaperListingWithExam) => boolean
 ): Promise<PaperListingWithExam[]> {
   return listWithFreshOnMiss(getPublishedPapers, () => listPublishedPapers(createSupabaseAnonClient()), wanted);
+}
+
+/**
+ * The fully translated papers (migration 0326), for their second URL. ~100
+ * rows, read in one call; THROWS on a failed read so a cache never keeps an
+ * empty list.
+ */
+export async function listPaperLanguages(client: SupabaseClient): Promise<PaperLangRow[]> {
+  const out: PaperLangRow[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await client.rpc("board_paper_languages").range(from, from + 999);
+    if (error) throw new Error(`board paper languages: ${error.message}`);
+    const rows = (data ?? []) as { exam_id: string; subject_id: string; group_slug: string; lang: string }[];
+    for (const r of rows) {
+      if (r.lang === "hi" || r.lang === "mr") {
+        out.push({ examId: r.exam_id, subjectId: r.subject_id, groupSlug: r.group_slug, lang: r.lang });
+      }
+    }
+    if (rows.length < 1000) return out;
+  }
+}
+
+const cachedPaperLanguages = unstable_cache(
+  () => listPaperLanguages(createSupabaseAnonClient()),
+  ["board-paper-languages-v1"],
+  { revalidate: 86400 }
+);
+
+/** The translated-paper list, cached for a day like the paper list itself. */
+export function getPaperLanguages(): Promise<PaperLangRow[]> {
+  return singleFlight("board-paper-languages", cachedPaperLanguages, { rememberFailureMs: buildFailureMemoMs() });
 }
 
 export type PaperView = PaperListingWithExam & {

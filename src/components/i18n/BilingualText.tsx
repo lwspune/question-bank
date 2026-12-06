@@ -4,8 +4,9 @@ import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
 import { cn } from "@/lib/utils";
 import { altLangOf, optionVersions, solutionVersions, stemVersions, type AltLang, type Bilingual } from "@/lib/i18n/bilingual";
-import { useQuestionLang } from "@/lib/i18n/useQuestionLang";
+import { useQuestionLang, useReadingLang } from "@/lib/i18n/useQuestionLang";
 import LanguageSwitch from "./LanguageSwitch";
+import { trackFunnel } from "@/lib/analytics/trackFunnel";
 
 /**
  * Client islands that let a SERVER-rendered question list (the mock review)
@@ -21,7 +22,7 @@ export function BilingualStem({
   field: "text" | "context";
   className?: string;
 }) {
-  const [lang] = useQuestionLang(altLangOf(q));
+  const lang = useReadingLang(altLangOf(q));
   const versions = stemVersions(q, lang).filter((v) => (field === "text" ? v.text : v.context));
   if (!versions.length) return null;
   return (
@@ -45,7 +46,7 @@ export function BilingualSolution({
   q: Pick<Bilingual, "translations"> & { solution: string | null };
   format?: (text: string) => string;
 }) {
-  const [lang] = useQuestionLang(altLangOf(q));
+  const lang = useReadingLang(altLangOf(q));
   const versions = solutionVersions(q, lang).map((v) => (format ? { ...v, text: format(v.text) } : v));
   if (!versions.length) return null;
   return (
@@ -60,7 +61,7 @@ export function BilingualSolution({
 }
 
 export function BilingualOption({ q, opt }: { q: Bilingual; opt: Bilingual["options"][number] }) {
-  const [lang] = useQuestionLang(altLangOf(q));
+  const lang = useReadingLang(altLangOf(q));
   return (
     <>
       {optionVersions(q, opt, lang).map((v, i) => (
@@ -75,5 +76,9 @@ export function BilingualOption({ q, opt }: { q: Bilingual; opt: Bilingual["opti
 /** The switch, wired to the shared preference — drop it anywhere. */
 export function QuestionLangSwitch({ className, alt }: { className?: string; alt?: AltLang }) {
   const [lang, setLang] = useQuestionLang(alt);
-  return <LanguageSwitch value={lang} onChange={setLang} alt={alt} className={className} />;
+  const change = (next: typeof lang) => {
+    if (next !== lang) trackFunnel("question_lang_switch", { lang: next, via: "switch" });
+    setLang(next);
+  };
+  return <LanguageSwitch value={lang} onChange={change} alt={alt} className={className} />;
 }

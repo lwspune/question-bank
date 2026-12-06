@@ -19,3 +19,16 @@ export const QuestionLangDefaultContext = createContext<QuestionLang | null>(nul
 export function QuestionLangDefaultProvider({ value, children }: { value: QuestionLang | null; children: ReactNode }) {
   return <QuestionLangDefaultContext.Provider value={value}>{children}</QuestionLangDefaultContext.Provider>;
 }
+
+/**
+ * A page that IS one language (a paper's `/en` or `/mr` URL, 2026-12-06): the
+ * questions, options and solutions show that language whatever the reader
+ * stored, because the URL is the choice and Google indexes it as such. Only
+ * the READING follows the pin (useReadingLang); a download dialog on the same
+ * page keeps its own language buttons. Null leaves the stored choice in charge.
+ */
+export const QuestionLangPinContext = createContext<QuestionLang | null>(null);
+
+export function QuestionLangPinProvider({ value, children }: { value: QuestionLang | null; children: ReactNode }) {
+  return <QuestionLangPinContext.Provider value={value}>{children}</QuestionLangPinContext.Provider>;
+}

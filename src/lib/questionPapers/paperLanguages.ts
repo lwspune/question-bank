@@ -1,0 +1,187 @@
+/**
+ * A board paper's second URL in its other language (2026-12-06, owner: "first
+ * create bilingual pages for existing content").
+ *
+ * WHY: a paper page renders its second language behind an in-page switch, so
+ * Google indexes one language per URL: UP Board's English and MH SSC's
+ * Marathi-only reading were invisible to search. Google's way is one URL per
+ * language, each naming the other with hreflang. So a fully translated paper
+ * keeps its URL exactly as it was and gains `<paper>/<lang>`, which shows only
+ * the other language.
+ *
+ * Which papers: the database decides (board_paper_languages, migration 0326):
+ * every question has the translation's text, and its passage and solution
+ * where the English has one. A half-translated page would read as broken.
+ *
+ * Pure. Spec: tests/paper-languages.test.ts.
+ */
+import { defaultLangFor, type AltLang, type PrintedLang, type QuestionLang } from "@/lib/i18n/bilingual";
+import { slugify } from "@/lib/board/query";
+
+/** One fully translated paper group, as board_paper_languages returns it. */
+export type PaperLangRow = { examId: string; subjectId: string; groupSlug: string; lang: AltLang };
+
+export type PaperLangPair = {
+  /** The language the paper is translated into. */
+  translated: AltLang;
+  /** What the existing URL shows today (the exam's default rule). */
+  originalView: QuestionLang;
+  /** The existing URL's hreflang ("both" is tagged English, its titles' language). */
+  original: PrintedLang;
+  /** The language the new URL shows, alone. */
+  alternate: PrintedLang;
+};
+
+/**
+ * The existing URL keeps the view it has always had (no ranking moves); the new
+ * URL shows the language that view does not show alone.
+ */
+export function paperLangPair(examDefault: QuestionLang | null, translated: AltLang): PaperLangPair {
+  const originalView = defaultLangFor(translated, examDefault);
+  const alternate: PrintedLang = originalView === translated ? "en" : translated;
+  const original: PrintedLang = originalView === "both" ? "en" : (originalView as PrintedLang);
+  return { translated, originalView, original, alternate };
+}
+
+/** This paper's pair, or null when the database did not list it. */
+export function langPairFor(
+  rows: readonly PaperLangRow[],
+  paper: { examId: string; subjectId: string; groupSlug: string },
+  examDefault: QuestionLang | null
+): PaperLangPair | null {
+  const row = rows.find(
+    (r) => r.examId === paper.examId && r.subjectId === paper.subjectId && r.groupSlug === paper.groupSlug
+  );
+  return row ? paperLangPair(examDefault, row.lang) : null;
+}
+
+const SEGMENTS: readonly string[] = ["en", "hi", "mr"];
+
+export function isLangSegment(s: string): s is PrintedLang {
+  return SEGMENTS.includes(s);
+}
+
+export function paperLangPath(basePath: string, lang: PrintedLang): string {
+  return `${basePath}/${lang}`;
+}
+
+/** Both URLs name each other; the existing URL is the default. */
+export function hreflangAlternates(basePath: string, pair: PaperLangPair): Record<string, string> {
+  return {
+    [pair.original]: basePath,
+    [pair.alternate]: paperLangPath(basePath, pair.alternate),
+    "x-default": basePath,
+  };
+}
+
+const ALT_NAMES: Record<AltLang, { english: string; own: string }> = {
+  hi: { english: "Hindi", own: "हिन्दी" },
+  mr: { english: "Marathi", own: "मराठी" },
+};
+
+/**
+ * The link between the two URLs, written in the language it leads to, so a
+ * reader finds theirs. "both" is the way back to a page that shows two prints.
+ */
+export function langLinkLabel(target: QuestionLang, alt?: AltLang): string {
+  if (target === "en") return "Read this paper in English";
+  if (target === "hi") return "यह प्रश्नपत्र हिन्दी में पढ़ें";
+  if (target === "mr") return "ही प्रश्नपत्रिका फक्त मराठीत वाचा";
+  const a = alt ?? "mr";
+  return a === "mr"
+    ? "Read in English and Marathi / इंग्रजी व मराठीत वाचा"
+    : `Read in English and ${ALT_NAMES[a].english} / अंग्रेज़ी और हिन्दी में पढ़ें`;
+}
+
+// Balbharati's own subject names, so the title matches what students type.
+const MH_SSC_SUBJECTS_MR: Record<string, string> = {
+  Algebra: "गणित भाग 1 (बीजगणित)",
+  Geometry: "गणित भाग 2 (भूमिती)",
+  "Science and Technology I": "विज्ञान आणि तंत्रज्ञान भाग 1",
+  "Science and Technology II": "विज्ञान आणि तंत्रज्ञान भाग 2",
+  History: "इतिहास व राज्यशास्त्र",
+  Geography: "भूगोल",
+};
+
+const MONTHS_MR: Record<string, string> = {
+  March: "मार्च",
+  April: "एप्रिल",
+  June: "जून",
+  July: "जुलै",
+};
+
+/**
+ * The paper's name in the page's language. Only the Marathi names exist so far
+ * (MH SSC 10's papers are the only ones with a Marathi page); anything without
+ * a name keeps the English one rather than a half-translated title.
+ */
+export function localizedPaperName(
+  lang: PrintedLang,
+  p: { examSlug: string; subjectName: string; year: number; sitting: string | null; englishName: string }
+): string {
+  if (lang === "mr" && p.examSlug === "mh-ssc-10") {
+    const subject = MH_SSC_SUBJECTS_MR[p.subjectName];
+    const month = p.sitting ? MONTHS_MR[p.sitting] : "";
+    if (subject && month !== undefined) {
+      return `महाराष्ट्र बोर्ड इयत्ता 10 वी ${subject} प्रश्नपत्रिका ${month ? `${month} ` : ""}${p.year}`;
+    }
+  }
+  return p.englishName;
+}
+
+/** The page's fixed words in its language: header lines and the OR between choices. */
+export function paperPageCopy(lang: PrintedLang): {
+  withAnswers: string;
+  maxMarks: string;
+  time: (hours: number) => string;
+  intro: string;
+  or: string;
+} {
+  if (lang === "mr") {
+    return {
+      withAnswers: "उत्तरांसह",
+      maxMarks: "एकूण गुण",
+      time: (h) => `वेळ ${h} तास`,
+      intro:
+        "प्रत्येक प्रश्न आधी स्वतः सोडवा, मग त्याचे आदर्श उत्तर उघडा. जिथे प्रश्नपत्रिकेत पर्याय आहे, तिथे दोन्ही प्रश्न 'किंवा' ने जोडून दाखवले आहेत.",
+      or: "किंवा",
+    };
+  }
+  if (lang === "hi") {
+    return {
+      withAnswers: "उत्तर सहित",
+      maxMarks: "पूर्णांक",
+      time: (h) => `समय ${h} घंटे`,
+      intro:
+        "पहले हर प्रश्न स्वयं हल करें, फिर उसका आदर्श उत्तर खोलें। जहाँ प्रश्नपत्र में विकल्प है, वहाँ दोनों प्रश्न 'अथवा' के साथ दिखाए गए हैं।",
+      or: "अथवा",
+    };
+  }
+  return {
+    withAnswers: "with answers",
+    maxMarks: "Maximum marks",
+    time: (h) => `Time ${h} ${h === 1 ? "hour" : "hours"}`,
+    intro:
+      "Try each question first, then open its model answer. Where the paper offers a choice, both questions are shown with OR between them.",
+    or: "OR",
+  };
+}
+
+/** Every fully translated paper's second URL, for the sitemap. */
+export function paperLangSitemapPaths(
+  rows: readonly PaperLangRow[],
+  papers: readonly { examId: string; examName: string; subjectId: string; subjectName: string; groupSlug: string }[],
+  examSlugOf: (examName: string) => string | null,
+  examDefaultOf: (examSlug: string) => QuestionLang | null
+): string[] {
+  const paths = new Set<string>();
+  for (const r of rows) {
+    const p = papers.find((x) => x.examId === r.examId && x.subjectId === r.subjectId && x.groupSlug === r.groupSlug);
+    if (!p) continue;
+    const exam = examSlugOf(p.examName);
+    if (!exam) continue;
+    const pair = paperLangPair(examDefaultOf(exam), r.lang);
+    paths.add(paperLangPath(`/question-papers/${exam}/${slugify(p.subjectName)}/${p.groupSlug}`, pair.alternate));
+  }
+  return [...paths].sort();
+}
