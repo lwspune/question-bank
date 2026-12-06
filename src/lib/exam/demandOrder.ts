@@ -52,6 +52,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "karnataka-12", // added 2026-12-04 (II PUC; a one-class board shows as an exam card, not a family), no demand data yet
   "bihar-12", // added 2026-12-06 (BSEB Intermediate; a one-class board, as karnataka-12), no demand data yet
   "mp-12", // added 2026-12-06 (MPBSE Higher Secondary; a one-class board), no demand data yet
+  "rajasthan-12", // added 2026-12-06 (BSER Senior Secondary; a one-class board), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {
