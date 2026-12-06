@@ -255,6 +255,8 @@ export const FUNNEL_EVENTS = [
   "score_calc_compare",
   /** Photos of a booklet code we cannot mark yet were sent (migration 0324); props: calc, code. */
   "score_calc_booklet_upload",
+  /** The full score report was made and downloaded (migration 0325); props: calc, outcome ("downloaded"). */
+  "score_calc_report",
   /**
    * The header's Play button was tapped (2026-11-16); prop: from (the section
    * the visitor was in). The way in to /play, the games hub (2026-11-17; the

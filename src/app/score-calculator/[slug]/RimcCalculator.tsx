@@ -36,6 +36,7 @@ import type { RimcGkView, RimcWrittenView } from "@/lib/scoreCalc/rimcServer";
 import type { Standing } from "@/lib/scoreCalc/standing";
 import OthersScored from "./OthersScored";
 import BookletUpload from "./BookletUpload";
+import ReportBox from "./ReportBox";
 
 const CALC = "rimc";
 const PAGE = `/score-calculator/${CALC}`;
@@ -74,7 +75,16 @@ function setAt(s: string, i: number, c: string) {
   return s.slice(0, i) + c + s.slice(i + 1);
 }
 
-export default function RimcCalculator({ practiceHref, markedCodes }: { practiceHref: string; markedCodes: readonly string[] }) {
+export default function RimcCalculator({
+  practiceHref,
+  markedCodes,
+  reportPricePaise,
+}: {
+  practiceHref: string;
+  markedCodes: readonly string[];
+  /** The full report's price (paywall_settings, 0325), read by the cached page. */
+  reportPricePaise: number;
+}) {
   const [saved, setSaved] = useState<Saved>(fresh);
   const [tab, setTab] = useState<Tab>("gk");
   const [group, setGroup] = useState(0);
@@ -261,7 +271,7 @@ export default function RimcCalculator({ practiceHref, markedCodes }: { practice
 
       {result && (
         <div ref={resultRef} className="scroll-mt-20">
-          <ResultView result={result} onShare={share} onSignIn={signInToCompare} practiceHref={practiceHref} />
+          <ResultView result={result} onShare={share} onSignIn={signInToCompare} practiceHref={practiceHref} reportPricePaise={reportPricePaise} />
         </div>
       )}
     </div>
@@ -396,11 +406,13 @@ function ResultView({
   onShare,
   onSignIn,
   practiceHref,
+  reportPricePaise,
 }: {
   result: Result;
   onShare: (via: "share" | "whatsapp") => void;
   onSignIn: () => void;
   practiceHref: string;
+  reportPricePaise: number;
 }) {
   const gkById = new Map(result.gkQuestions.map((q) => [q.number, q]));
   const toReview = [...result.gkWrong, ...result.gkBlank];
@@ -463,6 +475,8 @@ function ResultView({
           Share score
         </Button>
       </div>
+
+      <ReportBox pricePaise={reportPricePaise} answers={{ code: result.answers.code ?? "D", gk: result.answers.gk, maths: result.answers.maths, english: result.answers.english }} page={PAGE} />
 
       <OthersScored signedIn={result.signedIn} standing={result.standing} total={result.total} max={result.max} onSignIn={onSignIn} />
 

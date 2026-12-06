@@ -32,6 +32,7 @@ const SETTINGS_COLUMNS = {
   brand_site_url: "brandSiteUrl",
   brand_name_line: "brandNameLine",
   answer_check_price_paise: "answerCheckPricePaise",
+  score_report_price_paise: "scoreReportPricePaise",
 } as const satisfies Record<string, keyof PaywallSettings>;
 
 type SettingsColumn = keyof typeof SETTINGS_COLUMNS;
@@ -141,6 +142,16 @@ export async function saveAnswerCheckPrice(paise: number): Promise<{ kind: "ok";
   const { error } = await createSupabaseAdminClient()
     .from("paywall_settings")
     .update({ answer_check_price_paise: paise, updated_at: new Date().toISOString() })
+    .eq("id", true);
+  if (error) return { kind: "error", message: error.message };
+  return readPaywallSettings();
+}
+
+/** The price of a score calculator's full report (migration 0325), in paise. */
+export async function saveScoreReportPrice(paise: number): Promise<{ kind: "ok"; settings: PaywallSettings } | Err> {
+  const { error } = await createSupabaseAdminClient()
+    .from("paywall_settings")
+    .update({ score_report_price_paise: paise, updated_at: new Date().toISOString() })
     .eq("id", true);
   if (error) return { kind: "error", message: error.message };
   return readPaywallSettings();

@@ -4056,6 +4056,7 @@ export type Database = {
           mock_papers_per_day: number | null
           practice_trial_after_days: number | null
           projection_trial_days: number | null
+          score_report_price_paise: number
           updated_at: string
         }
         ComputedFields: never
@@ -4077,6 +4078,7 @@ export type Database = {
           mock_papers_per_day?: number | null
           practice_trial_after_days?: number | null
           projection_trial_days?: number | null
+          score_report_price_paise?: number
           updated_at?: string
         }
         Update: {
@@ -4097,6 +4099,7 @@ export type Database = {
           mock_papers_per_day?: number | null
           practice_trial_after_days?: number | null
           projection_trial_days?: number | null
+          score_report_price_paise?: number
           updated_at?: string
         }
         Relationships: []
@@ -5484,6 +5487,52 @@ export type Database = {
           sitting?: string
           source_url?: string
           status?: string
+        }
+        Relationships: []
+      }
+      score_report_purchases: {
+        Row: {
+          amount_paise: number
+          answers: Json | null
+          calculator: string
+          created_at: string
+          id: string
+          payment_id: string
+          report_emailed_at: string | null
+          report_made_at: string | null
+          revoked_at: string | null
+          sitting: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          answers?: Json | null
+          calculator: string
+          created_at?: string
+          id?: string
+          payment_id: string
+          report_emailed_at?: string | null
+          report_made_at?: string | null
+          revoked_at?: string | null
+          sitting: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount_paise?: number
+          answers?: Json | null
+          calculator?: string
+          created_at?: string
+          id?: string
+          payment_id?: string
+          report_emailed_at?: string | null
+          report_made_at?: string | null
+          revoked_at?: string | null
+          sitting?: string
+          status?: string
+          user_id?: string
         }
         Relationships: []
       }

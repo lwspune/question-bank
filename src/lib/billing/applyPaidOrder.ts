@@ -12,6 +12,7 @@ import { emailParentPaid } from "./parentPayService";
 import { grantRazorpayEntitlement } from "./grant";
 import { grantEbookPurchase } from "@/lib/ebooks/grant";
 import { grantAnswerCheck } from "@/lib/answerSheets/credits";
+import { grantScoreReport } from "@/lib/scoreCalc/reportPurchases";
 import { completeReferral } from "@/lib/referrals/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { GrantDecision } from "./webhook";
@@ -40,6 +41,11 @@ export async function applyPaidOrder(decision: GrantDecision): Promise<ApplyPaid
       paymentId: decision.paymentId,
       amountPaise: decision.grant.amountPaise,
     });
+    return result.kind === "error" ? { kind: "error", stage: "grant", message: result.message } : result;
+  }
+  // A score calculator's full report (migration 0325).
+  if (decision.action === "grant_score_report") {
+    const result = await grantScoreReport({ userId: decision.userId, paymentId: decision.paymentId, ...decision.grant });
     return result.kind === "error" ? { kind: "error", stage: "grant", message: result.message } : result;
   }
 

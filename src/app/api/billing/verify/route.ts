@@ -12,6 +12,8 @@ import { ebookForPaidOrder, isEbookOrder } from "@/lib/ebooks/order";
 import { grantEbookPurchase } from "@/lib/ebooks/grant";
 import { answerCheckForPaidOrder, isAnswerCheckOrder } from "@/lib/answerSheets/checkOrder";
 import { grantAnswerCheck } from "@/lib/answerSheets/credits";
+import { isScoreReportOrder, scoreReportForPaidOrder } from "@/lib/scoreCalc/reportOrder";
+import { grantScoreReport } from "@/lib/scoreCalc/reportPurchases";
 import { orderCarriesReferral } from "@/lib/referrals/referral";
 import { completeReferral } from "@/lib/referrals/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -108,6 +110,24 @@ export async function POST(request: NextRequest) {
     });
     if (granted.kind === "error") {
       console.error("answer check grant after verify failed:", granted.message);
+      return NextResponse.json({ error: "Could not record your payment. It will be ready shortly." }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  // A score calculator's full report (migration 0325): the box makes the PDF once this answers ok.
+  if (isScoreReportOrder(fetched.order.notes)) {
+    const report = scoreReportForPaidOrder(fetched.order, user.id);
+    if (!report.ok && report.reason === "order not paid") {
+      return NextResponse.json({ error: "Payment received. Your report will be ready shortly." }, { status: 202 });
+    }
+    if (!report.ok) {
+      console.error("verify: score report order refused", report.reason);
+      return NextResponse.json({ error: "Payment verification failed" }, { status: 400 });
+    }
+    const granted = await grantScoreReport({ userId: user.id, paymentId: body.razorpay_payment_id, ...report.grant });
+    if (granted.kind === "error") {
+      console.error("score report grant after verify failed:", granted.message);
       return NextResponse.json({ error: "Could not record your payment. It will be ready shortly." }, { status: 500 });
     }
     return NextResponse.json({ ok: true });

@@ -214,6 +214,18 @@ export default function PricingAdminClient({ initialPlans, initialSettings, load
     toast.error(res.error || "Could not save the price.");
   }
 
+  async function saveReportPrice(rupees: number): Promise<void> {
+    setBusy(true);
+    const res = await callApi({ action: "saveScoreReportPrice", rupees });
+    setBusy(false);
+    if (res.ok) {
+      toast.success(`Score report: ₹${rupees}. New checkouts charge it.`);
+      await refresh();
+      return;
+    }
+    toast.error(res.error || "Could not save the price.");
+  }
+
   return (
     <div className="space-y-6">
       {loadError && (
@@ -305,6 +317,15 @@ export default function PricingAdminClient({ initialPlans, initialSettings, load
         </CardHeader>
         <CardContent>
           <AnswerCheckPrice pricePaise={settings.answerCheckPricePaise} busy={busy} onSave={saveCheckPrice} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Score calculator full report</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ScoreReportPrice pricePaise={settings.scoreReportPricePaise} busy={busy} onSave={saveReportPrice} />
         </CardContent>
       </Card>
 
@@ -733,6 +754,44 @@ function AnswerCheckPrice({
       <p className="text-xs text-muted-foreground">
         Now ₹{pricePaise / 100} a sheet. Each student&apos;s first sheet is free, and no pass includes checking. A change
         applies to the next checkout; one already open keeps its price.
+      </p>
+    </form>
+  );
+}
+
+/** The score calculator's full report price (migration 0325). */
+function ScoreReportPrice({ pricePaise, busy, onSave }: { pricePaise: number; busy: boolean; onSave: (rupees: number) => Promise<void> }) {
+  const [rupees, setRupees] = useState(String(pricePaise / 100));
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void onSave(Number(rupees));
+      }}
+      className="space-y-3"
+    >
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="space-y-1">
+          <Label htmlFor="score-report-price">Rupees a report</Label>
+          <Input
+            id="score-report-price"
+            type="number"
+            min={1}
+            max={MAX_ANSWER_CHECK_RUPEES}
+            step={1}
+            value={rupees}
+            onChange={(e) => setRupees(e.target.value)}
+            className="w-28"
+          />
+        </div>
+        <Button type="submit" disabled={busy}>
+          {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
+          Save
+        </Button>
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Now ₹{pricePaise / 100} a report (RIMC December 2026 calculator). One per student per sitting; no pass includes it.
+        A change applies to the next checkout and shows on the calculator at once.
       </p>
     </form>
   );

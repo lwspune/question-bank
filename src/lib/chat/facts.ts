@@ -14,6 +14,7 @@ import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type Plan
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
+import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
@@ -163,7 +164,7 @@ export function buildPlanFacts(plans: readonly ChatPlanFact[]): string[] {
 export function buildPassRuleFacts(downloadPass: Plan | null = null): string[] {
   // The Download Pass (2026-11-30) is not on /pricing, so not in PASSES ON SALE: V hears of it here.
   const dp = downloadPassVFact(downloadPass);
-  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT, ...(dp ? [dp] : [])];
+  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT, SCORE_REPORT_V_FACT, ...(dp ? [dp] : [])];
 }
 
 /** What a free account gets today, from the live limits. A limit that is off is unlimited. */

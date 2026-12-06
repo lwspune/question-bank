@@ -13,6 +13,7 @@ import { orderGrantNote } from "./upgrade";
 import { orderCarriesReferral } from "@/lib/referrals/referral";
 import { ebookForPaidOrder, isEbookOrder, type EbookGrant } from "@/lib/ebooks/order";
 import { answerCheckForPaidOrder, isAnswerCheckOrder, type AnswerCheckGrant } from "@/lib/answerSheets/checkOrder";
+import { isScoreReportOrder, scoreReportForPaidOrder, type ScoreReportGrant } from "@/lib/scoreCalc/reportOrder";
 
 export type WebhookDecision =
   /**
@@ -33,16 +34,23 @@ export type WebhookDecision =
   | { action: "grant_ebook"; userId: string; paymentId: string; grant: EbookGrant }
   /** One answer-sheet check (migration 0317): spent on one sheet, never a pass. */
   | { action: "grant_answer_check"; userId: string; paymentId: string; grant: AnswerCheckGrant }
+  /** A score calculator's full report (migration 0325): one sitting's PDF, never a pass. */
+  | { action: "grant_score_report"; userId: string; paymentId: string; grant: ScoreReportGrant }
   | { action: "revoke"; paymentId: string }
   | { action: "skip"; reason: string }
   | { action: "ignore"; event: string | undefined };
 
-/** A decision that grants something: a pass, an ebook or an answer-sheet check. */
-export type GrantDecision = Extract<WebhookDecision, { action: "grant" | "grant_ebook" | "grant_answer_check" }>;
+/** A decision that grants something: a pass, an ebook, an answer-sheet check or a score report. */
+export type GrantDecision = Extract<WebhookDecision, { action: "grant" | "grant_ebook" | "grant_answer_check" | "grant_score_report" }>;
 
 /** Does this decision grant something? */
 export function isGrantDecision(decision: WebhookDecision): decision is GrantDecision {
-  return decision.action === "grant" || decision.action === "grant_ebook" || decision.action === "grant_answer_check";
+  return (
+    decision.action === "grant" ||
+    decision.action === "grant_ebook" ||
+    decision.action === "grant_answer_check" ||
+    decision.action === "grant_score_report"
+  );
 }
 
 type RefundPayment = {
@@ -81,6 +89,12 @@ export function decideWebhook(body: WebhookBody): WebhookDecision {
       const check = answerCheckForPaidOrder(order, userId);
       if (!check.ok) return { action: "skip", reason: check.reason };
       return { action: "grant_answer_check", userId, paymentId, grant: check.grant };
+    }
+    // A score report (2026-12-06) is one sitting's PDF: it never reaches the pass grant either.
+    if (isScoreReportOrder(order.notes)) {
+      const report = scoreReportForPaidOrder(order, userId);
+      if (!report.ok) return { action: "skip", reason: report.reason };
+      return { action: "grant_score_report", userId, paymentId, grant: report.grant };
     }
     const decided = planForPaidOrder(order, userId);
     if (!decided.ok) return { action: "skip", reason: decided.reason };

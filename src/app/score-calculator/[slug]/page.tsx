@@ -29,6 +29,7 @@ import HomiBhabhaCalculator from "./HomiBhabhaCalculator";
 import RimcCalculator from "./RimcCalculator";
 import { RIMC_SITTING } from "@/lib/scoreCalc/rimc";
 import { getBookletOrders } from "@/lib/scoreCalc/bookletUploadsServer";
+import { readPaywallSettings } from "@/lib/billing/admin";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -150,6 +151,9 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
     } catch (e) {
       console.error("[score-calculator] booklet orders read failed", e);
     }
+    // The full report's price (0325): edited at /dashboard/pricing, which refreshes this page.
+    const settings = await readPaywallSettings();
+    const reportPricePaise = settings.kind === "ok" ? settings.settings.scoreReportPricePaise : 9900;
     return (
       <>
         <AppHeader />
@@ -165,7 +169,7 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
           </header>
 
           <div className="mt-6">
-            <RimcCalculator practiceHref={calc.practiceHref} markedCodes={markedCodes} />
+            <RimcCalculator practiceHref={calc.practiceHref} markedCodes={markedCodes} reportPricePaise={reportPricePaise} />
           </div>
 
           <FaqList items={RIMC_QUESTIONS} />

@@ -44,6 +44,12 @@ vi.mock("@/lib/answerSheets/credits", () => ({
   grantAnswerCheck: vi.fn(async () => ({ kind: "ok" })),
   revokeAnswerCheck: vi.fn(async () => ({ kind: "ok", revoked: 0 })),
 }));
+// A score report (migration 0325) is the fourth thing a refund revokes by payment id.
+vi.mock("@/lib/scoreCalc/reportPurchases", () => ({
+  grantScoreReport: vi.fn(async () => ({ kind: "ok" })),
+  revokeScoreReport: vi.fn(async () => ({ kind: "ok", revoked: 0 })),
+  readReportPurchase: vi.fn(async () => null),
+}));
 vi.mock("@/lib/referrals/service", () => ({
   readReferralDiscount: vi.fn(async () => 0),
   completeReferral: vi.fn(async () => "rewarded"),

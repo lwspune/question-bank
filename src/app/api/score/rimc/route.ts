@@ -25,9 +25,8 @@ import { getSessionUser } from "@/lib/auth";
 import { getClientIp } from "@/lib/http";
 import { checkAndIncrement } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { RIMC_PAPERS, RIMC_SITTING, isBookletOrder, markRimc, parseRimcInput, toReferenceOrder } from "@/lib/scoreCalc/rimc";
-import { getRimcPaper } from "@/lib/scoreCalc/rimcServer";
-import { getBookletOrders } from "@/lib/scoreCalc/bookletUploadsServer";
+import { RIMC_SITTING } from "@/lib/scoreCalc/rimc";
+import { markRimcRequest } from "@/lib/scoreCalc/rimcMarkServer";
 import { markChecked, readStanding } from "@/lib/scoreCalc/standingServer";
 
 const CALCULATOR = "rimc";
@@ -58,36 +57,10 @@ export async function POST(request: NextRequest) {
   const rl = await checkAndIncrement(admin, `score-rimc:ip:${getClientIp(request)}`, { limit: LIMIT_PER_HOUR, windowMs: HOUR_MS });
   if (!rl.ok) return fail(429, `Too many checks from this connection. Try again in ${Math.ceil(rl.retryAfter / 60)} minutes.`);
 
-  let paper;
-  try {
-    paper = await getRimcPaper();
-  } catch (e) {
-    console.error("[score/rimc] paper read failed", e);
-    return fail(503, "We could not load the answer key just now. Try again in a minute.");
-  }
-  const parsed = parseRimcInput(paper, body.data);
-  if (!parsed.ok) return fail(400, parsed.error);
-
-  // Another booklet code: its answers go into code D's order first (0324).
-  let ref: number[] | null = null;
-  if (!RIMC_SITTING.liveCodes.includes(body.data.code)) {
-    try {
-      ref = (await getBookletOrders("rimc"))[body.data.code] ?? null;
-    } catch (e) {
-      console.error("[score/rimc] booklet orders read failed", e);
-    }
-    if (!ref || !isBookletOrder(ref, RIMC_PAPERS.gk.questions)) {
-      return fail(400, `We cannot mark GK booklet code ${body.data.code} yet. Check your Maths and English, and send us your GK photos.`);
-    }
-    const inD = parseRimcInput(paper, { ...body.data, gk: toReferenceOrder(body.data.gk, ref) });
-    if (!inD.ok) return fail(400, inD.error);
-    parsed.value.gk = inD.value.gk;
-  }
-  const marked = markRimc(paper, parsed.value);
-  if (!marked.ok) {
-    console.error(`[score/rimc] marking refused: ${marked.error}`);
-    return fail(503, "We could not mark your answers just now. Try again in a minute.");
-  }
+  // The paper, another booklet code's order (0324) and the marking: shared with the report route.
+  const outcome = await markRimcRequest(body.data);
+  if (!outcome.ok) return fail(outcome.status, outcome.error);
+  const { paper, marked, ref } = outcome;
 
   let userId: string | null = null;
   try {
