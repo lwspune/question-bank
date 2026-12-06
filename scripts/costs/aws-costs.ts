@@ -7,11 +7,13 @@
  *   npm run costs:aws -- --sample-to=<email>       # send the email to one address
  *   npm run costs:aws -- --apply                   # email every superadmin
  *                                                  # (lives in .github/workflows/aws-costs.yml)
- *   --save-dir=<dir>  keep AWS's raw answers        --at=<ISO time>  as if run then
+ *   --save-dir=<dir>  keep AWS's raw answers (cost.json, lines.json, forecast.json)
+ *   --at=<ISO time>   as if run then
  *
- * AWS bills each Cost Explorer request $0.01: one cost request (more only if AWS pages the answer)
- * and one forecast request a day, about $0.60 a month. The cost request failing fails the run; the
- * forecast failing (AWS has too little history early in a month) is printed as "none (reason)".
+ * AWS bills each Cost Explorer request $0.01: one cost request, one line-item request (this month by
+ * service and USAGE_TYPE, added 2026-12-06; none on the 1st of a month) and one forecast request a
+ * day, more only if AWS pages an answer: about $0.90 a month. The cost request failing fails the
+ * run; the line items or the forecast failing is printed as "none (reason)" and the email still goes.
  * Owner mail, not student mail: no email_sends row, one email a day from the shared Resend quota.
  * Credentials: the read-only role github-costs-pyqvault (scripts/aws/costs-role.mjs).
  * Pure core: scripts/lib/awsCosts.ts.
@@ -19,13 +21,16 @@
 import { config } from "dotenv";
 config({ path: ".env.local" });
 import { execFileSync } from "node:child_process";
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import {
   buildCostEmail,
   costWindow,
+  lineItemWindow,
   summariseCosts,
+  summariseLineItems,
+  type LineItemsResult,
   type CostResults,
   type CostWindow,
   type Forecast,
@@ -74,6 +79,53 @@ function fetchCosts(w: CostWindow): CostResults {
 }
 
 const NOT_CREDITS = JSON.stringify({ Not: { Dimensions: { Key: "RECORD_TYPE", Values: ["Credit", "Refund"] } } });
+// Line items are charges only: credits would net each one to zero, and tax has no usage type.
+const CHARGES_ONLY = JSON.stringify({ Not: { Dimensions: { Key: "RECORD_TYPE", Values: ["Credit", "Refund", "Tax"] } } });
+
+/** This month by service and usage type. Never throws: a failure is the email's "none (reason)". */
+function fetchLineItems(w: CostWindow): { raw: unknown; lines: LineItemsResult | undefined } {
+  const lw = lineItemWindow(w);
+  if (!lw) return { raw: { skipped: "first of the month" }, lines: undefined };
+  try {
+    const results: CostResults = [];
+    let token: string | undefined;
+    let pages = 0;
+    do {
+      const page = aws([
+        "ce",
+        "get-cost-and-usage",
+        "--time-period",
+        `Start=${lw.start},End=${lw.end}`,
+        "--granularity",
+        "MONTHLY",
+        "--metrics",
+        "UnblendedCost",
+        "UsageQuantity",
+        "--group-by",
+        "Type=DIMENSION,Key=SERVICE",
+        "Type=DIMENSION,Key=USAGE_TYPE",
+        "--filter",
+        CHARGES_ONLY,
+        ...(token ? ["--next-page-token", token] : []),
+      ]) as CostPage;
+      results.push(...(page.ResultsByTime ?? []));
+      token = page.NextPageToken || undefined;
+      if (++pages > 10) throw new Error("more than 10 pages; stopped (each page costs $0.01)");
+    } while (token);
+    return { raw: { ResultsByTime: results }, lines: summariseLineItems(results) };
+  } catch (e) {
+    const msg = e instanceof Error ? ((e as { stderr?: string }).stderr || e.message) : String(e);
+    const reason = `AWS said: ${msg.trim().split("\n").pop()}`;
+    return { raw: { error: reason }, lines: { reason } };
+  }
+}
+
+function readLineItems(raw: unknown): LineItemsResult | undefined {
+  const r = raw as { ResultsByTime?: CostResults; error?: string; skipped?: string } | null;
+  if (!r || r.skipped) return undefined;
+  if (r.error) return { reason: r.error };
+  return summariseLineItems(r.ResultsByTime ?? []);
+}
 
 function fetchForecast(w: CostWindow): { raw: unknown; forecast: Forecast } {
   try {
@@ -120,25 +172,33 @@ async function main() {
   let results: CostResults;
   let forecastRaw: unknown;
   let forecast: Forecast;
+  let linesRaw: unknown;
+  let lines: LineItemsResult | undefined;
   if (fromDir) {
     results = (JSON.parse(readFileSync(join(fromDir, "cost.json"), "utf8")) as CostPage).ResultsByTime ?? [];
     forecastRaw = JSON.parse(readFileSync(join(fromDir, "forecast.json"), "utf8"));
     forecast = readForecast(forecastRaw);
+    // Saved before line items existed: no lines.json, so no section.
+    const linesFile = join(fromDir, "lines.json");
+    linesRaw = existsSync(linesFile) ? JSON.parse(readFileSync(linesFile, "utf8")) : null;
+    lines = readLineItems(linesRaw);
   } else {
     results = fetchCosts(w);
+    ({ raw: linesRaw, lines } = fetchLineItems(w));
     ({ raw: forecastRaw, forecast } = fetchForecast(w));
   }
   if (saveDir) {
     mkdirSync(saveDir, { recursive: true });
     writeFileSync(join(saveDir, "cost.json"), JSON.stringify({ ResultsByTime: results }, null, 2));
     writeFileSync(join(saveDir, "forecast.json"), JSON.stringify(forecastRaw, null, 2));
+    writeFileSync(join(saveDir, "lines.json"), JSON.stringify(linesRaw, null, 2));
   }
 
   // The forecast covers today to month end; add what is already spent so it reads as the whole month.
   const summary = summariseCosts(results, w);
   const whole: Forecast =
     forecast.amount === null ? forecast : { amount: forecast.amount + summary.monthToDate.charges };
-  const email = buildCostEmail(summary, whole, w, now);
+  const email = buildCostEmail(summary, whole, w, now, lines);
 
   console.log(`Subject: ${email.subject}\n\n${email.text}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
