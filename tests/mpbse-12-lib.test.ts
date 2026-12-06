@@ -9,7 +9,7 @@ import {
   type MpPaper,
   type MpQuestion,
 } from "../scripts/mpbse-12/lib";
-import { PAPERS, PAPER_RULES } from "../scripts/mpbse-12/config";
+import { PAPERS, PAPER_RULES, mcqCountFor } from "../scripts/mpbse-12/config";
 
 const catalog = new Map<string, string[]>([
   ["Electric Charges and Fields", ["Electric Charge", "Electric Dipole"]],
@@ -60,8 +60,16 @@ const paper = (questions: MpQuestion[], over: Partial<MpPaper> = {}): MpPaper =>
 });
 
 describe("config", () => {
-  it("lists the eight papers, one set each, with their source file", () => {
+  it("lists the sixteen papers, one set each, with their source file", () => {
     expect(Object.keys(PAPERS).sort()).toEqual([
+      "2023-U618-B",
+      "2023-U619-A",
+      "2023-U620-A",
+      "2023-U621-A",
+      "2024-I0768-A",
+      "2024-I0769-B",
+      "2024-I0770-A",
+      "2024-I0771-D",
       "2025-202504-A",
       "2025-202535-A",
       "2025-202541-A",
@@ -72,6 +80,12 @@ describe("config", () => {
       "2026-265524-A",
     ]);
     expect(PAPERS["2026-265307-A"]).toEqual({ subject: "physics", file: "2026_Physics_265307_SetA.pdf" });
+  });
+
+  it("counts seven MCQs on the 2023 Physics, Chemistry and Biology papers, six elsewhere", () => {
+    expect(mcqCountFor("2023-U618-B")).toBe(7);
+    expect(mcqCountFor("2023-U620-A")).toBe(6);
+    expect(mcqCountFor("2024-I0771-D")).toBe(6);
   });
 
   it("prints 70 marks (Maths 80) in 3 hours", () => {
@@ -163,6 +177,10 @@ describe("buildRows + mpManifest", () => {
     expect(r.manifest.totalMarks).toBe(70);
     expect(r.manifest.durationMinutes).toBe(180);
     expect(r.manifest.slug).toBe("2026-265307-a");
+    // A lettered paper code (2023's U618, 2024's I0768) is lowercased too: a slug is lowercase only.
+    const lettered = mpManifest(paper(qs, { paper: "U618-B", year: 2023 }));
+    if (!lettered.ok) throw new Error(lettered.reason);
+    expect(lettered.manifest.slug).toBe("2023-u618-b");
     const short = mpManifest(paper(qs.slice(2)));
     expect(short.ok).toBe(false);
   });
