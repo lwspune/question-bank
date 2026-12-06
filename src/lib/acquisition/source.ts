@@ -35,11 +35,19 @@ export type Acquisition = {
 };
 
 /**
- * Known channels, matched as a SUBSTRING of the referrer host and collapsed to a
+ * Known channels, matched against the referrer host and collapsed to a
  * canonical name. The collapsing is the point: google.com, google.co.in and
  * www.google.co.uk are ONE channel, and l.facebook.com is not a different
  * channel from facebook.com. Keeping raw hosts would split a single source
  * across several rows and make every channel look smaller than it is.
+ *
+ * Two kinds of `match`, both anchored to a label boundary (matchesChannel):
+ *  · a FAMILY ends in "." ("google.") and matches at the start of the host or
+ *    after a dot, so any country domain counts;
+ *  · a whole DOMAIN ("t.co", "x.com") matches the host or a subdomain of it.
+ * Until 2026-12-06 both were a bare substring test, so "t.co" claimed
+ * chatgp(t.co)m, reddi(t.co)m and pyqvaul(t.co)m: 12 accounts were credited to
+ * Twitter that came from Reddit (11) and ChatGPT (1).
  *
  * Order matters — the first match wins, so put specific hosts before the
  * families that would also match them.
@@ -101,10 +109,25 @@ function isSignInHop(host: string): boolean {
   return host.startsWith("accounts.google.") || host.endsWith(".supabase.co");
 }
 
+/** Does this host belong to a channel? Always at a label boundary, never mid-label. */
+function matchesChannel(host: string, match: string): boolean {
+  if (match.endsWith(".")) return host.startsWith(match) || host.includes(`.${match}`);
+  return host === match || host.endsWith(`.${match}`);
+}
+
+/**
+ * Our own sites: www, intl and the teacher site. A visitor moving between them
+ * is moving inside PYQ Vault, not arriving from somewhere; read as a referrer,
+ * intl.pyqvault.com showed up as a channel of its own.
+ */
+function isOwnHost(host: string): boolean {
+  return host === "pyqvault.com" || host.endsWith(".pyqvault.com");
+}
+
 /** Collapse a referrer host to its channel, or fall back to the host itself. */
 function classifyHost(host: string): { source: string; medium: "organic" | "social" | "email" | "referral" } {
   for (const c of KNOWN_CHANNELS) {
-    if (host === c.match || host.includes(c.match)) return { source: c.name, medium: c.medium };
+    if (matchesChannel(host, c.match)) return { source: c.name, medium: c.medium };
   }
   return { source: host.slice(0, ACQ_MAX_LEN), medium: "referral" };
 }
@@ -127,7 +150,7 @@ export function parseAcquisition(input: {
 
   const self = input.selfHost.toLowerCase().replace(/^www\./, "");
   const refHost = hostOf(input.referrer);
-  const isInternal = refHost !== null && refHost === self;
+  const isInternal = refHost !== null && (refHost === self || (isOwnHost(refHost) && isOwnHost(self)));
 
   const utmSource = clean(parsed.searchParams.get("utm_source"));
   const utmMedium = clean(parsed.searchParams.get("utm_medium"));
