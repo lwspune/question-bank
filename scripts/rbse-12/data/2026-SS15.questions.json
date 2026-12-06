@@ -1,0 +1,1077 @@
+{
+  "paper": "SS15",
+  "year": 2026,
+  "subject": "maths",
+  "pages": "p01 cover; p02 instructions; p03-p15 = printed pages 3-15, questions Hindi then English",
+  "questions": [
+    {
+      "ref": "Q1i",
+      "questionNumber": "1(i)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Composition and Invertible Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(f: \\mathbb{R} \\to \\mathbb{R}\\) be given by \\(f(x) = (3 - x^3)^{1/3}\\), then \\(f \\circ f(x)\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(x^{1/3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(x^3\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(x\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((3 - x^3)\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(f \\circ f(x) = f\\big((3 - x^3)^{1/3}\\big) = \\big(3 - (3 - x^3)\\big)^{1/3} = (x^3)^{1/3} = x\\)."
+    },
+    {
+      "ref": "Q1ii",
+      "questionNumber": "1(ii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "The principal value of \\(\\sin^{-1}\\left(\\dfrac{1}{\\sqrt{2}}\\right)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\pi}{4}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\pi}{6}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\pi}{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\pi}{2}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(\\sin\\dfrac{\\pi}{4} = \\dfrac{1}{\\sqrt{2}}\\) and \\(\\dfrac{\\pi}{4}\\) lies in the principal branch \\(\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]\\)."
+    },
+    {
+      "ref": "Q1iii",
+      "questionNumber": "1(iii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Order and Types of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(A = [a_{ij}]_{m \\times n}\\) is a square matrix, if",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(m < n\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(m > n\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(m = n\\)"
+        },
+        {
+          "label": "D",
+          "text": "None of these"
+        }
+      ],
+      "answer": "C",
+      "solution": "A matrix is square when it has as many rows as columns, that is \\(m = n\\)."
+    },
+    {
+      "ref": "Q1iv",
+      "questionNumber": "1(iv)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Addition and Scalar Multiplication",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 3 & 1 \\end{bmatrix}\\) and \\(B = \\begin{bmatrix} 3 & -1 & 3 \\\\ -1 & 0 & 2 \\end{bmatrix}\\), then the \\((2A - B)\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} -1 & 5 & 3 \\\\ 5 & 6 & 0 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 5 & -1 & 3 \\\\ 5 & 6 & 0 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 2 & 4 & 6 \\\\ 4 & 6 & 2 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} -3 & 1 & -3 \\\\ 5 & 6 & 2 \\end{bmatrix}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(2A = \\begin{bmatrix} 2 & 4 & 6 \\\\ 4 & 6 & 2 \\end{bmatrix}\\), so \\(2A - B = \\begin{bmatrix} 2-3 & 4+1 & 6-3 \\\\ 4+1 & 6-0 & 2-2 \\end{bmatrix} = \\begin{bmatrix} -1 & 5 & 3 \\\\ 5 & 6 & 0 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "Q1v",
+      "questionNumber": "1(v)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "Value of \\(\\begin{vmatrix} x^2 - x + 1 & x - 1 \\\\ x + 1 & x + 1 \\end{vmatrix}\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(x^2 - x + 2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(x^3 + x^2 - 2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(x^3 - x^2 + 2\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(x^3 + x^2 + 4\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\((x^2 - x + 1)(x + 1) - (x - 1)(x + 1) = (x^3 + 1) - (x^2 - 1) = x^3 - x^2 + 2\\)."
+    },
+    {
+      "ref": "Q1vi",
+      "questionNumber": "1(vi)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(2x + 3y = \\sin y\\), then \\(\\dfrac{dy}{dx}\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{3}{\\sin y - 2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{2}{\\cos y - 3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\cos y + 3}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{2}{\\cos y}\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "Differentiating, \\(2 + 3\\dfrac{dy}{dx} = \\cos y \\dfrac{dy}{dx}\\), so \\((\\cos y - 3)\\dfrac{dy}{dx} = 2\\) and \\(\\dfrac{dy}{dx} = \\dfrac{2}{\\cos y - 3}\\)."
+    },
+    {
+      "ref": "Q1vii",
+      "questionNumber": "1(vii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "If \\(y = \\cos^{-1}\\left(\\dfrac{1 - x^2}{1 + x^2}\\right)\\), \\(0 < x < 1\\), then \\(\\dfrac{dy}{dx}\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{1 + x^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{2}{4 + x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{2}{1 + x^2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{2}{x + x^2}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "Put \\(x = \\tan\\theta\\), \\(0 < \\theta < \\dfrac{\\pi}{4}\\). Then \\(\\dfrac{1 - x^2}{1 + x^2} = \\cos 2\\theta\\) with \\(0 < 2\\theta < \\dfrac{\\pi}{2}\\), so \\(y = 2\\theta = 2\\tan^{-1}x\\) and \\(\\dfrac{dy}{dx} = \\dfrac{2}{1 + x^2}\\)."
+    },
+    {
+      "ref": "Q1viii",
+      "questionNumber": "1(viii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "The rate of change of the area of a circle with respect to its radius \\(r\\) at \\(r = 5\\) cm is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(12\\pi\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(8\\pi\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(5\\pi\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(10\\pi\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(A = \\pi r^2\\), so \\(\\dfrac{dA}{dr} = 2\\pi r = 2\\pi(5) = 10\\pi\\)."
+    },
+    {
+      "ref": "Q1ix",
+      "questionNumber": "1(ix)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration using Trigonometric Identities",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\displaystyle\\int \\dfrac{dx}{\\sin^2 x \\cos^2 x}\\) equals",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\tan x + \\sin x + c\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\tan x - \\cot x + c\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\tan x \\cot x + c\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\tan x - \\cot 2x + c\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(\\dfrac{1}{\\sin^2 x \\cos^2 x} = \\dfrac{\\sin^2 x + \\cos^2 x}{\\sin^2 x \\cos^2 x} = \\sec^2 x + \\csc^2 x\\), so the integral is \\(\\tan x - \\cot x + c\\)."
+    },
+    {
+      "ref": "Q1x",
+      "questionNumber": "1(x)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "MODERATE",
+      "stem": "Area of the region bounded by the curve \\(y^2 = 4x\\), y-axis and the line \\(y = 3\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{4}{9}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{9}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{9}{2}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "With \\(x = \\dfrac{y^2}{4}\\), area \\(= \\displaystyle\\int_0^3 \\dfrac{y^2}{4}\\,dy = \\left[\\dfrac{y^3}{12}\\right]_0^3 = \\dfrac{27}{12} = \\dfrac{9}{4}\\)."
+    },
+    {
+      "ref": "Q1xi",
+      "questionNumber": "1(xi)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Differential Equations",
+      "subtopic": "Order and Degree of a Differential Equation",
+      "difficulty": "EASY",
+      "stem": "The order of the differential equation \\(2x^2\\dfrac{d^2y}{dx^2} - 3\\dfrac{dy}{dx} + y = 0\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "Not defined"
+        }
+      ],
+      "answer": "A",
+      "solution": "The highest derivative present is \\(\\dfrac{d^2y}{dx^2}\\), so the order is 2."
+    },
+    {
+      "ref": "Q1xii",
+      "questionNumber": "1(xii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Types of Vectors",
+      "difficulty": "EASY",
+      "stem": "Which of the following is a vector quantity?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Time"
+        },
+        {
+          "label": "B",
+          "text": "Volume"
+        },
+        {
+          "label": "C",
+          "text": "Force"
+        },
+        {
+          "label": "D",
+          "text": "Speed"
+        }
+      ],
+      "answer": "C",
+      "solution": "Force has both magnitude and direction; time, volume and speed have magnitude only."
+    },
+    {
+      "ref": "Q1xiii",
+      "questionNumber": "1(xiii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Addition of Vectors",
+      "difficulty": "EASY",
+      "stem": "The sum of the vectors \\(\\vec{a} = \\hat{i} - 2\\hat{j} + \\hat{k}\\), \\(\\vec{b} = -2\\hat{i} + 4\\hat{j} + 5\\hat{k}\\) and \\(\\vec{c} = \\hat{i} - 6\\hat{j} - 7\\hat{k}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(-4\\hat{j} - \\hat{k}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(4\\hat{i} - \\hat{k}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(4\\hat{j} + 5\\hat{k}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\hat{i} + 4\\hat{j} - \\hat{k}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\((1 - 2 + 1)\\hat{i} + (-2 + 4 - 6)\\hat{j} + (1 + 5 - 7)\\hat{k} = -4\\hat{j} - \\hat{k}\\)."
+    },
+    {
+      "ref": "Q1xiv",
+      "questionNumber": "1(xiv)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Components and Direction Cosines",
+      "difficulty": "EASY",
+      "stem": "The unit vector in the direction of the vector \\(\\vec{a} = \\hat{i} + \\hat{j} + 2\\hat{k}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\hat{i} + \\hat{j} + 2\\hat{k}}{\\sqrt{5}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\hat{i} + \\hat{j} + \\hat{k}}{\\sqrt{6}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{2\\hat{i} + \\hat{j} + \\hat{k}}{\\sqrt{6}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\hat{i} + \\hat{j} + 2\\hat{k}}{\\sqrt{6}}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(|\\vec{a}| = \\sqrt{1 + 1 + 4} = \\sqrt{6}\\), so \\(\\hat{a} = \\dfrac{\\hat{i} + \\hat{j} + 2\\hat{k}}{\\sqrt{6}}\\)."
+    },
+    {
+      "ref": "Q1xv",
+      "questionNumber": "1(xv)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "MODERATE",
+      "stem": "If the straight lines \\(\\dfrac{x + 1}{1} = \\dfrac{y + 2}{\\lambda} = \\dfrac{z - 1}{-1}\\) and \\(\\dfrac{x - 1}{-\\lambda} = \\dfrac{y + 1}{2} = \\dfrac{z + 1}{1}\\) are perpendicular to each other, then the value of \\(\\lambda\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "B",
+      "solution": "The direction ratios are \\((1, \\lambda, -1)\\) and \\((-\\lambda, 2, 1)\\). Perpendicular: \\(1(-\\lambda) + \\lambda(2) + (-1)(1) = 0\\), so \\(\\lambda - 1 = 0\\) and \\(\\lambda = 1\\)."
+    },
+    {
+      "ref": "Q1xvi",
+      "questionNumber": "1(xvi)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Multiplication Theorem on Probability",
+      "difficulty": "EASY",
+      "stem": "Two cards are drawn at random without replacement from a pack of 52 playing cards, then the probability that both the cards are black in color, is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{12}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{25}{102}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{1}{4}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "There are 26 black cards. \\(P = \\dfrac{26}{52} \\times \\dfrac{25}{51} = \\dfrac{25}{102}\\)."
+    },
+    {
+      "ref": "Q1xvii",
+      "questionNumber": "1(xvii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "EASY",
+      "stem": "If A and B are independent events and \\(P(A) = 0.3\\) and \\(P(B) = 0.4\\), then the value of \\(P(A \\cup B)\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.58"
+        },
+        {
+          "label": "B",
+          "text": "0.70"
+        },
+        {
+          "label": "C",
+          "text": "0.12"
+        },
+        {
+          "label": "D",
+          "text": "0.10"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(P(A \\cap B) = 0.3 \\times 0.4 = 0.12\\), so \\(P(A \\cup B) = 0.3 + 0.4 - 0.12 = 0.58\\)."
+    },
+    {
+      "ref": "Q1xviii",
+      "questionNumber": "1(xviii)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "EASY",
+      "stem": "If a pair of dice is thrown, then the probability of getting an even prime number on each die will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{12}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{1}{36}\\)"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "C",
+      "solution": "The only even prime is 2, so each die must show 2: \\(P = \\dfrac{1}{6} \\times \\dfrac{1}{6} = \\dfrac{1}{36}\\)."
+    },
+    {
+      "ref": "Q2i",
+      "questionNumber": "2(i)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: \\(\\sin^{-1}x\\) is a function whose domain is ________.",
+      "solution": "\\([-1, 1]\\). The sine function takes values only in \\([-1, 1]\\), so \\(\\sin^{-1}x\\) is defined for \\(-1 \\le x \\le 1\\)."
+    },
+    {
+      "ref": "Q2ii",
+      "questionNumber": "2(ii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: The value of determinant \\(\\Delta = \\begin{vmatrix} 1 & 2 & 4 \\\\ -1 & 3 & 0 \\\\ 4 & 1 & 0 \\end{vmatrix}\\) is ________.",
+      "solution": "\\(-52\\). Expanding along the third column, \\(\\Delta = 4\\begin{vmatrix} -1 & 3 \\\\ 4 & 1 \\end{vmatrix} = 4(-1 - 12) = -52\\)."
+    },
+    {
+      "ref": "Q2iii",
+      "questionNumber": "2(iii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: The edge of a variable cube is increasing at the rate of 3 cm/s. The volume of the cube is increasing at the rate of ________ while the edge is 10 cm long.",
+      "solution": "\\(900\\ \\mathrm{cm^3/s}\\). \\(V = x^3\\), so \\(\\dfrac{dV}{dt} = 3x^2\\dfrac{dx}{dt} = 3(10)^2(3) = 900\\ \\mathrm{cm^3/s}\\)."
+    },
+    {
+      "ref": "Q2iv",
+      "questionNumber": "2(iv)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: \\(\\displaystyle\\int (2x - 3\\cos x + e^x)\\,dx =\\) ________.",
+      "solution": "\\(x^2 - 3\\sin x + e^x + C\\)."
+    },
+    {
+      "ref": "Q2v",
+      "questionNumber": "2(v)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: The general solution of the differential equation \\(\\dfrac{dy}{dx} = \\dfrac{1 + y^2}{1 + x^2}\\) is ________.",
+      "solution": "\\(\\tan^{-1}y = \\tan^{-1}x + C\\). Separating, \\(\\dfrac{dy}{1 + y^2} = \\dfrac{dx}{1 + x^2}\\), and integrating both sides gives the result."
+    },
+    {
+      "ref": "Q2vi",
+      "questionNumber": "2(vi)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Components and Direction Cosines",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: The vector joining the points P(2, 3, 0) and Q(-1, -2, -4) directed from P to Q is ________.",
+      "solution": "\\(\\overrightarrow{PQ} = (-1 - 2)\\hat{i} + (-2 - 3)\\hat{j} + (-4 - 0)\\hat{k} = -3\\hat{i} - 5\\hat{j} - 4\\hat{k}\\)."
+    },
+    {
+      "ref": "Q3i",
+      "questionNumber": "3(i)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\begin{bmatrix} 1 & -2 & 3 \\\\ -4 & 2 & 5 \\end{bmatrix}\\) and \\(B = \\begin{bmatrix} 2 & 3 \\\\ 4 & 5 \\\\ 2 & 1 \\end{bmatrix}\\), then find AB.",
+      "solution": "\\(AB = \\begin{bmatrix} 2 - 8 + 6 & 3 - 10 + 3 \\\\ -8 + 8 + 10 & -12 + 10 + 5 \\end{bmatrix} = \\begin{bmatrix} 0 & -4 \\\\ 10 & 3 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "Q3ii",
+      "questionNumber": "3(ii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "MODERATE",
+      "stem": "Find the value of determinant \\(\\Delta = \\begin{vmatrix} 0 & \\sin\\alpha & -\\cos\\alpha \\\\ -\\sin\\alpha & 0 & \\sin\\beta \\\\ \\cos\\alpha & -\\sin\\beta & 0 \\end{vmatrix}\\).",
+      "solution": "\\(\\Delta = 0\\). The matrix is skew-symmetric (each \\(a_{ji} = -a_{ij}\\) and the diagonal is zero), and a skew-symmetric matrix of odd order has determinant 0. Directly: \\(\\Delta = 0 - \\sin\\alpha(0 - \\sin\\beta\\cos\\alpha) - \\cos\\alpha(\\sin\\alpha\\sin\\beta - 0) = \\sin\\alpha\\sin\\beta\\cos\\alpha - \\sin\\alpha\\sin\\beta\\cos\\alpha = 0\\)."
+    },
+    {
+      "ref": "Q3iii",
+      "questionNumber": "3(iii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(y = \\dfrac{e^x}{\\sin x}\\), then find \\(\\dfrac{dy}{dx}\\).",
+      "solution": "By the quotient rule, \\(\\dfrac{dy}{dx} = \\dfrac{e^x\\sin x - e^x\\cos x}{\\sin^2 x} = \\dfrac{e^x(\\sin x - \\cos x)}{\\sin^2 x}\\)."
+    },
+    {
+      "ref": "Q3iv",
+      "questionNumber": "3(iv)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(y = e^x + e^{x^2} + \\dots + e^{x^5}\\), then find \\(\\dfrac{dy}{dx}\\).",
+      "solution": "\\(\\dfrac{d}{dx}e^{x^n} = nx^{n-1}e^{x^n}\\), so \\(\\dfrac{dy}{dx} = e^x + 2xe^{x^2} + 3x^2e^{x^3} + 4x^3e^{x^4} + 5x^4e^{x^5}\\)."
+    },
+    {
+      "ref": "Q3v",
+      "questionNumber": "3(v)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "The radius of an air bubble is increasing at the rate of \\(\\dfrac{1}{2}\\) cm/s. At what rate is the volume of the bubble increasing when the radius is 1 cm?",
+      "solution": "\\(V = \\dfrac{4}{3}\\pi r^3\\), so \\(\\dfrac{dV}{dt} = 4\\pi r^2\\dfrac{dr}{dt} = 4\\pi(1)^2\\left(\\dfrac{1}{2}\\right) = 2\\pi\\ \\mathrm{cm^3/s}\\)."
+    },
+    {
+      "ref": "Q3vi",
+      "questionNumber": "3(vi)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "The total revenue in rupees received from the sale of x units of a product is given by \\(R(x) = 13x^2 + 26x + 15\\). Find the marginal revenue when \\(x = 7\\).",
+      "solution": "Marginal revenue \\(= R'(x) = 26x + 26\\). At \\(x = 7\\): \\(26(7) + 26 = 208\\). The marginal revenue is Rs 208."
+    },
+    {
+      "ref": "Q3vii",
+      "questionNumber": "3(vii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate \\(\\displaystyle\\int \\dfrac{dx}{\\sqrt{2x - x^2}}\\).",
+      "solution": "\\(2x - x^2 = 1 - (x - 1)^2\\), so \\(\\displaystyle\\int \\dfrac{dx}{\\sqrt{1 - (x - 1)^2}} = \\sin^{-1}(x - 1) + C\\)."
+    },
+    {
+      "ref": "Q3viii",
+      "questionNumber": "3(viii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "EASY",
+      "stem": "Find the area of the circle \\(x^2 + y^2 = a^2\\).",
+      "solution": "By symmetry the area is 4 times the area in the first quadrant: \\(4\\displaystyle\\int_0^a \\sqrt{a^2 - x^2}\\,dx = 4\\left[\\dfrac{x}{2}\\sqrt{a^2 - x^2} + \\dfrac{a^2}{2}\\sin^{-1}\\dfrac{x}{a}\\right]_0^a = 4\\cdot\\dfrac{a^2}{2}\\cdot\\dfrac{\\pi}{2} = \\pi a^2\\)."
+    },
+    {
+      "ref": "Q3ix",
+      "questionNumber": "3(ix)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "General and Particular Solutions",
+      "difficulty": "EASY",
+      "stem": "Verify that the function \\(y = a\\cos x + b\\sin x\\), where \\(a, b \\in \\mathbb{R}\\) is a solution of the differential equation \\(\\dfrac{d^2y}{dx^2} + y = 0\\).",
+      "solution": "\\(\\dfrac{dy}{dx} = -a\\sin x + b\\cos x\\) and \\(\\dfrac{d^2y}{dx^2} = -a\\cos x - b\\sin x = -y\\). Hence \\(\\dfrac{d^2y}{dx^2} + y = 0\\), so the function is a solution."
+    },
+    {
+      "ref": "Q3x",
+      "questionNumber": "3(x)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "Find the angle between two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) with magnitudes \\(\\sqrt{3}\\) and 2 respectively and \\(\\vec{a} \\cdot \\vec{b} = \\sqrt{6}\\).",
+      "solution": "\\(\\cos\\theta = \\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}||\\vec{b}|} = \\dfrac{\\sqrt{6}}{2\\sqrt{3}} = \\dfrac{1}{\\sqrt{2}}\\), so \\(\\theta = \\dfrac{\\pi}{4}\\)."
+    },
+    {
+      "ref": "Q3xi",
+      "questionNumber": "3(xi)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Direction Cosines and Direction Ratios",
+      "difficulty": "EASY",
+      "stem": "Find the direction cosines of the line passing through the two points (-2, 4, -5) and (1, 2, 3).",
+      "solution": "Direction ratios: \\((1 + 2, 2 - 4, 3 + 5) = (3, -2, 8)\\), and \\(\\sqrt{9 + 4 + 64} = \\sqrt{77}\\). The direction cosines are \\(\\dfrac{3}{\\sqrt{77}}, \\dfrac{-2}{\\sqrt{77}}, \\dfrac{8}{\\sqrt{77}}\\)."
+    },
+    {
+      "ref": "Q3xii",
+      "questionNumber": "3(xii)",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "A family has two children. What is the probability that both the children are boys given that at least one of them is a boy?",
+      "solution": "Sample space {BB, BG, GB, GG}. Let E = both boys = {BB} and F = at least one boy = {BB, BG, GB}. \\(P(E \\mid F) = \\dfrac{P(E \\cap F)}{P(F)} = \\dfrac{1/4}{3/4} = \\dfrac{1}{3}\\)."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Relations",
+      "difficulty": "EASY",
+      "stem": "Prove that the relation R defined by \\(R = \\{(a, b) : a \\le b\\}\\) on the set R of real numbers is reflexive and transitive but not symmetric.",
+      "solution": "Reflexive: \\(a \\le a\\) for every real a, so \\((a, a) \\in R\\).\nTransitive: if \\((a, b) \\in R\\) and \\((b, c) \\in R\\), then \\(a \\le b\\) and \\(b \\le c\\), so \\(a \\le c\\) and \\((a, c) \\in R\\).\nNot symmetric: \\((1, 2) \\in R\\) since \\(1 \\le 2\\), but \\((2, 1) \\notin R\\) since \\(2 \\not\\le 1\\)."
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "Show that \\(\\sin^{-1}\\left(2x\\sqrt{1 - x^2}\\right) = 2\\sin^{-1}x\\), \\(-\\dfrac{1}{\\sqrt{2}} \\le x \\le \\dfrac{1}{\\sqrt{2}}\\).",
+      "solution": "Let \\(x = \\sin\\theta\\). Since \\(-\\dfrac{1}{\\sqrt{2}} \\le x \\le \\dfrac{1}{\\sqrt{2}}\\), \\(-\\dfrac{\\pi}{4} \\le \\theta \\le \\dfrac{\\pi}{4}\\), and \\(\\sqrt{1 - x^2} = \\cos\\theta\\).\nThen \\(2x\\sqrt{1 - x^2} = 2\\sin\\theta\\cos\\theta = \\sin 2\\theta\\), with \\(-\\dfrac{\\pi}{2} \\le 2\\theta \\le \\dfrac{\\pi}{2}\\).\nSo \\(\\sin^{-1}\\left(2x\\sqrt{1 - x^2}\\right) = \\sin^{-1}(\\sin 2\\theta) = 2\\theta = 2\\sin^{-1}x\\)."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Equality of Matrices",
+      "difficulty": "EASY",
+      "stem": "If \\(x\\begin{bmatrix} 2 \\\\ 3 \\end{bmatrix} + y\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 10 \\\\ 5 \\end{bmatrix}\\), find the values of x and y.",
+      "solution": "\\(\\begin{bmatrix} 2x - y \\\\ 3x + y \\end{bmatrix} = \\begin{bmatrix} 10 \\\\ 5 \\end{bmatrix}\\), so \\(2x - y = 10\\) and \\(3x + y = 5\\).\nAdding, \\(5x = 15\\), so \\(x = 3\\) and \\(y = 5 - 9 = -4\\)."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Area of a Triangle",
+      "difficulty": "EASY",
+      "stem": "Find the area of the triangle whose vertices are (1, 0), (6, 0) and (4, 3).",
+      "solution": "\\(\\Delta = \\dfrac{1}{2}\\begin{vmatrix} 1 & 0 & 1 \\\\ 6 & 0 & 1 \\\\ 4 & 3 & 1 \\end{vmatrix} = \\dfrac{1}{2}\\left[1(0 - 3) - 0 + 1(18 - 0)\\right] = \\dfrac{1}{2}(15) = \\dfrac{15}{2}\\) square units."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Functions in Parametric Form",
+      "difficulty": "MODERATE",
+      "stem": "Find \\(\\dfrac{dy}{dx}\\), if \\(x = \\cos\\theta - \\cos 2\\theta\\), \\(y = \\sin\\theta - \\sin 2\\theta\\).",
+      "solution": "\\(\\dfrac{dx}{d\\theta} = -\\sin\\theta + 2\\sin 2\\theta\\) and \\(\\dfrac{dy}{d\\theta} = \\cos\\theta - 2\\cos 2\\theta\\).\nSo \\(\\dfrac{dy}{dx} = \\dfrac{\\cos\\theta - 2\\cos 2\\theta}{2\\sin 2\\theta - \\sin\\theta}\\)."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Second Order Derivatives",
+      "difficulty": "MODERATE",
+      "stem": "If \\(y = \\sin^{-1}x\\), show that \\((1 - x^2)\\dfrac{d^2y}{dx^2} - x\\dfrac{dy}{dx} = 0\\).",
+      "solution": "\\(\\dfrac{dy}{dx} = \\dfrac{1}{\\sqrt{1 - x^2}}\\), so \\(\\sqrt{1 - x^2}\\,\\dfrac{dy}{dx} = 1\\).\nDifferentiating again: \\(\\sqrt{1 - x^2}\\,\\dfrac{d^2y}{dx^2} - \\dfrac{x}{\\sqrt{1 - x^2}}\\dfrac{dy}{dx} = 0\\).\nMultiplying by \\(\\sqrt{1 - x^2}\\): \\((1 - x^2)\\dfrac{d^2y}{dx^2} - x\\dfrac{dy}{dx} = 0\\)."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "MODERATE",
+      "stem": "Find local maximum and local minimum values of the function f given by \\(f(x) = 3x^4 + 4x^3 - 12x^2 + 12\\).",
+      "solution": "\\(f'(x) = 12x^3 + 12x^2 - 24x = 12x(x + 2)(x - 1)\\), which is 0 at \\(x = 0, -2, 1\\).\n\\(f''(x) = 36x^2 + 24x - 24\\).\n\\(f''(0) = -24 < 0\\): local maximum at \\(x = 0\\), value \\(f(0) = 12\\).\n\\(f''(1) = 36 > 0\\): local minimum at \\(x = 1\\), value \\(f(1) = 3 + 4 - 12 + 12 = 7\\).\n\\(f''(-2) = 72 > 0\\): local minimum at \\(x = -2\\), value \\(f(-2) = 48 - 32 - 48 + 12 = -20\\).\nLocal maximum value 12; local minimum values \\(-20\\) and 7."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Find \\(\\displaystyle\\int \\dfrac{x^2}{1 - x^6}\\,dx\\).",
+      "solution": "Put \\(x^3 = t\\), so \\(3x^2\\,dx = dt\\):\n\\(\\displaystyle\\int \\dfrac{x^2}{1 - x^6}\\,dx = \\dfrac{1}{3}\\int \\dfrac{dt}{1 - t^2} = \\dfrac{1}{3}\\cdot\\dfrac{1}{2}\\log\\left|\\dfrac{1 + t}{1 - t}\\right| + C = \\dfrac{1}{6}\\log\\left|\\dfrac{1 + x^3}{1 - x^3}\\right| + C\\)."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "MODERATE",
+      "stem": "Find the area of the region bounded by the circle \\(x^2 + y^2 = 4\\) and the lines \\(x = 0\\), \\(x = 2\\) in the first quadrant.",
+      "solution": "Area \\(= \\displaystyle\\int_0^2 \\sqrt{4 - x^2}\\,dx = \\left[\\dfrac{x}{2}\\sqrt{4 - x^2} + \\dfrac{4}{2}\\sin^{-1}\\dfrac{x}{2}\\right]_0^2 = 2 \\cdot \\dfrac{\\pi}{2} = \\pi\\) square units."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector (Cross) Product",
+      "difficulty": "EASY",
+      "stem": "Find the area of a parallelogram whose adjacent sides are given by the vectors \\(\\vec{a} = 3\\hat{i} + \\hat{j} + 4\\hat{k}\\) and \\(\\vec{b} = \\hat{i} - \\hat{j} + \\hat{k}\\).",
+      "solution": "\\(\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 3 & 1 & 4 \\\\ 1 & -1 & 1 \\end{vmatrix} = (1 + 4)\\hat{i} - (3 - 4)\\hat{j} + (-3 - 1)\\hat{k} = 5\\hat{i} + \\hat{j} - 4\\hat{k}\\).\nArea \\(= |\\vec{a} \\times \\vec{b}| = \\sqrt{25 + 1 + 16} = \\sqrt{42}\\) square units."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Find \\(\\displaystyle\\int \\dfrac{x^2}{\\sqrt{x^6 + a^6}}\\,dx\\).",
+      "solution": "Put \\(x^3 = t\\), so \\(3x^2\\,dx = dt\\):\n\\(\\displaystyle\\int \\dfrac{x^2}{\\sqrt{x^6 + a^6}}\\,dx = \\dfrac{1}{3}\\int \\dfrac{dt}{\\sqrt{t^2 + (a^3)^2}} = \\dfrac{1}{3}\\log\\left|t + \\sqrt{t^2 + a^6}\\right| + C = \\dfrac{1}{3}\\log\\left|x^3 + \\sqrt{x^6 + a^6}\\right| + C\\)."
+    },
+    {
+      "ref": "Q14OR",
+      "questionNumber": "14 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Partial Fractions",
+      "difficulty": "MODERATE",
+      "stem": "Using partial fraction find \\(\\displaystyle\\int \\dfrac{1}{x^2 - 9}\\,dx\\).",
+      "alternativeTo": "Q14",
+      "solution": "\\(\\dfrac{1}{(x - 3)(x + 3)} = \\dfrac{A}{x - 3} + \\dfrac{B}{x + 3}\\) gives \\(1 = A(x + 3) + B(x - 3)\\). At \\(x = 3\\), \\(A = \\dfrac{1}{6}\\); at \\(x = -3\\), \\(B = -\\dfrac{1}{6}\\).\n\\(\\displaystyle\\int \\dfrac{dx}{x^2 - 9} = \\dfrac{1}{6}\\int \\dfrac{dx}{x - 3} - \\dfrac{1}{6}\\int \\dfrac{dx}{x + 3} = \\dfrac{1}{6}\\log\\left|\\dfrac{x - 3}{x + 3}\\right| + C\\)."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "MODERATE",
+      "stem": "Find the general solution of the differential equation \\(\\dfrac{dx}{dy} - \\dfrac{x}{y} = 2y\\).",
+      "solution": "This is linear in x: \\(\\dfrac{dx}{dy} + Px = Q\\) with \\(P = -\\dfrac{1}{y}\\), \\(Q = 2y\\).\nIntegrating factor \\(= e^{-\\int \\frac{1}{y}dy} = e^{-\\log y} = \\dfrac{1}{y}\\).\n\\(x \\cdot \\dfrac{1}{y} = \\displaystyle\\int 2y \\cdot \\dfrac{1}{y}\\,dy = 2y + C\\), so \\(x = 2y^2 + Cy\\)."
+    },
+    {
+      "ref": "Q15OR",
+      "questionNumber": "15 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "HARD",
+      "stem": "Find the particular solution of the differential equation \\(\\dfrac{dy}{dx} + y\\cot x = 2x + x^2\\cot x\\) \\((x \\ne 0)\\) given that \\(y = 0\\) when \\(x = \\dfrac{\\pi}{2}\\).",
+      "alternativeTo": "Q15",
+      "solution": "Linear in y with \\(P = \\cot x\\), \\(Q = 2x + x^2\\cot x\\). Integrating factor \\(= e^{\\int \\cot x\\,dx} = \\sin x\\).\n\\(y\\sin x = \\displaystyle\\int (2x\\sin x + x^2\\cos x)\\,dx = x^2\\sin x + C\\), since \\(\\dfrac{d}{dx}(x^2\\sin x) = 2x\\sin x + x^2\\cos x\\).\nSo \\(y = x^2 + C\\csc x\\). With \\(y = 0\\) at \\(x = \\dfrac{\\pi}{2}\\): \\(0 = \\dfrac{\\pi^2}{4} + C\\), so \\(C = -\\dfrac{\\pi^2}{4}\\).\nThe particular solution is \\(y = x^2 - \\dfrac{\\pi^2}{4\\sin x}\\) \\((\\sin x \\ne 0)\\)."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "MODERATE",
+      "stem": "Show that the three lines with direction cosines \\(\\dfrac{12}{13}, \\dfrac{-3}{13}, \\dfrac{-4}{13}\\); \\(\\dfrac{4}{13}, \\dfrac{12}{13}, \\dfrac{3}{13}\\); \\(\\dfrac{3}{13}, \\dfrac{-4}{13}, \\dfrac{12}{13}\\) are mutually perpendicular.",
+      "solution": "Two lines with direction cosines \\(l_1, m_1, n_1\\) and \\(l_2, m_2, n_2\\) are perpendicular when \\(l_1l_2 + m_1m_2 + n_1n_2 = 0\\).\nLines 1 and 2: \\(\\dfrac{12(4) + (-3)(12) + (-4)(3)}{169} = \\dfrac{48 - 36 - 12}{169} = 0\\).\nLines 2 and 3: \\(\\dfrac{4(3) + 12(-4) + 3(12)}{169} = \\dfrac{12 - 48 + 36}{169} = 0\\).\nLines 1 and 3: \\(\\dfrac{12(3) + (-3)(-4) + (-4)(12)}{169} = \\dfrac{36 + 12 - 48}{169} = 0\\).\nSo the three lines are mutually perpendicular."
+    },
+    {
+      "ref": "Q16OR",
+      "questionNumber": "16 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Equation of a Line in Space",
+      "difficulty": "EASY",
+      "stem": "Find the equation of the line in vector and in Cartesian form that passes through the point with position vector \\(2\\hat{i} - \\hat{j} + 4\\hat{k}\\) and is in the direction \\(\\hat{i} + 2\\hat{j} - \\hat{k}\\).",
+      "alternativeTo": "Q16",
+      "solution": "Vector form: \\(\\vec{r} = (2\\hat{i} - \\hat{j} + 4\\hat{k}) + \\lambda(\\hat{i} + 2\\hat{j} - \\hat{k})\\).\nCartesian form: the point is (2, -1, 4) and the direction ratios are 1, 2, -1, so \\(\\dfrac{x - 2}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 4}{-1}\\)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "MODERATE",
+      "stem": "Given that the two numbers appearing on throwing two dice are different. Find the probability of the event, the sum of numbers on the dice is 4.",
+      "solution": "Let F = the numbers are different: \\(36 - 6 = 30\\) outcomes, \\(P(F) = \\dfrac{30}{36}\\).\nLet E = the sum is 4 = {(1, 3), (2, 2), (3, 1)}; \\(E \\cap F = \\{(1, 3), (3, 1)\\}\\), \\(P(E \\cap F) = \\dfrac{2}{36}\\).\n\\(P(E \\mid F) = \\dfrac{2/36}{30/36} = \\dfrac{2}{30} = \\dfrac{1}{15}\\)."
+    },
+    {
+      "ref": "Q17OR",
+      "questionNumber": "17 (OR)",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "EASY",
+      "stem": "A die is thrown once. If E is the event 'the number appearing is a multiple of 3' and F be the event 'the number appearing is even', then find whether E and F are independent.",
+      "alternativeTo": "Q17",
+      "solution": "E = {3, 6}, F = {2, 4, 6}, \\(E \\cap F = \\{6\\}\\).\n\\(P(E) = \\dfrac{2}{6} = \\dfrac{1}{3}\\), \\(P(F) = \\dfrac{3}{6} = \\dfrac{1}{2}\\), \\(P(E \\cap F) = \\dfrac{1}{6}\\).\nSince \\(P(E)P(F) = \\dfrac{1}{3} \\times \\dfrac{1}{2} = \\dfrac{1}{6} = P(E \\cap F)\\), E and F are independent."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "MODERATE",
+      "stem": "Find the value of \\(\\displaystyle\\int_2^3 \\dfrac{dx}{x^2 - 1}\\).",
+      "solution": "\\(\\displaystyle\\int \\dfrac{dx}{x^2 - 1} = \\dfrac{1}{2}\\log\\left|\\dfrac{x - 1}{x + 1}\\right|\\).\n\\(\\displaystyle\\int_2^3 \\dfrac{dx}{x^2 - 1} = \\dfrac{1}{2}\\left[\\log\\dfrac{2}{4} - \\log\\dfrac{1}{3}\\right] = \\dfrac{1}{2}\\log\\left(\\dfrac{1}{2} \\times 3\\right) = \\dfrac{1}{2}\\log\\dfrac{3}{2}\\)."
+    },
+    {
+      "ref": "Q18OR",
+      "questionNumber": "18 (OR)",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Find \\(\\displaystyle\\int \\sqrt{3 - 2x - x^2}\\,dx\\).",
+      "alternativeTo": "Q18",
+      "solution": "\\(3 - 2x - x^2 = 4 - (x + 1)^2\\). Using \\(\\displaystyle\\int \\sqrt{a^2 - u^2}\\,du = \\dfrac{u}{2}\\sqrt{a^2 - u^2} + \\dfrac{a^2}{2}\\sin^{-1}\\dfrac{u}{a} + C\\) with \\(u = x + 1\\), \\(a = 2\\):\n\\(\\displaystyle\\int \\sqrt{3 - 2x - x^2}\\,dx = \\dfrac{x + 1}{2}\\sqrt{3 - 2x - x^2} + 2\\sin^{-1}\\left(\\dfrac{x + 1}{2}\\right) + C\\)."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "EASY",
+      "stem": "Find the angle between the pair of lines \\(\\dfrac{x}{2} = \\dfrac{y}{2} = \\dfrac{z}{1}\\) and \\(\\dfrac{x - 5}{4} = \\dfrac{y - 2}{1} = \\dfrac{z - 3}{8}\\).",
+      "solution": "Direction ratios: \\(\\vec{b_1} = (2, 2, 1)\\), \\(\\vec{b_2} = (4, 1, 8)\\).\n\\(\\cos\\theta = \\dfrac{2(4) + 2(1) + 1(8)}{\\sqrt{4 + 4 + 1}\\sqrt{16 + 1 + 64}} = \\dfrac{18}{3 \\times 9} = \\dfrac{2}{3}\\).\nSo \\(\\theta = \\cos^{-1}\\left(\\dfrac{2}{3}\\right)\\)."
+    },
+    {
+      "ref": "Q19OR",
+      "questionNumber": "19 (OR)",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "HARD",
+      "stem": "Find the values of P so that the lines \\(\\dfrac{1 - x}{3} = \\dfrac{7y - 14}{2P} = \\dfrac{z - 3}{2}\\) and \\(\\dfrac{7 - 7x}{3P} = \\dfrac{y - 5}{1} = \\dfrac{6 - z}{5}\\) are at right angles.",
+      "alternativeTo": "Q19",
+      "solution": "Write each line in standard form.\nFirst: \\(\\dfrac{x - 1}{-3} = \\dfrac{y - 2}{2P/7} = \\dfrac{z - 3}{2}\\), direction ratios \\(\\left(-3, \\dfrac{2P}{7}, 2\\right)\\).\nSecond: \\(\\dfrac{x - 1}{-3P/7} = \\dfrac{y - 5}{1} = \\dfrac{z - 6}{-5}\\), direction ratios \\(\\left(-\\dfrac{3P}{7}, 1, -5\\right)\\).\nAt right angles: \\((-3)\\left(-\\dfrac{3P}{7}\\right) + \\dfrac{2P}{7}(1) + 2(-5) = 0\\), so \\(\\dfrac{11P}{7} = 10\\) and \\(P = \\dfrac{70}{11}\\)."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Determine graphically the maximum value of the objective function \\(z = 4x + y\\) subject to the following constraints.\n\\(x + y \\le 50\\)\n\\(3x + y \\le 90\\)\nand \\(x \\ge 0, y \\ge 0\\)",
+      "solution": "Draw \\(x + y = 50\\) (through (50, 0) and (0, 50)) and \\(3x + y = 90\\) (through (30, 0) and (0, 90)). The feasible region is the bounded region OABC containing the origin, with corners O(0, 0), A(30, 0), B(20, 30) (where the two lines meet: subtracting, \\(2x = 40\\)) and C(0, 50).\n\n| Corner point | \\(z = 4x + y\\) |\n|---|---|\n| (0, 0) | 0 |\n| (30, 0) | 120 |\n| (20, 30) | 110 |\n| (0, 50) | 50 |\n\nThe maximum value of z is 120, at (30, 0)."
+    },
+    {
+      "ref": "Q20OR",
+      "questionNumber": "20 (OR)",
+      "section": "D",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Determine graphically the minimum value of the objective function \\(z = 200x + 500y\\) subject to the following constraints.\n\\(x + 2y \\ge 10\\)\n\\(3x + 4y \\le 24\\)\nand \\(x \\ge 0, y \\ge 0\\)",
+      "alternativeTo": "Q20",
+      "solution": "Draw \\(x + 2y = 10\\) (through (10, 0) and (0, 5)) and \\(3x + 4y = 24\\) (through (8, 0) and (0, 6)). The feasible region lies above the first line and below the second, in the first quadrant: the bounded triangle with corners A(0, 5), B(4, 3) (where the lines meet: \\(2(x + 2y) = 20\\) and \\(3x + 4y = 24\\) give \\(x = 4\\), \\(y = 3\\)) and C(0, 6).\n\n| Corner point | \\(z = 200x + 500y\\) |\n|---|---|\n| (0, 5) | 2500 |\n| (4, 3) | 2300 |\n| (0, 6) | 3000 |\n\nThe minimum value of z is 2300, at (4, 3)."
+    }
+  ]
+}
