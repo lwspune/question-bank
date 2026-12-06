@@ -122,6 +122,35 @@ Consortium's final key, on the 648 questions it scored:
 - 31 questions ride as grace in mocks: 12 the Consortium withdrew or double-keyed,
   19 ruled defective or two-way.
 
+## CLAT 2027: read from photos, before the Consortium posted anything
+
+CLAT 2027 was sat on 6 Dec 2026 and published that night, three days before the
+Consortium's provisional key and booklets (9 Dec, 10:00 IST). The only copy was a
+set of phone photos of the printed **Set O** booklet (it printed no Set A;
+`set` in years.json), in `src/2027-coaching/` as a PDF of the photos. No coaching
+TEXT was used.
+
+- **Questions and options** were typed from the photos by three agents
+  (`transcribe/2027/q*.json`, with each passage's first and last words).
+- **Passages** come from OCR: `ocr.ps1 -Lines` on the photos, `photo_words.py`
+  levels each page (spec `tests/clat-photo-words.test.ts`), and
+  `photo_assemble.py 2027` cuts each passage out between its first and last words,
+  compares every typed question with the OCR text and every passage with a second
+  OCR reading, and writes `data/2027.questions.json` (spec
+  `tests/clat-photo-assemble.test.ts`). Then every passage was proofread against
+  the photos: 45 finds in `data/2027.fixes.json` (case, punctuation, paragraph
+  breaks and one dropped word the two OCR readings shared).
+- **Answers:** two independent blind passes agreed on all 120;
+  `keys/2027.json` is built from them and `KEY_NOTICES[2027]` says so.
+
+**On 9 Dec:** download the provisional key notice with its booklets, put Set O's
+PDF in `years.json` (`pdf`, `pages`, `keyPdf`, `keyPages`; drop `ocr`), run
+`extract.py 2027` into a scratch copy and diff it against `data/2027.questions.json`,
+then `key.py`. Any text or answer that differs is corrected IN PLACE on the PUBLIC
+rows (the answer is in `content_hash`, so recompute it), and a withdrawn question
+gets a notice and grace. commit.ts refuses a PUBLIC year, so this is a fix script,
+not a re-commit.
+
 ## Publishing
 
 All five years PUBLIC and their mocks published 2026-11-11 (the owner OK'd the flip after the permission classifier refused it).
@@ -135,6 +164,6 @@ passage. Then drop `noPublicContent` in the registry, add `hasMocks` and
 
 `years.json` pages, sections, key location per year · `config.ts` naming and the
 key notices · `lib.ts` pure core (spec `tests/clat-lib.test.ts`) · `taxonomy.ts` ·
-`key.py` · `extract.py` · `ocr.ps1` + `ocr_lines.py` (2022) · `io.ts` ·
+`key.py` · `extract.py` · `ocr.ps1` + `ocr_lines.py` (2022) · `photo_words.py` + `photo_assemble.py` (2027) · `io.ts` ·
 `validate.ts` · `report.ts` · `commit.ts` · `seed.ts` · `AGENT_BRIEF.md` ·
 `data/` extractions, fixes, adjudications, solutions.

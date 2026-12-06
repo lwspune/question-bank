@@ -1219,7 +1219,9 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     displayName: "CLAT",
     examName: "CLAT", // must match the `exams` DB row exactly
     // PUBLIC since 2026-11-11: all five years, 660 q, every one with a worked
-    // solution. One timed mock per year (clat-2022 ... clat-2026), MOCKS.md.
+    // solution. One timed mock per year (clat-2022 ... clat-2027), MOCKS.md.
+    // CLAT 2027 (Set O, 120 q) PUBLIC 2026-12-06 from photos of the print, its
+    // answers two agreed blind solves until the Consortium's key (9 Dec).
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,

@@ -1,6 +1,50 @@
 {
-  "_about": "CLAT UG papers held, Set A only (the four sets reorder sections as well as questions). Read by extract.py and config.ts. Pages are 1-based pages of the PDF under C:\\tmp\\PYQPs\\CLAT\\src. keyPages: where the Set A FINAL key table sits (key.py reads it by word position, never by pdftotext's layout, which shifts rows). The 2026 final notice says the UG provisional key stands, so 2026 reads the provisional table.",
+  "_about": "CLAT UG papers held, one set each (Set A to 2026; 2027 has no Set A and uses Set O, `set`) (the four sets reorder sections as well as questions). Read by extract.py and config.ts. Pages are 1-based pages of the PDF under C:\\tmp\\PYQPs\\CLAT\\src. keyPages: where the Set A FINAL key table sits (key.py reads it by word position, never by pdftotext's layout, which shifts rows). The 2026 final notice says the UG provisional key stands, so 2026 reads the provisional table.",
   "years": {
+    "2027": {
+      "sat": "2026-12-06",
+      "set": "O",
+      "pdf": "2027-coaching/adda247-CLAT-2027-Set-A-Paper.pdf",
+      "pages": [
+        1,
+        36
+      ],
+      "ocr": true,
+      "qx": 56.7,
+      "px": 80,
+      "keyPdf": "2027-prov.pdf",
+      "keyPages": [
+        0,
+        0
+      ],
+      "sections": [
+        [
+          "Current Affairs including General Knowledge",
+          1,
+          28
+        ],
+        [
+          "Logical Reasoning",
+          29,
+          52
+        ],
+        [
+          "English Language",
+          53,
+          76
+        ],
+        [
+          "Quantitative Techniques",
+          77,
+          88
+        ],
+        [
+          "Legal Reasoning",
+          89,
+          120
+        ]
+      ]
+    },
     "2026": {
       "sat": "2025-12-07",
       "pdf": "2026-prov.pdf",

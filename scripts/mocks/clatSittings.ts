@@ -1,6 +1,6 @@
 /**
  * CLAT UG sittings for the mock builder: one mock per year in the bank, the
- * Consortium's Set A paper whole. A year is listed in CLAT_MOCK_YEARS once its
+ * Consortium's Set A paper whole (Set O for 2027, which printed no Set A). A year is listed in CLAT_MOCK_YEARS once its
  * commit lands (scripts/clat/commit.ts writes one source file per year).
  *
  * Section sizes come from years.json (each booklet's own contents page): 150
@@ -24,8 +24,9 @@ export type ClatSitting = {
 
 /** The years committed to the bank. Add a year here when its commit lands. */
 export const CLAT_MOCK_YEARS: readonly number[] = [
-  // All five committed 2026-11-11 (scripts/clat/commit.ts); build once the rows are PUBLIC.
-  2022, 2023, 2024, 2025, 2026,
+  // 2022-2026 committed 2026-11-11 (scripts/clat/commit.ts); build once the rows are PUBLIC.
+  // 2027 (Set O, from photos, answers from two blind solves) on 2026-12-06; re-check on the 9 Dec key.
+  2022, 2023, 2024, 2025, 2026, 2027,
 ];
 
 export function deriveClatSittings(years: readonly number[], count: (year: number, section: ClatSection) => number): ClatSitting[] {
@@ -56,6 +57,6 @@ function printedCount(year: number, section: ClatSection): number {
 }
 
 /** Every year in years.json, for the tests; the builder uses CLAT_MOCK_YEARS. */
-export function clatSittings(years: readonly number[] = [2022, 2023, 2024, 2025, 2026]): ClatSitting[] {
+export function clatSittings(years: readonly number[] = [2022, 2023, 2024, 2025, 2026, 2027]): ClatSitting[] {
   return deriveClatSittings(years, printedCount);
 }

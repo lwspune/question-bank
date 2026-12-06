@@ -47,8 +47,15 @@ describe("CLAT sittings: one mock per year in the bank", () => {
     });
   });
 
+  it("names the booklet set a year was read from: CLAT 2027 printed no Set A", () => {
+    const [s] = deriveClatSittings([2027], () => 1);
+    expect(s.sourceFile).toBe("CLAT 2027 (sat 6 Dec 2026, Set O)");
+  });
+
   it("reads each year's section counts from years.json, the printed contents page", () => {
     const by = new Map(clatSittings().map((s) => [s.year, s.counts]));
+    expect(by.get(2027)?.["Legal Reasoning"]).toBe(32);
+    expect(by.get(2027)?.["Current Affairs including General Knowledge"]).toBe(28);
     expect(by.get(2026)?.["Legal Reasoning"]).toBe(30);
     expect(by.get(2025)?.["Legal Reasoning"]).toBe(32);
     expect(by.get(2023)?.["Current Affairs including General Knowledge"]).toBe(35);
