@@ -223,6 +223,15 @@ Creators are students or teachers who post short videos about PYQ Vault. Each ea
 - **Readout:** `scripts/creators/readout.sql` (sign-ups, buyers, purchases per creator); experiment `creators` on `/dashboard/growth`.
 - **Not code, the owner's agreement:** 18+, "#ad" or "paid partnership with PYQ Vault" on every video, their own account, no promised marks; TDS on commission is for the CA.
 
+### Score calculator booklet codes (migration 0324, 2026-12-06)
+
+The RIMC calculator (`/score-calculator/rimc`) marks GK booklet code D; a student with another code signs in and sends photos of the GK question pages. Each upload emails the superadmins ("Booklet code B photos ..."). To add the code, in a Claude session from the main checkout:
+
+1. `npm run score:booklet-map -- --calculator=rimc --code=B --download=<scratchpad dir>` saves the photos.
+2. Read each question's WORDS and find it in code D (`scripts/milschool/data/rimc-2026-dec-gk.merged.json`); write `{ "ref": [d1, ..., d75] }` where code B's question i+1 is code D question ref[i]. A page the photos miss means asking for another upload, never a guess.
+3. `npm run score:booklet-map -- --calculator=rimc --code=B --order=<file.json>` (dry run), then `--apply`: saves the order (the database refuses one that skips or repeats a question), deletes the photos, marks the uploads mapped and emails each student. The page offers the code within 5 minutes.
+4. Delete the downloaded photos from the scratchpad.
+
 ### Exam rooms (migration 0289, 2026-11-25)
 
 - **Students and staff see them as "Exam circles"** (renamed 2026-11-26). Addresses, tables and code still say rooms: `/dashboard/rooms`, `exam_room_*`, `npm run rooms:daily`.

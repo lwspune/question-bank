@@ -91,8 +91,9 @@ export type RimcInput = { code: string; gk: (GkLabel | null)[]; maths: RowCheck[
 export type RawRimcInput = { code: string; gk: string; maths: string; english: string };
 
 export function parseRimcInput(paper: RimcPaperDef, raw: RawRimcInput): { ok: true; value: RimcInput } | { ok: false; error: string } {
-  if (!RIMC_SITTING.liveCodes.includes(raw.code)) {
-    return { ok: false, error: `We can mark GK booklet code ${RIMC_SITTING.liveCodes.join(", ")} for now.` };
+  // Any code the booklet prints; whether its order is known is the route's check.
+  if (!RIMC_SITTING.allCodes.includes(raw.code)) {
+    return { ok: false, error: `The GK booklet code is one of ${RIMC_SITTING.allCodes.join(", ")}.` };
   }
   if (!new RegExp(`^[ABCD-]{${RIMC_PAPERS.gk.questions}}$`).test(raw.gk)) {
     return { ok: false, error: `Send all ${RIMC_PAPERS.gk.questions} GK answers as A, B, C, D or blank.` };

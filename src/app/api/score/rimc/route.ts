@@ -25,8 +25,9 @@ import { getSessionUser } from "@/lib/auth";
 import { getClientIp } from "@/lib/http";
 import { checkAndIncrement } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { RIMC_SITTING, markRimc, parseRimcInput } from "@/lib/scoreCalc/rimc";
+import { RIMC_PAPERS, RIMC_SITTING, isBookletOrder, markRimc, parseRimcInput, toReferenceOrder } from "@/lib/scoreCalc/rimc";
 import { getRimcPaper } from "@/lib/scoreCalc/rimcServer";
+import { getBookletOrders } from "@/lib/scoreCalc/bookletUploadsServer";
 import { markChecked, readStanding } from "@/lib/scoreCalc/standingServer";
 
 const CALCULATOR = "rimc";
@@ -66,6 +67,22 @@ export async function POST(request: NextRequest) {
   }
   const parsed = parseRimcInput(paper, body.data);
   if (!parsed.ok) return fail(400, parsed.error);
+
+  // Another booklet code: its answers go into code D's order first (0324).
+  let ref: number[] | null = null;
+  if (!RIMC_SITTING.liveCodes.includes(body.data.code)) {
+    try {
+      ref = (await getBookletOrders("rimc"))[body.data.code] ?? null;
+    } catch (e) {
+      console.error("[score/rimc] booklet orders read failed", e);
+    }
+    if (!ref || !isBookletOrder(ref, RIMC_PAPERS.gk.questions)) {
+      return fail(400, `We cannot mark GK booklet code ${body.data.code} yet. Check your Maths and English, and send us your GK photos.`);
+    }
+    const inD = parseRimcInput(paper, { ...body.data, gk: toReferenceOrder(body.data.gk, ref) });
+    if (!inD.ok) return fail(400, inD.error);
+    parsed.value.gk = inD.value.gk;
+  }
   const marked = markRimc(paper, parsed.value);
   if (!marked.ok) {
     console.error(`[score/rimc] marking refused: ${marked.error}`);
@@ -121,6 +138,8 @@ export async function POST(request: NextRequest) {
     gkBlank: marked.gkBlank,
     gkGrace: marked.gkGrace,
     gkQuestions: paper.gkViews.filter((q) => showGk.has(q.number)),
+    // Code D numbers above; the page shows each by the student's own booklet number.
+    codeRef: ref,
     writtenReview,
     signedIn: userId !== null,
     standing,

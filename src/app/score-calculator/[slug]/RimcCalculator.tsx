@@ -22,6 +22,7 @@ import { trackFunnel } from "@/lib/analytics/trackFunnel";
 import {
   RIMC_PAPERS,
   RIMC_SITTING,
+  codeNumberOf,
   prettyAnswer,
   rimcShareText,
   type BandCheck,
@@ -34,6 +35,7 @@ import { RIMC_2026_DEC_ENGLISH, RIMC_2026_DEC_MATHS } from "@/lib/scoreCalc/rimc
 import type { RimcGkView, RimcWrittenView } from "@/lib/scoreCalc/rimcServer";
 import type { Standing } from "@/lib/scoreCalc/standing";
 import OthersScored from "./OthersScored";
+import BookletUpload from "./BookletUpload";
 
 const CALC = "rimc";
 const PAGE = `/score-calculator/${CALC}`;
@@ -61,6 +63,8 @@ type Result = {
   signedIn: boolean;
   standing: Standing | null;
   answers: Saved;
+  /** The student's code order onto code D (null = code D). */
+  codeRef: number[] | null;
 };
 
 const blank = (n: number) => "-".repeat(n);
@@ -70,7 +74,7 @@ function setAt(s: string, i: number, c: string) {
   return s.slice(0, i) + c + s.slice(i + 1);
 }
 
-export default function RimcCalculator({ practiceHref }: { practiceHref: string }) {
+export default function RimcCalculator({ practiceHref, markedCodes }: { practiceHref: string; markedCodes: readonly string[] }) {
   const [saved, setSaved] = useState<Saved>(fresh);
   const [tab, setTab] = useState<Tab>("gk");
   const [group, setGroup] = useState(0);
@@ -106,13 +110,13 @@ export default function RimcCalculator({ practiceHref }: { practiceHref: string 
     }
   }
 
-  const live = saved.code !== null && RIMC_SITTING.liveCodes.includes(saved.code);
+  const live = saved.code !== null && markedCodes.includes(saved.code);
   const gkAnswered = [...saved.gk].filter((c) => c !== "-").length;
   const mathsChecked = [...saved.maths].filter((c) => c !== "-").length;
   const englishChecked = [...saved.english].filter((c) => c !== "-").length;
 
   async function check(s: Saved = saved) {
-    if (!s.code || !RIMC_SITTING.liveCodes.includes(s.code)) return;
+    if (!s.code || !markedCodes.includes(s.code)) return;
     setBusy(true);
     setError(null);
     try {
@@ -129,7 +133,7 @@ export default function RimcCalculator({ practiceHref }: { practiceHref: string 
         trackFunnel("score_calc_check", { calc: CALC, outcome: "error" });
         return;
       }
-      setResult({ ...data, signedIn: data.signedIn === true, standing: data.standing ?? null, answers: s });
+      setResult({ ...data, signedIn: data.signedIn === true, standing: data.standing ?? null, codeRef: data.codeRef ?? null, answers: s });
       toast.success("Your score is ready.");
       trackFunnel("score_calc_check", { calc: CALC, outcome: "scored" });
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -179,6 +183,7 @@ export default function RimcCalculator({ practiceHref }: { practiceHref: string 
               key={c}
               type="button"
               role="radio"
+              aria-label={`Booklet code ${c}`}
               aria-checked={saved.code === c}
               onClick={() => save({ ...saved, code: c })}
               className={`h-12 rounded-lg text-lg font-bold ${FOCUS} ${saved.code === c ? ON : OFF}`}
@@ -188,10 +193,13 @@ export default function RimcCalculator({ practiceHref }: { practiceHref: string 
           ))}
         </div>
         {saved.code !== null && !live && (
-          <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
-            We do not have the question order of code {saved.code} yet, so we cannot mark its GK answers. You can still
-            check your Maths and English below; GK for code {saved.code} is coming.
-          </p>
+          <>
+            <p className="mt-3 text-sm font-semibold">We don&rsquo;t have code {saved.code} yet</p>
+            <BookletUpload calculator="rimc" code={saved.code} page={PAGE} pages="pages 2 to 14" />
+            <p className="mt-2 text-xs text-muted-foreground">
+              Meanwhile you can check your Maths and English below; they stay saved on this phone.
+            </p>
+          </>
         )}
       </section>
 
@@ -465,9 +473,11 @@ function ResultView({
             {result.gkBlank.length > 0 && <span className="font-normal text-muted-foreground">, {result.gkBlank.length} left blank</span>}
           </h2>
           {toReview.map((n) => {
+            // n is a code D number; the student's answers and booklet are in their own code's order.
             const q = gkById.get(n);
-            const given = result.answers.gk[n - 1];
-            return q ? <GkReview key={n} q={q} given={given === "-" ? null : (given as GkLabel)} /> : null;
+            const own = codeNumberOf(n, result.codeRef);
+            const given = result.answers.gk[own - 1];
+            return q ? <GkReview key={n} q={q} own={own} given={given === "-" ? null : (given as GkLabel)} /> : null;
           })}
         </div>
       )}
@@ -494,12 +504,12 @@ function ResultView({
 
 const OPTION_NUMBER: Record<string, string> = { A: "(1)", B: "(2)", C: "(3)", D: "(4)" };
 
-function GkReview({ q, given }: { q: RimcGkView; given: GkLabel | null }) {
+function GkReview({ q, own, given }: { q: RimcGkView; own: number; given: GkLabel | null }) {
   return (
     <details className="group rounded-xl border bg-card">
       <summary className={`flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl p-4 ${FOCUS}`}>
         <span className="flex flex-col">
-          <span className="text-sm font-semibold">GK Q{q.number}</span>
+          <span className="text-sm font-semibold">GK Q{own}</span>
           <span className="mt-0.5 text-xs text-muted-foreground">
             {given ? `You: ${OPTION_NUMBER[given]} · Answer: ${q.answer ? OPTION_NUMBER[q.answer] : "?"}` : `Left blank · Answer: ${q.answer ? OPTION_NUMBER[q.answer] : "?"}`}
           </span>

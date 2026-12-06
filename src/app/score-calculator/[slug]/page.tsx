@@ -27,6 +27,8 @@ import { HB_SITTING, keyName } from "@/lib/scoreCalc/homiBhabha";
 import JeeCalculator from "./JeeCalculator";
 import HomiBhabhaCalculator from "./HomiBhabhaCalculator";
 import RimcCalculator from "./RimcCalculator";
+import { RIMC_SITTING } from "@/lib/scoreCalc/rimc";
+import { getBookletOrders } from "@/lib/scoreCalc/bookletUploadsServer";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -122,7 +124,7 @@ const RIMC_QUESTIONS: Faq[] = [
   },
   {
     q: "My GK booklet code is not D. What now?",
-    a: "Each code can print the questions in a different order, and we have only code D's order so far. You can check your Maths and English now; GK for your code is coming.",
+    a: "Each code can print the questions in a different order, and we started with code D. Pick your code: if we do not have it yet, sign in and send us photos of your GK question pages (never the cover), and we will email you when your code can be marked, usually within a day. The photos are deleted once the code is added.",
   },
   {
     q: "What are the pass marks?",
@@ -141,6 +143,13 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
   if (!calc || !calc.live || !copy) notFound();
 
   if (slug === "rimc") {
+    // Codes we can mark: code D, plus any whose order a student's photos gave us (0324).
+    let markedCodes: string[] = [...RIMC_SITTING.liveCodes];
+    try {
+      markedCodes = [...markedCodes, ...Object.keys(await getBookletOrders("rimc"))];
+    } catch (e) {
+      console.error("[score-calculator] booklet orders read failed", e);
+    }
     return (
       <>
         <AppHeader />
@@ -156,7 +165,7 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
           </header>
 
           <div className="mt-6">
-            <RimcCalculator practiceHref={calc.practiceHref} />
+            <RimcCalculator practiceHref={calc.practiceHref} markedCodes={markedCodes} />
           </div>
 
           <FaqList items={RIMC_QUESTIONS} />

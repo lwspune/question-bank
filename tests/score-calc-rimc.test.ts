@@ -158,7 +158,8 @@ describe("RIMC score calculator marking", () => {
     expect(parseRimcInput(paper, { ...base, maths: "G" + dash(29) }).ok).toBe(false); // bands only on writing tasks
     expect(parseRimcInput(paper, { ...base, english: englishCodes("G", "-") }).ok).toBe(false);
     expect(parseRimcInput(paper, { ...base, english: englishCodes("-", "P") }).ok).toBe(false); // no "partly" on a writing task
-    expect(parseRimcInput(paper, { ...base, code: "A" }).ok).toBe(false); // a code we cannot mark yet
+    expect(parseRimcInput(paper, { ...base, code: "E" }).ok).toBe(false); // a code the booklet does not print
+    expect(parseRimcInput(paper, { ...base, code: "A" }).ok).toBe(true); // the route checks its order is stored
   });
 
   it("shows powers in a final answer as superscripts", () => {

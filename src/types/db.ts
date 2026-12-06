@@ -5339,6 +5339,77 @@ export type Database = {
         }
         Relationships: []
       }
+      score_booklet_orders: {
+        Row: {
+          calculator: string
+          code: string
+          created_at: string
+          ref_numbers: number[]
+          sitting: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculator: string
+          code: string
+          created_at?: string
+          ref_numbers: number[]
+          sitting: string
+        }
+        Update: {
+          calculator?: string
+          code?: string
+          created_at?: string
+          ref_numbers?: number[]
+          sitting?: string
+        }
+        Relationships: []
+      }
+      score_booklet_uploads: {
+        Row: {
+          calculator: string
+          code: string
+          created_at: string
+          file_count: number
+          id: string
+          mapped_at: string | null
+          notified_at: string | null
+          photos_deleted_at: string | null
+          sitting: string
+          status: string
+          submitted_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculator: string
+          code: string
+          created_at?: string
+          file_count: number
+          id?: string
+          mapped_at?: string | null
+          notified_at?: string | null
+          photos_deleted_at?: string | null
+          sitting: string
+          status?: string
+          submitted_at?: string | null
+          user_id: string
+        }
+        Update: {
+          calculator?: string
+          code?: string
+          created_at?: string
+          file_count?: number
+          id?: string
+          mapped_at?: string | null
+          notified_at?: string | null
+          photos_deleted_at?: string | null
+          sitting?: string
+          status?: string
+          submitted_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       score_checks: {
         Row: {
           calculator: string
@@ -7357,6 +7428,7 @@ export type Database = {
         Args: { p_groups?: Json; p_items: Json; p_plan_id: string }
         Returns: number
       }
+      is_full_order: { Args: { a: number[] }; Returns: boolean }
       learn_check_answer: {
         Args: { p_item: string; p_key: string }
         Returns: Json
