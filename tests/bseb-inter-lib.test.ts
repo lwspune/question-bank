@@ -58,8 +58,15 @@ const paper = (questions: BiQuestion[], over: Partial<BiPaper> = {}): BiPaper =>
 });
 
 describe("config", () => {
-  it("lists the eight papers with their source file, one set each", () => {
+  it("lists the fifteen papers with their source file, one set each", () => {
     expect(Object.keys(PAPERS).sort()).toEqual([
+      "2022-117-I",
+      "2023-118-F",
+      "2023-121-E",
+      "2024-117-A",
+      "2024-118-D",
+      "2024-119-F",
+      "2024-121-D",
       "2025-117-D",
       "2025-118-D",
       "2025-119-F",

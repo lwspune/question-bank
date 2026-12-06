@@ -162,7 +162,7 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Source.** BSEB posts no past papers: scans of the board's print hosted by selfstudys.com, one set per paper, 2025 and 2026 (February), Physics, Chemistry, Mathematics, Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/bseb-inter/README.md`.
 
-**Outcome.** 851 rows PUBLIC, 8 papers on /question-papers (619 MCQ, 232 written), no figures. No key is open, so every MCQ is solved here; a reader's pen ticks are a second reading only: 166 of 326 disagreed and our answer stood every time (Maths 2025: 39 of 56 ticks wrong). 8 questions defective as printed are grace with a note.
+**Outcome.** 851 rows PUBLIC, 8 papers on /question-papers (619 MCQ, 232 written), no figures. No key is open, so every MCQ is solved here; a reader's pen ticks are a second reading only: 166 of 326 disagreed and our answer stood every time (Maths 2025: 39 of 56 ticks wrong). 8 questions defective as printed are grace with a note. **Round 2 (2026-12-06):** 2024 all four subjects, 2023 Chemistry and Maths, 2022 Physics (no board-print scan of 2023 Physics or Biology exists): 745 new rows, 15 papers in all, 1,596 rows. Ticks: 90 of 231 disagreed, our answer stood each time. 5 more grace.
 
 **Traps.** (1) Numbering restarts in Section B, so refs carry the section (A1, B1). (2) 2026 Biology Set A and 2025 Maths Set A were rejected (a retyped transcription; a scan that stops at Q100). (3) BSEB examines old-NCERT chapters and, in 2025 Biology, Class 11 topics: `EXTRA_CHAPTERS`.
 

@@ -1,0 +1,2499 @@
+{
+  "paper": "117-I",
+  "year": 2022,
+  "subject": "physics",
+  "pages": "scan page n = printed page n; p3-p27 Section A Q1-70; p27-p32 Section B Q1-26",
+  "questions": [
+    {
+      "ref": "A1",
+      "questionNumber": "1",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Power in AC Circuits and the Power Factor",
+      "difficulty": "EASY",
+      "stem": "The expression for real average power in an alternating current circuit is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P_{av} = E_{rms}\\cos\\phi\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P_{av} = I_{rms}\\cos\\phi\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P_{av} = E_{rms}I_{rms}\\sin\\phi\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P_{av} = E_{rms}I_{rms}\\cos\\phi\\)"
+        }
+      ],
+      "solution": "Averaging \\(P = EI\\) over a cycle, with the current lagging or leading the emf by \\(\\phi\\), gives \\(P_{av} = E_{rms}I_{rms}\\cos\\phi\\), where \\(\\cos\\phi\\) is the power factor.",
+      "answer": "D"
+    },
+    {
+      "ref": "A2",
+      "questionNumber": "2",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Power in AC Circuits and the Power Factor",
+      "difficulty": "EASY",
+      "stem": "Power factor is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{R}{Z}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{Z}{R}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(R \\cdot Z\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(W \\cdot L\\)"
+        }
+      ],
+      "solution": "From the impedance triangle of an LCR circuit, \\(\\cos\\phi = \\frac{R}{Z}\\), where \\(Z = \\sqrt{R^{2} + (X_L - X_C)^{2}}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A3",
+      "questionNumber": "3",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "EASY",
+      "stem": "Phase difference in (\\(L\\)-\\(R\\)) circuit is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sin^{-1}\\left(\\frac{\\omega L}{R}\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\cos^{-1}\\left(\\frac{\\omega L}{R}\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\tan^{-1}\\left(\\frac{\\omega L}{R}\\right)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\tan^{-1}\\left(\\frac{R}{\\omega L}\\right)\\)"
+        }
+      ],
+      "solution": "In an L-R circuit the voltage across \\(L\\) (\\(IX_L\\)) leads the current by \\(90^\\circ\\) and that across \\(R\\) (\\(IR\\)) is in phase with it. So \\(\\tan\\phi = \\frac{X_L}{R} = \\frac{\\omega L}{R}\\), i.e. \\(\\phi = \\tan^{-1}\\left(\\frac{\\omega L}{R}\\right)\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A4",
+      "questionNumber": "4",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "Transformation ratio in transformer is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{V_S}{V_P}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{V_P}{V_S}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{V_S \\cdot V_P}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{I_S \\cdot I_P}\\)"
+        }
+      ],
+      "solution": "The transformation ratio is \\(K = \\frac{N_S}{N_P} = \\frac{V_S}{V_P}\\), the ratio of the secondary voltage to the primary voltage. \\(K > 1\\) for a step-up and \\(K < 1\\) for a step-down transformer.",
+      "answer": "A"
+    },
+    {
+      "ref": "A5",
+      "questionNumber": "5",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "Dimensional formula of R.C. is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(M^{0}L^{0}T^{-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(M^{0}L^{0}T^{-2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(M^{0}L^{0}T^{0}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(M^{0}L^{0}T\\)"
+        }
+      ],
+      "solution": "\\(RC\\) is the time constant of an R-C circuit: \\(R = \\frac{V}{I}\\) and \\(C = \\frac{Q}{V}\\), so \\(RC = \\frac{Q}{I}\\) = time. Its dimensional formula is \\([M^{0}L^{0}T]\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A6",
+      "questionNumber": "6",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "EASY",
+      "stem": "S.I. unit of pole strength is",
+      "options": [
+        {
+          "label": "A",
+          "text": "A m\\(^{-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "A m\\(^{-2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "A m"
+        },
+        {
+          "label": "D",
+          "text": "F m"
+        }
+      ],
+      "solution": "Magnetic moment \\(M = m \\times 2l\\) has unit A m\\(^{2}\\), so pole strength \\(m = \\frac{M}{2l}\\) has unit A m (ampere-metre).",
+      "answer": "C"
+    },
+    {
+      "ref": "A7",
+      "questionNumber": "7",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "Work done in the deflection of a magnet in a uniform magnetic field is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(W = MB(1 - \\sin\\theta)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(W = MB\\sin\\theta\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(W = MB(1 - \\cos\\theta)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(W = MB\\cos\\theta\\)"
+        }
+      ],
+      "solution": "The torque on the magnet is \\(MB\\sin\\theta\\). Work done in turning it from \\(0\\) to \\(\\theta\\) is \\(W = \\int_0^{\\theta} MB\\sin\\theta\\,d\\theta = MB(1 - \\cos\\theta)\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A8",
+      "questionNumber": "8",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Mass-Energy and Nuclear Binding Energy",
+      "difficulty": "EASY",
+      "stem": "Which of the following relations is correct for mass and energy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(m = E\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(m^{2} = E\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(mc^{2} = E\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(m = \\frac{\\sqrt{E}}{2}\\)"
+        }
+      ],
+      "solution": "Einstein's mass-energy equivalence: a mass \\(m\\) is equivalent to energy \\(E = mc^{2}\\), where \\(c\\) is the speed of light.",
+      "answer": "C"
+    },
+    {
+      "ref": "A9",
+      "questionNumber": "9",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "EASY",
+      "stem": "Binary number of decimal number \\((8)_{10}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\((1000)_2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((1001)_2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\((111)_2\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((110)_2\\)"
+        }
+      ],
+      "solution": "\\(8 = 1 \\times 2^{3} + 0 \\times 2^{2} + 0 \\times 2^{1} + 0 \\times 2^{0}\\), so \\((8)_{10} = (1000)_2\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A10",
+      "questionNumber": "10",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "EASY",
+      "stem": "Symbol of NAND gate is",
+      "options": [
+        {
+          "label": "A",
+          "text": "Figure (a)"
+        },
+        {
+          "label": "B",
+          "text": "Figure (b)"
+        },
+        {
+          "label": "C",
+          "text": "Figure (c)"
+        },
+        {
+          "label": "D",
+          "text": "Figure (d)"
+        }
+      ],
+      "figure": {
+        "page": 6,
+        "region": [
+          0.05,
+          0.665,
+          0.97,
+          0.733
+        ]
+      },
+      "solution": "The NAND gate is an AND gate followed by a NOT gate, so its symbol is the AND symbol (flat back, round front) with a small circle (bubble) at the output: figure (d). Figure (a) is AND, (b) is OR and (c) is NOT.",
+      "answer": "D"
+    },
+    {
+      "ref": "A11",
+      "questionNumber": "11",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "The relation between half-life time \\(T_{1/2}\\) and decay constant is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(T_{1/2} = 0.693/\\lambda\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(T_{1/2} = \\frac{\\lambda}{0.693}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(T_{1/2} = 0.693\\lambda\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(T_{1/2} = 0.693\\lambda^{2}\\)"
+        }
+      ],
+      "solution": "Putting \\(N = \\frac{N_0}{2}\\) in \\(N = N_0e^{-\\lambda t}\\) gives \\(e^{\\lambda T_{1/2}} = 2\\), so \\(T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A12",
+      "questionNumber": "12",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for \\(\\alpha\\)-particle?",
+      "options": [
+        {
+          "label": "A",
+          "text": "electron"
+        },
+        {
+          "label": "B",
+          "text": "electromagnetic radiation"
+        },
+        {
+          "label": "C",
+          "text": "helium nucleus"
+        },
+        {
+          "label": "D",
+          "text": "hydrogen nucleus"
+        }
+      ],
+      "solution": "An alpha particle is a helium nucleus, \\({}_{2}^{4}\\text{He}\\): two protons and two neutrons, charge \\(+2e\\). A beta particle is an electron, and gamma rays are electromagnetic radiation.",
+      "answer": "C"
+    },
+    {
+      "ref": "A13",
+      "questionNumber": "13",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "Which of the following equations is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\({}_{92}^{238}\\text{U} \\rightarrow {}_{90}^{234}\\text{U} + {}_{2}^{4}\\text{He}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\({}_{92}^{238}\\text{U} \\rightarrow {}_{90}^{234}\\text{Th} + {}_{2}^{4}\\text{He}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\({}_{92}^{238}\\text{U} \\rightarrow {}_{90}^{239}\\text{Th} + {}_{2}^{4}\\text{He}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\({}_{92}^{238}\\text{U} \\rightarrow {}_{90}^{242}\\text{Th} + {}_{2}^{4}\\text{He}\\)"
+        }
+      ],
+      "solution": "In alpha decay the mass number falls by 4 and the atomic number by 2: \\(238 - 4 = 234\\) and \\(92 - 2 = 90\\). Element 90 is thorium, so \\({}_{92}^{238}\\text{U} \\rightarrow {}_{90}^{234}\\text{Th} + {}_{2}^{4}\\text{He}\\). (A) has the wrong element for \\(Z = 90\\); (C) and (D) do not conserve mass number.",
+      "answer": "B"
+    },
+    {
+      "ref": "A14",
+      "questionNumber": "14",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+      "difficulty": "EASY",
+      "stem": "Which of the following is the correct vector form of the equation of Biot-Savart law?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l} \\times \\hat{r})}{r^{2}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l})}{r^{2}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l} \\times \\hat{r})}{r^{3}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\cdot\\frac{I\\hat{r}}{r^{2}}\\)"
+        }
+      ],
+      "solution": "The Biot-Savart law gives the field of a current element as \\(d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l} \\times \\hat{r}}{r^{2}}\\) (equivalently \\(\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l} \\times \\vec{r}}{r^{3}}\\) with the vector \\(\\vec{r}\\), not the unit vector).",
+      "answer": "A"
+    },
+    {
+      "ref": "A15",
+      "questionNumber": "15",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Field and Field Lines",
+      "difficulty": "EASY",
+      "stem": "Intensity of electric field at a point is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(E = Fq\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(E = F/q\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(E = \\frac{1}{2}Fq\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(E = q/F\\)"
+        }
+      ],
+      "solution": "Electric field intensity is the force per unit positive test charge, \\(E = \\frac{F}{q}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A16",
+      "questionNumber": "16",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Charge and its Basic Properties",
+      "difficulty": "EASY",
+      "stem": "Surface density of charge is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sigma = \\frac{Q}{A}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sigma = \\frac{Q}{l}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sigma = \\frac{Q}{V}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sigma = Q \\cdot A\\)"
+        }
+      ],
+      "solution": "Surface charge density is charge per unit area, \\(\\sigma = \\frac{Q}{A}\\) (C m\\(^{-2}\\)). \\(\\frac{Q}{l}\\) is linear and \\(\\frac{Q}{V}\\) volume charge density.",
+      "answer": "A"
+    },
+    {
+      "ref": "A17",
+      "questionNumber": "17",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "MODERATE",
+      "stem": "Capacity of spherical condenser is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(C = 4\\pi\\varepsilon_0\\left(\\frac{rR}{r - R}\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(C = 4\\pi\\varepsilon_0\\left(\\frac{rR}{r + R}\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(C = 4\\pi\\varepsilon_0\\left(\\frac{r^{2}R}{r - R}\\right)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(C = 4\\pi\\varepsilon_0\\left(\\frac{rR^{2}}{r - R}\\right)\\)"
+        }
+      ],
+      "solution": "For two concentric spheres of radii \\(R\\) (inner, charge \\(+Q\\)) and \\(r\\) (outer, charge \\(-Q\\)), the potential difference is \\(V = \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R} - \\frac{1}{r}\\right) = \\frac{Q}{4\\pi\\varepsilon_0}\\cdot\\frac{r - R}{rR}\\). So \\(C = \\frac{Q}{V} = 4\\pi\\varepsilon_0\\frac{rR}{r - R}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A18",
+      "questionNumber": "18",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "\\({}_{1}\\mu_{2}\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\mu_2}{\\mu_1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\mu_1}{\\mu_2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mu_2 \\cdot \\mu_1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{\\mu_1\\mu_2}\\)"
+        }
+      ],
+      "solution": "\\({}_{1}\\mu_{2}\\) is the refractive index of medium 2 with respect to medium 1: \\({}_{1}\\mu_{2} = \\frac{v_1}{v_2} = \\frac{c/v_2}{c/v_1} = \\frac{\\mu_2}{\\mu_1}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A19",
+      "questionNumber": "19",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "Image formed on retina is",
+      "options": [
+        {
+          "label": "A",
+          "text": "real and erect"
+        },
+        {
+          "label": "B",
+          "text": "real and inverted"
+        },
+        {
+          "label": "C",
+          "text": "virtual and erect"
+        },
+        {
+          "label": "D",
+          "text": "virtual and inverted"
+        }
+      ],
+      "solution": "The converging eye lens forms a real and inverted image of the object on the retina.",
+      "answer": "B"
+    },
+    {
+      "ref": "A20",
+      "questionNumber": "20",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "MODERATE",
+      "stem": "The magnification power of Astronomical Telescope is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{f_o}{f_e}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(-\\frac{f_o}{f_e}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(-\\frac{f_e}{f_o}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{f_e}{f_o}\\)"
+        }
+      ],
+      "solution": "In normal adjustment the magnifying power of an astronomical telescope is \\(m = -\\frac{f_o}{f_e}\\): its size is the ratio of the focal lengths of the objective and the eyepiece, and the negative sign shows that the final image is inverted.",
+      "answer": "B"
+    },
+    {
+      "ref": "A21",
+      "questionNumber": "21",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "Which of the following is the cause of formation of rainbow?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Scattering"
+        },
+        {
+          "label": "B",
+          "text": "Diffraction"
+        },
+        {
+          "label": "C",
+          "text": "Dispersion"
+        },
+        {
+          "label": "D",
+          "text": "Refraction"
+        }
+      ],
+      "solution": "Sunlight entering raindrops is split into its colours because each colour refracts by a different amount (dispersion), then is reflected inside the drop and comes out. This separation of colours forms the rainbow.",
+      "answer": "C"
+    },
+    {
+      "ref": "A22",
+      "questionNumber": "22",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Spectrum",
+      "difficulty": "EASY",
+      "stem": "Which of the following is not electromagnetic wave?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Light waves"
+        },
+        {
+          "label": "B",
+          "text": "\\(X\\)-rays"
+        },
+        {
+          "label": "C",
+          "text": "Sound waves"
+        },
+        {
+          "label": "D",
+          "text": "Infrared rays"
+        }
+      ],
+      "solution": "Light, X-rays and infrared rays are electromagnetic waves. Sound is a mechanical (longitudinal) wave that needs a medium.",
+      "answer": "C"
+    },
+    {
+      "ref": "A23",
+      "questionNumber": "23",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "MODERATE",
+      "stem": "Critical angle for transparent medium diamond is",
+      "options": [
+        {
+          "label": "A",
+          "text": "48.75\\(^\\circ\\)"
+        },
+        {
+          "label": "B",
+          "text": "41.14\\(^\\circ\\)"
+        },
+        {
+          "label": "C",
+          "text": "37.31\\(^\\circ\\)"
+        },
+        {
+          "label": "D",
+          "text": "24.41\\(^\\circ\\)"
+        }
+      ],
+      "solution": "For diamond \\(\\mu \\approx 2.42\\), so \\(\\sin C = \\frac{1}{\\mu} = \\frac{1}{2.42} \\approx 0.413\\), giving \\(C \\approx 24.4^\\circ\\). This small critical angle is why diamonds sparkle.",
+      "answer": "D"
+    },
+    {
+      "ref": "A24",
+      "questionNumber": "24",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "stem": "Energy of photon is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(h\\nu\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{h}{\\nu}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{h\\nu}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{\\frac{h}{\\nu}}\\)"
+        }
+      ],
+      "solution": "A photon of frequency \\(\\nu\\) carries energy \\(E = h\\nu\\), where \\(h\\) is Planck's constant.",
+      "answer": "A"
+    },
+    {
+      "ref": "A25",
+      "questionNumber": "25",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetisation and Magnetic Intensity",
+      "difficulty": "EASY",
+      "stem": "Intensity of a magnetising field (\\(H\\)) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{B_0}{\\mu_0}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\mu_0}{B_0}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(B_0\\mu_0\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{B_0\\mu_0}\\)"
+        }
+      ],
+      "solution": "The magnetic intensity is defined by \\(B_0 = \\mu_0H\\), so \\(H = \\frac{B_0}{\\mu_0}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A26",
+      "questionNumber": "26",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for step-up transformer?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(V_s < V_p\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(V_s > V_p\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(V_s = V_p\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(V_s \\ll V_p\\)"
+        }
+      ],
+      "solution": "A step-up transformer has more turns in the secondary (\\(N_s > N_p\\)), and \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p}\\), so the output voltage is greater: \\(V_s > V_p\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A27",
+      "questionNumber": "27",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "EASY",
+      "stem": "Inductive reactance for direct current is",
+      "options": [
+        {
+          "label": "A",
+          "text": "zero"
+        },
+        {
+          "label": "B",
+          "text": "infinity"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\omega L\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{\\omega L}\\)"
+        }
+      ],
+      "solution": "Inductive reactance is \\(X_L = \\omega L = 2\\pi fL\\). For direct current \\(f = 0\\), so \\(X_L = 0\\): an ideal inductor offers no opposition to steady DC.",
+      "answer": "A"
+    },
+    {
+      "ref": "A28",
+      "questionNumber": "28",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Torque on a Current Loop and Magnetic Dipole",
+      "difficulty": "EASY",
+      "stem": "Electromagnetic moment of current carrying coil is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(NI\\vec{A}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{N\\vec{A}}{I}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{N}{I\\vec{A}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{I\\vec{A}}{N}\\)"
+        }
+      ],
+      "solution": "A coil of \\(N\\) turns, each of area \\(A\\), carrying current \\(I\\) has magnetic moment \\(\\vec{m} = NI\\vec{A}\\), directed along the normal to the coil by the right-hand rule.",
+      "answer": "A"
+    },
+    {
+      "ref": "A29",
+      "questionNumber": "29",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Field and Field Lines",
+      "difficulty": "EASY",
+      "stem": "The S.I. unit of electric intensity is",
+      "options": [
+        {
+          "label": "A",
+          "text": "NC"
+        },
+        {
+          "label": "B",
+          "text": "N/C"
+        },
+        {
+          "label": "C",
+          "text": "N.C\\(^{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "N/C\\(^{2}\\)"
+        }
+      ],
+      "solution": "Electric intensity is force per unit charge, \\(E = \\frac{F}{q}\\), so its unit is newton per coulomb (N/C).",
+      "answer": "B"
+    },
+    {
+      "ref": "A30",
+      "questionNumber": "30",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for current density?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(J = I \\cdot A\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(J = \\frac{I}{A}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(J = \\frac{A}{I}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(J = I^{2}A\\)"
+        }
+      ],
+      "solution": "Current density is the current per unit area of cross-section normal to the current, \\(J = \\frac{I}{A}\\) (A m\\(^{-2}\\)).",
+      "answer": "B"
+    },
+    {
+      "ref": "A31",
+      "questionNumber": "31",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for mobility?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mu = \\frac{V_d}{E}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mu = \\frac{E}{V_d}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mu = V_d \\cdot E\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mu = E^{2} \\cdot V_d\\)"
+        }
+      ],
+      "solution": "Mobility is the drift velocity acquired per unit electric field, \\(\\mu = \\frac{v_d}{E}\\) (m\\(^{2}\\) V\\(^{-1}\\) s\\(^{-1}\\)).",
+      "answer": "A"
+    },
+    {
+      "ref": "A32",
+      "questionNumber": "32",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Electrical Energy and Power",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 watt = 1 J s\\(^{-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "1 watt = 1 V s\\(^{-1}\\)"
+        },
+        {
+          "label": "C",
+          "text": "1 watt = 1 s V\\(^{-1}\\)"
+        },
+        {
+          "label": "D",
+          "text": "1 watt = 1 F s\\(^{-1}\\)"
+        }
+      ],
+      "solution": "Power is the rate of doing work, \\(P = \\frac{W}{t}\\), so 1 watt = 1 joule per second = 1 J s\\(^{-1}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A33",
+      "questionNumber": "33",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "Colour code of carbon resistance for blue colour is",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "5"
+        },
+        {
+          "label": "D",
+          "text": "6"
+        }
+      ],
+      "solution": "In the colour code (Black 0, Brown 1, Red 2, Orange 3, Yellow 4, Green 5, Blue 6, Violet 7, Grey 8, White 9), blue stands for 6.",
+      "answer": "D"
+    },
+    {
+      "ref": "A34",
+      "questionNumber": "34",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Electric Current and Ohm's Law",
+      "difficulty": "EASY",
+      "stem": "Ampere-hour is the unit of",
+      "options": [
+        {
+          "label": "A",
+          "text": "power"
+        },
+        {
+          "label": "B",
+          "text": "charge"
+        },
+        {
+          "label": "C",
+          "text": "energy"
+        },
+        {
+          "label": "D",
+          "text": "potential difference"
+        }
+      ],
+      "solution": "Charge \\(= \\) current \\(\\times\\) time, so ampere \\(\\times\\) hour is a unit of charge: 1 A h \\(= 1 \\times 3600 = 3600\\) C.",
+      "answer": "B"
+    },
+    {
+      "ref": "A35",
+      "questionNumber": "35",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for Lorentz force?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\vec{F} = q(\\vec{E} + \\vec{V} \\times \\vec{B})\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\vec{F} = q(\\vec{E} + \\vec{V})\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\vec{F} = (\\vec{E} + \\vec{V} \\times \\vec{B})\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\vec{F} = q(\\vec{E} + \\vec{B} \\times \\vec{V})\\)"
+        }
+      ],
+      "solution": "A charge \\(q\\) moving with velocity \\(\\vec{v}\\) in electric and magnetic fields feels the Lorentz force \\(\\vec{F} = q\\vec{E} + q(\\vec{v} \\times \\vec{B}) = q(\\vec{E} + \\vec{v} \\times \\vec{B})\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A36",
+      "questionNumber": "36",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "The focal length of a lens of capacity 4 dioptre is",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.25 m"
+        },
+        {
+          "label": "B",
+          "text": "0.25 cm"
+        },
+        {
+          "label": "C",
+          "text": "0.35 m"
+        },
+        {
+          "label": "D",
+          "text": "0.35 cm"
+        }
+      ],
+      "solution": "\\(f = \\frac{1}{P} = \\frac{1}{4} = 0.25\\) m (with \\(P\\) in dioptre, \\(f\\) is in metre).",
+      "answer": "A"
+    },
+    {
+      "ref": "A37",
+      "questionNumber": "37",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "MODERATE",
+      "stem": "Which of the following is correct for dispersive power?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\omega = \\frac{\\mu_r - \\mu_v}{\\mu_y - 1}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\omega = \\frac{\\mu_y - 1}{\\mu_v - \\mu_r}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\omega = \\frac{\\mu_y - 1}{\\mu_r - \\mu_v}\\)"
+        }
+      ],
+      "solution": "Dispersive power is the ratio of the angular dispersion to the mean deviation: \\(\\omega = \\frac{\\delta_v - \\delta_r}{\\delta_y} = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}\\), where \\(\\mu_y\\) is the refractive index for the mean (yellow) colour.",
+      "answer": "A"
+    },
+    {
+      "ref": "A38",
+      "questionNumber": "38",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "HARD",
+      "stem": "If the focal length of a glass lens (\\(\\mu = \\frac{3}{2}\\)) in air is \\(f_a\\) and in water (\\(\\mu = \\frac{4}{3}\\)) is \\(f_w\\) then",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(f_w = f_a\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(f_w = 2f_a\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(f_w = 3f_a\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(f_w = 4f_a\\)"
+        }
+      ],
+      "solution": "By the lens maker's formula \\(\\frac{1}{f} \\propto (\\mu_{\\text{rel}} - 1)\\).\n\nIn air: \\(\\mu_{\\text{rel}} - 1 = \\frac{3}{2} - 1 = \\frac{1}{2}\\).\n\nIn water: \\(\\mu_{\\text{rel}} - 1 = \\frac{3/2}{4/3} - 1 = \\frac{9}{8} - 1 = \\frac{1}{8}\\).\n\nSo \\(\\frac{f_w}{f_a} = \\frac{1/2}{1/8} = 4\\), i.e. \\(f_w = 4f_a\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A39",
+      "questionNumber": "39",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "Which of the following relations is correct for intensity of scattered light (\\(I\\)) and wavelength of light (\\(\\lambda\\))?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(I \\propto \\frac{1}{\\lambda}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(I \\propto \\frac{1}{\\lambda^{2}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(I \\propto \\frac{1}{\\lambda^{3}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(I \\propto \\frac{1}{\\lambda^{4}}\\)"
+        }
+      ],
+      "solution": "By Rayleigh's law, light scattered by particles much smaller than its wavelength has intensity \\(I \\propto \\frac{1}{\\lambda^{4}}\\). That is why the sky is blue.",
+      "answer": "D"
+    },
+    {
+      "ref": "A40",
+      "questionNumber": "40",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Charge and its Basic Properties",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for charge on an electron?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e = 1.602 \\times 10^{-16}\\) C"
+        },
+        {
+          "label": "B",
+          "text": "\\(e = 1.602 \\times 10^{-17}\\) C"
+        },
+        {
+          "label": "C",
+          "text": "\\(e = 1.602 \\times 10^{-18}\\) C"
+        },
+        {
+          "label": "D",
+          "text": "\\(e = 1.602 \\times 10^{-19}\\) C"
+        }
+      ],
+      "solution": "The charge on an electron is \\(-e\\), where \\(e = 1.602 \\times 10^{-19}\\) C is the elementary charge.",
+      "answer": "D"
+    },
+    {
+      "ref": "A41",
+      "questionNumber": "41",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect and its Experimental Study",
+      "difficulty": "EASY",
+      "stem": "Which of the following is the work-function of sodium?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\phi_0 = 2.55\\) eV"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\phi_0 = 2.65\\) eV"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\phi_0 = 2.75\\) eV"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\phi_0 = 2.85\\) eV"
+        }
+      ],
+      "solution": "The work function of sodium is about 2.75 eV (the value in the NCERT table of work functions), so light of wavelength below about 450 nm can eject electrons from it.",
+      "answer": "C"
+    },
+    {
+      "ref": "A42",
+      "questionNumber": "42",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "Number of neutrons in nucleus is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(A + Z\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(A - Z\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(Z + \\frac{A}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(Z\\)"
+        }
+      ],
+      "solution": "The mass number \\(A\\) counts protons and neutrons together, and the atomic number \\(Z\\) counts protons. So the number of neutrons is \\(N = A - Z\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A43",
+      "questionNumber": "43",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for short magnet?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\((B)_{axial} = (B)_{equatorial}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((B)_{axial} = 2(B)_{equatorial}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\((B)_{equatorial} = 2(B)_{axial}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((B)_{axial} = 3(B)_{equatorial}\\)"
+        }
+      ],
+      "solution": "For a short magnet at distance \\(r\\), \\(B_{axial} = \\frac{\\mu_0}{4\\pi}\\frac{2M}{r^{3}}\\) and \\(B_{equatorial} = \\frac{\\mu_0}{4\\pi}\\frac{M}{r^{3}}\\), so \\(B_{axial} = 2B_{equatorial}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A44",
+      "questionNumber": "44",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "Expression for the time-period of a magnet oscillating in a uniform magnetic field is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(T = 2\\pi\\sqrt{\\frac{I}{B_H}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(T = 2\\pi\\sqrt{\\frac{I}{MB_H}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(T = 2\\pi\\sqrt{\\frac{MB_H}{I}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(T = 2\\pi\\sqrt{MB_H}\\)"
+        }
+      ],
+      "solution": "For a small angular displacement the restoring torque is \\(-MB_H\\theta\\), so \\(I\\frac{d^{2}\\theta}{dt^{2}} = -MB_H\\theta\\): simple harmonic motion with \\(\\omega^{2} = \\frac{MB_H}{I}\\). Hence \\(T = 2\\pi\\sqrt{\\frac{I}{MB_H}}\\), where \\(I\\) is the moment of inertia.",
+      "answer": "B"
+    },
+    {
+      "ref": "A45",
+      "questionNumber": "45",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "Which of the following relations is correct for earth's magnetic field (\\(B_H\\)) and frequency of magnetic needle (\\(n\\))?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(n^{2} \\propto B_H\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(n \\propto B_H\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(n \\propto B_H^{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(n^{2} \\propto \\frac{1}{B_H}\\)"
+        }
+      ],
+      "solution": "\\(n = \\frac{1}{T} = \\frac{1}{2\\pi}\\sqrt{\\frac{MB_H}{I}}\\), so \\(n^{2} = \\frac{MB_H}{4\\pi^{2}I}\\), i.e. \\(n^{2} \\propto B_H\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A46",
+      "questionNumber": "46",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "Which of the following is correct for tangent law?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(B = B_H\\tan\\theta\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(B = B_H^{2}\\tan\\theta\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(B = \\sqrt{B_H}\\tan\\theta\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(B = B_H\\tan^{2}\\theta\\)"
+        }
+      ],
+      "solution": "When a magnetic needle is acted on by two perpendicular fields \\(B\\) and \\(B_H\\), it rests where the two torques balance: \\(MB\\cos\\theta = MB_H\\sin\\theta\\). So \\(B = B_H\\tan\\theta\\), the tangent law.",
+      "answer": "A"
+    },
+    {
+      "ref": "A47",
+      "questionNumber": "47",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetisation and Magnetic Intensity",
+      "difficulty": "EASY",
+      "stem": "Relative permeability is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\mu}{\\mu_0} = \\mu_r\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\mu_0}{\\mu} = \\mu_r\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mu_r = \\mu \\cdot \\mu_0\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{\\mu_0\\mu} = \\mu_r\\)"
+        }
+      ],
+      "solution": "Relative permeability is the ratio of the permeability of the medium to that of free space, \\(\\mu_r = \\frac{\\mu}{\\mu_0}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A48",
+      "questionNumber": "48",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "EASY",
+      "stem": "Which of the following relations is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(B^{2} = B_H^{2} + B_V^{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(B^{2} = B_H^{2} - B_V^{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(B^{2} = B_V^{2} - B_H^{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(B = \\frac{B_V}{B_H}\\)"
+        }
+      ],
+      "solution": "The earth's total field \\(B\\) has a horizontal component \\(B_H = B\\cos I\\) and a vertical component \\(B_V = B\\sin I\\) at right angles, so \\(B^{2} = B_H^{2} + B_V^{2}\\) (and \\(\\tan I = \\frac{B_V}{B_H}\\)).",
+      "answer": "A"
+    },
+    {
+      "ref": "A49",
+      "questionNumber": "49",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Which of the following is correct for speed of electromagnetic wave in vacuum?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(c = \\sqrt{\\mu_0\\varepsilon_0}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(c = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(c = \\sqrt{\\frac{\\varepsilon_0}{\\mu_0}}\\)"
+        }
+      ],
+      "solution": "Maxwell's equations give the speed of electromagnetic waves in vacuum as \\(c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^{8}\\) m s\\(^{-1}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A50",
+      "questionNumber": "50",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "EASY",
+      "stem": "The value of \\(\\vec{B}\\) on the surface of the earth is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(10^{-1}\\) tesla"
+        },
+        {
+          "label": "B",
+          "text": "\\(10^{-2}\\) tesla"
+        },
+        {
+          "label": "C",
+          "text": "\\(10^{-3}\\) tesla"
+        },
+        {
+          "label": "D",
+          "text": "\\(10^{-5}\\) tesla"
+        }
+      ],
+      "solution": "The earth's magnetic field at its surface is of the order of \\(10^{-5}\\) T (about \\(3 \\times 10^{-5}\\) to \\(6 \\times 10^{-5}\\) T, i.e. 0.3 to 0.6 gauss).",
+      "answer": "D"
+    },
+    {
+      "ref": "A51",
+      "questionNumber": "51",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Torque on a Current Loop and Magnetic Dipole",
+      "difficulty": "EASY",
+      "stem": "Electromagnetic moment of current carrying coil is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\vec{m} = \\frac{N\\vec{A}}{I}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\vec{m} = \\frac{\\vec{A}}{NI}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\vec{m} = NI\\vec{A}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\vec{m} = \\frac{I\\vec{A}}{N}\\)"
+        }
+      ],
+      "solution": "The magnetic moment of a coil of \\(N\\) turns, area \\(A\\), carrying current \\(I\\) is \\(\\vec{m} = NI\\vec{A}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A52",
+      "questionNumber": "52",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "MODERATE",
+      "stem": "Which of the following is correct for galvanometer constant?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{C}{NAB}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{C(B)}{NA}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(C\\left(\\frac{A}{NB}\\right)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(C\\left(\\frac{N}{AB}\\right)\\)"
+        }
+      ],
+      "solution": "In equilibrium the deflecting torque \\(NIAB\\) equals the restoring torque \\(C\\theta\\) of the suspension (\\(C\\) = torsion constant), so \\(I = \\frac{C}{NAB}\\theta = G\\theta\\). The galvanometer constant is \\(G = \\frac{C}{NAB}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A53",
+      "questionNumber": "53",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "EASY",
+      "stem": "Resistance of ideal ammeter is",
+      "options": [
+        {
+          "label": "A",
+          "text": "infinity"
+        },
+        {
+          "label": "B",
+          "text": "zero"
+        },
+        {
+          "label": "C",
+          "text": "100 ohm"
+        },
+        {
+          "label": "D",
+          "text": "50 ohm"
+        }
+      ],
+      "solution": "An ammeter is connected in series, so it must not change the current it measures: an ideal ammeter has zero resistance. (An ideal voltmeter has infinite resistance.)",
+      "answer": "B"
+    },
+    {
+      "ref": "A54",
+      "questionNumber": "54",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "S.I. unit of magnetic flux is",
+      "options": [
+        {
+          "label": "A",
+          "text": "weber"
+        },
+        {
+          "label": "B",
+          "text": "watt"
+        },
+        {
+          "label": "C",
+          "text": "tesla"
+        },
+        {
+          "label": "D",
+          "text": "joule"
+        }
+      ],
+      "solution": "Magnetic flux \\(\\phi = BA\\) has unit tesla \\(\\times\\) m\\(^{2}\\), which is called the weber (Wb).",
+      "answer": "A"
+    },
+    {
+      "ref": "A55",
+      "questionNumber": "55",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Lenz's Law and Conservation of Energy",
+      "difficulty": "EASY",
+      "stem": "Lenz's law is the result of which principle of conservation?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Current"
+        },
+        {
+          "label": "B",
+          "text": "Momentum"
+        },
+        {
+          "label": "C",
+          "text": "Energy"
+        },
+        {
+          "label": "D",
+          "text": "Charge"
+        }
+      ],
+      "solution": "By Lenz's law the induced current opposes the change producing it, so work must be done against it, and that work appears as electrical energy. If it aided the change, energy would be created from nothing. The law therefore follows from conservation of energy.",
+      "answer": "C"
+    },
+    {
+      "ref": "A56",
+      "questionNumber": "56",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "EASY",
+      "stem": "Inductive reactance is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(X_L = 2\\pi fL\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(X_L = 2\\pi f^{2}L\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(X_L = 2\\pi fL^{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(X_L = 2\\pi f^{2}L^{2}\\)"
+        }
+      ],
+      "solution": "Inductive reactance is \\(X_L = \\omega L = 2\\pi fL\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A57",
+      "questionNumber": "57",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "Magnifying power of simple microscope is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(M = 1 - \\frac{D}{f}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(M = 1 + \\frac{D}{f}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(M = 1 - \\frac{f}{D}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(M = 1 + \\frac{f}{D}\\)"
+        }
+      ],
+      "solution": "When the final image is at the least distance of distinct vision \\(D\\), the magnifying power of a simple microscope is \\(M = 1 + \\frac{D}{f}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A58",
+      "questionNumber": "58",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "Power of two lenses in contact is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P = P_1 + P_2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P = P_1 \\times P_2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P = \\frac{P_1}{P_2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P = P_1(P_2 + P_1)\\)"
+        }
+      ],
+      "solution": "For thin lenses in contact \\(\\frac{1}{f} = \\frac{1}{f_1} + \\frac{1}{f_2}\\), so the powers add: \\(P = P_1 + P_2\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A59",
+      "questionNumber": "59",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "If \\(\\mu_g = 3/2\\) and \\(\\mu_w = 4/3\\) then \\({}^{w}\\mu_{g}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{9}{8}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{8}{9}\\)"
+        }
+      ],
+      "solution": "The refractive index of glass with respect to water is \\({}^{w}\\mu_{g} = \\frac{\\mu_g}{\\mu_w} = \\frac{3/2}{4/3} = \\frac{9}{8}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A60",
+      "questionNumber": "60",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "Critical angle for glass is",
+      "options": [
+        {
+          "label": "A",
+          "text": "20\\(^\\circ\\)"
+        },
+        {
+          "label": "B",
+          "text": "30\\(^\\circ\\)"
+        },
+        {
+          "label": "C",
+          "text": "48\\(^\\circ\\)"
+        },
+        {
+          "label": "D",
+          "text": "42\\(^\\circ\\) (nearly)"
+        }
+      ],
+      "solution": "For glass \\(\\mu = 1.5\\), so \\(\\sin C = \\frac{1}{1.5} = 0.667\\) and \\(C \\approx 42^\\circ\\). (48\\(^\\circ\\) is the critical angle of water.)",
+      "answer": "D"
+    },
+    {
+      "ref": "A61",
+      "questionNumber": "61",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Nature of electromagnetic waves is",
+      "options": [
+        {
+          "label": "A",
+          "text": "transverse"
+        },
+        {
+          "label": "B",
+          "text": "longitudinal"
+        },
+        {
+          "label": "C",
+          "text": "both (A) and (B)"
+        },
+        {
+          "label": "D",
+          "text": "electrical"
+        }
+      ],
+      "solution": "In an electromagnetic wave the electric and magnetic fields oscillate perpendicular to each other and to the direction of propagation, so the wave is transverse.",
+      "answer": "A"
+    },
+    {
+      "ref": "A62",
+      "questionNumber": "62",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "The refractive index of material of the Prism is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mu = \\frac{\\sin(A + \\delta_m)}{\\sin A/2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mu = \\frac{\\sin A/2}{\\sin(A + \\delta_m)}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin A/2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mu = \\frac{\\sin A/2}{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}\\)"
+        }
+      ],
+      "solution": "At minimum deviation \\(r = \\frac{A}{2}\\) and \\(i = \\frac{A + \\delta_m}{2}\\), so by Snell's law \\(\\mu = \\frac{\\sin i}{\\sin r} = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\frac{A}{2}}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A63",
+      "questionNumber": "63",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "Optical path is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "refractive index \\(\\times\\) length of path"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\text{refractive index}}{\\text{length of path}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "length of path"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\text{length of path}}{\\text{refractive index}}\\)"
+        }
+      ],
+      "solution": "Optical path is the distance light would travel in vacuum in the same time: for a path \\(l\\) in a medium of refractive index \\(\\mu\\), optical path \\(= \\mu l\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A64",
+      "questionNumber": "64",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "EASY",
+      "stem": "The permittivity of free space is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(8.85 \\times 10^{-12}\\) F/m"
+        },
+        {
+          "label": "B",
+          "text": "\\(8.85 \\times 10^{-11}\\) F/m"
+        },
+        {
+          "label": "C",
+          "text": "\\(8.85 \\times 10^{12}\\) F/m"
+        },
+        {
+          "label": "D",
+          "text": "\\(8.85 \\times 10^{11}\\) F/m"
+        }
+      ],
+      "solution": "The permittivity of free space is \\(\\varepsilon_0 = 8.85 \\times 10^{-12}\\) C\\(^{2}\\) N\\(^{-1}\\) m\\(^{-2}\\) \\(= 8.85 \\times 10^{-12}\\) F m\\(^{-1}\\), so that \\(\\frac{1}{4\\pi\\varepsilon_0} = 9 \\times 10^{9}\\) N m\\(^{2}\\) C\\(^{-2}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A65",
+      "questionNumber": "65",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Dipole and Dipole in a Uniform Field",
+      "difficulty": "EASY",
+      "stem": "S.I. unit of electric dipole is",
+      "options": [
+        {
+          "label": "A",
+          "text": "CN"
+        },
+        {
+          "label": "B",
+          "text": "Cm"
+        },
+        {
+          "label": "C",
+          "text": "C"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\text{C}}{\\text{m}}\\)"
+        }
+      ],
+      "solution": "Electric dipole moment \\(p = q \\times 2a\\) is charge times distance, so its SI unit is coulomb-metre (C m).",
+      "answer": "B"
+    },
+    {
+      "ref": "A66",
+      "questionNumber": "66",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "MODERATE",
+      "stem": "The vector form of Coulomb's law is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{q_1q_2}{|\\vec{r}|^{3}}\\vec{r}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{q_1q_2}{|\\vec{r}|^{3}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{q_1q_2}{r^{2}}\\vec{r}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{q_1q_2}{|\\vec{r}|^{2}}\\vec{r}\\)"
+        }
+      ],
+      "solution": "Coulomb's law in vector form is \\(\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{r^{2}}\\hat{r}\\). Writing the unit vector as \\(\\hat{r} = \\frac{\\vec{r}}{|\\vec{r}|}\\) gives \\(\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{|\\vec{r}|^{3}}\\vec{r}\\). (B) is not a vector, and (C) and (D) have the wrong power of \\(r\\) with \\(\\vec{r}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A67",
+      "questionNumber": "67",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "The capacity of any conductor is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(C = q \\cdot v\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(C = \\frac{v}{q}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(C = \\frac{1}{2}q \\cdot v\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(C = \\frac{q}{v}\\)"
+        }
+      ],
+      "solution": "The charge on a conductor is proportional to its potential, \\(q \\propto V\\), so \\(q = CV\\) and \\(C = \\frac{q}{V}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A68",
+      "questionNumber": "68",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Energy Stored in a Capacitor",
+      "difficulty": "EASY",
+      "stem": "Energy of a charged conductor is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(E = \\frac{1}{2}C \\cdot V\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(E = \\frac{1}{2}CV^{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(E = \\frac{1}{2}C^{2}V\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(E = C \\cdot V\\)"
+        }
+      ],
+      "solution": "The work done in charging a conductor of capacity \\(C\\) to potential \\(V\\) is stored as energy \\(E = \\frac{1}{2}CV^{2} = \\frac{1}{2}qV = \\frac{q^{2}}{2C}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A69",
+      "questionNumber": "69",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "If \\(n\\) capacitors of equal capacity \\(C_1\\) are connected in parallel, the equivalent capacity will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(C = \\frac{n}{C_1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(C = \\frac{C_1}{n}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(C = nC_1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(C = n^{2}C_1\\)"
+        }
+      ],
+      "solution": "In parallel the capacities add: \\(C = C_1 + C_1 + \\dots\\) (\\(n\\) times) \\(= nC_1\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A70",
+      "questionNumber": "70",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "MODERATE",
+      "stem": "Dielectric strength for air is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(3 \\times 10^{6}\\) V m\\(^{-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(4 \\times 10^{6}\\) V m\\(^{-1}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(5 \\times 10^{6}\\) V m\\(^{-1}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(10^{6}\\) V m\\(^{-1}\\)"
+        }
+      ],
+      "solution": "Dielectric strength is the largest electric field a dielectric can bear without breaking down. For air it is about \\(3 \\times 10^{6}\\) V m\\(^{-1}\\); above this field air ionises and sparks.",
+      "answer": "A"
+    },
+    {
+      "ref": "B1",
+      "questionNumber": "1",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "What is electromagnetic wave?",
+      "solution": "An electromagnetic wave is a wave made of oscillating electric and magnetic fields, perpendicular to each other and to the direction of propagation, produced by accelerated (oscillating) charges.\n\nIt is transverse, needs no material medium, and travels in vacuum with speed \\(c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^{8}\\) m s\\(^{-1}\\). Radio waves, microwaves, infrared, light, ultraviolet, X-rays and gamma rays are all electromagnetic waves."
+    },
+    {
+      "ref": "B2",
+      "questionNumber": "2",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "EASY",
+      "stem": "What is Lorentz force?",
+      "solution": "The total force on a charge \\(q\\) moving with velocity \\(\\vec{v}\\) in an electric field \\(\\vec{E}\\) and a magnetic field \\(\\vec{B}\\) is called the Lorentz force:\n\\(\\vec{F} = q\\vec{E} + q(\\vec{v} \\times \\vec{B}) = q(\\vec{E} + \\vec{v} \\times \\vec{B})\\)\n\nThe magnetic part \\(q(\\vec{v} \\times \\vec{B})\\), of magnitude \\(qvB\\sin\\theta\\), is perpendicular to both \\(\\vec{v}\\) and \\(\\vec{B}\\); it is zero for a charge at rest or moving along the field, and it does no work."
+    },
+    {
+      "ref": "B3",
+      "questionNumber": "3",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Meter Bridge and Potentiometer",
+      "difficulty": "EASY",
+      "stem": "Write down two uses of potentiometer.",
+      "solution": "1. To compare the emfs of two cells: \\(\\frac{E_1}{E_2} = \\frac{l_1}{l_2}\\).\n2. To measure the internal resistance of a cell: \\(r = R\\left(\\frac{l_1}{l_2} - 1\\right)\\).\n3. To measure the emf of a cell and small potential differences accurately, since at balance it draws no current from the cell."
+    },
+    {
+      "ref": "B4",
+      "questionNumber": "4",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Combination of Resistors",
+      "difficulty": "EASY",
+      "stem": "Explain parallel grouping of resistors.",
+      "solution": "In parallel grouping, the resistors are connected between the same two points, so the potential difference \\(V\\) across each is the same, and the total current divides among them: \\(I = I_1 + I_2 + I_3\\).\n\nWith \\(I_1 = \\frac{V}{R_1}\\) and so on,\n\\(\\frac{V}{R_p} = \\frac{V}{R_1} + \\frac{V}{R_2} + \\frac{V}{R_3} \\Rightarrow \\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}\\)\n\nThe equivalent resistance is less than the smallest individual resistance."
+    },
+    {
+      "ref": "B5",
+      "questionNumber": "5",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "What do you mean by refractive index of medium?",
+      "solution": "The (absolute) refractive index of a medium is the ratio of the speed of light in vacuum to its speed in the medium:\n\\(\\mu = \\frac{c}{v}\\)\n\nBy Snell's law it also equals \\(\\frac{\\sin i}{\\sin r}\\) for light passing from vacuum (air) into the medium. It has no unit; a larger \\(\\mu\\) means an optically denser medium. For example, \\(\\mu\\) of water is 1.33 and of glass about 1.5."
+    },
+    {
+      "ref": "B6",
+      "questionNumber": "6",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Huygens Principle",
+      "difficulty": "EASY",
+      "stem": "Write the definition of wavefront.",
+      "solution": "A wavefront is the locus of all points of a medium that vibrate in the same phase at a given instant. The direction of propagation of light (a ray) is perpendicular to the wavefront.\n\nA point source gives spherical wavefronts, a line source cylindrical wavefronts, and a source at a very large distance plane wavefronts."
+    },
+    {
+      "ref": "B7",
+      "questionNumber": "7",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "EASY",
+      "stem": "What do you mean by end-on-position of a magnet?",
+      "solution": "A point lying on the axis of a magnet (the line joining its poles, produced) is said to be in the end-on (axial) position, also called Gauss's A position.\n\nThe field there is along the axis, and for a short magnet of moment \\(M\\) at distance \\(r\\) from its centre, \\(B = \\frac{\\mu_0}{4\\pi}\\frac{2M}{r^{3}}\\)."
+    },
+    {
+      "ref": "B8",
+      "questionNumber": "8",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+      "difficulty": "EASY",
+      "stem": "Write the definition of electric potential.",
+      "solution": "The electric potential at a point is the work done in bringing a unit positive test charge from infinity to that point against the electric field, without acceleration:\n\\(V = \\frac{W}{q_0}\\)\n\nIt is a scalar; its SI unit is the volt (1 V = 1 J C\\(^{-1}\\)). The potential of a point charge \\(q\\) at distance \\(r\\) is \\(V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}\\)."
+    },
+    {
+      "ref": "B9",
+      "questionNumber": "9",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "Write two properties of alpha (\\(\\alpha\\)) rays.",
+      "solution": "1. Alpha rays are streams of helium nuclei (\\({}_{2}^{4}\\text{He}\\)), carrying a positive charge \\(+2e\\) and mass about 4 u; they are deflected by electric and magnetic fields.\n2. They have strong ionising power but weak penetrating power: they are stopped by a sheet of paper or a few cm of air.\n3. They affect a photographic plate and produce fluorescence."
+    },
+    {
+      "ref": "B10",
+      "questionNumber": "10",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "EASY",
+      "stem": "Explain binary number system.",
+      "solution": "The binary number system uses only two digits, 0 and 1 (base 2). Each place in a binary number has a value that is a power of 2: from the right, \\(2^{0}, 2^{1}, 2^{2}, \\dots\\)\n\nFor example \\((1011)_2 = 1 \\times 2^{3} + 0 \\times 2^{2} + 1 \\times 2^{1} + 1 \\times 2^{0} = 11\\). Digital circuits use it because 0 and 1 correspond to two voltage levels (low and high), i.e. a switch off or on."
+    },
+    {
+      "ref": "B11",
+      "questionNumber": "11",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "Explain dispersion of light.",
+      "solution": "When white light passes through a prism it splits into its component colours, violet, indigo, blue, green, yellow, orange and red (VIBGYOR). This splitting is called dispersion of light, and the band of colours is the spectrum.\n\nIt happens because the refractive index of glass is different for different wavelengths: it is greatest for violet and least for red, so violet is deviated most and red least."
+    },
+    {
+      "ref": "B12",
+      "questionNumber": "12",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "EASY",
+      "stem": "What do you mean by diffraction of light?",
+      "solution": "Diffraction of light is the bending of light round the edges of an obstacle or an aperture and its spreading into the region of geometrical shadow.\n\nIt is noticeable only when the size of the obstacle or slit is comparable to the wavelength of light. A single slit, for example, gives a central bright band with weaker bright and dark bands on either side."
+    },
+    {
+      "ref": "B13",
+      "questionNumber": "13",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "EASY",
+      "stem": "Explain capacitive reactance.",
+      "solution": "The opposition offered by a capacitor to the flow of alternating current is called capacitive reactance:\n\\(X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi fC}\\)\n\nIts unit is the ohm. It is inversely proportional to the frequency, so a capacitor passes high-frequency AC easily and blocks DC (\\(f = 0\\), \\(X_C\\) infinite). In a purely capacitive circuit the current leads the voltage by \\(90^\\circ\\)."
+    },
+    {
+      "ref": "B14",
+      "questionNumber": "14",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "Write colour code of carbon resistance for orange and yellow colours.",
+      "solution": "In the colour code of carbon resistors, orange stands for the digit 3 (multiplier \\(10^{3}\\)) and yellow for the digit 4 (multiplier \\(10^{4}\\))."
+    },
+    {
+      "ref": "B15",
+      "questionNumber": "15",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Torque on a Current Loop and Magnetic Dipole",
+      "difficulty": "EASY",
+      "stem": "Explain magnetic moment.",
+      "solution": "Magnetic moment measures the strength of a magnet or a current loop. For a bar magnet, it is the product of the pole strength and the magnetic length, \\(M = m \\times 2l\\), directed from the south pole to the north pole. For a coil of \\(N\\) turns, area \\(A\\), carrying current \\(I\\), \\(\\vec{M} = NI\\vec{A}\\).\n\nIt is a vector; its SI unit is A m\\(^{2}\\). A magnet of moment \\(M\\) in a field \\(B\\) feels a torque \\(\\tau = MB\\sin\\theta\\)."
+    },
+    {
+      "ref": "B16",
+      "questionNumber": "16",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetic Properties of Materials",
+      "difficulty": "EASY",
+      "stem": "Write the definition of angle of dip.",
+      "solution": "The angle of dip (inclination) at a place is the angle that the direction of the earth's total magnetic field makes with the horizontal in the magnetic meridian. It is 0\\(^\\circ\\) at the magnetic equator and 90\\(^\\circ\\) at the magnetic poles; \\(\\tan I = \\frac{B_V}{B_H}\\)."
+    },
+    {
+      "ref": "B17",
+      "questionNumber": "17",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "Write down the definition and S.I. unit of magnetic flux.",
+      "solution": "Magnetic flux through a surface is the number of magnetic field lines passing through it. For a uniform field \\(B\\) and a plane area \\(A\\) whose normal makes angle \\(\\theta\\) with the field,\n\\(\\phi = \\vec{B} \\cdot \\vec{A} = BA\\cos\\theta\\)\n\nIt is a scalar. SI unit: weber (Wb), where 1 Wb = 1 T m\\(^{2}\\)."
+    },
+    {
+      "ref": "B18",
+      "questionNumber": "18",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "EASY",
+      "stem": "Write the truth table and Boolean expression of NOT and OR gate.",
+      "solution": "**NOT gate**: Boolean expression \\(Y = \\bar{A}\\).\n\n| \\(A\\) | \\(Y\\) |\n|---|---|\n| 0 | 1 |\n| 1 | 0 |\n\n**OR gate**: Boolean expression \\(Y = A + B\\).\n\n| \\(A\\) | \\(B\\) | \\(Y\\) |\n|---|---|---|\n| 0 | 0 | 0 |\n| 0 | 1 | 1 |\n| 1 | 0 | 1 |\n| 1 | 1 | 1 |"
+    },
+    {
+      "ref": "B19",
+      "questionNumber": "19",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Charge and its Basic Properties",
+      "difficulty": "EASY",
+      "stem": "What is the principle of conservation of charge?",
+      "solution": "The principle of conservation of charge states that the total charge of an isolated system remains constant: charge can neither be created nor destroyed, only transferred from one body to another.\n\nFor example, when a glass rod is rubbed with silk, the rod gains a positive charge and the silk an equal negative charge, so the total stays zero. In nuclear reactions and pair production too the total charge before and after is the same."
+    },
+    {
+      "ref": "B20",
+      "questionNumber": "20",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetic Properties of Materials",
+      "difficulty": "MODERATE",
+      "stem": "What do you mean by apparent dip?",
+      "solution": "If the dip needle is placed in a vertical plane other than the magnetic meridian, the angle it makes with the horizontal is called the apparent dip (\\(\\delta'\\)).\n\nIn a vertical plane at angle \\(\\alpha\\) to the magnetic meridian, the horizontal component acting on the needle is \\(B_H\\cos\\alpha\\) while the vertical component \\(B_V\\) is unchanged, so \\(\\tan\\delta' = \\frac{\\tan\\delta}{\\cos\\alpha}\\). The apparent dip is never less than the true dip \\(\\delta\\); it is 90\\(^\\circ\\) in the plane perpendicular to the meridian."
+    },
+    {
+      "ref": "B21",
+      "questionNumber": "21",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "MODERATE",
+      "stem": "Find out the expression for equivalent focal length of two lenses in contact.",
+      "solution": "Let two thin lenses \\(L_1\\) and \\(L_2\\), of focal lengths \\(f_1\\) and \\(f_2\\), be placed in contact, and let an object be at distance \\(u\\) from them.\n\nThe first lens alone forms an image at distance \\(v_1\\):\n\\(\\frac{1}{v_1} - \\frac{1}{u} = \\frac{1}{f_1}\\) ...(1)\n\nThis image acts as the object for the second lens, which forms the final image at \\(v\\):\n\\(\\frac{1}{v} - \\frac{1}{v_1} = \\frac{1}{f_2}\\) ...(2)\n\nAdding (1) and (2):\n\\(\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f_1} + \\frac{1}{f_2}\\)\n\nIf the pair is replaced by one lens of focal length \\(F\\) giving the same image, \\(\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{F}\\). Hence\n\\(\\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2}\\)\n\nIn terms of power, \\(P = P_1 + P_2\\). For \\(n\\) lenses in contact, \\(\\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2} + \\dots + \\frac{1}{f_n}\\)."
+    },
+    {
+      "ref": "B22",
+      "questionNumber": "22",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "MODERATE",
+      "stem": "Establish expression for the width of the interference fringe.",
+      "solution": "Let \\(S_1\\) and \\(S_2\\) be two coherent sources of wavelength \\(\\lambda\\), a distance \\(d\\) apart, and let the screen be at distance \\(D\\) from them (\\(D \\gg d\\)). \\(O\\) is the point on the screen equidistant from both.\n\nFor a point \\(P\\) on the screen at distance \\(y\\) from \\(O\\):\n\\((S_2P)^{2} - (S_1P)^{2} = \\left[D^{2} + \\left(y + \\frac{d}{2}\\right)^{2}\\right] - \\left[D^{2} + \\left(y - \\frac{d}{2}\\right)^{2}\\right] = 2yd\\)\n\nSince \\(S_2P + S_1P \\approx 2D\\), the path difference is\n\\(S_2P - S_1P = \\frac{2yd}{2D} = \\frac{yd}{D}\\)\n\n**Bright fringes**: path difference \\(= n\\lambda\\), so \\(y_n = \\frac{n\\lambda D}{d}\\) (\\(n = 0, 1, 2, \\dots\\))\n\n**Dark fringes**: path difference \\(= (2n - 1)\\frac{\\lambda}{2}\\), so \\(y_n' = \\frac{(2n - 1)\\lambda D}{2d}\\)\n\n**Fringe width**: the distance between two consecutive bright (or dark) fringes is\n\\(\\beta = y_{n+1} - y_n = \\frac{\\lambda D}{d}\\)\n\nIt is the same for all fringes, so the fringes are equally spaced; \\(\\beta\\) increases with \\(\\lambda\\) and \\(D\\) and decreases as \\(d\\) increases."
+    },
+    {
+      "ref": "B23",
+      "questionNumber": "23",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "MODERATE",
+      "stem": "Explain construction, working and uses of a transformer.",
+      "solution": "A transformer changes an alternating voltage to a higher or lower value. It works on mutual induction.\n\n**Construction**: two coils, the primary (\\(N_p\\) turns) and the secondary (\\(N_s\\) turns), are wound on a laminated soft iron core, insulated from each other. Lamination reduces eddy current losses and soft iron reduces hysteresis loss.\n\n**Working**: an alternating voltage \\(V_p\\) applied to the primary sends an alternating current through it, which produces an alternating flux \\(\\phi\\) in the core. The same flux links the secondary, so emfs are induced:\n\\(V_p = -N_p\\frac{d\\phi}{dt}\\) and \\(V_s = -N_s\\frac{d\\phi}{dt}\\)\n\nDividing, \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = K\\) (transformation ratio).\n\nFor an ideal transformer the input power equals the output power, \\(V_pI_p = V_sI_s\\), so \\(\\frac{I_s}{I_p} = \\frac{N_p}{N_s}\\).\n- Step-up transformer: \\(N_s > N_p\\), the voltage increases and the current decreases.\n- Step-down transformer: \\(N_s < N_p\\), the voltage decreases and the current increases.\n\n**Uses**: power is transmitted over long distances at high voltage (low current, so less \\(I^{2}R\\) loss) using step-up transformers at the power station, and stepped down for homes; transformers are also used in mobile chargers, radio and TV sets, voltage stabilisers and welding."
+    },
+    {
+      "ref": "B24",
+      "questionNumber": "24",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Electrical Energy and Power",
+      "difficulty": "MODERATE",
+      "stem": "Establish expression for heat produced in a conductor due to flow of current. What do you mean by electric power and electric energy?",
+      "solution": "**Heat produced**: let a current \\(I\\) flow for time \\(t\\) through a conductor of resistance \\(R\\) with potential difference \\(V\\) across it. The charge that flows is \\(q = It\\). Moving a charge \\(q\\) through a potential difference \\(V\\) needs work\n\\(W = qV = VIt\\)\n\nThis work is converted into heat in the conductor, so\n\\(H = VIt = I^{2}Rt = \\frac{V^{2}}{R}t\\) (using \\(V = IR\\))\n\nThis is Joule's law of heating: the heat is proportional to the square of the current, to the resistance and to the time. In calories, \\(H = \\frac{I^{2}Rt}{4.2}\\).\n\n**Electric power**: the rate at which electrical energy is consumed (or work is done by the current):\n\\(P = \\frac{W}{t} = VI = I^{2}R = \\frac{V^{2}}{R}\\)\nIts SI unit is the watt (1 W = 1 J s\\(^{-1}\\)).\n\n**Electric energy**: the total work done by the current in a given time, \\(W = Pt = VIt\\). Its SI unit is the joule; commercially it is measured in kilowatt-hour (1 kWh \\(= 3.6 \\times 10^{6}\\) J), also called one unit."
+    },
+    {
+      "ref": "B25",
+      "questionNumber": "25",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "HARD",
+      "stem": "Establish expression for magnetic field at equatorial position of a magnet.",
+      "solution": "Let \\(NS\\) be a bar magnet of pole strength \\(m\\) and magnetic length \\(2l\\), so its moment is \\(M = m \\times 2l\\). Let \\(P\\) be a point on its equatorial line (the perpendicular bisector), at distance \\(r\\) from the centre \\(O\\). Then \\(NP = SP = \\sqrt{r^{2} + l^{2}}\\).\n\nField at \\(P\\) due to the N pole, directed away from N:\n\\(B_N = \\frac{\\mu_0}{4\\pi}\\frac{m}{r^{2} + l^{2}}\\)\n\nField at \\(P\\) due to the S pole, directed towards S:\n\\(B_S = \\frac{\\mu_0}{4\\pi}\\frac{m}{r^{2} + l^{2}}\\)\n\nThe two are equal in magnitude. Their components perpendicular to the axis cancel, and their components parallel to the axis add. If \\(\\theta\\) is the angle each makes with the axis, \\(\\cos\\theta = \\frac{l}{\\sqrt{r^{2} + l^{2}}}\\), so\n\\(B = 2B_N\\cos\\theta = 2 \\cdot \\frac{\\mu_0}{4\\pi}\\frac{m}{r^{2} + l^{2}} \\cdot \\frac{l}{\\sqrt{r^{2} + l^{2}}} = \\frac{\\mu_0}{4\\pi}\\frac{m \\cdot 2l}{(r^{2} + l^{2})^{3/2}}\\)\n\n\\(B = \\frac{\\mu_0}{4\\pi}\\frac{M}{(r^{2} + l^{2})^{3/2}}\\)\n\ndirected parallel to the axis, from the N pole towards the S pole.\n\nFor a short magnet (\\(l \\ll r\\)): \\(B = \\frac{\\mu_0}{4\\pi}\\frac{M}{r^{3}}\\), which is half the field at the same distance on the axis."
+    },
+    {
+      "ref": "B26",
+      "questionNumber": "26",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Flux and Gauss's Law",
+      "difficulty": "HARD",
+      "stem": "Write down Gauss's theorem and prove it.",
+      "solution": "**Gauss's theorem**: the total electric flux through a closed surface is \\(\\frac{1}{\\varepsilon_0}\\) times the total charge enclosed by the surface:\n\\(\\oint \\vec{E} \\cdot d\\vec{S} = \\frac{q}{\\varepsilon_0}\\)\n\n**Proof** (for a point charge): let a point charge \\(q\\) be at the centre \\(O\\) of a sphere of radius \\(r\\), which we take as the closed (Gaussian) surface. The field at every point of the sphere is\n\\(E = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r^{2}}\\)\ndirected radially outward, i.e. along the outward normal of each area element \\(dS\\), so \\(\\vec{E} \\cdot d\\vec{S} = E\\,dS\\).\n\nTotal flux:\n\\(\\phi = \\oint E\\,dS = E\\oint dS = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r^{2}} \\times 4\\pi r^{2} = \\frac{q}{\\varepsilon_0}\\)\n\nThe result does not depend on \\(r\\). For any closed surface of other shape round the charge, every field line that crosses the sphere also crosses the surface, so the flux is again \\(\\frac{q}{\\varepsilon_0}\\) (equivalently, the solid angle subtended at the charge is always \\(4\\pi\\)). For several charges the fluxes add, giving \\(\\frac{q_{\\text{enclosed}}}{\\varepsilon_0}\\), and a charge outside the surface contributes zero, since every line of force that enters also leaves."
+    }
+  ]
+}

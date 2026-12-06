@@ -1,0 +1,122 @@
+{
+  "A5": {
+    "answer": "D",
+    "solution": "The charge on a conducting sphere resides on its outer surface. By Gauss's law, a spherical Gaussian surface drawn anywhere inside encloses no charge, so the electric field is zero at every point inside the sphere, all the way to the centre.",
+    "note": "pen tick A; re-derived, D stands"
+  },
+  "A6": {
+    "answer": "D",
+    "solution": "Each dipole carries charges \\(+q\\) and \\(-q\\), so the net charge enclosed by the surface is zero. By Gauss's law, \\(\\phi = \\frac{q_{\\text{enclosed}}}{\\varepsilon_0} = 0\\).",
+    "note": "pen tick A; re-derived, D stands"
+  },
+  "A7": {
+    "answer": "C",
+    "solution": "On the equatorial (broad-side-on) line, every point is equidistant from \\(+q\\) and \\(-q\\), so their potentials \\(\\frac{kq}{r'}\\) and \\(-\\frac{kq}{r'}\\) cancel. The potential is zero (though the field is not).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A10": {
+    "answer": "B",
+    "solution": "The field of a dipole falls as \\(E \\propto \\frac{1}{r^{3}}\\), and the energy of the second dipole in it is \\(U = -\\vec{p}_2 \\cdot \\vec{E}\\). So \\(U \\propto \\frac{1}{r^{3}} = r^{-3}\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A11": {
+    "answer": "C",
+    "solution": "The farad is the SI unit of capacitance (electric capacity), and 1 picofarad \\(= 10^{-12}\\) F.",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A13": {
+    "answer": "C",
+    "solution": "For an isolated sphere \\(C = 4\\pi\\varepsilon_0 R\\), so \\(R = \\frac{C}{4\\pi\\varepsilon_0} = 1.0 \\times 10^{-6} \\times 9 \\times 10^{9} = 9 \\times 10^{3}\\) m \\(= 9\\) km.",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A14": {
+    "answer": "D",
+    "solution": "Inside a metal the free charges cancel any applied field completely, so the field is reduced infinitely: \\(K = \\frac{E_0}{E}\\) with \\(E = 0\\) gives \\(K = \\infty\\).",
+    "note": "pen tick C; re-derived, D stands"
+  },
+  "A15": {
+    "answer": "B",
+    "solution": "The reactance of a capacitor is \\(X_C = \\frac{1}{2\\pi f C}\\). For DC, \\(f = 0\\), so \\(X_C\\) is infinite and no steady current flows: a capacitor blocks DC and passes AC.",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A18": {
+    "answer": "D",
+    "solution": "In series \\(R_s = nR\\) (maximum) and in parallel \\(R_p = \\frac{R}{n}\\) (minimum), so \\(\\frac{R_s}{R_p} = \\frac{nR}{R/n} = n^{2}\\).",
+    "note": "pen tick C; re-derived, D stands"
+  },
+  "A19": {
+    "answer": "D",
+    "grace": "options B and D both increase the sensitivity",
+    "solution": "**Note:** As printed, two options are right: decreasing the current in the wire (B) and increasing its length (D) both lower the potential gradient. Increasing the length (D) is the option the paper most likely intends.\n\nA potentiometer is more sensitive when its potential gradient \\(k = \\frac{V}{L} = \\frac{IR}{L}\\) is smaller, so that a small change in emf shifts the balance point a long way. A longer wire, or a smaller current through it, gives a smaller gradient."
+  },
+  "A21": {
+    "answer": "D",
+    "solution": "From \\(F = BIl\\), \\(B = \\frac{F}{Il}\\) has unit N A\\(^{-1}\\) m\\(^{-1}\\) = tesla = Wb m\\(^{-2}\\). Newton/ampere\\(^{2}\\) is the unit of permeability \\(\\mu_0\\), not of magnetic field.",
+    "note": "pen tick A; re-derived, D stands"
+  },
+  "A23": {
+    "answer": "C",
+    "solution": "The magnetic force is \\(F = evB\\sin\\theta\\). Moving parallel to the field, \\(\\theta = 0^\\circ\\), so \\(F = 0\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A25": {
+    "answer": "A",
+    "solution": "The torque on a current loop (magnetic dipole) in a uniform field is \\(\\vec{\\tau} = \\vec{m} \\times \\vec{B}\\), of magnitude \\(mB\\sin\\theta\\). Option (B) has the opposite direction, since \\(\\vec{B} \\times \\vec{m} = -\\vec{m} \\times \\vec{B}\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A30": {
+    "answer": "A",
+    "solution": "In a moving coil galvanometer the deflecting torque \\(NIAB\\) is balanced by the restoring torque \\(k\\theta\\) of the spring, so \\(I = \\frac{k}{NAB}\\theta\\), i.e. \\(I \\propto \\theta\\).",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A33": {
+    "answer": "A",
+    "solution": "Cutting along the length keeps the length \\(2l\\) of each piece the same but shares the pole strength: each piece has pole strength \\(\\frac{m}{n}\\). So the moment of each piece is \\(\\frac{m}{n} \\times 2l = \\frac{M}{n}\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A36": {
+    "answer": "B",
+    "solution": "An induction coil works by mutual induction: a rapidly interrupted current in a primary of few turns induces a very high emf in a secondary of a very large number of turns. It is used to produce high voltages.",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A37": {
+    "answer": "A",
+    "solution": "The energy stored in a solenoid is \\(\\frac{1}{2}LI^{2}\\) with \\(L = \\mu_0 n^{2}Al\\) and \\(B = \\mu_0 nI\\). Dividing by the volume \\(Al\\) gives the energy per unit volume \\(u = \\frac{B^{2}}{2\\mu_0}\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A40": {
+    "answer": "A",
+    "solution": "Reactance (\\(X_L = \\omega L\\) or \\(X_C = \\frac{1}{\\omega C}\\)) is the opposition to alternating current, the ratio of voltage to current, so like resistance it is measured in ohm.",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A45": {
+    "answer": "A",
+    "solution": "Electroplating depends on the metal ions always moving to the same electrode (the cathode). Alternating current reverses direction every half cycle and would undo the deposit, so direct current is used.",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A51": {
+    "answer": "A",
+    "solution": "The eye lens is a converging lens and forms a real, inverted image on the retina; the brain interprets it as erect.",
+    "note": "pen tick B; re-derived, A stands"
+  },
+  "A52": {
+    "answer": "B",
+    "grace": "options B and C both use a convex lens",
+    "solution": "**Note:** As printed, two options are right: long-sightedness (B) and presbyopia (C) are both corrected with convex lenses. Long-sightedness (B) is the option the paper most likely intends.\n\nIn long-sightedness (hypermetropia) the image of a near object falls behind the retina, and a convex (converging) lens brings it forward onto the retina. Short-sightedness needs a concave lens and astigmatism a cylindrical lens."
+  },
+  "A65": {
+    "answer": "A",
+    "solution": "In semiconductors the energy gap is small, about 1 eV (silicon 1.1 eV, germanium 0.7 eV). Insulators have gaps above about 3 eV, and conductors have no gap.",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A66": {
+    "answer": "D",
+    "solution": "\\(27 = 16 + 8 + 2 + 1 = 1 \\times 2^{4} + 1 \\times 2^{3} + 0 \\times 2^{2} + 1 \\times 2^{1} + 1 \\times 2^{0}\\), so \\(27 = (11011)_2\\).",
+    "note": "pen tick C; re-derived, D stands"
+  },
+  "A70": {
+    "answer": "B",
+    "solution": "Attenuation, the loss of signal strength in transmission, is expressed as a ratio of powers on a logarithmic scale, in decibel (dB).",
+    "note": "pen tick C; re-derived, B stands"
+  }
+}

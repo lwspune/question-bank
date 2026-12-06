@@ -65,6 +65,17 @@ export const PAPERS: Record<string, { subject: BiSubjectKey; file: string }> = {
   "2025-118-D": { subject: "chemistry", file: "2025_Chemistry_118_SetD.pdf" },
   "2025-121-E": { subject: "maths", file: "2025_Mathematics_121_SetE.pdf" },
   "2025-119-F": { subject: "biology", file: "2025_Biology_119_SetF.pdf" },
+  // Round 2 (owner, 2026-12-06: two more years). selfstudys scans of the board's
+  // print. 2023 Physics and 2023 Biology have no open scan (every copy found was
+  // retyped, and selfstudys' 2023 "Physics Set A" is a school sent-up paper), so
+  // Physics takes 2022 instead and Biology stays at 2024.
+  "2024-117-A": { subject: "physics", file: "2024_Physics_117_SetA.pdf" },
+  "2024-118-D": { subject: "chemistry", file: "2024_Chemistry_118_SetD.pdf" },
+  "2024-121-D": { subject: "maths", file: "2024_Mathematics_121_SetD.pdf" },
+  "2024-119-F": { subject: "biology", file: "2024_Biology_119_SetF.pdf" },
+  "2023-118-F": { subject: "chemistry", file: "2023_Chemistry_118_SetF.pdf" },
+  "2023-121-E": { subject: "maths", file: "2023_Mathematics_121_SetE.pdf" },
+  "2022-117-I": { subject: "physics", file: "2022_Physics_117_SetI.pdf" },
 };
 
 /**

@@ -15,8 +15,8 @@ const papers = readdirSync(DATA)
   .map((f) => JSON.parse(readFileSync(join(DATA, f), "utf8")) as BiPaper);
 
 describe("biManifest (Bihar Board Class 12)", () => {
-  it("has all eight papers", () => {
-    expect(papers.length).toBe(8);
+  it("has all fifteen papers", () => {
+    expect(papers.length).toBe(15);
   });
 
   it.each(papers.map((p) => [`${p.year}-${p.paper}`, p] as const))("%s reaches its printed maximum", (_id, paper) => {
