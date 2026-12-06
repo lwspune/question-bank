@@ -16,8 +16,8 @@ const papers = readdirSync(DATA)
   .map((f) => JSON.parse(readFileSync(join(DATA, f), "utf8")) as TnPaper);
 
 describe("tnManifest (Tamil Nadu Board Class 12)", () => {
-  it("has all eight papers", () => {
-    expect(papers.length).toBe(8);
+  it("has all sixteen papers", () => {
+    expect(papers.length).toBe(16);
   });
 
   it.each(papers.map((p) => [`${p.year}-${p.paper}`, p] as const))("%s passes the solved gate and reaches its printed maximum", (_id, paper) => {
