@@ -126,6 +126,46 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## Telangana Board Class 12 PCMB (`telangana-12`, PUBLIC 2026-12-06)
+
+**Source.** TGBIE posts no past papers: scans of the board's print (English version) hosted by Sakshi Education ("Previous Papers-2025"), March 2025 only: Physics (0219), Chemistry (0223), Mathematics Paper IIA (0266) and IIB (0293), Botany (0227) and Zoology (0231), Paper II each. Maths IIB is a phone photo of the print. No 2026 board-print scan was openly available on 2026-12-06 (Sakshi and PW stop at 2025): add 2026 when one appears. Runbook: `scripts/ts-12/README.md`.
+
+**Outcome.** 132 rows PUBLIC, 6 papers on /question-papers, every one written (no MCQs, so no mocks and no key to compare against); every model answer is ours. No figures printed.
+
+**Traps.** (1) Two papers share a DB subject: Maths IIA and IIB are both Mathematics, Botany and Zoology both Biology; a paper's `kind` (config `KINDS`) names it, and its title says which paper. (2) Telangana still teaches what the rationalised NCERT books dropped (quadratic expressions, partial fractions, the binomial theorem for a rational index, transport in plants, mineral nutrition, digestion): `TS_EXTRA` in config, on top of the CBSE 11 + 12 catalog. (3) Sections B and C print "answer any N" with no compulsory question; Maths Section C carries 7 marks a question, science 8.
+
+## Tamil Nadu Board Class 12 PCMB (`tamil-nadu-12`, PUBLIC 2026-12-06)
+
+**Source.** The DGE posts no past papers: scans of the board's print hosted by selfstudys.com, March 2025 and March 2026, Physics (8317 / 9017), Chemistry (8322 / 9022), Mathematics (8312 / 9012) and the combined Biology paper (8327 / 9027), one set each. Each question prints Tamil above English; English only (owner). The selfstudys 2025 Maths scan lacks printed page 9, read from a padasalai.info scan of the same print. Runbook: `scripts/tn-12/README.md`.
+
+**Outcome.** 372 rows PUBLIC, 8 papers on /question-papers (132 MCQ, 240 written), 3 figures. No key exists, so every answer is ours; pen ticks on three scans are a second reading: 7 disagreed and our answer stood each time (2026 Maths: 5 of its ticks wrong). No grace. The 2026 Biology scan carries a candidate's marks, about half wrong, so it was not read at all.
+
+**Traps.** (1) Parts II and III print "Answer any six. Question No. 24 is compulsory": `PAPER_RULES` blocks carry a `compulsory` ref, said in the section note. (2) Biology is two papers in one (Bio-Botany, Bio-Zoology), each numbered from 1: refs `B<n>` / `Z<n>`, sections `B1`-`Z4` with their own titles. (3) 2026 Maths Q12's English is garbled, so it is read from the Tamil, with a Note. (4) A draft helper that turns a literal `\n` into a line break eats LaTeX `\neg` and `\notin` (24 hits here): scan for a line starting `eg`/`otin` before committing.
+
+## Rajasthan Board Class 12 PCMB (`rajasthan-12`, PUBLIC 2026-12-06)
+
+**Source.** BSER posts no past papers: scans of the board's print hosted by selfstudys.com, 2025 (March) and 2026 (February), Physics (SS-40), Chemistry (SS-41), Mathematics (SS-15), Biology (SS-42), one paper each (no sets). Each question prints Hindi then English; English only (owner). Runbook: `scripts/rbse-12/README.md`.
+
+**Outcome.** 467 rows PUBLIC, 8 papers on /question-papers (144 MCQ, 323 written), 9 figures. No key exists, so every answer is ours; pen ticks on three scans are a second reading: 12 disagreed and our answer stood each time (2025 Physics: 8 of 17 ticks wrong). 2026 Biology Q1(xi) is grace (two options are both +/- interactions). 2025 Maths Q11 repeats 2026 Q18 (OR) word for word, so the two papers share one row.
+
+**Traps.** (1) Sections A-D are printed: a row carries its section, and Section A holds every objective part (18 MCQs, fill-ins, one-word answers). (2) Science papers carry half marks (1/2 an MCQ, 1 1/2 a Section B question); `marks` is numeric all the way to the papers table. (3) Where Hindi and English differ, the paper says Hindi is valid: 2025 Biology Q1(xviii) drops a "not" in English, so the stem is kept as printed and a **Note:** gives the Hindi reading. (4) Two scans skip printed page 2 (2026 Chemistry, 2025 Maths); every question is still present, since each paper reaches its printed maximum.
+
+## MP Board Class 12 PCMB (`mp-12`, PUBLIC 2026-12-06)
+
+**Source.** MPBSE posts no past papers: scans of the board's print hosted by selfstudys.com, Set A of each paper, 2025 (March) and 2026 (February), Physics, Chemistry, Mathematics (2025 "Higher Mathematics"), Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/mpbse-12/README.md`.
+
+**Outcome.** 446 rows PUBLIC, 8 papers on /question-papers (48 MCQ, 398 written), no figures. No key exists, so every answer is ours; the few pen ticks on the scans are a second reading: 3 disagreed and our answer stood each time (`data/<id>.settled.json`). 2025 Maths Q1(vi) is grace (as printed, odd prime on each die gives 1/9, no option).
+
+**Traps.** (1) The paper prints no sections: Q1-Q5 are objective parts (MCQ, fill in, true/false, match, one word), each a row (`Q1i`, printed "1(i)"); Q6 onward each offer an OR (`Q6OR`, `alternativeTo`). (2) MPBSE prints a new paper code each year, so a paper id is `<year>-<code>-<set>`. (3) Misprints are kept as printed with a **Note:** opening the solution (2025 Maths Q4(vii), 2025 Biology Q2(ii)).
+
+## Bihar Board Class 12 PCMB (`bihar-12`, PUBLIC 2026-12-06)
+
+**Source.** BSEB posts no past papers: scans of the board's print hosted by selfstudys.com, one set per paper, 2025 and 2026 (February), Physics, Chemistry, Mathematics, Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/bseb-inter/README.md`.
+
+**Outcome.** 851 rows PUBLIC, 8 papers on /question-papers (619 MCQ, 232 written), no figures. No key is open, so every MCQ is solved here; a reader's pen ticks are a second reading only: 166 of 326 disagreed and our answer stood every time (Maths 2025: 39 of 56 ticks wrong). 8 questions defective as printed are grace with a note.
+
+**Traps.** (1) Numbering restarts in Section B, so refs carry the section (A1, B1). (2) 2026 Biology Set A and 2025 Maths Set A were rejected (a retyped transcription; a scan that stops at Q100). (3) BSEB examines old-NCERT chapters and, in 2025 Biology, Class 11 topics: `EXTRA_CHAPTERS`.
+
 ## Karnataka II PUC PCMB (`karnataka-12`, PUBLIC 2026-12-04)
 
 **Source.** KSEAB's own PDFs from its II PUC student corner: the 2026 Exam 1 (March) and Exam 2 (April) papers for Physics, Chemistry, Mathematics and Biology, each with KSEAB's scheme of evaluation. The site keeps only the latest cycle, so 2025 is gone. Papers print Kannada then English; English only (owner). Runbook: `scripts/kseab-puc/README.md`.

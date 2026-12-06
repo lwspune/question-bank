@@ -29,6 +29,11 @@ export type ExamSlug =
   | "up-board-10"
   | "up-board-12"
   | "karnataka-12"
+  | "bihar-12"
+  | "mp-12"
+  | "rajasthan-12"
+  | "tamil-nadu-12"
+  | "telangana-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -80,7 +85,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board" | "Telangana Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -754,6 +759,102 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     std: 12,
   },
   {
+    slug: "bihar-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Bihar Board Class 12",
+    examName: "Bihar Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // BSEB's Intermediate (Science) papers of 2025 and 2026 (February), one set
+    // each of Physics, Chemistry, Mathematics and Biology (scripts/bseb-inter/).
+    // No key is open, so every MCQ is solved here. English only (owner,
+    // 2026-12-04): the Hindi print is not stored. NOT boardExam, for the isc-12
+    // reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks yet: Section A is "answer any 35 of 70" on an OMR sheet, so a
+    // whole paper is not a timed MCQ mock; chapter tests are a follow-up.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Bihar Board",
+    std: 12,
+  },
+  {
+    slug: "mp-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "MP Board Class 12",
+    examName: "MP Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // MPBSE's Higher Secondary papers of 2025 (March) and 2026 (February), Set A
+    // of Physics, Chemistry, Mathematics and Biology (scripts/mpbse-12/). No key
+    // is published, so every answer is ours. English only (owner, 2026-12-04):
+    // the Hindi print is not stored. NOT boardExam, for the isc-12 reason: no
+    // textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Q1 prints six MCQs a paper, the rest is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "MP Board",
+    std: 12,
+  },
+  {
+    slug: "rajasthan-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Rajasthan Board Class 12",
+    examName: "Rajasthan Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // BSER's Senior Secondary papers of 2025 (March) and 2026 (February):
+    // Physics, Chemistry, Mathematics and Biology (scripts/rbse-12/). No key
+    // is published, so every answer is ours. English only (owner, 2026-12-06):
+    // the Hindi print is not stored. NOT boardExam, for the isc-12 reason: no
+    // textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Q1 prints eighteen MCQs a paper, the rest is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Rajasthan Board",
+    std: 12,
+  },
+  {
+    slug: "tamil-nadu-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Tamil Nadu Board Class 12",
+    examName: "Tamil Nadu Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // The DGE's Higher Secondary (+2) papers of March 2025 and March 2026:
+    // Physics, Chemistry, Mathematics and the combined Biology paper
+    // (scripts/tn-12/). No key is published, so every answer is ours. English
+    // only (owner, 2026-12-06): the Tamil print is not stored. NOT boardExam,
+    // for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Part I prints 15-20 MCQs a paper, the rest is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Tamil Nadu Board",
+    std: 12,
+  },
+  {
+    slug: "telangana-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Telangana Board Class 12",
+    examName: "Telangana Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // TGBIE's Intermediate Second Year papers of March 2025: Physics, Chemistry,
+    // Mathematics IIA and IIB, Botany and Zoology (scripts/ts-12/). Every
+    // question is written and no key is published, so every answer is ours.
+    // English only (owner, 2026-12-06). NOT boardExam, for the isc-12 reason:
+    // no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: no MCQs at all.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Telangana Board",
+    std: 12,
+  },
+  {
     slug: "mh-sb-9",
     passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
@@ -941,7 +1042,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // NTA's final keys (scripts/ugc-net/). Added 2026-11-10 on the owner's call
     // (graduate focus), with no student request yet.
     tier: "graduate",
-    goal: "government",
+    goal: "teaching", // owner 2026-12-06: the college-teaching exam, beside CTET
     displayName: "UGC NET",
     examName: "UGC NET", // must match the `exams` DB row exactly
     // PUBLIC since 2026-11-10: June 2024, 20 shifts, 1,000 q, every one with a
@@ -1537,7 +1638,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // medium. MSTA's own booklets 2010-2024 (scripts/homi-bhabha/README.md);
     // the Marathi booklet is stored as a translation of the English row.
     tier: "school",
-    goal: "science",
+    goal: "scholarship", // owner 2026-12-06: a talent search, with the scholarships, not with JEE and NEET
     displayName: "Homi Bhabha Class 6",
     examName: "Homi Bhabha Class 6", // must match the `exams` DB row exactly
     family: "Homi Bhabha",
@@ -1559,7 +1660,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // chapter of 10+ questions. English only until the Marathi translations
     // land: `bilingual` comes on with them.
     tier: "school",
-    goal: "science",
+    goal: "scholarship", // owner 2026-12-06: a talent search, with the scholarships, not with JEE and NEET
     displayName: "Homi Bhabha Class 9",
     examName: "Homi Bhabha Class 9", // must match the `exams` DB row exactly
     family: "Homi Bhabha",

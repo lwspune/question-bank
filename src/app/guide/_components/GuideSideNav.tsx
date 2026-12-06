@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ChevronDown, Menu } from "lucide-react";
 import {
   Sheet,
@@ -13,7 +13,14 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { sideNavSegments, type SideNavGroup } from "@/lib/nav/sideNavGroups";
+import {
+  familyRuns,
+  headingRuns,
+  sideNavSegments,
+  type SideNavFamily,
+  type SideNavGroup,
+  type SideNavHeading,
+} from "@/lib/nav/sideNavGroups";
 import { mineFirstItems } from "@/lib/pyqs/examMenu";
 import { useMyExams } from "@/lib/viewer/useMyExams";
 
@@ -30,6 +37,12 @@ export type SideNavItem = {
   slug?: string;
   /** A collapsed family's member exams (/mock's MPSC): it is the viewer's when one of these is. */
   members?: string[];
+  /** The exam family this item belongs to (the PYQs menu, 2026-12-06): inside
+   *  a folding section, 2+ items of one family fold into one row. */
+  family?: SideNavFamily;
+  /** The heading this item sits under inside a folding section (the PYQs
+   *  menu's goals, 2026-12-06): a plain label, not a fold. */
+  heading?: SideNavHeading;
 };
 
 type Props = {
@@ -64,6 +77,8 @@ function NavList({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  // The rail and the phone sheet each render this list: ids must differ.
+  const uid = useId();
   const landing = landingHref ?? items[0]?.href;
 
   const isActive = (href: string) => {
@@ -72,8 +87,10 @@ function NavList({
     return pathname === href || pathname.startsWith(href + "/");
   };
 
+  const itemActive = (item: SideNavItem) => isActive(item.href) || (item.alsoActive ?? []).some(isActive);
+
   const link = (item: SideNavItem) => {
-    const active = isActive(item.href) || (item.alsoActive ?? []).some(isActive);
+    const active = itemActive(item);
     return (
       <li key={item.href}>
         <Link
@@ -96,6 +113,27 @@ function NavList({
     );
   };
 
+  // An exam family (MPSC's nine exams, SSC's four) folds into one row inside
+  // its stage (owner, 2026-12-06); open when it holds the page's own link.
+  const familyRows = (rows: SideNavItem[]) =>
+    familyRuns(rows).map((run) =>
+      run.family ? (
+        <li key={`family-${run.family.key}`}>
+          <details open={run.items.some(itemActive)} className="group/family">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+              <span>
+                {run.family.label} <span className="font-normal">({run.items.length})</span>
+              </span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/family:rotate-180" aria-hidden />
+            </summary>
+            <ul className="mt-1 space-y-1 border-l pl-2 ml-3">{run.items.map(link)}</ul>
+          </details>
+        </li>
+      ) : (
+        run.items.map(link)
+      )
+    );
+
   return (
     <ul className="space-y-1">
       {sideNavSegments(items).map((seg, i) =>
@@ -104,14 +142,34 @@ function NavList({
           // <details>, so every link stays in the HTML for crawlers; open when
           // it holds the page's own link.
           <li key={`group-${seg.group.label}`} className={i > 0 ? "pt-1" : undefined}>
-            <details open={seg.items.some((it) => isActive(it.href) || (it.alsoActive ?? []).some(isActive))} className="group/section">
+            <details open={seg.items.some(itemActive)} className="group/section">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-wider text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                 <span>
                   {seg.group.label} <span className="font-normal text-muted-foreground">({seg.items.length})</span>
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open/section:rotate-180" aria-hidden />
               </summary>
-              <ul className="mt-1 space-y-1 border-l pl-2 ml-3">{seg.items.map(link)}</ul>
+              <ul className="mt-1 space-y-1 border-l pl-2 ml-3">
+                {/* Inside a stage, small headings by what the exam is for
+                    (owner, 2026-12-06): labels, not folds, so no extra tap. */}
+                {headingRuns(seg.items).map((hr) =>
+                  hr.heading ? (
+                    <li key={`heading-${hr.heading.key}`} className="pt-2 first:pt-0">
+                      <p
+                        id={`${uid}-heading-${hr.heading.key}`}
+                        className="px-3 pb-1 text-xs font-semibold text-muted-foreground"
+                      >
+                        {hr.heading.label}
+                      </p>
+                      <ul aria-labelledby={`${uid}-heading-${hr.heading.key}`} className="space-y-1">
+                        {familyRows(hr.items)}
+                      </ul>
+                    </li>
+                  ) : (
+                    familyRows(hr.items)
+                  )
+                )}
+              </ul>
             </details>
           </li>
         ) : seg.group ? (

@@ -1,0 +1,214 @@
+{
+  "answers": [
+    {
+      "number": 1,
+      "label": "Q.1",
+      "finalAnswer": "966000",
+      "solution": "Use the identity \\(a^2 - b^2 = (a+b)(a-b)\\) with \\(a = 983\\), \\(b = 17\\).\n\\(983^2 - 17^2 = (983 + 17)(983 - 17)\\)\n\\(= 1000 \\times 966\\)\n\\(= 966000\\)\nSo, the answer is 966000.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 2,
+      "label": "Q.2",
+      "finalAnswer": "-3a^2 - 2b^2 + 4c^2 - ab + 6bc - 7ac",
+      "solution": "First expand each expression.\n\\(4c(-a+b+c) = -4ac + 4bc + 4c^2\\)\n\\(3a(a+b+c) = 3a^2 + 3ab + 3ac\\)\n\\(2b(a-b+c) = 2ab - 2b^2 + 2bc\\)\nSo \\(3a(a+b+c) - 2b(a-b+c) = 3a^2 + 3ab + 3ac - 2ab + 2b^2 - 2bc = 3a^2 + 2b^2 + ab + 3ac - 2bc\\)\nNow subtract this from \\(4c(-a+b+c)\\):\n\\((-4ac + 4bc + 4c^2) - (3a^2 + 2b^2 + ab + 3ac - 2bc)\\)\n\\(= -4ac + 4bc + 4c^2 - 3a^2 - 2b^2 - ab - 3ac + 2bc\\)\n\\(= -3a^2 - 2b^2 + 4c^2 - ab + 6bc - 7ac\\)\nSo, the answer is \\(-3a^2 - 2b^2 + 4c^2 - ab + 6bc - 7ac\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 3,
+      "label": "Q.3",
+      "finalAnswer": "3125",
+      "solution": "Write \\(10^{-5} = 2^{-5} \\times 5^{-5}\\), \\(125 = 5^3\\) and \\(6^{-5} = 2^{-5} \\times 3^{-5}\\).\n\\(\\frac{3^{-5} \\times 2^{-5} \\times 5^{-5} \\times 5^{3}}{5^{-7} \\times 2^{-5} \\times 3^{-5}}\\)\nCancel \\(3^{-5}\\) and \\(2^{-5}\\) from top and bottom:\n\\(= \\frac{5^{-5} \\times 5^{3}}{5^{-7}} = 5^{-5 + 3 + 7} = 5^{5}\\)\n\\(= 3125\\)\nSo, the answer is 3125.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 4,
+      "label": "Q.4",
+      "finalAnswer": "1/16",
+      "solution": "Use \\(\\left(\\frac{1}{a}\\right)^{-n} = a^n\\).\n\\(\\left(\\frac{1}{3}\\right)^{-2} = 3^2 = 9\\)\n\\(\\left(\\frac{1}{2}\\right)^{-3} = 2^3 = 8\\)\n\\(\\left(\\frac{1}{4}\\right)^{-2} = 4^2 = 16\\)\nSo the expression is \\((9 - 8) \\div 16 = 1 \\div 16 = \\frac{1}{16}\\).\nSo, the answer is \\(\\frac{1}{16}\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 5,
+      "label": "Q.5",
+      "finalAnswer": "3(m + 1)(m + 2)",
+      "solution": "Take out the common factor 3:\n\\(3m^2 + 9m + 6 = 3(m^2 + 3m + 2)\\)\nSplit the middle term: \\(3m = 2m + m\\), since \\(2 \\times 1 = 2\\) and \\(2 + 1 = 3\\).\n\\(m^2 + 3m + 2 = m^2 + 2m + m + 2 = m(m + 2) + 1(m + 2) = (m + 1)(m + 2)\\)\nSo, \\(3m^2 + 9m + 6 = 3(m + 1)(m + 2)\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 6,
+      "label": "Q.6",
+      "finalAnswer": "3 : 4",
+      "solution": "Speed of the pedestrian \\(= \\frac{50 \\text{ m}}{1 \\text{ min}} = 50\\) m/min.\nCyclist: 3 km = 3000 m, so speed \\(= \\frac{3000}{45} = \\frac{200}{3}\\) m/min.\nRatio of speeds \\(= 50 : \\frac{200}{3}\\)\nMultiply both by 3: \\(150 : 200 = 3 : 4\\)\nSo, the ratio of their speeds is 3 : 4.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 7,
+      "label": "Q.7",
+      "finalAnswer": "911.25 (about 911)",
+      "solution": "The population falls by 10% each decade, so after each decade it is \\(90\\% = \\frac{9}{10}\\) of what it was.\nPopulation after 3 decades \\(= 1250 \\times \\left(1 - \\frac{10}{100}\\right)^3\\)\n\\(= 1250 \\times \\frac{9}{10} \\times \\frac{9}{10} \\times \\frac{9}{10}\\)\n\\(= 1250 \\times \\frac{729}{1000} = 911.25\\)\nSince people are counted in whole numbers, the expected population is about 911.\nSo, the answer is 911.25, that is about 911.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 8,
+      "label": "Q.8",
+      "finalAnswer": "1 hour 12 minutes (6/5 hours)",
+      "solution": "In 1 hour the small pump fills \\(\\frac{1}{3}\\) of the tank.\nIn 1 hour the large pump fills \\(\\frac{1}{2}\\) of the tank.\nTogether in 1 hour they fill \\(\\frac{1}{3} + \\frac{1}{2} = \\frac{2 + 3}{6} = \\frac{5}{6}\\) of the tank.\nTime to fill the whole tank \\(= \\frac{6}{5}\\) hours \\(= 1\\frac{1}{5}\\) hours.\n\\(\\frac{1}{5}\\) hour \\(= 12\\) minutes.\nSo, the tank is filled in 1 hour 12 minutes.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 9,
+      "label": "Q.9",
+      "finalAnswer": "50/3 m/s (about 16.67 m/s)",
+      "solution": "Distance in the first part \\(= 50 \\times 2 = 100\\) km.\n60 minutes = 1 hour, so distance in the second part \\(= 80 \\times 1 = 80\\) km.\nTotal distance \\(= 100 + 80 = 180\\) km; total time \\(= 2 + 1 = 3\\) hours.\nAverage speed \\(= \\frac{180}{3} = 60\\) km/h.\nTo change km/h to m/s multiply by \\(\\frac{5}{18}\\):\n\\(60 \\times \\frac{5}{18} = \\frac{50}{3} = 16\\frac{2}{3}\\) m/s.\nSo, her average speed is \\(\\frac{50}{3}\\) m/s, about 16.67 m/s.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 10,
+      "label": "Q.10",
+      "finalAnswer": "102",
+      "solution": "The first 50 multiples of 4 are \\(4, 8, 12, \\ldots, 200\\), that is \\(4 \\times 1, 4 \\times 2, \\ldots, 4 \\times 50\\).\nSum \\(= 4 \\times (1 + 2 + \\ldots + 50) = 4 \\times \\frac{50 \\times 51}{2} = 4 \\times 1275 = 5100\\)\nMean \\(= \\frac{5100}{50} = 102\\)\nSo, the mean is 102.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 11,
+      "label": "Q.11",
+      "finalAnswer": "58",
+      "solution": "In each case the remainder is 2 less than the divisor: \\(4 - 2 = 2\\), \\(5 - 3 = 2\\), \\(6 - 4 = 2\\).\nSo if we add 2 to the number, it becomes exactly divisible by 4, 5 and 6.\nThe smallest number divisible by 4, 5 and 6 is their LCM.\n\\(4 = 2^2\\), \\(5 = 5\\), \\(6 = 2 \\times 3\\), so LCM \\(= 2^2 \\times 3 \\times 5 = 60\\).\nRequired number \\(= 60 - 2 = 58\\).\nCheck: \\(58 = 4 \\times 14 + 2\\), \\(58 = 5 \\times 11 + 3\\), \\(58 = 6 \\times 9 + 4\\).\nSo, the smallest such number is 58.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 12,
+      "label": "Q.12",
+      "finalAnswer": "247, 260, 273, 286, 299, 312, 325, 338, 351, 364, 377",
+      "solution": "\\(243 \\div 13\\) gives quotient 18 and remainder 9, so the first multiple of 13 after 243 is \\(13 \\times 19 = 247\\).\n\\(377 = 13 \\times 29\\), so 377 itself is divisible by 13.\nThe required numbers are \\(13 \\times 19, 13 \\times 20, \\ldots, 13 \\times 29\\):\n247, 260, 273, 286, 299, 312, 325, 338, 351, 364, 377.\nSo, there are 11 such numbers: 247, 260, 273, 286, 299, 312, 325, 338, 351, 364, 377.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 13,
+      "label": "Q.13",
+      "finalAnswer": "360°",
+      "solution": "ABCD is a quadrilateral, so \\(\\angle A + \\angle B + \\angle C + \\angle D = 360^\\circ\\).\nAt each vertex, the sides of ABCD are extended to form a triangle outside. The angle of that triangle at the vertex is vertically opposite to the angle of the quadrilateral, so it is equal to it.\nIn the triangle at A: \\(p + q + \\angle A = 180^\\circ\\), so \\(p + q = 180^\\circ - \\angle A\\).\nSimilarly \\(r + s = 180^\\circ - \\angle B\\), \\(t + u = 180^\\circ - \\angle C\\), \\(v + w = 180^\\circ - \\angle D\\).\nAdding: \\(p + q + r + s + t + u + v + w = 4 \\times 180^\\circ - (\\angle A + \\angle B + \\angle C + \\angle D)\\)\n\\(= 720^\\circ - 360^\\circ = 360^\\circ\\)\nSo, the sum is \\(360^\\circ\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 14,
+      "label": "Q.14",
+      "finalAnswer": "132°",
+      "solution": "The pentagon and the hexagon share a side. Angle x is at the right end of this common side, between the pentagon's diagonal (going up to its top vertex) and the hexagon's diagonal (going down to its far bottom vertex).\nPentagon: each interior angle \\(= \\frac{(5-2) \\times 180^\\circ}{5} = 108^\\circ\\). The two diagonals from a vertex divide this angle into three equal parts of \\(36^\\circ\\). The diagonal to the top vertex is the second one from the common side, so the angle between the common side and this diagonal \\(= 2 \\times 36^\\circ = 72^\\circ\\).\nHexagon: each interior angle \\(= \\frac{(6-2) \\times 180^\\circ}{6} = 120^\\circ\\). The diagonal drawn goes to the opposite vertex (the longest diagonal), which bisects the angle, so the angle between the common side and this diagonal \\(= 60^\\circ\\).\n\\(x = 72^\\circ + 60^\\circ = 132^\\circ\\)\nSo, \\(\\angle x = 132^\\circ\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 15,
+      "label": "Q.15",
+      "finalAnswer": "x = 27",
+      "solution": "Change mixed numbers to fractions: \\(6\\frac{1}{2} = \\frac{13}{2}\\), \\(1\\frac{1}{5} = \\frac{6}{5}\\), \\(7\\frac{1}{12} = \\frac{85}{12}\\).\n\"of\" means multiply: \\(\\frac{x-2}{4} \\times \\frac{6}{5} = \\frac{3(x-2)}{10}\\), and \\(\\frac{2x-3}{2} \\times \\frac{2}{3} = \\frac{2x-3}{3}\\).\nThe equation becomes \\(\\frac{13}{2} - \\frac{3(x-2)}{10} + \\frac{2x-3}{3} - \\frac{1}{4} = \\frac{x-1}{3} + \\frac{85}{12}\\)\nMultiply every term by 60 (LCM of 2, 10, 3, 4, 12):\n\\(390 - 18(x-2) + 20(2x-3) - 15 = 20(x-1) + 425\\)\n\\(390 - 18x + 36 + 40x - 60 - 15 = 20x - 20 + 425\\)\n\\(22x + 351 = 20x + 405\\)\n\\(2x = 54\\)\n\\(x = 27\\)\nSo, \\(x = 27\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 16,
+      "label": "Q.16",
+      "finalAnswer": "9976",
+      "solution": "The largest 4-digit number is 9999.\nDivide 9999 by 86: \\(86 \\times 116 = 9976\\), and \\(9999 - 9976 = 23\\). So the remainder is 23.\nSubtract the remainder: \\(9999 - 23 = 9976\\).\nCheck: \\(9976 \\div 86 = 116\\) exactly.\nSo, the largest 4-digit number divisible by 86 is 9976.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 17,
+      "label": "Q.17",
+      "finalAnswer": "5 : 1",
+      "solution": "Let the speed of the boat in still water be \\(b\\) and the speed of the current be \\(c\\).\nSpeed against the current (upstream) \\(= b - c\\); speed with the current (downstream) \\(= b + c\\).\nGiven: \\(b - c = \\frac{2}{3}(b + c)\\)\n\\(3b - 3c = 2b + 2c\\)\n\\(b = 5c\\)\nSo \\(b : c = 5 : 1\\).\nSo, the ratio is 5 : 1.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 18,
+      "label": "Q.18",
+      "finalAnswer": "x = 15; y = 12; z = 20",
+      "solution": "In rectangle ABCD, \\(\\angle ADC = 90^\\circ\\). DE is perpendicular to the diagonal AC, with AE = 9 and EC = 16.\nTriangles AED and DEC are similar (each is similar to triangle ADC), so \\(\\frac{AE}{DE} = \\frac{DE}{EC}\\), giving \\(DE^2 = AE \\times EC\\).\n\\(y^2 = 9 \\times 16 = 144\\), so \\(y = 12\\).\nIn right triangle AED: \\(x^2 = AE^2 + DE^2 = 81 + 144 = 225\\), so \\(x = 15\\).\nIn right triangle DEC: \\(z^2 = DE^2 + EC^2 = 144 + 256 = 400\\), so \\(z = 20\\).\nCheck: \\(AC = 25\\) and \\(x^2 + z^2 = 225 + 400 = 625 = 25^2\\).\nSo, \\(x = 15\\), \\(y = 12\\), \\(z = 20\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 19,
+      "label": "Q.19",
+      "finalAnswer": "14",
+      "solution": "Use the identity \\(\\left(x - \\frac{1}{x}\\right)^3 = x^3 - \\frac{1}{x^3} - 3\\left(x - \\frac{1}{x}\\right)\\).\nSo \\(x^3 - \\frac{1}{x^3} = \\left(x - \\frac{1}{x}\\right)^3 + 3\\left(x - \\frac{1}{x}\\right)\\)\n\\(= 2^3 + 3 \\times 2 = 8 + 6 = 14\\)\nSo, the value is 14.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 20,
+      "label": "Q.20",
+      "finalAnswer": "33 cm",
+      "solution": "The tip of the minute hand moves along a circle of radius 3.5 cm and goes round once every hour.\nIn 1 hour it covers the circumference \\(= 2\\pi r = 2 \\times \\frac{22}{7} \\times 3.5 = 22\\) cm.\nIn \\(1\\frac{1}{2}\\) hours it makes \\(1\\frac{1}{2}\\) rounds, so the distance \\(= \\frac{3}{2} \\times 22 = 33\\) cm.\nSo, the distance covered is 33 cm.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 21,
+      "label": "Q.21",
+      "finalAnswer": "₹ 4,050",
+      "solution": "Mobile: SP = ₹ 3,450 at a profit of 15%.\nCP of mobile \\(= \\frac{100}{115} \\times 3450 = 3000\\), so CP = ₹ 3,000.\nProfit on mobile \\(= 3450 - 3000 = ₹ 450\\).\nThere is no gain or loss overall, so the loss on the guitar must be ₹ 450.\nThe loss on the guitar is 10% of its CP: \\(\\frac{10}{100} \\times \\text{CP} = 450\\), so CP of guitar = ₹ 4,500.\nSP of guitar \\(= 4500 - 450 = ₹ 4,050\\).\nCheck: total CP \\(= 3000 + 4500 = 7500\\); total SP \\(= 3450 + 4050 = 7500\\). No profit, no loss.\nSo, the selling price of the guitar is ₹ 4,050.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 22,
+      "label": "Q.22",
+      "finalAnswer": "24°; 72°; 36°; 84°; 144°",
+      "solution": "Total votes \\(= 2 + 6 + 3 + 7 + 12 = 30\\).\nCentral angle of each sector \\(= \\frac{\\text{votes}}{30} \\times 360^\\circ = \\text{votes} \\times 12^\\circ\\).\nRita: \\(2 \\times 12^\\circ = 24^\\circ\\)\nSita: \\(6 \\times 12^\\circ = 72^\\circ\\)\nGeeta: \\(3 \\times 12^\\circ = 36^\\circ\\)\nMeeta: \\(7 \\times 12^\\circ = 84^\\circ\\)\nBabita: \\(12 \\times 12^\\circ = 144^\\circ\\)\nCheck: \\(24 + 72 + 36 + 84 + 144 = 360^\\circ\\).\nTo draw: draw a circle of any convenient radius and one radius. With a protractor, mark off the angles 24°, 72°, 36°, 84° and 144° one after another from this radius, draw the radii, and label each sector with the student's name (and votes).\nSo, the sector angles are Rita 24°, Sita 72°, Geeta 36°, Meeta 84°, Babita 144°.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 23,
+      "label": "Q.23",
+      "finalAnswer": "100 days",
+      "solution": "A's 1 day work \\(= \\frac{1}{20}\\); B's 1 day work \\(= \\frac{1}{15}\\).\n(A + B)'s 1 day work \\(= \\frac{1}{20} + \\frac{1}{15} = \\frac{3 + 4}{60} = \\frac{7}{60}\\).\nWork done in 6 days \\(= 6 \\times \\frac{7}{60} = \\frac{7}{10}\\).\nRemaining work \\(= 1 - \\frac{7}{10} = \\frac{3}{10}\\), done by A and C in 5 days.\n(A + C)'s 1 day work \\(= \\frac{3}{10} \\div 5 = \\frac{3}{50}\\).\nC's 1 day work \\(= \\frac{3}{50} - \\frac{1}{20} = \\frac{6 - 5}{100} = \\frac{1}{100}\\).\nSo C alone can finish the work in 100 days.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 24,
+      "label": "Q.24",
+      "finalAnswer": "192√3 cm² (about 332.55 cm²)",
+      "solution": "Let the side of the equilateral triangle be \\(a\\) and the interior point be O. Join O to the three vertices; this divides the triangle into three triangles, each with base \\(a\\) and heights 6, 8 and 10 cm.\nArea \\(= \\frac{1}{2} a \\times 6 + \\frac{1}{2} a \\times 8 + \\frac{1}{2} a \\times 10 = \\frac{1}{2} a \\times 24 = 12a\\)\nAlso, area of an equilateral triangle \\(= \\frac{\\sqrt{3}}{4} a^2\\).\n\\(\\frac{\\sqrt{3}}{4} a^2 = 12a\\), so \\(a = \\frac{48}{\\sqrt{3}} = 16\\sqrt{3}\\) cm.\nArea \\(= 12a = 12 \\times 16\\sqrt{3} = 192\\sqrt{3}\\) cm².\nTaking \\(\\sqrt{3} = 1.732\\): area \\(\\approx 332.55\\) cm².\nSo, the area of the triangle is \\(192\\sqrt{3}\\) cm², about 332.55 cm².",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 25,
+      "label": "Q.25",
+      "finalAnswer": "₹ 5,04,000",
+      "solution": "Volume of the three cubes \\(= 3^3 + 4^3 + 5^3 = 27 + 64 + 125 = 216\\) cm³.\nThe new cube has the same volume, so its edge \\(= \\sqrt[3]{216} = 6\\) cm.\nLateral surface area of the new cube \\(= 4 \\times 6^2 = 4 \\times 36 = 144\\) cm².\nCost of coating \\(= 144 \\times 3500 = ₹ 5,04,000\\).\nSo, the cost is ₹ 5,04,000.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 26,
+      "label": "Q.26",
+      "finalAnswer": "x^6 + 1 = 0 (proved); 0",
+      "solution": "Given \\(x + \\frac{1}{x} = \\sqrt{3}\\).\nCube both sides: \\(x^3 + \\frac{1}{x^3} + 3\\left(x + \\frac{1}{x}\\right) = (\\sqrt{3})^3 = 3\\sqrt{3}\\)\n\\(x^3 + \\frac{1}{x^3} + 3\\sqrt{3} = 3\\sqrt{3}\\)\n\\(x^3 + \\frac{1}{x^3} = 0\\)\nMultiply both sides by \\(x^3\\): \\(x^6 + 1 = 0\\). Hence proved.\nSo \\(x^6 = -1\\).\nNow \\(x^{18} + x^{12} + x^6 + 1 = x^{12}(x^6 + 1) + (x^6 + 1) = (x^{12} + 1)(x^6 + 1)\\)\n\\(= (x^{12} + 1) \\times 0 = 0\\)\nSo, \\(x^{18} + x^{12} + x^6 + 1 = 0\\).",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 27,
+      "label": "Q.27",
+      "finalAnswer": "construction",
+      "solution": "Rough figure: the diagonal PR divides PQRS into triangle PQR (PQ = 4 cm, QR = 6 cm, PR = 7 cm) and triangle PRS (PR = 7 cm, RS = 5 cm, PS = 5.5 cm), on opposite sides of PR.\nSteps of construction:\n1. Draw a line segment PR = 7 cm.\n2. With P as centre and radius 4 cm, draw an arc on one side of PR.\n3. With R as centre and radius 6 cm, draw an arc cutting the arc of step 2 at Q.\n4. With P as centre and radius 5.5 cm, draw an arc on the other side of PR.\n5. With R as centre and radius 5 cm, draw an arc cutting the arc of step 4 at S.\n6. Join PQ, QR, RS and SP.\nPQRS is the required quadrilateral, with PQ = 4 cm, QR = 6 cm, RS = 5 cm, PS = 5.5 cm and diagonal PR = 7 cm.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 28,
+      "label": "Q.28",
+      "finalAnswer": "27",
+      "solution": "Let \\(A = a - 3\\), \\(B = b - 2\\), \\(C = c + 1\\).\nThen \\(A + B + C = (a + b + c) - 3 - 2 + 1 = 13 - 4 = 9\\).\nWe want the largest value of \\(A \\times B \\times C\\) where A, B, C are integers with \\(A \\ge -2\\), \\(B \\ge -1\\), \\(C \\ge 2\\) (because a, b, c are positive integers).\nIf all three are positive, then for a fixed sum the product is largest when the numbers are equal: \\(A = B = C = 3\\), product \\(= 27\\).\nIf two of them are negative, the only possibilities give at most \\((-2)(-1)(12) = 24\\), which is less than 27. If one or three are negative, or any is 0, the product is 0 or negative.\nSo the maximum is 27, at \\(a = 6\\), \\(b = 5\\), \\(c = 2\\) (check: \\(6 + 5 + 2 = 13\\) and \\(3 \\times 3 \\times 3 = 27\\)).\nSo, the maximum value is 27.",
+      "confidence": "HIGH"
+    },
+    {
+      "number": 29,
+      "label": "Q.29",
+      "finalAnswer": "5/28 km (about 178.57 m)",
+      "solution": "Reading: A, B and C start together from the pole and are all back at the pole after \\(3\\frac{3}{4}\\) hours, so each of them has walked a whole number of rounds of the path. The longest possible path is then the HCF of the three distances.\nTime \\(= 3\\frac{3}{4} = \\frac{15}{4}\\) h.\nDistance of A \\(= 5 \\times \\frac{15}{4} = \\frac{75}{4}\\) km\nDistance of B \\(= \\frac{36}{7} \\times \\frac{15}{4} = \\frac{135}{7}\\) km\nDistance of C \\(= \\frac{16}{3} \\times \\frac{15}{4} = 20\\) km\nHCF of fractions \\(= \\frac{\\text{HCF of numerators}}{\\text{LCM of denominators}} = \\frac{\\text{HCF}(75, 135, 20)}{\\text{LCM}(4, 7, 1)} = \\frac{5}{28}\\) km.\nCheck: A makes 105 rounds, B makes 108 rounds and C makes 112 rounds of \\(\\frac{5}{28}\\) km.\n\\(\\frac{5}{28}\\) km \\(= \\frac{5000}{28} \\approx 178.57\\) m.\nSo, the maximum possible length of the circular path is \\(\\frac{5}{28}\\) km, about 178.57 m.\nNote: the wording \"They reached to fixed pole\" is unclear; this answer reads it as all three being together at the starting pole after \\(3\\frac{3}{4}\\) hours.",
+      "confidence": "MED"
+    },
+    {
+      "number": 30,
+      "label": "Q.30",
+      "finalAnswer": "C.I. = ₹ 3,328; Amount = ₹ 23,328",
+      "solution": "P = ₹ 20,000, R = 8% per year, n = 2 years.\nAmount \\(= P\\left(1 + \\frac{R}{100}\\right)^n = 20000 \\times \\left(1 + \\frac{8}{100}\\right)^2\\)\n\\(= 20000 \\times \\frac{27}{25} \\times \\frac{27}{25} = 20000 \\times \\frac{729}{625} = 32 \\times 729 = 23328\\)\nAmount = ₹ 23,328.\nC.I. = Amount - P \\(= 23328 - 20000 = ₹ 3,328\\).\nSo, the compound interest is ₹ 3,328 and Meena has to pay ₹ 23,328 at the end of 2 years.",
+      "confidence": "HIGH"
+    }
+  ]
+}

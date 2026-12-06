@@ -21,7 +21,8 @@ import {
   type ForYouChapter,
 } from "@/lib/pyqs/forYou";
 import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
-import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
+import { pyqsSideNav, STAGE_GOAL_ORDER } from "@/lib/pyqs/pyqsNav";
+import { EXAM_GOALS } from "@/lib/exam/examGoals";
 import { EXAM_REGISTRY, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { examIndexCards, searchExams, startWith } from "@/lib/pyqs/examIndex";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
@@ -312,19 +313,26 @@ describe("chapterMarks", () => {
 });
 
 describe("yearChoices", () => {
-  it("All · Last 5 · Last 3 · the latest year", () => {
+  it("All · Last 5 · Last 3, then every year behind More, newest first (owner, 2026-12-06)", () => {
     const years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
-    expect(yearChoices(years)).toEqual([
+    const { ranges, more } = yearChoices(years);
+    expect(ranges).toEqual([
       { key: "all", label: "All years", from: null, to: null },
       { key: "last5", label: "Last 5 years", from: 2022, to: null },
       { key: "last3", label: "Last 3 years", from: 2024, to: null },
-      { key: "latest", label: "2026", from: 2026, to: 2026 },
     ]);
+    expect(more.map((c) => c.label)).toEqual([
+      "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015",
+    ]);
+    expect(more[0]).toEqual({ key: "y2026", label: "2026", from: 2026, to: 2026 });
+    expect(more.at(-1)).toEqual({ key: "y2015", label: "2015", from: 2015, to: 2015 });
   });
 
-  it("drops a choice that would be the same as All", () => {
-    expect(yearChoices([2026, 2024, 2025, 2025]).map((c) => c.key)).toEqual(["all", "latest"]);
-    expect(yearChoices([2022, 2023, 2024, 2025]).map((c) => c.key)).toEqual(["all", "last3", "latest"]);
+  it("drops a range that would be the same as All; every year is still under More", () => {
+    const three = yearChoices([2026, 2024, 2025, 2025]);
+    expect(three.ranges.map((c) => c.key)).toEqual(["all"]);
+    expect(three.more.map((c) => c.key)).toEqual(["y2026", "y2025", "y2024"]);
+    expect(yearChoices([2022, 2023, 2024, 2025]).ranges.map((c) => c.key)).toEqual(["all", "last3"]);
   });
 
   it("a chapter's years run from its first to its latest", () => {
@@ -334,8 +342,8 @@ describe("yearChoices", () => {
   });
 
   it("offers nothing with one year or none", () => {
-    expect(yearChoices([2026])).toEqual([]);
-    expect(yearChoices([])).toEqual([]);
+    expect(yearChoices([2026])).toEqual({ ranges: [], more: [] });
+    expect(yearChoices([])).toEqual({ ranges: [], more: [] });
   });
 });
 
@@ -393,10 +401,65 @@ describe("the PYQs Exams menu", () => {
     }
   });
 
-  it("keeps registry order inside a section", () => {
-    const nav = pyqsSideNav(["cds", "nda", "jee-mains"], "nda").slice(1);
-    const senior = EXAM_REGISTRY.filter((e) => ["nda", "jee-mains"].includes(e.slug)).map((e) => e.slug as string);
-    expect(nav.map((i) => i.slug)).toEqual([...senior, "cds"]);
+  // Owner, 2026-12-06 (second): inside each stage, small headings by what the
+  // exam is for (its registry goal), in a fixed order per stage.
+  it("puts the stage's exams under goal headings, in the stage's own order", () => {
+    const nav = pyqsSideNav(EXAM_REGISTRY.map((e) => e.slug as string), "nda").slice(1);
+    const headingsOf = (label: string) =>
+      nav.filter((i) => i.group?.label === label).map((i) => i.heading?.label).filter((l, k, a) => l !== a[k - 1]);
+    expect(headingsOf(TIER_LABELS.school)).toEqual(["School boards", "Defence schools", "Scholarships & olympiads"]);
+    expect(headingsOf(TIER_LABELS.senior)).toEqual(["Engineering & medical", "Defence", "School boards", "Management", "Law"]);
+    expect(headingsOf(TIER_LABELS.graduate)).toEqual(["Government jobs", "Defence", "Teaching", "Engineering"]);
+    // Every exam in a stage carries a heading; each heading is one unbroken run.
+    expect(nav.every((i) => i.heading)).toBe(true);
+  });
+
+  it("orders each stage's headings over every goal, so a new goal cannot drop out of the menu", () => {
+    for (const tier of ["school", "senior", "graduate"] as const) {
+      expect([...STAGE_GOAL_ORDER[tier]].sort()).toEqual([...EXAM_GOALS].sort());
+    }
+  });
+
+  it("lists a heading's exams most-chosen first, as /browse does", () => {
+    const nav = pyqsSideNav(["cds", "nda", "jee-mains", "mht-cet", "upsc-cse", "ssc-cgl", "ssc-chsl", "rpsc-ras"], "nda").slice(1);
+    expect(nav.map((i) => i.slug)).toEqual(["jee-mains", "mht-cet", "nda", "ssc-cgl", "ssc-chsl", "upsc-cse", "rpsc-ras", "cds"]);
+  });
+
+  it("a board with one class in a stage keeps its board's place: ISC and UP Board before Karnataka", () => {
+    const nav = pyqsSideNav(["karnataka-12", "up-board-12", "isc-12", "cbse-12", "cbse-11"], "nda").slice(1);
+    expect(nav.map((i) => i.slug)).toEqual(["cbse-11", "cbse-12", "isc-12", "up-board-12", "karnataka-12"]);
+  });
+
+  it("puts Homi Bhabha under Scholarships & olympiads and UGC NET under Teaching (owner, 2026-12-06)", () => {
+    const nav = pyqsSideNav(["homi-bhabha-9", "ugc-net", "ctet-paper-1"], "nda").slice(1);
+    expect(nav.find((i) => i.slug === "homi-bhabha-9")?.heading?.label).toBe("Scholarships & olympiads");
+    expect(nav.find((i) => i.slug === "ugc-net")?.heading?.label).toBe("Teaching");
+  });
+
+  // Owner, 2026-12-06: families fold inside their stage (MPSC's nine exams one row).
+  it("tags a family's exams and lists them together, under one heading", () => {
+    const withChapters = EXAM_REGISTRY.map((e) => e.slug as string);
+    const nav = pyqsSideNav(withChapters, "nda").slice(1);
+    const grad = nav.filter((i) => i.group?.label === TIER_LABELS.graduate);
+    const mpsc = grad.filter((i) => i.family?.key === "MPSC");
+    expect(mpsc.length).toBeGreaterThanOrEqual(2);
+    expect(mpsc.every((i) => i.family?.label === "MPSC" && i.heading?.label === "Government jobs")).toBe(true);
+    // One unbroken run: no other exam between two MPSC exams.
+    const at = grad.map((i, k) => (i.family?.key === "MPSC" ? k : -1)).filter((k) => k >= 0);
+    expect(at.at(-1)! - at[0]).toBe(at.length - 1);
+    // An exam in no family carries none.
+    expect(grad.find((i) => i.slug === "cds")?.family).toBeUndefined();
+  });
+
+  it("a family is grouped within a stage only: CBSE Class 10 is alone in Class 4-10", () => {
+    const nav = pyqsSideNav(["cbse-10", "cbse-11", "cbse-12"], "nda").slice(1);
+    expect(nav.find((i) => i.slug === "cbse-10")?.family).toBeUndefined();
+    expect(nav.filter((i) => i.family?.label === "CBSE").map((i) => i.slug)).toEqual(["cbse-11", "cbse-12"]);
+  });
+
+  it("a family with one exam that has chapters is a plain exam", () => {
+    const nav = pyqsSideNav(["ssc-cgl", "cds"], "nda").slice(1);
+    expect(nav.find((i) => i.slug === "ssc-cgl")?.family).toBeUndefined();
   });
 
   it("leaves the international menu flat", () => {

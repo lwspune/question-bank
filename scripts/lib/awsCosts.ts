@@ -108,6 +108,100 @@ export function summariseCosts(results: CostResults, w: CostWindow): CostSummary
   return { lastMonth: finish(last), monthToDate: finish(mtd), yesterday: finish(yday), byService, estimated };
 }
 
+/**
+ * Line items: this month's charges by SERVICE and USAGE_TYPE (one more Cost Explorer request, $0.01),
+ * so the email says which PART of a service costs money: S3 uploads against storage against reads,
+ * DynamoDB writes against reads. Null on the first of a month, when there is no month so far.
+ */
+export function lineItemWindow(w: CostWindow): { start: string; end: string } | null {
+  return w.monthStart < w.end ? { start: w.monthStart, end: w.end } : null;
+}
+
+export type LineItem = {
+  service: string;
+  usageType: string;
+  label: string;
+  amount: number;
+  quantity: number;
+  unit: string;
+};
+export type LineItems = { items: LineItem[]; restCount: number; restAmount: number };
+export type LineItemsResult = LineItems | { reason: string };
+
+// Per service, because the same words mean different things: CloudFront's Requests-Tier1 is
+// visitor requests, S3's is uploads. Matched on the end of the usage type, so a region prefix
+// (APS3-, IN-, US-) does not matter.
+const USAGE_LABELS: Record<string, [RegExp, string][]> = {
+  "Amazon Simple Storage Service": [
+    [/Requests-Tier1$/, "uploads and lists"],
+    [/Requests-Tier2$/, "reads"],
+    [/TimedStorage-ByteHrs$/, "storage"],
+    [/DataTransfer-Out-Bytes$/, "data sent out"],
+  ],
+  "Amazon DynamoDB": [
+    [/ReadRequestUnits$/, "reads"],
+    [/WriteRequestUnits$/, "writes"],
+    [/TimedStorage-ByteHrs$/, "storage"],
+  ],
+  "Amazon CloudFront": [
+    [/OriginShield/, "Origin Shield requests"],
+    [/Invalidations$/, "cache clears"],
+    [/Requests-/, "visitor requests"],
+    [/DataTransfer-Out-Bytes$/, "data sent to visitors"],
+    [/DataTransfer-Out-OBytes$/, "data sent to the server"],
+  ],
+  "AWS Lambda": [
+    [/GB-Second/, "compute time"],
+    [/Request$/, "calls"],
+  ],
+  "Amazon Route 53": [
+    [/^HostedZone$/, "domain zone, monthly"],
+    [/DNS-Queries$/, "DNS lookups"],
+  ],
+};
+
+export function describeUsageType(service: string, usageType: string): string {
+  for (const [pattern, label] of USAGE_LABELS[service] ?? []) if (pattern.test(usageType)) return label;
+  return "";
+}
+
+export function summariseLineItems(results: CostResults, limit = 12): LineItems {
+  const byKey = new Map<string, LineItem>();
+  for (const p of results) {
+    for (const g of p.Groups ?? []) {
+      const [service = "", usageType = ""] = g.Keys;
+      const amount = Number(g.Metrics.UnblendedCost?.Amount ?? 0);
+      const quantity = Number(g.Metrics.UsageQuantity?.Amount ?? 0);
+      if (!Number.isFinite(amount)) continue;
+      const key = `${service}\u0000${usageType}`;
+      const row = byKey.get(key) ?? {
+        service,
+        usageType,
+        label: describeUsageType(service, usageType),
+        amount: 0,
+        quantity: 0,
+        unit: g.Metrics.UsageQuantity?.Unit ?? "",
+      };
+      row.amount += amount;
+      if (Number.isFinite(quantity)) row.quantity += quantity;
+      byKey.set(key, row);
+    }
+  }
+  const all = [...byKey.values()]
+    .map((r) => ({ ...r, amount: r6(r.amount), quantity: r6(r.quantity) }))
+    .filter((r) => r.amount !== 0)
+    .sort((a, b) => b.amount - a.amount || a.service.localeCompare(b.service) || a.usageType.localeCompare(b.usageType));
+  const rest = all.slice(limit);
+  return { items: all.slice(0, limit), restCount: rest.length, restAmount: r6(rest.reduce((t, r) => t + r.amount, 0)) };
+}
+
+const formatQuantity = (q: number) => q.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+function lineItemText(i: LineItem): string {
+  const name = `${i.service}, ${i.usageType}${i.label ? ` (${i.label})` : ""}`;
+  return `${name}: ${formatUsd(i.amount)} (${formatQuantity(i.quantity)} ${i.unit})`.trimEnd();
+}
+
 export function formatUsd(x: number): string {
   if (x > 0 && x < 0.005) return "under $0.01";
   const cents = Math.round(Math.abs(x) * 100) / 100;
@@ -131,6 +225,7 @@ export function buildCostEmail(
   f: Forecast,
   w: CostWindow,
   now: Date,
+  lines?: LineItemsResult,
 ): { subject: string; text: string; html: string } {
   const thisMonth = monthName(w.monthStart);
   const lastMonth = monthName(w.start);
@@ -157,11 +252,23 @@ export function buildCostEmail(
     ? s.byService.map((r) => `  ${r.service}: ${formatUsd(r.monthToDate)} (last month ${formatUsd(r.lastMonth)})`)
     : ["  No charges yet."];
 
+  // Absent on the first of a month (nothing asked); a reason when the request failed.
+  const lineSection: string[] = !lines
+    ? []
+    : "reason" in lines
+      ? [`Line items: none (${lines.reason})`]
+      : [
+          `Line items, ${thisMonth} so far (before credits):`,
+          ...(lines.items.length ? lines.items.map((i) => `  ${lineItemText(i)}`) : ["  No charges yet."]),
+          ...(lines.restCount ? [`  and ${lines.restCount} more: ${formatUsd(lines.restAmount)}`] : []),
+        ];
+
   const text = [
     ...summaryLines,
     "",
     `By service, ${thisMonth} so far (last month):`,
     ...serviceLines,
+    ...(lineSection.length ? ["", ...lineSection] : []),
     "",
     ...footer,
   ].join("\n");
@@ -179,6 +286,7 @@ export function buildCostEmail(
     `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0F1D4A">`,
     ...summaryLines.map((l) => `<p style="margin:0 0 6px">${escapeHtml(l)}</p>`),
     `<table style="border-collapse:collapse;margin:12px 0"><tr><th style="${cell}text-align:left">Service</th><th style="${cell}text-align:right">${escapeHtml(thisMonth)} so far</th><th style="${cell}text-align:right">${escapeHtml(lastMonth)}</th></tr>${rows}</table>`,
+    ...lineSection.map((l) => `<p style="margin:0 0 4px">${escapeHtml(l.trim())}</p>`),
     ...footer.map((l) => `<p style="margin:0 0 4px;color:#4b5563;font-size:12px">${escapeHtml(l)}</p>`),
     `</div>`,
   ].join("");

@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · mp-12 · rajasthan-12 · tamil-nadu-12 · telangana-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -23,6 +23,17 @@
  *     (src/lib/questionPapers/upManifest.ts).
  *   - Karnataka II PUC (scripts/kseab-puc/data): the same manifest, with each
  *     subject's printed "Answer any N" blocks from that lane's PAPER_RULES.
+ *   - Bihar Board Class 12 (scripts/bseb-inter/data): the same, through the
+ *     lane's own biManifest (Section A "answer any 35 of 70", Section B blocks).
+ *   - MP Board Class 12 (scripts/mpbse-12/data): through mpManifest (every
+ *     question compulsory, one side of each OR).
+ *   - Rajasthan Board Class 12 (scripts/rbse-12/data): through rbseManifest
+ *     (Sections A-D, every question compulsory, one side of each OR).
+ *   - Tamil Nadu Board Class 12 (scripts/tn-12/data): through tnManifest
+ *     (Parts I-IV, "answer any N" blocks with a compulsory question, (a) OR (b)).
+ *   - Telangana Board Class 12 (scripts/ts-12/data): through tsManifest
+ *     (Sections A-C, all of A, "answer any N" in B and C; two papers each in
+ *     Mathematics and Biology).
  *
  * A paper is REFUSED, never written short: marks that do not reach the printed
  * maximum, a question outside its pattern, or a question that is not a PUBLIC
@@ -58,11 +69,26 @@ import { SUBJECTS as UP_SUBJECTS, type UpSubjectKey } from "../up-board/config";
 import { buildRows as upRows, type UpPaper } from "../up-board/lib";
 import { PAPER_RULES as KA_RULES, SUBJECTS as KA_SUBJECTS } from "../kseab-puc/config";
 import { buildRows as kaRows, type KaPaper } from "../kseab-puc/lib";
+import { SUBJECTS as BI_SUBJECTS } from "../bseb-inter/config";
+import { biManifest, type BiPaper } from "../bseb-inter/lib";
+import { SUBJECTS as MP_SUBJECTS } from "../mpbse-12/config";
+import { mpManifest, type MpPaper } from "../mpbse-12/lib";
+import { SUBJECTS as RJ_SUBJECTS } from "../rbse-12/config";
+import { rbseManifest, type RbsePaper } from "../rbse-12/lib";
+import { SUBJECTS as TN_SUBJECTS } from "../tn-12/config";
+import { tnManifest, type TnPaper } from "../tn-12/lib";
+import { KINDS as TS_KINDS } from "../ts-12/config";
+import { tsManifest, type TsPaper } from "../ts-12/lib";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
 const UP_DIR = join(process.cwd(), "scripts/up-board/data");
 /** Found from this script's folder, like the lane itself (its commit runs from the main checkout). */
 const KA_DIR = join(__dirname, "..", "kseab-puc", "data");
+const BI_DIR = join(__dirname, "..", "bseb-inter", "data");
+const MP_DIR = join(__dirname, "..", "mpbse-12", "data");
+const RJ_DIR = join(__dirname, "..", "rbse-12", "data");
+const TN_DIR = join(__dirname, "..", "tn-12", "data");
+const TS_DIR = join(__dirname, "..", "ts-12", "data");
 /** CBSE's paper-code prefix → the exam and the bank's subject name (scripts/cbse-12-pyq/config.ts). */
 const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: string }> = {
   "55": { exam: "cbse-12", subject: "Physics" },
@@ -81,6 +107,11 @@ const EXAMS: Record<string, string> = {
   "up-board-10": "UP Board Class 10",
   "up-board-12": "UP Board Class 12",
   "karnataka-12": "Karnataka II PUC",
+  "bihar-12": "Bihar Board Class 12",
+  "mp-12": "MP Board Class 12",
+  "rajasthan-12": "Rajasthan Board Class 12",
+  "tamil-nadu-12": "Tamil Nadu Board Class 12",
+  "telangana-12": "Telangana Board Class 12",
 };
 
 const args = process.argv.slice(2);
@@ -344,6 +375,71 @@ function kaSources(): Candidate[] {
   return out;
 }
 
+/** Bihar Board Class 12 papers (scripts/bseb-inter): the lane's own biManifest. */
+function biSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(BI_DIR).filter((f) => /^\d{4}-\d{3}-[A-Z]\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(BI_DIR, file), "utf8")) as BiPaper;
+    const subject = BI_SUBJECTS[paper.subject];
+    const r = biManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "bihar-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** MP Board Class 12 papers (scripts/mpbse-12): the lane's own mpManifest. */
+function mpSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(MP_DIR).filter((f) => /^\d{4}-\d{6}-[A-Z]\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(MP_DIR, file), "utf8")) as MpPaper;
+    const subject = MP_SUBJECTS[paper.subject];
+    const r = mpManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "mp-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** Rajasthan Board Class 12 papers (scripts/rbse-12): the lane's own rbseManifest. */
+function rjSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(RJ_DIR).filter((f) => /^\d{4}-SS\d+\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(RJ_DIR, file), "utf8")) as RbsePaper;
+    const subject = RJ_SUBJECTS[paper.subject];
+    const r = rbseManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "rajasthan-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** Tamil Nadu Board Class 12 papers (scripts/tn-12): the lane's own tnManifest. */
+function tnSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(TN_DIR).filter((f) => /^\d{4}-\d{4}\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(TN_DIR, file), "utf8")) as TnPaper;
+    const subject = TN_SUBJECTS[paper.subject];
+    const r = tnManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "tamil-nadu-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** Telangana Board Class 12 papers (scripts/ts-12): the lane's own tsManifest. */
+function tsSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(TS_DIR).filter((f) => /^\d{4}-\d{4}\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(TS_DIR, file), "utf8")) as TsPaper;
+    const kind = TS_KINDS[paper.kind];
+    const r = tsManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "telangana-12", subjectName: kind.subjectName, subjects: [kind.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
 async function idsByHash(admin: SupabaseClient, examId: string, hashes: string[]): Promise<Map<string, { id: string; subjectId: string }>> {
   const out = new Map<string, { id: string; subjectId: string }>();
   // "row:<id>" is a reviewed resolve (see resolvedRows): look the row up by id,
@@ -385,6 +481,11 @@ async function main() {
     ...(wanted("mh-ssc-10") ? sscSources() : []),
     ...(wanted("up-board-10") || wanted("up-board-12") ? upSources() : []),
     ...(wanted("karnataka-12") ? kaSources() : []),
+    ...(wanted("bihar-12") ? biSources() : []),
+    ...(wanted("mp-12") ? mpSources() : []),
+    ...(wanted("rajasthan-12") ? rjSources() : []),
+    ...(wanted("tamil-nadu-12") ? tnSources() : []),
+    ...(wanted("telangana-12") ? tsSources() : []),
   ].filter((c) => !ONLY || c.manifest.slug === ONLY || c.manifest.groupSlug === ONLY);
 
   const built: Built[] = [];

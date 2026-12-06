@@ -1,0 +1,3567 @@
+{
+  "paper": "121-E",
+  "year": 2025,
+  "subject": "maths",
+  "pages": "scan page n = printed page n; p3-p32 Section A Q1-100; p33-p40 Section B Q1-38. Faint at source, read from the glyph shapes and the options: p16 Q52, p18 Q57 (right edge cut), p23 Q67, p30 Q89-Q90, p32 Q97 (the sign before cos 2x)",
+  "questions": [
+    {
+      "ref": "A1",
+      "questionNumber": "1",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Components and Direction Cosines",
+      "difficulty": "EASY",
+      "stem": "\\(|\\vec{i} - \\vec{j} - 3\\vec{k}| =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "11"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt{11}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{7}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{10}\\)"
+        }
+      ],
+      "solution": "\\(|\\vec{i} - \\vec{j} - 3\\vec{k}| = \\sqrt{1^2 + (-1)^2 + (-3)^2} = \\sqrt{1 + 1 + 9} = \\sqrt{11}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A2",
+      "questionNumber": "2",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "\\((4\\vec{i} + 3\\vec{j})^2 =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "7"
+        },
+        {
+          "label": "B",
+          "text": "19"
+        },
+        {
+          "label": "C",
+          "text": "25"
+        },
+        {
+          "label": "D",
+          "text": "49"
+        }
+      ],
+      "solution": "The square of a vector is its dot product with itself: \\((4\\vec{i} + 3\\vec{j}) \\cdot (4\\vec{i} + 3\\vec{j}) = 16 + 9 = 25\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A3",
+      "questionNumber": "3",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "\\((7\\vec{i} - 8\\vec{j} + 9\\vec{k}) \\cdot (\\vec{i} - \\vec{j} + \\vec{k}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "25"
+        },
+        {
+          "label": "B",
+          "text": "24"
+        },
+        {
+          "label": "C",
+          "text": "23"
+        },
+        {
+          "label": "D",
+          "text": "22"
+        }
+      ],
+      "solution": "Multiply matching components and add: \\(7(1) + (-8)(-1) + 9(1) = 7 + 8 + 9 = 24\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A4",
+      "questionNumber": "4",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "\\(\\vec{i} \\cdot \\vec{i} + \\vec{i} \\cdot \\vec{j} + \\vec{j} \\cdot \\vec{j} + \\vec{j} \\cdot \\vec{k} + \\vec{k} \\cdot \\vec{k} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "5"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "2"
+        }
+      ],
+      "solution": "For the unit vectors, \\(\\vec{i} \\cdot \\vec{i} = \\vec{j} \\cdot \\vec{j} = \\vec{k} \\cdot \\vec{k} = 1\\) and \\(\\vec{i} \\cdot \\vec{j} = \\vec{j} \\cdot \\vec{k} = 0\\) (perpendicular). So the sum is \\(1 + 0 + 1 + 0 + 1 = 3\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A5",
+      "questionNumber": "5",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "\\((11\\vec{i} + \\vec{j} + \\vec{k}) \\cdot (\\vec{i} + \\vec{j} + 11\\vec{k}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "22"
+        },
+        {
+          "label": "B",
+          "text": "23"
+        },
+        {
+          "label": "C",
+          "text": "24"
+        },
+        {
+          "label": "D",
+          "text": "20"
+        }
+      ],
+      "solution": "\\(11(1) + 1(1) + 1(11) = 11 + 1 + 11 = 23\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A6",
+      "questionNumber": "6",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector (Cross) Product",
+      "difficulty": "EASY",
+      "stem": "\\((\\vec{k} \\times \\vec{j}) \\cdot \\vec{i} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "-1"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\vec{i}\\)"
+        }
+      ],
+      "solution": "Since \\(\\vec{j} \\times \\vec{k} = \\vec{i}\\), reversing the order gives \\(\\vec{k} \\times \\vec{j} = -\\vec{i}\\). Then \\((-\\vec{i}) \\cdot \\vec{i} = -1\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A7",
+      "questionNumber": "7",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "\\((\\vec{i} - 2\\vec{j} + 5\\vec{k}) \\cdot (-2\\vec{i} + 4\\vec{j} + 2\\vec{k}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "20"
+        },
+        {
+          "label": "B",
+          "text": "18"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "4"
+        }
+      ],
+      "solution": "\\(1(-2) + (-2)(4) + 5(2) = -2 - 8 + 10 = 0\\). (The two vectors are perpendicular.)",
+      "answer": "C"
+    },
+    {
+      "ref": "A8",
+      "questionNumber": "8",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector (Cross) Product",
+      "difficulty": "EASY",
+      "stem": "\\((\\vec{i} \\times \\vec{j}) + (\\vec{i} \\times \\vec{i}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\vec{k}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-\\vec{k}\\)"
+        }
+      ],
+      "solution": "\\(\\vec{i} \\times \\vec{j} = \\vec{k}\\), and the cross product of a vector with itself is the zero vector, \\(\\vec{i} \\times \\vec{i} = \\vec{0}\\). So the sum is \\(\\vec{k}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A9",
+      "questionNumber": "9",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "EASY",
+      "stem": "Which of the following is objective function?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(x \\geq 10\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(y \\geq 0\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(z = 7x + 3y\\)"
+        },
+        {
+          "label": "D",
+          "text": "All of these"
+        }
+      ],
+      "solution": "The objective function is the linear function to be maximised or minimised, here \\(z = 7x + 3y\\). The inequalities \\(x \\geq 10\\) and \\(y \\geq 0\\) are constraints.",
+      "answer": "C"
+    },
+    {
+      "ref": "A10",
+      "questionNumber": "10",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "EASY",
+      "stem": "The maximum value of \\(Z = 2x + y\\) subject to constraints \\(x + y \\leq 35\\), \\(x \\geq 0\\), \\(y \\geq 0\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "35"
+        },
+        {
+          "label": "B",
+          "text": "105"
+        },
+        {
+          "label": "C",
+          "text": "70"
+        },
+        {
+          "label": "D",
+          "text": "140"
+        }
+      ],
+      "solution": "The feasible region is the triangle with corners (0, 0), (35, 0) and (0, 35). The values of \\(Z\\) there are 0, \\(2(35) = 70\\) and 35. The maximum is 70, at (35, 0).",
+      "answer": "C"
+    },
+    {
+      "ref": "A11",
+      "questionNumber": "11",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Evaluating Inverse Trigonometric Expressions",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\cot^{-1}\\left(\\tan\\frac{\\pi}{7}\\right) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\pi}{7}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{5\\pi}{14}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{9\\pi}{14}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{3\\pi}{14}\\)"
+        }
+      ],
+      "solution": "\\(\\tan\\frac{\\pi}{7} = \\cot\\left(\\frac{\\pi}{2} - \\frac{\\pi}{7}\\right) = \\cot\\frac{5\\pi}{14}\\). Since \\(\\frac{5\\pi}{14}\\) lies in \\((0, \\pi)\\), the principal range of \\(\\cot^{-1}\\), the value is \\(\\frac{5\\pi}{14}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A12",
+      "questionNumber": "12",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Evaluating Inverse Trigonometric Expressions",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\cos^{-1}\\left(\\cos\\frac{8\\pi}{5}\\right) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{8\\pi}{5}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{2\\pi}{5}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\pi}{5}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{3\\pi}{5}\\)"
+        }
+      ],
+      "solution": "\\(\\frac{8\\pi}{5}\\) is outside \\([0, \\pi]\\), the principal range of \\(\\cos^{-1}\\). Write \\(\\cos\\frac{8\\pi}{5} = \\cos\\left(2\\pi - \\frac{2\\pi}{5}\\right) = \\cos\\frac{2\\pi}{5}\\), and \\(\\frac{2\\pi}{5}\\) lies in \\([0, \\pi]\\). So the value is \\(\\frac{2\\pi}{5}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A13",
+      "questionNumber": "13",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "\\(\\tan^{-1}(-\\sqrt{3}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\pi}{6}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\pi}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{2\\pi}{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-\\frac{\\pi}{3}\\)"
+        }
+      ],
+      "solution": "\\(\\tan\\left(-\\frac{\\pi}{3}\\right) = -\\sqrt{3}\\), and \\(-\\frac{\\pi}{3}\\) lies in \\(\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)\\), the principal range of \\(\\tan^{-1}\\). So \\(\\tan^{-1}(-\\sqrt{3}) = -\\frac{\\pi}{3}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A14",
+      "questionNumber": "14",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\tan^{-1}(\\sqrt{3}) - \\cot^{-1}(-\\sqrt{3}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "\\(-\\frac{\\pi}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\pi\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\pi}{2}\\)"
+        }
+      ],
+      "solution": "\\(\\tan^{-1}\\sqrt{3} = \\frac{\\pi}{3}\\). For \\(\\cot^{-1}\\) the principal range is \\((0, \\pi)\\), so \\(\\cot^{-1}(-\\sqrt{3}) = \\pi - \\cot^{-1}\\sqrt{3} = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}\\). The difference is \\(\\frac{\\pi}{3} - \\frac{5\\pi}{6} = -\\frac{\\pi}{2}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A15",
+      "questionNumber": "15",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Evaluating Inverse Trigonometric Expressions",
+      "difficulty": "HARD",
+      "stem": "\\(\\sin\\left(\\sin^{-1}\\frac{2\\pi}{3}\\right) + \\tan^{-1}\\left(\\tan\\frac{3\\pi}{4}\\right) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{17\\pi}{12}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{5}{12}\\pi\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\pi}{12}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-\\frac{\\pi}{12}\\)"
+        }
+      ],
+      "_flag": "defect: sin^-1(2pi/3) undefined as printed; intended sin^-1(sin 2pi/3) gives C",
+      "solution": "**Note:** As printed, \\(\\sin^{-1}\\frac{2\\pi}{3}\\) is not defined, since \\(\\frac{2\\pi}{3} \\approx 2.09\\) is greater than 1. The intended first term is \\(\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)\\).\n\n\\(\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)\\): \\(\\frac{2\\pi}{3}\\) is outside \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), and \\(\\sin\\frac{2\\pi}{3} = \\sin\\frac{\\pi}{3}\\), so the value is \\(\\frac{\\pi}{3}\\).\n\n\\(\\tan^{-1}\\left(\\tan\\frac{3\\pi}{4}\\right)\\): \\(\\tan\\frac{3\\pi}{4} = -1 = \\tan\\left(-\\frac{\\pi}{4}\\right)\\), and \\(-\\frac{\\pi}{4}\\) is in the principal range, so the value is \\(-\\frac{\\pi}{4}\\).\n\nSum: \\(\\frac{\\pi}{3} - \\frac{\\pi}{4} = \\frac{\\pi}{12}\\).",
+      "answer": "C",
+      "grace": "Misprinted: the inverse sine of 2π/3 is not defined, since 2π/3 is greater than 1."
+    },
+    {
+      "ref": "A16",
+      "questionNumber": "16",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\tan^{-1}\\frac{1}{2} + \\tan^{-1}\\frac{1}{3} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\pi\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\pi}{4}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\pi}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\pi}{3}\\)"
+        }
+      ],
+      "solution": "\\(\\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\frac{x + y}{1 - xy}\\) for \\(xy < 1\\): \\(\\tan^{-1}\\frac{\\frac{1}{2} + \\frac{1}{3}}{1 - \\frac{1}{6}} = \\tan^{-1}\\frac{5/6}{5/6} = \\tan^{-1}1 = \\frac{\\pi}{4}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A17",
+      "questionNumber": "17",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\sin\\left\\{\\sin^{-1}\\frac{1}{5} + \\cos^{-1}x\\right\\} = 1 \\Rightarrow x =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "0"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{4}{5}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{5}\\)"
+        }
+      ],
+      "solution": "\\(\\sin\\theta = 1\\) gives \\(\\theta = \\frac{\\pi}{2}\\), so \\(\\sin^{-1}\\frac{1}{5} + \\cos^{-1}x = \\frac{\\pi}{2}\\). Since \\(\\sin^{-1}\\frac{1}{5} + \\cos^{-1}\\frac{1}{5} = \\frac{\\pi}{2}\\), we get \\(\\cos^{-1}x = \\cos^{-1}\\frac{1}{5}\\), so \\(x = \\frac{1}{5}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A18",
+      "questionNumber": "18",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\begin{vmatrix} 21 & 11 & 10 \\\\ 25 & 15 & 10 \\\\ 64 & 27 & 37 \\end{vmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "1190"
+        },
+        {
+          "label": "B",
+          "text": "841"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "1"
+        }
+      ],
+      "solution": "Apply \\(C_1 \\rightarrow C_1 - C_2 - C_3\\): the first column becomes \\(21 - 11 - 10 = 0\\), \\(25 - 15 - 10 = 0\\), \\(64 - 27 - 37 = 0\\). A determinant with a column of zeros is 0.",
+      "answer": "C"
+    },
+    {
+      "ref": "A19",
+      "questionNumber": "19",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{vmatrix} 10 & 4 \\\\ 13 & 5 \\end{vmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "102"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "-2"
+        },
+        {
+          "label": "D",
+          "text": "-102"
+        }
+      ],
+      "solution": "\\(10 \\times 5 - 4 \\times 13 = 50 - 52 = -2\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A20",
+      "questionNumber": "20",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{vmatrix} x & 15 \\\\ 4 & 4 \\end{vmatrix} = 0 \\Rightarrow x =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "15"
+        },
+        {
+          "label": "B",
+          "text": "-15"
+        },
+        {
+          "label": "C",
+          "text": "12"
+        },
+        {
+          "label": "D",
+          "text": "60"
+        }
+      ],
+      "solution": "\\(4x - 15 \\times 4 = 0\\), so \\(4x = 60\\) and \\(x = 15\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A21",
+      "questionNumber": "21",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\int \\frac{dx}{x^2 + 4} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{4}\\tan^{-1}\\frac{x}{4} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{2}\\tan^{-1}\\frac{x}{2} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{2}\\tan^{-1}\\frac{2}{x} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\tan^{-1}\\frac{x}{2} + k\\)"
+        }
+      ],
+      "solution": "Use \\(\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\frac{x}{a} + k\\) with \\(a = 2\\): \\(\\frac{1}{2}\\tan^{-1}\\frac{x}{2} + k\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A22",
+      "questionNumber": "22",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration using Trigonometric Identities",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int \\frac{\\cos 2x}{\\cos x + \\sin x}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sin x - \\cos x + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(-\\sin x - \\cos x + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sin x + \\cos x + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-\\sin x + \\cos x + k\\)"
+        }
+      ],
+      "solution": "\\(\\cos 2x = \\cos^2 x - \\sin^2 x = (\\cos x - \\sin x)(\\cos x + \\sin x)\\), so the integrand is \\(\\cos x - \\sin x\\). Its integral is \\(\\sin x + \\cos x + k\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A23",
+      "questionNumber": "23",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\frac{d}{dx}\\{\\cos(\\pi x + \\sin\\pi)\\} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(-\\sin(\\pi x + \\sin\\pi)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(-\\pi\\sin(\\pi x)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(-\\sin\\pi x\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sin x\\)"
+        }
+      ],
+      "solution": "\\(\\sin\\pi = 0\\), so the function is \\(\\cos(\\pi x)\\). By the chain rule, \\(\\frac{d}{dx}\\cos(\\pi x) = -\\sin(\\pi x) \\cdot \\pi = -\\pi\\sin(\\pi x)\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A24",
+      "questionNumber": "24",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int \\tan(\\tan^{-1}x)\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{x^2}{2} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{x}{2} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(x + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\log\\sec(\\tan^{-1}x) + k\\)"
+        }
+      ],
+      "solution": "\\(\\tan(\\tan^{-1}x) = x\\) for every real \\(x\\), so the integral is \\(\\int x\\,dx = \\frac{x^2}{2} + k\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A25",
+      "questionNumber": "25",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int \\frac{dx}{e^{-x}} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{-1}{e^{-x}} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(e^x + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{e^{-x}} \\cdot \\frac{1}{x^2} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-e^{-x} + k\\)"
+        }
+      ],
+      "solution": "\\(\\frac{1}{e^{-x}} = e^x\\), so \\(\\int e^x\\,dx = e^x + k\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A26",
+      "questionNumber": "26",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Parts",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int \\log x^2\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{x^2} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{2}{x} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(x\\log x - x + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2(x\\log x - x) + k\\)"
+        }
+      ],
+      "solution": "\\(\\log x^2 = 2\\log x\\) (for \\(x > 0\\)). By parts, \\(\\int \\log x\\,dx = x\\log x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\log x - x\\). So \\(\\int \\log x^2\\,dx = 2(x\\log x - x) + k\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A27",
+      "questionNumber": "27",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration using Trigonometric Identities",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int (\\sin 3x + 4\\sin^3 x)\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(3\\sin x + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(-3\\cos x + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\cos 3x}{3} + 12\\sin^2 x + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\cos 3x}{3} + 4\\cos^3 x + k\\)"
+        }
+      ],
+      "solution": "\\(\\sin 3x = 3\\sin x - 4\\sin^3 x\\), so \\(\\sin 3x + 4\\sin^3 x = 3\\sin x\\). Then \\(\\int 3\\sin x\\,dx = -3\\cos x + k\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A28",
+      "questionNumber": "28",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_{-1}^{1} \\sin^7 x\\cos^{13} x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "20"
+        },
+        {
+          "label": "D",
+          "text": "6"
+        }
+      ],
+      "solution": "Let \\(f(x) = \\sin^7 x\\cos^{13} x\\). Then \\(f(-x) = (-\\sin x)^7(\\cos x)^{13} = -f(x)\\), so \\(f\\) is odd, and the integral of an odd function over \\([-a, a]\\) is 0.",
+      "answer": "A"
+    },
+    {
+      "ref": "A29",
+      "questionNumber": "29",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals by Substitution",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_0^1 \\frac{4\\tan^{-1}x}{1 + x^2}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\pi^2}{4}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\pi^2}{8}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\pi}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\pi}{8}\\)"
+        }
+      ],
+      "solution": "Put \\(t = \\tan^{-1}x\\), \\(dt = \\frac{dx}{1 + x^2}\\); the limits become 0 to \\(\\frac{\\pi}{4}\\). The integral is \\(\\int_0^{\\pi/4} 4t\\,dt = 2t^2\\Big|_0^{\\pi/4} = 2 \\cdot \\frac{\\pi^2}{16} = \\frac{\\pi^2}{8}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A30",
+      "questionNumber": "30",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_0^1 3x^2\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{9}\\)"
+        }
+      ],
+      "solution": "\\(\\int_0^1 3x^2\\,dx = x^3\\Big|_0^1 = 1 - 0 = 1\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A31",
+      "questionNumber": "31",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_\\alpha^\\beta \\phi(x)\\,dx + \\int_\\beta^\\alpha \\phi(x)\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\int_\\alpha^\\beta \\phi(x)\\,dx\\)"
+        }
+      ],
+      "solution": "Interchanging the limits changes the sign: \\(\\int_\\beta^\\alpha \\phi(x)\\,dx = -\\int_\\alpha^\\beta \\phi(x)\\,dx\\). So the sum is 0.",
+      "answer": "C"
+    },
+    {
+      "ref": "A32",
+      "questionNumber": "32",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}\\left\\{\\begin{vmatrix} x & x \\\\ 2 & x \\end{vmatrix}\\right\\} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(x^2 - 2x\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2x - 2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(2x + 2\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(x - 2\\)"
+        }
+      ],
+      "solution": "The determinant is \\(x \\cdot x - 2x = x^2 - 2x\\). Its derivative is \\(2x - 2\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A33",
+      "questionNumber": "33",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\frac{d}{dx}\\left\\{\\lim_{n \\to 1} \\frac{x^n - 1}{n + 1}\\right\\} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{2}x\\)"
+        },
+        {
+          "label": "D",
+          "text": "1"
+        }
+      ],
+      "solution": "Putting \\(n = 1\\) in the limit: \\(\\lim_{n \\to 1} \\frac{x^n - 1}{n + 1} = \\frac{x - 1}{2}\\). Its derivative is \\(\\frac{1}{2}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A34",
+      "questionNumber": "34",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\frac{d}{dx}\\{\\log_3 x \\times \\log_x 3\\} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{9}\\)"
+        },
+        {
+          "label": "B",
+          "text": "9"
+        },
+        {
+          "label": "C",
+          "text": "\\(2\\log 3\\)"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "solution": "\\(\\log_3 x \\times \\log_x 3 = \\frac{\\log x}{\\log 3} \\times \\frac{\\log 3}{\\log x} = 1\\), a constant. Its derivative is 0.",
+      "answer": "D"
+    },
+    {
+      "ref": "A35",
+      "questionNumber": "35",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}(\\log x^{100}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{x^{100}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{100}{x}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{100x}\\)"
+        }
+      ],
+      "solution": "\\(\\log x^{100} = 100\\log x\\), so its derivative is \\(\\frac{100}{x}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A36",
+      "questionNumber": "36",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "HARD",
+      "stem": "\\(\\frac{d}{dx}\\left[\\sin^{-1}\\left(2x\\sqrt{1 - x^2}\\right)\\right] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(2\\sin^{-1}x\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{\\sqrt{1 - x^2}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{2}{\\sqrt{1 - x^2}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{\\sqrt{1 - 4x^2(1 - x^2)}}\\)"
+        }
+      ],
+      "solution": "Put \\(x = \\sin\\theta\\). Then \\(2x\\sqrt{1 - x^2} = 2\\sin\\theta\\cos\\theta = \\sin 2\\theta\\). For \\(-\\frac{1}{\\sqrt{2}} \\leq x \\leq \\frac{1}{\\sqrt{2}}\\), \\(2\\theta\\) lies in \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), so the function is \\(2\\theta = 2\\sin^{-1}x\\).\n\nIts derivative is \\(\\frac{2}{\\sqrt{1 - x^2}}\\). (Option D is only the derivative of \\(\\sin^{-1}\\) of the inside, without multiplying by the derivative of \\(2x\\sqrt{1 - x^2}\\).)",
+      "answer": "C"
+    },
+    {
+      "ref": "A37",
+      "questionNumber": "37",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int e^{2\\log x}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e^{2\\log x} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{x^2}{2} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{x^3}{3} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(3x^3 + k\\)"
+        }
+      ],
+      "solution": "\\(e^{2\\log x} = e^{\\log x^2} = x^2\\), so the integral is \\(\\int x^2\\,dx = \\frac{x^3}{3} + k\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A38",
+      "questionNumber": "38",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}\\left\\{\\begin{vmatrix} x & 15 \\\\ 4 & 4 \\end{vmatrix}\\right\\} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(4x\\)"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "-60"
+        },
+        {
+          "label": "D",
+          "text": "-4"
+        }
+      ],
+      "solution": "The determinant is \\(4x - 60\\). Its derivative is 4.",
+      "answer": "B"
+    },
+    {
+      "ref": "A39",
+      "questionNumber": "39",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int x^m \\cdot x^n\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{x^{m+1} \\cdot x^{n+1}}{m + n + 2} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{x^{m+n}}{m + n} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{x^{m+n+1}}{m + n + 1} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((m + n)x^{m+n-1} + k\\)"
+        }
+      ],
+      "solution": "\\(x^m \\cdot x^n = x^{m+n}\\), so \\(\\int x^{m+n}\\,dx = \\frac{x^{m+n+1}}{m + n + 1} + k\\) (for \\(m + n \\neq -1\\)).",
+      "answer": "C"
+    },
+    {
+      "ref": "A40",
+      "questionNumber": "40",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int e^3 \\cdot e^x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e^x + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{e^{3+x}}{3} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(e^{x+3} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(3e^{x+3} + k\\)"
+        }
+      ],
+      "solution": "\\(e^3\\) is a constant, so \\(\\int e^3 e^x\\,dx = e^3 \\cdot e^x + k = e^{x+3} + k\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A41",
+      "questionNumber": "41",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{vmatrix} 3 & \\sqrt{3} & \\sqrt{3} \\\\ 4 & 0 & 0 \\\\ 0 & 0 & 0 \\end{vmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "12"
+        },
+        {
+          "label": "C",
+          "text": "\\(4\\sqrt{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(3 - 4\\sqrt{3}\\)"
+        }
+      ],
+      "solution": "The third row is all zeros, so the determinant is 0.",
+      "answer": "A"
+    },
+    {
+      "ref": "A42",
+      "questionNumber": "42",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "\\(5\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{vmatrix} 5 & 10 \\\\ 15 & 20 \\end{vmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{vmatrix} 5 & 2 \\\\ 3 & 20 \\end{vmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{vmatrix} 5 & 10 \\\\ 3 & 4 \\end{vmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{vmatrix} 1 & 10 \\\\ 15 & 20 \\end{vmatrix}\\)"
+        }
+      ],
+      "solution": "Multiplying a determinant by a number is the same as multiplying any ONE row (or column) by it. Multiplying the first row by 5 gives \\(\\begin{vmatrix} 5 & 10 \\\\ 3 & 4 \\end{vmatrix}\\). Check: \\(5(4 - 6) = -10\\) and \\(20 - 30 = -10\\). Option A multiplies both rows and equals \\(25 \\times (-2) = -50\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A43",
+      "questionNumber": "43",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 5 & -1 \\\\ 6 & 7 \\end{bmatrix} \\cdot \\begin{bmatrix} 2 & 1 \\\\ 3 & 4 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 7 & 11 \\\\ 33 & 34 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 7 & 1 \\\\ 33 & 34 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 7 & 1 \\\\ 34 & 33 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 16 & 5 \\\\ 39 & 25 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "Row by column: \\(\\begin{bmatrix} 5(2) + (-1)(3) & 5(1) + (-1)(4) \\\\ 6(2) + 7(3) & 6(1) + 7(4) \\end{bmatrix} = \\begin{bmatrix} 7 & 1 \\\\ 33 & 34 \\end{bmatrix}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A44",
+      "questionNumber": "44",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Transpose of a Matrix",
+      "difficulty": "EASY",
+      "stem": "\\(A = \\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix} \\Rightarrow A' =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 3 \\\\ 2 \\\\ 1 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 3 & 2 & 1 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "The transpose turns rows into columns, keeping the order: the row \\(\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}\\) becomes the column \\(\\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A45",
+      "questionNumber": "45",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}(\\log 5x) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{5x}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{5}{x}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\log 5 + \\frac{1}{x}\\)"
+        }
+      ],
+      "solution": "\\(\\log 5x = \\log 5 + \\log x\\), and \\(\\log 5\\) is a constant, so the derivative is \\(\\frac{1}{x}\\). (Chain rule: \\(\\frac{1}{5x} \\cdot 5 = \\frac{1}{x}\\).)",
+      "answer": "B"
+    },
+    {
+      "ref": "A46",
+      "questionNumber": "46",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 4 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 1 & 2 \\\\ 0 & 4 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 0 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "The second matrix is the identity matrix \\(I\\), and \\(AI = A\\). So the product is \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A47",
+      "questionNumber": "47",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(A = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\Rightarrow A^{100} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(100A\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(101A\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(A\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(99A\\)"
+        }
+      ],
+      "solution": "\\(A\\) is the identity matrix, so \\(A^2 = A \\cdot A = A\\), and every power of \\(A\\) is \\(A\\). Hence \\(A^{100} = A\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A48",
+      "questionNumber": "48",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 6 & 5 \\end{bmatrix}\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} -6 & 5 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} -6 \\\\ 5 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} -1 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 1 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "A \\(1 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(1 \\times 1\\): \\(\\begin{bmatrix} 6(-1) + 5(1) \\end{bmatrix} = \\begin{bmatrix} -1 \\end{bmatrix}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A49",
+      "questionNumber": "49",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\begin{bmatrix} 4 & 0 \\\\ 0 & 4 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 4 & 8 \\\\ 0 & 16 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 5 & 2 \\\\ 3 & 8 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 4 & 8 \\\\ 12 & 16 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 4 & 12 \\\\ 8 & 16 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "The second matrix is \\(4I\\), so the product is \\(4\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} = \\begin{bmatrix} 4 & 8 \\\\ 12 & 16 \\end{bmatrix}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A50",
+      "questionNumber": "50",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 4 & 6 \\\\ 25 & 35 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 4 & 15 \\\\ 10 & 35 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 19 & 45 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 19 \\\\ 45 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "A \\(2 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(2 \\times 1\\): \\(\\begin{bmatrix} 2(2) + 3(5) \\\\ 5(2) + 7(5) \\end{bmatrix} = \\begin{bmatrix} 19 \\\\ 45 \\end{bmatrix}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A51",
+      "questionNumber": "51",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Substitution",
+      "difficulty": "EASY",
+      "stem": "\\(\\int \\frac{dx}{x\\log x} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\log x + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((\\log x)^2 + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\log(\\log x) + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{\\log x} + k\\)"
+        }
+      ],
+      "solution": "Put \\(t = \\log x\\), \\(dt = \\frac{dx}{x}\\). The integral becomes \\(\\int \\frac{dt}{t} = \\log t + k = \\log(\\log x) + k\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A52",
+      "questionNumber": "52",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int \\frac{x - 3}{x^2 - 9}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\log(x - 3) + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\log(x + 3) + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(-\\frac{1}{(x + 3)^2} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{x^2}{2} - 3x + k\\)"
+        }
+      ],
+      "solution": "\\(x^2 - 9 = (x - 3)(x + 3)\\), so \\(\\frac{x - 3}{x^2 - 9} = \\frac{1}{x + 3}\\). Its integral is \\(\\log(x + 3) + k\\) (\\(\\log|x + 3| + k\\) in general).",
+      "answer": "B"
+    },
+    {
+      "ref": "A53",
+      "questionNumber": "53",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Relations",
+      "difficulty": "EASY",
+      "stem": "If \\(n(A) = 4\\) and \\(n(B) = 2\\), then \\(n(A \\times B) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "6"
+        },
+        {
+          "label": "B",
+          "text": "8"
+        },
+        {
+          "label": "C",
+          "text": "16"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "\\(n(A \\times B) = n(A) \\times n(B) = 4 \\times 2 = 8\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A54",
+      "questionNumber": "54",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Binary Operations",
+      "difficulty": "EASY",
+      "stem": "If operation 'o' is defined as \\((a\\,o\\,b) = a^3 + b^3\\), then \\(4\\,o\\,(1\\,o\\,2) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "729"
+        },
+        {
+          "label": "B",
+          "text": "793"
+        },
+        {
+          "label": "C",
+          "text": "783"
+        },
+        {
+          "label": "D",
+          "text": "792"
+        }
+      ],
+      "solution": "First \\(1\\,o\\,2 = 1^3 + 2^3 = 9\\). Then \\(4\\,o\\,9 = 4^3 + 9^3 = 64 + 729 = 793\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A55",
+      "questionNumber": "55",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "One-One and Onto Functions",
+      "difficulty": "EASY",
+      "stem": "\\(f: A \\rightarrow B\\) will be an onto function, if",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(f(A) \\subset B\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(f(A) = B\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(f(A) \\supset B\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(f(A) \\neq B\\)"
+        }
+      ],
+      "solution": "\\(f\\) is onto when every element of \\(B\\) is the image of some element of \\(A\\), that is, when the range \\(f(A)\\) is the whole of \\(B\\): \\(f(A) = B\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A56",
+      "questionNumber": "56",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Composition and Invertible Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(f: R \\rightarrow R\\) such that \\(f(x) = 3x - 4\\) then which of the following is \\(f^{-1}(x)\\)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{3}(x + 4)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{3}x - 4\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(3x - 4\\)"
+        },
+        {
+          "label": "D",
+          "text": "Undefined"
+        }
+      ],
+      "solution": "\\(f\\) is one-one and onto, so it is invertible. Put \\(y = 3x - 4\\); then \\(x = \\frac{y + 4}{3}\\). So \\(f^{-1}(x) = \\frac{1}{3}(x + 4)\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A57",
+      "questionNumber": "57",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Binary Operations",
+      "difficulty": "EASY",
+      "stem": "If operation 'o' is defined as \\((a\\,o\\,b) = a^2 + b^2 - ab\\), then \\((1\\,o\\,2)\\,o\\,3 =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "18"
+        },
+        {
+          "label": "B",
+          "text": "27"
+        },
+        {
+          "label": "C",
+          "text": "9"
+        },
+        {
+          "label": "D",
+          "text": "12"
+        }
+      ],
+      "solution": "\\(1\\,o\\,2 = 1 + 4 - 2 = 3\\). Then \\(3\\,o\\,3 = 9 + 9 - 9 = 9\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A58",
+      "questionNumber": "58",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "One-One and Onto Functions",
+      "difficulty": "MODERATE",
+      "stem": "Let \\(A = \\{1, 2, 3, \\ldots, n\\}\\). How many bijective functions \\(f: A \\rightarrow A\\) can be defined?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(n\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(n!\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{2}\\,n!\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((n - 1)!\\)"
+        }
+      ],
+      "solution": "A bijection of \\(A\\) onto itself is an arrangement of its \\(n\\) elements: 1 can go to any of \\(n\\) elements, 2 to any of the remaining \\(n - 1\\), and so on. So there are \\(n(n - 1)\\cdots 1 = n!\\) bijections.",
+      "answer": "B"
+    },
+    {
+      "ref": "A59",
+      "questionNumber": "59",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\tan\\left\\{\\frac{1}{2}\\left(\\tan^{-1}x + \\tan^{-1}\\frac{1}{x}\\right)\\right\\} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\infty\\)"
+        }
+      ],
+      "solution": "For \\(x > 0\\), \\(\\tan^{-1}x + \\tan^{-1}\\frac{1}{x} = \\frac{\\pi}{2}\\). Half of it is \\(\\frac{\\pi}{4}\\), and \\(\\tan\\frac{\\pi}{4} = 1\\). (For \\(x < 0\\) the sum is \\(-\\frac{\\pi}{2}\\) and the value is \\(-1\\), which is not an option.)",
+      "answer": "A"
+    },
+    {
+      "ref": "A60",
+      "questionNumber": "60",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "HARD",
+      "stem": "\\(\\cos^{-1}x + \\sec^{-1}\\frac{1}{x} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\pi}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\cos^{-1}(2x^2 - 1)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\cos^{-1}(1 - 2x^2)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\cos^{-1}2x\\)"
+        }
+      ],
+      "solution": "\\(\\sec^{-1}\\frac{1}{x} = \\cos^{-1}x\\), so the sum is \\(2\\cos^{-1}x\\). Put \\(x = \\cos\\theta\\) with \\(\\theta \\in \\left[0, \\frac{\\pi}{2}\\right]\\) (for \\(0 < x \\leq 1\\)): \\(2x^2 - 1 = \\cos 2\\theta\\) and \\(2\\theta \\in [0, \\pi]\\), so \\(\\cos^{-1}(2x^2 - 1) = 2\\theta = 2\\cos^{-1}x\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A61",
+      "questionNumber": "61",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "EASY",
+      "stem": "The maximum value of \\(Z = 3x - y\\) subject to constraints \\(x + y \\leq 8\\), \\(x \\geq 0\\), \\(y \\geq 0\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "-8"
+        },
+        {
+          "label": "B",
+          "text": "24"
+        },
+        {
+          "label": "C",
+          "text": "16"
+        },
+        {
+          "label": "D",
+          "text": "8"
+        }
+      ],
+      "solution": "The corners of the feasible region are (0, 0), (8, 0) and (0, 8), where \\(Z = 0\\), 24 and \\(-8\\). The maximum is 24, at (8, 0).",
+      "answer": "B"
+    },
+    {
+      "ref": "A62",
+      "questionNumber": "62",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "The chance of getting a doublet in a throw of 2 dice is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{2}{3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{6}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{5}{6}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{5}{36}\\)"
+        }
+      ],
+      "solution": "There are 36 equally likely outcomes, and 6 doublets: (1, 1), (2, 2), ..., (6, 6). The probability is \\(\\frac{6}{36} = \\frac{1}{6}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A63",
+      "questionNumber": "63",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "Addition theorem of probability is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P(A \\cup B) = P(A) + P(B)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P(A \\cup B) = P(A) + P(B) + P(A \\cap B)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P(A \\cup B) = P(A) \\cdot P(B)\\)"
+        }
+      ],
+      "solution": "For any two events, \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\): the common part is counted in both \\(P(A)\\) and \\(P(B)\\), so it is subtracted once. (Option A holds only for mutually exclusive events.)",
+      "answer": "C"
+    },
+    {
+      "ref": "A64",
+      "questionNumber": "64",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "If odds in favour of event \\(E\\) be \\(a : b\\), then \\(P(E) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{a}{a - b}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{a}{a + b}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{b}{a + b}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{b}{a - b}\\)"
+        }
+      ],
+      "solution": "Odds in favour \\(a : b\\) means \\(a\\) favourable cases for every \\(b\\) unfavourable ones, out of \\(a + b\\) in all. So \\(P(E) = \\frac{a}{a + b}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A65",
+      "questionNumber": "65",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Multiplication Theorem on Probability",
+      "difficulty": "EASY",
+      "stem": "Multiplication theorem of probability is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P(A \\cap B) = P(A) \\cdot P(B)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P(A \\cap B) = P(A) + P(B) - P(A \\cup B)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P(A \\cap B) = P(A) \\cdot P(B/A)\\)"
+        },
+        {
+          "label": "D",
+          "text": "None of these"
+        }
+      ],
+      "solution": "The multiplication theorem states \\(P(A \\cap B) = P(A)\\,P(B/A)\\), with \\(P(A) \\neq 0\\). Option A is its special case for independent events, and option B is the addition theorem rearranged.",
+      "answer": "C"
+    },
+    {
+      "ref": "A66",
+      "questionNumber": "66",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}(e^{3-2x}) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e^{3-2x}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2e^{3-2x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(-2e^{3-2x}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-e^{3-2x}\\)"
+        }
+      ],
+      "solution": "By the chain rule, \\(\\frac{d}{dx}e^{3-2x} = e^{3-2x} \\cdot \\frac{d}{dx}(3 - 2x) = -2e^{3-2x}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A67",
+      "questionNumber": "67",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\int 2^{x+1}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{2^{x+1}}{\\log 2} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2^{x+1} \\cdot \\log 2 + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\((x + 1)2^x + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2^{x+1} + k\\)"
+        }
+      ],
+      "solution": "\\(\\int a^x\\,dx = \\frac{a^x}{\\log a} + k\\). Since \\(2^{x+1} = 2 \\cdot 2^x\\), \\(\\int 2^{x+1}\\,dx = \\frac{2 \\cdot 2^x}{\\log 2} + k = \\frac{2^{x+1}}{\\log 2} + k\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A68",
+      "questionNumber": "68",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Substitution",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int \\frac{(\\sqrt{x} + 1)^2}{x\\sqrt{x} + 2x + \\sqrt{x}}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{x} + k\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{2}\\sqrt{x} + k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(2\\sqrt{x} + k\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2x + k\\)"
+        }
+      ],
+      "solution": "The denominator is \\(\\sqrt{x}(x + 2\\sqrt{x} + 1) = \\sqrt{x}(\\sqrt{x} + 1)^2\\). So the integrand is \\(\\frac{1}{\\sqrt{x}}\\), and \\(\\int x^{-1/2}\\,dx = 2\\sqrt{x} + k\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A69",
+      "questionNumber": "69",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_{-1}^{1} \\sin^{13} x\\cos^{12} x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "2"
+        }
+      ],
+      "solution": "\\(f(x) = \\sin^{13} x\\cos^{12} x\\) is odd: \\(f(-x) = (-\\sin x)^{13}\\cos^{12} x = -f(x)\\). The integral of an odd function over \\([-1, 1]\\) is 0.",
+      "answer": "A"
+    },
+    {
+      "ref": "A70",
+      "questionNumber": "70",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_0^2 e^x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e^2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(e^2 - 2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(e^2 - 1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(e - 1\\)"
+        }
+      ],
+      "solution": "\\(\\int_0^2 e^x\\,dx = e^x\\Big|_0^2 = e^2 - e^0 = e^2 - 1\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A71",
+      "questionNumber": "71",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 3 & -2 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 3 & 2 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 1 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 5 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "A \\(1 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(1 \\times 1\\): \\(\\begin{bmatrix} 3(1) + (-2)(-1) \\end{bmatrix} = \\begin{bmatrix} 5 \\end{bmatrix}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A72",
+      "questionNumber": "72",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "\\(\\begin{bmatrix} 4 \\end{bmatrix}\\begin{bmatrix} 2 & -2 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 8 & -8 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 0 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 8 \\\\ -8 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 6 & 2 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "A \\(1 \\times 1\\) matrix times a \\(1 \\times 2\\) matrix is \\(1 \\times 2\\): \\(\\begin{bmatrix} 4 \\times 2 & 4 \\times (-2) \\end{bmatrix} = \\begin{bmatrix} 8 & -8 \\end{bmatrix}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A73",
+      "questionNumber": "73",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "EASY",
+      "stem": "Adjoint matrix of matrix \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 4 \\end{bmatrix} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 4 & -5 \\\\ -3 & 2 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 4 & -3 \\\\ -5 & 2 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 4 & 5 \\\\ 3 & 2 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 4 & 3 \\\\ 5 & 2 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "For \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) the adjoint is \\(\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}\\): swap the diagonal entries and change the signs of the other two. So adj \\(= \\begin{bmatrix} 4 & -3 \\\\ -5 & 2 \\end{bmatrix}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A74",
+      "questionNumber": "74",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}(\\log x^9) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{x^9}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{9x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{9}{x}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{x}\\)"
+        }
+      ],
+      "solution": "\\(\\log x^9 = 9\\log x\\), so its derivative is \\(\\frac{9}{x}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A75",
+      "questionNumber": "75",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Equation of a Line in Space",
+      "difficulty": "EASY",
+      "stem": "The direction ratios of the straight line \\(\\frac{x - 19}{13} = \\frac{y - 17}{11} = \\frac{z - 15}{9}\\) are",
+      "options": [
+        {
+          "label": "A",
+          "text": "19, 17, 15"
+        },
+        {
+          "label": "B",
+          "text": "13, 11, 9"
+        },
+        {
+          "label": "C",
+          "text": "19, 17, 9"
+        },
+        {
+          "label": "D",
+          "text": "None of these"
+        }
+      ],
+      "solution": "In the symmetric form \\(\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{z - z_1}{c}\\), the denominators \\(a, b, c\\) are the direction ratios. Here they are 13, 11, 9 (and (19, 17, 15) is a point on the line).",
+      "answer": "B"
+    },
+    {
+      "ref": "A76",
+      "questionNumber": "76",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Equation of a Line in Space",
+      "difficulty": "EASY",
+      "stem": "Through which of the following points does the line \\(\\frac{x - 11}{12} = \\frac{y - 12}{13} = \\frac{z + 13}{14}\\) pass?",
+      "options": [
+        {
+          "label": "A",
+          "text": "11, 12, 13"
+        },
+        {
+          "label": "B",
+          "text": "11, 12, -13"
+        },
+        {
+          "label": "C",
+          "text": "12, 13, 14"
+        },
+        {
+          "label": "D",
+          "text": "-11, -12, 13"
+        }
+      ],
+      "solution": "The line \\(\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{z - z_1}{c}\\) passes through \\((x_1, y_1, z_1)\\). Here \\(z + 13 = z - (-13)\\), so the point is (11, 12, \\(-13\\)).",
+      "answer": "B"
+    },
+    {
+      "ref": "A77",
+      "questionNumber": "77",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Direction Cosines and Direction Ratios",
+      "difficulty": "EASY",
+      "stem": "If the direction ratios of two parallel lines are 2, 7, 9 and 6, 21, \\(x\\), then the value of \\(x\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "9"
+        },
+        {
+          "label": "B",
+          "text": "18"
+        },
+        {
+          "label": "C",
+          "text": "27"
+        },
+        {
+          "label": "D",
+          "text": "3"
+        }
+      ],
+      "solution": "Parallel lines have proportional direction ratios: \\(\\frac{6}{2} = \\frac{21}{7} = \\frac{x}{9}\\). Each ratio is 3, so \\(x = 27\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A78",
+      "questionNumber": "78",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Direction Cosines and Direction Ratios",
+      "difficulty": "EASY",
+      "stem": "If the direction ratios of two parallel lines are \\(a, b, c\\) and \\(x, y, z\\), then \\(az =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(cy\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(cx\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(bz\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(ax\\)"
+        }
+      ],
+      "solution": "For parallel lines \\(\\frac{a}{x} = \\frac{b}{y} = \\frac{c}{z}\\). From \\(\\frac{a}{x} = \\frac{c}{z}\\), cross-multiplying gives \\(az = cx\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A79",
+      "questionNumber": "79",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "EASY",
+      "stem": "If the direction ratios of two mutually perpendicular lines are 5, 2, 4 and 4, 8, \\(x\\) then the value \\(x\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "9"
+        },
+        {
+          "label": "B",
+          "text": "-9"
+        },
+        {
+          "label": "C",
+          "text": "8"
+        },
+        {
+          "label": "D",
+          "text": "-8"
+        }
+      ],
+      "solution": "For perpendicular lines \\(a_1a_2 + b_1b_2 + c_1c_2 = 0\\): \\(5(4) + 2(8) + 4x = 0\\), so \\(36 + 4x = 0\\) and \\(x = -9\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A80",
+      "questionNumber": "80",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane",
+      "difficulty": "EASY",
+      "stem": "Equation of a plane parallel to the plane \\(9x - 8y + 7z = 10\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(9x - 8y - 7z = 5\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(9x - 8y + 7z = 5\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(9x + 8y + 7z = 5\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(9x - y + 7z = 5\\)"
+        }
+      ],
+      "solution": "Parallel planes have the same normal direction, so their equations differ only in the constant term: \\(9x - 8y + 7z = k\\). With \\(k = 5\\) this is option B.",
+      "answer": "B"
+    },
+    {
+      "ref": "A81",
+      "questionNumber": "81",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals by Substitution",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_0^a \\frac{x\\,dx}{2\\sqrt{a^2 - x^2}} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{a^2}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{a}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{a}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(a\\)"
+        }
+      ],
+      "solution": "\\(\\frac{d}{dx}\\sqrt{a^2 - x^2} = \\frac{-x}{\\sqrt{a^2 - x^2}}\\), so \\(\\int \\frac{x\\,dx}{2\\sqrt{a^2 - x^2}} = -\\frac{1}{2}\\sqrt{a^2 - x^2}\\). From 0 to \\(a\\) (with \\(a > 0\\)): \\(-\\frac{1}{2}(0 - a) = \\frac{a}{2}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A82",
+      "questionNumber": "82",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_0^a \\frac{dx}{\\sqrt{x}} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(2\\sqrt{x}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2\\sqrt{a}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{x}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{a}\\)"
+        }
+      ],
+      "solution": "\\(\\int x^{-1/2}\\,dx = 2\\sqrt{x}\\), so \\(\\int_0^a \\frac{dx}{\\sqrt{x}} = 2\\sqrt{a} - 0 = 2\\sqrt{a}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A83",
+      "questionNumber": "83",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_0^{\\pi/2} \\frac{\\sqrt{\\cos x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\pi\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\pi/2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\pi/4\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\pi\\)"
+        }
+      ],
+      "solution": "Let \\(I\\) be the integral. Using \\(\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx\\) with \\(a = \\frac{\\pi}{2}\\), cos and sin swap:\n\\(I = \\int_0^{\\pi/2} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\cos x} + \\sqrt{\\sin x}}\\,dx\\).\n\nAdding the two forms, \\(2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}\\), so \\(I = \\frac{\\pi}{4}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A84",
+      "questionNumber": "84",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_0^{\\pi/2} \\log\\tan x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\pi/4\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\pi/2\\)"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\pi\\)"
+        }
+      ],
+      "solution": "Let \\(I = \\int_0^{\\pi/2} \\log\\tan x\\,dx\\). Replacing \\(x\\) by \\(\\frac{\\pi}{2} - x\\): \\(I = \\int_0^{\\pi/2} \\log\\cot x\\,dx\\).\n\nAdding, \\(2I = \\int_0^{\\pi/2} \\log(\\tan x \\cot x)\\,dx = \\int_0^{\\pi/2} \\log 1\\,dx = 0\\), so \\(I = 0\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A85",
+      "questionNumber": "85",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_0^1 e^x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(1 - e\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(e - 1\\)"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "solution": "\\(\\int_0^1 e^x\\,dx = e^x\\Big|_0^1 = e - 1\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A86",
+      "questionNumber": "86",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals by Substitution",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_0^{\\pi/2} \\sin x \\cdot \\cos x\\,dx\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "-1"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{4}\\)"
+        }
+      ],
+      "solution": "Put \\(t = \\sin x\\), \\(dt = \\cos x\\,dx\\); the limits become 0 to 1. The integral is \\(\\int_0^1 t\\,dt = \\frac{t^2}{2}\\Big|_0^1 = \\frac{1}{2}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A87",
+      "questionNumber": "87",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(\\int_0^1 (x + 2x + 3x^2 + 4x^3)\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "10"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{5}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{7}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{1}{2}\\)"
+        }
+      ],
+      "solution": "\\(\\int_0^1 (3x + 3x^2 + 4x^3)\\,dx = \\left[\\frac{3x^2}{2} + x^3 + x^4\\right]_0^1 = \\frac{3}{2} + 1 + 1 = \\frac{7}{2}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A88",
+      "questionNumber": "88",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\int_{-1}^{1} \\sin x \\cdot \\cos^3 x\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "-1"
+        }
+      ],
+      "solution": "\\(\\sin x\\cos^3 x\\) is an odd function (\\(\\sin\\) is odd, \\(\\cos\\) is even), so its integral over \\([-1, 1]\\) is 0.",
+      "answer": "C"
+    },
+    {
+      "ref": "A89",
+      "questionNumber": "89",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(100\\int_0^1 x^{99}\\,dx =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "100"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{100}\\)"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "101"
+        }
+      ],
+      "solution": "\\(\\int_0^1 x^{99}\\,dx = \\frac{x^{100}}{100}\\Big|_0^1 = \\frac{1}{100}\\). Multiplying by 100 gives 1.",
+      "answer": "C"
+    },
+    {
+      "ref": "A90",
+      "questionNumber": "90",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "\\(2\\int_1^9 \\frac{dx}{\\sqrt{x}} =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "8"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "12"
+        }
+      ],
+      "solution": "\\(\\int_1^9 x^{-1/2}\\,dx = 2\\sqrt{x}\\Big|_1^9 = 2(3 - 1) = 4\\). Multiplying by 2 gives 8.",
+      "answer": "A"
+    },
+    {
+      "ref": "A91",
+      "questionNumber": "91",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}(\\sec^2 x - \\tan^2 x) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(2\\sec^2 x - 2\\tan x\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2\\sec x - 2\\tan x\\)"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "solution": "\\(\\sec^2 x - \\tan^2 x = 1\\) for every \\(x\\) where it is defined, a constant. Its derivative is 0.",
+      "answer": "D"
+    },
+    {
+      "ref": "A92",
+      "questionNumber": "92",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}[e^2 + 2ex] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(2e + 2x\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(4e\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(2e\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2x\\)"
+        }
+      ],
+      "solution": "\\(e^2\\) is a constant and \\(2e\\) is a constant coefficient, so \\(\\frac{d}{dx}(e^2 + 2ex) = 0 + 2e = 2e\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A93",
+      "questionNumber": "93",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\frac{d}{dx}\\left[\\lim_{x \\to a} \\frac{x^n + a^n}{x + a}\\right] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{a^n}{a}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{2a^n}{a}\\)"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "solution": "The limit is a number that does not depend on \\(x\\): putting \\(x = a\\) gives \\(\\frac{2a^n}{2a} = a^{n-1}\\) (for \\(a \\neq 0\\)). The derivative of a constant is 0.",
+      "answer": "D"
+    },
+    {
+      "ref": "A94",
+      "questionNumber": "94",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}(\\sin^{-1}2x) =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{\\sqrt{1 - 4x^2}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{2}{\\sqrt{1 - x^2}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{2}{\\sqrt{1 - 4x^2}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\pi}{2} - \\cos^{-1}2x\\)"
+        }
+      ],
+      "solution": "\\(\\frac{d}{dx}\\sin^{-1}u = \\frac{1}{\\sqrt{1 - u^2}}\\frac{du}{dx}\\). With \\(u = 2x\\): \\(\\frac{1}{\\sqrt{1 - 4x^2}} \\cdot 2 = \\frac{2}{\\sqrt{1 - 4x^2}}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A95",
+      "questionNumber": "95",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\frac{d}{dx}\\left[\\frac{(x + 2)(x^2 - 2x + 4)}{x^3 + 8}\\right] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{2x - 2}{3x^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{(x^2 - 2x + 4) + (2x - 2)}{3x^2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "solution": "\\((x + 2)(x^2 - 2x + 4) = x^3 + 8\\) (sum of cubes), so the function equals 1 wherever it is defined (\\(x \\neq -2\\)). Its derivative is 0.",
+      "answer": "D"
+    },
+    {
+      "ref": "A96",
+      "questionNumber": "96",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}[2\\sqrt{x}] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{2}{\\sqrt{x}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{2\\sqrt{x}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{\\sqrt{x}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{-1}{\\sqrt{x}}\\)"
+        }
+      ],
+      "solution": "\\(\\frac{d}{dx}2x^{1/2} = 2 \\cdot \\frac{1}{2}x^{-1/2} = \\frac{1}{\\sqrt{x}}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A97",
+      "questionNumber": "97",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "MODERATE",
+      "stem": "\\(\\frac{d}{dx}[(1 - \\cos 2x) + 2\\cos^2 x] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(-4\\sin x \\cdot \\cos x\\)"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "2"
+        }
+      ],
+      "solution": "\\(1 - \\cos 2x = 2\\sin^2 x\\), so the function is \\(2\\sin^2 x + 2\\cos^2 x = 2\\), a constant. Its derivative is 0.",
+      "answer": "C"
+    },
+    {
+      "ref": "A98",
+      "questionNumber": "98",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}[\\log x^2 + \\log a^2] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{x^2} + \\frac{1}{a^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{2}{x} + \\frac{2}{a}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{1}{x}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{2}{x}\\)"
+        }
+      ],
+      "solution": "\\(\\log x^2 = 2\\log x\\) has derivative \\(\\frac{2}{x}\\), and \\(\\log a^2\\) is a constant. So the answer is \\(\\frac{2}{x}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A99",
+      "questionNumber": "99",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}[2\\tan^{-1}x] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{1}{1 + x^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{1}{1 + 4x^2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{2}{1 + 4x^2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{2}{1 + x^2}\\)"
+        }
+      ],
+      "solution": "\\(\\frac{d}{dx}\\tan^{-1}x = \\frac{1}{1 + x^2}\\), so \\(\\frac{d}{dx}2\\tan^{-1}x = \\frac{2}{1 + x^2}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A100",
+      "questionNumber": "100",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "\\(\\frac{d}{dx}\\left[e^{x^2}\\right] =\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e^{x^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(e^{2x}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(2xe^{x^2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2xe^{2x}\\)"
+        }
+      ],
+      "solution": "By the chain rule, \\(\\frac{d}{dx}e^{x^2} = e^{x^2} \\cdot 2x = 2xe^{x^2}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "B1",
+      "questionNumber": "1",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "Prove that \\(\\begin{vmatrix} 23 & 12 & 11 \\\\ 36 & 10 & 26 \\\\ 63 & 26 & 37 \\end{vmatrix} = 0\\).",
+      "solution": "In every row the first entry is the sum of the other two: \\(23 = 12 + 11\\), \\(36 = 10 + 26\\), \\(63 = 26 + 37\\).\n\nApply \\(C_1 \\rightarrow C_1 - C_2 - C_3\\):\n\n\\(\\begin{vmatrix} 23 & 12 & 11 \\\\ 36 & 10 & 26 \\\\ 63 & 26 & 37 \\end{vmatrix} = \\begin{vmatrix} 0 & 12 & 11 \\\\ 0 & 10 & 26 \\\\ 0 & 26 & 37 \\end{vmatrix} = 0\\),\n\nsince a determinant with a column of zeros is zero."
+    },
+    {
+      "ref": "B2",
+      "questionNumber": "2",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "Evaluate the determinant \\(\\begin{vmatrix} 4 & 9 & 7 \\\\ 3 & 5 & 7 \\\\ 5 & 4 & 5 \\end{vmatrix}\\).",
+      "solution": "Expanding along the first row:\n\n\\(4(5 \\cdot 5 - 7 \\cdot 4) - 9(3 \\cdot 5 - 7 \\cdot 5) + 7(3 \\cdot 4 - 5 \\cdot 5)\\)\n\n\\(= 4(25 - 28) - 9(15 - 35) + 7(12 - 25)\\)\n\n\\(= -12 + 180 - 91 = 77\\)."
+    },
+    {
+      "ref": "B3",
+      "questionNumber": "3",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Multiplication of Matrices",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\begin{bmatrix} 5 & -1 \\\\ 4 & 8 \\end{bmatrix}\\) and \\(B = \\begin{bmatrix} 2 & 1 \\\\ 3 & 4 \\end{bmatrix}\\) then prove that \\(AB \\neq BA\\).",
+      "solution": "\\(AB = \\begin{bmatrix} 5(2) + (-1)(3) & 5(1) + (-1)(4) \\\\ 4(2) + 8(3) & 4(1) + 8(4) \\end{bmatrix} = \\begin{bmatrix} 7 & 1 \\\\ 32 & 36 \\end{bmatrix}\\)\n\n\\(BA = \\begin{bmatrix} 2(5) + 1(4) & 2(-1) + 1(8) \\\\ 3(5) + 4(4) & 3(-1) + 4(8) \\end{bmatrix} = \\begin{bmatrix} 14 & 6 \\\\ 31 & 29 \\end{bmatrix}\\)\n\nThe corresponding entries differ, so \\(AB \\neq BA\\)."
+    },
+    {
+      "ref": "B4",
+      "questionNumber": "4",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "MODERATE",
+      "stem": "If \\(y = \\cos\\sqrt{\\cos\\sqrt{x}}\\), then find \\(\\frac{dy}{dx}\\).",
+      "solution": "By the chain rule, working from the outside in:\n\n\\(\\frac{dy}{dx} = -\\sin\\sqrt{\\cos\\sqrt{x}} \\cdot \\frac{d}{dx}\\sqrt{\\cos\\sqrt{x}}\\)\n\n\\(= -\\sin\\sqrt{\\cos\\sqrt{x}} \\cdot \\frac{1}{2\\sqrt{\\cos\\sqrt{x}}} \\cdot \\frac{d}{dx}\\cos\\sqrt{x}\\)\n\n\\(= -\\sin\\sqrt{\\cos\\sqrt{x}} \\cdot \\frac{1}{2\\sqrt{\\cos\\sqrt{x}}} \\cdot \\left(-\\sin\\sqrt{x}\\right) \\cdot \\frac{1}{2\\sqrt{x}}\\)\n\n\\(= \\frac{\\sin\\sqrt{x} \\cdot \\sin\\sqrt{\\cos\\sqrt{x}}}{4\\sqrt{x}\\sqrt{\\cos\\sqrt{x}}}\\)."
+    },
+    {
+      "ref": "B5",
+      "questionNumber": "5",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "One-One and Onto Functions",
+      "difficulty": "EASY",
+      "stem": "Prove that the function \\(f: R \\rightarrow R\\) is many-one into, where \\(f(x) = x^2\\), \\(x \\in R\\).",
+      "solution": "Many-one: \\(f(1) = 1\\) and \\(f(-1) = 1\\), so two different elements have the same image. Hence \\(f\\) is not one-one; it is many-one.\n\nInto: \\(x^2 \\geq 0\\) for every real \\(x\\), so a negative number such as \\(-1\\) in the co-domain \\(R\\) has no pre-image. The range \\([0, \\infty)\\) is not the whole of \\(R\\), so \\(f\\) is not onto; it is into.\n\nHence \\(f\\) is many-one into."
+    },
+    {
+      "ref": "B6",
+      "questionNumber": "6",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "Find the value of the determinant \\(\\begin{vmatrix} 1 & 5 & 7 \\\\ 1 & 7 & 9 \\\\ 1 & 8 & 10 \\end{vmatrix}\\).",
+      "solution": "Apply \\(R_2 \\rightarrow R_2 - R_1\\) and \\(R_3 \\rightarrow R_3 - R_1\\):\n\n\\(\\begin{vmatrix} 1 & 5 & 7 \\\\ 0 & 2 & 2 \\\\ 0 & 3 & 3 \\end{vmatrix} = 1(2 \\cdot 3 - 2 \\cdot 3) = 0\\).\n\n(The second and third rows are now proportional.) The value is 0."
+    },
+    {
+      "ref": "B7",
+      "questionNumber": "7",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "EASY",
+      "stem": "Minimize \\(Z = 7x + 8y\\) subject to \\(3x + 4y \\leq 24\\), \\(x \\geq 0\\), \\(y \\geq 0\\).",
+      "solution": "The feasible region is the triangle bounded by the axes and the line \\(3x + 4y = 24\\), with corners (0, 0), (8, 0) and (0, 6).\n\n| Corner | \\(Z = 7x + 8y\\) |\n|---|---|\n| (0, 0) | 0 |\n| (8, 0) | 56 |\n| (0, 6) | 48 |\n\nThe minimum value of \\(Z\\) is 0, at (0, 0)."
+    },
+    {
+      "ref": "B8",
+      "questionNumber": "8",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "MODERATE",
+      "stem": "If \\(P(A) = \\frac{3}{8}\\), \\(P(B) = \\frac{1}{2}\\) and \\(P(A \\cap B) = \\frac{1}{4}\\) then find \\(P\\left(\\frac{A'}{B'}\\right)\\) and \\(P\\left(\\frac{B'}{A'}\\right)\\).",
+      "solution": "\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = \\frac{3}{8} + \\frac{4}{8} - \\frac{2}{8} = \\frac{5}{8}\\).\n\n\\(P(A' \\cap B') = 1 - P(A \\cup B) = \\frac{3}{8}\\), \\(P(B') = \\frac{1}{2}\\), \\(P(A') = \\frac{5}{8}\\).\n\n\\(P\\left(\\frac{A'}{B'}\\right) = \\frac{P(A' \\cap B')}{P(B')} = \\frac{3/8}{1/2} = \\frac{3}{4}\\).\n\n\\(P\\left(\\frac{B'}{A'}\\right) = \\frac{P(A' \\cap B')}{P(A')} = \\frac{3/8}{5/8} = \\frac{3}{5}\\)."
+    },
+    {
+      "ref": "B9",
+      "questionNumber": "9",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "A die is thrown. Find the probability of the occurrence of a number less than 5 if it is known that only odd number occurs.",
+      "solution": "Let \\(E\\): a number less than 5, \\(F\\): an odd number. Then \\(F = \\{1, 3, 5\\}\\) and \\(E \\cap F = \\{1, 3\\}\\).\n\n\\(P(E/F) = \\frac{P(E \\cap F)}{P(F)} = \\frac{2/6}{3/6} = \\frac{2}{3}\\)."
+    },
+    {
+      "ref": "B10",
+      "questionNumber": "10",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "Write in the simplest form: \\(\\tan^{-1}\\left(\\sqrt{\\frac{1 - \\cos 2x}{1 + \\cos 2x}}\\right)\\), when \\(0 < x < \\pi\\).",
+      "solution": "\\(\\frac{1 - \\cos 2x}{1 + \\cos 2x} = \\frac{2\\sin^2 x}{2\\cos^2 x} = \\tan^2 x\\), so the expression is \\(\\tan^{-1}|\\tan x|\\).\n\n- For \\(0 < x < \\frac{\\pi}{2}\\): \\(\\tan x > 0\\), so the expression is \\(\\tan^{-1}(\\tan x) = x\\).\n- For \\(\\frac{\\pi}{2} < x < \\pi\\): \\(|\\tan x| = -\\tan x = \\tan(\\pi - x)\\) with \\(\\pi - x\\) in \\(\\left(0, \\frac{\\pi}{2}\\right)\\), so the expression is \\(\\pi - x\\).\n\n(At \\(x = \\frac{\\pi}{2}\\) the expression is not defined.)"
+    },
+    {
+      "ref": "B11",
+      "questionNumber": "11",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(\\tan^{-1}\\frac{\\sqrt{1 + x^2} - 1}{x} = \\frac{1}{2}\\tan^{-1}x\\).",
+      "solution": "Put \\(x = \\tan\\theta\\), \\(-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}\\), \\(\\theta \\neq 0\\). Then \\(\\sqrt{1 + x^2} = \\sec\\theta\\).\n\n\\(\\frac{\\sqrt{1 + x^2} - 1}{x} = \\frac{\\sec\\theta - 1}{\\tan\\theta} = \\frac{1 - \\cos\\theta}{\\sin\\theta} = \\frac{2\\sin^2\\frac{\\theta}{2}}{2\\sin\\frac{\\theta}{2}\\cos\\frac{\\theta}{2}} = \\tan\\frac{\\theta}{2}\\).\n\nSince \\(\\frac{\\theta}{2}\\) lies in \\(\\left(-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right)\\),\n\nLHS \\(= \\tan^{-1}\\left(\\tan\\frac{\\theta}{2}\\right) = \\frac{\\theta}{2} = \\frac{1}{2}\\tan^{-1}x\\) = RHS."
+    },
+    {
+      "ref": "B12",
+      "questionNumber": "12",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "stem": "If \\(\\begin{vmatrix} x & 5 \\\\ x & x \\end{vmatrix} = 24\\), then find the value of \\(x\\).",
+      "solution": "\\(x \\cdot x - 5x = 24\\), so \\(x^2 - 5x - 24 = 0\\), that is \\((x - 8)(x + 3) = 0\\).\n\nHence \\(x = 8\\) or \\(x = -3\\)."
+    },
+    {
+      "ref": "B13",
+      "questionNumber": "13",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "Find the principal value of \\(\\operatorname{cosec}^{-1}2\\).",
+      "solution": "Let \\(\\operatorname{cosec}^{-1}2 = y\\). Then \\(\\operatorname{cosec} y = 2\\), that is \\(\\sin y = \\frac{1}{2}\\).\n\nThe principal range of \\(\\operatorname{cosec}^{-1}\\) is \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] - \\{0\\}\\), and \\(\\sin\\frac{\\pi}{6} = \\frac{1}{2}\\) with \\(\\frac{\\pi}{6}\\) in this range.\n\nSo the principal value is \\(\\frac{\\pi}{6}\\)."
+    },
+    {
+      "ref": "B14",
+      "questionNumber": "14",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(\\int_{-1}^{1} \\sin^{23} x\\cos^{12} x\\,dx\\).",
+      "solution": "Let \\(f(x) = \\sin^{23} x\\cos^{12} x\\). Then\n\n\\(f(-x) = (-\\sin x)^{23}(\\cos x)^{12} = -\\sin^{23} x\\cos^{12} x = -f(x)\\),\n\nso \\(f\\) is an odd function. For an odd function \\(\\int_{-a}^{a} f(x)\\,dx = 0\\). Hence the value is 0."
+    },
+    {
+      "ref": "B15",
+      "questionNumber": "15",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration using Trigonometric Identities",
+      "difficulty": "EASY",
+      "stem": "Integrate: \\(\\int \\frac{dx}{\\sin^2 x \\cdot \\cos^2 x}\\).",
+      "solution": "Write \\(1 = \\sin^2 x + \\cos^2 x\\):\n\n\\(\\int \\frac{\\sin^2 x + \\cos^2 x}{\\sin^2 x\\cos^2 x}\\,dx = \\int \\left(\\frac{1}{\\cos^2 x} + \\frac{1}{\\sin^2 x}\\right)dx = \\int (\\sec^2 x + \\operatorname{cosec}^2 x)\\,dx\\)\n\n\\(= \\tan x - \\cot x + C\\)."
+    },
+    {
+      "ref": "B16",
+      "questionNumber": "16",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration using Trigonometric Identities",
+      "difficulty": "MODERATE",
+      "stem": "Integrate: \\(\\int \\frac{\\sec x}{\\sec x + \\tan x}\\,dx\\).",
+      "solution": "Multiply numerator and denominator by \\(\\sec x - \\tan x\\), using \\(\\sec^2 x - \\tan^2 x = 1\\):\n\n\\(\\int \\frac{\\sec x(\\sec x - \\tan x)}{\\sec^2 x - \\tan^2 x}\\,dx = \\int (\\sec^2 x - \\sec x\\tan x)\\,dx\\)\n\n\\(= \\tan x - \\sec x + C\\)."
+    },
+    {
+      "ref": "B17",
+      "questionNumber": "17",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Substitution",
+      "difficulty": "EASY",
+      "stem": "Integrate: \\(\\int \\frac{x\\,dx}{1 + x^4}\\).",
+      "solution": "Put \\(x^2 = t\\), so \\(2x\\,dx = dt\\):\n\n\\(\\int \\frac{x\\,dx}{1 + x^4} = \\frac{1}{2}\\int \\frac{dt}{1 + t^2} = \\frac{1}{2}\\tan^{-1}t + C = \\frac{1}{2}\\tan^{-1}(x^2) + C\\)."
+    },
+    {
+      "ref": "B18",
+      "questionNumber": "18",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Parts",
+      "difficulty": "EASY",
+      "stem": "Integrate: \\(\\int e^{\\log_e(x\\sin x)}\\,dx\\).",
+      "solution": "Since \\(e^{\\log_e u} = u\\), the integrand is \\(x\\sin x\\). Integrating by parts (first function \\(x\\)):\n\n\\(\\int x\\sin x\\,dx = x(-\\cos x) - \\int 1 \\cdot (-\\cos x)\\,dx = -x\\cos x + \\sin x + C\\)."
+    },
+    {
+      "ref": "B19",
+      "questionNumber": "19",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Planes",
+      "difficulty": "EASY",
+      "stem": "Find the angle between the planes \\(x + 2y + 3z = 6\\) and \\(3x - 3y + z = 1\\).",
+      "solution": "The normals are \\(\\vec{n}_1 = (1, 2, 3)\\) and \\(\\vec{n}_2 = (3, -3, 1)\\).\n\n\\(\\cos\\theta = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1||\\vec{n}_2|} = \\frac{|3 - 6 + 3|}{\\sqrt{14}\\sqrt{19}} = 0\\).\n\nSo \\(\\theta = 90^\\circ\\): the planes are perpendicular."
+    },
+    {
+      "ref": "B20",
+      "questionNumber": "20",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane",
+      "difficulty": "EASY",
+      "stem": "Find the equation of the plane, passing through the point (1, 2, 3) and parallel to the plane \\(3x + 4y - 5z = 0\\).",
+      "solution": "A plane parallel to \\(3x + 4y - 5z = 0\\) has the equation \\(3x + 4y - 5z = k\\).\n\nIt passes through (1, 2, 3): \\(3 + 8 - 15 = k\\), so \\(k = -4\\).\n\nThe required plane is \\(3x + 4y - 5z + 4 = 0\\)."
+    },
+    {
+      "ref": "B21",
+      "questionNumber": "21",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "EASY",
+      "stem": "Maximize \\(Z = 3x + 4y\\) subject to \\(x + y \\leq 4\\), \\(x \\geq 0\\), \\(y \\geq 0\\).",
+      "solution": "The feasible region is the triangle with corners (0, 0), (4, 0) and (0, 4).\n\n| Corner | \\(Z = 3x + 4y\\) |\n|---|---|\n| (0, 0) | 0 |\n| (4, 0) | 12 |\n| (0, 4) | 16 |\n\nThe maximum value of \\(Z\\) is 16, at (0, 4)."
+    },
+    {
+      "ref": "B22",
+      "questionNumber": "22",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Tangents and Normals",
+      "difficulty": "EASY",
+      "stem": "In the curve \\(x^2 + y^2 = 36\\), obtain the slope of the curve at the point where \\(x = -5\\), \\(y = 6\\).",
+      "_flag": "defect: (-5, 6) is not on x^2 + y^2 = 36 (Hindi prints the same); slope by -x/y",
+      "solution": "**Note:** The point \\((-5, 6)\\) does not lie on \\(x^2 + y^2 = 36\\), since \\(25 + 36 = 61\\). The slope formula below gives the value the question asks for.\n\nDifferentiating \\(x^2 + y^2 = 36\\) with respect to \\(x\\): \\(2x + 2y\\frac{dy}{dx} = 0\\), so \\(\\frac{dy}{dx} = -\\frac{x}{y}\\).\n\nAt \\(x = -5\\), \\(y = 6\\): \\(\\frac{dy}{dx} = -\\frac{-5}{6} = \\frac{5}{6}\\)."
+    },
+    {
+      "ref": "B23",
+      "questionNumber": "23",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Increasing and Decreasing Functions",
+      "difficulty": "EASY",
+      "stem": "Examine whether the function \\(f(x) = x^2 - 4x + 3\\) is increasing or decreasing at the following values of \\(x\\):\n(i) \\(x = 1\\)\n(ii) \\(x = 3\\)",
+      "solution": "\\(f'(x) = 2x - 4\\).\n\n(i) At \\(x = 1\\): \\(f'(1) = -2 < 0\\), so \\(f\\) is decreasing at \\(x = 1\\).\n\n(ii) At \\(x = 3\\): \\(f'(3) = 2 > 0\\), so \\(f\\) is increasing at \\(x = 3\\)."
+    },
+    {
+      "ref": "B24",
+      "questionNumber": "24",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(2\\cos^{-1}x = \\cos^{-1}(2x^2 - 1)\\).",
+      "solution": "Put \\(x = \\cos\\theta\\), so \\(\\theta = \\cos^{-1}x\\). Take \\(0 \\leq x \\leq 1\\), so that \\(0 \\leq \\theta \\leq \\frac{\\pi}{2}\\) and \\(0 \\leq 2\\theta \\leq \\pi\\).\n\n\\(2x^2 - 1 = 2\\cos^2\\theta - 1 = \\cos 2\\theta\\).\n\nSo \\(\\cos^{-1}(2x^2 - 1) = \\cos^{-1}(\\cos 2\\theta) = 2\\theta = 2\\cos^{-1}x\\), since \\(2\\theta\\) lies in \\([0, \\pi]\\)."
+    },
+    {
+      "ref": "B25",
+      "questionNumber": "25",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Addition and Scalar Multiplication",
+      "difficulty": "EASY",
+      "stem": "Find the matrices \\(A\\) and \\(B\\), when \\(A + B = \\begin{bmatrix} 1 & 0 & 2 \\\\ 2 & 2 & 2 \\\\ 1 & 1 & 2 \\end{bmatrix}\\) and \\(A - B = \\begin{bmatrix} 1 & 4 & 4 \\\\ 4 & 2 & 0 \\\\ -1 & -1 & 2 \\end{bmatrix}\\).",
+      "solution": "Adding the two equations: \\(2A = \\begin{bmatrix} 2 & 4 & 6 \\\\ 6 & 4 & 2 \\\\ 0 & 0 & 4 \\end{bmatrix}\\), so \\(A = \\begin{bmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\\\ 0 & 0 & 2 \\end{bmatrix}\\).\n\nSubtracting: \\(2B = \\begin{bmatrix} 0 & -4 & -2 \\\\ -2 & 0 & 2 \\\\ 2 & 2 & 0 \\end{bmatrix}\\), so \\(B = \\begin{bmatrix} 0 & -2 & -1 \\\\ -1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "B26",
+      "questionNumber": "26",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "Prove that \\((\\vec{a} + \\vec{b}) \\cdot (\\vec{a} - \\vec{b}) = a^2 - b^2\\).",
+      "solution": "Using the distributive law of the dot product:\n\n\\((\\vec{a} + \\vec{b}) \\cdot (\\vec{a} - \\vec{b}) = \\vec{a} \\cdot \\vec{a} - \\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{a} - \\vec{b} \\cdot \\vec{b}\\).\n\nSince \\(\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{a}\\), the middle terms cancel, and \\(\\vec{a} \\cdot \\vec{a} = |\\vec{a}|^2 = a^2\\), \\(\\vec{b} \\cdot \\vec{b} = b^2\\). So the product is \\(a^2 - b^2\\)."
+    },
+    {
+      "ref": "B27",
+      "questionNumber": "27",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(x\\), when the following vectors are perpendicular to one another: \\(x\\vec{i} - 3\\vec{j} + 5\\vec{k}\\), \\(-x\\vec{i} + x\\vec{j} + 2\\vec{k}\\).",
+      "solution": "Perpendicular vectors have zero dot product:\n\n\\(x(-x) + (-3)(x) + 5(2) = 0\\), so \\(-x^2 - 3x + 10 = 0\\), that is \\(x^2 + 3x - 10 = 0\\).\n\n\\((x + 5)(x - 2) = 0\\), so \\(x = 2\\) or \\(x = -5\\)."
+    },
+    {
+      "ref": "B28",
+      "questionNumber": "28",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "EASY",
+      "stem": "Find the area of the region between the \\(x\\)-axis and the curve \\(y = \\sin x\\), from \\(x = 0\\) to \\(x = \\pi\\).",
+      "solution": "On \\([0, \\pi]\\), \\(\\sin x \\geq 0\\), so the area is\n\n\\(\\int_0^\\pi \\sin x\\,dx = [-\\cos x]_0^\\pi = -\\cos\\pi + \\cos 0 = 1 + 1 = 2\\) square units."
+    },
+    {
+      "ref": "B29",
+      "questionNumber": "29",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "EASY",
+      "stem": "Solve: \\(\\frac{dy}{dx} = e^{x+y}\\).",
+      "solution": "\\(\\frac{dy}{dx} = e^x e^y\\). Separating the variables: \\(e^{-y}\\,dy = e^x\\,dx\\).\n\nIntegrating: \\(-e^{-y} = e^x + C_1\\), that is \\(e^x + e^{-y} = C\\), where \\(C\\) is an arbitrary constant."
+    },
+    {
+      "ref": "B30",
+      "questionNumber": "30",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "If \\(y = \\tan^{-1}\\frac{\\cos x + \\sin x}{\\cos x - \\sin x}\\), then find \\(\\frac{dy}{dx}\\).",
+      "solution": "Dividing numerator and denominator by \\(\\cos x\\):\n\n\\(\\frac{\\cos x + \\sin x}{\\cos x - \\sin x} = \\frac{1 + \\tan x}{1 - \\tan x} = \\tan\\left(\\frac{\\pi}{4} + x\\right)\\).\n\nSo \\(y = \\tan^{-1}\\tan\\left(\\frac{\\pi}{4} + x\\right) = \\frac{\\pi}{4} + x\\) (for \\(-\\frac{3\\pi}{4} < x < \\frac{\\pi}{4}\\)).\n\nHence \\(\\frac{dy}{dx} = 1\\)."
+    },
+    {
+      "ref": "B31",
+      "questionNumber": "31",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Partial Fractions",
+      "difficulty": "MODERATE",
+      "stem": "Integrate: \\(\\int \\frac{x}{(x - 1)^2(x + 2)}\\,dx\\).",
+      "solution": "Let \\(\\frac{x}{(x - 1)^2(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{(x - 1)^2} + \\frac{C}{x + 2}\\).\n\nThen \\(x = A(x - 1)(x + 2) + B(x + 2) + C(x - 1)^2\\).\n\n- Put \\(x = 1\\): \\(1 = 3B\\), so \\(B = \\frac{1}{3}\\).\n- Put \\(x = -2\\): \\(-2 = 9C\\), so \\(C = -\\frac{2}{9}\\).\n- Compare the coefficients of \\(x^2\\): \\(0 = A + C\\), so \\(A = \\frac{2}{9}\\).\n\nSo\n\n\\(\\int \\frac{x\\,dx}{(x - 1)^2(x + 2)} = \\frac{2}{9}\\int \\frac{dx}{x - 1} + \\frac{1}{3}\\int \\frac{dx}{(x - 1)^2} - \\frac{2}{9}\\int \\frac{dx}{x + 2}\\)\n\n\\(= \\frac{2}{9}\\log|x - 1| - \\frac{1}{3(x - 1)} - \\frac{2}{9}\\log|x + 2| + C\\)\n\n\\(= \\frac{2}{9}\\log\\left|\\frac{x - 1}{x + 2}\\right| - \\frac{1}{3(x - 1)} + C\\)."
+    },
+    {
+      "ref": "B32",
+      "questionNumber": "32",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "HARD",
+      "stem": "Solve: \\(x\\frac{dy}{dx} + y = y^2\\log x\\).",
+      "solution": "Divide by \\(xy^2\\): \\(\\frac{1}{y^2}\\frac{dy}{dx} + \\frac{1}{xy} = \\frac{\\log x}{x}\\).\n\nPut \\(\\frac{1}{y} = v\\), so \\(-\\frac{1}{y^2}\\frac{dy}{dx} = \\frac{dv}{dx}\\). The equation becomes\n\n\\(-\\frac{dv}{dx} + \\frac{v}{x} = \\frac{\\log x}{x}\\), that is \\(\\frac{dv}{dx} - \\frac{1}{x}v = -\\frac{\\log x}{x}\\),\n\na linear equation with \\(P = -\\frac{1}{x}\\), \\(Q = -\\frac{\\log x}{x}\\).\n\nIntegrating factor: \\(e^{\\int -\\frac{1}{x}dx} = e^{-\\log x} = \\frac{1}{x}\\).\n\nSolution: \\(v \\cdot \\frac{1}{x} = \\int -\\frac{\\log x}{x^2}\\,dx + C\\).\n\nBy parts, \\(\\int \\frac{\\log x}{x^2}\\,dx = -\\frac{\\log x}{x} + \\int \\frac{1}{x^2}\\,dx = -\\frac{\\log x}{x} - \\frac{1}{x}\\).\n\nSo \\(\\frac{v}{x} = \\frac{\\log x}{x} + \\frac{1}{x} + C\\), giving \\(v = 1 + \\log x + Cx\\).\n\nSince \\(v = \\frac{1}{y}\\): \\(\\frac{1}{y} = 1 + \\log x + Cx\\), that is \\(y(1 + \\log x + Cx) = 1\\)."
+    },
+    {
+      "ref": "B33",
+      "questionNumber": "33",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "HARD",
+      "stem": "Prove that \\(\\tan^{-1}x + \\tan^{-1}y = \\frac{1}{2}\\sin^{-1}\\frac{2(x + y)(1 - xy)}{(1 + x^2)(1 + y^2)}\\).",
+      "solution": "Let \\(\\theta = \\tan^{-1}x + \\tan^{-1}y\\). For \\(xy < 1\\), \\(\\theta = \\tan^{-1}\\frac{x + y}{1 - xy}\\), so \\(\\tan\\theta = \\frac{x + y}{1 - xy}\\).\n\nNow \\(\\sin 2\\theta = \\frac{2\\tan\\theta}{1 + \\tan^2\\theta}\\):\n\n\\(\\sin 2\\theta = \\frac{2\\cdot\\frac{x + y}{1 - xy}}{1 + \\frac{(x + y)^2}{(1 - xy)^2}} = \\frac{2(x + y)(1 - xy)}{(1 - xy)^2 + (x + y)^2}\\).\n\nThe denominator is \\(1 - 2xy + x^2y^2 + x^2 + 2xy + y^2 = 1 + x^2 + y^2 + x^2y^2 = (1 + x^2)(1 + y^2)\\).\n\nSo \\(\\sin 2\\theta = \\frac{2(x + y)(1 - xy)}{(1 + x^2)(1 + y^2)}\\), and when \\(2\\theta\\) lies in \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\),\n\n\\(2\\theta = \\sin^{-1}\\frac{2(x + y)(1 - xy)}{(1 + x^2)(1 + y^2)}\\), that is\n\n\\(\\tan^{-1}x + \\tan^{-1}y = \\frac{1}{2}\\sin^{-1}\\frac{2(x + y)(1 - xy)}{(1 + x^2)(1 + y^2)}\\)."
+    },
+    {
+      "ref": "B34",
+      "questionNumber": "34",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(\\begin{vmatrix} a + b & b & c \\\\ b + c & c & a \\\\ c + a & a & b \\end{vmatrix} = 3abc - a^3 - b^3 - c^3\\).",
+      "solution": "Apply \\(C_1 \\rightarrow C_1 - C_2\\):\n\n\\(\\Delta = \\begin{vmatrix} a & b & c \\\\ b & c & a \\\\ c & a & b \\end{vmatrix}\\).\n\nExpanding along the first row:\n\n\\(\\Delta = a(bc - a^2) - b(b^2 - ac) + c(ab - c^2)\\)\n\n\\(= abc - a^3 - b^3 + abc + abc - c^3\\)\n\n\\(= 3abc - a^3 - b^3 - c^3\\)."
+    },
+    {
+      "ref": "B35",
+      "questionNumber": "35",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "HARD",
+      "stem": "If \\(A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 1 & 9 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 2 & 5 & 3 \\\\ 3 & 1 & 2 \\\\ 1 & 2 & 1 \\end{bmatrix}\\) then find \\((AB)^{-1}\\).",
+      "solution": "First the product:\n\n\\(AB = \\begin{bmatrix} 2 + 3 + 1 & 5 + 1 + 2 & 3 + 2 + 1 \\\\ 2 + 6 + 3 & 5 + 2 + 6 & 3 + 4 + 3 \\\\ 2 + 3 + 9 & 5 + 1 + 18 & 3 + 2 + 9 \\end{bmatrix} = \\begin{bmatrix} 6 & 8 & 6 \\\\ 11 & 13 & 10 \\\\ 14 & 24 & 14 \\end{bmatrix}\\).\n\n\\(|AB| = |A||B|\\). \\(|A| = 1(18 - 3) - 1(9 - 3) + 1(1 - 2) = 8\\) and \\(|B| = 2(1 - 4) - 5(3 - 2) + 3(6 - 1) = 4\\), so \\(|AB| = 32 \\neq 0\\) and the inverse exists.\n\nCofactors of \\(AB\\):\n- \\(C_{11} = 13(14) - 10(24) = -58\\), \\(C_{12} = -(11(14) - 10(14)) = -14\\), \\(C_{13} = 11(24) - 13(14) = 82\\)\n- \\(C_{21} = -(8(14) - 6(24)) = 32\\), \\(C_{22} = 6(14) - 6(14) = 0\\), \\(C_{23} = -(6(24) - 8(14)) = -32\\)\n- \\(C_{31} = 8(10) - 6(13) = 2\\), \\(C_{32} = -(6(10) - 6(11)) = 6\\), \\(C_{33} = 6(13) - 8(11) = -10\\)\n\n(Check: \\(6(-58) + 8(-14) + 6(82) = 32\\).)\n\n\\(\\text{adj}(AB) = \\begin{bmatrix} -58 & 32 & 2 \\\\ -14 & 0 & 6 \\\\ 82 & -32 & -10 \\end{bmatrix}\\)\n\n\\((AB)^{-1} = \\frac{1}{32}\\begin{bmatrix} -58 & 32 & 2 \\\\ -14 & 0 & 6 \\\\ 82 & -32 & -10 \\end{bmatrix} = \\frac{1}{16}\\begin{bmatrix} -29 & 16 & 1 \\\\ -7 & 0 & 3 \\\\ 41 & -16 & -5 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "B36",
+      "questionNumber": "36",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between a Line and a Plane",
+      "difficulty": "MODERATE",
+      "stem": "Find the acute angle between the line \\(\\frac{x}{1} = \\frac{y}{3} = \\frac{z}{0}\\) and the plane \\(2x + y = 5\\).",
+      "solution": "The line has direction \\(\\vec{b} = \\vec{i} + 3\\vec{j} + 0\\vec{k}\\) and the plane has normal \\(\\vec{n} = 2\\vec{i} + \\vec{j} + 0\\vec{k}\\).\n\nIf \\(\\phi\\) is the angle between the line and the plane,\n\n\\(\\sin\\phi = \\frac{|\\vec{b} \\cdot \\vec{n}|}{|\\vec{b}||\\vec{n}|} = \\frac{|2 + 3 + 0|}{\\sqrt{1 + 9}\\,\\sqrt{4 + 1}} = \\frac{5}{\\sqrt{50}} = \\frac{1}{\\sqrt{2}}\\).\n\nSo \\(\\phi = \\frac{\\pi}{4}\\) (45°)."
+    },
+    {
+      "ref": "B37",
+      "questionNumber": "37",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Maximize and minimize: \\(Z = 5x + 10y\\) subject to \\(x + 2y \\leq 120\\), \\(x + y \\geq 60\\), \\(x - 2y \\geq 0\\), \\(x, y \\geq 0\\).",
+      "solution": "Draw the lines \\(x + 2y = 120\\), \\(x + y = 60\\) and \\(x - 2y = 0\\). The feasible region lies below \\(x + 2y = 120\\), above \\(x + y = 60\\), below the line \\(y = \\frac{x}{2}\\), and above the \\(x\\)-axis.\n\nIts corners:\n- \\(x + y = 60\\) and \\(y = 0\\): (60, 0)\n- \\(x + 2y = 120\\) and \\(y = 0\\): (120, 0)\n- \\(x + 2y = 120\\) and \\(x = 2y\\): \\(4y = 120\\), so (60, 30)\n- \\(x + y = 60\\) and \\(x = 2y\\): \\(3y = 60\\), so (40, 20)\n\n| Corner | \\(Z = 5x + 10y\\) |\n|---|---|\n| (60, 0) | 300 |\n| (120, 0) | 600 |\n| (60, 30) | 600 |\n| (40, 20) | 400 |\n\nMinimum: \\(Z = 300\\) at (60, 0).\n\nMaximum: \\(Z = 600\\) at both (120, 0) and (60, 30), and so at every point of the segment joining them."
+    },
+    {
+      "ref": "B38",
+      "questionNumber": "38",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "MODERATE",
+      "stem": "A speaks the truth in 75% cases, and B in 80% of the cases. In what percentage of cases are they likely to contradict each other in stating the same fact?",
+      "solution": "Let \\(E\\): A speaks the truth, \\(F\\): B speaks the truth. \\(P(E) = \\frac{3}{4}\\), \\(P(F) = \\frac{4}{5}\\), so \\(P(E') = \\frac{1}{4}\\), \\(P(F') = \\frac{1}{5}\\). The two speak independently.\n\nThey contradict each other when one tells the truth and the other does not:\n\n\\(P = P(E)P(F') + P(E')P(F) = \\frac{3}{4} \\cdot \\frac{1}{5} + \\frac{1}{4} \\cdot \\frac{4}{5} = \\frac{3}{20} + \\frac{4}{20} = \\frac{7}{20}\\).\n\nSo they contradict each other in \\(\\frac{7}{20} \\times 100 = 35\\%\\) of the cases."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export const GOAL_LABEL: Record<ExamGoal, string> = {
   defence: "Defence",
   management: "Management",
   law: "Law",
-  scholarship: "Scholarships",
+  scholarship: "Scholarships & olympiads", // Homi Bhabha joined 2026-12-06
   engineering: "Engineering graduates",
   teaching: "Teaching",
 };

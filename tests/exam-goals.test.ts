@@ -39,8 +39,9 @@ describe("every exam declares a goal", () => {
     ["rms-cet-6", "defence"],
     ["rms-cet-9", "defence"],
     ["rimc", "defence"],
-    ["homi-bhabha-6", "science"],
-    ["homi-bhabha-9", "science"],
+    // Owner 2026-12-06: a science talent search sits with the scholarships, not with JEE and NEET.
+    ["homi-bhabha-6", "scholarship"],
+    ["homi-bhabha-9", "scholarship"],
     ["foundation-course", "defence"],
     ["worksheets-11-12", "defence"],
     ["jee-mains", "science"],
@@ -51,7 +52,8 @@ describe("every exam declares a goal", () => {
     ["ssc-cgl", "government"],
     ["upsc-cse", "government"],
     ["mpsc-group-b-c", "government"],
-    ["ugc-net", "government"],
+    // Owner 2026-12-06: UGC NET is the college-teaching exam, beside CTET.
+    ["ugc-net", "teaching"],
     ["rrb-ntpc", "government"],
     ["rrb-ntpc-undergraduate", "government"],
     ["capf-ac", "defence"],
@@ -82,7 +84,7 @@ describe("every exam declares a goal", () => {
       defence: "Defence",
       management: "Management",
       law: "Law",
-      scholarship: "Scholarships",
+      scholarship: "Scholarships & olympiads",
       engineering: "Engineering graduates",
       teaching: "Teaching",
     });

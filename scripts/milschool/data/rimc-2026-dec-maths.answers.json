@@ -1,0 +1,166 @@
+{
+  "paper": "rimc-2026-dec-maths",
+  "written": true,
+  "answers": [
+    {
+      "number": 1,
+      "solution": "Use the identity \\(a^2 - b^2 = (a - b)(a + b)\\) with \\(a = 983\\), \\(b = 17\\).\n\n\\(983^2 - 17^2 = (983 - 17)(983 + 17)\\)\n\n\\(= 966 \\times 1000\\)\n\n\\(= 966000\\)\n\nSo, the answer is 966000.",
+      "finalAnswer": "966000"
+    },
+    {
+      "number": 2,
+      "solution": "First expand each expression.\n\n\\(3a(a + b + c) - 2b(a - b + c) = 3a^2 + 3ab + 3ac - 2ab + 2b^2 - 2bc = 3a^2 + ab + 3ac + 2b^2 - 2bc\\)\n\n\\(4c(-a + b + c) = -4ac + 4bc + 4c^2\\)\n\n\"Subtract the first from the second\" means: second minus first.\n\n\\((-4ac + 4bc + 4c^2) - (3a^2 + ab + 3ac + 2b^2 - 2bc)\\)\n\n\\(= -4ac + 4bc + 4c^2 - 3a^2 - ab - 3ac - 2b^2 + 2bc\\)\n\nCollect like terms:\n\n\\(= -3a^2 - 2b^2 + 4c^2 - ab + 6bc - 7ac\\)\n\nSo, the answer is \\(-3a^2 - 2b^2 + 4c^2 - ab + 6bc - 7ac\\).",
+      "finalAnswer": "-3a^2 - 2b^2 + 4c^2 - ab + 6bc - 7ac"
+    },
+    {
+      "number": 3,
+      "solution": "Write every number in prime factors: \\(10^{-5} = 2^{-5} \\times 5^{-5}\\), \\(125 = 5^3\\), \\(6^{-5} = 2^{-5} \\times 3^{-5}\\).\n\n\\(\\frac{3^{-5} \\times 2^{-5} \\times 5^{-5} \\times 5^{3}}{5^{-7} \\times 2^{-5} \\times 3^{-5}}\\)\n\nCancel \\(3^{-5}\\) and \\(2^{-5}\\) from top and bottom:\n\n\\(= \\frac{5^{-5} \\times 5^{3}}{5^{-7}} = \\frac{5^{-2}}{5^{-7}}\\)\n\n\\(= 5^{-2 - (-7)} = 5^{5}\\)\n\n\\(= 3125\\)\n\nSo, the answer is 3125.",
+      "finalAnswer": "3125"
+    },
+    {
+      "number": 4,
+      "solution": "Use \\(\\left(\\frac{1}{a}\\right)^{-n} = a^n\\).\n\n\\(\\left(\\frac{1}{3}\\right)^{-2} = 3^2 = 9\\)\n\n\\(\\left(\\frac{1}{2}\\right)^{-3} = 2^3 = 8\\)\n\n\\(\\left(\\frac{1}{4}\\right)^{-2} = 4^2 = 16\\)\n\nSo the expression is \\((9 - 8) \\div 16 = 1 \\div 16\\)\n\n\\(= \\frac{1}{16}\\)\n\nSo, the answer is \\(\\frac{1}{16}\\).",
+      "finalAnswer": "1/16"
+    },
+    {
+      "number": 5,
+      "solution": "Take out the common factor 3:\n\n\\(3m^2 + 9m + 6 = 3(m^2 + 3m + 2)\\)\n\nSplit the middle term: two numbers with product 2 and sum 3 are 1 and 2.\n\n\\(m^2 + 3m + 2 = m^2 + m + 2m + 2 = m(m + 1) + 2(m + 1) = (m + 1)(m + 2)\\)\n\nSo, \\(3m^2 + 9m + 6 = 3(m + 1)(m + 2)\\).",
+      "finalAnswer": "3(m + 1)(m + 2)"
+    },
+    {
+      "number": 6,
+      "solution": "Bring both speeds to the same units (metres per minute).\n\nPedestrian: 50 m in 1 minute, so speed \\(= 50\\) m/min.\n\nCyclist: 3 km \\(= 3000\\) m in 45 minutes, so speed \\(= \\frac{3000}{45} = \\frac{200}{3}\\) m/min.\n\nRatio \\(= 50 : \\frac{200}{3}\\)\n\nMultiply both by 3: \\(150 : 200\\)\n\n\\(= 3 : 4\\)\n\nSo, the ratio of their speeds (pedestrian : cyclist) is 3 : 4.",
+      "finalAnswer": "3 : 4"
+    },
+    {
+      "number": 7,
+      "solution": "The population falls by 10% each decade, so after each decade it becomes \\(90\\% = \\frac{9}{10}\\) of what it was.\n\nPopulation after 3 decades \\(= 1250 \\times \\left(1 - \\frac{10}{100}\\right)^3\\)\n\n\\(= 1250 \\times \\frac{9}{10} \\times \\frac{9}{10} \\times \\frac{9}{10}\\)\n\n\\(= 1250 \\times \\frac{729}{1000}\\)\n\n\\(= 911.25\\)\n\nSo, the expected population after 3 decades is 911.25, that is about 911 people.",
+      "finalAnswer": "911.25 (about 911)",
+      "notice": "The printed numbers give 911.25, which is not a whole number of people. Write 911.25 and round it to about 911 people."
+    },
+    {
+      "number": 8,
+      "solution": "Work done in 1 hour:\n\nSmall pump \\(= \\frac{1}{3}\\) of the tank, large pump \\(= \\frac{1}{2}\\) of the tank.\n\nTogether in 1 hour \\(= \\frac{1}{3} + \\frac{1}{2} = \\frac{2 + 3}{6} = \\frac{5}{6}\\) of the tank.\n\nTime to fill the whole tank \\(= \\frac{1}{5/6} = \\frac{6}{5}\\) hours\n\n\\(= 1\\frac{1}{5}\\) hours \\(= 1\\) hour \\(12\\) minutes.\n\nSo, both pumps together fill the tank in 1 hour 12 minutes.",
+      "finalAnswer": "1 hour 12 minutes (6/5 hours)"
+    },
+    {
+      "number": 9,
+      "solution": "Distance in first part \\(= 50 \\times 2 = 100\\) km.\n\nSecond part: 60 minutes \\(= 1\\) hour, so distance \\(= 80 \\times 1 = 80\\) km.\n\nTotal distance \\(= 100 + 80 = 180\\) km; total time \\(= 2 + 1 = 3\\) hours.\n\nAverage speed \\(= \\frac{\\text{total distance}}{\\text{total time}} = \\frac{180}{3} = 60\\) km/h.\n\nConvert to m/s: \\(60 \\times \\frac{5}{18} = \\frac{50}{3}\\) m/s \\(\\approx 16.67\\) m/s.\n\nSo, her average speed is \\(\\frac{50}{3}\\) m/s, about 16.67 m/s.",
+      "finalAnswer": "50/3 m/s (16.67 m/s)"
+    },
+    {
+      "number": 10,
+      "solution": "The first 50 multiples of 4 are \\(4, 8, 12, \\ldots, 200\\).\n\nSum \\(= 4(1 + 2 + 3 + \\cdots + 50) = 4 \\times \\frac{50 \\times 51}{2} = 4 \\times 1275 = 5100\\).\n\nMean \\(= \\frac{\\text{sum}}{\\text{number of terms}} = \\frac{5100}{50} = 102\\).\n\n(Check: for numbers in equal steps, mean \\(= \\frac{\\text{first} + \\text{last}}{2} = \\frac{4 + 200}{2} = 102\\).)\n\nSo, the mean is 102.",
+      "finalAnswer": "102"
+    },
+    {
+      "number": 11,
+      "solution": "Look at the gap between each divisor and its remainder:\n\n\\(4 - 2 = 2\\), \\(5 - 3 = 2\\), \\(6 - 4 = 2\\).\n\nThe gap is the same (2) every time, so the number is 2 less than a common multiple of 4, 5 and 6.\n\nLCM of 4, 5 and 6 \\(= 60\\).\n\nSmallest such number \\(= 60 - 2 = 58\\).\n\nCheck: \\(58 = 4 \\times 14 + 2\\), \\(58 = 5 \\times 11 + 3\\), \\(58 = 6 \\times 9 + 4\\).\n\nSo, the smallest such number is 58.",
+      "finalAnswer": "58"
+    },
+    {
+      "number": 12,
+      "solution": "\\(13 \\times 18 = 234\\) and \\(13 \\times 19 = 247\\), so the first multiple of 13 that is at least 243 is 247 (243 itself is not divisible by 13).\n\n\\(13 \\times 29 = 377\\), so 377 is divisible by 13 and is the last one.\n\nThe multiples are \\(13 \\times 19\\) to \\(13 \\times 29\\), adding 13 each time:\n\n247, 260, 273, 286, 299, 312, 325, 338, 351, 364, 377.\n\nThat is \\(29 - 19 + 1 = 11\\) numbers.\n\nSo, the numbers are 247, 260, 273, 286, 299, 312, 325, 338, 351, 364 and 377.",
+      "finalAnswer": "247, 260, 273, 286, 299, 312, 325, 338, 351, 364, 377"
+    },
+    {
+      "number": 13,
+      "solution": "At each corner A, B, C, D of the quadrilateral two straight lines cross. The angle inside each small triangle at that corner is vertically opposite to the angle of quadrilateral ABCD at that corner, so the two angles are equal.\n\nIn the triangle at A: \\(p + q + \\angle A = 180^\\circ\\), so \\(p + q = 180^\\circ - \\angle A\\).\n\nSimilarly \\(r + s = 180^\\circ - \\angle B\\), \\(t + u = 180^\\circ - \\angle C\\), \\(v + w = 180^\\circ - \\angle D\\).\n\nAdd all four:\n\n\\(p + q + r + s + t + u + v + w = 4 \\times 180^\\circ - (\\angle A + \\angle B + \\angle C + \\angle D)\\)\n\nThe angles of a quadrilateral add up to \\(360^\\circ\\), so\n\n\\(= 720^\\circ - 360^\\circ = 360^\\circ\\)\n\nSo, the sum is \\(360^\\circ\\).",
+      "finalAnswer": "360°"
+    },
+    {
+      "number": 14,
+      "solution": "The pentagon A and hexagon B share one side. Let P be the right end of that common side. Angle \\(x\\) is the angle at P between the pentagon's diagonal (to its top vertex) and the hexagon's diagonal (to its opposite, bottom-left vertex), with the common side lying between them.\n\nPentagon part: each interior angle of a regular pentagon \\(= \\frac{(5 - 2) \\times 180^\\circ}{5} = 108^\\circ\\). The two diagonals from P split this angle into three equal parts of \\(36^\\circ\\). The diagonal to the top vertex is the second of these from the common side, so it makes \\(2 \\times 36^\\circ = 72^\\circ\\) with the common side.\n\n(Check: the triangle formed by the common side, the diagonal and the side from the top vertex has angles \\(108^\\circ\\) at the far end and two equal angles of \\(36^\\circ\\); \\(108^\\circ - 36^\\circ = 72^\\circ\\).)\n\nHexagon part: each interior angle of a regular hexagon \\(= \\frac{(6 - 2) \\times 180^\\circ}{6} = 120^\\circ\\). The diagonal from P to the opposite vertex passes through the centre and cuts this angle in half, so it makes \\(60^\\circ\\) with the common side.\n\nSo \\(x = 72^\\circ + 60^\\circ = 132^\\circ\\).\n\nSo, \\(\\angle x = 132^\\circ\\).",
+      "finalAnswer": "132°"
+    },
+    {
+      "number": 15,
+      "solution": "Change mixed numbers to fractions: \\(6\\frac{1}{2} = \\frac{13}{2}\\), \\(1\\frac{1}{5} = \\frac{6}{5}\\), \\(7\\frac{1}{12} = \\frac{85}{12}\\).\n\nBy BODMAS, \"of\" and \\(\\times\\) are done first:\n\n\\(\\frac{x - 2}{4} \\text{ of } \\frac{6}{5} = \\frac{6(x - 2)}{20} = \\frac{3(x - 2)}{10}\\)\n\n\\(\\frac{2x - 3}{2} \\times \\frac{2}{3} = \\frac{2x - 3}{3}\\)\n\nThe equation becomes:\n\n\\(\\frac{13}{2} - \\frac{3(x - 2)}{10} + \\frac{2x - 3}{3} - \\frac{1}{4} = \\frac{x - 1}{3} + \\frac{85}{12}\\)\n\nMultiply every term by 60 (LCM of 2, 10, 3, 4, 12):\n\n\\(390 - 18(x - 2) + 20(2x - 3) - 15 = 20(x - 1) + 425\\)\n\n\\(390 - 18x + 36 + 40x - 60 - 15 = 20x - 20 + 425\\)\n\n\\(22x + 351 = 20x + 405\\)\n\n\\(2x = 54\\)\n\n\\(x = 27\\)\n\nSo, \\(x = 27\\).",
+      "finalAnswer": "x = 27"
+    },
+    {
+      "number": 16,
+      "solution": "The largest 4-digit number is 9999.\n\nDivide 9999 by 86: \\(86 \\times 116 = 9976\\), and \\(9999 - 9976 = 23\\).\n\nSo the remainder is 23.\n\nLargest 4-digit number divisible by 86 \\(= 9999 - 23 = 9976\\).\n\nSo, the answer is 9976.",
+      "finalAnswer": "9976"
+    },
+    {
+      "number": 17,
+      "solution": "Let the speed of the boat in still water be \\(b\\) and the speed of the current be \\(c\\).\n\nSpeed against the current (upstream) \\(= b - c\\); speed with the current (downstream) \\(= b + c\\).\n\nGiven: \\(b - c = \\frac{2}{3}(b + c)\\)\n\n\\(3(b - c) = 2(b + c)\\)\n\n\\(3b - 3c = 2b + 2c\\)\n\n\\(b = 5c\\)\n\n\\(\\frac{b}{c} = \\frac{5}{1}\\)\n\nSo, the ratio of the speed of the boat in still water to the speed of the current is 5 : 1.",
+      "finalAnswer": "5 : 1"
+    },
+    {
+      "number": 18,
+      "solution": "In rectangle ABCD, \\(\\angle ADC = 90^\\circ\\), AC is a diagonal with \\(AE = 9\\), \\(EC = 16\\), and \\(DE \\perp AC\\).\n\nIn right triangle ADC, DE is the perpendicular from the right angle to the hypotenuse, so\n\n\\(DE^2 = AE \\times EC = 9 \\times 16 = 144\\), so \\(y = DE = 12\\).\n\nIn right triangle AED: \\(x^2 = AE^2 + DE^2 = 81 + 144 = 225\\), so \\(x = 15\\).\n\nIn right triangle CED: \\(z^2 = EC^2 + DE^2 = 256 + 144 = 400\\), so \\(z = 20\\).\n\nCheck: \\(AC = 9 + 16 = 25\\) and \\(x^2 + z^2 = 225 + 400 = 625 = 25^2\\).\n\nSo, \\(x = 15\\), \\(y = 12\\), \\(z = 20\\).",
+      "finalAnswer": "x = 15; y = 12; z = 20"
+    },
+    {
+      "number": 19,
+      "solution": "Use the identity \\(\\left(x - \\frac{1}{x}\\right)^3 = x^3 - \\frac{1}{x^3} - 3\\left(x - \\frac{1}{x}\\right)\\).\n\nSo \\(x^3 - \\frac{1}{x^3} = \\left(x - \\frac{1}{x}\\right)^3 + 3\\left(x - \\frac{1}{x}\\right)\\)\n\n\\(= 2^3 + 3 \\times 2\\)\n\n\\(= 8 + 6 = 14\\)\n\nSo, \\(x^3 - \\frac{1}{x^3} = 14\\).",
+      "finalAnswer": "14"
+    },
+    {
+      "number": 20,
+      "solution": "The tip of the minute hand moves along a circle of radius 3.5 cm and goes round once every hour.\n\nDistance in one round \\(= 2\\pi r = 2 \\times \\frac{22}{7} \\times 3.5 = 22\\) cm.\n\nIn \\(1\\frac{1}{2}\\) hours it makes \\(1\\frac{1}{2}\\) rounds.\n\nDistance \\(= \\frac{3}{2} \\times 22 = 33\\) cm.\n\nSo, the minute hand covers 33 cm.",
+      "finalAnswer": "33 cm"
+    },
+    {
+      "number": 21,
+      "solution": "Mobile: SP \\(= ₹\\,3450\\), profit \\(= 15\\%\\).\n\nCP of mobile \\(= \\frac{SP \\times 100}{100 + \\text{profit}\\%} = \\frac{3450 \\times 100}{115} = ₹\\,3000\\).\n\nProfit on mobile \\(= 3450 - 3000 = ₹\\,450\\).\n\nHe neither gains nor loses overall, so the loss on the guitar must equal the profit on the mobile: loss on guitar \\(= ₹\\,450\\).\n\nThis loss is 10% of the guitar's CP:\n\n\\(\\frac{10}{100} \\times CP = 450\\), so CP of guitar \\(= ₹\\,4500\\).\n\nSP of guitar \\(= 4500 - 450 = ₹\\,4050\\).\n\nCheck: total CP \\(= 3000 + 4500 = 7500\\); total SP \\(= 3450 + 4050 = 7500\\). No gain, no loss.\n\nSo, the selling price of the guitar is ₹ 4,050.",
+      "finalAnswer": "₹ 4,050"
+    },
+    {
+      "number": 22,
+      "solution": "Total votes \\(= 2 + 6 + 3 + 7 + 12 = 30\\).\n\nAngle of each sector \\(= \\frac{\\text{votes}}{30} \\times 360^\\circ = \\text{votes} \\times 12^\\circ\\).\n\n| Student | Votes | Central angle |\n|---|---|---|\n| Rita | 2 | \\(\\frac{2}{30} \\times 360^\\circ = 24^\\circ\\) |\n| Sita | 6 | \\(\\frac{6}{30} \\times 360^\\circ = 72^\\circ\\) |\n| Geeta | 3 | \\(\\frac{3}{30} \\times 360^\\circ = 36^\\circ\\) |\n| Meeta | 7 | \\(\\frac{7}{30} \\times 360^\\circ = 84^\\circ\\) |\n| Babita | 12 | \\(\\frac{12}{30} \\times 360^\\circ = 144^\\circ\\) |\n| Total | 30 | \\(360^\\circ\\) |\n\nTo draw the pie chart:\n\n1. Draw a circle of any convenient radius and draw one radius.\n2. With a protractor, mark \\(24^\\circ\\) from this radius and draw the next radius: this sector is Rita.\n3. From the new radius mark \\(72^\\circ\\) (Sita), then \\(36^\\circ\\) (Geeta), then \\(84^\\circ\\) (Meeta). The sector left over is \\(144^\\circ\\) (Babita).\n4. Label each sector with the student's name (and votes), and give the chart a title.\n\nSo, the sector angles are Rita \\(24^\\circ\\), Sita \\(72^\\circ\\), Geeta \\(36^\\circ\\), Meeta \\(84^\\circ\\), Babita \\(144^\\circ\\).",
+      "finalAnswer": "24°; 72°; 36°; 84°; 144°"
+    },
+    {
+      "number": 23,
+      "solution": "One day's work: A \\(= \\frac{1}{20}\\), B \\(= \\frac{1}{15}\\).\n\nA and B together in one day \\(= \\frac{1}{20} + \\frac{1}{15} = \\frac{3 + 4}{60} = \\frac{7}{60}\\).\n\nWork done in 6 days \\(= 6 \\times \\frac{7}{60} = \\frac{7}{10}\\).\n\nWork left \\(= 1 - \\frac{7}{10} = \\frac{3}{10}\\).\n\nA and C finish this in 5 days, so A and C together do \\(\\frac{3}{10} \\div 5 = \\frac{3}{50}\\) of the work in one day.\n\nC's one day's work \\(= \\frac{3}{50} - \\frac{1}{20} = \\frac{6}{100} - \\frac{5}{100} = \\frac{1}{100}\\).\n\nSo C alone takes 100 days.\n\nSo, C can finish the work alone in 100 days.",
+      "finalAnswer": "100 days"
+    },
+    {
+      "number": 24,
+      "solution": "Let the side of the equilateral triangle be \\(a\\) cm and let O be the point inside it.\n\nJoin O to the three vertices. This splits the triangle into three triangles, each with one side of length \\(a\\) as base and one of the perpendiculars as height.\n\nArea of triangle \\(= \\frac{1}{2} a (6) + \\frac{1}{2} a (8) + \\frac{1}{2} a (10) = \\frac{1}{2} a (24) = 12a\\).\n\nAlso, area of an equilateral triangle \\(= \\frac{\\sqrt{3}}{4} a^2\\).\n\nSo \\(\\frac{\\sqrt{3}}{4} a^2 = 12a\\)\n\n\\(a = \\frac{48}{\\sqrt{3}} = 16\\sqrt{3}\\) cm.\n\nArea \\(= 12a = 12 \\times 16\\sqrt{3} = 192\\sqrt{3}\\) cm\\(^2\\).\n\n(Using \\(\\sqrt{3} \\approx 1.732\\): \\(192 \\times 1.732 \\approx 332.55\\) cm\\(^2\\).)\n\nSo, the area of the triangle is \\(192\\sqrt{3}\\) cm\\(^2\\), about 332.55 cm\\(^2\\).",
+      "finalAnswer": "192√3 cm² (about 332.55 cm²)"
+    },
+    {
+      "number": 25,
+      "solution": "Volume does not change on melting and recasting.\n\nTotal volume \\(= 3^3 + 4^3 + 5^3 = 27 + 64 + 125 = 216\\) cm\\(^3\\).\n\nLet the edge of the new cube be \\(a\\): \\(a^3 = 216\\), so \\(a = 6\\) cm.\n\nLateral surface area of a cube \\(= 4a^2 = 4 \\times 6^2 = 4 \\times 36 = 144\\) cm\\(^2\\).\n\nCost of coating \\(= 144 \\times 3500 = ₹\\,5,04,000\\).\n\nSo, the cost of coating is ₹ 5,04,000.",
+      "finalAnswer": "₹ 5,04,000"
+    },
+    {
+      "number": 26,
+      "solution": "Given \\(x + \\frac{1}{x} = \\sqrt{3}\\).\n\nSquare both sides: \\(x^2 + 2 + \\frac{1}{x^2} = 3\\), so \\(x^2 + \\frac{1}{x^2} = 1\\).\n\nMultiply by \\(x^2\\): \\(x^4 + 1 = x^2\\), so \\(x^4 - x^2 + 1 = 0\\).\n\nNow use \\(a^3 + b^3 = (a + b)(a^2 - ab + b^2)\\) with \\(a = x^2\\), \\(b = 1\\):\n\n\\(x^6 + 1 = (x^2 + 1)(x^4 - x^2 + 1) = (x^2 + 1) \\times 0 = 0\\).\n\nHence \\(x^6 + 1 = 0\\), proved. So \\(x^6 = -1\\).\n\nNow \\(x^{18} + x^{12} + x^6 + 1 = x^{12}(x^6 + 1) + (x^6 + 1) = (x^6 + 1)(x^{12} + 1)\\)\n\n\\(= 0 \\times (x^{12} + 1) = 0\\).\n\n(Check: \\(x^{18} = (x^6)^3 = -1\\), \\(x^{12} = (x^6)^2 = 1\\), so the sum is \\(-1 + 1 - 1 + 1 = 0\\).)\n\nSo, \\(x^{18} + x^{12} + x^6 + 1 = 0\\).",
+      "finalAnswer": "x^6 + 1 = 0 (proved); 0"
+    },
+    {
+      "number": 27,
+      "solution": "Rough figure first: diagonal PR \\(= 7\\) cm divides PQRS into triangle PQR (\\(PQ = 4\\), \\(QR = 6\\), \\(PR = 7\\)) and triangle PRS (\\(PS = 5.5\\), \\(RS = 5\\), \\(PR = 7\\)), with Q and S on opposite sides of PR.\n\nSteps of construction:\n\n1. Draw a line segment \\(PR = 7\\) cm.\n2. With P as centre and radius 4 cm, draw an arc on one side of PR.\n3. With R as centre and radius 6 cm, draw an arc cutting the arc of step 2 at Q.\n4. With P as centre and radius 5.5 cm, draw an arc on the other side of PR.\n5. With R as centre and radius 5 cm, draw an arc cutting the arc of step 4 at S.\n6. Join PQ, QR, RS and SP.\n\nPQRS is the required quadrilateral, with \\(PQ = 4\\) cm, \\(QR = 6\\) cm, \\(RS = 5\\) cm, \\(PS = 5.5\\) cm and diagonal \\(PR = 7\\) cm.\n\n(Both triangles can be drawn: \\(4 + 6 > 7\\) and \\(5.5 + 5 > 7\\).)",
+      "finalAnswer": "construction"
+    },
+    {
+      "number": 28,
+      "solution": "Let \\(p = a - 3\\), \\(q = b - 2\\), \\(r = c + 1\\).\n\nThen \\(p + q + r = (a + b + c) - 3 - 2 + 1 = 13 - 4 = 9\\).\n\nWe want the largest value of \\(pqr\\) when \\(p + q + r = 9\\).\n\nWhen the sum of positive numbers is fixed, their product is largest when the numbers are equal (or as close as possible). So take \\(p = q = r = 3\\), giving \\(pqr = 27\\).\n\nThis is allowed: \\(a = 6\\), \\(b = 5\\), \\(c = 2\\) are positive integers with \\(a + b + c = 13\\).\n\nCould negative factors do better? Only \\(p\\) and \\(q\\) can be negative (since \\(c \\geq 1\\) gives \\(r \\geq 2\\)), and \\(p \\geq -2\\), \\(q \\geq -1\\). With both negative, the largest case is \\(p = -2\\), \\(q = -1\\), \\(r = 12\\) (that is \\(a = 1, b = 1, c = 11\\)), giving \\((-2)(-1)(12) = 24 < 27\\).\n\nCheck nearby values: \\(3 \\times 3 \\times 3 = 27\\), \\(4 \\times 3 \\times 2 = 24\\), \\(2 \\times 3 \\times 4 = 24\\).\n\nSo, the maximum value of \\((a - 3)(b - 2)(c + 1)\\) is 27 (at \\(a = 6, b = 5, c = 2\\)).",
+      "finalAnswer": "27"
+    },
+    {
+      "number": 29,
+      "solution": "Reading of the question: all three start together from the pole and, after \\(3\\frac{3}{4}\\) hours, all three are back at the pole together. Then each one has gone round the path a whole number of times, so the length of the path must divide each distance exactly. The maximum possible length is the HCF of the three distances.\n\nTime \\(= 3\\frac{3}{4} = \\frac{15}{4}\\) h.\n\nA: \\(5 \\times \\frac{15}{4} = \\frac{75}{4}\\) km.\n\nB: \\(5\\frac{1}{7} = \\frac{36}{7}\\) km/h, so distance \\(= \\frac{36}{7} \\times \\frac{15}{4} = \\frac{135}{7}\\) km.\n\nC: \\(5\\frac{1}{3} = \\frac{16}{3}\\) km/h, so distance \\(= \\frac{16}{3} \\times \\frac{15}{4} = 20 = \\frac{20}{1}\\) km.\n\nHCF of fractions \\(= \\frac{\\text{HCF of numerators}}{\\text{LCM of denominators}} = \\frac{\\text{HCF}(75, 135, 20)}{\\text{LCM}(4, 7, 1)} = \\frac{5}{28}\\) km.\n\nCheck: \\(\\frac{75}{4} \\div \\frac{5}{28} = 105\\) rounds, \\(\\frac{135}{7} \\div \\frac{5}{28} = 108\\) rounds, \\(20 \\div \\frac{5}{28} = 112\\) rounds: all whole numbers.\n\n\\(\\frac{5}{28}\\) km \\(= \\frac{5000}{28}\\) m \\(= 178\\frac{4}{7}\\) m.\n\nSo, the maximum possible length of the circular path is \\(\\frac{5}{28}\\) km, that is \\(178\\frac{4}{7}\\) m (about 178.6 m).",
+      "finalAnswer": "5/28 km (178 4/7 m)",
+      "notice": "The question's wording is loose. This answer reads it as all three walkers being back at the starting pole together after 3 3/4 hours, which makes the longest possible path the HCF of the three distances walked."
+    },
+    {
+      "number": 30,
+      "solution": "P \\(= ₹\\,20000\\), R \\(= 8\\%\\) per year, n \\(= 2\\) years, compounded annually.\n\nAmount \\(A = P\\left(1 + \\frac{R}{100}\\right)^n = 20000 \\times \\left(1 + \\frac{8}{100}\\right)^2\\)\n\n\\(= 20000 \\times \\frac{27}{25} \\times \\frac{27}{25}\\)\n\n\\(= 20000 \\times \\frac{729}{625} = 32 \\times 729 = ₹\\,23328\\).\n\nC.I. \\(= A - P = 23328 - 20000 = ₹\\,3328\\).\n\n(Year by year: interest in year 1 \\(= 1600\\), amount 21600; interest in year 2 \\(= 8\\%\\) of 21600 \\(= 1728\\); total interest \\(= 1600 + 1728 = 3328\\).)\n\nSo, the compound interest is ₹ 3,328 and the amount to be paid is ₹ 23,328.",
+      "finalAnswer": "C.I. = ₹ 3,328; Amount = ₹ 23,328"
+    }
+  ],
+  "reconciled": [
+    9,
+    29
+  ],
+  "checked": [
+    14
+  ],
+  "open": []
+}

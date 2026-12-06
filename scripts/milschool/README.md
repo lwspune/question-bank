@@ -11,7 +11,7 @@ admits to). All FREE (owner, 2026-11-17): `passScope: "free"` in the registry an
 | `aissee-9` | AISSEE Class 9 | 2020, 2021 (Set A), 2022, 2024-2026 | NTA final key 2022-2026 (2023 key exists, paper not found) |
 | `rms-cet-6` | RMS CET Class 6 | 2022, 2023, 2024 | none |
 | `rms-cet-9` | RMS CET Class 9 | 2022, 2023, 2024 | none |
-| `rimc` | RIMC | Jun 2018 - Jun 2023, 10 sessions (no Jun 2022) | none; WRITTEN papers |
+| `rimc` | RIMC | Jun 2018 - Jun 2023, 10 sessions (no Jun 2022), + Dec 2026 | none; WRITTEN papers |
 
 ## Sources
 
@@ -39,6 +39,27 @@ JPGs: its figure regions were drawn on those renders and it is committed.
 
 PDF page n = JPG n for the question papers; the KEY PDFs carry one extra cover
 page, so a key page is found by its "Test Booklet Code" line, not by number.
+
+**Exam-day phone photos (RIMC Dec 2026).** A candidate's own booklets,
+photographed by the owner on the day, are the original print too. Save the
+question pages only as `papers\rimc\<s>\NN.jpg` (EXIF stripped: phone photos can
+carry GPS), never the covers (name, roll number, centre); set `photos: true` on
+the session in config (no PDF, no docId) and render with `--no-columns`. The
+paper's texture is mid-grey, so figure crops need `clean: 115` (line drawings)
+or `clean: false` (a printed picture); look at each one.
+
+**Run commit.ts and publish.ts from the MAIN checkout** (they read `.env.local`
+from the folder they run in, and a worktree never gets one), as
+`npx tsx ../<worktree>/scripts/milschool/commit.ts <id>`. commit.ts then writes
+its grace entries to the MAIN checkout's `src/lib/mocks/flawed.json` (also
+resolved from the current folder): move that diff into the worktree
+(`git diff > patch`, `git apply` there, `git checkout --` the file in main)
+before committing the branch.
+
+**A current-affairs item needs a SOURCE, not two passes.** On Dec 2026 GK both
+blind passes agreed on the wrong answer for Q2, Q23 and Q75 (2026 events past
+their knowledge). Rule every dated current-affairs item from a news source in
+`adjudicated.json`, whether or not the passes agree.
 
 ## Keys (AISSEE)
 
@@ -147,6 +168,7 @@ question has no key, so the mock builder graces it in `prepare`
 | AISSEE Class 6 / 9 | 6 + 6 | 700 + 900 | NTA final key; both blind passes scored against it |
 | RMS CET Class 6 / 9 | 3 + 3 | 593 + 590 | no key: two blind passes, every dispute ruled by hand |
 | RIMC (GK, Maths, English, 2018-2023) | 34 | 1,298 (567 written) | no key: as RMS; written items ruled part by part |
+| RIMC Dec 2026 (GK, Maths, English; PUBLIC 2026-12-06) | 3 | 159 (84 written) | no key: two blind passes; GK current affairs ruled from news sources; GK Q49 grace (two right) |
 
 Held on purpose (config `held`): AISSEE C6 2023/2025 Q1-25 (Hindi language
 section of a Hindi-medium copy, owner); the RMS items in config; RIMC 2020 Dec

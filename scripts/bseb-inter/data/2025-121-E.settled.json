@@ -1,0 +1,203 @@
+{
+  "A3": {
+    "answer": "B",
+    "solution": "Multiply matching components and add: \\(7(1) + (-8)(-1) + 9(1) = 7 + 8 + 9 = 24\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A4": {
+    "answer": "C",
+    "solution": "For the unit vectors, \\(\\vec{i} \\cdot \\vec{i} = \\vec{j} \\cdot \\vec{j} = \\vec{k} \\cdot \\vec{k} = 1\\) and \\(\\vec{i} \\cdot \\vec{j} = \\vec{j} \\cdot \\vec{k} = 0\\) (perpendicular). So the sum is \\(1 + 0 + 1 + 0 + 1 = 3\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A6": {
+    "answer": "C",
+    "solution": "Since \\(\\vec{j} \\times \\vec{k} = \\vec{i}\\), reversing the order gives \\(\\vec{k} \\times \\vec{j} = -\\vec{i}\\). Then \\((-\\vec{i}) \\cdot \\vec{i} = -1\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A8": {
+    "answer": "C",
+    "solution": "\\(\\vec{i} \\times \\vec{j} = \\vec{k}\\), and the cross product of a vector with itself is the zero vector, \\(\\vec{i} \\times \\vec{i} = \\vec{0}\\). So the sum is \\(\\vec{k}\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A15": {
+    "answer": "C",
+    "solution": "**Note:** As printed, \\(\\sin^{-1}\\frac{2\\pi}{3}\\) is not defined, since \\(\\frac{2\\pi}{3} \\approx 2.09\\) is greater than 1. The intended first term is \\(\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)\\).\n\n\\(\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)\\): \\(\\frac{2\\pi}{3}\\) is outside \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), and \\(\\sin\\frac{2\\pi}{3} = \\sin\\frac{\\pi}{3}\\), so the value is \\(\\frac{\\pi}{3}\\).\n\n\\(\\tan^{-1}\\left(\\tan\\frac{3\\pi}{4}\\right)\\): \\(\\tan\\frac{3\\pi}{4} = -1 = \\tan\\left(-\\frac{\\pi}{4}\\right)\\), and \\(-\\frac{\\pi}{4}\\) is in the principal range, so the value is \\(-\\frac{\\pi}{4}\\).\n\nSum: \\(\\frac{\\pi}{3} - \\frac{\\pi}{4} = \\frac{\\pi}{12}\\).",
+    "grace": "Misprinted: the inverse sine of 2π/3 is not defined, since 2π/3 is greater than 1.",
+    "note": "defect: sin^-1(2pi/3) undefined as printed; intended sin^-1(sin 2pi/3), key C, notice + grace"
+  },
+  "A18": {
+    "answer": "C",
+    "solution": "Apply \\(C_1 \\rightarrow C_1 - C_2 - C_3\\): the first column becomes \\(21 - 11 - 10 = 0\\), \\(25 - 15 - 10 = 0\\), \\(64 - 27 - 37 = 0\\). A determinant with a column of zeros is 0.",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A20": {
+    "answer": "A",
+    "solution": "\\(4x - 15 \\times 4 = 0\\), so \\(4x = 60\\) and \\(x = 15\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A21": {
+    "answer": "B",
+    "solution": "Use \\(\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\frac{x}{a} + k\\) with \\(a = 2\\): \\(\\frac{1}{2}\\tan^{-1}\\frac{x}{2} + k\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A24": {
+    "answer": "A",
+    "solution": "\\(\\tan(\\tan^{-1}x) = x\\) for every real \\(x\\), so the integral is \\(\\int x\\,dx = \\frac{x^2}{2} + k\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A25": {
+    "answer": "B",
+    "solution": "\\(\\frac{1}{e^{-x}} = e^x\\), so \\(\\int e^x\\,dx = e^x + k\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A27": {
+    "answer": "B",
+    "solution": "\\(\\sin 3x = 3\\sin x - 4\\sin^3 x\\), so \\(\\sin 3x + 4\\sin^3 x = 3\\sin x\\). Then \\(\\int 3\\sin x\\,dx = -3\\cos x + k\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A29": {
+    "answer": "B",
+    "solution": "Put \\(t = \\tan^{-1}x\\), \\(dt = \\frac{dx}{1 + x^2}\\); the limits become 0 to \\(\\frac{\\pi}{4}\\). The integral is \\(\\int_0^{\\pi/4} 4t\\,dt = 2t^2\\Big|_0^{\\pi/4} = 2 \\cdot \\frac{\\pi^2}{16} = \\frac{\\pi^2}{8}\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A30": {
+    "answer": "C",
+    "solution": "\\(\\int_0^1 3x^2\\,dx = x^3\\Big|_0^1 = 1 - 0 = 1\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A31": {
+    "answer": "C",
+    "solution": "Interchanging the limits changes the sign: \\(\\int_\\beta^\\alpha \\phi(x)\\,dx = -\\int_\\alpha^\\beta \\phi(x)\\,dx\\). So the sum is 0.",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A32": {
+    "answer": "B",
+    "solution": "The determinant is \\(x \\cdot x - 2x = x^2 - 2x\\). Its derivative is \\(2x - 2\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A33": {
+    "answer": "B",
+    "solution": "Putting \\(n = 1\\) in the limit: \\(\\lim_{n \\to 1} \\frac{x^n - 1}{n + 1} = \\frac{x - 1}{2}\\). Its derivative is \\(\\frac{1}{2}\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A34": {
+    "answer": "D",
+    "solution": "\\(\\log_3 x \\times \\log_x 3 = \\frac{\\log x}{\\log 3} \\times \\frac{\\log 3}{\\log x} = 1\\), a constant. Its derivative is 0.",
+    "note": "pen tick A; re-derived, D stands"
+  },
+  "A35": {
+    "answer": "C",
+    "solution": "\\(\\log x^{100} = 100\\log x\\), so its derivative is \\(\\frac{100}{x}\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A36": {
+    "answer": "C",
+    "solution": "Put \\(x = \\sin\\theta\\). Then \\(2x\\sqrt{1 - x^2} = 2\\sin\\theta\\cos\\theta = \\sin 2\\theta\\). For \\(-\\frac{1}{\\sqrt{2}} \\leq x \\leq \\frac{1}{\\sqrt{2}}\\), \\(2\\theta\\) lies in \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), so the function is \\(2\\theta = 2\\sin^{-1}x\\).\n\nIts derivative is \\(\\frac{2}{\\sqrt{1 - x^2}}\\). (Option D is only the derivative of \\(\\sin^{-1}\\) of the inside, without multiplying by the derivative of \\(2x\\sqrt{1 - x^2}\\).)",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A39": {
+    "answer": "C",
+    "solution": "\\(x^m \\cdot x^n = x^{m+n}\\), so \\(\\int x^{m+n}\\,dx = \\frac{x^{m+n+1}}{m + n + 1} + k\\) (for \\(m + n \\neq -1\\)).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A40": {
+    "answer": "C",
+    "solution": "\\(e^3\\) is a constant, so \\(\\int e^3 e^x\\,dx = e^3 \\cdot e^x + k = e^{x+3} + k\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A42": {
+    "answer": "C",
+    "solution": "Multiplying a determinant by a number is the same as multiplying any ONE row (or column) by it. Multiplying the first row by 5 gives \\(\\begin{vmatrix} 5 & 10 \\\\ 3 & 4 \\end{vmatrix}\\). Check: \\(5(4 - 6) = -10\\) and \\(20 - 30 = -10\\). Option A multiplies both rows and equals \\(25 \\times (-2) = -50\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A45": {
+    "answer": "B",
+    "solution": "\\(\\log 5x = \\log 5 + \\log x\\), and \\(\\log 5\\) is a constant, so the derivative is \\(\\frac{1}{x}\\). (Chain rule: \\(\\frac{1}{5x} \\cdot 5 = \\frac{1}{x}\\).)",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A46": {
+    "answer": "B",
+    "solution": "The second matrix is the identity matrix \\(I\\), and \\(AI = A\\). So the product is \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\).",
+    "note": "pen tick A; re-derived, B stands"
+  },
+  "A48": {
+    "answer": "C",
+    "solution": "A \\(1 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(1 \\times 1\\): \\(\\begin{bmatrix} 6(-1) + 5(1) \\end{bmatrix} = \\begin{bmatrix} -1 \\end{bmatrix}\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A49": {
+    "answer": "C",
+    "solution": "The second matrix is \\(4I\\), so the product is \\(4\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} = \\begin{bmatrix} 4 & 8 \\\\ 12 & 16 \\end{bmatrix}\\).",
+    "note": "pen tick A; re-derived, C stands"
+  },
+  "A50": {
+    "answer": "D",
+    "solution": "A \\(2 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(2 \\times 1\\): \\(\\begin{bmatrix} 2(2) + 3(5) \\\\ 5(2) + 7(5) \\end{bmatrix} = \\begin{bmatrix} 19 \\\\ 45 \\end{bmatrix}\\).",
+    "note": "pen tick A; re-derived, D stands"
+  },
+  "A55": {
+    "answer": "B",
+    "solution": "\\(f\\) is onto when every element of \\(B\\) is the image of some element of \\(A\\), that is, when the range \\(f(A)\\) is the whole of \\(B\\): \\(f(A) = B\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A56": {
+    "answer": "A",
+    "solution": "\\(f\\) is one-one and onto, so it is invertible. Put \\(y = 3x - 4\\); then \\(x = \\frac{y + 4}{3}\\). So \\(f^{-1}(x) = \\frac{1}{3}(x + 4)\\).",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A57": {
+    "answer": "C",
+    "solution": "\\(1\\,o\\,2 = 1 + 4 - 2 = 3\\). Then \\(3\\,o\\,3 = 9 + 9 - 9 = 9\\).",
+    "note": "pen tick B; re-derived, C stands"
+  },
+  "A58": {
+    "answer": "B",
+    "solution": "A bijection of \\(A\\) onto itself is an arrangement of its \\(n\\) elements: 1 can go to any of \\(n\\) elements, 2 to any of the remaining \\(n - 1\\), and so on. So there are \\(n(n - 1)\\cdots 1 = n!\\) bijections.",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A59": {
+    "answer": "A",
+    "solution": "For \\(x > 0\\), \\(\\tan^{-1}x + \\tan^{-1}\\frac{1}{x} = \\frac{\\pi}{2}\\). Half of it is \\(\\frac{\\pi}{4}\\), and \\(\\tan\\frac{\\pi}{4} = 1\\). (For \\(x < 0\\) the sum is \\(-\\frac{\\pi}{2}\\) and the value is \\(-1\\), which is not an option.)",
+    "note": "pen tick D; re-derived, A stands"
+  },
+  "A66": {
+    "answer": "C",
+    "solution": "By the chain rule, \\(\\frac{d}{dx}e^{3-2x} = e^{3-2x} \\cdot \\frac{d}{dx}(3 - 2x) = -2e^{3-2x}\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A71": {
+    "answer": "D",
+    "solution": "A \\(1 \\times 2\\) matrix times a \\(2 \\times 1\\) matrix is \\(1 \\times 1\\): \\(\\begin{bmatrix} 3(1) + (-2)(-1) \\end{bmatrix} = \\begin{bmatrix} 5 \\end{bmatrix}\\).",
+    "note": "pen tick B; re-derived, D stands"
+  },
+  "A73": {
+    "answer": "B",
+    "solution": "For \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) the adjoint is \\(\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}\\): swap the diagonal entries and change the signs of the other two. So adj \\(= \\begin{bmatrix} 4 & -3 \\\\ -5 & 2 \\end{bmatrix}\\).",
+    "note": "pen tick C; re-derived, B stands"
+  },
+  "A78": {
+    "answer": "B",
+    "solution": "For parallel lines \\(\\frac{a}{x} = \\frac{b}{y} = \\frac{c}{z}\\). From \\(\\frac{a}{x} = \\frac{c}{z}\\), cross-multiplying gives \\(az = cx\\).",
+    "note": "pen tick D; re-derived, B stands"
+  },
+  "A85": {
+    "answer": "C",
+    "solution": "\\(\\int_0^1 e^x\\,dx = e^x\\Big|_0^1 = e - 1\\).",
+    "note": "pen tick D; re-derived, C stands"
+  },
+  "A93": {
+    "answer": "D",
+    "solution": "The limit is a number that does not depend on \\(x\\): putting \\(x = a\\) gives \\(\\frac{2a^n}{2a} = a^{n-1}\\) (for \\(a \\neq 0\\)). The derivative of a constant is 0.",
+    "note": "pen tick B; re-derived, D stands"
+  },
+  "A95": {
+    "answer": "D",
+    "solution": "\\((x + 2)(x^2 - 2x + 4) = x^3 + 8\\) (sum of cubes), so the function equals 1 wherever it is defined (\\(x \\neq -2\\)). Its derivative is 0.",
+    "note": "pen tick B; re-derived, D stands"
+  },
+  "A96": {
+    "answer": "C",
+    "solution": "\\(\\frac{d}{dx}2x^{1/2} = 2 \\cdot \\frac{1}{2}x^{-1/2} = \\frac{1}{\\sqrt{x}}\\).",
+    "note": "pen tick B; re-derived, C stands"
+  }
+}

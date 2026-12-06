@@ -71,8 +71,8 @@ export default function ChapterDownload({
   const filters: Filters = { ...EMPTY_FILTERS, examId, subjectId, chapterIds: [chapterId], pyqYears: years, kind };
   const n = count.toLocaleString("en-IN");
   const overCapHint = hasYearButtons
-    ? `A paper can hold up to ${EXPORT_CAP} questions, and these years have ${n}. Pick fewer years above, then download.`
-    : `A paper can hold up to ${EXPORT_CAP} questions, and this chapter has ${n}. Use More filters to pick topics, then download.`;
+    ? `A paper can hold up to ${EXPORT_CAP} questions, and these years have ${n}. Pick fewer years below, then download.`
+    : `A paper can hold up to ${EXPORT_CAP} questions, and this chapter has ${n}. Use More filters at the foot of this page to pick topics, then download.`;
 
   return (
     <>

@@ -1,0 +1,832 @@
+{
+  "paper": "8317",
+  "year": 2025,
+  "subject": "physics",
+  "pages": 12,
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "MODERATE",
+      "stem": "In the combination of the following gates, write the Boolean equation for output Y in terms of input A, B, C.",
+      "figure": {
+        "page": 2,
+        "region": [
+          0.1,
+          0.372,
+          0.72,
+          0.47
+        ]
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\overline{A}\\,B\\,\\overline{C}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(A\\overline{B}C\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\overline{A} + \\overline{B} + \\overline{C}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\overline{A} + B + \\overline{C}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "The NOT gate gives \\(\\overline{A}\\). The NOR gate on \\(\\overline{A}\\) and B gives \\(\\overline{\\overline{A} + B} = A\\overline{B}\\) (De Morgan). The NAND gate on this and C gives\n\\(Y = \\overline{A\\overline{B}C} = \\overline{A} + B + \\overline{C}\\)"
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetisation and Magnetic Intensity",
+      "difficulty": "EASY",
+      "stem": "If a material having intensity of magnetisation \\(500\\ \\mathrm{A\\,m^{-1}}\\) is placed in a magnetising field of \\(1000\\ \\mathrm{A\\,m^{-1}}\\), then the susceptibility of the material is",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.2"
+        },
+        {
+          "label": "B",
+          "text": "0.8"
+        },
+        {
+          "label": "C",
+          "text": "0.7"
+        },
+        {
+          "label": "D",
+          "text": "0.5"
+        }
+      ],
+      "answer": "D",
+      "solution": "Susceptibility \\(\\chi = \\dfrac{M}{H} = \\dfrac{500}{1000} = 0.5\\)."
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "In a transformer, the number of turns in the primary and the secondary are 410 and 1230 respectively. If the current in primary is 6 A, then that in the secondary coil is",
+      "options": [
+        {
+          "label": "A",
+          "text": "12 A"
+        },
+        {
+          "label": "B",
+          "text": "2 A"
+        },
+        {
+          "label": "C",
+          "text": "1 A"
+        },
+        {
+          "label": "D",
+          "text": "18 A"
+        }
+      ],
+      "answer": "B",
+      "solution": "For an ideal transformer \\(\\dfrac{I_s}{I_p} = \\dfrac{N_p}{N_s}\\), so \\(I_s = 6 \\times \\dfrac{410}{1230} = 6 \\times \\dfrac{1}{3} = 2\\) A."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Electrical Energy and Power",
+      "difficulty": "EASY",
+      "stem": "In Joule's heating law, when R and t are constant, if the H is taken along the y-axis and \\(I^2\\) along the x-axis, the graph is",
+      "options": [
+        {
+          "label": "A",
+          "text": "circle"
+        },
+        {
+          "label": "B",
+          "text": "straight line"
+        },
+        {
+          "label": "C",
+          "text": "ellipse"
+        },
+        {
+          "label": "D",
+          "text": "parabola"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(H = I^2 R t\\). With R and t fixed, H is directly proportional to \\(I^2\\), so H against \\(I^2\\) is a straight line through the origin."
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "The dimension of \\(\\dfrac{1}{\\mu_0\\varepsilon_0}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\([L^{-1}T]\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\([LT^{-1}]\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\([L^{-2}T^{2}]\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\([L^{2}T^{-2}]\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\), so \\(\\dfrac{1}{\\mu_0\\varepsilon_0} = c^2\\), with dimensions \\([LT^{-1}]^2 = [L^2T^{-2}]\\)."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Recent Developments in Physics",
+      "subtopic": "Nanotechnology",
+      "difficulty": "EASY",
+      "stem": "\"Ski wax\" is an application of nano product in the field of",
+      "options": [
+        {
+          "label": "A",
+          "text": "Sports"
+        },
+        {
+          "label": "B",
+          "text": "Medicine"
+        },
+        {
+          "label": "C",
+          "text": "Automotive industry"
+        },
+        {
+          "label": "D",
+          "text": "Textile"
+        }
+      ],
+      "answer": "A",
+      "solution": "Nano ski wax gives skis a smoother, more water repellent glide; it is a sports application of nanotechnology."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Dipole and Dipole in a Uniform Field",
+      "difficulty": "MODERATE",
+      "stem": "An electric dipole is placed at an alignment angle of \\(30^\\circ\\) with an electric field of \\(2 \\times 10^{5}\\ \\mathrm{N\\,C^{-1}}\\). It experiences a torque equal to 8 N m. The charge on the dipole if the dipole length is 1 cm is",
+      "options": [
+        {
+          "label": "A",
+          "text": "5 mC"
+        },
+        {
+          "label": "B",
+          "text": "4 mC"
+        },
+        {
+          "label": "C",
+          "text": "7 mC"
+        },
+        {
+          "label": "D",
+          "text": "8 mC"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(\\tau = pE\\sin\\theta\\), so \\(p = \\dfrac{8}{2 \\times 10^{5} \\times 0.5} = 8 \\times 10^{-5}\\) C m.\nWith \\(p = q \\times 2a\\) and the dipole length \\(2a = 0.01\\) m, \\(q = \\dfrac{8 \\times 10^{-5}}{0.01} = 8 \\times 10^{-3}\\) C \\(= 8\\) mC."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "For light incident from air on a slab of refractive index 2, the maximum possible angle of refraction is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(60^\\circ\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(30^\\circ\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(90^\\circ\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(45^\\circ\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "The angle of refraction is largest when the angle of incidence is \\(90^\\circ\\): \\(1 \\times \\sin 90^\\circ = 2\\sin r\\), so \\(\\sin r = \\dfrac{1}{2}\\) and \\(r = 30^\\circ\\)."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "MODERATE",
+      "stem": "A radioactive element has \\(N_0\\) number of nuclei at t = 0. The number of nuclei remaining after half of a half-life (that is, at time \\(t = \\dfrac{1}{2}T_{1/2}\\)) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{N_0}{4}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{N_0}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{N_0}{8}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{N_0}{\\sqrt{2}}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(N = N_0\\left(\\dfrac{1}{2}\\right)^{t/T_{1/2}} = N_0\\left(\\dfrac{1}{2}\\right)^{1/2} = \\dfrac{N_0}{\\sqrt{2}}\\)"
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "MODERATE",
+      "stem": "Calculate the distance upto which ray optics is a good approximation for light of wavelength 500 nm falls on an aperture of width 0.5 mm.",
+      "options": [
+        {
+          "label": "A",
+          "text": "20 cm"
+        },
+        {
+          "label": "B",
+          "text": "25 m"
+        },
+        {
+          "label": "C",
+          "text": "25 cm"
+        },
+        {
+          "label": "D",
+          "text": "30 cm"
+        }
+      ],
+      "answer": "C",
+      "solution": "Ray optics holds up to the Fresnel distance, at which the spread of the beam by diffraction equals the width of the aperture. With the Tamil Nadu textbook's \\(z_F = \\dfrac{a^2}{2\\lambda}\\):\n\\(z_F = \\dfrac{(0.5 \\times 10^{-3})^2}{2 \\times 500 \\times 10^{-9}} = \\dfrac{2.5 \\times 10^{-7}}{10^{-6}} = 0.25\\) m \\(= 25\\) cm"
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "EASY",
+      "stem": "First diffraction minimum due to a single slit of width \\(1.0 \\times 10^{-5}\\) cm is at \\(30^\\circ\\). Then wavelength of light used is",
+      "options": [
+        {
+          "label": "A",
+          "text": "600 Å"
+        },
+        {
+          "label": "B",
+          "text": "400 Å"
+        },
+        {
+          "label": "C",
+          "text": "700 Å"
+        },
+        {
+          "label": "D",
+          "text": "500 Å"
+        }
+      ],
+      "answer": "D",
+      "solution": "First minimum: \\(a\\sin\\theta = \\lambda\\). With \\(a = 1.0 \\times 10^{-7}\\) m, \\(\\lambda = 10^{-7} \\times \\sin 30^\\circ = 5 \\times 10^{-8}\\) m \\(= 500\\) Å."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+      "difficulty": "EASY",
+      "stem": "A thin conducting spherical shell of radius R has a charge Q which is uniformly distributed on its surface. The correct plot for electrostatic potential due to this spherical shell is",
+      "figure": {
+        "page": 5,
+        "region": [
+          0.11,
+          0.575,
+          0.8,
+          0.855
+        ]
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "graph (a)"
+        },
+        {
+          "label": "B",
+          "text": "graph (b)"
+        },
+        {
+          "label": "C",
+          "text": "graph (c)"
+        },
+        {
+          "label": "D",
+          "text": "graph (d)"
+        }
+      ],
+      "answer": "D",
+      "solution": "Inside the shell the field is zero, so the potential is constant and equal to its surface value \\(\\dfrac{Q}{4\\pi\\varepsilon_0 R}\\). Outside, \\(V = \\dfrac{Q}{4\\pi\\varepsilon_0 r}\\) falls off as \\(\\dfrac{1}{r}\\). Graph (d): flat up to R, then falling."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "MODERATE",
+      "stem": "In photoelectric emission, a radiation whose frequency is 4 times threshold frequency of a certain metal is incident on the metal. Then, the maximum possible velocity of the emitted electron will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(2\\sqrt{\\dfrac{h\\nu_0}{m}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt{\\dfrac{h\\nu_0}{m}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{\\dfrac{h\\nu_0}{2m}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{\\dfrac{6h\\nu_0}{m}}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(\\dfrac{1}{2}mv^2 = h\\nu - h\\nu_0 = 4h\\nu_0 - h\\nu_0 = 3h\\nu_0\\), so \\(v = \\sqrt{\\dfrac{6h\\nu_0}{m}}\\)."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Oscillators",
+      "difficulty": "EASY",
+      "stem": "To obtain sustained oscillation in an oscillator,",
+      "options": [
+        {
+          "label": "A",
+          "text": "Feedback factor must be unity"
+        },
+        {
+          "label": "B",
+          "text": "Phase shift must be 0 or \\(2\\pi\\)"
+        },
+        {
+          "label": "C",
+          "text": "Feedback should be positive"
+        },
+        {
+          "label": "D",
+          "text": "All the above"
+        }
+      ],
+      "answer": "D",
+      "solution": "The Barkhausen conditions for sustained oscillation are: the feedback must be positive, the total phase shift around the loop must be 0 or \\(2\\pi\\), and the loop gain \\(A\\beta\\) must be unity. All three are needed."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "EASY",
+      "stem": "The transverse nature of light is shown in",
+      "options": [
+        {
+          "label": "A",
+          "text": "scattering"
+        },
+        {
+          "label": "B",
+          "text": "interference"
+        },
+        {
+          "label": "C",
+          "text": "polarisation"
+        },
+        {
+          "label": "D",
+          "text": "diffraction"
+        }
+      ],
+      "answer": "C",
+      "solution": "Interference and diffraction happen with longitudinal waves (sound) too. Only transverse waves can be polarised, so polarisation shows that light is transverse."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "A parallel plate capacitor has two square plates of side 5 cm and separated by a distance of 1 mm. Calculate the capacitance of this capacitor.",
+      "solution": "\\(A = (5 \\times 10^{-2})^2 = 25 \\times 10^{-4}\\ \\mathrm{m^2}\\), \\(d = 10^{-3}\\) m.\n\\(C = \\dfrac{\\varepsilon_0 A}{d} = \\dfrac{8.85 \\times 10^{-12} \\times 25 \\times 10^{-4}}{10^{-3}} \\approx 22.1 \\times 10^{-12}\\) F \\(= 22.1\\) pF"
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Lenz's Law and Conservation of Energy",
+      "difficulty": "EASY",
+      "stem": "State Lenz's law.",
+      "solution": "Lenz's law: the direction of the induced current is such that it always opposes the cause that produces it, that is, the change in magnetic flux. It follows from the law of conservation of energy."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "EASY",
+      "stem": "Write the limitations of Cyclotron.",
+      "solution": "1. At very high speeds the mass of the particle increases (relativistic effect), so it falls out of step with the oscillator; the energy that can be given is limited.\n2. Electrons cannot be accelerated, because their small mass makes them relativistic at low energies.\n3. Uncharged particles such as neutrons cannot be accelerated."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Mass-Energy and Nuclear Binding Energy",
+      "difficulty": "EASY",
+      "stem": "What is mass defect? Give its expression.",
+      "solution": "The mass of a nucleus is always less than the sum of the masses of its separate nucleons. This difference is the mass defect:\n\\(\\Delta m = \\left[Z m_p + (A - Z) m_n\\right] - M\\)\nwhere Z is the number of protons, A the mass number and M the mass of the nucleus."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "What is optical path?",
+      "solution": "The optical path of a medium is the distance light would travel in vacuum in the same time it takes to travel a distance d in the medium. Since light is slower in the medium by a factor n,\n\\(d' = nd\\)\nwhere n is the refractive index of the medium."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Huygens Principle",
+      "difficulty": "EASY",
+      "stem": "What are the shapes of wavefront for a: (a) Source at infinite (b) Point source (c) Line source",
+      "solution": "(a) Source at infinity: plane wavefront.\n(b) Point source: spherical wavefront.\n(c) Line source: cylindrical wavefront."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "EASY",
+      "stem": "Draw the circuit diagram for a forward biased p-n junction diode.",
+      "solution": "In forward bias the p-side of the diode is connected to the positive terminal of the battery and the n-side to the negative terminal, through a series resistor that limits the current. A milliammeter in series reads the forward current and a voltmeter across the diode reads the forward voltage. The applied field opposes the barrier field, so the depletion layer narrows and a large current flows."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect and its Experimental Study",
+      "difficulty": "EASY",
+      "stem": "Define stopping potential.",
+      "solution": "The stopping potential \\(V_0\\) is the negative (retarding) potential given to the collector at which the photoelectric current becomes zero. It stops even the fastest photoelectrons, so\n\\(eV_0 = K_{max} = \\dfrac{1}{2}mv_{max}^2\\)"
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Cells, EMF and Internal Resistance",
+      "difficulty": "MODERATE",
+      "stem": "A cell supplies a current of 0.9 A through a 2 \\(\\Omega\\) resistor and a current of 0.3 A through a 7 \\(\\Omega\\) resistor. Calculate the internal resistance of the cell.",
+      "solution": "\\(\\varepsilon = I(R + r)\\) in both cases:\n\\(0.9(2 + r) = 0.3(7 + r)\\)\n\\(1.8 + 0.9r = 2.1 + 0.3r\\), so \\(0.6r = 0.3\\) and \\(r = 0.5\\ \\Omega\\).\n(The emf is \\(0.9 \\times 2.5 = 2.25\\) V.)"
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "EASY",
+      "stem": "State Kirchhoff's current rule and voltage rule.",
+      "solution": "Current rule (junction rule): the algebraic sum of the currents meeting at any junction in a circuit is zero, \\(\\sum I = 0\\). The current entering a junction equals the current leaving it, which follows from conservation of charge.\nVoltage rule (loop rule): in any closed loop of a circuit, the algebraic sum of the products of current and resistance in each part, together with the emfs in the loop, is zero, \\(\\sum IR = \\sum \\varepsilon\\). This follows from conservation of energy."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "MODERATE",
+      "stem": "A radiation of wavelength 300 nm is incident on calcium surface. Will photoelectrons be observed? Justify your answer. (Work function of calcium = 3.20 eV)",
+      "solution": "Energy of a photon: \\(E = \\dfrac{hc}{\\lambda} = \\dfrac{6.626 \\times 10^{-34} \\times 3 \\times 10^{8}}{300 \\times 10^{-9}} = 6.63 \\times 10^{-19}\\) J \\(= \\dfrac{6.63 \\times 10^{-19}}{1.6 \\times 10^{-19}}\\) eV \\(\\approx 4.14\\) eV.\nThis is greater than the work function 3.20 eV, so photoelectrons will be emitted, with maximum kinetic energy \\(4.14 - 3.20 \\approx 0.94\\) eV."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "EASY",
+      "stem": "Give an account of magnetic Lorentz force.",
+      "solution": "A charge q moving with velocity \\(\\vec{v}\\) in a magnetic field \\(\\vec{B}\\) experiences the magnetic Lorentz force\n\\(\\vec{F} = q(\\vec{v} \\times \\vec{B})\\), of magnitude \\(F = qvB\\sin\\theta\\)\n1. The force is perpendicular to both \\(\\vec{v}\\) and \\(\\vec{B}\\), so it does no work and does not change the speed of the charge.\n2. It is zero when the charge is at rest or moves parallel or antiparallel to the field.\n3. It is maximum, qvB, when the charge moves perpendicular to the field.\n4. Its direction for a negative charge is opposite to that for a positive charge."
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "What are the advantages and disadvantages of Alternating Current System over Direct Current System?",
+      "solution": "Advantages:\n1. AC voltage can be stepped up or down easily and efficiently with transformers.\n2. AC can be transmitted over long distances at high voltage with little loss.\n3. AC can be controlled with inductors (chokes) with little loss of power, and AC machines are simpler and more robust.\nDisadvantages:\n1. AC at high voltage is more dangerous than DC.\n2. AC cannot be used directly for electroplating, electrolysis or charging batteries.\n3. AC flows mostly near the surface of a conductor (skin effect), so stranded wires are needed."
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Write down the properties of electromagnetic waves. (Any six)",
+      "solution": "1. They are produced by accelerating charges and need no medium to travel.\n2. They are transverse: \\(\\vec{E}\\) and \\(\\vec{B}\\) are perpendicular to each other and to the direction of travel.\n3. In vacuum they travel with the speed \\(c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^{8}\\ \\mathrm{m\\,s^{-1}}\\).\n4. The amplitudes are related by \\(E_0 = cB_0\\).\n5. They carry energy, momentum and angular momentum, and exert radiation pressure.\n6. They are not deflected by electric or magnetic fields.\n7. They show reflection, refraction, interference, diffraction and polarisation."
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "MODERATE",
+      "stem": "Obtain the relation between phase difference and path difference.",
+      "solution": "A wave travelling a path \\(\\lambda\\) changes its phase by \\(2\\pi\\). So a path difference \\(\\delta\\) between two waves produces a phase difference \\(\\phi\\) in the same ratio:\n\\(\\dfrac{\\phi}{2\\pi} = \\dfrac{\\delta}{\\lambda}\\), that is \\(\\phi = \\dfrac{2\\pi}{\\lambda}\\,\\delta\\)\nFor example, a path difference \\(\\dfrac{\\lambda}{2}\\) gives a phase difference \\(\\pi\\) (destructive interference), and a path difference \\(\\lambda\\) gives \\(2\\pi\\) (constructive interference)."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "EASY",
+      "stem": "What are the differences between coulomb force and gravitational force?",
+      "solution": "| Coulomb force | Gravitational force |\n|---|---|\n| Acts between two charges | Acts between two masses |\n| Can be attractive or repulsive | Always attractive |\n| Much stronger: \\(k = 9 \\times 10^{9}\\ \\mathrm{N\\,m^2\\,C^{-2}}\\) | Much weaker: \\(G = 6.67 \\times 10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}\\) |\n| Depends on the medium between the charges | Independent of the medium |\n| Charge can be positive or negative | Mass is always positive |"
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "Distinguish between intrinsic and extrinsic semiconductors.",
+      "solution": "| Intrinsic semiconductor | Extrinsic semiconductor |\n|---|---|\n| A pure semiconductor | A semiconductor doped with impurity atoms |\n| Number of electrons equals number of holes | Electrons outnumber holes (n-type) or holes outnumber electrons (p-type) |\n| Low conductivity | Much higher conductivity |\n| Conductivity depends only on temperature | Conductivity depends on the amount of doping as well as temperature |"
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "MODERATE",
+      "stem": "Find the (i) Angular momentum (ii) Velocity of the electron revolving in the \\(5^{th}\\) orbit of hydrogen atom of radius 13.25 Å.",
+      "solution": "(i) By Bohr's quantisation \\(L = \\dfrac{nh}{2\\pi} = \\dfrac{5 \\times 6.626 \\times 10^{-34}}{2 \\times 3.14} \\approx 5.27 \\times 10^{-34}\\ \\mathrm{kg\\,m^2\\,s^{-1}}\\)\n(ii) \\(L = mvr\\), so \\(v = \\dfrac{L}{mr} = \\dfrac{5.27 \\times 10^{-34}}{9.1 \\times 10^{-31} \\times 13.25 \\times 10^{-10}} \\approx 4.37 \\times 10^{5}\\ \\mathrm{m\\,s^{-1}}\\)"
+    },
+    {
+      "ref": "Q34a",
+      "questionNumber": "34 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Applications of Gauss's Law",
+      "difficulty": "MODERATE",
+      "stem": "Obtain the expression for electric field due to an infinitely long charged wire.",
+      "solution": "Let an infinitely long straight wire carry a uniform linear charge density \\(\\lambda\\). By symmetry the field at any point is radial (perpendicular to the wire) and has the same magnitude at all points at the same distance r.\n1. Take a cylindrical Gaussian surface of radius r and length L coaxial with the wire.\n2. On the curved surface \\(\\vec{E}\\) is parallel to \\(d\\vec{A}\\), so its flux is \\(E \\times 2\\pi rL\\). On the two flat ends \\(\\vec{E}\\) is perpendicular to \\(d\\vec{A}\\), so their flux is zero.\n3. The charge enclosed is \\(\\lambda L\\). By Gauss's law \\(E \\times 2\\pi rL = \\dfrac{\\lambda L}{\\varepsilon_0}\\), so\n\\(E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}\\), directed radially outward for positive \\(\\lambda\\).\nThe field falls off as \\(\\dfrac{1}{r}\\)."
+    },
+    {
+      "ref": "Q34b",
+      "questionNumber": "34 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "MODERATE",
+      "stem": "State and prove DeMorgan's first and second theorems.",
+      "alternativeTo": "Q34a",
+      "solution": "First theorem: the complement of a sum equals the product of the complements, \\(\\overline{A + B} = \\overline{A}\\cdot\\overline{B}\\).\nSecond theorem: the complement of a product equals the sum of the complements, \\(\\overline{A \\cdot B} = \\overline{A} + \\overline{B}\\).\nProof by truth table (the matching columns prove each theorem):\n\n| A | B | \\(\\overline{A+B}\\) | \\(\\overline{A}\\cdot\\overline{B}\\) | \\(\\overline{A\\cdot B}\\) | \\(\\overline{A}+\\overline{B}\\) |\n|---|---|---|---|---|---|\n| 0 | 0 | 1 | 1 | 1 | 1 |\n| 0 | 1 | 0 | 0 | 1 | 1 |\n| 1 | 0 | 0 | 0 | 1 | 1 |\n| 1 | 1 | 0 | 0 | 0 | 0 |"
+    },
+    {
+      "ref": "Q35a",
+      "questionNumber": "35 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Meter Bridge and Potentiometer",
+      "difficulty": "MODERATE",
+      "stem": "How the emf of two cells are compared using potentiometer?",
+      "solution": "A potentiometer is a long uniform wire AB of length L carrying a steady current from a driver cell (primary circuit), so the potential drop along it is proportional to length.\n1. The positive terminals of the two cells \\(\\varepsilon_1\\) and \\(\\varepsilon_2\\) are joined to A, and their negative terminals, through a two-way key and a galvanometer, to a jockey J that slides on the wire.\n2. With \\(\\varepsilon_1\\) in circuit, the jockey is moved until the galvanometer shows no deflection; let the balancing length be \\(l_1\\). Then \\(\\varepsilon_1 = Kl_1\\), where K is the potential drop per unit length.\n3. With \\(\\varepsilon_2\\) in circuit, the balancing length is \\(l_2\\), and \\(\\varepsilon_2 = Kl_2\\).\n4. Dividing, \\(\\dfrac{\\varepsilon_1}{\\varepsilon_2} = \\dfrac{l_1}{l_2}\\)\nAt balance no current is drawn from the cells, so their true emfs are compared."
+    },
+    {
+      "ref": "Q35b",
+      "questionNumber": "35 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Speed of Light",
+      "difficulty": "MODERATE",
+      "stem": "Describe the Fizeau's method to determine the speed of light.",
+      "alternativeTo": "Q35a",
+      "solution": "Apparatus: light from a source is reflected by a glass plate towards a toothed wheel with N teeth (and N equal gaps) that can rotate. Light passing through a gap travels a distance d to a plane mirror, is reflected back along the same path and is seen through the glass plate by an observer.\nWorking:\n1. When the wheel is at rest, light returns through the same gap and the observer sees it.\n2. The wheel is rotated and its speed increased until, for the first time, the returning light is blocked: in the time the light takes to go to the mirror and back, the wheel has turned so that a tooth has replaced the gap. The angular speed at this stage is \\(\\omega\\).\n3. The angle between a gap and the next tooth is \\(\\theta = \\dfrac{\\pi}{N}\\), turned in the time \\(t = \\dfrac{\\theta}{\\omega} = \\dfrac{\\pi}{N\\omega}\\).\n4. In this time light travels 2d, so \\(c = \\dfrac{2d}{t} = \\dfrac{2dN\\omega}{\\pi}\\)\nFizeau's value was close to \\(3 \\times 10^{8}\\ \\mathrm{m\\,s^{-1}}\\)."
+    },
+    {
+      "ref": "Q36a",
+      "questionNumber": "36 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Torque on a Current Loop and Magnetic Dipole",
+      "difficulty": "MODERATE",
+      "stem": "Derive the expression for the torque on a current-carrying coil in a magnetic field.",
+      "solution": "Consider a rectangular coil PQRS of length l, breadth b and N turns, carrying current I in a uniform field \\(\\vec{B}\\), with the normal to its plane at angle \\(\\theta\\) to \\(\\vec{B}\\).\n1. The forces on the two sides of breadth b are equal, opposite and along the same line, so they cancel and produce no torque.\n2. The sides of length l are perpendicular to \\(\\vec{B}\\); each feels a force \\(F = BIl\\) (per turn), equal and opposite, but along different lines. They form a couple.\n3. The perpendicular distance between these forces is \\(b\\sin\\theta\\), so the torque on one turn is \\(\\tau = BIl \\times b\\sin\\theta = BIA\\sin\\theta\\), with \\(A = lb\\).\n4. For N turns, \\(\\tau = NBIA\\sin\\theta\\), and in vector form \\(\\vec{\\tau} = \\vec{p}_m \\times \\vec{B}\\) with \\(p_m = NIA\\).\nThe torque is maximum, NBIA, when the plane of the coil is parallel to the field (\\(\\theta = 90^\\circ\\)) and zero when it is perpendicular (\\(\\theta = 0^\\circ\\))."
+    },
+    {
+      "ref": "Q36b",
+      "questionNumber": "36 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect and its Experimental Study",
+      "difficulty": "MODERATE",
+      "stem": "Explain the construction and working of photo emissive cell and give any two applications of photo cell.",
+      "alternativeTo": "Q36a",
+      "solution": "Construction: an evacuated glass bulb (or one filled with inert gas at low pressure) holds a semicylindrical metal cathode C coated with a photosensitive material, and a thin wire anode A along its axis. A battery and a microammeter are connected in series with the cell, the anode positive.\nWorking: when light of frequency above the threshold falls on the cathode, photoelectrons are emitted and collected by the anode, and a current flows in the circuit. The current is proportional to the intensity of the light, and stops when the light is cut off. So the cell converts light signals into electrical signals.\nApplications (any two):\n1. Automatic switching of street lights.\n2. Burglar and fire alarms.\n3. Reproduction of sound recorded on cinema film.\n4. Automatic door openers, light meters in cameras and counting of objects on a conveyor."
+    },
+    {
+      "ref": "Q37a",
+      "questionNumber": "37 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Motional Electromotive Force",
+      "difficulty": "HARD",
+      "stem": "(i) How will you induce an emf by changing the area enclosed by a coil?\n(ii) A circular metallic disc of area \\(0.03\\ \\mathrm{m^2}\\) rotates in a uniform magnetic field of 0.4 T. The axis of rotation passes through the centre and perpendicular to its plane and is also parallel to the magnetic field. If the disc completes 20 revolutions in one second and the resistance of the disc is \\(4\\ \\Omega\\), calculate the induced emf between the axis and the rim.",
+      "solution": "(i) Consider a conducting rod of length l sliding with velocity v on a pair of parallel rails in a uniform field B perpendicular to the plane of the rails. The area of the loop formed by the rod and the rails increases at the rate lv, so the flux \\(\\Phi_B = Blx\\) changes at the rate \\(\\dfrac{d\\Phi_B}{dt} = Bl\\dfrac{dx}{dt} = Blv\\). By Faraday's law an emf \\(\\varepsilon = Blv\\) is induced, and a current flows in the closed loop.\n(ii) In one revolution a radius of the disc sweeps the whole area A of the disc. So the flux cut per second is \\(B \\times A \\times f\\), and the emf between the axis and the rim is\n\\(\\varepsilon = BAf = 0.4 \\times 0.03 \\times 20 = 0.24\\) V\n(the same as \\(\\dfrac{1}{2}B\\omega R^2\\) with \\(\\omega = 2\\pi f\\) and \\(A = \\pi R^2\\)). The resistance does not affect the emf; it would set the current, \\(\\dfrac{0.24}{4} = 0.06\\) A, if a circuit were completed."
+    },
+    {
+      "ref": "Q37b",
+      "questionNumber": "37 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "MODERATE",
+      "stem": "(i) State Brewster's Law.\n(ii) What is the angle at which a glass plate of refractive index 1.65 is to be kept with respect to the horizontal surface so that an unpolarised light travelling horizontal after reflection from the glass plate is found to be plane polarised?",
+      "alternativeTo": "Q37a",
+      "solution": "(i) Brewster's law: when unpolarised light falls on a transparent surface at the polarising angle \\(i_p\\), the reflected light is completely plane polarised, and the tangent of the polarising angle equals the refractive index of the medium: \\(\\tan i_p = n\\). At this angle the reflected and refracted rays are perpendicular.\n(ii) \\(\\tan i_p = 1.65\\), so \\(i_p \\approx 58.8^\\circ\\). This is the angle between the horizontal ray and the normal to the plate, so the plate makes \\(90^\\circ - 58.8^\\circ = 31.2^\\circ\\) with the horizontal."
+    },
+    {
+      "ref": "Q38a",
+      "questionNumber": "38 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "MODERATE",
+      "stem": "Obtain the law of radioactive decay.",
+      "solution": "At any instant the rate of decay is proportional to the number of undecayed nuclei N present:\n\\(\\dfrac{dN}{dt} = -\\lambda N\\)\nwhere \\(\\lambda\\) is the decay constant (the minus sign shows N decreases).\nRearranging, \\(\\dfrac{dN}{N} = -\\lambda\\,dt\\). Integrating from t = 0 (\\(N = N_0\\)) to time t:\n\\(\\displaystyle\\int_{N_0}^{N}\\dfrac{dN}{N} = -\\lambda\\int_0^t dt\\), so \\(\\ln\\dfrac{N}{N_0} = -\\lambda t\\)\n\\(N = N_0 e^{-\\lambda t}\\)\nThe number of undecayed nuclei falls exponentially with time."
+    },
+    {
+      "ref": "Q38b",
+      "questionNumber": "38 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Atomic Spectra",
+      "difficulty": "EASY",
+      "stem": "What is absorption spectrum? Explain the types of absorption spectrum.",
+      "alternativeTo": "Q38a",
+      "solution": "When white light passes through a substance, the substance absorbs certain wavelengths. The spectrum of the transmitted light, with dark lines or bands where light was absorbed, is the absorption spectrum. It is characteristic of the absorbing substance.\nTypes:\n1. Line absorption spectrum: white light passed through a gas or vapour of atoms shows sharp dark lines on a bright background (for example, sodium vapour gives dark lines at the positions of the sodium D lines).\n2. Band absorption spectrum: white light passed through a solution or through molecules (for example, iodine vapour or dilute blood) shows dark bands.\n3. Continuous absorption spectrum: a glass plate that absorbs a whole region of the spectrum (for example, a blue glass absorbing everything except blue) gives continuous absorption over that region."
+    }
+  ]
+}

@@ -4,6 +4,9 @@ import {
   summariseCosts,
   buildCostEmail,
   formatUsd,
+  lineItemWindow,
+  summariseLineItems,
+  describeUsageType,
   type CostResults,
 } from "../scripts/lib/awsCosts";
 import { costsTrustPolicy, costsPermissionPolicy, COSTS_ROLE_NAME } from "../scripts/aws/costs-role.mjs";
@@ -170,6 +173,143 @@ describe("buildCostEmail", () => {
     const e = buildCostEmail(withCredit, { amount: 1 }, w, now);
     expect(e.text).toContain("Credits: -$1.00");
     expect(e.text).toContain("After credits and tax: $0.00");
+  });
+});
+
+/**
+ * The line items: this month's charges by SERVICE and USAGE_TYPE, so the email says WHICH part of a
+ * service costs money (S3 uploads vs storage vs reads). Added 2026-12-06 because the by-service
+ * figures could not tell a deploy's 4.5 GB upload from a visitor's page read.
+ */
+function line(service: string, usageType: string, amount: number, quantity: number, unit: string) {
+  return {
+    Keys: [service, usageType],
+    Metrics: {
+      UnblendedCost: { Amount: String(amount), Unit: "USD" },
+      UsageQuantity: { Amount: String(quantity), Unit: unit },
+    },
+  };
+}
+
+function period(start: string, end: string, groups: ReturnType<typeof line>[]) {
+  return { TimePeriod: { Start: start, End: end }, Total: {}, Groups: groups, Estimated: true };
+}
+
+describe("lineItemWindow", () => {
+  it("covers this month so far", () => {
+    expect(lineItemWindow(costWindow(new Date("2026-12-06T01:30:00Z")))).toEqual({
+      start: "2026-12-01",
+      end: "2026-12-06",
+    });
+  });
+
+  it("is null on the first of a month (Cost Explorer refuses an empty period, and it would cost $0.01)", () => {
+    expect(lineItemWindow(costWindow(new Date("2027-01-01T01:30:00Z")))).toBeNull();
+  });
+});
+
+describe("describeUsageType", () => {
+  it("names the common line items in plain words, region prefix ignored", () => {
+    const S3 = "Amazon Simple Storage Service";
+    expect(describeUsageType(S3, "APS3-Requests-Tier1")).toBe("uploads and lists");
+    expect(describeUsageType(S3, "APS3-Requests-Tier2")).toBe("reads");
+    expect(describeUsageType(S3, "APS3-TimedStorage-ByteHrs")).toBe("storage");
+    expect(describeUsageType("Amazon DynamoDB", "APS3-ReadRequestUnits")).toBe("reads");
+    expect(describeUsageType("Amazon DynamoDB", "APS3-WriteRequestUnits")).toBe("writes");
+    expect(describeUsageType("Amazon Route 53", "HostedZone")).toBe("domain zone, monthly");
+    expect(describeUsageType("AWS Lambda", "APS3-Lambda-GB-Second")).toBe("compute time");
+  });
+
+  it("does not read CloudFront's Requests-Tier1 as S3 uploads (same words, different service)", () => {
+    expect(describeUsageType("Amazon CloudFront", "IN-Requests-Tier1")).toBe("visitor requests");
+  });
+
+  it("gives nothing for a line item it does not know, so the raw name stands alone", () => {
+    expect(describeUsageType("Amazon S3 Glacier", "APS3-Something-New")).toBe("");
+  });
+});
+
+describe("summariseLineItems", () => {
+  const S3 = "Amazon Simple Storage Service";
+  const results: CostResults = [
+    period("2026-12-01", "2026-12-06", [
+      line(S3, "APS3-Requests-Tier1", 0.9, 180000, "Requests"),
+      line(S3, "APS3-TimedStorage-ByteHrs", 0.2, 8, "GB-Mo"),
+      line("Amazon DynamoDB", "APS3-WriteRequestUnits", 1.0, 1400000, "WriteRequestUnits"),
+      line("Amazon Route 53", "HostedZone", 0.5, 1, "HostedZone"),
+      line("AWS Lambda", "APS3-Request", 0, 50000, "Requests"),
+    ]),
+  ];
+
+  it("lists charged line items, biggest first, zero-cost ones left out", () => {
+    const r = summariseLineItems(results);
+    expect(r.items.map((i) => `${i.service}|${i.usageType}`)).toEqual([
+      "Amazon DynamoDB|APS3-WriteRequestUnits",
+      `${S3}|APS3-Requests-Tier1`,
+      "Amazon Route 53|HostedZone",
+      `${S3}|APS3-TimedStorage-ByteHrs`,
+    ]);
+    expect(r.items[1]).toEqual({
+      service: S3,
+      usageType: "APS3-Requests-Tier1",
+      label: "uploads and lists",
+      amount: 0.9,
+      quantity: 180000,
+      unit: "Requests",
+    });
+    expect(r.restCount).toBe(0);
+  });
+
+  it("adds up one line item across pages (Cost Explorer can split an answer)", () => {
+    const paged: CostResults = [
+      period("2026-12-01", "2026-12-06", [line(S3, "APS3-Requests-Tier1", 0.5, 100000, "Requests")]),
+      period("2026-12-01", "2026-12-06", [line(S3, "APS3-Requests-Tier1", 0.25, 50000, "Requests")]),
+    ];
+    const r = summariseLineItems(paged);
+    expect(r.items).toHaveLength(1);
+    expect(r.items[0].amount).toBe(0.75);
+    expect(r.items[0].quantity).toBe(150000);
+  });
+
+  it("keeps the top N and counts the rest, so a long tail cannot swamp the email", () => {
+    const r = summariseLineItems(results, 2);
+    expect(r.items).toHaveLength(2);
+    expect(r.restCount).toBe(2);
+    expect(r.restAmount).toBeCloseTo(0.7);
+  });
+});
+
+describe("buildCostEmail with line items", () => {
+  const w = costWindow(new Date("2026-12-06T01:30:00Z"));
+  const now = new Date("2026-12-06T01:30:00Z");
+  const s = summariseCosts([day("2026-12-04", [group("Amazon DynamoDB", "Usage", 1)])], w);
+  const lines = summariseLineItems([
+    period("2026-12-01", "2026-12-06", [
+      line("Amazon DynamoDB", "APS3-WriteRequestUnits", 1, 1400000, "WriteRequestUnits"),
+      line("Amazon <i>X</i>", "Odd<Type>", 0.2, 3, "Units"),
+    ]),
+  ]);
+
+  it("lists each line item with its plain name, cost and how much was used", () => {
+    const e = buildCostEmail(s, { amount: 5 }, w, now, lines);
+    expect(e.text).toContain("Line items, December so far (before credits):");
+    expect(e.text).toContain("Amazon DynamoDB, APS3-WriteRequestUnits (writes): $1.00 (1,400,000 WriteRequestUnits)");
+  });
+
+  it("says why there are no line items when the request failed, and still sends", () => {
+    const e = buildCostEmail(s, { amount: 5 }, w, now, { reason: "AWS said: throttled" });
+    expect(e.text).toContain("Line items: none (AWS said: throttled)");
+  });
+
+  it("leaves the section out entirely when none were asked for (the first of a month)", () => {
+    const e = buildCostEmail(s, { amount: 5 }, w, now);
+    expect(e.text).not.toContain("Line items");
+  });
+
+  it("escapes line items in the HTML", () => {
+    const e = buildCostEmail(s, { amount: 5 }, w, now, lines);
+    expect(e.html).toContain("Odd&lt;Type&gt;");
+    expect(e.html).not.toContain("<i>X</i>");
   });
 });
 

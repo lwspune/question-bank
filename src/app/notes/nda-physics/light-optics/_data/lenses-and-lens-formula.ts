@@ -66,7 +66,7 @@ export const LENSES_AND_LENS_FORMULA_NOTE: SubtopicNote = {
       definition:
         "**Lens formula:** \\(\\dfrac{1}{v} - \\dfrac{1}{u} = \\dfrac{1}{f}\\) (New Cartesian sign convention; distances measured from the optic centre).\n" +
         "- **Convex lens:** \\(f\\) is **positive**. **Concave lens:** \\(f\\) is **negative**.\n" +
-        "- The same general FORM \\(1/v \\pm 1/u = 1/f\\) underlies both mirror and lens — the convention differs because light is transmitted (lens) versus reflected (mirror), so the formula 'applies to spherical mirrors as well as spherical lenses'.",
+        "- **Mirror vs lens:** the mirror formula is \\(1/v + 1/u = 1/f\\), the lens formula \\(1/v - 1/u = 1/f\\). The sign differs because a lens transmits light while a mirror reflects it, so \\(1/f = 1/v + 1/u\\) holds for spherical mirrors only.",
       formula: {
         label: "Lens formula",
         latex: "\\dfrac{1}{v} - \\dfrac{1}{u} = \\dfrac{1}{f}",
@@ -101,7 +101,7 @@ export const LENSES_AND_LENS_FORMULA_NOTE: SubtopicNote = {
         { prompt: "In the lens formula, a real object has what sign of u?", answer: "Negative" },
         { prompt: "Lens formula relating u, v, f?", answer: "1/v − 1/u = 1/f" },
       ],
-      pyqExampleId: "d4f3eaa4-b09f-41ad-a459-739f4ac1840c", // 2021 — Cartesian sign convention, formula applies to mirrors AND lenses
+      pyqExampleId: "d4f3eaa4-b09f-41ad-a459-739f4ac1840c", // 2021: 1/f = 1/v + 1/u under the Cartesian convention applies to mirrors only (key A)
       traps: [
         {
           title: "Lens uses 1/v − 1/u; mirror uses 1/v + 1/u",

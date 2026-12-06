@@ -81,7 +81,7 @@ describe("examChipsForStage", () => {
   it("Class 12: that class's boards only, named by board, in a Board exam row", () => {
     const { shown } = examChipsForStage("class-12", [], EXAM_REGISTRY);
     const boards = shown.filter((c) => c.group === "Board exam");
-    expect(values(boards).sort()).toEqual(["cbse-12", "isc-12", "karnataka-12", "mh-hsc-12", "up-board-12"]);
+    expect(values(boards).sort()).toEqual(["bihar-12", "cbse-12", "isc-12", "karnataka-12", "mh-hsc-12", "mp-12", "rajasthan-12", "tamil-nadu-12", "telangana-12", "up-board-12"]);
     expect(boards.every((c) => !/Class \d/.test(c.label))).toBe(true);
     expect(values(shown)).not.toContain("cbse-11");
     expect(values(shown)).not.toContain("mh-sb-11");

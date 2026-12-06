@@ -137,7 +137,10 @@ const RIMC_MATHS: Pattern = { questions: 30, marks: 200, minutes: 90 };
 /** English rows follow the paper's own parts, so their count is as transcribed (0). */
 const RIMC_ENGLISH: Pattern = { questions: 0, marks: 125, minutes: 120 };
 
-const RIMC_SESSIONS: { s: string; docId: string; english: number[]; gk: number[]; maths: number[] }[] = [
+/** `photos`: the sitting came as phone photos of a candidate's printed booklets
+ *  (no AglaSem copy, so no PDF and no docId); the pages are NN.jpg in
+ *  `papers\rimc\<s>\`, the three covers (name, roll number) left out on purpose. */
+const RIMC_SESSIONS: { s: string; docId: string; english: number[]; gk: number[]; maths: number[]; photos?: true }[] = [
   { s: "2018_jun", docId: "832a5fa8-c18f-11ed-87d7-0a5e36bc6706", english: range(2, 5), gk: range(6, 11), maths: range(12, 14) },
   { s: "2018_dec", docId: "8542000c-c18f-11ed-8137-0a5e36bc6706", english: range(2, 5), gk: range(6, 11), maths: range(12, 14) },
   { s: "2019_jun", docId: "86ff665a-c18f-11ed-ae86-0a5e36bc6706", english: range(2, 5), gk: range(6, 12), maths: range(13, 15) },
@@ -148,6 +151,10 @@ const RIMC_SESSIONS: { s: string; docId: string; english: number[]; gk: number[]
   { s: "2021_dec", docId: "8fdcf878-c18f-11ed-918d-0a5e36bc6706", english: range(2, 5), gk: range(6, 11), maths: range(12, 14) },
   { s: "2022_dec", docId: "da68192c-5a0a-11ee-bb2d-0a5e36bc6706", english: range(1, 4), gk: range(5, 12), maths: range(13, 16) },
   { s: "2023_jun", docId: "dd04ae66-5a0a-11ee-911b-0a5e36bc6706", english: range(1, 4), gk: range(5, 12), maths: range(13, 16) },
+  // 6 Dec 2026: a candidate's booklets photographed on exam day (owner). 02-10 =
+  // English booklet 1113376 p2-10, 11-23 = GK booklet 1313376 (code D) p2-14,
+  // 24-27 = Mathematics booklet 1213376 p2-5.
+  { s: "2026_dec", docId: "", english: range(2, 10), gk: range(11, 23), maths: range(24, 27), photos: true },
 ];
 
 const MONTH: Record<string, string> = { jun: "June", dec: "December" };
@@ -196,7 +203,7 @@ const RIMC_PRINTED_MARKS: Record<string, { marks: number; why: string }> = {
 };
 
 const RIMC_PAPERS: Record<string, Paper> = Object.fromEntries(
-  RIMC_SESSIONS.flatMap(({ s, docId, english, gk, maths }) => {
+  RIMC_SESSIONS.flatMap(({ s, docId, english, gk, maths, photos }) => {
     const [y, m] = s.split("_");
     const year = Number(y);
     const subjects = [
@@ -225,7 +232,7 @@ const RIMC_PAPERS: Record<string, Paper> = Object.fromEntries(
           paper: 1,
           sourceFile: `RIMC_${MONTH[m]}_${year}_${sub.name.replace(/ /g, "_")}.pdf`,
           pagesDir: `rimc\\${s}`,
-          pdf: `rimc_${s}.pdf`,
+          ...(photos ? {} : { pdf: `rimc_${s}.pdf` }),
           pages: sub.pages,
           docId,
           pyqYear: year,
