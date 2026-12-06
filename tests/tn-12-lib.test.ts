@@ -61,8 +61,16 @@ const paper = (questions: TnQuestion[], over: Partial<TnPaper> = {}): TnPaper =>
 });
 
 describe("config", () => {
-  it("lists the eight papers by year and paper code", () => {
+  it("lists the sixteen papers by year and paper code", () => {
     expect(Object.keys(PAPERS).sort()).toEqual([
+      "2022-5927",
+      "2023-6612",
+      "2023-6617",
+      "2023-6622",
+      "2023-6627",
+      "2024-7412",
+      "2024-7417",
+      "2024-7422",
       "2025-8312",
       "2025-8317",
       "2025-8322",
@@ -73,6 +81,9 @@ describe("config", () => {
       "2026-9027",
     ]);
     expect(PAPERS["2026-9017"]).toEqual({ subject: "physics", file: "2026_Physics_9017B.pdf" });
+    // 2024 Biology (7427) has no complete open scan, so 2022 Biology stands in
+    expect(PAPERS["2024-7427"]).toBeUndefined();
+    expect(PAPERS["2022-5927"]).toEqual({ subject: "biology", file: "2022_Biology_5927A.pdf" });
   });
 
   it("prints 70 marks (Maths 90) in 3 hours", () => {

@@ -1,0 +1,832 @@
+{
+  "paper": "6617",
+  "year": 2023,
+  "subject": "physics",
+  "pages": 11,
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "MODERATE",
+      "stem": "The wavelength \\(\\lambda_e\\) of an electron and \\(\\lambda_p\\) of a photon of same energy E are related by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\lambda_p \\propto \\dfrac{1}{\\sqrt{\\lambda_e}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\lambda_p \\propto \\lambda_e\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\lambda_p \\propto \\lambda_e^2\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\lambda_p \\propto \\sqrt{\\lambda_e}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "Electron: \\(\\lambda_e = \\dfrac{h}{\\sqrt{2mE}}\\), so \\(E \\propto \\dfrac{1}{\\lambda_e^2}\\). Photon: \\(\\lambda_p = \\dfrac{hc}{E}\\), so \\(\\lambda_p \\propto \\dfrac{1}{E} \\propto \\lambda_e^2\\)."
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "MODERATE",
+      "stem": "Two polaroids are kept with their transmission axes inclined at 30°. Unpolarised light of intensity I falls on the first polaroid. Intensity of light emerging from the second polaroid:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{8}I\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{4}I\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{3}{8}I\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{3}{4}I\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "The first polaroid passes \\(\\dfrac{I}{2}\\). By Malus' law the second passes \\(\\dfrac{I}{2}\\cos^2 30^\\circ = \\dfrac{I}{2} \\times \\dfrac{3}{4} = \\dfrac{3}{8}I\\)."
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "If the magnitude of the magnetic field is \\(3 \\times 10^{-6}\\) T, then the magnitude of the electric field for a electromagnetic wave is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(600\\ \\mathrm{V\\,m^{-1}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(100\\ \\mathrm{V\\,m^{-1}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(900\\ \\mathrm{V\\,m^{-1}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(300\\ \\mathrm{V\\,m^{-1}}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(E = cB = 3 \\times 10^8 \\times 3 \\times 10^{-6} = 900\\ \\mathrm{V\\,m^{-1}}\\)."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Combination of Resistors",
+      "difficulty": "EASY",
+      "stem": "There is a current of 1.0 A in the circuit shown below. What is the resistance of P?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(3.5\\ \\Omega\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(1.5\\ \\Omega\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(4.5\\ \\Omega\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2.5\\ \\Omega\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "The 10 V cell drives 1.0 A through 3 Ω, 2.5 Ω and P in series, so the total resistance is \\(\\dfrac{10}{1.0} = 10\\ \\Omega\\). Then \\(P = 10 - 3 - 2.5 = 4.5\\ \\Omega\\).",
+      "figure": {
+        "page": 3,
+        "region": [
+          0.12,
+          0.403,
+          0.52,
+          0.536
+        ]
+      }
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "A carbon resistor of \\((47 \\pm 4.7)\\ \\mathrm{k\\Omega}\\) is to be marked with rings of different colours for its identification. The colour code sequence will be:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Violet - Yellow - Orange - Silver"
+        },
+        {
+          "label": "B",
+          "text": "Yellow - Green - Violet - Gold"
+        },
+        {
+          "label": "C",
+          "text": "Green - Orange - Violet - Gold"
+        },
+        {
+          "label": "D",
+          "text": "Yellow - Violet - Orange - Silver"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(47\\ \\mathrm{k\\Omega} = 47 \\times 10^3\\ \\Omega\\): first digit 4 is yellow, second digit 7 is violet, multiplier \\(10^3\\) is orange. The tolerance 4.7 kΩ is 10%, which is silver."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "In an hydrogen atom, the electron revolving in the second orbit, has angular momentum:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{4h}{\\pi}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(h\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{2h}{\\pi}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{h}{\\pi}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "Bohr's quantisation: \\(L = \\dfrac{nh}{2\\pi}\\). For \\(n = 2\\), \\(L = \\dfrac{2h}{2\\pi} = \\dfrac{h}{\\pi}\\)."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "EASY",
+      "stem": "In Young's double-slit experiment, the slit separation is doubled. To maintain the same fringe spacing on the screen, the screen-to-slit distance D must be changed to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{2}D\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2D\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{D}{\\sqrt{2}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{D}{2}\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "Fringe width \\(\\beta = \\dfrac{\\lambda D}{d}\\). If d becomes 2d, β stays the same only if D also becomes 2D."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "MODERATE",
+      "stem": "A parallel plate capacitor stores a charge Q at a voltage V. Suppose the area of the parallel plate capacitor and distance between the plates are each doubled then which is the quantity that will change?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Voltage"
+        },
+        {
+          "label": "B",
+          "text": "Capacitance"
+        },
+        {
+          "label": "C",
+          "text": "Energy density"
+        },
+        {
+          "label": "D",
+          "text": "Charge"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(C = \\dfrac{\\varepsilon_0 A}{d}\\) is unchanged when A and d are both doubled, so Q and V are unchanged too. The field \\(E = \\dfrac{V}{d}\\) halves, so the energy density \\(u = \\dfrac{1}{2}\\varepsilon_0 E^2\\) falls to a quarter. Energy density changes."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "MODERATE",
+      "stem": "An electromagnetic wave is propagating in a medium with velocity \\(\\vec{v} = v\\hat{i}\\). The instantaneous oscillating electric field of this electromagnetic wave is along +Y axis, then the direction of oscillating magnetic field of the electromagnetic wave will be along:",
+      "options": [
+        {
+          "label": "A",
+          "text": "+Z direction"
+        },
+        {
+          "label": "B",
+          "text": "−Y direction"
+        },
+        {
+          "label": "C",
+          "text": "−Z direction"
+        },
+        {
+          "label": "D",
+          "text": "−X direction"
+        }
+      ],
+      "answer": "A",
+      "solution": "The wave travels along \\(\\vec{E} \\times \\vec{B}\\). With \\(\\vec{E}\\) along \\(\\hat{j}\\) and propagation along \\(\\hat{i}\\): \\(\\hat{j} \\times \\hat{k} = \\hat{i}\\), so \\(\\vec{B}\\) is along +Z."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "MODERATE",
+      "stem": "For light incident from air on a slab of refractive index 2, the maximum possible angle of refraction is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "60°"
+        },
+        {
+          "label": "B",
+          "text": "30°"
+        },
+        {
+          "label": "C",
+          "text": "90°"
+        },
+        {
+          "label": "D",
+          "text": "45°"
+        }
+      ],
+      "answer": "B",
+      "solution": "The largest angle of incidence is 90°. Then \\(\\sin r = \\dfrac{\\sin 90^\\circ}{2} = \\dfrac{1}{2}\\), so \\(r = 30^\\circ\\)."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Special Purpose p-n Junction Diodes",
+      "difficulty": "EASY",
+      "stem": "The Zener diode is primarily used as:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Oscillator"
+        },
+        {
+          "label": "B",
+          "text": "Rectifier"
+        },
+        {
+          "label": "C",
+          "text": "Voltage regulator"
+        },
+        {
+          "label": "D",
+          "text": "Amplifier"
+        }
+      ],
+      "answer": "C",
+      "solution": "In reverse breakdown the voltage across a Zener diode stays almost constant over a wide range of current, so it is used as a voltage regulator."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "The flux linked with a coil at any instant t is given by \\(\\Phi_B = 15t^2 - 50t + 250\\). The induced emf at t = 3 s is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "−40 V"
+        },
+        {
+          "label": "B",
+          "text": "−190 V"
+        },
+        {
+          "label": "C",
+          "text": "40 V"
+        },
+        {
+          "label": "D",
+          "text": "−10 V"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(\\varepsilon = -\\dfrac{d\\Phi_B}{dt} = -(30t - 50)\\). At \\(t = 3\\) s, \\(\\varepsilon = -(90 - 50) = -40\\) V."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetic Properties of Materials",
+      "difficulty": "EASY",
+      "stem": "An example of Diamagnetic material is ______.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Nickel"
+        },
+        {
+          "label": "B",
+          "text": "Water"
+        },
+        {
+          "label": "C",
+          "text": "Aluminium"
+        },
+        {
+          "label": "D",
+          "text": "Iron"
+        }
+      ],
+      "answer": "B",
+      "solution": "Water is diamagnetic (weakly repelled by a magnet). Nickel and iron are ferromagnetic; aluminium is paramagnetic."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Classification of Metals, Conductors and Semiconductors",
+      "difficulty": "EASY",
+      "stem": "What is value of Forbidden Energy gap for silicon at room temperature?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.3 eV"
+        },
+        {
+          "label": "B",
+          "text": "0.7 eV"
+        },
+        {
+          "label": "C",
+          "text": "0.9 eV"
+        },
+        {
+          "label": "D",
+          "text": "1.1 eV"
+        }
+      ],
+      "answer": "D",
+      "solution": "The forbidden energy gap of silicon at room temperature is about 1.1 eV (germanium about 0.7 eV). The 0.7 V figure for silicon is the barrier potential of a p-n junction, not the band gap."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Recent Developments in Physics",
+      "subtopic": "Robotics",
+      "difficulty": "EASY",
+      "stem": "The alloys used for muscle wires in Robots are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Gold silver alloys"
+        },
+        {
+          "label": "B",
+          "text": "Shape memory alloys"
+        },
+        {
+          "label": "C",
+          "text": "Two dimensional alloys"
+        },
+        {
+          "label": "D",
+          "text": "Gold copper alloys"
+        }
+      ],
+      "answer": "B",
+      "solution": "Muscle wires are made of shape memory alloys such as nitinol (nickel-titanium), which contract when heated by a current and return to shape on cooling."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Field and Field Lines",
+      "difficulty": "EASY",
+      "stem": "Define 'electric field'.",
+      "solution": "The electric field at a point is the force experienced by a unit positive test charge placed at that point: \\(\\vec{E} = \\dfrac{\\vec{F}}{q_0}\\). It is a vector; its SI unit is \\(\\mathrm{N\\,C^{-1}}\\) (or \\(\\mathrm{V\\,m^{-1}}\\))."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "EASY",
+      "stem": "How will you define Q-factor?",
+      "solution": "The Q-factor (quality factor) of a series RLC circuit is the ratio of the voltage across L (or C) at resonance to the applied voltage: \\(Q = \\dfrac{V_L}{V} = \\dfrac{\\omega_r L}{R} = \\dfrac{1}{R}\\sqrt{\\dfrac{L}{C}}\\). It measures the sharpness of resonance: a higher Q gives a sharper peak."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Ampere's Circuital Law and the Solenoid",
+      "difficulty": "EASY",
+      "stem": "State Ampere's Circuital Law.",
+      "solution": "The line integral of the magnetic field around any closed loop is \\(\\mu_0\\) times the net current enclosed by the loop: \\(\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}\\)."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "Explain the reason for the glittering of diamond.",
+      "solution": "Diamond has a high refractive index (about 2.42), so its critical angle is small (about 24.4°). The diamond is cut with many facets so that light entering it falls on the inner faces at angles greater than the critical angle and is totally internally reflected again and again. The light finally leaves through only a few faces, so the diamond sparkles."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "EASY",
+      "stem": "The ratio of intensities of two waves in an interference pattern is 36 : 1. What is the ratio of the amplitudes of the two interfering waves?",
+      "solution": "Intensity is proportional to the square of the amplitude: \\(\\dfrac{a_1}{a_2} = \\sqrt{\\dfrac{I_1}{I_2}} = \\sqrt{\\dfrac{36}{1}} = 6\\). The amplitudes are in the ratio 6 : 1."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Electron Emission",
+      "difficulty": "EASY",
+      "stem": "Define work function of a metal. Give its unit.",
+      "solution": "The work function \\(\\phi_0\\) of a metal is the minimum energy needed to remove an electron from its surface. Its unit is the joule; it is usually given in electron volts (eV)."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "What is meant by activity or decay rate? Give its unit.",
+      "solution": "Activity (decay rate) R is the number of nuclei decaying per second in a radioactive sample: \\(R = \\left|\\dfrac{dN}{dt}\\right| = \\lambda N\\). SI unit: becquerel (1 Bq = 1 decay per second). Another unit is the curie: \\(1\\ \\mathrm{Ci} = 3.7 \\times 10^{10}\\) Bq."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Application of Junction Diode as a Rectifier",
+      "difficulty": "EASY",
+      "stem": "Draw the circuit diagram of a full wave rectifier.",
+      "solution": "(Circuit: a centre-tapped transformer; its ends A and B go to the anodes of diodes D1 and D2, whose cathodes are joined and connected through the load resistor R_L to the centre tap C.)\nIn the positive half cycle D1 conducts and D2 is reverse biased; in the negative half cycle D2 conducts. Current flows through R_L in the same direction in both halves, so the output is a full-wave rectified (pulsating dc) voltage."
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Temperature Dependence of Resistivity",
+      "difficulty": "EASY",
+      "stem": "If the resistance of coil is \\(3\\ \\Omega\\) at 20°C and \\(\\alpha = 0.004/^\\circ\\mathrm{C}\\) then, determine its resistance at 100°C.",
+      "solution": "\\(R_T = R_0[1 + \\alpha(T - T_0)] = 3[1 + 0.004 \\times (100 - 20)] = 3 \\times 1.32 = 3.96\\ \\Omega\\)."
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+      "difficulty": "MODERATE",
+      "stem": "Derive an expression for electrostatic potential due to a point charge.",
+      "solution": "Let a point charge +q sit at the origin and P be a point at distance r. The potential at P is the work done in bringing a unit positive charge from infinity to P against the field.\n1. The field at distance x is \\(\\vec{E} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{x^2}\\hat{x}\\), directed away from q.\n2. \\(V = -\\displaystyle\\int_\\infty^r \\vec{E}\\cdot d\\vec{x} = -\\int_\\infty^r \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{x^2}\\,dx\\)\n3. \\(V = -\\dfrac{q}{4\\pi\\varepsilon_0}\\left[-\\dfrac{1}{x}\\right]_\\infty^r = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r}\\)\nV is positive for a positive charge and negative for a negative one, and it falls off as 1/r."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "EASY",
+      "stem": "State Kirchhoff's First and Second Rules.",
+      "solution": "1. First rule (current rule, junction rule): the algebraic sum of the currents meeting at any junction is zero, \\(\\sum I = 0\\); currents entering are taken positive and leaving negative. It follows from conservation of charge.\n2. Second rule (voltage rule, loop rule): in any closed loop of a circuit, the algebraic sum of the products of current and resistance equals the algebraic sum of the emfs in the loop, \\(\\sum IR = \\sum \\varepsilon\\). It follows from conservation of energy."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "MODERATE",
+      "stem": "Explain the conversion of galvanometer into an ammeter.",
+      "solution": "A galvanometer is converted into an ammeter by connecting a low resistance S (a shunt) in parallel with it.\n1. Let G be the galvanometer resistance, \\(I_g\\) its full-scale current and I the range wanted.\n2. The shunt carries \\(I - I_g\\). The voltage across G and S is equal: \\(I_g G = (I - I_g)S\\).\n3. So \\(S = \\dfrac{I_g}{I - I_g}G\\).\nThe effective resistance \\(\\dfrac{GS}{G+S}\\) is very small, so the ammeter, connected in series, barely changes the current it measures. An ideal ammeter has zero resistance."
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Motional Electromotive Force",
+      "difficulty": "MODERATE",
+      "stem": "How will you induce an emf by changing the area enclosed by the coil?",
+      "solution": "Take a conducting rod PQ of length l sliding with velocity v on two parallel rails joined at one end, in a uniform magnetic field B perpendicular to the plane of the rails.\n1. When the rod is at distance x from the closed end, the enclosed area is lx and the flux is \\(\\Phi_B = Blx\\).\n2. As the rod moves, x changes, so the area and the flux change: \\(\\dfrac{d\\Phi_B}{dt} = Bl\\dfrac{dx}{dt} = Blv\\).\n3. By Faraday's law the induced emf is \\(\\varepsilon = Blv\\) (in magnitude); its direction follows Lenz's law.\nSo an emf is induced by changing the area enclosed by the circuit."
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Atomic Spectra",
+      "difficulty": "MODERATE",
+      "stem": "What are Fraunhofer lines? How are they useful in the identification of elements present in the Sun?",
+      "solution": "Fraunhofer lines are the dark lines seen in the otherwise continuous spectrum of the Sun.\n1. The hot core of the Sun (photosphere) emits a continuous spectrum.\n2. This light passes through the cooler gases of the Sun's outer layer (chromosphere), whose elements absorb exactly the wavelengths they would emit. These wavelengths appear as dark lines: an absorption spectrum.\n3. Comparing the wavelengths of the dark lines with the emission lines of elements studied in the laboratory identifies the elements present in the Sun's atmosphere, e.g., hydrogen and helium (helium was first discovered this way)."
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "MODERATE",
+      "stem": "The given circuit has two ideal diodes connected as shown in figure below. Calculate the current flowing through the resistance \\(R_1\\).",
+      "figure": {
+        "page": 9,
+        "region": [
+          0.12,
+          0.24,
+          0.62,
+          0.41
+        ]
+      },
+      "solution": "The positive terminal of the 10 V cell connects through \\(R_1\\) to the junction above the two diodes.\n1. D1 points with its cathode toward the junction, so it is reverse biased and its branch (\\(R_2\\)) carries no current.\n2. D2 has its anode at the junction, so it is forward biased and acts as a closed switch (ideal diode).\n3. The current flows through \\(R_1\\) and \\(R_3\\) in series: \\(I = \\dfrac{10}{R_1 + R_3} = \\dfrac{10}{2 + 2} = 2.5\\) A.\nThe current through \\(R_1\\) is 2.5 A."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "What is optical path? Write down the equation for optical path and mention what each term represents.",
+      "solution": "The optical path of a medium is the distance light would travel in vacuum in the same time it takes to travel a distance d in the medium.\n1. In time t light covers d = vt in the medium and ct in vacuum, so the optical path is \\(d' = ct = \\dfrac{c}{v}d = nd\\).\n2. Here d is the actual distance travelled in the medium, n its refractive index, c the speed of light in vacuum and v in the medium.\nSince n > 1, the optical path is always longer than the geometric path."
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect and its Experimental Study",
+      "difficulty": "EASY",
+      "stem": "Write any three Laws of Photoelectric Effect.",
+      "solution": "1. For a given metal and frequency, the photoelectric current (number of photoelectrons emitted per second) is directly proportional to the intensity of the incident light.\n2. For a given metal there is a minimum frequency, the threshold frequency, below which no electrons are emitted however intense the light.\n3. Above the threshold, the maximum kinetic energy of the photoelectrons is proportional to the frequency of the light and does not depend on its intensity.\n4. Emission is instantaneous: there is no time lag between the light falling and the electrons leaving."
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Nuclear Energy",
+      "difficulty": "MODERATE",
+      "stem": "Calculate the amount of energy released in joules when 1 kg of \\(^{235}_{92}\\mathrm{U}\\) undergoes fission reaction.",
+      "solution": "Each fission of \\(^{235}\\mathrm{U}\\) releases about 200 MeV.\n1. Number of nuclei in 1 kg: \\(N = \\dfrac{1000}{235} \\times 6.023 \\times 10^{23} = 2.563 \\times 10^{24}\\).\n2. Energy: \\(E = 2.563 \\times 10^{24} \\times 200\\ \\mathrm{MeV} = 5.126 \\times 10^{26}\\ \\mathrm{MeV}\\).\n3. In joules: \\(E = 5.126 \\times 10^{26} \\times 1.602 \\times 10^{-13} \\approx 8.2 \\times 10^{13}\\) J."
+    },
+    {
+      "ref": "Q34a",
+      "questionNumber": "34 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "MODERATE",
+      "stem": "(i) State Coulomb's Law in electrostatics.\n(ii) State the differences between Coulomb force and Gravitational force.",
+      "solution": "(i) The force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of the distance between them, and acts along the line joining them: \\(\\vec{F} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1 q_2}{r^2}\\hat{r}\\), with \\(\\dfrac{1}{4\\pi\\varepsilon_0} = 9 \\times 10^9\\ \\mathrm{N\\,m^2\\,C^{-2}}\\).\n(ii)\n\n| Coulomb force | Gravitational force |\n|---|---|\n| Acts between charges. | Acts between masses. |\n| Can be attractive or repulsive. | Always attractive. |\n| Very strong: k is about \\(9 \\times 10^9\\). | Very weak: G is about \\(6.67 \\times 10^{-11}\\). |\n| Depends on the medium between the charges. | Does not depend on the medium. |\n| Charges can be moving or at rest (the electrostatic form holds for charges at rest). | Acts the same way whatever the motion of the masses. |"
+    },
+    {
+      "ref": "Q34b",
+      "questionNumber": "34 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Speed of Light",
+      "difficulty": "MODERATE",
+      "stem": "Describe the Fizeau's method to determine the speed of light.",
+      "alternativeTo": "Q34a",
+      "solution": "(Diagram: light source, inclined glass plate, toothed wheel, distant mirror M, observer.)\n1. Light from a source is reflected by a glass plate inclined at 45° and passes through a gap between two teeth at the rim of a toothed wheel.\n2. It travels to a mirror M at a distance d (about 8.6 km) and is reflected back along the same path.\n3. The wheel is rotated and its speed is slowly increased. At a certain angular speed ω, the light that went through one gap returns to find the next tooth in its place and is blocked; the observer sees no light.\n4. If the wheel has N teeth (and N gaps), the angle turned in this time is \\(\\theta = \\dfrac{2\\pi}{2N} = \\dfrac{\\pi}{N}\\), and the time taken is \\(t = \\dfrac{\\theta}{\\omega} = \\dfrac{\\pi}{N\\omega}\\).\n5. The light covers 2d in this time: \\(v = \\dfrac{2d}{t} = \\dfrac{2dN\\omega}{\\pi}\\).\nFizeau found a value of about \\(2.99792 \\times 10^8\\ \\mathrm{m\\,s^{-1}}\\) for the speed of light in air."
+    },
+    {
+      "ref": "Q35a",
+      "questionNumber": "35 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "HARD",
+      "stem": "Discuss the working of Cyclotron in detail.",
+      "solution": "A cyclotron accelerates charged particles (protons, deuterons, alpha particles) to high energies.\nConstruction: two hollow D-shaped metal chambers (dees) D1 and D2 with a small gap between them, placed in a strong uniform magnetic field B perpendicular to their plane, in an evacuated chamber. A high-frequency alternating voltage is applied across the dees; the ion source sits at the centre.\nWorking:\n1. A positive ion released at the centre is accelerated across the gap toward the negative dee.\n2. Inside a dee there is no electric field; the magnetic force makes it move in a semicircle of radius \\(r = \\dfrac{mv}{qB}\\).\n3. By the time it returns to the gap, the voltage has reversed, so it is accelerated again and enters the other dee with greater speed and a larger radius.\n4. The time for a semicircle, \\(t = \\dfrac{\\pi m}{qB}\\), does not depend on speed or radius, so the ion stays in step with the oscillator. Resonance condition: \\(f = \\dfrac{qB}{2\\pi m}\\) (cyclotron frequency).\n5. The ion spirals outward and is taken out by a deflecting plate at the rim. Its final kinetic energy is \\(KE = \\dfrac{q^2B^2R^2}{2m}\\), R being the radius of the dees.\nLimitations: it cannot accelerate electrons or neutral particles, and at very high speeds the relativistic increase of mass puts the ion out of step."
+    },
+    {
+      "ref": "Q35b",
+      "questionNumber": "35 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "HARD",
+      "stem": "Discuss the diffraction at single slit and obtain the condition for nth minimum.",
+      "alternativeTo": "Q35a",
+      "solution": "Let plane light of wavelength λ fall normally on a single slit AB of width a; the diffracted light is focused on a screen.\n1. Central maximum: at the centre of the screen all the waves from the slit arrive in phase, so it is bright.\n2. Consider a point P at angle θ. The path difference between the waves from the two edges A and B is \\(a\\sin\\theta\\).\n3. First minimum: divide the slit into two halves. If \\(a\\sin\\theta = \\lambda\\), each point in the upper half has a partner in the lower half with path difference \\(\\dfrac{\\lambda}{2}\\); the pairs cancel and P is dark.\n4. Second minimum: divide the slit into four parts; adjacent parts cancel when \\(a\\sin\\theta = 2\\lambda\\).\n5. In general, dividing the slit into 2n parts, the nth minimum occurs when \\(a\\sin\\theta = n\\lambda\\), n = 1, 2, 3, ...\n6. Secondary maxima lie roughly midway, at \\(a\\sin\\theta = \\left(n + \\dfrac{1}{2}\\right)\\lambda\\), with intensity falling off rapidly.\nThe condition for the nth minimum is \\(a\\sin\\theta = n\\lambda\\)."
+    },
+    {
+      "ref": "Q36a",
+      "questionNumber": "36 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "HARD",
+      "stem": "Derive an expression for phase angle between the applied voltage and current in a series RLC circuit.",
+      "solution": "Let an alternating voltage \\(v = V_m\\sin\\omega t\\) be applied to R, L and C in series, carrying current \\(i = I_m\\sin\\omega t\\) (same in all).\n1. The voltage across R, \\(V_R = I_m R\\), is in phase with the current.\n2. The voltage across L, \\(V_L = I_m X_L\\), leads the current by 90°.\n3. The voltage across C, \\(V_C = I_m X_C\\), lags the current by 90°.\n4. In the phasor diagram (\\(V_L > V_C\\)), \\(V_L\\) and \\(V_C\\) are opposite, so their resultant is \\(V_L - V_C\\), at right angles to \\(V_R\\).\n5. The applied voltage is the resultant: \\(V_m = \\sqrt{V_R^2 + (V_L - V_C)^2} = I_m\\sqrt{R^2 + (X_L - X_C)^2} = I_m Z\\), where Z is the impedance.\n6. The phase angle φ between the voltage and the current: \\(\\tan\\varphi = \\dfrac{V_L - V_C}{V_R} = \\dfrac{X_L - X_C}{R}\\), so \\(\\varphi = \\tan^{-1}\\left(\\dfrac{X_L - X_C}{R}\\right)\\).\nIf \\(X_L > X_C\\), the voltage leads the current (inductive); if \\(X_L < X_C\\), it lags (capacitive); if \\(X_L = X_C\\), φ = 0 and the circuit is at resonance."
+    },
+    {
+      "ref": "Q36b",
+      "questionNumber": "36 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "HARD",
+      "stem": "Describe Davisson-Germer experiment which demonstrated the wave nature of the electrons.",
+      "alternativeTo": "Q36a",
+      "solution": "(Diagram: electron gun, filament, anode, nickel crystal, movable Faraday cylinder detector, all in an evacuated chamber.)\n1. Electrons from a heated filament are accelerated through a potential difference V and form a fine beam.\n2. The beam falls normally on a single nickel crystal; the atoms of the crystal act as a diffraction grating.\n3. The electrons scattered by the crystal are collected by a detector that can be rotated about the crystal, and the intensity is recorded at different angles θ.\n4. At V = 54 V a sharp peak in intensity appeared at θ = 50°. A peak at a particular angle can only be explained as constructive interference of waves, so electrons behave like waves.\n5. From the crystal spacing the measured wavelength was 1.65 Å. De Broglie's formula gives \\(\\lambda = \\dfrac{12.27}{\\sqrt{V}}\\ \\text{Å} = \\dfrac{12.27}{\\sqrt{54}} = 1.67\\) Å.\nThe close agreement confirmed the wave nature of electrons and de Broglie's hypothesis."
+    },
+    {
+      "ref": "Q37a",
+      "questionNumber": "37 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "HARD",
+      "stem": "Describe the microscopic model of current and obtain microscopic form of Ohm's Law.",
+      "solution": "1. A conductor has free electrons moving randomly; their average velocity is zero, so there is no net current.\n2. When a field E is applied, each electron feels a force \\(-eE\\) and acceleration \\(a = -\\dfrac{eE}{m}\\). Between collisions with the ions it gains velocity; the average time between collisions is τ.\n3. The drift velocity is \\(v_d = a\\tau = -\\dfrac{e\\tau}{m}E\\); its magnitude is \\(v_d = \\dfrac{e\\tau E}{m}\\).\n4. Current: in time dt the electrons in a length \\(v_d\\,dt\\) of a conductor of cross-section A cross a section. With n electrons per unit volume, the charge is \\(dQ = neAv_d\\,dt\\), so \\(I = neAv_d\\).\n5. Current density: \\(J = \\dfrac{I}{A} = nev_d = ne\\dfrac{e\\tau}{m}E = \\dfrac{ne^2\\tau}{m}E\\).\n6. Writing \\(\\sigma = \\dfrac{ne^2\\tau}{m}\\) (the conductivity), \\(\\vec{J} = \\sigma\\vec{E}\\).\nThis is the microscopic form of Ohm's law."
+    },
+    {
+      "ref": "Q37b",
+      "questionNumber": "37 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "HARD",
+      "stem": "Derive an expression for Radius and Velocity of an electron in the nth orbit using Bohr atom model.",
+      "alternativeTo": "Q37a",
+      "solution": "Take a hydrogen-like atom of nuclear charge Ze, with an electron of mass m moving in a circular orbit of radius \\(r_n\\) with speed \\(v_n\\).\n1. The Coulomb force provides the centripetal force: \\(\\dfrac{mv_n^2}{r_n} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{Ze^2}{r_n^2}\\).\n2. Bohr's quantisation: \\(mv_n r_n = \\dfrac{nh}{2\\pi}\\), so \\(v_n = \\dfrac{nh}{2\\pi m r_n}\\).\n3. Substituting: \\(m\\dfrac{n^2h^2}{4\\pi^2 m^2 r_n^2} = \\dfrac{Ze^2}{4\\pi\\varepsilon_0 r_n}\\), which gives \\(r_n = \\dfrac{\\varepsilon_0 h^2}{\\pi m e^2}\\dfrac{n^2}{Z}\\).\n4. For hydrogen (Z = 1), \\(r_n = 0.529\\,n^2\\) Å; the first orbit radius 0.529 Å is the Bohr radius. So \\(r_n \\propto n^2\\).\n5. Velocity: \\(v_n = \\dfrac{nh}{2\\pi m r_n} = \\dfrac{nh}{2\\pi m}\\cdot\\dfrac{\\pi m e^2 Z}{\\varepsilon_0 h^2 n^2} = \\dfrac{Ze^2}{2\\varepsilon_0 h}\\dfrac{1}{n}\\).\n6. For hydrogen, \\(v_n = \\dfrac{2.18 \\times 10^6}{n}\\ \\mathrm{m\\,s^{-1}}\\), so \\(v_n \\propto \\dfrac{1}{n}\\)."
+    },
+    {
+      "ref": "Q38a",
+      "questionNumber": "38 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "MODERATE",
+      "stem": "(i) Write down the properties of electromagnetic waves.\n(ii) The relative magnetic permeability of the medium is 2.5 and the relative electrical permittivity of the medium is 2.25. Compute the refractive index of the medium.",
+      "solution": "(i)\n1. They are produced by accelerated charges and need no medium.\n2. They are transverse: \\(\\vec{E}\\) and \\(\\vec{B}\\) are perpendicular to each other and to the direction of propagation.\n3. In vacuum they travel at \\(c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^8\\ \\mathrm{m\\,s^{-1}}\\); in a medium at \\(v = \\dfrac{1}{\\sqrt{\\mu\\varepsilon}}\\).\n4. They are not deflected by electric or magnetic fields (they carry no charge).\n5. They carry energy and momentum and exert pressure; they show interference, diffraction and polarisation.\n6. \\(\\dfrac{E}{B} = c\\).\n(ii) \\(n = \\sqrt{\\mu_r\\varepsilon_r} = \\sqrt{2.5 \\times 2.25} = \\sqrt{5.625} \\approx 2.37\\)."
+    },
+    {
+      "ref": "Q38b",
+      "questionNumber": "38 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Junction Transistor",
+      "difficulty": "HARD",
+      "stem": "Describe the function of a transistor as an amplifier with the neat circuit diagram. Sketch the input and output waveforms.",
+      "alternativeTo": "Q38a",
+      "solution": "(Circuit: an NPN transistor in common emitter mode; base biased by \\(V_{BB}\\) through \\(R_B\\) with the ac input signal in series; collector connected to \\(V_{CC}\\) through the load \\(R_C\\); output taken across collector and emitter. Waveforms: a sine wave input and an amplified sine wave output, inverted.)\n1. The emitter-base junction is forward biased and the collector-base junction reverse biased, and the dc operating point is set in the active region.\n2. Output voltage: \\(V_{CE} = V_{CC} - I_C R_C\\).\n3. During the positive half cycle of the input, the forward bias rises, so \\(I_B\\) and \\(I_C = \\beta I_B\\) increase. The drop \\(I_C R_C\\) increases, so \\(V_{CE}\\) falls: the output goes negative.\n4. During the negative half cycle, \\(I_B\\) and \\(I_C\\) fall, the drop across \\(R_C\\) falls and \\(V_{CE}\\) rises: the output goes positive.\n5. Since a small change in base current causes a large change in collector current, the output voltage across \\(R_C\\) is much larger than the input: the signal is amplified.\nThe output is 180° out of phase with the input in a common emitter amplifier. Voltage gain \\(A_V = -\\beta\\dfrac{R_C}{r_i}\\)."
+    }
+  ]
+}

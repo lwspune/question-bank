@@ -1,0 +1,1043 @@
+{
+  "paper": "6612",
+  "year": 2023,
+  "subject": "maths",
+  "pages": 12,
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Rank of a Matrix",
+      "difficulty": "EASY",
+      "stem": "A square matrix A of order n has inverse if and only if:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\rho(A) > n\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\rho(A) = n\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\rho(A) \\neq n\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\rho(A) < n\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "A square matrix of order n is invertible exactly when \\(|A| \\neq 0\\), that is, when it has a non-zero minor of order n. So its rank is n. The rank can never exceed n."
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Distance of a Point from a Plane",
+      "difficulty": "EASY",
+      "stem": "Distance from the origin to the plane \\(3x - 6y + 2z + 7 = 0\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "0"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(d = \\dfrac{|3(0) - 6(0) + 2(0) + 7|}{\\sqrt{9 + 36 + 4}} = \\dfrac{7}{7} = 1\\)."
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "If \\(3\\cos^{-1}x = \\cos^{-1}(4x^3 - 3x)\\),",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(x \\in \\left(\\dfrac{1}{2}, 1\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(x \\in \\left[\\dfrac{1}{2}, 1\\right]\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(x \\in (-\\infty, 1]\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(x \\in \\left[\\dfrac{1}{2}, \\infty\\right)\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "Let \\(x = \\cos\\theta\\), \\(\\theta = \\cos^{-1}x \\in [0, \\pi]\\). Then \\(4x^3 - 3x = \\cos 3\\theta\\), and \\(\\cos^{-1}(\\cos 3\\theta) = 3\\theta\\) only when \\(3\\theta \\in [0, \\pi]\\), i.e. \\(\\theta \\in \\left[0, \\dfrac{\\pi}{3}\\right]\\).\nSo \\(x = \\cos\\theta \\in \\left[\\dfrac{1}{2}, 1\\right]\\)."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "EASY",
+      "stem": "The general solution of the differential equation \\(\\dfrac{dy}{dx} = \\dfrac{y}{x}\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(y = kx\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(xy = k\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\log y = kx\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(y = k\\log x\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(\\dfrac{dy}{y} = \\dfrac{dx}{x}\\), so \\(\\log y = \\log x + \\log k\\), giving \\(y = kx\\)."
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Conic Sections",
+      "subtopic": "Tangents and Normals to Conics",
+      "difficulty": "EASY",
+      "stem": "The number of normals that can be drawn from a point to the parabola \\(y^2 = 4ax\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "solution": "The normal at \\((at^2, 2at)\\) is \\(y + tx = 2at + at^3\\). For a given point \\((h, k)\\) this is a cubic in t, \\(at^3 + (2a - h)t - k = 0\\), so at most three normals can be drawn from a point to the parabola."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar and Vector Triple Products",
+      "difficulty": "EASY",
+      "stem": "If \\(\\vec{a}\\) and \\(\\vec{b}\\) are parallel vectors then \\([\\vec{a}, \\vec{c}, \\vec{b}]\\) is equal to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "−1"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\([\\vec{a}, \\vec{c}, \\vec{b}] = \\vec{c} \\cdot (\\vec{b} \\times \\vec{a})\\), and \\(\\vec{b} \\times \\vec{a} = \\vec{0}\\) for parallel vectors. So the value is 0."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Theory of Equations",
+      "subtopic": "Polynomial Equations and Their Roots",
+      "difficulty": "MODERATE",
+      "stem": "The number of real numbers in \\([0, 2\\pi]\\) satisfying \\(\\sin^4 x - 2\\sin^2 x + 1\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\infty\\)"
+        },
+        {
+          "label": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "B",
+      "solution": "**Note:** the paper omits \\(= 0\\); the question is \\(\\sin^4 x - 2\\sin^2 x + 1 = 0\\).\n\\(\\sin^4 x - 2\\sin^2 x + 1 = (\\sin^2 x - 1)^2 = \\cos^4 x = 0\\), so \\(\\cos x = 0\\), giving \\(x = \\dfrac{\\pi}{2}, \\dfrac{3\\pi}{2}\\) in \\([0, 2\\pi]\\). Two values."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Random Variables and their Probability Distributions",
+      "difficulty": "MODERATE",
+      "stem": "Suppose that X takes on one of the values 0, 1, 2. If for some constant k, \\(P(X = i) = kP(X = i - 1)\\) for \\(i = 1, 2\\) and \\(P(X = 0) = \\dfrac{1}{7}\\), then the value of k is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "4"
+        },
+        {
+          "label": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(P(X = 1) = \\dfrac{k}{7}\\), \\(P(X = 2) = \\dfrac{k^2}{7}\\). The probabilities add to 1: \\(\\dfrac{1 + k + k^2}{7} = 1\\), so \\(k^2 + k - 6 = 0\\), \\((k + 3)(k - 2) = 0\\). Since \\(k > 0\\), \\(k = 2\\)."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "MODERATE",
+      "stem": "The maximum value of the function \\(x^2e^{-2x}\\), \\(x > 0\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{e^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{e}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{4}{e^4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{1}{2e}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(f'(x) = 2xe^{-2x} - 2x^2e^{-2x} = 2xe^{-2x}(1 - x) = 0\\) gives \\(x = 1\\) for \\(x > 0\\). \\(f'\\) changes from positive to negative there, so the maximum is \\(f(1) = e^{-2} = \\dfrac{1}{e^2}\\)."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Binary Operations",
+      "difficulty": "EASY",
+      "stem": "The operation \\(*\\) defined by \\(a * b = \\dfrac{ab}{7}\\) is not a binary operation on:",
+      "options": [
+        {
+          "label": "A",
+          "text": "R"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathbb{Q}^+\\)"
+        },
+        {
+          "label": "C",
+          "text": "C"
+        },
+        {
+          "label": "D",
+          "text": "Z"
+        }
+      ],
+      "answer": "D",
+      "solution": "For integers, \\(\\dfrac{ab}{7}\\) need not be an integer: \\(1 * 1 = \\dfrac{1}{7} \\notin \\mathbb{Z}\\). So \\(*\\) is not closed on Z. It is closed on R, \\(\\mathbb{Q}^+\\) and C."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Bounded by a Curve and a Line",
+      "difficulty": "MODERATE",
+      "stem": "The area between \\(y^2 = 4x\\) and its latus rectum is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{8}{3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{2}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{5}{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{4}{3}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "Here \\(a = 1\\), so the latus rectum is the line \\(x = 1\\). By symmetry about the x-axis,\nArea \\(= 2\\displaystyle\\int_0^1 2\\sqrt{x}\\,dx = 4\\left[\\dfrac{2}{3}x^{3/2}\\right]_0^1 = \\dfrac{8}{3}\\)."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Tangents and Normals",
+      "difficulty": "MODERATE",
+      "stem": "Angle between the curves \\(y^2 = x\\) and \\(x^2 = y\\) at the origin is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\pi}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\tan^{-1}\\left(\\dfrac{3}{4}\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\pi}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\tan^{-1}\\left(\\dfrac{4}{3}\\right)\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "At the origin the tangent to \\(x^2 = y\\) is the x-axis (\\(y' = 2x = 0\\)), and the tangent to \\(y^2 = x\\) is the y-axis (\\(x' = 2y = 0\\)). The tangents are perpendicular, so the angle is \\(\\dfrac{\\pi}{2}\\)."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "MODERATE",
+      "stem": "\\(|\\operatorname{adj}(\\operatorname{adj}A)| = |A|^{16}\\), then the order of the square matrix A is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "3"
+        },
+        {
+          "label": "C",
+          "text": "5"
+        },
+        {
+          "label": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "C",
+      "solution": "For a square matrix of order n, \\(|\\operatorname{adj}(\\operatorname{adj}A)| = |A|^{(n-1)^2}\\). So \\((n - 1)^2 = 16\\), \\(n - 1 = 4\\), \\(n = 5\\)."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Complex Numbers",
+      "subtopic": "De Moivre's Theorem and Roots",
+      "difficulty": "MODERATE",
+      "stem": "The value of \\(\\left(\\dfrac{1 + i}{\\sqrt{2}}\\right)^8 + \\left(\\dfrac{1 - i}{\\sqrt{2}}\\right)^8\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "8"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(\\dfrac{1 + i}{\\sqrt{2}} = \\cos\\dfrac{\\pi}{4} + i\\sin\\dfrac{\\pi}{4}\\), so its 8th power is \\(\\cos 2\\pi + i\\sin 2\\pi = 1\\). Likewise \\(\\left(\\dfrac{1 - i}{\\sqrt{2}}\\right)^8 = \\cos 2\\pi - i\\sin 2\\pi = 1\\). The sum is 2."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Complex Numbers",
+      "subtopic": "Conjugate and Modulus",
+      "difficulty": "EASY",
+      "stem": "If \\(|z| = 1\\), then the value of \\(\\dfrac{1 + z}{1 + \\bar{z}}\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{z}\\)"
+        },
+        {
+          "label": "B",
+          "text": "z"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\bar{z}\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(|z| = 1\\) gives \\(z\\bar{z} = 1\\), so \\(\\bar{z} = \\dfrac{1}{z}\\). Then \\(\\dfrac{1 + z}{1 + \\frac{1}{z}} = \\dfrac{z(1 + z)}{z + 1} = z\\)."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Tangents and Normals",
+      "difficulty": "MODERATE",
+      "stem": "The abscissa of the point on the curve \\(f(x) = \\sqrt{8 - 2x}\\) at which the slope of the tangent is \\(-0.25\\)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "−2"
+        },
+        {
+          "label": "B",
+          "text": "−8"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "−4"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(f'(x) = \\dfrac{-2}{2\\sqrt{8 - 2x}} = \\dfrac{-1}{\\sqrt{8 - 2x}} = -\\dfrac{1}{4}\\), so \\(\\sqrt{8 - 2x} = 4\\), \\(8 - 2x = 16\\), \\(x = -4\\)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "The value of \\(\\displaystyle\\int_0^{\\pi/3} \\tan x\\,dx\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(-\\log 2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\log 2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(-\\log 3\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\log 3\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(\\displaystyle\\int_0^{\\pi/3} \\tan x\\,dx = [\\log \\sec x]_0^{\\pi/3} = \\log 2 - \\log 1 = \\log 2\\)."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Theory of Equations",
+      "subtopic": "Nature of Roots",
+      "difficulty": "MODERATE",
+      "stem": "The number of positive zeros of the polynomial \\(\\displaystyle\\sum_{r=0}^{n} {}^nC_r(-1)^r x^r\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(< n\\)"
+        },
+        {
+          "label": "B",
+          "text": "0"
+        },
+        {
+          "label": "C",
+          "text": "r"
+        },
+        {
+          "label": "D",
+          "text": "n"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(\\displaystyle\\sum_{r=0}^{n} {}^nC_r(-1)^r x^r = (1 - x)^n\\). Its zeros are \\(x = 1\\), repeated n times, all positive. (By Descartes' rule its coefficients change sign n times, which agrees.) So it has n positive zeros."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "The Principal value of \\(\\sin^{-1}\\left(\\dfrac{-1}{2}\\right)\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{-\\pi}{6}\\)"
+        },
+        {
+          "label": "B",
+          "text": "0"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{-\\pi}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\pi}{2}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "The principal branch of \\(\\sin^{-1}\\) is \\(\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]\\), and \\(\\sin\\left(-\\dfrac{\\pi}{6}\\right) = -\\dfrac{1}{2}\\). So the principal value is \\(-\\dfrac{\\pi}{6}\\)."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "MODERATE",
+      "stem": "Area of the greatest rectangle inscribed in the ellipse \\(\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{ab}\\)"
+        },
+        {
+          "label": "B",
+          "text": "2ab"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{a}{b}\\)"
+        },
+        {
+          "label": "D",
+          "text": "ab"
+        }
+      ],
+      "answer": "B",
+      "solution": "Take the vertex \\((a\\cos\\theta, b\\sin\\theta)\\) in the first quadrant. The rectangle has area \\(A = 4ab\\sin\\theta\\cos\\theta = 2ab\\sin 2\\theta\\), largest when \\(\\theta = \\dfrac{\\pi}{4}\\). The maximum area is 2ab."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Complex Numbers",
+      "subtopic": "Conjugate and Modulus",
+      "difficulty": "MODERATE",
+      "stem": "If \\(|z| = 2\\), show that \\(3 \\le |z + 3 + 4i| \\le 7\\)",
+      "solution": "\\(|3 + 4i| = 5\\). By the triangle inequality,\n\\(|z + 3 + 4i| \\le |z| + |3 + 4i| = 2 + 5 = 7\\), and\n\\(|z + 3 + 4i| \\ge \\big||3 + 4i| - |z|\\big| = |5 - 2| = 3\\).\nSo \\(3 \\le |z + 3 + 4i| \\le 7\\)."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Theory of Equations",
+      "subtopic": "Relation Between Roots and Coefficients",
+      "difficulty": "MODERATE",
+      "stem": "If p and q are the roots of the equation \\(lx^2 + nx + n = 0\\), show that \\(\\sqrt{\\dfrac{p}{q}} + \\sqrt{\\dfrac{q}{p}} + \\sqrt{\\dfrac{n}{l}} = 0\\)",
+      "solution": "\\(p + q = -\\dfrac{n}{l}\\) and \\(pq = \\dfrac{n}{l}\\).\n\\(\\sqrt{\\dfrac{p}{q}} + \\sqrt{\\dfrac{q}{p}} = \\dfrac{p + q}{\\sqrt{pq}} = \\dfrac{-\\frac{n}{l}}{\\sqrt{\\frac{n}{l}}} = -\\sqrt{\\dfrac{n}{l}}\\).\nSo \\(\\sqrt{\\dfrac{p}{q}} + \\sqrt{\\dfrac{q}{p}} + \\sqrt{\\dfrac{n}{l}} = 0\\)."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Conic Sections",
+      "subtopic": "Circle",
+      "difficulty": "EASY",
+      "stem": "If \\(y = 4x + c\\) is a tangent to the circle \\(x^2 + y^2 = 9\\), find c.",
+      "solution": "The line \\(y = mx + c\\) touches \\(x^2 + y^2 = a^2\\) when \\(c^2 = a^2(1 + m^2)\\).\nHere \\(m = 4\\), \\(a^2 = 9\\): \\(c^2 = 9(1 + 16) = 153\\), so \\(c = \\pm\\sqrt{153} = \\pm 3\\sqrt{17}\\)."
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Differentials and Partial Derivatives",
+      "subtopic": "Linear Approximation and Differentials",
+      "difficulty": "EASY",
+      "stem": "If the radius of a sphere with radius 10 cm, has to decrease by 0.1 cm, approximately how much will its volume decrease?",
+      "solution": "\\(V = \\dfrac{4}{3}\\pi r^3\\), so \\(dV = 4\\pi r^2\\,dr\\).\nWith \\(r = 10\\) and \\(dr = -0.1\\): \\(dV = 4\\pi(100)(-0.1) = -40\\pi\\).\nThe volume decreases by about \\(40\\pi \\approx 125.7\\ \\mathrm{cm^3}\\)."
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "MODERATE",
+      "stem": "Evaluate: \\(\\displaystyle\\int_b^{\\infty} \\dfrac{1}{a^2 + x^2}\\,dx\\), \\(a > 0\\), \\(b \\in \\mathbb{R}\\)",
+      "solution": "\\(\\displaystyle\\int_b^{\\infty} \\dfrac{dx}{a^2 + x^2} = \\left[\\dfrac{1}{a}\\tan^{-1}\\dfrac{x}{a}\\right]_b^{\\infty} = \\dfrac{1}{a}\\left[\\dfrac{\\pi}{2} - \\tan^{-1}\\left(\\dfrac{b}{a}\\right)\\right]\\)."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane",
+      "difficulty": "MODERATE",
+      "stem": "Find the vector equation of a plane which is at a distance of 7 units from the origin having 3, −4, 5 as direction ratios of a normal to it.",
+      "solution": "\\(\\vec{n} = 3\\hat{i} - 4\\hat{j} + 5\\hat{k}\\), \\(|\\vec{n}| = \\sqrt{9 + 16 + 25} = 5\\sqrt{2}\\), so \\(\\hat{n} = \\dfrac{3\\hat{i} - 4\\hat{j} + 5\\hat{k}}{5\\sqrt{2}}\\).\nThe plane at distance p = 7 from the origin is \\(\\vec{r} \\cdot \\hat{n} = 7\\):\n\\(\\vec{r} \\cdot \\dfrac{3\\hat{i} - 4\\hat{j} + 5\\hat{k}}{5\\sqrt{2}} = 7\\), i.e. \\(\\vec{r} \\cdot (3\\hat{i} - 4\\hat{j} + 5\\hat{k}) = 35\\sqrt{2}\\)."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "Binary Operations",
+      "difficulty": "EASY",
+      "stem": "Let \\(A = \\begin{bmatrix} 0 & 1 \\\\ 1 & 1 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}\\) be any two Boolean matrices of the same type. Find \\(A \\vee B\\) and \\(A \\wedge B\\).",
+      "solution": "\\(\\vee\\) takes the larger entry (0 ∨ 1 = 1) and \\(\\wedge\\) the smaller (0 ∧ 1 = 0), entry by entry:\n\\(A \\vee B = \\begin{bmatrix} 0 \\vee 1 & 1 \\vee 1 \\\\ 1 \\vee 0 & 1 \\vee 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\)\n\\(A \\wedge B = \\begin{bmatrix} 0 \\wedge 1 & 1 \\wedge 1 \\\\ 1 \\wedge 0 & 1 \\wedge 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ 0 & 1 \\end{bmatrix}\\)"
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Transpose of a Matrix",
+      "difficulty": "EASY",
+      "stem": "Prove that \\(\\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}\\) is orthogonal.",
+      "solution": "Let \\(A = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}\\), so \\(A^T = \\begin{bmatrix} \\cos\\theta & \\sin\\theta \\\\ -\\sin\\theta & \\cos\\theta \\end{bmatrix}\\).\n\\(AA^T = \\begin{bmatrix} \\cos^2\\theta + \\sin^2\\theta & \\cos\\theta\\sin\\theta - \\sin\\theta\\cos\\theta \\\\ \\sin\\theta\\cos\\theta - \\cos\\theta\\sin\\theta & \\sin^2\\theta + \\cos^2\\theta \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = I\\).\nSimilarly \\(A^TA = I\\). So A is orthogonal."
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Tangents and Normals",
+      "difficulty": "EASY",
+      "stem": "Find the equation of tangent to the curve \\(y = x^2 + 3x - 2\\) at the point (1, 2).",
+      "solution": "\\(\\dfrac{dy}{dx} = 2x + 3\\), which is 5 at \\(x = 1\\).\nTangent: \\(y - 2 = 5(x - 1)\\), i.e. \\(5x - y - 3 = 0\\)."
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Complex Numbers",
+      "subtopic": "Polar and Euler Form",
+      "difficulty": "MODERATE",
+      "stem": "Express \\(e^{\\cos\\theta + i\\sin\\theta}\\) in \\(a + ib\\) form.",
+      "solution": "\\(e^{\\cos\\theta + i\\sin\\theta} = e^{\\cos\\theta} \\cdot e^{i\\sin\\theta} = e^{\\cos\\theta}\\left[\\cos(\\sin\\theta) + i\\sin(\\sin\\theta)\\right]\\).\nSo \\(a = e^{\\cos\\theta}\\cos(\\sin\\theta)\\) and \\(b = e^{\\cos\\theta}\\sin(\\sin\\theta)\\)."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Conic Sections",
+      "subtopic": "Parabola",
+      "difficulty": "MODERATE",
+      "stem": "Find the equation of the parabola with vertex (−1, −2), axis parallel to y-axis and passing through (3, 6).",
+      "solution": "A parabola with vertex (−1, −2) and axis parallel to the y-axis is \\((x + 1)^2 = 4a(y + 2)\\).\nIt passes through (3, 6): \\(16 = 4a(8)\\), so \\(4a = 2\\).\nThe equation is \\((x + 1)^2 = 2(y + 2)\\), i.e. \\(x^2 + 2x - 2y - 3 = 0\\)."
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Conic Sections",
+      "subtopic": "Real-Life Applications of Conics",
+      "difficulty": "MODERATE",
+      "stem": "The maximum and minimum distances of the Earth from the Sun respectively are \\(152 \\times 10^6\\) km and \\(94.5 \\times 10^6\\) km. The Sun is at one focus of the elliptical orbit. Find the distance from the Sun to the other focus.",
+      "solution": "For an ellipse with the Sun at a focus, the maximum distance is \\(a + c\\) and the minimum is \\(a - c\\).\n\\(a + c = 152 \\times 10^6\\), \\(a - c = 94.5 \\times 10^6\\). Subtracting, \\(2c = 57.5 \\times 10^6\\).\nThe distance between the foci, i.e. from the Sun to the other focus, is \\(2c = 57.5 \\times 10^6\\) km."
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "MODERATE",
+      "stem": "For what value of x, the inequality \\(\\dfrac{\\pi}{2} < \\cos^{-1}(3x - 1) < \\pi\\) holds?",
+      "solution": "\\(\\cos^{-1}\\) is decreasing on \\([-1, 1]\\), with \\(\\cos^{-1}0 = \\dfrac{\\pi}{2}\\) and \\(\\cos^{-1}(-1) = \\pi\\).\nSo \\(\\dfrac{\\pi}{2} < \\cos^{-1}(3x - 1) < \\pi\\) means \\(-1 < 3x - 1 < 0\\), i.e. \\(0 < 3x < 1\\).\nThe inequality holds for \\(0 < x < \\dfrac{1}{3}\\)."
+    },
+    {
+      "ref": "Q34",
+      "questionNumber": "34",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Direction Cosines and Direction Ratios",
+      "difficulty": "MODERATE",
+      "stem": "Find the angle made by the straight line \\(\\dfrac{x + 3}{2} = \\dfrac{y - 1}{2} = -z\\) with coordinate axes.",
+      "solution": "Write the line as \\(\\dfrac{x + 3}{2} = \\dfrac{y - 1}{2} = \\dfrac{z}{-1}\\). Its direction ratios are 2, 2, −1, and \\(\\sqrt{4 + 4 + 1} = 3\\).\nDirection cosines: \\(\\dfrac{2}{3}, \\dfrac{2}{3}, -\\dfrac{1}{3}\\).\nThe angles with the x, y and z axes are \\(\\cos^{-1}\\left(\\dfrac{2}{3}\\right)\\), \\(\\cos^{-1}\\left(\\dfrac{2}{3}\\right)\\) and \\(\\cos^{-1}\\left(-\\dfrac{1}{3}\\right)\\)."
+    },
+    {
+      "ref": "Q35",
+      "questionNumber": "35",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Differentials and Partial Derivatives",
+      "subtopic": "Linear Approximation and Differentials",
+      "difficulty": "MODERATE",
+      "stem": "Use the linear approximation to find an approximate value of \\((123)^{2/3}\\).",
+      "solution": "Let \\(f(x) = x^{2/3}\\), \\(x_0 = 125\\), \\(\\Delta x = -2\\).\n\\(f(125) = 25\\), \\(f'(x) = \\dfrac{2}{3}x^{-1/3}\\), so \\(f'(125) = \\dfrac{2}{3} \\cdot \\dfrac{1}{5} = \\dfrac{2}{15}\\).\n\\(f(123) \\approx f(125) + f'(125)\\Delta x = 25 - \\dfrac{4}{15} \\approx 24.733\\)."
+    },
+    {
+      "ref": "Q36",
+      "questionNumber": "36",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "MODERATE",
+      "stem": "Solve: \\(x\\cos y\\,dy = e^x(x\\log x + 1)\\,dx\\)",
+      "solution": "Divide by x: \\(\\cos y\\,dy = e^x\\left(\\log x + \\dfrac{1}{x}\\right)dx\\).\nSince \\(\\dfrac{d}{dx}\\left(e^x\\log x\\right) = e^x\\left(\\log x + \\dfrac{1}{x}\\right)\\), integrating both sides gives\n\\(\\sin y = e^x\\log x + C\\)."
+    },
+    {
+      "ref": "Q37",
+      "questionNumber": "37",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "MODERATE",
+      "stem": "If \\(F(\\alpha) = \\begin{bmatrix} \\cos\\alpha & 0 & \\sin\\alpha \\\\ 0 & 1 & 0 \\\\ -\\sin\\alpha & 0 & \\cos\\alpha \\end{bmatrix}\\), show that \\([F(\\alpha)]^{-1} = F(-\\alpha)\\)",
+      "solution": "\\(F(-\\alpha) = \\begin{bmatrix} \\cos\\alpha & 0 & -\\sin\\alpha \\\\ 0 & 1 & 0 \\\\ \\sin\\alpha & 0 & \\cos\\alpha \\end{bmatrix}\\).\n\\(F(\\alpha)F(-\\alpha) = \\begin{bmatrix} \\cos^2\\alpha + \\sin^2\\alpha & 0 & -\\cos\\alpha\\sin\\alpha + \\sin\\alpha\\cos\\alpha \\\\ 0 & 1 & 0 \\\\ -\\sin\\alpha\\cos\\alpha + \\cos\\alpha\\sin\\alpha & 0 & \\sin^2\\alpha + \\cos^2\\alpha \\end{bmatrix} = I\\).\nSimilarly \\(F(-\\alpha)F(\\alpha) = I\\). Hence \\([F(\\alpha)]^{-1} = F(-\\alpha)\\).\n(Equivalently, \\(|F(\\alpha)| = 1\\) and \\(\\operatorname{adj}F(\\alpha) = F(-\\alpha)\\).)"
+    },
+    {
+      "ref": "Q38",
+      "questionNumber": "38",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Discrete Mathematics",
+      "subtopic": "Truth Tables and Logical Equivalence",
+      "difficulty": "EASY",
+      "stem": "Show that \\(p \\to q\\) and \\(q \\to p\\) are not equivalent.",
+      "solution": "| p | q | p → q | q → p |\n|---|---|---|---|\n| T | T | T | T |\n| T | F | F | T |\n| F | T | T | F |\n| F | F | T | T |\n\nThe last two columns differ in the second and third rows. So \\(p \\to q\\) and \\(q \\to p\\) are not equivalent."
+    },
+    {
+      "ref": "Q39",
+      "questionNumber": "39",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Complex Numbers",
+      "subtopic": "Algebra of Complex Numbers",
+      "difficulty": "EASY",
+      "stem": "If \\(z = (2 + 3i)(1 - i)\\), then find \\(z^{-1}\\).",
+      "solution": "\\(z = 2 - 2i + 3i - 3i^2 = 5 + i\\).\n\\(z^{-1} = \\dfrac{1}{5 + i} = \\dfrac{5 - i}{(5 + i)(5 - i)} = \\dfrac{5 - i}{26} = \\dfrac{5}{26} - \\dfrac{1}{26}i\\)."
+    },
+    {
+      "ref": "Q40",
+      "questionNumber": "40",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Theory of Equations",
+      "subtopic": "Nature of Roots",
+      "difficulty": "MODERATE",
+      "stem": "If \\(a + b + c = 0\\) and a, b, c are rational numbers then, prove that the roots of the equation \\((b + c - a)x^2 + (c + a - b)x + (a + b - c) = 0\\) are rational numbers.",
+      "solution": "The sum of the coefficients is \\((b + c - a) + (c + a - b) + (a + b - c) = a + b + c = 0\\), so \\(x = 1\\) is a root.\nThe product of the roots is \\(\\dfrac{a + b - c}{b + c - a}\\), so the other root is \\(\\dfrac{a + b - c}{b + c - a}\\).\nUsing \\(a + b + c = 0\\): \\(b + c - a = -2a\\) and \\(a + b - c = -2c\\), so the other root is \\(\\dfrac{c}{a}\\).\nBoth roots, 1 and \\(\\dfrac{c}{a}\\), are rational since a and c are rational."
+    },
+    {
+      "ref": "Q41a",
+      "questionNumber": "41 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Complex Numbers",
+      "subtopic": "De Moivre's Theorem and Roots",
+      "difficulty": "MODERATE",
+      "stem": "Solve the equation \\(z^3 + 8i = 0\\), where \\(z \\in \\mathbb{C}\\).",
+      "solution": "\\(z^3 = -8i = 8\\left[\\cos\\left(-\\dfrac{\\pi}{2}\\right) + i\\sin\\left(-\\dfrac{\\pi}{2}\\right)\\right] = 8\\left[\\cos\\left(2k\\pi - \\dfrac{\\pi}{2}\\right) + i\\sin\\left(2k\\pi - \\dfrac{\\pi}{2}\\right)\\right]\\).\n\\(z = 2\\left[\\cos\\dfrac{(4k - 1)\\pi}{6} + i\\sin\\dfrac{(4k - 1)\\pi}{6}\\right]\\), \\(k = 0, 1, 2\\).\n1. \\(k = 0\\): \\(z = 2\\left[\\cos\\left(-\\dfrac{\\pi}{6}\\right) + i\\sin\\left(-\\dfrac{\\pi}{6}\\right)\\right] = \\sqrt{3} - i\\).\n2. \\(k = 1\\): \\(z = 2\\left[\\cos\\dfrac{\\pi}{2} + i\\sin\\dfrac{\\pi}{2}\\right] = 2i\\).\n3. \\(k = 2\\): \\(z = 2\\left[\\cos\\dfrac{7\\pi}{6} + i\\sin\\dfrac{7\\pi}{6}\\right] = -\\sqrt{3} - i\\).\nThe roots are \\(\\sqrt{3} - i\\), \\(2i\\), \\(-\\sqrt{3} - i\\)."
+    },
+    {
+      "ref": "Q41b",
+      "questionNumber": "41 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "HARD",
+      "stem": "Solve: \\((1 + x + xy^2)\\dfrac{dy}{dx} + (y + y^3) = 0\\).",
+      "alternativeTo": "Q41a",
+      "solution": "\\(\\dfrac{dx}{dy} = -\\dfrac{1 + x(1 + y^2)}{y(1 + y^2)}\\), so \\(\\dfrac{dx}{dy} + \\dfrac{1}{y}x = -\\dfrac{1}{y(1 + y^2)}\\).\nThis is linear in x with \\(P = \\dfrac{1}{y}\\). I.F. \\(= e^{\\int \\frac{1}{y}dy} = e^{\\log y} = y\\).\n\\(xy = \\displaystyle\\int y \\cdot \\left(-\\dfrac{1}{y(1 + y^2)}\\right)dy + C = -\\int \\dfrac{dy}{1 + y^2} + C = -\\tan^{-1}y + C\\).\nThe solution is \\(xy + \\tan^{-1}y = C\\)."
+    },
+    {
+      "ref": "Q42a",
+      "questionNumber": "42 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector Proofs in Geometry and Trigonometry",
+      "difficulty": "MODERATE",
+      "stem": "Using vector method, prove that \\(\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta\\)",
+      "solution": "Let \\(\\hat{a}\\) and \\(\\hat{b}\\) be unit vectors making angles α and β with the positive x-axis: \\(\\hat{a} = \\cos\\alpha\\,\\hat{i} + \\sin\\alpha\\,\\hat{j}\\), \\(\\hat{b} = \\cos\\beta\\,\\hat{i} + \\sin\\beta\\,\\hat{j}\\).\nThe angle between them is \\(\\alpha - \\beta\\), so \\(\\hat{a} \\cdot \\hat{b} = |\\hat{a}||\\hat{b}|\\cos(\\alpha - \\beta) = \\cos(\\alpha - \\beta)\\).\nIn components, \\(\\hat{a} \\cdot \\hat{b} = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta\\).\nSo \\(\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta\\)."
+    },
+    {
+      "ref": "Q42b",
+      "questionNumber": "42 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Continuous Random Variables",
+      "difficulty": "MODERATE",
+      "stem": "Suppose the amount of milk sold daily at a milk booth is distributed with a minimum of 200 litres and a maximum of 600 litres with probability density function of random variable X is \\(f(x) = \\begin{cases} k & 200 \\le x \\le 600 \\\\ 0 & \\text{otherwise} \\end{cases}\\).\nFind (i) the value of k\n(ii) the distribution function\n(iii) the probability that daily sales will fall between 300 litres and 500 litres.",
+      "alternativeTo": "Q42a",
+      "solution": "(i) \\(\\displaystyle\\int_{200}^{600} k\\,dx = 400k = 1\\), so \\(k = \\dfrac{1}{400}\\).\n(ii) \\(F(x) = \\displaystyle\\int_{-\\infty}^{x} f(t)\\,dt\\): \\(F(x) = \\begin{cases} 0 & x < 200 \\\\ \\dfrac{x - 200}{400} & 200 \\le x \\le 600 \\\\ 1 & x > 600 \\end{cases}\\)\n(iii) \\(P(300 < X < 500) = F(500) - F(300) = \\dfrac{300}{400} - \\dfrac{100}{400} = \\dfrac{1}{2}\\)."
+    },
+    {
+      "ref": "Q43a",
+      "questionNumber": "43 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Conic Sections",
+      "subtopic": "Ellipse",
+      "difficulty": "MODERATE",
+      "stem": "Identify the type of conic and find centre, foci and vertices of \\(18x^2 + 12y^2 - 144x + 48y + 120 = 0\\)",
+      "solution": "\\(18(x^2 - 8x) + 12(y^2 + 4y) = -120\\)\n\\(18(x - 4)^2 - 288 + 12(y + 2)^2 - 48 = -120\\), so \\(18(x - 4)^2 + 12(y + 2)^2 = 216\\).\n\\(\\dfrac{(x - 4)^2}{12} + \\dfrac{(y + 2)^2}{18} = 1\\): an ellipse with its major axis parallel to the y-axis.\n\\(a^2 = 18\\), \\(b^2 = 12\\), \\(c^2 = a^2 - b^2 = 6\\), so \\(a = 3\\sqrt{2}\\), \\(c = \\sqrt{6}\\).\nCentre (4, −2); foci \\((4, -2 \\pm \\sqrt{6})\\); vertices \\((4, -2 \\pm 3\\sqrt{2})\\)."
+    },
+    {
+      "ref": "Q43b",
+      "questionNumber": "43 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "HARD",
+      "stem": "If \\(\\cos^{-1}x + \\cos^{-1}y + \\cos^{-1}z = \\pi\\) and \\(0 < x, y, z < 1\\), show that \\(x^2 + y^2 + z^2 + 2xyz = 1\\)",
+      "alternativeTo": "Q43a",
+      "solution": "Let \\(\\cos^{-1}x = A\\), \\(\\cos^{-1}y = B\\), \\(\\cos^{-1}z = C\\), so \\(A + B = \\pi - C\\) and \\(\\cos(A + B) = -\\cos C = -z\\).\n\\(\\cos A\\cos B - \\sin A\\sin B = -z\\): \\(xy - \\sqrt{1 - x^2}\\sqrt{1 - y^2} = -z\\).\n\\(xy + z = \\sqrt{(1 - x^2)(1 - y^2)}\\). Squaring: \\(x^2y^2 + 2xyz + z^2 = 1 - x^2 - y^2 + x^2y^2\\).\nSo \\(x^2 + y^2 + z^2 + 2xyz = 1\\)."
+    },
+    {
+      "ref": "Q44a",
+      "questionNumber": "44 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Solving System of Linear Equations",
+      "difficulty": "MODERATE",
+      "stem": "A boy is walking along the path \\(y = ax^2 + bx + c\\) through the points (−6, 8), (−2, −12) and (3, 8). He wants to meet his friend at P(7, 60). Will he meet his friend? (Use Gaussian Elimination method)",
+      "solution": "The points give \\(36a - 6b + c = 8\\), \\(4a - 2b + c = -12\\), \\(9a + 3b + c = 8\\).\nAugmented matrix: \\(\\left[\\begin{array}{ccc|c} 36 & -6 & 1 & 8 \\\\ 4 & -2 & 1 & -12 \\\\ 9 & 3 & 1 & 8 \\end{array}\\right]\\).\n\\(R_1 \\to R_1 - R_2\\), \\(R_3 \\to R_3 - R_2\\): \\(\\left[\\begin{array}{ccc|c} 32 & -4 & 0 & 20 \\\\ 4 & -2 & 1 & -12 \\\\ 5 & 5 & 0 & 20 \\end{array}\\right]\\), i.e. \\(8a - b = 5\\) and \\(a + b = 4\\).\nAdding, \\(9a = 9\\), so \\(a = 1\\), \\(b = 3\\), and \\(c = -12 - 4a + 2b = -10\\).\nThe path is \\(y = x^2 + 3x - 10\\). At \\(x = 7\\), \\(y = 49 + 21 - 10 = 60\\), so P(7, 60) lies on the path. He will meet his friend."
+    },
+    {
+      "ref": "Q44b",
+      "questionNumber": "44 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Conic Sections",
+      "subtopic": "Tangents and Normals to Conics",
+      "difficulty": "HARD",
+      "stem": "Prove that the ellipse \\(x^2 + 4y^2 = 8\\) and the hyperbola \\(x^2 - 2y^2 = 4\\) intersect orthogonally.",
+      "alternativeTo": "Q44a",
+      "solution": "Points of intersection: subtracting, \\(6y^2 = 4\\), so \\(y^2 = \\dfrac{2}{3}\\) and \\(x^2 = 4 + \\dfrac{4}{3} = \\dfrac{16}{3}\\).\nEllipse: \\(2x + 8yy' = 0\\), so \\(m_1 = -\\dfrac{x}{4y}\\). Hyperbola: \\(2x - 4yy' = 0\\), so \\(m_2 = \\dfrac{x}{2y}\\).\n\\(m_1m_2 = -\\dfrac{x^2}{8y^2} = -\\dfrac{16/3}{8 \\cdot 2/3} = -1\\) at every point of intersection.\nSo the curves cut at right angles: they intersect orthogonally."
+    },
+    {
+      "ref": "Q45a",
+      "questionNumber": "45 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane",
+      "difficulty": "HARD",
+      "stem": "Find the parametric form of Vector equation and Cartesian equations of the plane containing the line \\(\\vec{r} = (\\hat{i} - \\hat{j} + 3\\hat{k}) + t(2\\hat{i} - \\hat{j} + 4\\hat{k})\\) and perpendicular to the plane \\(\\vec{r} \\cdot (\\hat{i} + 2\\hat{j} + \\hat{k}) = 8\\).",
+      "solution": "The plane passes through \\(\\vec{a} = \\hat{i} - \\hat{j} + 3\\hat{k}\\) and is parallel to \\(\\vec{b} = 2\\hat{i} - \\hat{j} + 4\\hat{k}\\) (the line) and to \\(\\vec{c} = \\hat{i} + 2\\hat{j} + \\hat{k}\\) (the normal of the given plane, since the planes are perpendicular).\nParametric vector form: \\(\\vec{r} = (\\hat{i} - \\hat{j} + 3\\hat{k}) + s(2\\hat{i} - \\hat{j} + 4\\hat{k}) + t(\\hat{i} + 2\\hat{j} + \\hat{k})\\).\nCartesian form: \\(\\begin{vmatrix} x - 1 & y + 1 & z - 3 \\\\ 2 & -1 & 4 \\\\ 1 & 2 & 1 \\end{vmatrix} = 0\\).\n\\((x - 1)(-1 - 8) - (y + 1)(2 - 4) + (z - 3)(4 + 1) = 0\\), so \\(-9x + 2y + 5z - 4 = 0\\), i.e. \\(9x - 2y - 5z + 4 = 0\\)."
+    },
+    {
+      "ref": "Q45b",
+      "questionNumber": "45 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Theory of Equations",
+      "subtopic": "Reciprocal and Special Equations",
+      "difficulty": "MODERATE",
+      "stem": "Solve the equation \\(6x^4 - 5x^3 - 38x^2 - 5x + 6 = 0\\) if it is known that \\(\\dfrac{1}{3}\\) is a solution.",
+      "alternativeTo": "Q45a",
+      "solution": "The equation is reciprocal (coefficients symmetric), so 3 is also a root. Dividing by \\(x^2\\):\n\\(6\\left(x^2 + \\dfrac{1}{x^2}\\right) - 5\\left(x + \\dfrac{1}{x}\\right) - 38 = 0\\). Put \\(t = x + \\dfrac{1}{x}\\): \\(6(t^2 - 2) - 5t - 38 = 0\\), so \\(6t^2 - 5t - 50 = 0\\).\n\\((3t - 10)(2t + 5) = 0\\): \\(t = \\dfrac{10}{3}\\) or \\(t = -\\dfrac{5}{2}\\).\n1. \\(x + \\dfrac{1}{x} = \\dfrac{10}{3}\\): \\(3x^2 - 10x + 3 = 0\\), \\(x = 3, \\dfrac{1}{3}\\).\n2. \\(x + \\dfrac{1}{x} = -\\dfrac{5}{2}\\): \\(2x^2 + 5x + 2 = 0\\), \\(x = -2, -\\dfrac{1}{2}\\).\nThe roots are \\(3, \\dfrac{1}{3}, -2, -\\dfrac{1}{2}\\)."
+    },
+    {
+      "ref": "Q46a",
+      "questionNumber": "46 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Discrete Mathematics",
+      "subtopic": "Truth Tables and Logical Equivalence",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(p \\to (\\neg q \\vee r) \\equiv \\neg p \\vee (\\neg q \\vee r)\\) using truth table.",
+      "solution": "| p | q | r | ¬q | ¬q ∨ r | p → (¬q ∨ r) | ¬p | ¬p ∨ (¬q ∨ r) |\n|---|---|---|---|---|---|---|---|\n| T | T | T | F | T | T | F | T |\n| T | T | F | F | F | F | F | F |\n| T | F | T | T | T | T | F | T |\n| T | F | F | T | T | T | F | T |\n| F | T | T | F | T | T | T | T |\n| F | T | F | F | F | T | T | T |\n| F | F | T | T | T | T | T | T |\n| F | F | F | T | T | T | T | T |\n\nThe columns for p → (¬q ∨ r) and ¬p ∨ (¬q ∨ r) are identical. Hence the two statements are equivalent."
+    },
+    {
+      "ref": "Q46b",
+      "questionNumber": "46 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "MODERATE",
+      "stem": "Suppose a person deposits ₹ 10,000 in a bank account at the rate of 5% per annum compounded continuously. How much money will be in his bank account 18 months later?",
+      "alternativeTo": "Q46a",
+      "solution": "Let A(t) be the amount after t years. Then \\(\\dfrac{dA}{dt} = 0.05A\\), so \\(\\dfrac{dA}{A} = 0.05\\,dt\\) and \\(A = Ce^{0.05t}\\).\n\\(A(0) = 10000\\) gives \\(C = 10000\\), so \\(A = 10000e^{0.05t}\\).\n18 months is \\(t = 1.5\\): \\(A = 10000e^{0.075} \\approx 10000 \\times 1.07788 = 10778.84\\).\nThere will be about ₹ 10,778.84 in the account."
+    },
+    {
+      "ref": "Q47a",
+      "questionNumber": "47 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "EASY",
+      "stem": "Find the maximum value of \\(\\dfrac{\\log x}{x}\\)",
+      "solution": "Let \\(f(x) = \\dfrac{\\log x}{x}\\), \\(x > 0\\). \\(f'(x) = \\dfrac{1 - \\log x}{x^2} = 0\\) gives \\(\\log x = 1\\), \\(x = e\\).\n\\(f'(x) > 0\\) for \\(x < e\\) and \\(f'(x) < 0\\) for \\(x > e\\), so f has its maximum at \\(x = e\\).\nMaximum value \\(= f(e) = \\dfrac{1}{e}\\)."
+    },
+    {
+      "ref": "Q47b",
+      "questionNumber": "47 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Bounded by a Curve and a Line",
+      "difficulty": "MODERATE",
+      "stem": "Find the area of the region common to the ellipse \\(\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\) and the straight line \\(\\dfrac{x}{a} + \\dfrac{y}{b} = 1\\).",
+      "alternativeTo": "Q47a",
+      "solution": "The line meets the ellipse at (a, 0) and (0, b). The region between them is the part of the first-quadrant ellipse above the chord.\nArea \\(= \\displaystyle\\int_0^a \\dfrac{b}{a}\\sqrt{a^2 - x^2}\\,dx - \\int_0^a \\dfrac{b}{a}(a - x)\\,dx\\).\n\\(\\displaystyle\\int_0^a \\sqrt{a^2 - x^2}\\,dx = \\dfrac{\\pi a^2}{4}\\), and \\(\\displaystyle\\int_0^a (a - x)\\,dx = \\dfrac{a^2}{2}\\).\nArea \\(= \\dfrac{b}{a}\\left(\\dfrac{\\pi a^2}{4} - \\dfrac{a^2}{2}\\right) = \\dfrac{ab}{4}(\\pi - 2)\\) square units."
+    }
+  ]
+}

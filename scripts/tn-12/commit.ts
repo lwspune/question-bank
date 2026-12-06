@@ -32,8 +32,11 @@ import { CREATED_BY, EXAM_ID_TN_12, FIGURES, ORG_ID } from "./config";
 import { buildRows, pyqNoteFor, sourceFileFor } from "./lib";
 import { checkPaper } from "./validate";
 
-/** The DGE sits the +2 papers in March both years (2025: 3-25 March; 2026: from 2 March). */
-const monthFor = (_year: number) => "March";
+/**
+ * The DGE sits the +2 papers in March (2023: from 13 March; 2024: 1-22 March;
+ * 2025: 3-25 March; 2026: from 2 March). 2022's were moved to May by COVID.
+ */
+const monthFor = (year: number) => (year === 2022 ? "May" : "March");
 export const figurePath = (paperId: string, ref: string) => join(FIGURES, paperId, `${ref}.png`);
 const FLAWED = join(__dirname, "..", "..", "src", "lib", "mocks", "flawed.json");
 
