@@ -1,10 +1,12 @@
 # Tamil Nadu Board Class 12 papers (`tamil-nadu-12`)
 
 The Directorate of Government Examinations' Higher Secondary Second Year
-("+2") papers of March 2025 and March 2026: Physics (9017 / 8317), Chemistry
-(9022 / 8322), Mathematics (9012 / 8312) and the combined Biology paper
-(9027 / 8327). The fifth of six state boards (owner, 2026-12-04), in the shape
-of `scripts/rbse-12`, with the printed choice blocks added.
+("+2") papers of March 2023 to March 2026: Physics (9017 / 8317 / 7417 /
+6617), Chemistry (9022 / 8322 / 7422 / 6622), Mathematics (9012 / 8312 / 7412 /
+6612) and the combined Biology paper (9027 / 8327 / 6627, and 2022's 5927 in
+place of 2024's). The fifth of six state boards (owner, 2026-12-04), in the
+shape of `scripts/rbse-12`, with the printed choice blocks added. 2023 and 2024
+were added on 2026-12-07 (owner: two more years).
 
 ## Sources
 
@@ -16,6 +18,10 @@ of `scripts/rbse-12`, with the printed choice blocks added.
 - The selfstudys copy of 2025 Mathematics lacks printed page 9 (Q36-Q40); that
   page is read from another scan of the same print (padasalai.info), saved as
   `alt\2025_Mathematics_original_padasalai.pdf`.
+- 2024 Biology (7427): every open copy found (selfstudys and a second host)
+  skips printed page 7, Bio-Zoology Q1-3, so the paper cannot be served whole.
+  2022 Biology (5927, March 2022, selfstudys) stands in for it. Its print has
+  two misspelt options (Dipterocarpaceae, Monascus), corrected in the text.
 - **English only** (owner): the English half is transcribed, no translation
   rows. Where the English print is defective the question is read from the
   Tamil, and the solution says so in a **Note:** (2026 Maths Q12).
@@ -51,9 +57,17 @@ either needs an entry in `data/<id>.settled.json`; `validate.ts` and
 `commit.ts` refuse otherwise. Seven ticks disagreed (5 on 2026 Maths, 1 on
 2025 Maths, 1 on 2025 Chemistry); our answer stood each time. The 2026 Biology
 scan carries a candidate's marks, about half of them wrong, so it is not read.
+The 2023 Biology scan's ticks agree with all 16 MCQs (its Botany Q4 has two
+ticks; the first is recorded).
 
 A question defective as printed keeps its print and opens its solution with a
-**Note:** paragraph (2025 Maths Q10 omits "= 0"). No MCQ needed grace.
+**Note:** paragraph (2025 Maths Q10 and 2023 Maths Q7 omit "= 0"). No MCQ
+needed grace.
+
+A question the board reprints word for word (2023 Chemistry Q16 = 2025 Q16;
+2023 Maths Q11 = 2024 Q1) has the same content hash, so `commit.ts` leaves the row
+committed first where it is ("absorbed") and the other paper's page links it
+by hash.
 
 ## Figures
 
@@ -87,6 +101,7 @@ npx tsx <worktree>/scripts/question-papers/build.ts --exam=tamil-nadu-12 [--appl
 
 ## Results
 
-8 papers, 372 rows (132 MCQ, 240 written), 3 figures. No mocks: 15-20 MCQs a
+16 papers, 744 transcribed rows (264 MCQ, 480 written), 7 figures (2023 and
+2024 added 372 rows and 4 figures, 2026-12-07). No mocks: 15-20 MCQs a
 paper over about 50 chapters leaves no chapter near a chapter test's floor of
 10.

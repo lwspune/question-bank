@@ -65,6 +65,15 @@ export const PAPERS: Record<string, { subject: TnSubjectKey; file: string }> = {
   "2025-8322": { subject: "chemistry", file: "2025_Chemistry_8322A.pdf" },
   "2025-8312": { subject: "maths", file: "2025_Mathematics_8312A.pdf" },
   "2025-8327": { subject: "biology", file: "2025_Biology_8327A.pdf" },
+  "2024-7417": { subject: "physics", file: "2024_Physics_7417A.pdf" },
+  "2024-7422": { subject: "chemistry", file: "2024_Chemistry_7422A.pdf" },
+  "2024-7412": { subject: "maths", file: "2024_Mathematics_7412A.pdf" },
+  "2023-6617": { subject: "physics", file: "2023_Physics_6617A.pdf" },
+  "2023-6622": { subject: "chemistry", file: "2023_Chemistry_6622A.pdf" },
+  "2023-6612": { subject: "maths", file: "2023_Mathematics_6612A.pdf" },
+  "2023-6627": { subject: "biology", file: "2023_Biology_6627A.pdf" },
+  // 2024 Biology (7427): the only open scan skips printed page 7 (Zoology Q1-3), so 2022 stands in.
+  "2022-5927": { subject: "biology", file: "2022_Biology_5927A.pdf" },
 };
 
 /**
@@ -78,6 +87,7 @@ export const TN_EXTRA: Partial<Record<TnSubjectKey, Record<string, string[]>>> =
     "Communication Systems": ["Fibre Optic Communication"],
     "Semiconductor Electronics: Materials, Devices and Simple Circuits": ["Oscillators"],
     "Ray Optics and Optical Instruments": ["Speed of Light"],
+    "Current Electricity": ["Thermoelectric Effects"],
   },
   chemistry: {
     "Ionic Equilibrium": [

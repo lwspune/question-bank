@@ -1,0 +1,832 @@
+{
+  "paper": "7417",
+  "year": 2024,
+  "subject": "physics",
+  "pages": 11,
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Special Purpose p-n Junction Diodes",
+      "difficulty": "EASY",
+      "stem": "The principle based on which a solar cell operates is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Photovoltaic action"
+        },
+        {
+          "label": "B",
+          "text": "Diffusion"
+        },
+        {
+          "label": "C",
+          "text": "Carrier flow"
+        },
+        {
+          "label": "D",
+          "text": "Recombination"
+        }
+      ],
+      "answer": "A",
+      "solution": "A solar cell is a p-n junction that turns light into an emf directly: photons absorbed near the junction create electron-hole pairs, and the junction field separates them. This is photovoltaic action."
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "If the amplitude of the magnetic field is \\(3 \\times 10^{-6}\\) T, then the amplitude of the electric field for a electromagnetic wave is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(600\\ \\mathrm{V\\,m^{-1}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(100\\ \\mathrm{V\\,m^{-1}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(900\\ \\mathrm{V\\,m^{-1}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(300\\ \\mathrm{V\\,m^{-1}}\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(E_0 = cB_0 = 3 \\times 10^8 \\times 3 \\times 10^{-6} = 900\\ \\mathrm{V\\,m^{-1}}\\)."
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Electrical Energy and Power",
+      "difficulty": "EASY",
+      "stem": "A toaster operating at 240 V has resistance of \\(120\\ \\Omega\\). Its power is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "240 W"
+        },
+        {
+          "label": "B",
+          "text": "400 W"
+        },
+        {
+          "label": "C",
+          "text": "480 W"
+        },
+        {
+          "label": "D",
+          "text": "2 W"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(P = \\dfrac{V^2}{R} = \\dfrac{240^2}{120} = \\dfrac{57600}{120} = 480\\) W."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "MODERATE",
+      "stem": "Atomic number of H-like atom with ionization potential 122.4 V for \\(n = 1\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "solution": "For a hydrogen-like atom the ionisation energy from \\(n = 1\\) is \\(13.6Z^2\\) eV. So \\(13.6Z^2 = 122.4\\), \\(Z^2 = 9\\), \\(Z = 3\\)."
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "EASY",
+      "stem": "The transverse nature of light is shown in:",
+      "options": [
+        {
+          "label": "A",
+          "text": "scattering"
+        },
+        {
+          "label": "B",
+          "text": "interference"
+        },
+        {
+          "label": "C",
+          "text": "polarisation"
+        },
+        {
+          "label": "D",
+          "text": "diffraction"
+        }
+      ],
+      "answer": "C",
+      "solution": "Interference and diffraction happen with longitudinal waves too. Only transverse waves can be polarised, so polarisation shows that light is transverse."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "MODERATE",
+      "stem": "In an oscillating LC circuit, the maximum charge on the capacitor is Q. The charge on the capacitor when the energy is stored equally between the electric and magnetic field is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{Q}{\\sqrt{2}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{Q}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "Q"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{Q}{\\sqrt{3}}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "Total energy \\(= \\dfrac{Q^2}{2C}\\). When it is shared equally, the capacitor holds half: \\(\\dfrac{q^2}{2C} = \\dfrac{1}{2} \\cdot \\dfrac{Q^2}{2C}\\), so \\(q^2 = \\dfrac{Q^2}{2}\\) and \\(q = \\dfrac{Q}{\\sqrt{2}}\\)."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "A bar magnet of length 'l' and magnetic moment '\\(P_m\\)' is bent in the form of an arc as shown in figure. The new magnetic dipole moment will be:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{2}{\\pi}P_m\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P_m\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{1}{2}P_m\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{3}{\\pi}P_m\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "Pole strength \\(q_m = \\dfrac{P_m}{l}\\). The arc subtends \\(60^\\circ = \\dfrac{\\pi}{3}\\) at the centre, so \\(l = r\\dfrac{\\pi}{3}\\) and \\(r = \\dfrac{3l}{\\pi}\\).\nThe two ends and the centre form an equilateral triangle, so the distance between the poles is \\(r = \\dfrac{3l}{\\pi}\\).\nNew moment \\(= q_m \\times \\dfrac{3l}{\\pi} = \\dfrac{P_m}{l} \\cdot \\dfrac{3l}{\\pi} = \\dfrac{3}{\\pi}P_m\\).",
+      "figure": {
+        "page": 4,
+        "region": [
+          0.12,
+          0.393,
+          0.36,
+          0.5
+        ]
+      }
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Refraction and Reflection of Plane Waves",
+      "difficulty": "MODERATE",
+      "stem": "The speed of light in an isotropic medium depends on:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the nature of propagation"
+        },
+        {
+          "label": "B",
+          "text": "its intensity"
+        },
+        {
+          "label": "C",
+          "text": "the motion of the source w.r.t. medium"
+        },
+        {
+          "label": "D",
+          "text": "its wavelength"
+        }
+      ],
+      "answer": "D",
+      "solution": "In a medium \\(v = \\dfrac{c}{n}\\), and the refractive index n differs from colour to colour (dispersion). So the speed depends on the wavelength. It does not depend on intensity or on the motion of the source."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "EASY",
+      "stem": "In a series RL circuit, the resistance and inductive reactance are the same. Then the phase difference between voltage and current in the circuit is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\pi}{6}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\pi}{4}\\)"
+        },
+        {
+          "label": "C",
+          "text": "Zero"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\pi}{2}\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "\\(\\tan\\phi = \\dfrac{X_L}{R} = 1\\), so \\(\\phi = \\dfrac{\\pi}{4}\\)."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "MODERATE",
+      "stem": "Two identical conducting balls having positive charges \\(q_1\\) and \\(q_2\\) are separated by a center to center distance 'r'. If they are made to touch each other and then separated to the same distance, the force between them will be:",
+      "options": [
+        {
+          "label": "A",
+          "text": "more than before"
+        },
+        {
+          "label": "B",
+          "text": "less than before"
+        },
+        {
+          "label": "C",
+          "text": "zero"
+        },
+        {
+          "label": "D",
+          "text": "same as before"
+        }
+      ],
+      "answer": "A",
+      "solution": "After touching, each ball carries \\(\\dfrac{q_1 + q_2}{2}\\). The force is now proportional to \\(\\left(\\dfrac{q_1 + q_2}{2}\\right)^2\\) instead of \\(q_1 q_2\\).\nSince \\(\\left(\\dfrac{q_1 + q_2}{2}\\right)^2 - q_1 q_2 = \\left(\\dfrac{q_1 - q_2}{2}\\right)^2 \\ge 0\\), the force becomes more than before (equal only if \\(q_1 = q_2\\))."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "MODERATE",
+      "stem": "Three capacitors are connected in triangle as shown in figure. The equivalent capacitance between the points A and C is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(4\\ \\mu\\mathrm{F}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2\\ \\mu\\mathrm{F}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(8\\ \\mu\\mathrm{F}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(6\\ \\mu\\mathrm{F}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "Between A and C, the \\(4\\ \\mu\\)F capacitor on AC is in parallel with the path A to B to C, where two \\(4\\ \\mu\\)F capacitors are in series (\\(2\\ \\mu\\)F).\n\\(C_{AC} = 4 + 2 = 6\\ \\mu\\mathrm{F}\\).",
+      "figure": {
+        "page": 6,
+        "region": [
+          0.14,
+          0.465,
+          0.38,
+          0.61
+        ]
+      }
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "stem": "The threshold wavelength for a metal surface whose photoelectric work function is 3.313 eV:",
+      "options": [
+        {
+          "label": "A",
+          "text": "6000 Å"
+        },
+        {
+          "label": "B",
+          "text": "4125 Å"
+        },
+        {
+          "label": "C",
+          "text": "2062.5 Å"
+        },
+        {
+          "label": "D",
+          "text": "3750 Å"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(\\lambda_0 = \\dfrac{hc}{\\phi_0}\\). With \\(hc \\approx 12400\\) eV Å, \\(\\lambda_0 = \\dfrac{12400}{3.313} \\approx 3743\\) Å, which is the 3750 Å option (with \\(h = 6.6 \\times 10^{-34}\\) J s it comes to 3735 Å)."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "EASY",
+      "stem": "Light transmitted by Nicol prism is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "plane polarised"
+        },
+        {
+          "label": "B",
+          "text": "partially polarised"
+        },
+        {
+          "label": "C",
+          "text": "elliptically polarised"
+        },
+        {
+          "label": "D",
+          "text": "unpolarised"
+        }
+      ],
+      "answer": "A",
+      "solution": "A Nicol prism removes the ordinary ray by total internal reflection at the Canada balsam layer and passes only the extraordinary ray, which is plane polarised."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Recent Developments in Physics",
+      "subtopic": "Cosmology",
+      "difficulty": "EASY",
+      "stem": "The gravitational waves were theoretically proposed by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Albert Einstein"
+        },
+        {
+          "label": "B",
+          "text": "Conrod Rontgen"
+        },
+        {
+          "label": "C",
+          "text": "Edward Purcell"
+        },
+        {
+          "label": "D",
+          "text": "Marie Curie"
+        }
+      ],
+      "answer": "A",
+      "solution": "Gravitational waves were predicted by Albert Einstein in 1916 from his general theory of relativity. They were first detected by LIGO in 2015."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Classification of Metals, Conductors and Semiconductors",
+      "difficulty": "EASY",
+      "stem": "The value of forbidden energy gap for Si at room temperature is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.1 V"
+        },
+        {
+          "label": "B",
+          "text": "0.7 eV"
+        },
+        {
+          "label": "C",
+          "text": "1.1 eV"
+        },
+        {
+          "label": "D",
+          "text": "0.7 V"
+        }
+      ],
+      "answer": "C",
+      "solution": "The band gap of silicon at room temperature is about 1.1 eV (germanium about 0.7 eV). An energy gap is measured in eV, not in volts."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetic Properties of Materials",
+      "difficulty": "EASY",
+      "stem": "What is meant by hysteresis?",
+      "solution": "When a ferromagnetic material is taken through a cycle of magnetisation, the magnetic induction B lags behind the magnetising field H. This lagging of B behind H is called hysteresis. The closed B-H curve traced in one cycle is the hysteresis loop, and its area gives the energy lost per unit volume per cycle."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "EASY",
+      "stem": "State Malus' Law.",
+      "solution": "When a beam of plane polarised light falls on an analyser, the intensity of the transmitted light is proportional to the square of the cosine of the angle \\(\\theta\\) between the planes of transmission of the polariser and the analyser:\n\\(I = I_0 \\cos^2\\theta\\)."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+      "difficulty": "EASY",
+      "stem": "Define Electrostatic Potential.",
+      "solution": "The electrostatic potential at a point is the work done by an external agent in bringing a unit positive charge from infinity to that point, without acceleration, against the electric field:\n\\(V = \\dfrac{W}{q}\\). Its unit is the volt (\\(\\mathrm{J\\,C^{-1}}\\)); it is a scalar."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "A straight metal wire crosses a magnetic field of flux 4 mWb in a time 0.4 sec. Find the magnitude of the emf induced in the wire.",
+      "solution": "\\(|\\varepsilon| = \\dfrac{d\\Phi}{dt} = \\dfrac{4 \\times 10^{-3}}{0.4} = 10^{-2}\\) V \\(= 10\\) mV."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Thermoelectric Effects",
+      "difficulty": "EASY",
+      "stem": "State the applications of Seebeck Effect.",
+      "solution": "1. Thermoelectric generators, used in power plants to turn waste heat into electricity.\n2. Thermocouples, used to measure temperature and in thermostats.\n3. In automobiles, as thermoelectric generators that raise fuel efficiency.\n4. In thermopiles, to detect and measure small temperature differences and heat radiation."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "The half-life of radioactive sample is 5.01 days. Calculate the decay constant.",
+      "solution": "\\(\\lambda = \\dfrac{0.693}{T_{1/2}} = \\dfrac{0.693}{5.01} \\approx 0.138\\ \\mathrm{day^{-1}}\\).\nIn SI units: \\(T_{1/2} = 5.01 \\times 86400 \\approx 4.33 \\times 10^5\\) s, so \\(\\lambda \\approx 1.6 \\times 10^{-6}\\ \\mathrm{s^{-1}}\\)."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "What are electromagnetic waves?",
+      "solution": "Electromagnetic waves are waves of oscillating electric and magnetic fields, perpendicular to each other and to the direction of propagation, produced by accelerated charges. They are transverse, need no medium and travel in vacuum with the speed of light, \\(c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^8\\ \\mathrm{m\\,s^{-1}}\\)."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "EASY",
+      "stem": "What is meant by biasing? Mention its types.",
+      "solution": "Biasing is applying an external dc voltage across a p-n junction (or the junctions of a transistor) to set its operating condition.\nTypes:\n1. Forward bias: p side to the positive terminal and n side to the negative. The barrier is lowered and a large current flows.\n2. Reverse bias: p side to the negative terminal and n side to the positive. The barrier is raised and only a tiny leakage current flows."
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "II",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "If the focal length is 150 cm for a lens, what is the power of the lens?",
+      "solution": "\\(P = \\dfrac{1}{f\\ (\\mathrm{in\\ m})} = \\dfrac{1}{1.5} \\approx 0.67\\) D (positive for a convex lens of focal length +150 cm)."
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "MODERATE",
+      "stem": "Discuss the Beta\\(^+\\) (\\(\\beta^+\\)) decay process with an example.",
+      "solution": "In \\(\\beta^+\\) decay a proton in the nucleus changes into a neutron, emitting a positron and a neutrino:\n\\(p \\rightarrow n + e^+ + \\nu\\).\nThe mass number A stays the same and the atomic number falls by 1: \\(^{A}_{Z}X \\rightarrow\\ ^{A}_{Z-1}Y + e^+ + \\nu\\).\nExample: \\(^{22}_{11}\\mathrm{Na} \\rightarrow\\ ^{22}_{10}\\mathrm{Ne} + e^+ + \\nu\\).\nThe neutrino is needed to conserve energy and momentum; it shares the decay energy with the positron, so positrons come out with a range of kinetic energies."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "A copper wire of cross-sectional area \\(0.5\\ \\mathrm{mm^2}\\) carries a current of 0.2 A. If the free electron density of copper wire is \\(8.4 \\times 10^{28}\\ \\mathrm{m^{-3}}\\), then compute the drift velocity of free electron.",
+      "solution": "\\(v_d = \\dfrac{I}{neA} = \\dfrac{0.2}{8.4 \\times 10^{28} \\times 1.6 \\times 10^{-19} \\times 0.5 \\times 10^{-6}}\\)\nDenominator \\(= 8.4 \\times 1.6 \\times 0.5 \\times 10^{3} = 6.72 \\times 10^{3}\\).\n\\(v_d = \\dfrac{0.2}{6.72 \\times 10^{3}} \\approx 2.98 \\times 10^{-5}\\ \\mathrm{m\\,s^{-1}}\\)."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "MODERATE",
+      "stem": "Derive the equation for effective focal length for lenses in contact.",
+      "solution": "Let two thin lenses of focal lengths \\(f_1\\) and \\(f_2\\) be kept in contact. An object O is at distance u from the first lens.\n1. The first lens alone forms an image I' at \\(v'\\): \\(\\dfrac{1}{v'} - \\dfrac{1}{u} = \\dfrac{1}{f_1}\\).\n2. I' acts as the object for the second lens, which forms the final image I at v: \\(\\dfrac{1}{v} - \\dfrac{1}{v'} = \\dfrac{1}{f_2}\\).\n3. Adding: \\(\\dfrac{1}{v} - \\dfrac{1}{u} = \\dfrac{1}{f_1} + \\dfrac{1}{f_2}\\).\nIf the pair is replaced by one lens of focal length F giving the same image, \\(\\dfrac{1}{v} - \\dfrac{1}{u} = \\dfrac{1}{F}\\). Hence\n\\(\\dfrac{1}{F} = \\dfrac{1}{f_1} + \\dfrac{1}{f_2}\\), and for n lenses \\(\\dfrac{1}{F} = \\sum \\dfrac{1}{f_i}\\); in power, \\(P = P_1 + P_2 + \\dots\\)"
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "EASY",
+      "stem": "Define current sensitivity. State the factors which increase the current sensitivity of a galvanometer.",
+      "solution": "Current sensitivity is the deflection produced per unit current: \\(I_S = \\dfrac{\\theta}{I} = \\dfrac{NAB}{K}\\), where N is the number of turns, A the area of the coil, B the magnetic field and K the torsion constant of the suspension.\nIt can be increased by:\n1. increasing the number of turns N,\n2. increasing the magnetic induction B (strong magnets),\n3. increasing the area A of the coil,\n4. decreasing the couple per unit twist K (a phosphor bronze suspension)."
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "MODERATE",
+      "stem": "How many photons per second emanate from a 50 mW laser of 640 nm?",
+      "solution": "Energy of one photon \\(E = \\dfrac{hc}{\\lambda} = \\dfrac{6.626 \\times 10^{-34} \\times 3 \\times 10^8}{640 \\times 10^{-9}} \\approx 3.1 \\times 10^{-19}\\) J.\nPhotons per second \\(n = \\dfrac{P}{E} = \\dfrac{50 \\times 10^{-3}}{3.1 \\times 10^{-19}} \\approx 1.6 \\times 10^{17}\\ \\mathrm{s^{-1}}\\)."
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "MODERATE",
+      "stem": "Derive the equation for inductance of a solenoid. Assume that the length of the solenoid is greater than its diameter.",
+      "solution": "Consider a long solenoid of length l, cross-sectional area A and N turns (\\(n = N/l\\) turns per unit length) carrying current i.\n1. The field inside is uniform: \\(B = \\mu_0 n i = \\dfrac{\\mu_0 N i}{l}\\).\n2. Flux through one turn \\(= BA = \\dfrac{\\mu_0 N i A}{l}\\).\n3. Flux linkage of the whole coil \\(N\\Phi = \\dfrac{\\mu_0 N^2 A i}{l}\\).\n4. Since \\(N\\Phi = Li\\), \\(L = \\dfrac{\\mu_0 N^2 A}{l} = \\mu_0 n^2 A l\\).\nWith a core of relative permeability \\(\\mu_r\\), \\(L = \\dfrac{\\mu_0\\mu_r N^2 A}{l}\\)."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "EASY",
+      "stem": "What are the differences between interference and diffraction?",
+      "solution": "| Interference | Diffraction |\n|---|---|\n| Superposition of waves from two coherent sources | Superposition of secondary wavelets from different parts of the same wavefront |\n| Fringes are of equal width | Fringes are of unequal width (central maximum is widest) |\n| All bright fringes have the same intensity | Intensity falls off for successive maxima |\n| Dark fringes are perfectly dark (good contrast) | Minima are not perfectly dark (poor contrast) |\n| Large number of fringes | Few fringes |"
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Flux and Gauss's Law",
+      "difficulty": "MODERATE",
+      "stem": "Obtain Gauss law from Coulomb's law.",
+      "solution": "Take a point charge +q and a sphere of radius r centred on it as the Gaussian surface.\n1. By Coulomb's law the field on the sphere is \\(E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2}\\), directed radially outward, so it is parallel to the area element \\(d\\vec{A}\\) everywhere.\n2. Flux \\(\\Phi_E = \\oint \\vec{E}\\cdot d\\vec{A} = E\\oint dA = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2} \\times 4\\pi r^2\\).\n3. \\(\\Phi_E = \\dfrac{q}{\\varepsilon_0}\\), independent of r.\nSince any closed surface around q is crossed by the same field lines, the result holds for any shape, and by superposition for any charges inside: \\(\\oint \\vec{E}\\cdot d\\vec{A} = \\dfrac{Q_{\\mathrm{encl}}}{\\varepsilon_0}\\). This is Gauss's law."
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "III",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Special Purpose p-n Junction Diodes",
+      "difficulty": "MODERATE",
+      "stem": "Determine the wavelength of the light emitted from LED, which is made up of GaAsP semiconductor, whose forbidden energy gap is 1.875 eV. Mention the colour of the light emitted (Given \\(h = 6.6 \\times 10^{-34}\\) J s).",
+      "solution": "\\(E_g = 1.875 \\times 1.6 \\times 10^{-19} = 3 \\times 10^{-19}\\) J.\n\\(\\lambda = \\dfrac{hc}{E_g} = \\dfrac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{3 \\times 10^{-19}} = 6.6 \\times 10^{-7}\\) m \\(= 660\\) nm.\nLight of 660 nm is red."
+    },
+    {
+      "ref": "Q34a",
+      "questionNumber": "34 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "MODERATE",
+      "stem": "Explain about simple microscope and obtain equation for magnification for near point focusing and normal focusing.",
+      "solution": "A simple microscope is a convex lens of short focal length f held close to the eye. The object is placed inside f, so the lens forms a virtual, erect, magnified image.\nNear point focusing (image at the near point D = 25 cm): magnification \\(m = \\dfrac{v}{u}\\). With the lens equation \\(\\dfrac{1}{v} - \\dfrac{1}{u} = \\dfrac{1}{f}\\), multiplying by v: \\(1 - \\dfrac{v}{u} = \\dfrac{v}{f}\\), so \\(m = 1 - \\dfrac{v}{f}\\). Putting \\(v = -D\\): \\(m = 1 + \\dfrac{D}{f}\\).\nNormal focusing (image at infinity, relaxed eye): the object is at the focus. Angular magnification \\(m = \\dfrac{\\theta_i}{\\theta_o}\\), where \\(\\theta_o = \\dfrac{h}{D}\\) (object at the near point, naked eye) and \\(\\theta_i = \\dfrac{h}{f}\\). So \\(m = \\dfrac{D}{f}\\).\nThe near point magnification is larger by 1, but normal focusing is more comfortable since the eye is relaxed."
+    },
+    {
+      "ref": "Q34b",
+      "questionNumber": "34 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Meter Bridge and Potentiometer",
+      "difficulty": "MODERATE",
+      "stem": "Explain the determination of unknown resistance using metre bridge.",
+      "alternativeTo": "Q34a",
+      "solution": "A metre bridge is a Wheatstone bridge made of a uniform wire AB one metre long stretched on a board. The unknown resistance P is in one gap and a known resistance Q in the other; a galvanometer joins the junction of P and Q to a jockey on the wire, and a cell is connected across AB.\n1. The jockey is slid along the wire until the galvanometer shows no deflection. Let the balancing length from A be \\(l_1\\); the rest of the wire is \\(l_2 = 100 - l_1\\) cm.\n2. At balance, \\(\\dfrac{P}{Q} = \\dfrac{R_{AJ}}{R_{JB}} = \\dfrac{r\\,l_1}{r\\,l_2}\\), where r is the resistance per unit length of the uniform wire.\n3. Hence \\(P = Q\\dfrac{l_1}{l_2}\\).\n4. The resistances are interchanged and the experiment repeated to remove end errors; the mean value of P is taken. The specific resistance follows from \\(\\rho = \\dfrac{P\\pi r^2}{L}\\) for a wire of radius r and length L."
+    },
+    {
+      "ref": "Q35a",
+      "questionNumber": "35 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+      "difficulty": "MODERATE",
+      "stem": "Calculate the magnetic field produced at a point along the axis of the current carrying circular coil. Write down the equation of the magnetic field at the center of the coil using Biot-Savart law.",
+      "solution": "Consider a circular loop of radius R carrying current I, and a point P on its axis at distance z from the centre. Each element \\(d\\vec{l}\\) is at distance \\(r = \\sqrt{R^2 + z^2}\\) from P and \\(d\\vec{l} \\perp \\vec{r}\\).\n1. By Biot-Savart law, \\(dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl}{R^2 + z^2}\\).\n2. dB from diametrically opposite elements has components perpendicular to the axis that cancel; the axial components \\(dB\\sin\\phi\\) add, where \\(\\sin\\phi = \\dfrac{R}{\\sqrt{R^2 + z^2}}\\).\n3. \\(B = \\oint \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl}{R^2 + z^2}\\cdot\\dfrac{R}{\\sqrt{R^2 + z^2}} = \\dfrac{\\mu_0 I R}{4\\pi(R^2 + z^2)^{3/2}} \\times 2\\pi R\\).\n4. \\(B = \\dfrac{\\mu_0 I R^2}{2(R^2 + z^2)^{3/2}}\\) along the axis; for N turns multiply by N.\nAt the centre, z = 0: \\(B = \\dfrac{\\mu_0 I}{2R}\\) (\\(\\dfrac{\\mu_0 N I}{2R}\\) for N turns)."
+    },
+    {
+      "ref": "Q35b",
+      "questionNumber": "35 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "MODERATE",
+      "stem": "Derive the equation for angle of deviation produced by a prism and thus obtain the equation for refractive index of material of the prism.",
+      "alternativeTo": "Q35a",
+      "solution": "Let a ray fall on face AB of a prism of angle A at incidence \\(i_1\\), refract at \\(r_1\\), meet face AC at \\(r_2\\) and emerge at \\(e\\).\n1. Deviation at the first face is \\(i_1 - r_1\\) and at the second face \\(e - r_2\\). Total deviation \\(d = (i_1 + e) - (r_1 + r_2)\\).\n2. In the quadrilateral formed by the faces and the normals, the angle between the normals is \\(180^\\circ - A\\); in the triangle formed by the normals and the ray inside, \\(r_1 + r_2 + (180^\\circ - A) = 180^\\circ\\), so \\(r_1 + r_2 = A\\).\n3. Hence \\(d = i_1 + e - A\\).\n4. At minimum deviation D the ray passes symmetrically: \\(i_1 = e = i\\) and \\(r_1 = r_2 = r\\). Then \\(r = \\dfrac{A}{2}\\) and \\(i = \\dfrac{A + D}{2}\\).\n5. By Snell's law \\(n = \\dfrac{\\sin i}{\\sin r}\\), so \\(n = \\dfrac{\\sin\\left(\\dfrac{A + D}{2}\\right)}{\\sin\\left(\\dfrac{A}{2}\\right)}\\)."
+    },
+    {
+      "ref": "Q36a",
+      "questionNumber": "36 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "MODERATE",
+      "stem": "Obtain Einstein's photoelectric equation with necessary explanations.",
+      "solution": "Einstein treated light as a stream of photons, each of energy \\(h\\nu\\). When a photon falls on a metal it gives all its energy to one electron in a single encounter.\n1. Part of this energy, the work function \\(\\phi_0\\), is used to free the electron from the surface; the rest appears as the kinetic energy of the emitted electron.\n2. For the most loosely bound electrons: \\(h\\nu = \\phi_0 + \\dfrac{1}{2}mv_{\\max}^2\\).\n3. Writing \\(\\phi_0 = h\\nu_0\\), where \\(\\nu_0\\) is the threshold frequency: \\(\\dfrac{1}{2}mv_{\\max}^2 = h(\\nu - \\nu_0)\\). This is Einstein's photoelectric equation.\nExplanations: if \\(\\nu < \\nu_0\\) no electron is emitted, however intense the light; the maximum kinetic energy rises linearly with \\(\\nu\\) and does not depend on intensity; more intense light means more photons and so more electrons (larger current); emission is instantaneous since each photon is absorbed in one encounter."
+    },
+    {
+      "ref": "Q36b",
+      "questionNumber": "36 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "MODERATE",
+      "stem": "Find out the phase relationship between the voltage and current in a pure inductive circuit. Draw the phasor and wave diagrams.",
+      "alternativeTo": "Q36a",
+      "solution": "Let an alternating voltage \\(v = V_m \\sin\\omega t\\) be applied across a pure inductor L.\n1. The induced emf opposes the change of current, so \\(v = L\\dfrac{di}{dt}\\), giving \\(di = \\dfrac{V_m}{L}\\sin\\omega t\\,dt\\).\n2. Integrating: \\(i = -\\dfrac{V_m}{\\omega L}\\cos\\omega t = I_m \\sin\\left(\\omega t - \\dfrac{\\pi}{2}\\right)\\), with \\(I_m = \\dfrac{V_m}{X_L}\\) and \\(X_L = \\omega L\\).\n3. So the current lags behind the voltage by \\(\\dfrac{\\pi}{2}\\) (90°).\nPhasor diagram: the voltage phasor \\(V_m\\) is drawn along a line at angle \\(\\omega t\\); the current phasor \\(I_m\\) is drawn 90° behind it (clockwise), both rotating anticlockwise with angular speed \\(\\omega\\).\nWave diagram: v is a sine curve and i is a sine curve of the same frequency shifted to the right by a quarter cycle, so i reaches its peak a quarter period after v."
+    },
+    {
+      "ref": "Q37a",
+      "questionNumber": "37 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Communication Systems",
+      "subtopic": "Modulation",
+      "difficulty": "EASY",
+      "stem": "List out the advantages and limitations of frequency modulation.",
+      "solution": "Advantages:\n1. Large decrease in noise, so better signal to noise ratio.\n2. The operating range is quite large.\n3. Efficiency of transmission is very high, since the amplitude (and power) of the wave stays constant.\n4. FM bandwidth covers the whole audio range, so the sound quality is high.\nLimitations:\n1. FM needs a much wider channel (bandwidth) than AM.\n2. FM transmitters and receivers are more complex and costly.\n3. FM reception is limited to line of sight, so the area of reception is smaller than for AM."
+    },
+    {
+      "ref": "Q37b",
+      "questionNumber": "37 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Displacement Current",
+      "difficulty": "MODERATE",
+      "stem": "Explain the Maxwell's modification of Ampere's circuital law.",
+      "alternativeTo": "Q37a",
+      "solution": "Ampere's law \\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_C\\) gives a contradiction for a charging capacitor: for a surface crossing the wire the enclosed current is I, but for a surface passing between the plates no conduction current crosses it, though B on the same loop is the same.\nMaxwell resolved this by noting that between the plates the electric flux changes with time. The changing flux is equivalent to a current, the displacement current \\(I_d = \\varepsilon_0\\dfrac{d\\Phi_E}{dt}\\).\nDuring charging, \\(\\Phi_E = \\dfrac{q}{\\varepsilon_0}\\), so \\(I_d = \\dfrac{dq}{dt} = I\\): the displacement current between the plates equals the conduction current in the wire.\nModified law (Ampere-Maxwell law): \\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0\\left(I_C + \\varepsilon_0\\dfrac{d\\Phi_E}{dt}\\right)\\).\nSo a magnetic field is produced both by conduction current and by a changing electric field; this is the basis of electromagnetic waves."
+    },
+    {
+      "ref": "Q38a",
+      "questionNumber": "38 (a)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Dipole and Dipole in a Uniform Field",
+      "difficulty": "MODERATE",
+      "stem": "Calculate the electric field due to a dipole at a point on the axial line.",
+      "solution": "Let a dipole of charges \\(+q\\) at B and \\(-q\\) at A, separated by 2a, have dipole moment \\(p = 2qa\\) along AB. Let P be on the axis at distance r from the centre O, on the side of +q.\n1. Field at P due to +q (distance \\(r - a\\)), along BP: \\(E_+ = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{(r - a)^2}\\).\n2. Field at P due to -q (distance \\(r + a\\)), towards A: \\(E_- = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{(r + a)^2}\\).\n3. Net field along the dipole moment: \\(E = \\dfrac{q}{4\\pi\\varepsilon_0}\\left[\\dfrac{1}{(r - a)^2} - \\dfrac{1}{(r + a)^2}\\right] = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{4aqr}{(r^2 - a^2)^2}\\).\n4. \\(\\vec{E} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2pr}{(r^2 - a^2)^2}\\hat{p}\\).\nFor \\(r \\gg a\\): \\(\\vec{E} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2\\vec{p}}{r^3}\\), directed along \\(\\vec{p}\\)."
+    },
+    {
+      "ref": "Q38b",
+      "questionNumber": "38 (b)",
+      "section": "IV",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Nuclear Energy",
+      "difficulty": "MODERATE",
+      "stem": "What is nuclear reactor? Write note on Moderators, Control rods and Cooling system.",
+      "alternativeTo": "Q38a",
+      "solution": "A nuclear reactor is a system in which a self-sustained, controlled nuclear fission chain reaction takes place, and the energy released is used, for example to generate electricity.\nModerators: the fast neutrons released in fission must be slowed to thermal energies to cause further fission of U-235. A moderator slows them by elastic collisions without absorbing them. Ordinary water, heavy water and graphite are used.\nControl rods: rods of materials that absorb neutrons strongly, such as cadmium or boron, are inserted into the core. Pushing them in or pulling them out controls the number of neutrons and so keeps the reaction rate steady; fully inserted, they stop the reaction.\nCooling system: a coolant (water, heavy water or liquid sodium) circulates through the core and carries away the heat produced. This heat makes steam in a heat exchanger, which drives a turbine to generate electricity; the coolant also keeps the core from overheating."
+    }
+  ]
+}
