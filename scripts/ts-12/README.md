@@ -14,10 +14,30 @@ MCQs, so no mocks and no key. Every model answer is ours.
 | 2025-0293 | Mathematics Paper IIB | 75 | as IIA |
 | 2025-0227 | Botany Paper II | 60 | as Physics |
 | 2025-0231 | Zoology Paper II | 60 | as Physics |
+| 2024-0219 · 2023-0219 | Physics Paper II | 60 | as 2025 |
+| 2024-0223 | Chemistry Paper II | 60 | as 2025 |
+| 2024-0266 · 2023-0266 | Mathematics Paper IIA | 75 | as 2025 |
+| 2023-0293 | Mathematics Paper IIB | 75 | as 2025 |
+| 2024-0227 · 2023-0227 | Botany Paper II | 60 | as 2025 |
+| 2023-0231 | Zoology Paper II | 60 | as 2025 |
 
 Source: scans of the board's print hosted by Sakshi Education ("Previous
 Papers-2025"); see config.ts. No 2026 board-print scan was openly available on
 2026-12-06.
+
+2024 and 2023 (added 2026-12-07) are Sakshi's "Previous Papers-2024/2023" scans,
+saved to `SOURCE_ROOT` as `<year>_<Subject>.pdf`. 2024 Chemistry is a phone
+photo of a candidate's copy (pen ticks on the question numbers, ignored). Not
+found as a board-print scan: 2024 Zoology, 2024 Maths IIB, 2023 Chemistry
+(Sakshi's 2024 list and its PDF folder stop at four papers, its 2023 list at
+five).
+
+Telangana repeats questions year to year. A repeat printed word for word (or
+differing only in capitals or an article) copies the earlier paper's row, so
+it hashes the same and `commit.ts` absorbs it under the new paper instead of
+adding a duplicate: 2024 and 2023 carry 42 such rows (156 new rows of 198 transcribed). Every Maths answer was
+checked numerically by a script (integrals, derivatives of the answers, the
+counting and probability results) as the second derivation.
 
 ## Adding a paper
 

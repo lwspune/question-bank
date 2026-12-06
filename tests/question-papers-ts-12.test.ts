@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { KINDS, PAPER_RULES, SECTIONS, subtopicCatalog } from "../scripts/ts-12/config";
+import { KINDS, PAPERS, PAPER_RULES, SECTIONS, subtopicCatalog } from "../scripts/ts-12/config";
 import { tsManifest, paperIssues, type TsPaper } from "../scripts/ts-12/lib";
 
 // Telangana Board (TGBIE) Class 12 papers: Sections A (all), B and C ("answer
@@ -13,8 +13,17 @@ const papers = readdirSync(DATA)
   .map((f) => JSON.parse(readFileSync(join(DATA, f), "utf8")) as TsPaper);
 
 describe("tsManifest (Telangana Board Class 12)", () => {
-  it("has all six papers", () => {
-    expect(papers.length).toBe(6);
+  it("has all fifteen papers", () => {
+    // 2025: all six. 2024: no open scan of Zoology or Maths IIB. 2023: no open scan of Chemistry.
+    expect(papers.map((p) => `${p.year}-${p.paper}`).sort()).toEqual([
+      "2023-0219", "2023-0227", "2023-0231", "2023-0266", "2023-0293",
+      "2024-0219", "2024-0223", "2024-0227", "2024-0266",
+      "2025-0219", "2025-0223", "2025-0227", "2025-0231", "2025-0266", "2025-0293",
+    ]);
+  });
+
+  it("every data file is listed in PAPERS with its kind", () => {
+    for (const p of papers) expect(PAPERS[`${p.year}-${p.paper}`]?.kind).toBe(p.kind);
   });
 
   it.each(papers.map((p) => [`${p.year}-${p.paper}`, p] as const))("%s passes the solved gate and reaches its printed maximum", (_id, paper) => {

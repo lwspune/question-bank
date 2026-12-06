@@ -60,6 +60,17 @@ export const PAPERS: Record<string, { kind: TsPaperKind; source: string }> = {
   "2025-0293": { kind: "maths2b", source: "sakshi: TG-Sr.Inter-Maths-2B_EM.pdf" },
   "2025-0227": { kind: "botany", source: "sakshi: TG_Inter_II yr_Botany.pdf" },
   "2025-0231": { kind: "zoology", source: "sakshi: TG_Inter_II yr_Zoology.pdf" },
+  // 2024 and 2023: Sakshi's board-print scans, saved to SOURCE_ROOT (2026-12-07). 2024 Zoology and
+  // Maths IIB, and 2023 Chemistry, have no open board-print scan, so they are not here.
+  "2024-0219": { kind: "physics", source: "2024_Physics.pdf" },
+  "2024-0223": { kind: "chemistry", source: "2024_Chemistry.pdf" },
+  "2024-0227": { kind: "botany", source: "2024_Botany.pdf" },
+  "2024-0266": { kind: "maths2a", source: "2024_Maths_IIA.pdf" },
+  "2023-0219": { kind: "physics", source: "2023_Physics.pdf" },
+  "2023-0227": { kind: "botany", source: "2023_Botany.pdf" },
+  "2023-0231": { kind: "zoology", source: "2023_Zoology.pdf" },
+  "2023-0266": { kind: "maths2a", source: "2023_Maths_IIA.pdf" },
+  "2023-0293": { kind: "maths2b", source: "2023_Maths_IIB.pdf" },
 };
 
 /**
