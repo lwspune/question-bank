@@ -30,6 +30,7 @@ export type ExamSlug =
   | "up-board-12"
   | "karnataka-12"
   | "bihar-12"
+  | "mp-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -81,7 +82,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -772,6 +773,25 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // whole paper is not a timed MCQ mock; chapter tests are a follow-up.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "Bihar Board",
+    std: 12,
+  },
+  {
+    slug: "mp-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "MP Board Class 12",
+    examName: "MP Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // MPBSE's Higher Secondary papers of 2025 (March) and 2026 (February), Set A
+    // of Physics, Chemistry, Mathematics and Biology (scripts/mpbse-12/). No key
+    // is published, so every answer is ours. English only (owner, 2026-12-04):
+    // the Hindi print is not stored. NOT boardExam, for the isc-12 reason: no
+    // textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Q1 prints six MCQs a paper, the rest is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "MP Board",
     std: 12,
   },
   {
