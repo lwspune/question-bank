@@ -64,10 +64,11 @@ A question defective as printed keeps its print and opens its solution with a
 **Note:** paragraph (2025 Maths Q10 and 2023 Maths Q7 omit "= 0"). No MCQ
 needed grace.
 
-A question the board reprints word for word (2023 Chemistry Q16 = 2025 Q16;
-2023 Maths Q11 = 2024 Q1) has the same content hash, so `commit.ts` leaves the row
-committed first where it is ("absorbed") and the other paper's page links it
-by hash.
+A question the board reprints word for word has the same content hash, so
+`commit.ts` leaves the row committed first where it is ("absorbed") and the
+other paper's page links it by hash. Seven did on 2026-12-07: 2022 Biology B9,
+2023 Maths Q7 and Q45b, 2023 Physics Q34b, 2023 Biology Z20b, 2024 Maths Q1
+and Q21.
 
 ## Figures
 
@@ -101,7 +102,8 @@ npx tsx <worktree>/scripts/question-papers/build.ts --exam=tamil-nadu-12 [--appl
 
 ## Results
 
-16 papers, 744 transcribed rows (264 MCQ, 480 written), 7 figures (2023 and
-2024 added 372 rows and 4 figures, 2026-12-07). No mocks: 15-20 MCQs a
+16 papers, 744 transcribed rows (264 MCQ, 480 written), 7 figures. 2023 and
+2024 (2026-12-07) added 372 transcribed rows: 365 new in the bank, 7 absorbed.
+No mocks: 15-20 MCQs a
 paper over about 50 chapters leaves no chapter near a chapter test's floor of
 10.
