@@ -7,9 +7,10 @@ import {
   upsertPlan,
   setPlanActive,
   readPaywallSettings,
-  savePaywallSettings, saveBrandingSettings, saveAnswerCheckPrice,
+  savePaywallSettings, saveBrandingSettings, saveAnswerCheckPrice, saveScoreReportPrice,
 } from "@/lib/billing/admin";
 import { parseAnswerCheckPrice } from "@/lib/answerSheets/checkout";
+import { SCORE_REPORTS } from "@/lib/scoreCalc/reportOrder";
 import type { PlanInput } from "@/lib/billing/plans";
 import { isPaywallLimit } from "@/lib/billing/paywallSettings";
 import { parseBrandingSwitches } from "@/lib/export/branding";
@@ -22,7 +23,8 @@ type Body =
   | { action: "setActive"; id: string; active: boolean }
   | { action: "saveSettings"; which?: string; enabled: boolean; limit: number }
   | { action: "saveBranding"; watermark: boolean; siteUrl: boolean; nameLine: boolean }
-  | { action: "saveAnswerCheckPrice"; rupees: number };
+  | { action: "saveAnswerCheckPrice"; rupees: number }
+  | { action: "saveScoreReportPrice"; rupees: number };
 
 /** Every public page that renders a price or the free-mock number. */
 const PAGES_QUOTING_PLANS = ["/pricing", "/terms", "/refunds"];
@@ -90,6 +92,16 @@ export async function POST(request: NextRequest) {
         if (!parsed.ok) return bad(parsed.message);
         const result = await saveAnswerCheckPrice(parsed.paise);
         if (result.kind === "error") return err500(result.message);
+        return NextResponse.json({ ok: true, settings: result.settings });
+      }
+      case "saveScoreReportPrice": {
+        // A score calculator's full report (migration 0325). Read per order; the
+        // cached calculator page quotes it, so refresh that page now.
+        const parsed = parseAnswerCheckPrice(body.rupees);
+        if (!parsed.ok) return bad(parsed.message);
+        const result = await saveScoreReportPrice(parsed.paise);
+        if (result.kind === "error") return err500(result.message);
+        for (const slug of Object.keys(SCORE_REPORTS)) revalidatePath(`/score-calculator/${slug}`);
         return NextResponse.json({ ok: true, settings: result.settings });
       }
       default:
