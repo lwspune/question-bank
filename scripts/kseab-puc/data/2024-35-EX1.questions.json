@@ -1,0 +1,948 @@
+{
+  "paper": "35-EX1",
+  "year": 2024,
+  "subject": "maths",
+  "pages": "1 cover (A1-2024, 35 (NS)); 2-10 Kannada version; 11-18 English version (11-14 Part A, 14-15 Part B, 15-16 Part C, 17-18 Part D, 18 Part E, a regular part with an internal OR on each question). Scan of the board's print",
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Relations",
+      "difficulty": "EASY",
+      "stem": "The relation \\(R\\) in the set \\(\\{1, 2, 3\\}\\) given by \\(R = \\{(1, 1), (2, 2), (1, 2), (2, 3), (3, 3)\\}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "Reflexive"
+        },
+        {
+          "label": "B",
+          "text": "Reflexive and Symmetric"
+        },
+        {
+          "label": "C",
+          "text": "Reflexive and Transitive"
+        },
+        {
+          "label": "D",
+          "text": "Symmetric and Transitive"
+        }
+      ],
+      "solution": "\\((1, 1), (2, 2), (3, 3) \\in R\\), so \\(R\\) is reflexive.\n\\((1, 2) \\in R\\) but \\((2, 1) \\notin R\\): not symmetric.\n\\((1, 2), (2, 3) \\in R\\) but \\((1, 3) \\notin R\\): not transitive. So \\(R\\) is reflexive only.\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "One-One and Onto Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(f: Z \\to Z\\), where \\(Z\\) is the set of integers is defined as \\(f(x) = 3x\\) then",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(f\\) is both one-one and onto"
+        },
+        {
+          "label": "B",
+          "text": "\\(f\\) is many one and onto"
+        },
+        {
+          "label": "C",
+          "text": "\\(f\\) is one-one but not onto"
+        },
+        {
+          "label": "D",
+          "text": "\\(f\\) is neither one-one nor onto"
+        }
+      ],
+      "solution": "\\(3x_1 = 3x_2 \\Rightarrow x_1 = x_2\\), so \\(f\\) is one-one. But 1 (or any integer not a multiple of 3) is not \\(3x\\) for an integer \\(x\\), so \\(f\\) is not onto.\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "difficulty": "EASY",
+      "stem": "The principal value branch of \\(\\sin^{-1}x\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((0, \\pi)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\([0, \\pi]\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\([0, 2\\pi]\\)"
+        }
+      ],
+      "solution": "\\(\\sin^{-1}: [-1, 1] \\to \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\) is the principal value branch.\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Matrices",
+      "subtopic": "Order and Types of Matrices",
+      "difficulty": "EASY",
+      "stem": "If \\(A = [a_{ij}]\\) is a \\(2 \\times 2\\) matrix whose elements are given by \\(a_{ij} = \\dfrac{i}{j}\\) then \\(A\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix} 1 & \\frac{1}{2} \\\\ 2 & 1 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix} 0 & 2 \\\\ \\frac{1}{2} & 0 \\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix} 1 & 2 \\\\ \\frac{1}{2} & 1 \\end{bmatrix}\\)"
+        }
+      ],
+      "solution": "\\(a_{11} = 1\\), \\(a_{12} = \\frac{1}{2}\\), \\(a_{21} = \\frac{2}{1} = 2\\), \\(a_{22} = 1\\).\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "EASY",
+      "stem": "If \\(A\\) is an invertible matrix of order \\(2 \\times 2\\), \\(\\det(A) = 5\\) then \\(\\det(A^{-1})\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "5"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{25}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{1}{5}\\)"
+        },
+        {
+          "label": "D",
+          "text": "25"
+        }
+      ],
+      "solution": "\\(AA^{-1} = I\\) gives \\(\\det(A)\\det(A^{-1}) = 1\\), so \\(\\det(A^{-1}) = \\frac{1}{5}\\).\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "The function \\(f: R \\to R\\) defined as \\(f(x) = [x]\\), where \\([x]\\) denotes the greatest integer less than or equal to \\(x\\). For what values of \\(x\\) in the interval \\(2 < x < 5\\) given below \\(f(x)\\) is not differentiable?",
+      "options": [
+        {
+          "label": "A",
+          "text": "2 and 5"
+        },
+        {
+          "label": "B",
+          "text": "3 and 5"
+        },
+        {
+          "label": "C",
+          "text": "4 and 5"
+        },
+        {
+          "label": "D",
+          "text": "3 and 4"
+        }
+      ],
+      "solution": "The greatest integer function jumps at every integer, so it is discontinuous, and hence not differentiable, there. The integers in \\(2 < x < 5\\) are 3 and 4.\n\n**Answer: (d)**",
+      "answer": "D"
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "If \\(y = \\sin(x^2 + 5)\\) then \\(\\dfrac{dy}{dx}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\cos(x^2 + 5)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(-2x\\cos(x^2 + 5)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\cos(x^2 + 5)(2x + 5)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2x\\cos(x^2 + 5)\\)"
+        }
+      ],
+      "solution": "By the chain rule, \\(\\frac{dy}{dx} = \\cos(x^2 + 5) \\cdot 2x\\).\n\n**Answer: (d)**",
+      "answer": "D"
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "EASY",
+      "stem": "The maximum value of the function \\(f(x) = x\\), \\(x \\in (1, 2)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "do not have maximum value"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "2"
+        }
+      ],
+      "solution": "On the open interval \\((1, 2)\\), \\(f(x) = x\\) takes values as close to 2 as we like but never reaches 2 (\\(x = 2\\) is not in the domain). So it has no maximum value.\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integration as the Inverse of Differentiation",
+      "difficulty": "EASY",
+      "stem": "\\(\\displaystyle\\int \\sec x(\\sec x + \\tan x)\\,dx\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sec^2 x + \\tan x + c\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sec x + \\tan x + c\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sec x - \\tan x + c\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-\\tan x - \\sec x + c\\)"
+        }
+      ],
+      "solution": "\\(\\int(\\sec^2 x + \\sec x\\tan x)\\,dx = \\tan x + \\sec x + c\\).\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Special Forms",
+      "difficulty": "EASY",
+      "stem": "\\(\\displaystyle\\int e^x(\\sin x + \\cos x)\\,dx\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(e^x\\cos x + c\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(e^x\\tan x + c\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(e^x\\sin x + c\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-e^x\\cos x + c\\)"
+        }
+      ],
+      "solution": "\\(\\int e^x[f(x) + f'(x)]\\,dx = e^x f(x) + c\\). Here \\(f(x) = \\sin x\\), \\(f'(x) = \\cos x\\), so the integral is \\(e^x\\sin x + c\\).\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "The projection of the vector \\(\\vec{a} = \\hat{i} + 3\\hat{j} + 7\\hat{k}\\) along x-axis is",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "3"
+        },
+        {
+          "label": "C",
+          "text": "7"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "solution": "The projection along the x-axis is \\(\\vec{a} \\cdot \\hat{i} = 1\\).\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Types of Vectors",
+      "difficulty": "EASY",
+      "stem": "The unit vector in the direction of \\(\\vec{a} = \\hat{i} + \\hat{j} + 2\\hat{k}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\hat{i} - \\hat{j} - 2\\hat{k}}{6}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\hat{i} + \\hat{j} + 2\\hat{k}}{\\sqrt{6}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\hat{i} - \\hat{j} + 2\\hat{k}}{6}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\hat{i} + \\hat{j} - 2\\hat{k}}{\\sqrt{6}}\\)"
+        }
+      ],
+      "solution": "\\(|\\vec{a}| = \\sqrt{1 + 1 + 4} = \\sqrt{6}\\), so \\(\\hat{a} = \\frac{\\hat{i} + \\hat{j} + 2\\hat{k}}{\\sqrt{6}}\\).\n\n**Answer: (b)**",
+      "answer": "B"
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Direction Cosines and Direction Ratios",
+      "difficulty": "EASY",
+      "stem": "If a line makes \\(90^\\circ\\), \\(135^\\circ\\), \\(45^\\circ\\) with the x, y and z axes respectively then direction cosines are",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(0, \\dfrac{-1}{\\sqrt{2}}, \\dfrac{1}{\\sqrt{2}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(0, \\dfrac{1}{\\sqrt{2}}, \\dfrac{1}{\\sqrt{2}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(1, \\dfrac{-1}{\\sqrt{2}}, \\dfrac{1}{\\sqrt{2}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(1, \\dfrac{1}{\\sqrt{2}}, \\dfrac{-1}{\\sqrt{2}}\\)"
+        }
+      ],
+      "solution": "\\(\\cos 90^\\circ = 0\\), \\(\\cos 135^\\circ = -\\frac{1}{\\sqrt{2}}\\), \\(\\cos 45^\\circ = \\frac{1}{\\sqrt{2}}\\).\n\n**Answer: (a)**",
+      "answer": "A"
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "EASY",
+      "stem": "Which of the following is a non negative constraints in a Linear Programming Problem?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(x \\ge 0, y \\le 0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(x \\le 0, y \\le 0\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(x \\ge 0, y \\ge 0\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(x \\le 0, y \\ge 0\\)"
+        }
+      ],
+      "solution": "The non-negative constraints require both decision variables to be non-negative: \\(x \\ge 0\\), \\(y \\ge 0\\).\n\n**Answer: (c)**",
+      "answer": "C"
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Multiplication Theorem on Probability",
+      "difficulty": "EASY",
+      "stem": "If two cards are drawn without replacement from a pack of 52 playing cards then the probability that both the cards are black is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{26}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{4}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{25}{104}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{25}{102}\\)"
+        }
+      ],
+      "solution": "There are 26 black cards. \\(P = \\frac{26}{52} \\times \\frac{25}{51} = \\frac{25}{102}\\).\n\n**Answer: (d)**",
+      "answer": "D"
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Evaluating Inverse Trigonometric Expressions",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer from those given in the bracket: \\(\\left(0,\\ 1,\\ 2,\\ 3,\\ \\frac{1}{2},\\ 6\\right)\\)",
+      "stem": "The value of \\(\\sin(\\operatorname{cosec}^{-1} 2)\\) is __________.",
+      "solution": "\\(\\frac{1}{2}\\). \\(\\operatorname{cosec}^{-1} 2 = \\frac{\\pi}{6}\\) and \\(\\sin\\frac{\\pi}{6} = \\frac{1}{2}\\)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer from those given in the bracket: \\(\\left(0,\\ 1,\\ 2,\\ 3,\\ \\frac{1}{2},\\ 6\\right)\\)",
+      "stem": "If \\(A\\) is a square matrix of order \\(2 \\times 2\\) and \\(|A| = 8\\) then \\(\\left|\\frac{1}{2}A\\right|\\) is __________.",
+      "solution": "**2.** For an \\(n \\times n\\) matrix \\(|kA| = k^n|A|\\), so \\(\\left|\\frac{1}{2}A\\right| = \\frac{1}{4} \\times 8 = 2\\)."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Order and Degree of a Differential Equation",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer from those given in the bracket: \\(\\left(0,\\ 1,\\ 2,\\ 3,\\ \\frac{1}{2},\\ 6\\right)\\)",
+      "stem": "The order of the differential equation \\(\\dfrac{d^3y}{dx^3} + y^2 + e^{\\frac{dy}{dx}} = 0\\) is __________.",
+      "solution": "**3.** The highest order derivative present is \\(\\frac{d^3y}{dx^3}\\)."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Direction Cosines and Direction Ratios",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer from those given in the bracket: \\(\\left(0,\\ 1,\\ 2,\\ 3,\\ \\frac{1}{2},\\ 6\\right)\\)",
+      "stem": "Two lines with direction ratios 1, 3, 5 and 2, \\(K\\), 10 are parallel then the value of \\(K\\) is __________.",
+      "solution": "**6.** Parallel lines have proportional direction ratios: \\(\\frac{1}{2} = \\frac{3}{K} = \\frac{5}{10}\\), so \\(K = 6\\)."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "A",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "context": "Fill in the blanks by choosing the appropriate answer from those given in the bracket: \\(\\left(0,\\ 1,\\ 2,\\ 3,\\ \\frac{1}{2},\\ 6\\right)\\)",
+      "stem": "If \\(F\\) is an event of the sample space \\(S\\) and \\(P(F) \\ne 0\\) then \\(P(S/F)\\) is __________.",
+      "solution": "**1.** \\(P(S|F) = \\frac{P(S \\cap F)}{P(F)} = \\frac{P(F)}{P(F)} = 1\\)."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "Show that \\(\\sin^{-1}\\left(2x\\sqrt{1 - x^2}\\right) = 2\\sin^{-1}x\\), \\(-\\dfrac{1}{\\sqrt{2}} \\le x \\le \\dfrac{1}{\\sqrt{2}}\\).",
+      "solution": "Put \\(x = \\sin\\theta\\). For \\(-\\frac{1}{\\sqrt{2}} \\le x \\le \\frac{1}{\\sqrt{2}}\\), \\(\\theta \\in \\left[-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right]\\), and \\(\\sqrt{1 - x^2} = \\cos\\theta\\).\n\\(\\sin^{-1}(2\\sin\\theta\\cos\\theta) = \\sin^{-1}(\\sin 2\\theta) = 2\\theta\\), since \\(2\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\).\n\\(= 2\\sin^{-1}x\\)."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Area of a Triangle",
+      "difficulty": "EASY",
+      "stem": "Find the equation of the line joining the points (3, 1) and (9, 3) using determinants.",
+      "solution": "If \\((x, y)\\) is on the line, the three points are collinear, so the area of the triangle they form is zero:\n\\(\\begin{vmatrix} x & y & 1 \\\\ 3 & 1 & 1 \\\\ 9 & 3 & 1 \\end{vmatrix} = 0\\)\n\\(x(1 - 3) - y(3 - 9) + 1(9 - 9) = 0\\), so \\(-2x + 6y = 0\\), that is \\(x - 3y = 0\\)."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(2x + 3y = \\sin y\\) then find \\(\\dfrac{dy}{dx}\\).",
+      "solution": "Differentiating: \\(2 + 3\\frac{dy}{dx} = \\cos y\\,\\frac{dy}{dx}\\), so \\((\\cos y - 3)\\frac{dy}{dx} = 2\\) and \\(\\frac{dy}{dx} = \\frac{2}{\\cos y - 3}\\)."
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Rate of Change of Quantities",
+      "difficulty": "EASY",
+      "stem": "The radius of a circle is increasing at the rate of 0.7 cm/s. What is the rate of increase of its circumference?",
+      "solution": "\\(C = 2\\pi r\\), so \\(\\frac{dC}{dt} = 2\\pi\\frac{dr}{dt} = 2\\pi \\times 0.7 = 1.4\\pi\\) cm/s (about 4.4 cm/s)."
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Increasing and Decreasing Functions",
+      "difficulty": "EASY",
+      "stem": "Find the interval in which the function \\(f\\) given by \\(f(x) = 2x^2 - 3x\\) is decreasing.",
+      "solution": "\\(f'(x) = 4x - 3\\). \\(f'(x) < 0\\) when \\(x < \\frac{3}{4}\\), so \\(f\\) is strictly decreasing in \\(\\left(-\\infty, \\frac{3}{4}\\right)\\)."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Partial Fractions",
+      "difficulty": "EASY",
+      "stem": "Find \\(\\displaystyle\\int \\frac{x}{(x + 1)(x + 2)}\\,dx\\).",
+      "solution": "\\(\\frac{x}{(x + 1)(x + 2)} = \\frac{A}{x + 1} + \\frac{B}{x + 2}\\), so \\(x = A(x + 2) + B(x + 1)\\).\n\\(x = -1\\): \\(A = -1\\); \\(x = -2\\): \\(B = 2\\).\n\\(\\int\\left(\\frac{-1}{x + 1} + \\frac{2}{x + 2}\\right)dx = -\\log|x + 1| + 2\\log|x + 2| + C = \\log\\frac{(x + 2)^2}{|x + 1|} + C\\)."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "Evaluate \\(\\displaystyle\\int_1^{\\sqrt{3}} \\frac{dx}{1 + x^2}\\).",
+      "solution": "\\(\\left[\\tan^{-1}x\\right]_1^{\\sqrt{3}} = \\tan^{-1}\\sqrt{3} - \\tan^{-1}1 = \\frac{\\pi}{3} - \\frac{\\pi}{4} = \\frac{\\pi}{12}\\)."
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Section Formula",
+      "difficulty": "EASY",
+      "stem": "Consider two points P and Q with position vectors \\(\\vec{OP} = 3\\vec{a} - 2\\vec{b}\\) and \\(\\vec{OQ} = \\vec{a} + \\vec{b}\\). Find the position vector of a point R which divides the line joining P and Q internally in the ratio 2 : 1.",
+      "solution": "\\(\\vec{OR} = \\frac{2\\vec{OQ} + 1\\cdot\\vec{OP}}{2 + 1} = \\frac{2(\\vec{a} + \\vec{b}) + (3\\vec{a} - 2\\vec{b})}{3} = \\frac{5\\vec{a}}{3}\\)."
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "EASY",
+      "stem": "Find the angle between the lines \\(\\dfrac{x}{2} = \\dfrac{y}{2} = \\dfrac{z}{1}\\) and \\(\\dfrac{x - 5}{4} = \\dfrac{y - 2}{1} = \\dfrac{z - 3}{8}\\).",
+      "solution": "Direction ratios: \\((2, 2, 1)\\) and \\((4, 1, 8)\\).\n\\(\\cos\\theta = \\frac{|2(4) + 2(1) + 1(8)|}{\\sqrt{4 + 4 + 1}\\sqrt{16 + 1 + 64}} = \\frac{18}{3 \\times 9} = \\frac{2}{3}\\), so \\(\\theta = \\cos^{-1}\\frac{2}{3}\\)."
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "Two coins are tossed once, where the events E and F are defined as\nE: Tail appears on one coin\nF: One coin shows Head\nFind P(E/F).",
+      "solution": "\\(S = \\{HH, HT, TH, TT\\}\\). \\(E = \\{HT, TH\\}\\) (a tail on exactly one coin), \\(F = \\{HT, TH\\}\\) (a head on exactly one coin).\n\\(E \\cap F = \\{HT, TH\\}\\), so \\(P(E|F) = \\frac{P(E \\cap F)}{P(F)} = \\frac{2/4}{2/4} = 1\\)."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "EASY",
+      "stem": "Let A and B be 2 independent events such that P(A) = 0.3 and P(B) = 0.6. Find\na) P(A and not B)\nb) P(neither A nor B).",
+      "solution": "For independent events, A and B' (and A', B') are also independent.\na) \\(P(A \\cap B') = P(A)P(B') = 0.3 \\times 0.4 = 0.12\\).\nb) \\(P(A' \\cap B') = P(A')P(B') = 0.7 \\times 0.4 = 0.28\\)."
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Relations",
+      "difficulty": "EASY",
+      "stem": "Show that the relation \\(R\\) in the set of real numbers \\(\\mathbf{R}\\) defined as \\(R = \\{(a, b) : a \\le b\\}\\) is Reflexive and Transitive but not symmetric.",
+      "solution": "Reflexive: \\(a \\le a\\) for every real \\(a\\), so \\((a, a) \\in R\\).\nTransitive: if \\((a, b) \\in R\\) and \\((b, c) \\in R\\), then \\(a \\le b\\) and \\(b \\le c\\), so \\(a \\le c\\) and \\((a, c) \\in R\\).\nNot symmetric: \\((1, 2) \\in R\\) since \\(1 \\le 2\\), but \\((2, 1) \\notin R\\) since \\(2 > 1\\)."
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "difficulty": "EASY",
+      "stem": "Write \\(\\tan^{-1}\\left(\\dfrac{x}{\\sqrt{a^2 - x^2}}\\right)\\), \\(|x| < a\\) in the simplest form.",
+      "solution": "Put \\(x = a\\sin\\theta\\), so \\(\\theta = \\sin^{-1}\\frac{x}{a}\\) with \\(\\theta \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)\\) and \\(\\sqrt{a^2 - x^2} = a\\cos\\theta\\).\n\\(\\tan^{-1}\\left(\\frac{a\\sin\\theta}{a\\cos\\theta}\\right) = \\tan^{-1}(\\tan\\theta) = \\theta = \\sin^{-1}\\frac{x}{a}\\)."
+    },
+    {
+      "ref": "Q34",
+      "questionNumber": "34",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Symmetric and Skew-Symmetric Matrices",
+      "difficulty": "EASY",
+      "stem": "Express \\(A = \\begin{bmatrix} 1 & 5 \\\\ 6 & 7 \\end{bmatrix}\\) as the sum of a symmetric and a skew symmetric matrix.",
+      "solution": "\\(A' = \\begin{bmatrix} 1 & 6 \\\\ 5 & 7 \\end{bmatrix}\\).\n\\(P = \\frac{1}{2}(A + A') = \\begin{bmatrix} 1 & \\frac{11}{2} \\\\ \\frac{11}{2} & 7 \\end{bmatrix}\\), symmetric (\\(P' = P\\)).\n\\(Q = \\frac{1}{2}(A - A') = \\begin{bmatrix} 0 & -\\frac{1}{2} \\\\ \\frac{1}{2} & 0 \\end{bmatrix}\\), skew symmetric (\\(Q' = -Q\\)).\n\\(A = P + Q = \\begin{bmatrix} 1 & \\frac{11}{2} \\\\ \\frac{11}{2} & 7 \\end{bmatrix} + \\begin{bmatrix} 0 & -\\frac{1}{2} \\\\ \\frac{1}{2} & 0 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "Q35",
+      "questionNumber": "35",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Logarithmic Differentiation",
+      "difficulty": "MODERATE",
+      "stem": "Differentiate \\((\\log x)^{\\cos x}\\), \\(x > 0\\) with respect to \\(x\\).",
+      "solution": "Let \\(y = (\\log x)^{\\cos x}\\). Then \\(\\log y = \\cos x \\cdot \\log(\\log x)\\).\nDifferentiating: \\(\\frac{1}{y}\\frac{dy}{dx} = -\\sin x\\,\\log(\\log x) + \\cos x \\cdot \\frac{1}{\\log x} \\cdot \\frac{1}{x}\\).\n\\(\\frac{dy}{dx} = (\\log x)^{\\cos x}\\left[\\frac{\\cos x}{x\\log x} - \\sin x\\,\\log(\\log x)\\right]\\)."
+    },
+    {
+      "ref": "Q36",
+      "questionNumber": "36",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Functions in Parametric Form",
+      "difficulty": "EASY",
+      "stem": "Find \\(\\dfrac{dy}{dx}\\) if \\(x = a(\\theta + \\sin\\theta)\\), \\(y = a(1 - \\cos\\theta)\\).",
+      "solution": "\\(\\frac{dx}{d\\theta} = a(1 + \\cos\\theta)\\), \\(\\frac{dy}{d\\theta} = a\\sin\\theta\\).\n\\(\\frac{dy}{dx} = \\frac{a\\sin\\theta}{a(1 + \\cos\\theta)} = \\frac{2\\sin\\frac{\\theta}{2}\\cos\\frac{\\theta}{2}}{2\\cos^2\\frac{\\theta}{2}} = \\tan\\frac{\\theta}{2}\\)."
+    },
+    {
+      "ref": "Q37",
+      "questionNumber": "37",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "MODERATE",
+      "stem": "Find two positive numbers \\(x\\) and \\(y\\) such that \\(x + y = 60\\) and \\(xy^3\\) is maximum.",
+      "solution": "\\(x = 60 - y\\), so \\(S = xy^3 = (60 - y)y^3 = 60y^3 - y^4\\), \\(0 < y < 60\\).\n\\(\\frac{dS}{dy} = 180y^2 - 4y^3 = 4y^2(45 - y) = 0\\) gives \\(y = 45\\).\n\\(\\frac{d^2S}{dy^2} = 360y - 12y^2 = 360(45) - 12(2025) = -8100 < 0\\) at \\(y = 45\\), so \\(S\\) is maximum there.\nThe numbers are \\(x = 15\\), \\(y = 45\\)."
+    },
+    {
+      "ref": "Q38",
+      "questionNumber": "38",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Parts",
+      "difficulty": "MODERATE",
+      "stem": "Find \\(\\displaystyle\\int x\\tan^{-1}x\\,dx\\).",
+      "solution": "By parts, with \\(\\tan^{-1}x\\) as the first function:\n\\(\\int x\\tan^{-1}x\\,dx = \\frac{x^2}{2}\\tan^{-1}x - \\int\\frac{x^2}{2(1 + x^2)}\\,dx = \\frac{x^2}{2}\\tan^{-1}x - \\frac{1}{2}\\int\\left(1 - \\frac{1}{1 + x^2}\\right)dx\\)\n\\(= \\frac{x^2}{2}\\tan^{-1}x - \\frac{x}{2} + \\frac{1}{2}\\tan^{-1}x + C\\)."
+    },
+    {
+      "ref": "Q39",
+      "questionNumber": "39",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Variables Separable",
+      "difficulty": "EASY",
+      "stem": "Find the equation of a curve passing through the point (0, 1) and whose differential equation is given by \\(\\dfrac{dy}{dx} = y\\tan x\\) \\(\\left(y \\ne 0 \\text{ and } 0 \\le x < \\dfrac{\\pi}{2}\\right)\\).",
+      "solution": "\\(\\frac{dy}{y} = \\tan x\\,dx\\), so \\(\\log|y| = \\log|\\sec x| + \\log|C|\\), that is \\(y = C\\sec x\\).\nAt \\((0, 1)\\): \\(1 = C\\sec 0 = C\\). The curve is \\(y = \\sec x\\)."
+    },
+    {
+      "ref": "Q40",
+      "questionNumber": "40",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "MODERATE",
+      "stem": "If \\(\\vec{a}, \\vec{b}\\) and \\(\\vec{c}\\) be three vectors such that \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 4\\), \\(|\\vec{c}| = 5\\) and \\(\\vec{a}\\) is perpendicular to \\((\\vec{b} + \\vec{c})\\), \\(\\vec{b}\\) is perpendicular to \\((\\vec{c} + \\vec{a})\\) and \\(\\vec{c}\\) is perpendicular to \\((\\vec{a} + \\vec{b})\\) then find \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\).",
+      "solution": "\\(\\vec{a}\\cdot(\\vec{b} + \\vec{c}) = 0\\), \\(\\vec{b}\\cdot(\\vec{c} + \\vec{a}) = 0\\), \\(\\vec{c}\\cdot(\\vec{a} + \\vec{b}) = 0\\). Adding: \\(2(\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}) = 0\\).\n\\(|\\vec{a} + \\vec{b} + \\vec{c}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + |\\vec{c}|^2 + 2(\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}) = 9 + 16 + 25 + 0 = 50\\).\n\\(|\\vec{a} + \\vec{b} + \\vec{c}| = \\sqrt{50} = 5\\sqrt{2}\\)."
+    },
+    {
+      "ref": "Q41",
+      "questionNumber": "41",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector (Cross) Product",
+      "difficulty": "EASY",
+      "stem": "Find the area of a triangle having the points A(1, 1, 2), B(2, 3, 5) and C(1, 5, 5) as its vertices.",
+      "solution": "\\(\\vec{AB} = \\hat{i} + 2\\hat{j} + 3\\hat{k}\\), \\(\\vec{AC} = 4\\hat{j} + 3\\hat{k}\\).\n\\(\\vec{AB} \\times \\vec{AC} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 2 & 3 \\\\ 0 & 4 & 3 \\end{vmatrix} = -6\\hat{i} - 3\\hat{j} + 4\\hat{k}\\), with magnitude \\(\\sqrt{36 + 9 + 16} = \\sqrt{61}\\).\nArea \\(= \\frac{1}{2}|\\vec{AB} \\times \\vec{AC}| = \\frac{\\sqrt{61}}{2}\\) square units."
+    },
+    {
+      "ref": "Q42",
+      "questionNumber": "42",
+      "section": "C",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Bayes' Theorem",
+      "difficulty": "MODERATE",
+      "stem": "In answering a question on a multiple choice test, a student either knows the answer or guesses. Let \\(\\frac{3}{4}\\) be the probability that he knows the answer and \\(\\frac{1}{4}\\) be the probability that he guesses. Assuming that a student who guesses at the answer will be correct with probability \\(\\frac{1}{4}\\). What is the probability that the student knows the answer given that he answered it correctly?",
+      "solution": "Let \\(E_1\\): he knows the answer, \\(E_2\\): he does not know it and picks an option at random, A: he answers correctly.\n\\(P(E_1) = \\frac{3}{4}\\), \\(P(E_2) = \\frac{1}{4}\\), \\(P(A|E_1) = 1\\), \\(P(A|E_2) = \\frac{1}{4}\\).\nBy Bayes' theorem \\(P(E_1|A) = \\frac{\\frac{3}{4} \\times 1}{\\frac{3}{4} \\times 1 + \\frac{1}{4} \\times \\frac{1}{4}} = \\frac{\\frac{3}{4}}{\\frac{13}{16}} = \\frac{12}{13}\\)."
+    },
+    {
+      "ref": "Q43",
+      "questionNumber": "43",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "Composition and Invertible Functions",
+      "difficulty": "MODERATE",
+      "stem": "Let \\(f: N \\to Y\\) be a function defined as \\(f(x) = 4x + 3\\), where \\(Y = \\{y \\in N : y = 4x + 3 \\text{ for some } x \\in N\\}\\). Show that \\(f\\) is invertible. Find the inverse of \\(f\\).",
+      "solution": "One-one: \\(4x_1 + 3 = 4x_2 + 3 \\Rightarrow x_1 = x_2\\).\nOnto: every \\(y \\in Y\\) is \\(4x + 3\\) for some \\(x \\in N\\) by the definition of \\(Y\\), and then \\(f(x) = y\\).\nSo \\(f\\) is one-one and onto, hence invertible.\nInverse: from \\(y = 4x + 3\\), \\(x = \\frac{y - 3}{4}\\). Define \\(g: Y \\to N\\), \\(g(y) = \\frac{y - 3}{4}\\).\nCheck: \\(g(f(x)) = \\frac{4x + 3 - 3}{4} = x\\) and \\(f(g(y)) = 4\\cdot\\frac{y - 3}{4} + 3 = y\\). So \\(f^{-1}(y) = \\frac{y - 3}{4}\\)."
+    },
+    {
+      "ref": "Q44",
+      "questionNumber": "44",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Matrices",
+      "subtopic": "Addition and Scalar Multiplication",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\begin{bmatrix} 1 & 2 & -3 \\\\ 5 & 0 & 2 \\\\ 1 & -1 & 1 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 3 & -1 & 2 \\\\ 4 & 2 & 5 \\\\ 2 & 0 & 3 \\end{bmatrix}\\), \\(C = \\begin{bmatrix} 4 & 1 & 2 \\\\ 0 & 3 & 2 \\\\ 1 & -2 & 3 \\end{bmatrix}\\) then compute \\((A + B)\\) and \\((B - C)\\). Also verify that \\(A + (B - C) = (A + B) - C\\).",
+      "solution": "\\(A + B = \\begin{bmatrix} 4 & 1 & -1 \\\\ 9 & 2 & 7 \\\\ 3 & -1 & 4 \\end{bmatrix}\\), \\(B - C = \\begin{bmatrix} -1 & -2 & 0 \\\\ 4 & -1 & 3 \\\\ 1 & 2 & 0 \\end{bmatrix}\\).\n\\(A + (B - C) = \\begin{bmatrix} 0 & 0 & -3 \\\\ 9 & -1 & 5 \\\\ 2 & 1 & 1 \\end{bmatrix}\\).\n\\((A + B) - C = \\begin{bmatrix} 4 - 4 & 1 - 1 & -1 - 2 \\\\ 9 - 0 & 2 - 3 & 7 - 2 \\\\ 3 - 1 & -1 + 2 & 4 - 3 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & -3 \\\\ 9 & -1 & 5 \\\\ 2 & 1 & 1 \\end{bmatrix}\\).\nThe two are equal, so \\(A + (B - C) = (A + B) - C\\)."
+    },
+    {
+      "ref": "Q45",
+      "questionNumber": "45",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Solving System of Linear Equations",
+      "difficulty": "MODERATE",
+      "stem": "Solve the following system of Linear equations by matrix method:\n\\(x + y + z = 6\\)\n\\(y + 3z = 11\\)\n\\(x - 2y + z = 0\\).",
+      "solution": "\\(AX = B\\) with \\(A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 3 \\\\ 1 & -2 & 1 \\end{bmatrix}\\), \\(X = \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 6 \\\\ 11 \\\\ 0 \\end{bmatrix}\\).\n\\(|A| = 1(1 + 6) - 1(0 - 3) + 1(0 - 1) = 9 \\ne 0\\), so a unique solution exists.\nCofactors: \\(A_{11} = 7, A_{12} = 3, A_{13} = -1\\); \\(A_{21} = -3, A_{22} = 0, A_{23} = 3\\); \\(A_{31} = 2, A_{32} = -3, A_{33} = 1\\).\n\\(\\operatorname{adj}A = \\begin{bmatrix} 7 & -3 & 2 \\\\ 3 & 0 & -3 \\\\ -1 & 3 & 1 \\end{bmatrix}\\), \\(A^{-1} = \\frac{1}{9}\\operatorname{adj}A\\).\n\\(X = A^{-1}B = \\frac{1}{9}\\begin{bmatrix} 42 - 33 + 0 \\\\ 18 + 0 - 0 \\\\ -6 + 33 + 0 \\end{bmatrix} = \\frac{1}{9}\\begin{bmatrix} 9 \\\\ 18 \\\\ 27 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\).\nSo \\(x = 1\\), \\(y = 2\\), \\(z = 3\\)."
+    },
+    {
+      "ref": "Q46",
+      "questionNumber": "46",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Second Order Derivatives",
+      "difficulty": "MODERATE",
+      "stem": "If \\(y = Ae^{mx} + Be^{nx}\\) then show that \\(\\dfrac{d^2y}{dx^2} - (m + n)\\dfrac{dy}{dx} + mny = 0\\).",
+      "solution": "\\(\\frac{dy}{dx} = mAe^{mx} + nBe^{nx}\\), \\(\\frac{d^2y}{dx^2} = m^2Ae^{mx} + n^2Be^{nx}\\).\n\\(\\frac{d^2y}{dx^2} - (m + n)\\frac{dy}{dx} + mny\\)\n\\(= m^2Ae^{mx} + n^2Be^{nx} - (m + n)(mAe^{mx} + nBe^{nx}) + mn(Ae^{mx} + Be^{nx})\\)\n\\(= Ae^{mx}(m^2 - m^2 - mn + mn) + Be^{nx}(n^2 - mn - n^2 + mn) = 0\\)."
+    },
+    {
+      "ref": "Q47",
+      "questionNumber": "47",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integrals of Some Particular Functions",
+      "difficulty": "MODERATE",
+      "stem": "Find the integral of \\(\\dfrac{1}{x^2 + a^2}\\) with respect to \\(x\\) and hence find \\(\\displaystyle\\int\\frac{dx}{x^2 + 2x + 2}\\).",
+      "solution": "Put \\(x = a\\tan\\theta\\), \\(dx = a\\sec^2\\theta\\,d\\theta\\):\n\\(\\int\\frac{dx}{x^2 + a^2} = \\int\\frac{a\\sec^2\\theta\\,d\\theta}{a^2\\sec^2\\theta} = \\frac{1}{a}\\theta + C = \\frac{1}{a}\\tan^{-1}\\frac{x}{a} + C\\).\nNow \\(x^2 + 2x + 2 = (x + 1)^2 + 1^2\\). With \\(t = x + 1\\), \\(dt = dx\\):\n\\(\\int\\frac{dx}{(x + 1)^2 + 1} = \\tan^{-1}(x + 1) + C\\)."
+    },
+    {
+      "ref": "Q48",
+      "questionNumber": "48",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Simple Curves",
+      "difficulty": "MODERATE",
+      "stem": "Find the area enclosed by the ellipse \\(\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\) by the method of integration.",
+      "solution": "In the first quadrant \\(y = \\frac{b}{a}\\sqrt{a^2 - x^2}\\). The ellipse is symmetric about both axes, so\nArea \\(= 4\\int_0^a \\frac{b}{a}\\sqrt{a^2 - x^2}\\,dx = \\frac{4b}{a}\\left[\\frac{x}{2}\\sqrt{a^2 - x^2} + \\frac{a^2}{2}\\sin^{-1}\\frac{x}{a}\\right]_0^a\\)\n\\(= \\frac{4b}{a}\\left[0 + \\frac{a^2}{2}\\cdot\\frac{\\pi}{2} - 0\\right] = \\pi ab\\) square units."
+    },
+    {
+      "ref": "Q49",
+      "questionNumber": "49",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "MODERATE",
+      "stem": "Find the particular solution of the differential equation \\((1 + x^2)\\dfrac{dy}{dx} + 2xy = \\dfrac{1}{1 + x^2}\\); \\(y = 0\\) when \\(x = 1\\).",
+      "solution": "Dividing by \\(1 + x^2\\): \\(\\frac{dy}{dx} + \\frac{2x}{1 + x^2}y = \\frac{1}{(1 + x^2)^2}\\), linear with \\(P = \\frac{2x}{1 + x^2}\\).\nIntegrating factor \\(= e^{\\int\\frac{2x}{1 + x^2}dx} = e^{\\log(1 + x^2)} = 1 + x^2\\).\n\\(y(1 + x^2) = \\int\\frac{1}{(1 + x^2)^2}(1 + x^2)\\,dx = \\int\\frac{dx}{1 + x^2} = \\tan^{-1}x + C\\).\nAt \\(x = 1\\), \\(y = 0\\): \\(0 = \\frac{\\pi}{4} + C\\), so \\(C = -\\frac{\\pi}{4}\\).\nThe particular solution is \\(y(1 + x^2) = \\tan^{-1}x - \\frac{\\pi}{4}\\)."
+    },
+    {
+      "ref": "Q50",
+      "questionNumber": "50",
+      "section": "D",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Equation of a Line in Space",
+      "difficulty": "MODERATE",
+      "stem": "Derive the equation of a line in space which passes through a given point and parallel to a given vector both in vector and Cartesian form.",
+      "solution": "Let the line pass through the point A with position vector \\(\\vec{a}\\) and be parallel to \\(\\vec{b}\\). Let P, with position vector \\(\\vec{r}\\), be any point on the line.\nThen \\(\\vec{AP} = \\vec{r} - \\vec{a}\\) is parallel to \\(\\vec{b}\\), so \\(\\vec{r} - \\vec{a} = \\lambda\\vec{b}\\) for a real \\(\\lambda\\).\nVector form: \\(\\vec{r} = \\vec{a} + \\lambda\\vec{b}\\).\nCartesian form: let A be \\((x_1, y_1, z_1)\\), \\(\\vec{b} = a\\hat{i} + b\\hat{j} + c\\hat{k}\\) and \\(\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}\\). Equating components:\n\\(x = x_1 + \\lambda a\\), \\(y = y_1 + \\lambda b\\), \\(z = z_1 + \\lambda c\\). Eliminating \\(\\lambda\\):\n\\(\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{z - z_1}{c}\\)."
+    },
+    {
+      "ref": "Q51",
+      "questionNumber": "51",
+      "section": "E",
+      "marks": 6,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(\\displaystyle\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx\\) and hence evaluate \\(\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\frac{\\sin x - \\cos x}{1 + \\sin x\\cos x}\\,dx\\).",
+      "solution": "**Proof:** in \\(\\int_0^a f(a - x)\\,dx\\), put \\(t = a - x\\), \\(dx = -dt\\); when \\(x = 0\\), \\(t = a\\), and when \\(x = a\\), \\(t = 0\\):\n\\(\\int_0^a f(a - x)\\,dx = -\\int_a^0 f(t)\\,dt = \\int_0^a f(t)\\,dt = \\int_0^a f(x)\\,dx\\).\n\nLet \\(I = \\int_0^{\\pi/2}\\frac{\\sin x - \\cos x}{1 + \\sin x\\cos x}\\,dx\\). Replacing \\(x\\) by \\(\\frac{\\pi}{2} - x\\):\n\\(I = \\int_0^{\\pi/2}\\frac{\\cos x - \\sin x}{1 + \\cos x\\sin x}\\,dx = -I\\).\nSo \\(2I = 0\\) and \\(I = 0\\)."
+    },
+    {
+      "ref": "Q51OR",
+      "questionNumber": "51 (OR)",
+      "section": "E",
+      "marks": 6,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Solve the following Linear Programming Problem graphically:\nMaximise \\(Z = 4x + y\\) ........... (1)\nSubject to the constraints\n\\(x + y \\le 50\\) ........... (2)\n\\(3x + y \\le 90\\) ........... (3)\n\\(x \\ge 0, y \\ge 0\\) ........... (4)",
+      "alternativeTo": "Q51",
+      "solution": "Draw \\(x + y = 50\\) (through (50, 0) and (0, 50)) and \\(3x + y = 90\\) (through (30, 0) and (0, 90)). They meet where \\(2x = 40\\): \\((20, 30)\\).\nThe feasible region (shaded, bounded) is OABC with corners \\(O(0, 0)\\), \\(A(30, 0)\\), \\(B(20, 30)\\), \\(C(0, 50)\\).\n\n| Corner | Z = 4x + y |\n|---|---|\n| O(0, 0) | 0 |\n| A(30, 0) | 120 |\n| B(20, 30) | 110 |\n| C(0, 50) | 50 |\n\nThe maximum value of \\(Z\\) is 120, at \\((30, 0)\\)."
+    },
+    {
+      "ref": "Q52",
+      "questionNumber": "52",
+      "section": "E",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "MODERATE",
+      "stem": "Show that the matrix \\(A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\) satisfies the equation \\(A^2 - 5A + 7I = O\\), where \\(I\\) is \\(2 \\times 2\\) identity matrix and \\(O\\) is \\(2 \\times 2\\) zero matrix. Using this equation find \\(A^{-1}\\).",
+      "solution": "\\(A^2 = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix} = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\).\n\\(A^2 - 5A + 7I = \\begin{bmatrix} 8 - 15 + 7 & 5 - 5 + 0 \\\\ -5 + 5 + 0 & 3 - 10 + 7 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} = O\\).\nMultiplying \\(A^2 - 5A + 7I = O\\) by \\(A^{-1}\\) (\\(|A| = 7 \\ne 0\\)): \\(A - 5I + 7A^{-1} = O\\), so\n\\(A^{-1} = \\frac{1}{7}(5I - A) = \\frac{1}{7}\\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "Q52OR",
+      "questionNumber": "52 (OR)",
+      "section": "E",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Continuity",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(K\\) so that the function \\(f\\) defined as\n\\(f(x) = \\begin{cases} Kx + 1, & \\text{if } x \\le \\pi \\\\ \\cos x, & \\text{if } x > \\pi \\end{cases}\\)\nis continuous at \\(x = \\pi\\).",
+      "alternativeTo": "Q52",
+      "solution": "\\(f(\\pi) = K\\pi + 1\\) and the left-hand limit is the same. Right-hand limit: \\(\\lim_{x \\to \\pi^+}\\cos x = \\cos\\pi = -1\\).\nFor continuity \\(K\\pi + 1 = -1\\), so \\(K = -\\frac{2}{\\pi}\\)."
+    }
+  ]
+}

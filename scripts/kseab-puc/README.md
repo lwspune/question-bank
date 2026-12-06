@@ -2,8 +2,9 @@
 
 KSEAB's (Karnataka School Examination and Assessment Board) Class 12 papers,
 Physics (33), Chemistry (34), Mathematics (35) and Biology (36), with KSEAB's
-own scheme of evaluation as the key. The first of six state boards (owner,
-2026-12-04); the other five follow this lane's shape.
+own scheme of evaluation as the key where KSEAB published one (2026). The
+first of six state boards (owner, 2026-12-04); the other five follow this lane's
+shape.
 
 ## Sources
 
@@ -13,6 +14,15 @@ own scheme of evaluation as the key. The first of six state boards (owner,
   `<code>_MP_EX<n>_2027.pdf` (scheme). The `2027` is the cycle the page now
   serves; the papers were sat in 2026 (Exam 1 March, Exam 2 April).
 - The site keeps only the latest cycle. 2025 is gone and was never archived.
+- **2024 and 2025 (Exam 1 only, added 2026-12-07)** are scans of the board's
+  print hosted on selfstudys.com (year pages under
+  `/books/karnataka/state-books/class-12th/<year>/`, the PDF behind each
+  viewer), saved as `<code>_QP_EX1_2025.pdf` (sat March 2024) and
+  `<code>_QP_EX1_2026.pdf` (sat March 2025): the file name is again the cycle
+  plus one. 2024 has all four subjects; 2025 has no Biology anywhere open, and
+  no board-print scan of 2023 exists. The 2025 Maths copy has lost some minus
+  signs (Q3, Q4, Q6, Q11): restored where the options or the arithmetic fix
+  them. The 2024 Biology copy carries a reader's pen ticks on the MCQs.
 - Each paper prints Kannada, then English. **English only** (owner): no
   translation rows. The Kannada text layer extracts as garbage; read the
   English pages.
@@ -33,6 +43,15 @@ own scheme of evaluation as the key. The first of six state boards (owner,
   the paper committed first. The second commit says so and leaves it alone.
 - **No mocks.** Part A prints 15 MCQs a paper; no chapter holds more than 4
   across both sittings, below the 10 a chapter test needs.
+
+## Papers with no scheme (2024, 2025)
+
+KSEAB posted no scheme for these, so `NO_SCHEME` in `config.ts` lists them and
+`solve-merge.ts` compares the blind pass with `derived/<id>.second.json`, a
+second blind pass solved again from the transcription, instead of a key.
+`commit.ts` records no key reviews for them. Their printed choice differs from
+2026 in 2024 (48 to 52 questions, 3 h 15 min): `YEAR_RULES`, read through
+`rulesFor(year, subject)` by `papers:build`. 2025 printed the 2026 pattern.
 
 ## Flow, per paper
 
@@ -77,3 +96,12 @@ misses the printed maximum (70, Maths 80) is refused.
 scheme: 120/120 MCQs, 40/40 fill-in-the-blanks. Biology Exam 1 Q5: the scheme
 prints (b) OR (c); (c) matches the textbook and is the key, and the solution
 tells the student the scheme also gave (b) the mark.
+
+## 2024 and 2025 results (Exam 1)
+
+7 papers (2024 Physics, Chemistry, Maths, Biology; 2025 Physics, Chemistry,
+Maths), 338 transcribed rows, 335 new in the bank: three repeat an earlier
+Karnataka paper word for word and share its row (2024 Physics Q29, 2025
+Chemistry Q32, 2025 Maths Q40). Two blind passes agreed on all 105 MCQs; the
+2024 Biology pen ticks agree on the 14 they mark. No grace. In all: 15 papers,
+702 PUBLIC rows.

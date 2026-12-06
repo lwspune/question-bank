@@ -67,7 +67,7 @@ import { buildPaperRecords as sscRecords } from "../mh-ssc-10/lib";
 import { upManifest, type UpRules } from "../../src/lib/questionPapers/upManifest";
 import { SUBJECTS as UP_SUBJECTS, type UpSubjectKey } from "../up-board/config";
 import { buildRows as upRows, type UpPaper } from "../up-board/lib";
-import { PAPER_RULES as KA_RULES, SUBJECTS as KA_SUBJECTS } from "../kseab-puc/config";
+import { SUBJECTS as KA_SUBJECTS, rulesFor as kaRulesFor } from "../kseab-puc/config";
 import { buildRows as kaRows, type KaPaper } from "../kseab-puc/lib";
 import { SUBJECTS as BI_SUBJECTS } from "../bseb-inter/config";
 import { biManifest, type BiPaper } from "../bseb-inter/lib";
@@ -337,14 +337,14 @@ function upSources(): Candidate[] {
 /**
  * Karnataka II PUC papers: marks on every row, OR alternatives named by ref,
  * and each subject's "Answer any N" blocks (scripts/kseab-puc/config.ts
- * PAPER_RULES), which must reach the printed maximum or the paper is refused.
+ * rulesFor: PAPER_RULES, or that year's YEAR_RULES), which must reach the printed maximum or the paper is refused.
  */
 function kaSources(): Candidate[] {
   const out: Candidate[] = [];
   for (const file of readdirSync(KA_DIR).filter((f) => /^\d{4}-\d{2}-EX\d\.questions\.json$/.test(f)).sort()) {
     const paper = JSON.parse(readFileSync(join(KA_DIR, file), "utf8")) as KaPaper;
     const subject = KA_SUBJECTS[paper.subject];
-    const rules = KA_RULES[paper.subject];
+    const rules = kaRulesFor(paper.year, paper.subject);
     const [code, exam] = paper.paper.split("-EX");
     const ref = (n: number) => `Q${n}`;
     const blocks = rules.blocks.map(([first, last, attempt]) => ({

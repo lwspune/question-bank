@@ -2,7 +2,8 @@
  * Commit one SOLVED Karnataka II PUC paper: PRIVATE, question_kind 'pyq',
  * English rows through commitStaged, then figures, then one question_reviews
  * row per MCQ (method source_key_crosscheck: the blind pass against KSEAB's
- * scheme of evaluation).
+ * scheme of evaluation). A paper with no scheme (config NO_SCHEME, keyed from
+ * two blind passes) gets no review: there is no scheme to check it against.
  *
  *   npx tsx <worktree>/scripts/kseab-puc/commit.ts 2026-33-EX2          # dry-run
  *   npx tsx <worktree>/scripts/kseab-puc/commit.ts 2026-33-EX2 --apply
@@ -34,14 +35,14 @@ import { uploadImage } from "../../src/lib/storage/images";
 import { recordReviews, formatRecordResult } from "../../src/lib/reviews/service";
 import type { ReviewInput } from "../../src/lib/reviews/record";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
-import { CREATED_BY, DATA, DERIVED, EXAM_ID_KA_12, ORG_ID, SUBJECTS, subtopicCatalog } from "./config";
+import { CREATED_BY, DATA, DERIVED, EXAM_ID_KA_12, ORG_ID, SUBJECTS, hasScheme, subtopicCatalog } from "./config";
 import { buildRows, filesFor, keyReviews, paperIssues, pyqNoteFor, sourceFileFor, type KaPaper, type Label } from "./lib";
 
 /** Part A I prints 15 MCQs in every subject. */
 const EXPECT_MCQ = 15;
 /** The model that wrote the blind pass the reviews rest on. */
 const DERIVED_MODEL = "claude-opus-5-5";
-/** Exam 1 sat in March 2026, Exam 2 in April (the scheme's own header). */
+/** Exam 1 is sat in March, Exam 2 in April (2026: the scheme's own header; 2024 and 2025 Exam 1: KSEAB's time tables). */
 const MONTH: Record<string, string> = { "1": "March", "2": "April" };
 
 export const figurePath = (paperId: string, ref: string) => join(__dirname, "figures", paperId, `${ref}.png`);
@@ -72,12 +73,14 @@ async function main() {
     if (wm) errs.push(wm);
   }
   const blind = readJson<{ answers: Record<string, Label | null> }>(join(DERIVED, `${id}.blind.json`));
-  const key = readJson<{ answers: Record<string, Label>; alsoAccepted?: Record<string, Label[]> }>(join(DERIVED, `${id}.key.json`));
   let reviews: ReturnType<typeof keyReviews> = [];
-  try {
-    reviews = keyReviews(paper, blind.answers, key.answers, key.alsoAccepted ?? {}, filesFor(id).mp);
-  } catch (e) {
-    errs.push((e as Error).message);
+  if (hasScheme(id)) {
+    const key = readJson<{ answers: Record<string, Label>; alsoAccepted?: Record<string, Label[]> }>(join(DERIVED, `${id}.key.json`));
+    try {
+      reviews = keyReviews(paper, blind.answers, key.answers, key.alsoAccepted ?? {}, filesFor(id).mp);
+    } catch (e) {
+      errs.push((e as Error).message);
+    }
   }
   let rows: ReturnType<typeof buildRows> = [];
   try {
@@ -90,7 +93,11 @@ async function main() {
 
   console.log(`${id}  ${subject.subjectName}  source_file ${src}  note "${pyqNoteFor(paper)}"  month ${MONTH[exam] ?? "?"}`);
   console.log(`${rows.length} rows: ${rows.filter((r) => r.questionFormat === "mcq").length} mcq, ${rows.filter((r) => r.questionFormat === "subjective").length} written; figures ${figureRefs.join(", ") || "none"}`);
-  console.log(`reviews: ${reviews.filter((r) => r.verdict === "confirmed").length} confirmed, ${reviews.filter((r) => r.verdict !== "confirmed").length} other`);
+  console.log(
+    hasScheme(id)
+      ? `reviews: ${reviews.filter((r) => r.verdict === "confirmed").length} confirmed, ${reviews.filter((r) => r.verdict !== "confirmed").length} other`
+      : "reviews: none (no scheme of evaluation; keyed from two blind passes)"
+  );
   if (!MONTH[exam]) errs.push(`exam number "${exam}" has no month`);
   if (errs.length) {
     for (const e of errs.slice(0, 40)) console.log(`  - ${e}`);
