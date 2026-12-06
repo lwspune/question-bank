@@ -14,6 +14,7 @@ import { buildPassRuleFacts, buildSystemPrompt, buildSystemTail, NAV_FACTS } fro
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT, FIX_POINTS_MAX_PCT } from "@/lib/billing/fixPoints";
 import { PASS_RENEWAL_V_FACT } from "@/lib/billing/plans";
+import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT, REFERRAL_FRIEND_PCT } from "@/lib/referrals/referral";
 import { CREATOR_MIN_FOLLOWERS, CREATOR_PASS_VIDEOS, CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CREATOR_COMMISSION_PCT } from "@/lib/creators/commission";
@@ -82,7 +83,7 @@ describe("how pass prices work (buildPassRuleFacts)", () => {
   });
 
   it("reads each sentence from the module it describes, so a change there is a change here", () => {
-    expect(facts).toEqual([UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT]);
+    expect(facts).toEqual([UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT, SCORE_REPORT_V_FACT]);
   });
 
   it("reaches the prompt beside the passes on sale", () => {

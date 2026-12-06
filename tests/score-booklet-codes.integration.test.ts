@@ -13,6 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
+import { mustSignIn } from "./helpers/fixture";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -71,8 +72,7 @@ describe.skipIf(!HAS_ENV)("booklet codes (0324)", () => {
       if (error) throw new Error(`createUser ${tag}: ${error.message}`);
       users.push(data.user.id);
       const c = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
-      const s = await c.auth.signInWithPassword({ email, password: PASSWORD });
-      if (s.error) throw new Error(`sign in ${tag}: ${s.error.message}`);
+      await mustSignIn(`sign in ${tag}`, c, { email, password: PASSWORD });
       return { id: data.user.id, client: c };
     };
     const owner = await mk("own");

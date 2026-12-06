@@ -118,7 +118,7 @@ async function notifyOwner(admin: SupabaseClient, p: { calculator: string; code:
   const subject = `Booklet code ${p.code} photos for the ${p.calculator.toUpperCase()} calculator`;
   const text =
     `A student sent ${p.photos} photo(s) of booklet code ${p.code} (${count ?? 1} waiting for that code).\n\n` +
-    `Map it in a Claude session: npm run score:booklet-map -- --calculator=${p.calculator} --code=${p.code}\n` +
+    `Map it in a Claude session: npx tsx scripts/scoreCalc/booklet-map.ts --calculator=${p.calculator} --code=${p.code}\n` +
     `Calculator: ${SITE_URL}/score-calculator/${p.calculator}`;
   for (const r of data ?? []) {
     const { data: u } = await admin.auth.admin.getUserById(r.user_id as string);

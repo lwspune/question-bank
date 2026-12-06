@@ -60,6 +60,8 @@ describe("FUNNEL_EVENTS", () => {
       "score_calc_share",
       "score_calc_alert",
       "score_calc_compare",
+      "score_calc_booklet_upload",
+      "score_calc_report",
       "play_link_click",
       "visuals_link_click",
       "play_round_end",

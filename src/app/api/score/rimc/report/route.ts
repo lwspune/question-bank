@@ -23,6 +23,7 @@ import { readStanding } from "@/lib/scoreCalc/standingServer";
 import { readReportPurchase, recordReportMade } from "@/lib/scoreCalc/reportPurchases";
 import { buildRimcReportHtml, type RimcReportInput } from "@/lib/scoreCalc/rimcReportHtml";
 import { RIMC_EXAM_ID } from "@/lib/scoreCalc/rimcServer";
+import { readInChunks } from "@/lib/supabase/readInChunks";
 
 export const maxDuration = 60;
 
@@ -66,13 +67,16 @@ export async function POST(request: NextRequest) {
   ].filter((x) => !x.r.open && (x.check === "P" || x.check === "W"));
   const ids = [...gkLostNumbers.map((n) => gkById.get(n)?.id), ...writtenLostRows.map((x) => x.r.questionId)].filter((x): x is string => !!x);
   const chapterOf = new Map<string, string>();
-  for (let i = 0; i < ids.length; i += 150) {
-    const { data, error } = await admin.from("questions").select("id, chapters(name)").eq("exam_id", RIMC_EXAM_ID).in("id", ids.slice(i, i + 150));
-    if (error) console.error("[score/rimc/report] chapters read failed", error.message);
-    for (const q of data ?? []) {
-      const c = (q as { chapters: { name: string } | { name: string }[] | null }).chapters;
-      chapterOf.set(q.id as string, (Array.isArray(c) ? c[0]?.name : c?.name) ?? "Other");
-    }
+  type ChapterRow = { id: string; chapters: { name: string } | { name: string }[] | null };
+  const rows = await readInChunks<ChapterRow>(ids, (part, from, to) =>
+    admin.from("questions").select("id, chapters(name)").eq("exam_id", RIMC_EXAM_ID).in("id", part).order("id").range(from, to),
+  ).catch((e) => {
+    console.error("[score/rimc/report] chapters read failed", e instanceof Error ? e.message : e);
+    return [] as ChapterRow[];
+  });
+  for (const q of rows) {
+    const c = q.chapters;
+    chapterOf.set(q.id, (Array.isArray(c) ? c[0]?.name : c?.name) ?? "Other");
   }
 
   const standing = await readStanding(admin, "rimc", RIMC_SITTING.sitting, marked.total).catch(() => null);
