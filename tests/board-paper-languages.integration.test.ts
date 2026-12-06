@@ -11,6 +11,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -75,7 +76,14 @@ describe.skipIf(!HAS_ENV)("board_paper_languages (migration 0326)", () => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
     admin = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
     anon = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
-    const { data: seed } = await admin.from("questions").select("*").eq("visibility", "PUBLIC").limit(1).single();
+    // A SEED row, never another file's fixture (tests/test-db-sharing.test.ts).
+    const { data: seed } = await admin
+      .from("questions")
+      .select("*")
+      .eq("visibility", "PUBLIC")
+      .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
+      .limit(1)
+      .single();
     if (!seed) throw new Error("no PUBLIC question in the test project");
     examId = seed.exam_id as string;
     subjectId = seed.subject_id as string;
