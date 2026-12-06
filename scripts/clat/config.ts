@@ -6,8 +6,9 @@
  * SOURCE: the Consortium's own notifications, archived by the Wayback Machine
  * (the live site drops a cycle once the next opens). Each year's "Objections to
  * Question Paper and Provisional Answer Key" notification appends the four
- * question-booklet sets; we take Set A. The answer is read from the Consortium's
- * FINAL key for Set A (key.py), never from a coaching copy.
+ * question-booklet sets; we take Set A (CLAT 2027 printed no Set A: Set O,
+ * `set` in years.json). The answer is read from the Consortium's FINAL key for
+ * that set (key.py), never from a coaching copy.
  *
  * Pattern: 120 MCQs since CLAT 2024 (150 for 2022 and 2023), five sections, one
  * mark each, minus 0.25 for a wrong answer, two hours.
@@ -30,6 +31,8 @@ export type YearCfg = {
   keyPages: [number, number];
   sections: [string, number, number][];
   ocr?: boolean;
+  /** The booklet set read, when not Set A. */
+  set?: string;
 };
 
 type YearsFile = { years: Record<string, YearCfg> };
@@ -38,7 +41,7 @@ export function years(): Record<string, YearCfg> {
   return (JSON.parse(readFileSync(join(__dirname, "years.json"), "utf8")) as YearsFile).years;
 }
 
-export const YEARS = [2022, 2023, 2024, 2025, 2026] as const;
+export const YEARS = [2022, 2023, 2024, 2025, 2026, 2027] as const;
 export type ClatYear = (typeof YEARS)[number];
 
 export function yearCfg(year: number): YearCfg {
@@ -68,12 +71,18 @@ export const KEY_NOTICES: Record<ClatYear, { withdrawn: string[]; either?: Recor
       "CLAT-2025-UG-Final-Answer-Key-Notification.pdf (17 May 2025, after the Supreme Court's order of 7 May 2025): five Logical Reasoning and two Quantitative Techniques questions withdrawn, Q14 D -> C, Q62 C or D",
   },
   2026: { withdrawn: ["100"], source: "Provisional key (10 Dec 2025), confirmed unchanged for UG by the final-key notification of 16 Dec 2025" },
+  2027: {
+    withdrawn: [],
+    source:
+      "NO KEY YET (sat 6 Dec 2026): answers are two independent blind solves that agreed on all 120, read from photos of the printed Set O booklet. The Consortium posts its provisional key and booklets on 9 Dec 2026; reconcile then, in place",
+  },
 };
 
 /** One source file per year: "CLAT 2026 (sat 7 Dec 2025, Set A)". */
 export function sourceFile(year: number): string {
-  const [y, m, d] = yearCfg(year).sat.split("-").map(Number);
-  return `CLAT ${year} (sat ${d} ${MONTHS[m - 1]} ${y}, Set A)`;
+  const cfg = yearCfg(year);
+  const [y, m, d] = cfg.sat.split("-").map(Number);
+  return `CLAT ${year} (sat ${d} ${MONTHS[m - 1]} ${y}, Set ${cfg.set ?? "A"})`;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
