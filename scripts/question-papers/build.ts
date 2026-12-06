@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · mp-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -25,6 +25,8 @@
  *     subject's printed "Answer any N" blocks from that lane's PAPER_RULES.
  *   - Bihar Board Class 12 (scripts/bseb-inter/data): the same, through the
  *     lane's own biManifest (Section A "answer any 35 of 70", Section B blocks).
+ *   - MP Board Class 12 (scripts/mpbse-12/data): through mpManifest (every
+ *     question compulsory, one side of each OR).
  *
  * A paper is REFUSED, never written short: marks that do not reach the printed
  * maximum, a question outside its pattern, or a question that is not a PUBLIC
@@ -62,12 +64,15 @@ import { PAPER_RULES as KA_RULES, SUBJECTS as KA_SUBJECTS } from "../kseab-puc/c
 import { buildRows as kaRows, type KaPaper } from "../kseab-puc/lib";
 import { SUBJECTS as BI_SUBJECTS } from "../bseb-inter/config";
 import { biManifest, type BiPaper } from "../bseb-inter/lib";
+import { SUBJECTS as MP_SUBJECTS } from "../mpbse-12/config";
+import { mpManifest, type MpPaper } from "../mpbse-12/lib";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
 const UP_DIR = join(process.cwd(), "scripts/up-board/data");
 /** Found from this script's folder, like the lane itself (its commit runs from the main checkout). */
 const KA_DIR = join(__dirname, "..", "kseab-puc", "data");
 const BI_DIR = join(__dirname, "..", "bseb-inter", "data");
+const MP_DIR = join(__dirname, "..", "mpbse-12", "data");
 /** CBSE's paper-code prefix → the exam and the bank's subject name (scripts/cbse-12-pyq/config.ts). */
 const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: string }> = {
   "55": { exam: "cbse-12", subject: "Physics" },
@@ -87,6 +92,7 @@ const EXAMS: Record<string, string> = {
   "up-board-12": "UP Board Class 12",
   "karnataka-12": "Karnataka II PUC",
   "bihar-12": "Bihar Board Class 12",
+  "mp-12": "MP Board Class 12",
 };
 
 const args = process.argv.slice(2);
@@ -363,6 +369,19 @@ function biSources(): Candidate[] {
   return out;
 }
 
+/** MP Board Class 12 papers (scripts/mpbse-12): the lane's own mpManifest. */
+function mpSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(MP_DIR).filter((f) => /^\d{4}-\d{6}-[A-Z]\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(MP_DIR, file), "utf8")) as MpPaper;
+    const subject = MP_SUBJECTS[paper.subject];
+    const r = mpManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "mp-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
 async function idsByHash(admin: SupabaseClient, examId: string, hashes: string[]): Promise<Map<string, { id: string; subjectId: string }>> {
   const out = new Map<string, { id: string; subjectId: string }>();
   // "row:<id>" is a reviewed resolve (see resolvedRows): look the row up by id,
@@ -405,6 +424,7 @@ async function main() {
     ...(wanted("up-board-10") || wanted("up-board-12") ? upSources() : []),
     ...(wanted("karnataka-12") ? kaSources() : []),
     ...(wanted("bihar-12") ? biSources() : []),
+    ...(wanted("mp-12") ? mpSources() : []),
   ].filter((c) => !ONLY || c.manifest.slug === ONLY || c.manifest.groupSlug === ONLY);
 
   const built: Built[] = [];
