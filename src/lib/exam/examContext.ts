@@ -32,6 +32,7 @@ export type ExamSlug =
   | "bihar-12"
   | "mp-12"
   | "rajasthan-12"
+  | "tamil-nadu-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -83,7 +84,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -812,6 +813,25 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // No mocks: Q1 prints eighteen MCQs a paper, the rest is written.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "Rajasthan Board",
+    std: 12,
+  },
+  {
+    slug: "tamil-nadu-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Tamil Nadu Board Class 12",
+    examName: "Tamil Nadu Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // The DGE's Higher Secondary (+2) papers of March 2025 and March 2026:
+    // Physics, Chemistry, Mathematics and the combined Biology paper
+    // (scripts/tn-12/). No key is published, so every answer is ours. English
+    // only (owner, 2026-12-06): the Tamil print is not stored. NOT boardExam,
+    // for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Part I prints 15-20 MCQs a paper, the rest is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Tamil Nadu Board",
     std: 12,
   },
   {
