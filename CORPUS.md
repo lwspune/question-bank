@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## MP Board Class 12 PCMB (`mp-12`, PUBLIC 2026-12-06)
+
+**Source.** MPBSE posts no past papers: scans of the board's print hosted by selfstudys.com, Set A of each paper, 2025 (March) and 2026 (February), Physics, Chemistry, Mathematics (2025 "Higher Mathematics"), Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/mpbse-12/README.md`.
+
+**Outcome.** 446 rows PUBLIC, 8 papers on /question-papers (48 MCQ, 398 written), no figures. No key exists, so every answer is ours; the few pen ticks on the scans are a second reading: 3 disagreed and our answer stood each time (`data/<id>.settled.json`). 2025 Maths Q1(vi) is grace (as printed, odd prime on each die gives 1/9, no option).
+
+**Traps.** (1) The paper prints no sections: Q1-Q5 are objective parts (MCQ, fill in, true/false, match, one word), each a row (`Q1i`, printed "1(i)"); Q6 onward each offer an OR (`Q6OR`, `alternativeTo`). (2) MPBSE prints a new paper code each year, so a paper id is `<year>-<code>-<set>`. (3) Misprints are kept as printed with a **Note:** opening the solution (2025 Maths Q4(vii), 2025 Biology Q2(ii)).
+
 ## Bihar Board Class 12 PCMB (`bihar-12`, PUBLIC 2026-12-06)
 
 **Source.** BSEB posts no past papers: scans of the board's print hosted by selfstudys.com, one set per paper, 2025 and 2026 (February), Physics, Chemistry, Mathematics, Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/bseb-inter/README.md`.
