@@ -35,6 +35,45 @@ describe("parseAcquisition — referrer classification", () => {
     }
   });
 
+  // 2026-12-06: "t.co" was matched as a SUBSTRING, so chatgpt.com, reddit.com
+  // and pyqvault.com were all read as Twitter (12 accounts mis-credited).
+  it("never reads a host as Twitter just because t.co appears inside it", () => {
+    const cases: [string, string][] = [
+      ["chatgpt.com", "chatgpt.com"],
+      ["reddit.com", "reddit"],
+      ["old.reddit.com", "reddit"],
+      ["microsoft.com", "microsoft.com"],
+    ];
+    for (const [host, source] of cases) {
+      const a = parseAcquisition({ url: at("/"), referrer: `https://${host}/x`, selfHost: SELF });
+      expect(a!.source, host).toBe(source);
+    }
+  });
+
+  it("matches the short channel hosts only as the whole host or a subdomain", () => {
+    const cases: [string, string][] = [
+      ["t.co", "twitter"],
+      ["x.com", "twitter"],
+      ["mobile.x.com", "twitter"],
+      ["t.me", "telegram"],
+      ["youtu.be", "youtube"],
+      ["netflix.com", "netflix.com"],
+      ["box.com", "box.com"],
+      ["chat.meta.ai", "chat.meta.ai"],
+    ];
+    for (const [host, source] of cases) {
+      const a = parseAcquisition({ url: at("/"), referrer: `https://${host}/x`, selfHost: SELF });
+      expect(a!.source, host).toBe(source);
+    }
+  });
+
+  it("matches a channel family only at a label boundary", () => {
+    const a = parseAcquisition({ url: at("/"), referrer: "https://notgoogle.example.com/", selfHost: SELF });
+    expect(a!.source).toBe("notgoogle.example.com");
+    const b = parseAcquisition({ url: at("/"), referrer: "https://search.brave.com/", selfHost: SELF });
+    expect(b!.source).toBe("brave");
+  });
+
   it("treats an unknown external site as a referral, keeping the host", () => {
     const a = parseAcquisition({ url: at("/mock"), referrer: "https://somecoaching.in/links", selfHost: SELF });
     expect(a!.medium).toBe("referral");
@@ -62,6 +101,19 @@ describe("parseAcquisition — internal navigation is not an acquisition", () =>
   it("ignores a www/apex mismatch on our own host", () => {
     const a = parseAcquisition({ url: at("/browse"), referrer: "https://pyqvault.com/notes", selfHost: SELF });
     expect(a).toBeNull();
+  });
+
+  it("treats a move between our own sites (www, intl, the teacher site) as internal", () => {
+    const hops: [string, string][] = [
+      ["intl.pyqvault.com", "https://www.pyqvault.com/login"],
+      ["www.pyqvault.com", "https://intl.pyqvault.com/exams/imat"],
+      ["createquestionpaper.pyqvault.com", "https://www.pyqvault.com/"],
+      ["www.pyqvault.com", "https://createquestionpaper.pyqvault.com/"],
+    ];
+    for (const [self, referrer] of hops) {
+      const a = parseAcquisition({ url: `https://${self}/x`, referrer, selfHost: self });
+      expect(a, `${referrer} -> ${self}`).toBeNull();
+    }
   });
 
   it("but a UTM on an internal link still counts — that is a tagged campaign click", () => {
