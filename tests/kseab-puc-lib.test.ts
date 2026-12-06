@@ -11,7 +11,9 @@ import {
   type KaPaper,
   type KaQuestion,
 } from "../scripts/kseab-puc/lib";
-import { SUBJECTS } from "../scripts/kseab-puc/config";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { DATA, DERIVED, PAPER_RULES, SUBJECTS, hasScheme, rulesFor } from "../scripts/kseab-puc/config";
 
 const catalog = new Map<string, string[]>([
   ["Electric Charges and Fields", ["Electric Charge", "Electric Dipole"]],
@@ -220,5 +222,38 @@ describe("buildRows", () => {
     expect(rows[0].options.filter((o) => o.isCorrect).map((o) => o.label)).toEqual(["C"]);
     expect(rows[1]).toMatchObject({ questionFormat: "subjective", options: [] });
     expect(rows[0].contentHash).not.toBe(rows[1].contentHash);
+  });
+});
+
+describe("papers with no scheme of evaluation (2024 and 2025 Exam 1)", () => {
+  it("keys the 2026 papers from KSEAB's scheme and the 2024-2025 scans from a second blind pass", () => {
+    expect(hasScheme("2026-33-EX1")).toBe(true);
+    expect(hasScheme("2024-33-EX1")).toBe(false);
+    expect(hasScheme("2025-35-EX1")).toBe(false);
+  });
+
+  it("reads each year's own printed choice where it differs from 2026", () => {
+    expect(rulesFor(2026, "physics")).toBe(PAPER_RULES.physics);
+    // 2024 Physics: 48 questions in 3 h 15 min, every block one question wider.
+    expect(rulesFor(2024, "physics")).toEqual({ maxMarks: 70, minutes: 195, blocks: [[21, 29, 5], [30, 38, 5], [39, 44, 3], [45, 48, 2]] });
+    // 2024 Maths: 52 questions, Part E (Q51, Q52, each with an OR) outside every block.
+    expect(rulesFor(2024, "maths")).toEqual({ maxMarks: 80, minutes: 195, blocks: [[21, 31, 6], [32, 42, 6], [43, 50, 4]] });
+    expect(rulesFor(2024, "biology")).toEqual({ maxMarks: 70, minutes: 195, blocks: [[21, 28, 5], [29, 36, 5], [37, 44, 4], [45, 47, 1]] });
+    // 2025 printed the 2026 pattern in every subject.
+    for (const s of ["physics", "chemistry", "maths"] as const) expect(rulesFor(2025, s)).toBe(PAPER_RULES[s]);
+  });
+
+  it("has, for each of the fifteen papers, the file its key comes from", () => {
+    const ids = readdirSync(DATA).filter((f) => f.endsWith(".questions.json")).map((f) => f.replace(".questions.json", "")).sort();
+    expect(ids).toEqual([
+      "2024-33-EX1", "2024-34-EX1", "2024-35-EX1", "2024-36-EX1",
+      "2025-33-EX1", "2025-34-EX1", "2025-35-EX1",
+      "2026-33-EX1", "2026-33-EX2", "2026-34-EX1", "2026-34-EX2",
+      "2026-35-EX1", "2026-35-EX2", "2026-36-EX1", "2026-36-EX2",
+    ]);
+    for (const id of ids) {
+      expect(existsSync(join(DERIVED, `${id}.blind.json`)), id).toBe(true);
+      expect(existsSync(join(DERIVED, `${id}.${hasScheme(id) ? "key" : "second"}.json`)), id).toBe(true);
+    }
   });
 });
