@@ -33,6 +33,7 @@ export type ExamSlug =
   | "mp-12"
   | "rajasthan-12"
   | "tamil-nadu-12"
+  | "telangana-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -84,7 +85,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board" | "Telangana Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -832,6 +833,25 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // No mocks: Part I prints 15-20 MCQs a paper, the rest is written.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "Tamil Nadu Board",
+    std: 12,
+  },
+  {
+    slug: "telangana-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Telangana Board Class 12",
+    examName: "Telangana Board Class 12", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // TGBIE's Intermediate Second Year papers of March 2025: Physics, Chemistry,
+    // Mathematics IIA and IIB, Botany and Zoology (scripts/ts-12/). Every
+    // question is written and no key is published, so every answer is ours.
+    // English only (owner, 2026-12-06). NOT boardExam, for the isc-12 reason:
+    // no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: no MCQs at all.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Telangana Board",
     std: 12,
   },
   {

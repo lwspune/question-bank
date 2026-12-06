@@ -583,6 +583,8 @@ describe("exam tiers", () => {
       "mp-12",
       "rajasthan-12",
       "tamil-nadu-12",
+
+      "telangana-12",
       "mh-sb-11",
       "mh-hsc-12",
       "ipmat-indore",
