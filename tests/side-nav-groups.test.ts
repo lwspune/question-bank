@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { familyRuns, sideNavSegments } from "@/lib/nav/sideNavGroups";
+import { familyRuns, headingRuns, sideNavSegments } from "@/lib/nav/sideNavGroups";
 
 describe("sideNavSegments", () => {
   it("leaves a plain list as one ungrouped run", () => {
@@ -63,15 +63,44 @@ describe("familyRuns", () => {
   });
 });
 
+// Owner, 2026-12-06 (second): inside a stage, small headings by what the exam
+// is for. A heading is a label, not a fold: no extra tap.
+describe("headingRuns", () => {
+  const sci = { key: "senior-science", label: "Engineering & medical" };
+  const def = { key: "senior-defence", label: "Defence" };
+  const j = { href: "/j", label: "JEE Mains", heading: sci };
+  const n = { href: "/n", label: "NEET", heading: sci };
+  const d = { href: "/d", label: "NDA", heading: def };
+  const plain = { href: "/p", label: "Plain" };
+
+  it("groups consecutive items under one heading; items with none stay apart", () => {
+    expect(headingRuns([j, n, d, plain])).toEqual([
+      { heading: sci, items: [j, n] },
+      { heading: def, items: [d] },
+      { heading: null, items: [plain] },
+    ]);
+  });
+
+  it("is empty for no items", () => {
+    expect(headingRuns([])).toEqual([]);
+  });
+});
+
 describe("the side menu draws a family as one folding row inside a stage", () => {
   // A source scan: this repo renders no components in tests.
   const src = readFileSync(join(process.cwd(), "src", "app", "guide", "_components", "GuideSideNav.tsx"), "utf8");
   it("splits a folding stage's exams with familyRuns", () => {
     expect(src).toMatch(/import \{[^}]*familyRuns[^}]*\} from "@\/lib\/nav\/sideNavGroups"/);
-    expect(src).toContain("familyRuns(seg.items)");
+    expect(src).toContain("familyRuns(rows)");
+  });
+  it("splits a folding stage into its goal headings first, each a plain label", () => {
+    expect(src).toContain("headingRuns(seg.items)");
+    const at = src.indexOf("headingRuns(seg.items)");
+    expect(src.indexOf("familyRows(hr.items)", at)).toBeGreaterThan(at);
+    expect(src).toMatch(/aria-labelledby=\{/);
   });
   it("a family is a <details>, so its links stay in the HTML", () => {
-    const at = src.indexOf("familyRuns(seg.items)");
+    const at = src.indexOf("familyRuns(rows)");
     expect(src.indexOf("<details", at)).toBeGreaterThan(at);
   });
 });

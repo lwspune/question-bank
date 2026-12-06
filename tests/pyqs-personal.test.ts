@@ -21,7 +21,8 @@ import {
   type ForYouChapter,
 } from "@/lib/pyqs/forYou";
 import { examMenu, mineFirstItems, pickerChoices, PICKER_SIZE, type PickCount, type PickerExam } from "@/lib/pyqs/examPicker";
-import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
+import { pyqsSideNav, STAGE_GOAL_ORDER } from "@/lib/pyqs/pyqsNav";
+import { EXAM_GOALS } from "@/lib/exam/examGoals";
 import { EXAM_REGISTRY, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { examIndexCards, searchExams, startWith } from "@/lib/pyqs/examIndex";
 import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
@@ -400,31 +401,47 @@ describe("the PYQs Exams menu", () => {
     }
   });
 
-  it("keeps registry order inside a section", () => {
-    const nav = pyqsSideNav(["cds", "nda", "jee-mains"], "nda").slice(1);
-    const senior = EXAM_REGISTRY.filter((e) => ["nda", "jee-mains"].includes(e.slug)).map((e) => e.slug as string);
-    expect(nav.map((i) => i.slug)).toEqual([...senior, "cds"]);
+  // Owner, 2026-12-06 (second): inside each stage, small headings by what the
+  // exam is for (its registry goal), in a fixed order per stage.
+  it("puts the stage's exams under goal headings, in the stage's own order", () => {
+    const nav = pyqsSideNav(EXAM_REGISTRY.map((e) => e.slug as string), "nda").slice(1);
+    const headingsOf = (label: string) =>
+      nav.filter((i) => i.group?.label === label).map((i) => i.heading?.label).filter((l, k, a) => l !== a[k - 1]);
+    expect(headingsOf(TIER_LABELS.school)).toEqual(["School boards", "Defence schools", "Scholarships & olympiads"]);
+    expect(headingsOf(TIER_LABELS.senior)).toEqual(["Engineering & medical", "Defence", "School boards", "Management", "Law"]);
+    expect(headingsOf(TIER_LABELS.graduate)).toEqual(["Government jobs", "Defence", "Teaching", "Engineering"]);
+    // Every exam in a stage carries a heading; each heading is one unbroken run.
+    expect(nav.every((i) => i.heading)).toBe(true);
+  });
+
+  it("orders each stage's headings over every goal, so a new goal cannot drop out of the menu", () => {
+    for (const tier of ["school", "senior", "graduate"] as const) {
+      expect([...STAGE_GOAL_ORDER[tier]].sort()).toEqual([...EXAM_GOALS].sort());
+    }
+  });
+
+  it("lists a heading's exams most-chosen first, as /browse does", () => {
+    const nav = pyqsSideNav(["cds", "nda", "jee-mains", "mht-cet", "upsc-cse", "ssc-cgl", "ssc-chsl", "rpsc-ras"], "nda").slice(1);
+    expect(nav.map((i) => i.slug)).toEqual(["jee-mains", "mht-cet", "nda", "ssc-cgl", "ssc-chsl", "upsc-cse", "rpsc-ras", "cds"]);
+  });
+
+  it("puts Homi Bhabha under Scholarships & olympiads and UGC NET under Teaching (owner, 2026-12-06)", () => {
+    const nav = pyqsSideNav(["homi-bhabha-9", "ugc-net", "ctet-paper-1"], "nda").slice(1);
+    expect(nav.find((i) => i.slug === "homi-bhabha-9")?.heading?.label).toBe("Scholarships & olympiads");
+    expect(nav.find((i) => i.slug === "ugc-net")?.heading?.label).toBe("Teaching");
   });
 
   // Owner, 2026-12-06: families fold inside their stage (MPSC's nine exams one row).
-  it("tags a family's exams and lists them together, where its first exam sits", () => {
+  it("tags a family's exams and lists them together, under one heading", () => {
     const withChapters = EXAM_REGISTRY.map((e) => e.slug as string);
     const nav = pyqsSideNav(withChapters, "nda").slice(1);
     const grad = nav.filter((i) => i.group?.label === TIER_LABELS.graduate);
     const mpsc = grad.filter((i) => i.family?.key === "MPSC");
     expect(mpsc.length).toBeGreaterThanOrEqual(2);
-    expect(mpsc.every((i) => i.family?.label === "MPSC")).toBe(true);
+    expect(mpsc.every((i) => i.family?.label === "MPSC" && i.heading?.label === "Government jobs")).toBe(true);
     // One unbroken run: no other exam between two MPSC exams.
     const at = grad.map((i, k) => (i.family?.key === "MPSC" ? k : -1)).filter((k) => k >= 0);
     expect(at.at(-1)! - at[0]).toBe(at.length - 1);
-    // The run starts where the family's first exam would sit in registry order.
-    const registryGrad = EXAM_REGISTRY.filter((e) => e.site !== "intl" && e.tier === "graduate");
-    const firstMpsc = registryGrad.findIndex((e) => e.family === "MPSC");
-    // Before it: every exam whose own place, or its family's first place, comes earlier.
-    const firstAt = (e: (typeof registryGrad)[number]) =>
-      e.family ? registryGrad.findIndex((x) => x.family === e.family) : registryGrad.indexOf(e);
-    const before = registryGrad.filter((e) => firstAt(e) < firstMpsc).map((e) => e.slug as string);
-    expect(grad.slice(0, at[0]).map((i) => i.slug).sort()).toEqual(before.sort());
     // An exam in no family carries none.
     expect(grad.find((i) => i.slug === "cds")?.family).toBeUndefined();
   });
