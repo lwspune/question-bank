@@ -49,8 +49,11 @@ export const SUBJECTS: Record<MpSubjectKey, MpSubject> = {
   biology: { key: "biology", subjectName: "Biology" },
 };
 
-/** Paper id "<year>-<code>-<set>" -> its subject and source file in SOURCE_ROOT. */
-export const PAPERS: Record<string, { subject: MpSubjectKey; file: string }> = {
+/**
+ * Paper id "<year>-<code>-<set>" -> its subject and source file in SOURCE_ROOT,
+ * and how many MCQs it prints when that is not six (`mcq`).
+ */
+export const PAPERS: Record<string, { subject: MpSubjectKey; file: string; mcq?: number }> = {
   "2026-265307-A": { subject: "physics", file: "2026_Physics_265307_SetA.pdf" },
   "2026-265498-A": { subject: "chemistry", file: "2026_Chemistry_265498_SetA.pdf" },
   "2026-264427-A": { subject: "maths", file: "2026_Mathematics_264427_SetA.pdf" },
@@ -59,7 +62,20 @@ export const PAPERS: Record<string, { subject: MpSubjectKey; file: string }> = {
   "2025-202543-A": { subject: "chemistry", file: "2025_Chemistry_202543_SetA.pdf" },
   "2025-202504-A": { subject: "maths", file: "2025_HigherMathematics_202504_SetA.pdf" },
   "2025-202541-A": { subject: "biology", file: "2025_Biology_202541_SetA.pdf" },
+  // Round 2 (owner, 2026-12-06): the same host's scans of 2024 (photos of the
+  // printed paper) and 2023. 2023 Physics, Chemistry and Biology print seven MCQs (Maths six).
+  "2024-I0768-A": { subject: "physics", file: "2024_Physics_I0768_SetA.pdf" },
+  "2024-I0769-B": { subject: "chemistry", file: "2024_Chemistry_I0769_SetB.pdf" },
+  "2024-I0770-A": { subject: "maths", file: "2024_Mathematics_I0770_SetA.pdf" },
+  "2024-I0771-D": { subject: "biology", file: "2024_Biology_I0771_SetD.pdf" },
+  "2023-U618-B": { subject: "physics", file: "2023_Physics_U618_SetB.pdf", mcq: 7 },
+  "2023-U619-A": { subject: "chemistry", file: "2023_Chemistry_U619_SetA.pdf", mcq: 7 },
+  "2023-U620-A": { subject: "maths", file: "2023_HigherMathematics_U620_SetA.pdf" },
+  "2023-U621-A": { subject: "biology", file: "2023_Biology_U621_SetA.pdf", mcq: 7 },
 };
+
+/** The multiple-choice parts: six on every MP paper unless PAPERS says otherwise. */
+export const mcqCountFor = (id: string): number => PAPERS[id]?.mcq ?? 6;
 
 /**
  * Chapters an MP paper may file onto: the NCERT Class 12 chapters (MPBSE
