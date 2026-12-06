@@ -20,6 +20,8 @@ _Extracted from CLAUDE.md on 2026-09-16 to keep the always-loaded payload down. 
 **UP Board chapter tests (2026-11-17, 25 Class 10 + 10 Class 12, built as DRAFTS, published with the push).** Same builder, `--exam=up-board-10|up-board-12`, board MCQs only (`kinds: ["pyq"]`: no textbook layer under these exams), NCERT book order (`NCERT_12_MATHS` added), floor 10, `UP_10_CHAPTER_MCQ_PAPER` / `UP_12_CHAPTER_MCQ_PAPER` (+1, nothing off, 90 s a question). Plans in `scripts/mocks/data/up-board-1x-sectional.json`. Registry `hasMocks: true` ships in the same push that publishes them.
 **Bihar Board Class 12: no mocks yet (2026-12-06).** Section A is "answer any 35 of 70" (Maths 50 of 100) on an OMR sheet, so a whole paper is not a timed MCQ mock; chapter tests from the 619 MCQs are a follow-up.
 
+**Rajasthan Board Class 12: no mocks (2026-12-06).** Q1 prints eighteen MCQs a paper (144 across eight papers, spread over about 50 chapters), under a chapter test's floor of 10 a chapter, and the rest is written.
+
 **MP Board Class 12: no mocks (2026-12-06).** Q1 prints six MCQs a paper and the rest is written, so neither a paper mock nor a chapter test (10 MCQs a chapter) is possible.
 
 **Karnataka II PUC: no mocks (2026-12-04).** Part A prints 15 MCQs a paper and no chapter holds more than 4 across both 2026 sittings, under the floor of 10, so the registry entry carries no `hasMocks`. Revisit when more sittings are in.
