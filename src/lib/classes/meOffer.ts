@@ -75,7 +75,7 @@ export const CLASS_OFFERS: readonly {
   },
   {
     offer: "board-12",
-    exams: ["cbse-12", "mh-hsc-12", "isc-12", "up-board-12", "karnataka-12"],
+    exams: ["cbse-12", "mh-hsc-12", "isc-12", "up-board-12", "karnataka-12", "bihar-12"],
     title: "12th Board classes in Pune",
     question: "Are you looking for offline classes for your 12th Board exams? We run them in Pune.",
   },

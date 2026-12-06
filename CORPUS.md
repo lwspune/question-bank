@@ -126,6 +126,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) ICSE parts are separately marked questions, so every numbered part is a row; ISC keeps compulsory parts together. (2) Graph-paper figures run 1.3-1.4 MB in full colour, over storage's limit; `crop-figures.py` falls back to a 256-colour palette. (3) A figure printed across a page break, or with question text printed inside its box, needs `parts` or `mask` (2025 Chemistry 2(v), 6(ii)).
 
+## Bihar Board Class 12 PCMB (`bihar-12`, PUBLIC 2026-12-06)
+
+**Source.** BSEB posts no past papers: scans of the board's print hosted by selfstudys.com, one set per paper, 2025 and 2026 (February), Physics, Chemistry, Mathematics, Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/bseb-inter/README.md`.
+
+**Outcome.** 851 rows PUBLIC, 8 papers on /question-papers (619 MCQ, 232 written), no figures. No key is open, so every MCQ is solved here; a reader's pen ticks are a second reading only: 166 of 326 disagreed and our answer stood every time (Maths 2025: 39 of 56 ticks wrong). 8 questions defective as printed are grace with a note.
+
+**Traps.** (1) Numbering restarts in Section B, so refs carry the section (A1, B1). (2) 2026 Biology Set A and 2025 Maths Set A were rejected (a retyped transcription; a scan that stops at Q100). (3) BSEB examines old-NCERT chapters and, in 2025 Biology, Class 11 topics: `EXTRA_CHAPTERS`.
+
 ## Karnataka II PUC PCMB (`karnataka-12`, PUBLIC 2026-12-04)
 
 **Source.** KSEAB's own PDFs from its II PUC student corner: the 2026 Exam 1 (March) and Exam 2 (April) papers for Physics, Chemistry, Mathematics and Biology, each with KSEAB's scheme of evaluation. The site keeps only the latest cycle, so 2025 is gone. Papers print Kannada then English; English only (owner). Runbook: `scripts/kseab-puc/README.md`.

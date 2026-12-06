@@ -1,0 +1,2495 @@
+{
+  "paper": "117-A",
+  "year": 2026,
+  "subject": "physics",
+  "pages": "scan p1 = cover; printed p2 (instructions) not in the scan; p2-p34 Section A Q1-70; p34-p39 Section B Q1-26",
+  "questions": [
+    {
+      "ref": "A1",
+      "questionNumber": "1",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Size of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "The nuclear density is approximately",
+      "options": [
+        {
+          "label": "A",
+          "text": "independent of mass number"
+        },
+        {
+          "label": "B",
+          "text": "directly proportional to mass number"
+        },
+        {
+          "label": "C",
+          "text": "inversely proportional to mass number"
+        },
+        {
+          "label": "D",
+          "text": "directly proportional to \\(A^{1/3}\\)"
+        }
+      ],
+      "solution": "Nuclear radius is \\(R = R_0A^{1/3}\\), so the volume grows as \\(A\\) and so does the mass. Density = mass/volume is therefore the same for all nuclei, about \\(2.3 \\times 10^{17}\\) kg m\\(^{-3}\\): it is independent of the mass number.",
+      "answer": "A"
+    },
+    {
+      "ref": "A2",
+      "questionNumber": "2",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Junction Transistor",
+      "difficulty": "EASY",
+      "stem": "In a transistor",
+      "options": [
+        {
+          "label": "A",
+          "text": "concentration of impurities in the collector is minimum"
+        },
+        {
+          "label": "B",
+          "text": "concentration of impurities in the emitter is minimum"
+        },
+        {
+          "label": "C",
+          "text": "concentration of impurities in the base is minimum"
+        },
+        {
+          "label": "D",
+          "text": "concentrations of impurities in all the three regions are same"
+        }
+      ],
+      "solution": "The base is made very thin and is lightly doped, so most carriers from the emitter cross it to the collector. The emitter is the most heavily doped region. So the impurity concentration is minimum in the base.",
+      "answer": "C"
+    },
+    {
+      "ref": "A3",
+      "questionNumber": "3",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "EASY",
+      "stem": "Coulomb's law is valid for",
+      "options": [
+        {
+          "label": "A",
+          "text": "Point charges only"
+        },
+        {
+          "label": "B",
+          "text": "Dispersed charges only"
+        },
+        {
+          "label": "C",
+          "text": "Both point charges and dispersed charges"
+        },
+        {
+          "label": "D",
+          "text": "Neutral particles"
+        }
+      ],
+      "solution": "Coulomb's law \\(F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{r^2}\\) is stated for point charges, whose separation \\(r\\) is well defined. A spread-out charge is handled by dividing it into small point charges and adding the forces.",
+      "answer": "A"
+    },
+    {
+      "ref": "A4",
+      "questionNumber": "4",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Flux and Gauss's Law",
+      "difficulty": "EASY",
+      "stem": "S.I. unit of electric flux is",
+      "options": [
+        {
+          "label": "A",
+          "text": "Vm"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\text{Vm}^2\\)"
+        },
+        {
+          "label": "C",
+          "text": "Jm"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\text{NC}^{-1}\\)"
+        }
+      ],
+      "solution": "Electric flux \\(\\phi = EA\\), so its unit is (N C\\(^{-1}\\))(m\\(^2\\)) = (V m\\(^{-1}\\))(m\\(^2\\)) = V m.",
+      "answer": "B"
+    },
+    {
+      "ref": "A5",
+      "questionNumber": "5",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Cells, EMF and Internal Resistance",
+      "difficulty": "MODERATE",
+      "stem": "A cell of internal resistance \\(r\\) is connected to an external resistance \\(R\\). The current will be maximum in \\(R\\), if",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(R = \\frac{r}{2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(R = r\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(R > r\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(R < r\\)"
+        }
+      ],
+      "_flag": "DEFECT? current E/(R+r) is largest for the smallest R; intended = max power (R = r). Settle.",
+      "solution": "**Note:** As printed, this question has no right option: the current in \\(R\\) keeps growing as \\(R\\) is made smaller. It intends the condition for maximum power in \\(R\\), which is \\(R = r\\).\n\nWith emf \\(E\\), the current through \\(R\\) is \\(I = \\frac{E}{R + r}\\), largest for the smallest \\(R\\). The power in the external resistance is \\(P = I^2R = \\frac{E^2R}{(R + r)^2}\\). Setting \\(\\frac{dP}{dR} = 0\\) gives \\((R + r) - 2R = 0\\), so \\(P\\) is maximum when \\(R = r\\).",
+      "answer": "B",
+      "grace": "As printed the current in R has no maximum among the options (it grows as R shrinks); R = r is the maximum-power condition the question intends."
+    },
+    {
+      "ref": "A6",
+      "questionNumber": "6",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "EASY",
+      "stem": "If \\(L\\) and \\(R\\) represent inductance and resistance respectively, then the unit of \\(L/R\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "ohm"
+        },
+        {
+          "label": "B",
+          "text": "second"
+        },
+        {
+          "label": "C",
+          "text": "volt"
+        },
+        {
+          "label": "D",
+          "text": "ampere"
+        }
+      ],
+      "solution": "The time constant of an LR circuit is \\(\\tau = L/R\\). Unit: henry/ohm = (V s A\\(^{-1}\\))/(V A\\(^{-1}\\)) = second.",
+      "answer": "B"
+    },
+    {
+      "ref": "A7",
+      "questionNumber": "7",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "In a metallic conductor, the current is carried by",
+      "options": [
+        {
+          "label": "A",
+          "text": "free electrons"
+        },
+        {
+          "label": "B",
+          "text": "protons"
+        },
+        {
+          "label": "C",
+          "text": "free electrons and protons"
+        },
+        {
+          "label": "D",
+          "text": "bound electrons"
+        }
+      ],
+      "solution": "In a metal the outer electrons are free to move through the lattice. These free electrons drift under an applied field and carry the current; the positive ions stay fixed.",
+      "answer": "A"
+    },
+    {
+      "ref": "A8",
+      "questionNumber": "8",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "MODERATE",
+      "stem": "The dimensions of \\(\\frac{B_0^2}{\\mu_0}\\) will be the same as that of",
+      "options": [
+        {
+          "label": "A",
+          "text": "energy density"
+        },
+        {
+          "label": "B",
+          "text": "work"
+        },
+        {
+          "label": "C",
+          "text": "momentum"
+        },
+        {
+          "label": "D",
+          "text": "electric flux"
+        }
+      ],
+      "solution": "Energy stored per unit volume in a magnetic field is \\(u = \\frac{B^2}{2\\mu_0}\\). So \\(\\frac{B_0^2}{\\mu_0}\\) has the dimensions of energy density, J m\\(^{-3}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A9",
+      "questionNumber": "9",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetic Properties of Materials",
+      "difficulty": "EASY",
+      "stem": "Nickel is",
+      "options": [
+        {
+          "label": "A",
+          "text": "paramagnetic"
+        },
+        {
+          "label": "B",
+          "text": "diamagnetic"
+        },
+        {
+          "label": "C",
+          "text": "ferromagnetic"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "Iron, cobalt and nickel are ferromagnetic: they are strongly attracted by a magnet and can be magnetised permanently.",
+      "answer": "C"
+    },
+    {
+      "ref": "A10",
+      "questionNumber": "10",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Application of Junction Diode as a Rectifier",
+      "difficulty": "EASY",
+      "stem": "In a half-wave rectifier, if the input frequency is 50 Hz, then output frequency will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "25 Hz"
+        },
+        {
+          "label": "B",
+          "text": "100 Hz"
+        },
+        {
+          "label": "C",
+          "text": "0 Hz"
+        },
+        {
+          "label": "D",
+          "text": "50 Hz"
+        }
+      ],
+      "solution": "A half-wave rectifier passes one half of every cycle, so one output pulse comes in each input cycle: the output frequency equals the input frequency, 50 Hz. (A full-wave rectifier gives 100 Hz.)",
+      "answer": "D"
+    },
+    {
+      "ref": "A11",
+      "questionNumber": "11",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Mass-Energy and Nuclear Binding Energy",
+      "difficulty": "EASY",
+      "stem": "How many joules of energy will be released due to mass defect of 1 mg?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(9 \\times 10^{6}\\) J"
+        },
+        {
+          "label": "B",
+          "text": "\\(3 \\times 10^{8}\\) J"
+        },
+        {
+          "label": "C",
+          "text": "\\(9 \\times 10^{10}\\) J"
+        },
+        {
+          "label": "D",
+          "text": "\\(3 \\times 10^{2}\\) J"
+        }
+      ],
+      "solution": "\\(E = mc^2 = (1 \\times 10^{-6}\\ \\text{kg})(3 \\times 10^{8}\\ \\text{m/s})^2 = 9 \\times 10^{10}\\) J.",
+      "answer": "C"
+    },
+    {
+      "ref": "A12",
+      "questionNumber": "12",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "MODERATE",
+      "stem": "The ratio of de Broglie wavelength associated with two electrons accelerated through 49 V and 64 V is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{49}{64}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{64}{49}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{7}{8}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{8}{7}\\)"
+        }
+      ],
+      "solution": "For an electron accelerated through \\(V\\): \\(\\lambda = \\frac{h}{\\sqrt{2meV}}\\), so \\(\\lambda \\propto \\frac{1}{\\sqrt{V}}\\). \\(\\frac{\\lambda_1}{\\lambda_2} = \\sqrt{\\frac{V_2}{V_1}} = \\sqrt{\\frac{64}{49}} = \\frac{8}{7}\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A13",
+      "questionNumber": "13",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Reflection by Spherical Mirrors",
+      "difficulty": "EASY",
+      "stem": "A ray of light is incident normally on a plane mirror. The angle of reflection will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "90°"
+        },
+        {
+          "label": "B",
+          "text": "0°"
+        },
+        {
+          "label": "C",
+          "text": "will not be reflected"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "At normal incidence the ray travels along the normal, so the angle of incidence is 0°. By the law of reflection the angle of reflection is also 0°: the ray returns along its own path.",
+      "answer": "B"
+    },
+    {
+      "ref": "A14",
+      "questionNumber": "14",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "MODERATE",
+      "stem": "The phase difference \\(\\phi\\) is related to path difference \\(\\lambda\\) by",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\lambda}{\\pi}\\phi\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{\\pi}{\\lambda}\\phi\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\lambda}{2\\pi}\\phi\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{2\\pi}{\\lambda}\\phi\\)"
+        }
+      ],
+      "_flag": "printed wording: path difference named lambda; options give path difference in terms of phi",
+      "solution": "A path difference of one wavelength \\(\\lambda\\) corresponds to a phase difference of \\(2\\pi\\). So path difference \\(= \\frac{\\lambda}{2\\pi} \\times \\phi\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A15",
+      "questionNumber": "15",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Who first explained electromagnetic waves mathematically?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Einstein"
+        },
+        {
+          "label": "B",
+          "text": "Faraday"
+        },
+        {
+          "label": "C",
+          "text": "Maxwell"
+        },
+        {
+          "label": "D",
+          "text": "Hertz"
+        }
+      ],
+      "solution": "James Clerk Maxwell's equations of electromagnetism (1864) predicted electromagnetic waves and gave their speed \\(c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\). Hertz later produced them in the laboratory.",
+      "answer": "C"
+    },
+    {
+      "ref": "A16",
+      "questionNumber": "16",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "Which factor of the following does not affect resistance of a conducting wire?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Length"
+        },
+        {
+          "label": "B",
+          "text": "Temperature"
+        },
+        {
+          "label": "C",
+          "text": "Material"
+        },
+        {
+          "label": "D",
+          "text": "Voltage applied"
+        }
+      ],
+      "solution": "\\(R = \\rho\\frac{l}{A}\\): resistance depends on length, cross-section, material (through \\(\\rho\\)) and temperature. For a given conductor it does not depend on the voltage applied; changing \\(V\\) changes the current, not \\(R\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A17",
+      "questionNumber": "17",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "EASY",
+      "stem": "When a dielectric is placed in an external electric field, the effective electric field inside the dielectric",
+      "options": [
+        {
+          "label": "A",
+          "text": "Decreases"
+        },
+        {
+          "label": "B",
+          "text": "Increases"
+        },
+        {
+          "label": "C",
+          "text": "Becomes zero"
+        },
+        {
+          "label": "D",
+          "text": "Remains same"
+        }
+      ],
+      "solution": "The field polarises the dielectric; the induced surface charges set up a field opposite to the applied one. The net field inside is reduced to \\(E_0/K\\): it decreases.",
+      "answer": "A"
+    },
+    {
+      "ref": "A18",
+      "questionNumber": "18",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "A capacitor of capacitance 1 μF is kept at 1 V potential difference between the plates. The charge on the charged capacitor will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 C"
+        },
+        {
+          "label": "B",
+          "text": "zero"
+        },
+        {
+          "label": "C",
+          "text": "1 μC"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "\\(Q = CV = (1 \\times 10^{-6}\\ \\text{F})(1\\ \\text{V}) = 1 \\times 10^{-6}\\) C \\(= 1\\ \\mu\\)C.",
+      "answer": "C"
+    },
+    {
+      "ref": "A19",
+      "questionNumber": "19",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "MODERATE",
+      "stem": "If a charged particle of mass \\(m\\) and charge \\(q\\) enters a uniform magnetic field \\(B\\) at an angle \\(\\theta\\) in the direction of field with velocity \\(v\\), then the path of the particle is helical. The radius of circular path of the helix will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{mv}{qB}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{mv\\cos\\theta}{qB}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{mv\\sin\\theta}{qB}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{2\\pi mv}{qB}\\)"
+        }
+      ],
+      "solution": "Only the velocity component perpendicular to \\(B\\), \\(v\\sin\\theta\\), causes circular motion: \\(qBv\\sin\\theta = \\frac{m(v\\sin\\theta)^2}{r}\\), so \\(r = \\frac{mv\\sin\\theta}{qB}\\). The component \\(v\\cos\\theta\\) along \\(B\\) carries the particle forward, giving a helix.",
+      "answer": "C"
+    },
+    {
+      "ref": "A20",
+      "questionNumber": "20",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "EASY",
+      "stem": "An ideal ammeter has",
+      "options": [
+        {
+          "label": "A",
+          "text": "zero resistance"
+        },
+        {
+          "label": "B",
+          "text": "infinite resistance"
+        },
+        {
+          "label": "C",
+          "text": "high resistance"
+        },
+        {
+          "label": "D",
+          "text": "negative resistance"
+        }
+      ],
+      "solution": "An ammeter is put in series, so it must not change the current it measures. An ideal ammeter therefore has zero resistance.",
+      "answer": "A"
+    },
+    {
+      "ref": "A21",
+      "questionNumber": "21",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Spectrum",
+      "difficulty": "EASY",
+      "stem": "Remote control for televisions uses",
+      "options": [
+        {
+          "label": "A",
+          "text": "infrared waves"
+        },
+        {
+          "label": "B",
+          "text": "ultraviolet waves"
+        },
+        {
+          "label": "C",
+          "text": "radio waves"
+        },
+        {
+          "label": "D",
+          "text": "microwaves"
+        }
+      ],
+      "solution": "A television remote sends coded pulses of infrared light from an LED to a sensor on the set.",
+      "answer": "A"
+    },
+    {
+      "ref": "A22",
+      "questionNumber": "22",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "MODERATE",
+      "stem": "The surface charge densities on the surface of two conducting spheres of radii \\(r_1\\) and \\(r_2\\) are equal. The ratio of electric field intensities on the surfaces is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{r_1}{r_2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{r_1^2}{r_2^2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{r_2^2}{r_1^2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "1 : 1"
+        }
+      ],
+      "solution": "Just outside a charged conductor \\(E = \\frac{\\sigma}{\\varepsilon_0}\\), which depends only on the surface charge density. Equal \\(\\sigma\\) gives equal fields, a ratio of 1 : 1, whatever the radii.",
+      "answer": "D"
+    },
+    {
+      "ref": "A23",
+      "questionNumber": "23",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Electric Current and Ohm's Law",
+      "difficulty": "EASY",
+      "stem": "Ohm's law does not apply, when",
+      "options": [
+        {
+          "label": "A",
+          "text": "temperature changes"
+        },
+        {
+          "label": "B",
+          "text": "temperature is constant"
+        },
+        {
+          "label": "C",
+          "text": "potential difference changes"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "Ohm's law \\(V \\propto I\\) holds only while physical conditions, chiefly temperature, stay constant. When the temperature changes the resistance changes, and \\(V/I\\) is no longer constant.",
+      "answer": "A"
+    },
+    {
+      "ref": "A24",
+      "questionNumber": "24",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "An example of natural electromagnetic induction is",
+      "options": [
+        {
+          "label": "A",
+          "text": "radio"
+        },
+        {
+          "label": "B",
+          "text": "television"
+        },
+        {
+          "label": "C",
+          "text": "battery charging"
+        },
+        {
+          "label": "D",
+          "text": "lightning strike"
+        }
+      ],
+      "solution": "A lightning stroke is a huge, rapidly changing current. Its changing magnetic field induces emfs and currents in nearby wires and conductors: electromagnetic induction occurring in nature.",
+      "answer": "D"
+    },
+    {
+      "ref": "A25",
+      "questionNumber": "25",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "Which quantity decreases in step-down transformer?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Current"
+        },
+        {
+          "label": "B",
+          "text": "Voltage"
+        },
+        {
+          "label": "C",
+          "text": "Frequency"
+        },
+        {
+          "label": "D",
+          "text": "Power"
+        }
+      ],
+      "solution": "A step-down transformer has fewer turns in the secondary, so the output voltage is lower: \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p} < 1\\). Power stays (nearly) the same, so the current increases; the frequency is unchanged.",
+      "answer": "B"
+    },
+    {
+      "ref": "A26",
+      "questionNumber": "26",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction and Total Internal Reflection",
+      "difficulty": "EASY",
+      "stem": "The refractive index of water is 1.33. What will be the speed of light in water?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(1.33 \\times 10^{8}\\) m/s"
+        },
+        {
+          "label": "B",
+          "text": "\\(4 \\times 10^{8}\\) m/s"
+        },
+        {
+          "label": "C",
+          "text": "\\(2.25 \\times 10^{8}\\) m/s"
+        },
+        {
+          "label": "D",
+          "text": "\\(3 \\times 10^{8}\\) m/s"
+        }
+      ],
+      "solution": "\\(v = \\frac{c}{n} = \\frac{3 \\times 10^{8}}{1.33} \\approx 2.25 \\times 10^{8}\\) m/s.",
+      "answer": "C"
+    },
+    {
+      "ref": "A27",
+      "questionNumber": "27",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect and its Experimental Study",
+      "difficulty": "EASY",
+      "stem": "The maximum kinetic energy of the photoelectrons varies",
+      "options": [
+        {
+          "label": "A",
+          "text": "linearly with the frequency and the intensity of the incident radiation"
+        },
+        {
+          "label": "B",
+          "text": "linearly with the frequency and is independent of the intensity of the incident radiation"
+        },
+        {
+          "label": "C",
+          "text": "inversely with the frequency and is independent of the intensity of the incident radiation"
+        },
+        {
+          "label": "D",
+          "text": "inversely with the intensity and is independent of the frequency of the incident radiation"
+        }
+      ],
+      "solution": "Einstein's equation \\(K_{\\max} = h\\nu - \\phi_0\\): the maximum kinetic energy increases linearly with frequency. Intensity changes only the number of photoelectrons, not their maximum energy.",
+      "answer": "B"
+    },
+    {
+      "ref": "A28",
+      "questionNumber": "28",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "Which of the following are known as nucleons?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only protons"
+        },
+        {
+          "label": "B",
+          "text": "Protons and electrons"
+        },
+        {
+          "label": "C",
+          "text": "Protons and neutrons"
+        },
+        {
+          "label": "D",
+          "text": "Neutrons and electrons"
+        }
+      ],
+      "solution": "The particles inside the nucleus, protons and neutrons, are together called nucleons.",
+      "answer": "C"
+    },
+    {
+      "ref": "A29",
+      "questionNumber": "29",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Communication Systems",
+      "subtopic": "Elements of a Communication System",
+      "difficulty": "EASY",
+      "stem": "'World Wide Web' was invented by",
+      "options": [
+        {
+          "label": "A",
+          "text": "Tim Berner-Lee"
+        },
+        {
+          "label": "B",
+          "text": "John Logie Baird"
+        },
+        {
+          "label": "C",
+          "text": "Alexander Bain"
+        },
+        {
+          "label": "D",
+          "text": "G. Marconi"
+        }
+      ],
+      "solution": "The World Wide Web was invented by Tim Berners-Lee in 1989 at CERN.",
+      "answer": "A"
+    },
+    {
+      "ref": "A30",
+      "questionNumber": "30",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Electrical Energy and Power",
+      "difficulty": "EASY",
+      "stem": "Which of the following expressions represents electrical energy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(V \\cdot I \\cdot t\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(V \\cdot I\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(I \\cdot R^2 \\cdot t\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{V^2}{R}\\)"
+        }
+      ],
+      "solution": "Power is \\(P = VI\\); energy is power multiplied by time, \\(W = VIt\\) (equivalently \\(I^2Rt\\) or \\(\\frac{V^2}{R}t\\)). \\(I \\cdot R^2 \\cdot t\\) and \\(\\frac{V^2}{R}\\) are not energy, and \\(VI\\) is power.",
+      "answer": "A"
+    },
+    {
+      "ref": "A31",
+      "questionNumber": "31",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Potential Energy of a System of Charges",
+      "difficulty": "EASY",
+      "stem": "When an alpha-particle is brought towards another alpha-particle, the potential energy of the system",
+      "options": [
+        {
+          "label": "A",
+          "text": "increases"
+        },
+        {
+          "label": "B",
+          "text": "decreases"
+        },
+        {
+          "label": "C",
+          "text": "remains unchanged"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "Two alpha particles are both positive. Bringing them closer needs work against their repulsion, and that work is stored: the potential energy \\(U = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{r}\\) increases as \\(r\\) decreases.",
+      "answer": "A"
+    },
+    {
+      "ref": "A32",
+      "questionNumber": "32",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "EASY",
+      "stem": "Dielectric constant of water is",
+      "options": [
+        {
+          "label": "A",
+          "text": "80"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\infty\\)"
+        }
+      ],
+      "solution": "Water is a strongly polar liquid; its dielectric constant is about 80.",
+      "answer": "A"
+    },
+    {
+      "ref": "A33",
+      "questionNumber": "33",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "The relationship between current density \\(\\vec{J}\\), specific conductance \\(\\sigma\\) and electric field intensity \\(\\vec{E}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\vec{E} = \\sigma \\vec{J}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\vec{E} = \\frac{\\sigma}{\\vec{J}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\vec{J} = \\frac{\\vec{E}}{\\sigma}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\vec{J} = \\sigma \\vec{E}\\)"
+        }
+      ],
+      "solution": "Ohm's law in vector form: \\(\\vec{J} = \\sigma\\vec{E}\\), where \\(\\sigma\\) is the conductivity (specific conductance).",
+      "answer": "D"
+    },
+    {
+      "ref": "A34",
+      "questionNumber": "34",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "The yellow colour code value of carbon resistance is",
+      "options": [
+        {
+          "label": "A",
+          "text": "4"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "5"
+        }
+      ],
+      "solution": "Resistor colour code: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9. Yellow stands for 4.",
+      "answer": "A"
+    },
+    {
+      "ref": "A35",
+      "questionNumber": "35",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "Magnetisation and Magnetic Intensity",
+      "difficulty": "EASY",
+      "stem": "Relative permeability is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mu_r = \\mu_0 \\cdot \\mu\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mu_r = \\frac{\\mu}{\\mu_0}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mu_r = \\frac{\\mu_0}{\\mu}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mu_r = \\sqrt{\\mu \\cdot \\mu_0}\\)"
+        }
+      ],
+      "solution": "Relative permeability is the permeability of the material compared with that of free space: \\(\\mu_r = \\frac{\\mu}{\\mu_0}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A36",
+      "questionNumber": "36",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "If a bar magnet is cut into two equal pieces transverse to its length, then each piece will",
+      "options": [
+        {
+          "label": "A",
+          "text": "lose its magnetism"
+        },
+        {
+          "label": "B",
+          "text": "become a single pole"
+        },
+        {
+          "label": "C",
+          "text": "behave as a new magnet with a greater magnetic moment"
+        },
+        {
+          "label": "D",
+          "text": "behave as a new magnet with reduced magnetic moment"
+        }
+      ],
+      "solution": "Cutting across the length gives two complete magnets, each with its own N and S pole. Each has the same pole strength but half the length, so its magnetic moment \\(m \\times 2l\\) is halved.",
+      "answer": "D"
+    },
+    {
+      "ref": "A37",
+      "questionNumber": "37",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "EASY",
+      "stem": "In an ac circuit of capacitance the current from potential difference is",
+      "options": [
+        {
+          "label": "A",
+          "text": "forward"
+        },
+        {
+          "label": "B",
+          "text": "backward"
+        },
+        {
+          "label": "C",
+          "text": "both are in same phase"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "_flag": "printed English: 'forward' = leads (Hindi agragami)",
+      "solution": "In a purely capacitive ac circuit the current leads the voltage by \\(\\frac{\\pi}{2}\\): the current is ahead of (forward of) the potential difference.",
+      "answer": "A"
+    },
+    {
+      "ref": "A38",
+      "questionNumber": "38",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "EASY",
+      "stem": "A capacitor is a perfect insulator for",
+      "options": [
+        {
+          "label": "A",
+          "text": "alternating currents"
+        },
+        {
+          "label": "B",
+          "text": "direct currents"
+        },
+        {
+          "label": "C",
+          "text": "both (A) and (B)"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "Capacitive reactance is \\(X_C = \\frac{1}{\\omega C}\\). For direct current \\(\\omega = 0\\), so \\(X_C\\) is infinite and no steady current flows: a capacitor blocks dc. It lets ac through.",
+      "answer": "B"
+    },
+    {
+      "ref": "A39",
+      "questionNumber": "39",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Displacement Current",
+      "difficulty": "EASY",
+      "stem": "The unit of displacement current is",
+      "options": [
+        {
+          "label": "A",
+          "text": "Am"
+        },
+        {
+          "label": "B",
+          "text": "A"
+        },
+        {
+          "label": "C",
+          "text": "ΩA"
+        },
+        {
+          "label": "D",
+          "text": "ΩmA"
+        }
+      ],
+      "solution": "Displacement current \\(i_d = \\varepsilon_0\\frac{d\\phi_E}{dt}\\) is a current like any other, so its unit is the ampere.",
+      "answer": "B"
+    },
+    {
+      "ref": "A40",
+      "questionNumber": "40",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Atomic Spectra",
+      "difficulty": "MODERATE",
+      "stem": "The solar spectrum is",
+      "options": [
+        {
+          "label": "A",
+          "text": "continuous"
+        },
+        {
+          "label": "B",
+          "text": "line spectrum"
+        },
+        {
+          "label": "C",
+          "text": "spectrum of black lines"
+        },
+        {
+          "label": "D",
+          "text": "spectrum of black bands"
+        }
+      ],
+      "solution": "Sunlight from the hot core passes through the cooler outer gases of the Sun, which absorb particular wavelengths. The solar spectrum is a bright continuous band crossed by dark (Fraunhofer) lines: a spectrum of black lines.",
+      "answer": "C"
+    },
+    {
+      "ref": "A41",
+      "questionNumber": "41",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Reflection by Spherical Mirrors",
+      "difficulty": "EASY",
+      "stem": "The field of view is maximum for",
+      "options": [
+        {
+          "label": "A",
+          "text": "plane mirror"
+        },
+        {
+          "label": "B",
+          "text": "convex mirror"
+        },
+        {
+          "label": "C",
+          "text": "concave mirror"
+        },
+        {
+          "label": "D",
+          "text": "cylindrical mirror"
+        }
+      ],
+      "solution": "A convex mirror always forms a small, erect, virtual image of objects spread over a wide region, so it gives the widest field of view. That is why it is used as a rear-view mirror.",
+      "answer": "B"
+    },
+    {
+      "ref": "A42",
+      "questionNumber": "42",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "MODERATE",
+      "stem": "The ratio of the refractive index of red light to blue light in air is",
+      "options": [
+        {
+          "label": "A",
+          "text": "less than unity"
+        },
+        {
+          "label": "B",
+          "text": "greater than unity"
+        },
+        {
+          "label": "C",
+          "text": "equal to unity"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "_flag": "in air both indices are ~1; read as a medium's indices (dispersion): red < blue",
+      "solution": "Refractive index is larger for shorter wavelengths, even in air (where both are very close to 1). So \\(n_{\\text{red}} < n_{\\text{blue}}\\) and the ratio \\(\\frac{n_{\\text{red}}}{n_{\\text{blue}}}\\) is less than unity.",
+      "answer": "A"
+    },
+    {
+      "ref": "A43",
+      "questionNumber": "43",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "stem": "The momentum (\\(p\\)) of photon is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\lambda}{h}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{h}{\\lambda}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{hc}{\\lambda}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(h\\lambda\\)"
+        }
+      ],
+      "solution": "A photon of energy \\(E = h\\nu\\) has momentum \\(p = \\frac{E}{c} = \\frac{h\\nu}{c} = \\frac{h}{\\lambda}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A44",
+      "questionNumber": "44",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "The radius of the lowest Bohr's orbit in hydrogen atom is \\(r_0\\). The radius of Bohr's second orbit is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(r_0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2r_0\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(4r_0\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{r_0}{2}\\)"
+        }
+      ],
+      "solution": "Bohr radius \\(r_n = n^2 r_0\\). For \\(n = 2\\): \\(r_2 = 4r_0\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A45",
+      "questionNumber": "45",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "stem": "If magnetic field is same but the area of the loop is increased, then the flux",
+      "options": [
+        {
+          "label": "A",
+          "text": "increases"
+        },
+        {
+          "label": "B",
+          "text": "decreases"
+        },
+        {
+          "label": "C",
+          "text": "becomes zero"
+        },
+        {
+          "label": "D",
+          "text": "remains unchanged"
+        }
+      ],
+      "solution": "Magnetic flux \\(\\phi = BA\\cos\\theta\\). With \\(B\\) and the angle unchanged, a larger area gives a larger flux.",
+      "answer": "A"
+    },
+    {
+      "ref": "A46",
+      "questionNumber": "46",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to a Resistor",
+      "difficulty": "EASY",
+      "stem": "The voltage of domestic ac is 220 V. What does this represent?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Peak value voltage"
+        },
+        {
+          "label": "B",
+          "text": "Mean value voltage"
+        },
+        {
+          "label": "C",
+          "text": "Root mean voltage"
+        },
+        {
+          "label": "D",
+          "text": "Root mean square voltage"
+        }
+      ],
+      "solution": "Mains voltage is quoted as its rms value: 220 V rms, whose peak is \\(220\\sqrt{2} \\approx 311\\) V.",
+      "answer": "D"
+    },
+    {
+      "ref": "A47",
+      "questionNumber": "47",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Huygens Principle",
+      "difficulty": "EASY",
+      "stem": "The wavefront due to a point source at a finite distance from the source is",
+      "options": [
+        {
+          "label": "A",
+          "text": "plane"
+        },
+        {
+          "label": "B",
+          "text": "circular"
+        },
+        {
+          "label": "C",
+          "text": "cylindrical"
+        },
+        {
+          "label": "D",
+          "text": "spherical"
+        }
+      ],
+      "solution": "Light from a point source spreads equally in all directions, so points of equal phase lie on spheres centred on the source: the wavefront is spherical.",
+      "answer": "D"
+    },
+    {
+      "ref": "A48",
+      "questionNumber": "48",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "EASY",
+      "stem": "For destructive interference, the path difference should be equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(n\\lambda\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((2n+1)\\frac{\\lambda}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "zero"
+        },
+        {
+          "label": "D",
+          "text": "infinity"
+        }
+      ],
+      "solution": "Two waves cancel when one lags by half a wavelength (or an odd number of half wavelengths): path difference \\(= (2n + 1)\\frac{\\lambda}{2}\\).",
+      "answer": "B"
+    },
+    {
+      "ref": "A49",
+      "questionNumber": "49",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Equipotential Surfaces",
+      "difficulty": "EASY",
+      "stem": "In an electric field with intensity \\(E = 0\\), the change of potential \\(V\\) with distance \\(r\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(V \\propto \\frac{1}{r^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(V \\propto \\frac{1}{r}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(V \\propto r\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(V\\) = constant and independent of \\(r\\)"
+        }
+      ],
+      "solution": "\\(E = -\\frac{dV}{dr}\\). If \\(E = 0\\), then \\(\\frac{dV}{dr} = 0\\): the potential is the same everywhere in that region, constant and independent of \\(r\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A50",
+      "questionNumber": "50",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Combination of Resistors",
+      "difficulty": "EASY",
+      "stem": "The equivalent resistance of resistors in parallel combination",
+      "options": [
+        {
+          "label": "A",
+          "text": "decreases"
+        },
+        {
+          "label": "B",
+          "text": "increases"
+        },
+        {
+          "label": "C",
+          "text": "remains same"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "In parallel, \\(\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots\\), so the equivalent resistance is less than the smallest resistance: it decreases.",
+      "answer": "A"
+    },
+    {
+      "ref": "A51",
+      "questionNumber": "51",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Ampere's Circuital Law and the Solenoid",
+      "difficulty": "EASY",
+      "stem": "The magnetic field lines inside a current-carrying solenoid are",
+      "options": [
+        {
+          "label": "A",
+          "text": "circular"
+        },
+        {
+          "label": "B",
+          "text": "diverging"
+        },
+        {
+          "label": "C",
+          "text": "parabola"
+        },
+        {
+          "label": "D",
+          "text": "parallel and straight"
+        }
+      ],
+      "solution": "Inside a long current-carrying solenoid the field is uniform, \\(B = \\mu_0 nI\\), along the axis. Its field lines there are parallel straight lines.",
+      "answer": "D"
+    },
+    {
+      "ref": "A52",
+      "questionNumber": "52",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "MODERATE",
+      "stem": "Coherent sources are those sources for which",
+      "options": [
+        {
+          "label": "A",
+          "text": "phase difference remains constant"
+        },
+        {
+          "label": "B",
+          "text": "amplitude remains constant"
+        },
+        {
+          "label": "C",
+          "text": "frequency remains constant"
+        },
+        {
+          "label": "D",
+          "text": "both phase difference and frequency remain constant"
+        }
+      ],
+      "solution": "Two sources are coherent when the phase difference between their waves stays constant in time, so the interference pattern stays fixed. (A constant phase difference also requires them to have the same frequency.)",
+      "answer": "A"
+    },
+    {
+      "ref": "A53",
+      "questionNumber": "53",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "EASY",
+      "stem": "Natural light from the sun is",
+      "options": [
+        {
+          "label": "A",
+          "text": "polarised"
+        },
+        {
+          "label": "B",
+          "text": "unpolarised"
+        },
+        {
+          "label": "C",
+          "text": "partially polarised"
+        },
+        {
+          "label": "D",
+          "text": "linearly polarised"
+        }
+      ],
+      "solution": "Light from the Sun, like light from any ordinary source, has its electric vector vibrating in all directions perpendicular to the ray: it is unpolarised.",
+      "answer": "B"
+    },
+    {
+      "ref": "A54",
+      "questionNumber": "54",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "Radioactivity was discovered by",
+      "options": [
+        {
+          "label": "A",
+          "text": "Marie Curie"
+        },
+        {
+          "label": "B",
+          "text": "Pierre Curie"
+        },
+        {
+          "label": "C",
+          "text": "Ernest Rutherford"
+        },
+        {
+          "label": "D",
+          "text": "Henri Becquerel"
+        }
+      ],
+      "solution": "Henri Becquerel discovered radioactivity in 1896, from uranium salts that fogged a photographic plate.",
+      "answer": "D"
+    },
+    {
+      "ref": "A55",
+      "questionNumber": "55",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Communication Systems",
+      "subtopic": "Elements of a Communication System",
+      "difficulty": "EASY",
+      "stem": "The example of a broadcast mode of communication is",
+      "options": [
+        {
+          "label": "A",
+          "text": "radio"
+        },
+        {
+          "label": "B",
+          "text": "telephone"
+        },
+        {
+          "label": "C",
+          "text": "television"
+        },
+        {
+          "label": "D",
+          "text": "both (A) and (C)"
+        }
+      ],
+      "solution": "In broadcast mode one transmitter sends to many receivers at once: radio and television. A telephone is point-to-point.",
+      "answer": "D"
+    },
+    {
+      "ref": "A56",
+      "questionNumber": "56",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Special Purpose p-n Junction Diodes",
+      "difficulty": "EASY",
+      "stem": "Which device is used as a voltage regulator?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Transistor"
+        },
+        {
+          "label": "B",
+          "text": "Transformer"
+        },
+        {
+          "label": "C",
+          "text": "Zener diode"
+        },
+        {
+          "label": "D",
+          "text": "Photodiode"
+        }
+      ],
+      "solution": "A Zener diode is operated in reverse breakdown, where the voltage across it stays nearly constant over a wide range of current. It is used as a voltage regulator.",
+      "answer": "C"
+    },
+    {
+      "ref": "A57",
+      "questionNumber": "57",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Dipole and Dipole in a Uniform Field",
+      "difficulty": "EASY",
+      "stem": "When an electric dipole \\(\\vec{p}\\) is placed in a uniform electric field \\(\\vec{E}\\), then at what angle between \\(\\vec{p}\\) and \\(\\vec{E}\\), the value of torque will be maximum?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0°"
+        },
+        {
+          "label": "B",
+          "text": "45°"
+        },
+        {
+          "label": "C",
+          "text": "90°"
+        },
+        {
+          "label": "D",
+          "text": "180°"
+        }
+      ],
+      "solution": "Torque on a dipole \\(\\tau = pE\\sin\\theta\\). It is maximum, \\(pE\\), when \\(\\sin\\theta = 1\\), that is at \\(\\theta = 90°\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A58",
+      "questionNumber": "58",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Torque on a Current Loop and Magnetic Dipole",
+      "difficulty": "EASY",
+      "stem": "A circular loop radius \\(R\\) carries a current \\(I\\). Its magnetic dipole moment is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(IR^2\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(IR\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(2\\pi IR\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\pi IR^2\\)"
+        }
+      ],
+      "solution": "Magnetic moment of a loop \\(m = IA = I \\times \\pi R^2 = \\pi IR^2\\).",
+      "answer": "D"
+    },
+    {
+      "ref": "A59",
+      "questionNumber": "59",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "When the tube length of microscope is increased, its magnifying power",
+      "options": [
+        {
+          "label": "A",
+          "text": "increases"
+        },
+        {
+          "label": "B",
+          "text": "decreases"
+        },
+        {
+          "label": "C",
+          "text": "becomes zero"
+        },
+        {
+          "label": "D",
+          "text": "remains unchanged"
+        }
+      ],
+      "solution": "Magnifying power of a compound microscope \\(m \\approx \\frac{L}{f_o}\\cdot\\frac{D}{f_e}\\) is proportional to the tube length \\(L\\): a longer tube gives a larger magnifying power.",
+      "answer": "A"
+    },
+    {
+      "ref": "A60",
+      "questionNumber": "60",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Electron Emission",
+      "difficulty": "EASY",
+      "stem": "Cathode rays are group of",
+      "options": [
+        {
+          "label": "A",
+          "text": "electrons"
+        },
+        {
+          "label": "B",
+          "text": "protons"
+        },
+        {
+          "label": "C",
+          "text": "neutrons"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "Cathode rays are streams of fast-moving electrons emitted from the cathode of a discharge tube; J. J. Thomson measured their \\(e/m\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "A61",
+      "questionNumber": "61",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "EASY",
+      "stem": "When a soap bubble is charged, then its size",
+      "options": [
+        {
+          "label": "A",
+          "text": "increases"
+        },
+        {
+          "label": "B",
+          "text": "decreases"
+        },
+        {
+          "label": "C",
+          "text": "remains unchanged"
+        },
+        {
+          "label": "D",
+          "text": "nothing can be said"
+        }
+      ],
+      "solution": "Charge on a soap bubble spreads over its surface. The like charges repel each other and push outward, so the bubble expands: its size increases.",
+      "answer": "A"
+    },
+    {
+      "ref": "A62",
+      "questionNumber": "62",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "EASY",
+      "stem": "If the area of plates of a capacitor is halved, then the capacitance will",
+      "options": [
+        {
+          "label": "A",
+          "text": "become double"
+        },
+        {
+          "label": "B",
+          "text": "become half"
+        },
+        {
+          "label": "C",
+          "text": "remain same"
+        },
+        {
+          "label": "D",
+          "text": "become four times"
+        }
+      ],
+      "solution": "\\(C = \\frac{\\varepsilon_0 A}{d}\\), so \\(C \\propto A\\). Halving the area halves the capacitance.",
+      "answer": "B"
+    },
+    {
+      "ref": "A63",
+      "questionNumber": "63",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "EASY",
+      "stem": "Choke coil works on the principle of",
+      "options": [
+        {
+          "label": "A",
+          "text": "self induction"
+        },
+        {
+          "label": "B",
+          "text": "transient current"
+        },
+        {
+          "label": "C",
+          "text": "mutual induction"
+        },
+        {
+          "label": "D",
+          "text": "wattless current"
+        }
+      ],
+      "solution": "A choke coil is a coil of large inductance and small resistance. Its self-induced emf opposes the changes of current, limiting the ac with very little energy loss: it works on self induction.",
+      "answer": "A"
+    },
+    {
+      "ref": "A64",
+      "questionNumber": "64",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "To remove hypermetropia, lens used is",
+      "options": [
+        {
+          "label": "A",
+          "text": "convex"
+        },
+        {
+          "label": "B",
+          "text": "concave"
+        },
+        {
+          "label": "C",
+          "text": "cylindrical"
+        },
+        {
+          "label": "D",
+          "text": "plano-convex"
+        }
+      ],
+      "solution": "In hypermetropia (long-sightedness) the image of a near object falls behind the retina. A convex (converging) lens adds the extra converging power needed.",
+      "answer": "A"
+    },
+    {
+      "ref": "A65",
+      "questionNumber": "65",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Wave Optics",
+      "subtopic": "Huygens Principle",
+      "difficulty": "EASY",
+      "stem": "Inverse square law of intensity of light, i.e., intensity \\(\\propto \\frac{1}{r^2}\\) is applicable for",
+      "options": [
+        {
+          "label": "A",
+          "text": "point source"
+        },
+        {
+          "label": "B",
+          "text": "linear source"
+        },
+        {
+          "label": "C",
+          "text": "cylindrical source"
+        },
+        {
+          "label": "D",
+          "text": "plane source"
+        }
+      ],
+      "solution": "From a point source light spreads over spheres of area \\(4\\pi r^2\\), so intensity \\(\\propto \\frac{1}{r^2}\\). For a line source intensity falls as \\(\\frac{1}{r}\\), and for a plane source it does not fall.",
+      "answer": "A"
+    },
+    {
+      "ref": "A66",
+      "questionNumber": "66",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "MODERATE",
+      "stem": "The kinetic energy (\\(K\\)) of an electron in a Bohr orbit is related to its potential energy (\\(U\\)) by",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(K = U\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(K = -U\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(K = -\\frac{U}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(K = -2U\\)"
+        }
+      ],
+      "solution": "In a Bohr orbit \\(K = \\frac{1}{2}\\frac{ke^2}{r}\\) and \\(U = -\\frac{ke^2}{r}\\). So \\(K = -\\frac{U}{2}\\).",
+      "answer": "C"
+    },
+    {
+      "ref": "A67",
+      "questionNumber": "67",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "MODERATE",
+      "stem": "Semiconductor is damaged by the strong current due to",
+      "options": [
+        {
+          "label": "A",
+          "text": "lack of free electrons"
+        },
+        {
+          "label": "B",
+          "text": "excess of protons"
+        },
+        {
+          "label": "C",
+          "text": "excess of electrons"
+        },
+        {
+          "label": "D",
+          "text": "excess of neutrons"
+        }
+      ],
+      "solution": "A large current heats the semiconductor. The heat breaks many more covalent bonds, releasing an excess of free electrons (and holes); the current rises further and the heating grows until the crystal is damaged.",
+      "answer": "C"
+    },
+    {
+      "ref": "A68",
+      "questionNumber": "68",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "The valency of impurity element to convert a germanium crystal into a \\(p\\)-type semiconductor is",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "3"
+        },
+        {
+          "label": "C",
+          "text": "4"
+        },
+        {
+          "label": "D",
+          "text": "5"
+        }
+      ],
+      "solution": "A p-type semiconductor is made by adding a trivalent impurity (boron, aluminium, indium, valency 3) to germanium or silicon; each impurity atom leaves a hole.",
+      "answer": "B"
+    },
+    {
+      "ref": "A69",
+      "questionNumber": "69",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Communication Systems",
+      "subtopic": "Elements of a Communication System",
+      "difficulty": "EASY",
+      "stem": "In a communication system, a repeater is",
+      "options": [
+        {
+          "label": "A",
+          "text": "a receiver"
+        },
+        {
+          "label": "B",
+          "text": "a transmitter"
+        },
+        {
+          "label": "C",
+          "text": "a combination of a receiver and transmitter"
+        },
+        {
+          "label": "D",
+          "text": "none of these"
+        }
+      ],
+      "solution": "A repeater picks up a signal (receiver), amplifies it and sends it on (transmitter), extending the range: it is a combination of a receiver and a transmitter.",
+      "answer": "C"
+    },
+    {
+      "ref": "A70",
+      "questionNumber": "70",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "HARD",
+      "stem": "The maximum velocity of an electron emitted from a metal surface becomes two times when the frequency \\(\\nu\\) of the incident light is doubled. The work function of the metal is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{2h\\nu}{3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{h\\nu}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "zero"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{h\\nu}{2}\\)"
+        }
+      ],
+      "solution": "\\(\\frac{1}{2}mv^2 = h\\nu - \\phi\\) and \\(\\frac{1}{2}m(2v)^2 = 2h\\nu - \\phi\\). The second is 4 times the first: \\(2h\\nu - \\phi = 4h\\nu - 4\\phi\\), so \\(3\\phi = 2h\\nu\\) and \\(\\phi = \\frac{2h\\nu}{3}\\).",
+      "answer": "A"
+    },
+    {
+      "ref": "B1",
+      "questionNumber": "1",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Communication Systems",
+      "subtopic": "Modulation",
+      "difficulty": "EASY",
+      "stem": "The maximum and minimum amplitudes for an amplitude modulated wave are 12 V and 3 V respectively. Calculate the value of modulation index.",
+      "solution": "Modulation index \\(\\mu = \\frac{A_{\\max} - A_{\\min}}{A_{\\max} + A_{\\min}} = \\frac{12 - 3}{12 + 3} = \\frac{9}{15} = 0.6\\)."
+    },
+    {
+      "ref": "B2",
+      "questionNumber": "2",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "EASY",
+      "stem": "Define current density.",
+      "solution": "Current density at a point is the current flowing per unit area of cross-section taken perpendicular to the direction of current: \\(J = \\frac{I}{A}\\).\n\nIt is a vector along the current; its SI unit is A m\\(^{-2}\\). In terms of the field, \\(\\vec{J} = \\sigma\\vec{E}\\)."
+    },
+    {
+      "ref": "B3",
+      "questionNumber": "3",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "EASY",
+      "stem": "What is Malus's law?",
+      "solution": "Malus's law: when completely plane-polarised light falls on an analyser, the intensity of the transmitted light is proportional to the square of the cosine of the angle \\(\\theta\\) between the transmission axes of the polariser and the analyser:\n\n\\(I = I_0\\cos^2\\theta\\)\n\nwhere \\(I_0\\) is the intensity at \\(\\theta = 0\\)."
+    },
+    {
+      "ref": "B4",
+      "questionNumber": "4",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "How are electromagnetic waves different from sound waves? Write any two differences.",
+      "solution": "1. Electromagnetic waves are transverse; sound waves in air are longitudinal.\n2. Electromagnetic waves need no medium and travel through vacuum at \\(3 \\times 10^{8}\\) m/s; sound needs a material medium and travels much more slowly (about 340 m/s in air).\n3. Electromagnetic waves are oscillating electric and magnetic fields; sound waves are pressure variations of the particles of the medium."
+    },
+    {
+      "ref": "B5",
+      "questionNumber": "5",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "What is the use of a step-up transformer?",
+      "solution": "A step-up transformer increases an alternating voltage (\\(N_s > N_p\\)).\n\nUse: at power stations the voltage is stepped up to very high values (for example 11 kV to 220 kV) for long-distance transmission. At high voltage the current is small, so the \\(I^2R\\) loss in the transmission lines is small. Step-up transformers are also used in X-ray machines, TV picture tubes and other devices that need high voltage."
+    },
+    {
+      "ref": "B6",
+      "questionNumber": "6",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Power in AC Circuits and the Power Factor",
+      "difficulty": "EASY",
+      "stem": "What is wattless current?",
+      "solution": "In an ac circuit the average power is \\(P = V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi\\). In a purely inductive or purely capacitive circuit \\(\\phi = 90°\\), so \\(\\cos\\phi = 0\\) and the average power consumed is zero even though a current flows.\n\nSuch a current, which consumes no power, is called a wattless current. In general, the component of current \\(I_{\\text{rms}}\\sin\\phi\\), at right angles to the voltage, is the wattless component."
+    },
+    {
+      "ref": "B7",
+      "questionNumber": "7",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactivity",
+      "difficulty": "EASY",
+      "stem": "Define half-life. State the relation between half-life and decay constant. (1 + 1)",
+      "solution": "Half-life (\\(T_{1/2}\\)) of a radioactive substance is the time in which half of the nuclei present at the start decay (the activity falls to half).\n\nRelation with the decay constant \\(\\lambda\\): \\(T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}\\)."
+    },
+    {
+      "ref": "B8",
+      "questionNumber": "8",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "difficulty": "MODERATE",
+      "stem": "Write the unit and dimensional formula of permittivity of free space.",
+      "solution": "From Coulomb's law \\(F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{r^2}\\), \\(\\varepsilon_0 = \\frac{q_1q_2}{4\\pi F r^2}\\).\n\nUnit: C\\(^2\\) N\\(^{-1}\\) m\\(^{-2}\\) (also written F m\\(^{-1}\\)).\n\nDimensional formula: \\(\\frac{[\\text{A}^2\\text{T}^2]}{[\\text{MLT}^{-2}][\\text{L}^2]} = [\\text{M}^{-1}\\text{L}^{-3}\\text{T}^{4}\\text{A}^{2}]\\)."
+    },
+    {
+      "ref": "B9",
+      "questionNumber": "9",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Temperature Dependence of Resistivity",
+      "difficulty": "EASY",
+      "stem": "What will be the effect on resistance of a metallic conductor and a semiconductor on increasing the temperature? Explain with reasons.",
+      "solution": "Metallic conductor: resistance increases with temperature. The number of free electrons stays the same, but the ions vibrate more strongly, electrons collide more often, the relaxation time falls and the resistivity rises (\\(\\rho_T = \\rho_0[1 + \\alpha(T - T_0)]\\), \\(\\alpha\\) positive).\n\nSemiconductor: resistance decreases with temperature. More covalent bonds break, so the number of free electrons and holes rises sharply; this increase outweighs the fall in relaxation time, so the resistivity falls (negative temperature coefficient)."
+    },
+    {
+      "ref": "B10",
+      "questionNumber": "10",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Communication Systems",
+      "subtopic": "Propagation of Electromagnetic Waves",
+      "difficulty": "EASY",
+      "stem": "Explain sky waves and space waves. (1 + 1)",
+      "solution": "Sky waves: radio waves of about 2 MHz to 30 MHz sent upward are reflected back to the Earth by the ionosphere. Long-distance short-wave radio broadcasting uses this mode.\n\nSpace waves: waves above about 40 MHz travel in a straight line from the transmitting antenna to the receiving antenna (line-of-sight), directly or after reflection from the ground. Television, FM radio, microwave links and satellite communication use space waves; the range is limited by the curvature of the Earth, so tall antennas are used."
+    },
+    {
+      "ref": "B11",
+      "questionNumber": "11",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Logic Gates",
+      "difficulty": "EASY",
+      "stem": "Write truth table and Boolean expression of OR and AND gates. (½ + ½ + ½ + ½)",
+      "solution": "OR gate: Boolean expression \\(Y = A + B\\).\n\n| A | B | Y = A + B |\n|---|---|---|\n| 0 | 0 | 0 |\n| 0 | 1 | 1 |\n| 1 | 0 | 1 |\n| 1 | 1 | 1 |\n\nAND gate: Boolean expression \\(Y = A \\cdot B\\).\n\n| A | B | Y = A · B |\n|---|---|---|\n| 0 | 0 | 0 |\n| 0 | 1 | 0 |\n| 1 | 0 | 0 |\n| 1 | 1 | 1 |"
+    },
+    {
+      "ref": "B12",
+      "questionNumber": "12",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "What are donor and acceptor impurities?",
+      "solution": "Donor impurity: a pentavalent element (phosphorus, arsenic, antimony) added to silicon or germanium. Four of its five valence electrons form bonds; the fifth is donated as a free electron, giving an n-type semiconductor.\n\nAcceptor impurity: a trivalent element (boron, aluminium, indium). It forms only three bonds, leaving a hole that can accept an electron, giving a p-type semiconductor."
+    },
+    {
+      "ref": "B13",
+      "questionNumber": "13",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "Define ionization energy. What is its value for hydrogen atom?",
+      "solution": "Ionisation energy is the minimum energy needed to remove an electron completely from an atom in its ground state (from \\(n = 1\\) to \\(n = \\infty\\)).\n\nFor hydrogen the ground-state energy is \\(-13.6\\) eV, so its ionisation energy is 13.6 eV."
+    },
+    {
+      "ref": "B14",
+      "questionNumber": "14",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "What is the difference between magnification and magnifying power?",
+      "solution": "Magnification is the ratio of the size of the image to the size of the object: \\(m = \\frac{h'}{h}\\). It compares sizes.\n\nMagnifying power of an optical instrument is the ratio of the angle subtended at the eye by the image to the angle subtended by the object when seen directly (at the near point or at infinity): \\(M = \\frac{\\beta}{\\alpha}\\). It compares angles, which decide how large the object looks."
+    },
+    {
+      "ref": "B15",
+      "questionNumber": "15",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "What is spherical aberration?",
+      "solution": "Spherical aberration is the defect of a lens (or spherical mirror) in which rays parallel to the axis do not all meet at one point: rays through the edges of the lens (marginal rays) come to a focus closer to the lens than rays near the axis (paraxial rays). The image of a point is then a small blurred patch instead of a point.\n\nIt is reduced by using stops that cut off the marginal rays, or by combining suitable lenses."
+    },
+    {
+      "ref": "B16",
+      "questionNumber": "16",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Power in AC Circuits and the Power Factor",
+      "difficulty": "EASY",
+      "stem": "Write the expression for power factor of LCR circuit.",
+      "solution": "For a series LCR circuit with impedance \\(Z = \\sqrt{R^2 + (X_L - X_C)^2}\\), the power factor is\n\n\\(\\cos\\phi = \\frac{R}{Z} = \\frac{R}{\\sqrt{R^2 + (X_L - X_C)^2}}\\)\n\nwhere \\(\\phi\\) is the phase difference between voltage and current and \\(X_L = \\omega L\\), \\(X_C = \\frac{1}{\\omega C}\\). At resonance \\(X_L = X_C\\) and \\(\\cos\\phi = 1\\)."
+    },
+    {
+      "ref": "B17",
+      "questionNumber": "17",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "EASY",
+      "stem": "What is Lorentz force?",
+      "solution": "The Lorentz force is the total force on a charge \\(q\\) moving with velocity \\(\\vec{v}\\) in an electric field \\(\\vec{E}\\) and a magnetic field \\(\\vec{B}\\) together:\n\n\\(\\vec{F} = q\\vec{E} + q(\\vec{v} \\times \\vec{B})\\)\n\nThe electric part acts even on a charge at rest; the magnetic part is perpendicular to both \\(\\vec{v}\\) and \\(\\vec{B}\\), so it does no work."
+    },
+    {
+      "ref": "B18",
+      "questionNumber": "18",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "EASY",
+      "stem": "Write any two characteristics of matter waves.",
+      "solution": "1. The de Broglie wavelength of a matter wave is \\(\\lambda = \\frac{h}{p} = \\frac{h}{mv}\\): the heavier or faster the particle, the shorter the wavelength.\n2. Matter waves are associated with any moving particle, charged or neutral; they are not electromagnetic waves.\n3. Their wave nature shows up only when \\(\\lambda\\) is comparable with the size of an obstacle, as in electron diffraction; for everyday objects \\(\\lambda\\) is far too small to notice."
+    },
+    {
+      "ref": "B19",
+      "questionNumber": "19",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "MODERATE",
+      "stem": "Differentiate between primary and secondary rainbows.",
+      "solution": "| Primary rainbow | Secondary rainbow |\n|---|---|\n| Formed by one total internal reflection inside the raindrops (plus two refractions) | Formed by two internal reflections inside the raindrops |\n| Red on the outside, violet on the inside | Order reversed: violet outside, red inside |\n| Brighter | Fainter, because of the extra reflection |\n| Seen at about 40°-42° from the antisolar direction | Seen higher, at about 50°-53° |"
+    },
+    {
+      "ref": "B20",
+      "questionNumber": "20",
+      "section": "B",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Junction Transistor",
+      "difficulty": "MODERATE",
+      "stem": "What are 'α' and 'β' parameters of transistor? What is their relation?",
+      "solution": "\\(\\alpha\\) (current gain in common-base configuration) is the ratio of the collector current to the emitter current: \\(\\alpha = \\frac{I_C}{I_E}\\) (slightly less than 1).\n\n\\(\\beta\\) (current gain in common-emitter configuration) is the ratio of the collector current to the base current: \\(\\beta = \\frac{I_C}{I_B}\\) (typically 20 to 200).\n\nRelation: since \\(I_E = I_B + I_C\\), dividing by \\(I_C\\) gives \\(\\frac{1}{\\alpha} = \\frac{1}{\\beta} + 1\\), so\n\n\\(\\beta = \\frac{\\alpha}{1 - \\alpha}\\) and \\(\\alpha = \\frac{\\beta}{1 + \\beta}\\)."
+    },
+    {
+      "ref": "B21",
+      "questionNumber": "21",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Dipole and Dipole in a Uniform Field",
+      "difficulty": "MODERATE",
+      "stem": "Derive an expression for torque experienced by electric dipole placed in external electric field.",
+      "solution": "Consider a dipole of charges \\(+q\\) and \\(-q\\) separated by \\(2a\\), dipole moment \\(p = q \\times 2a\\), placed in a uniform field \\(\\vec{E}\\) at an angle \\(\\theta\\) to it.\n\nForces: \\(+q\\) feels \\(q\\vec{E}\\) along the field; \\(-q\\) feels \\(q\\vec{E}\\) opposite to it. The two forces are equal and opposite, so the net force is zero, but they act along different lines and form a couple.\n\nTorque = one force × perpendicular distance between their lines of action. The perpendicular distance is \\(2a\\sin\\theta\\), so\n\n\\(\\tau = qE \\times 2a\\sin\\theta = (q \\times 2a)E\\sin\\theta = pE\\sin\\theta\\)\n\nIn vector form \\(\\vec{\\tau} = \\vec{p} \\times \\vec{E}\\). The torque tends to turn the dipole into line with the field. It is maximum, \\(pE\\), at \\(\\theta = 90°\\) and zero at \\(\\theta = 0°\\) or \\(180°\\)."
+    },
+    {
+      "ref": "B22",
+      "questionNumber": "22",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Meter Bridge and Potentiometer",
+      "difficulty": "MODERATE",
+      "stem": "Find the expression of the comparison of e.m.f.s of two cells by a potentiometer.",
+      "solution": "Principle: a steady current \\(I\\) flows through the uniform potentiometer wire, so the potential drop across a length \\(l\\) is \\(V = kl\\), where \\(k\\) (potential gradient) is constant.\n\nArrangement: a battery, key and rheostat send a steady current through the wire AB. The positive terminals of the two cells \\(E_1\\) and \\(E_2\\) are joined to A; their negative terminals go, through a two-way key, a galvanometer and a jockey, to the wire.\n\n1. With cell \\(E_1\\) in circuit, the jockey is slid along the wire until the galvanometer shows no deflection at length \\(l_1\\) from A. No current is then drawn from the cell, so its emf equals the drop across \\(l_1\\): \\(E_1 = kl_1\\).\n2. With cell \\(E_2\\) in circuit, the balance length is \\(l_2\\): \\(E_2 = kl_2\\).\n\nDividing: \\(\\frac{E_1}{E_2} = \\frac{l_1}{l_2}\\).\n\nBecause no current is drawn from the cells at balance, the potentiometer compares their true emfs."
+    },
+    {
+      "ref": "B23",
+      "questionNumber": "23",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "HARD",
+      "stem": "Draw a ray diagram to show the refraction of light through glass prism. Derive the formula for the determination of refractive index of the material of the prism. (2 + 3)",
+      "solution": "Ray diagram: a ray PQ falls on face AB of a prism of angle \\(A\\) at angle of incidence \\(i\\), is refracted along QR at angle \\(r_1\\), meets face AC at angle \\(r_2\\) and leaves along RS at angle of emergence \\(e\\). The emergent ray is bent towards the base; the angle between the incident ray produced and the emergent ray is the angle of deviation \\(\\delta\\).\n\nDerivation:\n\n1. In the quadrilateral formed by the normals and the faces, the angle between the normals at Q and R is \\(180° - A\\). In the triangle formed by the refracted ray and the two normals, \\(r_1 + r_2 + (180° - A) = 180°\\), so \\(r_1 + r_2 = A\\).\n2. The deviation at the first face is \\(i - r_1\\) and at the second \\(e - r_2\\), so \\(\\delta = (i - r_1) + (e - r_2) = i + e - A\\).\n3. At minimum deviation \\(\\delta_m\\), the ray passes symmetrically: \\(i = e\\) and \\(r_1 = r_2 = r\\). Then \\(2r = A\\), so \\(r = \\frac{A}{2}\\), and \\(\\delta_m = 2i - A\\), so \\(i = \\frac{A + \\delta_m}{2}\\).\n4. By Snell's law at the first face, \\(n = \\frac{\\sin i}{\\sin r}\\), so\n\n\\(n = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}\\)\n\nMeasuring \\(A\\) and \\(\\delta_m\\) gives the refractive index of the material of the prism."
+    },
+    {
+      "ref": "B24",
+      "questionNumber": "24",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Classification of Metals, Conductors and Semiconductors",
+      "difficulty": "MODERATE",
+      "stem": "What are energy bands? How are these formed? Distinguish between conductors, semiconductors and insulators on the basis of formation of the energy bands. (1½ + 2 + 1½)",
+      "solution": "Energy bands: in a crystal, each energy level of an isolated atom spreads into a band of very closely spaced levels. The band filled by the valence electrons is the valence band; the band above it, in which electrons can move freely, is the conduction band. The gap between them, with no allowed levels, is the forbidden energy gap \\(E_g\\).\n\nFormation: when atoms come close together in a solid, the outer electron orbits of neighbouring atoms overlap and interact. By the Pauli principle no two electrons can have the same state, so each atomic level splits into as many slightly different levels as there are atoms (about \\(10^{23}\\)). These levels lie so close that they form a nearly continuous band.\n\nDistinction:\n- Conductors (metals): the valence and conduction bands overlap, or the conduction band is partly filled (\\(E_g = 0\\)). Many free electrons are available, so conduction is easy.\n- Semiconductors: a small gap, \\(E_g < 3\\) eV (Si 1.1 eV, Ge 0.7 eV). At room temperature a few electrons cross into the conduction band, so conductivity is moderate and rises with temperature.\n- Insulators: a large gap, \\(E_g > 3\\) eV (diamond about 5.4 eV). Practically no electron can reach the conduction band, so there is no conduction."
+    },
+    {
+      "ref": "B25",
+      "questionNumber": "25",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "MODERATE",
+      "stem": "Mention the defects of human vision and describe the method to remove them.",
+      "solution": "The main defects of vision and their correction:\n\n1. Myopia (short-sightedness): distant objects look blurred; the image of a far object forms in front of the retina because the eyeball is too long or the lens too converging. Corrected by a concave (diverging) lens of suitable focal length, which makes rays from far objects appear to come from the far point.\n2. Hypermetropia (long-sightedness): near objects look blurred; the image of a near object forms behind the retina because the eyeball is too short or the lens not converging enough. Corrected by a convex (converging) lens.\n3. Presbyopia: with age the ciliary muscles weaken and the lens loses flexibility, so the near point recedes. Corrected by convex lenses for reading, or by bifocal lenses when myopia is present too.\n4. Astigmatism: the cornea is not equally curved in all directions, so lines in one direction are focused differently from lines in another. Corrected by a cylindrical lens of suitable radius and axis."
+    },
+    {
+      "ref": "B26",
+      "questionNumber": "26",
+      "section": "B",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to a Resistor",
+      "difficulty": "MODERATE",
+      "stem": "Derive an expression for the average value of alternating current.",
+      "solution": "Let the alternating current be \\(i = i_0\\sin\\omega t\\), with time period \\(T = \\frac{2\\pi}{\\omega}\\). Over a full cycle the average is zero, so the average value is taken over a half cycle.\n\n\\(i_{\\text{av}} = \\frac{1}{T/2}\\int_0^{T/2} i_0\\sin\\omega t\\,dt = \\frac{2i_0}{T}\\left[-\\frac{\\cos\\omega t}{\\omega}\\right]_0^{T/2}\\)\n\nAt \\(t = T/2\\), \\(\\omega t = \\pi\\), so the bracket is \\(-\\frac{1}{\\omega}(\\cos\\pi - \\cos 0) = \\frac{2}{\\omega}\\). Hence\n\n\\(i_{\\text{av}} = \\frac{2i_0}{T} \\cdot \\frac{2}{\\omega} = \\frac{4i_0}{\\omega T} = \\frac{4i_0}{2\\pi} = \\frac{2i_0}{\\pi} \\approx 0.637\\,i_0\\)\n\nSo the average (mean) value of alternating current over half a cycle is \\(\\frac{2}{\\pi}\\) times, about 63.7% of, its peak value."
+    }
+  ]
+}
