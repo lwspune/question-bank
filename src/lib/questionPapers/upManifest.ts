@@ -27,6 +27,12 @@
  * Q21-Q27): those are `blocks`, each a list of refs answered `attempt` times at
  * their one shared mark. They print "Part A" where UP prints "Section A"
  * (`sectionWord`).
+ *
+ * Tamil Nadu HSC papers (scripts/tn-12, 2026-12-06) print the same blocks with
+ * one question of the block compulsory ("Answer any six. Question No. 24 is
+ * compulsory"): a block's `compulsory` ref, said in its note. The combined
+ * Biology paper is Bio-Botany and Bio-Zoology, each with Sections 1-4, so it
+ * names its sections outright (`sectionTitles`).
  */
 import type { ManifestResult, PaperItem, PaperSection } from "./manifest";
 
@@ -49,9 +55,11 @@ export type UpRules = {
   /** Questions that offer a choice of parts, by ref prefix. */
   groups?: Record<string, { attempt: number; each: number }>;
   /** Runs of whole questions answered `attempt` of (Karnataka's "Answer any FIVE"). */
-  blocks?: { refs: string[]; attempt: number }[];
+  blocks?: { refs: string[]; attempt: number; compulsory?: string }[];
   /** The word before each section key: "Section" (default) or the paper's own "Part". */
   sectionWord?: string;
+  /** A section's whole title, by key, where the paper names its sections outright. */
+  sectionTitles?: Record<string, string>;
 };
 
 export type UpPaperMeta = { slug: string; groupSlug: string; title: string; year: number; paperCode: string | null };
@@ -135,6 +143,7 @@ export function upManifest(meta: UpPaperMeta, rows: UpSourceRow[], fingerprints:
     const marks = [...new Set(b.refs.map((ref) => byRef.get(ref)!.marks))];
     if (marks.length !== 1) return refuse(`${name} mixes ${marks.join(" and ")} marks`);
     if (b.attempt > b.refs.length) return refuse(`${name} asks for ${b.attempt} of ${b.refs.length} questions`);
+    if (b.compulsory && !b.refs.includes(b.compulsory)) return refuse(`compulsory ${b.compulsory} is not in ${name}`);
     reachable += b.attempt * marks[0];
     for (const ref of b.refs) inBlock.add(ref);
   }
@@ -163,8 +172,10 @@ export function upManifest(meta: UpPaperMeta, rows: UpSourceRow[], fingerprints:
       const first = byRef.get(b.refs[0])!.questionNumber;
       const last = byRef.get(b.refs[b.refs.length - 1])!.questionNumber;
       notes.push(`Answer any ${b.attempt} of Q.${first} to Q.${last}`);
+      if (b.compulsory) notes.push(`Q.${byRef.get(b.compulsory)!.questionNumber} is compulsory`);
     }
-    return { key, title: key === NO_SECTION ? "Questions" : `${rules.sectionWord ?? "Section"} ${key}`, note: notes.join("; ") };
+    const title = rules.sectionTitles?.[key] ?? (key === NO_SECTION ? "Questions" : `${rules.sectionWord ?? "Section"} ${key}`);
+    return { key, title, note: notes.join("; ") };
   });
 
   return {
