@@ -578,6 +578,21 @@ export const MPSC_GBC_PAPER: MockPaperBlueprint = {
 };
 
 /**
+ * The 2017 Group C booklets (Clerk-Typist, Tax Assistant): the same test, with a
+ * Marathi section and an English section beside GS and aptitude
+ * (scripts/mpsc/config.ts GBC_C_2017_CHAPTERS). Its own blueprint so the language
+ * rows are part of those two papers while MPSC_GBC_PAPER, which practice tests and
+ * sectional mocks read, keeps the seven GS subjects.
+ */
+export const MPSC_GBC_LANG_PAPER: MockPaperBlueprint = {
+  ...MPSC_GBC_PAPER,
+  code: "gat-lang",
+  sections: [
+    { ...MPSC_GBC_PAPER.sections[0], subjects: [...MPSC_GBC_PAPER.sections[0].subjects, "Marathi", "English"] },
+  ],
+};
+
+/**
  * MPSC State Services (Rajyaseva) Prelims — GS Paper I: 100 questions, 200 marks,
  * 2 hours, -1/4 of a question's marks per wrong answer (booklet instruction 7;
  * scripts/mpsc/README.md). CSAT (Paper II) is not ingested, so this is the one
@@ -1640,6 +1655,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   IPMAT_INDORE_PAPER,
   JIPMAT_PAPER,
   MPSC_GBC_PAPER,
+  MPSC_GBC_LANG_PAPER,
   MPSC_SSP_GS1_PAPER,
   MPSC_SSP_CSAT_PAPER,
   MPSC_SSP_CSAT_2021_PAPER,
