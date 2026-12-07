@@ -23,7 +23,7 @@ const none = new Set<never>();
 
 describe("offerForExam", () => {
   it("maps a Class 10 exam to the SPI crash course", () => {
-    for (const s of ["spi", "cbse-10", "mh-ssc-10", "icse-10", "up-board-10"]) expect(offerForExam(s)).toBe("spi");
+    for (const s of ["spi", "cbse-10", "mh-ssc-10", "icse-10", "up-board-10", "bihar-10"]) expect(offerForExam(s)).toBe("spi");
   });
 
   it("maps each exam to its own course", () => {

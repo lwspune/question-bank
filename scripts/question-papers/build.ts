@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · mp-12 · rajasthan-12 · tamil-nadu-12 · telangana-12 · kerala-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · bihar-10 · mp-12 · rajasthan-12 · tamil-nadu-12 · telangana-12 · kerala-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -34,6 +34,8 @@
  *   - Telangana Board Class 12 (scripts/ts-12/data): through tsManifest
  *     (Sections A-C, all of A, "answer any N" in B and C; two papers each in
  *     Mathematics and Biology).
+ *   - Bihar Board Class 10 (scripts/bseb-matric/data): through that
+ *     lane's biManifest (Section A "answer any half", Section B blocks).
  *   - Kerala Plus Two (scripts/dhse-12/data): through klManifest ("answer
  *     any N" blocks; Biology prints Botany and Zoology blocks in one paper).
  *
@@ -73,6 +75,8 @@ import { SUBJECTS as KA_SUBJECTS, rulesFor as kaRulesFor } from "../kseab-puc/co
 import { buildRows as kaRows, type KaPaper } from "../kseab-puc/lib";
 import { SUBJECTS as BI_SUBJECTS } from "../bseb-inter/config";
 import { biManifest, type BiPaper } from "../bseb-inter/lib";
+import { SUBJECTS as BM_SUBJECTS } from "../bseb-matric/config";
+import { biManifest as bmManifest, type BiPaper as BmPaper } from "../bseb-matric/lib";
 import { SUBJECTS as MP_SUBJECTS } from "../mpbse-12/config";
 import { mpManifest, type MpPaper } from "../mpbse-12/lib";
 import { SUBJECTS as RJ_SUBJECTS } from "../rbse-12/config";
@@ -89,6 +93,7 @@ const UP_DIR = join(process.cwd(), "scripts/up-board/data");
 /** Found from this script's folder, like the lane itself (its commit runs from the main checkout). */
 const KA_DIR = join(__dirname, "..", "kseab-puc", "data");
 const BI_DIR = join(__dirname, "..", "bseb-inter", "data");
+const BM_DIR = join(__dirname, "..", "bseb-matric", "data");
 const MP_DIR = join(__dirname, "..", "mpbse-12", "data");
 const RJ_DIR = join(__dirname, "..", "rbse-12", "data");
 const TN_DIR = join(__dirname, "..", "tn-12", "data");
@@ -113,6 +118,7 @@ const EXAMS: Record<string, string> = {
   "up-board-12": "UP Board Class 12",
   "karnataka-12": "Karnataka II PUC",
   "bihar-12": "Bihar Board Class 12",
+  "bihar-10": "Bihar Board Class 10",
   "mp-12": "MP Board Class 12",
   "rajasthan-12": "Rajasthan Board Class 12",
   "tamil-nadu-12": "Tamil Nadu Board Class 12",
@@ -394,6 +400,19 @@ function biSources(): Candidate[] {
   return out;
 }
 
+/** Bihar Board Class 10 papers (scripts/bseb-matric): that lane's own biManifest. */
+function bmSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(BM_DIR).filter((f) => /^\d{4}-\d{3}-[A-Z]\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(BM_DIR, file), "utf8")) as BmPaper;
+    const subject = BM_SUBJECTS[paper.subject];
+    const r = bmManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "bihar-10", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
 /** MP Board Class 12 papers (scripts/mpbse-12): the lane's own mpManifest. */
 function mpSources(): Candidate[] {
   const out: Candidate[] = [];
@@ -501,6 +520,7 @@ async function main() {
     ...(wanted("up-board-10") || wanted("up-board-12") ? upSources() : []),
     ...(wanted("karnataka-12") ? kaSources() : []),
     ...(wanted("bihar-12") ? biSources() : []),
+    ...(wanted("bihar-10") ? bmSources() : []),
     ...(wanted("mp-12") ? mpSources() : []),
     ...(wanted("rajasthan-12") ? rjSources() : []),
     ...(wanted("tamil-nadu-12") ? tnSources() : []),
