@@ -33,6 +33,7 @@
  * here, where 4 cases at a time share the cache.
  */
 import "../../lib/serverOnly";
+import { loadTopSummary } from "../../../src/lib/chat/topQuestionsServer";
 import { join } from "node:path";
 import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -206,6 +207,8 @@ async function main() {
       // student has no Learn progress, so it reads as signed out; the lesson is kept in memory.
       loadLearn: settings.explainEnabled ? learnLoader(null) : null,
       onLesson: () => {},
+      // The real Top 10 read (published plans, anon), its card shown nowhere: a case checks the tool and the words.
+      topQuestions: settings.explainEnabled ? { loadTop: (id) => loadTopSummary(anon, id), onTop: () => {} } : null,
       // Writes nothing: the tool is offered as live, so a case can see V save a language.
       saveLanguage: c.signed_in ? async () => true : null,
       // Writes nothing, like saveLanguage: a case can see V pass feedback on.
