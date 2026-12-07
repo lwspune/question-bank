@@ -69,7 +69,13 @@ export const SUBJECTS: Record<KaSubjectKey, KaSubject> = {
  * NCERT ingest's declarations (DECLARED, not live: a subtopic shows in the DB
  * only once used). EXTRA_CHAPTERS adds what a paper examines that NCERT dropped.
  */
-export const EXTRA_CHAPTERS: Partial<Record<KaSubjectKey, Record<string, string[]>>> = {};
+export const EXTRA_CHAPTERS: Partial<Record<KaSubjectKey, Record<string, string[]>>> = {
+  // The rationalised NCERT book dropped this chapter; KSEAB still examines it (2025 Biology Q26, Q42).
+  // Names as the Bihar lane files them, so the chapter reads the same across boards.
+  biology: {
+    "Strategies for Enhancement in Food Production": ["Animal Husbandry", "Plant Breeding", "Single Cell Proteins", "Tissue Culture"],
+  },
+};
 
 export function subtopicCatalog(subject: KaSubject): Map<string, string[]> {
   const out = new Map<string, string[]>();
@@ -104,7 +110,8 @@ export const PAPER_RULES: Record<KaSubjectKey, { maxMarks: number; minutes: numb
 /**
  * Papers with no scheme of evaluation. KSEAB keeps only the latest cycle, so
  * the 2024 and 2025 Exam 1 papers (A1-2024, X1-2025) come from board-print
- * scans hosted by selfstudys.com (2026-12-07), with no key anywhere. Their
+ * scans hosted by selfstudys.com (2026-12-07; 2025 Biology on AglaSem Docs),
+ * with no key anywhere. Their
  * MCQs are solved twice blind: derived/<id>.second.json stands in for
  * key.json, every disagreement is settled by hand, and no scheme review is
  * written (there is no scheme to review against).
@@ -117,6 +124,7 @@ export const NO_SCHEME = new Set([
   "2025-33-EX1",
   "2025-34-EX1",
   "2025-35-EX1",
+  "2025-36-EX1",
 ]);
 export const hasScheme = (id: string): boolean => !NO_SCHEME.has(id);
 

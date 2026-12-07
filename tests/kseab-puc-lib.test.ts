@@ -243,11 +243,11 @@ describe("papers with no scheme of evaluation (2024 and 2025 Exam 1)", () => {
     for (const s of ["physics", "chemistry", "maths"] as const) expect(rulesFor(2025, s)).toBe(PAPER_RULES[s]);
   });
 
-  it("has, for each of the fifteen papers, the file its key comes from", () => {
+  it("has, for each of the sixteen papers, the file its key comes from", () => {
     const ids = readdirSync(DATA).filter((f) => f.endsWith(".questions.json")).map((f) => f.replace(".questions.json", "")).sort();
     expect(ids).toEqual([
       "2024-33-EX1", "2024-34-EX1", "2024-35-EX1", "2024-36-EX1",
-      "2025-33-EX1", "2025-34-EX1", "2025-35-EX1",
+      "2025-33-EX1", "2025-34-EX1", "2025-35-EX1", "2025-36-EX1",
       "2026-33-EX1", "2026-33-EX2", "2026-34-EX1", "2026-34-EX2",
       "2026-35-EX1", "2026-35-EX2", "2026-36-EX1", "2026-36-EX2",
     ]);

@@ -17,7 +17,9 @@ in the shape of `scripts/kseab-puc`.
 - Round 2 (two more years): no open scan of the print exists for 2023 Physics
   or 2023 Biology. Every copy found was retyped, and selfstudys' 2023 "Physics
   Set A" is a school's sent-up (pre-board) paper. Physics took 2022 Set I
-  instead; Biology stops at 2024.
+  instead; Biology stops at 2024. AglaSem Docs' 2023 Physics and Biology
+  (2026-12-07) are retyped too: Word documents with no booklet serial or set
+  letter ("INTEMEDIATE EXAMINATION", a blank page count), so they were not used.
 - Each question prints Hindi then English. **English only** (owner): no
   translation rows. Maths stems often print once, in English.
 

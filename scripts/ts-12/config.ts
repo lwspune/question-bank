@@ -7,8 +7,8 @@
 // (education.sakshi.com, "Previous Papers-2025"), read under the owner's
 // standing OK of 2026-12-06 for board-print scans. 2025 Physics was saved to
 // SOURCE_ROOT; the other five were read in Sakshi's own viewer. Maths IIB is a
-// phone photo of the print. No 2026 paper was openly available as a board-print
-// scan on 2026-12-06 (Sakshi and PW stop at 2025), so 2026 is not here yet.
+// phone photo of the print. Sakshi and PW stop at 2025; 2026 came from AglaSem
+// Docs' board-print scans (2026-12-07, see PAPERS).
 //
 // ── SCOPE (owner, 2026-12-06) ─────────────────────────────────────────────────
 // The six second-year papers of March 2025: Physics, Chemistry, Mathematics
@@ -71,6 +71,14 @@ export const PAPERS: Record<string, { kind: TsPaperKind; source: string }> = {
   "2023-0231": { kind: "zoology", source: "2023_Zoology.pdf" },
   "2023-0266": { kind: "maths2a", source: "2023_Maths_IIA.pdf" },
   "2023-0293": { kind: "maths2b", source: "2023_Maths_IIB.pdf" },
+  // 2026 (March 2026, all six): board-print scans hosted on AglaSem Docs (docs.aglasem.com,
+  // "Telangana Class 12 Question Paper 2026 <Subject>"), saved to SOURCE_ROOT (2026-12-07).
+  "2026-0219": { kind: "physics", source: "2026_Physics.pdf" },
+  "2026-0223": { kind: "chemistry", source: "2026_Chemistry.pdf" },
+  "2026-0266": { kind: "maths2a", source: "2026_Maths_IIA.pdf" },
+  "2026-0293": { kind: "maths2b", source: "2026_Maths_IIB.pdf" },
+  "2026-0227": { kind: "botany", source: "2026_Botany.pdf" },
+  "2026-0231": { kind: "zoology", source: "2026_Zoology.pdf" },
 };
 
 /**

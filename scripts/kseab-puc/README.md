@@ -19,8 +19,11 @@ shape.
   `/books/karnataka/state-books/class-12th/<year>/`, the PDF behind each
   viewer), saved as `<code>_QP_EX1_2025.pdf` (sat March 2024) and
   `<code>_QP_EX1_2026.pdf` (sat March 2025): the file name is again the cycle
-  plus one. 2024 has all four subjects; 2025 has no Biology anywhere open, and
-  no board-print scan of 2023 exists. The 2025 Maths copy has lost some minus
+  plus one. 2024 has all four subjects. 2025 Biology is not on selfstudys; it
+  is AglaSem Docs' board-print scan (docs.aglasem.com, "Karnataka 2nd PUC
+  Question Paper 2025 Biology"; page images at
+  `cdn.aglasem.com/aglasem-doc/<id>/<n>.jpg`, image 1 is AglaSem's cover),
+  joined into `36_QP_EX1_2026.pdf`. No board-print scan of 2023 exists. The 2025 Maths copy has lost some minus
   signs (Q3, Q4, Q6, Q11): restored where the options or the arithmetic fix
   them. The 2024 Biology copy carries a reader's pen ticks on the MCQs.
 - Each paper prints Kannada, then English. **English only** (owner): no
@@ -99,9 +102,11 @@ tells the student the scheme also gave (b) the mark.
 
 ## 2024 and 2025 results (Exam 1)
 
-7 papers (2024 Physics, Chemistry, Maths, Biology; 2025 Physics, Chemistry,
-Maths), 338 transcribed rows, 335 new in the bank: three repeat an earlier
-Karnataka paper word for word and share its row (2024 Physics Q29, 2025
-Chemistry Q32, 2025 Maths Q40). Two blind passes agreed on all 105 MCQs; the
-2024 Biology pen ticks agree on the 14 they mark. No grace. In all: 15 papers,
-702 PUBLIC rows.
+8 papers (2024 Physics, Chemistry, Maths, Biology; 2025 Physics, Chemistry,
+Maths, Biology), 382 transcribed rows, 379 new in the bank: three repeat an
+earlier Karnataka paper word for word and share its row (2024 Physics Q29, 2025
+Chemistry Q32, 2025 Maths Q40). Two blind passes agreed on all 120 MCQs; the
+2024 Biology pen ticks agree on the 14 they mark. No grace. 2025 Biology Q26
+(meristem culture) and Q42 (plant breeding) examine the chapter the
+rationalised NCERT book dropped, filed under `EXTRA_CHAPTERS`. In all: 16
+papers, 746 PUBLIC rows.

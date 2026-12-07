@@ -13,12 +13,13 @@ const papers = readdirSync(DATA)
   .map((f) => JSON.parse(readFileSync(join(DATA, f), "utf8")) as TsPaper);
 
 describe("tsManifest (Telangana Board Class 12)", () => {
-  it("has all fifteen papers", () => {
-    // 2025: all six. 2024: no open scan of Zoology or Maths IIB. 2023: no open scan of Chemistry.
+  it("has all twenty-one papers", () => {
+    // 2025 and 2026: all six. 2024: no open scan of Zoology or Maths IIB. 2023: no open scan of Chemistry.
     expect(papers.map((p) => `${p.year}-${p.paper}`).sort()).toEqual([
       "2023-0219", "2023-0227", "2023-0231", "2023-0266", "2023-0293",
       "2024-0219", "2024-0223", "2024-0227", "2024-0266",
       "2025-0219", "2025-0223", "2025-0227", "2025-0231", "2025-0266", "2025-0293",
+      "2026-0219", "2026-0223", "2026-0227", "2026-0231", "2026-0266", "2026-0293",
     ]);
   });
 
