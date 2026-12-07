@@ -51,7 +51,7 @@ export default function VChapterMapCard({
   const unit = lesson.kind === "learn" ? "lessons" : lesson.notesHref ? "parts" : "topics";
   return (
     <section
-      className={`ml-9 ${placement === "above" ? "mb-2" : "mt-2"} max-w-[calc(100%-2.25rem)] rounded-xl border bg-card p-3 text-sm shadow-sm`}
+      className={`${placement === "above" ? "mb-2" : "mt-2"} max-w-full rounded-xl border bg-card p-3 text-sm shadow-sm`}
       aria-label={`${lesson.chapter} in ${lesson.parts.length} ${unit}`}
     >
       <div className="mb-2 flex items-start gap-2">

@@ -37,7 +37,7 @@ export default function VDayCard({ card, onNavigate }: { card: DayCard; onNaviga
           : ArrowRight;
 
   return (
-    <section className="ml-9 mt-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={card.title}>
+    <section className="mt-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={card.title}>
       <div className="mb-2 flex items-start gap-2">
         <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
         <div className="min-w-0">

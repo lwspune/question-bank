@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { ConversationTurn } from "@/lib/chat/conversation";
 import MathText from "@/components/chat/MathText";
 import VAskedCard from "@/components/chat/VAskedCard";
-import VFace from "@/components/chat/VFace";
+import { VTurnHead } from "@/components/chat/VFace";
 import VReplyText from "@/components/chat/VReplyText";
 import VStepReply from "@/components/chat/VStepReply";
 import { replyParts } from "@/lib/chat/stepChips";
@@ -53,22 +53,21 @@ export default function ConversationThread({ summary, turns }: { summary: ReactN
                   {t.question}
                 </div>
               </div>
-              <div className="max-w-[90%]">
+              <div>
+                {/* As the student saw it: V's face above the reply, the reply full width (2026-12-07). */}
+                <VTurnHead avatar="idle" />
                 {(() => {
                   // A bubble per step where the student saw one (step chips, 2026-11-15); never tappable here.
                   const parts = t.stepped ? replyParts(t.reply) : null;
                   return parts ? (
-                    <VStepReply parts={parts} links={t.links} avatar="idle" />
+                    <VStepReply parts={parts} links={t.links} />
                   ) : (
-                    <div className="flex items-end gap-2">
-                      <VFace avatar="idle" className="h-7 w-7 shrink-0 object-contain" />
-                      <div className={V_BUBBLE}>
-                        <VReplyText text={t.reply} links={t.links} />
-                      </div>
+                    <div className={`${V_BUBBLE} w-fit max-w-full`}>
+                      <VReplyText text={t.reply} links={t.links} />
                     </div>
                   );
                 })()}
-                <p className="ml-9 mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {t.source ? SOURCE_LABEL[t.source] : "fixed reply"}
                   {t.feedback === 1 && " · marked helpful"}
                   {t.feedback === -1 && " · marked not helpful"}

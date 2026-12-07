@@ -15,3 +15,17 @@ export default function VFace({ avatar, className }: { avatar: VAvatar; classNam
     />
   );
 }
+
+/**
+ * V's face ABOVE the first message of a V turn, with "V" beside it (owner,
+ * 2026-12-07): the reply below then gets the chat's full width. Which message
+ * opens a turn: lib/chat/turnFace.ts.
+ */
+export function VTurnHead({ avatar }: { avatar: VAvatar }) {
+  return (
+    <div className="mb-1 flex items-center gap-1.5">
+      <VFace avatar={avatar} className="h-6 w-6 shrink-0 object-contain" />
+      <span className="text-xs font-semibold text-muted-foreground">V</span>
+    </div>
+  );
+}

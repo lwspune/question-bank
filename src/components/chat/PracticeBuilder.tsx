@@ -24,6 +24,7 @@ import { practiceBuilderNote, practiceCardLine } from "@/lib/practiceTests/quota
 import type { BuilderStepId } from "@/lib/chat/builderSteps";
 import { readStoredChat } from "@/lib/chat/localChat";
 import { MESSAGE_IN, USER_BUBBLE, V_BUBBLE } from "./chatStyles";
+import { VTurnHead } from "./VFace";
 
 type ExamOption = { slug: string; name: string };
 type SubjectOption = { key: string; label: string };
@@ -312,7 +313,7 @@ export default function PracticeBuilder({
         {note?.kind === "usedUp" && (
           <div className="space-y-1.5">
             <VBubble text={note.text} />
-            <Link href={pricingHref(null, here)} className="ml-9 inline-block text-sm font-medium text-brand-accent underline">
+            <Link href={pricingHref(null, here)} className="inline-block text-sm font-medium text-brand-accent underline">
               See the Premium Pass
             </Link>
           </div>
@@ -501,9 +502,9 @@ export default function PracticeBuilder({
 
 function VBubble({ text }: { text: string }) {
   return (
-    <div className={`flex max-w-[90%] items-end gap-2 ${MESSAGE_IN}`}>
-      <img src="/chat/v-talk.png" alt="" aria-hidden className="h-7 w-7 shrink-0 object-contain" loading="lazy" />
-      <div className={V_BUBBLE}>{text}</div>
+    <div className={MESSAGE_IN}>
+      <VTurnHead avatar="talk" />
+      <div className={`${V_BUBBLE} w-fit max-w-full`}>{text}</div>
     </div>
   );
 }

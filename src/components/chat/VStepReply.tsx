@@ -22,7 +22,6 @@ import { CircleHelp, Reply } from "lucide-react";
 import type { ReplyParts } from "@/lib/chat/stepChips";
 import { stepDelayMs } from "@/lib/chat/reveal";
 import VReplyText from "./VReplyText";
-import VFace, { type VAvatar } from "./VFace";
 import { V_BUBBLE } from "./chatStyles";
 
 const CHIP =
@@ -38,7 +37,6 @@ export default function VStepReply({
   parts,
   links,
   labels,
-  avatar,
   reveal = false,
   tapped = null,
   busy = false,
@@ -55,7 +53,6 @@ export default function VStepReply({
   parts: ReplyParts;
   links?: string[];
   labels?: Readonly<Record<string, string>>;
-  avatar: VAvatar;
   /** A fresh reply: grow a bubble at a time. */
   reveal?: boolean;
   /** The step whose chips show, 0-based. */
@@ -119,19 +116,10 @@ export default function VStepReply({
       aria-busy={growing}
     >
       {units.slice(0, shown).map((u, i) => {
-        const face =
-          i === 0 ? (
-            <VFace avatar={avatar} className="h-7 w-7 shrink-0 object-contain" />
-          ) : (
-            <span className="w-7 shrink-0" aria-hidden />
-          );
         if (u.kind !== "step") {
           return (
-            <div key={i} className="flex items-end gap-2">
-              {face}
-              <div className={V_BUBBLE}>
-                <VReplyText text={u.text} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} onOpenLesson={onOpenLesson} />
-              </div>
+            <div key={i} className={`${V_BUBBLE} w-fit max-w-full`}>
+              <VReplyText text={u.text} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} onOpenLesson={onOpenLesson} />
             </div>
           );
         }
@@ -152,26 +140,25 @@ export default function VStepReply({
         );
         return (
           <div key={i}>
-            <div className="flex items-end gap-2">
-              {face}
+            <div>
               {canTap ? (
                 <button
                   type="button"
                   onClick={() => onTap!(u.step)}
                   aria-expanded={open}
                   aria-label={`${label}. Tap to ask about this step`}
-                  className={`${STEP_SHAPE} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`${STEP_SHAPE} w-fit max-w-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     open ? "border-2 border-brand-accent bg-accent" : "border border-border/70 bg-card hover:bg-accent/60"
                   }`}
                 >
                   {body}
                 </button>
               ) : (
-                <div className={`${V_BUBBLE} flex`}>{body}</div>
+                <div className={`${V_BUBBLE} flex w-fit max-w-full`}>{body}</div>
               )}
             </div>
             {open && (
-              <div className="ml-9 mt-1.5 flex flex-wrap gap-1.5">
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
                 <button type="button" disabled={busy} onClick={() => onExplain?.(u.step)} aria-label={`Explain step ${u.step + 1}`} className={CHIP}>
                   <CircleHelp className="h-3.5 w-3.5" aria-hidden />
                   Explain
@@ -185,7 +172,7 @@ export default function VStepReply({
           </div>
         );
       })}
-      {canTap && tapped === null && <p className="ml-9 px-1 text-xs text-muted-foreground">Stuck on a step? Tap it.</p>}
+      {canTap && tapped === null && <p className="px-1 text-xs text-muted-foreground">Stuck on a step? Tap it.</p>}
     </div>
   );
 }
