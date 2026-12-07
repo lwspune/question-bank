@@ -157,6 +157,7 @@ export async function POST(request: NextRequest) {
   const { reveals, ladder } = practiceEvents({
     ids: parsed.ids,
     surface: parsed.surface,
+    page: parsed.page,
     verdicts,
     priorWrongIds,
     userId: user.id,

@@ -31,7 +31,7 @@
  */
 import type { ActivityEvent } from "@/lib/activity/events";
 import { istDayKey } from "@/lib/email/dueNudge";
-import type { BatchPicks, PickLabel, PracticeSurface } from "./practiceBatch";
+import type { BatchPicks, PickLabel, PracticePage, PracticeSurface } from "./practiceBatch";
 
 /**
  * Where a tapped option is graded. The bank since 2026-10-02; the board reader
@@ -109,6 +109,9 @@ export type PracticeEvents = {
 export function practiceEvents(input: {
   ids: readonly string[];
   surface: PracticeSurface;
+  /** The page the answers were given on, when the batch said (pyqs-tab-2).
+   *  On the reveal rows only: the drill rows keep the shape the drill reads. */
+  page?: PracticePage | null;
   verdicts: ReadonlyMap<string, PickVerdict>;
   /** Questions this student already has an `answer_wrong` for. */
   priorWrongIds: ReadonlySet<string>;
@@ -116,6 +119,7 @@ export function practiceEvents(input: {
   now: Date;
 }): PracticeEvents {
   const { ids, surface, verdicts, priorWrongIds, userId, now } = input;
+  const where = input.page ? { surface, page: input.page } : { surface };
   const reveals: ActivityEvent[] = [];
   const ladder: ActivityEvent[] = [];
 
@@ -125,7 +129,7 @@ export function practiceEvents(input: {
       kind: "question_practiced",
       refId: questionId,
       refKind: "question",
-      metadata: verdict ? { surface, chose: verdict.chose, correct: verdict.correct } : { surface },
+      metadata: verdict ? { ...where, chose: verdict.chose, correct: verdict.correct } : where,
     });
     if (!verdict) continue;
 

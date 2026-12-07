@@ -6,6 +6,8 @@ import {
   PRACTICE_SURFACES,
   DEFAULT_PRACTICE_SURFACE,
   toPickLabel,
+  practicePage,
+  PRACTICE_PAGES,
 } from "@/lib/questions/practiceBatch";
 
 const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -45,7 +47,7 @@ describe("addToBatch — client-side queue", () => {
 describe("parsePracticeBatch — untrusted request body", () => {
   it("accepts a clean batch", () => {
     const r = parsePracticeBatch({ questionIds: [uuid(1), uuid(2)] });
-    expect(r).toEqual({ ok: true, ids: [uuid(1), uuid(2)], surface: "bank", picks: {}, celebrate: false });
+    expect(r).toEqual({ ok: true, ids: [uuid(1), uuid(2)], surface: "bank", page: null, picks: {}, celebrate: false });
   });
 
   it("dedupes server-side too — the client is not trusted to have done it", () => {
@@ -113,7 +115,7 @@ describe("parsePracticeBatch — which SURFACE the reveal happened on", () => {
 
   it("carries the guide surface through, since that is the whole point", () => {
     const r = parsePracticeBatch({ questionIds: [uuid(1)], surface: "guide" });
-    expect(r).toEqual({ ok: true, ids: [uuid(1)], surface: "guide", picks: {}, celebrate: false });
+    expect(r).toEqual({ ok: true, ids: [uuid(1)], surface: "guide", page: null, picks: {}, celebrate: false });
   });
 
   it("carries the board surface through — the reader is its own product", () => {
@@ -124,7 +126,7 @@ describe("parsePracticeBatch — which SURFACE the reveal happened on", () => {
     // harder to notice than a dark surface: the events are there, just filed
     // under another product.
     const r = parsePracticeBatch({ questionIds: [uuid(1)], surface: "board" });
-    expect(r).toEqual({ ok: true, ids: [uuid(1)], surface: "board", picks: {}, celebrate: false });
+    expect(r).toEqual({ ok: true, ids: [uuid(1)], surface: "board", page: null, picks: {}, celebrate: false });
   });
 
   it("REJECTS an unknown surface rather than falling back to the bank", () => {
@@ -199,7 +201,7 @@ describe("parsePracticeBatch — which OPTION was tapped (bank verdicts, 2026-10
 describe("parsePracticeBatch — the question of the day (2026-10-04)", () => {
   it("carries the daily surface through: answering it is its own product, measured apart", () => {
     const r = parsePracticeBatch({ questionIds: [uuid(1)], surface: "daily", picks: { [uuid(1)]: "B" } });
-    expect(r).toEqual({ ok: true, ids: [uuid(1)], surface: "daily", picks: { [uuid(1)]: "B" }, celebrate: false });
+    expect(r).toEqual({ ok: true, ids: [uuid(1)], surface: "daily", page: null, picks: { [uuid(1)]: "B" }, celebrate: false });
   });
 });
 
@@ -231,5 +233,50 @@ describe("toPickLabel — a label the server will accept, or nothing", () => {
   });
   it("returns null for anything else", () => {
     for (const bad of ["F", "", "(a)", "AB"]) expect(toPickLabel(bad), bad).toBeNull();
+  });
+});
+
+describe("practicePage — which PAGE an answer was given on (experiment pyqs-tab-2, 2026-12-07)", () => {
+  it("names the filtered bank", () => {
+    expect(practicePage("/browse")).toBe("browse");
+    expect(practicePage("/browse/anything")).toBe("browse");
+  });
+
+  it("names every PYQs page: the index, an exam, a chapter, a question page", () => {
+    expect(practicePage("/questions")).toBe("pyqs");
+    expect(practicePage("/questions/nda")).toBe("pyqs");
+    expect(practicePage("/questions/nda/mathematics/probability")).toBe("pyqs");
+    expect(practicePage("/questions/jee-mains/physics/kinematics/some-question")).toBe("pyqs");
+  });
+
+  it("files everything else as other, and does not mistake a look-alike prefix", () => {
+    expect(practicePage("/board/cbse-12/physics/optics")).toBe("other");
+    expect(practicePage("/homework/nda-maths")).toBe("other");
+    expect(practicePage("/question-papers/cbse-12")).toBe("other");
+    expect(practicePage("/browsers")).toBe("other");
+    expect(practicePage("")).toBe("other");
+  });
+
+  it("every answer it gives is one the parser accepts", () => {
+    for (const p of ["/browse", "/questions/nda", "/me"]) expect(PRACTICE_PAGES).toContain(practicePage(p));
+  });
+});
+
+describe("parsePracticeBatch — the page field", () => {
+  const ids = [uuid(1)];
+
+  it("carries a known page through", () => {
+    const r = parsePracticeBatch({ questionIds: ids, page: "pyqs" });
+    expect(r.ok && r.page).toBe("pyqs");
+  });
+
+  it("treats a body with no page (a tab opened before it shipped) as unknown, not as a guess", () => {
+    const r = parsePracticeBatch({ questionIds: ids });
+    expect(r.ok && r.page).toBeNull();
+  });
+
+  it("rejects an unknown page, like an unknown surface", () => {
+    expect(parsePracticeBatch({ questionIds: ids, page: "home" }).ok).toBe(false);
+    expect(parsePracticeBatch({ questionIds: ids, page: 3 }).ok).toBe(false);
   });
 });
