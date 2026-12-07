@@ -81,7 +81,8 @@ export type CheckoutSurface =
   | "v_chat"
   | "v_hourly"
   | "checkout_return"
-  | "answer_check";
+  | "answer_check"
+  | "score_report";
 
 /** The paywall gate the server logs for each surface (see checkoutGate). */
 export const GATE: Record<CheckoutSurface, "teacher" | "pricing" | "reveals" | "v_hourly" | "return"> = {
@@ -98,6 +99,8 @@ export const GATE: Record<CheckoutSurface, "teacher" | "pricing" | "reveals" | "
   checkout_return: "return",
   // One answer-sheet check (2026-12-04): not a pass, so like an ebook it logs no paywall event.
   answer_check: "pricing",
+  // A score calculator's full report (0325): one sitting's PDF, logged like an ebook.
+  score_report: "pricing",
 };
 
 const SCRIPT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
@@ -125,8 +128,9 @@ export function loadRazorpay(): Promise<void> {
 export type CheckoutOutcome = "paid" | "pending";
 
 /** The thanks after a payment, in the words of what was bought. */
-function paidMessage(ebookSlug: string | undefined, answerCheck: boolean | undefined, how: "received" | "successful"): string {
+function paidMessage(ebookSlug: string | undefined, answerCheck: boolean | undefined, how: "received" | "successful", scoreReport?: string): string {
   const lead = `Payment ${how}.`;
+  if (scoreReport) return `${lead} Making your report.`;
   if (answerCheck) return `${lead} Sending your answer sheet.`;
   if (ebookSlug) return `${lead} Your book is ready to download.`;
   return `${lead} Access unlocked!`;
@@ -145,6 +149,7 @@ export function useCheckout({
   planId,
   ebookSlug,
   answerCheck,
+  scoreReport,
   surface,
   box,
   onDone,
@@ -155,6 +160,8 @@ export function useCheckout({
   ebookSlug?: string;
   /** Or one answer-sheet check (migration 0317); the server prices it. */
   answerCheck?: boolean;
+  /** Or a score calculator's full report (migration 0325): the calculator slug; the server prices it. */
+  scoreReport?: string;
   surface: CheckoutSurface;
   /** Which download box the checkout started from, for the paywall_event rows. */
   box?: DownloadBox;
@@ -186,7 +193,7 @@ export function useCheckout({
     onPaid: () => {
       rzpRef.current?.close?.();
       trackFunnel("checkout_paid", { surface, via: "return_check" });
-      toast.success(paidMessage(ebookSlug, answerCheck, "received"));
+      toast.success(paidMessage(ebookSlug, answerCheck, "received", scoreReport));
       setBusy(false);
       invalidatePulse();
       onDoneRef.current("paid");
@@ -221,7 +228,13 @@ export function useCheckout({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          answerCheck ? { answerCheck: true } : ebookSlug ? { ebookSlug } : { planId, gate: GATE[surface], box }
+          scoreReport
+            ? { scoreReport }
+            : answerCheck
+              ? { answerCheck: true }
+              : ebookSlug
+                ? { ebookSlug }
+                : { planId, gate: GATE[surface], box }
         ),
       });
       const order = (await orderRes.json()) as {
@@ -313,7 +326,7 @@ export function useCheckout({
             const verify = (await verifyRes.json()) as { ok?: boolean; error?: string };
             if (verifyRes.ok && verify.ok) {
               trackFunnel("checkout_paid", funnelProps);
-              toast.success(paidMessage(ebookSlug, answerCheck, "successful"));
+              toast.success(paidMessage(ebookSlug, answerCheck, "successful", scoreReport));
               setBusy(false);
               finish("paid");
             } else if (verifyRes.status === 202) {
@@ -356,7 +369,7 @@ export function useCheckout({
     } catch (err) {
       fail(err instanceof Error ? err.message : "Checkout failed");
     }
-  }, [planId, ebookSlug, answerCheck, surface, onDone]);
+  }, [planId, ebookSlug, answerCheck, scoreReport, surface, onDone]);
 
   useEffect(() => {
     startRef.current = start;

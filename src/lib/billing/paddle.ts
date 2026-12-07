@@ -26,6 +26,7 @@ import { decidePaidOrder, RECONCILE_GRACE_SECONDS } from "./reconcile";
 import type { WebhookDecision } from "./webhook";
 import { isEbookOrder } from "@/lib/ebooks/order";
 import { isAnswerCheckOrder } from "@/lib/answerSheets/checkOrder";
+import { isScoreReportOrder } from "@/lib/scoreCalc/reportOrder";
 
 export type PaymentProvider = "razorpay" | "paddle";
 export type PaddleEnv = "sandbox" | "production";
@@ -158,6 +159,7 @@ export function decidePaddleTransaction(txn: PaddleTransaction): WebhookDecision
   const order = paidOrderFromTransaction(txn);
   if (isEbookOrder(order.notes)) return { action: "skip", reason: "ebooks are not sold through Paddle" };
   if (isAnswerCheckOrder(order.notes)) return { action: "skip", reason: "answer checks are not sold through Paddle" };
+  if (isScoreReportOrder(order.notes)) return { action: "skip", reason: "score reports are not sold through Paddle" };
   const decision = decidePaidOrder(order, txn.id);
   return decision.action === "grant" ? { ...decision, provider: "paddle" } : decision;
 }

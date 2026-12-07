@@ -63,9 +63,9 @@ export type PaymentCheckResult = {
   failed: boolean;
 };
 
-/** Every payment id among `ids` that a pass, an ebook or an answer-sheet check row already carries. */
+/** Every payment id among `ids` that a pass, an ebook, an answer-sheet check or a score report row already carries. */
 async function readGrantedRefs(admin: SupabaseClient, ids: string[]): Promise<Set<string>> {
-  const [passes, books, checks] = await Promise.all([
+  const [passes, books, checks, reports] = await Promise.all([
     readInChunks<{ provider_ref: string | null }>(ids, (part, from, to) =>
       admin.from("entitlements").select("provider_ref").in("provider_ref", part).order("id").range(from, to)
     ),
@@ -75,11 +75,15 @@ async function readGrantedRefs(admin: SupabaseClient, ids: string[]): Promise<Se
     readInChunks<{ payment_id: string | null }>(ids, (part, from, to) =>
       admin.from("answer_check_credits").select("payment_id").in("payment_id", part).order("id").range(from, to)
     ),
+    readInChunks<{ payment_id: string | null }>(ids, (part, from, to) =>
+      admin.from("score_report_purchases").select("payment_id").in("payment_id", part).order("id").range(from, to)
+    ),
   ]);
   const granted = new Set<string>();
   for (const r of passes) if (r.provider_ref) granted.add(r.provider_ref);
   for (const r of books) if (r.payment_id) granted.add(r.payment_id);
   for (const r of checks) if (r.payment_id) granted.add(r.payment_id);
+  for (const r of reports) if (r.payment_id) granted.add(r.payment_id);
   return granted;
 }
 
@@ -130,7 +134,9 @@ export async function runPaymentCheck(opts: PaymentCheckOptions): Promise<Paymen
         ? `${decision.grant.planId} (${decision.grant.scope})`
         : decision.action === "grant_ebook"
           ? `ebook ${decision.grant.ebookSlug}`
-          : "answer-sheet check";
+          : decision.action === "grant_score_report"
+            ? `score report ${decision.grant.sitting}`
+            : "answer-sheet check";
     if (!apply) {
       outcomes.push({ ...base, what, result: "granted", detail: "dry run: would grant" });
       continue;

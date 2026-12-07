@@ -4056,6 +4056,7 @@ export type Database = {
           mock_papers_per_day: number | null
           practice_trial_after_days: number | null
           projection_trial_days: number | null
+          score_report_price_paise: number
           updated_at: string
         }
         ComputedFields: never
@@ -4077,6 +4078,7 @@ export type Database = {
           mock_papers_per_day?: number | null
           practice_trial_after_days?: number | null
           projection_trial_days?: number | null
+          score_report_price_paise?: number
           updated_at?: string
         }
         Update: {
@@ -4097,6 +4099,7 @@ export type Database = {
           mock_papers_per_day?: number | null
           practice_trial_after_days?: number | null
           projection_trial_days?: number | null
+          score_report_price_paise?: number
           updated_at?: string
         }
         Relationships: []
@@ -5339,6 +5342,77 @@ export type Database = {
         }
         Relationships: []
       }
+      score_booklet_orders: {
+        Row: {
+          calculator: string
+          code: string
+          created_at: string
+          ref_numbers: number[]
+          sitting: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculator: string
+          code: string
+          created_at?: string
+          ref_numbers: number[]
+          sitting: string
+        }
+        Update: {
+          calculator?: string
+          code?: string
+          created_at?: string
+          ref_numbers?: number[]
+          sitting?: string
+        }
+        Relationships: []
+      }
+      score_booklet_uploads: {
+        Row: {
+          calculator: string
+          code: string
+          created_at: string
+          file_count: number
+          id: string
+          mapped_at: string | null
+          notified_at: string | null
+          photos_deleted_at: string | null
+          sitting: string
+          status: string
+          submitted_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculator: string
+          code: string
+          created_at?: string
+          file_count: number
+          id?: string
+          mapped_at?: string | null
+          notified_at?: string | null
+          photos_deleted_at?: string | null
+          sitting: string
+          status?: string
+          submitted_at?: string | null
+          user_id: string
+        }
+        Update: {
+          calculator?: string
+          code?: string
+          created_at?: string
+          file_count?: number
+          id?: string
+          mapped_at?: string | null
+          notified_at?: string | null
+          photos_deleted_at?: string | null
+          sitting?: string
+          status?: string
+          submitted_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       score_checks: {
         Row: {
           calculator: string
@@ -5413,6 +5487,52 @@ export type Database = {
           sitting?: string
           source_url?: string
           status?: string
+        }
+        Relationships: []
+      }
+      score_report_purchases: {
+        Row: {
+          amount_paise: number
+          answers: Json | null
+          calculator: string
+          created_at: string
+          id: string
+          payment_id: string
+          report_emailed_at: string | null
+          report_made_at: string | null
+          revoked_at: string | null
+          sitting: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          answers?: Json | null
+          calculator: string
+          created_at?: string
+          id?: string
+          payment_id: string
+          report_emailed_at?: string | null
+          report_made_at?: string | null
+          revoked_at?: string | null
+          sitting: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount_paise?: number
+          answers?: Json | null
+          calculator?: string
+          created_at?: string
+          id?: string
+          payment_id?: string
+          report_emailed_at?: string | null
+          report_made_at?: string | null
+          revoked_at?: string | null
+          sitting?: string
+          status?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -7357,6 +7477,7 @@ export type Database = {
         Args: { p_groups?: Json; p_items: Json; p_plan_id: string }
         Returns: number
       }
+      is_full_order: { Args: { a: number[] }; Returns: boolean }
       learn_check_answer: {
         Args: { p_item: string; p_key: string }
         Returns: Json

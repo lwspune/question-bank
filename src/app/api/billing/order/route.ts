@@ -23,6 +23,8 @@ import { readPaywallSettings } from "@/lib/billing/admin";
 import { readCheckState } from "@/lib/answerSheets/credits";
 import { answerCheckOrderTerms } from "@/lib/answerSheets/checkout";
 import { stampAnswerCheckOrderNotes } from "@/lib/answerSheets/checkOrder";
+import { SCORE_REPORTS, stampScoreReportOrderNotes } from "@/lib/scoreCalc/reportOrder";
+import { readReportPurchase } from "@/lib/scoreCalc/reportPurchases";
 
 export const maxDuration = 30;
 
@@ -46,6 +48,8 @@ export async function POST(request: NextRequest) {
     ebookSlug?: string;
     /** One answer-sheet check (migration 0317); the server prices it. */
     answerCheck?: unknown;
+    /** A score calculator's full report (migration 0325): the calculator slug; the server prices it. */
+    scoreReport?: unknown;
     gate?: unknown;
     box?: unknown;
   } | null;
@@ -80,6 +84,43 @@ export async function POST(request: NextRequest) {
       currency: result.currency,
       keyId,
       planLabel: terms.title,
+      email: user.email,
+      ...(contact ? { contact } : {}),
+    });
+  }
+
+  // A score calculator's full report (2026-12-06): today's price, one per
+  // student per sitting, so a student who has it is never charged again.
+  if (typeof body?.scoreReport === "string" && SCORE_REPORTS[body.scoreReport]) {
+    if (!keyId) return notConfigured();
+    const calculator = body.scoreReport;
+    const sitting = SCORE_REPORTS[calculator];
+    const admin = createSupabaseAdminClient();
+    const [settings, owned] = await Promise.all([readPaywallSettings(), readReportPurchase(admin, user.id, calculator, sitting)]);
+    if (owned) return NextResponse.json({ error: "You already have this report.", alreadyOwned: true }, { status: 409 });
+    if (settings.kind === "error") {
+      console.error("order: score report price read failed", settings.message);
+      return NextResponse.json({ error: "Could not start checkout" }, { status: 502 });
+    }
+    const amountPaise = settings.settings.scoreReportPricePaise;
+    const result = await createOrder({
+      amountPaise,
+      currency: "INR",
+      receipt: `qb_report_${user.id.slice(0, 8)}`,
+      notes: stampDeviceNotes(stampScoreReportOrderNotes({ calculator, sitting, amountPaise }, user.id), request.headers.get("user-agent")),
+    });
+    if (!result.ok) {
+      console.error("razorpay createOrder (score report) failed:", result.error);
+      return NextResponse.json({ error: "Could not start checkout" }, { status: 502 });
+    }
+    const contact = await contactRead;
+    return NextResponse.json({
+      provider: "razorpay",
+      orderId: result.orderId,
+      amount: result.amount,
+      currency: result.currency,
+      keyId,
+      planLabel: "Full score report",
       email: user.email,
       ...(contact ? { contact } : {}),
     });

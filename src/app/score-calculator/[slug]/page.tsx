@@ -26,6 +26,10 @@ import { listJeeKeySittings } from "@/lib/scoreCalc/jeeKeys";
 import { HB_SITTING, keyName } from "@/lib/scoreCalc/homiBhabha";
 import JeeCalculator from "./JeeCalculator";
 import HomiBhabhaCalculator from "./HomiBhabhaCalculator";
+import RimcCalculator from "./RimcCalculator";
+import { RIMC_SITTING } from "@/lib/scoreCalc/rimc";
+import { getBookletOrders } from "@/lib/scoreCalc/bookletUploadsServer";
+import { readPaywallSettings } from "@/lib/billing/admin";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -43,6 +47,13 @@ const COPY: Record<string, { title: string; description: string; h1: string; lea
       "Check your Homi Bhabha Balvaidnyanik 2026 Std IX score: tap the answers you marked in your booklet and see your marks out of 100, section by section, with a worked solution for every question you got wrong.",
     h1: "Homi Bhabha 2026 score calculator",
     lead: "Exam of 28 November 2026, Std IX, English booklet. Tap the answers you marked in your question booklet and see your score in a couple of minutes. No sign-in needed.",
+  },
+  rimc: {
+    title: "RIMC December 2026 Answer Key and Score Calculator",
+    description:
+      "Check your RIMC December 2026 written score: tap your GK answers (booklet code D), check your Maths and English against our answers, and see your estimated score out of 400 with a pass check for each paper.",
+    h1: "RIMC December 2026 score calculator",
+    lead: "Exam of 6 December 2026 (July 2027 term). GK is marked exactly on your booklet's answers; Maths and English you check against our final answers. No sign-in needed.",
   },
   "jee-main": {
     title: "JEE Main 2027 Score Calculator (Answer Key)",
@@ -103,11 +114,70 @@ const HB_QUESTIONS: Faq[] = [
   },
 ];
 
+const RIMC_QUESTIONS: Faq[] = [
+  {
+    q: "Whose answer key is this?",
+    a: "Neither RIMC nor NTA had published a key, so GK is marked on PYQ Vault's answer key: every question solved twice, separately, and the 2026 current-affairs answers checked against news reports. If NTA publishes a key, this page switches to it.",
+  },
+  {
+    q: "Why can't you mark my Maths and English exactly?",
+    a: "They are written papers, so we cannot see what you wrote. You check each answer against ours: Right gets full marks, Partly half, Wrong none, and each letter, story or paragraph gets a band. It gives an estimate, not your official marks.",
+  },
+  {
+    q: "My GK booklet code is not D. What now?",
+    a: "Each code can print the questions in a different order, and we started with code D. Pick your code: if we do not have it yet, sign in and send us photos of your GK question pages (never the cover), and we will email you when your code can be marked, usually within a day. The photos are deleted once the code is added.",
+  },
+  {
+    q: "What are the pass marks?",
+    a: "In RIMC's written result for the June 2025 exam they were 38 out of 75 in GK, 100 out of 200 in Mathematics and 62.5 out of 125 in English. You must pass all three papers to be called for the viva-voce.",
+  },
+  {
+    q: "What happens to my answers?",
+    a: "They stay saved on your phone so you can check again later. We keep only your marks, without your name, so we can show how others scored.",
+  },
+];
+
 export default async function ScoreCalculatorPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const calc = calculatorBySlug(slug);
   const copy = COPY[slug];
   if (!calc || !calc.live || !copy) notFound();
+
+  if (slug === "rimc") {
+    // Codes we can mark: code D, plus any whose order a student's photos gave us (0324).
+    let markedCodes: string[] = [...RIMC_SITTING.liveCodes];
+    try {
+      markedCodes = [...markedCodes, ...Object.keys(await getBookletOrders("rimc"))];
+    } catch (e) {
+      console.error("[score-calculator] booklet orders read failed", e);
+    }
+    // The full report's price (0325): edited at /dashboard/pricing, which refreshes this page.
+    const settings = await readPaywallSettings();
+    const reportPricePaise = settings.kind === "ok" ? settings.settings.scoreReportPricePaise : 9900;
+    return (
+      <>
+        <AppHeader />
+        <main className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6">
+          <header>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-accent">Free score calculator</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight">{copy.h1}</h1>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{copy.lead}</p>
+            <p className="mt-3 rounded-lg border bg-card p-3 text-sm leading-relaxed">
+              GK is marked on <strong>PYQ Vault&rsquo;s answer key</strong>: 1 mark each, no marks cut for a wrong answer.
+              RIMC and NTA have not published a key.
+            </p>
+          </header>
+
+          <div className="mt-6">
+            <RimcCalculator practiceHref={calc.practiceHref} markedCodes={markedCodes} reportPricePaise={reportPricePaise} />
+          </div>
+
+          <FaqList items={RIMC_QUESTIONS} />
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   if (calc.source === "self-entry") {
     return (

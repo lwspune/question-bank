@@ -201,7 +201,9 @@
     "twins:pending": "tsx scripts/cross-exam/pending.ts",
     "twins:handout": "tsx scripts/cross-exam/handout.ts",
     "ingest:touchpoints": "tsx scripts/ingest-touchpoints.ts",
-    "before-you-start:smoke": "tsx scripts/mocks/before-you-start-smoke.ts"
+    "before-you-start:smoke": "tsx scripts/mocks/before-you-start-smoke.ts",
+    "score:booklet-map": "tsx scripts/scoreCalc/booklet-map.ts",
+    "score:rimc-written": "tsx scripts/scoreCalc/rimc-written.ts"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",

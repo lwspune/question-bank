@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ShieldCheck, Clock, Sparkles, BookOpen } from "lucide-react";
+import { ShieldCheck, Clock, Sparkles, BookOpen, FileText } from "lucide-react";
+import ReportDownload from "./ReportDownload";
 import AppHeader from "@/components/AppHeader";
 import { getSessionMember, getSessionUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -61,7 +62,7 @@ export default async function AccountPage() {
 
   const db = createSupabaseServerClient();
   // One batch of reads (2026-11-08: the free-mock limit used to be read first, on its own).
-  const [freeMocks, rows, profile, invites, myBatches, { data: books }, header, calendar] = await Promise.all([
+  const [freeMocks, rows, profile, invites, myBatches, { data: books }, header, calendar, { data: reports }] = await Promise.all([
     readFreeMockLimit(db),
     loadEntitlements(db, user.id),
     getOwnProfile(db, user.id),
@@ -75,6 +76,8 @@ export default async function AccountPage() {
     getExamIdMap().then((ids) => loadMeHeader(db, user, ids)),
     // The profile form's "leave blank to use the expected date" hint (0281). Never throws.
     loadExamCalendar(),
+    // Bought score reports (migration 0325): own rows only, by RLS.
+    db.from("score_report_purchases").select("id, calculator, sitting, created_at, report_made_at").eq("user_id", user.id).eq("status", "active").order("created_at"),
   ]);
   const now = Date.now();
   // One line per pass held — a teacher who also bought the Mock Pass sees both.
@@ -201,6 +204,31 @@ export default async function AccountPage() {
                     <Link href={`/store/${b.ebook_slug as string}`} className="font-medium text-primary hover:underline">
                       Open and download →
                     </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {reports && reports.length > 0 ? (
+            <section className="mt-6 rounded-xl border bg-card p-6" aria-labelledby="your-reports">
+              <h2 id="your-reports" className="flex items-center gap-2 font-semibold">
+                <FileText className="h-4 w-4 text-brand-accent" aria-hidden /> Your score reports
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {reports.map((r) => (
+                  <li key={r.id as string} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+                    <span>
+                      <span className="font-medium">{r.calculator === "rimc" ? "RIMC December 2026 report" : "Score report"}</span>
+                      <span className="text-muted-foreground"> · bought {formatDate(r.created_at as string)}</span>
+                    </span>
+                    {r.report_made_at ? (
+                      <ReportDownload endpoint={`/api/score/${r.calculator as string}/report`} filename="RIMC-December-2026-report.pdf" />
+                    ) : (
+                      <Link href={`/score-calculator/${r.calculator as string}`} className="font-medium text-primary hover:underline">
+                        Make it from your answers →
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

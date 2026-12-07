@@ -24,6 +24,7 @@ import {
   type MockPaperBlueprint,
 } from "@/lib/mocks/blueprints";
 import { HOMI_BHABHA_CALC_PAPER } from "./homiBhabhaPaper";
+import { RIMC_CALC_PAPER } from "./rimc";
 
 /**
  * How a student's sheet is read. "self-entry": a paper OMR exam with no sheet
@@ -66,6 +67,21 @@ export const SCORE_CALCULATORS: readonly ScoreCalculator[] = [
       until: "2027-01-31",
       title: "Sat Homi Bhabha on 28 Nov?",
       line: "Tap your answers and see your score.",
+    },
+  },
+  {
+    slug: "rimc",
+    title: "RIMC December 2026",
+    source: "self-entry",
+    blueprint: RIMC_CALC_PAPER,
+    live: true,
+    practiceHref: "/questions/rimc",
+    blurb: "Exam of 6 Dec 2026. GK marked exactly, Maths and English by self-check.",
+    promote: {
+      examSlugs: ["rimc"],
+      until: "2027-03-31",
+      title: "Sat RIMC on 6 Dec?",
+      line: "Tap your GK answers, check Maths and English, see your score.",
     },
   },
   { slug: "jee-main", title: "JEE Main", source: "nta-key", blueprint: JEE_MAINS_PAPER, live: true, practiceHref: "/mock/exam/jee-mains" },

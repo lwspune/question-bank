@@ -14,6 +14,7 @@ import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type Plan
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
+import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
@@ -163,7 +164,7 @@ export function buildPlanFacts(plans: readonly ChatPlanFact[]): string[] {
 export function buildPassRuleFacts(downloadPass: Plan | null = null): string[] {
   // The Download Pass (2026-11-30) is not on /pricing, so not in PASSES ON SALE: V hears of it here.
   const dp = downloadPassVFact(downloadPass);
-  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT, ...(dp ? [dp] : [])];
+  return [UPGRADE_V_FACT, FIX_POINTS_V_FACT, REFERRAL_V_FACT, CREATOR_V_FACT, PASS_RENEWAL_V_FACT, SCORE_REPORT_V_FACT, ...(dp ? [dp] : [])];
 }
 
 /** What a free account gets today, from the live limits. A limit that is off is unlimited. */
@@ -248,7 +249,7 @@ export const NAV_FACTS: readonly string[] = [
   "/play: free learning games: quick sums, vocabulary, projectiles, the periodic table, history dates and the map of India.",
   "/store: PYQ ebooks to buy once and keep (the questions asked again and again, and every question chapter by chapter, with full solutions, as PDFs), plus online courses from a partner (viewing one needs a free account: a signed-out tap asks the student to sign up first, then opens the course). The Store button in the header.",
   "/school-exams: for a parent or a school student (Class 1 to 10): pick the class the child is in now and see every admission test (Sainik Schools AISSEE, Navodaya, RMS, RIMC, SPI), government scholarship (NMMS, Maharashtra Scholarship) and science or maths competition (Homi Bhabha, IOQM, NSEJS, VVM, INSPIRE-MANAK, Children's Science Congress) they can sit, with who can apply, when, and the official site. Each class has its own page, /school-exams/class-5 and so on. Last on Class 8 to 10, under Other well-known exams, is the Maharashtra Talent Search (MTS), run by a private Pune college. It covers India and Maharashtra only, and no private olympiads or coaching tests.",
-  "/score-calculator: free answer-key score calculators, no sign-in needed. Homi Bhabha 2026 Std IX (/score-calculator/homi-bhabha, the 28 Nov 2026 paper): the student taps the 100 answers they marked in their question booklet and gets their marks out of 100, section by section, with a solution for each question they got wrong. MSTA has not published its key yet, so it marks on PYQ Vault's answer key and switches to MSTA's when it comes; four questions with no right answer as printed (Q36, Q62, Q71, Q89) give everyone the mark. JEE Main (/score-calculator/jee-main): paste the response sheet link once NTA's key is out. SSC calculators are not live yet.",
+  "/score-calculator: free answer-key score calculators, no sign-in needed. Homi Bhabha 2026 Std IX (/score-calculator/homi-bhabha, the 28 Nov 2026 paper): the student taps the 100 answers they marked in their question booklet and gets their marks out of 100, section by section, with a solution for each question they got wrong. MSTA has not published its key yet, so it marks on PYQ Vault's answer key and switches to MSTA's when it comes; four questions with no right answer as printed (Q36, Q62, Q71, Q89) give everyone the mark. JEE Main (/score-calculator/jee-main): paste the response sheet link once NTA's key is out. RIMC December 2026 (/score-calculator/rimc, the 6 Dec 2026 paper): the student picks their GK booklet code (code D can be marked; a student with a code we do not have yet signs in and sends photos of their GK question pages, never the cover, and is emailed when that code can be marked, usually within a day; the photos are then deleted), taps their 75 GK answers (marked exactly on PYQ Vault's key, one mark each, no negative marking; Q49 has two right options and gives everyone the mark), then checks each Maths and English answer against ours as Right, Partly or Wrong, and each writing task as Good, Average or Weak; the result is an ESTIMATED written score out of 400 with a pass check per paper (pass marks from RIMC's June 2025 result: GK 38, Maths 100, English 62.5). SSC calculators are not live yet.",
   "/classes: offline classroom coaching in Pune (NDA, CDS, AFCAT, SPI, MHT-CET, JEE, 10th and 12th boards, SSC CGL). A signed-in student leaves their number and the team calls. In the account menu.",
   "/start: how PYQ Vault works: sit a real past paper, fix what you missed five questions at a time, and watch your chapter map fill.",
   "/blog: exam news, dates and paper analysis; every date links to the official notice.",
