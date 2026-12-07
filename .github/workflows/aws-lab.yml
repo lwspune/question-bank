@@ -41,9 +41,16 @@ env:
 
 jobs:
   lab:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
+      # Room for the build (2026-12-07): ubuntu-latest moved to 26.04 with a 72 GB disk 61 GB full
+      # and no spare /mnt, and the build died ENOSPC while packing. Drop toolchains it never uses.
+      - name: Free disk
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/powershell || true
+          df -h /
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
