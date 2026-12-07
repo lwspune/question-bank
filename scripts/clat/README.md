@@ -151,6 +151,18 @@ rows (the answer is in `content_hash`, so recompute it), and a withdrawn questio
 gets a notice and grace. commit.ts refuses a PUBLIC year, so this is a fix script,
 not a re-commit.
 
+**The score calculator (`/score-calculator/clat`, migration 0327)** reads the key
+from the clat-2027 mock's rows, so the row fixes above reach it within the hour.
+On 9 Dec also, in one commit:
+- `src/lib/scoreCalc/clatSets.ts`: re-check `CLAT_SET_ORDER` for Sets *, ^ and #
+  against the official booklets (it was worked out from a coaching site's typed
+  copies, ORDER only, owner OK 2026-12-07; `tests/score-calc-clat.test.ts` pins
+  its shape). Fix any number that differs.
+- `src/lib/scoreCalc/clat.ts`: set `CLAT_SITTING.keyBy` to `"consortium"` and empty
+  `CLAT_ARGUED` (the "could rise to" box then disappears). Update its tests.
+- `src/app/score-calculator/[slug]/page.tsx` (`CLAT_QUESTIONS`) and the CLAT line
+  in `src/lib/chat/facts.ts`: drop "PYQ Vault's answer key" and "due 9 Dec".
+
 ## Publishing
 
 All five years PUBLIC and their mocks published 2026-11-11 (the owner OK'd the flip after the permission classifier refused it).

@@ -25,6 +25,7 @@ import {
 } from "@/lib/mocks/blueprints";
 import { HOMI_BHABHA_CALC_PAPER } from "./homiBhabhaPaper";
 import { RIMC_CALC_PAPER } from "./rimc";
+import { CLAT_CALC_PAPER } from "./clatPaper";
 
 /**
  * How a student's sheet is read. "self-entry": a paper OMR exam with no sheet
@@ -82,6 +83,21 @@ export const SCORE_CALCULATORS: readonly ScoreCalculator[] = [
       until: "2027-03-31",
       title: "Sat RIMC on 6 Dec?",
       line: "Tap your GK answers, check Maths and English, see your score.",
+    },
+  },
+  {
+    slug: "clat",
+    title: "CLAT 2027",
+    source: "self-entry",
+    blueprint: CLAT_CALC_PAPER,
+    live: true,
+    practiceHref: "/mock/exam/clat",
+    blurb: "Exam of 6 Dec 2026. Pick your set, tap your 120 answers, see your score.",
+    promote: {
+      examSlugs: ["clat"],
+      until: "2027-01-31",
+      title: "Sat CLAT on 6 Dec?",
+      line: "Pick your set, tap your answers and see your score.",
     },
   },
   { slug: "jee-main", title: "JEE Main", source: "nta-key", blueprint: JEE_MAINS_PAPER, live: true, practiceHref: "/mock/exam/jee-mains" },

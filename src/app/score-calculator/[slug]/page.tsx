@@ -27,6 +27,8 @@ import { HB_SITTING, keyName } from "@/lib/scoreCalc/homiBhabha";
 import JeeCalculator from "./JeeCalculator";
 import HomiBhabhaCalculator from "./HomiBhabhaCalculator";
 import RimcCalculator from "./RimcCalculator";
+import ClatCalculator from "./ClatCalculator";
+import { CLAT_SITTING, keyName as clatKeyName } from "@/lib/scoreCalc/clat";
 import { RIMC_SITTING } from "@/lib/scoreCalc/rimc";
 import { getBookletOrders } from "@/lib/scoreCalc/bookletUploadsServer";
 import { readPaywallSettings } from "@/lib/billing/admin";
@@ -54,6 +56,13 @@ const COPY: Record<string, { title: string; description: string; h1: string; lea
       "Check your RIMC December 2026 written score: tap your GK answers (booklet code D), check your Maths and English against our answers, and see your estimated score out of 400 with a pass check for each paper.",
     h1: "RIMC December 2026 score calculator",
     lead: "Exam of 6 December 2026 (July 2027 term). GK is marked exactly on your booklet's answers; Maths and English you check against our final answers. No sign-in needed.",
+  },
+  clat: {
+    title: "CLAT 2027 Answer Key and Score Calculator (All Sets)",
+    description:
+      "Check your CLAT 2027 score: pick your booklet set (O, *, ^ or #), tap the answers you marked and see your marks out of 120 with -0.25 marking, section by section, with the passage and a worked solution for every question you got wrong.",
+    h1: "CLAT 2027 score calculator",
+    lead: "Exam of 6 December 2026. Pick the set printed on your booklet, tap the 120 answers you marked and see your score in a few minutes. No sign-in needed.",
   },
   "jee-main": {
     title: "JEE Main 2027 Score Calculator (Answer Key)",
@@ -137,6 +146,29 @@ const RIMC_QUESTIONS: Faq[] = [
   },
 ];
 
+const CLAT_QUESTIONS: Faq[] = [
+  {
+    q: "Whose answer key is this?",
+    a: "The Consortium of NLUs has not published its key yet, so this is PYQ Vault's answer key: every question solved twice, separately, and the two agreed on all 120. The Consortium's provisional key is due on 9 December 2026. When it comes, this page switches to it, and your answers, still saved on your phone, can be checked again in one tap.",
+  },
+  {
+    q: "My booklet is Set *, ^ or #. Does that work?",
+    a: "Yes. All four sets have the same 120 questions with the options in the same order; only the order of the passages changes. Pick your set and tap your answers as numbered in your booklet, and we match each one to its question.",
+  },
+  {
+    q: "How is CLAT marked?",
+    a: "1 mark for each right answer, 0.25 taken away for each wrong answer, and 0 for a blank. The total is out of 120.",
+  },
+  {
+    q: "Why does it say my score could rise?",
+    a: "A few questions can be read two ways. Where your answer is the other reading, we show how many marks you would gain if the Consortium's key accepts it.",
+  },
+  {
+    q: "What happens to my answers?",
+    a: "They stay saved on your phone so you can check again later. We keep only your marks, without your name, so we can show how others scored.",
+  },
+];
+
 export default async function ScoreCalculatorPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const calc = calculatorBySlug(slug);
@@ -173,6 +205,34 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
           </div>
 
           <FaqList items={RIMC_QUESTIONS} />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (slug === "clat") {
+    return (
+      <>
+        <AppHeader />
+        <main className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6">
+          <header>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-accent">Free score calculator</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight">{copy.h1}</h1>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{copy.lead}</p>
+            <p className="mt-3 rounded-lg border bg-card p-3 text-sm leading-relaxed">
+              Marked on <strong>{clatKeyName(CLAT_SITTING.keyBy)}</strong>.
+              {CLAT_SITTING.keyBy === "pyqvault" &&
+                " The Consortium's provisional key is due on 9 December; when it comes, this page switches to it."}{" "}
+              1 mark for each right answer, 0.25 taken away for each wrong one.
+            </p>
+          </header>
+
+          <div className="mt-6">
+            <ClatCalculator practiceHref={calc.practiceHref} />
+          </div>
+
+          <FaqList items={CLAT_QUESTIONS} />
         </main>
         <Footer />
       </>

@@ -32,7 +32,7 @@ describe("SCORE_CALCULATORS", () => {
   });
 
   it("puts only calculators with a checked reader live (SSC waits for its browser reader)", () => {
-    expect(LIVE_CALCULATORS.map((c) => c.slug)).toEqual(["homi-bhabha", "rimc", "jee-main"]);
+    expect(LIVE_CALCULATORS.map((c) => c.slug)).toEqual(["homi-bhabha", "rimc", "clat", "jee-main"]);
   });
 
   it("returns undefined for an unknown slug", () => {
