@@ -27,6 +27,10 @@ type View = {
  *   [Top 10 most asked] [Download]       Download makes a paper of the years picked
  *   [All years] [Last 5] [Last 3] [More]  one swipe row; More opens every year, newest first
  *   N topics, in teaching order          the heading on the topics it names
+ * On an exam that shows the Top 10 important questions card above this
+ * (`countHeading`, MH HSC 12 since 2026-12-07, lib/questions/importantCard.ts)
+ * the first row is instead "All N PYQs" with Download, and there is no button:
+ *   All 56 PYQs              [Download]  "23 PYQs, last 3 years" when a year button is picked
  * (lib/pyqs/yearChoices). All years is the page's own HTML; another button
  * fetches that view once from GET /api/questions/topics and keeps it, so
  * tapping back is instant. The topics are remounted per view, so each opens
@@ -45,6 +49,7 @@ export default function ChapterQuestions({
   maxYear,
   altLang,
   taught,
+  countHeading = false,
   ...all
 }: View & {
   /** All years · Last 5 years · Last 3 years (those that differ from All). */
@@ -62,6 +67,8 @@ export default function ChapterQuestions({
   altLang: AltLang | null;
   /** The chapter's topics are in teaching order (else biggest first). */
   taught: boolean;
+  /** "All N PYQs" on the Download row, in place of the Top 10 button (the important-questions card's exams). */
+  countHeading?: boolean;
   chapter: { examSlug: string; subjectSlug: string; chapterSlug: string };
   supabaseUrl: string;
 }) {
@@ -104,6 +111,12 @@ export default function ChapterQuestions({
   const choice = choices.find((c) => c.key === picked);
   const count = view.topics.reduce((n, t) => n + t.count, 0);
   const heading = topicsHeading(view.topics, taught);
+  const noun = kind === "practice" ? "questions" : "PYQs";
+  const allHeading = !countHeading
+    ? null
+    : picked === "all" || !choice
+      ? `All ${count} ${noun}`
+      : `${count} ${noun}, ${choice.label.toLowerCase()}`;
   const downloadYears =
     choice && choice.from !== null
       ? yearsBetween(choice.from, choice.to ?? maxYear)
@@ -115,7 +128,8 @@ export default function ChapterQuestions({
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        {topTenHref && (
+        {allHeading && <h2 className="mr-auto text-lg font-semibold">{allHeading}</h2>}
+        {topTenHref && !allHeading && (
           <Button
             asChild
             variant="outline"

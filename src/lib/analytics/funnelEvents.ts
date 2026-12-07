@@ -314,6 +314,13 @@ export const FUNNEL_EVENTS = [
   "v_top_next_click",
   "v_top_see_all_click",
   "v_top_finish_click",
+  /**
+   * A reader opened the folded Top 10 important questions card on a PYQs
+   * chapter page (2026-12-07, IMPORTANT_QUESTIONS_SPEC.md; trial MH HSC 12);
+   * props: exam, subject (the page's path names the chapter: two props is the
+   * cap). Once per page view. How many students use the card at all.
+   */
+  "important_card_open",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

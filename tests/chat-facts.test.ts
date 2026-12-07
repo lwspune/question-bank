@@ -230,6 +230,14 @@ describe("NAV_FACTS", () => {
     expect(NAV_FACTS.some((f) => f.includes("/mock"))).toBe(true);
   });
 
+  it("tells V what a PYQs chapter page shows on the important-questions trial exam and elsewhere (2026-12-07)", () => {
+    const chapter = NAV_FACTS.find((f) => f.includes("A chapter page shows"));
+    expect(chapter).toBeDefined();
+    expect(chapter).toMatch(/Top 10 most asked and Download/);
+    expect(chapter).toMatch(/Maharashtra HSC Class 12 chapter.*Top 10 important questions card/);
+    expect(chapter).toMatch(/All N PYQs with Download/);
+  });
+
   it("answers 'is there an app?' with Add to Home screen (2026-11-07)", () => {
     // 10 app asks since October; V said it had no information about an app.
     const app = NAV_FACTS.find((f) => /\bapp\b/i.test(f));

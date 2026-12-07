@@ -37,8 +37,16 @@ export function questionsLandingTitle(p: {
   examDisplay: string;
   subjectName: string;
   practiceOnly: boolean;
+  /** The chapter shows the Top 10 important questions card (lib/questions/importantCard.ts). */
+  importantQuestions?: boolean;
 }): string {
-  return chapterTitle(p.chapterName, p.examDisplay, p.subjectName, p.practiceOnly ? ["Practice Questions", "Questions"] : ["PYQs"]);
+  if (p.practiceOnly) return chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Practice Questions", "Questions"]);
+  const plain = chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["PYQs"]);
+  if (!p.importantQuestions) return plain;
+  // The long form only where it keeps the whole chapter name; otherwise today's
+  // title, so a long chapter never loses words to the new page type.
+  const long = chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["PYQs and Important Questions"]);
+  return long.startsWith(p.chapterName) ? long : plain;
 }
 
 /**
