@@ -25,6 +25,7 @@
 import { cisceExam, sourceForYear, type CisceExam } from "./exams";
 import type { OfficialAnswer, Confidence } from "./crosscheck";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
+import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 
 export type IscFigure = {
   /** The page of `region`/`regions`; for `parts`, the first part's page. */
@@ -297,6 +298,16 @@ export function assemblePaper(input: {
     });
   }
   return { rows, issues };
+}
+
+/**
+ * A row's content_hash, as commit.ts writes it and the /question-papers builder
+ * (paper.ts) looks it up: one function, so the two cannot drift.
+ */
+export function rowFingerprint(r: AssembledRow): string {
+  return r.format === "subjective"
+    ? subjectiveContentHash(r.text, r.context ?? null)
+    : contentHash(r.text, r.options!.map((o) => o.text), r.answer!);
 }
 
 export const sourceFileFor = (exam: CisceExam, year: number, subject: string) =>
