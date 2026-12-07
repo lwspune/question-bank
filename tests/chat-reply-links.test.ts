@@ -105,7 +105,19 @@ describe("linkLabel", () => {
     expect(linkLabel("/learn/cbse-12-maths/integrals")).toBe("Integrals lessons");
   });
 
+  // 2026-12-07: find_paper links a paper page, /question-papers/<exam>/<subject>/<sitting>, four parts deep.
+  it("a past paper reads as its subject, sitting and year", () => {
+    expect(linkLabel("/question-papers/mh-hsc-12/mathematics/2026-june")).toBe("Mathematics paper, June 2026");
+    expect(linkLabel("/question-papers/mh-ssc-10/science-and-technology-i/2026")).toBe("Science and technology I paper 2026");
+    expect(linkLabel("/question-papers/cbse-12/physics/2024-55-2")).toBe("Physics paper 2024 (55/2)");
+    expect(linkLabel("/question-papers/up-board-10/mathematics/2026-822-gb")).toBe("Mathematics paper 2026 (822 GB)");
+    expect(linkLabel("/question-papers/karnataka-12/physics/2024-33-exam-1")).toBe("Physics paper 2024 (33 exam 1)");
+    // A paper's one-language page (0326) reads the same.
+    expect(linkLabel("/question-papers/up-board-10/mathematics/2026-822-gb/en")).toBe("Mathematics paper 2026 (822 GB)");
+  });
+
   it("any other page keeps its short path", () => {
+    expect(linkLabel("/question-papers/cbse-12")).toBe("/question-papers/cbse-12");
     expect(linkLabel("/pricing")).toBe("/pricing");
     expect(linkLabel("/notes")).toBe("/notes");
   });

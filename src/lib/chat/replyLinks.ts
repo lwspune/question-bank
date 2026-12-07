@@ -69,7 +69,25 @@ export function linkLabel(href: string, labels?: Readonly<Record<string, string>
   // Learn (2026-11-22): a lesson is /learn/lesson/<chapter>/<lesson>, a chapter /learn/<course>/<chapter>.
   if (seg[0] === "learn" && seg[1] === "lesson" && seg.length === 4) return `${words(seg[3])} lesson`;
   if (seg[0] === "learn" && seg.length === 3) return `${words(seg[2])} lessons`;
+  // A past paper (find_paper, 2026-12-07): /question-papers/<exam>/<subject>/<sitting>, plus /<lang> on a one-language page.
+  if (seg[0] === "question-papers" && (seg.length === 4 || seg.length === 5)) return paperLabel(seg[2], seg[3]);
   return href;
+}
+
+const MONTH_WORDS = new Set(["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]);
+
+/** "Mathematics paper, June 2026" / "Physics paper 2024 (55/2)" / "Mathematics paper 2026 (822 GB)". */
+function paperLabel(subjectSlug: string, group: string): string {
+  // Science and Technology I: the book's Roman numeral, not a lone "i".
+  const subject = `${words(subjectSlug).replace(/\b(i{1,3}|iv)\b/g, (r) => r.toUpperCase())} paper`;
+  const [year, ...rest] = group.split("-");
+  if (!/^\d{4}$/.test(year)) return subject;
+  if (rest.length === 0) return `${subject} ${year}`;
+  if (rest.length === 1 && MONTH_WORDS.has(rest[0])) return `${subject}, ${words(rest[0])} ${year}`;
+  // A CBSE code reads 55/2; a code with letters (UP's 822 GB, Karnataka's 33 exam 1) keeps its parts apart.
+  if (rest.every((t) => /^\d+$/.test(t))) return `${subject} ${year} (${rest.join("/")})`;
+  const code = rest.map((t) => (/^\d+$/.test(t) ? t : /^[a-z]{1,3}$/.test(t) || /\d/.test(t) ? t.toUpperCase() : t)).join(" ");
+  return `${subject} ${year} (${code})`;
 }
 
 export type ReplySegment ={ kind: "text"; text: string } | { kind: "link"; href: string };
