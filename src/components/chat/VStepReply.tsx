@@ -29,7 +29,7 @@ const CHIP =
 
 /** V_BUBBLE's shape without its border and fill, so a tapped step can swap both without two classes competing. */
 const STEP_SHAPE =
-  "flex whitespace-pre-wrap break-words rounded-2xl rounded-bl-md px-3.5 py-2 text-left text-sm text-card-foreground shadow-sm";
+  "flex whitespace-pre-wrap break-words rounded-2xl rounded-tl-md px-3.5 py-2 text-left text-sm text-card-foreground shadow-sm";
 
 type Unit = { kind: "intro" | "outro"; text: string } | { kind: "step"; text: string; step: number };
 
