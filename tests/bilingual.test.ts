@@ -295,6 +295,82 @@ describe("Hindi translations", () => {
   });
 });
 
+/**
+ * Malayalam (DHSE Kerala Plus Two, 2026-12-07): the same shape as Marathi. The
+ * board prints every question in English and Malayalam; English is canonical,
+ * Malayalam a translation. Solutions stay English (owner, 2026-12-07).
+ */
+describe("Malayalam translations", () => {
+  const withMl: Bilingual = {
+    text: "Name the linkage between two monosaccharide units.",
+    context: null,
+    options: [
+      { label: "A", text: "Peptide" },
+      { label: "B", text: "Glycosidic" },
+    ],
+    translations: {
+      ml: { text: "രണ്ട് മോണോസാക്കറൈഡ് യൂണിറ്റുകൾ തമ്മിലുള്ള ബന്ധനം ഏതാണ്?", context: null, options: { A: "പെപ്റ്റൈഡ്", B: "ഗ്ലൈക്കോസിഡിക്" } },
+    },
+  };
+
+  it("parses a stored ml preference", () => {
+    expect(parseLangPref("ml")).toBe("ml");
+  });
+
+  it("names the question's second language", () => {
+    expect(altLangOf(withMl)).toBe("ml");
+    expect(hasTranslation(withMl)).toBe(true);
+  });
+
+  it("treats any translated preference as 'the other print'", () => {
+    expect(effectiveLang("ml", withMl)).toBe("ml");
+    expect(effectiveLang("mr", withMl)).toBe("ml");
+    expect(effectiveLang("ml", withMr)).toBe("mr");
+    expect(effectiveLang("ml", englishOnly)).toBe("en");
+  });
+
+  it("shows the Malayalam stem, tagged ml, first for both", () => {
+    expect(stemVersions(withMl, "ml")).toEqual([{ lang: "ml", text: withMl.translations!.ml!.text, context: null }]);
+    expect(stemVersions(withMl, "both").map((v) => v.lang)).toEqual(["ml", "en"]);
+    expect(optionVersions(withMl, withMl.options[1], "both")).toEqual([
+      { lang: "ml", text: "ഗ്ലൈക്കോസിഡിക്" },
+      { lang: "en", text: "Glycosidic" },
+    ]);
+  });
+
+  it("keeps the English solution, since Malayalam rows carry none", () => {
+    expect(solutionVersions({ ...withMl, solution: "Glycosidic linkage." }, "ml")).toEqual([
+      { lang: "en", text: "Glycosidic linkage." },
+    ]);
+  });
+
+  it("assembles a Malayalam translation from embedded rows", () => {
+    expect(
+      translationsFromRows(
+        [{ lang: "ml", text: "ചോദ്യം", context: null }],
+        [{ label: "A", option_translations: [{ lang: "ml", text: "ഒന്ന്" }] }]
+      )
+    ).toEqual({ ml: { text: "ചോദ്യം", context: null, options: { A: "ഒന്ന്" } } });
+  });
+
+  it("labels the switch in Malayalam script", () => {
+    expect(switchLangs("ml")).toEqual(["en", "ml", "both"]);
+    expect(langLabel("ml", "ml")).toBe("മലയാളം");
+    expect(langLabel("both", "ml")).toBe("Both / രണ്ടും");
+    expect(isLangChecked("ml", "hi", "ml")).toBe(true);
+  });
+
+  it("opens in both, like the Marathi boards", () => {
+    expect(defaultLangFor("ml")).toBe("both");
+  });
+
+  it("writes the cancelled notice's second line in Malayalam", () => {
+    const line = cancelledLine("ml");
+    expect(line?.lang).toBe("ml");
+    expect(line?.text).toMatch(/[ഀ-ൿ]/);
+  });
+});
+
 describe("cancelledLine", () => {
   it("says the question was cancelled in Marathi for a Marathi print", () => {
     expect(cancelledLine("mr")).toEqual({

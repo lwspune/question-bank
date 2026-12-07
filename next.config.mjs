@@ -78,6 +78,7 @@ const nextConfig = {
     "/api/export": [
       "./node_modules/@sparticuz/chromium/bin/**",
       "./src/lib/export/pdf/fonts/*.woff2",
+      "./src/lib/export/pdf/fonts/*.ttf",
       "./node_modules/katex/dist/katex.min.css",
       "./node_modules/katex/dist/fonts/*.woff2",
     ],

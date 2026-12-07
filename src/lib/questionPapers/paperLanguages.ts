@@ -55,7 +55,7 @@ export function langPairFor(
   return row ? paperLangPair(examDefault, row.lang) : null;
 }
 
-const SEGMENTS: readonly string[] = ["en", "hi", "mr"];
+const SEGMENTS: readonly string[] = ["en", "hi", "mr", "ml"];
 
 export function isLangSegment(s: string): s is PrintedLang {
   return SEGMENTS.includes(s);
@@ -77,6 +77,14 @@ export function hreflangAlternates(basePath: string, pair: PaperLangPair): Recor
 const ALT_NAMES: Record<AltLang, { english: string; own: string }> = {
   hi: { english: "Hindi", own: "हिन्दी" },
   mr: { english: "Marathi", own: "मराठी" },
+  ml: { english: "Malayalam", own: "മലയാളം" },
+};
+
+/** "Read in English and <language>", in that language, for the way back to the two-print page. */
+const BOTH_LINE: Record<AltLang, string> = {
+  mr: "इंग्रजी व मराठीत वाचा",
+  hi: "अंग्रेज़ी और हिन्दी में पढ़ें",
+  ml: "ഇംഗ്ലീഷിലും മലയാളത്തിലും വായിക്കുക",
 };
 
 /**
@@ -87,10 +95,9 @@ export function langLinkLabel(target: QuestionLang, alt?: AltLang): string {
   if (target === "en") return "Read this paper in English";
   if (target === "hi") return "यह प्रश्नपत्र हिन्दी में पढ़ें";
   if (target === "mr") return "ही प्रश्नपत्रिका फक्त मराठीत वाचा";
+  if (target === "ml") return "ഈ ചോദ്യപേപ്പർ മലയാളത്തിൽ മാത്രം വായിക്കുക";
   const a = alt ?? "mr";
-  return a === "mr"
-    ? "Read in English and Marathi / इंग्रजी व मराठीत वाचा"
-    : `Read in English and ${ALT_NAMES[a].english} / अंग्रेज़ी और हिन्दी में पढ़ें`;
+  return `Read in English and ${ALT_NAMES[a].english} / ${BOTH_LINE[a]}`;
 }
 
 // Balbharati's own subject names, so the title matches what students type.
@@ -136,6 +143,8 @@ export function paperPageCopy(lang: PrintedLang): {
   time: (hours: number) => string;
   intro: string;
   or: string;
+  /** The search description's closing sentence: every question as printed, with marks and answer. */
+  asPrinted: string;
 } {
   if (lang === "mr") {
     return {
@@ -145,6 +154,19 @@ export function paperPageCopy(lang: PrintedLang): {
       intro:
         "प्रत्येक प्रश्न आधी स्वतः सोडवा, मग त्याचे आदर्श उत्तर उघडा. जिथे प्रश्नपत्रिकेत पर्याय आहे, तिथे दोन्ही प्रश्न 'किंवा' ने जोडून दाखवले आहेत.",
       or: "किंवा",
+      asPrinted: "प्रत्येक प्रश्न छापल्याप्रमाणे, गुण आणि आदर्श उत्तरासह.",
+    };
+  }
+  if (lang === "ml") {
+    // DHSE's own words: marks are "score", the choice between two questions "അല്ലെങ്കിൽ".
+    return {
+      withAnswers: "ഉത്തരങ്ങൾ സഹിതം",
+      maxMarks: "ആകെ സ്കോർ",
+      time: (h) => `സമയം ${h} മണിക്കൂർ`,
+      intro:
+        "ഓരോ ചോദ്യവും ആദ്യം സ്വയം ചെയ്തുനോക്കുക, പിന്നെ അതിന്റെ ഉത്തരം തുറക്കുക. ചോദ്യപേപ്പറിൽ ഒന്ന് തിരഞ്ഞെടുക്കാനുള്ളിടത്ത് രണ്ട് ചോദ്യങ്ങളും 'അല്ലെങ്കിൽ' ചേർത്ത് കാണിച്ചിരിക്കുന്നു.",
+      or: "അല്ലെങ്കിൽ",
+      asPrinted: "ഓരോ ചോദ്യവും അച്ചടിച്ചതുപോലെ, സ്കോറും ഉത്തരവും സഹിതം.",
     };
   }
   if (lang === "hi") {
@@ -155,6 +177,7 @@ export function paperPageCopy(lang: PrintedLang): {
       intro:
         "पहले हर प्रश्न स्वयं हल करें, फिर उसका आदर्श उत्तर खोलें। जहाँ प्रश्नपत्र में विकल्प है, वहाँ दोनों प्रश्न 'अथवा' के साथ दिखाए गए हैं।",
       or: "अथवा",
+      asPrinted: "हर प्रश्न जैसा छपा है, अंक और आदर्श उत्तर के साथ।",
     };
   }
   return {
@@ -164,6 +187,7 @@ export function paperPageCopy(lang: PrintedLang): {
     intro:
       "Try each question first, then open its model answer. Where the paper offers a choice, both questions are shown with OR between them.",
     or: "OR",
+    asPrinted: "Every question of the English-medium print, with its marks and a model answer.",
   };
 }
 
