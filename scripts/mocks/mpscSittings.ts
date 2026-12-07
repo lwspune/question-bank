@@ -21,7 +21,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import type { OptionLabel } from "../../src/lib/mocks/answers";
-import { dataPath, QUESTIONS_PER_PAPER, SSP_CSAT_PAPERS } from "../mpsc/config";
+import { dataPath, PAPERS, QUESTIONS_PER_PAPER, SSP_CSAT_PAPERS } from "../mpsc/config";
 
 export type MpscSitting = {
   /** The config paper id ("2019-b") — the `--only` key. */
@@ -55,6 +55,14 @@ type PaperLike = {
  * owner dropped (2026-09-30) and which is not in the bank.
  */
 export const CSAT_MOCK_PAPERS = SSP_CSAT_PAPERS.filter((p) => p.pyqYear !== 2022);
+
+/**
+ * Group B & C papers split by blueprint: the 2017 Group C booklets carry a Marathi
+ * and an English section (their chapter list names them) and build on
+ * MPSC_GBC_LANG_PAPER; every other paper builds on MPSC_GBC_PAPER.
+ */
+export const GBC_LANGUAGE_PAPERS = PAPERS.filter((p) => p.chapters?.Marathi);
+export const GBC_GS_PAPERS = PAPERS.filter((p) => !p.chapters?.Marathi);
 
 /** "2019-b" → "mpsc-2019-b". The paper id is unique per sitting. */
 export function mpscMockSlug(id: string): string {
