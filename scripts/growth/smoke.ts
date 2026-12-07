@@ -426,7 +426,9 @@ async function main() {
         line = "by hand: scripts/questions/common-trap-readout.sql";
         break;
       case "pyqs-tab":
-        // Read by hand: the split's two halves, PYQ answers capped at 50, taps by destination.
+      case "pyqs-tab-2":
+        // Read by hand: the split's two halves, PYQ answers capped at 50, taps by destination,
+        // answers by page and page views by half (pyqs-tab-2).
         line = "by hand: scripts/pyqs/tab-split-readout.sql";
         break;
       case "practice-trial":

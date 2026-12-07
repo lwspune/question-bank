@@ -32,7 +32,7 @@ import TeacherHeaderBar from "./TeacherHeaderBar";
 import { galleryHrefFor } from "@/lib/gallery/gallery";
 import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type LastChapters } from "@/lib/pyqs/lastChapter";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
-import { pyqsTabDestination } from "@/lib/pyqs/tabSplit";
+import { pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
 import { sendActivity } from "@/lib/activity/clientBeacon";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
 
@@ -111,12 +111,22 @@ export default function HeaderBar({
   }, []);
 
   const examNav = resolveExamNav(examSlug, examIds, notesExamSlugs, soleGuides);
-  // The PYQs tab is the filtered bank for everyone but the superadmin
-  // (lib/pyqs/tabHref, owner 2026-12-05).
+  // The split (lib/pyqs/tabSplit, experiment pyqs-tab-2): half of signed-in
+  // students keep the filtered bank for the trial. Staff always keep it; a
+  // superadmin always gets the new tab.
+  const arm = viewerTabArm({ loading: sessionLoading, arm: session?.pyqsTabArm ?? null });
   const browseHref = resolveBankHref(examSlug ? examIds[examSlug] ?? null : null);
   const nav = {
     ...examNav,
-    bankHref: pyqsTabFromNav({ bankHref: examNav.bankHref, examSlug, stored: lastChapters, browseHref, isSuperadmin: !!session?.isSuperadmin }),
+    bankHref: pyqsTabFromNav({
+      bankHref: examNav.bankHref,
+      examSlug,
+      stored: lastChapters,
+      arm,
+      browseHref,
+      isStaff: !!session?.isStaff,
+      isSuperadmin: !!session?.isSuperadmin,
+    }),
   };
   // Signed-in taps only: the readout compares students, and anon is not split.
   const onBankTap = session ? () => sendActivity({ kind: "surface_viewed", surface: "pyqs_tab", to: pyqsTabDestination(nav.bankHref, examSlug) }) : undefined;

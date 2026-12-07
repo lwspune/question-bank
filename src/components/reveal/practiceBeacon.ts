@@ -2,9 +2,11 @@
 
 import {
   addToBatch,
+  practicePage,
   PRACTICE_BATCH_MAX,
   DEFAULT_PRACTICE_SURFACE,
   type PickLabel,
+  type PracticePage,
   type PracticeSurface,
 } from "@/lib/questions/practiceBatch";
 import { milestoneMessage } from "@/lib/celebrate/milestones";
@@ -42,6 +44,11 @@ import { noteStudyQuestion } from "@/lib/studyTime/clientStore";
  * because a normal fetch is cancelled during unload; it is also why the payload
  * is a Blob with an explicit JSON type rather than a bare string.
  *
+ * ONE QUEUE PER PAGE TOO (2026-12-07, experiment pyqs-tab-2): the queue
+ * outlives an in-app navigation, so a batch could hold answers from /browse
+ * and from a PYQs page. The page is read when the answer is recorded and keys
+ * the queue with the surface, so each request names one page truthfully.
+ *
  * MILESTONES AND THE CROWD (2026-10-04). A debounced flush that carries a pick
  * asks the server for celebrations (`celebrate: true`) and reads the reply; a
  * 200 carries a newly awarded milestone and/or a "beat the crowd" tier. The
@@ -63,11 +70,14 @@ const FLUSH_DEBOUNCE_MS = 5000;
  *  apart, so this is still about one request per answer, as before. */
 const PICK_FLUSH_DEBOUNCE_MS = 1500;
 
-const queues = new Map<PracticeSurface, string[]>();
+/** A queue's key: its surface and page, e.g. "bank|pyqs". */
+type QueueKey = `${PracticeSurface}|${PracticePage}`;
+
+const queues = new Map<QueueKey, string[]>();
 /** The option tapped, for reveals that came from a tap (bank verdicts,
  *  2026-10-02). Kept beside the id queue, not in it, so `addToBatch` and the
  *  server's id list stay exactly as they were. */
-const picks = new Map<PracticeSurface, Map<string, PickLabel>>();
+const picks = new Map<QueueKey, Map<string, PickLabel>>();
 const sent = new Set<string>();
 let timer: ReturnType<typeof setTimeout> | null = null;
 let listening = false;
@@ -76,18 +86,21 @@ let listening = false;
  *  rejects a pick with no reveal beside it. */
 function body(
   ids: readonly string[],
-  surface: PracticeSurface,
+  key: QueueKey,
   tapped: ReadonlyMap<string, PickLabel>,
   readsReply: boolean
 ): string {
+  const [surface, page] = key.split("|") as [PracticeSurface, PracticePage];
   const sentPicks: Record<string, PickLabel> = {};
   for (const id of ids) {
     const label = tapped.get(id);
     if (label) sentPicks[id] = label;
   }
-  if (Object.keys(sentPicks).length === 0) return JSON.stringify({ questionIds: ids, surface });
+  if (Object.keys(sentPicks).length === 0) return JSON.stringify({ questionIds: ids, surface, page });
   return JSON.stringify(
-    readsReply ? { questionIds: ids, surface, picks: sentPicks, celebrate: true } : { questionIds: ids, surface, picks: sentPicks }
+    readsReply
+      ? { questionIds: ids, surface, page, picks: sentPicks, celebrate: true }
+      : { questionIds: ids, surface, page, picks: sentPicks }
   );
 }
 
@@ -104,8 +117,8 @@ function flush(useBeacon: boolean): void {
   const pendingPicks = new Map(picks);
   queues.clear();
   picks.clear();
-  for (const [surface, ids] of pending) {
-    if (ids.length > 0) send(body(ids, surface, pendingPicks.get(surface) ?? new Map(), !useBeacon), useBeacon);
+  for (const [key, ids] of pending) {
+    if (ids.length > 0) send(body(ids, key, pendingPicks.get(key) ?? new Map(), !useBeacon), useBeacon);
   }
 }
 
@@ -186,12 +199,14 @@ export function recordPractice(
   sent.add(key);
 
   ensureListeners();
-  const next = addToBatch(queues.get(surface) ?? [], questionId);
-  queues.set(surface, next);
+  const page = practicePage(typeof window === "undefined" ? "" : window.location.pathname);
+  const queueKey: QueueKey = `${surface}|${page}`;
+  const next = addToBatch(queues.get(queueKey) ?? [], questionId);
+  queues.set(queueKey, next);
   if (chose) {
-    const tapped = picks.get(surface) ?? new Map<string, PickLabel>();
+    const tapped = picks.get(queueKey) ?? new Map<string, PickLabel>();
     tapped.set(questionId, chose);
-    picks.set(surface, tapped);
+    picks.set(queueKey, tapped);
   }
 
   // A full queue goes now rather than waiting out the debounce — otherwise the

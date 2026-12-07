@@ -620,7 +620,7 @@ export const ANSWER_OR_SKIP_WRONG_DROP_POINTS = 3;
 export const COMMON_TRAP_FIXED_BASELINE_PCT = 22.3;
 export const COMMON_TRAP_KEEP_POINTS = 5;
 /**
- * "pyqs-tab": the split. PYQ answers per student capped at 50, the new half
+ * "pyqs-tab" and its rerun "pyqs-tab-2": the split. PYQ answers per student capped at 50, the new half
  * against the old. Two halves on the SAME tab came out 7% apart over 14 days
  * (7.41 vs 8.00, 2026-12-04), so only a gap past PYQS_TAB_KEEP_PCT is read as
  * the tab's doing.
@@ -753,6 +753,7 @@ export type Readout =
   | "answer-or-skip"
   | "common-trap"
   | "pyqs-tab"
+  | "pyqs-tab-2"
   | "creators";
 
 export type Experiment = {
@@ -2160,7 +2161,22 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "pyqs-tab",
     status: "decided",
     decision:
-      "Ended 2026-12-05, its first day, with no readout: the owner found problems with the new tab and put /browse back as the PYQs tab for everyone (students, signed-out visitors, staff) except the superadmin, who keeps the new tab. The PYQs pages stay up and open by their address; the tab-tap event still records where each tap went.",
+      "Ended 2026-12-05, its first day, with no readout: the owner found problems with the new tab and put /browse back as the PYQs tab for everyone (students, signed-out visitors, staff) except the superadmin, who keeps the new tab. The PYQs pages stay up and open by their address; the tab-tap event still records where each tap went. It had run about 50 minutes (7 student taps reached the new pages). Run again as pyqs-tab-2 once the pages were fixed.",
+  },
+  {
+    id: "pyqs-tab-2",
+    title: "The PYQs tab opens the exam's PYQs page, split 50/50 (second run)",
+    change:
+      "The pyqs-tab split again, same halves (even last character of the account id keeps /browse), after the owner's fixes to the PYQs pages went live on 2026-12-06: intros behind Know more, the For you slider, the paper box gone, a right/wrong/not-done bar per chapter, a scrolling Exams menu folded by stage, family and goal, and a chapter page that opens on Top 10 + Download then years. The subject chip moves first and the exam crumb stays in PYQs (same push as the split). Signed-out visitors get the new tab, staff /browse, the superadmin the new tab. Each answer now names its page (browse, pyqs or other) on the answer row.",
+    why: "The first run never got a reading: the owner stopped it within the hour for the page problems now fixed. The case is unchanged: the bank is where most PYQs are answered (12,974 by 718 students in the 7 days to 2026-12-07) but the tab opens on a filter form.",
+    metric:
+      "PYQ answers (question_practiced) per signed-in student, capped at 50, new half against old, among students who tapped the tab (surface_viewed pyqs_tab) and overall; share answering, share with 10+, days active; answers by page (metadata page) and page views by half (site_events); a cut without MH HSC 12 students, whose new pages also carry the Important questions card. scripts/pyqs/tab-split-readout.sql. A/A before launch, 14 days to 2026-12-07: 7.64 vs 7.88 capped (3% apart).",
+    rule: `First look at 14 days, decision at 28. Keep the new tab for everyone if the new half answers ${PYQS_TAB_KEEP_PCT}%+ more (capped) than the old among students who tapped the tab, and not lower overall. Within ${PYQS_TAB_KEEP_PCT}% either way: bring it to the owner (the pages cost less to serve, so keeping them is a fair call). The new half ${PYQS_TAB_KEEP_PCT}%+ lower: put the old tab back. If the result holds only with MH HSC 12 students in, say so.`,
+    // SET TO THE PUSH DATE when pushing (and live_at in the readout SQL).
+    liveSince: "2026-12-07",
+    windowDays: 28,
+    readout: "pyqs-tab-2",
+    status: "running",
   },
 ];
 
