@@ -38,6 +38,7 @@ import {
   examHomeDescription,
   examHomeHref,
   unlistedQuestions,
+  boardLinkLabel,
   type ExamHomeModel,
 } from "@/lib/exam/examHome";
 import { fitTitle } from "@/lib/seo/title";
@@ -170,7 +171,7 @@ export default async function ExamHomePage(props: Params) {
     },
     model.links.board && {
       href: model.links.board,
-      label: "Textbook solutions, exercise by exercise",
+      label: boardLinkLabel(model.boardKind ?? "textbook"),
       Icon: Library,
     },
   ].filter((l): l is { href: string; label: string; Icon: typeof BookOpen } => Boolean(l));
