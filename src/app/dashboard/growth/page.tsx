@@ -1128,6 +1128,15 @@ export default async function GrowthPage() {
             per student (capped at 50) than the old half.
           </p>
         );
+      case "pyqs-tab-2":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} (first look at 14 days) with
+            scripts/pyqs/tab-split-readout.sql (set live_at to the push time): keep the new tab if, among students who
+            tapped it, the new half answers {PYQS_TAB_KEEP_PCT}%+ more PYQs per student (capped at 50) than the old
+            half, and not fewer overall.
+          </p>
+        );
       case "practice-trial":
         return (
           <p className="text-sm text-muted-foreground">
