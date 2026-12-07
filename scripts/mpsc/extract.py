@@ -127,7 +127,20 @@ MPSC_2026_PAPERS = {
     "2025-c": ("paper-gc-2025.pdf", 40, "key-gc-2025.pdf"),
     "2026-b": ("paper-gb-2026.pdf", 40, "key-gb-2026.pdf"),
 }
+# Group B & C prelims 2015-2017 from mpscmaterial.com (config.ts MPSC_2015_DIR):
+# (booklet file, pages, key file); every key is 2 pages.
+MPSC_2015_DIR = r"C:/Users/vilas/Downloads/mpsc-2015-2017"
+MPSC_2015_PAPERS = {
+    "2015-aso": ("paper-aso-2015.pdf", 44, "key-aso-2015.pdf"),
+    "2015-sti": ("paper-sti-2015.pdf", 48, "key-sti-2015.pdf"),
+    "2016-aso": ("paper-aso-2016.pdf", 48, "key-aso-2016.pdf"),
+    "2016-sti": ("paper-sti-2016.pdf", 48, "key-sti-2016.pdf"),
+    "2016-psi": ("paper-psi-2016.pdf", 44, "key-psi-2016.pdf"),
+    "2017-c-clerk": ("paper-clerk-2017.pdf", 16, "key-clerk-2017.pdf"),
+    "2017-c-ta": ("paper-ta-2017.pdf", 16, "key-ta-2017.pdf"),
+}
 IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019"}
+STRAY_DOT_KEYS = {"2016-aso"}
 # Pages photographed sideways: page number -> degrees CLOCKWISE to stand them
 # up. Applied on render and on figure crops, so a figure box is always read
 # off the upright page. ssp-csat-2024 pp.26-43 have their top to the left.
@@ -154,6 +167,9 @@ def source(pid):
     if pid in MPSC_2026_PAPERS:
         paper, n, key = MPSC_2026_PAPERS[pid]
         return os.path.join(MPSC_2026_DIR, paper), (1, n), os.path.join(MPSC_2026_DIR, key), (1, 2)
+    if pid in MPSC_2015_PAPERS:
+        paper, n, key = MPSC_2015_PAPERS[pid]
+        return os.path.join(MPSC_2015_DIR, paper), (1, n), os.path.join(MPSC_2015_DIR, key), (1, 2)
     if pid in SSP_2023_PAPERS:
         kind, year, n = SSP_2023_PAPERS[pid]
         key = os.path.join(SSP_2023_DIR, f"key-{kind}-{year}.pdf")
@@ -184,7 +200,7 @@ def doc_for(path):
 
 def keys(only=None):
     os.makedirs(DATA, exist_ok=True)
-    for pid in [*PAPERS, *SSP_PAPERS, *SSP_CSAT_PAPERS, *SSP_2023_PAPERS, *MERGED_PAPERS, *MPSC_2026_PAPERS]:
+    for pid in [*PAPERS, *SSP_PAPERS, *SSP_CSAT_PAPERS, *SSP_2023_PAPERS, *MERGED_PAPERS, *MPSC_2026_PAPERS, *MPSC_2015_PAPERS]:
         if only and not pid.startswith(only):
             continue
         _, _, keypath, (k1, k2) = source(pid)
@@ -201,10 +217,16 @@ def keys(only=None):
             # order differs between keys). The header prose is Devanagari in a
             # broken font and never looks like a key token, so keep only short
             # digit/# tokens.
+            # A stray dot printed in a cell (2016-aso Q5 reads ".3") is not part
+            # of the answer. Only for the keys named in STRAY_DOT_KEYS: elsewhere a
+            # dot is real (CSAT grids print 2.5). Set balance (keys.ts) checks it.
             words = [
-                w for w in doc[n - 1].get_text("words")
-                if w[4].strip() and len(w[4].strip()) <= 3
-                and all(c.isdigit() or c == "#" for c in w[4].strip())
+                (*w[:4], w[4].strip().strip(".") if pid in STRAY_DOT_KEYS else w[4].strip())
+                for w in doc[n - 1].get_text("words")
+            ]
+            words = [
+                w for w in words
+                if w[4] and len(w[4]) <= 3 and all(c.isdigit() or c == "#" for c in w[4])
             ]
             words.sort(key=lambda w: (round(w[1]), w[0]))
             cur, cur_y = [], None

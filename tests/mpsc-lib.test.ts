@@ -102,6 +102,13 @@ describe("parseKeyLines", () => {
     expect(r.rows.size).toBe(1);
   });
 
+  it("sets aside a footer line that does not open with a question number (2015-aso: '# legend, page 1, 9 September')", () => {
+    const r = parseKeyLines([["1", "4", "3", "3", "3"], ["#", "1", "9"]]);
+    expect(r.errors).toEqual([]);
+    expect(r.ignored).toEqual([["#", "1", "9"]]);
+    expect(r.rows.size).toBe(1);
+  });
+
   it("refuses a line with a missing cell — it would shift every answer after it", () => {
     const r = parseKeyLines([["1", "4", "3", "3", "26", "2", "3", "2", "1"]]);
     expect(r.errors).toEqual(["line 1 has 9 tokens (not a multiple of 5): 1 4 3 3 26 2 3 2 1"]);
