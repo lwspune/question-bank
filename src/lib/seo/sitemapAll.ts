@@ -52,10 +52,12 @@ import {
 import type { MockScope, MockSource } from "@/lib/mocks/query";
 import { FORMULA_CHAPTERS, topicsByWeight } from "@/lib/formula";
 import { formulaChapterHref, formulaExamSlugs, listFormulaChapterPages } from "@/lib/formula/chapterPages";
-import { BOARD_EXAMS, EXAM_REGISTRY, examDefaultLang, getExamBySlug } from "@/lib/exam/examContext";
+import { BOARD_EXAMS, STATE_BOARD_EXAMS, EXAM_REGISTRY, examDefaultLang, getExamBySlug } from "@/lib/exam/examContext";
 import { examHomeHref } from "@/lib/exam/examHome";
 import { TRENDS_REPORTS, reportUpdatedIso } from "@/lib/guide/trendsReports";
 import { listBoardChapters } from "@/lib/board/query";
+import { loadStateBoardHub } from "@/lib/board/stateBoardQuery";
+import { stateBoardSitemapChapters } from "@/lib/board/stateBoard";
 import { getPaperLanguages, getPublishedPapers } from "@/lib/questionPapers/query";
 import { paperLangSitemapPaths } from "@/lib/questionPapers/paperLanguages";
 import { getAllOutlines } from "@/lib/learn/query";
@@ -309,9 +311,30 @@ async function boardEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
       }
     }
 
+    // State boards (2026-12-07): every hub, and only the chapter pages that are
+    // their own original and big enough to index (an NCERT chapter's page names
+    // the textbook board's page as canonical, so it stays out).
+    for (const exam of STATE_BOARD_EXAMS) {
+      const { hub, pyqSubjects } = await loadStateBoardHub(db, exam);
+      const dateOf = new Map<string, string>();
+      for (const s of pyqSubjects) {
+        const { data: lastAdded, error } = await db.rpc("get_chapter_last_added", { p_subject_id: s.subjectId, p_kind: "pyq" });
+        if (error) console.warn(`[sitemap/board] last-added lookup failed for ${exam.slug}/${s.subjectName}: ${error.message}`);
+        for (const r of (lastAdded ?? []) as { chapter_id: string; last_added: string }[]) dateOf.set(r.chapter_id, r.last_added);
+      }
+      for (const c of stateBoardSitemapChapters(hub)) {
+        chapters.push({
+          examSlug: exam.slug,
+          subjectRoute: c.subjectRoute,
+          chapterSlug: c.chapterSlug,
+          iso: (c.stateChapterId && dateOf.get(c.stateChapterId)) || null,
+        });
+      }
+    }
+
     return buildBoardSitemapEntries(
       chapters,
-      BOARD_EXAMS.map((e) => e.slug)
+      [...BOARD_EXAMS, ...STATE_BOARD_EXAMS].map((e) => e.slug)
     ).map((e) => ({
       url: `${SITE_URL}${e.path}`,
       lastModified: parseIsoDate(e.iso, buildDate),

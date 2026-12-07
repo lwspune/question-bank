@@ -95,8 +95,10 @@ export default function BoardReader({
   printedMarks?: Readonly<Record<string, BoardMarks>>;
 }) {
   // Which panel is on screen. Opens on the textbook — /board is the book
-  // reader and the URL names a chapter of it.
-  const [panel, setPanel] = useState<Panel>("textbook");
+  // reader and the URL names a chapter of it — unless the chapter has no book
+  // part (a state board's chapter the NCERT book lacks, lib/board/stateBoard).
+  const hasTextbook = groups.length > 0;
+  const [panel, setPanel] = useState<Panel>(hasTextbook ? "textbook" : "pyqs");
   // Which sections open on load. Decided HERE rather than inside GroupSection
   // because it depends on a group's SIBLINGS: a lone group has no outline to
   // reveal, so folding it would only cost a click. See defaultOpenGroups.
@@ -138,6 +140,7 @@ export default function BoardReader({
       {(pyqTotal > 0 || revision) && (
         <SourceTabs
           textbookTotal={textbookTotal}
+          hasTextbook={hasTextbook}
           sectionCount={groups.length}
           pyqTotal={pyqTotal}
           pyqSittings={pyqSittings}
@@ -271,6 +274,7 @@ export default function BoardReader({
  */
 function SourceTabs({
   textbookTotal,
+  hasTextbook,
   sectionCount,
   pyqTotal,
   pyqSittings,
@@ -280,6 +284,8 @@ function SourceTabs({
   onSelect,
 }: {
   textbookTotal: number;
+  /** False on a past-questions-only chapter: no Textbook tab to offer. */
+  hasTextbook: boolean;
   sectionCount: number;
   pyqTotal: number;
   pyqSittings: BoardPyqSitting[];
@@ -306,6 +312,7 @@ function SourceTabs({
 
   return (
     <div className="flex flex-wrap gap-2">
+      {hasTextbook && (
       <button
         type="button"
         aria-pressed={panel === "textbook"}
@@ -318,6 +325,7 @@ function SourceTabs({
           {textbookTotal} questions · {sectionCount} book sections
         </span>
       </button>
+      )}
       {hasPyqs && (
         <button
           type="button"

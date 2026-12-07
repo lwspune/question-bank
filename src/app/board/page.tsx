@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import KnowMore from "@/components/KnowMore";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
-import { boardIndexGroups } from "@/lib/board/examIndex";
+import { boardIndexGroups, stateBoardIndexGroups } from "@/lib/board/examIndex";
 import BoardFeedList from "./BoardFeedList";
 import ExamGapNotice from "@/components/exam/ExamGapNotice";
 
@@ -18,7 +18,8 @@ export default function BoardIndex() {
   // fields — NOT from the exam name, which does not sort into families
   // ("Maharashtra HSC Class 12" files under …H, away from its …State Board
   // siblings). See lib/exam/examFamily for the three rules.
-  const groups = boardIndexGroups();
+  // Textbook boards first, then the state boards (2026-12-07), one heading each.
+  const groups = [...boardIndexGroups(), ...stateBoardIndexGroups()];
 
   return (
     <>

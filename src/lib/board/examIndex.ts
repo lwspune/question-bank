@@ -20,8 +20,8 @@
  * Presentation only: every class still links to `/board/<its own slug>`, so no
  * URL appears or disappears.
  */
-import { BOARD_EXAMS, getExamBySlug, type ExamEntry, type ExamSlug } from "@/lib/exam/examContext";
-import { groupExamFamilies, type ExamFamilyNode } from "@/lib/exam/examFamily";
+import { BOARD_EXAMS, STATE_BOARD_EXAMS, getExamBySlug, type ExamEntry, type ExamSlug } from "@/lib/exam/examContext";
+import { classLabelFor, groupExamFamilies, type ExamFamilyNode } from "@/lib/exam/examFamily";
 
 export function boardIndexNodes(
   exams: readonly ExamEntry[] = BOARD_EXAMS
@@ -39,6 +39,8 @@ export type BoardIndexCard = {
   label: string;
   /** Present inside a family, where the visible label ("Class 9") drops the board. */
   ariaLabel?: string;
+  /** A state board's class: what its page holds ("NCERT book" or "Past questions"). */
+  tag?: string;
 };
 
 export type BoardIndexGroup =
@@ -61,6 +63,36 @@ export function boardIndexGroups(exams: readonly ExamEntry[] = BOARD_EXAMS): Boa
         }
       : { kind: "flat", key: node.item.slug, card: { slug: node.item.slug, label: node.item.displayName } }
   );
+}
+
+/**
+ * The state boards (registry `stateBoard`, 2026-12-07) as index groups: one
+ * per board, alphabetical, its classes by std. Unlike `boardIndexGroups`, a
+ * board with ONE class keeps its heading, because a lone "Kerala Plus Two" row
+ * under Maharashtra's heading would read as Maharashtra's. Each class is tagged
+ * with what its page holds, so a student sees which boards use NCERT.
+ */
+export function stateBoardIndexGroups(exams: readonly ExamEntry[] = STATE_BOARD_EXAMS): BoardIndexGroup[] {
+  const byBoard = new Map<string, ExamEntry[]>();
+  for (const e of exams) {
+    const key = e.board ?? e.displayName;
+    byBoard.set(key, [...(byBoard.get(key) ?? []), e]);
+  }
+  return [...byBoard.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([board, members]) => ({
+      kind: "family" as const,
+      key: board,
+      label: board,
+      classes: [...members]
+        .sort((a, b) => (a.std ?? 0) - (b.std ?? 0))
+        .map((e) => ({
+          slug: e.slug,
+          label: e.std ? classLabelFor(e) : e.displayName,
+          ariaLabel: `${e.displayName}, ${e.stateBoard?.textbook ? "NCERT book" : "past questions only"}`,
+          tag: e.stateBoard?.textbook ? "NCERT book" : "Past questions",
+        })),
+    }));
 }
 
 function slugsOf(group: BoardIndexGroup): ExamSlug[] {
