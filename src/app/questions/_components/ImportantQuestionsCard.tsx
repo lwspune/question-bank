@@ -32,6 +32,11 @@ export default function ImportantQuestionsCard({
             <span className="shrink-0 font-serif font-semibold tabular-nums">{r.n}.</span>
             <div className="min-w-0 flex-1">
               <BlockText text={r.stem} className="font-serif text-foreground" />
+              {r.figure && (
+                <p className="mt-1 text-xs italic text-orange-900 dark:text-orange-200">
+                  Has a figure: see it with the answers.
+                </p>
+              )}
               {(r.asked || r.marks) && (
                 <p className="mt-1 text-xs text-orange-900 dark:text-orange-200">
                   {[r.asked, r.marks].filter(Boolean).join(" · ")}

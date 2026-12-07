@@ -29,6 +29,8 @@ export type ImportantRow = {
   asked: string | null;
   /** "3 marks", or null where no printed paper gives one. */
   marks: string | null;
+  /** The question has a figure the card leaves out; the answers page shows it. */
+  figure: boolean;
 };
 
 const MAX_ROWS = 10;
@@ -47,20 +49,28 @@ export function importantAskedLine(note: string): string | null {
   return null;
 }
 
+const STEM_IMAGE = /!\[[^\]]*\]\([^)]*\)/g;
+
 /** The stem without its images: the card shows none. */
 export function cardStem(text: string): string {
-  return text.replace(/!\[[^\]]*\]\([^)]*\)/g, "").trim();
+  return text.replace(STEM_IMAGE, "").trim();
 }
 
 export function importantCardRows(
-  slots: readonly { note: string; questions: readonly { id: string; text: string }[] }[],
+  slots: readonly { note: string; questions: readonly { id: string; text: string; imageUrl?: string | null }[] }[],
   marks: Readonly<Record<string, string | undefined>>
 ): ImportantRow[] {
   const rows: ImportantRow[] = [];
   for (const s of slots) {
     const first = s.questions[0];
     if (!first) continue;
-    rows.push({ n: rows.length + 1, stem: cardStem(first.text), asked: importantAskedLine(s.note), marks: marks[first.id] ?? null });
+    rows.push({
+      n: rows.length + 1,
+      stem: cardStem(first.text),
+      asked: importantAskedLine(s.note),
+      marks: marks[first.id] ?? null,
+      figure: Boolean(first.imageUrl) || new RegExp(STEM_IMAGE.source).test(first.text),
+    });
     if (rows.length === MAX_ROWS) break;
   }
   return rows;

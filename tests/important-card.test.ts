@@ -61,9 +61,9 @@ describe("cardStem", () => {
   });
 });
 
-const slot = (note: string, ids: string[], texts?: string[]) => ({
+const slot = (note: string, ids: string[], texts?: string[], imageUrl: string | null = null) => ({
   note,
-  questions: ids.map((id, i) => ({ id, text: texts?.[i] ?? `Stem ${id}` })),
+  questions: ids.map((id, i) => ({ id, text: texts?.[i] ?? `Stem ${id}`, imageUrl })),
 });
 
 describe("importantCardRows", () => {
@@ -73,9 +73,21 @@ describe("importantCardRows", () => {
       { a: "3 marks", b: "1 mark" }
     );
     expect(rows).toEqual([
-      { n: 1, stem: "Stem a", asked: "Asked 2 times · Mar 2017, Jun 2025", marks: "3 marks" },
-      { n: 2, stem: "Stem b", asked: "This type asked 3 times · Mar 2019, Jul 2024, Jun 2025", marks: "1 mark" },
+      { n: 1, stem: "Stem a", asked: "Asked 2 times · Mar 2017, Jun 2025", marks: "3 marks", figure: false },
+      { n: 2, stem: "Stem b", asked: "This type asked 3 times · Mar 2019, Jul 2024, Jun 2025", marks: "1 mark", figure: false },
     ]);
+  });
+
+  it("flags a question whose figure the card leaves out (its image, or one inside the stem)", () => {
+    const rows = importantCardRows(
+      [
+        slot("Asked 2 times: Mar 2017, Jun 2025", ["a"], ["Express the following switching circuit:"], "https://x/c.png"),
+        slot("Asked 2 times: Mar 2017, Jun 2025", ["b"], ["See the circuit.\n![c](https://x/d.png)"]),
+        slot("Asked 2 times: Mar 2017, Jun 2025", ["c"]),
+      ],
+      {}
+    );
+    expect(rows.map((r) => r.figure)).toEqual([true, true, false]);
   });
 
   it("a question with no printed marks has none", () => {
