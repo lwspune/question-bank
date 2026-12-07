@@ -41,6 +41,7 @@ import { landingFilterParams, landingHref } from "@/lib/questions/landing";
 import { summariseTwins } from "@/lib/crossExam/summary";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { examHomeHref } from "@/lib/exam/examHome";
+import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import { examRobots } from "@/lib/seo/examRobots";
 import { SITE_URL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -216,7 +217,7 @@ export default async function QuestionPage(props: Props) {
         <Breadcrumbs
           items={[
             { href: "/questions", label: "Questions" },
-            { href: examHomeHref(landing.examSlug), label: landing.examName },
+            { href: pyqsExamHref(landing.examSlug), label: landing.examName },
             { href: landingHref(landing), label: landing.chapterName },
           ]}
         />
