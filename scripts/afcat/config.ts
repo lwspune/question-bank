@@ -935,6 +935,16 @@ export const CHAPTERS: Record<string, Chapter> = {
       { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Cube and Dice", path: "10. Cube and Dice\\Cube and Dice.htm", keySheet: "Cube and Dice.xlsx", subtopic: "Counting Cubes", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Cubes and Dice. Every key blind re-derived." },
     ],
   },
+  // Reasoning (Group C): Conquer the Sky AFCAT's Venn Diagram chapter, model questions and AFCAT past years.
+  "reasoning-venn-diagrams": {
+    id: "reasoning-venn-diagrams",
+    chapterName: "Venn Diagrams",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Identification of Venn Diagram", "Analysis of Venn Diagram"],
+    files: [
+      { key: "book", group: "C", root: "reasoning-books", label: "Conquer the Sky AFCAT: Venn Diagram", path: "06. Venn_Diagram\\Venn_Diagram_HW.pdf", note: "AFCAT practice: Conquer the Sky AFCAT (book chapter), Venn Diagram. Every key blind re-derived." },
+    ],
+  },
 };
 
 export function requireChapter(id: string | undefined): Chapter {
