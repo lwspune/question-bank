@@ -43,6 +43,7 @@ import { isPathExam } from "../../../src/lib/path/model";
 import { readChatSettings } from "../../../src/lib/chat/settingsAdmin";
 import { readExamCalendar } from "../../../src/lib/exam/calendarRead";
 import { readExamStrategyUncached } from "../../../src/lib/chat/examStrategyServer";
+import { readPaperEntriesUncached } from "../../../src/lib/chat/paperSearchServer";
 import { loadExamCatalogPayload, shapeExamCatalog } from "../../../src/lib/exam/allExamStats";
 import { isIntlPagePath, LIVE_INTL_EXAMS } from "../../../src/lib/sites/intl";
 
@@ -163,6 +164,8 @@ async function main() {
   );
   // V on intl (2026-11-19): an intl case reads intl's own exams, as the route does on that host.
   const intlCatalog = shapeExamCatalog(new Map(catalogPayload.counts), new Map(catalogPayload.ids), LIVE_INTL_EXAMS, catalogPayload.allPublicTotal);
+  // find_paper's papers (2026-12-07), each site's, read once for the run as the app caches them.
+  const [wwwPapers, intlPapers] = await Promise.all([readPaperEntriesUncached(anon, false), readPaperEntriesUncached(anon, true)]);
 
   function contextFor(c: Case, notesBrief: string | null): VContextOptions {
     let plan: SavedPlan | null = null;
@@ -171,6 +174,7 @@ async function main() {
       loadChapters: async () => chapters,
       loadStrategy: readExamStrategyUncached,
       loadExamCatalog: async () => (siteOf(c) === "intl" ? intlCatalog : catalog),
+      loadPapers: async () => (siteOf(c) === "intl" ? intlPapers : wwwPapers),
       site: siteOf(c),
       page: c.page_path,
       signedIn: c.signed_in,
