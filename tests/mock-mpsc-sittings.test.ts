@@ -1,12 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { ASP_CHAPTERS, ASP_PAPERS, FSP_CHAPTERS, FSP_PAPERS, PAPERS, SSP_CHAPTERS, SSP_CSAT_CHAPTERS, SSP_CSAT_PAPERS, SSP_PAPERS, dataPath } from "../scripts/mpsc/config";
+import { ASP_CHAPTERS, ASP_PAPERS, FSP_CHAPTERS, GBC_C_2017_CHAPTERS, FSP_PAPERS, PAPERS, SSP_CHAPTERS, SSP_CSAT_CHAPTERS, SSP_CSAT_PAPERS, SSP_PAPERS, dataPath } from "../scripts/mpsc/config";
 import { readFileSync } from "node:fs";
 import { KEY_DOUBT_NOTICES } from "../scripts/mpsc/keyDoubtNotices";
-import { CSAT_MOCK_PAPERS, deriveMpscSittings, mpscMockSlug, mpscMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "../scripts/mocks/mpscSittings";
+import { CSAT_MOCK_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, deriveMpscSittings, mpscMockSlug, mpscMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "../scripts/mocks/mpscSittings";
 import {
   MPSC_ASP_200_PAPER,
   MPSC_ASP_PAPER,
   MPSC_FSP_PAPER,
+  MPSC_GBC_LANG_PAPER,
   MPSC_GBC_PAPER,
   MPSC_SSP_CSAT_2021_PAPER,
   MPSC_SSP_CSAT_PAPER,
@@ -33,6 +34,31 @@ describe("MPSC_GBC_PAPER", () => {
     expect([...MPSC_GBC_PAPER.sections[0].subjects].sort()).toEqual(
       ["Current Affairs", "Economics", "General Science", "Geography", "History", "Polity", "Reasoning and Aptitude"].sort()
     );
+  });
+});
+
+describe("MPSC_GBC_LANG_PAPER (2017 Group C booklets with a Marathi and an English section)", () => {
+  it("keeps the printed pattern of the other Group B & C papers", () => {
+    expect(MPSC_GBC_LANG_PAPER.durationSecs).toBe(MPSC_GBC_PAPER.durationSecs);
+    expect(MPSC_GBC_LANG_PAPER.marking).toEqual(MPSC_GBC_PAPER.marking);
+    expect(MPSC_GBC_LANG_PAPER.examSlug).toBe(MPSC_GBC_PAPER.examSlug);
+    expect(MPSC_GBC_LANG_PAPER.sections).toHaveLength(1);
+    expect(MPSC_GBC_LANG_PAPER.sections[0].count).toBe(100);
+    expect(MPSC_GBC_LANG_PAPER.code).not.toBe(MPSC_GBC_PAPER.code);
+  });
+
+  it("spans the language sections too, so their rows are not left out of the paper", () => {
+    expect([...MPSC_GBC_LANG_PAPER.sections[0].subjects].sort()).toEqual(Object.keys(GBC_C_2017_CHAPTERS).sort());
+  });
+
+  it("is used for exactly the papers whose chapter list has the language sections; the rest stay on MPSC_GBC_PAPER", () => {
+    expect(GBC_LANGUAGE_PAPERS.map((p) => p.id).sort()).toEqual(["2017-c-clerk", "2017-c-ta"]);
+    expect(GBC_GS_PAPERS.length + GBC_LANGUAGE_PAPERS.length).toBe(PAPERS.length);
+    expect(GBC_GS_PAPERS.some((p) => p.chapters?.Marathi)).toBe(false);
+  });
+
+  it("titles a post-wise paper by its post", () => {
+    expect(mpscMockTitle(2016, "Group B (PSI) · 12 Mar 2017")).toBe("MPSC Group B (PSI) Prelims 2016 — 12 Mar 2017");
   });
 });
 
@@ -133,7 +159,9 @@ describe("deriveMpscSittings", () => {
     expect(got).toHaveLength(PAPERS.length);
     expect(new Set(got.map((s) => s.slug)).size).toBe(PAPERS.length);
     // Measured: 35 cancelled questions across the 14 official keys, plus 31 key-doubt notices (2026-11-03).
-    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(72); // + 2025-c Q20 and 2026-b Q66 cancelled; 2025-b Q1, Q20, Q87 and 2026-b Q50 notices
+    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(98); // + 2025-c Q20 and 2026-b Q66 cancelled; 2025-b Q1, Q20, Q87 and 2026-b Q50 notices
+    // 2015-2017 papers (2026-12-07): 26 cancelled on their final keys (2015-aso 4, 2015-sti 4, 2016-aso 3,
+    // 2016-sti 7, 2016-psi 5, 2017-c-clerk 1, 2017-c-ta 2).
   });
 });
 
