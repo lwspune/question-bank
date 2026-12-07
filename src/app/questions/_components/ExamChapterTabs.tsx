@@ -6,6 +6,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { chapterChip, type ChipTone } from "@/lib/pyqs/forYou";
 import { useMyPyqProgress } from "@/lib/pyqs/useMyPyqProgress";
 import ChapterResultBar, { ChapterResultLegend } from "@/components/pyqs/ChapterResultBar";
+import { subjectTabOrder } from "@/lib/pyqs/tabOrder";
 
 export type TabChapter = {
   chapterId: string;
@@ -44,6 +45,10 @@ const SHOWN = 12;
  * one cached copy for everyone. With it, one bar per chapter: right · wrong ·
  * seen · not done (2026-12-05; it replaced a marks-share bar that read as
  * "done" at 1/333). Signed out, no bar: the marks line says what matters.
+ *
+ * The chosen subject's chip moves to the front of the row (owner, 2026-12-07),
+ * the rest keep their order. Arrow keys only move focus (Enter or Space picks),
+ * so the row does not reshuffle under the keyboard.
  */
 export default function ExamChapterTabs({
   examSlug,
@@ -62,6 +67,7 @@ export default function ExamChapterTabs({
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const { progress } = useMyPyqProgress(examId, kind);
   const byChapter = new Map((progress ?? []).map((p) => [p.chapterId, p]));
   const storageKey = `qb_pyqs_tab:${examSlug}`;
@@ -75,27 +81,36 @@ export default function ExamChapterTabs({
     }
   }, [storageKey, subjects]);
 
-  function choose(i: number, focus = false) {
+  // The chosen chip is now first: bring the row back to its start so it shows.
+  useEffect(() => {
+    listRef.current?.scrollTo({ left: 0 });
+  }, [active]);
+
+  function choose(i: number) {
     setActive(i);
     try {
       window.localStorage.setItem(storageKey, subjects[i].key);
     } catch {
       /* not remembered, still switched */
     }
-    if (focus) tabRefs.current[i]?.focus();
   }
 
-  function onKey(e: React.KeyboardEvent, i: number) {
-    const last = subjects.length - 1;
+  const order = subjectTabOrder(
+    subjects.map((s) => s.key),
+    active
+  );
+
+  function onKey(e: React.KeyboardEvent, pos: number) {
+    const last = order.length - 1;
     const next =
-      e.key === "ArrowRight" ? (i === last ? 0 : i + 1)
-      : e.key === "ArrowLeft" ? (i === 0 ? last : i - 1)
+      e.key === "ArrowRight" ? (pos === last ? 0 : pos + 1)
+      : e.key === "ArrowLeft" ? (pos === 0 ? last : pos - 1)
       : e.key === "Home" ? 0
       : e.key === "End" ? last
       : null;
     if (next === null) return;
     e.preventDefault();
-    choose(next, true);
+    tabRefs.current[order[next]]?.focus();
   }
 
   const multi = subjects.length > 1;
@@ -103,8 +118,10 @@ export default function ExamChapterTabs({
   return (
     <section aria-label="Chapters">
       {multi && (
-        <div role="tablist" aria-label="Subjects" className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
-          {subjects.map((s, i) => (
+        <div ref={listRef} role="tablist" aria-label="Subjects" className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
+          {order.map((i, pos) => {
+            const s = subjects[i];
+            return (
             <button
               key={s.key}
               ref={(el) => {
@@ -117,14 +134,15 @@ export default function ExamChapterTabs({
               aria-controls={`pyqs-panel-${s.key}`}
               tabIndex={i === active ? 0 : -1}
               onClick={() => choose(i)}
-              onKeyDown={(e) => onKey(e, i)}
+              onKeyDown={(e) => onKey(e, pos)}
               className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 i === active ? "border-brand bg-brand text-brand-foreground" : "bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
               {s.name}
             </button>
-          ))}
+            );
+          })}
         </div>
       )}
 
