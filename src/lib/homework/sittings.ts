@@ -43,6 +43,10 @@ function dateKey(label: string): number {
   // its number; a 2022-2025 day holds both shifts, so it sits at shift 0.
   const jee2021 = /^(\d{4}) Paper (\d{1,2})$/.exec(label);
   if (jee2021) return at(Number(jee2021[1]), 0, Number(jee2021[2]));
+  // MPSC (2026-12-07): the stored note names the post and ends with the day it
+  // was sat ("Group B (STI) · 29 Jan 2017", "GS Paper I · 1 Dec 2024").
+  const mpsc = /· (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(label);
+  if (mpsc && MONTHS.includes(mpsc[2])) return at(Number(mpsc[3]), MONTHS.indexOf(mpsc[2]), Number(mpsc[1]));
   const day = /^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(label);
   if (day && MONTHS.includes(day[2])) return at(Number(day[3]), MONTHS.indexOf(day[2]), Number(day[1]));
   const paper = /^([A-Z][a-z]{2}) (\d{4})$/.exec(label);
@@ -192,6 +196,20 @@ export function neetSittingLabel(year: number, note: string | null): string {
 }
 
 /**
+ * An MPSC paper's label (2026-12-07): the note the ingestion wrote, which already
+ * names the post and the day it was sat ("Group B (STI) · 29 Jan 2017"). MPSC
+ * held up to six Group B and C papers a year, so the year alone would merge
+ * them. Anything without a readable date is an error, never a guess.
+ */
+export function mpscSittingLabel(note: string | null): string {
+  if (!note) throw new Error("no note on an MPSC row");
+  const label = note.trim();
+  const found = /· (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(label);
+  if (!found || !MONTHS.includes(found[2])) throw new Error(`cannot read the MPSC paper in "${note}"`);
+  return label;
+}
+
+/**
  * A row's sitting label for the exam its plan belongs to (2026-11-06): the one
  * dispatch prep.ts and the new-question tool (homework:new) share, so a new
  * paper is labelled exactly as the plan's existing sittings are. A board or
@@ -209,5 +227,6 @@ export function sittingFor(
   if (examName === "SSC CGL Tier II") return sscTier2SittingLabel(r.pyq_note);
   if (examName === "JEE Mains") return jeeSittingLabel(r.pyq_year, r.pyq_note);
   if (examName === "NEET") return neetSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName.startsWith("MPSC")) return mpscSittingLabel(r.pyq_note);
   return String(r.pyq_year);
 }

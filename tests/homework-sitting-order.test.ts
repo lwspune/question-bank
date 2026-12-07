@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cdsSittingLabel, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel } from "@/lib/homework/sittings";
+import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel } from "@/lib/homework/sittings";
 
 describe("compareSittings", () => {
   it("orders MH papers by date, not alphabetically", () => {
@@ -228,5 +228,44 @@ describe("neetSittingLabel", () => {
   it("sorts by year, the retest after its year's paper", () => {
     const got = ["Re-NEET 2026", "NEET 2024", "NEET 2026", "Re-NEET 2024", "NEET 2021"].sort(compareSittings);
     expect(got).toEqual(["NEET 2021", "NEET 2024", "Re-NEET 2024", "NEET 2026", "Re-NEET 2026"]);
+  });
+});
+
+describe("mpscSittingLabel", () => {
+  it("names an MPSC paper by its stored note, which already says the post and the date", () => {
+    expect(mpscSittingLabel("Group B (STI) · 29 Jan 2017")).toBe("Group B (STI) · 29 Jan 2017");
+    expect(mpscSittingLabel(" GS Paper I · 1 Dec 2024 ")).toBe("GS Paper I · 1 Dec 2024");
+    expect(mpscSittingLabel("ASO Mains 2009 · 14 Aug 2010")).toBe("ASO Mains 2009 · 14 Aug 2010");
+  });
+
+  it("refuses a note with no date, never guessing", () => {
+    expect(() => mpscSittingLabel(null)).toThrow(/no note/);
+    expect(() => mpscSittingLabel("Group B 2018")).toThrow(/Group B 2018/);
+    expect(() => mpscSittingLabel("Group B · 31 Foo 2018")).toThrow(/31 Foo 2018/);
+  });
+
+  it("is what sittingFor gives every MPSC exam, so two papers of one year stay two sittings", () => {
+    const r = (note: string) => ({ pyq_year: 2017, pyq_month: null, pyq_note: note });
+    expect(sittingFor("MPSC Group B & C Prelims", r("Group C (Excise SI) · 28 May 2017"))).toBe("Group C (Excise SI) · 28 May 2017");
+    expect(sittingFor("MPSC ASO Mains", r("ASO Mains 2017 · 10 Dec 2017"))).toBe("ASO Mains 2017 · 10 Dec 2017");
+  });
+
+  it("sorts by the date it was sat, not by the post or the exam year", () => {
+    const got = [
+      "Group C (Tax Assistant) · 20 Aug 2017",
+      "Group B (STI) · 29 Jan 2017",
+      "Group C (Clerk-Typist) · 11 Jun 2017",
+      "Group B (PSI) · 12 Mar 2017",
+      "Group C (Excise SI) · 28 May 2017",
+      "Group B · 16 Jul 2017",
+    ].sort(compareSittings);
+    expect(got).toEqual([
+      "Group B (STI) · 29 Jan 2017",
+      "Group B (PSI) · 12 Mar 2017",
+      "Group C (Excise SI) · 28 May 2017",
+      "Group C (Clerk-Typist) · 11 Jun 2017",
+      "Group B · 16 Jul 2017",
+      "Group C (Tax Assistant) · 20 Aug 2017",
+    ]);
   });
 });

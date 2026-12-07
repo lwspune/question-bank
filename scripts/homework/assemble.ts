@@ -24,6 +24,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { addReprints, type AssembledGroup } from "@/lib/homework/reprints";
+import { PLAN_INTRO_MAX, planIntro } from "@/lib/homework/intro";
 import { compareSittings } from "@/lib/homework/sittings";
 
 type Slot = { id: string; rows: string[]; year: string; chapter: string; also?: string[] };
@@ -142,6 +143,9 @@ function main() {
       : examName === "IMAT"
       // One paper a year, set by Italy's university ministry (2026-11-17).
       ? `IMAT ${subjectName} past questions, ${sittings[0]} to ${sittings[sittings.length - 1]}, five a day. Questions the ministry asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
+      : examName.startsWith("MPSC")
+      // MPSC (2026-12-07): each sitting is one paper named by its post and date.
+      ? `${examName} ${subjectName} past questions from ${sittings.length} papers, ${/\d{4}$/.exec(sittings[0])![0]} to ${/\d{4}$/.exec(sittings[sittings.length - 1])![0]}, five a day. Questions MPSC asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
       : examName === "MHT-CET"
       ? `MHT-CET ${subjectName} past questions from ${sittings.length} shifts, ${sittings[0].slice(-7, -3)} to ${sittings[sittings.length - 1].slice(-7, -3)}, five a day. Questions asked again in another shift and the question types that keep coming back come first, ranked together by how often they were asked, then every other question.`
       : isPapers
@@ -160,7 +164,16 @@ function main() {
     questions: slots.map((s) => ({ id: s.id, sitting: s.year, ...(s.rows.length > 1 ? { rows: s.rows } : {}) })),
     groups,
   };
+  // The page shows the summary's first sentence (lib/homework/intro.ts); a long
+  // exam or subject name pushed three MPSC Reasoning plans past it (2026-12-08).
+  // The exam and subject names must match the database, so the fix is to the
+  // written summary itself (they dropped "Prelims"); tests/short-intros fails until then.
   writeFileSync(out, JSON.stringify(plan, null, 1) + "\n");
+  const intro = planIntro(plan.summary);
+  if (intro.length > PLAN_INTRO_MAX) {
+    console.error(`STOP: the page intro is ${intro.length} characters, over ${PLAN_INTRO_MAX}. Shorten the summary's first sentence in ${out} before build-plan:\n  ${intro}`);
+    process.exit(1);
+  }
   const repeats = groups.filter((g) => (g as { tier: string }).tier === "repeat").length;
   console.log(`${files.length} chapter reviews -> ${slots.length} questions, ${repeats} repeat groups, ${groups.length - repeats} type groups -> ${out}`);
 }
