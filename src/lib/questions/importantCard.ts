@@ -31,6 +31,21 @@ export type ImportantRow = {
   marks: string | null;
   /** The question has a figure the card leaves out; the answers page shows it. */
   figure: boolean;
+  /**
+   * An MCQ's options (owner, 2026-12-07: a "which of the following" row read
+   * as unfinished without them). Label and text ONLY: which one is right never
+   * reaches the page. Empty for a written question.
+   */
+  options: { label: string; text: string }[];
+};
+
+type CardQuestion = {
+  id: string;
+  text: string;
+  imageUrl?: string | null;
+  format?: "mcq" | "subjective";
+  /** Board options as loaded; `isCorrect` is read in, never copied out. */
+  options?: readonly { label: string; text: string; isCorrect?: boolean; imageUrl?: string | null }[];
 };
 
 const MAX_ROWS = 10;
@@ -57,7 +72,7 @@ export function cardStem(text: string): string {
 }
 
 export function importantCardRows(
-  slots: readonly { note: string; questions: readonly { id: string; text: string; imageUrl?: string | null }[] }[],
+  slots: readonly { note: string; questions: readonly CardQuestion[] }[],
   marks: Readonly<Record<string, string | undefined>>
 ): ImportantRow[] {
   const rows: ImportantRow[] = [];
@@ -69,7 +84,12 @@ export function importantCardRows(
       stem: cardStem(first.text),
       asked: importantAskedLine(s.note),
       marks: marks[first.id] ?? null,
-      figure: Boolean(first.imageUrl) || new RegExp(STEM_IMAGE.source).test(first.text),
+      figure:
+        Boolean(first.imageUrl) ||
+        new RegExp(STEM_IMAGE.source).test(first.text) ||
+        (first.options ?? []).some((o) => Boolean(o.imageUrl)),
+      options:
+        first.format === "mcq" ? (first.options ?? []).map((o) => ({ label: o.label, text: cardStem(o.text) })) : [],
     });
     if (rows.length === MAX_ROWS) break;
   }

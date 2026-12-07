@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import BlockText from "@/components/math/BlockText";
+import KatexRenderer from "@/components/math/KatexRenderer";
 import { importantCardHeading, type ImportantRow } from "@/lib/questions/importantCard";
 import ImportantCardDetails from "./ImportantCardDetails";
 
@@ -32,6 +33,16 @@ export default function ImportantQuestionsCard({
             <span className="shrink-0 font-serif font-semibold tabular-nums">{r.n}.</span>
             <div className="min-w-0 flex-1">
               <BlockText text={r.stem} className="font-serif text-foreground" />
+              {r.options.length > 0 && (
+                <ol className="mt-1.5 grid gap-x-4 gap-y-1 font-serif text-foreground sm:grid-cols-2">
+                  {r.options.map((o) => (
+                    <li key={o.label} className="flex gap-1.5">
+                      <span className="shrink-0">({o.label})</span>
+                      <KatexRenderer text={o.text} />
+                    </li>
+                  ))}
+                </ol>
+              )}
               {r.figure && (
                 <p className="mt-1 text-xs italic text-orange-900 dark:text-orange-200">
                   Has a figure: see it with the answers.

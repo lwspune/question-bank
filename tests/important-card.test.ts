@@ -73,8 +73,8 @@ describe("importantCardRows", () => {
       { a: "3 marks", b: "1 mark" }
     );
     expect(rows).toEqual([
-      { n: 1, stem: "Stem a", asked: "Asked 2 times · Mar 2017, Jun 2025", marks: "3 marks", figure: false },
-      { n: 2, stem: "Stem b", asked: "This type asked 3 times · Mar 2019, Jul 2024, Jun 2025", marks: "1 mark", figure: false },
+      { n: 1, stem: "Stem a", asked: "Asked 2 times · Mar 2017, Jun 2025", marks: "3 marks", figure: false, options: [] },
+      { n: 2, stem: "Stem b", asked: "This type asked 3 times · Mar 2019, Jul 2024, Jun 2025", marks: "1 mark", figure: false, options: [] },
     ]);
   });
 
@@ -88,6 +88,62 @@ describe("importantCardRows", () => {
       {}
     );
     expect(rows.map((r) => r.figure)).toEqual([true, true, false]);
+  });
+
+  it("an MCQ row carries its options, label and text only: never which one is right (owner, 2026-12-07)", () => {
+    const [row] = importantCardRows(
+      [
+        {
+          note: "Asked 2 times: Feb 2025, Jun 2026",
+          questions: [
+            {
+              id: "m",
+              text: "If A = {1, 2} then which of the following is not true?",
+              format: "mcq" as const,
+              options: [
+                { label: "A", text: "1 is in A", isCorrect: false, imageUrl: null },
+                { label: "B", text: "3 is in A", isCorrect: true, imageUrl: null },
+              ],
+            },
+          ],
+        },
+      ],
+      {}
+    );
+    expect(row.options).toEqual([
+      { label: "A", text: "1 is in A" },
+      { label: "B", text: "3 is in A" },
+    ]);
+    expect(JSON.stringify(row)).not.toMatch(/isCorrect|is_correct/);
+    for (const o of row.options) expect(Object.keys(o).sort()).toEqual(["label", "text"]);
+  });
+
+  it("a written question has no options", () => {
+    const [row] = importantCardRows(
+      [{ note: "Asked 2 times: Mar 2017, Jun 2025", questions: [{ id: "w", text: "Derive.", format: "subjective" as const, options: [] }] }],
+      {}
+    );
+    expect(row.options).toEqual([]);
+  });
+
+  it("an option drawn as a picture counts as a figure the card leaves out", () => {
+    const [row] = importantCardRows(
+      [
+        {
+          note: "Asked 2 times: Mar 2017, Jun 2025",
+          questions: [
+            {
+              id: "p",
+              text: "Which graph is right?",
+              format: "mcq" as const,
+              options: [{ label: "A", text: "", isCorrect: false, imageUrl: "https://x/a.png" }],
+            },
+          ],
+        },
+      ],
+      {}
+    );
+    expect(row.figure).toBe(true);
   });
 
   it("a question with no printed marks has none", () => {

@@ -1,7 +1,10 @@
 # Important questions on the PYQs chapter page (trial: MH HSC 12)
 
-Owner approved the design on 2026-12-07 ("looks good", sample v3). Not built yet. This spec is the plan:
-the building session still writes tests first (TDD) and shows the before/after sheet before merging.
+Owner approved the design on 2026-12-07 ("looks good", sample v3). **Built 2026-12-07** (branch
+`feat/important-questions-card`; switch `IMPORTANT_CARD_EXAMS` in `src/lib/questions/importantCard.ts`). Two
+additions the owner OK'd on the sheet: **multiple-choice rows show their options** (label and text only, never
+which is right), and a row whose figure the card leaves out says "Has a figure: see it with the answers."
+Every HSC chapter with PYQs has a plan chapter, so the no-card path was not seen on a live page.
 
 ## Why
 
