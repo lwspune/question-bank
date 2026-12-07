@@ -46,7 +46,6 @@ import {
 import { mockCta } from "@/lib/notes/keepGoing";
 import { mockCtaCopy, withChapterTest } from "@/lib/mocks/chapterTests";
 import { listChapterTests } from "@/lib/mocks/chapterTestsQuery";
-import { examHomeHref } from "@/lib/exam/examHome";
 import RememberVisit from "@/components/visits/RememberVisit";
 import { canonicalFor } from "@/lib/sites/intl";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
@@ -413,7 +412,7 @@ export default async function ChapterQuestionsPage(props: Params) {
       mineFirst
       wide
       breadcrumbs={[
-        { href: examHomeHref(landing.examSlug), label: landing.examName },
+        { href: pyqsExamHref(landing.examSlug), label: landing.examName },
         { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs" },
         { label: landing.subjectName },
       ]}

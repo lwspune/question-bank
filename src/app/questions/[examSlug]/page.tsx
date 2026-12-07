@@ -15,7 +15,6 @@ import { SlidersHorizontal } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import KnowMore from "@/components/KnowMore";
 import { getExamBySlug, resolveBankHref } from "@/lib/exam/examContext";
-import { examHomeHref } from "@/lib/exam/examHome";
 import { listExamChapters, listExamsWithChapters, MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landing";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
 import { buildExamSubjects, chapterWeightLines, toExamChapterInputs } from "@/lib/pyqs/examChapters";
@@ -135,7 +134,7 @@ export default async function PyqsExamPage(props: Params) {
       mineFirst
       wide
       breadcrumbs={[
-        { href: examHomeHref(examSlug), label: exam.displayName },
+        { href: pyqsExamHref(examSlug), label: exam.displayName },
         { label: practice ? "Questions" : "PYQs" },
       ]}
     >
