@@ -193,6 +193,38 @@ describe("practiceEvents — the rows one batch writes", () => {
   });
 });
 
+describe("practiceEvents — the page rides on the reveal row (pyqs-tab-2, 2026-12-07)", () => {
+  const base = { surface: "bank" as const, userId: USER, now: NOW, priorWrongIds: new Set<string>() };
+
+  it("stamps the page on every reveal, plain or graded", () => {
+    const out = practiceEvents({
+      ...base,
+      page: "pyqs",
+      ids: [uuid(1), uuid(2)],
+      verdicts: new Map([[uuid(2), { chose: "B", correct: true }]]),
+    });
+    expect(out.reveals.map((r) => r.metadata)).toEqual([
+      { surface: "bank", page: "pyqs" },
+      { surface: "bank", page: "pyqs", chose: "B", correct: true },
+    ]);
+  });
+
+  it("leaves the page off when the batch did not say (no guessed value)", () => {
+    const out = practiceEvents({ ...base, page: null, ids: [uuid(1)], verdicts: new Map() });
+    expect(out.reveals[0].metadata).toEqual({ surface: "bank" });
+  });
+
+  it("does not put the page on the drill rows, whose shape the drill reads", () => {
+    const out = practiceEvents({
+      ...base,
+      page: "browse",
+      ids: [uuid(1)],
+      verdicts: new Map([[uuid(1), { chose: "A", correct: false }]]),
+    });
+    expect(out.ladder[0].metadata).toEqual({ surface: "bank", chose: "A" });
+  });
+});
+
 describe("isGradedSurface — where a tapped option is graded (board from 2026-10-04)", () => {
   it("grades the bank, the board reader and the question of the day", () => {
     expect(isGradedSurface("bank")).toBe(true);

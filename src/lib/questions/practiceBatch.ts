@@ -68,6 +68,38 @@ function isPracticeSurface(v: unknown): v is PracticeSurface {
   return typeof v === "string" && (PRACTICE_SURFACES as readonly string[]).includes(v);
 }
 
+/**
+ * WHICH PAGE the answer was given on (experiment pyqs-tab-2, 2026-12-07). The
+ * bank surface covers both the filtered bank (/browse) and the PYQs pages
+ * (/questions/...), and the PYQs tab trial asks which of the two a student's
+ * answers come from. A separate field rather than more surfaces, because every
+ * reader of `surface` (get_pmf_snapshot, the drill, Fix Points) treats the bank
+ * as one product and should go on doing so.
+ *
+ * Closed list for the surface's reason: a free-text page would fragment.
+ * Worked out from the path when the answer is RECORDED, not when the batch is
+ * sent: the queue outlives an in-app navigation, so the page at send time can
+ * be the wrong one.
+ */
+export const PRACTICE_PAGES = ["browse", "pyqs", "other"] as const;
+
+export type PracticePage = (typeof PRACTICE_PAGES)[number];
+
+function underPath(pathname: string, root: string): boolean {
+  return pathname === root || pathname.startsWith(`${root}/`);
+}
+
+/** The page a path belongs to. Pure. */
+export function practicePage(pathname: string): PracticePage {
+  if (underPath(pathname, "/browse")) return "browse";
+  if (underPath(pathname, "/questions")) return "pyqs";
+  return "other";
+}
+
+function isPracticePage(v: unknown): v is PracticePage {
+  return typeof v === "string" && (PRACTICE_PAGES as readonly string[]).includes(v);
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /**
@@ -107,6 +139,9 @@ export type ParsedBatch =
       ok: true;
       ids: string[];
       surface: PracticeSurface;
+      /** Null when the body did not say: a tab opened before the field shipped.
+       *  Never guessed, so a readout can tell "unknown" from a real page. */
+      page: PracticePage | null;
       picks: BatchPicks;
       /** The client will read the reply and can show a milestone (2026-10-04).
        *  A page-hide beacon never asks: nobody would see the message, and the
@@ -138,6 +173,13 @@ export function parsePracticeBatch(raw: unknown): ParsedBatch {
   if (rawSurface !== undefined) {
     if (!isPracticeSurface(rawSurface)) return { ok: false, error: "Unknown surface." };
     surface = rawSurface;
+  }
+
+  const rawPage = (raw as { page?: unknown }).page;
+  let page: PracticePage | null = null;
+  if (rawPage !== undefined) {
+    if (!isPracticePage(rawPage)) return { ok: false, error: "Unknown page." };
+    page = rawPage;
   }
 
   const ids = (raw as { questionIds?: unknown }).questionIds;
@@ -176,5 +218,5 @@ export function parsePracticeBatch(raw: unknown): ParsedBatch {
   }
   // Only a literal true asks: the check costs a totals read per flush.
   const celebrate = (raw as { celebrate?: unknown }).celebrate === true;
-  return { ok: true, ids: out, surface, picks, celebrate };
+  return { ok: true, ids: out, surface, page, picks, celebrate };
 }

@@ -298,6 +298,20 @@ describe.skipIf(!HAS_ENV)("homework plans", () => {
     }
   });
 
+  it("reads the Top 10 link through subject_chapter_top_slug, starting from the chapter's questions (0330)", async () => {
+    // The embed it replaces walked every plan item (14,305 buffers on JEE Maths, 2026-12-07).
+    const ids = { p_exam_id: qs[0].exam_id, p_subject_id: qs[0].subject_id };
+    const rpc = async (chapterId: string) => {
+      const { data, error } = await anon.rpc("subject_chapter_top_slug", { ...ids, p_chapter_id: chapterId });
+      if (error) throw new Error(error.message);
+      return data as string | null;
+    };
+    const viaRead = await getSubjectChapterTopSlug(anon, { examId: ids.p_exam_id, subjectId: ids.p_subject_id, chapterId: qs[0].chapter_id });
+    expect(viaRead).not.toBeNull();
+    expect(await rpc(qs[0].chapter_id)).toBe(viaRead);
+    expect(await rpc(randomUUID())).toBeNull();
+  });
+
   it("logs a top PYQs download with its plan and chapter, and a chapter only on such a row (0154)", async () => {
     await recordExportEvent({
       userId: null,

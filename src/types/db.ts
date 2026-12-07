@@ -7773,6 +7773,10 @@ export type Database = {
         }[]
       }
       start_premium_trial: { Args: { p_feature: string }; Returns: string }
+      subject_chapter_top_slug: {
+        Args: { p_chapter_id: string; p_exam_id: string; p_subject_id: string }
+        Returns: string
+      }
       teacher_chat_allowance: {
         Args: { p_user: string }
         Returns: {
