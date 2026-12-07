@@ -1,4 +1,4 @@
-// Group D (Cadetprep): turn the main session's blind verdicts into pass-1
+// Groups D and E (Cadetprep): turn the main session's blind verdicts into pass-1
 // output, adopting the source's worked solution wherever the blind letter
 // agrees with the key and the solution meets the publishing contract.
 //
@@ -26,7 +26,7 @@ const overrides = loadOverrides(chapter);
 let blocked = false;
 
 for (const file of chapter.files.filter((f) => only.includes(f.key))) {
-  if (file.group !== "D") throw new Error(`${file.key}: adopt is for Group D files`);
+  if (file.group !== "D" && file.group !== "E") throw new Error(`${file.key}: adopt is for Group D and E files`);
   if (!file.subtopic || !chapter.subtopics.includes(file.subtopic)) throw new Error(`${file.key}: subtopic "${file.subtopic}" not in the chapter list`);
   const nn = String(fileIndexOf(chapter, file)).padStart(2, "0");
   const blindPath = join(OUT, chapter.id, `blind-${nn}.json`);

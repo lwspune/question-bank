@@ -9,8 +9,8 @@
 // parts of --size questions so a large book chapter becomes several packets.
 // GIVE THE AGENT scripts/afcat/AGENT_BRIEF.md (PASS 1).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { requireChapter, OUT, DATA } from "./config";
+import { dirname, join } from "node:path";
+import { requireChapter, OUT, DATA, sourcePathOf } from "./config";
 import { loadChapter, filesArg, qid } from "./read";
 import type { AfcatOverride } from "./overrides";
 
@@ -29,7 +29,9 @@ for (const { file, fileIndex, records } of loadChapter(chapter, filesArg())) {
     const ov = overrides[id];
     if (ov?.exclude) return [];
     const opt = (l: "A" | "B" | "C" | "D", i: number) => ov?.options?.[l] ?? r.options[i];
-    return [{ id, stem: ov?.stem ?? r.stem, options: { A: opt("A", 0), B: opt("B", 1), C: opt("C", 2), D: opt("D", 3) } }];
+    // A Group E picture holds the problem AND answer figures: the solver must look at it.
+    const picture = r.image ? join(dirname(sourcePathOf(file)), r.image) : undefined;
+    return [{ id, stem: ov?.stem ?? r.stem, ...(picture ? { picture } : {}), options: { A: opt("A", 0), B: opt("B", 1), C: opt("C", 2), D: opt("D", 3) } }];
   });
   for (let p = 0; p * size < qs.length; p++) {
     const part = qs.slice(p * size, (p + 1) * size);

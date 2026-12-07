@@ -14,12 +14,13 @@
 // include two of equal value ("1/2" beside "26/52"): the commonest defect in the
 // LWS quizzes, 13 of 30 Probability rows and 8 of 50 Ratio rows.
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { buildWorksheetRows, type Flag, type ShufflePlan, type WorksheetQuestion } from "../worksheets/lib";
 import type { ParsedRowPayload } from "../../src/lib/upload/validate";
-import { DATA, SUBJECT_NAME, type Chapter, type FileEntry } from "./config";
+import { contentHash } from "../../src/lib/upload/hash";
+import { DATA, SUBJECT_NAME, sourcePathOf, type Chapter, type FileEntry } from "./config";
 import { loadChapter, qid } from "./read";
-import { equalValueOptions, staleSolutionOverride } from "./lib";
+import { duplicateHashes, equalValueOptions, pictureHashStem, staleSolutionOverride } from "./lib";
 import type { AfcatOverride, Pass1Verdict } from "./overrides";
 
 export type FileRows = { file: FileEntry; rows: ParsedRowPayload[]; flags: Flag[]; excluded: string[] };
@@ -74,11 +75,20 @@ export function buildChapter(chapter: Chapter, opts: { shuffles?: ShufflePlan; o
       });
     }
     const res = buildWorksheetRows(
-      { chapterName: chapter.chapterName, subtopicName: chapter.subtopics[0], fileIndex, subjectName: SUBJECT_NAME },
+      { chapterName: chapter.chapterName, subtopicName: chapter.subtopics[0], fileIndex, subjectName: chapter.subject ?? SUBJECT_NAME },
       questions,
       overrides,
       opts.shuffles ?? {}
     );
+    // A picture question hashes on its picture too (pictureHashStem): its stem
+    // and "Figure (a)" options are shared by the whole set.
+    const pictureOf = new Map(records.filter((r) => r.image).map((r) => [qid(fileIndex, r.n), join(dirname(sourcePathOf(file)), r.image!)]));
+    for (const row of res.rows) {
+      const pic = pictureOf.get(row.questionNumber!);
+      if (!pic) continue;
+      const answer = row.options.find((o) => o.isCorrect)?.label ?? "";
+      row.contentHash = contentHash(pictureHashStem(row.text, readFileSync(pic)), row.options.map((o) => o.text), answer);
+    }
     for (const row of res.rows) {
       if (overrides[row.questionNumber!]?.equalValuesIntended) continue;
       for (const letters of equalValueOptions(row.options.map((o) => o.text))) {
@@ -88,6 +98,9 @@ export function buildChapter(chapter: Chapter, opts: { shuffles?: ShufflePlan; o
     out.push({ file, ...res });
   }
 
+  for (const ids of duplicateHashes(out.flatMap((f) => f.rows.map((r) => ({ questionNumber: r.questionNumber, contentHash: r.contentHash! }))))) {
+    blockers.push(`${ids.join(", ")}: same content_hash, so the commit would keep one and drop the rest`);
+  }
   const stale = Object.keys(overrides).filter((k) => !k.startsWith("_") && !used.has(k));
   if (stale.length && !opts.only) blockers.push(`overrides with no matching question: ${stale.join(", ")}`);
   if (blockers.length) throw new Error(`cannot build ${chapter.id}:\n  ${blockers.join("\n  ")}`);

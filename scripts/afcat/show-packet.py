@@ -15,4 +15,6 @@ for q in qs[start:start + count]:
     if isinstance(opts, list):
         opts = dict(zip("ABCD", opts))
     print(f"[{q['id']}] {q['stem']}")
+    if q.get("picture"):
+        print(f"   picture: {q['picture']}")
     print("   " + " | ".join(f"{k}) {v}" for k, v in opts.items()))
