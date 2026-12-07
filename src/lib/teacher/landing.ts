@@ -15,8 +15,8 @@ import type { FaqEntry } from "@/lib/blog/faq";
 import { formatPrice, type Plan } from "@/lib/billing/plans";
 import { TEACHER_ORIGIN } from "@/lib/sites/teacher";
 
-/** Off until the teacher host resolves. */
-export const TEACHER_SITE_LIVE = false;
+/** On since the launch push (2026-12-06): the teacher host resolves and sign-in works there. */
+export const TEACHER_SITE_LIVE = true;
 
 export const TEACHER_LANDING_PATH = "/question-paper-generator";
 
@@ -57,6 +57,39 @@ export function teacherLandingHubs(live: boolean = TEACHER_SITE_LIVE): [path: st
 export function teacherLandingSitemap(buildDate: Date, live: boolean = TEACHER_SITE_LIVE): MetadataRoute.Sitemap {
   if (!live) return [];
   return [{ url: `${SITE_URL}${TEACHER_LANDING_PATH}`, lastModified: buildDate, changeFrequency: "monthly", priority: 0.7 }];
+}
+
+/**
+ * The teacher host's own robots.txt: closed until live, then open except the private pages, the
+ * API and /browse's filter space (`/browse?`, a plain prefix as on intl: not every crawler reads `*`).
+ */
+export function teacherHostRobots(live: boolean = TEACHER_SITE_LIVE): string {
+  if (!live) return "User-agent: *\nDisallow: /\n";
+  const closed = ["/api/", "/account", "/papers", "/settings", "/welcome", "/browse?"];
+  return [
+    "User-agent: *",
+    "Allow: /",
+    ...closed.map((p) => `Disallow: ${p}`),
+    "",
+    `Sitemap: ${TEACHER_ORIGIN}/sitemap.xml`,
+    "",
+  ].join("\n");
+}
+
+/** The teacher host's sitemap: its home, and once live its pricing page (the builder stays noindex). */
+export function teacherHostSitemapXml(live: boolean = TEACHER_SITE_LIVE): string {
+  const paths = live ? ["/", "/pricing"] : ["/"];
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    paths.map((p) => `  <url><loc>${TEACHER_ORIGIN}${p}</loc></url>\n`).join("") +
+    "</urlset>\n"
+  );
+}
+
+/** Metadata for the teacher host's home and pricing pages: noindex until live. */
+export function teacherIndexing(live: boolean = TEACHER_SITE_LIVE): { robots?: { index: false; follow: false } } {
+  return live ? {} : { robots: { index: false, follow: false } };
 }
 
 /** "₹1,999 for a year", or null while no Teacher Plan is on sale. */
