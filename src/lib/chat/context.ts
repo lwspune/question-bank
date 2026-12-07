@@ -56,6 +56,7 @@ import type { ExamSlug } from "@/lib/exam/examContext";
 import { conceptTool } from "./conceptSearch";
 import type { ConceptSources } from "./conceptSearchServer";
 import { chapterOverviewTool, type ChapterOverviewDeps } from "./chapterOverview";
+import { topQuestionsTool, type TopQuestionsDeps } from "./topQuestions";
 import type { VLesson } from "./lesson";
 import { notesPageOf } from "./notesItem";
 import { languageTool, type VLanguage } from "./language";
@@ -137,6 +138,8 @@ export async function loadVContext(
     onLesson?: ((lesson: VLesson) => void) | null;
     /** chapter_overview's Learn lessons where Learn teaches the chapter (lib/chat/learnServer.ts), 2026-11-22. */
     loadLearn?: ChapterOverviewDeps["loadLearn"];
+    /** top_questions' read and its card (lib/chat/topQuestionsServer.ts), 2026-12-07. Absent: the tool finds no list. */
+    topQuestions?: Pick<TopQuestionsDeps, "loadTop" | "onTop"> | null;
     /** The signed-in student's recent questions and saves (lib/chat/myQuestions.ts); absent when signed out. */
     myQuestions?: Omit<MyQuestionDeps, "signedIn"> | null;
     /** The language the student saved for every reply (student_profiles.v_language, 0232). */
@@ -317,6 +320,14 @@ export async function loadVContext(
         onLesson: opts.onLesson ?? null,
         // Learn first wherever it teaches the chapter (owner, 2026-11-22).
         loadLearn: opts.loadLearn ?? null,
+      }),
+      // 2026-12-07: "imp questions of electrochemistry" shows the chapter's Top 10 as a card, under the same switch.
+      topQuestionsTool({
+        loadChapters,
+        page: pageInfo,
+        onPaths: addPaths,
+        loadTop: opts.topQuestions?.loadTop ?? (async () => null),
+        onTop: opts.topQuestions?.onTop ?? (() => {}),
       })
     );
   }

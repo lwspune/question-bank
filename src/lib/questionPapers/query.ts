@@ -12,6 +12,7 @@ import { BOARD_QUESTION_COLUMNS, mapBoardQuestion, type BoardQuestion, type RawB
 import { assemblePaper, type PaperItemRow, type PaperListing, type PaperViewItem } from "./listing";
 import { listWithFreshOnMiss } from "./freshOnMiss";
 import type { PaperLangRow } from "./paperLanguages";
+import { isAltLangCode } from "@/lib/i18n/bilingual";
 
 const PAPER_COLUMNS =
   "id, exam_id, subject_id, slug, group_slug, set_number, year, sitting, paper_code, title, total_marks, duration_minutes, exams(name), subjects(name)";
@@ -116,7 +117,7 @@ export async function listPaperLanguages(client: SupabaseClient): Promise<PaperL
     if (error) throw new Error(`board paper languages: ${error.message}`);
     const rows = (data ?? []) as { exam_id: string; subject_id: string; group_slug: string; lang: string }[];
     for (const r of rows) {
-      if (r.lang === "hi" || r.lang === "mr") {
+      if (isAltLangCode(r.lang)) {
         out.push({ examId: r.exam_id, subjectId: r.subject_id, groupSlug: r.group_slug, lang: r.lang });
       }
     }

@@ -16,7 +16,10 @@ import { topPyqsTitle } from "./topPyqs";
 import { loadBoardQuestions } from "@/lib/questionPapers/query";
 
 export type ChapterTopPyqs = {
+  planId: string;
   planSlug: string;
+  /** The plan's own title ("HSC 12 Chemistry"), for V's card (2026-12-07). */
+  planTitle: string;
   chapterId: string;
   /** "Top 10 PYQs: <chapter> (<plan>)", the download's title too. */
   title: string;
@@ -68,7 +71,9 @@ async function toChapterTop(
     return null;
   }
   return {
+    planId: top.planId,
     planSlug: top.planSlug,
+    planTitle: top.planTitle,
     chapterId,
     title: topPyqsTitle(view.slots.length, top.chapterName, top.planTitle),
     slots: view.slots,

@@ -113,13 +113,15 @@ describe("V's facts follow the exam registry", () => {
     }
   });
 
-  it("names Marathi or Hindi exactly where the site prints a second language", () => {
+  it("names Marathi, Hindi or Malayalam exactly where the site prints a second language", () => {
+    const NAME = { mr: "Marathi", hi: "Hindi", ml: "Malayalam" } as const;
     for (const e of EXAM_REGISTRY) {
       if (e.noPublicContent) continue;
       const line = facts.find((f) => f.startsWith(`${e.displayName}:`))!;
       const lang = examFactFromEntry(e, null).secondLang;
       expect(Boolean(lang), e.slug).toBe(e.bilingual === true);
-      if (lang) expect(line, e.slug).toContain(`English and ${lang === "hi" ? "Hindi" : "Marathi"}`);
+      expect(examFactFromEntry({ ...e, bilingual: true, secondLang: "ml" } as typeof e, null).secondLang).toBe("ml");
+      if (lang) expect(line, e.slug).toContain(`English and ${NAME[lang]}`);
       else expect(line, e.slug).not.toMatch(/questions in English and/);
     }
   });

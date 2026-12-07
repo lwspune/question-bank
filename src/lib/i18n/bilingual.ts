@@ -20,10 +20,13 @@
  * carries at most ONE second language, so the switch's middle button means
  * "the other print": a stored "mr" picks the Hindi on an SSC page and a stored
  * "hi" picks the Marathi on an MPSC page, and one stored choice serves both.
+ *
+ * MALAYALAM (DHSE Kerala Plus Two, 2026-12-07) is stored the same way, lang
+ * 'ml' (migration 0328), and opens in both like Marathi.
  */
 
 /** A second language a question can be printed in. */
-export type AltLang = "mr" | "hi";
+export type AltLang = "mr" | "hi" | "ml";
 export type QuestionLang = "en" | AltLang | "both";
 export type PrintedLang = "en" | AltLang;
 type Label = "A" | "B" | "C" | "D" | "E";
@@ -44,7 +47,7 @@ export type Bilingual = {
   translations?: Partial<Record<AltLang, Translation>>;
 };
 
-const ALT_LANGS: readonly AltLang[] = ["mr", "hi"];
+const ALT_LANGS: readonly AltLang[] = ["mr", "hi", "ml"];
 
 /**
  * The choice before a reader has made one. Marathi readers are the MPSC and MH
@@ -69,6 +72,7 @@ export function switchLangs(alt: AltLang): QuestionLang[] {
 const ALT_LABELS: Record<AltLang, { name: string; english: string; both: string; heading: string }> = {
   mr: { name: "मराठी", english: "Marathi", both: "Both / दोन्ही", heading: "प्रश्नाची भाषा" },
   hi: { name: "हिन्दी", english: "Hindi", both: "Both / दोनों", heading: "प्रश्न की भाषा" },
+  ml: { name: "മലയാളം", english: "Malayalam", both: "Both / രണ്ടും", heading: "ചോദ്യത്തിന്റെ ഭാഷ" },
 };
 
 export function langLabel(lang: QuestionLang, alt: AltLang): string {
@@ -94,11 +98,17 @@ export function isLangChecked(button: QuestionLang, pref: QuestionLang, alt: Alt
 }
 
 function isAltLang(lang: QuestionLang): lang is AltLang {
-  return lang === "mr" || lang === "hi";
+  return (ALT_LANGS as readonly string[]).includes(lang);
+}
+
+/** A database `lang` value (question_translations.lang) as a second language, or false. */
+export function isAltLangCode(raw: string): raw is AltLang {
+  return (ALT_LANGS as readonly string[]).includes(raw);
 }
 
 export function parseLangPref(raw: string | null | undefined): QuestionLang | null {
-  return raw === "en" || raw === "mr" || raw === "hi" || raw === "both" ? raw : null;
+  if (raw === "en" || raw === "both") return raw;
+  return raw && (ALT_LANGS as readonly string[]).includes(raw) ? (raw as AltLang) : null;
 }
 
 const DEVANAGARI = /[ऀ-ॿ]/g;
@@ -233,6 +243,7 @@ export function translationsFromRows(
 const CANCELLED_LINES: Record<AltLang, string> = {
   mr: "हा प्रश्न आयोगाने अंतिम उत्तरतालिकेत रद्द केला आहे; कोणताही पर्याय बरोबर नाही.",
   hi: "यह प्रश्न आयोग ने अंतिम उत्तर कुंजी में रद्द कर दिया है; कोई भी विकल्प सही नहीं है।",
+  ml: "ഈ ചോദ്യം ഉത്തരസൂചികയിൽ റദ്ദാക്കിയിരിക്കുന്നു; ഒരു ഓപ്ഷനും ശരിയല്ല.",
 };
 
 /**

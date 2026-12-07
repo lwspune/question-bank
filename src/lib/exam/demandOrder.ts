@@ -55,6 +55,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "rajasthan-12", // added 2026-12-06 (BSER Senior Secondary; a one-class board), no demand data yet
   "tamil-nadu-12", // added 2026-12-06 (DGE Higher Secondary; a one-class board), no demand data yet
   "telangana-12", // added 2026-12-06 (TGBIE Intermediate; a one-class board), no demand data yet
+  "kerala-12", // added 2026-12-07 (DHSE Plus Two; a one-class board), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {

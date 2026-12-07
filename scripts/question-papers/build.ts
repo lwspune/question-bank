@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · mp-12 · rajasthan-12 · tamil-nadu-12 · telangana-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · mp-12 · rajasthan-12 · tamil-nadu-12 · telangana-12 · kerala-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -34,6 +34,8 @@
  *   - Telangana Board Class 12 (scripts/ts-12/data): through tsManifest
  *     (Sections A-C, all of A, "answer any N" in B and C; two papers each in
  *     Mathematics and Biology).
+ *   - Kerala Plus Two (scripts/dhse-12/data): through klManifest ("answer
+ *     any N" blocks; Biology prints Botany and Zoology blocks in one paper).
  *
  * A paper is REFUSED, never written short: marks that do not reach the printed
  * maximum, a question outside its pattern, or a question that is not a PUBLIC
@@ -79,6 +81,8 @@ import { SUBJECTS as TN_SUBJECTS } from "../tn-12/config";
 import { tnManifest, type TnPaper } from "../tn-12/lib";
 import { KINDS as TS_KINDS } from "../ts-12/config";
 import { tsManifest, type TsPaper } from "../ts-12/lib";
+import { SUBJECTS as KL_SUBJECTS } from "../dhse-12/config";
+import { klManifest, type KlPaper } from "../dhse-12/lib";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
 const UP_DIR = join(process.cwd(), "scripts/up-board/data");
@@ -89,6 +93,7 @@ const MP_DIR = join(__dirname, "..", "mpbse-12", "data");
 const RJ_DIR = join(__dirname, "..", "rbse-12", "data");
 const TN_DIR = join(__dirname, "..", "tn-12", "data");
 const TS_DIR = join(__dirname, "..", "ts-12", "data");
+const KL_DIR = join(__dirname, "..", "dhse-12", "data");
 /** CBSE's paper-code prefix → the exam and the bank's subject name (scripts/cbse-12-pyq/config.ts). */
 const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: string }> = {
   "55": { exam: "cbse-12", subject: "Physics" },
@@ -112,6 +117,7 @@ const EXAMS: Record<string, string> = {
   "rajasthan-12": "Rajasthan Board Class 12",
   "tamil-nadu-12": "Tamil Nadu Board Class 12",
   "telangana-12": "Telangana Board Class 12",
+  "kerala-12": "Kerala Plus Two",
 };
 
 const args = process.argv.slice(2);
@@ -440,6 +446,19 @@ function tsSources(): Candidate[] {
   return out;
 }
 
+/** Kerala Plus Two papers (scripts/dhse-12): the lane's own klManifest. */
+function klSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(KL_DIR).filter((f) => /^\d{4}-\d{3}\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(KL_DIR, file), "utf8")) as KlPaper;
+    const subject = KL_SUBJECTS[paper.subject];
+    const r = klManifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "kerala-12", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
 async function idsByHash(admin: SupabaseClient, examId: string, hashes: string[]): Promise<Map<string, { id: string; subjectId: string }>> {
   const out = new Map<string, { id: string; subjectId: string }>();
   // "row:<id>" is a reviewed resolve (see resolvedRows): look the row up by id,
@@ -486,6 +505,7 @@ async function main() {
     ...(wanted("rajasthan-12") ? rjSources() : []),
     ...(wanted("tamil-nadu-12") ? tnSources() : []),
     ...(wanted("telangana-12") ? tsSources() : []),
+    ...(wanted("kerala-12") ? klSources() : []),
   ].filter((c) => !ONLY || c.manifest.slug === ONLY || c.manifest.groupSlug === ONLY);
 
   const built: Built[] = [];

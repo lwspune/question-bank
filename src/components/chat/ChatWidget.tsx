@@ -86,6 +86,7 @@ import VChapterMapCard from "./VChapterMapCard";
 import VPassOffer from "./VPassOffer";
 import VHourlyOffer from "./VHourlyOffer";
 import { parseVPassOffer, type VPassOffer as PassOffer } from "@/lib/chat/passOffer";
+import { parseTopCard, type VTopCard } from "@/lib/chat/topQuestions";
 import { parseHourlyLimit, type HourlyLimitReply } from "@/lib/chat/hourlyLimit";
 import { liftDailyLimit } from "@/components/reveal/useRevealMeter";
 import VProgressCard from "./VProgressCard";
@@ -133,6 +134,10 @@ const VAnimatedSolution = dynamic(() => import("@/components/visuals/AnimatedSol
 const VLearnQuestionCard = dynamic(() => import("./VLearnQuestionCard"), {
   loading: () => <div className="ml-9 mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />,
 });
+// A chapter's Top 10 (2026-12-07): loaded only when one shows, since it brings the board question card and KaTeX.
+const VTopQuestionsCard = dynamic(() => import("./VTopQuestionsCard"), {
+  loading: () => <div className="mt-2 h-40 w-[calc(100%/0.9)] animate-pulse rounded-xl border bg-muted/40" aria-hidden />,
+});
 // A Learn lesson played full screen (2026-11-22): loaded on the first lesson tapped on V's map.
 const LearnLessonOverlay = dynamic(() => import("@/components/learn/LearnLessonOverlay"), { ssr: false });
 // A notes part read in a panel over V (2026-11-27): the stuck offer's panel, loaded on the tap.
@@ -163,6 +168,8 @@ type ChatTurn = HistoryTurn & {
    * (Go on, Explain more simply, Open the notes) under the latest reply, in place of V's own.
    */
   lesson?: VLesson;
+  /** A chapter's Top 10, one question at a time (2026-12-07, lib/chat/topQuestions.ts). Kept, so it is there on reopening. */
+  top?: VTopCard;
   /** A Learn lesson's check question to try (2026-11-22): its lesson and the lesson's number. */
   learnTry?: { chapter: string; concept: string; n: number };
   /** The week plan under V's reply (2026-10-19): it made or read the student's plan. */
@@ -1207,6 +1214,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         passOffer?: unknown;
         /** chapter_overview ran: the lesson's map card, question to try and buttons (2026-11-21). */
         lesson?: unknown;
+        /** top_questions ran: the chapter's Top 10 card (2026-12-07). */
+        topQuestions?: unknown;
         /** Abuse after the calm line (lib/chat/abuse.ts): V says nothing. */
         silent?: boolean;
         /** V's hourly limit (2026-11-07, 0226): the wait line, and Premium for a free student. */
@@ -1248,6 +1257,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       }
       // A Learn lesson's own check question, when no other card took the slot (2026-11-22).
       const learnTry = !card && lesson?.tryLearn ? { ...lesson.tryLearn, n: lesson.current } : undefined;
+      const top = parseTopCard(data.topQuestions);
       const plan = data.planShown === true ? true : undefined;
       // V's plan tools answered from the board plan: its card is the pinned row.
       if (data.pathShown === true) pinPlan();
@@ -1271,6 +1281,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               offer,
               ...(lesson ? { lesson } : {}),
               ...(learnTry ? { learnTry } : {}),
+              ...(top ? { top } : {}),
               reveal: true,
               explained: data.explained === true,
               understood: null,
@@ -1281,7 +1292,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.stepQuestionId === "string" ? { stepQuestionId: data.stepQuestionId } : {}),
               ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
             }
-          : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), reveal: true }
+          : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), ...(top ? { top } : {}), reveal: true }
       );
     } catch {
       const errorText = "V is unavailable right now. Please try again.";
@@ -1665,6 +1676,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       />
                     </div>
                   )}
+                  {t.top && !t.reveal && <VTopQuestionsCard chapterId={t.top.chapterId} />}
                   {t.learnTry && !t.reveal && <VLearnQuestionCard chapter={t.learnTry.chapter} concept={t.learnTry.concept} lessonN={t.learnTry.n} />}
                   {lessonHere && (
                     // The full chat width, past the turn's 90% bubble cap (2026-11-22): "Go on: lesson 4" and

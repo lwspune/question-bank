@@ -304,6 +304,17 @@ export const FUNNEL_EVENTS = [
    */
   "question_lang_switch",
   /**
+   * V's Top 10 card (2026-12-07, lib/chat/topQuestions.ts): shown under a reply
+   * (once per card per page view), then the student's moves through it. Props:
+   * exam (exams.name), n (the question number tapped from, 1-based). Answers
+   * opened in the card are `question_practiced` rows like the Top 10 page's;
+   * these say how far students go: shown -> next -> finish, and see all.
+   */
+  "v_top_shown",
+  "v_top_next_click",
+  "v_top_see_all_click",
+  "v_top_finish_click",
+  /**
    * A reader opened the folded Top 10 important questions card on a PYQs
    * chapter page (2026-12-07, IMPORTANT_QUESTIONS_SPEC.md; trial MH HSC 12);
    * props: exam, subject (the page's path names the chapter: two props is the

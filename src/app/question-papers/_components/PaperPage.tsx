@@ -103,16 +103,13 @@ export function paperMetadata(data: LoadedPaper | null, params: PaperParams, lan
   const hoursN = first.durationMinutes ? first.durationMinutes / 60 : null;
   const languages = pair ? hreflangAlternates(base, pair) : undefined;
 
-  if (lang === "mr" || lang === "hi") {
+  if (lang && lang !== "en") {
     const copy = paperPageCopy(lang);
     return {
       title: `${name} ${copy.withAnswers}`,
       description:
-        lang === "mr"
-          ? `${name}${setsNote}. ${copy.maxMarks} ${first.totalMarks}${hoursN ? `, ${copy.time(hoursN)}` : ""}. ` +
-            "प्रत्येक प्रश्न छापल्याप्रमाणे, गुण आणि आदर्श उत्तरासह."
-          : `${name}${setsNote}. ${copy.maxMarks} ${first.totalMarks}${hoursN ? `, ${copy.time(hoursN)}` : ""}. ` +
-            "हर प्रश्न जैसा छपा है, अंक और आदर्श उत्तर के साथ।",
+        `${name}${setsNote}. ${copy.maxMarks} ${first.totalMarks}${hoursN ? `, ${copy.time(hoursN)}` : ""}. ` +
+        copy.asPrinted,
       alternates: { canonical: paperLangPath(base, lang), languages },
     };
   }
@@ -136,7 +133,7 @@ export function paperMetadata(data: LoadedPaper | null, params: PaperParams, lan
   };
 }
 
-const LANG_NAMES: Record<PrintedLang, string> = { en: "English", hi: "हिन्दी", mr: "मराठी" };
+const LANG_NAMES: Record<PrintedLang, string> = { en: "English", hi: "हिन्दी", mr: "मराठी", ml: "മലയാളം" };
 
 export function PaperPageView({
   data,

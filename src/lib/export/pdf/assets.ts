@@ -6,7 +6,7 @@
  * is the site's question font; it lacks 46 of the 147 non-ASCII characters the
  * bank uses (measured 2026-10-05), so Noto Sans Math and DejaVu Sans follow it
  * in the stack, and that covers all but one emoji (see richHtml). Noto Serif
- * Devanagari is for MPSC's Marathi.
+ * Devanagari is for MPSC's Marathi, Noto Serif Malayalam for Kerala's Malayalam.
  *
  * Linked from disk rather than pasted into the page as base64, so a page
  * stays small and Chromium loads only the faces a paper uses. On Vercel these
@@ -22,13 +22,17 @@ export const KATEX_CSS = join(process.cwd(), "node_modules", "katex", "dist", "k
 const url = (file: string) => pathToFileURL(join(PDF_FONT_DIR, file)).href;
 
 function face(family: string, file: string, extra = ""): string {
-  return `@font-face{font-family:"${family}";src:url("${url(file)}") format("woff2");font-display:block;${extra}}`;
+  const format = file.endsWith(".ttf") ? "truetype" : "woff2";
+  return `@font-face{font-family:"${family}";src:url("${url(file)}") format("${format}");font-display:block;${extra}}`;
 }
 
 // Fixed weights, cut from the variable fonts (opsz 11 for Source Serif): a
 // variable font is embedded in the PDF as a Type 3 font, which some viewers
 // draw blurred, and the cut files are a fifth of the size.
 const DEVANAGARI_RANGE = "unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF;";
+// Malayalam (DHSE Kerala Plus Two, 2026-12-07): the Noto project's static TTFs,
+// which Chromium reads as they are (no woff2 cut was at hand).
+const MALAYALAM_RANGE = "unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC;";
 
 export function pdfHead(): string {
   const faces = [
@@ -39,6 +43,8 @@ export function pdfHead(): string {
     face("PV Serif", "SourceSerif4-BoldItalic.woff2", "font-weight:700;font-style:italic;"),
     face("PV Devanagari", "NotoSerifDevanagari-Regular.woff2", `font-weight:400;${DEVANAGARI_RANGE}`),
     face("PV Devanagari", "NotoSerifDevanagari-Bold.woff2", `font-weight:700;${DEVANAGARI_RANGE}`),
+    face("PV Malayalam", "NotoSerifMalayalam-Regular.ttf", `font-weight:400;${MALAYALAM_RANGE}`),
+    face("PV Malayalam", "NotoSerifMalayalam-Bold.ttf", `font-weight:700;${MALAYALAM_RANGE}`),
     face("PV Math", "NotoSansMath.woff2"),
     face("PV Sans", "DejaVuSans.woff2"),
   ].join("");

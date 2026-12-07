@@ -51,7 +51,7 @@ export type ChatExamFact = {
   /** Exam is ingested-but-private: must never be surfaced or recommended. */
   noPublicContent: boolean;
   /** The second language its questions are printed in, beside English (a `bilingual` exam). */
-  secondLang?: "mr" | "hi";
+  secondLang?: "mr" | "hi" | "ml";
   /** Needs no pass (`passScope: "free"`). Said only on intl, where it decides whether a pass is offered. */
   free?: boolean;
 };
@@ -59,7 +59,7 @@ export type ChatExamFact = {
 /** Which site V is answering on (2026-11-19): www, or intl.pyqvault.com. */
 export type ChatSite = "pyqvault" | "intl";
 
-const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi" };
+const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi", ml: "Malayalam" };
 
 /**
  * One registry entry as V's fact. A `bilingual` exam prints Marathi unless it
@@ -69,7 +69,7 @@ const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr:
  */
 export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> | null): ChatExamFact {
   const declared = "secondLang" in e ? (e as { secondLang?: unknown }).secondLang : undefined;
-  const secondLang = e.bilingual ? (declared === "hi" ? "hi" : "mr") : undefined;
+  const secondLang = e.bilingual ? (declared === "hi" || declared === "ml" ? declared : "mr") : undefined;
   return {
     slug: e.slug,
     displayName: e.displayName,
@@ -242,7 +242,7 @@ export const NAV_FACTS: readonly string[] = [
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
   "/notes: teaching notes per chapter, free to read.",
   "/guide: exam strategy guides (which chapters to prioritise, how to spend your time).",
-  "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper).",
+  "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   learnLine(),
   "/formula: an index of formula sheets, one per notes chapter (formulas, reference tables and common traps), free to read. It is an index only: when a student asks for one chapter's formulas, answer as you would any question about that chapter and link the chapter, with /formula as an extra.",
   "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free.",
@@ -416,7 +416,6 @@ function siteText(facts: ChatFacts) {
     tests: intl
       ? "4. When they want a test, a mock or a quiz, link their exam's timed mock tests page, given with each exam below."
       : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. For a whole past paper, point to /mock.`,
-    boardTop10: intl ? "" : "; for board exams also point to each chapter's Top 10 PYQs on /board",
     payBy,
     team: intl ? "/contact" : "/about",
     // 2026-11-27: V called a Practice Pass holder's ₹300 upgrade price a payment outside the site.
@@ -547,7 +546,7 @@ ${t.chapterNumbers}
 3d. When they ask for notes for an exam or subject, link its notes page from NOTES below. If their exam has no notes there yet, say so and link its chapter pages instead.
 ${t.notHere}
 ${t.tests}
-5. Nobody knows the questions of a future paper (2027 or any upcoming exam). Say so kindly, then call exam_strategy and name the chapters it says were asked in every one of the recent years, with the biggest shares${t.boardTop10}.
+5. Nobody knows the questions of a future paper (2027 or any upcoming exam). Say so kindly. When they named a chapter, call top_questions for it straight away (it finds the subject itself, so do not ask for one) and say these are past questions, not a prediction. Otherwise call exam_strategy and name the chapters it says were asked in every one of the recent years, with the biggest shares.
 5a. Strategy (which chapters matter most, weightage, what to focus on, little time left): call exam_strategy with the exam, and the subject if they named one. Quote only the percentages it returns and say they are shares of the past papers in our bank. Name the top two or three chapters, link their pages, and link the subject's guide from STRATEGY GUIDES when it gives one. If it asks which subject or which exam, ask the student. Never say you have no weightage data.
 6. Price, fees, cost, how to buy, buying: give each pass's price and length from PASSES ON SALE in one short sentence (a few words on what sets them apart), then the steps: open /pricing, sign in (or create a free account first), tap Buy on the pass they want, and pay by ${t.payBy}. Do not list what is free unless they ask. If you are not sure they mean our pass, still give the prices and the steps, then ask.
 6b. Free or not, what is free, what a free account gets: say what is free from FREE ACCOUNT, then that the cheapest pass in PASSES ON SALE removes the limits (name it and its price), and link /pricing.
