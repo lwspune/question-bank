@@ -50,7 +50,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "gate-cs", // added 2026-11-23 (GATE CS Wave 1), no demand data yet; the "GATE" family key once a second branch joins
   "CTET", // added 2026-11-29 (Paper I and Paper II), no demand data yet
   "karnataka-12", // added 2026-12-04 (II PUC; a one-class board shows as an exam card, not a family), no demand data yet
-  "bihar-12", // added 2026-12-06 (BSEB Intermediate; a one-class board, as karnataka-12), no demand data yet
+  "Bihar Board", // "bihar-12" from 2026-12-06; a family since Class 10 joined (2026-12-07), no demand data yet
   "mp-12", // added 2026-12-06 (MPBSE Higher Secondary; a one-class board), no demand data yet
   "rajasthan-12", // added 2026-12-06 (BSER Senior Secondary; a one-class board), no demand data yet
   "tamil-nadu-12", // added 2026-12-06 (DGE Higher Secondary; a one-class board), no demand data yet

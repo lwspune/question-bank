@@ -160,6 +160,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The paper prints no sections: Q1-Q5 are objective parts (MCQ, fill in, true/false, match, one word), each a row (`Q1i`, printed "1(i)"); Q6 onward each offer an OR (`Q6OR`, `alternativeTo`). (2) MPBSE prints a new paper code each year, so a paper id is `<year>-<code>-<set>`; 2023 and 2024 codes carry a letter (U618, I0768), and the slug must be lowercased whole. (3) 2023 Physics, Chemistry and Biology print seven MCQs, not six (`mcq` in `PAPERS`). (4) Misprints are kept as printed with a **Note:** opening the solution (2025 Maths Q4(vii), 2025 Biology Q2(ii)).
 
+## Bihar Board Class 10 (`bihar-10`, PUBLIC 2026-12-07)
+
+**Source.** BSEB's Matric papers, scans of the board's print hosted by selfstudys.com, one set per paper, 2024-2026 (February): Mathematics, Science and Social Science (the whole paper, under CBSE 10's single Social Science subject). Every 2023 copy found was retyped and rejected. Each question prints Hindi then English; English only (owner). The first Class 10 state board. Runbook: `scripts/bseb-matric/README.md`.
+
+**Outcome.** 1,078 rows PUBLIC, 9 papers on /question-papers (780 MCQ, 300 written; 2 rows repeat an earlier paper's question and share its row), no figures. No key is open, so every MCQ is solved here; a reader's pen ticks are a second reading only: 69 of 224 disagreed and our answer stood every time. 10 questions defective as printed are grace with a note (7 of them Social Science).
+
+**Traps.** (1) Numbering restarts in Section B, so refs carry the section (A1, B1). (2) BSEB still examines old-NCERT chapters (Constructions, Euclid's lemma, Periodic Classification, Sources of Energy, the old History and Politics chapters) and its own Geography of Bihar: `EXTRA_CHAPTERS`. (3) The 2024 scans stop one page early; the missing page is the blank last page.
+
 ## Bihar Board Class 12 PCMB (`bihar-12`, PUBLIC 2026-12-06)
 
 **Source.** BSEB posts no past papers: scans of the board's print hosted by selfstudys.com, one set per paper, 2025 and 2026 (February), Physics, Chemistry, Mathematics, Biology. Each question prints Hindi then English; English only (owner). Runbook: `scripts/bseb-inter/README.md`.
