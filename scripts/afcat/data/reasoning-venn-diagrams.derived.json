@@ -1,0 +1,672 @@
+[
+  {
+    "id": "01-101",
+    "derived": "A",
+    "value": "three concentric circles: day inside week inside year",
+    "confidence": "high",
+    "note": "day in week in year",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A day is part of a week, and a week is part of a year. So the three classes are nested one inside another. The relationship is shown by three concentric circles, figure (a)."
+  },
+  {
+    "id": "01-102",
+    "derived": "D",
+    "value": "cows circle inside mammals circle, crows a separate circle",
+    "confidence": "high",
+    "note": "cows in mammals; crows are birds",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "All cows are mammals, so the cows circle lies inside the mammals circle. Crows are birds, not mammals, so they form a separate circle. This is one circle inside another with a third apart, figure (d)."
+  },
+  {
+    "id": "01-103",
+    "derived": "B",
+    "value": "two separate circles (bedroom, bathroom) inside a larger circle (house)",
+    "confidence": "high",
+    "note": "two distinct parts of a house",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A bedroom and a bathroom are both parts of a house, but a bedroom is not a bathroom. So two separate circles lie inside the house circle. This is figure (b)."
+  },
+  {
+    "id": "01-104",
+    "derived": "D",
+    "value": "iron circle inside metal circle, chlorine a separate circle",
+    "confidence": "high",
+    "note": "chlorine is a non-metal",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Iron is a metal, so the iron circle lies inside the metal circle. Chlorine is a non-metal and stays outside. This is one circle inside another with a third apart, figure (d)."
+  },
+  {
+    "id": "01-105",
+    "derived": "C",
+    "value": "three separate circles",
+    "confidence": "high",
+    "note": "vowel counts are mutually exclusive",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A word has exactly one number of vowels, so a word cannot have no vowel and one vowel at the same time. The three classes have nothing in common. They are shown by three separate circles, figure (c)."
+  },
+  {
+    "id": "01-106",
+    "derived": "A",
+    "value": "three concentric circles: blackboard in classroom in school",
+    "confidence": "high",
+    "note": "nested parts",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A blackboard is in a classroom, and a classroom is part of a school. So the three are nested one inside another. This is three concentric circles, figure (a)."
+  },
+  {
+    "id": "01-107",
+    "derived": "A",
+    "value": "three concentric circles: window in wall in room",
+    "confidence": "medium",
+    "note": "window is part of a wall; (b) if wall and window taken as separate parts",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "A window is fitted in a wall, and a wall is part of a room. So window lies inside wall, which lies inside room. This chain of parts is three concentric circles, figure (a)."
+  },
+  {
+    "id": "01-108",
+    "derived": "B",
+    "value": "two separate circles (wheat, maize) inside grains",
+    "confidence": "high",
+    "note": "two distinct grains",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Wheat and maize are both grains, but they are different grains. So two separate circles lie inside the grains circle. This is figure (b)."
+  },
+  {
+    "id": "01-109",
+    "derived": "B",
+    "value": "two separate circles (plums, tomato) inside fruits",
+    "confidence": "medium",
+    "note": "tomato is botanically a fruit; (d) if tomato treated as vegetable",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Plums are fruits, and a tomato is also a fruit in the botanical sense. Plums and tomatoes are different fruits, so they do not overlap. Two separate circles inside the fruits circle, figure (b), show this."
+  },
+  {
+    "id": "01-110",
+    "derived": "B",
+    "value": "two separate circles (men, rodents) inside living beings",
+    "confidence": "high",
+    "note": "both are living beings, disjoint",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Men and rodents are both living beings, and no man is a rodent. So two separate circles lie inside the living beings circle. This is figure (b)."
+  },
+  {
+    "id": "01-111",
+    "derived": "C",
+    "value": "three separate circles",
+    "confidence": "high",
+    "note": "three different elements",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Iron, lead and nitrogen are three different elements, and none is a kind of another. They have nothing in common as classes. They are shown by three separate circles, figure (c)."
+  },
+  {
+    "id": "01-112",
+    "derived": "A",
+    "value": "three concentric circles: home minister in cabinet in ministers",
+    "confidence": "medium",
+    "note": "cabinet is a group of ministers; home minister is in it",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "The Home Minister is a member of the Cabinet, and every member of the Cabinet is a Minister. So the three classes are nested one inside another. This is three concentric circles, figure (a)."
+  },
+  {
+    "id": "01-113",
+    "derived": "A",
+    "value": "three concentric circles: mother in woman in homosapiens",
+    "confidence": "high",
+    "note": "every mother is a woman, every woman is human",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Every mother is a woman, and every woman belongs to the species Homo sapiens. So the classes are nested one inside another. This is three concentric circles, figure (a)."
+  },
+  {
+    "id": "01-114",
+    "derived": "D",
+    "value": "chain: musicians overlap teachers, teachers overlap players, musicians and players apart",
+    "confidence": "high",
+    "note": "square-triangle-circle chain; (a) would let musicians meet players",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Musicians must overlap teachers, and teachers must overlap players. Since no musician is a player, the musicians figure must not touch the players figure. Only figure (d), where the middle shape overlaps the other two and those two stay apart, shows this."
+  },
+  {
+    "id": "01-115",
+    "derived": "X",
+    "value": "rivers and canals disjoint, each only partly a perennial source of water",
+    "confidence": "low",
+    "note": "No figure shows two disjoint circles each partly overlapping a third. Likely intended (a), reading rivers and canals as two kinds of perennial water source; (d) if overlap read loosely.",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Rivers and canals are different things, so their circles do not overlap. Both serve as perennial sources of water, so the two separate circles are placed inside the circle for perennial source of water. This is figure (a)."
+  },
+  {
+    "id": "01-116",
+    "derived": "C",
+    "value": "three concentric circles: diamond rings in rings in ornaments",
+    "confidence": "high",
+    "note": "nested",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Every diamond ring is a ring, and every ring is an ornament. So the classes are nested one inside another. This is three concentric circles, figure (c)."
+  },
+  {
+    "id": "01-117",
+    "derived": "B",
+    "value": "two overlapping circles (women, married persons) with a small circle (wives who work) inside their overlap",
+    "confidence": "high",
+    "note": "working wives are both women and married",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Some women are married and some married persons are not women, so these two circles overlap. Wives who work are both women and married, so they lie entirely inside the common part. This is figure (b)."
+  },
+  {
+    "id": "01-118",
+    "derived": "D",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "all pairs and all three can overlap",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A person with computer skills may or may not be a graduate or employed, and all combinations are possible. So each pair overlaps and some people belong to all three. This is three mutually overlapping circles, figure (d)."
+  },
+  {
+    "id": "01-119",
+    "derived": "A",
+    "value": "two separate circles (first and third divisioners) inside students",
+    "confidence": "high",
+    "note": "divisions are exclusive",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "First divisioners and third divisioners are both students, but no student is in both divisions. So two separate circles lie inside the students circle. This is figure (a)."
+  },
+  {
+    "id": "01-120",
+    "derived": "D",
+    "value": "lion circle inside carnivores circle, goat a separate circle",
+    "confidence": "high",
+    "note": "goat is a herbivore",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A lion is a carnivore, so the lion circle lies inside the carnivores circle. A goat is a herbivore and stays outside. This is one circle inside another with a third apart, figure (d)."
+  },
+  {
+    "id": "01-121",
+    "derived": "A",
+    "value": "chain: truck and ship separate, each linked to goods in the middle",
+    "confidence": "medium",
+    "note": "functional link (both carry goods); strict classes would be three disjoint, not offered",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "A truck and a ship are different, so they do not overlap. Both carry goods, so each is linked to goods. Goods in the middle overlapping the other two, with truck and ship apart, is figure (a)."
+  },
+  {
+    "id": "01-122",
+    "derived": "C",
+    "value": "two overlapping circles (landlords, literate)",
+    "confidence": "high",
+    "note": "some landlords literate, some literates not landlords",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Some landlords are literate, some are not, and many literate people are not landlords. So the two classes partly overlap. This is two intersecting circles, figure (c)."
+  },
+  {
+    "id": "01-123",
+    "derived": "D",
+    "value": "two separate circles (soda water, mineral water) inside liquid",
+    "confidence": "high",
+    "note": "two different liquids",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Soda water and mineral water are both liquids, but they are different kinds of water. So two separate circles lie inside the liquid circle. This is figure (d)."
+  },
+  {
+    "id": "01-124",
+    "derived": "A",
+    "value": "brothers circle inside males circle, doctors overlapping both",
+    "confidence": "high",
+    "note": "some doctors are brothers, some are female",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Every brother is a male, so the brothers circle lies inside the males circle. Some doctors are males and some are brothers, while some doctors are female. So the doctors circle cuts across both, as in figure (a)."
+  },
+  {
+    "id": "01-125",
+    "derived": "D",
+    "value": "chain: fruit and shirt apart, red overlapping each",
+    "confidence": "high",
+    "note": "some fruits red, some shirts red",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Some fruits are red and some shirts are red, but no fruit is a shirt. So red overlaps each of the other two, which stay apart. Three circles in a chain with red in the middle, figure (d), show this."
+  },
+  {
+    "id": "01-126",
+    "derived": "B",
+    "value": "two separate circles (branches, root) inside tree",
+    "confidence": "high",
+    "note": "two distinct parts of a tree",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Branches and roots are both parts of a tree, and a branch is not a root. So two separate circles lie inside the tree circle. This is figure (b)."
+  },
+  {
+    "id": "01-127",
+    "derived": "B",
+    "value": "two separate circles (rupee, dollar) inside currency",
+    "confidence": "high",
+    "note": "two different currencies",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "The rupee and the dollar are both currencies, but they are different currencies. So two separate circles lie inside the currency circle. This is figure (b)."
+  },
+  {
+    "id": "01-128",
+    "derived": "A",
+    "value": "two separate circles (elephants, wolves) inside animals",
+    "confidence": "high",
+    "note": "both animals, disjoint",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Elephants and wolves are both animals, and no elephant is a wolf. So two separate circles lie inside the animals circle. This is figure (a)."
+  },
+  {
+    "id": "01-129",
+    "derived": "C",
+    "value": "three separate circles",
+    "confidence": "high",
+    "note": "unrelated classes",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Granite is a rock, a tree is a plant and water is a liquid. None of them belongs to another class. They are three separate circles, figure (c)."
+  },
+  {
+    "id": "01-130",
+    "derived": "B",
+    "value": "two separate circles (friends, enemies) inside society",
+    "confidence": "high",
+    "note": "friends and enemies are both members of society, distinct",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Friends and enemies are both people in society. A friend is not an enemy, so the two classes do not overlap. Two separate circles inside the society circle, figure (b), show this."
+  },
+  {
+    "id": "01-131",
+    "derived": "A",
+    "value": "chain: train and bus apart, travelers overlapping each",
+    "confidence": "low",
+    "note": "functional link (travelers use train and bus); strict classes give three separate circles, figure (d)",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Some travelers go by train and some go by bus, but a train is not a bus. So travelers are linked to both, while train and bus stay apart. Three circles in a chain with travelers in the middle, figure (a), show this."
+  },
+  {
+    "id": "01-132",
+    "derived": "A",
+    "value": "worker circle inside labour union circle, manager a separate circle",
+    "confidence": "medium",
+    "note": "union is made of workers; managers are not union members",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "A labour union is made up of workers, so workers lie inside the labour union. A manager belongs to the management, not to the union. One circle inside another with a separate circle for manager is figure (a)."
+  },
+  {
+    "id": "01-133",
+    "derived": "D",
+    "value": "curd circle inside food circle, spoons a separate circle",
+    "confidence": "high",
+    "note": "spoons are utensils",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Curd is a food, so the curd circle lies inside the food circle. Spoons are utensils, not food, so they stay outside. This is one circle inside another with a third apart, figure (d)."
+  },
+  {
+    "id": "01-134",
+    "derived": "D",
+    "value": "two separate circles (dividend, bonus) inside profit",
+    "confidence": "medium",
+    "note": "both paid out of profit, distinct; (b) if they are taken to overlap",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "A dividend and a bonus are both paid out of profit. A dividend goes to shareholders and a bonus is a separate payment, so they do not overlap. Two separate circles inside the profit circle, figure (d), show this."
+  },
+  {
+    "id": "01-135",
+    "derived": "A",
+    "value": "two separate circles (Japanese, German) inside languages",
+    "confidence": "high",
+    "note": "two different languages",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Japanese and German are both languages, and they are different languages. So two separate circles lie inside the languages circle. This is figure (a)."
+  },
+  {
+    "id": "01-136",
+    "derived": "A",
+    "value": "region G, common to all three circles",
+    "confidence": "high",
+    "note": "G lies in graduates, post graduates and officers",
+    "subtopic": "Analysis of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Officers who are graduates and post graduates must lie inside all three circles. The only region common to the graduates, post graduates and officers circles is G, so these officers are region G."
+  },
+  {
+    "id": "01-137",
+    "derived": "C",
+    "value": "regions B and D",
+    "confidence": "high",
+    "note": "B, D in educated and employed, outside triangle",
+    "subtopic": "Analysis of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "The wanted people lie in the overlap of the educated circle and the employed ellipse. Within that overlap, E lies inside the confirmed-in-job triangle and must be left out. The remaining parts of the overlap are B and D."
+  },
+  {
+    "id": "01-138",
+    "derived": "A",
+    "value": "regions B, C and D",
+    "confidence": "high",
+    "note": "circle regions outside the triangle: B, C, D",
+    "subtopic": "Analysis of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Men are the regions inside the circle: B, C, D and E. E also lies inside the triangle, so those men are cyclists and are left out. Men who are not cyclists are B, C and D."
+  },
+  {
+    "id": "01-139",
+    "derived": "A",
+    "value": "region 2",
+    "confidence": "high",
+    "note": "Indian and leader, outside singers",
+    "subtopic": "Analysis of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Indian leaders lie in the overlap of the Indian and leader circles, which is regions 2 and 3. Region 3 is also inside the singers circle, so it is left out. Indian leaders who are not singers are region 2."
+  },
+  {
+    "id": "01-140",
+    "derived": "A",
+    "value": "region 6",
+    "confidence": "high",
+    "note": "6 is in Q, R, S and outside P",
+    "subtopic": "Analysis of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "The wanted people lie in Q, R and S together, which are regions 6 and 7. Region 7 is also inside P, the hard working people, so it is left out. These people are region 6."
+  },
+  {
+    "id": "01-201",
+    "derived": "D",
+    "value": "chain: house and bridge apart, brick overlapping each",
+    "confidence": "medium",
+    "note": "bricks used in both; strict classes would be three disjoint, not offered",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Bricks are used to build both houses and bridges, but a house is not a bridge. So brick is linked to each of the other two, which stay apart. Three circles in a chain with brick in the middle, figure (d), show this."
+  },
+  {
+    "id": "01-202",
+    "derived": "D",
+    "value": "chain: law students and science students apart, men overlapping each",
+    "confidence": "medium",
+    "note": "some law and science students are men; streams taken as separate",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Some students of law are men and some students of science are men, while women also study both. A student of law and a student of science are taken as different groups. So men overlap each, and the two student groups stay apart, as in figure (d)."
+  },
+  {
+    "id": "01-203",
+    "derived": "B",
+    "value": "two overlapping circles (pickpocketers, kidnappers) inside antisocial",
+    "confidence": "medium",
+    "note": "both antisocial; a person may be both",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Pickpocketers and kidnappers are both antisocial elements. A person can be both a pickpocketer and a kidnapper, so these two circles overlap. Two overlapping circles inside the antisocial circle, figure (b), show this."
+  },
+  {
+    "id": "01-204",
+    "derived": "A",
+    "value": "thief circle inside criminal circle, police a separate circle",
+    "confidence": "medium",
+    "note": "(b) if some police are taken as criminals",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Every thief is a criminal, so the thief circle lies inside the criminal circle. The police are a separate group who catch criminals. One circle inside another with a separate circle for police is figure (a)."
+  },
+  {
+    "id": "01-205",
+    "derived": "X",
+    "value": "amphibian and tortoise disjoint, both inside animals (tortoise is a reptile)",
+    "confidence": "low",
+    "note": "No figure shows two separate circles inside a third. Likely intended (c), treating tortoise as an amphibian, which is biologically wrong.",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "A tortoise can live both on land and in water, so it is treated here as an amphibian, and every amphibian is an animal. That gives tortoise inside amphibian inside animals. This nesting is three concentric circles, figure (c)."
+  },
+  {
+    "id": "01-206",
+    "derived": "C",
+    "value": "two separate pairs: Gurgaon inside Haryana, Ludhiana inside Punjab",
+    "confidence": "high",
+    "note": "two states, a city in each",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Gurgaon is a city in Haryana and Ludhiana is a city in Punjab. Haryana and Punjab are separate states. So there are two separate pairs of one circle inside another, figure (c)."
+  },
+  {
+    "id": "01-207",
+    "derived": "C",
+    "value": "two overlapping circles (dog, pet) inside animal",
+    "confidence": "high",
+    "note": "some dogs are pets, some pets are not dogs",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Dogs and pets are both animals. Some dogs are pets, some dogs are not, and some pets are other animals, so the two circles overlap. Two overlapping circles inside the animal circle is figure (c)."
+  },
+  {
+    "id": "01-208",
+    "derived": "B",
+    "value": "two separate circles (nose, hand) inside body",
+    "confidence": "high",
+    "note": "two distinct body parts",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "The nose and the hand are both parts of the body, and they are different parts. So two separate circles lie inside the body circle. This is figure (b)."
+  },
+  {
+    "id": "01-209",
+    "derived": "C",
+    "value": "three concentric circles: sailor on ship on ocean",
+    "confidence": "low",
+    "note": "physical containment reading; strict classes give three separate circles, figure (b)",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "A ship sails on the ocean, and a sailor works on the ship. So the sailor is within the ship, which is within the ocean. This containment is three concentric circles, figure (c)."
+  },
+  {
+    "id": "01-210",
+    "derived": "B",
+    "value": "two separate circles (B.A., B.Sc.) inside degree students",
+    "confidence": "high",
+    "note": "two different degree courses",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "B.A. students and B.Sc. students are both degree students, and a student is in one course only. So two separate circles lie inside the degree students circle. This is figure (b)."
+  },
+  {
+    "id": "01-211",
+    "derived": "C",
+    "value": "earth circle inside planet circle, sun a separate circle",
+    "confidence": "high",
+    "note": "sun is a star",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "The Earth is a planet, so the Earth circle lies inside the planet circle. The Sun is a star, not a planet, so it stays outside. This is one circle inside another with a third apart, figure (c)."
+  },
+  {
+    "id": "01-212",
+    "derived": "A",
+    "value": "two overlapping circles (mountains, forests) inside earth",
+    "confidence": "high",
+    "note": "some mountains carry forests",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Mountains and forests are both found on the Earth. Some mountains are covered with forests, so the two circles overlap. Two overlapping circles inside the Earth circle is figure (a)."
+  },
+  {
+    "id": "01-213",
+    "derived": "D",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "all combinations possible",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A graduate may be a teacher or a player, a teacher may be a player, and a person can be all three. No class lies wholly inside another. This is three mutually overlapping circles, figure (d)."
+  },
+  {
+    "id": "01-214",
+    "derived": "C",
+    "value": "three separate circles",
+    "confidence": "high",
+    "note": "three distinct plant parts",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Leaf, seed and root are three different parts of a plant. None of them is a kind of another. They are three separate circles, figure (c)."
+  },
+  {
+    "id": "01-215",
+    "derived": "B",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "all combinations possible",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A teacher may be a poet or a graduate, a poet may be a graduate, and a person can be all three. No class lies wholly inside another. This is three mutually overlapping circles, figure (b)."
+  },
+  {
+    "id": "01-216",
+    "derived": "A",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "all combinations possible",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Some teachers are men, some men are authors, some teachers are authors, and a man can be a teacher and an author. No class lies wholly inside another. This is three mutually overlapping circles, figure (a)."
+  },
+  {
+    "id": "01-217",
+    "derived": "A",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "no class contains another",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A student may be a tennis fan or a cricket player, a cricket player may be a tennis fan, and one person can be all three. No class lies wholly inside another. This is three mutually overlapping circles, figure (a)."
+  },
+  {
+    "id": "01-218",
+    "derived": "A",
+    "value": "two separate circles (rose, lotus) inside flower",
+    "confidence": "high",
+    "note": "two different flowers",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "The rose and the lotus are both flowers, and they are different flowers. So two separate circles lie inside the flower circle. This is figure (a)."
+  },
+  {
+    "id": "01-219",
+    "derived": "C",
+    "value": "two separate circles (tiger, elephant) inside four-footed",
+    "confidence": "high",
+    "note": "both four-footed, disjoint",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Tigers and elephants both walk on four feet, and no tiger is an elephant. So two separate circles lie inside the four-footed circle. This is figure (c)."
+  },
+  {
+    "id": "01-220",
+    "derived": "C",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "all combinations possible",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Some females are doctors, some are patients, some doctors are patients, and a female doctor can be a patient. No class lies wholly inside another. This is three mutually overlapping circles, figure (c)."
+  },
+  {
+    "id": "01-221",
+    "derived": "D",
+    "value": "three mutually overlapping circles",
+    "confidence": "high",
+    "note": "all combinations possible",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "A detective may also be a spy, and either may have a beard, so one person can belong to all three classes. No class lies wholly inside another. This is three mutually overlapping circles, figure (d)."
+  },
+  {
+    "id": "01-222",
+    "derived": "C",
+    "value": "three concentric circles: fathers in males in human beings",
+    "confidence": "high",
+    "note": "nested",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Every father is a male, and every male is a human being. So the classes are nested one inside another. This is three concentric circles, figure (c)."
+  },
+  {
+    "id": "01-223",
+    "derived": "A",
+    "value": "two separate circles (steel, wood) inside building material",
+    "confidence": "high",
+    "note": "two different materials",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Steel and wood are both building materials, and steel is not wood. So two separate circles lie inside the building material circle. This is figure (a)."
+  },
+  {
+    "id": "01-224",
+    "derived": "B",
+    "value": "chain: doctors and engineers apart, teachers overlapping each",
+    "confidence": "medium",
+    "note": "some doctors and engineers teach; three overlapping circles not offered",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Some doctors teach and some engineers teach, but a doctor and an engineer are taken as different professions. So teachers overlap each, and doctors and engineers stay apart. Three circles in a chain with teachers in the middle, figure (b), show this."
+  },
+  {
+    "id": "01-225",
+    "derived": "D",
+    "value": "two overlapping circles (doctors, married people) inside human beings",
+    "confidence": "high",
+    "note": "some doctors are married",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Doctors and married people are all human beings. Some doctors are married and some are not, so the two circles overlap. Two overlapping circles inside the human beings circle is figure (d)."
+  },
+  {
+    "id": "01-226",
+    "derived": "D",
+    "value": "two overlapping circles (naughty, studious) inside children",
+    "confidence": "high",
+    "note": "a child can be both naughty and studious",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "MODERATE",
+    "solution": "Among children, some are naughty and some are studious. A child can be both naughty and studious, so the two circles overlap. Two overlapping circles inside the children circle is figure (d)."
+  },
+  {
+    "id": "01-227",
+    "derived": "D",
+    "value": "two overlapping circles (man, worker) and a separate circle (garden)",
+    "confidence": "high",
+    "note": "some men are workers; garden unrelated",
+    "subtopic": "Identification of Venn Diagram",
+    "difficulty": "EASY",
+    "solution": "Some men are workers and some workers are not men, so these two circles overlap. A garden is a place, not a person, so it stands apart. Two overlapping circles with a third separate is figure (d)."
+  }
+]
