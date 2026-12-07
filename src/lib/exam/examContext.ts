@@ -34,6 +34,7 @@ export type ExamSlug =
   | "rajasthan-12"
   | "tamil-nadu-12"
   | "telangana-12"
+  | "kerala-12"
   | "mh-sb-9"
   | "mh-sb-11"
   | "mh-ssc-10"
@@ -85,7 +86,7 @@ export type ExamSlug =
  * School boards the bank carries content for. NOT every exam has one — a
  * coaching/entrance exam (NDA, NEET, the Foundation Course) has no board.
  */
-export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board" | "Telangana Board";
+export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board" | "Telangana Board" | "Kerala Board";
 
 /** School class. */
 export type Std = 9 | 10 | 11 | 12;
@@ -852,6 +853,29 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // No mocks: no MCQs at all.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     board: "Telangana Board",
+    std: 12,
+  },
+  {
+    slug: "kerala-12",
+    tier: "senior",
+    goal: "boards",
+    displayName: "Kerala Plus Two",
+    examName: "Kerala Plus Two", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // DHSE's Higher Secondary Second Year papers of March 2024, 2025 and 2026:
+    // Physics, Chemistry, Mathematics and Biology (Botany + Zoology in one
+    // paper) (scripts/dhse-12/). Keyed from DHSE's own scheme of valuation.
+    // Bilingual like MPSC (owner, 2026-12-07): the English row with its
+    // Malayalam print as a translation (migration 0328); the 2026 scans are
+    // English only, so those rows carry no Malayalam. NOT boardExam, for the
+    // isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    bilingual: true,
+    secondLang: "ml",
+    // No mocks: at most 5 MCQs a paper, the rest is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    board: "Kerala Board",
     std: 12,
   },
   {

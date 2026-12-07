@@ -175,7 +175,7 @@ export const PAPER_CSS = `
 @page { size: A4; margin: 16mm 16mm 18mm; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font-family: "PV Serif", "PV Devanagari", "PV Math", "PV Sans", serif;
+body { margin: 0; font-family: "PV Serif", "PV Devanagari", "PV Malayalam", "PV Math", "PV Sans", serif;
   font-size: 11pt; line-height: 1.5; color: #111827; font-variant-numeric: lining-nums; }
 .watermark { position: fixed; top: 50%; left: 50%; width: 125mm; transform: translate(-50%, -50%);
   z-index: -1; opacity: .9; }

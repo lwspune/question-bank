@@ -46,6 +46,8 @@ describe.skipIf(!HAS_ENV)("question/option translations", () => {
   let privOptionIds: string[] = [];
   let hiId: string;
   let hiOptionIds: string[] = [];
+  let mlId: string;
+  let mlOptionIds: string[] = [];
 
   async function seedQuestion(visibility: "PUBLIC" | "PRIVATE", ex: string, sb: string, ch: string, tag: string = visibility) {
     const { data: q } = await admin
@@ -101,6 +103,9 @@ describe.skipIf(!HAS_ENV)("question/option translations", () => {
     const hi = await seedQuestion("PUBLIC", ex!.id, sb!.id, ch!.id, "HINDI");
     hiId = hi.id;
     hiOptionIds = hi.optionIds;
+    const ml = await seedQuestion("PUBLIC", ex!.id, sb!.id, ch!.id, "MALAYALAM");
+    mlId = ml.id;
+    mlOptionIds = ml.optionIds;
 
     // Seed Marathi on both as service-role (bypasses RLS).
     await mustDo("seed question_translations", () =>
@@ -124,7 +129,7 @@ describe.skipIf(!HAS_ENV)("question/option translations", () => {
   });
 
   afterAll(async () => {
-    for (const id of [pubId, privId, hiId]) if (id) await admin.from("questions").delete().eq("id", id); // cascades
+    for (const id of [pubId, privId, hiId, mlId]) if (id) await admin.from("questions").delete().eq("id", id); // cascades
     if (orgId) await admin.from("organizations").delete().eq("id", orgId);
     for (const id of [adminId, superId]) if (id) await admin.auth.admin.deleteUser(id);
   });
@@ -214,6 +219,22 @@ describe.skipIf(!HAS_ENV)("question/option translations", () => {
     expect(error).toBeNull();
     const { data } = await anonClient.from("question_translations").select("lang, text").eq("question_id", hiId);
     expect(data).toEqual([{ lang: "hi", text: "हिन्दी प्रश्न" }]);
+  });
+
+  it("a SUPERADMIN writes a Malayalam translation through the RPC (0328)", async () => {
+    const { error } = await superClient.rpc("put_question_translation", {
+      p_question_id: mlId,
+      p_lang: "ml",
+      p_text: "മലയാളം ചോദ്യം",
+      p_context: null,
+      p_solution: null,
+      p_options: mlOptionIds.map((id, i) => ({ option_id: id, text: `ഓപ്ഷൻ ${i + 1}` })),
+    });
+    expect(error).toBeNull();
+    const { data } = await anonClient.from("question_translations").select("lang, text").eq("question_id", mlId);
+    expect(data).toEqual([{ lang: "ml", text: "മലയാളം ചോദ്യം" }]);
+    const { data: opts } = await anonClient.from("option_translations").select("lang").in("option_id", mlOptionIds);
+    expect(opts).toHaveLength(4);
   });
 
   it("refuses a second language on a question that already has one", async () => {

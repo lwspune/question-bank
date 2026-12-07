@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   hreflangAlternates,
+  paperPageCopy,
   isLangSegment,
   langLinkLabel,
   langPairFor,
@@ -25,9 +26,13 @@ describe("paperLangPair: which language each of a paper's two URLs shows", () =>
     expect(paperLangPair(null, "hi")).toEqual({ translated: "hi", originalView: "en", original: "en", alternate: "hi" });
   });
 
+  it("Kerala Plus Two (opens in both): the new URL is Malayalam only", () => {
+    expect(paperLangPair(null, "ml")).toEqual({ translated: "ml", originalView: "both", original: "en", alternate: "ml" });
+  });
+
   it("the two URLs never claim the same language", () => {
     for (const def of [null, "en", "hi", "mr", "both"] as const) {
-      for (const tr of ["hi", "mr"] as const) {
+      for (const tr of ["hi", "mr", "ml"] as const) {
         const p = paperLangPair(def, tr);
         expect(p.original).not.toBe(p.alternate);
       }
@@ -49,8 +54,8 @@ describe("langPairFor: only a fully translated paper gets a second URL", () => {
 });
 
 describe("isLangSegment", () => {
-  it("accepts the three printed languages and nothing else", () => {
-    expect(["en", "hi", "mr"].every(isLangSegment)).toBe(true);
+  it("accepts the four printed languages and nothing else", () => {
+    expect(["en", "hi", "mr", "ml"].every(isLangSegment)).toBe(true);
     expect(["both", "EN", "fr", "", "2025"].some(isLangSegment)).toBe(false);
   });
 });
@@ -77,6 +82,9 @@ describe("langLinkLabel: the link is written in the language it leads to", () =>
   it("to English", () => expect(langLinkLabel("en")).toBe("Read this paper in English"));
   it("to Hindi", () => expect(langLinkLabel("hi")).toBe("यह प्रश्नपत्र हिन्दी में पढ़ें"));
   it("to Marathi only", () => expect(langLinkLabel("mr")).toBe("ही प्रश्नपत्रिका फक्त मराठीत वाचा"));
+  it("to Malayalam only", () => expect(langLinkLabel("ml")).toBe("ഈ ചോദ്യപേപ്പർ മലയാളത്തിൽ മാത്രം വായിക്കുക"));
+  it("back to a Malayalam page that shows both", () =>
+    expect(langLinkLabel("both", "ml")).toBe("Read in English and Malayalam / ഇംഗ്ലീഷിലും മലയാളത്തിലും വായിക്കുക"));
   it("back to the page that shows both", () => expect(langLinkLabel("both", "mr")).toBe("Read in English and Marathi / इंग्रजी व मराठीत वाचा"));
 });
 
@@ -121,5 +129,14 @@ describe("paperLangSitemapPaths", () => {
       "/question-papers/mh-ssc-10/algebra/2024/mr",
       "/question-papers/up-board-12/physics/2025-322-ab/en",
     ]);
+  });
+});
+
+describe("paperPageCopy: the page's fixed words in its language", () => {
+  it("Malayalam uses the board's own words (score, OR = അല്ലെങ്കിൽ)", () => {
+    const c = paperPageCopy("ml");
+    expect(c.or).toBe("അല്ലെങ്കിൽ");
+    expect(c.time(2)).toBe("സമയം 2 മണിക്കൂർ");
+    for (const v of [c.withAnswers, c.maxMarks, c.intro]) expect(v).toMatch(/[\u0D00-\u0D7F]/);
   });
 });

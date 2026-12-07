@@ -1,0 +1,195 @@
+{
+  "code": "427",
+  "year": 2025,
+  "subject": "maths",
+  "pages": 11,
+  "mlPrinted": true,
+  "blocks": [
+    { "key": "1", "first": 1, "last": 8, "attempt": 6 },
+    { "key": "2", "first": 9, "last": 16, "attempt": 6 },
+    { "key": "3", "first": 17, "last": 20, "attempt": 3 }
+  ],
+  "questions": [
+    {
+      "ref": "Q1", "questionNumber": "1", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Relations and Functions", "subtopic": "One-One and Onto Functions", "difficulty": "EASY",
+      "stem": "(a) A function f defined on N, the natural numbers as \\(f(n) = 2n;\\ n \\in \\mathbb{N}\\). Then f is __________. (1)\n(A) one-one and onto\n(B) one-one but not onto\n(C) not one-one and not onto\n(D) onto but not one-one\n(b) \\(R = \\{(1, 4), (2, 5), (3, 6)\\}\\) is a relation from \\(A = \\{1, 2, 3\\}\\) to \\(B = \\{4, 5, 6, 7\\}\\). Check whether R is bijection or not. Justify your answer. (2)",
+      "solution": "(a) (B) one-one but not onto. If \\(2n_1 = 2n_2\\) then \\(n_1 = n_2\\), so f is one-one. But an odd natural number such as 1 is not \\(2n\\) for any natural \\(n\\), so f is not onto.\n\n(b) R is not a bijection. Each element of A has exactly one image (1→4, 2→5, 3→6) and the images are distinct, so R is a one-one function. But 7 in B is not the image of any element of A: the range \\(\\{4, 5, 6\\}\\) is not equal to the codomain B, so R is not onto, hence not a bijection.",
+      "ml": {
+        "stem": "(a) \\(f(n) = 2n;\\ n \\in \\mathbb{N}\\) ഒരു ഫംഗ്ഷനായാൽ (1)\n(A) വൺ-വൺ ആണ് ഓൺ ടു വും ആണ്\n(B) വൺ-വൺ ആണ് ഓൺ ടു അല്ല\n(C) വൺ-വൺ അല്ല ഓൺ ടു വും അല്ല\n(D) ഓൺടു ആണ് വൺ-വൺ അല്ല\n(b) \\(R = \\{(1, 4), (2, 5), (3, 6)\\}\\) എന്ന റിലേഷൻ \\(A = \\{1, 2, 3\\}\\) യിൽ നിന്നും \\(B = \\{4, 5, 6, 7\\}\\) ലേക്ക് നിർവ്വചിച്ചിട്ടുള്ളതാകുന്നു. R എന്നത് ബൈജക്ടീവ് റിലേഷൻ ആണോ എന്ന് സമർഥിക്കുക. (2)"
+      }
+    },
+    {
+      "ref": "Q2", "questionNumber": "2", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Matrices", "subtopic": "Multiplication of Matrices", "difficulty": "EASY",
+      "stem": "(a) If A is a square matrix such that \\(A^2 = A\\), then \\((I + A)^3 - 7A\\) is __________. (1)\n(b) Find x and y if \\(2\\begin{bmatrix} 1 & 3 \\\\ 0 & x \\end{bmatrix} + \\begin{bmatrix} x+y & 0 \\\\ 1 & 2 \\end{bmatrix} = \\begin{bmatrix} 8 & 6 \\\\ 1 & 8 \\end{bmatrix}\\) (2)",
+      "solution": "(a) \\(I\\). Since \\(A^2 = A\\), \\(A^3 = A^2A = A\\). As \\(I\\) commutes with \\(A\\):\n\\((I + A)^3 = I + 3A + 3A^2 + A^3 = I + 3A + 3A + A = I + 7A\\), so \\((I + A)^3 - 7A = I\\).\n\n(b) \\(\\begin{bmatrix} 2 & 6 \\\\ 0 & 2x \\end{bmatrix} + \\begin{bmatrix} x+y & 0 \\\\ 1 & 2 \\end{bmatrix} = \\begin{bmatrix} 2+x+y & 6 \\\\ 1 & 2x+2 \\end{bmatrix} = \\begin{bmatrix} 8 & 6 \\\\ 1 & 8 \\end{bmatrix}\\).\n\n\\(2x + 2 = 8\\) gives \\(x = 3\\); \\(2 + x + y = 8\\) gives \\(y = 3\\).",
+      "ml": {
+        "stem": "(a) A എന്നത് \\(A^2 = A\\), ആകുന്ന ഒരു സ്ക്വയർ മാട്രിക്സ് ആയാൽ \\((I + A)^3 - 7A\\) യുടെ വില. (1)\n(b) \\(2\\begin{bmatrix} 1 & 3 \\\\ 0 & x \\end{bmatrix} + \\begin{bmatrix} x+y & 0 \\\\ 1 & 2 \\end{bmatrix} = \\begin{bmatrix} 8 & 6 \\\\ 1 & 8 \\end{bmatrix}\\) ആയാൽ x, y കണ്ടെത്തുക. (2)"
+      }
+    },
+    {
+      "ref": "Q3", "questionNumber": "3", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions", "subtopic": "Domains, Ranges and Principal Value Branches", "difficulty": "EASY",
+      "stem": "(a) The graph below depicts: (1)\n(A) \\(y = \\sin^{-1}x\\)\n(B) \\(y = \\cos^{-1}x\\)\n(C) \\(y = \\operatorname{cosec}^{-1}x\\)\n(D) \\(y = \\cot^{-1}x\\)\n(b) Write the simplest form of \\(\\tan^{-1}\\left(\\dfrac{\\sqrt{1+x^2}-1}{x}\\right);\\ x \\neq 0\\). (2)",
+      "figure": { "page": 2, "region": [0.2, 0.475, 0.56, 0.725] },
+      "solution": "(a) (A) \\(y = \\sin^{-1}x\\). The curve exists only for \\(-1 \\le x \\le 1\\), increases through the origin, and runs from \\(-\\pi/2\\) to \\(\\pi/2\\): the principal value branch of \\(\\sin^{-1}x\\).\n\n(b) Put \\(x = \\tan\\theta\\), \\(\\theta \\in (-\\pi/2, \\pi/2)\\), \\(\\theta \\neq 0\\). Then \\(\\sqrt{1+x^2} = \\sec\\theta\\) and\n\\(\\dfrac{\\sec\\theta - 1}{\\tan\\theta} = \\dfrac{1 - \\cos\\theta}{\\sin\\theta} = \\dfrac{2\\sin^2(\\theta/2)}{2\\sin(\\theta/2)\\cos(\\theta/2)} = \\tan\\dfrac{\\theta}{2}\\).\n\nSo \\(\\tan^{-1}\\left(\\tan\\dfrac{\\theta}{2}\\right) = \\dfrac{\\theta}{2} = \\dfrac{1}{2}\\tan^{-1}x\\).",
+      "ml": {
+        "stem": "(a) താഴെതന്നിരിക്കുന്ന ഗ്രാഫ് ഏത് ഫംഗ്ഷനെ സൂചിപ്പിക്കുന്നു : (1)\n(A) \\(y = \\sin^{-1}x\\)\n(B) \\(y = \\cos^{-1}x\\)\n(C) \\(y = \\operatorname{cosec}^{-1}x\\)\n(D) \\(y = \\cot^{-1}x\\)\n(b) \\(\\tan^{-1}\\left(\\dfrac{\\sqrt{1+x^2}-1}{x}\\right)\\) എന്നതിന്റെ സിംപ്ലസ്റ്റ് രൂപം എഴുതുക; \\(x \\neq 0\\). (2)"
+      }
+    },
+    {
+      "ref": "Q4", "questionNumber": "4", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Application of Derivatives", "subtopic": "Increasing and Decreasing Functions", "difficulty": "EASY",
+      "stem": "(a) Which of the following is an increasing function in \\(\\mathbb{R}\\)? (1)\n(A) \\(\\cos x\\)\n(B) \\(x^3\\)\n(C) \\(x^2\\)\n(D) \\(|x|\\)\n(b) Find the interval in which the function \\(f(x) = x^2 - 4x + 6\\) is increasing or decreasing in \\(\\mathbb{R}\\). (2)",
+      "solution": "(a) (B) \\(x^3\\). Its derivative \\(3x^2 \\ge 0\\), zero only at \\(x = 0\\), so \\(x^3\\) increases on the whole of \\(\\mathbb{R}\\). The others decrease on part of \\(\\mathbb{R}\\) (\\(x^2\\) and \\(|x|\\) for \\(x < 0\\), \\(\\cos x\\) on \\((0, \\pi)\\)).\n\n(b) \\(f'(x) = 2x - 4 = 2(x - 2)\\), which is zero at \\(x = 2\\).\n- For \\(x < 2\\), \\(f'(x) < 0\\): f is decreasing on \\((-\\infty, 2)\\).\n- For \\(x > 2\\), \\(f'(x) > 0\\): f is increasing on \\((2, \\infty)\\).",
+      "ml": {
+        "stem": "(a) താഴെ തന്നിരിക്കുന്ന ഫംഗ്ഷനിൽ \\(\\mathbb{R}\\) ൻ ഇൻക്രീസിംങ്ങ് ആയിട്ടുള്ളത് കണ്ടെത്തുക ? (1)\n(A) \\(\\cos x\\)\n(B) \\(x^3\\)\n(C) \\(x^2\\)\n(D) \\(|x|\\)\n(b) \\(f(x) = x^2 - 4x + 6\\) എന്ന ഫംങ്ഷനിൽ \\(\\mathbb{R}\\) ൻ ഇൻക്രീസിങ്ങ് ഡിക്രീസിങ്ങ് ആകുന്ന ഇന്റർവെൽ കണ്ടെത്തുക. (2)"
+      }
+    },
+    {
+      "ref": "Q5", "questionNumber": "5", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Continuity and Differentiability", "subtopic": "Continuity", "difficulty": "MODERATE",
+      "stem": "Let \\(f : \\mathbb{R} \\to \\mathbb{R}\\) be defined by\n\\(f(x) = \\begin{cases} kx + 1 & \\text{if } x \\le \\pi \\\\ \\cos x & \\text{if } x > \\pi \\end{cases}\\)\n(a) For what value of k, f is continuous? (1)\n(b) Find f(2). (2)",
+      "solution": "(a) Both pieces are continuous, so only \\(x = \\pi\\) needs checking.\nLeft-hand limit and value: \\(f(\\pi) = k\\pi + 1\\). Right-hand limit: \\(\\lim_{x\\to\\pi^+}\\cos x = \\cos\\pi = -1\\).\nFor continuity, \\(k\\pi + 1 = -1\\), so \\(k = -\\dfrac{2}{\\pi}\\).\n\n(b) Since \\(2 \\le \\pi\\), \\(f(2) = 2k + 1 = 2\\left(-\\dfrac{2}{\\pi}\\right) + 1 = 1 - \\dfrac{4}{\\pi}\\).",
+      "ml": {
+        "stem": "\\(f : \\mathbb{R} \\to \\mathbb{R}\\) എന്നത്\n\\(f(x) = \\begin{cases} kx + 1 & \\text{if } x \\le \\pi \\\\ \\cos x & \\text{if } x > \\pi \\end{cases}\\) ആയാൽ\n(a) f കണ്ടിന്യൂസ് ഫംങ്ഷനാണെങ്കിൽ k യുടെ വില കണ്ടെത്തുക. (1)\n(b) f(2) കണ്ടെത്തുക. (2)"
+      }
+    },
+    {
+      "ref": "Q6", "questionNumber": "6", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Integrals", "subtopic": "Definite Integrals by Substitution", "difficulty": "EASY",
+      "stem": "(a) The value of the integral \\(\\displaystyle\\int e^x(\\sin x + \\cos x)\\,dx\\) is __________ (1)\n(b) Evaluate \\(\\displaystyle\\int_0^1 \\dfrac{\\tan^{-1}x}{1+x^2}\\,dx\\) (2)",
+      "solution": "(a) \\(e^x\\sin x + C\\). The integrand has the form \\(e^x[f(x) + f'(x)]\\) with \\(f(x) = \\sin x\\), and \\(\\int e^x[f(x) + f'(x)]\\,dx = e^xf(x) + C\\).\n\n(b) Put \\(t = \\tan^{-1}x\\), \\(dt = \\dfrac{dx}{1+x^2}\\). When \\(x = 0\\), \\(t = 0\\); when \\(x = 1\\), \\(t = \\pi/4\\).\n\\(\\displaystyle\\int_0^{\\pi/4} t\\,dt = \\left[\\dfrac{t^2}{2}\\right]_0^{\\pi/4} = \\dfrac{\\pi^2}{32}\\).",
+      "ml": {
+        "stem": "(a) \\(\\displaystyle\\int e^x(\\sin x + \\cos x)\\,dx\\) കണ്ടെത്തുക. (1)\n(b) \\(\\displaystyle\\int_0^1 \\dfrac{\\tan^{-1}x}{1+x^2}\\,dx\\) ന്റെ വില കണ്ടെത്തുക. (2)"
+      }
+    },
+    {
+      "ref": "Q7", "questionNumber": "7", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Vector Algebra", "subtopic": "Vector (Cross) Product", "difficulty": "EASY",
+      "stem": "(a) If \\(\\theta\\) is the angle between two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) with \\(|\\vec{a}\\cdot\\vec{b}| = |\\vec{a}\\times\\vec{b}|\\), then \\(\\theta\\) is: (1)\n(A) 0\n(B) \\(\\dfrac{\\pi}{2}\\)\n(C) \\(\\dfrac{\\pi}{4}\\)\n(D) \\(\\pi\\)\n(b) Write a unit vector in the direction of \\(\\vec{a} = \\hat{i} - \\hat{k}\\). (2)",
+      "solution": "(a) (C) \\(\\dfrac{\\pi}{4}\\). \\(|\\vec{a}||\\vec{b}||\\cos\\theta| = |\\vec{a}||\\vec{b}|\\sin\\theta\\) gives \\(|\\cos\\theta| = \\sin\\theta\\); of the options, only \\(\\theta = \\pi/4\\) satisfies this (\\(\\tan\\theta = 1\\)).\n\n(b) \\(|\\vec{a}| = \\sqrt{1^2 + 0^2 + (-1)^2} = \\sqrt{2}\\), so the unit vector is \\(\\hat{a} = \\dfrac{\\vec{a}}{|\\vec{a}|} = \\dfrac{1}{\\sqrt{2}}\\hat{i} - \\dfrac{1}{\\sqrt{2}}\\hat{k}\\).",
+      "ml": {
+        "stem": "(a) \\(\\vec{a}\\) യും \\(\\vec{b}\\) യും തമ്മിലുള്ള കോൺ അളവ് \\(\\theta\\) യും \\(|\\vec{a}\\cdot\\vec{b}| = |\\vec{a}\\times\\vec{b}|\\) യും ആയാൽ \\(\\theta\\) യുടെ വില : (1)\n(A) 0\n(B) \\(\\dfrac{\\pi}{2}\\)\n(C) \\(\\dfrac{\\pi}{4}\\)\n(D) \\(\\pi\\)\n(b) \\(\\vec{a} = \\hat{i} - \\hat{k}\\) യുടെ ഡയറക്ഷനിൽ വരുന്ന യൂണിറ്റ് വെക്ടർ കാണുക. (2)"
+      }
+    },
+    {
+      "ref": "Q8", "questionNumber": "8", "section": "1", "marks": 3, "format": "subjective",
+      "chapter": "Probability", "subtopic": "Independent Events", "difficulty": "EASY",
+      "stem": "If \\(P(A) = 0.8\\), \\(P(B) = 0.5\\) and \\(P(B/A) = 0.4\\), then find\n(a) \\(P(A \\cap B)\\) (1)\n(b) \\(P(A/B)\\) (1)\n(c) Check whether A and B are independent events (1)",
+      "solution": "(a) \\(P(A \\cap B) = P(A)\\,P(B/A) = 0.8 \\times 0.4 = 0.32\\).\n\n(b) \\(P(A/B) = \\dfrac{P(A \\cap B)}{P(B)} = \\dfrac{0.32}{0.5} = 0.64\\).\n\n(c) \\(P(A)P(B) = 0.8 \\times 0.5 = 0.4 \\neq 0.32 = P(A \\cap B)\\), so A and B are not independent. (Equivalently, \\(P(B/A) = 0.4 \\neq P(B) = 0.5\\).)",
+      "ml": {
+        "stem": "\\(P(A) = 0.8\\), \\(P(B) = 0.5\\), \\(P(B/A) = 0.4\\) ആയാൽ, താഴെ തന്നിരിക്കുന്നവയുടെ വില കണ്ടെത്തുക\n(a) \\(P(A \\cap B)\\) (1)\n(b) \\(P(A/B)\\) (1)\n(c) A യും B യും ഇൻഡിപെൻഡന്റ് ആണോ എന്ന് പരിശോധിക്കുക. (1)"
+      }
+    },
+    {
+      "ref": "Q9", "questionNumber": "9", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Relations and Functions", "subtopic": "Equivalence Relations and Classes", "difficulty": "EASY",
+      "stem": "(a) What is the minimum number of ordered pairs to form a reflexive relation on \\(A = \\{1, 2, 3\\}\\)? (1)\n(b) Show that the relation \\(R = \\{(a, b) : |a - b| \\text{ is even}\\}\\) defined on \\(A = \\{1, 2, 3, 4, 5\\}\\) is an equivalence relation. (3)",
+      "solution": "(a) 3. A reflexive relation on A must contain \\((1, 1), (2, 2), (3, 3)\\), and these alone form one.\n\n(b) Reflexive: for every \\(a \\in A\\), \\(|a - a| = 0\\), which is even, so \\((a, a) \\in R\\).\n\nSymmetric: if \\((a, b) \\in R\\), \\(|a - b|\\) is even; \\(|b - a| = |a - b|\\) is even, so \\((b, a) \\in R\\).\n\nTransitive: if \\((a, b) \\in R\\) and \\((b, c) \\in R\\), then \\(a - b\\) and \\(b - c\\) are even, so \\(a - c = (a - b) + (b - c)\\) is even and \\((a, c) \\in R\\).\n\nHence R is an equivalence relation. (Its classes are \\(\\{1, 3, 5\\}\\) and \\(\\{2, 4\\}\\).)",
+      "ml": {
+        "stem": "(a) \\(A = \\{1, 2, 3\\}\\) ആയാൽ ഒരു റിഫ്ലക്സീവ് റിലേഷന്ന് വേണ്ട ഏറ്റവും കുറഞ്ഞ ക്രമജോടികളുടെ എണ്ണം എഴുതുക. (1)\n(b) \\(R = \\{(a, b) : |a - b|\\) എന്നത് ഇരട്ടസംഖ്യ \\(\\}\\) എന്ന റിലേഷൻ \\(A = \\{1, 2, 3, 4, 5\\}\\) ൽ നിർവചിച്ചിട്ടുള്ളതായാൽ അത് ഇക്വിലൻസ് റിലേഷൻ ആണെന്ന് തെളിയിക്കുക. (3)"
+      }
+    },
+    {
+      "ref": "Q10", "questionNumber": "10", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Matrices", "subtopic": "Symmetric and Skew-Symmetric Matrices", "difficulty": "EASY",
+      "stem": "(a) Express \\(A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\) as the sum of symmetric and skew symmetric matrix. (2)\n(b) Prove that A in part (a) satisfies \\(A^2 - 5A + 7I = 0\\). (2)",
+      "solution": "(a) \\(A' = \\begin{bmatrix} 3 & -1 \\\\ 1 & 2 \\end{bmatrix}\\).\n\nSymmetric part \\(P = \\dfrac{1}{2}(A + A') = \\dfrac{1}{2}\\begin{bmatrix} 6 & 0 \\\\ 0 & 4 \\end{bmatrix} = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}\\).\n\nSkew symmetric part \\(Q = \\dfrac{1}{2}(A - A') = \\dfrac{1}{2}\\begin{bmatrix} 0 & 2 \\\\ -2 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\).\n\n\\(A = P + Q\\), with \\(P' = P\\) and \\(Q' = -Q\\).\n\n(b) \\(A^2 = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix} = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\).\n\n\\(A^2 - 5A + 7I = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix} - \\begin{bmatrix} 15 & 5 \\\\ -5 & 10 \\end{bmatrix} + \\begin{bmatrix} 7 & 0 \\\\ 0 & 7 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} = O\\).",
+      "ml": {
+        "stem": "(a) \\(A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\) എന്ന മെട്രിക്സിനെ സിമട്രിക് മെട്രിക്സിന്റെയും, സ്ക്യൂസിമട്രിക് മാട്രിക്സിന്റെയും തുകയായി എഴുതുക. (2)\n(b) പാർട്ട് (a) യിലെ A എന്നത് \\(A^2 - 5A + 7I = 0\\) ൽ ശരി എന്ന് തെളിയിക്കുക. (2)"
+      }
+    },
+    {
+      "ref": "Q11", "questionNumber": "11", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Application of Derivatives", "subtopic": "Maxima and Minima", "difficulty": "MODERATE",
+      "stem": "Show that of among all rectangles inscribed in a given circle, the square has the maximum area.",
+      "solution": "Let the circle have radius r and the rectangle sides x and y. The diagonal is a diameter: \\(x^2 + y^2 = 4r^2\\), so \\(y = \\sqrt{4r^2 - x^2}\\).\n\nArea \\(A = x\\sqrt{4r^2 - x^2}\\).\n\n\\(\\dfrac{dA}{dx} = \\sqrt{4r^2 - x^2} - \\dfrac{x^2}{\\sqrt{4r^2 - x^2}} = \\dfrac{4r^2 - 2x^2}{\\sqrt{4r^2 - x^2}}\\).\n\n\\(\\dfrac{dA}{dx} = 0\\) gives \\(x^2 = 2r^2\\), \\(x = \\sqrt{2}\\,r\\).\n\n\\(\\dfrac{d^2A}{dx^2} = \\dfrac{2x^3 - 12r^2x}{(4r^2 - x^2)^{3/2}}\\); at \\(x = \\sqrt{2}\\,r\\) this is \\(\\dfrac{4\\sqrt{2}r^3 - 12\\sqrt{2}r^3}{(2r^2)^{3/2}} = -4 < 0\\), so the area is maximum there.\n\nThen \\(y = \\sqrt{4r^2 - 2r^2} = \\sqrt{2}\\,r = x\\): the rectangle of maximum area is a square.",
+      "ml": {
+        "stem": "ഒരു വൃത്തത്തിൽ ഇൻസ്ക്രൈബ് ചെയ്തിരിക്കുന്ന ചതുരങ്ങളിൽ സമചതുരത്തിനാണ് ഏറ്റവും ഉയർന്ന പരപ്പളവെന്ന് തെളിയിക്കുക."
+      }
+    },
+    {
+      "ref": "Q12", "questionNumber": "12", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Three Dimensional Geometry", "subtopic": "Equation of a Line in Space", "difficulty": "MODERATE",
+      "stem": "Given lines \\(\\vec{r} = 3\\hat{i} + \\hat{j} - 2\\hat{k} + \\lambda(\\hat{i} - \\hat{j} - 2\\hat{k})\\) and \\(\\vec{r} = 2\\hat{i} - \\hat{j} - 56\\hat{k} + \\mu(3\\hat{i} - 5\\hat{j} - 4\\hat{k})\\)\n(a) Obtain a vector perpendicular to both lines. (2)\n(b) Find the equation of the line perpendicular to given lines and passing through the point (1, 2, 3). (2)",
+      "solution": "(a) The directions are \\(\\vec{b}_1 = \\hat{i} - \\hat{j} - 2\\hat{k}\\) and \\(\\vec{b}_2 = 3\\hat{i} - 5\\hat{j} - 4\\hat{k}\\).\n\n\\(\\vec{b}_1 \\times \\vec{b}_2 = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & -2 \\\\ 3 & -5 & -4 \\end{vmatrix} = \\hat{i}(4 - 10) - \\hat{j}(-4 + 6) + \\hat{k}(-5 + 3) = -6\\hat{i} - 2\\hat{j} - 2\\hat{k}\\).\n\nSo \\(-6\\hat{i} - 2\\hat{j} - 2\\hat{k}\\), or any multiple such as \\(3\\hat{i} + \\hat{j} + \\hat{k}\\), is perpendicular to both lines.\n\n(b) \\(\\vec{r} = (\\hat{i} + 2\\hat{j} + 3\\hat{k}) + t(3\\hat{i} + \\hat{j} + \\hat{k})\\), or in Cartesian form \\(\\dfrac{x - 1}{3} = \\dfrac{y - 2}{1} = \\dfrac{z - 3}{1}\\).",
+      "ml": {
+        "stem": "\\(\\vec{r} = 3\\hat{i} + \\hat{j} - 2\\hat{k} + \\lambda(\\hat{i} - \\hat{j} - 2\\hat{k})\\)\n\\(\\vec{r} = 2\\hat{i} - \\hat{j} - 56\\hat{k} + \\mu(3\\hat{i} - 5\\hat{j} - 4\\hat{k})\\)\nഎന്നിവ രണ്ടുരേഖകളായാൽ\n(a) രണ്ട് രേഖകൾക്കും ലംബമായ ഒരു വെക്ടർ കണ്ടെത്തുക. (2)\n(b) രണ്ട് രേഖകൾക്കും ലംബമായി (1, 2, 3)ൽ കൂടി കടന്നുപോകുന്ന രേഖയുടെ സമവാക്യം കണ്ടെത്തുക. (2)"
+      }
+    },
+    {
+      "ref": "Q13", "questionNumber": "13", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Application of Integrals", "subtopic": "Area Under Simple Curves", "difficulty": "MODERATE",
+      "stem": "Using integration, find the area of the region bounded by the ellipse \\(\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1\\) in the first quadrant.",
+      "solution": "In the first quadrant \\(y = \\dfrac{3}{2}\\sqrt{4 - x^2}\\), and x runs from 0 to 2.\n\nArea \\(= \\displaystyle\\int_0^2 \\dfrac{3}{2}\\sqrt{4 - x^2}\\,dx = \\dfrac{3}{2}\\left[\\dfrac{x}{2}\\sqrt{4 - x^2} + \\dfrac{4}{2}\\sin^{-1}\\dfrac{x}{2}\\right]_0^2\\)\n\n\\(= \\dfrac{3}{2}\\left[0 + 2\\cdot\\dfrac{\\pi}{2} - 0\\right] = \\dfrac{3\\pi}{2}\\) square units.",
+      "ml": {
+        "stem": "ഇന്റഗ്രേഷൻ ഉപയോഗിച്ച് \\(\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1\\) എന്ന എലിപ്സിന്റെ ഫസ്റ്റ് ക്വാഡ്രന്റിലെ പരപ്പളവ് കണ്ടെത്തുക."
+      }
+    },
+    {
+      "ref": "Q14", "questionNumber": "14", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Vector Algebra", "subtopic": "Vector (Cross) Product", "difficulty": "EASY",
+      "stem": "(a) If \\(\\hat{i}, \\hat{j}, \\hat{k}\\) are unit vectors in the coordinate system, then the value of \\(\\hat{i}\\cdot(\\hat{j}\\times\\hat{k}) + \\hat{j}\\cdot(\\hat{i}\\times\\hat{k}) + \\hat{k}\\cdot(\\hat{i}\\times\\hat{j})\\) is __________. (1)\n(A) 0\n(B) \\(-1\\)\n(C) 1\n(D) 3\n(b) Using vectors, find the area of the triangle with vertices (1, 1, 1), (1, 2, 3) and (2, 3, 1). (3)",
+      "solution": "(a) (C) 1. \\(\\hat{j}\\times\\hat{k} = \\hat{i}\\), \\(\\hat{i}\\times\\hat{k} = -\\hat{j}\\), \\(\\hat{i}\\times\\hat{j} = \\hat{k}\\), so the sum is \\(1 + (-1) + 1 = 1\\).\n\n(b) With \\(A(1, 1, 1)\\), \\(B(1, 2, 3)\\), \\(C(2, 3, 1)\\): \\(\\overrightarrow{AB} = \\hat{j} + 2\\hat{k}\\), \\(\\overrightarrow{AC} = \\hat{i} + 2\\hat{j}\\).\n\n\\(\\overrightarrow{AB}\\times\\overrightarrow{AC} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 0 & 1 & 2 \\\\ 1 & 2 & 0 \\end{vmatrix} = -4\\hat{i} + 2\\hat{j} - \\hat{k}\\), with magnitude \\(\\sqrt{16 + 4 + 1} = \\sqrt{21}\\).\n\nArea \\(= \\dfrac{1}{2}|\\overrightarrow{AB}\\times\\overrightarrow{AC}| = \\dfrac{\\sqrt{21}}{2}\\) square units.",
+      "ml": {
+        "stem": "(a) \\(\\hat{i}, \\hat{j}, \\hat{k}\\) മൂന്ന് യൂണിറ്റ്വെക്ടേഴ്സ് ആയാൽ \\(\\hat{i}\\cdot(\\hat{j}\\times\\hat{k}) + \\hat{j}\\cdot(\\hat{i}\\times\\hat{k}) + \\hat{k}\\cdot(\\hat{i}\\times\\hat{j})\\) യുടെ വില. (1)\n(A) 0\n(B) \\(-1\\)\n(C) 1\n(D) 3\n(b) വെക്ടർ ഉപയോഗിച്ച് (1, 1, 1), (1, 2, 3), (2, 3, 1) ശീർഷങ്ങളായി വരുന്ന ത്രികോണത്തിന്റെ പരപ്പളവ് കാണുക. (3)"
+      }
+    },
+    {
+      "ref": "Q15", "questionNumber": "15", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Probability", "subtopic": "Bayes' Theorem", "difficulty": "MODERATE",
+      "stem": "Given three identical boxes I, II and III, each containing two coins. In box I, both coins are gold, in box II, both are silver and in box III, there is one gold and one silver coin. A person chooses a box at random and takes out a coin. If the coin is of gold, what is the probability that the other coin in the box is also of gold?",
+      "solution": "Let \\(E_1, E_2, E_3\\) be the events that box I, II, III is chosen, \\(P(E_1) = P(E_2) = P(E_3) = \\dfrac{1}{3}\\), and A the event that the coin drawn is gold.\n\n\\(P(A/E_1) = 1\\), \\(P(A/E_2) = 0\\), \\(P(A/E_3) = \\dfrac{1}{2}\\).\n\nThe other coin is gold only if box I was chosen. By Bayes' theorem:\n\\(P(E_1/A) = \\dfrac{\\frac{1}{3}\\times1}{\\frac{1}{3}\\times1 + \\frac{1}{3}\\times0 + \\frac{1}{3}\\times\\frac{1}{2}} = \\dfrac{1}{1 + \\frac{1}{2}} = \\dfrac{2}{3}\\).",
+      "ml": {
+        "stem": "രണ്ട് നാണയങ്ങൾ വീതമുള്ള മൂന്ന് പെട്ടികളുണ്ട്. ഒന്നാമത്തെ പെട്ടിയിൽ രണ്ട് സ്വർണ്ണ നാണയങ്ങളും രണ്ടാമത്തെ പെട്ടിയിൽ രണ്ട് വെള്ളി നാണയങ്ങളും മൂന്നാമത്തെ പെട്ടിയിൽ ഒരു സ്വർണ്ണനാണയവും ഒരു പെള്ളി നാണയവുമാണുള്ളത്. ഒരാൾ റാന്റമായി ഒരു പെട്ടിയും അതിൽ നിന്ന് ഒരു നാണയവും എടുക്കുന്നു. എടുത്ത നാണയം സ്വർണ്ണമാണങ്കിൽ അതിലുള്ള രണ്ടാമത്തെ നാണയം സ്വർണ്ണമാകാനുള്ള പ്രോബബിലിറ്റി കാണുക."
+      }
+    },
+    {
+      "ref": "Q16", "questionNumber": "16", "section": "2", "marks": 4, "format": "subjective",
+      "chapter": "Differential Equations", "subtopic": "Linear Differential Equations", "difficulty": "MODERATE",
+      "stem": "(a) Prove that \\(y = \\cos x + A\\), (A is an arbitrary constant) is a solution of the differential equation \\(\\dfrac{dy}{dx} + \\sin x = 0\\). (1)\n(b) Consider the differential equation \\(x\\dfrac{dy}{dx} + 2y = x^2\\)\n(i) Find the integrating factor. (1)\n(ii) Write the general solution. (2)",
+      "solution": "(a) \\(y = \\cos x + A\\) gives \\(\\dfrac{dy}{dx} = -\\sin x\\), so \\(\\dfrac{dy}{dx} + \\sin x = -\\sin x + \\sin x = 0\\). Hence it is a solution.\n\n(b) Dividing by x: \\(\\dfrac{dy}{dx} + \\dfrac{2}{x}y = x\\), a linear equation with \\(P = \\dfrac{2}{x}\\), \\(Q = x\\).\n\n(i) I.F. \\(= e^{\\int \\frac{2}{x}dx} = e^{2\\log x} = x^2\\).\n\n(ii) \\(y\\cdot x^2 = \\displaystyle\\int x\\cdot x^2\\,dx = \\dfrac{x^4}{4} + C\\), so \\(y = \\dfrac{x^2}{4} + \\dfrac{C}{x^2}\\).",
+      "ml": {
+        "stem": "(a) \\(y = \\cos x + A\\) എന്നത് \\(\\dfrac{dy}{dx} + \\sin x = 0\\) എന്ന ഡിഫറൻഷ്യൽ സമവാക്യത്തിന്റെ സൊല്യൂഷൻ ആണെന്ന് തെളിയിക്കുക. (A is an arbitrary constant) (1)\n(b) \\(x\\dfrac{dy}{dx} + 2y = x^2\\) എന്ന ഡിഫറൻഷ്യൽ സമവാക്യം പരിഗണിക്കുക.\n(i) ഇന്റഗ്രേറ്റിങ്ങ് ഫാക്ടർ കാണുക. (1)\n(ii) ജനറൽ സൊല്യൂഷൻ എഴുതുക. (2)"
+      }
+    },
+    {
+      "ref": "Q17", "questionNumber": "17", "section": "3", "marks": 6, "format": "subjective",
+      "chapter": "Continuity and Differentiability", "subtopic": "Logarithmic Differentiation", "difficulty": "MODERATE",
+      "stem": "(a) If \\(x = ct\\), \\(y = \\dfrac{c}{t}\\), then find \\(\\dfrac{d^2y}{dx^2}\\) (2)\n(b) Find \\(\\dfrac{dy}{dx}\\) of the following:\n(i) \\(x^{\\frac{1}{3}} + y^{\\frac{1}{3}} = a^{\\frac{1}{3}}\\) (2)\n(ii) \\(y = (\\sin x)^{\\cos x}\\) (2)",
+      "solution": "(a) \\(\\dfrac{dx}{dt} = c\\), \\(\\dfrac{dy}{dt} = -\\dfrac{c}{t^2}\\), so \\(\\dfrac{dy}{dx} = -\\dfrac{1}{t^2}\\).\n\n\\(\\dfrac{d^2y}{dx^2} = \\dfrac{d}{dt}\\left(-\\dfrac{1}{t^2}\\right)\\cdot\\dfrac{dt}{dx} = \\dfrac{2}{t^3}\\cdot\\dfrac{1}{c} = \\dfrac{2}{ct^3}\\).\n\n(b)(i) Differentiating: \\(\\dfrac{1}{3}x^{-2/3} + \\dfrac{1}{3}y^{-2/3}\\dfrac{dy}{dx} = 0\\), so \\(\\dfrac{dy}{dx} = -\\dfrac{y^{2/3}}{x^{2/3}} = -\\left(\\dfrac{y}{x}\\right)^{2/3}\\).\n\n(ii) \\(\\log y = \\cos x\\,\\log\\sin x\\). Differentiating:\n\\(\\dfrac{1}{y}\\dfrac{dy}{dx} = -\\sin x\\,\\log\\sin x + \\cos x\\cdot\\dfrac{\\cos x}{\\sin x}\\).\n\n\\(\\dfrac{dy}{dx} = (\\sin x)^{\\cos x}\\left[\\cos x\\cot x - \\sin x\\,\\log\\sin x\\right]\\).",
+      "ml": {
+        "stem": "(a) \\(x = ct\\), \\(y = \\dfrac{c}{t}\\) ആയാൽ \\(\\dfrac{d^2y}{dx^2}\\) കണ്ടെത്തുക. (2)\n(b) \\(\\dfrac{dy}{dx}\\) കണ്ടെത്തുക :\n(i) \\(x^{\\frac{1}{3}} + y^{\\frac{1}{3}} = a^{\\frac{1}{3}}\\) (2)\n(ii) \\(y = (\\sin x)^{\\cos x}\\) (2)"
+      }
+    },
+    {
+      "ref": "Q18", "questionNumber": "18", "section": "3", "marks": 6, "format": "subjective",
+      "chapter": "Determinants", "subtopic": "Solving System of Linear Equations", "difficulty": "MODERATE",
+      "stem": "Consider the system of equations,\n\\(2x + 3y + 3z = 5\\)\n\\(x - 2y + z = -4\\)\n\\(3x - y - 2z = 3\\)\n(i) Write its matrix form. (1)\n(ii) Prove that the system is consistent. (1)\n(iii) Solve the system using matrix method. (4)",
+      "solution": "(i) \\(AX = B\\) with \\(A = \\begin{bmatrix} 2 & 3 & 3 \\\\ 1 & -2 & 1 \\\\ 3 & -1 & -2 \\end{bmatrix}\\), \\(X = \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 5 \\\\ -4 \\\\ 3 \\end{bmatrix}\\).\n\n(ii) \\(|A| = 2(4 + 1) - 3(-2 - 3) + 3(-1 + 6) = 10 + 15 + 15 = 40 \\neq 0\\). So \\(A^{-1}\\) exists and the system is consistent, with a unique solution.\n\n(iii) Cofactors: \\(A_{11} = 5, A_{12} = 5, A_{13} = 5\\); \\(A_{21} = 3, A_{22} = -13, A_{23} = 11\\); \\(A_{31} = 9, A_{32} = 1, A_{33} = -7\\).\n\n\\(\\operatorname{adj}A = \\begin{bmatrix} 5 & 3 & 9 \\\\ 5 & -13 & 1 \\\\ 5 & 11 & -7 \\end{bmatrix}\\), \\(A^{-1} = \\dfrac{1}{40}\\operatorname{adj}A\\).\n\n\\(X = A^{-1}B = \\dfrac{1}{40}\\begin{bmatrix} 25 - 12 + 27 \\\\ 25 + 52 + 3 \\\\ 25 - 44 - 21 \\end{bmatrix} = \\dfrac{1}{40}\\begin{bmatrix} 40 \\\\ 80 \\\\ -40 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix}\\).\n\nSo \\(x = 1\\), \\(y = 2\\), \\(z = -1\\).",
+      "ml": {
+        "stem": "താഴെ കൊടുത്തിരിക്കുന്ന ഒരു കൂട്ടം സമവാക്യങ്ങൾ പരിഗണിക്കുക\n\\(2x + 3y + 3z = 5\\)\n\\(x - 2y + z = -4\\)\n\\(3x - y - 2z = 3\\)\n(i) മെട്രിക്സ് ഉപയോഗിച്ച് സമവാക്യത്തെ എഴുതുക. (1)\n(ii) സമവാക്യങ്ങൾ കൺസിസ്റ്റന്റ് ആണെന്ന് തെളിയിക്കുക. (1)\n(iii) മെട്രിക്സ് ഉപയോഗിച്ച് സമവാക്യങ്ങളുടെ പരിഹാരം കാണുക. (4)"
+      }
+    },
+    {
+      "ref": "Q19", "questionNumber": "19", "section": "3", "marks": 6, "format": "subjective",
+      "chapter": "Integrals", "subtopic": "Integration by Partial Fractions", "difficulty": "MODERATE",
+      "stem": "Evaluate the following:\n(i) \\(\\displaystyle\\int \\dfrac{x}{(x+1)(x+2)}\\,dx\\) (1)\n(ii) \\(\\displaystyle\\int \\dfrac{1}{x^2 - 6x + 13}\\,dx\\) (1)\n(iii) \\(\\displaystyle\\int_0^4 |x - 1|\\,dx\\) (4)",
+      "solution": "(i) \\(\\dfrac{x}{(x+1)(x+2)} = \\dfrac{-1}{x+1} + \\dfrac{2}{x+2}\\), so the integral is \\(-\\log|x+1| + 2\\log|x+2| + C = \\log\\dfrac{(x+2)^2}{|x+1|} + C\\).\n\n(ii) \\(x^2 - 6x + 13 = (x - 3)^2 + 2^2\\), so the integral is \\(\\dfrac{1}{2}\\tan^{-1}\\dfrac{x - 3}{2} + C\\).\n\n(iii) \\(|x - 1| = 1 - x\\) for \\(0 \\le x \\le 1\\) and \\(x - 1\\) for \\(1 \\le x \\le 4\\).\n\n\\(\\displaystyle\\int_0^4 |x - 1|\\,dx = \\int_0^1 (1 - x)\\,dx + \\int_1^4 (x - 1)\\,dx = \\left[x - \\dfrac{x^2}{2}\\right]_0^1 + \\left[\\dfrac{x^2}{2} - x\\right]_1^4\\)\n\n\\(= \\dfrac{1}{2} + \\left[(8 - 4) - \\left(\\dfrac{1}{2} - 1\\right)\\right] = \\dfrac{1}{2} + \\dfrac{9}{2} = 5\\).",
+      "ml": {
+        "stem": "വില കണ്ടുപിടിക്കുക :\n(i) \\(\\displaystyle\\int \\dfrac{x}{(x+1)(x+2)}\\,dx\\) (1)\n(ii) \\(\\displaystyle\\int \\dfrac{1}{x^2 - 6x + 13}\\,dx\\) (1)\n(iii) \\(\\displaystyle\\int_0^4 |x - 1|\\,dx\\) (4)"
+      }
+    },
+    {
+      "ref": "Q20", "questionNumber": "20", "section": "3", "marks": 6, "format": "subjective",
+      "chapter": "Linear Programming", "subtopic": "Graphical Solution and the Feasible Region", "difficulty": "MODERATE",
+      "stem": "Using graphical method, solve the Linear Programming\nMaximize, \\(Z = 3x + 4y\\)\nsubject to the constraints\n\\(x + 2y \\le 10\\)\n\\(3x + y \\le 15;\\ x \\ge 0,\\ y \\ge 0\\)",
+      "solution": "Draw the lines \\(x + 2y = 10\\) (through (10, 0) and (0, 5)) and \\(3x + y = 15\\) (through (5, 0) and (0, 15)). The feasible region is the quadrilateral OABC on the origin's side of both lines in the first quadrant.\n\nThe lines meet where \\(y = 15 - 3x\\) and \\(x + 30 - 6x = 10\\): \\(x = 4\\), \\(y = 3\\).\n\nCorner points and values of Z:\n\n| Corner point | \\(Z = 3x + 4y\\) |\n|---|---|\n| O(0, 0) | 0 |\n| A(5, 0) | 15 |\n| B(4, 3) | 24 |\n| C(0, 5) | 20 |\n\nThe maximum value of Z is 24, at \\(x = 4\\), \\(y = 3\\).",
+      "ml": {
+        "stem": "ഗ്രാഫ് വരച്ച് ചുവടെ കൊടുത്തിരിക്കുന്ന ലീനിയർ പ്രോഗ്രാമിംങ്ങ് പ്രശ്നം പരിഹരിക്കുക.\nMaximize, \\(Z = 3x + 4y\\)\nsubject to the constraints\n\\(x + 2y \\le 10\\)\n\\(3x + y \\le 15;\\ x \\ge 0,\\ y \\ge 0\\)"
+      }
+    }
+  ]
+}
