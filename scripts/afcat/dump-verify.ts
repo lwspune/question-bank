@@ -30,7 +30,10 @@ for (const { file, fileIndex, records } of loadChapter(chapter, filesArg())) {
     if (ov?.exclude) return [];
     const opt = (l: "A" | "B" | "C" | "D", i: number) => ov?.options?.[l] ?? r.options[i];
     // A Group E picture holds the problem AND answer figures: the solver must look at it.
-    const picture = r.image ? join(dirname(sourcePathOf(file)), r.image) : undefined;
+    // A Group C book figure: the crop `attach-figures.ts --crop-only` made (run it first).
+    const crop = r.figure ? join(OUT, chapter.id, "figures", `${file.key}-${id}.png`) : undefined;
+    if (crop && !existsSync(crop)) throw new Error(`${id}: no crop at ${crop}; run attach-figures.ts ${chapter.id} --crop-only first`);
+    const picture = r.image ? join(dirname(sourcePathOf(file)), r.image) : crop;
     return [{ id, stem: ov?.stem ?? r.stem, ...(picture ? { picture } : {}), options: { A: opt("A", 0), B: opt("B", 1), C: opt("C", 2), D: opt("D", 3) } }];
   });
   for (let p = 0; p * size < qs.length; p++) {

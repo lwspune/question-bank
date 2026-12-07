@@ -249,14 +249,32 @@ with no error.
 | Figure Coding | E: 1 set | 19 | 18 | 1 | 1 | PUBLIC 2026-12-07 |
 | Embedded Figures | E: 3 sets | 44 | 42 | 2 | 0 | PUBLIC 2026-12-07 |
 | Cubes and Dice | E: 1 set | 27 | 23 | 4 | 0 | PUBLIC 2026-12-07 |
-| **Total** | | **363** | **351** | **12** | **9** | 198 with a picture |
+| Venn Diagrams | C: 1 book chapter | 67 | 65 (27 `pyq`) | 2 | 1 | PUBLIC 2026-12-07 |
+| **Total** | | **430** | **416** | **14** | **10** | 263 with a picture |
 
 Every disputed row is settled in `data/<ch>.overrides.json` (a "key stands"
-reason where the sheet was right and the blind pass wrong). Not taken yet:
-Cadetprep `11. Venn Diagram` (homework `.docx`/`.xlsx`), and the LWS class-notes
-folder `AFCAT_CDS\...\01. Reasoning` (Missing Number, Venn Diagram, Pattern
-Series: figure series and completion, plus the Arihant AFCAT and "Reasoning
-Marathon" PDFs).
+reason where the sheet was right and the blind pass wrong).
+
+**Venn Diagrams** is a Group C book chapter (`root: "reasoning-books"`): Conquer
+the Sky AFCAT pp 43-47, the PDF the Cadetprep `11. Venn Diagram` homework files
+were converted from, so those files are not read. 40 model questions are
+practice; the 27 AFCAT past-year questions (2015 I to 2019 I) are `pyq`, their
+`pyq_note` naming the chapter's own subject (`commitGroups(..., subject)`).
+The options are the book's drawn diagrams, so each row carries its crop and
+`lockOptionOrder`; a shared diagram block (model Q1-13, 15-19, 20-21) is
+attached to every question it serves. Crop boxes were found from the page's
+drawings and words in a region below each stem and set with `pad: 0` (the
+default 6-point pad pulls in the stem's last line). `dump-verify.ts` now puts a
+Group C crop in the packet as `picture`, so a blind agent can see it: one agent
+solved all 67 blind, 6 disputes (9%), settled by hand: 1 key corrected
+(Mountains, Earth, Forests: forests grow on mountains), 3 keys stand, 2
+practice rows left out (two readings; no figure fits). A Venn key often rests on
+a convention (every teacher is a graduate; "amphibian" in its everyday sense),
+so read the agent's reasoning, not just its letter.
+
+Not taken yet: the LWS class-notes folder `AFCAT_CDS\...\01. Reasoning`
+(Missing Number, Pattern Series: figure series and completion, plus the
+Arihant AFCAT and "Reasoning Marathon" PDFs).
 
 ## Chapter status
 
