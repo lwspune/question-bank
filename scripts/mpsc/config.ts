@@ -62,6 +62,47 @@ export const SSP_2023_DIR = "C:/Users/vilas/Downloads/mpsc-ssp-2023-2025";
  * file links only work through its own pages; see README "Sources".
  */
 export const MPSC_2026_DIR = "C:/Users/vilas/Downloads/mpsc-2026";
+
+/**
+ * Group B & C prelims 2015-2017 (2026-12-07): MPSC's booklets and revised keys as
+ * posted on mpscmaterial.com, `paper-<post>-<year>.pdf` / `key-<post>-<year>.pdf`.
+ * The booklets are scans with the site's address in the bottom margin, outside
+ * every question: never crop it into a figure.
+ */
+export const MPSC_2015_DIR = "C:/Users/vilas/Downloads/mpsc-2015-2017";
+
+/**
+ * The fixed chapter list for Group B & C papers added from 2026-12-07 (merge
+ * refuses anything else). The first fourteen papers were transcribed with no list,
+ * and the live bank picked up near-duplicates ("Local Self Government" beside
+ * "Local Self-Government", "Maharashtra Economy" beside "Economy of Maharashtra",
+ * "Awards and Honours" beside "Books, Awards and Persons"); this list keeps the
+ * main live name of each and adds only what an older paper may need.
+ */
+export const GBC_CHAPTERS: Record<string, readonly string[]> = {
+  History: [
+    "Ancient India", "Medieval India", "Modern India: British Rule", "Socio-Religious Reform Movements",
+    "Indian National Movement", "History of Maharashtra", "Post-Independence India", "Art and Culture", "World History",
+  ],
+  Geography: ["Physical Geography", "Geography of India", "Geography of Maharashtra", "World Geography", "Human Geography"],
+  Polity: ["Indian Constitution", "Local Self-Government", "Centre-State Relations", "Maharashtra Administration", "Political Theory"],
+  Economics: ["Indian Economy", "Economy of Maharashtra", "Government Schemes and Programmes", "Commerce and Accounts"],
+  "General Science": ["Physics", "Chemistry", "Biology", "Health and Diseases", "Environment"],
+  "Current Affairs": [
+    "National Affairs", "International Affairs", "Maharashtra Affairs", "Books, Awards and Persons", "Sports",
+    "Science, Technology and Space", "Defence and Security", "Economy in News", "Important Days", "Environment in News",
+  ],
+  "Reasoning and Aptitude": [
+    "Logical Reasoning", "Arithmetic", "Quantitative Aptitude", "Data Interpretation", "Non-Verbal Reasoning", "Verbal Reasoning",
+  ],
+};
+
+/** The 2017 Group C booklets: GS and aptitude plus a Marathi and an English section (the Mains lists). */
+export const GBC_C_2017_CHAPTERS: Record<string, readonly string[]> = {
+  ...GBC_CHAPTERS,
+  Marathi: MAINS_CHAPTERS.Marathi as readonly string[],
+  English: MAINS_CHAPTERS.English as readonly string[],
+};
 const FINAL_KEY_2025: Record<string, string> = {
   gs: `${MPSC_2026_DIR}/key-gs-2025-final.pdf`,
   csat: `${MPSC_2026_DIR}/key-csat-2025-final.pdf`,
@@ -198,6 +239,27 @@ export const PAPERS: Paper[] = [
       sourcePdf: `${MPSC_2026_DIR}/paper-${file}.pdf`,
       keyPdf: `${MPSC_2026_DIR}/key-${file}.pdf`,
       bookletSet: "A",
+    })
+  ),
+  // From mpscmaterial.com (2026-12-07): the post-wise prelims before the combined
+  // exam, and the 2017 Group C papers that sat apart from 2017-c. Each booklet and
+  // MPSC's revised (final) key its own file in MPSC_2015_DIR, all Set A, +1/-1/4.
+  ...([
+    ["2015-aso", "B", 2015, "2015-07-05", "B06", "aso-2015", 44, "Group B (Assistant) · 5 Jul 2015"],
+    ["2015-sti", "B", 2015, "2016-06-19", "T07", "sti-2015", 48, "Group B (STI) · 19 Jun 2016"],
+    ["2016-aso", "B", 2016, "2016-07-31", "V07", "aso-2016", 48, "Group B (ASO) · 31 Jul 2016"],
+    ["2016-sti", "B", 2016, "2017-01-29", "U08", "sti-2016", 48, "Group B (STI) · 29 Jan 2017"],
+    ["2016-psi", "B", 2016, "2017-03-12", "V08", "psi-2016", 44, "Group B (PSI) · 12 Mar 2017"],
+    ["2017-c-clerk", "C", 2017, "2017-06-11", "G09", "clerk-2017", 16, "Group C (Clerk-Typist) · 11 Jun 2017"],
+    ["2017-c-ta", "C", 2017, "2017-08-20", "U09", "ta-2017", 16, "Group C (Tax Assistant) · 20 Aug 2017"],
+  ] as const).map(([id, group, year, date, code, file, pages, label]) =>
+    paper(id, group, year, date, code, [1, pages], [1, 2], label, {
+      sourcePdf: `${MPSC_2015_DIR}/paper-${file}.pdf`,
+      keyPdf: `${MPSC_2015_DIR}/key-${file}.pdf`,
+      bookletSet: "A",
+      // The 2017 Group C booklets add a Marathi section (Marathi only) and an
+      // English section (English only) to GS and aptitude printed in Marathi only.
+      chapters: group === "C" ? GBC_C_2017_CHAPTERS : GBC_CHAPTERS,
     })
   ),
 ];
