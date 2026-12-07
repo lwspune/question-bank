@@ -637,8 +637,8 @@ export type PyqSitting = { year: number; sitting: "I" | "II" };
  * ("CDS (I) 2018 — Elementary Mathematics"). The bracket says where it came
  * from; publicPyqNote strips it before display, so only the sitting shows.
  */
-export function pyqNoteOf(p: PyqSitting): string {
-  return `AFCAT (${p.sitting}) ${p.year} — Numerical Ability [from a published compilation (Conquer the Sky AFCAT), not the original paper; the answer was derived by a blind pass and checked against the book's key]`;
+export function pyqNoteOf(p: PyqSitting, subject = "Numerical Ability"): string {
+  return `AFCAT (${p.sitting}) ${p.year} — ${subject} [from a published compilation (Conquer the Sky AFCAT), not the original paper; the answer was derived by a blind pass and checked against the book's key]`;
 }
 
 /**
@@ -649,7 +649,8 @@ export function pyqNoteOf(p: PyqSitting): string {
  */
 export function commitGroups<R extends { questionNumber?: string }>(
   rows: R[],
-  records: Map<string, { pyq?: PyqSitting }>
+  records: Map<string, { pyq?: PyqSitting }>,
+  subject?: string
 ): { kind: "practice" | "pyq"; year?: number; note?: string; rows: R[] }[] {
   const practice: R[] = [];
   const bySitting = new Map<string, { p: PyqSitting; rows: R[] }>();
@@ -665,7 +666,7 @@ export function commitGroups<R extends { questionNumber?: string }>(
   }
   return [
     ...(practice.length ? [{ kind: "practice" as const, rows: practice }] : []),
-    ...[...bySitting.values()].map((s) => ({ kind: "pyq" as const, year: s.p.year, note: pyqNoteOf(s.p), rows: s.rows })),
+    ...[...bySitting.values()].map((s) => ({ kind: "pyq" as const, year: s.p.year, note: pyqNoteOf(s.p, subject), rows: s.rows })),
   ];
 }
 

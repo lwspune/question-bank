@@ -34,6 +34,7 @@ export type ExamSlug =
   | "mp-12"
   | "rajasthan-12"
   | "rajasthan-10"
+  | "mp-10"
   | "tamil-nadu-12"
   | "telangana-12"
   | "kerala-12"
@@ -768,6 +769,27 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
     board: "Rajasthan Board",
+    std: 10,
+  },
+  {
+    slug: "mp-10",
+    passScope: "free", // Class 9-10: no pass needed (migration 0210)
+    tier: "school",
+    goal: "boards",
+    displayName: "MP Board Class 10",
+    examName: "MP Board Class 10", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // MPBSE's High School papers of 2023-2026 (scripts/mpbse-10/), Mathematics,
+    // Science and Social Science. No key is published, so every answer is ours.
+    // English only (owner, 2026-12-07): the Hindi print is not stored. NOT
+    // boardExam, for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Q1 prints six MCQs a paper (eight on 2023 Science), the rest
+    // is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
+    board: "MP Board",
     std: 10,
   },
   {

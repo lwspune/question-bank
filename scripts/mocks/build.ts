@@ -76,6 +76,7 @@ import {
   IPMAT_INDORE_PAPER,
   JIPMAT_PAPER,
   MPSC_GBC_PAPER,
+  MPSC_GBC_LANG_PAPER,
   MPSC_SSP_GS1_PAPER,
   MPSC_SSP_CSAT_PAPER,
   MPSC_SSP_CSAT_2021_PAPER,
@@ -130,7 +131,7 @@ import {
 import { deriveMhtCetSittings, mhtCetIncludeRows } from "./mhtcetSittings";
 import { deriveJeeSittings, JEE_SHIFT_SIZE } from "./jeeSittings";
 import { ipmatIndoreSittings, isGrace, jipmatSittings as deriveJipmatSittings } from "./ipmatSittings";
-import { CSAT_MOCK_PAPERS, deriveMpscSittings, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "./mpscSittings";
+import { CSAT_MOCK_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, deriveMpscSittings, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "./mpscSittings";
 import { ASP_PAPERS as MPSC_ASP_PAPERS, FSP_PAPERS as MPSC_FSP_PAPERS, PAPERS as MPSC_PAPERS, SSP_PAPERS as MPSC_SSP_PAPERS } from "../mpsc/config";
 import { deriveMainsSittings, mainsBlueprint } from "./mpscMainsSittings";
 import { PAPERS as MPSC_MAINS_PAPERS } from "../mpsc-mains/config";
@@ -1160,7 +1161,9 @@ async function main() {
     await buildFromSourceFiles(db, UPSC_CSAT_PAPER, upscSittings(2), run, "upscSittings.ts");
   }
   if (runMpsc) {
-    await buildFromSourceFiles(db, MPSC_GBC_PAPER, mpscSittings(), run, "mpscSittings.ts");
+    // The 2017 Group C booklets add a Marathi and an English section: their own blueprint.
+    await buildFromSourceFiles(db, MPSC_GBC_PAPER, mpscSittings(GBC_GS_PAPERS), run, "mpscSittings.ts");
+    await buildFromSourceFiles(db, MPSC_GBC_LANG_PAPER, mpscSittings(GBC_LANGUAGE_PAPERS), run, "mpscSittings.ts");
     await buildFromSourceFiles(db, MPSC_SSP_GS1_PAPER, mpscSittings(MPSC_SSP_PAPERS, sspMockTitle), run, "mpscSittings.ts");
     // CSAT: covers from 2021 on cut a quarter for a wrong answer, every earlier one a third.
     const csat = (quarter: boolean) => CSAT_MOCK_PAPERS.filter((p) => (p.pyqYear >= 2021) === quarter);

@@ -20,7 +20,9 @@ the key the nearest one) and were animated; settled below.
 
 The 274 rows found in the MHT-CET (153) and JEE Mains (121) animation runs were settled on 2026-11-13, each checked against its source paper; see below.
 
-None open.
+| Question | Exam · chapter | Problem |
+|---|---|---|
+| `9e8a9b7c` | MP Board Class 10 · Social Science 2024 Q5(iv) | **Cannot be answered as printed.** "Who was the Bhai Bhonsle?": no person of this name is in the Class 10 NCERT History book, the MP chapter or any source found. PUBLIC with a Note and no answer. Owner to say who is meant (a misprint?), or leave as is. Found 2026-12-07 in the MP Board 10 ingestion. |
 
 ## Settled
 
