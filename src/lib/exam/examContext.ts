@@ -663,10 +663,18 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // reader), not whether the exam belongs to a board. That distinction is
     // recorded in the mh-ssc-10 entry above, which flipped to true only when its
     // Balbharati textbook layer landed — six days AFTER its PYQs did. ISC ships
-    // papers and no textbook, so /board would render an exam with nothing to
-    // read, and board:lint (which iterates BOARD_EXAMS over question_kind=
-    // 'practice' rows) would widen its scope to an exam that owns none.
-    // If an ISC textbook corpus is ever ingested, flip this then, not now.
+    // papers and no textbook, and board:lint iterates BOARD_EXAMS over
+    // question_kind='practice' rows. If an ISC textbook corpus is ever
+    // ingested, flip this then, not now.
+    //
+    // /board comes through `stateBoard` instead (2026-12-07, owner chose the
+    // NCERT mode): ISC follows the NCERT syllabus closely and 30 of its 39
+    // chapters (193 of 257 questions) carry an NCERT chapter's name, so each
+    // shows cbse-12's chapter beside ISC's past questions; the other 9 are
+    // listed apart, past questions only. Whole papers on /question-papers
+    // (scripts/cisce-pyq/paper.ts, built by papers:build).
+    pastPaperPages: true,
+    stateBoard: { textbook: "cbse-12" },
     //
     // mixedFormats from the LIVE count at the first ingest (2026-10-30: 59 MCQ
     // vs 198 subjective PUBLIC across 2025 + 2026 PCM), never from the papers:
@@ -691,6 +699,11 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // CISCE's Class 10 certificate: Mathematics + Science (Physics, Chemistry,
     // Biology) board papers 2025 + 2026, PYQ-only, so NOT practiceOnly. NOT
     // boardExam for the same reason as isc-12: no textbook-structured corpus.
+    // On /board as a state board with its OWN books (2026-12-07): 5 of its 59
+    // chapters share a CBSE name, so past questions by chapter only. Whole
+    // papers on /question-papers.
+    pastPaperPages: true,
+    stateBoard: { textbook: null },
     // mixedFormats from the LIVE count (2026-10-30: 120 MCQ vs 233 written PUBLIC).
     mixedFormats: true,
     board: "CISCE",

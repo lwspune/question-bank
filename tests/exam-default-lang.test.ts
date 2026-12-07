@@ -51,6 +51,8 @@ describe("hasQuestionPapers", () => {
     expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("tamil-nadu-12");
     expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("telangana-12");
     expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("kerala-12");
-    expect(QUESTION_PAPER_EXAMS.map((e) => e.slug)).toEqual(expect.arrayContaining(["cbse-12", "up-board-10", "up-board-12", "karnataka-12", "bihar-12", "bihar-10", "mp-12", "rajasthan-12", "tamil-nadu-12", "telangana-12", "kerala-12"]));
+    expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("icse-10");
+    expect(BOARD_EXAMS.map((e) => e.slug)).not.toContain("isc-12");
+    expect(QUESTION_PAPER_EXAMS.map((e) => e.slug)).toEqual(expect.arrayContaining(["cbse-12", "up-board-10", "up-board-12", "karnataka-12", "bihar-12", "bihar-10", "mp-12", "rajasthan-12", "tamil-nadu-12", "telangana-12", "kerala-12", "icse-10", "isc-12"]));
   });
 });

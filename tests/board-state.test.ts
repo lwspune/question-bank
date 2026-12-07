@@ -25,7 +25,7 @@ import { MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landingMin";
  */
 
 describe("the registry's state boards", () => {
-  it("names the ten state-board exams and which book each follows", () => {
+  it("names the twelve state-board exams and which book each follows (CISCE since 2026-12-07)", () => {
     const map = Object.fromEntries(STATE_BOARD_EXAMS.map((e) => [e.slug, e.stateBoard!.textbook]));
     expect(map).toEqual({
       "up-board-10": "cbse-10",
@@ -36,6 +36,8 @@ describe("the registry's state boards", () => {
       "mp-12": "cbse-12",
       "rajasthan-12": "cbse-12",
       "kerala-12": "cbse-12",
+      "isc-12": "cbse-12", // 30 of 39 chapters share an NCERT name (owner: option A)
+      "icse-10": null, // own books: 5 of 59 chapters match CBSE's
       "tamil-nadu-12": null,
       "telangana-12": null,
     });
@@ -185,6 +187,7 @@ describe("the /board index's state boards", () => {
   it("gives each board its own heading, alphabetical, even with one class", () => {
     expect(groups.map((g) => (g.kind === "family" ? g.label : "flat"))).toEqual([
       "Bihar Board",
+      "CISCE", // ICSE Class 10 + ISC Class 12, the picker's family name (2026-12-07)
       "Karnataka Board",
       "Kerala Board",
       "MP Board",
