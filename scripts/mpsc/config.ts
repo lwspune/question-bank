@@ -212,6 +212,45 @@ const paper = (
   ...extra,
 });
 
+/**
+ * The 2015-2017 papers' doubtful keys and defective questions (owner, 2026-12-07:
+ * notice + grace, MPSC's key kept, as for Forest and Agriculture on 2026-11-02).
+ */
+const MPSC_2015_NOTICES: Record<string, Record<number, { en: string; mr: string }>> = {
+  "2015-aso": {
+    62: notice(
+      "As printed the question says rural and urban families, but the Employment Guarantee Act 2005 (MGNREGA) guarantees work to rural households only. MPSC's key gives option B, the Act read as if the question said rural.",
+      "प्रश्नात ग्रामीण व शहरी कुटुंबे असे छापले आहे, परंतु रोजगार हमी कायदा 2005 (मनरेगा) फक्त ग्रामीण कुटुंबांनाच रोजगाराची हमी देतो. आयोगाच्या उत्तरतालिकेत पर्याय B, हा कायदा, दिला आहे; प्रश्न ग्रामीण कुटुंबांविषयी आहे असे समजून."
+    ),
+    72: notice(
+      "MPSC's key gives option B, that the series combination consumes more power. Across the same voltage V, two equal resistances R in series draw V²/2R and in parallel 2V²/R, so the series combination consumes less power, option C.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, सरळ जोडणीत जास्त पॉवर खर्च होईल, बरोबर दिला आहे. समान V विद्युत दाबाला दोन समान रोधक R सरळ जोडणीत V²/2R तर समांतर जोडणीत 2V²/R पॉवर खर्च करतात, म्हणून सरळ जोडणीत कमी पॉवर खर्च होते, म्हणजे पर्याय C."
+    ),
+  },
+  "2016-sti": {
+    90: notice(
+      "The examples contradict each other: in 'birdhouse' the two codes come in reverse order, while 'bluebird' and 'bluebell' keep the order of the words. MPSC's key, option B, follows the order of 'bluebird' and 'bluebell'; the order of 'birdhouse' gives option A.",
+      "दिलेली उदाहरणे परस्परविरोधी आहेत: 'birdhouse' मध्ये दोन सांकेतिक भाग उलट क्रमाने येतात, तर 'bluebird' व 'bluebell' मध्ये शब्दांच्या क्रमानेच येतात. आयोगाचे उत्तर, पर्याय B, 'bluebird' व 'bluebell' चा क्रम पाळते; 'birdhouse' चा क्रम पर्याय A देतो."
+    ),
+    96: notice(
+      "MPSC's key gives option 2. The folded quarter shows a tall, narrow rectangle against the centre fold; folding never turns a shape through 90 degrees, so the horizontal bars of option 2 cannot give it. Option 4 folds onto the quarter shown exactly.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 2 बरोबर दिला आहे. घडी घातलेल्या भागात मधल्या घडीला लागून उभा, अरुंद आयत दिसतो; घडी घातल्याने आकृती 90 अंशांनी फिरत नाही, म्हणून पर्याय 2 मधील आडव्या पट्ट्यांपासून तो मिळत नाही. पर्याय 4 ची घडी घातल्यास दाखवलेली आकृती तंतोतंत मिळते."
+    ),
+  },
+  "2017-c-clerk": {
+    32: notice(
+      "MPSC's key gives option 3 (a-ii, b-iv, c-iii, d-i). 'Give off' means emit and 'give out' means distribute, so the matching is a-ii, b-iv, c-i, d-iii, option 2.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 3 (a-ii, b-iv, c-iii, d-i) बरोबर दिला आहे. 'Give off' म्हणजे emit (बाहेर सोडणे) आणि 'give out' म्हणजे distribute (वाटणे), म्हणून योग्य जोड्या a-ii, b-iv, c-i, d-iii, म्हणजे पर्याय 2."
+    ),
+  },
+  "2017-c-ta": {
+    40: notice(
+      "MPSC's key gives option 2, 'Solution'. Turbid means cloudy or thick with sediment; 'Solution' is not a synonym, and the nearest option is 'Thick', option 3.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 2, 'Solution', बरोबर दिला आहे. Turbid म्हणजे गढूळ, घट्ट; 'Solution' हा समानार्थी शब्द नाही, आणि सर्वात जवळचा पर्याय 'Thick', म्हणजे पर्याय 3."
+    ),
+  },
+};
+
 export const PAPERS: Paper[] = [
   paper("2017-b", "B", 2017, "2017-07-16", "NO9", [1, 32], [33, 34], "Group B · 16 Jul 2017"),
   paper("2018-b", "B", 2018, "2018-05-13", "H11", [35, 82], [83, 84], "Group B · 13 May 2018"),
@@ -260,6 +299,7 @@ export const PAPERS: Paper[] = [
       // The 2017 Group C booklets add a Marathi section (Marathi only) and an
       // English section (English only) to GS and aptitude printed in Marathi only.
       chapters: group === "C" ? GBC_C_2017_CHAPTERS : GBC_CHAPTERS,
+      ...(MPSC_2015_NOTICES[id] ? { notices: MPSC_2015_NOTICES[id] } : {}),
     })
   ),
 ];
