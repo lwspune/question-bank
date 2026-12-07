@@ -14,7 +14,7 @@ import { finishSubmission, startSubmission } from "@/lib/answerSheets/service";
 import { grantAnswerCheck, readCheckState, revokeAnswerCheck } from "@/lib/answerSheets/credits";
 import { testRunId } from "./helpers/runId";
 import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
-import { takeSettingsTurn } from "./helpers/settingsTurn";
+import { SETTINGS_TURN_TEST_TIMEOUT_MS, takeSettingsTurn } from "./helpers/settingsTurn";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -245,5 +245,5 @@ describe.skipIf(!HAS_ENV)("answer-sheet checks (migration 0317)", () => {
     } finally {
       releaseSettings?.();
     }
-  });
+  }, SETTINGS_TURN_TEST_TIMEOUT_MS);
 });
