@@ -15,6 +15,39 @@ describe("questionsLandingTitle", () => {
     ).toBe("Matrices — CBSE Class 12 Mathematics Practice Questions · PYQ Vault");
   });
 
+  it("a chapter with a Top 10 card says PYQs and Important Questions (IMPORTANT_QUESTIONS_SPEC.md)", () => {
+    const t = questionsLandingTitle({
+      chapterName: "Rotational Dynamics",
+      examDisplay: "MH HSC 12",
+      subjectName: "Physics",
+      practiceOnly: false,
+      importantQuestions: true,
+    });
+    expect(t.startsWith("Rotational Dynamics")).toBe(true);
+    expect(t).toContain("PYQs and Important Questions");
+    expect(t).toContain("MH HSC 12");
+    expect(t.length).toBeLessThanOrEqual(TITLE_MAX);
+  });
+
+  it("without the card, the title is exactly today's", () => {
+    const base = { chapterName: "Rotational Dynamics", examDisplay: "MH HSC 12", subjectName: "Physics", practiceOnly: false };
+    expect(questionsLandingTitle({ ...base, importantQuestions: false })).toBe(questionsLandingTitle(base));
+    expect(questionsLandingTitle(base)).not.toContain("Important");
+  });
+
+  it("a long chapter name keeps today's title, chapter name first, rather than cut the chapter", () => {
+    const base = {
+      // Fits with "PYQs" (whole name) but not with the long page type.
+      chapterName: "Application of Definite Integration",
+      examDisplay: "MH HSC 12",
+      subjectName: "Mathematics",
+      practiceOnly: false,
+    };
+    const t = questionsLandingTitle({ ...base, importantQuestions: true });
+    expect(t).toBe(questionsLandingTitle(base));
+    expect(t.startsWith(base.chapterName)).toBe(true);
+  });
+
   it("stays within the limit for the longest names on the site", () => {
     const t = questionsLandingTitle({
       chapterName: "Electromagnetic Waves and Communication System",
