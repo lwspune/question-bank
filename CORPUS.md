@@ -160,6 +160,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The paper prints no sections: Q1-Q5 are objective parts (MCQ, fill in, true/false, match, one word), each a row (`Q1i`, printed "1(i)"); Q6 onward each offer an OR (`Q6OR`, `alternativeTo`). (2) MPBSE prints a new paper code each year, so a paper id is `<year>-<code>-<set>`; 2023 and 2024 codes carry a letter (U618, I0768), and the slug must be lowercased whole. (3) 2023 Physics, Chemistry and Biology print seven MCQs, not six (`mcq` in `PAPERS`). (4) Misprints are kept as printed with a **Note:** opening the solution (2025 Maths Q4(vii), 2025 Biology Q2(ii)).
 
+## Rajasthan Board Class 10 (`rajasthan-10`, PUBLIC 2026-12-07)
+
+**Source.** BSER's Secondary papers hosted by selfstudys.com, one paper per subject, 2023-2026: Mathematics (S-09), Science (S-07) and Social Science (S-08, the whole paper, under CBSE 10's single Social Science subject). 2023, 2025 and 2026 are scans of the print; 2024 is the board's own typeset pages. Each question prints Hindi then English; English only (owner). Runbook: `scripts/rbse-10/README.md`.
+
+**Outcome.** 693 rows PUBLIC, 12 papers on /question-papers (189 MCQ, 504 written; 3 rows repeat an earlier paper's question and share its row), 18 figures. No key is open, so every answer is ours; only the 2025 Maths scan carries pen ticks (17, all agreeing). No grace.
+
+**Traps.** (1) The shape changes by year: Q1 carries 18 MCQs in 2025-2026, 15 in 2024 and 12 in 2023 (`expectMcqFor`), and the OR questions start later in the older papers. (2) The outline-map page is missing from every Social Science copy, so the map question is answered in words. (3) The 2023 scans skip printed page 2, which holds only instructions. (4) Some figure crops carry a reader's pencil answer or a stray dot: `mask` paints it out.
+
 ## Bihar Board Class 10 (`bihar-10`, PUBLIC 2026-12-07)
 
 **Source.** BSEB's Matric papers, scans of the board's print hosted by selfstudys.com, one set per paper, 2024-2026 (February): Mathematics, Science and Social Science (the whole paper, under CBSE 10's single Social Science subject). Every 2023 copy found was retyped and rejected. Each question prints Hindi then English; English only (owner). The first Class 10 state board. Runbook: `scripts/bseb-matric/README.md`.

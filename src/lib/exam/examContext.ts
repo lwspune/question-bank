@@ -33,6 +33,7 @@ export type ExamSlug =
   | "bihar-10"
   | "mp-12"
   | "rajasthan-12"
+  | "rajasthan-10"
   | "tamil-nadu-12"
   | "telangana-12"
   | "kerala-12"
@@ -746,6 +747,27 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
     board: "Bihar Board",
+    std: 10,
+  },
+  {
+    slug: "rajasthan-10",
+    passScope: "free", // Class 9-10: no pass needed (migration 0210)
+    tier: "school",
+    goal: "boards",
+    displayName: "Rajasthan Board Class 10",
+    examName: "Rajasthan Board Class 10", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // BSER's Secondary papers of 2023-2026 (scripts/rbse-10/), Mathematics,
+    // Science and Social Science. No key is open, so every answer is ours.
+    // English only (owner, 2026-12-07): the Hindi print is not stored. NOT
+    // boardExam, for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: at most eighteen MCQs a paper leaves no chapter near a
+    // chapter test's floor of 10.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
+    board: "Rajasthan Board",
     std: 10,
   },
   {
