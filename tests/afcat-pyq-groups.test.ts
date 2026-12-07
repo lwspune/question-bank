@@ -13,6 +13,17 @@ describe("pyqNoteOf", () => {
     // the public bracket-stripped part must stay under the 48-char publish cap
     expect(note.replace(/\s*\[.*\]$/, "").length).toBeLessThan(48);
   });
+
+  it("names the chapter's own subject (a Reasoning past-year question is not Numerical Ability)", () => {
+    expect(pyqNoteOf({ year: 2018, sitting: "II" }, "Reasoning").startsWith("AFCAT (II) 2018 — Reasoning [")).toBe(true);
+  });
+});
+
+describe("commitGroups subject", () => {
+  it("passes the subject through to every sitting's note", () => {
+    const g = commitGroups([{ questionNumber: "01-201" }], new Map([["01-201", { pyq: { year: 2015, sitting: "I" as const } }]]), "Reasoning");
+    expect(g[0].note).toContain("AFCAT (I) 2015 — Reasoning [");
+  });
 });
 
 describe("commitGroups", () => {
