@@ -1,0 +1,305 @@
+{
+  "code": "424",
+  "year": 2025,
+  "subject": "physics",
+  "pages": 11,
+  "mlPrinted": true,
+  "blocks": [
+    { "key": "1", "first": 1, "last": 7, "attempt": 5 },
+    { "key": "2", "first": 8, "last": 14, "attempt": 5 },
+    { "key": "3", "first": 15, "last": 21, "attempt": 6 },
+    { "key": "4", "first": 22, "last": 25, "attempt": 3 },
+    { "key": "5", "first": 26, "last": 29, "attempt": 3 }
+  ],
+  "questions": [
+    {
+      "ref": "Q1", "questionNumber": "1", "section": "1", "marks": 1, "format": "mcq",
+      "chapter": "Electric Charges and Fields", "subtopic": "Electric Field and Field Lines", "difficulty": "EASY",
+      "stem": "The electrostatic force per unit charge is known as __________.",
+      "options": [
+        { "label": "A", "text": "Electric current" },
+        { "label": "B", "text": "Electric potential" },
+        { "label": "C", "text": "Electric field" }
+      ],
+      "answer": "C",
+      "solution": "The electric field at a point is the force experienced by a unit positive test charge placed there: \\(\\vec{E} = \\vec{F}/q_0\\). So force per unit charge is the electric field.",
+      "ml": {
+        "stem": "ഒരു യൂണിറ്റ് ചാർജ്ജിൻമേൽ അനുഭവപ്പെടുന്ന സ്ഥിതവൈദ്യുത ബലത്തെ __________ എന്നറിയപ്പെടുന്നു.",
+        "options": ["വൈദ്യുത പ്രവാഹം", "വൈദ്യുത പൊട്ടൻഷ്യൽ", "വൈദ്യുത മണ്ഡലം"]
+      }
+    },
+    {
+      "ref": "Q2", "questionNumber": "2", "section": "1", "marks": 1, "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance", "subtopic": "Equipotential Surfaces", "difficulty": "EASY",
+      "stem": "A circle of radius r is drawn with a charge +q placed at the centre. The work done in moving a point charge once around the circumference of the circle is __________.",
+      "solution": "Zero. Every point of the circle is at the same distance \\(r\\) from \\(+q\\), so every point is at the same potential \\(kq/r\\): the circle lies on an equipotential surface. Work done \\(W = q_0(V_B - V_A) = 0\\).",
+      "ml": {
+        "stem": "ആരം r ആയിട്ടുള്ള വൃത്ത കേന്ദ്രത്തിൽ ഒരു +q ചാർജ്ജ് വച്ചിരിക്കുന്നു. വൃത്തത്തിന്റെ ചുറ്റളവിലൂടെ ഒരു പോയിന്റ് ചാർജ്ജ് ഒരു പ്രാവശ്യം ചലിപ്പിക്കുവാൻ ആവശ്യമായ പ്രവൃത്തി __________ ആണ്."
+      }
+    },
+    {
+      "ref": "Q3", "questionNumber": "3", "section": "1", "marks": 1, "format": "mcq",
+      "chapter": "Electromagnetic Induction", "subtopic": "Lenz's Law and Conservation of Energy", "difficulty": "EASY",
+      "stem": "Which of the following gives the polarity of the induced emf?",
+      "options": [
+        { "label": "A", "text": "Biot-Savart Law" },
+        { "label": "B", "text": "Lenz's Law" },
+        { "label": "C", "text": "Ampere's circuital Law" },
+        { "label": "D", "text": "Fleming's right-hand Rule" }
+      ],
+      "answer": "B",
+      "solution": "Lenz's law states that the induced emf has a polarity that drives a current opposing the change in magnetic flux that produced it. It is the law that fixes the polarity (direction) of the induced emf.",
+      "ml": {
+        "stem": "താഴെ പറയുന്നവയിൽ ഏതാണ് പ്രേരിത ഇ.എം. എഫിന്റെ ധ്രുവത നൽകുന്നത്.",
+        "options": ["ബയോട്ട്-സാവർട്ട് നിയമം", "ലെൻസിന്റെ നിയമം", "ആമ്പിയേർസ് സർക്യൂട്ടൽ നിയമം", "ഫ്ലമിങ്ങിന്റെ വലതു കൈ നിയമം"]
+      }
+    },
+    {
+      "ref": "Q4", "questionNumber": "4", "section": "1", "marks": 1, "format": "mcq",
+      "chapter": "Electromagnetic Waves", "subtopic": "Electromagnetic Spectrum", "difficulty": "EASY",
+      "stem": "The frequencies of gamma-rays, ultraviolet rays, and X-rays are \\(\\nu_1\\), \\(\\nu_2\\) and \\(\\nu_3\\) respectively. Then",
+      "options": [
+        { "label": "A", "text": "\\(\\nu_1 = \\nu_2 = \\nu_3\\)" },
+        { "label": "B", "text": "\\(\\nu_1 > \\nu_3 > \\nu_2\\)" },
+        { "label": "C", "text": "\\(\\nu_1 > \\nu_2 > \\nu_3\\)" },
+        { "label": "D", "text": "\\(\\nu_3 > \\nu_2 > \\nu_1\\)" }
+      ],
+      "answer": "B",
+      "solution": "In the electromagnetic spectrum, frequency increases in the order ultraviolet, X-rays, gamma rays. So gamma rays have the highest frequency and ultraviolet the lowest of the three: \\(\\nu_1 > \\nu_3 > \\nu_2\\).",
+      "ml": {
+        "stem": "ഗാമാകിരണങ്ങൾ അൾട്രാവയലറ്റ് രശ്മികൾ കൂടാതെ എക്സ് കിരണങ്ങൾ എന്നിവയുടെ ആവൃത്തികൾ യഥാക്രമം \\(\\nu_1\\), \\(\\nu_2\\) കൂടാതെ \\(\\nu_3\\) എന്നിവയാണെങ്കിൽ",
+        "options": ["\\(\\nu_1 = \\nu_2 = \\nu_3\\)", "\\(\\nu_1 > \\nu_3 > \\nu_2\\)", "\\(\\nu_1 > \\nu_2 > \\nu_3\\)", "\\(\\nu_3 > \\nu_2 > \\nu_1\\)"]
+      }
+    },
+    {
+      "ref": "Q5", "questionNumber": "5", "section": "1", "marks": 1, "format": "subjective",
+      "chapter": "Atoms", "subtopic": "Bohr Model of the Hydrogen Atom", "difficulty": "EASY",
+      "stem": "If radius of first electron orbit of hydrogen is \\(r_0\\), radius of second electron orbit of hydrogen is __________.",
+      "solution": "\\(4r_0\\). In the Bohr model \\(r_n = n^2 r_0\\), so for \\(n = 2\\), \\(r_2 = 2^2 r_0 = 4r_0\\).",
+      "ml": {
+        "stem": "ഹൈഡ്രജന്റെ ആദ്യ ഇലക്ട്രോൺ പരിക്രമണ പഥത്തിന്റെ ആരം \\(r_0\\) ആണെങ്കിൽ ഹൈഡ്രജന്റെ രണ്ടാമത്തെ ഇലക്ട്രോൺ പരിക്രമണപഥത്തിന്റെ ആരം __________ ആണ്."
+      }
+    },
+    {
+      "ref": "Q6", "questionNumber": "6", "section": "1", "marks": 1, "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments", "subtopic": "Refraction at Spherical Surfaces and by Lenses", "difficulty": "EASY",
+      "stem": "Two thin lenses of power \\(+4\\) D and \\(-2\\) D are in contact. The focal length of the combination is __________.",
+      "solution": "0.5 m (50 cm). For lenses in contact the powers add: \\(P = +4 + (-2) = +2\\) D, so \\(f = \\dfrac{1}{P} = \\dfrac{1}{2}\\ \\mathrm{m} = 0.5\\ \\mathrm{m}\\), a converging combination.",
+      "ml": {
+        "stem": "പവർ \\(+4\\) D യും \\(-2\\) D യുമുള്ള രണ്ട് നേർത്ത ലെൻസുകൾ സമ്പർക്കത്തിലാണ്. അവയുടെ സംയുക്ത ഫോക്കൽ ദൂരം __________ ആണ്."
+      }
+    },
+    {
+      "ref": "Q7", "questionNumber": "7", "section": "1", "marks": 1, "format": "subjective",
+      "chapter": "Nuclei", "subtopic": "Nuclear Energy", "difficulty": "EASY",
+      "stem": "__________ process is responsible for the production of energy in sun. (Nuclear fission / Nuclear fusion)",
+      "solution": "Nuclear fusion. In the sun's core, hydrogen nuclei fuse to form helium (the proton-proton cycle), releasing energy.",
+      "ml": {
+        "stem": "സൂര്യനിൽ ഊർജ്ജം ഉൽപ്പാദിപ്പിക്കുന്നതിന് __________ പ്രക്രിയ ഉത്തരവാദിയാണ്. (ന്യൂക്ലിയാർഫിഷൻ / ന്യൂക്ലിയാർഫ്യൂഷൻ)"
+      }
+    },
+    {
+      "ref": "Q8", "questionNumber": "8", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Current Electricity", "subtopic": "Drift of Electrons and Resistivity", "difficulty": "MODERATE",
+      "stem": "Show that the resistance of a conductor can be expressed by \\(R = \\dfrac{ml}{ne^2\\tau A}\\), where symbols have their usual meanings.",
+      "solution": "In a field \\(E\\) an electron (mass \\(m\\), charge \\(e\\)) accelerates at \\(a = eE/m\\). Between collisions (average time \\(\\tau\\)) it gains the drift velocity \\(v_d = \\dfrac{eE}{m}\\tau\\).\n\nCurrent through a conductor of area \\(A\\) with \\(n\\) free electrons per unit volume: \\(I = neAv_d = neA\\dfrac{eE\\tau}{m} = \\dfrac{ne^2\\tau A}{m}E\\).\n\nFor a conductor of length \\(l\\), \\(E = V/l\\), so \\(I = \\dfrac{ne^2\\tau A}{ml}V\\).\n\nHence \\(R = \\dfrac{V}{I} = \\dfrac{ml}{ne^2\\tau A}\\).",
+      "ml": {
+        "stem": "ഒരു ചാലകത്തിന്റെ പ്രതിരോധം \\(R = \\dfrac{ml}{ne^2\\tau A}\\) ആണെന്ന് പ്രകടിപ്പിക്കുവാൻ കഴിയുമെന്ന് കാണിക്കുക. ചിഹ്നങ്ങൾക്ക് അവയുടെ സാധാരണ അർത്ഥമുണ്ട്."
+      }
+    },
+    {
+      "ref": "Q9", "questionNumber": "9", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Magnetism and Matter", "subtopic": "Magnetic Properties of Materials", "difficulty": "EASY",
+      "stem": "Relative permeability of a material \\(\\mu_r < 1\\), identify the magnetic material. Write the relation between relative permeability and magnetic susceptibility.",
+      "solution": "A material with \\(\\mu_r < 1\\) is diamagnetic (its susceptibility is small and negative).\n\nRelation: \\(\\mu_r = 1 + \\chi_m\\), where \\(\\chi_m\\) is the magnetic susceptibility.",
+      "ml": {
+        "stem": "ഒരു പദാർത്ഥത്തിന്റെ ആപേക്ഷിക പെർമിയബിലിറ്റി, \\(\\mu_r < 1\\) കാന്തികപദാർത്ഥത്തെ തിരിച്ചറിയുക. ആപേക്ഷികപെർമിയബിലിറ്റിയും കാന്തിക സസെപ്റ്റിബിലിറ്റിയും തമ്മിലുള്ള ബന്ധം എഴുതുക."
+      }
+    },
+    {
+      "ref": "Q10", "questionNumber": "10", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Alternating Current", "subtopic": "Power in AC Circuits and the Power Factor", "difficulty": "EASY",
+      "stem": "The instantaneous current and voltage of an a.c. circuit are given by \\(i = 10\\sin 314t\\) Ampere and \\(v = 50\\sin(314t + \\pi/2)\\) Volt.\nWhat is the\n(a) phase difference between voltage and current? (1)\n(b) power dissipation in the circuit? (1)",
+      "solution": "(a) The voltage leads the current by \\(\\phi = \\dfrac{\\pi}{2}\\) (\\(90^\\circ\\)).\n\n(b) Average power \\(P = V_{rms}I_{rms}\\cos\\phi = \\dfrac{V_0 I_0}{2}\\cos\\dfrac{\\pi}{2} = \\dfrac{50\\times10}{2}\\times0 = 0\\). No power is dissipated (the circuit behaves as a pure inductor).",
+      "ml": {
+        "stem": "ഒരു എ.സി. സർക്യൂട്ടിലെ തൽക്ഷണകറന്റും തൽക്ഷണ വോൾട്ടേജും തന്നിരിക്കുന്നു. \\(i = 10\\sin 314t\\), ആമ്പിയർ, \\(v = 50\\sin(314t + \\pi/2)\\) വോൾട്ട്.\n(a) വോൾട്ടേജും കറന്റും തമ്മിലുള്ള ഫേസ് വ്യത്യാസം എന്താണ് ? (1)\n(b) സർക്യൂട്ടിലെ പവർ ഡിസിപ്പേഷൻ എന്താണ്? (1)"
+      }
+    },
+    {
+      "ref": "Q11", "questionNumber": "11", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Electromagnetic Waves", "subtopic": "Displacement Current", "difficulty": "EASY",
+      "stem": "(a) Which electromagnetic wave is used in cellular phones to transmit voice communication? (1)\n(b) In the process of charging of a parallel plate capacitor, the current produced between the plates of the capacitor is\n(i) \\(\\mu_0\\dfrac{d\\phi_E}{dt}\\)\n(ii) \\(\\dfrac{1}{\\mu_0}\\dfrac{d\\phi_E}{dt}\\)\n(iii) \\(\\varepsilon_0\\dfrac{d\\phi_E}{dt}\\)\n(iv) \\(\\dfrac{1}{\\varepsilon_0}\\dfrac{d\\phi_E}{dt}\\)\nwhere symbols have their usual meanings. (1)",
+      "solution": "(a) Radio waves (in the microwave/UHF range of the radio band).\n\n(b) (iii) \\(\\varepsilon_0\\dfrac{d\\phi_E}{dt}\\). Between the plates there is no conduction current; the changing electric flux gives the displacement current \\(i_d = \\varepsilon_0\\dfrac{d\\phi_E}{dt}\\).",
+      "ml": {
+        "stem": "(a) സെല്ലുലാർ ഫോണുകളിൽ ശബ്ദ സിഗ്നലുകൾ പ്രേക്ഷണം ചെയ്യുവാനാവശ്യമായ വൈദ്യുതകാന്തികതരംഗം എത് ? (1)\n(b) ഒരു സമാന്തര പ്ലേറ്റ് കപ്പാസിറ്ററിനെ ചാർജ്ജ് ചെയ്യുന്ന പ്രക്രിയയിൽ, കപ്പാസിറ്ററിന്റെ പ്ലേറ്റുകൾക്കിടയിൽ ഉണ്ടാകുന്ന കറന്റ് ആണ്.\n(i) \\(\\mu_0\\dfrac{d\\phi_E}{dt}\\)\n(ii) \\(\\dfrac{1}{\\mu_0}\\dfrac{d\\phi_E}{dt}\\)\n(iii) \\(\\varepsilon_0\\dfrac{d\\phi_E}{dt}\\)\n(iv) \\(\\dfrac{1}{\\varepsilon_0}\\dfrac{d\\phi_E}{dt}\\)\nചിഹ്നങ്ങൾക്ക് അവയുടെ സധാരണ അർത്ഥമുണ്ട്. (1)"
+      }
+    },
+    {
+      "ref": "Q12", "questionNumber": "12", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Wave Optics", "subtopic": "Refraction and Reflection of Plane Waves", "difficulty": "EASY",
+      "stem": "(a) Define wavefront. (1)\n(b) Figure shows a plane wavefront incident on a convex lens, draw the corresponding refracted wavefront. (1)",
+      "figure": { "page": 4, "region": [0.3, 0.525, 0.61, 0.65] },
+      "solution": "(a) A wavefront is the locus of all points of a wave that are in the same phase of vibration.\n\n(b) The light at the thick middle of the lens is slowed more than at its thin edges, so the central part of the wavefront lags behind. The refracted wavefront is spherical, concave towards the direction of travel (curved inwards at the centre), and converges to the focus of the lens.",
+      "ml": {
+        "stem": "(a) തരംഗമുഖത്തെ (വേവ്ഫ്രണ്ട്) നിർവ്വചിക്കുക. (1)\n(b) ഒരു സമതലതരംഗമുഖം (പ്ലേയിൻ വേവ്ഫ്രണ്ട്) കോൺവെക്സ് ലെൻസിൽ പതിക്കുന്നതിന്റെ ചിത്രം കാണിച്ചിരിക്കുന്നു. തത്തുല്യമായ അപവർത്തന തരംഗമുഖം വരയ്ക്കുക. (1)"
+      }
+    },
+    {
+      "ref": "Q13", "questionNumber": "13", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Atoms", "subtopic": "Bohr Model of the Hydrogen Atom", "difficulty": "EASY",
+      "stem": "What is meant by ionisation energy? Write its value for hydrogen atom.",
+      "solution": "Ionisation energy is the minimum energy needed to remove an electron from the ground state of an atom completely (to \\(n = \\infty\\)).\n\nFor hydrogen the ground-state energy is \\(-13.6\\) eV, so its ionisation energy is \\(13.6\\) eV.",
+      "ml": {
+        "stem": "അയോണൈസേഷൻ ഊർജ്ജം എന്നതുകൊണ്ട് എന്താണ് അർത്ഥമാക്കുന്നത് ? ഹൈഡ്രജൻ ആറ്റത്തിന്റെ അതിന്റെ മൂല്യം എഴുതുക."
+      }
+    },
+    {
+      "ref": "Q14", "questionNumber": "14", "section": "2", "marks": 2, "format": "subjective",
+      "chapter": "Nuclei", "subtopic": "Mass-Energy and Nuclear Binding Energy", "difficulty": "MODERATE",
+      "stem": "The carbon isotope \\({}_6\\mathrm{C}^{12}\\) has a nuclear mass of 12.000000 u. Calculate the binding energy of its nucleus. Given \\(m_p = 1.007825\\) u; \\(m_n = 1.008665\\) u, 1 a.m.u. (u) = 931 MeV.",
+      "solution": "The nucleus has 6 protons and 6 neutrons.\n\nMass of the nucleons \\(= 6\\times1.007825 + 6\\times1.008665 = 6.046950 + 6.051990 = 12.098940\\) u.\n\nMass defect \\(\\Delta m = 12.098940 - 12.000000 = 0.098940\\) u.\n\nBinding energy \\(= 0.098940\\times931 \\approx 92.11\\) MeV.",
+      "ml": {
+        "stem": "കാർബൺ ഐസോട്ടോപ്പിന്റെ \\({}_6\\mathrm{C}^{12}\\) ന്യൂക്ലിയാർ മാസ്സ് 12.000000 u ആണ്. ഈ ന്യൂക്ലിയസിന്റെ ബന്ധന ഊർജ്ജം കണക്കാക്കുക. \\(m_p = 1.007825\\) u; \\(m_n = 1.008665\\) u, 1 a.m.u. (u) = 931 MeV."
+      }
+    },
+    {
+      "ref": "Q15", "questionNumber": "15", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Electric Charges and Fields", "subtopic": "Electric Dipole and Dipole in a Uniform Field", "difficulty": "EASY",
+      "stem": "(a) Define electric dipole moment. (1)\n(b) Write an expression for torque acting on an electric dipole placed in a uniform electric field. When will it become maximum? (2)",
+      "solution": "(a) Electric dipole moment is the product of either charge and the separation between the two charges: \\(p = q\\times2a\\). It is a vector directed from \\(-q\\) to \\(+q\\); unit C m.\n\n(b) In a uniform field \\(\\vec{E}\\) the two charges feel equal and opposite forces \\(qE\\), forming a couple. Torque \\(\\tau = qE\\times2a\\sin\\theta = pE\\sin\\theta\\), or \\(\\vec{\\tau} = \\vec{p}\\times\\vec{E}\\), where \\(\\theta\\) is the angle between \\(\\vec{p}\\) and \\(\\vec{E}\\).\n\nThe torque is maximum, \\(\\tau_{max} = pE\\), when \\(\\theta = 90^\\circ\\), that is, when the dipole is perpendicular to the field.",
+      "ml": {
+        "stem": "(a) വൈദ്യുത ഡൈപോൾ മൊമെന്റ് നിർവ്വചിക്കുക. (1)\n(b) ഒരു സമവൈദ്യുത മണ്ഡലത്തിൽ വച്ചിരിക്കുന്ന വൈദ്യുത ഡൈപോളിൽ അനുഭവപ്പെടുന്ന ടോർക്കിന് ഒരു സൂത്രവാക്യം എഴുതുക. ടോർക്ക് ഏറ്റവും കൂടുതൽ എപ്പോഴായിരിക്കും ? (2)"
+      }
+    },
+    {
+      "ref": "Q16", "questionNumber": "16", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance", "subtopic": "Equipotential Surfaces", "difficulty": "EASY",
+      "stem": "(a) What is equipotential surface? (1)\n(b) Write two properties of equipotential surfaces. (2)",
+      "solution": "(a) A surface on which every point has the same electric potential is an equipotential surface.\n\n(b) Any two of:\n- No work is done in moving a charge from one point to another on an equipotential surface.\n- The electric field is always perpendicular to the equipotential surface at every point.\n- Two equipotential surfaces never intersect.\n- They are closer together where the field is stronger.",
+      "ml": {
+        "stem": "(a) സമപൊട്ടൻഷ്യൽ പ്രതലം എന്നാൽ എന്ത് ? (1)\n(b) സമ പൊട്ടൻഷ്യൽ പ്രതലത്തിന്റെ രണ്ട് പ്രത്യേകതകൾ എഴുതുക. (2)"
+      }
+    },
+    {
+      "ref": "Q17", "questionNumber": "17", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Moving Charges and Magnetism", "subtopic": "The Moving Coil Galvanometer", "difficulty": "EASY",
+      "stem": "(a) What is the working principle of a moving coil galvanometer? (1)\n(b) How will you convert a galvanometer into an ammeter? (1)\n(c) An ammeter is always connected in series with a circuit. Why? (1)",
+      "solution": "(a) A current-carrying coil placed in a magnetic field experiences a torque. In a radial field the deflecting torque \\(NIAB\\) is balanced by the restoring torque \\(k\\phi\\) of the spring, so the deflection \\(\\phi = \\dfrac{NAB}{k}I\\) is proportional to the current.\n\n(b) Connect a low resistance (shunt) \\(S\\) in parallel with the galvanometer, with \\(S = \\dfrac{I_g G}{I - I_g}\\).\n\n(c) An ammeter measures the current through the circuit, so the whole current must pass through it; it is therefore connected in series. Its very low resistance hardly changes the current it measures.",
+      "ml": {
+        "stem": "(a) ഒരു മൂവിങ് കോയിൽ ഗാൽവനോമീറ്ററിന്റെ പ്രവർത്തന തത്വം എന്താണ്? (1)\n(b) ഒരു ഗാൽവനോമീറ്ററിനെ നിങ്ങൾക്ക് എങ്ങനെ അമ്മീറ്ററാക്കി മാറ്റാം ? (1)\n(c) അമ്മീറ്റർ ഒരു സർക്യൂട്ടിൽ എല്ലായിപ്പോഴും ശ്രേണി രീതിയിൽ ഘടിപ്പിക്കുന്നു. എന്തുകൊണ്ട് ? (1)"
+      }
+    },
+    {
+      "ref": "Q18", "questionNumber": "18", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Wave Optics", "subtopic": "Refraction and Reflection of Plane Waves", "difficulty": "MODERATE",
+      "stem": "Using Huygens concept of wavefront, derive Snell's law of refraction.",
+      "solution": "A plane wavefront AB meets the surface separating medium 1 (speed \\(v_1\\)) from medium 2 (speed \\(v_2\\)) at angle of incidence \\(i\\). While the secondary wavelet from B travels the distance \\(BC = v_1 t\\) to reach the surface at C, the wavelet from A travels \\(AE = v_2 t\\) in medium 2. The tangent CE from C to the wavelet centred at A is the refracted wavefront, making angle \\(r\\) with the surface.\n\nIn triangle ABC: \\(\\sin i = \\dfrac{BC}{AC} = \\dfrac{v_1 t}{AC}\\).\nIn triangle AEC: \\(\\sin r = \\dfrac{AE}{AC} = \\dfrac{v_2 t}{AC}\\).\n\nDividing: \\(\\dfrac{\\sin i}{\\sin r} = \\dfrac{v_1}{v_2}\\). With \\(n_1 = c/v_1\\) and \\(n_2 = c/v_2\\), \\(\\dfrac{v_1}{v_2} = \\dfrac{n_2}{n_1}\\), so \\(n_1\\sin i = n_2\\sin r\\), Snell's law.",
+      "ml": {
+        "stem": "ഹൈഗന്റെ തരംഗമുഖ ആശയമുപയോഗിച്ച്, സ്നെല്ലിന്റെ അപവർത്തന നിയമം രൂപീകരിക്കുക."
+      }
+    },
+    {
+      "ref": "Q19", "questionNumber": "19", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter", "subtopic": "Einstein's Photoelectric Equation and the Photon", "difficulty": "MODERATE",
+      "stem": "(a) Which one of the following is the correct graph showing the variation between the maximum kinetic energy (K.E.max) of the emitted photoelectrons and the frequency of incident radiation (\\(\\nu\\)) for a given photosensitive surface? (Graphs (i) to (iv) in the figure.) (1)\n(b) A photosensitive surface has a work function of 2.00 eV. Find the maximum kinetic energy of electrons ejected from this surface by radiation of wavelength 300 nm. (Planck's constant, \\(h = 6.63\\times10^{-34}\\) J s) (2)",
+      "figure": { "page": 6, "region": [0.16, 0.37, 0.8, 0.64] },
+      "solution": "(a) Graph (iii). By Einstein's equation \\(K_{max} = h\\nu - \\phi_0\\), so the graph is a straight line of slope \\(h\\) that starts on the frequency axis at the threshold frequency \\(\\nu_0\\); below \\(\\nu_0\\) no electrons are emitted.\n\n(b) Photon energy \\(E = \\dfrac{hc}{\\lambda} = \\dfrac{6.63\\times10^{-34}\\times3\\times10^8}{300\\times10^{-9}} = 6.63\\times10^{-19}\\) J \\(= \\dfrac{6.63\\times10^{-19}}{1.6\\times10^{-19}} \\approx 4.14\\) eV.\n\n\\(K_{max} = E - \\phi_0 = 4.14 - 2.00 = 2.14\\) eV (about \\(3.43\\times10^{-19}\\) J).",
+      "ml": {
+        "stem": "(a) ഒരി പ്രകാശ സംവേദിയായ പ്രതലത്തിൽ പുറത്തുവിടുന്ന ഫോട്ടോ ഇലക്ട്രോണുകളുടെ പരമാവധി ഗതികോർജ്ജവും (K.E.max) പതിക്കുന്ന വികിരണത്തിന്റെ (\\(\\nu\\)) ആവൃത്തിയും തമ്മിലുള്ള വ്യതിയാനം കാണിക്കുന്നു. ശരിയായ ഗ്രാഫ് ഇനിപറയുന്നവയിൽ ഏതാണ് ? (1)\n(b) ഒരു പ്രകാശ സംവേദിയായ പ്രതലത്തിന്റെ വർക്ക് ഫങ്ഷൻ 2.00 eV ആണ്. തരംഗദൈർഘ്യം 300 nm ആയിട്ടുള്ള ഒരു വികിരണം മൂലം ഈ പ്രതലത്തിൽ നിന്നും പുറത്തുവരുന്ന ഇലക്ട്രോണുകളുടെ പരമാവധി ഗതികോർജ്ജം കണ്ടെത്തുക. (പ്ലാങ്ക് സ്ഥിരാങ്കം, \\(h = 6.63\\times10^{-34}\\) J s) (2)"
+      }
+    },
+    {
+      "ref": "Q20", "questionNumber": "20", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Magnetism and Matter", "subtopic": "Magnetism and Gauss's Law", "difficulty": "EASY",
+      "stem": "(a) State Gauss's law in magnetism. (1)\n(b) A short bar magnet placed with its axis at \\(30^\\circ\\) with a uniform external magnetic field of 0.3 T experiences a torque of magnitude equal to \\(5\\times10^{-2}\\) J. What is the magnitude of the magnetic moment of the magnet? (2)",
+      "solution": "(a) The net magnetic flux through any closed surface is zero: \\(\\oint \\vec{B}\\cdot d\\vec{S} = 0\\). Isolated magnetic poles (monopoles) do not exist.\n\n(b) \\(\\tau = mB\\sin\\theta\\), so \\(m = \\dfrac{\\tau}{B\\sin\\theta} = \\dfrac{5\\times10^{-2}}{0.3\\times\\sin30^\\circ} = \\dfrac{5\\times10^{-2}}{0.15} \\approx 0.33\\ \\mathrm{J\\,T^{-1}}\\).",
+      "ml": {
+        "stem": "(a) കാന്തികതയിലെ ഗോസ്സിന്റെ നിയമം പ്രസ്താവിക്കുക. (1)\n(b) 0.3 T സമകാന്തിക മണ്ഡലത്തിൽ ഒരുചെറിയ ബാർമാഗ്നറ്റ് അതിന്റെ അക്ഷവുമായി \\(30^\\circ\\) കോണളവുണ്ടാക്കുമ്പോൾ പ്രദാനം ചെയ്യുന്ന ടോർക്കിന്റെ അളവ് \\(5\\times10^{-2}\\) J ആണ്. കാന്തത്തിന്റെ മൊമെന്റിന്റെ വില എന്ത്? (2)"
+      }
+    },
+    {
+      "ref": "Q21", "questionNumber": "21", "section": "3", "marks": 3, "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits", "subtopic": "Application of Junction Diode as a Rectifier", "difficulty": "EASY",
+      "stem": "With the help of a circuit diagram, explain the working of a half wave rectifier. Draw the input and output waveforms.",
+      "solution": "Circuit: the ac input is applied to the primary of a transformer; one end of the secondary is connected through a p-n junction diode D to the load resistor \\(R_L\\), which returns to the other end of the secondary.\n\nWorking: in the positive half cycle the diode is forward biased and conducts, so current flows through \\(R_L\\) and a voltage appears across it. In the negative half cycle the diode is reverse biased and does not conduct, so there is no output.\n\nWaveforms: the input is a full sine wave; the output has only the positive half cycles, with a gap in place of each negative half (pulsating dc).",
+      "ml": {
+        "stem": "സർക്യൂട്ട് ഡയഗ്രത്തിന്റെ സഹായത്തോടുകൂടി ഒരു ഹാഫ്‌വേവ് റെക്ടിഫയറിന്റെ പ്രവർത്തനം വിശദമാക്കുക. ഇൻപുട്ട് ഔട്ട്പുട്ട് തരംഗ രൂപം വരയ്ക്കുക."
+      }
+    },
+    {
+      "ref": "Q22", "questionNumber": "22", "section": "4", "marks": 4, "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance", "subtopic": "Capacitors, Capacitance and their Combinations", "difficulty": "MODERATE",
+      "stem": "(a) Obtain an expression for the equivalent capacitance when two capacitors \\(C_1\\) and \\(C_2\\) are connected in parallel. (2)\n(b) Given graph shows variation of charge 'q' with potential difference 'V' for two capacitors \\(C_1\\) and \\(C_2\\). Both the capacitors have same plate separation but plate area of \\(C_2\\) is greater than that of \\(C_1\\). Which line (X or Y) corresponds to \\(C_1\\) and why? (2)",
+      "figure": { "page": 8, "region": [0.39, 0.235, 0.62, 0.375] },
+      "solution": "(a) In parallel, both capacitors have the same potential difference \\(V\\), and the charges are \\(Q_1 = C_1V\\) and \\(Q_2 = C_2V\\). The total charge \\(Q = Q_1 + Q_2 = (C_1 + C_2)V\\). For the equivalent capacitor \\(Q = CV\\), so \\(C = C_1 + C_2\\).\n\n(b) Line Y. The slope of a q-V graph is \\(q/V = C\\). Since \\(C = \\varepsilon_0 A/d\\) and \\(d\\) is the same, the larger area makes \\(C_2 > C_1\\). So \\(C_2\\) has the steeper line X, and \\(C_1\\), the smaller capacitance, has the less steep line Y.",
+      "ml": {
+        "stem": "(a) സമാന്തരരീതിയിൽ ഘടിപ്പിച്ചിരിക്കുന്ന രണ്ട് കപ്പാസിറ്ററുകളായ \\(C_1\\) ന്റെ യും \\(C_2\\) വിന്റെ യും സഫല കപ്പാസിറ്റൻസിന് ഒരു സൂത്രവാക്യം രൂപീകരിക്കുക. (2)\n(b) രണ്ട് കപ്പാസിറ്ററുകളായ \\(C_1\\) ന്റെയും \\(C_2\\) ന്റെയും ചാർജ്ജ് 'q' വ്യതിയാനവും പൊട്ടൻഷ്യൽ 'V' വ്യത്യാസവുംകാണിക്കുന്ന ഗ്രാഫ് നൽകിയിരിക്കുന്നു. രണ്ട് കപ്പാസിറ്ററുകൾക്കും ഒരേ പ്ലേറ്റ് വേർതിരിവാണ് ഉള്ളത് എന്നാൽ \\(C_2\\) ന്റെ പ്ലേറ്റ് ഏരിയ \\(C_1\\) യെക്കാൾ കൂടുതലാണ്. ഏത് രേഖ (X or Y) \\(C_1\\) യുമായി യോജിക്കുന്നു. എന്തുകൊണ്ട് ? (2)"
+      }
+    },
+    {
+      "ref": "Q23", "questionNumber": "23", "section": "4", "marks": 4, "format": "subjective",
+      "chapter": "Current Electricity", "subtopic": "Kirchhoff's Rules and Wheatstone Bridge", "difficulty": "MODERATE",
+      "stem": "(a) Kirchhoff's voltage law is in accordance with the conservation of\n(i) mass\n(ii) energy\n(iii) momentum\n(iv) charge (1)\n(b) With the help of diagram, arrive at the Wheatstone's principle. (3)",
+      "solution": "(a) (ii) energy. The loop rule says the algebraic sum of potential changes around a closed loop is zero: a charge taken round the loop returns to the same potential, so no net energy is gained or lost.\n\n(b) Four resistances P (AB), Q (BC), R (AD) and S (DC) form a bridge; a cell is connected across A and C and a galvanometer G across B and D. Adjust the resistances until no current flows through G (\\(I_g = 0\\)).\n\nThen the same current \\(I_1\\) flows through P and Q, and the same current \\(I_2\\) through R and S.\n\nKirchhoff's loop rule on ABDA: \\(I_1P - I_2R = 0\\), so \\(I_1P = I_2R\\).\nOn loop BCDB: \\(I_1Q - I_2S = 0\\), so \\(I_1Q = I_2S\\).\n\nDividing: \\(\\dfrac{P}{Q} = \\dfrac{R}{S}\\), the balance condition of the Wheatstone bridge.",
+      "ml": {
+        "stem": "(a) കിർച്ചോഫിന്റെ വോൾട്ടേജ് നിയമം ഏത് സംരക്ഷണ നിയമത്തിന് അനുസരിച്ചാണ്.\n(i) മാസ്സ്\n(ii) ഊർജ്ജം\n(iii) ആക്കം\n(iv) ചാർജ്ജ് (1)\n(b) സയഗ്രത്തിന്റെ സഹായത്തോടുകൂടി വീറ്റ്സ്റ്റോൺ തത്വത്തിൽ എത്തി ച്ചേരുക. (3)"
+      }
+    },
+    {
+      "ref": "Q24", "questionNumber": "24", "section": "4", "marks": 4, "format": "subjective",
+      "chapter": "Electromagnetic Induction", "subtopic": "AC Generator", "difficulty": "MODERATE",
+      "stem": "(a) What is the working principle of an a.c. generator? (1)\n(b) With the help of a diagram, explain theory and working of an a.c. generator. (3)",
+      "solution": "(a) Electromagnetic induction: when a coil rotates in a magnetic field, the magnetic flux through it changes and an emf is induced in it.\n\n(b) Diagram: a rectangular coil (armature) of \\(N\\) turns and area \\(A\\) rotates between the poles of a strong magnet; its ends are joined to slip rings, which press against carbon brushes connected to the external circuit.\n\nTheory: when the coil turns with angular speed \\(\\omega\\), the angle between its normal and the field is \\(\\theta = \\omega t\\). Flux \\(\\Phi = NBA\\cos\\omega t\\).\n\nInduced emf \\(e = -\\dfrac{d\\Phi}{dt} = NBA\\omega\\sin\\omega t = e_0\\sin\\omega t\\), with \\(e_0 = NBA\\omega\\).\n\nWorking: as the coil rotates, the emf rises from zero to \\(e_0\\), falls to zero, reverses to \\(-e_0\\) and returns to zero in every rotation. The slip rings and brushes pass this alternating emf to the external circuit.",
+      "ml": {
+        "stem": "(a) ഒരു എ.സി. ജനറേറ്ററിന്റെ പ്രവർത്തന തത്വം എന്ത് ? (1)\n(b) ചിത്രത്തിന്റെ സഹായത്തോടുകൂടി ഒരു എ.സി. ജനറേറ്ററിന്റെ സിദ്ധാന്തവും പ്രവർത്തനവും വിശദമാക്കുക. (3)"
+      }
+    },
+    {
+      "ref": "Q25", "questionNumber": "25", "section": "4", "marks": 4, "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments", "subtopic": "Optical Instruments", "difficulty": "MODERATE",
+      "stem": "(a) Draw a ray diagram of simple microscope showing image formation at the least distance of distinct vision (D). (2)\n(b) The magnification of a compound microscope is 20. The focal length of the eyepiece is 5 cm and the image is formed at the near point (25 cm). Find the magnification of objective lens. (2)",
+      "solution": "(a) Simple microscope: the object AB is placed between the convex lens and its focus F. A ray from B parallel to the axis refracts through F; a ray from B through the optical centre goes straight on. The two rays diverge; traced back, they meet at B'. The image A'B' is virtual, erect and magnified, on the same side as the object, at the distance \\(D = 25\\) cm from the lens.\n\n(b) For the final image at the near point, eyepiece magnification \\(m_e = 1 + \\dfrac{D}{f_e} = 1 + \\dfrac{25}{5} = 6\\).\n\n\\(m = m_o m_e\\), so \\(m_o = \\dfrac{20}{6} \\approx 3.33\\).",
+      "ml": {
+        "stem": "(a) വ്യതിരിക്തമായ കാഴ്ചയുടെ (D) ഏറ്റവും കുറഞ്ഞ അകലത്തിൽ പ്രതിബിംബ രൂപീകരണം കാണിക്കുന്ന ലഘു സൂക്ഷ്മ ദർശിനിയുടെ ഒരു രേഖാ ചിത്രം വരയ്ക്കുക. (2)\n(b) ഒരു സങ്കര സൂക്ഷ്മ ദർശിനിയുടെ ആവർധനം 20 ആണ്. വ്യതിരിക്തമായ കാഴ്ചയുടെ ഏറ്റവും കുറഞ്ഞ അകലത്തിൽ (25 cm) പ്രതിബിംബം രൂപീകരിക്കുകയും കൂടാതെ ഐപീസിന്റെ ഫോക്കൽ ദൂരം 5 cm ഉം ആണ്. ഒബ്ജക്ടീവ് ലെൻസിന്റെ ആവർധനം കണ്ടെത്തുക ? (2)"
+      }
+    },
+    {
+      "ref": "Q26", "questionNumber": "26", "section": "5", "marks": 5, "format": "subjective",
+      "chapter": "Electric Charges and Fields", "subtopic": "Applications of Gauss's Law", "difficulty": "MODERATE",
+      "stem": "(a) A spherical shell of radius 'R' is uniformly charged with charge '+q'. Using Gauss's law find the electric field intensity at a point\n(i) Outside the spherical shell. (2)\n(ii) On the surface of the spherical shell. (1)\n(b) A point charge causes an electric flux \\(-2\\times10^{14}\\ \\mathrm{Nm^2/C}\\) to pass through a spherical Gaussian surface. (\\(\\varepsilon_0 = 8.85\\times10^{-12}\\ \\mathrm{C^2N^{-1}m^{-2}}\\))\n(i) Calculate the value of the point charge. (1)\n(ii) If the radius of the Gaussian surface is doubled, how much flux would pass through the surface? (1)",
+      "solution": "(a)(i) Take a concentric spherical Gaussian surface of radius \\(r > R\\). By symmetry \\(\\vec{E}\\) is radial and has the same magnitude everywhere on it. Flux \\(= E\\times4\\pi r^2\\); charge enclosed \\(= q\\).\n\nGauss's law: \\(E\\times4\\pi r^2 = \\dfrac{q}{\\varepsilon_0}\\), so \\(E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2}\\), as if the whole charge were at the centre.\n\n(ii) On the surface, \\(r = R\\): \\(E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{R^2}\\).\n\n(b)(i) \\(\\Phi = \\dfrac{q}{\\varepsilon_0}\\), so \\(q = \\varepsilon_0\\Phi = 8.85\\times10^{-12}\\times(-2\\times10^{14}) = -1.77\\times10^{3}\\) C.\n\n(ii) The flux stays \\(-2\\times10^{14}\\ \\mathrm{Nm^2/C}\\): it depends only on the charge enclosed, not on the size of the surface.",
+      "ml": {
+        "stem": "(a) R ആരമുള്ള ഗോളീയ ഷെല്ലിൽ +q എന്ന ചാർജ്ജ് ഒരുപോലെ വിന്യസിച്ചിരിക്കുന്നു ഗോസിന്റെ നിയമം ഉപയോഗിച്ച്\n(i) ഗോളീയ ഷെല്ലിന്റെ പുറത്തും (2)\n(ii) ഗോളീയ ഷെല്ലിന്റെ ഉപരിതലത്തിലുമുള്ള ഒരു ബിന്ദുവിലെ വൈദ്യുത മണ്ഡലത്തിന്റെ തീവ്രത കാണുക. (1)\n(b) ഒരു ഗോളീയ ഗോസിയൻ പ്രതലത്തിൽ \\(-2\\times10^{14}\\ \\mathrm{Nm^2/C}\\) ഇലക്ട്രിക് ഫ്ലക്സിന് ഒരു പോയിന്റ് ചാർജ്ജ് കാരണമാകുന്നു. (\\(\\varepsilon_0 = 8.85\\times10^{-12}\\ \\mathrm{C^2N^{-1}m^{-2}}\\))\n(i) പോയിന്റ് ചാർജ്ജിന്റെ മൂല്യം കണക്കാക്കുക. (1)\n(ii) ഗോസിയൻ പ്രതലത്തിന്റെ ആരം ഇരട്ടിയായാൽ ഈ പ്രതലത്തിൽ കൂടി എത്ര ഫ്ലക്സ് കടന്നുപോകും. (1)"
+      }
+    },
+    {
+      "ref": "Q27", "questionNumber": "27", "section": "5", "marks": 5, "format": "subjective",
+      "chapter": "Moving Charges and Magnetism", "subtopic": "Magnetic Force and Motion in a Magnetic Field", "difficulty": "MODERATE",
+      "stem": "(a) What is Lorentz force? (1)\n(b) The figure shows the path of motion of a charged particle (+q) in a uniform magnetic field:\n(i) What will be the direction of magnetic field with respect to the velocity of the charged particle? (1)\n(ii) Show that the frequency of revolution of charged particle is independent of the radius of the path. (2)\n(iii) Is there any change in kinetic energy of the charged particle? Explain. (1)",
+      "figure": { "page": 10, "region": [0.39, 0.255, 0.64, 0.395] },
+      "solution": "(a) The total force on a charge \\(q\\) moving with velocity \\(\\vec{v}\\) in an electric field \\(\\vec{E}\\) and a magnetic field \\(\\vec{B}\\): \\(\\vec{F} = q(\\vec{E} + \\vec{v}\\times\\vec{B})\\).\n\n(b)(i) The magnetic field is perpendicular to the velocity (and to the plane of the circle). With \\(\\vec{v}\\) upwards and the force \\(\\vec{F} = q\\vec{v}\\times\\vec{B}\\) towards the centre (to the left), \\(\\vec{B}\\) points into the plane of the paper.\n\n(ii) The magnetic force supplies the centripetal force: \\(qvB = \\dfrac{mv^2}{r}\\), so \\(r = \\dfrac{mv}{qB}\\).\n\nPeriod \\(T = \\dfrac{2\\pi r}{v} = \\dfrac{2\\pi m}{qB}\\), and frequency \\(f = \\dfrac{1}{T} = \\dfrac{qB}{2\\pi m}\\). This contains neither \\(r\\) nor \\(v\\), so the frequency is independent of the radius of the path.\n\n(iii) No. The magnetic force is always perpendicular to the velocity, so it does no work (\\(\\vec{F}\\cdot\\vec{v} = 0\\)). It changes only the direction of motion, not the speed, so the kinetic energy stays the same.",
+      "ml": {
+        "stem": "(a) ലോറൻസ് ബലം എന്നാൽ എന്ത്? (1)\n(b) ഒരു ഏകീകൃത കാന്തിക മണ്ഡലത്തിൽ കൂടിയുള്ള ഒരു ചാർജ്ജ് ചെയ്ത കണത്തിന്റെ (+q) ചലനപാതയാണ് ചിത്രത്തിൽ കാണിച്ചിരിക്കുന്നത്.\n(i) ചാർജ്ജ് ചെയ്ത കണത്തിന്റെ പ്രവേഗത്തെ ആസ്പദമാക്കി കാന്തിക മണ്ഡലത്തിന്റെ ദിശ എന്തായിരിക്കും. (1)\n(ii) ചാർജ്ജുള്ള കണത്തിന്റെ പരിക്രമണത്തിന്റെ ആവൃത്തി പാതയുടെ ആരത്തെ ആശ്രയിക്കുന്നില്ല എന്ന് സ്ഥിരീകരിക്കുക. (2)\n(iii) ചാർജ്ജ് ചെയ്ത കണത്തിന്റെ ഗതികോർജ്ജത്തിൽ എന്തെങ്കിലും മാറ്റമുണ്ടാകുമോ ? വിശദമാക്കുക. (1)"
+      }
+    },
+    {
+      "ref": "Q28", "questionNumber": "28", "section": "5", "marks": 5, "format": "subjective",
+      "chapter": "Alternating Current", "subtopic": "Series LCR Circuit and Resonance", "difficulty": "MODERATE",
+      "stem": "(a) With the help of a phasor diagram, find the impedance of a series LCR circuit. (3)\n(b) A series LCR circuit is connected to an ac source of variable frequency as shown in figure below. At what frequency the impedance of this circuit will be minimum? (2)",
+      "figure": { "page": 10, "region": [0.32, 0.61, 0.7, 0.74] },
+      "solution": "(a) Take the current \\(I\\) (the same through R, L and C) as reference. \\(V_R = IR\\) is in phase with \\(I\\); \\(V_L = IX_L\\) leads \\(I\\) by \\(90^\\circ\\); \\(V_C = IX_C\\) lags \\(I\\) by \\(90^\\circ\\). \\(V_L\\) and \\(V_C\\) are opposite, giving \\((V_L - V_C)\\) at right angles to \\(V_R\\).\n\nResultant: \\(V = \\sqrt{V_R^2 + (V_L - V_C)^2} = I\\sqrt{R^2 + (X_L - X_C)^2}\\).\n\nImpedance \\(Z = \\dfrac{V}{I} = \\sqrt{R^2 + (X_L - X_C)^2}\\), with \\(X_L = \\omega L\\), \\(X_C = \\dfrac{1}{\\omega C}\\); the phase angle is given by \\(\\tan\\phi = \\dfrac{X_L - X_C}{R}\\).\n\n(b) \\(Z\\) is minimum (equal to \\(R = 36\\ \\Omega\\)) at resonance, when \\(X_L = X_C\\):\n\n\\(\\omega_0 = \\dfrac{1}{\\sqrt{LC}} = \\dfrac{1}{\\sqrt{4.5\\times72\\times10^{-6}}} = \\dfrac{1}{\\sqrt{3.24\\times10^{-4}}} = \\dfrac{1}{0.018} \\approx 55.6\\ \\mathrm{rad\\,s^{-1}}\\).\n\n\\(f_0 = \\dfrac{\\omega_0}{2\\pi} = \\dfrac{55.6}{6.28} \\approx 8.84\\) Hz.",
+      "ml": {
+        "stem": "(a) ഒരു ശ്രേണിരീതിയിലുള്ള LCR സർക്യൂട്ടിന്റെ ഇംപിഡൻസ് ഫേസർ ഡയഗ്രത്തിന്റെ സഹായത്തോടുകൂടി കണ്ടുപിടിക്കുക. (3)\n(b) ആവൃത്തിയിൽ മാറ്റമുള്ള ഒരു എ.സി. ഉറവിടവുമായി ശ്രേണിരീതിയിലുള്ള LCR സർക്യൂട്ട് ഘടിപ്പിച്ചിരിക്കുന്നതിന്റെ ചിത്രമാണ് താഴെ കാണിച്ചിരിക്കുന്നത്. സർക്യൂട്ടിലെ ഏത് ആവൃത്തിയിലാണ് ഇംപിഡൻസ് ഏറ്റവും കുറവ് ആകുന്നത് ? (2)"
+      }
+    },
+    {
+      "ref": "Q29", "questionNumber": "29", "section": "5", "marks": 5, "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments", "subtopic": "Refraction Through a Prism", "difficulty": "MODERATE",
+      "stem": "(a) Draw the path of a light ray, through the prism, which suffers minimum deviation. Mark the angle of deviation, angle of incidence and angle of emergence in the figure. (2)\n(b) Using the above diagram, show that sum of the angle of deviation and the angle of the prism is equal to the sum of the angle of incidence and angle of emergence. (2)\n(c) What do you mean by angle of minimum deviation? (1)",
+      "solution": "(a) A ray PQ strikes the first face at angle of incidence \\(i\\), refracts along QR at angle \\(r_1\\), meets the second face at angle \\(r_2\\) and emerges along RS at angle of emergence \\(e\\). At minimum deviation the ray QR inside the prism is parallel to the base, \\(i = e\\) and \\(r_1 = r_2\\). The angle of deviation \\(\\delta\\) is the angle between the incident ray PQ produced forward and the emergent ray RS produced backward.\n\n(b) The normals at Q and R meet at N. In quadrilateral AQNR the angles at Q and R are \\(90^\\circ\\), so \\(\\angle A + \\angle QNR = 180^\\circ\\). In triangle QNR, \\(r_1 + r_2 + \\angle QNR = 180^\\circ\\). Hence \\(A = r_1 + r_2\\).\n\nThe deviation is the sum of the deviations at the two faces: \\(\\delta = (i - r_1) + (e - r_2) = i + e - (r_1 + r_2) = i + e - A\\).\n\nSo \\(A + \\delta = i + e\\).\n\n(c) As the angle of incidence increases, the deviation first decreases, reaches a least value and then increases. This least value \\(\\delta_m\\) is the angle of minimum deviation; at it \\(i = e\\), \\(r_1 = r_2 = A/2\\), and \\(n = \\dfrac{\\sin\\frac{A+\\delta_m}{2}}{\\sin\\frac{A}{2}}\\).",
+      "ml": {
+        "stem": "(a) ഏറ്റവും കുറഞ്ഞ വ്യതിചലനമുള്ള പ്രകാശരശ്മി പ്രിസത്തിൽ കൂടി കടന്നു പോകുന്നതിന്റെ പാത വരയ്ക്കുക.\nവ്യതിചലന കോൺ, പതനകോൺ കൂടാതെ ബഹിർഗമനകോൺ എന്നിവ രേഖാചിത്രത്തിൽ അടയാളപ്പെടുത്തുക. (2)\n(b) മുകളിലത്തെ ഡയഗ്രം ഉപയോഗിച്ച് വ്യതിചലനകോണിന്റെയും പ്രിസത്തിന്റെ കോണിന്റെയും തുക പതനകോണിന്റെയും ബഹിർഗമന കോണിന്റെയും തുകയ്ക്ക് തുല്യമാണെന്ന് കാണിക്കുക. (2)\n(c) ഏറ്റവും കുറഞ്ഞ വ്യതിചലന കോൺ എന്നതുകൊണ്ട് നിങ്ങൾ എന്താണ് അർത്ഥമാക്കുന്നത് ? (1)"
+      }
+    }
+  ]
+}
