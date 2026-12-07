@@ -451,6 +451,8 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
         "explain_concept",
         // 2026-11-21: "teach me vectors" maps a whole chapter from its notes, same switch.
         "chapter_overview",
+        // 2026-12-07: "imp questions of electrochemistry" shows the Top 10 card, same switch.
+        "top_questions",
       ]);
       expect(call.systemTail).toContain(`The student tapped Ask V on question ${askedId}. They picked (B).`);
       expect(call.system).toContain("explain_question");

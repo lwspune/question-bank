@@ -53,6 +53,8 @@ export default function BoardQuestionItem({
   marks,
   selfMarked = null,
   cart = false,
+  showRef = true,
+  showPresent = true,
 }: {
   q: BoardQuestion;
   supabaseUrl: string;
@@ -80,6 +82,10 @@ export default function BoardQuestionItem({
   selfMarked?: SelfMark | null;
   /** Show the + (add to the download cart, 2026-12-04): /board and Most Asked. Off on the paper readers, which download the whole paper. */
   cart?: boolean;
+  /** The printed number chip ("Q. 11"). Off in V's Top 10 card, where it sat beside "1 of 10" (owner, 2026-12-07). */
+  showRef?: boolean;
+  /** The Project button. Off in V's Top 10 card (owner, 2026-12-07). */
+  showPresent?: boolean;
 }) {
   const hasAnswer = questionHasAnswer(q);
   // The server is deciding this new answer (claim_reveal, 0228): a busy cursor.
@@ -95,7 +101,7 @@ export default function BoardQuestionItem({
           room for all three side by side. As three columns on a 390px phone
           the stem got ~40% of the card and wrapped mid-expression. */}
       <div className="flex flex-wrap items-start gap-2.5 sm:flex-nowrap">
-        {q.questionNumber && (
+        {showRef && q.questionNumber && (
           <span className="mt-0.5 shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
             {cleanRef(q.questionNumber)}
           </span>
@@ -108,7 +114,7 @@ export default function BoardQuestionItem({
         <div className="order-last min-w-0 basis-full font-serif text-[15px] leading-relaxed sm:order-none sm:flex-1 [&_.katex]:max-w-full">
           {bi ? <BilingualStem q={bi} field="text" /> : <BlockText text={q.text} />}
         </div>
-        <PresentButton question={present} order={order} className="ml-auto mt-0.5" surface="board" />
+        {showPresent && <PresentButton question={present} order={order} className="ml-auto mt-0.5" surface="board" />}
         {cart && <CartToggle questionId={q.id} />}
       </div>
 

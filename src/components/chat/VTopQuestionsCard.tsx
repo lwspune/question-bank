@@ -5,7 +5,6 @@ import { ArrowRight, Check, Flag, List } from "lucide-react";
 import VFace from "./VFace";
 import MathText from "./MathText";
 import { V_BUBBLE } from "./chatStyles";
-import { PresentRegistry } from "@/components/present/PresentRegistry";
 import BoardQuestionItem from "@/app/board/BoardQuestionItem";
 import BoardPassage from "@/app/board/BoardPassage";
 import BoardLangSwitch from "@/app/board/BoardLangSwitch";
@@ -107,8 +106,7 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
               {top.planTitle} · {doneCount} of {total} done
             </p>
           </header>
-          <PresentRegistry>
-            <BoardLangSwitch questions={top.slots.flatMap((s) => s.questions)} className="px-3 pt-2" />
+          <BoardLangSwitch questions={top.slots.flatMap((s) => s.questions)} className="px-3 pt-2" />
             <ol>
               {top.slots.map((s, i) => {
                 const open = openAt === i;
@@ -143,7 +141,6 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
                 );
               })}
             </ol>
-          </PresentRegistry>
           <footer className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2 text-xs text-muted-foreground">
             <span>How often each was asked, in {exam} papers</span>
             <button
@@ -188,10 +185,8 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
             {asked?.description && <span className="ml-1.5 text-muted-foreground">{asked.description}</span>}
           </p>
         )}
-        <PresentRegistry>
-          <BoardLangSwitch questions={slot.questions} className="mt-2" />
-          <div className="mt-2">{body(slot, at)}</div>
-        </PresentRegistry>
+        <BoardLangSwitch questions={slot.questions} className="mt-2" />
+        <div className="mt-2">{body(slot, at)}</div>
         <div className="mt-3 flex items-center gap-1.5" role="img" aria-label={`${doneCount} of ${total} opened`}>
           {top.slots.map((s, i) => (
             <span
@@ -219,7 +214,7 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
             className={PRIMARY}
             onClick={() =>
               go(() => {
-                trackFunnel("v_top_next", { exam, n: at + 1 });
+                trackFunnel("v_top_next_click", { exam, n: at + 1 });
                 setAt(at + 1);
               })
             }
@@ -233,7 +228,7 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
             type="button"
             className={PRIMARY}
             onClick={() => {
-              trackFunnel("v_top_finished", { exam, n: total });
+              trackFunnel("v_top_finish_click", { exam, n: total });
               setFinished(true);
             }}
           >
@@ -246,7 +241,7 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
           className={SECONDARY}
           onClick={() =>
             go(() => {
-              trackFunnel("v_top_see_all", { exam, n: at + 1 });
+              trackFunnel("v_top_see_all_click", { exam, n: at + 1 });
               setOpenAt(null);
               setView("all");
             })
@@ -295,6 +290,9 @@ function SlotBody({
             onToggleReveal={() => reveal.toggleOne(q.id)}
             pick={reveal.picks.get(q.id) ?? null}
             onPick={(label) => reveal.pickOne(q.id, label)}
+            // In the chat the card's own "1 of 10" numbers the question, and Project has no place (owner, 2026-12-07).
+            showRef={false}
+            showPresent={false}
           />
         </Fragment>
       ))}

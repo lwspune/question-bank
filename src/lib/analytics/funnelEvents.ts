@@ -308,12 +308,12 @@ export const FUNNEL_EVENTS = [
    * (once per card per page view), then the student's moves through it. Props:
    * exam (exams.name), n (the question number tapped from, 1-based). Answers
    * opened in the card are `question_practiced` rows like the Top 10 page's;
-   * these say how far students go: shown -> next -> finished, and see_all.
+   * these say how far students go: shown -> next -> finish, and see all.
    */
   "v_top_shown",
-  "v_top_next",
-  "v_top_see_all",
-  "v_top_finished",
+  "v_top_next_click",
+  "v_top_see_all_click",
+  "v_top_finish_click",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

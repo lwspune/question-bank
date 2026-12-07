@@ -8,6 +8,7 @@
  * (/api/chat/top) reads the whole list. Pure text: lib/chat/topQuestions.ts.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/db";
 import { getSubjectChapterTop } from "@/lib/homework/query";
 import { loadChapterTopPyqs } from "@/lib/homework/chapterTop";
 import { groupPanelText } from "@/lib/homework/display";
@@ -24,20 +25,14 @@ export function isChapterId(v: unknown): v is string {
 }
 
 async function chapterRefs(client: SupabaseClient, chapterId: string): Promise<ChapterRefs | null> {
-  const { data, error } = await client
+  // Read through the generated types, so the embedded subject and exam come back typed.
+  const { data: row, error } = await (client as SupabaseClient<Database>)
     .from("chapters")
     .select("id, name, subject_id, subject:subjects(exam_id, exam:exams(name))")
     .eq("id", chapterId)
     .maybeSingle();
   if (error) throw new Error(`v top chapter ${chapterId}: ${error.message}`);
-  if (!data) return null;
-  const row = data as unknown as {
-    id: string;
-    name: string;
-    subject_id: string;
-    subject: { exam_id: string; exam: { name: string } | null } | null;
-  };
-  if (!row.subject?.exam) return null;
+  if (!row?.subject?.exam) return null;
   return { examId: row.subject.exam_id, subjectId: row.subject_id, chapterId: row.id, chapterName: row.name, examName: row.subject.exam.name };
 }
 
