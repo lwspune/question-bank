@@ -115,9 +115,20 @@ jobs:
       - name: Extra swap
         if: inputs.from_run == ''
         run: |
+          # Up to 12 GB, never into the last 25 GB the build needs: on 2026-12-07 a runner had no
+          # writable /mnt, the 12 GB file went on the root disk and the job died "No space left on
+          # device" before the build began (two attempts of run 47784590821).
+          df -h / /mnt 2>/dev/null || true
           dir=/mnt; [ -w /mnt ] || dir=/
-          sudo fallocate -l 12G "$dir/extra.swap" && sudo chmod 600 "$dir/extra.swap"
-          sudo mkswap "$dir/extra.swap" >/dev/null && sudo swapon "$dir/extra.swap"
+          avail=$(df -BG --output=avail "$dir" | tail -1 | tr -dc 0-9)
+          size=$(( avail - 25 )); [ "$size" -gt 12 ] && size=12
+          if [ "$size" -ge 2 ]; then
+            sudo fallocate -l "${size}G" "$dir/extra.swap" && sudo chmod 600 "$dir/extra.swap"
+            sudo mkswap "$dir/extra.swap" >/dev/null && sudo swapon "$dir/extra.swap"
+            echo "extra swap: ${size} GB on $dir"
+          else
+            echo "::warning::no room for extra swap ($avail GB free on $dir)"
+          fi
           free -m
 
       # OpenNext AWS runs the Next build itself (buildCommand in open-next.aws.prod.config.ts: npm run
