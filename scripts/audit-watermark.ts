@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { WATERMARK_THRESHOLD, watermarkFraction } from "./lib/figures/watermark";
+import { publicImageUrl } from "../src/lib/storage/imageUrl";
 
 async function main() {
   const filter = process.argv.slice(2).find((a) => !a.startsWith("--"));
@@ -40,7 +41,8 @@ async function main() {
 
   let flagged = 0;
   for (const r of rows) {
-    const res = await fetch(r.image_url);
+    // Most lanes store a bucket path, some the full public URL: build the link the site builds.
+    const res = await fetch(publicImageUrl(process.env.NEXT_PUBLIC_SUPABASE_URL!, r.image_url));
     if (!res.ok) {
       console.log(`  UNREADABLE  ${r.source_file} ${r.question_number}  HTTP ${res.status}`);
       continue;
