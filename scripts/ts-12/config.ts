@@ -7,8 +7,8 @@
 // (education.sakshi.com, "Previous Papers-2025"), read under the owner's
 // standing OK of 2026-12-06 for board-print scans. 2025 Physics was saved to
 // SOURCE_ROOT; the other five were read in Sakshi's own viewer. Maths IIB is a
-// phone photo of the print. No 2026 paper was openly available as a board-print
-// scan on 2026-12-06 (Sakshi and PW stop at 2025), so 2026 is not here yet.
+// phone photo of the print. Sakshi and PW stop at 2025; 2026 came from AglaSem
+// Docs' board-print scans (2026-12-07, see PAPERS).
 //
 // ── SCOPE (owner, 2026-12-06) ─────────────────────────────────────────────────
 // The six second-year papers of March 2025: Physics, Chemistry, Mathematics
