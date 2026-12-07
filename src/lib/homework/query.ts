@@ -379,27 +379,23 @@ export async function getSubjectChapterTop(
  * reads the whole list (3 reads, ~12 KB) and the page would throw it away.
  * Each subject has one plan in production (checked 2026-12-04), so this is
  * the plan getSubjectChapterTop reads; were there two, it names the first by
- * slug that holds the chapter.
+ * slug that holds the chapter, so a cached page never flips between two plans.
+ *
+ * Read through subject_chapter_top_slug (migration 0330), which starts from
+ * the chapter's questions: the plan-item embed it replaced walked every plan
+ * item, 165 MB a call, the database's second-biggest reader on 2026-12-07.
  */
 export async function getSubjectChapterTopSlug(
   client: SupabaseClient,
   opts: { examId: string; subjectId: string; chapterId: string }
 ): Promise<string | null> {
-  const { data, error } = await client
-    .from("homework_plan_items")
-    .select("plan:homework_plans!inner(slug), question:questions!inner(chapter_id)")
-    .eq("plan.exam_id", opts.examId)
-    .eq("plan.subject_id", opts.subjectId)
-    .eq("question.chapter_id", opts.chapterId)
-    .eq("sub", 1)
-    // First plan by slug, so a cached page never flips between two plans.
-    .order("plan(slug)")
-    .limit(1);
+  const { data, error } = await client.rpc("subject_chapter_top_slug", {
+    p_exam_id: opts.examId,
+    p_subject_id: opts.subjectId,
+    p_chapter_id: opts.chapterId,
+  });
   if (error) throw new Error(`homework top pyqs link: ${error.message}`);
-  // The embed comes back as an object here; read it without trusting its type.
-  const plan: unknown = data?.[0]?.plan;
-  const slug = plan && typeof plan === "object" && "slug" in plan ? plan.slug : null;
-  return typeof slug === "string" ? slug : null;
+  return typeof data === "string" ? data : null;
 }
 
 export type PlanGroupPage = {
