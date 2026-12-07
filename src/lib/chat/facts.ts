@@ -423,7 +423,7 @@ function siteText(facts: ChatFacts) {
       : "3a. We do not keep chapter numbers. When a student gives one for an exam you know, search by that chapter's name in that exam's textbook if you are sure of it (CBSE Class 12 Physics chapter 1 is Electric Charges and Fields). If you are not sure, search the subject instead.",
     tests: intl
       ? "4. When they want a test, a mock or a quiz, link their exam's timed mock tests page, given with each exam below."
-      : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. For a whole past paper, point to /mock.`,
+      : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. When they want a whole past paper (a year, a month, a sitting or a set: "HSC 2026 maths paper", "2026 March paper"), call find_paper with the exam they named, the page shows or their profile lists (do not ask to confirm a single one), before asking which subject (it lists what that sitting has), and link the paper it returns, never just /question-papers or /mock.`,
     payBy,
     team: intl ? "/contact" : "/about",
     // 2026-11-27: V called a Practice Pass holder's ₹300 upgrade price a payment outside the site.
@@ -517,6 +517,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   // The tools whose answers V may use (rule 1) and whose pages it may link (rule 2).
   const answerTools = [
     "find_chapters",
+    "find_paper",
     "my_progress",
     "exam_strategy",
     "recent_questions",
@@ -525,6 +526,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   ];
   const linkTools = [
     "find_chapters",
+    "find_paper",
     "exam_strategy",
     ...(facts.planEnabled ? ["plan_week", "my_plan"] : []),
     ...(facts.explainEnabled ? ["explain_concept", "chapter_overview"] : []),
