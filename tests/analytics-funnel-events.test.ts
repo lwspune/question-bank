@@ -68,6 +68,7 @@ describe("FUNNEL_EVENTS", () => {
       "signin_session_check",
       "past_paper_open",
       "question_lang_switch",
+      "important_card_open",
     ]);
   });
 

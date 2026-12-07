@@ -9,6 +9,7 @@
  * Read-only by design: no filters, no download dialog, PUBLIC questions only.
  * Anything beyond that is one click away in the tool itself.
  */
+import { cache } from "react";
 import StudyContext from "@/components/StudyContext";
 import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
@@ -20,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { examRobots } from "@/lib/seo/examRobots";
 import { getQuestionResources, resolveResourcesById } from "@/lib/links/questionResources";
 import { getPaperLinksForQuestions } from "@/lib/questions/paperLinks";
-import { createSupabaseAnonClient } from "@/lib/supabase/server";
+import { createSupabaseAnonClient, createTypedAnonClient } from "@/lib/supabase/server";
 import { examAltLang, getExamBySlug } from "@/lib/exam/examContext";
 import { questionsLandingTitle } from "@/lib/seo/pageTitles";
 import {
@@ -70,6 +71,10 @@ import { practiceLink } from "@/lib/pyqs/practiceLink";
 import KnowMore from "@/components/KnowMore";
 import ChapterProgress from "@/app/questions/_components/ChapterProgress";
 import RememberPyqChapter from "@/app/questions/_components/RememberPyqChapter";
+import ImportantQuestionsCard from "@/app/questions/_components/ImportantQuestionsCard";
+import { importantCardRows, showsImportantCard, type ImportantRow } from "@/lib/questions/importantCard";
+import { loadChapterTopPyqs } from "@/lib/homework/chapterTop";
+import { boardMarksLabel, loadBoardPyqMarks } from "@/lib/board/pyqMarks";
 
 
 /** Rebuilt daily; new chapters appear without a deploy. */
@@ -145,11 +150,13 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   );
   if (!landing) return { title: "Questions not found" };
 
+  const important = showsImportantCard(landing.examSlug) ? await loadImportantCard(landing) : null;
   const title = questionsLandingTitle({
     chapterName: landing.chapterName,
     examDisplay: getExamBySlug(landing.examSlug)?.displayName ?? landing.examName,
     subjectName: landing.subjectName,
     practiceOnly: landing.practiceOnly,
+    importantQuestions: important !== null,
   });
   // The same sentence the page opens with, so the <meta> tag and the first
   // screen state the same facts (count, papers, years).
@@ -253,6 +260,40 @@ async function loadTopTenHref(landing: ChapterLanding): Promise<string | null> {
   }
 }
 
+/**
+ * The Top 10 important questions card's rows (2026-12-07, trial exams in
+ * lib/questions/importantCard.ts): the plan's Top 10, cut to stem + asked line
+ * + marks on the server so the page carries a few KB, not the full questions.
+ * Null on no plan or a failed read: the card goes, never the page. Cached per
+ * render, so the title (generateMetadata) and the page share one read.
+ */
+function loadImportantCard(landing: ChapterLanding) {
+  // Keyed on primitives: React's cache compares arguments by identity.
+  return importantCardFor(landing.examId, landing.subjectId, landing.chapterId, landing.chapterName);
+}
+
+const importantCardFor = cache(async function importantCardFor(
+  examId: string,
+  subjectId: string,
+  chapterId: string,
+  chapterName: string
+): Promise<{ rows: ImportantRow[]; href: string } | null> {
+  const ids = { examId, subjectId, chapterId };
+  const top = await loadChapterTopPyqs(createSupabaseAnonClient(), ids, "questions");
+  if (!top) return null;
+  let marks: Record<string, string> = {};
+  try {
+    const firsts = top.slots.flatMap((s) => (s.questions[0] ? [s.questions[0].id] : []));
+    const printed = await loadBoardPyqMarks(createTypedAnonClient(), firsts);
+    marks = Object.fromEntries(Object.entries(printed).map(([id, m]) => [id, boardMarksLabel(m)]));
+  } catch (e) {
+    // Marks are a detail of the row: the card stays without them.
+    console.error("questions important card marks:", chapterId, e instanceof Error ? e.message : e);
+  }
+  const rows = importantCardRows(top.slots, marks);
+  return rows.length > 0 ? { rows, href: topChapterHref(top.planSlug, slugify(chapterName)) } : null;
+});
+
 /** The chapter after this one by marks a paper, in its subject (the exam page's order). */
 async function loadNextChapter(
   landing: ChapterLanding,
@@ -289,15 +330,17 @@ export default async function ChapterQuestionsPage(props: Params) {
 
   const kind = landing.practiceOnly ? "practice" : "pyq";
   const noun = landing.practiceOnly ? "questions" : "PYQs";
-  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref, examsWithChapters] = await Promise.all([
+  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref, examsWithChapters, important] = await Promise.all([
     loadChapterTopics(landing.chapterId, kind),
     getSiblingLandings(landing),
     loadLandingSubtopics(landing),
     listChapterTests(),
     landing.practiceOnly ? Promise.resolve([] as ChapterWeight[]) : loadChapterWeights(landing.examId),
-    loadTopTenHref(landing),
+    // The trial exams show the Top 10 as a card; the rest keep the button.
+    showsImportantCard(landing.examSlug) ? Promise.resolve(null) : loadTopTenHref(landing),
     // The Exams menu; a failed read leaves it with All exams only, never fails the page.
     listExamsWithChapters().catch(() => [] as string[]),
+    showsImportantCard(landing.examSlug) ? loadImportantCard(landing) : Promise.resolve(null),
   ]);
   const rows = [...chapter.rows.values()];
   // Each question's source pill opens the paper it came from.
@@ -422,6 +465,15 @@ export default async function ChapterQuestionsPage(props: Params) {
           <ChapterFixLine chapterId={landing.chapterId} from={CHAPTER_FIX_FROM.questions} className="mt-6" />
         )}
 
+        {important && (
+          <ImportantQuestionsCard
+            rows={important.rows}
+            href={important.href}
+            exam={landing.examSlug}
+            subject={landing.subjectSlug}
+          />
+        )}
+
         <div className="mt-6">
           {rows.length === 0 ? (
             <p className="rounded-md border p-6 text-muted-foreground">
@@ -434,6 +486,7 @@ export default async function ChapterQuestionsPage(props: Params) {
                 ranges={years.ranges}
                 more={years.more}
                 topTenHref={topTenHref ?? null}
+                countHeading={important !== null}
                 topics={topics}
                 chapterId={landing.chapterId}
                 kind={kind}
