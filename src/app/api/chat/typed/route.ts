@@ -75,6 +75,8 @@ import type { ToolCallLog } from "@/lib/chat/anthropic";
 import { parseAskedQuestion } from "@/lib/chat/questionTools";
 import { parseFollowsUp } from "@/lib/chat/followUp";
 import type { VLesson } from "@/lib/chat/lesson";
+import type { VTopCard } from "@/lib/chat/topQuestions";
+import { loadTopSummary } from "@/lib/chat/topQuestionsServer";
 import { notesPageOf, notesRefKey, parseNotesItemRef } from "@/lib/chat/notesItem";
 import { isExplanation } from "@/lib/chat/understood";
 import { fileVSolutionReport } from "@/lib/reports/fileVReport";
@@ -396,6 +398,8 @@ export async function POST(request: NextRequest) {
     let pathShown = false;
     // Set when chapter_overview ran: the window draws the lesson's map card, question to try and buttons.
     let lesson: VLesson | null = null;
+    // Set when top_questions ran: the window shows the chapter's Top 10 card (2026-12-07).
+    let topCard: VTopCard | null = null;
     let recorded: {
       text: string;
       source: "ai" | "ai_failed" | "fallback";
@@ -458,6 +462,10 @@ export async function POST(request: NextRequest) {
                 ? buildChapterMissDeps(createSupabaseServerClient(), createSupabaseAnonClient(), ownId, site === "intl")
                 : null,
             onLesson: settings.explainEnabled ? (l) => (lesson = l) : null,
+            // "Imp questions of <chapter>": the plan's own Top 10, read with the anon client (published plans only).
+            topQuestions: settings.explainEnabled
+              ? { loadTop: (chapterId) => loadTopSummary(createSupabaseAnonClient(), chapterId), onTop: (c) => (topCard = c) }
+              : null,
             // Learn's lessons first wherever Learn teaches the chapter; progress through the student's own login (2026-11-22).
             loadLearn: settings.explainEnabled ? learnLoader(ownId ? createSupabaseServerClient() : null) : null,
             // The student's own login does the reading (get_own_performance): no id is passed to the database.
@@ -573,6 +581,7 @@ export async function POST(request: NextRequest) {
             ...(planShown ? { planShown: true } : {}),
             ...(pathShown ? { pathShown: true } : {}),
             ...(lesson ? { lesson } : {}),
+            ...(topCard ? { topQuestions: topCard } : {}),
             // An explanation asks "Did you understand?" under it (0182).
             explained: isExplanation(recorded.toolCalls, message, askedNotesItem),
             ...(solutionFigure ? { solutionFigure } : {}),

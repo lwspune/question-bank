@@ -127,7 +127,7 @@ function chapterBreakdown(
     paths.push(guide.href);
     lines.push(`Strategy guide for this subject: ${guide.href}`);
   }
-  if (data.board) lines.push("Each chapter's Top 10 most-repeated PYQs are on /board.");
+  if (data.board) lines.push("Each chapter's Top 10 most-repeated PYQs are on /board, and top_questions shows a chapter's Top 10 here in the chat.");
   lines.push(NOT_OFFICIAL);
   return { text: lines.join("\n"), paths };
 }
