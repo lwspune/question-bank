@@ -14,6 +14,12 @@
  * answered under it). It still measures against TODAY's limit, which is kept
  * as no history, so a limit lowered mid-day can name a student wrongly. Read
  * the student's day before acting: the query is in migration 0294.
+ *
+ * Only CLAIMED answers are checked (0333). When the page cannot make its claim
+ * it opens that one answer anyway, by design, and the practice beacon records
+ * it (daily_reveals.via = 'beacon'): ~1% of answers, which named a student at
+ * "11 of 10" four times in 12 days before 2026-12-07. Those still count toward
+ * the student's day; a claimed count past the limit is a real leak.
  * Yesterday, not today: today's count is still moving.
  */
 import { describe, it, expect } from "vitest";
