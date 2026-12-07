@@ -71,6 +71,14 @@ export const PAPERS: Record<string, { kind: TsPaperKind; source: string }> = {
   "2023-0231": { kind: "zoology", source: "2023_Zoology.pdf" },
   "2023-0266": { kind: "maths2a", source: "2023_Maths_IIA.pdf" },
   "2023-0293": { kind: "maths2b", source: "2023_Maths_IIB.pdf" },
+  // 2026 (March 2026, all six): board-print scans hosted on AglaSem Docs (docs.aglasem.com,
+  // "Telangana Class 12 Question Paper 2026 <Subject>"), saved to SOURCE_ROOT (2026-12-07).
+  "2026-0219": { kind: "physics", source: "2026_Physics.pdf" },
+  "2026-0223": { kind: "chemistry", source: "2026_Chemistry.pdf" },
+  "2026-0266": { kind: "maths2a", source: "2026_Maths_IIA.pdf" },
+  "2026-0293": { kind: "maths2b", source: "2026_Maths_IIB.pdf" },
+  "2026-0227": { kind: "botany", source: "2026_Botany.pdf" },
+  "2026-0231": { kind: "zoology", source: "2026_Zoology.pdf" },
 };
 
 /**

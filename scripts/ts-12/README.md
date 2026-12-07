@@ -20,10 +20,21 @@ MCQs, so no mocks and no key. Every model answer is ours.
 | 2023-0293 | Mathematics Paper IIB | 75 | as 2025 |
 | 2024-0227 · 2023-0227 | Botany Paper II | 60 | as 2025 |
 | 2023-0231 | Zoology Paper II | 60 | as 2025 |
+| 2026-0219 · 0223 · 0266 · 0293 · 0227 · 0231 | all six papers | 60 / 75 | as 2025 |
 
 Source: scans of the board's print hosted by Sakshi Education ("Previous
-Papers-2025"); see config.ts. No 2026 board-print scan was openly available on
+Papers-2025"); see config.ts. No 2026 board-print scan was found there on
 2026-12-06.
+
+2026 (added 2026-12-07) is the six board-print scans on AglaSem Docs
+(docs.aglasem.com, "Telangana Class 12 Question Paper 2026 <Subject>"; the page
+images sit at `cdn.aglasem.com/aglasem-doc/<id>/<n>.jpg`, image 1 is AglaSem's
+cover), saved to `SOURCE_ROOT` as `<year>_<Subject>.pdf`. They carry a reader's
+pen ticks, ignored. 2026 carries 45 repeats (87 new rows of 132). Two printed
+characters sit under the scan's watermark: Maths IIA Q19's x coefficient (-18,
+the only value that gives roots in A.P., the textbook's own problem) and Q8's
+second term (\(\frac{x^2}{2}\)). AglaSem's 2024 Maths IIB is a cropped phone
+photo missing Q8-Q10 and Q24, so that gap stays.
 
 2024 and 2023 (added 2026-12-07) are Sakshi's "Previous Papers-2024/2023" scans,
 saved to `SOURCE_ROOT` as `<year>_<Subject>.pdf`. 2024 Chemistry is a phone
@@ -35,7 +46,8 @@ five).
 Telangana repeats questions year to year. A repeat printed word for word (or
 differing only in capitals or an article) copies the earlier paper's row, so
 it hashes the same and `commit.ts` absorbs it under the new paper instead of
-adding a duplicate: 2024 and 2023 carry 42 such rows (156 new rows of 198 transcribed). Every Maths answer was
+adding a duplicate (2026 also copied three that differ only by a spelling,
+"aluminium", a plural or "of the following"): 2024 and 2023 carry 42 such rows (156 new rows of 198 transcribed). Every Maths answer was
 checked numerically by a script (integrals, derivatives of the answers, the
 counting and probability results) as the second derivation.
 
