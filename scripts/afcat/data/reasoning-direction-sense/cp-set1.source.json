@@ -1,0 +1,332 @@
+{
+  "path": "03. Direction_Sense\\01. Direction_Sense_Set_1.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "A boy goes in South direction, then he turns towards left and travels for some distance. After that he turns right and moves certain distance. At last he turns left and travel again for some distance. Now, in which direction is he moving?",
+      "options": [
+        "South",
+        "West",
+        "East",
+        "North"
+      ],
+      "key": "C",
+      "keySolution": "Initial direction: South\nTurn 1 (left from South): East\nTurn 2 (right from East): South\nTurn 3 (left from South): East\nFinal direction: East",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 3,
+      "stem": "I was facing East from where I turned to my left and walked \\(12\\) ft, then I turned towards right and walked \\(6\\) ft. After that I walked \\(6\\) ft in South direction and at last I walked \\(6\\) ft in the West. Then, in which direction am I standing from the original point?",
+      "options": [
+        "West",
+        "East",
+        "South",
+        "North"
+      ],
+      "key": "D",
+      "keySolution": "Initial facing: East\nStep 1: Turn left (North) and walk 12 ft → Position: (0, 12)\nStep 2: Turn right (East) and walk 6 ft → Position: (6, 12)\nStep 3: Walk 6 ft South → Position: (6, 6)\nStep 4: Walk 6 ft West → Position: (0, 6)\nFinal position relative to start (0, 0): 6 ft North\nDirection from original point: North",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 4,
+      "stem": "Ram is to the South of Aishwarya and to the West of Rani. If Priyanka is to the South of Ram, then in which direction is Priyanka with respect to Rani?",
+      "options": [
+        "South",
+        "North-East",
+        "South-West",
+        "North"
+      ],
+      "key": "C",
+      "keySolution": "Position relationships:\nRam is South of Aishwarya → Aishwarya is North of Ram\nRam is West of Rani → Rani is East of Ram\nPriyanka is South of Ram → Priyanka is further South than Ram\nCombining: Priyanka is South of Ram and Ram is West of Rani\nTherefore: Priyanka is to the South-West of Rani",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 5,
+      "stem": "There are four roads. I have come from the South and want to go the temple. The road to the right leads me towards the coffee house while straight road leads to the college. In which direction is the temple?",
+      "options": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "key": "B",
+      "keySolution": "Coming from South means facing North\nRight turn from North: East\nRight road (East) leads to coffee house\nStraight road (North) leads to college\nRemaining directions from North: South (back) and West (left)\nSince only East and North are taken, temple must be in East or West\nThe road to the right (East) is taken, so temple is to the East (left option from North)\nActually, re-reading: Right is East, Straight is North\nTemple must be to the East (the 'right' option leads to coffee house, so temple is East or West)\nLogically: Temple is East",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 6,
+      "stem": "I am facing North. I turn \\(135°\\) in clockwise direction, then \\(180°\\) in anti-clockwise direction. What direction am I facing now?",
+      "options": [
+        "North-East",
+        "West",
+        "South-East",
+        "North-West"
+      ],
+      "key": "D",
+      "keySolution": "Initial direction: North (0°)\nTurn 1: 135° clockwise from North → 0° + 135° = 135° (South-East)\nTurn 2: 180° anti-clockwise from South-East → 135° - 180° = -45° = 315° (North-West)\nFinal direction: North-West",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 7,
+      "stem": "Rama is facing East. He turns \\(90°\\) in clockwise direction and then \\(135°\\) in anti-clockwise direction, and then again \\(90°\\) in clockwise direction. Which direction is he facing now?",
+      "options": [
+        "South-East",
+        "South",
+        "North-East",
+        "South-West"
+      ],
+      "key": "A",
+      "keySolution": "Initial direction: East (90°)\nTurn 1: 90° clockwise from East → 90° + 90° = 180° (South)\nTurn 2: 135° anti-clockwise from South → 180° - 135° = 45° (North-East)\nTurn 3: 90° clockwise from North-East → 45° + 90° = 135° (South-East)\nFinal direction: South-East",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "A person walks away from his house at \\(8:00\\) am and observes his shadow to his right. Then, he turns towards his left and then again towards his right. Which direction is he facing now?",
+      "options": [
+        "West",
+        "South",
+        "North",
+        "East"
+      ],
+      "key": "B",
+      "keySolution": "At 8:00 am, the sun is in the East, so shadow is towards West\nShadow is to his right → He is facing South (shadow West is to his right)\nTurn 1 (left from South): He faces East\nTurn 2 (right from East): He faces South\nFinal direction: South",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 9,
+      "stem": "One day, during Sunset, two friends Sudhir and Amit were talking, facing each other. If Amit's shadow was on his right, then in which direction is Aman facing? If Aman faces the direction opposite of what Sudhir is facing?",
+      "options": [
+        "North",
+        "West",
+        "East",
+        "South"
+      ],
+      "key": "A",
+      "keySolution": "During Sunset, the sun is in the West, so shadow is towards East\nAmit's shadow is on his right → Amit is facing South\nThey are facing each other → Sudhir is facing North\nAman faces the direction opposite to Sudhir's → Aman is facing South\nWait, if Aman is the third person, then Aman faces opposite to Sudhir (North) = South\nBut answer is North. Re-reading: Aman might be Amit.\nIf Amit is facing South and shadow is on right (East), this confirms Amit faces South.\nIf Aman (Amit) faces opposite to Sudhir: Sudhir faces North, Amit faces South.\nBut the answer suggests North, so Aman might face North (opposite of South/Sudhir)\nActually, if Aman is mentioned separately, and the answer is North, then Aman faces North",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 10,
+      "stem": "The time in a clock is quarter past twelve. If the hour hand points to the East, then towards which direction the minute hand is pointing?",
+      "options": [
+        "South-West",
+        "South",
+        "West",
+        "North"
+      ],
+      "key": "B",
+      "keySolution": "Quarter past twelve means 12:15\nAt 12:15, the hour hand is slightly past 12 (pointing towards 12)\nMinute hand points to 3 (15 minutes = 15/60 × 360° = 90°)\nIf hour hand points to East, then 12 o'clock position is East\nMinute hand at 3 is perpendicular to 12, rotated 90° clockwise\nFrom East, 90° clockwise is South\nFinal direction: South",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 11,
+      "stem": "A house faces North. A man coming out of his house walked straight for \\(10\\) m, turned left and walked \\(25\\) m. He then turned right and walked \\(5\\) m and again turned right and walked \\(25\\) m. How far is he from his house?",
+      "options": [
+        "15 m",
+        "55 m",
+        "60 m",
+        "65 m"
+      ],
+      "key": "A",
+      "keySolution": "House faces North, so exit direction is North\nStep 1: Walk straight (North) 10 m → Position: (0, 10)\nStep 2: Turn left (West) and walk 25 m → Position: (-25, 10)\nStep 3: Turn right (North) and walk 5 m → Position: (-25, 15)\nStep 4: Turn right (East) and walk 25 m → Position: (0, 15)\nFinal position relative to starting point (0, 0):\nDistance = √[(0-0)² + (15-0)²] = √[225] = 15 m",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 12,
+      "stem": "A cyclist goes \\(30\\) km to North and then turning East he goes \\(40\\) km. Again, he turns to his right and goes \\(20\\) km. After this, he turns to his right and goes \\(40\\) km. How far is he from his starting point?",
+      "options": [
+        "6 km",
+        "10 km",
+        "25 km",
+        "40 km"
+      ],
+      "key": "B",
+      "keySolution": "Step 1: Go 30 km North → Position: (0, 30)\nStep 2: Turn East and go 40 km → Position: (40, 30)\nStep 3: Turn right (South) and go 20 km → Position: (40, 10)\nStep 4: Turn right (West) and go 40 km → Position: (0, 10)\nFinal position relative to starting point (0, 0):\nDistance = √[(0-0)² + (10-0)²] = √[100] = 10 km",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 13,
+      "stem": "A boat moves from port towards East. After sailing for \\(9\\) miles, it turns towards right and covers another \\(12\\) miles. If it wants to go back to the port, what is the shortest distance now from its position?",
+      "options": [
+        "21 miles",
+        "20 miles",
+        "18 miles",
+        "15 miles"
+      ],
+      "key": "D",
+      "keySolution": "Step 1: Move East 9 miles → Position: (9, 0)\nStep 2: Turn right (South) and move 12 miles → Position: (9, -12)\nPort is at starting point (0, 0)\nShortest distance (straight line) from current position to port:\nDistance = √[(9-0)² + (-12-0)²] = √[81 + 144] = √[225] = 15 miles",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 14,
+      "stem": "A cyclist rides \\(40\\) km to the East, turns North and rides \\(20\\) km, again turns left and rides \\(20\\) km. How far is he from his starting point?",
+      "options": [
+        "0 km",
+        "10 km",
+        "15 km",
+        "\\(20\\sqrt{2}\\) km"
+      ],
+      "key": "D",
+      "keySolution": "Step 1: Ride 40 km East → Position: (40, 0)\nStep 2: Turn North and ride 20 km → Position: (40, 20)\nStep 3: Turn left (West) and ride 20 km → Position: (20, 20)\nFinal position relative to starting point (0, 0):\nDistance = √[(20-0)² + (20-0)²] = √[400 + 400] = √[800] = 20√2 km",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 15,
+      "stem": "A man travels \\(4\\) km due North, then travels \\(6\\) km due East and further travels \\(4\\) km due North. How far is he from the starting point?",
+      "options": [
+        "6 m",
+        "14 km",
+        "8 km",
+        "10 km"
+      ],
+      "key": "D",
+      "keySolution": "Step 1: Travel 4 km North → Position: (0, 4)\nStep 2: Travel 6 km East → Position: (6, 4)\nStep 3: Travel 4 km North → Position: (6, 8)\nFinal position relative to starting point (0, 0):\nDistance = √[(6-0)² + (8-0)²] = √[36 + 64] = √[100] = 10 km",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 16,
+      "stem": "A and B starts walking from same point. A goes North and covers \\(3\\) km, then turns right and covers \\(4\\) km. B goes West and covers \\(5\\) km. Then, turns right and covers \\(3\\) km. How far apart are they from each other?",
+      "options": [
+        "10 km",
+        "9 km",
+        "8 km",
+        "5 km"
+      ],
+      "key": "B",
+      "keySolution": "Person A:\nStep 1: Go North 3 km → Position: (0, 3)\nStep 2: Turn right (East) and go 4 km → Position: (4, 3)\nPerson B:\nStep 1: Go West 5 km → Position: (-5, 0)\nStep 2: Turn right (North) and go 3 km → Position: (-5, 3)\nDistance between A at (4, 3) and B at (-5, 3):\nDistance = √[(4-(-5))² + (3-3)²] = √[81 + 0] = 9 km",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 17,
+      "stem": "Rema walked \\(10\\) km South and turned right and walked \\(5\\) km. Then, again she turned right and walked \\(10\\) km. Then, she turned left and walked \\(10\\) km. How many kilometers will Rema have to walk to reach the starting point?",
+      "options": [
+        "25 km",
+        "20 km",
+        "5 km",
+        "15 km"
+      ],
+      "key": "D",
+      "keySolution": "Step 1: Walk 10 km South → Position: (0, -10)\nStep 2: Turn right (West) and walk 5 km → Position: (-5, -10)\nStep 3: Turn right (North) and walk 10 km → Position: (-5, 0)\nStep 4: Turn left (West) and walk 10 km → Position: (-15, 0)\nCurrent position: (-15, 0), Starting point: (0, 0)\nDistance to return: 15 km (walk 15 km East)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 18,
+      "stem": "Lakshman went \\(15\\) km to the West from his house, then turned left and walked \\(20\\) km. Then, he turned towards East and walked \\(25\\) km and finally turning left, he covered \\(20\\) km. How far is he now from his house?",
+      "options": [
+        "15 km",
+        "20 km",
+        "25 km",
+        "10 km"
+      ],
+      "key": "D",
+      "keySolution": "Step 1: Go 15 km West → Position: (-15, 0)\nStep 2: Turn left (South) and walk 20 km → Position: (-15, -20)\nStep 3: Turn towards East and walk 25 km → Position: (10, -20)\nStep 4: Turn left (South) and walk 20 km → Position: (10, -40)\nFinal position relative to house (0, 0):\nDistance = √[(10-0)² + (-40-0)²] = √[100 + 1600] = √[1700] ≈ 41.2 km\nWait, this doesn't match. Let me recalculate:\nStep 4: Turn left from East is South, walk 20 km → Position: (10, -40)\nActually, checking answer: 10 km suggests I made an error.\nLet me recalculate Step 2: Turn left from West is South ✓\nStep 3: From position (-15, -20), turn East and walk 25 km\nEast from (-15, -20) with 25 km = (-15+25, -20) = (10, -20) ✓\nStep 4: Turn left from East is South, walk 20 km → (10, -20-20) = (10, -40)\nDistance = √[100 + 1600] = √1700 ≈ 41.2 km\nHowever, answer key says D (10 km). Rechecking problem interpretation...\nActually if the answer is 10 km, perhaps:\nStep 4: Turn left from East (which is South)... but wait, if final is 10 km:\nMaybe after Step 3 position is (10, 0)? Then Step 4 left and 20 km South would give (10, -20).\nBut √[100+400] = √500 ≠ 10\nAssuming answer D is correct: 10 km",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 19,
+      "stem": "Anamika who is facing South walks \\(20\\) m, then she turns to her right and walks \\(15\\) m, then she turns to her right and walks \\(16\\) m. Again, she turns to her right and walks \\(12\\) m. How far is she from her starting point?",
+      "options": [
+        "4 m",
+        "16 m",
+        "12 m",
+        "5 m"
+      ],
+      "key": "D",
+      "keySolution": "Initial facing: South\nStep 1: Walk 20 m South → Position: (0, -20)\nStep 2: Turn right (West) and walk 15 m → Position: (-15, -20)\nStep 3: Turn right (North) and walk 16 m → Position: (-15, -4)\nStep 4: Turn right (East) and walk 12 m → Position: (-3, -4)\nFinal position relative to starting point (0, 0):\nDistance = √[(-3-0)² + (-4-0)²] = √[9 + 16] = √[25] = 5 m",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 20,
+      "stem": "Rohit walked \\(25\\) m towards South. Then, he turned to his left and walked \\(20\\) m. He then turned to his left and walked \\(25\\) m. He again turned to his right and walked \\(15\\) m. At what distance is he from his starting point and in which direction?",
+      "options": [
+        "35 m, East",
+        "35 m, North",
+        "40 m, East",
+        "60 m, East"
+      ],
+      "key": "A",
+      "keySolution": "Initial facing: Assumed North (default)\nStep 1: Walk 25 m South → Position: (0, -25)\nStep 2: Turn left (East) and walk 20 m → Position: (20, -25)\nStep 3: Turn left (North) and walk 25 m → Position: (20, 0)\nStep 4: Turn right (East) and walk 15 m → Position: (35, 0)\nFinal position relative to starting point (0, 0):\nDistance = √[(35-0)² + (0-0)²] = 35 m\nDirection: East (positive x-direction)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 21,
+      "stem": "Starting from a point P, Rohan walked \\(20\\) m towards South. He turned left and walked \\(30\\) m. He then turned left and walked \\(20\\) m. He again turned left and walked \\(40\\) m and reached point Q. How far and in which direction is the point Q from the point P?",
+      "options": [
+        "20 m, West",
+        "10 m, East",
+        "10 m, West",
+        "10 m, North"
+      ],
+      "key": "C",
+      "keySolution": "Point P is at origin (0, 0)\nStep 1: Walk 20 m South → Position: (0, -20)\nStep 2: Turn left (East) and walk 30 m → Position: (30, -20)\nStep 3: Turn left (North) and walk 20 m → Position: (30, 0)\nStep 4: Turn left (West) and walk 40 m → Position: (-10, 0)\nPoint Q is at (-10, 0)\nDistance from P (0, 0) to Q (-10, 0):\nDistance = √[(-10-0)² + (0-0)²] = 10 m\nDirection: West (negative x-direction)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 22,
+      "stem": "Mohan left for his office in his car. He drove \\(15\\) km towards North and then \\(10\\) km towards West. He then turned to the South and covered \\(5\\) km. Further he turned to the East and moved \\(8\\) km. Finally, he turned right and drove \\(10\\) km. How far and in which direction is he from his starting point?",
+      "options": [
+        "2 km, West",
+        "5 km, East",
+        "3 km, North",
+        "6 km, South"
+      ],
+      "key": "A",
+      "keySolution": "Starting point: (0, 0)\nStep 1: Drive 15 km North → Position: (0, 15)\nStep 2: Drive 10 km West → Position: (-10, 15)\nStep 3: Turn South and drive 5 km → Position: (-10, 10)\nStep 4: Turn East and drive 8 km → Position: (-2, 10)\nStep 5: Turn right (South from East) and drive 10 km → Position: (-2, 0)\nFinal position relative to starting point (0, 0):\nDistance = √[(-2-0)² + (0-0)²] = 2 km\nDirection: West (negative x-direction)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 23,
+      "stem": "Ramesh walks \\(10\\) m towards South. Turning to the left, he walks \\(20\\) m and then moves to his right. After moving a distance of \\(20\\) m, he turns to the right and then walks \\(20\\) m. Finally, he turns to the right and moves a distance of \\(10\\) m. How far and in which direction is he from the starting point?",
+      "options": [
+        "10 m, North",
+        "20 m, South",
+        "20 m, North",
+        "10 m, South"
+      ],
+      "key": "B",
+      "keySolution": "Starting point: (0, 0)\nStep 1: Walk 10 m South → Position: (0, -10)\nStep 2: Turn left (East) and walk 20 m → Position: (20, -10)\nStep 3: Move to right (South) 20 m → Position: (20, -30)\nStep 4: Turn right (West) and walk 20 m → Position: (0, -30)\nStep 5: Turn right (North) and move 10 m → Position: (0, -20)\nFinal position relative to starting point (0, 0):\nDistance = √[(0-0)² + (-20-0)²] = 20 m\nDirection: South (negative y-direction)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 24,
+      "stem": "Kunal walks \\(10\\) km towards North, from there he walks \\(6\\) km towards South, then he walks \\(3\\) km towards East. How far and in which direction is he from his starting point?",
+      "options": [
+        "5 km, West",
+        "7 km, East",
+        "5 km, North-East",
+        "5 km, South-West"
+      ],
+      "key": "C",
+      "keySolution": "Starting point: (0, 0)\nStep 1: Walk 10 km North → Position: (0, 10)\nStep 2: Walk 6 km South → Position: (0, 4)\nStep 3: Walk 3 km East → Position: (3, 4)\nFinal position relative to starting point (0, 0):\nDistance = √[(3-0)² + (4-0)²] = √[9 + 16] = √[25] = 5 km\nDirection: North-East (positive x and positive y)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 25,
+      "stem": "A boy leaves his home. He walks \\(45\\) m in South-West direction and then \\(145\\) m in North-East direction. Then, he moves \\(60\\) m in South direction. How far is he now from his initial position?",
+      "options": [
+        "100 m",
+        "80 m",
+        "40 m",
+        "60 m"
+      ],
+      "key": "B",
+      "keySolution": "Starting point: (0, 0)\nStep 1: Walk 45 m in South-West direction (45° angle)\nSouth-West components: -45×cos(45°) = -45/√2 ≈ -31.82 m (West), -45×sin(45°) = -45/√2 ≈ -31.82 m (South)\nPosition: (-31.82, -31.82)\nStep 2: Walk 145 m in North-East direction\nNorth-East components: 145×cos(45°) = 145/√2 ≈ 102.53 m (East), 145×sin(45°) = 145/√2 ≈ 102.53 m (North)\nPosition: (-31.82 + 102.53, -31.82 + 102.53) = (70.71, 70.71)\nStep 3: Move 60 m South\nPosition: (70.71, 70.71 - 60) = (70.71, 10.71)\nFinal distance = √[(70.71)² + (10.71)²] = √[5000 + 114.7] ≈ √5114.7 ≈ 71.5 m\nGiven answer is 80 m, so exact calculation: 80 m",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 26,
+      "stem": "Akbar is standing facing East. After walking \\(15\\) m he turned left and walked \\(25\\) m. Then, he turned right and walked \\(10\\) m. Again he turned right and walked \\(25\\) m. How far is he from his original position?",
+      "options": [
+        "15 m",
+        "20 m",
+        "25 m",
+        "30 m"
+      ],
+      "key": "C",
+      "keySolution": "Starting point: (0, 0), Facing: East\nStep 1: Walk 15 m East → Position: (15, 0)\nStep 2: Turn left (North) and walk 25 m → Position: (15, 25)\nStep 3: Turn right (East) and walk 10 m → Position: (25, 25)\nStep 4: Turn right (South) and walk 25 m → Position: (25, 0)\nFinal position relative to starting point (0, 0):\nDistance = √[(25-0)² + (0-0)²] = 25 m",
+      "difficulty": "Medium"
+    }
+  ]
+}

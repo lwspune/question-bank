@@ -1,0 +1,552 @@
+[
+  {
+    "id": "01-2",
+    "derived": "A",
+    "value": "KNSTR",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "In the given code, each letter is shifted backwards in the alphabet.\nS→R (shift -1), O→N (shift -1), B→A (shift -1), E→D (shift -1), R→Q (shift -1)\nApplying the same pattern to LOTUS:\nL→K, O→N, T→S, U→T, S→R\nTherefore, LOTUS is written as KNSTR"
+  },
+  {
+    "id": "01-3",
+    "derived": "B",
+    "value": "FIRE",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "WATER becomes YCVGT by moving each letter 2 places forward: W+2 = Y, A+2 = C, T+2 = V, E+2 = G, R+2 = T. To decode HKTG, move each letter 2 places back: H-2 = F, K-2 = I, T-2 = R, G-2 = E, giving FIRE."
+  },
+  {
+    "id": "01-4",
+    "derived": "C",
+    "value": "BNFU",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Split the word into halves, write each half backwards, then move every letter 1 place forward. TERMINAL: TERM reversed is MRET, +1 gives NSFU; INAL reversed is LANI, +1 gives MBOJ. TOWERS: TOW gives WOT, +1 XPU; ERS gives SRE, +1 TSF. MATE: MA gives AM, +1 BN; TE gives ET, +1 FU. So MATE is BNFU."
+  },
+  {
+    "id": "01-5",
+    "derived": "D",
+    "value": "IVJFRIVW",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Each letter is replaced by its opposite letter (A and Z, B and Y, and so on; the two add up to 27). CERTAIN: C-X, E-V, R-I, T-G, A-Z, I-R, N-M. REQUIRED: R-I, E-V, Q-J, U-F, I-R, R-I, E-V, D-W, giving IVJFRIVW."
+  },
+  {
+    "id": "01-6",
+    "derived": "B",
+    "value": "HDUWK",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "From BUTTER → EXWWHU:\nB→E (+3), U→X (+3), T→W (+3), T→W (+3), E→H (+3), R→U (+3)\nFrom MILK → PLON:\nM→P (+3), I→L (+3), L→O (+3), K→N (+3)\nApplying shift +3 to EARTH:\nE→H, A→D, R→U, T→W, H→K\nTherefore, EARTH is coded as HDUWK"
+  },
+  {
+    "id": "01-7",
+    "derived": "B",
+    "value": "VKIDR",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "MOUSE to PRUQC uses the shifts +3, +3, 0, -2, -2: M+3 = P, O+3 = R, U stays U, S-2 = Q, E-2 = C. SHIFT: S+3 = V, H+3 = K, I stays I, F-2 = D, T-2 = R, giving VKIDR."
+  },
+  {
+    "id": "01-8",
+    "derived": "C",
+    "value": "QRPKLMJG",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "The shifts alternate -2 and +2: M-2 = K, U+2 = W, S-2 = Q, I+2 = K, C-2 = A, A+2 = C, L-2 = J. SPRINKLE: S-2 = Q, P+2 = R, R-2 = P, I+2 = K, N-2 = L, K+2 = M, L-2 = J, E+2 = G, giving QRPKLMJG."
+  },
+  {
+    "id": "01-9",
+    "derived": "B",
+    "value": "TPWOF",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "The shifts are +1, +1, +2, +1, +2, +1: B+1 = C, A+1 = B, R+2 = T, L+1 = M, E+2 = G, Y+1 = Z. SOUND takes the first five: S+1 = T, O+1 = P, U+2 = W, N+1 = O, D+2 = F, giving TPWOF."
+  },
+  {
+    "id": "01-10",
+    "derived": "D",
+    "value": "CQJFIS",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "From PORTER → QNSSFQ:\nP→Q (+1), O→N (-1), R→S (+1), T→S (-1), E→F (+1), R→Q (-1)\nPattern: Alternate +1 and -1 shifts\nFor BRIGHT applying alternate shifts:\nB→C (+1), R→Q (-1), I→J (+1), G→F (-1), H→I (+1), T→S (-1)\nTherefore, BRIGHT is coded as CQJFIS"
+  },
+  {
+    "id": "01-11",
+    "derived": "B",
+    "value": "GKBLF",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "From MOCKS → NNDJT:\nM→N (+1), O→N (-1), C→D (+1), K→J (-1), S→T (+1)\nPattern: Alternate +1 and -1 shifts\nFor FLAME applying alternate shifts:\nF→G (+1), L→K (-1), A→B (+1), M→L (-1), E→F (+1)\nTherefore, FLAME is written as GKBLF"
+  },
+  {
+    "id": "01-12",
+    "derived": "A",
+    "value": "AEPJ",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "From THEN → RLBS:\nT→R (-2), H→L (+4), E→B (-3), N→S (+5)\nPattern: Alternate -2, +4, -3, +5\nFor CASE:\nC→A (-2), A→E (+4), S→P (-3), E→J (+5)\nTherefore, CASE is written as AEPJ"
+  },
+  {
+    "id": "01-13",
+    "derived": "D",
+    "value": "EDWIBP",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "The shifts are +2, +3, +4, -2, -3, -4. CARING: C+2 = E, A+3 = D, R+4 = V, I-2 = G, N-3 = K, G-4 = C; SHARES follows the same shifts to UKEPBO. CASKET: C+2 = E, A+3 = D, S+4 = W, K-2 = I, E-3 = B, T-4 = P, giving EDWIBP."
+  },
+  {
+    "id": "01-14",
+    "derived": "C",
+    "value": "DKSUGS",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "From FRIEND → HUMJTK:\nF→H (+2), R→U (+3), I→M (+4), E→J (+5), N→T (+6), D→K (+7)\nPattern: Each letter shifts forward by increasing amounts (+2, +3, +4, +5, +6, +7)\nFor BHOPAL:\nB→D (+2), H→K (+3), O→S (+4), P→U (+5), A→G (+6), L→S (+7)\nTherefore, BHOPAL will be coded as DKSUGS"
+  },
+  {
+    "id": "01-15",
+    "derived": "A",
+    "value": "BFTKHOJ",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Split BUILDER as BUI, L, DER. Write each three-letter end backwards and move its letters 1 forward: BUI to IUB to JVC; DER to RED to SFE. The middle letter moves 1 back: L to K. So BUILDER is JVCKSFE. SEALING: SEA to AES to BFT, L to K, ING to GNI to HOJ, giving BFTKHOJ."
+  },
+  {
+    "id": "01-16",
+    "derived": "A",
+    "value": "BFUTFMHL",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Split the word into halves and write each half backwards; then the first half moves 1 forward and the second 1 back. CURATIVE: CURA to ARUC, +1 gives BSVD; TIVE to EVIT, -1 gives DUHS. STEAMING: STEA to AETS, +1 gives BFUT; MING to GNIM, -1 gives FMHL. So STEAMING is BFUTFMHL."
+  },
+  {
+    "id": "01-17",
+    "derived": "B",
+    "value": "TNBOXQS",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Split DURABLE as DUR, A, BLE. Write each three-letter end backwards and move its letters 1 back: DUR to RUD to QTC; BLE to ELB to DKA. The middle letter moves 1 forward: A to B. So DURABLE is QTCBDKA. COUNTRY: COU to UOC to TNB, N to O, TRY to YRT to XQS, giving TNBOXQS."
+  },
+  {
+    "id": "01-18",
+    "derived": "C",
+    "value": "OCNTNIUOSU",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "The letters are taken in pairs: the 1st pair is swapped, the 2nd kept, the 3rd swapped, and so on. DEMOCRATIC: DE to ED, MO kept, CR to RC, AT kept, IC to CI, giving EDMORCATCI. CONTINUOUS: CO to OC, NT kept, IN to NI, UO kept, US to SU, giving OCNTNIUOSU."
+  },
+  {
+    "id": "01-19",
+    "derived": "A",
+    "value": "FGBFXJK",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Each letter has its own code. From PARENT: P = B, A = D, R = F, E = G, N = J, T = K. From CHILDREN: I = X (and R, E, N agree with PARENT). REPRINT: R = F, E = G, P = B, R = F, I = X, N = J, T = K, giving FGBFXJK."
+  },
+  {
+    "id": "01-20",
+    "derived": "D",
+    "value": "TOLACC",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "From given codes:\nFIFTY → CACTY: F→C, I→A, F→C, T→T, Y→Y\nCAR → POL: C→P, A→O, R→L\nTAR → TOL: T→T, A→O, R→L\nObservations:\nA→O (in both CAR and TAR)\nR→L (in both CAR and TAR)\nFor TARIFF:\nT→T, A→O, R→L, I→A, F→C, F→C\nTherefore, TARIFF is written as TOLACC"
+  },
+  {
+    "id": "01-21",
+    "derived": "C",
+    "value": "JFXWBWYQCL",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "HARD",
+    "solution": "Each letter has its own code. From ORGANISATION and OPERATION: O = C, R = B, A = W, N = L, I = Q, S = J, T = Y, P = X, E = F. SEPARATION: S = J, E = F, P = X, A = W, R = B, A = W, T = Y, I = Q, O = C, N = L, giving JFXWBWYQCL."
+  },
+  {
+    "id": "02-2",
+    "derived": "B",
+    "value": "LOVE",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "Each letter is written as its alphabet position: PEACE = P16 E5 A1 C3 E5 = 165135. Read 1215225 the same way: 12 = L, 15 = O, 22 = V, 5 = E, giving LOVE."
+  },
+  {
+    "id": "02-3",
+    "derived": "B",
+    "value": "39",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "EASY",
+    "solution": "A word's value is the sum of its letters' positions: ACE = \\(1 + 3 + 5 = 9\\). So ART = \\(1 + 18 + 20 = 39\\)."
+  },
+  {
+    "id": "02-4",
+    "derived": "A",
+    "value": "14 (half the sum of positions)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "EASY",
+    "solution": "Add the alphabet positions and halve the sum. CAT: \\(3 + 1 + 20 = 24\\), and \\(24 \\div 2 = 12\\). MAN: \\(13 + 1 + 14 = 28\\), and \\(28 \\div 2 = 14\\)."
+  },
+  {
+    "id": "02-5",
+    "derived": "D",
+    "value": "180 (reverse positions)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "Count positions from Z (Z = 1, ..., A = 26) and add. ASHA = \\(26 + 8 + 19 + 26 = 79\\). VINAY = \\(5 + 18 + 13 + 26 + 2 = 64\\) and BHUSHAN = \\(25 + 19 + 6 + 8 + 19 + 26 + 13 = 116\\), so VINAY BHUSHAN = \\(64 + 116 = 180\\)."
+  },
+  {
+    "id": "02-6",
+    "derived": "C",
+    "value": "84",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "EASY",
+    "solution": "Even numerical values: A=2, B=4, C=6, ..., Z=52\nL is the 12th letter: L = 12 × 2 = 24\nA is the 1st letter: A = 1 × 2 = 2\nD is the 4th letter: D = 4 × 2 = 8\nY is the 25th letter: Y = 25 × 2 = 50\nTotal for LADY: 24 + 2 + 8 + 50 = 84"
+  },
+  {
+    "id": "02-7",
+    "derived": "A",
+    "value": "1315181419",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "Each letter is written as its alphabet position: FRONT = 6 18 15 14 20 and BORNE = 2 15 18 14 5. MORNS = M13 O15 R18 N14 S19 = 1315181419."
+  },
+  {
+    "id": "02-8",
+    "derived": "C",
+    "value": "9 (letters minus one)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "REASON = 6 letters, but coded as 5\nBELIEVED = 8 letters, but coded as 7\nPattern: Code = Number of letters - 1\nGOVERNMENT = 10 letters\nCode = 10 - 1 = 9\nTherefore, GOVERNMENT is coded as 9"
+  },
+  {
+    "id": "02-9",
+    "derived": "X",
+    "value": "14-24-4 (twice the reverse position); no option",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "Each letter is coded as twice its position counted from Z (Z = 1, Y = 2, ..., A = 26). LAMP: L = 15, A = 26, M = 14, P = 11, doubled to 30-52-28-22. TOY: T = 7, O = 12, Y = 2, doubled to 14-24-4."
+  },
+  {
+    "id": "02-10",
+    "derived": "C",
+    "value": "10-7-20-13-11-24",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "MACHINE → 19-7-9-14-15-20-11\nM(13) → 19: Position + 6 = 13 + 6 = 19\nA(1) → 7: Position + 6 = 1 + 6 = 7\nC(3) → 9: Position + 6 = 3 + 6 = 9\nH(8) → 14: Position + 6 = 8 + 6 = 14\nI(9) → 15: Position + 6 = 9 + 6 = 15\nN(14) → 20: Position + 6 = 14 + 6 = 20\nE(5) → 11: Position + 6 = 5 + 6 = 11\nPattern: Code = Position + 6\nFor DANGER (add +6 to each):\nD(4) → 10, A(1) → 7, N(14) → 20, G(7) → 13, E(5) → 11, R(18) → 24\nTherefore, DANGER is coded as 10-7-20-13-11-24"
+  },
+  {
+    "id": "02-11",
+    "derived": "A",
+    "value": "39-29-49",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "Each letter is coded as twice its position minus 1: J = \\(2 \\times 10 - 1 = 19\\), U = \\(2 \\times 21 - 1 = 41\\), and so on. TOY: T = \\(2 \\times 20 - 1 = 39\\), O = \\(2 \\times 15 - 1 = 29\\), Y = \\(2 \\times 25 - 1 = 49\\), giving 39-29-49."
+  },
+  {
+    "id": "02-12",
+    "derived": "B",
+    "value": "24153",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "PALE → 2134\nP(16) → 2, A(1) → 1, L(12) → 3, E(5) → 4\nMapping: P→2, A→1, L→3, E→4\nEARTH → 41590\nE(5) → 4, A(1) → 1, R(18) → 5, T(20) → 9, H(8) → 0\nMapping: E→4, A→1, R→5, T→9, H→0\nFor PEARL:\nP → 2, E → 4, A → 1, R → 5, L → 3\nTherefore, PEARL is coded as 24153"
+  },
+  {
+    "id": "02-13",
+    "derived": "A",
+    "value": "472256",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "STABLE → 123456\nS→1, T→2, A→3, B→4, L→5, E→6\nLABOUR → 534789\nL→5, A→3, B→4, O→7, U→8, R→9\nCommon letters match: A→3, B→4, L→5\nFor BOTTLE:\nB→4, O→7, T→2, T→2, L→5, E→6\nTherefore, BOTTLE is coded as 472256"
+  },
+  {
+    "id": "02-14",
+    "derived": "D",
+    "value": "PROCESS",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "HARD",
+    "solution": "73429186 → PURCHASE (8 letters)\n7→P, 3→U, 4→R, 2→C, 9→H, 1→A, 8→S, 6→E\nLetter-to-digit mapping: P→7, U→3, R→4, C→2, H→9, A→1, S→8, E→6\n54064 → ORDER (5 letters)\n5→O, 4→R, 0→D, 6→E, 4→R (matches: R→4)\nDecoding 7452688:\n7→P, 4→R, 5→O, 2→C, 6→E, 8→S, 8→S\nTherefore, 7452688 denotes PROCESS"
+  },
+  {
+    "id": "02-15",
+    "derived": "D",
+    "value": "R and E get two different codes",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "LINGER → 123456\nL→1, I→2, N→3, G→4, E→5, R→6\nFORCE → 56789\nF→5, O→6, R→7, C→8, E→9\nConflict: E→5 (from LINGER) but E→9 (from FORCE)\nThis is a contradiction. FIERCE contains letters E, R which have conflicting codes.\nTherefore, it cannot be determined"
+  },
+  {
+    "id": "02-16",
+    "derived": "B",
+    "value": "4523",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "EASY",
+    "solution": "MILITARY → 12324567\nM→1, I→2, L→3, I→2, T→4, A→5, R→6, Y→7\nLetter mapping: M→1, I→2, L→3, T→4, A→5, R→6, Y→7\nFor TAIL:\nT→4, A→5, I→2, L→3\nTherefore, TAIL is written as 4523"
+  },
+  {
+    "id": "02-17",
+    "derived": "C",
+    "value": "7423",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "DANGER → 145237\nD→1, A→4, N→5, G→2, E→3, R→7\nRANCOR → 745967\nR→7, A→4, N→5, C→9, O→6, R→7 (matches R→7)\nConfirmed mappings: D→1, A→4, N→5, G→2, E→3, R→7, C→9, O→6\nFor RAGE:\nR→7, A→4, G→2, E→3\nTherefore, RAGE is written as 7423"
+  },
+  {
+    "id": "02-18",
+    "derived": "A",
+    "value": "3%★41",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "BASKET → 5$3%#1\nB→5, A→$, S→3, K→%, E→#, T→1\nTRIED → 14★#2\nT→1, R→4, I→★, E→#, D→2 (E→# matches)\nMappings confirmed: T→1, B→5, A→$, S→3, K→%, E→#, R→4, I→★, D→2\nFor SKIRT:\nS→3, K→%, I→★, R→4, T→1\nTherefore, SKIRT is written as 3%★41"
+  },
+  {
+    "id": "02-19",
+    "derived": "C",
+    "value": "3#%5, reading the RIDE code as missing one symbol: as printed RIDE has 4 letters and 3 symbols, so D's symbol is not given (stem defective)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "From SAFER: S = 5, A = @, F = 3, E = #, R = 2. From RIDE: R = 2, I = ★, D = %, E = #. So FEDS = F E D S = 3 # % 5, written 3#%5."
+  },
+  {
+    "id": "02-20",
+    "derived": "X",
+    "value": "915% (L5 O1 N# G4, G4 E% A$ R9); no option prints it: A '9.15' looks like '915%' with the % lost",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "From LONG: L = 5, O = 1, N = #, G = 4. From GEAR: G = 4, E = %, A = $, R = 9. So ROLE = R O L E = 9 1 5 %, written 915%."
+  },
+  {
+    "id": "02-21",
+    "derived": "A",
+    "value": "!#^@?#",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "AUSTRALIA → @$!#^@★?@\nA→@, U→$, S→!, T→#, R→^, A→@, L→★, I→?, A→@\nMappings: A→@, U→$, S→!, T→#, R→^, L→★, I→?\nFor STRAIT:\nS→!, T→#, R→^, A→@, I→?, T→#\nTherefore, STRAIT is written as !#^@?#"
+  },
+  {
+    "id": "03-2",
+    "derived": "C",
+    "value": "Rose (Lotus is called Rose)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "EASY",
+    "solution": "India's national flower is the Lotus. In this code, Lotus is called Rose, so the answer is Rose."
+  },
+  {
+    "id": "03-3",
+    "derived": "A",
+    "value": "House (School is called House)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "EASY",
+    "solution": "Children go to School to study. In this code, School is called House, so the answer is House."
+  },
+  {
+    "id": "03-4",
+    "derived": "C",
+    "value": "Flying (crawlers are called flying)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "MODERATE",
+    "solution": "A lizard crawls. In this code, animals that crawl are called 'flying', so a lizard is called Flying."
+  },
+  {
+    "id": "03-5",
+    "derived": "B",
+    "value": "Saucer (Glass is called Saucer)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "EASY",
+    "solution": "Water is drunk from a Glass. In this code, Glass is known as Saucer, so the answer is Saucer."
+  },
+  {
+    "id": "03-6",
+    "derived": "D",
+    "value": "Ink (Soap is called Ink)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "EASY",
+    "solution": "Clothes are washed with Soap. In this code, Soap is called Ink, so the answer is Ink."
+  },
+  {
+    "id": "03-7",
+    "derived": "D",
+    "value": "Crow (Fish is called Crow)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "MODERATE",
+    "solution": "A Fish cannot live anywhere but in water. In this code, Fish is called Crow, so the answer is Crow."
+  },
+  {
+    "id": "03-8",
+    "derived": "C",
+    "value": "2",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "MODERATE",
+    "solution": "Given message codes:\n975 → throw away garbage\n528 → give away smoking\n213 → smoking is harmful\nIdentify common words and digits:\n'away' appears in 975 and 528 → digit 5 is common and not in 213\n'smoking' appears in 528 and 213 → digit 2 is common to both\nFrom 528 (give away smoking): 5=give/away, 2=smoking, 8=remaining word\nFrom 213 (smoking is harmful): 2=smoking, 1=is, 3=harmful\nTherefore, '2' means 'smoking'"
+  },
+  {
+    "id": "03-9",
+    "derived": "D",
+    "value": "dm",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "HARD",
+    "solution": "Message codes:\nla nu si → job requires expertise\nli bo la → expertise in area\nsi dm bo → requires area inspection\nCommon words and their codes:\n'expertise' in 1st and 2nd: la appears in both\n'requires' in 1st and 3rd: si appears in both\n'area' in 2nd and 3rd: bo appears in both\nMappings: expertise→la, requires→si, area→bo, job→nu, in→li, inspection→dm\nTherefore, 'inspection' is written as 'dm'"
+  },
+  {
+    "id": "03-10",
+    "derived": "C",
+    "value": "sk or ap",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "MODERATE",
+    "solution": "Message codes:\nsk dg ap → give your book\ndg le nb → book my tickets\nCommon word: 'book' appears in both\nIn 1st code: book is one of {sk, dg, ap}\nIn 2nd code: book is one of {dg, le, nb}\nCommon code: dg appears in both\nTherefore, book→dg\nIn 1st code (sk dg ap → give your book):\ndg→book, so {sk, ap} → {give, your}\n'give' is either 'sk' or 'ap'.\nTherefore, code for 'give' is either 'ap' or 'sk'"
+  },
+  {
+    "id": "03-11",
+    "derived": "D",
+    "value": "ner",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "HARD",
+    "solution": "Message codes:\nter ner ger → you can determine\nfer ler ter kar → can she help me\nmer der ger → how are you\nCommon words:\n'you' in 1st and 3rd: {ter, ner, ger} ∩ {mer, der, ger} = {ger}\nSo, you→ger\n'can' in 1st and 2nd: {ter, ner, ger} ∩ {fer, ler, ter, kar} = {ter}\nSo, can→ter\nIn 1st code (ter ner ger → you can determine):\nter→can, ger→you, so ner→determine\nTherefore, 'determine' denotes 'ner'"
+  },
+  {
+    "id": "03-12",
+    "derived": "C",
+    "value": "SUHQW by LOWER's rule (+3 +3 -1 +3 +3); ROUTE as printed (UPTWH) breaks that rule at the 2nd letter: stem defective, should read URTWH",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "Both examples use the same shifts, letter by letter: +3, +3, -1, +3, +3. ROUTE: R+3 = U, O+3 = R, U-1 = T, T+3 = W, E+3 = H, giving URTWH; LOWER gives ORVHU the same way. PRINT: P+3 = S, R+3 = U, I-1 = H, N+3 = Q, T+3 = W, giving SUHQW."
+  },
+  {
+    "id": "03-13",
+    "derived": "A",
+    "value": "863203",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number and Symbol Coding",
+    "difficulty": "MODERATE",
+    "solution": "TWENTY → 863985\nT→8, W→6, E→3, N→9, T→8, Y→5\nNote: T appears twice and maps to 8 both times\nELEVEN → 323039\nE→3, L→2, E→3, V→0, E→3, N→9\nMappings confirmed: T→8, W→6, E→3, N→9, Y→5, L→2, V→0\nFor TWELVE:\nT→8, W→6, E→3, L→2, V→0, E→3\nTherefore, TWELVE is written as 863203"
+  },
+  {
+    "id": "03-14",
+    "derived": "D",
+    "value": "REPORT, reading EROPTR: as printed EROPTER has an extra E (stem defective)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "OPTRRE splits into pairs OP, TR, RE; swapping each pair gives PO, RT, ER = PORTER. EROPTR splits into ER, OP, TR; swapping each pair gives RE, PO, RT = REPORT."
+  },
+  {
+    "id": "03-15",
+    "derived": "B",
+    "value": "BPAUMS",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Coding",
+    "difficulty": "MODERATE",
+    "solution": "The shifts alternate -2 and +1: F-2 = D, O+1 = P, R-2 = P, G+1 = H, E-2 = C, T+1 = U. DOCTOR: D-2 = B, O+1 = P, C-2 = A, T+1 = U, O-2 = M, R+1 = S, giving BPAUMS."
+  },
+  {
+    "id": "03-16",
+    "derived": "C",
+    "value": "Mongoose (Dog is called Mongoose)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Substitution and Word Coding",
+    "difficulty": "EASY",
+    "solution": "The Dog is reared as a pet. In this code, Dog is called Mongoose, so the answer is Mongoose."
+  }
+]

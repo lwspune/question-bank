@@ -40,13 +40,21 @@ async function main() {
 
   // A past-year question keeps the option order its paper printed: students check
   // their answer letter against the paper.
+  // Options that name labels printed in the question's picture ("Figure (a)")
+  // keep their order too: reordering them would point at the wrong figure.
   const pyqIds = new Set<string>();
-  for (const { fileIndex, records } of loadChapter(chapter)) for (const r of records as SourceRecord[]) if (r.pyq) pyqIds.add(qid(fileIndex, r.n));
+  const lockedIds = new Set<string>();
+  for (const { fileIndex, records } of loadChapter(chapter)) {
+    for (const r of records as SourceRecord[]) {
+      if (r.pyq) pyqIds.add(qid(fileIndex, r.n));
+      if (r.lockOptionOrder) lockedIds.add(qid(fileIndex, r.n));
+    }
+  }
   const rows = buildChapter(chapter, { shuffles: frozenPlan }).flatMap((f) =>
     f.rows.map((r) => ({
       id: r.questionNumber!,
       answer: r.options.find((o) => o.isCorrect)!.label,
-      eligible: isShuffleEligible(r.options.map((o) => o.text), r.solution ?? "") && !pyqIds.has(r.questionNumber!),
+      eligible: isShuffleEligible(r.options.map((o) => o.text), r.solution ?? "") && !pyqIds.has(r.questionNumber!) && !lockedIds.has(r.questionNumber!),
       frozen: isFrozen(r.questionNumber!),
     }))
   );

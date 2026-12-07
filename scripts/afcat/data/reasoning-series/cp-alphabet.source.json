@@ -1,0 +1,397 @@
+{
+  "path": "04. Series\\02. Alphabet.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "T, Q, N, K, ?",
+      "options": [
+        "H",
+        "I",
+        "G",
+        "F"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Each letter moves backward by 3 positions\nT (20th letter) → Q (17th letter) [20 - 3 = 17]\nQ (17th letter) → N (14th letter) [17 - 3 = 14]\nN (14th letter) → K (11th letter) [14 - 3 = 11]\nK (11th letter) → H (8th letter) [11 - 3 = 8]\nTherefore, the next letter is H",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 3,
+      "stem": "A, D, H, M, ?, ?",
+      "options": [
+        "P, T",
+        "R, X",
+        "S, Z",
+        "T, Y"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Differences in positions increase by 1\nA (1st) → D (4th) [difference = 3]\nD (4th) → H (8th) [difference = 4]\nH (8th) → M (13th) [difference = 5]\nM (13th) → S (19th) [difference = 6]\nS (19th) → Z (26th) [difference = 7]\nTherefore, the next two letters are S and Z",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 4,
+      "stem": "X, Q, K, F, ?",
+      "options": [
+        "E",
+        "B",
+        "C",
+        "D"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Differences decrease by 2\nX (24th) → Q (17th) [difference = -7]\nQ (17th) → K (11th) [difference = -6]\nK (11th) → F (6th) [difference = -5]\nF (6th) → B (2nd) [difference = -4]\nTherefore, the next letter is B",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 5,
+      "stem": "A, D, E, H, I, L, ?, ?",
+      "options": [
+        "M, P",
+        "M, N",
+        "M, O",
+        "M, Q"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Two sequences interleaved\nSequence 1: A (1), E (5), I (9), M (13) - difference of 4\nSequence 2: D (4), H (8), L (12), P (16) - difference of 4\nCombined pattern: A, D, E, H, I, L, M, P\nTherefore, the next two letters are M and P",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 6,
+      "stem": "Z, A, U, F, P, ?",
+      "options": [
+        "K",
+        "M",
+        "N",
+        "O"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Alternating positions with specific differences\nZ (26) → U (21) [difference = -5]\nU (21) → P (16) [difference = -5]\nA (1) → F (6) [difference = +5]\nF (6) → ? → next in pattern\nLooking at positions: Z, A (forward 1), U (back 5), F (forward 5), P (back 5)\nNext should be K (forward 5 from P = 16 + 5 = 21, but K = 11, so back 5)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 7,
+      "stem": "CE, GI, KM, OQ, ?",
+      "options": [
+        "TW",
+        "TV",
+        "SU",
+        "RT"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Each pair increases by 4 positions\nC (3) → G (7) [difference = 4], E (5) → I (9) [difference = 4]\nG (7) → K (11) [difference = 4], I (9) → M (13) [difference = 4]\nK (11) → O (15) [difference = 4], M (13) → Q (17) [difference = 4]\nO (15) → S (19) [difference = 4], Q (17) → U (21) [difference = 4]\nTherefore, the next pair is SU",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "LT, MS, NR, OQ, ?",
+      "options": [
+        "LP",
+        "QP",
+        "PR",
+        "PP"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: First letters increase by 1, second letters decrease by 1\nL (12) → M (13), T (20) → S (19)\nM (13) → N (14), S (19) → R (18)\nN (14) → O (15), R (18) → Q (17)\nO (15) → P (16), Q (17) → P (16)\nTherefore, the next pair is PP",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 9,
+      "stem": "FD, HF, KH, OJ, ?",
+      "options": [
+        "GH",
+        "EF",
+        "RS",
+        "TL"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: First letters increase by 2, then 3, then 4, then 5\nF (6) → H (8) [+2], H (8) → K (11) [+3], K (11) → O (15) [+4]\nO (15) → T (20) [+5]\nSecond letters: D (4) → F (6) [+2], F (6) → H (8) [+2], H (8) → J (10) [+2]\nJ (10) → L (12) [+2]\nTherefore, the next pair is TL",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 10,
+      "stem": "DF, GJ, KM, NQ, RT, ?",
+      "options": [
+        "UX",
+        "UW",
+        "YZ",
+        "XZ"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Both letters increase by similar amounts\nD (4) → G (7) [+3], F (6) → J (10) [+4]\nG (7) → K (11) [+4], J (10) → M (13) [+3]\nK (11) → N (14) [+3], M (13) → Q (17) [+4]\nN (14) → R (18) [+4], Q (17) → T (20) [+3]\nR (18) → U (21) [+3], T (20) → X (24) [+4]\nTherefore, the next pair is UX",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 11,
+      "stem": "BEG, DGI, FIK, HKM, ?",
+      "options": [
+        "JNP",
+        "NMO",
+        "JMO",
+        "KLO"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Each position increases by 2 within the triplet\nBEG: B (2), E (5), G (7) - differences: +3, +2\nDGI: D (4), G (7), I (9) - differences: +3, +2\nFIK: F (6), I (9), K (11) - differences: +3, +2\nHKM: H (8), K (11), M (13) - differences: +3, +2\nNext should: J (10), M (13), O (15)\nTherefore, the next triplet is JMO",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 12,
+      "stem": "DKY, FJW, HIU, JHS, ?",
+      "options": [
+        "LFQ",
+        "LGQ",
+        "KGR",
+        "KFR"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: First letters increase by 2 (D→F→H→J→L)\nSecond letters: K (11) → J (10) → I (9) → H (8) → G (7) (decrease by 1)\nThird letters: Y (25) → W (23) → U (21) → S (19) → Q (17) (decrease by 2)\nTherefore, the next triplet is LGQ",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 13,
+      "stem": "RTM, QRJ, PPG, OND, ?",
+      "options": [
+        "NLZ",
+        "MMZ",
+        "MKB",
+        "NLA"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: First letters decrease by 1 (R→Q→P→O→N)\nSecond letters: T (20) → R (18) → P (16) → N (14) → L (12) (decrease by 2)\nThird letters: M (13) → J (10) → G (7) → D (4) → A (1) (decrease by 3)\nTherefore, the next triplet is NLA",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 14,
+      "stem": "LMN, NPP, PSR, ?",
+      "options": [
+        "QRS",
+        "RQT",
+        "PQR",
+        "RVT"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: First letters increase by 2 (L→N→P→R)\nSecond letters: M (13) → P (16) → S (19) → V (22) (increase by 3)\nThird letters: N (14) → P (16) → R (18) → T (20) (increase by 2)\nTherefore, the next triplet is RVT",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 15,
+      "stem": "?, LMN, RST, WXY",
+      "options": [
+        "EGF",
+        "DFE",
+        "DEF",
+        "EFG"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Each triplet starts with letters that increase by 5 positions\nRST: R (18), S (19), T (20)\nWXY: W (23), X (24), Y (25)\nLMN: L (12), M (13), N (14)\nMoving backward: ? should be E (5), F (6), G (7) = EFG\nOr D (4), E (5), F (6) = DEF\nBut looking at gaps: 18-5=13 (missing L), 5+5=10 (need LMN), then 18+5=23 (WXY)\nThe pattern is EFG (5, 6, 7) before LMN (12, 13, 14)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 16,
+      "stem": "ABCD, BCDA, CDAB, ?, ABCD",
+      "options": [
+        "DADC",
+        "DABC",
+        "DBAC",
+        "DACB"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Each term is a rotation of the previous\nABCD → shift left → BCDA\nBCDA → shift left → CDAB\nCDAB → shift left → DABC\nDABC → shift left → ABCD\nTherefore, the missing term is DABC",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 17,
+      "stem": "BEAG, DGCI, FIEK, ?",
+      "options": [
+        "HMIE",
+        "HKGM",
+        "HGKJ",
+        "HKLJ"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Position 1: B(2) → D(4) → F(6) → H(8) [+2]\nPosition 2: E(5) → G(7) → I(9) → K(11) [+2]\nPosition 3: A(1) → C(3) → E(5) → G(7) [+2]\nPosition 4: G(7) → I(9) → K(11) → M(13) [+2]\nTherefore, the next term is HKGM",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 18,
+      "stem": "V8, T6, R4, P2, ?",
+      "options": [
+        "M0",
+        "N1",
+        "N0",
+        "Q1"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Letters decrease by 2 (V→T→R→P→N)\nNumbers decrease by 2 (8→6→4→2→0)\nTherefore, the next term is N0",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 19,
+      "stem": "D-4, F-6, H-8, J-10, ?",
+      "options": [
+        "N-12",
+        "K-12",
+        "M-13",
+        "L-12"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Letters increase by 2 (D→F→H→J→L)\nNumbers increase by 2 (4→6→8→10→12)\nTherefore, the next term is L-12",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 20,
+      "stem": "P3C, R5E, T7G, ?",
+      "options": [
+        "M9O",
+        "W9X",
+        "V9I",
+        "X9K"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: First letters increase by 2 (P→R→T→V)\nNumbers increase by 2 (3→5→7→9)\nThird letters increase by 2 (C→E→G→I)\nTherefore, the next term is V9I",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 21,
+      "stem": "1BZ, 5EB, 9HD, ?",
+      "options": [
+        "11JF",
+        "15LH",
+        "16MG",
+        "13KF"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Numbers increase by 4 (1→5→9→13)\nSecond letters increase by 3 (B→E→H→K)\nThird letters increase by 2 (Z→B→D→F)\nTherefore, the next term is 13KF",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 22,
+      "stem": "ba_ba_bac_acb_c (Find the missing letters)",
+      "options": [
+        "cbac",
+        "ccba",
+        "bcba",
+        "bbca"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: The repeating group is 'bac'\nba[c]ba[c]bac[c]acb[a]c\nComple sequence: ba(c)ba(c)bac(c)acb(a)c\nFilling blanks with ccba: baccbaccbaccacbac\nThe correct sequence follows the pattern bac repeated",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 23,
+      "stem": "a_ba_bb_ _ bb_a_ (Find the missing letters)",
+      "options": [
+        "abbbab",
+        "aabbaa",
+        "baaaab",
+        "baaaba"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: The repeating group is 'abab'\na[b]ba[a]bb[aa][ab]bb[a]a[b]\nCompleting with baaaab: abbababbaaabbbaab\nThe correct sequence follows alternating pattern",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 24,
+      "stem": "m_nnm_n_mmn_m_nn (Find the missing letters)",
+      "options": [
+        "mmnnm",
+        "nnmnm",
+        "mmmmn",
+        "mnmnm"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: The repeating group is 'mnn'\nm[m]nnm[m]n[n]mmn[m]m[m]nn\nCompleting with mmnnm: mmmnnmmnmmnmmmmnn\nThe pattern follows: mnn repeated with variations",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 25,
+      "stem": "_aab_caa_bbc_a_b_ca (Find the missing letters)",
+      "options": [
+        "abaaab",
+        "cbacaa",
+        "abcbaa",
+        "abcccb"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: The repeating group is 'abc'\n[a]aab[a]caa[a]bbc[a]a[a]b[a]ca\nCompleting with abaaab: aabcaaaacaabbcaaabbaca\nThe sequence follows the pattern with abc repeated",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 26,
+      "stem": "aa_ _ bb_aab_ba_a_bb (Find the missing letters)",
+      "options": [
+        "bbaabb",
+        "abbaba",
+        "bbaaab",
+        "ababab"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: The repeating group is 'ab'\naa[ab][ab]bb[a]aab[a]ba[b]a[ab]bb\nCompleting with ababab: aabababbbaabababababb\nThe sequence follows alternating ab pattern",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 27,
+      "stem": "l_n_ml_m_n_ll_n (Find the missing letters)",
+      "options": [
+        "lmnnlm",
+        "mnlnmm",
+        "mmlnll",
+        "mlnmln"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: The repeating group is 'lmn'\nl[m]n[n]ml[m]m[n]n[l]ll[m]n\nCompleting with mnlnmm: lmnnmlmmnnnlllmn\nThe pattern follows with variations",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 28,
+      "stem": "s_nx_mnx_mn_sm_x (Find the missing letters)",
+      "options": [
+        "mssxn",
+        "smnxx",
+        "nmxxn",
+        "nxyms"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: The repeating group is 'smn'\ns[m]nx[m]mnx[m]mn[s]sm[s]x\nCompleting with mssxn: smnxmmnxmmnssmssmx\nThe sequence follows the pattern with specific arrangement",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 29,
+      "stem": "ZYX_W_YZZ_XWWXY_ (Find the missing letters)",
+      "options": [
+        "WXYZ",
+        "WYXZ",
+        "WXZY",
+        "XYZW"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: The repeating group involves ZYX and related sequences\nZYX[W]W[Y]YZZ[X]XWWXY[Z]\nCompleting with WXYZ: ZYXWWYZZXXWWXYZ\nThe sequence follows the pattern with reversals",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 30,
+      "stem": "adb_ac_da_cddcb_dbc_cbda (Find the missing letters)",
+      "options": [
+        "bccba",
+        "cbbaa",
+        "ccbba",
+        "bbcad"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: The repeating group is 'adbc'\nadb[c]ac[b]da[b]cddcb[a]dbc[c]cbda\nCompleting with cbbaa: adbcaccbdabbcddcbadbjccbda\nThe sequence follows the pattern",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 31,
+      "stem": "B_CCABB_CABBC_AB_CCA (Find the missing letters)",
+      "options": [
+        "BBBC",
+        "BBCC",
+        "BCCB",
+        "BCBC"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: The repeating group is 'BCC' or 'ABC'\nB[B]CCABB[C]CABBC[B]AB[B]CCA\nCompleting with BCCB: BCCCCABBCCABBCBABBCCA\nBut more accurately with BCCB: BBCCABBCCABBBCABBBCCA\nThe sequence follows the pattern",
+      "difficulty": "Medium"
+    }
+  ]
+}

@@ -20,9 +20,19 @@ export const SUBJECT_NAME = "Numerical Ability"; // AFCAT's own name for the sec
 export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\AFCAT_CDS\\Subject_Content\\Maths\\Class_Notes\\02. Arithmetic_Maths";
 export const CADETPREP_ROOT = "C:\\Vilas\\LWS_Pune\\Cadetprep\\AFCAT\\Maths"; // Group D
 
+// The Reasoning subject (2026-12-07): Cadetprep's AFCAT Reasoning sheets
+// (Group D text, Group E figure sets) and the book chapter LWS teaches Venn
+// diagrams from (Group C).
+export const REASONING_SUBJECT = "Reasoning";
+export const CADETPREP_REASONING_ROOT = "C:\\Vilas\\LWS_Pune\\Cadetprep\\AFCAT\\Reasoning";
+export const REASONING_BOOKS_ROOT = "C:\\Vilas\\LWS_Pune\\AFCAT_CDS\\Subject_Content\\Maths\\Class_Notes\\01. Reasoning";
+
+export type Root = "cadetprep" | "cadetprep-reasoning" | "reasoning-books";
+const ROOTS: Record<Root, string> = { cadetprep: CADETPREP_ROOT, "cadetprep-reasoning": CADETPREP_REASONING_ROOT, "reasoning-books": REASONING_BOOKS_ROOT };
+
 /** The file on disk, whichever root it lives under. */
-export function sourcePathOf(file: { path: string; root?: "cadetprep" }): string {
-  return join(file.root === "cadetprep" ? CADETPREP_ROOT : SOURCE_ROOT, file.path);
+export function sourcePathOf(file: { path: string; root?: Root }): string {
+  return join(file.root ? ROOTS[file.root] : SOURCE_ROOT, file.path);
 }
 
 export const OUT = join(__dirname, "out"); // gitignored: packets, agent output
@@ -39,7 +49,11 @@ export const DATA = join(__dirname, "data"); // committed: transcriptions, verdi
  *    the NDA worksheets use; one file is one subtopic, each row has an
  *    AI-written key and worked solution.
  */
-export type Group = "A" | "B" | "C" | "D";
+export type Group = "A" | "B" | "C" | "D" | "E";
+// E: Cadetprep AFCAT Reasoning figure sets: a Word "filtered HTML" page (one
+//    picture per question holding the problem AND answer figures, options
+//    "a) a".."d) d", an inline "Ans:" key) plus the same key again in an .xlsx.
+//    Both keys are the source's; neither is trusted. extract-figureset.ts.
 
 /** A literal repair to the source TEXT before parsing, kept here so it is reviewable. */
 export type TextFix = { find: string; replace: string; reason: string };
@@ -49,20 +63,25 @@ export type FileEntry = {
   group: Group;
   label: string; // what the file is, for reports
   path: string; // relative to SOURCE_ROOT (CADETPREP_ROOT when root is "cadetprep")
-  root?: "cadetprep";
-  /** Group D: the subtopic every row of the file carries (one file, one subtopic). */
+  root?: Root;
+  /** Group D/E: the subtopic every row of the file carries (one file, one subtopic; a blind verdict may move a row). */
   subtopic?: string;
   /** Group A: where the answer key is. A path (a separate _AK.docx), "embedded"
    *  (printed after an ANSWER KEY heading in the quiz), or "inline" ("Answer: X)"
    *  after each question). */
   answerKey?: string | "embedded" | "inline";
   textFixes?: TextFix[];
+  /** Group E: the second copy of the key (.xlsx: question number, letter), compared with the page's own. */
+  keySheet?: string;
+  /** Group E: the stem for a question the page prints with no words (Figure Analogy: the picture alone). */
+  defaultStem?: string;
   note: string; // questions.pyq_note provenance (not published for practice rows)
 };
 
 export type Chapter = {
   id: string;
   chapterName: string; // canonical DB chapter (auto-created on first commit)
+  subject?: string; // the AFCAT subject; SUBJECT_NAME (Numerical Ability) when absent
   subtopics: string[]; // the only subtopic names a row may carry
   files: FileEntry[]; // IN ORDER: index+1 is the NN in question ids
 };
@@ -804,6 +823,116 @@ export const CHAPTERS: Record<string, Chapter> = {
         subtopic: "Combining Ratios",
         note: "AFCAT practice — Cadetprep AFCAT sheet, Ratio and Proportion. Every key blind re-derived.",
       },
+    ],
+  },
+  // Reasoning (2026-12-07). The folder's 00..xlsx is the three sheets below concatenated (all 55 rows found in them), so it is not a file here.
+  "reasoning-coding-decoding": {
+    id: "reasoning-coding-decoding",
+    chapterName: "Coding-Decoding",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Letter Coding", "Number and Symbol Coding", "Substitution and Word Coding"],
+    files: [
+      { key: "cp-letter", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Letter Coding", path: "01. Coding-Decoding\\01. Letter.xlsx", subtopic: "Letter Coding", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Coding-Decoding. Every key blind re-derived." },
+      { key: "cp-number", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Number Coding", path: "01. Coding-Decoding\\02. Number.xlsx", subtopic: "Number and Symbol Coding", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Coding-Decoding. Every key blind re-derived." },
+      { key: "cp-other", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Other Coding", path: "01. Coding-Decoding\\03. Other.xlsx", subtopic: "Substitution and Word Coding", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Coding-Decoding. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning.
+  "reasoning-blood-relations": {
+    id: "reasoning-blood-relations",
+    chapterName: "Blood Relations",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Blood Relations"],
+    files: [
+      { key: "cp-set1", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Blood Relation Set 1", path: "02. Blood Relation\\01. Blood Relation Set 1.xlsx", subtopic: "Blood Relations", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Blood Relations. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning.
+  "reasoning-direction-sense": {
+    id: "reasoning-direction-sense",
+    chapterName: "Direction Sense",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Turns and Facing Direction", "Distance and Direction from the Start", "Shadows and Clock Directions"],
+    files: [
+      { key: "cp-set1", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Direction Sense Set 1", path: "03. Direction_Sense\\01. Direction_Sense_Set_1.xlsx", subtopic: "Turns and Facing Direction", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Direction Sense. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning. 00..xlsx = the three sheets below concatenated, not a file here.
+  "reasoning-series": {
+    id: "reasoning-series",
+    chapterName: "Series",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Number Series", "Letter Series", "Letter Groups and Repeating Patterns"],
+    files: [
+      { key: "cp-number", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Number Series", path: "04. Series\\01. Number.xlsx", subtopic: "Number Series", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Series. Every key blind re-derived." },
+      { key: "cp-alphabet", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Alphabet Series", path: "04. Series\\02. Alphabet.xlsx", subtopic: "Letter Series", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Series. Every key blind re-derived." },
+      { key: "cp-other", group: "D", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Other Series", path: "04. Series\\03. Other.xlsx", subtopic: "Letter Groups and Repeating Patterns", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Series. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning (Group E). v2 is the copy with the pictures saved beside it; the v1 .docx carries the same directions (used as defaultStem) and the Explanations .docx is empty. 01. Other.xlsx is an empty template.
+  "reasoning-figure-analogy": {
+    id: "reasoning-figure-analogy",
+    chapterName: "Figure Analogy",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Figure Analogy"],
+    files: [
+      { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Figure Analogy", path: "05. Figure_Analogy\\01. Figure_Analogy_Questions_v2.htm", keySheet: "02. Figure_Analogy_AK.xlsx", subtopic: "Figure Analogy", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Figure Analogy. Every key blind re-derived.", defaultStem: "The second figure in the first part of the problem figures bears a certain relationship to the first figure. Similarly, one of the answer figures bears the same relationship to the first figure of the second part. Select the answer figure that would replace the question mark (?)." },
+    ],
+  },
+  // Reasoning (Group E).
+  "reasoning-figure-classification": {
+    id: "reasoning-figure-classification",
+    chapterName: "Figure Classification",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Odd Figure Out"],
+    files: [
+      { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Figure Classification Set 1", path: "06. Figure_Classification\\Set 1\\Figure_Classification - Set 1.htm", keySheet: "Figure_Classification - Set 1.xlsx", subtopic: "Odd Figure Out", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Figure Classification. Every key blind re-derived." },
+      { key: "cp-set2", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Figure Classification Set 2", path: "06. Figure_Classification\\Set 2\\Figure_Classification - Set 2.htm", keySheet: "Figure_Classification  - Set 2.xlsx", subtopic: "Odd Figure Out", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Figure Classification. Every key blind re-derived." },
+      { key: "cp-set3", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Figure Classification Set 3", path: "06. Figure_Classification\\Set 3\\Figure_Classification - Set 3.htm", keySheet: "Figure_Classification - Set 3.xlsx", subtopic: "Odd Figure Out", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Figure Classification. Every key blind re-derived." },
+      { key: "cp-set4", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Figure Classification Set 4", path: "06. Figure_Classification\\Set 4\\Figure_Classification - Set 4.htm", keySheet: "Figure_Classification - Set 4.xlsx", subtopic: "Odd Figure Out", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Figure Classification. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning (Group E).
+  "reasoning-dot-situation": {
+    id: "reasoning-dot-situation",
+    chapterName: "Dot Situation",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Dot Situation"],
+    files: [
+      { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Dot Situation Set 1", path: "07. Dot Situation\\Set 1\\Dot Situation Set 1.htm", keySheet: "Dot Situation Set 1.xlsx", subtopic: "Dot Situation", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Dot Situation. Every key blind re-derived." },
+      { key: "cp-set2", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Dot Situation Set 2", path: "07. Dot Situation\\Set 2\\Dot Situation Set 2.htm", keySheet: "Dot Situation Set 2.xlsx", subtopic: "Dot Situation", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Dot Situation. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning (Group E).
+  "reasoning-figure-coding": {
+    id: "reasoning-figure-coding",
+    chapterName: "Figure Coding",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Figure Coding"],
+    files: [
+      { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Figure Coding", path: "08. Figure Coding\\Figure Coding.htm", keySheet: "Figure Coding.xlsx", subtopic: "Figure Coding", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Figure Coding. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning (Group E).
+  "reasoning-embedded-figures": {
+    id: "reasoning-embedded-figures",
+    chapterName: "Embedded Figures",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Embedded Figures"],
+    files: [
+      { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Embedded Figures Set 1", path: "09. Embedded Figure\\Set 1\\Embedded Figures Set 1.htm", keySheet: "Embedded Figure Set 1.xlsx", subtopic: "Embedded Figures", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Embedded Figures. Every key blind re-derived." },
+      { key: "cp-set2", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Embedded Figures Set 2", path: "09. Embedded Figure\\Set 2\\Embedded Figures Set 2.htm", keySheet: "Embedded Figure Set 2.xlsx", subtopic: "Embedded Figures", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Embedded Figures. Every key blind re-derived." },
+      { key: "cp-set3", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Embedded Figures Set 3", path: "09. Embedded Figure\\Set 3\\Embedded Figures Set 3.htm", keySheet: "Embedded Figure Set 3.xlsx", subtopic: "Embedded Figures", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Embedded Figures. Every key blind re-derived." },
+    ],
+  },
+  // Reasoning (Group E): text and picture questions mixed; the blind pass sets each row's subtopic.
+  "reasoning-cubes-and-dice": {
+    id: "reasoning-cubes-and-dice",
+    chapterName: "Cubes and Dice",
+    subject: REASONING_SUBJECT,
+    subtopics: ["Counting Cubes", "Painted and Cut Cubes", "Rotated Blocks", "Dice"],
+    files: [
+      { key: "cp-set1", group: "E", root: "cadetprep-reasoning", label: "Cadetprep AFCAT Reasoning: Cube and Dice", path: "10. Cube and Dice\\Cube and Dice.htm", keySheet: "Cube and Dice.xlsx", subtopic: "Counting Cubes", note: "AFCAT practice: Cadetprep AFCAT Reasoning sheet, Cubes and Dice. Every key blind re-derived." },
     ],
   },
 };

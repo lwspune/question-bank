@@ -1,7 +1,7 @@
 # AFCAT practice ingestion
 
-Exam **AFCAT** (`08e1b680-4711-4164-abd4-ae27543cd221`), subject **Numerical
-Ability**. Rows are `question_kind='practice'`, except the AFCAT past-year
+Exam **AFCAT** (`08e1b680-4711-4164-abd4-ae27543cd221`), subjects **Numerical
+Ability** and, since 2026-12-07, **Reasoning** (see "Reasoning" below). Rows are `question_kind='practice'`, except the AFCAT past-year
 questions printed in a Group C book chapter, which go in as `pyq` with their
 year and sitting (owner's call, 2026-10-14; `pyq_note` says they come from a
 compilation, not the paper). Everything is written PRIVATE at insert and made
@@ -195,6 +195,68 @@ chapter), Sequence and Series 82, Heights and Distances 58 (3,353 in all).
 Left out on purpose: `02. Percentages/AFCAT-1.xlsx` (a reworded copy of the
 Basics sheet) and the four Probability `*_old.xls`; `17. Statistics` holds
 only a syllabus.
+
+## Reasoning (2026-12-07)
+
+Subject **Reasoning** (`REASONING_SUBJECT`), all `practice`, from
+`C:\Vilas\LWS_Pune\Cadetprep\AFCAT\Reasoning` (`root: "cadetprep-reasoning"`).
+`commitStaged` never creates a subject: the AFCAT `Reasoning` row was inserted
+by hand on 2026-12-07 before the first commit. Without it every row is skipped
+with no error.
+
+- **Text chapters** (Coding-Decoding, Blood Relations, Direction Sense,
+  Series) are Group D sheets and follow the Group D loop above.
+- **Picture chapters are Group E** (Figure Analogy, Figure Classification,
+  Dot Situation, Figure Coding, Embedded Figures, Cubes and Dice): a Word
+  "filtered HTML" page with one picture per question holding the problem AND
+  answer figures, plus the same key again in an `.xlsx`. Neither key is
+  trusted. `extract-figureset.ts` reads them; the stem comes from the page or
+  `defaultStem`; options are `Figure (a)`..`Figure (d)` and the figures stay in
+  the question's picture (the shape NEET, SSC CGL and MHT-CET already publish;
+  `audit:figures` lists them under OPTIONS-NO-IMAGE `labels`, expected).
+  - **Picture-aware hashing.** A picture row's stem and options are shared by
+    the whole set, so the picture goes into `content_hash`; `build.ts` refuses
+    any duplicate hash in a chapter.
+  - **`lockOptionOrder`.** Options that name a label drawn in the picture keep
+    their order (`plan-shuffles.ts`), or the letter would point at the wrong
+    figure. So Figure Analogy (D 50%) and Figure Classification (C+D 77%)
+    cannot be letter-balanced without redrawing the source; Figure Coding's
+    options are letter codes and are balanced. Checked after commit: every
+    `Figure (x)` option sits under its own letter (664 of 664).
+  - **Pictures:** `attach-figures.ts <ch> --crop-only` converts them to PNG in
+    `out/<ch>/figures`; look at them (a contact sheet per chapter), then run it
+    without the flag (dry run: one row per picture or it refuses) and with
+    `--apply` after the commit.
+- **Repeats across sets.** The sets repeat questions, sometimes redrawn or
+  rearranged, which no hash catches. Read the pictures side by side across
+  sets before the commit. Two were found: Dot Situation 02-6 (= 01-5) and
+  Figure Classification 04-5 (three of 03-8's figures, same odd one out).
+  The second was found after the commit, so its row was deleted (it was
+  PRIVATE and minutes old) and an `exclude` override added.
+- **Run the DB scripts from the worktree without an `.env.local` in it**
+  (2026-11-18 incident): pass the two keys from the main checkout's
+  `.env.local` as environment variables to that one process.
+
+| Chapter | Files | Source rows | Kept | Left out | Keys corrected | Status |
+|---|---|---|---|---|---|---|
+| Coding-Decoding | D: 3 sheets | 55 | 55 | 0 | 2 | PUBLIC 2026-12-07 |
+| Blood Relations | D: 1 sheet | 13 | 13 | 0 | 3 | PUBLIC 2026-12-07 |
+| Direction Sense | D: 1 sheet | 25 | 24 | 1 | 1 | PUBLIC 2026-12-07 |
+| Series | D: 3 sheets | 55 | 55 | 0 | 1 | PUBLIC 2026-12-07 |
+| Figure Analogy | E: 1 set | 24 | 24 | 0 | 1 | PUBLIC 2026-12-07 |
+| Figure Classification | E: 4 sets | 73 | 70 | 3 (1 repeat) | 0 | PUBLIC 2026-12-07 |
+| Dot Situation | E: 2 sets | 28 | 27 | 1 (repeat) | 0 | PUBLIC 2026-12-07 |
+| Figure Coding | E: 1 set | 19 | 18 | 1 | 1 | PUBLIC 2026-12-07 |
+| Embedded Figures | E: 3 sets | 44 | 42 | 2 | 0 | PUBLIC 2026-12-07 |
+| Cubes and Dice | E: 1 set | 27 | 23 | 4 | 0 | PUBLIC 2026-12-07 |
+| **Total** | | **363** | **351** | **12** | **9** | 198 with a picture |
+
+Every disputed row is settled in `data/<ch>.overrides.json` (a "key stands"
+reason where the sheet was right and the blind pass wrong). Not taken yet:
+Cadetprep `11. Venn Diagram` (homework `.docx`/`.xlsx`), and the LWS class-notes
+folder `AFCAT_CDS\...\01. Reasoning` (Missing Number, Venn Diagram, Pattern
+Series: figure series and completion, plus the Arihant AFCAT and "Reasoning
+Marathon" PDFs).
 
 ## Chapter status
 

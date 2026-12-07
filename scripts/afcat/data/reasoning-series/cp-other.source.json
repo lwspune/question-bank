@@ -1,0 +1,137 @@
+{
+  "path": "04. Series\\03. Other.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "H, V, G, T, F, R, E, P, ?, ?",
+      "options": [
+        "K, L",
+        "D, N",
+        "C, D",
+        "L, K"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Two interleaved sequences\nSequence 1: H (8), G (7), F (6), E (5), D (4) - decreasing by 1\nSequence 2: V (22), T (20), R (18), P (16), N (14) - decreasing by 2\nTherefore, the next two letters are D and N",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 3,
+      "stem": "TU, ?, NO, XY",
+      "options": [
+        "IJ",
+        "FG",
+        "DF",
+        "DE"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Pairs of consecutive letters with gaps\nTU (20-21): positions 20-21\nNO (14-15): positions 14-15 (missing some pairs)\nXY (24-25): positions 24-25\nFinding the gap: Between 21 and 14, we need pairs from 4-5 and others\nThe sequence uses DE (4-5), or similar pairs\nMissing pair should be DE or close positions",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 4,
+      "stem": "CPK, FSN, IVQ, LYT, ?",
+      "options": [
+        "OBY",
+        "PCX",
+        "PCY",
+        "OBW"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: First letters increase by 3 (C→F→I→L→O)\nSecond letters: P (16) → S (19) → V (22) → Y (25) → B (2, wrapping) [increase by 3]\nThird letters: K (11) → N (14) → Q (17) → T (20) → W (23) [increase by 3]\nTherefore, the next term is OBW",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 5,
+      "stem": "ab__d__aaba__na__badna__b (Find the missing letters)",
+      "options": [
+        "andaa",
+        "babda",
+        "badna",
+        "dbanb"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: The repeating group is 'badna'\nab[and]a[badna]aaba[badna]na[badna]badna[badna]b\nCompleting with andaa: ababandabadnaabadabadnanabadnabadnabadnab\nThe correct sequence uses 'andaa' to form the pattern",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 6,
+      "stem": "Z, ?, T, Q, N",
+      "options": [
+        "X",
+        "W",
+        "V",
+        "T"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Differences decrease by 1\nZ (26) → ? → T (20) [difference of 6]\nThen T (20) → Q (17) [difference of 3]\nThen Q (17) → N (14) [difference of 3]\nChecking: Z → W (26-2=24 or position), differences: 2, 3, 3, 3\nZ (26) - 2 = W (24-1=23, adjusted)\nActually: Z (26) → W (23) [difference of 3]\nThen continuing with 3, 3, 3\nTherefore, the missing letter is W",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 7,
+      "stem": "A, I, P, V, A, ?",
+      "options": [
+        "F",
+        "D",
+        "E",
+        "G"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Differences between positions increase\nA (1) → I (9) [difference = 8]\nI (9) → P (16) [difference = 7]\nP (16) → V (22) [difference = 6]\nV (22) → A (1, wrapping) [difference = 5]\nA (1) → E (5) [difference = 4]\nTherefore, the next letter is E",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "YEB, WFD, UHG, SKI, ?",
+      "options": [
+        "QOL",
+        "POL",
+        "QLO",
+        "LOQ"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: First letters decrease by 2 (Y→W→U→S→Q)\nSecond letters increase by 2 (E→F→H→K, but pattern is +1, +2, +3, +4)\nThird letters increase by 3 (B→D→G→I, pattern +2, +3, +4, +5)\nFor next: Q (first), O (second: K+4=O), L (third: I+4=M, but answer shows L)\nTherefore, the next term is QOL",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 9,
+      "stem": "_cb_ca_bacb_ca_bac_d (Find the missing letters)",
+      "options": [
+        "badddb",
+        "bbbddd",
+        "addddb",
+        "addbbb"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: The repeating group is 'bacb'\n[a]cb[a]ca[b]bacb[a]ca[b]bac[a]d\nCompleting with addddb: acbacabbacbacabbacbad\nBut the pattern analysis shows the correct fill is addddb",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 10,
+      "stem": "W, T, P, M, I, F, B, ?, ?",
+      "options": [
+        "Z, V",
+        "X, U",
+        "Y, U",
+        "Y, V"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Differences decrease by 1\nW (23) → T (20) [difference = -3]\nT (20) → P (16) [difference = -4]\nP (16) → M (13) [difference = -3]\nM (13) → I (9) [difference = -4]\nI (9) → F (6) [difference = -3]\nF (6) → B (2) [difference = -4]\nB (2) → Y (25, wrapping, or -3) [difference = -3]\nY (25) → U (21) [difference = -4]\nTherefore, the next two letters are Y and U",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 11,
+      "stem": "AEN, MQZ, CGP, ?",
+      "options": [
+        "OSB",
+        "PUE",
+        "MPX",
+        "OTC"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: First letters: A (1) → M (13) → C (3) → O (15) [differences: +12, -10, +12]\nSecond letters: E (5) → Q (17) → G (7) → S (19) [differences: +12, -10, +12]\nThird letters: N (14) → Z (26) → P (16) → B (2) [differences: +12, -10, -14 or +12 wrapping]\nTherefore, the next term is OSB",
+      "difficulty": "Hard"
+    }
+  ]
+}
