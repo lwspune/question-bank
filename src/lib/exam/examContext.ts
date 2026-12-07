@@ -30,6 +30,7 @@ export type ExamSlug =
   | "up-board-12"
   | "karnataka-12"
   | "bihar-12"
+  | "bihar-10"
   | "mp-12"
   | "rajasthan-12"
   | "tamil-nadu-12"
@@ -723,6 +724,28 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
     board: "UP Board",
+    std: 10,
+  },
+  {
+    slug: "bihar-10",
+    passScope: "free", // Class 9-10: no pass needed (migration 0210)
+    tier: "school",
+    goal: "boards",
+    displayName: "Bihar Board Class 10",
+    examName: "Bihar Board Class 10", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // BSEB's Matric papers of 2024, 2025 and 2026 (February), one set each of
+    // Mathematics, Science and Social Science (scripts/bseb-matric/). No key is
+    // open, so every MCQ is solved here. English only (owner, 2026-12-07): the
+    // Hindi print is not stored. NOT boardExam, for the isc-12 reason: no
+    // textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks yet: Section A is "answer any half" on an OMR sheet, so a whole
+    // paper is not a timed MCQ mock; chapter tests are a follow-up.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
+    board: "Bihar Board",
     std: 10,
   },
   {

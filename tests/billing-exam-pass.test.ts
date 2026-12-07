@@ -67,7 +67,7 @@ describe("which pass covers an exam", () => {
     }
   });
 
-  it("the seven Class 9-10 exams, ENEM, the military-school entrances, Homi Bhabha and the MH Scholarship are free, and no other (owner, 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-19 and 2026-11-20; mirrors migrations 0210 and 0270 and the Homi Bhabha and MH Scholarship exam rows)", () => {
+  it("the eight Class 9-10 exams, ENEM, the military-school entrances, Homi Bhabha and the MH Scholarship are free, and no other (owner, 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-19 and 2026-11-20; mirrors migrations 0210, 0270 and 0332 and the Homi Bhabha and MH Scholarship exam rows)", () => {
     const free = EXAM_REGISTRY.filter((e) => passScopeForExam(e.slug) === SCOPE_FREE).map((e) => e.examName);
     expect(free.sort()).toEqual(
       [
@@ -79,6 +79,7 @@ describe("which pass covers an exam", () => {
         "Maharashtra State Board Class 9",
         "SPI",
         "UP Board Class 10",
+        "Bihar Board Class 10",
         "AISSEE Class 6",
         "AISSEE Class 9",
         "RMS CET Class 6",
