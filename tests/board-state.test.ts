@@ -25,7 +25,7 @@ import { MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landingMin";
  */
 
 describe("the registry's state boards", () => {
-  it("names the ten state-board exams and which book each follows", () => {
+  it("names the eleven state-board exams and which book each follows", () => {
     const map = Object.fromEntries(STATE_BOARD_EXAMS.map((e) => [e.slug, e.stateBoard!.textbook]));
     expect(map).toEqual({
       "up-board-10": "cbse-10",
@@ -35,6 +35,7 @@ describe("the registry's state boards", () => {
       "bihar-10": "cbse-10",
       "mp-12": "cbse-12",
       "rajasthan-12": "cbse-12",
+      "rajasthan-10": "cbse-10",
       "kerala-12": "cbse-12",
       "tamil-nadu-12": null,
       "telangana-12": null,

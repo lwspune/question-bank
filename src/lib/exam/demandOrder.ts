@@ -52,7 +52,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "karnataka-12", // added 2026-12-04 (II PUC; a one-class board shows as an exam card, not a family), no demand data yet
   "Bihar Board", // "bihar-12" from 2026-12-06; a family since Class 10 joined (2026-12-07), no demand data yet
   "mp-12", // added 2026-12-06 (MPBSE Higher Secondary; a one-class board), no demand data yet
-  "rajasthan-12", // added 2026-12-06 (BSER Senior Secondary; a one-class board), no demand data yet
+  "Rajasthan Board", // "rajasthan-12" from 2026-12-06; a family since Class 10 joined (2026-12-07), no demand data yet
   "tamil-nadu-12", // added 2026-12-06 (DGE Higher Secondary; a one-class board), no demand data yet
   "telangana-12", // added 2026-12-06 (TGBIE Intermediate; a one-class board), no demand data yet
   "kerala-12", // added 2026-12-07 (DHSE Plus Two; a one-class board), no demand data yet
