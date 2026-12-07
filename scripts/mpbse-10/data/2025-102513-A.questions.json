@@ -1,0 +1,898 @@
+{
+  "paper": "102513-A",
+  "year": 2025,
+  "subject": "maths",
+  "questions": [
+    {
+      "ref": "Q1i",
+      "questionNumber": "1(i)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Real Numbers",
+      "subtopic": "HCF and LCM by Prime Factorisation",
+      "difficulty": "EASY",
+      "stem": "H.C.F. of numbers 6 and 20 is -",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "6"
+        },
+        {
+          "label": "C",
+          "text": "20"
+        },
+        {
+          "label": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "solution": "\\(6 = 2 \\times 3\\) and \\(20 = 2^2 \\times 5\\). The only common prime factor is 2, so H.C.F. \\(= 2\\)."
+    },
+    {
+      "ref": "Q1ii",
+      "questionNumber": "1(ii)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Consistency from the Ratios of Coefficients",
+      "difficulty": "EASY",
+      "stem": "When \\(\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} = \\dfrac{c_1}{c_2}\\) then the system of equation \\(a_1x + b_1y + c_1 = 0\\) and \\(a_2x + b_2y + c_2 = 0\\) has :",
+      "options": [
+        {
+          "label": "A",
+          "text": "Unique solution"
+        },
+        {
+          "label": "B",
+          "text": "Both solutions"
+        },
+        {
+          "label": "C",
+          "text": "No solution"
+        },
+        {
+          "label": "D",
+          "text": "Infinitely many solutions"
+        }
+      ],
+      "answer": "D",
+      "solution": "When all three ratios are equal, the two equations describe the same line (coincident lines), so every point on it is a solution: infinitely many solutions."
+    },
+    {
+      "ref": "Q1iii",
+      "questionNumber": "1(iii)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Nature of Roots and the Discriminant",
+      "difficulty": "EASY",
+      "stem": "The quadratic equation \\(ax^2 + bx + c = 0\\) has real and equal roots if :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(b^2 - 4ac > 0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(b^2 - 4ac = 0\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(b^2 - 4ac < 0\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(b^2 - 4ac^2 = 0\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "The roots are \\(\\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\). They are real and equal exactly when the discriminant is zero: \\(b^2 - 4ac = 0\\)."
+    },
+    {
+      "ref": "Q1iv",
+      "questionNumber": "1(iv)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "nth Term of an AP",
+      "difficulty": "EASY",
+      "stem": "\\(10^{\\text{th}}\\) term of an A.P. : 2, 4, 6, .... is :",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "18"
+        },
+        {
+          "label": "C",
+          "text": "20"
+        },
+        {
+          "label": "D",
+          "text": "22"
+        }
+      ],
+      "answer": "C",
+      "solution": "\\(a = 2\\), \\(d = 2\\), so \\(a_{10} = a + 9d = 2 + 18 = 20\\)."
+    },
+    {
+      "ref": "Q1v",
+      "questionNumber": "1(v)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Distance Formula",
+      "difficulty": "EASY",
+      "stem": "The distance between points \\((2, 3)\\) and \\((4, 1)\\) is :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{8}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(3\\sqrt{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(3\\sqrt{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\sqrt{3}\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "Distance \\(= \\sqrt{(4 - 2)^2 + (1 - 3)^2} = \\sqrt{4 + 4} = \\sqrt{8}\\) (that is, \\(2\\sqrt{2}\\))."
+    },
+    {
+      "ref": "Q1vi",
+      "questionNumber": "1(vi)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Circles",
+      "subtopic": "Tangent to a Circle",
+      "difficulty": "EASY",
+      "stem": "How many tangents can a circle have?",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "Infinite"
+        }
+      ],
+      "answer": "D",
+      "solution": "A tangent can be drawn at every point of the circle, and a circle has infinitely many points, so it has infinitely many tangents."
+    },
+    {
+      "ref": "Q2i",
+      "questionNumber": "2(i)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "Irrational Numbers and Proof by Contradiction",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: \\(\\sqrt{2}\\) is a ________ number.",
+      "solution": "\\(\\sqrt{2}\\) is an **irrational** number."
+    },
+    {
+      "ref": "Q2ii",
+      "questionNumber": "2(ii)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Geometrical Meaning of the Zeroes of a Polynomial",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: A polynomial of degree 3 is called a ________ polynomial.",
+      "solution": "**cubic** polynomial."
+    },
+    {
+      "ref": "Q2iii",
+      "questionNumber": "2(iii)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "Arithmetic Progressions and Common Difference",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: In the A.P. : \\(\\dfrac{3}{2}, \\dfrac{1}{2}, -\\dfrac{1}{2}, -\\dfrac{3}{2}, \\ldots\\) the common difference \\(d\\) is ________.",
+      "solution": "\\(d = \\dfrac{1}{2} - \\dfrac{3}{2} = \\mathbf{-1}\\)."
+    },
+    {
+      "ref": "Q2iv",
+      "questionNumber": "2(iv)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Similar Figures",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: All congruent triangles are ________.",
+      "solution": "**similar**. Congruent triangles have equal corresponding angles and sides in the ratio 1 : 1."
+    },
+    {
+      "ref": "Q2v",
+      "questionNumber": "2(v)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Circles",
+      "subtopic": "Tangent to a Circle",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: A line intersecting a circle in two points is called a ________.",
+      "solution": "a **secant**."
+    },
+    {
+      "ref": "Q2vi",
+      "questionNumber": "2(vi)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Sure, Impossible and Complementary Events",
+      "difficulty": "EASY",
+      "stem": "Fill in the blank: For any event \\(E\\), \\(P(E) + P(\\bar{E}) =\\) ________.",
+      "solution": "\\(P(E) + P(\\bar{E}) = \\mathbf{1}\\)."
+    },
+    {
+      "ref": "Q3i",
+      "questionNumber": "3(i)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Areas of Similar Triangles",
+      "difficulty": "EASY",
+      "stem": "Write True or False: Area of similar triangle are always equal.",
+      "solution": "**False.** The ratio of the areas of two similar triangles equals the square of the ratio of their corresponding sides, so the areas are equal only when the triangles are congruent."
+    },
+    {
+      "ref": "Q3ii",
+      "questionNumber": "3(ii)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "Arithmetic Progressions and Common Difference",
+      "difficulty": "EASY",
+      "stem": "Write True or False: 1, 2, 1, 3, .... is not an A.P.",
+      "solution": "**True.** The differences are \\(2 - 1 = 1\\), \\(1 - 2 = -1\\), \\(3 - 1 = 2\\): they are not equal, so it is not an A.P."
+    },
+    {
+      "ref": "Q3iii",
+      "questionNumber": "3(iii)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "The Cartesian Plane",
+      "difficulty": "EASY",
+      "stem": "Write True or False: The distance of a point from the \\(y\\)-axis is called its \\(y\\)-coordinate.",
+      "solution": "**False.** The distance of a point from the \\(y\\)-axis is its \\(x\\)-coordinate (abscissa)."
+    },
+    {
+      "ref": "Q3iv",
+      "questionNumber": "3(iv)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Surface Areas and Volumes",
+      "subtopic": "Surface Area and Volume of a Single Solid",
+      "difficulty": "EASY",
+      "stem": "Write True or False: The volume of cone is \\(\\pi r^2\\).",
+      "solution": "**False.** The volume of a cone is \\(\\dfrac{1}{3}\\pi r^2 h\\)."
+    },
+    {
+      "ref": "Q3v",
+      "questionNumber": "3(v)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Theoretical Probability and Elementary Events",
+      "difficulty": "EASY",
+      "stem": "Write True or False: The probability of an event \\(E\\) is a number \\(P(E)\\) such that \\(0 \\le P(E) \\le 1\\).",
+      "solution": "**True.**"
+    },
+    {
+      "ref": "Q3vi",
+      "questionNumber": "3(vi)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Areas Related to Circles",
+      "subtopic": "Area of a Segment",
+      "difficulty": "EASY",
+      "stem": "Write True or False: The area of minor segment is less than the area of corresponding sector.",
+      "solution": "**True.** Area of the minor segment \\(=\\) area of the sector \\(-\\) area of the triangle formed by the chord and the two radii, so it is less than the sector."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "",
+      "marks": 6,
+      "format": "subjective",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Identities",
+      "difficulty": "EASY",
+      "stem": "Match the correct column :\n\n| Column \"A\" | Column \"B\" |\n|---|---|\n| (i) \\(9\\sec^2 A - 9\\tan^2 A\\) | (a) 0 |\n| (ii) \\(\\cos 0^\\circ\\) | (b) \\(\\dfrac{\\theta}{360} \\times \\pi r^2\\) |\n| (iii) \\(\\sin 0^\\circ\\) | (c) \\(2\\pi r^2\\) |\n| (iv) Area of sector of angle \\(\\theta\\) | (d) \\(3\\pi r^2\\) |\n| (v) Curved surface area of hemisphere | (e) 1 |\n| (vi) Total surface area of hemisphere | (f) 9 |",
+      "solution": "(i) \\(9\\sec^2 A - 9\\tan^2 A = 9(\\sec^2 A - \\tan^2 A) = 9\\): (f).\n(ii) \\(\\cos 0^\\circ = 1\\): (e).\n(iii) \\(\\sin 0^\\circ = 0\\): (a).\n(iv) Area of sector of angle \\(\\theta\\) \\(= \\dfrac{\\theta}{360} \\times \\pi r^2\\): (b).\n(v) Curved surface area of hemisphere \\(= 2\\pi r^2\\): (c).\n(vi) Total surface area of hemisphere \\(= 2\\pi r^2 + \\pi r^2 = 3\\pi r^2\\): (d)."
+    },
+    {
+      "ref": "Q5i",
+      "questionNumber": "5(i)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Identifying and Forming Quadratic Equations",
+      "difficulty": "EASY",
+      "stem": "Answer in one word or sentence: Write the standard form of a quadratic equation.",
+      "solution": "\\(ax^2 + bx + c = 0\\), where \\(a, b, c\\) are real numbers and \\(a \\ne 0\\)."
+    },
+    {
+      "ref": "Q5ii",
+      "questionNumber": "5(ii)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Criteria for Similarity of Triangles",
+      "difficulty": "EASY",
+      "stem": "Answer in one word or sentence: Write any one condition of similarity of two triangles.",
+      "solution": "Their corresponding angles are equal (AA similarity). (Or: their corresponding sides are in the same ratio.)"
+    },
+    {
+      "ref": "Q5iii",
+      "questionNumber": "5(iii)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Distance Formula",
+      "difficulty": "EASY",
+      "stem": "Answer in one word or sentence: Write the distance between origin \\((0, 0)\\) and point \\((x_1, y_1)\\).",
+      "solution": "\\(\\sqrt{x_1^2 + y_1^2}\\)."
+    },
+    {
+      "ref": "Q5iv",
+      "questionNumber": "5(iv)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Some Applications of Trigonometry",
+      "subtopic": "Angle of Elevation Problems",
+      "difficulty": "EASY",
+      "stem": "Answer in one word or sentence: If shadow and height of the pole are equal, then what will be the angle of the elevation of the Sun?",
+      "solution": "\\(\\tan\\theta = \\dfrac{\\text{height}}{\\text{shadow}} = 1\\), so \\(\\theta = 45^\\circ\\)."
+    },
+    {
+      "ref": "Q5v",
+      "questionNumber": "5(v)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Areas Related to Circles",
+      "subtopic": "Area of a Sector",
+      "difficulty": "EASY",
+      "stem": "Answer in one word or sentence: Write the formula of the length of an arc of a sector of angle \\(\\theta\\) and radius \\(r\\).",
+      "solution": "Length of arc \\(= \\dfrac{\\theta}{360^\\circ} \\times 2\\pi r\\)."
+    },
+    {
+      "ref": "Q5vi",
+      "questionNumber": "5(vi)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Statistics",
+      "subtopic": "Mean of Grouped Data",
+      "difficulty": "EASY",
+      "stem": "Answer in one word or sentence: Write the class mark (middle point) of \\(20 - 40\\).",
+      "solution": "Class mark \\(= \\dfrac{20 + 40}{2} = 30\\)."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "HCF and LCM by Prime Factorisation",
+      "difficulty": "EASY",
+      "stem": "Find the H.C.F. of 96 and 404 by prime factorisation method.",
+      "solution": "\\(96 = 2^5 \\times 3\\) and \\(404 = 2^2 \\times 101\\).\nH.C.F. \\(=\\) product of the smallest powers of the common prime factors \\(= 2^2 = 4\\)."
+    },
+    {
+      "ref": "Q6OR",
+      "questionNumber": "6 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "Fundamental Theorem of Arithmetic",
+      "difficulty": "EASY",
+      "stem": "Express the number 148 as a product of its prime factors.",
+      "alternativeTo": "Q6",
+      "solution": "\\(148 = 2 \\times 74 = 2 \\times 2 \\times 37 = 2^2 \\times 37\\)."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "Fundamental Theorem of Arithmetic",
+      "difficulty": "EASY",
+      "stem": "Write the statement of fundamental theorem of Arithmetic.",
+      "solution": "Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur."
+    },
+    {
+      "ref": "Q7OR",
+      "questionNumber": "7 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "Fundamental Theorem of Arithmetic",
+      "difficulty": "EASY",
+      "stem": "Explain, why \\(7 \\times 11 \\times 13 + 13\\) and \\(7 \\times 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 + 5\\) are composite numbers.",
+      "alternativeTo": "Q7",
+      "solution": "\\(7 \\times 11 \\times 13 + 13 = 13 \\times (7 \\times 11 + 1) = 13 \\times 78\\). It has factors other than 1 and itself, so it is composite.\n\\(7 \\times 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 + 5 = 5 \\times (7 \\times 6 \\times 4 \\times 3 \\times 2 \\times 1 + 1) = 5 \\times 1009\\). It also has a factor 5, so it is composite."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Geometrical Meaning of the Zeroes of a Polynomial",
+      "difficulty": "EASY",
+      "stem": "The graph \\(y = P(x)\\) is given below for some polynomial \\(P(x)\\). Find the number of zeroes of \\(P(x)\\) in this case.",
+      "figure": {
+        "page": 8,
+        "region": [
+          0.09,
+          0.525,
+          0.41,
+          0.75
+        ]
+      },
+      "solution": "The zeroes of \\(P(x)\\) are the \\(x\\)-coordinates of the points where the graph meets the \\(x\\)-axis. The graph cuts the \\(x\\)-axis at three points (one to the left of O and two to the right), so \\(P(x)\\) has **3** zeroes."
+    },
+    {
+      "ref": "Q8OR",
+      "questionNumber": "8 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Zeroes and Coefficients of a Quadratic Polynomial",
+      "difficulty": "EASY",
+      "stem": "Find the zeroes of the Quadratic Polynomial \\(x^2 - 3x - 10\\).",
+      "alternativeTo": "Q8",
+      "solution": "\\(x^2 - 3x - 10 = x^2 - 5x + 2x - 10 = (x - 5)(x + 2)\\).\nIt is zero when \\(x = 5\\) or \\(x = -2\\). So the zeroes are \\(5\\) and \\(-2\\)."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Zeroes and Coefficients of a Quadratic Polynomial",
+      "difficulty": "EASY",
+      "stem": "Find the zeroes of \\(4u^2 + 8u\\).",
+      "solution": "\\(4u^2 + 8u = 4u(u + 2)\\). It is zero when \\(u = 0\\) or \\(u = -2\\). So the zeroes are \\(0\\) and \\(-2\\)."
+    },
+    {
+      "ref": "Q9OR",
+      "questionNumber": "9 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Forming a Quadratic Polynomial from its Zeroes",
+      "difficulty": "EASY",
+      "stem": "Find a quadratic polynomial, if the sum and product of whose zeroes are \\(-\\dfrac{1}{4}\\) and \\(\\dfrac{1}{4}\\) respectively.",
+      "alternativeTo": "Q9",
+      "solution": "A quadratic polynomial with sum of zeroes \\(S\\) and product \\(P\\) is \\(k(x^2 - Sx + P)\\).\n\\(= k\\left(x^2 + \\dfrac{1}{4}x + \\dfrac{1}{4}\\right)\\). Taking \\(k = 4\\): \\(4x^2 + x + 1\\)."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Substitution Method",
+      "difficulty": "EASY",
+      "stem": "Solve the following pair of linear equations :\n\\(x + 2y = 8\\)\n\\(x - y = 8\\)",
+      "solution": "Subtracting the second equation from the first: \\(3y = 0\\), so \\(y = 0\\).\nThen \\(x - 0 = 8\\), so \\(x = 8\\). Solution: \\(x = 8,\\ y = 0\\)."
+    },
+    {
+      "ref": "Q10OR",
+      "questionNumber": "10 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Consistency from the Ratios of Coefficients",
+      "difficulty": "EASY",
+      "stem": "On comparing ratios \\(\\dfrac{a_1}{a_2}, \\dfrac{b_1}{b_2}, \\dfrac{c_1}{c_2}\\), find out whether the pair of linear equations \\(2x - 3y = 8\\) and \\(4x - 6y = 9\\) are consistent or inconsistent.",
+      "alternativeTo": "Q10",
+      "solution": "\\(\\dfrac{a_1}{a_2} = \\dfrac{2}{4} = \\dfrac{1}{2}\\), \\(\\dfrac{b_1}{b_2} = \\dfrac{-3}{-6} = \\dfrac{1}{2}\\), \\(\\dfrac{c_1}{c_2} = \\dfrac{8}{9}\\).\n\\(\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\ne \\dfrac{c_1}{c_2}\\), so the lines are parallel and have no solution: the pair is **inconsistent**."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "nth Term of an AP",
+      "difficulty": "EASY",
+      "stem": "Find the \\(10^{\\text{th}}\\) term of the A.P. : 2, 7, 12, .... .",
+      "solution": "\\(a = 2\\), \\(d = 7 - 2 = 5\\).\n\\(a_{10} = a + 9d = 2 + 45 = 47\\)."
+    },
+    {
+      "ref": "Q11OR",
+      "questionNumber": "11 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "nth Term of an AP",
+      "difficulty": "EASY",
+      "stem": "Which term of the A.P. : 21, 18, 15, .... is \\(-81\\)?",
+      "alternativeTo": "Q11",
+      "solution": "\\(a = 21\\), \\(d = -3\\). Let \\(a_n = -81\\): \\(21 + (n - 1)(-3) = -81\\).\n\\((n - 1)(-3) = -102\\), so \\(n - 1 = 34\\) and \\(n = 35\\). The \\(35^{\\text{th}}\\) term is \\(-81\\)."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Basic Proportionality Theorem",
+      "difficulty": "EASY",
+      "stem": "Write the statement of Basic Proportionality Theorem.",
+      "solution": "If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio."
+    },
+    {
+      "ref": "Q12OR",
+      "questionNumber": "12 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Criteria for Similarity of Triangles",
+      "difficulty": "MODERATE",
+      "stem": "In fig. if \\(OA \\cdot OB = OC \\cdot OD\\), show that \\(\\angle A = \\angle C\\) and \\(\\angle B = \\angle D\\).",
+      "figure": {
+        "page": 10,
+        "region": [
+          0.1,
+          0.44,
+          0.43,
+          0.625
+        ]
+      },
+      "alternativeTo": "Q12",
+      "solution": "\\(OA \\cdot OB = OC \\cdot OD\\) gives \\(\\dfrac{OA}{OC} = \\dfrac{OD}{OB}\\).\nIn \\(\\triangle AOD\\) and \\(\\triangle COB\\): \\(\\dfrac{OA}{OC} = \\dfrac{OD}{OB}\\) and \\(\\angle AOD = \\angle COB\\) (vertically opposite angles).\nSo \\(\\triangle AOD \\sim \\triangle COB\\) (SAS similarity), with A corresponding to C and D to B.\nHence \\(\\angle A = \\angle C\\) and \\(\\angle D = \\angle B\\) (corresponding angles of similar triangles)."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Distance Formula",
+      "difficulty": "MODERATE",
+      "stem": "Find a point on the \\(y\\)-axis which is equidistant from the points \\(A(6, 5)\\) and \\(B(-4, 3)\\).",
+      "solution": "Let the point be \\(P(0, y)\\). \\(PA^2 = PB^2\\):\n\\((6 - 0)^2 + (5 - y)^2 = (-4 - 0)^2 + (3 - y)^2\\)\n\\(36 + 25 - 10y + y^2 = 16 + 9 - 6y + y^2\\), so \\(61 - 10y = 25 - 6y\\), \\(4y = 36\\), \\(y = 9\\).\nThe point is \\((0, 9)\\)."
+    },
+    {
+      "ref": "Q13OR",
+      "questionNumber": "13 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Distance Formula",
+      "difficulty": "EASY",
+      "stem": "Find the distance between the points \\((a, b)\\) and \\((-a, -b)\\).",
+      "alternativeTo": "Q13",
+      "solution": "Distance \\(= \\sqrt{(-a - a)^2 + (-b - b)^2} = \\sqrt{4a^2 + 4b^2} = 2\\sqrt{a^2 + b^2}\\)."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Ratios of an Acute Angle",
+      "difficulty": "EASY",
+      "stem": "If \\(\\cos A = \\dfrac{3}{5}\\), find the value of \\(\\sin A\\) and \\(\\tan A\\).",
+      "solution": "\\(\\sin A = \\sqrt{1 - \\cos^2 A} = \\sqrt{1 - \\dfrac{9}{25}} = \\dfrac{4}{5}\\).\n\\(\\tan A = \\dfrac{\\sin A}{\\cos A} = \\dfrac{4/5}{3/5} = \\dfrac{4}{3}\\)."
+    },
+    {
+      "ref": "Q14OR",
+      "questionNumber": "14 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Ratios of Specific Angles",
+      "difficulty": "EASY",
+      "stem": "Find the value of : \\(\\dfrac{2\\tan 30^\\circ}{1 - \\tan^2 30^\\circ}\\)",
+      "alternativeTo": "Q14",
+      "solution": "\\(\\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}}\\).\n\\(\\dfrac{2 \\times \\frac{1}{\\sqrt{3}}}{1 - \\frac{1}{3}} = \\dfrac{\\frac{2}{\\sqrt{3}}}{\\frac{2}{3}} = \\dfrac{3}{\\sqrt{3}} = \\sqrt{3}\\)."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Areas Related to Circles",
+      "subtopic": "Area of a Sector",
+      "difficulty": "EASY",
+      "stem": "In a circle of radius 14 cm, an arc subtends an angle of \\(45^\\circ\\) at the centre. Find the area of the sector formed by the arc. (\\(\\pi = \\dfrac{22}{7}\\) or 3.14)",
+      "solution": "Area of sector \\(= \\dfrac{\\theta}{360} \\times \\pi r^2 = \\dfrac{45}{360} \\times \\dfrac{22}{7} \\times 14 \\times 14 = \\dfrac{1}{8} \\times 616 = 77\\ \\text{cm}^2\\)."
+    },
+    {
+      "ref": "Q15OR",
+      "questionNumber": "15 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Areas Related to Circles",
+      "subtopic": "Area of a Sector",
+      "difficulty": "EASY",
+      "stem": "Find the length of the arc of a circle with radius 7 cm and of angle is \\(60^\\circ\\). (\\(\\pi = \\dfrac{22}{7}\\))",
+      "alternativeTo": "Q15",
+      "solution": "Length of arc \\(= \\dfrac{\\theta}{360} \\times 2\\pi r = \\dfrac{60}{360} \\times 2 \\times \\dfrac{22}{7} \\times 7 = \\dfrac{44}{6} = \\dfrac{22}{3} \\approx 7.33\\ \\text{cm}\\)."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Sure, Impossible and Complementary Events",
+      "difficulty": "EASY",
+      "stem": "Two players A and B play a tennis match. It is known that the probability of A winning the match is 0.63. What is the probability of B winning the match?",
+      "solution": "One of the two players wins, so the events are complementary.\n\\(P(\\text{B wins}) = 1 - 0.63 = 0.37\\)."
+    },
+    {
+      "ref": "Q16OR",
+      "questionNumber": "16 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Probability with Cards, Dice and Coins",
+      "difficulty": "EASY",
+      "stem": "A die thrown once. Find the probability of getting a prime number.",
+      "alternativeTo": "Q16",
+      "solution": "Outcomes: 1, 2, 3, 4, 5, 6. Prime numbers: 2, 3, 5 (3 outcomes).\n\\(P(\\text{prime}) = \\dfrac{3}{6} = \\dfrac{1}{2}\\)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Probability from a Collection of Objects",
+      "difficulty": "EASY",
+      "stem": "A bag contains 3 red and 5 black balls. A ball is drawn at random from the bag. What is the probability that the ball drawn is\n(i) red?\n(ii) not red?",
+      "solution": "Total balls \\(= 3 + 5 = 8\\).\n(i) \\(P(\\text{red}) = \\dfrac{3}{8}\\).\n(ii) \\(P(\\text{not red}) = 1 - \\dfrac{3}{8} = \\dfrac{5}{8}\\)."
+    },
+    {
+      "ref": "Q17OR",
+      "questionNumber": "17 (OR)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Probability with Cards, Dice and Coins",
+      "difficulty": "EASY",
+      "stem": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting a red face card.",
+      "alternativeTo": "Q17",
+      "solution": "Face cards are the king, queen and jack of each suit. The red suits (hearts and diamonds) have \\(2 \\times 3 = 6\\) face cards.\n\\(P(\\text{red face card}) = \\dfrac{6}{52} = \\dfrac{3}{26}\\)."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Solving a Quadratic Equation by Factorisation",
+      "difficulty": "EASY",
+      "stem": "Find the roots of the equation \\(2x^2 - 5x + 3 = 0\\) by factorisation.",
+      "solution": "\\(2x^2 - 5x + 3 = 2x^2 - 2x - 3x + 3 = 2x(x - 1) - 3(x - 1) = (2x - 3)(x - 1)\\).\n\\((2x - 3)(x - 1) = 0\\) gives \\(x = \\dfrac{3}{2}\\) or \\(x = 1\\)."
+    },
+    {
+      "ref": "Q18OR",
+      "questionNumber": "18 (OR)",
+      "section": "",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Solving a Quadratic Equation by Factorisation",
+      "difficulty": "MODERATE",
+      "stem": "Find two consecutive positive integers, sum of whose squares is 365.",
+      "alternativeTo": "Q18",
+      "solution": "Let the integers be \\(x\\) and \\(x + 1\\). Then \\(x^2 + (x + 1)^2 = 365\\).\n\\(2x^2 + 2x + 1 = 365\\), so \\(x^2 + x - 182 = 0\\), that is \\((x + 14)(x - 13) = 0\\).\n\\(x\\) is positive, so \\(x = 13\\). The integers are 13 and 14 (check: \\(169 + 196 = 365\\))."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Circles",
+      "subtopic": "Number of Tangents from an External Point",
+      "difficulty": "MODERATE",
+      "stem": "Prove that the lengths of tangents drawn from an external point to a circle are equal.",
+      "solution": "**Given:** a circle with centre O, an external point P, and tangents PQ and PR touching the circle at Q and R.\n**To prove:** \\(PQ = PR\\).\n**Construction:** join OP, OQ and OR.\n**Proof:** \\(\\angle OQP = \\angle ORP = 90^\\circ\\) (a tangent is perpendicular to the radius at the point of contact).\nIn right triangles OQP and ORP: \\(OQ = OR\\) (radii) and OP is common.\nSo \\(\\triangle OQP \\cong \\triangle ORP\\) (RHS congruence), and hence \\(PQ = PR\\) (CPCT)."
+    },
+    {
+      "ref": "Q19OR",
+      "questionNumber": "19 (OR)",
+      "section": "",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Circles",
+      "subtopic": "Tangent to a Circle",
+      "difficulty": "MODERATE",
+      "stem": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+      "alternativeTo": "Q19",
+      "solution": "Let O be the centre and AB the chord of the larger circle touching the smaller circle at P. Then \\(OP \\perp AB\\) (radius at the point of contact), so P is the mid-point of AB.\nIn right triangle OPA: \\(AP = \\sqrt{OA^2 - OP^2} = \\sqrt{25 - 9} = 4\\ \\text{cm}\\).\nLength of the chord \\(AB = 2 \\times 4 = 8\\ \\text{cm}\\)."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Surface Areas and Volumes",
+      "subtopic": "Surface Area of a Combination of Solids",
+      "difficulty": "EASY",
+      "stem": "2 cubes each of volume \\(64\\ \\text{cm}^3\\) are joined end to end. Find the surface area of the resulting cuboid.",
+      "solution": "Side of each cube \\(= \\sqrt[3]{64} = 4\\ \\text{cm}\\).\nThe cuboid has length \\(l = 8\\ \\text{cm}\\), breadth \\(b = 4\\ \\text{cm}\\) and height \\(h = 4\\ \\text{cm}\\).\nSurface area \\(= 2(lb + bh + hl) = 2(32 + 16 + 32) = 160\\ \\text{cm}^2\\)."
+    },
+    {
+      "ref": "Q20OR",
+      "questionNumber": "20 (OR)",
+      "section": "",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Surface Areas and Volumes",
+      "subtopic": "Volume of a Combination of Solids",
+      "difficulty": "MODERATE",
+      "stem": "A juice seller was serving his customers using glasses as shown in fig. The inner diameter of the cylindrical glass was 5 cm, but the bottom of the glass had a hemispherical raised portion which reduced the capacity of the glass. If the height of a glass was 10 cm, find the apparent capacity of the glass and its actual capacity. (Use \\(\\pi = 3.14\\))",
+      "figure": {
+        "page": 13,
+        "region": [
+          0.12,
+          0.7895,
+          0.26,
+          0.9
+        ]
+      },
+      "alternativeTo": "Q20",
+      "solution": "Radius \\(r = 2.5\\ \\text{cm}\\), height \\(h = 10\\ \\text{cm}\\).\nApparent capacity \\(= \\pi r^2 h = 3.14 \\times 2.5 \\times 2.5 \\times 10 = 196.25\\ \\text{cm}^3\\).\nVolume of the hemispherical raised portion \\(= \\dfrac{2}{3}\\pi r^3 = \\dfrac{2}{3} \\times 3.14 \\times 15.625 \\approx 32.71\\ \\text{cm}^3\\).\nActual capacity \\(= 196.25 - 32.71 = 163.54\\ \\text{cm}^3\\)."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Elimination Method",
+      "difficulty": "MODERATE",
+      "stem": "A fraction becomes \\(\\dfrac{9}{11}\\), if 2 added to both the numerator and the denominator. If 3 is added to both the numerator and the denominator it becomes \\(\\dfrac{5}{6}\\). Find the fraction.",
+      "solution": "Let the fraction be \\(\\dfrac{x}{y}\\).\n\\(\\dfrac{x + 2}{y + 2} = \\dfrac{9}{11}\\) gives \\(11x + 22 = 9y + 18\\), that is \\(11x - 9y = -4\\). ... (1)\n\\(\\dfrac{x + 3}{y + 3} = \\dfrac{5}{6}\\) gives \\(6x + 18 = 5y + 15\\), that is \\(6x - 5y = -3\\). ... (2)\n(1) \\(\\times 5\\): \\(55x - 45y = -20\\); (2) \\(\\times 9\\): \\(54x - 45y = -27\\). Subtracting: \\(x = 7\\).\nFrom (2): \\(42 - 5y = -3\\), so \\(y = 9\\). The fraction is \\(\\dfrac{7}{9}\\)."
+    },
+    {
+      "ref": "Q21OR",
+      "questionNumber": "21 (OR)",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Elimination Method",
+      "difficulty": "EASY",
+      "stem": "Solve the following pair of linear equations by elimination method :\n\\(x + y = 5\\)\n\\(2x - 3y = 4\\)",
+      "alternativeTo": "Q21",
+      "solution": "Multiply the first equation by 3: \\(3x + 3y = 15\\).\nAdd it to the second: \\(5x = 19\\), so \\(x = \\dfrac{19}{5}\\).\nThen \\(y = 5 - \\dfrac{19}{5} = \\dfrac{6}{5}\\). Solution: \\(x = \\dfrac{19}{5},\\ y = \\dfrac{6}{5}\\)."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Some Applications of Trigonometry",
+      "subtopic": "Angle of Elevation Problems",
+      "difficulty": "MODERATE",
+      "stem": "A statue, 2 m tall, stands on the top of a pedestal. From a point on the ground, the angle of elevation of the top of the statue is \\(60^\\circ\\) and from the same point the angle of elevation of the top of the pedestal is \\(45^\\circ\\). Find the height of the pedestal. (Use \\(\\sqrt{3} = 1.732\\))",
+      "solution": "Let the height of the pedestal be \\(h\\) m and the distance of the point from its foot be \\(d\\) m.\n\\(\\tan 45^\\circ = \\dfrac{h}{d}\\), so \\(d = h\\).\n\\(\\tan 60^\\circ = \\dfrac{h + 2}{d}\\), so \\(\\sqrt{3}h = h + 2\\) and \\(h = \\dfrac{2}{\\sqrt{3} - 1} = \\dfrac{2(\\sqrt{3} + 1)}{2} = \\sqrt{3} + 1\\).\n\\(h = 1.732 + 1 = 2.732\\) m."
+    },
+    {
+      "ref": "Q22OR",
+      "questionNumber": "22 (OR)",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Some Applications of Trigonometry",
+      "subtopic": "Angle of Elevation Problems",
+      "difficulty": "MODERATE",
+      "stem": "The angle of elevation of the top of a building from the foot of the tower is \\(30^\\circ\\) and the angle of elevation of the top of the tower from the foot of the building is \\(60^\\circ\\). If the tower is 45 m high, find the height of the building.",
+      "alternativeTo": "Q22",
+      "solution": "Let the distance between the foot of the tower and the foot of the building be \\(d\\) m and the height of the building be \\(h\\) m.\nFrom the foot of the building: \\(\\tan 60^\\circ = \\dfrac{45}{d}\\), so \\(d = \\dfrac{45}{\\sqrt{3}} = 15\\sqrt{3}\\) m.\nFrom the foot of the tower: \\(\\tan 30^\\circ = \\dfrac{h}{d}\\), so \\(h = \\dfrac{15\\sqrt{3}}{\\sqrt{3}} = 15\\) m.\nThe building is 15 m high."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Statistics",
+      "subtopic": "Mode of Grouped Data",
+      "difficulty": "MODERATE",
+      "stem": "A survey conducted on 21 households in a locality by a group of students resulted in the following frequency table for the number of family members in a household :\n\n| Family size | 1 - 3 | 3 - 5 | 5 - 7 | 7 - 9 | 9 - 11 |\n|---|---|---|---|---|---|\n| Number of families | 7 | 8 | 3 | 2 | 1 |\n\nFind the mode of this data.",
+      "solution": "The highest frequency is 8, so the modal class is 3 - 5.\n\\(l = 3\\), \\(h = 2\\), \\(f_1 = 8\\), \\(f_0 = 7\\), \\(f_2 = 3\\).\nMode \\(= l + \\left(\\dfrac{f_1 - f_0}{2f_1 - f_0 - f_2}\\right) \\times h = 3 + \\dfrac{8 - 7}{16 - 7 - 3} \\times 2 = 3 + \\dfrac{2}{6} \\approx 3.286\\)."
+    },
+    {
+      "ref": "Q23OR",
+      "questionNumber": "23 (OR)",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Statistics",
+      "subtopic": "Mean of Grouped Data",
+      "difficulty": "MODERATE",
+      "stem": "The following table gives the literacy rate (in percentage) of 34 cities. Find the mean literacy rate by assumed mean method.\n\n| Literacy rate (in %) | 45 - 55 | 55 - 65 | 65 - 75 | 75 - 85 | 85 - 95 |\n|---|---|---|---|---|---|\n| Number of cities | 3 | 10 | 11 | 8 | 2 |",
+      "alternativeTo": "Q23",
+      "solution": "Class marks \\(x_i\\): 50, 60, 70, 80, 90. Take the assumed mean \\(a = 70\\); \\(d_i = x_i - 70\\): \\(-20, -10, 0, 10, 20\\).\n\\(f_i d_i\\): \\(-60, -100, 0, 80, 40\\), so \\(\\sum f_i d_i = -40\\) and \\(\\sum f_i = 34\\).\nMean \\(= a + \\dfrac{\\sum f_i d_i}{\\sum f_i} = 70 - \\dfrac{40}{34} \\approx 70 - 1.18 = 68.82\\%\\)."
+    }
+  ]
+}

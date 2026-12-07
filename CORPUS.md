@@ -160,6 +160,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The paper prints no sections: Q1-Q5 are objective parts (MCQ, fill in, true/false, match, one word), each a row (`Q1i`, printed "1(i)"); Q6 onward each offer an OR (`Q6OR`, `alternativeTo`). (2) MPBSE prints a new paper code each year, so a paper id is `<year>-<code>-<set>`; 2023 and 2024 codes carry a letter (U618, I0768), and the slug must be lowercased whole. (3) 2023 Physics, Chemistry and Biology print seven MCQs, not six (`mcq` in `PAPERS`). (4) Misprints are kept as printed with a **Note:** opening the solution (2025 Maths Q4(vii), 2025 Biology Q2(ii)).
 
+## MP Board Class 10 (`mp-10`, PUBLIC 2026-12-07)
+
+**Source.** MPBSE's High School papers hosted by selfstudys.com, one set per paper, 2023-2026: Mathematics, Science and Social Science (the whole paper, under CBSE 10's single Social Science subject, plus an MP chapter, Madhya Pradesh in the Freedom Struggle). 2024 are photos of the booklet, the rest flat scans. Each question prints Hindi and English; English only (owner). Runbook: `scripts/mpbse-10/README.md`.
+
+**Outcome.** 726 rows PUBLIC, 12 papers on /question-papers (74 MCQ, 652 written; 4 paper items reuse a row an earlier paper already holds), 10 figures. No key is published, so every answer is ours; three pen ticks were settled against. No grace. 2024 Social Q5(iv) "Who was the Bhai Bhonsle?" names no one any source knows: a Note, no answer (NEEDS_OWNER).
+
+**Traps.** (1) 2023 Science has 22 questions, not 23: Q1-Q4 objective with 8, 7, 8 and 7 parts, ORs from Q5 (`MCQ_COUNT`). (2) A match question is ONE row worth all its parts. (3) The 2024 photos carry the printed serial watermark: a figure crop sets `ink` (a grey level) and crop.py whitens everything lighter, which the watermark gate then passes. (4) No outline-map page in the scans: Q23 is answered in words.
+
 ## Rajasthan Board Class 10 (`rajasthan-10`, PUBLIC 2026-12-07)
 
 **Source.** BSER's Secondary papers hosted by selfstudys.com, one paper per subject, 2023-2026: Mathematics (S-09), Science (S-07) and Social Science (S-08, the whole paper, under CBSE 10's single Social Science subject). 2023, 2025 and 2026 are scans of the print; 2024 is the board's own typeset pages. Each question prints Hindi then English; English only (owner). Runbook: `scripts/rbse-10/README.md`.
