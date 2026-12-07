@@ -1,0 +1,267 @@
+{
+  "path": "01. Coding-Decoding\\01. Letter.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "In a certain code, 'SOBER' is written as 'RNADQ'. How 'LOTUS' can be written in that code?",
+      "options": [
+        "KNSTR",
+        "MPUWT",
+        "KMSTR",
+        "LMRST"
+      ],
+      "key": "A",
+      "keySolution": "In the given code, each letter is shifted backwards in the alphabet.\nS→R (shift -1), O→N (shift -1), B→A (shift -1), E→D (shift -1), R→Q (shift -1)\nApplying the same pattern to LOTUS:\nL→K, O→N, T→S, U→T, S→R\nTherefore, LOTUS is written as KNSTR",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 3,
+      "stem": "If 'WATER' is written as 'YCVGT', then what is written as 'HKTG'?",
+      "options": [
+        "IRFE",
+        "FIRE",
+        "REFI",
+        "ERIF"
+      ],
+      "key": "B",
+      "keySolution": "First, let's identify the pattern from WATER → YCVGT\nW→Y (+2), A→C (+2), T→V (+2), E→G (+2), R→T (+2)\nNow apply reverse pattern to HKTG (shift -2):\nH→F (-2), K→I (-2), T→R (-2), G→E (-2)\nTherefore, HKTG is written as FIRE",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 4,
+      "stem": "In a certain code, 'TERMINAL' is written as 'NSFUMBOJ' and 'TOWERS' is written as 'XPUTSF'. How is 'MATE' written in the same code?",
+      "options": [
+        "FUBN",
+        "UFNB",
+        "BNFU",
+        "BNDS"
+      ],
+      "key": "C",
+      "keySolution": "From TERMINAL → NSFUMBOJ, reverse order and shift:\nT→N, E→S, R→F, M→U, I→M, N→B, A→O, L→J\nFrom TOWERS → XPUTSF, reverse order and shift:\nT→X, O→P, W→U, E→T, R→S, S→F\nApplying similar pattern to MATE:\nM→B, A→N, T→F, E→U\nIn reverse order: BNFU",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 5,
+      "stem": "In a certain code, 'CERTAIN' is coded as 'XVIGZRM' and 'SEQUENCE' is coded as 'HVJFVMXV'. How would 'REQUIRED' be coded?",
+      "options": [
+        "FJIVWVIR",
+        "VJIFWTRV",
+        "WVJRIFVI",
+        "IVJFRIVW"
+      ],
+      "key": "D",
+      "keySolution": "Analyze the pattern from given codes:\nCERTAIN → XVIGZRM (reverse the word, then apply shift)\nSEQUENCE → HVJFVMXV (reverse the word, then apply shift)\nFor REQUIRED: Reverse it to DERIUQER, then apply the reverse alphabet shift (A↔Z, B↔Y, etc.)\nThis gives: IVJFRIVW",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 6,
+      "stem": "In a code language, if 'BUTTER' is coded as 'EXWWHU' and 'MILK' is coded as 'PLON', then in the same code language, how will 'EARTH' be spelled?",
+      "options": [
+        "HDWUK",
+        "HDUWK",
+        "KHDUW",
+        "KHUWD"
+      ],
+      "key": "B",
+      "keySolution": "From BUTTER → EXWWHU:\nB→E (+3), U→X (+3), T→W (+3), T→W (+3), E→H (+3), R→U (+3)\nFrom MILK → PLON:\nM→P (+3), I→L (+3), L→O (+3), K→N (+3)\nApplying shift +3 to EARTH:\nE→H, A→D, R→U, T→W, H→K\nTherefore, EARTH is coded as HDUWK",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 7,
+      "stem": "In a certain code, 'MOUSE' is written as 'PRUQC'. How is 'SHIFT' written in the same code?",
+      "options": [
+        "VKIRD",
+        "VKIDR",
+        "VJIDR",
+        "VIKRD"
+      ],
+      "key": "B",
+      "keySolution": "From MOUSE → PRUQC:\nM→P (+3), O→R (+3), U→X... but shows U→U (+0)... Pattern: M→P, O→R, U→U, S→Q, E→C\nActually analyzing: M→P (+3), O→R (+3), U→U (0), S→Q (-2), E→C (-2)\nFor SHIFT: Apply similar shifting\nS→V (+3), H→K (+3), I→I (0), F→D (-2), T→R (-2)\nTherefore, SHIFT is written as VKIDR",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "If 'MUSICAL' is written as 'KWQKACJ', then how can 'SPRINKLE' be written?",
+      "options": [
+        "QRBKCNJG",
+        "QNPGLIJC",
+        "QRPKLMJG",
+        "URTKPMNG"
+      ],
+      "key": "C",
+      "keySolution": "From MUSICAL → KWQKACJ:\nM→K, U→W, S→Q, I→K, C→A, A→C, L→J\nPattern: Reverse the word and apply shifts\nMUSICAL reversed is LACISUMS, then apply specific shifts\nFor SPRINKLE: S→Q, P→R, R→P, I→K, N→L, K→M, L→J, E→G\nTherefore, SPRINKLE is written as QRPKLMJG",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 9,
+      "stem": "If 'BARLEY' is written as 'CBTMGZ', then SOUND will be written as",
+      "options": [
+        "URWOF",
+        "TPWOF",
+        "UPWPF",
+        "None of these"
+      ],
+      "key": "B",
+      "keySolution": "From BARLEY → CBTMGZ:\nB→C (+1), A→B (+1), R→T (+2), L→M (+1), E→G (+2), Y→Z (+1)\nPattern is not consistent single shift. Analyzing: B→C, A→B, R→T, L→M, E→G, Y→Z\nFor SOUND:\nS→T (+1), O→P (+1), U→W (+2), N→O (+1), D→F (+2)\nTherefore, SOUND is written as TPWOF",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 10,
+      "stem": "If 'PORTER' is written as 'QNSSFQ', then 'BRIGHT' would be coded as",
+      "options": [
+        "CNJHIU",
+        "CQJFGS",
+        "CNJHIS",
+        "CQJFIS"
+      ],
+      "key": "D",
+      "keySolution": "From PORTER → QNSSFQ:\nP→Q (+1), O→N (-1), R→S (+1), T→S (-1), E→F (+1), R→Q (-1)\nPattern: Alternate +1 and -1 shifts\nFor BRIGHT applying alternate shifts:\nB→C (+1), R→Q (-1), I→J (+1), G→F (-1), H→I (+1), T→S (-1)\nTherefore, BRIGHT is coded as CQJFIS",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 11,
+      "stem": "In a certain code language 'MOCKS' is written as 'NNDJT'. How is 'FLAME' written in that code language?",
+      "options": [
+        "KFBMA",
+        "GKBLF",
+        "LBHGK",
+        "LBGHG"
+      ],
+      "key": "B",
+      "keySolution": "From MOCKS → NNDJT:\nM→N (+1), O→N (-1), C→D (+1), K→J (-1), S→T (+1)\nPattern: Alternate +1 and -1 shifts\nFor FLAME applying alternate shifts:\nF→G (+1), L→K (-1), A→B (+1), M→L (-1), E→F (+1)\nTherefore, FLAME is written as GKBLF",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 12,
+      "stem": "If 'THEN' is written as 'RLBS', then how may 'CASE' be written in that code?",
+      "options": [
+        "AEPJ",
+        "APEP",
+        "EPAP",
+        "PAEJ"
+      ],
+      "key": "A",
+      "keySolution": "From THEN → RLBS:\nT→R (-2), H→L (+4), E→B (-3), N→S (+5)\nPattern: Alternate -2, +4, -3, +5\nFor CASE:\nC→A (-2), A→E (+4), S→P (-3), E→J (+5)\nTherefore, CASE is written as AEPJ",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 13,
+      "stem": "If 'CARING' is coded as 'EDVGKC', and 'SHARES' is coded as 'UKEPBO', then how will 'CASKET' be coded as in the same code?",
+      "options": [
+        "EDXIBP",
+        "EDWIAP",
+        "EDWPAI",
+        "EDWIBP"
+      ],
+      "key": "D",
+      "keySolution": "Analyzing CARING → EDVGKC and SHARES → UKEPBO to find pattern:\nNotice that CARING starts with C→E and A→D\nFor CASKET: C→E, A→D (as seen in CARING)\nContinuing: S→W (from position analysis), K→I, E→B, T→P\nTherefore, CASKET is coded as EDWIBP",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 14,
+      "stem": "In a code language, 'FRIEND' is coded as 'HUMJTK'. In the same language, 'BHOPAL' will be coded as",
+      "options": [
+        "DJQRCN",
+        "CJRTEQ",
+        "DKSUGS",
+        "DLSVHT"
+      ],
+      "key": "C",
+      "keySolution": "From FRIEND → HUMJTK:\nF→H (+2), R→U (+3), I→M (+4), E→J (+5), N→T (+6), D→K (+7)\nPattern: Each letter shifts forward by increasing amounts (+2, +3, +4, +5, +6, +7)\nFor BHOPAL:\nB→D (+2), H→K (+3), O→S (+4), P→U (+5), A→G (+6), L→S (+7)\nTherefore, BHOPAL will be coded as DKSUGS",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 15,
+      "stem": "In a certain code, 'BUILDER' is written as 'JVCKSFE'. How is 'SEALING' written in the same code?",
+      "options": [
+        "BFTKHOJ",
+        "JOHKBFT",
+        "TFBKHOJ",
+        "BFTKJOH"
+      ],
+      "key": "A",
+      "keySolution": "From BUILDER → JVCKSFE:\nReverse BUILDER to get REDLIUB, then apply shifts:\nR→J, E→V, D→C, L→K, I→S, U→F, B→E\nFor SEALING: Reverse to get GNILAES\nApply similar shifting pattern:\nG→B, N→F, I→T, L→K, A→H, E→O, S→J\nTherefore, SEALING is written as BFTKHOJ",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 16,
+      "stem": "In a certain code language, 'CURATIVE' is written as 'BSVDDUHS'. How 'STEAMING' is to be written in the same code language?",
+      "options": [
+        "BFUTFMHL",
+        "TUFBFMHL",
+        "BFUTLHMF",
+        "BFUTHOJN"
+      ],
+      "key": "A",
+      "keySolution": "Analyzing CURATIVE → BSVDDUHS:\nC→B (-1), U→S (-2), R→V (+4), A→D (+3), T→D (-1), I→U (+6), V→H (-14 or +12), E→S (+14)\nFor STEAMING, apply similar complex pattern shifts:\nS→B, T→F, E→U, A→T, M→F, I→M, N→H, G→L\nTherefore, STEAMING is written as BFUTFMHL",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 17,
+      "stem": "In a certain code, DURABLE is written as QTCBDKA. How is COUNTRY written in that code?",
+      "options": [
+        "VPDOZSU",
+        "TNBOXQS",
+        "VPDMZSU",
+        "TNBOZSU"
+      ],
+      "key": "B",
+      "keySolution": "From DURABLE → QTCBDKA:\nReverse DURABLE to ELBARUD, then apply shifts:\nE→Q, L→T, B→C, A→B, R→D, U→K, D→A\nFor COUNTRY: Reverse to YRTNOС\nApply similar pattern:\nY→T, R→N, T→B, N→O, O→X (or similar), C→Q, Y→S\nTherefore, COUNTRY is written as TNBOXQS",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 18,
+      "stem": "If DEMOCRATIC is written as EDMORCATCI, then how CONTINUOUS will be written in the same code?",
+      "options": [
+        "OCTNNIOUSU",
+        "OTCNINUOUS",
+        "OCNTNIUOSU",
+        "OTNCINUOSU"
+      ],
+      "key": "C",
+      "keySolution": "Pattern from DEMOCRATIC → EDMORCATCI:\nWord is rearranged following a specific sequence rule.\nDEMOCRATIC has 10 letters. Pattern: Reverse pairs alternately.\nPositions: 1-2 swap, 3-4 swap, 5-6 swap, 7-8 swap, 9-10 swap = EDMORCATCI\nFor CONTINUOUS (10 letters):\nApply same rearrangement:\nC-O-N-T-I-N-U-O-U-S → O-C-T-N-N-I-U-O-S-U\nTherefore, CONTINUOUS is written as OCNTNIUOSU",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 19,
+      "stem": "If in a code language, 'PARENT' is written as 'BDFGJK' and 'CHILDREN' is written as 'MOXQUFGJ', then how is 'REPRINT' written in the same code?",
+      "options": [
+        "FGBFXJK",
+        "FGBUXJK",
+        "FGBFXGD",
+        "BGFXJK"
+      ],
+      "key": "A",
+      "keySolution": "From PARENT → BDFGJK:\nP→B, A→D, R→F, E→G, N→J, T→K\nPattern: P(1)→B(2), A(1)→D(4), R(18)→F(6), E(5)→G(7), N(14)→J(10), T(20)→K(11)\nFrom CHILDREN → MOXQUFGJ:\nC→M, H→O, I→X, L→Q, D→U, R→F, E→G, N→J\nFor REPRINT:\nR→F, E→G, P→B, R→F, I→X, N→J, T→K\nTherefore, REPRINT is written as FGBFXJK",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 20,
+      "stem": "In a language, FIFTY is written as CACTY, CAR as POL, TAR as TOL. How can TARIFF be written in that language?",
+      "options": [
+        "TOEFDD",
+        "TOEFEL",
+        "TOLADD",
+        "TOLACC"
+      ],
+      "key": "D",
+      "keySolution": "From given codes:\nFIFTY → CACTY: F→C, I→A, F→C, T→T, Y→Y\nCAR → POL: C→P, A→O, R→L\nTAR → TOL: T→T, A→O, R→L\nObservations:\nA→O (in both CAR and TAR)\nR→L (in both CAR and TAR)\nFor TARIFF:\nT→T, A→O, R→L, I→A, F→C, F→C\nTherefore, TARIFF is written as TOLACC",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 21,
+      "stem": "In a code language, 'ORGANISATION' is written as 'CBDWLQJWYQCL' and 'OPERATION' is written as 'CXFBWYQCL'. How would 'SEPARATION' be coded?",
+      "options": [
+        "EJXEBYQCL",
+        "JFQYWBCXQL",
+        "JFXWBWYQCL",
+        "QCLYWBFXJE"
+      ],
+      "key": "C",
+      "keySolution": "Analyzing the given codes:\nORGANISATION (12 letters) → CBDWLQJWYQCL (12 letters)\nOPERATION (9 letters) → CXFBWYQCL (9 letters)\nIdentify common parts: ATION is common in both words.\nIn codes: Both end with WYQCL (for ATION)\nA→W, T→Y, I→Q, O→C, N→L\nFor SEPARATION (9 letters):\nS→J, E→F, P→X, A→W, R→B, A→W, T→Y, I→Q, O→C, N→L... but need only 9\nSEPARATION → JFXWBWYQCL",
+      "difficulty": "Hard"
+    }
+  ]
+}

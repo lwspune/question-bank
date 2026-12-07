@@ -1,0 +1,202 @@
+{
+  "path": "01. Coding-Decoding\\03. Other.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "If 'Lily' is called 'Lotus', 'Lotus' is called 'Rose', 'Rose' is called 'Sunflower' and 'Sunflower' is called 'Marigold', then which will be the national flower of India?",
+      "options": [
+        "Lily",
+        "Lotus",
+        "Rose",
+        "Marigold"
+      ],
+      "key": "C",
+      "keySolution": "Given substitution code:\nLily → Lotus\nLotus → Rose\nRose → Sunflower\nSunflower → Marigold\nThe actual national flower of India is Lotus.\nIn the code: Lotus is called Rose.\nTherefore, the answer is Rose (C)",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 3,
+      "stem": "If 'Road' is called 'Car', 'Car' is called 'Train', 'Train' is called 'School', 'School' is called 'House', 'House' is called 'Office', then where do children go to study?",
+      "options": [
+        "House",
+        "Train",
+        "School",
+        "Office"
+      ],
+      "key": "A",
+      "keySolution": "Given substitution code:\nRoad → Car\nCar → Train\nTrain → School\nSchool → House\nHouse → Office\nChildren actually go to School to study.\nIn the code: School is called House.\nTherefore, the answer is House (A)",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 4,
+      "stem": "If the animals which can walk are called 'swimmers', animals who crawl are called 'flying', those living in water are called 'snakes' and those which fly in the sky are called 'hunters', then what will a lizard be called?",
+      "options": [
+        "Swimmers",
+        "Snakes",
+        "Flying",
+        "Hunters"
+      ],
+      "key": "C",
+      "keySolution": "Classification in code language:\nWalking animals → Swimmers\nCrawling animals → Flying\nWater-living animals → Snakes\nSky-flying animals → Hunters\nA lizard crawls on the ground.\nAccording to the code, crawling animals are called 'flying'.\nTherefore, a lizard will be called 'Flying' (C)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 5,
+      "stem": "If 'Bucket' is known as 'Tub', 'Tub' is known as 'Glass', 'Glass' is known as 'Saucer', 'Saucer' is known as 'Spoon', then which utensil will be used for drinking water?",
+      "options": [
+        "Tub",
+        "Saucer",
+        "Glass",
+        "Spoon"
+      ],
+      "key": "B",
+      "keySolution": "Given substitution code:\nBucket → Tub\nTub → Glass\nGlass → Saucer\nSaucer → Spoon\nWe actually use a Glass to drink water.\nIn the code: Glass is known as Saucer.\nTherefore, the answer is Saucer (B)",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 6,
+      "stem": "If 'Orange' is called 'Butter', 'Butter' is called 'Soap', 'Soap' is called 'Ink', 'Ink' is called 'Honey' and 'Honey' is called 'Orange', then which of the following will be used for washing clothes?",
+      "options": [
+        "Honey",
+        "Butter",
+        "Orange",
+        "Ink"
+      ],
+      "key": "D",
+      "keySolution": "Given substitution code:\nOrange → Butter\nButter → Soap\nSoap → Ink\nInk → Honey\nHoney → Orange\nWe use Soap to wash clothes.\nIn the code: Soap is called Ink.\nTherefore, the answer is Ink (D)",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 7,
+      "stem": "If 'Bear' is coded as 'Fish', 'Fish' as 'Crow', 'Crow' as 'Dog', 'Dog' as 'Elephant' and 'Elephant' as 'Ass', then who cannot remain alive in other place than water?",
+      "options": [
+        "Fish",
+        "Elephant",
+        "Dog",
+        "Crow"
+      ],
+      "key": "D",
+      "keySolution": "Given substitution code:\nBear → Fish\nFish → Crow\nCrow → Dog\nDog → Elephant\nElephant → Ass\nFish cannot remain alive in places other than water (aquatic animal).\nIn the code: Fish is called Crow.\nTherefore, the answer is Crow (D)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "In a certain code, '\\(975\\)' means 'throw away garbage', '\\(528\\)' means 'give away smoking' and '\\(213\\)' means 'smoking is harmful'. Which digit in that code means 'smoking'?",
+      "options": [
+        "5",
+        "8",
+        "2",
+        "3"
+      ],
+      "key": "C",
+      "keySolution": "Given message codes:\n975 → throw away garbage\n528 → give away smoking\n213 → smoking is harmful\nIdentify common words and digits:\n'away' appears in 975 and 528 → digit 5 is common and not in 213\n'smoking' appears in 528 and 213 → digit 2 is common to both\nFrom 528 (give away smoking): 5=give/away, 2=smoking, 8=remaining word\nFrom 213 (smoking is harmful): 2=smoking, 1=is, 3=harmful\nTherefore, '2' means 'smoking'",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 9,
+      "stem": "In a certain code language, 'job requires expertise' is written as 'la nu si'. 'expertise in area' is written as 'li bo la' and 'requires area inspection' is written as 'si dm bo'. How is 'inspection' written in that code language? (All the given codes are two letter codes only)",
+      "options": [
+        "si",
+        "Either 'nu' or 'si'",
+        "Either 'bo' or 'si'",
+        "dm"
+      ],
+      "key": "D",
+      "keySolution": "Message codes:\nla nu si → job requires expertise\nli bo la → expertise in area\nsi dm bo → requires area inspection\nCommon words and their codes:\n'expertise' in 1st and 2nd: la appears in both\n'requires' in 1st and 3rd: si appears in both\n'area' in 2nd and 3rd: bo appears in both\nMappings: expertise→la, requires→si, area→bo, job→nu, in→li, inspection→dm\nTherefore, 'inspection' is written as 'dm'",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 10,
+      "stem": "In a certain code language, 'give your book' is coded as 'sk dg ap' and 'book my tickets' is coded as 'dg le nb'. What is the code for 'give' in the given code language?",
+      "options": [
+        "dg",
+        "nb",
+        "Either 'ap' or 'sk'",
+        "Either 'dg' or 'nb'"
+      ],
+      "key": "C",
+      "keySolution": "Message codes:\nsk dg ap → give your book\ndg le nb → book my tickets\nCommon word: 'book' appears in both\nIn 1st code: book is one of {sk, dg, ap}\nIn 2nd code: book is one of {dg, le, nb}\nCommon code: dg appears in both\nTherefore, book→dg\nIn 1st code (sk dg ap → give your book):\ndg→book, so {sk, ap} → {give, your}\n'give' is either 'sk' or 'ap'.\nTherefore, code for 'give' is either 'ap' or 'sk'",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 11,
+      "stem": "In a certain code 'ter ner ger' denotes 'you can determine', 'fer ler ter kar' denotes 'can she help me' and 'mer der ger' denotes 'how are you'. Which word denotes 'determine' in that code?",
+      "options": [
+        "ger",
+        "ter",
+        "fer",
+        "ner"
+      ],
+      "key": "D",
+      "keySolution": "Message codes:\nter ner ger → you can determine\nfer ler ter kar → can she help me\nmer der ger → how are you\nCommon words:\n'you' in 1st and 3rd: {ter, ner, ger} ∩ {mer, der, ger} = {ger}\nSo, you→ger\n'can' in 1st and 2nd: {ter, ner, ger} ∩ {fer, ler, ter, kar} = {ter}\nSo, can→ter\nIn 1st code (ter ner ger → you can determine):\nter→can, ger→you, so ner→determine\nTherefore, 'determine' denotes 'ner'",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 12,
+      "stem": "In a certain code language 'ROUTE' is written as 'UPTWH' and 'LOWER' is written as 'ORVHU'. How will 'PRINT' be written in this code language?",
+      "options": [
+        "TVMRX",
+        "SVGPV",
+        "SUHQW",
+        "STIQV"
+      ],
+      "key": "C",
+      "keySolution": "ROUTE → UPTWH\nR→U (+3), O→P (+1), U→T (-1), T→W (+3), E→H (+3)\nPattern: shifts vary (+3, +1, -1, +3, +3)\nLOWER → ORVHU\nL→O (+3), O→R (+3), W→V (-1), E→H (+3), R→U (+3)\nPattern: (+3, +3, -1, +3, +3)\nFor PRINT applying similar pattern:\nP→S (+3), R→U (+3), I→H (-1), N→Q (+3), T→W (+3)\nTherefore, PRINT is written as SUHQW",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 13,
+      "stem": "If in a certain code, TWENTY is written as \\(863985\\) and ELEVEN is written as \\(323039\\), how is TWELVE written in that code?",
+      "options": [
+        "863203",
+        "863584",
+        "863903",
+        "863063"
+      ],
+      "key": "A",
+      "keySolution": "TWENTY → 863985\nT→8, W→6, E→3, N→9, T→8, Y→5\nNote: T appears twice and maps to 8 both times\nELEVEN → 323039\nE→3, L→2, E→3, V→0, E→3, N→9\nMappings confirmed: T→8, W→6, E→3, N→9, Y→5, L→2, V→0\nFor TWELVE:\nT→8, W→6, E→3, L→2, V→0, E→3\nTherefore, TWELVE is written as 863203",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 14,
+      "stem": "When coded OPTRRE reads as PORTER. In the same way, what does the following read as? EROPTER",
+      "options": [
+        "ROPE",
+        "PROPER",
+        "PORT",
+        "REPORT"
+      ],
+      "key": "D",
+      "keySolution": "Pattern from OPTRRE → PORTER:\nRearranging the letters: OPTRRE rearranged to PORTER\nPosition analysis: O-P-T-R-R-E (original) → P-O-R-T-E-R (decoded)\nThe pattern shows: Rearrange letters in a specific sequence\nFor EROPTER (assuming question means EROPTER):\nActually, the question states EROPTRR (7 letters for 6-letter word)\nLet me reconsider: Question format suggests looking for 6-letter word from given letters\nEROPTR (6 letters) rearranged:\nR-E-P-O-R-T → REPORT (rearrangement of letters)\nTherefore, answer is REPORT",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 15,
+      "stem": "In a certain code FORGET is written as DPPHCU. How would DOCTOR be written in that code?",
+      "options": [
+        "BPAUPS",
+        "BPAUMS",
+        "EMDRPP",
+        "EMDRPD"
+      ],
+      "key": "B",
+      "keySolution": "FORGET → DPPHCU\nF→D (-2), O→P (+1), R→P (-2), G→H (+1), E→C (-2), T→U (+6)\nPattern: Alternating -2 and +1 shifts (mostly), with exception at end\nActually: F→D (-2), O→P (+1), R→P (-2), G→H (+1), E→C (-2), T→U (+6)\nLet me recalculate: F(6)→D(4), O(15)→P(16), R(18)→P(16), G(7)→H(8), E(5)→C(3), T(20)→U(21)\nPattern: -2, +1, -2, +1, -2, +1\nFor DOCTOR (applying -2, +1, -2, +1, -2, +1):\nD(4)→B(2), O(15)→P(16), C(3)→A(1), T(20)→U(21), O(15)→M(13), R(18)→S(19)\nTherefore, DOCTOR is written as BPAUMS",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 16,
+      "stem": "If Rat is called Dog, Dog is called Mongoose, Mongoose is called Lion, Lion is called Snake and Snake is called Elephant, which is reared as a pet?",
+      "options": [
+        "Rat",
+        "Dog",
+        "Mongoose",
+        "Lion"
+      ],
+      "key": "C",
+      "keySolution": "Given substitution code:\nRat → Dog\nDog → Mongoose\nMongoose → Lion\nLion → Snake\nSnake → Elephant\nDog is reared as a pet (actual fact).\nIn the code: Dog is called Mongoose.\nTherefore, the answer is Mongoose (C)",
+      "difficulty": "Easy"
+    }
+  ]
+}

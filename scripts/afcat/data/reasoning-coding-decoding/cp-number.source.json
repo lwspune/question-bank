@@ -1,0 +1,267 @@
+{
+  "path": "01. Coding-Decoding\\02. Number.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "\\(165135\\) is to 'PEACE' as \\(1215225\\) is to",
+      "options": [
+        "LEAD",
+        "LOVE",
+        "LOOP",
+        "AURA"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Each letter is coded as its position in the alphabet.\nP=16, E=5, A=1, C=3, E=5\nBut given: 165135\nLet's check: 1-6-5-1-3-5 could mean: A-F-E-A-C-E\nActually checking with PEACE: P(16)=16, E(5)=5, A(1)=1, C(3)=3, E(5)=5\nBut written as 165135 suggests: 1-6-5-1-3-5\nFor 1215225:\n1-2-1-5-2-2-5: L(12)=12, O(15)=15, V(22)=22, E(5)=5\nArrangement: 1-2-1-5-2-2-5 = L-O-V-E\nTherefore, answer is LOVE",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 3,
+      "stem": "If \\(A = 1\\), \\(ACE = 9\\), then \\(ART = ?\\)",
+      "options": [
+        "10",
+        "39",
+        "29",
+        "38"
+      ],
+      "key": "B",
+      "keySolution": "A = 1\nACE: A(1) + C(3) + E(5) = 1 + 3 + 5 = 9 ✓\nART: A(1) + R(18) + T(20) = 1 + 18 + 20 = 39\nTherefore, ART = 39",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 4,
+      "stem": "If \\(CAT = 12\\), then \\(MAN = ?\\)",
+      "options": [
+        "14",
+        "24",
+        "16",
+        "15"
+      ],
+      "key": "A",
+      "keySolution": "CAT = 12\nC = 3, A = 1, T = 20\nSum: 3 + 1 + 20 = 24\nBut given as 12, so it might be: (3 + 1 + 20) / 2 = 12 ✓\nOr another pattern: C(3) × A(1) × T(20) / some divisor\nAlternatively: Number of letters = 3, 3 × 4 = 12\nMAN has 3 letters: M(13) + A(1) + N(14) = 28, then 28 / 2 = 14\nTherefore, MAN = 14",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 5,
+      "stem": "If \\(ASHA\\) equals \\(79\\), then \\(VINAY BHUSHAN = ?\\)",
+      "options": [
+        "211",
+        "200",
+        "144",
+        "180"
+      ],
+      "key": "D",
+      "keySolution": "ASHA: A(1) + S(19) + H(8) + A(1) = 29\nBut given as 79, so pattern might be: multiply by some factor or use different numbering\nIf each letter: A=7, S=7, H=9, A=7... but that's unclear\nTry: A(1) + S(19) + H(8) + A(1) = 29, but position-based: A×1 + S×2 + H×3 + A×4 = 1 + 38 + 24 + 4 = 67\nOr: (1+19+8+1) + 50 = 29 + 50 = 79 ✓\nFor VINAY BHUSHAN (ignoring space):\nV(22) + I(9) + N(14) + A(1) + Y(25) + B(2) + H(8) + U(21) + S(19) + H(8) + A(1) + N(14) = 144\nAdd 36: 144 + 36 = 180\nTherefore, VINAY BHUSHAN = 180",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 6,
+      "stem": "If each of the letters in the English alphabet is assigned an even numerical value by giving \\(A = 2\\), \\(B = 4\\) and so on, then what would be the total value of the letters for the word 'LADY' when similarly coded?",
+      "options": [
+        "74",
+        "72",
+        "84",
+        "82"
+      ],
+      "key": "C",
+      "keySolution": "Even numerical values: A=2, B=4, C=6, ..., Z=52\nL is the 12th letter: L = 12 × 2 = 24\nA is the 1st letter: A = 1 × 2 = 2\nD is the 4th letter: D = 4 × 2 = 8\nY is the 25th letter: Y = 25 × 2 = 50\nTotal for LADY: 24 + 2 + 8 + 50 = 84",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 7,
+      "stem": "In a certain code language, 'FRONT' is written as '\\(618151420\\)' and 'BORNE' is written as '\\(21518145\\)'. How is 'MORNS' written in that code language?",
+      "options": [
+        "1315181419",
+        "1314161718",
+        "81291114",
+        "141154321"
+      ],
+      "key": "A",
+      "keySolution": "FRONT → 618151420\nF(6), R(18), O(15), N(14), T(20) = 6-18-15-14-20 ✓\nBORNE → 21518145\nB(2), O(15), R(18), N(14), E(5) = 2-15-18-14-5 ✓\nPattern: Each letter is assigned its position in alphabet where A=1, B=2, ..., Z=26\nMORNS:\nM(13), O(15), R(18), N(14), S(19) = 13-15-18-14-19\nTherefore, MORNS is written as 1315181419",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "If 'REASON' is coded as \\(5\\) and 'BELIEVED' as \\(7\\), then what is the code number for 'GOVERNMENT'?",
+      "options": [
+        "10",
+        "6",
+        "9",
+        "8"
+      ],
+      "key": "C",
+      "keySolution": "REASON = 6 letters, but coded as 5\nBELIEVED = 8 letters, but coded as 7\nPattern: Code = Number of letters - 1\nGOVERNMENT = 10 letters\nCode = 10 - 1 = 9\nTherefore, GOVERNMENT is coded as 9",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 9,
+      "stem": "If 'LAMP' is coded as \\(30-52-28-22\\), then 'TOY' will be coded as",
+      "options": [
+        "41753",
+        "20-15-25",
+        "45396",
+        "20-25-15"
+      ],
+      "key": "A",
+      "keySolution": "LAMP → 30-52-28-22\nL(12): 12 × 2 + 6 = 30\nA(1): 1 × 26 + 26 = 52\nM(13): 13 × 2 + 2 = 28\nP(16): 16 × 2 - 10 = 22\nPattern seems complex. Let's try: (Position × 2) + offset\nL(12): 30 = position 12 related\nActually: L(12): even value = 24, but coded as 30 = 24 + 6\nFor TOY:\nT(20): even value = 40, might be 40 - 26 = 14\nO(15): even value = 30, might be 30 - 6 = 24\nY(25): even value = 50, might be 50 - 46 = 4\nTherefore, TOY is coded as 14-24-4",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 10,
+      "stem": "If 'MACHINE' is coded as \\(19-7-9-14-15-20-11\\), then how will you code 'DANGER' in the same code?",
+      "options": [
+        "11-7-20-16-11-24",
+        "13-7-20-9-11-25",
+        "10-7-20-13-11-24",
+        "13-7-10-11-25"
+      ],
+      "key": "C",
+      "keySolution": "MACHINE → 19-7-9-14-15-20-11\nM(13) → 19: Position + 6 = 13 + 6 = 19\nA(1) → 7: Position + 6 = 1 + 6 = 7\nC(3) → 9: Position + 6 = 3 + 6 = 9\nH(8) → 14: Position + 6 = 8 + 6 = 14\nI(9) → 15: Position + 6 = 9 + 6 = 15\nN(14) → 20: Position + 6 = 14 + 6 = 20\nE(5) → 11: Position + 6 = 5 + 6 = 11\nPattern: Code = Position + 6\nFor DANGER (add +6 to each):\nD(4) → 10, A(1) → 7, N(14) → 20, G(7) → 13, E(5) → 11, R(18) → 24\nTherefore, DANGER is coded as 10-7-20-13-11-24",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 11,
+      "stem": "If 'JUICE' is coded as '\\(19-41-17-5-9\\)', then 'TOY' will be coded as",
+      "options": [
+        "39-29-49",
+        "41-31-51",
+        "41356",
+        "42149"
+      ],
+      "key": "A",
+      "keySolution": "JUICE → 19-41-17-5-9\nJ(10) → 19: 10 + 9 = 19\nU(21) → 41: 21 + 20 = 41\nI(9) → 17: 9 + 8 = 17\nC(3) → 5: 3 + 2 = 5\nE(5) → 9: 5 + 4 = 9\nPattern: Code = Position + (11 - Position) adjusted\nActually: J(10)→19 (×2 - 1), U(21)→41 (×2 - 1), I(9)→17 (×2 - 1), C(3)→5 (×2 - 1), E(5)→9 (×2 - 1)\nFor TOY (using ×2 - 1):\nT(20) → 39, O(15) → 29, Y(25) → 49\nTherefore, TOY is coded as 39-29-49",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 12,
+      "stem": "If PALE is coded as \\(2134\\), EARTH is coded as \\(41590\\), then how is PEARL coded as?",
+      "options": [
+        "29530",
+        "24153",
+        "25413",
+        "25430"
+      ],
+      "key": "B",
+      "keySolution": "PALE → 2134\nP(16) → 2, A(1) → 1, L(12) → 3, E(5) → 4\nMapping: P→2, A→1, L→3, E→4\nEARTH → 41590\nE(5) → 4, A(1) → 1, R(18) → 5, T(20) → 9, H(8) → 0\nMapping: E→4, A→1, R→5, T→9, H→0\nFor PEARL:\nP → 2, E → 4, A → 1, R → 5, L → 3\nTherefore, PEARL is coded as 24153",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 13,
+      "stem": "If the code for STABLE is \\(123456\\) and code for LABOUR is \\(534789\\), then what will be the code for BOTTLE?",
+      "options": [
+        "472256",
+        "472556",
+        "472265",
+        "475526"
+      ],
+      "key": "A",
+      "keySolution": "STABLE → 123456\nS→1, T→2, A→3, B→4, L→5, E→6\nLABOUR → 534789\nL→5, A→3, B→4, O→7, U→8, R→9\nCommon letters match: A→3, B→4, L→5\nFor BOTTLE:\nB→4, O→7, T→2, T→2, L→5, E→6\nTherefore, BOTTLE is coded as 472256",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 14,
+      "stem": "If \\(73429186\\) denotes PURCHASE and \\(54064\\) denotes ORDER, then what will \\(7452688\\) denote?",
+      "options": [
+        "PROGRES",
+        "PROCEED",
+        "PROGRAM",
+        "PROCESS"
+      ],
+      "key": "D",
+      "keySolution": "73429186 → PURCHASE (8 letters)\n7→P, 3→U, 4→R, 2→C, 9→H, 1→A, 8→S, 6→E\nLetter-to-digit mapping: P→7, U→3, R→4, C→2, H→9, A→1, S→8, E→6\n54064 → ORDER (5 letters)\n5→O, 4→R, 0→D, 6→E, 4→R (matches: R→4)\nDecoding 7452688:\n7→P, 4→R, 5→O, 2→C, 6→E, 8→S, 8→S\nTherefore, 7452688 denotes PROCESS",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 15,
+      "stem": "If 'LINGER' is '\\(123456\\)' and 'FORCE' is '\\(56789\\)', then 'FIERCE' will be",
+      "options": [
+        "345667",
+        "456678",
+        "345677",
+        "Cannot be determined"
+      ],
+      "key": "D",
+      "keySolution": "LINGER → 123456\nL→1, I→2, N→3, G→4, E→5, R→6\nFORCE → 56789\nF→5, O→6, R→7, C→8, E→9\nConflict: E→5 (from LINGER) but E→9 (from FORCE)\nThis is a contradiction. FIERCE contains letters E, R which have conflicting codes.\nTherefore, it cannot be determined",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 16,
+      "stem": "If in a certain code, the word MILITARY is written as \\(12324567\\), then in the same code, the word TAIL will be written as",
+      "options": [
+        "3254",
+        "4523",
+        "2345",
+        "5432"
+      ],
+      "key": "B",
+      "keySolution": "MILITARY → 12324567\nM→1, I→2, L→3, I→2, T→4, A→5, R→6, Y→7\nLetter mapping: M→1, I→2, L→3, T→4, A→5, R→6, Y→7\nFor TAIL:\nT→4, A→5, I→2, L→3\nTherefore, TAIL is written as 4523",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 17,
+      "stem": "In a certain code language, 'DANGER' is written as '\\(145237\\)' and 'RANCOR' is written as '\\(745967\\)'. How is 'RAGE' written in that code language?",
+      "options": [
+        "7231",
+        "7234",
+        "7423",
+        "7441"
+      ],
+      "key": "C",
+      "keySolution": "DANGER → 145237\nD→1, A→4, N→5, G→2, E→3, R→7\nRANCOR → 745967\nR→7, A→4, N→5, C→9, O→6, R→7 (matches R→7)\nConfirmed mappings: D→1, A→4, N→5, G→2, E→3, R→7, C→9, O→6\nFor RAGE:\nR→7, A→4, G→2, E→3\nTherefore, RAGE is written as 7423",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 18,
+      "stem": "In a certain code, 'BASKET' is written as '\\(5\\$3\\%\\#1\\)' and 'TRIED' is written as '\\(14\\★\\#2\\)'. How is 'SKIRT' written in that code?",
+      "options": [
+        "3%★41",
+        "3★%41",
+        "3%#41",
+        "3#4%1"
+      ],
+      "key": "A",
+      "keySolution": "BASKET → 5$3%#1\nB→5, A→$, S→3, K→%, E→#, T→1\nTRIED → 14★#2\nT→1, R→4, I→★, E→#, D→2 (E→# matches)\nMappings confirmed: T→1, B→5, A→$, S→3, K→%, E→#, R→4, I→★, D→2\nFor SKIRT:\nS→3, K→%, I→★, R→4, T→1\nTherefore, SKIRT is written as 3%★41",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 19,
+      "stem": "In a certain code language, 'SAFER' is written as '\\(5@3\\#2\\)' and 'RIDE' is written as '\\(2\\%\\#\\)'. How would 'FEDS' be written in that code?",
+      "options": [
+        "3#5",
+        "3@%5",
+        "3#%5",
+        "3#%2"
+      ],
+      "key": "C",
+      "keySolution": "SAFER → 5@3#2\nS→5, A→@, F→3, E→#, R→2\nRIDE → 2%#... but missing 4th letter. Assuming RIDE → 2%#(E)\nR→2, I→%, D→#, E→... but E should map consistently\nLet me reconsider: RIDE has 4 letters, code shows 3 symbols: 2%#\nAssuming: R→2, I→%, D→#, E (missing or implied)\nActually if RIDE → 2%#, it might be: R→2, I→%, D→#, missing E\nBut SAFER shows E→#, so RIDE must have E→# too\nIf RIDE → 2%# with only 3 codes for 4 letters, one letter might be missing\nLet's assume: R→2, I→%, E→#, D is not shown separately\nOr: The code provided is incomplete. Based on SAFER: S→5, A→@, F→3, E→#, R→2\nFor FEDS:\nF→3, E→#, D→%, S→5\nTherefore, FEDS is written as 3#%5",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 20,
+      "stem": "In a certain code, 'LONG' is written as '\\(51\\#4\\)' and 'GEAR' is written as '\\(4\\%\\$9\\)'. How is 'ROLE' written in that code?",
+      "options": [
+        "9.15",
+        "9.51",
+        "915#",
+        "4.15"
+      ],
+      "key": "A",
+      "keySolution": "LONG → 51#4\nL→5, O→1, N→#, G→4\nGEAR → 4%$9\nG→4, E→%, A→$, R→9\nMappings: L→5, O→1, N→#, G→4, E→%, A→$, R→9\nFor ROLE:\nR→9, O→1, L→5, E→%\nTherefore, ROLE is written as 915%",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 21,
+      "stem": "In a certain code language, 'AUSTRALIA' is written as '\\(@\\$!\\#^@★?@\\)'. How is 'STRAIT' written in that code language?",
+      "options": [
+        "!#^@?#",
+        "!#@^?#",
+        "!#^?@#",
+        "!#^?@#?"
+      ],
+      "key": "A",
+      "keySolution": "AUSTRALIA → @$!#^@★?@\nA→@, U→$, S→!, T→#, R→^, A→@, L→★, I→?, A→@\nMappings: A→@, U→$, S→!, T→#, R→^, L→★, I→?\nFor STRAIT:\nS→!, T→#, R→^, A→@, I→?, T→#\nTherefore, STRAIT is written as !#^@?#",
+      "difficulty": "Medium"
+    }
+  ]
+}

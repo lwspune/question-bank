@@ -1,0 +1,41 @@
+{
+  "01-3": {
+    "solution": "WATER becomes YCVGT by moving each letter 2 places forward: W+2 = Y, A+2 = C, T+2 = V, E+2 = G, R+2 = T. To decode HKTG, move each letter 2 places back: H-2 = F, K-2 = I, T-2 = R, G-2 = E, giving FIRE."
+  },
+  "01-4": {
+    "solution": "Split the word into halves, write each half backwards, then move every letter 1 place forward. TERMINAL: TERM reversed is MRET, +1 gives NSFU; INAL reversed is LANI, +1 gives MBOJ. TOWERS: TOW gives WOT, +1 XPU; ERS gives SRE, +1 TSF. MATE: MA gives AM, +1 BN; TE gives ET, +1 FU. So MATE is BNFU."
+  },
+  "01-5": {
+    "solution": "Each letter is replaced by its opposite letter (A and Z, B and Y, and so on; the two add up to 27). CERTAIN: C-X, E-V, R-I, T-G, A-Z, I-R, N-M. REQUIRED: R-I, E-V, Q-J, U-F, I-R, R-I, E-V, D-W, giving IVJFRIVW."
+  },
+  "01-7": {
+    "solution": "MOUSE to PRUQC uses the shifts +3, +3, 0, -2, -2: M+3 = P, O+3 = R, U stays U, S-2 = Q, E-2 = C. SHIFT: S+3 = V, H+3 = K, I stays I, F-2 = D, T-2 = R, giving VKIDR."
+  },
+  "01-8": {
+    "solution": "The shifts alternate -2 and +2: M-2 = K, U+2 = W, S-2 = Q, I+2 = K, C-2 = A, A+2 = C, L-2 = J. SPRINKLE: S-2 = Q, P+2 = R, R-2 = P, I+2 = K, N-2 = L, K+2 = M, L-2 = J, E+2 = G, giving QRPKLMJG."
+  },
+  "01-9": {
+    "solution": "The shifts are +1, +1, +2, +1, +2, +1: B+1 = C, A+1 = B, R+2 = T, L+1 = M, E+2 = G, Y+1 = Z. SOUND takes the first five: S+1 = T, O+1 = P, U+2 = W, N+1 = O, D+2 = F, giving TPWOF."
+  },
+  "01-13": {
+    "solution": "The shifts are +2, +3, +4, -2, -3, -4. CARING: C+2 = E, A+3 = D, R+4 = V, I-2 = G, N-3 = K, G-4 = C; SHARES follows the same shifts to UKEPBO. CASKET: C+2 = E, A+3 = D, S+4 = W, K-2 = I, E-3 = B, T-4 = P, giving EDWIBP."
+  },
+  "01-15": {
+    "solution": "Split BUILDER as BUI, L, DER. Write each three-letter end backwards and move its letters 1 forward: BUI to IUB to JVC; DER to RED to SFE. The middle letter moves 1 back: L to K. So BUILDER is JVCKSFE. SEALING: SEA to AES to BFT, L to K, ING to GNI to HOJ, giving BFTKHOJ."
+  },
+  "01-16": {
+    "solution": "Split the word into halves and write each half backwards; then the first half moves 1 forward and the second 1 back. CURATIVE: CURA to ARUC, +1 gives BSVD; TIVE to EVIT, -1 gives DUHS. STEAMING: STEA to AETS, +1 gives BFUT; MING to GNIM, -1 gives FMHL. So STEAMING is BFUTFMHL."
+  },
+  "01-17": {
+    "solution": "Split DURABLE as DUR, A, BLE. Write each three-letter end backwards and move its letters 1 back: DUR to RUD to QTC; BLE to ELB to DKA. The middle letter moves 1 forward: A to B. So DURABLE is QTCBDKA. COUNTRY: COU to UOC to TNB, N to O, TRY to YRT to XQS, giving TNBOXQS."
+  },
+  "01-18": {
+    "solution": "The letters are taken in pairs: the 1st pair is swapped, the 2nd kept, the 3rd swapped, and so on. DEMOCRATIC: DE to ED, MO kept, CR to RC, AT kept, IC to CI, giving EDMORCATCI. CONTINUOUS: CO to OC, NT kept, IN to NI, UO kept, US to SU, giving OCNTNIUOSU."
+  },
+  "01-19": {
+    "solution": "Each letter has its own code. From PARENT: P = B, A = D, R = F, E = G, N = J, T = K. From CHILDREN: I = X (and R, E, N agree with PARENT). REPRINT: R = F, E = G, P = B, R = F, I = X, N = J, T = K, giving FGBFXJK."
+  },
+  "01-21": {
+    "solution": "Each letter has its own code. From ORGANISATION and OPERATION: O = C, R = B, A = W, N = L, I = Q, S = J, T = Y, P = X, E = F. SEPARATION: S = J, E = F, P = X, A = W, R = B, A = W, T = Y, I = Q, O = C, N = L, giving JFXWBWYQCL."
+  }
+}
