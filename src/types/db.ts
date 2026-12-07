@@ -1472,6 +1472,7 @@ export type Database = {
           question_id: string
           surface: string
           user_id: string
+          via: string
         }
         ComputedFields: never
         Insert: {
@@ -1481,6 +1482,7 @@ export type Database = {
           question_id: string
           surface: string
           user_id: string
+          via?: string
         }
         Update: {
           counts?: boolean
@@ -1489,6 +1491,7 @@ export type Database = {
           question_id?: string
           surface?: string
           user_id?: string
+          via?: string
         }
         Relationships: []
       }

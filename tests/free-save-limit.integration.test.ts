@@ -96,10 +96,10 @@ describe.skipIf(!HAS_ENV)("free save limit + my_premium_limits (migration 0134)"
       .eq("visibility", "PUBLIC")
       .eq("exams.pass_scope", "mocks")
       .order("created_at", { ascending: true })
-      .limit(4);
+      .limit(5);
     expect(qErr).toBeNull();
     questionIds = (qs ?? []).map((q) => q.id as string);
-    expect(questionIds).toHaveLength(4);
+    expect(questionIds).toHaveLength(5);
 
     const { data: freeExam, error: freeErr } = await admin
       .from("exams")
@@ -407,7 +407,21 @@ describe.skipIf(!HAS_ENV)("free save limit + my_premium_limits (migration 0134)"
       };
       // At the limit is not past it.
       expect((await overruns()).some((r) => r.user_id === ids.reveal)).toBe(false);
-      // An answer recorded past the limit by code that never asked (an old tab).
+      // An answer the browser opened when it could not ask (its claim failed, so the
+      // page let this one through on purpose) arrives by the practice beacon. It
+      // still counts toward the day (0228's trigger), but is no overrun (0333).
+      const { error: beaconErr } = await admin.from("user_activity").insert({
+        user_id: ids.reveal,
+        kind: "question_practiced",
+        ref_id: questionIds[4],
+        ref_kind: "question",
+        metadata: { surface: "bank", chose: "A", correct: true },
+      });
+      expect(beaconErr).toBeNull();
+      const beaconRow = (await rowsFor("reveal")).find((r) => r.question_id === questionIds[4]);
+      expect(beaconRow?.counts).toBe(true);
+      expect((await overruns()).some((r) => r.user_id === ids.reveal)).toBe(false);
+      // A claimed answer past the limit: claim_reveal itself let one through.
       const { error } = await admin
         .from("daily_reveals")
         .insert({ user_id: ids.reveal, ist_day: today(), question_id: randomUUID(), surface: "bank", counts: true });

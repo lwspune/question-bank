@@ -909,8 +909,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // Mathematics IIA and IIB, Botany and Zoology (scripts/ts-12/). Every
     // question is written and no key is published, so every answer is ours.
     // English only (owner, 2026-12-06). NOT boardExam, for the isc-12 reason:
-    // no textbook-structured corpus.
-    mixedFormats: true,
+    // no textbook-structured corpus. Not mixedFormats: one format (all
+    // written), so /browse's format filter would offer nothing to choose.
     // No mocks: no MCQs at all.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     stateBoard: { textbook: null }, // own books: past questions by chapter on /board
