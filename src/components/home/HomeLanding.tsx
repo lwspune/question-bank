@@ -131,7 +131,7 @@ const EXAM_META: Record<
   },
   afcat: {
     Icon: Target,
-    blurb: "AFCAT Numerical Ability, chapter by chapter: past questions, practice and notes.",
+    blurb: "AFCAT Numerical Ability and Reasoning, chapter by chapter: past questions, practice and notes.",
   },
   spi: {
     Icon: School,
