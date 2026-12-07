@@ -24,6 +24,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { addReprints, type AssembledGroup } from "@/lib/homework/reprints";
+import { PLAN_INTRO_MAX, planIntro } from "@/lib/homework/intro";
 import { compareSittings } from "@/lib/homework/sittings";
 
 type Slot = { id: string; rows: string[]; year: string; chapter: string; also?: string[] };
@@ -163,7 +164,16 @@ function main() {
     questions: slots.map((s) => ({ id: s.id, sitting: s.year, ...(s.rows.length > 1 ? { rows: s.rows } : {}) })),
     groups,
   };
+  // The page shows the summary's first sentence (lib/homework/intro.ts); a long
+  // exam or subject name pushed three MPSC Reasoning plans past it (2026-12-08).
+  // The exam and subject names must match the database, so the fix is to the
+  // written summary itself (they dropped "Prelims"); tests/short-intros fails until then.
   writeFileSync(out, JSON.stringify(plan, null, 1) + "\n");
+  const intro = planIntro(plan.summary);
+  if (intro.length > PLAN_INTRO_MAX) {
+    console.error(`STOP: the page intro is ${intro.length} characters, over ${PLAN_INTRO_MAX}. Shorten the summary's first sentence in ${out} before build-plan:\n  ${intro}`);
+    process.exit(1);
+  }
   const repeats = groups.filter((g) => (g as { tier: string }).tier === "repeat").length;
   console.log(`${files.length} chapter reviews -> ${slots.length} questions, ${repeats} repeat groups, ${groups.length - repeats} type groups -> ${out}`);
 }

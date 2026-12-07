@@ -9,6 +9,9 @@
  * stays whole, so no row is rewritten. A summary of one sentence is shown as
  * it is. Spec: tests/short-intros.test.ts.
  */
+/** Longest line a plan page shows under its heading (two lines on a phone). */
+export const PLAN_INTRO_MAX = 120;
+
 export function planIntro(summary: string): string {
   const cut = summary.indexOf(". ");
   if (cut < 0) return summary;

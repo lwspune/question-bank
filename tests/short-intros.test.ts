@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { planIntro } from "@/lib/homework/intro";
+import { PLAN_INTRO_MAX, planIntro } from "@/lib/homework/intro";
 import { subjectNotesIntro } from "@/lib/notes/subjectIntro";
 
 const DATA = join(process.cwd(), "scripts", "homework", "data");
@@ -33,7 +33,7 @@ describe("planIntro (/homework/<plan>)", () => {
   it("every plan gets one short sentence: its opening line plus 'most asked first'", () => {
     const bad = summaries
       .map(({ file, summary }) => ({ file, intro: planIntro(summary), first: summary.split(". ")[0] }))
-      .filter(({ intro, first }) => intro !== `${first}, most asked first.` || intro.length > 120);
+      .filter(({ intro, first }) => intro !== `${first}, most asked first.` || intro.length > PLAN_INTRO_MAX);
     expect(bad).toEqual([]);
   });
 
