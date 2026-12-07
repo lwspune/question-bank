@@ -3,8 +3,8 @@
 The Directorate of Government Examinations' Higher Secondary Second Year
 ("+2") papers of March 2023 to March 2026: Physics (9017 / 8317 / 7417 /
 6617), Chemistry (9022 / 8322 / 7422 / 6622), Mathematics (9012 / 8312 / 7412 /
-6612) and the combined Biology paper (9027 / 8327 / 6627, and 2022's 5927 in
-place of 2024's). The fifth of six state boards (owner, 2026-12-04), in the
+6612) and the combined Biology paper (9027 / 8327 / 7427 / 6627, plus 2022's
+5927, which stood in for 2024's until a whole scan was found). The fifth of six state boards (owner, 2026-12-04), in the
 shape of `scripts/rbse-12`, with the printed choice blocks added. 2023 and 2024
 were added on 2026-12-07 (owner: two more years).
 
@@ -18,10 +18,13 @@ were added on 2026-12-07 (owner: two more years).
 - The selfstudys copy of 2025 Mathematics lacks printed page 9 (Q36-Q40); that
   page is read from another scan of the same print (padasalai.info), saved as
   `alt\2025_Mathematics_original_padasalai.pdf`.
-- 2024 Biology (7427): every open copy found (selfstudys and a second host)
-  skips printed page 7, Bio-Zoology Q1-3, so the paper cannot be served whole.
-  2022 Biology (5927, March 2022, selfstudys) stands in for it. Its print has
-  two misspelt options (Dipterocarpaceae, Monascus), corrected in the text.
+- 2024 Biology (7427): the selfstudys copy skips printed page 7 (Bio-Zoology
+  Q1-3), so 2022 Biology (5927, March 2022, selfstudys) stood in for it. Its
+  print has two misspelt options (Dipterocarpaceae, Monascus), corrected in the
+  text. A whole board-print scan of 7427 Set A is on AglaSem Docs
+  (docs.aglasem.com, "TN 12th Question Paper 2024 Biology"; page images at
+  `cdn.aglasem.com/aglasem-doc/<id>/<n>.jpg`, image 1 is AglaSem's cover),
+  added 2026-12-07; 2022 stays, since its rows are already live.
 - **English only** (owner): the English half is transcribed, no translation
   rows. Where the English print is defective the question is read from the
   Tamil, and the solution says so in a **Note:** (2026 Maths Q12).
@@ -68,7 +71,7 @@ A question the board reprints word for word has the same content hash, so
 `commit.ts` leaves the row committed first where it is ("absorbed") and the
 other paper's page links it by hash. Seven did on 2026-12-07: 2022 Biology B9,
 2023 Maths Q7 and Q45b, 2023 Physics Q34b, 2023 Biology Z20b, 2024 Maths Q1
-and Q21.
+and Q21, and 2024 Biology B21a (= 2026 Biology B20a).
 
 ## Figures
 
@@ -102,8 +105,11 @@ npx tsx <worktree>/scripts/question-papers/build.ts --exam=tamil-nadu-12 [--appl
 
 ## Results
 
-16 papers, 744 transcribed rows (264 MCQ, 480 written), 7 figures. 2023 and
-2024 (2026-12-07) added 372 transcribed rows: 365 new in the bank, 7 absorbed.
+17 papers, 790 transcribed rows (280 MCQ, 510 written), 7 figures. 2023 and
+2024 (2026-12-07) added 372 transcribed rows: 365 new in the bank, 7 absorbed;
+2024 Biology (7427) then added 46: 45 new, 1 absorbed. Its Zoology Q19 prints
+"RNA replication" for PCR (in both languages) and is answered for DNA with a
+**Note:**; Zoology Q6 is keyed to the textbook's Henry Bastian, with a note.
 No mocks: 15-20 MCQs a
 paper over about 50 chapters leaves no chapter near a chapter test's floor of
 10.
