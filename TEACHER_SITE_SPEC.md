@@ -60,6 +60,15 @@ grow (an answer-sheet scanner and more) and be split off later.
    domain in Vercel if the fallback is still kept. In the same push: flip
    `TEACHER_SITE_LIVE` (Phase 4) and let the teacher host be indexed (its
    robots.txt and home page metadata).
+   **Done in two branches (2026-12-05/06):** `feat/teacher-launch-infra`
+   (merged: CERT_DOMAINS + token `pyqvault2026c`, the cert job reuses a
+   certificate only if it covers every name, `cert-template.mjs find`;
+   WEB_NAMES + CAA; OUR_DOMAINS; the dns job's alias check) and
+   `feat/teacher-go-live` (held until DNS and sign-in work: the switch on;
+   the teacher host's robots.txt open except `/api/`, `/account`, `/papers`,
+   `/settings`, `/welcome`, `/browse?`; its sitemap lists `/` and `/pricing`;
+   home and pricing indexed, pricing with a canonical; the builder and private
+   pages stay noindex).
 2. **Builder (branch `feat/teacher-builder`, migration 0321).** Done:
    - **Routes:** the teacher host rewrites `/browse`, `/papers`, `/settings`,
      `/pricing` to `/teacher/...` (query kept). `/teacher/browse` is

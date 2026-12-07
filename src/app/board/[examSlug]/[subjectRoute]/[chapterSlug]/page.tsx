@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import Footer from "@/components/Footer";
 import { createSupabaseAnonClient, createTypedAnonClient } from "@/lib/supabase/server";
 import { BOARD_EXAMS, getExamBySlug } from "@/lib/exam/examContext";
-import { boardChapterTitle } from "@/lib/seo/pageTitles";
+import { boardChapterPyqTitle, boardChapterTitle } from "@/lib/seo/pageTitles";
 import {
   resolveBoardChapter,
   getBoardChapter,
@@ -35,6 +35,8 @@ import { HOT_BOARD_CHAPTERS } from "@/lib/seo/prerenderHotPaths";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { loadBoardPyqMarks, type BoardMarks } from "@/lib/board/pyqMarks";
+import { boardShortName, stateChapterSeo } from "@/lib/board/stateBoard";
+import type { ExamEntry } from "@/lib/exam/examContext";
 
 type Params = { examSlug: string; subjectRoute: string; chapterSlug: string };
 
@@ -86,10 +88,76 @@ type Loaded = {
   top: BoardTopPyqs | null;
   /** The chapter's quick-revision sheet (2026-11-03), or null. A code file, not a database read. */
   revision: RevisionSheet | null;
+  /** Set on a state board's page (lib/board/stateBoard.ts): the book is borrowed, or absent. */
+  state?: {
+    /** The textbook board this board follows ("cbse-12"), or null for own books. */
+    textbookSlug: string | null;
+    /** The NCERT chapter is on this page (false: past questions only). */
+    hasTextbook: boolean;
+    /** "Kerala", for labels. */
+    short: string;
+  };
 };
+
+/**
+ * A state board's chapter (2026-12-07): the NCERT chapter of the textbook board
+ * it follows, read by name, with THIS board's past questions where the textbook
+ * board's page has its own. Exists when either half has questions: an NCERT
+ * chapter the board has not asked yet, or a board chapter the book lacks.
+ */
+async function loadStateChapter(exam: ExamEntry, params: Params): Promise<Loaded | null> {
+  const client = createSupabaseAnonClient();
+  const book = exam.stateBoard?.textbook ? getExamBySlug(exam.stateBoard.textbook) : null;
+  const [own, borrowed] = await Promise.all([
+    resolveBoardChapter(client, exam.examName, params.subjectRoute, params.chapterSlug),
+    book ? resolveBoardChapter(client, book.examName, params.subjectRoute, params.chapterSlug) : Promise.resolve(null),
+  ]);
+  const names = borrowed ?? own;
+  if (!names) return null;
+
+  const [chapter, pyqSittings, paperCounts, top] = await Promise.all([
+    borrowed && book
+      ? getBoardChapter(client, {
+          examId: borrowed.examId,
+          chapterId: borrowed.chapterId,
+          examName: book.examName,
+          subjectName: borrowed.subjectName,
+          chapterName: borrowed.chapterName,
+        })
+      : Promise.resolve(null),
+    own ? getBoardChapterPyqs(client, { examId: own.examId, chapterId: own.chapterId }) : Promise.resolve([]),
+    own
+      ? getSubjectPaperCounts(client, { examId: own.examId, subjectId: own.subjectId, examName: exam.examName })
+      : Promise.resolve([]),
+    own
+      ? loadChapterTopPyqs(client, { examId: own.examId, subjectId: own.subjectId, chapterId: own.chapterId }, "board")
+      : Promise.resolve(null),
+  ]);
+  const pyqCount = pyqSittings.reduce((n, s) => n + s.questions.length, 0);
+  if (!chapter && pyqCount === 0) return null;
+
+  return {
+    chapterId: own?.chapterId ?? names.chapterId,
+    examName: exam.examName,
+    displayName: exam.displayName,
+    chapter: chapter ?? {
+      examName: exam.examName,
+      subjectName: names.subjectName,
+      chapterName: names.chapterName,
+      total: 0,
+      groups: [],
+    },
+    pyqSittings,
+    paperCounts,
+    top,
+    revision: null,
+    state: { textbookSlug: book?.slug ?? null, hasTextbook: chapter !== null, short: boardShortName(exam) },
+  };
+}
 
 async function load(params: Params): Promise<Loaded | null> {
   const exam = getExamBySlug(params.examSlug);
+  if (exam?.stateBoard) return loadStateChapter(exam, params);
   if (!exam?.boardExam) return null;
   const client = createSupabaseAnonClient();
   const resolved = await resolveBoardChapter(client, exam.examName, params.subjectRoute, params.chapterSlug);
@@ -144,6 +212,31 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
     subjectName: chapter.subjectName,
   });
   const pyqCount = pyqSittings.reduce((n, s) => n + s.questions.length, 0);
+  if (data.state) {
+    const seo = stateChapterSeo({
+      examSlug: params.examSlug,
+      textbookSlug: data.state.textbookSlug,
+      hasTextbook: data.state.hasTextbook,
+      pyqCount,
+      subjectRoute: params.subjectRoute,
+      chapterSlug: params.chapterSlug,
+    });
+    const asked = `${pyqCount} ${data.displayName} past question${pyqCount === 1 ? "" : "s"} with answers`;
+    return {
+      title: {
+        absolute: (data.state.hasTextbook ? boardChapterTitle : boardChapterPyqTitle)({
+          chapterName: chapter.chapterName,
+          examDisplay: data.displayName,
+          subjectName: chapter.subjectName,
+        }),
+      },
+      description: data.state.hasTextbook
+        ? `${chapter.chapterName}: the NCERT textbook's solved examples and exercises with model answers${pyqCount ? `, and ${asked}` : ""}.`
+        : `${chapter.chapterName}: ${asked}.`,
+      alternates: { canonical: seo.canonical },
+      ...(seo.index ? {} : { robots: { index: false, follow: true } }),
+    };
+  }
   const years = pyqSittings.map((s) => s.year);
   const pyqLine = pyqCount
     ? ` Plus ${pyqCount} solved board past-year questions from ${Math.min(...years)}–${Math.max(...years)}.`
@@ -227,15 +320,28 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
 
         <header className="mb-8">
           <p className="text-xs font-medium uppercase tracking-wide text-brand-accent">
-            {chapter.subjectName} · Textbook solutions
+            {chapter.subjectName} ·{" "}
+            {data.state ? (data.state.hasTextbook ? "NCERT textbook" : "Past questions") : "Textbook solutions"}
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground">{chapter.chapterName}</h1>
+          {data.state ? (
+            <StateChapterIntro
+              displayName={data.displayName}
+              subjectName={chapter.subjectName}
+              short={data.state.short}
+              ncertBoard={data.state.textbookSlug !== null}
+              hasTextbook={data.state.hasTextbook}
+              textbookTotal={chapter.total}
+              pyqCount={pyqCount}
+            />
+          ) : (
           <p className="mt-1.5 text-sm text-muted-foreground">
             {pyqCount > 0
               ? "Every textbook question in book order, plus the board's past questions."
               : "Every textbook question, in the order the book teaches them."}
             <span className="text-muted-foreground/70"> · {chapter.total} questions</span>
           </p>
+          )}
           {notesHref && (
             <Link
               href={notesHref}
@@ -270,6 +376,52 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
         {papersHref && <PaperCheckCard href={papersHref} />}
       </main>
       <Footer />
+    </>
+  );
+}
+
+/**
+ * The line under a state board chapter's title, and the band that says whose
+ * book this is, so a student who came from their own board's hub is not left
+ * wondering why the textbook half matches CBSE's.
+ */
+function StateChapterIntro({
+  displayName,
+  subjectName,
+  short,
+  ncertBoard,
+  hasTextbook,
+  textbookTotal,
+  pyqCount,
+}: {
+  displayName: string;
+  subjectName: string;
+  short: string;
+  ncertBoard: boolean;
+  hasTextbook: boolean;
+  textbookTotal: number;
+  pyqCount: number;
+}) {
+  const asked = `${pyqCount} question${pyqCount === 1 ? "" : "s"} ${short} has asked from this chapter`;
+  return (
+    <>
+      <p className="mt-1.5 text-sm text-muted-foreground">
+        {hasTextbook
+          ? `${textbookTotal} textbook questions with model answers${pyqCount > 0 ? `, and ${asked}` : ""}.`
+          : `The ${asked}, with answers.`}
+      </p>
+      {ncertBoard && (
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-brand-accent/30 bg-brand-accent/5 px-3 py-2 text-sm text-foreground">
+          <span className="mt-px shrink-0 rounded-full bg-brand-accent/10 px-2 py-0.5 text-xs font-semibold text-brand-accent">
+            NCERT
+          </span>
+          <span>
+            {hasTextbook
+              ? `${displayName} uses the NCERT ${subjectName} book, so this is the book's own chapter.`
+              : `This chapter is not in the current NCERT ${subjectName} book, but ${short} still asks it. These are its past questions.`}
+          </span>
+        </p>
+      )}
     </>
   );
 }

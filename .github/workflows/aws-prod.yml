@@ -70,9 +70,18 @@ env:
 jobs:
   prod:
     if: ${{ !inputs.check_only && !inputs.make_cert && !inputs.trust_main && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
-    runs-on: ubuntu-latest
+    # Pinned (2026-12-07): ubuntu-latest became 26.04, a smaller machine whose disk could not hold the build.
+    runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
+      # Room for the build (2026-12-07): ubuntu-latest moved to 26.04 with a 72 GB disk 61 GB full
+      # and no spare /mnt, and the build died ENOSPC while packing. Drop toolchains it never uses.
+      - name: Free disk
+        if: inputs.from_run == ''
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/powershell || true
+          df -h /
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -115,9 +124,20 @@ jobs:
       - name: Extra swap
         if: inputs.from_run == ''
         run: |
+          # Up to 12 GB, never into the last 25 GB the build needs: on 2026-12-07 a runner had no
+          # writable /mnt, the 12 GB file went on the root disk and the job died "No space left on
+          # device" before the build began (two attempts of run 47784590821).
+          df -h / /mnt 2>/dev/null || true
           dir=/mnt; [ -w /mnt ] || dir=/
-          sudo fallocate -l 12G "$dir/extra.swap" && sudo chmod 600 "$dir/extra.swap"
-          sudo mkswap "$dir/extra.swap" >/dev/null && sudo swapon "$dir/extra.swap"
+          avail=$(df -BG --output=avail "$dir" | tail -1 | tr -dc 0-9)
+          size=$(( avail - 25 )); [ "$size" -gt 12 ] && size=12
+          if [ "$size" -ge 2 ]; then
+            sudo fallocate -l "${size}G" "$dir/extra.swap" && sudo chmod 600 "$dir/extra.swap"
+            sudo mkswap "$dir/extra.swap" >/dev/null && sudo swapon "$dir/extra.swap"
+            echo "extra swap: ${size} GB on $dir"
+          else
+            echo "::warning::no room for extra swap ($avail GB free on $dir)"
+          fi
           free -m
 
       # OpenNext AWS runs the Next build itself (buildCommand in open-next.aws.prod.config.ts: npm run

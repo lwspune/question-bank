@@ -8,11 +8,22 @@ import { HUB_BOARD_CHAPTERS } from "@/lib/board/hub";
 export type BoardHubSubject = {
   subjectRoute: string;
   subjectName: string;
-  chapters: { chapterSlug: string; name: string; count: number; href: string }[];
+  chapters: BoardHubChapter[];
+  /** A state board's chapters the NCERT book does not have (lib/board/stateBoard), listed apart. */
+  other?: { heading: string; chapters: BoardHubChapter[] };
   /** This subject's whole past papers (/question-papers), when any are published. */
   papers?: { href: string; count: number };
   /** This subject's daily homework plan (/homework), when one is published. */
   homework?: { href: string; perDay: number };
+};
+
+export type BoardHubChapter = {
+  chapterSlug: string;
+  name: string;
+  count: number;
+  href: string;
+  /** The line under the name; "N questions" when absent. */
+  detail?: string;
 };
 
 /**
@@ -90,7 +101,7 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
                   : "bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
-              {s.subjectName} · {s.chapters.length}
+              {s.subjectName} · {s.chapters.length + (s.other?.chapters.length ?? 0)}
             </button>
           ))}
         </div>
@@ -131,16 +142,7 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
             <ul className="divide-y rounded-lg border bg-card">
               {s.chapters.map((c, j) => (
                 <li key={c.chapterSlug} className={!open && j >= HUB_BOARD_CHAPTERS ? "hidden" : undefined}>
-                  <Link
-                    href={c.href}
-                    className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-[15px] font-medium">{c.name}</span>
-                      <span className="block text-xs text-muted-foreground tabular-nums">{c.count} questions</span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
-                  </Link>
+                  <ChapterLink chapter={c} />
                 </li>
               ))}
               {s.chapters.length > HUB_BOARD_CHAPTERS && (
@@ -157,10 +159,39 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
                 </li>
               )}
             </ul>
+            {s.other && s.other.chapters.length > 0 && (
+              <>
+                <h3 className="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  {s.other.heading}
+                </h3>
+                <ul className="divide-y rounded-lg border bg-card">
+                  {s.other.chapters.map((c) => (
+                    <li key={c.chapterSlug}>
+                      <ChapterLink chapter={c} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         );
       })}
     </section>
+  );
+}
+
+function ChapterLink({ chapter: c }: { chapter: BoardHubChapter }) {
+  return (
+    <Link
+      href={c.href}
+      className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+    >
+      <span className="min-w-0">
+        <span className="block text-[15px] font-medium">{c.name}</span>
+        <span className="block text-xs text-muted-foreground tabular-nums">{c.detail ?? `${c.count} questions`}</span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+    </Link>
   );
 }
 

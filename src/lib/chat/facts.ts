@@ -44,6 +44,9 @@ export type ChatExamFact = {
   tier: "school" | "senior" | "graduate";
   hasMocks: boolean;
   boardExam: boolean;
+  /** A state board on /board (registry `stateBoard`): "ncert" when its chapters
+   *  borrow the NCERT textbook, "own" when they carry past questions only. */
+  stateBoard?: "ncert" | "own";
   practiceOnly: boolean;
   /** Live: does the exam hold PUBLIC past-year questions? Absent when the count
    *  could not be read, and then nothing is claimed either way. */
@@ -76,6 +79,7 @@ export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> |
     tier: e.tier,
     hasMocks: e.hasMocks === true,
     boardExam: e.boardExam === true,
+    ...(e.stateBoard ? { stateBoard: e.stateBoard.textbook ? ("ncert" as const) : ("own" as const) } : {}),
     practiceOnly: e.practiceOnly === true,
     // null = the count could not be read: claim nothing about past-year papers.
     hasPastYearQuestions: pyqBySlug ? (pyqBySlug.get(e.slug) ?? 0) > 0 : undefined,
@@ -132,6 +136,10 @@ export function buildExamFacts(exams: readonly ChatExamFact[], site: ChatSite = 
     .map((e) => {
       const bits = [TIER_PROSE[e.tier]];
       if (e.boardExam) bits.push("a board exam with a textbook reader at /board");
+      if (e.stateBoard === "ncert" && e.slug)
+        bits.push(`follows the NCERT books: each chapter at /board/${e.slug} has the NCERT textbook questions and this board's own past questions`);
+      if (e.stateBoard === "own" && e.slug)
+        bits.push(`has its own textbooks (not NCERT): its past questions by chapter at /board/${e.slug}`);
       if (e.practiceOnly) {
         // CBSE Class 10 keeps the flag (its default view) but has board PYQs.
         if (e.hasPastYearQuestions === true) bits.push("past-year board papers and textbook practice questions");
@@ -415,7 +423,7 @@ function siteText(facts: ChatFacts) {
       : "3a. We do not keep chapter numbers. When a student gives one for an exam you know, search by that chapter's name in that exam's textbook if you are sure of it (CBSE Class 12 Physics chapter 1 is Electric Charges and Fields). If you are not sure, search the subject instead.",
     tests: intl
       ? "4. When they want a test, a mock or a quiz, link their exam's timed mock tests page, given with each exam below."
-      : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. For a whole past paper, point to /mock.`,
+      : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. When they want a whole past paper (a year, a month, a sitting or a set: "HSC 2026 maths paper", "2026 March paper"), call find_paper with the exam they named, the page shows or their profile lists (do not ask to confirm a single one), before asking which subject (it lists what that sitting has), and link the paper it returns, never just /question-papers or /mock.`,
     payBy,
     team: intl ? "/contact" : "/about",
     // 2026-11-27: V called a Practice Pass holder's ₹300 upgrade price a payment outside the site.
@@ -509,6 +517,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   // The tools whose answers V may use (rule 1) and whose pages it may link (rule 2).
   const answerTools = [
     "find_chapters",
+    "find_paper",
     "my_progress",
     "exam_strategy",
     "recent_questions",
@@ -517,6 +526,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   ];
   const linkTools = [
     "find_chapters",
+    "find_paper",
     "exam_strategy",
     ...(facts.planEnabled ? ["plan_week", "my_plan"] : []),
     ...(facts.explainEnabled ? ["explain_concept", "chapter_overview"] : []),

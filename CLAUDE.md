@@ -396,10 +396,14 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
-- **2026-12-07 — The PYQs tab trial runs again as `pyqs-tab-2`; bank answers name their page (no migration).**
+- **2026-12-07 (second) — The PYQs tab trial runs again as `pyqs-tab-2`; bank answers name their page (no migration).**
   - **Why:** run 1 lasted ~50 minutes on 12-05 (7 student taps on the new pages) before the owner stopped it for page problems, all live-fixed 12-06; the same halves are reused (last hex digit, even = /browse).
   - **Decided on tappers:** only ~1 in 4 active students taps the tab, so a gain there is diluted ~4x overall; overall is a "not lower" check. A/A 7.64 vs 7.88 capped; a 2-day window put the halves 34% apart by chance, so nothing is read before day 14.
   - **`page` (browse · pyqs · other) on `question_practiced`, set when the answer is recorded:** the client queue outlives an in-app navigation. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+- **2026-12-07 — State boards on /board: NCERT boards borrow CBSE's NCERT chapters, own-books boards show past questions only (no migration).**
+  - **Registry `stateBoard.textbook` ("cbse-12" / "cbse-10" / null), not `boardExam`:** that flag drives 16 files that assume the exam owns textbook rows. Set per class: 7 NCERT (Kerala, Karnataka, MP, Rajasthan, Bihar, UP 10/12), Tamil Nadu and Telangana own books, measured by chapter-name match.
+  - **The board's own chapter page** (`/board/<state>/...`): the NCERT chapter by name, the state's past questions in CBSE's place.
+  - **Google:** an NCERT chapter page's canonical is the CBSE page; past-questions-only pages index at 15+ questions. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-06 — A fully translated board paper gets a second URL in its other language (migration 0326).**
   - **Why:** the language switch lived on one URL, so Google indexed one language: UP Board's English and MH SSC's Marathi-only view were invisible. Now `<paper>/en` (UP) or `/mr` (MH SSC), hreflang-paired; the existing URL is unchanged.
   - **The database decides** (`board_paper_languages`): every question translated, plus passage and solution wherever the English has one; one answer for page and sitemap. 99 papers on 12-06.

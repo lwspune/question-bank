@@ -87,6 +87,9 @@ function words(s: string): string[] {
   return rawWords(s).map(normalise);
 }
 
+/** A name's words as every V search compares them ("II" is "2", "12th" is "12", "maths" is "math"). find_paper shares it. */
+export const searchWords = words;
+
 /** The search words of a query, with chapter numbers and filler dropped. */
 function queryWordsOf(s: string): string[] {
   const raw = rawWords(s);
@@ -107,6 +110,9 @@ function queryWordsOf(s: string): string[] {
 function hasWord(rowWords: readonly string[], q: string): boolean {
   return rowWords.some((w) => w === q || (q.length >= 3 && w.startsWith(q)));
 }
+
+/** The same word test, for find_paper. */
+export const hasSearchWord = hasWord;
 
 function examWordsOf(row: ChapterSearchRow): string[] {
   return words(`${row.examName} ${row.examSlug}`);

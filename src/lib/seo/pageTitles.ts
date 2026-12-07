@@ -58,6 +58,11 @@ export function boardChapterTitle(p: { chapterName: string; examDisplay: string;
   return chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Textbook Solutions", "Solutions"]);
 }
 
+/** A state board's /board chapter with no textbook part (2026-12-07): past questions only. */
+export function boardChapterPyqTitle(p: { chapterName: string; examDisplay: string; subjectName: string }): string {
+  return chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Past Questions", "PYQs"]);
+}
+
 /** /formula/<exam>/<subject>/<chapter> (2026-10-10): the chapter-wise formula pages. */
 export function formulaChapterTitle(p: { chapterName: string; examDisplay: string; subjectName: string }): string {
   return chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Formulas and Traps", "Formulas"]);

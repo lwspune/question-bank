@@ -20,6 +20,13 @@ import { acquireTestDbLock, testDbLockPath } from "./testdbLock";
 /** Under the 6-minute hook timeout (vitest.config.ts), so a stuck wait fails with this file's own message. */
 const WAIT_MS = 5 * 60_000;
 
+/**
+ * For a test that takes its turn inside an `it` rather than a beforeAll: the default 30 s test
+ * timeout is shorter than another file's whole run, so in a full gate the wait timed out
+ * (answer-check-credits, two pushes on 2026-12-07). Pass this as the `it`'s timeout.
+ */
+export const SETTINGS_TURN_TEST_TIMEOUT_MS = WAIT_MS + 60_000;
+
 function projectRef(): string {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   return url ? new URL(url).hostname.split(".")[0] : "no-project";

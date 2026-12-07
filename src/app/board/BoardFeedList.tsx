@@ -112,6 +112,15 @@ function BoardLink({ card, yours }: { card: BoardIndexCard; yours: boolean }) {
         <GraduationCap className="h-5 w-5" aria-hidden />
       </span>
       <span className="font-medium text-foreground">{card.label}</span>
+      {card.tag && (
+        <span
+          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
+            card.tag === "NCERT book" ? "bg-brand-accent/10 text-brand-accent" : "bg-muted text-muted-foreground"
+          }`}
+        >
+          {card.tag}
+        </span>
+      )}
       {yours && (
         <span className="ml-auto shrink-0 rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-brand-foreground">
           Your class

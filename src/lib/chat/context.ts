@@ -61,6 +61,8 @@ import type { VLesson } from "./lesson";
 import { notesPageOf } from "./notesItem";
 import { languageTool, type VLanguage } from "./language";
 import { feedbackTool } from "./feedbackTool";
+import { findPaperTool, type PaperEntry } from "./paperSearch";
+import { listPaperEntries } from "./paperSearchServer";
 
 /** Profile slugs as the exam names V's facts use; a retired or unknown slug is dropped. */
 export function profileExamNames(slugs: readonly string[]): string[] {
@@ -103,6 +105,8 @@ export async function loadVContext(
   anon: SupabaseClient,
   opts: {
     loadChapters?: () => Promise<readonly ChapterSearchRow[]>;
+    /** find_paper's papers (this site's); defaults to the day-cached lists (a script passes an uncached read). */
+    loadPapers?: () => Promise<readonly PaperEntry[]>;
     /** Per-chapter past-paper counts for exam_strategy; defaults to the day-cached read (a script passes the uncached one). */
     loadStrategy?: (examSlug: string) => Promise<StrategyData | null>;
     /** Each exam's past-year count for its fact; defaults to the day-cached catalogue (a script, outside Next, passes an uncached one). */
@@ -281,7 +285,13 @@ export async function loadVContext(
   const language = languageTool({ signedIn: Boolean(opts.saveLanguage), save: opts.saveLanguage ?? (async () => false) });
   // Always offered (the tool list is cached); signed out it sends nothing and says so (2026-12-04).
   const feedback = feedbackTool({ signedIn: Boolean(opts.sendFeedback), send: opts.sendFeedback ?? (async () => false) });
-  const tools = [findChaptersTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, ...mine, ...plan, language, feedback];
+  // Always offered (the tool list is cached): "HSC 2026 maths paper" gets that paper's own page (2026-12-07).
+  const paperTool = findPaperTool({
+    loadPapers: opts.loadPapers ?? (() => listPaperEntries(intl)),
+    pageExam: pageInfo?.examName ?? null,
+    onPaths: (paths) => paths.forEach((p) => allowedPaths.add(p)),
+  });
+  const tools = [findChaptersTool, paperTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, ...mine, ...plan, language, feedback];
   if (opts.questionTools) {
     tools.push(
       ...questionTools({

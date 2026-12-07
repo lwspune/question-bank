@@ -531,8 +531,8 @@ describe("buildSystemPrompt", () => {
   // 2026-10-19 study-partner Phase 2: weightage comes from the bank's past papers, quoted not invented.
   it("has V read weightage from exam_strategy and quote only its numbers", () => {
     const p = buildSystemPrompt(base);
-    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, my_progress, exam_strategy and recent_questions tools return/);
-    expect(p).toMatch(/2\. [^\n]*returned by find_chapters or exam_strategy/);
+    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, find_paper, my_progress, exam_strategy and recent_questions tools return/);
+    expect(p).toMatch(/2\. [^\n]*returned by find_chapters, find_paper or exam_strategy/);
     expect(p).toMatch(/5a\. [^\n]*call exam_strategy/);
     expect(p).toMatch(/5a\. [^\n]*only the percentages it returns/);
     expect(p).toMatch(/5a\. [^\n]*past papers in our bank/);
@@ -549,8 +549,8 @@ describe("buildSystemPrompt", () => {
     expect(p).toMatch(/8a\. [^\n]*(timetable|plan)[^\n]*call plan_week/);
     expect(p).toMatch(/8a\. [^\n]*exam date[^\n]*once/);
     expect(p).toMatch(/8a\. [^\n]*call my_plan/);
-    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, my_progress, exam_strategy, recent_questions, plan_week and my_plan tools return/);
-    expect(p).toMatch(/2\. [^\n]*returned by find_chapters, exam_strategy, plan_week or my_plan/);
+    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, find_paper, my_progress, exam_strategy, recent_questions, plan_week and my_plan tools return/);
+    expect(p).toMatch(/2\. [^\n]*returned by find_chapters, find_paper, exam_strategy, plan_week or my_plan/);
   });
 
   // 2026-10-19 (migration 0170): the owner's switch. Off, V is told nothing about plans.
