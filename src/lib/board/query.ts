@@ -347,10 +347,14 @@ export type BoardChapterLink = {
 
 /** List the backfilled chapters for a board exam (for the exam hub), grouped by
  *  subject in the subject's `order_index` then chapter `order_index`. Only
- *  chapters with section-structured PUBLIC rows appear. */
+ *  chapters with section-structured PUBLIC rows appear.
+ *
+ *  `{ pyqs: true }` counts the exam's board past questions instead (a state
+ *  board's hub, lib/board/stateBoard.ts): those rows have no book position. */
 export async function listBoardChapters(
   client: SupabaseClient,
-  examName: string
+  examName: string,
+  opts: { pyqs?: boolean } = {}
 ): Promise<
   { subjectId: string; subjectName: string; subjectRoute: string; chapters: BoardChapterLink[] }[]
 > {
@@ -365,14 +369,19 @@ export async function listBoardChapters(
   const PAGE = 1000;
   const data: { chapter: unknown; subject: unknown }[] = [];
   for (let from = 0; ; from += PAGE) {
-    const { data: page, error } = await client
+    const base = client
       .from("questions")
       .select(
         `chapter:chapters!chapter_id(id, name, order_index),
          subject:subjects!subject_id(id, name)`
       )
-      .eq("exam_id", (exam as { id: string }).id)
-      .not("section_seq", "is", null)
+      .eq("exam_id", (exam as { id: string }).id);
+    // Ordered by id so the windows neither overlap nor skip a row.
+    const { data: page, error } = await (opts.pyqs
+      ? base.eq("question_kind", "pyq")
+      : base.not("section_seq", "is", null)
+    )
+      .order("id", { ascending: true })
       .range(from, from + PAGE - 1);
     if (error) throw new Error(`board chapter list: ${error.message}`);
     const rows = (page ?? []) as { chapter: unknown; subject: unknown }[];

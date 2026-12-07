@@ -9,7 +9,7 @@
  * the chapter-landing index and the catalogue count; the route renders it.
  * Pure — spec in tests/exam-home.test.ts.
  */
-import { resolveBankHref, type ExamEntry } from "./examContext";
+import { isOnBoard, resolveBankHref, type ExamEntry } from "./examContext";
 import { landingHref, type ChapterLanding } from "@/lib/questions/landing";
 import { examKindPhrase } from "./questionCounts";
 import { answersPhrase, solutionCoverageOf, type SolutionCoverage } from "./solutionClaim";
@@ -56,7 +56,25 @@ export type ExamHomeModel = {
     mocks: string | null;
     board: string | null;
   };
+  /** What the /board link holds: the textbook reader, a state board's NCERT
+   *  chapters with its past questions, or its past questions only (2026-12-07). */
+  boardKind: BoardKind | null;
 };
+
+export type BoardKind = "textbook" | "ncert" | "pyqs";
+
+/** The exam page's label for the /board link. */
+export function boardLinkLabel(kind: BoardKind): string {
+  if (kind === "ncert") return "NCERT chapters with the board's past questions";
+  if (kind === "pyqs") return "Past questions, chapter by chapter";
+  return "Textbook solutions, exercise by exercise";
+}
+
+function boardKindOf(entry: ExamEntry): BoardKind | null {
+  if (entry.boardExam) return "textbook";
+  if (entry.stateBoard) return entry.stateBoard.textbook ? "ncert" : "pyqs";
+  return null;
+}
 
 export function buildExamHome(
   entry: ExamEntry,
@@ -114,8 +132,9 @@ export function buildExamHome(
       guide: entry.guidesPath,
       notes: opts.hasShippedNotes ? entry.notesPath : null,
       mocks: entry.hasMocks ? `/mock/exam/${entry.slug}` : null,
-      board: entry.boardExam ? `/board/${entry.slug}` : null,
+      board: isOnBoard(entry) ? `/board/${entry.slug}` : null,
     },
+    boardKind: boardKindOf(entry),
   };
 }
 
@@ -133,9 +152,11 @@ export function examHomeDescription(m: ExamHomeModel): string {
       : "";
   const extras: string[] = [];
   // A board exam's mocks are chapter tests (2026-11-07), not whole papers.
-  if (m.links.mocks) extras.push(m.links.board ? "timed chapter tests" : "timed mocks of real papers");
+  if (m.links.mocks) extras.push(m.boardKind === "textbook" ? "timed chapter tests" : "timed mocks of real papers");
   if (m.links.notes) extras.push("chapter notes");
-  if (m.links.board) extras.push("a textbook-solutions reader");
+  if (m.boardKind === "textbook") extras.push("a textbook-solutions reader");
+  // A past-questions-only board adds nothing the sentence has not said.
+  if (m.boardKind === "ncert") extras.push("the NCERT textbook, chapter by chapter");
   // "Some" joins the list as an item, so the sentence reads "with answers,
   // worked solutions for some, and timed mocks of real papers" rather than
   // "with answers, and worked solutions for some and timed mocks".

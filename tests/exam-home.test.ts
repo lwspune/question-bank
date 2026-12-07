@@ -10,6 +10,7 @@ import {
   buildExamHome,
   examHomeDescription,
   examHomeHref,
+  boardLinkLabel,
   unlistedQuestions,
 } from "../src/lib/exam/examHome";
 import { getExamBySlug } from "../src/lib/exam/examContext";
@@ -214,5 +215,37 @@ describe("exam home counts and wording", () => {
   it("never reports a negative remainder", () => {
     const m = buildExamHome(jee, landings, { examId: null, totalPublicQuestions: 100, hasShippedNotes: false });
     expect(unlistedQuestions(m)).toBe(0);
+  });
+});
+
+// State boards on /board (2026-12-07): the exam page links the board's /board
+// hub with a label that says what is there, never "textbook solutions" for a
+// board whose page holds past questions only.
+describe("a state board's exam page", () => {
+  const home = (slug: string) =>
+    buildExamHome(getExamBySlug(slug)!, [], { examId: null, totalPublicQuestions: 359, hasShippedNotes: false });
+
+  it("links an NCERT board's hub and says what it holds", () => {
+    const m = home("kerala-12");
+    expect(m.links.board).toBe("/board/kerala-12");
+    expect(m.boardKind).toBe("ncert");
+    expect(boardLinkLabel(m.boardKind!)).toBe("NCERT chapters with the board's past questions");
+    expect(examHomeDescription(m)).toContain("and worked solutions and the NCERT textbook, chapter by chapter.");
+    expect(examHomeDescription(m)).not.toContain("textbook-solutions");
+  });
+
+  it("links an own-books board's hub as past questions by chapter", () => {
+    const m = home("tamil-nadu-12");
+    expect(m.links.board).toBe("/board/tamil-nadu-12");
+    expect(m.boardKind).toBe("pyqs");
+    expect(boardLinkLabel(m.boardKind!)).toBe("Past questions, chapter by chapter");
+    expect(examHomeDescription(m)).not.toContain("textbook");
+  });
+
+  it("keeps a textbook board as it was", () => {
+    const m = home("cbse-10");
+    expect(m.boardKind).toBe("textbook");
+    expect(boardLinkLabel(m.boardKind!)).toBe("Textbook solutions, exercise by exercise");
+    expect(home("jee-mains").boardKind).toBeNull();
   });
 });

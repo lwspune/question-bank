@@ -169,6 +169,15 @@ export type ExamEntry = {
    */
   pastPaperPages?: boolean;
   /**
+   * A state board on /board WITHOUT textbook rows of its own (2026-12-07). Its
+   * hub lists its chapters; `textbook` names the textbook board exam (same
+   * class) whose NCERT book it follows, and each chapter page shows that book's
+   * chapter (borrowed by name) with this board's past questions. Null = the
+   * board prints its own books, so its chapters carry past questions only.
+   * Never set beside `boardExam`. See lib/board/stateBoard.ts.
+   */
+  stateBoard?: { textbook: "cbse-10" | "cbse-12" | null };
+  /**
    * Exam has published mock tests (real PYQ papers served as timed, auto-graded
    * online tests at `/mock`). Drives the gated "Mocks" primary-nav tab — shown
    * only when the active exam actually has mocks, like Papers is member-gated.
@@ -712,6 +721,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // as drafts 2026-11-17, published with the push that ships this entry.
     hasMocks: true,
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
     board: "UP Board",
     std: 10,
   },
@@ -736,6 +746,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // as drafts 2026-11-17, published with the push that ships this entry.
     hasMocks: true,
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-12" }, // follows the NCERT books: /board borrows cbse-12's chapters
     board: "UP Board",
     std: 12,
   },
@@ -756,6 +767,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // No mocks: Part A prints 15 MCQs a paper, so no chapter holds the 10 a
     // chapter test needs (4 at most across both 2026 sittings).
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-12" }, // follows the NCERT books: /board borrows cbse-12's chapters
     board: "Karnataka Board",
     std: 12,
   },
@@ -776,6 +788,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // No mocks yet: Section A is "answer any 35 of 70" on an OMR sheet, so a
     // whole paper is not a timed MCQ mock; chapter tests are a follow-up.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-12" }, // follows the NCERT books: /board borrows cbse-12's chapters
     board: "Bihar Board",
     std: 12,
   },
@@ -795,6 +808,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true,
     // No mocks: Q1 prints six MCQs a paper, the rest is written.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-12" }, // follows the NCERT books: /board borrows cbse-12's chapters
     board: "MP Board",
     std: 12,
   },
@@ -814,6 +828,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true,
     // No mocks: Q1 prints eighteen MCQs a paper, the rest is written.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-12" }, // follows the NCERT books: /board borrows cbse-12's chapters
     board: "Rajasthan Board",
     std: 12,
   },
@@ -833,6 +848,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true,
     // No mocks: Part I prints 15-20 MCQs a paper, the rest is written.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: null }, // own books: past questions by chapter on /board
     board: "Tamil Nadu Board",
     std: 12,
   },
@@ -852,6 +868,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true,
     // No mocks: no MCQs at all.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: null }, // own books: past questions by chapter on /board
     board: "Telangana Board",
     std: 12,
   },
@@ -875,6 +892,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     secondLang: "ml",
     // No mocks: at most 5 MCQs a paper, the rest is written.
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-12" }, // follows the NCERT books: /board borrows cbse-12's chapters
     board: "Kerala Board",
     std: 12,
   },
@@ -1870,6 +1888,14 @@ export const BOARD_EXAMS: readonly ExamEntry[] = EXAM_REGISTRY.filter(
   (e) => e.boardExam === true
 );
 
+/** The state boards on /board (`stateBoard`), in registry order. */
+export const STATE_BOARD_EXAMS: readonly ExamEntry[] = EXAM_REGISTRY.filter((e) => e.stateBoard !== undefined);
+
+/** Has a /board hub: a textbook board, or a state board. */
+export function isOnBoard(entry: ExamEntry | null | undefined): boolean {
+  return entry?.boardExam === true || entry?.stateBoard !== undefined;
+}
+
 /** The exam has /question-papers pages: a textbook board, or a board with papers only. */
 export function hasQuestionPapers(entry: ExamEntry | null | undefined): boolean {
   return entry?.boardExam === true || entry?.pastPaperPages === true;
@@ -1910,10 +1936,10 @@ export function getExamForBoardStd(
   return EXAM_REGISTRY.find((e) => e.board === board && e.std === std) ?? null;
 }
 
-/** Board tab href — the exam's board hub when it's a board exam, else the index. */
+/** Board tab href — the exam's board hub when it has one (a textbook or a state board), else the index. */
 export function resolveBoardHref(slug: string | null | undefined): string {
   const exam = getExamBySlug(slug ?? null);
-  return exam?.boardExam ? `/board/${exam.slug}` : "/board";
+  return exam && isOnBoard(exam) ? `/board/${exam.slug}` : "/board";
 }
 
 export type ActiveTab =
