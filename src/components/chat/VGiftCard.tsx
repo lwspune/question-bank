@@ -41,7 +41,7 @@ export default function VGiftCard({
     return (
       <section
         aria-label="A gift from V"
-        className="ml-9 mt-2 rounded-xl border border-brand-accent/30 bg-brand-accent/5 p-3 text-sm shadow-sm"
+        className="mt-2 rounded-xl border border-brand-accent/30 bg-brand-accent/5 p-3 text-sm shadow-sm"
       >
         <div className="flex items-center gap-3">
           <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-brand-foreground shadow-sm motion-safe:animate-in motion-safe:zoom-in-75 motion-safe:duration-500">
@@ -62,7 +62,7 @@ function Opened({ gift, children }: { gift: VGift; children: React.ReactNode }) 
   return (
     <section
       aria-label="Your gift from V"
-      className="ml-9 mt-2 space-y-3 rounded-xl border border-brand-accent/30 bg-brand-accent/5 p-3 text-sm shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-300"
+      className="mt-2 space-y-3 rounded-xl border border-brand-accent/30 bg-brand-accent/5 p-3 text-sm shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-300"
     >
       <p className="flex items-start gap-2 text-muted-foreground">
         <PartyPopper className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />

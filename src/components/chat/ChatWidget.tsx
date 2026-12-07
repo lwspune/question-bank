@@ -77,7 +77,8 @@ import { useCart } from "@/lib/cart/CartProvider";
 import MathText from "./MathText";
 import VQuestionCard from "./VQuestionCard";
 import VAskedCard from "./VAskedCard";
-import VFace, { type VAvatar } from "./VFace";
+import VFace, { VTurnHead, type VAvatar } from "./VFace";
+import { startsVTurn } from "@/lib/chat/turnFace";
 import ReplyText from "./VReplyText";
 import VRevealReply from "./VRevealReply";
 import VStepReply from "./VStepReply";
@@ -132,11 +133,11 @@ import VBoardAnswer from "./VBoardAnswer";
 const VAnimatedSolution = dynamic(() => import("@/components/visuals/AnimatedSolution"));
 // A Learn lesson's "Your turn" (2026-11-22): loaded only when one shows, since it brings KaTeX's styles to every page V is on.
 const VLearnQuestionCard = dynamic(() => import("./VLearnQuestionCard"), {
-  loading: () => <div className="ml-9 mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />,
+  loading: () => <div className="mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />,
 });
 // A chapter's Top 10 (2026-12-07): loaded only when one shows, since it brings the board question card and KaTeX.
 const VTopQuestionsCard = dynamic(() => import("./VTopQuestionsCard"), {
-  loading: () => <div className="mt-2 h-40 w-[calc(100%/0.9)] animate-pulse rounded-xl border bg-muted/40" aria-hidden />,
+  loading: () => <div className="mt-2 h-40 w-full animate-pulse rounded-xl border bg-muted/40" aria-hidden />,
 });
 // A Learn lesson played full screen (2026-11-22): loaded on the first lesson tapped on V's map.
 const LearnLessonOverlay = dynamic(() => import("@/components/learn/LearnLessonOverlay"), { ssr: false });
@@ -1400,7 +1401,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
             <VPlanPin open={planOpen} onToggle={() => setPlanOpen((o) => !o)} onNavigate={close} onGone={unpinPlan} />
           )}
           <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
-            {[day ? { ...GREETING, text: day.greeting } : dayLoading ? { ...GREETING, text: "Welcome back." } : intl ? INTL_GREETING : GREETING, ...turns].map((t, n) => {
+            {[day ? { ...GREETING, text: day.greeting } : dayLoading ? { ...GREETING, text: "Welcome back." } : intl ? INTL_GREETING : GREETING, ...turns].map((t, n, all) => {
               // n - 1 indexes `turns`; the greeting is never stored.
               const i = n - 1;
               if (t.role === "user") {
@@ -1437,8 +1438,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 sendActivity({ kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "reply_lesson", ...(course ? { course } : {}) });
                 setPlaying({ ...target, course });
               };
+              // V's face goes above the first message of each V turn, the reply full width below (owner, 2026-12-07).
+              const head = startsVTurn(all.map((x) => x.role), n);
               return (
-                <div key={n} className={`max-w-[90%] ${MESSAGE_IN}`}>
+                <div key={n} className={MESSAGE_IN}>
+                  {head && <VTurnHead avatar={t.reveal ? "talk" : (t.avatar ?? "idle")} />}
                   {/* The lesson's map comes first, as in mockup B: V's text then runs straight into the question to try. */}
                   {t.lesson && t.lesson.showMap && (
                     <VChapterMapCard
@@ -1456,18 +1460,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     />
                   )}
                   {t.source === "board" ? (
-                    <div className="flex items-end gap-2">
-                      <VFace avatar={t.avatar ?? "idle"} className="h-7 w-7 shrink-0 object-contain" />
-                      <div className={V_BUBBLE}>
-                        <VBoardAnswer text={t.text} marks={t.boardMarks} />
-                      </div>
+                    <div className={`${V_BUBBLE} w-fit max-w-full`}>
+                      <VBoardAnswer text={t.text} marks={t.boardMarks} />
                     </div>
                   ) : parts ? (
                     <VStepReply
                       parts={parts}
                       links={t.links}
                       labels={labels}
-                      avatar={t.reveal ? "talk" : (t.avatar ?? "idle")}
                       reveal={t.reveal}
                       tapped={t.tappedStep ?? null}
                       busy={sending}
@@ -1481,9 +1481,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       onDone={() => endReveal(i)}
                     />
                   ) : (
-                    <div className="flex items-end gap-2">
-                      <VFace avatar={t.reveal ? "talk" : (t.avatar ?? "idle")} className="h-7 w-7 shrink-0 object-contain" />
-                      <div className={V_BUBBLE}>
+                    <div className={`${V_BUBBLE} w-fit max-w-full`}>
                         {t.reveal ? (
                           <VRevealReply
                             text={t.text}
@@ -1498,7 +1496,6 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                         ) : (
                           <ReplyText text={t.text} links={t.links} labels={labels} onNavigate={close} onOpenNotes={(href, from) => openNotes(href, from, null)} onOpenLesson={openReplyLesson} />
                         )}
-                      </div>
                     </div>
                   )}
                   {figure && (
@@ -1507,7 +1504,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Open the solution's figure full size"
-                      className="ml-9 mt-2 block w-fit max-w-[calc(100%-2.25rem)] rounded-lg border bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="mt-2 block w-fit max-w-full rounded-lg border bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       {/* A solution figure from our own storage, the same file the solution on the site shows. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1517,7 +1514,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   {/* The animated solution, when the question V explained has one. It plays on its own:
                       V's words are not the stored solution, so there are no steps to sync. */}
                   {t.role === "assistant" && !t.reveal && t.visual ? (
-                    <div className="ml-9 mt-2 max-w-[calc(100%-2.25rem)] rounded-lg border bg-card p-2">
+                    <div className="mt-2 max-w-full rounded-lg border bg-card p-2">
                       <VAnimatedSolution
                         visual={t.visual}
                         solution={null}
@@ -1530,7 +1527,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     </div>
                   ) : null}
                   {rateable && (
-                    <div className="ml-9 mt-1 flex flex-wrap items-center gap-1">
+                    <div className="mt-1 flex flex-wrap items-center gap-1">
                       {t.explained ? (
                         // "Did you understand?" replaces the thumbs under an explanation (owner, 2026-10-23).
                         t.understood === true ? (
@@ -1620,7 +1617,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     </div>
                   )}
                   {rateable && t.explained && !signInNeeded && ((t.boardQuestionId && !t.boardTaken) || (t.explainedQuestionId && !t.moreTaken)) && (
-                    <div className="ml-9 mt-1 flex flex-wrap gap-1.5">
+                    <div className="mt-1 flex flex-wrap gap-1.5">
                       {/* Written board questions only (0286): first, as in the approved mockup. */}
                       {t.boardQuestionId && !t.boardTaken && (
                         <button
@@ -1647,12 +1644,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     </div>
                   )}
                   {t.offer && !t.reveal && (
-                    <div className="ml-9 max-w-[calc(100%-2.25rem)]">
+                    <div>
                       <VPassOffer offer={t.offer} onPaid={() => afterPassBought(i)} onNavigate={close} />
                     </div>
                   )}
                   {t.hourlyOffer && (
-                    <div className="ml-9 max-w-[calc(100%-2.25rem)]">
+                    <div>
                       <VHourlyOffer
                         pass={t.hourlyOffer.pass}
                         premiumLimit={t.hourlyOffer.premiumLimit}
@@ -1681,7 +1678,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   {lessonHere && (
                     // The full chat width, past the turn's 90% bubble cap (2026-11-22): "Go on: lesson 4" and
                     // "Explain more simply" missed sharing a row on a 390 px phone by about 12 px.
-                    <div className="ml-9 mt-2 flex w-[calc(100%/0.9_-_2.25rem)] flex-wrap gap-1.5" role="group" aria-label={`${lessonHere.chapter} lesson`}>
+                    <div className="mt-2 flex w-full flex-wrap gap-1.5" role="group" aria-label={`${lessonHere.chapter} lesson`}>
                       {goOnLabel(lessonHere) && (
                         <button
                           type="button"
@@ -1767,15 +1764,15 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   )}
                   {n === 0 && day && !day.checkIn && <VDayCard card={day} onNavigate={close} />}
                   {n === 0 && !day && dayLoading && (
-                    <div className="ml-9 mt-2 h-44 animate-pulse rounded-xl border bg-muted/40" aria-hidden />
+                    <div className="mt-2 h-44 animate-pulse rounded-xl border bg-muted/40" aria-hidden />
                   )}
                 </div>
               );
             })}
             {sending && (
-              <div className={`flex max-w-[90%] items-end gap-2 ${MESSAGE_IN}`}>
-                <VFace avatar="think" className="h-7 w-7 shrink-0 object-contain" />
-                <div className={`${V_BUBBLE} flex items-center gap-1 py-3`} role="status">
+              <div className={MESSAGE_IN}>
+                <VTurnHead avatar="think" />
+                <div className={`${V_BUBBLE} flex w-fit items-center gap-1 py-3`} role="status">
                   <span className="sr-only">V is thinking</span>
                   <span aria-hidden className="v-typing-dot h-1.5 w-1.5 rounded-full bg-brand-accent" />
                   <span aria-hidden className="v-typing-dot h-1.5 w-1.5 rounded-full bg-brand-accent" />

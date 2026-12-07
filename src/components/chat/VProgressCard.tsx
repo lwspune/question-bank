@@ -43,12 +43,12 @@ export default function VProgressCard({ onNavigate }: { onNavigate?: () => void 
   }
 
   if (state === "failed") {
-    return <p className="ml-9 mt-2 text-xs text-muted-foreground">Couldn&apos;t load your progress. Please try again.</p>;
+    return <p className="mt-2 text-xs text-muted-foreground">Couldn&apos;t load your progress. Please try again.</p>;
   }
-  if (state === "loading" && !card) return <div className="ml-9 mt-2 h-52 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
+  if (state === "loading" && !card) return <div className="mt-2 h-52 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
   if (state === "none" || !card) {
     return (
-      <p className="ml-9 mt-2 text-sm text-muted-foreground">
+      <p className="mt-2 text-sm text-muted-foreground">
         Answer a few questions and your progress shows up here.
       </p>
     );
@@ -56,7 +56,7 @@ export default function VProgressCard({ onNavigate }: { onNavigate?: () => void 
 
   return (
     <section
-      className="ml-9 mt-2 rounded-xl border bg-card p-3 text-sm shadow-sm"
+      className="mt-2 rounded-xl border bg-card p-3 text-sm shadow-sm"
       aria-label={`Your progress in ${card.exam.label}`}
       aria-busy={state === "loading"}
     >

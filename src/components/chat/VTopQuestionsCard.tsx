@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Flag, List } from "lucide-react";
-import VFace from "./VFace";
 import MathText from "./MathText";
 import { V_BUBBLE } from "./chatStyles";
 import BoardQuestionItem from "@/app/board/BoardQuestionItem";
@@ -73,7 +72,7 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
   }, [at, view]);
 
   if (failed) return null;
-  if (!top) return <div className="mt-2 h-40 w-[calc(100%/0.9)] animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
+  if (!top) return <div className="mt-2 h-40 w-full animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
 
   const total = top.slots.length;
   const slot = top.slots[at];
@@ -92,10 +91,9 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
 
   if (view === "all") {
     return (
-      <div ref={cardRef} className="mt-2 w-[calc(100%/0.9)] scroll-mt-2 space-y-2">
-        <div className="flex items-end gap-2">
-          <VFace avatar="idle" className="h-7 w-7 shrink-0 object-contain" />
-          <div className={V_BUBBLE}>Here are all {total}. Tap one to try it.</div>
+      <div ref={cardRef} className="mt-2 w-full scroll-mt-2 space-y-2">
+        <div>
+          <div className={`${V_BUBBLE} w-fit max-w-full`}>Here are all {total}. Tap one to try it.</div>
         </div>
         <section className="overflow-hidden rounded-xl border bg-card text-sm shadow-sm" aria-label={`Top ${total} most asked: ${top.chapterName}`}>
           <header className="border-b px-3 py-2.5">
@@ -168,7 +166,7 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
   const last = at === total - 1;
 
   return (
-    <div ref={cardRef} className="mt-2 w-[calc(100%/0.9)] scroll-mt-2 space-y-2">
+    <div ref={cardRef} className="mt-2 w-full scroll-mt-2 space-y-2">
       <section className="rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={`Most asked question ${at + 1} of ${total}`}>
         <p className="text-xs text-muted-foreground">
           <span className="font-bold uppercase tracking-wide text-brand-accent">
@@ -201,9 +199,8 @@ export default function VTopQuestionsCard({ chapterId }: { chapterId: string }) 
         </div>
       </section>
 
-      <div className="flex items-end gap-2">
-        <VFace avatar="idle" className="h-7 w-7 shrink-0 object-contain" />
-        <div className={V_BUBBLE}>
+      <div>
+        <div className={`${V_BUBBLE} w-fit max-w-full`}>
           {finished ? topClosingLine(total, top.chapterName) : next ? topStepLine(at + 2, total, { label: next.group != null ? (top.labels[next.group] ?? null) : null, note: next.note }) : "That was the last one."}
         </div>
       </div>

@@ -20,7 +20,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import { progressPathFor } from "@/lib/sites/intl";
 import { MESSAGE_IN, USER_BUBBLE, V_BUBBLE } from "./chatStyles";
 import VDayCard from "./VDayCard";
-import VFace from "./VFace";
+import { VTurnHead } from "./VFace";
 
 type Step = "shown" | CheckInChoice | "chapter" | "other" | "go";
 
@@ -58,7 +58,7 @@ export default function VCheckIn({
   }
 
   return (
-    <div className="ml-9 mt-2 space-y-3">
+    <div className="mt-2 space-y-3">
       {choice === null && (
         <div className="flex flex-col items-start gap-2" role="group" aria-label="How's your study going?">
           {CHECKIN_CHOICES.map((c) => (
@@ -72,9 +72,7 @@ export default function VCheckIn({
       {choice === "well" && (
         <>
           <VSaid text={CHECKIN_WELL_REPLY} />
-          <div className="-ml-9">
-            <VDayCard card={day} onNavigate={onNavigate} />
-          </div>
+          <VDayCard card={day} onNavigate={onNavigate} />
         </>
       )}
 
@@ -145,7 +143,7 @@ function Chip({ label, onClick }: { label: string; onClick: () => void }) {
 
 function UserSaid({ text }: { text: string }) {
   return (
-    <div className={`-ml-9 flex flex-col ${MESSAGE_IN}`}>
+    <div className={`flex flex-col ${MESSAGE_IN}`}>
       <div className={USER_BUBBLE}>{text}</div>
     </div>
   );
@@ -153,9 +151,9 @@ function UserSaid({ text }: { text: string }) {
 
 function VSaid({ text }: { text: string }) {
   return (
-    <div className={`-ml-9 flex max-w-[90%] items-end gap-2 ${MESSAGE_IN}`}>
-      <VFace avatar="talk" className="h-7 w-7 shrink-0 object-contain" />
-      <div className={V_BUBBLE}>{text}</div>
+    <div className={MESSAGE_IN}>
+      <VTurnHead avatar="talk" />
+      <div className={`${V_BUBBLE} w-fit max-w-full`}>{text}</div>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function VPathCardBody({
 }) {
   return (
     <section
-      className={inPin ? "text-sm" : "ml-9 mt-2 rounded-xl border bg-card p-3 text-sm shadow-sm"}
+      className={inPin ? "text-sm" : "mt-2 rounded-xl border bg-card p-3 text-sm shadow-sm"}
       aria-label={inPin ? undefined : "Today's plan"}
     >
       <div className="mb-2 flex items-start gap-2">

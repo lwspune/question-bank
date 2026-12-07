@@ -106,14 +106,14 @@ export default function VLearnQuestionCard({ chapter, concept, lessonN }: { chap
   }
 
   if (gone) return null;
-  if (!q) return <div className="ml-9 mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
+  if (!q) return <div className="mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
 
   const right = result?.correct === true;
   const progress = result?.progress;
   const labelOf = (key: string) => options.find((o) => o.key === key)?.label ?? key;
 
   return (
-    <div className="ml-9 mt-2 space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={`Your turn: a question from lesson ${lessonN}`}>
+    <div className="mt-2 space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={`Your turn: a question from lesson ${lessonN}`}>
       <p className="text-xs text-muted-foreground">
         <span className="font-bold uppercase tracking-wide text-brand-accent">Your turn</span> · Lesson {lessonN}, {q.title}
       </p>

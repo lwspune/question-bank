@@ -107,10 +107,10 @@ export default function VQuestionCard({
   }
 
   if (failed || dismissed) return null;
-  if (!q) return <div className="ml-9 mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
+  if (!q) return <div className="mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
 
   return (
-    <div className="ml-9 mt-2 space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={kind === "try" ? "A question to try" : "Is this your question?"}>
+    <div className="mt-2 space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={kind === "try" ? "A question to try" : "Is this your question?"}>
       {kind === "try" && heading ? (
         // A lesson's check question reads as a turn, not a suggestion (mockup's "YOUR TURN", owner 2026-11-21).
         <p className="text-xs text-muted-foreground">
