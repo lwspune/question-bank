@@ -285,6 +285,64 @@ notices: only `src/lib/mocks/flawed.json` reaches those.
 `MPSC_SSP_CSAT_2021_PAPER`, +2.5 / -0.625 (the 2023 and 2025 covers say a
 quarter; the 2024 copy has no cover and rides with its neighbours).
 
+# MPSC Group B & C Prelims 2015-2017 (post-wise papers)
+
+Seven more papers in `PAPERS` (2026-12-07), filed under Group B & C with the post
+in the label: Assistant/ASO and STI 2015-2016, PSI 2016 (no PSI prelims in 2015),
+and the 2017 Group C Clerk-Typist and Tax Assistant papers (the 2017 Excise SI
+paper is `2017-c`). Same test as the rest: 100 questions, 1 hour, +1 / -1/4
+(clause 7 of every cover), all Set A.
+
+**Source:** `MPSC_2015_DIR` (`C:/Users/vilas/Downloads/mpsc-2015-2017/`), MPSC's
+booklets and revised (final) keys as posted on mpscmaterial.com,
+`paper-<post>-<year>.pdf` / `key-<post>-<year>.pdf`. The booklets are scans with
+the site's address in the bottom margin, outside every question. `pyqYear` is the
+exam-year label; STI 2015 sat on 19 Jun 2016, STI 2016 and PSI 2016 in 2017.
+
+**Shape:** the Group B papers are bilingual like the rest. The 2017 Group C
+booklets print GS and arithmetic in **Marathi only**, plus a Marathi section and an
+English section, so their questions are one-language rows; they use
+`GBC_C_2017_CHAPTERS` (the Mains language lists) and build on the
+`MPSC_GBC_LANG_PAPER` mock blueprint, so `MPSC_GBC_PAPER` (practice tests,
+sectional mocks) keeps the seven GS subjects. `seed.ts gbc --apply` adds the
+Marathi and English subjects to the exam row.
+
+**Fixed chapter list:** new papers are held to `GBC_CHAPTERS`, the main live name
+of each Group B & C chapter; the older papers' near-duplicate names are a
+backfill-ledger item, not changed here.
+
+**Keys:** two misprints read rather than refused: 2015-aso's footer packs the "#"
+legend, page number and date on one line (`parseKeyLines` sets aside a line that
+does not open with a question number), and 2016-aso Q5 prints ".3"
+(`STRAY_DOT_KEYS` in extract.py). All seven balance across the four sets.
+
+**Skipped:** Clerk-Typist 2015 (R06) and Tax Assistant 2015 (Z05) and 2016 (A08)
+are single-stage papers, 200 questions in 2 hours (Tax Assistant adds Book-keeping
+and Accountancy), not this test. Their files are in `MPSC_2015_DIR`.
+
+| paper | sat | blind vs final key | cancelled (final key) | committed |
+|---|---|---|---|---|
+| 2015-aso (B06) | 5 Jul 2015 | 88/100 (4 of the misses are MPSC's cancellations) | Q44, Q51, Q68, Q81 | PRIVATE, 2026-12-07 (Q3 waived; print notes Q29, Q41, Q84; 6 figures; notices Q62, Q72) |
+| 2015-sti (T07) | 19 Jun 2016 | 93/100 (4 of the misses are MPSC's cancellations) | Q5, Q6, Q26, Q41 | PRIVATE, 2026-12-07 (Q3, Q20, Q31, Q89 waived; print notes Q14, Q97, Q98; 6 figures). Faded print on Q18, Q38-40, Q100 read from the other language |
+| 2016-aso (V07) | 31 Jul 2016 | 96/100 (3 of the misses are MPSC's cancellations) | Q49, Q54, Q81 | PRIVATE, 2026-12-07 (Q48, Q52, Q66, Q90, Q100 waived; print note Q30; 7 figures). The scan carries a coaching institute's red marks, not transcribed |
+| 2016-sti (U08) | 29 Jan 2017 | 88/100 (7 of the misses are MPSC's cancellations) | Q14, Q30, Q39, Q86, Q93, Q98, Q99 | PRIVATE, 2026-12-07 (Q22, Q70, Q76, Q99 waived; print notes Q3, Q30, Q63, Q65, Q92; 5 figures; notices Q90, Q96) |
+| 2016-psi (V08) | 12 Mar 2017 | 89/100 (5 of the misses are MPSC's cancellations) | Q3, Q14, Q36, Q44, Q45 | PRIVATE, 2026-12-07 (print notes Q3, Q54, Q55; 3 figures) |
+| 2017-c-clerk (G09) | 11 Jun 2017 | 97/100 | Q24 | PRIVATE, 2026-12-07 (3 figures, show-through cleaned; notice Q32) |
+| 2017-c-ta (U09) | 20 Aug 2017 | 98/100 | Q24, Q96 | PRIVATE, 2026-12-07 (3 figures, show-through cleaned; notice Q40). English section is Q26-45 (20 questions) |
+
+### Key doubts (2015-2017): SETTLED 2026-12-07
+
+**Owner: notice + grace, MPSC's key kept** (`MPSC_2015_NOTICES` in config.ts).
+
+| paper · Q | MPSC key | finding |
+|---|---|---|
+| 2017-c-clerk Q32 | (3) | Give off = emit, give out = distribute: the matching is (2). Print checked against the page. |
+| 2017-c-ta Q40 | (2) Solution | TURBID is nearest to Thick (3); "Solution" is not a synonym. Print checked. |
+| 2015-aso Q72 | (2) series consumes more | Across one voltage the series pair draws V²/2R, the parallel pair 2V²/R: series consumes LESS (3). |
+| 2016-sti Q96 | (2) | The folded quarter shows a tall rectangle; folding never rotates, so (2)'s horizontal bars cannot give it; (4) folds onto it exactly. |
+| 2016-sti Q90 | (2) | Defective as printed: "birdhouse" codes in reverse order, "bluebird" and "bluebell" in order. The key follows two of three. |
+| 2015-aso Q62 | (2) Employment Guarantee Act 2005 | Defective as printed: the stem says rural AND urban families; the Act covers rural only. |
+
 # MPSC Forest Service + Agriculture Service Prelims
 
 Two more exams on the same pipeline: `EXAMS.fsp` (MPSC Forest Service Prelims)
