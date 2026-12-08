@@ -184,6 +184,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) 2023 Science has 22 questions, not 23: Q1-Q4 objective with 8, 7, 8 and 7 parts, ORs from Q5 (`MCQ_COUNT`). (2) A match question is ONE row worth all its parts. (3) The 2024 photos carry the printed serial watermark: a figure crop sets `ink` (a grey level) and crop.py whitens everything lighter, which the watermark gate then passes. (4) No outline-map page in the scans: Q23 is answered in words.
 
+## CUET UG (`cuet-ug`, PUBLIC 2026-12-09)
+
+**Source.** NTA's own papers for nine subjects (English, General Test, Physics, Chemistry, Mathematics, Biology, Accountancy, Economics, Business Studies), 2023-2026, in `C:\Vilas\PYQVault\CUET_UG\<year>\<Subject>\` as page JPGs, and NTA's final keys in `keys\` (`SOURCES.tsv`). 2023, 2025 and 2026 are computer-based master papers keyed by question id (2023 and 2026 by option id, 2025 by option number). **2024 is different twice over:** the eight domain subjects were OMR booklets in a regional medium (English pages transcribed), keyed from the offline key by booklet code, medium and set (`OMR` in `scripts/cuet/config.ts`; `page:` pins a booklet printed on two key pages); the 2024 General Test is the 19 July re-test master paper, whose online key answers by option number and prints no shift (sitting = the date, shift 0). Runbook: `scripts/cuet/`.
+
+**Outcome.** 1,825 rows PUBLIC (460 + 460 + 450 + 455), 36 mocks (`cuet-ug-<year>-<subject>`, MOCKS.md). Every paper solved blind before the key was read; agreement was 49/50 to 60/60 a paper. Every NTA drop, every two-answer key and every key we dispute carries a notice and rides as grace (`src/lib/mocks/flawed.json`); the disputes are 2024 Physics Q11 (no choice matches), 2024 Biology Q4 (nucleosome "nine" vs NCERT's octamer) and Q27 (misprinted statement), 2024 Economics Q29 (hydro placed above renewables, older data). 2026 Applied Mathematics is held (not in wave 1). Hindi is stored as a translation where the paper prints it (2025-2026; English papers have none; 2024 OMR booklets were read in English only).
+
+**Traps.** (1) The offline key TSV is not in question order: sort by question number before comparing. (2) The 2023 and 2024 General Test print 60 questions, attempt 50: all 60 in the bank, mock is Q1-50. (3) 2026 Accountancy prints 55 (core + two options), mock Q1-50. (4) `source_file` says "NTA master question paper" even for the 2024 OMR booklets (cosmetic).
+
 ## Rajasthan Board Class 10 (`rajasthan-10`, PUBLIC 2026-12-07)
 
 **Source.** BSER's Secondary papers hosted by selfstudys.com, one paper per subject, 2023-2026: Mathematics (S-09), Science (S-07) and Social Science (S-08, the whole paper, under CBSE 10's single Social Science subject). 2023, 2025 and 2026 are scans of the print; 2024 is the board's own typeset pages. Each question prints Hindi then English; English only (owner). Runbook: `scripts/rbse-10/README.md`.
