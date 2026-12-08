@@ -52,7 +52,14 @@ const CHEMISTRY: Chapter[] = [
   { name: "Alcohols, Phenols and Ethers", subtopics: ["Classification","Nomenclature","Alcohols and Phenols","Ethers"] },
   { name: "Aldehydes, Ketones and Carboxylic Acids", subtopics: ["Nomenclature and Structure of Carbonyl Group","Preparation of Aldehydes and Ketones","Physical Properties of Aldehydes and Ketones","Chemical Reactions of Aldehydes and Ketones","Nomenclature and Structure of Carboxyl Group","Methods of Preparation of Carboxylic Acids","Chemical Reactions of Carboxylic Acids"] },
   { name: "Amines", subtopics: ["Classification","Nomenclature","Preparation of Amines","Chemical Reactions of Amines","Chemical Reactions of Diazonium Salts","Importance of Diazonium Salts in Synthesis of Aromatic Compounds"] },
-  { name: "Biomolecules", subtopics: ["Carbohydrates","Proteins","Enzymes","Vitamins","Nucleic Acids"] },
+  { name: "Biomolecules", subtopics: ["Carbohydrates","Proteins","Enzymes","Vitamins","Nucleic Acids","Hormones"] },
+  { name: "The Solid State", subtopics: ["Classification of Crystalline Solids","Crystal Lattices and Unit Cells"] },
+  { name: "Surface Chemistry", subtopics: ["Adsorption","Colloids"] },
+  { name: "General Principles and Processes of Isolation of Elements", subtopics: ["Extraction of Aluminium","Refining"] },
+  { name: "The p-Block Elements", subtopics: ["Group 15 Elements","Group 16 Elements","Group 17 Elements","Group 18 Elements"] },
+  { name: "Hydrocarbons", subtopics: ["Aromatic Hydrocarbons"] },
+  { name: "Polymers", subtopics: ["Classification of Polymers"] },
+  { name: "Chemistry in Everyday Life", subtopics: ["Drugs and their Classification"] },
 ];
 
 const BIOLOGY: Chapter[] = [
