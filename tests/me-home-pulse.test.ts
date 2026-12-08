@@ -32,6 +32,7 @@ const data: MeData = {
   stage: null,
   showStageNudge: false,
   pushPromptedAt: "2026-11-01T00:00:00Z",
+  whatsappAsk: "none",
   resume: undefined,
   cont: undefined,
   mockHref: "/mock/exam/nda",

@@ -107,7 +107,10 @@ export default function ProfileForm({
       patch.mobile = mobile.trim();
       patch.consent = true;
     }
-    if (whatsappOptIn !== profile.whatsappOptIn) patch.whatsappOptIn = whatsappOptIn;
+    if (whatsappOptIn !== profile.whatsappOptIn) {
+      patch.whatsappOptIn = whatsappOptIn;
+      patch.whatsappSource = "account"; // where the answer was given (0338)
+    }
     try {
       const res = await fetch("/api/profile", {
         method: "PATCH",
@@ -261,8 +264,8 @@ export default function ProfileForm({
             className="mt-0.5 h-4 w-4 rounded border-input accent-[var(--brand)]"
           />
           <span className="text-muted-foreground">
-            Send me a weekly weak-area report on WhatsApp. You can turn this off
-            anytime.
+            Send me reminders on WhatsApp: when my mistakes are waiting to fix, and as my
+            exam gets close. At most one a day. You can turn this off any time.
           </span>
         </label>
       </div>

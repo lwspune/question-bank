@@ -13,6 +13,7 @@ import { logActivity } from "@/lib/activity/service";
 import { isNewAccount } from "@/lib/auth/oneTap";
 import { readAcquisitionCookie } from "@/lib/acquisition/cookie";
 import { isUserRole, type UserRole } from "@/lib/profile/userRole";
+import { whatsappDecisionFields, type WhatsappSource } from "@/lib/profile/whatsapp";
 
 /** The student's answer to "Are you a teacher or a student?" (0258), or null. */
 export async function getOwnUserRole(db: SupabaseClient, userId: string): Promise<UserRole | null> {
@@ -37,18 +38,22 @@ export async function getOwnMobile(
 }
 
 /** Upsert the student's own profile mobile + consent. `mobile` must already be
- *  the canonical form (validateMobileSubmission). Throws on DB error. */
+ *  the canonical form (validateMobileSubmission). Throws on DB error.
+ *  `whatsapp`: the /me row's number + yes in one tap (2026-12-08) also records
+ *  the WhatsApp yes, in the same write. */
 export async function saveOwnMobile(
   db: SupabaseClient,
   userId: string,
   mobile: string,
-  consent: boolean
+  consent: boolean,
+  whatsapp?: { source: WhatsappSource }
 ): Promise<void> {
   const { error } = await db.from("student_profiles").upsert(
     {
       user_id: userId,
       mobile,
       consent,
+      ...(whatsapp ? whatsappDecisionFields(true, whatsapp.source) : {}),
       updated_at: new Date().toISOString(),
     },
     { onConflict: "user_id" }
@@ -115,6 +120,8 @@ export type ProfileUpdate = ProfileDetails & {
   /** When present, sets the WhatsApp opt-in AND stamps whatsapp_prompted_at for
    *  either decision (true = opt in, false = decline) — the ask-once gate. */
   whatsappOptIn?: boolean;
+  /** Where that WhatsApp answer was given (0338); absent from an older client. */
+  whatsappSource?: WhatsappSource;
   /** Stamps push_prompted_at: the browser-push ask was answered, either way. */
   pushPrompted?: true;
   /** Stamps app_opened_at: PYQ Vault was opened from its home-screen icon.
@@ -155,8 +162,12 @@ export async function updateOwnProfile(
   if (patch.examDate !== undefined) row.exam_date = patch.examDate;
   if (patch.vLanguage !== undefined) row.v_language = patch.vLanguage;
   if (patch.whatsappOptIn !== undefined) {
-    row.whatsapp_opt_in = patch.whatsappOptIn;
-    row.whatsapp_prompted_at = new Date().toISOString(); // decided → ask once
+    // Decided → ask once. A page loaded before 0338 sends no source: keep the
+    // place unknown rather than guess one.
+    const fields = whatsappDecisionFields(patch.whatsappOptIn, patch.whatsappSource ?? "account");
+    row.whatsapp_opt_in = fields.whatsapp_opt_in;
+    row.whatsapp_prompted_at = fields.whatsapp_prompted_at;
+    if (patch.whatsappSource) row.whatsapp_source = fields.whatsapp_source;
   }
   if (patch.pushPrompted) row.push_prompted_at = new Date().toISOString();
   if (patch.appOpened) row.app_opened_at = new Date().toISOString();
@@ -179,10 +190,17 @@ export async function updateOwnProfile(
 export async function getOnboardingState(
   db: SupabaseClient,
   userId: string
-): Promise<{ targetExams: string[]; stage: string | null; onboardedAt: string | null; pushPromptedAt: string | null }> {
+): Promise<{
+  targetExams: string[];
+  stage: string | null;
+  onboardedAt: string | null;
+  pushPromptedAt: string | null;
+  hasMobile: boolean;
+  whatsappPromptedAt: string | null;
+}> {
   const { data } = await db
     .from("student_profiles")
-    .select("target_exams, stage, onboarded_at, push_prompted_at")
+    .select("target_exams, stage, onboarded_at, push_prompted_at, mobile, whatsapp_prompted_at")
     .eq("user_id", userId)
     .maybeSingle();
   return {
@@ -190,6 +208,8 @@ export async function getOnboardingState(
     stage: (data?.stage as string | undefined) ?? null,
     onboardedAt: (data?.onboarded_at as string | undefined) ?? null,
     pushPromptedAt: (data?.push_prompted_at as string | undefined) ?? null,
+    hasMobile: Boolean(data?.mobile),
+    whatsappPromptedAt: (data?.whatsapp_prompted_at as string | undefined) ?? null,
   };
 }
 

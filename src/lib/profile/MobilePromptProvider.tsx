@@ -24,6 +24,7 @@ import {
   cooldownUntil,
   reachedRevealThreshold,
 } from "@/lib/profile/mobilePrompt";
+import WhatsappAsk from "@/components/profile/WhatsappAsk";
 
 /**
  * App-wide soft mobile-capture prompt for SIGNED-IN students who have no contact
@@ -39,6 +40,11 @@ import {
  * browser client (own-row RLS) only the first time a trigger actually fires, so
  * ordinary page loads do zero extra work. Ask-once = server truth (hasMobile) as
  * the hard stop + a localStorage dismissal cooldown; see mobilePrompt.ts.
+ *
+ * 2026-12-08 (owner): once the number saves, the sheet turns into the WhatsApp
+ * ask (WhatsappAsk, source mobile_sheet) instead of closing, unless the student
+ * has already answered it. Closing it there is not a dismissal: the number is
+ * saved, and /me asks once more later.
  */
 
 type Trigger = "download" | "reveals";
@@ -78,6 +84,8 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
   const signedInRef = useRef(false);
   // null = not yet checked; boolean once resolved from the DB (own-row RLS).
   const hasMobileRef = useRef<boolean | null>(null);
+  // Whether the WhatsApp ask was already answered, read with the mobile (0338).
+  const whatsappDecidedRef = useRef(false);
   const checkingRef = useRef(false);
   const revealCountRef = useRef(0);
 
@@ -87,6 +95,7 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [step, setStep] = useState<"number" | "whatsapp">("number");
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -131,9 +140,11 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
         const supabase = createSupabaseBrowserClient();
         const { data } = await supabase
           .from("student_profiles")
-          .select("mobile")
+          .select("mobile, whatsapp_prompted_at")
           .maybeSingle();
-        hasMobileRef.current = Boolean((data as { mobile?: string | null } | null)?.mobile);
+        const row = data as { mobile?: string | null; whatsapp_prompted_at?: string | null } | null;
+        hasMobileRef.current = Boolean(row?.mobile);
+        whatsappDecidedRef.current = Boolean(row?.whatsapp_prompted_at);
       } catch {
         // On a read failure, don't nag — treat as "has mobile" for this session.
         hasMobileRef.current = true;
@@ -155,6 +166,7 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
     }
     setTrigger(which);
     setError(null);
+    setStep("number");
     setOpen(true);
   }, []);
 
@@ -174,7 +186,7 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
 
   function handleOpenChange(next: boolean) {
     setOpen(next);
-    if (!next) {
+    if (!next && step === "number") {
       // Any close that isn't a successful submit is a soft dismissal → cooldown.
       writeDismissedUntil(cooldownUntil(Date.now()));
     }
@@ -209,9 +221,13 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
         return;
       }
       hasMobileRef.current = true; // never ask again this session
-      toast.success("Thanks! We'll keep you posted.");
-      setOpen(false);
       setSubmitting(false);
+      if (whatsappDecidedRef.current) {
+        toast.success("Thanks! We'll keep you posted.");
+        setOpen(false);
+      } else {
+        setStep("whatsapp"); // the number is saved: ask about WhatsApp in the same sheet
+      }
     } catch {
       const msg = "Network error. Please try again.";
       setError(msg);
@@ -237,6 +253,25 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
       {signedIn && (
         <Sheet open={open} onOpenChange={handleOpenChange}>
           <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-xl">
+            {step === "whatsapp" ? (
+              <>
+                <SheetHeader>
+                  <SheetTitle>Number saved</SheetTitle>
+                  <SheetDescription className="sr-only">Choose whether to get reminders on WhatsApp.</SheetDescription>
+                </SheetHeader>
+                <div className="mt-4">
+                  <WhatsappAsk
+                    source="mobile_sheet"
+                    variant="plain"
+                    onDone={() => {
+                      whatsappDecidedRef.current = true;
+                      setOpen(false);
+                    }}
+                  />
+                </div>
+              </>
+            ) : (
+            <>
             <SheetHeader>
               <SheetTitle className="flex items-center justify-center gap-2 sm:justify-start">
                 <Send className="h-5 w-5 text-brand-accent" aria-hidden />
@@ -308,6 +343,8 @@ export function MobilePromptProvider({ children }: { children: ReactNode }) {
                 </Button>
               </div>
             </form>
+            </>
+            )}
           </SheetContent>
         </Sheet>
       )}

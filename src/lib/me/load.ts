@@ -29,6 +29,7 @@ import { loadPendingResultChecks, loadSuggestedName } from "@/lib/results/servic
 import type { OpenAnnouncement } from "@/lib/results/check";
 import { istDayKey } from "@/lib/email/dueNudge";
 import { getOnboardingState } from "@/lib/profile/service";
+import { meWhatsappAsk, type MeWhatsappAsk } from "@/lib/profile/whatsapp";
 import { isStage, needsStageNudge, sanitizeTargetExams, type Stage } from "@/lib/profile/onboarding";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
 import { getNotesExamGroups } from "@/lib/notes/notesNav";
@@ -47,6 +48,8 @@ export type MeData = MeHeaderData & {
   stage: Stage | null;
   showStageNudge: boolean;
   pushPromptedAt: string | null;
+  /** The one-time WhatsApp ask on Home (2026-12-08): none, one tap, or the number too. */
+  whatsappAsk: MeWhatsappAsk;
   resume: { title: string; href: string } | undefined;
   cont: { title: string; chapter: string; href: string } | undefined;
   mockHref: string;
@@ -197,6 +200,7 @@ export async function loadMe(
     stage,
     showStageNudge: needsStageNudge({ stage, now }),
     pushPromptedAt: profile.pushPromptedAt,
+    whatsappAsk: meWhatsappAsk({ hasMobile: profile.hasMobile, whatsappPromptedAt: profile.whatsappPromptedAt }),
     resume: resumeAttempt
       ? {
           title: resumeAttempt.mockTitle,
