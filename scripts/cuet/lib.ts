@@ -19,7 +19,9 @@
  * the parse goes on (the key holds ~17,000 ids, almost none of them ours), and only
  * asking for that id's answer throws, so a person reads that one line in the PDF.
  */
-import type { KeyValue } from "../ugc-net/lib";
+import type { Adjudication, KeySection, KeyValue } from "../ugc-net/lib";
+import { textIssues } from "../cisce-pyq/lib";
+import { numberBag } from "../mpsc/lib";
 
 export type { KeyValue };
 
@@ -201,3 +203,171 @@ export function answerFor(key: CuetKey, row: { qid: string; optionIds?: readonly
     throw new Error(`question ${row.qid}: the key lists ${listed.join(", ") || "nothing"}, not all among its option ids ${row.optionIds.join(", ")}: re-read the option ids`);
   return hits.length === 1 ? { kind: "single", option: hits[0] } : { kind: "multi", options: hits };
 }
+
+export type Sitting = { date: string; shift: number; subject: string };
+
+const SHIFT_WORD: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4 };
+const EXAM_DATE = /Exam Date\s*:?\s*(\d{2})[.-](\d{2})[.-](\d{4})\s*(?:\(\s*([A-Za-z]+)\s*\)|Shift\s*:\s*(\d))/g;
+const SUBJECT = /Subject\s*:\s*(.+?)(?=\s{2,}|$)/g;
+
+/**
+ * The sitting (date, shift, NTA subject) a question id is listed under, read from
+ * the key's section headers. The id must stand in a QUESTION-id column (within a
+ * few characters of a "Question Id" header start), so an option id never passes.
+ * 2023 prints one header per column; 2024-2026 one per page.
+ */
+export function sittingOf(text: string, qid: string): Sitting | undefined {
+  const lines = text.split(LINE_BREAK);
+  const near = (at: number, starts: number[]) => starts.some((s) => Math.abs(s - at) <= 3);
+  const idRe = new RegExp(String.raw`(?<!\d)${qid}(?!\d)`);
+  for (let i = 0; i < lines.length; i++) {
+    const m = idRe.exec(lines[i]);
+    if (!m) continue;
+    const at = m.index;
+    let header = -1;
+    let dateLine = -1;
+    for (let j = i - 1; j >= 0 && (header < 0 || dateLine < 0); j--) {
+      if (header < 0 && HEADER_TEST.test(lines[j])) header = j;
+      if (dateLine < 0 && /Exam Date/.test(lines[j])) dateLine = j;
+    }
+    if (header < 0 || dateLine < 0) continue;
+    if (!near(at, [...lines[header].matchAll(/Question I[dD]/g)].map((x) => x.index ?? 0))) continue;
+    const dates = [...lines[dateLine].matchAll(EXAM_DATE)];
+    if (!dates.length) continue;
+    const pick = <T extends RegExpMatchArray>(list: T[]) =>
+      list.filter((x) => (x.index ?? 0) <= at + 3).pop() ?? list[0];
+    const d = dates.length > 1 ? pick(dates) : dates[0];
+    const subjects: RegExpMatchArray[] = [];
+    for (let j = Math.min(dateLine, header); j < i; j++) {
+      for (const s of lines[j].matchAll(SUBJECT)) subjects.push(s);
+    }
+    const sub = dates.length > 1 ? pick(subjects.sort((a, b) => (a.index ?? 0) - (b.index ?? 0))) : subjects.pop();
+    const shift = d[5] ? Number(d[5]) : SHIFT_WORD[(d[4] ?? "").toLowerCase()];
+    if (!shift || !sub) continue;
+    return { date: `${d[3]}-${d[2]}-${d[1]}`, shift, subject: sub[1].trim() };
+  }
+  return undefined;
+}
+
+// ── The transcription ────────────────────────────────────────────────────────
+
+export type CuetHindi = { text: string; options: string[]; context?: string };
+export type CuetRow = {
+  /** Position in the paper, "1".."50". */
+  ref: string;
+  /** NTA's printed Question Number (global across a sitting's subjects). */
+  nta?: string;
+  qid: string;
+  /** The four printed option ids, option 1 first. */
+  optionIds: string[];
+  chapter: string;
+  subtopic: string;
+  context?: string;
+  text: string;
+  options: string[];
+  figure?: { file: string; page: string; region: [number, number, number, number]; note?: string };
+  hi?: CuetHindi;
+  /** Where the two printed languages differ: shown to students as a notice. Waives the number check. */
+  printNote?: string;
+  _flag?: string;
+};
+export type CuetPaper = { paper: string; _transcription?: string; rows: CuetRow[] };
+export type Chapter = { name: string; subtopics: readonly string[] };
+
+const DEVANAGARI = /[\u0900-\u097F]/;
+const sameBag = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/**
+ * Everything checkable before a question is solved: shape, taxonomy, id order
+ * (question ids run +1 and option ids in fours through a paper), and the Hindi
+ * (present where the paper prints it, real Devanagari, four options, the same
+ * numbers as the English unless a printNote says why not).
+ */
+export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Chapter[]; hindi: boolean; count: number }): string[] {
+  const out: string[] = [];
+  if (paper.rows.length !== opts.count) out.push(`${paper.paper}: ${paper.rows.length} rows, expected ${opts.count}`);
+  let prev: CuetRow | undefined;
+  for (const [i, r] of paper.rows.entries()) {
+    const at = `${paper.paper} Q${r.ref}`;
+    if (r.ref !== String(i + 1)) out.push(`${at}: ref out of order (row ${i + 1})`);
+    const leaked = Object.keys(r).filter((k) => /answer|correct|key|solution/i.test(k));
+    if (leaked.length) out.push(`${at}: answer-shaped field (${leaked.join(", ")}) in the questions file`);
+    if (!/^\d{9,13}$/.test(r.qid ?? "")) out.push(`${at}: no NTA question id`);
+    const ids = (r.optionIds ?? []).map((x) => (/^\d+$/.test(x) ? BigInt(x) : -1n));
+    if (ids.length !== 4 || ids.some((x, k) => x < 0n || x !== ids[0] + BigInt(k))) out.push(`${at}: option ids are not four consecutive numbers`);
+    if (prev && /^\d+$/.test(prev.qid) && /^\d+$/.test(r.qid ?? "") && BigInt(r.qid) <= BigInt(prev.qid)) {
+      out.push(`${at}: question id ${r.qid} does not follow Q${prev.ref}'s ${prev.qid}`);
+    }
+    const ch = opts.taxonomy.find((c) => c.name === r.chapter);
+    if (!ch) out.push(`${at}: chapter "${r.chapter}" is not in the taxonomy`);
+    else if (!ch.subtopics.includes(r.subtopic)) out.push(`${at}: subtopic "${r.subtopic}" is not one of ${r.chapter}'s`);
+    if (r.options?.length !== 4) out.push(`${at}: needs 4 options, has ${r.options?.length ?? 0}`);
+    else if (new Set(r.options.map((o) => o.trim())).size !== 4) out.push(`${at}: duplicate option text`);
+    if (!r.text?.trim()) out.push(`${at}: empty text`);
+    out.push(...textIssues(`${at} text`, r.text), ...textIssues(`${at} context`, r.context));
+    for (const [k, o] of (r.options ?? []).entries()) out.push(...textIssues(`${at} option ${k + 1}`, o));
+    if (r.figure && !/^q\d{2}\.png$/.test(r.figure.file)) out.push(`${at}: figure file must be qNN.png`);
+
+    if (opts.hindi) {
+      const hi = r.hi;
+      if (!hi) out.push(`${at}: no Hindi`);
+      else {
+        if (hi.options?.length !== 4) out.push(`${at}: Hindi has ${hi.options?.length ?? 0} options`);
+        if (!DEVANAGARI.test(hi.text ?? "") && /[A-Za-z]{3,}/.test((r.text ?? "").replace(/\\([\s\S]*?\\)/g, " "))) {
+          out.push(`${at}: Hindi text carries no Devanagari`);
+        }
+        if (Boolean(hi.context) !== Boolean(r.context)) out.push(`${at}: context in one language only`);
+        out.push(...textIssues(`${at} hi text`, hi.text), ...textIssues(`${at} hi context`, hi.context));
+        for (const [k, o] of (hi.options ?? []).entries()) out.push(...textIssues(`${at} hi option ${k + 1}`, o));
+        if (!r.printNote?.trim()) {
+          const pair = (name: string, en?: string, h?: string) => {
+            const a = numberBag(en ?? "");
+            const b = numberBag(h ?? "");
+            if (!sameBag(a, b)) out.push(`${at}: ${name} numbers differ (en ${a.join(" ") || "-"}, hi ${b.join(" ") || "-"}); fix the misread or add a printNote`);
+          };
+          pair("text", r.text, hi.text);
+          pair("context", r.context, hi.context);
+          for (let k = 0; k < Math.min(r.options?.length ?? 0, hi.options?.length ?? 0); k++) pair(`option ${k + 1}`, r.options[k], hi.options[k]);
+        }
+      }
+    }
+    prev = r;
+  }
+  return out;
+}
+
+/**
+ * Every row's answer, resolved through answerFor with the row's own option ids,
+ * as one KeySection so the UGC NET lane's crosscheck and assemblePaper can be
+ * reused unchanged. A row the key cannot answer becomes an issue, never a guess.
+ */
+export function keySectionFor(key: CuetKey, rows: readonly Pick<CuetRow, "ref" | "qid" | "optionIds">[]): { section: KeySection; issues: string[] } {
+  const answers = new Map<string, KeyValue>();
+  const issues: string[] = [];
+  for (const r of rows) {
+    try {
+      const v = answerFor(key, r);
+      if (v) answers.set(r.qid, v);
+      else issues.push(`Q${r.ref}: question id ${r.qid} is not in the key`);
+    } catch (e) {
+      issues.push(`Q${r.ref}: ${(e as Error).message}`);
+    }
+  }
+  return { section: { code: 0, subject: "", date: "", shift: 1, answers }, issues };
+}
+
+const PRINT_NOTE = "The Hindi and English versions of this question differ.";
+
+/** A printNote joins the row's adjudication notice (or makes one). */
+export function withPrintNotes(rows: readonly CuetRow[], adjudications: readonly Adjudication[]): Adjudication[] {
+  const out = new Map(adjudications.map((a) => [a.ref, { ...a }]));
+  for (const r of rows) {
+    if (!r.printNote) continue;
+    const note = `${PRINT_NOTE} ${r.printNote}`;
+    const a = out.get(r.ref) ?? { ref: r.ref };
+    a.notice = a.notice ? `${a.notice} ${note}` : note;
+    out.set(r.ref, a);
+  }
+  return [...out.values()];
+}
+

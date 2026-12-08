@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerFor, parseCuetKey, type CuetKey } from "../scripts/cuet/lib";
+import { answerFor, cuetPaperIssues, keySectionFor, parseCuetKey, sittingOf, withPrintNotes, type CuetKey, type CuetPaper, type CuetRow } from "../scripts/cuet/lib";
 
 // Real lines from NTA's final keys (pdftotext -layout), C:\Vilas\PYQVault\CUET_UG\keys.
 
@@ -155,5 +155,128 @@ describe("answerFor: one row's answer from the key", () => {
   it("option-number key: looked up by question id", () => {
     expect(answerFor(k25, { qid: "226895668079" })).toEqual({ kind: "multi", options: [1, 4] });
     expect(answerFor(k25, { qid: "226895672531" })).toEqual({ kind: "dropped" });
+  });
+});
+
+describe("sittingOf: the key section a question id sits under", () => {
+  const K26 = [
+    "Exam Date: 11-05-2026 (First)        NATIONAL TESTING AGENCY",
+    "                               Subject : 101 - English",
+    "Question Id.  Key                          Question Id.  Key",
+    "226895771725 2268952992331                 226895771772 2268952992512",
+    "Exam Date: 24-05-2026 (Second) Subject : 322 - Physics",
+    "Question Id.  Key           Question Id.  Key",
+    "226895791657 2268953070049  226895791702 2268953070230",
+  ].join("\n");
+  const K25 = [
+    "Exam Date: 13.05.2025 (First )                                      Subject :101 - English",
+    "Question Id.  Key                               Question Id.  Key",
+    "226895668074 3                                  226895668122 2",
+  ].join("\n");
+  const K23 = [
+    "Question ID  Correct Option ID    Question ID  Correct Option ID    Question ID  Correct Option ID",
+    "Exam Date : 21.05.2023 Shift : 1  Exam Date : 21.05.2023 Shift : 1  Exam Date : 21.05.2023 Shift : 2",
+    "Subject : English (101)",
+    "                                  Subject : General Test (501)      Subject : Physics (322)",
+    "6323865326   63238621302          6323865376   63238621504          6323865430   63238621717,",
+  ].join("\n");
+
+  it("2026: the nearest header above, date and shift word", () => {
+    expect(sittingOf(K26, "226895771772")).toEqual({ date: "2026-05-11", shift: 1, subject: "101 - English" });
+    expect(sittingOf(K26, "226895791702")).toEqual({ date: "2026-05-24", shift: 2, subject: "322 - Physics" });
+  });
+  it("2025: dotted date, '(First )'", () => {
+    expect(sittingOf(K25, "226895668122")).toEqual({ date: "2025-05-13", shift: 1, subject: "101 - English" });
+  });
+  it("2023: the header of the id's own column", () => {
+    expect(sittingOf(K23, "6323865326")).toEqual({ date: "2023-05-21", shift: 1, subject: "English (101)" });
+    expect(sittingOf(K23, "6323865376")).toEqual({ date: "2023-05-21", shift: 1, subject: "General Test (501)" });
+    expect(sittingOf(K23, "6323865430")).toEqual({ date: "2023-05-21", shift: 2, subject: "Physics (322)" });
+  });
+  it("an id the key does not hold: undefined; an option id is not a question id", () => {
+    expect(sittingOf(K26, "999999999999")).toBeUndefined();
+    expect(sittingOf(K26, "2268953070049")).toBeUndefined();
+  });
+});
+
+describe("cuetPaperIssues: a transcription before anything is solved", () => {
+  const TAX = [{ name: "Electric Charges and Fields", subtopics: ["Electric Flux and Gauss's Law"] }];
+  const row = (n: number, extra: Record<string, unknown> = {}) => ({
+    ref: String(n),
+    qid: String(226895791656 + n),
+    optionIds: [0, 1, 2, 3].map((k) => String(2268953070049n + BigInt(4 * (n - 1) + k))),
+    chapter: "Electric Charges and Fields",
+    subtopic: "Electric Flux and Gauss's Law",
+    text: `Charge ${n} C is enclosed. The flux is`,
+    options: ["zero", "q/e0", "2q", "q/2"],
+    hi: { text: `${n} C आवेश घिरा है। फ्लक्स है`, options: ["शून्य", "q/e0", "2q", "q/2"] },
+    ...extra,
+  });
+  const paper = (rows: unknown[]): CuetPaper => ({ paper: "2026-physics", rows: rows as CuetPaper["rows"] });
+  const opts = { taxonomy: TAX, hindi: true, count: 2 };
+
+  it("a clean paper has no issues", () => {
+    expect(cuetPaperIssues(paper([row(1), row(2)]), opts)).toEqual([]);
+  });
+  it("names an unknown chapter or subtopic", () => {
+    const out = cuetPaperIssues(paper([row(1, { chapter: "Optics" }), row(2, { subtopic: "Lenses" })]), opts);
+    expect(out.join("\n")).toMatch(/Q1: chapter "Optics"/);
+    expect(out.join("\n")).toMatch(/Q2: subtopic "Lenses"/);
+  });
+  it("needs four consecutive option ids and ids in printed order", () => {
+    const bad = row(2, { optionIds: ["2268953070053", "2268953070054", "2268953070056", "2268953070057"] });
+    expect(cuetPaperIssues(paper([row(1), bad]), opts).join("\n")).toMatch(/Q2: option ids are not four consecutive/);
+    const skip = row(2, { qid: "226895791600" });
+    expect(cuetPaperIssues(paper([row(1), skip]), opts).join("\n")).toMatch(/Q2: question id .* does not follow/);
+  });
+  it("counts rows and refuses an answer-shaped field", () => {
+    expect(cuetPaperIssues(paper([row(1)]), opts).join("\n")).toMatch(/1 rows, expected 2/);
+    expect(cuetPaperIssues(paper([row(1), row(2, { answer: "A" })]), opts).join("\n")).toMatch(/answer-shaped/);
+  });
+  it("Hindi: required when the paper prints it, Devanagari, 4 options", () => {
+    expect(cuetPaperIssues(paper([row(1), row(2, { hi: undefined })]), opts).join("\n")).toMatch(/Q2: no Hindi/);
+    expect(cuetPaperIssues(paper([row(1), row(2, { hi: { text: "Charge is enclosed", options: ["a", "b", "c", "d"] } })]), opts).join("\n")).toMatch(/Q2: Hindi text carries no Devanagari/);
+    expect(cuetPaperIssues(paper([row(1), row(2, { hi: { text: "घिरा", options: ["a", "b", "c"] } })]), opts).join("\n")).toMatch(/Q2: Hindi has 3 options/);
+    expect(cuetPaperIssues(paper([row(1), row(2, { hi: undefined })]), { ...opts, hindi: false })).toEqual([]);
+  });
+  it("Hindi: a number that differs from the English is an issue unless a printNote explains it", () => {
+    const differ = { hi: { text: "2.5 C आवेश घिरा है।", options: ["शून्य", "q/e0", "2q", "q/2"] } };
+    expect(cuetPaperIssues(paper([row(1), row(2, differ)]), opts).join("\n")).toMatch(/Q2: text numbers differ/);
+    expect(cuetPaperIssues(paper([row(1), row(2, { ...differ, printNote: "The Hindi paper prints 2.5 C." })]), opts)).toEqual([]);
+  });
+});
+
+describe("keySectionFor: each row's answer from the key, as a KeySection for assemblePaper", () => {
+  const k = parseCuetKey(KEY_2026, { answers: "option-id" });
+  it("resolves rows and reports a misread option id or an id the key lacks", () => {
+    const res = keySectionFor(k, [
+      { ref: "1", qid: "226895771725", optionIds: opts("2268952992329") },
+      { ref: "2", qid: "226895771725", optionIds: opts("2268952992400") },
+      { ref: "3", qid: "999999999999", optionIds: opts("2268952992329") },
+    ]);
+    expect(res.section.answers.get("226895771725")).toEqual({ kind: "single", option: 3 });
+    expect(res.issues.join("\n")).toMatch(/Q2: .*re-read the option ids/);
+    expect(res.issues.join("\n")).toMatch(/Q3: question id 999999999999 is not in the key/);
+  });
+});
+
+describe("withPrintNotes", () => {
+  const row = (ref: string, printNote?: string) =>
+    ({ ref, qid: "1", optionIds: [], chapter: "", subtopic: "", text: "", options: [], ...(printNote ? { printNote } : {}) }) as CuetRow;
+
+  it("makes a notice from a printNote, saying the two languages differ", () => {
+    const out = withPrintNotes([row("1"), row("2", "Hindi prints 2.5.")], []);
+    expect(out).toEqual([{ ref: "2", notice: "The Hindi and English versions of this question differ. Hindi prints 2.5." }]);
+  });
+
+  it("joins an adjudication's own notice and keeps its other fields", () => {
+    const out = withPrintNotes([row("3", "Hindi prints 4.")], [{ ref: "3", notice: "Read 1 as I.", solution: "S" }]);
+    expect(out).toEqual([{ ref: "3", notice: "Read 1 as I. The Hindi and English versions of this question differ. Hindi prints 4.", solution: "S" }]);
+  });
+
+  it("does not change the adjudications it was given", () => {
+    const adj = [{ ref: "3", notice: "x" }];
+    withPrintNotes([row("3", "y")], adj);
+    expect(adj[0].notice).toBe("x");
   });
 });
