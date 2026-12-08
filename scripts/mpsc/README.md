@@ -163,6 +163,7 @@ from the text layer or OCR. Before merging a paper, grep its `t*.json` for `{{`.
 | 2014 (H03) | 64/80 | Q7 |
 | 2015 (W05) | 59/80 | Q51, Q63, Q67, Q73 |
 | 2016 (O07) | 61/80 | Q35, Q57, Q61, Q62, Q69 |
+| 2017 (X08) | 70/75 | Q6, Q25, Q30, Q55, Q68 |
 | 2018 (G11) | 73/80 | Q14 |
 | 2019 (U12) | 68/80 | Q12, Q71, Q72 |
 | 2020 (Z13) | 68/80 | Q66 |
@@ -175,6 +176,13 @@ Marking, from clause 7(b) of each cover: +2.5; a wrong answer costs one-third
 Decision Making scores the picked option's marks and is never penalised
 (`optionMarks` on the mock question). 2015's final key (p.3) also waives the
 penalty on Q46-50 and Q71-75 (`noPenalty`). 17 cancelled questions ride as grace.
+
+**CSAT 2017 (X08, 2 Apr 2017, added 2026-12-08):** not in the 2013-2022 scan;
+booklet and final key from mpscmaterial.com, transcribed by hand. Five cancelled,
+plus four doubtful keys (Q9, Q10, Q27, Q48) kept with a notice and grace (Key
+doubts ledger, `KEY_DOUBTS.md`). Decision Making Q76-80 score per option
+(`ssp-csat-2017.graded.json`). PUBLIC with its mock `mpsc-ssp-csat-2017`, at the
+2013-2020 marking. CSAT 2022 is still absent.
 
 # MPSC State Services Prelims 2023-2025 — GS and CSAT
 
@@ -316,9 +324,18 @@ legend, page number and date on one line (`parseKeyLines` sets aside a line that
 does not open with a question number), and 2016-aso Q5 prints ".3"
 (`STRAY_DOT_KEYS` in extract.py). All seven balance across the four sets.
 
-**Skipped:** Clerk-Typist 2015 (R06) and Tax Assistant 2015 (Z05) and 2016 (A08)
-are single-stage papers, 200 questions in 2 hours (Tax Assistant adds Book-keeping
-and Accountancy), not this test. Their files are in `MPSC_2015_DIR`.
+**Single-stage Group C papers (2026-12-08):** Clerk-Typist 2015 (R06) and Tax
+Assistant 2015 (Z05) and 2016 (A08) are 200 questions in 2 hours, not the
+100-question test: GS and arithmetic bilingual, a Marathi and an English section,
+and on Tax Assistant 50 Book-keeping and Accountancy questions (a new gbc
+subject). Files in `MPSC_2015_DIR`; transcribed by hand in the main session. They
+build on their own mock blueprint, `MPSC_GBC_200_PAPER` (code `gat-200`, label
+"Exam": 200 q, 400 marks, 120 min, +2 / -0.5, `GBC_200_PAPERS` in
+`scripts/mocks/mpscSittings.ts`), so the 100-question blueprints keep their
+shape. All three PUBLIC with their mocks published 2026-12-08 (`mpsc-2015-c-clerk`,
+`mpsc-2015-c-ta`, `mpsc-2016-c-ta`), and the Group B & C homework plans read
+them (English and Marathi now span 5 papers). A notice on a Marathi-only row is
+written in Marathi.
 
 | paper | sat | blind vs final key | cancelled (final key) | committed |
 |---|---|---|---|---|
@@ -329,6 +346,9 @@ and Accountancy), not this test. Their files are in `MPSC_2015_DIR`.
 | 2016-psi (V08) | 12 Mar 2017 | 89/100 (5 of the misses are MPSC's cancellations) | Q3, Q14, Q36, Q44, Q45 | PRIVATE, 2026-12-07 (print notes Q3, Q54, Q55; 3 figures) |
 | 2017-c-clerk (G09) | 11 Jun 2017 | 97/100 | Q24 | PRIVATE, 2026-12-07 (3 figures, show-through cleaned; notice Q32) |
 | 2017-c-ta (U09) | 20 Aug 2017 | 98/100 | Q24, Q96 | PRIVATE, 2026-12-07 (3 figures, show-through cleaned; notice Q40). English section is Q26-45 (20 questions) |
+| 2015-c-clerk (R06) | 11 Oct 2015 | 178/193 | Q36, Q39, Q81, Q103, Q110, Q125, Q131 | PUBLIC, 2026-12-08 (revised key; notices Q128, Q165: no option correct) |
+| 2015-c-ta (Z05) | 7 Jun 2015 | 183/197 | Q25, Q135, Q189 | PUBLIC, 2026-12-08 (revised key; notice Q50) |
+| 2016-c-ta (A08) | 28 Aug 2016 | 189/194 | Q13, Q45, Q142, Q151, Q175, Q177 | PUBLIC, 2026-12-08 (final key; the 5 disagreements re-read, key stands) |
 
 ### Key doubts (2015-2017): SETTLED 2026-12-07
 
@@ -342,6 +362,9 @@ and Accountancy), not this test. Their files are in `MPSC_2015_DIR`.
 | 2016-sti Q96 | (2) | The folded quarter shows a tall rectangle; folding never rotates, so (2)'s horizontal bars cannot give it; (4) folds onto it exactly. |
 | 2016-sti Q90 | (2) | Defective as printed: "birdhouse" codes in reverse order, "bluebird" and "bluebell" in order. The key follows two of three. |
 | 2015-aso Q62 | (2) Employment Guarantee Act 2005 | Defective as printed: the stem says rural AND urban families; the Act covers rural only. |
+| 2015-c-clerk Q128 | (3) 6:26 pm | No option correct: a watch 26 minutes fast reads 6:00 pm at about 5:34 pm. |
+| 2015-c-clerk Q165 | (2) 25 | No option correct: 25 is the number of students; each got 5 notebooks. |
+| 2015-c-ta Q50 | (3) | As printed, (3) asks the listener to use their own bike; (1) is the polite request to borrow. |
 
 # MPSC Forest Service + Agriculture Service Prelims
 
