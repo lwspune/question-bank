@@ -49,13 +49,15 @@ def strip_frame(im):
     return Image.fromarray(a)
 
 
-def cut(doc, box):
+def cut(doc, box, keep_frame=False):
+    """keep_frame: the figure's own edge is a full-width line (a box drawn in it), so do not strip it."""
     page, top, bottom, left, right = box
     p = doc[page - 1]
     r = p.rect
     clip = fitz.Rect(r.width * left, r.height * top, r.width * right, r.height * bottom)
     pix = p.get_pixmap(dpi=DPI, clip=clip)
-    return trim(strip_frame(trim(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))))
+    im = trim(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
+    return im if keep_frame else trim(strip_frame(im))
 
 
 def stack(parts):
@@ -91,7 +93,7 @@ def main(paper):
     made = []
     for n in sorted(spec, key=int):
         s = spec[n]
-        parts = [cut(doc, b) for b in s["boxes"]]
+        parts = [cut(doc, b, s.get("keepFrame", False)) for b in s["boxes"]]
         im = grid(parts, s["grid"]) if s.get("grid") else (parts[0] if len(parts) == 1 else stack(parts))
         path = out_dir / f"Q{int(n):02d}.png"
         im.save(path, optimize=True)

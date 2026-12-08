@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { JEE_ADV_LAYOUTS, jeeAdvPaper, jeeAdvSlot, totalMarks, totalQuestions } from "../src/lib/mocks/blueprints";
 import { assignSection } from "../src/lib/mocks/reconstruct";
 import { CATALOG } from "../scripts/jee-adv/config";
-import { jadvSitting, parseAnswerCell, planJadvPaper, type JadvQuestion } from "../scripts/jee-adv/lib";
+import { jadvSitting, parseAnswerCell, planJadvPaper, solutionKeyIssue, type JadvQuestion } from "../scripts/jee-adv/lib";
 import type { UceedKey } from "../scripts/uceed/lib";
 
 describe("JEE Advanced layouts, as each paper's instructions print them", () => {
@@ -43,6 +43,11 @@ describe("JEE Advanced layouts, as each paper's instructions print them", () => 
 });
 
 describe("parseAnswerCell: the final key as printed", () => {
+  it("reads a question the key gives marks to all as cancelled, with the reason", () => {
+    const note = "The official final key gives full marks to every candidate for this question.";
+    expect(parseAnswerCell("mcq", "MARKS TO ALL")).toEqual({ type: "MCQ", cancelled: note });
+    expect(parseAnswerCell("msq", "Marks to all")).toEqual({ type: "MSQ", cancelled: note });
+  });
   it("reads single letters, two accepted letters, and option sets", () => {
     expect(parseAnswerCell("mcq", "D")).toEqual({ type: "MCQ", value: "D" });
     expect(parseAnswerCell("mcq", "A or B")).toEqual({ type: "MCQ", value: "A", also: ["B"] });
@@ -142,5 +147,30 @@ describe("planJadvPaper", () => {
   it("asks for every slot of the paper when complete", () => {
     const plan = planJadvPaper("2026-p1", { year: 2026, questions: [q(1)] }, key([{ n: 1, type: "MCQ", value: "D" }]));
     expect(plan.issues).toContain("the paper has 48 questions, the transcription 1");
+  });
+});
+
+describe("solutionKeyIssue: the solution's stated answer against the key", () => {
+  // The key cells are read in text-stream order, which can swap two answers on a page (2025 P2
+  // Chemistry Q13/Q14 came out swapped). A solution derived blind catches it, if compared.
+  const sol = (a: string) => `Working.\n\n**Answer: ${a}**`;
+  it("accepts a matching MCQ, MSQ set and a numerical value inside the range", () => {
+    expect(solutionKeyIssue(sol("(C)"), { n: 1, type: "MCQ", value: "C" })).toBeNull();
+    expect(solutionKeyIssue(sol("(A), (C)"), { n: 2, type: "MSQ", sets: [["A", "C"]] })).toBeNull();
+    expect(solutionKeyIssue(sol("2.49"), { n: 3, type: "NAT", range: [2.4, 2.55] })).toBeNull();
+    expect(solutionKeyIssue(sol("-2"), { n: 4, type: "NAT", value: -2 })).toBeNull();
+  });
+  it("names a disagreement", () => {
+    expect(solutionKeyIssue(sol("2.49"), { n: 45, type: "NAT", range: [105.4, 105.6] })).toMatch(/2\.49/);
+    expect(solutionKeyIssue(sol("(A), (B)"), { n: 5, type: "MSQ", sets: [["A", "B", "C"]] })).not.toBeNull();
+    expect(solutionKeyIssue(sol("(B)"), { n: 1, type: "MCQ", value: "C" })).not.toBeNull();
+  });
+  it("needs an Answer line unless the question is cancelled", () => {
+    expect(solutionKeyIssue("No answer here.", { n: 1, type: "MCQ", value: "C" })).toMatch(/no/i);
+    expect(solutionKeyIssue("No option is right.", { n: 1, type: "MCQ", cancelled: "x" })).toBeNull();
+  });
+  it("accepts any answer the key also accepts", () => {
+    expect(solutionKeyIssue(sol("0.75"), { n: 1, type: "NAT", range: [0.5, 0.5], also: [0.75] })).toBeNull();
+    expect(solutionKeyIssue(sol("(D)"), { n: 1, type: "MCQ", value: "B", also: ["D"] })).toBeNull();
   });
 });

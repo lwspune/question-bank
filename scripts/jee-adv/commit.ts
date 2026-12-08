@@ -32,7 +32,7 @@ import { parseCommitRows } from "../ssc-cgl/rows";
 import { numericPayload, toCommitRow, type PlannedRow, type UceedKey, type UceedPaper } from "../uceed/lib";
 import { jeeAdvSlot } from "../../src/lib/mocks/blueprints";
 import { CREATED_BY, DATA, EXAM_NAME, ORG_ID, figurePath } from "./config";
-import { jadvSitting, planJadvPaper } from "./lib";
+import { jadvSitting, planJadvPaper, solutionKeyIssue } from "./lib";
 
 /** The words that will render italic or bold, outside code: listed for a person to confirm. */
 function emphasis(text: string): string[] {
@@ -50,8 +50,16 @@ async function main() {
   const sitting = jadvSitting(paper);
   const read = <T>(f: string): T => JSON.parse(readFileSync(join(DATA, f), "utf8"));
   const transcription = read<UceedPaper>(`${paper}.questions.json`);
-  const plan = planJadvPaper(paper, transcription, read<UceedKey>(`${paper}.key.json`));
+  const key = read<UceedKey>(`${paper}.key.json`);
+  const plan = planJadvPaper(paper, transcription, key);
   const issues = [...plan.issues];
+  // Each blind-derived solution must reach the key's answer (a swapped key cell shows up here).
+  const keyByN = new Map(key.answers.map((a) => [a.n, a]));
+  for (const q of transcription.questions) {
+    const k = keyByN.get(q.n);
+    const issue = k ? solutionKeyIssue(q.solution ?? "", k) : null;
+    if (issue) issues.push(issue);
+  }
 
   const fig = (r: PlannedRow) => (r.figure ? figurePath(paper, r.n) : null);
   for (const r of plan.rows) {

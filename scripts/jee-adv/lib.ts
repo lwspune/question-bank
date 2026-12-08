@@ -45,7 +45,15 @@ function natPart(cell: string): { value: number } | { range: [number, number] } 
 }
 
 /** One answer cell of the solutions booklet ("A or B", "BD or D", "[3.9 TO 4.1]") as a key entry. */
+/** The notice on a question the organiser's final key gives marks to all for. */
+const MARKS_TO_ALL = "The official final key gives full marks to every candidate for this question.";
+
 export function parseAnswerCell(kind: Kind, cell: string): Cell {
+  if (/^marks to all$/i.test(cell.trim())) {
+    if (kind === "msq") return { type: "MSQ", cancelled: MARKS_TO_ALL };
+    if (kind === "mcq" || kind === "match") return { type: "MCQ", cancelled: MARKS_TO_ALL };
+    throw new Error(`a numerical answer keyed "${cell}" has no cancelled form in the bank`);
+  }
   const parts = cell.trim().split(/\s+or\s+/i);
   if (kind === "mcq" || kind === "match") {
     if (parts.some((p) => !LETTERS.test(p.trim()))) throw new Error(`MCQ key "${cell}" is not A-D`);
@@ -135,4 +143,27 @@ export function planJadvPaper(paper: string, transcription: UceedPaper, key: Uce
   if (!extra.length) return plan;
   const bad = new Set(extra.map((e) => /^Q(\d+)/.exec(e)?.[1]).filter(Boolean).map(Number));
   return { ...plan, rows: plan.rows.filter((r) => !bad.has(r.n)), issues: [...plan.issues, ...extra] };
+}
+
+/**
+ * The solution's closing `**Answer: ...**` against the key: null when they agree, else the issue.
+ * The key cells are read in text-stream order, which can swap two answers on one page (2025 P2
+ * Chemistry Q13/Q14 did), so every blind-derived solution is held to the key before a commit.
+ */
+export function solutionKeyIssue(solution: string, key: KeyEntry): string | null {
+  if ("cancelled" in key) return null;
+  const m = [...solution.matchAll(/\*\*Answer:\s*([^*]+)\*\*/g)].pop();
+  if (!m) return `Q${key.n}: the solution has no **Answer: ...** line`;
+  const said = m[1].trim();
+  let ok: boolean;
+  if (key.type === "MCQ") ok = [key.value, ...(key.also ?? [])].includes(said.replace(/[()\s]/g, ""));
+  else if (key.type === "MSQ") {
+    const got = (said.match(/[A-D]/g) ?? []).sort().join("");
+    ok = key.sets.some((s) => [...s].sort().join("") === got);
+  } else {
+    const v = Number(said);
+    const within = (lo: number, hi: number) => v >= lo - 1e-9 && v <= hi + 1e-9;
+    ok = Number.isFinite(v) && (("range" in key ? within(...key.range) : within(key.value, key.value)) || (key.also ?? []).some((a) => within(a, a)));
+  }
+  return ok ? null : `Q${key.n}: the solution says ${said}, the key says ${JSON.stringify(key)}`;
 }

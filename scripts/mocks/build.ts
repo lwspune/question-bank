@@ -878,7 +878,9 @@ async function buildIat(db: SupabaseClient, run: RunState) {
 /** JEE Advanced, one mock per committed paper (jeeAdvSittings.ts), each on its own blueprint; grace from flawed.json. */
 async function buildJeeAdv(db: SupabaseClient, run: RunState) {
   for (const s of jeeAdvSittings()) {
-    await buildFromSourceFiles(db, jeeAdvPaper(s.key), [s], run, "jeeAdvSittings.ts");
+    const grace = new Set(s.graceRows);
+    const prepare = (rows: PaperQuestionRow[]) => rows.map((r) => (r.sourceRow !== null && grace.has(r.sourceRow) ? { ...r, grace: true } : r));
+    await buildFromSourceFiles(db, jeeAdvPaper(s.key), [{ ...s, prepare }], run, "jeeAdvSittings.ts");
   }
 }
 
