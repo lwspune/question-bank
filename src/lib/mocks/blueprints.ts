@@ -1660,6 +1660,41 @@ export const MOCK_BLUEPRINTS: readonly MockPaperBlueprint[] = [
 ];
 
 /**
+ * CUET UG, one paper per subject as NTA set the 2025-2026 papers: 50 compulsory
+ * MCQs, 5 marks each, 1 off for a wrong answer, 60 minutes. 2023-2024 printed
+ * "attempt any 40 of 50" and are scored here as 50 compulsory (owner,
+ * 2026-12-08). The section's subject is the bank subject (scripts/cuet/config.ts
+ * SUBJECTS). A question NTA dropped or keyed two ways stays in as grace.
+ */
+export const CUET_SUBJECT_NAMES = {
+  english: "English",
+  "general-test": "General Test",
+  physics: "Physics",
+  chemistry: "Chemistry",
+  mathematics: "Mathematics",
+  biology: "Biology",
+  accountancy: "Accountancy",
+  economics: "Economics",
+  "business-studies": "Business Studies",
+} as const;
+export type CuetSubjectSlug = keyof typeof CUET_SUBJECT_NAMES;
+
+export function cuetPaper(subject: CuetSubjectSlug): MockPaperBlueprint {
+  const name = CUET_SUBJECT_NAMES[subject];
+  return {
+    code: subject,
+    examName: "CUET UG",
+    examSlug: "cuet-ug",
+    paperLabel: name,
+    durationSecs: 60 * 60,
+    marking: { correct: 5, wrong: -1 },
+    sections: [{ key: subject, label: name, subjects: [name], count: 50 }],
+  };
+}
+
+export const CUET_PAPERS: readonly MockPaperBlueprint[] = (Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[]).map(cuetPaper);
+
+/**
  * Every blueprint (incl. exams with bespoke build paths) — for getBlueprint.
  *
  * EVERY shipped paper must be listed. CDS GK and CDS Elementary Mathematics were
@@ -1712,6 +1747,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   IMAT_PAPER,
   ENEM_DAY_2,
   gatePaper(), // one shape for every GATE CS paper (gateSittings.ts)
+  ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,

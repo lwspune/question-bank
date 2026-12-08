@@ -1,0 +1,60 @@
+/**
+ * CUET UG sittings for the mock builder: one mock per committed subject paper
+ * (scripts/cuet/commit.ts writes one source file per paper), each on its
+ * subject's blueprint (cuetPaper in src/lib/mocks/blueprints.ts).
+ *
+ * A paper is listed in CUET_MOCK_PAPERS once its commit lands. A question NTA
+ * dropped or keyed two ways rides as grace (src/lib/mocks/flawed.json), never
+ * shortening the paper.
+ *
+ * Unit-tested in tests/mock-cuet.test.ts.
+ */
+import type { PaperQuestionRow } from "../../src/lib/mocks/reconstruct";
+import { CUET_SUBJECT_NAMES, type CuetSubjectSlug } from "../../src/lib/mocks/blueprints";
+import { paperById, sourceFile } from "../cuet/config";
+
+export type CuetSitting = { key: string; subject: CuetSubjectSlug; year: number; sourceFile: string; slug: string; title: string };
+
+/** The papers committed to the bank. Add a paper id here when its commit lands. */
+export const CUET_MOCK_PAPERS: readonly string[] = [
+  "2026-english",
+  "2026-general-test",
+  "2026-physics",
+  "2026-chemistry",
+  "2026-mathematics",
+  "2026-biology",
+  "2026-accountancy",
+  "2026-economics",
+  "2026-business-studies",
+];
+
+const ORDER = Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[];
+
+export function deriveCuetSittings(papers: readonly string[]): CuetSitting[] {
+  return papers
+    .map((id) => paperById(id))
+    .sort((a, b) => b.year - a.year || ORDER.indexOf(a.subject) - ORDER.indexOf(b.subject))
+    .map((p) => ({
+      key: p.id,
+      subject: p.subject,
+      year: p.year,
+      sourceFile: sourceFile(p),
+      slug: `cuet-ug-${p.id}`,
+      title: `CUET UG ${p.year} ${CUET_SUBJECT_NAMES[p.subject]}`,
+    }));
+}
+
+/**
+ * Papers printing more than 50 questions: a core plus optional sections, of which
+ * a candidate answers one. 2026 Accountancy prints Q1-45 core, Q46-50 Analysis of
+ * Financial Statements, Q51-55 Computerized Accounting Systems; its mock is the
+ * core plus the first optional section, so it stays 50 (every section is in the bank).
+ */
+export function cuetPrepare(paper: string): ((rows: PaperQuestionRow[]) => PaperQuestionRow[]) | undefined {
+  if (paper === "2026-accountancy") return (rows) => rows.filter((r) => (r.sourceRow ?? 0) <= 50);
+  return undefined;
+}
+
+export function cuetSittings(): CuetSitting[] {
+  return deriveCuetSittings(CUET_MOCK_PAPERS);
+}
