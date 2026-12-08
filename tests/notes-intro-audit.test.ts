@@ -125,9 +125,17 @@ describe("longestSentenceWords", () => {
   it("does not split on a decimal point", () => {
     expect(longestSentenceWords("The value 2.5 metres is fixed.")).toBe(6);
   });
+
+  it("ends a Hindi sentence at the danda (RMS CET Class 9 Hindi, 2026-12-08)", () => {
+    expect(longestSentenceWords("इसमें 44 प्रश्न हैं। हर भेद याद करें।")).toBe(4);
+  });
 });
 
 describe("leadsWithBankFact", () => {
+  it("reads only the first Hindi sentence, which ends at the danda", () => {
+    expect(leadsWithBankFact("हर भेद याद करें। इसमें 44 प्रश्न हैं।")).toBe(false);
+  });
+
   it("accepts a digit count, a spelled-out count and a per-paper rate", () => {
     expect(leadsWithBankFact("165 past-year questions across 2017–2026 cluster around a few techniques. More.")).toBe(true);
     expect(leadsWithBankFact("Alkynes is one of the smallest chapters, eleven past-year questions, but nine are HARD. More.")).toBe(true);

@@ -134,7 +134,7 @@ export function enumeratedItems(text: string): number {
 /**
  * Words in the longest sentence of `text`.
  *
- * Splits at `.`/`!`/`?` FOLLOWED BY WHITESPACE, the same naive-but-safe rule
+ * Splits at `.`/`!`/`?` (and the Hindi danda `।`) FOLLOWED BY WHITESPACE or the end, the same naive-but-safe rule
  * `firstSentence` uses in cardBlurb.ts — a decimal ("2.5 metres") is safe
  * because no space follows its point.
  *
@@ -143,7 +143,7 @@ export function enumeratedItems(text: string): number {
  */
 export function longestSentenceWords(text: string): number {
   return text
-    .split(/[.!?](?=\s)/)
+    .split(/[.!?।](?=\s|$)/)
     .map((s) => s.trim())
     .filter(Boolean)
     .reduce((max, s) => Math.max(max, s.split(/\s+/).length), 0);
@@ -166,7 +166,7 @@ export function longestSentenceWords(text: string): number {
  * so a new chapter cannot quietly regress it.
  */
 export function leadsWithBankFact(intro: string): boolean {
-  const first = intro.split(/[.!?](?=\s)/)[0] ?? "";
+  const first = intro.split(/[.!?।](?=\s|$)/)[0] ?? "";
   return BANK_FACT.test(first);
 }
 
