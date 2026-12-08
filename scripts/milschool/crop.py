@@ -13,7 +13,7 @@ import json
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FIGURE_ROOT = r"C:\Vilas\LWS_Pune\Sainik_Schools\figures"
 LANE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +46,19 @@ def main() -> None:
             sys.exit(f"Q{q['number']}: region {fig.get('region')} is not fractions 0-1, left<right, top<bottom")
         W, H = src.size
         crop = src.crop((round(l * W), round(t * H), round(r * W), round(b * H)))
+        # `flatten`: true for a phone photo whose paper runs from white to a grey
+        # shadow (RMS CET 2025 Class 6 Q129). One `clean` threshold cannot serve
+        # both ends, so first divide by the local paper brightness: the lightest
+        # pixel within ~120 px, blurred (wider than any solid black shape, which
+        # would otherwise count as its own paper and turn white). Ink stays dark,
+        # paper of any shade goes white.
+        if fig.get("flatten"):
+            grey = crop.convert("L")
+            small = grey.resize((max(1, grey.width // 8), max(1, grey.height // 8)))
+            bg = small.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(3)).resize(grey.size)
+            g, b = grey.tobytes(), bg.tobytes()
+            flat = bytes(min(255, gv * 255 // max(bv, 1)) for gv, bv in zip(g, b))
+            crop = Image.frombytes("L", grey.size, flat).convert("RGB")
         # The booklet is printed on both sides, so the Hindi page shows through
         # as light grey. Printed ink is dark; anything lighter becomes white.
         # `clean` may be false (keep every grey) or a number (the threshold):

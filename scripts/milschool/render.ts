@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/milschool/render.ts aissee-9-2025
  *   npx tsx scripts/milschool/render.ts rms-cet-6-2024 --no-columns
+ *   npx tsx scripts/milschool/render.ts rms-cet-6-2025 --no-columns --no-trim   (phone photos: keep every edge)
  *
  * Writes out/<paperId>/pNN.png, pNN-c1.png, pNN-c2.png (gitignored) and prints
  * the gutter found on every page. A page with gutterFound=false is split at the
@@ -23,6 +24,7 @@ function main() {
   rmSync(dir, { recursive: true, force: true });
   const pyArgs = ["-P", join(__dirname, "render.py"), src, dir, JSON.stringify(paper.pages)];
   if (args.includes("--no-columns")) pyArgs.push("--no-columns");
+  if (args.includes("--no-trim")) pyArgs.push("--no-trim");
   for (const a of args.filter((a) => a.startsWith("--scale=") || a.startsWith("--dpi="))) pyArgs.push(a);
   const report = JSON.parse(execFileSync("python", pyArgs, { encoding: "utf8", maxBuffer: 1 << 24 })) as {
     pages: { index: number; error?: string; gutterX?: number; gutterMedian?: number; gutterFound?: boolean }[];

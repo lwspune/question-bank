@@ -74,7 +74,7 @@ describe("military-school sittings", () => {
     expect(sittings.map((s) => s.key).sort()).toEqual(mcqPapers.map((p) => p.id).sort());
   });
 
-  it("builds the eleven whole papers and holds every paper with a question missing", () => {
+  it("builds the twelve whole papers and holds every paper with a question missing", () => {
     const built = sittings.filter((s) => !s.hold).map((s) => s.slug).sort();
     expect(built).toEqual([
       "aissee-6-2020",
@@ -87,6 +87,8 @@ describe("military-school sittings", () => {
       "aissee-9-2024",
       "aissee-9-2025",
       "aissee-9-2026",
+      // RMS CET 2025: Q138 is DROPPED by NIELIT's key (graced), not held.
+      "rms-cet-6-2025",
       "rms-cet-9-2023",
     ]);
     for (const s of sittings.filter((x) => x.hold)) {
