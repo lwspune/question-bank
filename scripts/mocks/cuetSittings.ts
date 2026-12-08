@@ -41,6 +41,7 @@ export const CUET_MOCK_PAPERS: readonly string[] = [
   "2023-biology",
   "2023-english",
   "2023-general-test",
+  "2023-accountancy",
 ];
 
 const ORDER = Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[];
