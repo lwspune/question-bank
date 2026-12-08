@@ -1687,8 +1687,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     slug: "rms-cet-6",
     passScope: "free",
     // Rashtriya Military Schools Common Entrance Test, Class 6 admission:
-    // English, Intelligence, Maths, GK. No key is published: answers derived
-    // twice, blind, and hand-checked.
+    // English, Intelligence, Maths, GK. 2022-2024 have no key (answers derived
+    // twice, blind, and hand-checked); 2025 is keyed from NIELIT's final key.
     tier: "school",
     goal: "defence",
     displayName: "RMS CET Class 6",
@@ -1697,9 +1697,10 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     familyStage: "RMS CET",
     familyLabel: "Class 6",
     familyAxis: "Class",
-    // Every paper holds a question (milschool config `held`), so no mocks and
-    // no past-paper list for pastPaperSolutions to title.
-    hasMocks: false,
+    // 2022-2024 each hold a question (milschool config `held`); 2025 is whole,
+    // so it is the one mock (2026-12-08).
+    hasMocks: true,
+    pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,
   },
