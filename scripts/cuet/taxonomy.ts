@@ -46,7 +46,7 @@ const BIOLOGY: Chapter[] = [
   { name: "Molecular Basis of Inheritance", subtopics: ["The DNA","The Search for Genetic Material","Replication","Transcription","Genetic Code","Translation","Regulation of Gene Expression","Human Genome Project","DNA Fingerprinting"] },
   { name: "Evolution", subtopics: ["Adaptive Radiation","Biological Evolution","Mechanism of Evolution","Origin and Evolution of Man"] },
   { name: "Human Health and Disease", subtopics: ["Common Diseases in Humans","Immunity","AIDS","Cancer","Drugs and Alcohol Abuse"] },
-  { name: "Microbes in Human Welfare", subtopics: ["Microbes in Household Products","Microbes in Industrial Products","Microbes in Sewage Treatment","Microbes in Production of Biogas","Microbes as Biofertilisers"] },
+  { name: "Microbes in Human Welfare", subtopics: ["Microbes in Household Products","Microbes in Industrial Products","Microbes in Sewage Treatment","Microbes in Production of Biogas","Microbes as Biocontrol Agents","Microbes as Biofertilisers"] },
   { name: "Biotechnology: Principles and Processes", subtopics: ["Principles of Biotechnology","Restriction Enzymes","Cloning Vectors and Competent Host","Isolation, Cutting and Amplification of DNA","Insertion, Expression and Downstream Processing"] },
   { name: "Biotechnology and its Applications", subtopics: ["Biotechnological Applications in Agriculture","Biotechnological Applications in Medicine"] },
   { name: "Organisms and Populations", subtopics: ["Population Attributes","Population Growth","Population Interactions"] },
