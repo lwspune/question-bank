@@ -12,6 +12,29 @@ import { subjectiveContentHash } from "../../src/lib/upload/hash";
 import type { Difficulty, ParsedRowPayload } from "../../src/lib/upload/validate";
 
 const NUM_TO_LETTER: Record<string, string> = { "1": "A", "2": "B", "3": "C", "4": "D" };
+const LETTER_TO_LETTER: Record<string, string> = { A: "A", B: "B", C: "C", D: "D" };
+
+/**
+ * Who published a paper's answer key. NTA (AISSEE) prints options as 1-4;
+ * NIELIT Delhi, which ran RMS CET 2025 for the Rashtriya Military Schools,
+ * prints them as A-D. Each issuer's key is read only in its own labels, so a
+ * misread column (a number in a letter key, or the reverse) stops the run.
+ */
+export type KeyIssuer = "NTA" | "NIELIT";
+
+const ISSUER_LABEL: Record<KeyIssuer, string> = {
+  NTA: "NTA",
+  NIELIT: "NIELIT, which ran the exam for the Rashtriya Military Schools",
+};
+
+/** The student-facing note on a question the official key dropped. */
+export function withdrawnNote(issuer: KeyIssuer, provisional: boolean): string {
+  const by = issuer === "NTA" ? "Dropped by NTA: its" : `Dropped in the official answer key (${ISSUER_LABEL[issuer]}): its`;
+  return (
+    `${by} ${provisional ? "provisional " : "final "}answer key drops this question and it was not scored. ` +
+    `No option is marked correct. In PYQ Vault mocks it is awarded to every candidate.`
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Written papers (RIMC Maths and English): no options, a model answer instead.
@@ -161,7 +184,8 @@ export type NtaKey = {
  * Hindi language section of a Hindi-medium copy). Only those may be absent;
  * they never become withdrawn (X) items.
  */
-export function normaliseNtaKey(raw: Record<string, string>, total: number, held: number[] = []): NtaKey {
+export function normaliseNtaKey(raw: Record<string, string>, total: number, held: number[] = [], issuer: KeyIssuer = "NTA"): NtaKey {
+  const labels = issuer === "NIELIT" ? LETTER_TO_LETTER : NUM_TO_LETTER;
   const skip = new Set(held);
   const key: Record<string, string> = {};
   const multi: Record<string, string[]> = {};
@@ -174,9 +198,10 @@ export function normaliseNtaKey(raw: Record<string, string>, total: number, held
       continue;
     }
     const parts = cell.split(/\s*,\s*/).filter(Boolean);
-    const letters = parts.map((p) => NUM_TO_LETTER[p]);
+    const letters = parts.map((p) => labels[p]);
     if (!parts.length || letters.some((l) => !l)) {
-      throw new Error(`Q${n}: key cell ${JSON.stringify(v)} is not 1-4, a list of them, or DROP`);
+      const want = issuer === "NIELIT" ? "A-D" : "1-4";
+      throw new Error(`Q${n}: key cell ${JSON.stringify(v)} is not ${want}, a list of them, or DROP`);
     }
     key[String(n)] = letters[0];
     if (letters.length > 1) multi[String(n)] = letters;

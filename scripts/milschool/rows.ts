@@ -6,11 +6,7 @@ import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { validateRow, type ParsedRowPayload } from "../../src/lib/upload/validate";
 import { dataPath, pattern, type Paper } from "./config";
 import { buildRecords, buildWithdrawnRecords, validateRows, type Derivation, type TQ } from "../upsc/lib";
-import { solvableWritten, validateWritten, writtenPayload, type WrittenItem } from "./lib";
-
-const withdrawnNote = (provisional: boolean) =>
-  `Dropped by NTA: its ${provisional ? "provisional " : "final "}answer key drops this question and it was not scored. ` +
-  `No option is marked correct. In PYQ Vault mocks it is awarded to every candidate.`;
+import { solvableWritten, validateWritten, withdrawnNote, writtenPayload, type WrittenItem } from "./lib";
 
 export type PaperRows = {
   questions: TQ[];
@@ -135,7 +131,7 @@ export function buildPaperRows(paper: Paper): PaperRows {
     if (note) r.solution = `${hindi.has(n) ? "**टिप्पणी:**" : "**Note:**"} ${note}\n\n${r.solution}`;
   }
   const graceNumbers = answers.filter((a) => (a as { grace?: boolean }).grace).map((a) => a.number);
-  const withdrawn = dropped.length ? buildWithdrawnRecords(questions, dropped, withdrawnNote(!paper.key?.final)) : [];
+  const withdrawn = dropped.length ? buildWithdrawnRecords(questions, dropped, withdrawnNote(paper.key?.issuer ?? "NTA", !paper.key?.final)) : [];
   // Normalise long-form text at the write boundary, mirroring the upload parser.
   // `commitStaged` REJECTS a literal "\n" rather than repairing it, because
   // content_hash is computed by the caller from the pre-normalisation text.
