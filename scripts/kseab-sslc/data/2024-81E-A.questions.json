@@ -1,0 +1,864 @@
+{
+  "paper": "81E-A",
+  "year": 2024,
+  "subject": "maths",
+  "questions": [
+    {
+      "ref": "Q1",
+      "questionNumber": "1",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Real Numbers",
+      "subtopic": "HCF and LCM by Prime Factorisation",
+      "difficulty": "EASY",
+      "stem": "The product of HCF and LCM of two numbers 15 and 20 is",
+      "options": [
+        {
+          "label": "A",
+          "text": "15"
+        },
+        {
+          "label": "B",
+          "text": "20"
+        },
+        {
+          "label": "C",
+          "text": "300"
+        },
+        {
+          "label": "D",
+          "text": "35"
+        }
+      ],
+      "answer": "C",
+      "solution": "For two numbers, HCF \\(\\times\\) LCM \\(=\\) the product of the numbers \\(= 15 \\times 20 = 300\\). (HCF \\(= 5\\), LCM \\(= 60\\), and \\(5 \\times 60 = 300\\).)"
+    },
+    {
+      "ref": "Q2",
+      "questionNumber": "2",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Polynomials",
+      "subtopic": "Zeroes and Coefficients of a Quadratic Polynomial",
+      "difficulty": "EASY",
+      "stem": "If \\(\\alpha\\) and \\(\\beta\\) are the zeroes of the quadratic polynomial \\(p(x) = ax^2 + bx + c\\), then \\(\\alpha\\beta\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{b}{a}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{-b}{a}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{-c}{a}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{c}{a}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "The product of the zeroes of \\(ax^2 + bx + c\\) is \\(\\alpha\\beta = \\dfrac{c}{a}\\). (Their sum is \\(-\\dfrac{b}{a}\\).)"
+    },
+    {
+      "ref": "Q3",
+      "questionNumber": "3",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Identities",
+      "difficulty": "EASY",
+      "stem": "If \\(\\sin\\theta = \\dfrac{4}{5}\\), then the value of \\(\\sqrt{1 - \\cos^2\\theta}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{16}{25}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{4}{5}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{5}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{9}{25}\\)"
+        }
+      ],
+      "answer": "B",
+      "solution": "Since \\(\\sin^2\\theta + \\cos^2\\theta = 1\\), \\(\\sqrt{1 - \\cos^2\\theta} = \\sqrt{\\sin^2\\theta} = \\sin\\theta = \\dfrac{4}{5}\\)."
+    },
+    {
+      "ref": "Q4",
+      "questionNumber": "4",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Probability",
+      "subtopic": "Sure, Impossible and Complementary Events",
+      "difficulty": "EASY",
+      "stem": "The probability of a sure event is",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "0"
+        },
+        {
+          "label": "C",
+          "text": "\\(-1\\)"
+        },
+        {
+          "label": "D",
+          "text": "1.5"
+        }
+      ],
+      "answer": "A",
+      "solution": "A sure event always happens, so its probability is 1."
+    },
+    {
+      "ref": "Q5",
+      "questionNumber": "5",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Circles",
+      "subtopic": "Tangent to a Circle",
+      "difficulty": "EASY",
+      "stem": "The secant of the circle in the figure, is",
+      "figure": {
+        "page": 3,
+        "region": [
+          0.365,
+          0.555,
+          0.715,
+          0.73
+        ],
+        "mask": [
+          [
+            0.3,
+            0.53,
+            0.72,
+            0.558
+          ]
+        ]
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(MN\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(OE\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(CD\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(AB\\)"
+        }
+      ],
+      "answer": "A",
+      "solution": "A secant is a line that cuts the circle at two points. \\(MN\\) is a line through the circle meeting it at two points, so it is a secant. \\(AB\\) touches the circle only at \\(P\\) (a tangent), \\(CD\\) is a chord (a segment, not a line) and \\(OE\\) is a radius."
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Surface Areas and Volumes",
+      "subtopic": "Frustum of a Cone",
+      "difficulty": "EASY",
+      "stem": "The volume of the frustum of a cone whose base radii are \\(r_1\\) and \\(r_2\\) and height '\\(h\\)', is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{3}\\pi(r_1 + r_2 + r_1 \\cdot r_2)h\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{1}{3}\\pi(r_1^2 + r_2^2 - r_1 \\cdot r_2)h\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{1}{3}\\pi(r_1^2 + r_2^2 + r_1 \\cdot r_2)h\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{1}{3}\\pi(r_1^2 - r_2^2 - r_1 \\cdot r_2)h\\)"
+        }
+      ],
+      "answer": "C",
+      "solution": "The volume of a frustum of a cone is \\(\\dfrac{1}{3}\\pi h(r_1^2 + r_2^2 + r_1r_2)\\)."
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "Arithmetic Progressions and Common Difference",
+      "difficulty": "EASY",
+      "stem": "If \\(2, x, 26\\) are in Arithmetic progression, then the value of \\(x\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "12"
+        },
+        {
+          "label": "B",
+          "text": "14"
+        },
+        {
+          "label": "C",
+          "text": "28"
+        },
+        {
+          "label": "D",
+          "text": "24"
+        }
+      ],
+      "answer": "B",
+      "solution": "In an AP the middle term is the average of its neighbours: \\(x = \\dfrac{2 + 26}{2} = 14\\)."
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "I",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Ratios of Complementary Angles",
+      "difficulty": "EASY",
+      "stem": "If \\(\\tan(90^\\circ - \\theta) = \\sqrt{3}\\), then the value of \\(\\cot\\theta\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{1}{\\sqrt{3}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "0"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{3}\\)"
+        }
+      ],
+      "answer": "D",
+      "solution": "\\(\\tan(90^\\circ - \\theta) = \\cot\\theta\\), so \\(\\cot\\theta = \\sqrt{3}\\)."
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Areas of Similar Triangles",
+      "difficulty": "EASY",
+      "stem": "In the figure, \\(\\triangle ADE \\sim \\triangle ABC\\) and \\(DE : BC = 2 : 3\\). Find \\(\\dfrac{\\text{Area of } \\triangle ADE}{\\text{Area of } \\triangle ABC}\\).",
+      "figure": {
+        "page": 5,
+        "region": [
+          0.295,
+          0.256,
+          0.715,
+          0.416
+        ]
+      },
+      "solution": "The ratio of the areas of two similar triangles is the square of the ratio of their corresponding sides: \\(\\dfrac{\\text{ar}(ADE)}{\\text{ar}(ABC)} = \\left(\\dfrac{DE}{BC}\\right)^2 = \\left(\\dfrac{2}{3}\\right)^2 = \\dfrac{4}{9}\\)."
+    },
+    {
+      "ref": "Q10",
+      "questionNumber": "10",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Surface Areas and Volumes",
+      "subtopic": "Surface Area and Volume of a Single Solid",
+      "difficulty": "EASY",
+      "stem": "The radii of the base and the height of a cylinder and a cone are same. If the volume of the cylinder is 27 cubic units, then find the volume of the cone.",
+      "solution": "The volume of a cone is one-third of the volume of a cylinder with the same base and height: \\(\\dfrac{1}{3} \\times 27 = 9\\) cubic units."
+    },
+    {
+      "ref": "Q11",
+      "questionNumber": "11",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "Fundamental Theorem of Arithmetic",
+      "difficulty": "EASY",
+      "stem": "If \\(200 = 2^m \\times 5^n\\), then find the values of \\(m\\) and \\(n\\).",
+      "solution": "\\(200 = 2 \\times 2 \\times 2 \\times 5 \\times 5 = 2^3 \\times 5^2\\), so \\(m = 3\\) and \\(n = 2\\)."
+    },
+    {
+      "ref": "Q12",
+      "questionNumber": "12",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Consistency from the Ratios of Coefficients",
+      "difficulty": "EASY",
+      "stem": "Find the number of solutions of the pair of linear equations \\(2x - 3y + 4 = 0\\) and \\(3x + 5y + 8 = 0\\).",
+      "solution": "\\(\\dfrac{a_1}{a_2} = \\dfrac{2}{3}\\) and \\(\\dfrac{b_1}{b_2} = \\dfrac{-3}{5}\\). Since \\(\\dfrac{a_1}{a_2} \\neq \\dfrac{b_1}{b_2}\\), the lines intersect, and the pair has exactly one (a unique) solution."
+    },
+    {
+      "ref": "Q13",
+      "questionNumber": "13",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "Sum of First n Terms of an AP",
+      "difficulty": "MODERATE",
+      "stem": "In an Arithmetic progression, sum of the first six terms and sum of the first five terms are 78 and 55 respectively. Then find the sixth term of the progression.",
+      "solution": "\\(a_6 = S_6 - S_5 = 78 - 55 = 23\\)."
+    },
+    {
+      "ref": "Q14",
+      "questionNumber": "14",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Geometrical Meaning of the Zeroes of a Polynomial",
+      "difficulty": "EASY",
+      "stem": "Write the degree of the polynomial \\(p(x) = x(x^2 + 3) + 5x^2 + 7\\).",
+      "solution": "\\(p(x) = x^3 + 5x^2 + 3x + 7\\), so its degree is 3."
+    },
+    {
+      "ref": "Q15",
+      "questionNumber": "15",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Nature of Roots and the Discriminant",
+      "difficulty": "EASY",
+      "stem": "If the value of discriminant of a quadratic equation is zero, then write the nature of roots of the quadratic equation.",
+      "solution": "When the discriminant is zero, the equation has two equal real roots."
+    },
+    {
+      "ref": "Q16",
+      "questionNumber": "16",
+      "section": "II",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Ratios of Specific Angles",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(\\theta\\) in the figure.",
+      "figure": {
+        "page": 6,
+        "region": [
+          0.345,
+          0.54,
+          0.7,
+          0.705
+        ]
+      },
+      "solution": "In right triangle \\(ABC\\), \\(\\sin\\theta = \\dfrac{AB}{AC} = \\dfrac{1}{2}\\), so \\(\\theta = 30^\\circ\\)."
+    },
+    {
+      "ref": "Q17",
+      "questionNumber": "17",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Real Numbers",
+      "subtopic": "Irrational Numbers and Proof by Contradiction",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(3 + \\sqrt{2}\\) is an irrational number.",
+      "solution": "Suppose \\(3 + \\sqrt{2}\\) is rational. Then \\(3 + \\sqrt{2} = \\dfrac{a}{b}\\), where \\(a\\) and \\(b\\) are integers and \\(b \\neq 0\\).\nSo \\(\\sqrt{2} = \\dfrac{a}{b} - 3 = \\dfrac{a - 3b}{b}\\).\nThe right side is rational, since \\(a\\) and \\(b\\) are integers. But \\(\\sqrt{2}\\) is irrational, which is a contradiction.\nHence \\(3 + \\sqrt{2}\\) is irrational."
+    },
+    {
+      "ref": "Q18",
+      "questionNumber": "18",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Elimination Method",
+      "difficulty": "EASY",
+      "stem": "Solve the given pair of linear equations by Elimination method:\n\\(2x + y = 8\\)\n\\(3x - y = 7\\)",
+      "solution": "Adding the two equations: \\(5x = 15\\), so \\(x = 3\\).\nThen \\(2(3) + y = 8\\), so \\(y = 2\\).\nThe solution is \\(x = 3\\), \\(y = 2\\)."
+    },
+    {
+      "ref": "Q19",
+      "questionNumber": "19",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "Sum of First n Terms of an AP",
+      "difficulty": "EASY",
+      "stem": "Find the sum of first 20 terms of the Arithmetic progression \\(1, 5, 9, \\ldots\\) using formula.",
+      "solution": "\\(a = 1\\), \\(d = 4\\), \\(n = 20\\).\n\\(S_{20} = \\dfrac{20}{2}[2(1) + 19(4)] = 10(2 + 76) = 780\\)."
+    },
+    {
+      "ref": "Q20",
+      "questionNumber": "20",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Quadratic Formula",
+      "difficulty": "EASY",
+      "stem": "Find the roots of the quadratic equation \\(2x^2 - 3x - 1 = 0\\) using quadratic formula.",
+      "solution": "\\(a = 2\\), \\(b = -3\\), \\(c = -1\\), so \\(b^2 - 4ac = 9 + 8 = 17\\).\n\\(x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} = \\dfrac{3 \\pm \\sqrt{17}}{4}\\).\nThe roots are \\(\\dfrac{3 + \\sqrt{17}}{4}\\) and \\(\\dfrac{3 - \\sqrt{17}}{4}\\)."
+    },
+    {
+      "ref": "Q21",
+      "questionNumber": "21",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Identities",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \\(\\dfrac{\\cos\\theta - \\sin\\theta \\cdot \\cos\\theta}{\\cos\\theta + \\sin\\theta \\cdot \\cos\\theta} = \\dfrac{\\operatorname{cosec}\\theta - 1}{\\operatorname{cosec}\\theta + 1}\\).",
+      "solution": "LHS \\(= \\dfrac{\\cos\\theta(1 - \\sin\\theta)}{\\cos\\theta(1 + \\sin\\theta)} = \\dfrac{1 - \\sin\\theta}{1 + \\sin\\theta}\\).\nDividing the numerator and the denominator by \\(\\sin\\theta\\): \\(\\dfrac{\\frac{1}{\\sin\\theta} - 1}{\\frac{1}{\\sin\\theta} + 1} = \\dfrac{\\operatorname{cosec}\\theta - 1}{\\operatorname{cosec}\\theta + 1} =\\) RHS."
+    },
+    {
+      "ref": "Q21OR",
+      "questionNumber": "21 (OR)",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Introduction to Trigonometry",
+      "subtopic": "Trigonometric Ratios of Specific Angles",
+      "difficulty": "EASY",
+      "stem": "Prove that \\(\\dfrac{\\sin 30^\\circ + \\cos 60^\\circ}{\\operatorname{cosec} 30^\\circ - \\cot 45^\\circ} = \\sin 90^\\circ\\).",
+      "alternativeTo": "Q21",
+      "solution": "LHS \\(= \\dfrac{\\frac{1}{2} + \\frac{1}{2}}{2 - 1} = \\dfrac{1}{1} = 1\\).\nRHS \\(= \\sin 90^\\circ = 1\\). So LHS \\(=\\) RHS."
+    },
+    {
+      "ref": "Q22",
+      "questionNumber": "22",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Distance Formula",
+      "difficulty": "MODERATE",
+      "stem": "Find the coordinates of the point \\(P\\) and \\(Q\\) in the given graph and hence find the length of \\(PQ\\) using distance formula.",
+      "figure": {
+        "page": 8,
+        "region": [
+          0.185,
+          0.172,
+          0.815,
+          0.507
+        ],
+        "mask": [
+          [
+            0.815,
+            0.1,
+            0.9,
+            0.2
+          ]
+        ]
+      },
+      "solution": "From the graph, \\(P(1, 1)\\) and \\(Q(5, 4)\\).\n\\(PQ = \\sqrt{(5 - 1)^2 + (4 - 1)^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5\\) units."
+    },
+    {
+      "ref": "Q22OR",
+      "questionNumber": "22 (OR)",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Section Formula and Ratio of Division",
+      "difficulty": "EASY",
+      "stem": "Find the coordinates of the point which divides the line segment joining the points \\((4, -3)\\) and \\((8, 5)\\) in the ratio \\(3 : 1\\) internally.",
+      "alternativeTo": "Q22",
+      "solution": "By the section formula with \\(m_1 : m_2 = 3 : 1\\):\n\\(x = \\dfrac{3(8) + 1(4)}{3 + 1} = \\dfrac{28}{4} = 7\\), \\(y = \\dfrac{3(5) + 1(-3)}{3 + 1} = \\dfrac{12}{4} = 3\\).\nThe point is \\((7, 3)\\)."
+    },
+    {
+      "ref": "Q23",
+      "questionNumber": "23",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Probability from a Collection of Objects",
+      "difficulty": "EASY",
+      "stem": "A basket contains 36 mangoes. \\(\\dfrac{1}{4}\\)th of them are rotten and others are good. If one mango is drawn at random from the basket, then find the probability of getting a good mango.",
+      "solution": "Rotten mangoes \\(= \\dfrac{1}{4} \\times 36 = 9\\), so good mangoes \\(= 36 - 9 = 27\\).\nP(good mango) \\(= \\dfrac{27}{36} = \\dfrac{3}{4}\\)."
+    },
+    {
+      "ref": "Q24",
+      "questionNumber": "24",
+      "section": "III",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Constructions",
+      "subtopic": "Construction of Tangents to a Circle",
+      "difficulty": "MODERATE",
+      "stem": "Draw a circle of radius 3.5 cm and construct a pair of tangents to the circle such that the angle between the tangents is \\(60^\\circ\\).",
+      "solution": "The angle between the two radii to the points of contact is \\(180^\\circ - 60^\\circ = 120^\\circ\\).\nSteps of construction:\n(i) Draw a circle with centre \\(O\\) and radius 3.5 cm.\n(ii) Draw a radius \\(OA\\), and draw another radius \\(OB\\) such that \\(\\angle AOB = 120^\\circ\\).\n(iii) At \\(A\\) and \\(B\\), draw lines perpendicular to \\(OA\\) and \\(OB\\) respectively. They meet at \\(P\\).\n\\(PA\\) and \\(PB\\) are the required tangents, and \\(\\angle APB = 60^\\circ\\) (in quadrilateral \\(OAPB\\), \\(360^\\circ - 90^\\circ - 90^\\circ - 120^\\circ = 60^\\circ\\))."
+    },
+    {
+      "ref": "Q25",
+      "questionNumber": "25",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Division Algorithm for Polynomials",
+      "difficulty": "MODERATE",
+      "stem": "Divide \\(p(x) = x^3 + 3x^2 + 4x + 5\\) by \\(g(x) = x^2 - x + 1\\) and find the quotient [\\(q(x)\\)] and remainder [\\(r(x)\\)].",
+      "solution": "Dividing \\(x^3\\) by \\(x^2\\) gives \\(x\\): \\(x(x^2 - x + 1) = x^3 - x^2 + x\\). Subtracting leaves \\(4x^2 + 3x + 5\\).\nDividing \\(4x^2\\) by \\(x^2\\) gives 4: \\(4(x^2 - x + 1) = 4x^2 - 4x + 4\\). Subtracting leaves \\(7x + 1\\), whose degree is less than that of \\(g(x)\\).\nQuotient \\(q(x) = x + 4\\) and remainder \\(r(x) = 7x + 1\\).\nCheck: \\((x^2 - x + 1)(x + 4) + (7x + 1) = x^3 + 3x^2 - 3x + 4 + 7x + 1 = x^3 + 3x^2 + 4x + 5\\)."
+    },
+    {
+      "ref": "Q25OR",
+      "questionNumber": "25 (OR)",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Polynomials",
+      "subtopic": "Division Algorithm for Polynomials",
+      "difficulty": "HARD",
+      "stem": "When the polynomial \\(p(x) = x^3 + 4x^2 + 5x - 2\\) is divided by the polynomial \\(g(x)\\), the quotient [\\(q(x)\\)] and remainder [\\(r(x)\\)] are \\(x^2 - x + 2\\) and 4 respectively. Find \\(g(x)\\).",
+      "alternativeTo": "Q25",
+      "solution": "**Note:** the numbers printed in this question do not fit together: no polynomial \\(g(x)\\) gives this quotient and remainder.\nBy the division algorithm, \\(p(x) = g(x) \\cdot q(x) + r(x)\\), so \\(g(x) = \\dfrac{p(x) - r(x)}{q(x)}\\).\n\\(p(x) - r(x) = x^3 + 4x^2 + 5x - 6\\).\nDividing by \\(x^2 - x + 2\\): \\(x(x^2 - x + 2) = x^3 - x^2 + 2x\\) leaves \\(5x^2 + 3x - 6\\); then \\(5(x^2 - x + 2) = 5x^2 - 5x + 10\\) leaves \\(8x - 16\\).\nThe division is not exact (it leaves \\(8x - 16\\)), which is why no \\(g(x)\\) fits the printed data. If the division had been exact, the quotient \\(x + 5\\) would have been \\(g(x)\\)."
+    },
+    {
+      "ref": "Q26",
+      "questionNumber": "26",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Statistics",
+      "subtopic": "Mean of Grouped Data",
+      "difficulty": "EASY",
+      "stem": "Find the mean for the following data:\n\n| Class-interval | Frequency |\n|---|---|\n| 2 - 6 | 2 |\n| 7 - 11 | 4 |\n| 12 - 16 | 5 |\n| 17 - 21 | 3 |\n| 22 - 26 | 1 |",
+      "solution": "Class marks \\(x_i\\): 4, 9, 14, 19, 24.\n\\(f_ix_i\\): \\(2 \\times 4 = 8\\), \\(4 \\times 9 = 36\\), \\(5 \\times 14 = 70\\), \\(3 \\times 19 = 57\\), \\(1 \\times 24 = 24\\).\n\\(\\Sigma f_i = 15\\) and \\(\\Sigma f_ix_i = 195\\).\nMean \\(= \\dfrac{\\Sigma f_ix_i}{\\Sigma f_i} = \\dfrac{195}{15} = 13\\)."
+    },
+    {
+      "ref": "Q26OR",
+      "questionNumber": "26 (OR)",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Statistics",
+      "subtopic": "Mode of Grouped Data",
+      "difficulty": "MODERATE",
+      "stem": "Find the mode for the following data:\n\n| Class-interval | Frequency |\n|---|---|\n| 1 - 5 | 1 |\n| 5 - 9 | 3 |\n| 9 - 13 | 7 |\n| 13 - 17 | 10 |\n| 17 - 21 | 9 |",
+      "alternativeTo": "Q26",
+      "solution": "The highest frequency is 10, so the modal class is 13 - 17.\n\\(l = 13\\), \\(f_1 = 10\\), \\(f_0 = 7\\), \\(f_2 = 9\\), \\(h = 4\\).\nMode \\(= l + \\left(\\dfrac{f_1 - f_0}{2f_1 - f_0 - f_2}\\right) \\times h = 13 + \\dfrac{10 - 7}{20 - 7 - 9} \\times 4 = 13 + \\dfrac{3}{4} \\times 4 = 16\\)."
+    },
+    {
+      "ref": "Q27",
+      "questionNumber": "27",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Criteria for Similarity of Triangles",
+      "difficulty": "MODERATE",
+      "stem": "'\\(D\\)' is a point on the side \\(BC\\) of a \\(\\triangle ABC\\) such that \\(\\angle ADC = \\angle BAC\\). Then prove that \\(AC^2 = BC \\cdot CD\\).",
+      "solution": "In \\(\\triangle ADC\\) and \\(\\triangle BAC\\):\n\\(\\angle ADC = \\angle BAC\\) (given) and \\(\\angle ACD = \\angle BCA\\) (common angle).\nSo \\(\\triangle ADC \\sim \\triangle BAC\\) (AA similarity).\nHence \\(\\dfrac{AC}{BC} = \\dfrac{CD}{CA}\\), which gives \\(AC^2 = BC \\cdot CD\\)."
+    },
+    {
+      "ref": "Q27OR",
+      "questionNumber": "27 (OR)",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Criteria for Similarity of Triangles",
+      "difficulty": "MODERATE",
+      "stem": "In the figure, \\(\\triangle ABC\\) and \\(\\triangle AMP\\) are right angled triangles, right angled at \\(B\\) and \\(M\\) respectively. Then prove that \\(\\dfrac{CA}{PA} = \\dfrac{BC}{MP}\\).",
+      "figure": {
+        "page": 10,
+        "region": [
+          0.297,
+          0.61,
+          0.727,
+          0.835
+        ]
+      },
+      "alternativeTo": "Q27",
+      "solution": "In \\(\\triangle ABC\\) and \\(\\triangle AMP\\):\n\\(\\angle ABC = \\angle AMP = 90^\\circ\\) (given) and \\(\\angle BAC = \\angle MAP\\) (common angle).\nSo \\(\\triangle ABC \\sim \\triangle AMP\\) (AA similarity).\nHence their corresponding sides are proportional: \\(\\dfrac{CA}{PA} = \\dfrac{BC}{MP}\\)."
+    },
+    {
+      "ref": "Q28",
+      "questionNumber": "28",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Circles",
+      "subtopic": "Number of Tangents from an External Point",
+      "difficulty": "MODERATE",
+      "stem": "Prove that \"The lengths of tangents drawn from an external point to a circle are equal\".",
+      "solution": "**Given:** \\(PA\\) and \\(PB\\) are tangents drawn from an external point \\(P\\) to a circle with centre \\(O\\), touching it at \\(A\\) and \\(B\\).\n**To prove:** \\(PA = PB\\).\n**Construction:** Join \\(OA\\), \\(OB\\) and \\(OP\\).\n**Proof:** In \\(\\triangle OAP\\) and \\(\\triangle OBP\\):\n\\(\\angle OAP = \\angle OBP = 90^\\circ\\) (a tangent is perpendicular to the radius at the point of contact),\n\\(OA = OB\\) (radii of the same circle), and \\(OP = OP\\) (common).\nSo \\(\\triangle OAP \\cong \\triangle OBP\\) (RHS congruence), and hence \\(PA = PB\\)."
+    },
+    {
+      "ref": "Q29",
+      "questionNumber": "29",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Areas Related to Circles",
+      "subtopic": "Area of a Sector",
+      "difficulty": "MODERATE",
+      "stem": "In the figure area of sector \\(AOBPA\\) of radius '\\(r\\)' is 231 cm\\(^2\\) and the length of the arc \\(APB\\) is 22 cm. Find the radius of the sector and angle \\(\\theta\\).",
+      "figure": {
+        "page": 11,
+        "region": [
+          0.385,
+          0.178,
+          0.65,
+          0.356
+        ],
+        "mask": [
+          [
+            0.355,
+            0.14,
+            0.44,
+            0.193
+          ]
+        ]
+      },
+      "solution": "Area of a sector \\(= \\dfrac{1}{2} \\times\\) arc length \\(\\times r\\): \\(231 = \\dfrac{1}{2} \\times 22 \\times r\\), so \\(r = 21\\) cm.\nArc length \\(= \\dfrac{\\theta}{360^\\circ} \\times 2\\pi r\\): \\(22 = \\dfrac{\\theta}{360^\\circ} \\times 2 \\times \\dfrac{22}{7} \\times 21 = \\dfrac{\\theta}{360^\\circ} \\times 132\\), so \\(\\theta = 60^\\circ\\)."
+    },
+    {
+      "ref": "Q29OR",
+      "questionNumber": "29 (OR)",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Areas Related to Circles",
+      "subtopic": "Areas of Combinations of Plane Figures",
+      "difficulty": "MODERATE",
+      "stem": "In the figure a rectangle \\(ROQP\\) is inscribed in the quadrant of a circle. If the length and breadth of the rectangle are 16 cm and 12 cm respectively, find the area of the shaded region.",
+      "figure": {
+        "page": 11,
+        "region": [
+          0.33,
+          0.517,
+          0.725,
+          0.755
+        ],
+        "mask": [
+          [
+            0.66,
+            0.505,
+            0.74,
+            0.565
+          ]
+        ]
+      },
+      "alternativeTo": "Q29",
+      "solution": "The vertex \\(P\\) of the rectangle lies on the arc, so the radius is the diagonal \\(OP = \\sqrt{16^2 + 12^2} = \\sqrt{400} = 20\\) cm.\nArea of the quadrant \\(= \\dfrac{1}{4}\\pi r^2 = \\dfrac{1}{4} \\times 3.14 \\times 400 = 314\\) cm\\(^2\\).\nArea of the rectangle \\(= 16 \\times 12 = 192\\) cm\\(^2\\).\nArea of the shaded region \\(= 314 - 192 = 122\\) cm\\(^2\\). (With \\(\\pi = \\dfrac{22}{7}\\), it is about 122.29 cm\\(^2\\).)"
+    },
+    {
+      "ref": "Q30",
+      "questionNumber": "30",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Solving a Quadratic Equation by Factorisation",
+      "difficulty": "MODERATE",
+      "stem": "Age of mother is twice the square of age of her son. After 8 years mother's age becomes 4 years more than the thrice of age of her son. Find their present ages.",
+      "solution": "Let the son's present age be \\(x\\) years. Then the mother's age is \\(2x^2\\) years.\nAfter 8 years: \\(2x^2 + 8 = 3(x + 8) + 4\\), so \\(2x^2 - 3x - 20 = 0\\).\n\\((2x + 5)(x - 4) = 0\\), so \\(x = 4\\) (an age cannot be negative).\nThe son is 4 years old and the mother is \\(2 \\times 16 = 32\\) years old."
+    },
+    {
+      "ref": "Q31",
+      "questionNumber": "31",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Coordinate Geometry",
+      "subtopic": "Area of a Triangle",
+      "difficulty": "MODERATE",
+      "stem": "In the figure, \\(ABC\\) is a triangle whose vertices are \\(A(x, 10)\\), \\(B(2, 2)\\) and \\(C(12, 2)\\). If \\(Q(9, 6)\\) is the mid-point of \\(AC\\) and area of \\(\\triangle APQ\\) is 12 cm\\(^2\\), then find the area of quadrilateral \\(PBCQ\\).",
+      "figure": {
+        "page": 12,
+        "region": [
+          0.275,
+          0.218,
+          0.755,
+          0.393
+        ],
+        "mask": [
+          [
+            0.615,
+            0.185,
+            0.7,
+            0.262
+          ]
+        ]
+      },
+      "solution": "\\(Q\\) is the mid-point of \\(AC\\): \\(\\dfrac{x + 12}{2} = 9\\), so \\(x = 6\\) and \\(A(6, 10)\\).\nArea of \\(\\triangle ABC = \\dfrac{1}{2}|6(2 - 2) + 2(2 - 10) + 12(10 - 2)| = \\dfrac{1}{2}|0 - 16 + 96| = 40\\) cm\\(^2\\).\nArea of \\(PBCQ =\\) area of \\(\\triangle ABC -\\) area of \\(\\triangle APQ = 40 - 12 = 28\\) cm\\(^2\\)."
+    },
+    {
+      "ref": "Q32",
+      "questionNumber": "32",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Statistics",
+      "subtopic": "Graphical Representation of Cumulative Frequency Distribution",
+      "difficulty": "MODERATE",
+      "stem": "The ages of 100 patients admitted in a hospital are as follows. Draw a \"less than type ogive\" for the given data:\n\n| Age (in years) | Number of patients (cumulative frequency) |\n|---|---|\n| Less than 10 | 6 |\n| Less than 20 | 15 |\n| Less than 30 | 38 |\n| Less than 40 | 46 |\n| Less than 50 | 65 |\n| Less than 60 | 84 |\n| Less than 70 | 100 |",
+      "solution": "Take the upper class limits (age) on the \\(x\\)-axis and the cumulative frequencies (number of patients) on the \\(y\\)-axis.\nPlot the points \\((10, 6)\\), \\((20, 15)\\), \\((30, 38)\\), \\((40, 46)\\), \\((50, 65)\\), \\((60, 84)\\) and \\((70, 100)\\).\nJoin the points with a smooth free-hand curve. This curve is the less than type ogive."
+    },
+    {
+      "ref": "Q33",
+      "questionNumber": "33",
+      "section": "IV",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Constructions",
+      "subtopic": "Construction of Similar Triangles",
+      "difficulty": "MODERATE",
+      "stem": "Construct a triangle with sides 6 cm, 8 cm and 9 cm and then construct another triangle whose sides are \\(\\dfrac{2}{3}\\) of the corresponding sides of the first triangle.",
+      "solution": "Steps of construction:\n(i) Draw \\(BC = 9\\) cm. With \\(B\\) as centre and radius 6 cm, and \\(C\\) as centre and radius 8 cm, draw arcs meeting at \\(A\\). Join \\(AB\\) and \\(AC\\): \\(\\triangle ABC\\) has sides 6 cm, 8 cm and 9 cm.\n(ii) Draw a ray \\(BX\\) making an acute angle with \\(BC\\), on the side opposite to \\(A\\).\n(iii) Mark three equal points \\(B_1\\), \\(B_2\\), \\(B_3\\) on \\(BX\\).\n(iv) Join \\(B_3C\\). Through \\(B_2\\) draw a line parallel to \\(B_3C\\), meeting \\(BC\\) at \\(C'\\).\n(v) Through \\(C'\\) draw a line parallel to \\(CA\\), meeting \\(BA\\) at \\(A'\\).\n\\(\\triangle A'BC'\\) is the required triangle; each of its sides is \\(\\dfrac{2}{3}\\) of the corresponding side of \\(\\triangle ABC\\) (4 cm, \\(5\\tfrac{1}{3}\\) cm and 6 cm)."
+    },
+    {
+      "ref": "Q34",
+      "questionNumber": "34",
+      "section": "V",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Pair of Linear Equations in Two Variables",
+      "subtopic": "Graphical Method and Nature of Solutions",
+      "difficulty": "MODERATE",
+      "stem": "Find the solution of the given pair of linear equations by graphical method:\n\\(2x + y = 8\\)\n\\(x + y = 5\\)",
+      "solution": "For \\(2x + y = 8\\): \\((0, 8)\\), \\((3, 2)\\), \\((4, 0)\\).\nFor \\(x + y = 5\\): \\((0, 5)\\), \\((3, 2)\\), \\((5, 0)\\).\nPlot both lines on the same axes. They intersect at \\((3, 2)\\).\nThe solution is \\(x = 3\\), \\(y = 2\\)."
+    },
+    {
+      "ref": "Q35",
+      "questionNumber": "35",
+      "section": "V",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "Sum of First n Terms of an AP",
+      "difficulty": "HARD",
+      "stem": "In an Arithmetic progression the sum of first \\(n\\) terms is 210 and the sum of first \\((n - 1)\\) terms is 171. If the first term of the Arithmetic progression is 3, then find the Arithmetic progression and find its \\(20^{\\text{th}}\\) term.",
+      "solution": "The \\(n\\)th term \\(a_n = S_n - S_{n-1} = 210 - 171 = 39\\).\n\\(S_n = \\dfrac{n}{2}(a + a_n)\\): \\(210 = \\dfrac{n}{2}(3 + 39) = 21n\\), so \\(n = 10\\).\n\\(a_{10} = a + 9d\\): \\(39 = 3 + 9d\\), so \\(d = 4\\).\nThe progression is \\(3, 7, 11, 15, \\ldots\\)\n\\(a_{20} = a + 19d = 3 + 19 \\times 4 = 79\\)."
+    },
+    {
+      "ref": "Q35OR",
+      "questionNumber": "35 (OR)",
+      "section": "V",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Arithmetic Progressions",
+      "subtopic": "nth Term of an AP",
+      "difficulty": "HARD",
+      "stem": "The sum of interior angles of a polygon of '\\(n\\)' sides is \\((n - 2)180^\\circ\\). If the interior angles of a pentagon are in Arithmetic progression and its least angle is \\(72^\\circ\\), then find all the interior angles of the pentagon.",
+      "alternativeTo": "Q35",
+      "solution": "Sum of the interior angles of a pentagon \\(= (5 - 2) \\times 180^\\circ = 540^\\circ\\).\nThe five angles form an AP with \\(a = 72^\\circ\\): \\(S_5 = \\dfrac{5}{2}[2(72^\\circ) + 4d] = 540^\\circ\\).\n\\(144^\\circ + 4d = 216^\\circ\\), so \\(d = 18^\\circ\\).\nThe angles are \\(72^\\circ\\), \\(90^\\circ\\), \\(108^\\circ\\), \\(126^\\circ\\) and \\(144^\\circ\\)."
+    },
+    {
+      "ref": "Q36",
+      "questionNumber": "36",
+      "section": "V",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Some Applications of Trigonometry",
+      "subtopic": "Angle of Elevation Problems",
+      "difficulty": "HARD",
+      "stem": "In the figure the poles \\(AB\\) and \\(CD\\) of different heights are standing vertically on a level ground. From a point \\(P\\) on the line joining the foots of the poles on the level ground, the angles of elevation to the tops of the poles are found to be complementary. The height of \\(CD\\) and the distance \\(PD\\) are \\(20\\sqrt{3}\\) m and 20 m respectively. If \\(BP\\) is 10 m, then find the length of the pole \\(AB\\) and the distance \\(AC\\) between the tops of the poles.",
+      "figure": {
+        "page": 14,
+        "region": [
+          0.253,
+          0.607,
+          0.737,
+          0.81
+        ],
+        "mask": [
+          [
+            0.17,
+            0.585,
+            0.63,
+            0.602
+          ],
+          [
+            0.725,
+            0.57,
+            0.82,
+            0.63
+          ]
+        ]
+      },
+      "solution": "In \\(\\triangle CDP\\): \\(\\tan\\angle CPD = \\dfrac{CD}{PD} = \\dfrac{20\\sqrt{3}}{20} = \\sqrt{3}\\), so \\(\\angle CPD = 60^\\circ\\).\nThe angles are complementary, so \\(\\angle APB = 90^\\circ - 60^\\circ = 30^\\circ\\).\nIn \\(\\triangle ABP\\): \\(\\tan 30^\\circ = \\dfrac{AB}{BP}\\), so \\(AB = \\dfrac{10}{\\sqrt{3}} = \\dfrac{10\\sqrt{3}}{3}\\) m, about 5.77 m.\n\\(PA = \\dfrac{BP}{\\cos 30^\\circ} = \\dfrac{20}{\\sqrt{3}}\\) m and \\(PC = \\dfrac{PD}{\\cos 60^\\circ} = 40\\) m.\n\\(\\angle APC = 180^\\circ - 30^\\circ - 60^\\circ = 90^\\circ\\), so \\(AC = \\sqrt{PA^2 + PC^2} = \\sqrt{\\dfrac{400}{3} + 1600} = \\sqrt{\\dfrac{5200}{3}} = \\dfrac{20\\sqrt{39}}{3}\\) m, about 41.63 m."
+    },
+    {
+      "ref": "Q37",
+      "questionNumber": "37",
+      "section": "V",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Triangles",
+      "subtopic": "Basic Proportionality Theorem",
+      "difficulty": "MODERATE",
+      "stem": "Prove \"Basic proportionality theorem\" or \"Thales theorem\".",
+      "solution": "**Statement:** If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.\n**Given:** In \\(\\triangle ABC\\), a line parallel to \\(BC\\) meets \\(AB\\) at \\(D\\) and \\(AC\\) at \\(E\\).\n**To prove:** \\(\\dfrac{AD}{DB} = \\dfrac{AE}{EC}\\).\n**Construction:** Join \\(BE\\) and \\(CD\\). Draw \\(DM \\perp AC\\) and \\(EN \\perp AB\\).\n**Proof:** \\(\\text{ar}(ADE) = \\dfrac{1}{2} \\times AD \\times EN\\) and \\(\\text{ar}(BDE) = \\dfrac{1}{2} \\times DB \\times EN\\), so \\(\\dfrac{\\text{ar}(ADE)}{\\text{ar}(BDE)} = \\dfrac{AD}{DB}\\).\nSimilarly, \\(\\text{ar}(ADE) = \\dfrac{1}{2} \\times AE \\times DM\\) and \\(\\text{ar}(DEC) = \\dfrac{1}{2} \\times EC \\times DM\\), so \\(\\dfrac{\\text{ar}(ADE)}{\\text{ar}(DEC)} = \\dfrac{AE}{EC}\\).\n\\(\\triangle BDE\\) and \\(\\triangle DEC\\) stand on the same base \\(DE\\) between the same parallels \\(DE\\) and \\(BC\\), so \\(\\text{ar}(BDE) = \\text{ar}(DEC)\\).\nHence \\(\\dfrac{AD}{DB} = \\dfrac{AE}{EC}\\)."
+    },
+    {
+      "ref": "Q38",
+      "questionNumber": "38",
+      "section": "VI",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Surface Areas and Volumes",
+      "subtopic": "Frustum of a Cone",
+      "difficulty": "HARD",
+      "stem": "An insect control device made of a cylinder, a frustum of a cone and a hemisphere attached to each other is as shown in the figure. Sticky liquid is completely filled in the hemispherical part. If the radii of hemisphere and cylinder are 21 cm and 14 cm respectively and total height of the device is 60 cm and height of the cylinder is 15 cm, then calculate the curved surface area of the device and also find the quantity of the sticky liquid in the hemisphere.",
+      "figure": {
+        "page": 15,
+        "region": [
+          0.31,
+          0.478,
+          0.765,
+          0.752
+        ],
+        "mask": [
+          [
+            0.675,
+            0.7,
+            0.77,
+            0.76
+          ],
+          [
+            0.35,
+            0.42,
+            0.435,
+            0.48
+          ]
+        ]
+      },
+      "solution": "Height of the hemisphere \\(=\\) its radius \\(= 21\\) cm, so the height of the frustum \\(= 60 - 15 - 21 = 24\\) cm.\nSlant height of the frustum \\(l = \\sqrt{24^2 + (21 - 14)^2} = \\sqrt{576 + 49} = 25\\) cm.\nCurved surface area of the cylinder \\(= 2\\pi r h = 2\\pi \\times 14 \\times 15 = 420\\pi\\) cm\\(^2\\).\nCurved surface area of the frustum \\(= \\pi(r_1 + r_2)l = \\pi \\times 35 \\times 25 = 875\\pi\\) cm\\(^2\\).\nCurved surface area of the hemisphere \\(= 2\\pi r^2 = 2\\pi \\times 21^2 = 882\\pi\\) cm\\(^2\\).\nCurved surface area of the device \\(= 2177\\pi = 2177 \\times \\dfrac{22}{7} = 6842\\) cm\\(^2\\).\nSticky liquid \\(=\\) volume of the hemisphere \\(= \\dfrac{2}{3}\\pi r^3 = \\dfrac{2}{3} \\times \\dfrac{22}{7} \\times 21^3 = 19404\\) cm\\(^3\\)."
+    }
+  ]
+}
