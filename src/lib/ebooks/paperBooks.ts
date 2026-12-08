@@ -334,6 +334,88 @@ const HOMI_BHABHA_9_CHAPTERWISE: ChapterwiseEbook = {
   subtitle: "Every past question, chapter by chapter from Physics to General Science, with a worked solution to each.",
 };
 
+/**
+ * RMS CET Class 6 and 9 (2026-12-08): chapters.order_index ties across most
+ * chapters, so the books pin a teaching order by name, simplest topics of each
+ * subject first, and EVERY chapter with a PUBLIC question is named (a bank
+ * book stops on an unnamed one). Subjects run in the printed paper's order.
+ * Shared by the Chapter-wise PYQs books and the Notes Books (lib/ebooks/catalog).
+ * Pinned by tests/ebook-catalog.test.ts.
+ */
+const RMS_ENGLISH = ["Vocabulary", "Grammar", "Sentence Correction", "Sentence Arrangement", "Reading Comprehension"];
+
+export const RMS_CET_ORDER: Readonly<Record<"rms-cet-6" | "rms-cet-9", Readonly<Record<string, readonly string[]>>>> = {
+  "rms-cet-6": {
+    English: RMS_ENGLISH,
+    "General Knowledge": [
+      "The Earth and Space", "Geography", "Environment", "History and Culture", "Polity and Society", "Science",
+      "General Awareness", "Current Affairs",
+    ],
+    Intelligence: [
+      "Alphabet Test", "Series", "Analogy", "Classification", "Coding-Decoding", "Mathematical Operations",
+      "Order and Ranking", "Direction Sense", "Blood Relations", "Calendar and Clock", "Logical Statements",
+      "Venn Diagrams", "Non-Verbal Reasoning",
+    ],
+    Mathematics: [
+      "Numbers and Number System", "Simplification", "Fractions and Decimals", "HCF and LCM", "Basic Algebra",
+      "Ratio, Proportion and Unitary Method", "Percentage", "Profit and Loss", "Simple Interest", "Average",
+      "Speed, Distance and Time", "Time and Work", "Measurement and Units", "Lines and Angles", "Plane Figures",
+      "Perimeter and Area", "Volume", "Data Handling",
+    ],
+  },
+  "rms-cet-9": {
+    English: RMS_ENGLISH,
+    Hindi: ["Grammar", "Vocabulary", "Idioms and Proverbs", "Literature"],
+    "Social Science": [
+      "Ancient and Medieval India", "Modern India: Colonial Rule", "Social Reform and the National Movement",
+      "Physical Geography", "Geography of India and the World", "Resources and Development",
+      "The Constitution and Government", "Society and Social Justice", "General Awareness",
+    ],
+    Mathematics: [
+      "Number System", "Rational Numbers", "Exponents and Powers", "Squares and Square Roots", "Cubes and Cube Roots",
+      "Algebraic Expressions and Identities", "Factorisation", "Linear Equations in One Variable", "Ratio and Proportion",
+      "Unitary Method and Direct and Inverse Proportion", "Percentage", "Profit, Loss and Discount",
+      "Simple and Compound Interest", "Average", "Time and Work", "Lines and Angles", "Triangles",
+      "Understanding Quadrilaterals and Polygons", "Circles", "Mensuration", "Introduction to Graphs", "Data Handling",
+      "Probability",
+    ],
+    Science: [
+      "Motion and Measurement", "Force and Pressure", "Friction", "Heat", "Sound", "Light", "Electricity and Magnetism",
+      "Some Natural Phenomena", "Stars and the Solar System", "Physical and Chemical Changes",
+      "Materials: Metals and Non-Metals", "Acids, Bases and Salts", "Combustion and Flame", "Coal and Petroleum",
+      "Fibre to Fabric", "Synthetic Fibres and Plastics", "Pollution of Air and Water", "Cell: Structure and Functions",
+      "Microorganisms", "Nutrition, Respiration and the Human Body", "Reproduction in Plants", "Reproduction in Animals",
+      "Reaching the Age of Adolescence", "Crop Production and Management", "Conservation of Plants and Animals",
+    ],
+  },
+};
+
+/** The subjects of each RMS CET paper, in the order the paper prints them. */
+export const RMS_CET_SUBJECTS = {
+  "rms-cet-6": ["English", "General Knowledge", "Intelligence", "Mathematics"],
+  "rms-cet-9": ["English", "Hindi", "Social Science", "Mathematics", "Science"],
+} as const;
+
+/** Each RMS CET class's one paper covers every subject, so its past questions are one book. */
+const RMS_CET_CHAPTERWISE: ChapterwiseEbook[] = (["rms-cet-6", "rms-cet-9"] as const).map((examSlug) => {
+  const board = examSlug === "rms-cet-6" ? "RMS CET Class 6" : "RMS CET Class 9";
+  const subjects = RMS_CET_SUBJECTS[examSlug];
+  return {
+    kind: "chapterwise",
+    slug: `${examSlug}-chapterwise-pyqs`,
+    examSlug,
+    subject: "All Subjects",
+    source: "bank",
+    examiner: "exam",
+    bankSubjects: subjects,
+    chapterOrder: RMS_CET_ORDER[examSlug],
+    board,
+    subjectTitle: "All Subjects",
+    title: `${board} All Subjects`,
+    subtitle: `Every past question, chapter by chapter from ${subjects[0]} to ${subjects[subjects.length - 1]}, with a worked solution to each.`,
+  };
+});
+
 const BOARD_CHAPTERWISE: ChapterwiseEbook[] = [
   ...PLAN_SUBJECTS.filter((b) => !b.examSlug.startsWith("cbse")).flatMap((b) =>
     b.subjects.map((subject) => ({ examSlug: b.examSlug, board: b.board, subject, source: "plan" as const }))
@@ -360,7 +442,11 @@ const BOARD_CHAPTERWISE: ChapterwiseEbook[] = [
       : "One board paper from each year, regrouped chapter by chapter and by marks, with a worked solution to each.",
 }));
 
-export const CHAPTERWISE_EBOOKS: readonly ChapterwiseEbook[] = [...BOARD_CHAPTERWISE, HOMI_BHABHA_9_CHAPTERWISE];
+export const CHAPTERWISE_EBOOKS: readonly ChapterwiseEbook[] = [
+  ...BOARD_CHAPTERWISE,
+  HOMI_BHABHA_9_CHAPTERWISE,
+  ...RMS_CET_CHAPTERWISE,
+];
 
 /**
  * A Textbook Solutions book (2026-10-27): one textbook's exercises in the

@@ -18,13 +18,13 @@ import {
   chapterClassLabel,
   isBoardEbook,
 } from "@/lib/ebooks/catalog";
-import { HOMI_BHABHA_9_ORDER } from "@/lib/ebooks/paperBooks";
+import { HOMI_BHABHA_9_ORDER, RMS_CET_ORDER } from "@/lib/ebooks/paperBooks";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { getBookBySlug } from "@/lib/books/registry";
 import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
 
 describe("ebook catalog", () => {
-  it("sells seven CET books (formulas and notes for three subjects, the Maths PYQ book) and the Homi Bhabha Notes Book", () => {
+  it("sells seven CET books (formulas and notes for three subjects, the Maths PYQ book) and the Homi Bhabha and RMS CET Notes Books", () => {
     expect(EBOOKS.filter((e) => !isBoardEbook(e)).map((e) => e.slug).sort()).toEqual([
       "homi-bhabha-9-notes",
       "mht-cet-chemistry-formulas",
@@ -34,6 +34,8 @@ describe("ebook catalog", () => {
       "mht-cet-maths-pyq",
       "mht-cet-physics-formulas",
       "mht-cet-physics-notes",
+      "rms-cet-6-notes",
+      "rms-cet-9-notes",
     ]);
   });
 
@@ -177,7 +179,7 @@ describe("ebook catalog", () => {
 
   it("seeds a store row (0188) for exactly the Chapter-wise PYQs books in the catalog", async () => {
     const { readFileSync } = await import("node:fs");
-    const sql = ["0188_ebook_chapterwise_pyqs.sql", "0279_ebook_homi_bhabha.sql"]
+    const sql = ["0188_ebook_chapterwise_pyqs.sql", "0279_ebook_homi_bhabha.sql", "0337_ebook_rms_cet.sql"]
       .map((f) => readFileSync(`supabase/migrations/${f}`, "utf8"))
       .join("\n");
     const seeded = Array.from(sql.matchAll(/\('([a-z0-9-]+-chapterwise-pyqs)'/g)).map((m) => m[1]);
@@ -251,6 +253,60 @@ describe("ebook catalog", () => {
     const sql = readFileSync("supabase/migrations/0279_ebook_homi_bhabha.sql", "utf8");
     const seeded = Array.from(sql.matchAll(/\('(homi-bhabha-[a-z0-9-]+)'/g)).map((m) => m[1]);
     expect(seeded.sort()).toEqual(["homi-bhabha-9-chapterwise-pyqs", "homi-bhabha-9-notes"]);
+    expect(sql).not.toMatch(/active/i);
+  });
+
+  // RMS CET Class 6 and 9 (2026-12-08): no homework plan and no stored papers, so
+  // each class's Chapter-wise PYQs book reads the bank, subjects in the paper's
+  // order, and its notes subjects make one Notes Book in the same order.
+  const RMS = {
+    "rms-cet-6": {
+      subjects: ["English", "General Knowledge", "Intelligence", "Mathematics"],
+      routes: ["rms-cet-6-english", "rms-cet-6-gk", "rms-cet-6-intelligence", "rms-cet-6-maths"],
+    },
+    "rms-cet-9": {
+      subjects: ["English", "Hindi", "Social Science", "Mathematics", "Science"],
+      routes: ["rms-cet-9-english", "rms-cet-9-hindi", "rms-cet-9-social-science", "rms-cet-9-maths", "rms-cet-9-science"],
+    },
+  } as const;
+
+  it.each(Object.entries(RMS))("has an RMS CET Chapter-wise PYQs book for %s read from the bank, in the paper's order", (exam, want) => {
+    const b = getEbook(`${exam}-chapterwise-pyqs`);
+    if (b?.kind !== "chapterwise") throw new Error(`${exam}: the Chapter-wise PYQs book is missing`);
+    expect(b.source).toBe("bank");
+    expect(b.examiner).toBe("exam");
+    expect(b.examSlug).toBe(exam);
+    expect(b.bankSubjects).toEqual(want.subjects);
+    expect(`${b.title} ${b.subtitle}`).not.toMatch(/\bboard\b/i);
+    for (const subject of want.subjects) {
+      const order = RMS_CET_ORDER[exam][subject];
+      expect(order?.length, subject).toBeGreaterThan(0);
+      expect(new Set(order).size, subject).toBe(order.length);
+    }
+  });
+
+  it.each(Object.entries(RMS))("the %s Notes Book carries every notes chapter of its subjects once, in the pinned order", (exam, want) => {
+    const notes = getEbook(`${exam}-notes`);
+    if (notes?.kind !== "notes" || !notes.parts) throw new Error(`${exam}: the Notes Book is missing`);
+    expect(notes.parts.map((p) => p.route)).toEqual(want.routes);
+    expect(notes.parts.map((p) => p.label)).toEqual(want.subjects);
+    const chapters = ebookChapters(notes);
+    const expected = want.routes.flatMap((r) => getNotesChaptersForSubject(r).map((c) => `${r}/${c.chapterSlug}`));
+    expect(chapters.map((c) => `${c.notes!.subjectRoute}/${c.slug}`).sort()).toEqual(expected.sort());
+    expect(chapters.map((c) => c.number)).toEqual(chapters.map((_, i) => i + 1));
+    for (const p of notes.parts) {
+      const names = chapters.filter((c) => c.classLabel === p.label).map((c) => c.name);
+      const order = names.map((n) => RMS_CET_ORDER[exam][p.label].indexOf(n));
+      expect(order, p.label).toEqual([...order].sort((a, b) => a - b));
+    }
+    expect(notes.cover).toEqual({ over: exam === "rms-cet-6" ? "RMS CET Class 6" : "RMS CET Class 9", main: "All Subjects" });
+  });
+
+  it("seeds store rows (0337) for exactly the four RMS CET books, all off sale", async () => {
+    const { readFileSync } = await import("node:fs");
+    const sql = readFileSync("supabase/migrations/0337_ebook_rms_cet.sql", "utf8");
+    const seeded = Array.from(sql.matchAll(/\('(rms-cet-[a-z0-9-]+)'/g)).map((m) => m[1]);
+    expect(seeded.sort()).toEqual(["rms-cet-6-chapterwise-pyqs", "rms-cet-6-notes", "rms-cet-9-chapterwise-pyqs", "rms-cet-9-notes"]);
     expect(sql).not.toMatch(/active/i);
   });
 
