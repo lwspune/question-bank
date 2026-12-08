@@ -65,11 +65,11 @@ export const RMS6_NN_ROMAN_NOTE: SubtopicNote = {
         "- **Equal gaps**: 3, 7, 11, 15 go up by 4, so the next is 19.\n" +
         "- **Growing gaps**: 4, 6, 9, 13 have gaps 2, 3, 4, so the next gap is 5.\n" +
         "- **Multiplying**: 2, 6, 18, 54 are each 3 times the last.\n" +
-        "- **Squares** \(1, 4, 9, 16, 25\) and **cubes** \(1, 8, 27, 64, 125\).\n" +
+        "- **Squares** \\(1, 4, 9, 16, 25\\) and **cubes** \\(1, 8, 27, 64, 125\\).\n" +
         "- A **palindrome** reads the same backwards: 101, 1221.",
       formula: {
         label: "Next term from the gaps",
-        latex: "\text{next} = \text{last} + \text{next gap}",
+        latex: "\\text{next} = \\text{last} + \\text{next gap}",
         symbols: [
           { symbol: "gap", meaning: "the difference between two neighbouring terms" },
         ],
@@ -78,20 +78,20 @@ export const RMS6_NN_ROMAN_NOTE: SubtopicNote = {
         prompt: "Find the next number: 3, 7, 13, 21, 31, ?",
         steps: [
           "Gaps: 4, 6, 8, 10, growing by 2.",
-          "Next gap 12: \(31 + 12 = 43\).",
+          "Next gap 12: \\(31 + 12 = 43\\).",
         ],
         answer: "43",
       },
       selfCheckExample: {
         prompt: "Find the next number: 1, 4, 9, 16, ?",
-        steps: ["These are squares; next is \(5^2\)."],
+        steps: ["These are squares; next is \\(5^2\\)."],
         answer: "25",
       },
       practiceSet: [
         { prompt: "Find the next number: 5, 11, 17, 23, ?", answer: "29" },
         { prompt: "Find the next number: 2, 6, 18, 54, ?", answer: "162" },
         { prompt: "What is the smallest 4-digit palindrome?", answer: "1001" },
-        { prompt: "What is the sixth cube number?", answer: "\(6^3 = 216\)" },
+        { prompt: "What is the sixth cube number?", answer: "\\(6^3 = 216\\)" },
       ],
       pyqExampleId: "f48c1440-e584-456a-a16a-1c23df0e0cea",
       traps: [

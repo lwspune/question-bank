@@ -65,8 +65,8 @@ export const RMS6_NN_WHOLE_NOTE: SubtopicNote = {
       definition:
         "- **Same signs**: add the numbers and keep the sign (−12 + −19 = −31).\n" +
         "- **Different signs**: subtract the smaller from the bigger and keep the sign of the bigger (−36 + 29 = −7).\n" +
-        "- **Subtracting a negative** is adding: \(a - (-b) = a + b\).\n" +
-        "- **The difference of a and b** means \(a - b\), in that order.\n" +
+        "- **Subtracting a negative** is adding: \\(a - (-b) = a + b\\).\n" +
+        "- **The difference of a and b** means \\(a - b\\), in that order.\n" +
         "- Work brackets from the **inside out**.",
       formula: {
         label: "Minus a minus",
@@ -76,23 +76,23 @@ export const RMS6_NN_WHOLE_NOTE: SubtopicNote = {
         ],
       },
       authoredExample: {
-        prompt: "Find \(-48 + 30 - (-15)\).",
+        prompt: "Find \\(-48 + 30 - (-15)\\).",
         steps: [
-          "\(-48 + 30 = -18\).",
-          "\(-18 - (-15) = -18 + 15 = -3\).",
+          "\\(-48 + 30 = -18\\).",
+          "\\(-18 - (-15) = -18 + 15 = -3\\).",
         ],
-        answer: "\(-3\)",
+        answer: "\\(-3\\)",
       },
       selfCheckExample: {
-        prompt: "Find \(-25 + 60\).",
+        prompt: "Find \\(-25 + 60\\).",
         steps: ["Different signs: 60 − 25, sign of 60."],
         answer: "35",
       },
       practiceSet: [
-        { prompt: "Find \((-12) + (-19)\).", answer: "\(-31\)" },
-        { prompt: "Find \(15 - (-8)\).", answer: "23" },
-        { prompt: "The sum of two integers is \(-10\). One of them is 14. Find the other.", answer: "\(-10 - 14 = -24\)" },
-        { prompt: "Find \(-(5 - (3 - 8))\).", answer: "\(3 - 8 = -5\), \(5 - (-5) = 10\), so \(-10\)" },
+        { prompt: "Find \\((-12) + (-19)\\).", answer: "\\(-31\\)" },
+        { prompt: "Find \\(15 - (-8)\\).", answer: "23" },
+        { prompt: "The sum of two integers is \\(-10\\). One of them is 14. Find the other.", answer: "\\(-10 - 14 = -24\\)" },
+        { prompt: "Find \\(-(5 - (3 - 8))\\).", answer: "\\(3 - 8 = -5\\), \\(5 - (-5) = 10\\), so \\(-10\\)" },
       ],
       pyqExampleId: "2fba92d9-19c5-45ca-8398-558545a3ce8c",
       traps: [
@@ -106,7 +106,7 @@ export const RMS6_NN_WHOLE_NOTE: SubtopicNote = {
         },
         {
           title: "Losing the outside minus",
-          body: "In \(-(4 - (1 - 6))\) the bracket is 4 + 5 = 9, so the answer is −9; do not forget the sign in front.",
+          body: "In \\(-(4 - (1 - 6))\\) the bracket is 4 + 5 = 9, so the answer is −9; do not forget the sign in front.",
         },
       ],
     },

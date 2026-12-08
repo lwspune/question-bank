@@ -71,7 +71,7 @@ export const RMS6_BR_RELATIONS_NOTE: SubtopicNote = {
         "- Name the relation, then check the **gender** of the person asked about.",
       formula: {
         label: "Generations apart",
-        latex: "1 \\text{ up} = \\text{parent}, \; 2 = \\text{grandparent}, \; 3 = \\text{great-grandparent}",
+        latex: "1 \\text{ up} = \\text{parent}, \\; 2 = \\text{grandparent}, \\; 3 = \\text{great-grandparent}",
         symbols: [
           { symbol: "up", meaning: "towards the older generation" },
         ],

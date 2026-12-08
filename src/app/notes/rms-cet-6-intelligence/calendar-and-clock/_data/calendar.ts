@@ -21,7 +21,7 @@ export const RMS6_CC_CALENDAR_NOTE: SubtopicNote = {
         "- **Same date, next weeks**: if the 1st is a Friday, so are the 8th, 15th, 22nd and 29th.",
       formula: {
         label: "Days later",
-        latex: "\text{day after } n \text{ days} = \text{today} + (n \bmod 7)",
+        latex: "\\text{day after } n \\text{ days} = \\text{today} + (n \\bmod 7)",
         symbols: [
           { symbol: "n mod 7", meaning: "the remainder when n is divided by 7" },
         ],
@@ -29,8 +29,8 @@ export const RMS6_CC_CALENDAR_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "If the 5th of a month is a Tuesday, what day is the 23rd?",
         steps: [
-          "The 23rd is \(23 - 5 = 18\) days later.",
-          "\(18 = 2 \times 7 + 4\), so move on 4 days.",
+          "The 23rd is \\(23 - 5 = 18\\) days later.",
+          "\\(18 = 2 \\times 7 + 4\\), so move on 4 days.",
           "Tuesday + 4 days = Saturday.",
         ],
         answer: "Saturday",

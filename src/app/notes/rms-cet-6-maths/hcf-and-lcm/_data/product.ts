@@ -21,7 +21,7 @@ export const RMS6_HL_PRODUCT_NOTE: SubtopicNote = {
         "- The rule is for **two** numbers only, not three.",
       formula: {
         label: "Two numbers",
-        latex: "\text{HCF}(a, b) \times \text{LCM}(a, b) = a \times b",
+        latex: "\\text{HCF}(a, b) \\times \\text{LCM}(a, b) = a \\times b",
         symbols: [
           { symbol: "a, b", meaning: "the two numbers" },
         ],
@@ -29,14 +29,14 @@ export const RMS6_HL_PRODUCT_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "The HCF of two numbers is 12 and their LCM is 180. One number is 36. Find the other.",
         steps: [
-          "Other number \(= \frac{12 \times 180}{36} = \frac{2160}{36} = 60\).",
+          "Other number \\(= \\frac{12 \\times 180}{36} = \\frac{2160}{36} = 60\\).",
           "Check: 12 divides both 36 and 60, and the LCM of 36 and 60 is 180.",
         ],
         answer: "60",
       },
       selfCheckExample: {
         prompt: "The HCF of two numbers is 4 and their LCM is 48. One number is 12. Find the other.",
-        steps: ["\(4 \times 48 \div 12 = 16\)."],
+        steps: ["\\(4 \\times 48 \\div 12 = 16\\)."],
         answer: "16",
       },
       practiceSet: [
@@ -70,7 +70,7 @@ export const RMS6_HL_PRODUCT_NOTE: SubtopicNote = {
         "- To split an LCM of two primes, factorise it: 161 = 7 × 23.",
       formula: {
         label: "Co-primes",
-        latex: "\text{HCF}(a, b) = 1 \Rightarrow \text{LCM}(a, b) = a \times b",
+        latex: "\\text{HCF}(a, b) = 1 \\Rightarrow \\text{LCM}(a, b) = a \\times b",
         symbols: [
           { symbol: "a, b", meaning: "two co-prime numbers" },
         ],
@@ -78,8 +78,8 @@ export const RMS6_HL_PRODUCT_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "The LCM of two prime numbers p and q (p > q) is 143. Find p − q.",
         steps: [
-          "The LCM of two primes is their product: \(143 = 11 \times 13\).",
-          "So p = 13, q = 11, and \(p - q = 2\).",
+          "The LCM of two primes is their product: \\(143 = 11 \\times 13\\).",
+          "So p = 13, q = 11, and \\(p - q = 2\\).",
         ],
         answer: "2",
       },

@@ -75,7 +75,7 @@ export const RMS6_VL_SOLIDS_NOTE: SubtopicNote = {
         "- All three lengths must be in the **same unit** before you multiply.",
       formula: {
         label: "Volume",
-        latex: "V_{\text{cuboid}} = l \times b \times h \qquad V_{\text{cube}} = a \times a \times a = a^3",
+        latex: "V_{\\text{cuboid}} = l \\times b \\times h \\qquad V_{\\text{cube}} = a \\times a \\times a = a^3",
         symbols: [
           { symbol: "l, b, h", meaning: "length, breadth and height of the cuboid" },
           { symbol: "a", meaning: "side of the cube" },
@@ -83,12 +83,12 @@ export const RMS6_VL_SOLIDS_NOTE: SubtopicNote = {
       },
       authoredExample: {
         prompt: "A box is 10 cm long, 4 cm wide and 5 cm high. Find its volume.",
-        steps: ["\(V = 10 \times 4 \times 5 = 200\)."],
+        steps: ["\\(V = 10 \\times 4 \\times 5 = 200\\)."],
         answer: "200 cubic cm",
       },
       selfCheckExample: {
         prompt: "Find the volume of a cube of side 4 cm.",
-        steps: ["\(4 \times 4 \times 4 = 64\)."],
+        steps: ["\\(4 \\times 4 \\times 4 = 64\\)."],
         answer: "64 cubic cm",
       },
       practiceSet: [

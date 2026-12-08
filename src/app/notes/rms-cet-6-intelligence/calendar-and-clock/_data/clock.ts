@@ -69,7 +69,7 @@ export const RMS6_CC_CLOCK_NOTE: SubtopicNote = {
         "- Past 12 noon am becomes pm; past 12 midnight pm becomes am and the date moves on.",
       formula: {
         label: "Long durations",
-        latex: "\text{hours} = 24 \times \text{days} + \text{hours left}",
+        latex: "\\text{hours} = 24 \\times \\text{days} + \\text{hours left}",
         symbols: [
           { symbol: "days", meaning: "whole days in the trip" },
         ],

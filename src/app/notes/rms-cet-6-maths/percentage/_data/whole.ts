@@ -21,7 +21,7 @@ export const RMS6_PC_WHOLE_NOTE: SubtopicNote = {
         "- Check the answer by taking the percent of it: 8% of 1600 must give back 128.",
       formula: {
         label: "The whole from a part",
-        latex: "N = \frac{P \times 100}{x}",
+        latex: "N = \\frac{P \\times 100}{x}",
         symbols: [
           { symbol: "P", meaning: "the part you are given" },
           { symbol: "x", meaning: "the percent that part is of the whole" },
@@ -32,8 +32,8 @@ export const RMS6_PC_WHOLE_NOTE: SubtopicNote = {
         prompt: "In a class, 60% of the students are girls and there are 16 boys. How many students are in the class?",
         steps: [
           "The boys are 100% − 60% = 40% of the class.",
-          "So 40% of the class is 16, and 1% is \(16 \div 40 = 0.4\).",
-          "The whole class is \(0.4 \times 100 = 40\). Check: 40% of 40 is 16.",
+          "So 40% of the class is 16, and 1% is \\(16 \\div 40 = 0.4\\).",
+          "The whole class is \\(0.4 \\times 100 = 40\\). Check: 40% of 40 is 16.",
         ],
         answer: "40 students",
       },
@@ -78,7 +78,7 @@ export const RMS6_PC_WHOLE_NOTE: SubtopicNote = {
         "- Start with **100** when no number is given: the answer then reads straight off as a percent.",
       formula: {
         label: "Percent change",
-        latex: "\text{new} = \text{old} \times \frac{100 \pm x}{100}",
+        latex: "\\text{new} = \\text{old} \\times \\frac{100 \\pm x}{100}",
         symbols: [
           { symbol: "x", meaning: "the percent of increase (+) or decrease (−)" },
         ],
@@ -86,8 +86,8 @@ export const RMS6_PC_WHOLE_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "A price of Rs 200 is first increased by 20% and then decreased by 20%. What is the final price?",
         steps: [
-          "After the increase: \(200 \times \frac{120}{100} = 240\).",
-          "The decrease is 20% of 240, which is 48: \(240 - 48 = 192\).",
+          "After the increase: \\(200 \\times \\frac{120}{100} = 240\\).",
+          "The decrease is 20% of 240, which is 48: \\(240 - 48 = 192\\).",
           "The final price is Rs 8 less than at the start, a fall of 4%.",
         ],
         answer: "Rs 192",

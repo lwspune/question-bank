@@ -43,7 +43,7 @@ export const RMS6_FD_DECIMALS_NOTE: SubtopicNote = {
       practiceSet: [
         { prompt: "Write 1/4 as a decimal.", answer: "0.25" },
         { prompt: "Write 40 + 6 + 9/100 as a decimal.", answer: "46.09" },
-        { prompt: "Find \(3 + (5 \times 0.1) + (2 \times 0.01)\).", answer: "3.52" },
+        { prompt: "Find \\(3 + (5 \\times 0.1) + (2 \\times 0.01)\\).", answer: "3.52" },
         { prompt: "Write 5/8 as a decimal.", answer: "0.625" },
       ],
       pyqExampleId: "87e29426-1717-412d-87fc-38722a042142",
@@ -68,7 +68,7 @@ export const RMS6_FD_DECIMALS_NOTE: SubtopicNote = {
         "- Multiply as **whole numbers**, ignoring the points.\n" +
         "- **Decimal places in the answer = total decimal places in the numbers multiplied.** 67.395 (3 places) × 7 (0 places) has 3 places: 471.765.\n" +
         "- **Estimate** first by rounding: 8.68 × 12 is about 9 × 12 = 108, so 104.16 fits and 1041.6 does not.\n" +
-        "- Numbers just either side of a round number: \((a - b)(a + b) = a^2 - b^2\), so 3.92 × 4.08 = 16 − 0.0064.",
+        "- Numbers just either side of a round number: \\((a - b)(a + b) = a^2 - b^2\\), so 3.92 × 4.08 = 16 − 0.0064.",
       formula: {
         label: "A product near a round number",
         latex: "(a - b)(a + b) = a^2 - b^2",
@@ -78,23 +78,23 @@ export const RMS6_FD_DECIMALS_NOTE: SubtopicNote = {
         ],
       },
       authoredExample: {
-        prompt: "Find \(2.35 \times 6\).",
+        prompt: "Find \\(2.35 \\times 6\\).",
         steps: [
-          "\(235 \times 6 = 1410\).",
+          "\\(235 \\times 6 = 1410\\).",
           "2.35 has 2 decimal places, so the answer has 2: 14.10 = 14.1. Estimate: 2 × 6 = 12, close.",
         ],
         answer: "14.1",
       },
       selfCheckExample: {
-        prompt: "Find \(0.4 \times 0.3\).",
+        prompt: "Find \\(0.4 \\times 0.3\\).",
         steps: ["4 × 3 = 12, and there are 2 decimal places in all: 0.12."],
         answer: "0.12",
       },
       practiceSet: [
-        { prompt: "Find \(1.25 \times 8\).", answer: "10" },
-        { prompt: "Find \(4.06 \times 5\).", answer: "20.3" },
-        { prompt: "Find \(5.9 \times 6.1\).", answer: "36 − 0.01 = 35.99" },
-        { prompt: "Find \(0.05 \times 0.2\).", answer: "0.01" },
+        { prompt: "Find \\(1.25 \\times 8\\).", answer: "10" },
+        { prompt: "Find \\(4.06 \\times 5\\).", answer: "20.3" },
+        { prompt: "Find \\(5.9 \\times 6.1\\).", answer: "36 − 0.01 = 35.99" },
+        { prompt: "Find \\(0.05 \\times 0.2\\).", answer: "0.01" },
       ],
       pyqExampleId: "fa19bb4b-a168-45c0-b069-76603edf852d",
       traps: [
