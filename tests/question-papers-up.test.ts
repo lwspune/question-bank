@@ -113,3 +113,79 @@ describe("upManifest — a UP Board paper on /question-papers", () => {
     expect(upManifest(meta, zero, fp, rules).ok).toBe(false);
   });
 });
+
+// CISCE papers (ICSE / ISC, 2026-12-07) print two choices the rules above cannot
+// say: "Attempt any four questions from Section B", where each question is
+// several rows of different marks, and ISC Mathematics' "Section B OR Section C".
+describe("upManifest — whole multi-part questions and a choice of sections", () => {
+  const cmeta = { slug: "2025-521", groupSlug: "2025-521", title: "ICSE Class 10 Physics 2025 (521)", year: 2025, paperCode: "521" };
+
+  // Section A: Q1 (i)-(ii) at 2 each. Section B: Q2-Q4, each 3 + 2 = 5 marks over
+  // two rows, any two. Best score: 4 + 2 x 5 = 14.
+  const icse: UpSourceRow[] = [
+    row("1(i)", "1(i)", "A", 2),
+    row("1(ii)", "1(ii)", "A", 2),
+    row("2(i)", "2(i)", "B", 3),
+    row("2(ii)", "2(ii)", "B", 2),
+    row("3(i)", "3(i)", "B", 3),
+    row("3(ii)", "3(ii)", "B", 2),
+    row("4(i)", "4(i)", "B", 3),
+    row("4(ii)", "4(ii)", "B", 2),
+  ];
+  const ifp = icse.map((r) => `hash-${r.ref}`);
+  const irules: UpRules = { maxMarks: 14, minutes: 120, questionBlocks: [{ questions: ["2", "3", "4"], attempt: 2, each: 5 }] };
+
+  it("counts 'attempt any N' over whole questions at the question's total, and says so", () => {
+    const r = upManifest(cmeta, icse, ifp, irules);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.manifest.totalMarks).toBe(14);
+    expect(r.manifest.items).toHaveLength(8);
+    expect(r.manifest.items.every((it) => it.marks !== null && it.partOf === null)).toBe(true);
+    expect(r.manifest.sections.find((s) => s.key === "B")?.note).toBe("Attempt any 2 of Q.2 to Q.4");
+  });
+
+  it("does not take Q10's rows for Q1 (prefix followed by a digit)", () => {
+    const ten = [...icse, row("10(i)", "10(i)", "B", 5)];
+    const r = upManifest(cmeta, ten, ten.map((x) => `h-${x.ref}`), { ...irules, questionBlocks: [{ questions: ["1"], attempt: 1, each: 4 }], maxMarks: 4 + 15 + 5 });
+    expect(r.ok).toBe(true);
+  });
+
+  it("refuses a question whose rows do not total the block's mark, or a question with no rows", () => {
+    const short = icse.map((r) => (r.ref === "3(ii)" ? { ...r, marks: 1 } : r));
+    expect(upManifest(cmeta, short, ifp, irules)).toMatchObject({ ok: false, reason: expect.stringContaining("Q.3 totals 4") });
+    const missing = { ...irules, questionBlocks: [{ questions: ["2", "3", "9"], attempt: 2, each: 5 }] };
+    expect(upManifest(cmeta, icse, ifp, missing)).toMatchObject({ ok: false, reason: expect.stringContaining("Q.9") });
+  });
+
+  // ISC Maths shape: Section A compulsory (4); Section B or C, each 3 + (2 OR 2) = 5.
+  const isc: UpSourceRow[] = [
+    row("1(i)", "1(i)", "A", 2),
+    row("1(ii)", "1(ii)", "A", 2),
+    row("2", "2", "B", 3),
+    row("3(i)", "3(i)", "B", 2),
+    row("3(ii)", "3(ii)", "B", 2, "3(i)"),
+    row("4", "4", "C", 3),
+    row("5(i)", "5(i)", "C", 2),
+    row("5(ii)", "5(ii)", "C", 2, "5(i)"),
+  ];
+  const sfp = isc.map((r) => `hash-${r.ref}`);
+  const srules: UpRules = { maxMarks: 9, minutes: 180, sectionChoice: [{ sections: ["B", "C"] }] };
+
+  it("counts one section of a choice of sections, and says so on each", () => {
+    const r = upManifest({ ...cmeta, slug: "2025-860" }, isc, sfp, srules);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.manifest.totalMarks).toBe(9);
+    expect(r.manifest.items.filter((it) => it.alternativeTo !== null)).toHaveLength(2);
+    for (const key of ["B", "C"]) {
+      expect(r.manifest.sections.find((s) => s.key === key)?.note).toContain("Answer either Section B or Section C");
+    }
+  });
+
+  it("refuses a choice of sections that are not worth the same, or that names a missing section", () => {
+    const lopsided = isc.map((r) => (r.ref === "4" ? { ...r, marks: 4 } : r));
+    expect(upManifest(cmeta, lopsided, sfp, srules)).toMatchObject({ ok: false, reason: expect.stringContaining("Section C") });
+    expect(upManifest(cmeta, isc, sfp, { ...srules, sectionChoice: [{ sections: ["B", "D"] }] }).ok).toBe(false);
+  });
+});

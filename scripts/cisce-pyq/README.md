@@ -73,6 +73,19 @@ spec `tests/isc-12-lib.test.ts`). Transcription contract: `TRANSCRIPTION_BRIEF.m
 
 ---
 
+## Whole papers on /question-papers (2026-12-07)
+
+Every committed transcription is also a whole paper with its printed marks:
+`npm run papers:build -- --exam=icse-10` (or `isc-12`), dry run first, then
+`--apply` (unpublished), `npm run papers:smoke`, then `--apply --publish`.
+`paper.ts` builds each one from the rows' own `marks` and `choice`, and the
+rules from `pattern.ts`: ICSE Section B "attempt any four" (each question 10
+marks over its parts), ISC Mathematics "Section B or Section C". A paper whose
+best score is not its printed total is refused, and so is one with a held row.
+Fingerprints come from `rowFingerprint`, the function `commit.ts` hashes with,
+so a re-committed or new paper re-runs `papers:build` after its commit. 2026
+Biology 7(i) is 2025 3(i) word for word: one bank row, both papers point at it.
+
 ## Sources, and what each year can support
 
 Everything is unpacked under `C:\tmp\PYQPs\ISC\XII\` (nothing is committed).
