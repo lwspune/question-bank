@@ -439,6 +439,10 @@ async function main() {
         // Read by hand: v_followups against Ask V explanations (migration 0250, V_LEARNING_LOOP.md step 2).
         line = "by hand: npm run v:learning";
         break;
+      case "v-next-question":
+        // Read by hand: v_followups against Ask V explanations, plus the 30-minute answered guard (2026-12-08).
+        line = "by hand: npm run v:learning";
+        break;
       case "v-board-answer":
         // Read by hand: board answers after explanations of eligible questions, thumbs down, cost (migration 0286).
         line = "by hand: scripts/chat/board-answer-readout.sql";

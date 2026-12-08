@@ -25,7 +25,7 @@ step towards the vision says how it should move that number.
 |---|---|
 | is right, never teaches something wrong | strong: stored solutions, never against the key, `v:eval` |
 | lets the student do the work | good: method + "show me your working" (rule 7b) |
-| follows up with one like it | good: "One more like this", linked (0250) |
+| follows up with one like it | good: "Next question" (was "One more like this" until 2026-12-08), linked (0250) |
 | tries again differently when it did not land | partly: better second try, "Which step lost you?" |
 | shows it on a board | partly: 20k animated solutions, but they play on their own, not with V's words |
 | asks first: "what did you try, where are you stuck?" | missing |
@@ -183,11 +183,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
 - **A language asked for every reply is saved** on the profile
   (`set_language`, migration 0232) and named on every reply, buttons included
   (owner, 2026-11-08: 8 students asked 17 times in 60 days).
-- **"One more like this"** under an explanation picks another question from the
+- **"Next question"** under an explanation picks another question from the
   same subtopic with no AI call (`/api/chat/similar`, owner 2026-11-08). V
-  cannot write questions and never promises one.
+  cannot write questions and never promises one. It was a grey "One more like
+  this" pill until 2026-12-08, answered after 1.4% of explanations; now a filled
+  blue button, grey only beside the blue "Write it for the board" button
+  (`nextQuestionIsPrimary`, lib/chat/followUp; experiment `v-next-question`).
 - **V sees the follow-up answer (owner, 2026-11-10, V_LEARNING_LOOP.md step 2).**
-  The "One more like this" card is linked to the explanation it followed
+  The "Next question" card is linked to the explanation it followed
   (`v_followups`, migration 0250) once the server has checked V explained it
   today; the first one per explanation per day uses no free answer while
   `chat_settings.followup_free` is on. A right pick says "Right: you used the

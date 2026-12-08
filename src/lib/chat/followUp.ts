@@ -68,6 +68,24 @@ export function followUpCardCopy(
 }
 
 /**
+ * The button under an explanation and on a right follow-up (owner,
+ * 2026-12-08). It was "One more like this", a grey pill answered after 1.4%
+ * of explanations against its 10% bar; the same behaviour now has a plainer
+ * label and a filled blue style as a nudge.
+ */
+export const NEXT_QUESTION_LABEL = "Next question";
+
+/**
+ * Whether "Next question" is the filled blue button. Not while "Write it for
+ * the board" is shown beside it: that button is blue and its own trial
+ * (v-board-answer) runs to ~22 Dec, so two blue buttons would blur both
+ * readouts (owner, 2026-12-08). Once the board answer is taken, it is blue.
+ */
+export function nextQuestionIsPrimary({ boardButtonShown }: { boardButtonShown: boolean }): boolean {
+  return !boardButtonShown;
+}
+
+/**
  * V's tail line for "Show me where I went wrong": the question V explained
  * before, and to start from where this one differs. It replaces the line that
  * tells V to leave its earlier replies alone, since here they are the point.
