@@ -66,8 +66,8 @@ const MATHEMATICS: Chapter[] = [
   { name: "Differential Equations", subtopics: ["Order and Degree of a Differential Equation","General and Particular Solutions","Variables Separable","Homogeneous Differential Equations","Linear Differential Equations"] },
   { name: "Vector Algebra", subtopics: ["Types of Vectors","Addition of Vectors","Components and Direction Cosines","Section Formula","Scalar (Dot) Product and Projection","Vector (Cross) Product"] },
   { name: "Three Dimensional Geometry", subtopics: ["Direction Cosines and Direction Ratios","Equation of a Line in Space","Angle Between Two Lines","Shortest Distance Between Two Lines"] },
-  { name: "Linear Programming", subtopics: ["Graphical Solution and the Feasible Region"] },
-  { name: "Probability", subtopics: ["Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem"] },
+  { name: "Linear Programming", subtopics: ["Linear Inequalities and Half-Planes","Graphical Solution and the Feasible Region"] },
+  { name: "Probability", subtopics: ["Classical Probability","Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem"] },
 ];
 
 export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {

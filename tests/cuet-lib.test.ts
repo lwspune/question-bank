@@ -240,6 +240,10 @@ describe("cuetPaperIssues: a transcription before anything is solved", () => {
     expect(cuetPaperIssues(paper([row(1)]), opts).join("\n")).toMatch(/1 rows, expected 2/);
     expect(cuetPaperIssues(paper([row(1), row(2, { answer: "A" })]), opts).join("\n")).toMatch(/answer-shaped/);
   });
+  it("Hindi: a question that is maths alone needs no Devanagari (its words sit inside \( \))", () => {
+    const m = String.raw`\(\displaystyle\int_{-\pi/2}^{\pi/2} \frac{\cos x}{1 + e^x}\,dx =\)`;
+    expect(cuetPaperIssues(paper([row(1), row(2, { text: m, hi: { text: m, options: ["zero", "q/e0", "2q", "q/2"] } })]), opts)).toEqual([]);
+  });
   it("Hindi: required when the paper prints it, Devanagari, 4 options", () => {
     expect(cuetPaperIssues(paper([row(1), row(2, { hi: undefined })]), opts).join("\n")).toMatch(/Q2: no Hindi/);
     expect(cuetPaperIssues(paper([row(1), row(2, { hi: { text: "Charge is enclosed", options: ["a", "b", "c", "d"] } })]), opts).join("\n")).toMatch(/Q2: Hindi text carries no Devanagari/);

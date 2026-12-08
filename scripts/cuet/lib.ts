@@ -313,7 +313,7 @@ export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Cha
       if (!hi) out.push(`${at}: no Hindi`);
       else {
         if (hi.options?.length !== 4) out.push(`${at}: Hindi has ${hi.options?.length ?? 0} options`);
-        if (!DEVANAGARI.test(hi.text ?? "") && /[A-Za-z]{3,}/.test((r.text ?? "").replace(/\\([\s\S]*?\\)/g, " "))) {
+        if (!DEVANAGARI.test(hi.text ?? "") && /[A-Za-z]{3,}/.test((r.text ?? "").replace(/\\\([\s\S]*?\\\)/g, " "))) {
           out.push(`${at}: Hindi text carries no Devanagari`);
         }
         if (Boolean(hi.context) !== Boolean(r.context)) out.push(`${at}: context in one language only`);
