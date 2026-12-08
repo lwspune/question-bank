@@ -9,7 +9,7 @@ admits to). All FREE (owner, 2026-11-17): `passScope: "free"` in the registry an
 |---|---|---|---|
 | `aissee-6` | AISSEE Class 6 | 2020, 2022-2026 (English) | NTA final key 2022-2026 |
 | `aissee-9` | AISSEE Class 9 | 2020, 2021 (Set A), 2022, 2024-2026 | NTA final key 2022-2026 (2023 key exists, paper not found) |
-| `rms-cet-6` | RMS CET Class 6 | 2022, 2023, 2024 | none |
+| `rms-cet-6` | RMS CET Class 6 | 2022, 2023, 2024, 2025 (Set A) | 2025: NIELIT final key; earlier none |
 | `rms-cet-9` | RMS CET Class 9 | 2022, 2023, 2024 | none |
 | `rimc` | RIMC | Jun 2018 - Jun 2023, 10 sessions (no Jun 2022), + Dec 2026 | none; WRITTEN papers |
 
@@ -47,6 +47,20 @@ carry GPS), never the covers (name, roll number, centre); set `photos: true` on
 the session in config (no PDF, no docId) and render with `--no-columns`. The
 paper's texture is mid-grey, so figure crops need `clean: 115` (line drawings)
 or `clean: false` (a printed picture); look at each one.
+
+**RMS CET 2025 Class 6 (Set A).** Phone photos of a candidate's printed
+booklet (footer `35G-INH-CVI-25/A`), re-hosted as a PDF of photos; pages 3-30
+hold Q1-200 (the cover carries a roll number and is never stored). NIELIT ran
+the exam and published a provisional key in LETTERS and a final key that is
+only a change list (Q3 to A, Q138 dropped): config `key.issuer: "NIELIT"` reads
+letters and names NIELIT in the notices. Render with `--no-columns --no-trim`:
+the 3.5% header/footer trim is for AglaSem's band, and on these photos it cut
+printed lines (Q36's directions, Q124's letter T). Figures with a shadow across
+the page use `flatten: true` (crop.py) before `clean`. One solving pass only
+(no agents, owner), and the key was read in full while checking it, so its
+199/199 is NOT a blind score: the key gives the letters, the pass the working.
+Q105 has no right option as printed (notice + grace). Class 9 2025 exists
+online only as retyped memory-based copies, so it is not ingested.
 
 **Run commit.ts and publish.ts from the MAIN checkout** (they read `.env.local`
 from the folder they run in, and a worktree never gets one), as
@@ -167,6 +181,7 @@ question has no key, so the mock builder graces it in `prepare`
 |---|---|---|---|
 | AISSEE Class 6 / 9 | 6 + 6 | 700 + 900 | NTA final key; both blind passes scored against it |
 | RMS CET Class 6 / 9 | 3 + 3 | 593 + 590 | no key: two blind passes, every dispute ruled by hand |
+| RMS CET Class 6 2025 (PUBLIC 2026-12-08) | 1 | 200 (Q138 dropped) | NIELIT final key; one pass, not blind; Q105 grace |
 | RIMC (GK, Maths, English, 2018-2023) | 34 | 1,298 (567 written) | no key: as RMS; written items ruled part by part |
 | RIMC Dec 2026 (GK, Maths, English; PUBLIC 2026-12-06) | 3 | 159 (84 written) | no key: two blind passes; GK current affairs ruled from news sources; GK Q49 grace (two right) |
 

@@ -61,7 +61,7 @@ Free, public past-year-question paper builder for Indian entrance exams. Anyone 
 
 **RRB NTPC** (`rrb-ntpc` · `rrb-ntpc-undergraduate`, graduate, mocks; goal "government"; picker family "RRB NTPC" → Graduate / Undergraduate): CBT 1 from RRB's response sheets (Prepp-hosted), keyed from RRB's TENTATIVE key. Graduate: 24 shifts, March 2026, 2,400 q PUBLIC 11-13, blind 2,383/2,400. Undergraduate: 32 shifts, May-June 2026, 3,200 q PRIVATE (11-19), blind 3,181/3,200; its paper numbers 1-100 through three sections. `scripts/rrb-ntpc/` (README).
 
-**Sainik & Military Schools** (`aissee-6` · `aissee-9` · `rms-cet-6` · `rms-cet-9` · `rimc`, school, free; picker family by class): re-hosted scans of the printed booklets 2018-2026, 4,081 q, PUBLIC with the push after 2026-11-18. AISSEE on NTA's final key; RMS CET and RIMC have none (two blind passes, disputes ruled by hand); RIMC is written papers. 11 mocks (whole papers only, MOCKS.md). `scripts/milschool/` (README).
+**Sainik & Military Schools** (`aissee-6` · `aissee-9` · `rms-cet-6` · `rms-cet-9` · `rimc`, school, free; picker family by class): re-hosted scans of the printed booklets 2018-2026, 4,081 q, PUBLIC with the push after 2026-11-18. AISSEE on NTA's final key; RMS CET 2022-2024 and RIMC have none (two blind passes, disputes ruled by hand); RMS CET Class 6 2025 (200 q, PUBLIC 2026-12-08) is on NIELIT's final key; RIMC is written papers. 12 mocks (whole papers only, MOCKS.md). `scripts/milschool/` (README).
 
 A separate `question_kind` axis (`pyq` | `practice`) splits the past-year corpus from the supplementary practice bank *within* an exam — see the Multi-tenancy section below.
 
