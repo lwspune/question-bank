@@ -1839,6 +1839,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   ENEM_DAY_2,
   gatePaper(), // one shape for every GATE CS paper (gateSittings.ts)
   // One code per paper number; the build picks each year's layout (jeeAdvSittings.ts).
+  jeeAdvPaper("2025-p1"),
+  jeeAdvPaper("2025-p2"),
   jeeAdvPaper("2026-p1"),
   jeeAdvPaper("2026-p2"),
   ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
