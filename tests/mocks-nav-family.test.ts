@@ -37,12 +37,12 @@ describe("mock families", () => {
     expect(mockFamilyOf("rrb-ntpc-undergraduate")?.slug).toBe("rrb-ntpc-levels");
   });
 
-  it("the military schools group by entrance, AISSEE before RMS CET, and RMS CET Class 6 is absent (no mocks)", () => {
+  it("the military schools group by entrance, AISSEE before RMS CET, each class in registry order (RMS CET Class 6 joined with its 2025 paper)", () => {
     const fam = getMockFamily("sainik-military-schools")!;
     expect(fam.name).toBe("Sainik & Military Schools");
     expect(fam.stages.map((s) => [s.stage, s.members.map((m) => m.slug)])).toEqual([
       ["AISSEE", ["aissee-6", "aissee-9"]],
-      ["RMS CET", ["rms-cet-9"]],
+      ["RMS CET", ["rms-cet-6", "rms-cet-9"]],
     ]);
   });
 

@@ -61,7 +61,8 @@ function main() {
 
   const keyFile = dataPath(paper.id, "key");
   if (!existsSync(keyFile)) throw new Error(`${keyFile} not found`);
-  const nta = normaliseNtaKey(JSON.parse(readFileSync(keyFile, "utf8")), pat.questions, paper.held?.numbers);
+  const issuer = paper.key.issuer ?? "NTA";
+  const nta = normaliseNtaKey(JSON.parse(readFileSync(keyFile, "utf8")), pat.questions, paper.held?.numbers, issuer);
 
   const passA = loadPass(paper.id, "a");
   const passB = loadPass(paper.id, "b");
@@ -94,7 +95,7 @@ function main() {
   }
   const key = parseOfficialKey(resolved, pat.questions, { skip: paper.held?.numbers });
 
-  console.log(`${paper.id}  NTA ${paper.key.final ? "FINAL" : "PROVISIONAL"} key, booklet code ${paper.key.code}`);
+  console.log(`${paper.id}  ${issuer} ${paper.key.final ? "FINAL" : "PROVISIONAL"} key, booklet code ${paper.key.code}`);
   console.log(`  questions ${pat.questions}, dropped ${key.dropped.length}${key.dropped.length ? ` (Q${key.dropped.join(", Q")})` : ""}`);
   const multi = Object.entries(nta.multi);
   console.log(`  two answers accepted: ${multi.length ? multi.map(([n, l]) => `Q${n} ${l.join("/")}`).join(", ") : "none"}\n`);
@@ -134,8 +135,8 @@ function main() {
     return {
       ...d,
       notice:
-        `NTA's final answer key accepts more than one option for this question: ` +
-        `${letters.map(optionNo).join(" and ")}. In PYQ Vault mocks it is awarded to every candidate.`,
+        `${issuer}'s ${paper.key!.final ? "final" : "provisional"} answer key accepts more than one option for this question: ` +
+        `${letters.map(issuer === "NTA" ? optionNo : (l) => `(${l})`).join(" and ")}. In PYQ Vault mocks it is awarded to every candidate.`,
       grace: true,
     };
   });
@@ -159,7 +160,7 @@ function main() {
     JSON.stringify(
       {
         paper: paper.id,
-        source: `NTA ${paper.key.final ? "final" : "provisional"} answer key, test booklet code ${paper.key.code}`,
+        source: `${issuer} ${paper.key.final ? "final" : "provisional"} answer key, test booklet code ${paper.key.code}`,
         dropped: key.dropped,
         multi: nta.multi,
         handSolutions: Object.keys(hand).map(Number).sort((x, y) => x - y),

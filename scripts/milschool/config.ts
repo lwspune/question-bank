@@ -20,6 +20,7 @@
 // here is passScope "free" in the registry and `pass_scope = 'free'` on its row.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { KeyIssuer } from "./lib";
 
 // LWS Pune org + admin (same as every sibling pipeline).
 export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
@@ -83,7 +84,15 @@ export type Paper = {
   pyqNote: string;
   pattern: Pattern;
   /** NTA's key: its folder under SOURCE_ROOT, and the JPG carrying this booklet's code. */
-  key?: { dir: string; page: number; code: string; docId: string; final: boolean };
+  key?: {
+    dir: string;
+    page: number;
+    code: string;
+    docId: string;
+    final: boolean;
+    /** Who published the key (lib.ts KeyIssuer). Absent = NTA, whose key prints 1-4. */
+    issuer?: KeyIssuer;
+  };
   /** Question numbers deliberately NOT transcribed (e.g. a Hindi-language
    *  section once held for a decision). Coverage expects them absent and
    *  fails if one turns up, so a hold is always written down, never silent. */
@@ -447,6 +456,31 @@ export const PAPERS: Record<string, Paper> = {
   // 38 PDF pages: 1 AglaSem cover, 2-38 the booklet (no cover sheet in this
   // copy), phone photos with yellow highlighter. English p2-9, GK p10-21,
   // Intelligence p22-30, Mathematics p31-38 (Q152 on p31).
+  // RMS CET 2025 (sitting 7 Dec 2025, admissions 2026-27), the first sitting
+  // run by NIELIT Delhi, which also published the FIRST official RMS key.
+  // Source: a candidate's phone photos of the printed CVI Set A booklet
+  // (footer 35G-INH-CVI-25/A), re-hosted by Kranthi Keen as one PDF; its JPGs
+  // saved as booklet page numbers 03-30 (the cover carries the candidate's
+  // roll number and is never stored; booklet page 2, instructions only, is
+  // not in the copy). Hindi + English line by line: English taken, as AISSEE
+  // Class 6 2020. Order English 1-50, GK 51-100, Intelligence 101-150,
+  // Mathematics 151-200. Pen ticks and working on the page.
+  // KEY: NIELIT's provisional key (letters A-D, 11-12-2025) amended by its
+  // final revision of 19-01-2026, a change list only (Set A: Q3 -> A, Q138
+  // dropped). data/<id>.key.json is the provisional key with those changes.
+  "rms-cet-6-2025": {
+    id: "rms-cet-6-2025",
+    exam: "rms-cet-6",
+    paper: 1,
+    sourceFile: "RMS_CET_2025_Class6.pdf",
+    pagesDir: "rms\\2025_docA",
+    pages: range(3, 30),
+    docId: "",
+    pyqYear: 2025,
+    pyqNote: "RMS CET 2025 Class 6",
+    pattern: RMS_6,
+    key: { dir: "_pdf\\rms_c6_2025_key.pdf", page: 1, code: "A", docId: "", final: true, issuer: "NIELIT" },
+  },
   "rms-cet-6-2024": {
     id: "rms-cet-6-2024",
     exam: "rms-cet-6",
