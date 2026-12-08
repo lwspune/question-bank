@@ -858,4 +858,10 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "rms-cet-9-science/motion-and-measurement": () => import("@/app/notes/rms-cet-9-science/motion-and-measurement/_data").then((m) => ({ chapter: m.RMS9_MOTION_CHAPTER, notes: m.RMS9_MOTION_NOTES })),
   "rms-cet-9-science/synthetic-fibres-and-plastics": () => import("@/app/notes/rms-cet-9-science/synthetic-fibres-and-plastics/_data").then((m) => ({ chapter: m.RMS9_PLASTICS_CHAPTER, notes: m.RMS9_PLASTICS_NOTES })),
   "rms-cet-9-science/nutrition-respiration-and-the-human-body": () => import("@/app/notes/rms-cet-9-science/nutrition-respiration-and-the-human-body/_data").then((m) => ({ chapter: m.RMS9_NUTRITION_CHAPTER, notes: m.RMS9_NUTRITION_NOTES })),
+  "rms-cet-9-social-science/the-constitution-and-government": () => import("@/app/notes/rms-cet-9-social-science/the-constitution-and-government/_data").then((m) => ({ chapter: m.RMS9_CONSTITUTION_CHAPTER, notes: m.RMS9_CONSTITUTION_NOTES })),
+  "rms-cet-9-social-science/resources-and-development": () => import("@/app/notes/rms-cet-9-social-science/resources-and-development/_data").then((m) => ({ chapter: m.RMS9_RESOURCES_CHAPTER, notes: m.RMS9_RESOURCES_NOTES })),
+  "rms-cet-9-social-science/social-reform-and-the-national-movement": () => import("@/app/notes/rms-cet-9-social-science/social-reform-and-the-national-movement/_data").then((m) => ({ chapter: m.RMS9_NATIONAL_CHAPTER, notes: m.RMS9_NATIONAL_NOTES })),
+  "rms-cet-9-social-science/modern-india-colonial-rule": () => import("@/app/notes/rms-cet-9-social-science/modern-india-colonial-rule/_data").then((m) => ({ chapter: m.RMS9_COLONIAL_CHAPTER, notes: m.RMS9_COLONIAL_NOTES })),
+  "rms-cet-9-social-science/geography-of-india-and-the-world": () => import("@/app/notes/rms-cet-9-social-science/geography-of-india-and-the-world/_data").then((m) => ({ chapter: m.RMS9_GEOGRAPHY_CHAPTER, notes: m.RMS9_GEOGRAPHY_NOTES })),
+  "rms-cet-9-social-science/society-and-social-justice": () => import("@/app/notes/rms-cet-9-social-science/society-and-social-justice/_data").then((m) => ({ chapter: m.RMS9_JUSTICE_CHAPTER, notes: m.RMS9_JUSTICE_NOTES })),
 };

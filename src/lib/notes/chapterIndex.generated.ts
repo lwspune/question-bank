@@ -17117,5 +17117,109 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 4
     }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "chipLabel": "The Constitution and Government notes",
+    "slugs": [
+      "rms9-cg-rights",
+      "rms9-cg-government"
+    ],
+    "chapterName": "The Constitution and Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "rms9-rd-land",
+      "rms9-rd-industry"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "chipLabel": "Social Reform and the National Movement notes",
+    "slugs": [
+      "rms9-nm-freedom"
+    ],
+    "chapterName": "Social Reform and the National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "chipLabel": "Modern India: Colonial Rule notes",
+    "slugs": [
+      "rms9-mc-company"
+    ],
+    "chapterName": "Modern India: Colonial Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "chipLabel": "Geography of India and the World notes",
+    "slugs": [
+      "rms9-gw-places"
+    ],
+    "chapterName": "Geography of India and the World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "chipLabel": "Society and Social Justice notes",
+    "slugs": [
+      "rms9-sj-justice"
+    ],
+    "chapterName": "Society and Social Justice",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

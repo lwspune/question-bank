@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 794
+ * Entries: 824
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -602,6 +602,36 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/rms-cet-6-maths/simple-interest": "2026-12-08T07:45:02+05:30",
   "/notes/rms-cet-6-maths/simplification": "2026-12-08T07:45:02+05:30",
   "/notes/rms-cet-6-maths/volume": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-9-maths/algebraic-expressions-and-identities": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/circles": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/data-handling": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/factorisation": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/introduction-to-graphs": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/mensuration": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/number-system": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/probability": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/profit-loss-and-discount": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/rational-numbers": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/squares-and-square-roots": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/triangles": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/understanding-quadrilaterals-and-polygons": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-maths/unitary-method-and-direct-and-inverse-proportion": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/cell-structure-and-functions": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/coal-and-petroleum": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/combustion-and-flame": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/conservation-of-plants-and-animals": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/crop-production-and-management": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/electricity-and-magnetism": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/force-and-pressure": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/light": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/materials-metals-and-non-metals": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/microorganisms": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/motion-and-measurement": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/nutrition-respiration-and-the-human-body": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/reaching-the-age-of-adolescence": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/reproduction-in-animals": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/sound": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-science/synthetic-fibres-and-plastics": "2026-12-08T09:16:57+05:30",
   "/notes/spi-biology/biodiversity-classification": "2026-10-22T19:21:59+05:30",
   "/notes/spi-biology/cell-biology": "2026-10-22T19:21:59+05:30",
   "/notes/spi-biology/ecology-environment": "2026-10-22T19:21:59+05:30",

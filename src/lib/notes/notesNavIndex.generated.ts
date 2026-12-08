@@ -5974,5 +5974,47 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RMS Class 9 Science",
     "chapterSlug": "nutrition-respiration-and-the-human-body",
     "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "subtopicCount": 1
   }
 ];

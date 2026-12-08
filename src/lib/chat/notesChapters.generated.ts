@@ -857,4 +857,10 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"rms-cet-9-science/motion-and-measurement","examName":"RMS CET Class 9","chapterName":"Motion and Measurement","slugs":["rms9-mm-motion"]},
   {"key":"rms-cet-9-science/synthetic-fibres-and-plastics","examName":"RMS CET Class 9","chapterName":"Synthetic Fibres and Plastics","slugs":["rms9-sy-plastics"]},
   {"key":"rms-cet-9-science/nutrition-respiration-and-the-human-body","examName":"RMS CET Class 9","chapterName":"Nutrition, Respiration and the Human Body","slugs":["rms9-nu-body"]},
+  {"key":"rms-cet-9-social-science/the-constitution-and-government","examName":"RMS CET Class 9","chapterName":"The Constitution and Government","slugs":["rms9-cg-rights","rms9-cg-government"]},
+  {"key":"rms-cet-9-social-science/resources-and-development","examName":"RMS CET Class 9","chapterName":"Resources and Development","slugs":["rms9-rd-land","rms9-rd-industry"]},
+  {"key":"rms-cet-9-social-science/social-reform-and-the-national-movement","examName":"RMS CET Class 9","chapterName":"Social Reform and the National Movement","slugs":["rms9-nm-freedom"]},
+  {"key":"rms-cet-9-social-science/modern-india-colonial-rule","examName":"RMS CET Class 9","chapterName":"Modern India: Colonial Rule","slugs":["rms9-mc-company"]},
+  {"key":"rms-cet-9-social-science/geography-of-india-and-the-world","examName":"RMS CET Class 9","chapterName":"Geography of India and the World","slugs":["rms9-gw-places"]},
+  {"key":"rms-cet-9-social-science/society-and-social-justice","examName":"RMS CET Class 9","chapterName":"Society and Social Justice","slugs":["rms9-sj-justice"]},
 ];

@@ -4051,6 +4051,36 @@ import {
   RMS9_NUTRITION_NOTES,
   RMS9_NUTRITION_SLUGS,
 } from "@/app/notes/rms-cet-9-science/nutrition-respiration-and-the-human-body/_data";
+import {
+  RMS9_CONSTITUTION_CHAPTER,
+  RMS9_CONSTITUTION_NOTES,
+  RMS9_CONSTITUTION_SLUGS,
+} from "@/app/notes/rms-cet-9-social-science/the-constitution-and-government/_data";
+import {
+  RMS9_RESOURCES_CHAPTER,
+  RMS9_RESOURCES_NOTES,
+  RMS9_RESOURCES_SLUGS,
+} from "@/app/notes/rms-cet-9-social-science/resources-and-development/_data";
+import {
+  RMS9_NATIONAL_CHAPTER,
+  RMS9_NATIONAL_NOTES,
+  RMS9_NATIONAL_SLUGS,
+} from "@/app/notes/rms-cet-9-social-science/social-reform-and-the-national-movement/_data";
+import {
+  RMS9_COLONIAL_CHAPTER,
+  RMS9_COLONIAL_NOTES,
+  RMS9_COLONIAL_SLUGS,
+} from "@/app/notes/rms-cet-9-social-science/modern-india-colonial-rule/_data";
+import {
+  RMS9_GEOGRAPHY_CHAPTER,
+  RMS9_GEOGRAPHY_NOTES,
+  RMS9_GEOGRAPHY_SLUGS,
+} from "@/app/notes/rms-cet-9-social-science/geography-of-india-and-the-world/_data";
+import {
+  RMS9_JUSTICE_CHAPTER,
+  RMS9_JUSTICE_NOTES,
+  RMS9_JUSTICE_SLUGS,
+} from "@/app/notes/rms-cet-9-social-science/society-and-social-justice/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13014,6 +13044,72 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS9_NUTRITION_CHAPTER,
     notes: RMS9_NUTRITION_NOTES,
     slugs: RMS9_NUTRITION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "rms-cet-9-social-science",
+    subjectDisplay: "RMS Class 9 Social Science",
+    chapterSlug: "the-constitution-and-government",
+    chipLabel: "The Constitution and Government notes",
+    chapter: RMS9_CONSTITUTION_CHAPTER,
+    notes: RMS9_CONSTITUTION_NOTES,
+    slugs: RMS9_CONSTITUTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "rms-cet-9-social-science",
+    subjectDisplay: "RMS Class 9 Social Science",
+    chapterSlug: "resources-and-development",
+    chipLabel: "Resources and Development notes",
+    chapter: RMS9_RESOURCES_CHAPTER,
+    notes: RMS9_RESOURCES_NOTES,
+    slugs: RMS9_RESOURCES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "rms-cet-9-social-science",
+    subjectDisplay: "RMS Class 9 Social Science",
+    chapterSlug: "social-reform-and-the-national-movement",
+    chipLabel: "Social Reform and the National Movement notes",
+    chapter: RMS9_NATIONAL_CHAPTER,
+    notes: RMS9_NATIONAL_NOTES,
+    slugs: RMS9_NATIONAL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "rms-cet-9-social-science",
+    subjectDisplay: "RMS Class 9 Social Science",
+    chapterSlug: "modern-india-colonial-rule",
+    chipLabel: "Modern India: Colonial Rule notes",
+    chapter: RMS9_COLONIAL_CHAPTER,
+    notes: RMS9_COLONIAL_NOTES,
+    slugs: RMS9_COLONIAL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "rms-cet-9-social-science",
+    subjectDisplay: "RMS Class 9 Social Science",
+    chapterSlug: "geography-of-india-and-the-world",
+    chipLabel: "Geography of India and the World notes",
+    chapter: RMS9_GEOGRAPHY_CHAPTER,
+    notes: RMS9_GEOGRAPHY_NOTES,
+    slugs: RMS9_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "rms-cet-9-social-science",
+    subjectDisplay: "RMS Class 9 Social Science",
+    chapterSlug: "society-and-social-justice",
+    chipLabel: "Society and Social Justice notes",
+    chapter: RMS9_JUSTICE_CHAPTER,
+    notes: RMS9_JUSTICE_NOTES,
+    slugs: RMS9_JUSTICE_SLUGS,
   },
 ];
 

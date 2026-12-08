@@ -854,5 +854,11 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "rms-cet-9-science/electricity-and-magnetism",
   "rms-cet-9-science/motion-and-measurement",
   "rms-cet-9-science/synthetic-fibres-and-plastics",
-  "rms-cet-9-science/nutrition-respiration-and-the-human-body"
+  "rms-cet-9-science/nutrition-respiration-and-the-human-body",
+  "rms-cet-9-social-science/the-constitution-and-government",
+  "rms-cet-9-social-science/resources-and-development",
+  "rms-cet-9-social-science/social-reform-and-the-national-movement",
+  "rms-cet-9-social-science/modern-india-colonial-rule",
+  "rms-cet-9-social-science/geography-of-india-and-the-world",
+  "rms-cet-9-social-science/society-and-social-justice"
 ];
