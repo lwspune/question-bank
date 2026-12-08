@@ -8,6 +8,16 @@
 import type { Chapter } from "./lib";
 import type { SubjectSlug } from "./config";
 
+/** English (101): NTA's syllabus is skills, not a book, so the chapters are the kinds of question the papers set. */
+const ENGLISH: Chapter[] = [
+  { name: "Reading Comprehension", subtopics: ["Factual Passages","Narrative Passages","Literary Passages"] },
+  { name: "Vocabulary", subtopics: ["Synonyms","Antonyms","One-Word Substitution","Spelling","Choosing the Right Word"] },
+  { name: "Idioms and Phrasal Verbs", subtopics: ["Idioms and Phrases","Phrasal Verbs"] },
+  { name: "Grammar and Usage", subtopics: ["Prepositions","Conjunctions","Word Forms","Sentence Correction","Active and Passive Voice","Direct and Indirect Speech"] },
+  { name: "Sentence Rearrangement", subtopics: ["Rearranging Parts of a Sentence","Rearranging Sentences"] },
+  { name: "Figures of Speech", subtopics: ["Identifying Figures of Speech"] },
+];
+
 const PHYSICS: Chapter[] = [
   { name: "Electric Charges and Fields", subtopics: ["Electric Charge and its Basic Properties", "Coulomb's Law and Forces Between Multiple Charges", "Electric Field and Field Lines", "Electric Dipole and Dipole in a Uniform Field", "Electric Flux and Gauss's Law", "Applications of Gauss's Law"] },
   { name: "Electrostatic Potential and Capacitance", subtopics: ["Electrostatic Potential due to Charges and Dipoles", "Equipotential Surfaces", "Potential Energy of a System of Charges", "Electrostatics of Conductors and Dielectrics", "Capacitors, Capacitance and their Combinations", "Energy Stored in a Capacitor"] },
@@ -73,6 +83,7 @@ const MATHEMATICS: Chapter[] = [
 export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   physics: PHYSICS,
   chemistry: CHEMISTRY,
+  english: ENGLISH,
   biology: BIOLOGY,
   mathematics: MATHEMATICS,
 };

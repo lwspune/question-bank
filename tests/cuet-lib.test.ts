@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { answerFor, cuetPaperIssues, keySectionFor, parseCuetKey, sittingOf, withPrintNotes, type CuetKey, type CuetPaper, type CuetRow } from "../scripts/cuet/lib";
+import { hasHindi, paperById } from "../scripts/cuet/config";
 
 // Real lines from NTA's final keys (pdftotext -layout), C:\Vilas\PYQVault\CUET_UG\keys.
 
@@ -289,5 +290,17 @@ describe("withPrintNotes", () => {
     const adj = [{ ref: "3", notice: "x" }];
     withPrintNotes([row("3", "y")], adj);
     expect(adj[0].notice).toBe("x");
+  });
+});
+
+describe("hasHindi", () => {
+  it("is true for a 2025-2026 subject paper and false for 2023-2024", () => {
+    expect(hasHindi(paperById("2026-biology"))).toBe(true);
+    expect(hasHindi(paperById("2025-physics"))).toBe(true);
+    expect(hasHindi(paperById("2024-physics"))).toBe(false);
+  });
+  it("is false for English, whose paper is printed in English alone every year", () => {
+    expect(hasHindi(paperById("2026-english"))).toBe(false);
+    expect(hasHindi(paperById("2025-english"))).toBe(false);
   });
 });

@@ -73,3 +73,6 @@ export function pyqNote(s: { date: string; shift: number }): string {
 export const pyqMonth = (s: { date: string }) => MONTHS[Number(s.date.split("-")[1])];
 
 export { ORG_ID, CREATED_BY } from "../practice/config";
+
+/** 2025-2026 papers print each question in English, then Hindi; English (the language paper) is printed in English alone. */
+export const hasHindi = (p: Paper) => p.year >= 2025 && p.subject !== "english";

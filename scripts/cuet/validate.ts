@@ -8,7 +8,7 @@
  * every question id is in it, all under ONE sitting, and the option ids the key
  * lists for a question are among that row's printed option ids.
  */
-import { paperById } from "./config";
+import { hasHindi, paperById } from "./config";
 import { loadKey, loadPaper } from "./io";
 import { cuetPaperIssues, keySectionFor, sittingOf } from "./lib";
 import { taxonomyFor } from "./taxonomy";
@@ -18,7 +18,7 @@ if (!id) throw new Error("usage: validate.ts <paper-id>");
 const p = paperById(id);
 const paper = loadPaper(p);
 if (!paper) throw new Error(`${id}: no transcription (scripts/cuet/data/${id}.questions.json)`);
-const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi: p.year >= 2025, count: 50 });
+const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi: hasHindi(p), count: 50 });
 const { key, text } = loadKey(p.year);
 issues.push(...keySectionFor(key, paper.rows).issues);
 const sittings = new Set(paper.rows.map((r) => JSON.stringify(sittingOf(text, r.qid) ?? null)));

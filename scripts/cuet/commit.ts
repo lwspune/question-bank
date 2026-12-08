@@ -31,7 +31,7 @@ import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
 import { assemblePaper, type Adjudication, type AssembledRow, type DerivedEntry, type UgcPaper } from "../ugc-net/lib";
-import { CREATED_BY, EXAM_NAME, ORG_ID, SUBJECTS, figureDir, paperById, pyqMonth, pyqNote, sourceFile } from "./config";
+import { CREATED_BY, EXAM_NAME, ORG_ID, SUBJECTS, figureDir, hasHindi, paperById, pyqMonth, pyqNote, sourceFile } from "./config";
 import { loadKey, loadPaper, paperFile, readJson } from "./io";
 import { cuetPaperIssues, keySectionFor, sittingOf, withPrintNotes, type CuetRow } from "./lib";
 import { taxonomyFor } from "./taxonomy";
@@ -47,7 +47,7 @@ async function main() {
 
   const paper = loadPaper(p);
   if (!paper) throw new Error(`${id}: no transcription`);
-  const hindi = p.year >= 2025;
+  const hindi = hasHindi(p);
   const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: 50 });
   const { key, text } = loadKey(p.year);
   const ks = keySectionFor(key, paper.rows);
@@ -106,7 +106,7 @@ async function main() {
   console.log(`  figures: ${rows.filter((r) => r.figure).map((r) => `Q${r.ref}`).join(", ") || "none"}`);
   console.log(`  notices: ${rows.filter((r) => r.solution.startsWith("**Note:**")).map((r) => `Q${r.ref}`).join(", ") || "none"}`);
   console.log(`  grace in mocks: ${rows.filter((r) => r.grace).map((r) => `Q${r.ref}`).join(", ") || "none"}`);
-  console.log(`  hindi: ${hindi ? `${paper.rows.filter((r) => r.hi).length} translation(s)` : "none (2023-2024 papers print English only here)"}`);
+  console.log(`  hindi: ${hindi ? `${paper.rows.filter((r) => r.hi).length} translation(s)` : "none (printed in English only)"}`);
   console.log(`  answers by slot: ${["A", "B", "C", "D"].map((l) => `${l} ${rows.filter((r) => r.answer === l).length}`).join(", ")}`);
   if (issues.length) {
     console.error(`REFUSING: ${issues.length} issue(s):\n  ${issues.join("\n  ")}`);
