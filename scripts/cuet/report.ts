@@ -10,7 +10,7 @@
  */
 import { crosscheck, type Adjudication, type DerivedEntry, type UgcPaper } from "../ugc-net/lib";
 import { paperById } from "./config";
-import { loadKey, loadPaper, paperFile, readJson } from "./io";
+import { loadPaper, paperFile, paperKey, readJson } from "./io";
 import { keySectionFor } from "./lib";
 
 const id = process.argv[2];
@@ -19,7 +19,7 @@ const p = paperById(id);
 const paper = loadPaper(p);
 const derived = readJson<{ answers: DerivedEntry[] }>(paperFile(p, "derived"));
 if (!paper || !derived) throw new Error(`${id}: ${!paper ? "no transcription" : "no derivation"}`);
-const { section, issues } = keySectionFor(loadKey(p.year).key, paper.rows);
+const { section, issues } = keySectionFor(paperKey(p).key, paper.rows);
 const res = crosscheck({ shift: id, rows: paper.rows } as unknown as UgcPaper, [section], derived.answers);
 const settled = new Set((readJson<{ adjudications: Adjudication[] }>(paperFile(p, "adjudication"))?.adjudications ?? []).map((a) => a.ref));
 const count = (v: string) => res.rows.filter((r) => r.verdict === v).length;

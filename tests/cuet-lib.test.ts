@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { answerFor, cuetPaperIssues, keySectionFor, parseCuetKey, sittingOf, withPrintNotes, type CuetKey, type CuetPaper, type CuetRow } from "../scripts/cuet/lib";
-import { hasHindi, paperById, rowsIn } from "../scripts/cuet/config";
+import { answerFor, cuetPaperIssues, keySectionFor, parseCuetKey, parseOmrKey, sittingOf, withPrintNotes, type CuetKey, type CuetPaper, type CuetRow } from "../scripts/cuet/lib";
+import { hasHindi, omrOf, paperById, pyqNote, rowsIn } from "../scripts/cuet/config";
 
 // Real lines from NTA's final keys (pdftotext -layout), C:\Vilas\PYQVault\CUET_UG\keys.
 
@@ -339,5 +339,80 @@ describe("hasHindi", () => {
   it("is false for English, whose paper is printed in English alone every year", () => {
     expect(hasHindi(paperById("2026-english"))).toBe(false);
     expect(hasHindi(paperById("2025-english"))).toBe(false);
+  });
+});
+
+// 2024 OFFLINE (OMR) subjects: keyed by subject code, medium, booklet set and booklet
+// question number. scripts/cuet/omr_key.py turns NTA's PDF into this table.
+describe("parseOmrKey: the 2024 offline (OMR) key table", () => {
+  const H = "page\tcode\tsubject\tmedium\tdate\tbooklet\tq\tkey";
+  const line = (page: number, code: string, medium: string, booklet: string, q: number, key: string, date = "2024-05-16") =>
+    [page, code, code === "322" ? "Physics" : "Chemistry", medium, date, booklet, q, key].join("\t");
+  const TSV = [
+    H,
+    line(5, "322", "Assamese", "A", 1, "3"),
+    line(5, "322", "Assamese", "A", 2, "2,3"),
+    line(5, "322", "Assamese", "A", 3, "Drop"),
+    line(5, "322", "Assamese", "B", 1, "4"),
+    line(5, "322", "Assamese", "B", 2, "4"),
+    line(5, "322", "Assamese", "B", 3, "4"),
+    line(6, "322", "English", "A", 1, "1"),
+    line(6, "322", "English", "A", 2, "1"),
+    line(6, "322", "English", "A", 3, "1"),
+    line(1, "306", "English", "A", 1, "1", "2024-05-15"),
+    line(1, "306", "English", "A", 2, "2", "2024-05-15"),
+    line(2, "306", "English", "A", 1, "3", "2024-05-15"),
+    line(2, "306", "English", "A", 2, "4", "2024-05-15"),
+    line(3, "306", "Hindi", "A", 1, "1", "2024-05-15"),
+    line(3, "306", "Hindi", "A", 3, "1", "2024-05-15"),
+  ].join("\n");
+
+  it("reads one booklet, keyed by its question number, with its date and subject", () => {
+    const o = parseOmrKey(TSV, { code: "322", medium: "Assamese", booklet: "A" });
+    expect(o).toMatchObject({ page: 5, date: "2024-05-16", subject: "322 - Physics (Assamese)", count: 3 });
+    expect(answerFor(o.key, { qid: "1" })).toEqual({ kind: "single", option: 3 });
+    expect(answerFor(o.key, { qid: "2" })).toEqual({ kind: "multi", options: [2, 3] });
+    expect(answerFor(o.key, { qid: "3" })).toEqual({ kind: "dropped" });
+    expect(answerFor(o.key, { qid: "4" })).toBeUndefined();
+  });
+  it("never mixes in another booklet set or medium", () => {
+    expect(answerFor(parseOmrKey(TSV, { code: "322", medium: "Assamese", booklet: "B" }).key, { qid: "1" })).toEqual({ kind: "single", option: 4 });
+    expect(answerFor(parseOmrKey(TSV, { code: "322", medium: "English", booklet: "A" }).key, { qid: "1" })).toEqual({ kind: "single", option: 1 });
+  });
+  it("a booklet printed on two pages with different keys must have its page pinned", () => {
+    expect(() => parseOmrKey(TSV, { code: "306", medium: "English", booklet: "A" })).toThrow(/pages 1, 2.*pin/);
+    expect(answerFor(parseOmrKey(TSV, { code: "306", medium: "English", booklet: "A", page: 2 }).key, { qid: "1" })).toEqual({ kind: "single", option: 3 });
+  });
+  it("refuses a booklet the table lacks, or one with a gap in its question numbers", () => {
+    expect(() => parseOmrKey(TSV, { code: "322", medium: "Odia", booklet: "A" })).toThrow(/no booklet/);
+    expect(() => parseOmrKey(TSV, { code: "306", medium: "Hindi", booklet: "A" })).toThrow(/Q2 missing/);
+  });
+});
+
+describe("cuetPaperIssues: an OMR paper has no NTA ids", () => {
+  const TAX = [{ name: "Electric Charges and Fields", subtopics: ["Electric Flux and Gauss's Law"] }];
+  const row = (n: number, extra: Record<string, unknown> = {}) => ({
+    ref: String(n), qid: String(n), optionIds: [], chapter: "Electric Charges and Fields", subtopic: "Electric Flux and Gauss's Law",
+    text: `Charge ${n} C is enclosed. The flux is`, options: ["zero", "q/e0", "2q", "q/2"], ...extra,
+  });
+  const paper = (rows: unknown[]): CuetPaper => ({ paper: "2024-physics", rows: rows as CuetPaper["rows"] });
+  const opts = { taxonomy: TAX, hindi: false, count: 2, omr: true };
+  it("its question id is the booklet question number, in order, and it needs no option ids", () => {
+    expect(cuetPaperIssues(paper([row(1), row(2)]), opts)).toEqual([]);
+    expect(cuetPaperIssues(paper([row(1), row(2, { qid: "3" })]), opts).join("\n")).toMatch(/Q2: booklet question number 3/);
+  });
+});
+
+describe("omrOf: which 2024 papers are OMR booklets", () => {
+  it("names the subject code, the booklet's medium and set; CBT papers have none", () => {
+    expect(omrOf(paperById("2024-physics"))).toMatchObject({ code: "322", medium: "Assamese", booklet: "A" });
+    expect(omrOf(paperById("2025-physics"))).toBeUndefined();
+  });
+});
+
+describe("pyqNote: the sitting label on a question", () => {
+  it("names the shift; an OMR sitting (shift 0) has none", () => {
+    expect(pyqNote({ date: "2026-05-24", shift: 2 })).toBe("24 May 2026 Shift 2");
+    expect(pyqNote({ date: "2024-05-16", shift: 0 })).toBe("16 May 2024");
   });
 });

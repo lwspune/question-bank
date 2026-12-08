@@ -5,7 +5,7 @@
  *   option-id      2023 and 2026: question id -> the correct OPTION ID
  *   option-number  2024 (CBT) and 2025: question id -> the correct option NUMBER (1-4)
  * Both mark a dropped question "Drop"/"DROP" and two accepted answers with a comma.
- * (2024's OMR subjects are keyed by booklet set + question number: a separate parser.)
+ * (2024's OMR subjects are keyed by booklet set + question number: parseOmrKey, below.)
  *
  * Option-id keys are read as columns of "question id  option id" pairs (readOptionIdKey).
  * Ids are never told apart by their length: 2023 has 10-digit option ids beside
@@ -297,7 +297,7 @@ const sameBag = (a: string[], b: string[]) => a.length === b.length && a.every((
  * (present where the paper prints it, real Devanagari, four options, the same
  * numbers as the English unless a printNote says why not).
  */
-export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Chapter[]; hindi: boolean; count: number }): string[] {
+export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Chapter[]; hindi: boolean; count: number; omr?: boolean }): string[] {
   const out: string[] = [];
   if (paper.rows.length !== opts.count) out.push(`${paper.paper}: ${paper.rows.length} rows, expected ${opts.count}`);
   let prev: CuetRow | undefined;
@@ -306,10 +306,15 @@ export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Cha
     if (r.ref !== String(i + 1)) out.push(`${at}: ref out of order (row ${i + 1})`);
     const leaked = Object.keys(r).filter((k) => /answer|correct|key|solution/i.test(k));
     if (leaked.length) out.push(`${at}: answer-shaped field (${leaked.join(", ")}) in the questions file`);
-    if (!/^\d{9,13}$/.test(r.qid ?? "")) out.push(`${at}: no NTA question id`);
-    const ids = (r.optionIds ?? []).map((x) => (/^\d+$/.test(x) ? BigInt(x) : -1n));
-    if (ids.length !== 4 || ids.some((x, k) => x < 0n || x !== ids[0] + BigInt(k))) out.push(`${at}: option ids are not four consecutive numbers`);
-    if (prev && /^\d+$/.test(prev.qid) && /^\d+$/.test(r.qid ?? "") && BigInt(r.qid) <= BigInt(prev.qid)) {
+    if (opts.omr) {
+      // An OMR booklet prints no ids: its question number stands in for one.
+      if (r.qid !== r.ref) out.push(`${at}: booklet question number ${r.qid} is not its position ${r.ref}`);
+    } else {
+      if (!/^\d{9,13}$/.test(r.qid ?? "")) out.push(`${at}: no NTA question id`);
+      const ids = (r.optionIds ?? []).map((x) => (/^\d+$/.test(x) ? BigInt(x) : -1n));
+      if (ids.length !== 4 || ids.some((x, k) => x < 0n || x !== ids[0] + BigInt(k))) out.push(`${at}: option ids are not four consecutive numbers`);
+    }
+    if (!opts.omr && prev && /^\d+$/.test(prev.qid) && /^\d+$/.test(r.qid ?? "") && BigInt(r.qid) <= BigInt(prev.qid)) {
       out.push(`${at}: question id ${r.qid} does not follow Q${prev.ref}'s ${prev.qid}`);
     }
     const ch = opts.taxonomy.find((c) => c.name === r.chapter);
@@ -385,3 +390,47 @@ export function withPrintNotes(rows: readonly CuetRow[], adjudications: readonly
   return [...out.values()];
 }
 
+
+// ── 2024 offline (OMR) subjects ─────────────────────────────────────────────
+
+export type OmrBooklet = { code: string; medium: string; booklet: string; page?: number };
+
+/**
+ * One OMR booklet's key from the table scripts/cuet/omr_key.py writes (page, code,
+ * subject, medium, date, booklet, q, key). The booklet's question numbers stand in for
+ * question ids ("1".."N"), so answerFor and keySectionFor work unchanged. Refuses a
+ * booklet the table lacks, one with a gap, and one printed on two pages (NTA prints
+ * two different Chemistry English keys for 15 May) unless the paper pins its page.
+ */
+export function parseOmrKey(text: string, want: OmrBooklet): { page: number; date: string; subject: string; count: number; key: CuetKey } {
+  const hits = text
+    .split(LINE_BREAK)
+    .slice(1)
+    .map((l) => l.split("\t"))
+    .filter((c) => c.length === 8 && c[1] === want.code && c[3] === want.medium && c[5] === want.booklet);
+  const pages = [...new Set(hits.map((c) => Number(c[0])))];
+  const label = `${want.code} ${want.medium} booklet ${want.booklet}`;
+  if (!pages.length) throw new Error(`${label}: no booklet in the OMR key table`);
+  if (want.page === undefined && pages.length > 1) throw new Error(`${label}: printed on pages ${pages.join(", ")}; pin the paper's page`);
+  const page = want.page ?? pages[0];
+  const mine = hits.filter((c) => Number(c[0]) === page);
+  if (!mine.length) throw new Error(`${label}: not on page ${page}`);
+  const key: CuetKey = {
+    answers: "option-number", qids: new Set(), dropped: new Set(), numbered: new Map(),
+    optionAnswers: new Map(), stray: [], mediumVariants: new Map(), conflicts: new Map(),
+  };
+  for (const c of mine) {
+    const q = String(Number(c[6]));
+    if (key.qids.has(q)) throw new Error(`${label}: Q${q} listed twice on page ${page}`);
+    key.qids.add(q);
+    const v = c[7].trim();
+    if (/^drop$/i.test(v)) key.dropped.add(q);
+    else if (/^[1-4]$/.test(v)) key.numbered.set(q, { kind: "single", option: Number(v) });
+    else if (/^[1-4](,[1-4])+$/.test(v)) key.numbered.set(q, { kind: "multi", options: v.split(",").map(Number) });
+    else throw new Error(`${label}: Q${q} has an unreadable key "${v}"`);
+  }
+  const count = Math.max(...[...key.qids].map(Number));
+  for (let q = 1; q <= count; q++) if (!key.qids.has(String(q))) throw new Error(`${label}: Q${q} missing on page ${page}`);
+  const [, , name, medium, date] = mine[0];
+  return { page, date, subject: `${want.code} - ${name} (${medium})`, count, key };
+}

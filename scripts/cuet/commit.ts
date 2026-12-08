@@ -32,8 +32,8 @@ import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
 import { assemblePaper, type Adjudication, type AssembledRow, type DerivedEntry, type UgcPaper } from "../ugc-net/lib";
 import { CREATED_BY, EXAM_NAME, ORG_ID, SUBJECTS, figureDir, hasHindi, paperById, pyqMonth, pyqNote, rowsIn, sourceFile } from "./config";
-import { loadKey, loadPaper, paperFile, readJson } from "./io";
-import { cuetPaperIssues, keySectionFor, sittingOf, withPrintNotes, type CuetRow } from "./lib";
+import { loadPaper, paperFile, paperKey, readJson } from "./io";
+import { cuetPaperIssues, keySectionFor, withPrintNotes, type CuetRow } from "./lib";
 import { taxonomyFor } from "./taxonomy";
 
 const DIFF = { Easy: "EASY", Moderate: "MODERATE", Hard: "HARD" } as const;
@@ -48,11 +48,11 @@ async function main() {
   const paper = loadPaper(p);
   if (!paper) throw new Error(`${id}: no transcription`);
   const hindi = hasHindi(p);
-  const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: rowsIn(p) });
-  const { key, text } = loadKey(p.year);
+  const { key, sitting: sittingFor, omr } = paperKey(p);
+  const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: rowsIn(p), omr });
   const ks = keySectionFor(key, paper.rows);
   issues.push(...ks.issues);
-  const sittings = [...new Set(paper.rows.map((r) => JSON.stringify(sittingOf(text, r.qid) ?? null)))];
+  const sittings = [...new Set(paper.rows.map((r) => JSON.stringify(sittingFor(r.qid) ?? null)))];
   if (sittings.length !== 1 || sittings[0] === "null") issues.push(`${id}: ids span ${sittings.length} sitting(s): ${sittings.join(" ")}`);
   const sitting = JSON.parse(sittings[0]) as { date: string; shift: number; subject: string } | null;
 

@@ -1,8 +1,8 @@
 /** File and key loading shared by the CUET scripts (not pure: reads disk). */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { KEYS, dataDir, keyPath, type Paper, type Year } from "./config";
-import { parseCuetKey, type CuetKey, type CuetPaper } from "./lib";
+import { KEYS, OMR_KEY_2024, SOURCE_ROOT, dataDir, keyPath, omrOf, type Paper, type Year } from "./config";
+import { parseCuetKey, parseOmrKey, sittingOf, type CuetKey, type CuetPaper, type Sitting } from "./lib";
 
 export const readJson = <T>(p: string): T | undefined => (existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as T) : undefined);
 
@@ -13,6 +13,21 @@ export function loadKey(year: Year): { key: CuetKey; text: string } {
     keys.set(year, { key: parseCuetKey(text, KEYS[year].layout), text });
   }
   return keys.get(year)!;
+}
+
+/**
+ * A paper's key and the sitting a row belongs to. A CBT paper reads the year's key by
+ * question id; a 2024 OMR booklet (omrOf) reads the offline key table by booklet
+ * question number, and its sitting is the booklet's page: date, no shift (0).
+ */
+export function paperKey(p: Paper): { key: CuetKey; sitting: (qid: string) => Sitting | undefined; omr: boolean } {
+  const omr = omrOf(p);
+  if (!omr) {
+    const { key, text } = loadKey(p.year);
+    return { key, sitting: (qid) => sittingOf(text, qid), omr: false };
+  }
+  const o = parseOmrKey(readFileSync(join(SOURCE_ROOT, "keys", OMR_KEY_2024), "utf8"), omr);
+  return { key: o.key, sitting: () => ({ date: o.date, shift: 0, subject: o.subject }), omr: true };
 }
 
 export const paperFile = (p: Paper, part: "questions" | "derived" | "adjudication") => join(dataDir(), `${p.id}.${part}.json`);

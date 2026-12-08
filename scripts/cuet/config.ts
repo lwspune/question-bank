@@ -16,7 +16,7 @@
  * 40 of 50" (scored here as 50 compulsory: owner, 2026-12-08).
  */
 import { join } from "node:path";
-import type { KeyLayout } from "./lib";
+import type { KeyLayout, OmrBooklet } from "./lib";
 
 export const EXAM_NAME = "CUET UG";
 export const EXAM_SLUG = "cuet-ug";
@@ -58,6 +58,19 @@ export type Paper = { id: string; year: Year; subject: SubjectSlug };
 const PAPER_ROWS: Record<string, number> = { "2026-accountancy": 55, "2023-general-test": 60 };
 export const rowsIn = (p: Paper): number => PAPER_ROWS[p.id] ?? 50;
 
+/**
+ * 2024 papers held as OFFLINE (OMR) booklets: no question or option ids, so the key
+ * is read by subject code, the medium NTA keyed the booklet under (a bilingual
+ * booklet "English and Assamese" is keyed as Assamese) and booklet set, from the
+ * table scripts/cuet/omr_key.py writes. A booklet printed on two pages of the key
+ * pins its page. Every other paper is CBT, keyed by question id.
+ */
+const OMR: Record<string, OmrBooklet> = {
+  "2024-physics": { code: "322", medium: "Assamese", booklet: "A" },
+};
+export const omrOf = (p: Paper): OmrBooklet | undefined => OMR[p.id];
+export const OMR_KEY_2024 = "CUET_UG_2024_final_key_offline.tsv";
+
 /** "<year>-<subject slug>", e.g. "2026-physics". */
 export function paperById(id: string): Paper {
   const m = /^(2023|2024|2025|2026)-(.+)$/.exec(id);
@@ -75,10 +88,10 @@ export const figureDir = (p: Paper) => join(SOURCE_ROOT, "figures", p.id);
 export const sourceFile = (p: Paper) => `CUET UG ${p.year} ${SUBJECTS[p.subject].name} (NTA master question paper)`;
 
 const MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-/** "24 May 2026 Shift 2", from the sitting the key names. */
+/** "24 May 2026 Shift 2", from the sitting the key names. An OMR sitting (shift 0) names no shift: "16 May 2024". */
 export function pyqNote(s: { date: string; shift: number }): string {
   const [y, m, d] = s.date.split("-").map(Number);
-  return `${d} ${MONTHS[m]} ${y} Shift ${s.shift}`;
+  return `${d} ${MONTHS[m]} ${y}${s.shift ? ` Shift ${s.shift}` : ""}`;
 }
 export const pyqMonth = (s: { date: string }) => MONTHS[Number(s.date.split("-")[1])];
 

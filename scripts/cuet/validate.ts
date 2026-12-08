@@ -9,8 +9,8 @@
  * lists for a question are among that row's printed option ids.
  */
 import { hasHindi, paperById, rowsIn } from "./config";
-import { loadKey, loadPaper } from "./io";
-import { cuetPaperIssues, keySectionFor, sittingOf } from "./lib";
+import { loadPaper, paperKey } from "./io";
+import { cuetPaperIssues, keySectionFor } from "./lib";
 import { taxonomyFor } from "./taxonomy";
 
 const id = process.argv[2];
@@ -18,10 +18,10 @@ if (!id) throw new Error("usage: validate.ts <paper-id>");
 const p = paperById(id);
 const paper = loadPaper(p);
 if (!paper) throw new Error(`${id}: no transcription (scripts/cuet/data/${id}.questions.json)`);
-const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi: hasHindi(p), count: rowsIn(p) });
-const { key, text } = loadKey(p.year);
+const { key, sitting, omr } = paperKey(p);
+const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi: hasHindi(p), count: rowsIn(p), omr });
 issues.push(...keySectionFor(key, paper.rows).issues);
-const sittings = new Set(paper.rows.map((r) => JSON.stringify(sittingOf(text, r.qid) ?? null)));
+const sittings = new Set(paper.rows.map((r) => JSON.stringify(sitting(r.qid) ?? null)));
 if (sittings.size !== 1) issues.push(`${id}: ids span ${sittings.size} sittings: ${[...sittings].join(" ")}`);
 console.log(`${id}: ${paper.rows.length} rows, sitting ${[...sittings][0]}, ${issues.length ? `${issues.length} issue(s)` : "ok"}`);
 if (issues.length) {
