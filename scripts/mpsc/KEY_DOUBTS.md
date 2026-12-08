@@ -450,6 +450,15 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 27 | B | the passage also says the Pinta tortoise species ended with George, so a, b and c (C) are extinct | 671edb06 |
 | 38 | B | passage: persecution under the church and then the king; with democracy came legal penalties. Nothing says persecution continued under democracy, so "all three" (d) does not follow | 66c0eb04 |
 
+## MPSC-ssp-csat-2017-X08
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 9 | B | the passage says the concept 'leaf' is formed by discarding individual differences and forgetting distinguishing aspects, so (b) holds too: b, c and d (D) fits better than "only c and d" | 38c58455 |
+| 10 | B | a word becomes a concept by fitting countless unequal cases, which is the equating principle (C); "none of the above" does not follow | 05912747 |
+| 27 | C | the stigmas are bagged to prevent pollination by unwanted pollen, which option D says almost word for word | 8b647dcc |
+| 48 | C | the passage supports both (c) and (d): the native town is called a place of ill fame, so c and d (A) fits better than "only d" | fec5f10e |
+
 ## MPSC-ssp-csat-2018-G11
 
 | Q | key | finding | id |

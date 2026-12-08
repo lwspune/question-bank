@@ -1,0 +1,202 @@
+{
+  "path": "04. Series\\01. Number.xlsx",
+  "group": "D",
+  "transcribed": "read from the Cadetprep Excel sheet by extract-cadetprep.ts (sheet row = n); key and solution are the source's, kept as evidence",
+  "questions": [
+    {
+      "n": 2,
+      "stem": "\\(348, 342, 336, 330, ?, 318\\)",
+      "options": [
+        "\\(316\\)",
+        "\\(328\\)",
+        "\\(324\\)",
+        "\\(320\\)"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Each number decreases by 6\n348 - 6 = 342\n342 - 6 = 336\n336 - 6 = 330\n330 - 6 = 324\n324 - 6 = 318\nTherefore, the missing number is 324",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 3,
+      "stem": "\\(29, 30, 33, 38, 45, 54, ?\\)",
+      "options": [
+        "\\(58\\)",
+        "\\(66\\)",
+        "\\(72\\)",
+        "\\(65\\)"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Differences increase by increments\nDifferences: 30-29=1, 33-30=3, 38-33=5, 45-38=7, 54-45=9\nThe differences form a sequence: 1, 3, 5, 7, 9, (next is 11)\nNext number: 54 + 11 = 65",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 4,
+      "stem": "\\(2, 4, 7, 12, 19, 30, ?\\)",
+      "options": [
+        "\\(45\\)",
+        "\\(41\\)",
+        "\\(37\\)",
+        "\\(43\\)"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Differences increase\nDifferences: 4-2=2, 7-4=3, 12-7=5, 19-12=7, 30-19=11\nSecond differences: 3-2=1, 5-3=2, 7-5=2, 11-7=4\nFollowing the pattern, next difference: 13\nNext number: 30 + 13 = 43",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 5,
+      "stem": "\\(1, 8, 27, 64, 125, 216, ?\\)",
+      "options": [
+        "\\(343\\)",
+        "\\(264\\)",
+        "\\(326\\)",
+        "\\(418\\)"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Perfect cubes\n1 = 1³\n8 = 2³\n27 = 3³\n64 = 4³\n125 = 5³\n216 = 6³\nNext: 7³ = 343",
+      "difficulty": "Easy"
+    },
+    {
+      "n": 6,
+      "stem": "\\(5, 9, 17, 33, 65, 129, ?\\)",
+      "options": [
+        "\\(263\\)",
+        "\\(257\\)",
+        "\\(213\\)",
+        "\\(187\\)"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Each number = (previous number × 2) - 1\n5 × 2 - 1 = 9\n9 × 2 - 1 = 17\n17 × 2 - 1 = 33\n33 × 2 - 1 = 65\n65 × 2 - 1 = 129\n129 × 2 - 1 = 257",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 7,
+      "stem": "\\(10, 21, 43, 87, 175, ?\\)",
+      "options": [
+        "\\(187\\)",
+        "\\(296\\)",
+        "\\(342\\)",
+        "\\(351\\)"
+      ],
+      "key": "D",
+      "keySolution": "Pattern: Each number = (previous number × 2) + 1\n10 × 2 + 1 = 21\n21 × 2 + 1 = 43\n43 × 2 + 1 = 87\n87 × 2 + 1 = 175\n175 × 2 + 1 = 351",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 8,
+      "stem": "\\(6, 3, 3, 4.5, 9, 22.5, ?\\)",
+      "options": [
+        "\\(67.5\\)",
+        "\\(45\\)",
+        "\\(50\\)",
+        "\\(57.5\\)"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Alternating division and multiplication\n6 ÷ 2 = 3\n3 × 1 = 3\n3 × 1.5 = 4.5\n4.5 × 2 = 9\n9 × 2.5 = 22.5\n22.5 × 3 = 67.5",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 9,
+      "stem": "\\(4, 5, 12, 39, 160, ?\\)",
+      "options": [
+        "\\(512\\)",
+        "\\(805\\)",
+        "\\(840\\)",
+        "\\(825\\)"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Each number = (previous number × multiplier) + previous multiplier or similar\n4 × 1 + 1 = 5\n5 × 2 + 2 = 12\n12 × 3 + 3 = 39\n39 × 4 + 4 = 160\n160 × 5 + 5 = 805",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 10,
+      "stem": "Which one term is wrong in the series: \\(16, 20, 26, 32, 44, 56\\)?",
+      "options": [
+        "\\(44\\)",
+        "\\(32\\)",
+        "\\(26\\)",
+        "\\(16\\)"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Differences increase by 2 each time\n20 - 16 = 4\n26 - 20 = 6\n32 - 26 = 6 (should be 8)\nCorrect sequence: 16, 20, 26, 34 (not 32), 44, 56\nDifferences: 4, 6, 8, 10, 12\nThe wrong term is 32 (should be 34)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 11,
+      "stem": "Which one term is wrong in the series: \\(4, 10, 22, 46, 96, 190\\)?",
+      "options": [
+        "\\(46\\)",
+        "\\(10\\)",
+        "\\(96\\)",
+        "\\(190\\)"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Each number = (previous number × 2) + 2\n4 × 2 + 2 = 10\n10 × 2 + 2 = 22\n22 × 2 + 2 = 46\n46 × 2 + 2 = 94 (not 96)\n94 × 2 + 2 = 190\nThe wrong term is 96 (should be 94)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 12,
+      "stem": "Which one term is wrong in the series: \\(486, 485, 477, 447, 386, 261\\)?",
+      "options": [
+        "\\(485\\)",
+        "\\(477\\)",
+        "\\(386\\)",
+        "\\(447\\)"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Differences decrease\n486 - 485 = 1\n485 - 477 = 8 (should be 2, making it 483)\n483 - 2 = 481 (not 477)\nAnalyzing pattern: differences are powers of 2 or similar\nThe wrong term is 477 (should be 481)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 13,
+      "stem": "Which one term is wrong in the series: \\(328, 325, 320, 313, 304, 295\\)?",
+      "options": [
+        "\\(313\\)",
+        "\\(295\\)",
+        "\\(320\\)",
+        "\\(325\\)"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Differences increase\n328 - 325 = 3\n325 - 320 = 5\n320 - 313 = 7\n313 - 304 = 9\n304 - 293 = 11 (not 295)\nThe wrong term is 295 (should be 293)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 14,
+      "stem": "Which one term is wrong in the series: \\(118, 119, 117, 120, 115, 121\\)?",
+      "options": [
+        "\\(119\\)",
+        "\\(120\\)",
+        "\\(115\\)",
+        "\\(117\\)"
+      ],
+      "key": "C",
+      "keySolution": "Pattern: Alternating addition and subtraction\n118 + 1 = 119\n119 - 2 = 117\n117 + 3 = 120\n120 - 4 = 116 (not 115)\n116 + 5 = 121\nThe wrong term is 115 (should be 116)",
+      "difficulty": "Medium"
+    },
+    {
+      "n": 15,
+      "stem": "Which one term is wrong in the series: \\(16, 32, 33, 65, 67, 134\\)?",
+      "options": [
+        "\\(67\\)",
+        "\\(65\\)",
+        "\\(33\\)",
+        "\\(32\\)"
+      ],
+      "key": "B",
+      "keySolution": "Pattern: Alternating multiplication by 2 and addition of 1\n16 × 2 = 32\n32 + 1 = 33\n33 × 2 = 66 (not 65)\n66 + 1 = 67\n67 × 2 = 134\nThe wrong term is 65 (should be 66)",
+      "difficulty": "Hard"
+    },
+    {
+      "n": 16,
+      "stem": "Which one term is wrong in the series: \\(47, 48, 52, 61, 72, 102\\)?",
+      "options": [
+        "\\(72\\)",
+        "\\(61\\)",
+        "\\(48\\)",
+        "\\(52\\)"
+      ],
+      "key": "A",
+      "keySolution": "Pattern: Differences increase\n48 - 47 = 1\n52 - 48 = 4\n61 - 52 = 9\n72 - 61 = 11 (should be 16)\nSo 72 should be 77 (61 + 16 = 77)\n77 + 25 = 102\nThe wrong term is 72 (should be 77)",
+      "difficulty": "Hard"
+    }
+  ]
+}

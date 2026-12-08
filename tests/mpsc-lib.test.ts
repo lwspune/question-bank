@@ -102,6 +102,13 @@ describe("parseKeyLines", () => {
     expect(r.rows.size).toBe(1);
   });
 
+  it("sets aside a footer line that does not open with a question number (2015-aso: '# legend, page 1, 9 September')", () => {
+    const r = parseKeyLines([["1", "4", "3", "3", "3"], ["#", "1", "9"]]);
+    expect(r.errors).toEqual([]);
+    expect(r.ignored).toEqual([["#", "1", "9"]]);
+    expect(r.rows.size).toBe(1);
+  });
+
   it("refuses a line with a missing cell — it would shift every answer after it", () => {
     const r = parseKeyLines([["1", "4", "3", "3", "26", "2", "3", "2", "1"]]);
     expect(r.errors).toEqual(["line 1 has 9 tokens (not a multiple of 5): 1 4 3 3 26 2 3 2 1"]);
@@ -270,6 +277,15 @@ describe("buildRecords", () => {
   it("carries a context through when the paper prints one", () => {
     const withCtx = { ...q(4), en: { ...q(4).en, context: "Passage" } };
     expect(buildRecords([withCtx], { 4: "B" }).rows[0].context).toBe("Passage");
+  });
+
+  it("writes a notice in the row's own language: Marathi for a question printed in Marathi only", () => {
+    const notice = { en: "MPSC's key gives option B.", mr: "आयोगाच्या उत्तरतालिकेत पर्याय B दिला आहे." };
+    const mrOnly: BilingualQuestion = { ...q(5), en: undefined };
+    const { rows } = buildRecords([mrOnly, q(6)], { 5: "B", 6: "B" }, undefined, {}, { 5: notice, 6: notice });
+    expect(rows[0].question).toBe("प्रश्न 5");
+    expect(rows[0].solution).toBe(notice.mr);
+    expect(rows[1].solution).toBe(notice.en);
   });
 });
 

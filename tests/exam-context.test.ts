@@ -191,6 +191,11 @@ describe("EXAM_REGISTRY", () => {
     expect(getExamBySlug("homi-bhabha-6")?.noPublicContent).toBe(true);
   });
 
+  it("RMS CET Class 6 and Class 9 have /notes (owner, 2026-12-08)", () => {
+    expect(getExamBySlug("rms-cet-6")?.notesPath).toBe("/notes/rms-cet-6");
+    expect(getExamBySlug("rms-cet-9")?.notesPath).toBe("/notes/rms-cet-9");
+  });
+
   it("groups the MH Scholarship's four classes as one family split by class: free school-tier exams (owner, 2026-11-20)", () => {
     for (const cls of [4, 5, 7, 8]) {
       const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);
@@ -567,7 +572,7 @@ import { EXAM_TIERS, TIER_LABELS, type ExamTier } from "@/lib/exam/examContext";
 
 describe("exam tiers", () => {
   const EXPECTED: Record<ExamTier, string[]> = {
-    school: ["foundation-course", "mh-sb-9", "mh-ssc-10", "cbse-10", "icse-10", "up-board-10", "bihar-10", "spi", "aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9", "rimc", "homi-bhabha-6", "homi-bhabha-9", "mh-scholarship-4", "mh-scholarship-5", "mh-scholarship-7", "mh-scholarship-8"],
+    school: ["foundation-course", "mh-sb-9", "mh-ssc-10", "cbse-10", "icse-10", "up-board-10", "bihar-10", "rajasthan-10", "mp-10", "karnataka-10", "spi", "aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9", "rimc", "homi-bhabha-6", "homi-bhabha-9", "mh-scholarship-4", "mh-scholarship-5", "mh-scholarship-7", "mh-scholarship-8"],
     senior: [
       "nda",
       "mht-cet",

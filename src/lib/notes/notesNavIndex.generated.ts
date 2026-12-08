@@ -5491,5 +5491,579 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 12 Maths",
     "chapterSlug": "probability",
     "subtopicCount": 6
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "average",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "volume",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "basic-algebra",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simplification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "logical-statements",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "direction-sense",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "series",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "current-affairs",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "geography",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "science",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-correction",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "light",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "sound",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "motion-and-measurement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "synthetic-fibres-and-plastics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "grammar",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 1
   }
 ];

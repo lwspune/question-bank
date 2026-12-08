@@ -1,0 +1,552 @@
+[
+  {
+    "id": "01-2",
+    "derived": "C",
+    "value": "324 (-6)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "EASY",
+    "solution": "Pattern: Each number decreases by 6\n348 - 6 = 342\n342 - 6 = 336\n336 - 6 = 330\n330 - 6 = 324\n324 - 6 = 318\nTherefore, the missing number is 324"
+  },
+  {
+    "id": "01-3",
+    "derived": "D",
+    "value": "65 (differences 1,3,5,...,11)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Differences increase by increments\nDifferences: 30-29=1, 33-30=3, 38-33=5, 45-38=7, 54-45=9\nThe differences form a sequence: 1, 3, 5, 7, 9, (next is 11)\nNext number: 54 + 11 = 65"
+  },
+  {
+    "id": "01-4",
+    "derived": "D",
+    "value": "43 (differences are primes 2,3,5,7,11,13)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "The differences are the prime numbers in order: 2, 3, 5, 7, 11. The next prime is 13, so the next term is \\(30 + 13 = 43\\)."
+  },
+  {
+    "id": "01-5",
+    "derived": "A",
+    "value": "343 (cubes)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "EASY",
+    "solution": "Pattern: Perfect cubes\n1 = 1³\n8 = 2³\n27 = 3³\n64 = 4³\n125 = 5³\n216 = 6³\nNext: 7³ = 343"
+  },
+  {
+    "id": "01-6",
+    "derived": "B",
+    "value": "257 (x2 - 1)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Each number = (previous number × 2) - 1\n5 × 2 - 1 = 9\n9 × 2 - 1 = 17\n17 × 2 - 1 = 33\n33 × 2 - 1 = 65\n65 × 2 - 1 = 129\n129 × 2 - 1 = 257"
+  },
+  {
+    "id": "01-7",
+    "derived": "D",
+    "value": "351 (x2 + 1)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Each number = (previous number × 2) + 1\n10 × 2 + 1 = 21\n21 × 2 + 1 = 43\n43 × 2 + 1 = 87\n87 × 2 + 1 = 175\n175 × 2 + 1 = 351"
+  },
+  {
+    "id": "01-8",
+    "derived": "A",
+    "value": "67.5 (x0.5, x1, x1.5, ..., x3)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "solution": "Each term is the one before multiplied by 0.5, 1, 1.5, 2, 2.5 and then 3: \\(6 \\times 0.5 = 3\\), \\(3 \\times 1 = 3\\), \\(3 \\times 1.5 = 4.5\\), \\(4.5 \\times 2 = 9\\), \\(9 \\times 2.5 = 22.5\\), so the next is \\(22.5 \\times 3 = 67.5\\)."
+  },
+  {
+    "id": "01-9",
+    "derived": "B",
+    "value": "805 (xn + n)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "solution": "Multiply by n and add n, for n = 1, 2, 3, ...: \\(4 \\times 1 + 1 = 5\\), \\(5 \\times 2 + 2 = 12\\), \\(12 \\times 3 + 3 = 39\\), \\(39 \\times 4 + 4 = 160\\), so the next is \\(160 \\times 5 + 5 = 805\\)."
+  },
+  {
+    "id": "01-10",
+    "derived": "B",
+    "value": "32, should be 34 (differences 4,6,8,10,12)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Differences increase by 2 each time\n20 - 16 = 4\n26 - 20 = 6\n32 - 26 = 6 (should be 8)\nCorrect sequence: 16, 20, 26, 34 (not 32), 44, 56\nDifferences: 4, 6, 8, 10, 12\nThe wrong term is 32 (should be 34)"
+  },
+  {
+    "id": "01-11",
+    "derived": "C",
+    "value": "96, should be 94 (x2 + 2)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Each number = (previous number × 2) + 2\n4 × 2 + 2 = 10\n10 × 2 + 2 = 22\n22 × 2 + 2 = 46\n46 × 2 + 2 = 94 (not 96)\n94 × 2 + 2 = 190\nThe wrong term is 96 (should be 94)"
+  },
+  {
+    "id": "01-12",
+    "derived": "D",
+    "value": "447, should be 450 (minus cubes 1,8,27,64,125)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "solution": "The terms fall by the cubes 1, 8, 27, 64, 125: \\(486 - 1 = 485\\), \\(485 - 8 = 477\\), \\(477 - 27 = 450\\), \\(450 - 64 = 386\\), \\(386 - 125 = 261\\). The printed 447 should be 450, so 447 is the wrong term."
+  },
+  {
+    "id": "01-13",
+    "derived": "B",
+    "value": "295, should be 293 (minus odd numbers)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Differences increase\n328 - 325 = 3\n325 - 320 = 5\n320 - 313 = 7\n313 - 304 = 9\n304 - 293 = 11 (not 295)\nThe wrong term is 295 (should be 293)"
+  },
+  {
+    "id": "01-14",
+    "derived": "C",
+    "value": "115, should be 116 (+1,-2,+3,-4,+5)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Alternating addition and subtraction\n118 + 1 = 119\n119 - 2 = 117\n117 + 3 = 120\n120 - 4 = 116 (not 115)\n116 + 5 = 121\nThe wrong term is 115 (should be 116)"
+  },
+  {
+    "id": "01-15",
+    "derived": "B",
+    "value": "65, should be 66 (x2, +1 alternately)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Alternating multiplication by 2 and addition of 1\n16 × 2 = 32\n32 + 1 = 33\n33 × 2 = 66 (not 65)\n66 + 1 = 67\n67 × 2 = 134\nThe wrong term is 65 (should be 66)"
+  },
+  {
+    "id": "01-16",
+    "derived": "A",
+    "value": "72, should be 77 (plus squares)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Differences increase\n48 - 47 = 1\n52 - 48 = 4\n61 - 52 = 9\n72 - 61 = 11 (should be 16)\nSo 72 should be 77 (61 + 16 = 77)\n77 + 25 = 102\nThe wrong term is 72 (should be 77)"
+  },
+  {
+    "id": "02-2",
+    "derived": "A",
+    "value": "H (-3)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "EASY",
+    "solution": "Pattern: Each letter moves backward by 3 positions\nT (20th letter) → Q (17th letter) [20 - 3 = 17]\nQ (17th letter) → N (14th letter) [17 - 3 = 14]\nN (14th letter) → K (11th letter) [14 - 3 = 11]\nK (11th letter) → H (8th letter) [11 - 3 = 8]\nTherefore, the next letter is H"
+  },
+  {
+    "id": "02-3",
+    "derived": "C",
+    "value": "S, Z (+3,+4,+5,+6,+7)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Differences in positions increase by 1\nA (1st) → D (4th) [difference = 3]\nD (4th) → H (8th) [difference = 4]\nH (8th) → M (13th) [difference = 5]\nM (13th) → S (19th) [difference = 6]\nS (19th) → Z (26th) [difference = 7]\nTherefore, the next two letters are S and Z"
+  },
+  {
+    "id": "02-4",
+    "derived": "B",
+    "value": "B (-7,-6,-5,-4)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Differences decrease by 2\nX (24th) → Q (17th) [difference = -7]\nQ (17th) → K (11th) [difference = -6]\nK (11th) → F (6th) [difference = -5]\nF (6th) → B (2nd) [difference = -4]\nTherefore, the next letter is B"
+  },
+  {
+    "id": "02-5",
+    "derived": "A",
+    "value": "M, P (+3,+1 alternately)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Two sequences interleaved\nSequence 1: A (1), E (5), I (9), M (13) - difference of 4\nSequence 2: D (4), H (8), L (12), P (16) - difference of 4\nCombined pattern: A, D, E, H, I, L, M, P\nTherefore, the next two letters are M and P"
+  },
+  {
+    "id": "02-6",
+    "derived": "A",
+    "value": "K (Z,U,P -5 and A,F,K +5)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Two series alternate. Z, U, P go back 5 places each; A, F go forward 5. The next term belongs to the second series: F + 5 = K."
+  },
+  {
+    "id": "02-7",
+    "derived": "C",
+    "value": "SU (+4)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Each pair increases by 4 positions\nC (3) → G (7) [difference = 4], E (5) → I (9) [difference = 4]\nG (7) → K (11) [difference = 4], I (9) → M (13) [difference = 4]\nK (11) → O (15) [difference = 4], M (13) → Q (17) [difference = 4]\nO (15) → S (19) [difference = 4], Q (17) → U (21) [difference = 4]\nTherefore, the next pair is SU"
+  },
+  {
+    "id": "02-8",
+    "derived": "D",
+    "value": "PP",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: First letters increase by 1, second letters decrease by 1\nL (12) → M (13), T (20) → S (19)\nM (13) → N (14), S (19) → R (18)\nN (14) → O (15), R (18) → Q (17)\nO (15) → P (16), Q (17) → P (16)\nTherefore, the next pair is PP"
+  },
+  {
+    "id": "02-9",
+    "derived": "D",
+    "value": "TL (+2,+3,+4,+5 and +2)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: First letters increase by 2, then 3, then 4, then 5\nF (6) → H (8) [+2], H (8) → K (11) [+3], K (11) → O (15) [+4]\nO (15) → T (20) [+5]\nSecond letters: D (4) → F (6) [+2], F (6) → H (8) [+2], H (8) → J (10) [+2]\nJ (10) → L (12) [+2]\nTherefore, the next pair is TL"
+  },
+  {
+    "id": "02-10",
+    "derived": "A",
+    "value": "UX",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Both letters increase by similar amounts\nD (4) → G (7) [+3], F (6) → J (10) [+4]\nG (7) → K (11) [+4], J (10) → M (13) [+3]\nK (11) → N (14) [+3], M (13) → Q (17) [+4]\nN (14) → R (18) [+4], Q (17) → T (20) [+3]\nR (18) → U (21) [+3], T (20) → X (24) [+4]\nTherefore, the next pair is UX"
+  },
+  {
+    "id": "02-11",
+    "derived": "C",
+    "value": "JMO (+2)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Each position increases by 2 within the triplet\nBEG: B (2), E (5), G (7) - differences: +3, +2\nDGI: D (4), G (7), I (9) - differences: +3, +2\nFIK: F (6), I (9), K (11) - differences: +3, +2\nHKM: H (8), K (11), M (13) - differences: +3, +2\nNext should: J (10), M (13), O (15)\nTherefore, the next triplet is JMO"
+  },
+  {
+    "id": "02-12",
+    "derived": "B",
+    "value": "LGQ (+2,-1,-2)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: First letters increase by 2 (D→F→H→J→L)\nSecond letters: K (11) → J (10) → I (9) → H (8) → G (7) (decrease by 1)\nThird letters: Y (25) → W (23) → U (21) → S (19) → Q (17) (decrease by 2)\nTherefore, the next triplet is LGQ"
+  },
+  {
+    "id": "02-13",
+    "derived": "D",
+    "value": "NLA (-1,-2,-3)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: First letters decrease by 1 (R→Q→P→O→N)\nSecond letters: T (20) → R (18) → P (16) → N (14) → L (12) (decrease by 2)\nThird letters: M (13) → J (10) → G (7) → D (4) → A (1) (decrease by 3)\nTherefore, the next triplet is NLA"
+  },
+  {
+    "id": "02-14",
+    "derived": "D",
+    "value": "RVT (+2,+3,+2)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: First letters increase by 2 (L→N→P→R)\nSecond letters: M (13) → P (16) → S (19) → V (22) (increase by 3)\nThird letters: N (14) → P (16) → R (18) → T (20) (increase by 2)\nTherefore, the next triplet is RVT"
+  },
+  {
+    "id": "02-15",
+    "derived": "D",
+    "value": "EFG (first letters E,L,R,W: +7,+6,+5)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Each group is three consecutive letters, and the first letters L, R, W are 6 and then 5 apart. Going back, the gap before L is 7: L - 7 = E. So the missing group is EFG."
+  },
+  {
+    "id": "02-16",
+    "derived": "B",
+    "value": "DABC (one rotation each step)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Each term is a rotation of the previous\nABCD → shift left → BCDA\nBCDA → shift left → CDAB\nCDAB → shift left → DABC\nDABC → shift left → ABCD\nTherefore, the missing term is DABC"
+  },
+  {
+    "id": "02-17",
+    "derived": "B",
+    "value": "HKGM (+2)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Position 1: B(2) → D(4) → F(6) → H(8) [+2]\nPosition 2: E(5) → G(7) → I(9) → K(11) [+2]\nPosition 3: A(1) → C(3) → E(5) → G(7) [+2]\nPosition 4: G(7) → I(9) → K(11) → M(13) [+2]\nTherefore, the next term is HKGM"
+  },
+  {
+    "id": "02-18",
+    "derived": "C",
+    "value": "N0",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Letters decrease by 2 (V→T→R→P→N)\nNumbers decrease by 2 (8→6→4→2→0)\nTherefore, the next term is N0"
+  },
+  {
+    "id": "02-19",
+    "derived": "D",
+    "value": "L-12",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "EASY",
+    "solution": "Pattern: Letters increase by 2 (D→F→H→J→L)\nNumbers increase by 2 (4→6→8→10→12)\nTherefore, the next term is L-12"
+  },
+  {
+    "id": "02-20",
+    "derived": "C",
+    "value": "V9I",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: First letters increase by 2 (P→R→T→V)\nNumbers increase by 2 (3→5→7→9)\nThird letters increase by 2 (C→E→G→I)\nTherefore, the next term is V9I"
+  },
+  {
+    "id": "02-21",
+    "derived": "D",
+    "value": "13KF",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Numbers increase by 4 (1→5→9→13)\nSecond letters increase by 3 (B→E→H→K)\nThird letters increase by 2 (Z→B→D→F)\nTherefore, the next term is 13KF"
+  },
+  {
+    "id": "02-22",
+    "derived": "B",
+    "value": "ccba: bac repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "MODERATE",
+    "solution": "Filling the blanks with c, c, b, a gives bac bac bac bac bac: the group bac repeated."
+  },
+  {
+    "id": "02-23",
+    "derived": "C",
+    "value": "baaaab: abba repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "MODERATE",
+    "solution": "Filling the blanks with b, a, a, a, a, b gives abba abba abba ab: the group abba repeated."
+  },
+  {
+    "id": "02-24",
+    "derived": "A",
+    "value": "mmnnm: mmnn repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "MODERATE",
+    "solution": "Filling the blanks with m, m, n, n, m gives mmnn mmnn mmnn mmnn: the group mmnn repeated."
+  },
+  {
+    "id": "02-25",
+    "derived": "A",
+    "value": "abaaab: aaabbc repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with a, b, a, a, a, b gives aaabbc aaabbc aaabbc a: the group aaabbc repeated."
+  },
+  {
+    "id": "02-26",
+    "derived": "D",
+    "value": "ababab: aaabbb repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with a, b, a, b, a, b gives aaabbb aaabbb aaabbb: the group aaabbb repeated."
+  },
+  {
+    "id": "02-27",
+    "derived": "B",
+    "value": "mnlnmm: lmnnml repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "MODERATE",
+    "solution": "Filling the blanks with m, n, l, n, m, m gives lmnnml lmnnml lmn: the group lmnnml repeated."
+  },
+  {
+    "id": "02-28",
+    "derived": "A",
+    "value": "mssxn: smnx repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with m, s, s, x, n gives smnx smnx smnx smnx: the group smnx repeated."
+  },
+  {
+    "id": "02-29",
+    "derived": "A",
+    "value": "WXYZ: ZYXW WXYZ repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with W, X, Y, Z gives ZYXW WXYZ ZYXW WXYZ: the group ZYXW followed by its reverse, repeated."
+  },
+  {
+    "id": "02-30",
+    "derived": "B",
+    "value": "cbbaa: adbcacbdabcd then its mirror",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with c, b, b, a, a gives adbcacbdabcd dcbadbcacbda: the first twelve letters followed by the same twelve written backwards."
+  },
+  {
+    "id": "02-31",
+    "derived": "C",
+    "value": "BCCB: BBCCA repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "MODERATE",
+    "solution": "Filling the blanks with B, C, C, B gives BBCCA BBCCA BBCCA BBCCA: the group BBCCA repeated."
+  },
+  {
+    "id": "03-2",
+    "derived": "B",
+    "value": "D, N (H,G,F,E and V,T,R,P)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Two interleaved sequences\nSequence 1: H (8), G (7), F (6), E (5), D (4) - decreasing by 1\nSequence 2: V (22), T (20), R (18), P (16), N (14) - decreasing by 2\nTherefore, the next two letters are D and N"
+  },
+  {
+    "id": "03-3",
+    "derived": "D",
+    "value": "DE (first letters T,D,N,X step +10 round the alphabet)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "MODERATE",
+    "solution": "Each term is a pair of consecutive letters, and the first letters T, ?, N, X move 10 places forward each time, going round from Z to A: T + 10 = D, D + 10 = N, N + 10 = X. So the missing term is DE."
+  },
+  {
+    "id": "03-4",
+    "derived": "D",
+    "value": "OBW (+3)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Pattern: First letters increase by 3 (C→F→I→L→O)\nSecond letters: P (16) → S (19) → V (22) → Y (25) → B (2, wrapping) [increase by 3]\nThird letters: K (11) → N (14) → Q (17) → T (20) → W (23) [increase by 3]\nTherefore, the next term is OBW"
+  },
+  {
+    "id": "03-5",
+    "derived": "A",
+    "value": "andaa: abadna repeated, reading each '__' as one blank (the stem prints 5 blanks as double underscores)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with a, n, d, a, a gives abadna abadna abadna ab: the group abadna repeated."
+  },
+  {
+    "id": "03-6",
+    "derived": "B",
+    "value": "W (-3)",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Series",
+    "difficulty": "EASY",
+    "solution": "Each letter is 3 places before the one before it: Z - 3 = W, W - 3 = T, T - 3 = Q, Q - 3 = N. So the missing letter is W."
+  },
+  {
+    "id": "03-7",
+    "derived": "C",
+    "value": "E (+8,+7,+6,+5,+4 round the alphabet)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "MODERATE",
+    "solution": "Pattern: Differences between positions increase\nA (1) → I (9) [difference = 8]\nI (9) → P (16) [difference = 7]\nP (16) → V (22) [difference = 6]\nV (22) → A (1, wrapping) [difference = 5]\nA (1) → E (5) [difference = 4]\nTherefore, the next letter is E"
+  },
+  {
+    "id": "03-8",
+    "derived": "A",
+    "value": "QOL",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "First letters fall by 2: Y, W, U, S, Q. Second letters rise by 1, 2, 3, 4: E, F, H, K, O. Third letters rise by 2, 3, 2, 3: B, D, G, I, L. So the next group is QOL."
+  },
+  {
+    "id": "03-9",
+    "derived": "C",
+    "value": "addddb: acbdcadb repeated",
+    "confidence": "high",
+    "note": "solution authored",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Filling the blanks with a, d, d, d, d, b gives acbdcadb acbdcadb acbd: the group acbdcadb repeated."
+  },
+  {
+    "id": "03-10",
+    "derived": "C",
+    "value": "Y, U (-3,-4 alternately, round the alphabet)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "solution": "Pattern: Differences decrease by 1\nW (23) → T (20) [difference = -3]\nT (20) → P (16) [difference = -4]\nP (16) → M (13) [difference = -3]\nM (13) → I (9) [difference = -4]\nI (9) → F (6) [difference = -3]\nF (6) → B (2) [difference = -4]\nB (2) → Y (25, wrapping, or -3) [difference = -3]\nY (25) → U (21) [difference = -4]\nTherefore, the next two letters are Y and U"
+  },
+  {
+    "id": "03-11",
+    "derived": "A",
+    "value": "OSB (+12, +16, +12 on every letter, round the alphabet)",
+    "confidence": "high",
+    "note": "blind agrees with key; source solution adopted",
+    "subtopic": "Letter Groups and Repeating Patterns",
+    "difficulty": "HARD",
+    "solution": "Pattern: First letters: A (1) → M (13) → C (3) → O (15) [differences: +12, -10, +12]\nSecond letters: E (5) → Q (17) → G (7) → S (19) [differences: +12, -10, +12]\nThird letters: N (14) → Z (26) → P (16) → B (2) [differences: +12, -10, -14 or +12 wrapping]\nTherefore, the next term is OSB"
+  }
+]

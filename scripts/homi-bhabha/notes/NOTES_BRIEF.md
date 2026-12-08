@@ -17,7 +17,7 @@ Every chapter's row is in `scripts/homi-bhabha/notes/manifest.json` (subject, DB
 slug, `abbr`; the subject's route is in `routes`). Its dump is `generated-papers/_cdsk_hb9<abbr>.md`
 (readable: id prefix, paper and Q#, difficulty, current subtopic, IMG when it has a figure, stem,
 options with the key starred, solution) and `.json` (full ids). A figure is at
-`C:\Vilas\LWS_Pune\Homi_Bhabha\figures\<paper id>\q<NNN>.png` (paper id e.g. `hb-9-2018`, NNN the
+`C:\Vilas\PYQVault\Homi_Bhabha\figures\<paper id>\q<NNN>.png` (paper id e.g. `hb-9-2018`, NNN the
 question number, zero-padded): open it when the stem needs it. That folder is the ONLY thing you may
 open under `C:\Vilas`.
 

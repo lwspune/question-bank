@@ -26,7 +26,7 @@ RRB publishes no papers. The official copy is each candidate's **response sheet*
 (question text, RRB's option order, the key as the option text's colour), shown through the
 candidate login during the answer-key objection window (to 12 Apr 2026). **Prepp** hosts the
 English copies, one PDF per shift (`SHIFTS` in config.ts records each URL; the files live in
-`C:\Vilas\LWS_Pune\RRB\NTPC\2026_Graduate_CBT1\`), re-saved with its logo as a faint watermark, a
+`C:\Vilas\PYQVault\RRB\NTPC\2026_Graduate_CBT1\`), re-saved with its logo as a faint watermark, a
 `www.prepp.in` page header, and the candidate panel cut away. Prepp's own web pages for these
 papers are its retyped quiz version: never a source. Every sheet carries RRB's "for personal use"
 undertaking, the same as SSC's; the owner's SSC decision (2026-10-16) was taken to cover it
@@ -135,7 +135,7 @@ RRB's tentative key **3,181/3,200 (99.4%)**; 21 rows flawed with a student notic
 5 with RRB's figures. No question repeats across the 32 shifts, nor with Graduate (same content hash). Mathematics 960, Reasoning 960, General Awareness 1,280. Three answers are not independent (a search surfaced the question): 13 Jun S2 Q70, 14 Jun S3 Q36, 8 May S3 Q40.
 
 **Source.** The same Prepp-hosted TCS response sheets, English copies, one PDF per shift in
-`C:\Vilas\LWS_Pune\RRB\NTPC\2026_UG_CBT1\` (`RRB_NTPC_UG_CBT1_<date>_S<n>_EN.pdf`; `url` is null in
+`C:\Vilas\PYQVault\RRB\NTPC\2026_UG_CBT1\` (`RRB_NTPC_UG_CBT1_<date>_S<n>_EN.pdf`; `url` is null in
 config.ts, the files were downloaded by hand). 13 June held shifts 2 and 3 only. `pyq_year` is the
 cycle (2025), `pyq_note` "Undergraduate CBT 1, 7 May 2026, Shift 1".
 

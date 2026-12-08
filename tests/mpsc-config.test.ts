@@ -11,6 +11,8 @@ import {
   SSP_CSAT_CHAPTERS,
   SSP_2023_DIR,
   MPSC_2026_DIR,
+  MPSC_2015_DIR,
+  GBC_CHAPTERS,
   SSP_CSAT_PAPERS,
   SSP_SOURCE_PDF,
   SSP_PAPERS,
@@ -108,9 +110,67 @@ describe("MPSC papers from mpsc.gov.in (2026-11-04): booklet + FINAL key, each i
   });
 });
 
+describe("MPSC prelims 2015-2017 from mpscmaterial.com (2026-12-07): one booklet + final key per paper", () => {
+  const cases = [
+    { id: "2015-aso", file: "aso-2015", group: "B", year: 2015, code: "B06", date: "2015-07-05", note: "Group B (Assistant) · 5 Jul 2015", pages: 44 },
+    { id: "2015-sti", file: "sti-2015", group: "B", year: 2015, code: "T07", date: "2016-06-19", note: "Group B (STI) · 19 Jun 2016", pages: 48 },
+    { id: "2016-aso", file: "aso-2016", group: "B", year: 2016, code: "V07", date: "2016-07-31", note: "Group B (ASO) · 31 Jul 2016", pages: 48 },
+    { id: "2016-sti", file: "sti-2016", group: "B", year: 2016, code: "U08", date: "2017-01-29", note: "Group B (STI) · 29 Jan 2017", pages: 48 },
+    { id: "2016-psi", file: "psi-2016", group: "B", year: 2016, code: "V08", date: "2017-03-12", note: "Group B (PSI) · 12 Mar 2017", pages: 44 },
+    { id: "2017-c-clerk", file: "clerk-2017", group: "C", year: 2017, code: "G09", date: "2017-06-11", note: "Group C (Clerk-Typist) · 11 Jun 2017", pages: 16 },
+    { id: "2017-c-ta", file: "ta-2017", group: "C", year: 2017, code: "U09", date: "2017-08-20", note: "Group C (Tax Assistant) · 20 Aug 2017", pages: 16 },
+  ];
+
+  it.each(cases)("$id: $code, $note, Set A, its own booklet and final key", (c) => {
+    const p = requirePaper(c.id);
+    expect(p.exam).toBe("gbc");
+    expect(p.group).toBe(c.group);
+    expect(p.pyqYear).toBe(c.year);
+    expect(p.code).toBe(c.code);
+    expect(p.date).toBe(c.date);
+    expect(p.pyqNote).toBe(c.note);
+    expect(p.bookletSet).toBe("A");
+    expect(p.sourcePdf).toBe(`${MPSC_2015_DIR}/paper-${c.file}.pdf`);
+    expect(p.keyPdf).toBe(`${MPSC_2015_DIR}/key-${c.file}.pdf`);
+    expect(p.pages).toEqual([1, c.pages]);
+    expect(p.keyPages).toEqual([1, 2]);
+    expect(p.sourceFile).toBe(`MPSC-${c.id}-${c.code}`);
+    expect(p.provisionalKey).toBeUndefined();
+    expect(PAPERS).toContain(p);
+  });
+
+  it("holds the Group B papers to the fixed Group B & C chapter list", () => {
+    for (const id of ["2015-aso", "2015-sti", "2016-aso", "2016-sti", "2016-psi"]) {
+      expect(requirePaper(id).chapters).toBe(GBC_CHAPTERS);
+    }
+  });
+
+  it("adds the Marathi and English sections (Mains chapter lists) only for the 2017 Group C papers", () => {
+    for (const id of ["2017-c-clerk", "2017-c-ta"]) {
+      const chapters = requirePaper(id).chapters!;
+      expect(Object.keys(chapters).sort()).toEqual([...Object.keys(GBC_CHAPTERS), "English", "Marathi"].sort());
+      expect(chapters.Marathi).toBe(FSP_CHAPTERS.Marathi);
+      expect(chapters.English).toBe(FSP_CHAPTERS.English);
+    }
+    expect(GBC_CHAPTERS.Marathi).toBeUndefined();
+  });
+
+  it("names only the seven Group B & C subjects, each chapter once, with no drifted duplicates", () => {
+    expect(Object.keys(GBC_CHAPTERS).sort()).toEqual(
+      ["Current Affairs", "Economics", "General Science", "Geography", "History", "Polity", "Reasoning and Aptitude"]
+    );
+    const all = Object.values(GBC_CHAPTERS).flat();
+    expect(new Set(all).size).toBe(all.length);
+    // The live bank holds both spellings; new papers use the first of each pair only.
+    for (const drifted of ["Local Self Government", "Maharashtra Economy", "Awards and Honours", "Defence", "Science and Technology"]) {
+      expect(all).not.toContain(drifted);
+    }
+  });
+});
+
 describe("MPSC State Services CSAT Paper II registry", () => {
-  it("registers the twelve CSAT booklets on file — no 2017 booklet exists in the source", () => {
-    expect(SSP_CSAT_PAPERS.map((p) => p.pyqYear).sort()).toEqual([2013, 2014, 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+  it("registers the CSAT booklets on file, 2017 included since 2026-12-08", () => {
+    expect(SSP_CSAT_PAPERS.map((p) => p.pyqYear).sort()).toEqual([2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
   });
 
   it("puts CSAT under the State Services exam row, 80 questions, with its own chapter list", () => {
@@ -141,8 +201,10 @@ describe("MPSC State Services CSAT Paper II registry", () => {
     expect(new Set(SSP_CSAT_PAPERS.map((p) => p.keyPdf)).size).toBe(SSP_CSAT_PAPERS.length);
   });
 
-  it("reads the 2018 booklet from the file mislabelled paper-2017.pdf", () => {
-    expect(requirePaper("ssp-csat-2018").sourcePdf).toMatch(/paper-2017\.pdf$/);
+  it("reads 2017 and 2018 from their own booklets (the 2018 one was once mislabelled paper-2017.pdf)", () => {
+    expect(requirePaper("ssp-csat-2017").sourcePdf).toMatch(/paper-2017\.pdf$/);
+    expect(requirePaper("ssp-csat-2017").keyPdf).toMatch(/key-2017\.pdf$/);
+    expect(requirePaper("ssp-csat-2018").sourcePdf).toMatch(/paper-2018\.pdf$/);
     expect(requirePaper("ssp-csat-2018").keyPdf).toMatch(/key-2018\.pdf$/);
   });
 

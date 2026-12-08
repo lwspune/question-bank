@@ -8,7 +8,7 @@
  * the chapter of its first part and keeps every part.
  */
 import { describe, it, expect } from "vitest";
-import { chapterwiseChapters, groupLabel, type ChapterwiseSlot } from "@/lib/ebooks/chapterwise";
+import { chapterwiseChapters, chapterwiseQuestionCount, groupLabel, type ChapterwiseSlot } from "@/lib/ebooks/chapterwise";
 
 const slot = (
   order: number,
@@ -79,5 +79,22 @@ describe("chapterwiseChapters", () => {
     expect(optics.groups[0].kind).toBe("plain");
     expect(groupLabel(optics.groups[0])).toBe("");
     expect(optics.groups[0].slots.flatMap((s) => s.parts.map((p) => p.label))).toEqual(["1", "2 (a)", "2 (b)", "3"]);
+  });
+});
+
+// Owner, 2026-12-08: a bank book (Homi Bhabha, RMS CET) counts every question,
+// so a passage with five questions is five ("5 q" read wrong for 25 RMS
+// Reading Comprehension questions). A board book counts a case study once, as
+// the board numbers it.
+describe("chapterwiseQuestionCount", () => {
+  const slots = [{ parts: ["a"] }, { parts: ["b", "c", "d", "e", "f"] }, { parts: ["g"] }];
+
+  it("counts every question of a bank book", () => {
+    expect(chapterwiseQuestionCount(slots, "bank")).toBe(7);
+  });
+
+  it("counts a board book's case study once", () => {
+    expect(chapterwiseQuestionCount(slots, "papers")).toBe(3);
+    expect(chapterwiseQuestionCount(slots, "plan")).toBe(3);
   });
 });

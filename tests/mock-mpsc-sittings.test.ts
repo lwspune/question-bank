@@ -1,12 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { ASP_CHAPTERS, ASP_PAPERS, FSP_CHAPTERS, FSP_PAPERS, PAPERS, SSP_CHAPTERS, SSP_CSAT_CHAPTERS, SSP_CSAT_PAPERS, SSP_PAPERS, dataPath } from "../scripts/mpsc/config";
+import { ASP_CHAPTERS, ASP_PAPERS, FSP_CHAPTERS, GBC_C_2017_CHAPTERS, GBC_C_200_CHAPTERS, FSP_PAPERS, PAPERS, SSP_CHAPTERS, SSP_CSAT_CHAPTERS, SSP_CSAT_PAPERS, SSP_PAPERS, dataPath } from "../scripts/mpsc/config";
 import { readFileSync } from "node:fs";
 import { KEY_DOUBT_NOTICES } from "../scripts/mpsc/keyDoubtNotices";
-import { CSAT_MOCK_PAPERS, deriveMpscSittings, mpscMockSlug, mpscMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "../scripts/mocks/mpscSittings";
+import { CSAT_MOCK_PAPERS, GBC_200_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, deriveMpscSittings, gbcExamMockTitle, mpscMockSlug, mpscMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "../scripts/mocks/mpscSittings";
 import {
   MPSC_ASP_200_PAPER,
   MPSC_ASP_PAPER,
   MPSC_FSP_PAPER,
+  MPSC_GBC_200_PAPER,
+  MPSC_GBC_LANG_PAPER,
   MPSC_GBC_PAPER,
   MPSC_SSP_CSAT_2021_PAPER,
   MPSC_SSP_CSAT_PAPER,
@@ -33,6 +35,57 @@ describe("MPSC_GBC_PAPER", () => {
     expect([...MPSC_GBC_PAPER.sections[0].subjects].sort()).toEqual(
       ["Current Affairs", "Economics", "General Science", "Geography", "History", "Polity", "Reasoning and Aptitude"].sort()
     );
+  });
+});
+
+describe("MPSC_GBC_LANG_PAPER (2017 Group C booklets with a Marathi and an English section)", () => {
+  it("keeps the printed pattern of the other Group B & C papers", () => {
+    expect(MPSC_GBC_LANG_PAPER.durationSecs).toBe(MPSC_GBC_PAPER.durationSecs);
+    expect(MPSC_GBC_LANG_PAPER.marking).toEqual(MPSC_GBC_PAPER.marking);
+    expect(MPSC_GBC_LANG_PAPER.examSlug).toBe(MPSC_GBC_PAPER.examSlug);
+    expect(MPSC_GBC_LANG_PAPER.sections).toHaveLength(1);
+    expect(MPSC_GBC_LANG_PAPER.sections[0].count).toBe(100);
+    expect(MPSC_GBC_LANG_PAPER.code).not.toBe(MPSC_GBC_PAPER.code);
+  });
+
+  it("spans the language sections too, so their rows are not left out of the paper", () => {
+    expect([...MPSC_GBC_LANG_PAPER.sections[0].subjects].sort()).toEqual(Object.keys(GBC_C_2017_CHAPTERS).sort());
+  });
+
+  it("is used for exactly the papers whose chapter list has the language sections; the rest stay on MPSC_GBC_PAPER", () => {
+    expect(GBC_LANGUAGE_PAPERS.map((p) => p.id).sort()).toEqual(["2017-c-clerk", "2017-c-ta"]);
+    expect(GBC_GS_PAPERS.length + GBC_LANGUAGE_PAPERS.length + GBC_200_PAPERS.length).toBe(PAPERS.length);
+    expect(GBC_GS_PAPERS.some((p) => p.chapters?.Marathi)).toBe(false);
+  });
+
+  it("titles a post-wise paper by its post", () => {
+    expect(mpscMockTitle(2016, "Group B (PSI) · 12 Mar 2017")).toBe("MPSC Group B (PSI) Prelims 2016 (12 Mar 2017)");
+  });
+});
+
+describe("MPSC_GBC_200_PAPER (the single-stage Group C papers of 2015-2016)", () => {
+  it("is the printed pattern: 200 questions, 400 marks, 2 hours, -1/4 of a question's marks", () => {
+    expect(MPSC_GBC_200_PAPER.durationSecs).toBe(120 * 60);
+    expect(MPSC_GBC_200_PAPER.marking).toEqual({ correct: 2, wrong: -0.5 });
+    expect(MPSC_GBC_200_PAPER.examSlug).toBe(MPSC_GBC_PAPER.examSlug);
+    expect(MPSC_GBC_200_PAPER.sections).toHaveLength(1);
+    expect(MPSC_GBC_200_PAPER.sections[0].count).toBe(200);
+    expect(sectionMarking(MPSC_GBC_200_PAPER, MPSC_GBC_200_PAPER.sections[0])).toEqual({ correct: 2, wrong: -0.5 });
+    expect([MPSC_GBC_PAPER.code, MPSC_GBC_LANG_PAPER.code]).not.toContain(MPSC_GBC_200_PAPER.code);
+  });
+
+  it("spans every subject those papers file rows under, Book-keeping and Accountancy too", () => {
+    expect([...MPSC_GBC_200_PAPER.sections[0].subjects].sort()).toEqual(Object.keys(GBC_C_200_CHAPTERS).sort());
+  });
+
+  it("is used for exactly the 200-question papers", () => {
+    expect(GBC_200_PAPERS.map((p) => p.id).sort()).toEqual(["2015-c-clerk", "2015-c-ta", "2016-c-ta"]);
+    expect(GBC_200_PAPERS.every((p) => p.questions === 200)).toBe(true);
+    expect([...GBC_GS_PAPERS, ...GBC_LANGUAGE_PAPERS].some((p) => p.questions === 200)).toBe(false);
+  });
+
+  it("titles one as an exam, not a prelims: it was the whole selection exam", () => {
+    expect(gbcExamMockTitle(2015, "Group C (Tax Assistant) · 7 Jun 2015")).toBe("MPSC Group C (Tax Assistant) Exam 2015 (7 Jun 2015)");
   });
 });
 
@@ -63,9 +116,9 @@ describe("mpscMockSlug / mpscMockTitle", () => {
   });
 
   it("titles the paper by group and year, and names the sitting date", () => {
-    expect(mpscMockTitle(2019, "Group B · 24 Mar 2019")).toBe("MPSC Group B Prelims 2019 — 24 Mar 2019");
+    expect(mpscMockTitle(2019, "Group B · 24 Mar 2019")).toBe("MPSC Group B Prelims 2019 (24 Mar 2019)");
     // 2020's paper was sat in 2021; the date says so rather than hiding it.
-    expect(mpscMockTitle(2020, "Group B · 4 Sep 2021")).toBe("MPSC Group B Prelims 2020 — 4 Sep 2021");
+    expect(mpscMockTitle(2020, "Group B · 4 Sep 2021")).toBe("MPSC Group B Prelims 2020 (4 Sep 2021)");
   });
 });
 
@@ -81,7 +134,7 @@ describe("deriveMpscSittings", () => {
         sourceFile: "MPSC-2019-b-X00",
         year: 2019,
         slug: "mpsc-2019-b",
-        title: "MPSC Group B Prelims 2019 — 24 Mar 2019",
+        title: "MPSC Group B Prelims 2019 (24 Mar 2019)",
         graceNumbers: [28, 48, 53],
       },
       {
@@ -89,7 +142,7 @@ describe("deriveMpscSittings", () => {
         sourceFile: "MPSC-2023-bc-X00",
         year: 2023,
         slug: "mpsc-2023-bc",
-        title: "MPSC Group B & C Prelims 2023 — 30 Apr 2023",
+        title: "MPSC Group B & C Prelims 2023 (30 Apr 2023)",
         graceNumbers: [],
       },
     ]);
@@ -111,7 +164,7 @@ describe("deriveMpscSittings", () => {
   });
 
   it("titles a State Services paper by exam, year, paper and date", () => {
-    expect(sspMockTitle(2020, "GS Paper I · 21 Mar 2021")).toBe("MPSC State Services Prelims 2020 — GS Paper I — 21 Mar 2021");
+    expect(sspMockTitle(2020, "GS Paper I · 21 Mar 2021")).toBe("MPSC State Services Prelims 2020, GS Paper I (21 Mar 2021)");
   });
 
   it("derives the thirteen State Services sittings, graced from their official keys", () => {
@@ -133,7 +186,10 @@ describe("deriveMpscSittings", () => {
     expect(got).toHaveLength(PAPERS.length);
     expect(new Set(got.map((s) => s.slug)).size).toBe(PAPERS.length);
     // Measured: 35 cancelled questions across the 14 official keys, plus 31 key-doubt notices (2026-11-03).
-    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(72); // + 2025-c Q20 and 2026-b Q66 cancelled; 2025-b Q1, Q20, Q87 and 2026-b Q50 notices
+    // 2026-12-08: + 19 on the 200-question Group C papers (16 cancelled; notices 2015-c-clerk Q128, Q165, 2015-c-ta Q50).
+    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(123); // 2026-12-07: + notices on 2015-aso Q62, Q72, 2016-sti Q90, Q96, 2017-c-clerk Q32, 2017-c-ta Q40; + 2025-c Q20 and 2026-b Q66 cancelled; 2025-b Q1, Q20, Q87 and 2026-b Q50 notices
+    // 2015-2017 papers (2026-12-07): 26 cancelled on their final keys (2015-aso 4, 2015-sti 4, 2016-aso 3,
+    // 2016-sti 7, 2016-psi 5, 2017-c-clerk 1, 2017-c-ta 2).
   });
 });
 
@@ -238,7 +294,7 @@ describe("State Services CSAT (Paper II): every cover, 80 questions, 200 marks, 
   });
 
   it("mocks every sitting but 2022 (dropped by the owner)", () => {
-    expect(CSAT_MOCK_PAPERS.map((p) => p.pyqYear).sort()).toEqual([2013, 2014, 2015, 2016, 2018, 2019, 2020, 2021, 2023, 2024, 2025, 2026]);
+    expect(CSAT_MOCK_PAPERS.map((p) => p.pyqYear).sort()).toEqual([2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2023, 2024, 2025, 2026]);
   });
 
   const got = deriveMpscSittings(CSAT_MOCK_PAPERS, undefined, sspCsatMockTitle);
@@ -253,7 +309,9 @@ describe("State Services CSAT (Paper II): every cover, 80 questions, 200 marks, 
     expect(sit(2024).graceNumbers).toEqual([40, 42, 64]);
     expect(sit(2025).graceNumbers).toEqual([58]);
     // 20 before the key-doubt ruling, which adds 47 CSAT questions.
-    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(71); // + ssp-csat-2026 notices Q13, Q57, Q58, Q70
+    // 2017: MPSC cancelled 6, 25, 30, 55, 68; the owner's notices 9, 10, 27, 48 (2026-12-08).
+    expect(sit(2017).graceNumbers).toEqual([6, 9, 10, 25, 27, 30, 48, 55, 68]);
+    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(80); // + ssp-csat-2026 notices Q13, Q57, Q58, Q70; + 2017's nine
   });
 
   it("carries the final key's per-option marks for every Decision Making question", () => {
@@ -262,7 +320,8 @@ describe("State Services CSAT (Paper II): every cover, 80 questions, 200 marks, 
     // Read from the booklet's own set: 2023 is a Set-D booklet.
     expect(sit(2023).optionMarks?.[76]).toEqual({ A: 1.5, B: 0, C: 1, D: 2.5 });
     // 2013 prints seven, every later booklet five.
-    expect(got.reduce((n, s) => n + Object.keys(s.optionMarks ?? {}).length, 0)).toBe(62); // + ssp-csat-2026 Q76-80
+    expect(sit(2017).optionMarks?.[76]).toEqual({ A: 1, B: 1.5, C: 2.5, D: 0 });
+    expect(got.reduce((n, s) => n + Object.keys(s.optionMarks ?? {}).length, 0)).toBe(67); // + ssp-csat-2026 Q76-80, + 2017 Q76-80
   });
 
   it("drops the penalty on the fifteen questions 2015's final key exempts (key p.3)", () => {

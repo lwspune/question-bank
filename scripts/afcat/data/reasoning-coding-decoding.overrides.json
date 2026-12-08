@@ -1,0 +1,40 @@
+{
+  "02-9": {
+    "options": {
+      "A": "14-24-4",
+      "C": "7-12-2"
+    },
+    "answer": "A",
+    "reason": "No option right as printed: the rule (twice the letter's position counted from Z) gives TOY = 14-24-4. The keyed option A printed '41753' and option C '45396', both garbled. A now carries the true value; C carries 7-12-2, the reverse positions without the doubling, a real slip. B (20-15-25) and D (20-25-15) are different codes: the same numbers in another order, which is the point of the distractor.",
+    "equalValuesIntended": true
+  },
+  "02-18": {
+    "stem": "In a certain code, 'BASKET' is written as '\\(5\\$3\\%\\#1\\)' and 'TRIED' is written as '\\(14★\\#2\\)'. How is 'SKIRT' written in that code?",
+    "solutionStands": "only the star symbol's markup changed (\\★ is not a KaTeX command); the mapping is the same",
+    "reason": "Stem markup: '\\★' inside the math zone fails to render; the bare star renders. Key stands (blind agrees)."
+  },
+  "02-19": {
+    "stem": "In a certain code language, 'SAFER' is written as '\\(5@3\\#2\\)' and 'RIDE' is written as '\\(2★\\%\\#\\)'. How would 'FEDS' be written in that code?",
+    "reason": "Stem defective: the RIDE code printed three symbols for four letters, so D's symbol was never given. Repaired to four symbols with D = % (I takes the star, a symbol unused elsewhere), which is the reading the key and the blind pass both used. Key stands.",
+    "solutionStands": "the solution in the authored file was written for the repaired stem"
+  },
+  "02-20": {
+    "options": {
+      "A": "915%",
+      "B": "951%",
+      "D": "415%"
+    },
+    "answer": "A",
+    "reason": "No option right as printed: ROLE = 915% (R9 O1 L5 E%). The options printed '9.15', '9.51' and '4.15', the % symbol lost in conversion; the source key A and its own working reach 915%. Restored the % in A, B and D."
+  },
+  "03-12": {
+    "stem": "In a certain code language 'ROUTE' is written as 'URTWH' and 'LOWER' is written as 'ORVHU'. How will 'PRINT' be written in this code language?",
+    "reason": "Stem defective: ROUTE printed as 'UPTWH' shifts its 2nd letter by +1 where LOWER (and the answer) use +3. Corrected to URTWH so both examples follow one rule (+3, +3, -1, +3, +3). Key stands (blind agrees).",
+    "solutionStands": "the solution in the authored file was written for the repaired stem"
+  },
+  "03-14": {
+    "stem": "When coded, OPTRRE reads as PORTER. In the same way, what does EROPTR read as?",
+    "reason": "Stem defective: the coded word printed as EROPTER (7 letters) cannot unswap into any option; EROPTR, with letters swapped in pairs, reads REPORT, the answer the key and the blind pass both reached. Key stands.",
+    "solutionStands": "the solution in the authored file was written for the repaired stem"
+  }
+}

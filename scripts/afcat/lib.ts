@@ -7,6 +7,7 @@
 // line, two to a line, or one to a line — and their answer keys in four more.
 // One tolerant parser covers them all, because a per-file parser would be
 // eight parsers that each only one file ever exercises.
+import { createHash } from "node:crypto";
 import { normalizeDifficulty, planShuffles } from "../worksheets/lib";
 import type { AfcatOverride } from "./overrides";
 
@@ -28,6 +29,8 @@ export type SourceRecord = {
   section?: string; // Group B/C: the heading the question sits under
   pyq?: PyqSitting; // Group C: an AFCAT past-year question (ingested as question_kind pyq)
   figure?: { page: number; bbox: [number, number, number, number]; pad?: number }; // Group C: the book figure to crop (PDF points; pad defaults to 6)
+  image?: string; // Group E: the question's picture, a path relative to the source file's folder (uploaded as PNG by attach-figures)
+  lockOptionOrder?: true; // the options name labels printed IN the picture ("Figure (a)"): never shuffled
 };
 
 export type SourceFile = { path: string; group: string; questions: SourceRecord[] };
@@ -223,7 +226,10 @@ export function parseQuizKey(text: string): Map<number, QuizKeyEntry> {
 // "a" ("the answer is a multiple of 7") is not read as option A.
 const LETTER_REF = [
   /(?:[Oo]ption|[Aa]nswer|[Cc]hoice)s?\s*(?:is\s+)?\(?[A-D]\)?(?![A-Za-z])/,
-  /(?:^|[\s,;:])\([a-dA-D]\)(?=[\s.,;:]|$)/,
+  // "figure (d)" and "figures (a), (b) and (c)" are allowed: a picture question
+  // prints its labels inside the picture, and its option order is locked
+  // (lockOptionOrder), so the label never moves.
+  /(?:^|[\s,;:])(?<![Ff]igures?\s(?:\([a-dA-D]\)(?:,\s|\sand\s|\sor\s))*)\([a-dA-D]\)(?=[\s.,;:]|$)/,
 ];
 const CONTROL_CHAR = /[\x00-\x09\x0B\x0C\x0E-\x1F]/;
 const DIFFICULTIES = new Set(["EASY", "MODERATE", "HARD"]);
@@ -631,8 +637,8 @@ export type PyqSitting = { year: number; sitting: "I" | "II" };
  * ("CDS (I) 2018 — Elementary Mathematics"). The bracket says where it came
  * from; publicPyqNote strips it before display, so only the sitting shows.
  */
-export function pyqNoteOf(p: PyqSitting): string {
-  return `AFCAT (${p.sitting}) ${p.year} — Numerical Ability [from a published compilation (Conquer the Sky AFCAT), not the original paper; the answer was derived by a blind pass and checked against the book's key]`;
+export function pyqNoteOf(p: PyqSitting, subject = "Numerical Ability"): string {
+  return `AFCAT (${p.sitting}) ${p.year} — ${subject} [from a published compilation (Conquer the Sky AFCAT), not the original paper; the answer was derived by a blind pass and checked against the book's key]`;
 }
 
 /**
@@ -643,7 +649,8 @@ export function pyqNoteOf(p: PyqSitting): string {
  */
 export function commitGroups<R extends { questionNumber?: string }>(
   rows: R[],
-  records: Map<string, { pyq?: PyqSitting }>
+  records: Map<string, { pyq?: PyqSitting }>,
+  subject?: string
 ): { kind: "practice" | "pyq"; year?: number; note?: string; rows: R[] }[] {
   const practice: R[] = [];
   const bySitting = new Map<string, { p: PyqSitting; rows: R[] }>();
@@ -659,7 +666,7 @@ export function commitGroups<R extends { questionNumber?: string }>(
   }
   return [
     ...(practice.length ? [{ kind: "practice" as const, rows: practice }] : []),
-    ...[...bySitting.values()].map((s) => ({ kind: "pyq" as const, year: s.p.year, note: pyqNoteOf(s.p), rows: s.rows })),
+    ...[...bySitting.values()].map((s) => ({ kind: "pyq" as const, year: s.p.year, note: pyqNoteOf(s.p, subject), rows: s.rows })),
   ];
 }
 
@@ -999,4 +1006,156 @@ export function rewriteChapterSubtopics(src: string, chapterId: string, subtopic
   block = block.slice(0, open) + list + block.slice(close + 1);
   for (const [from, to] of Object.entries(renames)) block = block.split(`subtopic: ${JSON.stringify(from)}`).join(`subtopic: ${JSON.stringify(to)}`);
   return src.slice(0, start) + block + src.slice(end);
+}
+
+// ---------------------------------------------------------------------------
+// Group E: the Cadetprep AFCAT Reasoning figure sets. Word "filtered HTML"
+// pages, one <p> per printed line: "Q<n>. <stem>", the question's picture as
+// an <img>, options "a) a" .. "d) d" (the labels printed in the picture) or
+// real text ("a) 13"), "Ans: x", an empty "Exp:" and a dashed rule. A
+// "Directions (Q.Nos. 6-8) ..." paragraph between questions governs the
+// questions it names and is inlined into each of their stems.
+
+export type FigureSetQuestion = { n: number; stem: string; image?: string; options: string[]; key: string | null; explanation: string };
+
+const ENTITY: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", times: "\u00d7", deg: "\u00b0" };
+
+function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === "#") return String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1)));
+    return ENTITY[e.toLowerCase()] ?? m;
+  });
+}
+
+/** The page as printed lines: one per paragraph, a picture as its own "[[IMG:path]]" line. */
+function htmlLines(html: string): string[] {
+  // Word wraps a long source line INSIDE a paragraph ("Ans:\r\nd"): raw
+  // whitespace is never a line break in HTML, so collapse it before the
+  // paragraph and <br> breaks are put in.
+  const body = html
+    .replace(/<head[\s\S]*?<\/head>/i, "")
+    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, "")
+    .replace(/\s+/g, " ");
+  const marked = body
+    .replace(/<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi, (_m, a?: string, b?: string) => `\n[[IMG:${decodeURIComponent(a ?? b ?? "")}]]\n`)
+    .replace(/<br\s*\/?>/gi, "\u0001")
+    .replace(/<\/?(p|div|h\d|li|tr|table)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, "");
+  return decodeEntities(marked)
+    .split("\n")
+    .map((l) => l.split("\u0001").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n"))
+    .filter((l) => l.trim() !== "");
+}
+
+const DIRECTIONS = /^Directions?\s*\(\s*Q\.?\s*Nos?\.?\s*(\d+)\s*(?:-|–|to|and)\s*(\d+)\s*\)\s*/i;
+const BOILERPLATE = /^(Read the given information carefully and answer the questions? that follows?\.?)\s*\n?/i;
+
+export function parseFigureSetHtml(html: string): { questions: FigureSetQuestion[]; errors: string[] } {
+  const questions: FigureSetQuestion[] = [];
+  const errors: string[] = [];
+  const directions: { from: number; to: number; text: string }[] = [];
+  type Draft = { n: number; stem: string[]; images: string[]; options: string[]; key: string | null; exp: string[]; part: "stem" | "options" | "exp" | "done"; sawKey: boolean };
+  let q: Draft | null = null;
+  let loose: string[] = [];
+
+  const close = () => {
+    if (!q) return;
+    if (q.images.length > 1) errors.push(`Q${q.n}: ${q.images.length} pictures`);
+    if (q.options.length !== 4) errors.push(`Q${q.n}: ${q.options.length} options`);
+    if (!q.key) errors.push(`Q${q.n}: no key`);
+    questions.push({ n: q.n, stem: q.stem.join("\n").trim(), image: q.images[0], options: q.options, key: q.key, explanation: q.exp.join("\n").trim() });
+    q = null;
+  };
+  const flushLoose = () => {
+    const text = loose.join("\n").trim();
+    loose = [];
+    const m = text.match(DIRECTIONS);
+    if (m) directions.push({ from: Number(m[1]), to: Number(m[2]), text: text.slice(m[0].length).replace(BOILERPLATE, "").trim() });
+    else if (text) errors.push(`text outside any question: "${text.slice(0, 60)}"`);
+  };
+
+  for (const line of htmlLines(html)) {
+    const start = line.match(/^Q\.?\s*(\d+)\s*[.)]\s*(.*)$/s);
+    if (start) {
+      close();
+      flushLoose();
+      q = { n: Number(start[1]), stem: start[2].trim() ? [start[2].trim()] : [], images: [], options: [], key: null, exp: [], part: "stem", sawKey: false };
+      continue;
+    }
+    if (!q) {
+      loose.push(line);
+      continue;
+    }
+    const cur: Draft = q;
+    if (cur.part === "done") {
+      close();
+      loose.push(line);
+      continue;
+    }
+    const img = line.match(/^\[\[IMG:(.*)\]\]$/);
+    if (img) {
+      cur.images.push(img[1]);
+      continue;
+    }
+    if (/^-{3,}$/.test(line)) {
+      cur.part = "done";
+      continue;
+    }
+    const ans = line.match(/^Ans(?:wer)?\s*[:.]\s*([A-Da-d])?\s*$/);
+    if (ans) {
+      cur.key = ans[1] ? ans[1].toUpperCase() : null;
+      cur.part = "exp";
+      continue;
+    }
+    const exp = line.match(/^Exp(?:lanation)?\s*[:.]\s*(.*)$/s);
+    if (exp) {
+      cur.part = "exp";
+      if (exp[1].trim()) cur.exp.push(exp[1].trim());
+      continue;
+    }
+    const opt = line.match(/^([a-d])\)\s*(.*)$/s);
+    if (opt && cur.part !== "exp" && "abcd".indexOf(opt[1]) === cur.options.length) {
+      cur.part = "options";
+      cur.options.push(opt[2].trim());
+      continue;
+    }
+    if (cur.part === "exp") cur.exp.push(line);
+    else if (cur.part === "stem") cur.stem.push(line);
+    else cur.options[cur.options.length - 1] += ` ${line}`;
+  }
+  close();
+  flushLoose();
+
+  for (let i = 1; i < questions.length; i++) {
+    if (questions[i].n !== questions[i - 1].n + 1) errors.push(`numbering gap after Q${questions[i - 1].n} (next Q${questions[i].n})`);
+  }
+  for (const d of directions) {
+    for (const x of questions) if (x.n >= d.from && x.n <= d.to) x.stem = x.stem ? `${d.text}\n\n${x.stem}` : d.text;
+  }
+  return { questions, errors };
+}
+
+/** Options that are only the picture's own labels become "Figure (a)" and must keep their printed order. */
+export function figureOptionTexts(options: string[]): { options: string[]; lockOrder: boolean } {
+  const bare = options.length === 4 && options.every((o, i) => o.trim().toLowerCase().replace(/[()]/g, "") === "abcd"[i]);
+  return bare ? { options: options.map((_, i) => `Figure (${"abcd"[i]})`), lockOrder: true } : { options, lockOrder: false };
+}
+
+/**
+ * The hash input for a picture question: its stem plus the first 16 hex of the
+ * picture's sha256. A Group E chapter prints one stem over every picture and its
+ * options are the picture's labels, so on text alone 73 Figure Classification
+ * rows make 4 hashes and the commit's dedup would drop 69 of them. Only the HASH
+ * input changes: the stored text is the stem as printed.
+ */
+export function pictureHashStem(stem: string, picture: Buffer): string {
+  return `${stem}
+[[picture ${createHash("sha256").update(picture).digest("hex").slice(0, 16)}]]`;
+}
+
+/** Every group of rows sharing a content hash (each would be dropped but one on commit). */
+export function duplicateHashes(rows: { questionNumber?: string; contentHash: string }[]): string[][] {
+  const by = new Map<string, string[]>();
+  for (const r of rows) by.set(r.contentHash, [...(by.get(r.contentHash) ?? []), r.questionNumber ?? "?"]);
+  return [...by.values()].filter((ids) => ids.length > 1);
 }

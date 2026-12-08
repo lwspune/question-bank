@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   compareWritten,
   normaliseNtaKey,
+  withdrawnNote,
   resolveAccepted,
   scoreAccepted,
   solvableWritten,
@@ -154,6 +155,42 @@ describe("normaliseNtaKey", () => {
     expect(Object.values(k.key)).not.toContain("X");
     // Missing a number that is NOT held is still a short key.
     expect(() => normaliseNtaKey({ "4": "2", "5": "2" }, 5, [1, 2])).toThrow(/missing/);
+  });
+});
+
+describe("normaliseNtaKey, a key printed in LETTERS (NIELIT, RMS CET 2025)", () => {
+  it("reads A-D as the letters themselves when the issuer prints letters", () => {
+    const k = normaliseNtaKey({ "1": "A", "2": "b", "3": "C", "4": "D" }, 4, [], "NIELIT");
+    expect(k.key).toEqual({ "1": "A", "2": "B", "3": "C", "4": "D" });
+  });
+
+  it("still reads DROP and a list of letters", () => {
+    const k = normaliseNtaKey({ "1": "DROP", "2": "A,C", "3": "B" }, 3, [], "NIELIT");
+    expect(k.key["1"]).toBe("X");
+    expect(k.multi).toEqual({ "2": ["A", "C"] });
+  });
+
+  it("refuses a NUMBER in a letter key (a misread column must stop the run)", () => {
+    expect(() => normaliseNtaKey({ "1": "A", "2": "2" }, 2, [], "NIELIT")).toThrow(/Q2/);
+    expect(() => normaliseNtaKey({ "1": "A", "2": "E" }, 2, [], "NIELIT")).toThrow(/Q2/);
+  });
+});
+
+describe("withdrawnNote", () => {
+  it("keeps the NTA wording the shipped AISSEE rows carry", () => {
+    expect(withdrawnNote("NTA", false)).toBe(
+      "Dropped by NTA: its final answer key drops this question and it was not scored. " +
+        "No option is marked correct. In PYQ Vault mocks it is awarded to every candidate."
+    );
+    expect(withdrawnNote("NTA", true)).toContain("its provisional answer key");
+  });
+
+  it("names NIELIT, which set the RMS CET 2025 key, and never NTA", () => {
+    const note = withdrawnNote("NIELIT", false);
+    expect(note).toContain("NIELIT");
+    expect(note).not.toContain("NTA");
+    expect(note).toContain("final answer key");
+    expect(note).not.toMatch(/—|–/);
   });
 });
 

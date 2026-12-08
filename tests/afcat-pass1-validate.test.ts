@@ -53,6 +53,19 @@ describe("validatePass1", () => {
     expect(validatePass1([good({ solution: sol })], ["01-1"], SUBTOPICS)).toEqual([]);
   });
 
+  it("allows 'figure (d)': a picture question's label is printed in the picture, and its options never move", () => {
+    expect(validatePass1([good({ solution: "Flipping it gives figure (d)." })], ["01-1"], SUBTOPICS)).toEqual([]);
+    expect(validatePass1([good({ solution: "Figure (b) is the odd one." })], ["01-1"], SUBTOPICS)).toEqual([]);
+    expect(validatePass1([good({ solution: "In figures (a), (b) and (d) it is round." })], ["01-1"], SUBTOPICS)).toEqual([]);
+    expect(validatePass1([good({ solution: "Figures (a) or (c) fit." })], ["01-1"], SUBTOPICS)).toEqual([]);
+    expect(validatePass1([good({ solution: "So (a), (b) and (d) fail." })], ["01-1"], SUBTOPICS)).toEqual([
+      "01-1: solution names an option letter",
+    ]);
+    expect(validatePass1([good({ solution: "Flipping it gives (d)." })], ["01-1"], SUBTOPICS)).toEqual([
+      "01-1: solution names an option letter",
+    ]);
+  });
+
   it("rejects a control character, the trace of a shell eating a LaTeX backslash", () => {
     expect(validatePass1([good({ solution: "\\(\theta\\)" })], ["01-1"], SUBTOPICS)).toEqual([
       "01-1: solution contains a control character (a LaTeX backslash was eaten)",

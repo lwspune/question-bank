@@ -33,6 +33,9 @@ export type ExamSlug =
   | "bihar-10"
   | "mp-12"
   | "rajasthan-12"
+  | "rajasthan-10"
+  | "mp-10"
+  | "karnataka-10"
   | "tamil-nadu-12"
   | "telangana-12"
   | "kerala-12"
@@ -176,8 +179,12 @@ export type ExamEntry = {
    * chapter (borrowed by name) with this board's past questions. Null = the
    * board prints its own books, so its chapters carry past questions only.
    * Never set beside `boardExam`. See lib/board/stateBoard.ts.
+   *
+   * `ownBooks`: subjects an NCERT board teaches from its OWN book (Karnataka
+   * SSLC's Social Science, 2026-12-08). Those subjects borrow nothing: their
+   * chapters carry past questions only, as on an own-books board.
    */
-  stateBoard?: { textbook: "cbse-10" | "cbse-12" | null };
+  stateBoard?: { textbook: "cbse-10" | "cbse-12" | null; ownBooks?: readonly string[] };
   /**
    * Exam has published mock tests (real PYQ papers served as timed, auto-graded
    * online tests at `/mock`). Drives the gated "Mocks" primary-nav tab — shown
@@ -759,6 +766,71 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
     stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
     board: "Bihar Board",
+    std: 10,
+  },
+  {
+    slug: "rajasthan-10",
+    passScope: "free", // Class 9-10: no pass needed (migration 0210)
+    tier: "school",
+    goal: "boards",
+    displayName: "Rajasthan Board Class 10",
+    examName: "Rajasthan Board Class 10", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // BSER's Secondary papers of 2023-2026 (scripts/rbse-10/), Mathematics,
+    // Science and Social Science. No key is open, so every answer is ours.
+    // English only (owner, 2026-12-07): the Hindi print is not stored. NOT
+    // boardExam, for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: at most eighteen MCQs a paper leaves no chapter near a
+    // chapter test's floor of 10.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
+    board: "Rajasthan Board",
+    std: 10,
+  },
+  {
+    slug: "mp-10",
+    passScope: "free", // Class 9-10: no pass needed (migration 0210)
+    tier: "school",
+    goal: "boards",
+    displayName: "MP Board Class 10",
+    examName: "MP Board Class 10", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // MPBSE's High School papers of 2023-2026 (scripts/mpbse-10/), Mathematics,
+    // Science and Social Science. No key is published, so every answer is ours.
+    // English only (owner, 2026-12-07): the Hindi print is not stored. NOT
+    // boardExam, for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: Q1 prints six MCQs a paper (eight on 2023 Science), the rest
+    // is written.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    stateBoard: { textbook: "cbse-10" }, // follows the NCERT books: /board borrows cbse-10's chapters
+    board: "MP Board",
+    std: 10,
+  },
+  {
+    slug: "karnataka-10",
+    passScope: "free", // Class 9-10: no pass needed (migration 0210)
+    tier: "school",
+    goal: "boards",
+    displayName: "Karnataka SSLC",
+    examName: "Karnataka SSLC", // must match the `exams` DB row exactly
+    guidesPath: null,
+    notesPath: null, // boards get no notes (owner)
+    // KSEAB's SSLC Exam 1 papers of 2023-2026, Set A of Mathematics (81-E),
+    // Science (83-E) and Social Science (85-E) (scripts/kseab-sslc/). No key
+    // is published for these sets, so every answer is ours. English only
+    // (owner, 2026-12-07): the Kannada headings are not stored. NOT boardExam,
+    // for the isc-12 reason: no textbook-structured corpus.
+    mixedFormats: true,
+    // No mocks: eight MCQs a paper, so no chapter holds the 10 a chapter test needs.
+    pastPaperPages: true, // /question-papers, but no /board reader (isc-12's reason)
+    // Maths and Science follow the NCERT books; Social Science is Karnataka's
+    // own book (KTBS), so it borrows nothing.
+    stateBoard: { textbook: "cbse-10", ownBooks: ["Social Science"] },
+    board: "Karnataka Board",
     std: 10,
   },
   {
@@ -1656,8 +1728,8 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     slug: "rms-cet-6",
     passScope: "free",
     // Rashtriya Military Schools Common Entrance Test, Class 6 admission:
-    // English, Intelligence, Maths, GK. No key is published: answers derived
-    // twice, blind, and hand-checked.
+    // English, Intelligence, Maths, GK. 2022-2024 have no key (answers derived
+    // twice, blind, and hand-checked); 2025 is keyed from NIELIT's final key.
     tier: "school",
     goal: "defence",
     displayName: "RMS CET Class 6",
@@ -1666,11 +1738,12 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     familyStage: "RMS CET",
     familyLabel: "Class 6",
     familyAxis: "Class",
-    // Every paper holds a question (milschool config `held`), so no mocks and
-    // no past-paper list for pastPaperSolutions to title.
-    hasMocks: false,
+    // 2022-2024 each hold a question (milschool config `held`); 2025 is whole,
+    // so it is the one mock (2026-12-08).
+    hasMocks: true,
+    pastPaperSolutions: true,
     guidesPath: null,
-    notesPath: null,
+    notesPath: "/notes/rms-cet-6", // RMS notes (owner 2026-12-08): every chapter of 5+ questions
   },
   {
     slug: "rms-cet-9",
@@ -1688,7 +1761,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
-    notesPath: null,
+    notesPath: "/notes/rms-cet-9", // RMS notes (owner 2026-12-08): every chapter of 5+ questions
   },
   {
     slug: "rimc",

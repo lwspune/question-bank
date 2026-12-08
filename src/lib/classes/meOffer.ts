@@ -21,7 +21,7 @@ import { validateClassInterest, type ClassInterestAnswer, type ClassInterestFiel
  * Class 10 boards. Stage "Class 9-10" alone is NOT enough (owner, 2026-11-22):
  * it includes Class 9 students, who do not sit SPI this year.
  */
-export const CLASS_10_EXAMS = ["spi", "cbse-10", "mh-ssc-10", "icse-10", "up-board-10", "bihar-10"] as const;
+export const CLASS_10_EXAMS = ["spi", "cbse-10", "mh-ssc-10", "icse-10", "up-board-10", "bihar-10", "rajasthan-10", "mp-10", "karnataka-10"] as const;
 
 /** The /classes courses the card can ask about (the DB CHECK in 0285 mirrors it). */
 export const CLASS_OFFER_SLUGS = ["spi", "nda", "mht-cet", "jee", "cds", "afcat", "board-12", "ssc-cgl"] as const;

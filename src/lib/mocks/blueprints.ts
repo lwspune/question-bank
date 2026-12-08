@@ -578,6 +578,46 @@ export const MPSC_GBC_PAPER: MockPaperBlueprint = {
 };
 
 /**
+ * The 2017 Group C booklets (Clerk-Typist, Tax Assistant): the same test, with a
+ * Marathi section and an English section beside GS and aptitude
+ * (scripts/mpsc/config.ts GBC_C_2017_CHAPTERS). Its own blueprint so the language
+ * rows are part of those two papers while MPSC_GBC_PAPER, which practice tests and
+ * sectional mocks read, keeps the seven GS subjects.
+ */
+export const MPSC_GBC_LANG_PAPER: MockPaperBlueprint = {
+  ...MPSC_GBC_PAPER,
+  code: "gat-lang",
+  sections: [
+    { ...MPSC_GBC_PAPER.sections[0], subjects: [...MPSC_GBC_PAPER.sections[0].subjects, "Marathi", "English"] },
+  ],
+};
+
+/**
+ * The single-stage Group C papers of 2015-2016 (Clerk-Typist 2015, Tax Assistant
+ * 2015 and 2016): the whole selection exam in one sitting, 200 questions, 400
+ * marks, 2 hours, -1/4 of a question's marks per wrong answer (cover clause 7).
+ * GS and aptitude, a Marathi and an English section, and for the Tax Assistant
+ * papers Book-keeping and Accountancy (scripts/mpsc/config.ts GBC_C_200_CHAPTERS).
+ * One section, as printed: the booklet runs the sections in one numbering.
+ */
+export const MPSC_GBC_200_PAPER: MockPaperBlueprint = {
+  ...MPSC_GBC_PAPER,
+  code: "gat-200",
+  paperLabel: "Exam",
+  durationSecs: 120 * 60,
+  marking: { correct: 2, wrong: -0.5 },
+  sections: [
+    {
+      ...MPSC_GBC_PAPER.sections[0],
+      key: "exam",
+      label: "Exam",
+      subjects: [...MPSC_GBC_PAPER.sections[0].subjects, "Marathi", "English", "Book-keeping and Accountancy"],
+      count: 200,
+    },
+  ],
+};
+
+/**
  * MPSC State Services (Rajyaseva) Prelims — GS Paper I: 100 questions, 200 marks,
  * 2 hours, -1/4 of a question's marks per wrong answer (booklet instruction 7;
  * scripts/mpsc/README.md). CSAT (Paper II) is not ingested, so this is the one
@@ -1640,6 +1680,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   IPMAT_INDORE_PAPER,
   JIPMAT_PAPER,
   MPSC_GBC_PAPER,
+  MPSC_GBC_LANG_PAPER,
+  MPSC_GBC_200_PAPER,
   MPSC_SSP_GS1_PAPER,
   MPSC_SSP_CSAT_PAPER,
   MPSC_SSP_CSAT_2021_PAPER,

@@ -13,8 +13,8 @@ export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
 export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 
 /** The official MUR papers and the figures cropped from them (outside the repo). */
-export const SOURCE_DIR = String.raw`C:\Vilas\LWS_Pune\IMAT\source`;
-export const FIGURE_DIR = String.raw`C:\Vilas\LWS_Pune\IMAT\figures`;
+export const SOURCE_DIR = String.raw`C:\Vilas\PYQVault\IMAT\source`;
+export const FIGURE_DIR = String.raw`C:\Vilas\PYQVault\IMAT\figures`;
 
 export function figurePath(year: number, n: number): string {
   return join(FIGURE_DIR, `${year}_q${n}.png`);

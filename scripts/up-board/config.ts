@@ -9,7 +9,7 @@
 // footer and some carry a student's ticks and circles on the options: a tick is
 // NEVER an answer, and a figure crop must not carry the footer.
 //
-// Saved as C:\Vilas\LWS_Pune\UP_Board\PYQPs\<the site's file name>.pdf, e.g.
+// Saved as C:\Vilas\PYQVault\UP_Board\PYQPs\<the site's file name>.pdf, e.g.
 // up-board-class-10-mathematics-822-bw-2025.pdf.
 //
 // ── SCOPE (owner, 2026-11-17) ─────────────────────────────────────────────────
@@ -37,7 +37,7 @@ import { join } from "node:path";
 export { ORG_ID, CREATED_BY } from "../practice/config";
 import { NCERT_CHAPTERS_FOR } from "./ncertSubtopics";
 
-export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\UP_Board\\PYQPs";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\UP_Board\\PYQPs";
 export const OUT = join(__dirname, "out"); // gitignored: rendered pages
 export const DATA = join(__dirname, "data"); // committed: transcriptions + answers
 

@@ -130,7 +130,7 @@ export const CLASSIFICATION_NOTE: SubtopicNote = {
         answer: "2; 1",
       },
       selfCheckExample: {
-        prompt: "Which isomer of \(\text{C}_4\text{H}_9\text{Br}\) is chiral, and which diiodobutane is optically inactive?",
+        prompt: "Which isomer of \\(\\text{C}_4\\text{H}_9\\text{Br}\\) is chiral, and which diiodobutane is optically inactive?",
         steps: [
           "sec-Butyl bromide (2-bromobutane) is chiral; 1,4-diiodobutane is symmetric.",
         ],

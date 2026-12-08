@@ -142,7 +142,7 @@ GS Paper I (`EXAMS.ssp`). 80 questions, 200 marks, 2 hours, three subjects
 2022 is configured but DROPPED (owner, 2026-09-30); it has no rows and no mock.
 
 **Source:** one booklet PDF and one key PDF per year in `SSP_CSAT_DIR`.
-`paper-2017.pdf` is the 2018 booklet (`file` in `csat()`). 2014, 2015 and 2018
+The 2017 booklet came on 2026-12-08 (`paper-2017.pdf`; the 2018 booklet, once misfiled there, is `paper-2018.pdf`). 2014, 2015 and 2018
 have a text layer for the English passages; the rest were read by Windows OCR.
 
 **Keys:** the Commission's final keys. The Decision Making questions (Q74-80 in
@@ -163,6 +163,7 @@ from the text layer or OCR. Before merging a paper, grep its `t*.json` for `{{`.
 | 2014 (H03) | 64/80 | Q7 |
 | 2015 (W05) | 59/80 | Q51, Q63, Q67, Q73 |
 | 2016 (O07) | 61/80 | Q35, Q57, Q61, Q62, Q69 |
+| 2017 (X08) | 70/75 | Q6, Q25, Q30, Q55, Q68 |
 | 2018 (G11) | 73/80 | Q14 |
 | 2019 (U12) | 68/80 | Q12, Q71, Q72 |
 | 2020 (Z13) | 68/80 | Q66 |
@@ -175,6 +176,13 @@ Marking, from clause 7(b) of each cover: +2.5; a wrong answer costs one-third
 Decision Making scores the picked option's marks and is never penalised
 (`optionMarks` on the mock question). 2015's final key (p.3) also waives the
 penalty on Q46-50 and Q71-75 (`noPenalty`). 17 cancelled questions ride as grace.
+
+**CSAT 2017 (X08, 2 Apr 2017, added 2026-12-08):** not in the 2013-2022 scan;
+booklet and final key from mpscmaterial.com, transcribed by hand. Five cancelled,
+plus four doubtful keys (Q9, Q10, Q27, Q48) kept with a notice and grace (Key
+doubts ledger, `KEY_DOUBTS.md`). Decision Making Q76-80 score per option
+(`ssp-csat-2017.graded.json`). PUBLIC with its mock `mpsc-ssp-csat-2017`, at the
+2013-2020 marking. CSAT 2022 is still absent.
 
 # MPSC State Services Prelims 2023-2025 — GS and CSAT
 
@@ -284,6 +292,79 @@ notices: only `src/lib/mocks/flawed.json` reaches those.
 `mpsc-ssp-csat-<year>`. GS +2 / -0.5 (every cover: a quarter). CSAT 2021 on is
 `MPSC_SSP_CSAT_2021_PAPER`, +2.5 / -0.625 (the 2023 and 2025 covers say a
 quarter; the 2024 copy has no cover and rides with its neighbours).
+
+# MPSC Group B & C Prelims 2015-2017 (post-wise papers)
+
+Seven more papers in `PAPERS` (2026-12-07), filed under Group B & C with the post
+in the label: Assistant/ASO and STI 2015-2016, PSI 2016 (no PSI prelims in 2015),
+and the 2017 Group C Clerk-Typist and Tax Assistant papers (the 2017 Excise SI
+paper is `2017-c`). Same test as the rest: 100 questions, 1 hour, +1 / -1/4
+(clause 7 of every cover), all Set A.
+
+**Source:** `MPSC_2015_DIR` (`C:/Users/vilas/Downloads/mpsc-2015-2017/`), MPSC's
+booklets and revised (final) keys as posted on mpscmaterial.com,
+`paper-<post>-<year>.pdf` / `key-<post>-<year>.pdf`. The booklets are scans with
+the site's address in the bottom margin, outside every question. `pyqYear` is the
+exam-year label; STI 2015 sat on 19 Jun 2016, STI 2016 and PSI 2016 in 2017.
+
+**Shape:** the Group B papers are bilingual like the rest. The 2017 Group C
+booklets print GS and arithmetic in **Marathi only**, plus a Marathi section and an
+English section, so their questions are one-language rows; they use
+`GBC_C_2017_CHAPTERS` (the Mains language lists) and build on the
+`MPSC_GBC_LANG_PAPER` mock blueprint, so `MPSC_GBC_PAPER` (practice tests,
+sectional mocks) keeps the seven GS subjects. `seed.ts gbc --apply` adds the
+Marathi and English subjects to the exam row.
+
+**Fixed chapter list:** new papers are held to `GBC_CHAPTERS`, the main live name
+of each Group B & C chapter; the older papers' near-duplicate names are a
+backfill-ledger item, not changed here.
+
+**Keys:** two misprints read rather than refused: 2015-aso's footer packs the "#"
+legend, page number and date on one line (`parseKeyLines` sets aside a line that
+does not open with a question number), and 2016-aso Q5 prints ".3"
+(`STRAY_DOT_KEYS` in extract.py). All seven balance across the four sets.
+
+**Single-stage Group C papers (2026-12-08):** Clerk-Typist 2015 (R06) and Tax
+Assistant 2015 (Z05) and 2016 (A08) are 200 questions in 2 hours, not the
+100-question test: GS and arithmetic bilingual, a Marathi and an English section,
+and on Tax Assistant 50 Book-keeping and Accountancy questions (a new gbc
+subject). Files in `MPSC_2015_DIR`; transcribed by hand in the main session. They
+build on their own mock blueprint, `MPSC_GBC_200_PAPER` (code `gat-200`, label
+"Exam": 200 q, 400 marks, 120 min, +2 / -0.5, `GBC_200_PAPERS` in
+`scripts/mocks/mpscSittings.ts`), so the 100-question blueprints keep their
+shape. All three PUBLIC with their mocks published 2026-12-08 (`mpsc-2015-c-clerk`,
+`mpsc-2015-c-ta`, `mpsc-2016-c-ta`), and the Group B & C homework plans read
+them (English and Marathi now span 5 papers). A notice on a Marathi-only row is
+written in Marathi.
+
+| paper | sat | blind vs final key | cancelled (final key) | committed |
+|---|---|---|---|---|
+| 2015-aso (B06) | 5 Jul 2015 | 88/100 (4 of the misses are MPSC's cancellations) | Q44, Q51, Q68, Q81 | PRIVATE, 2026-12-07 (Q3 waived; print notes Q29, Q41, Q84; 6 figures; notices Q62, Q72) |
+| 2015-sti (T07) | 19 Jun 2016 | 93/100 (4 of the misses are MPSC's cancellations) | Q5, Q6, Q26, Q41 | PRIVATE, 2026-12-07 (Q3, Q20, Q31, Q89 waived; print notes Q14, Q97, Q98; 6 figures). Faded print on Q18, Q38-40, Q100 read from the other language |
+| 2016-aso (V07) | 31 Jul 2016 | 96/100 (3 of the misses are MPSC's cancellations) | Q49, Q54, Q81 | PRIVATE, 2026-12-07 (Q48, Q52, Q66, Q90, Q100 waived; print note Q30; 7 figures). The scan carries a coaching institute's red marks, not transcribed |
+| 2016-sti (U08) | 29 Jan 2017 | 88/100 (7 of the misses are MPSC's cancellations) | Q14, Q30, Q39, Q86, Q93, Q98, Q99 | PRIVATE, 2026-12-07 (Q22, Q70, Q76, Q99 waived; print notes Q3, Q30, Q63, Q65, Q92; 5 figures; notices Q90, Q96) |
+| 2016-psi (V08) | 12 Mar 2017 | 89/100 (5 of the misses are MPSC's cancellations) | Q3, Q14, Q36, Q44, Q45 | PRIVATE, 2026-12-07 (print notes Q3, Q54, Q55; 3 figures) |
+| 2017-c-clerk (G09) | 11 Jun 2017 | 97/100 | Q24 | PRIVATE, 2026-12-07 (3 figures, show-through cleaned; notice Q32) |
+| 2017-c-ta (U09) | 20 Aug 2017 | 98/100 | Q24, Q96 | PRIVATE, 2026-12-07 (3 figures, show-through cleaned; notice Q40). English section is Q26-45 (20 questions) |
+| 2015-c-clerk (R06) | 11 Oct 2015 | 178/193 | Q36, Q39, Q81, Q103, Q110, Q125, Q131 | PUBLIC, 2026-12-08 (revised key; notices Q128, Q165: no option correct) |
+| 2015-c-ta (Z05) | 7 Jun 2015 | 183/197 | Q25, Q135, Q189 | PUBLIC, 2026-12-08 (revised key; notice Q50) |
+| 2016-c-ta (A08) | 28 Aug 2016 | 189/194 | Q13, Q45, Q142, Q151, Q175, Q177 | PUBLIC, 2026-12-08 (final key; the 5 disagreements re-read, key stands) |
+
+### Key doubts (2015-2017): SETTLED 2026-12-07
+
+**Owner: notice + grace, MPSC's key kept** (`MPSC_2015_NOTICES` in config.ts).
+
+| paper · Q | MPSC key | finding |
+|---|---|---|
+| 2017-c-clerk Q32 | (3) | Give off = emit, give out = distribute: the matching is (2). Print checked against the page. |
+| 2017-c-ta Q40 | (2) Solution | TURBID is nearest to Thick (3); "Solution" is not a synonym. Print checked. |
+| 2015-aso Q72 | (2) series consumes more | Across one voltage the series pair draws V²/2R, the parallel pair 2V²/R: series consumes LESS (3). |
+| 2016-sti Q96 | (2) | The folded quarter shows a tall rectangle; folding never rotates, so (2)'s horizontal bars cannot give it; (4) folds onto it exactly. |
+| 2016-sti Q90 | (2) | Defective as printed: "birdhouse" codes in reverse order, "bluebird" and "bluebell" in order. The key follows two of three. |
+| 2015-aso Q62 | (2) Employment Guarantee Act 2005 | Defective as printed: the stem says rural AND urban families; the Act covers rural only. |
+| 2015-c-clerk Q128 | (3) 6:26 pm | No option correct: a watch 26 minutes fast reads 6:00 pm at about 5:34 pm. |
+| 2015-c-clerk Q165 | (2) 25 | No option correct: 25 is the number of students; each got 5 notebooks. |
+| 2015-c-ta Q50 | (3) | As printed, (3) asks the listener to use their own bike; (1) is the polite request to borrow. |
 
 # MPSC Forest Service + Agriculture Service Prelims
 

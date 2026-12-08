@@ -9,7 +9,7 @@ written answers with no key and no model answers, and is out of scope.
 
 - **Booklets 2018-2026**, UPSC's own scans, from each year's exam page on
   upsc.gov.in (`/examinations/Central Armed Police Forces (ACs) Examination, <year>`).
-  Saved as `C:\Vilas\LWS_Pune\CAPF\papers\CAPF_<year>_PaperI_GAI.pdf`; UPSC's
+  Saved as `C:\Vilas\PYQVault\CAPF\papers\CAPF_<year>_PaperI_GAI.pdf`; UPSC's
   filenames are in `config.ts` `SOURCE_URLS`. The 2017 page carries no paper, and
   earlier years exist only on coaching sites.
 - **Key: 2026 only**, UPSC's PROVISIONAL key, released 2026-07-22

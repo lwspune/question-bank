@@ -11,7 +11,7 @@ in the shape of `scripts/kseab-puc`.
 - BSEB posts no past papers. The papers are scans of the board's print (subject
   code, set letter and booklet serial on the cover) hosted by selfstudys.com;
   each download was OK'd by the owner and saved under our own names in
-  `C:\Vilas\LWS_Pune\Bihar_Board_12\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
+  `C:\Vilas\PYQVault\Bihar_Board_12\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
 - Rejected: 2026 Biology Set A (pages 3-22 retyped, a transcription) and 2025
   Maths Set A (the scan stops at Q100). Their other sets were used instead.
 - Round 2 (two more years): no open scan of the print exists for 2023 Physics

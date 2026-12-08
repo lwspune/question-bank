@@ -7,7 +7,7 @@
  *
  * Reads data/<year>.questions.json (the reviewed transcription, assembled by
  * assemble.py) with INEP's key (data/<year>.key.json), and for a question with a
- * figure, C:\Vilas\LWS_Pune\ENEM\figures\<year>_q<n>.png (crop.py).
+ * figure, C:\Vilas\PYQVault\ENEM\figures\<year>_q<n>.png (crop.py).
  *
  * PRIVATE AT INSERT: commitStaged writes `visibility` with the row, so no ENEM
  * question is public until the go-public step (rows flipped, noPublicContent

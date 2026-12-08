@@ -97,7 +97,7 @@ async function main() {
     // one call per sitting (commitStaged sets kind, year and note per call).
     let inserted = 0;
     let skipped = 0;
-    for (const g of commitGroups(f.rows, recordsById)) {
+    for (const g of commitGroups(f.rows, recordsById, chapter.subject)) {
       const res = await commitStaged(client, {
         orgId: ORG_ID,
         examId,

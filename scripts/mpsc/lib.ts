@@ -141,7 +141,10 @@ export function parseKeyLines(lines: string[][]): {
   lines.forEach((raw, i) => {
     const line = raw.map((t) => t.trim()).filter((t) => t !== "");
     if (line.length === 0) return;
-    if (line.length <= 2) {
+    // A key row opens with its question number; a short line, or one opening
+    // with anything else (2015-aso's footer: "#" legend, page 1, "9 September"),
+    // is a footer, set aside visibly.
+    if (line.length <= 2 || !/^\d+$/.test(line[0])) {
       ignored.push(line);
       return;
     }
@@ -324,7 +327,8 @@ export function buildRecords(
       answer: k === "#" ? "CANCELLED" : k,
       difficulty: q.difficulty,
       ...(k === "#" ? { cancelledNote } : {}),
-      ...(solution ? { solution: solution.en } : {}),
+      // a notice is written in the row's own language: Marathi on a row printed in Marathi only
+      ...(solution ? { solution: q.en ? solution.en : solution.mr } : {}),
     });
   }
   return { rows, cancelled, errors };

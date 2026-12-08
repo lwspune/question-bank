@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · bihar-10 · mp-12 · rajasthan-12 · tamil-nadu-12 · telangana-12 · kerala-12 · icse-10 · isc-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · bihar-10 · mp-12 · rajasthan-12 · rajasthan-10 · mp-10 · karnataka-10 · tamil-nadu-12 · telangana-12 · kerala-12 · icse-10 · isc-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -36,6 +36,12 @@
  *     Mathematics and Biology).
  *   - Bihar Board Class 10 (scripts/bseb-matric/data): through that
  *     lane's biManifest (Section A "answer any half", Section B blocks).
+ *   - Rajasthan Board Class 10 (scripts/rbse-10/data): the Class 12 lane's
+ *     shape, through that lane's own rbseManifest.
+ *   - MP Board Class 10 (scripts/mpbse-10/data): the Class 12 lane's
+ *     shape, through that lane's own mpManifest.
+ *   - Karnataka SSLC (scripts/kseab-sslc/data): through kaManifest (every
+ *     question compulsory, an OR counted once; 80 marks).
  *   - Kerala Plus Two (scripts/dhse-12/data): through klManifest ("answer
  *     any N" blocks; Biology prints Botany and Zoology blocks in one paper).
  *   - ICSE Class 10 and ISC Class 12 (scripts/cisce-pyq/data): through that
@@ -84,6 +90,12 @@ import { SUBJECTS as MP_SUBJECTS } from "../mpbse-12/config";
 import { mpManifest, type MpPaper } from "../mpbse-12/lib";
 import { SUBJECTS as RJ_SUBJECTS } from "../rbse-12/config";
 import { rbseManifest, type RbsePaper } from "../rbse-12/lib";
+import { SUBJECTS as RJ10_SUBJECTS } from "../rbse-10/config";
+import { rbseManifest as rj10Manifest, type RbsePaper as Rj10Paper } from "../rbse-10/lib";
+import { SUBJECTS as MP10_SUBJECTS } from "../mpbse-10/config";
+import { mpManifest as mp10Manifest, type MpPaper as Mp10Paper } from "../mpbse-10/lib";
+import { SUBJECTS as KA10_SUBJECTS } from "../kseab-sslc/config";
+import { kaManifest as ka10Manifest, type KaPaper as Ka10Paper } from "../kseab-sslc/lib";
 import { SUBJECTS as TN_SUBJECTS } from "../tn-12/config";
 import { tnManifest, type TnPaper } from "../tn-12/lib";
 import { KINDS as TS_KINDS } from "../ts-12/config";
@@ -100,6 +112,9 @@ const BI_DIR = join(__dirname, "..", "bseb-inter", "data");
 const BM_DIR = join(__dirname, "..", "bseb-matric", "data");
 const MP_DIR = join(__dirname, "..", "mpbse-12", "data");
 const RJ_DIR = join(__dirname, "..", "rbse-12", "data");
+const RJ10_DIR = join(__dirname, "..", "rbse-10", "data");
+const MP10_DIR = join(__dirname, "..", "mpbse-10", "data");
+const KA10_DIR = join(__dirname, "..", "kseab-sslc", "data");
 const TN_DIR = join(__dirname, "..", "tn-12", "data");
 const TS_DIR = join(__dirname, "..", "ts-12", "data");
 const KL_DIR = join(__dirname, "..", "dhse-12", "data");
@@ -125,6 +140,9 @@ const EXAMS: Record<string, string> = {
   "bihar-10": "Bihar Board Class 10",
   "mp-12": "MP Board Class 12",
   "rajasthan-12": "Rajasthan Board Class 12",
+  "rajasthan-10": "Rajasthan Board Class 10",
+  "mp-10": "MP Board Class 10",
+  "karnataka-10": "Karnataka SSLC",
   "tamil-nadu-12": "Tamil Nadu Board Class 12",
   "telangana-12": "Telangana Board Class 12",
   "kerala-12": "Kerala Plus Two",
@@ -445,6 +463,45 @@ function rjSources(): Candidate[] {
   return out;
 }
 
+/** Rajasthan Board Class 10 papers (scripts/rbse-10): that lane's own rbseManifest. */
+function rj10Sources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(RJ10_DIR).filter((f) => /^\d{4}-S\d{2}\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(RJ10_DIR, file), "utf8")) as Rj10Paper;
+    const subject = RJ10_SUBJECTS[paper.subject];
+    const r = rj10Manifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "rajasthan-10", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** MP Board Class 10 papers (scripts/mpbse-10): that lane's own mpManifest. */
+function mp10Sources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(MP10_DIR).filter((f) => /^\d{4}-[A-Z]?\d+-[A-Z]\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(MP10_DIR, file), "utf8")) as Mp10Paper;
+    const subject = MP10_SUBJECTS[paper.subject];
+    const r = mp10Manifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "mp-10", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** Karnataka SSLC papers (scripts/kseab-sslc): that lane's own kaManifest. */
+function ka10Sources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const file of readdirSync(KA10_DIR).filter((f) => /^\d{4}-\d+[A-Z]-[A-Z]\.questions\.json$/.test(f)).sort()) {
+    const paper = JSON.parse(readFileSync(join(KA10_DIR, file), "utf8")) as Ka10Paper;
+    const subject = KA10_SUBJECTS[paper.subject];
+    const r = ka10Manifest(paper);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam: "karnataka-10", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
 /** Tamil Nadu Board Class 12 papers (scripts/tn-12): the lane's own tnManifest. */
 function tnSources(): Candidate[] {
   const out: Candidate[] = [];
@@ -541,6 +598,9 @@ async function main() {
     ...(wanted("bihar-10") ? bmSources() : []),
     ...(wanted("mp-12") ? mpSources() : []),
     ...(wanted("rajasthan-12") ? rjSources() : []),
+    ...(wanted("rajasthan-10") ? rj10Sources() : []),
+    ...(wanted("mp-10") ? mp10Sources() : []),
+    ...(wanted("karnataka-10") ? ka10Sources() : []),
     ...(wanted("tamil-nadu-12") ? tnSources() : []),
     ...(wanted("telangana-12") ? tsSources() : []),
     ...(wanted("kerala-12") ? klSources() : []),

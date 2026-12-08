@@ -1,4 +1,5 @@
-// Attach the book's own figures to committed AFCAT questions.
+// Attach the source's own figures to committed AFCAT questions: a Group C book
+// figure cropped from its PDF, or a Group E question picture converted to PNG.
 //
 //   npx tsx scripts/afcat/attach-figures.ts <chapterId>            # dry run: crops + plan
 //   npx tsx scripts/afcat/attach-figures.ts <chapterId> --apply
@@ -17,8 +18,8 @@
 // nothing later would notice it.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { requireChapter, OUT, SOURCE_ROOT, DATA, sourceFileOf } from "./config";
+import { dirname, join } from "node:path";
+import { requireChapter, OUT, DATA, sourceFileOf, sourcePathOf } from "./config";
 import { buildChapter, readJson } from "./build";
 import { loadChapter, qid } from "./read";
 import type { ShufflePlan } from "../worksheets/lib";
@@ -35,20 +36,21 @@ async function main() {
 
   const dir = join(OUT, chapter.id, "figures");
   mkdirSync(dir, { recursive: true });
-  const jobs: { pdf: string; page: number; bbox: number[]; pad?: number; out: string; id: string; sourceFile: string; key: string }[] = [];
+  type Job = { out: string; id: string; sourceFile: string; key: string } & ({ pdf: string; page: number; bbox: number[]; pad?: number } | { src: string });
+  const jobs: Job[] = [];
   for (const { file, fileIndex, records } of loadChapter(chapter)) {
     for (const r of records) {
-      if (!r.figure) continue;
+      if (!r.figure && !r.image) continue;
       const id = qid(fileIndex, r.n);
       if (excluded.has(id)) {
         console.log(`  ${id}: excluded by the build, no figure attached`);
         continue;
       }
+      const where = r.figure
+        ? { pdf: sourcePathOf(file), page: r.figure.page, bbox: r.figure.bbox, pad: r.figure.pad }
+        : { src: join(dirname(sourcePathOf(file)), r.image!) };
       jobs.push({
-        pdf: join(SOURCE_ROOT, file.path),
-        page: r.figure.page,
-        bbox: r.figure.bbox,
-        pad: r.figure.pad,
+        ...where,
         out: join(dir, `${file.key}-${id}.png`),
         id,
         sourceFile: sourceFileOf(chapter, file),
@@ -57,9 +59,19 @@ async function main() {
     }
   }
   if (!jobs.length) return console.log(`${chapter.chapterName}: no figures in the transcript.`);
-  const jobsPath = join(dir, "jobs.json");
-  writeFileSync(jobsPath, JSON.stringify(jobs.map(({ pdf, page, bbox, pad, out }) => ({ pdf, page, bbox, pad, out })), null, 2));
-  console.log(execFileSync("python", [join(__dirname, "crop-figures.py"), jobsPath], { encoding: "utf8" }));
+  const crops = jobs.filter((j) => "pdf" in j);
+  const pictures = jobs.filter((j) => "src" in j);
+  if (crops.length) {
+    const jobsPath = join(dir, "jobs.json");
+    writeFileSync(jobsPath, JSON.stringify(crops.map((j) => ("pdf" in j ? { pdf: j.pdf, page: j.page, bbox: j.bbox, pad: j.pad, out: j.out } : null)), null, 2));
+    console.log(execFileSync("python", [join(__dirname, "crop-figures.py"), jobsPath], { encoding: "utf8" }));
+  }
+  if (pictures.length) {
+    const jobsPath = join(dir, "pictures.json");
+    writeFileSync(jobsPath, JSON.stringify(pictures.map((j) => ("src" in j ? { src: j.src, out: j.out } : null)), null, 2));
+    execFileSync("python", [join(__dirname, "picture-to-png.py"), jobsPath], { encoding: "utf8" });
+    console.log(`${pictures.length} picture(s) converted to PNG`);
+  }
   if (cropOnly) return console.log(`crops in ${dir}`);
 
   const client = adminClient();

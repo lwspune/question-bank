@@ -15899,5 +15899,1451 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 60
     }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage notes",
+    "slugs": [
+      "rms6-pc-of",
+      "rms6-pc-whole"
+    ],
+    "chapterName": "Percentage",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "average",
+    "chipLabel": "Average notes",
+    "slugs": [
+      "rms6-av-total"
+    ],
+    "chapterName": "Average",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "chipLabel": "Simple Interest notes",
+    "slugs": [
+      "rms6-it-interest"
+    ],
+    "chapterName": "Simple Interest",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "volume",
+    "chipLabel": "Volume notes",
+    "slugs": [
+      "rms6-vl-solids"
+    ],
+    "chapterName": "Volume",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "chipLabel": "Perimeter and Area notes",
+    "slugs": [
+      "rms6-pa-area"
+    ],
+    "chapterName": "Perimeter and Area",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "chipLabel": "Plane Figures notes",
+    "slugs": [
+      "rms6-pf-shapes"
+    ],
+    "chapterName": "Plane Figures",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "chipLabel": "Profit and Loss notes",
+    "slugs": [
+      "rms6-pl-profit"
+    ],
+    "chapterName": "Profit and Loss",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "basic-algebra",
+    "chipLabel": "Basic Algebra notes",
+    "slugs": [
+      "rms6-ba-expressions",
+      "rms6-ba-equations"
+    ],
+    "chapterName": "Basic Algebra",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "chipLabel": "HCF and LCM notes",
+    "slugs": [
+      "rms6-hl-hcf",
+      "rms6-hl-lcm",
+      "rms6-hl-product"
+    ],
+    "chapterName": "HCF and LCM",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "chipLabel": "Fractions and Decimals notes",
+    "slugs": [
+      "rms6-fd-fractions",
+      "rms6-fd-decimals"
+    ],
+    "chapterName": "Fractions and Decimals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "chipLabel": "Ratio, Proportion and Unitary Method notes",
+    "slugs": [
+      "rms6-rp-ratio",
+      "rms6-rp-unitary"
+    ],
+    "chapterName": "Ratio, Proportion and Unitary Method",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simplification",
+    "chipLabel": "Simplification notes",
+    "slugs": [
+      "rms6-si-bodmas",
+      "rms6-si-shortcuts"
+    ],
+    "chapterName": "Simplification",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "chipLabel": "Measurement and Units notes",
+    "slugs": [
+      "rms6-mu-units",
+      "rms6-mu-money",
+      "rms6-mu-time"
+    ],
+    "chapterName": "Measurement and Units",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "chipLabel": "Numbers and Number System notes",
+    "slugs": [
+      "rms6-nn-place",
+      "rms6-nn-whole",
+      "rms6-nn-primes",
+      "rms6-nn-roman"
+    ],
+    "chapterName": "Numbers and Number System",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "logical-statements",
+    "chipLabel": "Logical Statements notes",
+    "slugs": [
+      "rms6-ls-statements"
+    ],
+    "chapterName": "Logical Statements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "chipLabel": "Calendar and Clock notes",
+    "slugs": [
+      "rms6-cc-calendar",
+      "rms6-cc-clock"
+    ],
+    "chapterName": "Calendar and Clock",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "chipLabel": "Alphabet Test notes",
+    "slugs": [
+      "rms6-at-dictionary",
+      "rms6-at-letters"
+    ],
+    "chapterName": "Alphabet Test",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "direction-sense",
+    "chipLabel": "Direction Sense notes",
+    "slugs": [
+      "rms6-ds-turns",
+      "rms6-ds-position"
+    ],
+    "chapterName": "Direction Sense",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "rms6-mo-symbols",
+      "rms6-mo-puzzles",
+      "rms6-mo-reasoning"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "rms6-cl-words",
+      "rms6-cl-figures"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "rms6-br-relations",
+      "rms6-br-family"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "rms6-nv-mirror",
+      "rms6-nv-cubes",
+      "rms6-nv-patterns"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "chipLabel": "Order and Ranking notes",
+    "slugs": [
+      "rms6-or-words",
+      "rms6-or-ranking"
+    ],
+    "chapterName": "Order and Ranking",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "rms6-cd-letters",
+      "rms6-cd-numbers",
+      "rms6-cd-words"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "rms6-an-words",
+      "rms6-an-numbers",
+      "rms6-an-letters"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "rms6-se-numbers",
+      "rms6-se-letters"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "chipLabel": "The Earth and Space notes",
+    "slugs": [
+      "rms6-es-earth"
+    ],
+    "chapterName": "The Earth and Space",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "environment",
+    "chipLabel": "Environment notes",
+    "slugs": [
+      "rms6-en-parks"
+    ],
+    "chapterName": "Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "chipLabel": "Polity and Society notes",
+    "slugs": [
+      "rms6-ps-government",
+      "rms6-ps-symbols"
+    ],
+    "chapterName": "Polity and Society",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "current-affairs",
+    "chipLabel": "Current Affairs notes",
+    "slugs": [
+      "rms6-ca-sports",
+      "rms6-ca-india",
+      "rms6-ca-world"
+    ],
+    "chapterName": "Current Affairs",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "chipLabel": "History and Culture notes",
+    "slugs": [
+      "rms6-hc-history",
+      "rms6-hc-monuments",
+      "rms6-hc-culture"
+    ],
+    "chapterName": "History and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "geography",
+    "chipLabel": "Geography notes",
+    "slugs": [
+      "rms6-ge-land",
+      "rms6-ge-states",
+      "rms6-ge-world"
+    ],
+    "chapterName": "Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "science",
+    "chipLabel": "Science notes",
+    "slugs": [
+      "rms6-sn-body",
+      "rms6-sn-living",
+      "rms6-sn-matter"
+    ],
+    "chapterName": "Science",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "chipLabel": "General Awareness notes",
+    "slugs": [
+      "rms6-ga-awards",
+      "rms6-ga-sports",
+      "rms6-ga-days",
+      "rms6-ga-units"
+    ],
+    "chapterName": "General Awareness",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "rms6-sa-order"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 3
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-correction",
+    "chipLabel": "Sentence Correction notes",
+    "slugs": [
+      "rms6-sc-blanks"
+    ],
+    "chapterName": "Sentence Correction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "rms6-rc-passage"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "rms6-vo-meanings",
+      "rms6-vo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "rms6-gr-nouns",
+      "rms6-gr-verbs",
+      "rms6-gr-articles",
+      "rms6-gr-prepositions",
+      "rms6-gr-sentences"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "rms9-me-plane",
+      "rms9-me-solids"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "rms9-dh-data"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "chipLabel": "Understanding Quadrilaterals and Polygons notes",
+    "slugs": [
+      "rms9-qp-shapes"
+    ],
+    "chapterName": "Understanding Quadrilaterals and Polygons",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "rms9-ci-circle"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "chipLabel": "Squares and Square Roots notes",
+    "slugs": [
+      "rms9-sq-squares"
+    ],
+    "chapterName": "Squares and Square Roots",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "chipLabel": "Profit, Loss and Discount notes",
+    "slugs": [
+      "rms9-pl-profit"
+    ],
+    "chapterName": "Profit, Loss and Discount",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "chipLabel": "Algebraic Expressions and Identities notes",
+    "slugs": [
+      "rms9-ae-expressions"
+    ],
+    "chapterName": "Algebraic Expressions and Identities",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rms9-tr-triangle"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "chipLabel": "Unitary Method and Direct and Inverse Proportion notes",
+    "slugs": [
+      "rms9-um-proportion"
+    ],
+    "chapterName": "Unitary Method and Direct and Inverse Proportion",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "rms9-ns-numbers"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "chipLabel": "Factorisation notes",
+    "slugs": [
+      "rms9-fa-factors"
+    ],
+    "chapterName": "Factorisation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "chipLabel": "Rational Numbers notes",
+    "slugs": [
+      "rms9-rn-rational"
+    ],
+    "chapterName": "Rational Numbers",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "chipLabel": "Introduction to Graphs notes",
+    "slugs": [
+      "rms9-ig-graphs"
+    ],
+    "chapterName": "Introduction to Graphs",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "rms9-pr-chance"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "chipLabel": "Materials: Metals and Non-Metals notes",
+    "slugs": [
+      "rms9-mn-metals"
+    ],
+    "chapterName": "Materials: Metals and Non-Metals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "chipLabel": "Microorganisms notes",
+    "slugs": [
+      "rms9-mi-microbes"
+    ],
+    "chapterName": "Microorganisms",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "chipLabel": "Reaching the Age of Adolescence notes",
+    "slugs": [
+      "rms9-ad-puberty"
+    ],
+    "chapterName": "Reaching the Age of Adolescence",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "chipLabel": "Cell: Structure and Functions notes",
+    "slugs": [
+      "rms9-ce-cell"
+    ],
+    "chapterName": "Cell: Structure and Functions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "chipLabel": "Crop Production and Management notes",
+    "slugs": [
+      "rms9-cp-farming"
+    ],
+    "chapterName": "Crop Production and Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "light",
+    "chipLabel": "Light notes",
+    "slugs": [
+      "rms9-li-light"
+    ],
+    "chapterName": "Light",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "sound",
+    "chipLabel": "Sound notes",
+    "slugs": [
+      "rms9-so-sound"
+    ],
+    "chapterName": "Sound",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "chipLabel": "Force and Pressure notes",
+    "slugs": [
+      "rms9-fp-force"
+    ],
+    "chapterName": "Force and Pressure",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "chipLabel": "Conservation of Plants and Animals notes",
+    "slugs": [
+      "rms9-co-wildlife"
+    ],
+    "chapterName": "Conservation of Plants and Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "chipLabel": "Reproduction in Animals notes",
+    "slugs": [
+      "rms9-ra-reproduction"
+    ],
+    "chapterName": "Reproduction in Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "chipLabel": "Coal and Petroleum notes",
+    "slugs": [
+      "rms9-pe-fuels"
+    ],
+    "chapterName": "Coal and Petroleum",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "chipLabel": "Combustion and Flame notes",
+    "slugs": [
+      "rms9-cf-combustion"
+    ],
+    "chapterName": "Combustion and Flame",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "chipLabel": "Electricity and Magnetism notes",
+    "slugs": [
+      "rms9-em-current"
+    ],
+    "chapterName": "Electricity and Magnetism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "motion-and-measurement",
+    "chipLabel": "Motion and Measurement notes",
+    "slugs": [
+      "rms9-mm-motion"
+    ],
+    "chapterName": "Motion and Measurement",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "synthetic-fibres-and-plastics",
+    "chipLabel": "Synthetic Fibres and Plastics notes",
+    "slugs": [
+      "rms9-sy-plastics"
+    ],
+    "chapterName": "Synthetic Fibres and Plastics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "chipLabel": "Nutrition, Respiration and the Human Body notes",
+    "slugs": [
+      "rms9-nu-body"
+    ],
+    "chapterName": "Nutrition, Respiration and the Human Body",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "chipLabel": "The Constitution and Government notes",
+    "slugs": [
+      "rms9-cg-rights",
+      "rms9-cg-government"
+    ],
+    "chapterName": "The Constitution and Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "rms9-rd-land",
+      "rms9-rd-industry"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "chipLabel": "Social Reform and the National Movement notes",
+    "slugs": [
+      "rms9-nm-freedom"
+    ],
+    "chapterName": "Social Reform and the National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "chipLabel": "Modern India: Colonial Rule notes",
+    "slugs": [
+      "rms9-mc-company"
+    ],
+    "chapterName": "Modern India: Colonial Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "chipLabel": "Geography of India and the World notes",
+    "slugs": [
+      "rms9-gw-places"
+    ],
+    "chapterName": "Geography of India and the World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "rms-cet-9-social-science",
+    "subjectDisplay": "RMS Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "chipLabel": "Society and Social Justice notes",
+    "slugs": [
+      "rms9-sj-justice"
+    ],
+    "chapterName": "Society and Social Justice",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "rms9-vo-words",
+      "rms9-vo-oneword",
+      "rms9-vo-idioms"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "rms9-gr-speech",
+      "rms9-gr-usage"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "rms9-rc-reading"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "chipLabel": "Sentence Correction notes",
+    "slugs": [
+      "rms9-sc-sentences"
+    ],
+    "chapterName": "Sentence Correction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "rms9-sa-arrange"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Hindi",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "rms9-hg-shabd",
+      "rms9-hg-vikari",
+      "rms9-hg-vakya"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Hindi",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "rms9-hv-shabdkosh"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

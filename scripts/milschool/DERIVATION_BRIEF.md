@@ -22,7 +22,7 @@ it. If you notice one, say so in your report and carry on blind.
 Your packet (in `out\derive\`) holds, per item: `number`, `stem`, four `options`,
 the shared `context` (a passage or table) where a set has one, and `figureImage`
 (a cropped picture) where the item needs a figure. **Open every `figureImage` and
-solve from it** (crops live under `C:\Vilas\LWS_Pune\Sainik_Schools\figures\`;
+solve from it** (crops live under `C:\Vilas\PYQVault\Sainik_Schools\figures\`;
 those image files are the ONLY thing you may open under `C:\Vilas\LWS_Pune`, where
 the withheld key and the original pages also live). Option text "Figure (1)" ...
 "Figure (4)" means the answer figures in that image, which are options A ... D.

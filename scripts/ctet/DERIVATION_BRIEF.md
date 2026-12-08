@@ -11,7 +11,7 @@ Paths below are under `C:\Users\vilas\Downloads\qb-ctet\scripts\ctet\`.
 CBSE publishes a final key for these papers and it is **deliberately withheld
 from you**. Your working is what gets stored as each question's solution; the
 key, later, supplies only the letter. You may SEE files named `*.key.json`,
-`*.draft.json` or `*.answers.json`, or folders under `C:\Vilas\LWS_Pune\CTET`.
+`*.draft.json` or `*.answers.json`, or folders under `C:\Vilas\PYQVault\CTET`.
 Do not open them. If you notice one, say so in your report and carry on blind.
 
 ## Your packet

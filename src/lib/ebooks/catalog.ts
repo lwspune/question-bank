@@ -22,6 +22,8 @@ import { formulaPageCounts } from "@/lib/formula/chapterPages";
 import {
   CHAPTERWISE_EBOOKS,
   HOMI_BHABHA_9_ORDER,
+  RMS_CET_ORDER,
+  RMS_CET_SUBJECTS,
   PAPERS_EBOOKS,
   REPEATS_EBOOKS,
   TEXTBOOK_EBOOKS,
@@ -90,6 +92,17 @@ const CET_SUBJECTS = [
   { route: "mht-cet-chemistry", title: "MHT-CET Chemistry", sample: "chemical-kinetics" },
 ] as const;
 
+/** An RMS CET bank subject's notes route, after its exam's slug (rms-cet-6-gk). */
+const RMS_NOTES_ROUTE: Record<string, string> = {
+  English: "english",
+  "General Knowledge": "gk",
+  Intelligence: "intelligence",
+  Mathematics: "maths",
+  Hindi: "hindi",
+  "Social Science": "social-science",
+  Science: "science",
+};
+
 export const EBOOKS: readonly EbookDefinition[] = [
   ...CET_SUBJECTS.flatMap((s): NotesEbook[] => [
     {
@@ -122,6 +135,16 @@ export const EBOOKS: readonly EbookDefinition[] = [
       order: HOMI_BHABHA_9_ORDER[label],
     })),
   },
+  // RMS CET Class 6 and 9 (2026-12-08): each class's notes subjects in the paper's order.
+  ...(["rms-cet-6", "rms-cet-9"] as const).map((exam) => ({
+    kind: "notes" as const,
+    slug: `${exam}-notes`,
+    title: `${exam === "rms-cet-6" ? "RMS CET Class 6" : "RMS CET Class 9"} All Subjects`,
+    subtitle: "Every chapter taught from the start, subject by subject: the idea, the definition, a worked example and the traps.",
+    sampleChapter: exam === "rms-cet-6" ? "fractions-and-decimals" : "mensuration",
+    cover: { over: exam === "rms-cet-6" ? "RMS CET Class 6" : "RMS CET Class 9", main: "All Subjects" },
+    parts: RMS_CET_SUBJECTS[exam].map((label) => ({ route: `${exam}-${RMS_NOTES_ROUTE[label]}`, label, order: RMS_CET_ORDER[exam][label] })),
+  })),
   {
     kind: "pyq",
     slug: "mht-cet-maths-pyq",

@@ -40,9 +40,9 @@ export const SSP_SOURCE_PDF = "C:/Users/vilas/Downloads/MPSC Rajyaseva PYQ by AC
 export const SSP_KEY_DIR = "C:/Users/vilas/Downloads/mpsc-ssp-final-keys";
 /**
  * CSAT Paper II: each year's booklet and final key are their own PDFs from
- * mpscmaterial.com (paper-<year>.pdf, key-<year>.pdf). The file named
- * paper-2017.pdf is really the 2018 booklet (cover: G11, 8 April 2018) and no
- * 2017 booklet was on the listing, so 2017 has a key but no paper.
+ * mpscmaterial.com (paper-<year>.pdf, key-<year>.pdf). The 2017 booklet (X08,
+ * 2 Apr 2017) came on 2026-12-08 (SSP_2017_P2.pdf); until then the 2018 booklet
+ * had sat in paper-2017.pdf, and it is now paper-2018.pdf.
  */
 export const SSP_CSAT_DIR = "C:/Users/vilas/Downloads/mpsc-ssp-csat";
 /**
@@ -62,6 +62,60 @@ export const SSP_2023_DIR = "C:/Users/vilas/Downloads/mpsc-ssp-2023-2025";
  * file links only work through its own pages; see README "Sources".
  */
 export const MPSC_2026_DIR = "C:/Users/vilas/Downloads/mpsc-2026";
+
+/**
+ * Group B & C prelims 2015-2017 (2026-12-07): MPSC's booklets and revised keys as
+ * posted on mpscmaterial.com, `paper-<post>-<year>.pdf` / `key-<post>-<year>.pdf`.
+ * The booklets are scans with the site's address in the bottom margin, outside
+ * every question: never crop it into a figure.
+ */
+export const MPSC_2015_DIR = "C:/Users/vilas/Downloads/mpsc-2015-2017";
+
+/**
+ * The fixed chapter list for Group B & C papers added from 2026-12-07 (merge
+ * refuses anything else). The first fourteen papers were transcribed with no list,
+ * and the live bank picked up near-duplicates ("Local Self Government" beside
+ * "Local Self-Government", "Maharashtra Economy" beside "Economy of Maharashtra",
+ * "Awards and Honours" beside "Books, Awards and Persons"); this list keeps the
+ * main live name of each and adds only what an older paper may need.
+ */
+export const GBC_CHAPTERS: Record<string, readonly string[]> = {
+  History: [
+    "Ancient India", "Medieval India", "Modern India: British Rule", "Socio-Religious Reform Movements",
+    "Indian National Movement", "History of Maharashtra", "Post-Independence India", "Art and Culture", "World History",
+  ],
+  Geography: ["Physical Geography", "Geography of India", "Geography of Maharashtra", "World Geography", "Human Geography"],
+  Polity: ["Indian Constitution", "Local Self-Government", "Centre-State Relations", "Maharashtra Administration", "Political Theory"],
+  Economics: ["Indian Economy", "Economy of Maharashtra", "Government Schemes and Programmes", "Commerce and Accounts"],
+  "General Science": ["Physics", "Chemistry", "Biology", "Health and Diseases", "Environment"],
+  "Current Affairs": [
+    "National Affairs", "International Affairs", "Maharashtra Affairs", "Books, Awards and Persons", "Sports",
+    "Science, Technology and Space", "Defence and Security", "Economy in News", "Important Days", "Environment in News",
+  ],
+  "Reasoning and Aptitude": [
+    "Logical Reasoning", "Arithmetic", "Quantitative Aptitude", "Data Interpretation", "Non-Verbal Reasoning", "Verbal Reasoning",
+  ],
+};
+
+/** The 2017 Group C booklets: GS and aptitude plus a Marathi and an English section (the Mains lists). */
+export const GBC_C_2017_CHAPTERS: Record<string, readonly string[]> = {
+  ...GBC_CHAPTERS,
+  Marathi: MAINS_CHAPTERS.Marathi as readonly string[],
+  English: MAINS_CHAPTERS.English as readonly string[],
+};
+
+/**
+ * The single-stage Group C papers of 2015-2016 (200 questions, 2 hours): the 2017
+ * list, and for the Tax Assistant papers their Book-keeping and Accountancy section.
+ */
+export const GBC_C_200_CHAPTERS: Record<string, readonly string[]> = {
+  ...GBC_C_2017_CHAPTERS,
+  "Book-keeping and Accountancy": [
+    "Basics of Accounting", "Journal and Ledger", "Subsidiary Books and Cash Book", "Bank Reconciliation",
+    "Trial Balance and Errors", "Final Accounts", "Depreciation", "Bills of Exchange", "Partnership Accounts",
+    "Company Accounts", "Accounts of Non-Profit Organisations", "Single Entry and Other Topics",
+  ],
+};
 const FINAL_KEY_2025: Record<string, string> = {
   gs: `${MPSC_2026_DIR}/key-gs-2025-final.pdf`,
   csat: `${MPSC_2026_DIR}/key-csat-2025-final.pdf`,
@@ -171,6 +225,61 @@ const paper = (
   ...extra,
 });
 
+/**
+ * The 2015-2017 papers' doubtful keys and defective questions (owner, 2026-12-07:
+ * notice + grace, MPSC's key kept, as for Forest and Agriculture on 2026-11-02).
+ */
+const MPSC_2015_NOTICES: Record<string, Record<number, { en: string; mr: string }>> = {
+  "2015-aso": {
+    62: notice(
+      "As printed the question says rural and urban families, but the Employment Guarantee Act 2005 (MGNREGA) guarantees work to rural households only. MPSC's key gives option B, the Act read as if the question said rural.",
+      "प्रश्नात ग्रामीण व शहरी कुटुंबे असे छापले आहे, परंतु रोजगार हमी कायदा 2005 (मनरेगा) फक्त ग्रामीण कुटुंबांनाच रोजगाराची हमी देतो. आयोगाच्या उत्तरतालिकेत पर्याय B, हा कायदा, दिला आहे; प्रश्न ग्रामीण कुटुंबांविषयी आहे असे समजून."
+    ),
+    72: notice(
+      "MPSC's key gives option B, that the series combination consumes more power. Across the same voltage V, two equal resistances R in series draw V²/2R and in parallel 2V²/R, so the series combination consumes less power, option C.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, सरळ जोडणीत जास्त पॉवर खर्च होईल, बरोबर दिला आहे. समान V विद्युत दाबाला दोन समान रोधक R सरळ जोडणीत V²/2R तर समांतर जोडणीत 2V²/R पॉवर खर्च करतात, म्हणून सरळ जोडणीत कमी पॉवर खर्च होते, म्हणजे पर्याय C."
+    ),
+  },
+  "2016-sti": {
+    90: notice(
+      "The examples contradict each other: in 'birdhouse' the two codes come in reverse order, while 'bluebird' and 'bluebell' keep the order of the words. MPSC's key, option B, follows the order of 'bluebird' and 'bluebell'; the order of 'birdhouse' gives option A.",
+      "दिलेली उदाहरणे परस्परविरोधी आहेत: 'birdhouse' मध्ये दोन सांकेतिक भाग उलट क्रमाने येतात, तर 'bluebird' व 'bluebell' मध्ये शब्दांच्या क्रमानेच येतात. आयोगाचे उत्तर, पर्याय B, 'bluebird' व 'bluebell' चा क्रम पाळते; 'birdhouse' चा क्रम पर्याय A देतो."
+    ),
+    96: notice(
+      "MPSC's key gives option 2. The folded quarter shows a tall, narrow rectangle against the centre fold; folding never turns a shape through 90 degrees, so the horizontal bars of option 2 cannot give it. Option 4 folds onto the quarter shown exactly.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 2 बरोबर दिला आहे. घडी घातलेल्या भागात मधल्या घडीला लागून उभा, अरुंद आयत दिसतो; घडी घातल्याने आकृती 90 अंशांनी फिरत नाही, म्हणून पर्याय 2 मधील आडव्या पट्ट्यांपासून तो मिळत नाही. पर्याय 4 ची घडी घातल्यास दाखवलेली आकृती तंतोतंत मिळते."
+    ),
+  },
+  "2015-c-clerk": {
+    128: notice(
+      "No option is correct. A watch that gains 15 seconds an hour shows 104 hours from Tuesday 10:00 am to Saturday 6:00 pm while only 104 × 240/241 ≈ 103.57 hours pass, so it is about 26 minutes fast and the true time is about 5:34 pm. MPSC's key, option 3 (6:26 pm), adds the 26 minutes instead of taking them away.",
+      "एकही पर्याय बरोबर नाही. तासाला 15 सेकंद पुढे पळणारे घड्याळ मंगळवारी सकाळी 10·00 ते शनिवारी संध्याकाळी 6·00 असे 104 तास दाखवते, तेव्हा प्रत्यक्षात फक्त 104 × 240/241 ≈ 103.57 तास झालेले असतात; म्हणजे घड्याळ सुमारे 26 मिनिटे पुढे आहे आणि प्रत्यक्ष वेळ सुमारे संध्याकाळी 5·34 आहे. आयोगाच्या उत्तरतालिकेतील पर्याय 3 (6·26 pm) ही 26 मिनिटे वजा करण्याऐवजी मिळवते."
+    ),
+    165: notice(
+      "No option is correct. If each student got as many notebooks as 20% of the students present, then n × n/5 = 125, so n = 25 students and each got 5 notebooks. MPSC's key, option 2 (25), is the number of students, not the notebooks each one got.",
+      "एकही पर्याय बरोबर नाही. प्रत्येकाला उपस्थित विद्यार्थी संख्येच्या 20% एवढ्या वह्या मिळाल्या, तर n × n/5 = 125, म्हणून n = 25 विद्यार्थी आणि प्रत्येकाला 5 वह्या मिळाल्या. आयोगाच्या उत्तरतालिकेतील पर्याय 2 (25) ही विद्यार्थ्यांची संख्या आहे, प्रत्येकाला मिळालेल्या वह्यांची नाही."
+    ),
+  },
+  "2015-c-ta": {
+    50: notice(
+      "MPSC's key gives option 3, but as printed it asks the listener to use their own bike, so it is not a request to borrow it. Option 1, 'I shall be grateful if you allow me to use your bike for five minutes', is the polite request.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 3 बरोबर दिला आहे, परंतु छापल्याप्रमाणे तो ऐकणाऱ्यालाच स्वतःची दुचाकी वापरायला सांगतो, म्हणून ती दुचाकी मागण्याची विनंती नाही. पर्याय 1, 'I shall be grateful if you allow me to use your bike for five minutes', ही नम्र विनंती आहे."
+    ),
+  },
+  "2017-c-clerk": {
+    32: notice(
+      "MPSC's key gives option 3 (a-ii, b-iv, c-iii, d-i). 'Give off' means emit and 'give out' means distribute, so the matching is a-ii, b-iv, c-i, d-iii, option 2.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 3 (a-ii, b-iv, c-iii, d-i) बरोबर दिला आहे. 'Give off' म्हणजे emit (बाहेर सोडणे) आणि 'give out' म्हणजे distribute (वाटणे), म्हणून योग्य जोड्या a-ii, b-iv, c-i, d-iii, म्हणजे पर्याय 2."
+    ),
+  },
+  "2017-c-ta": {
+    40: notice(
+      "MPSC's key gives option 2, 'Solution'. Turbid means cloudy or thick with sediment; 'Solution' is not a synonym, and the nearest option is 'Thick', option 3.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय 2, 'Solution', बरोबर दिला आहे. Turbid म्हणजे गढूळ, घट्ट; 'Solution' हा समानार्थी शब्द नाही, आणि सर्वात जवळचा पर्याय 'Thick', म्हणजे पर्याय 3."
+    ),
+  },
+};
+
 export const PAPERS: Paper[] = [
   paper("2017-b", "B", 2017, "2017-07-16", "NO9", [1, 32], [33, 34], "Group B · 16 Jul 2017"),
   paper("2018-b", "B", 2018, "2018-05-13", "H11", [35, 82], [83, 84], "Group B · 13 May 2018"),
@@ -198,6 +307,46 @@ export const PAPERS: Paper[] = [
       sourcePdf: `${MPSC_2026_DIR}/paper-${file}.pdf`,
       keyPdf: `${MPSC_2026_DIR}/key-${file}.pdf`,
       bookletSet: "A",
+    })
+  ),
+  // From mpscmaterial.com (2026-12-07): the post-wise prelims before the combined
+  // exam, and the 2017 Group C papers that sat apart from 2017-c. Each booklet and
+  // MPSC's revised (final) key its own file in MPSC_2015_DIR, all Set A, +1/-1/4.
+  ...([
+    ["2015-aso", "B", 2015, "2015-07-05", "B06", "aso-2015", 44, "Group B (Assistant) · 5 Jul 2015"],
+    ["2015-sti", "B", 2015, "2016-06-19", "T07", "sti-2015", 48, "Group B (STI) · 19 Jun 2016"],
+    ["2016-aso", "B", 2016, "2016-07-31", "V07", "aso-2016", 48, "Group B (ASO) · 31 Jul 2016"],
+    ["2016-sti", "B", 2016, "2017-01-29", "U08", "sti-2016", 48, "Group B (STI) · 29 Jan 2017"],
+    ["2016-psi", "B", 2016, "2017-03-12", "V08", "psi-2016", 44, "Group B (PSI) · 12 Mar 2017"],
+    ["2017-c-clerk", "C", 2017, "2017-06-11", "G09", "clerk-2017", 16, "Group C (Clerk-Typist) · 11 Jun 2017"],
+    ["2017-c-ta", "C", 2017, "2017-08-20", "U09", "ta-2017", 16, "Group C (Tax Assistant) · 20 Aug 2017"],
+  ] as const).map(([id, group, year, date, code, file, pages, label]) =>
+    paper(id, group, year, date, code, [1, pages], [1, 2], label, {
+      sourcePdf: `${MPSC_2015_DIR}/paper-${file}.pdf`,
+      keyPdf: `${MPSC_2015_DIR}/key-${file}.pdf`,
+      bookletSet: "A",
+      // The 2017 Group C booklets add a Marathi section (Marathi only) and an
+      // English section (English only) to GS and aptitude printed in Marathi only.
+      chapters: group === "C" ? GBC_C_2017_CHAPTERS : GBC_CHAPTERS,
+      ...(MPSC_2015_NOTICES[id] ? { notices: MPSC_2015_NOTICES[id] } : {}),
+    })
+  ),
+  // The single-stage Group C papers (2026-12-08): 200 questions, 400 marks, 2 hours,
+  // -1/4 of a question's marks per wrong answer (cover clause 7), each with MPSC's
+  // revised key (4 pages). Clerk-Typist prints GS in Marathi only; the Tax Assistant
+  // papers print GS in both languages and add Book-keeping and Accountancy.
+  ...([
+    ["2015-c-clerk", 2015, "2015-10-11", "R06", "clerk-2015", 44, "Group C (Clerk-Typist) · 11 Oct 2015"],
+    ["2015-c-ta", 2015, "2015-06-07", "Z05", "ta-2015", 72, "Group C (Tax Assistant) · 7 Jun 2015"],
+    ["2016-c-ta", 2016, "2016-08-28", "A08", "ta-2016", 64, "Group C (Tax Assistant) · 28 Aug 2016"],
+  ] as const).map(([id, year, date, code, file, pages, label]) =>
+    paper(id, "C", year, date, code, [1, pages], [1, 4], label, {
+      sourcePdf: `${MPSC_2015_DIR}/paper-${file}.pdf`,
+      keyPdf: `${MPSC_2015_DIR}/key-${file}.pdf`,
+      bookletSet: "A",
+      questions: 200,
+      chapters: GBC_C_200_CHAPTERS,
+      ...(MPSC_2015_NOTICES[id] ? { notices: MPSC_2015_NOTICES[id] } : {}),
     })
   ),
 ];
@@ -357,7 +506,8 @@ export const SSP_CSAT_PAPERS: Paper[] = [
   csat(2021, "2022-01-23", "P14", 56, "23 Jan 2022"),
   csat(2020, "2021-03-21", "Z13", 64, "21 Mar 2021"),
   csat(2019, "2019-02-17", "U12", 56, "17 Feb 2019"),
-  csat(2018, "2018-04-08", "G11", 56, "8 Apr 2018", 2017),
+  csat(2018, "2018-04-08", "G11", 56, "8 Apr 2018"),
+  csat(2017, "2017-04-02", "X08", 64, "2 Apr 2017"),
   csat(2016, "2016-04-10", "O07", 56, "10 Apr 2016"),
   { ...csat(2015, "2015-04-05", "W05", 56, "5 Apr 2015"), noPenalty: [46, 47, 48, 49, 50, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80] },
   csat(2014, "2014-02-02", "H03", 48, "2 Feb 2014"),
@@ -394,7 +544,7 @@ export const SSP_CSAT_PAPERS: Paper[] = [
  * The language sections reuse the Mains chapter lists, so an MPSC grammar
  * question lands on one taxonomy whichever paper it came from.
  */
-export const MERGED_MAINS_PDF = "C:/Vilas/LWS_Pune/MPSC/All PYQ mar eng (1).pdf";
+export const MERGED_MAINS_PDF = "C:/Vilas/PYQVault/MPSC/All PYQ mar eng (1).pdf";
 
 const languageChapters = {
   Marathi: MAINS_CHAPTERS.Marathi as readonly string[],
