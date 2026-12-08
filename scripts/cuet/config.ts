@@ -73,6 +73,7 @@ const OMR: Record<string, OmrBooklet> = {
   "2024-english": { code: "101", medium: "English", booklet: "A", page: 28 },
   "2024-accountancy": { code: "301", medium: "Assamese", booklet: "A" },
   "2024-economics": { code: "309", medium: "Tamil", booklet: "A" },
+  "2024-business-studies": { code: "305", medium: "Bengali", booklet: "A" },
 };
 export const omrOf = (p: Paper): OmrBooklet | undefined => OMR[p.id];
 export const OMR_KEY_2024 = "CUET_UG_2024_final_key_offline.tsv";
