@@ -117,6 +117,7 @@ const BUSINESS_STUDIES: Chapter[] = [
   { name: "Financial Markets", subtopics: ["Money Market","Capital Market","Stock Exchange","SEBI"] },
   { name: "Marketing Management", subtopics: ["Marketing Concepts and Functions","Marketing Mix","Product, Branding and Packaging","Pricing","Physical Distribution","Promotion"] },
   { name: "Consumer Protection", subtopics: ["Consumer Rights and Responsibilities","Consumer Protection Act and Redressal","Role of Consumer Organisations"] },
+  { name: "Entrepreneurship Development", subtopics: ["Concept and Characteristics","Entrepreneurship Development Process"] },
 ];
 
 const ECONOMICS: Chapter[] = [
