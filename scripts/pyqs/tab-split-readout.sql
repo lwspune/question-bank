@@ -34,7 +34,7 @@
 --    PYQs pages, per student.
 
 with params as (
-  select timestamptz '2026-12-08 15:00+05:30' as live_at, 28 as days
+  select timestamptz '2026-12-08 16:00+05:30' as live_at, 28 as days
 ),
 win as (
   select live_at as from_at, least(now(), live_at + make_interval(days => days)) as to_at,
