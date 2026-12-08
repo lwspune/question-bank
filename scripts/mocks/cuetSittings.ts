@@ -39,6 +39,7 @@ export const CUET_MOCK_PAPERS: readonly string[] = [
   "2024-chemistry",
   "2024-mathematics",
   "2024-biology",
+  "2024-english",
   "2023-physics",
   "2023-chemistry",
   "2023-mathematics",
