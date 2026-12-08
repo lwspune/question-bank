@@ -14,6 +14,11 @@
  * students: for every exam they have answered in, with All and with that exam
  * in focus, each row's three counts must add up to its total.
  *
+ * The Map's own subject view (2026-12-08, lib/me/mapNav + subjectSyllabus +
+ * rankNotStarted) runs over every subject of each student's exams, answered or
+ * not: the subject must open as itself (Home's subject rows link to it), and
+ * the "Not started" list must hold exactly the line's not-started count.
+ *
  * Two groups (2026-11-06, migration 0221): the heaviest mock-takers, and the
  * busiest students who have ONLY practised, the ones the map was empty for.
  *
@@ -35,7 +40,9 @@ import { latestEvidenceExam, withPractice } from "@/lib/performance/practice";
 import { buildLaneNav } from "@/lib/performance/laneNav";
 import { buildMasteryMap, BAND_ORDER } from "@/lib/performance/masteryMap";
 import { readChapterLandingsUncached } from "@/lib/questions/landing";
-import { buildSyllabusBars } from "@/lib/me/syllabus";
+import { buildSyllabusBars, subjectSyllabus } from "@/lib/me/syllabus";
+import { buildMapNav } from "@/lib/me/mapNav";
+import { rankNotStarted, type ChapterWeight } from "@/lib/me/startNext";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 
 type IndexRow = Awaited<ReturnType<typeof readChapterLandingsUncached>>[number];
@@ -78,6 +85,61 @@ function checkSyllabus(lanes: Parameters<typeof buildSyllabusBars>[0]["lanes"], 
   }
 }
 
+/** The page's loadChapterWeights, uncached (lib/me/startNextServer is
+ *  server-only, which tsx cannot load). */
+const weightsByExam = new Map<string, ChapterWeight[]>();
+async function weightsFor(examId: string): Promise<ChapterWeight[]> {
+  if (!weightsByExam.has(examId)) {
+    const { data, error } = await createSupabaseAdminClient().rpc("get_chapter_paper_weights", { p_exam_id: examId });
+    if (error) throw new Error(`chapter weights: ${error.message}`);
+    type Row = { chapter_id: string; chapter: string; subject: string; exam: string; paper_code: string; papers: number; q_per_paper: number | string; marks_per_paper: number | string; paper_marks: number | string };
+    weightsByExam.set(
+      examId,
+      ((data ?? []) as Row[]).map((r) => ({
+        chapterId: r.chapter_id, chapter: r.chapter, subject: r.subject, exam: r.exam, paperCode: r.paper_code,
+        papers: Number(r.papers), qPerPaper: Number(r.q_per_paper), marksPerPaper: Number(r.marks_per_paper), paperMarks: Number(r.paper_marks),
+      }))
+    );
+  }
+  return weightsByExam.get(examId)!;
+}
+
+async function checkMapSubjects(
+  perf: { lanes: Parameters<typeof buildMapNav>[0]["lanes"] },
+  latest: string | null,
+  index: IndexRow[],
+  fail: (m: string) => void
+) {
+  const laneExams = new Set(perf.lanes.map((l) => l.exam));
+  const mine = index.filter((c) => laneExams.has(c.examName));
+  for (const exam of laneExams) {
+    const first = buildMapNav({ lanes: perf.lanes, latestExam: latest, want: { exam }, index: mine });
+    const parts: string[] = [];
+    for (const s of first.subjects) {
+      const nav = buildMapNav({ lanes: perf.lanes, latestExam: latest, want: { exam, subject: s.subject }, index: mine });
+      if (nav.selectedExam !== exam || nav.selected?.subject !== s.subject) {
+        fail(`map ${exam}/${s.subject} opened ${nav.selectedExam}/${nav.selected?.subject}`);
+        continue;
+      }
+      const line = subjectSyllabus({ lanes: perf.lanes, chapters: mine, exam, subject: s.subject });
+      if (!line) {
+        if (!s.lane) fail(`map ${exam}/${s.subject}: an index-only subject with no line`);
+        continue;
+      }
+      const examId = mine.find((c) => c.examName === exam)?.examId;
+      const list = rankNotStarted(
+        line.notStartedChapters,
+        examId ? (await weightsFor(examId)).filter((w) => w.subject === s.subject) : []
+      );
+      if (list.length !== line.notStarted) fail(`map ${exam}/${s.subject}: list ${list.length} != line ${line.notStarted}`);
+      if (line.mastered + line.practising + line.notStarted !== line.total) fail(`map ${exam}/${s.subject}: line does not add up`);
+      parts.push(`${s.subject}${s.lane ? "" : "*"} ${line.mastered}/${line.practising}/${line.notStarted}` +
+        (list[0] ? ` (first: ${list[0].chapter}${list[0].weight ? "" : ", unweighted"})` : ""));
+    }
+    console.log(`     map ${exam}: ${parts.join(" · ")}`);
+  }
+}
+
 async function check(db: SupabaseClient, userId: string, label: string, index: IndexRow[]) {
   const now = new Date();
   const [payload, practice] = await Promise.all([
@@ -108,6 +170,7 @@ async function check(db: SupabaseClient, userId: string, label: string, index: I
     process.exitCode = 1;
   };
   checkSyllabus(perf.lanes, index, fail);
+  await checkMapSubjects(perf, latestEvidenceExam(perf, practice), index, fail);
   if (map.tiles.some((t) => t.dots.length === 0)) fail("a tile with no dots");
   if (sum !== dots || sum !== map.subtopics) fail(`totals ${sum} != dots ${dots} != subtopics ${map.subtopics}`);
   for (const lane of perf.lanes) {

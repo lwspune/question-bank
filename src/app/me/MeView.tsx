@@ -179,7 +179,7 @@ export default function MeView({
       <StartNext chapters={data.startNext ?? []} from={staff ? undefined : "home"} />
 
       {/* Home keeps things to DO (2026-11-08): the number tiles and Recent
-          mocks moved to the Progress tab (OutcomeTiles, Papers you sat). */}
+          mocks moved to the Progress tab (Papers you sat). */}
       {continueItems.length > 0 ? (
         <ContinueCard items={continueItems} notesHref={data.notesHref} />
       ) : (

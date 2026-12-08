@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import PerformanceBody from "@/components/performance/PerformanceBody";
 import { getSessionUser } from "@/lib/auth";
-import { getOwnPerformance, getOwnPracticeEvidence } from "@/lib/performance/service";
+import { getOwnPerformance } from "@/lib/performance/service";
 import { getTaxonomyLinks } from "@/lib/performance/taxonomy";
 import { EMPTY_TAXONOMY_LINKS, type TaxonomyLinks } from "@/lib/performance/links";
 import { buildPerformance } from "@/lib/performance/compute";
@@ -13,6 +13,7 @@ import { buildLaneNav } from "@/lib/performance/laneNav";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getPremiumLimits, premiumPassCta } from "@/lib/billing/premiumLimits";
 import { projectionAccess } from "@/lib/performance/projectionAccess";
+import { projectionReady } from "@/lib/performance/projectionView";
 import ProjectionGate from "@/components/performance/ProjectionGate";
 import { logActivityOnce } from "@/lib/activity/service";
 import { surfaceViewedEvent } from "@/lib/activity/views";
@@ -30,13 +31,9 @@ import { loadMeHeader } from "@/lib/me/header";
 import { performanceFocus } from "@/lib/me/focus";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
 import { mockCatalogueHref } from "@/lib/exam/examLinks";
-import OutcomeTiles from "@/components/me/OutcomeTiles";
 import RecentPapers from "@/components/me/RecentPapers";
 import AttemptsTrend from "@/app/mock/attempts/AttemptsTrend";
 import { laneTrendKey, subjectKey, subjectLabel, trendFor } from "@/lib/mocks/attemptHistory";
-import { withPractice } from "@/lib/performance/practice";
-import { masteryTile } from "@/lib/performance/masteryMap";
-import { forSite } from "@/lib/sites/siteScope";
 import { getUserAttempts } from "@/lib/mocks/query";
 import { summarizeUserMocks } from "@/lib/mocks/perf";
 import AnswerOrSkipCard from "@/components/performance/AnswerOrSkipCard";
@@ -71,7 +68,7 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
   const db = createSupabaseServerClient();
   // ROUND 1: every read that needs nothing from another, at once (2026-11-08:
   // the page ran them one after another, six database round trips).
-  const [payload, header, , limits, ownSheets, practice, attempts] = await Promise.all([
+  const [payload, header, , limits, ownSheets, attempts] = await Promise.all([
     getOwnPerformance(),
     // The header (greeting, exams, focus).
     getExamIdMap().then((ids) => loadMeHeader(db, user, ids, { now })),
@@ -82,9 +79,6 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
     // Board papers written on paper and checked by hand (migration 0153). Read
     // with the student's own session: the tables only return their own sheets.
     listOwnSubmissions(db),
-    // The practice answers the map counts, for the "subtopics mastered" tile
-    // (2026-11-08). Its own read fails to nothing rather than to a wrong 0.
-    getOwnPracticeEvidence(),
     // "Papers you sat" (moved from Home, 2026-11-08). A failed read shows none.
     getUserAttempts(db, user.id).catch((e: unknown) => {
       console.error("performance attempts read failed", e instanceof Error ? e.message : e);
@@ -94,9 +88,6 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
   if (!payload) redirect("/login?next=/performance");
 
   const built = buildPerformance(payload, now);
-  // The map's green dots across every exam on this site (www; intl has no
-  // /performance), from the same evidence the map draws.
-  const mastery = masteryTile(forSite(withPractice(payload, built, practice, now).lanes, (l) => l.exam, false));
   // The papers list follows the exam focus, as Home's did.
   const focusSlug = header.focus.selected;
   const shownAttempts = focusSlug ? attempts.filter((a) => a.examSlug === focusSlug) : attempts;
@@ -127,9 +118,13 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
     subject: searchParams.subject,
   });
   const focusExam = header.focus.selected ? getExamBySlug(header.focus.selected) : null;
-  // Offer the lock only on a lane that HAD a projection to hide.
+  // Offer the lock only on a lane that HAD a projection to hide, and one worth
+  // showing (2026-12-08): under a quarter of the marks tested it is mostly
+  // zeros, so no trial day is spent on it and no lock card offers it.
   const hadProjection = locked
-    ? built.lanes.some((l) => l.exam === nav.selected?.exam && l.subject === nav.selected?.subject && l.projection)
+    ? built.lanes.some(
+        (l) => l.exam === nav.selected?.exam && l.subject === nav.selected?.subject && projectionReady(l.projection)
+      )
     : false;
   const showGate = hadProjection && (access.kind === "not_started" || access.kind === "expired");
   const projectionNote =
@@ -179,7 +174,6 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
       <AppHeader />
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
         <MeHeader data={header} active="progress" readOnly={false} />
-        <OutcomeTiles mastery={mastery} />
 
         {pf.noPaperFor && focusExam ? (
           <NoPaperFor examName={focusExam.displayName} href={mockCatalogueHref(focusExam.slug)} />
