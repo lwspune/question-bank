@@ -17,5 +17,5 @@ export async function loadStateBoardHub(
     listBoardChapters(client, entry.examName, { pyqs: true }),
     textbook ? listBoardChapters(client, textbook.examName) : Promise.resolve(null),
   ]);
-  return { hub: mergeStateBoardHub(pyqs, book), textbook, pyqSubjects: pyqs };
+  return { hub: mergeStateBoardHub(pyqs, book, entry.stateBoard?.ownBooks ?? []), textbook, pyqSubjects: pyqs };
 }
