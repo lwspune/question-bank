@@ -68,14 +68,17 @@ const BIOLOGY: Chapter[] = [
   { name: "Reproductive Health", subtopics: ["Reproductive Health: Problems and Strategies","Population Explosion and Birth Control","Medical Termination of Pregnancy","Sexually Transmitted Infections","Infertility"] },
   { name: "Principles of Inheritance and Variation", subtopics: ["Mendel's Laws of Inheritance","Inheritance of One Gene","Inheritance of Two Genes","Chromosomal Theory, Linkage and Recombination","Sex Determination","Mutation","Genetic Disorders"] },
   { name: "Molecular Basis of Inheritance", subtopics: ["The DNA","The Search for Genetic Material","Replication","Transcription","Genetic Code","Translation","Regulation of Gene Expression","Human Genome Project","DNA Fingerprinting"] },
-  { name: "Evolution", subtopics: ["Adaptive Radiation","Biological Evolution","Mechanism of Evolution","Origin and Evolution of Man"] },
+  { name: "Evolution", subtopics: ["Evidences for Evolution","Adaptive Radiation","Biological Evolution","Mechanism of Evolution","Origin and Evolution of Man"] },
   { name: "Human Health and Disease", subtopics: ["Common Diseases in Humans","Immunity","AIDS","Cancer","Drugs and Alcohol Abuse"] },
   { name: "Microbes in Human Welfare", subtopics: ["Microbes in Household Products","Microbes in Industrial Products","Microbes in Sewage Treatment","Microbes in Production of Biogas","Microbes as Biocontrol Agents","Microbes as Biofertilisers"] },
   { name: "Biotechnology: Principles and Processes", subtopics: ["Principles of Biotechnology","Restriction Enzymes","Cloning Vectors and Competent Host","Isolation, Cutting and Amplification of DNA","Insertion, Expression and Downstream Processing"] },
-  { name: "Biotechnology and its Applications", subtopics: ["Biotechnological Applications in Agriculture","Biotechnological Applications in Medicine"] },
+  { name: "Biotechnology and its Applications", subtopics: ["Biotechnological Applications in Agriculture","Biotechnological Applications in Medicine","Ethical Issues"] },
   { name: "Organisms and Populations", subtopics: ["Population Attributes","Population Growth","Population Interactions"] },
   { name: "Ecosystem", subtopics: ["Ecosystem: Structure and Function","Productivity","Decomposition","Energy Flow","Ecological Pyramids"] },
   { name: "Biodiversity and Conservation", subtopics: ["Species Numbers and Patterns of Biodiversity","Importance of Species Diversity","Loss of Biodiversity","Biodiversity Conservation"] },
+  { name: "Reproduction in Organisms", subtopics: ["Asexual Reproduction","Sexual Reproduction"] },
+  { name: "Strategies for Enhancement in Food Production", subtopics: ["Animal Husbandry","Plant Breeding","Single Cell Proteins","Tissue Culture"] },
+  { name: "Environmental Issues", subtopics: ["Air Pollution and its Control","Water Pollution and its Control","Solid Wastes","Ozone Depletion","Deforestation"] },
 ];
 
 const MATHEMATICS: Chapter[] = [
