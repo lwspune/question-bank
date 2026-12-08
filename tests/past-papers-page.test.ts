@@ -152,8 +152,8 @@ describe("Paper I before Paper II within a sitting", () => {
     const mpsc = (slug: string, code: string, title: string) =>
       paper({ slug, paperCode: code, title, examName: "MPSC State Services Prelims", pyqMonth: null });
     const groups = groupMocksForType("past-papers", [
-      mpsc("csat", "ssp-csat-2021", "MPSC State Services Prelims 2026 — CSAT Paper II (31 May 2026)"),
-      mpsc("gs", "ssp-gs1", "MPSC State Services Prelims 2026 — GS Paper I — 31 May 2026"),
+      mpsc("csat", "ssp-csat-2021", "MPSC State Services Prelims 2026, CSAT Paper II (31 May 2026)"),
+      mpsc("gs", "ssp-gs1", "MPSC State Services Prelims 2026, GS Paper I (31 May 2026)"),
     ]);
     expect(groups[0].items.map((m) => m.slug)).toEqual(["gs", "csat"]);
   });
