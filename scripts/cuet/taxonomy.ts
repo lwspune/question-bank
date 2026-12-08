@@ -104,6 +104,21 @@ const ACCOUNTANCY: Chapter[] = [
   { name: "Spreadsheet", subtopics: ["Cell References and Ranges","Data Handling Commands","Financial Functions","Graphs and Charts"] },
 ];
 
+const BUSINESS_STUDIES: Chapter[] = [
+  { name: "Nature and Significance of Management", subtopics: ["Concept and Objectives","Management as Science, Art and Profession","Levels and Functions of Management","Coordination"] },
+  { name: "Principles of Management", subtopics: ["Nature and Significance of Principles","Fayol's Principles","Taylor's Scientific Management"] },
+  { name: "Business Environment", subtopics: ["Features and Importance","Dimensions of Business Environment","Liberalisation, Privatisation and Globalisation"] },
+  { name: "Planning", subtopics: ["Features, Importance and Limitations","Planning Process","Types of Plans"] },
+  { name: "Organising", subtopics: ["Organising Process and Importance","Organisation Structure","Formal and Informal Organisation","Delegation and Decentralisation"] },
+  { name: "Staffing", subtopics: ["Importance and Process of Staffing","Recruitment","Selection","Training and Development"] },
+  { name: "Directing", subtopics: ["Importance and Principles of Directing","Supervision","Motivation","Leadership","Communication"] },
+  { name: "Controlling", subtopics: ["Importance and Limitations","Controlling Process","Relationship with Planning"] },
+  { name: "Financial Management", subtopics: ["Financial Decisions","Financial Planning","Capital Structure","Fixed and Working Capital"] },
+  { name: "Financial Markets", subtopics: ["Money Market","Capital Market","Stock Exchange","SEBI"] },
+  { name: "Marketing Management", subtopics: ["Marketing Concepts and Functions","Marketing Mix","Product, Branding and Packaging","Pricing","Physical Distribution","Promotion"] },
+  { name: "Consumer Protection", subtopics: ["Consumer Rights and Responsibilities","Consumer Protection Act and Redressal","Role of Consumer Organisations"] },
+];
+
 const ECONOMICS: Chapter[] = [
   { name: "Introduction to Microeconomics", subtopics: ["Central Problems and Production Possibilities","Opportunity Cost"] },
   { name: "Theory of Consumer Behaviour", subtopics: ["Utility","Budget Set and Indifference Curves","Demand","Elasticity of Demand"] },
@@ -136,6 +151,7 @@ export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   mathematics: MATHEMATICS,
   accountancy: ACCOUNTANCY,
   economics: ECONOMICS,
+  "business-studies": BUSINESS_STUDIES,
 };
 
 export function taxonomyFor(subject: SubjectSlug): Chapter[] {
