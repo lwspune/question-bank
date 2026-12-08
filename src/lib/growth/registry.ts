@@ -2172,8 +2172,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "PYQ answers (question_practiced) per signed-in student, capped at 50, new half against old, among students who tapped the tab (surface_viewed pyqs_tab) and overall; share answering, share with 10+, days active; answers by page (metadata page) and page views by half (site_events); a cut without MH HSC 12 students, whose new pages also carry the Important questions card. scripts/pyqs/tab-split-readout.sql. A/A before launch, 14 days to 2026-12-07: 7.64 vs 7.88 capped (3% apart).",
     rule: `First look at 14 days, decision at 28. Keep the new tab for everyone if the new half answers ${PYQS_TAB_KEEP_PCT}%+ more (capped) than the old among students who tapped the tab, and not lower overall. Within ${PYQS_TAB_KEEP_PCT}% either way: bring it to the owner (the pages cost less to serve, so keeping them is a fair call). The new half ${PYQS_TAB_KEEP_PCT}%+ lower: put the old tab back. If the result holds only with MH HSC 12 students in, say so.`,
-    // SET TO THE PUSH DATE when pushing (and live_at in the readout SQL).
-    liveSince: "2026-12-07",
+    liveSince: "2026-12-08",
     windowDays: 28,
     readout: "pyqs-tab-2",
     status: "running",
