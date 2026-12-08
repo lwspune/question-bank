@@ -601,6 +601,7 @@ describe("exam tiers", () => {
       "imat",
       "enem",
       "cuet-ug",
+      "jee-advanced",
       "clat",
     ],
     graduate: [

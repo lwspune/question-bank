@@ -1510,6 +1510,97 @@ export function gatePaper(): MockPaperBlueprint {
 }
 
 /**
+ * JEE Advanced, one layout per paper as its instructions print them (scripts/jee-adv/).
+ * Each subject numbers its questions from Q1 and runs the same sections in the same order;
+ * the subjects follow the paper's own order. A section is one question type at one marking:
+ * single-correct MCQ, multiple-correct MSQ (partial credit: +1 a correct tick, the penalty
+ * for any wrong tick), numerical answer (no penalty), and List-I/List-II matching (an MCQ).
+ * Every paper is 180 marks in 3 hours.
+ */
+type JadvKind = "mcq" | "msq" | "numeric" | "match";
+type JadvSection = { kind: JadvKind; count: number; correct: number; wrong: number };
+const jadv = (kind: JadvKind, count: number, correct: number, wrong = 0): JadvSection => ({ kind, count, correct, wrong });
+
+export const JEE_ADV_LAYOUTS: Record<string, { subjects: string[]; sections: JadvSection[] }> = {
+  "2026-p1": {
+    subjects: ["Maths", "Physics", "Chemistry"],
+    sections: [jadv("mcq", 4, 3, -1), jadv("msq", 4, 4, -1), jadv("numeric", 4, 4), jadv("match", 4, 4, -1)],
+  },
+  "2026-p2": {
+    subjects: ["Maths", "Physics", "Chemistry"],
+    // Section 4: two question stems, two numerical questions on each, +2.
+    sections: [jadv("mcq", 4, 3, -1), jadv("msq", 5, 4, -1), jadv("numeric", 5, 4), jadv("numeric", 4, 2)],
+  },
+  "2025-p1": {
+    subjects: ["Maths", "Physics", "Chemistry"],
+    sections: [jadv("mcq", 4, 3, -1), jadv("msq", 3, 4, -2), jadv("numeric", 6, 4), jadv("match", 3, 4, -1)],
+  },
+  "2025-p2": {
+    subjects: ["Maths", "Physics", "Chemistry"],
+    sections: [jadv("mcq", 4, 3, -1), jadv("msq", 4, 4, -2), jadv("numeric", 8, 4)],
+  },
+};
+
+const JADV_LABEL: Record<JadvKind, string> = {
+  mcq: "single correct",
+  msq: "one or more correct",
+  numeric: "numerical answer",
+  match: "matching lists",
+};
+
+/** The subject, printed number and section of a paper-wide number (1 = first subject's Q1). */
+export function jeeAdvSlot(
+  paper: string,
+  n: number,
+): { subject: string; printed: number; kind: JadvKind; correct: number; wrong: number } | null {
+  const layout = JEE_ADV_LAYOUTS[paper];
+  if (!layout) throw new Error(`no JEE Advanced layout for "${paper}"`);
+  const per = layout.sections.reduce((sum, s) => sum + s.count, 0);
+  if (!Number.isInteger(n) || n < 1 || n > per * layout.subjects.length) return null;
+  const subject = layout.subjects[Math.floor((n - 1) / per)];
+  const printed = ((n - 1) % per) + 1;
+  let from = 1;
+  for (const s of layout.sections) {
+    if (printed < from + s.count) return { subject, printed, kind: s.kind, correct: s.correct, wrong: s.wrong };
+    from += s.count;
+  }
+  return null;
+}
+
+export function jeeAdvPaper(paper: string): MockPaperBlueprint {
+  const layout = JEE_ADV_LAYOUTS[paper];
+  if (!layout) throw new Error(`no JEE Advanced layout for "${paper}"`);
+  const paperNo = paper.endsWith("p1") ? 1 : 2;
+  const sections: MockSectionBlueprint[] = [];
+  for (const subject of layout.subjects) {
+    let from = 1;
+    layout.sections.forEach((s, i) => {
+      const format: PaperFormat = s.kind === "match" ? "mcq" : s.kind;
+      sections.push({
+        key: `${subject.toLowerCase()}-${i + 1}`,
+        label: `${subject}, Section ${i + 1} (${JADV_LABEL[s.kind]})`,
+        subjects: [subject],
+        formats: [format],
+        count: s.count,
+        questionNumbers: { from, to: from + s.count - 1 },
+        marking: { correct: s.correct, wrong: s.wrong },
+        ...(s.kind === "msq" ? { msqScheme: "partial" as const } : {}),
+      });
+      from += s.count;
+    });
+  }
+  return {
+    code: `paper-${paperNo}`,
+    examName: "JEE Advanced",
+    examSlug: "jee-advanced",
+    paperLabel: `Paper ${paperNo}`,
+    durationSecs: 180 * 60,
+    marking: { correct: 3, wrong: -1 },
+    sections,
+  };
+}
+
+/**
  * AISSEE (Sainik Schools, NTA), as printed on the booklet covers: no negative
  * marking, and Mathematics worth more than every other section.
  *   Class 6: Language 25 x 2, Mathematics 50 x 3, Intelligence 25 x 2,
@@ -1747,6 +1838,9 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   IMAT_PAPER,
   ENEM_DAY_2,
   gatePaper(), // one shape for every GATE CS paper (gateSittings.ts)
+  // One code per paper number; the build picks each year's layout (jeeAdvSittings.ts).
+  jeeAdvPaper("2026-p1"),
+  jeeAdvPaper("2026-p2"),
   ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,

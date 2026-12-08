@@ -1,0 +1,1193 @@
+{
+  "year": 2026,
+  "questions": [
+    {
+      "n": 1,
+      "type": "MCQ",
+      "text": "Consider the function \\(f:(0,\\infty)\\to(-\\infty,\\infty)\\) given by\n\\[f(x)=\\sqrt{x}\\,\\log_e(x)-x+1.\\]\nThen which one of the following statements is TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The derivative of the function \\(f\\) is decreasing in the interval \\((0,1)\\)"
+        },
+        {
+          "label": "B",
+          "text": "The function \\(f\\) has a local maximum at some point \\(a\\in(0,\\infty)\\)"
+        },
+        {
+          "label": "C",
+          "text": "The function \\(f\\) has a local minimum at some point \\(b\\in(0,\\infty)\\)"
+        },
+        {
+          "label": "D",
+          "text": "The function \\(f\\) has NEITHER a point of local maximum NOR a point of local minimum in the interval \\((0,\\infty)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Monotonicity and Extrema",
+      "difficulty": "Moderate",
+      "solution": "\\(f'(x)=\\dfrac{\\ln x}{2\\sqrt{x}}+\\dfrac{1}{\\sqrt{x}}-1=\\dfrac{h(x)}{2\\sqrt{x}}\\), where \\(h(x)=\\ln x+2-2\\sqrt{x}\\).\n\n\\(h'(x)=\\dfrac1x-\\dfrac1{\\sqrt x}\\), which is positive on \\((0,1)\\) and negative on \\((1,\\infty)\\), so \\(h\\) has its maximum at \\(x=1\\), where \\(h(1)=0\\). Hence \\(h(x)\\le 0\\), and \\(f'(x)\\le0\\) with equality only at \\(x=1\\).\n\nSo \\(f\\) is decreasing on \\((0,\\infty)\\) and has no local maximum or minimum. Also \\(f'\\to-\\infty\\) as \\(x\\to0^+\\) and \\(f'(1)=0\\), so \\(f'\\) rises on \\((0,1)\\): (A) is false.\n\n**Answer: (D)**"
+    },
+    {
+      "n": 2,
+      "type": "MCQ",
+      "text": "Let \\(P\\) be the point on the parabola \\(y=x^2\\) such that the slope of the tangent to the parabola at the point \\(P\\) is \\(4\\). Let \\(Q\\) be the point in the first quadrant lying on the circle \\(x^2+y^2=2\\) such that the slope of the tangent to the circle at the point \\(Q\\) is \\(-1\\). Let \\(R\\) be the point in the first quadrant lying on the ellipse \\(x^2+4y^2=8\\) such that the slope of the tangent to the ellipse at the point \\(R\\) is \\(-\\frac12\\).\nThen the radius of the circle passing through the points \\(P\\), \\(Q\\) and \\(R\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{10}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt5\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{\\dfrac52}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2\\sqrt5\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Tangents to Conics",
+      "difficulty": "Moderate",
+      "solution": "Parabola: slope \\(2x=4\\), so \\(P=(2,4)\\).\nCircle: slope \\(-x/y=-1\\), so \\(x=y\\), giving \\(Q=(1,1)\\).\nEllipse: slope \\(-\\dfrac{x}{4y}=-\\dfrac12\\), so \\(x=2y\\); then \\(8y^2=8\\), giving \\(R=(2,1)\\).\n\n\\(P\\) and \\(R\\) lie on \\(x=2\\), so the centre has \\(y=\\frac{4+1}{2}=\\frac52\\); \\(Q\\) and \\(R\\) lie on \\(y=1\\), so the centre has \\(x=\\frac{1+2}{2}=\\frac32\\).\nRadius\\(^2=(2-\\tfrac32)^2+(1-\\tfrac52)^2=\\tfrac14+\\tfrac94=\\tfrac52\\), so the radius is \\(\\sqrt{5/2}\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 3,
+      "type": "MCQ",
+      "text": "Which one of the following matrices can be obtained by performing elementary row transformations on the \\(3\\times3\\) identity matrix?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\begin{bmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\begin{bmatrix}1&1&1\\\\2&3&4\\\\1&2&1\\end{bmatrix}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\begin{bmatrix}1&1&1\\\\2&3&4\\\\2&5&8\\end{bmatrix}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\begin{bmatrix}1&1&1\\\\-1&1&2\\\\0&2&3\\end{bmatrix}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Determinants",
+      "subtopic": "Singular and Non-singular Matrices",
+      "difficulty": "Easy",
+      "solution": "Elementary row operations keep a matrix invertible, so the answer must have a non-zero determinant.\n(A) has equal rows: determinant 0.\n(B) \\(1(3-8)-1(2-4)+1(4-3)=-5+2+1=-2\\neq0\\).\n(C) \\(1(24-20)-1(16-8)+1(10-6)=4-8+4=0\\).\n(D) \\(1(3-4)-1(-3-0)+1(-2-0)=-1+3-2=0\\).\nOnly (B) is invertible, and every invertible matrix is a product of elementary matrices.\n\n**Answer: (B)**"
+    },
+    {
+      "n": 4,
+      "type": "MCQ",
+      "text": "Considering only the principal values of the inverse trigonometric functions, the value of\n\\[\\cot^{-1}(\\cot(-11))+10\\sin\\left(2\\cos^{-1}\\left(\\frac{1}{\\sqrt2}\\right)\\right)+10\\sin\\left(2\\tan^{-1}(2)\\right)\\]\nis",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(3\\pi+7\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(7\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(4\\pi+7\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(3\\pi-5\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Principal Values",
+      "difficulty": "Moderate",
+      "solution": "\\(\\cot^{-1}\\) takes values in \\((0,\\pi)\\), and \\(\\cot\\) has period \\(\\pi\\): \\(-11+4\\pi\\approx1.566\\in(0,\\pi)\\), so \\(\\cot^{-1}(\\cot(-11))=4\\pi-11\\).\n\\(10\\sin\\left(2\\cdot\\frac{\\pi}{4}\\right)=10\\).\n\\(\\sin(2\\tan^{-1}2)=\\dfrac{2\\cdot2}{1+4}=\\dfrac45\\), so the last term is \\(8\\).\nTotal: \\(4\\pi-11+10+8=4\\pi+7\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 5,
+      "type": "MSQ",
+      "text": "Suppose that Box I contains 6 red balls and 9 green balls, and Box II contains 8 red balls and 12 green balls. All the balls of Box I and Box II are mixed together and a ball is chosen at random from them. Let \\(E_1\\) be the event that the ball chosen belonged to Box I and let \\(E_2\\) be the event that the ball chosen belonged to Box II. Let \\(F_1\\) be the event that the ball chosen is red and let \\(F_2\\) be the event that the ball chosen is green.\nThen which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The events \\(E_1\\) and \\(F_1\\) are independent"
+        },
+        {
+          "label": "B",
+          "text": "The events \\(E_2\\) and \\(F_2\\) are dependent"
+        },
+        {
+          "label": "C",
+          "text": "The conditional probability \\(P(F_1\\mid E_1)\\) is equal to the conditional probability \\(P(F_1\\mid E_2)\\)"
+        },
+        {
+          "label": "D",
+          "text": "The conditional probability \\(P(F_1\\mid E_1)\\) is greater than the conditional probability \\(P(F_2\\mid E_2)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "Easy",
+      "solution": "There are 35 balls: 15 from Box I (6 red) and 20 from Box II (8 red), 14 red in all.\n\\(P(E_1)=\\frac{15}{35}=\\frac37\\), \\(P(F_1)=\\frac{14}{35}=\\frac25\\), \\(P(E_1\\cap F_1)=\\frac{6}{35}=\\frac37\\cdot\\frac25\\): independent, so (A) is true.\nComplements of independent events are independent, so \\(E_2\\) and \\(F_2\\) are independent: (B) is false.\n\\(P(F_1\\mid E_1)=\\frac{6}{15}=\\frac25\\) and \\(P(F_1\\mid E_2)=\\frac{8}{20}=\\frac25\\): (C) is true.\n\\(P(F_2\\mid E_2)=\\frac{12}{20}=\\frac35>\\frac25\\): (D) is false.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 6,
+      "type": "MSQ",
+      "text": "Let \\(P\\) be the plane such that it contains the straight line \\(\\dfrac{x-1}{2}=\\dfrac{y-3}{3}=\\dfrac{z+2}{1}\\) and is perpendicular to the plane \\(x+2y+3z=4\\). Let \\(P_1\\) be the plane which passes through the point \\((4,2,2)\\) and is parallel to \\(P\\).\nThen which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The equation of the plane \\(P\\) is \\(7x-5y+z=-10\\)"
+        },
+        {
+          "label": "B",
+          "text": "The distance between the planes \\(P\\) and \\(P_1\\) is \\(30\\)"
+        },
+        {
+          "label": "C",
+          "text": "The distance of the plane \\(P\\) from the origin is \\(2\\sqrt3\\)"
+        },
+        {
+          "label": "D",
+          "text": "The acute angle between the plane \\(P\\) and the plane \\(2x+2y+z=3\\) is \\(\\cos^{-1}\\left(\\dfrac{1}{3\\sqrt3}\\right)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Plane Through a Line",
+      "difficulty": "Moderate",
+      "solution": "The normal of \\(P\\) is perpendicular to both \\((2,3,1)\\) and \\((1,2,3)\\): \\((2,3,1)\\times(1,2,3)=(7,-5,1)\\). Through \\((1,3,-2)\\): \\(7x-5y+z=7-15-2=-10\\). (A) is true.\n\\(P_1\\): \\(7x-5y+z=28-10+2=20\\). Distance \\(=\\dfrac{|20-(-10)|}{\\sqrt{75}}=\\dfrac{30}{5\\sqrt3}=2\\sqrt3\\), not 30: (B) is false.\nDistance of \\(P\\) from the origin \\(=\\dfrac{10}{5\\sqrt3}=\\dfrac{2}{\\sqrt3}\\): (C) is false.\n\\(\\cos\\theta=\\dfrac{|14-10+1|}{\\sqrt{75}\\cdot3}=\\dfrac{5}{15\\sqrt3}=\\dfrac{1}{3\\sqrt3}\\): (D) is true.\n\n**Answer: (A), (D)**"
+    },
+    {
+      "n": 7,
+      "type": "MSQ",
+      "text": "Let \\(\\mathbb{R}\\) denote the set of all real numbers. Let \\(f:\\mathbb{R}\\to\\mathbb{R}\\) be an arbitrary function and let \\(g:\\mathbb{R}\\to\\mathbb{R}\\) be the function defined by\n\\[g(x)=xf(x),\\ \\text{for all } x\\in\\mathbb{R}.\\]\nThen which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The function \\(g\\) is always continuous at \\(x=0\\)"
+        },
+        {
+          "label": "B",
+          "text": "If \\(f\\) is continuous at \\(x=0\\), then \\(g\\) is differentiable at \\(x=0\\)"
+        },
+        {
+          "label": "C",
+          "text": "If \\(g\\) is differentiable at \\(x=0\\), then \\(f\\) is continuous at \\(x=0\\)"
+        },
+        {
+          "label": "D",
+          "text": "If \\(g\\) is differentiable at \\(x=0\\), then \\(\\lim\\limits_{x\\to0}f(x)\\) exists"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Limits and Continuity",
+      "subtopic": "Continuity and Differentiability",
+      "difficulty": "Moderate",
+      "solution": "\\(g(0)=0\\) whatever \\(f(0)\\) is, and \\(\\dfrac{g(x)-g(0)}{x}=f(x)\\) for \\(x\\neq0\\). So \\(g'(0)\\) exists exactly when \\(\\lim_{x\\to0}f(x)\\) exists.\n(A) False: take \\(f(x)=\\frac1x\\) for \\(x\\ne0\\), \\(f(0)=0\\); then \\(g=1\\) away from 0 but \\(g(0)=0\\).\n(B) True: \\(g'(0)=\\lim f(x)=f(0)\\).\n(C) False: the limit exists but \\(f(0)\\) can be any value, since \\(g\\) ignores it.\n(D) True, as shown above.\n\n**Answer: (B), (D)**"
+    },
+    {
+      "n": 8,
+      "type": "MSQ",
+      "text": "Consider the matrix\n\\[M=\\begin{bmatrix}2&-1\\\\1&0\\end{bmatrix}.\\]\nLet \\(p,q,r,s,a,b,c\\) and \\(d\\) be integers such that\n\\[M^{26}=\\begin{bmatrix}p&q\\\\r&s\\end{bmatrix}\\quad\\text{and}\\quad\\sum_{k=1}^{26}M^k=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}.\\]\nThen which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "There exists a \\(2\\times2\\) invertible matrix \\(N\\) with real entries such that \\(MN=N\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\)"
+        },
+        {
+          "label": "B",
+          "text": "The value of \\(a\\) is \\(378\\)"
+        },
+        {
+          "label": "C",
+          "text": "For any two given integers \\(m\\) and \\(n\\), there exist unique integers \\(x\\) and \\(y\\) such that \\(px+qy=m\\) and \\(rx+sy=n\\)"
+        },
+        {
+          "label": "D",
+          "text": "For each positive real number \\(t\\), the system of linear equations\n\\((a+t)x+by=1\\)\n\\(cx+(d+t)y=-1\\)\nhas a unique solution"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Matrices",
+      "subtopic": "Powers of a Matrix",
+      "difficulty": "Hard",
+      "solution": "Let \\(A=M-I=\\begin{bmatrix}1&-1\\\\1&-1\\end{bmatrix}\\). Then \\(A^2=O\\), so \\(M^k=(I+A)^k=I+kA=\\begin{bmatrix}1+k&-k\\\\k&1-k\\end{bmatrix}\\).\n(A) \\(M\\) has the single eigenvalue 1 and \\(M\\neq I\\), so it is similar to the Jordan block \\(\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\): true.\n(B) \\(a=\\sum_{k=1}^{26}(1+k)=26+351=377\\): false.\n(C) \\(M^{26}=\\begin{bmatrix}27&-26\\\\26&-25\\end{bmatrix}\\) has determinant \\(-675+676=1\\), so its inverse has integer entries and the integer solution is unique: true.\n(D) \\(b=-351\\), \\(c=351\\), \\(d=26-351=-325\\). The determinant is \\((377+t)(t-325)+351^2=t^2+52t+676=(t+26)^2>0\\) for \\(t>0\\): true.\n\n**Answer: (A), (C), (D)**"
+    },
+    {
+      "n": 9,
+      "type": "NAT",
+      "text": "Let \\(S=\\{1,2,3,\\ldots,10\\}\\). Consider the set\n\\[X=\\{R:R\\text{ is an equivalence relation on the set }S\\text{ such that }R\\text{ has exactly 42 elements}\\}.\\]\nThen the number of elements in \\(X\\) is ________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Relations and Functions",
+      "subtopic": "Equivalence Relations",
+      "difficulty": "Hard",
+      "solution": "An equivalence relation is a partition of \\(S\\) into classes of sizes \\(n_i\\), and it has \\(\\sum n_i^2\\) ordered pairs. We need \\(\\sum n_i=10\\) and \\(\\sum n_i^2=42\\).\nChecking partitions of 10, only \\(5+4+1\\) (\\(25+16+1\\)) and \\(6+2+1+1\\) (\\(36+4+1+1\\)) work.\n\\(5,4,1\\): \\(\\dfrac{10!}{5!\\,4!\\,1!}=1260\\).\n\\(6,2,1,1\\): \\(\\dfrac{10!}{6!\\,2!\\,1!\\,1!\\cdot2!}=1260\\) (the two singletons are interchangeable).\nTotal \\(=2520\\).\n\n**Answer: 2520**"
+    },
+    {
+      "n": 10,
+      "type": "NAT",
+      "text": "Consider the function \\(f:\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)\\to(-\\infty,\\infty)\\) defined by\n\\[f(x)=(|x|+|x-1|)\\sin x+[x\\sin x],\\]\nwhere \\([x\\sin x]\\) is the greatest integer less than or equal to \\(x\\sin x\\).\nLet \\(\\alpha\\) be the total number of points in the interval \\(\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)\\) at which \\(f\\) is NOT continuous, and let \\(\\beta\\) be the total number of points in the interval \\(\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)\\) at which \\(f\\) is NOT differentiable.\nThen the value of \\(\\alpha+\\beta\\) is ________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Limits and Continuity",
+      "subtopic": "Continuity and Differentiability",
+      "difficulty": "Hard",
+      "solution": "On the interval, \\(x\\sin x\\) is even, 0 at \\(x=0\\), increasing in \\(|x|\\), and below \\(\\frac{\\pi}{2}\\). So \\([x\\sin x]\\) jumps from 0 to 1 at the two points \\(\\pm x_0\\) where \\(x\\sin x=1\\) (\\(x_0\\approx1.11\\)), and is 0 near \\(x=0\\). Hence \\(\\alpha=2\\).\n\nThe first term: near \\(0\\) it is \\(\\sin x\\) for \\(x>0\\) and \\((1-2x)\\sin x\\) for \\(x<0\\), both with derivative 1 at 0, so it is differentiable at 0. At \\(x=1\\) it is \\(\\sin x\\) on the left and \\((2x-1)\\sin x\\) on the right, with derivatives \\(\\cos1\\) and \\(2\\sin1+\\cos1\\): not differentiable. Near \\(x=1\\), \\(x\\sin x\\approx0.84<1\\), so the floor term is constant there.\n\nSo \\(\\beta=2+1=3\\) and \\(\\alpha+\\beta=5\\).\n\n**Answer: 5**"
+    },
+    {
+      "n": 11,
+      "type": "NAT",
+      "text": "The number of ways to distribute 10 identical red pens and 14 identical blue pens among four persons such that each person gets 6 pens, is ________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Permutations and Combinations",
+      "subtopic": "Distribution of Identical Objects",
+      "difficulty": "Moderate",
+      "solution": "A distribution is fixed by the red counts \\(r_1,\\dots,r_4\\) with \\(\\sum r_i=10\\) and \\(0\\le r_i\\le6\\) (each person then gets \\(6-r_i\\) blue pens, 14 in all).\nWithout the upper limit: \\(\\binom{13}{3}=286\\). If some \\(r_i\\ge7\\), set \\(r_i'=r_i-7\\): the rest sum to 3, \\(\\binom{6}{3}=20\\) ways, for each of 4 persons (two cannot both exceed 6).\n\\(286-80=206\\).\n\n**Answer: 206**"
+    },
+    {
+      "n": 12,
+      "type": "NAT",
+      "text": "Let\n\\[\\alpha=\\left(1-2\\cos\\frac{\\pi}{11}\\right)\\left(1-2\\cos\\frac{3\\pi}{11}\\right)\\left(1-2\\cos\\frac{9\\pi}{11}\\right)\\left(1-2\\cos\\frac{27\\pi}{11}\\right)\\left(1-2\\cos\\frac{81\\pi}{11}\\right).\\]\nThen the value of \\(5-\\alpha^2\\) is ________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Trigonometric Identities",
+      "subtopic": "Products of Cosines",
+      "difficulty": "Hard",
+      "solution": "Reducing the angles, \\(\\cos\\frac{27\\pi}{11}=\\cos\\frac{5\\pi}{11}\\) and \\(\\cos\\frac{81\\pi}{11}=\\cos\\frac{15\\pi}{11}=\\cos\\frac{7\\pi}{11}\\). So \\(\\alpha\\) runs over \\(\\theta=\\frac{\\pi}{11},\\frac{3\\pi}{11},\\frac{5\\pi}{11},\\frac{7\\pi}{11},\\frac{9\\pi}{11}\\).\n\nWith \\(z=e^{i\\theta}\\): \\(1-2\\cos\\theta=1-z-z^{-1}=-\\dfrac{z^2-z+1}{z}=-\\dfrac{z^3+1}{z(z+1)}\\). Over the 10 roots of \\(z^{11}=-1\\), \\(z\\ne-1\\) (each \\(\\theta\\) appears with \\(z\\) and \\(\\bar z\\)), the product is \\(\\alpha^2\\).\nThese roots have product 1, and \\(\\prod(1+z)=\\left.\\dfrac{z^{11}+1}{z+1}\\right|_{z=-1}=11\\). Since \\(z\\mapsto z^3\\) permutes them, \\(\\prod(1+z^3)=11\\) too.\nSo \\(\\alpha^2=\\dfrac{11}{1\\cdot11}=1\\) and \\(5-\\alpha^2=4\\).\n\n**Answer: 4**"
+    },
+    {
+      "n": 13,
+      "type": "MCQ",
+      "text": "Match each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) If \\(\\alpha\\) and \\(\\beta\\) are the distinct roots of the equation \\(x^2+x+1=0\\), then the quadratic equation with roots \\(\\dfrac{1}{(\\alpha+1)^{2026}}\\) and \\(\\dfrac{1}{(\\beta+1)^{2026}}\\) is | (1) \\(x^2+x+1=0\\) |\n| (Q) If \\(\\alpha\\) and \\(\\beta\\) are the distinct roots of the equation \\(x^2+x+1=0\\), then the quadratic equation with roots \\(\\dfrac{1}{(\\alpha+1)^{2027}}\\) and \\(\\dfrac{1}{(\\beta+1)^{2027}}\\) is | (2) \\(x^2-x+1=0\\) |\n| (R) If \\(\\gamma\\) and \\(\\delta\\) are the distinct roots of the equation \\(x^2-x+1=0\\), then the value of \\(\\dfrac{1}{(\\gamma-1)^{2026}}+\\dfrac{1}{(\\delta-1)^{2026}}\\) is | (3) \\(x^2+x-1=0\\) |\n| (S) If \\(p\\) and \\(r\\) are the distinct roots of the equation \\(x^2+x-1=0\\), then the value of \\(\\dfrac{1}{(p+1)^3}+\\dfrac{1}{(r+1)^3}\\) is | (4) \\(-1\\) |\n|  | (5) \\(-4\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (1), (Q) → (2), (R) → (5), (S) → (4)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (3), (Q) → (1), (R) → (4), (S) → (5)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (1), (Q) → (2), (R) → (4), (S) → (5)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (2), (Q) → (3), (R) → (5), (S) → (4)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Complex Numbers",
+      "subtopic": "Cube Roots of Unity",
+      "difficulty": "Moderate",
+      "solution": "Take \\(\\alpha=\\omega,\\ \\beta=\\omega^2\\), so \\(\\alpha+1=-\\omega^2\\) and \\(\\beta+1=-\\omega\\).\n(P) \\((-\\omega^2)^{2026}=\\omega^{4052}=\\omega^2\\) and \\((-\\omega)^{2026}=\\omega\\); the reciprocals are \\(\\omega,\\omega^2\\), roots of \\(x^2+x+1=0\\): (1).\n(Q) \\((-\\omega^2)^{2027}=-\\omega\\), \\((-\\omega)^{2027}=-\\omega^2\\); the reciprocals are \\(-\\omega^2,-\\omega\\), with sum 1 and product 1: \\(x^2-x+1=0\\), (2).\n(R) \\(\\gamma,\\delta=-\\omega,-\\omega^2\\), so \\(\\gamma-1=\\omega^2\\), \\(\\delta-1=\\omega\\). \\(\\omega^{4052}=\\omega^2\\), \\(\\omega^{2026}=\\omega\\); the sum of reciprocals is \\(\\omega+\\omega^2=-1\\): (4).\n(S) \\(u=p+1\\) satisfies \\(u^2-u-1=0\\): sum 1, product \\(-1\\). \\(\\dfrac{u_1^3+u_2^3}{(u_1u_2)^3}=\\dfrac{1+3}{-1}=-4\\): (5).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 14,
+      "type": "MCQ",
+      "text": "Match each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) The number of elements in the set \\(\\{x\\in[-\\pi,\\pi]:\\sin^6x+\\cos^4x=1\\}\\) | (1) is 1 |\n| (Q) The number of elements in the set \\(\\left\\{x\\in\\left[-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right]:\\sin^2x+\\cos^6x=1\\right\\}\\) | (2) is 2 |\n| (R) The number of elements in the set \\(\\left\\{x\\in[-\\pi,\\pi]:\\cos^2\\left(\\frac{x}{2}\\right)-\\sin^2x=\\frac12\\right\\}\\) | (3) is 3 |\n| (S) The number of elements in the set \\(\\left\\{x\\in[-2\\pi,2\\pi]:6\\sin^2\\left(\\frac{x}{2}\\right)-\\cos3x=3\\right\\}\\) | (4) is 4 |\n|  | (5) is 5 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (2), (Q) → (5), (R) → (3), (S) → (4)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (5), (Q) → (3), (R) → (2), (S) → (4)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (5), (Q) → (4), (R) → (1), (S) → (3)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (4), (Q) → (3), (R) → (2), (S) → (5)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Trigonometric Equations",
+      "subtopic": "Number of Solutions in an Interval",
+      "difficulty": "Moderate",
+      "solution": "(P) With \\(s=\\sin^2x\\): \\(s^3+(1-s)^2=1\\Rightarrow s(s+2)(s-1)=0\\), so \\(\\sin x=0\\) (\\(x=-\\pi,0,\\pi\\)) or \\(\\sin^2x=1\\) (\\(x=\\pm\\frac{\\pi}{2}\\)): 5, (5).\n(Q) With \\(c=\\cos^2x\\): \\(1-c+c^3=1\\Rightarrow c=0\\) or \\(1\\): \\(x=\\pm\\frac{\\pi}{2},0\\): 3, (3).\n(R) \\(\\frac{1+\\cos x}{2}-1+\\cos^2x=\\frac12\\Rightarrow2\\cos^2x+\\cos x-2=0\\Rightarrow\\cos x=\\frac{\\sqrt{17}-1}{4}\\) (the other root is below \\(-1\\)): two values of \\(x\\), (2).\n(S) \\(3(1-\\cos x)-(4\\cos^3x-3\\cos x)=3\\Rightarrow\\cos^3x=0\\): \\(x=\\pm\\frac{\\pi}{2},\\pm\\frac{3\\pi}{2}\\): 4, (4).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 15,
+      "type": "MCQ",
+      "text": "For real numbers \\(\\alpha,\\beta,\\gamma,\\delta\\) and \\(\\mu\\), consider the matrix\n\\[M=\\begin{bmatrix}\\alpha&\\frac{1}{\\sqrt2}&-\\frac{1}{\\sqrt2}\\\\\\frac{1}{\\sqrt3}&\\beta&\\frac{1}{\\sqrt3}\\\\\\gamma&\\delta&\\mu\\end{bmatrix}.\\]\nSuppose that \\(MM^T=I\\), where \\(M^T\\) is the transpose of the matrix \\(M\\), and \\(I\\) is the \\(3\\times3\\) identity matrix. Let\n\\[\\vec u=\\alpha\\hat i+\\frac{1}{\\sqrt3}\\hat j+\\gamma\\hat k,\\quad\\vec v=\\frac{1}{\\sqrt2}\\hat i+\\beta\\hat j+\\delta\\hat k\\quad\\text{and}\\quad\\vec w=-\\frac{1}{\\sqrt2}\\hat i+\\frac{1}{\\sqrt3}\\hat j+\\mu\\hat k.\\]\n\nMatch each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) The value of \\(\\gamma^2+\\delta^2\\) is | (1) \\(0\\) |\n| (Q) If \\(x\\vec u+y\\vec v+z\\vec w=\\hat j\\) for some real numbers \\(x,y\\) and \\(z\\), then the value of \\(x\\) is | (2) \\(1\\) |\n| (R) The value of \\(|\\vec u\\cdot(\\vec v\\times\\vec w)|\\) is | (3) \\(\\frac{1}{\\sqrt2}\\) |\n| (S) The value of \\(|\\vec u\\times(\\vec v\\times\\vec w)|\\) is | (4) \\(\\frac{1}{\\sqrt3}\\) |\n|  | (5) \\(\\frac56\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (5), (Q) → (4), (R) → (2), (S) → (1)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (4), (Q) → (5), (R) → (1), (S) → (2)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (5), (Q) → (3), (R) → (2), (S) → (1)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (5), (Q) → (4), (R) → (1), (S) → (2)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Vector Algebra",
+      "subtopic": "Orthonormal Vectors",
+      "difficulty": "Hard",
+      "solution": "\\(M\\) is orthogonal, so its columns are orthonormal too, and \\(\\vec u,\\vec v,\\vec w\\) are its three columns.\nRow 1: \\(\\alpha^2+\\frac12+\\frac12=1\\Rightarrow\\alpha=0\\). Column 1: \\(0+\\frac13+\\gamma^2=1\\Rightarrow\\gamma^2=\\frac23\\). Column 2: \\(\\frac12+\\beta^2+\\delta^2=1\\) with \\(\\beta=\\frac{1}{\\sqrt3}\\) (rows 1 and 2 orthogonal), so \\(\\delta^2=\\frac16\\).\n(P) \\(\\gamma^2+\\delta^2=\\frac56\\): (5).\n(Q) Dot with \\(\\vec u\\): \\(x=\\vec u\\cdot\\hat j=\\frac{1}{\\sqrt3}\\): (4).\n(R) \\(|\\vec u\\cdot(\\vec v\\times\\vec w)|=|\\det M|=1\\): (2).\n(S) \\(\\vec u\\times(\\vec v\\times\\vec w)=(\\vec u\\cdot\\vec w)\\vec v-(\\vec u\\cdot\\vec v)\\vec w=\\vec 0\\): (1).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 16,
+      "type": "MCQ",
+      "text": "Match each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) The circle with centre \\((1,2)\\) and touching the straight line \\(3x+4y=1\\), passes through | (1) the point \\((1,1)\\) |\n| (Q) The common tangent to the circle \\(x^2+y^2=2\\) and the parabola \\(y^2=8x\\) with positive slope, passes through | (2) the point \\((7,9)\\) |\n| (R) Let \\(M\\) be the end point of the latus rectum of the ellipse \\(3x^2+4y^2=48\\) such that \\(M\\) lies in the first quadrant. Then the normal to the ellipse drawn at \\(M\\) passes through | (3) the point \\((3,2)\\) |\n| (S) Let \\(H\\) be the hyperbola whose centre is at the origin, one of the foci is at \\((5,0)\\), and one directrix is \\(5x+16=0\\). Then \\(H\\) passes through | (4) the point \\((2,5)\\) |\n|  | (5) the point \\((8,3\\sqrt3)\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (3), (Q) → (4), (R) → (1), (S) → (2)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (3), (Q) → (2), (R) → (1), (S) → (5)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (3), (Q) → (2), (R) → (4), (S) → (5)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (4), (Q) → (1), (R) → (2), (S) → (3)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Tangents and Normals",
+      "difficulty": "Moderate",
+      "solution": "(P) Radius \\(=\\dfrac{|3+8-1|}{5}=2\\); \\((3,2)\\) is 2 from \\((1,2)\\): (3).\n(Q) The tangent \\(y=mx+\\frac2m\\) to \\(y^2=8x\\) touches the circle when \\(\\dfrac{|2/m|}{\\sqrt{1+m^2}}=\\sqrt2\\), i.e. \\(m^4+m^2-2=0\\), \\(m=1\\): \\(y=x+2\\), through \\((7,9)\\): (2).\n(R) \\(\\frac{x^2}{16}+\\frac{y^2}{12}=1\\), \\(e=\\frac12\\), \\(M=(2,3)\\). Normal: \\(\\frac{16x}{2}-\\frac{12y}{3}=16-12\\), i.e. \\(2x-y=1\\), through \\((1,1)\\): (1).\n(S) \\(ae=5\\) and \\(\\frac{a}{e}=\\frac{16}{5}\\) give \\(a^2=16\\), \\(b^2=25-16=9\\). \\(\\frac{64}{16}-\\frac{27}{9}=1\\), so \\((8,3\\sqrt3)\\) lies on it: (5).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 17,
+      "type": "MCQ",
+      "text": "Consider a large disk of radius \\(R\\) and two smaller disks, each of radius \\(r=R/50\\), lying on its circumference, as shown in the figure. The smaller disks are initially in contact with each other, with an angular separation \\(\\Delta\\theta\\) between their centers. They are made to roll without slipping in opposite directions, with constant angular velocities \\(\\omega\\) and \\(2\\omega\\) while the large disk is held stationary. The time \\(\\tau\\) at which the smaller disks are again in contact is:\n[Use \\(\\sin(\\Delta\\theta)=\\Delta\\theta\\) and ignore gravity.]",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\tau=51\\times\\left(2\\pi-\\dfrac{4}{51}\\right)\\big/\\omega\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\tau=51\\times\\left(2\\pi-\\dfrac{2}{51}\\right)\\big/3\\omega\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\tau=51\\times\\left(2\\pi-\\dfrac{4}{51}\\right)\\big/3\\omega\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\tau=51\\times\\left(2\\pi-\\dfrac{2}{51}\\right)\\big/\\omega\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "System of Particles and Rotational Motion",
+      "subtopic": "Rolling Motion",
+      "difficulty": "Moderate",
+      "solution": "The centres of the small disks move on a circle of radius \\(R+r=51r\\). Rolling without slipping on the fixed disk, a disk spinning at \\(\\omega\\) has its centre moving at \\(\\omega r\\), so the centre goes round \\(O\\) at \\(\\dfrac{\\omega r}{51r}=\\dfrac{\\omega}{51}\\). The other goes at \\(\\dfrac{2\\omega}{51}\\) the opposite way: relative angular speed \\(\\dfrac{3\\omega}{51}\\).\n\nTouching disks have centres \\(2r\\) apart: \\(51r\\,\\Delta\\theta=2r\\), so \\(\\Delta\\theta=\\dfrac{2}{51}\\). They touch again when the angle between them has grown from \\(\\Delta\\theta\\) to \\(2\\pi-\\Delta\\theta\\), a change of \\(2\\pi-\\dfrac{4}{51}\\).\n\n\\(\\tau=\\dfrac{2\\pi-4/51}{3\\omega/51}=51\\left(2\\pi-\\dfrac{4}{51}\\right)\\Big/3\\omega\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 18,
+      "type": "MCQ",
+      "text": "Consider a circuit consisting of a capacitor of capacitance \\(C\\) and a coil with \\(N\\) turns per unit length, cross sectional area \\(S\\) and length \\(d\\), where \\(d^2\\gg S\\). There is another coil of length \\(d/2\\), cross sectional area \\(S/2\\) and \\(2N\\) turns per unit length completely inside the larger coil, as shown in the figure. The ends of this smaller coil are connected with each other by an insulated conducting wire. The self-inductance of the larger coil is \\(L\\). Neglecting edge effects and all the Ohmic resistances, the resonant frequency of the circuit is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{4}{\\sqrt{15\\,LC}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{6}{\\sqrt{5\\,LC}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{2}{\\sqrt{3\\,LC}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{\\dfrac{2}{3\\,LC}}\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Mutual Inductance",
+      "difficulty": "Hard",
+      "solution": "\\(L=\\mu_0N^2Sd\\). The small coil: \\(L_2=\\mu_0(2N)^2\\dfrac{S}{2}\\cdot\\dfrac{d}{2}=\\mu_0N^2Sd=L\\). Mutual inductance (field of the big coil through the small one): \\(M=\\mu_0N\\cdot2N\\cdot\\dfrac S2\\cdot\\dfrac d2=\\dfrac L2\\).\n\nThe shorted small coil has no resistance, so its current \\(i_2\\) keeps its flux zero: \\(L_2i_2+Mi_1=0\\). The large coil then behaves as \\(L_{\\text{eff}}=L-\\dfrac{M^2}{L_2}=L-\\dfrac{L}{4}=\\dfrac{3L}{4}\\).\n\n\\(\\omega=\\dfrac{1}{\\sqrt{L_{\\text{eff}}C}}=\\dfrac{2}{\\sqrt{3LC}}\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 19,
+      "type": "MCQ",
+      "text": "A solid cylinder of radius \\(R\\) rolls without slipping with a center of mass speed \\(v_0=\\sqrt{\\dfrac{gR}{3}}\\) on a horizontal surface with a vertical edge, as shown in the figure. Here, \\(g\\) is the acceleration due to the gravity. At the moment when the cylinder loses contact with the surface due to rotation around the corner, the speed of its center of mass is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt{\\dfrac{5gR}{7}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{\\dfrac{gR}{15}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{\\dfrac{3gR}{7}}\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "System of Particles and Rotational Motion",
+      "subtopic": "Rolling Motion",
+      "difficulty": "Hard",
+      "solution": "At the edge the cylinder starts turning about the corner with \\(\\omega_0=v_0/R\\). About the corner, \\(I=\\tfrac12mR^2+mR^2=\\tfrac32mR^2\\). After turning through \\(\\theta\\), energy gives\n\\(\\tfrac34mv^2=\\tfrac34mv_0^2+mgR(1-\\cos\\theta)\\).\nContact is lost when the normal force is zero: \\(mg\\cos\\theta=\\dfrac{mv^2}{R}\\).\nSo \\(\\tfrac34gR\\cos\\theta=\\tfrac34\\cdot\\dfrac{gR}{3}+gR-gR\\cos\\theta\\), giving \\(\\tfrac74\\cos\\theta=\\tfrac54\\), \\(\\cos\\theta=\\tfrac57\\), and \\(v^2=gR\\cos\\theta=\\dfrac{5gR}{7}\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 20,
+      "type": "MCQ",
+      "text": "A double convex lens made of glass of refractive index 1.5 and radii of curvature of the curved surfaces 20 cm each is immersed in a liquid of refractive index \\(n_L\\). The correct plot showing the variation of the power, in the units of diopter (\\(D\\)), as a function of \\(n_L\\) is: (the four plots are in the figure)",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Ray Optics",
+      "subtopic": "Lens in a Medium",
+      "difficulty": "Moderate",
+      "solution": "In the liquid, \\(\\dfrac1f=\\left(\\dfrac{1.5}{n_L}-1\\right)\\left(\\dfrac{1}{0.2}+\\dfrac{1}{0.2}\\right)=10\\left(\\dfrac{1.5}{n_L}-1\\right)\\) m\\(^{-1}\\): 5 D at \\(n_L=1\\), 0 at \\(n_L=1.5\\), \\(-2.5\\) D at \\(n_L=2\\), a curve. That is plot (A).\nIf power is taken as \\(n_L/f\\) (the optical power in the medium), it is \\(10(1.5-n_L)\\): a straight line from 5 to \\(-5\\), plot (B).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 21,
+      "type": "MSQ",
+      "text": "Consider a hydrogen atom with \\(v_k\\), \\(r_k\\), and \\(K_k\\) denoting the velocity, orbital radius and kinetic energy of the electron in the \\(k^{\\text{th}}\\) orbit, respectively. The electron undergoes a transition from the \\(n^{\\text{th}}\\) orbit, emitting radiation corresponding to the Lyman series. Considering \\(h\\) to be the Planck's constant and \\(\\epsilon_0\\) the permittivity of the free space, the correct statement(s) is/are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Magnitude of change in kinetic energy of electron can be expressed as \\(\\dfrac{h}{4\\pi}\\left|\\dfrac{nv_n}{r_n}-\\dfrac{v_1}{r_1}\\right|\\)."
+        },
+        {
+          "label": "B",
+          "text": "Magnitude of change in de Broglie wavelength of the electron can be expressed as \\(\\dfrac{e^2}{4\\epsilon_0}\\left|\\dfrac{1}{K_n}-\\dfrac{1}{K_1}\\right|\\)."
+        },
+        {
+          "label": "C",
+          "text": "Frequency of the radiation emitted can be expressed as \\(\\dfrac{e^2}{8\\pi\\epsilon_0h}\\left(\\dfrac{1}{r_1}-\\dfrac{1}{r_n}\\right)\\)."
+        },
+        {
+          "label": "D",
+          "text": "Magnitude of change in total energy of the electron can be expressed as \\(\\dfrac{h}{2\\pi}\\left|\\dfrac{v_1}{r_1}-\\dfrac{nv_n}{r_n}\\right|\\)."
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model",
+      "difficulty": "Moderate",
+      "solution": "Bohr: \\(mv_kr_k=\\dfrac{kh}{2\\pi}\\), so \\(\\dfrac{h}{4\\pi}\\cdot\\dfrac{kv_k}{r_k}=\\tfrac12mv_kr_k\\cdot\\dfrac{v_k}{r_k}=K_k\\).\n(A) The expression is \\(|K_n-K_1|\\): true.\n(D) The expression is \\(2|K_1-K_n|\\), but \\(|\\Delta E|=|\\Delta K|\\): false.\n(B) \\(K_k=\\dfrac{e^2}{8\\pi\\epsilon_0r_k}\\), so \\(\\dfrac{e^2}{4\\epsilon_0K_k}=2\\pi r_k\\), while \\(\\lambda_k=\\dfrac{2\\pi r_k}{k}\\): false.\n(C) \\(h\\nu=E_n-E_1=\\dfrac{e^2}{8\\pi\\epsilon_0}\\left(\\dfrac1{r_1}-\\dfrac1{r_n}\\right)\\): true.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 22,
+      "type": "MSQ",
+      "text": "A particle is thrown with a speed \\(v\\) from a point \\(O\\) at an angle \\(\\theta\\) with the horizontal plane such that it passes through the point \\(P\\) at a height of 1 m and horizontal distance of 5 m from \\(O\\), as shown in the figure. If acceleration due to gravity is \\(g\\) ms\\(^{-2}\\), then the correct statement(s) is/are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "If \\(\\theta=45^\\circ\\), then \\(v=\\dfrac{5\\sqrt g}{2}\\) ms\\(^{-1}\\)."
+        },
+        {
+          "label": "B",
+          "text": "If \\(\\theta=45^\\circ\\), the particle reaches its maximum height before it reaches \\(P\\)."
+        },
+        {
+          "label": "C",
+          "text": "If \\(\\theta=30^\\circ\\), the particle reaches its maximum height after reaching \\(P\\)."
+        },
+        {
+          "label": "D",
+          "text": "If \\(\\theta=\\tan^{-1}\\left(\\dfrac15\\right)\\), then \\(v=125\\sqrt g\\) ms\\(^{-1}\\)."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Motion in a Plane",
+      "subtopic": "Projectile Motion",
+      "difficulty": "Moderate",
+      "solution": "Trajectory: \\(y=x\\tan\\theta-\\dfrac{gx^2}{2v^2\\cos^2\\theta}\\), with \\((x,y)=(5,1)\\).\n\\(\\theta=45^\\circ\\): \\(1=5-\\dfrac{25g}{v^2}\\Rightarrow v^2=\\dfrac{25g}{4}\\), \\(v=\\dfrac{5\\sqrt g}{2}\\): (A) true. The top is at \\(x=\\dfrac{v^2\\sin2\\theta}{2g}=\\dfrac{25}{8}<5\\): (B) true.\n\\(\\theta=30^\\circ\\): \\(1=\\dfrac{5}{\\sqrt3}-\\dfrac{50g}{3v^2}\\Rightarrow v^2\\approx8.83g\\); the top is at \\(x=\\dfrac{v^2\\sin60^\\circ}{2g}\\approx3.8<5\\), before \\(P\\): (C) false.\n\\(\\tan\\theta=\\frac15\\): \\(x\\tan\\theta=1\\) already, so the drop term would have to vanish: no finite \\(v\\) works. (D) false.\n\n**Answer: (A), (B)**"
+    },
+    {
+      "n": 23,
+      "type": "MSQ",
+      "text": "A quasi-static cycle of a monoatomic ideal gas contains an isothermal process (\\(\\boldsymbol{ab}\\)), followed by an isochoric process (\\(\\boldsymbol{bc}\\)) and an adiabatic process (\\(\\boldsymbol{ca}\\)) as shown in the figure. The volumes of the gas are \\(V_1\\) and \\(V_2\\) at \\(\\boldsymbol a\\) and \\(\\boldsymbol b\\), respectively. If the cycle has heat input \\(Q_{\\text{in}}\\) and output \\(Q_{\\text{out}}\\), then the efficiency of the cycle is defined as \\(\\eta=\\dfrac{Q_{\\text{in}}-Q_{\\text{out}}}{Q_{\\text{in}}}\\). The correct statement(s) is/are:\n[Given: \\(\\ln2\\approx0.7\\)]",
+      "options": [
+        {
+          "label": "A",
+          "text": "If \\(V_2/V_1=8\\), the heat released in the process \\(\\boldsymbol{bc}\\) is smaller than the heat absorbed in the process \\(\\boldsymbol{ab}\\)."
+        },
+        {
+          "label": "B",
+          "text": "For a given value of \\(V_2/V_1\\), \\(\\eta\\) does not depend on the temperature of the isothermal process."
+        },
+        {
+          "label": "C",
+          "text": "If \\(V_2/V_1=8\\), then the temperature of the gas at \\(\\boldsymbol a\\) is 4 times the temperature of the gas at \\(\\boldsymbol c\\)."
+        },
+        {
+          "label": "D",
+          "text": "If \\(V_2/V_1=8\\), then the pressure of the gas at \\(\\boldsymbol a\\) is 4 times the pressure of the gas at \\(\\boldsymbol b\\)."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "subtopic": "Thermodynamic Cycles",
+      "difficulty": "Moderate",
+      "solution": "Adiabat \\(ca\\) (\\(\\gamma=\\frac53\\)): \\(T_aV_1^{2/3}=T_cV_2^{2/3}\\Rightarrow\\dfrac{T_a}{T_c}=8^{2/3}=4\\): (C) true.\nHeat absorbed on \\(ab\\): \\(nRT_a\\ln8=2.1\\,nRT_a\\). Heat released on \\(bc\\): \\(\\tfrac32nR(T_a-\\tfrac{T_a}{4})=1.125\\,nRT_a\\), smaller: (A) true.\nIn general \\(\\eta=1-\\dfrac{\\frac32\\left(1-(V_1/V_2)^{2/3}\\right)}{\\ln(V_2/V_1)}\\), free of \\(T\\): (B) true.\n\\(ab\\) is isothermal, so \\(P_a/P_b=V_2/V_1=8\\): (D) false.\n\n**Answer: (A), (B), (C)**"
+    },
+    {
+      "n": 24,
+      "type": "MSQ",
+      "text": "The electric field associated with an electromagnetic wave travelling in vacuum is given by \\(E_0\\sin(3y+4z+\\omega t)\\,\\hat i\\), where \\(\\omega\\) is the angular frequency. All quantities are in SI units. The correct statement(s) about this wave is/are:\n[Given: speed of light in vacuum \\(c=3\\times10^8\\) ms\\(^{-1}\\).]",
+      "options": [
+        {
+          "label": "A",
+          "text": "The wave is travelling in \\(-\\dfrac15(3\\hat j+4\\hat k)\\) direction."
+        },
+        {
+          "label": "B",
+          "text": "The magnitude of the wave vector is 0.5 m\\(^{-1}\\)."
+        },
+        {
+          "label": "C",
+          "text": "The value of \\(\\omega\\) is \\(1.5\\times10^9\\) rad s\\(^{-1}\\)."
+        },
+        {
+          "label": "D",
+          "text": "The magnetic field associated with this wave is given by \\(\\dfrac{E_0}{c}\\sin(3y+4z+\\omega t)(4\\hat j-3\\hat k)\\)."
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Wave Equation of EM Waves",
+      "difficulty": "Moderate",
+      "solution": "A phase \\(\\vec k\\cdot\\vec r+\\omega t\\) means travel along \\(-\\vec k\\): direction \\(-\\frac15(3\\hat j+4\\hat k)\\), (A) true.\n\\(|\\vec k|=\\sqrt{9+16}=5\\) m\\(^{-1}\\): (B) false.\n\\(\\omega=c|\\vec k|=1.5\\times10^9\\) rad s\\(^{-1}\\): (C) true.\n\\(|\\vec B|=E_0/c\\), but \\((4\\hat j-3\\hat k)\\) has length 5, so (D) gives \\(5E_0/c\\); its direction is also reversed (\\(\\hat n\\times\\hat i\\) with \\(\\hat n=-\\frac15(3\\hat j+4\\hat k)\\) is \\(\\frac15(3\\hat k-4\\hat j)\\)). (D) false.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 25,
+      "type": "NAT",
+      "text": "A tank contains two immiscible liquids of densities \\(6\\rho\\) and \\(2\\rho\\). The higher density liquid is filled up to a height \\(L/2\\) from the bottom. A thin rod of density \\(\\rho\\) and length \\(L\\) is fully immersed and hinged at the bottom so that it can oscillate freely, as shown in the figure. If the rod is slightly disturbed from its equilibrium, the time period of small oscillations is \\(\\dfrac{2\\pi}{n}\\sqrt{\\dfrac Lg}\\), where \\(g\\) is the acceleration due to gravity. The value of \\(n\\) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Mechanical Properties of Fluids",
+      "subtopic": "Buoyancy and Oscillation",
+      "difficulty": "Hard",
+      "solution": "Take the rod's cross-section \\(A\\). Tilted by a small \\(\\theta\\), torques about the hinge (all \\(\\propto\\sin\\theta\\approx\\theta\\)):\nbuoyancy on the lower half \\(6\\rho A\\frac L2g\\cdot\\frac L4=\\frac34\\rho AgL^2\\), on the upper half \\(2\\rho A\\frac L2g\\cdot\\frac{3L}{4}=\\frac34\\rho AgL^2\\), both restoring; weight \\(\\rho ALg\\cdot\\frac L2=\\frac12\\rho AgL^2\\), tipping.\nNet restoring torque \\(\\rho AgL^2\\,\\theta\\). With \\(I=\\frac13\\rho AL^3\\): \\(\\omega^2=\\dfrac{3g}{L}\\), so \\(T=\\dfrac{2\\pi}{\\sqrt3}\\sqrt{\\dfrac Lg}\\) and \\(n=\\sqrt3\\approx1.73\\).\n\n**Answer: 1.73** (accepted 1.70 to 1.75)"
+    },
+    {
+      "n": 26,
+      "type": "NAT",
+      "text": "As shown in the figure, five Carnot engines, each with efficiency \\(\\eta\\) and same number of cycles per unit time, are operating between six heat reservoirs. The amount of heat released per cycle by one engine is completely absorbed by the next engine. Consider \\(Q_0\\) to be the amount of heat absorbed per cycle by the first engine and \\(W\\) as the amount of total work done by all the engines per cycle, then the net efficiency of the system is found to be \\(\\eta_{\\text{net}}=\\dfrac{W}{Q_0}=\\dfrac{211}{243}\\). The value of \\(\\eta\\) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "subtopic": "Carnot Engine",
+      "difficulty": "Moderate",
+      "solution": "Each engine passes on a fraction \\(1-\\eta\\) of what it takes in, so the last one rejects \\(Q_5=(1-\\eta)^5Q_0\\) and \\(W=Q_0-Q_5\\).\n\\(1-(1-\\eta)^5=\\dfrac{211}{243}\\Rightarrow(1-\\eta)^5=\\dfrac{32}{243}=\\left(\\dfrac23\\right)^5\\Rightarrow\\eta=\\dfrac13\\approx0.33\\).\n\n**Answer: 0.33** (accepted 0.32 to 0.34)"
+    },
+    {
+      "n": 27,
+      "type": "NAT",
+      "text": "As shown in the figure, an insulated container is fitted with a thermally conducting but immovable partition (\\(P_1\\)) and a freely movable but thermally insulated piston (\\(P_2\\)). The partition \\(P_1\\) with thermal conductivity \\(K\\), cross sectional area \\(A\\) and width \\(x\\) divides the container into two sections, \\(S_1\\) and \\(S_2\\), each containing one mole of a monoatomic gas. The piston \\(P_2\\) moves freely such that the gas in \\(S_2\\) is always at the atmospheric pressure. Initially, the difference between the temperatures of \\(S_1\\) and \\(S_2\\) is \\(\\Delta T_0\\). The time it takes for the temperature difference to become \\(\\dfrac{\\Delta T_0}{2}\\) is \\(nxR/KA\\), where \\(R\\) is the universal gas constant. The value of \\(n\\) is:\n[Given: \\(\\ln2\\approx0.7\\)]",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Thermal Properties of Matter",
+      "subtopic": "Heat Conduction",
+      "difficulty": "Hard",
+      "solution": "Heat flows at \\(\\dfrac{KA}{x}\\Delta T\\). \\(S_1\\) is at constant volume (\\(C_V=\\frac32R\\)), \\(S_2\\) at constant pressure (\\(C_P=\\frac52R\\)):\n\\(\\dfrac{d(\\Delta T)}{dt}=-\\dfrac{KA}{x}\\Delta T\\left(\\dfrac{2}{3R}+\\dfrac{2}{5R}\\right)=-\\dfrac{16KA}{15xR}\\Delta T\\).\nHalving time: \\(t=\\dfrac{15xR}{16KA}\\ln2=\\dfrac{15\\times0.7}{16}\\cdot\\dfrac{xR}{KA}\\approx0.66\\,\\dfrac{xR}{KA}\\).\n\n**Answer: 0.66** (accepted 0.63 to 0.70)"
+    },
+    {
+      "n": 28,
+      "type": "NAT",
+      "text": "A hollow, right circular cone of base radius \\(R\\) and height \\(h\\), with its tip at the origin is rotating about the \\(Z\\)-axis with an angular velocity \\(\\omega\\), as shown in the figure. The cone carries a total charge \\(Q\\) uniformly distributed on its curved surface. The magnitude of magnetic field at a point \\((0,0,z)\\), where \\(z\\gg R\\) and \\(z\\gg h\\), is \\(\\dfrac{n\\mu_0}{4\\pi}\\dfrac{QR^2\\omega}{z^3}\\). The value of \\(n\\) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Dipole Moment",
+      "difficulty": "Hard",
+      "solution": "Far away the cone acts as a magnetic dipole. Let \\(l\\) be the slant length and \\(\\sigma=\\dfrac{Q}{\\pi Rl}\\). A ring at slant distance \\(s\\) from the tip has radius \\(\\rho=sR/l\\) and carries current \\(dI=\\sigma\\,2\\pi\\rho\\,ds\\cdot\\dfrac{\\omega}{2\\pi}\\), so \\(dm=\\pi\\rho^2dI=\\pi\\sigma\\omega\\rho^3ds\\).\n\\(m=\\pi\\sigma\\omega\\dfrac{R^3}{l^3}\\cdot\\dfrac{l^4}{4}=\\dfrac{QR^2\\omega}{4}\\).\nOn the axis, \\(B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{2m}{z^3}=\\dfrac{\\mu_0}{4\\pi}\\cdot\\dfrac12\\cdot\\dfrac{QR^2\\omega}{z^3}\\), so \\(n=0.5\\).\n\n**Answer: 0.50**"
+    },
+    {
+      "n": 29,
+      "type": "MCQ",
+      "text": "List-I shows four configurations made of straight and semi-circular narrow tubes containing air. A sound wave of wavelength \\(\\lambda=0.29\\) m enters these structures at the point \\(S\\) and a sound detector is placed at \\(D\\). Between the points \\(S\\) and \\(D\\), the sound travels only through the tubes. List-II contains the possible smallest values of \\(l\\) (refer to the figures) for which the detector \\(D\\) records maximum amplitude. Ignore effects of sharp corners. [Given \\(\\cos(15^\\circ)=0.97\\)]\nChoose the option that best describes the match between the entries in List-I to those in List-II.\nList-I and List-II are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 4, Q → 3, R → 5, S → 1"
+        },
+        {
+          "label": "B",
+          "text": "P → 4, Q → 3, R → 1, S → 5"
+        },
+        {
+          "label": "C",
+          "text": "P → 3, Q → 4, R → 1, S → 2"
+        },
+        {
+          "label": "D",
+          "text": "P → 3, Q → 4, R → 5, S → 2"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Waves",
+      "subtopic": "Interference of Sound",
+      "difficulty": "Hard",
+      "solution": "The detector is loudest when the two paths differ by \\(\\lambda\\) (the smallest non-zero difference).\n(P) Semicircle on diameter \\(l\\): \\(\\dfrac{\\pi l}{2}-l=0.571\\,l=0.29\\Rightarrow l\\approx0.51\\) m, (3).\n(Q) Up \\(0.5l\\), across \\(l\\), down \\(0.5l\\): \\(2l-l=l=0.29\\) m, (4).\n(R) Up \\(l\\), then a semicircle on the chord \\(\\sqrt2\\,l\\): extra length \\(\\dfrac{\\pi\\sqrt2\\,l}{2}=2.22\\,l=0.29\\Rightarrow l\\approx0.13\\) m, (5).\n(S) Triangle with angles \\(45^\\circ,105^\\circ,30^\\circ\\) on base \\(l\\): the other sides are \\(\\dfrac{l\\sin30^\\circ}{\\sin105^\\circ}\\) and \\(\\dfrac{l\\sin45^\\circ}{\\sin105^\\circ}\\), sum \\(\\dfrac{1.207}{0.97}l=1.244\\,l\\); \\(0.244\\,l=0.29\\Rightarrow l\\approx1.19\\) m, (2).\n\n**Answer: (D)**"
+    },
+    {
+      "n": 30,
+      "type": "MCQ",
+      "text": "In the List-I, four optical effects are mentioned. The physical phenomena of light which are essential to describe these optical effects are given in List-II. Choose the option which describes the correct match between the entries in List-I to those in List-II.\n\n| List-I | List-II |\n|---|---|\n| (P) Colorful sky in north polar region (Aurora Borealis) | (1) Dispersion and reflection |\n| (Q) Partially polarized sun light | (2) Total internal reflection |\n| (R) Rainbow | (3) Diffraction |\n| (S) Dark and bright fringes | (4) Scattering of light by molecules in the atmosphere |\n|  | (5) Emission of radiation from oxygen and nitrogen atoms excited by charged particles |",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 5, Q → 4, R → 1, S → 3"
+        },
+        {
+          "label": "B",
+          "text": "P → 4, Q → 2, R → 1, S → 3"
+        },
+        {
+          "label": "C",
+          "text": "P → 4, Q → 1, R → 2, S → 3"
+        },
+        {
+          "label": "D",
+          "text": "P → 5, Q → 4, R → 1, S → 2"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Wave Optics",
+      "subtopic": "Optical Phenomena",
+      "difficulty": "Easy",
+      "solution": "(P) The aurora is light emitted by oxygen and nitrogen atoms excited by charged particles from the Sun: (5).\n(Q) Sunlight scattered by air molecules is partially polarized: (4).\n(R) A rainbow needs dispersion and internal reflection in raindrops: (1).\n(S) Dark and bright fringes come from diffraction (and interference): (3).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 31,
+      "type": "MCQ",
+      "text": "List-I contains four conducting loops lying in the \\(XY\\) plane, as shown in the figures. The loops are rotating about \\(Z\\) axis passing through the point \\(O\\) with time period \\(T\\) in clockwise direction. The region \\(x>0\\) contains a uniform magnetic field \\(B\\) in the \\(+z\\) direction. List-II contains the qualitative variation of the induced current \\(i(t)\\) for each of these loops. Choose the option which describes the correct match between the entries in List-I to those in List-II.\nList-I and List-II are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 5, Q → 4, R → 1, S → 3"
+        },
+        {
+          "label": "B",
+          "text": "P → 3, Q → 2, R → 5, S → 4"
+        },
+        {
+          "label": "C",
+          "text": "P → 3, Q → 2, R → 1, S → 4"
+        },
+        {
+          "label": "D",
+          "text": "P → 5, Q → 1, R → 2, S → 3"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Motional EMF",
+      "difficulty": "Hard",
+      "solution": "The emf is \\(-\\dfrac{d\\Phi}{dt}\\), where \\(\\Phi=B\\times\\)(area of the loop in \\(x>0\\)). A circular sector crossing the \\(y\\)-axis changes that area at a constant rate \\(\\tfrac12BR^2\\omega\\).\n(P) The semicircle is always crossing the \\(y\\)-axis: entering for half a turn, leaving for the other half. Constant current, reversing at \\(T/2\\): (3).\n(Q) Two \\(60^\\circ\\) sectors: each crosses for a sixth of a turn, so pulses of current, entering then leaving: (2).\n(R) One \\(60^\\circ\\) sector: one pulse entering, a gap, one pulse leaving: (1).\n(S) The two sectors are opposite: one enters as the other leaves, so the area in the field never changes and no current flows: (4).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 32,
+      "type": "MCQ",
+      "text": "List-I shows four planar structures made of uniform solid rods each of mass \\(m\\) and length \\(l\\). In the List-II the possible moment of inertia of these structures about an axis \\(OCO'\\), which lies in the plane of the structures, are given.\nChoose the option that describes the correct match between the entries in List-I to those in List-II.\nList-I and List-II are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 5, Q → 1, R → 4, S → 2"
+        },
+        {
+          "label": "B",
+          "text": "P → 1, Q → 3, R → 4, S → 2"
+        },
+        {
+          "label": "C",
+          "text": "P → 5, Q → 3, R → 2, S → 1"
+        },
+        {
+          "label": "D",
+          "text": "P → 5, Q → 4, R → 2, S → 1"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "System of Particles and Rotational Motion",
+      "subtopic": "Moment of Inertia",
+      "difficulty": "Moderate",
+      "solution": "A rod of length \\(l\\) with one end on the axis, at angle \\(\\alpha\\) to it: \\(I=\\tfrac13ml^2\\sin^2\\alpha\\).\n(P) Two rods at \\(45^\\circ\\): \\(2\\cdot\\tfrac13ml^2\\cdot\\tfrac12=\\tfrac13ml^2\\), (5).\n(Q) Two sides at \\(60^\\circ\\): \\(2\\cdot\\tfrac13ml^2\\cdot\\tfrac34=\\tfrac12ml^2\\); the base is parallel to the axis at distance \\(\\tfrac{\\sqrt3}{2}l\\): \\(\\tfrac34ml^2\\). Total \\(\\tfrac54ml^2\\), (1).\n(R) Square about its diagonal: four rods at \\(45^\\circ\\) with an end on the axis: \\(4\\cdot\\tfrac16ml^2=\\tfrac23ml^2\\), (4).\n(S) Two rods at \\(30^\\circ\\): \\(2\\cdot\\tfrac13ml^2\\cdot\\tfrac14=\\tfrac16ml^2\\), (2).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 33,
+      "type": "MCQ",
+      "text": "An ideal gas (0.5 mol), initially at 2 bar pressure, is compressed at a constant temperature of 600 K in two steps: first, against a constant external pressure of \\(P\\) bar (\\(2<P<8\\)), and then against constant external pressure of 8 bar. At each step, the compression is stopped only when the pressure of the gas becomes equal to the external pressure. The total work done on the gas in these steps is \\(W\\). Considering all possible values of \\(P\\) (\\(2<P<8\\)) and taking the gas constant as \\(R\\) (in J K\\(^{-1}\\) mol\\(^{-1}\\)), the minimum value of \\(|W|\\) (in J) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(207R\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(600R\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(630R\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(900R\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Thermodynamics",
+      "subtopic": "Work in Irreversible Processes",
+      "difficulty": "Moderate",
+      "solution": "\\(nRT=0.5\\times600R=300R\\), so \\(V=\\dfrac{300R}{p}\\) at pressure \\(p\\).\n\\(W=P\\left(V_2-V_P\\right)+8\\left(V_P-V_8\\right)=300R\\left[P\\left(\\tfrac12-\\tfrac1P\\right)+8\\left(\\tfrac1P-\\tfrac18\\right)\\right]=300R\\left[\\dfrac P2+\\dfrac8P-2\\right]\\).\nThis is least when \\(\\dfrac P2=\\dfrac8P\\), i.e. \\(P=4\\): \\(W=300R(2+2-2)=600R\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 34,
+      "type": "MCQ",
+      "text": "For a reversible reaction \\(\\mathbf R\\rightleftharpoons\\mathbf P\\), at constant temperature, both the forward and the backward reactions are first order elementary reactions with rate constants \\(k_f\\) and \\(k_b\\), respectively. At time zero, the concentration of \\(\\mathbf R\\) is \\([\\mathbf R]_0\\) and the concentration of \\(\\mathbf P\\) is zero. At any given time, \\([\\mathbf R]\\) and \\([\\mathbf P]\\) are the concentrations of \\(\\mathbf R\\) and \\(\\mathbf P\\), respectively. If \\(k_b=4k_f\\), the correct graphical representation of the reaction is (the four plots are in the figure)",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Chemical Kinetics",
+      "subtopic": "Reversible First-order Reactions",
+      "difficulty": "Easy",
+      "solution": "At equilibrium \\(k_f[\\mathbf R]=k_b[\\mathbf P]\\), so \\(\\dfrac{[\\mathbf P]}{[\\mathbf R]}=\\dfrac{k_f}{k_b}=\\dfrac14\\). With \\([\\mathbf R]+[\\mathbf P]=[\\mathbf R]_0\\), the curves level off at \\([\\mathbf R]/[\\mathbf R]_0=0.8\\) and \\([\\mathbf P]/[\\mathbf R]_0=0.2\\), approached exponentially: plot (C).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 35,
+      "type": "MCQ",
+      "text": "The correct order of dipole moments for the given species is",
+      "options": [
+        {
+          "label": "A",
+          "text": "BF\\(_3\\) = NH\\(_4^+\\) < NF\\(_3\\) < NH\\(_3\\)"
+        },
+        {
+          "label": "B",
+          "text": "BF\\(_3\\) < NH\\(_4^+\\) < NF\\(_3\\) < NH\\(_3\\)"
+        },
+        {
+          "label": "C",
+          "text": "NH\\(_4^+\\) < BF\\(_3\\) < NH\\(_3\\) < NF\\(_3\\)"
+        },
+        {
+          "label": "D",
+          "text": "BF\\(_3\\) < NH\\(_4^+\\) < NH\\(_3\\) < NF\\(_3\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding and Molecular Structure",
+      "subtopic": "Dipole Moment",
+      "difficulty": "Easy",
+      "solution": "BF\\(_3\\) (trigonal planar) and NH\\(_4^+\\) (tetrahedral) are symmetric: both have zero dipole moment.\nIn NH\\(_3\\) the lone pair's moment adds to the N-H bond moments (about 1.47 D); in NF\\(_3\\) the N-F bond moments point away from the lone pair and largely cancel it (about 0.23 D).\nSo BF\\(_3\\) = NH\\(_4^+\\) < NF\\(_3\\) < NH\\(_3\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 36,
+      "type": "MCQ",
+      "text": "Considering LiBH\\(_4\\) reduces an ester group to the corresponding alcohol and does not reduce a carboxylic acid group, the correct statement about the major products \\(\\mathbf P\\), \\(\\mathbf Q\\), \\(\\mathbf R\\) and \\(\\mathbf S\\) is (the reactions are in the figure)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathbf P\\) & \\(\\mathbf Q\\) are identical, and \\(\\mathbf R\\) & \\(\\mathbf S\\) are diastereomers."
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathbf P\\) & \\(\\mathbf Q\\) are diastereomers, and \\(\\mathbf R\\) & \\(\\mathbf S\\) are identical."
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathbf P\\) & \\(\\mathbf Q\\) are diastereomers, and \\(\\mathbf R\\) & \\(\\mathbf S\\) are diastereomers."
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathbf P\\) & \\(\\mathbf Q\\) are identical, and \\(\\mathbf R\\) & \\(\\mathbf S\\) are identical."
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Selective Reduction and Lactones",
+      "difficulty": "Hard",
+      "solution": "Ring carbon C1 carries a CH\\(_2\\)CO\\(_2\\)Et arm and a CH\\(_2\\)CO\\(_2\\)H arm, on opposite faces.\nLiBH\\(_4\\) reduces the ester arm to CH\\(_2\\)CH\\(_2\\)OH; that alcohol and the untouched acid close a spiro six-membered lactone. BH\\(_3\\) instead reduces the acid arm to CH\\(_2\\)CH\\(_2\\)OH, which closes the same ring with the ester.\nBoth products are the same spiro lactone, but the carbonyl sits on the arm that was on the opposite face in each, so relative to the ring CH\\(_3\\) the two are cis/trans isomers: diastereomers. The same holds for the second substrate (CH\\(_3\\) on C3).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 37,
+      "type": "MSQ",
+      "text": "The 2s and the 2p orbital energies of hydrogen atom are \\(E_{2s}(\\text H)\\) and \\(E_{2p}(\\text H)\\), respectively. The 2s and the 2p orbital energies of lithium atom are \\(E_{2s}(\\text{Li})\\) and \\(E_{2p}(\\text{Li})\\), respectively. The correct option(s) about the orbital energies is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(E_{2s}(\\text{Li})<E_{2p}(\\text{Li})\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(E_{2s}(\\text H)=E_{2p}(\\text H)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(E_{2p}(\\text H)<E_{2s}(\\text{Li})\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(E_{2s}(\\text H)>E_{2s}(\\text{Li})\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "subtopic": "Orbital Energies",
+      "difficulty": "Moderate",
+      "solution": "In hydrogen (one electron) the energy depends on \\(n\\) alone, so 2s and 2p are equal: (B) true.\nIn lithium the 2s electron penetrates the 1s core and feels a higher effective charge, so \\(E_{2s}<E_{2p}\\): (A) true.\n\\(E_{2s}(\\text{Li})\\approx-5.4\\) eV (the ionisation energy of Li) while \\(E_{2s}(\\text H)=E_{2p}(\\text H)=-3.4\\) eV. So \\(E_{2p}(\\text H)>E_{2s}(\\text{Li})\\): (C) false, (D) true.\n\n**Answer: (A), (B), (D)**"
+    },
+    {
+      "n": 38,
+      "type": "MSQ",
+      "text": "\\(\\text{MnO}_2+\\text{Conc. HCl}\\longrightarrow\\text{MnCl}_2+\\mathbf X\\text{ (greenish yellow gas)}+\\text H_2\\text O\\)\n\\(\\text{NH}_3+\\mathbf X\\text{ (excess)}\\longrightarrow\\mathbf Y+\\text{HCl}\\)\n\\(\\mathbf X+\\text F_2\\text{ (excess)}\\xrightarrow{573\\text{ K}}\\mathbf Z\\)\nCorrect statement(s) about the compounds \\(\\mathbf X\\), \\(\\mathbf Y\\) and \\(\\mathbf Z\\) is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathbf X\\) is used for sterilizing drinking water."
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathbf Y\\) has a planar structure."
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathbf Z\\) is used in the enrichment of \\(^{235}\\)U."
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathbf Y\\) is a stronger Lewis base than ammonia."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The p-Block Elements",
+      "subtopic": "Chlorine and Interhalogens",
+      "difficulty": "Moderate",
+      "solution": "\\(\\mathbf X\\) = Cl\\(_2\\); with excess Cl\\(_2\\), NH\\(_3\\) gives \\(\\mathbf Y\\) = NCl\\(_3\\); Cl\\(_2\\) + excess F\\(_2\\) at 573 K gives \\(\\mathbf Z\\) = ClF\\(_3\\).\n(A) Chlorine sterilises drinking water: true.\n(B) NCl\\(_3\\) is pyramidal (a lone pair on N): false.\n(C) ClF\\(_3\\) fluorinates uranium to UF\\(_6\\), used to separate \\(^{235}\\)U: true.\n(D) The electronegative Cl atoms pull density off N, so NCl\\(_3\\) is a weaker base than NH\\(_3\\): false.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 39,
+      "type": "MSQ",
+      "text": "Reaction of PtF\\(_6\\) with oxygen (O\\(_2\\)) gas results in the formation of an ionic compound, \\(\\mathbf X^+\\mathbf Y^-\\).\nCorrect statement(s) is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "The bond order of \\(\\mathbf X^+\\) is 1.5."
+        },
+        {
+          "label": "B",
+          "text": "Valence \\(d\\)-orbitals of the metal ion in \\(\\mathbf X^+\\mathbf Y^-\\) has 5 electrons."
+        },
+        {
+          "label": "C",
+          "text": "PtF\\(_6\\) acts as an oxidant in this reaction."
+        },
+        {
+          "label": "D",
+          "text": "PtF\\(_6\\) acts as a fluorinating agent in this reaction."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The p-Block Elements",
+      "subtopic": "Noble Gas Chemistry and Oxidising Agents",
+      "difficulty": "Moderate",
+      "solution": "\\(\\text O_2+\\text{PtF}_6\\to\\text O_2^+[\\text{PtF}_6]^-\\).\n(A) O\\(_2^+\\) has bond order 2.5: false.\n(B) In [PtF\\(_6\\)]\\(^-\\), Pt is +5: \\(5d^5\\): true.\n(C) PtF\\(_6\\) takes an electron from O\\(_2\\): it is the oxidant. True.\n(D) No fluorine is transferred to oxygen: false.\n\n**Answer: (B), (C)**"
+    },
+    {
+      "n": 40,
+      "type": "MSQ",
+      "text": "In the following reaction sequence (shown in the figure), \\(\\mathbf Q\\), \\(\\mathbf R\\), \\(\\mathbf S\\) and \\(\\mathbf T\\) are the major products.\nThe correct statement(s) about \\(\\mathbf Q\\), \\(\\mathbf R\\), \\(\\mathbf S\\) and \\(\\mathbf T\\) is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathbf S\\) on warming with ammoniacal AgNO\\(_3\\) results in the formation of silver mirror."
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathbf Q\\) on treatment with Cl\\(_2\\)(excess)/UV gives gammaxane."
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathbf T\\) is a heterocyclic compound."
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathbf R\\) on acid catalyzed intramolecular cyclization followed by treatment with Zn-Hg/HCl gives 9,10-dihydroxyanthracene."
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Reaction Sequences",
+      "difficulty": "Hard",
+      "solution": "Kolbe electrolysis of sodium butanoate couples two propyl groups: hexane. V\\(_2\\)O\\(_5\\) at 500 °C aromatises it: \\(\\mathbf Q\\) = benzene.\nFriedel-Crafts acylation with phthalic anhydride: \\(\\mathbf R\\) = 2-benzoylbenzoic acid. PCl\\(_5\\) then Rosenmund reduction: \\(\\mathbf S\\) = 2-benzoylbenzaldehyde. Hydrazine condenses with both carbonyls: \\(\\mathbf T\\) = 1-phenylphthalazine.\n(A) \\(\\mathbf S\\) is an aldehyde: Tollens' silver mirror. True.\n(B) Benzene + Cl\\(_2\\)/UV gives C\\(_6\\)H\\(_6\\)Cl\\(_6\\) (gammaxane). True.\n(C) Phthalazine has two ring N atoms: heterocyclic. True.\n(D) \\(\\mathbf R\\) cyclises to anthraquinone, and Clemmensen reduction removes the C=O oxygens, giving 9,10-dihydroanthracene, not a dihydroxy compound. False.\n\n**Answer: (A), (B), (C)**"
+    },
+    {
+      "n": 41,
+      "type": "NAT",
+      "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are \\(m_1\\) and \\(m_2\\), respectively. In the second cylinder, the masses of He and Ar are \\(m_2\\) and \\(m_1\\), respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of \\((m_1/m_2)\\) is ____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts of Chemistry",
+      "subtopic": "Gas Mixtures",
+      "difficulty": "Moderate",
+      "solution": "With molar mass \\(M\\) for He: \\(n_1=\\dfrac{m_1}{M}+\\dfrac{m_2}{10M}\\), \\(n_2=\\dfrac{m_2}{M}+\\dfrac{m_1}{10M}\\).\nSame \\(V\\) and \\(T\\), so \\(n_1=5n_2\\): \\(m_1+\\dfrac{m_2}{10}=5m_2+\\dfrac{m_1}{2}\\Rightarrow\\dfrac{m_1}{2}=4.9m_2\\Rightarrow\\dfrac{m_1}{m_2}=9.8\\).\n\n**Answer: 9.80**"
+    },
+    {
+      "n": 42,
+      "type": "NAT",
+      "text": "The total number of all possible isomers for the square planar complex with formula K[M(NCS)(NO\\(_2\\))(gly)] is ____.\n(M = metal ion and gly = NH\\(_2\\)CH\\(_2\\)COO\\(^-\\))",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Isomerism in Complexes",
+      "difficulty": "Moderate",
+      "solution": "Square planar M(AB)cd with an unsymmetrical chelate (glycinate binds through N and O) has 2 geometrical isomers: the NCS group trans to N or trans to O.\nBoth monodentate ligands are ambidentate: thiocyanato (-SCN) or isothiocyanato (-NCS), nitro (-NO\\(_2\\)) or nitrito (-ONO): \\(2\\times2=4\\) linkage combinations.\nTotal \\(2\\times4=8\\).\n\n**Answer: 8**"
+    },
+    {
+      "n": 43,
+      "type": "NAT",
+      "text": "The sum of total number of carbonyl groups ( >C=O ) present in the major products \\(\\mathbf X\\) and \\(\\mathbf Y\\) in the following reactions (shown in the figure) is ____.",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Decarboxylation",
+      "difficulty": "Moderate",
+      "solution": "First reaction: each CO\\(_2\\)H sits on a carbon \\(\\alpha\\) to the ketone, so both are \\(\\beta\\)-keto acids and both lose CO\\(_2\\) on heating: \\(\\mathbf X\\) = pentan-3-one, 1 C=O.\nSecond reaction: the CO\\(_2\\)H groups are on carbons \\(\\beta\\) to the ring ketone (\\(\\gamma\\)-keto acid), which does not decarboxylate on heating; the trans-1,2-diacid on a five-membered ring does not form an anhydride. \\(\\mathbf Y\\) keeps 3 C=O.\nSum \\(=1+3=4\\).\n\n**Answer: 4**"
+    },
+    {
+      "n": 44,
+      "type": "NAT",
+      "text": "Treatment of buta-1,3-diyne with NaNH\\(_2\\) (2 equivalents), followed by reaction with excess of trans-CH\\(_3\\)-CH=CH-CH\\(_2\\)-Br gives \\(\\mathbf X\\) as the major product. The maximum number of carbon atoms that are collinear (in a straight line) in \\(\\mathbf X\\) is ____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Hydrocarbons",
+      "subtopic": "Alkynes and Hybridisation",
+      "difficulty": "Moderate",
+      "solution": "NaNH\\(_2\\) removes both terminal H atoms; each acetylide is alkylated: \\(\\mathbf X\\) = CH\\(_3\\)CH=CHCH\\(_2\\)-C≡C-C≡C-CH\\(_2\\)CH=CHCH\\(_3\\).\nThe four sp carbons and the two CH\\(_2\\) carbons bonded to them lie on one straight line: 6 carbons.\n\n**Answer: 6**"
+    },
+    {
+      "n": 45,
+      "type": "MCQ",
+      "text": "List-I contains various physical/chemical processes, and List-II contains combinations of changes in enthalpy (ΔH) and entropy (ΔS). Match each entry in List-I to the appropriate entry in List-II, and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) Physisorption | (1) \\(\\Delta H>0\\) and \\(\\Delta S>0\\) |\n| (Q) Diamond \\(\\longrightarrow\\) Graphite | (2) \\(\\Delta H<0\\) and \\(\\Delta S<0\\) |\n| (R) Denaturation of protein | (3) \\(\\Delta H<0\\) and \\(\\Delta S=0\\) |\n| (S) Propene \\(\\longrightarrow\\) Cyclopropane | (4) \\(\\Delta H>0\\) and \\(\\Delta S<0\\) |\n|  | (5) \\(\\Delta H<0\\) and \\(\\Delta S>0\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 2; Q → 3; R → 5; S → 4"
+        },
+        {
+          "label": "B",
+          "text": "P → 4; Q → 3; R → 5; S → 1"
+        },
+        {
+          "label": "C",
+          "text": "P → 2; Q → 5; R → 1; S → 4"
+        },
+        {
+          "label": "D",
+          "text": "P → 2; Q → 5; R → 1; S → 3"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Thermodynamics",
+      "subtopic": "Enthalpy and Entropy Changes",
+      "difficulty": "Moderate",
+      "solution": "(P) Adsorption releases heat and orders the gas on the surface: \\(\\Delta H<0\\), \\(\\Delta S<0\\), (2).\n(Q) Graphite is the stable form (\\(\\Delta H\\approx-1.9\\) kJ mol\\(^{-1}\\)) and is less ordered than diamond: (5).\n(R) Unfolding a protein breaks many weak bonds (endothermic) and frees the chain: (1).\n(S) Cyclopropane is strained (higher enthalpy) and the ring locks the chain: (4).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 46,
+      "type": "MCQ",
+      "text": "Consider the following species:\nSOCl\\(_2\\), XeOF\\(_4\\), ClF\\(_3\\), ClF\\(_5\\), XeF\\(_5^+\\), SO\\(_3^{2-}\\), XeF\\(_3^+\\), SF\\(_4\\)\nList-I contains different molecular shapes and List-II contains total number of species with the same molecular shapes from the given species. Match each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) See-saw | (1) one |\n| (Q) T-Shaped | (2) two |\n| (R) Trigonal Planar | (3) three |\n| (S) Square Pyramidal | (4) four |\n|  | (5) zero |",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 1; Q → 2; R → 5; S → 3"
+        },
+        {
+          "label": "B",
+          "text": "P → 5; Q → 4; R → 2; S → 3"
+        },
+        {
+          "label": "C",
+          "text": "P → 3; Q → 2; R → 1; S → 4"
+        },
+        {
+          "label": "D",
+          "text": "P → 1; Q → 3; R → 5; S → 4"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding and Molecular Structure",
+      "subtopic": "VSEPR Shapes",
+      "difficulty": "Moderate",
+      "solution": "SOCl\\(_2\\): trigonal pyramidal. XeOF\\(_4\\): square pyramidal. ClF\\(_3\\): T-shaped. ClF\\(_5\\): square pyramidal. XeF\\(_5^+\\): square pyramidal. SO\\(_3^{2-}\\): trigonal pyramidal. XeF\\(_3^+\\): T-shaped. SF\\(_4\\): see-saw.\nSee-saw 1, T-shaped 2, trigonal planar 0, square pyramidal 3.\n\n**Answer: (A)**"
+    },
+    {
+      "n": 47,
+      "type": "MCQ",
+      "text": "The List-II contains products obtained from the reaction of compounds in List-I with O\\(_3\\)/Zn-H\\(_2\\)O followed by cyclization (via more stable enolate) in the presence of aqueous NaOH. Match each entry in List-I with appropriate entry in List-II and choose the correct option.\nList-I and List-II are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 2; Q → 4; R → 1; S → 3"
+        },
+        {
+          "label": "B",
+          "text": "P → 3; Q → 4; R → 5; S → 2"
+        },
+        {
+          "label": "C",
+          "text": "P → 2; Q → 1; R → 5; S → 3"
+        },
+        {
+          "label": "D",
+          "text": "P → 3; Q → 5; R → 4; S → 2"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Ozonolysis and Intramolecular Aldol",
+      "difficulty": "Hard",
+      "solution": "Ozonolysis cuts the ring-fusion double bond into two ring ketones, giving a medium-ring diketone. In NaOH the more stable (more substituted) enolate, at a CH(CH\\(_3\\)) carbon next to one C=O, attacks the other C=O across the ring, closing a new pair of fused rings with an OH at the new fusion carbon and the CH\\(_3\\) on the other fusion carbon next to the remaining C=O.\nFollowing each substrate through: P (6,6 with CH\\(_3\\) next to the fusion on both rings) gives the 5,7 product (2); Q gives the 6,6 product (1); R gives (5); S gives the 5,7 product (3).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 48,
+      "type": "MCQ",
+      "text": "Match the major products obtained in the reactions given in List-I with the corresponding structures in List-II and choose the correct option.\nList-I and List-II are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 2; Q → 1; R → 5; S → 4"
+        },
+        {
+          "label": "B",
+          "text": "P → 1; Q → 2; R → 4; S → 5"
+        },
+        {
+          "label": "C",
+          "text": "P → 1; Q → 2; R → 3; S → 4"
+        },
+        {
+          "label": "D",
+          "text": "P → 2; Q → 1; R → 3; S → 5"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Oximes, Nitriles and Aromatic Substitution",
+      "difficulty": "Hard",
+      "solution": "(P) In aqueous NaOH the aldoxime dehydrates to the nitrile, and the Br, now activated by the para NO\\(_2\\) and the ortho CN, is replaced by OH: 2-hydroxy-5-nitrobenzonitrile, (1).\n(Q) Ac\\(_2\\)O acetylates the oxime and Na\\(_2\\)CO\\(_3\\) eliminates acetic acid: the nitrile, with Br kept, (2).\n(R) The ketoxime cannot dehydrate to a nitrile; its O\\(^-\\) displaces the activated ortho Br (intramolecular aromatic substitution): 3-methyl-5-nitro-1,2-benzisoxazole, (4).\n(S) Mild aqueous Na\\(_2\\)CO\\(_3\\) only hydrolyses the O-acetyl group, giving back the ketoxime, (5).\n\n**Answer: (B)**"
+    }
+  ]
+}
