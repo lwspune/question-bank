@@ -91,3 +91,39 @@ export function pickStartNext(
 export function startNextExam(input: { focusSlug: string | null; targets: readonly string[] }): string | null {
   return input.focusSlug ?? input.targets[0] ?? null;
 }
+
+export type NotStartedChapter = {
+  chapterId: string;
+  chapter: string;
+  /** Its weight in a paper, or null when no published paper asks it at least
+   *  once on average (or the exam has no published paper). */
+  weight: ChapterWeight | null;
+  questionCount: number;
+};
+
+/**
+ * The Map tab's "Not started" (2026-12-08): EVERY chapter its line counts as
+ * not started, not a top three, so the list and the number agree. Chapters a
+ * paper asks at least once go first, most marks first, at their highest weight
+ * (as pickStartNext); the rest follow by how many questions they hold, then
+ * by name.
+ */
+export function rankNotStarted(
+  chapters: readonly { chapterId: string; chapterName: string; questionCount: number }[],
+  weights: readonly ChapterWeight[]
+): NotStartedChapter[] {
+  const best = new Map<string, ChapterWeight>();
+  for (const w of weights) {
+    if (w.qPerPaper < MIN_QUESTIONS_PER_PAPER) continue;
+    const have = best.get(w.chapterId);
+    if (!have || w.marksPerPaper > have.marksPerPaper) best.set(w.chapterId, w);
+  }
+  return chapters
+    .map((c) => ({ chapterId: c.chapterId, chapter: c.chapterName, weight: best.get(c.chapterId) ?? null, questionCount: c.questionCount }))
+    .sort((a, b) => {
+      if (a.weight && b.weight) return b.weight.marksPerPaper - a.weight.marksPerPaper || a.chapter.localeCompare(b.chapter);
+      if (a.weight) return -1;
+      if (b.weight) return 1;
+      return b.questionCount - a.questionCount || a.chapter.localeCompare(b.chapter);
+    });
+}

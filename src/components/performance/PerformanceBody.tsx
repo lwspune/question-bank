@@ -38,6 +38,7 @@ import { cn } from "@/lib/utils";
 import { EMPTY_TAXONOMY_LINKS, browseExtrasHref, openLabel, topicHref, type TaxonomyLinks } from "@/lib/performance/links";
 import type { Lane, Performance, Summary } from "@/lib/performance/compute";
 import { buildFocusAreas } from "@/lib/performance/focusAreas";
+import { heroGap, marksPhrase, projectionReady, testedView } from "@/lib/performance/projectionView";
 import type { LaneNav } from "@/lib/performance/laneNav";
 import {
   clockAdvice,
@@ -193,8 +194,13 @@ function Hero({
   headerAction?: ReactNode;
 }) {
   const trend = trendLine(summary, viewer);
-  const projection = lane?.projection ?? null;
-  const topGap = projection?.rows[0];
+  // Under a quarter of the paper's marks tested, the projection is mostly
+  // zeros (2026-12-08): the hero shows answers right and says when it comes.
+  const pending = lane?.projection ?? null;
+  const projection = projectionReady(pending) ? pending : null;
+  // Tested chapters only (2026-12-08): an untested one's "gap" is its whole
+  // weight, which is the Map's news, not this paper report's.
+  const topGap = projection ? heroGap(projection) : null;
   const laneName = lane ? `${lane.exam} ${lane.subject}` : null;
   // The student page's h1 is the greeting in its header (2026-11-08).
   const Heading = viewer === "self" ? "h2" : "p";
@@ -234,14 +240,20 @@ function Hero({
                     {projection ? "Projected score" : "Answers right"} ·{" "}
                     <span className="font-semibold text-white">{laneName}</span>
                   </p>
-                  {projection && topGap && topGap.gap >= 1 ? (
+                  {projection && topGap ? (
                     <p className="mt-1 text-xl font-bold leading-snug sm:text-2xl">
                       {viewer === "self" ? "You" : "They"} could add{" "}
-                      <span className="text-cyan-200">{Math.round(topGap.gap)} marks</span> in {topGap.chapter} alone.
+                      <span className="text-cyan-200">{marksPhrase(topGap.gap)}</span> in {topGap.chapter} alone.
                     </p>
                   ) : (
                     <p className="mt-1 text-xl font-bold leading-snug sm:text-2xl">
                       {lane.judged} questions answered across {lane.attempts} paper{lane.attempts === 1 ? "" : "s"}.
+                    </p>
+                  )}
+                  {pending && !projection && (
+                    <p className="mt-1 text-sm text-blue-100">
+                      {viewer === "self" ? "Your" : "Their"} projected score shows once {viewer === "self" ? "your" : "their"}{" "}
+                      papers cover chapters worth a quarter of the marks.
                     </p>
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -310,10 +322,11 @@ function Ring({ value, max, caption, suffix = "" }: { value: number; max: number
 }
 
 function LaneView({ lane, links, viewer }: { lane: Lane; links: TaxonomyLinks; viewer: Viewer }) {
-  const focus = buildFocusAreas(lane.exam, lane.subject, lane.chapters);
+  const focus = viewer === "self" ? null : buildFocusAreas(lane.exam, lane.subject, lane.chapters);
   const well = wentWell(lane);
   const fixes = fixNext(lane, viewer);
   const yours = viewer === "self" ? "your" : "their";
+  const tested = lane.projection ? testedView(lane.projection) : null;
 
   return (
     <div className="space-y-8">
@@ -355,12 +368,29 @@ function LaneView({ lane, links, viewer }: { lane: Lane; links: TaxonomyLinks; v
         </div>
       )}
 
-      {lane.projection && (
+      {tested && (
         <Section
           title={`Where ${yours} missing marks are`}
-          note={`Biggest gain first. The bar is what ${viewer === "self" ? "you score" : "they score"} now out of what the chapter is worth.`}
+          note={`Chapters from ${yours} papers, biggest gain first. The bar is what ${viewer === "self" ? "you score" : "they score"} now out of what the chapter is worth.`}
         >
-          <ProjectionList projection={lane.projection} links={links} />
+          {tested.projection.rows.length > 0 && <ProjectionList projection={tested.projection} links={links} />}
+          {tested.untested > 0 && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              {tested.untested} {tested.untested === 1 ? "chapter" : "chapters"} not in {yours} papers yet.
+              {viewer === "self" && (
+                <>
+                  {" "}
+                  <Link
+                    href={`/me/map?exam=${encodeURIComponent(lane.exam)}&subject=${encodeURIComponent(lane.subject)}`}
+                    prefetch={false}
+                    className="font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    See them on your Map
+                  </Link>
+                </>
+              )}
+            </p>
+          )}
         </Section>
       )}
 
@@ -374,13 +404,15 @@ function LaneView({ lane, links, viewer }: { lane: Lane; links: TaxonomyLinks; v
           <span className="min-w-0">
             <span className="block font-semibold">More detail</span>
             <span className="block text-xs text-muted-foreground">
-              Where to start · {viewer === "self" ? "Your" : "Their"} chapters · Most mistakes · Left blank · By difficulty
+              {viewer === "self" ? "Your chapters" : "Where to start · Their chapters"} · Most mistakes · Left blank · By difficulty
             </span>
           </span>
           <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
         </summary>
         <div className="space-y-8 border-t p-4 sm:p-5">
-          {focus && (focus.startHere.length > 0 || focus.readyToLearn.length > 0) && (
+          {/* Staff only since 2026-12-08: a student's "which chapter first" is
+              Fix next here and Not started on the Map. */}
+          {viewer !== "self" && focus && (focus.startHere.length > 0 || focus.readyToLearn.length > 0) && (
             <Section
               title="Where to start"
               note="The weakest chapter that other weak chapters build on. Fix it first and the others get easier."

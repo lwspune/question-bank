@@ -19,7 +19,7 @@ export const BAND_LABEL: Record<Band, string> = {
   weak: "to fix",
   mid: "nearly there",
   mastered: "mastered",
-  unknown: "not tested yet",
+  unknown: "too few answers",
 };
 
 /**

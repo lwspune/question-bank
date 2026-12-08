@@ -13,7 +13,7 @@
  * accordion and the focus card can never disagree about what "weak" means.
  *
  * "unknown" is a band, not an absence: a subtopic under the evidence floor
- * renders as a grey dot and counts in the totals, because "not tested yet" is
+ * renders as a grey dot and counts in the totals, because "too few answers" is
  * a true thing to say about it and a missing dot would read as "nothing here".
  *
  * No I/O. Spec: tests/performance-mastery-map.test.ts.
@@ -49,7 +49,7 @@ export type MapTile = {
   chapter: string;
   dots: MapDot[];
   counts: BandCounts;
-  /** Plain-words state: "1 to fix", "all mastered", "not tested yet". */
+  /** Plain-words state: "1 to fix", "all mastered", "too few answers". */
   label: string;
   /** Link C for the whole chapter. */
   href: string;
@@ -78,7 +78,7 @@ const zero = (): BandCounts => ({ weak: 0, mid: 0, mastered: 0, unknown: 0 });
 
 export function labelFor(c: BandCounts): string {
   const measured = c.weak + c.mid + c.mastered;
-  if (measured === 0) return "not tested yet";
+  if (measured === 0) return "too few answers";
   if (c.weak > 0) return `${c.weak} to fix`;
   if (c.mid > 0) return `${c.mid} nearly there`;
   return "all mastered";
@@ -131,32 +131,6 @@ export function buildMasteryMap(lane: Lane): MasteryMap {
     subtopics += t.dots.length;
   }
   return { exam: lane.exam, subject: lane.subject, tiles, totals, subtopics };
-}
-
-/** Subtopics mastered across every lane: the Progress tab's tile (2026-11-08),
- *  the map's green dots summed over every exam and subject. */
-export function masteredCount(lanes: readonly Lane[]): number {
-  return masteryTotals(lanes).mastered;
-}
-
-/** The Progress tile's numbers: mastered, out of every subtopic on the map. */
-export function masteryTile(lanes: readonly Lane[]): { mastered: number; of: number } {
-  const t = masteryTotals(lanes);
-  return { mastered: t.mastered, of: BAND_ORDER.reduce((n, b) => n + t[b], 0) };
-}
-
-/**
- * Every band summed across lanes (2026-11-10): the subtopics the mastered
- * count is out of, for the Progress tile's ring. One sum, so the ring's
- * "12 of 31" and the map's legend can never disagree.
- */
-export function masteryTotals(lanes: readonly Lane[]): BandCounts {
-  const totals: BandCounts = { weak: 0, mid: 0, mastered: 0, unknown: 0 };
-  for (const lane of lanes) {
-    const t = buildMasteryMap(lane).totals;
-    for (const b of BAND_ORDER) totals[b] += t[b];
-  }
-  return totals;
 }
 
 /**

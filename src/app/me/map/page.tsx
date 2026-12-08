@@ -11,23 +11,25 @@ import { surfaceViewedEvent } from "@/lib/activity/views";
 import { getOwnPerformance, getOwnPracticeEvidence } from "@/lib/performance/service";
 import { buildPerformance } from "@/lib/performance/compute";
 import { latestEvidenceExam, withPractice } from "@/lib/performance/practice";
-import { buildLaneNav } from "@/lib/performance/laneNav";
-import { buildMasteryMap, masteryTile, type Band } from "@/lib/performance/masteryMap";
+import { buildMasteryMap, type Band } from "@/lib/performance/masteryMap";
 import MapTileCard, { BAND_DOT, BAND_LABEL } from "@/components/performance/MapTile";
 import { cn } from "@/lib/utils";
 import { drillHref } from "@/lib/drill/from";
 import { isIntlHost } from "@/lib/sites/intl";
 import { forSite } from "@/lib/sites/siteScope";
 import MeHeader from "@/components/me/MeHeader";
-import OutcomeTiles from "@/components/me/OutcomeTiles";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
 import { loadMeHeader } from "@/lib/me/header";
 import { mapExamFor } from "@/lib/me/progress";
 import { segments } from "@/lib/me/charts";
 import SegmentBar from "@/components/me/SegmentBar";
-import { EXAM_REGISTRY } from "@/lib/exam/examContext";
-import { loadNotStarted } from "@/lib/me/startNextServer";
-import StartNext from "@/app/me/StartNext";
+import { buildMapNav } from "@/lib/me/mapNav";
+import { subjectSyllabus } from "@/lib/me/syllabus";
+import { rankNotStarted } from "@/lib/me/startNext";
+import { loadChapterWeights } from "@/lib/me/startNextServer";
+import { listAllChapterRows, type ExamChapterIndexRow } from "@/lib/questions/landing";
+import SyllabusLine from "@/components/me/SyllabusLine";
+import NotStartedList from "@/components/me/NotStartedList";
 
 /**
  * `/me/map` — the mastery map. ENGAGEMENT_SPEC.md B1.
@@ -41,8 +43,14 @@ import StartNext from "@/app/me/StartNext";
  * says why). The drill's end screen links here.
  *
  * ONE EXAM AND ONE SUBJECT AT A TIME, chosen by the same `?exam=&subject=`
- * links /performance uses (buildLaneNav), so the two pages agree on what is
- * selected. Nothing scrolls sideways.
+ * links /performance uses (buildLaneNav, widened by lib/me/mapNav to the
+ * subjects of the student's exams they have not answered in), so the two
+ * pages agree on what is selected. Nothing scrolls sideways.
+ *
+ * On www (2026-12-08, the four-tab cleanup) the subject opens with its chapter
+ * line, Home's own row for it, and ends with EVERY chapter that line counts as
+ * not started. The outcome tiles left: their numbers were Review's and this
+ * page's own legend.
  *
  * Tiles expand with a native <details>: no client JS for a tap, keyboard and
  * screen-reader behaviour for free, and the page stays a server component
@@ -78,25 +86,48 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
 
   const perf = withPractice(payload, buildPerformance(payload, now), practice, now);
   const lanes = forSite(perf.lanes, (l) => l.exam, intl);
+  const laneExams = [...new Set(lanes.map((l) => l.exam))];
   // The map follows the exam focus, as Papers does (lib/me/progress mapExamFor).
   const mf = mapExamFor({
-    laneExams: [...new Set(lanes.map((l) => l.exam))],
+    laneExams,
     focusExamName: header?.focus.filterExamName ?? null,
     urlExam: searchParams.exam,
   });
-  const nav = buildLaneNav(lanes, latestEvidenceExam(perf, practice), { exam: mf.exam, subject: searchParams.subject });
-  const map = nav.selected ? buildMasteryMap(nav.selected) : null;
-  // "Not started yet" (2026-11-09): the selected subject's highest-value
-  // chapters the student has not answered anything in, as Home's Start next
-  // counts them. www only (intl keeps its own page); a failed read shows none.
-  const selectedSlug = nav.selected ? EXAM_REGISTRY.find((e) => e.examName === nav.selected!.exam)?.slug : undefined;
-  const selectedExamId = header && selectedSlug ? (await getExamIdMap())[selectedSlug] : null;
-  const notStarted =
-    nav.selected && selectedExamId
-      ? await loadNotStarted(db, user.id, selectedExamId, nav.selected.subject).catch((e: unknown) => {
-          console.error("map not-started read failed", e instanceof Error ? e.message : e);
+  // Every chapter of the student's exams (their chosen ones and any they have
+  // answered in), from the PYQs pages' daily copy. www only; a failed read
+  // leaves the map as the lanes alone, as on intl.
+  const index: ExamChapterIndexRow[] = header
+    ? await listAllChapterRows()
+        .then((rows) => {
+          const chosen = new Set<string>(header.focus.options);
+          return rows.filter((c) => chosen.has(c.examSlug) || laneExams.includes(c.examName));
+        })
+        .catch((e: unknown) => {
+          console.error("map chapter index read failed", e instanceof Error ? e.message : e);
           return [];
         })
+    : [];
+  const nav = buildMapNav({
+    lanes,
+    latestExam: latestEvidenceExam(perf, practice),
+    want: { exam: mf.exam, subject: searchParams.subject },
+    index,
+  });
+  const lane = nav.selected?.lane ?? null;
+  const map = lane ? buildMasteryMap(lane) : null;
+  const line =
+    nav.selected && nav.selectedExam
+      ? subjectSyllabus({ lanes, chapters: index, exam: nav.selectedExam, subject: nav.selected.subject })
+      : null;
+  // "Not started" (2026-12-08): every chapter the line counts as not started,
+  // ranked by what it is worth in the exam's published papers.
+  const examId = index.find((c) => c.examName === nav.selectedExam)?.examId;
+  const notStarted =
+    line && nav.selected && examId
+      ? rankNotStarted(
+          line.notStartedChapters,
+          (await loadChapterWeights(examId)).filter((w) => w.subject === nav.selected!.subject)
+        )
       : [];
 
   return (
@@ -106,9 +137,9 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
         {header ? (
           <>
             <MeHeader data={header} active="map" readOnly={false} />
-            <OutcomeTiles mastery={masteryTile(lanes)} />
             <p className="text-sm text-muted-foreground">
-              Every subtopic you have answered questions on, in papers or in practice. Fixing mistakes moves the dots.
+              Every chapter of your exam, by how you score on it, in papers and in practice. Fixing mistakes
+              moves the dots.
             </p>
           </>
         ) : (
@@ -125,7 +156,7 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
           </header>
         )}
 
-        {!map ? (
+        {!nav.selected || !nav.selectedExam ? (
           <EmptyState />
         ) : (
           <>
@@ -133,67 +164,89 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
             {mf.showExamRow && nav.exams.length > 1 && (
               <nav aria-label="Exam" className="flex flex-wrap gap-2">
                 {nav.exams.map((e) => (
-                  <PickLink
-                    key={e.exam}
-                    href={`/me/map?exam=${encodeURIComponent(e.exam)}`}
-                    active={e.exam === nav.selectedExam}
-                  >
-                    {e.exam}
+                  <PickLink key={e} href={`/me/map?exam=${encodeURIComponent(e)}`} active={e === nav.selectedExam}>
+                    {e}
                   </PickLink>
                 ))}
               </nav>
             )}
             {nav.subjects.length > 1 && (
               <nav aria-label="Subject" className="flex flex-wrap gap-2">
-                {nav.subjects.map((l) => (
+                {nav.subjects.map((s) => (
                   <PickLink
-                    key={l.subject}
-                    href={`/me/map?exam=${encodeURIComponent(l.exam)}&subject=${encodeURIComponent(l.subject)}`}
-                    active={l.subject === nav.selected?.subject}
+                    key={s.subject}
+                    href={`/me/map?exam=${encodeURIComponent(nav.selectedExam!)}&subject=${encodeURIComponent(s.subject)}`}
+                    active={s.subject === nav.selected?.subject}
                   >
-                    {l.subject}
+                    {s.subject}
                   </PickLink>
                 ))}
               </nav>
             )}
 
-            {/* The subject at a glance (2026-11-10): one bar in the dots' own
-                colours, best first, and under it the legend, which carries the
-                same counts in words. */}
-            <div className="space-y-2">
-              <SegmentBar
-                parts={segments(SUMMARY_ORDER.map((b) => ({ key: b, n: map.totals[b] })))}
-                colorOf={BAND_DOT}
-                size="lg"
-              />
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Legend">
-              {SUMMARY_ORDER.map((b) => (
-                <li key={b} className="inline-flex items-center gap-1.5">
-                  <span className={cn("inline-block h-2.5 w-2.5 rounded-full", BAND_DOT[b])} aria-hidden />
-                  <span className="tabular-nums text-foreground">{map.totals[b]}</span> {BAND_LABEL[b]}
-                </li>
-              ))}
-            </ul>
-            </div>
+            {line ? (
+              <SyllabusLine subject={nav.selected.subject} line={line} />
+            ) : (
+              map && (
+                // intl, or a failed index read: the subtopic summary as before
+                // (2026-11-10), one bar in the dots' own colours, best first.
+                <div className="space-y-2">
+                  <SegmentBar
+                    parts={segments(SUMMARY_ORDER.map((b) => ({ key: b, n: map.totals[b] })))}
+                    colorOf={BAND_DOT}
+                    size="lg"
+                  />
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Legend">
+                    {SUMMARY_ORDER.map((b) => (
+                      <li key={b} className="inline-flex items-center gap-1.5">
+                        <span className={cn("inline-block h-2.5 w-2.5 rounded-full", BAND_DOT[b])} aria-hidden />
+                        <span className="tabular-nums text-foreground">{map.totals[b]}</span> {BAND_LABEL[b]}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            )}
 
-            <StartNext
-              chapters={notStarted}
-              title="Not started yet"
-              from="map"
-              note="The chapters of this subject worth the most that you haven't answered anything in."
-            />
+            {map ? (
+              <section aria-labelledby={line ? "started-heading" : undefined} className="space-y-3">
+                {line && (
+                  <h2 id="started-heading" className="text-sm font-semibold tracking-tight">
+                    Chapters you have started
+                  </h2>
+                )}
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {map.tiles.map((t) => (
+                    <MapTileCard key={t.chapter} tile={t} />
+                  ))}
+                </div>
+                {line && (
+                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Dots">
+                    <span>Dots are subtopics:</span>
+                    {SUMMARY_ORDER.map((b) => (
+                      <span key={b} className="inline-flex items-center gap-1.5">
+                        <span className={cn("inline-block h-2.5 w-2.5 rounded-full", BAND_DOT[b])} aria-hidden />
+                        {BAND_LABEL[b]}
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </section>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                You haven&apos;t answered anything in {nav.selected.subject} yet. Pick a chapter below to start.
+              </p>
+            )}
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {map.tiles.map((t) => (
-                <MapTileCard key={t.chapter} tile={t} />
-              ))}
-            </div>
+            <NotStartedList chapters={notStarted} exam={nav.selectedExam} subject={nav.selected.subject} />
 
-            <p className="text-xs text-muted-foreground">
-              Bands use the same thresholds as your performance page: under 50% is to fix, 70% and above is
-              mastered, and a subtopic needs three judged answers before it is called either. A question you
-              answer more than once counts by your latest answer, and recent answers count more.
-            </p>
+            {map && (
+              <p className="text-xs text-muted-foreground">
+                Bands use the same thresholds as your performance page: under 50% is to fix, 70% and above is
+                mastered, and a subtopic needs three judged answers before it is called either. A question you
+                answer more than once counts by your latest answer, and recent answers count more.
+              </p>
+            )}
           </>
         )}
       </main>

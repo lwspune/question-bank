@@ -140,8 +140,7 @@ describe("the charts are on the pages", () => {
     expect(fix).toContain("<FixedSoFar");
   });
 
-  it("the tiles carry rings, the map a subject bar, Home's weak spots a bar each", () => {
-    expect(read("src", "components", "me", "OutcomeTiles.tsx")).toContain("<ProgressRing");
+  it("the map carries a subject bar, Home's weak spots a bar each", () => {
     expect(read("src", "app", "me", "map", "page.tsx")).toContain("<SegmentBar");
     expect(read("src", "app", "me", "WeakSpots.tsx")).toContain("barWidth(");
   });

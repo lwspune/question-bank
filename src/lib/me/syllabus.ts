@@ -52,11 +52,22 @@ export function chapterStatus(row: ChapterEvidence | undefined): ChapterStatus {
 
 const keyOf = (exam: string, subject: string, chapter: string) => `${exam}\u0000${subject}\u0000${chapter}`;
 
+function evidenceOf(lanes: readonly LaneEvidence[]): Map<string, ChapterEvidence> {
+  const evidence = new Map<string, ChapterEvidence>();
+  for (const lane of lanes) {
+    for (const c of lane.chapters) evidence.set(keyOf(lane.exam, lane.subject, c.chapter), c);
+  }
+  return evidence;
+}
+
+const statusIn = (c: IndexChapter, evidence: Map<string, ChapterEvidence>) =>
+  chapterStatus(evidence.get(keyOf(c.examName, c.subjectName, c.chapterName)));
+
 function tally(chapters: readonly IndexChapter[], evidence: Map<string, ChapterEvidence>) {
   let mastered = 0;
   let practising = 0;
   for (const c of chapters) {
-    const s = chapterStatus(evidence.get(keyOf(c.examName, c.subjectName, c.chapterName)));
+    const s = statusIn(c, evidence);
     if (s === "mastered") mastered++;
     else if (s === "practising") practising++;
   }
@@ -77,14 +88,8 @@ export function buildSyllabusBars(input: {
   /** The exam in focus (slug); null for All. */
   focus: string | null;
 }): SyllabusBars | null {
-  const evidence = new Map<string, ChapterEvidence>();
-  let answered = false;
-  for (const lane of input.lanes) {
-    for (const c of lane.chapters) {
-      evidence.set(keyOf(lane.exam, lane.subject, c.chapter), c);
-      if (c.judged > 0) answered = true;
-    }
-  }
+  const evidence = evidenceOf(input.lanes);
+  const answered = [...evidence.values()].some((c) => c.judged > 0);
   // A student with nothing judged anywhere keeps the card's mock lead.
   if (!answered) return null;
 
@@ -128,4 +133,26 @@ export function buildSyllabusBars(input: {
     rows.push({ key: slug, label: labelOf(slug, examName), href: mapHref(examName), ...tally(chapters, evidence) });
   }
   return rows.length === 0 ? null : { scope: "exams", examLabel: null, rows };
+}
+
+/**
+ * One subject's chapter line on the Map tab (2026-12-08): Home's subject row,
+ * by the same tally, plus the chapters it counts as not started, so the Map's
+ * "Not started" list is exactly the line's number. Null when the index holds
+ * no chapter of that subject (intl, a failed read, a renamed subject).
+ */
+export function subjectSyllabus<C extends IndexChapter>(input: {
+  lanes: readonly LaneEvidence[];
+  chapters: readonly C[];
+  /** The exam by name, as lanes carry it. */
+  exam: string;
+  subject: string;
+}): (Omit<SyllabusRow, "key" | "label" | "href"> & { notStartedChapters: C[] }) | null {
+  const chapters = input.chapters.filter((c) => c.examName === input.exam && c.subjectName === input.subject);
+  if (chapters.length === 0) return null;
+  const evidence = evidenceOf(input.lanes);
+  return {
+    ...tally(chapters, evidence),
+    notStartedChapters: chapters.filter((c) => statusIn(c, evidence) === "notStarted"),
+  };
 }
