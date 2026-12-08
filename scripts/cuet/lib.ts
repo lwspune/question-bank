@@ -114,7 +114,7 @@ const DROP_ONLY = new RegExp(DROP_WORD, "g");
  * line whose columns drift together still pairs correctly.
  */
 function readOptionIdKey(text: string, key: CuetKey) {
-  type Open = { qid: string; open: boolean };
+  type Open = { qid: string; open: boolean; answers: string[] };
   let cols: number[] = [];
   let state = new Map<number, Open | undefined>();
   const record = (qid: string, answers: string[]) => {
@@ -122,9 +122,15 @@ function readOptionIdKey(text: string, key: CuetKey) {
     if (prev && prev.join() !== answers.join()) key.conflicts.set(qid, `two entries (${prev.join("+")} and ${answers.join("+")})`);
     else key.optionAnswers.set(qid, answers);
   };
+  // An entry whose answer ends in a comma stays open until its wrapped answer arrives;
+  // it is recorded only once complete, so a second listing compares like with like.
+  const flush = () => {
+    for (const o of state.values()) if (o?.open) record(o.qid, o.answers);
+  };
 
   for (const line of text.split(LINE_BREAK)) {
     if (HEADER_TEST.test(line)) {
+      flush();
       cols = [...line.matchAll(/Question I[dD]/g)].map((m) => m.index ?? 0);
       state = new Map();
       continue;
@@ -142,8 +148,9 @@ function readOptionIdKey(text: string, key: CuetKey) {
       let last: Open | undefined;
       if (carry?.open && list[0].id) {
         // a wrapped second answer
-        key.optionAnswers.set(carry.qid, [...(key.optionAnswers.get(carry.qid) ?? []), list[0].id]);
+        carry.answers.push(list[0].id);
         carry.open = list[0].comma;
+        if (!carry.open) record(carry.qid, carry.answers);
         last = carry;
         i = 1;
       }
@@ -162,7 +169,7 @@ function readOptionIdKey(text: string, key: CuetKey) {
         key.qids.add(qid);
         if (!next.id) {
           key.dropped.add(qid);
-          last = { qid, open: false };
+          last = { qid, open: false, answers: [] };
           i += 2;
           continue;
         }
@@ -174,12 +181,13 @@ function readOptionIdKey(text: string, key: CuetKey) {
           open = list[i].comma;
           i++;
         }
-        record(qid, answers);
-        last = { qid, open };
+        if (!open) record(qid, answers);
+        last = { qid, open, answers };
       }
       state.set(col, last);
     }
   }
+  flush();
 }
 
 /**

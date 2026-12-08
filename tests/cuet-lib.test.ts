@@ -67,6 +67,23 @@ describe("parseCuetKey: option-id keys (2023, 2026)", () => {
     expect(k23.optionAnswers.get("6323865377")).toEqual(["63238621506"]);
   });
 
+  it("does not call a question listed twice a conflict when each listing wraps the same second answer", () => {
+    // Real: 2023 Chemistry 4855841952 sits in two key tables, each "4855847805," with 4855847807 on the next line.
+    const text = `
+Question ID  Correct Option ID    Question ID  Correct Option ID    Question ID  Correct Option ID
+4855844670      48558418679        4855841952   4855847805,          4855843334   48558413334
+
+                                                4855847807           4855843335   48558413337
+Question ID  Correct Option ID    Question ID  Correct Option ID    Question ID  Correct Option ID
+4855844717   48558418865          4855841952      4855847805,        4855843334      48558413334
+
+4855844718   48558418870                          4855847807         4855843335      48558413337
+`;
+    const k = parseCuetKey(text, { answers: "option-id" });
+    expect(k.conflicts.has("4855841952")).toBe(false);
+    expect(k.optionAnswers.get("4855841952")).toEqual(["4855847805", "4855847807"]);
+  });
+
   it("does not take an option id for a question id when both are 10 digits", () => {
     expect(k23b.optionAnswers.get("4855841761")).toEqual(["4855847041"]);
     expect(k23b.qids.has("4855847041")).toBe(false);
