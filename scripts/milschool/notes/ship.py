@@ -6,7 +6,8 @@ Usage (repo root of the checkout that holds the notes files):
   python scripts/milschool/notes/ship.py ship <code> [--dry]  # re-cut + register + tag
 
 <code> = class digit + abbr from manifest.json (6gr = Class 6 English Grammar). Rules: scripts/milschool/notes/NOTES.md. Files:
-  plan   scripts/milschool/notes/plans/<exam>/<slug>.ts   (reshape plan, reviewed)
+  plan   scripts/milschool/notes/plans/<exam>/<slug>.ts   (reshape plan, reviewed; <subject>-<slug>.ts
+         when two subjects of one exam share the slug)
   tags   scripts/milschool/notes/tags/<code>.json  (tag map, tag-chapter.ts shape)
   pages  src/app/notes/<route>/<slug>/_data/<page>.ts + chapter.ts
 
@@ -29,7 +30,11 @@ exam = manifest["exams"][row["exam"]]
 route, display = exam["routes"][row["subject"]]
 abbr = row["abbr"]
 prefix, cprefix = f"rms{exam['cls']}-{abbr}", f"rms{exam['cls']}{abbr}"
-plan = os.path.join("scripts", "milschool", "notes", "plans", row["exam"], row["slug"] + ".ts")
+# Two subjects can share a chapter slug (Class 9 English and Hindi both have "grammar"), so a shared
+# slug's plan is named by subject too: plans/<exam>/<subject>-<slug>.ts.
+shared = sum(1 for c in manifest["chapters"] if c["exam"] == row["exam"] and c["slug"] == row["slug"]) > 1
+plan_name = (re.sub(r"[^a-z0-9]+", "-", row["subject"].lower()).strip("-") + "-" + row["slug"]) if shared else row["slug"]
+plan = os.path.join("scripts", "milschool", "notes", "plans", row["exam"], plan_name + ".ts")
 
 
 def prod_env():
@@ -83,7 +88,7 @@ for slug in re.findall(r'"([^"]+)"', order):
 spec = {
     "route": route, "exam": exam["name"], "subject": row["subject"], "display": display, "slug": row["slug"],
     "const": const, "chip": row.get("chip", f'{row["chapter"]} notes'), "prefix": prefix, "cprefix": cprefix,
-    "blurb": f"Pages cut by reading every question (scripts/milschool/notes/plans/{row['exam']}/{row['slug']}.ts). Order matches `subtopicOrder`.",
+    "blurb": f"Pages cut by reading every question (scripts/milschool/notes/plans/{row['exam']}/{plan_name}.ts). Order matches `subtopicOrder`.",
     "pages": pages,
 }
 if row.get("titleName"):
