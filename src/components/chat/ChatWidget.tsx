@@ -5,8 +5,9 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, PenLine, Plus, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
+import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
   carriedLesson,
   goOnLabel,
@@ -1040,7 +1041,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   async function moreLike(questionId: string, after?: string): Promise<boolean> {
     if (sending) return false;
     trackFunnel("v_more_like_this_tap");
-    addTurn({ role: "user", text: "One more like this", transient: true });
+    addTurn({ role: "user", text: NEXT_QUESTION_LABEL, transient: true });
     setSending(true);
     try {
       const res = await fetch("/api/chat/similar", {
@@ -1635,10 +1636,15 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                           type="button"
                           disabled={sending}
                           onClick={() => void oneMoreLikeThis(i)}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                          className={
+                            // Blue as a nudge, grey beside the blue board button (lib/chat/followUp, 2026-12-08).
+                            nextQuestionIsPrimary({ boardButtonShown: Boolean(t.boardQuestionId && !t.boardTaken) })
+                              ? "inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                              : "inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                          }
                         >
-                          <Plus className="h-3.5 w-3.5" aria-hidden />
-                          One more like this
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                          {NEXT_QUESTION_LABEL}
                         </button>
                       )}
                     </div>

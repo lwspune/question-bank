@@ -142,7 +142,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
         <span>
           Free follow-up after an explanation
           <span className="block text-xs text-muted-foreground">
-            The first &ldquo;One more like this&rdquo; question a student answers after V explains a question uses none of
+            The first question from &ldquo;Next question&rdquo; that a student answers after V explains a question uses none of
             the day&apos;s free answers (one per explanation per day). Off: it counts like any answer. Either way V links the
             follow-up to the explanation, for the weekly count.
           </span>

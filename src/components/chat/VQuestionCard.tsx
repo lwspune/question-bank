@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Plus, XCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import MathText from "./MathText";
 import MathBlockText from "./MathBlockText";
 import SignInLink from "@/components/reveal/SignInLink";
 import { askVAbout } from "@/lib/chat/askVEvent";
 import type { CardQuestion } from "@/lib/chat/questionCard";
-import { followUpCardCopy } from "@/lib/chat/followUp";
+import { NEXT_QUESTION_LABEL, followUpCardCopy } from "@/lib/chat/followUp";
 import { parseVPassOffer, type VPassOffer as Offer } from "@/lib/chat/passOffer";
 import { liftDailyLimit } from "@/components/reveal/useRevealMeter";
 import VPassOffer from "./VPassOffer";
@@ -20,6 +20,9 @@ const OPTION =
   "flex w-full items-start gap-2 rounded-lg border bg-background px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:hover:bg-background";
 const ACTION =
   "inline-flex items-center rounded-lg border bg-card px-3 py-1.5 text-sm font-semibold text-brand-accent transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+/** "Next question" after a right follow-up: filled blue, the nudge (2026-12-08). */
+const NEXT =
+  "inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /**
  * A bank question inside V (2026-10-19, study-partner Phase 1).
@@ -193,14 +196,14 @@ export default function VQuestionCard({
             {copy.offerMore && onMore && !moreTaken && (
               <button
                 type="button"
-                className={`${ACTION} gap-1.5`}
+                className={NEXT}
                 onClick={() => {
                   setMoreTaken(true);
                   onMore();
                 }}
               >
-                <Plus className="h-4 w-4" aria-hidden />
-                One more like this
+                <ArrowRight className="h-4 w-4" aria-hidden />
+                {NEXT_QUESTION_LABEL}
               </button>
             )}
           </div>
