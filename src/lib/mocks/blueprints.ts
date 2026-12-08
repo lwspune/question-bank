@@ -593,6 +593,31 @@ export const MPSC_GBC_LANG_PAPER: MockPaperBlueprint = {
 };
 
 /**
+ * The single-stage Group C papers of 2015-2016 (Clerk-Typist 2015, Tax Assistant
+ * 2015 and 2016): the whole selection exam in one sitting, 200 questions, 400
+ * marks, 2 hours, -1/4 of a question's marks per wrong answer (cover clause 7).
+ * GS and aptitude, a Marathi and an English section, and for the Tax Assistant
+ * papers Book-keeping and Accountancy (scripts/mpsc/config.ts GBC_C_200_CHAPTERS).
+ * One section, as printed: the booklet runs the sections in one numbering.
+ */
+export const MPSC_GBC_200_PAPER: MockPaperBlueprint = {
+  ...MPSC_GBC_PAPER,
+  code: "gat-200",
+  paperLabel: "Exam",
+  durationSecs: 120 * 60,
+  marking: { correct: 2, wrong: -0.5 },
+  sections: [
+    {
+      ...MPSC_GBC_PAPER.sections[0],
+      key: "exam",
+      label: "Exam",
+      subjects: [...MPSC_GBC_PAPER.sections[0].subjects, "Marathi", "English", "Book-keeping and Accountancy"],
+      count: 200,
+    },
+  ],
+};
+
+/**
  * MPSC State Services (Rajyaseva) Prelims — GS Paper I: 100 questions, 200 marks,
  * 2 hours, -1/4 of a question's marks per wrong answer (booklet instruction 7;
  * scripts/mpsc/README.md). CSAT (Paper II) is not ingested, so this is the one
@@ -1656,6 +1681,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   JIPMAT_PAPER,
   MPSC_GBC_PAPER,
   MPSC_GBC_LANG_PAPER,
+  MPSC_GBC_200_PAPER,
   MPSC_SSP_GS1_PAPER,
   MPSC_SSP_CSAT_PAPER,
   MPSC_SSP_CSAT_2021_PAPER,
