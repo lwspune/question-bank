@@ -55,6 +55,9 @@ def load_page(src: str, n: int, dpi: int):
 def main() -> None:
     src, out, pages_json = sys.argv[1], sys.argv[2], sys.argv[3]
     want_columns = "--no-columns" not in sys.argv
+    # Phone photos (RMS CET 2025) have no AglaSem band: trimming 3.5% cut a
+    # printed line off the top of a page (Q36's directions, Q124's third letter).
+    no_trim = "--no-trim" in sys.argv
     is_pdf = src.lower().endswith(".pdf")
     scale = 1.0 if is_pdf else 1.5
     dpi = 220
@@ -67,6 +70,8 @@ def main() -> None:
     report = {"pages": []}
     for n in json.loads(pages_json):
         im, head, foot = load_page(src, n, dpi)
+        if no_trim:
+            head, foot = 0.0, 0.0
         if im is None:
             report["pages"].append({"index": n, "error": "missing"})
             continue
