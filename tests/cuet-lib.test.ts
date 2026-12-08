@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { answerFor, cuetPaperIssues, keySectionFor, parseCuetKey, sittingOf, withPrintNotes, type CuetKey, type CuetPaper, type CuetRow } from "../scripts/cuet/lib";
-import { hasHindi, paperById } from "../scripts/cuet/config";
+import { hasHindi, paperById, rowsIn } from "../scripts/cuet/config";
 
 // Real lines from NTA's final keys (pdftotext -layout), C:\Vilas\PYQVault\CUET_UG\keys.
 
@@ -255,6 +255,17 @@ describe("cuetPaperIssues: a transcription before anything is solved", () => {
     const differ = { hi: { text: "2.5 C आवेश घिरा है।", options: ["शून्य", "q/e0", "2q", "q/2"] } };
     expect(cuetPaperIssues(paper([row(1), row(2, differ)]), opts).join("\n")).toMatch(/Q2: text numbers differ/);
     expect(cuetPaperIssues(paper([row(1), row(2, { ...differ, printNote: "The Hindi paper prints 2.5 C." })]), opts)).toEqual([]);
+  });
+  it("Hindi: a leading zero is the same number (April 01, 2024 vs 1 अप्रैल, 2024)", () => {
+    const dated = { text: "On April 01, 2024, 2 C is enclosed.", hi: { text: "1 अप्रैल, 2024 को 2 C आवेश घिरा है।", options: ["शून्य", "q/e0", "2q", "q/2"] } };
+    expect(cuetPaperIssues(paper([row(1), row(2, dated)]), opts)).toEqual([]);
+  });
+});
+
+describe("rowsIn: how many questions a paper prints", () => {
+  it("50 by default; a paper with optional sections prints its core plus every section", () => {
+    expect(rowsIn(paperById("2026-physics"))).toBe(50);
+    expect(rowsIn(paperById("2026-accountancy"))).toBe(55);
   });
 });
 

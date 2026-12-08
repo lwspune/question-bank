@@ -31,7 +31,7 @@ import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
 import { assemblePaper, type Adjudication, type AssembledRow, type DerivedEntry, type UgcPaper } from "../ugc-net/lib";
-import { CREATED_BY, EXAM_NAME, ORG_ID, SUBJECTS, figureDir, hasHindi, paperById, pyqMonth, pyqNote, sourceFile } from "./config";
+import { CREATED_BY, EXAM_NAME, ORG_ID, SUBJECTS, figureDir, hasHindi, paperById, pyqMonth, pyqNote, rowsIn, sourceFile } from "./config";
 import { loadKey, loadPaper, paperFile, readJson } from "./io";
 import { cuetPaperIssues, keySectionFor, sittingOf, withPrintNotes, type CuetRow } from "./lib";
 import { taxonomyFor } from "./taxonomy";
@@ -48,7 +48,7 @@ async function main() {
   const paper = loadPaper(p);
   if (!paper) throw new Error(`${id}: no transcription`);
   const hindi = hasHindi(p);
-  const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: 50 });
+  const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: rowsIn(p) });
   const { key, text } = loadKey(p.year);
   const ks = keySectionFor(key, paper.rows);
   issues.push(...ks.issues);

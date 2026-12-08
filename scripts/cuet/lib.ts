@@ -275,6 +275,8 @@ export type CuetPaper = { paper: string; _transcription?: string; rows: CuetRow[
 export type Chapter = { name: string; subtopics: readonly string[] };
 
 const DEVANAGARI = /[\u0900-\u097F]/;
+/** The numbers in a text, a leading zero dropped: "April 01" and "1 \u0905\u092A\u094D\u0930\u0948\u0932" print the same day. */
+const bagOf = (s: string) => numberBag(s).map((n) => n.replace(/^0+(?=\d)/, ""));
 const sameBag = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /**
@@ -321,8 +323,8 @@ export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Cha
         for (const [k, o] of (hi.options ?? []).entries()) out.push(...textIssues(`${at} hi option ${k + 1}`, o));
         if (!r.printNote?.trim()) {
           const pair = (name: string, en?: string, h?: string) => {
-            const a = numberBag(en ?? "");
-            const b = numberBag(h ?? "");
+            const a = bagOf(en ?? "");
+            const b = bagOf(h ?? "");
             if (!sameBag(a, b)) out.push(`${at}: ${name} numbers differ (en ${a.join(" ") || "-"}, hi ${b.join(" ") || "-"}); fix the misread or add a printNote`);
           };
           pair("text", r.text, hi.text);

@@ -48,6 +48,15 @@ export type SubjectSlug = keyof typeof SUBJECTS;
 
 export type Paper = { id: string; year: Year; subject: SubjectSlug };
 
+/**
+ * Questions a paper prints, where not 50: a core every candidate answers plus
+ * optional sections of which a candidate answers one. Every section goes in the
+ * bank. 2026 Accountancy: Q1-45 core, Q46-50 Analysis of Financial Statements,
+ * Q51-55 Computerized Accounting Systems (a candidate answers 45 + 5).
+ */
+const PAPER_ROWS: Record<string, number> = { "2026-accountancy": 55 };
+export const rowsIn = (p: Paper): number => PAPER_ROWS[p.id] ?? 50;
+
 /** "<year>-<subject slug>", e.g. "2026-physics". */
 export function paperById(id: string): Paper {
   const m = /^(2023|2024|2025|2026)-(.+)$/.exec(id);

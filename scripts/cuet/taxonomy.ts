@@ -86,6 +86,24 @@ const MATHEMATICS: Chapter[] = [
   { name: "Probability", subtopics: ["Classical Probability","Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem"] },
 ];
 
+const ACCOUNTANCY: Chapter[] = [
+  { name: "Accounting for Not-for-Profit Organisations", subtopics: ["Receipts and Payments Account","Income and Expenditure Account","Special Items"] },
+  { name: "Accounting for Partnership Firms: Fundamentals", subtopics: ["Partnership Deed and Provisions in its Absence","Fixed and Fluctuating Capital","Interest on Capital and Drawings","Distribution of Profit and Past Adjustments","Guarantee of Profit"] },
+  { name: "Goodwill: Nature and Valuation", subtopics: ["Nature of Goodwill","Methods of Valuation"] },
+  { name: "Change in Profit-Sharing Ratio", subtopics: ["Sacrificing and Gaining Ratio","Reserves and Revaluation"] },
+  { name: "Admission of a Partner", subtopics: ["New Ratio and Sacrificing Ratio","Treatment of Goodwill","Treatment of Reserves and Accumulated Profits","Revaluation and Capital Adjustment"] },
+  { name: "Retirement and Death of a Partner", subtopics: ["Gaining Ratio","Treatment of Reserves and Revaluation","Death of a Partner","Settlement of Accounts"] },
+  { name: "Dissolution of Partnership Firm", subtopics: ["Modes of Dissolution","Settlement of Accounts","Realisation Account"] },
+  { name: "Accounting for Share Capital", subtopics: ["Features of a Company and Kinds of Shares","Issue of Shares","Securities Premium","Forfeiture and Reissue of Shares"] },
+  { name: "Issue and Redemption of Debentures", subtopics: ["Nature and Types of Debentures","Issue of Debentures","Debentures as Collateral Security","Interest and Redemption"] },
+  { name: "Financial Statements of a Company", subtopics: ["Balance Sheet","Statement of Profit and Loss"] },
+  { name: "Tools of Financial Analysis", subtopics: ["Objectives and Limitations","Comparative and Common Size Statements"] },
+  { name: "Accounting Ratios", subtopics: ["Liquidity Ratios","Solvency Ratios","Activity Ratios","Profitability Ratios"] },
+  { name: "Cash Flow Statement", subtopics: ["Classification of Activities","Cash from Operating Activities","Investing and Financing Activities"] },
+  { name: "Computerised Accounting System", subtopics: ["Features and Advantages","Accounting Software and Database"] },
+  { name: "Spreadsheet", subtopics: ["Cell References and Ranges","Data Handling Commands","Financial Functions","Graphs and Charts"] },
+];
+
 export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   physics: PHYSICS,
   chemistry: CHEMISTRY,
@@ -93,6 +111,7 @@ export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   "general-test": GENERAL_TEST,
   biology: BIOLOGY,
   mathematics: MATHEMATICS,
+  accountancy: ACCOUNTANCY,
 };
 
 export function taxonomyFor(subject: SubjectSlug): Chapter[] {
