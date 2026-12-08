@@ -34,6 +34,16 @@ export type ChapterwiseGroup = ({ kind: "marks"; marks: number } | { kind: "part
 
 export type ChapterwiseChapter = { chapterId: string; chapterName: string; groups: ChapterwiseGroup[] };
 
+/**
+ * How many questions a chapter's slots make, for its "N q" and the cover
+ * (owner, 2026-12-08): a bank book (Homi Bhabha, RMS CET) counts every
+ * question, so a passage with five questions is five; a board book counts a
+ * case study once, as the board numbers it.
+ */
+export function chapterwiseQuestionCount(slots: readonly { parts: readonly unknown[] }[], source: "papers" | "plan" | "bank"): number {
+  return source === "bank" ? slots.reduce((n, s) => n + s.parts.length, 0) : slots.length;
+}
+
 /** A plain group (an exam with no marks) prints with no heading. */
 export function groupLabel(g: Pick<ChapterwiseGroup, "kind"> & { marks?: number }): string {
   if (g.kind === "plain") return "";

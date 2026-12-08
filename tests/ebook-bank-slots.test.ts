@@ -35,6 +35,14 @@ describe("bankSittingLabel", () => {
     expect(bankSittingLabel(null, 2018)).toBe("2018");
     expect(bankSittingLabel(null, null)).toBe("");
   });
+
+  // RMS CET (2026-12-08): brackets that do not hold the question's own year are
+  // a set or a session, not a sitting, so the whole note prints.
+  it("prints the whole note when its brackets do not hold the question's year", () => {
+    expect(bankSittingLabel("RMS CET 2022 Class 6 (Set C)", 2022)).toBe("RMS CET 2022 Class 6 (Set C)");
+    expect(bankSittingLabel("RMS CET 2022 Class 9 (for session 2023-24)", 2022)).toBe("RMS CET 2022 Class 9 (for session 2023-24)");
+    expect(bankSittingLabel("RMS CET 2024 Class 9", 2024)).toBe("RMS CET 2024 Class 9");
+  });
 });
 
 describe("bankSlots", () => {

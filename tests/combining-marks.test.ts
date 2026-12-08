@@ -34,4 +34,17 @@ describe("findCombiningMarks", () => {
     const bar = String.fromCodePoint(0x304);
     expect(findCombiningMarks(`x${bar} z${bar} y${String.fromCodePoint(0x308)} e${String.fromCodePoint(0x329)}`)).toEqual([]);
   });
+
+  // RMS CET Class 9 Hindi (2026-12-08): "लिख**ावट**" split the vowel sign from
+  // its letter with the bold marker, and it drew on a dotted circle in print
+  // and on the page.
+  it("finds a Devanagari vowel sign or virama cut off from its letter", () => {
+    const aa = String.fromCodePoint(0x93e); // vowel sign AA
+    expect(findCombiningMarks(`लिख**${aa}वट**`)).toEqual([{ mark: "U+093E", after: "*" }]);
+    expect(findCombiningMarks(`${aa}वट`)).toEqual([{ mark: "U+093E", after: "" }]);
+  });
+
+  it("allows Devanagari signs on their own letters", () => {
+    expect(findCombiningMarks("लिखावट, बुद्धि**मान**, क्रिया, सम्मान, अंश, हँसी")).toEqual([]);
+  });
 });

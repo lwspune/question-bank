@@ -54,9 +54,10 @@ const BY_NAME: Map<string, SubtopicLocation> = new Map();
 // SSC CGL's Maths chapters carry CDS's names (its catalog is copied from CDS),
 // so SSC yields too, and SSC CGL Tier II yields to Tier I (one catalog, 2026-11-15).
 // CBSE Class 12's board notes (2026-11-25) reuse NDA, JEE and MHT-CET names
-// (Probability, Matrices, Current Electricity), so CBSE yields as well.
+// (Probability, Matrices, Current Electricity), so CBSE yields as well, and so
+// do RMS CET's (2026-12-08: Probability, Light, Sound, Grammar).
 const BY_CHAPTER: Map<string, ChapterLocation> = new Map();
-const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12"]);
+const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9"]);
 const yieldsName = (examName: string, taken: boolean) => YIELDING_EXAMS.has(examName) && taken;
 const nameKey = (chapterName: string, subtopicName: string) =>
   `${chapterName}\u0000${subtopicName}`;

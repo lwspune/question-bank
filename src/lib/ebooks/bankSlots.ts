@@ -31,10 +31,15 @@ export type BankOrder = {
   chapterOrder: Readonly<Record<string, readonly string[]>>;
 };
 
-/** The line over a question: what the note's last brackets hold, else the note, else the year. */
+/**
+ * The line over a question: what the note's last brackets hold when they name
+ * the question's own year (Homi Bhabha's date), else the note, else the year.
+ * Brackets without the year are a set or a session ("Set C", "for session
+ * 2023-24": RMS CET), and alone they would drop the year or print the wrong one.
+ */
 export function bankSittingLabel(note: string | null, year: number | null): string {
   const inner = note?.match(/\(([^()]*)\)\s*$/)?.[1]?.trim();
-  if (inner) return inner;
+  if (inner && (year == null || inner.includes(String(year)))) return inner;
   if (note?.trim()) return note.trim();
   return year == null ? "" : String(year);
 }

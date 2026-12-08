@@ -22,6 +22,8 @@ export const SHELVES = [
   { key: "cbse-11", label: "CBSE Class 11", short: "CBSE 11" },
   { key: "cbse-10", label: "CBSE Class 10", short: "CBSE 10" },
   { key: "homi-bhabha-9", label: "Homi Bhabha Class 9", short: "Homi Bhabha" },
+  { key: "rms-cet-6", label: "RMS CET Class 6", short: "RMS 6" },
+  { key: "rms-cet-9", label: "RMS CET Class 9", short: "RMS 9" },
   { key: "more", label: "More books", short: "More" },
 ] as const;
 
@@ -47,6 +49,10 @@ export function shelfOf(book: { slug: string; title: string }): { shelf: ShelfKe
   if (board) return { shelf: board.examSlug as ShelfKey, subject: board.subjectTitle };
   // The Homi Bhabha Notes Book (its Chapter-wise PYQs book is a board-style book above).
   if (book.slug === "homi-bhabha-9-notes") return { shelf: "homi-bhabha-9", subject: "Science" };
+  // The RMS CET Notes Books (their Chapter-wise PYQs books are board-style books above).
+  if (book.slug === "rms-cet-6-notes" || book.slug === "rms-cet-9-notes") {
+    return { shelf: book.slug.replace(/-notes$/, "") as ShelfKey, subject: "All Subjects" };
+  }
   if (book.slug.startsWith("mht-cet-")) {
     return { shelf: "mht-cet", subject: book.title.replace(/^MHT-CET\s+/, "").replace(/\s+(Formula|Notes|PYQ) Book$/i, "") };
   }
