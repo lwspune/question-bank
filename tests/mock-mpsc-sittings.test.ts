@@ -58,7 +58,7 @@ describe("MPSC_GBC_LANG_PAPER (2017 Group C booklets with a Marathi and an Engli
   });
 
   it("titles a post-wise paper by its post", () => {
-    expect(mpscMockTitle(2016, "Group B (PSI) · 12 Mar 2017")).toBe("MPSC Group B (PSI) Prelims 2016 — 12 Mar 2017");
+    expect(mpscMockTitle(2016, "Group B (PSI) · 12 Mar 2017")).toBe("MPSC Group B (PSI) Prelims 2016 (12 Mar 2017)");
   });
 });
 
@@ -89,9 +89,9 @@ describe("mpscMockSlug / mpscMockTitle", () => {
   });
 
   it("titles the paper by group and year, and names the sitting date", () => {
-    expect(mpscMockTitle(2019, "Group B · 24 Mar 2019")).toBe("MPSC Group B Prelims 2019 — 24 Mar 2019");
+    expect(mpscMockTitle(2019, "Group B · 24 Mar 2019")).toBe("MPSC Group B Prelims 2019 (24 Mar 2019)");
     // 2020's paper was sat in 2021; the date says so rather than hiding it.
-    expect(mpscMockTitle(2020, "Group B · 4 Sep 2021")).toBe("MPSC Group B Prelims 2020 — 4 Sep 2021");
+    expect(mpscMockTitle(2020, "Group B · 4 Sep 2021")).toBe("MPSC Group B Prelims 2020 (4 Sep 2021)");
   });
 });
 
@@ -107,7 +107,7 @@ describe("deriveMpscSittings", () => {
         sourceFile: "MPSC-2019-b-X00",
         year: 2019,
         slug: "mpsc-2019-b",
-        title: "MPSC Group B Prelims 2019 — 24 Mar 2019",
+        title: "MPSC Group B Prelims 2019 (24 Mar 2019)",
         graceNumbers: [28, 48, 53],
       },
       {
@@ -115,7 +115,7 @@ describe("deriveMpscSittings", () => {
         sourceFile: "MPSC-2023-bc-X00",
         year: 2023,
         slug: "mpsc-2023-bc",
-        title: "MPSC Group B & C Prelims 2023 — 30 Apr 2023",
+        title: "MPSC Group B & C Prelims 2023 (30 Apr 2023)",
         graceNumbers: [],
       },
     ]);
@@ -137,7 +137,7 @@ describe("deriveMpscSittings", () => {
   });
 
   it("titles a State Services paper by exam, year, paper and date", () => {
-    expect(sspMockTitle(2020, "GS Paper I · 21 Mar 2021")).toBe("MPSC State Services Prelims 2020 — GS Paper I — 21 Mar 2021");
+    expect(sspMockTitle(2020, "GS Paper I · 21 Mar 2021")).toBe("MPSC State Services Prelims 2020, GS Paper I (21 Mar 2021)");
   });
 
   it("derives the thirteen State Services sittings, graced from their official keys", () => {

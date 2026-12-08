@@ -70,21 +70,23 @@ export function mpscMockSlug(id: string): string {
 }
 
 /**
- * "MPSC Group B Prelims 2019 — 24 Mar 2019". The date is kept because MPSC's
+ * "MPSC Group B Prelims 2019 (24 Mar 2019)". The date is kept because MPSC's
  * year label and the sitting date can differ (the 2020 paper was sat in 2021).
+ * Brackets, not a dash: visible text carries no em dash (owner, 2026-12-08).
  */
 export function mpscMockTitle(pyqYear: number, pyqNote: string): string {
   const [group, date] = pyqNote.split(" · ");
-  return `MPSC ${group} Prelims ${pyqYear}${date ? ` — ${date}` : ""}`;
+  return `MPSC ${group} Prelims ${pyqYear}${date ? ` (${date})` : ""}`;
 }
 
 /**
- * "MPSC State Services Prelims 2020 — GS Paper I — 21 Mar 2021". The pyqNote is
- * "<paper> · <date>" for these papers, not "<group> · <date>".
+ * "MPSC State Services Prelims 2020, GS Paper I (21 Mar 2021)", the same shape
+ * as the CSAT titles. The pyqNote is "<paper> · <date>" for these papers, not
+ * "<group> · <date>".
  */
 export function sspMockTitle(pyqYear: number, pyqNote: string): string {
   const [paper, date] = pyqNote.split(" · ");
-  return `MPSC State Services Prelims ${pyqYear} — ${paper}${date ? ` — ${date}` : ""}`;
+  return `MPSC State Services Prelims ${pyqYear}, ${paper}${date ? ` (${date})` : ""}`;
 }
 
 /**
