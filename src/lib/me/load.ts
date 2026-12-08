@@ -37,6 +37,8 @@ import { loadStudyCard, studyExamOf, type StudyExam } from "@/lib/studyTime/repo
 import type { StudyCard } from "@/lib/studyTime/report";
 import { loadClassOffer, type ClassOfferCardData } from "@/lib/classes/meOfferServer";
 import { answerCheckHomeExam } from "@/lib/answerSheets/promo";
+import { loadSyllabusBars } from "@/lib/me/syllabusServer";
+import type { SyllabusBars } from "@/lib/me/syllabus";
 
 /** The header fields (greeting, exams, focus) plus the Home tab's own cards. */
 export type MeData = MeHeaderData & {
@@ -70,6 +72,10 @@ export type MeData = MeHeaderData & {
    *  for a board student who has never sent a sheet; else null. Optional so
    *  older fixtures stay small. */
   answerCheck?: { slug: string; name: string; href: string } | null;
+  /** Syllabus bars on the Today card (2026-12-08): null before any answer,
+   *  with no exam, or on a failed read (the card is then as before).
+   *  Optional so older fixtures stay small. */
+  syllabus?: SyllabusBars | null;
 };
 
 export async function loadMe(
@@ -124,7 +130,7 @@ export async function loadMe(
   // ROUND 2: the reads that need round 1 (the focus, the exams), at once.
   // Each is best effort: a failed read costs its card, never the page.
   const studySlug = startNextExam({ focusSlug, targets });
-  const [continueItems, resultChecked, startNext, studyCard, classOffer, sentASheet] = await Promise.all([
+  const [continueItems, resultChecked, startNext, studyCard, classOffer, sentASheet, syllabus] = await Promise.all([
     // Where they were last working, across the bank, /board, notes and
     // homework (2026-11-06).
     loadContinue(
@@ -171,6 +177,12 @@ export async function loadMe(
       console.error("answer sheets read failed", e instanceof Error ? e.message : e);
       return true;
     }),
+    // Syllabus bars (2026-12-08): every chapter of each exam, mastered /
+    // practising / not started. A failed read leaves the card as it was.
+    loadSyllabusBars(db, user.id, header.focus, now, { staffView: opts.staffView }).catch((e) => {
+      console.error("syllabus bars read failed", e instanceof Error ? e.message : e);
+      return null;
+    }),
   ]);
   const cont = continueItems[0];
   const resultCheck = resultChecked.check;
@@ -204,6 +216,7 @@ export async function loadMe(
     study: studyCard ? { card: studyCard, exam: studyExamOf(studySlug) } : null,
     classOffer,
     answerCheck: answerCheckHomeExam(linkOrder, sentASheet),
+    syllabus,
   };
 }
 

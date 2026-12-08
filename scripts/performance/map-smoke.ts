@@ -10,6 +10,10 @@
  * lane's judged total is its chapters' sum, and no tile claims more practice
  * answers than it has answers.
  *
+ * Home's syllabus bars (2026-12-08, lib/me/syllabus.ts) run over the same
+ * students: for every exam they have answered in, with All and with that exam
+ * in focus, each row's three counts must add up to its total.
+ *
  * Two groups (2026-11-06, migration 0221): the heaviest mock-takers, and the
  * busiest students who have ONLY practised, the ones the map was empty for.
  *
@@ -30,6 +34,11 @@ import { buildPerformance } from "@/lib/performance/compute";
 import { latestEvidenceExam, withPractice } from "@/lib/performance/practice";
 import { buildLaneNav } from "@/lib/performance/laneNav";
 import { buildMasteryMap, BAND_ORDER } from "@/lib/performance/masteryMap";
+import { readChapterLandingsUncached } from "@/lib/questions/landing";
+import { buildSyllabusBars } from "@/lib/me/syllabus";
+import { EXAM_REGISTRY } from "@/lib/exam/examContext";
+
+type IndexRow = Awaited<ReturnType<typeof readChapterLandingsUncached>>[number];
 
 const LIMIT = Number(process.argv[2] ?? 3);
 
@@ -50,7 +59,26 @@ async function mockTakers(db: SupabaseClient, ids: string[]): Promise<Set<string
   return out;
 }
 
-async function check(db: SupabaseClient, userId: string, label: string) {
+function checkSyllabus(lanes: Parameters<typeof buildSyllabusBars>[0]["lanes"], index: IndexRow[], fail: (m: string) => void) {
+  const slugs = [...new Set(lanes.map((l) => EXAM_REGISTRY.find((e) => e.examName === l.exam)?.slug))].filter(
+    (s): s is NonNullable<typeof s> => Boolean(s)
+  );
+  for (const focus of [null, ...slugs]) {
+    const bars = buildSyllabusBars({ lanes, chapters: index, exams: slugs, focus });
+    if (!bars) continue;
+    console.log(
+      `     bars (${focus ?? "all"}): ` +
+        bars.rows.map((r) => `${r.label} ${r.mastered}/${r.practising}/${r.notStarted} of ${r.total}`).join(" · ")
+    );
+    for (const r of bars.rows) {
+      if (r.mastered + r.practising + r.notStarted !== r.total || r.notStarted < 0) {
+        fail(`bars ${focus ?? "all"} ${r.label}: ${r.mastered}+${r.practising}+${r.notStarted} != ${r.total}`);
+      }
+    }
+  }
+}
+
+async function check(db: SupabaseClient, userId: string, label: string, index: IndexRow[]) {
   const now = new Date();
   const [payload, practice] = await Promise.all([
     fetchStudentPerformance(db, userId),
@@ -79,6 +107,7 @@ async function check(db: SupabaseClient, userId: string, label: string) {
     console.error(`  !! ${msg}`);
     process.exitCode = 1;
   };
+  checkSyllabus(perf.lanes, index, fail);
   if (map.tiles.some((t) => t.dots.length === 0)) fail("a tile with no dots");
   if (sum !== dots || sum !== map.subtopics) fail(`totals ${sum} != dots ${dots} != subtopics ${map.subtopics}`);
   for (const lane of perf.lanes) {
@@ -92,6 +121,7 @@ async function check(db: SupabaseClient, userId: string, label: string) {
 
 async function main() {
   const db = createSupabaseAdminClient();
+  const index = await readChapterLandingsUncached(1);
 
   // Heaviest students by graded attempts — the biggest mock maps.
   const { data: attempts, error } = await db
@@ -102,7 +132,7 @@ async function main() {
   if (error) throw new Error(error.message);
   console.log("Heaviest mock-takers:");
   for (const [userId, n] of topByCount(((attempts ?? []) as { user_id: string }[]).map((r) => r.user_id), LIMIT)) {
-    await check(db, userId, `attempts=${n}`);
+    await check(db, userId, `attempts=${n}`, index);
   }
 
   // Busiest recent practisers who have never sat a mock: the map was empty for them.
@@ -118,7 +148,7 @@ async function main() {
   const sat = await mockTakers(db, candidates.map(([id]) => id));
   const practiceOnly = candidates.filter(([id]) => !sat.has(id)).slice(0, LIMIT);
   console.log("\nBusiest practice-only students (recent 1,000 answers):");
-  for (const [userId, n] of practiceOnly) await check(db, userId, `recentAnswers=${n}`);
+  for (const [userId, n] of practiceOnly) await check(db, userId, `recentAnswers=${n}`, index);
 
   console.log("\nNot proven here: RLS (this reads service-role), layout, and the tap-to-expand.");
 }

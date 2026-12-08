@@ -116,6 +116,7 @@ export default function MeView({
         pulse={viewAs?.pulse}
         initialPulse={initialPulse}
         readOnly={staff}
+        syllabus={data.syllabus}
       />
 
       {/* Study time (2026-11-21): today and the last 7 days, by chapter, and
