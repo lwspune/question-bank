@@ -160,12 +160,12 @@ export const CIRCULAR_ARRANGEMENTS_NOTE: SubtopicNote = {
         answer: "\\(18\\)",
       },
       selfCheckExample: {
-        prompt: "Four boys and four girls sit around a round table with boys and girls alternating. A particular boy \(B_1\) and a particular girl \(G_1\) must be adjacent. How many seatings?",
+        prompt: "Four boys and four girls sit around a round table with boys and girls alternating. A particular boy \\(B_1\\) and a particular girl \\(G_1\\) must be adjacent. How many seatings?",
         steps: [
-          "Fix \(B_1\) to kill rotations; the alternation then fixes which seats are girls'. \(G_1\) takes one of the \(2\) girl-seats next to him.",
-          "Other boys \(3!\), other girls \(3!\): \(2 \times 6 \times 6 = 72\).",
+          "Fix \\(B_1\\) to kill rotations; the alternation then fixes which seats are girls'. \\(G_1\\) takes one of the \\(2\\) girl-seats next to him.",
+          "Other boys \\(3!\\), other girls \\(3!\\): \\(2 \\times 6 \\times 6 = 72\\).",
         ],
-        answer: "\(72\)",
+        answer: "\\(72\\)",
       },
       practiceSet: [
         {

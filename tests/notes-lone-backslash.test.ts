@@ -37,18 +37,8 @@ function loneBackslashes(line: string): number {
   return n;
 }
 
-/** Backslashes shipped before the check (2026-12-08); each may only go down. */
-const BASELINE: Record<string, number> = {
-  "src/app/notes/mht-cet-chemistry/alcohols-phenols-and-ethers/_data/cetalc-classification.ts": 5,
-  "src/app/notes/mht-cet-chemistry/alcohols-phenols-and-ethers/_data/cetalc-nomenclature.ts": 15,
-  "src/app/notes/mht-cet-chemistry/basic-principles-of-organic-chemistry/_data/cetbp-nomenclature-and-functional-groups.ts": 12,
-  "src/app/notes/mht-cet-chemistry/halogen-derivatives/_data/cethal-classification-and-properties.ts": 5,
-  "src/app/notes/mht-cet-chemistry/solid-state/_data/cetss-defects-and-properties.ts": 4,
-  "src/app/notes/mht-cet-maths/applications-of-definite-integral/_data/conic-regions.ts": 37,
-  "src/app/notes/mht-cet-maths/limits/_data/continuity-at-a-point.ts": 15,
-  "src/app/notes/mht-cet-maths/permutations-and-combinations/_data/arrangements-with-constraints.ts": 16,
-  "src/app/notes/mht-cet-maths/permutations-and-combinations/_data/circular-arrangements.ts": 20,
-};
+/** Empty since 2026-12-08: the nine MHT-CET files that shipped with lone backslashes were fixed. Keep it empty. */
+const BASELINE: Record<string, number> = {};
 
 function tsFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
