@@ -863,4 +863,11 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"rms-cet-9-social-science/modern-india-colonial-rule","examName":"RMS CET Class 9","chapterName":"Modern India: Colonial Rule","slugs":["rms9-mc-company"]},
   {"key":"rms-cet-9-social-science/geography-of-india-and-the-world","examName":"RMS CET Class 9","chapterName":"Geography of India and the World","slugs":["rms9-gw-places"]},
   {"key":"rms-cet-9-social-science/society-and-social-justice","examName":"RMS CET Class 9","chapterName":"Society and Social Justice","slugs":["rms9-sj-justice"]},
+  {"key":"rms-cet-9-english/vocabulary","examName":"RMS CET Class 9","chapterName":"Vocabulary","slugs":["rms9-vo-words","rms9-vo-oneword","rms9-vo-idioms"]},
+  {"key":"rms-cet-9-english/grammar","examName":"RMS CET Class 9","chapterName":"Grammar","slugs":["rms9-gr-speech","rms9-gr-usage"]},
+  {"key":"rms-cet-9-english/reading-comprehension","examName":"RMS CET Class 9","chapterName":"Reading Comprehension","slugs":["rms9-rc-reading"]},
+  {"key":"rms-cet-9-english/sentence-correction","examName":"RMS CET Class 9","chapterName":"Sentence Correction","slugs":["rms9-sc-sentences"]},
+  {"key":"rms-cet-9-english/sentence-arrangement","examName":"RMS CET Class 9","chapterName":"Sentence Arrangement","slugs":["rms9-sa-arrange"]},
+  {"key":"rms-cet-9-hindi/grammar","examName":"RMS CET Class 9","chapterName":"Grammar","slugs":["rms9-hg-shabd","rms9-hg-vikari","rms9-hg-vakya"]},
+  {"key":"rms-cet-9-hindi/vocabulary","examName":"RMS CET Class 9","chapterName":"Vocabulary","slugs":["rms9-hv-shabdkosh"]},
 ];

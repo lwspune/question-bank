@@ -6016,5 +6016,54 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RMS Class 9 Social Science",
     "chapterSlug": "society-and-social-justice",
     "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "grammar",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 1
   }
 ];

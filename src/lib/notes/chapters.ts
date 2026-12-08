@@ -4081,6 +4081,41 @@ import {
   RMS9_JUSTICE_NOTES,
   RMS9_JUSTICE_SLUGS,
 } from "@/app/notes/rms-cet-9-social-science/society-and-social-justice/_data";
+import {
+  RMS9_VOCABULARY_CHAPTER,
+  RMS9_VOCABULARY_NOTES,
+  RMS9_VOCABULARY_SLUGS,
+} from "@/app/notes/rms-cet-9-english/vocabulary/_data";
+import {
+  RMS9_GRAMMAR_CHAPTER,
+  RMS9_GRAMMAR_NOTES,
+  RMS9_GRAMMAR_SLUGS,
+} from "@/app/notes/rms-cet-9-english/grammar/_data";
+import {
+  RMS9_READING_CHAPTER,
+  RMS9_READING_NOTES,
+  RMS9_READING_SLUGS,
+} from "@/app/notes/rms-cet-9-english/reading-comprehension/_data";
+import {
+  RMS9_CORRECTION_CHAPTER,
+  RMS9_CORRECTION_NOTES,
+  RMS9_CORRECTION_SLUGS,
+} from "@/app/notes/rms-cet-9-english/sentence-correction/_data";
+import {
+  RMS9_ARRANGEMENT_CHAPTER,
+  RMS9_ARRANGEMENT_NOTES,
+  RMS9_ARRANGEMENT_SLUGS,
+} from "@/app/notes/rms-cet-9-english/sentence-arrangement/_data";
+import {
+  RMS9_HINDI_GRAMMAR_CHAPTER,
+  RMS9_HINDI_GRAMMAR_NOTES,
+  RMS9_HINDI_GRAMMAR_SLUGS,
+} from "@/app/notes/rms-cet-9-hindi/grammar/_data";
+import {
+  RMS9_HINDI_VOCABULARY_CHAPTER,
+  RMS9_HINDI_VOCABULARY_NOTES,
+  RMS9_HINDI_VOCABULARY_SLUGS,
+} from "@/app/notes/rms-cet-9-hindi/vocabulary/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13110,6 +13145,83 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS9_JUSTICE_CHAPTER,
     notes: RMS9_JUSTICE_NOTES,
     slugs: RMS9_JUSTICE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "English",
+    subjectRoute: "rms-cet-9-english",
+    subjectDisplay: "RMS Class 9 English",
+    chapterSlug: "vocabulary",
+    chipLabel: "Vocabulary notes",
+    chapter: RMS9_VOCABULARY_CHAPTER,
+    notes: RMS9_VOCABULARY_NOTES,
+    slugs: RMS9_VOCABULARY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "English",
+    subjectRoute: "rms-cet-9-english",
+    subjectDisplay: "RMS Class 9 English",
+    chapterSlug: "grammar",
+    chipLabel: "Grammar notes",
+    chapter: RMS9_GRAMMAR_CHAPTER,
+    notes: RMS9_GRAMMAR_NOTES,
+    slugs: RMS9_GRAMMAR_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "English",
+    subjectRoute: "rms-cet-9-english",
+    subjectDisplay: "RMS Class 9 English",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: RMS9_READING_CHAPTER,
+    notes: RMS9_READING_NOTES,
+    slugs: RMS9_READING_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "English",
+    subjectRoute: "rms-cet-9-english",
+    subjectDisplay: "RMS Class 9 English",
+    chapterSlug: "sentence-correction",
+    chipLabel: "Sentence Correction notes",
+    chapter: RMS9_CORRECTION_CHAPTER,
+    notes: RMS9_CORRECTION_NOTES,
+    slugs: RMS9_CORRECTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "English",
+    subjectRoute: "rms-cet-9-english",
+    subjectDisplay: "RMS Class 9 English",
+    chapterSlug: "sentence-arrangement",
+    chipLabel: "Sentence Arrangement notes",
+    chapter: RMS9_ARRANGEMENT_CHAPTER,
+    notes: RMS9_ARRANGEMENT_NOTES,
+    slugs: RMS9_ARRANGEMENT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Hindi",
+    subjectRoute: "rms-cet-9-hindi",
+    subjectDisplay: "RMS Class 9 Hindi",
+    chapterSlug: "grammar",
+    chipLabel: "Grammar notes",
+    chapter: RMS9_HINDI_GRAMMAR_CHAPTER,
+    notes: RMS9_HINDI_GRAMMAR_NOTES,
+    slugs: RMS9_HINDI_GRAMMAR_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Hindi",
+    subjectRoute: "rms-cet-9-hindi",
+    subjectDisplay: "RMS Class 9 Hindi",
+    chapterSlug: "vocabulary",
+    chipLabel: "Vocabulary notes",
+    chapter: RMS9_HINDI_VOCABULARY_CHAPTER,
+    notes: RMS9_HINDI_VOCABULARY_NOTES,
+    slugs: RMS9_HINDI_VOCABULARY_SLUGS,
   },
 ];
 

@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 824
+ * Entries: 830
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -632,6 +632,12 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/rms-cet-9-science/reproduction-in-animals": "2026-12-08T09:16:57+05:30",
   "/notes/rms-cet-9-science/sound": "2026-12-08T09:16:57+05:30",
   "/notes/rms-cet-9-science/synthetic-fibres-and-plastics": "2026-12-08T09:16:57+05:30",
+  "/notes/rms-cet-9-social-science/geography-of-india-and-the-world": "2026-12-08T10:23:13+05:30",
+  "/notes/rms-cet-9-social-science/modern-india-colonial-rule": "2026-12-08T10:23:13+05:30",
+  "/notes/rms-cet-9-social-science/resources-and-development": "2026-12-08T10:23:13+05:30",
+  "/notes/rms-cet-9-social-science/social-reform-and-the-national-movement": "2026-12-08T10:23:13+05:30",
+  "/notes/rms-cet-9-social-science/society-and-social-justice": "2026-12-08T10:23:13+05:30",
+  "/notes/rms-cet-9-social-science/the-constitution-and-government": "2026-12-08T10:23:13+05:30",
   "/notes/spi-biology/biodiversity-classification": "2026-10-22T19:21:59+05:30",
   "/notes/spi-biology/cell-biology": "2026-10-22T19:21:59+05:30",
   "/notes/spi-biology/ecology-environment": "2026-10-22T19:21:59+05:30",

@@ -17221,5 +17221,129 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "rms9-vo-words",
+      "rms9-vo-oneword",
+      "rms9-vo-idioms"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "rms9-gr-speech",
+      "rms9-gr-usage"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "rms9-rc-reading"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "chipLabel": "Sentence Correction notes",
+    "slugs": [
+      "rms9-sc-sentences"
+    ],
+    "chapterName": "Sentence Correction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-9-english",
+    "subjectDisplay": "RMS Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "rms9-sa-arrange"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Hindi",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "rms9-hg-shabd",
+      "rms9-hg-vikari",
+      "rms9-hg-vakya"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Hindi",
+    "subjectRoute": "rms-cet-9-hindi",
+    "subjectDisplay": "RMS Class 9 Hindi",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "rms9-hv-shabdkosh"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

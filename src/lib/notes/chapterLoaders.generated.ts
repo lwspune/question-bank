@@ -864,4 +864,11 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "rms-cet-9-social-science/modern-india-colonial-rule": () => import("@/app/notes/rms-cet-9-social-science/modern-india-colonial-rule/_data").then((m) => ({ chapter: m.RMS9_COLONIAL_CHAPTER, notes: m.RMS9_COLONIAL_NOTES })),
   "rms-cet-9-social-science/geography-of-india-and-the-world": () => import("@/app/notes/rms-cet-9-social-science/geography-of-india-and-the-world/_data").then((m) => ({ chapter: m.RMS9_GEOGRAPHY_CHAPTER, notes: m.RMS9_GEOGRAPHY_NOTES })),
   "rms-cet-9-social-science/society-and-social-justice": () => import("@/app/notes/rms-cet-9-social-science/society-and-social-justice/_data").then((m) => ({ chapter: m.RMS9_JUSTICE_CHAPTER, notes: m.RMS9_JUSTICE_NOTES })),
+  "rms-cet-9-english/vocabulary": () => import("@/app/notes/rms-cet-9-english/vocabulary/_data").then((m) => ({ chapter: m.RMS9_VOCABULARY_CHAPTER, notes: m.RMS9_VOCABULARY_NOTES })),
+  "rms-cet-9-english/grammar": () => import("@/app/notes/rms-cet-9-english/grammar/_data").then((m) => ({ chapter: m.RMS9_GRAMMAR_CHAPTER, notes: m.RMS9_GRAMMAR_NOTES })),
+  "rms-cet-9-english/reading-comprehension": () => import("@/app/notes/rms-cet-9-english/reading-comprehension/_data").then((m) => ({ chapter: m.RMS9_READING_CHAPTER, notes: m.RMS9_READING_NOTES })),
+  "rms-cet-9-english/sentence-correction": () => import("@/app/notes/rms-cet-9-english/sentence-correction/_data").then((m) => ({ chapter: m.RMS9_CORRECTION_CHAPTER, notes: m.RMS9_CORRECTION_NOTES })),
+  "rms-cet-9-english/sentence-arrangement": () => import("@/app/notes/rms-cet-9-english/sentence-arrangement/_data").then((m) => ({ chapter: m.RMS9_ARRANGEMENT_CHAPTER, notes: m.RMS9_ARRANGEMENT_NOTES })),
+  "rms-cet-9-hindi/grammar": () => import("@/app/notes/rms-cet-9-hindi/grammar/_data").then((m) => ({ chapter: m.RMS9_HINDI_GRAMMAR_CHAPTER, notes: m.RMS9_HINDI_GRAMMAR_NOTES })),
+  "rms-cet-9-hindi/vocabulary": () => import("@/app/notes/rms-cet-9-hindi/vocabulary/_data").then((m) => ({ chapter: m.RMS9_HINDI_VOCABULARY_CHAPTER, notes: m.RMS9_HINDI_VOCABULARY_NOTES })),
 };

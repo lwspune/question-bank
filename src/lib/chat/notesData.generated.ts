@@ -860,5 +860,12 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "rms-cet-9-social-science/social-reform-and-the-national-movement",
   "rms-cet-9-social-science/modern-india-colonial-rule",
   "rms-cet-9-social-science/geography-of-india-and-the-world",
-  "rms-cet-9-social-science/society-and-social-justice"
+  "rms-cet-9-social-science/society-and-social-justice",
+  "rms-cet-9-english/vocabulary",
+  "rms-cet-9-english/grammar",
+  "rms-cet-9-english/reading-comprehension",
+  "rms-cet-9-english/sentence-correction",
+  "rms-cet-9-english/sentence-arrangement",
+  "rms-cet-9-hindi/grammar",
+  "rms-cet-9-hindi/vocabulary"
 ];
