@@ -6,18 +6,27 @@
  * card now leads with the first of: a mock left open, mistakes waiting in the
  * drill, the topic being read, a timed mock. A topic in progress that is not
  * the lead stays as one quiet link.
+ *
+ * Syllabus bars (2026-12-08, owner): once the student has answered anything,
+ * the card leads with how far they have got (lib/me/syllabus.ts) and the
+ * mistakes drop to one quiet line, still tagged `today` (61 of the 132 students
+ * who drilled from this card in 30 days drilled from nowhere else). An open
+ * mock still leads. Without bars the card is as before.
  */
 import { drillHref } from "@/lib/drill/from";
 import { isShowableName } from "@/lib/results/check";
 
 export type TodayAction = {
-  kind: "resume" | "drill" | "continue" | "mock";
+  kind: "resume" | "syllabus" | "drill" | "continue" | "mock";
   eyebrow: string;
   title: string;
   subtitle?: string;
-  cta: string;
-  href: string;
+  /** The lead button; none when the bars lead. */
+  cta?: string;
+  href?: string;
   secondary?: { label: string; href: string };
+  /** The quiet "N mistakes waiting" line under the bars. */
+  fix?: { label: string; href: string };
 };
 
 type Reading = { title: string; chapter: string; href: string };
@@ -28,12 +37,21 @@ export function pickTodayAction(input: {
   due: number | null;
   cont?: Reading;
   mockHref: string;
+  /** Syllabus bars are on the card (the student has answered something). */
+  bars?: boolean;
 }): TodayAction {
-  const { resume, due, cont, mockHref } = input;
+  const { resume, due, cont, mockHref, bars = false } = input;
   const secondary = cont ? { label: cont.title, href: cont.href } : undefined;
+  const fix =
+    bars && due !== null && due > 0
+      ? { label: `${due} ${due === 1 ? "mistake" : "mistakes"}`, href: drillHref("today") }
+      : undefined;
 
   if (resume) {
-    return { kind: "resume", eyebrow: "Mock in progress", title: resume.title, cta: "Resume", href: resume.href, secondary };
+    return { kind: "resume", eyebrow: "Mock in progress", title: resume.title, cta: "Resume", href: resume.href, secondary, fix };
+  }
+  if (bars) {
+    return { kind: "syllabus", eyebrow: "Your syllabus", title: "How far you have got", secondary, fix };
   }
   if (due !== null && due > 0) {
     return {

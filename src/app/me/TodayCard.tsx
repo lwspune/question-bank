@@ -1,11 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, CalendarDays } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Target } from "lucide-react";
 import { usePulse } from "@/lib/viewer/usePulse";
 import type { Pulse } from "@/lib/pulse/cache";
 import { examCountdownSentence } from "@/lib/exam/calendar";
 import { pickTodayAction } from "@/lib/me/today";
+import type { SyllabusBars } from "@/lib/me/syllabus";
+import { segments } from "@/lib/me/charts";
+import SegmentBar from "@/components/me/SegmentBar";
+
+type Part = "mastered" | "practising";
+const PART_COLOR: Record<Part, string> = { mastered: "bg-emerald-500", practising: "bg-blue-500" };
+/** Rows shown before "Show N more": NDA has 11 subjects, too long for a phone. */
+const VISIBLE_ROWS = 5;
 
 /**
  * The one brand card on /me (2026-10-05). It replaced three cards that each
@@ -21,6 +30,11 @@ import { pickTodayAction } from "@/lib/me/today";
  * ring sat at 0 for about 6 in 10 visitors and 13 students ever chose a goal,
  * and students here study in bursts, so a weekly count read as "you did
  * nothing". The exam countdown stays: a deadline is the pace that matters.
+ *
+ * Syllabus bars (2026-12-08, owner): once the student has answered anything,
+ * the card leads with every chapter of each exam (or each subject of the exam
+ * in focus) as mastered / practising / not started, each row opening the Map
+ * on it, and "Fix N mistakes" became one quiet line under them.
  */
 export default function TodayCard({
   resume,
@@ -29,6 +43,7 @@ export default function TodayCard({
   pulse: given,
   initialPulse,
   readOnly = false,
+  syllabus,
 }: {
   resume?: { title: string; href: string };
   cont?: { title: string; chapter: string; href: string };
@@ -41,10 +56,24 @@ export default function TodayCard({
   initialPulse?: Pulse | null;
   /** Staff view: nothing on the card may save as the student. */
   readOnly?: boolean;
+  /** Syllabus bars (lib/me/syllabus.ts); null keeps the card as before. */
+  syllabus?: SyllabusBars | null;
 }) {
   const live = usePulse(!given, initialPulse);
   const pulse = given ?? live;
-  const action = pickTodayAction({ resume, due: pulse?.due ?? null, cont, mockHref });
+  const bars = syllabus && syllabus.rows.length > 0 ? syllabus : null;
+  const [showAll, setShowAll] = useState(false);
+  const hidden = bars ? Math.max(0, bars.rows.length - VISIBLE_ROWS) : 0;
+  const shownRows = bars ? (showAll ? bars.rows : bars.rows.slice(0, VISIBLE_ROWS)) : [];
+  const action = pickTodayAction({ resume, due: pulse?.due ?? null, cont, mockHref, bars: bars !== null });
+  const title =
+    action.kind === "syllabus" && bars?.scope === "subjects" && bars.examLabel
+      ? `${bars.examLabel}, subject by subject`
+      : action.title;
+  const subtitle =
+    action.kind === "syllabus"
+      ? `Chapters in each ${bars?.scope === "subjects" ? "subject" : "exam"}, by how you score on them.`
+      : action.subtitle;
 
   return (
     <section aria-labelledby="today-heading" className="hero-soft rounded-2xl p-5 sm:p-6">
@@ -52,26 +81,111 @@ export default function TodayCard({
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-brand-accent">{action.eyebrow}</p>
           <h2 id="today-heading" className="mt-1 truncate text-xl font-semibold tracking-tight sm:text-2xl">
-            {action.title}
+            {title}
           </h2>
-          {action.subtitle && <p className="mt-0.5 truncate text-sm text-muted-foreground">{action.subtitle}</p>}
+          {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
         </div>
-        <Link
-          href={action.href}
-          prefetch={false}
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          {action.cta}
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
+        {action.cta && action.href && (
+          <Link
+            href={action.href}
+            prefetch={false}
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            {action.cta}
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        )}
       </div>
+
+      {bars && (
+        <>
+          <ul id="syllabus-rows" className="mt-4 space-y-3.5">
+            {shownRows.map((r) => (
+              <li key={r.key}>
+                <Link
+                  href={r.href}
+                  prefetch={false}
+                  className="-mx-2 block rounded-lg px-2 py-1 transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="truncate font-medium">{r.label}</span>
+                    <span className="shrink-0 text-sm text-muted-foreground">
+                      {r.mastered} of {r.total} mastered
+                    </span>
+                  </span>
+                  <span className="mt-1.5 block">
+                    <SegmentBar
+                      parts={segments<Part>([
+                        { key: "mastered", n: r.mastered },
+                        { key: "practising", n: r.practising },
+                      ])}
+                      colorOf={PART_COLOR}
+                      width={r.filledPct}
+                      size="md"
+                    />
+                  </span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {r.practising} practising · {r.notStarted} not started
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {hidden > 0 && (
+            <button
+              type="button"
+              aria-expanded={showAll}
+              aria-controls="syllabus-rows"
+              onClick={() => setShowAll((v) => !v)}
+              className="mt-2 rounded-md text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {showAll ? "Show fewer" : `Show ${hidden} more`}
+            </button>
+          )}
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Legend">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden />
+              Mastered (70%+ over 3+ answers)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" aria-hidden />
+              Practising
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-muted ring-1 ring-border" aria-hidden />
+              Not started
+            </span>
+          </p>
+        </>
+      )}
+
+      {/* The mistakes to fix as one quiet line under the bars (2026-12-08):
+          still tagged `today`, as the old lead button was. */}
+      {action.fix && (
+        <Link
+          href={action.fix.href}
+          prefetch={false}
+          className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-xl bg-brand/10 px-4 py-2.5 text-sm transition-colors hover:bg-brand/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Target className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+            <span>
+              <span className="font-semibold">{action.fix.label}</span> waiting
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-medium text-brand-accent">
+            Fix them
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </span>
+        </Link>
+      )}
 
       {/* A separate, plainly clickable link: grey text right under the button
           read as part of it, so "Start" seemed to start the reading. */}
       {action.secondary && (
         <p className="mt-3 flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
           <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          <span className="shrink-0">Or continue:</span>
+          <span className="shrink-0">{action.kind === "syllabus" && !action.fix ? "Continue:" : "Or continue:"}</span>
           <Link
             href={action.secondary.href}
             className="inline-flex min-w-0 items-center gap-1 font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -58,6 +58,39 @@ describe("pickTodayAction", () => {
   });
 });
 
+/**
+ * Syllabus bars (2026-12-08): once a student has answered anything, the card
+ * leads with how far they have got in each exam, and the mistakes to fix drop
+ * to one quiet line (61 of 132 students who drilled from this card in 30 days
+ * drilled from nowhere else, so the link stays, with its `today` tag).
+ */
+describe("pickTodayAction with syllabus bars", () => {
+  it("leads with the bars, no button, and the mistakes as a quiet line", () => {
+    const a = pickTodayAction({ due: 82, cont, mockHref: "/mock", bars: true });
+    expect(a).toMatchObject({ kind: "syllabus", eyebrow: "Your syllabus" });
+    expect(a.cta).toBeUndefined();
+    expect(a.fix).toEqual({ label: "82 mistakes", href: "/drill?from=today" });
+    expect(a.secondary).toEqual({ label: cont.title, href: cont.href });
+  });
+
+  it("says 'mistake' for one, and no fix line with none due or unknown", () => {
+    expect(pickTodayAction({ due: 1, mockHref: "/mock", bars: true }).fix?.label).toBe("1 mistake");
+    expect(pickTodayAction({ due: 0, mockHref: "/mock", bars: true }).fix).toBeUndefined();
+    expect(pickTodayAction({ due: null, mockHref: "/mock", bars: true }).fix).toBeUndefined();
+  });
+
+  it("an open mock still leads, with the fix line under the bars", () => {
+    const a = pickTodayAction({ resume, due: 5, cont, mockHref: "/mock", bars: true });
+    expect(a).toMatchObject({ kind: "resume", cta: "Resume", fix: { label: "5 mistakes" } });
+  });
+
+  it("without bars (no answers yet, or a failed read) the card is as before", () => {
+    expect(pickTodayAction({ due: 62, cont, mockHref: "/mock", bars: false }).kind).toBe("drill");
+    expect(pickTodayAction({ due: 0, mockHref: "/mock/exam/nda" }).kind).toBe("mock");
+    expect(pickTodayAction({ due: 62, mockHref: "/mock" }).fix).toBeUndefined();
+  });
+});
+
 describe("greetingFor (IST hour)", () => {
   it.each([
     [6, "Good morning"],
