@@ -9,7 +9,7 @@ THE TWO HALVES
 
   DERIVED  — six Paper-1 subjects (Polity and Governance, Geography, History,
              Physics, Chemistry, Biology) are extracted from the LWS syllabus
-             .docx files under C:\\Vilas\\LWS_Pune\\UPSC\\Paper_1. Those files are
+             .docx files under C:\\Vilas\\PYQVault\\UPSC\\Paper_1. Those files are
              already at exactly the right grain: each numbered section is a
              chapter and each bullet's bolded lead-in (the text before its colon)
              is a subtopic. They are also visibly reverse-engineered from real
@@ -41,7 +41,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(r"C:/Vilas/LWS_Pune/UPSC/Paper_1")
+ROOT = Path(r"C:/Vilas/PYQVault/UPSC/Paper_1")
 
 # bank subject name -> syllabus .docx, relative to ROOT.
 # NOTE "CSE_Greography_Syllabus.docx" is misspelled AT SOURCE. Reproduced verbatim

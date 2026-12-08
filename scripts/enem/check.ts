@@ -6,7 +6,7 @@
  * Runs every question of data/<year>.questions.json through the commit's own
  * buildRow with INEP's key (data/<year>.key.json), renders every maths zone in
  * the text, options AND solution with KaTeX (strict, as the site does), checks
- * each figure file exists in C:\Vilas\LWS_Pune\ENEM\figures, and reports the
+ * each figure file exists in C:\Vilas\PYQVault\ENEM\figures, and reports the
  * chapters, the cancelled items and how the keys spread across A-E.
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -15,7 +15,7 @@ import katex from "katex";
 import { buildRow, type EnemQuestion, type KeyEntry } from "./lib";
 
 const ZONE = new RegExp(String.raw`\\\((.+?)\\\)|\\\[(.+?)\\\]`, "gs");
-export const FIGURE_DIR = String.raw`C:\Vilas\LWS_Pune\ENEM\figures`;
+export const FIGURE_DIR = String.raw`C:\Vilas\PYQVault\ENEM\figures`;
 
 export type EnemPaper = { year: number; day: 1 | 2; booklet: number; source_file: string; questions: EnemQuestion[] };
 

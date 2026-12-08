@@ -12,7 +12,7 @@ Mathematics, Science and Social Science (the whole paper), one set of each
   code and set on the cover, every question in Hindi and English) hosted by
   selfstudys.com (`/sitepdfs/<id>`), downloaded under the owner's standing OK
   for board-print scans and saved under our own names in
-  `C:\Vilas\LWS_Pune\MP_Board_10\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
+  `C:\Vilas\PYQVault\MP_Board_10\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
   2024 are photos of the printed booklet; 2023, 2025 and 2026 are flat scans.
   2026 Maths is the Standard paper.
 - **English only** (owner): the English half is transcribed, no translation

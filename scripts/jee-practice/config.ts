@@ -26,7 +26,7 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 export const EXAM_ID = "56360311-614d-43ea-9cd9-8ca8178dd679"; // JEE Mains
 export const SUBJECT_NAME = "Maths"; // JEE seeds "Maths" (NOT "Mathematics")
 
-export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\JEE_Mains\\Maths\\Practice";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\JEE_Mains\\Maths\\Practice";
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs (regenerable by render.ts)
 export const DATA = join(__dirname, "data"); // committed: the vision transcription (curated source of truth)
 

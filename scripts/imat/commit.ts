@@ -5,7 +5,7 @@
  *   npx tsx scripts/imat/commit.ts 2024 --apply
  *
  * Reads data/<year>.questions.json (the reviewed transcription) and, for a
- * question with a `figure`, C:\Vilas\LWS_Pune\IMAT\figures\<year>_q<n>.png.
+ * question with a `figure`, C:\Vilas\PYQVault\IMAT\figures\<year>_q<n>.png.
  *
  * PRIVATE AT INSERT. commitStaged writes `visibility` with the row, so an IMAT
  * question is never public, not even for a moment, until the niche site and

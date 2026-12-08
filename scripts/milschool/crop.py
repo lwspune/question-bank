@@ -5,7 +5,7 @@ Cut every figure the merged transcription asks for, from the rendered page.
     python -P scripts/milschool/crop.py <paperId> --sheet   # crop + one contact sheet to LOOK at
 
 An item's `figure` is {page, region: [l, t, r, b] as fractions of out/<id>/pNN.png,
-note}. Crops go to C:\\Vilas\\LWS_Pune\\Sainik_Schools\\figures\\<id>\\qNNN.png (the path
+note}. Crops go to C:\\Vilas\\PYQVault\\Sainik_Schools\\figures\\<id>\\qNNN.png (the path
 figures.ts names). The sheet is written to out/<id>/_figures.png; a person checks
 every crop against its note before the commit.
 """
@@ -15,7 +15,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FIGURE_ROOT = r"C:\Vilas\LWS_Pune\Sainik_Schools\figures"
+FIGURE_ROOT = r"C:\Vilas\PYQVault\Sainik_Schools\figures"
 LANE = os.path.dirname(os.path.abspath(__file__))
 
 

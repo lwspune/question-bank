@@ -41,7 +41,7 @@ import { uploadImage } from "../../src/lib/storage/images";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
-const PYQ_ROOT = "C:\\Vilas\\LWS_Pune\\MHT-CET\\PYQPs";
+const PYQ_ROOT = "C:\\Vilas\\PYQVault\\MHT-CET\\PYQPs";
 const WORK = join(__dirname, "..", "lib", "figures", "out", "mhtcet");
 const REVIEW = join(__dirname, "..", "lib", "figures", "figures-review", "mhtcet.json");
 const TRIAGE = join(__dirname, "..", "lib", "figures", "triage");

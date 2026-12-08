@@ -41,7 +41,7 @@ reached, a notice naming both, grace in mocks); `*` cancelled ("* असे च�
 `2026-2.puppssmsce.in` (April 2026, Class 4/7). Those pages are built in the
 browser, so curl sees no links: the list was read in Chrome into
 `sources.tsv` (every file under `mscepuppss.s3.ap-south-1.amazonaws.com`). Saved
-as `C:\Vilas\LWS_Pune\MH_Scholarship\papers\<id>.pdf` and `keys\<id>.key.pdf`.
+as `C:\Vilas\PYQVault\MH_Scholarship\papers\<id>.pdf` and `keys\<id>.key.pdf`.
 Ids: `ms<class>-<year>-p<1|2>`.
 
 Formats: 2018-2026 are typeset PDFs with a text layer whose maths and Marathi

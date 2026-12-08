@@ -84,8 +84,8 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 /** `UPSC CSE (Prelims)`, created by seed-exam.ts on 2026-08-27. */
 export const EXAM_ID = "62749b2e-ad55-42c2-9ab5-cfcd55d908bb";
 
-export const P1_ROOT = "C:\\Vilas\\LWS_Pune\\UPSC\\Paper_1\\PYQPs";
-export const P2_ROOT = "C:\\Vilas\\LWS_Pune\\UPSC\\Paper-2";
+export const P1_ROOT = "C:\\Vilas\\PYQVault\\UPSC\\Paper_1\\PYQPs";
+export const P2_ROOT = "C:\\Vilas\\PYQVault\\UPSC\\Paper-2";
 
 /**
  * Official UPSC answer keys, alongside the booklets rather than in the repo —
@@ -103,7 +103,7 @@ export const P2_ROOT = "C:\\Vilas\\LWS_Pune\\UPSC\\Paper-2";
  * "No. of Questions Dropped: 1 / taken for Scoring: 99" and keys Q34 as `X`,
  * which is exactly the `grace` flag src/lib/mocks/ already models.
  */
-export const KEY_ROOT = "C:\\Vilas\\LWS_Pune\\UPSC\\AnswerKeys";
+export const KEY_ROOT = "C:\\Vilas\\PYQVault\\UPSC\\AnswerKeys";
 
 /**
  * Papers whose key on disk is PROVISIONAL, not final.

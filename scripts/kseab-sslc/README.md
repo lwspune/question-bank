@@ -12,7 +12,7 @@ MP, in the shape of `scripts/mpbse-10` with KSEAB's paper.
   print (subject code, set and date on the cover): 2023, 2024 and 2026 from
   selfstudys.com (`/sitepdfs/<id>`), 2025 from karnatakaboard.com, downloaded
   under the owner's standing OK for board-print scans and saved under our own
-  names in `C:\Vilas\LWS_Pune\Karnataka_SSLC\PYQPs\`
+  names in `C:\Vilas\PYQVault\Karnataka_SSLC\PYQPs\`
   (`<year>_<Subject>_<code>_SetA.pdf`). 2023 is the board's digital PDF (a
   text layer; "UNREVISED FULL SYLLABUS"), 2024 photocopy scans, 2025 and 2026
   flat scans.

@@ -16,7 +16,7 @@ Two exams in one registry family, split by class (the AISSEE pattern):
 rule). Several files are no longer linked from MSTA's pages but are still
 served there; they were found through the Wayback Machine's list of the site's
 uploads (`web.archive.org/cdx/search/cdx?url=msta.in/wp-content/uploads/*`).
-Saved as `C:\Vilas\LWS_Pune\Homi_Bhabha\papers\<name>`; the `-mr` file is the
+Saved as `C:\Vilas\PYQVault\Homi_Bhabha\papers\<name>`; the `-mr` file is the
 Marathi booklet of the same paper. Every URL below is under
 `https://msta.in/wp-content/uploads/`.
 

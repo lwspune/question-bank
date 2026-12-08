@@ -30,7 +30,7 @@ from pathlib import Path
 
 import fitz
 
-KEY_ROOT = Path(r"C:\Vilas\LWS_Pune\RPSC\RAS\keys")
+KEY_ROOT = Path(r"C:\Vilas\PYQVault\RPSC\RAS\keys")
 KEYS = {
     "2013": "RAS_Pre_2013_RevisedKey.pdf",
     "2016": "RAS_Pre_2016_FinalKey.pdf",

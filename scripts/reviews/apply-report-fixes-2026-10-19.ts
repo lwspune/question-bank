@@ -9,7 +9,7 @@
  * C:\tmp\PYQPs\NDA\NDA_Maths_PYQPs (2017-II p3, 2018-I p4 + p42, 2022-I p7,
  * 2024-I p7, 2024-II p41, 2025-I p11 + p13 + p29) and GAT_Edited\GAT_2023_NDA2.pdf
  * p31; the MHT-CET rows against the .docx papers and their answer sheets in
- * C:\Vilas\LWS_Pune\MHT-CET\PYQPs; the State Board rows against the Balbharati
+ * C:\Vilas\PYQVault\MHT-CET\PYQPs; the State Board rows against the Balbharati
  * chapter PDFs. The booklets carry no answer key, so every NDA key move below is
  * derived from the printed stem and says so in its solution.
  *
