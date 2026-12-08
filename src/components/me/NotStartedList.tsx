@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { goPracticeHref } from "@/lib/performance/links";
@@ -13,7 +13,8 @@ const VISIBLE = 3;
 /**
  * The Map tab's "Not started" (2026-12-08): every chapter of the subject the
  * line above counts as not started, worth the most first (rankNotStarted), the
- * top three open and the rest behind "Show all N". It replaced the top-three
+ * top three open and the rest behind "Show all N" (a button below the list,
+ * as on Home's syllabus card). It replaced the top-three
  * "Not started yet" card, which counted started chapters by another rule and
  * could disagree with the line.
  *
@@ -30,6 +31,7 @@ export default function NotStartedList({
   exam: string;
   subject: string;
 }) {
+  const [showAll, setShowAll] = useState(false);
   const shown = chapters.length > 0;
   useEffect(() => {
     if (shown) sendActivityOnce("start_next:map", { kind: "surface_viewed", surface: "start_next", from: "map" });
@@ -37,8 +39,8 @@ export default function NotStartedList({
   if (!shown) return null;
 
   const weighted = chapters.some((c) => c.weight);
-  const top = chapters.slice(0, VISIBLE);
-  const rest = chapters.slice(VISIBLE);
+  const hidden = Math.max(0, chapters.length - VISIBLE);
+  const rows = showAll ? chapters : chapters.slice(0, VISIBLE);
   const row = (c: NotStartedChapter) => (
     <li key={c.chapterId} className="flex items-center gap-3 py-2.5">
       <div className="min-w-0 flex-1">
@@ -76,15 +78,19 @@ export default function NotStartedList({
         {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"}
         {weighted ? ", worth the most in a paper first." : "."}
       </p>
-      <ul className="mt-2 divide-y">{top.map(row)}</ul>
-      {rest.length > 0 && (
-        <details className="group">
-          <summary className="mt-1 cursor-pointer list-none rounded-md text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Show all {chapters.length}</span>
-            <span className="hidden group-open:inline">Show fewer</span>
-          </summary>
-          <ul className="divide-y border-t">{rest.map(row)}</ul>
-        </details>
+      <ul id="not-started-rows" className="mt-2 divide-y">
+        {rows.map(row)}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type="button"
+          aria-expanded={showAll}
+          aria-controls="not-started-rows"
+          onClick={() => setShowAll((v) => !v)}
+          className="mt-1 rounded-md text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {showAll ? "Show fewer" : `Show all ${chapters.length}`}
+        </button>
       )}
     </section>
   );
