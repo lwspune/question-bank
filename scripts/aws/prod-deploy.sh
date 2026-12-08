@@ -56,7 +56,7 @@ echo "== code"
 tag="r${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 zip_up() { (cd "$1" && zip -qr -X "$RUNNER_TEMP/$2.zip" .) && aws s3 cp "$RUNNER_TEMP/$2.zip" "s3://$BUCKET/_code/$tag-$2.zip" --only-show-errors; echo "_code/$tag-$2.zip"; }
 size_mb=$(du -sm "$SERVER" | cut -f1)
-if [ "$size_mb" -le 240 ]; then
+if [ "$size_mb" -le 249 ]; then
   MODE=zip
   CODE=$(zip_up "$SERVER" server | tail -n 1)
 else

@@ -17,8 +17,12 @@ before any switch. Every answer is `X-Robots-Tag: noindex, nofollow`. www and Ve
 - **The lab is not production:** only the three database settings reach the server (no payment,
   email or push keys), no tag table (revalidateTag does nothing), no revalidation queue (a stale
   page is rebuilt in the server), no visitor country, no image optimiser (the site uses none).
-- **Code size:** Lambda takes a zip up to 250 MB unzipped. Past 240 MB the deploy builds a container
-  image instead (ECR `pyqvault-lab-server`, 10 GB limit).
+- **Code size:** Lambda takes a zip up to 250 MB unzipped. Past 249 MB the deploy builds a container
+  image instead (ECR `pyqvault-lab-server`, 10 GB limit). **That switch does not deploy on the live
+  stack:** zip to image replaces the function, and CloudFormation refuses to replace the custom-named
+  `pyqvault-prod-server` (2026-12-08: 243 MB failed the deploy at the old 240 cutoff; the site stayed
+  on the previous build). The cutoff was raised to 249 to ship; the bundle grew 236 → 243 MB in two
+  days, so trim it or make the image move work (a new function name) before it passes 249.
 - **Cost guard:** budgets in the management account email at any spend over $0.01 and at $10/month.
   A daily cost email reads Cost Explorer through a separate read-only role, `github-costs-pyqvault`
   (`costs-role.mjs`, `.github/workflows/aws-costs.yml`, OPERATIONS.md "Hosting costs").
