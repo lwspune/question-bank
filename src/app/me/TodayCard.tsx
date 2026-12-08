@@ -114,15 +114,22 @@ export default function TodayCard({
                     </span>
                   </span>
                   <span className="mt-1.5 block">
-                    <SegmentBar
-                      parts={segments<Part>([
-                        { key: "mastered", n: r.mastered },
-                        { key: "practising", n: r.practising },
-                      ])}
-                      colorOf={PART_COLOR}
-                      width={r.filledPct}
-                      size="md"
-                    />
+                    {/* SegmentBar draws nothing for an empty bar; a not-started
+                        subject still shows its whole track. */}
+                    {r.filledPct === 0 ? (
+                      <span aria-hidden className="block h-2 w-full rounded-full bg-foreground/10" />
+                    ) : (
+                      <SegmentBar
+                        parts={segments<Part>([
+                          { key: "mastered", n: r.mastered },
+                          { key: "practising", n: r.practising },
+                        ])}
+                        colorOf={PART_COLOR}
+                        width={r.filledPct}
+                        size="md"
+                        className="bg-foreground/10"
+                      />
+                    )}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
                     {r.practising} practising · {r.notStarted} not started
@@ -152,7 +159,7 @@ export default function TodayCard({
               Practising
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-muted ring-1 ring-border" aria-hidden />
+              <span className="h-2.5 w-2.5 rounded-full bg-foreground/10 ring-1 ring-border" aria-hidden />
               Not started
             </span>
           </p>
