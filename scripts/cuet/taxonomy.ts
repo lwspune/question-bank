@@ -104,6 +104,29 @@ const ACCOUNTANCY: Chapter[] = [
   { name: "Spreadsheet", subtopics: ["Cell References and Ranges","Data Handling Commands","Financial Functions","Graphs and Charts"] },
 ];
 
+const ECONOMICS: Chapter[] = [
+  { name: "Introduction to Microeconomics", subtopics: ["Central Problems and Production Possibilities","Opportunity Cost"] },
+  { name: "Theory of Consumer Behaviour", subtopics: ["Utility","Budget Set and Indifference Curves","Demand","Elasticity of Demand"] },
+  { name: "Production and Costs", subtopics: ["Production Function and Returns to Scale","Isoquants","Law of Variable Proportions","Costs"] },
+  { name: "Theory of the Firm under Perfect Competition", subtopics: ["Perfect Competition","Profit Maximisation","Supply Curve and its Determinants","Price Elasticity of Supply"] },
+  { name: "Market Equilibrium", subtopics: ["Equilibrium, Excess Demand and Excess Supply","Shifts in Demand and Supply","Price Ceiling and Price Floor"] },
+  { name: "Non-Competitive Markets", subtopics: ["Monopoly","Monopolistic Competition and Oligopoly"] },
+  { name: "Introduction to Macroeconomics", subtopics: ["Emergence of Macroeconomics","Sectors of the Economy"] },
+  { name: "National Income Accounting", subtopics: ["Circular Flow and Basic Concepts","Methods of Measuring National Income","Real and Nominal GDP","GDP and Welfare"] },
+  { name: "Money and Banking", subtopics: ["Functions of Money","Measures of Money Supply","Money Creation by Banks","Central Bank and Money Supply"] },
+  { name: "Income Determination", subtopics: ["Consumption Function and Propensities","Equilibrium Output and the Multiplier","Excess and Deficient Demand"] },
+  { name: "Government Budget and the Economy", subtopics: ["Objectives of the Budget","Public Goods","Classification of Receipts and Expenditure","Deficits"] },
+  { name: "Open Economy Macroeconomics", subtopics: ["Balance of Payments","Foreign Exchange Market","Exchange Rate Systems","Open Economy and Aggregate Demand"] },
+  { name: "Indian Economy on the Eve of Independence", subtopics: ["Agriculture and Industry under Colonial Rule","Demographic Condition","Foreign Trade and Infrastructure"] },
+  { name: "Indian Economy 1950-1990", subtopics: ["Planning and Policy Milestones","Agriculture and the Green Revolution","Industry and Trade"] },
+  { name: "Liberalisation, Privatisation and Globalisation", subtopics: ["Reforms in the Industrial Sector","Stabilisation and Structural Measures","Privatisation and Globalisation"] },
+  { name: "Human Capital Formation in India", subtopics: ["Human Capital and Growth","Education in India"] },
+  { name: "Rural Development", subtopics: ["Meaning of Rural Development","Rural Credit","Agricultural Marketing","Diversification of Production Activities","Sustainable Development and Organic Farming"] },
+  { name: "Employment: Growth, Informalisation and Other Issues", subtopics: ["Workers and Employment","Formal and Informal Sector"] },
+  { name: "Environment and Sustainable Development", subtopics: ["Functions of the Environment","Sustainable Development"] },
+  { name: "Development Experiences of India and its Neighbours", subtopics: ["Development Paths","Structure of Growth and Sectors","Human Development Indicators"] },
+];
+
 export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   physics: PHYSICS,
   chemistry: CHEMISTRY,
@@ -112,6 +135,7 @@ export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   biology: BIOLOGY,
   mathematics: MATHEMATICS,
   accountancy: ACCOUNTANCY,
+  economics: ECONOMICS,
 };
 
 export function taxonomyFor(subject: SubjectSlug): Chapter[] {
