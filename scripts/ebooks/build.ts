@@ -57,7 +57,7 @@ import {
 import { EBOOKS, ebookChapters, getEbook, isBoardEbook, type EbookChapter, type ChapterwiseEbook, type EbookDefinition, type PapersEbook, type RepeatsEbook, type TextbookEbook } from "../../src/lib/ebooks/catalog";
 import { pickBookPapers } from "../../src/lib/ebooks/boardPapers";
 import { pinChapterOrder, repeatChaptersOfSubjects, type RepeatPlanRow } from "../../src/lib/ebooks/repeats";
-import { chapterwiseChapters, groupLabel, type ChapterwiseSlot } from "../../src/lib/ebooks/chapterwise";
+import { chapterwiseChapters, chapterwiseQuestionCount, groupLabel, type ChapterwiseSlot } from "../../src/lib/ebooks/chapterwise";
 import { bankSlots, type BankRow } from "../../src/lib/ebooks/bankSlots";
 import { bookContext } from "../../src/lib/ebooks/contexts";
 import { getBoardChapter, groupHasSubHeaders, listBoardChapters } from "../../src/lib/board/query";
@@ -673,7 +673,8 @@ async function buildChapterwiseChapters(
       }),
       { timeoutMs: PRINT_TIMEOUT_MS }
     );
-    totals.questions += slots.length;
+    const count = chapterwiseQuestionCount(slots, ebook.source);
+    totals.questions += count;
     for (const s of slots) for (const y of s.note.match(/\b20\d\d\b/g) ?? []) totals.years.push(Number(y));
     if (!preview) {
       const s = slots.find((x) => (x.group.kind === "marks" || x.group.kind === "plain") && x.parts.length === 1);
@@ -683,11 +684,11 @@ async function buildChapterwiseChapters(
       }
     }
     const counts = c.groups.map((g) => `${groupLabel(g)} ${g.slots.length}`).join(", ");
-    console.log(`  ${String(i + 1).padStart(2)}. ${c.chapterName.padEnd(40)} ${String(slots.length).padStart(3)} q  (${counts})`);
+    console.log(`  ${String(i + 1).padStart(2)}. ${c.chapterName.padEnd(40)} ${String(count).padStart(3)} q  (${counts})`);
     built.push({
       chapter: { number: i + 1, slug: chapterSlug(c.chapterName), name: c.chapterName, classLabel: null, notes: null, bookChapter: null },
       pdf,
-      detail: `${slots.length} q`,
+      detail: `${count} q`,
     });
   }
   return { built, preview };
