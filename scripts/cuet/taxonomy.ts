@@ -84,14 +84,14 @@ const MATHEMATICS: Chapter[] = [
   { name: "Matrices", subtopics: ["Order and Types of Matrices","Equality of Matrices","Addition and Scalar Multiplication","Multiplication of Matrices","Transpose of a Matrix","Symmetric and Skew-Symmetric Matrices","Elementary Operations and Inverse of a Matrix"] },
   { name: "Determinants", subtopics: ["Determinant and its Properties","Area of a Triangle","Minors and Cofactors","Adjoint and Inverse of a Matrix","Solving System of Linear Equations"] },
   { name: "Continuity and Differentiability", subtopics: ["Continuity","Differentiability and the Chain Rule","Derivatives of Implicit and Inverse Trigonometric Functions","Derivatives of Exponential and Logarithmic Functions","Logarithmic Differentiation","Derivatives of Functions in Parametric Form","Second Order Derivatives"] },
-  { name: "Application of Derivatives", subtopics: ["Rate of Change of Quantities","Increasing and Decreasing Functions","Maxima and Minima","Absolute Maximum and Minimum on a Closed Interval"] },
+  { name: "Application of Derivatives", subtopics: ["Rate of Change of Quantities","Increasing and Decreasing Functions","Tangents and Normals","Maxima and Minima","Absolute Maximum and Minimum on a Closed Interval"] },
   { name: "Integrals", subtopics: ["Integration as the Inverse of Differentiation","Integration by Substitution","Integration using Trigonometric Identities","Integrals of Some Particular Functions","Integration by Partial Fractions","Integration by Parts","Integrals of Special Forms","Definite Integrals and the Fundamental Theorem","Definite Integrals by Substitution","Properties of Definite Integrals"] },
   { name: "Application of Integrals", subtopics: ["Area Under Simple Curves","Area Bounded by a Curve and a Line"] },
   { name: "Differential Equations", subtopics: ["Order and Degree of a Differential Equation","General and Particular Solutions","Variables Separable","Homogeneous Differential Equations","Linear Differential Equations"] },
   { name: "Vector Algebra", subtopics: ["Types of Vectors","Addition of Vectors","Components and Direction Cosines","Section Formula","Scalar (Dot) Product and Projection","Vector (Cross) Product"] },
-  { name: "Three Dimensional Geometry", subtopics: ["Direction Cosines and Direction Ratios","Equation of a Line in Space","Angle Between Two Lines","Shortest Distance Between Two Lines"] },
+  { name: "Three Dimensional Geometry", subtopics: ["Direction Cosines and Direction Ratios","Equation of a Line in Space","Angle Between Two Lines","Shortest Distance Between Two Lines","Plane"] },
   { name: "Linear Programming", subtopics: ["Linear Inequalities and Half-Planes","Graphical Solution and the Feasible Region"] },
-  { name: "Probability", subtopics: ["Classical Probability","Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem"] },
+  { name: "Probability", subtopics: ["Classical Probability","Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem","Random Variables and Probability Distributions"] },
 ];
 
 const ACCOUNTANCY: Chapter[] = [

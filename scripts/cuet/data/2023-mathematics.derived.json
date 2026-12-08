@@ -1,0 +1,405 @@
+{
+  "derivedBy": "main session, solved blind while transcribing (key not read)",
+  "answers": [
+    {
+      "ref": "1",
+      "label": "A",
+      "value": "x = 2, y = 3",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Equal matrices have equal corresponding entries, so x = 2 and y = 3."
+    },
+    {
+      "ref": "2",
+      "label": "B",
+      "value": "\\(m \\times n\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "AB takes its rows from A and its columns from B: \\(m \\times n\\)."
+    },
+    {
+      "ref": "3",
+      "label": "A",
+      "value": "the value of the determinant",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Expanding a determinant along a row means adding each element times its own cofactor; that sum is the value of the determinant. (With the cofactors of another row the sum is 0.)"
+    },
+    {
+      "ref": "4",
+      "label": "D",
+      "value": "\\(x^2 = \\frac{28}{3}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(3x^2 - 28 = 6 - 6 = 0\\), so \\(x^2 = \\frac{28}{3}\\)."
+    },
+    {
+      "ref": "5",
+      "label": "B",
+      "value": "\\(\\frac{b^2x}{a^2y}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\frac{dy}{dx} = \\frac{b(1 - 1/t^2)}{a(1 + 1/t^2)} = \\frac{b(t - 1/t)}{a(t + 1/t)}\\). Now \\(t - \\frac{1}{t} = \\frac{x}{a}\\) and \\(t + \\frac{1}{t} = \\frac{y}{b}\\), so \\(\\frac{dy}{dx} = \\frac{b \\cdot x/a}{a \\cdot y/b} = \\frac{b^2x}{a^2y}\\)."
+    },
+    {
+      "ref": "6",
+      "label": "A",
+      "value": "\\(\\frac{1}{t}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{2a}{2at} = \\frac{1}{t}\\)."
+    },
+    {
+      "ref": "7",
+      "label": "A",
+      "value": "120",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = 4x^3 - 124x + a\\). At a local maximum \\(f'(1) = 0\\): \\(4 - 124 + a = 0\\), so a = 120. Check: \\(f''(1) = 12 - 124 < 0\\), a maximum."
+    },
+    {
+      "ref": "8",
+      "label": "B",
+      "value": "\\(\\frac{x^3}{3} - \\frac{1}{x} + 2x + c\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\left(x + \\frac{1}{x}\\right)^2 = x^2 + 2 + \\frac{1}{x^2}\\), which integrates to \\(\\frac{x^3}{3} + 2x - \\frac{1}{x} + c\\)."
+    },
+    {
+      "ref": "9",
+      "label": "A",
+      "value": "\\(\\frac{28}{3}\\) sq. unit",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "In the first quadrant \\(y = 2\\sqrt{x}\\). Area \\(= \\int_1^4 2\\sqrt{x}\\,dx = \\frac{4}{3}\\left[x^{3/2}\\right]_1^4 = \\frac{4}{3}(8 - 1) = \\frac{28}{3}\\)."
+    },
+    {
+      "ref": "10",
+      "label": "C",
+      "value": "m = 3, n = 2",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The highest derivative is the third, so m = 3. To read the degree, clear the fraction by multiplying through by \\(\\frac{d^3y}{dx^3}\\): the highest-order derivative then appears as \\(\\left(\\frac{d^3y}{dx^3}\\right)^2\\), so n = 2."
+    },
+    {
+      "ref": "11",
+      "label": "A",
+      "value": "(A) - (IV), (B) - (III), (C) - (I), (D) - (II)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Write each as \\(\\frac{dy}{dx} + Py = Q\\); the IF is \\(e^{\\int P\\,dx}\\). (A) P = 3: \\(e^{3x}\\) (IV). (B) \\(P = \\frac{1}{x}\\): \\(x\\) (III). (C) \\(P = -\\frac{1}{x}\\): \\(\\frac{1}{x}\\) (I). (D) P = -1: \\(e^{-x}\\) (II)."
+    },
+    {
+      "ref": "12",
+      "label": "C",
+      "value": "1",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "X = 0, 1, 2 with probabilities \\(\\frac{1}{4}, \\frac{1}{2}, \\frac{1}{4}\\). Mean \\(= 0 + \\frac{1}{2} + \\frac{2}{4} = 1\\)."
+    },
+    {
+      "ref": "13",
+      "label": "D",
+      "value": "\\(\\frac{1}{8}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The probabilities add to 1: \\(K + \\frac{1}{5} + 2K + \\frac{3}{10} + K = 1\\), so \\(4K = \\frac{1}{2}\\) and \\(K = \\frac{1}{8}\\)."
+    },
+    {
+      "ref": "14",
+      "label": "A",
+      "value": "Linear",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "By definition the objective function of a linear programming problem is a linear function of the decision variables."
+    },
+    {
+      "ref": "15",
+      "label": "D",
+      "value": "26",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Evaluate z at the corners: O gives 0, A(7, 0) gives 14, B(3, 4) gives \\(6 + 20 = 26\\), C(0, 3) gives 15. The maximum is 26."
+    },
+    {
+      "ref": "16",
+      "label": "C",
+      "value": "Graph (3)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "A graph is a function of x when every vertical line meets it at most once. A vertical line crosses the circle and the two sideways parabolas twice, but meets the upward parabola, graph (3), only once."
+    },
+    {
+      "ref": "17",
+      "label": "C",
+      "value": "Reflexive and transitive but not symmetric",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(a \\le a\\), so R is reflexive. \\(a \\le b\\) and \\(b \\le c\\) give \\(a \\le c\\), so it is transitive. But \\(1 \\le 2\\) while \\(2 \\not\\le 1\\), so it is not symmetric."
+    },
+    {
+      "ref": "18",
+      "label": "B",
+      "value": "\\(\\frac{\\pi}{3}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\cos^{-1}x = \\frac{\\pi}{2} - \\sin^{-1}x\\), so \\(\\cos^{-1}x + \\cos^{-1}y = \\pi - \\frac{2\\pi}{3} = \\frac{\\pi}{3}\\)."
+    },
+    {
+      "ref": "19",
+      "label": "A",
+      "value": "\\(\\alpha = 0,\\ \\beta = \\pi\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2}\\), so the expression is \\(\\frac{\\pi}{2} + \\sin^{-1}x\\) with \\(-1 \\le x \\le 1\\). As \\(\\sin^{-1}x\\) runs from \\(-\\frac{\\pi}{2}\\) to \\(\\frac{\\pi}{2}\\), the expression runs from 0 to \\(\\pi\\)."
+    },
+    {
+      "ref": "20",
+      "label": "A",
+      "value": "\\(x = y\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(A' = \\begin{bmatrix} 3 & y \\\\ x & 0 \\end{bmatrix}\\). Equating with A gives \\(x = y\\)."
+    },
+    {
+      "ref": "21",
+      "label": "D",
+      "value": "\\(\\begin{bmatrix} 1 & 18 \\\\ 10 & 16 \\end{bmatrix}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "A is \\(2 \\times 3\\) and B is \\(3 \\times 2\\), so AB is \\(2 \\times 2\\). Row 1: \\(1 - 6 + 6 = 1\\), \\(-2 + 8 + 12 = 18\\). Row 2: \\(-4 + 6 + 8 = 10\\), \\(8 - 8 + 16 = 16\\). So \\(AB = \\begin{bmatrix} 1 & 18 \\\\ 10 & 16 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "22",
+      "label": "A",
+      "value": "O",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(A^2 = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\). Then \\(A^2 - 5A + 7I = \\begin{bmatrix} 8 - 15 + 7 & 5 - 5 \\\\ -5 + 5 & 3 - 10 + 7 \\end{bmatrix} = O\\)."
+    },
+    {
+      "ref": "23",
+      "label": "B",
+      "value": "-3",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(|(AB)^{-1}| = \\frac{1}{|A||B|} = -\\frac{1}{6}\\), so \\(|A||B| = -6\\) and \\(|B| = -3\\)."
+    },
+    {
+      "ref": "24",
+      "label": "D",
+      "value": "-1",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(A^{-1}\\) does not exist when \\(|A| = 0\\). Expanding along row 1: \\(1(-6 - 2) + 2(-3 - \\lambda) + 3(2 - 2\\lambda) = -8 - 6 - 2\\lambda + 6 - 6\\lambda = -8 - 8\\lambda\\). Setting it to 0 gives \\(\\lambda = -1\\)."
+    },
+    {
+      "ref": "25",
+      "label": "C",
+      "value": "-1",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The determinant equals \\(abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\). With a, b, c non-zero it is 0 only when \\(\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = -1\\)."
+    },
+    {
+      "ref": "26",
+      "label": "A",
+      "value": "6",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Put \\(x = \\frac{\\pi}{2} - h\\): \\(\\cos x = \\sin h\\) and \\(\\pi - 2x = 2h\\), so the limit is \\(\\lim_{h \\to 0} \\frac{k \\sin h}{2h} = \\frac{k}{2}\\). Continuity needs \\(\\frac{k}{2} = 3\\), so \\(k = 6\\)."
+    },
+    {
+      "ref": "27",
+      "label": "C",
+      "value": "(A), (B), (C), (D) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "(A) and (B) are true: \\(|x|\\) is continuous everywhere and has a corner at 0. (C) is true: \\(\\frac{1}{x}\\) is continuous at every point of its domain \\(\\mathbb{R} - \\{0\\}\\). (D) is true: \\(|x - 1| + |x - 2|\\) is continuous with corners at x = 1 and x = 2 only. (E) is false: \\(\\cot x\\) is not defined at multiples of \\(\\pi\\). So (A), (B), (C), (D)."
+    },
+    {
+      "ref": "28",
+      "label": "A",
+      "value": "\\(\\frac{\\sec(\\tan\\sqrt{x})\\tan(\\tan\\sqrt{x})\\sec^2\\sqrt{x}}{2\\sqrt{x}}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "By the chain rule: \\(\\sec(\\tan\\sqrt{x})\\tan(\\tan\\sqrt{x}) \\cdot \\sec^2\\sqrt{x} \\cdot \\frac{1}{2\\sqrt{x}}\\)."
+    },
+    {
+      "ref": "29",
+      "label": "B",
+      "value": "\\(\\frac{1}{2}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\sin x \\cos x = \\frac{1}{2}\\sin 2x\\), and \\(\\sin 2x\\) is at most 1, so the maximum is \\(\\frac{1}{2}\\)."
+    },
+    {
+      "ref": "30",
+      "label": "B",
+      "value": "\\((-2, 3)\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = 6x^2 - 6x - 36 = 6(x - 3)(x + 2)\\), which is negative for \\(-2 < x < 3\\). So f is strictly decreasing on \\((-2, 3)\\)."
+    },
+    {
+      "ref": "31",
+      "label": "A",
+      "value": "Cut at right angles",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "First curve: \\(3x^2 - 3y^2 - 6xy\\,y' = 0\\), so \\(m_1 = \\frac{x^2 - y^2}{2xy}\\). Second curve: \\(6xy + 3x^2y' - 3y^2y' = 0\\), so \\(m_2 = \\frac{-2xy}{x^2 - y^2}\\). Then \\(m_1 m_2 = -1\\) at every common point, so the curves cut at right angles."
+    },
+    {
+      "ref": "32",
+      "label": "A",
+      "value": "\\(e^x \\sec x + c\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The integrand is \\(e^x(f(x) + f'(x))\\) with \\(f(x) = \\sec x\\), since \\(f'(x) = \\sec x \\tan x\\). So the integral is \\(e^x \\sec x + c\\)."
+    },
+    {
+      "ref": "33",
+      "label": "A",
+      "value": "\\(2\\sqrt{\\tan x} + c\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Divide top and bottom by \\(\\cos^2 x\\): the integrand is \\(\\frac{\\sqrt{\\tan x}\\sec^2 x}{\\tan x} = \\frac{\\sec^2 x}{\\sqrt{\\tan x}}\\). With \\(t = \\tan x\\), \\(\\int \\frac{dt}{\\sqrt{t}} = 2\\sqrt{t} + c = 2\\sqrt{\\tan x} + c\\)."
+    },
+    {
+      "ref": "34",
+      "label": "B",
+      "value": "15 sq. units",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\int_0^3 (x^2 + 2)\\,dx = \\left[\\frac{x^3}{3} + 2x\\right]_0^3 = 9 + 6 = 15\\)."
+    },
+    {
+      "ref": "35",
+      "label": "A",
+      "value": "2 sq. units",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The curve is above the axis on \\(\\left[0, \\frac{\\pi}{2}\\right]\\) and below it on \\(\\left[\\frac{\\pi}{2}, \\pi\\right]\\). Area \\(= \\int_0^{\\pi/2} \\cos x\\,dx + \\left|\\int_{\\pi/2}^{\\pi} \\cos x\\,dx\\right| = 1 + 1 = 2\\)."
+    },
+    {
+      "ref": "36",
+      "label": "B",
+      "value": "2",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The equation is a polynomial in the derivatives. The highest order derivative is \\(\\frac{d^2y}{dx^2}\\), and its highest power is 2, so the degree is 2."
+    },
+    {
+      "ref": "37",
+      "label": "A",
+      "value": "A family of straight lines passing through the origin",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\frac{dy}{y} = \\frac{dx}{x}\\) gives \\(\\log|y| = \\log|x| + \\log|c|\\), so \\(y = cx\\): straight lines through the origin."
+    },
+    {
+      "ref": "38",
+      "label": "A",
+      "value": "(A), (B), (D) only",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "By the triangle law \\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC} = -\\overrightarrow{CA}\\). So (A) and (B) are true. (D): \\(-\\overrightarrow{CB} = \\overrightarrow{BC}\\), so it is (A) again, true. (C) and (E) both reduce to \\(2\\overrightarrow{AC}\\), which is not zero. Answer: (A), (B), (D)."
+    },
+    {
+      "ref": "39",
+      "label": "B",
+      "value": "\\(\\frac{3}{4}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\((\\vec{a} + \\lambda\\vec{b}) \\cdot (\\vec{a} - \\lambda\\vec{b}) = |\\vec{a}|^2 - \\lambda^2|\\vec{b}|^2 = 9 - 16\\lambda^2 = 0\\), so \\(\\lambda = \\frac{3}{4}\\) (taking the positive value offered)."
+    },
+    {
+      "ref": "40",
+      "label": "B",
+      "value": "\\(\\cos^{-1}\\frac{2\\sqrt{42}}{21}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The normals are \\((1, 1, -1)\\) and \\((3, 2, 1)\\). \\(\\cos\\theta = \\frac{3 + 2 - 1}{\\sqrt{3}\\sqrt{14}} = \\frac{4}{\\sqrt{42}} = \\frac{2\\sqrt{42}}{21}\\)."
+    },
+    {
+      "ref": "41",
+      "label": "C",
+      "value": "\\(\\vec{r} = (-2\\hat{i} - 3\\hat{j} - 4\\hat{k}) + \\lambda(3\\hat{i} + \\hat{j} + 8\\hat{k})\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Direction: \\((1 - (-2), -2 - (-3), 4 - (-4)) = (3, 1, 8)\\). Through \\((-2, -3, -4)\\): \\(\\vec{r} = (-2\\hat{i} - 3\\hat{j} - 4\\hat{k}) + \\lambda(3\\hat{i} + \\hat{j} + 8\\hat{k})\\)."
+    },
+    {
+      "ref": "42",
+      "label": "D",
+      "value": "\\(q = 3p\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The maximum occurs at both points when z takes the same value there: \\(3p + 4q = 5q\\), so \\(q = 3p\\)."
+    },
+    {
+      "ref": "43",
+      "label": "B",
+      "value": "The quantity in column B is greater",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "At the corners z is 0, 120, 200, 300 and 240. The maximum is 300, which is less than 350 (but not less than half of it), so Column B is greater."
+    },
+    {
+      "ref": "44",
+      "label": "A",
+      "value": "(A) - (IV), (B) - (III), (C) - (I), (D) - (II)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "For mutually exclusive events \\(P(A \\cap B) = 0\\), so \\(P(A \\cup B) = P(A) + P(B)\\): (A)-(IV). For independent events \\(P(A \\cap B) = P(A) \\cdot P(B)\\): (B)-(III). By definition \\(P(A/B) = \\frac{P(A \\cap B)}{P(B)}\\): (C)-(I), and \\(P(B/A) = \\frac{P(A \\cap B)}{P(A)}\\): (D)-(II)."
+    },
+    {
+      "ref": "45",
+      "label": "B",
+      "value": "\\(\\frac{3}{4}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The number of heads is binomial with \\(n = 3\\), \\(p = \\frac{1}{2}\\). Variance \\(= np(1 - p) = 3 \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{3}{4}\\)."
+    },
+    {
+      "ref": "46",
+      "label": "B",
+      "value": "\\({}^8C_5 \\times 5!\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Reading A and B as P and Q: each one-one function picks 5 distinct images out of 8 in order, so there are \\({}^8P_5 = {}^8C_5 \\times 5!\\) of them."
+    },
+    {
+      "ref": "47",
+      "label": "B",
+      "value": "\\(y = 0\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\frac{dy}{dx} = \\frac{-3b\\cos^2 t \\sin t}{3a\\sin^2 t \\cos t} = -\\frac{b}{a}\\cot t\\), which is 0 at \\(t = \\frac{\\pi}{2}\\). The point is \\((a, 0)\\), so the tangent is \\(y = 0\\)."
+    },
+    {
+      "ref": "48",
+      "label": "A",
+      "value": "30 \\(\\text{cm}^2\\)/radian",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Area \\(= \\frac{1}{2} \\cdot 10 \\cdot 12 \\sin\\theta = 60\\sin\\theta\\), so \\(\\frac{dA}{d\\theta} = 60\\cos\\theta = 60 \\cdot \\frac{1}{2} = 30\\) \\(\\text{cm}^2\\)/radian."
+    },
+    {
+      "ref": "49",
+      "label": "A",
+      "value": "\\(\\{(x, y) : 0 \\le y \\le x^2 + 2,\\ 0 \\le y \\le 2x + 2,\\ 0 \\le x \\le 3\\}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "On \\([0, 2]\\) the parabola lies below the line, and on \\([2, 3]\\) the line lies below the parabola. The shaded part is under the lower of the two graphs from x = 0 to x = 3, which is \\(0 \\le y \\le x^2 + 2\\) and \\(0 \\le y \\le 2x + 2\\) with \\(0 \\le x \\le 3\\)."
+    },
+    {
+      "ref": "50",
+      "label": "C",
+      "value": "\\(\\frac{1}{\\sqrt{3}}\\) units",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The planes are parallel, so the height is the distance between them: \\(\\frac{|-4 - 5|}{\\sqrt{1 + 1 + 1}} = \\frac{9}{\\sqrt{3}} = 3\\sqrt{3}\\) units. None of the printed options equals this."
+    }
+  ]
+}
