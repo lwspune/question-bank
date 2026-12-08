@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 769
+ * Entries: 781
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -563,6 +563,18 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/neet-zoology/neural-control": "2026-11-20T02:14:13+05:30",
   "/notes/neet-zoology/reproductive-health": "2026-11-20T09:20:23+05:30",
   "/notes/neet-zoology/structural-organisation": "2026-11-20T09:20:23+05:30",
+  "/notes/rms-cet-6-intelligence/alphabet-test": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/analogy": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/blood-relations": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/calendar-and-clock": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/classification": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/coding-decoding": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/direction-sense": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/logical-statements": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/mathematical-operations": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/non-verbal-reasoning": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/order-and-ranking": "2026-12-08T08:25:45+05:30",
+  "/notes/rms-cet-6-intelligence/series": "2026-12-08T08:25:45+05:30",
   "/notes/rms-cet-6-maths/average": "2026-12-08T07:45:02+05:30",
   "/notes/rms-cet-6-maths/basic-algebra": "2026-12-08T07:45:02+05:30",
   "/notes/rms-cet-6-maths/fractions-and-decimals": "2026-12-08T07:45:02+05:30",

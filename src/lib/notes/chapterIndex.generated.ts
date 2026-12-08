@@ -16368,5 +16368,243 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 8
     }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "chipLabel": "The Earth and Space notes",
+    "slugs": [
+      "rms6-es-earth"
+    ],
+    "chapterName": "The Earth and Space",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "environment",
+    "chipLabel": "Environment notes",
+    "slugs": [
+      "rms6-en-parks"
+    ],
+    "chapterName": "Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "chipLabel": "Polity and Society notes",
+    "slugs": [
+      "rms6-ps-government",
+      "rms6-ps-symbols"
+    ],
+    "chapterName": "Polity and Society",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "current-affairs",
+    "chipLabel": "Current Affairs notes",
+    "slugs": [
+      "rms6-ca-sports",
+      "rms6-ca-india",
+      "rms6-ca-world"
+    ],
+    "chapterName": "Current Affairs",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "chipLabel": "History and Culture notes",
+    "slugs": [
+      "rms6-hc-history",
+      "rms6-hc-monuments",
+      "rms6-hc-culture"
+    ],
+    "chapterName": "History and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "geography",
+    "chipLabel": "Geography notes",
+    "slugs": [
+      "rms6-ge-land",
+      "rms6-ge-states",
+      "rms6-ge-world"
+    ],
+    "chapterName": "Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "science",
+    "chipLabel": "Science notes",
+    "slugs": [
+      "rms6-sn-body",
+      "rms6-sn-living",
+      "rms6-sn-matter"
+    ],
+    "chapterName": "Science",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "chipLabel": "General Awareness notes",
+    "slugs": [
+      "rms6-ga-awards",
+      "rms6-ga-sports",
+      "rms6-ga-days",
+      "rms6-ga-units"
+    ],
+    "chapterName": "General Awareness",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "rms6-sa-order"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 3
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-correction",
+    "chipLabel": "Sentence Correction notes",
+    "slugs": [
+      "rms6-sc-blanks"
+    ],
+    "chapterName": "Sentence Correction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "rms6-rc-passage"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "rms6-vo-meanings",
+      "rms6-vo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "English",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "rms6-gr-nouns",
+      "rms6-gr-verbs",
+      "rms6-gr-articles",
+      "rms6-gr-prepositions",
+      "rms6-gr-sentences"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 20
+    }
   }
 ];

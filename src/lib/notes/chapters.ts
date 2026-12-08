@@ -3836,6 +3836,71 @@ import {
   RMS6_SERIES_NOTES,
   RMS6_SERIES_SLUGS,
 } from "@/app/notes/rms-cet-6-intelligence/series/_data";
+import {
+  RMS6_EARTHSPACE_CHAPTER,
+  RMS6_EARTHSPACE_NOTES,
+  RMS6_EARTHSPACE_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/the-earth-and-space/_data";
+import {
+  RMS6_ENVIRONMENT_CHAPTER,
+  RMS6_ENVIRONMENT_NOTES,
+  RMS6_ENVIRONMENT_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/environment/_data";
+import {
+  RMS6_POLITY_CHAPTER,
+  RMS6_POLITY_NOTES,
+  RMS6_POLITY_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/polity-and-society/_data";
+import {
+  RMS6_CURRENT_CHAPTER,
+  RMS6_CURRENT_NOTES,
+  RMS6_CURRENT_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/current-affairs/_data";
+import {
+  RMS6_HISTORY_CHAPTER,
+  RMS6_HISTORY_NOTES,
+  RMS6_HISTORY_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/history-and-culture/_data";
+import {
+  RMS6_GEOGRAPHY_CHAPTER,
+  RMS6_GEOGRAPHY_NOTES,
+  RMS6_GEOGRAPHY_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/geography/_data";
+import {
+  RMS6_SCIENCE_CHAPTER,
+  RMS6_SCIENCE_NOTES,
+  RMS6_SCIENCE_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/science/_data";
+import {
+  RMS6_AWARENESS_CHAPTER,
+  RMS6_AWARENESS_NOTES,
+  RMS6_AWARENESS_SLUGS,
+} from "@/app/notes/rms-cet-6-gk/general-awareness/_data";
+import {
+  RMS6_ARRANGE_CHAPTER,
+  RMS6_ARRANGE_NOTES,
+  RMS6_ARRANGE_SLUGS,
+} from "@/app/notes/rms-cet-6-english/sentence-arrangement/_data";
+import {
+  RMS6_CORRECTION_CHAPTER,
+  RMS6_CORRECTION_NOTES,
+  RMS6_CORRECTION_SLUGS,
+} from "@/app/notes/rms-cet-6-english/sentence-correction/_data";
+import {
+  RMS6_READING_CHAPTER,
+  RMS6_READING_NOTES,
+  RMS6_READING_SLUGS,
+} from "@/app/notes/rms-cet-6-english/reading-comprehension/_data";
+import {
+  RMS6_VOCAB_CHAPTER,
+  RMS6_VOCAB_NOTES,
+  RMS6_VOCAB_SLUGS,
+} from "@/app/notes/rms-cet-6-english/vocabulary/_data";
+import {
+  RMS6_GRAMMAR_CHAPTER,
+  RMS6_GRAMMAR_NOTES,
+  RMS6_GRAMMAR_SLUGS,
+} from "@/app/notes/rms-cet-6-english/grammar/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -12326,6 +12391,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS6_SERIES_CHAPTER,
     notes: RMS6_SERIES_NOTES,
     slugs: RMS6_SERIES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "the-earth-and-space",
+    chipLabel: "The Earth and Space notes",
+    chapter: RMS6_EARTHSPACE_CHAPTER,
+    notes: RMS6_EARTHSPACE_NOTES,
+    slugs: RMS6_EARTHSPACE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "environment",
+    chipLabel: "Environment notes",
+    chapter: RMS6_ENVIRONMENT_CHAPTER,
+    notes: RMS6_ENVIRONMENT_NOTES,
+    slugs: RMS6_ENVIRONMENT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "polity-and-society",
+    chipLabel: "Polity and Society notes",
+    chapter: RMS6_POLITY_CHAPTER,
+    notes: RMS6_POLITY_NOTES,
+    slugs: RMS6_POLITY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "current-affairs",
+    chipLabel: "Current Affairs notes",
+    chapter: RMS6_CURRENT_CHAPTER,
+    notes: RMS6_CURRENT_NOTES,
+    slugs: RMS6_CURRENT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "history-and-culture",
+    chipLabel: "History and Culture notes",
+    chapter: RMS6_HISTORY_CHAPTER,
+    notes: RMS6_HISTORY_NOTES,
+    slugs: RMS6_HISTORY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "geography",
+    chipLabel: "Geography notes",
+    chapter: RMS6_GEOGRAPHY_CHAPTER,
+    notes: RMS6_GEOGRAPHY_NOTES,
+    slugs: RMS6_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "science",
+    chipLabel: "Science notes",
+    chapter: RMS6_SCIENCE_CHAPTER,
+    notes: RMS6_SCIENCE_NOTES,
+    slugs: RMS6_SCIENCE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "rms-cet-6-gk",
+    subjectDisplay: "RMS Class 6 GK",
+    chapterSlug: "general-awareness",
+    chipLabel: "General Awareness notes",
+    chapter: RMS6_AWARENESS_CHAPTER,
+    notes: RMS6_AWARENESS_NOTES,
+    slugs: RMS6_AWARENESS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "English",
+    subjectRoute: "rms-cet-6-english",
+    subjectDisplay: "RMS Class 6 English",
+    chapterSlug: "sentence-arrangement",
+    chipLabel: "Sentence Arrangement notes",
+    chapter: RMS6_ARRANGE_CHAPTER,
+    notes: RMS6_ARRANGE_NOTES,
+    slugs: RMS6_ARRANGE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "English",
+    subjectRoute: "rms-cet-6-english",
+    subjectDisplay: "RMS Class 6 English",
+    chapterSlug: "sentence-correction",
+    chipLabel: "Sentence Correction notes",
+    chapter: RMS6_CORRECTION_CHAPTER,
+    notes: RMS6_CORRECTION_NOTES,
+    slugs: RMS6_CORRECTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "English",
+    subjectRoute: "rms-cet-6-english",
+    subjectDisplay: "RMS Class 6 English",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: RMS6_READING_CHAPTER,
+    notes: RMS6_READING_NOTES,
+    slugs: RMS6_READING_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "English",
+    subjectRoute: "rms-cet-6-english",
+    subjectDisplay: "RMS Class 6 English",
+    chapterSlug: "vocabulary",
+    chipLabel: "Vocabulary notes",
+    chapter: RMS6_VOCAB_CHAPTER,
+    notes: RMS6_VOCAB_NOTES,
+    slugs: RMS6_VOCAB_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "English",
+    subjectRoute: "rms-cet-6-english",
+    subjectDisplay: "RMS Class 6 English",
+    chapterSlug: "grammar",
+    chipLabel: "Grammar notes",
+    chapter: RMS6_GRAMMAR_CHAPTER,
+    notes: RMS6_GRAMMAR_NOTES,
+    slugs: RMS6_GRAMMAR_SLUGS,
   },
 ];
 

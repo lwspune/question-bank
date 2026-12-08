@@ -5673,5 +5673,96 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RMS Class 6 Intelligence",
     "chapterSlug": "series",
     "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "current-affairs",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "geography",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "science",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-gk",
+    "subjectDisplay": "RMS Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "sentence-correction",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-english",
+    "subjectDisplay": "RMS Class 6 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 5
   }
 ];

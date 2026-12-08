@@ -811,5 +811,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "rms-cet-6-intelligence/order-and-ranking",
   "rms-cet-6-intelligence/coding-decoding",
   "rms-cet-6-intelligence/analogy",
-  "rms-cet-6-intelligence/series"
+  "rms-cet-6-intelligence/series",
+  "rms-cet-6-gk/the-earth-and-space",
+  "rms-cet-6-gk/environment",
+  "rms-cet-6-gk/polity-and-society",
+  "rms-cet-6-gk/current-affairs",
+  "rms-cet-6-gk/history-and-culture",
+  "rms-cet-6-gk/geography",
+  "rms-cet-6-gk/science",
+  "rms-cet-6-gk/general-awareness",
+  "rms-cet-6-english/sentence-arrangement",
+  "rms-cet-6-english/sentence-correction",
+  "rms-cet-6-english/reading-comprehension",
+  "rms-cet-6-english/vocabulary",
+  "rms-cet-6-english/grammar"
 ];
