@@ -92,7 +92,7 @@ import { rbseManifest as rj10Manifest, type RbsePaper as Rj10Paper } from "../rb
 import { SUBJECTS as MP10_SUBJECTS } from "../mpbse-10/config";
 import { mpManifest as mp10Manifest, type MpPaper as Mp10Paper } from "../mpbse-10/lib";
 import { SUBJECTS as KA10_SUBJECTS } from "../kseab-sslc/config";
-import { kaManifest, type KaPaper } from "../kseab-sslc/lib";
+import { kaManifest as ka10Manifest, type KaPaper as Ka10Paper } from "../kseab-sslc/lib";
 import { SUBJECTS as TN_SUBJECTS } from "../tn-12/config";
 import { tnManifest, type TnPaper } from "../tn-12/lib";
 import { KINDS as TS_KINDS } from "../ts-12/config";
@@ -483,13 +483,13 @@ function mp10Sources(): Candidate[] {
   return out;
 }
 
-/** Karnataka SSLC papers (scripts/kseab-sslc): the lane's own kaManifest. */
+/** Karnataka SSLC papers (scripts/kseab-sslc): that lane's own kaManifest. */
 function ka10Sources(): Candidate[] {
   const out: Candidate[] = [];
   for (const file of readdirSync(KA10_DIR).filter((f) => /^\d{4}-\d+[A-Z]-[A-Z]\.questions\.json$/.test(f)).sort()) {
-    const paper = JSON.parse(readFileSync(join(KA10_DIR, file), "utf8")) as KaPaper;
+    const paper = JSON.parse(readFileSync(join(KA10_DIR, file), "utf8")) as Ka10Paper;
     const subject = KA10_SUBJECTS[paper.subject];
-    const r = kaManifest(paper);
+    const r = ka10Manifest(paper);
     if (!r.ok) refused.push(r.reason);
     else out.push({ exam: "karnataka-10", subjectName: subject.subjectName, subjects: [subject.subjectName], manifest: r.manifest });
   }
