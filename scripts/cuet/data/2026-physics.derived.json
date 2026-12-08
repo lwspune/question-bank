@@ -1,0 +1,412 @@
+{
+  "derivedBy": "Claude Opus 5.5, main session (owner: no agents for CUET), solved from the page images before the key comparison. The key lines for Q1, Q2, Q46 and Q47 were seen beforehand while locating the sitting in the key text, so those four are not blind.",
+  "answers": [
+    {
+      "ref": "1",
+      "label": "A",
+      "value": "is always zero",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "flag": "key line seen before solving",
+      "working": "In a uniform field \\(\\vec{E}\\) the two charges of the dipole feel \\(+q\\vec{E}\\) and \\(-q\\vec{E}\\). These are equal and opposite, so they always add to zero, whatever the dipole's orientation or dipole moment.\n\nWhat the field can do is turn the dipole: the two forces act at different points and form a couple, giving a torque \\(\\vec{\\tau} = \\vec{p} \\times \\vec{E}\\). A net force appears only in a non-uniform field.\n\nSo the net force is always zero: (A)."
+    },
+    {
+      "ref": "2",
+      "label": "D",
+      "value": "B, C and D only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "flag": "key line seen before solving",
+      "working": "Check each statement.\n\n- A is false. Charge is quantised: any charge is \\(q = ne\\) for a whole number \\(n\\), so it cannot take any value at all.\n- B is true. Gauss's law, \\(\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{q_{\\text{enc}}}{\\varepsilon_0}\\), holds for any closed surface and any charge distribution.\n- C is true. Field lines from an outside charge enter the surface and leave it again, so the net flux is zero.\n- D is true. Gauss's law follows from the inverse square law, so it holds for any field obeying that law (gravity too).\n\nSo B, C and D only: (D)."
+    },
+    {
+      "ref": "3",
+      "label": "B",
+      "value": "A-IV, B-III, C-I, D-II",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Recall how each field falls off with distance:\n\n- Infinite plane sheet: \\(E = \\frac{\\sigma}{2\\varepsilon_0}\\), independent of \\(r\\). So A-IV.\n- Uniform line charge: \\(E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\), so \\(E \\propto \\frac{1}{r}\\). So B-III.\n- Point charge: \\(E = \\frac{q}{4\\pi\\varepsilon_0 r^{2}}\\), so \\(E \\propto \\frac{1}{r^{2}}\\). So C-I.\n- Short dipole: \\(E \\propto \\frac{p}{r^{3}}\\). So D-II.\n\nA-IV, B-III, C-I, D-II is (B)."
+    },
+    {
+      "ref": "4",
+      "label": "B",
+      "value": "-Q/4",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Let the two charges \\(Q\\) be a distance \\(2d\\) apart, with \\(q\\) at the midpoint. The middle charge is in equilibrium for any \\(q\\), since the two \\(Q\\)'s pull on it equally from opposite sides. The end charges decide the answer.\n\nOn one end charge \\(Q\\): the other \\(Q\\) repels it with \\(\\frac{kQ^{2}}{(2d)^{2}} = \\frac{kQ^{2}}{4d^{2}}\\). For balance, \\(q\\) must attract it with the same force:\n\n\\(\\frac{k|q|Q}{d^{2}} = \\frac{kQ^{2}}{4d^{2}} \\Rightarrow |q| = \\frac{Q}{4}\\)\n\nAttraction needs \\(q\\) negative, so \\(q = -\\frac{Q}{4}\\): (B)."
+    },
+    {
+      "ref": "5",
+      "label": "D",
+      "value": "18 × 10^6 V",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Every bit of charge on the ring is the same distance \\(R\\) from the centre, so the potential there is that of a point charge:\n\n\\(V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{R} = \\frac{9 \\times 10^{9} \\times 200 \\times 10^{-6}}{0.1} = 1.8 \\times 10^{7}\\ \\text{V} = 18 \\times 10^{6}\\ \\text{V}\\)\n\nThat is (D)."
+    },
+    {
+      "ref": "6",
+      "label": "C",
+      "value": "1/9",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "For three equal capacitors \\(C\\):\n\n- In series: \\(\\frac{1}{C_1} = \\frac{3}{C}\\), so \\(C_1 = \\frac{C}{3}\\).\n- In parallel: \\(C_2 = 3C\\).\n\n\\(\\frac{C_1}{C_2} = \\frac{C/3}{3C} = \\frac{1}{9}\\): (C)."
+    },
+    {
+      "ref": "7",
+      "label": "A",
+      "value": "2 × 10^-6 J",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Charge on the first capacitor: \\(Q = CV = 800 \\times 10^{-12} \\times 100 = 8 \\times 10^{-8}\\) C. With the battery gone, this charge is conserved.\n\nJoined to an equal uncharged capacitor, the charge shares out over \\(1600\\) pF, so the common voltage is \\(V' = \\frac{8 \\times 10^{-8}}{1600 \\times 10^{-12}} = 50\\) V.\n\nEnergy stored now: \\(U = \\frac{1}{2}(1600 \\times 10^{-12})(50)^{2} = 2 \\times 10^{-6}\\) J. (It was \\(4 \\times 10^{-6}\\) J before; half is lost as heat and radiation in the connecting wires.)\n\nSo (A)."
+    },
+    {
+      "ref": "8",
+      "label": "B",
+      "value": "A-IV, B-III, C-II, D-I",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Each quantity's defining ratio:\n\n- EMF is the work done per unit charge: A-IV.\n- Electric field is the force per unit charge: B-III.\n- Current density is current per unit area: C-II.\n- Mobility is drift velocity per unit field, \\(\\mu = \\frac{v_d}{E}\\): D-I.\n\nA-IV, B-III, C-II, D-I is (B)."
+    },
+    {
+      "ref": "9",
+      "label": "C",
+      "value": "A, C, B, D",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Order by resistivity (lowest conductivity first):\n\n- Rubber is an insulator, resistivity around \\(10^{13}\\ \\Omega\\,\\text{m}\\) or more.\n- Carbon (graphite) is a poor conductor, about \\(3.5 \\times 10^{-5}\\ \\Omega\\,\\text{m}\\).\n- Iron, about \\(10^{-7}\\ \\Omega\\,\\text{m}\\).\n- Copper, about \\(1.7 \\times 10^{-8}\\ \\Omega\\,\\text{m}\\), the best conductor here.\n\nAscending conductivity: rubber, carbon, iron, copper, that is A, C, B, D: (C)."
+    },
+    {
+      "ref": "10",
+      "label": "C",
+      "value": "B and D only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "- A is false. A wire carrying current is neutral: as many electrons enter one end as leave the other.\n- B is true. At higher temperature the electrons collide more often, so the relaxation time \\(\\tau\\) falls and \\(v_d = \\frac{eE\\tau}{m}\\) falls with it.\n- C is false. The emf is set by the chemistry of the cell; internal resistance only changes the terminal voltage, \\(V = \\varepsilon - Ir\\).\n- D is true. NCERT notes that dry cells have a much higher internal resistance than common electrolytic cells.\n\nSo B and D only: (C)."
+    },
+    {
+      "ref": "11",
+      "label": "C",
+      "value": "1300 K",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(R_T = R_0[1 + \\alpha(T - T_0)]\\) with \\(R_T = 1.2R_0\\):\n\n\\(0.2 = 2.0 \\times 10^{-4}\\,(T - T_0) \\Rightarrow T - T_0 = 1000\\) K.\n\n\\(T_0 = 27\\)°C \\(= 300\\) K, so \\(T = 1300\\) K: (C)."
+    },
+    {
+      "ref": "12",
+      "label": "B",
+      "value": "502.5 Ω",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Balance condition: \\(\\frac{P}{Q} = \\frac{R}{S}\\).\n\nFirst balance: \\(\\frac{P}{Q} = \\frac{500}{S}\\). After interchanging P and Q: \\(\\frac{Q}{P} = \\frac{505}{S}\\).\n\nMultiply the two: \\(1 = \\frac{500 \\times 505}{S^{2}}\\), so \\(S = \\sqrt{252500} \\approx 502.5\\ \\Omega\\).\n\n(S is the geometric mean of the two R values.) So (B)."
+    },
+    {
+      "ref": "13",
+      "label": "D",
+      "value": "no force",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The magnetic force is \\(F = qvB\\sin\\theta\\). Moving parallel to the field, \\(\\theta = 0\\), so \\(F = 0\\). The charge carries straight on: (D)."
+    },
+    {
+      "ref": "14",
+      "label": "A",
+      "value": "increases",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Inside the core, \\(B = \\mu_r \\mu_0 n I\\). A ferromagnetic material has a very large relative permeability \\(\\mu_r\\) (hundreds to thousands), so the field inside the solenoid increases greatly: (A)."
+    },
+    {
+      "ref": "15",
+      "label": "A",
+      "value": "πνer^2",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The orbiting electron is a current loop. It passes a point \\(\\nu\\) times a second, so the current is \\(I = e\\nu\\). The loop area is \\(\\pi r^{2}\\).\n\nMagnetic moment \\(\\mu = IA = e\\nu \\cdot \\pi r^{2} = \\pi \\nu e r^{2}\\): (A)."
+    },
+    {
+      "ref": "16",
+      "label": "C",
+      "value": "C and D only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "- A is false. The torque \\(\\tau = NIAB\\sin\\theta\\) depends on the area, not the shape, of a planar loop.\n- B is false. Currents in opposite directions repel; like currents attract.\n- C is true. An ideal ammeter (in series) must not change the current, so zero resistance; an ideal voltmeter (in parallel) must draw no current, so infinite resistance.\n- D is true. A large resistance in series turns a galvanometer into a voltmeter.\n\nSo C and D only: (C)."
+    },
+    {
+      "ref": "17",
+      "label": "B",
+      "value": "2.0 A",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Turns per metre: \\(n = \\frac{500}{0.5} = 1000\\ \\text{m}^{-1}\\). Inside a long solenoid \\(B = \\mu_0 n I\\), so\n\n\\(I = \\frac{B}{\\mu_0 n} = \\frac{2.52 \\times 10^{-3}}{4\\pi \\times 10^{-7} \\times 1000} = \\frac{2.52 \\times 10^{-3}}{1.257 \\times 10^{-3}} \\approx 2.0\\) A.\n\nSo (B)."
+    },
+    {
+      "ref": "18",
+      "label": "C",
+      "value": "3.75 N",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The field turns the magnet with torque \\(\\tau = mB\\sin\\theta = 3 \\times 0.25 \\times \\sin 30° = 0.375\\) N m.\n\nThe force F, at right angles to the magnet and 10 cm from the pivot, must supply an equal and opposite torque: \\(F \\times 0.1 = 0.375\\), so \\(F = 3.75\\) N: (C)."
+    },
+    {
+      "ref": "19",
+      "label": "C",
+      "value": "1.57 × 10^-4 T",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The circular part is three quarters of a full loop (the missing quarter subtends 90° at O). The two straight leads lie along radii, pointing at O, so they give no field at O (\\(d\\vec{l} \\times \\vec{r} = 0\\) along them).\n\nField of a full loop at its centre is \\(\\frac{\\mu_0 I}{2R}\\), so\n\n\\(B = \\frac{3}{4} \\cdot \\frac{\\mu_0 I}{2R} = \\frac{3}{4} \\cdot \\frac{4\\pi \\times 10^{-7} \\times 10}{2 \\times 0.03} = \\frac{3}{4} \\times 2.09 \\times 10^{-4} \\approx 1.57 \\times 10^{-4}\\) T.\n\nSo (C)."
+    },
+    {
+      "ref": "20",
+      "label": "B",
+      "value": "Relative position and orientation of the two coils",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Mutual inductance is a geometric property: it depends on the coils' shapes, sizes, numbers of turns, their relative position and orientation, and the medium between them. It does not depend on the currents or how fast they change; those decide the induced emf, \\(\\varepsilon = -M\\frac{dI}{dt}\\), not M itself.\n\nSo (B)."
+    },
+    {
+      "ref": "21",
+      "label": "C",
+      "value": "is tripled",
+      "difficulty": "Easy",
+      "confidence": "MEDIUM",
+      "flag": "Wording: 'flux linked with the coil' read as flux linkage NΦ; the flux through each single turn is unchanged.",
+      "working": "The flux linked with a coil of N turns is \\(N\\Phi = NBA\\cos\\theta\\). With the same field and area, tripling N triples the flux linkage.\n\n(The flux through each single turn, \\(BA\\cos\\theta\\), does not change; it is the total over all the turns that triples.)\n\nSo (C)."
+    },
+    {
+      "ref": "22",
+      "label": "C",
+      "value": "B only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "In a steady d.c. circuit nothing changes with time:\n\n- An inductor's opposition, \\(L\\frac{dI}{dt}\\), is zero, so it conducts like an ordinary wire.\n- A capacitor charges up and then blocks the current (its reactance \\(\\frac{1}{\\omega C}\\) is infinite at \\(\\omega = 0\\)).\n\nSo B is true; A and C are false; D is false, since the inductor offers only the small resistance of its wire.\n\nB only: (C)."
+    },
+    {
+      "ref": "23",
+      "label": "B",
+      "value": "lagging the voltage by π/2",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "For a pure inductor, \\(v = L\\frac{di}{dt}\\). With \\(v = v_m\\sin\\omega t\\), integrating gives \\(i = -\\frac{v_m}{\\omega L}\\cos\\omega t = i_m\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\).\n\nThe current lags the voltage by \\(\\frac{\\pi}{2}\\): (B)."
+    },
+    {
+      "ref": "24",
+      "label": "C",
+      "value": "2.8 A",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Inductive reactance: \\(X_L = 2\\pi f L = 2\\pi \\times 50 \\times 0.25 \\approx 78.5\\ \\Omega\\).\n\n\\(I_{\\text{rms}} = \\frac{V_{\\text{rms}}}{X_L} = \\frac{220}{78.5} \\approx 2.8\\) A: (C)."
+    },
+    {
+      "ref": "25",
+      "label": "D",
+      "value": "28",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Radius \\(r = 0.01\\) m, so the area is \\(A = \\pi r^{2} = 3.14 \\times 10^{-4}\\ \\text{m}^{2}\\).\n\nRate of change of field: \\(\\frac{\\Delta B}{\\Delta t} = \\frac{6000 - 1000}{4} = 1250\\) T/s.\n\nFaraday's law, \\(\\varepsilon = NA\\frac{\\Delta B}{\\Delta t}\\):\n\n\\(N = \\frac{11}{3.14 \\times 10^{-4} \\times 1250} = \\frac{11}{0.393} \\approx 28\\)\n\nSo (D)."
+    },
+    {
+      "ref": "26",
+      "label": "D",
+      "value": "D, C, B, A",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Photon energy \\(E = h\\nu\\) rises with frequency. In order of increasing frequency: microwaves, infrared, ultraviolet, X-rays.\n\nSo D, C, B, A: (D)."
+    },
+    {
+      "ref": "27",
+      "label": "C",
+      "value": "either a.c. or d.c.",
+      "difficulty": "Moderate",
+      "confidence": "MEDIUM",
+      "flag": "Conceptual wording; the standard answer treats the charging transient of a d.c. circuit as well as a.c.",
+      "working": "In a capacitor circuit, the conduction current in the wires continues across the gap as displacement current, \\(i_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}\\), and the two are equal at every instant. That holds whenever the current is changing: all the time with an a.c. source, and during charging with a d.c. source.\n\nSo it holds for either a.c. or d.c.: (C)."
+    },
+    {
+      "ref": "28",
+      "label": "C",
+      "value": "A and B only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "- A is true. All electromagnetic waves travel at \\(c = 3 \\times 10^{8}\\) m/s in vacuum.\n- B is true. Once fully charged, the field between the plates no longer changes, so \\(i_d = \\varepsilon_0\\frac{d\\Phi_E}{dt} = 0\\).\n- C is false. Infrared, not ultraviolet, passes through haze and fog (used for imaging through them).\n- D is false. A charge in a circular orbit is accelerating, and an accelerating charge radiates electromagnetic waves.\n\nSo A and B only: (C)."
+    },
+    {
+      "ref": "29",
+      "label": "A",
+      "value": "2E/c",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Radiation of energy E carries momentum \\(p = \\frac{E}{c}\\). On a perfect reflector it comes back with the same magnitude in the opposite direction, so the change in its momentum is \\(2\\frac{E}{c}\\), and that is what is transferred to the surface.\n\nSo (A). (A perfect absorber would take only \\(\\frac{E}{c}\\).)"
+    },
+    {
+      "ref": "30",
+      "label": "B",
+      "value": "~1.45 T",
+      "difficulty": "Hard",
+      "confidence": "HIGH",
+      "working": "Intensity in terms of the electric field amplitude: \\(I = \\frac{1}{2}c\\varepsilon_0 E_0^{2}\\).\n\n\\(E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}} = \\sqrt{\\frac{2 \\times 2.5 \\times 10^{14}}{3 \\times 10^{8} \\times 8.85 \\times 10^{-12}}} = \\sqrt{1.88 \\times 10^{17}} \\approx 4.34 \\times 10^{8}\\) V/m.\n\n\\(B_0 = \\frac{E_0}{c} = \\frac{4.34 \\times 10^{8}}{3 \\times 10^{8}} \\approx 1.45\\) T: (B)."
+    },
+    {
+      "ref": "31",
+      "label": "D",
+      "value": "full image of decreased intensity is seen",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Every part of the lens forms a complete image: rays from each point of the object pass through the uncovered half too and still meet at the image point. Covering half the lens only halves the light reaching the screen.\n\nSo the full image forms, but dimmer: (D)."
+    },
+    {
+      "ref": "32",
+      "label": "C",
+      "value": "D, B, A, C",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Typical refractive indices: \\(\\text{CO}_2\\) gas about 1.0005, water 1.33, crown glass about 1.52, diamond 2.42.\n\nIncreasing order: D, B, A, C: (C)."
+    },
+    {
+      "ref": "33",
+      "label": "C",
+      "value": "A-III, B-IV, C-II, D-I",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "- A: widening one slit lets more light through it, so the maximum intensity increases: III.\n- B: with one slit closed there are no two coherent sources, so the interference pattern disappears: IV.\n- C: a wider source slit makes the two slits less coherent, so the fringes become less sharp: II.\n- D: smaller frequency means longer wavelength, and the fringe width \\(\\beta = \\frac{\\lambda D}{d}\\) increases: I.\n\nA-III, B-IV, C-II, D-I is (C)."
+    },
+    {
+      "ref": "34",
+      "label": "C",
+      "value": "I/4",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "flag": "Options print 1 for I.",
+      "working": "Each slit alone gives intensity \\(I_0\\) at the centre. With both open, the waves arrive in phase there, so the amplitudes add: amplitude doubles and intensity becomes \\(I = 4I_0\\).\n\nClose one slit and only \\(I_0 = \\frac{I}{4}\\) remains.\n\nSo the intensity at the centre is \\(\\frac{I}{4}\\): (C)."
+    },
+    {
+      "ref": "35",
+      "label": "B",
+      "value": "1.33",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Frequency does not change on entering the liquid. In vacuum, \\(\\lambda_0 = \\frac{c}{f} = \\frac{3 \\times 10^{8}}{5 \\times 10^{14}} = 600\\) nm.\n\n\\(n = \\frac{\\lambda_0}{\\lambda} = \\frac{600}{450} \\approx 1.33\\): (B)."
+    },
+    {
+      "ref": "36",
+      "label": "D",
+      "value": "9 : 1",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The light through each slit is proportional to its width, so \\(\\frac{I_1}{I_2} = 4\\) and the amplitudes are in the ratio \\(\\frac{a_1}{a_2} = \\sqrt{4} = 2\\).\n\n\\(\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{a_1 + a_2}{a_1 - a_2}\\right)^{2} = \\left(\\frac{2 + 1}{2 - 1}\\right)^{2} = 9\\)\n\nSo 9 : 1: (D)."
+    },
+    {
+      "ref": "37",
+      "label": "B",
+      "value": "-7 cm",
+      "difficulty": "Hard",
+      "confidence": "HIGH",
+      "working": "For a mirror, \\(m = \\frac{f}{f - u}\\). Take \\(f = -F\\) (concave) with object distances \\(u_1 = -9\\) cm and \\(u_2 = -15\\) cm:\n\n\\(m_1 = \\frac{-F}{9 - F}\\), \\(m_2 = \\frac{-F}{15 - F}\\)\n\nThe new image is a quarter of the old: \\(m_2 = \\frac{m_1}{4}\\), so \\(15 - F = 4(9 - F)\\), giving \\(3F = 21\\) and \\(F = 7\\) cm.\n\nThe focal length is \\(-7\\) cm (negative for a concave mirror by the sign convention), and the image at 9 cm is real since 9 > 7: (B)."
+    },
+    {
+      "ref": "38",
+      "label": "D",
+      "value": "C, A, B, D",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Threshold wavelength \\(\\lambda_0 = \\frac{hc}{\\Phi}\\): the smaller the work function, the longer the threshold wavelength.\n\nWork functions from smallest: Cs 2.14, K 2.3, Na 2.75, Ca 3.2 eV. So threshold wavelengths in decreasing order: Cs, K, Na, Ca, that is C, A, B, D: (D)."
+    },
+    {
+      "ref": "39",
+      "label": "A",
+      "value": "1:1",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The de Broglie relation \\(\\lambda = \\frac{h}{p}\\) holds for photons and particles alike, so \\(p = \\frac{h}{\\lambda}\\). The same wavelength means the same momentum: 1:1, (A)."
+    },
+    {
+      "ref": "40",
+      "label": "C",
+      "value": "2 × 10^20",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Energy of one photon: \\(E = \\frac{hc}{\\lambda} = \\frac{6.6 \\times 10^{-34} \\times 3 \\times 10^{8}}{600 \\times 10^{-9}} = 3.3 \\times 10^{-19}\\) J.\n\nPhotons per second: \\(\\frac{P}{E} = \\frac{66}{3.3 \\times 10^{-19}} = 2 \\times 10^{20}\\): (C)."
+    },
+    {
+      "ref": "41",
+      "label": "D",
+      "value": "A-I, B-III, C-II, D-IV",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Each series ends on a fixed lower level \\(n_1\\) in \\(\\bar{\\nu} = R\\left[\\frac{1}{n_1^{2}} - \\frac{1}{n_2^{2}}\\right]\\):\n\n- Lyman: \\(n_1 = 1\\), so A-I.\n- Balmer: \\(n_1 = 2\\), so C-II.\n- Paschen: \\(n_1 = 3\\), so B-III.\n- Brackett: \\(n_1 = 4\\), so D-IV.\n\nA-I, B-III, C-II, D-IV is (D)."
+    },
+    {
+      "ref": "42",
+      "label": "D",
+      "value": "Angular momentum of electron",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Bohr's quantisation condition: the electron's angular momentum in an allowed orbit is \\(mvr = n\\frac{h}{2\\pi}\\), a whole-number multiple of \\(\\frac{h}{2\\pi}\\). The energies and radii follow from it but are not themselves integral multiples of \\(\\frac{h}{2\\pi}\\).\n\nSo (D)."
+    },
+    {
+      "ref": "43",
+      "label": "C",
+      "value": "B, A, C, D",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Binding energy per nucleon (approximate):\n\n- \\(^{6}\\text{Li}\\): 5.3 MeV\n- \\(^{4}\\text{He}\\): 7.1 MeV (unusually high for so light a nucleus)\n- \\(^{14}\\text{N}\\): 7.5 MeV\n- \\(^{12}\\text{C}\\): 7.7 MeV\n\nIncreasing order: Li, He, N, C, that is B, A, C, D: (C)."
+    },
+    {
+      "ref": "44",
+      "label": "A",
+      "value": "1:2",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Nuclear radius \\(R = R_0 A^{1/3}\\), so \\(\\frac{r_1}{r_2} = \\left(\\frac{4}{32}\\right)^{1/3} = \\left(\\frac{1}{8}\\right)^{1/3} = \\frac{1}{2}\\).\n\nSo 1:2, (A)."
+    },
+    {
+      "ref": "45",
+      "label": "C",
+      "value": "~1.7 × 10^-6 m",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "A photon must carry at least the band gap: \\(\\frac{hc}{\\lambda} \\ge E_g\\), so \\(\\lambda_{\\max} = \\frac{hc}{E_g}\\).\n\nUsing \\(hc \\approx 1240\\) eV nm: \\(\\lambda_{\\max} = \\frac{1240}{0.72} \\approx 1720\\) nm \\(\\approx 1.7 \\times 10^{-6}\\) m: (C)."
+    },
+    {
+      "ref": "46",
+      "label": "B",
+      "value": "decreases",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "flag": "key line seen before solving",
+      "working": "Forward bias opposes the junction's built-in potential, so the barrier falls and majority carriers push into the depletion region, narrowing it. More forward bias, narrower depletion region: (B). (Reverse bias widens it.)"
+    },
+    {
+      "ref": "47",
+      "label": "A",
+      "value": "a little below the conduction band",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "flag": "key line seen before solving",
+      "working": "In an n-type semiconductor the pentavalent donor's fifth electron is only loosely bound, about 0.01 to 0.05 eV. So the donor level sits just below the bottom of the conduction band, and a little thermal energy lifts these electrons into it.\n\nSo (A). (Acceptor levels of p-type material sit just above the valence band.)"
+    },
+    {
+      "ref": "48",
+      "label": "C",
+      "value": "A-IV, B-III, C-II, D-I",
+      "difficulty": "Hard",
+      "confidence": "HIGH",
+      "working": "Each donor gives one electron, and the holes follow from \\(n_e n_h = n_i^{2} = (10^{16})^{2} = 10^{32}\\ \\text{m}^{-6}\\).\n\n- 2 ppm: \\(n_e = 5 \\times 10^{28} \\times 2 \\times 10^{-6} = 10^{23}\\ \\text{m}^{-3}\\) (A-IV), and \\(n_h = \\frac{10^{32}}{10^{23}} = 10^{9}\\ \\text{m}^{-3}\\) (B-III).\n- 5 ppm: \\(n_e = 5 \\times 10^{28} \\times 5 \\times 10^{-6} = 2.5 \\times 10^{23}\\ \\text{m}^{-3}\\) (C-II), and \\(n_h = \\frac{10^{32}}{2.5 \\times 10^{23}} = 4 \\times 10^{8}\\ \\text{m}^{-3}\\) (D-I).\n\nA-IV, B-III, C-II, D-I is (C)."
+    },
+    {
+      "ref": "49",
+      "label": "B",
+      "value": "3.125 × 10^13",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Energy per fission: \\(200\\ \\text{MeV} = 200 \\times 10^{6} \\times 1.6 \\times 10^{-19} = 3.2 \\times 10^{-11}\\) J.\n\nFissions per second for 1 kW: \\(\\frac{1000}{3.2 \\times 10^{-11}} = 3.125 \\times 10^{13}\\): (B)."
+    },
+    {
+      "ref": "50",
+      "label": "B",
+      "value": "v^-2",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "At the distance of closest approach \\(r_0\\) the alpha particle (charge 2e) stops for an instant, so all its kinetic energy has become potential energy:\n\n\\(\\frac{1}{2}mv^{2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{(2e)(Ze)}{r_0} \\Rightarrow r_0 = \\frac{4Ze^{2}}{4\\pi\\varepsilon_0 m v^{2}}\\)\n\nSo \\(r_0 \\propto v^{-2}\\) (and it grows with Ze, so not \\((Ze)^{-1}\\)): (B)."
+    }
+  ]
+}

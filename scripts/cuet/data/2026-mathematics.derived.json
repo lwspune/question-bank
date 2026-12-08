@@ -1,0 +1,405 @@
+{
+  "derivedBy": "main session, solved blind while transcribing (key not read)",
+  "answers": [
+    {
+      "ref": "1",
+      "label": "C",
+      "value": "(A) and (D) only",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Write the matrix out: \\(A = \\begin{bmatrix} 0 & 1 & 2 \\\\ 1 & 0 & 1 \\\\ 2 & 1 & 0 \\end{bmatrix}\\).\n\n- (A) \\(|i-j| = |j-i|\\), so \\(a_{ij} = a_{ji}\\): \\(A\\) is symmetric. True.\n- (B) Skew-symmetric needs \\(a_{ij} = -a_{ji}\\), but \\(a_{12} = a_{21} = 1\\). False.\n- (C) The off-diagonal entries are not zero. False.\n- (D) \\(|A| = 0(0-1) - 1(0-2) + 2(1-0) = 4 \\neq 0\\), so \\(A\\) is non-singular. True.\n\nSo (A) and (D) only: (C)."
+    },
+    {
+      "ref": "2",
+      "label": "A",
+      "value": "\\(B^2 = B,\\ A^2 = A\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Use each given product to rewrite the other.\n\n\\(A^2 = A \\cdot A = (AB)A = A(BA) = AB = A\\).\n\n\\(B^2 = B \\cdot B = (BA)B = B(AB) = BA = B\\).\n\nSo \\(A^2 = A\\) and \\(B^2 = B\\): (A)."
+    },
+    {
+      "ref": "3",
+      "label": "D",
+      "value": "(A) and (B) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Expand along the first row:\n\n\\(\\Delta = 1(1 - x^3) - x(x^4 - x^2) + x^2(x^4 - x) = 1 - x^3 - x^5 + x^3 + x^6 - x^3 = x^6 - 2x^3 + 1 = (1 - x^3)^2\\).\n\n- (A) \\((1 - x^3)^2 = (1 + ax^3)^b\\) with \\(a = -1,\\ b = 2\\). True.\n- (B), (C) \\(1 - x^3\\) vanishes at \\(x = 1\\), and it is squared, so \\(x = 1\\) is a double (multiple) root. (B) true, (C) false.\n- (D) At \\(x = 3\\), \\(\\Delta = (1 - 27)^2 \\neq 0\\). False.\n\nSo (A) and (B) only: (D)."
+    },
+    {
+      "ref": "4",
+      "label": "D",
+      "value": "\\(\\pm 40\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "For a matrix of order \\(n\\), \\(|\\text{adj}\\,A| = |A|^{n-1}\\). Here \\(n = 3\\), so \\(|A|^2 = 25\\) and \\(|A| = \\pm 5\\).\n\nMultiplying a \\(3 \\times 3\\) matrix by 2 multiplies its determinant by \\(2^3 = 8\\): \\(|2A| = 8|A| = \\pm 40\\).\n\nSo (D)."
+    },
+    {
+      "ref": "5",
+      "label": "C",
+      "value": "0",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Take logs: \\(\\log y = \\tfrac{1}{2}[\\log(1-x) - \\log(1+x)]\\).\n\nDifferentiate: \\(\\dfrac{1}{y}\\dfrac{dy}{dx} = \\dfrac{1}{2}\\left[\\dfrac{-1}{1-x} - \\dfrac{1}{1+x}\\right] = \\dfrac{1}{2} \\cdot \\dfrac{-2}{1-x^2} = \\dfrac{-1}{1-x^2}\\).\n\nSo \\((1 - x^2)\\dfrac{dy}{dx} = -y\\), and \\((1 - x^2)\\dfrac{dy}{dx} + y = 0\\): (C)."
+    },
+    {
+      "ref": "6",
+      "label": "D",
+      "value": "2",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Let \\(f(x) = e^x + e^{-x}\\). Then \\(f'(x) = e^x - e^{-x} = 0\\) only at \\(x = 0\\), and \\(f''(0) = e^0 + e^0 = 2 > 0\\), so \\(x = 0\\) is a minimum.\n\n\\(f(0) = 1 + 1 = 2\\). (By AM-GM too: \\(e^x + e^{-x} \\geq 2\\sqrt{e^x e^{-x}} = 2\\).) So (D)."
+    },
+    {
+      "ref": "7",
+      "label": "B",
+      "value": "\\((e, \\infty)\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The function is defined for \\(x > 0,\\ x \\neq 1\\).\n\n\\(f'(x) = \\dfrac{\\log x - x \\cdot \\frac{1}{x}}{(\\log x)^2} = \\dfrac{\\log x - 1}{(\\log x)^2}\\).\n\nThe denominator is positive, so \\(f'(x) > 0\\) exactly when \\(\\log x > 1\\), that is \\(x > e\\). The function is increasing on \\((e, \\infty)\\): (B)."
+    },
+    {
+      "ref": "8",
+      "label": "C",
+      "value": "\\(e^x\\left(\\log_e x - \\dfrac{1}{x}\\right) + c\\): where \\(c\\) is an arbitrary constant",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Use \\(\\int e^x [f(x) + f'(x)]\\,dx = e^x f(x) + c\\).\n\nTake \\(f(x) = \\log x - \\dfrac{1}{x}\\). Then \\(f'(x) = \\dfrac{1}{x} + \\dfrac{1}{x^2}\\), and \\(f + f' = \\log x + \\dfrac{1}{x^2}\\), which is the bracket in the integral.\n\nSo the integral is \\(e^x\\left(\\log x - \\dfrac{1}{x}\\right) + c\\): (C)."
+    },
+    {
+      "ref": "9",
+      "label": "A",
+      "value": "\\(\\dfrac{1}{6}[\\log 16 - 13]\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Put \\(\\dfrac{1}{x}\\) for \\(x\\): \\(2f\\left(\\dfrac{1}{x}\\right) + f(x) = x - 5\\).\n\nDouble the given equation and subtract this one: \\(3f(x) = \\dfrac{2}{x} - 10 - x + 5\\), so \\(f(x) = \\dfrac{1}{3}\\left(\\dfrac{2}{x} - x - 5\\right)\\).\n\n\\(\\displaystyle\\int_1^2 f(x)\\,dx = \\frac{1}{3}\\left[2\\log x - \\frac{x^2}{2} - 5x\\right]_1^2 = \\frac{1}{3}\\left[2\\log 2 - \\frac{3}{2} - 5\\right] = \\frac{1}{3}\\left[\\log 4 - \\frac{13}{2}\\right] = \\frac{1}{6}[\\log 16 - 13]\\).\n\nSo (A)."
+    },
+    {
+      "ref": "10",
+      "label": "B",
+      "value": "\\(\\dfrac{1}{2}\\) square units",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "In the first quadrant \\(|x| + |y| = 1\\) is the line \\(x + y = 1\\), so the region is the triangle with vertices \\((0,0)\\), \\((1,0)\\) and \\((0,1)\\).\n\nIts area is \\(\\displaystyle\\int_0^1 (1 - x)\\,dx = \\frac{1}{2}\\) square units: (B)."
+    },
+    {
+      "ref": "11",
+      "label": "A",
+      "value": "order = 2, degree = 2",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The highest derivative is \\(\\dfrac{d^2y}{dx^2}\\), so the order is 2.\n\nFor the degree, first clear the fractional powers: raise both sides to the power 6.\n\n\\(\\left(1 + \\left(\\dfrac{dy}{dx}\\right)^2\\right)^3 = \\left(\\dfrac{d^2y}{dx^2}\\right)^2\\).\n\nNow the equation is a polynomial in the derivatives, and the highest derivative appears to the power 2: degree 2. So (A)."
+    },
+    {
+      "ref": "12",
+      "label": "D",
+      "value": "hyperbolas",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Separate the variables: \\(y\\,dy = x\\,dx\\). Integrating, \\(\\dfrac{y^2}{2} = \\dfrac{x^2}{2} + C\\), that is \\(x^2 - y^2 = k\\).\n\nThese are rectangular hyperbolas: (D)."
+    },
+    {
+      "ref": "13",
+      "label": "B",
+      "value": "\\(3e^{-4y} + 4e^{3x} = 3e + 4\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Separate: \\(e^{-4y}\\,dy = e^{3x}\\,dx\\). Integrating, \\(-\\dfrac{e^{-4y}}{4} = \\dfrac{e^{3x}}{3} + C\\); multiply by \\(-12\\): \\(3e^{-4y} + 4e^{3x} = K\\).\n\nAt \\(x = 0,\\ y = -\\dfrac{1}{4}\\): \\(3e^{1} + 4e^{0} = 3e + 4 = K\\).\n\nSo \\(3e^{-4y} + 4e^{3x} = 3e + 4\\): (B)."
+    },
+    {
+      "ref": "14",
+      "label": "D",
+      "value": "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Three coins give \\(2^3 = 8\\) equally likely outcomes.\n\n- (A) HHH or TTT: \\(\\frac{2}{8} = \\frac{1}{4}\\), (IV).\n- (B) At least two heads: HHT, HTH, THH, HHH, so \\(\\frac{4}{8} = \\frac{1}{2}\\), (III).\n- (C) At most two heads: every outcome except HHH, so \\(\\frac{7}{8}\\), (II).\n- (D) No head: TTT only, \\(\\frac{1}{8}\\), (I).\n\nSo (A) - (IV), (B) - (III), (C) - (II), (D) - (I): (D)."
+    },
+    {
+      "ref": "15",
+      "label": "C",
+      "value": "(A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Test the origin: \\(2(0) + 3(0) = 0 < 6\\), so the origin lies in the half plane \\(2x + 3y < 6\\) (and in \\(\\leq 6\\)). The signs \\(\\geq\\) and \\(\\leq\\) include the line itself; \\(>\\) and \\(<\\) do not.\n\n- (A) \\(\\geq 6\\): no origin, includes the line, (III).\n- (B) \\(\\leq 6\\): origin and the line, (I).\n- (C) \\(> 6\\): neither, (IV).\n- (D) \\(< 6\\): origin but not the line, (II).\n\nSo (C)."
+    },
+    {
+      "ref": "16",
+      "label": "D",
+      "value": "(A), (B) and (D) only",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(y = 3x\\) must stay in \\(A\\), so \\(x \\leq 5\\): \\(R = \\{(1,3), (2,6), (3,9), (4,12), (5,15)\\}\\).\n\n- (A) Domain \\(\\{1, 2, 3, 4, 5\\}\\). True.\n- (B) Range \\(\\{3, 6, 9, 12, 15\\}\\). True.\n- (C) \\((1,1) \\notin R\\), so \\(R\\) is not reflexive. False.\n- (D) \\((1,3) \\in R\\) but \\((3,1) \\notin R\\): not symmetric. True.\n\nSo (A), (B) and (D) only: (D)."
+    },
+    {
+      "ref": "17",
+      "label": "B",
+      "value": "one-one but not onto",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "On the natural numbers \\(f\\) is strictly increasing (\\(f(x+1) - f(x) = 2x + 2 > 0\\)), so different inputs give different outputs: one-one.\n\nThe smallest value is \\(f(1) = 3\\), so 1 and 2 are never reached: not onto. So (B)."
+    },
+    {
+      "ref": "18",
+      "label": "A",
+      "value": "(A) - (IV), (B) - (I), (C) - (III), (D) - (II)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The principal value branches:\n\n- \\(\\tan^{-1} x\\): \\(\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)\\), (IV).\n- \\(\\sec^{-1} x\\): \\([0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\}\\), (I).\n- \\(\\text{cosec}^{-1} x\\): \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] - \\{0\\}\\), (III).\n- \\(\\sin^{-1} x\\): \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), (II).\n\nSo (A) - (IV), (B) - (I), (C) - (III), (D) - (II): (A)."
+    },
+    {
+      "ref": "19",
+      "label": "B",
+      "value": "\\(16I\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(I\\) commutes with \\(A\\), so expand like ordinary algebra and use \\(A^2 = A\\):\n\n\\((2I + A)^2 = 4I + 4A + A^2 = 4I + 5A\\).\n\n\\((2I + A)^4 = (4I + 5A)^2 = 16I + 40A + 25A^2 = 16I + 65A\\).\n\nSo \\((2I + A)^4 - 65A = 16I\\): (B)."
+    },
+    {
+      "ref": "20",
+      "label": "B",
+      "value": "1",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(A^2 = \\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix}\\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix} = \\begin{bmatrix} 7 & 12 \\\\ 4 & 7 \\end{bmatrix}\\) and \\(4A = \\begin{bmatrix} 8 & 12 \\\\ 4 & 8 \\end{bmatrix}\\).\n\n\\(A^2 - 4A = \\begin{bmatrix} -1 & 0 \\\\ 0 & -1 \\end{bmatrix} = -I\\), so \\(-I + \\lambda I = 0\\) gives \\(\\lambda = 1\\): (B)."
+    },
+    {
+      "ref": "21",
+      "label": "C",
+      "value": "(B) and (D) only",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The diagonal entries are \\(a_{ii} = 2i\\), so \\(A = \\begin{bmatrix} 2 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 6 \\end{bmatrix}\\).\n\n- (A) The diagonal entries are not all equal: not scalar. False.\n- (B) Every off-diagonal entry is 0: diagonal. True.\n- (C) It is not the identity. False.\n- (D) A diagonal matrix equals its transpose: symmetric. True.\n\nSo (B) and (D) only: (C)."
+    },
+    {
+      "ref": "22",
+      "label": "C",
+      "value": "\\(3k^4\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Take the 2 out of the third column: the determinant is \\(2\\begin{vmatrix} x_1 & y_1 & 1 \\\\ x_2 & y_2 & 1 \\\\ x_3 & y_3 & 1 \\end{vmatrix} = 2 \\times (\\pm 2\\,\\text{Area}) = \\pm 4\\,\\text{Area}\\).\n\nAn equilateral triangle of side \\(k\\) has area \\(\\dfrac{\\sqrt{3}}{4}k^2\\), so the determinant is \\(\\pm\\sqrt{3}k^2\\) and its square is \\(3k^4\\): (C)."
+    },
+    {
+      "ref": "23",
+      "label": "B",
+      "value": "-1",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Divide row 1 by \\(x\\), row 2 by \\(y\\), row 3 by \\(z\\), then add rows 2 and 3 to row 1. Every entry of row 1 becomes \\(1 + \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\), and expanding gives\n\n\\(\\Delta = xyz\\left(1 + \\dfrac{1}{x} + \\dfrac{1}{y} + \\dfrac{1}{z}\\right) = xyz + yz + zx + xy\\).\n\nWith \\(xyz \\neq 0\\), \\(\\Delta = 0\\) means \\(\\dfrac{1}{x} + \\dfrac{1}{y} + \\dfrac{1}{z} = -1\\): (B)."
+    },
+    {
+      "ref": "24",
+      "label": "D",
+      "value": "(A) - (III), (B) - (IV), (C) - (II), (D) - (I)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(A\\) is lower triangular, so \\(|A| = 1 \\times 3 \\times (-1) = -3\\). For order \\(n = 3\\):\n\n- \\(|\\text{adj}\\,A| = |A|^2 = 9\\), (III).\n- \\(|A| = -3\\), (IV).\n- \\(A\\,\\text{adj}\\,A = |A|I\\), so \\(|A\\,\\text{adj}\\,A| = |A|^3 = -27\\), (II).\n- \\(|\\text{adj}(\\text{adj}\\,A)| = |A|^{(n-1)^2} = (-3)^4 = 81\\), (I).\n\nSo (A) - (III), (B) - (IV), (C) - (II), (D) - (I): (D)."
+    },
+    {
+      "ref": "25",
+      "label": "B",
+      "value": "\\(\\dfrac{1}{4}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "A differentiable function is continuous, so the two pieces meet at \\(x = 1\\): \\(k(1 - 6 + 13) = |1 - 3|\\), that is \\(8k = 2\\) and \\(k = \\dfrac{1}{4}\\).\n\nCheck the derivatives: on the left \\(k(2x - 6) = -4k = -1\\) at \\(x = 1\\); on the right \\(|x - 3| = 3 - x\\) near 1, with derivative \\(-1\\). They agree, so \\(k = \\dfrac{1}{4}\\): (B)."
+    },
+    {
+      "ref": "26",
+      "label": "C",
+      "value": "\\(4(\\log_e 2)^2 - 2\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\log y = x \\log x\\), so \\(y' = x^x(1 + \\log x)\\) and \\(y'' = x^x(1 + \\log x)^2 + x^x \\cdot \\dfrac{1}{x}\\).\n\nAt \\(x = 2\\), with \\(L = \\log_e 2\\): \\(y'(2) = 4(1 + L)\\) and \\(y''(2) = 4(1 + L)^2 + 2\\).\n\n\\(y''(2) - 2y'(2) = 4(1 + L)^2 - 8(1 + L) + 2 = 4(1 + L)(L - 1) + 2 = 4L^2 - 4 + 2 = 4(\\log_e 2)^2 - 2\\): (C)."
+    },
+    {
+      "ref": "27",
+      "label": "D",
+      "value": "\\(n\\left(\\sqrt{\\dfrac{y^2 - 4}{x^2 - 4}}\\right)\\)",
+      "difficulty": "Hard",
+      "confidence": "HIGH",
+      "working": "\\(\\dfrac{dx}{d\\theta} = \\sec\\theta\\tan\\theta - \\sin\\theta = \\tan\\theta(\\sec\\theta - \\cos\\theta)\\).\n\n\\(\\dfrac{dy}{d\\theta} = n\\sec^n\\theta\\tan\\theta - n\\cos^{n-1}\\theta\\sin\\theta = n\\tan\\theta(\\sec^n\\theta - \\cos^n\\theta)\\).\n\nSo \\(\\dfrac{dy}{dx} = n\\,\\dfrac{\\sec^n\\theta - \\cos^n\\theta}{\\sec\\theta - \\cos\\theta}\\).\n\nSince \\(\\sec\\theta\\cos\\theta = 1\\): \\((\\sec\\theta - \\cos\\theta)^2 = x^2 - 4\\) and \\((\\sec^n\\theta - \\cos^n\\theta)^2 = y^2 - 4\\). Hence \\(\\dfrac{dy}{dx} = n\\sqrt{\\dfrac{y^2 - 4}{x^2 - 4}}\\): (D)."
+    },
+    {
+      "ref": "28",
+      "label": "C",
+      "value": "\\(\\dfrac{a + b + c}{3}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = 2[(x - a) + (x - b) + (x - c)] = 2(3x - a - b - c)\\), which is 0 at \\(x = \\dfrac{a + b + c}{3}\\).\n\n\\(f''(x) = 6 > 0\\), so this is the minimum: (C)."
+    },
+    {
+      "ref": "29",
+      "label": "C",
+      "value": "(B) and (C) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = \\sec^2 x - 4\\). On \\(\\left(0, \\frac{\\pi}{2}\\right)\\), \\(\\sec^2 x > 4\\) exactly when \\(\\cos x < \\frac{1}{2}\\), that is \\(x > \\frac{\\pi}{3}\\).\n\nSo \\(f\\) decreases on \\(\\left(0, \\dfrac{\\pi}{3}\\right)\\) and increases on \\(\\left(\\dfrac{\\pi}{3}, \\dfrac{\\pi}{2}\\right)\\): (B) and (C) only, (C)."
+    },
+    {
+      "ref": "30",
+      "label": "C",
+      "value": "\\(\\pi\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = 2\\cos 2x - 1 = 0\\) gives \\(x = \\pm\\dfrac{\\pi}{6}\\). Compare the critical points with the end points:\n\n- \\(f\\left(\\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2} - \\frac{\\pi}{6} \\approx 0.34\\), \\(f\\left(-\\frac{\\pi}{6}\\right) \\approx -0.34\\).\n- \\(f\\left(\\frac{\\pi}{2}\\right) = \\sin\\pi - \\frac{\\pi}{2} = -\\frac{\\pi}{2}\\), \\(f\\left(-\\frac{\\pi}{2}\\right) = \\frac{\\pi}{2}\\).\n\nThe greatest value is \\(\\frac{\\pi}{2}\\), the least \\(-\\frac{\\pi}{2}\\); the difference is \\(\\pi\\): (C)."
+    },
+    {
+      "ref": "31",
+      "label": "D",
+      "value": "(A) - (II), (B) - (I), (C) - (IV), (D) - (III)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The standard forms with \\(a = 4\\):\n\n- \\(\\int\\sqrt{a^2 - x^2}\\,dx = \\frac{x}{2}\\sqrt{a^2 - x^2} + \\frac{a^2}{2}\\sin^{-1}\\frac{x}{a} + c\\): (A) - (II).\n- \\(\\int\\frac{dx}{\\sqrt{a^2 - x^2}} = \\sin^{-1}\\frac{x}{a} + c\\): (B) - (I).\n- \\(\\int\\frac{dx}{\\sqrt{x^2 - a^2}} = \\log\\left|x + \\sqrt{x^2 - a^2}\\right| + c\\): (C) - (IV).\n- \\(\\int\\frac{dx}{a^2 - x^2} = \\frac{1}{2a}\\log\\left|\\frac{a + x}{a - x}\\right| + c\\): (D) - (III).\n\nSo (D)."
+    },
+    {
+      "ref": "32",
+      "label": "B",
+      "value": "1",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Call the integral \\(I\\). Replace \\(x\\) by \\(-x\\) (the limits are symmetric): \\(I = \\displaystyle\\int_{-\\pi/2}^{\\pi/2} \\frac{\\cos x}{1 + e^{-x}}\\,dx = \\int_{-\\pi/2}^{\\pi/2} \\frac{e^x\\cos x}{1 + e^x}\\,dx\\).\n\nAdd the two forms: \\(2I = \\displaystyle\\int_{-\\pi/2}^{\\pi/2} \\cos x\\,dx = 2\\), so \\(I = 1\\): (B)."
+    },
+    {
+      "ref": "33",
+      "label": "C",
+      "value": "\\(\\sqrt{\\dfrac{x-1}{x+1}} + c\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Differentiate option (C): with \\(u = \\dfrac{x - 1}{x + 1}\\), \\(u' = \\dfrac{2}{(x + 1)^2}\\), so\n\n\\(\\dfrac{d}{dx}\\sqrt{u} = \\dfrac{u'}{2\\sqrt{u}} = \\dfrac{1}{(x + 1)^2}\\sqrt{\\dfrac{x + 1}{x - 1}} = \\dfrac{1}{(x + 1)^{3/2}(x - 1)^{1/2}} = \\dfrac{1}{(x + 1)\\sqrt{x^2 - 1}}\\).\n\nThat is the integrand, so the answer is \\(\\sqrt{\\dfrac{x - 1}{x + 1}} + c\\): (C)."
+    },
+    {
+      "ref": "34",
+      "label": "C",
+      "value": "\\(3\\left(\\dfrac{\\pi}{2} - 1\\right)\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The shaded region lies between \\(y = 3\\) (above) and \\(y = 3\\cos x\\) (below) from \\(x = 0\\) to \\(x = \\frac{\\pi}{2}\\).\n\nArea \\(= \\displaystyle\\int_0^{\\pi/2} (3 - 3\\cos x)\\,dx = \\left[3x - 3\\sin x\\right]_0^{\\pi/2} = \\frac{3\\pi}{2} - 3 = 3\\left(\\frac{\\pi}{2} - 1\\right)\\): (C)."
+    },
+    {
+      "ref": "35",
+      "label": "D",
+      "value": "\\(\\dfrac{13}{3}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The line crosses the \\(x\\)-axis at \\(x = -\\frac{2}{3}\\), so the region is two triangles, one below the axis and one above. Area counts both as positive.\n\n- From \\(-1\\) to \\(-\\frac{2}{3}\\): base \\(\\frac{1}{3}\\), height \\(|3(-1) + 2| = 1\\), area \\(\\frac{1}{6}\\).\n- From \\(-\\frac{2}{3}\\) to 1: base \\(\\frac{5}{3}\\), height \\(3(1) + 2 = 5\\), area \\(\\frac{25}{6}\\).\n\nTotal \\(\\frac{26}{6} = \\frac{13}{3}\\): (D). (Integrating straight across gives 4, which nets the part below the axis against the rest.)"
+    },
+    {
+      "ref": "36",
+      "label": "B",
+      "value": "(A) - (IV), (B) - (I), (C) - (II), (D) - (III)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "- (A) \\(\\frac{dy}{y} = \\frac{dx}{x}\\), so \\(\\log y = \\log x + \\log c\\): \\(y = cx\\), (IV).\n- (B) \\(\\frac{dy}{dx} = e^x\\), so \\(y = e^x + c\\), (I).\n- (C) \\(y\\,dx = dy\\), so \\(\\frac{dy}{y} = dx\\) and \\(y = c\\,e^x\\), (II).\n- (D) \\(x\\,dy + y\\,dx = d(xy) = 0\\), so \\(xy = c\\), (III).\n\nSo (A) - (IV), (B) - (I), (C) - (II), (D) - (III): (B)."
+    },
+    {
+      "ref": "37",
+      "label": "B",
+      "value": "\\(y\\,e^{\\int p\\,dx} = \\int\\left(Q\\,e^{\\int p\\,dx}\\right)dx + c\\): (where \\(c\\) is an arbitrary constant)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "For \\(\\dfrac{dy}{dx} + Py = Q\\) with \\(P, Q\\) functions of \\(x\\), the integrating factor is \\(e^{\\int P\\,dx}\\). Multiplying through makes the left side \\(\\dfrac{d}{dx}\\left(y\\,e^{\\int P\\,dx}\\right)\\), so\n\n\\(y\\,e^{\\int P\\,dx} = \\displaystyle\\int Q\\,e^{\\int P\\,dx}\\,dx + c\\).\n\nThat is (B). The options in \\(dy\\) belong to the form \\(\\dfrac{dx}{dy} + Px = Q\\), with \\(x\\) as the dependent variable."
+    },
+    {
+      "ref": "38",
+      "label": "B",
+      "value": "(A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "- (A) \\(|\\vec{a} \\times \\vec{b}|^2 + (\\vec{a} \\cdot \\vec{b})^2 = |\\vec{a}|^2|\\vec{b}|^2 = 26 \\times 49 = 1274\\). So \\((\\vec{a} \\cdot \\vec{b})^2 = 1274 - 1225 = 49\\) and \\(|\\vec{a} \\cdot \\vec{b}| = 7\\), (III).\n- (B) Collinear vectors have proportional components: \\(\\frac{a}{2} = \\frac{-6}{-3} = \\frac{8}{4} = 2\\), so \\(a = 4\\), (I).\n- (C) Perpendicular: \\(2(2) + 1(-4) + 1(\\lambda) = 0\\), so \\(\\lambda = 0\\), (IV).\n- (D) \\(\\hat{i} \\times \\hat{j} = \\hat{k}\\) and \\(\\hat{j} \\times \\hat{k} = \\hat{i}\\), so the sum is \\(1 + 1 = 2\\), (II).\n\nSo (A) - (III), (B) - (I), (C) - (IV), (D) - (II): (B)."
+    },
+    {
+      "ref": "39",
+      "label": "A",
+      "value": "\\(y^2 = xz\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ x & x & y \\\\ 1 & 0 & 1 \\end{vmatrix} = x\\hat{i} - (x - y)\\hat{j} - x\\hat{k}\\).\n\nPerpendicular to \\(\\vec{c}\\) means the dot product is 0: \\(xy - (x - y)y - xz = y^2 - xz = 0\\).\n\nSo \\(y^2 = xz\\): (A)."
+    },
+    {
+      "ref": "40",
+      "label": "A",
+      "value": "\\(2|\\vec{a}|^2\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Write \\(\\vec{a} = a_1\\hat{i} + a_2\\hat{j} + a_3\\hat{k}\\).\n\n\\(\\vec{a} \\times \\hat{i} = a_3\\hat{j} - a_2\\hat{k}\\), so \\(|\\vec{a} \\times \\hat{i}|^2 = a_2^2 + a_3^2\\). In the same way the other two give \\(a_1^2 + a_3^2\\) and \\(a_1^2 + a_2^2\\).\n\nThe sum is \\(2(a_1^2 + a_2^2 + a_3^2) = 2|\\vec{a}|^2\\): (A)."
+    },
+    {
+      "ref": "41",
+      "label": "D",
+      "value": "\\(\\vec{a} = \\pm 2(\\vec{b} \\times \\vec{c})\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\vec{a}\\) is perpendicular to both \\(\\vec{b}\\) and \\(\\vec{c}\\), so it is parallel to \\(\\vec{b} \\times \\vec{c}\\): \\(\\vec{a} = k(\\vec{b} \\times \\vec{c})\\).\n\n\\(|\\vec{b} \\times \\vec{c}| = |\\vec{b}||\\vec{c}|\\sin\\frac{\\pi}{6} = \\frac{1}{2}\\), and \\(|\\vec{a}| = 1\\), so \\(|k| \\cdot \\frac{1}{2} = 1\\) and \\(k = \\pm 2\\).\n\nSo \\(\\vec{a} = \\pm 2(\\vec{b} \\times \\vec{c})\\): (D)."
+    },
+    {
+      "ref": "42",
+      "label": "A",
+      "value": "(A) and (B) only",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The direction cosines satisfy \\(\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1\\), so (A) is true and (D) false.\n\n- (B) \\(\\cos 2\\theta = 2\\cos^2\\theta - 1\\), so the sum is \\(2(1) - 3 = -1\\). True.\n- (C) \\(\\sin^2\\theta = 1 - \\cos^2\\theta\\), so the sum is \\(3 - 1 = 2\\), not \\(-2\\). False.\n\nSo (A) and (B) only: (A)."
+    },
+    {
+      "ref": "43",
+      "label": "B",
+      "value": "\\(pp' + rr' + 1 = 0\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Write the first line with \\(y\\) as the parameter: \\(\\dfrac{x - q}{p} = \\dfrac{y}{1} = \\dfrac{z - s}{r}\\). Its direction ratios are \\(p, 1, r\\); the second line's are \\(p', 1, r'\\).\n\nPerpendicular lines: \\(pp' + 1 \\cdot 1 + rr' = 0\\), that is \\(pp' + rr' + 1 = 0\\): (B)."
+    },
+    {
+      "ref": "44",
+      "label": "D",
+      "value": "(A) and (B) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The directions are \\(\\vec{b} = 2\\hat{i} + 3\\hat{j} + 4\\hat{k}\\) and \\(2\\vec{b}\\), so the lines are parallel: (B) true, and (C), (D) false.\n\nFor parallel lines the distance is \\(\\dfrac{|\\vec{b} \\times (\\vec{a}_2 - \\vec{a}_1)|}{|\\vec{b}|}\\), with \\(\\vec{a}_2 - \\vec{a}_1 = \\hat{i} + 2\\hat{j} + 2\\hat{k}\\).\n\n\\(\\vec{b} \\times (\\vec{a}_2 - \\vec{a}_1) = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 3 & 4 \\\\ 1 & 2 & 2 \\end{vmatrix} = -2\\hat{i} + 0\\hat{j} + \\hat{k}\\), of length \\(\\sqrt{5}\\); \\(|\\vec{b}| = \\sqrt{29}\\).\n\nDistance \\(= \\dfrac{\\sqrt{5}}{\\sqrt{29}} = \\sqrt{\\dfrac{5}{29}}\\): (A) true. So (A) and (B) only: (D)."
+    },
+    {
+      "ref": "45",
+      "label": "D",
+      "value": "\\(3a - b = 0\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The minimum is the same at both points, so \\(50a + 30b = 20a + 40b\\), which gives \\(30a = 10b\\), that is \\(3a - b = 0\\): (D)."
+    },
+    {
+      "ref": "46",
+      "label": "B",
+      "value": "B",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Find the corners: \\(x + y = 10\\) meets \\(y = x\\) at (5, 5), \\(x + 3y = 60\\) meets \\(y = x\\) at (15, 15), and the y-axis cuts the two slanting lines at (0, 10) and (0, 20).\n\n\\(x \\leq y\\) keeps the side of \\(y = x\\) towards the y-axis; \\(x + y \\geq 10\\) keeps the side away from the origin; \\(x + 3y \\leq 60\\) keeps the side towards the origin. That is the quadrilateral (0, 10), (5, 5), (15, 15), (0, 20), the region marked B: (B)."
+    },
+    {
+      "ref": "47",
+      "label": "B",
+      "value": "\\(\\dfrac{13}{50}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "They contradict each other when exactly one of them tells the truth (the two speak independently):\n\n\\(P = 0.8 \\times 0.1 + 0.2 \\times 0.9 = 0.08 + 0.18 = 0.26 = \\dfrac{13}{50}\\): (B)."
+    },
+    {
+      "ref": "48",
+      "label": "B",
+      "value": "\\(\\dfrac{1}{4}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(P(A'|B) = 1 - P(A|B) = 1 - \\dfrac{P(A \\cap B)}{P(B)} = 1 - \\dfrac{1/4}{1/3} = 1 - \\dfrac{3}{4} = \\dfrac{1}{4}\\): (B)."
+    },
+    {
+      "ref": "49",
+      "label": "B",
+      "value": "(B), (C) and (D) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(P(A \\cap B) = p\\), and exactly one occurs with probability \\(P(A) + P(B) - 2p = q\\), so \\(P(A) + P(B) = q + 2p\\).\n\n- (A), (B) \\(P(\\bar{A}) + P(\\bar{B}) = 2 - (q + 2p) = 2 - 2p - q\\). (B) true, (A) false.\n- (C) \\(P(A \\cup B) = P(A) + P(B) - p = p + q\\), so \\(P(\\bar{A} \\cap \\bar{B}) = 1 - p - q\\). True.\n- (D) \\(A \\cap B\\) lies inside \\(A \\cup B\\), so the conditional probability is \\(\\dfrac{p}{p + q}\\). True.\n\nSo (B), (C) and (D) only: (B)."
+    },
+    {
+      "ref": "50",
+      "label": "A",
+      "value": "\\(\\dfrac{16}{23}\\)",
+      "difficulty": "Hard",
+      "confidence": "HIGH",
+      "working": "Each name is equally likely beforehand, \\(\\frac{1}{2}\\) each.\n\n- RAVINDRA has 8 letters, so 7 pairs of consecutive letters; RA appears twice (RA-VINDRA and RAVIND-RA). \\(P(\\text{RA} \\mid \\text{RAVINDRA}) = \\frac{2}{7}\\).\n- DEVINDRAN has 9 letters, so 8 pairs; RA appears once. \\(P(\\text{RA} \\mid \\text{DEVINDRAN}) = \\frac{1}{8}\\).\n\nBy Bayes' theorem, \\(P = \\dfrac{\\frac{1}{2} \\cdot \\frac{2}{7}}{\\frac{1}{2} \\cdot \\frac{2}{7} + \\frac{1}{2} \\cdot \\frac{1}{8}} = \\dfrac{\\frac{16}{56}}{\\frac{16}{56} + \\frac{7}{56}} = \\dfrac{16}{23}\\): (A)."
+    }
+  ]
+}

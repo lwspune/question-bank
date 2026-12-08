@@ -70,6 +70,7 @@ export type ExamSlug =
   | "rrb-ntpc-undergraduate"
   | "capf-ac"
   | "rpsc-ras"
+  | "cuet-ug"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -1351,6 +1352,28 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // PUBLIC since 2026-11-16: six cycles, 900 q, every one with a worked
     // solution and its Hindi print. One timed mock per year
     // (rpsc-ras-prelims-*), built as drafts, published with the push.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "cuet-ug",
+    // CUET (UG), NTA's Common University Entrance Test for central-university
+    // undergraduate admission. Wave 1: English, General Test, Physics,
+    // Chemistry, Mathematics, Biology, Accountancy, Economics and Business
+    // Studies, read from NTA's own master papers and keyed by question id from
+    // NTA's final keys (scripts/cuet/). Added 2026-12-08 on the owner's call
+    // ("CUET is very important"). Each paper prints English then Hindi:
+    // English is the canonical row, Hindi a translation (English papers have none).
+    tier: "senior",
+    goal: "science",
+    displayName: "CUET UG",
+    examName: "CUET UG", // must match the `exams` DB row exactly
+    bilingual: true,
+    secondLang: "hi",
+    // PUBLIC since 2026-12-09: one timed mock per subject paper
+    // (cuet-ug-<year>-<subject>, 50 q, +5/-1, 60 min), MOCKS.md.
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,

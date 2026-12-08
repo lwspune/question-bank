@@ -1,0 +1,405 @@
+{
+  "derivedBy": "main session, solved blind while transcribing (key not read)",
+  "answers": [
+    {
+      "ref": "1",
+      "label": "B",
+      "value": "(A) - (IV), (B) - (III), (C) - (I), (D) - (II)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(A^T = A\\) is symmetric (IV); \\(A^T = -A\\) skew-symmetric (III); \\(|A| = 0\\) singular (I); \\(|A| \\neq 0\\) non-singular (II)."
+    },
+    {
+      "ref": "2",
+      "label": "C",
+      "value": "\\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Row 1 of A times B: \\((1\\cdot0 + 0\\cdot1,\\ 1\\cdot1 + 0\\cdot0) = (0, 1)\\); row 2: \\((0 - 1,\\ 0 + 0) = (-1, 0)\\). \\(AB = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\)."
+    },
+    {
+      "ref": "3",
+      "label": "D",
+      "value": "5A",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "A and I commute, so \\((A-I)^3 + (A+I)^3 = 2A^3 + 6A\\). With \\(A^2 = I\\), \\(A^3 = A\\): the sum is \\(8A\\), and \\(8A - 3A = 5A\\)."
+    },
+    {
+      "ref": "4",
+      "label": "C",
+      "value": "27",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(|A| = -(\\sqrt{3})^3 = -3\\sqrt{3}\\). For a 3 x 3 matrix \\(|adj\\,A| = |A|^2 = 27\\)."
+    },
+    {
+      "ref": "5",
+      "label": "B",
+      "value": "\\(5\\dfrac{dy}{dx}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(y' = 6e^{2x} + 6e^{3x}\\), \\(y'' = 12e^{2x} + 18e^{3x}\\). Then \\(y'' + 6y = 30e^{2x} + 30e^{3x} = 5y'\\)."
+    },
+    {
+      "ref": "6",
+      "label": "D",
+      "value": "\\((0, 2)\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = e^{-x}(2x - x^2) = x(2 - x)e^{-x}\\), positive exactly for \\(0 < x < 2\\)."
+    },
+    {
+      "ref": "7",
+      "label": "B",
+      "value": "\\(-\\dfrac{1}{e}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = \\dfrac{1 - \\ln x}{x^2} = 0\\) at \\(x = e\\), so \\(a = e\\). \\(f''(x) = \\dfrac{2\\ln x - 3}{x^3}\\), so \\(f''(e) = -1/e^3\\) and \\(a^2 f''(a) = e^2 \\cdot (-1/e^3) = -1/e\\)."
+    },
+    {
+      "ref": "8",
+      "label": "D",
+      "value": "\\(\\dfrac{5}{2}\\)",
+      "difficulty": "Moderate",
+      "confidence": "MEDIUM",
+      "working": "Split at 2: \\(\\int_1^2 (2 - x)\\,dx = \\tfrac{1}{2}\\) and \\(\\int_2^4 (x - 2)\\,dx = 2\\). Total \\(\\tfrac{5}{2}\\)."
+    },
+    {
+      "ref": "9",
+      "label": "C",
+      "value": "\\(\\dfrac{x^3}{3} + C\\), where C is the constant of integration",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(e^{k\\ln x} = x^k\\), so the integrand is \\(\\dfrac{x^5 - x^4}{x^3 - x^2} = \\dfrac{x^4(x-1)}{x^2(x-1)} = x^2\\), whose integral is \\(\\dfrac{x^3}{3} + C\\)."
+    },
+    {
+      "ref": "10",
+      "label": "D",
+      "value": "\\(\\dfrac{8}{3}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "By symmetry about the x-axis: \\(2\\int_0^1 2\\sqrt{x}\\,dx = 4 \\cdot \\tfrac{2}{3} = \\tfrac{8}{3}\\)."
+    },
+    {
+      "ref": "11",
+      "label": "A",
+      "value": "(A), (B) and (D) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "(A) and (B) are the standard linear forms in y and in x. (D) divides to \\(y' + \\tfrac{2x}{1+x^2}y = \\tfrac{2}{1+x^2}\\), linear. (C) has the product \\(y\\,y'\\), so it is not linear (it is homogeneous)."
+    },
+    {
+      "ref": "12",
+      "label": "A",
+      "value": "\\(4e^{3x} + 3e^{-4y} + C = 0\\), where C is constant of integration",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\dfrac{dy}{dx} = e^{3x}e^{4y}\\), so \\(e^{-4y}dy = e^{3x}dx\\): \\(-\\tfrac{1}{4}e^{-4y} = \\tfrac{1}{3}e^{3x} + c\\). Multiplying by 12: \\(4e^{3x} + 3e^{-4y} + C = 0\\)."
+    },
+    {
+      "ref": "13",
+      "label": "C",
+      "value": "\\(\\dfrac{7}{16}\\)",
+      "difficulty": "Moderate",
+      "confidence": "MEDIUM",
+      "working": "The probabilities add to 1: \\(-6a^2 + \\tfrac{a}{2} + \\tfrac{1}{4} = 0\\), i.e. \\(24a^2 - 2a - 1 = 0\\), so \\(a = \\tfrac{1}{4}\\). Then \\(P(X = 1) = \\tfrac{3}{8}\\), \\(P(X = 2) = \\tfrac{1}{16}\\), and \\(P(0 < X \\leq 2) = \\tfrac{7}{16}\\)."
+    },
+    {
+      "ref": "14",
+      "label": "D",
+      "value": "q = 3p",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Equal values at both points: \\(3p + 4q = 5q\\), so \\(q = 3p\\)."
+    },
+    {
+      "ref": "15",
+      "label": "D",
+      "value": "Both (6, 0) and (0, 3)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The objective \\(x + 2y\\) is the left side of the binding constraint \\(x + 2y \\geq 6\\), so its minimum 6 is reached along that edge, at (6, 0) and at (0, 3) alike (both satisfy \\(2x + y \\geq 3\\))."
+    },
+    {
+      "ref": "16",
+      "label": "A",
+      "value": "f is both one-one and onto",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(10x_1 = 10x_2 \\Rightarrow x_1 = x_2\\) (one-one), and any real y is \\(f(y/10)\\) (onto)."
+    },
+    {
+      "ref": "17",
+      "label": "A",
+      "value": "1",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Reflexive and symmetric forces (1,1), (2,2), (3,3), (1,2), (2,1), (1,3), (3,1). This is not transitive ((2,1), (1,3) without (2,3)). Adding (2,3) forces (3,2) by symmetry, and the relation becomes all of A x A, which is transitive. So exactly one relation."
+    },
+    {
+      "ref": "18",
+      "label": "D",
+      "value": "\\(\\dfrac{x}{\\sqrt{1 + x^2}}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Let \\(\\theta = \\tan^{-1}x\\): a right triangle with opposite x and adjacent 1 has hypotenuse \\(\\sqrt{1 + x^2}\\), so \\(\\sin\\theta = x/\\sqrt{1 + x^2}\\)."
+    },
+    {
+      "ref": "19",
+      "label": "A",
+      "value": "(A) and (B) only",
+      "difficulty": "Moderate",
+      "confidence": "MEDIUM",
+      "working": "\\(M_{22} = 1\\cdot1 - 1\\cdot2 = -1\\) (A true). \\(M_{23} = 1\\cdot4 - 2\\cdot2 = 0\\), so \\(A_{23} = 0\\) (B true) and (D) is false. \\(M_{32} = 1\\cdot2 - 1\\cdot(-1) = 3\\) and \\(A_{32} = (-1)^5 \\cdot 3 = -3\\), so (C) and (E) both have the wrong sign. Only (A) and (B) hold."
+    },
+    {
+      "ref": "20",
+      "label": "A",
+      "value": "\\(\\theta = 2n\\pi + \\dfrac{\\pi}{3}, n \\in \\mathbb{Z}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The off-diagonal terms cancel, so \\(A^T + A = 2\\cos\\theta\\, I = I\\) gives \\(\\cos\\theta = \\tfrac{1}{2}\\): \\(\\theta = 2n\\pi \\pm \\tfrac{\\pi}{3}\\). Of the options, only \\(2n\\pi + \\tfrac{\\pi}{3}\\) fits."
+    },
+    {
+      "ref": "21",
+      "label": "D",
+      "value": "\\(A^4 + B^5\\) is symmetric",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "For skew-symmetric A, \\((A^n)^T = (-1)^nA^n\\): odd powers are skew-symmetric, even powers symmetric. \\(A^4\\) is symmetric but \\(B^5\\) skew-symmetric, so their sum is in general neither."
+    },
+    {
+      "ref": "22",
+      "label": "B",
+      "value": "\\((A + B)^{-1} = A^{-1} + B^{-1}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The inverse does not distribute over a sum (with \\(A = B = I\\): \\((2I)^{-1} = \\tfrac{1}{2}I \\neq 2I\\)). The other three are standard identities."
+    },
+    {
+      "ref": "23",
+      "label": "C",
+      "value": "\\(5^2\\,|AB|\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "AB is a 2 x 2 matrix, and for a 2 x 2 matrix \\(|kM| = k^2|M|\\), so \\(|5AB| = 5^2|AB|\\). A and B are not square, so \\(|A|\\) and \\(|B|\\) do not exist."
+    },
+    {
+      "ref": "24",
+      "label": "B",
+      "value": "(B), (C) and (D) only",
+      "difficulty": "Moderate",
+      "confidence": "MEDIUM",
+      "working": "\\(|A| \\neq 0\\) gives the unique solution \\(X = A^{-1}B\\) (B). With \\(|A| = 0\\): \\((\\text{adj}A)B \\neq 0\\) means no solution (C), and \\((\\text{adj}A)B = 0\\) is the NCERT rule for infinitely many solutions (D). (A) is false."
+    },
+    {
+      "ref": "25",
+      "label": "A",
+      "value": "6",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Put \\(x = \\tfrac{\\pi}{2} + h\\): \\(\\cos x = -\\sin h\\) and \\(\\pi - 2x = -2h\\), so the limit is \\(\\lim \\tfrac{k\\sin h}{2h} = \\tfrac{k}{2}\\). Continuity: \\(\\tfrac{k}{2} = 3\\), \\(k = 6\\)."
+    },
+    {
+      "ref": "26",
+      "label": "B",
+      "value": "(A) - (II), (B) - (I), (C) - (IV), (D) - (III)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "An absolute value has a corner where its inside changes sign: \\(|x|\\) at 0, \\(|x + 2|\\) at -2, \\(|x^2 - 4|\\) at \\(\\pm 2\\), \\(|x - 2|\\) at 2."
+    },
+    {
+      "ref": "27",
+      "label": "B",
+      "value": "\\(-\\sqrt{\\dfrac{\\pi}{2}}\\cos\\left(\\dfrac{1}{\\sqrt{2}}\\right)\\)",
+      "difficulty": "Moderate",
+      "confidence": "MEDIUM",
+      "working": "\\(\\dfrac{dy}{dx} = \\cos(\\cos x^2)\\cdot(-\\sin x^2)\\cdot 2x\\). At \\(x^2 = \\tfrac{\\pi}{4}\\): \\(\\cos\\left(\\tfrac{1}{\\sqrt{2}}\\right)\\cdot\\left(-\\tfrac{1}{\\sqrt{2}}\\right)\\cdot\\sqrt{\\pi} = -\\sqrt{\\tfrac{\\pi}{2}}\\cos\\left(\\tfrac{1}{\\sqrt{2}}\\right)\\)."
+    },
+    {
+      "ref": "28",
+      "label": "C",
+      "value": "(A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "(A) the square is least at 0: 3. (B) the modulus is least at 0: 4. (C) \\(\\sin 2x \\geq -1\\): 5. (D) the square is least at 0: 10."
+    },
+    {
+      "ref": "29",
+      "label": "B",
+      "value": "is an increasing function on \\(\\left[0, \\dfrac{\\pi}{2}\\right)\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(f'(x) = \\sec^2 x - 1 = \\tan^2 x \\geq 0\\), zero only at \\(x = 0\\): increasing on \\([0, \\tfrac{\\pi}{2})\\)."
+    },
+    {
+      "ref": "30",
+      "label": "B",
+      "value": "4 cm\\(^2\\)/cm",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\dfrac{dA}{dC} = \\dfrac{dA/dr}{dC/dr} = \\dfrac{2\\pi r}{2\\pi} = r = 4\\) cm\\(^2\\)/cm."
+    },
+    {
+      "ref": "31",
+      "label": "D",
+      "value": "\\(\\dfrac{\\pi}{12}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Replacing x by \\(\\tfrac{\\pi}{2} - x\\) swaps tan and cot, so \\(2I = \\int_{\\pi/6}^{\\pi/3} 1\\,dx = \\tfrac{\\pi}{6}\\) and \\(I = \\tfrac{\\pi}{12}\\)."
+    },
+    {
+      "ref": "32",
+      "label": "D",
+      "value": "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "(A) \\([\\ln(1 + x^2)]_0^1 = \\ln 2\\). (B) odd integrand on a symmetric interval: 0. (C) \\([-\\cos x]_0^\\pi = 2\\). (D) \\(\\left[\\ln\\tfrac{x-1}{x+1}\\right]_2^3 = \\ln\\tfrac{1}{2} - \\ln\\tfrac{1}{3} = \\ln\\tfrac{3}{2}\\)."
+    },
+    {
+      "ref": "33",
+      "label": "D",
+      "value": "\\(\\dfrac{1}{3x}e^x + C\\), where C is constant of integration",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\dfrac{x - 1}{3x^2} = \\dfrac{1}{3}\\left(\\dfrac{1}{x} - \\dfrac{1}{x^2}\\right)\\) is \\(f + f'\\) with \\(f = \\dfrac{1}{3x}\\), so the integral is \\(\\dfrac{e^x}{3x} + C\\)."
+    },
+    {
+      "ref": "34",
+      "label": "B",
+      "value": "\\(\\dfrac{1}{3}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "Area counts both lobes as positive: \\(2\\int_0^1 x^5\\,dx = \\tfrac{2}{6} = \\tfrac{1}{3}\\). (The signed integral would be 0.)"
+    },
+    {
+      "ref": "35",
+      "label": "C",
+      "value": "\\(\\dfrac{\\pi}{2}\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\int_0^1 \\sqrt{1 - x^2}\\,dx\\) is a quarter of the unit circle, \\(\\tfrac{\\pi}{4}\\); twice that is \\(\\tfrac{\\pi}{2}\\)."
+    },
+    {
+      "ref": "36",
+      "label": "A",
+      "value": "\\(\\log_e x\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "Standard form \\(y' + \\dfrac{1}{x\\ln x}y = \\dfrac{2}{x}\\); \\(\\int \\dfrac{dx}{x\\ln x} = \\ln(\\ln x)\\), so the integrating factor is \\(\\ln x\\)."
+    },
+    {
+      "ref": "37",
+      "label": "D",
+      "value": "(B), (C) and (E) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The right side depends on \\(y/x\\) only, \\(\\dfrac{dy}{dx} = \\dfrac{y}{x}\\left(\\ln\\dfrac{y}{x} + 1\\right)\\): homogeneous, not linear. With \\(y = vx\\): \\(xv' = v\\ln v\\), so \\(\\dfrac{dv}{v\\ln v} = \\dfrac{dx}{x}\\), \\(\\ln(\\ln v) = \\ln x + c\\), i.e. \\(\\ln\\dfrac{y}{x} = Cx\\) (C). \\(y(1) = 1\\) gives \\(C = 0\\), so \\(y = x\\) (E). True: (B), (C), (E)."
+    },
+    {
+      "ref": "38",
+      "label": "B",
+      "value": "(A), (C) and (D) only",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\hat{i} \\times \\hat{i} = \\vec{0}\\), \\(\\hat{i} \\cdot \\hat{i} = 1\\) and \\(\\hat{i} \\cdot \\hat{j} = 0\\) hold. In cyclic order \\(\\hat{k} \\times \\hat{i} = \\hat{j}\\), so \\(\\hat{i} \\times \\hat{k} = -\\hat{j}\\) and (B) is false."
+    },
+    {
+      "ref": "39",
+      "label": "B",
+      "value": "-37",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\overrightarrow{AB} = -15\\hat{i} + (-1 - \\lambda)\\hat{j}\\) and \\(\\overrightarrow{BC} = 5\\hat{i} - 12\\hat{j}\\) must be parallel: \\(\\dfrac{-15}{5} = \\dfrac{-1 - \\lambda}{-12}\\), so \\(1 + \\lambda = -36\\) and \\(\\lambda = -37\\)."
+    },
+    {
+      "ref": "40",
+      "label": "B",
+      "value": "\\(\\dfrac{\\pi}{3}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\vec{a} + \\vec{b} = -\\vec{c}\\), so \\(49 = 9 + 25 + 2\\vec{a}\\cdot\\vec{b}\\) and \\(\\vec{a}\\cdot\\vec{b} = \\tfrac{15}{2}\\). Then \\(\\cos\\theta = \\dfrac{15/2}{3 \\cdot 5} = \\tfrac{1}{2}\\), \\(\\theta = \\tfrac{\\pi}{3}\\)."
+    },
+    {
+      "ref": "41",
+      "label": "D",
+      "value": "\\(4\\sqrt{33}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(\\vec{a} \\times \\vec{b} = 4\\hat{i} - \\hat{j} + 4\\hat{k}\\), so \\(\\vec{d} = t(4\\hat{i} - \\hat{j} + 4\\hat{k})\\). \\(\\vec{c}\\cdot\\vec{d} = t(4 - 8) = 16\\) gives \\(t = -4\\), and \\(|\\vec{d}| = 4\\sqrt{16 + 1 + 16} = 4\\sqrt{33}\\)."
+    },
+    {
+      "ref": "42",
+      "label": "B",
+      "value": "2",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1\\), so the sum of the sines squared is \\(3 - 1 = 2\\)."
+    },
+    {
+      "ref": "43",
+      "label": "C",
+      "value": "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The point is (1, -2, 4) (III); the direction ratios are (-1, 2, -4) (IV); dividing by \\(\\sqrt{21}\\) gives the direction cosines (I); and (4, -2, -2) is perpendicular since \\(-4 - 4 + 8 = 0\\) (II)."
+    },
+    {
+      "ref": "44",
+      "label": "C",
+      "value": "\\(\\sqrt{\\dfrac{5}{29}}\\)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "The lines are parallel with \\(\\vec{b} = (2, 3, 4)\\). The join of (1, 2, 3) and (2, 4, 5) is (1, 2, 2), and \\((1, 2, 2) \\times (2, 3, 4) = (2, 0, -1)\\). Distance \\(= \\dfrac{\\sqrt{5}}{\\sqrt{29}} = \\sqrt{\\dfrac{5}{29}}\\)."
+    },
+    {
+      "ref": "45",
+      "label": "A",
+      "value": "\\(x + y \\leq 30, x + y \\geq 15, x \\leq 15, y \\leq 20, x, y \\geq 0\\)",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "The shaded band lies above the line through (15, 0) and (0, 15), so \\(x + y \\geq 15\\), and below the line through (30, 0) and (0, 30), so \\(x + y \\leq 30\\). It is cut off on the right by \\(x = 15\\) and on top by \\(y = 20\\): \\(x \\leq 15, y \\leq 20\\)."
+    },
+    {
+      "ref": "46",
+      "label": "C",
+      "value": "(0,3), (0,5), (1,0), (6,0)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "On the y-axis \\(3x + y \\geq 3\\) gives \\(y \\geq 3\\) and \\(2x - y \\geq -5\\) gives \\(y \\leq 5\\): (0, 3), (0, 5). On the x-axis \\(3x \\geq 3\\) gives \\(x \\geq 1\\) and \\(2x \\leq 12\\) gives \\(x \\leq 6\\): (1, 0), (6, 0). The region is unbounded beyond them."
+    },
+    {
+      "ref": "47",
+      "label": "B",
+      "value": "P(A|B) = 1",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "\\(P(A|B) = \\dfrac{P(A \\cap B)}{P(B)} = \\dfrac{P(B)}{P(B)} = 1\\)."
+    },
+    {
+      "ref": "48",
+      "label": "D",
+      "value": "(B) and (C) only",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "(B) is the theorem of total probability and (C) is Bayes' theorem. (A) has the conditionals the wrong way round (\\(P(E_i|A)\\) for \\(P(A|E_i)\\)), and so does (D)."
+    },
+    {
+      "ref": "49",
+      "label": "B",
+      "value": "(A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
+      "difficulty": "Moderate",
+      "confidence": "HIGH",
+      "working": "\\(P(A \\cap B) = 0.8 \\times 0.4 = 0.32\\); \\(P(A|B) = 0.32/0.5 = 0.64\\); \\(P(A \\cup B) = 0.8 + 0.5 - 0.32 = 0.98\\); \\(P(A') = 0.2\\)."
+    },
+    {
+      "ref": "50",
+      "label": "D",
+      "value": "1/3",
+      "difficulty": "Easy",
+      "confidence": "HIGH",
+      "working": "With the black die on 5, the sum exceeds 9 only when the red shows 5 or 6: \\(\\tfrac{2}{6} = \\tfrac{1}{3}\\)."
+    }
+  ]
+}

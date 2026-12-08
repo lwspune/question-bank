@@ -40,6 +40,7 @@
  *   npx tsx scripts/mocks/build.ts --paper=gate            # GATE CS, both sets of 2024-2026 (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=iat             # IISER IAT, one per committed year (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=ugc-net         # UGC NET Paper 1, one per committed shift (opt-in)
+ *   npx tsx scripts/mocks/build.ts --paper=cuet-ug         # CUET UG, one per committed subject paper (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=rrb-ntpc        # RRB NTPC Graduate CBT 1, one per shift (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=rrb-ntpc-undergraduate   # RRB NTPC Undergraduate CBT 1, one per shift (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=capf            # UPSC CAPF (AC) Paper I, one per year (opt-in)
@@ -98,6 +99,9 @@ import {
   gatePaper,
   iatPaper,
   UGC_NET_PAPER_1,
+  CUET_SUBJECT_NAMES,
+  cuetPaper,
+  type CuetSubjectSlug,
   RRB_NTPC_CBT_1,
   RRB_NTPC_UG_CBT_1,
   CAPF_PAPER_1,
@@ -145,6 +149,7 @@ import { uceedSittings } from "./uceedSittings";
 import { gateNoPenalty, gateSittings } from "./gateSittings";
 import { iatSittings } from "./iatSittings";
 import { ugcNetSittings } from "./ugcNetSittings";
+import { cuetPrepare, cuetSittings } from "./cuetSittings";
 import { rrbNtpcSittings, rrbNtpcUgSittings } from "./rrbNtpcSittings";
 import { capfSittings } from "./capfSittings";
 import { rasSittings } from "./rasSittings";
@@ -867,6 +872,21 @@ async function buildIat(db: SupabaseClient, run: RunState) {
   }
 }
 
+/** CUET UG, one mock per committed subject paper (cuetSittings.ts), each on its subject's blueprint; grace from flawed.json. */
+async function buildCuet(db: SupabaseClient, run: RunState) {
+  for (const subject of Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[]) {
+    const sittings = cuetSittings().filter((s) => s.subject === subject);
+    if (sittings.length === 0) continue;
+    await buildFromSourceFiles(
+      db,
+      cuetPaper(subject),
+      sittings.map((s) => ({ key: s.key, sourceFile: s.sourceFile, year: s.year, slug: s.slug, title: s.title, prepare: cuetPrepare(s.key) })),
+      run,
+      "cuetSittings.ts"
+    );
+  }
+}
+
 /** UGC NET Paper 1, one mock per committed shift (ugcNetSittings.ts); dropped / two-answer questions ride as grace. */
 async function buildUgcNet(db: SupabaseClient, run: RunState) {
   await buildFromSourceFiles(
@@ -1084,6 +1104,7 @@ async function main() {
   const runIat = paperFilter === "iat";
   // Opt-in: UGC NET rows are PRIVATE until the owner OKs them (scripts/ugc-net/README.md).
   const runUgcNet = paperFilter === "ugc-net";
+  const runCuet = paperFilter === "cuet-ug";
   // Opt-in: CLAT rows are PRIVATE until the owner OKs them (scripts/clat/README.md).
   const runClat = paperFilter === "clat";
   // Opt-in: RRB NTPC (scripts/rrb-ntpc/README.md).
@@ -1105,7 +1126,7 @@ async function main() {
   const runHomiBhabha = paperFilter === "homi-bhabha";
   // Opt-in: MH Scholarship (scripts/mh-scholarship/README.md).
   const runMhScholarship = paperFilter === "mh-scholarship";
-  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
+  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
     throw new Error(
       `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, clat, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
     );
@@ -1196,6 +1217,7 @@ async function main() {
   if (runGate) await buildGate(db, run);
   if (runIat) await buildIat(db, run);
   if (runUgcNet) await buildUgcNet(db, run);
+  if (runCuet) await buildCuet(db, run);
   if (runClat) await buildClat(db, run);
   if (runRrbNtpc) await buildRrbNtpc(db, run);
   if (runRrbNtpcUg) await buildRrbNtpcUg(db, run);
