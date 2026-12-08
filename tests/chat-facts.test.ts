@@ -723,11 +723,13 @@ describe("buildSystemPrompt", () => {
   });
 
   // 2026-11-07: "one more like question 4", then "17": V cannot see the page's numbering, and guessed.
-  it("sends a question named by its number on the page to Ask V and One more like this", () => {
+  // 2026-12-08: the button is "Next question" now, so V must name it so.
+  it("sends a question named by its number on the page to Ask V and Next question", () => {
     const p = buildSystemPrompt({ ...base, explainEnabled: true });
     expect(p).toMatch(/by its number on the page/);
     expect(p).toMatch(/tap Ask V on that question/);
-    expect(p).toMatch(/One more like this/);
+    expect(p).toMatch(/"Next question" under your explanation/);
+    expect(p).not.toMatch(/One more like this/);
     // The full eval run: "REMIND OF DOING Q 44 RETRY" stopped saving the question. A save still uses recent_questions.
     expect(p).toMatch(/To save or retry it, use recent_questions as above/);
   });

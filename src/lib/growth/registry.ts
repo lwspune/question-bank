@@ -262,6 +262,21 @@ export const V_PREMIUM_HOURLY_CHECKOUT_KEEP_PCT = 10;
 export const V_FOLLOW_UP_KEEP_PCT = 10;
 
 /**
+ * "v-next-question" (owner, 2026-12-08): the follow-up button renamed "Next
+ * question" and filled blue. Baseline: 24 linked follow-ups after 1,686 Ask V
+ * explanations, 11 Nov to 8 Dec (1.4%). Keep it at this share (%) or more.
+ */
+export const V_NEXT_QUESTION_BASELINE_PCT = 1.4;
+export const V_NEXT_QUESTION_KEEP_PCT = 5;
+/**
+ * Guard: Ask V explanations to free students with answers left that are
+ * followed by another answer within 30 minutes (%), 1 Nov to 8 Dec: 857 of
+ * 1,268. It must not fall by more than V_NEXT_QUESTION_MAX_DROP points.
+ */
+export const V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT = 68;
+export const V_NEXT_QUESTION_MAX_DROP = 5;
+
+/**
  * "v-fix-line" (V_LEARNING_LOOP.md step 3): keep the chapter's Fix line under
  * V's explanations if at least this share of the times it is shown lead to a
  * drill start from it that day (%), the chapter-fix experiment's own drop bar.
@@ -708,6 +723,7 @@ export type Readout =
   | "ugc-net"
   | "clat"
   | "v-follow-up-loop"
+  | "v-next-question"
   | "v-board-answer"
   | "v-fix-line"
   | "v-better-retry"
@@ -1511,6 +1527,22 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-10",
     windowDays: 28,
     readout: "v-follow-up-loop",
+    status: "decided",
+    decision:
+      "Read 2026-12-08, the check date: below the bar. 24 linked follow-ups after 1,686 Ask V explanations (11 Nov to 8 Dec, 1.4%) against 10%, while 857 of 1,268 explanations to free students with answers left were followed by another answer within 30 minutes anyway, mostly back on the page. Owner's call: keep the linked, free follow-up, but rename the grey pill \"Next question\" and fill it blue as a nudge (v-next-question).",
+  },
+  {
+    id: "v-next-question",
+    title: "Next question, in blue",
+    change:
+      "Under V's explanation, the grey \"One more like this\" pill is now a filled blue \"Next question\" button (same same-subtopic try card, same free first one, same v_followups link); grey only beside the blue \"Write it for the board\" button on written board questions, until that trial is read. The offer after a right follow-up is the same blue \"Next question\".",
+    why: "The pill was answered after 1.4% of explanations: easy to miss, and its label did not say what it gave. Students who ask V meet the paywall more (77% vs 52%) and buy more (8.0% vs 1.4%) than students who never ask V, and about 80 explanations a week to free students are followed by no answer for 30 minutes: a plain next step there keeps them answering.",
+    metric:
+      "v_followups against Ask V explanations (npm run v:learning, or the follow-up count beside chat_interactions typed_question rows with asked_question_id); guard: the share of explanations to free students with answers left followed by another answer within 30 minutes",
+    rule: `Keep it if a follow-up is answered after ${V_NEXT_QUESTION_KEEP_PCT}%+ of Ask V explanations (baseline ${V_NEXT_QUESTION_BASELINE_PCT}%), and the 30-minute answered share does not fall more than ${V_NEXT_QUESTION_MAX_DROP} points below ${V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT}%. Below ${V_NEXT_QUESTION_KEEP_PCT}%, the button form is not working: try the question shown right under the explanation instead. Read MCQ and written board explanations apart.`,
+    liveSince: "2026-12-08",
+    windowDays: 14,
+    readout: "v-next-question",
     status: "running",
   },
   {

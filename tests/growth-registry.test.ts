@@ -153,6 +153,7 @@ describe("EXPERIMENTS", () => {
       "v-gift",
       "v-intl",
       "v-learn-first",
+      "v-next-question",
       "v-pay-offer",
       "v-plan",
       "v-premium-hourly",
