@@ -22,7 +22,7 @@ Your packet (in `out\derive\`) holds, per item: `number`, `stem`, four `options`
 (A-D; the paper printed them as (1)-(4), so A is (1)), the shared `context` where
 a set has one, and `figureImage` (a cropped picture) where the item needs a
 figure. **Open every `figureImage` and solve from it** (crops live under
-`C:\Vilas\LWS_Pune\MH_Scholarship\figures\`; those image files are the ONLY thing
+`C:\Vilas\PYQVault\MH_Scholarship\figures\`; those image files are the ONLY thing
 you may open under `C:\Vilas\LWS_Pune`, where the withheld key and the original
 pages also live). Option text "Figure (1)" ... "Figure (4)" means the answer
 figures in that image.

@@ -14,7 +14,7 @@ were added on 2026-12-07 (owner: two more years).
   (paper code on every page, Tamil above English on every question) hosted by
   selfstudys.com (`/sitepdfs/<id>`), downloaded under the owner's standing OK
   for board-print scans (2026-12-06) and saved under our own names in
-  `C:\Vilas\LWS_Pune\TN_12\PYQPs\` (`<year>_<Subject>_<code><set>.pdf`).
+  `C:\Vilas\PYQVault\TN_12\PYQPs\` (`<year>_<Subject>_<code><set>.pdf`).
 - The selfstudys copy of 2025 Mathematics lacks printed page 9 (Q36-Q40); that
   page is read from another scan of the same print (padasalai.info), saved as
   `alt\2025_Mathematics_original_padasalai.pdf`.

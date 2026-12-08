@@ -19,7 +19,7 @@ import sys
 import pymupdf
 from PIL import Image, ImageDraw
 
-SOURCE_ROOT = r"C:\Vilas\LWS_Pune\UP_Board\PYQPs"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\UP_Board\PYQPs"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 SUBJECT_WORD = {"822": ("10", "mathematics"), "824": ("10", "science"), "324": ("12", "mathematics"),

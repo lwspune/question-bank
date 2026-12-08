@@ -20,7 +20,7 @@ files; the file paths are in `config.ts` `SOURCE_URLS`.
 | 2016 | 28 Aug 2016 | 32pp, 150 dpi | final, 4 deleted (+3 for blind candidates only, answers kept) |
 | 2013 | 31 Oct 2015 (re-held) | 32pp, 150 dpi | revised, 18-02-2016, 10 deleted |
 
-Saved as `C:\Vilas\LWS_Pune\RPSC\RAS\papers\RAS_Pre_<year>.pdf` and
+Saved as `C:\Vilas\PYQVault\RPSC\RAS\papers\RAS_Pre_<year>.pdf` and
 `...\keys\`. **Left out:** the 26-10-2013 and 19-11-2013 booklets also listed
 under the 2013 exam: RPSC lists no key for either.
 

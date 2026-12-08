@@ -12,7 +12,7 @@
  */
 import { join } from "node:path";
 
-export const SOURCE_ROOT = "C:/Vilas/LWS_Pune/CTET";
+export const SOURCE_ROOT = "C:/Vilas/PYQVault/CTET";
 export const LANE = join(__dirname);
 export const OUT = join(LANE, "out");
 export const DATA = join(LANE, "data");

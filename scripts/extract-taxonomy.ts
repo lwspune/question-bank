@@ -12,7 +12,7 @@ import * as path from "node:path";
 
 const SOURCE_XLSX =
   process.env.TAXONOMY_SOURCE ||
-  "C:/Vilas/LWS_Pune/MHT-CET/MHT_CET_2025_PCM.xlsx";
+  "C:/Vilas/PYQVault/MHT-CET/MHT_CET_2025_PCM.xlsx";
 const OUTPUT_JSON = path.join(
   __dirname,
   "..",

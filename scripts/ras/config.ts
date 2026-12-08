@@ -39,8 +39,8 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 /** `RPSC RAS (Prelims)`, created by seed-exam.ts on 2026-11-16. */
 export const EXAM_ID = "2b72a255-8495-4bbc-a719-00de2eee65b9";
 
-export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\RPSC\\RAS\\papers";
-export const KEY_ROOT = "C:\\Vilas\\LWS_Pune\\RPSC\\RAS\\keys";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\RPSC\\RAS\\papers";
+export const KEY_ROOT = "C:\\Vilas\\PYQVault\\RPSC\\RAS\\keys";
 
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs, blind packets
 export const DATA = join(__dirname, "data"); // committed: transcriptions, key reads

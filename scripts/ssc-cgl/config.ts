@@ -169,9 +169,9 @@ export type Catalog = Record<string, { chapter: string; subtopics: string[] }[]>
 /** Written by seed-catalog.ts: CDS's names plus catalog-authored.json. */
 export const CATALOG: Catalog = JSON.parse(readFileSync(join(__dirname, "catalog.json"), "utf8"));
 
-export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\SSC\\CGL";
-export const CHSL_SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\SSC\\CHSL";
-export const CPO_SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\SSC\\CPO";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\SSC\\CGL";
+export const CHSL_SOURCE_ROOT = "C:\\Vilas\\PYQVault\\SSC\\CHSL";
+export const CPO_SOURCE_ROOT = "C:\\Vilas\\PYQVault\\SSC\\CPO";
 
 /**
  * One exam DAY = one PDF holding every shift of that day, as hosted by AglaSem: the

@@ -9,7 +9,7 @@ question's area is its page from its margin number down to the next one.
 The crop is the union of the visible drawings and images in that area,
 padded slightly. Where the options are pictures (option text "Pattern A",
 "Option A", ...), the A-E letters are included so the options can be told
-apart. Output: C:\\Vilas\\LWS_Pune\\IMAT\\figures\\<year>_q<n>.png.
+apart. Output: C:\\Vilas\\PYQVault\\IMAT\\figures\\<year>_q<n>.png.
 
 Look at every crop before committing a paper: an area can hold a stray rule
 or miss a label printed as text.
@@ -25,8 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glyphs import decoder_for  # noqa: E402  2021's text layer holds glyph numbers
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE_DIR = r"C:\Vilas\LWS_Pune\IMAT\source"
-FIGURE_DIR = r"C:\Vilas\LWS_Pune\IMAT\figures"
+SOURCE_DIR = r"C:\Vilas\PYQVault\IMAT\source"
+FIGURE_DIR = r"C:\Vilas\PYQVault\IMAT\figures"
 
 
 def inked(c):

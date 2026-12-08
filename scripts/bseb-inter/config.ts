@@ -29,7 +29,7 @@ import { join } from "node:path";
 export { ORG_ID, CREATED_BY } from "../practice/config";
 import { CHAPTERS, EXAM_ID_CBSE_12 } from "../ncert/config";
 
-export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\Bihar_Board_12\\PYQPs";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\Bihar_Board_12\\PYQPs";
 export const OUT = join(__dirname, "out"); // gitignored: rendered pages
 export const DATA = join(__dirname, "data"); // committed: transcriptions + answers
 export const DERIVED = join(__dirname, "derived"); // committed: the blind pass + the ticks as read

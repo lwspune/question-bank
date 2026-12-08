@@ -1099,7 +1099,7 @@ A report-triggered audit (2026-07-24 Decisions entry + [[stem-render-corruption-
 
 **DONE 2026-07-24 (merges `54b6f2c`→`fe82a6f`):** JEE Mains Maths ingestion is COMPLETE — every sitting on disk 2021-2025 (~40 sittings) ingested; **JEE 1,271 → 3,715 q PUBLIC (Maths 3,202)**. Compilations 13-16 finished via blind-solve; all of 2022-2025 done via the new two-lane SAFE/BLIND pipeline (see the 2026-07-24 Decisions entry + [[pyq-key-trust-triage]]). New infra: `dump-maths`, `assemble-safe`, `assemble-blind`, `sol-clean`, `scan-flip`, `paper.skip[]`. Only Physics + Chemistry remain (Maths-only strategy).
 
-~~2021 Maths is now complete (all standard + Maths-only papers, MCQ + Section-B NAT; JEE at 1,271 q PUBLIC). The remaining JEE Maths work is a large, well-scoped program now that the full source is on disk (`C:\Vilas\LWS_Pune\JEE_Mains\PYQs\{2021..2025}`, 69 sittings): **compilations 13-16** (2021, `--compilation`, verify every key) + **2022-2025 Maths** (43 date-named sittings).~~
+~~2021 Maths is now complete (all standard + Maths-only papers, MCQ + Section-B NAT; JEE at 1,271 q PUBLIC). The remaining JEE Maths work is a large, well-scoped program now that the full source is on disk (`C:\Vilas\PYQVault\JEE_Mains\PYQs\{2021..2025}`, 69 sittings): **compilations 13-16** (2021, `--compilation`, verify every key) + **2022-2025 Maths** (43 date-named sittings).~~
 
 **Why:** ~1,300 more Maths questions across 4 exam years is the single biggest bank expansion available, and the NAT-backfill loop + tooling (`extract --numeric`, `commit/attach --numeric-only`, the taxonomy handout, parallel classify+solve agents) is now proven and fast.
 

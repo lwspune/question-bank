@@ -33,7 +33,7 @@ import numpy as np
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont
 
-SOURCE_ROOT = r"C:\Vilas\LWS_Pune\Karnataka_SSLC\PYQPs"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\Karnataka_SSLC\PYQPs"
 FONTS = {"i": r"C:\Windows\Fonts\timesi.ttf", "r": r"C:\Windows\Fonts\times.ttf"}  # the paper's own face, for a label written back
 HERE = os.path.dirname(os.path.abspath(__file__))
 

@@ -10,7 +10,7 @@ Physics (346), Chemistry (347), Biology (348). Exams `UP Board Class 10` /
 
 UPMSP publishes no past papers (only next year's model papers) and **no
 answer key or marking scheme**. The papers are scans of the board's print from
-upboardonline.com, saved under `C:\Vilas\LWS_Pune\UP_Board\PYQPs\` with the
+upboardonline.com, saved under `C:\Vilas\PYQVault\UP_Board\PYQPs\` with the
 site's file names. 82 papers: about seven SERIES per subject a year, and the
 series are different papers on one pattern.
 

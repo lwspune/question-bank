@@ -8,7 +8,7 @@ compilation, not the paper). Everything is written PRIVATE at insert and made
 PUBLIC only after review. **All 2,866 rows went PUBLIC on 2026-10-14** (owner:
 "flip to public all ingested"; 133 pyq + 2,733 practice), via `flip-public.ts`
 per chapter; AFCAT is in `EXAM_REGISTRY` (graduate, not practiceOnly). Source:
-`C:\Vilas\LWS_Pune\AFCAT_CDS\Subject_Content\Maths\Class_Notes\02. Arithmetic_Maths`.
+`C:\Vilas\PYQVault\AFCAT_CDS\Subject_Content\Maths\Class_Notes\02. Arithmetic_Maths`.
 
 ## The three source groups
 
