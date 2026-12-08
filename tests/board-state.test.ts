@@ -12,6 +12,7 @@ import {
   stateChapterDetail,
   stateChapterSeo,
   stateBoardSitemapChapters,
+  borrowsSubject,
   type BoardSubjectChapters,
 } from "@/lib/board/stateBoard";
 import { stateBoardIndexGroups } from "@/lib/board/examIndex";
@@ -25,7 +26,7 @@ import { MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landingMin";
  */
 
 describe("the registry's state boards", () => {
-  it("names the twelve state-board exams and which book each follows", () => {
+  it("names the thirteen state-board exams and which book each follows", () => {
     const map = Object.fromEntries(STATE_BOARD_EXAMS.map((e) => [e.slug, e.stateBoard!.textbook]));
     expect(map).toEqual({
       "up-board-10": "cbse-10",
@@ -37,6 +38,7 @@ describe("the registry's state boards", () => {
       "rajasthan-12": "cbse-12",
       "rajasthan-10": "cbse-10",
       "mp-10": "cbse-10",
+      "karnataka-10": "cbse-10",
       "kerala-12": "cbse-12",
       "tamil-nadu-12": null,
       "telangana-12": null,
@@ -132,9 +134,31 @@ describe("mergeStateBoardHub", () => {
     expect(chem.other.map((c) => c.name)).toEqual(["Electrochemistry", "The Solid State", "Solutions"]);
   });
 
+  // Karnataka SSLC (2026-12-08): Maths and Science from NCERT, Social Science
+  // from Karnataka's own book, so CBSE's 22 Social Science chapters must not
+  // be listed as if Karnataka asked from them.
+  it("leaves out a textbook subject the board teaches from its own book", () => {
+    const hub = mergeStateBoardHub(pyqs, textbook, ["Chemistry"]);
+    const chem = hub.find((s) => s.subjectName === "Chemistry")!;
+    expect(chem.ncert).toEqual([]);
+    expect(chem.other.map((c) => c.name)).toEqual(["Electrochemistry", "The Solid State", "Solutions"]);
+    expect(hub.find((s) => s.subjectName === "Physics")?.ncert.map((c) => c.name)).toEqual(["Electric Charges", "Current Electricity"]);
+  });
+
   it("keeps a textbook subject the board never asked from", () => {
     const hub = mergeStateBoardHub([subject("Chemistry", [ch("chemistry", "Solutions", 2)])], textbook);
     expect(hub.find((s) => s.subjectName === "Physics")?.ncert.map((c) => c.pyqCount)).toEqual([0, 0]);
+  });
+});
+
+describe("borrowsSubject", () => {
+  it("borrows every subject of an NCERT board but those it teaches from its own book", () => {
+    const ka = getExamBySlug("karnataka-10")!;
+    expect(borrowsSubject(ka, "Mathematics")).toBe(true);
+    expect(borrowsSubject(ka, "Science")).toBe(true);
+    expect(borrowsSubject(ka, "Social Science")).toBe(false);
+    expect(borrowsSubject(getExamBySlug("mp-10")!, "Social Science")).toBe(true);
+    expect(borrowsSubject(getExamBySlug("tamil-nadu-12")!, "Physics")).toBe(false);
   });
 });
 
@@ -217,6 +241,9 @@ describe("V's fact for a state board", () => {
     expect(tn).toContain("/board/tamil-nadu-12");
     expect(tn).toContain("own textbooks");
     expect(tn).not.toContain("follows the NCERT books");
+    const ka = buildExamFacts([examFactFromEntry(getExamBySlug("karnataka-10")!, null)])[0];
+    expect(ka).toContain("follows the NCERT books");
+    expect(ka).toContain("Social Science from its own book");
   });
 });
 

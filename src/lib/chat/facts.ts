@@ -47,6 +47,8 @@ export type ChatExamFact = {
   /** A state board on /board (registry `stateBoard`): "ncert" when its chapters
    *  borrow the NCERT textbook, "own" when they carry past questions only. */
   stateBoard?: "ncert" | "own";
+  /** Subjects an NCERT state board teaches from its own book (registry `stateBoard.ownBooks`). */
+  ownBooks?: readonly string[];
   practiceOnly: boolean;
   /** Live: does the exam hold PUBLIC past-year questions? Absent when the count
    *  could not be read, and then nothing is claimed either way. */
@@ -80,6 +82,7 @@ export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> |
     hasMocks: e.hasMocks === true,
     boardExam: e.boardExam === true,
     ...(e.stateBoard ? { stateBoard: e.stateBoard.textbook ? ("ncert" as const) : ("own" as const) } : {}),
+    ...(e.stateBoard?.ownBooks?.length ? { ownBooks: e.stateBoard.ownBooks } : {}),
     practiceOnly: e.practiceOnly === true,
     // null = the count could not be read: claim nothing about past-year papers.
     hasPastYearQuestions: pyqBySlug ? (pyqBySlug.get(e.slug) ?? 0) > 0 : undefined,
@@ -137,7 +140,10 @@ export function buildExamFacts(exams: readonly ChatExamFact[], site: ChatSite = 
       const bits = [TIER_PROSE[e.tier]];
       if (e.boardExam) bits.push("a board exam with a textbook reader at /board");
       if (e.stateBoard === "ncert" && e.slug)
-        bits.push(`follows the NCERT books: each chapter at /board/${e.slug} has the NCERT textbook questions and this board's own past questions`);
+        bits.push(
+          `follows the NCERT books: each chapter at /board/${e.slug} has the NCERT textbook questions and this board's own past questions` +
+            (e.ownBooks?.length ? ` (${e.ownBooks.join(", ")} from its own book: past questions only)` : "")
+        );
       if (e.stateBoard === "own" && e.slug)
         bits.push(`has its own textbooks (not NCERT): its past questions by chapter at /board/${e.slug}`);
       if (e.practiceOnly) {

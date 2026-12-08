@@ -8,7 +8,9 @@
  * CBSE's. Chapters the board asks that the current NCERT book does not have
  * (Bihar still sets the 2023-dropped ones) are listed apart, past questions
  * only. A board with its own books (`textbook: null`, Tamil Nadu, Telangana) has
- * past questions only.
+ * past questions only. A subject in `ownBooks` (Karnataka SSLC's Social
+ * Science) is taught from the board's own book even on an NCERT board, so it
+ * borrows nothing either.
  *
  * WHY BY NAME: the state lanes file questions under the NCERT chapter names
  * (50 of 51-53 chapters on each NCERT board matched on 2026-12-07), and both
@@ -58,13 +60,21 @@ function subjectRank(name: string): number {
   return i < 0 ? SUBJECT_ORDER.length : i;
 }
 
+/** Does this state board borrow the NCERT book for `subjectName`? */
+export function borrowsSubject(entry: Pick<ExamEntry, "stateBoard">, subjectName: string): boolean {
+  const sb = entry.stateBoard;
+  return !!sb?.textbook && !(sb.ownBooks ?? []).includes(subjectName);
+}
+
 /**
  * The state board's hub: its past-question chapters joined to the textbook's
- * chapters by (subject, chapter) slug. `textbook` null = own books.
+ * chapters by (subject, chapter) slug. `textbook` null = own books; a subject
+ * in `ownBooks` takes nothing from the textbook.
  */
 export function mergeStateBoardHub(
   pyqSubjects: readonly BoardSubjectChapters[],
-  textbook: readonly BoardSubjectChapters[] | null
+  textbook: readonly BoardSubjectChapters[] | null,
+  ownBooks: readonly string[] = []
 ): StateHubSubject[] {
   const out = new Map<string, StateHubSubject>();
   const pyqByKey = new Map<string, { count: number; chapterId: string }>();
@@ -74,6 +84,7 @@ export function mergeStateBoardHub(
 
   const textbookKeys = new Set<string>();
   for (const s of textbook ?? []) {
+    if (ownBooks.includes(s.subjectName)) continue;
     const subj = { subjectName: s.subjectName, subjectRoute: s.subjectRoute, ncert: [] as StateHubChapter[], other: [] as StateHubChapter[] };
     out.set(s.subjectRoute, subj);
     for (const c of s.chapters) {

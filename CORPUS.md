@@ -160,6 +160,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The paper prints no sections: Q1-Q5 are objective parts (MCQ, fill in, true/false, match, one word), each a row (`Q1i`, printed "1(i)"); Q6 onward each offer an OR (`Q6OR`, `alternativeTo`). (2) MPBSE prints a new paper code each year, so a paper id is `<year>-<code>-<set>`; 2023 and 2024 codes carry a letter (U618, I0768), and the slug must be lowercased whole. (3) 2023 Physics, Chemistry and Biology print seven MCQs, not six (`mcq` in `PAPERS`). (4) Misprints are kept as printed with a **Note:** opening the solution (2025 Maths Q4(vii), 2025 Biology Q2(ii)).
 
+## Karnataka SSLC (`karnataka-10`, PUBLIC 2026-12-08)
+
+**Source.** KSEAB's SSLC Exam 1 papers, Set A, 2023-2026: Mathematics (81-E), Science (83-E) and Social Science (85-E, the whole paper). 2023 is the board's digital PDF, 2024 photocopy scans, 2025 (karnatakaboard.com) and 2026 (selfstudys.com) flat scans. English medium; the Kannada headings are not stored (owner). Maths and Science file under CBSE 10's chapters; Social Science under Karnataka's own KTBS book (33 chapters, `SOCIAL_CHAPTERS`), and /board borrows no NCERT chapters for it (`stateBoard.ownBooks`). Runbook: `scripts/kseab-sslc/README.md`.
+
+**Outcome.** 543 rows PUBLIC, 12 papers on /question-papers (96 MCQ, 447 written; 2 paper items reuse a row an earlier paper holds), 48 figures. No key for these sets, so every answer is ours; KSEAB's model answers for 2023 Science agree on all 8 MCQs. 2026 Social's pen ticks disagreed on 5 of 8 MCQs, all settled for our answer. No grace. 2024 Maths Q25(OR) is defective as printed (no g(x) fits): PUBLIC with a Note.
+
+**Traps.** (1) Science restarts its sections in each part (A Physics, B Chemistry, C Biology), so its MCQs are Q1-2, Q13-15, Q26-28 and a row's section is its part. (2) The 2026 copies carry each candidate's serial number in large digits across the page, figures included: crop.py `--stamp` whitens it, and two figures it crossed are redrawn (`redraw.py`). (3) A scanned graph sheet can pass 1 MiB, the image bucket's limit, and fail mid-upload: commit.ts now refuses it in the dry run.
+
 ## MP Board Class 10 (`mp-10`, PUBLIC 2026-12-07)
 
 **Source.** MPBSE's High School papers hosted by selfstudys.com, one set per paper, 2023-2026: Mathematics, Science and Social Science (the whole paper, under CBSE 10's single Social Science subject, plus an MP chapter, Madhya Pradesh in the Freedom Struggle). 2024 are photos of the booklet, the rest flat scans. Each question prints Hindi and English; English only (owner). Runbook: `scripts/mpbse-10/README.md`.

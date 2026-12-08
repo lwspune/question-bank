@@ -35,7 +35,7 @@ import { HOT_BOARD_CHAPTERS } from "@/lib/seo/prerenderHotPaths";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { loadBoardPyqMarks, type BoardMarks } from "@/lib/board/pyqMarks";
-import { boardShortName, stateChapterSeo } from "@/lib/board/stateBoard";
+import { boardShortName, borrowsSubject, stateChapterSeo } from "@/lib/board/stateBoard";
 import type { ExamEntry } from "@/lib/exam/examContext";
 
 type Params = { examSlug: string; subjectRoute: string; chapterSlug: string };
@@ -107,11 +107,16 @@ type Loaded = {
  */
 async function loadStateChapter(exam: ExamEntry, params: Params): Promise<Loaded | null> {
   const client = createSupabaseAnonClient();
-  const book = exam.stateBoard?.textbook ? getExamBySlug(exam.stateBoard.textbook) : null;
-  const [own, borrowed] = await Promise.all([
+  const textbook = exam.stateBoard?.textbook ? getExamBySlug(exam.stateBoard.textbook) : null;
+  const [own, found] = await Promise.all([
     resolveBoardChapter(client, exam.examName, params.subjectRoute, params.chapterSlug),
-    book ? resolveBoardChapter(client, book.examName, params.subjectRoute, params.chapterSlug) : Promise.resolve(null),
+    textbook ? resolveBoardChapter(client, textbook.examName, params.subjectRoute, params.chapterSlug) : Promise.resolve(null),
   ]);
+  // A subject the board teaches from its own book (Karnataka SSLC's Social
+  // Science) borrows nothing, even where a chapter name matches NCERT's.
+  const subjectName = own?.subjectName ?? found?.subjectName ?? "";
+  const book = textbook && borrowsSubject(exam, subjectName) ? textbook : null;
+  const borrowed = book ? found : null;
   const names = borrowed ?? own;
   if (!names) return null;
 
