@@ -13,9 +13,10 @@ const ENGLISH: Chapter[] = [
   { name: "Reading Comprehension", subtopics: ["Factual Passages","Narrative Passages","Literary Passages"] },
   { name: "Vocabulary", subtopics: ["Synonyms","Antonyms","One-Word Substitution","Spelling","Choosing the Right Word"] },
   { name: "Idioms and Phrasal Verbs", subtopics: ["Idioms and Phrases","Phrasal Verbs"] },
-  { name: "Grammar and Usage", subtopics: ["Prepositions","Conjunctions","Word Forms","Sentence Correction","Active and Passive Voice","Direct and Indirect Speech"] },
+  { name: "Grammar and Usage", subtopics: ["Prepositions","Conjunctions","Word Forms","Sentence Correction","Active and Passive Voice","Direct and Indirect Speech","Modals","Articles and Determiners","Question Tags","Transformation of Sentences"] },
   { name: "Sentence Rearrangement", subtopics: ["Rearranging Parts of a Sentence","Rearranging Sentences"] },
   { name: "Figures of Speech", subtopics: ["Identifying Figures of Speech"] },
+  { name: "Writing Skills", subtopics: ["Formal Letters"] },
 ];
 
 const GENERAL_TEST: Chapter[] = [
