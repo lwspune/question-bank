@@ -96,22 +96,28 @@ function client(): SupabaseClient {
  * Page the whole PUBLIC set. A bare `.select()` stops at PostgREST's 1000-row
  * cap without erroring, and this probe derives its counts from the row payload
  * itself — the exact shape that has produced wrong answers here five times.
+ *
+ * Pages by id ("after the last id seen"), never by OFFSET: an offset page
+ * re-reads every row before it, so a run of ~150 pages read ~640 MB a page and
+ * was the database's biggest reader in the 2026-12-07 db:health window.
  */
 async function fetchAll(sb: SupabaseClient): Promise<Row[]> {
   const PAGE = 1000;
   const out: Row[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await sb
+  let after: string | null = null;
+  for (;;) {
+    let q = sb
       .from("questions")
       .select("id, pyq_note, question_kind, exam:exams!exam_id(name)")
       .eq("visibility", "PUBLIC")
-      .not("pyq_note", "is", null)
-      .order("id")
-      .range(from, from + PAGE - 1);
+      .not("pyq_note", "is", null);
+    if (after) q = q.gt("id", after);
+    const { data, error } = await q.order("id").limit(PAGE);
     if (error) throw new Error(`audit:provenance read: ${error.message}`);
     const rows = (data ?? []) as Row[];
     out.push(...rows);
     if (rows.length < PAGE) return out;
+    after = rows[rows.length - 1].id;
   }
 }
 
