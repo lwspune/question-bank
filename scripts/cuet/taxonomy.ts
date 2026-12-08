@@ -18,6 +18,12 @@ const ENGLISH: Chapter[] = [
   { name: "Figures of Speech", subtopics: ["Identifying Figures of Speech"] },
 ];
 
+const GENERAL_TEST: Chapter[] = [
+  { name: "Numerical Ability", subtopics: ["Ratio and Proportion","Percentages","Profit and Loss","Simple and Compound Interest","Averages","Time and Work","Time, Speed and Distance","Number System","Mensuration","Algebra","Probability and Counting","Trigonometry and Heights","Coordinate Geometry","Sequences and Series","Data Interpretation"] },
+  { name: "Logical and Analytical Reasoning", subtopics: ["Number and Letter Series","Coding-Decoding","Blood Relations","Directions","Seating Arrangement","Syllogism","Analogy","Odd One Out","Statements and Conclusions","Calendar and Clock","Ranking and Order","Venn Diagrams","Puzzles","Non-Verbal Reasoning"] },
+  { name: "General Knowledge and Current Affairs", subtopics: ["History","Geography","Polity","Economy","Science","Art and Culture","Current Affairs","Sports","Awards and Books","Science and Technology"] },
+];
+
 const PHYSICS: Chapter[] = [
   { name: "Electric Charges and Fields", subtopics: ["Electric Charge and its Basic Properties", "Coulomb's Law and Forces Between Multiple Charges", "Electric Field and Field Lines", "Electric Dipole and Dipole in a Uniform Field", "Electric Flux and Gauss's Law", "Applications of Gauss's Law"] },
   { name: "Electrostatic Potential and Capacitance", subtopics: ["Electrostatic Potential due to Charges and Dipoles", "Equipotential Surfaces", "Potential Energy of a System of Charges", "Electrostatics of Conductors and Dielectrics", "Capacitors, Capacitance and their Combinations", "Energy Stored in a Capacitor"] },
@@ -84,6 +90,7 @@ export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   physics: PHYSICS,
   chemistry: CHEMISTRY,
   english: ENGLISH,
+  "general-test": GENERAL_TEST,
   biology: BIOLOGY,
   mathematics: MATHEMATICS,
 };
