@@ -55,7 +55,7 @@ export type Paper = { id: string; year: Year; subject: SubjectSlug };
  * Q51-55 Computerized Accounting Systems (a candidate answers 45 + 5). 2023
  * General Test: 60 questions, of which a candidate answers any 50.
  */
-const PAPER_ROWS: Record<string, number> = { "2026-accountancy": 55, "2023-general-test": 60 };
+const PAPER_ROWS: Record<string, number> = { "2026-accountancy": 55, "2023-general-test": 60, "2024-general-test": 60 };
 export const rowsIn = (p: Paper): number => PAPER_ROWS[p.id] ?? 50;
 
 /**

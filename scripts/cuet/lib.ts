@@ -215,7 +215,8 @@ export function answerFor(key: CuetKey, row: { qid: string; optionIds?: readonly
 export type Sitting = { date: string; shift: number; subject: string };
 
 const SHIFT_WORD: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4 };
-const EXAM_DATE = /Exam Date\s*:?\s*(\d{2})[.-](\d{2})[.-](\d{4})\s*(?:\(\s*([A-Za-z]+)\s*\)|Shift\s*:\s*(\d))/g;
+// The 2024 online key prints no shift on its date line: that sitting is the date alone (shift 0).
+const EXAM_DATE = /Exam Date\s*:?\s*(\d{2})[.-](\d{2})[.-](\d{4})(?:\s*(?:\(\s*([A-Za-z]+)\s*\)|Shift\s*:\s*(\d)))?/g;
 const SUBJECT = /Subject\s*:\s*(.+?)(?=\s{2,}|$)/g;
 
 /**
@@ -254,8 +255,8 @@ export function sittingOf(text: string, qid: string): Sitting | undefined {
       for (const s of lines[j].matchAll(SUBJECT)) subjects.push(s);
     }
     const sub = dates.length > 1 ? pick(subjects.sort((a, b) => (a.index ?? 0) - (b.index ?? 0))) : subjects.pop();
-    const shift = d[5] ? Number(d[5]) : SHIFT_WORD[(d[4] ?? "").toLowerCase()];
-    if (!shift || !sub) continue;
+    const shift = d[5] ? Number(d[5]) : d[4] ? SHIFT_WORD[d[4].toLowerCase()] : 0;
+    if (shift === undefined || !sub) continue;
     return { date: `${d[3]}-${d[2]}-${d[1]}`, shift, subject: sub[1].trim() };
   }
   return undefined;
@@ -297,7 +298,7 @@ const sameBag = (a: string[], b: string[]) => a.length === b.length && a.every((
  * (present where the paper prints it, real Devanagari, four options, the same
  * numbers as the English unless a printNote says why not).
  */
-export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Chapter[]; hindi: boolean; count: number; omr?: boolean }): string[] {
+export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Chapter[]; hindi: boolean; count: number; omr?: boolean; keyByNumber?: boolean }): string[] {
   const out: string[] = [];
   if (paper.rows.length !== opts.count) out.push(`${paper.paper}: ${paper.rows.length} rows, expected ${opts.count}`);
   let prev: CuetRow | undefined;
@@ -311,8 +312,9 @@ export function cuetPaperIssues(paper: CuetPaper, opts: { taxonomy: readonly Cha
       if (r.qid !== r.ref) out.push(`${at}: booklet question number ${r.qid} is not its position ${r.ref}`);
     } else {
       if (!/^\d{9,13}$/.test(r.qid ?? "")) out.push(`${at}: no NTA question id`);
+      // A key that answers by option NUMBER (2024, 2025) needs no option ids, and the 2024 master papers print none.
       const ids = (r.optionIds ?? []).map((x) => (/^\d+$/.test(x) ? BigInt(x) : -1n));
-      if (ids.length !== 4 || ids.some((x, k) => x < 0n || x !== ids[0] + BigInt(k))) out.push(`${at}: option ids are not four consecutive numbers`);
+      if ((!(opts.keyByNumber && ids.length === 0) && ids.length !== 4) || ids.some((x, k) => x < 0n || x !== ids[0] + BigInt(k))) out.push(`${at}: option ids are not four consecutive numbers`);
     }
     if (!opts.omr && prev && /^\d+$/.test(prev.qid) && /^\d+$/.test(r.qid ?? "") && BigInt(r.qid) <= BigInt(prev.qid)) {
       out.push(`${at}: question id ${r.qid} does not follow Q${prev.ref}'s ${prev.qid}`);

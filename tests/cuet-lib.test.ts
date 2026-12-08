@@ -226,6 +226,19 @@ describe("sittingOf: the key section a question id sits under", () => {
     expect(sittingOf(K23, "6323865376")).toEqual({ date: "2023-05-21", shift: 1, subject: "General Test (501)" });
     expect(sittingOf(K23, "6323865430")).toEqual({ date: "2023-05-21", shift: 2, subject: "Physics (322)" });
   });
+  it("2024 online key: the date line prints no shift, so the sitting is the date alone (shift 0)", () => {
+    const K24 = [
+      "\fExam Date : 19.07.2024          NATIONAL TESTING AGENCY                Subject :501 - General Test",
+      "                                                                                  Page 135",
+      "   Question Id. Key                CUET (UG) 2024 : Final Answer Keys",
+      "             ENGLISH",
+      "                          Question Id. Key",
+      "4641992290 3                        ENGLISH",
+      "4641992292 2            4641992335 4",
+    ].join("\n");
+    expect(sittingOf(K24, "4641992290")).toEqual({ date: "2024-07-19", shift: 0, subject: "501 - General Test" });
+    expect(sittingOf(K24, "4641992335")).toEqual({ date: "2024-07-19", shift: 0, subject: "501 - General Test" });
+  });
   it("an id the key does not hold: undefined; an option id is not a question id", () => {
     expect(sittingOf(K26, "999999999999")).toBeUndefined();
     expect(sittingOf(K26, "2268953070049")).toBeUndefined();
@@ -400,6 +413,24 @@ describe("cuetPaperIssues: an OMR paper has no NTA ids", () => {
   it("its question id is the booklet question number, in order, and it needs no option ids", () => {
     expect(cuetPaperIssues(paper([row(1), row(2)]), opts)).toEqual([]);
     expect(cuetPaperIssues(paper([row(1), row(2, { qid: "3" })]), opts).join("\n")).toMatch(/Q2: booklet question number 3/);
+  });
+});
+
+describe("cuetPaperIssues: a computer-based paper keyed by option NUMBER may print no option ids", () => {
+  const TAX = [{ name: "Numerical Ability", subtopics: ["Averages"] }];
+  const row = (n: number, extra: Record<string, unknown> = {}) => ({
+    ref: String(n), qid: String(4641992289 + n), optionIds: [], chapter: "Numerical Ability", subtopic: "Averages",
+    text: `Average ${n}`, options: ["1", "2", "3", "4"], ...extra,
+  });
+  const paper = (rows: unknown[]): CuetPaper => ({ paper: "2024-general-test", rows: rows as CuetPaper["rows"] });
+  const base = { taxonomy: TAX, hindi: false, count: 2 };
+  it("accepts empty option ids when the key answers by option number, and still checks the question ids", () => {
+    expect(cuetPaperIssues(paper([row(1), row(2)]), { ...base, keyByNumber: true })).toEqual([]);
+    expect(cuetPaperIssues(paper([row(1), row(2, { qid: "x" })]), { ...base, keyByNumber: true }).join("\n")).toMatch(/Q2: no NTA question id/);
+  });
+  it("still refuses option ids that are printed but broken, and empty ids when the key needs them", () => {
+    expect(cuetPaperIssues(paper([row(1), row(2, { optionIds: ["5", "7", "8", "9"] })]), { ...base, keyByNumber: true }).join("\n")).toMatch(/Q2: option ids are not four consecutive/);
+    expect(cuetPaperIssues(paper([row(1), row(2)]), base).join("\n")).toMatch(/Q1: option ids are not four consecutive/);
   });
 });
 

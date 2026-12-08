@@ -40,6 +40,7 @@ export const CUET_MOCK_PAPERS: readonly string[] = [
   "2024-mathematics",
   "2024-biology",
   "2024-english",
+  "2024-general-test",
   "2023-physics",
   "2023-chemistry",
   "2023-mathematics",
@@ -77,7 +78,7 @@ export function deriveCuetSittings(papers: readonly string[]): CuetSitting[] {
  */
 export function cuetPrepare(paper: string): ((rows: PaperQuestionRow[]) => PaperQuestionRow[]) | undefined {
   if (paper === "2026-accountancy") return (rows) => rows.filter((r) => (r.sourceRow ?? 0) <= 50);
-  if (paper === "2023-general-test") return (rows) => rows.filter((r) => (r.sourceRow ?? 0) <= 50);
+  if (paper === "2023-general-test" || paper === "2024-general-test") return (rows) => rows.filter((r) => (r.sourceRow ?? 0) <= 50);
   return undefined;
 }
 

@@ -48,8 +48,8 @@ async function main() {
   const paper = loadPaper(p);
   if (!paper) throw new Error(`${id}: no transcription`);
   const hindi = hasHindi(p);
-  const { key, sitting: sittingFor, omr } = paperKey(p);
-  const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: rowsIn(p), omr });
+  const { key, sitting: sittingFor, omr, keyByNumber } = paperKey(p);
+  const issues = cuetPaperIssues(paper, { taxonomy: taxonomyFor(p.subject), hindi, count: rowsIn(p), omr, keyByNumber });
   const ks = keySectionFor(key, paper.rows);
   issues.push(...ks.issues);
   const sittings = [...new Set(paper.rows.map((r) => JSON.stringify(sittingFor(r.qid) ?? null)))];

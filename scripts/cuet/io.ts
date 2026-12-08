@@ -20,14 +20,15 @@ export function loadKey(year: Year): { key: CuetKey; text: string } {
  * question id; a 2024 OMR booklet (omrOf) reads the offline key table by booklet
  * question number, and its sitting is the booklet's page: date, no shift (0).
  */
-export function paperKey(p: Paper): { key: CuetKey; sitting: (qid: string) => Sitting | undefined; omr: boolean } {
+/** keyByNumber: the key answers by option NUMBER (2024, 2025), so a paper may print no option ids. */
+export function paperKey(p: Paper): { key: CuetKey; sitting: (qid: string) => Sitting | undefined; omr: boolean; keyByNumber: boolean } {
   const omr = omrOf(p);
   if (!omr) {
     const { key, text } = loadKey(p.year);
-    return { key, sitting: (qid) => sittingOf(text, qid), omr: false };
+    return { key, sitting: (qid) => sittingOf(text, qid), omr: false, keyByNumber: KEYS[p.year].layout.answers === "option-number" };
   }
   const o = parseOmrKey(readFileSync(join(SOURCE_ROOT, "keys", OMR_KEY_2024), "utf8"), omr);
-  return { key: o.key, sitting: () => ({ date: o.date, shift: 0, subject: o.subject }), omr: true };
+  return { key: o.key, sitting: () => ({ date: o.date, shift: 0, subject: o.subject }), omr: true, keyByNumber: false };
 }
 
 export const paperFile = (p: Paper, part: "questions" | "derived" | "adjudication") => join(dataDir(), `${p.id}.${part}.json`);
