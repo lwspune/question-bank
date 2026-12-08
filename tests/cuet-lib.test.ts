@@ -196,6 +196,14 @@ describe("sittingOf: the key section a question id sits under", () => {
   it("2025: dotted date, '(First )'", () => {
     expect(sittingOf(K25, "226895668122")).toEqual({ date: "2025-05-13", shift: 1, subject: "101 - English" });
   });
+  it("2025: a right-column id the layout printed far left of its header still counts", () => {
+    const shifted = [
+      "Exam Date: 13.05.2025 (Second)                                      Subject :322 - Physics",
+      "Question Id.  Key                                Question Id.  Key",
+      "226895671222 4                  226895671268 3",
+    ].join("\n");
+    expect(sittingOf(shifted, "226895671268")).toEqual({ date: "2025-05-13", shift: 2, subject: "322 - Physics" });
+  });
   it("2023: the header of the id's own column", () => {
     expect(sittingOf(K23, "6323865326")).toEqual({ date: "2023-05-21", shift: 1, subject: "English (101)" });
     expect(sittingOf(K23, "6323865376")).toEqual({ date: "2023-05-21", shift: 1, subject: "General Test (501)" });

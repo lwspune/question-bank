@@ -79,7 +79,7 @@ async function main() {
       issues.push(`${id} Q${r.ref}: figure not cropped (python scripts/cuet/crop.py ${id})`);
       continue;
     }
-    const wm = figureWatermarkIssue(`${id} Q${r.ref}`, await checkFigureFile(path), undefined);
+    const wm = figureWatermarkIssue(`${id} Q${r.ref}`, await checkFigureFile(path), paper.rows.find((x) => x.ref === r.ref)?.figure?.watermark);
     if (wm) issues.push(wm);
   }
 

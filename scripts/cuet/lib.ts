@@ -231,7 +231,11 @@ export function sittingOf(text: string, qid: string): Sitting | undefined {
       if (dateLine < 0 && /Exam Date/.test(lines[j])) dateLine = j;
     }
     if (header < 0 || dateLine < 0) continue;
-    if (!near(at, [...lines[header].matchAll(/Question I[dD]/g)].map((x) => x.index ?? 0))) continue;
+    // An id followed by a 1-2 digit key (or "Drop") is a question id in an
+    // option-NUMBER key (2024-2025), wherever the layout placed its column: an option
+    // id is never followed by one.
+    const numberKeyed = /^\s+(?:\d{1,2}(?:,\d{1,2})*|Drop)(?:\s|$)/.test(lines[i].slice(at + qid.length));
+    if (!numberKeyed && !near(at, [...lines[header].matchAll(/Question I[dD]/g)].map((x) => x.index ?? 0))) continue;
     const dates = [...lines[dateLine].matchAll(EXAM_DATE)];
     if (!dates.length) continue;
     const pick = <T extends RegExpMatchArray>(list: T[]) =>
@@ -265,7 +269,7 @@ export type CuetRow = {
   context?: string;
   text: string;
   options: string[];
-  figure?: { file: string; page: string; region: [number, number, number, number]; note?: string };
+  figure?: { file: string; page: string; region: [number, number, number, number]; note?: string; watermark?: "none" };
   hi?: CuetHindi;
   /** Where the two printed languages differ: shown to students as a notice. Waives the number check. */
   printNote?: string;
