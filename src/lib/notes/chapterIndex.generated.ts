@@ -16606,5 +16606,516 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 20
     }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "rms9-me-plane",
+      "rms9-me-solids"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "rms9-dh-data"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "chipLabel": "Understanding Quadrilaterals and Polygons notes",
+    "slugs": [
+      "rms9-qp-shapes"
+    ],
+    "chapterName": "Understanding Quadrilaterals and Polygons",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "rms9-ci-circle"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "chipLabel": "Squares and Square Roots notes",
+    "slugs": [
+      "rms9-sq-squares"
+    ],
+    "chapterName": "Squares and Square Roots",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "chipLabel": "Profit, Loss and Discount notes",
+    "slugs": [
+      "rms9-pl-profit"
+    ],
+    "chapterName": "Profit, Loss and Discount",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "chipLabel": "Algebraic Expressions and Identities notes",
+    "slugs": [
+      "rms9-ae-expressions"
+    ],
+    "chapterName": "Algebraic Expressions and Identities",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rms9-tr-triangle"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "chipLabel": "Unitary Method and Direct and Inverse Proportion notes",
+    "slugs": [
+      "rms9-um-proportion"
+    ],
+    "chapterName": "Unitary Method and Direct and Inverse Proportion",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "rms9-ns-numbers"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "chipLabel": "Factorisation notes",
+    "slugs": [
+      "rms9-fa-factors"
+    ],
+    "chapterName": "Factorisation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "chipLabel": "Rational Numbers notes",
+    "slugs": [
+      "rms9-rn-rational"
+    ],
+    "chapterName": "Rational Numbers",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "chipLabel": "Introduction to Graphs notes",
+    "slugs": [
+      "rms9-ig-graphs"
+    ],
+    "chapterName": "Introduction to Graphs",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "rms9-pr-chance"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "chipLabel": "Materials: Metals and Non-Metals notes",
+    "slugs": [
+      "rms9-mn-metals"
+    ],
+    "chapterName": "Materials: Metals and Non-Metals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "chipLabel": "Microorganisms notes",
+    "slugs": [
+      "rms9-mi-microbes"
+    ],
+    "chapterName": "Microorganisms",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "chipLabel": "Reaching the Age of Adolescence notes",
+    "slugs": [
+      "rms9-ad-puberty"
+    ],
+    "chapterName": "Reaching the Age of Adolescence",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "chipLabel": "Cell: Structure and Functions notes",
+    "slugs": [
+      "rms9-ce-cell"
+    ],
+    "chapterName": "Cell: Structure and Functions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "chipLabel": "Crop Production and Management notes",
+    "slugs": [
+      "rms9-cp-farming"
+    ],
+    "chapterName": "Crop Production and Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "light",
+    "chipLabel": "Light notes",
+    "slugs": [
+      "rms9-li-light"
+    ],
+    "chapterName": "Light",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "sound",
+    "chipLabel": "Sound notes",
+    "slugs": [
+      "rms9-so-sound"
+    ],
+    "chapterName": "Sound",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "chipLabel": "Force and Pressure notes",
+    "slugs": [
+      "rms9-fp-force"
+    ],
+    "chapterName": "Force and Pressure",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "chipLabel": "Conservation of Plants and Animals notes",
+    "slugs": [
+      "rms9-co-wildlife"
+    ],
+    "chapterName": "Conservation of Plants and Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "chipLabel": "Reproduction in Animals notes",
+    "slugs": [
+      "rms9-ra-reproduction"
+    ],
+    "chapterName": "Reproduction in Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "chipLabel": "Coal and Petroleum notes",
+    "slugs": [
+      "rms9-pe-fuels"
+    ],
+    "chapterName": "Coal and Petroleum",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "chipLabel": "Combustion and Flame notes",
+    "slugs": [
+      "rms9-cf-combustion"
+    ],
+    "chapterName": "Combustion and Flame",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "chipLabel": "Electricity and Magnetism notes",
+    "slugs": [
+      "rms9-em-current"
+    ],
+    "chapterName": "Electricity and Magnetism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "motion-and-measurement",
+    "chipLabel": "Motion and Measurement notes",
+    "slugs": [
+      "rms9-mm-motion"
+    ],
+    "chapterName": "Motion and Measurement",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "synthetic-fibres-and-plastics",
+    "chipLabel": "Synthetic Fibres and Plastics notes",
+    "slugs": [
+      "rms9-sy-plastics"
+    ],
+    "chapterName": "Synthetic Fibres and Plastics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectName": "Science",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "chipLabel": "Nutrition, Respiration and the Human Body notes",
+    "slugs": [
+      "rms9-nu-body"
+    ],
+    "chapterName": "Nutrition, Respiration and the Human Body",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 4
+    }
   }
 ];

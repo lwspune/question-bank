@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 781
+ * Entries: 794
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -563,6 +563,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/neet-zoology/neural-control": "2026-11-20T02:14:13+05:30",
   "/notes/neet-zoology/reproductive-health": "2026-11-20T09:20:23+05:30",
   "/notes/neet-zoology/structural-organisation": "2026-11-20T09:20:23+05:30",
+  "/notes/rms-cet-6-english/grammar": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-english/reading-comprehension": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-english/sentence-arrangement": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-english/sentence-correction": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-english/vocabulary": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/current-affairs": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/environment": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/general-awareness": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/geography": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/history-and-culture": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/polity-and-society": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/science": "2026-12-08T08:38:43+05:30",
+  "/notes/rms-cet-6-gk/the-earth-and-space": "2026-12-08T08:38:43+05:30",
   "/notes/rms-cet-6-intelligence/alphabet-test": "2026-12-08T08:25:45+05:30",
   "/notes/rms-cet-6-intelligence/analogy": "2026-12-08T08:25:45+05:30",
   "/notes/rms-cet-6-intelligence/blood-relations": "2026-12-08T08:25:45+05:30",

@@ -5764,5 +5764,215 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RMS Class 6 English",
     "chapterSlug": "grammar",
     "subtopicCount": 5
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-maths",
+    "subjectDisplay": "RMS Class 9 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "light",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "sound",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "motion-and-measurement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "synthetic-fibres-and-plastics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 9",
+    "subjectRoute": "rms-cet-9-science",
+    "subjectDisplay": "RMS Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "subtopicCount": 1
   }
 ];

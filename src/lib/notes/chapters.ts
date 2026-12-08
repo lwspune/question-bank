@@ -3901,6 +3901,156 @@ import {
   RMS6_GRAMMAR_NOTES,
   RMS6_GRAMMAR_SLUGS,
 } from "@/app/notes/rms-cet-6-english/grammar/_data";
+import {
+  RMS9_MENSURATION_CHAPTER,
+  RMS9_MENSURATION_NOTES,
+  RMS9_MENSURATION_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/mensuration/_data";
+import {
+  RMS9_DATA_CHAPTER,
+  RMS9_DATA_NOTES,
+  RMS9_DATA_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/data-handling/_data";
+import {
+  RMS9_QUADS_CHAPTER,
+  RMS9_QUADS_NOTES,
+  RMS9_QUADS_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/understanding-quadrilaterals-and-polygons/_data";
+import {
+  RMS9_CIRCLES_CHAPTER,
+  RMS9_CIRCLES_NOTES,
+  RMS9_CIRCLES_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/circles/_data";
+import {
+  RMS9_SQUARES_CHAPTER,
+  RMS9_SQUARES_NOTES,
+  RMS9_SQUARES_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/squares-and-square-roots/_data";
+import {
+  RMS9_PROFIT_CHAPTER,
+  RMS9_PROFIT_NOTES,
+  RMS9_PROFIT_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/profit-loss-and-discount/_data";
+import {
+  RMS9_ALGEBRA_CHAPTER,
+  RMS9_ALGEBRA_NOTES,
+  RMS9_ALGEBRA_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/algebraic-expressions-and-identities/_data";
+import {
+  RMS9_TRIANGLES_CHAPTER,
+  RMS9_TRIANGLES_NOTES,
+  RMS9_TRIANGLES_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/triangles/_data";
+import {
+  RMS9_PROPORTION_CHAPTER,
+  RMS9_PROPORTION_NOTES,
+  RMS9_PROPORTION_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/unitary-method-and-direct-and-inverse-proportion/_data";
+import {
+  RMS9_NUMBERS_CHAPTER,
+  RMS9_NUMBERS_NOTES,
+  RMS9_NUMBERS_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/number-system/_data";
+import {
+  RMS9_FACTORS_CHAPTER,
+  RMS9_FACTORS_NOTES,
+  RMS9_FACTORS_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/factorisation/_data";
+import {
+  RMS9_RATIONAL_CHAPTER,
+  RMS9_RATIONAL_NOTES,
+  RMS9_RATIONAL_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/rational-numbers/_data";
+import {
+  RMS9_GRAPHS_CHAPTER,
+  RMS9_GRAPHS_NOTES,
+  RMS9_GRAPHS_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/introduction-to-graphs/_data";
+import {
+  RMS9_PROBABILITY_CHAPTER,
+  RMS9_PROBABILITY_NOTES,
+  RMS9_PROBABILITY_SLUGS,
+} from "@/app/notes/rms-cet-9-maths/probability/_data";
+import {
+  RMS9_METALS_CHAPTER,
+  RMS9_METALS_NOTES,
+  RMS9_METALS_SLUGS,
+} from "@/app/notes/rms-cet-9-science/materials-metals-and-non-metals/_data";
+import {
+  RMS9_MICROBES_CHAPTER,
+  RMS9_MICROBES_NOTES,
+  RMS9_MICROBES_SLUGS,
+} from "@/app/notes/rms-cet-9-science/microorganisms/_data";
+import {
+  RMS9_ADOLESCENCE_CHAPTER,
+  RMS9_ADOLESCENCE_NOTES,
+  RMS9_ADOLESCENCE_SLUGS,
+} from "@/app/notes/rms-cet-9-science/reaching-the-age-of-adolescence/_data";
+import {
+  RMS9_CELL_CHAPTER,
+  RMS9_CELL_NOTES,
+  RMS9_CELL_SLUGS,
+} from "@/app/notes/rms-cet-9-science/cell-structure-and-functions/_data";
+import {
+  RMS9_CROPS_CHAPTER,
+  RMS9_CROPS_NOTES,
+  RMS9_CROPS_SLUGS,
+} from "@/app/notes/rms-cet-9-science/crop-production-and-management/_data";
+import {
+  RMS9_LIGHT_CHAPTER,
+  RMS9_LIGHT_NOTES,
+  RMS9_LIGHT_SLUGS,
+} from "@/app/notes/rms-cet-9-science/light/_data";
+import {
+  RMS9_SOUND_CHAPTER,
+  RMS9_SOUND_NOTES,
+  RMS9_SOUND_SLUGS,
+} from "@/app/notes/rms-cet-9-science/sound/_data";
+import {
+  RMS9_FORCE_CHAPTER,
+  RMS9_FORCE_NOTES,
+  RMS9_FORCE_SLUGS,
+} from "@/app/notes/rms-cet-9-science/force-and-pressure/_data";
+import {
+  RMS9_CONSERVATION_CHAPTER,
+  RMS9_CONSERVATION_NOTES,
+  RMS9_CONSERVATION_SLUGS,
+} from "@/app/notes/rms-cet-9-science/conservation-of-plants-and-animals/_data";
+import {
+  RMS9_REPRODUCTION_CHAPTER,
+  RMS9_REPRODUCTION_NOTES,
+  RMS9_REPRODUCTION_SLUGS,
+} from "@/app/notes/rms-cet-9-science/reproduction-in-animals/_data";
+import {
+  RMS9_COAL_CHAPTER,
+  RMS9_COAL_NOTES,
+  RMS9_COAL_SLUGS,
+} from "@/app/notes/rms-cet-9-science/coal-and-petroleum/_data";
+import {
+  RMS9_COMBUSTION_CHAPTER,
+  RMS9_COMBUSTION_NOTES,
+  RMS9_COMBUSTION_SLUGS,
+} from "@/app/notes/rms-cet-9-science/combustion-and-flame/_data";
+import {
+  RMS9_ELECTRICITY_CHAPTER,
+  RMS9_ELECTRICITY_NOTES,
+  RMS9_ELECTRICITY_SLUGS,
+} from "@/app/notes/rms-cet-9-science/electricity-and-magnetism/_data";
+import {
+  RMS9_MOTION_CHAPTER,
+  RMS9_MOTION_NOTES,
+  RMS9_MOTION_SLUGS,
+} from "@/app/notes/rms-cet-9-science/motion-and-measurement/_data";
+import {
+  RMS9_PLASTICS_CHAPTER,
+  RMS9_PLASTICS_NOTES,
+  RMS9_PLASTICS_SLUGS,
+} from "@/app/notes/rms-cet-9-science/synthetic-fibres-and-plastics/_data";
+import {
+  RMS9_NUTRITION_CHAPTER,
+  RMS9_NUTRITION_NOTES,
+  RMS9_NUTRITION_SLUGS,
+} from "@/app/notes/rms-cet-9-science/nutrition-respiration-and-the-human-body/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -12534,6 +12684,336 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS6_GRAMMAR_CHAPTER,
     notes: RMS6_GRAMMAR_NOTES,
     slugs: RMS6_GRAMMAR_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "mensuration",
+    chipLabel: "Mensuration notes",
+    chapter: RMS9_MENSURATION_CHAPTER,
+    notes: RMS9_MENSURATION_NOTES,
+    slugs: RMS9_MENSURATION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "data-handling",
+    chipLabel: "Data Handling notes",
+    chapter: RMS9_DATA_CHAPTER,
+    notes: RMS9_DATA_NOTES,
+    slugs: RMS9_DATA_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "understanding-quadrilaterals-and-polygons",
+    chipLabel: "Understanding Quadrilaterals and Polygons notes",
+    chapter: RMS9_QUADS_CHAPTER,
+    notes: RMS9_QUADS_NOTES,
+    slugs: RMS9_QUADS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "circles",
+    chipLabel: "Circles notes",
+    chapter: RMS9_CIRCLES_CHAPTER,
+    notes: RMS9_CIRCLES_NOTES,
+    slugs: RMS9_CIRCLES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "squares-and-square-roots",
+    chipLabel: "Squares and Square Roots notes",
+    chapter: RMS9_SQUARES_CHAPTER,
+    notes: RMS9_SQUARES_NOTES,
+    slugs: RMS9_SQUARES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "profit-loss-and-discount",
+    chipLabel: "Profit, Loss and Discount notes",
+    chapter: RMS9_PROFIT_CHAPTER,
+    notes: RMS9_PROFIT_NOTES,
+    slugs: RMS9_PROFIT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "algebraic-expressions-and-identities",
+    chipLabel: "Algebraic Expressions and Identities notes",
+    chapter: RMS9_ALGEBRA_CHAPTER,
+    notes: RMS9_ALGEBRA_NOTES,
+    slugs: RMS9_ALGEBRA_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "triangles",
+    chipLabel: "Triangles notes",
+    chapter: RMS9_TRIANGLES_CHAPTER,
+    notes: RMS9_TRIANGLES_NOTES,
+    slugs: RMS9_TRIANGLES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "unitary-method-and-direct-and-inverse-proportion",
+    chipLabel: "Unitary Method and Direct and Inverse Proportion notes",
+    chapter: RMS9_PROPORTION_CHAPTER,
+    notes: RMS9_PROPORTION_NOTES,
+    slugs: RMS9_PROPORTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "number-system",
+    chipLabel: "Number System notes",
+    chapter: RMS9_NUMBERS_CHAPTER,
+    notes: RMS9_NUMBERS_NOTES,
+    slugs: RMS9_NUMBERS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "factorisation",
+    chipLabel: "Factorisation notes",
+    chapter: RMS9_FACTORS_CHAPTER,
+    notes: RMS9_FACTORS_NOTES,
+    slugs: RMS9_FACTORS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "rational-numbers",
+    chipLabel: "Rational Numbers notes",
+    chapter: RMS9_RATIONAL_CHAPTER,
+    notes: RMS9_RATIONAL_NOTES,
+    slugs: RMS9_RATIONAL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "introduction-to-graphs",
+    chipLabel: "Introduction to Graphs notes",
+    chapter: RMS9_GRAPHS_CHAPTER,
+    notes: RMS9_GRAPHS_NOTES,
+    slugs: RMS9_GRAPHS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-9-maths",
+    subjectDisplay: "RMS Class 9 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: RMS9_PROBABILITY_CHAPTER,
+    notes: RMS9_PROBABILITY_NOTES,
+    slugs: RMS9_PROBABILITY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "materials-metals-and-non-metals",
+    chipLabel: "Materials: Metals and Non-Metals notes",
+    chapter: RMS9_METALS_CHAPTER,
+    notes: RMS9_METALS_NOTES,
+    slugs: RMS9_METALS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "microorganisms",
+    chipLabel: "Microorganisms notes",
+    chapter: RMS9_MICROBES_CHAPTER,
+    notes: RMS9_MICROBES_NOTES,
+    slugs: RMS9_MICROBES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "reaching-the-age-of-adolescence",
+    chipLabel: "Reaching the Age of Adolescence notes",
+    chapter: RMS9_ADOLESCENCE_CHAPTER,
+    notes: RMS9_ADOLESCENCE_NOTES,
+    slugs: RMS9_ADOLESCENCE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "cell-structure-and-functions",
+    chipLabel: "Cell: Structure and Functions notes",
+    chapter: RMS9_CELL_CHAPTER,
+    notes: RMS9_CELL_NOTES,
+    slugs: RMS9_CELL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "crop-production-and-management",
+    chipLabel: "Crop Production and Management notes",
+    chapter: RMS9_CROPS_CHAPTER,
+    notes: RMS9_CROPS_NOTES,
+    slugs: RMS9_CROPS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "light",
+    chipLabel: "Light notes",
+    chapter: RMS9_LIGHT_CHAPTER,
+    notes: RMS9_LIGHT_NOTES,
+    slugs: RMS9_LIGHT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "sound",
+    chipLabel: "Sound notes",
+    chapter: RMS9_SOUND_CHAPTER,
+    notes: RMS9_SOUND_NOTES,
+    slugs: RMS9_SOUND_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "force-and-pressure",
+    chipLabel: "Force and Pressure notes",
+    chapter: RMS9_FORCE_CHAPTER,
+    notes: RMS9_FORCE_NOTES,
+    slugs: RMS9_FORCE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "conservation-of-plants-and-animals",
+    chipLabel: "Conservation of Plants and Animals notes",
+    chapter: RMS9_CONSERVATION_CHAPTER,
+    notes: RMS9_CONSERVATION_NOTES,
+    slugs: RMS9_CONSERVATION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "reproduction-in-animals",
+    chipLabel: "Reproduction in Animals notes",
+    chapter: RMS9_REPRODUCTION_CHAPTER,
+    notes: RMS9_REPRODUCTION_NOTES,
+    slugs: RMS9_REPRODUCTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "coal-and-petroleum",
+    chipLabel: "Coal and Petroleum notes",
+    chapter: RMS9_COAL_CHAPTER,
+    notes: RMS9_COAL_NOTES,
+    slugs: RMS9_COAL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "combustion-and-flame",
+    chipLabel: "Combustion and Flame notes",
+    chapter: RMS9_COMBUSTION_CHAPTER,
+    notes: RMS9_COMBUSTION_NOTES,
+    slugs: RMS9_COMBUSTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "electricity-and-magnetism",
+    chipLabel: "Electricity and Magnetism notes",
+    chapter: RMS9_ELECTRICITY_CHAPTER,
+    notes: RMS9_ELECTRICITY_NOTES,
+    slugs: RMS9_ELECTRICITY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "motion-and-measurement",
+    chipLabel: "Motion and Measurement notes",
+    chapter: RMS9_MOTION_CHAPTER,
+    notes: RMS9_MOTION_NOTES,
+    slugs: RMS9_MOTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "synthetic-fibres-and-plastics",
+    chipLabel: "Synthetic Fibres and Plastics notes",
+    chapter: RMS9_PLASTICS_CHAPTER,
+    notes: RMS9_PLASTICS_NOTES,
+    slugs: RMS9_PLASTICS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 9",
+    subjectName: "Science",
+    subjectRoute: "rms-cet-9-science",
+    subjectDisplay: "RMS Class 9 Science",
+    chapterSlug: "nutrition-respiration-and-the-human-body",
+    chipLabel: "Nutrition, Respiration and the Human Body notes",
+    chapter: RMS9_NUTRITION_CHAPTER,
+    notes: RMS9_NUTRITION_NOTES,
+    slugs: RMS9_NUTRITION_SLUGS,
   },
 ];
 
