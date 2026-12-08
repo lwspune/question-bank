@@ -16149,5 +16149,224 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 25
     }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "logical-statements",
+    "chipLabel": "Logical Statements notes",
+    "slugs": [
+      "rms6-ls-statements"
+    ],
+    "chapterName": "Logical Statements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "chipLabel": "Calendar and Clock notes",
+    "slugs": [
+      "rms6-cc-calendar",
+      "rms6-cc-clock"
+    ],
+    "chapterName": "Calendar and Clock",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "chipLabel": "Alphabet Test notes",
+    "slugs": [
+      "rms6-at-dictionary",
+      "rms6-at-letters"
+    ],
+    "chapterName": "Alphabet Test",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "direction-sense",
+    "chipLabel": "Direction Sense notes",
+    "slugs": [
+      "rms6-ds-turns",
+      "rms6-ds-position"
+    ],
+    "chapterName": "Direction Sense",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "rms6-mo-symbols",
+      "rms6-mo-puzzles",
+      "rms6-mo-reasoning"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "rms6-cl-words",
+      "rms6-cl-figures"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "rms6-br-relations",
+      "rms6-br-family"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "rms6-nv-mirror",
+      "rms6-nv-cubes",
+      "rms6-nv-patterns"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "chipLabel": "Order and Ranking notes",
+    "slugs": [
+      "rms6-or-words",
+      "rms6-or-ranking"
+    ],
+    "chapterName": "Order and Ranking",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "rms6-cd-letters",
+      "rms6-cd-numbers",
+      "rms6-cd-words"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "rms6-an-words",
+      "rms6-an-numbers",
+      "rms6-an-letters"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "rms6-se-numbers",
+      "rms6-se-letters"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 8
+    }
   }
 ];

@@ -5589,5 +5589,89 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RMS Class 6 Maths",
     "chapterSlug": "numbers-and-number-system",
     "subtopicCount": 4
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "logical-statements",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "direction-sense",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-intelligence",
+    "subjectDisplay": "RMS Class 6 Intelligence",
+    "chapterSlug": "series",
+    "subtopicCount": 2
   }
 ];

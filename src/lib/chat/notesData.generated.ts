@@ -799,5 +799,17 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "rms-cet-6-maths/ratio-proportion-and-unitary-method",
   "rms-cet-6-maths/simplification",
   "rms-cet-6-maths/measurement-and-units",
-  "rms-cet-6-maths/numbers-and-number-system"
+  "rms-cet-6-maths/numbers-and-number-system",
+  "rms-cet-6-intelligence/logical-statements",
+  "rms-cet-6-intelligence/calendar-and-clock",
+  "rms-cet-6-intelligence/alphabet-test",
+  "rms-cet-6-intelligence/direction-sense",
+  "rms-cet-6-intelligence/mathematical-operations",
+  "rms-cet-6-intelligence/classification",
+  "rms-cet-6-intelligence/blood-relations",
+  "rms-cet-6-intelligence/non-verbal-reasoning",
+  "rms-cet-6-intelligence/order-and-ranking",
+  "rms-cet-6-intelligence/coding-decoding",
+  "rms-cet-6-intelligence/analogy",
+  "rms-cet-6-intelligence/series"
 ];

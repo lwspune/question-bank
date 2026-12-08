@@ -3776,6 +3776,66 @@ import {
   RMS6_NUMBERS_NOTES,
   RMS6_NUMBERS_SLUGS,
 } from "@/app/notes/rms-cet-6-maths/numbers-and-number-system/_data";
+import {
+  RMS6_LOGICAL_CHAPTER,
+  RMS6_LOGICAL_NOTES,
+  RMS6_LOGICAL_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/logical-statements/_data";
+import {
+  RMS6_CALENDAR_CHAPTER,
+  RMS6_CALENDAR_NOTES,
+  RMS6_CALENDAR_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/calendar-and-clock/_data";
+import {
+  RMS6_ALPHABET_CHAPTER,
+  RMS6_ALPHABET_NOTES,
+  RMS6_ALPHABET_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/alphabet-test/_data";
+import {
+  RMS6_DIRECTION_CHAPTER,
+  RMS6_DIRECTION_NOTES,
+  RMS6_DIRECTION_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/direction-sense/_data";
+import {
+  RMS6_OPERATIONS_CHAPTER,
+  RMS6_OPERATIONS_NOTES,
+  RMS6_OPERATIONS_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/mathematical-operations/_data";
+import {
+  RMS6_CLASSIFICATION_CHAPTER,
+  RMS6_CLASSIFICATION_NOTES,
+  RMS6_CLASSIFICATION_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/classification/_data";
+import {
+  RMS6_BLOOD_CHAPTER,
+  RMS6_BLOOD_NOTES,
+  RMS6_BLOOD_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/blood-relations/_data";
+import {
+  RMS6_NONVERBAL_CHAPTER,
+  RMS6_NONVERBAL_NOTES,
+  RMS6_NONVERBAL_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/non-verbal-reasoning/_data";
+import {
+  RMS6_ORDER_CHAPTER,
+  RMS6_ORDER_NOTES,
+  RMS6_ORDER_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/order-and-ranking/_data";
+import {
+  RMS6_CODING_CHAPTER,
+  RMS6_CODING_NOTES,
+  RMS6_CODING_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/coding-decoding/_data";
+import {
+  RMS6_ANALOGY_CHAPTER,
+  RMS6_ANALOGY_NOTES,
+  RMS6_ANALOGY_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/analogy/_data";
+import {
+  RMS6_SERIES_CHAPTER,
+  RMS6_SERIES_NOTES,
+  RMS6_SERIES_SLUGS,
+} from "@/app/notes/rms-cet-6-intelligence/series/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -12134,6 +12194,138 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS6_NUMBERS_CHAPTER,
     notes: RMS6_NUMBERS_NOTES,
     slugs: RMS6_NUMBERS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "logical-statements",
+    chipLabel: "Logical Statements notes",
+    chapter: RMS6_LOGICAL_CHAPTER,
+    notes: RMS6_LOGICAL_NOTES,
+    slugs: RMS6_LOGICAL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "calendar-and-clock",
+    chipLabel: "Calendar and Clock notes",
+    chapter: RMS6_CALENDAR_CHAPTER,
+    notes: RMS6_CALENDAR_NOTES,
+    slugs: RMS6_CALENDAR_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "alphabet-test",
+    chipLabel: "Alphabet Test notes",
+    chapter: RMS6_ALPHABET_CHAPTER,
+    notes: RMS6_ALPHABET_NOTES,
+    slugs: RMS6_ALPHABET_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "direction-sense",
+    chipLabel: "Direction Sense notes",
+    chapter: RMS6_DIRECTION_CHAPTER,
+    notes: RMS6_DIRECTION_NOTES,
+    slugs: RMS6_DIRECTION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "mathematical-operations",
+    chipLabel: "Mathematical Operations notes",
+    chapter: RMS6_OPERATIONS_CHAPTER,
+    notes: RMS6_OPERATIONS_NOTES,
+    slugs: RMS6_OPERATIONS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "classification",
+    chipLabel: "Classification notes",
+    chapter: RMS6_CLASSIFICATION_CHAPTER,
+    notes: RMS6_CLASSIFICATION_NOTES,
+    slugs: RMS6_CLASSIFICATION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "blood-relations",
+    chipLabel: "Blood Relations notes",
+    chapter: RMS6_BLOOD_CHAPTER,
+    notes: RMS6_BLOOD_NOTES,
+    slugs: RMS6_BLOOD_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "non-verbal-reasoning",
+    chipLabel: "Non-Verbal Reasoning notes",
+    chapter: RMS6_NONVERBAL_CHAPTER,
+    notes: RMS6_NONVERBAL_NOTES,
+    slugs: RMS6_NONVERBAL_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "order-and-ranking",
+    chipLabel: "Order and Ranking notes",
+    chapter: RMS6_ORDER_CHAPTER,
+    notes: RMS6_ORDER_NOTES,
+    slugs: RMS6_ORDER_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "coding-decoding",
+    chipLabel: "Coding-Decoding notes",
+    chapter: RMS6_CODING_CHAPTER,
+    notes: RMS6_CODING_NOTES,
+    slugs: RMS6_CODING_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "analogy",
+    chipLabel: "Analogy notes",
+    chapter: RMS6_ANALOGY_CHAPTER,
+    notes: RMS6_ANALOGY_NOTES,
+    slugs: RMS6_ANALOGY_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "rms-cet-6-intelligence",
+    subjectDisplay: "RMS Class 6 Intelligence",
+    chapterSlug: "series",
+    chipLabel: "Series notes",
+    chapter: RMS6_SERIES_CHAPTER,
+    notes: RMS6_SERIES_NOTES,
+    slugs: RMS6_SERIES_SLUGS,
   },
 ];
 

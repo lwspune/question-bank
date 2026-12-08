@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 755
+ * Entries: 769
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -563,6 +563,20 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/neet-zoology/neural-control": "2026-11-20T02:14:13+05:30",
   "/notes/neet-zoology/reproductive-health": "2026-11-20T09:20:23+05:30",
   "/notes/neet-zoology/structural-organisation": "2026-11-20T09:20:23+05:30",
+  "/notes/rms-cet-6-maths/average": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/basic-algebra": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/fractions-and-decimals": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/hcf-and-lcm": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/measurement-and-units": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/numbers-and-number-system": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/percentage": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/perimeter-and-area": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/plane-figures": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/profit-and-loss": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/ratio-proportion-and-unitary-method": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/simple-interest": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/simplification": "2026-12-08T07:45:02+05:30",
+  "/notes/rms-cet-6-maths/volume": "2026-12-08T07:45:02+05:30",
   "/notes/spi-biology/biodiversity-classification": "2026-10-22T19:21:59+05:30",
   "/notes/spi-biology/cell-biology": "2026-10-22T19:21:59+05:30",
   "/notes/spi-biology/ecology-environment": "2026-10-22T19:21:59+05:30",
