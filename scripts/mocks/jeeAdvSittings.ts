@@ -11,7 +11,7 @@ import { jadvSitting } from "../jee-adv/lib";
 export type JeeAdvSitting = { key: string; year: number; sourceFile: string; slug: string; title: string };
 
 /** The papers whose rows are in the bank. */
-export const JEE_ADV_MOCK_PAPERS = ["2026-p1"] as const;
+export const JEE_ADV_MOCK_PAPERS = ["2026-p1", "2026-p2"] as const;
 
 export function deriveJeeAdvSittings(papers: readonly string[]): JeeAdvSitting[] {
   return [...papers].sort().map((paper) => {
