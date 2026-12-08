@@ -142,7 +142,7 @@ GS Paper I (`EXAMS.ssp`). 80 questions, 200 marks, 2 hours, three subjects
 2022 is configured but DROPPED (owner, 2026-09-30); it has no rows and no mock.
 
 **Source:** one booklet PDF and one key PDF per year in `SSP_CSAT_DIR`.
-`paper-2017.pdf` is the 2018 booklet (`file` in `csat()`). 2014, 2015 and 2018
+The 2017 booklet came on 2026-12-08 (`paper-2017.pdf`; the 2018 booklet, once misfiled there, is `paper-2018.pdf`). 2014, 2015 and 2018
 have a text layer for the English passages; the rest were read by Windows OCR.
 
 **Keys:** the Commission's final keys. The Decision Making questions (Q74-80 in

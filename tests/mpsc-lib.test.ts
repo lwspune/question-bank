@@ -278,6 +278,15 @@ describe("buildRecords", () => {
     const withCtx = { ...q(4), en: { ...q(4).en, context: "Passage" } };
     expect(buildRecords([withCtx], { 4: "B" }).rows[0].context).toBe("Passage");
   });
+
+  it("writes a notice in the row's own language: Marathi for a question printed in Marathi only", () => {
+    const notice = { en: "MPSC's key gives option B.", mr: "आयोगाच्या उत्तरतालिकेत पर्याय B दिला आहे." };
+    const mrOnly: BilingualQuestion = { ...q(5), en: undefined };
+    const { rows } = buildRecords([mrOnly, q(6)], { 5: "B", 6: "B" }, undefined, {}, { 5: notice, 6: notice });
+    expect(rows[0].question).toBe("प्रश्न 5");
+    expect(rows[0].solution).toBe(notice.mr);
+    expect(rows[1].solution).toBe(notice.en);
+  });
 });
 
 describe("printNoteSolution", () => {

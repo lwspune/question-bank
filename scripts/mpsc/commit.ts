@@ -195,12 +195,12 @@ async function main() {
       if (error) problems.push(`Q${q.n}: ${error.message}`);
       else translated++;
     }
-    // The print-difference / graded-marks remark on the English row.
+    // The print-difference / graded-marks remark on the canonical row, in its own language.
     // commitStaged never rewrites an existing row, so a re-run sets it here
     // (solution is outside content_hash, so this cannot change the question's identity).
     const remark = questionSolution(q.printNote, graded[q.n], notices[q.n]);
     if (remark) {
-      const { error: sErr } = await client.from("questions").update({ solution: nl(remark.en) }).eq("id", row.id);
+      const { error: sErr } = await client.from("questions").update({ solution: nl(q.en ? remark.en : remark.mr) }).eq("id", row.id);
       if (sErr) problems.push(`Q${q.n}: solution update failed — ${sErr.message}`);
     }
   }

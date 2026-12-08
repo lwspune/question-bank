@@ -19,12 +19,13 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { join } from "node:path";
-import { ASP_CHAPTERS, EXAMS, FSP_CHAPTERS, GBC_C_2017_CHAPTERS, type ExamKey } from "./config";
+import { ASP_CHAPTERS, EXAMS, FSP_CHAPTERS, GBC_C_200_CHAPTERS, type ExamKey } from "./config";
 
 export const SUBJECTS: Record<ExamKey, readonly string[]> = {
   // GS and aptitude, plus the Marathi and English sections of the 2017 Group C
-  // booklets (config.ts GBC_C_2017_CHAPTERS; added 2026-12-07).
-  gbc: Object.keys(GBC_C_2017_CHAPTERS),
+  // booklets (added 2026-12-07) and the Book-keeping and Accountancy section of the
+  // 200-question Tax Assistant papers (config.ts GBC_C_200_CHAPTERS; 2026-12-08).
+  gbc: Object.keys(GBC_C_200_CHAPTERS),
   // GS Paper I: no aptitude (that is CSAT, Paper II); its syllabus names
   // "Environmental Ecology, Bio-diversity and Climate Change" as its own head.
   // CSAT Paper II shares the exam row: its three heads (config.ts SSP_CSAT_CHAPTERS).
