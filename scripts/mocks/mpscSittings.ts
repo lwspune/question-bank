@@ -57,12 +57,15 @@ type PaperLike = {
 export const CSAT_MOCK_PAPERS = SSP_CSAT_PAPERS.filter((p) => p.pyqYear !== 2022);
 
 /**
- * Group B & C papers split by blueprint: the 2017 Group C booklets carry a Marathi
- * and an English section (their chapter list names them) and build on
- * MPSC_GBC_LANG_PAPER; every other paper builds on MPSC_GBC_PAPER.
+ * Group B & C papers split by blueprint: the single-stage Group C papers of
+ * 2015-2016 (200 questions) build on MPSC_GBC_200_PAPER; the 2017 Group C
+ * booklets carry a Marathi and an English section (their chapter list names
+ * them) and build on MPSC_GBC_LANG_PAPER; every other paper builds on
+ * MPSC_GBC_PAPER.
  */
-export const GBC_LANGUAGE_PAPERS = PAPERS.filter((p) => p.chapters?.Marathi);
-export const GBC_GS_PAPERS = PAPERS.filter((p) => !p.chapters?.Marathi);
+export const GBC_200_PAPERS = PAPERS.filter((p) => p.questions === 200);
+export const GBC_LANGUAGE_PAPERS = PAPERS.filter((p) => p.questions !== 200 && p.chapters?.Marathi);
+export const GBC_GS_PAPERS = PAPERS.filter((p) => p.questions !== 200 && !p.chapters?.Marathi);
 
 /** "2019-b" → "mpsc-2019-b". The paper id is unique per sitting. */
 export function mpscMockSlug(id: string): string {
@@ -77,6 +80,15 @@ export function mpscMockSlug(id: string): string {
 export function mpscMockTitle(pyqYear: number, pyqNote: string): string {
   const [group, date] = pyqNote.split(" · ");
   return `MPSC ${group} Prelims ${pyqYear}${date ? ` (${date})` : ""}`;
+}
+
+/**
+ * "MPSC Group C (Tax Assistant) Exam 2015 (7 Jun 2015)": the 200-question papers
+ * were the whole selection exam, not a prelims.
+ */
+export function gbcExamMockTitle(pyqYear: number, pyqNote: string): string {
+  const [group, date] = pyqNote.split(" · ");
+  return `MPSC ${group} Exam ${pyqYear}${date ? ` (${date})` : ""}`;
 }
 
 /**

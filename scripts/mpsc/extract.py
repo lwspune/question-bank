@@ -77,14 +77,16 @@ SSP_PAPERS = {
     "ssp-2014": (413, 460),
 }
 # CSAT Paper II (config.ts SSP_CSAT_PAPERS): booklet file year, booklet pages.
-# paper-2017.pdf is the 2018 booklet; no 2017 booklet exists in the source.
+# The 2017 booklet came 2026-12-08 (mpscmaterial.com SSP_2017_P2.pdf); the file
+# that had been paper-2017.pdf was the 2018 booklet and is now paper-2018.pdf.
 SSP_CSAT_DIR = r"C:/Users/vilas/Downloads/mpsc-ssp-csat"
 SSP_CSAT_PAPERS = {
     "ssp-csat-2022": (2022, 64),
     "ssp-csat-2021": (2021, 56),
     "ssp-csat-2020": (2020, 64),
     "ssp-csat-2019": (2019, 56),
-    "ssp-csat-2018": (2017, 56),
+    "ssp-csat-2018": (2018, 56),
+    "ssp-csat-2017": (2017, 64),
     "ssp-csat-2016": (2016, 56),
     "ssp-csat-2015": (2015, 56),
     "ssp-csat-2014": (2014, 48),
@@ -128,7 +130,7 @@ MPSC_2026_PAPERS = {
     "2026-b": ("paper-gb-2026.pdf", 40, "key-gb-2026.pdf"),
 }
 # Group B & C prelims 2015-2017 from mpscmaterial.com (config.ts MPSC_2015_DIR):
-# (booklet file, pages, key file); every key is 2 pages.
+# (booklet file, pages, key file[, key pages]); a key is 2 pages unless given.
 MPSC_2015_DIR = r"C:/Users/vilas/Downloads/mpsc-2015-2017"
 MPSC_2015_PAPERS = {
     "2015-aso": ("paper-aso-2015.pdf", 44, "key-aso-2015.pdf"),
@@ -138,6 +140,10 @@ MPSC_2015_PAPERS = {
     "2016-psi": ("paper-psi-2016.pdf", 44, "key-psi-2016.pdf"),
     "2017-c-clerk": ("paper-clerk-2017.pdf", 16, "key-clerk-2017.pdf"),
     "2017-c-ta": ("paper-ta-2017.pdf", 16, "key-ta-2017.pdf"),
+    # The single-stage Group C papers: 200 questions, a 4-page key (2026-12-08).
+    "2015-c-clerk": ("paper-clerk-2015.pdf", 44, "key-clerk-2015.pdf", 4),
+    "2015-c-ta": ("paper-ta-2015.pdf", 72, "key-ta-2015.pdf", 4),
+    "2016-c-ta": ("paper-ta-2016.pdf", 64, "key-ta-2016.pdf", 4),
 }
 IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019"}
 STRAY_DOT_KEYS = {"2016-aso"}
@@ -168,8 +174,8 @@ def source(pid):
         paper, n, key = MPSC_2026_PAPERS[pid]
         return os.path.join(MPSC_2026_DIR, paper), (1, n), os.path.join(MPSC_2026_DIR, key), (1, 2)
     if pid in MPSC_2015_PAPERS:
-        paper, n, key = MPSC_2015_PAPERS[pid]
-        return os.path.join(MPSC_2015_DIR, paper), (1, n), os.path.join(MPSC_2015_DIR, key), (1, 2)
+        paper, n, key, *kp = MPSC_2015_PAPERS[pid]
+        return os.path.join(MPSC_2015_DIR, paper), (1, n), os.path.join(MPSC_2015_DIR, key), (1, kp[0] if kp else 2)
     if pid in SSP_2023_PAPERS:
         kind, year, n = SSP_2023_PAPERS[pid]
         key = os.path.join(SSP_2023_DIR, f"key-{kind}-{year}.pdf")

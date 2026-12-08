@@ -236,6 +236,7 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **14 papers, 1,400 questions, all PUBLIC since 2026-09-26** — every General Ability Test prelim 2017-2024: Group B 2017-2022 + 2024, Group C 2017-2019 + 2021, 2022, 2024, and the joint Group B & C 2023. Source: one scanned PDF ("Group B & C Pre Papers 2017 to 2024"), Set A booklets, each followed by MPSC's FINAL key. Pipeline + per-paper status: `scripts/mpsc/README.md`. The narrative: the 2026-09-26 Decisions entry.
 
+- **Later papers** (per-paper status in the lane README): 2025-2026 (2026-11-04); the 2015-2017 post-wise Group B and Group C papers (2026-12-07); the three single-stage Group C papers of 200 questions, Clerk-Typist 2015 and Tax Assistant 2015 and 2016, with Book-keeping and Accountancy as a new subject and their own `gat-200` mock (2026-12-08). 3,000 PUBLIC rows on 2026-12-08; `npm run stats` for today's figure.
 - **Bilingual.** Every question carries Marathi (migration 0118) as a translation of the English row. Transcribed by vision from 130-dpi page renders, in batches of 5-10 questions.
 - **35 cancelled** (0-8 per paper) — kept with a bilingual notice (migration 0119), grace in mocks.
 - **Print notes** — each place where the Marathi and English MEAN different things is a `printNote`, shown as a solution remark. `npx tsx scripts/mpsc/print-notes.ts` lists them. Number-in-words differences are waivers (`data/<id>.waivers.json`), each citing the page it was read against.

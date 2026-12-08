@@ -169,8 +169,8 @@ describe("MPSC prelims 2015-2017 from mpscmaterial.com (2026-12-07): one booklet
 });
 
 describe("MPSC State Services CSAT Paper II registry", () => {
-  it("registers the twelve CSAT booklets on file — no 2017 booklet exists in the source", () => {
-    expect(SSP_CSAT_PAPERS.map((p) => p.pyqYear).sort()).toEqual([2013, 2014, 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+  it("registers the CSAT booklets on file, 2017 included since 2026-12-08", () => {
+    expect(SSP_CSAT_PAPERS.map((p) => p.pyqYear).sort()).toEqual([2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
   });
 
   it("puts CSAT under the State Services exam row, 80 questions, with its own chapter list", () => {
@@ -201,8 +201,10 @@ describe("MPSC State Services CSAT Paper II registry", () => {
     expect(new Set(SSP_CSAT_PAPERS.map((p) => p.keyPdf)).size).toBe(SSP_CSAT_PAPERS.length);
   });
 
-  it("reads the 2018 booklet from the file mislabelled paper-2017.pdf", () => {
-    expect(requirePaper("ssp-csat-2018").sourcePdf).toMatch(/paper-2017\.pdf$/);
+  it("reads 2017 and 2018 from their own booklets (the 2018 one was once mislabelled paper-2017.pdf)", () => {
+    expect(requirePaper("ssp-csat-2017").sourcePdf).toMatch(/paper-2017\.pdf$/);
+    expect(requirePaper("ssp-csat-2017").keyPdf).toMatch(/key-2017\.pdf$/);
+    expect(requirePaper("ssp-csat-2018").sourcePdf).toMatch(/paper-2018\.pdf$/);
     expect(requirePaper("ssp-csat-2018").keyPdf).toMatch(/key-2018\.pdf$/);
   });
 

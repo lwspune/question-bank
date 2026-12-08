@@ -593,6 +593,24 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
       "आयोगाच्या उत्तरतालिकेत पर्याय B, तिन्ही राजवटी, बरोबर दिला आहे. उतारा चर्चच्या व नंतर राजाच्या सत्तेखालील धार्मिक छळाचे वर्णन करतो, आणि लोकशाहीत असहिष्णुतेविरुद्ध कायदेशीर शिक्षा आल्याचे सांगतो; लोकशाहीतही छळ चालू राहिला असे तो म्हणत नाही, म्हणून पर्याय C, a आणि b, अधिक योग्य ठरतो."
     ),
   },
+  "ssp-csat-2017": {
+    9: notice(
+      "MPSC's key gives option B, only c and d. The passage says the concept 'leaf' is formed by discarding individual differences and forgetting the distinguishing aspects, which is what statement b says in other words, so option D, b, c and d, fits better.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, फक्त क आणि ड, बरोबर दिला आहे. उताऱ्यानुसार 'पान' ही संकल्पना व्यक्तिगत भेद टाकून देऊन आणि वेगळेपणा दाखवणारी वैशिष्ट्ये विसरून तयार होते; विधान ब हेच वेगळ्या शब्दांत सांगते, म्हणून पर्याय D, ब, क आणि ड, अधिक योग्य ठरतो."
+    ),
+    10: notice(
+      "MPSC's key gives option B, none of the above. The passage says a word becomes a concept by fitting countless unequal cases, and that every concept arises from the equation of unequal things, so option C, the equating principle, fits better.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, यापैकी नाही, बरोबर दिला आहे. उताऱ्यानुसार अगणित असमान प्रसंगांना लागू पडल्यानेच शब्दाची संकल्पना होते, आणि प्रत्येक संकल्पना असमान गोष्टींच्या समीकरणातून जन्मते; म्हणून पर्याय C, समीकरणाचे तत्त्व, अधिक योग्य ठरतो."
+    ),
+    27: notice(
+      "MPSC's key gives option C, to achieve desired pollination. The passage says the stigmas are bagged to prevent pollination by the pollen grains of unwanted plants, which is option D, almost word for word.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय C, हवे ते परागसिंचन साधणे, बरोबर दिला आहे. उताऱ्यानुसार नको असलेल्या वनस्पतींच्या परागकणांनी परागसिंचन होऊ नये म्हणून कुक्षी पिशव्यांत बंद करतात; हे जवळजवळ शब्दशः पर्याय D सांगतो."
+    ),
+    48: notice(
+      "MPSC's key gives option C, only d. The passage shows both: the native town is called a place of ill fame, peopled by men of evil repute (contempt, c), and the settler knows that every native dreams of taking his place (d), so option A, c and d, fits better.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय C, फक्त d, बरोबर दिला आहे. उताऱ्यात दोन्ही दिसतात: स्थानिकांच्या वस्तीला बदनाम लोकांची वस्ती म्हटले आहे (तिरस्कार, c), आणि प्रत्येक स्थानिक आपली जागा घेण्याचे स्वप्न पाहतो हे वसाहतकाराला ठाऊक आहे (d); म्हणून पर्याय A, c आणि d, अधिक योग्य ठरतो."
+    ),
+  },
   "ssp-csat-2018": {
     15: notice(
       "No option follows from the data. With the card at the focus of a 9 cm lens, the image is at infinity, and the usual angular magnification (25/9, or 1 + 25/9 with the image at 25 cm) does not give ten times. MPSC's key gives option A, 10 mm by 10 mm.",

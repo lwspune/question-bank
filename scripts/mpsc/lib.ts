@@ -327,7 +327,8 @@ export function buildRecords(
       answer: k === "#" ? "CANCELLED" : k,
       difficulty: q.difficulty,
       ...(k === "#" ? { cancelledNote } : {}),
-      ...(solution ? { solution: solution.en } : {}),
+      // a notice is written in the row's own language: Marathi on a row printed in Marathi only
+      ...(solution ? { solution: q.en ? solution.en : solution.mr } : {}),
     });
   }
   return { rows, cancelled, errors };
