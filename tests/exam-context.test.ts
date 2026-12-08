@@ -191,6 +191,10 @@ describe("EXAM_REGISTRY", () => {
     expect(getExamBySlug("homi-bhabha-6")?.noPublicContent).toBe(true);
   });
 
+  it("RMS CET Class 6 has /notes (owner, 2026-12-08)", () => {
+    expect(getExamBySlug("rms-cet-6")?.notesPath).toBe("/notes/rms-cet-6");
+  });
+
   it("groups the MH Scholarship's four classes as one family split by class: free school-tier exams (owner, 2026-11-20)", () => {
     for (const cls of [4, 5, 7, 8]) {
       const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);

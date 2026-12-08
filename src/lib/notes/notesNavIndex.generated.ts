@@ -5491,5 +5491,103 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 12 Maths",
     "chapterSlug": "probability",
     "subtopicCount": 6
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "average",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "volume",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "basic-algebra",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simplification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "subtopicCount": 4
   }
 ];

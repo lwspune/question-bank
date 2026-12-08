@@ -3706,6 +3706,76 @@ import {
   HB9_MAGNETISM_NOTES,
   HB9_MAGNETISM_SLUGS,
 } from "@/app/notes/homi-bhabha-9-physics/magnetism/_data";
+import {
+  RMS6_PERCENTAGE_CHAPTER,
+  RMS6_PERCENTAGE_NOTES,
+  RMS6_PERCENTAGE_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/percentage/_data";
+import {
+  RMS6_AVERAGE_CHAPTER,
+  RMS6_AVERAGE_NOTES,
+  RMS6_AVERAGE_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/average/_data";
+import {
+  RMS6_INTEREST_CHAPTER,
+  RMS6_INTEREST_NOTES,
+  RMS6_INTEREST_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/simple-interest/_data";
+import {
+  RMS6_VOLUME_CHAPTER,
+  RMS6_VOLUME_NOTES,
+  RMS6_VOLUME_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/volume/_data";
+import {
+  RMS6_AREA_CHAPTER,
+  RMS6_AREA_NOTES,
+  RMS6_AREA_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/perimeter-and-area/_data";
+import {
+  RMS6_FIGURES_CHAPTER,
+  RMS6_FIGURES_NOTES,
+  RMS6_FIGURES_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/plane-figures/_data";
+import {
+  RMS6_PROFIT_CHAPTER,
+  RMS6_PROFIT_NOTES,
+  RMS6_PROFIT_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/profit-and-loss/_data";
+import {
+  RMS6_ALGEBRA_CHAPTER,
+  RMS6_ALGEBRA_NOTES,
+  RMS6_ALGEBRA_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/basic-algebra/_data";
+import {
+  RMS6_HCF_CHAPTER,
+  RMS6_HCF_NOTES,
+  RMS6_HCF_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/hcf-and-lcm/_data";
+import {
+  RMS6_FRACTIONS_CHAPTER,
+  RMS6_FRACTIONS_NOTES,
+  RMS6_FRACTIONS_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/fractions-and-decimals/_data";
+import {
+  RMS6_RATIO_CHAPTER,
+  RMS6_RATIO_NOTES,
+  RMS6_RATIO_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/ratio-proportion-and-unitary-method/_data";
+import {
+  RMS6_SIMPLIFICATION_CHAPTER,
+  RMS6_SIMPLIFICATION_NOTES,
+  RMS6_SIMPLIFICATION_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/simplification/_data";
+import {
+  RMS6_MEASUREMENT_CHAPTER,
+  RMS6_MEASUREMENT_NOTES,
+  RMS6_MEASUREMENT_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/measurement-and-units/_data";
+import {
+  RMS6_NUMBERS_CHAPTER,
+  RMS6_NUMBERS_NOTES,
+  RMS6_NUMBERS_SLUGS,
+} from "@/app/notes/rms-cet-6-maths/numbers-and-number-system/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -11910,6 +11980,160 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_MA_PR_CHAPTER,
     notes: CB_MA_PR_NOTES,
     slugs: CB_MA_PR_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "percentage",
+    chipLabel: "Percentage notes",
+    chapter: RMS6_PERCENTAGE_CHAPTER,
+    notes: RMS6_PERCENTAGE_NOTES,
+    slugs: RMS6_PERCENTAGE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "average",
+    chipLabel: "Average notes",
+    chapter: RMS6_AVERAGE_CHAPTER,
+    notes: RMS6_AVERAGE_NOTES,
+    slugs: RMS6_AVERAGE_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "simple-interest",
+    chipLabel: "Simple Interest notes",
+    chapter: RMS6_INTEREST_CHAPTER,
+    notes: RMS6_INTEREST_NOTES,
+    slugs: RMS6_INTEREST_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "volume",
+    chipLabel: "Volume notes",
+    chapter: RMS6_VOLUME_CHAPTER,
+    notes: RMS6_VOLUME_NOTES,
+    slugs: RMS6_VOLUME_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "perimeter-and-area",
+    chipLabel: "Perimeter and Area notes",
+    chapter: RMS6_AREA_CHAPTER,
+    notes: RMS6_AREA_NOTES,
+    slugs: RMS6_AREA_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "plane-figures",
+    chipLabel: "Plane Figures notes",
+    chapter: RMS6_FIGURES_CHAPTER,
+    notes: RMS6_FIGURES_NOTES,
+    slugs: RMS6_FIGURES_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "profit-and-loss",
+    chipLabel: "Profit and Loss notes",
+    chapter: RMS6_PROFIT_CHAPTER,
+    notes: RMS6_PROFIT_NOTES,
+    slugs: RMS6_PROFIT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "basic-algebra",
+    chipLabel: "Basic Algebra notes",
+    chapter: RMS6_ALGEBRA_CHAPTER,
+    notes: RMS6_ALGEBRA_NOTES,
+    slugs: RMS6_ALGEBRA_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "hcf-and-lcm",
+    chipLabel: "HCF and LCM notes",
+    chapter: RMS6_HCF_CHAPTER,
+    notes: RMS6_HCF_NOTES,
+    slugs: RMS6_HCF_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "fractions-and-decimals",
+    chipLabel: "Fractions and Decimals notes",
+    chapter: RMS6_FRACTIONS_CHAPTER,
+    notes: RMS6_FRACTIONS_NOTES,
+    slugs: RMS6_FRACTIONS_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "ratio-proportion-and-unitary-method",
+    chipLabel: "Ratio, Proportion and Unitary Method notes",
+    chapter: RMS6_RATIO_CHAPTER,
+    notes: RMS6_RATIO_NOTES,
+    slugs: RMS6_RATIO_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "simplification",
+    chipLabel: "Simplification notes",
+    chapter: RMS6_SIMPLIFICATION_CHAPTER,
+    notes: RMS6_SIMPLIFICATION_NOTES,
+    slugs: RMS6_SIMPLIFICATION_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "measurement-and-units",
+    chipLabel: "Measurement and Units notes",
+    chapter: RMS6_MEASUREMENT_CHAPTER,
+    notes: RMS6_MEASUREMENT_NOTES,
+    slugs: RMS6_MEASUREMENT_SLUGS,
+  },
+  {
+    examName: "RMS CET Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "rms-cet-6-maths",
+    subjectDisplay: "RMS Class 6 Maths",
+    chapterSlug: "numbers-and-number-system",
+    chipLabel: "Numbers and Number System notes",
+    chapter: RMS6_NUMBERS_CHAPTER,
+    notes: RMS6_NUMBERS_NOTES,
+    slugs: RMS6_NUMBERS_SLUGS,
   },
 ];
 

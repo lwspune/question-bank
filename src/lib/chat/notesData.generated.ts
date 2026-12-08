@@ -785,5 +785,19 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-12-maths/vector-algebra",
   "cbse-12-maths/three-dimensional-geometry",
   "cbse-12-maths/linear-programming",
-  "cbse-12-maths/probability"
+  "cbse-12-maths/probability",
+  "rms-cet-6-maths/percentage",
+  "rms-cet-6-maths/average",
+  "rms-cet-6-maths/simple-interest",
+  "rms-cet-6-maths/volume",
+  "rms-cet-6-maths/perimeter-and-area",
+  "rms-cet-6-maths/plane-figures",
+  "rms-cet-6-maths/profit-and-loss",
+  "rms-cet-6-maths/basic-algebra",
+  "rms-cet-6-maths/hcf-and-lcm",
+  "rms-cet-6-maths/fractions-and-decimals",
+  "rms-cet-6-maths/ratio-proportion-and-unitary-method",
+  "rms-cet-6-maths/simplification",
+  "rms-cet-6-maths/measurement-and-units",
+  "rms-cet-6-maths/numbers-and-number-system"
 ];

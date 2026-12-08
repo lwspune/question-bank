@@ -15899,5 +15899,255 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 60
     }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage notes",
+    "slugs": [
+      "rms6-pc-of",
+      "rms6-pc-whole"
+    ],
+    "chapterName": "Percentage",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "average",
+    "chipLabel": "Average notes",
+    "slugs": [
+      "rms6-av-total"
+    ],
+    "chapterName": "Average",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "chipLabel": "Simple Interest notes",
+    "slugs": [
+      "rms6-it-interest"
+    ],
+    "chapterName": "Simple Interest",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "volume",
+    "chipLabel": "Volume notes",
+    "slugs": [
+      "rms6-vl-solids"
+    ],
+    "chapterName": "Volume",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "chipLabel": "Perimeter and Area notes",
+    "slugs": [
+      "rms6-pa-area"
+    ],
+    "chapterName": "Perimeter and Area",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "chipLabel": "Plane Figures notes",
+    "slugs": [
+      "rms6-pf-shapes"
+    ],
+    "chapterName": "Plane Figures",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "chipLabel": "Profit and Loss notes",
+    "slugs": [
+      "rms6-pl-profit"
+    ],
+    "chapterName": "Profit and Loss",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "basic-algebra",
+    "chipLabel": "Basic Algebra notes",
+    "slugs": [
+      "rms6-ba-expressions",
+      "rms6-ba-equations"
+    ],
+    "chapterName": "Basic Algebra",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "chipLabel": "HCF and LCM notes",
+    "slugs": [
+      "rms6-hl-hcf",
+      "rms6-hl-lcm",
+      "rms6-hl-product"
+    ],
+    "chapterName": "HCF and LCM",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "chipLabel": "Fractions and Decimals notes",
+    "slugs": [
+      "rms6-fd-fractions",
+      "rms6-fd-decimals"
+    ],
+    "chapterName": "Fractions and Decimals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "chipLabel": "Ratio, Proportion and Unitary Method notes",
+    "slugs": [
+      "rms6-rp-ratio",
+      "rms6-rp-unitary"
+    ],
+    "chapterName": "Ratio, Proportion and Unitary Method",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "simplification",
+    "chipLabel": "Simplification notes",
+    "slugs": [
+      "rms6-si-bodmas",
+      "rms6-si-shortcuts"
+    ],
+    "chapterName": "Simplification",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "chipLabel": "Measurement and Units notes",
+    "slugs": [
+      "rms6-mu-units",
+      "rms6-mu-money",
+      "rms6-mu-time"
+    ],
+    "chapterName": "Measurement and Units",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RMS CET Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rms-cet-6-maths",
+    "subjectDisplay": "RMS Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "chipLabel": "Numbers and Number System notes",
+    "slugs": [
+      "rms6-nn-place",
+      "rms6-nn-whole",
+      "rms6-nn-primes",
+      "rms6-nn-roman"
+    ],
+    "chapterName": "Numbers and Number System",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 25
+    }
   }
 ];

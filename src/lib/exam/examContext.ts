@@ -1702,7 +1702,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
-    notesPath: null,
+    notesPath: "/notes/rms-cet-6", // RMS notes (owner 2026-12-08): every chapter of 5+ questions
   },
   {
     slug: "rms-cet-9",
