@@ -158,7 +158,7 @@ export const NOMENCLATURE_NOTE: SubtopicNote = {
       slug: "cetalc-isomerism-of-alcohols-and-ethers",
       name: "Isomer Pairs: Alcohol–Ether, Position, Metamers",
       intuition:
-        "An alcohol and an ether of the same formula are functional isomers (butan-1-ol and 1-methoxypropane, both \(\text{C}_4\text{H}_{10}\text{O}\)). Two ethers of the same formula with the alkyls redistributed are metamers (ethoxyethane and methoxypropane). A pair with DIFFERENT formulas is no pair of isomers at all — methoxyethane is \(\text{C}_3\text{H}_8\text{O}\), ethoxyethane \(\text{C}_4\text{H}_{10}\text{O}\).",
+        "An alcohol and an ether of the same formula are functional isomers (butan-1-ol and 1-methoxypropane, both \\(\\text{C}_4\\text{H}_{10}\\text{O}\\)). Two ethers of the same formula with the alkyls redistributed are metamers (ethoxyethane and methoxypropane). A pair with DIFFERENT formulas is no pair of isomers at all — methoxyethane is \\(\\text{C}_3\\text{H}_8\\text{O}\\), ethoxyethane \\(\\text{C}_4\\text{H}_{10}\\text{O}\\).",
       definition:
         "- Functional: butan-1-ol / 1-methoxypropane; ethanol / methoxymethane.\n" +
         "- Metamerism: ethoxyethane / methoxypropane (both \\(\\text{C}_4\\text{H}_{10}\\text{O}\\)); 1-methoxypropane / ethoxyethane.\n" +

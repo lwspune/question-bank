@@ -378,7 +378,7 @@ export const CONTINUITY_AT_A_POINT_NOTE: SubtopicNote = {
         {
           title: "Differentiating the integral without the chain factor",
           body:
-            "\(\dfrac{d}{dx}\int_{3}^{f(x)} 3t^2\,dt = 3[f(x)]^2\cdot f'(x)\). Dropping \(f'(x)\) gives \(3\cdot 9 = 27\); with it, \(27\cdot\frac{1}{27} = 1\). The chain factor is the whole question.",
+            "\\(\\dfrac{d}{dx}\\int_{3}^{f(x)} 3t^2\\,dt = 3[f(x)]^2\\cdot f'(x)\\). Dropping \\(f'(x)\\) gives \\(3\\cdot 9 = 27\\); with it, \\(27\\cdot\\frac{1}{27} = 1\\). The chain factor is the whole question.",
         },
       ],
     },
