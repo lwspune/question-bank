@@ -60,4 +60,10 @@ describe("CUET UG sittings: one mock per committed paper", () => {
     expect(kept.map((r) => r.sourceRow)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
     expect(cuetPrepare("2026-physics")).toBeUndefined();
   });
+
+  it("2023 General Test: 60 printed, any 50 answered; the mock is the first 50 in NTA's order", () => {
+    const rows = Array.from({ length: 60 }, (_, i) => ({ sourceRow: i + 1 }));
+    const kept = cuetPrepare("2023-general-test")!(rows as never);
+    expect(kept.map((r) => r.sourceRow)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
+  });
 });

@@ -40,6 +40,7 @@ export const CUET_MOCK_PAPERS: readonly string[] = [
   "2023-mathematics",
   "2023-biology",
   "2023-english",
+  "2023-general-test",
 ];
 
 const ORDER = Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[];
@@ -63,9 +64,12 @@ export function deriveCuetSittings(papers: readonly string[]): CuetSitting[] {
  * a candidate answers one. 2026 Accountancy prints Q1-45 core, Q46-50 Analysis of
  * Financial Statements, Q51-55 Computerized Accounting Systems; its mock is the
  * core plus the first optional section, so it stays 50 (every section is in the bank).
+ * 2023 General Test prints 60, of which a candidate answers any 50; its mock is
+ * the first 50 in NTA's order (all 60 are in the bank).
  */
 export function cuetPrepare(paper: string): ((rows: PaperQuestionRow[]) => PaperQuestionRow[]) | undefined {
   if (paper === "2026-accountancy") return (rows) => rows.filter((r) => (r.sourceRow ?? 0) <= 50);
+  if (paper === "2023-general-test") return (rows) => rows.filter((r) => (r.sourceRow ?? 0) <= 50);
   return undefined;
 }
 

@@ -291,6 +291,7 @@ describe("rowsIn: how many questions a paper prints", () => {
   it("50 by default; a paper with optional sections prints its core plus every section", () => {
     expect(rowsIn(paperById("2026-physics"))).toBe(50);
     expect(rowsIn(paperById("2026-accountancy"))).toBe(55);
+    expect(rowsIn(paperById("2023-general-test"))).toBe(60);
   });
 });
 

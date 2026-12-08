@@ -52,9 +52,10 @@ export type Paper = { id: string; year: Year; subject: SubjectSlug };
  * Questions a paper prints, where not 50: a core every candidate answers plus
  * optional sections of which a candidate answers one. Every section goes in the
  * bank. 2026 Accountancy: Q1-45 core, Q46-50 Analysis of Financial Statements,
- * Q51-55 Computerized Accounting Systems (a candidate answers 45 + 5).
+ * Q51-55 Computerized Accounting Systems (a candidate answers 45 + 5). 2023
+ * General Test: 60 questions, of which a candidate answers any 50.
  */
-const PAPER_ROWS: Record<string, number> = { "2026-accountancy": 55 };
+const PAPER_ROWS: Record<string, number> = { "2026-accountancy": 55, "2023-general-test": 60 };
 export const rowsIn = (p: Paper): number => PAPER_ROWS[p.id] ?? 50;
 
 /** "<year>-<subject slug>", e.g. "2026-physics". */
