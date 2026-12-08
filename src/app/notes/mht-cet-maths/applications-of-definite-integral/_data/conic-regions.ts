@@ -210,10 +210,10 @@ export const CONIC_REGIONS_NOTE: SubtopicNote = {
           "\\int\\sqrt{x^2 - a^2}\\,dx = \\frac{x}{2}\\sqrt{x^2 - a^2} - \\frac{a^2}{2}\\log\\left|x + \\sqrt{x^2 - a^2}\\right| \\qquad \\{x^2 + y^2 \\le 1,\\ y^2 \\le 1 - x\\}:\\ \\frac{\\pi}{2} + \\frac43",
       },
       authoredExample: {
-        prompt: "Find the area of the region \(\{(x, y):\ x^2 + y^2 \le 4 \text{ and } y^2 \le 4 - 2x\}\).",
+        prompt: "Find the area of the region \\(\\{(x, y):\\ x^2 + y^2 \\le 4 \\text{ and } y^2 \\le 4 - 2x\\}\\).",
         steps: [
-          "For \(x \le 0\) the parabola condition \(y^2 \le 4 - 2x\) holds automatically inside the disc, because \(4 - x^2 \le 4 - 2x\) there; so that part is the left half-disc of radius \(2\): \(2\pi\).",
-          "For \(0 \le x \le 2\) the parabola is the tighter bound and meets the axis at \(x = 2\), the edge of the disc: cap \(= \int_0^2 2\sqrt{4 - 2x}\,dx = 2\left[-\dfrac{(4 - 2x)^{3/2}}{3}\right]_0^2 = \dfrac{16}{3}\).",
+          "For \\(x \\le 0\\) the parabola condition \\(y^2 \\le 4 - 2x\\) holds automatically inside the disc, because \\(4 - x^2 \\le 4 - 2x\\) there; so that part is the left half-disc of radius \\(2\\): \\(2\\pi\\).",
+          "For \\(0 \\le x \\le 2\\) the parabola is the tighter bound and meets the axis at \\(x = 2\\), the edge of the disc: cap \\(= \\int_0^2 2\\sqrt{4 - 2x}\\,dx = 2\\left[-\\dfrac{(4 - 2x)^{3/2}}{3}\\right]_0^2 = \\dfrac{16}{3}\\).",
           "Total \\(2\\pi + \\dfrac{16}{3}\\).",
         ],
         answer: "\\(2\\pi + \\dfrac{16}{3}\\) sq. units",

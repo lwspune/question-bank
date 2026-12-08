@@ -33,6 +33,13 @@
  * compulsory"): a block's `compulsory` ref, said in its note. The combined
  * Biology paper is Bio-Botany and Bio-Zoology, each with Sections 1-4, so it
  * names its sections outright (`sectionTitles`).
+ *
+ * CISCE papers (scripts/cisce-pyq, 2026-12-07) print two more. ICSE: "Attempt
+ * any FOUR questions from Section B", where each question is several rows of
+ * different marks (4 (i) 3 + (ii) 3 + (iii) 4): `questionBlocks`, each named
+ * question counted at its rows' total, which must be the block's `each`. ISC
+ * Mathematics: "attempt all questions either from Section B or Section C":
+ * `sectionChoice`, the sections counted once, so they must be worth the same.
  */
 import type { ManifestResult, PaperItem, PaperSection } from "./manifest";
 
@@ -56,6 +63,10 @@ export type UpRules = {
   groups?: Record<string, { attempt: number; each: number }>;
   /** Runs of whole questions answered `attempt` of (Karnataka's "Answer any FIVE"). */
   blocks?: { refs: string[]; attempt: number; compulsory?: string }[];
+  /** Whole questions answered `attempt` of, each its rows' total of `each` marks (ICSE "any four"). `questions` are ref prefixes ("4" takes 4(i), 4(ii)). */
+  questionBlocks?: { questions: string[]; attempt: number; each: number }[];
+  /** Sections a student answers ONE of (ISC Mathematics: B or C). */
+  sectionChoice?: { sections: string[] }[];
   /** The word before each section key: "Section" (default) or the paper's own "Part". */
   sectionWord?: string;
   /** A section's whole title, by key, where the paper names its sections outright. */
@@ -74,6 +85,11 @@ function groupOf(ref: string, prefixes: string[]): string | null {
 /** A part's key: a roman numeral when the parts are numbered (B9ii), else its letter (Q9ai -> a). */
 function partOf(rest: string): string {
   return /^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/.test(rest) ? rest : rest.slice(0, 1);
+}
+
+/** A row of question `q`: its ref is `q`, or `q` then anything but a digit (4 takes 4(i), never 40). */
+function inQuestion(ref: string, q: string): boolean {
+  return ref === q || (ref.startsWith(q) && !/[0-9]/.test(ref[q.length]));
 }
 
 const marksWord = (n: number) => `${n} ${n === 1 ? "mark" : "marks"}`;
@@ -148,8 +164,43 @@ export function upManifest(meta: UpPaperMeta, rows: UpSourceRow[], fingerprints:
     for (const ref of b.refs) inBlock.add(ref);
   }
 
-  // 3. Everything else counts once; an alternative not at all.
-  for (const r of rows) if (!r.alternativeTo && !groupOf(r.ref, prefixes) && !inBlock.has(r.ref)) reachable += r.marks;
+  // 2c. Each block of whole multi-row questions: every question on the paper,
+  //     its rows (one side of each OR) totalling `each`, `attempt` within reach.
+  const questionBlocks = rules.questionBlocks ?? [];
+  for (const b of questionBlocks) {
+    if (b.attempt > b.questions.length) return refuse(`a block asks for ${b.attempt} of ${b.questions.length} questions`);
+    for (const q of b.questions) {
+      const mine = rows.filter((r) => !r.alternativeTo && inQuestion(r.ref, q));
+      if (mine.length === 0) return refuse(`a block names Q.${q}, which is not on the paper`);
+      const total = mine.reduce((s, r) => s + r.marks, 0);
+      if (total !== b.each) return refuse(`Q.${q} totals ${total} marks, not the block's ${b.each}`);
+      for (const r of mine) inBlock.add(r.ref);
+    }
+    reachable += b.attempt * b.each;
+  }
+
+  // 3. Everything else counts once; an alternative not at all; of a choice of
+  //    sections, one section (they must be worth the same).
+  const plainBySection = new Map<string, number>();
+  for (const r of rows) {
+    if (r.alternativeTo || groupOf(r.ref, prefixes) || inBlock.has(r.ref)) continue;
+    reachable += r.marks;
+    const key = r.section || NO_SECTION;
+    plainBySection.set(key, (plainBySection.get(key) ?? 0) + r.marks);
+  }
+  for (const c of rules.sectionChoice ?? []) {
+    for (const key of c.sections) {
+      if (!rows.some((r) => (r.section || NO_SECTION) === key)) return refuse(`a choice names Section ${key}, which has no questions`);
+      if (rows.some((r) => (r.section || NO_SECTION) === key && (groupOf(r.ref, prefixes) || inBlock.has(r.ref)))) {
+        return refuse(`Section ${key} is in a choice of sections and holds a choice of its own`);
+      }
+    }
+    const worth = c.sections.map((key) => plainBySection.get(key) ?? 0);
+    if (new Set(worth).size !== 1) {
+      return refuse(`a choice of sections that are not worth the same: ${c.sections.map((k, i) => `Section ${k} ${worth[i]}`).join(", ")}`);
+    }
+    reachable -= worth[0] * (c.sections.length - 1);
+  }
   if (reachable !== rules.maxMarks) {
     return refuse(`a student can score ${reachable} under these rules, the paper prints ${rules.maxMarks}`);
   }
@@ -163,7 +214,13 @@ export function upManifest(meta: UpPaperMeta, rows: UpSourceRow[], fingerprints:
     const notes: string[] = [];
     const choices = Object.entries(groups).filter(([g]) => mine.some((r) => groupOf(r.ref, prefixes) === g));
     const myBlocks = blocks.filter((b) => mine.some((r) => b.refs.includes(r.ref)));
-    if (marks.size === 1 && choices.length === 0 && myBlocks.length === 0) notes.push(`${marksWord([...marks][0])} each`);
+    const myQuestionBlocks = questionBlocks.filter((b) => mine.some((r) => b.questions.some((q) => inQuestion(r.ref, q))));
+    const myChoice = (rules.sectionChoice ?? []).find((c) => c.sections.includes(key));
+    if (myChoice) notes.push(`Answer either ${myChoice.sections.map((k) => `Section ${k}`).join(" or ")}`);
+    if (marks.size === 1 && choices.length === 0 && myBlocks.length === 0 && myQuestionBlocks.length === 0) notes.push(`${marksWord([...marks][0])} each`);
+    for (const b of myQuestionBlocks) {
+      notes.push(`Attempt any ${b.attempt} of Q.${b.questions[0]} to Q.${b.questions[b.questions.length - 1]}`);
+    }
     for (const [g, rule] of choices) {
       const n = parts.get(g)!.size;
       notes.push(`Q.${g.replace(/^[A-Z]/, "")}: attempt any ${rule.attempt} of ${n} parts`);

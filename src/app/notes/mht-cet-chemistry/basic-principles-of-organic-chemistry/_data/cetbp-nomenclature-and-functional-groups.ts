@@ -15,7 +15,7 @@ export const NOMENCLATURE_NOTE: SubtopicNote = {
       slug: "cetbp-homologous-series",
       name: "Homologous Series: One CH₂ at a Time",
       intuition:
-        "Members of a homologous series share a functional group and a general formula and differ by a CH₂ unit — 12 + 2 = 14 g mol⁻¹ between neighbours. Alkanes are \(\text{C}_n\text{H}_{2n+2}\): undecane is \(\text{C}_{11}\text{H}_{24}\), dodecane \(\text{C}_{12}\text{H}_{26}\). The chapter also names a few real compounds by their functional groups; aspirin is an ester of salicylic acid, not an amide.",
+        "Members of a homologous series share a functional group and a general formula and differ by a CH₂ unit — 12 + 2 = 14 g mol⁻¹ between neighbours. Alkanes are \\(\\text{C}_n\\text{H}_{2n+2}\\): undecane is \\(\\text{C}_{11}\\text{H}_{24}\\), dodecane \\(\\text{C}_{12}\\text{H}_{26}\\). The chapter also names a few real compounds by their functional groups; aspirin is an ester of salicylic acid, not an amide.",
       definition:
         "- Homologues: same functional group, same general formula, successive members differ by \\(-\\text{CH}_2-\\) = **14 g mol⁻¹**; physical properties grade smoothly, chemical properties are alike.\n" +
         "- Alkanes \\(\\text{C}_n\\text{H}_{2n+2}\\), alkenes \\(\\text{C}_n\\text{H}_{2n}\\), alkynes \\(\\text{C}_n\\text{H}_{2n-2}\\), alcohols \\(\\text{C}_n\\text{H}_{2n+1}\\text{OH}\\).\n" +

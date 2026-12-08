@@ -36,12 +36,12 @@ export const ARRANGEMENTS_WITH_CONSTRAINTS_NOTE: SubtopicNote = {
         answer: "\\(4\\)",
       },
       selfCheckExample: {
-        prompt: "How many distinct arrangements of the digits of \(1223344\) have the two \(4\)'s at the two ends?",
+        prompt: "How many distinct arrangements of the digits of \\(1223344\\) have the two \\(4\\)'s at the two ends?",
         steps: [
-          "The ends are fixed by the identical \(4\)'s (\(1\) way).",
-          "Middle five digits \(1, 2, 2, 3, 3\): \(\dfrac{5!}{2!\,2!} = 30\).",
+          "The ends are fixed by the identical \\(4\\)'s (\\(1\\) way).",
+          "Middle five digits \\(1, 2, 2, 3, 3\\): \\(\\dfrac{5!}{2!\\,2!} = 30\\).",
         ],
-        answer: "\(30\)",
+        answer: "\\(30\\)",
       },
       practiceSet: [
         {

@@ -29,7 +29,7 @@ export const DEFECTS_AND_PROPERTIES_NOTE: SubtopicNote = {
           { cells: ["Frenkel", "Ion leaves its site for an interstitial position", "Unchanged", "ZnS, AgCl, AgBr, AgI"], noteAmber: "AgBr shows BOTH Schottky and Frenkel." },
           { cells: ["Substitutional impurity", "Foreign atom replaces a host atom", "Depends", "Brass (Zn in Cu), Cd²⁺ in AgCl"] },
           { cells: ["Interstitial impurity", "Small foreign atom in a void", "Increases", "Stainless steel (C in Fe)"], noteAmber: "Brass is SUBSTITUTIONAL, steel is INTERSTITIAL — size decides." },
-          { cells: ["Non-stoichiometric", "Cation:anion ratio ≠ formula", "Varies", "\(\text{Fe}_{0.95}\text{O}\) (deficiency), NaCl with F-centres (excess)"] },
+          { cells: ["Non-stoichiometric", "Cation:anion ratio ≠ formula", "Varies", "\\(\\text{Fe}_{0.95}\\text{O}\\) (deficiency), NaCl with F-centres (excess)"] },
         ],
         caption: "Missing → Schottky, displaced → Frenkel, foreign → impurity, wrong ratio → non-stoichiometric.",
       },

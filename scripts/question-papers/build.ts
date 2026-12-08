@@ -4,7 +4,7 @@
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
  *   npm run papers:build -- --apply              # write the papers, unpublished
  *   npm run papers:build -- --apply --publish    # write and publish
- *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · bihar-10 · mp-12 · rajasthan-12 · rajasthan-10 · mp-10 · karnataka-10 · tamil-nadu-12 · telangana-12 · kerala-12)
+ *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · bihar-10 · mp-12 · rajasthan-12 · rajasthan-10 · mp-10 · karnataka-10 · tamil-nadu-12 · telangana-12 · kerala-12 · icse-10 · isc-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
  *
  * Sources, one per pipeline:
@@ -44,6 +44,9 @@
  *     question compulsory, an OR counted once; 80 marks).
  *   - Kerala Plus Two (scripts/dhse-12/data): through klManifest ("answer
  *     any N" blocks; Biology prints Botany and Zoology blocks in one paper).
+ *   - ICSE Class 10 and ISC Class 12 (scripts/cisce-pyq/data): through that
+ *     lane's cisceManifest (paper.ts): ICSE Section B "attempt any four",
+ *     ISC Mathematics Section B or C, ORs from each row's `choice`.
  *
  * A paper is REFUSED, never written short: marks that do not reach the printed
  * maximum, a question outside its pattern, or a question that is not a PUBLIC
@@ -99,6 +102,7 @@ import { KINDS as TS_KINDS } from "../ts-12/config";
 import { tsManifest, type TsPaper } from "../ts-12/lib";
 import { SUBJECTS as KL_SUBJECTS } from "../dhse-12/config";
 import { klManifest, type KlPaper } from "../dhse-12/lib";
+import { CISCE_PAPER_STEMS, cisceManifest, loadCisceSource } from "../cisce-pyq/paper";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
 const UP_DIR = join(process.cwd(), "scripts/up-board/data");
@@ -142,6 +146,8 @@ const EXAMS: Record<string, string> = {
   "tamil-nadu-12": "Tamil Nadu Board Class 12",
   "telangana-12": "Telangana Board Class 12",
   "kerala-12": "Kerala Plus Two",
+  "icse-10": "ICSE Class 10",
+  "isc-12": "ISC Class 12",
 };
 
 const args = process.argv.slice(2);
@@ -535,6 +541,18 @@ function klSources(): Candidate[] {
   return out;
 }
 
+/** ICSE Class 10 + ISC Class 12 papers (scripts/cisce-pyq): the lane's own cisceManifest. */
+function cisceSources(exam: "icse-10" | "isc-12"): Candidate[] {
+  const out: Candidate[] = [];
+  for (const p of CISCE_PAPER_STEMS.filter((x) => x.exam === exam)) {
+    const src = loadCisceSource(p.exam, p.stem);
+    const r = cisceManifest(p.exam, src.paper, src.fingerprints);
+    if (!r.ok) refused.push(r.reason);
+    else out.push({ exam, subjectName: src.paper.subject, subjects: [src.paper.subject], manifest: r.manifest });
+  }
+  return out;
+}
+
 async function idsByHash(admin: SupabaseClient, examId: string, hashes: string[]): Promise<Map<string, { id: string; subjectId: string }>> {
   const out = new Map<string, { id: string; subjectId: string }>();
   // "row:<id>" is a reviewed resolve (see resolvedRows): look the row up by id,
@@ -586,6 +604,8 @@ async function main() {
     ...(wanted("tamil-nadu-12") ? tnSources() : []),
     ...(wanted("telangana-12") ? tsSources() : []),
     ...(wanted("kerala-12") ? klSources() : []),
+    ...(wanted("icse-10") ? cisceSources("icse-10") : []),
+    ...(wanted("isc-12") ? cisceSources("isc-12") : []),
   ].filter((c) => !ONLY || c.manifest.slug === ONLY || c.manifest.groupSlug === ONLY);
 
   const built: Built[] = [];

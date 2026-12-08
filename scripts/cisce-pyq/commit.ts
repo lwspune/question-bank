@@ -25,11 +25,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { commitStaged } from "../../src/lib/upload/commit";
-import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 import type { OfficialAnswer } from "./crosscheck";
 import {
-  assemblePaper, paperIssues, pyqNoteFor, sourceFileFor,
+  assemblePaper, paperIssues, pyqNoteFor, rowFingerprint, sourceFileFor,
   type Adjudication, type DerivedEntry, type CiscePaper,
 } from "./lib";
 import { CREATED_BY, ORG_ID, figureFile } from "./config";
@@ -93,12 +92,12 @@ async function main() {
       ...(r.context ? { context: r.context } : {}),
     };
     return r.format === "subjective"
-      ? { ...base, questionFormat: "subjective", options: [], contentHash: subjectiveContentHash(r.text, r.context ?? null) }
+      ? { ...base, questionFormat: "subjective", options: [], contentHash: rowFingerprint(r) }
       : {
           ...base,
           questionFormat: "mcq",
           options: r.options!.map((o) => ({ label: o.label, text: o.text, isCorrect: o.isCorrect })),
-          contentHash: contentHash(r.text, r.options!.map((o) => o.text), r.answer!),
+          contentHash: rowFingerprint(r),
         };
   });
   const src = sourceFileFor(exam, paper.year, paper.subject);

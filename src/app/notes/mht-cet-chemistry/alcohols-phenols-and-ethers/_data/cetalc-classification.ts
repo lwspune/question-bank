@@ -111,7 +111,7 @@ export const CLASSIFICATION_NOTE: SubtopicNote = {
       slug: "cetalc-formula-and-preparation-of-alcohols",
       name: "Molecular Formula and the Preparations of Alcohols",
       intuition:
-        "A saturated acyclic alcohol is \(\text{C}_n\text{H}_{2n+2}\text{O}\) — a ring or a C=C costs two hydrogens. Alcohols come from alkenes by acid-catalysed hydration (Markovnikov, OH on the more substituted carbon) or by hydroboration–oxidation (anti-Markovnikov, OH on the terminal carbon), from carbonyls by reduction or Grignard, and from halides by aqueous alkali.",
+        "A saturated acyclic alcohol is \\(\\text{C}_n\\text{H}_{2n+2}\\text{O}\\) — a ring or a C=C costs two hydrogens. Alcohols come from alkenes by acid-catalysed hydration (Markovnikov, OH on the more substituted carbon) or by hydroboration–oxidation (anti-Markovnikov, OH on the terminal carbon), from carbonyls by reduction or Grignard, and from halides by aqueous alkali.",
       definition:
         "- \\(\\text{C}_5\\text{H}_{12}\\text{O}\\) is pentan-3-ol (or any saturated pentanol); cyclopentanol is \\(\\text{C}_5\\text{H}_{10}\\text{O}\\), cyclopent-3-en-1-ol \\(\\text{C}_5\\text{H}_8\\text{O}\\).\n" +
         "- **Hydroboration–oxidation** (\\(\\text{B}_2\\text{H}_6\\), then \\(\\text{H}_2\\text{O}_2/\\text{OH}^-\\)): anti-Markovnikov — but-1-ene → **butan-1-ol**.\n" +
