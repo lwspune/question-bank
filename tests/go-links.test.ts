@@ -174,6 +174,18 @@ describe("chapter names shared with AFCAT", () => {
   });
 });
 
+describe("chapter names shared with RMS CET", () => {
+  // RMS CET's 82 notes chapters (2026-12-08) reuse NDA names (Probability,
+  // Light, Sound, Grammar); they yield so /go/learn keeps its targets.
+  it.each(["Statistics", "Probability"])("%s still resolves to NDA", (name) => {
+    expect(getChapterByName(name)?.examName).toBe("NDA");
+  });
+
+  it("an RMS-only chapter name still resolves to RMS CET", () => {
+    expect(getChapterByName("Reaching the Age of Adolescence")?.examName).toBe("RMS CET Class 9");
+  });
+});
+
 describe("chapter names shared with CBSE Class 12", () => {
   // CBSE Class 12's 37 board-notes chapters (2026-11-25) reuse NDA, JEE and MHT-CET names
   // ("Probability", "Matrices", "Current Electricity"); they yield so /go/learn keeps its targets.
@@ -195,11 +207,12 @@ describe("chapter names shared with SSC CGL", () => {
     const ssc = NOTES_CHAPTERS.filter((c) => c.examName === "SSC CGL");
     expect(ssc.length).toBeGreaterThan(0);
     // Tier II registers after Tier I and yields to it (its own describe below),
-    // so a name Tier I shares only with Tier II stays Tier I's.
+    // so a name Tier I shares only with Tier II stays Tier I's. RMS CET
+    // (2026-12-08) also registers later and yields, so a name SSC shares only
+    // with RMS (Analogy, Series, Grammar) stays SSC's, as it was before RMS.
+    const later = new Set(["SSC CGL", "SSC CGL Tier II", "RMS CET Class 6", "RMS CET Class 9"]);
     for (const c of ssc) {
-      const other = NOTES_CHAPTERS.some(
-        (o) => o.examName !== "SSC CGL" && o.examName !== "SSC CGL Tier II" && o.chapter.chapterName === c.chapter.chapterName
-      );
+      const other = NOTES_CHAPTERS.some((o) => !later.has(o.examName) && o.chapter.chapterName === c.chapter.chapterName);
       if (other) expect(getChapterByName(c.chapter.chapterName)?.examName).not.toBe("SSC CGL");
     }
   });
