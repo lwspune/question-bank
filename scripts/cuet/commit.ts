@@ -18,7 +18,7 @@
  * A row's `printNote` (the two printed languages differ) becomes a notice above
  * the solution. Solutions are English only: a Hindi reader falls back to the
  * English solution, so the notice reaches both. Graced questions go in
- * src/lib/mocks/flawed.json (of the checkout this runs from). Rollback:
+ * src/lib/mocks/flawed.json beside this file (the worktree, not the checkout it runs from). Rollback:
  * delete from questions where source_file = '<sourceFile(paper)>'.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -202,7 +202,7 @@ async function translate(client: SupabaseClient, paperRows: readonly CuetRow[], 
 
 /** Grace in every mock (owner policy 2026-10-29): src/lib/mocks/flawed.json, the one list the builders read. */
 function recordGrace(src: string, rows: AssembledRow[], ids: Map<string, string>) {
-  const file = join(process.cwd(), "src", "lib", "mocks", "flawed.json");
+  const file = join(__dirname, "..", "..", "src", "lib", "mocks", "flawed.json");
   const list: { id: string; reason: string }[] = JSON.parse(readFileSync(file, "utf8"));
   const known = new Set(list.map((f) => f.id));
   let added = 0;
