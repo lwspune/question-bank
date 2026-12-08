@@ -71,6 +71,7 @@ export type ExamSlug =
   | "capf-ac"
   | "rpsc-ras"
   | "cuet-ug"
+  | "jee-advanced"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -415,6 +416,23 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     guidesPath: "/guide/jee-mains", // hub: JEE Mains Maths (Template C, tiers on recent weight, 2026-09-30)
     notesPath: "/notes/jee-mains", // exam hub: "coming soon" until JEE notes ship
     learnPath: "/learn#jee-mains", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
+  },
+  {
+    slug: "jee-advanced",
+    // JEE (Advanced), the IITs' entrance after JEE Main: two 3-hour papers a year, each
+    // Maths, Physics and Chemistry, read from the organising IIT's own papers and keyed from
+    // its FINAL key (scripts/jee-adv/). Chapters use JEE Mains' names (owner, 2026-12-08), so
+    // the two exams' maps line up. Added 2026-12-09 on the owner's call.
+    tier: "senior",
+    goal: "science",
+    displayName: "JEE Advanced",
+    examName: "JEE Advanced", // must match the `exams` DB row exactly
+    mixedFormats: true, // multiple-correct (msq) and numerical answers beside single-correct MCQs
+    // One timed mock per paper (jee-advanced-<year>-paper-<n>, 180 marks, 3 h), MOCKS.md.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
   },
   {
     slug: "cds",

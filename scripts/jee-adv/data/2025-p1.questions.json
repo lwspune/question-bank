@@ -1,0 +1,1091 @@
+{
+  "year": 2025,
+  "questions": [
+    {
+      "n": 1,
+      "type": "MCQ",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers. Let \\(a_i,b_i\\in\\mathbb R\\) for \\(i\\in\\{1,2,3\\}\\). Define the functions \\(f:\\mathbb R\\to\\mathbb R\\), \\(g:\\mathbb R\\to\\mathbb R\\), and \\(h:\\mathbb R\\to\\mathbb R\\) by\n\\[f(x)=a_1+10x+a_2x^2+a_3x^3+x^4,\\]\n\\[g(x)=b_1+3x+b_2x^2+b_3x^3+x^4,\\]\n\\[h(x)=f(x+1)-g(x+2).\\]\nIf \\(f(x)\\neq g(x)\\) for every \\(x\\in\\mathbb R\\), then the coefficient of \\(x^3\\) in \\(h(x)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(8\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(-4\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(-6\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Polynomial Equations",
+      "difficulty": "Moderate",
+      "solution": "\\(f(x)-g(x)=(a_1-b_1)+7x+(a_2-b_2)x^2+(a_3-b_3)x^3\\). If \\(a_3\\neq b_3\\) this is a cubic, which has a real root. So \\(a_3=b_3\\).\n\nCoefficient of \\(x^3\\) in \\(f(x+1)\\): \\(4+a_3\\) (from \\((x+1)^4\\) and \\(a_3(x+1)^3\\)). In \\(g(x+2)\\): \\(4\\cdot2+b_3=8+b_3\\).\n\nSo the coefficient in \\(h\\) is \\(4+a_3-8-b_3=-4\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 2,
+      "type": "MCQ",
+      "text": "Three students \\(S_1\\), \\(S_2\\), and \\(S_3\\) are given a problem to solve. Consider the following events:\n\\(U\\): At least one of \\(S_1\\), \\(S_2\\), and \\(S_3\\) can solve the problem,\n\\(V\\): \\(S_1\\) can solve the problem, given that neither \\(S_2\\) nor \\(S_3\\) can solve the problem,\n\\(W\\): \\(S_2\\) can solve the problem and \\(S_3\\) cannot solve the problem,\n\\(T\\): \\(S_3\\) can solve the problem.\nFor any event \\(E\\), let \\(P(E)\\) denote the probability of \\(E\\). If \\(P(U)=\\dfrac12\\), \\(P(V)=\\dfrac1{10}\\), and \\(P(W)=\\dfrac1{12}\\), then \\(P(T)\\) is equal to",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{13}{36}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac13\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{19}{60}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac14\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Probability",
+      "subtopic": "Independent Events",
+      "difficulty": "Moderate",
+      "solution": "Let the students solve independently with probabilities \\(p_1,p_2,p_3\\). Then \\(P(V)=p_1=\\tfrac1{10}\\).\n\n\\(P(U)=1-(1-p_1)(1-p_2)(1-p_3)=\\tfrac12\\) gives \\((1-p_2)(1-p_3)=\\tfrac{5}{9}\\).\n\n\\(P(W)=p_2(1-p_3)=\\tfrac1{12}\\). Adding: \\((1-p_3)=\\tfrac59+\\tfrac1{12}=\\tfrac{23}{36}\\), so \\(P(T)=p_3=\\dfrac{13}{36}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 3,
+      "type": "MCQ",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers. Define the function \\(f:\\mathbb R\\to\\mathbb R\\) by\n\\[f(x)=\\begin{cases}2-2x^2-x^2\\sin\\dfrac1x & \\text{if }x\\neq0,\\\\ 2 & \\text{if }x=0.\\end{cases}\\]\nThen which one of the following statements is TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The function \\(f\\) is NOT differentiable at \\(x=0\\)"
+        },
+        {
+          "label": "B",
+          "text": "There is a positive real number \\(\\delta\\), such that \\(f\\) is a decreasing function on the interval \\((0,\\delta)\\)"
+        },
+        {
+          "label": "C",
+          "text": "For any positive real number \\(\\delta\\), the function \\(f\\) is NOT an increasing function on the interval \\((-\\delta,0)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(x=0\\) is a point of local minima of \\(f\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Limits and Continuity",
+      "subtopic": "Continuity and Differentiability",
+      "difficulty": "Hard",
+      "solution": "(A) \\(\\dfrac{f(x)-f(0)}{x}=-2x-x\\sin\\dfrac1x\\to0\\), so \\(f'(0)=0\\). False.\n\nFor \\(x\\neq0\\), \\(f'(x)=-4x-2x\\sin\\dfrac1x+\\cos\\dfrac1x\\). Near 0 the term \\(\\cos\\dfrac1x\\) takes the values \\(\\pm1\\) in every interval while the other terms are tiny, so \\(f'\\) changes sign in every interval \\((0,\\delta)\\) and \\((-\\delta,0)\\). So (B) is false and (C) is true.\n\n(D) \\(f(x)\\le2-2x^2+x^2=2-x^2<2=f(0)\\) for \\(x\\neq0\\): a local maximum. False.\n\n**Answer: (C)**"
+    },
+    {
+      "n": 4,
+      "type": "MCQ",
+      "text": "Consider the matrix\n\\[P=\\begin{pmatrix}2&0&0\\\\0&2&0\\\\0&0&3\\end{pmatrix}.\\]\nLet the transpose of a matrix \\(X\\) be denoted by \\(X^T\\). Then the number of \\(3\\times3\\) invertible matrices \\(Q\\) with integer entries, such that \\(Q^{-1}=Q^T\\) and \\(PQ=QP\\), is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(32\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(8\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(16\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(24\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Matrices",
+      "subtopic": "Orthogonal Matrices",
+      "difficulty": "Moderate",
+      "solution": "\\(PQ=QP\\) with \\(P=\\operatorname{diag}(2,2,3)\\) forces \\(q_{13}=q_{23}=q_{31}=q_{32}=0\\): \\(Q\\) is a \\(2\\times2\\) block and a \\(1\\times1\\) block.\n\nAn orthogonal matrix with integer entries has exactly one \\(\\pm1\\) in each row and column. The \\(2\\times2\\) block: 2 permutations \\(\\times\\ 2^2\\) signs \\(=8\\). The \\(1\\times1\\) block: \\(\\pm1\\), 2 ways.\n\nTotal \\(8\\times2=16\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 5,
+      "type": "MSQ",
+      "text": "Let \\(L_1\\) be the line of intersection of the planes given by the equations \\(2x+3y+z=4\\) and \\(x+2y+z=5\\). Let \\(L_2\\) be the line passing through the point \\(P(2,-1,3)\\) and parallel to \\(L_1\\). Let \\(M\\) denote the plane given by the equation \\(2x+y-2z=6\\). Suppose that the line \\(L_2\\) meets the plane \\(M\\) at the point \\(Q\\). Let \\(R\\) be the foot of the perpendicular drawn from \\(P\\) to the plane \\(M\\). Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The length of the line segment \\(PQ\\) is \\(9\\sqrt3\\)"
+        },
+        {
+          "label": "B",
+          "text": "The length of the line segment \\(QR\\) is \\(15\\)"
+        },
+        {
+          "label": "C",
+          "text": "The area of \\(\\Delta PQR\\) is \\(\\dfrac32\\sqrt{234}\\)"
+        },
+        {
+          "label": "D",
+          "text": "The acute angle between the line segments \\(PQ\\) and \\(PR\\) is \\(\\cos^{-1}\\left(\\dfrac{1}{2\\sqrt3}\\right)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Line and Plane",
+      "difficulty": "Moderate",
+      "solution": "Direction of \\(L_1\\): \\((2,3,1)\\times(1,2,1)=(1,-1,1)\\). On \\(L_2\\): \\((2+t,-1-t,3+t)\\); in \\(M\\): \\(-3-t=6\\), \\(t=-9\\), \\(Q=(-7,8,-6)\\). \\(PQ=9\\sqrt3\\): (A) true.\n\nFoot: \\(R=P+\\lambda(2,1,-2)\\) with \\(9\\lambda=9\\), so \\(R=(4,0,1)\\) and \\(PR=3\\).\n\n\\(PR\\perp QR\\), so \\(QR=\\sqrt{243-9}=\\sqrt{234}\\neq15\\): (B) false. Area \\(=\\tfrac12\\cdot3\\cdot\\sqrt{234}=\\tfrac32\\sqrt{234}\\): (C) true.\n\n\\(\\cos\\angle QPR=\\dfrac{PR}{PQ}=\\dfrac{1}{3\\sqrt3}\\): (D) false.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 6,
+      "type": "MSQ",
+      "text": "Let \\(\\mathbb N\\) denote the set of all natural numbers, and \\(\\mathbb Z\\) denote the set of all integers. Consider the functions \\(f:\\mathbb N\\to\\mathbb Z\\) and \\(g:\\mathbb Z\\to\\mathbb N\\) defined by\n\\[f(n)=\\begin{cases}(n+1)/2 & \\text{if }n\\text{ is odd},\\\\(4-n)/2 & \\text{if }n\\text{ is even},\\end{cases}\\qquad g(n)=\\begin{cases}3+2n & \\text{if }n\\ge0,\\\\-2n & \\text{if }n<0.\\end{cases}\\]\nDefine \\((g\\circ f)(n)=g(f(n))\\) for all \\(n\\in\\mathbb N\\), and \\((f\\circ g)(n)=f(g(n))\\) for all \\(n\\in\\mathbb Z\\). Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(g\\circ f\\) is NOT one-one and \\(g\\circ f\\) is NOT onto"
+        },
+        {
+          "label": "B",
+          "text": "\\(f\\circ g\\) is NOT one-one but \\(f\\circ g\\) is onto"
+        },
+        {
+          "label": "C",
+          "text": "\\(g\\) is one-one and \\(g\\) is onto"
+        },
+        {
+          "label": "D",
+          "text": "\\(f\\) is NOT one-one but \\(f\\) is onto"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Functions",
+      "difficulty": "Moderate",
+      "solution": "\\(f\\): odd \\(n\\) give \\(1,2,3,\\ldots\\); even \\(n\\) give \\(1,0,-1,-2,\\ldots\\). So \\(f(1)=f(2)=1\\) (not one-one) and every integer is reached (onto): (D) true.\n\n\\(g\\): \\(n\\ge0\\) give \\(3,5,7,\\ldots\\); \\(n<0\\) give \\(2,4,6,\\ldots\\). One-one, but 1 is never reached: (C) false.\n\n\\(g\\circ f\\) is not one-one (\\(f\\) is not) and not onto (1 is never reached): (A) true.\n\n\\(f\\circ g\\): \\(g\\) is one-one with range \\(\\mathbb N\\setminus\\{1\\}\\), and \\(f\\) is one-one on \\(\\{2,3,4,\\ldots\\}\\), so \\(f\\circ g\\) is one-one: (B) false.\n\n**Answer: (A), (D)**"
+    },
+    {
+      "n": 7,
+      "type": "MSQ",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers. Let \\(z_1=1+2i\\) and \\(z_2=3i\\) be two complex numbers, where \\(i=\\sqrt{-1}\\). Let\n\\[S=\\{(x,y)\\in\\mathbb R\\times\\mathbb R:|x+iy-z_1|=2|x+iy-z_2|\\}.\\]\nThen which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(S\\) is a circle with centre \\(\\left(-\\dfrac13,\\dfrac{10}{3}\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(S\\) is a circle with centre \\(\\left(\\dfrac13,\\dfrac83\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(S\\) is a circle with radius \\(\\dfrac{\\sqrt2}{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(S\\) is a circle with radius \\(\\dfrac{2\\sqrt2}{3}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Complex Numbers",
+      "subtopic": "Locus in the Argand Plane",
+      "difficulty": "Easy",
+      "solution": "\\((x-1)^2+(y-2)^2=4\\left[x^2+(y-3)^2\\right]\\) gives \\(3x^2+3y^2+2x-20y+31=0\\), i.e.\n\\[x^2+y^2+\\tfrac23x-\\tfrac{20}{3}y+\\tfrac{31}{3}=0.\\]\nCentre \\(\\left(-\\tfrac13,\\tfrac{10}{3}\\right)\\), radius\\(^2=\\tfrac19+\\tfrac{100}{9}-\\tfrac{93}{9}=\\tfrac89\\), radius \\(\\tfrac{2\\sqrt2}{3}\\).\n\n**Answer: (A), (D)**"
+    },
+    {
+      "n": 8,
+      "type": "NAT",
+      "text": "Let the set of all relations \\(R\\) on the set \\(\\{a,b,c,d,e,f\\}\\), such that \\(R\\) is reflexive and symmetric, and \\(R\\) contains exactly 10 elements, be denoted by \\(\\mathcal S\\). Then the number of elements in \\(\\mathcal S\\) is _________________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Relations",
+      "difficulty": "Moderate",
+      "solution": "Reflexive: all 6 pairs \\((x,x)\\) are in \\(R\\). The other 4 elements must come in symmetric pairs \\((x,y),(y,x)\\): 2 unordered pairs out of \\(\\binom62=15\\).\n\n\\(\\binom{15}{2}=105\\).\n\n**Answer: 105**"
+    },
+    {
+      "n": 9,
+      "type": "NAT",
+      "text": "For any two points \\(M\\) and \\(N\\) in the \\(XY\\)-plane, let \\(\\overrightarrow{MN}\\) denote the vector from \\(M\\) to \\(N\\), and \\(\\vec0\\) denote the zero vector. Let \\(P\\), \\(Q\\) and \\(R\\) be three distinct points in the \\(XY\\)-plane. Let \\(S\\) be a point inside the triangle \\(\\Delta PQR\\) such that\n\\[\\overrightarrow{SP}+5\\,\\overrightarrow{SQ}+6\\,\\overrightarrow{SR}=\\vec0.\\]\nLet \\(E\\) and \\(F\\) be the mid-points of the sides \\(PR\\) and \\(QR\\), respectively. Then the value of\n\\[\\frac{\\text{length of the line segment }EF}{\\text{length of the line segment }ES}\\]\nis _______________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Vector Algebra",
+      "subtopic": "Section Formula",
+      "difficulty": "Moderate",
+      "solution": "\\(S=\\dfrac{P+5Q+6R}{12}\\), \\(E=\\dfrac{P+R}{2}\\), \\(F=\\dfrac{Q+R}{2}\\).\n\n\\(\\overrightarrow{EF}=\\dfrac{Q-P}{2}\\) and \\(\\overrightarrow{ES}=\\dfrac{P+5Q+6R-6P-6R}{12}=\\dfrac{5(Q-P)}{12}\\).\n\nRatio \\(=\\dfrac{1/2}{5/12}=\\dfrac65=1.2\\).\n\n**Answer: 1.2**"
+    },
+    {
+      "n": 10,
+      "type": "NAT",
+      "text": "Let \\(S\\) be the set of all seven-digit numbers that can be formed using the digits 0, 1 and 2. For example, 2210222 is in \\(S\\), but 0210222 is NOT in \\(S\\).\n\nThen the number of elements \\(x\\) in \\(S\\) such that at least one of the digits 0 and 1 appears exactly twice in \\(x\\), is equal to ____________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Permutations and Combinations",
+      "subtopic": "Arrangements with Restrictions",
+      "difficulty": "Hard",
+      "solution": "\\(A\\): 0 appears exactly twice. The zeros go in 2 of the last 6 places (\\(\\binom62=15\\)); the other 5 places take 1 or 2: \\(15\\times32=480\\).\n\n\\(B\\): 1 appears exactly twice. If one 1 is the first digit (6 ways for the other), the remaining 5 places take 0 or 2: \\(6\\times32=192\\). Otherwise the 1s take 2 of the last 6 places (15 ways), the first digit is 2 and 4 places are free: \\(15\\times16=240\\). \\(|B|=432\\).\n\n\\(A\\cap B\\): two 0s, two 1s, three 2s with first digit not 0: \\(\\dfrac{7!}{2!\\,2!\\,3!}-\\dfrac{6!}{1!\\,2!\\,3!}=210-60=150\\).\n\n\\(480+432-150=762\\).\n\n**Answer: 762**"
+    },
+    {
+      "n": 11,
+      "type": "NAT",
+      "text": "Let \\(\\alpha\\) and \\(\\beta\\) be the real numbers such that\n\\[\\lim_{x\\to0}\\frac{1}{x^3}\\left(\\frac\\alpha2\\int_0^x\\frac{1}{1-t^2}\\,dt+\\beta x\\cos x\\right)=2.\\]\nThen the value of \\(\\alpha+\\beta\\) is __________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Limits and Continuity",
+      "subtopic": "Limits using Series Expansion",
+      "difficulty": "Moderate",
+      "solution": "\\(\\displaystyle\\int_0^x\\frac{dt}{1-t^2}=x+\\frac{x^3}{3}+\\cdots\\) and \\(x\\cos x=x-\\dfrac{x^3}{2}+\\cdots\\).\n\nThe bracket is \\(\\left(\\dfrac\\alpha2+\\beta\\right)x+\\left(\\dfrac\\alpha6-\\dfrac\\beta2\\right)x^3+\\cdots\\). So \\(\\dfrac\\alpha2+\\beta=0\\) and \\(\\dfrac\\alpha6-\\dfrac\\beta2=2\\).\n\n\\(\\beta=-\\dfrac\\alpha2\\): \\(\\dfrac{5\\alpha}{12}=2\\), \\(\\alpha=4.8\\), \\(\\beta=-2.4\\), \\(\\alpha+\\beta=2.4\\).\n\n**Answer: 2.4**"
+    },
+    {
+      "n": 12,
+      "type": "NAT",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers. Let \\(f:\\mathbb R\\to\\mathbb R\\) be a function such that \\(f(x)>0\\) for all \\(x\\in\\mathbb R\\), and \\(f(x+y)=f(x)f(y)\\) for all \\(x,y\\in\\mathbb R\\).\n\nLet the real numbers \\(a_1,a_2,\\ldots,a_{50}\\) be in an arithmetic progression. If \\(f(a_{31})=64f(a_{25})\\), and\n\\[\\sum_{i=1}^{50}f(a_i)=3(2^{25}+1),\\]\nthen the value of \\(\\displaystyle\\sum_{i=6}^{30}f(a_i)\\) is _________________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Sequences and Series",
+      "subtopic": "Geometric Progression",
+      "difficulty": "Moderate",
+      "solution": "With common difference \\(d\\), \\(f(a_{i+1})=f(a_i)f(d)\\): the values \\(f(a_i)\\) form a GP with ratio \\(r=f(d)\\). \\(r^6=64\\), \\(r=2\\).\n\n\\(f(a_1)(2^{50}-1)=3(2^{25}+1)\\), so \\(f(a_1)=\\dfrac{3}{2^{25}-1}\\).\n\n\\(\\displaystyle\\sum_{i=6}^{30}f(a_i)=f(a_1)\\,2^5(2^{25}-1)=3\\times32=96\\).\n\n**Answer: 96**"
+    },
+    {
+      "n": 13,
+      "type": "NAT",
+      "text": "For all \\(x>0\\), let \\(y_1(x)\\), \\(y_2(x)\\), and \\(y_3(x)\\) be the functions satisfying\n\\[\\frac{dy_1}{dx}-(\\sin x)^2y_1=0,\\quad y_1(1)=5,\\]\n\\[\\frac{dy_2}{dx}-(\\cos x)^2y_2=0,\\quad y_2(1)=\\frac13,\\]\n\\[\\frac{dy_3}{dx}-\\left(\\frac{2-x^3}{x^3}\\right)y_3=0,\\quad y_3(1)=\\frac{3}{5e},\\]\nrespectively. Then\n\\[\\lim_{x\\to0^+}\\frac{y_1(x)y_2(x)y_3(x)+2x}{e^{3x}\\sin x}\\]\nis equal to ______________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Differential Equations",
+      "subtopic": "Variable Separable",
+      "difficulty": "Hard",
+      "solution": "\\(y_1y_2=5\\cdot\\tfrac13\\exp\\left(\\int_1^x(\\sin^2t+\\cos^2t)\\,dt\\right)=\\tfrac53e^{x-1}\\).\n\n\\(\\ln y_3=\\int\\left(\\dfrac2{x^3}-1\\right)dx=-\\dfrac1{x^2}-x+C\\); \\(y_3(1)=\\dfrac3{5e}\\) gives \\(y_3=\\dfrac35e^{1-x-1/x^2}\\).\n\nSo \\(y_1y_2y_3=e^{-1/x^2}\\), which tends to 0 faster than any power of \\(x\\). The limit is \\(\\displaystyle\\lim_{x\\to0^+}\\frac{2x}{e^{3x}\\sin x}=2\\).\n\n**Answer: 2**"
+    },
+    {
+      "n": 14,
+      "type": "MCQ",
+      "text": "Consider the following frequency distribution:\n\n| Value | 4 | 5 | 8 | 9 | 6 | 12 | 11 |\n|---|---|---|---|---|---|---|---|\n| Frequency | 5 | \\(f_1\\) | \\(f_2\\) | 2 | 1 | 1 | 3 |\n\nSuppose that the sum of the frequencies is 19 and the median of this frequency distribution is 6. For the given frequency distribution, let \\(\\alpha\\) denote the mean deviation about the mean, \\(\\beta\\) denote the mean deviation about the median, and \\(\\sigma^2\\) denote the variance.\n\nMatch each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) \\(7f_1+9f_2\\) is equal to | (1) 146 |\n| (Q) \\(19\\alpha\\) is equal to | (2) 47 |\n| (R) \\(19\\beta\\) is equal to | (3) 48 |\n| (S) \\(19\\sigma^2\\) is equal to | (4) 145 |\n|  | (5) 55 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (5), (Q) → (3), (R) → (2), (S) → (4)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (5), (Q) → (2), (R) → (3), (S) → (1)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (5), (Q) → (3), (R) → (2), (S) → (1)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (3), (Q) → (2), (R) → (5), (S) → (4)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Statistics",
+      "subtopic": "Mean Deviation",
+      "difficulty": "Moderate",
+      "solution": "\\(f_1+f_2=7\\). In order the values are 4 (5), 5 (\\(f_1\\)), 6 (1), 8 (\\(f_2\\)), ... The median (10th value) is 6 only if \\(5+f_1<10\\le6+f_1\\): \\(f_1=4\\), \\(f_2=3\\).\n\n(P) \\(28+27=55\\): (5).\n\nMean \\(=\\dfrac{20+20+6+24+18+33+12}{19}=7\\).\n\n(Q) \\(\\sum f|x-7|=15+8+1+3+4+12+5=48\\): (3).\n(R) \\(\\sum f|x-6|=10+4+0+6+6+15+6=47\\): (2).\n(S) \\(\\sum f(x-7)^2=45+16+1+3+8+48+25=146\\): (1).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 15,
+      "type": "MCQ",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers. For a real number \\(x\\), let \\([x]\\) denote the greatest integer less than or equal to \\(x\\). Let \\(n\\) denote a natural number.\n\nMatch each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) The minimum value of \\(n\\) for which the function \\(f(x)=\\left[\\dfrac{10x^3-45x^2+60x+35}{n}\\right]\\) is continuous on the interval \\([1,2]\\), is | (1) 8 |\n| (Q) The minimum value of \\(n\\) for which \\(g(x)=(2n^2-13n-15)(x^3+3x)\\), \\(x\\in\\mathbb R\\), is an increasing function on \\(\\mathbb R\\), is | (2) 9 |\n| (R) The smallest natural number \\(n\\) which is greater than 5, such that \\(x=3\\) is a point of local minima of \\(h(x)=(x^2-9)^n(x^2+2x+3)\\), is | (3) 5 |\n| (S) Number of \\(x_0\\in\\mathbb R\\) such that \\(l(x)=\\displaystyle\\sum_{k=0}^{4}\\left(\\sin|x-k|+\\cos\\left|x-k+\\tfrac12\\right|\\right)\\), \\(x\\in\\mathbb R\\), is NOT differentiable at \\(x_0\\), is | (4) 6 |\n|  | (5) 10 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (1), (Q) → (3), (R) → (2), (S) → (5)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (2), (Q) → (1), (R) → (4), (S) → (3)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (5), (Q) → (1), (R) → (4), (S) → (3)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (2), (Q) → (3), (R) → (1), (S) → (5)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Monotonicity and Extrema",
+      "difficulty": "Hard",
+      "solution": "(P) \\(p(x)=10x^3-45x^2+60x+35\\) has \\(p'=30(x-1)(x-2)\\le0\\) on \\([1,2]\\), falling from 60 to 55. \\(f\\) is continuous there only if \\([55/n,60/n]\\) holds no integer. \\(n=6,7,8\\) fail (10, 8, 7 lie inside) and smaller \\(n\\) give ranges at least 1.25 wide; \\(n=9\\) gives \\([6.11,6.67]\\). So 9: (2).\n\n(Q) \\(x^3+3x\\) is increasing, so we need \\(2n^2-13n-15=(2n-15)(n+1)>0\\): \\(n>7.5\\), \\(n=8\\): (1).\n\n(R) Near \\(x=3\\), \\(h=(x-3)^n\\times\\)(positive), a local minimum only for even \\(n\\): \\(n=6\\): (4).\n\n(S) \\(\\cos|\\cdot|=\\cos(\\cdot)\\) is smooth; \\(\\sin|x-k|\\) has a corner at \\(x=k\\). Corners at \\(k=0,1,2,3,4\\): 5 points: (3).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 16,
+      "type": "MCQ",
+      "text": "Let \\(\\vec w=\\hat i+\\hat j-2\\hat k\\), and \\(\\vec u\\) and \\(\\vec v\\) be two vectors, such that \\(\\vec u\\times\\vec v=\\vec w\\) and \\(\\vec v\\times\\vec w=\\vec u\\). Let \\(\\alpha,\\beta,\\gamma\\), and \\(t\\) be real numbers such that\n\\[\\vec u=\\alpha\\hat i+\\beta\\hat j+\\gamma\\hat k,\\quad -t\\alpha+\\beta+\\gamma=0,\\quad \\alpha-t\\beta+\\gamma=0,\\quad\\text{and}\\quad \\alpha+\\beta-t\\gamma=0.\\]\nMatch each entry in List-I to the correct entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) \\(|\\vec v|^2\\) is equal to | (1) 0 |\n| (Q) If \\(\\alpha=\\sqrt3\\), then \\(\\gamma^2\\) is equal to | (2) 1 |\n| (R) If \\(\\alpha=\\sqrt3\\), then \\((\\beta+\\gamma)^2\\) is equal to | (3) 2 |\n| (S) If \\(\\alpha=\\sqrt2\\), then \\(t+3\\) is equal to | (4) 3 |\n|  | (5) 5 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (2), (Q) → (1), (R) → (4), (S) → (5)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (2), (Q) → (4), (R) → (3), (S) → (5)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (2), (Q) → (1), (R) → (4), (S) → (3)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (5), (Q) → (4), (R) → (1), (S) → (3)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Vector Algebra",
+      "subtopic": "Vector Triple Product",
+      "difficulty": "Hard",
+      "solution": "From the two cross products, \\(\\vec u,\\vec v,\\vec w\\) are mutually perpendicular, with \\(|\\vec u||\\vec v|=|\\vec w|=\\sqrt6\\) and \\(|\\vec v||\\vec w|=|\\vec u|\\). So \\(|\\vec v|^2=1\\) and \\(|\\vec u|^2=6\\). (P): (2).\n\nThe system has a nonzero solution only if \\(t=2\\) (then \\(\\alpha=\\beta=\\gamma\\)) or \\(t=-1\\) (then \\(\\alpha+\\beta+\\gamma=0\\)). Also \\(\\vec u\\cdot\\vec w=\\alpha+\\beta-2\\gamma=0\\).\n\n\\(t=-1\\): \\(\\gamma=0\\), \\(\\beta=-\\alpha\\), \\(2\\alpha^2=6\\), \\(\\alpha=\\pm\\sqrt3\\). \\(t=2\\): \\(3\\alpha^2=6\\), \\(\\alpha=\\pm\\sqrt2\\).\n\n(Q) \\(\\alpha=\\sqrt3\\): \\(\\gamma^2=0\\), (1). (R) \\((\\beta+\\gamma)^2=3\\), (4). (S) \\(\\alpha=\\sqrt2\\): \\(t=2\\), \\(t+3=5\\), (5).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 17,
+      "type": "MCQ",
+      "text": "The center of a disk of radius \\(r\\) and mass \\(m\\) is attached to a spring of spring constant \\(k\\), inside a ring of radius \\(R>r\\) as shown in the figure. The other end of the spring is attached on the periphery of the ring. Both the ring and the disk are in the same vertical plane. The disk can only roll along the inside periphery of the ring, without slipping. The spring can only be stretched or compressed along the periphery of the ring, following the Hooke's law. In equilibrium, the disk is at the bottom of the ring. Assuming small displacement of the disc, the time period of oscillation of center of mass of the disk is written as \\(T=\\dfrac{2\\pi}{\\omega}\\). The correct expression for \\(\\omega\\) is (\\(g\\) is the acceleration due to gravity):",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{\\dfrac23\\left(\\dfrac{g}{R-r}+\\dfrac km\\right)}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt{\\dfrac{2g}{3(R-r)}+\\dfrac km}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\sqrt{\\dfrac16\\left(\\dfrac{g}{R-r}+\\dfrac km\\right)}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\sqrt{\\dfrac14\\left(\\dfrac{g}{R-r}+\\dfrac km\\right)}\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Oscillations",
+      "subtopic": "Simple Harmonic Motion",
+      "difficulty": "Hard",
+      "solution": "Let the centre move a distance \\(s\\) along its arc of radius \\(R-r\\). Rolling without slipping: kinetic energy \\(=\\tfrac12mv^2+\\tfrac12\\cdot\\tfrac12mr^2\\cdot\\dfrac{v^2}{r^2}=\\tfrac34mv^2\\).\n\nPotential energy for small \\(s\\): gravity \\(\\tfrac12\\dfrac{mg}{R-r}s^2\\), spring \\(\\tfrac12ks^2\\).\n\nSo \\(\\tfrac32m\\,\\omega^2=\\dfrac{mg}{R-r}+k\\), and \\(\\omega=\\sqrt{\\dfrac23\\left(\\dfrac{g}{R-r}+\\dfrac km\\right)}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 18,
+      "type": "MCQ",
+      "text": "In a scattering experiment, a particle of mass \\(2m\\) collides with another particle of mass \\(m\\), which is initially at rest. Assuming the collision to be perfectly elastic, the maximum angular deviation \\(\\theta\\) of the heavier particle, as shown in the figure, in radians is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\pi\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\tan^{-1}\\left(\\dfrac12\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac\\pi3\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac\\pi6\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Work, Energy and Power",
+      "subtopic": "Elastic Collisions",
+      "difficulty": "Moderate",
+      "solution": "In the centre-of-mass frame the heavy particle keeps its speed \\(u'=\\tfrac13u\\), while the centre of mass moves at \\(V=\\tfrac23u\\). In the lab its velocity is \\(\\vec V+\\vec u'\\), with \\(|\\vec u'|<V\\).\n\nThe largest angle comes when \\(\\vec u'\\) is tangent to the circle of radius \\(u'\\) about the tip of \\(\\vec V\\): \\(\\sin\\theta_{\\max}=\\dfrac{u'}{V}=\\dfrac{m_2}{m_1}=\\dfrac12\\), so \\(\\theta_{\\max}=\\dfrac\\pi6\\).\n\n**Answer: (D)**"
+    },
+    {
+      "n": 19,
+      "type": "MCQ",
+      "text": "A conducting square loop initially lies in the \\(XZ\\) plane with its lower edge hinged along the \\(X\\)-axis. Only in the region \\(y\\ge0\\), there is a time dependent magnetic field pointing along the \\(Z\\)-direction, \\(\\vec B(t)=B_0(\\cos\\omega t)\\hat k\\), where \\(B_0\\) is a constant. The magnetic field is zero everywhere else. At time \\(t=0\\), the loop starts rotating with constant angular speed \\(\\omega\\) about the \\(X\\) axis in the clockwise direction as viewed from the \\(+X\\) axis (as shown in the figure). Ignoring self-inductance of the loop and gravity, which of the following plots correctly represents the induced e.m.f. \\((V)\\) in the loop as a function of time:",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Faraday's Law",
+      "difficulty": "Hard",
+      "solution": "For \\(0<\\omega t<\\pi\\) the loop (side \\(a\\)) is in the region \\(y\\ge0\\), tilted by \\(\\omega t\\) from the \\(Z\\)-axis, so its projection on the \\(XY\\) plane is \\(a^2\\sin\\omega t\\):\n\\[\\Phi=B_0a^2\\cos\\omega t\\sin\\omega t=\\tfrac12B_0a^2\\sin2\\omega t,\\qquad V=-\\frac{d\\Phi}{dt}=-B_0a^2\\omega\\cos2\\omega t.\\]\nThis starts negative, is positive at \\(\\omega t=\\pi/2\\) and negative again at \\(\\pi\\). For \\(\\pi<\\omega t<2\\pi\\) the loop is in \\(y<0\\), where there is no field, so \\(V=0\\); then the pattern repeats. That is plot (A).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 20,
+      "type": "MCQ",
+      "text": "Figure 1 shows the configuration of main scale and Vernier scale before measurement. Fig. 2 shows the configuration corresponding to the measurement of diameter \\(D\\) of a tube. The measured value of \\(D\\) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.12 cm"
+        },
+        {
+          "label": "B",
+          "text": "0.11 cm"
+        },
+        {
+          "label": "C",
+          "text": "0.13 cm"
+        },
+        {
+          "label": "D",
+          "text": "0.14 cm"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Vernier Callipers",
+      "difficulty": "Moderate",
+      "solution": "Main scale: 1 mm divisions. In Fig. 1 the zeros coincide (no zero error) and 10 Vernier divisions span 7 main divisions, so one Vernier division is 0.7 mm.\n\nIn Fig. 2 the Vernier zero lies between 1 mm and 2 mm, and the first Vernier mark coincides with the 2 mm mark. So the zero is at \\(2-0.7=1.3\\) mm.\n\n\\(D=1.3\\) mm \\(=0.13\\) cm.\n\n**Answer: (C)**"
+    },
+    {
+      "n": 21,
+      "type": "MSQ",
+      "text": "A conducting square loop of side \\(L\\), mass \\(M\\) and resistance \\(R\\) is moving in the \\(XY\\) plane with its edges parallel to the \\(X\\) and \\(Y\\) axes. The region \\(y\\ge0\\) has a uniform magnetic field, \\(\\vec B=B_0\\hat k\\). The magnetic field is zero everywhere else. At time \\(t=0\\), the loop starts to enter the magnetic field with an initial velocity \\(v_0\\hat j\\) m/s, as shown in the figure. Considering the quantity \\(K=\\dfrac{B_0^2L^2}{RM}\\) in appropriate units, ignoring self-inductance of the loop and gravity, which of the following statements is/are correct:",
+      "options": [
+        {
+          "label": "A",
+          "text": "If \\(v_0=1.5KL\\), the loop will stop before it enters completely inside the region of magnetic field."
+        },
+        {
+          "label": "B",
+          "text": "When the complete loop is inside the region of magnetic field, the net force acting on the loop is zero."
+        },
+        {
+          "label": "C",
+          "text": "If \\(v_0=\\dfrac{KL}{10}\\), the loop comes to rest at \\(t=\\left(\\dfrac1K\\right)\\ln\\left(\\dfrac52\\right)\\)."
+        },
+        {
+          "label": "D",
+          "text": "If \\(v_0=3KL\\), the complete loop enters inside the region of magnetic field at time \\(t=\\left(\\dfrac1K\\right)\\ln\\left(\\dfrac32\\right)\\)."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Motional EMF",
+      "difficulty": "Moderate",
+      "solution": "While entering, the emf is \\(B_0Lv\\) and the braking force \\(\\dfrac{B_0^2L^2v}{R}\\): \\(\\dfrac{dv}{dt}=-Kv\\), so \\(v=v_0e^{-Kt}\\) and the depth entered is \\(y=\\dfrac{v_0}{K}\\left(1-e^{-Kt}\\right)\\), never more than \\(\\dfrac{v_0}{K}\\).\n\n(A) \\(v_0/K=1.5L>L\\): the loop gets fully in. False.\n(B) Fully inside, the flux is constant: no current, no force. True.\n(C) \\(v\\) only tends to zero; the loop never stops at a finite time. False.\n(D) \\(L=3L\\left(1-e^{-Kt}\\right)\\) gives \\(e^{-Kt}=\\tfrac23\\), \\(t=\\dfrac1K\\ln\\dfrac32\\). True.\n\n**Answer: (B), (D)**"
+    },
+    {
+      "n": 22,
+      "type": "MSQ",
+      "text": "Length, breadth and thickness of a strip having a uniform cross section are measured to be 10.5 cm, 0.05 mm, and 6.0 \\(\\mu\\)m, respectively. Which of the following option(s) give(s) the volume of the strip in \\(\\mathrm{cm^3}\\) with correct significant figures:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(3.2\\times10^{-5}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(32.0\\times10^{-6}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(3.0\\times10^{-5}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(3\\times10^{-5}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Significant Figures",
+      "difficulty": "Easy",
+      "solution": "\\(V=10.5\\times0.005\\times6.0\\times10^{-4}=3.15\\times10^{-5}\\ \\mathrm{cm^3}\\).\n\nThe breadth, 0.05 mm, has one significant figure, so the product keeps one: \\(3\\times10^{-5}\\ \\mathrm{cm^3}\\).\n\n**Answer: (D)**"
+    },
+    {
+      "n": 23,
+      "type": "MSQ",
+      "text": "Consider a system of three connected strings, \\(S_1\\), \\(S_2\\) and \\(S_3\\) with uniform linear mass densities \\(\\mu\\) kg/m, \\(4\\mu\\) kg/m and \\(16\\mu\\) kg/m, respectively, as shown in the figure. \\(S_1\\) and \\(S_2\\) are connected at the point \\(P\\), whereas \\(S_2\\) and \\(S_3\\) are connected at the point \\(Q\\), and the other end of \\(S_3\\) is connected to a wall. A wave generator O is connected to the free end of \\(S_1\\). The wave from the generator is represented by \\(y=y_0\\cos(\\omega t-kx)\\) cm, where \\(y_0\\), \\(\\omega\\) and \\(k\\) are constants of appropriate dimensions. Which of the following statements is/are correct:",
+      "options": [
+        {
+          "label": "A",
+          "text": "When the wave reflects from \\(P\\) for the first time, the reflected wave is represented by \\(y=\\alpha_1y_0\\cos(\\omega t+kx+\\pi)\\) cm, where \\(\\alpha_1\\) is a positive constant."
+        },
+        {
+          "label": "B",
+          "text": "When the wave transmits through \\(P\\) for the first time, the transmitted wave is represented by \\(y=\\alpha_2y_0\\cos(\\omega t-kx)\\) cm, where \\(\\alpha_2\\) is a positive constant."
+        },
+        {
+          "label": "C",
+          "text": "When the wave reflects from \\(Q\\) for the first time, the reflected wave is represented by \\(y=\\alpha_3y_0\\cos(\\omega t-kx+\\pi)\\) cm, where \\(\\alpha_3\\) is a positive constant."
+        },
+        {
+          "label": "D",
+          "text": "When the wave transmits through \\(Q\\) for the first time, the transmitted wave is represented by \\(y=\\alpha_4y_0\\cos(\\omega t-4kx)\\) cm, where \\(\\alpha_4\\) is a positive constant."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Waves",
+      "subtopic": "Reflection and Transmission of Waves",
+      "difficulty": "Moderate",
+      "solution": "With the same tension, \\(v\\propto1/\\sqrt\\mu\\): speeds \\(v,\\ v/2,\\ v/4\\) and wave numbers \\(k,\\ 2k,\\ 4k\\) in \\(S_1,S_2,S_3\\).\n\n(A) At \\(P\\) the wave meets a denser string: the reflection travels back (\\(+kx\\)) with a phase change \\(\\pi\\). True.\n(B) The transmitted wave in \\(S_2\\) has wave number \\(2k\\), not \\(k\\). False.\n(C) The reflection from \\(Q\\) travels back in \\(S_2\\): \\(\\cos(\\omega t+2kx+\\pi)\\), not \\(-kx\\). False.\n(D) In \\(S_3\\) the wave number is \\(4k\\): \\(\\cos(\\omega t-4kx)\\). True.\n\n**Answer: (A), (D)**"
+    },
+    {
+      "n": 24,
+      "type": "NAT",
+      "text": "A person sitting inside an elevator performs a weighing experiment with an object of mass 50 kg. Suppose that the variation of the height \\(y\\) (in m) of the elevator, from the ground, with time \\(t\\) (in s) is given by \\(y=8\\left[1+\\sin\\left(\\dfrac{2\\pi t}{T}\\right)\\right]\\), where \\(T=40\\pi\\) s. Taking acceleration due to gravity, \\(g=10\\ \\mathrm{m/s^2}\\), the maximum variation of the object's weight (in N) as observed in the experiment is ____",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "subtopic": "Apparent Weight",
+      "difficulty": "Easy",
+      "solution": "\\(\\dfrac{2\\pi}{T}=\\dfrac1{20}\\ \\mathrm{s^{-1}}\\), so \\(a=-8\\left(\\dfrac1{20}\\right)^2\\sin\\dfrac{2\\pi t}{T}\\), with \\(|a|_{\\max}=0.02\\ \\mathrm{m/s^2}\\).\n\nThe apparent weight \\(m(g+a)\\) ranges from \\(50(9.98)\\) to \\(50(10.02)\\) N: a variation of \\(2\\times50\\times0.02=2\\) N.\n\n**Answer: 2**"
+    },
+    {
+      "n": 25,
+      "type": "NAT",
+      "text": "A cube of unit volume contains \\(35\\times10^7\\) photons of frequency \\(10^{15}\\) Hz. If the energy of all the photons is viewed as the average energy being contained in the electromagnetic waves within the same volume, then the amplitude of the magnetic field is \\(\\alpha\\times10^{-9}\\) T. Taking permeability of free space \\(\\mu_0=4\\pi\\times10^{-7}\\) Tm/A, Planck's constant \\(h=6\\times10^{-34}\\) Js and \\(\\pi=\\dfrac{22}{7}\\), the value of \\(\\alpha\\) is____",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Energy Density of EM Waves",
+      "difficulty": "Moderate",
+      "solution": "Energy \\(=Nh\\nu=35\\times10^7\\times6\\times10^{-34}\\times10^{15}=2.1\\times10^{-10}\\) J in 1 \\(\\mathrm{m^3}\\).\n\nAverage energy density of a wave \\(=\\dfrac{B_0^2}{2\\mu_0}\\), so \\(B_0^2=2\\times4\\pi\\times10^{-7}\\times2.1\\times10^{-10}=5.28\\times10^{-16}\\).\n\n\\(B_0=2.3\\times10^{-8}\\) T \\(=23\\times10^{-9}\\) T.\n\n**Answer: 23**"
+    },
+    {
+      "n": 26,
+      "type": "NAT",
+      "text": "Two identical plates P and Q, radiating as perfect black bodies, are kept in vacuum at constant absolute temperatures \\(\\mathrm T_P\\) and \\(\\mathrm T_Q\\), respectively, with \\(\\mathrm T_Q<\\mathrm T_P\\), as shown in Fig. 1. The radiated power transferred per unit area from P to Q is \\(W_0\\). Subsequently, two more plates, identical to P and Q, are introduced between P and Q, as shown in Fig. 2. Assume that heat transfer takes place only between adjacent plates. If the power transferred per unit area in the direction from P to Q (Fig. 2) in the steady state is \\(W_S\\), then the ratio \\(\\dfrac{W_0}{W_S}\\) is ___",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Thermal Properties of Matter",
+      "subtopic": "Radiation",
+      "difficulty": "Moderate",
+      "solution": "Between adjacent black plates, \\(W=\\sigma(T_i^4-T_{i+1}^4)\\). In the steady state the same \\(W_S\\) crosses each of the three gaps, so adding them: \\(3W_S=\\sigma(T_P^4-T_Q^4)=W_0\\).\n\n\\(\\dfrac{W_0}{W_S}=3\\).\n\n**Answer: 3**"
+    },
+    {
+      "n": 27,
+      "type": "NAT",
+      "text": "A solid glass sphere of refractive index \\(n=\\sqrt3\\) and radius \\(R\\) contains a spherical air cavity of radius \\(\\dfrac R2\\), as shown in the figure. A very thin glass layer is present at the point O so that the air cavity (refractive index \\(n=1\\)) remains inside the glass sphere. An unpolarized, unidirectional and monochromatic light source \\(S\\) emits a light ray from a point inside the glass sphere towards the periphery of the glass sphere. If the light is reflected from the point O and is fully polarized, then the angle of incidence at the inner surface of the glass sphere is \\(\\theta\\). The value of \\(\\sin\\theta\\) is ____",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "Hard",
+      "solution": "Light reflected at O is fully polarized when it strikes O at Brewster's angle.\n\nIf the ray reaches O through the glass, the boundary at O is glass to air: \\(\\tan\\theta_B=\\dfrac1{\\sqrt3}\\), \\(\\theta_B=30^\\circ\\). A chord of a sphere meets the surface at the same angle at both ends, so the ray reflected inside the sphere at angle \\(\\theta\\) reaches O at \\(\\theta\\): \\(\\sin\\theta=0.5\\).\n\nIf instead the ray reaches O through the air cavity, Brewster's angle from air is \\(60^\\circ\\) (\\(\\tan\\theta_B=\\sqrt3\\)). It meets the cavity wall at \\(60^\\circ\\) too, so in the glass it travels at \\(30^\\circ\\) to the cavity's radius (\\(\\sqrt3\\sin30^\\circ=\\sin60^\\circ\\)). Its distance from the cavity's centre is \\(\\tfrac R2\\sin30^\\circ=\\tfrac R4\\), and from the sphere's centre \\(R\\sin\\theta=\\tfrac R4+\\tfrac R2\\): \\(\\sin\\theta=0.75\\).\n\n**Answer: 0.5**"
+    },
+    {
+      "n": 28,
+      "type": "NAT",
+      "text": "A single slit diffraction experiment is performed to determine the slit width using the equation, \\(\\dfrac{bd}{D}=m\\lambda\\), where \\(b\\) is the slit width, \\(D\\) the shortest distance between the slit and the screen, \\(d\\) the distance between the \\(m\\)th diffraction maximum and the central maximum, and \\(\\lambda\\) is the wavelength. \\(D\\) and \\(d\\) are measured with scales of least count of 1 cm and 1 mm, respectively. The values of \\(\\lambda\\) and \\(m\\) are known precisely to be 600 nm and 3, respectively. The absolute error (in \\(\\mu\\)m) in the value of \\(b\\) estimated using the diffraction maximum that occurs for \\(m=3\\) with \\(d=5\\) mm and \\(D=1\\) m is ___",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Errors in Measurement",
+      "difficulty": "Moderate",
+      "solution": "\\(b=\\dfrac{m\\lambda D}{d}=\\dfrac{3\\times600\\times10^{-9}\\times1}{5\\times10^{-3}}=360\\ \\mu\\)m.\n\n\\(\\dfrac{\\Delta b}{b}=\\dfrac{\\Delta D}{D}+\\dfrac{\\Delta d}{d}=\\dfrac{1}{100}+\\dfrac15=0.21\\), so \\(\\Delta b=0.21\\times360=75.6\\ \\mu\\)m.\n\n**Answer: 75.6**"
+    },
+    {
+      "n": 29,
+      "type": "NAT",
+      "text": "Consider an electron in the \\(n=3\\) orbit of a hydrogen-like atom with atomic number \\(Z\\). At absolute temperature \\(T\\), a neutron having thermal energy \\(k_BT\\) has the same de Broglie wavelength as that of this electron. If this temperature is given by \\(T=\\dfrac{Z^2h^2}{\\alpha\\pi^2a_0^2m_Nk_B}\\), (where \\(h\\) is the Planck's constant, \\(k_B\\) is the Boltzmann constant, \\(m_N\\) is the mass of the neutron and \\(a_0\\) is the first Bohr radius of hydrogen atom) then the value of \\(\\alpha\\) is ___",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "de Broglie Wavelength",
+      "difficulty": "Moderate",
+      "solution": "In the \\(n\\)th Bohr orbit, \\(n\\lambda=2\\pi r_n\\) with \\(r_n=\\dfrac{n^2a_0}{Z}\\): for \\(n=3\\), \\(\\lambda=\\dfrac{6\\pi a_0}{Z}\\).\n\nNeutron: \\(\\lambda=\\dfrac{h}{\\sqrt{2m_Nk_BT}}\\). Equating, \\(\\dfrac{h^2}{2m_Nk_BT}=\\dfrac{36\\pi^2a_0^2}{Z^2}\\), so \\(T=\\dfrac{Z^2h^2}{72\\pi^2a_0^2m_Nk_B}\\).\n\n**Answer: 72**"
+    },
+    {
+      "n": 30,
+      "type": "MCQ",
+      "text": "List-I shows four configurations, each consisting of a pair of ideal electric dipoles. Each dipole has a dipole moment of magnitude \\(p\\), oriented as marked by arrows in the figures. In all the configurations the dipoles are fixed such that they are at a distance \\(2r\\) apart along the \\(x\\) direction. The midpoint of the line joining the two dipoles is \\(X\\). The possible resultant electric fields \\(\\vec E\\) at \\(X\\) are given in List-II.\n\nList-I and List-II are shown in the figure. Choose the option that describes the correct match between the entries in List-I to those in List-II.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P→3, Q→1, R→2, S→4"
+        },
+        {
+          "label": "B",
+          "text": "P→4, Q→5, R→3, S→1"
+        },
+        {
+          "label": "C",
+          "text": "P→2, Q→1, R→4, S→5"
+        },
+        {
+          "label": "D",
+          "text": "P→2, Q→1, R→3, S→5"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "subtopic": "Electric Dipole",
+      "difficulty": "Moderate",
+      "solution": "At distance \\(r\\): on a dipole's axis \\(\\vec E=\\dfrac{2\\vec p}{4\\pi\\epsilon_0r^3}\\); on its equatorial line \\(\\vec E=-\\dfrac{\\vec p}{4\\pi\\epsilon_0r^3}\\). \\(X\\) is on the \\(x\\)-axis through both dipoles.\n\n(P) Both along \\(\\hat j\\) (equatorial): \\(-\\dfrac{2p}{4\\pi\\epsilon_0r^3}\\hat j=-\\dfrac{p}{2\\pi\\epsilon_0r^3}\\hat j\\): (2).\n(Q) Opposite, both equatorial: the fields cancel: (1).\n(R) One along \\(\\hat j\\) (equatorial, \\(-\\dfrac{p}{4\\pi\\epsilon_0r^3}\\hat j\\)) and one along \\(\\hat i\\) (axial, \\(\\dfrac{2p}{4\\pi\\epsilon_0r^3}\\hat i\\)): \\(\\dfrac{p}{4\\pi\\epsilon_0r^3}(2\\hat i-\\hat j)\\): (4).\n(S) Both along \\(\\hat i\\) (axial): \\(\\dfrac{4p}{4\\pi\\epsilon_0r^3}\\hat i=\\dfrac{p}{\\pi\\epsilon_0r^3}\\hat i\\): (5).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 31,
+      "type": "MCQ",
+      "text": "A circuit with an electrical load having impedance \\(Z\\) is connected with an AC source as shown in the diagram. The source voltage varies in time as \\(V(t)=300\\sin(400t)\\) V, where \\(t\\) is time in s. List-I shows various options for the load. The possible currents \\(i(t)\\) in the circuit as a function of time are given in List-II.\n\nList-I and List-II are shown in the figure. Choose the option that describes the correct match between the entries in List-I to those in List-II.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P→3, Q→5, R→2, S→1"
+        },
+        {
+          "label": "B",
+          "text": "P→1, Q→5, R→2, S→3"
+        },
+        {
+          "label": "C",
+          "text": "P→3, Q→4, R→2, S→1"
+        },
+        {
+          "label": "D",
+          "text": "P→1, Q→4, R→2, S→5"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit",
+      "difficulty": "Moderate",
+      "solution": "\\(\\omega=400\\ \\mathrm{s^{-1}}\\).\n\n(P) \\(30\\ \\Omega\\): \\(i=10\\sin400t\\), in phase, amplitude 10: (3).\n(Q) \\(X_L=400\\times0.1=40\\ \\Omega\\): \\(Z=50\\ \\Omega\\), amplitude 6 A, lagging by \\(\\tan^{-1}\\tfrac43\\approx53^\\circ\\) (negative at \\(t=0\\)): (5).\n(R) \\(X_C=\\dfrac{1}{400\\times50\\times10^{-6}}=50\\ \\Omega\\), \\(X_L=10\\ \\Omega\\): net \\(40\\ \\Omega\\) capacitive, \\(Z=50\\ \\Omega\\), amplitude 6 A, leading by \\(53^\\circ\\): (2).\n(S) \\(X_L=50=X_C\\): resonance, \\(Z=60\\ \\Omega\\), amplitude 5 A, in phase: (1).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 32,
+      "type": "MCQ",
+      "text": "List-I shows various functional dependencies of energy (\\(E\\)) on the atomic number (\\(Z\\)). Energies associated with certain phenomena are given in List-II.\n\nChoose the option that describes the correct match between the entries in List-I to those in List-II.\n\n| List-I | List-II |\n|---|---|\n| (P) \\(E\\propto Z^2\\) | (1) energy of characteristic x-rays |\n| (Q) \\(E\\propto(Z-1)^2\\) | (2) electrostatic part of the nuclear binding energy for stable nuclei with mass numbers in the range 30 to 170 |\n| (R) \\(E\\propto Z(Z-1)\\) | (3) energy of continuous x-rays |\n| (S) \\(E\\) is practically independent of \\(Z\\) | (4) average nuclear binding energy per nucleon for stable nuclei with mass number in the range 30 to 170 |\n| | (5) energy of radiation due to electronic transitions from hydrogen-like atoms |",
+      "options": [
+        {
+          "label": "A",
+          "text": "P→4, Q→3, R→1, S→2"
+        },
+        {
+          "label": "B",
+          "text": "P→5, Q→2, R→1, S→4"
+        },
+        {
+          "label": "C",
+          "text": "P→5, Q→1, R→2, S→4"
+        },
+        {
+          "label": "D",
+          "text": "P→3, Q→2, R→1, S→5"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Nuclei",
+      "subtopic": "Nuclear Binding Energy",
+      "difficulty": "Moderate",
+      "solution": "(P) Hydrogen-like levels scale as \\(Z^2\\): (5).\n(Q) Moseley's law for characteristic x-rays: \\(E\\propto(Z-1)^2\\): (1).\n(R) The Coulomb term of the binding energy counts proton pairs: \\(\\propto Z(Z-1)\\): (2).\n(S) Binding energy per nucleon is nearly constant (about 8.5 MeV) for \\(A\\) = 30 to 170: (4).\n\nContinuous x-ray energy depends on the accelerating voltage, not on \\(Z\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 33,
+      "type": "MCQ",
+      "text": "The heating of \\(\\mathrm{NH_4NO_2}\\) at 60−70 °C and \\(\\mathrm{NH_4NO_3}\\) at 200−250 °C is associated with the formation of nitrogen containing compounds X and Y, respectively. X and Y, respectively, are",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathrm{N_2}\\) and \\(\\mathrm{N_2O}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathrm{NH_3}\\) and \\(\\mathrm{NO_2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "NO and \\(\\mathrm{N_2O}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm{N_2}\\) and \\(\\mathrm{NH_3}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The p-Block Elements",
+      "subtopic": "Compounds of Nitrogen",
+      "difficulty": "Easy",
+      "solution": "\\(\\mathrm{NH_4NO_2\\xrightarrow{\\Delta}N_2+2H_2O}\\) and \\(\\mathrm{NH_4NO_3\\xrightarrow{\\Delta}N_2O+2H_2O}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 34,
+      "type": "MCQ",
+      "text": "The correct order of the wavelength maxima of the absorption band in the ultraviolet-visible region for the given complexes is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathrm{[Co(CN)_6]^{3-}<[Co(NH_3)_6]^{3+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_5(Cl)]^{2+}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathrm{[Co(NH_3)_5(Cl)]^{2+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_6]^{3+}<[Co(CN)_6]^{3-}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathrm{[Co(CN)_6]^{3-}<[Co(NH_3)_5(Cl)]^{2+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_6]^{3+}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm{[Co(NH_3)_6]^{3+}<[Co(CN)_6]^{3-}<[Co(NH_3)_5(Cl)]^{2+}<[Co(NH_3)_5(H_2O)]^{3+}}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Crystal Field Theory",
+      "difficulty": "Moderate",
+      "solution": "A larger splitting \\(\\Delta_o\\) means higher-energy absorption, so a shorter wavelength. Spectrochemical series: \\(\\mathrm{CN^->NH_3>H_2O>Cl^-}\\).\n\nSo \\(\\Delta_o\\): \\(\\mathrm{[Co(CN)_6]^{3-}>[Co(NH_3)_6]^{3+}>[Co(NH_3)_5(H_2O)]^{3+}>[Co(NH_3)_5Cl]^{2+}}\\), and \\(\\lambda_{\\max}\\) runs the other way.\n\n**Answer: (A)**"
+    },
+    {
+      "n": 35,
+      "type": "MCQ",
+      "text": "One of the products formed from the reaction of permanganate ion with iodide ion in neutral aqueous medium is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathrm{I_2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathrm{IO_3^-}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathrm{IO_4^-}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm{IO_2^-}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The d- and f-Block Elements",
+      "subtopic": "Potassium Permanganate",
+      "difficulty": "Easy",
+      "solution": "In neutral (or faintly alkaline) solution: \\(\\mathrm{2MnO_4^-+I^-+H_2O\\to2MnO_2+IO_3^-+2OH^-}\\). Iodide is oxidised to iodate (in acid it would stop at \\(\\mathrm{I_2}\\)).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 36,
+      "type": "MCQ",
+      "text": "Consider the depicted hydrogen (H) in the hydrocarbons given below. The most acidic hydrogen (H) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry - Some Basic Principles and Techniques",
+      "subtopic": "Acidity of Hydrocarbons",
+      "difficulty": "Hard",
+      "solution": "Acidity follows the stability of the carbanion left behind.\n\nIn (B) the H is on a \\(\\mathrm{CH_3}\\) attached to the exocyclic double bond of a fulvene. Removing it gives an allylic anion whose charge moves onto the ring carbon, giving a cyclopentadienyl anion: aromatic, with 6 π electrons. The carbanion is also primary.\n\nThe anions from (A), (C) and (D) are delocalised but cannot make the ring an aromatic cyclopentadienyl anion in the same way (and in (A) and (C) the carbanion is tertiary), so they are less stable.\n\n**Answer: (B)**"
+    },
+    {
+      "n": 37,
+      "type": "MSQ",
+      "text": "Regarding the molecular orbital (MO) energy levels for homonuclear diatomic molecules, the INCORRECT statement(s) is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "Bond order of \\(\\mathrm{Ne_2}\\) is zero."
+        },
+        {
+          "label": "B",
+          "text": "The highest occupied molecular orbital (HOMO) of \\(\\mathrm{F_2}\\) is σ-type."
+        },
+        {
+          "label": "C",
+          "text": "Bond energy of \\(\\mathrm{O_2^+}\\) is smaller than the bond energy of \\(\\mathrm{O_2}\\)."
+        },
+        {
+          "label": "D",
+          "text": "Bond length of \\(\\mathrm{Li_2}\\) is larger than the bond length of \\(\\mathrm B_2\\)."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding and Molecular Structure",
+      "subtopic": "Molecular Orbital Theory",
+      "difficulty": "Moderate",
+      "solution": "(A) \\(\\mathrm{Ne_2}\\): 10 bonding and 10 antibonding electrons, bond order 0. Correct.\n(B) The HOMO of \\(\\mathrm{F_2}\\) is \\(\\pi^*2p\\). Incorrect.\n(C) \\(\\mathrm{O_2^+}\\) (bond order 2.5) has a stronger bond than \\(\\mathrm{O_2}\\) (2). Incorrect.\n(D) \\(\\mathrm{Li_2}\\) (bond order 1, 267 pm) is longer than \\(\\mathrm B_2\\) (159 pm). Correct.\n\nThe incorrect statements are (B) and (C).\n\n**Answer: (B), (C)**"
+    },
+    {
+      "n": 38,
+      "type": "MSQ",
+      "text": "The pair(s) of diamagnetic ions is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathrm{La^{3+},\\ Ce^{4+}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathrm{Yb^{2+},\\ Lu^{3+}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathrm{La^{2+},\\ Ce^{3+}}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm{Yb^{3+},\\ Lu^{2+}}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The d- and f-Block Elements",
+      "subtopic": "Lanthanoids",
+      "difficulty": "Moderate",
+      "solution": "(A) \\(\\mathrm{La^{3+}}\\) and \\(\\mathrm{Ce^{4+}}\\) are \\(4f^0\\): both diamagnetic.\n(B) \\(\\mathrm{Yb^{2+}}\\) and \\(\\mathrm{Lu^{3+}}\\) are \\(4f^{14}\\): both diamagnetic.\n(C) \\(\\mathrm{La^{2+}}\\) (\\(5d^1\\)) and \\(\\mathrm{Ce^{3+}}\\) (\\(4f^1\\)) each have an unpaired electron.\n(D) \\(\\mathrm{Yb^{3+}}\\) (\\(4f^{13}\\)) and \\(\\mathrm{Lu^{2+}}\\) (\\(4f^{14}5d^1\\)) each have an unpaired electron.\n\n**Answer: (A), (B)**"
+    },
+    {
+      "n": 39,
+      "type": "MSQ",
+      "text": "For the reaction sequence given below, the correct statement(s) is(are)\n\\[\\text{Cyclohexene}\\xrightarrow{\\mathrm{HBr}}\\mathbf P\\xrightarrow{\\text{Finkelstein reaction}}\\mathbf Q,\\qquad \\mathbf P\\xrightarrow{\\text{Swarts reaction}}\\mathbf R\\]\n(In the options, X is any atom other than carbon and hydrogen, and it is different in P, Q and R)",
+      "options": [
+        {
+          "label": "A",
+          "text": "C−X bond length in P, Q and R follows the order Q > R > P."
+        },
+        {
+          "label": "B",
+          "text": "C−X bond enthalpy in P, Q and R follows the order R > P > Q."
+        },
+        {
+          "label": "C",
+          "text": "Relative reactivity toward \\(\\mathrm S_N2\\) reaction in P, Q and R follows the order P > R > Q."
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm pK_a\\) value of the conjugate acids of the leaving groups in P, Q and R follows the order R > Q > P."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Haloalkanes and Haloarenes",
+      "subtopic": "Preparation of Haloalkanes",
+      "difficulty": "Moderate",
+      "solution": "P = bromocyclohexane, Q = iodocyclohexane (NaI, Finkelstein), R = fluorocyclohexane (e.g. AgF, Swarts).\n\n(A) Bond length C–I > C–Br > C–F, i.e. Q > P > R. False.\n(B) Bond enthalpy C–F > C–Br > C–I, i.e. R > P > Q. True.\n(C) \\(\\mathrm S_N2\\) rate follows leaving-group ability \\(\\mathrm{I^->Br^->F^-}\\): Q > P > R. False.\n(D) \\(\\mathrm pK_a\\): HF > HBr > HI, i.e. R > P > Q. False.\n\n**Answer: (B)**"
+    },
+    {
+      "n": 40,
+      "type": "NAT",
+      "text": "In an electrochemical cell, dichromate ions in aqueous acidic medium are reduced to \\(\\mathrm{Cr^{3+}}\\). The current (in amperes) that flows through the cell for 48.25 minutes to produce 1 mole of \\(\\mathrm{Cr^{3+}}\\) is ______.\nUse: 1 Faraday = 96500 C mol\\(^{-1}\\)",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry",
+      "subtopic": "Faraday's Laws of Electrolysis",
+      "difficulty": "Easy",
+      "solution": "Cr goes from +6 to +3: 3 mol of electrons per mol of \\(\\mathrm{Cr^{3+}}\\), i.e. \\(3\\times96500=289500\\) C.\n\n\\(I=\\dfrac{289500}{48.25\\times60}=\\dfrac{289500}{2895}=100\\) A.\n\n**Answer: 100**"
+    },
+    {
+      "n": 41,
+      "type": "NAT",
+      "text": "At 25 ℃, the concentration of \\(\\mathrm{H^+}\\) ions in \\(1.00\\times10^{-3}\\) M aqueous solution of a weak monobasic acid having acid dissociation constant (\\(K_a\\)) of \\(4.00\\times10^{-11}\\) is \\(\\boldsymbol X\\times10^{-7}\\) M. The value of \\(\\boldsymbol X\\) is ______.\nUse: Ionic product of water (\\(K_w\\)) = \\(1.00\\times10^{-14}\\) at 25 ℃",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "subtopic": "Ionisation of Weak Acids",
+      "difficulty": "Moderate",
+      "solution": "The acid is so weak that water's own ionisation matters: \\([\\mathrm{H^+}]^2=K_aC+K_w=4\\times10^{-14}+1\\times10^{-14}=5\\times10^{-14}\\).\n\n\\([\\mathrm{H^+}]=2.24\\times10^{-7}\\) M, so \\(X=2.24\\).\n\n**Answer: 2.24**"
+    },
+    {
+      "n": 42,
+      "type": "NAT",
+      "text": "Molar volume (\\(V_m\\)) of a van der Waals gas can be calculated by expressing the van der Waals equation as a cubic equation with \\(V_m\\) as the variable. The ratio (in mol dm\\(^{-3}\\)) of the coefficient of \\(V_m^2\\) to the coefficient of \\(V_m\\) for a gas having van der Waals constants \\(a=6.0\\ \\mathrm{dm^6\\,atm\\,mol^{-2}}\\) and \\(b=0.060\\ \\mathrm{dm^3\\,mol^{-1}}\\) at 300 K and 300 atm is ______.\nUse: Universal gas constant (\\(R\\)) = 0.082 dm\\(^3\\) atm mol\\(^{-1}\\) K\\(^{-1}\\)",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Thermodynamics",
+      "subtopic": "Real Gases",
+      "difficulty": "Moderate",
+      "solution": "\\(\\left(P+\\dfrac{a}{V_m^2}\\right)(V_m-b)=RT\\) rearranges to\n\\[V_m^3-\\left(b+\\frac{RT}{P}\\right)V_m^2+\\frac aPV_m-\\frac{ab}{P}=0.\\]\nCoefficient of \\(V_m^2\\): \\(-(0.060+0.082)=-0.142\\). Coefficient of \\(V_m\\): \\(\\dfrac{6.0}{300}=0.020\\).\n\nRatio \\(=\\dfrac{-0.142}{0.020}=-7.1\\).\n\n**Answer: -7.1**"
+    },
+    {
+      "n": 43,
+      "type": "NAT",
+      "text": "Considering ideal gas behavior, the expansion work done (in kJ) when 144 g of water is electrolyzed completely under constant pressure at 300 K is ______.\nUse: Universal gas constant (\\(R\\)) = 8.3 J K\\(^{-1}\\) mol\\(^{-1}\\); Atomic mass (in amu): H = 1, O = 16",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Thermodynamics",
+      "subtopic": "Work in Expansion",
+      "difficulty": "Moderate",
+      "solution": "144 g of water is 8 mol: \\(\\mathrm{8H_2O\\to8H_2+4O_2}\\), 12 mol of gas (the liquid's volume is negligible).\n\n\\(w=-P\\Delta V=-\\Delta n\\,RT=-12\\times8.3\\times300=-29880\\) J \\(=-29.88\\) kJ: the system does 29.88 kJ of work on the surroundings.\n\n**Answer: -29.88**"
+    },
+    {
+      "n": 44,
+      "type": "NAT",
+      "text": "The monomer (X) involved in the synthesis of Nylon 6,6 gives positive carbylamine test. If 10 moles of X are analyzed using Dumas method, the amount (in grams) of nitrogen gas evolved is ______.\nUse: Atomic mass of N (in amu) = 14",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Polymers",
+      "subtopic": "Condensation Polymers",
+      "difficulty": "Easy",
+      "solution": "The monomer with primary amine groups is hexamethylenediamine, \\(\\mathrm{H_2N(CH_2)_6NH_2}\\), with 2 N atoms per molecule.\n\n10 mol of X gives 10 mol of \\(\\mathrm{N_2}\\) \\(=280\\) g.\n\n**Answer: 280**"
+    },
+    {
+      "n": 45,
+      "type": "NAT",
+      "text": "The reaction sequence shown in the figure is carried out with 16 moles of X. The yield of the major product in each step is given below the product in parentheses. The amount (in grams) of S produced is______.\nUse: Atomic mass (in amu): H = 1, C = 12, O = 16, Br = 80",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Cannizzaro Reaction",
+      "difficulty": "Hard",
+      "solution": "Na in dry ether couples two aryl bromides (Wurtz-Fittig) and acid removes the acetals: P = biphenyl-2,2'-dicarbaldehyde, \\(\\mathrm{C_{14}H_{10}O_2}\\) (210). 16 mol X gives 8 mol P.\n\nNaOH: intramolecular Cannizzaro, Q = 2'-(hydroxymethyl)biphenyl-2-carboxylic acid, 4 mol. Soda lime decarboxylates it: R = biphenyl-2-ylmethanol, 2 mol.\n\n\\(\\mathrm{PBr_3}\\): T = 2-(bromomethyl)biphenyl, 1 mol. With R (as its alkoxide, NaH) a Williamson synthesis gives S = bis(biphenyl-2-ylmethyl) ether, \\(\\mathrm{C_{26}H_{22}O}\\) (350), 0.5 mol.\n\nMass of S \\(=0.5\\times350=175\\) g.\n\n**Answer: 175**"
+    },
+    {
+      "n": 46,
+      "type": "MCQ",
+      "text": "The correct match of the group reagents in List-I for precipitating the metal ion given in List-II from solutions, is\n\n| List-I | List-II |\n|---|---|\n| (P) Passing \\(\\mathrm{H_2S}\\) in the presence of \\(\\mathrm{NH_4OH}\\) | (1) \\(\\mathrm{Cu^{2+}}\\) |\n| (Q) \\(\\mathrm{(NH_4)_2CO_3}\\) in the presence of \\(\\mathrm{NH_4OH}\\) | (2) \\(\\mathrm{Al^{3+}}\\) |\n| (R) \\(\\mathrm{NH_4OH}\\) in the presence of \\(\\mathrm{NH_4Cl}\\) | (3) \\(\\mathrm{Mn^{2+}}\\) |\n| (S) Passing \\(\\mathrm{H_2S}\\) in the presence of dilute HCl | (4) \\(\\mathrm{Ba^{2+}}\\) |\n|  | (5) \\(\\mathrm{Mg^{2+}}\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 3; Q → 4; R → 2; S → 1"
+        },
+        {
+          "label": "B",
+          "text": "P → 4; Q → 2; R → 3; S → 1"
+        },
+        {
+          "label": "C",
+          "text": "P → 3; Q → 4; R → 1; S → 5"
+        },
+        {
+          "label": "D",
+          "text": "P → 5; Q → 3; R → 2; S → 4"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "subtopic": "Qualitative Salt Analysis",
+      "difficulty": "Easy",
+      "solution": "(P) Group IV (\\(\\mathrm{H_2S}\\) in ammonia) precipitates MnS: (3).\n(Q) Group V (ammonium carbonate) precipitates \\(\\mathrm{BaCO_3}\\): (4).\n(R) Group III (\\(\\mathrm{NH_4OH/NH_4Cl}\\)) precipitates \\(\\mathrm{Al(OH)_3}\\): (2).\n(S) Group II (\\(\\mathrm{H_2S}\\) in dilute HCl) precipitates CuS: (1).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 47,
+      "type": "MCQ",
+      "text": "The major products obtained from the reactions in List-II are the reactants for the named reactions mentioned in List-I. Match each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) Stephen reaction | (1) Toluene \\(\\xrightarrow{\\text{(i) }\\mathrm{CrO_2Cl_2/CS_2}\\text{; (ii) }\\mathrm{H_3O^+}}\\) |\n| (Q) Sandmeyer reaction | (2) Benzoic acid \\(\\xrightarrow{\\text{(i) }\\mathrm{PCl_5}\\text{; (ii) }\\mathrm{NH_3}\\text{; (iii) }\\mathrm{P_4O_{10}},\\,\\Delta}\\) |\n| (R) Hoffmann bromamide degradation reaction | (3) Nitrobenzene \\(\\xrightarrow{\\text{(i) Fe, HCl; (ii) HCl, }\\mathrm{NaNO_2}\\text{ (273-278 K), }\\mathrm{H_2O}}\\) |\n| (S) Cannizzaro reaction | (4) Toluene \\(\\xrightarrow{\\text{(i) }\\mathrm{Cl_2}/h\\nu,\\ \\mathrm{H_2O}\\text{; (ii) Tollen's reagent; (iii) }\\mathrm{SO_2Cl_2}\\text{; (iv) }\\mathrm{NH_3}}\\) |\n|  | (5) Aniline \\(\\xrightarrow{\\text{(i) }\\mathrm{(CH_3CO)_2O}\\text{, Pyridine; (ii) }\\mathrm{HNO_3,H_2SO_4}\\text{, 288 K; (iii) aq. NaOH}}\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 2; Q → 4; R → 1; S → 3"
+        },
+        {
+          "label": "B",
+          "text": "P → 2; Q → 3; R → 4; S → 1"
+        },
+        {
+          "label": "C",
+          "text": "P → 5; Q → 3; R → 4; S → 2"
+        },
+        {
+          "label": "D",
+          "text": "P → 5; Q → 4; R → 2; S → 1"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Amines",
+      "subtopic": "Named Reactions",
+      "difficulty": "Moderate",
+      "solution": "(1) Etard reaction: benzaldehyde, which has no α-H, the substrate of the Cannizzaro reaction (S).\n(2) Benzoyl chloride, then benzamide, then dehydration to benzonitrile: the substrate of the Stephen reaction (P).\n(3) Aniline, then benzenediazonium chloride: the substrate of the Sandmeyer reaction (Q).\n(4) Benzal chloride hydrolyses to benzaldehyde, Tollens' gives benzoic acid, then benzoyl chloride and benzamide: the substrate of the Hoffmann bromamide reaction (R).\n(5) gives 4-nitroaniline, used in none of them.\n\nP → 2, Q → 3, R → 4, S → 1.\n\n**Answer: (B)**"
+    },
+    {
+      "n": 48,
+      "type": "MCQ",
+      "text": "Match the compounds in List-I with the appropriate observations in List-II and choose the correct option. List-I and List-II are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "P → 1; Q → 5; R → 4; S → 2"
+        },
+        {
+          "label": "B",
+          "text": "P → 2; Q → 5; R → 1; S → 3"
+        },
+        {
+          "label": "C",
+          "text": "P → 5; Q → 2; R → 1; S → 4"
+        },
+        {
+          "label": "D",
+          "text": "P → 2; Q → 1; R → 5; S → 3"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Biomolecules",
+      "subtopic": "Tests for Functional Groups",
+      "difficulty": "Hard",
+      "solution": "(P) has a free α-amino group (ninhydrin gives purple) and a phenolic OH (\\(\\mathrm{FeCl_3}\\) gives violet): (2).\n\n(Q) has no free amino group and no phenol; after complete hydrolysis it gives amino acids (ninhydrin positive) but still no phenol, so no phthalein dye test: (5).\n\n(R) is anilinium chloride; aniline couples with benzenediazonium salt to give a yellow dye: (1).\n\n(S) is an arylhydrazine, which condenses with glucose to give the hydrazone: (3).\n\n**Answer: (B)**"
+    }
+  ]
+}

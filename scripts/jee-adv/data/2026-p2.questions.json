@@ -1,0 +1,1112 @@
+{
+  "year": 2026,
+  "questions": [
+    {
+      "n": 1,
+      "type": "MCQ",
+      "text": "Let \\(\\vec a,\\vec b\\) be two vectors, and let \\(P\\), \\(Q\\) and \\(R\\) be the points with position vectors \\(\\vec a\\), \\(\\vec b\\) and \\(\\vec a+\\vec b\\), respectively, with respect to the origin \\(O\\). If \\(|\\vec a+\\vec b|=\\sqrt{21}\\), \\(|\\vec a-\\vec b|=3\\), and \\(\\vec a\\) and \\((\\vec a-\\vec b)\\) are perpendicular to each other, then the area of the triangle \\(OPR\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt3\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\sqrt3}{2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{3\\sqrt3}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac32\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Vector Algebra",
+      "subtopic": "Cross Product and Area",
+      "difficulty": "Moderate",
+      "solution": "Adding and subtracting \\(|\\vec a+\\vec b|^2=21\\) and \\(|\\vec a-\\vec b|^2=9\\): \\(|\\vec a|^2+|\\vec b|^2=15\\) and \\(\\vec a\\cdot\\vec b=3\\).\n\n\\(\\vec a\\cdot(\\vec a-\\vec b)=0\\) gives \\(|\\vec a|^2=\\vec a\\cdot\\vec b=3\\), so \\(|\\vec b|^2=12\\).\n\nArea of \\(OPR=\\tfrac12|\\vec a\\times(\\vec a+\\vec b)|=\\tfrac12|\\vec a\\times\\vec b|\\), and \\(|\\vec a\\times\\vec b|^2=3\\cdot12-3^2=27\\). Area \\(=\\dfrac{3\\sqrt3}{2}\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 2,
+      "type": "MCQ",
+      "text": "Let \\(T\\) be the tangent to the parabola \\(y^2=16x\\) at the point \\((64,32)\\). Let \\(L\\) be the tangent to the same parabola at another point \\((x_1,y_1)\\) on the parabola. If \\(L\\) and \\(T\\) are perpendicular to each other, then the distance between the point \\((x_1,y_1)\\) and the focus of the parabola, is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{15}{4}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(4\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{17}{4}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(5\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Tangents to Conics",
+      "difficulty": "Moderate",
+      "solution": "For \\(y^2=16x\\), \\(a=4\\) and a point is \\((4t^2,8t)\\). The point \\((64,32)\\) has \\(t=4\\).\n\nTangents at \\(t_1\\), \\(t_2\\) are perpendicular when \\(t_1t_2=-1\\), so \\(t_2=-\\tfrac14\\) and \\((x_1,y_1)=\\left(\\tfrac14,-2\\right)\\).\n\nFocal distance \\(=x_1+a=\\tfrac14+4=\\dfrac{17}{4}\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 3,
+      "type": "MCQ",
+      "text": "Let \\(y:(-\\infty,\\infty)\\to(0,\\infty)\\) be the solution of the differential equation\n\\[\\frac{dy}{dx}=\\frac{e^{5x}y^3+y^3}{e^x+e^xy^4},\\]\nsatisfying \\(y(0)=\\dfrac{1}{\\sqrt2}\\). Then the value of \\(y(\\log_e 2)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sqrt{\\dfrac{5+\\sqrt{35}}{2}}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\sqrt{\\dfrac{7+\\sqrt{53}}{2}}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{7+\\sqrt{53}}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{5+\\sqrt{35}}{2}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Differential Equations",
+      "subtopic": "Variable Separable",
+      "difficulty": "Moderate",
+      "solution": "Separate: \\(\\dfrac{1+y^4}{y^3}\\,dy=\\dfrac{e^{5x}+1}{e^x}\\,dx=(e^{4x}+e^{-x})\\,dx\\).\n\nIntegrating: \\(-\\dfrac{1}{2y^2}+\\dfrac{y^2}{2}=\\dfrac{e^{4x}}{4}-e^{-x}+C\\). At \\(x=0\\), \\(y^2=\\tfrac12\\): \\(-1+\\tfrac14=\\tfrac14-1+C\\), so \\(C=0\\).\n\nAt \\(x=\\log_e2\\): right side \\(=4-\\tfrac12=\\tfrac72\\). With \\(u=y^2\\): \\(u-\\dfrac1u=7\\), so \\(u^2-7u-1=0\\) and \\(u=\\dfrac{7+\\sqrt{53}}{2}\\).\n\nHence \\(y=\\sqrt{\\dfrac{7+\\sqrt{53}}{2}}\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 4,
+      "type": "MCQ",
+      "text": "The value of the definite integral \\(\\displaystyle\\int_0^2\\frac{1}{3^x+3}\\,dx\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac12\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac13\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\log_e3}{3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{\\log_e3}{2}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Definite Integration",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "Easy",
+      "solution": "Let \\(f(x)=\\dfrac{1}{3^x+3}\\). Then \\(f(2-x)=\\dfrac{1}{9\\cdot3^{-x}+3}=\\dfrac{3^x}{3(3+3^x)}\\).\n\nSo \\(f(x)+f(2-x)=\\dfrac{3+3^x}{3(3^x+3)}=\\dfrac13\\).\n\nUsing \\(\\int_0^2f(x)\\,dx=\\int_0^2f(2-x)\\,dx\\): \\(2I=\\int_0^2\\tfrac13\\,dx=\\tfrac23\\), so \\(I=\\dfrac13\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 5,
+      "type": "MSQ",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers. Consider the polynomial function \\(f:\\mathbb R\\to\\mathbb R\\) defined by\n\\[f(x)=\\frac{d^{10}}{dx^{10}}\\left((x^2-1)^{10}\\right),\\quad\\text{for all }x\\in\\mathbb R.\\]\nHere \\(\\dfrac{d^{10}}{dx^{10}}\\left((x^2-1)^{10}\\right)\\) is the 10th order derivative of the function \\((x^2-1)^{10}\\). Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The coefficient of \\(x^8\\) in the polynomial \\(f(x)\\) is \\((-10)\\left(\\dfrac{18!}{8!}\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "The value of \\(f(1)+f(-1)\\) is equal to \\(10!\\,2^{11}\\)"
+        },
+        {
+          "label": "C",
+          "text": "The degree of the polynomial \\(f(x)\\) is \\(10\\)"
+        },
+        {
+          "label": "D",
+          "text": "The constant term of the polynomial \\(f(x)\\) is \\(-\\left(\\dfrac{10!}{5!}\\right)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Binomial Theorem",
+      "subtopic": "General Term",
+      "difficulty": "Moderate",
+      "solution": "\\((x^2-1)^{10}=\\sum_{k=0}^{10}\\binom{10}{k}(-1)^{10-k}x^{2k}\\), of degree 20, so \\(f\\) has degree 10: (C) is true.\n\n(A) \\(x^8\\) comes from \\(x^{18}\\) (\\(k=9\\), coefficient \\(-10\\)), and \\(\\dfrac{d^{10}}{dx^{10}}x^{18}=\\dfrac{18!}{8!}x^8\\). True.\n\n(B) Write \\((x^2-1)^{10}=(x-1)^{10}(x+1)^{10}\\). In the 10th derivative evaluated at \\(x=1\\), every term keeps a factor \\((x-1)\\) except the one where all 10 derivatives fall on \\((x-1)^{10}\\): \\(f(1)=10!\\cdot2^{10}\\). By symmetry \\(f(-1)=10!\\cdot2^{10}\\). Sum \\(=10!\\,2^{11}\\). True.\n\n(D) The constant term comes from \\(x^{10}\\) (\\(k=5\\), coefficient \\(\\binom{10}{5}(-1)^5=-252\\)): it is \\(-252\\cdot10!\\). False.\n\n**Answer: (A), (B), (C)**"
+    },
+    {
+      "n": 6,
+      "type": "MSQ",
+      "text": "Let \\(a,b,c\\) be positive integers in arithmetic progression such that the equation\n\\[ax^2+bx+c=0\\]\nhas only integer solutions. Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(c-b\\) is an integer multiple of \\(a\\)"
+        },
+        {
+          "label": "B",
+          "text": "Both the roots of the equation \\(ax^2+bx+c=0\\) are odd integers"
+        },
+        {
+          "label": "C",
+          "text": "If \\(c=15\\), then \\(ab=8\\)"
+        },
+        {
+          "label": "D",
+          "text": "If \\(b=8\\), then \\(x=3\\) is a root of the equation \\(ax^2+bx+c=0\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Nature of Roots",
+      "difficulty": "Moderate",
+      "solution": "Let the integer roots be \\(r,s\\). Then \\(b=-a(r+s)\\) and \\(c=ars\\), so \\(b\\) and \\(c\\) are multiples of \\(a\\): (A) is true.\n\n\\(2b=a+c\\) gives \\(-2(r+s)=1+rs\\), i.e. \\((r+2)(s+2)=3\\). As \\(a,b,c>0\\), both roots are negative, so \\(r+2=-1\\), \\(s+2=-3\\): the roots are \\(-3\\) and \\(-5\\). (B) is true.\n\nThen \\(b=8a\\), \\(c=15a\\). If \\(c=15\\): \\(a=1\\), \\(b=8\\), \\(ab=8\\). (C) is true.\n\nIf \\(b=8\\) the roots are still \\(-3,-5\\), so \\(x=3\\) is not a root. (D) is false.\n\n**Answer: (A), (B), (C)**"
+    },
+    {
+      "n": 7,
+      "type": "MSQ",
+      "text": "Let \\(L\\) be the straight line joining the points \\(P(1,2,-1)\\) and \\(Q(2,3,1)\\). Let \\(S\\) be the foot of the perpendicular drawn from the point \\(R(4,-1,5)\\) to the line \\(L\\). Another line passing through \\(R\\) intersects \\(L\\) at a point \\(T\\) such that the point \\(S\\) divides the line segment \\(PT\\) internally in the ratio \\(|PS|:|ST|=1:2\\), where \\(|PS|\\) and \\(|ST|\\) are the lengths of the line segments \\(PS\\) and \\(ST\\), respectively. Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The orthocentre of the triangle \\(PRT\\) is \\(\\left(\\dfrac{23}{5},-4,\\dfrac{31}{5}\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "The orthocentre of the triangle \\(PRT\\) is \\((4,3,5)\\)"
+        },
+        {
+          "label": "C",
+          "text": "The area of the triangle \\(PRT\\) is \\(6\\sqrt5\\)"
+        },
+        {
+          "label": "D",
+          "text": "The area of the triangle \\(PRT\\) is \\(18\\sqrt5\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Foot of Perpendicular",
+      "difficulty": "Hard",
+      "solution": "Direction of \\(L\\): \\(\\vec d=(1,1,2)\\), \\(|\\vec d|^2=6\\). \\(\\overrightarrow{PR}=(3,-3,6)\\), \\(\\overrightarrow{PR}\\cdot\\vec d=12\\), so \\(S=P+2\\vec d=(3,4,3)\\).\n\n\\(|PS|:|ST|=1:2\\) gives \\(T=P+6\\vec d=(7,8,11)\\), and \\(|PT|=6\\sqrt6\\). \\(\\overrightarrow{RS}=(-1,5,-2)\\), \\(|RS|=\\sqrt{30}\\).\n\nArea \\(=\\tfrac12\\cdot6\\sqrt6\\cdot\\sqrt{30}=18\\sqrt5\\): (D) true, (C) false.\n\nThe orthocentre \\(H\\) lies on the altitude \\(RS\\): \\(H=(4-\\mu,-1+5\\mu,5-2\\mu)\\). It also satisfies \\(\\overrightarrow{HP}\\cdot\\overrightarrow{RT}=0\\) with \\(\\overrightarrow{RT}=(3,9,6)\\): \\(-18-30\\mu=0\\), \\(\\mu=-\\tfrac35\\). So \\(H=\\left(\\tfrac{23}{5},-4,\\tfrac{31}{5}\\right)\\): (A) true, (B) false.\n\n**Answer: (A), (D)**"
+    },
+    {
+      "n": 8,
+      "type": "MSQ",
+      "text": "Let \\(y=f(x)\\) be the real valued function defined on the interval \\((0,\\infty)\\), satisfying \\(y(1)=0\\) and the differential equation \\(x\\dfrac{dy}{dx}=y-x^3\\). Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The function \\(f\\) has a local minimum at \\(x=\\dfrac{1}{\\sqrt3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "The function \\(f\\) has a local maximum at \\(x=\\dfrac{1}{\\sqrt3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "The function \\(f\\) is increasing in the interval \\((1,2)\\)"
+        },
+        {
+          "label": "D",
+          "text": "If \\(g(x)=4x^3-5x^2+\\dfrac32x\\) for \\(x>0\\), then the number of elements in the set \\(\\{x\\in(0,\\infty):f(x)=g(x)\\}\\) is \\(2\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "Moderate",
+      "solution": "\\(\\dfrac{d}{dx}\\left(\\dfrac yx\\right)=\\dfrac{xy'-y}{x^2}=-x\\), so \\(\\dfrac yx=-\\dfrac{x^2}{2}+C\\); \\(y(1)=0\\) gives \\(C=\\tfrac12\\). So \\(f(x)=\\dfrac{x-x^3}{2}\\).\n\n\\(f'(x)=\\dfrac{1-3x^2}{2}\\) vanishes at \\(x=\\tfrac1{\\sqrt3}\\), and \\(f''=-3x<0\\): a local maximum. (B) true, (A) false. \\(f'<0\\) on \\((1,2)\\): (C) false.\n\n\\(f=g\\): \\(\\tfrac x2-\\tfrac{x^3}{2}=4x^3-5x^2+\\tfrac32x\\) gives \\(x\\left(\\tfrac92x^2-5x+1\\right)=0\\). The quadratic has discriminant \\(25-18=7>0\\) and two positive roots \\(\\tfrac{5\\pm\\sqrt7}{9}\\). So 2 solutions: (D) true.\n\n**Answer: (B), (D)**"
+    },
+    {
+      "n": 9,
+      "type": "MSQ",
+      "text": "Let \\(\\mathbb R\\) denote the set of all real numbers and let \\(i=\\sqrt{-1}\\). Consider the matrices\n\\[S=\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\ \\text{and}\\ T=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}.\\]\nLet \\(a,b,c,d\\) be real numbers such that \\(ST=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}\\). Let \\(H=\\{x+iy:x,y\\in\\mathbb R\\text{ and }y>0\\}\\). Then which of the following statements is (are) TRUE?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{b+ia}{d+ic}=i\\)"
+        },
+        {
+          "label": "B",
+          "text": "If \\(\\omega=\\dfrac{-1+i\\sqrt3}{2}\\), then \\(\\dfrac{a\\omega+b}{c\\omega+d}=\\omega\\)"
+        },
+        {
+          "label": "C",
+          "text": "If \\(m\\) is an integer greater than 2 such that \\((ST)^2=(ST)^m\\), then \\(m\\) is an integer multiple of 8"
+        },
+        {
+          "label": "D",
+          "text": "If \\(z\\in H\\), then \\(\\dfrac{az+b}{cz+d}\\in H\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Complex Numbers",
+      "subtopic": "Cube Roots of Unity",
+      "difficulty": "Hard",
+      "solution": "\\(ST=\\begin{bmatrix}0&-1\\\\1&1\\end{bmatrix}\\): \\(a=0,b=-1,c=1,d=1\\).\n\n(A) \\(\\dfrac{-1}{1+i}=\\dfrac{-1+i}{2}\\neq i\\). False.\n\n(B) \\(\\dfrac{-1}{\\omega+1}=\\dfrac{-1}{-\\omega^2}=\\dfrac1{\\omega^2}=\\omega\\). True.\n\n(C) \\(ST\\) has trace 1 and determinant 1, so \\((ST)^2-ST+I=0\\), \\((ST)^3=-I\\) and \\((ST)^6=I\\), with no smaller power equal to \\(I\\). \\((ST)^m=(ST)^2\\) exactly when \\(m\\equiv2\\pmod 6\\): \\(m=8,14,\\ldots\\), and 14 is not a multiple of 8. False.\n\n(D) \\(w=\\dfrac{-1}{z+1}\\). \\(\\operatorname{Im}w=\\dfrac{\\operatorname{Im}z}{|z+1|^2}>0\\) when \\(\\operatorname{Im}z>0\\). True.\n\n**Answer: (B), (D)**"
+    },
+    {
+      "n": 10,
+      "type": "NAT",
+      "text": "Let \\(\\mathbb N\\) denote the set of all positive integers. Consider the sets \\(A=\\{1,2,3,4,5\\}\\) and \\(B=\\{1,2,3,4,5,6,7\\}\\). Let \\(S\\) be the set of all functions \\(f:A\\to B\\) such that \\(f(2)\\neq2\\) and \\(f(4)\\neq4\\). Consider the set\n\\[T=\\{f\\in S:\\text{there exists a function }g:B\\to\\mathbb N\\text{ such that }g(f(x))=2x\\text{ for all }x\\in A\\}.\\]\nThen the number of elements in the set \\(T\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Functions",
+      "difficulty": "Moderate",
+      "solution": "Since the values \\(2x\\) are distinct, \\(g\\circ f\\) is one-one, so \\(f\\) must be one-one; conversely any one-one \\(f\\) has such a \\(g\\). So \\(T\\) is the set of one-one \\(f:A\\to B\\) with \\(f(2)\\neq2\\), \\(f(4)\\neq4\\).\n\nOne-one maps: \\(7\\cdot6\\cdot5\\cdot4\\cdot3=2520\\). With \\(f(2)=2\\): \\(6\\cdot5\\cdot4\\cdot3=360\\); same with \\(f(4)=4\\); with both: \\(5\\cdot4\\cdot3=60\\).\n\n\\(|T|=2520-360-360+60=1860\\).\n\n**Answer: 1860**"
+    },
+    {
+      "n": 11,
+      "type": "NAT",
+      "text": "A bookshelf contains 6 distinct books of Mathematics and 5 distinct books of Physics. From these 11 books, 6 books are chosen at random. Let \\(X\\) be the absolute value of the difference between the number of Mathematics books chosen and the number of Physics books chosen. If \\(\\alpha\\) is the mean of the random variable \\(X\\), then the value of \\(77\\alpha\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Probability",
+      "subtopic": "Random Variables and Expectation",
+      "difficulty": "Moderate",
+      "solution": "With \\(m\\) Mathematics books (\\(m=1,\\ldots,6\\)), \\(X=|2m-6|\\). Out of \\(\\binom{11}{6}=462\\) choices:\n\n\\(m=1\\): \\(6\\) ways, \\(X=4\\); \\(m=2\\): \\(75\\), \\(X=2\\); \\(m=3\\): \\(200\\), \\(X=0\\); \\(m=4\\): \\(150\\), \\(X=2\\); \\(m=5\\): \\(30\\), \\(X=4\\); \\(m=6\\): \\(1\\), \\(X=6\\).\n\n\\(\\alpha=\\dfrac{24+150+300+120+6}{462}=\\dfrac{600}{462}=\\dfrac{100}{77}\\), so \\(77\\alpha=100\\).\n\n**Answer: 100**"
+    },
+    {
+      "n": 12,
+      "type": "NAT",
+      "text": "Consider a data consisting of 10 observations \\(x_1,x_2,\\ldots,x_{10}\\), whose mean is 5 and variance is 7. If the mean and the variance of the first 8 observations \\(x_1,x_2,\\ldots,x_8\\) are 4 and 3.5, respectively, and \\(x_9<x_{10}\\), then the value of \\(3x_9+2x_{10}\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Statistics",
+      "subtopic": "Variance and Standard Deviation",
+      "difficulty": "Easy",
+      "solution": "All 10: \\(\\sum x=50\\), \\(\\sum x^2=10(7+25)=320\\). First 8: \\(\\sum x=32\\), \\(\\sum x^2=8(3.5+16)=156\\).\n\nSo \\(x_9+x_{10}=18\\) and \\(x_9^2+x_{10}^2=164\\), giving \\(x_9x_{10}=80\\): \\(x_9=8\\), \\(x_{10}=10\\).\n\n\\(3x_9+2x_{10}=24+20=44\\).\n\n**Answer: 44**"
+    },
+    {
+      "n": 13,
+      "type": "NAT",
+      "text": "Consider the ellipse \\(E\\) given by \\(\\dfrac{x^2}{18}+\\dfrac{y^2}{12}=1\\). Let \\(H\\) be the hyperbola whose eccentricity is the reciprocal of the eccentricity of \\(E\\) and whose foci are the same as that of \\(E\\). Let \\(P\\) and \\(Q\\) be the points of intersection of \\(H\\) and the parabola \\(\\sqrt5\\,y=x^2\\) in the first quadrant. Let \\(d\\) be the distance between \\(P\\) and \\(Q\\).\n\nIf \\(a\\) and \\(b\\) are the integers such that \\(d^2=a+b\\sqrt5\\), then the value of \\(a-b\\) is __________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Hyperbola",
+      "difficulty": "Hard",
+      "solution": "For \\(E\\): \\(e^2=1-\\tfrac{12}{18}=\\tfrac13\\), foci \\((\\pm\\sqrt6,0)\\). For \\(H\\): \\(e=\\sqrt3\\) and \\(Ae=\\sqrt6\\), so \\(A^2=2\\), \\(B^2=A^2(e^2-1)=4\\): \\(\\dfrac{x^2}{2}-\\dfrac{y^2}{4}=1\\).\n\nWith \\(x^2=\\sqrt5\\,y\\): \\(\\dfrac{\\sqrt5\\,y}{2}-\\dfrac{y^2}{4}=1\\), i.e. \\(y^2-2\\sqrt5\\,y+4=0\\), \\(y=\\sqrt5\\pm1\\), and \\(x^2=5\\pm\\sqrt5\\).\n\n\\(d^2=(x_1-x_2)^2+(y_1-y_2)^2=10-2\\sqrt{20}+4=14-4\\sqrt5\\). So \\(a=14\\), \\(b=-4\\), \\(a-b=18\\).\n\n**Answer: 18**"
+    },
+    {
+      "n": 14,
+      "type": "NAT",
+      "text": "For a real number \\(\\alpha\\), let \\([\\alpha]\\) denote the greatest integer less than or equal to \\(\\alpha\\). For a finite set \\(S\\), let \\(|S|\\) denote the number of elements in the set \\(S\\).\n\nConsider the functions \\(f:(-3,3)\\to(-\\infty,\\infty)\\) and \\(g:(-3,3)\\to(-\\infty,\\infty)\\) defined by\n\\[f(x)=[x^3]\\log_e\\left(1+\\sin^2(\\pi(x-[x]))\\right)\\]\nand\n\\[g(x)=x^3\\sin^2\\left(\\pi\\log_e(1+x-[x])\\right).\\]\nLet \\(A=\\{x\\in(-3,3):f\\text{ is discontinuous at }x\\}\\) and \\(B=\\{x\\in(-3,3):g\\text{ is discontinuous at }x\\}\\).\n\nThen the value of \\(|A|+2|B|-|A\\cap B|\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Limits and Continuity",
+      "subtopic": "Continuity and Differentiability",
+      "difficulty": "Hard",
+      "solution": "\\(\\sin^2(\\pi(x-[x]))=\\sin^2\\pi x\\), so \\(h(x)=\\log_e(1+\\sin^2\\pi x)\\) is continuous and vanishes exactly at integers.\n\n\\([x^3]\\) jumps where \\(x^3\\) is an integer in \\((-27,27)\\): 53 points. There \\(f\\) is discontinuous unless \\(h=0\\), i.e. unless \\(x\\) is an integer (\\(x=-2,-1,0,1,2\\)). So \\(|A|=53-5=48\\).\n\nAt an integer, \\(x-[x]\\) jumps from near 1 to 0, so \\(\\sin^2(\\pi\\log_e(1+x-[x]))\\) jumps from \\(\\sin^2(\\pi\\log_e2)\\neq0\\) to 0. \\(g\\) is discontinuous at each integer except \\(0\\) (where \\(x^3=0\\)): \\(B=\\{-2,-1,1,2\\}\\), \\(|B|=4\\), and \\(A\\cap B=\\varnothing\\).\n\n\\(48+8-0=56\\).\n\n**Answer: 56**"
+    },
+    {
+      "n": 15,
+      "type": "NAT",
+      "text": "Consider the curve \\(C_1\\) given by \\(y=e^{-x}\\) for \\(x\\in[0,10\\pi]\\), and the curve \\(C_2\\) given by \\(y=e^{-x}(\\sin x+\\cos x)\\) for \\(x\\in[0,10\\pi]\\). Let \\(n\\) be the total number of points of intersection of the curves \\(C_1\\) and \\(C_2\\). Suppose that \\(\\alpha_1,\\alpha_2,\\ldots,\\alpha_n\\in[0,10\\pi]\\) are the \\(x\\)-coordinates of the points of intersection of \\(C_1\\) and \\(C_2\\) such that \\(\\alpha_1<\\alpha_2<\\cdots<\\alpha_n\\).\n\nThe value of \\(n\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Trigonometric Equations",
+      "subtopic": "General Solutions",
+      "difficulty": "Moderate",
+      "solution": "\\(e^{-x}=e^{-x}(\\sin x+\\cos x)\\iff\\sin x+\\cos x=1\\iff\\sin\\left(x+\\tfrac\\pi4\\right)=\\tfrac1{\\sqrt2}\\), so \\(x=2k\\pi\\) or \\(x=\\tfrac\\pi2+2k\\pi\\).\n\nIn \\([0,10\\pi]\\): \\(x=0,2\\pi,\\ldots,10\\pi\\) (6 values) and \\(x=\\tfrac\\pi2,\\tfrac{5\\pi}2,\\ldots,\\tfrac{17\\pi}2\\) (5 values). \\(n=11\\).\n\n**Answer: 11**"
+    },
+    {
+      "n": 16,
+      "type": "NAT",
+      "text": "Consider the curve \\(C_1\\) given by \\(y=e^{-x}\\) for \\(x\\in[0,10\\pi]\\), and the curve \\(C_2\\) given by \\(y=e^{-x}(\\sin x+\\cos x)\\) for \\(x\\in[0,10\\pi]\\). Let \\(n\\) be the total number of points of intersection of the curves \\(C_1\\) and \\(C_2\\). Suppose that \\(\\alpha_1,\\alpha_2,\\ldots,\\alpha_n\\in[0,10\\pi]\\) are the \\(x\\)-coordinates of the points of intersection of \\(C_1\\) and \\(C_2\\) such that \\(\\alpha_1<\\alpha_2<\\cdots<\\alpha_n\\).\n\nLet \\(\\beta\\) be the area of the region enclosed between the curves \\(C_1\\), \\(C_2\\), and the lines \\(x=\\alpha_1\\) and \\(x=\\alpha_4\\). Then the value of \\(-\\dfrac1\\pi\\log_e\\left(\\beta-2e^{-\\frac\\pi2}\\right)\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Between Curves",
+      "difficulty": "Hard",
+      "solution": "\\(\\alpha_1=0,\\ \\alpha_2=\\tfrac\\pi2,\\ \\alpha_3=2\\pi,\\ \\alpha_4=\\tfrac{5\\pi}2\\).\n\nAn antiderivative of \\(e^{-x}(\\sin x+\\cos x-1)\\) is \\(F(x)=e^{-x}(1-\\cos x)\\). The integrand is positive on \\((0,\\tfrac\\pi2)\\), negative on \\((\\tfrac\\pi2,2\\pi)\\), positive on \\((2\\pi,\\tfrac{5\\pi}2)\\).\n\n\\(F(0)=0,\\ F(\\tfrac\\pi2)=e^{-\\pi/2},\\ F(2\\pi)=0,\\ F(\\tfrac{5\\pi}2)=e^{-5\\pi/2}\\), so \\(\\beta=e^{-\\pi/2}+e^{-\\pi/2}+e^{-5\\pi/2}\\).\n\n\\(\\beta-2e^{-\\pi/2}=e^{-5\\pi/2}\\), and \\(-\\dfrac1\\pi\\cdot\\left(-\\dfrac{5\\pi}{2}\\right)=2.5\\).\n\n**Answer: 2.5**"
+    },
+    {
+      "n": 17,
+      "type": "NAT",
+      "text": "Consider the ellipses given by \\(x^2+4y^2=1\\) and \\(4x^2+y^2=1\\).\n\nLet \\(P\\) be the point in the first quadrant where the given ellipses intersect. If \\(\\theta\\) is the acute angle between the tangents to the given ellipses at the point \\(P\\), then the value of \\(4\\tan\\theta\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Ellipse",
+      "difficulty": "Moderate",
+      "solution": "Solving, \\(x^2=y^2=\\tfrac15\\): \\(P=\\left(\\tfrac1{\\sqrt5},\\tfrac1{\\sqrt5}\\right)\\).\n\nSlopes at \\(P\\): for \\(x^2+4y^2=1\\), \\(y'=-\\dfrac{x}{4y}=-\\tfrac14\\); for \\(4x^2+y^2=1\\), \\(y'=-\\dfrac{4x}{y}=-4\\).\n\n\\(\\tan\\theta=\\left|\\dfrac{-\\frac14+4}{1+1}\\right|=\\dfrac{15}{8}\\), so \\(4\\tan\\theta=7.5\\).\n\n**Answer: 7.5**"
+    },
+    {
+      "n": 18,
+      "type": "NAT",
+      "text": "Consider the ellipses given by \\(x^2+4y^2=1\\) and \\(4x^2+y^2=1\\).\n\nIf \\(\\alpha\\) is the area of the common region that lies inside both the given ellipses, then the value of \\(\\cot\\alpha\\) is ___________.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area of Bounded Regions",
+      "difficulty": "Hard",
+      "solution": "In polar form, for \\(0\\le\\theta\\le\\tfrac\\pi4\\) the inner curve is \\(4x^2+y^2=1\\): \\(r^2=\\dfrac{1}{4\\cos^2\\theta+\\sin^2\\theta}\\).\n\nBy symmetry the common area is 8 times the area for \\(0\\le\\theta\\le\\tfrac\\pi4\\):\n\\[\\alpha=8\\int_0^{\\pi/4}\\frac{d\\theta}{2(4\\cos^2\\theta+\\sin^2\\theta)}=4\\int_0^{\\pi/4}\\frac{\\sec^2\\theta\\,d\\theta}{4+\\tan^2\\theta}=2\\tan^{-1}\\tfrac12.\\]\n\n\\(\\tan\\alpha=\\dfrac{2\\cdot\\frac12}{1-\\frac14}=\\dfrac43\\), so \\(\\cot\\alpha=\\dfrac34=0.75\\).\n\n**Answer: 0.75**"
+    },
+    {
+      "n": 19,
+      "type": "MCQ",
+      "text": "A metal wire of cross-sectional area \\(0.5\\ \\mathrm{mm^2}\\) and length 100 m is connected across a battery of e.m.f. 2 V and internal resistance \\(1\\ \\Omega\\). The density, atomic mass and electrical conductivity of the metal are \\(6.35\\times10^3\\ \\mathrm{kg\\,m^{-3}}\\), 63.5 gm/mole and \\(2\\times10^8\\ \\mathrm{mho\\,m^{-1}}\\), respectively. Assuming one conduction electron per atom of the metal, the drift velocity (in \\(\\mathrm{mm\\,s^{-1}}\\)) of the electrons in the wire is:\n[Take Avogadro's number as \\(6\\times10^{23}\\) and charge of the electron as \\(1.6\\times10^{-19}\\) C.]",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.052"
+        },
+        {
+          "label": "B",
+          "text": "0.104"
+        },
+        {
+          "label": "C",
+          "text": "0.208"
+        },
+        {
+          "label": "D",
+          "text": "0.156"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift Velocity",
+      "difficulty": "Moderate",
+      "solution": "Resistance \\(R=\\dfrac{L}{\\sigma A}=\\dfrac{100}{2\\times10^8\\times0.5\\times10^{-6}}=1\\ \\Omega\\), so \\(I=\\dfrac{2}{1+1}=1\\) A.\n\nElectron density \\(n=\\dfrac{\\rho N_A}{M}=\\dfrac{6.35\\times10^3\\times6\\times10^{23}}{63.5\\times10^{-3}}=6\\times10^{28}\\ \\mathrm{m^{-3}}\\).\n\n\\(v_d=\\dfrac{I}{neA}=\\dfrac{1}{6\\times10^{28}\\times1.6\\times10^{-19}\\times0.5\\times10^{-6}}=2.08\\times10^{-4}\\ \\mathrm{m\\,s^{-1}}=0.208\\ \\mathrm{mm\\,s^{-1}}\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 20,
+      "type": "MCQ",
+      "text": "A nuclear reactor starts producing a radioactive nuclide \\(X\\) from \\(t=0\\), at a constant rate of \\(\\alpha\\) per second. Each decay of \\(X\\) produces energy \\(E_0\\), which is utilized to heat a liquid of mass \\(m\\) and specific heat \\(s\\). Assuming no heat loss from the liquid and taking \\(\\lambda\\) as the decay constant of \\(X\\), the rate of increase in the temperature of the liquid is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{\\alpha E_0}{ms}\\left(1-e^{-\\lambda t}\\right)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{\\alpha E_0}{ms}\\left(e^{\\lambda t}-1\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{\\lambda E_0}{ms}\\left(1-e^{-\\lambda t}\\right)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{E_0}{ms}\\left(\\alpha-\\lambda e^{-\\lambda t}\\right)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactive Decay",
+      "difficulty": "Moderate",
+      "solution": "\\(\\dfrac{dN}{dt}=\\alpha-\\lambda N\\) with \\(N(0)=0\\) gives \\(N=\\dfrac{\\alpha}{\\lambda}\\left(1-e^{-\\lambda t}\\right)\\).\n\nDecays per second \\(=\\lambda N=\\alpha\\left(1-e^{-\\lambda t}\\right)\\), so the power is \\(\\alpha E_0\\left(1-e^{-\\lambda t}\\right)=ms\\dfrac{dT}{dt}\\).\n\n\\(\\dfrac{dT}{dt}=\\dfrac{\\alpha E_0}{ms}\\left(1-e^{-\\lambda t}\\right)\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 21,
+      "type": "MCQ",
+      "text": "A beam of polychromatic light passes through a thin prism of prism angle \\(6^\\circ\\). The refractive index of the material of the prism varies with wavelength \\((\\lambda)\\) as \\(n(\\lambda)=\\alpha\\lambda+\\dfrac{\\beta}{\\lambda^2}\\), where \\(\\alpha=3\\ \\mu\\mathrm m^{-1}\\) and \\(\\beta=0.096\\ \\mu\\mathrm m^2\\). If \\(\\lambda_{\\min}\\) is the wavelength at which the angle of minimum deviation \\(D_m\\) is smallest, then the correct value of \\(D_m\\) at \\(\\lambda_{\\min}\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(6.4^\\circ\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(4.8^\\circ\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(3.2^\\circ\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(2.4^\\circ\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Ray Optics",
+      "subtopic": "Prism and Dispersion",
+      "difficulty": "Moderate",
+      "solution": "For a thin prism \\(D_m=(n-1)A\\), smallest where \\(n\\) is smallest.\n\n\\(\\dfrac{dn}{d\\lambda}=\\alpha-\\dfrac{2\\beta}{\\lambda^3}=0\\) gives \\(\\lambda^3=\\dfrac{2\\times0.096}{3}=0.064\\), so \\(\\lambda_{\\min}=0.4\\ \\mu\\)m.\n\n\\(n=3(0.4)+\\dfrac{0.096}{0.16}=1.8\\), and \\(D_m=0.8\\times6^\\circ=4.8^\\circ\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 22,
+      "type": "MCQ",
+      "text": "A particle of mass \\(m\\), and angular momentum \\(\\ell\\) is moving in a circular orbit of radius \\(r_0\\) under the influence of an attractive force \\(\\vec F(r)=-\\dfrac{k}{r^2}\\hat r\\). Keeping its angular momentum unchanged, the particle is displaced radially by a small distance \\(\\delta r\\ll r_0\\), due to which its radial distance varies periodically. The corresponding time period is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{2\\pi\\ell^3}{mk^2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(2\\pi\\sqrt{\\dfrac mk}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{2\\pi\\ell^3}{3mk^2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{2\\pi\\ell^3}{5mk^2}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Gravitation",
+      "subtopic": "Orbital Motion",
+      "difficulty": "Hard",
+      "solution": "Radial motion: \\(m\\ddot r=\\dfrac{\\ell^2}{mr^3}-\\dfrac{k}{r^2}\\). The circular orbit has \\(r_0=\\dfrac{\\ell^2}{mk}\\).\n\nFor \\(r=r_0+x\\): \\(m\\ddot x=\\left(-\\dfrac{3\\ell^2}{mr_0^4}+\\dfrac{2k}{r_0^3}\\right)x=-\\dfrac{k}{r_0^3}x\\), so \\(\\omega^2=\\dfrac{k}{mr_0^3}=\\dfrac{m^2k^4}{\\ell^6}\\).\n\n\\(T=\\dfrac{2\\pi}{\\omega}=\\dfrac{2\\pi\\ell^3}{mk^2}\\) (the same as the orbital period: the perturbed orbit is a closed ellipse).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 23,
+      "type": "MSQ",
+      "text": "Consider two isosceles prisms 1 and 2 with prism angles \\(A_1\\) and \\(A_2\\) and refractive indices \\(n_1\\) and \\(n_2\\), respectively, as shown in the figure. The faces \\(a_1b_1\\) and \\(a_2b_2\\) are parallel to each other and perpendicular to the mirror \\(M\\). If a ray of light is incident on the face \\(a_1c_1\\) and emerges from the face \\(a_2c_2\\), then the correct statement(s) is/are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "If both the prisms are at minimum deviation condition, then \\(\\dfrac{n_2}{n_1}=\\sin\\left(\\dfrac{A_1}{2}\\right)\\Big/\\sin\\left(\\dfrac{A_2}{2}\\right)\\)."
+        },
+        {
+          "label": "B",
+          "text": "If prism 2 is at minimum deviation condition, then \\(\\sin i_1=n_2\\sin\\left(\\dfrac{A_2}{2}\\right)\\) is always true."
+        },
+        {
+          "label": "C",
+          "text": "If both the prisms 1 and 2 are thin and are at minimum deviation condition with angles of deviation \\(\\delta_{m1}\\) and \\(\\delta_{m2}\\), respectively, then \\(\\theta=\\dfrac{\\delta_{m1}}{2(n_1-1)}+\\dfrac{\\delta_{m2}}{2(n_2-1)}\\)."
+        },
+        {
+          "label": "D",
+          "text": "If prism 1 is at minimum deviation condition, then \\(\\sin i_2=n_1\\sin\\left(\\dfrac{A_1}{2}\\right)\\) is always true."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Ray Optics",
+      "subtopic": "Prism and Dispersion",
+      "difficulty": "Hard",
+      "solution": "The faces \\(a_1b_1\\) and \\(a_2b_2\\) are perpendicular to the mirror, so their normals are parallel to it. Reflection at \\(M\\) keeps the angle a ray makes with the mirror's plane, so the ray leaving \\(a_1b_1\\) at angle \\(e_1\\) meets \\(a_2b_2\\) at \\(i_2=e_1\\).\n\n(D) At minimum deviation of prism 1, \\(\\sin e_1=n_1\\sin\\dfrac{A_1}{2}\\), so \\(\\sin i_2=n_1\\sin\\dfrac{A_1}{2}\\). True.\n\n(A) If prism 2 is also at minimum deviation, \\(\\sin i_2=n_2\\sin\\dfrac{A_2}{2}\\). Equating, \\(\\dfrac{n_2}{n_1}=\\sin\\dfrac{A_1}{2}\\Big/\\sin\\dfrac{A_2}{2}\\). True.\n\n(B) Prism 2's minimum deviation fixes \\(i_2\\) (and \\(e_2\\)), not \\(i_1\\). False.\n\n(C) In the figure, \\(\\theta=\\dfrac{A_1}{2}+\\dfrac{A_2}{2}\\), and a thin prism at minimum deviation has \\(A=\\dfrac{\\delta_m}{n-1}\\). So \\(\\theta=\\dfrac{\\delta_{m1}}{2(n_1-1)}+\\dfrac{\\delta_{m2}}{2(n_2-1)}\\). True.\n\n**Answer: (A), (C), (D)**"
+    },
+    {
+      "n": 24,
+      "type": "MSQ",
+      "text": "In a vacuum chamber, a particle of charge \\(1\\ \\mu\\)C and mass 1 mg is projected with a velocity \\((\\hat i+2\\hat j)\\ \\mathrm{m\\,s^{-1}}\\) from the \\(XZ\\) plane at time \\(t=0\\) in an electric field of \\(1\\,\\hat i\\ \\mathrm{V\\,m^{-1}}\\). At \\(t=0.2\\) s, the electric field is switched off and a magnetic field of \\(6\\,\\hat j\\) T is switched on. The acceleration due to gravity is \\(-10\\,\\hat j\\ \\mathrm{m\\,s^{-2}}\\). Correct option(s) is/are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "The vertical distance of the particle from the \\(XZ\\) plane at \\(t=0.3\\) s is 15 cm."
+        },
+        {
+          "label": "B",
+          "text": "The vertical distance of the particle from the \\(XZ\\) plane at \\(t=0.4\\) s is 10 cm."
+        },
+        {
+          "label": "C",
+          "text": "The radius of the trajectory of the particle for \\(t>0.2\\) s is 20 cm."
+        },
+        {
+          "label": "D",
+          "text": "The particle will be in the \\(XZ\\) plane at \\(t=0.35\\) s."
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Motion in Combined Fields",
+      "difficulty": "Moderate",
+      "solution": "\\(q/m=1\\ \\mathrm{C\\,kg^{-1}}\\), so the electric acceleration is \\(1\\,\\hat i\\ \\mathrm{m\\,s^{-2}}\\).\n\nAt \\(t=0.2\\) s: \\(v_x=1.2\\), \\(v_y=2-10(0.2)=0\\), \\(y=2(0.2)-5(0.2)^2=0.2\\) m.\n\nThen \\(\\vec B\\) is along \\(\\hat j\\), so the magnetic force stays in the \\(XZ\\) plane: a circle of radius \\(r=\\dfrac{mv}{qB}=\\dfrac{1.2}{6}=0.2\\) m = 20 cm. (C) true.\n\nVertically only gravity acts, from rest at \\(y=0.2\\) m: \\(y=0.2-5(t-0.2)^2\\). At \\(t=0.3\\) s, \\(y=0.15\\) m: (A) true. At \\(t=0.4\\) s, \\(y=0\\): (B) false, and the particle reaches the \\(XZ\\) plane at 0.4 s, not 0.35 s: (D) false.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 25,
+      "type": "MSQ",
+      "text": "Two charges \\(Q_1=q\\) and \\(Q_2=mq\\) are placed at the points \\(P_1(a,b)\\) and \\(P_2(ma,mb)\\), respectively, in the \\(XY\\) plane, where \\(a,b\\neq0\\) and \\(m\\neq0,1\\). If \\(V_1\\) is the potential at a point in the \\(XY\\) plane due to charge \\(Q_1\\) and \\(V_2\\) is the potential at that point due to charge \\(Q_2\\). Correct statement(s) for the points at which \\(|V_1|=|V_2|\\) is/are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "For \\(m=-1\\), locus of these points is \\(ax+by=0\\)."
+        },
+        {
+          "label": "B",
+          "text": "For \\(m=2\\), the locus of these points is a circle of radius \\(\\dfrac23\\sqrt{a^2+b^2}\\) centered at \\(\\left(\\dfrac23a,\\dfrac23b\\right)\\)"
+        },
+        {
+          "label": "C",
+          "text": "For \\(m=-2\\), the locus of these points is a circle of radius \\(2\\sqrt{a^2+b^2}\\) centered at \\((2a,2b)\\)"
+        },
+        {
+          "label": "D",
+          "text": "For \\(m=-3\\), locus of these points is \\(3bx+3ay=0\\)."
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "subtopic": "Electric Potential",
+      "difficulty": "Hard",
+      "solution": "\\(|V_1|=|V_2|\\) means \\(\\dfrac{1}{r_1}=\\dfrac{|m|}{r_2}\\), i.e. \\(r_2^2=m^2r_1^2\\).\n\n(A) \\(m=-1\\): \\(r_1=r_2\\) with \\(P_2=(-a,-b)\\): the perpendicular bisector through the origin, \\(ax+by=0\\). True.\n\n(B) \\(m=2\\): \\((x-2a)^2+(y-2b)^2=4[(x-a)^2+(y-b)^2]\\) gives \\(x^2+y^2-\\tfrac43ax-\\tfrac43by=0\\): centre \\(\\left(\\tfrac23a,\\tfrac23b\\right)\\), radius \\(\\tfrac23\\sqrt{a^2+b^2}\\). True.\n\n(C) \\(m=-2\\): \\((x+2a)^2+(y+2b)^2=4[(x-a)^2+(y-b)^2]\\) gives \\(x^2+y^2-4ax-4by=0\\): centre \\((2a,2b)\\), radius \\(2\\sqrt{a^2+b^2}\\). True.\n\n(D) \\(m=-3\\): \\(|m|\\neq1\\), so the locus is a circle, not a line. False.\n\n**Answer: (A), (B), (C)**"
+    },
+    {
+      "n": 26,
+      "type": "MSQ",
+      "text": "Consider an electric dipole comprising two charges \\(+q\\) and \\(-q\\) each with mass \\(m\\), separated by a fixed distance \\(d\\) and initially at rest with its dipole moment pointing along \\(\\hat i\\). A uniform electric field \\(E\\hat j\\) is turned on at time \\(t=0\\) and it is turned off at \\(t=t_f\\), when the dipole moment makes an angle \\(\\theta_f\\) with \\(\\hat i\\). Neglecting any sources of energy loss, correct option(s) is/are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "The center of mass of the dipole is deflected towards \\(\\hat j\\) in the presence of the field."
+        },
+        {
+          "label": "B",
+          "text": "If the magnitude of the final angular velocity \\(\\omega_f=\\sqrt{\\dfrac{2qE}{md}}\\), then \\(\\theta_f=\\dfrac\\pi6\\)."
+        },
+        {
+          "label": "C",
+          "text": "If \\(\\theta_f=\\pi/3\\), then the change in kinetic energy of the dipole is given by \\(2\\sqrt3\\,qEd\\)."
+        },
+        {
+          "label": "D",
+          "text": "For \\(\\theta_f=\\pi/4\\), the dipole rotates around its center of mass with a constant angular velocity after \\(t>t_f\\)."
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "subtopic": "Electric Dipole",
+      "difficulty": "Hard",
+      "solution": "(A) The net force in a uniform field is zero, so the centre of mass does not move. False.\n\nAt angle \\(\\theta\\) from \\(\\hat i\\) (turning towards \\(\\hat j\\)), \\(U=-qEd\\sin\\theta\\), so the kinetic energy gained is \\(qEd\\sin\\theta\\). With \\(I=2m\\left(\\tfrac d2\\right)^2=\\tfrac{md^2}{2}\\): \\(\\tfrac12I\\omega^2=qEd\\sin\\theta\\), \\(\\omega^2=\\dfrac{4qE\\sin\\theta}{md}\\).\n\n(B) \\(\\omega_f^2=\\dfrac{2qE}{md}\\) gives \\(\\sin\\theta_f=\\tfrac12\\): \\(\\theta_f=\\tfrac\\pi6\\), though \\(\\tfrac{5\\pi}6\\) on the way back also fits.\n\n(C) \\(\\Delta K=qEd\\sin\\tfrac\\pi3=\\tfrac{\\sqrt3}{2}qEd\\). False.\n\n(D) Once the field is off there is no torque, so \\(\\omega\\) stays constant. True.\n\n**Answer: (B), (D)**"
+    },
+    {
+      "n": 27,
+      "type": "MSQ",
+      "text": "Ten moles of an ideal monoatomic gas, initially in state \\(\\boldsymbol a\\) at atmospheric pressure and temperature \\(T_a=27^\\circ\\)C, is enclosed in a metal cylinder of volume \\(V_0\\) fitted with a frictionless piston. The gas is suddenly compressed to state \\(\\boldsymbol b\\) with volume \\(V_0/3\\). Now, keeping the piston stationary, the cylinder is submerged in a water bath of temperature \\(11^\\circ\\)C until the gas reaches the temperature of the water bath, which is denoted as state \\(\\boldsymbol c\\). Finally, while still in the water bath, the piston is brought slowly to its initial position, which is denoted as state \\(\\boldsymbol f\\). If \\(R\\) is universal gas constant, then the correct option(s) is/are:\n[Given: \\(9^{1/3}=2.08\\)]",
+      "options": [
+        {
+          "label": "A",
+          "text": "The schematic P-V diagram of the processes described above is the one shown in the figure."
+        },
+        {
+          "label": "B",
+          "text": "The change in internal energy in going from state \\(\\boldsymbol a\\) to \\(\\boldsymbol b\\) is 4860R."
+        },
+        {
+          "label": "C",
+          "text": "The net change in the internal energy in the whole process is \\(-240\\)R."
+        },
+        {
+          "label": "D",
+          "text": "The pressure and temperature of the state \\(\\boldsymbol b\\) are 2.08 times the atmospheric pressure and 624 K, respectively."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "subtopic": "Adiabatic Process",
+      "difficulty": "Moderate",
+      "solution": "\\(a\\to b\\) is adiabatic (sudden), \\(\\gamma=\\tfrac53\\): \\(T_b=300\\times3^{2/3}=300\\times2.08=624\\) K and \\(P_b=P_a\\,3^{5/3}=6.24P_a\\). (D) is false (the pressure is 6.24 times, not 2.08).\n\n\\(\\Delta U_{ab}=nC_V\\Delta T=10\\cdot\\tfrac32R\\cdot324=4860R\\). (B) true.\n\n\\(b\\to c\\) is isochoric cooling to 284 K, then \\(c\\to f\\) an isothermal expansion back to \\(V_0\\), ending below \\(a\\) on the \\(P\\)-\\(V\\) diagram. That is the diagram shown: (A) true.\n\nNet \\(\\Delta U=10\\cdot\\tfrac32R\\,(284-300)=-240R\\). (C) true.\n\n**Answer: (A), (B), (C)**"
+    },
+    {
+      "n": 28,
+      "type": "NAT",
+      "text": "Two thin wires, Wire-1 of diameter 0.650 mm and Wire-2 of unknown diameter \\(d\\) are given. To obtain the value of \\(d\\), the diameters of the two wires are measured with a screw gauge. The screw gauge has a pitch of 0.5 mm and there are 100 divisions on the circular scale (CS). The smallest division on the linear scale (LS) is 0.5 mm. The table shows the readings of LS and CS for the measurements. The value of \\(d\\) (in µm) is:\n\n| | LS (mm) | CS |\n|---|---|---|\n| Wire-1 | 0.5 | 42 |\n| Wire-2 | 1.5 | 95 |",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Screw Gauge",
+      "difficulty": "Easy",
+      "solution": "Least count \\(=\\dfrac{0.5}{100}=0.005\\) mm.\n\nWire-1 reads \\(0.5+42\\times0.005=0.710\\) mm against a true 0.650 mm: a zero error of \\(+0.060\\) mm.\n\nWire-2 reads \\(1.5+95\\times0.005=1.975\\) mm, so \\(d=1.975-0.060=1.915\\) mm \\(=1915\\ \\mu\\)m.\n\n**Answer: 1915**"
+    },
+    {
+      "n": 29,
+      "type": "NAT",
+      "text": "In a single slit diffraction experiment, a slit of width \\((0.016\\pm0.002)\\) mm is used to measure the wavelength of a monochromatic light source. In the diffraction pattern, the angular distance between the central maximum and first minimum is measured to be \\((2^\\circ\\pm40')\\). The value of the fractional error in the measurement of wavelength is:\n[Given: \\(\\sin(2^\\circ)=0.035\\)]",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Errors in Measurement",
+      "difficulty": "Moderate",
+      "solution": "First minimum: \\(\\lambda=a\\sin\\theta\\), so \\(\\dfrac{\\Delta\\lambda}{\\lambda}=\\dfrac{\\Delta a}{a}+\\cot\\theta\\,\\Delta\\theta\\).\n\n\\(\\dfrac{\\Delta a}{a}=\\dfrac{0.002}{0.016}=0.125\\). For a small angle \\(\\cot\\theta\\,\\Delta\\theta\\approx\\dfrac{\\Delta\\theta}{\\theta}=\\dfrac{40'}{120'}=0.333\\).\n\n\\(\\dfrac{\\Delta\\lambda}{\\lambda}\\approx0.458\\) (the key accepts 0.43 to 0.50).\n\n**Answer: 0.46**"
+    },
+    {
+      "n": 30,
+      "type": "NAT",
+      "text": "As shown in the figure, a ray \\(AB\\) of unpolarized light enters from water of refractive index \\(n_w=4/3\\) into a medium of refractive index \\(n_p=4/\\sqrt3\\) after passing through a glass plate of refractive index \\(n_g=1.5\\) and a layer of water. At a particular incident angle \\(i\\) the reflected ray \\(CD\\) is polarized in the direction as shown in the figure. The value of \\(i\\) (in degrees) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation",
+      "difficulty": "Moderate",
+      "solution": "The reflected ray is completely polarized, so the reflection at the water to \\(n_p\\) boundary is at Brewster's angle: \\(\\tan\\theta_B=\\dfrac{n_p}{n_w}=\\dfrac{4/\\sqrt3}{4/3}=\\sqrt3\\), \\(\\theta_B=60^\\circ\\) in the upper water layer.\n\nThe layers are parallel, so \\(n\\sin\\theta\\) is the same in every layer. The lower and upper media are both water, so \\(i=\\theta_B=60^\\circ\\).\n\n**Answer: 60**"
+    },
+    {
+      "n": 31,
+      "type": "NAT",
+      "text": "As shown in the figure, the resistance of a galvanometer \\(G\\) can be found by the half-deflection method. Here the resistance \\(R_2\\) is adjusted such that when the key \\(K\\) is closed the deflection in the galvanometer becomes half of the value as compared to when \\(K\\) is open. Half-deflection is obtained at \\(R_2=4\\ \\Omega\\) and thus the galvanometer resistance is found to be \\(6\\ \\Omega\\). In this half-deflection condition the current (in mA) through the resistor \\(R_1\\) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "subtopic": "Galvanometer and its Conversion",
+      "difficulty": "Moderate",
+      "solution": "\\(K\\) open: \\(I_G=\\dfrac{10}{R_1+G}\\). \\(K\\) closed: \\(I_G=\\dfrac{10}{R_1+\\frac{GR_2}{G+R_2}}\\cdot\\dfrac{R_2}{G+R_2}\\).\n\nSetting the second to half the first gives \\(G=\\dfrac{R_1R_2}{R_1-R_2}\\). With \\(G=6\\) and \\(R_2=4\\): \\(R_1=12\\ \\Omega\\).\n\nCurrent through \\(R_1\\) with \\(K\\) closed: \\(\\dfrac{10}{12+\\frac{6\\times4}{10}}=\\dfrac{10}{14.4}=0.694\\) A \\(\\approx694\\) mA.\n\n**Answer: 694**"
+    },
+    {
+      "n": 32,
+      "type": "NAT",
+      "text": "In a new system of units, the units of mass, length, time and current are 5 kg, 5 m, 5 s and 5 A, respectively. If \\(\\mu_0\\) and \\(\\epsilon_0\\) are the permeability and permittivity of free space, respectively, then in this new system of units, the magnitude of one SI unit of \\(\\sqrt{\\mu_0/\\epsilon_0}\\), is:",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Dimensional Analysis",
+      "difficulty": "Moderate",
+      "solution": "\\(\\sqrt{\\mu_0/\\epsilon_0}\\) is a resistance, with dimensions \\([ML^2T^{-3}A^{-2}]\\).\n\nThe new unit of resistance is \\(\\dfrac{5\\cdot5^2}{5^3\\cdot5^2}=\\dfrac1{25}\\ \\Omega\\). So one ohm is 25 new units.\n\n**Answer: 25**"
+    },
+    {
+      "n": 33,
+      "type": "NAT",
+      "text": "A container of height 2 m, length 2 m and breadth 1 m is made of insulating vertical walls and two large area horizontal metal plates (\\(\\mathrm{M_1}\\) and \\(\\mathrm{M_2}\\)) which extend far beyond the vertical walls in all directions. The container is partitioned into two equal chambers with a thin insulating vertical wall. The partition wall contains a small hole of cross-sectional area \\(\\sqrt{10}\\ \\mathrm{cm^2}\\) near its bottom edge. Initially the hole is closed and the left chamber of the container is completely filled with a liquid of dielectric constant \\(\\epsilon_r=15\\) and the right chamber is empty (\\(\\epsilon_r=1\\)). At time \\(t=0\\), the hole is opened and the liquid flows from the left chamber to the right chamber. In both the chambers, the space above the liquid has \\(\\epsilon_r=1\\) and is maintained at atmospheric pressure. The schematic of the container at a time \\(t>0\\) is shown in the figure.\n[Given: acceleration due to gravity is \\(10\\ \\mathrm{m\\,s^{-2}}\\).]\n\nThe height (in m) of the liquid in left chamber at \\(t=500\\) s is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Mechanical Properties of Fluids",
+      "subtopic": "Torricelli's Law",
+      "difficulty": "Hard",
+      "solution": "Each chamber has base \\(1\\times1\\ \\mathrm{m^2}\\), so the levels satisfy \\(h_1+h_2=2\\). Let \\(\\Delta=h_1-h_2\\). Flow through the hole: \\(v=\\sqrt{2g\\Delta}\\).\n\n\\(\\dfrac{d\\Delta}{dt}=2\\dfrac{dh_1}{dt}=-2a\\sqrt{2g\\Delta}\\) with \\(a=\\sqrt{10}\\times10^{-4}\\ \\mathrm{m^2}\\): \\(\\dfrac{d\\Delta}{dt}=-2\\sqrt2\\times10^{-3}\\sqrt\\Delta\\).\n\n\\(2\\left(\\sqrt{\\Delta_0}-\\sqrt\\Delta\\right)=2\\sqrt2\\times10^{-3}t\\). With \\(\\Delta_0=2\\), at \\(t=500\\) s: \\(\\sqrt\\Delta=\\sqrt2-\\tfrac{\\sqrt2}{2}=\\tfrac{\\sqrt2}{2}\\), \\(\\Delta=0.5\\).\n\n\\(h_1=\\dfrac{2+0.5}{2}=1.25\\) m.\n\n**Answer: 1.25**"
+    },
+    {
+      "n": 34,
+      "type": "NAT",
+      "text": "A container of height 2 m, length 2 m and breadth 1 m is made of insulating vertical walls and two large area horizontal metal plates (\\(\\mathrm{M_1}\\) and \\(\\mathrm{M_2}\\)) which extend far beyond the vertical walls in all directions. The container is partitioned into two equal chambers with a thin insulating vertical wall. The partition wall contains a small hole of cross-sectional area \\(\\sqrt{10}\\ \\mathrm{cm^2}\\) near its bottom edge. Initially the hole is closed and the left chamber of the container is completely filled with a liquid of dielectric constant \\(\\epsilon_r=15\\) and the right chamber is empty (\\(\\epsilon_r=1\\)). At time \\(t=0\\), the hole is opened and the liquid flows from the left chamber to the right chamber. In both the chambers, the space above the liquid has \\(\\epsilon_r=1\\) and is maintained at atmospheric pressure. The schematic of the container at a time \\(t>0\\) is shown in the figure.\n[Given: acceleration due to gravity is \\(10\\ \\mathrm{m\\,s^{-2}}\\).]\n\nThe difference in the capacitance (in F) between the metal plates at \\(t=0\\) and that at \\(t=500\\) s is \\((8-n)\\epsilon_0\\), where \\(\\epsilon_0\\) is the permittivity of free space. The value of \\(n\\) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "subtopic": "Capacitors with Dielectrics",
+      "difficulty": "Hard",
+      "solution": "Each chamber is a column of area \\(1\\ \\mathrm{m^2}\\) between plates 2 m apart: liquid of height \\(h\\) in series with \\(2-h\\) of air, so \\(C=\\dfrac{\\epsilon_0}{h/15+(2-h)}\\). The columns are in parallel; the plate area outside the container adds the same amount at both times and cancels.\n\n\\(t=0\\): \\(\\dfrac{\\epsilon_0}{2/15}+\\dfrac{\\epsilon_0}{2}=8\\epsilon_0\\).\n\n\\(t=500\\) s (\\(h_1=1.25\\), \\(h_2=0.75\\), from the previous question): \\(\\dfrac{\\epsilon_0}{0.0833+0.75}+\\dfrac{\\epsilon_0}{0.05+1.25}=(1.2+0.769)\\epsilon_0=1.97\\epsilon_0\\).\n\nDifference \\(=(8-1.97)\\epsilon_0\\), so \\(n\\approx1.97\\).\n\n**Answer: 1.97**"
+    },
+    {
+      "n": 35,
+      "type": "NAT",
+      "text": "A uniform circular disk of radius 0.2 m and mass 1 kg is pivoted at its top point \\(C\\) such that it can rotate freely around \\(C\\) in the \\(XY\\) plane, as shown in the figure. Initially, when the disk is at rest, a particle of mass 20 g, travelling along negative \\(x\\) direction in the \\(XY\\) plane with speed \\(100\\ \\mathrm{m\\,s^{-1}}\\), hits the circumference of the disk at a point \\(P\\). After collision the particle moves along negative \\(y\\) direction at a speed of \\(90\\ \\mathrm{m\\,s^{-1}}\\).\n[Given: the acceleration due to gravity \\((g)=-10\\,\\hat j\\ \\mathrm{m\\,s^{-2}}\\)]\n\nAfter the collision the disk starts to rotate around point \\(C\\) in the \\(XY\\) plane. The maximum change in the height (in m) of its center \\(O\\) is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "System of Particles and Rotational Motion",
+      "subtopic": "Conservation of Angular Momentum",
+      "difficulty": "Hard",
+      "solution": "Take \\(C\\) as origin. \\(O=(0,-0.2)\\) and \\(P=O+0.2(\\sin45^\\circ,-\\cos45^\\circ)=(0.141,-0.341)\\) m. The pivot's impulse has no moment about \\(C\\), so angular momentum about \\(C\\) is conserved.\n\nParticle before: \\(\\vec p=(-2,0)\\), \\(L_z=-y\\,p_x=-0.683\\). After: \\(\\vec p=(0,-1.8)\\), \\(L_z=x\\,p_y=-0.255\\). The disk gains \\(L=0.428\\ \\mathrm{kg\\,m^2\\,s^{-1}}\\).\n\n\\(I_C=\\tfrac12MR^2+MR^2=0.06\\ \\mathrm{kg\\,m^2}\\), so \\(\\omega=\\dfrac{0.428}{0.06}=7.14\\ \\mathrm{rad\\,s^{-1}}\\) and the disk's kinetic energy is \\(\\tfrac12I_C\\omega^2=1.53\\) J.\n\nThe centre rises until this energy is potential energy: \\(Mgh=1.53\\), \\(h=0.153\\) m.\n\n**Answer: 0.15**"
+    },
+    {
+      "n": 36,
+      "type": "NAT",
+      "text": "A uniform circular disk of radius 0.2 m and mass 1 kg is pivoted at its top point \\(C\\) such that it can rotate freely around \\(C\\) in the \\(XY\\) plane, as shown in the figure. Initially, when the disk is at rest, a particle of mass 20 g, travelling along negative \\(x\\) direction in the \\(XY\\) plane with speed \\(100\\ \\mathrm{m\\,s^{-1}}\\), hits the circumference of the disk at a point \\(P\\). After collision the particle moves along negative \\(y\\) direction at a speed of \\(90\\ \\mathrm{m\\,s^{-1}}\\).\n[Given: the acceleration due to gravity \\((g)=-10\\,\\hat j\\ \\mathrm{m\\,s^{-2}}\\)]\n\nAmount of energy loss (in J) in the collision is:",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "System of Particles and Rotational Motion",
+      "subtopic": "Collisions and Energy",
+      "difficulty": "Hard",
+      "solution": "Take \\(C\\) as origin. \\(O=(0,-0.2)\\) and \\(P=O+0.2(\\sin45^\\circ,-\\cos45^\\circ)=(0.141,-0.341)\\) m. The pivot's impulse has no moment about \\(C\\), so angular momentum about \\(C\\) is conserved.\n\nParticle before: \\(\\vec p=(-2,0)\\), \\(L_z=-y\\,p_x=-0.683\\). After: \\(\\vec p=(0,-1.8)\\), \\(L_z=x\\,p_y=-0.255\\). The disk gains \\(L=0.428\\ \\mathrm{kg\\,m^2\\,s^{-1}}\\).\n\n\\(I_C=\\tfrac12MR^2+MR^2=0.06\\ \\mathrm{kg\\,m^2}\\), so \\(\\omega=\\dfrac{0.428}{0.06}=7.14\\ \\mathrm{rad\\,s^{-1}}\\) and the disk's kinetic energy is \\(\\tfrac12I_C\\omega^2=1.53\\) J.\n\nParticle's kinetic energy falls by \\(\\tfrac12(0.02)(100^2-90^2)=19\\) J, of which 1.53 J goes to the disk. Loss \\(=19-1.53=17.47\\) J.\n\n**Answer: 17.47**"
+    },
+    {
+      "n": 37,
+      "type": "MCQ",
+      "text": "At 300 K, the molar conductivities of the aqueous solutions of three salts at two different concentrations are given below:\n\n| Salt | Concentration (M) | Molar conductivity (S cm² mol⁻¹) |\n|---|---|---|\n| \\(\\mathrm{NaNO_3}\\) | 0.01 | 111 |\n| \\(\\mathrm{NaNO_3}\\) | 0.04 | 101 |\n| NaCl | 0.01 | 117 |\n| NaCl | 0.04 | 107 |\n| \\(\\mathrm{AgNO_3}\\) | 0.01 | 125 |\n| \\(\\mathrm{AgNO_3}\\) | 0.04 | 116 |\n\nThe conductivity of a saturated aqueous solution of AgCl is \\(1.40\\times10^{-6}\\ \\mathrm{S\\,cm^{-1}}\\) at 300 K. If the solubility of AgCl in water at 300 K is \\(X\\ \\mathrm{mol\\,L^{-1}}\\), then \\(\\log_{10}(X^{-1})\\) is\n(Assume that AgCl dissolved in water ionizes completely and that the molar conductivity of saturated AgCl solution is equal to its limiting molar conductivity.)",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "5"
+        },
+        {
+          "label": "D",
+          "text": "6"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry",
+      "subtopic": "Kohlrausch's Law",
+      "difficulty": "Moderate",
+      "solution": "For strong electrolytes \\(\\Lambda_m=\\Lambda_m^\\circ-A\\sqrt c\\), with \\(\\sqrt c=0.1\\) and \\(0.2\\). Extrapolating each pair: \\(\\Lambda^\\circ(\\mathrm{NaNO_3})=121\\), \\(\\Lambda^\\circ(\\mathrm{NaCl})=127\\), \\(\\Lambda^\\circ(\\mathrm{AgNO_3})=134\\).\n\n\\(\\Lambda^\\circ(\\mathrm{AgCl})=134+127-121=140\\ \\mathrm{S\\,cm^2\\,mol^{-1}}\\).\n\n\\(X=\\dfrac{1000\\,\\kappa}{\\Lambda^\\circ}=\\dfrac{1000\\times1.40\\times10^{-6}}{140}=10^{-5}\\ \\mathrm{mol\\,L^{-1}}\\), so \\(\\log_{10}(X^{-1})=5\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 38,
+      "type": "MCQ",
+      "text": "The correct order of ONO bond angle in the given species is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathrm{NO_2^+<NO_2<NO_3^-<NO_2^-}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathrm{NO_2^-<NO_3^-<NO_2<NO_2^+}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathrm{NO_3^-<NO_2^-<NO_2<NO_2^+}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm{NO_2^-<NO_3^-<NO_2^+<NO_2}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding and Molecular Structure",
+      "subtopic": "VSEPR Theory",
+      "difficulty": "Easy",
+      "solution": "\\(\\mathrm{NO_2^+}\\) is linear (180°). \\(\\mathrm{NO_2}\\) has one unpaired electron on N, a weak repulsion: about 134°. \\(\\mathrm{NO_3^-}\\) is trigonal planar (120°). \\(\\mathrm{NO_2^-}\\) has a full lone pair on N, which squeezes the angle to about 115°.\n\nOrder: \\(\\mathrm{NO_2^-<NO_3^-<NO_2<NO_2^+}\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 39,
+      "type": "MCQ",
+      "text": "Natural rubber on complete ozonolysis (\\(\\mathrm{O_3}\\)/Zn-\\(\\mathrm{H_2O}\\)) gives compound X as the major product. X gives positive iodoform and Tollen's tests. X on heating with aqueous NaOH gives Y as the major product. Y is",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Polymers",
+      "subtopic": "Natural Rubber",
+      "difficulty": "Moderate",
+      "solution": "Natural rubber is cis-polyisoprene, \\(\\left[\\mathrm{CH_2C(CH_3)=CHCH_2}\\right]_n\\). Cutting every C=C gives X = \\(\\mathrm{CH_3COCH_2CH_2CHO}\\) (4-oxopentanal): a methyl ketone (iodoform) and an aldehyde (Tollens').\n\nIn NaOH the enolate of the \\(\\mathrm{CH_3}\\) group attacks the CHO in an intramolecular aldol, closing a five-membered ring; dehydration gives cyclopent-2-en-1-one.\n\n**Answer: (A)**"
+    },
+    {
+      "n": 40,
+      "type": "MCQ",
+      "text": "A known artificial sweetener X is composed of 4-chloro-4-deoxy-α-D-galactose and 1,6-dichloro-1,6-dideoxy-β-D-fructose joined by a glycosidic linkage. The structure of D-galactose is given in the figure (top). The correct structure of X is",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Biomolecules",
+      "subtopic": "Carbohydrates",
+      "difficulty": "Hard",
+      "solution": "X is sucralose: the anomeric C1 of the galactopyranose (α) is joined through O to the anomeric C2 of the fructofuranose (β), as in sucrose. The galactose unit carries Cl at C4 in the galacto configuration (axial in the chair), and the fructose carries Cl on both \\(\\mathrm{CH_2}\\) groups (C1 and C6).\n\n(B) has the C4 chlorine equatorial (the gluco configuration). (C) and (D) join the two rings through a \\(\\mathrm{CH_2}\\) group instead of linking the two anomeric carbons. Only (A) fits.\n\n**Answer: (A)**"
+    },
+    {
+      "n": 41,
+      "type": "MSQ",
+      "text": "For a first-order reaction \\(\\mathbf R\\longrightarrow\\mathbf P\\) at a given temperature, \\(k\\) is the rate constant. For this reaction, at the given temperature, the concentrations of R and P at a time \\(t\\) are [R] and [P], respectively. The correct graphical representation(s) for this reaction is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Chemical Kinetics",
+      "subtopic": "First Order Reactions",
+      "difficulty": "Easy",
+      "solution": "\\([\\mathrm R]=[\\mathrm R]_0e^{-kt}\\) and \\([\\mathrm P]=[\\mathrm R]_0(1-e^{-kt})\\).\n\n(A) [P] rises but levels off towards \\([\\mathrm R]_0\\); it does not curve upward. False.\n\n(B) \\(\\dfrac{d[\\mathrm R]}{dt}=-k[\\mathrm R]\\) is negative, a line of negative slope. False.\n\n(C) \\(\\dfrac{d[\\mathrm P]}{dt}=k[\\mathrm R]_0e^{-kt}\\) decays exponentially. True.\n\n(D) \\(k\\) does not change with time at a fixed temperature. True.\n\n**Answer: (C), (D)**"
+    },
+    {
+      "n": 42,
+      "type": "MSQ",
+      "text": "Correct statement(s) about the compounds P, Q and R is(are)\n\\[\\mathrm{Xe(g)+F_2(g)}\\ (1:5\\text{ ratio})\\xrightarrow{873\\text{ K},\\ 7\\text{ bar}}\\mathbf P\\]\n\\[\\mathbf P+\\mathrm{O_2F_2}\\xrightarrow{143\\text{ K}}\\mathbf Q+\\mathrm{O_2}\\]\n\\[\\mathbf Q+\\mathrm{H_2O}\\xrightarrow{\\text{complete hydrolysis}}\\mathbf R+\\mathrm{HF}\\]",
+      "options": [
+        {
+          "label": "A",
+          "text": "P has two lone pairs of electrons on the central atom."
+        },
+        {
+          "label": "B",
+          "text": "Q has a perfect octahedral geometry."
+        },
+        {
+          "label": "C",
+          "text": "Q can act as a fluorinating agent."
+        },
+        {
+          "label": "D",
+          "text": "The molecular structure of R is trigonal pyramidal."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The p-Block Elements",
+      "subtopic": "Noble Gas Compounds",
+      "difficulty": "Moderate",
+      "solution": "Xe and \\(\\mathrm{F_2}\\) (1:5, 873 K, 7 bar) give P = \\(\\mathrm{XeF_4}\\). \\(\\mathrm{O_2F_2}\\) fluorinates it to Q = \\(\\mathrm{XeF_6}\\), and complete hydrolysis gives R = \\(\\mathrm{XeO_3}\\).\n\n(A) \\(\\mathrm{XeF_4}\\) is square planar with two lone pairs on Xe. True.\n(B) \\(\\mathrm{XeF_6}\\) has a lone pair, so it is a distorted octahedron. False.\n(C) \\(\\mathrm{XeF_6}\\) is a strong fluorinating agent. True.\n(D) \\(\\mathrm{XeO_3}\\) has one lone pair and three bonds: trigonal pyramidal. True.\n\n**Answer: (A), (C), (D)**"
+    },
+    {
+      "n": 43,
+      "type": "MSQ",
+      "text": "The correct statement(s) regarding the periodic properties of elements is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "Second ionization enthalpy of carbon atom is less than that of boron atom."
+        },
+        {
+          "label": "B",
+          "text": "Increasing order of ionic radii: \\(\\mathrm{Al^{3+}<Mg^{2+}<Na^+}\\)"
+        },
+        {
+          "label": "C",
+          "text": "Under identical conditions, in solid state, the density of potassium metal is more than density of sodium metal."
+        },
+        {
+          "label": "D",
+          "text": "The H–H bond is weaker than F–F bond."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Classification of Elements and Periodicity",
+      "subtopic": "Periodic Trends",
+      "difficulty": "Moderate",
+      "solution": "(A) The second electron of C comes from \\(2p^1\\) of \\(\\mathrm{C^+}\\); that of B from the filled \\(2s^2\\) of \\(\\mathrm{B^+}\\), which is harder to remove. True.\n\n(B) Isoelectronic ions shrink as nuclear charge rises. True.\n\n(C) K (0.86 g/cm³) is less dense than Na (0.97 g/cm³), an anomaly in the group. False.\n\n(D) H–H (436 kJ/mol) is much stronger than F–F (158 kJ/mol), whose lone pairs repel. False.\n\n**Answer: (A), (B)**"
+    },
+    {
+      "n": 44,
+      "type": "MSQ",
+      "text": "In the following reaction sequence (shown in the figure), P, Q, S and T are the major products.\n\nThe correct statement(s) about P, Q, S and T is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "Q on treatment with ethanol generates an aromatic aldehyde."
+        },
+        {
+          "label": "B",
+          "text": "S gives positive phthalein dye test."
+        },
+        {
+          "label": "C",
+          "text": "P is a dinitro compound."
+        },
+        {
+          "label": "D",
+          "text": "T is a coloured compound."
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Amines",
+      "subtopic": "Diazonium Salts",
+      "difficulty": "Moderate",
+      "solution": "Aniline is acetylated (protecting \\(\\mathrm{NH_2}\\)) and nitrated para: P = 4-nitroacetanilide, a mononitro compound. Hydrolysis and diazotisation give Q = 4-nitrobenzenediazonium chloride.\n\nCumene with \\(\\mathrm{O_2/H_3O^+}\\) gives phenol; Kolbe's reaction (NaOH/\\(\\mathrm{CO_2}\\), then \\(\\mathrm{H_3O^+}\\)) gives S = salicylic acid. In aqueous NaOH, Q couples with it to give T, an azo dye.\n\n(A) Ethanol reduces the diazonium salt to nitrobenzene (ethanol becomes acetaldehyde, not an aromatic aldehyde). False.\n(B) Salicylic acid is a phenol and gives the phthalein dye test. True.\n(C) P carries one nitro group. False.\n(D) The azo compound T is coloured. True.\n\n**Answer: (B), (D)**"
+    },
+    {
+      "n": 45,
+      "type": "MSQ",
+      "text": "The correct statement(s) regarding sugars is(are)\nGiven: Specific rotations of L-(−)-glucose and L-(+)-fructose are −52.5° and +92.5°, respectively.",
+      "options": [
+        {
+          "label": "A",
+          "text": "On treatment with \\(\\mathrm{HNO_3}\\), gluconic acid is oxidized to saccharic acid, whereas glucose is not oxidized to saccharic acid."
+        },
+        {
+          "label": "B",
+          "text": "Fructose gives a positive Fehling's test because it isomerises to glucose and another aldohexose in the presence of Fehling's reagent."
+        },
+        {
+          "label": "C",
+          "text": "Invert sugar is an equimolar mixture of D-glucose and D-fructose formed after hydrolysis of the corresponding disaccharide."
+        },
+        {
+          "label": "D",
+          "text": "Specific rotation of invert sugar is −40°."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Biomolecules",
+      "subtopic": "Carbohydrates",
+      "difficulty": "Moderate",
+      "solution": "(A) Nitric acid oxidises glucose itself to saccharic acid. False.\n\n(B) In the alkaline reagent fructose isomerises (through the enediol) to glucose and mannose, which reduce Fehling's solution. True.\n\n(C) Hydrolysis of sucrose gives an equimolar mixture of D-glucose and D-fructose. True.\n\n(D) D-glucose is +52.5° and D-fructose −92.5° (mirror images of the given L values), so the mixture is \\(\\tfrac{52.5-92.5}{2}=-20^\\circ\\). False.\n\n**Answer: (B), (C)**"
+    },
+    {
+      "n": 46,
+      "type": "NAT",
+      "text": "\\(\\mathrm X^{a+}\\) and \\(\\mathrm Y^{b+}\\) are hydrogen-like species. The wavelength of light absorbed during the transition between the states with principal quantum numbers \\(n=1\\) and \\(n=2\\) of \\(\\mathrm X^{a+}\\) is \\(\\lambda\\). The wavelength of light absorbed during the transition between the states with principal quantum numbers \\(n=2\\) and \\(n=4\\) of \\(\\mathrm Y^{b+}\\) is \\(9\\lambda\\). The lowest possible value of \\((a+b)\\) is ____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "subtopic": "Hydrogen Spectrum",
+      "difficulty": "Moderate",
+      "solution": "\\(\\dfrac1\\lambda\\propto Z^2\\left(\\dfrac1{n_1^2}-\\dfrac1{n_2^2}\\right)\\).\n\n\\(\\dfrac1\\lambda\\propto\\tfrac34Z_X^2\\) and \\(\\dfrac1{9\\lambda}\\propto\\tfrac{3}{16}Z_Y^2\\). Dividing: \\(9=\\dfrac{4Z_X^2}{Z_Y^2}\\), so \\(Z_X=\\tfrac32Z_Y\\).\n\nSmallest integers: \\(Z_Y=2\\) (\\(\\mathrm{He^+}\\), \\(b=1\\)) and \\(Z_X=3\\) (\\(\\mathrm{Li^{2+}}\\), \\(a=2\\)). \\(a+b=3\\).\n\n**Answer: 3**"
+    },
+    {
+      "n": 47,
+      "type": "NAT",
+      "text": "At a given temperature, 0.45 g of acetic acid in 50 mL of water is shaken with 1.0 g of charcoal and the pH of the resulting solution is 3.0. Assume, the adsorption of acetic acid from the aqueous solution by charcoal follows Freundlich isotherm, \\(\\dfrac xm=kC^{1/n}\\).\n\nIf the plot of \\(\\log_{10}(x/m)\\) against \\(\\log_{10}C\\) gives a straight line with slope 1, the value of \\(k\\) in \\(\\mathrm{L\\,mol^{-1}}\\) is ____.\n\nGiven: The molar mass of acetic acid is \\(60\\ \\mathrm{g\\,mol^{-1}}\\). The acid dissociation constant of acetic acid is \\(1.0\\times10^{-5}\\) at the given temperature. \\(x\\) is the mass (in grams) of acetic acid adsorbed. \\(m\\) is the mass (in grams) of charcoal. \\(C\\) is the equilibrium concentration of acetic acid in the solution after the adsorption is complete. \\(k\\) and \\(n\\) are constants for acetic acid–charcoal system at the given temperature.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Surface Chemistry",
+      "subtopic": "Adsorption Isotherms",
+      "difficulty": "Moderate",
+      "solution": "pH 3: \\([\\mathrm{H^+}]=10^{-3}=\\sqrt{K_aC}\\), so \\(C=\\dfrac{10^{-6}}{10^{-5}}=0.1\\ \\mathrm{mol\\,L^{-1}}\\).\n\nInitially \\(0.45/60=0.0075\\) mol; left in 50 mL: \\(0.005\\) mol. Adsorbed: \\(0.0025\\) mol \\(=0.15\\) g, so \\(x/m=0.15\\).\n\nSlope 1 means \\(n=1\\): \\(k=\\dfrac{x/m}{C}=\\dfrac{0.15}{0.1}=1.5\\).\n\n**Answer: 1.5**"
+    },
+    {
+      "n": 48,
+      "type": "NAT",
+      "text": "In a solvent S, a compound B is partially dissociated into C and D as given below:\n\\[\\mathbf B\\rightleftharpoons2\\mathbf C+2\\mathbf D\\]\nB, C and D are non-volatile in nature. The molar mass of B is 10 times the molar mass of S. The standard boiling point and the standard enthalpy of vaporization of S are 400 K and \\(10R\\ \\mathrm{J\\,mol^{-1}}\\), respectively (\\(R\\) is the gas constant in \\(\\mathrm{J\\,K^{-1}\\,mol^{-1}}\\)). A solution of B in S with an initial concentration of B as 0.25% (mass/mass) has a boiling point of 408 K at 1 bar pressure. In this solution, the mole percent of B that has been dissociated is ____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Solutions",
+      "subtopic": "Colligative Properties",
+      "difficulty": "Hard",
+      "solution": "Let \\(M\\) be the molar mass of S (g/mol). \\(K_b=\\dfrac{RT_b^2M}{1000\\,\\Delta H_{vap}}=\\dfrac{R(400)^2M}{1000\\times10R}=16M\\).\n\nIn 100 g of solution: 0.25 g of B (\\(\\tfrac{0.25}{10M}\\) mol) in 99.75 g of S, so molality \\(=\\dfrac{0.025/M}{0.09975}=\\dfrac{0.2506}{M}\\).\n\n\\(\\Delta T_b=iK_bm\\): \\(8=i\\times16M\\times\\dfrac{0.2506}{M}\\), \\(i=1.995\\).\n\n\\(\\mathbf B\\rightleftharpoons2\\mathbf C+2\\mathbf D\\) gives \\(i=1+4\\alpha-\\alpha=1+3\\alpha\\), so \\(\\alpha=0.332\\): about 33% dissociated.\n\n**Answer: 33.2**"
+    },
+    {
+      "n": 49,
+      "type": "NAT",
+      "text": "Consider that the coordinating atoms of the ligands in cis-\\(\\mathrm{[Co(NH_3)_4Cl_2]Cl}\\) and mer-\\(\\mathrm{[Co(NH_3)_3Cl_3]}\\) octahedral complexes are at the vertices of an octahedron. The sum of total number of the triangular faces in both the complexes having one N atom and two Cl atoms at their corners is____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Isomerism in Coordination Compounds",
+      "difficulty": "Moderate",
+      "solution": "Each face of an octahedron takes one vertex from each pair \\(\\pm x,\\pm y,\\pm z\\).\n\ncis-\\(\\mathrm{[Co(NH_3)_4Cl_2]^+}\\): Cl at \\(+x,+y\\). Faces with both Cl: \\((+x,+y,\\pm z)\\), and the third vertex is N. 2 faces.\n\nmer-\\(\\mathrm{[Co(NH_3)_3Cl_3]}\\): Cl at \\(+x,-x,+y\\); N at \\(-y,\\pm z\\). Two Cl and one N means \\(\\pm x\\) (Cl), \\(+y\\) (Cl), \\(\\pm z\\) (N): \\(2\\times2=4\\) faces.\n\nTotal \\(2+4=6\\).\n\n**Answer: 6**"
+    },
+    {
+      "n": 50,
+      "type": "NAT",
+      "text": "In the following reaction sequence, major products X and Y are acyclic monomers.\n\\[\\mathrm{CH_3I}\\xrightarrow{\\text{1. KCN; 2. }\\mathrm{H_3O^+},\\,\\Delta\\text{; 3. Red P, }\\mathrm{Br_2}\\text{; 4. }\\mathrm{NH_3}\\text{ (excess)}}\\mathbf X\\]\n\\[\\text{Caprolactam}\\xrightarrow{\\mathrm{H_3O^+},\\,\\Delta}\\mathbf Y\\]\n500 mol of X completely reacts with 500 mol of Y to give 1 mol of a single biodegradable acyclic copolymer Z as the only product. The amount of Z formed in grams is ____.\n\nGiven: Atomic mass (in amu): H : 1, C : 12, N : 14, O : 16, Br : 80",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Polymers",
+      "subtopic": "Condensation Polymers",
+      "difficulty": "Moderate",
+      "solution": "\\(\\mathrm{CH_3I\\to CH_3CN\\to CH_3COOH\\to BrCH_2COOH}\\) (HVZ) \\(\\to\\) X = glycine, \\(\\mathrm{H_2NCH_2COOH}\\) (75 g/mol).\n\nHydrolysis of caprolactam gives Y = 6-aminohexanoic acid, \\(\\mathrm{H_2N(CH_2)_5COOH}\\) (131 g/mol).\n\nOne linear chain of 1000 monomers has 999 amide bonds, each losing one water (nylon-2-nylon-6): mass \\(=500(75)+500(131)-999(18)=37500+65500-17982=85018\\) g.\n\n**Answer: 85018**"
+    },
+    {
+      "n": 51,
+      "type": "NAT",
+      "text": "Two volatile liquids A and B form an ideal solution. Consider a 5 molal solution of B in A inside a closed container having a total vapour pressure of 100 mm Hg at 300 K. The vapour pressure of pure A at 300 K is 105 mm Hg. Assume that A and B behave as ideal gases in the vapour phase.\nGiven: The gas constant \\(R=0.08\\ \\mathrm{L\\,atm\\,K^{-1}\\,mol^{-1}}\\); molar mass of A is \\(50\\ \\mathrm{g\\,mol^{-1}}\\); molar mass of B is \\(57\\ \\mathrm{g\\,mol^{-1}}\\); density of liquid B at 300 K is 0.5 g/mL; 1 atm = 760 mm Hg.\n\nAt 300 K, the ratio of the molar volume of pure B in vapour phase to its molar volume in liquid phase is ____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Solutions",
+      "subtopic": "Raoult's Law",
+      "difficulty": "Moderate",
+      "solution": "5 molal: 5 mol B in 1000 g (20 mol) A, so \\(x_B=0.2\\), \\(x_A=0.8\\). Raoult: \\(100=0.8(105)+0.2\\,p_B^\\circ\\), \\(p_B^\\circ=80\\) mm Hg.\n\nVapour of pure B at its vapour pressure: \\(V=\\dfrac{RT}{p}=\\dfrac{0.08\\times300}{80/760}=228\\ \\mathrm{L\\,mol^{-1}}\\).\n\nLiquid: \\(\\dfrac{57}{0.5}=114\\ \\mathrm{mL\\,mol^{-1}}=0.114\\ \\mathrm{L\\,mol^{-1}}\\). Ratio \\(=\\dfrac{228}{0.114}=2000\\).\n\n**Answer: 2000**"
+    },
+    {
+      "n": 52,
+      "type": "NAT",
+      "text": "Two volatile liquids A and B form an ideal solution. Consider a 5 molal solution of B in A inside a closed container having a total vapour pressure of 100 mm Hg at 300 K. The vapour pressure of pure A at 300 K is 105 mm Hg. Assume that A and B behave as ideal gases in the vapour phase.\nGiven: The gas constant \\(R=0.08\\ \\mathrm{L\\,atm\\,K^{-1}\\,mol^{-1}}\\); molar mass of A is \\(50\\ \\mathrm{g\\,mol^{-1}}\\); molar mass of B is \\(57\\ \\mathrm{g\\,mol^{-1}}\\); density of liquid B at 300 K is 0.5 g/mL; 1 atm = 760 mm Hg.\n\nThe mole fraction of B in vapour phase which is in equilibrium with this solution is ____.",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Solutions",
+      "subtopic": "Raoult's Law",
+      "difficulty": "Easy",
+      "solution": "\\(x_B=\\dfrac{5}{5+20}=0.2\\), and \\(100=0.8(105)+0.2\\,p_B^\\circ\\) gives \\(p_B^\\circ=80\\) mm Hg.\n\n\\(y_B=\\dfrac{x_Bp_B^\\circ}{P}=\\dfrac{0.2\\times80}{100}=0.16\\).\n\n**Answer: 0.16**"
+    },
+    {
+      "n": 53,
+      "type": "NAT",
+      "text": "Consider the reaction sequence shown in the figure, in which J, K, L and M are the major products. m-Xylene is treated with (1) chloroacetyl chloride, anhyd. \\(\\mathrm{AlCl_3}\\); (2) NaI, heat; (3) sodium 3-nitrophenoxide, to give J. J with (1) \\(\\mathrm{NaBH_4}\\); (2) \\(\\mathrm{PBr_3}\\) gives K (molar mass 350 g/mol). K with excess \\(\\mathrm{NH_3}\\) gives L (a nitrogen containing compound), and K with PhSNa gives M (a sulphur containing compound).\nGiven: Atomic mass (in amu): H : 1, C : 12, N : 14, O : 16, S : 32, Br : 80, Ba : 137\n\nThe volume of 1 M aqueous \\(\\mathrm{H_2SO_4}\\) required to completely neutralize the ammonia evolved from 5.72 g of L in Kjeldahl's method of nitrogen estimation is ____ mL.",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry - Some Basic Principles and Techniques",
+      "subtopic": "Quantitative Analysis",
+      "difficulty": "Hard",
+      "solution": "Friedel-Crafts acylation of m-xylene gives \\(\\mathrm{ArCOCH_2Cl}\\) (Ar = 2,4-dimethylphenyl); NaI swaps Cl for I, and the phenoxide displaces it: J = \\(\\mathrm{ArCOCH_2OAr'}\\) (Ar' = 3-nitrophenyl). \\(\\mathrm{NaBH_4}\\) reduces the ketone and \\(\\mathrm{PBr_3}\\) replaces the OH: K = \\(\\mathrm{ArCHBrCH_2OAr'}\\), \\(\\mathrm{C_{16}H_{16}BrNO_3}\\), 350 g/mol.\n\nL = \\(\\mathrm{ArCH(NH_2)CH_2OAr'}\\), molar mass \\(350-80+16=286\\). 5.72 g is 0.02 mol.\n\nKjeldahl's method converts amine nitrogen to ammonia but not nitro nitrogen, so 0.02 mol \\(\\mathrm{NH_3}\\) is evolved, needing 0.01 mol \\(\\mathrm{H_2SO_4}\\): 10 mL of 1 M acid.\n\n**Answer: 10**"
+    },
+    {
+      "n": 54,
+      "type": "NAT",
+      "text": "Consider the reaction sequence shown in the figure, in which J, K, L and M are the major products. m-Xylene is treated with (1) chloroacetyl chloride, anhyd. \\(\\mathrm{AlCl_3}\\); (2) NaI, heat; (3) sodium 3-nitrophenoxide, to give J. J with (1) \\(\\mathrm{NaBH_4}\\); (2) \\(\\mathrm{PBr_3}\\) gives K (molar mass 350 g/mol). K with excess \\(\\mathrm{NH_3}\\) gives L (a nitrogen containing compound), and K with PhSNa gives M (a sulphur containing compound).\nGiven: Atomic mass (in amu): H : 1, C : 12, N : 14, O : 16, S : 32, Br : 80, Ba : 137\n\nIn sulphur estimation by Carius method, the amount of \\(\\mathrm{BaSO_4}\\) formed from 3.79 g of M is ____ g.",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry - Some Basic Principles and Techniques",
+      "subtopic": "Quantitative Analysis",
+      "difficulty": "Moderate",
+      "solution": "Friedel-Crafts acylation of m-xylene gives \\(\\mathrm{ArCOCH_2Cl}\\) (Ar = 2,4-dimethylphenyl); NaI swaps Cl for I, and the phenoxide displaces it: J = \\(\\mathrm{ArCOCH_2OAr'}\\) (Ar' = 3-nitrophenyl). \\(\\mathrm{NaBH_4}\\) reduces the ketone and \\(\\mathrm{PBr_3}\\) replaces the OH: K = \\(\\mathrm{ArCHBrCH_2OAr'}\\), \\(\\mathrm{C_{16}H_{16}BrNO_3}\\), 350 g/mol.\n\nM = \\(\\mathrm{ArCH(SPh)CH_2OAr'}\\), molar mass \\(350-80+109=379\\). 3.79 g is 0.01 mol, with one S each, giving 0.01 mol \\(\\mathrm{BaSO_4}\\) (233 g/mol) = 2.33 g.\n\n**Answer: 2.33**"
+    }
+  ]
+}
