@@ -198,9 +198,9 @@ export function answerFor(key: CuetKey, row: { qid: string; optionIds?: readonly
   const listed = key.optionAnswers.get(row.qid) ?? [];
   const hits = row.optionIds.flatMap((id, i) => (listed.includes(id) ? [i + 1] : []));
   if (hits.length === 0)
-    throw new Error(`question ${row.qid}: the key lists ${listed.join(", ") || "nothing"}, none of its option ids ${row.optionIds.join(", ")}: re-read the option ids`);
+    throw new Error(`question ${row.qid}: none of its option ids ${row.optionIds.join(", ")}: re-read the option ids`);
   if (hits.length !== listed.length)
-    throw new Error(`question ${row.qid}: the key lists ${listed.join(", ") || "nothing"}, not all among its option ids ${row.optionIds.join(", ")}: re-read the option ids`);
+    throw new Error(`question ${row.qid}: the key's ids are not all among its option ids ${row.optionIds.join(", ")}: re-read the option ids`);
   return hits.length === 1 ? { kind: "single", option: hits[0] } : { kind: "multi", options: hits };
 }
 

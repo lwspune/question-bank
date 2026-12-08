@@ -147,6 +147,13 @@ describe("answerFor: one row's answer from the key", () => {
     expect(() => answerFor(k26, { qid: "226895771725", optionIds: opts("2268950000000") })).toThrow(/none of its option ids/);
   });
 
+  it("a mismatch never prints the key's option id (the error is read before the paper is solved)", () => {
+    let msg = "";
+    try { answerFor(k26, { qid: "226895771725", optionIds: opts("2268950000000") }); } catch (e) { msg = (e as Error).message; }
+    expect(msg).toMatch(/none of its option ids/);
+    expect(msg).not.toContain("2268952992331");
+  });
+
   it("either key: an id the key does not hold is undefined (a misread question id surfaces as NO_KEY)", () => {
     expect(answerFor(k26, { qid: "226895700000", optionIds: opts("2268950000000") })).toBeUndefined();
     expect(answerFor(k25, { qid: "226895600000" })).toBeUndefined();

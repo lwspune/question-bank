@@ -25,8 +25,56 @@ const PHYSICS: Chapter[] = [
   { name: "Semiconductor Electronics: Materials, Devices and Simple Circuits", subtopics: ["Classification of Metals, Conductors and Semiconductors", "Intrinsic and Extrinsic Semiconductors", "p-n Junction and the Semiconductor Diode", "Application of Junction Diode as a Rectifier", "Special Purpose p-n Junction Diodes"] },
 ];
 
+const CHEMISTRY: Chapter[] = [
+  { name: "Solutions", subtopics: ["Types of Solutions","Expressing Concentration of Solutions","Solubility","Vapour Pressure of Liquid Solutions","Ideal and Non-ideal Solutions","Colligative Properties and Determination of Molar Mass","Abnormal Molar Masses"] },
+  { name: "Electrochemistry", subtopics: ["Galvanic Cells","Nernst Equation","Conductance of Electrolytic Solutions","Electrolytic Cells and Electrolysis","Batteries","Fuel Cells","Corrosion"] },
+  { name: "Chemical Kinetics", subtopics: ["Rate of a Chemical Reaction","Factors Influencing Rate of a Reaction","Integrated Rate Equations","Temperature Dependence of the Rate of a Reaction"] },
+  { name: "The d-and f-Block Elements", subtopics: ["Position in the Periodic Table","Electronic Configurations of the d-Block Elements","General Properties of the Transition Elements (d-Block)","Some Important Compounds of Transition Elements","The Lanthanoids","The Actinoids"] },
+  { name: "Coordination Compounds", subtopics: ["Werner’s Theory of Coordination Compounds","Definitions of Some Important Terms Pertaining to Coordination Compounds","Nomenclature of Coordination Compounds","Isomerism in Coordination Compounds","Bonding in Coordination Compounds","Bonding in Metal Carbonyls","Importance and Applications of Coordination Compounds"] },
+  { name: "Haloalkanes and Haloarenes", subtopics: ["Classification","Nomenclature","Nature of C-X Bond","Methods of Preparation of Haloalkanes","Physical Properties","Chemical Reactions","Polyhalogen Compounds"] },
+  { name: "Alcohols, Phenols and Ethers", subtopics: ["Classification","Nomenclature","Alcohols and Phenols","Ethers"] },
+  { name: "Aldehydes, Ketones and Carboxylic Acids", subtopics: ["Nomenclature and Structure of Carbonyl Group","Preparation of Aldehydes and Ketones","Physical Properties of Aldehydes and Ketones","Chemical Reactions of Aldehydes and Ketones","Nomenclature and Structure of Carboxyl Group","Methods of Preparation of Carboxylic Acids","Chemical Reactions of Carboxylic Acids"] },
+  { name: "Amines", subtopics: ["Classification","Nomenclature","Preparation of Amines","Chemical Reactions of Amines","Chemical Reactions of Diazonium Salts","Importance of Diazonium Salts in Synthesis of Aromatic Compounds"] },
+  { name: "Biomolecules", subtopics: ["Carbohydrates","Proteins","Enzymes","Vitamins","Nucleic Acids"] },
+];
+
+const BIOLOGY: Chapter[] = [
+  { name: "Sexual Reproduction in Flowering Plants", subtopics: ["The Flower","Stamen, Microsporangium and Pollen Grain","Pistil, Megasporangium and Embryo Sac","Pollination","Double Fertilisation","Post-fertilisation: Structures and Events","Apomixis and Polyembryony"] },
+  { name: "Human Reproduction", subtopics: ["The Male Reproductive System","The Female Reproductive System","Gametogenesis","Menstrual Cycle","Fertilisation and Implantation","Pregnancy and Embryonic Development","Parturition and Lactation"] },
+  { name: "Reproductive Health", subtopics: ["Reproductive Health: Problems and Strategies","Population Explosion and Birth Control","Medical Termination of Pregnancy","Sexually Transmitted Infections","Infertility"] },
+  { name: "Principles of Inheritance and Variation", subtopics: ["Mendel's Laws of Inheritance","Inheritance of One Gene","Inheritance of Two Genes","Chromosomal Theory, Linkage and Recombination","Sex Determination","Mutation","Genetic Disorders"] },
+  { name: "Molecular Basis of Inheritance", subtopics: ["The DNA","The Search for Genetic Material","Replication","Transcription","Genetic Code","Translation","Regulation of Gene Expression","Human Genome Project","DNA Fingerprinting"] },
+  { name: "Evolution", subtopics: ["Adaptive Radiation","Biological Evolution","Mechanism of Evolution","Origin and Evolution of Man"] },
+  { name: "Human Health and Disease", subtopics: ["Common Diseases in Humans","Immunity","AIDS","Cancer","Drugs and Alcohol Abuse"] },
+  { name: "Microbes in Human Welfare", subtopics: ["Microbes in Household Products","Microbes in Industrial Products","Microbes in Sewage Treatment","Microbes in Production of Biogas","Microbes as Biofertilisers"] },
+  { name: "Biotechnology: Principles and Processes", subtopics: ["Principles of Biotechnology","Restriction Enzymes","Cloning Vectors and Competent Host","Isolation, Cutting and Amplification of DNA","Insertion, Expression and Downstream Processing"] },
+  { name: "Biotechnology and its Applications", subtopics: ["Biotechnological Applications in Agriculture","Biotechnological Applications in Medicine"] },
+  { name: "Organisms and Populations", subtopics: ["Population Attributes","Population Growth","Population Interactions"] },
+  { name: "Ecosystem", subtopics: ["Ecosystem: Structure and Function","Productivity","Decomposition","Energy Flow","Ecological Pyramids"] },
+  { name: "Biodiversity and Conservation", subtopics: ["Species Numbers and Patterns of Biodiversity","Importance of Species Diversity","Loss of Biodiversity","Biodiversity Conservation"] },
+];
+
+const MATHEMATICS: Chapter[] = [
+  { name: "Relations and Functions", subtopics: ["Types of Relations","Equivalence Relations and Classes","One-One and Onto Functions","Composition and Invertible Functions"] },
+  { name: "Inverse Trigonometric Functions", subtopics: ["Domains, Ranges and Principal Value Branches","Evaluating Inverse Trigonometric Expressions","Properties of Inverse Trigonometric Functions"] },
+  { name: "Matrices", subtopics: ["Order and Types of Matrices","Equality of Matrices","Addition and Scalar Multiplication","Multiplication of Matrices","Transpose of a Matrix","Symmetric and Skew-Symmetric Matrices","Elementary Operations and Inverse of a Matrix"] },
+  { name: "Determinants", subtopics: ["Determinant and its Properties","Area of a Triangle","Minors and Cofactors","Adjoint and Inverse of a Matrix","Solving System of Linear Equations"] },
+  { name: "Continuity and Differentiability", subtopics: ["Continuity","Differentiability and the Chain Rule","Derivatives of Implicit and Inverse Trigonometric Functions","Derivatives of Exponential and Logarithmic Functions","Logarithmic Differentiation","Derivatives of Functions in Parametric Form","Second Order Derivatives"] },
+  { name: "Application of Derivatives", subtopics: ["Rate of Change of Quantities","Increasing and Decreasing Functions","Maxima and Minima","Absolute Maximum and Minimum on a Closed Interval"] },
+  { name: "Integrals", subtopics: ["Integration as the Inverse of Differentiation","Integration by Substitution","Integration using Trigonometric Identities","Integrals of Some Particular Functions","Integration by Partial Fractions","Integration by Parts","Integrals of Special Forms","Definite Integrals and the Fundamental Theorem","Definite Integrals by Substitution","Properties of Definite Integrals"] },
+  { name: "Application of Integrals", subtopics: ["Area Under Simple Curves","Area Bounded by a Curve and a Line"] },
+  { name: "Differential Equations", subtopics: ["Order and Degree of a Differential Equation","General and Particular Solutions","Variables Separable","Homogeneous Differential Equations","Linear Differential Equations"] },
+  { name: "Vector Algebra", subtopics: ["Types of Vectors","Addition of Vectors","Components and Direction Cosines","Section Formula","Scalar (Dot) Product and Projection","Vector (Cross) Product"] },
+  { name: "Three Dimensional Geometry", subtopics: ["Direction Cosines and Direction Ratios","Equation of a Line in Space","Angle Between Two Lines","Shortest Distance Between Two Lines"] },
+  { name: "Linear Programming", subtopics: ["Graphical Solution and the Feasible Region"] },
+  { name: "Probability", subtopics: ["Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem"] },
+];
+
 export const CUET_TAXONOMY: Partial<Record<SubjectSlug, Chapter[]>> = {
   physics: PHYSICS,
+  chemistry: CHEMISTRY,
+  biology: BIOLOGY,
+  mathematics: MATHEMATICS,
 };
 
 export function taxonomyFor(subject: SubjectSlug): Chapter[] {
