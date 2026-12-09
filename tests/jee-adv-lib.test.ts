@@ -40,6 +40,19 @@ describe("JEE Advanced layouts, as each paper's instructions print them", () => 
     expect(jadvSitting("2023-p1")).toMatchObject({ organiser: "IIT Guwahati", pyqNote: "Paper 1 · IIT Guwahati" });
   });
 
+  it("2023 Paper 2: four MCQs, three MSQ at -2, six integers at +4, four paragraph numericals at +3", () => {
+    const bp = jeeAdvPaper("2023-p2");
+    expect(totalQuestions(bp)).toBe(51);
+    const chem = bp.sections.filter((s) => s.subjects[0] === "Chemistry");
+    expect(chem.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 4 }, ["mcq"], { correct: 3, wrong: -1 }],
+      [{ from: 5, to: 7 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 8, to: 13 }, ["numeric"], { correct: 4, wrong: 0 }],
+      [{ from: 14, to: 17 }, ["numeric"], { correct: 3, wrong: 0 }],
+    ]);
+    expect(jadvSitting("2023-p2")).toMatchObject({ organiser: "IIT Guwahati", pyqNote: "Paper 2 · IIT Guwahati" });
+  });
+
   it("2022 Paper 2 marks its single-digit integers -1 when wrong, then six MSQ at -2 and four single-correct MCQs", () => {
     const bp = jeeAdvPaper("2022-p2");
     expect(totalQuestions(bp)).toBe(54);
