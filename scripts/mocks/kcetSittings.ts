@@ -12,7 +12,7 @@ import { kcetSitting } from "../kcet/lib";
 export type KcetSitting = { key: string; subject: KcetSubjectSlug; year: number; sourceFile: string; slug: string; title: string };
 
 /** The papers committed to the bank. Add a paper id here when its commit lands. */
-export const KCET_MOCK_PAPERS: readonly string[] = ["2026-physics", "2026-chemistry", "2026-mathematics", "2025-chemistry", "2025-mathematics", "2025-physics", "2024-chemistry", "2024-mathematics", "2024-physics", "2023-chemistry", "2023-mathematics", "2023-physics", "2022-chemistry", "2022-mathematics"];
+export const KCET_MOCK_PAPERS: readonly string[] = ["2026-physics", "2026-chemistry", "2026-mathematics", "2025-chemistry", "2025-mathematics", "2025-physics", "2024-chemistry", "2024-mathematics", "2024-physics", "2023-chemistry", "2023-mathematics", "2023-physics", "2022-chemistry", "2022-mathematics", "2022-physics"];
 
 const ORDER = Object.keys(KCET_SUBJECT_NAMES) as KcetSubjectSlug[];
 
