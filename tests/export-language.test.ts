@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyExportLanguage, parseExportLang } from "../src/lib/export/exportLanguage";
+import { applyExportLanguage, englishOnlyFor, parseExportLang } from "../src/lib/export/exportLanguage";
 import type { QuestionRow } from "../src/lib/questions/query";
 
 const base = (over: Partial<QuestionRow> = {}): QuestionRow => ({
@@ -77,5 +77,25 @@ describe("applyExportLanguage", () => {
     expect(applyExportLanguage([q], "mr")[0].solution).toBe("कारण.");
     expect(applyExportLanguage([q], "both")[0].solution).toBe("कारण.\n\nBecause.");
     expect(applyExportLanguage([q], "en")[0].solution).toBe("Because.");
+  });
+});
+
+/**
+ * The PDF prints with the fonts bundled in src/lib/export/pdf/fonts. Telugu has none yet, so
+ * a PDF prints a Telugu question in English rather than as empty boxes; the Word file, which
+ * Word draws with the reader's own fonts, keeps the Telugu (2026-12-09).
+ */
+describe("a print language the PDF has no font for", () => {
+  const te = base({ translations: { te: { text: "ఎవరు రాశారు ?", context: null, options: { A: "ఒకటి", B: "రెండు" } } } });
+
+  it("is printed in English in a PDF, and in Telugu in Word", () => {
+    expect(englishOnlyFor("pdf")).toEqual(["te"]);
+    expect(englishOnlyFor("docx")).toEqual([]);
+    expect(applyExportLanguage([te], "both", englishOnlyFor("pdf"))[0].text).toBe("Who wrote it ?");
+    expect(applyExportLanguage([te], "both", englishOnlyFor("docx"))[0].text).toBe("ఎవరు రాశారు ?\n\nWho wrote it ?");
+  });
+
+  it("leaves a language that has its font alone", () => {
+    expect(applyExportLanguage([base()], "mr", englishOnlyFor("pdf"))[0].text).toBe("कोणी लिहिले ?");
   });
 });

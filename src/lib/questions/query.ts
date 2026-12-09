@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { AUDIENCE } from "@/lib/relevance/config";
 import type { Filters, Difficulty, QuestionFormat } from "./filters";
 import { publicPyqNote, type PublicQuestionKind } from "./publicPyqNote";
-import { translationsFromRows, type Translation } from "@/lib/i18n/bilingual";
+import { translationsFromRows, type AltLang, type Translation } from "@/lib/i18n/bilingual";
 import { usableVisual } from "@/lib/visuals/visual";
 import type { RepeatLine } from "./repeatLine";
 import { loadRepeatLinesSafe } from "./repeatQuery";
@@ -62,7 +62,7 @@ export type QuestionRow = {
    * Marathi, on MPSC papers. Absent for an English-only question. Same key and
    * id as the English row: this is a presentation, never a second question.
    */
-  translations?: { mr?: Translation };
+  translations?: Partial<Record<AltLang, Translation>>;
   /**
    * Officially CANCELLED by the exam body (migration 0119): the notice to show.
    * Such a question has NO correct option — surfaces must say so rather than

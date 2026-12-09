@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  altLangName,
   altLangOf,
   cancelledLine,
   defaultLangFor,
@@ -368,6 +369,63 @@ describe("Malayalam translations", () => {
     const line = cancelledLine("ml");
     expect(line?.lang).toBe("ml");
     expect(line?.text).toMatch(/[ഀ-ൿ]/);
+  });
+});
+
+/**
+ * Telugu (APSCHE AP EAPCET, 2026-12-09, migration 0339): the master paper prints
+ * every question in English and then Telugu; English is canonical, Telugu a
+ * translation, and solutions stay English.
+ */
+describe("Telugu translations", () => {
+  const withTe: Bilingual = {
+    text: "Which plant is a gymnosperm?",
+    context: null,
+    options: [
+      { label: "A", text: "Cycas" },
+      { label: "B", text: "Marchantia" },
+    ],
+    translations: {
+      te: { text: "కింది వాటిలో వివృత బీజ మొక్క ఏది?", context: null, options: { A: "సైకస్", B: "మార్కాంషియా" } },
+    },
+  };
+
+  it("parses a stored te preference", () => {
+    expect(parseLangPref("te")).toBe("te");
+  });
+
+  it("names the question's second language", () => {
+    expect(altLangOf(withTe)).toBe("te");
+    expect(effectiveLang("hi", withTe)).toBe("te");
+  });
+
+  it("shows the Telugu stem first for both, and keeps the English solution", () => {
+    expect(stemVersions(withTe, "both").map((v) => v.lang)).toEqual(["te", "en"]);
+    expect(optionVersions(withTe, withTe.options[0], "te")).toEqual([{ lang: "te", text: "సైకస్" }]);
+    expect(solutionVersions({ ...withTe, solution: "Cycas." }, "te")).toEqual([{ lang: "en", text: "Cycas." }]);
+  });
+
+  it("assembles a Telugu translation from embedded rows", () => {
+    expect(
+      translationsFromRows(
+        [{ lang: "te", text: "ప్రశ్న", context: null }],
+        [{ label: "A", option_translations: [{ lang: "te", text: "ఒకటి" }] }]
+      )
+    ).toEqual({ te: { text: "ప్రశ్న", context: null, options: { A: "ఒకటి" } } });
+  });
+
+  it("labels the switch in Telugu script and opens in both", () => {
+    expect(switchLangs("te")).toEqual(["en", "te", "both"]);
+    expect(langLabel("te", "te")).toBe("తెలుగు");
+    expect(langLabel("both", "te")).toBe("Both / రెండూ");
+    expect(altLangName("te")).toBe("Telugu");
+    expect(defaultLangFor("te")).toBe("both");
+  });
+
+  it("writes the cancelled notice's second line in Telugu", () => {
+    const line = cancelledLine("te");
+    expect(line?.lang).toBe("te");
+    expect(line?.text).toMatch(/[ఀ-౿]/);
   });
 });
 
