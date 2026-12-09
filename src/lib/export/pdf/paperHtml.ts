@@ -35,6 +35,7 @@ import { formatSourceTag } from "../sourceTag";
 import { WATERMARK_PNG_BASE64 } from "../watermark.generated";
 import { marksTag, type PrintedLabel } from "../printedLabel";
 import { logoMime, normalizeTeacherHeader, type TeacherHeader } from "../teacherHeader";
+import { onlineLinkHtml, type OnlineLink } from "../onlineLink";
 
 export type PaperHtmlInput = {
   title: string;
@@ -63,6 +64,8 @@ export type PaperHtmlInput = {
   head: string;
   /** A Teacher Plan download's own logo + name above the title (lib/export/teacherHeader). */
   teacherHeader?: TeacherHeader | null;
+  /** Where to do these questions online (lib/export/onlineLink); absent, nothing prints. */
+  onlineLink?: OnlineLink | null;
 };
 
 export type KeyHtmlInput = Omit<PaperHtmlInput, "includeSourceTag"> & {
@@ -246,7 +249,8 @@ function page(
   kindLabel: string,
   count: number,
   body: string,
-  input: { head: string; branded?: boolean; brandingParts?: Partial<BrandingParts>; teacherHeader?: TeacherHeader | null }
+  input: { head: string; branded?: boolean; brandingParts?: Partial<BrandingParts>; teacherHeader?: TeacherHeader | null },
+  onlineLine = ""
 ): string {
   const brand = brandingParts(input.branded, input.brandingParts);
   const watermark = brand.watermark
@@ -257,7 +261,7 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>` +
     `${input.head}<style>${PAPER_CSS}${footerCss(brand.siteUrl)}</style></head><body>${watermark}` +
     `<header class="masthead">${brandline}${teacherHeadHtml(input.teacherHeader)}<h1>${esc(title)}</h1>` +
-    `<div class="meta">${kindLabel} · ${count} question${count === 1 ? "" : "s"}</div></header>` +
+    `<div class="meta">${kindLabel} · ${count} question${count === 1 ? "" : "s"}</div>${onlineLine}</header>` +
     `<main>${body}</main></body></html>`
   );
 }
@@ -324,7 +328,8 @@ function contextBanner(context: string, label: string): string {
 }
 
 export function buildPaperHtml(input: PaperHtmlInput): string {
-  return page(input.title, "Question Paper", input.questions.length, paperBodyHtml(input), input);
+  const line = input.onlineLink ? onlineLinkHtml(input.onlineLink) : "";
+  return page(input.title, "Question Paper", input.questions.length, paperBodyHtml(input), input, line);
 }
 
 /** The questions as a paper prints them, without the page around them (the Solved Papers ebook reuses it). */
@@ -372,7 +377,8 @@ export function buildKeyHtml(input: KeyHtmlInput): string {
   const details = keyDetailsHtml(input);
   const detailTitle = input.includeSolutions ? "Solutions" : "Model answers and notes";
   const body = grid + (details ? `<h2>${detailTitle}</h2>${details}` : "");
-  return page(input.title, "Answer Key", qs.length, body, input);
+  const line = input.onlineLink ? onlineLinkHtml(input.onlineLink) : "";
+  return page(input.title, "Answer Key", qs.length, body, input, line);
 }
 
 /**

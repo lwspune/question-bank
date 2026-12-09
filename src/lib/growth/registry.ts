@@ -277,6 +277,19 @@ export const V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT = 68;
 export const V_NEXT_QUESTION_MAX_DROP = 5;
 
 /**
+ * "pdf-online-link" (owner, 2026-12-09): half of accounts (pdfLinkArm, the
+ * second-to-last id character) get a link in their downloaded PDF to the page
+ * where the same questions are done online. Before the change, free
+ * downloaders who answered a question online within 7 days, 1 Nov to 1 Dec:
+ * the link half 173 of 455 (38.0%), the other 145 of 445 (32.6%). The halves
+ * already sit PDF_LINK_AA_GAP points apart by chance, so the decision is how
+ * far that gap moves: keep the link if it widens by PDF_LINK_KEEP_POINTS or more.
+ */
+export const PDF_LINK_BASELINE_PCT = 35;
+export const PDF_LINK_AA_GAP = 5.4;
+export const PDF_LINK_KEEP_POINTS = 6;
+
+/**
  * "v-fix-line" (V_LEARNING_LOOP.md step 3): keep the chapter's Fix line under
  * V's explanations if at least this share of the times it is shown lead to a
  * drill start from it that day (%), the chapter-fix experiment's own drop bar.
@@ -724,6 +737,7 @@ export type Readout =
   | "clat"
   | "v-follow-up-loop"
   | "v-next-question"
+  | "pdf-online-link"
   | "v-board-answer"
   | "v-fix-line"
   | "v-better-retry"
@@ -1543,6 +1557,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-08",
     windowDays: 14,
     readout: "v-next-question",
+    status: "running",
+  },
+  {
+    id: "pdf-online-link",
+    title: "A link to do the paper online, inside the PDF",
+    change:
+      "Half of accounts (odd second-to-last id character) get a link in their downloaded PDF: one line under the title of a question paper, answer key or formula sheet (a box after the last question was tried and dropped: it spilled onto a blank page of its own). It goes to the page where the same questions are done online (a past paper's timed mock, a board paper's page, the homework plan or day, /browse with the same filters, the notes chapter), tagged utm_source=pdf. Branded downloads only (free and pass), and only while the site-URL branding switch is on; never staff or teacher-site papers.",
+    why: "About 1,190 free downloads a month, and only about 35% of those downloaders answer a question online within 7 days (past papers 25%, board papers 22%). The PDF named www.pyqvault.com only as plain footer text nobody could tap, and the free download already includes the answer key, so the link offers what paper cannot: a timer and score, answers checked one by one, V's explanations.",
+    metric:
+      "scripts/growth/pdf-link-readout.sql: free downloaders per half and the share who answered a question online within 7 days of the download; visits from the PDF (site_events source 'pdf') by kind of download",
+    rule: `Keep it if the link half's 7-day answered share beats the other half's by ${PDF_LINK_KEEP_POINTS}+ points more than the ${PDF_LINK_AA_GAP}-point gap the halves had before (baseline about ${PDF_LINK_BASELINE_PCT}%). If the PDF brings almost no visits, nobody taps it: try a QR code for printed copies before dropping it. Read each kind of download apart before ending it.`,
+    liveSince: "2026-12-09",
+    windowDays: 28,
+    readout: "pdf-online-link",
     status: "running",
   },
   {

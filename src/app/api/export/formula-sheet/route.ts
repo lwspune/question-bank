@@ -12,6 +12,7 @@ import type { BrandingParts } from "@/lib/export/branding";
 import { formulaSheetKey, parseFormulaSheetTarget } from "@/lib/export/formulaSheet";
 import { claimFreeFormulaSheet, isFormulaSheetFree } from "@/lib/export/freeFormulaSheet";
 import { buildFormulaSheetHtml, formulaSheetFilename, hasFormulaSheet } from "@/lib/export/pdf/formulaSheetHtml";
+import { onlineLinkFor, wantsOnlineLink } from "@/lib/export/onlineLink";
 import { pdfHead } from "@/lib/export/pdf/assets";
 import { printPdf } from "@/lib/export/pdf/printPdf";
 import { PDF_CONTENT_TYPE } from "@/lib/export/fileType";
@@ -130,10 +131,14 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // The notes chapter to practise online, for half of accounts (experiment pdf-online-link).
+    const onlineLink = wantsOnlineLink({ branded: access.branded, siteUrl: brandParts?.siteUrl, userId: user?.id ?? null })
+      ? onlineLinkFor({ mode: "formula", subjectRoute: target.subjectRoute, chapterSlug: target.chapterSlug }, "formula")
+      : null;
     let pdf: Buffer;
     try {
       pdf = await printPdf(
-        buildFormulaSheetHtml({ chapter, head: pdfHead(), branded: access.branded, brandingParts: brandParts })
+        buildFormulaSheetHtml({ chapter, head: pdfHead(), branded: access.branded, brandingParts: brandParts, onlineLink })
       );
     } catch (err) {
       console.error("formula sheet pdf failed", err);

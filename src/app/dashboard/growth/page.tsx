@@ -73,6 +73,8 @@ import {
   V_NEXT_QUESTION_BASELINE_PCT,
   V_NEXT_QUESTION_KEEP_PCT,
   V_NEXT_QUESTION_MAX_DROP,
+  PDF_LINK_AA_GAP,
+  PDF_LINK_KEEP_POINTS,
   V_FIX_LINE_KEEP_PCT,
   V_RETRY_YES_KEEP_PCT,
   V_STEPS_START_KEEP_PCT,
@@ -1313,6 +1315,15 @@ export default async function GrowthPage() {
             keep it if a follow-up is answered after {V_NEXT_QUESTION_KEEP_PCT}%+ of Ask V explanations (was{" "}
             {V_NEXT_QUESTION_BASELINE_PCT}%), and the share of explanations followed by another answer within 30 minutes stays
             within {V_NEXT_QUESTION_MAX_DROP} points of {V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT}%.
+          </p>
+        );
+      case "pdf-online-link":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, (e.windowDays ?? 28) + 7))} from{" "}
+            <span className="font-mono">scripts/growth/pdf-link-readout.sql</span>: keep it if the link half answers online
+            within 7 days {PDF_LINK_KEEP_POINTS}+ points more often than the other half, beyond the {PDF_LINK_AA_GAP}-point gap
+            the halves had before.
           </p>
         );
       case "v-premium-hourly":

@@ -243,13 +243,21 @@ export async function getBoardPaperForExport(
   client: SupabaseClient,
   examName: string,
   slug: string
-): Promise<{ id: string; title: string; sections: { key: string; title: string; note: string }[]; items: PaperItemRow[] } | null> {
+): Promise<{
+  id: string;
+  title: string;
+  /** The paper page's address parts (/question-papers/<exam>/<subject>/<groupSlug>). */
+  groupSlug: string;
+  subjectName: string;
+  sections: { key: string; title: string; note: string }[];
+  items: PaperItemRow[];
+} | null> {
   const { data: exam, error: examErr } = await client.from("exams").select("id").eq("name", examName).maybeSingle();
   if (examErr) throw new Error(`board paper exam: ${examErr.message}`);
   if (!exam) return null;
   const { data: paper, error } = await client
     .from("board_papers")
-    .select("id, title, sections")
+    .select("id, title, sections, group_slug, subjects(name)")
     .eq("exam_id", exam.id)
     .eq("slug", slug)
     .eq("published", true)
@@ -265,6 +273,8 @@ export async function getBoardPaperForExport(
   return {
     id: paper.id as string,
     title: paper.title as string,
+    groupSlug: paper.group_slug as string,
+    subjectName: one((paper as { subjects: RawPaper["subjects"] }).subjects)?.name ?? "",
     sections: (paper.sections ?? []) as { key: string; title: string; note: string }[],
     items: ((items ?? []) as Omit<RawItem, "paper_id">[]).map((i) => ({
       position: i.position,

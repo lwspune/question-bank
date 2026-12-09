@@ -58,6 +58,7 @@ import { isTeacherHost } from "@/lib/sites/teacher";
 import { SCOPE_TEACHER } from "@/lib/entitlements/access";
 import { asExportAccess, resolveTeacherExportAccess } from "@/lib/teacher/exportAccess";
 import { readTeacherHeader } from "@/lib/teacher/profile";
+import { browseSearch, onlineLinkFor, wantsOnlineLink, type OnlineLinkSource } from "@/lib/export/onlineLink";
 import * as XLSX from "xlsx";
 
 // 60 s covered every Word export; a PDF also starts a Chromium (a cold one
@@ -346,6 +347,8 @@ export async function POST(request: NextRequest) {
     // A board past paper: its own numbers, marks and OR (lib/export/printedLabel).
     let boardPaperId: string | undefined;
     let printedOf: Map<string, PrintedLabel> | undefined;
+    // The paper page a board download links to (lib/export/onlineLink).
+    let boardPage: { subjectName: string; groupSlug: string } | undefined;
     if (boardPaper) {
       const exam = getExamBySlug(boardPaper.exam);
       const found = exam?.boardExam
@@ -374,6 +377,7 @@ export async function POST(request: NextRequest) {
       // shared directions, prints its passage once.
       questions = plan.questionIds.map((id) => ({ ...byId.get(id)!, setId: plan.setOf.get(id) ?? null }));
       boardPaperId = found.id;
+      boardPage = { subjectName: found.subjectName, groupSlug: found.groupSlug };
       mockTitle = plan.title;
       sectionOf = plan.sectionOf;
       printedOf = plan.printedOf;
@@ -674,6 +678,25 @@ export async function POST(request: NextRequest) {
     // The teacher's own logo + name, read only for a download that prints them.
     const teacherHeader =
       gate.teacherHeader && user ? await readTeacherHeader(createSupabaseAdminClient(), user.id) : null;
+    // Where to do these questions online, printed in the PDF for half of
+    // accounts (experiment pdf-online-link). Never on the teacher site.
+    const linkSource: OnlineLinkSource | null = topPyqs
+      ? { mode: "top", plan: topPyqs.plan }
+      : homework
+        ? { mode: "homework", plan: homework.slug, day: homework.day }
+        : boardPaper
+          ? boardPage?.subjectName
+            ? { mode: "board", exam: boardPaper.exam, ...boardPage }
+            : null
+          : isMockMode
+            ? { mode: "mock", slug: String(body.mockSlug).trim() }
+            : isCartMode
+              ? { mode: "ids" }
+              : { mode: "filters", search: browseSearch(body.filters) };
+    const onlineLink =
+      !teacherSite && linkSource && wantsOnlineLink({ branded: access.branded, siteUrl: brandParts?.siteUrl, userId: user?.id ?? null })
+        ? onlineLinkFor(linkSource, kind === "paper" ? "paper" : "key")
+        : null;
     const built = await buildPaperFile(format, {
       buildPdf: async () => {
         const images = await imageDataUris(createSupabaseAdminClient(), kind, questions);
@@ -689,6 +712,7 @@ export async function POST(request: NextRequest) {
           teacherHeader,
           brandingParts: brandParts,
           head: pdfHead(),
+          onlineLink,
         };
         const html =
           kind === "paper"

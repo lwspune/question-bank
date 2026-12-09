@@ -113,6 +113,7 @@ describe("EXPERIMENTS", () => {
       "partner-courses",
       "pass-price",
       "pass-tiers",
+      "pdf-online-link",
       "performance-starter",
       "play-games",
       "practice-friends",
