@@ -74,6 +74,7 @@ import {
   CDS_MATHS_PAPER,
   MHT_CET_MATHS_PAPER,
   MHT_CET_PHY_CHEM_PAPER,
+  MHT_CET_BIOLOGY_PAPER,
   JEE_MAINS_PAPER,
   IPMAT_INDORE_PAPER,
   JIPMAT_PAPER,
@@ -163,6 +164,8 @@ import { homiBhabhaSittings } from "./homiBhabhaSittings";
 import { mhScholarshipSittings } from "./mhScholarshipSittings";
 import { CLAT_MOCK_YEARS, clatSittings } from "./clatSittings";
 import { mockTestRow } from "../../src/lib/mocks/row";
+import { SHIFTS as MHT_CET_BIO_SHIFTS } from "../mhtcet-bio/config";
+import { bioSitting } from "../mhtcet-bio/lib";
 
 function loadEnv() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -645,6 +648,30 @@ function mhtCetSittings(
   }));
 }
 
+// MHT-CET Biology (PCB group): one 100-question paper per shift, from the
+// scripts/mhtcet-bio lane. A shift short of 100 PUBLIC rows is held, with why.
+const MHT_CET_BIO_HOLDS: Record<string, string> = {
+  "2025-apr-09-s1": "Q93 held: no printed option is correct and the key gives none",
+  "2026-apr-23-s2": "Q29 held: the gut transverse-section figure is not yet redrawn",
+  "2026-apr-24-s2": "Q2 held: the monocot seed figure is not yet redrawn",
+  "2026-apr-25-s2": "Q28 held: the larynx figure carries a watermark, not yet redrawn",
+  "2026-apr-26-s1": "Q48 held (thyroid figure, watermark) and Q10 is the same row as another shift's",
+};
+
+function mhtCetBioSittings(): SourceFileSitting[] {
+  return MHT_CET_BIO_SHIFTS.map((id) => {
+    const s = bioSitting(id);
+    return {
+      key: id,
+      sourceFile: s.sourceFile,
+      year: s.year,
+      slug: s.mockSlug,
+      title: s.mockTitle,
+      ...(MHT_CET_BIO_HOLDS[id] ? { hold: MHT_CET_BIO_HOLDS[id] } : {}),
+    };
+  });
+}
+
 /**
  * JEE Mains sittings, mapped onto the shared source_file loop.
  *
@@ -1096,6 +1123,7 @@ async function main() {
   const runNeet = !paperFilter || paperFilter === "neet";
   const runCds = !paperFilter || paperFilter === "cds";
   const runMhtCet = !paperFilter || paperFilter === "mht-cet";
+  const runMhtCetBio = !paperFilter || paperFilter === "mht-cet" || paperFilter === "mht-cet-biology";
   const runJee = !paperFilter || paperFilter === "jee";
   const runIpmat = !paperFilter || paperFilter === "ipmat-indore";
   const runMpsc = !paperFilter || paperFilter === "mpsc";
@@ -1139,9 +1167,9 @@ async function main() {
   const runHomiBhabha = paperFilter === "homi-bhabha";
   // Opt-in: MH Scholarship (scripts/mh-scholarship/README.md).
   const runMhScholarship = paperFilter === "mh-scholarship";
-  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
+  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
     throw new Error(
-      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, clat, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
+      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, clat, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
     );
   }
 
@@ -1177,6 +1205,9 @@ async function main() {
     await buildFromSourceFiles(db, CDS_ENGLISH_PAPER, cdsSittingsFor(cdsEnglishSittings), run);
     await buildFromSourceFiles(db, CDS_GK_PAPER, cdsSittingsFor(cdsGkSittings), run);
     await buildFromSourceFiles(db, CDS_MATHS_PAPER, cdsSittingsFor(cdsMathsSittings), run);
+  }
+  if (runMhtCetBio) {
+    await buildFromSourceFiles(db, MHT_CET_BIOLOGY_PAPER, mhtCetBioSittings(), run, "scripts/mocks/build.ts (MHT_CET_BIO_HOLDS)");
   }
   if (runMhtCet) {
     await buildFromSourceFiles(db, MHT_CET_MATHS_PAPER, mhtCetSittings(MHT_CET_MATHS_PAPER, "maths"), run, "mhtcetSittings.ts");

@@ -64,8 +64,10 @@ describe("parseAuthored", () => {
       text: undefined,
       options: {},
     });
-    expect(a.get(2)!.text).toBe("Which lipid is in \\(\\mathrm{F_2}\\)?");
-    expect(a.get(2)!.options).toEqual({ C: "three \\(\\mathrm{CO_2}\\)" });
+    expect(a.get(2)).toMatchObject({
+      text: "Which lipid is in \\(\\mathrm{F_2}\\)?",
+      options: { C: "three \\(\\mathrm{CO_2}\\)" },
+    });
     expect(a.get(3)).toEqual({ n: 3, hold: "figure: a labelled heart" });
   });
 });
