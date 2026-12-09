@@ -114,5 +114,6 @@ export const CATALOG = {
     "Principles of Inheritance and Variation",
     "Molecular Basis of Inheritance",
     "Organisms and Populations",
+    "Strategies for Enhancement in Food Production",
   ],
 } as const satisfies Record<string, readonly string[]>;
