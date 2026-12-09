@@ -12,10 +12,14 @@ import { getSessionUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateMobileSubmission } from "@/lib/profile/mobile";
 import { saveOwnMobile } from "@/lib/profile/service";
+import { WHATSAPP_SOURCES } from "@/lib/profile/whatsapp";
 
 const BodySchema = z.object({
   mobile: z.string().min(1).max(20),
   consent: z.literal(true), // must affirmatively consent (DPDP)
+  /** The /me row's number + "Yes, send on WhatsApp" in one tap (2026-12-08): records the WhatsApp yes too. */
+  whatsapp: z.literal(true).optional(),
+  whatsappSource: z.enum(WHATSAPP_SOURCES).optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -43,7 +47,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const db = createSupabaseServerClient();
-    await saveOwnMobile(db, user.id, validation.mobile, true);
+    const whatsapp = parsed.data.whatsapp ? { source: parsed.data.whatsappSource ?? "me" } : undefined;
+    await saveOwnMobile(db, user.id, validation.mobile, true, whatsapp);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("profile mobile save error", err);

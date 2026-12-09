@@ -6,6 +6,8 @@ import WeakSpots from "./WeakSpots";
 import StartNext from "./StartNext";
 import ContinueCard from "./ContinueCard";
 import HomeReminder from "./HomeReminder";
+import MeWhatsappAsk from "./MeWhatsappAsk";
+import { homeRowAsk } from "@/lib/profile/whatsapp";
 import StageNudge from "./StageNudge";
 import ResultCheckCard from "./ResultCheckCard";
 import StudyTimeCard from "./StudyTimeCard";
@@ -140,12 +142,18 @@ export default function MeView({
           the staff view shows it as the student sees it. */}
       {data.answerCheck && <AnswerCheckCard exam={data.answerCheck} />}
 
-      {/* The reminder ask, one row, only while mistakes are waiting and
-          only until it is answered on any screen (2026-10-05). */}
+      {/* One ask row (homeRowAsk, 2026-12-08): the WhatsApp ask until it is
+          answered, then the push reminder, which itself shows only while
+          mistakes are waiting and until it is answered (2026-10-05). */}
       {viewAs ? (
-        homeReminderAsk({ pushPromptedAt: data.pushPromptedAt }, viewAs.pulse.due) && (
-          <HiddenNote>Here they see the ask to turn on reminders when mistakes are due.</HiddenNote>
-        )
+        (() => {
+          const row = homeRowAsk(data.whatsappAsk, homeReminderAsk({ pushPromptedAt: data.pushPromptedAt }, viewAs.pulse.due));
+          if (row === "whatsapp") return <HiddenNote>Here they see the one-time ask to get reminders on WhatsApp.</HiddenNote>;
+          if (row === "push") return <HiddenNote>Here they see the ask to turn on reminders when mistakes are due.</HiddenNote>;
+          return null;
+        })()
+      ) : data.whatsappAsk !== "none" && homeRowAsk(data.whatsappAsk, false) === "whatsapp" ? (
+        <MeWhatsappAsk ask={data.whatsappAsk} />
       ) : (
         <HomeReminder vapidKey={vapidKey} pushPromptedAt={data.pushPromptedAt} initialPulse={initialPulse} />
       )}

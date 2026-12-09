@@ -154,6 +154,30 @@ describe.skipIf(!HAS_ENV)("student_profiles RLS", () => {
     expect(data?.whatsapp_opt_in).toBe(true);
   });
 
+  // 0338 (2026-12-08): where the WhatsApp answer was given, for the consent record.
+  it("a student records WHERE they answered the WhatsApp ask (0338)", async () => {
+    const { error } = await aliceClient
+      .from("student_profiles")
+      .upsert(
+        { user_id: aliceId, whatsapp_opt_in: true, whatsapp_prompted_at: new Date().toISOString(), whatsapp_source: "me" },
+        { onConflict: "user_id" }
+      );
+    expect(error).toBeNull();
+    const { data } = await aliceClient
+      .from("student_profiles")
+      .select("whatsapp_source")
+      .eq("user_id", aliceId)
+      .maybeSingle();
+    expect(data?.whatsapp_source).toBe("me");
+  });
+
+  it("the whatsapp_source CHECK rejects an unknown place (0338)", async () => {
+    const { error } = await aliceClient
+      .from("student_profiles")
+      .upsert({ user_id: aliceId, whatsapp_source: "sms" }, { onConflict: "user_id" });
+    expect(error?.code).toBe("23514");
+  });
+
   it("the medium + stream CHECKs reject unknown values", async () => {
     const bad1 = await aliceClient
       .from("student_profiles")

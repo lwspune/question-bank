@@ -5690,6 +5690,7 @@ export type Database = {
           weekly_goal: number | null
           whatsapp_opt_in: boolean
           whatsapp_prompted_at: string | null
+          whatsapp_source: string | null
         }
         ComputedFields: never
         Insert: {
@@ -5725,6 +5726,7 @@ export type Database = {
           weekly_goal?: number | null
           whatsapp_opt_in?: boolean
           whatsapp_prompted_at?: string | null
+          whatsapp_source?: string | null
         }
         Update: {
           academic_stream?: string | null
@@ -5759,6 +5761,7 @@ export type Database = {
           weekly_goal?: number | null
           whatsapp_opt_in?: boolean
           whatsapp_prompted_at?: string | null
+          whatsapp_source?: string | null
         }
         Relationships: []
       }

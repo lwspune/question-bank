@@ -65,6 +65,7 @@ const data: MeData = {
   stage: "class-12" as MeData["stage"],
   showStageNudge: true,
   pushPromptedAt: null,
+  whatsappAsk: "none",
   resume: undefined,
   cont: undefined,
   mockHref: "/mock/nda",

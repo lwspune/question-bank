@@ -14,6 +14,7 @@ import { getSessionUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { sanitizeProfileDetails } from "@/lib/profile/fields";
 import { validateMobileSubmission } from "@/lib/profile/mobile";
+import { WHATSAPP_SOURCES } from "@/lib/profile/whatsapp";
 import { updateOwnProfile, type ProfileUpdate } from "@/lib/profile/service";
 import { sanitizeWeeklyGoal } from "@/lib/goals/weekly";
 import { sanitizeExamDate } from "@/lib/exam/calendar";
@@ -28,6 +29,8 @@ const BodySchema = z.object({
   mobile: z.string().max(20).optional(),
   consent: z.boolean().optional(),
   whatsappOptIn: z.boolean().optional(),
+  /** Where the WhatsApp answer was given (0338); the DB CHECK lists the same values. */
+  whatsappSource: z.enum(WHATSAPP_SOURCES).optional(),
   /** The browser-push ask was answered, either way (PUSH_SPEC.md §3). */
   pushPrompted: z.literal(true).optional(),
   /** PYQ Vault was opened from its home-screen icon (2026-11-14, migration 0255). */
@@ -76,7 +79,10 @@ export async function PATCH(request: NextRequest) {
 
   // WhatsApp opt-in (capture-only): true = opt in, false = decline — both stamp
   // the ask-once gate in updateOwnProfile.
-  if (body.whatsappOptIn !== undefined) patch.whatsappOptIn = body.whatsappOptIn;
+  if (body.whatsappOptIn !== undefined) {
+    patch.whatsappOptIn = body.whatsappOptIn;
+    if (body.whatsappSource) patch.whatsappSource = body.whatsappSource;
+  }
   if (body.pushPrompted) patch.pushPrompted = true;
   if (body.appOpened) patch.appOpened = true;
 
