@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/brand";
 import { dayHref, planHref } from "@/lib/homework/links";
 import { EMPTY_FILTERS, buildSearchParams, parseFilters, type Filters } from "@/lib/questions/filters";
 import { slugify } from "@/lib/slug";
@@ -16,8 +17,8 @@ import { slugify } from "@/lib/slug";
  * (site_events) and signups already record. Pure. Spec: tests/pdf-online-link.test.ts.
  */
 
-const ORIGIN = "https://www.pyqvault.com";
-const HOST = "www.pyqvault.com";
+const ORIGIN = SITE_URL;
+const HOST = new URL(SITE_URL).host;
 
 export type OnlineLinkSource =
   | { mode: "mock"; slug: string }
