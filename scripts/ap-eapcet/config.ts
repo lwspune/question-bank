@@ -112,6 +112,7 @@ export const CATALOG = {
     "Environmental Issues",
     "Cell: The Unit of Life",
     "Principles of Inheritance and Variation",
+    "Molecular Basis of Inheritance",
     "Organisms and Populations",
   ],
 } as const satisfies Record<string, readonly string[]>;
