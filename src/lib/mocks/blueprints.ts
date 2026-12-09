@@ -1828,6 +1828,28 @@ export function cuetPaper(subject: CuetSubjectSlug): MockPaperBlueprint {
 export const CUET_PAPERS: readonly MockPaperBlueprint[] = (Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[]).map(cuetPaper);
 
 /**
+ * KCET (Karnataka's UGCET): each subject is its own 60-question paper of single-correct MCQs,
+ * 80 minutes, +1 and no penalty. One mock per subject paper per year (scripts/mocks/kcetSittings.ts).
+ */
+export const KCET_SUBJECT_NAMES = { physics: "Physics", chemistry: "Chemistry", mathematics: "Mathematics" } as const;
+export type KcetSubjectSlug = keyof typeof KCET_SUBJECT_NAMES;
+
+export function kcetPaper(subject: KcetSubjectSlug): MockPaperBlueprint {
+  const name = KCET_SUBJECT_NAMES[subject];
+  return {
+    code: `kcet-${subject}`,
+    examName: "KCET",
+    examSlug: "kcet",
+    paperLabel: name,
+    durationSecs: 80 * 60,
+    marking: { correct: 1, wrong: 0 },
+    sections: [{ key: subject, label: name, subjects: [name], count: 60 }],
+  };
+}
+
+export const KCET_PAPERS: readonly MockPaperBlueprint[] = (Object.keys(KCET_SUBJECT_NAMES) as KcetSubjectSlug[]).map(kcetPaper);
+
+/**
  * Every blueprint (incl. exams with bespoke build paths) — for getBlueprint.
  *
  * EVERY shipped paper must be listed. CDS GK and CDS Elementary Mathematics were
@@ -1887,6 +1909,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   jeeAdvPaper("2026-p1"),
   jeeAdvPaper("2026-p2"),
   ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
+  ...KCET_PAPERS, // one per KCET subject (kcetSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,

@@ -72,6 +72,7 @@ export type ExamSlug =
   | "rpsc-ras"
   | "cuet-ug"
   | "jee-advanced"
+  | "kcet"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -429,6 +430,23 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "JEE Advanced", // must match the `exams` DB row exactly
     mixedFormats: true, // multiple-correct (msq) and numerical answers beside single-correct MCQs
     // One timed mock per paper (jee-advanced-<year>-paper-<n>, 180 marks, 3 h), MOCKS.md.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "kcet",
+    // KCET (KEA's UGCET), Karnataka's engineering and professional-course entrance: Physics,
+    // Chemistry and Mathematics, each its own 60-question, 80-minute paper (+1, no penalty).
+    // KEA posts keys only, never the paper, so the questions are read from ExamGOAL's typed copy
+    // (owner, 2026-12-08) and keyed from KEA's own final key for the version that copy follows
+    // (scripts/kcet/). Chapters: JEE Mains' names plus four NCERT chapters. Added 2026-12-09.
+    tier: "senior",
+    goal: "science",
+    displayName: "KCET",
+    examName: "KCET", // must match the `exams` DB row exactly
+    // One timed mock per subject paper (kcet-<year>-<subject>, 60 marks, 80 min), MOCKS.md.
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
