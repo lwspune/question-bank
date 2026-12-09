@@ -40,7 +40,7 @@ function istNoon(daysAgo: number): Date {
 type Role = "returner" | "mocker" | "viewer" | "fresh" | "staff";
 type Fixture = { id: string; role: Role; arm: OnboardingArm };
 
-describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130)", () => {
+describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130, 0339)", () => {
   let admin: SupabaseClient;
   let anonClient: SupabaseClient;
   let orgId = "";
@@ -241,6 +241,23 @@ describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130)", () => {
     expect(s.chapterShare.signups).toBe(students.length);
     // Returners and the mocker did a learning act; the viewer and the fresh student did not.
     expect(s.chapterShare.signalled).toBe(students.filter((f) => f.role === "returner" || f.role === "mocker").length);
+  });
+
+  it("counts this week's signups and those who did something (0339's join rewrite)", async () => {
+    // The funnel is not exam-scoped, so other test files' users can land in
+    // the same week: assert lower bounds, never exact counts. Every fixture
+    // signed up just now, i.e. in the newest week.
+    const s = await snapshot();
+    const students = fixtures.filter((f) => f.role !== "staff");
+    const studied = students.filter((f) => f.role === "returner" || f.role === "mocker");
+    const thisWeek = s.signupWeeks.at(-1)!;
+    expect(thisWeek.signups).toBeGreaterThanOrEqual(students.length);
+    expect(thisWeek.signalled).toBeGreaterThanOrEqual(studied.length);
+    for (const w of s.signupWeeks) {
+      expect(w.signalled).toBeLessThanOrEqual(w.signups);
+      expect(w.matured).toBeLessThanOrEqual(w.signups);
+      expect(w.returned7).toBeLessThanOrEqual(w.matured);
+    }
   });
 
   it("returns one row per week and per day in the windows asked for", async () => {
