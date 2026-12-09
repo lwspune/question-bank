@@ -1558,6 +1558,10 @@ export const JEE_ADV_LAYOUTS: Record<string, { subjects: string[]; sections: Jad
     subjects: ["Maths", "Physics", "Chemistry"],
     sections: [jadv("numeric", 8, 3), jadv("msq", 6, 4, -2), jadv("match", 4, 3, -1)],
   },
+  "2023-p1": {
+    subjects: ["Maths", "Physics", "Chemistry"],
+    sections: [jadv("msq", 3, 4, -2), jadv("mcq", 4, 3, -1), jadv("numeric", 6, 4), jadv("match", 4, 3, -1)],
+  },
   "2022-p2": {
     subjects: ["Maths", "Physics", "Chemistry"],
     // Section 1: single-digit integers, -1 for a wrong entry.

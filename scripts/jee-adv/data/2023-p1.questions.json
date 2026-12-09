@@ -1,0 +1,1180 @@
+{
+  "year": 2023,
+  "questions": [
+    {
+      "n": 1,
+      "type": "MSQ",
+      "text": "Let \\(S=(0,1)\\cup(1,2)\\cup(3,4)\\) and \\(T=\\{0,1,2,3\\}\\). Then which of the following statements is(are) true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "There are infinitely many functions from \\(S\\) to \\(T\\)"
+        },
+        {
+          "label": "B",
+          "text": "There are infinitely many strictly increasing functions from \\(S\\) to \\(T\\)"
+        },
+        {
+          "label": "C",
+          "text": "The number of continuous functions from \\(S\\) to \\(T\\) is at most 120"
+        },
+        {
+          "label": "D",
+          "text": "Every continuous function from \\(S\\) to \\(T\\) is differentiable"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Functions",
+      "difficulty": "Moderate",
+      "solution": "(A) \\(S\\) is infinite, so there are infinitely many maps into a 4-element set. True.\n\n(B) A strictly increasing function is one-to-one, and an infinite \\(S\\) cannot map one-to-one into a finite \\(T\\). There are none. False.\n\n(C) A continuous function into a discrete set is constant on each of the three intervals, so there are \\(4^3=64\\le120\\). True.\n\n(D) Such a function is locally constant, so its derivative is 0 everywhere on \\(S\\). True.\n\n**Answer: (A), (C), (D)**"
+    },
+    {
+      "n": 2,
+      "type": "MSQ",
+      "text": "Let \\(T_1\\) and \\(T_2\\) be two distinct common tangents to the ellipse \\(E:\\frac{x^2}{6}+\\frac{y^2}{3}=1\\) and the parabola \\(P:y^2=12x\\). Suppose that the tangent \\(T_1\\) touches \\(P\\) and \\(E\\) at the points \\(A_1\\) and \\(A_2\\), respectively and the tangent \\(T_2\\) touches \\(P\\) and \\(E\\) at the points \\(A_4\\) and \\(A_3\\), respectively. Then which of the following statements is(are) true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The area of the quadrilateral \\(A_1A_2A_3A_4\\) is 35 square units"
+        },
+        {
+          "label": "B",
+          "text": "The area of the quadrilateral \\(A_1A_2A_3A_4\\) is 36 square units"
+        },
+        {
+          "label": "C",
+          "text": "The tangents \\(T_1\\) and \\(T_2\\) meet the \\(x\\)-axis at the point \\((-3,0)\\)"
+        },
+        {
+          "label": "D",
+          "text": "The tangents \\(T_1\\) and \\(T_2\\) meet the \\(x\\)-axis at the point \\((-6,0)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Common Tangents",
+      "difficulty": "Hard",
+      "solution": "A tangent to \\(y^2=12x\\) is \\(y=mx+\\frac3m\\). It touches the ellipse when \\(\\frac9{m^2}=6m^2+3\\), that is \\(2m^4+m^2-3=0\\), so \\(m=\\pm1\\): \\(y=x+3\\) and \\(y=-x-3\\). Both meet the \\(x\\)-axis at \\((-3,0)\\). (C) true, (D) false.\n\nContact points: on the parabola \\(\\left(\\frac{3}{m^2},\\frac6m\\right)\\): \\((3,6)\\) and \\((3,-6)\\). On the ellipse, \\(y=mx+c\\) touches at \\(\\left(-\\frac{6m}{c},\\frac3c\\right)\\): \\((-2,1)\\) and \\((-2,-1)\\).\n\nThe quadrilateral is a trapezium with parallel vertical sides 12 and 2, a distance 5 apart: area \\(\\frac{12+2}{2}\\cdot5=35\\). (A) true, (B) false.\n\n**Answer: (A), (C)**"
+    },
+    {
+      "n": 3,
+      "type": "MSQ",
+      "text": "Let \\(f:[0,1]\\to[0,1]\\) be the function defined by \\(f(x)=\\frac{x^3}{3}-x^2+\\frac59x+\\frac{17}{36}\\). Consider the square region \\(S=[0,1]\\times[0,1]\\). Let \\(G=\\{(x,y)\\in S:y>f(x)\\}\\) be called the green region and \\(R=\\{(x,y)\\in S:y<f(x)\\}\\) be called the red region. Let \\(L_h=\\{(x,h)\\in S:x\\in[0,1]\\}\\) be the horizontal line drawn at a height \\(h\\in[0,1]\\). Then which of the following statements is(are) true?",
+      "options": [
+        {
+          "label": "A",
+          "text": "There exists an \\(h\\in\\left[\\frac14,\\frac23\\right]\\) such that the area of the green region above the line \\(L_h\\) equals the area of the green region below the line \\(L_h\\)"
+        },
+        {
+          "label": "B",
+          "text": "There exists an \\(h\\in\\left[\\frac14,\\frac23\\right]\\) such that the area of the red region above the line \\(L_h\\) equals the area of the red region below the line \\(L_h\\)"
+        },
+        {
+          "label": "C",
+          "text": "There exists an \\(h\\in\\left[\\frac14,\\frac23\\right]\\) such that the area of the green region above the line \\(L_h\\) equals the area of the red region below the line \\(L_h\\)"
+        },
+        {
+          "label": "D",
+          "text": "There exists an \\(h\\in\\left[\\frac14,\\frac23\\right]\\) such that the area of the red region above the line \\(L_h\\) equals the area of the green region below the line \\(L_h\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Curves",
+      "difficulty": "Hard",
+      "solution": "\\(\\int_0^1f\\,dx=\\frac1{12}-\\frac13+\\frac5{18}+\\frac{17}{36}=\\frac12\\), so red and green each have area \\(\\frac12\\). \\(f'(x)=x^2-2x+\\frac59\\) vanishes at \\(x=\\frac13\\); \\(f\\) runs between \\(f(1)\\approx0.36\\) and \\(f\\!\\left(\\frac13\\right)\\approx0.56\\).\n\nWrite \\(R^+(h)=\\int(f-h)^+\\) (red above \\(L_h\\)) and \\(G^-(h)=\\int(h-f)^+\\) (green below). Then \\(R^+-G^-=\\frac12-h\\).\n\n(A) Green below must be \\(\\frac14\\), but it is at most \\(G^-\\!\\left(\\frac23\\right)=\\frac23-\\frac12=\\frac16\\). False.\n\n(B) Red above must be \\(\\frac14\\): at \\(h=\\frac14\\) (below the whole curve), \\(R^+=\\frac12-\\frac14=\\frac14\\). True.\n\n(C) Green above \\(=1-h-R^+\\), red below \\(=h-G^-\\). Equal when \\(1-h-R^+=h-R^++\\frac12-h\\), that is \\(h=\\frac12\\). True.\n\n(D) \\(R^+=G^-\\) when \\(\\frac12-h=0\\), \\(h=\\frac12\\). True.\n\n**Answer: (B), (C), (D)**"
+    },
+    {
+      "n": 4,
+      "type": "MCQ",
+      "text": "Let \\(f:(0,1)\\to\\mathbb R\\) be the function defined as \\(f(x)=\\sqrt n\\) if \\(x\\in\\left[\\frac{1}{n+1},\\frac1n\\right)\\) where \\(n\\in\\mathbb N\\). Let \\(g:(0,1)\\to\\mathbb R\\) be a function such that \\(\\displaystyle\\int_{x^2}^{x}\\sqrt{\\frac{1-t}{t}}\\,dt<g(x)<2\\sqrt x\\) for all \\(x\\in(0,1)\\). Then \\(\\displaystyle\\lim_{x\\to0}f(x)g(x)\\)",
+      "options": [
+        {
+          "label": "A",
+          "text": "does NOT exist"
+        },
+        {
+          "label": "B",
+          "text": "is equal to 1"
+        },
+        {
+          "label": "C",
+          "text": "is equal to 2"
+        },
+        {
+          "label": "D",
+          "text": "is equal to 3"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Limits and Continuity",
+      "subtopic": "Sandwich Theorem",
+      "difficulty": "Hard",
+      "solution": "For \\(x\\in\\left[\\frac1{n+1},\\frac1n\\right)\\), \\(\\sqrt{\\frac{n}{n+1}}<\\sqrt{nx}\\le1\\), so \\(f(x)\\sqrt x\\to1\\).\n\nThe lower bound: \\(\\int_{x^2}^x\\sqrt{\\frac{1-t}{t}}dt\\) lies between \\(\\sqrt{1-x}\\,(2\\sqrt x-2x)\\) and \\(2\\sqrt x-2x\\), so divided by \\(\\sqrt x\\) it tends to 2. Squeezed, \\(\\frac{g(x)}{\\sqrt x}\\to2\\).\n\nSo \\(f(x)g(x)=f(x)\\sqrt x\\cdot\\frac{g(x)}{\\sqrt x}\\to2\\).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 5,
+      "type": "MCQ",
+      "text": "Let \\(Q\\) be the cube with the set of vertices \\(\\{(x_1,x_2,x_3)\\in\\mathbb R^3:x_1,x_2,x_3\\in\\{0,1\\}\\}\\). Let \\(F\\) be the set of all twelve lines containing the diagonals of the six faces of the cube \\(Q\\). Let \\(S\\) be the set of all four lines containing the main diagonals of the cube \\(Q\\); for instance, the line passing through the vertices \\((0,0,0)\\) and \\((1,1,1)\\) is in \\(S\\). For lines \\(\\ell_1\\) and \\(\\ell_2\\), let \\(d(\\ell_1,\\ell_2)\\) denote the shortest distance between them. Then the maximum value of \\(d(\\ell_1,\\ell_2)\\), as \\(\\ell_1\\) varies over \\(F\\) and \\(\\ell_2\\) varies over \\(S\\), is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac1{\\sqrt6}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac1{\\sqrt8}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac1{\\sqrt3}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac1{\\sqrt{12}}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Shortest Distance Between Lines",
+      "difficulty": "Hard",
+      "solution": "By symmetry take \\(\\ell_2\\) through \\((0,0,0)\\) with direction \\((1,1,1)\\). Six face diagonals meet it (distance 0); the other six are skew to it, and by the cube's symmetry about this diagonal they are all the same distance away.\n\nTake the diagonal of the face \\(x=1\\) through \\((1,0,1)\\) and \\((1,1,0)\\), direction \\((0,1,-1)\\). Then \\(\\vec n=(1,1,1)\\times(0,1,-1)=(-2,1,1)\\), \\(|\\vec n|=\\sqrt6\\), and \\(d=\\dfrac{|(1,0,1)\\cdot(-2,1,1)|}{\\sqrt6}=\\dfrac{1}{\\sqrt6}\\).\n\nThe maximum is \\(\\frac1{\\sqrt6}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 6,
+      "type": "MCQ",
+      "text": "Let \\(X=\\left\\{(x,y)\\in\\mathbb Z\\times\\mathbb Z:\\frac{x^2}{8}+\\frac{y^2}{20}<1\\text{ and }y^2<5x\\right\\}\\). Three distinct points \\(P,Q\\) and \\(R\\) are randomly chosen from \\(X\\). Then the probability that \\(P,Q\\) and \\(R\\) form a triangle whose area is a positive integer, is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\dfrac{71}{220}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\dfrac{73}{220}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\dfrac{79}{220}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\dfrac{83}{220}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Probability",
+      "subtopic": "Classical Probability",
+      "difficulty": "Hard",
+      "solution": "\\(y^2<5x\\) forces \\(x>0\\), and \\(x^2<8\\) gives \\(x=1,2\\). For \\(x=1\\): \\(y^2<5\\), \\(y\\in\\{-2,\\dots,2\\}\\) (5 points). For \\(x=2\\): \\(y^2<10\\), \\(y\\in\\{-3,\\dots,3\\}\\) (7 points). So \\(|X|=12\\) and there are \\(\\binom{12}{3}=220\\) choices.\n\nThree points on one vertical line have zero area. Two on one line and one on the other: the area is \\(\\frac12|y-y'|\\cdot1\\), an integer when \\(y-y'\\) is even.\n\nTwo from \\(x=1\\) with even difference: \\(\\binom32+\\binom22=4\\) pairs, times 7. Two from \\(x=2\\): \\(\\binom32+\\binom42=9\\) pairs, times 5. Total \\(28+45=73\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 7,
+      "type": "MCQ",
+      "text": "Let \\(P\\) be a point on the parabola \\(y^2=4ax\\), where \\(a>0\\). The normal to the parabola at \\(P\\) meets the \\(x\\)-axis at a point \\(Q\\). The area of the triangle \\(PFQ\\), where \\(F\\) is the focus of the parabola, is 120. If the slope \\(m\\) of the normal and \\(a\\) are both positive integers, then the pair \\((a,m)\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\((2,3)\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((1,3)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\((2,4)\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((3,4)\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Conic Sections",
+      "subtopic": "Parabola",
+      "difficulty": "Moderate",
+      "solution": "At \\(P(at^2,2at)\\) the normal has slope \\(m=-t\\) and meets the axis at \\(Q(2a+at^2,0)\\); \\(F=(a,0)\\).\n\nArea \\(=\\frac12\\cdot FQ\\cdot|2at|=\\frac12\\,a(1+t^2)\\cdot2a|t|=a^2m(1+m^2)=120\\).\n\n\\((2,3)\\): \\(4\\cdot3\\cdot10=120\\). The others give 10, 272 and 612.\n\n**Answer: (A)**"
+    },
+    {
+      "n": 8,
+      "type": "NAT",
+      "text": "Let \\(\\tan^{-1}(x)\\in\\left(-\\frac\\pi2,\\frac\\pi2\\right)\\), for \\(x\\in\\mathbb R\\). Then the number of real solutions of the equation\n\\[\\sqrt{1+\\cos(2x)}=\\sqrt2\\tan^{-1}(\\tan x)\\]\nin the set \\(\\left(-\\frac{3\\pi}{2},-\\frac\\pi2\\right)\\cup\\left(-\\frac\\pi2,\\frac\\pi2\\right)\\cup\\left(\\frac\\pi2,\\frac{3\\pi}{2}\\right)\\) is equal to ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Trigonometric Equations",
+      "subtopic": "Number of Solutions",
+      "difficulty": "Hard",
+      "solution": "The left side is \\(\\sqrt2|\\cos x|\\), and \\(\\tan^{-1}(\\tan x)=x-k\\pi\\) on each interval. So \\(|\\cos x|=x-k\\pi\\), which needs \\(x-k\\pi\\ge0\\).\n\nOn \\(\\left(-\\frac\\pi2,\\frac\\pi2\\right)\\): \\(\\cos x=x\\) has one root near 0.74.\n\nOn \\(\\left(\\frac\\pi2,\\frac{3\\pi}2\\right)\\): \\(-\\cos x=x-\\pi\\) for \\(x\\ge\\pi\\); the left side falls from 1 to 0 as the right rises from 0, one root.\n\nOn \\(\\left(-\\frac{3\\pi}2,-\\frac\\pi2\\right)\\): \\(-\\cos x=x+\\pi\\) for \\(x\\in\\left[-\\pi,-\\frac\\pi2\\right)\\); again one root.\n\nSo there are 3 solutions.\n\n**Answer: 3**"
+    },
+    {
+      "n": 9,
+      "type": "NAT",
+      "text": "Let \\(n\\ge2\\) be a natural number and \\(f:[0,1]\\to\\mathbb R\\) be the function defined by\n\\[f(x)=\\begin{cases}n(1-2nx) & \\text{if } 0\\le x\\le\\frac{1}{2n}\\\\ 2n(2nx-1) & \\text{if } \\frac{1}{2n}\\le x\\le\\frac{3}{4n}\\\\ 4n(1-nx) & \\text{if } \\frac{3}{4n}\\le x\\le\\frac1n\\\\ \\frac{n}{n-1}(nx-1) & \\text{if } \\frac1n\\le x\\le1\\end{cases}\\]\nIf \\(n\\) is such that the area of the region bounded by the curves \\(x=0\\), \\(x=1\\), \\(y=0\\) and \\(y=f(x)\\) is 4, then the maximum value of the function \\(f\\) is ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Application of Integrals",
+      "subtopic": "Area Under Curves",
+      "difficulty": "Moderate",
+      "solution": "Each piece is a straight line between 0 and \\(n\\), so the region is four triangles of height \\(n\\):\n\\[\\frac12\\cdot\\frac1{2n}\\cdot n+\\frac12\\cdot\\frac1{4n}\\cdot n+\\frac12\\cdot\\frac1{4n}\\cdot n+\\frac12\\left(1-\\frac1n\\right)n=\\frac14+\\frac18+\\frac18+\\frac{n-1}{2}=\\frac n2.\\]\n\n\\(\\frac n2=4\\) gives \\(n=8\\), and the maximum value of \\(f\\) is \\(n=8\\).\n\n**Answer: 8**"
+    },
+    {
+      "n": 10,
+      "type": "NAT",
+      "text": "Let \\(7\\overbrace{5\\cdots5}^{r}7\\) denote the \\((r+2)\\) digit number where the first and the last digits are 7 and the remaining \\(r\\) digits are 5. Consider the sum \\(S=77+757+7557+\\cdots+7\\overbrace{5\\cdots5}^{98}7\\). If \\(S=\\dfrac{7\\overbrace{5\\cdots5}^{99}7+m}{n}\\), where \\(m\\) and \\(n\\) are natural numbers less than 3000, then the value of \\(m+n\\) is ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Sequences and Series",
+      "subtopic": "Sum of Special Series",
+      "difficulty": "Hard",
+      "solution": "\\(7\\overbrace{5\\cdots5}^{r}7=7\\cdot10^{r+1}+\\frac{50}{9}(10^r-1)+7=\\frac{68\\cdot10^{r+1}+13}{9}\\).\n\nSumming \\(r=0\\) to 98: \\(S=\\frac19\\left[68\\cdot\\frac{10^{100}-10}{9}+13\\cdot99\\right]=\\frac{68\\cdot10^{100}+10903}{81}\\).\n\nWith \\(N=7\\overbrace{5\\cdots5}^{99}7=\\frac{68\\cdot10^{100}+13}{9}\\): \\(S=\\frac{9N+10890}{81}=\\frac{N+1210}{9}\\). So \\(m=1210\\), \\(n=9\\), and \\(m+n=1219\\).\n\n**Answer: 1219**"
+    },
+    {
+      "n": 11,
+      "type": "NAT",
+      "text": "Let \\(A=\\left\\{\\dfrac{1967+1686i\\sin\\theta}{7-3i\\cos\\theta}:\\theta\\in\\mathbb R\\right\\}\\). If \\(A\\) contains exactly one positive integer \\(n\\), then the value of \\(n\\) is ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Complex Numbers",
+      "subtopic": "Algebra of Complex Numbers",
+      "difficulty": "Moderate",
+      "solution": "Multiply by \\(7+3i\\cos\\theta\\): the denominator becomes \\(49+9\\cos^2\\theta\\), and the imaginary part of the numerator is \\(5901\\cos\\theta+11802\\sin\\theta=5901(\\cos\\theta+2\\sin\\theta)\\).\n\nA real value needs \\(\\cos\\theta=-2\\sin\\theta\\), so \\(\\sin^2\\theta=\\frac15\\), \\(\\cos^2\\theta=\\frac45\\), \\(\\sin\\theta\\cos\\theta=-\\frac25\\).\n\nThe real part is then \\(\\dfrac{13769-5058\\sin\\theta\\cos\\theta}{49+9\\cos^2\\theta}=\\dfrac{13769+\\frac{10116}{5}}{49+\\frac{36}{5}}=\\dfrac{78961}{281}=281\\).\n\n**Answer: 281**"
+    },
+    {
+      "n": 12,
+      "type": "NAT",
+      "text": "Let \\(P\\) be the plane \\(\\sqrt3x+2y+3z=16\\) and let\n\\[S=\\left\\{\\alpha\\hat i+\\beta\\hat j+\\gamma\\hat k:\\alpha^2+\\beta^2+\\gamma^2=1\\text{ and the distance of }(\\alpha,\\beta,\\gamma)\\text{ from the plane }P\\text{ is }\\frac72\\right\\}.\\]\nLet \\(\\vec u,\\vec v\\) and \\(\\vec w\\) be three distinct vectors in \\(S\\) such that \\(|\\vec u-\\vec v|=|\\vec v-\\vec w|=|\\vec w-\\vec u|\\). Let \\(V\\) be the volume of the parallelepiped determined by vectors \\(\\vec u,\\vec v\\) and \\(\\vec w\\). Then the value of \\(\\frac{80}{\\sqrt3}V\\) is ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar Triple Product",
+      "difficulty": "Hard",
+      "solution": "The normal has length 4, so \\(\\frac{|\\sqrt3\\alpha+2\\beta+3\\gamma-16|}{4}=\\frac72\\) gives \\(\\sqrt3\\alpha+2\\beta+3\\gamma=2\\) (30 is out of reach for a unit vector). That plane is \\(\\frac12\\) from the origin and cuts the unit sphere in a circle of radius \\(\\frac{\\sqrt3}{2}\\).\n\n\\(\\vec u,\\vec v,\\vec w\\) form an equilateral triangle on that circle: side \\(\\sqrt3\\cdot\\frac{\\sqrt3}{2}=\\frac32\\), area \\(\\frac{\\sqrt3}{4}\\cdot\\frac94=\\frac{9\\sqrt3}{16}\\).\n\nThe tetrahedron with the origin has volume \\(\\frac13\\cdot\\frac{9\\sqrt3}{16}\\cdot\\frac12=\\frac{3\\sqrt3}{32}\\), and the parallelepiped is 6 times that: \\(V=\\frac{9\\sqrt3}{16}\\). Then \\(\\frac{80}{\\sqrt3}V=45\\).\n\n**Answer: 45**"
+    },
+    {
+      "n": 13,
+      "type": "NAT",
+      "text": "Let \\(a\\) and \\(b\\) be two nonzero real numbers. If the coefficient of \\(x^5\\) in the expansion of \\(\\left(ax^2+\\dfrac{70}{27bx}\\right)^4\\) is equal to the coefficient of \\(x^{-5}\\) in the expansion of \\(\\left(ax-\\dfrac{1}{bx^2}\\right)^7\\), then the value of \\(2b\\) is ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Binomial Theorem",
+      "subtopic": "General Term",
+      "difficulty": "Moderate",
+      "solution": "In the first, \\(x^{8-3r}=x^5\\) gives \\(r=1\\): coefficient \\(4a^3\\cdot\\frac{70}{27b}=\\frac{280a^3}{27b}\\).\n\nIn the second, \\(x^{7-3r}=x^{-5}\\) gives \\(r=4\\): coefficient \\(\\binom74a^3\\cdot\\frac{1}{b^4}=\\frac{35a^3}{b^4}\\).\n\nEqual: \\(b^3=\\frac{35\\cdot27}{280}=\\frac{27}{8}\\), so \\(b=\\frac32\\) and \\(2b=3\\).\n\n**Answer: 3**"
+    },
+    {
+      "n": 14,
+      "type": "MCQ",
+      "text": "Let \\(\\alpha,\\beta\\) and \\(\\gamma\\) be real numbers. Consider the following system of linear equations\n\\[x+2y+z=7,\\qquad x+\\alpha z=11,\\qquad 2x-3y+\\beta z=\\gamma.\\]\nMatch each entry in List-I to the correct entries in List-II.\n\n| List-I | List-II |\n|---|---|\n| (P) If \\(\\beta=\\frac12(7\\alpha-3)\\) and \\(\\gamma=28\\), then the system has | (1) a unique solution |\n| (Q) If \\(\\beta=\\frac12(7\\alpha-3)\\) and \\(\\gamma\\ne28\\), then the system has | (2) no solution |\n| (R) If \\(\\beta\\ne\\frac12(7\\alpha-3)\\) where \\(\\alpha=1\\) and \\(\\gamma\\ne28\\), then the system has | (3) infinitely many solutions |\n| (S) If \\(\\beta\\ne\\frac12(7\\alpha-3)\\) where \\(\\alpha=1\\) and \\(\\gamma=28\\), then the system has | (4) \\(x=11\\), \\(y=-2\\) and \\(z=0\\) as a solution |\n|  | (5) \\(x=-15\\), \\(y=4\\) and \\(z=0\\) as a solution |\n\nThe correct option is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (3), (Q) → (2), (R) → (1), (S) → (4)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (3), (Q) → (2), (R) → (5), (S) → (4)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (2), (Q) → (1), (R) → (4), (S) → (5)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (2), (Q) → (1), (R) → (1), (S) → (3)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Determinants",
+      "subtopic": "System of Linear Equations",
+      "difficulty": "Moderate",
+      "solution": "The determinant is \\(7\\alpha-2\\beta-3\\), zero exactly when \\(\\beta=\\frac12(7\\alpha-3)\\). Then the third equation's left side is \\(-\\frac32(\\text{first})+\\frac72(\\text{second})\\), whose right side is \\(-\\frac{21}{2}+\\frac{77}{2}=28\\).\n\n(P) Consistent and dependent: infinitely many (3). (Q) Inconsistent: no solution (2). (R) Nonzero determinant: unique (1).\n\n(S) Unique, and \\((11,-2,0)\\) satisfies all three (\\(11-4=7\\), \\(11=11\\), \\(22+6=28\\)): (4).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 15,
+      "type": "MCQ",
+      "text": "Consider the given data with frequency distribution\n\n| \\(x_i\\) | 3 | 8 | 11 | 10 | 5 | 4 |\n|---|---|---|---|---|---|---|\n| \\(f_i\\) | 5 | 2 | 3 | 2 | 4 | 4 |\n\nMatch each entry in List-I to the correct entries in List-II.\n\n| List-I | List-II |\n|---|---|\n| (P) The mean of the above data is | (1) 2.5 |\n| (Q) The median of the above data is | (2) 5 |\n| (R) The mean deviation about the mean of the above data is | (3) 6 |\n| (S) The mean deviation about the median of the above data is | (4) 2.7 |\n|  | (5) 2.4 |\n\nThe correct option is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (3), (Q) → (2), (R) → (4), (S) → (5)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (3), (Q) → (2), (R) → (1), (S) → (5)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (2), (Q) → (3), (R) → (4), (S) → (1)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (3), (Q) → (3), (R) → (5), (S) → (5)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Statistics",
+      "subtopic": "Mean Deviation",
+      "difficulty": "Easy",
+      "solution": "\\(\\sum f=20\\), \\(\\sum fx=120\\): mean 6 (3).\n\nIn order: 3 (×5), 4 (×4), 5 (×4), ...; the 10th and 11th values are both 5: median 5 (2).\n\nAbout the mean: \\(\\sum f|x-6|=15+8+4+4+8+15=54\\), so \\(\\frac{54}{20}=2.7\\) (4). About the median: \\(\\sum f|x-5|=10+4+0+6+10+18=48\\), so \\(2.4\\) (5).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 16,
+      "type": "MCQ",
+      "text": "Let \\(\\ell_1\\) and \\(\\ell_2\\) be the lines \\(\\vec r_1=\\lambda(\\hat i+\\hat j+\\hat k)\\) and \\(\\vec r_2=(\\hat j-\\hat k)+\\mu(\\hat i+\\hat k)\\), respectively. Let \\(X\\) be the set of all the planes \\(H\\) that contain the line \\(\\ell_1\\). For a plane \\(H\\), let \\(d(H)\\) denote the smallest possible distance between the points of \\(\\ell_2\\) and \\(H\\). Let \\(H_0\\) be a plane in \\(X\\) for which \\(d(H_0)\\) is the maximum value of \\(d(H)\\) as \\(H\\) varies over all planes in \\(X\\).\n\nMatch each entry in List-I to the correct entries in List-II.\n\n| List-I | List-II |\n|---|---|\n| (P) The value of \\(d(H_0)\\) is | (1) \\(\\sqrt3\\) |\n| (Q) The distance of the point \\((0,1,2)\\) from \\(H_0\\) is | (2) \\(\\frac{1}{\\sqrt3}\\) |\n| (R) The distance of origin from \\(H_0\\) is | (3) 0 |\n| (S) The distance of origin from the point of intersection of planes \\(y=z\\), \\(x=1\\) and \\(H_0\\) is | (4) \\(\\sqrt2\\) |\n|  | (5) \\(\\frac{1}{\\sqrt2}\\) |\n\nThe correct option is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (2), (Q) → (4), (R) → (5), (S) → (1)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (5), (Q) → (4), (R) → (3), (S) → (1)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (2), (Q) → (1), (R) → (3), (S) → (2)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (5), (Q) → (1), (R) → (4), (S) → (2)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Distance of a Point from a Plane",
+      "difficulty": "Hard",
+      "solution": "\\(d(H)\\) is largest when \\(H\\) contains \\(\\ell_1\\) and is parallel to \\(\\ell_2\\): normal \\((1,1,1)\\times(1,0,1)=(1,0,-1)\\), so \\(H_0:x-z=0\\).\n\n(P) The point \\((0,1,-1)\\) of \\(\\ell_2\\) is \\(\\frac{1}{\\sqrt2}\\) from \\(H_0\\) (5). (Q) \\((0,1,2)\\): \\(\\frac{2}{\\sqrt2}=\\sqrt2\\) (4). (R) \\(H_0\\) passes through the origin: 0 (3).\n\n(S) \\(y=z\\), \\(x=1\\), \\(x=z\\) meet at \\((1,1,1)\\), which is \\(\\sqrt3\\) from the origin (1).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 17,
+      "type": "MCQ",
+      "text": "Let \\(z\\) be a complex number satisfying \\(|z|^3+2z^2+4\\bar z-8=0\\), where \\(\\bar z\\) denotes the complex conjugate of \\(z\\). Let the imaginary part of \\(z\\) be nonzero.\n\nMatch each entry in List-I to the correct entries in List-II.\n\n| List-I | List-II |\n|---|---|\n| (P) \\(|z|^2\\) is equal to | (1) 12 |\n| (Q) \\(|z-\\bar z|^2\\) is equal to | (2) 4 |\n| (R) \\(|z|^2+|z+\\bar z|^2\\) is equal to | (3) 8 |\n| (S) \\(|z+1|^2\\) is equal to | (4) 10 |\n|  | (5) 7 |\n\nThe correct option is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(P) → (1), (Q) → (3), (R) → (5), (S) → (4)"
+        },
+        {
+          "label": "B",
+          "text": "(P) → (2), (Q) → (1), (R) → (3), (S) → (5)"
+        },
+        {
+          "label": "C",
+          "text": "(P) → (2), (Q) → (4), (R) → (5), (S) → (1)"
+        },
+        {
+          "label": "D",
+          "text": "(P) → (2), (Q) → (3), (R) → (5), (S) → (4)"
+        }
+      ],
+      "figure": false,
+      "subject": "Maths",
+      "chapter": "Complex Numbers",
+      "subtopic": "Conjugate and Modulus",
+      "difficulty": "Moderate",
+      "solution": "With \\(z=x+iy\\), \\(y\\ne0\\): the imaginary part gives \\(4xy-4y=0\\), so \\(x=1\\). The real part gives \\(r^3+2(1-y^2)+4-8=0\\) with \\(y^2=r^2-1\\): \\(r^3-2r^2=0\\), so \\(r=2\\) and \\(y^2=3\\).\n\n(P) \\(|z|^2=4\\) (2). (Q) \\(|2iy|^2=12\\) (1). (R) \\(4+|2|^2=8\\) (3). (S) \\(|2+iy|^2=4+3=7\\) (5).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 18,
+      "type": "MSQ",
+      "text": "A slide with a frictionless curved surface, which becomes horizontal at its lower end, is fixed on the terrace of a building of height \\(3h\\) from the ground, as shown in the figure. A spherical ball of mass \\(m\\) is released on the slide from rest at a height \\(h\\) from the top of the terrace. The ball leaves the slide with a velocity \\(\\vec u_0=u_0\\hat x\\) and falls on the ground at a distance \\(d\\) from the building making an angle \\(\\theta\\) with the horizontal. It bounces off with a velocity \\(\\vec v\\) and reaches a maximum height \\(h_1\\). The acceleration due to gravity is \\(g\\) and the coefficient of restitution of the ground is \\(1/\\sqrt3\\). Which of the following statement(s) is(are) correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\vec u_0=\\sqrt{2gh}\\,\\hat x\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\vec v=\\sqrt{2gh}\\,(\\hat x-\\hat z)\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\theta=60^\\circ\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(d/h_1=2\\sqrt3\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Motion in a Plane",
+      "subtopic": "Projectile Motion",
+      "difficulty": "Moderate",
+      "solution": "Down the frictionless slide, \\(u_0=\\sqrt{2gh}\\), so (A) is true.\n\nFalling \\(3h\\): vertical speed \\(\\sqrt{6gh}\\), time \\(t=\\sqrt{6h/g}\\). \\(\\tan\\theta=\\frac{\\sqrt{6gh}}{\\sqrt{2gh}}=\\sqrt3\\), so \\(\\theta=60^\\circ\\). (C) true.\n\nAfter the bounce the horizontal speed is unchanged and the vertical speed is \\(\\frac{\\sqrt{6gh}}{\\sqrt3}=\\sqrt{2gh}\\), now upward: \\(\\vec v=\\sqrt{2gh}(\\hat x+\\hat z)\\). (B) false.\n\n\\(h_1=\\frac{2gh}{2g}=h\\) and \\(d=\\sqrt{2gh}\\sqrt{6h/g}=2\\sqrt3\\,h\\), so \\(d/h_1=2\\sqrt3\\). (D) true.\n\n**Answer: (A), (C), (D)**"
+    },
+    {
+      "n": 19,
+      "type": "MSQ",
+      "text": "A plane polarized blue light ray is incident on a prism such that there is no reflection from the surface of the prism. The angle of deviation of the emergent ray is \\(\\delta=60^\\circ\\) (see Figure-1). The angle of minimum deviation for red light from the same prism is \\(\\delta_{\\min}=30^\\circ\\) (see Figure-2). The refractive index of the prism material for blue light is \\(\\sqrt3\\). Which of the following statement(s) is(are) correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The blue light is polarized in the plane of incidence."
+        },
+        {
+          "label": "B",
+          "text": "The angle of the prism is \\(45^\\circ\\)."
+        },
+        {
+          "label": "C",
+          "text": "The refractive index of the material of the prism for red light is \\(\\sqrt2\\)."
+        },
+        {
+          "label": "D",
+          "text": "The angle of refraction for blue light in air at the exit plane of the prism is \\(60^\\circ\\)."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Wave Optics",
+      "subtopic": "Polarisation by Reflection",
+      "difficulty": "Moderate",
+      "solution": "No reflected light means incidence at Brewster's angle with the light polarized in the plane of incidence. (A) true. \\(\\tan i=\\sqrt3\\), so \\(i=60^\\circ\\) and \\(r_1=30^\\circ\\).\n\n\\(\\delta=i+e-A=60^\\circ\\) gives \\(e=A\\). At the exit face \\(r_2=A-30^\\circ\\) and \\(\\sin e=\\sqrt3\\sin r_2\\):\n\\[\\sin A=\\sqrt3\\left(\\tfrac{\\sqrt3}{2}\\sin A-\\tfrac12\\cos A\\right)\\Rightarrow\\tfrac12\\sin A=\\tfrac{\\sqrt3}{2}\\cos A\\Rightarrow A=60^\\circ.\\]\nSo the prism angle is \\(60^\\circ\\) (B false) and \\(e=60^\\circ\\) (D true).\n\nFor red light at minimum deviation, \\(\\mu=\\frac{\\sin\\frac{A+\\delta_{\\min}}{2}}{\\sin\\frac A2}=\\frac{\\sin45^\\circ}{\\sin30^\\circ}=\\sqrt2\\). (C) true.\n\n**Answer: (A), (C), (D)**",
+      "watermark": "none"
+    },
+    {
+      "n": 20,
+      "type": "MSQ",
+      "text": "In a circuit shown in the figure, the capacitor \\(C\\) is initially uncharged and the key \\(K\\) is open. In this condition, a current of 1 A flows through the 1 Ω resistor. The key is closed at time \\(t=t_0\\). Which of the following statement(s) is(are) correct?\n\n[Given: \\(e^{-1}=0.36\\)]",
+      "options": [
+        {
+          "label": "A",
+          "text": "The value of the resistance \\(R\\) is 3 Ω."
+        },
+        {
+          "label": "B",
+          "text": "For \\(t<t_0\\), the value of current \\(I_1\\) is 2 A."
+        },
+        {
+          "label": "C",
+          "text": "At \\(t=t_0+7.2\\ \\mu\\text{s}\\), the current in the capacitor is 0.6 A."
+        },
+        {
+          "label": "D",
+          "text": "For \\(t\\to\\infty\\), the charge on the capacitor is 12 μC."
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "subtopic": "RC Circuits",
+      "difficulty": "Hard",
+      "solution": "Let \\(V\\) be the voltage across the parallel branches. The 5 V branch carries 1 A through 1 Ω, so \\(V=5+1=6\\) V. Then \\(I_1=\\frac63=2\\) A, and the 15 V branch must supply \\(1+2=3\\) A: \\(R=\\frac{15-6}{3}=3\\ \\Omega\\). (A), (B) true.\n\nSeen from the capacitor branch, the rest is a source of 6 V behind \\(3\\parallel1\\parallel3=0.6\\ \\Omega\\). So the charging resistance is \\(3+0.6=3.6\\ \\Omega\\) and \\(\\tau=3.6\\times2\\ \\mu\\text{F}=7.2\\ \\mu\\text{s}\\).\n\nInitial current \\(\\frac{6}{3.6}=\\frac53\\) A; at \\(t_0+\\tau\\) it is \\(\\frac53\\times0.36=0.6\\) A. (C) true.\n\nFinal charge \\(2\\ \\mu\\text{F}\\times6\\ \\text{V}=12\\ \\mu\\text{C}\\). (D) true.\n\n**Answer: (A), (B), (C), (D)**"
+    },
+    {
+      "n": 21,
+      "type": "MCQ",
+      "text": "A bar of mass \\(M=1.00\\) kg and length \\(L=0.20\\) m is lying on a horizontal frictionless surface. One end of the bar is pivoted at a point about which it is free to rotate. A small mass \\(m=0.10\\) kg is moving on the same horizontal surface with \\(5.00\\ \\text{m s}^{-1}\\) speed on a path perpendicular to the bar. It hits the bar at a distance \\(L/2\\) from the pivoted end and returns back on the same path with speed v. After this elastic collision, the bar rotates with an angular velocity \\(\\omega\\). Which of the following statement is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\omega=6.98\\ \\text{rad s}^{-1}\\) and \\(\\text{v}=4.30\\ \\text{m s}^{-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\omega=3.75\\ \\text{rad s}^{-1}\\) and \\(\\text{v}=4.30\\ \\text{m s}^{-1}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\omega=3.75\\ \\text{rad s}^{-1}\\) and \\(\\text{v}=10.0\\ \\text{m s}^{-1}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\omega=6.80\\ \\text{rad s}^{-1}\\) and \\(\\text{v}=4.10\\ \\text{m s}^{-1}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "System of Particles and Rotational Motion",
+      "subtopic": "Collisions and Angular Momentum",
+      "difficulty": "Moderate",
+      "solution": "About the pivot, \\(I=\\frac{ML^2}{3}=\\frac{0.04}{3}\\ \\text{kg m}^2\\). At the impact point, \\(L/2=0.1\\) m from the pivot, the bar behaves like a mass \\(M_{\\text{eff}}=\\frac{I}{(L/2)^2}=\\frac43\\) kg.\n\nAn elastic collision with this effective mass gives\n\\[\\text{v}=\\frac{M_{\\text{eff}}-m}{M_{\\text{eff}}+m}\\,u=\\frac{1.233}{1.433}\\times5=4.30\\ \\text{m s}^{-1},\\]\nand the impact point moves at \\(\\frac{2m}{M_{\\text{eff}}+m}u=0.698\\ \\text{m s}^{-1}\\), so \\(\\omega=\\frac{0.698}{0.1}=6.98\\ \\text{rad s}^{-1}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 22,
+      "type": "MCQ",
+      "text": "A container has a base of \\(50\\ \\text{cm}\\times5\\ \\text{cm}\\) and height 50 cm, as shown in the figure. It has two parallel electrically conducting walls each of area \\(50\\ \\text{cm}\\times50\\ \\text{cm}\\). The remaining walls of the container are thin and non-conducting. The container is being filled with a liquid of dielectric constant 3 at a uniform rate of \\(250\\ \\text{cm}^3\\ \\text{s}^{-1}\\). What is the value of the capacitance of the container after 10 seconds?\n\n[Given: Permittivity of free space \\(\\epsilon_0=9\\times10^{-12}\\ \\text{C}^2\\text{N}^{-1}\\text{m}^{-2}\\), the effects of the non-conducting walls on the capacitance are negligible]",
+      "options": [
+        {
+          "label": "A",
+          "text": "27 pF"
+        },
+        {
+          "label": "B",
+          "text": "63 pF"
+        },
+        {
+          "label": "C",
+          "text": "81 pF"
+        },
+        {
+          "label": "D",
+          "text": "135 pF"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "subtopic": "Capacitors with Dielectrics",
+      "difficulty": "Moderate",
+      "solution": "After 10 s the liquid is \\(\\frac{2500}{50\\times5}=10\\) cm deep. The filled and empty parts are two capacitors in parallel, plate separation \\(d=0.05\\) m, so \\(\\frac{\\epsilon_0}{d}=1.8\\times10^{-10}\\ \\text{F m}^{-2}\\).\n\nFilled: \\(3\\times1.8\\times10^{-10}\\times(0.5\\times0.1)=27\\) pF. Empty: \\(1.8\\times10^{-10}\\times(0.5\\times0.4)=36\\) pF. Total 63 pF.\n\n**Answer: (B)**"
+    },
+    {
+      "n": 23,
+      "type": "MCQ",
+      "text": "One mole of an ideal gas expands adiabatically from an initial state \\((T_A,V_0)\\) to final state \\((T_f,5V_0)\\). Another mole of the same gas expands isothermally from a different initial state \\((T_B,V_0)\\) to the same final state \\((T_f,5V_0)\\). The ratio of the specific heats at constant pressure and constant volume of this ideal gas is \\(\\gamma\\). What is the ratio \\(T_A/T_B\\)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(5^{\\gamma-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(5^{1-\\gamma}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(5^{\\gamma}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(5^{1+\\gamma}\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "subtopic": "Adiabatic and Isothermal Processes",
+      "difficulty": "Easy",
+      "solution": "Adiabatic: \\(T_AV_0^{\\gamma-1}=T_f(5V_0)^{\\gamma-1}\\), so \\(T_A=5^{\\gamma-1}T_f\\). Isothermal: \\(T_B=T_f\\). Hence \\(T_A/T_B=5^{\\gamma-1}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 24,
+      "type": "MCQ",
+      "text": "Two satellites P and Q are moving in different circular orbits around the Earth (radius \\(R\\)). The heights of P and Q from the Earth surface are \\(h_{\\text P}\\) and \\(h_{\\text Q}\\), respectively, where \\(h_{\\text P}=R/3\\). The accelerations of P and Q due to Earth's gravity are \\(g_{\\text P}\\) and \\(g_{\\text Q}\\), respectively. If \\(g_{\\text P}/g_{\\text Q}=36/25\\), what is the value of \\(h_{\\text Q}\\)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(3R/5\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(R/6\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(6R/5\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(5R/6\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Gravitation",
+      "subtopic": "Acceleration due to Gravity",
+      "difficulty": "Easy",
+      "solution": "\\(g\\propto\\frac1{(R+h)^2}\\), so \\(\\frac{R+h_{\\text Q}}{R+h_{\\text P}}=\\frac65\\). With \\(R+h_{\\text P}=\\frac{4R}{3}\\), \\(R+h_{\\text Q}=\\frac{8R}{5}\\) and \\(h_{\\text Q}=\\frac{3R}{5}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 25,
+      "type": "NAT",
+      "text": "A Hydrogen-like atom has atomic number \\(Z\\). Photons emitted in the electronic transitions from level \\(n=4\\) to level \\(n=3\\) in these atoms are used to perform photoelectric effect experiment on a target metal. The maximum kinetic energy of the photoelectrons generated is 1.95 eV. If the photoelectric threshold wavelength for the target metal is 310 nm, the value of \\(Z\\) is ______.\n\n[Given: \\(hc=1240\\) eV-nm and \\(Rhc=13.6\\) eV, where \\(R\\) is the Rydberg constant, \\(h\\) is the Planck's constant and \\(c\\) is the speed of light in vacuum]",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect",
+      "difficulty": "Moderate",
+      "solution": "Work function \\(\\phi=\\frac{1240}{310}=4\\) eV, so the photon energy is \\(4+1.95=5.95\\) eV.\n\n\\(13.6Z^2\\left(\\frac19-\\frac1{16}\\right)=13.6Z^2\\cdot\\frac{7}{144}=5.95\\) gives \\(Z^2=9\\), \\(Z=3\\).\n\n**Answer: 3**"
+    },
+    {
+      "n": 26,
+      "type": "NAT",
+      "text": "An optical arrangement consists of two concave mirrors \\(\\text M_1\\) and \\(\\text M_2\\), and a convex lens L with a common principal axis, as shown in the figure. The focal length of L is 10 cm. The radii of curvature of \\(\\text M_1\\) and \\(\\text M_2\\) are 20 cm and 24 cm, respectively. The distance between L and \\(\\text M_2\\) is 20 cm. A point object S is placed at the mid-point between L and \\(\\text M_2\\) on the axis. When the distance between L and \\(\\text M_1\\) is \\(n/7\\) cm, one of the images coincides with S. The value of \\(n\\) is ______.",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Ray Optics",
+      "subtopic": "Mirrors and Lens Combinations",
+      "difficulty": "Hard",
+      "solution": "S is 10 cm from \\(\\text M_2\\) (\\(f=12\\) cm), inside its focus: the image is virtual, \\(\\frac1v=\\frac1{12}-\\frac1{10}\\Rightarrow v=60\\) cm behind \\(\\text M_2\\), that is 80 cm from L.\n\nThe lens images this point at \\(\\frac1v=\\frac1{10}-\\frac1{80}=\\frac7{80}\\), so 80/7 cm on the \\(\\text M_1\\) side. Light returns to S when \\(\\text M_1\\) sends it back through this route:\n\n- \\(\\text M_1\\) at the image (its pole), distance \\(\\frac{80}{7}\\) cm: the light retraces its path. \\(n=80\\).\n- Image at the centre of curvature of \\(\\text M_1\\), distance \\(\\frac{80}{7}+20=\\frac{220}{7}\\) cm: the light retraces. \\(n=220\\).\n- Image at the focus of \\(\\text M_1\\), distance \\(\\frac{80}{7}+10=\\frac{150}{7}\\) cm: \\(\\text M_1\\) returns a parallel beam, which L focuses 10 cm away, exactly at S. \\(n=150\\).\n\n**Answer: 80**"
+    },
+    {
+      "n": 27,
+      "type": "NAT",
+      "text": "In an experiment for determination of the focal length of a thin convex lens, the distance of the object from the lens is \\(10\\pm0.1\\) cm and the distance of its real image from the lens is \\(20\\pm0.2\\) cm. The error in the determination of focal length of the lens is \\(n\\ \\%\\). The value of \\(n\\) is ______.",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Units and Measurements",
+      "subtopic": "Errors in Measurement",
+      "difficulty": "Easy",
+      "solution": "\\(f=\\frac{uv}{u+v}=\\frac{20}{3}\\) cm. From \\(\\frac1f=\\frac1u+\\frac1v\\): \\(\\frac{\\Delta f}{f^2}=\\frac{\\Delta u}{u^2}+\\frac{\\Delta v}{v^2}=\\frac{0.1}{100}+\\frac{0.2}{400}=0.0015\\).\n\n\\(\\frac{\\Delta f}{f}=0.0015\\times\\frac{20}{3}=0.01\\), that is 1 %.\n\n**Answer: 1**"
+    },
+    {
+      "n": 28,
+      "type": "NAT",
+      "text": "A closed container contains a homogeneous mixture of two moles of an ideal monatomic gas \\((\\gamma=5/3)\\) and one mole of an ideal diatomic gas \\((\\gamma=7/5)\\). Here, \\(\\gamma\\) is the ratio of the specific heats at constant pressure and constant volume of an ideal gas. The gas mixture does a work of 66 Joule when heated at constant pressure. The change in its internal energy is ______ Joule.",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "subtopic": "First Law of Thermodynamics",
+      "difficulty": "Easy",
+      "solution": "At constant pressure \\(W=n_{\\text{total}}R\\Delta T=3R\\Delta T=66\\), so \\(R\\Delta T=22\\) J.\n\n\\(\\Delta U=\\left(2\\cdot\\frac32+1\\cdot\\frac52\\right)R\\Delta T=5.5\\times22=121\\) J.\n\n**Answer: 121**"
+    },
+    {
+      "n": 29,
+      "type": "NAT",
+      "text": "A person of height 1.6 m is walking away from a lamp post of height 4 m along a straight path on the flat ground. The lamp post and the person are always perpendicular to the ground. If the speed of the person is \\(60\\ \\text{cm s}^{-1}\\), the speed of the tip of the person's shadow on the ground with respect to the person is ______ \\(\\text{cm s}^{-1}\\).",
+      "options": [],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Motion in a Straight Line",
+      "subtopic": "Relative Velocity",
+      "difficulty": "Easy",
+      "solution": "With the person at \\(x\\) and the shadow tip at \\(s\\), similar triangles give \\(\\frac{4}{s}=\\frac{1.6}{s-x}\\), so \\(s=\\frac53x\\).\n\nThe tip moves at \\(\\frac53\\times60=100\\ \\text{cm s}^{-1}\\), which is \\(100-60=40\\ \\text{cm s}^{-1}\\) relative to the person.\n\n**Answer: 40**"
+    },
+    {
+      "n": 30,
+      "type": "NAT",
+      "text": "Two point-like objects of masses 20 gm and 30 gm are fixed at the two ends of a rigid massless rod of length 10 cm. This system is suspended vertically from a rigid ceiling using a thin wire attached to its center of mass, as shown in the figure. The resulting torsional pendulum undergoes small oscillations. The torsional constant of the wire is \\(1.2\\times10^{-8}\\ \\text{N m rad}^{-1}\\). The angular frequency of the oscillations in \\(n\\times10^{-3}\\ \\text{rad s}^{-1}\\). The value of \\(n\\) is ______.",
+      "options": [],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Oscillations",
+      "subtopic": "Torsional Pendulum",
+      "difficulty": "Easy",
+      "solution": "The centre of mass is 4 cm from the 30 g mass and 6 cm from the 20 g mass.\n\n\\(I=0.03(0.04)^2+0.02(0.06)^2=1.2\\times10^{-4}\\ \\text{kg m}^2\\), so \\(\\omega=\\sqrt{\\frac{1.2\\times10^{-8}}{1.2\\times10^{-4}}}=10^{-2}=10\\times10^{-3}\\ \\text{rad s}^{-1}\\).\n\n**Answer: 10**"
+    },
+    {
+      "n": 31,
+      "type": "MCQ",
+      "text": "List-I shows different radioactive decay processes and List-II provides possible emitted particles. Match each entry in List-I with an appropriate entry from List-II, and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) \\({}^{238}_{92}U\\to{}^{234}_{91}Pa\\) | (1) one \\(\\alpha\\) particle and one \\(\\beta^+\\) particle |\n| (Q) \\({}^{214}_{82}Pb\\to{}^{210}_{82}Pb\\) | (2) three \\(\\beta^-\\) particles and one \\(\\alpha\\) particle |\n| (R) \\({}^{210}_{81}Tl\\to{}^{206}_{82}Pb\\) | (3) two \\(\\beta^-\\) particles and one \\(\\alpha\\) particle |\n| (S) \\({}^{228}_{91}Pa\\to{}^{224}_{88}Ra\\) | (4) one \\(\\alpha\\) particle and one \\(\\beta^-\\) particle |\n|  | (5) one \\(\\alpha\\) particle and two \\(\\beta^+\\) particles |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to4,\\ Q\\to3,\\ R\\to2,\\ S\\to1\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to4,\\ Q\\to1,\\ R\\to2,\\ S\\to5\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to5,\\ Q\\to3,\\ R\\to1,\\ S\\to4\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to5,\\ Q\\to1,\\ R\\to3,\\ S\\to2\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Nuclei",
+      "subtopic": "Radioactive Decay",
+      "difficulty": "Easy",
+      "solution": "Each process loses 4 in mass number, so one \\(\\alpha\\) (charge \\(-2\\)); the rest of the charge change is made up by \\(\\beta\\) particles.\n\n(P) \\(92\\to91\\): \\(-2+1\\), one \\(\\beta^-\\): (4). (Q) \\(82\\to82\\): \\(-2+2\\), two \\(\\beta^-\\): (3). (R) \\(81\\to82\\): \\(-2+3\\), three \\(\\beta^-\\): (2). (S) \\(91\\to88\\): \\(-2-1\\), one \\(\\beta^+\\): (1).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 32,
+      "type": "MCQ",
+      "text": "Match the temperature of a black body given in List-I with an appropriate statement in List-II, and choose the correct option.\n\n[Given: Wien's constant as \\(2.9\\times10^{-3}\\) m-K and \\(\\frac{hc}{e}=1.24\\times10^{-6}\\) V-m]\n\n| List-I | List-II |\n|---|---|\n| (P) 2000 K | (1) The radiation at peak wavelength can lead to emission of photoelectrons from a metal of work function 4 eV. |\n| (Q) 3000 K | (2) The radiation at peak wavelength is visible to human eye. |\n| (R) 5000 K | (3) The radiation at peak emission wavelength will result in the widest central maximum of a single slit diffraction. |\n| (S) 10000 K | (4) The power emitted per unit area is 1/16 of that emitted by a blackbody at temperature 6000 K. |\n|  | (5) The radiation at peak emission wavelength can be used to image human bones. |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to3,\\ Q\\to5,\\ R\\to2,\\ S\\to3\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to3,\\ Q\\to2,\\ R\\to4,\\ S\\to1\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to3,\\ Q\\to4,\\ R\\to2,\\ S\\to1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to1,\\ Q\\to2,\\ R\\to5,\\ S\\to3\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Black Body Radiation",
+      "difficulty": "Moderate",
+      "solution": "Peak wavelengths \\(\\lambda=\\frac{2.9\\times10^{-3}}{T}\\): 1450 nm, 967 nm, 580 nm, 290 nm.\n\n(P) the longest wavelength gives the widest central maximum: (3). (Q) \\(\\left(\\frac{3000}{6000}\\right)^4=\\frac1{16}\\): (4). (R) 580 nm is visible: (2). (S) a 290 nm photon carries \\(\\frac{1240}{290}=4.28\\) eV \\(>4\\) eV: (1).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 33,
+      "type": "MCQ",
+      "text": "A series LCR circuit is connected to a \\(45\\sin(\\omega t)\\) Volt source. The resonant angular frequency of the circuit is \\(10^5\\ \\text{rad s}^{-1}\\) and current amplitude at resonance is \\(I_0\\). When the angular frequency of the source is \\(\\omega=8\\times10^4\\ \\text{rad s}^{-1}\\), the current amplitude in the circuit is \\(0.05\\,I_0\\). If \\(L=50\\) mH, match each entry in List-I with an appropriate value from List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) \\(I_0\\) in mA | (1) 44.4 |\n| (Q) The quality factor of the circuit | (2) 18 |\n| (R) The bandwidth of the circuit in \\(\\text{rad s}^{-1}\\) | (3) 400 |\n| (S) The peak power dissipated at resonance in Watt | (4) 2250 |\n|  | (5) 500 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to2,\\ Q\\to3,\\ R\\to5,\\ S\\to1\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to3,\\ Q\\to1,\\ R\\to4,\\ S\\to2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to4,\\ Q\\to5,\\ R\\to3,\\ S\\to1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to4,\\ Q\\to2,\\ R\\to1,\\ S\\to5\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Physics",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Resonance",
+      "difficulty": "Hard",
+      "solution": "\\(C=\\frac{1}{\\omega_0^2L}=2\\times10^{-9}\\) F. At \\(\\omega=8\\times10^4\\): \\(\\omega L=4000\\ \\Omega\\), \\(\\frac1{\\omega C}=6250\\ \\Omega\\), so \\(X=2250\\ \\Omega\\).\n\n\\(I=0.05I_0\\) means \\(Z=20R\\): \\(R^2+2250^2=400R^2\\), \\(R=\\frac{2250}{\\sqrt{399}}\\approx112.6\\ \\Omega\\).\n\n\\(I_0=\\frac{45}{112.6}\\approx0.4\\) A \\(=400\\) mA (3). \\(Q=\\frac{\\omega_0L}{R}=\\frac{5000}{112.6}\\approx44.4\\) (1). Bandwidth \\(\\frac RL\\approx2250\\ \\text{rad s}^{-1}\\) (4). Peak power \\(45\\times0.4=18\\) W (2).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 34,
+      "type": "MCQ",
+      "text": "A thin conducting rod MN of mass 20 gm, length 25 cm and resistance 10 Ω is held on frictionless, long, perfectly conducting vertical rails as shown in the figure. There is a uniform magnetic field \\(B_0=4\\) T directed perpendicular to the plane of the rod-rail arrangement. The rod is released from rest at time \\(t=0\\) and it moves down along the rails. Assume air drag is negligible. Match each quantity in List-I with an appropriate value from List-II, and choose the correct option.\n\n[Given: The acceleration due to gravity \\(g=10\\ \\text{m s}^{-2}\\) and \\(e^{-1}=0.4\\)]\n\n| List-I | List-II |\n|---|---|\n| (P) At \\(t=0.2\\) s, the magnitude of the induced emf in Volt | (1) 0.07 |\n| (Q) At \\(t=0.2\\) s, the magnitude of the magnetic force in Newton | (2) 0.14 |\n| (R) At \\(t=0.2\\) s, the power dissipated as heat in Watt | (3) 1.20 |\n| (S) The magnitude of terminal velocity of the rod in \\(\\text{m s}^{-1}\\) | (4) 0.12 |\n|  | (5) 2.00 |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to5,\\ Q\\to2,\\ R\\to3,\\ S\\to1\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to3,\\ Q\\to1,\\ R\\to4,\\ S\\to5\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to4,\\ Q\\to3,\\ R\\to1,\\ S\\to2\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to3,\\ Q\\to4,\\ R\\to2,\\ S\\to5\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Motional EMF",
+      "difficulty": "Hard",
+      "solution": "\\(m\\frac{dv}{dt}=mg-\\frac{B^2l^2}{R}v\\) with \\(\\frac{B^2l^2}{R}=\\frac{16\\times0.0625}{10}=0.1\\ \\text{kg s}^{-1}\\).\n\nTerminal velocity \\(v_t=\\frac{mg}{0.1}=\\frac{0.2}{0.1}=2\\ \\text{m s}^{-1}\\) (5), time constant \\(\\tau=\\frac{0.02}{0.1}=0.2\\) s.\n\nAt \\(t=0.2\\) s: \\(v=2(1-e^{-1})=1.2\\ \\text{m s}^{-1}\\). EMF \\(=Blv=4\\times0.25\\times1.2=1.2\\) V (3); force \\(=0.1\\times1.2=0.12\\) N (4); heat \\(\\frac{1.2^2}{10}=0.144\\approx0.14\\) W (2).\n\n**Answer: (D)**",
+      "watermark": "none"
+    },
+    {
+      "n": 35,
+      "type": "MSQ",
+      "text": "The correct statement(s) related to processes involved in the extraction of metals is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "Roasting of Malachite produces Cuprite."
+        },
+        {
+          "label": "B",
+          "text": "Calcination of Calamine produces Zincite."
+        },
+        {
+          "label": "C",
+          "text": "Copper pyrites is heated with silica in a reverberatory furnace to remove iron."
+        },
+        {
+          "label": "D",
+          "text": "Impure silver is treated with aqueous KCN in the presence of oxygen followed by reduction with zinc metal."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "General Principles and Processes of Isolation of Elements",
+      "subtopic": "Extraction of Metals",
+      "difficulty": "Easy",
+      "solution": "(A) Malachite, \\(\\mathrm{CuCO_3\\cdot Cu(OH)_2}\\), gives CuO on heating, not cuprite \\(\\mathrm{Cu_2O}\\). False.\n\n(B) Calamine \\(\\mathrm{ZnCO_3\\to ZnO+CO_2}\\); ZnO is zincite. True.\n\n(C) In the reverberatory furnace the iron of copper pyrites is oxidised and removed as \\(\\mathrm{FeSiO_3}\\) slag with silica. True.\n\n(D) Cyanide leaching: \\(\\mathrm{4Ag+8CN^-+O_2+2H_2O\\to4[Ag(CN)_2]^-+4OH^-}\\), then Zn displaces silver. True.\n\n**Answer: (B), (C), (D)**"
+    },
+    {
+      "n": 36,
+      "type": "MSQ",
+      "text": "In the following reactions, \\(\\mathbf P\\), \\(\\mathbf Q\\), \\(\\mathbf R\\), and \\(\\mathbf S\\) are the major products.\n\\[\\mathrm{CH_3CH_2CH(CH_3)CH_2CN}\\xrightarrow[\\text{(ii) PhMgBr, then }\\mathrm{H_2O}]{\\text{(i) PhMgBr, then }\\mathrm{H_3O^+}}\\mathbf P\\]\n\\[\\mathrm{Ph\\text{-}H+CH_3COCl}\\xrightarrow[\\text{(ii) PhMgBr, then }\\mathrm{H_2O}]{\\text{(i) anhyd. }\\mathrm{AlCl_3}}\\mathbf Q\\]\n\\[\\mathrm{CH_3CH_2COCl}\\xrightarrow[\\text{(ii) PhMgBr, then }\\mathrm{H_2O}]{\\text{(i) }\\frac12\\,\\mathrm{(PhCH_2)_2Cd}}\\mathbf R\\]\n\\[\\mathrm{PhCH_2CHO}\\xrightarrow{\\text{(i) PhMgBr, then }\\mathrm{H_2O};\\ \\text{(ii) }\\mathrm{CrO_3},\\ \\text{dil. }\\mathrm{H_2SO_4};\\ \\text{(iii) HCN};\\ \\text{(iv) }\\mathrm{H_2SO_4},\\ \\Delta}\\mathbf S\\]\nThe correct statement(s) about \\(\\mathbf P\\), \\(\\mathbf Q\\), \\(\\mathbf R\\), and \\(\\mathbf S\\) is(are)",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both \\(\\mathbf P\\) and \\(\\mathbf Q\\) have asymmetric carbon(s)."
+        },
+        {
+          "label": "B",
+          "text": "Both \\(\\mathbf Q\\) and \\(\\mathbf R\\) have asymmetric carbon(s)."
+        },
+        {
+          "label": "C",
+          "text": "Both \\(\\mathbf P\\) and \\(\\mathbf R\\) have asymmetric carbon(s)."
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathbf P\\) has asymmetric carbon(s), \\(\\mathbf S\\) does **not** have any asymmetric carbon."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Grignard Reactions",
+      "difficulty": "Hard",
+      "solution": "\\(\\mathbf P\\): the nitrile gives the ketone \\(\\mathrm{CH_3CH_2CH(CH_3)CH_2COPh}\\), then the tertiary alcohol \\(\\mathrm{CH_3CH_2CH(CH_3)CH_2C(OH)Ph_2}\\). The CH(CH₃) carbon is asymmetric.\n\n\\(\\mathbf Q\\): acetophenone, then \\(\\mathrm{Ph_2C(OH)CH_3}\\). No asymmetric carbon.\n\n\\(\\mathbf R\\): the cadmium reagent gives \\(\\mathrm{CH_3CH_2COCH_2Ph}\\), then \\(\\mathrm{CH_3CH_2C(OH)(Ph)CH_2Ph}\\): asymmetric (Et, Ph, benzyl, OH).\n\n\\(\\mathbf S\\): \\(\\mathrm{PhCH_2CH(OH)Ph}\\to\\mathrm{PhCH_2COPh}\\to\\) cyanohydrin \\(\\to\\) hydrolysis with dehydration gives \\(\\mathrm{PhCH{=}C(Ph)COOH}\\). No asymmetric carbon.\n\nSo (C) and (D) are true; (A) and (B) fail on \\(\\mathbf Q\\).\n\n**Answer: (C), (D)**"
+    },
+    {
+      "n": 37,
+      "type": "MSQ",
+      "text": "Consider the following reaction scheme and choose the correct option(s) for the major products \\(\\mathbf Q\\), \\(\\mathbf R\\) and \\(\\mathbf S\\).\n\\[\\text{Styrene}\\xrightarrow[\\text{(ii) NaOH, }\\mathrm{H_2O_2},\\ \\mathrm{H_2O}]{\\text{(i) }\\mathrm{B_2H_6}}\\mathbf P\\xrightarrow{\\text{(i) }\\mathrm{CrO_3,\\ H_2SO_4};\\ \\text{(ii) }\\mathrm{Cl_2},\\ \\text{red phosphorus};\\ \\text{(iii) }\\mathrm{H_2O}}\\mathbf Q\\]\n\\[\\mathbf P\\xrightarrow{\\text{(i) }\\mathrm{SOCl_2};\\ \\text{(ii) NaCN};\\ \\text{(iii) }\\mathrm{H_3O^+},\\ \\Delta}\\mathbf R\\xrightarrow{\\text{conc. }\\mathrm{H_2SO_4}}\\mathbf S\\]\nThe options (A) to (D), each giving \\(\\mathbf Q\\), \\(\\mathbf R\\) and \\(\\mathbf S\\) in that order, are shown in the figure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "[figure]"
+        },
+        {
+          "label": "B",
+          "text": "[figure]"
+        },
+        {
+          "label": "C",
+          "text": "[figure]"
+        },
+        {
+          "label": "D",
+          "text": "[figure]"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Reaction Sequences",
+      "difficulty": "Hard",
+      "solution": "Hydroboration-oxidation is anti-Markovnikov: \\(\\mathbf P=\\mathrm{PhCH_2CH_2OH}\\).\n\nOxidation gives \\(\\mathrm{PhCH_2COOH}\\), and Hell-Volhard-Zelinsky chlorination gives \\(\\mathbf Q=\\mathrm{PhCHClCOOH}\\).\n\n\\(\\mathrm{PhCH_2CH_2Cl\\to PhCH_2CH_2CN\\to PhCH_2CH_2COOH}=\\mathbf R\\). Concentrated \\(\\mathrm{H_2SO_4}\\) closes the ring by intramolecular acylation: \\(\\mathbf S\\) is 1-indanone. This is option (B).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 38,
+      "type": "MCQ",
+      "text": "In the scheme given below, \\(\\mathbf X\\) and \\(\\mathbf Y\\), respectively, are\n\\[\\text{Metal halide}\\xrightarrow{\\text{aq. NaOH}}\\text{White precipitate }(\\mathbf P)+\\text{Filtrate }(\\mathbf Q)\\]\n\\[\\mathbf P\\xrightarrow[\\text{heat}]{\\text{aq. }\\mathrm{H_2SO_4},\\ \\mathrm{PbO_2}\\text{ (excess)}}\\mathbf X\\ \\text{(a coloured species in solution)}\\]\n\\[\\mathbf Q\\xrightarrow[\\text{warm}]{\\mathrm{MnO(OH)_2},\\ \\text{conc. }\\mathrm{H_2SO_4}}\\mathbf Y\\ \\text{(gives blue-coloration with KI-starch paper)}\\]",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\mathrm{CrO_4^{2-}}\\) and \\(\\mathrm{Br_2}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\mathrm{MnO_4^{2-}}\\) and \\(\\mathrm{Cl_2}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\mathrm{MnO_4^{-}}\\) and \\(\\mathrm{Cl_2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\mathrm{MnSO_4}\\) and HOCl"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The d- and f-Block Elements",
+      "subtopic": "Qualitative Analysis",
+      "difficulty": "Moderate",
+      "solution": "A white hydroxide that \\(\\mathrm{PbO_2}\\) in acid oxidises to a coloured species is \\(\\mathrm{Mn(OH)_2}\\): the halide is \\(\\mathrm{MnCl_2}\\), and \\(\\mathbf X\\) is purple \\(\\mathrm{MnO_4^-}\\) (\\(\\mathrm{MnO_4^{2-}}\\) is not stable in acid).\n\nThe filtrate holds \\(\\mathrm{Cl^-}\\), which \\(\\mathrm{MnO(OH)_2}\\) and concentrated \\(\\mathrm{H_2SO_4}\\) oxidise to \\(\\mathrm{Cl_2}\\), which liberates iodine from KI (blue with starch).\n\n**Answer: (C)**"
+    },
+    {
+      "n": 39,
+      "type": "MCQ",
+      "text": "Plotting \\(1/\\Lambda_m\\) against \\(c\\Lambda_m\\) for aqueous solutions of a monobasic weak acid (HX) resulted in a straight line with y-axis intercept of P and slope of S. The ratio P/S is\n\n[\\(\\Lambda_m\\) = molar conductivity, \\(\\Lambda_m^{\\circ}\\) = limiting molar conductivity, \\(c\\) = molar concentration, \\(K_a\\) = dissociation constant of HX]",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(K_a\\Lambda_m^{\\circ}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(K_a\\Lambda_m^{\\circ}/2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(2K_a\\Lambda_m^{\\circ}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(1/(K_a\\Lambda_m^{\\circ})\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry",
+      "subtopic": "Ostwald's Dilution Law",
+      "difficulty": "Moderate",
+      "solution": "With \\(\\alpha=\\Lambda_m/\\Lambda_m^{\\circ}\\), \\(K_a=\\frac{c\\alpha^2}{1-\\alpha}\\) rearranges to\n\\[\\frac1{\\Lambda_m}=\\frac1{\\Lambda_m^{\\circ}}+\\frac{c\\Lambda_m}{K_a(\\Lambda_m^{\\circ})^2}.\\]\nSo \\(P=\\frac1{\\Lambda_m^{\\circ}}\\), \\(S=\\frac1{K_a(\\Lambda_m^{\\circ})^2}\\) and \\(P/S=K_a\\Lambda_m^{\\circ}\\).\n\n**Answer: (A)**"
+    },
+    {
+      "n": 40,
+      "type": "MCQ",
+      "text": "On decreasing the \\(p\\)H from 7 to 2, the solubility of a sparingly soluble salt (MX) of a weak acid (HX) increased from \\(10^{-4}\\ \\text{mol L}^{-1}\\) to \\(10^{-3}\\ \\text{mol L}^{-1}\\). The \\(p\\)K\\(_a\\) of HX is",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "5"
+        },
+        {
+          "label": "D",
+          "text": "2"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "subtopic": "Solubility of Salts of Weak Acids",
+      "difficulty": "Moderate",
+      "solution": "With hydrolysis of \\(\\mathrm{X^-}\\) by acid, \\(s^2=K_{sp}\\left(1+\\frac{[\\mathrm{H^+}]}{K_a}\\right)\\).\n\nAt pH 7 the bracket is about 1, so \\(K_{sp}=10^{-8}\\). At pH 2: \\(10^{-6}=10^{-8}\\left(1+\\frac{10^{-2}}{K_a}\\right)\\), so \\(\\frac{10^{-2}}{K_a}\\approx99\\), \\(K_a\\approx10^{-4}\\) and \\(pK_a=4\\).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 41,
+      "type": "MCQ",
+      "text": "In the given reaction scheme, \\(\\mathbf P\\) is a phenyl alkyl ether, \\(\\mathbf Q\\) is an aromatic compound; \\(\\mathbf R\\) and \\(\\mathbf S\\) are the major products.\n\\[\\mathbf P\\xrightarrow{\\text{HI}}\\mathbf Q\\xrightarrow{\\text{(i) NaOH; (ii) }\\mathrm{CO_2};\\ \\text{(iii) }\\mathrm{H_3O^+}}\\mathbf R\\xrightarrow{\\text{(i) }\\mathrm{(CH_3CO)_2O};\\ \\text{(ii) }\\mathrm{H_3O^+}}\\mathbf S\\]\nThe correct statement about \\(\\mathbf S\\) is",
+      "options": [
+        {
+          "label": "A",
+          "text": "It primarily inhibits noradrenaline degrading enzymes."
+        },
+        {
+          "label": "B",
+          "text": "It inhibits the synthesis of prostaglandin."
+        },
+        {
+          "label": "C",
+          "text": "It is a narcotic drug."
+        },
+        {
+          "label": "D",
+          "text": "It is *ortho*-acetylbenzoic acid."
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemistry in Everyday Life",
+      "subtopic": "Drugs",
+      "difficulty": "Easy",
+      "solution": "HI cleaves the ether to phenol (\\(\\mathbf Q\\)); Kolbe's reaction gives salicylic acid (\\(\\mathbf R\\)); acetylation gives aspirin, acetylsalicylic acid (\\(\\mathbf S\\)).\n\nAspirin is a non-narcotic analgesic that works by inhibiting prostaglandin synthesis. It is 2-acetoxybenzoic acid, not ortho-acetylbenzoic acid.\n\n**Answer: (B)**"
+    },
+    {
+      "n": 42,
+      "type": "NAT",
+      "text": "The stoichiometric reaction of 516 g of dimethyldichlorosilane with water results in a tetrameric cyclic product \\(\\mathbf X\\) in 75% yield. The weight (in g) of \\(\\mathbf X\\) obtained is ______.\n\n[Use, molar mass (g mol\\(^{-1}\\)): H = 1, C = 12, O = 16, Si = 28, Cl = 35.5]",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts of Chemistry",
+      "subtopic": "Stoichiometry and Yield",
+      "difficulty": "Easy",
+      "solution": "\\(\\mathrm{(CH_3)_2SiCl_2}\\) has molar mass 129, so 516 g is 4 mol. Four units give one mole of the cyclic tetramer \\(\\mathrm{[(CH_3)_2SiO]_4}\\), molar mass \\(4\\times74=296\\) g.\n\nAt 75% yield: \\(0.75\\times296=222\\) g.\n\n**Answer: 222**"
+    },
+    {
+      "n": 43,
+      "type": "NAT",
+      "text": "A gas has a compressibility factor of 0.5 and a molar volume of \\(0.4\\ \\text{dm}^3\\ \\text{mol}^{-1}\\) at a temperature of 800 K and pressure \\(\\mathbf x\\) atm. If it shows ideal gas behaviour at the same temperature and pressure, the molar volume will be \\(\\mathbf y\\ \\text{dm}^3\\ \\text{mol}^{-1}\\). The value of \\(\\mathbf x/\\mathbf y\\) is ______.\n\n[Use: Gas constant, \\(R=8\\times10^{-2}\\ \\text{L atm K}^{-1}\\ \\text{mol}^{-1}\\)]",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Chemical Thermodynamics",
+      "subtopic": "Real Gases",
+      "difficulty": "Easy",
+      "solution": "\\(Z=\\frac{PV}{RT}\\): \\(x=\\frac{0.5\\times0.08\\times800}{0.4}=80\\) atm. Ideal: \\(y=\\frac{RT}{P}=\\frac{64}{80}=0.8\\ \\text{dm}^3\\ \\text{mol}^{-1}\\).\n\n\\(x/y=100\\).\n\n**Answer: 100**"
+    },
+    {
+      "n": 44,
+      "type": "NAT",
+      "text": "The plot of \\(\\log k_f\\) versus \\(1/T\\) for a reversible reaction A (g) \\(\\rightleftharpoons\\) P (g) is shown.\n\nPre-exponential factors for the forward and backward reactions are \\(10^{15}\\ \\text{s}^{-1}\\) and \\(10^{11}\\ \\text{s}^{-1}\\), respectively. If the value of \\(\\log K\\) for the reaction at 500 K is 6, the value of \\(|\\log k_b|\\) at 250 K is ______.\n\n[\\(K\\) = equilibrium constant of the reaction, \\(k_f\\) = rate constant of forward reaction, \\(k_b\\) = rate constant of backward reaction]",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Chemical Kinetics",
+      "subtopic": "Arrhenius Equation",
+      "difficulty": "Hard",
+      "solution": "Write \\(\\log k=\\log A-\\frac{a}{T}\\) with \\(a=\\frac{E_a}{2.303R}\\).\n\nForward: \\(9=15-a_f(0.002)\\), so \\(a_f=3000\\).\n\n\\(\\log K=\\log k_f-\\log k_b=(15-11)-\\frac{a_f-a_b}{T}\\). At 500 K: \\(6=4-0.002(a_f-a_b)\\), so \\(a_b=a_f+1000=4000\\).\n\nAt 250 K: \\(\\log k_b=11-4000\\times0.004=-5\\), so \\(|\\log k_b|=5\\).\n\n**Answer: 5**"
+    },
+    {
+      "n": 45,
+      "type": "NAT",
+      "text": "One mole of an ideal monoatomic gas undergoes two reversible processes (A \\(\\to\\) B and B \\(\\to\\) C) as shown in the given figure:\n\nA \\(\\to\\) B is an adiabatic process. If the total heat absorbed in the entire process (A \\(\\to\\) B and B \\(\\to\\) C) is \\(RT_2\\ln10\\), the value of \\(2\\log V_3\\) is ______.\n\n[Use, molar heat capacity of the gas at constant pressure, \\(C_{p,m}=\\frac52R\\)]",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Chemical Thermodynamics",
+      "subtopic": "Reversible Processes",
+      "difficulty": "Moderate",
+      "solution": "From the figure, \\(T_1=600\\) K, \\(V_1=10\\ \\text{m}^3\\), \\(T_2=60\\) K. Adiabatic with \\(\\gamma=\\frac53\\): \\(T_1V_1^{2/3}=T_2V_2^{2/3}\\), so \\(V_2^{2/3}=10\\times10^{2/3}\\) and \\(V_2=10^{5/2}\\).\n\nNo heat is absorbed in A \\(\\to\\) B, so the isothermal B \\(\\to\\) C absorbs \\(RT_2\\ln\\frac{V_3}{V_2}=RT_2\\ln10\\): \\(V_3=10V_2=10^{7/2}\\).\n\n\\(2\\log V_3=7\\).\n\n**Answer: 7**"
+    },
+    {
+      "n": 46,
+      "type": "NAT",
+      "text": "In a one-litre flask, 6 moles of A undergoes the reaction A (g) \\(\\rightleftharpoons\\) P (g). The progress of product formation at two temperatures (in Kelvin), \\(T_1\\) and \\(T_2\\), is shown in the figure:\n\nIf \\(T_1=2T_2\\) and \\(\\left(\\Delta G_2^{\\ominus}-\\Delta G_1^{\\ominus}\\right)=RT_2\\ln x\\), then the value of \\(x\\) is ______.\n\n[\\(\\Delta G_1^{\\ominus}\\) and \\(\\Delta G_2^{\\ominus}\\) are standard Gibb's free energy change for the reaction at temperatures \\(T_1\\) and \\(T_2\\), respectively.]",
+      "options": [],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "subtopic": "Equilibrium Constant and Gibbs Energy",
+      "difficulty": "Moderate",
+      "solution": "At \\(T_1\\): [P] = 4, [A] = 2, \\(K_1=2\\). At \\(T_2\\): [P] = 2, [A] = 4, \\(K_2=\\frac12\\).\n\n\\(\\Delta G_2^{\\ominus}-\\Delta G_1^{\\ominus}=-RT_2\\ln\\frac12+R(2T_2)\\ln2=RT_2(\\ln2+2\\ln2)=RT_2\\ln8\\).\n\n**Answer: 8**"
+    },
+    {
+      "n": 47,
+      "type": "NAT",
+      "text": "The total number of \\(sp^2\\) hybridised carbon atoms in the major product \\(\\mathbf P\\) (a non-heterocyclic compound) of the following reaction is ______.\n\\[\\mathrm{(NC)_2CH\\text{-}CH(CN)_2}\\xrightarrow[\\text{(ii) Acetophenone (excess)}]{\\text{(i) }\\mathrm{LiAlH_4}\\text{ (excess), then }\\mathrm{H_2O}}\\mathbf P\\]",
+      "options": [],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Amines",
+      "subtopic": "Reduction of Nitriles and Imines",
+      "difficulty": "Moderate",
+      "solution": "\\(\\mathrm{LiAlH_4}\\) reduces all four nitriles to \\(\\mathrm{CH_2NH_2}\\) groups. Each primary amine condenses with acetophenone to an imine \\(\\mathrm{-CH_2N{=}C(CH_3)Ph}\\).\n\nEach of the four imine arms carries 1 \\(sp^2\\) carbon (C=N) and 6 in the phenyl ring: \\(4\\times7=28\\).\n\n**Answer: 28**"
+    },
+    {
+      "n": 48,
+      "type": "MCQ",
+      "text": "Match the reactions (in the given stoichiometry of the reactants) in List-I with one of their products given in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) \\(\\mathrm{P_2O_3+3H_2O\\to}\\) | (1) \\(\\mathrm{P(O)(OCH_3)Cl_2}\\) |\n| (Q) \\(\\mathrm{P_4+3NaOH+3H_2O\\to}\\) | (2) \\(\\mathrm{H_3PO_3}\\) |\n| (R) \\(\\mathrm{PCl_5+CH_3COOH\\to}\\) | (3) \\(\\mathrm{PH_3}\\) |\n| (S) \\(\\mathrm{H_3PO_2+2H_2O+4AgNO_3\\to}\\) | (4) \\(\\mathrm{POCl_3}\\) |\n|  | (5) \\(\\mathrm{H_3PO_4}\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to2;\\ Q\\to3;\\ R\\to1;\\ S\\to5\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to3;\\ Q\\to5;\\ R\\to4;\\ S\\to2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to5;\\ Q\\to2;\\ R\\to1;\\ S\\to3\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to2;\\ Q\\to3;\\ R\\to4;\\ S\\to5\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "The p-Block Elements",
+      "subtopic": "Compounds of Phosphorus",
+      "difficulty": "Moderate",
+      "solution": "(P) \\(\\mathrm{P_2O_3+3H_2O\\to2H_3PO_3}\\): (2).\n\n(Q) \\(\\mathrm{P_4+3NaOH+3H_2O\\to PH_3+3NaH_2PO_2}\\): (3).\n\n(R) \\(\\mathrm{PCl_5+CH_3COOH\\to CH_3COCl+POCl_3+HCl}\\): (4).\n\n(S) \\(\\mathrm{H_3PO_2+2H_2O+4AgNO_3\\to4Ag+H_3PO_4+4HNO_3}\\): (5).\n\n**Answer: (D)**"
+    },
+    {
+      "n": 49,
+      "type": "MCQ",
+      "text": "Match the electronic configurations in List-I with appropriate metal complex ions in List-II and choose the correct option.\n\n[Atomic Number: Fe = 26, Mn = 25, Co = 27]\n\n| List-I | List-II |\n|---|---|\n| (P) \\(t_{2g}^6e_g^0\\) | (1) \\(\\mathrm{[Fe(H_2O)_6]^{2+}}\\) |\n| (Q) \\(t_{2g}^3e_g^2\\) | (2) \\(\\mathrm{[Mn(H_2O)_6]^{2+}}\\) |\n| (R) \\(e^2t_2^3\\) | (3) \\(\\mathrm{[Co(NH_3)_6]^{3+}}\\) |\n| (S) \\(t_{2g}^4e_g^2\\) | (4) \\(\\mathrm{[FeCl_4]^-}\\) |\n|  | (5) \\(\\mathrm{[CoCl_4]^{2-}}\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to1;\\ Q\\to4;\\ R\\to2;\\ S\\to3\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to1;\\ Q\\to2;\\ R\\to4;\\ S\\to5\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to3;\\ Q\\to2;\\ R\\to5;\\ S\\to1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to3;\\ Q\\to2;\\ R\\to4;\\ S\\to1\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Crystal Field Theory",
+      "difficulty": "Moderate",
+      "solution": "(P) \\(\\mathrm{Co^{3+}}\\), \\(d^6\\) with strong-field \\(\\mathrm{NH_3}\\), low spin: (3).\n\n(Q) \\(\\mathrm{Mn^{2+}}\\), \\(d^5\\) with weak-field water, high spin: (2).\n\n(R) \\(e^2t_2^3\\) is a tetrahedral \\(d^5\\) ion: \\(\\mathrm{Fe^{3+}}\\) in \\(\\mathrm{[FeCl_4]^-}\\) (4). (\\(\\mathrm{[CoCl_4]^{2-}}\\) is \\(d^7\\), \\(e^4t_2^3\\).)\n\n(S) \\(\\mathrm{Fe^{2+}}\\), \\(d^6\\) high spin in water: (1).\n\n**Answer: (D)**"
+    },
+    {
+      "n": 50,
+      "type": "MCQ",
+      "text": "Match the reactions in List-I with the features of their products in List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) (\\(-\\))-1-Bromo-2-ethylpentane (single enantiomer), aq. NaOH, \\(S_N2\\) reaction | (1) Inversion of configuration |\n| (Q) (\\(-\\))-2-Bromopentane (single enantiomer), aq. NaOH, \\(S_N2\\) reaction | (2) Retention of configuration |\n| (R) (\\(-\\))-3-Bromo-3-methylhexane (single enantiomer), aq. NaOH, \\(S_N1\\) reaction | (3) Mixture of enantiomers |\n| (S) the bromide shown in the figure (single enantiomer), aq. NaOH, \\(S_N1\\) reaction | (4) Mixture of structural isomers |\n|  | (5) Mixture of diastereomers |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to1;\\ Q\\to2;\\ R\\to5;\\ S\\to3\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to2;\\ Q\\to1;\\ R\\to3;\\ S\\to5\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to1;\\ Q\\to2;\\ R\\to5;\\ S\\to4\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to2;\\ Q\\to4;\\ R\\to3;\\ S\\to5\\)"
+        }
+      ],
+      "figure": true,
+      "subject": "Chemistry",
+      "chapter": "Haloalkanes and Haloarenes",
+      "subtopic": "SN1 and SN2 Stereochemistry",
+      "difficulty": "Hard",
+      "solution": "(P) Substitution happens at the primary \\(\\mathrm{CH_2Br}\\); the stereocentre C2 is not touched, so its configuration is retained: (2).\n\n(Q) \\(S_N2\\) at the stereocentre: inversion (1).\n\n(R) The planar tertiary carbocation is attacked from both faces at its only stereocentre: a racemic mixture of enantiomers (3).\n\n(S) The carbocation forms at one stereocentre while the other stereocentre is untouched, so the two products are diastereomers: (5).\n\n**Answer: (B)**"
+    },
+    {
+      "n": 51,
+      "type": "MCQ",
+      "text": "The major products obtained from the reactions in List-II are the reactants for the named reactions mentioned in List-I. Match List-I with List-II and choose the correct option.\n\n| List-I | List-II |\n|---|---|\n| (P) Etard reaction | (1) \\(\\text{Acetophenone}\\xrightarrow{\\mathrm{Zn\\text{-}Hg,\\ HCl}}\\) |\n| (Q) Gattermann reaction | (2) \\(\\text{Toluene}\\xrightarrow{\\text{(i) }\\mathrm{KMnO_4},\\ \\text{KOH},\\ \\Delta;\\ \\text{(ii) }\\mathrm{SOCl_2}}\\) |\n| (R) Gattermann-Koch reaction | (3) \\(\\text{Benzene}\\xrightarrow[\\text{anhyd. }\\mathrm{AlCl_3}]{\\mathrm{CH_3Cl}}\\) |\n| (S) Rosenmund reduction | (4) \\(\\text{Aniline}\\xrightarrow[\\text{273-278 K}]{\\mathrm{NaNO_2/HCl}}\\) |\n|  | (5) \\(\\text{Phenol}\\xrightarrow{\\text{Zn},\\ \\Delta}\\) |",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(P\\to2;\\ Q\\to4;\\ R\\to1;\\ S\\to3\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(P\\to1;\\ Q\\to3;\\ R\\to5;\\ S\\to2\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(P\\to3;\\ Q\\to2;\\ R\\to1;\\ S\\to4\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(P\\to3;\\ Q\\to4;\\ R\\to5;\\ S\\to2\\)"
+        }
+      ],
+      "figure": false,
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "subtopic": "Named Reactions",
+      "difficulty": "Moderate",
+      "solution": "The Etard reaction oxidises toluene, made in (3) by Friedel-Crafts methylation of benzene.\n\nThe Gattermann reaction uses a diazonium salt, made in (4).\n\nThe Gattermann-Koch reaction formylates benzene, made in (5) by distilling phenol with zinc.\n\nRosenmund reduction needs an acid chloride: benzoyl chloride from (2). (Reaction (1) gives ethylbenzene, which none of these needs.)\n\n**Answer: (D)**"
+    }
+  ]
+}
