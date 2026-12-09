@@ -15,7 +15,7 @@ import { jadvSitting } from "../jee-adv/lib";
 export type JeeAdvSitting = { key: string; year: number; sourceFile: string; slug: string; title: string; graceRows: number[] };
 
 /** The papers whose rows are in the bank. */
-export const JEE_ADV_MOCK_PAPERS = ["2022-p1", "2025-p1", "2025-p2", "2026-p1", "2026-p2"] as const;
+export const JEE_ADV_MOCK_PAPERS = ["2022-p1", "2022-p2", "2025-p1", "2025-p2", "2026-p1", "2026-p2"] as const;
 
 export function deriveJeeAdvSittings(papers: readonly string[], cancelled: (paper: string) => number[]): JeeAdvSitting[] {
   return [...papers].sort().map((paper) => {

@@ -27,6 +27,18 @@ describe("JEE Advanced layouts, as each paper's instructions print them", () => 
     expect(maths[1].msqScheme).toBe("partial");
   });
 
+  it("2022 Paper 2 marks its single-digit integers -1 when wrong, then six MSQ at -2 and four single-correct MCQs", () => {
+    const bp = jeeAdvPaper("2022-p2");
+    expect(totalQuestions(bp)).toBe(54);
+    const chem = bp.sections.filter((s) => s.subjects[0] === "Chemistry");
+    expect(chem.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 8 }, ["numeric"], { correct: 3, wrong: -1 }],
+      [{ from: 9, to: 14 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 15, to: 18 }, ["mcq"], { correct: 3, wrong: -1 }],
+    ]);
+    expect(jadvSitting("2022-p2")).toMatchObject({ organiser: "IIT Bombay", pyqNote: "Paper 2 · IIT Bombay" });
+  });
+
   it("2022 Paper 1 opens with eight numerical answers at +3 (no penalty), then six MSQ at -2 and four matching lists", () => {
     const bp = jeeAdvPaper("2022-p1");
     expect(totalQuestions(bp)).toBe(54);
