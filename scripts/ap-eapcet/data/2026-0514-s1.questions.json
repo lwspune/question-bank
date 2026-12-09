@@ -28,7 +28,7 @@
    "chapter": "Relations and Functions",
    "subtopic": "Bijective Functions",
    "difficulty": "MODERATE",
-   "solution": "On \\([-3, -2)\\): \\(|x| = -x\\) and \\([x] = -3\\), so \\(f(x) = 3 - x\\). This is strictly decreasing, with \\(f(-3) = 6\\) and \\(f(x) \\to 5\\) as \\(x \\to -2\\). So \\(f\\) maps \\([-3, -2)\\) one-one onto \\((5, 6]\\).\n\nThe others fail. On \\([1, 2)\\), \\(f(x) = x - 1\\) takes values in \\([0, 1)\\), not \\([3, 4)\\). On \\([0, \\infty)\\), \\(f(x) = x - [x]\\) repeats every unit, so it is not one-one. On \\((-\\infty, 0]\\) the values \\((1, 2]\\), \\((3, 4]\\), ... do not fill \\([0, \\infty)\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "On \\([-3, -2)\\): \\(|x| = -x\\) and \\([x] = -3\\), so \\(f(x) = 3 - x\\). This is strictly decreasing, with \\(f(-3) = 6\\) and \\(f(x) \\to 5\\) as \\(x \\to -2\\). So \\(f\\) maps \\([-3, -2)\\) one-one onto \\((5, 6]\\).\n\nThe others fail. On \\([1, 2)\\), \\(f(x) = x - 1\\) takes values in \\([0, 1)\\), not \\([3, 4)\\). On \\([0, \\infty)\\), \\(f(x) = x - [x]\\) repeats every unit, so it is not one-one. On \\((-\\infty, 0]\\) the values \\((1, 2]\\), \\((3, 4]\\), ... do not fill \\([0, \\infty)\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(f(x) = |x| - [x]\\) గా నిర్వచింపబడిన ఒక వాస్తవ మూల్య ప్రమేయం \\(f: A \\to B\\) ఒక ద్విగుణ ప్రమేయమైతే, A మరియు B లు వరుసగా",
     "options": [
@@ -66,7 +66,7 @@
    "chapter": "Relations and Functions",
    "subtopic": "Domain and Range",
    "difficulty": "MODERATE",
-   "solution": "For \\(x \\in [-n, -n+1)\\), \\([x] = -n\\) and \\(|x| = -x\\), so \\(f(x) = \\frac{n}{x}\\).\n\nOn \\([-1, 0)\\): \\(f(x) = \\frac{1}{x}\\) takes every value in \\((-\\infty, -1]\\).\n\nOn \\([-n, -n+1)\\) for \\(n \\ge 2\\): \\(f(x) = \\frac{n}{x}\\) runs over \\(\\left(-\\frac{n}{n-1}, -1\\right]\\), which lies inside \\((-\\infty, -1]\\).\n\nSo the range is \\((-\\infty, -1]\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "For \\(x \\in [-n, -n+1)\\), \\([x] = -n\\) and \\(|x| = -x\\), so \\(f(x) = \\frac{n}{x}\\).\n\nOn \\([-1, 0)\\): \\(f(x) = \\frac{1}{x}\\) takes every value in \\((-\\infty, -1]\\).\n\nOn \\([-n, -n+1)\\) for \\(n \\ge 2\\): \\(f(x) = \\frac{n}{x}\\) runs over \\(\\left(-\\frac{n}{n-1}, -1\\right]\\), which lies inside \\((-\\infty, -1]\\).\n\nSo the range is \\((-\\infty, -1]\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(f: (-\\infty, 0) \\to \\mathbb{R}\\) అనేది \\(f(x) = \\frac{[x]}{|x|}\\) గా నిర్వచింపబడితే, \\(\\{f(x): x \\in (-\\infty, 0)\\} =\\)",
     "options": [
@@ -104,7 +104,7 @@
    "chapter": "Sequences and Series",
    "subtopic": "Sums of Powers of Natural Numbers",
    "difficulty": "EASY",
-   "solution": "\\(1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n+1)(2n+1)}{6} = \\frac{2n^3 + 3n^2 + n}{6} = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6} > \\frac{n^3}{3}\\).\n\nThe other bounds fail for large \\(n\\), since the sum is close to \\(\\frac{n^3}{3}\\), which is less than \\(\\frac{n^3}{2}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n+1)(2n+1)}{6} = \\frac{2n^3 + 3n^2 + n}{6} = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6} > \\frac{n^3}{3}\\).\n\nThe other bounds fail for large \\(n\\), since the sum is close to \\(\\frac{n^3}{3}\\), which is less than \\(\\frac{n^3}{2}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(n \\in N\\) కు, \\(1^2 + 2^2 + 3^2 + \\cdots + n^2 >\\)",
     "options": [
@@ -142,7 +142,7 @@
    "chapter": "Matrices",
    "subtopic": "Symmetric and Skew-symmetric Matrices",
    "difficulty": "MODERATE",
-   "solution": "trace\\((A) = 1 - 2 - 1 = -2\\), so the symmetric matrix with trace \\(-4\\) is \\(S = A + A^T = \\begin{bmatrix} 2 & 4 & 0 \\\\ 4 & -4 & 2 \\\\ 0 & 2 & -2 \\end{bmatrix}\\).\n\nThe skew-symmetric matrix whose non-zero elements are \\(\\pm 1\\) is \\(T = B - B^T = \\begin{bmatrix} 0 & 1 & 0 \\\\ -1 & 0 & 1 \\\\ 0 & -1 & 0 \\end{bmatrix}\\).\n\n\\(S + T = \\begin{bmatrix} 2 & 5 & 0 \\\\ 3 & -4 & 3 \\\\ 0 & 1 & -2 \\end{bmatrix}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "trace\\((A) = 1 - 2 - 1 = -2\\), so the symmetric matrix with trace \\(-4\\) is \\(S = A + A^T = \\begin{bmatrix} 2 & 4 & 0 \\\\ 4 & -4 & 2 \\\\ 0 & 2 & -2 \\end{bmatrix}\\).\n\nThe skew-symmetric matrix whose non-zero elements are \\(\\pm 1\\) is \\(T = B - B^T = \\begin{bmatrix} 0 & 1 & 0 \\\\ -1 & 0 & 1 \\\\ 0 & -1 & 0 \\end{bmatrix}\\).\n\n\\(S + T = \\begin{bmatrix} 2 & 5 & 0 \\\\ 3 & -4 & 3 \\\\ 0 & 1 & -2 \\end{bmatrix}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(A = \\begin{bmatrix} 1 & 2 & -3 \\\\ 2 & -2 & 1 \\\\ 3 & 1 & -1 \\end{bmatrix}\\) నుండి రాబట్టిన సౌష్ఠవమాత్రిక S మరియు \\(B = \\begin{bmatrix} 4 & 2 & 0 \\\\ 1 & -1 & 3 \\\\ 0 & 2 & -3 \\end{bmatrix}\\) నుండి రాబట్టిన అసౌష్ఠవ మాత్రిక T అనుకోండి. S యొక్క జాడ \\(= -4\\) మరియు T లో శూన్యేతర మూలకాలు \\(-1, 1\\) అయితే, \\(S + T =\\)",
     "options": [
@@ -180,7 +180,7 @@
    "chapter": "Determinants",
    "subtopic": "Properties of Determinants",
    "difficulty": "MODERATE",
-   "solution": "trace\\((A) = 2(a + b + c) = 18\\), so \\(a + b + c = 9\\).\n\nThis is a standard determinant: \\(\\det(A) = 4abc = 96\\), so \\(abc = 24\\).\n\nWith \\(ab = 6\\): \\(c = 4\\) and \\(a + b = 5\\).\n\n\\(ab + bc + ca = ab + c(a + b) = 6 + 4 \\times 5 = 26\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "trace\\((A) = 2(a + b + c) = 18\\), so \\(a + b + c = 9\\).\n\nThis is a standard determinant: \\(\\det(A) = 4abc = 96\\), so \\(abc = 24\\).\n\nWith \\(ab = 6\\): \\(c = 4\\) and \\(a + b = 5\\).\n\n\\(ab + bc + ca = ab + c(a + b) = 6 + 4 \\times 5 = 26\\).\n\n**Answer: (B)**",
    "te": {
     "text": "జాడ \\(= 18\\) మరియు \\(\\det(A) = 96\\) అయ్యేటట్లుగా \\(A = \\begin{bmatrix} b+c & a & a \\\\ b & c+a & b \\\\ c & c & a+b \\end{bmatrix}\\) అనే ఒక మాత్రిక ఉంది. \\(a, b, c \\in N\\) మరియు \\(ab = 6\\) అయితే, \\(ab + bc + ca =\\)",
     "options": [
@@ -218,7 +218,7 @@
    "chapter": "Matrices",
    "subtopic": "Solving Linear Equations",
    "difficulty": "EASY",
-   "solution": "From the first equation, \\(y = -2 - 3x - 2z\\). Substituting in the other two:\n\\(11x + 7z = 1\\) and \\(13x + 11z = -7\\).\n\nSolving, \\(x = 2,\\ z = -3\\), and then \\(y = -2 - 6 + 6 = -2\\).\n\nSo \\(\\alpha = 2,\\ \\beta = -2\\) and \\(\\alpha^3 - \\beta^3 = 8 + 8 = 16\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "From the first equation, \\(y = -2 - 3x - 2z\\). Substituting in the other two:\n\\(11x + 7z = 1\\) and \\(13x + 11z = -7\\).\n\nSolving, \\(x = 2,\\ z = -3\\), and then \\(y = -2 - 6 + 6 = -2\\).\n\nSo \\(\\alpha = 2,\\ \\beta = -2\\) and \\(\\alpha^3 - \\beta^3 = 8 + 8 = 16\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(3x + y + 2z + 2 = 0,\\ 2x - 3y + z - 7 = 0,\\ x - 4y + 3z - 1 = 0\\) సమీకరణాలను ఏకకాలంలో \\(x = \\alpha, y = \\beta, z = \\gamma\\) లు తృప్తి పరిస్తే, \\(\\alpha^3 - \\beta^3 =\\)",
     "options": [
@@ -256,7 +256,7 @@
    "chapter": "Complex Numbers",
    "subtopic": "Roots of Complex Numbers",
    "difficulty": "MODERATE",
-   "solution": "\\(z^3 = \\frac{i}{3\\sqrt{3}}\\), so \\(|z| = \\frac{1}{\\sqrt{3}}\\) and the arguments are \\(\\frac{\\pi}{6}, \\frac{5\\pi}{6}, \\frac{3\\pi}{2}\\). The root at \\(\\frac{3\\pi}{2}\\) is purely imaginary.\n\nThe squares of the other two are \\(\\frac{1}{3}e^{i\\pi/3}\\) and \\(\\frac{1}{3}e^{i5\\pi/3}\\), whose sum is \\(\\frac{1}{3} \\cdot 2\\cos\\frac{\\pi}{3} = \\frac{1}{3}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(z^3 = \\frac{i}{3\\sqrt{3}}\\), so \\(|z| = \\frac{1}{\\sqrt{3}}\\) and the arguments are \\(\\frac{\\pi}{6}, \\frac{5\\pi}{6}, \\frac{3\\pi}{2}\\). The root at \\(\\frac{3\\pi}{2}\\) is purely imaginary.\n\nThe squares of the other two are \\(\\frac{1}{3}e^{i\\pi/3}\\) and \\(\\frac{1}{3}e^{i5\\pi/3}\\), whose sum is \\(\\frac{1}{3} \\cdot 2\\cos\\frac{\\pi}{3} = \\frac{1}{3}\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(3\\sqrt{3}z^3 - i = 0\\) యొక్క మూలాలలో, శూన్యేతర వాస్తవభాగం ఉన్న రెండు మూలాల వర్గాల మొత్తం",
     "options": [
@@ -294,7 +294,7 @@
    "chapter": "Complex Numbers",
    "subtopic": "Locus in the Argand Plane",
    "difficulty": "EASY",
-   "solution": "The locus is the perpendicular bisector of the segment joining \\((1, 1)\\) and \\((-1, -1)\\). Its midpoint is the origin and the segment has slope 1, so the bisector is \\(y = -x\\).\n\nSo \\(z = x - ix\\), \\(x \\in \\mathbb{R}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "The locus is the perpendicular bisector of the segment joining \\((1, 1)\\) and \\((-1, -1)\\). Its midpoint is the origin and the segment has slope 1, so the bisector is \\(y = -x\\).\n\nSo \\(z = x - ix\\), \\(x \\in \\mathbb{R}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(z_1 = 1 + i,\\ z_2 = -1 - i\\) లు ఆర్గండ్ తలంలో రెండు స్థిరబిందువులను సూచిస్తే, \\(|z - z_1| = |z - z_2|\\) యొక్క సాధన",
     "options": [
@@ -332,7 +332,7 @@
    "chapter": "Complex Numbers",
    "subtopic": "Cube Roots of Unity",
    "difficulty": "MODERATE",
-   "solution": "\\(\\frac{1}{\\omega} = \\omega^2\\) and \\(\\frac{1}{\\omega^2} = \\omega\\), so each term is \\((k + \\omega^2)(k + \\omega) = k^2 - k + 1 = k(k-1) + 1\\).\n\nSum \\(= \\frac{2026 \\cdot 2025 \\cdot 2027}{3} + 2026 = \\frac{2026}{3}(2025 \\times 2027 + 3)\\).\n\nSo \\(N = 2027 \\times 2025\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\frac{1}{\\omega} = \\omega^2\\) and \\(\\frac{1}{\\omega^2} = \\omega\\), so each term is \\((k + \\omega^2)(k + \\omega) = k^2 - k + 1 = k(k-1) + 1\\).\n\nSum \\(= \\frac{2026 \\cdot 2025 \\cdot 2027}{3} + 2026 = \\frac{2026}{3}(2025 \\times 2027 + 3)\\).\n\nSo \\(N = 2027 \\times 2025\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(\\sum_{k=1}^{n} k(k-1) = \\frac{n(n-1)(n+1)}{3}\\) మరియు \\(\\omega, \\omega^2\\) లు ఏకకం యొక్క సంకీర్ణ ఘనమూలాలు అని ఇవ్వబడినది.\n\\(\\sum_{k=1}^{2026}\\left(k + \\frac{1}{\\omega}\\right)\\left(k + \\frac{1}{\\omega^2}\\right) = \\frac{2026}{3}(N + 3)\\) అయితే, \\(N =\\)",
     "options": [
@@ -370,7 +370,7 @@
    "chapter": "Quadratic Equations",
    "subtopic": "Range of Rational Expressions",
    "difficulty": "HARD",
-   "solution": "Let \\(y = f(x)\\). Then \\((1 - y)x^2 + (1 - ky)x + (1 - y) = 0\\) must have a real root for every \\(y\\):\n\\((1 - ky)^2 - 4(1 - y)^2 \\ge 0\\), that is \\(\\big((2 - k)y - 1\\big)\\big(3 - (k + 2)y\\big) \\ge 0\\) for all \\(y\\).\n\nA quadratic in \\(y\\) that is never negative needs its two roots equal, \\(\\frac{1}{2-k} = \\frac{3}{k+2}\\), giving \\(k = 1\\). But then the product is \\(-3(y - 1)^2\\), which is negative for \\(y \\ne 1\\) (indeed \\(f \\equiv 1\\)). For \\(k = \\pm 2\\) the condition is linear in \\(y\\) and fails too.\n\nSo no value of \\(k\\) works.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Let \\(y = f(x)\\). Then \\((1 - y)x^2 + (1 - ky)x + (1 - y) = 0\\) must have a real root for every \\(y\\):\n\\((1 - ky)^2 - 4(1 - y)^2 \\ge 0\\), that is \\(\\big((2 - k)y - 1\\big)\\big(3 - (k + 2)y\\big) \\ge 0\\) for all \\(y\\).\n\nA quadratic in \\(y\\) that is never negative needs its two roots equal, \\(\\frac{1}{2-k} = \\frac{3}{k+2}\\), giving \\(k = 1\\). But then the product is \\(-3(y - 1)^2\\), which is negative for \\(y \\ne 1\\) (indeed \\(f \\equiv 1\\)). For \\(k = \\pm 2\\) the condition is linear in \\(y\\) and fails too.\n\nSo no value of \\(k\\) works.\n\n**Answer: (D)**",
    "te": {
     "text": "'x' యొక్క వాస్తవ విలువలకు, \\(f(x) = \\frac{x^2 + x + 1}{x^2 + kx + 1}\\) ప్రమేయం వాస్తవ విలువలన్నింటినీ తీసుకునేటట్లుగా ఉన్న 'k' యొక్క విలువల సమితి",
     "options": [
@@ -408,7 +408,7 @@
    "chapter": "Quadratic Equations",
    "subtopic": "Sign of a Quadratic Expression",
    "difficulty": "MODERATE",
-   "solution": "\\(2x^2 - x - 6 = (2x + 3)(x - 2)\\), so \\(\\alpha = -\\frac{3}{2},\\ \\beta = 2\\).\n\n\\(-\\frac{3}{2}x^2 + kx - 2 \\le 0\\) for all \\(x\\): the leading coefficient is negative, so we need the discriminant \\(k^2 - 4 \\cdot \\frac{3}{2} \\cdot 2 = k^2 - 12 \\le 0\\), i.e. \\(|k| \\le 2\\sqrt{3} \\approx 3.46\\).\n\nIntegers \\(-3, -2, \\ldots, 3\\): 7 values.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(2x^2 - x - 6 = (2x + 3)(x - 2)\\), so \\(\\alpha = -\\frac{3}{2},\\ \\beta = 2\\).\n\n\\(-\\frac{3}{2}x^2 + kx - 2 \\le 0\\) for all \\(x\\): the leading coefficient is negative, so we need the discriminant \\(k^2 - 4 \\cdot \\frac{3}{2} \\cdot 2 = k^2 - 12 \\le 0\\), i.e. \\(|k| \\le 2\\sqrt{3} \\approx 3.46\\).\n\nIntegers \\(-3, -2, \\ldots, 3\\): 7 values.\n\n**Answer: (D)**",
    "te": {
     "text": "\\(\\alpha, \\beta\\ (\\alpha < \\beta)\\) లు \\(2x^2 - x - 6 = 0\\) యొక్క మూలాలు మరియు \\(\\alpha x^2 + kx - \\beta \\le 0\\ \\forall x \\in \\mathbb{R}\\) అయితే, అపుడు k తీసుకొనే అన్ని పూర్ణాంకాల సంఖ్య",
     "options": [
@@ -446,7 +446,7 @@
    "chapter": "Theory of Equations",
    "subtopic": "Multiple Roots",
    "difficulty": "MODERATE",
-   "solution": "The roots are \\(a, a, b, b\\), so the polynomial is \\((x^2 - (a+b)x + ab)^2\\). Matching \\(-10x^3\\) gives \\(a + b = 5\\), and the constant 36 gives \\(ab = 6\\): \\((x^2 - 5x + 6)^2 = x^4 - 10x^3 + 37x^2 - 60x + 36\\). The roots are 2, 2, 3, 3.\n\nSum of squares \\(= 4 + 4 + 9 + 9 = 26\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The roots are \\(a, a, b, b\\), so the polynomial is \\((x^2 - (a+b)x + ab)^2\\). Matching \\(-10x^3\\) gives \\(a + b = 5\\), and the constant 36 gives \\(ab = 6\\): \\((x^2 - 5x + 6)^2 = x^4 - 10x^3 + 37x^2 - 60x + 36\\). The roots are 2, 2, 3, 3.\n\nSum of squares \\(= 4 + 4 + 9 + 9 = 26\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(x^4 - 10x^3 + 37x^2 - 60x + 36 = 0\\) సమీకరణానికి గల రెండు విభిన్న మూలాలలో ఒక్కొక్కటి ఒక పునరావృత మూలమైతే అప్పుడు దత్త సమీకరణం యొక్క అన్ని మూలాల వర్గాల మొత్తం",
     "options": [
@@ -484,7 +484,7 @@
    "chapter": "Theory of Equations",
    "subtopic": "Transformation of Equations",
    "difficulty": "MODERATE",
-   "solution": "Diminishing the roots by \\(h\\) gives \\(f(x + h) = 0\\), whose constant term is \\(f(h)\\). It vanishes exactly when \\(h\\) is a root of \\(f\\).\n\n\\(f(x) = (x - 1)^2(x - 2)^2(x + 3)\\), so the roots are 1, 1, 2, 2, \\(-3\\).\n\nCounting the roots as they occur, the sum of squares is \\(s_1^2 - 2s_2 = 3^2 - 2(-5) = 19\\) (\\(1 + 1 + 4 + 4 + 9\\)).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Diminishing the roots by \\(h\\) gives \\(f(x + h) = 0\\), whose constant term is \\(f(h)\\). It vanishes exactly when \\(h\\) is a root of \\(f\\).\n\n\\(f(x) = (x - 1)^2(x - 2)^2(x + 3)\\), so the roots are 1, 1, 2, 2, \\(-3\\).\n\nCounting the roots as they occur, the sum of squares is \\(s_1^2 - 2s_2 = 3^2 - 2(-5) = 19\\) (\\(1 + 1 + 4 + 4 + 9\\)).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(x^5 - 3x^4 - 5x^3 + 27x^2 - 32x + 12 = 0\\) యొక్క రూపాంతర సమీకరణంలో స్థిరపదం లుప్తమయేటట్లుగా దత్తసమీకరణం యొక్క మూలాలన్నింటి నుండి h తీసివేస్తే, అప్పుడు h కి సాధ్యమయ్యే అన్ని విలువల వర్గాల మొత్తం",
     "options": [
@@ -522,7 +522,7 @@
    "chapter": "Permutations and Combinations",
    "subtopic": "Combinations with Restrictions",
    "difficulty": "EASY",
-   "solution": "x: the 5 common elements are fixed, so choose 2 more from the other 22 elements of P: \\(^{22}C_2 = 231\\).\n\ny: choose 10 from the 12 elements of Q outside \\(P \\cap Q\\): \\(^{12}C_{10} = 66\\).\n\n\\(x + y + 1 = 231 + 66 + 1 = 298\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "x: the 5 common elements are fixed, so choose 2 more from the other 22 elements of P: \\(^{22}C_2 = 231\\).\n\ny: choose 10 from the 12 elements of Q outside \\(P \\cap Q\\): \\(^{12}C_{10} = 66\\).\n\n\\(x + y + 1 = 231 + 66 + 1 = 298\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(n(P) = 27,\\ n(Q) = 17,\\ n(P \\cap Q) = 5\\) అయ్యేటట్లు రెండు సమితులు P మరియు Q లు ఉన్నాయనుకుందాం. \\(P \\cap Q\\) లో ఉన్న అన్ని మూలకాలు ప్రతీ ఎన్నికలో ఉండేటట్లు P నుండి 7 మూలకాలను ఎన్నుకునే విధముల సంఖ్యను x అనీ, మరియు \\(P \\cap Q\\) లో ఉన్న ఏ మూలకమూ లేకుండా ఉండేటట్లు Q నుండి 10 మూలకాలను ఎన్నుకునే విధముల సంఖ్య y అయితే, \\(x + y + 1 =\\)",
     "options": [
@@ -560,7 +560,7 @@
    "chapter": "Permutations and Combinations",
    "subtopic": "Arrangements with Repetition",
    "difficulty": "EASY",
-   "solution": "On an \\(8 \\times 8\\) board the shortest route is 7 steps east and 7 steps north, 14 moves in all, in any order.\n\nThe number of orders is the number of ways to choose which 7 of the 14 moves go east: \\(^{14}C_7\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "On an \\(8 \\times 8\\) board the shortest route is 7 steps east and 7 steps north, 14 moves in all, in any order.\n\nThe number of orders is the number of ways to choose which 7 of the 14 moves go east: \\(^{14}C_7\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఒక చదరంగం బల్లలోని ఒక బంటు, దాని ప్రతి కదలికలోను ప్రస్తుత స్థితి నుండి అడ్డంగా లేదా నిలువుగా దాని ఆసన్న గడి (cell) లోనికి కదలగలుగుతుంది. ఒక బంటు తొలుత చదరంగం బల్ల యొక్క నైరుతి మూలన ఉన్న గడిలో ఉంటే, కదలికల సంఖ్య కనిష్ఠంగా ఉండేటట్లు, అది ఈశాన్య మూలనున్న గడికి చేరుకోగలిగే విధముల సంఖ్య",
     "options": [
@@ -598,7 +598,7 @@
    "chapter": "Permutations and Combinations",
    "subtopic": "Rank of a Word",
    "difficulty": "MODERATE",
-   "solution": "The letters in order are A, E, I, M, N, R.\n\nRank of MARINE: words starting A, E, I: \\(3 \\times 5! = 360\\). Then MA followed by E, I or N before R: \\(3 \\times 3! = 18\\). Then MARE..: \\(2! = 2\\). Then MARIEN: 1. Rank \\(= 360 + 18 + 2 + 1 + 1 = 382\\).\n\nRank of REMAIN: words starting A, E, I, M, N: \\(5 \\times 5! = 600\\). Then RA....: \\(4! = 24\\). Then REA..., REI...: \\(2 \\times 3! = 12\\). REMAIN is next. Rank \\(= 600 + 24 + 12 + 1 = 637\\).\n\nCounting MARINE as 1, REMAIN is number \\(637 - 382 + 1 = 256\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The letters in order are A, E, I, M, N, R.\n\nRank of MARINE: words starting A, E, I: \\(3 \\times 5! = 360\\). Then MA followed by E, I or N before R: \\(3 \\times 3! = 18\\). Then MARE..: \\(2! = 2\\). Then MARIEN: 1. Rank \\(= 360 + 18 + 2 + 1 + 1 = 382\\).\n\nRank of REMAIN: words starting A, E, I, M, N: \\(5 \\times 5! = 600\\). Then RA....: \\(4! = 24\\). Then REA..., REI...: \\(2 \\times 3! = 12\\). REMAIN is next. Rank \\(= 600 + 24 + 12 + 1 = 637\\).\n\nCounting MARINE as 1, REMAIN is number \\(637 - 382 + 1 = 256\\).\n\n**Answer: (B)**",
    "te": {
     "text": "REMAIN పదంలోని అక్షరాలన్నింటినీ అన్ని సాధ్యమయ్యే విధాలుగా ప్రస్తారం చేసి, ఫలితంగా ఏర్పడిన పదాలను (అర్థం ఉన్నవి, అర్థం లేనివి) నిఘంటువులోని క్రమంలో లాగానే అమర్చారు. MARINE అనే పదం యొక్క కోటి నుండి MARINE పదం నుండే మొదలు పెట్టి లెక్క పెట్టినప్పుడు, REMAIN అనే పదం యొక్క కోటి",
     "options": [
@@ -636,7 +636,7 @@
    "chapter": "Binomial Theorem",
    "subtopic": "Binomial Theorem for Any Index",
    "difficulty": "MODERATE",
-   "solution": "\\((3 + 2x)^{-5} = 3^{-5}\\left(1 + \\frac{2x}{3}\\right)^{-5}\\), and the coefficient of \\(t^r\\) in \\((1 + t)^{-5}\\) is \\((-1)^r\\,{}^{r+4}C_r\\).\n\nFor \\(r = 12\\): \\(3^{-5} \\cdot {}^{16}C_{12} \\left(\\frac{2}{3}\\right)^{12} = {}^{16}C_4 \\frac{2^{12}}{3^{17}}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\((3 + 2x)^{-5} = 3^{-5}\\left(1 + \\frac{2x}{3}\\right)^{-5}\\), and the coefficient of \\(t^r\\) in \\((1 + t)^{-5}\\) is \\((-1)^r\\,{}^{r+4}C_r\\).\n\nFor \\(r = 12\\): \\(3^{-5} \\cdot {}^{16}C_{12} \\left(\\frac{2}{3}\\right)^{12} = {}^{16}C_4 \\frac{2^{12}}{3^{17}}\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\((3 + 2x)^{-5}\\) యొక్క విస్తరణలో, \\(x^{12}\\) యొక్క గుణకం",
     "options": [
@@ -674,7 +674,7 @@
    "chapter": "Binomial Theorem",
    "subtopic": "Approximations",
    "difficulty": "MODERATE",
-   "solution": "\\(\\sqrt{2 - 3x} \\approx \\sqrt{2}\\left(1 - \\frac{3x}{4}\\right)\\) and \\(\\frac{1}{3 + 2x} \\approx \\frac{1}{3}\\left(1 - \\frac{2x}{3}\\right)\\).\n\nProduct with \\((1 + x)\\): \\(\\frac{\\sqrt{2}}{3}\\left(1 - \\frac{3x}{4} - \\frac{2x}{3} + x\\right) = \\frac{\\sqrt{2}}{3}\\left(1 - \\frac{5x}{12}\\right)\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(\\sqrt{2 - 3x} \\approx \\sqrt{2}\\left(1 - \\frac{3x}{4}\\right)\\) and \\(\\frac{1}{3 + 2x} \\approx \\frac{1}{3}\\left(1 - \\frac{2x}{3}\\right)\\).\n\nProduct with \\((1 + x)\\): \\(\\frac{\\sqrt{2}}{3}\\left(1 - \\frac{3x}{4} - \\frac{2x}{3} + x\\right) = \\frac{\\sqrt{2}}{3}\\left(1 - \\frac{5x}{12}\\right)\\).\n\n**Answer: (A)**",
    "te": {
     "text": "x అనేది \\(x^n, n \\ge 2\\) విలువలను ఉపేక్షించదగినంత స్వల్ప విలువైతే, \\(\\frac{\\sqrt{2 - 3x}}{(3 + 2x)}(x + 1)\\) యొక్క ఉజ్జాయింపు విలువ",
     "options": [
@@ -712,7 +712,7 @@
    "chapter": "Partial Fractions",
    "subtopic": "Partial Fractions of Improper Fractions",
    "difficulty": "MODERATE",
-   "solution": "\\(\\frac{2}{x-2} - \\frac{1}{x-1} = \\frac{2(x-1) - (x-2)}{(x-1)(x-2)} = \\frac{x}{(x-1)(x-2)}\\), so \\(f(x) = x\\).\n\nThen \\(x + \\frac{x^2}{(x-1)(x-2)} = x + 1 + \\frac{3x - 2}{(x-1)(x-2)} = (x + 1) + \\frac{4}{x-2} - \\frac{1}{x-1}\\).\n\nSo \\(g(x) = x + 1\\), \\(A = 4\\), \\(B = -1\\), and \\(g(A + B) = g(3) = 4\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\frac{2}{x-2} - \\frac{1}{x-1} = \\frac{2(x-1) - (x-2)}{(x-1)(x-2)} = \\frac{x}{(x-1)(x-2)}\\), so \\(f(x) = x\\).\n\nThen \\(x + \\frac{x^2}{(x-1)(x-2)} = x + 1 + \\frac{3x - 2}{(x-1)(x-2)} = (x + 1) + \\frac{4}{x-2} - \\frac{1}{x-1}\\).\n\nSo \\(g(x) = x + 1\\), \\(A = 4\\), \\(B = -1\\), and \\(g(A + B) = g(3) = 4\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(\\frac{f(x)}{(x-1)(x-2)} = \\frac{2}{x-2} - \\frac{1}{x-1}\\) మరియు \\(f(x) + \\frac{x f(x)}{(x-1)(x-2)} = g(x) + \\frac{A}{x-2} + \\frac{B}{x-1}\\) అయితే, అప్పుడు \\(g(A + B) =\\)",
     "options": [
@@ -750,7 +750,7 @@
    "chapter": "Trigonometric Identities",
    "subtopic": "Values at Special Angles",
    "difficulty": "EASY",
-   "solution": "\\(\\cos 72^\\circ = \\frac{\\sqrt{5} - 1}{4}\\) and \\(\\sin 54^\\circ = \\cos 36^\\circ = \\frac{\\sqrt{5} + 1}{4}\\).\n\nSum \\(= \\frac{\\sqrt{5}}{2}\\), product \\(= \\frac{5 - 1}{16} = \\frac{1}{4}\\).\n\n\\(x^2 - \\frac{\\sqrt{5}}{2}x + \\frac{1}{4} = 0\\), i.e. \\(4x^2 - 2\\sqrt{5}x + 1 = 0\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\cos 72^\\circ = \\frac{\\sqrt{5} - 1}{4}\\) and \\(\\sin 54^\\circ = \\cos 36^\\circ = \\frac{\\sqrt{5} + 1}{4}\\).\n\nSum \\(= \\frac{\\sqrt{5}}{2}\\), product \\(= \\frac{5 - 1}{16} = \\frac{1}{4}\\).\n\n\\(x^2 - \\frac{\\sqrt{5}}{2}x + \\frac{1}{4} = 0\\), i.e. \\(4x^2 - 2\\sqrt{5}x + 1 = 0\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(\\cos 72^\\circ, \\sin 54^\\circ\\) మూలాలు గా గల వర్గ సమీకరణం",
     "options": [
@@ -788,7 +788,7 @@
    "chapter": "Trigonometric Identities",
    "subtopic": "Multiple Angles",
    "difficulty": "MODERATE",
-   "solution": "\\(f(x) = \\frac{x(8 + 1 - 3x^2)}{8(1 - 3x^2)} = \\frac{3}{8} \\cdot \\frac{3x - x^3}{1 - 3x^2}\\).\n\nWith \\(x = \\tan\\theta\\) this is \\(\\frac{3}{8}\\tan 3\\theta\\).\n\nSo the sum is \\(\\frac{3}{8}(\\tan 45^\\circ + \\tan 60^\\circ) = \\frac{3}{8}(1 + \\sqrt{3})\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(f(x) = \\frac{x(8 + 1 - 3x^2)}{8(1 - 3x^2)} = \\frac{3}{8} \\cdot \\frac{3x - x^3}{1 - 3x^2}\\).\n\nWith \\(x = \\tan\\theta\\) this is \\(\\frac{3}{8}\\tan 3\\theta\\).\n\nSo the sum is \\(\\frac{3}{8}(\\tan 45^\\circ + \\tan 60^\\circ) = \\frac{3}{8}(1 + \\sqrt{3})\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(f(x) = \\frac{x}{1 - 3x^2} + \\frac{x}{8}\\) అయితే, \\(f(\\tan 15^\\circ) + f(\\tan 20^\\circ) =\\)",
     "options": [
@@ -826,7 +826,7 @@
    "chapter": "Trigonometric Identities",
    "subtopic": "Identities in a Triangle",
    "difficulty": "MODERATE",
-   "solution": "\\(\\sin\\left(\\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2}\\right)\\) equals the bracket minus \\(\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\), and \\(\\sin\\frac{\\pi}{2} = 1\\). So the bracket is \\(1 + \\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\), and the expression is \\(1 - 2\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\).\n\nAlso \\(\\sum \\sin^2\\frac{A}{2} = \\frac{3 - (\\cos A + \\cos B + \\cos C)}{2} = \\frac{3 - 1 - 4\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}}{2} = 1 - 2\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\sin\\left(\\frac{A}{2} + \\frac{B}{2} + \\frac{C}{2}\\right)\\) equals the bracket minus \\(\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\), and \\(\\sin\\frac{\\pi}{2} = 1\\). So the bracket is \\(1 + \\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\), and the expression is \\(1 - 2\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\).\n\nAlso \\(\\sum \\sin^2\\frac{A}{2} = \\frac{3 - (\\cos A + \\cos B + \\cos C)}{2} = \\frac{3 - 1 - 4\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}}{2} = 1 - 2\\sin\\frac{A}{2}\\sin\\frac{B}{2}\\sin\\frac{C}{2}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(A + B + C = \\pi\\) అయితే,\n\\(3 - 2\\left(\\cos\\frac{A}{2}\\cos\\frac{B}{2}\\sin\\frac{C}{2} + \\cos\\frac{A}{2}\\sin\\frac{B}{2}\\cos\\frac{C}{2} + \\sin\\frac{A}{2}\\cos\\frac{B}{2}\\cos\\frac{C}{2}\\right) =\\)",
     "options": [
@@ -864,7 +864,7 @@
    "chapter": "Trigonometric Equations",
    "subtopic": "General Solutions",
    "difficulty": "MODERATE",
-   "solution": "\\(\\cos x = 0\\) does not satisfy the equation, so divide by \\(\\cos^4 x\\) and put \\(t = \\tan^2 x\\):\n\\(6t(1 + t) = 3 - t\\), i.e. \\(6t^2 + 7t - 3 = 0\\), i.e. \\((3t - 1)(2t + 3) = 0\\).\n\n\\(t \\ge 0\\), so \\(\\tan^2 x = \\frac{1}{3}\\) and \\(x = n\\pi \\pm \\frac{\\pi}{6}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\cos x = 0\\) does not satisfy the equation, so divide by \\(\\cos^4 x\\) and put \\(t = \\tan^2 x\\):\n\\(6t(1 + t) = 3 - t\\), i.e. \\(6t^2 + 7t - 3 = 0\\), i.e. \\((3t - 1)(2t + 3) = 0\\).\n\n\\(t \\ge 0\\), so \\(\\tan^2 x = \\frac{1}{3}\\) and \\(x = n\\pi \\pm \\frac{\\pi}{6}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(6\\sin^2 x = 3\\cos^4 x - \\sin^2 x\\cos^2 x\\) అయితే, \\(x =\\)",
     "options": [
@@ -902,7 +902,7 @@
    "chapter": "Inverse Trigonometric Functions",
    "subtopic": "Properties of Inverse Trigonometric Functions",
    "difficulty": "MODERATE",
-   "solution": "For \\(n \\ge 1\\), \\(x \\in \\left(-1, -\\frac{1}{2}\\right]\\), so \\(\\theta = \\cos^{-1}x \\in \\left[\\frac{2\\pi}{3}, \\pi\\right)\\) and \\(2\\theta \\in \\left[\\frac{4\\pi}{3}, 2\\pi\\right)\\).\n\n\\(2x^2 - 1 = \\cos 2\\theta\\), and for \\(2\\theta\\) in that range \\(\\cos^{-1}(\\cos 2\\theta) = 2\\pi - 2\\theta\\).\n\nSo the expression is \\(2\\theta + 2\\pi - 2\\theta = 2\\pi\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "For \\(n \\ge 1\\), \\(x \\in \\left(-1, -\\frac{1}{2}\\right]\\), so \\(\\theta = \\cos^{-1}x \\in \\left[\\frac{2\\pi}{3}, \\pi\\right)\\) and \\(2\\theta \\in \\left[\\frac{4\\pi}{3}, 2\\pi\\right)\\).\n\n\\(2x^2 - 1 = \\cos 2\\theta\\), and for \\(2\\theta\\) in that range \\(\\cos^{-1}(\\cos 2\\theta) = 2\\pi - 2\\theta\\).\n\nSo the expression is \\(2\\theta + 2\\pi - 2\\theta = 2\\pi\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(x = -\\frac{n}{n+1}, n \\in \\mathbb{N}\\) అయితే, \\(2\\cos^{-1}x + \\cos^{-1}(2x^2 - 1) =\\)",
     "options": [
@@ -940,7 +940,7 @@
    "chapter": "Hyperbolic Functions",
    "subtopic": "Inverse Hyperbolic Functions",
    "difficulty": "MODERATE",
-   "solution": "\\(\\text{Cosech}^{-1}x = \\sinh^{-1}\\frac{1}{x} = \\log\\left(\\frac{1}{x} + \\sqrt{\\frac{1}{x^2} + 1}\\right)\\), and it is an odd function.\n\nSo the sum is \\(\\sinh^{-1}\\frac{1}{2} - \\sinh^{-1}2 = \\log\\frac{1 + \\sqrt{5}}{2} - \\log(2 + \\sqrt{5}) = \\log\\frac{1 + \\sqrt{5}}{2(2 + \\sqrt{5})}\\).\n\n\\(\\frac{1 + \\sqrt{5}}{2 + \\sqrt{5}} = (1 + \\sqrt{5})(\\sqrt{5} - 2) = 3 - \\sqrt{5}\\), so the value is \\(\\log\\left(\\frac{3 - \\sqrt{5}}{2}\\right)\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(\\text{Cosech}^{-1}x = \\sinh^{-1}\\frac{1}{x} = \\log\\left(\\frac{1}{x} + \\sqrt{\\frac{1}{x^2} + 1}\\right)\\), and it is an odd function.\n\nSo the sum is \\(\\sinh^{-1}\\frac{1}{2} - \\sinh^{-1}2 = \\log\\frac{1 + \\sqrt{5}}{2} - \\log(2 + \\sqrt{5}) = \\log\\frac{1 + \\sqrt{5}}{2(2 + \\sqrt{5})}\\).\n\n\\(\\frac{1 + \\sqrt{5}}{2 + \\sqrt{5}} = (1 + \\sqrt{5})(\\sqrt{5} - 2) = 3 - \\sqrt{5}\\), so the value is \\(\\log\\left(\\frac{3 - \\sqrt{5}}{2}\\right)\\).\n\n**Answer: (A)**",
    "teMissing": true
   },
   {
@@ -970,7 +970,7 @@
    "chapter": "Properties of Triangle",
    "subtopic": "Altitudes and Area",
    "difficulty": "MODERATE",
-   "solution": "\\(s = 10\\) and \\(\\Delta^2 = 10 \\cdot 4 \\cdot 5 \\cdot 1 = 200\\).\n\nEach altitude is \\(h_a = \\frac{2\\Delta}{a}\\), so \\(\\sum \\frac{1}{h_a^2} = \\frac{a^2 + b^2 + c^2}{4\\Delta^2} = \\frac{36 + 25 + 81}{800} = \\frac{142}{800} = \\frac{71}{400}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(s = 10\\) and \\(\\Delta^2 = 10 \\cdot 4 \\cdot 5 \\cdot 1 = 200\\).\n\nEach altitude is \\(h_a = \\frac{2\\Delta}{a}\\), so \\(\\sum \\frac{1}{h_a^2} = \\frac{a^2 + b^2 + c^2}{4\\Delta^2} = \\frac{36 + 25 + 81}{800} = \\frac{142}{800} = \\frac{71}{400}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక త్రిభుజం ABC లో, \\(a = 6, b = 5, c = 9\\) అయితే, ఆ త్రిభుజం యొక్క ఉన్నతుల వ్యుత్క్రమాల వర్గాల యొక్క మొత్తం",
     "options": [
@@ -1008,7 +1008,7 @@
    "chapter": "Properties of Triangle",
    "subtopic": "In-radius and Ex-radii",
    "difficulty": "MODERATE",
-   "solution": "\\(r_2 + r_3 = 4R\\cos^2\\frac{A}{2}\\) and \\(r_1 + r_2 = 4R\\cos^2\\frac{C}{2}\\).\n\nSo the ratio is \\(\\frac{\\cos^2\\frac{A}{2}}{\\cos^2\\frac{C}{2}} = \\frac{1 + \\cos A}{1 + \\cos C}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(r_2 + r_3 = 4R\\cos^2\\frac{A}{2}\\) and \\(r_1 + r_2 = 4R\\cos^2\\frac{C}{2}\\).\n\nSo the ratio is \\(\\frac{\\cos^2\\frac{A}{2}}{\\cos^2\\frac{C}{2}} = \\frac{1 + \\cos A}{1 + \\cos C}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక త్రిభుజం ABC లో, \\(\\frac{r_3 + r_2}{r_2 + r_1} =\\)",
     "options": [
@@ -1046,7 +1046,7 @@
    "chapter": "Properties of Triangle",
    "subtopic": "In-radius and Ex-radii",
    "difficulty": "MODERATE",
-   "solution": "\\(\\frac{1}{r} = \\frac{1}{r_1} + \\frac{1}{r_2} + \\frac{1}{r_3}\\): \\(\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{5} + \\frac{1}{2\\sqrt{2}} + \\frac{1}{r_3}\\), giving \\(r_3 = 10\\sqrt{2}\\).\n\nWith \\(s = \\frac{\\Delta}{r}\\), \\(s - a = \\frac{\\Delta}{r_1}\\), and so on, in units of \\(\\frac{\\Delta}{\\sqrt{2}}\\): \\(s = 1\\), \\(s - a = \\frac{2}{5}\\), \\(s - b = \\frac{1}{2}\\), \\(s - c = \\frac{1}{10}\\).\n\nSo \\(a = \\frac{3}{5}\\), \\(b = \\frac{1}{2}\\), \\(c = \\frac{9}{10}\\), and \\(\\frac{a + c}{b} = \\frac{3/2}{1/2} = 3\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\frac{1}{r} = \\frac{1}{r_1} + \\frac{1}{r_2} + \\frac{1}{r_3}\\): \\(\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{5} + \\frac{1}{2\\sqrt{2}} + \\frac{1}{r_3}\\), giving \\(r_3 = 10\\sqrt{2}\\).\n\nWith \\(s = \\frac{\\Delta}{r}\\), \\(s - a = \\frac{\\Delta}{r_1}\\), and so on, in units of \\(\\frac{\\Delta}{\\sqrt{2}}\\): \\(s = 1\\), \\(s - a = \\frac{2}{5}\\), \\(s - b = \\frac{1}{2}\\), \\(s - c = \\frac{1}{10}\\).\n\nSo \\(a = \\frac{3}{5}\\), \\(b = \\frac{1}{2}\\), \\(c = \\frac{9}{10}\\), and \\(\\frac{a + c}{b} = \\frac{3/2}{1/2} = 3\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఒక త్రిభుజం ABC లో \\(r_1 = \\frac{5}{\\sqrt{2}};\\ r_2 = 2\\sqrt{2};\\ r = \\sqrt{2}\\) అయితే, \\(\\frac{a + c}{b} =\\)",
     "options": [
@@ -1084,7 +1084,7 @@
    "chapter": "Vector Algebra",
    "subtopic": "Section Formula",
    "difficulty": "MODERATE",
-   "solution": "Taking A, B, C collinear: \\(\\overline{AB} = (\\alpha - 1, 1, 1)\\) and \\(\\overline{AC} = (-2, 2, \\beta - 1)\\). The \\(\\bar{j}\\) components give \\(\\overline{AC} = 2\\,\\overline{AB}\\), so \\(\\alpha - 1 = -1\\) and \\(\\beta - 1 = 2\\): \\(\\alpha = 0,\\ \\beta = 3\\).\n\nThe ratio is \\(1 : 3\\), so the point is \\(\\frac{1 \\cdot C + 3 \\cdot B}{4} = \\frac{(-1, 4, 3) + (0, 9, 6)}{4} = \\left(\\frac{-1}{4}, \\frac{13}{4}, \\frac{9}{4}\\right)\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Taking A, B, C collinear: \\(\\overline{AB} = (\\alpha - 1, 1, 1)\\) and \\(\\overline{AC} = (-2, 2, \\beta - 1)\\). The \\(\\bar{j}\\) components give \\(\\overline{AC} = 2\\,\\overline{AB}\\), so \\(\\alpha - 1 = -1\\) and \\(\\beta - 1 = 2\\): \\(\\alpha = 0,\\ \\beta = 3\\).\n\nThe ratio is \\(1 : 3\\), so the point is \\(\\frac{1 \\cdot C + 3 \\cdot B}{4} = \\frac{(-1, 4, 3) + (0, 9, 6)}{4} = \\left(\\frac{-1}{4}, \\frac{13}{4}, \\frac{9}{4}\\right)\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(\\bar{i} + 2\\bar{j} + \\bar{k},\\ \\alpha\\bar{i} + 3\\bar{j} + 2\\bar{k},\\ -\\bar{i} + 4\\bar{j} + \\beta\\bar{k}\\) లు మూడు బిందువులు A, B, C ల స్థాన సదిశలు అయితే, BC ను \\(\\alpha + 1 : \\beta\\) నిష్పత్తిలో విభజించే ఒక బిందువు యొక్క స్థానసదిశ",
     "options": [
@@ -1123,7 +1123,7 @@
    "chapter": "Vector Algebra",
    "subtopic": "Direction Cosines",
    "difficulty": "EASY",
-   "solution": "The magnitude is \\(\\sqrt{9 + 36 + 4} = 7\\), so \\(\\cos\\alpha = \\frac{3}{7},\\ \\cos\\beta = -\\frac{6}{7},\\ \\cos\\gamma = \\frac{2}{7}\\).\n\n\\(\\frac{3}{7} + \\frac{36}{49} + 7 \\cdot \\frac{8}{343} = \\frac{21}{49} + \\frac{36}{49} + \\frac{8}{49} = \\frac{65}{49}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The magnitude is \\(\\sqrt{9 + 36 + 4} = 7\\), so \\(\\cos\\alpha = \\frac{3}{7},\\ \\cos\\beta = -\\frac{6}{7},\\ \\cos\\gamma = \\frac{2}{7}\\).\n\n\\(\\frac{3}{7} + \\frac{36}{49} + 7 \\cdot \\frac{8}{343} = \\frac{21}{49} + \\frac{36}{49} + \\frac{8}{49} = \\frac{65}{49}\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(3\\bar{i} - 6\\bar{j} + 2\\bar{k}\\) అనే ఒక సదిశ ధన X, Y, Z - అక్షాలతో వరుసగా \\(\\alpha, \\beta, \\gamma\\) కోణాలను చేస్తే, \\(\\cos\\alpha + \\cos^2\\beta + 7\\cos^3\\gamma =\\)",
     "options": [
@@ -1161,7 +1161,7 @@
    "chapter": "Vector Algebra",
    "subtopic": "Scalar Product and Projection",
    "difficulty": "EASY",
-   "solution": "\\(2\\bar{a} - \\bar{b} = -\\bar{i} + 3\\bar{j}\\) and \\(\\bar{a} + \\bar{b} = 4\\bar{i} - 6\\bar{j} + 9\\bar{k}\\), with \\(|\\bar{a} + \\bar{b}| = \\sqrt{16 + 36 + 81} = \\sqrt{133}\\).\n\nDot product \\(= -4 - 18 + 0 = -22\\), so the magnitude of the projection is \\(\\frac{22}{\\sqrt{133}}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(2\\bar{a} - \\bar{b} = -\\bar{i} + 3\\bar{j}\\) and \\(\\bar{a} + \\bar{b} = 4\\bar{i} - 6\\bar{j} + 9\\bar{k}\\), with \\(|\\bar{a} + \\bar{b}| = \\sqrt{16 + 36 + 81} = \\sqrt{133}\\).\n\nDot product \\(= -4 - 18 + 0 = -22\\), so the magnitude of the projection is \\(\\frac{22}{\\sqrt{133}}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(\\bar{a} = \\bar{i} - \\bar{j} + 3\\bar{k}\\) మరియు \\(\\bar{b} = 3\\bar{i} - 5\\bar{j} + 6\\bar{k}\\) అయితే, \\(\\bar{a} + \\bar{b}\\) పై \\(2\\bar{a} - \\bar{b}\\) యొక్క విక్షేపం పరిమాణం",
     "options": [
@@ -1199,7 +1199,7 @@
    "chapter": "Vector Algebra",
    "subtopic": "Scalar Triple Product",
    "difficulty": "MODERATE",
-   "solution": "A: \\([\\bar{a}\\ \\bar{b}\\ \\bar{c}] = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & -1 & 1 \\\\ 1 & 1 & -1 \\end{vmatrix} = 0 + 2 + 2 = 4\\) (I).\n\nB: \\(\\bar{a} + \\bar{b} + \\bar{c} = 3\\bar{i} + \\bar{j} + \\bar{k}\\), so the square of its magnitude is 11 (II).\n\nC: volume \\(= \\frac{1}{6}[\\bar{a}\\ \\bar{b}\\ \\bar{c}] = \\frac{2}{3}\\) (III).\n\nD: \\((\\bar{a} \\times \\bar{b}) \\times (\\bar{a} \\times \\bar{c}) = [\\bar{a}\\ \\bar{b}\\ \\bar{c}]\\,\\bar{a} = 4\\bar{a}\\), whose magnitude is \\(4\\sqrt{3}\\) (IV).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "A: \\([\\bar{a}\\ \\bar{b}\\ \\bar{c}] = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & -1 & 1 \\\\ 1 & 1 & -1 \\end{vmatrix} = 0 + 2 + 2 = 4\\) (I).\n\nB: \\(\\bar{a} + \\bar{b} + \\bar{c} = 3\\bar{i} + \\bar{j} + \\bar{k}\\), so the square of its magnitude is 11 (II).\n\nC: volume \\(= \\frac{1}{6}[\\bar{a}\\ \\bar{b}\\ \\bar{c}] = \\frac{2}{3}\\) (III).\n\nD: \\((\\bar{a} \\times \\bar{b}) \\times (\\bar{a} \\times \\bar{c}) = [\\bar{a}\\ \\bar{b}\\ \\bar{c}]\\,\\bar{a} = 4\\bar{a}\\), whose magnitude is \\(4\\sqrt{3}\\) (IV).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(\\bar{a} = \\bar{i} + \\bar{j} + \\bar{k},\\ \\bar{b} = \\bar{i} - \\bar{j} + \\bar{k},\\ \\bar{c} = \\bar{i} + \\bar{j} - \\bar{k}\\) అయితే, జాబితా-I లోని అంశాలను జాబితా-II లోని వాటితో జతపరచండి\n\n| జాబితా-I | జాబితా-II |\n|---|---|\n| A. \\([\\bar{a}\\ \\bar{b}\\ \\bar{c}] =\\) | I. 4 |\n| B. \\(|\\bar{a} + \\bar{b} + \\bar{c}|^2 =\\) | II. 11 |\n| C. \\(\\bar{a}, \\bar{b}, \\bar{c}\\) లు సహపాసానిక అంచులుగా గల చతుర్ముఖి యొక్క ఘనపరిమాణం | III. \\(\\frac{2}{3}\\) |\n| D. \\(|(\\bar{a} \\times \\bar{b}) \\times (\\bar{a} \\times \\bar{c})| =\\) | IV. \\(4\\sqrt{3}\\) |\n| | V. 12 |\n\nసరైన జోడి",
     "options": [
@@ -1237,7 +1237,7 @@
    "chapter": "Vector Algebra",
    "subtopic": "Coplanar Vectors",
    "difficulty": "MODERATE",
-   "solution": "Let \\(\\bar{d} = \\lambda\\bar{a} + \\mu\\bar{b}\\). \\(\\bar{a} \\cdot \\bar{c} = 6 - 2 - 1 = 3\\) and \\(\\bar{b} \\cdot \\bar{c} = 2 + 2 - 2 = 2\\), so \\(\\bar{d} \\cdot \\bar{c} = 3\\lambda + 2\\mu = 0\\).\n\nTake \\(\\lambda = 2, \\mu = -3\\): \\(2\\bar{a} - 3\\bar{b} = 3\\bar{i} - 5\\bar{j} + 4\\bar{k}\\), of magnitude \\(\\sqrt{50} = 5\\sqrt{2}\\).\n\nScaling to magnitude \\(\\sqrt{2}\\): \\(\\bar{d} = \\pm\\frac{1}{5}(3\\bar{i} - 5\\bar{j} + 4\\bar{k})\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Let \\(\\bar{d} = \\lambda\\bar{a} + \\mu\\bar{b}\\). \\(\\bar{a} \\cdot \\bar{c} = 6 - 2 - 1 = 3\\) and \\(\\bar{b} \\cdot \\bar{c} = 2 + 2 - 2 = 2\\), so \\(\\bar{d} \\cdot \\bar{c} = 3\\lambda + 2\\mu = 0\\).\n\nTake \\(\\lambda = 2, \\mu = -3\\): \\(2\\bar{a} - 3\\bar{b} = 3\\bar{i} - 5\\bar{j} + 4\\bar{k}\\), of magnitude \\(\\sqrt{50} = 5\\sqrt{2}\\).\n\nScaling to magnitude \\(\\sqrt{2}\\): \\(\\bar{d} = \\pm\\frac{1}{5}(3\\bar{i} - 5\\bar{j} + 4\\bar{k})\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(\\bar{a} = 3\\bar{i} - \\bar{j} - \\bar{k},\\ \\bar{b} = \\bar{i} + \\bar{j} - 2\\bar{k}\\) మరియు \\(\\bar{c} = 2\\bar{i} + 2\\bar{j} + \\bar{k}\\) అనుకోండి. \\(\\bar{d}\\) అనే ఒక సదిశ, \\(|\\bar{d}| = \\sqrt{2}\\) యూనిట్లు అయ్యేటట్లుగా ఉందనుకుందాం. \\(\\bar{d}\\) సదిశ \\(\\bar{a}, \\bar{b}\\) లతో సతలీయంగాను మరియు \\(\\bar{c}\\) తో లంబంగానూ ఉంటే, అప్పుడు \\(\\bar{d} =\\)",
     "options": [
@@ -1275,7 +1275,7 @@
    "chapter": "Statistics",
    "subtopic": "Variance and Standard Deviation",
    "difficulty": "EASY",
-   "solution": "\\(\\frac{28 + n}{5} = 9\\) gives \\(n = 17\\).\n\nVariance \\(= \\frac{9 + 36 + 81 + 100 + 289}{5} - 9^2 = \\frac{515}{5} - 81 = 103 - 81 = 22\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(\\frac{28 + n}{5} = 9\\) gives \\(n = 17\\).\n\nVariance \\(= \\frac{9 + 36 + 81 + 100 + 289}{5} - 9^2 = \\frac{515}{5} - 81 = 103 - 81 = 22\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(\\{3, 6, 9, 10, n\\}\\) సమితిలోని విలువల అంకమధ్యమము 9 అయితే, అప్పుడు ఈ సమితి లోని విలువల యొక్క విస్తృతి",
     "options": [
@@ -1313,7 +1313,7 @@
    "chapter": "Probability",
    "subtopic": "Addition Theorem",
    "difficulty": "EASY",
-   "solution": "\\(P(E_1 \\cup E_2) \\le 1\\), so \\(P(E_1 \\cap E_2) = P(E_1) + P(E_2) - P(E_1 \\cup E_2) \\ge 0.8 + 0.7 - 1 = 0.5\\).\n\nSo \\(C = 0.5\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(P(E_1 \\cup E_2) \\le 1\\), so \\(P(E_1 \\cap E_2) = P(E_1) + P(E_2) - P(E_1 \\cup E_2) \\ge 0.8 + 0.7 - 1 = 0.5\\).\n\nSo \\(C = 0.5\\).\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక శాంపుల్ ఆవరణలోని రెండు ఘటనలు \\(E_1\\) మరియు \\(E_2\\) లు \\(P(E_1) = 0.8,\\ P(E_2) = 0.7\\) మరియు \\(P(E_1 \\cap E_2) \\ge C\\) అయ్యేటట్లుగా ఉంటే, \\(C =\\)",
     "options": [
@@ -1351,7 +1351,7 @@
    "chapter": "Probability",
    "subtopic": "Total Probability",
    "difficulty": "EASY",
-   "solution": "\\(P(\\text{defective}) = 0.25 \\times 0.05 + 0.35 \\times 0.04 + 0.40 \\times 0.02 = 0.0125 + 0.014 + 0.008 = 0.0345 = \\frac{69}{2000}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(P(\\text{defective}) = 0.25 \\times 0.05 + 0.35 \\times 0.04 + 0.40 \\times 0.02 = 0.0125 + 0.014 + 0.008 = 0.0345 = \\frac{69}{2000}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "A, B, C అనే ఒక బోల్ట్ ఫ్యాక్టరీలోని యంత్రాలు మొత్తం ఉత్పాదనలో వరుసగా 25%, 35%, 40% తయారుచేస్తాయి. A, B, C తయారుచేసిన వాటిలో వరుసగా 5%, 4%, 2% బోల్టులు లోపాన్ని కలిగి ఉండటానికి అవకాశముంది. ఉత్పత్తి నుండి ఒక బోల్టును యాదృచ్ఛికంగా తీసినప్పుడు అది లోపమున్న బోల్టు కావడానికి గల సంభావ్యత",
     "options": [
@@ -1389,7 +1389,7 @@
    "chapter": "Probability",
    "subtopic": "Classical Definition of Probability",
    "difficulty": "MODERATE",
-   "solution": "Real roots need \\(b^2 \\ge 4c\\), i.e. \\(c \\le \\frac{b^2}{4}\\). Counting values of c for each b:\n\\(b = 1\\): 0; \\(b = 2\\): 1; \\(b = 3\\): 2; \\(b = 4\\): 4; \\(b = 5\\): 6; \\(b = 6\\): 9; \\(b = 7, 8, 9, 10\\): 10 each.\n\nTotal \\(= 0 + 1 + 2 + 4 + 6 + 9 + 40 = 62\\) of the 100 pairs, so the probability is 0.62.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Real roots need \\(b^2 \\ge 4c\\), i.e. \\(c \\le \\frac{b^2}{4}\\). Counting values of c for each b:\n\\(b = 1\\): 0; \\(b = 2\\): 1; \\(b = 3\\): 2; \\(b = 4\\): 4; \\(b = 5\\): 6; \\(b = 6\\): 9; \\(b = 7, 8, 9, 10\\): 10 each.\n\nTotal \\(= 0 + 1 + 2 + 4 + 6 + 9 + 40 = 62\\) of the 100 pairs, so the probability is 0.62.\n\n**Answer: (D)**",
    "te": {
     "text": "\\(\\{1, 2, 3, \\ldots, 10\\}\\) సమితి నుండి b మరియు c సంఖ్యలను, తీసిన దానిని తిరిగి సమితిలోకి చేరుస్తూ, ఎంచుకుంటే, \\(x^2 + bx + c = 0\\) కు వాస్తవ మూలాలు ఉండడానికి గల సంభావ్యత",
     "options": [
@@ -1427,7 +1427,7 @@
    "chapter": "Probability",
    "subtopic": "Independent Events",
    "difficulty": "MODERATE",
-   "solution": "II: \\(P(E_1 \\cap E_2 \\cap E_3) = P(E_1)P(E_2)P(E_3) = P(E_1)P(E_2 \\cap E_3)\\), so they are independent.\n\nI: \\(P(E_1 \\cap (E_2 \\cup E_3)) = P(E_1E_2) + P(E_1E_3) - P(E_1E_2E_3) = P(E_1)[P(E_2) + P(E_3) - P(E_2)P(E_3)] = P(E_1)P(E_2 \\cup E_3)\\), so they are independent too.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "II: \\(P(E_1 \\cap E_2 \\cap E_3) = P(E_1)P(E_2)P(E_3) = P(E_1)P(E_2 \\cap E_3)\\), so they are independent.\n\nI: \\(P(E_1 \\cap (E_2 \\cup E_3)) = P(E_1E_2) + P(E_1E_3) - P(E_1E_2E_3) = P(E_1)[P(E_2) + P(E_3) - P(E_2)P(E_3)] = P(E_1)P(E_2 \\cup E_3)\\), so they are independent too.\n\n**Answer: (A)**",
    "te": {
     "text": "\\(E_1, E_2\\) మరియు \\(E_3\\) లు పరస్పర స్వతంత్ర ఘటనలు అనుకోండి\nప్రవచనం I: \\(E_1\\) మరియు \\(E_2 \\cup E_3\\) లు స్వతంత్ర ఘటనలు\nప్రవచనం II: \\(E_1\\) మరియు \\(E_2 \\cap E_3\\) లు స్వతంత్ర ఘటనలు\nఈ క్రింది ఐచ్ఛికాలలో ఏది సరియైనది?",
     "options": [
@@ -1465,7 +1465,7 @@
    "chapter": "Probability",
    "subtopic": "Binomial Distribution",
    "difficulty": "MODERATE",
-   "solution": "Totals of 9, 10, 11, 12 occur in \\(4 + 3 + 2 + 1 = 10\\) of 36 ways, so \\(p = \\frac{5}{18}\\) and \\(q = \\frac{13}{18}\\).\n\n\\(P(\\text{exactly twice}) = {}^3C_2\\,p^2q = 3 \\cdot \\frac{25}{324} \\cdot \\frac{13}{18} = \\frac{975}{5832}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Totals of 9, 10, 11, 12 occur in \\(4 + 3 + 2 + 1 = 10\\) of 36 ways, so \\(p = \\frac{5}{18}\\) and \\(q = \\frac{13}{18}\\).\n\n\\(P(\\text{exactly twice}) = {}^3C_2\\,p^2q = 3 \\cdot \\frac{25}{324} \\cdot \\frac{13}{18} = \\frac{975}{5832}\\).\n\n**Answer: (B)**",
    "te": {
     "text": "ఒక జత పాచికలను స్వతంత్రంగా మూడు సార్లు దొర్లించారు. మొత్తం స్కోరు (నమోదైన అంకెల మొత్తం) కనీసం 9 గా రెండు సార్లు పొందడానికి గల సంభావ్యత.",
     "options": [
@@ -1503,7 +1503,7 @@
    "chapter": "Probability",
    "subtopic": "Random Variables and Distributions",
    "difficulty": "EASY",
-   "solution": "\\(E(X) = 0.3 + 1.0 + 0.3 = 1.6\\) and \\(E(X^2) = 0.3 + 2.0 + 0.9 = 3.2\\).\n\nVariance \\(= 3.2 - 2.56 = 0.64\\), so the standard deviation is 0.8.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(E(X) = 0.3 + 1.0 + 0.3 = 1.6\\) and \\(E(X^2) = 0.3 + 2.0 + 0.9 = 3.2\\).\n\nVariance \\(= 3.2 - 2.56 = 0.64\\), so the standard deviation is 0.8.\n\n**Answer: (C)**",
    "te": {
     "text": "క్రింది పట్టిక ఒక యాదృచ్ఛిక చలరాశి X యొక్క సంభావ్యతా విభాజనాన్ని ఇస్తుంది.\n\n| \\(x_i\\) | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| \\(P(X = x_i)\\) | 0.1 | 0.3 | 0.5 | 0.1 |\n\nX యొక్క క్రమవిచలనం",
     "options": [
@@ -1541,7 +1541,7 @@
    "chapter": "Locus and Transformation of Axes",
    "subtopic": "Locus",
    "difficulty": "MODERATE",
-   "solution": "Let \\(Q = (x, y)\\). P lies on ray OQ with \\(OP = \\frac{K^2}{OQ}\\), so \\(P = \\frac{K^2}{x^2 + y^2}(x, y)\\).\n\nP is on the line: \\(\\frac{K^2(lx + my)}{x^2 + y^2} + n = 0\\), i.e. \\(n(x^2 + y^2) + K^2(lx + my) = 0\\).\n\nCheck with the line \\(x = 1\\) and \\(K = 1\\): \\(Q = \\frac{(1, t)}{1 + t^2}\\) satisfies \\(x^2 + y^2 = x\\), which agrees with this result and not with option (1).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Let \\(Q = (x, y)\\). P lies on ray OQ with \\(OP = \\frac{K^2}{OQ}\\), so \\(P = \\frac{K^2}{x^2 + y^2}(x, y)\\).\n\nP is on the line: \\(\\frac{K^2(lx + my)}{x^2 + y^2} + n = 0\\), i.e. \\(n(x^2 + y^2) + K^2(lx + my) = 0\\).\n\nCheck with the line \\(x = 1\\) and \\(K = 1\\): \\(Q = \\frac{(1, t)}{1 + t^2}\\) satisfies \\(x^2 + y^2 = x\\), which agrees with this result and not with option (1).\n\n**Answer: (A)**",
    "te": {
     "text": "O మూలబిందువు. P బిందువు \\(lx + my + n = 0\\ (n \\ne 0)\\) సరళరేఖ పై చరిస్తోంది. \\(K \\ne 0\\) అయినప్పుడు \\(OP \\cdot OQ = K^2\\) అయ్యేటట్లుగా \\(\\overline{OP}\\) రేఖా ఖండంపై Q అనే బిందువు ఉంటే, Q యొక్క బిందు పథం",
     "options": [
@@ -1580,7 +1580,7 @@
    "chapter": "Locus and Transformation of Axes",
    "subtopic": "Rotation of Axes",
    "difficulty": "MODERATE",
-   "solution": "Put \\(x = \\frac{\\sqrt{3}X - Y}{2},\\ y = \\frac{X + \\sqrt{3}Y}{2}\\).\n\nCoefficient of \\(X^2\\): \\(\\frac{3}{4} + 2\\sqrt{3} \\cdot \\frac{\\sqrt{3}}{4} - \\frac{1}{4} = 2\\). Coefficient of \\(Y^2\\): \\(\\frac{1}{4} - \\frac{3}{2} - \\frac{3}{4} = -2\\). The XY term cancels (\\(\\tan 60^\\circ = \\frac{2\\sqrt{3}}{1 - (-1)}\\)).\n\n\\(2X^2 - 2Y^2 = 2a^2\\), i.e. \\(x^2 - y^2 = a^2\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Put \\(x = \\frac{\\sqrt{3}X - Y}{2},\\ y = \\frac{X + \\sqrt{3}Y}{2}\\).\n\nCoefficient of \\(X^2\\): \\(\\frac{3}{4} + 2\\sqrt{3} \\cdot \\frac{\\sqrt{3}}{4} - \\frac{1}{4} = 2\\). Coefficient of \\(Y^2\\): \\(\\frac{1}{4} - \\frac{3}{2} - \\frac{3}{4} = -2\\). The XY term cancels (\\(\\tan 60^\\circ = \\frac{2\\sqrt{3}}{1 - (-1)}\\)).\n\n\\(2X^2 - 2Y^2 = 2a^2\\), i.e. \\(x^2 - y^2 = a^2\\).\n\n**Answer: (C)**",
    "te": {
     "text": "అక్షాలను మూలబిందువు పరంగా (గుండా) ధనదిశలో \\(30^\\circ\\) ల కోణంతో భ్రమణం చేస్తే, \\(x^2 + 2\\sqrt{3}xy - y^2 = 2a^2\\) యొక్క రూపాంతర సమీకరణం",
     "options": [
@@ -1618,7 +1618,7 @@
    "chapter": "Straight Lines",
    "subtopic": "Distance of a Point from a Line",
    "difficulty": "EASY",
-   "solution": "Let L be \\(y + 2 = m(x - 4)\\), i.e. \\(mx - y - 4m - 2 = 0\\). Distance from the origin: \\(\\frac{|4m + 2|}{\\sqrt{m^2 + 1}} = 2\\), giving \\(12m^2 + 16m = 0\\).\n\n\\(m = 0\\) is the horizontal line \\(y = -2\\), which is excluded, so \\(m = -\\frac{4}{3}\\): \\(4x + 3y - 10 = 0\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Let L be \\(y + 2 = m(x - 4)\\), i.e. \\(mx - y - 4m - 2 = 0\\). Distance from the origin: \\(\\frac{|4m + 2|}{\\sqrt{m^2 + 1}} = 2\\), giving \\(12m^2 + 16m = 0\\).\n\n\\(m = 0\\) is the horizontal line \\(y = -2\\), which is excluded, so \\(m = -\\frac{4}{3}\\): \\(4x + 3y - 10 = 0\\).\n\n**Answer: (A)**",
    "te": {
     "text": "క్షితిజ సమాంతరంగా లేని L అనే ఒక రేఖ \\((4, -2)\\) బిందువు గుండా పోతోంది మరియు మూలబిందువు నుండి ఈ రేఖ L కు గల దూరం 2 యూనిట్లు అయితే, ఆ సరళరేఖ L యొక్క సమీకరణం",
     "options": [
@@ -1656,7 +1656,7 @@
    "chapter": "Straight Lines",
    "subtopic": "Centres of a Triangle",
    "difficulty": "EASY",
-   "solution": "AB is vertical and AC is horizontal, so the triangle is right-angled at A. The orthocentre is \\(A(3, 1)\\) and the circumcentre is the midpoint of BC, \\(\\left(\\frac{9}{2}, 2\\right)\\).\n\nThe line through them has slope \\(\\frac{2}{3}\\): \\(2x - 3y - 3 = 0\\). So \\(b = -3,\\ c = -3\\) and \\(b + c = -6\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "AB is vertical and AC is horizontal, so the triangle is right-angled at A. The orthocentre is \\(A(3, 1)\\) and the circumcentre is the midpoint of BC, \\(\\left(\\frac{9}{2}, 2\\right)\\).\n\nThe line through them has slope \\(\\frac{2}{3}\\): \\(2x - 3y - 3 = 0\\). So \\(b = -3,\\ c = -3\\) and \\(b + c = -6\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(A(3, 1), B(3, 3), C(6, 1)\\) లను శీర్షాలుగా గలిగిన \\(\\Delta ABC\\) యొక్క లంబకేంద్రం మరియు పరికేంద్రాల గుండా పోయే సరళరేఖ సమీకరణం \\(2x + by + c = 0\\) అయితే, \\(b + c =\\)",
     "options": [
@@ -1694,7 +1694,7 @@
    "chapter": "Pair of Straight Lines",
    "subtopic": "Pair of Lines Through Points",
    "difficulty": "EASY",
-   "solution": "The sides are \\(x = 2, x = 3, y = 1, y = 5\\), so the vertices are \\((2, 1), (3, 1), (3, 5), (2, 5)\\).\n\nDiagonal through \\((2, 1)\\) and \\((3, 5)\\): \\(y - 1 = 4(x - 2)\\), i.e. \\(4x - y - 7 = 0\\).\nDiagonal through \\((3, 1)\\) and \\((2, 5)\\): \\(y - 1 = -4(x - 3)\\), i.e. \\(4x + y = 13\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "The sides are \\(x = 2, x = 3, y = 1, y = 5\\), so the vertices are \\((2, 1), (3, 1), (3, 5), (2, 5)\\).\n\nDiagonal through \\((2, 1)\\) and \\((3, 5)\\): \\(y - 1 = 4(x - 2)\\), i.e. \\(4x - y - 7 = 0\\).\nDiagonal through \\((3, 1)\\) and \\((2, 5)\\): \\(y - 1 = -4(x - 3)\\), i.e. \\(4x + y = 13\\).\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక సమాంతర చతుర్భుజం యొక్క అభిముఖ భుజాల యుగ్మ సమీకరణాలు \\(x^2 - 5x + 6 = 0\\) మరియు \\(y^2 - 6y + 5 = 0\\). దాని వికర్ణముల సమీకరణాలు",
     "options": [
@@ -1732,7 +1732,7 @@
    "chapter": "Straight Lines",
    "subtopic": "Centres of a Triangle",
    "difficulty": "MODERATE",
-   "solution": "The centroid is \\(G = \\left(\\frac{(a+1)^2}{2}, \\frac{(a-1)^2}{2}\\right)\\). With the circumcentre at the origin, the orthocentre is \\(H = 3G = \\left(\\frac{3(a+1)^2}{2}, \\frac{3(a-1)^2}{2}\\right)\\) (Euler line).\n\nH satisfies \\((a - 1)^2x - (a + 1)^2y = \\frac{3}{2}\\left[(a-1)^2(a+1)^2 - (a+1)^2(a-1)^2\\right] = 0\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The centroid is \\(G = \\left(\\frac{(a+1)^2}{2}, \\frac{(a-1)^2}{2}\\right)\\). With the circumcentre at the origin, the orthocentre is \\(H = 3G = \\left(\\frac{3(a+1)^2}{2}, \\frac{3(a-1)^2}{2}\\right)\\) (Euler line).\n\nH satisfies \\((a - 1)^2x - (a + 1)^2y = \\frac{3}{2}\\left[(a-1)^2(a+1)^2 - (a+1)^2(a-1)^2\\right] = 0\\).\n\n**Answer: (D)**",
    "te": {
     "text": "ఒక త్రిభుజము యొక్క పరివృత్త కేంద్రం మూలబిందువు వద్ద ఉంటుంది మరియు దాని కేంద్రభాసం, \\((a^2 + 1, a^2 + 1)\\) మరియు \\((2a, -2a),\\ a \\ne 0\\) బిందువులను కలిపే రేఖాఖండం యొక్క మధ్యబిందువు. అప్పుడు ఏ a కైనా దాని లంబకేంద్రం గుండా పోయే సరళరేఖ",
     "options": [
@@ -1770,7 +1770,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Circle: Chords and Angles",
    "difficulty": "MODERATE",
-   "solution": "An angle of \\(45^\\circ\\) in the major segment means the chord subtends \\(90^\\circ\\) at the centre, so its distance from the centre is \\(1 \\cdot \\cos 45^\\circ = \\frac{1}{\\sqrt{2}}\\).\n\n\\(\\frac{1}{\\sqrt{1 + m^2}} = \\frac{1}{\\sqrt{2}}\\) gives \\(m^2 = 1\\), \\(m = \\pm 1\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "An angle of \\(45^\\circ\\) in the major segment means the chord subtends \\(90^\\circ\\) at the centre, so its distance from the centre is \\(1 \\cdot \\cos 45^\\circ = \\frac{1}{\\sqrt{2}}\\).\n\n\\(\\frac{1}{\\sqrt{1 + m^2}} = \\frac{1}{\\sqrt{2}}\\) gives \\(m^2 = 1\\), \\(m = \\pm 1\\).\n\n**Answer: (D)**",
    "te": {
     "text": "వృత్తము \\(x^2 + y^2 = 1\\) యొక్క జ్యా \\(y = mx + 1\\), ఆ వృత్తం యొక్క దీర్ఘ ఖండం వద్ద \\(45^\\circ\\) కోణాన్ని చేస్తుంటే, m యొక్క విలువ",
     "options": [
@@ -1808,7 +1808,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Circle: Equation of a Circle",
    "difficulty": "EASY",
-   "solution": "In an equilateral triangle the circumcentre is the centroid, which lies \\(\\frac{2}{3}\\) of the way along each median. So the radius is \\(\\frac{2}{3} \\cdot 3a = 2a\\), and the circle is \\(x^2 + y^2 = 4a^2\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "In an equilateral triangle the circumcentre is the centroid, which lies \\(\\frac{2}{3}\\) of the way along each median. So the radius is \\(\\frac{2}{3} \\cdot 3a = 2a\\), and the circle is \\(x^2 + y^2 = 4a^2\\).\n\n**Answer: (A)**",
    "te": {
     "text": "మూల బిందువును కేంద్రంగా కలిగి మరియు మధ్యగత రేఖ పొడవు 3a గా ఉన్న ఒక సమబాహు త్రిభుజం యొక్క శీర్షముల గుండా పోయే వృత్తం యొక్క సమీకరణం",
     "options": [
@@ -1846,7 +1846,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Circle: Tangents and Chords",
    "difficulty": "MODERATE",
-   "solution": "Tangent at \\((2, 1)\\): \\(2x + y - (x + 2) - 1 = 0\\), i.e. \\(x + y - 3 = 0\\).\n\nIts distance from \\((3, -2)\\) is \\(\\frac{|3 - 2 - 3|}{\\sqrt{2}} = \\sqrt{2}\\). Half the chord is 2, so \\(r^2 = 2 + 4 = 6\\) and \\(r = \\sqrt{6}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Tangent at \\((2, 1)\\): \\(2x + y - (x + 2) - 1 = 0\\), i.e. \\(x + y - 3 = 0\\).\n\nIts distance from \\((3, -2)\\) is \\(\\frac{|3 - 2 - 3|}{\\sqrt{2}} = \\sqrt{2}\\). Half the chord is 2, so \\(r^2 = 2 + 4 = 6\\) and \\(r = \\sqrt{6}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\((2, 1)\\) బిందువు వద్ద వృత్తం \\(C_1: x^2 + y^2 - 2x - 1 = 0\\) కి గల స్పర్శరేఖ, \\((3, -2)\\) ను కేంద్రంగా కలిగిన ఒక వృత్తం \\(C_2\\) నుండి 4 యూనిట్ల పొడవు గల ఒక జ్యాను ఛేదన చేస్తోంది. వృత్తం \\(C_2\\) యొక్క వ్యాసార్థం",
     "options": [
@@ -1884,7 +1884,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Circle: Radical Axis",
    "difficulty": "MODERATE",
-   "solution": "Dividing the second circle by 2 and subtracting, the radical axis is \\(\\left(2g - \\frac{3}{2}\\right)x + (2f - 4)y = 0\\), a line \\(px + qy = 0\\) through the origin.\n\nThe third circle has centre \\((-1, -1)\\) and radius 1. Tangency: \\(\\frac{|p + q|}{\\sqrt{p^2 + q^2}} = 1\\), so \\(pq = 0\\).\n\nSo \\(2g - \\frac{3}{2} = 0\\) or \\(2f - 4 = 0\\): \\(g = \\frac{3}{4}\\) or \\(f = 2\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Dividing the second circle by 2 and subtracting, the radical axis is \\(\\left(2g - \\frac{3}{2}\\right)x + (2f - 4)y = 0\\), a line \\(px + qy = 0\\) through the origin.\n\nThe third circle has centre \\((-1, -1)\\) and radius 1. Tangency: \\(\\frac{|p + q|}{\\sqrt{p^2 + q^2}} = 1\\), so \\(pq = 0\\).\n\nSo \\(2g - \\frac{3}{2} = 0\\) or \\(2f - 4 = 0\\): \\(g = \\frac{3}{4}\\) or \\(f = 2\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(x^2 + y^2 + 2gx + 2fy + c = 0\\) మరియు \\(2x^2 + 2y^2 + 3x + 8y + 2c = 0\\) వృత్తముల యొక్క మూలాక్షం, \\(x^2 + y^2 + 2x + 2y + 1 = 0\\) వృత్తాన్ని స్పృశిస్తుంటే, అప్పుడు",
     "options": [
@@ -1922,7 +1922,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Circle: Orthogonal Circles",
    "difficulty": "MODERATE",
-   "solution": "The other circle is \\(x^2 + y^2 - 4 + \\lambda(x + 1) = 0\\), with \\(g = \\frac{\\lambda}{2},\\ f = 0,\\ c = \\lambda - 4\\).\n\nOrthogonal to \\(x^2 + y^2 - 4 = 0\\): \\(2gg' + 2ff' = c + c'\\) gives \\(0 = -4 + \\lambda - 4\\), so \\(\\lambda = 8\\).\n\nThe circle is \\(x^2 + y^2 + 8x + 4 = 0\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "The other circle is \\(x^2 + y^2 - 4 + \\lambda(x + 1) = 0\\), with \\(g = \\frac{\\lambda}{2},\\ f = 0,\\ c = \\lambda - 4\\).\n\nOrthogonal to \\(x^2 + y^2 - 4 = 0\\): \\(2gg' + 2ff' = c + c'\\) gives \\(0 = -4 + \\lambda - 4\\), so \\(\\lambda = 8\\).\n\nThe circle is \\(x^2 + y^2 + 8x + 4 = 0\\).\n\n**Answer: (A)**",
    "te": {
     "text": "రెండు లంబ వృత్తముల యొక్క మూలాక్షం \\(x + 1 = 0\\). వాటిలో ఒక వృత్తం \\(x^2 + y^2 = 4\\) అయితే, మరో వృత్తం",
     "options": [
@@ -1960,7 +1960,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Parabola: Focal Chords",
    "difficulty": "MODERATE",
-   "solution": "The focus is \\(\\left(\\frac{3}{2}, 0\\right)\\). The chord is \\(y = m\\left(x - \\frac{3}{2}\\right)\\).\n\nDistance from the vertex: \\(\\frac{3|m|/2}{\\sqrt{1 + m^2}} = \\frac{\\sqrt{5}}{2}\\), so \\(9m^2 = 5 + 5m^2\\), \\(m^2 = \\frac{5}{4}\\) and \\(m = \\pm\\frac{\\sqrt{5}}{2}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The focus is \\(\\left(\\frac{3}{2}, 0\\right)\\). The chord is \\(y = m\\left(x - \\frac{3}{2}\\right)\\).\n\nDistance from the vertex: \\(\\frac{3|m|/2}{\\sqrt{1 + m^2}} = \\frac{\\sqrt{5}}{2}\\), so \\(9m^2 = 5 + 5m^2\\), \\(m^2 = \\frac{5}{4}\\) and \\(m = \\pm\\frac{\\sqrt{5}}{2}\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(y^2 = 6x\\) పరావలయం యొక్క నాభి గుండా పోయే ఒక జ్యా, ఆ పరావలయ శీర్షం నుండి \\(\\frac{\\sqrt{5}}{2}\\) లంబదూరంలో ఉంటే, ఆ జ్యా యొక్క వాలు కాగలిగినది",
     "options": [
@@ -1998,7 +1998,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Parabola: Tangents",
    "difficulty": "MODERATE",
-   "solution": "A tangent is \\(y = mx + \\frac{2}{m}\\), so \\(OP = \\frac{2}{|m|\\sqrt{1 + m^2}}\\).\n\nThe perpendicular through O is \\(y = -\\frac{x}{m}\\). It meets \\(y^2 = 8x\\) again at \\(Q = (8m^2, -8m)\\), so \\(OQ = 8|m|\\sqrt{1 + m^2}\\).\n\n\\(OP \\cdot OQ = 16\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "A tangent is \\(y = mx + \\frac{2}{m}\\), so \\(OP = \\frac{2}{|m|\\sqrt{1 + m^2}}\\).\n\nThe perpendicular through O is \\(y = -\\frac{x}{m}\\). It meets \\(y^2 = 8x\\) again at \\(Q = (8m^2, -8m)\\), so \\(OQ = 8|m|\\sqrt{1 + m^2}\\).\n\n\\(OP \\cdot OQ = 16\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(y^2 = 8x\\) పరావలయం యొక్క శీర్షం 'O' నుండి గీసిన ఒక లంబరేఖ, ఆ పరావలయానికి గీసిన క్షితిజ లంబంగా లేని ఏదైనా స్పర్శ రేఖను P వద్ద మరియు పరావలయాన్ని Q వద్ద ఖండిస్తోంది. అప్పుడు, \\(OP \\cdot OQ =\\)",
     "options": [
@@ -2036,7 +2036,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Ellipse: Tangents",
    "difficulty": "MODERATE",
-   "solution": "The chord has slope \\(-\\frac{1}{2}\\). At \\((2\\cos\\theta, \\sin\\theta)\\) the tangent has slope \\(-\\frac{\\cos\\theta}{2\\sin\\theta}\\), which equals \\(-\\frac{1}{2}\\) when \\(\\cot\\theta = 1\\).\n\nSo \\(P_1 = \\left(\\sqrt{2}, \\frac{1}{\\sqrt{2}}\\right)\\) and \\(P_2 = \\left(-\\sqrt{2}, -\\frac{1}{\\sqrt{2}}\\right)\\), and \\(P_1P_2 = 2\\sqrt{2 + \\frac{1}{2}} = \\sqrt{10}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The chord has slope \\(-\\frac{1}{2}\\). At \\((2\\cos\\theta, \\sin\\theta)\\) the tangent has slope \\(-\\frac{\\cos\\theta}{2\\sin\\theta}\\), which equals \\(-\\frac{1}{2}\\) when \\(\\cot\\theta = 1\\).\n\nSo \\(P_1 = \\left(\\sqrt{2}, \\frac{1}{\\sqrt{2}}\\right)\\) and \\(P_2 = \\left(-\\sqrt{2}, -\\frac{1}{\\sqrt{2}}\\right)\\), and \\(P_1P_2 = 2\\sqrt{2 + \\frac{1}{2}} = \\sqrt{10}\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(\\frac{x^2}{4} + y^2 = 1\\) దీర్ఘవృత్తము పైగల రెండు బిందువులు \\(P_1\\) మరియు \\(P_2\\) ల వద్ద గీసిన స్పర్శరేఖలు, \\((0, 1)\\) మరియు \\((2, 0)\\) బిందువులను కలిపే జ్యాకు సమాంతరంగా ఉంటే, అప్పుడు \\(P_1\\) మరియు \\(P_2\\) ల మధ్యగల దూరం",
     "options": [
@@ -2074,7 +2074,7 @@
    "chapter": "Conic Sections",
    "subtopic": "Hyperbola: Eccentricity and Foci",
    "difficulty": "HARD",
-   "solution": "The hyperbola \\(\\frac{x^2}{1/2} - \\frac{y^2}{1/2} = 1\\) is rectangular, so \\(e = \\sqrt{2}\\) and its foci are \\((\\pm 1, 0)\\). The ellipse has \\(e = \\frac{1}{\\sqrt{2}}\\).\n\nA conic cutting the hyperbola at right angles is confocal with it, so the ellipse has foci \\((\\pm 1, 0)\\): \\(ae = 1\\) gives \\(a = \\sqrt{2}\\) and \\(b^2 = a^2(1 - e^2) = 1\\). The ellipse is \\(\\frac{x^2}{2} + y^2 = 1\\), i.e. \\(x^2 + 2y^2 = 2\\).\n\nCheck: the curves meet where \\(x^2 = 1, y^2 = \\frac{1}{2}\\). The slopes there are \\(-\\frac{x}{2y}\\) and \\(\\frac{x}{y}\\), with product \\(-\\frac{x^2}{2y^2} = -1\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The hyperbola \\(\\frac{x^2}{1/2} - \\frac{y^2}{1/2} = 1\\) is rectangular, so \\(e = \\sqrt{2}\\) and its foci are \\((\\pm 1, 0)\\). The ellipse has \\(e = \\frac{1}{\\sqrt{2}}\\).\n\nA conic cutting the hyperbola at right angles is confocal with it, so the ellipse has foci \\((\\pm 1, 0)\\): \\(ae = 1\\) gives \\(a = \\sqrt{2}\\) and \\(b^2 = a^2(1 - e^2) = 1\\). The ellipse is \\(\\frac{x^2}{2} + y^2 = 1\\), i.e. \\(x^2 + 2y^2 = 2\\).\n\nCheck: the curves meet where \\(x^2 = 1, y^2 = \\frac{1}{2}\\). The slopes there are \\(-\\frac{x}{2y}\\) and \\(\\frac{x}{y}\\), with product \\(-\\frac{x^2}{2y^2} = -1\\).\n\n**Answer: (D)**",
    "te": {
     "text": "అతిపరావలయం \\(2x^2 - 2y^2 = 1\\) ను ఒక దీర్ఘవృత్తం లంబచ్ఛేదనం చేస్తోంది. ఆ దీర్ఘవృత్తం యొక్క ఉత్కేంద్రత అతి పరావలయం యొక్క ఉత్కేంద్రతకు వ్యుత్క్రమం. ఆ దీర్ఘవృత్తం యొక్క అక్షాలు నిరూపక అక్షాల వెంబడి ఉంటే, ఆ దీర్ఘవృత్తం యొక్క సమీకరణం",
     "options": [
@@ -2112,7 +2112,7 @@
    "chapter": "Three Dimensional Geometry",
    "subtopic": "Distance and Area in Space",
    "difficulty": "MODERATE",
-   "solution": "\\(\\overline{AB} = (1, 2, 3)\\), \\(\\overline{AC} = (1, 4, 6)\\), \\(\\overline{BC} = (0, 2, 3)\\) with \\(BC = \\sqrt{13}\\).\n\n\\(\\overline{AB} \\times \\overline{AC} = (0, -3, 2)\\), of magnitude \\(\\sqrt{13}\\), which is twice the area.\n\nAltitude from A \\(= \\frac{2\\Delta}{BC} = \\frac{\\sqrt{13}}{\\sqrt{13}} = 1\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(\\overline{AB} = (1, 2, 3)\\), \\(\\overline{AC} = (1, 4, 6)\\), \\(\\overline{BC} = (0, 2, 3)\\) with \\(BC = \\sqrt{13}\\).\n\n\\(\\overline{AB} \\times \\overline{AC} = (0, -3, 2)\\), of magnitude \\(\\sqrt{13}\\), which is twice the area.\n\nAltitude from A \\(= \\frac{2\\Delta}{BC} = \\frac{\\sqrt{13}}{\\sqrt{13}} = 1\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(A(1, 1, 1), B(2, 3, 4)\\) మరియు \\(C(2, 5, 7)\\) లు \\(\\Delta ABC\\) యొక్క శీర్షములైతే, శీర్షం A నుండి గీసిన ఉన్నతి యొక్క పొడవు",
     "options": [
@@ -2150,7 +2150,7 @@
    "chapter": "Three Dimensional Geometry",
    "subtopic": "Direction Ratios and Angle Between Lines",
    "difficulty": "MODERATE",
-   "solution": "\\(\\cos 45^\\circ = \\frac{2K - 3 + 10}{3\\sqrt{K^2 + 34}}\\), so \\(2(2K + 7)^2 = 9(K^2 + 34)\\).\n\nThis simplifies to \\(K^2 - 56K + 208 = 0\\), i.e. \\((K - 4)(K - 52) = 0\\). Of the options, \\(K = 4\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(\\cos 45^\\circ = \\frac{2K - 3 + 10}{3\\sqrt{K^2 + 34}}\\), so \\(2(2K + 7)^2 = 9(K^2 + 34)\\).\n\nThis simplifies to \\(K^2 - 56K + 208 = 0\\), i.e. \\((K - 4)(K - 52) = 0\\). Of the options, \\(K = 4\\).\n\n**Answer: (B)**",
    "te": {
     "text": "రెండు రేఖల దిక్ సంఖ్యలు \\((K, 3, 5), (2, -1, 2)\\) మరియు వాటి మధ్య గల కోణం \\(45^\\circ\\) అయితే, K యొక్క ఒక విలువ",
     "options": [
@@ -2188,7 +2188,7 @@
    "chapter": "Three Dimensional Geometry",
    "subtopic": "Angle Between a Line and a Plane",
    "difficulty": "MODERATE",
-   "solution": "\\(\\sin\\theta = \\frac{|1 \\cdot 2 + 2 \\cdot (-1) + 2\\sqrt{\\lambda}|}{3\\sqrt{5 + \\lambda}} = \\frac{2\\sqrt{\\lambda}}{3\\sqrt{5 + \\lambda}} = \\frac{1}{3}\\).\n\nSo \\(4\\lambda = 5 + \\lambda\\) and \\(\\lambda = \\frac{5}{3}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(\\sin\\theta = \\frac{|1 \\cdot 2 + 2 \\cdot (-1) + 2\\sqrt{\\lambda}|}{3\\sqrt{5 + \\lambda}} = \\frac{2\\sqrt{\\lambda}}{3\\sqrt{5 + \\lambda}} = \\frac{1}{3}\\).\n\nSo \\(4\\lambda = 5 + \\lambda\\) and \\(\\lambda = \\frac{5}{3}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "రేఖ \\(\\frac{x+1}{1} = \\frac{y-1}{2} = \\frac{z-2}{2}\\) మరియు తలం \\(2x - y + \\sqrt{\\lambda}z + 4 = 0\\) మధ్య గల కోణం \\(\\theta\\), \\(\\sin\\theta = \\frac{1}{3}\\) అయ్యేటట్లుగా ఉంటే, \\(\\lambda\\) యొక్క విలువ",
     "options": [
@@ -2226,7 +2226,7 @@
    "chapter": "Limits and Continuity",
    "subtopic": "Standard Limits",
    "difficulty": "EASY",
-   "solution": "Since \\(\\log e = 1\\), this is \\(\\lim_{x \\to e} \\frac{\\log x - \\log e}{x - e}\\), the derivative of \\(\\log x\\) at \\(x = e\\), which is \\(\\frac{1}{e}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Since \\(\\log e = 1\\), this is \\(\\lim_{x \\to e} \\frac{\\log x - \\log e}{x - e}\\), the derivative of \\(\\log x\\) at \\(x = e\\), which is \\(\\frac{1}{e}\\).\n\n**Answer: (C)**",
    "teMissing": true
   },
   {
@@ -2256,7 +2256,7 @@
    "chapter": "Limits and Continuity",
    "subtopic": "Trigonometric Limits",
    "difficulty": "MODERATE",
-   "solution": "\\(\\tan^3 x - 3\\tan x = -\\tan 3x\\,(1 - 3\\tan^2 x)\\).\n\nPut \\(x = \\frac{\\pi}{3} + h\\): \\(\\tan 3x = \\tan 3h \\approx 3h\\), \\(1 - 3\\tan^2 x \\to 1 - 9 = -8\\), and \\(\\cos\\left(\\frac{\\pi}{2} + h\\right) = -\\sin h \\approx -h\\).\n\nLimit \\(= \\frac{-3h \\cdot (-8)}{-h} = -24\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\tan^3 x - 3\\tan x = -\\tan 3x\\,(1 - 3\\tan^2 x)\\).\n\nPut \\(x = \\frac{\\pi}{3} + h\\): \\(\\tan 3x = \\tan 3h \\approx 3h\\), \\(1 - 3\\tan^2 x \\to 1 - 9 = -8\\), and \\(\\cos\\left(\\frac{\\pi}{2} + h\\right) = -\\sin h \\approx -h\\).\n\nLimit \\(= \\frac{-3h \\cdot (-8)}{-h} = -24\\).\n\n**Answer: (C)**",
    "teMissing": true
   },
   {
@@ -2286,7 +2286,7 @@
    "chapter": "Limits and Continuity",
    "subtopic": "Continuity at a Point",
    "difficulty": "MODERATE",
-   "solution": "Put \\(x = \\pi + h\\): \\(\\cos x = -\\cos h\\), so \\(\\sqrt{2 + \\cos x} - 1 = \\frac{1 - \\cos h}{\\sqrt{2 - \\cos h} + 1}\\).\n\nLimit \\(= \\lim_{h \\to 0} \\frac{1 - \\cos h}{h^2} \\cdot \\frac{1}{\\sqrt{2 - \\cos h} + 1} = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}\\).\n\nSo \\(k = \\frac{1}{4}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Put \\(x = \\pi + h\\): \\(\\cos x = -\\cos h\\), so \\(\\sqrt{2 + \\cos x} - 1 = \\frac{1 - \\cos h}{\\sqrt{2 - \\cos h} + 1}\\).\n\nLimit \\(= \\lim_{h \\to 0} \\frac{1 - \\cos h}{h^2} \\cdot \\frac{1}{\\sqrt{2 - \\cos h} + 1} = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}\\).\n\nSo \\(k = \\frac{1}{4}\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(x = \\pi\\) వద్ద \\(f(x) = \\begin{cases} \\frac{\\sqrt{2 + \\cos x} - 1}{(\\pi - x)^2}, & x \\ne \\pi \\\\ k, & x = \\pi \\end{cases}\\) అవిచ్ఛిన్నం అయితే, అప్పుడు \\(k =\\)",
     "options": [
@@ -2324,7 +2324,7 @@
    "chapter": "Differentiation",
    "subtopic": "Differentiability",
    "difficulty": "EASY",
-   "solution": "f is continuous everywhere. Its graph has corners where \\(|x|\\) has one, at \\(x = 0\\) (there \\(f = 2 - |x|\\)), and where \\(2 - |x| = 0\\), at \\(x = \\pm 2\\).\n\nSo the set is \\(\\{-2, 0, 2\\}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "f is continuous everywhere. Its graph has corners where \\(|x|\\) has one, at \\(x = 0\\) (there \\(f = 2 - |x|\\)), and where \\(2 - |x| = 0\\), at \\(x = \\pm 2\\).\n\nSo the set is \\(\\{-2, 0, 2\\}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(f(x) = |2 - |x||\\) అవిచ్ఛిన్నంగా ఉంటూ, అవకలనీయం కాకుండా ఏ బిందువుల వద్ద ఉంటుందో ఆ బిందువులన్నింటి సమితి",
     "options": [
@@ -2362,7 +2362,7 @@
    "chapter": "Differentiation",
    "subtopic": "Derivatives of Composite Functions",
    "difficulty": "MODERATE",
-   "solution": "\\(f^2 = 4^x\\log(3x - 2)\\), so \\(2ff' = 4^x\\log 4\\,\\log(3x - 2) + \\frac{3 \\cdot 4^x}{3x - 2}\\).\n\nAt \\(x = 2\\): \\(f = 4\\sqrt{\\log 4}\\) and \\(8\\sqrt{\\log 4}\\,f'(2) = 16(\\log 4)^2 + 12\\).\n\n\\(f'(2) = \\frac{4(\\log 4)^2 + 3}{2\\sqrt{\\log 4}} = \\frac{8\\log 2\\log 4 + 3}{2\\sqrt{\\log 4}}\\), since \\(\\log 4 = 2\\log 2\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(f^2 = 4^x\\log(3x - 2)\\), so \\(2ff' = 4^x\\log 4\\,\\log(3x - 2) + \\frac{3 \\cdot 4^x}{3x - 2}\\).\n\nAt \\(x = 2\\): \\(f = 4\\sqrt{\\log 4}\\) and \\(8\\sqrt{\\log 4}\\,f'(2) = 16(\\log 4)^2 + 12\\).\n\n\\(f'(2) = \\frac{4(\\log 4)^2 + 3}{2\\sqrt{\\log 4}} = \\frac{8\\log 2\\log 4 + 3}{2\\sqrt{\\log 4}}\\), since \\(\\log 4 = 2\\log 2\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(f(x) = \\sqrt{2^{2x}\\log(3x - 2)}\\) అయితే, \\(f'(2) =\\)",
     "options": [
@@ -2400,7 +2400,7 @@
    "chapter": "Differentiation",
    "subtopic": "Derivatives of Inverse Trigonometric Functions",
    "difficulty": "MODERATE",
-   "solution": "\\(y = \\cos^{-1}\\frac{2x}{1 + x^2}\\). Put \\(x = \\tan\\theta\\) with \\(\\theta \\in \\left(\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right)\\): \\(\\frac{2x}{1 + x^2} = \\sin 2\\theta = \\cos\\left(2\\theta - \\frac{\\pi}{2}\\right)\\), and \\(2\\theta - \\frac{\\pi}{2} \\in \\left(0, \\frac{\\pi}{2}\\right)\\).\n\nSo \\(y = 2\\theta - \\frac{\\pi}{2} = 2\\tan^{-1}x - \\frac{\\pi}{2}\\) and \\(\\frac{dy}{dx} = \\frac{2}{1 + x^2}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(y = \\cos^{-1}\\frac{2x}{1 + x^2}\\). Put \\(x = \\tan\\theta\\) with \\(\\theta \\in \\left(\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right)\\): \\(\\frac{2x}{1 + x^2} = \\sin 2\\theta = \\cos\\left(2\\theta - \\frac{\\pi}{2}\\right)\\), and \\(2\\theta - \\frac{\\pi}{2} \\in \\left(0, \\frac{\\pi}{2}\\right)\\).\n\nSo \\(y = 2\\theta - \\frac{\\pi}{2} = 2\\tan^{-1}x - \\frac{\\pi}{2}\\) and \\(\\frac{dy}{dx} = \\frac{2}{1 + x^2}\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(y = \\sec^{-1}\\left(\\frac{1 + x^2}{2x}\\right)\\) మరియు \\(x > 1\\) అయితే, \\(\\frac{dy}{dx} =\\)",
     "options": [
@@ -2438,7 +2438,7 @@
    "chapter": "Application of Derivatives",
    "subtopic": "Monotonicity",
    "difficulty": "MODERATE",
-   "solution": "\\(f'(x) = 6x^2 - 6x + 6 = 6(x^2 - x + 1) > 0\\) for all x, so f is increasing and has exactly one real root.\n\n\\(f(-1) = -2 - 3 - 6 + 2 = -9 < 0\\) and \\(f(0) = 2 > 0\\), so that root lies in \\((-1, 0)\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(f'(x) = 6x^2 - 6x + 6 = 6(x^2 - x + 1) > 0\\) for all x, so f is increasing and has exactly one real root.\n\n\\(f(-1) = -2 - 3 - 6 + 2 = -9 < 0\\) and \\(f(0) = 2 > 0\\), so that root lies in \\((-1, 0)\\).\n\n**Answer: (B)**",
    "te": {
     "text": "\\(2x^3 - 3x^2 + 6x + 2 = 0\\) ఘనసమీకరణం",
     "options": [
@@ -2476,7 +2476,7 @@
    "chapter": "Application of Derivatives",
    "subtopic": "Rate of Change",
    "difficulty": "MODERATE",
-   "solution": "The semi-vertical angle is \\(30^\\circ\\), so the slant height is \\(l = 2r\\) and the height is \\(h = \\sqrt{3}r\\).\n\n\\(S = \\pi rl + \\pi r^2 = 3\\pi r^2\\), so \\(\\frac{dS}{dt} = 6\\pi r\\frac{dr}{dt} = 2\\sqrt{3}\\).\n\n\\(V = \\frac{1}{3}\\pi r^2h = \\frac{\\sqrt{3}}{3}\\pi r^3\\), so \\(\\frac{dV}{dt} = \\sqrt{3}\\pi r^2\\frac{dr}{dt} = \\sqrt{3}\\pi r^2 \\cdot \\frac{2\\sqrt{3}}{6\\pi r} = r = 5\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "The semi-vertical angle is \\(30^\\circ\\), so the slant height is \\(l = 2r\\) and the height is \\(h = \\sqrt{3}r\\).\n\n\\(S = \\pi rl + \\pi r^2 = 3\\pi r^2\\), so \\(\\frac{dS}{dt} = 6\\pi r\\frac{dr}{dt} = 2\\sqrt{3}\\).\n\n\\(V = \\frac{1}{3}\\pi r^2h = \\frac{\\sqrt{3}}{3}\\pi r^3\\), so \\(\\frac{dV}{dt} = \\sqrt{3}\\pi r^2\\frac{dr}{dt} = \\sqrt{3}\\pi r^2 \\cdot \\frac{2\\sqrt{3}}{6\\pi r} = r = 5\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఒక శంకువు యొక్క శీర్షకోణం \\(60^\\circ\\) మరియు దాని సంపూర్ణ ఉపరితల వైశాల్యంలో మార్పురేటు \\(2\\sqrt{3}\\) సెం.మీ²/సెకను అయితే, దాని వ్యాసార్థం 5 సెం.మీ గా ఉన్నప్పుడు దాని ఘనపరిమాణం లోని మార్పురేటు (ఘన సెం.మీ/సెకనులలో)",
     "options": [
@@ -2514,7 +2514,7 @@
    "chapter": "Application of Derivatives",
    "subtopic": "Errors and Approximations",
    "difficulty": "EASY",
-   "solution": "\\(4\\pi r^2 = 49\\pi\\) gives \\(r = 3.5\\).\n\n\\(dS = 8\\pi r\\,dr\\) and \\(dV = 4\\pi r^2\\,dr = \\frac{r}{2}\\,dS = 1.75 \\times 0.016 = 0.028\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(4\\pi r^2 = 49\\pi\\) gives \\(r = 3.5\\).\n\n\\(dS = 8\\pi r\\,dr\\) and \\(dV = 4\\pi r^2\\,dr = \\frac{r}{2}\\,dS = 1.75 \\times 0.016 = 0.028\\).\n\n**Answer: (D)**",
    "te": {
     "text": "ఒక గోళం యొక్క ఉపరితల వైశాల్యం \\(49\\pi\\) చ.సెం.మీ. దీనిని 0.016 చ.సెం.మీ పెంచినప్పుడు, దాని యొక్క ఘనపరిమాణంలో వచ్చే ఉజ్జాయింపు పెరుగుదల (ఘ.సెం.మీ.లలో)",
     "options": [
@@ -2552,7 +2552,7 @@
    "chapter": "Application of Derivatives",
    "subtopic": "Tangents and Normals",
    "difficulty": "EASY",
-   "solution": "At \\(y = 2\\), \\(16x^3 = 16\\), so the point is \\((1, 2)\\).\n\n\\(4y^3y' = 48x^2\\) gives \\(y' = \\frac{12}{8} = \\frac{3}{2}\\), so the normal has slope \\(-\\frac{2}{3}\\): \\(2x + 3y = 8\\).\n\n\\(OA = 4\\) and \\(OB = \\frac{8}{3}\\), so \\(OA + 3\\,OB = 4 + 8 = 12\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "At \\(y = 2\\), \\(16x^3 = 16\\), so the point is \\((1, 2)\\).\n\n\\(4y^3y' = 48x^2\\) gives \\(y' = \\frac{12}{8} = \\frac{3}{2}\\), so the normal has slope \\(-\\frac{2}{3}\\): \\(2x + 3y = 8\\).\n\n\\(OA = 4\\) and \\(OB = \\frac{8}{3}\\), so \\(OA + 3\\,OB = 4 + 8 = 12\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(y^4 = 16x^3\\) వక్రము మరియు \\(y = 2\\) సరళరేఖల ఖండన బిందువు వద్ద ఈ వక్రానికి గీచిన అభిలంబ రేఖ, X మరియు Y అక్షాలను వరుసగా A మరియు B ల వద్ద ఖండిస్తే, అప్పుడు \\(OA + 3\\,OB =\\)",
     "options": [
@@ -2590,7 +2590,7 @@
    "chapter": "Indefinite Integration",
    "subtopic": "Integration by Substitution",
    "difficulty": "MODERATE",
-   "solution": "Write the integrand as \\(\\frac{x^{-6}}{(1 + x^{-5})^{6/5}}\\) and put \\(t = 1 + x^{-5}\\), \\(dt = -5x^{-6}dx\\):\n\\(-\\frac{1}{5}\\int t^{-6/5}dt = t^{-1/5} + c = \\left(\\frac{x^5}{x^5 + 1}\\right)^{1/5} + c = \\frac{x}{\\sqrt[5]{x^5 + 1}} + c\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Write the integrand as \\(\\frac{x^{-6}}{(1 + x^{-5})^{6/5}}\\) and put \\(t = 1 + x^{-5}\\), \\(dt = -5x^{-6}dx\\):\n\\(-\\frac{1}{5}\\int t^{-6/5}dt = t^{-1/5} + c = \\left(\\frac{x^5}{x^5 + 1}\\right)^{1/5} + c = \\frac{x}{\\sqrt[5]{x^5 + 1}} + c\\).\n\n**Answer: (C)**",
    "teMissing": true
   },
   {
@@ -2620,7 +2620,7 @@
    "chapter": "Indefinite Integration",
    "subtopic": "Integration by Substitution",
    "difficulty": "MODERATE",
-   "solution": "Divide numerator and denominator by \\(\\cos^6 x\\): \\(\\int \\frac{\\tan^2 x\\sec^2 x}{1 + \\tan^6 x}dx\\).\n\nPut \\(t = \\tan^3 x\\), \\(dt = 3\\tan^2 x\\sec^2 x\\,dx\\): \\(\\frac{1}{3}\\int \\frac{dt}{1 + t^2} = \\frac{1}{3}\\tan^{-1}(\\tan^3 x) + c\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Divide numerator and denominator by \\(\\cos^6 x\\): \\(\\int \\frac{\\tan^2 x\\sec^2 x}{1 + \\tan^6 x}dx\\).\n\nPut \\(t = \\tan^3 x\\), \\(dt = 3\\tan^2 x\\sec^2 x\\,dx\\): \\(\\frac{1}{3}\\int \\frac{dt}{1 + t^2} = \\frac{1}{3}\\tan^{-1}(\\tan^3 x) + c\\).\n\n**Answer: (C)**",
    "teMissing": true
   },
   {
@@ -2650,7 +2650,7 @@
    "chapter": "Indefinite Integration",
    "subtopic": "Integration by Substitution",
    "difficulty": "MODERATE",
-   "solution": "Put \\(u = x - 5\\): \\(\\int (u + 10)u^{1/2}du = \\frac{2}{5}u^{5/2} + \\frac{20}{3}u^{3/2} = \\frac{2u^{3/2}}{15}(3u + 50)\\).\n\nIn terms of x this is \\(\\frac{2\\sqrt{x - 5}}{15}(x - 5)(3x + 35)\\), so \\(f(x) = (x - 5)(3x + 35)\\) and \\(f(6) = 1 \\times 53 = 53\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Put \\(u = x - 5\\): \\(\\int (u + 10)u^{1/2}du = \\frac{2}{5}u^{5/2} + \\frac{20}{3}u^{3/2} = \\frac{2u^{3/2}}{15}(3u + 50)\\).\n\nIn terms of x this is \\(\\frac{2\\sqrt{x - 5}}{15}(x - 5)(3x + 35)\\), so \\(f(x) = (x - 5)(3x + 35)\\) and \\(f(6) = 1 \\times 53 = 53\\).\n\n**Answer: (D)**",
    "te": {
     "text": "\\(\\int (x + 5)\\sqrt{x - 5}\\,dx = \\frac{2\\sqrt{x - 5}}{15}f(x) + c\\) అయితే, \\(f(6) =\\)",
     "options": [
@@ -2688,7 +2688,7 @@
    "chapter": "Indefinite Integration",
    "subtopic": "Integration by Partial Fractions",
    "difficulty": "EASY",
-   "solution": "\\(\\frac{x}{(x - 1)(x - 4)} = \\frac{-1/3}{x - 1} + \\frac{4/3}{x - 4}\\).\n\n\\(\\int = -\\frac{1}{3}\\log|x - 1| + \\frac{4}{3}\\log|x - 4| + c = \\frac{1}{3}\\log\\frac{(x - 4)^4}{|x - 1|} + c\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(\\frac{x}{(x - 1)(x - 4)} = \\frac{-1/3}{x - 1} + \\frac{4/3}{x - 4}\\).\n\n\\(\\int = -\\frac{1}{3}\\log|x - 1| + \\frac{4}{3}\\log|x - 4| + c = \\frac{1}{3}\\log\\frac{(x - 4)^4}{|x - 1|} + c\\).\n\n**Answer: (A)**",
    "teMissing": true
   },
   {
@@ -2718,7 +2718,7 @@
    "chapter": "Indefinite Integration",
    "subtopic": "Integration by Substitution",
    "difficulty": "MODERATE",
-   "solution": "\\(e^{2x} - 1 = (2e^{2x} + e^x) - (e^{2x} + e^x + 1)\\), so the integrand is \\(\\frac{2e^{2x} + e^x}{e^{2x} + e^x + 1} - 1\\).\n\nThe first part is the derivative of the denominator over the denominator, so the integral is \\(\\log(e^{2x} + e^x + 1) - x + c\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(e^{2x} - 1 = (2e^{2x} + e^x) - (e^{2x} + e^x + 1)\\), so the integrand is \\(\\frac{2e^{2x} + e^x}{e^{2x} + e^x + 1} - 1\\).\n\nThe first part is the derivative of the denominator over the denominator, so the integral is \\(\\log(e^{2x} + e^x + 1) - x + c\\).\n\n**Answer: (B)**",
    "teMissing": true
   },
   {
@@ -2748,7 +2748,7 @@
    "chapter": "Definite Integration",
    "subtopic": "Definite Integral as the Limit of a Sum",
    "difficulty": "MODERATE",
-   "solution": "\\(\\sum_{r=n}^{2n}\\frac{1}{n}\\left(1 + \\left(\\frac{r}{n}\\right)^3\\right) \\to \\int_1^2(1 + x^3)dx = 1 + \\frac{16 - 1}{4} = \\frac{19}{4}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(\\sum_{r=n}^{2n}\\frac{1}{n}\\left(1 + \\left(\\frac{r}{n}\\right)^3\\right) \\to \\int_1^2(1 + x^3)dx = 1 + \\frac{16 - 1}{4} = \\frac{19}{4}\\).\n\n**Answer: (A)**",
    "teMissing": true
   },
   {
@@ -2778,7 +2778,7 @@
    "chapter": "Definite Integration",
    "subtopic": "Properties of Definite Integrals",
    "difficulty": "MODERATE",
-   "solution": "\\(\\frac{\\cos^2 2x}{1 + \\sin 2x} = \\frac{1 - \\sin^2 2x}{1 + \\sin 2x} = 1 - \\sin 2x\\).\n\nThe interval has length \\(\\frac{4050\\pi}{2} = 2025\\pi\\), a whole number of periods of \\(\\sin 2x\\), so \\(\\int \\sin 2x\\,dx = 0\\) over it.\n\nThe integral is \\(2025\\pi\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(\\frac{\\cos^2 2x}{1 + \\sin 2x} = \\frac{1 - \\sin^2 2x}{1 + \\sin 2x} = 1 - \\sin 2x\\).\n\nThe interval has length \\(\\frac{4050\\pi}{2} = 2025\\pi\\), a whole number of periods of \\(\\sin 2x\\), so \\(\\int \\sin 2x\\,dx = 0\\) over it.\n\nThe integral is \\(2025\\pi\\).\n\n**Answer: (D)**",
    "teMissing": true
   },
   {
@@ -2808,7 +2808,7 @@
    "chapter": "Definite Integration",
    "subtopic": "Properties of Definite Integrals",
    "difficulty": "MODERATE",
-   "solution": "\\((1 + \\cos x)^3(1 - \\cos x)^4 = \\sin^6 x\\,(1 - \\cos x)\\).\n\n\\(\\int \\sin^6 x\\cos x\\,dx = \\frac{\\sin^7 x}{7}\\), which is 0 between \\(-2\\pi\\) and \\(2\\pi\\).\n\n\\(\\int_{-2\\pi}^{2\\pi}\\sin^6 x\\,dx = 8\\int_0^{\\pi/2}\\sin^6 x\\,dx = 8 \\cdot \\frac{5 \\cdot 3 \\cdot 1}{6 \\cdot 4 \\cdot 2} \\cdot \\frac{\\pi}{2} = \\frac{5\\pi}{4}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\((1 + \\cos x)^3(1 - \\cos x)^4 = \\sin^6 x\\,(1 - \\cos x)\\).\n\n\\(\\int \\sin^6 x\\cos x\\,dx = \\frac{\\sin^7 x}{7}\\), which is 0 between \\(-2\\pi\\) and \\(2\\pi\\).\n\n\\(\\int_{-2\\pi}^{2\\pi}\\sin^6 x\\,dx = 8\\int_0^{\\pi/2}\\sin^6 x\\,dx = 8 \\cdot \\frac{5 \\cdot 3 \\cdot 1}{6 \\cdot 4 \\cdot 2} \\cdot \\frac{\\pi}{2} = \\frac{5\\pi}{4}\\).\n\n**Answer: (D)**",
    "teMissing": true
   },
   {
@@ -2838,7 +2838,7 @@
    "chapter": "Application of Integrals",
    "subtopic": "Area Under a Curve",
    "difficulty": "MODERATE",
-   "solution": "The curve is below the X-axis on \\([-2, 2]\\) and above it on \\([2, 3]\\).\n\n\\(\\int_{-2}^{2}(4 - x^2)dx = \\frac{32}{3}\\) and \\(\\int_2^3(x^2 - 4)dx = (9 - 12) - \\left(\\frac{8}{3} - 8\\right) = \\frac{7}{3}\\).\n\nArea \\(= \\frac{32}{3} + \\frac{7}{3} = 13\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "The curve is below the X-axis on \\([-2, 2]\\) and above it on \\([2, 3]\\).\n\n\\(\\int_{-2}^{2}(4 - x^2)dx = \\frac{32}{3}\\) and \\(\\int_2^3(x^2 - 4)dx = (9 - 12) - \\left(\\frac{8}{3} - 8\\right) = \\frac{7}{3}\\).\n\nArea \\(= \\frac{32}{3} + \\frac{7}{3} = 13\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(y = x^2 - 4\\) వక్రము, X-అక్షము మరియు \\(x = -2,\\ x = 3\\) రేఖలచే పరిబద్ధమైన ప్రాంతం వైశాల్యం (చ.యూ. లలో)",
     "options": [
@@ -2876,7 +2876,7 @@
    "chapter": "Differential Equations",
    "subtopic": "Formation of Differential Equations",
    "difficulty": "MODERATE",
-   "solution": "\\(y = \\frac{1 - ax^2}{2hx} = \\frac{A}{x} + Bx\\) with \\(A = \\frac{1}{2h},\\ B = -\\frac{a}{2h}\\).\n\nThen \\(y' = -\\frac{A}{x^2} + B\\) and \\(y'' = \\frac{2A}{x^3}\\). So \\(x^2y'' = \\frac{2A}{x}\\) and \\(xy' - y = -\\frac{2A}{x}\\).\n\nAdding, \\(x^2\\frac{d^2y}{dx^2} + x\\frac{dy}{dx} - y = 0\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(y = \\frac{1 - ax^2}{2hx} = \\frac{A}{x} + Bx\\) with \\(A = \\frac{1}{2h},\\ B = -\\frac{a}{2h}\\).\n\nThen \\(y' = -\\frac{A}{x^2} + B\\) and \\(y'' = \\frac{2A}{x^3}\\). So \\(x^2y'' = \\frac{2A}{x}\\) and \\(xy' - y = -\\frac{2A}{x}\\).\n\nAdding, \\(x^2\\frac{d^2y}{dx^2} + x\\frac{dy}{dx} - y = 0\\).\n\n**Answer: (C)**",
    "te": {
     "text": "a మరియు h లు యాదృచ్ఛిక స్థిరాంకాలయితే, వక్రాల కుటుంబం \\(ax^2 + 2hxy = 1\\) కి అనుగుణమయ్యే అవకలన సమీకరణం",
     "options": [
@@ -2914,7 +2914,7 @@
    "chapter": "Differential Equations",
    "subtopic": "Homogeneous Differential Equations",
    "difficulty": "MODERATE",
-   "solution": "Put \\(y = vx\\): \\(v + x\\frac{dv}{dx} = \\frac{2v - 3v^2}{2 + 3v}\\), so \\(x\\frac{dv}{dx} = \\frac{-6v^2}{2 + 3v}\\).\n\n\\(\\int\\frac{2 + 3v}{v^2}dv = -6\\int\\frac{dx}{x}\\): \\(-\\frac{2}{v} + 3\\log|v| = -6\\log|x| + c\\).\n\nSo \\(3\\log|v| + 6\\log|x| = 3\\log|xy| = \\frac{2x}{y} + c\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Put \\(y = vx\\): \\(v + x\\frac{dv}{dx} = \\frac{2v - 3v^2}{2 + 3v}\\), so \\(x\\frac{dv}{dx} = \\frac{-6v^2}{2 + 3v}\\).\n\n\\(\\int\\frac{2 + 3v}{v^2}dv = -6\\int\\frac{dx}{x}\\): \\(-\\frac{2}{v} + 3\\log|v| = -6\\log|x| + c\\).\n\nSo \\(3\\log|v| + 6\\log|x| = 3\\log|xy| = \\frac{2x}{y} + c\\).\n\n**Answer: (C)**",
    "te": {
     "text": "\\(\\frac{dy}{dx} = \\frac{2xy - 3y^2}{2x^2 + 3xy}\\) అనే అవకలన సమీకరణం యొక్క సాధారణ సాధన",
     "options": [
@@ -2952,7 +2952,7 @@
    "chapter": "Differential Equations",
    "subtopic": "Exact Differential Equations",
    "difficulty": "MODERATE",
-   "solution": "Regroup: \\((x\\,dy + y\\,dx) + y\\,dy - dy - x\\,dx - dx = 0\\), i.e. \\(d(xy) + d\\left(\\frac{y^2}{2}\\right) - dy - d\\left(\\frac{x^2}{2}\\right) - dx = 0\\).\n\nIntegrating, \\(xy + \\frac{y^2}{2} - y - \\frac{x^2}{2} - x = k\\). Multiplying by \\(-2\\): \\(x^2 - 2xy - y^2 + 2x + 2y + c = 0\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Regroup: \\((x\\,dy + y\\,dx) + y\\,dy - dy - x\\,dx - dx = 0\\), i.e. \\(d(xy) + d\\left(\\frac{y^2}{2}\\right) - dy - d\\left(\\frac{x^2}{2}\\right) - dx = 0\\).\n\nIntegrating, \\(xy + \\frac{y^2}{2} - y - \\frac{x^2}{2} - x = k\\). Multiplying by \\(-2\\): \\(x^2 - 2xy - y^2 + 2x + 2y + c = 0\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\((x + y - 1)dy = (x - y + 1)dx\\) అనే అవకలన సమీకరణం యొక్క సాధారణ సాధన",
     "options": [
@@ -2990,7 +2990,7 @@
    "chapter": "Units and Measurements",
    "subtopic": "Dimensional Analysis",
    "difficulty": "EASY",
-   "solution": "\\(\\frac{Q}{T}\\) is a current I, so \\(\\frac{QL}{T^2} = \\frac{LI}{T}\\), which has the dimensions of \\(L\\frac{dI}{dt}\\), an induced emf.\n\nSo it has the dimensions of electric potential.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\frac{Q}{T}\\) is a current I, so \\(\\frac{QL}{T^2} = \\frac{LI}{T}\\), which has the dimensions of \\(L\\frac{dI}{dt}\\), an induced emf.\n\nSo it has the dimensions of electric potential.\n\n**Answer: (C)**",
    "te": {
     "text": "Q, L మరియు T లు వరుసగా విద్యుదావేశం, ప్రేరకత్వం మరియు కాలంను సూచిస్తే, \\(\\frac{QL}{T^2}\\) యొక్క మితులను కలిగియున్న భౌతిక రాశి",
     "options": [
@@ -3028,7 +3028,7 @@
    "chapter": "Motion in a Straight Line",
    "subtopic": "Free Fall",
    "difficulty": "EASY",
-   "solution": "In the n-th half-second the body falls \\(\\frac{g}{2}\\left[(0.5n)^2 - (0.5(n-1))^2\\right] = 1.25(2n - 1)\\) m.\n\nFor \\(n = 2, 4, 6\\): \\(3.75 + 8.75 + 13.75 = 26.25\\) m. (The body takes \\(\\sqrt{40} \\approx 6.3\\) s to fall 200 m, so it is still falling.)\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "In the n-th half-second the body falls \\(\\frac{g}{2}\\left[(0.5n)^2 - (0.5(n-1))^2\\right] = 1.25(2n - 1)\\) m.\n\nFor \\(n = 2, 4, 6\\): \\(3.75 + 8.75 + 13.75 = 26.25\\) m. (The body takes \\(\\sqrt{40} \\approx 6.3\\) s to fall 200 m, so it is still falling.)\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక వస్తువు 200 m ఎత్తు నుండి గురుత్వ ప్రభావం వలన స్వేచ్ఛగా క్రిందికి పడుచున్నది. దాని ప్రయాణంలోని రెండవ అరసెకను, నాల్గవ అరసెకను, ఆరవ అరసెకను కాలాలలో ఆ వస్తువు పొందిన స్థానభ్రంశాల మొత్తం\n(గురుత్వ త్వరణం \\(= 10\\ m\\,s^{-2}\\))",
     "options": [
@@ -3066,7 +3066,7 @@
    "chapter": "Motion in a Plane",
    "subtopic": "Projectile Motion",
    "difficulty": "MODERATE",
-   "solution": "The minimum speed is at the top, \\(u\\cos\\theta = 40\\). At 2 s, \\(x = 80\\) m, so \\(y = 40\\) m.\n\n\\(y = 2u\\sin\\theta - \\frac{1}{2} \\cdot 10 \\cdot 4\\) gives \\(u\\sin\\theta = 30\\).\n\nSo \\(\\tan\\theta = \\frac{3}{4}\\), i.e. \\(\\sin\\theta = 0.6\\) and \\(\\theta = \\sin^{-1}(0.6)\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "The minimum speed is at the top, \\(u\\cos\\theta = 40\\). At 2 s, \\(x = 80\\) m, so \\(y = 40\\) m.\n\n\\(y = 2u\\sin\\theta - \\frac{1}{2} \\cdot 10 \\cdot 4\\) gives \\(u\\sin\\theta = 30\\).\n\nSo \\(\\tan\\theta = \\frac{3}{4}\\), i.e. \\(\\sin\\theta = 0.6\\) and \\(\\theta = \\sin^{-1}(0.6)\\).\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక ప్రక్షేపకం యొక్క గమనంలో దాని కనిష్ఠ వేగం \\(40\\ ms^{-1}\\) మరియు కాలం 2s వద్ద దాని క్షితిజ లంబ మరియు క్షితిజ సమాంతర స్థానభ్రంశాల నిష్పత్తి 1:2 అయిన, ఆ ప్రక్షేపకం యొక్క ప్రక్షిప్త కోణం (గురుత్వ త్వరణం \\(= 10\\ ms^{-2}\\))",
     "options": [
@@ -3104,7 +3104,7 @@
    "chapter": "Motion in a Plane",
    "subtopic": "Projectile Motion",
    "difficulty": "MODERATE",
-   "solution": "Body 1: \\(u_x = 7.5\\sqrt{3}\\), \\(u_y = 22.5\\). Body 2: \\(u_x = 20\\sqrt{3}\\), \\(u_y = 20\\).\n\nSame direction means equal slopes: \\(\\frac{22.5 - 10t}{7.5\\sqrt{3}} = \\frac{20 - 10t}{20\\sqrt{3}}\\).\n\n\\(450 - 200t = 150 - 75t\\), so \\(t = 2.4\\) s.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Body 1: \\(u_x = 7.5\\sqrt{3}\\), \\(u_y = 22.5\\). Body 2: \\(u_x = 20\\sqrt{3}\\), \\(u_y = 20\\).\n\nSame direction means equal slopes: \\(\\frac{22.5 - 10t}{7.5\\sqrt{3}} = \\frac{20 - 10t}{20\\sqrt{3}}\\).\n\n\\(450 - 200t = 150 - 75t\\), so \\(t = 2.4\\) s.\n\n**Answer: (B)**",
    "te": {
     "text": "ఒక వస్తువును క్షితిజ సమాంతరంతో \\(60^0\\) కోణం చేయువిధంగా \\(15\\sqrt{3}\\ ms^{-1}\\) వేగంతో ప్రక్షిప్తం చేసారు మరియు ఏక కాలంలో అదే బిందువు నుండి మరొక వస్తువును అదే నిలువు తలం లో క్షితిజ సమాంతరంతో \\(30^0\\) కోణం చేయువిధంగా \\(40\\ ms^{-1}\\) వేగంతో ప్రక్షిప్తం చేసారు. రెండు వస్తువుల వేగ సదిశలు ఒకే దిశలో ఉండుటకు పట్టు కాలం (గురుత్వ త్వరణం \\(= 10\\ ms^{-2}\\))",
     "options": [
@@ -3142,7 +3142,7 @@
    "chapter": "Laws of Motion",
    "subtopic": "Circular Motion",
    "difficulty": "MODERATE",
-   "solution": "At angle \\(\\theta\\) from the downward vertical the bead moves in a circle of radius \\(R\\sin\\theta\\). The normal force gives \\(N\\cos\\theta = mg\\) and \\(N\\sin\\theta = m\\omega^2R\\sin\\theta\\).\n\nSo \\(\\cos\\theta = \\frac{g}{\\omega^2R} = \\frac{10}{100 \\times 0.25} = 0.4\\) and \\(\\theta = \\cos^{-1}(0.4)\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "At angle \\(\\theta\\) from the downward vertical the bead moves in a circle of radius \\(R\\sin\\theta\\). The normal force gives \\(N\\cos\\theta = mg\\) and \\(N\\sin\\theta = m\\omega^2R\\sin\\theta\\).\n\nSo \\(\\cos\\theta = \\frac{g}{\\omega^2R} = \\frac{10}{100 \\times 0.25} = 0.4\\) and \\(\\theta = \\cos^{-1}(0.4)\\).\n\n**Answer: (A)**",
    "te": {
     "text": "25 cm వ్యాసార్థం కలిగి, దాని క్షితిజ లంబ వ్యాసం పరంగా \\(10\\ rad\\ s^{-1}\\) స్థిర కోణీయ వేగంతో భ్రమణం చేయుచున్న ఒక సన్నని వృత్తాకార లూప్ పై ఒక చిన్న పూస ఉంచబడినది. పూసను, లూప్ కేంద్రంను కలిపే వ్యాసార్థ సదిశ క్షితిజ లంబ అధో దిశతో చేసే కోణం\n(ఘర్షణను విస్మరించుము మరియు గురుత్వ త్వరణంను \\(10\\ ms^{-2}\\) గా తీసుకొనుము)",
     "options": [
@@ -3180,7 +3180,7 @@
    "chapter": "Laws of Motion",
    "subtopic": "Friction on an Inclined Plane",
    "difficulty": "MODERATE",
-   "solution": "For the same distance from rest, \\(t \\propto \\frac{1}{\\sqrt{a}}\\), so tripling the time means the acceleration is \\(\\frac{1}{9}\\) as large: \\(g\\sin\\theta = 9g(\\sin\\theta - \\mu\\cos\\theta)\\).\n\n\\(\\mu = \\frac{8}{9}\\tan\\theta = \\frac{8}{9} \\cdot \\frac{9}{16} = 0.5\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "For the same distance from rest, \\(t \\propto \\frac{1}{\\sqrt{a}}\\), so tripling the time means the acceleration is \\(\\frac{1}{9}\\) as large: \\(g\\sin\\theta = 9g(\\sin\\theta - \\mu\\cos\\theta)\\).\n\n\\(\\mu = \\frac{8}{9}\\tan\\theta = \\frac{8}{9} \\cdot \\frac{9}{16} = 0.5\\).\n\n**Answer: (D)**",
    "te": {
     "text": "వాలు కోణం \\(\\tan^{-1}\\left(\\frac{9}{16}\\right)\\) గల ఒక వాలుతలం పై బిందువు వద్ద ఒక వస్తువు ఉంచబడినది. తలం నునుపుగా ఉంటే, ఆ వస్తువు తలం క్రింద బిందువును T కాలం లో చేరును మరియు తలం గరుకుది అయితే ఆ వస్తువు తలం క్రింది బిందువును 3T కాలంలో చేరిన, వస్తువుకు మరియు గరుకు తలానికి మధ్య గతిజ ఘర్షణ గుణకం",
     "options": [
@@ -3218,7 +3218,7 @@
    "chapter": "Work, Energy and Power",
    "subtopic": "Work-Energy Theorem",
    "difficulty": "EASY",
-   "solution": "Work by the push \\(= 100 \\times 10 = 1000\\) J. Work against friction \\(= 0.2 \\times 5 \\times 10 \\times 10 = 100\\) J.\n\nStarting from rest, the final kinetic energy is \\(1000 - 100 = 900\\) J.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Work by the push \\(= 100 \\times 10 = 1000\\) J. Work against friction \\(= 0.2 \\times 5 \\times 10 \\times 10 = 100\\) J.\n\nStarting from rest, the final kinetic energy is \\(1000 - 100 = 900\\) J.\n\n**Answer: (B)**",
    "te": {
     "text": "5 kg ద్రవ్యరాశి గల ఒక దిమ్మెను 100 N బలంతో సమాంతర తలంపై 10 m దూరం తోశారు. దిమ్మెకు, తలానికి మధ్య ఘర్షణ గుణకం 0.2 అయితే, దిమ్మె తుది గతి శక్తి ____ (\\(g = 10\\ ms^{-2}\\))",
     "options": [
@@ -3256,7 +3256,7 @@
    "chapter": "Work, Energy and Power",
    "subtopic": "Work Done by a Variable Force",
    "difficulty": "EASY",
-   "solution": "\\(W = \\int_0^2 4x\\,dx = 2x^2\\Big|_0^2 = 8\\) J.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(W = \\int_0^2 4x\\,dx = 2x^2\\Big|_0^2 = 8\\) J.\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక వస్తువును \\(F = 4x\\) బలాన్ని ప్రయోగించి \\(x = 0\\) నుండి \\(x = 2m\\) కు జరపడంలో జరిగిన పని",
     "options": [
@@ -3294,7 +3294,7 @@
    "chapter": "System of Particles and Rotational Motion",
    "subtopic": "Moment of Inertia",
    "difficulty": "MODERATE",
-   "solution": "The loop has mass \\(M = \\rho L\\) and radius \\(R = \\frac{L}{2\\pi}\\). \\(XX^1\\) is a tangent in the plane of the loop.\n\nAbout a diameter \\(I = \\frac{MR^2}{2}\\), so about the parallel tangent \\(I = \\frac{MR^2}{2} + MR^2 = \\frac{3}{2}MR^2 = \\frac{3}{2}\\rho L \\cdot \\frac{L^2}{4\\pi^2} = \\frac{3\\rho L^3}{8\\pi^2}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The loop has mass \\(M = \\rho L\\) and radius \\(R = \\frac{L}{2\\pi}\\). \\(XX^1\\) is a tangent in the plane of the loop.\n\nAbout a diameter \\(I = \\frac{MR^2}{2}\\), so about the parallel tangent \\(I = \\frac{MR^2}{2} + MR^2 = \\frac{3}{2}MR^2 = \\frac{3}{2}\\rho L \\cdot \\frac{L^2}{4\\pi^2} = \\frac{3\\rho L^3}{8\\pi^2}\\).\n\n**Answer: (D)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -3341,7 +3341,7 @@
    "chapter": "Laws of Motion",
    "subtopic": "Friction",
    "difficulty": "EASY",
-   "solution": "Kinetic friction \\(\\mu mg\\) acts against the motion along the path, so the speed falls at the steady rate \\(\\mu g\\).\n\nThe ball stops after \\(t = \\frac{v_0}{\\mu g}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Kinetic friction \\(\\mu mg\\) acts against the motion along the path, so the speed falls at the steady rate \\(\\mu g\\).\n\nThe ball stops after \\(t = \\frac{v_0}{\\mu g}\\).\n\n**Answer: (D)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -3388,7 +3388,7 @@
    "chapter": "Oscillations",
    "subtopic": "Simple Harmonic Motion",
    "difficulty": "EASY",
-   "solution": "Starting from rest means starting at an extreme: \\(x = A\\cos\\omega t\\). At \\(t = \\frac{T}{12}\\), \\(\\omega t = \\frac{\\pi}{6}\\) and \\(x = \\frac{\\sqrt{3}}{2}A\\).\n\nDistance travelled \\(= A - \\frac{\\sqrt{3}}{2}A = \\frac{A(2 - \\sqrt{3})}{2}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Starting from rest means starting at an extreme: \\(x = A\\cos\\omega t\\). At \\(t = \\frac{T}{12}\\), \\(\\omega t = \\frac{\\pi}{6}\\) and \\(x = \\frac{\\sqrt{3}}{2}A\\).\n\nDistance travelled \\(= A - \\frac{\\sqrt{3}}{2}A = \\frac{A(2 - \\sqrt{3})}{2}\\).\n\n**Answer: (B)**",
    "te": {
     "text": "ఒక కణం T డోలనావర్తన కాలము మరియు A కంపన పరిమితి తో సరళ హరాత్మక చలనంలో కలదు. విరామం నుండి బయలుదేరి \\(\\frac{T}{12}\\) కాలంలో ఆ కణం ప్రయాణించే దూరం",
     "options": [
@@ -3426,7 +3426,7 @@
    "chapter": "System of Particles and Rotational Motion",
    "subtopic": "Centre of Mass and Conservation of Momentum",
    "difficulty": "MODERATE",
-   "solution": "The total momentum is zero, so at maximum elongation both blocks are momentarily at rest and all the kinetic energy is stored in the spring:\n\\(2 \\cdot \\frac{1}{2}mV^2 = \\frac{1}{2}Kx^2\\), so \\(x = \\sqrt{\\frac{2mV^2}{K}}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The total momentum is zero, so at maximum elongation both blocks are momentarily at rest and all the kinetic energy is stored in the spring:\n\\(2 \\cdot \\frac{1}{2}mV^2 = \\frac{1}{2}Kx^2\\), so \\(x = \\sqrt{\\frac{2mV^2}{K}}\\).\n\n**Answer: (B)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -3473,7 +3473,7 @@
    "chapter": "Gravitation",
    "subtopic": "Energy of an Orbiting Satellite",
    "difficulty": "EASY",
-   "solution": "The total energy in an orbit of radius r is \\(-\\frac{GMm}{2r}\\).\n\nWork \\(= -\\frac{GMm}{4r} - \\left(-\\frac{GMm}{2r}\\right) = \\frac{GMm}{4r}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The total energy in an orbit of radius r is \\(-\\frac{GMm}{2r}\\).\n\nWork \\(= -\\frac{GMm}{4r} - \\left(-\\frac{GMm}{2r}\\right) = \\frac{GMm}{4r}\\).\n\n**Answer: (B)**",
    "te": {
     "text": "ఒక ఉపగ్రహాన్ని (కృత్రిమ) 'r' వ్యాసార్థము గల కక్ష్య నుండి '2r' వ్యాసార్థము గల కక్ష్య లోకి మార్చాలనిన అవసరమయ్యే పని",
     "options": [
@@ -3511,7 +3511,7 @@
    "chapter": "Mechanical Properties of Solids",
    "subtopic": "Elastic Potential Energy",
    "difficulty": "MODERATE",
-   "solution": "From the graph, a stress of \\(20\\ Nm^{-2}\\) gives a strain of \\(10 \\times 10^{-11}\\), so \\(Y = \\frac{20}{10^{-10}} = 2 \\times 10^{11}\\ Nm^{-2}\\).\n\nEnergy density \\(= \\frac{1}{2}Y(\\text{strain})^2 = \\frac{1}{2} \\times 2 \\times 10^{11} \\times (4 \\times 10^{-4})^2 = 16000\\ J\\,m^{-3}\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "From the graph, a stress of \\(20\\ Nm^{-2}\\) gives a strain of \\(10 \\times 10^{-11}\\), so \\(Y = \\frac{20}{10^{-10}} = 2 \\times 10^{11}\\ Nm^{-2}\\).\n\nEnergy density \\(= \\frac{1}{2}Y(\\text{strain})^2 = \\frac{1}{2} \\times 2 \\times 10^{11} \\times (4 \\times 10^{-4})^2 = 16000\\ J\\,m^{-3}\\).\n\n**Answer: (B)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -3558,7 +3558,7 @@
    "chapter": "Mechanical Properties of Fluids",
    "subtopic": "Torricelli's Law",
    "difficulty": "MODERATE",
-   "solution": "With outflow speed \\(\\sqrt{2gy}\\), \\(A\\frac{dy}{dt} = -a\\sqrt{2gy}\\), so the time to fall from \\(y_1\\) to \\(y_2\\) is proportional to \\(\\sqrt{y_1} - \\sqrt{y_2}\\).\n\nRatio \\(= \\frac{\\sqrt{h} - \\sqrt{h/2}}{\\sqrt{h/2} - 0} = \\sqrt{2} - 1\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "With outflow speed \\(\\sqrt{2gy}\\), \\(A\\frac{dy}{dt} = -a\\sqrt{2gy}\\), so the time to fall from \\(y_1\\) to \\(y_2\\) is proportional to \\(\\sqrt{y_1} - \\sqrt{y_2}\\).\n\nRatio \\(= \\frac{\\sqrt{h} - \\sqrt{h/2}}{\\sqrt{h/2} - 0} = \\sqrt{2} - 1\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఒక పెద్ద తొట్టెలో 'h' ఎత్తు వరకు నీరు కలదు. తొట్టె క్రింద గల చిన్న రంధ్రం ద్వారా తొట్టెను ఖాళీ చేస్తుంటే, నీటి మట్టము h నుండి \\(\\frac{h}{2}\\) కు మరియు \\(\\frac{h}{2}\\) నుండి శూన్యము అగుటకు పట్టు కాలాల నిష్పత్తి",
     "options": [
@@ -3596,7 +3596,7 @@
    "chapter": "Thermal Properties of Matter",
    "subtopic": "Specific Heat Capacity",
    "difficulty": "EASY",
-   "solution": "\\(Q = mc\\Delta T = 3 \\times 4200 \\times 20 = 252000\\) J.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(Q = mc\\Delta T = 3 \\times 4200 \\times 20 = 252000\\) J.\n\n**Answer: (A)**",
    "te": {
     "text": "3 kg ల నీటిని \\(20^\\circ C\\) చల్లబరిచినప్పుడు విడుదల అగు ఉష్ణశక్తి విలువ\n(నీటి విశిష్టోష్ణ సామర్థ్యం \\(= 4200\\ J\\,kg^{-1}K^{-1}\\))",
     "options": [
@@ -3634,7 +3634,7 @@
    "chapter": "Thermal Properties of Matter",
    "subtopic": "Thermal Conduction",
    "difficulty": "EASY",
-   "solution": "The rods have equal thermal resistance. In the steady state the heat flowing into the junction from the two \\(90^\\circ C\\) rods equals the heat flowing out to the \\(0^\\circ C\\) rod:\n\\(2(90 - T) = T - 0\\), so \\(T = 60^\\circ C\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The rods have equal thermal resistance. In the steady state the heat flowing into the junction from the two \\(90^\\circ C\\) rods equals the heat flowing out to the \\(0^\\circ C\\) rod:\n\\(2(90 - T) = T - 0\\), so \\(T = 60^\\circ C\\).\n\n**Answer: (B)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -3681,7 +3681,7 @@
    "chapter": "Thermodynamics",
    "subtopic": "Isothermal and Adiabatic Processes",
    "difficulty": "EASY",
-   "solution": "Isothermal: \\(P_A = 2P\\). Adiabatic: \\(P_B = 2^{\\gamma}P\\), and \\(\\gamma > 1\\), so \\(P_B > 2P\\).\n\nThe final pressure of A is less than that of B.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Isothermal: \\(P_A = 2P\\). Adiabatic: \\(P_B = 2^{\\gamma}P\\), and \\(\\gamma > 1\\), so \\(P_B > 2P\\).\n\nThe final pressure of A is less than that of B.\n\n**Answer: (C)**",
    "te": {
     "text": "'A', 'B' అను వాయువులు తొలుత ఒకే పీడనము, ఘనపరిమాణము మరియు ఉష్ణోగ్రతల వద్ద ఉన్నవి. తొలి ఘనపరిమాణము సగము అగునట్లుగా 'A' ని సమోష్ణగ్రత, 'B' ని స్థిరోష్ణ ప్రక్రియలకు లోను చేసిన, 'A' యొక్క తుది పీడనము",
     "options": [
@@ -3719,7 +3719,7 @@
    "chapter": "Thermodynamics",
    "subtopic": "First Law of Thermodynamics",
    "difficulty": "MODERATE",
-   "solution": "Ice contracts on melting, so the atmosphere does work \\(P|\\Delta V|\\) on it. By the first law, \\(\\Delta U = Q + P|\\Delta V| > 80\\) cal.\n\nBoth statements are true, and the work done on the ice is exactly why \\(\\Delta U\\) exceeds 80 cal.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Ice contracts on melting, so the atmosphere does work \\(P|\\Delta V|\\) on it. By the first law, \\(\\Delta U = Q + P|\\Delta V| > 80\\) cal.\n\nBoth statements are true, and the work done on the ice is exactly why \\(\\Delta U\\) exceeds 80 cal.\n\n**Answer: (A)**",
    "te": {
     "text": "నిశ్చితము (A): స్థిరఉష్ణోగ్రత మరియు 1 atm పీడనం వద్ద, 1 g మంచు కరుగుతున్నప్పుడు దాని అంతర్గత శక్తిలో మార్పు 80 cal కంటె అధికము (మంచు ద్రవీభవన గుప్తోష్ణము \\(= 80\\ cal\\,g^{-1}\\))\nకారణము (R): మంచు కరుగుతున్నప్పుడు, మంచుపై పని జరుగును\nక్రింది వాటిలో సరియైనది గుర్తించుము",
     "options": [
@@ -3757,7 +3757,7 @@
    "chapter": "Kinetic Theory",
    "subtopic": "RMS Speed",
    "difficulty": "EASY",
-   "solution": "\\(v_{rms} = \\sqrt{\\frac{3RT}{M}}\\), so equal speeds need \\(\\frac{T_H}{2} = \\frac{320}{32}\\).\n\n\\(T_H = 20\\) K.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(v_{rms} = \\sqrt{\\frac{3RT}{M}}\\), so equal speeds need \\(\\frac{T_H}{2} = \\frac{320}{32}\\).\n\n\\(T_H = 20\\) K.\n\n**Answer: (A)**",
    "te": {
     "text": "ఏ ఉష్ణోగ్రత వద్ద హైడ్రోజన్ అణువుల rms వడి, \\(47^\\circ C\\) వద్ద ఉన్న ఆక్సిజన్ అణువుల rms వడికి సమానమగును",
     "options": [
@@ -3795,7 +3795,7 @@
    "chapter": "Waves",
    "subtopic": "Doppler Effect",
    "difficulty": "MODERATE",
-   "solution": "A lower frequency means he moves away from the siren: \\(f' = f\\frac{v - u}{v} = 0.94f\\), so \\(u = 0.06 \\times 330 = 19.8\\ ms^{-1}\\).\n\nStarting from rest, \\(s = \\frac{u^2}{2a} = \\frac{392.04}{4} \\approx 98\\) m.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "A lower frequency means he moves away from the siren: \\(f' = f\\frac{v - u}{v} = 0.94f\\), so \\(u = 0.06 \\times 330 = 19.8\\ ms^{-1}\\).\n\nStarting from rest, \\(s = \\frac{u^2}{2a} = \\frac{392.04}{4} \\approx 98\\) m.\n\n**Answer: (B)**",
    "te": {
     "text": "విరామ స్థితిలో ఉన్న ఒక వ్యక్తి స్థిర స్థితిలో ఉన్న ఒక విద్యుత్ సైరన్ విన్నాడు. ఇప్పుడు, ఆ వ్యక్తి \\(2ms^{-2}\\) త్వరణముతో తిన్నని సరళరేఖ మార్గంలో బయలుదేరెను. అతను తొలి పౌనఃపున్యములో 94% పౌనఃపున్యముతో సైరన్ వినవలెనన్న ప్రయాణించవలసిన దూరం (గాలిలో ధ్వని వేగం \\(= 330\\ ms^{-1}\\))",
     "options": [
@@ -3833,7 +3833,7 @@
    "chapter": "Ray Optics",
    "subtopic": "Combination of Lenses and Mirrors",
    "difficulty": "MODERATE",
-   "solution": "The lens alone forms an image at \\(\\frac{1}{v} = \\frac{1}{10} - \\frac{1}{15}\\), \\(v = 30\\) cm.\n\nFor the light to retrace its path, the rays must strike the mirror normally, so that image point must be the mirror's centre of curvature. The mirror is 10 cm from the lens, so \\(R = 30 - 10 = 20\\) cm and \\(f = 10\\) cm.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The lens alone forms an image at \\(\\frac{1}{v} = \\frac{1}{10} - \\frac{1}{15}\\), \\(v = 30\\) cm.\n\nFor the light to retrace its path, the rays must strike the mirror normally, so that image point must be the mirror's centre of curvature. The mirror is 10 cm from the lens, so \\(R = 30 - 10 = 20\\) cm and \\(f = 10\\) cm.\n\n**Answer: (B)**",
    "te": {
     "text": "నాభ్యంతరము 10cm గల ఒక కుంభాకార కటకము నుండి 15cm దూరంలో ఒక వస్తువును ఉంచారు. ఈ కటకము రెండవ వైపు, దాని నాభి వద్ద ఒక కుంభాకార దర్పణమును ఉంచిన తుది ప్రతిబింబము నిజ వస్తువుతో ఏకీభవించెను. అయితే, కుంభాకార దర్పణ నాభ్యంతరము",
     "options": [
@@ -3871,7 +3871,7 @@
    "chapter": "Ray Optics",
    "subtopic": "Refraction through a Prism",
    "difficulty": "EASY",
-   "solution": "For a thin prism \\(\\delta = (\\mu - 1)A\\), a straight line in \\(\\mu\\) starting at \\(\\mu = 1\\) (point P).\n\nIts slope is \\(\\frac{d\\delta}{d\\mu} = A = 5^\\circ\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "For a thin prism \\(\\delta = (\\mu - 1)A\\), a straight line in \\(\\mu\\) starting at \\(\\mu = 1\\) (point P).\n\nIts slope is \\(\\frac{d\\delta}{d\\mu} = A = 5^\\circ\\).\n\n**Answer: (A)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -3918,7 +3918,7 @@
    "chapter": "Wave Optics",
    "subtopic": "Interference and Young's Double Slit Experiment",
    "difficulty": "EASY",
-   "solution": "With amplitudes a and b, \\(\\frac{(a + b)^2}{(a - b)^2} = \\frac{25}{9}\\), so \\(\\frac{a + b}{a - b} = \\frac{5}{3}\\) and \\(a = 4b\\).\n\n\\(\\frac{I_1}{I_2} = \\frac{a^2}{b^2} = 16:1\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "With amplitudes a and b, \\(\\frac{(a + b)^2}{(a - b)^2} = \\frac{25}{9}\\), so \\(\\frac{a + b}{a - b} = \\frac{5}{3}\\) and \\(a = 4b\\).\n\n\\(\\frac{I_1}{I_2} = \\frac{a^2}{b^2} = 16:1\\).\n\n**Answer: (D)**",
    "te": {
     "text": "యంగ్ జంట చీలికల ప్రయోగంలో, వ్యతికరణ గరిష్ఠ మరియు కనిష్ఠ తీవ్రతల మధ్య నిష్పత్తి 25:9 అయితే, ఆ రెండు చీలికల తీవ్రతల నిష్పత్తి ఎంత?",
     "options": [
@@ -3956,7 +3956,7 @@
    "chapter": "Electrostatics",
    "subtopic": "Electric Dipole in a Uniform Field",
    "difficulty": "EASY",
-   "solution": "\\(p = 3.2 \\times 10^{-19} \\times 2.4 \\times 10^{-10} = 7.68 \\times 10^{-29}\\) C m.\n\n\\(W = pE(\\cos 0^\\circ - \\cos 180^\\circ) = 2pE = 2 \\times 7.68 \\times 10^{-29} \\times 4 \\times 10^5 \\approx 6 \\times 10^{-23}\\) J.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(p = 3.2 \\times 10^{-19} \\times 2.4 \\times 10^{-10} = 7.68 \\times 10^{-29}\\) C m.\n\n\\(W = pE(\\cos 0^\\circ - \\cos 180^\\circ) = 2pE = 2 \\times 7.68 \\times 10^{-29} \\times 4 \\times 10^5 \\approx 6 \\times 10^{-23}\\) J.\n\n**Answer: (B)**",
    "te": {
     "text": "2.4 Å దూరంలో గల రెండు విద్యుదావేశాలు \\(+3.2 \\times 10^{-19}\\) C మరియు \\(-3.2 \\times 10^{-19}\\) C ఒక విద్యుత్ ద్విధ్రువాన్ని ఏర్పరిచాయి. ఈ ద్విధ్రువం \\(4 \\times 10^5\\) V/m తీవ్రత గల ఏకరీతి విద్యుత్‌క్షేత్రంలో ఉంచబడింది. ద్విధ్రువాన్ని సమతాస్థితి నుండి \\(180^0\\) లు త్రిప్పడానికి చేయవలసిన పని ఎంత?",
     "options": [
@@ -3994,7 +3994,7 @@
    "chapter": "Electrostatics",
    "subtopic": "Electric Potential",
    "difficulty": "EASY",
-   "solution": "The field points to the right. A and B lie on the same vertical line, perpendicular to the field, so \\(V_A = V_B\\).\n\nPotential falls along the field, and C is to the right of D, so \\(V_C < V_D\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "The field points to the right. A and B lie on the same vertical line, perpendicular to the field, so \\(V_A = V_B\\).\n\nPotential falls along the field, and C is to the right of D, so \\(V_C < V_D\\).\n\n**Answer: (C)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -4041,7 +4041,7 @@
    "chapter": "Electrostatics",
    "subtopic": "Combination of Capacitors",
    "difficulty": "EASY",
-   "solution": "\\(C_2\\) and \\(C_3\\) are in parallel: \\(6\\mu F\\). This is in series with \\(C_1 = 2\\mu F\\): \\(\\frac{2 \\times 6}{8} = 1.5\\mu F\\).\n\nThe charge drawn from the 4 V battery, which is the charge on \\(C_1\\), is \\(1.5 \\times 4 = 6\\mu C\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(C_2\\) and \\(C_3\\) are in parallel: \\(6\\mu F\\). This is in series with \\(C_1 = 2\\mu F\\): \\(\\frac{2 \\times 6}{8} = 1.5\\mu F\\).\n\nThe charge drawn from the 4 V battery, which is the charge on \\(C_1\\), is \\(1.5 \\times 4 = 6\\mu C\\).\n\n**Answer: (A)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -4088,7 +4088,7 @@
    "chapter": "Current Electricity",
    "subtopic": "Wheatstone Bridge",
    "difficulty": "MODERATE",
-   "solution": "Between A and D the network is a bridge: A-B \\(5\\,\\Omega\\), A-C \\(10\\,\\Omega\\), B-D \\(10\\,\\Omega\\), C-D \\(20\\,\\Omega\\), with \\(10\\,\\Omega\\) across B-C.\n\n\\(\\frac{5}{10} = \\frac{10}{20}\\), so the bridge is balanced and no current flows in B-C.\n\nThe two arms are \\(15\\,\\Omega\\) and \\(30\\,\\Omega\\) in parallel, \\(10\\,\\Omega\\), so \\(I = \\frac{5}{10} = 0.5\\) A.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Between A and D the network is a bridge: A-B \\(5\\,\\Omega\\), A-C \\(10\\,\\Omega\\), B-D \\(10\\,\\Omega\\), C-D \\(20\\,\\Omega\\), with \\(10\\,\\Omega\\) across B-C.\n\n\\(\\frac{5}{10} = \\frac{10}{20}\\), so the bridge is balanced and no current flows in B-C.\n\nThe two arms are \\(15\\,\\Omega\\) and \\(30\\,\\Omega\\) in parallel, \\(10\\,\\Omega\\), so \\(I = \\frac{5}{10} = 0.5\\) A.\n\n**Answer: (D)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -4135,7 +4135,7 @@
    "chapter": "Current Electricity",
    "subtopic": "Electric Power",
    "difficulty": "MODERATE",
-   "solution": "The series \\(4\\,\\Omega\\) carries the whole current I, and each parallel resistor carries \\(\\frac{I}{2}\\), so the series resistor reaches 20 W first: \\(4I^2 = 20\\), \\(I^2 = 5\\).\n\nThe circuit's resistance is \\(2 + 4 = 6\\,\\Omega\\), so the maximum power is \\(6 \\times 5 = 30\\) W.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "The series \\(4\\,\\Omega\\) carries the whole current I, and each parallel resistor carries \\(\\frac{I}{2}\\), so the series resistor reaches 20 W first: \\(4I^2 = 20\\), \\(I^2 = 5\\).\n\nThe circuit's resistance is \\(2 + 4 = 6\\,\\Omega\\), so the maximum power is \\(6 \\times 5 = 30\\) W.\n\n**Answer: (A)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -4182,7 +4182,7 @@
    "chapter": "Moving Charges and Magnetism",
    "subtopic": "Force between Parallel Currents",
    "difficulty": "EASY",
-   "solution": "Neighbouring turns of the spring carry current in the same direction, and parallel currents in the same direction attract. So the turns pull together and the spring is compressed.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Neighbouring turns of the spring carry current in the same direction, and parallel currents in the same direction attract. So the turns pull together and the spring is compressed.\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక స్ప్రింగు గుండా విద్యుత్ ప్రవహించినపుడు, అది",
     "options": [
@@ -4220,7 +4220,7 @@
    "chapter": "Moving Charges and Magnetism",
    "subtopic": "Magnetic Dipole Moment of a Revolving Electron",
    "difficulty": "EASY",
-   "solution": "The orbiting electron is a current \\(I = \\frac{ev}{2\\pi r}\\) round an area \\(\\pi r^2\\).\n\n\\(\\mu = IA = \\frac{ev}{2\\pi r} \\cdot \\pi r^2 = \\frac{evr}{2}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The orbiting electron is a current \\(I = \\frac{ev}{2\\pi r}\\) round an area \\(\\pi r^2\\).\n\n\\(\\mu = IA = \\frac{ev}{2\\pi r} \\cdot \\pi r^2 = \\frac{evr}{2}\\).\n\n**Answer: (D)**",
    "te": {
     "text": "'r' వ్యాసార్థం గల వృత్తాకార కక్ష్యలో 'v' వడితో తిరుగుతున్న ఎలక్ట్రాన్ యొక్క అయస్కాంత భ్రామకం",
     "options": [
@@ -4258,7 +4258,7 @@
    "chapter": "Magnetism and Matter",
    "subtopic": "Magnetic Properties of Materials",
    "difficulty": "MODERATE",
-   "solution": "\\(B = \\mu_0(H + M) = 0\\) means \\(M = -H\\), a susceptibility of \\(-1\\). The field inside is completely expelled, which is perfect diamagnetism (as in a superconductor).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(B = \\mu_0(H + M) = 0\\) means \\(M = -H\\), a susceptibility of \\(-1\\). The field inside is completely expelled, which is perfect diamagnetism (as in a superconductor).\n\n**Answer: (D)**",
    "te": {
     "text": "ఒక పదార్థం విషయంలో \\(\\mu_0(H + M) = 0\\), ఇచ్చట H మరియు M లు వరుసగా అయస్కాంత తీవ్రత మరియు ఆయస్కాంతీకరణ తీవ్రతలను సూచిస్తే, అది",
     "options": [
@@ -4296,7 +4296,7 @@
    "chapter": "Electromagnetic Induction",
    "subtopic": "Self Induction",
    "difficulty": "EASY",
-   "solution": "\\(\\frac{dI}{dt} = \\frac{6}{4} = 1.5\\ A\\,s^{-1}\\).\n\n\\(L = \\frac{e}{dI/dt} = \\frac{0.2}{1.5} \\approx 0.133\\) H.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(\\frac{dI}{dt} = \\frac{6}{4} = 1.5\\ A\\,s^{-1}\\).\n\n\\(L = \\frac{e}{dI/dt} = \\frac{0.2}{1.5} \\approx 0.133\\) H.\n\n**Answer: (A)**",
    "te": {
     "text": "ఒక తీగచుట్టలో విద్యుత్ ప్రవాహం 4 సె కాలంలో \\(-3A\\) నుండి \\(+3A\\) మారుతుంది. అది తీగచుట్టలో 0.2V విద్యుత్చాలక బలంను ప్రేరేపిస్తే, దానిలో స్వయంప్రేరకత",
     "options": [
@@ -4334,7 +4334,7 @@
    "chapter": "Alternating Current",
    "subtopic": "Power in AC Circuits",
    "difficulty": "EASY",
-   "solution": "The power dissipated is \\(\\frac{1}{2}I_0^2R\\), proportional to the square of the current amplitude. Half the maximum power needs \\(I_0^2 = \\frac{I_{max}^2}{2}\\), i.e. \\(I_0 = \\frac{I_{max}}{\\sqrt{2}}\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "The power dissipated is \\(\\frac{1}{2}I_0^2R\\), proportional to the square of the current amplitude. Half the maximum power needs \\(I_0^2 = \\frac{I_{max}^2}{2}\\), i.e. \\(I_0 = \\frac{I_{max}}{\\sqrt{2}}\\).\n\n**Answer: (D)**",
    "te": {
     "text": "LCR శ్రేణి వలయంలో దుర్వ్యయమయ్యే సామర్థ్యం సగం కావాలంటే",
     "options": [
@@ -4372,7 +4372,7 @@
    "chapter": "Electromagnetic Waves",
    "subtopic": "Properties of Electromagnetic Waves",
    "difficulty": "EASY",
-   "solution": "(i), (ii) and (iii) are true: accelerating charges radiate, the waves carry energy and momentum but no charge, and the average energy densities of the electric and magnetic fields are equal.\n\n(iv) is false: the speed in a medium is \\(\\frac{c}{n}\\), which depends on the medium.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "(i), (ii) and (iii) are true: accelerating charges radiate, the waves carry energy and momentum but no charge, and the average energy densities of the electric and magnetic fields are equal.\n\n(iv) is false: the speed in a medium is \\(\\frac{c}{n}\\), which depends on the medium.\n\n**Answer: (D)**",
    "te": {
     "text": "ఈ క్రింది వాటిలో విద్యుదయస్కాంత తరంగాలకు సంబంధించి సరియైనవి ఏవి?\ni) త్వరణం చెందిన ఆవేశాల వలన విద్యుదయస్కాంత తరంగాలు ఉత్పత్తి అవుతాయి\nii) విద్యుదయస్కాంత తరంగాలు ఆవేశంను బదిలీ చేయవు\niii) విద్యుదయస్కాంత తరంగాల శక్తి విద్యుత్ మరియు అయస్కాంత క్షేత్రాల మధ్య సమానంగా పంచబడును\niv) విద్యుదయస్కాంత తరంగాలు అన్ని యానకాలలో ఒకే వేగంతో ప్రయాణిస్తాయి",
     "options": [
@@ -4410,7 +4410,7 @@
    "chapter": "Dual Nature of Radiation and Matter",
    "subtopic": "Photoelectric Effect",
    "difficulty": "EASY",
-   "solution": "Photon energy \\(= \\frac{12400}{1000} = 12.4\\) eV.\n\n\\(K_{max} = 12.4 - 6 = 6.4\\) eV.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Photon energy \\(= \\frac{12400}{1000} = 12.4\\) eV.\n\n\\(K_{max} = 12.4 - 6 = 6.4\\) eV.\n\n**Answer: (B)**",
    "te": {
     "text": "6 eV పని ప్రమేయం కలిగిన లోహ ఉపరితలంపై 1000Å తరంగదైర్ఘ్యం గల కాంతి పతనమవుతుంది. ఫోటో ఎలక్ట్రానుల గరిష్ఠ గతిజ శక్తి",
     "options": [
@@ -4448,7 +4448,7 @@
    "chapter": "Atoms",
    "subtopic": "Bohr Model of the Hydrogen Atom",
    "difficulty": "EASY",
-   "solution": "\\(E_n = -\\frac{13.6}{n^2}\\) eV, so \\(-3.4\\) eV means \\(n = 2\\).\n\n\\(L = \\frac{nh}{2\\pi} = \\frac{2h}{2\\pi} = \\frac{h}{\\pi}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(E_n = -\\frac{13.6}{n^2}\\) eV, so \\(-3.4\\) eV means \\(n = 2\\).\n\n\\(L = \\frac{nh}{2\\pi} = \\frac{2h}{2\\pi} = \\frac{h}{\\pi}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఒక హైడ్రోజన్ పరమాణువు యొక్క ఎలక్ట్రాన్ శక్తి -3.4 eV. ఆ ఎలక్ట్రాన్ కోణీయ ద్రవ్యవేగం",
     "options": [
@@ -4486,7 +4486,7 @@
    "chapter": "Nuclei",
    "subtopic": "Radioactive Decay",
    "difficulty": "EASY",
-   "solution": "2 minutes is half a half-life, so \\(N = 10^6\\left(\\frac{1}{2}\\right)^{1/2} = \\frac{10^6}{\\sqrt{2}}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "2 minutes is half a half-life, so \\(N = 10^6\\left(\\frac{1}{2}\\right)^{1/2} = \\frac{10^6}{\\sqrt{2}}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఒక రేడియోధార్మిక ఐసోటోప్ యొక్క అర్ధజీవితకాలము 4 నిముషాలు. ఒక నిర్దిష్ఠ సమయంలో రేడియోధార్మిక కేంద్రకాల సంఖ్య \\(10^6\\) అయితే, 2 నిముషాల తర్వాత మిగిలిన రేడియోధార్మిక కేంద్రకాల సంఖ్య",
     "options": [
@@ -4524,7 +4524,7 @@
    "chapter": "Semiconductor Electronics",
    "subtopic": "Zener Diode as a Voltage Regulator",
    "difficulty": "EASY",
-   "solution": "The zener holds the load at 10 V, so the load current is \\(\\frac{10}{1000} = 10\\) mA.\n\nThe \\(200\\,\\Omega\\) resistor drops \\(18 - 10 = 8\\) V and carries \\(\\frac{8}{200} = 40\\) mA.\n\nZener current \\(= 40 - 10 = 30\\) mA.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The zener holds the load at 10 V, so the load current is \\(\\frac{10}{1000} = 10\\) mA.\n\nThe \\(200\\,\\Omega\\) resistor drops \\(18 - 10 = 8\\) V and carries \\(\\frac{8}{200} = 40\\) mA.\n\nZener current \\(= 40 - 10 = 30\\) mA.\n\n**Answer: (B)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -4571,7 +4571,7 @@
    "chapter": "Communication Systems",
    "subtopic": "Amplitude Modulation",
    "difficulty": "EASY",
-   "solution": "The side bands are at \\(f_c \\pm f_m = 2000 \\pm 20\\) kHz, i.e. 2020 kHz and 1980 kHz.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The side bands are at \\(f_c \\pm f_m = 2000 \\pm 20\\) kHz, i.e. 2020 kHz and 1980 kHz.\n\n**Answer: (B)**",
    "te": {
     "text": "2 MHz పౌనఃపున్యం మరియు 15 V గరిష్ఠ వోల్టేజి గల ఒక వాహక తరంగం, 20 kHz పౌనఃపున్యం మరియు 8 V గరిష్ఠ వోల్టేజి గల ఒక సమాచార సంకేతాన్ని మాడ్యులేట్ చేయడానికి ఉపయోగించబడింది. అయితే, ఏర్పడే పార్శ్వపట్టీల (side bands) పౌనఃపున్యాలు",
     "options": [
@@ -4609,7 +4609,7 @@
    "chapter": "Structure of Atom",
    "subtopic": "Heisenberg's Uncertainty Principle",
    "difficulty": "EASY",
-   "solution": "\\(\\Delta v = 0.02 \\times 50 = 1\\) m/s, so \\(\\Delta p = 0.05 \\times 1 = 0.05\\) kg m/s.\n\n\\(\\Delta x = \\frac{h}{4\\pi\\Delta p} = \\frac{6.626 \\times 10^{-34}}{4 \\times 3.14 \\times 0.05} \\approx 1.06 \\times 10^{-33}\\) m.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "\\(\\Delta v = 0.02 \\times 50 = 1\\) m/s, so \\(\\Delta p = 0.05 \\times 1 = 0.05\\) kg m/s.\n\n\\(\\Delta x = \\frac{h}{4\\pi\\Delta p} = \\frac{6.626 \\times 10^{-34}}{4 \\times 3.14 \\times 0.05} \\approx 1.06 \\times 10^{-33}\\) m.\n\n**Answer: (B)**",
    "te": {
     "text": "బంతి ద్రవ్యరాశి 50g మరియు దాని వేగం 50 m/s. దాని వేగాన్ని 2% లోపల ఖచ్చితత్వంతో కొలవగలిగినట్లయితే, దాని స్థానంలోని అనిశ్చితత్వం (m లలో)\n(\\(h = 6.626 \\times 10^{-34}\\) J s, \\(\\pi = 3.14\\))",
     "options": [
@@ -4647,7 +4647,7 @@
    "chapter": "Structure of Atom",
    "subtopic": "Photoelectric Effect",
    "difficulty": "EASY",
-   "solution": "Photon energy \\(= \\frac{1240}{300} \\approx 4.13\\) eV.\n\nOnly metals with a smaller work function emit electrons: Mg (3.7 eV) and Li (2.5 eV).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Photon energy \\(= \\frac{1240}{300} \\approx 4.13\\) eV.\n\nOnly metals with a smaller work function emit electrons: Mg (3.7 eV) and Li (2.5 eV).\n\n**Answer: (D)**",
    "te": {
     "text": "Mg, Cu, Ag, Li ల పని ప్రమేయం వరుసగా 3.7, 4.8, 4.3, 2.5 eV. తరంగదైర్ఘ్యము 300 nm లు గల కాంతిని వాటిపై ప్రకాశింపజేసారు. కాంతి విద్యుత్ ప్రభావానికి లోనయ్యే లోహాలు",
     "options": [
@@ -4685,7 +4685,7 @@
    "chapter": "Classification of Elements and Periodicity",
    "subtopic": "Periodic Trends",
    "difficulty": "MODERATE",
-   "solution": "A: Co and Ni both have a metallic radius of about 125 pm (III).\nB: K (\\(-2.93\\) V) and Ba (\\(-2.90\\) V) have nearly equal standard reduction potentials (IV).\nC: N and Cl both have an electronegativity of 3.0 (I).\nD: Ar and Kr have nearly the same (positive) electron gain enthalpy (II).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "A: Co and Ni both have a metallic radius of about 125 pm (III).\nB: K (\\(-2.93\\) V) and Ba (\\(-2.90\\) V) have nearly equal standard reduction potentials (IV).\nC: N and Cl both have an electronegativity of 3.0 (I).\nD: Ar and Kr have nearly the same (positive) electron gain enthalpy (II).\n\n**Answer: (D)**",
    "te": {
     "text": "క్రింది వాటిని జతపరచండి\n\n| జాబితా - I (జాబితా - II లో పేర్కొన్న ధర్మానికి సారూప్య విలువలను కలిగియున్న మూలకాల జంట) | జాబితా - II (ధర్మం) |\n|---|---|\n| A. Co, Ni | I. రుణ విద్యుదాత్మకత |\n| B. K, Ba | II. ఎలక్ట్రాన్ గ్రాహ్య ఎంథాల్పీ |\n| C. N, Cl | III. లోహ వ్యాసార్థం |\n| D. Ar, Kr | IV. ప్రమాణ క్షయకరణ శక్మము (రుణాత్మక) |\n\nసరియైన సమాధానం",
     "options": [
@@ -4723,7 +4723,7 @@
    "chapter": "Chemical Bonding and Molecular Structure",
    "subtopic": "Bond Parameters",
    "difficulty": "HARD",
-   "solution": "\\(N_2O_3\\) is \\(O=N-NO_2\\).\n\nAngles: x (O=N-N at the nitroso N, about \\(105^\\circ\\)) < z (N-N-O at the nitro N, about \\(113^\\circ\\)) < y (O-N-O of the \\(NO_2\\) group, about \\(130^\\circ\\)).\n\nLengths: p (the nitroso N=O, about 1.14 Å) < r (an N-O of the nitro group, about 1.21 Å) < q (the long, weak N-N bond, about 1.86 Å).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(N_2O_3\\) is \\(O=N-NO_2\\).\n\nAngles: x (O=N-N at the nitroso N, about \\(105^\\circ\\)) < z (N-N-O at the nitro N, about \\(113^\\circ\\)) < y (O-N-O of the \\(NO_2\\) group, about \\(130^\\circ\\)).\n\nLengths: p (the nitroso N=O, about 1.14 Å) < r (an N-O of the nitro group, about 1.21 Å) < q (the long, weak N-N bond, about 1.86 Å).\n\n**Answer: (C)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -4770,7 +4770,7 @@
    "chapter": "Chemical Bonding and Molecular Structure",
    "subtopic": "VSEPR Theory",
    "difficulty": "MODERATE",
-   "solution": "\\(BeCl_2\\) and \\(HgCl_2\\) are linear with two bond pairs and no lone pair.\n\n\\(XeF_2\\) is linear but has three lone pairs on Xe. \\(O_3\\), \\(SCl_2\\), \\(SnCl_2\\) and \\(PbCl_2\\) are bent because of lone pairs.\n\nSo the count is 2.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(BeCl_2\\) and \\(HgCl_2\\) are linear with two bond pairs and no lone pair.\n\n\\(XeF_2\\) is linear but has three lone pairs on Xe. \\(O_3\\), \\(SCl_2\\), \\(SnCl_2\\) and \\(PbCl_2\\) are bent because of lone pairs.\n\nSo the count is 2.\n\n**Answer: (A)**",
    "te": {
     "text": "క్రింది అణువులలో ఎన్ని కేంద్ర పరమాణువు పై ఒంటరి 'ఎలక్ట్రాన్ జంటలు' లేకుండా రేఖీయంగా ఉంటాయి?\n\\(BeCl_2, O_3, SCl_2, XeF_2, SnCl_2, PbCl_2, HgCl_2\\)",
     "options": [
@@ -4808,7 +4808,7 @@
    "chapter": "States of Matter",
    "subtopic": "Kinetic Molecular Theory of Gases",
    "difficulty": "EASY",
-   "solution": "\\(v_{rms} \\propto \\sqrt{T}\\), so tripling the speed needs \\(3^2 = 9\\) times the temperature: 9T.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(v_{rms} \\propto \\sqrt{T}\\), so tripling the speed needs \\(3^2 = 9\\) times the temperature: 9T.\n\n**Answer: (C)**",
    "te": {
     "text": "T(K) వద్ద, ఒక ఆదర్శవాయువు rms వేగము x m \\(s^{-1}\\). ఏ ఉష్ణోగ్రత (K లలో) వద్ద వాయు rms వేగం 3x m \\(s^{-1}\\) అవుతుంది?",
     "options": [
@@ -4846,7 +4846,7 @@
    "chapter": "Some Basic Concepts of Chemistry",
    "subtopic": "Equivalent Weight",
    "difficulty": "MODERATE",
-   "solution": "Chlorine combined \\(= 26.7 - 5.4 = 21.3\\) g \\(= 0.6\\) equivalents, so the equivalent weight of M is \\(\\frac{5.4}{0.6} = 9\\).\n\n48 g of oxygen is \\(\\frac{48}{8} = 6\\) equivalents, which combine with \\(6 \\times 9 = 54\\) g of M.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Chlorine combined \\(= 26.7 - 5.4 = 21.3\\) g \\(= 0.6\\) equivalents, so the equivalent weight of M is \\(\\frac{5.4}{0.6} = 9\\).\n\n48 g of oxygen is \\(\\frac{48}{8} = 6\\) equivalents, which combine with \\(6 \\times 9 = 54\\) g of M.\n\n**Answer: (C)**",
    "te": {
     "text": "5.4 g ల ఒక లోహం (M) క్లోరీన్ తో చర్యనొంది 26.7 g ల లోహ క్లోరైడ్‌ను ఏర్పరిచింది. 48g ల ఆక్సిజన్ తో చర్యనొందు లోహం ద్రవ్యరాశి (g లలో) ఎంత?",
     "options": [
@@ -4884,7 +4884,7 @@
    "chapter": "Chemical Thermodynamics",
    "subtopic": "Enthalpy of Combustion",
    "difficulty": "EASY",
-   "solution": "\\(CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O\\).\n\n\\(\\Delta_cH^\\ominus = (-y) + 2(-z) - (-x) = -(y + 2z - x)\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O\\).\n\n\\(\\Delta_cH^\\ominus = (-y) + 2(-z) - (-x) = -(y + 2z - x)\\).\n\n**Answer: (A)**",
    "te": {
     "text": "మీథేన్ ను దహనం గావిస్తే \\(CO_2(g)\\) మరియు \\(H_2O(l)\\) లు ఏర్పడుతాయి. 298 K వద్ద \\(CH_4(g)\\) యొక్క దహన ఎంథాల్పీ (\\(\\Delta_cH^\\ominus\\ kJ\\,mol^{-1}\\) లలో) ఎంత?\n(\\(\\Delta_fH^\\ominus(CH_4(g)) = -x\\ kJ\\,mol^{-1};\\ \\Delta_fH^\\ominus(CO_2(g)) = -y\\ kJ\\,mol^{-1};\\ \\Delta_fH^\\ominus(H_2O(l)) = -z\\ kJ\\,mol^{-1}\\))",
     "options": [
@@ -4922,7 +4922,7 @@
    "chapter": "Chemical Thermodynamics",
    "subtopic": "Basic Terms and Calorimetry",
    "difficulty": "MODERATE",
-   "solution": "I is true: in a bomb calorimeter the reaction runs at constant volume and the heat it releases is measured as the heat absorbed by the surrounding water (and calorimeter).\n\nII is true: heat capacity depends on the amount of substance.\n\nIII is false: entropy is measured in \\(J\\,K^{-1}\\), not J K.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "I is true: in a bomb calorimeter the reaction runs at constant volume and the heat it releases is measured as the heat absorbed by the surrounding water (and calorimeter).\n\nII is true: heat capacity depends on the amount of substance.\n\nIII is false: entropy is measured in \\(J\\,K^{-1}\\), not J K.\n\n**Answer: (B)**",
    "te": {
     "text": "క్రింది వాటిలో సరియైన వ్యాఖ్యలను గుర్తించండి\nI. స్థిరఘనపరిమాణంవద్ద, ఒక రసాయన చర్యలో నీటిచే శోషించబడిన ఉష్ణాన్ని, బాంబ్ కేలోరిమీటర్ నుపయోగించి నిర్ధారించవచ్చు\nII. ఉష్ణధారణ ఒక విస్తార ధర్మము\nIII. ఎంట్రోపి ప్రమాణాలు J K\n\nసరియైన సమాధానము (only = మాత్రమే)",
     "options": [
@@ -4960,7 +4960,7 @@
    "chapter": "Equilibrium",
    "subtopic": "Equilibrium Constant",
    "difficulty": "EASY",
-   "solution": "If x mol of C forms, \\([C] = [D] = x\\), \\([A] = 2 - x\\), \\([B] = 1 - x\\). \\(x = 3(1 - x)\\) gives \\(x = 0.75\\).\n\n\\(K_c = \\frac{0.75 \\times 0.75}{1.25 \\times 0.25} = 1.8\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "If x mol of C forms, \\([C] = [D] = x\\), \\([A] = 2 - x\\), \\([B] = 1 - x\\). \\(x = 3(1 - x)\\) gives \\(x = 0.75\\).\n\n\\(K_c = \\frac{0.75 \\times 0.75}{1.25 \\times 0.25} = 1.8\\).\n\n**Answer: (D)**",
    "te": {
     "text": "క్రింది చర్యను పరిశీలించండి\n\\(A(g) + B(g) \\overset{T(K)}{\\rightleftharpoons} C(g) + D(g)\\)\nఒక 1L మూసిన పాత్రలో 2 మోల్ ల A(వా) మరియు 1 మోల్ B(వా) లను తీసుకొని T(K) వరకు వేడి చేసారు. సమతాస్థితి వద్ద, C(వా) గాఢత, B(వా) గాఢతకు మూడురెట్లు. \\(K_c\\) విలువ ఎంత?",
     "options": [
@@ -4998,7 +4998,7 @@
    "chapter": "Equilibrium",
    "subtopic": "Ionisation of Polybasic Acids",
    "difficulty": "MODERATE",
-   "solution": "\\(K_{a1}K_{a2} = \\frac{[H^+]^2[A^{2-}]}{[H_2A]} = [H^+]^2\\) when \\([A^{2-}] = [H_2A]\\).\n\n\\([H^+] = \\sqrt{3.6 \\times 10^{-6}} \\approx 1.9 \\times 10^{-3}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(K_{a1}K_{a2} = \\frac{[H^+]^2[A^{2-}]}{[H_2A]} = [H^+]^2\\) when \\([A^{2-}] = [H_2A]\\).\n\n\\([H^+] = \\sqrt{3.6 \\times 10^{-6}} \\approx 1.9 \\times 10^{-3}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "\\(H_2A\\) యొక్క వియోగ స్థిరాంకాలు వరుసగా \\(K_{a1} = 6 \\times 10^{-2}\\) మరియు \\(K_{a2} = 6 \\times 10^{-5}\\). సమతాస్థితి వద్ద, \\([A^{2-}] = [H_2A]\\). సమతాస్థితి వద్ద, \\(H^+\\) గాఢత దాదాపుగా ఎంత?",
     "options": [
@@ -5036,7 +5036,7 @@
    "chapter": "Hydrogen",
    "subtopic": "Hydrides",
    "difficulty": "MODERATE",
-   "solution": "In most metallic (interstitial) hydrides the metal lattice changes on taking up hydrogen. The exceptions are Ni, Pd, Ce and Ac, whose hydrides keep the lattice of the parent metal.\n\nOf the pairs given, only Ni, Pd are both exceptions.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "In most metallic (interstitial) hydrides the metal lattice changes on taking up hydrogen. The exceptions are Ni, Pd, Ce and Ac, whose hydrides keep the lattice of the parent metal.\n\nOf the pairs given, only Ni, Pd are both exceptions.\n\n**Answer: (C)**",
    "te": {
     "text": "ఏ లోహాల సమితి యొక్క అల్పాంతరాళ హైడ్రైడ్‌లు మాతృ లోహాల మాదిరిగానే జాలకాలను కలిగి ఉంటాయి?",
     "options": [
@@ -5074,7 +5074,7 @@
    "chapter": "The s-Block Elements",
    "subtopic": "Nitrates of Alkali and Alkaline Earth Metals",
    "difficulty": "EASY",
-   "solution": "Unlike other alkali metal nitrates, lithium nitrate decomposes like the alkaline earth nitrates:\n\\(4LiNO_3 \\rightarrow 2Li_2O + 4NO_2 + O_2\\)\n\\(2Ca(NO_3)_2 \\rightarrow 2CaO + 4NO_2 + O_2\\)\n\nBoth give brown \\(NO_2\\) fumes and oxygen, which supports combustion.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Unlike other alkali metal nitrates, lithium nitrate decomposes like the alkaline earth nitrates:\n\\(4LiNO_3 \\rightarrow 2Li_2O + 4NO_2 + O_2\\)\n\\(2Ca(NO_3)_2 \\rightarrow 2CaO + 4NO_2 + O_2\\)\n\nBoth give brown \\(NO_2\\) fumes and oxygen, which supports combustion.\n\n**Answer: (B)**",
    "te": {
     "text": "లిథియం నైట్రేట్ మరియు కాల్షియం నైట్రేట్లను వేర్వేరు పరీక్ష నాళికలలో వేడిచేసినప్పుడు, క్రింది పరిశీలనలలో ఏది రెండింటికీ ఒకేలా ఉంటుంది?",
     "options": [
@@ -5112,7 +5112,7 @@
    "chapter": "The p-Block Elements",
    "subtopic": "Uses of Boron and its Compounds",
    "difficulty": "MODERATE",
-   "solution": "Boron fibres are used to make bullet-proof vests and light composite materials for aircraft. Glass wool and fibre glass are made using borax, not boron fibres.\n\nThe other three pairs are correct.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Boron fibres are used to make bullet-proof vests and light composite materials for aircraft. Glass wool and fibre glass are made using borax, not boron fibres.\n\nThe other three pairs are correct.\n\n**Answer: (A)**",
    "te": {
     "text": "క్రింది వాటిలో దేనియందు బోరాన్ మరియు బోరాన్ సంబంధిత పదార్థాలు, దాని ఎదురుగా సూచించిన అనువర్తనంతో సరిగ్గా జత చేయబడలేదు?",
     "options": [
@@ -5150,7 +5150,7 @@
    "chapter": "The p-Block Elements",
    "subtopic": "Oxides of Group 14 Elements",
    "difficulty": "MODERATE",
-   "solution": "\\(CO_2\\) and \\(GeO_2\\) are acidic, CO is neutral and GeO is distinctly acidic.\n\n\\(SnO_2\\), \\(PbO_2\\), SnO and PbO are amphoteric: 4.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(CO_2\\) and \\(GeO_2\\) are acidic, CO is neutral and GeO is distinctly acidic.\n\n\\(SnO_2\\), \\(PbO_2\\), SnO and PbO are amphoteric: 4.\n\n**Answer: (D)**",
    "te": {
     "text": "ఈ క్రింది వాటిలో ద్విస్వభావ ఆక్సైడ్ల సంఖ్య\n\\(CO_2,\\ GeO_2,\\ SnO_2,\\ PbO_2,\\ CO,\\ GeO,\\ SnO,\\ PbO\\)\nసరైన సమాధానం",
     "options": [
@@ -5188,7 +5188,7 @@
    "chapter": "Environmental Chemistry",
    "subtopic": "Ozone Depletion",
    "difficulty": "EASY",
-   "solution": "UV light splits CFCs: \\(CF_2Cl_2 \\rightarrow {}^{\\bullet}CF_2Cl + Cl^{\\bullet}\\). The chlorine radical attacks ozone, \\(Cl^{\\bullet} + O_3 \\rightarrow ClO^{\\bullet} + O_2\\), and \\(ClO^{\\bullet} + O \\rightarrow Cl^{\\bullet} + O_2\\) regenerates it, so \\(Cl^{\\bullet}\\) carries the chain.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "UV light splits CFCs: \\(CF_2Cl_2 \\rightarrow {}^{\\bullet}CF_2Cl + Cl^{\\bullet}\\). The chlorine radical attacks ozone, \\(Cl^{\\bullet} + O_3 \\rightarrow ClO^{\\bullet} + O_2\\), and \\(ClO^{\\bullet} + O \\rightarrow Cl^{\\bullet} + O_2\\) regenerates it, so \\(Cl^{\\bullet}\\) carries the chain.\n\n**Answer: (B)**",
    "te": {
     "text": "క్రింది ఏ స్వేచ్ఛాప్రాతిపదిక, ఓజోను తరుగుదలకు కారణమైన గొలుసు చర్యను ప్రారంభిస్తుంది?",
     "options": [
@@ -5226,7 +5226,7 @@
    "chapter": "Organic Chemistry - Some Basic Principles and Techniques",
    "subtopic": "Methods of Purification",
    "difficulty": "EASY",
-   "solution": "Liquids whose boiling points are far apart separate by simple distillation. When the boiling points are close, the vapours of both rise together and fractional distillation (with a fractionating column) is needed.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Liquids whose boiling points are far apart separate by simple distillation. When the boiling points are close, the vapours of both rise together and fractional distillation (with a fractionating column) is needed.\n\n**Answer: (B)**",
    "te": {
     "text": "ఒక మిశ్రమము (X), బాష్పీభవన స్థానాలలో ఎక్కువ తేడా ఉన్న రెండు ద్రవాలను కలిగి ఉంది. వేరొక మిశ్రమం (Y) బాష్పీభవన స్థానాలలో తేడా ఎక్కువ లేని రెండు ద్రవాలను కలిగి ఉంది. మిశ్రమాలు X మరియు Y లను వేరు చేసే పద్ధతులు వరుసగా",
     "options": [
@@ -5264,7 +5264,7 @@
    "chapter": "Alcohols, Phenols and Ethers",
    "subtopic": "Preparation of Alcohols",
    "difficulty": "MODERATE",
-   "solution": "I: acid-catalysed hydration follows Markovnikov's rule, so OH goes to the tertiary carbon: X is 2-methylpropan-2-ol, \\((CH_3)_3COH\\).\n\nII: \\(KMnO_4\\) oxidises the tertiary C-H of 2-methylpropane to C-OH, so Y is also \\((CH_3)_3COH\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "I: acid-catalysed hydration follows Markovnikov's rule, so OH goes to the tertiary carbon: X is 2-methylpropan-2-ol, \\((CH_3)_3COH\\).\n\nII: \\(KMnO_4\\) oxidises the tertiary C-H of 2-methylpropane to C-OH, so Y is also \\((CH_3)_3COH\\).\n\n**Answer: (C)**",
    "crop": {
     "from": "options"
    },
@@ -5305,7 +5305,7 @@
    "chapter": "Organic Chemistry - Some Basic Principles and Techniques",
    "subtopic": "IUPAC Nomenclature",
    "difficulty": "EASY",
-   "solution": "X: the longest chain has seven carbons, with a methyl on C-3 and an ethyl on C-4. Substituents are listed alphabetically, so the name is 4-ethyl-3-methylheptane.\n\nY: the OH is on C-2 of a four-carbon chain that carries a phenyl group on C-1: 1-phenylbutan-2-ol.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "X: the longest chain has seven carbons, with a methyl on C-3 and an ethyl on C-4. Substituents are listed alphabetically, so the name is 4-ethyl-3-methylheptane.\n\nY: the OH is on C-2 of a four-carbon chain that carries a phenyl group on C-1: 1-phenylbutan-2-ol.\n\n**Answer: (B)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -5352,7 +5352,7 @@
    "chapter": "Solid State",
    "subtopic": "Voids and Formula of a Compound",
    "difficulty": "EASY",
-   "solution": "N atoms of B make 2N tetrahedral voids, and A fills \\(\\frac{2}{3} \\times 2N = \\frac{4N}{3}\\) of them.\n\nA : B \\(= \\frac{4}{3} : 1 = 4 : 3\\), so the formula is \\(A_4B_3\\).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "N atoms of B make 2N tetrahedral voids, and A fills \\(\\frac{2}{3} \\times 2N = \\frac{4N}{3}\\) of them.\n\nA : B \\(= \\frac{4}{3} : 1 = 4 : 3\\), so the formula is \\(A_4B_3\\).\n\n**Answer: (B)**",
    "te": {
     "text": "మూలకం B యొక్క పరమాణువులు షట్కోణీయ సన్నిహిత కూర్పు (hcp) జాలకంను ఏర్పరుస్తాయి. మరియు మూలకం A యొక్క పరమాణువులు \\(\\frac{2}{3}\\) వ వంతు టెట్రాహెడ్రల్ రంధ్రాలను ఆక్రమిస్తాయి. A మరియు B మూలకాలచే ఏర్పడే సమ్మేళనం ఫార్ములా",
     "options": [
@@ -5390,7 +5390,7 @@
    "chapter": "Solutions",
    "subtopic": "Depression of Freezing Point",
    "difficulty": "EASY",
-   "solution": "\\(\\Delta T_f = K_f \\cdot \\frac{w/M}{W}\\): \\(1.05 = 1.86 \\times \\frac{1.0/M}{0.0204}\\).\n\n\\(M = \\frac{1.86}{1.05 \\times 0.0204} \\approx 86.8\\ g\\,mol^{-1}\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "\\(\\Delta T_f = K_f \\cdot \\frac{w/M}{W}\\): \\(1.05 = 1.86 \\times \\frac{1.0/M}{0.0204}\\).\n\n\\(M = \\frac{1.86}{1.05 \\times 0.0204} \\approx 86.8\\ g\\,mol^{-1}\\).\n\n**Answer: (C)**",
    "te": {
     "text": "1.0 g అవిద్యుద్విశ్లేష్యక మరియు అబాష్పశీల ద్రావితం (X) ను 20.4 g నీటిలో కరిగించారు. 760 mm Hg వద్ద ద్రావణం యొక్క ఘనీభవన స్థానం \\(-1.05^\\circ C\\) అని తెలిసింది. ద్రావితం యొక్క మోలార్ ద్రవ్యరాశి (\\(g\\,mol^{-1}\\) లలో)\n(\\(K_f(H_2O) = 1.86\\ K\\,kg\\,mol^{-1}\\))",
     "options": [
@@ -5428,7 +5428,7 @@
    "chapter": "Electrochemistry",
    "subtopic": "Gibbs Energy and Cell EMF",
    "difficulty": "EASY",
-   "solution": "\\(E^\\circ_{cell} = 0.34 - (-1.66) = 2.00\\) V and 6 electrons are transferred.\n\n\\(\\Delta G^\\circ = -nFE^\\circ = -6 \\times 96500 \\times 2.00 = -1158000\\) J \\(= -1158\\ kJ\\,mol^{-1}\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "\\(E^\\circ_{cell} = 0.34 - (-1.66) = 2.00\\) V and 6 electrons are transferred.\n\n\\(\\Delta G^\\circ = -nFE^\\circ = -6 \\times 96500 \\times 2.00 = -1158000\\) J \\(= -1158\\ kJ\\,mol^{-1}\\).\n\n**Answer: (A)**",
    "te": {
     "text": "క్రింద ఇవ్వబడిన ఘటచర్యకు \\(\\Delta G^\\circ\\) (\\(kJ\\,mol^{-1}\\) లలో)\n\\(2Al(s) + 3Cu^{2+}(aq) \\rightarrow 2Al^{3+}(aq) + 3Cu(s)\\)\n(ఇచ్చినది: \\(E^\\circ_{Al^{3+}|Al} = -1.66\\ V;\\ E^\\circ_{Cu^{2+}|Cu} = +0.34\\ V;\\ F = 96500\\ C\\,mol^{-1}\\))",
     "options": [
@@ -5466,7 +5466,7 @@
    "chapter": "Electrochemistry",
    "subtopic": "Faraday's Laws of Electrolysis",
    "difficulty": "EASY",
-   "solution": "Charge \\(= 965 \\times 1000 = 965000\\) C \\(= 10\\) F.\n\n\\(Al^{3+} + 3e^- \\rightarrow Al\\), so 10 F deposit \\(\\frac{10}{3}\\) mol \\(= \\frac{10}{3} \\times 27 = 90\\) g.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Charge \\(= 965 \\times 1000 = 965000\\) C \\(= 10\\) F.\n\n\\(Al^{3+} + 3e^- \\rightarrow Al\\), so 10 F deposit \\(\\frac{10}{3}\\) mol \\(= \\frac{10}{3} \\times 27 = 90\\) g.\n\n**Answer: (B)**",
    "te": {
     "text": "గలన \\(Al_2O_3\\) ను కార్బన్ ఎలక్ట్రోడ్ ల మధ్య విద్యుద్విశ్లేషణం గావించారు. దీని ద్వారా 965 ఆంపియర్ల విద్యుత్తును 1000 సెకనుల పాటు ప్రవహింపజేసినప్పుడు ఉత్పత్తి అయ్యే అల్యూమినియం ద్రవ్యరాశి (g లలో)\n(\\(F = 96500\\ C\\,mol^{-1}\\))",
     "options": [
@@ -5504,7 +5504,7 @@
    "chapter": "Chemical Kinetics",
    "subtopic": "Arrhenius Equation",
    "difficulty": "MODERATE",
-   "solution": "\\(k_2 = \\frac{0.693}{138.6} = 5 \\times 10^{-3}\\ s^{-1}\\), so \\(\\frac{k_2}{k_1} = 20\\).\n\n\\(\\log 20 = \\frac{E_a}{2.303R}\\left(\\frac{1}{573} - \\frac{1}{T_2}\\right)\\): \\(1.30 = \\frac{42000}{4.606}\\left(\\frac{1}{573} - \\frac{1}{T_2}\\right)\\).\n\n\\(\\frac{1}{573} - \\frac{1}{T_2} = 1.43 \\times 10^{-4}\\), giving \\(T_2 \\approx 625\\) K.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "\\(k_2 = \\frac{0.693}{138.6} = 5 \\times 10^{-3}\\ s^{-1}\\), so \\(\\frac{k_2}{k_1} = 20\\).\n\n\\(\\log 20 = \\frac{E_a}{2.303R}\\left(\\frac{1}{573} - \\frac{1}{T_2}\\right)\\): \\(1.30 = \\frac{42000}{4.606}\\left(\\frac{1}{573} - \\frac{1}{T_2}\\right)\\).\n\n\\(\\frac{1}{573} - \\frac{1}{T_2} = 1.43 \\times 10^{-4}\\), giving \\(T_2 \\approx 625\\) K.\n\n**Answer: (D)**",
    "te": {
     "text": "\\(300^\\circ C\\) వద్ద ఎజోమీథేన్ వియోగం ప్రథమ క్రమాంక గతిక శాస్త్రాన్ని అనుసరిస్తుంది. ఈ ఉష్ణోగ్రత వద్ద చర్య యొక్క రేటు స్థిరాంకం \\(2.5 \\times 10^{-4}s^{-1}\\). చర్య యొక్క ఉత్తేజిత శక్తి \\(42\\ kcal\\,mol^{-1}\\) అయినచో, ఏ ఉష్ణోగ్రత (K లలో) వద్ద చర్య యొక్క అర్ధాయువు 138.6 సెకనులుగా ఉంటుంది?\n(\\(R = 2\\ cal\\,K^{-1}mol^{-1}, \\log 20 = 1.30\\))",
     "options": [
@@ -5542,7 +5542,7 @@
    "chapter": "Surface Chemistry",
    "subtopic": "Coagulation of Colloids",
    "difficulty": "MODERATE",
-   "solution": "By the Hardy-Schulze rule, the ion opposite in charge to the sol coagulates it, and the higher its charge the better.\n\nHydrated ferric oxide is a positive sol, so the anion of highest charge, \\([Fe(CN)_6]^{4-}\\), works best. CdS is a negative sol, so \\(Al^{3+}\\) works best.\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "By the Hardy-Schulze rule, the ion opposite in charge to the sol coagulates it, and the higher its charge the better.\n\nHydrated ferric oxide is a positive sol, so the anion of highest charge, \\([Fe(CN)_6]^{4-}\\), works best. CdS is a negative sol, so \\(Al^{3+}\\) works best.\n\n**Answer: (C)**",
    "te": {
     "text": "\\(Fe_2O_3 \\cdot xH_2O\\) మరియు \\(CdS\\) సాల్ లను స్కందనం గావించటంలో మిక్కిలి ప్రాభావికమైన అయాన్ల సరైన జంటను గుర్తించుము",
     "options": [
@@ -5580,7 +5580,7 @@
    "chapter": "Surface Chemistry",
    "subtopic": "Physisorption and Chemisorption",
    "difficulty": "EASY",
-   "solution": "Chemisorption forms chemical bonds with the surface, so it is highly specific (I), depends on the nature of the gas (III) and forms a single layer (IV).\n\nIt is irreversible, so II is false.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Chemisorption forms chemical bonds with the surface, so it is highly specific (I), depends on the nature of the gas (III) and forms a single layer (IV).\n\nIt is irreversible, so II is false.\n\n**Answer: (D)**",
    "te": {
     "text": "రసాయన అధిశోషణంకు సంబంధించి క్రిందివాటిలో ఏవి సరైన వ్యాఖ్యలు?\nI. ఇది స్వభావంలో అత్యధిక విశిష్టతను కనబరుస్తుంది\nII. ఇది ద్విగత స్వభావాన్ని కల్గి ఉంటుంది\nIII. ఇది వాయువు స్వభావంపై ఆధారపడి ఉంటుంది\nIV. ఇది ఏకపొర అధిశోషణం\n\nసరైన సమాధానం (only = మాత్రమే)",
     "options": [
@@ -5618,7 +5618,7 @@
    "chapter": "General Principles and Processes of Isolation of Elements",
    "subtopic": "Refining of Metals",
    "difficulty": "EASY",
-   "solution": "In the van Arkel method impure titanium is heated with iodine to form volatile \\(TiI_4\\), which decomposes on a hot tungsten filament to give pure titanium.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "In the van Arkel method impure titanium is heated with iodine to form volatile \\(TiI_4\\), which decomposes on a hot tungsten filament to give pure titanium.\n\n**Answer: (B)**",
    "te": {
     "text": "టైటానియం శోధనంకు ఏ పద్ధతిని ఉపయోగిస్తారు?",
     "options": [
@@ -5656,7 +5656,7 @@
    "chapter": "The p-Block Elements",
    "subtopic": "Oxoacids of Phosphorus",
    "difficulty": "MODERATE",
-   "solution": "Phosphonic (phosphorous) acid, \\(H_3PO_3\\), reacts with \\(PCl_3\\) to give pyrophosphorous acid, \\(H_4P_2O_5\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Phosphonic (phosphorous) acid, \\(H_3PO_3\\), reacts with \\(PCl_3\\) to give pyrophosphorous acid, \\(H_4P_2O_5\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఫాస్ఫోనిక్ ఆమ్లంను \\(PCl_3\\) తో చర్య జరిపితే ఏర్పడు ఆక్సోఆమ్లం క్రింది వాటిలో ఏది?",
     "options": [
@@ -5694,7 +5694,7 @@
    "chapter": "The p-Block Elements",
    "subtopic": "Ozone and Sulphur Dioxide",
    "difficulty": "EASY",
-   "solution": "Both molecules are bent, both are resonance hybrids, and both central atoms are \\(sp^2\\) hybridised.\n\nTheir bond angles differ: about \\(117^\\circ\\) in \\(O_3\\) and \\(119.5^\\circ\\) in \\(SO_2\\).\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Both molecules are bent, both are resonance hybrids, and both central atoms are \\(sp^2\\) hybridised.\n\nTheir bond angles differ: about \\(117^\\circ\\) in \\(O_3\\) and \\(119.5^\\circ\\) in \\(SO_2\\).\n\n**Answer: (D)**",
    "te": {
     "text": "ఓజోన్ మరియు సల్ఫర్ డై ఆక్సైడ్ ల నిర్మాణాలకు సంబంధించి సరికాని వ్యాఖ్య ఏది?",
     "options": [
@@ -5732,7 +5732,7 @@
    "chapter": "The d- and f-Block Elements",
    "subtopic": "Ionisation Enthalpy and Magnetic Moment",
    "difficulty": "MODERATE",
-   "solution": "The third ionisation of Mn removes an electron from the stable half-filled \\(3d^5\\) of \\(Mn^{2+}\\), so Mn has the highest third ionisation enthalpy.\n\n\\(Mn^{3+}\\) is \\(3d^4\\) with 4 unpaired electrons: \\(\\mu = \\sqrt{4 \\times 6} = \\sqrt{24} \\approx 4.90\\) BM.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "The third ionisation of Mn removes an electron from the stable half-filled \\(3d^5\\) of \\(Mn^{2+}\\), so Mn has the highest third ionisation enthalpy.\n\n\\(Mn^{3+}\\) is \\(3d^4\\) with 4 unpaired electrons: \\(\\mu = \\sqrt{4 \\times 6} = \\sqrt{24} \\approx 4.90\\) BM.\n\n**Answer: (B)**",
    "te": {
     "text": "\\(Ti, V, Cr, Mn, Fe\\) మూలకాలలో అత్యధిక మూడవ అయొనైజేషన్ ఎంథాల్పీ గల మూలకం యొక్క భ్రమణ ఆధారిత అయస్కాంత భ్రామకం (BM లలో) దాని +3 స్థితి లో",
     "options": [
@@ -5770,7 +5770,7 @@
    "chapter": "Coordination Compounds",
    "subtopic": "Ligands and Denticity",
    "difficulty": "EASY",
-   "solution": "An ambidentate ligand can bind through either of two different donor atoms.\n\n\\(NO_2^-\\) binds through N or O, \\(CN^-\\) through C or N, and \\(SCN^-\\) through S or N, so all three are ambidentate. Each other set has a ligand with only one way to bind, such as \\(NH_3\\), oxalate or \\((CH_3)_3P\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "An ambidentate ligand can bind through either of two different donor atoms.\n\n\\(NO_2^-\\) binds through N or O, \\(CN^-\\) through C or N, and \\(SCN^-\\) through S or N, so all three are ambidentate. Each other set has a ligand with only one way to bind, such as \\(NH_3\\), oxalate or \\((CH_3)_3P\\).\n\n**Answer: (A)**",
    "te": {
     "text": "ఏంబిడెంటేట్ లైగాండ్ లు మాత్రమే ఉన్న సరైన సమితిని గుర్తించుము",
     "options": [
@@ -5808,7 +5808,7 @@
    "chapter": "Polymers",
    "subtopic": "Condensation Polymers",
    "difficulty": "EASY",
-   "solution": "Glyptal, PHBV and Dacron are polyesters, so each carries the ester \\(-COO-\\) linkage.\n\nBakelite is a phenol-formaldehyde polymer: its phenol rings are joined by \\(-CH_2-\\) bridges, with no ester group.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Glyptal, PHBV and Dacron are polyesters, so each carries the ester \\(-COO-\\) linkage.\n\nBakelite is a phenol-formaldehyde polymer: its phenol rings are joined by \\(-CH_2-\\) bridges, with no ester group.\n\n**Answer: (A)**",
    "te": {
     "text": "క్రింది ఏ పాలిమర్ నిర్మాణం నందు \\(-COO-\\) బంధం ఉండదు?",
     "options": [
@@ -5846,7 +5846,7 @@
    "chapter": "Biomolecules",
    "subtopic": "Amino Acids",
    "difficulty": "EASY",
-   "solution": "Alanine has a methyl side chain (III), leucine an isobutyl side chain (I), serine a hydroxymethyl group (II) and cysteine a thiol group \\(-CH_2SH\\) (IV).\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "Alanine has a methyl side chain (III), leucine an isobutyl side chain (I), serine a hydroxymethyl group (II) and cysteine a thiol group \\(-CH_2SH\\) (IV).\n\n**Answer: (B)**",
    "te": {
     "text": "క్రింది వాటిని జతపరుచుము\n\n| జాబితా - I (ఎమినో ఆమ్లం పేరు) | జాబితా - II (\\(H_2N-CH(R)-COOH\\) లో R భాగం) |\n|---|---|\n| A. ఎలనైన్ | I. \\(-CH_2-CH(CH_3)_2\\) |\n| B. లూసీన్ | II. \\(-CH_2-OH\\) |\n| C. సెరైన్ | III. \\(-CH_3\\) |\n| D. సిస్టీన్ | IV. \\(-CH_2SH\\) |\n\nసరైన సమాధానం",
     "options": [
@@ -5884,7 +5884,7 @@
    "chapter": "Chemistry in Everyday Life",
    "subtopic": "Drugs and Their Action",
    "difficulty": "EASY",
-   "solution": "Aspirin inhibits the synthesis of prostaglandins, which stimulate inflammation, so Statement I is correct.\n\nIproniazid is an antidepressant that inhibits the enzyme (monoamine oxidase) that degrades noradrenaline, so Statement II is correct.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Aspirin inhibits the synthesis of prostaglandins, which stimulate inflammation, so Statement I is correct.\n\nIproniazid is an antidepressant that inhibits the enzyme (monoamine oxidase) that degrades noradrenaline, so Statement II is correct.\n\n**Answer: (A)**",
    "te": {
     "text": "క్రింద రెండు వ్యాఖ్యలు ఇవ్వబడ్డాయి\nవ్యాఖ్య I: కణజాలాల్లో వచ్చే మంటలకు కారణమయిన రసాయన పదార్థాల ఉత్పత్తిని ఆస్పిరిన్ తగ్గిస్తుంది\nవ్యాఖ్య II: నార్ఎడ్రినలిన్ క్రమ పతన క్రియను ఉత్ప్రేరణం చేసే ఎంజైమ్ ను ఇప్రోనియజిడ్ నిరోధిస్తుంది\nసరియైన సమాధానము",
     "options": [
@@ -5961,7 +5961,7 @@
    "chapter": "Hydrocarbons",
    "subtopic": "Addition Reactions of Alkenes and Alkynes",
    "difficulty": "MODERATE",
-   "solution": "The \\(C_4H_8\\) isomer with cis-trans isomerism is but-2-ene, and adding \\(Br_2\\) gives B = 2,3-dibromobutane.\n\nA \\(C_4H_6\\) that forms a sodium salt with \\(NaNH_2\\) has an acidic terminal hydrogen, so C is but-1-yne. Adding HBr twice by Markovnikov's rule puts both bromines on C-2: D = 2,2-dibromobutane.\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "The \\(C_4H_8\\) isomer with cis-trans isomerism is but-2-ene, and adding \\(Br_2\\) gives B = 2,3-dibromobutane.\n\nA \\(C_4H_6\\) that forms a sodium salt with \\(NaNH_2\\) has an acidic terminal hydrogen, so C is but-1-yne. Adding HBr twice by Markovnikov's rule puts both bromines on C-2: D = 2,2-dibromobutane.\n\n**Answer: (A)**",
    "crop": {
     "from": "options"
    },
@@ -6002,7 +6002,7 @@
    "chapter": "Alcohols, Phenols and Ethers",
    "subtopic": "Preparation of Phenols and Ethers",
    "difficulty": "MODERATE",
-   "solution": "Warming benzenediazonium chloride with water at 283 K gives phenol (X). NaOH makes sodium phenoxide, and \\(C_2H_5Cl\\) turns it into ethoxybenzene (Y) by Williamson synthesis.\n\nThe \\(-OC_2H_5\\) group directs Friedel-Crafts acetylation to the para position, giving 4-ethoxyacetophenone. Clemmensen reduction (Zn-Hg/HCl) turns \\(-COCH_3\\) into \\(-CH_2CH_3\\), so Z is 1-ethoxy-4-ethylbenzene.\n\n**Answer: (D)**\n\n**Answer: (D)**",
+   "solution": "Warming benzenediazonium chloride with water at 283 K gives phenol (X). NaOH makes sodium phenoxide, and \\(C_2H_5Cl\\) turns it into ethoxybenzene (Y) by Williamson synthesis.\n\nThe \\(-OC_2H_5\\) group directs Friedel-Crafts acetylation to the para position, giving 4-ethoxyacetophenone. Clemmensen reduction (Zn-Hg/HCl) turns \\(-COCH_3\\) into \\(-CH_2CH_3\\), so Z is 1-ethoxy-4-ethylbenzene.\n\n**Answer: (D)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -6050,7 +6050,7 @@
    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
    "subtopic": "Preparation of Carboxylic Acids",
    "difficulty": "HARD",
-   "solution": "Glucose heated with HI gives n-hexane (X). Over \\(V_2O_5\\) at 773 K and 10-20 atm, n-hexane is aromatised to benzene (Y). Friedel-Crafts acetylation gives acetophenone, and alkaline \\(KMnO_4\\) followed by acid oxidises it to benzoic acid, \\(C_6H_5COOH\\) (Z).\n\nIn benzoic acid there are 15 \\(\\sigma\\) bonds (6 ring C-C, 5 C-H, 1 ring-to-carboxyl C-C, 1 C=O, 1 C-O, 1 O-H), so 30 \\(\\sigma\\) electrons. There are 4 \\(\\pi\\) bonds (3 in the ring, 1 in C=O), so 8 \\(\\pi\\) electrons.\n\nRatio \\(= 30 : 8 = 15 : 4\\).\n\n**Answer: (A)**\n\n**Answer: (A)**",
+   "solution": "Glucose heated with HI gives n-hexane (X). Over \\(V_2O_5\\) at 773 K and 10-20 atm, n-hexane is aromatised to benzene (Y). Friedel-Crafts acetylation gives acetophenone, and alkaline \\(KMnO_4\\) followed by acid oxidises it to benzoic acid, \\(C_6H_5COOH\\) (Z).\n\nIn benzoic acid there are 15 \\(\\sigma\\) bonds (6 ring C-C, 5 C-H, 1 ring-to-carboxyl C-C, 1 C=O, 1 C-O, 1 O-H), so 30 \\(\\sigma\\) electrons. There are 4 \\(\\pi\\) bonds (3 in the ring, 1 in C=O), so 8 \\(\\pi\\) electrons.\n\nRatio \\(= 30 : 8 = 15 : 4\\).\n\n**Answer: (A)**",
    "crop": {
     "from": "s1",
     "box": [
@@ -6097,7 +6097,7 @@
    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
    "subtopic": "Cannizzaro Reaction",
    "difficulty": "MODERATE",
-   "solution": "Benzaldehyde has no \\(\\alpha\\)-hydrogen, so concentrated KOH brings about the Cannizzaro reaction: benzyl alcohol and potassium benzoate.\n\nAcid frees benzoic acid, which on heating with benzyl alcohol forms the ester benzyl benzoate, \\(C_6H_5CO_2CH_2C_6H_5\\).\n\n**Answer: (C)**\n\n**Answer: (C)**",
+   "solution": "Benzaldehyde has no \\(\\alpha\\)-hydrogen, so concentrated KOH brings about the Cannizzaro reaction: benzyl alcohol and potassium benzoate.\n\nAcid frees benzoic acid, which on heating with benzyl alcohol forms the ester benzyl benzoate, \\(C_6H_5CO_2CH_2C_6H_5\\).\n\n**Answer: (C)**",
    "te": {
     "text": "ఇచ్చిన చర్యా క్రమంలో C ను గుర్తించుము\n\n\\(C_6H_5CHO \\xrightarrow{\\text{Conc. KOH}} A + B \\xrightarrow[\\Delta]{H^{\\oplus}} C\\)",
     "options": [
@@ -6135,7 +6135,7 @@
    "chapter": "Amines",
    "subtopic": "Hinsberg Test",
    "difficulty": "EASY",
-   "solution": "N-Ethylbenzenesulphonamide, \\(C_6H_5SO_2NHC_2H_5\\), comes from ethylamine (a 1° amine) and benzenesulphonyl chloride, so II is true and III is false.\n\nThe H on nitrogen is acidic because of the strongly electron-withdrawing sulphonyl group, so the compound dissolves in alkali: I is true.\n\n**Answer: (B)**\n\n**Answer: (B)**",
+   "solution": "N-Ethylbenzenesulphonamide, \\(C_6H_5SO_2NHC_2H_5\\), comes from ethylamine (a 1° amine) and benzenesulphonyl chloride, so II is true and III is false.\n\nThe H on nitrogen is acidic because of the strongly electron-withdrawing sulphonyl group, so the compound dissolves in alkali: I is true.\n\n**Answer: (B)**",
    "te": {
     "text": "N-ఇథైల్ బెంజీన్ సల్ఫోనమైడ్‌కు సంబంధించి క్రింద ఇవ్వబడిన వాటిలో సరైన వ్యాఖ్య(ల)ను ఎన్నుకోండి\nI. ఇది ఆల్కలీలో కరుగుతుంది\nII. ఇది 1° ఎమీన్ మరియు హిన్స్‌బర్గ్ కారకం మధ్య జరిగే చర్యలో ఏర్పడుతుంది\nIII. ఇది 2° ఎమీన్ మరియు హిన్స్‌బర్గ్ కారకం మధ్య జరిగే చర్యలో ఏర్పడుతుంది\nసరైన సమాధానం (only = మాత్రమే)",
     "options": [

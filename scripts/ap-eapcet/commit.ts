@@ -46,8 +46,11 @@ function emphasis(text: string): string[] {
 
 async function main() {
   const paper = process.argv[2];
-  if (!paper) throw new Error("usage: commit.ts <paper> [--apply]");
+  if (!paper) throw new Error("usage: commit.ts <paper> [--apply] [--resync]");
   const apply = process.argv.includes("--apply");
+  // --resync: the paper is already committed (live or not); rewrite each row's solution and
+  // difficulty, and upload a figure it lacks, without re-inserting anything.
+  const resync = process.argv.includes("--resync");
   const sitting = apSitting(paper);
   const read = <T>(f: string): T => JSON.parse(readFileSync(join(DATA, f), "utf8"));
   const transcription = read<ApPaper>(`${paper}.questions.json`);
@@ -94,6 +97,10 @@ async function main() {
   for (const q of transcription.questions) {
     if (hasMethodNote(q.solution)) issues.push(`Q${q.n}: solution holds a method note (0280)`);
   }
+  // One closing answer line per solution (a draft that already ended with one got a second).
+  for (const q of transcription.questions) {
+    if ((q.solution ?? "").split("**Answer:").length > 2) issues.push(`Q${q.n}: solution states its answer twice`);
+  }
   // A literal backslash-n would be refused by commitStaged at --apply; catch it in the dry run.
   for (const q of transcription.questions) {
     for (const [field, v] of [["text", q.text], ["solution", q.solution ?? ""], ...q.options.map((o) => [`option ${o.label}`, o.text])]) {
@@ -132,7 +139,11 @@ async function main() {
     .eq("exam_id", examId)
     .eq("source_file", sitting.sourceFile)
     .eq("visibility", "PUBLIC");
-  if ((live ?? 0) > 0) throw new Error(`${live} row(s) of ${sitting.sourceFile} are PUBLIC; refusing to re-commit a live paper`);
+  if (resync) {
+    await syncRows(client, examId, sitting.sourceFile, plan.rows, payload, fig);
+    return;
+  }
+  if ((live ?? 0) > 0) throw new Error(`${live} row(s) of ${sitting.sourceFile} are PUBLIC; refusing to re-commit a live paper (--resync rewrites solutions only)`);
 
   const res = await commitStaged(client, {
     orgId: ORG_ID,
