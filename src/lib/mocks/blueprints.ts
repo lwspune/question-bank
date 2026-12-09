@@ -485,6 +485,21 @@ export const MHT_CET_PHY_CHEM_PAPER: MockPaperBlueprint = {
 };
 
 /**
+ * MHT-CET PCB group: the Biology paper, 100 questions at +1 in 90 minutes, no
+ * penalty (Botany and Zoology are one subject in the bank, numbered 1-100).
+ * Sittings come from scripts/mhtcet-bio/config.ts, keyed by source_file.
+ */
+export const MHT_CET_BIOLOGY_PAPER: MockPaperBlueprint = {
+  code: "biology",
+  examName: "MHT-CET",
+  examSlug: "mht-cet",
+  paperLabel: "Biology",
+  durationSecs: 90 * 60,
+  marking: { correct: 1, wrong: 0 },
+  sections: [{ key: "biology", label: "Biology", subjects: ["Biology"], count: 100 }],
+};
+
+/**
  * JEE Mains — Paper 1 (B.E./B.Tech), the 2025-onward pattern.
  *
  *   75 questions x 4 marks = 300 marks, 180 minutes, +4 / -1 UNIFORM.
@@ -1802,6 +1817,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   CDS_MATHS_PAPER,
   MHT_CET_MATHS_PAPER,
   MHT_CET_PHY_CHEM_PAPER,
+  MHT_CET_BIOLOGY_PAPER,
   JEE_MAINS_PAPER,
   IPMAT_INDORE_PAPER,
   JIPMAT_PAPER,

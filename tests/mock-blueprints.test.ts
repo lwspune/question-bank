@@ -7,6 +7,7 @@ import {
   CDS_ENGLISH_PAPER,
   MHT_CET_MATHS_PAPER,
   MHT_CET_PHY_CHEM_PAPER,
+  MHT_CET_BIOLOGY_PAPER,
   CDS_GK_PAPER,
   CDS_MATHS_PAPER,
   JEE_MAINS_PAPER,
@@ -208,6 +209,20 @@ describe("MHT-CET blueprints", () => {
    * getBlueprint keys on (examSlug, code) and NDA also uses the code "maths" —
    * so a lookup must not cross exams.
    */
+  /**
+   * The PCB group's Biology paper: 100 questions at +1, 90 minutes, no penalty.
+   * The bank's subject row is "Biology" (resolvePaper looks subjects up by name).
+   */
+  it("Biology is 100 questions at +1 for 100 marks in 90 minutes, no penalty", () => {
+    expect(totalQuestions(MHT_CET_BIOLOGY_PAPER)).toBe(100);
+    expect(totalMarks(MHT_CET_BIOLOGY_PAPER)).toBe(100);
+    expect(MHT_CET_BIOLOGY_PAPER.durationSecs).toBe(90 * 60);
+    expect(MHT_CET_BIOLOGY_PAPER.marking).toEqual({ correct: 1, wrong: 0 });
+    expect(MHT_CET_BIOLOGY_PAPER.sections.map((s) => s.subjects)).toEqual([["Biology"]]);
+    expect(getBlueprint("mht-cet", "biology")).toBe(MHT_CET_BIOLOGY_PAPER);
+    expect(MOCK_BLUEPRINTS).not.toContain(MHT_CET_BIOLOGY_PAPER);
+  });
+
   it("does not collide with NDA's 'maths' paper code", () => {
     expect(getBlueprint("nda", "maths")).toBe(NDA_MATHS_PAPER);
     expect(getBlueprint("mht-cet", "maths")).not.toBe(NDA_MATHS_PAPER);

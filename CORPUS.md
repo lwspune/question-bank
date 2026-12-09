@@ -184,6 +184,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) 2023 Science has 22 questions, not 23: Q1-Q4 objective with 8, 7, 8 and 7 parts, ORs from Q5 (`MCQ_COUNT`). (2) A match question is ONE row worth all its parts. (3) The 2024 photos carry the printed serial watermark: a figure crop sets `ink` (a grey level) and crop.py whitens everything lighter, which the watermark gate then passes. (4) No outline-map page in the scans: Q23 is answered in words.
 
+## MHT-CET Biology (PCB group, PUBLIC 2026-12-09)
+
+**Source.** ExamGOAL's typeset PCB papers for 2025 (9 April, both shifts) and 2026 (21-26 April, 10 May: 12 shifts), `C:\Vilas\PYQVault\MHT-CET\PCB_examgoal\`, text layer plus crops; runbook `scripts/mhtcet-bio/README.md`. Read and solved in the main session, no agents. Chapters follow Balbharati Std XI/XII Biology (11.x, 12.x).
+
+**Outcome.** 1,394 rows PUBLIC across 14 shifts, 9 mocks. Five questions held (four figures not yet redrawn, one with no correct option); one 26 April row dedupes into an earlier shift. ExamGOAL's key is a third party's: we differ on 16 questions, each backed by the textbook, and about 20 doubtful items were taken from the key (list in the 2026-12-09 session report). Difficulty runs mostly EASY with no HARD, which matches the paper.
+
+**Traps.** (1) Picture options need option text (`Graph (A)`), or validation refuses an empty option. (2) The watermark survives colour fills: `redraw.py` draws those figures fresh.
+
 ## JEE Advanced (`jee-advanced`, PUBLIC 2026-12-09)
 
 **Source.** The organising IIT's English papers, `C:\Vilas\PYQVault\JEE_Advanced\papers\`; 2025-2026 are answer-key booklets, 2022-2024 plain papers with final keys in `keys\`. **In the bank: 2025 and 2026, both papers, 198 q**, each solved from the question and held to the final key by the commit (`solutionKeyIssue`). Traps: the PDF text stream can print two answer cells out of page order (2025 P2 Chemistry Q13/Q14); 2025 P2 Physics Q4 is keyed "marks to all" (every option has the wrong sign), stored keyless. Chapters use the JEE Mains names; no Mains chapter fits a van der Waals gas or qualitative analysis, so those sit in Chemical Thermodynamics and Equilibrium. 2022-2024: text layer garbles the maths, so they are read from page images (not yet ingested). Runbook: `scripts/jee-adv/README.md`.
