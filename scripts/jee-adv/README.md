@@ -43,6 +43,15 @@ The 2026 organiser (IIT Roorkee) is not printed on the paper.
 | 2026 P2 | 54 | Q26 (B and D, or D) |
 | 2025 P1 (IIT Kanpur) | 48 | Q27, Q28, Q43 (two answers) |
 | 2025 P2 | 48 | Q20 (marks to all: every option is wrong) |
+| 2024 P1 (IIT Madras) | 51 | Q42 (8000, 8120 or 8300) |
+| 2024 P2 | 51 | Q38 (A or B), Q45 (dropped, stored 143 with a notice), Q46, Q47, Q48, Q51 (two answers) |
+| 2023 P1 (IIT Guwahati) | 51 | Q26 (80, 150 or 220) |
+| 2023 P2 | 51 | Q33, Q34 (dropped, stored with a notice) |
+| 2022 P1 (IIT Bombay) | 54 | Q33 (cancelled), Q45 (two answers) |
+| 2022 P2 | 54 | Q32, Q35 (cancelled), Q40, Q47, Q49 (more than one answer) |
 
-2022-2024 are not ingested yet: their text layer garbles the maths, so they are read from the
-page images.
+2022-2024 were read from page images (their text layer garbles the maths): each question
+transcribed with its solution in `@@ n | format | chapter | subtopic | E/M/H [| fig]` blocks, then
+`conv.py` -> `data/<paper>.questions.json`, the key cells -> `buildkey.ts`, figure boxes cut by
+`figures.py`. A NAT question the key drops cannot be stored keyless: give it a derived value and a
+`defect` note in questions.json, which the commit turns into a notice and grace.
