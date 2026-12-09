@@ -43,6 +43,7 @@ import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "./PassOffer";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
+import FirstQuestionCard from "@/components/firstQuestion/FirstQuestionCard";
 import { downloadRef } from "@/lib/feedback/studyMoments";
 
 type Mode = "filters" | "cart";
@@ -155,6 +156,8 @@ export default function DownloadDialog({
   const [busyKind, setBusyKind] = useState<Kind | null>(null);
   // A file was saved in this dialog: "How was this paper?" may show (0314).
   const [downloaded, setDownloaded] = useState(false);
+  // A new account's first question is on screen (experiment first-question).
+  const [firstShown, setFirstShown] = useState(false);
   // Bought in this box: the refreshed page grants the pass, and the download
   // view says so once, so the buyer knows the next tap is a file.
   const [justBought, setJustBought] = useState(false);
@@ -358,6 +361,15 @@ export default function DownloadDialog({
         // its content, so without it the body never clips, the dialog blows past
         // max-h-[90dvh], and the footer overlaps the last control.
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-4">
+          {/* One question on day one (lib/firstQuestion/rules): the first
+              question of what was downloaded, for half of new accounts. */}
+          {downloaded && isSignedIn && !isStaff && (
+            <FirstQuestionCard
+              request={mode === "cart" ? { place: "download", questionIds: cart.ids } : { place: "download", filters }}
+              variant="set"
+              onShown={() => setFirstShown(true)}
+            />
+          )}
           {justBought && (
             <p role="status" className="rounded-md border border-brand-accent/30 bg-brand-accent/5 p-3 text-sm">
               Pass active. Choose your files below.
@@ -533,7 +545,7 @@ export default function DownloadDialog({
           <RoleQuestion box={box} enabled={isSignedIn && !isStaff} className="shrink-0" />
         )}
         {/* "How was this?" (0314): after a file is saved, one prompt a day at most. */}
-        {downloaded && (
+        {downloaded && !firstShown && (
           <StudyMomentPrompt
             moment="download"
             item={downloadRef("browse", title)}
