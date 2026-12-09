@@ -78,6 +78,7 @@ const ALT_NAMES: Record<AltLang, { english: string; own: string }> = {
   hi: { english: "Hindi", own: "हिन्दी" },
   mr: { english: "Marathi", own: "मराठी" },
   ml: { english: "Malayalam", own: "മലയാളം" },
+  te: { english: "Telugu", own: "తెలుగు" },
 };
 
 /** "Read in English and <language>", in that language, for the way back to the two-print page. */
@@ -85,6 +86,7 @@ const BOTH_LINE: Record<AltLang, string> = {
   mr: "इंग्रजी व मराठीत वाचा",
   hi: "अंग्रेज़ी और हिन्दी में पढ़ें",
   ml: "ഇംഗ്ലീഷിലും മലയാളത്തിലും വായിക്കുക",
+  te: "ఇంగ్లీషు మరియు తెలుగులో చదవండి",
 };
 
 /**

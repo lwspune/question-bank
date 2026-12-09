@@ -57,7 +57,7 @@ export type ChatExamFact = {
   /** Exam is ingested-but-private: must never be surfaced or recommended. */
   noPublicContent: boolean;
   /** The second language its questions are printed in, beside English (a `bilingual` exam). */
-  secondLang?: "mr" | "hi" | "ml";
+  secondLang?: "mr" | "hi" | "ml" | "te";
   /** Needs no pass (`passScope: "free"`). Said only on intl, where it decides whether a pass is offered. */
   free?: boolean;
 };
@@ -65,7 +65,7 @@ export type ChatExamFact = {
 /** Which site V is answering on (2026-11-19): www, or intl.pyqvault.com. */
 export type ChatSite = "pyqvault" | "intl";
 
-const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi", ml: "Malayalam" };
+const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi", ml: "Malayalam", te: "Telugu" };
 
 /**
  * One registry entry as V's fact. A `bilingual` exam prints Marathi unless it
@@ -75,7 +75,7 @@ const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr:
  */
 export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> | null): ChatExamFact {
   const declared = "secondLang" in e ? (e as { secondLang?: unknown }).secondLang : undefined;
-  const secondLang = e.bilingual ? (declared === "hi" || declared === "ml" ? declared : "mr") : undefined;
+  const secondLang = e.bilingual ? (declared === "hi" || declared === "ml" || declared === "te" ? declared : "mr") : undefined;
   return {
     slug: e.slug,
     displayName: e.displayName,

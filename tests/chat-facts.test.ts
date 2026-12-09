@@ -114,7 +114,7 @@ describe("V's facts follow the exam registry", () => {
   });
 
   it("names Marathi, Hindi or Malayalam exactly where the site prints a second language", () => {
-    const NAME = { mr: "Marathi", hi: "Hindi", ml: "Malayalam" } as const;
+    const NAME = { mr: "Marathi", hi: "Hindi", ml: "Malayalam", te: "Telugu" } as const;
     for (const e of EXAM_REGISTRY) {
       if (e.noPublicContent) continue;
       const line = facts.find((f) => f.startsWith(`${e.displayName}:`))!;

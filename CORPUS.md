@@ -192,6 +192,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Picture options need option text (`Graph (A)`), or validation refuses an empty option. (2) The watermark survives colour fills: `redraw.py` draws those figures fresh.
 
+## AP EAPCET (`ap-eapcet-engineering` · `ap-eapcet-agriculture`, PUBLIC 2026-12-10)
+
+**Source.** APSCHE's master papers with preliminary keys for all 14 shifts of 2026 (`C:\Vilas\PYQVault\AP_EAPCET\2026\`): Engineering 12-18 May, Agriculture and Pharmacy 19-20 May. A TCS print with no text layer: every stem and option is a picture (English, then Telugu), and the preliminary key is the green tick on an option. No final key was posted, so the ticks are the key of record. Two exam rows, one picker family. Runbook: `scripts/ap-eapcet/README.md`. No agents.
+
+**Outcome.** 2,240 rows PUBLIC (10 x 160 Engineering, 4 x 160 Agriculture), 14 mocks. Every question solved blind before the tick was read. Telugu is stored as a translation on 2,157 rows; the other 83, all Engineering Mathematics, were printed in English only. 71 questions carry a notice and ride as grace; in 23 of them we key our own answer over a plainly wrong tick (e.g. 20 May S1 Q134, where the tick names the correct orders for an "incorrect orders" question). The rest keep the tick: no option fits, two options are true, or an Assertion-Reason tick takes a weak reason as the explanation (most of the Agriculture grace).
+
+**Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
+
 ## KCET (`kcet`, PUBLIC 2026-12-09)
 
 **Source.** ExamGOAL's typed copy of each KCET year (`C:\Vilas\PYQVault\KCET\examgoal\`), read from page images, keyed from KEA's own final keys (`official\`) for the booklet version each copy follows (matched by a blind solve against every key column; 2026 follows none and is keyed from our solve checked against ExamGOAL's key). Runbook: `scripts/kcet/README.md`. No agents; English only (no Kannada paper exists for 2022-2026).

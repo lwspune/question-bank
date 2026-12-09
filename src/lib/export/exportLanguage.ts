@@ -12,16 +12,27 @@
  * joins options with " / " so each option stays one line in a two-column page.
  * The answer key's solution follows the same language choice.
  */
-import { optionVersions, parseLangPref, solutionVersions, stemVersions, type QuestionLang } from "@/lib/i18n/bilingual";
+import { altLangOf, optionVersions, parseLangPref, solutionVersions, stemVersions, type AltLang, type QuestionLang } from "@/lib/i18n/bilingual";
 import type { QuestionRow } from "@/lib/questions/query";
 
 export function parseExportLang(raw: unknown): QuestionLang {
   return parseLangPref(typeof raw === "string" ? raw : null) ?? "en";
 }
 
-export function applyExportLanguage(rows: QuestionRow[], lang: QuestionLang): QuestionRow[] {
+/**
+ * The print languages a file format cannot draw. The PDF prints with the fonts bundled in
+ * src/lib/export/pdf/fonts (assets.ts), and Telugu has none yet, so a Telugu question would
+ * print as empty boxes: it prints in English instead. Word draws with the reader's own fonts.
+ */
+export function englishOnlyFor(format: "pdf" | "docx"): readonly AltLang[] {
+  return format === "pdf" ? ["te"] : [];
+}
+
+export function applyExportLanguage(rows: QuestionRow[], lang: QuestionLang, englishOnly: readonly AltLang[] = []): QuestionRow[] {
   if (lang === "en") return rows;
   return rows.map((q) => {
+    const alt = altLangOf(q);
+    if (alt && englishOnly.includes(alt)) return q;
     const stems = stemVersions(q, lang);
     const contexts = stems.map((v) => v.context).filter((c): c is string => Boolean(c));
     return {

@@ -21,7 +21,7 @@ import {
   mockPaperLimitMessage,
   readTodaysMockPapers,
 } from "@/lib/export/mockPaperLimit";
-import { applyExportLanguage, parseExportLang } from "@/lib/export/exportLanguage";
+import { applyExportLanguage, englishOnlyFor, parseExportLang } from "@/lib/export/exportLanguage";
 import {
   queryQuestions,
   queryQuestionsByIds,
@@ -87,7 +87,7 @@ type ExportOptions = {
   includeSourceTag?: boolean;
   /**
    * Printed language for questions that carry a translation (MPSC Marathi, SSC Hindi,
-   * Kerala Malayalam, migrations 0118 + 0171 + 0328): "en" | "mr" | "hi" | "ml" | "both". Anything else is English, so an
+   * Kerala Malayalam, AP Telugu, migrations 0118 + 0171 + 0328 + 0339): "en" | "mr" | "hi" | "ml" | "te" | "both". Anything else is English, so an
    * older client exports exactly as before.
    */
   lang?: string;
@@ -570,8 +570,15 @@ export async function POST(request: NextRequest) {
     // Paper and key only (Word or PDF): the tags sheet is structured data for nda-tracker and
     // stays English. Applied here, after the load, so every downstream builder
     // sees ordinary rows and the key never moves.
+    // If the PDF fails to print, the Word file is served instead (buildPaperFile),
+    // so a student gets a file rather than a 500, and the failure is logged.
+    // The teacher gate has already settled the format (the plan chooses).
+    const format = teacherSite
+      ? (access.format ?? "pdf")
+      : chooseFormat({ granted: access.format ?? "docx", isStaff, requested: options.format });
+    // A language the PDF has no font for prints in English there (englishOnlyFor).
     if (kind === "paper" || kind === "key") {
-      questions = applyExportLanguage(questions, parseExportLang(options.lang));
+      questions = applyExportLanguage(questions, parseExportLang(options.lang), englishOnlyFor(format));
     }
     const safeName = sanitizeFilename(title);
 
@@ -669,12 +676,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // If the PDF fails to print, the Word file is served instead (buildPaperFile),
-    // so a student gets a file rather than a 500, and the failure is logged.
-    // The teacher gate has already settled the format (the plan chooses).
-    const format = teacherSite
-      ? (access.format ?? "pdf")
-      : chooseFormat({ granted: access.format ?? "docx", isStaff, requested: options.format });
     // The teacher's own logo + name, read only for a download that prints them.
     const teacherHeader =
       gate.teacherHeader && user ? await readTeacherHeader(createSupabaseAdminClient(), user.id) : null;

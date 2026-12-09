@@ -23,10 +23,13 @@
  *
  * MALAYALAM (DHSE Kerala Plus Two, 2026-12-07) is stored the same way, lang
  * 'ml' (migration 0328), and opens in both like Marathi.
+ *
+ * TELUGU (APSCHE AP EAPCET, 2026-12-09) is stored the same way, lang 'te'
+ * (migration 0339), and opens in both.
  */
 
 /** A second language a question can be printed in. */
-export type AltLang = "mr" | "hi" | "ml";
+export type AltLang = "mr" | "hi" | "ml" | "te";
 export type QuestionLang = "en" | AltLang | "both";
 export type PrintedLang = "en" | AltLang;
 type Label = "A" | "B" | "C" | "D" | "E";
@@ -47,7 +50,7 @@ export type Bilingual = {
   translations?: Partial<Record<AltLang, Translation>>;
 };
 
-const ALT_LANGS: readonly AltLang[] = ["mr", "hi", "ml"];
+const ALT_LANGS: readonly AltLang[] = ["mr", "hi", "ml", "te"];
 
 /**
  * The choice before a reader has made one. Marathi readers are the MPSC and MH
@@ -73,6 +76,7 @@ const ALT_LABELS: Record<AltLang, { name: string; english: string; both: string;
   mr: { name: "मराठी", english: "Marathi", both: "Both / दोन्ही", heading: "प्रश्नाची भाषा" },
   hi: { name: "हिन्दी", english: "Hindi", both: "Both / दोनों", heading: "प्रश्न की भाषा" },
   ml: { name: "മലയാളം", english: "Malayalam", both: "Both / രണ്ടും", heading: "ചോദ്യത്തിന്റെ ഭാഷ" },
+  te: { name: "తెలుగు", english: "Telugu", both: "Both / రెండూ", heading: "ప్రశ్న భాష" },
 };
 
 export function langLabel(lang: QuestionLang, alt: AltLang): string {
@@ -244,6 +248,7 @@ const CANCELLED_LINES: Record<AltLang, string> = {
   mr: "हा प्रश्न आयोगाने अंतिम उत्तरतालिकेत रद्द केला आहे; कोणताही पर्याय बरोबर नाही.",
   hi: "यह प्रश्न आयोग ने अंतिम उत्तर कुंजी में रद्द कर दिया है; कोई भी विकल्प सही नहीं है।",
   ml: "ഈ ചോദ്യം ഉത്തരസൂചികയിൽ റദ്ദാക്കിയിരിക്കുന്നു; ഒരു ഓപ്ഷനും ശരിയല്ല.",
+  te: "ఈ ప్రశ్న తుది కీలో రద్దు చేయబడింది; ఏ ఐచ్ఛికమూ సరైనది కాదు.",
 };
 
 /**

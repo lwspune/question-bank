@@ -73,6 +73,8 @@ export type ExamSlug =
   | "cuet-ug"
   | "jee-advanced"
   | "kcet"
+  | "ap-eapcet-engineering"
+  | "ap-eapcet-agriculture"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -448,6 +450,50 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "KCET", // must match the `exams` DB row exactly
     // One timed mock per subject paper (kcet-<year>-<subject>, 60 marks, 80 min), MOCKS.md.
     hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ap-eapcet-engineering",
+    // AP EAPCET (APSCHE, Andhra Pradesh), Engineering stream: one 160-question, 180-minute
+    // paper (Mathematics 80, Physics 40, Chemistry 40), +1 and no penalty. Read from APSCHE's
+    // own master papers of May 2026, one per shift, each printing every question in English
+    // and Telugu with its preliminary key ticked (scripts/ap-eapcet/). Telugu is stored as a
+    // translation (migration 0339). Added 2026-12-09.
+    tier: "senior",
+    goal: "science",
+    displayName: "AP EAPCET Engineering",
+    examName: "AP EAPCET Engineering", // must match the `exams` DB row exactly
+    // One picker family with Agriculture & Pharmacy (owner, 2026-12-09).
+    family: "AP EAPCET",
+    familyLabel: "Engineering",
+    familyAxis: "Stream",
+    bilingual: true,
+    secondLang: "te",
+    // Most readers sit the paper in English: open in English, Telugu one tap away.
+    defaultLang: "en",
+    hasMocks: true, // one mock per shift (ap-eapcet-engineering-2026-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ap-eapcet-agriculture",
+    // AP EAPCET, Agriculture and Pharmacy stream: 160 questions in 180 minutes (Botany 40,
+    // Zoology 40, Physics 40, Chemistry 40), +1 and no penalty; APSCHE's master papers of
+    // 19-20 May 2026 with Telugu, as the Engineering entry above. Added 2026-12-09.
+    tier: "senior",
+    goal: "science",
+    displayName: "AP EAPCET Agriculture & Pharmacy",
+    examName: "AP EAPCET Agriculture and Pharmacy", // must match the `exams` DB row exactly
+    family: "AP EAPCET",
+    familyLabel: "Agriculture & Pharmacy",
+    familyAxis: "Stream",
+    bilingual: true,
+    secondLang: "te",
+    defaultLang: "en",
+    hasMocks: true, // one mock per shift (ap-eapcet-agriculture-2026-*)
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,
