@@ -59,6 +59,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "cuet-ug", // added 2026-12-09 (CUET UG wave 1, nine subjects), no demand data yet
   "jee-advanced", // added 2026-12-09 (JEE Advanced papers), no demand data yet
   "kcet", // added 2026-12-09 (KCET papers), no demand data yet
+  "AP EAPCET", // added 2026-12-09 (Engineering + Agriculture & Pharmacy, a family), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {

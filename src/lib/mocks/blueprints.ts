@@ -1850,6 +1850,38 @@ export function kcetPaper(subject: KcetSubjectSlug): MockPaperBlueprint {
 export const KCET_PAPERS: readonly MockPaperBlueprint[] = (Object.keys(KCET_SUBJECT_NAMES) as KcetSubjectSlug[]).map(kcetPaper);
 
 /**
+ * AP EAPCET (APSCHE): one 160-question paper per shift, 180 minutes, +1 and no penalty.
+ * Engineering = Mathematics 80, Physics 40, Chemistry 40; Agriculture and Pharmacy = Botany 40,
+ * Zoology 40, Physics 40, Chemistry 40, in that printed order. One mock per shift
+ * (scripts/mocks/apEapcetSittings.ts).
+ */
+export type ApEapcetStream = "engineering" | "agriculture";
+
+export function apEapcetPaper(stream: ApEapcetStream): MockPaperBlueprint {
+  const engineering = stream === "engineering";
+  return {
+    code: `ap-eapcet-${stream}`,
+    examName: engineering ? "AP EAPCET Engineering" : "AP EAPCET Agriculture and Pharmacy",
+    examSlug: engineering ? "ap-eapcet-engineering" : "ap-eapcet-agriculture",
+    paperLabel: engineering ? "AP EAPCET Engineering" : "AP EAPCET Agriculture & Pharmacy",
+    durationSecs: 180 * 60,
+    marking: { correct: 1, wrong: 0 },
+    sections: engineering
+      ? [
+          { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 80 },
+          { key: "physics", label: "Physics", subjects: ["Physics"], count: 40 },
+          { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 40 },
+        ]
+      : [
+          { key: "botany", label: "Botany", subjects: ["Botany"], count: 40 },
+          { key: "zoology", label: "Zoology", subjects: ["Zoology"], count: 40 },
+          { key: "physics", label: "Physics", subjects: ["Physics"], count: 40 },
+          { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 40 },
+        ],
+  };
+}
+
+/**
  * Every blueprint (incl. exams with bespoke build paths) — for getBlueprint.
  *
  * EVERY shipped paper must be listed. CDS GK and CDS Elementary Mathematics were
@@ -1910,6 +1942,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   jeeAdvPaper("2026-p2"),
   ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
   ...KCET_PAPERS, // one per KCET subject (kcetSittings.ts)
+  apEapcetPaper("engineering"), // one per AP EAPCET shift (apEapcetSittings.ts)
+  apEapcetPaper("agriculture"),
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,
