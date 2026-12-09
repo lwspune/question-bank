@@ -1,0 +1,975 @@
+{
+ "year": 2024,
+ "questions": [
+  {
+   "n": 1,
+   "type": "MCQ",
+   "text": "Considering only the principal values of the inverse trigonometric functions, the value of\n\\[\\tan\\left(\\sin^{-1}\\left(\\frac35\\right)-2\\cos^{-1}\\left(\\frac2{\\sqrt5}\\right)\\right)\\]\nis",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\frac7{24}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\frac{-7}{24}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\frac{-5}{24}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\frac5{24}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Inverse Trigonometric Functions",
+   "subtopic": "Compositions of Inverse Functions",
+   "difficulty": "Easy",
+   "solution": "Let \\(a=\\sin^{-1}\\frac35\\), so \\(\\tan a=\\frac34\\), and \\(b=\\cos^{-1}\\frac2{\\sqrt5}\\), so \\(\\tan b=\\frac12\\) and \\(\\tan2b=\\frac{1}{1-\\frac14}=\\frac43\\).\n\n\\(\\tan(a-2b)=\\frac{\\frac34-\\frac43}{1+\\frac34\\cdot\\frac43}=\\frac{-\\frac7{12}}{2}=-\\frac7{24}\\).\n\n**Answer: (B)**"
+  },
+  {
+   "n": 2,
+   "type": "MCQ",
+   "text": "Let \\(S=\\left\\{(x,y)\\in\\mathbb R\\times\\mathbb R:x\\ge0,\\ y\\ge0,\\ y^2\\le4x,\\ y^2\\le12-2x\\text{ and }3y+\\sqrt8\\,x\\le5\\sqrt8\\right\\}\\). If the area of the region \\(S\\) is \\(\\alpha\\sqrt2\\), then \\(\\alpha\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\frac{17}2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\frac{17}3\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\frac{17}4\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\frac{17}5\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Application of Integrals",
+   "subtopic": "Area Bounded by Curves",
+   "difficulty": "Moderate",
+   "solution": "The parabolas \\(y^2=4x\\) and \\(y^2=12-2x\\) meet at \\((2,2\\sqrt2)\\), and the line \\(3y+2\\sqrt2x=10\\sqrt2\\) passes through that point too. For \\(0\\le y\\le2\\sqrt2\\) the line lies left of \\(y^2=12-2x\\) (at \\(y=0\\): \\(x=5<6\\)), and above \\(y=2\\sqrt2\\) the two parabolas leave no room.\n\nSo the region is \\(\\frac{y^2}4\\le x\\le5-\\frac{3y}{2\\sqrt2}\\), \\(0\\le y\\le2\\sqrt2\\):\n\\[\\int_0^{2\\sqrt2}\\left(5-\\frac{3y}{2\\sqrt2}-\\frac{y^2}4\\right)dy=10\\sqrt2-3\\sqrt2-\\frac{4\\sqrt2}{3}=\\frac{17}{3}\\sqrt2.\\]\n\n**Answer: (B)**"
+  },
+  {
+   "n": 3,
+   "type": "MCQ",
+   "text": "Let \\(k\\in\\mathbb R\\). If \\(\\lim_{x\\to0+}\\left(\\sin(\\sin kx)+\\cos x+x\\right)^{\\frac2x}=e^6\\), then the value of \\(k\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "4"
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Limits of the Form 1 to the Infinity",
+   "difficulty": "Easy",
+   "solution": "The base tends to 1, so the limit is \\(e^L\\) with \\(L=\\lim\\frac2x\\left(\\sin(\\sin kx)+\\cos x+x-1\\right)=2(k+0+1)\\).\n\n\\(2(k+1)=6\\) gives \\(k=2\\).\n\n**Answer: (B)**"
+  },
+  {
+   "n": 4,
+   "type": "MCQ",
+   "text": "Let \\(f:\\mathbb R\\to\\mathbb R\\) be a function defined by\n\\[f(x)=\\begin{cases}x^2\\sin\\left(\\frac{\\pi}{x^2}\\right),&\\text{if }x\\ne0,\\\\0,&\\text{if }x=0.\\end{cases}\\]\nThen which of the following statements is TRUE?",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(f(x)=0\\) has infinitely many solutions in the interval \\(\\left[\\frac1{10^{10}},\\infty\\right)\\)."
+    },
+    {
+     "label": "B",
+     "text": "\\(f(x)=0\\) has no solutions in the interval \\(\\left[\\frac1\\pi,\\infty\\right)\\)."
+    },
+    {
+     "label": "C",
+     "text": "The set of solutions of \\(f(x)=0\\) in the interval \\(\\left(0,\\frac1{10^{10}}\\right)\\) is finite."
+    },
+    {
+     "label": "D",
+     "text": "\\(f(x)=0\\) has more than 25 solutions in the interval \\(\\left(\\frac1{\\pi^2},\\frac1\\pi\\right)\\)."
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Trigonometric Equations",
+   "subtopic": "Zeros of an Oscillating Function",
+   "difficulty": "Moderate",
+   "solution": "For \\(x>0\\), \\(f(x)=0\\) when \\(\\frac{\\pi}{x^2}=n\\pi\\), that is \\(x=\\frac1{\\sqrt n}\\), \\(n\\in\\mathbb N\\).\n\n(A) \\(\\frac1{\\sqrt n}\\ge10^{-10}\\) allows only \\(n\\le10^{20}\\): finitely many. (B) \\(x=1\\) is a solution. (C) Every \\(n>10^{20}\\) gives one: infinite.\n\n(D) \\(\\frac1{\\pi^2}<\\frac1{\\sqrt n}<\\frac1\\pi\\) means \\(\\pi^2<n<\\pi^4\\), so \\(n=10,\\dots,97\\): 88 solutions.\n\n**Answer: (D)**"
+  },
+  {
+   "n": 5,
+   "type": "MSQ",
+   "text": "Let \\(S\\) be the set of all \\((\\alpha,\\beta)\\in\\mathbb R\\times\\mathbb R\\) such that\n\\[\\lim_{x\\to\\infty}\\frac{\\sin(x^2)(\\log_ex)^\\alpha\\sin\\left(\\frac1{x^2}\\right)}{x^{\\alpha\\beta}(\\log_e(1+x))^\\beta}=0.\\]\nThen which of the following is (are) correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((-1,3)\\in S\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((-1,1)\\in S\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((1,-1)\\in S\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((1,-2)\\in S\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Limits at Infinity",
+   "difficulty": "Hard",
+   "solution": "\\(\\sin\\frac1{x^2}\\sim\\frac1{x^2}\\) and \\(\\log(1+x)\\sim\\log x\\), so the expression behaves like \\(\\frac{\\sin(x^2)(\\log x)^{\\alpha-\\beta}}{x^{2+\\alpha\\beta}}\\).\n\nIt tends to 0 when \\(2+\\alpha\\beta>0\\). When \\(2+\\alpha\\beta=0\\) it needs \\(\\alpha-\\beta<0\\); when \\(2+\\alpha\\beta<0\\) it does not tend to 0.\n\n(A) \\(2-3<0\\): no. (B), (C) \\(2-1>0\\): yes. (D) \\(2-2=0\\) with \\(\\alpha-\\beta=3>0\\): \\(\\sin(x^2)(\\log x)^3\\) has no limit, no.\n\n**Answer: (B), (C)**"
+  },
+  {
+   "n": 6,
+   "type": "MSQ",
+   "text": "A straight line drawn from the point \\(P(1,3,2)\\), parallel to the line \\(\\frac{x-2}{1}=\\frac{y-4}{2}=\\frac{z-6}{1}\\), intersects the plane \\(L_1:x-y+3z=6\\) at the point \\(Q\\). Another straight line which passes through \\(Q\\) and is perpendicular to the plane \\(L_1\\) intersects the plane \\(L_2:2x-y+z=-4\\) at the point \\(R\\). Then which of the following statements is (are) TRUE?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The length of the line segment \\(PQ\\) is \\(\\sqrt6\\)"
+    },
+    {
+     "label": "B",
+     "text": "The coordinates of \\(R\\) are \\((1,6,3)\\)"
+    },
+    {
+     "label": "C",
+     "text": "The centroid of the triangle \\(PQR\\) is \\(\\left(\\frac43,\\frac{14}3,\\frac53\\right)\\)"
+    },
+    {
+     "label": "D",
+     "text": "The perimeter of the triangle \\(PQR\\) is \\(\\sqrt2+\\sqrt6+\\sqrt{11}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Lines and Planes",
+   "difficulty": "Easy",
+   "solution": "\\((1+t,3+2t,2+t)\\) on \\(L_1\\): \\(4+2t=6\\), \\(t=1\\), \\(Q=(2,5,3)\\) and \\(PQ=\\sqrt6\\) (A).\n\n\\((2+s,5-s,3+3s)\\) on \\(L_2\\): \\(2+6s=-4\\), \\(s=-1\\), \\(R=(1,6,0)\\), not \\((1,6,3)\\).\n\nCentroid \\(\\left(\\frac43,\\frac{14}3,\\frac53\\right)\\) (C). Sides \\(\\sqrt6\\), \\(QR=\\sqrt{11}\\), \\(PR=\\sqrt{13}\\): perimeter \\(\\sqrt6+\\sqrt{11}+\\sqrt{13}\\), so (D) is false.\n\n**Answer: (A), (C)**"
+  },
+  {
+   "n": 7,
+   "type": "MSQ",
+   "text": "Let \\(A_1,B_1,C_1\\) be three points in the \\(xy\\)-plane. Suppose that the lines \\(A_1C_1\\) and \\(B_1C_1\\) are tangents to the curve \\(y^2=8x\\) at \\(A_1\\) and \\(B_1\\), respectively. If \\(O=(0,0)\\) and \\(C_1=(-4,0)\\), then which of the following statements is (are) TRUE?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The length of the line segment \\(OA_1\\) is \\(4\\sqrt3\\)"
+    },
+    {
+     "label": "B",
+     "text": "The length of the line segment \\(A_1B_1\\) is 16"
+    },
+    {
+     "label": "C",
+     "text": "The orthocenter of the triangle \\(A_1B_1C_1\\) is \\((0,0)\\)"
+    },
+    {
+     "label": "D",
+     "text": "The orthocenter of the triangle \\(A_1B_1C_1\\) is \\((1,0)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Conic Sections",
+   "subtopic": "Tangents to a Parabola",
+   "difficulty": "Moderate",
+   "solution": "The tangent at \\((2t^2,4t)\\) is \\(ty=x+2t^2\\). Through \\((-4,0)\\): \\(t^2=2\\). So \\(A_1,B_1=(4,\\pm4\\sqrt2)\\).\n\n\\(OA_1=\\sqrt{16+32}=4\\sqrt3\\) (A). \\(A_1B_1=8\\sqrt2\\), not 16.\n\nThe orthocentre lies on the \\(x\\)-axis, \\((h,0)\\). The altitude from \\(A_1\\) is perpendicular to \\(B_1C_1\\), direction \\((-8,4\\sqrt2)\\): \\((h-4)(-8)+(-4\\sqrt2)(4\\sqrt2)=0\\) gives \\(h=0\\) (C).\n\n**Answer: (A), (C)**"
+  },
+  {
+   "n": 8,
+   "type": "NAT",
+   "text": "Let \\(f:\\mathbb R\\to\\mathbb R\\) be a function such that \\(f(x+y)=f(x)+f(y)\\) for all \\(x,y\\in\\mathbb R\\), and \\(g:\\mathbb R\\to(0,\\infty)\\) be a function such that \\(g(x+y)=g(x)g(y)\\) for all \\(x,y\\in\\mathbb R\\). If \\(f\\left(\\frac{-3}5\\right)=12\\) and \\(g\\left(\\frac{-1}3\\right)=2\\), then the value of \\(\\left(f\\left(\\frac14\\right)+g(-2)-8\\right)g(0)\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Relations and Functions",
+   "subtopic": "Functional Equations",
+   "difficulty": "Easy",
+   "solution": "On rationals \\(f(q)=cq\\): \\(c\\left(-\\frac35\\right)=12\\) gives \\(c=-20\\), so \\(f\\left(\\frac14\\right)=-5\\).\n\n\\(g(0)=1\\), and \\(g(-2)=g\\left(-\\frac13\\right)^6=64\\).\n\n\\((-5+64-8)\\cdot1=51\\).\n\n**Answer: 51**"
+  },
+  {
+   "n": 9,
+   "type": "NAT",
+   "text": "A bag contains \\(N\\) balls out of which 3 balls are white, 6 balls are green, and the remaining balls are blue. Assume that the balls are identical otherwise. Three balls are drawn randomly one after the other without replacement. For \\(i=1,2,3\\), let \\(W_i,G_i\\), and \\(B_i\\) denote the events that the ball drawn in the \\(i^{\\text{th}}\\) draw is a white ball, green ball, and blue ball, respectively. If the probability \\(P(W_1\\cap G_2\\cap B_3)=\\frac2{5N}\\) and the conditional probability \\(P(B_3\\mid W_1\\cap G_2)=\\frac29\\), then \\(N\\) equals ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Probability",
+   "subtopic": "Conditional Probability",
+   "difficulty": "Moderate",
+   "solution": "\\(P(B_3\\mid W_1\\cap G_2)=\\frac{N-9}{N-2}=\\frac29\\) gives \\(7N=77\\), \\(N=11\\).\n\nCheck: \\(\\frac3{11}\\cdot\\frac6{10}\\cdot\\frac29=\\frac{2}{55}=\\frac{2}{5N}\\).\n\n**Answer: 11**"
+  },
+  {
+   "n": 10,
+   "type": "NAT",
+   "text": "Let the function \\(f:\\mathbb R\\to\\mathbb R\\) be defined by\n\\[f(x)=\\frac{\\sin x}{e^{\\pi x}}\\frac{\\left(x^{2023}+2024x+2025\\right)}{\\left(x^2-x+3\\right)}+\\frac2{e^{\\pi x}}\\frac{\\left(x^{2023}+2024x+2025\\right)}{\\left(x^2-x+3\\right)}.\\]\nThen the number of solutions of \\(f(x)=0\\) in \\(\\mathbb R\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Monotonicity and Number of Roots",
+   "difficulty": "Moderate",
+   "solution": "\\(f(x)=\\frac{(\\sin x+2)\\left(x^{2023}+2024x+2025\\right)}{e^{\\pi x}(x^2-x+3)}\\), and \\(\\sin x+2>0\\), \\(x^2-x+3>0\\).\n\nSo \\(f=0\\) exactly when \\(x^{2023}+2024x+2025=0\\). This is strictly increasing, so it has one root (\\(x=-1\\)).\n\n**Answer: 1**"
+  },
+  {
+   "n": 11,
+   "type": "NAT",
+   "text": "Let \\(\\vec p=2\\hat i+\\hat j+3\\hat k\\) and \\(\\vec q=\\hat i-\\hat j+\\hat k\\). If for some real numbers \\(\\alpha,\\beta\\), and \\(\\gamma\\), we have\n\\[15\\hat i+10\\hat j+6\\hat k=\\alpha\\left(2\\vec p+\\vec q\\right)+\\beta\\left(\\vec p-2\\vec q\\right)+\\gamma\\left(\\vec p\\times\\vec q\\right),\\]\nthen the value of \\(\\gamma\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Vector Algebra",
+   "subtopic": "Cross Product",
+   "difficulty": "Moderate",
+   "solution": "\\(\\vec p\\times\\vec q=(4,1,-3)\\), which is perpendicular to \\(\\vec p\\) and \\(\\vec q\\). Dot both sides with it:\n\n\\(60+10-18=\\gamma\\cdot|\\vec p\\times\\vec q|^2=26\\gamma\\), so \\(\\gamma=2\\).\n\n**Answer: 2**"
+  },
+  {
+   "n": 12,
+   "type": "NAT",
+   "text": "A normal with slope \\(\\frac1{\\sqrt6}\\) is drawn from the point \\((0,-\\alpha)\\) to the parabola \\(x^2=-4ay\\), where \\(a>0\\). Let \\(L\\) be the line passing through \\((0,-\\alpha)\\) and parallel to the directrix of the parabola. Suppose that \\(L\\) intersects the parabola at two points \\(A\\) and \\(B\\). Let \\(r\\) denote the length of the latus rectum and \\(s\\) denote the square of the length of the line segment \\(AB\\). If \\(r:s=1:16\\), then the value of \\(24a\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Conic Sections",
+   "subtopic": "Normals to a Parabola",
+   "difficulty": "Moderate",
+   "solution": "At \\((2at,-at^2)\\) the tangent slope is \\(-t\\), so the normal slope is \\(\\frac1t=\\frac1{\\sqrt6}\\): the foot is \\((2\\sqrt6a,-6a)\\).\n\nThe normal \\(y+6a=\\frac1{\\sqrt6}(x-2\\sqrt6a)\\) meets the axis at \\(y=-8a\\), so \\(\\alpha=8a\\).\n\n\\(L:y=-8a\\) meets the parabola at \\(x^2=32a^2\\): \\(s=(8\\sqrt2a)^2=128a^2\\). With \\(r=4a\\): \\(\\frac{4a}{128a^2}=\\frac1{16}\\), \\(a=\\frac12\\), and \\(24a=12\\).\n\n**Answer: 12**"
+  },
+  {
+   "n": 13,
+   "type": "NAT",
+   "text": "Let the function \\(f:[1,\\infty)\\to\\mathbb R\\) be defined by\n\\[f(t)=\\begin{cases}(-1)^{n+1}2,&\\text{if }t=2n-1,\\ n\\in\\mathbb N,\\\\\\frac{(2n+1-t)}{2}f(2n-1)+\\frac{(t-(2n-1))}{2}f(2n+1),&\\text{if }2n-1<t<2n+1,\\ n\\in\\mathbb N.\\end{cases}\\]\nDefine \\(g(x)=\\int_1^xf(t)\\,dt\\), \\(x\\in(1,\\infty)\\). Let \\(\\alpha\\) denote the number of solutions of the equation \\(g(x)=0\\) in the interval \\((1,8]\\) and \\(\\beta=\\lim_{x\\to1+}\\frac{g(x)}{x-1}\\). Then the value of \\(\\alpha+\\beta\\) is equal to ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Definite Integration",
+   "subtopic": "Functions Defined by Integrals",
+   "difficulty": "Hard",
+   "solution": "\\(f\\) is the zigzag through \\(f(1)=2\\), \\(f(3)=-2\\), \\(f(5)=2\\), \\(f(7)=-2\\), \\(f(9)=2\\), linear between.\n\nOn \\([1,3]\\), \\(f(t)=4-2t\\) and \\(g(x)=(x-1)(3-x)\\ge0\\). Each later stretch repeats with alternating sign: \\(g=-(x-3)(5-x)\\) on \\([3,5]\\), \\((x-5)(7-x)\\) on \\([5,7]\\), and \\(-(x-7)(9-x)<0\\) on \\((7,8]\\).\n\nZeros in \\((1,8]\\): 3, 5, 7, so \\(\\alpha=3\\). \\(\\beta=g'(1)=f(1)=2\\). \\(\\alpha+\\beta=5\\).\n\n**Answer: 5**"
+  },
+  {
+   "n": 14,
+   "type": "NAT",
+   "text": "Let \\(S=\\{1,2,3,4,5,6\\}\\) and \\(X\\) be the set of all relations \\(R\\) from \\(S\\) to \\(S\\) that satisfy both the following properties:\n\ni. \\(R\\) has exactly 6 elements.\n\nii. For each \\((a,b)\\in R\\), we have \\(|a-b|\\ge2\\).\n\nLet \\(Y=\\{R\\in X:\\text{The range of }R\\text{ has exactly one element}\\}\\) and \\(Z=\\{R\\in X:R\\text{ is a function from }S\\text{ to }S\\}\\). Let \\(n(A)\\) denote the number of elements in a set \\(A\\).\n\nIf \\(n(X)={}^mC_6\\), then the value of \\(m\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Counting Relations",
+   "difficulty": "Moderate",
+   "solution": "Of the 36 pairs, 6 have \\(a=b\\) and 10 have \\(|a-b|=1\\), leaving 20 allowed pairs. \\(X\\) is every choice of 6 of them: \\(n(X)={}^{20}C_6\\), so \\(m=20\\).\n\n**Answer: 20**"
+  },
+  {
+   "n": 15,
+   "type": "NAT",
+   "text": "Let \\(S=\\{1,2,3,4,5,6\\}\\) and \\(X\\) be the set of all relations \\(R\\) from \\(S\\) to \\(S\\) that satisfy both the following properties:\n\ni. \\(R\\) has exactly 6 elements.\n\nii. For each \\((a,b)\\in R\\), we have \\(|a-b|\\ge2\\).\n\nLet \\(Y=\\{R\\in X:\\text{The range of }R\\text{ has exactly one element}\\}\\) and \\(Z=\\{R\\in X:R\\text{ is a function from }S\\text{ to }S\\}\\). Let \\(n(A)\\) denote the number of elements in a set \\(A\\).\n\nIf the value of \\(n(Y)+n(Z)\\) is \\(k^2\\), then \\(|k|\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Relations and Functions",
+   "subtopic": "Counting Functions",
+   "difficulty": "Moderate",
+   "solution": "\\(Y\\): all six pairs share one second entry \\(b\\), but each \\(b\\) has at most 4 allowed first entries (\\(b=1\\): 3, 4, 5, 6). So \\(n(Y)=0\\).\n\n\\(Z\\): each \\(a\\) picks one image with \\(|a-f(a)|\\ge2\\): 4, 3, 3, 3, 3, 4 choices for \\(a=1,\\dots,6\\). \\(n(Z)=4^2\\cdot3^4=1296=36^2\\).\n\n\\(|k|=36\\).\n\n**Answer: 36**"
+  },
+  {
+   "n": 16,
+   "type": "NAT",
+   "text": "Let \\(f:\\left[0,\\frac\\pi2\\right]\\to[0,1]\\) be the function defined by \\(f(x)=\\sin^2x\\) and let \\(g:\\left[0,\\frac\\pi2\\right]\\to[0,\\infty)\\) be the function defined by \\(g(x)=\\sqrt{\\frac{\\pi x}{2}-x^2}\\).\n\nThe value of \\(2\\int_0^{\\frac\\pi2}f(x)g(x)\\,dx-\\int_0^{\\frac\\pi2}g(x)\\,dx\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Definite Integration",
+   "subtopic": "Properties of Definite Integrals",
+   "difficulty": "Moderate",
+   "solution": "\\(g(x)=\\sqrt{x\\left(\\frac\\pi2-x\\right)}\\) is unchanged by \\(x\\to\\frac\\pi2-x\\), which turns \\(\\sin^2x\\) into \\(\\cos^2x\\).\n\nSo \\(I=\\int_0^{\\pi/2}\\sin^2x\\,g\\,dx=\\int_0^{\\pi/2}\\cos^2x\\,g\\,dx\\), and adding, \\(2I=\\int_0^{\\pi/2}g\\,dx\\). The value is 0.\n\n**Answer: 0**"
+  },
+  {
+   "n": 17,
+   "type": "NAT",
+   "text": "Let \\(f:\\left[0,\\frac\\pi2\\right]\\to[0,1]\\) be the function defined by \\(f(x)=\\sin^2x\\) and let \\(g:\\left[0,\\frac\\pi2\\right]\\to[0,\\infty)\\) be the function defined by \\(g(x)=\\sqrt{\\frac{\\pi x}{2}-x^2}\\).\n\nThe value of \\(\\frac{16}{\\pi^3}\\int_0^{\\frac\\pi2}f(x)g(x)\\,dx\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Maths",
+   "chapter": "Definite Integration",
+   "subtopic": "Integral as Area",
+   "difficulty": "Moderate",
+   "solution": "By the symmetry \\(x\\to\\frac\\pi2-x\\), \\(\\int_0^{\\pi/2}fg\\,dx=\\frac12\\int_0^{\\pi/2}g\\,dx\\).\n\n\\(y=\\sqrt{x\\left(\\frac\\pi2-x\\right)}\\) is the upper half of the circle on diameter \\(\\left[0,\\frac\\pi2\\right]\\), radius \\(\\frac\\pi4\\): area \\(\\frac12\\pi\\left(\\frac\\pi4\\right)^2=\\frac{\\pi^3}{32}\\).\n\nSo \\(\\int fg=\\frac{\\pi^3}{64}\\) and the value is \\(\\frac{16}{\\pi^3}\\cdot\\frac{\\pi^3}{64}=0.25\\).\n\n**Answer: 0.25**"
+  },
+  {
+   "n": 18,
+   "type": "MCQ",
+   "text": "A region in the form of an equilateral triangle (in \\(x\\)-\\(y\\) plane) of height \\(L\\) has a uniform magnetic field \\(\\vec B\\) pointing in the \\(+z\\)-direction. A conducting loop PQR, in the form of an equilateral triangle of the same height \\(L\\), is placed in the \\(x\\)-\\(y\\) plane with its vertex P at \\(x=0\\) in the orientation shown in the figure. At \\(t=0\\), the loop starts entering the region of the magnetic field with a uniform velocity \\(\\vec v\\) along the \\(+x\\)-direction. The plane of the loop and its orientation remain unchanged throughout its motion.\n\nWhich of the following graph best depicts the variation of the induced emf (\\(E\\)) in the loop as a function of the distance (\\(x\\)) starting from \\(x=0\\)?",
+   "options": [
+    {
+     "label": "A",
+     "text": "[figure]"
+    },
+    {
+     "label": "B",
+     "text": "[figure]"
+    },
+    {
+     "label": "C",
+     "text": "[figure]"
+    },
+    {
+     "label": "D",
+     "text": "[figure]"
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Electromagnetic Induction",
+   "subtopic": "Motional EMF",
+   "difficulty": "Hard",
+   "solution": "At depth \\(u\\) into the field, the field region has width \\(\\propto u\\) and the loop has width \\(\\propto(x-u)\\), so the overlap width is \\(\\propto\\min(u,x-u)\\).\n\nFor \\(0<x\\le L\\): overlap area \\(\\propto\\int_0^x\\min(u,x-u)\\,du=\\frac{x^2}4\\), so \\(|E|\\propto\\frac{d\\Phi}{dx}\\propto\\frac x2\\), growing linearly to \\(\\frac L2\\) at \\(x=L\\).\n\nFor \\(L<x<2L\\) the top of the loop is inside the field: area \\(\\propto\\int_{x-L}^{L}\\min(u,x-u)\\,du=-\\frac34x^2+2Lx-L^2\\), with slope \\(2L-\\frac32x\\). It falls from \\(\\frac L2\\), passes zero at \\(x=\\frac43L\\) (between \\(L\\) and \\(\\frac32L\\)) and reaches \\(-L\\) at \\(x=2L\\).\n\nSo the emf grows linearly one way to \\(x=L\\), reverses, crosses zero before \\(\\frac{3L}2\\), and ends at twice its first peak: graph (A).\n\n**Answer: (A)**"
+  },
+  {
+   "n": 19,
+   "type": "MCQ",
+   "text": "A particle of mass \\(m\\) is under the influence of the gravitational field of a body of mass \\(M\\ (\\gg m)\\). The particle is moving in a circular orbit of radius \\(r_0\\) with time period \\(T_0\\) around the mass \\(M\\). Then, the particle is subjected to an additional central force, corresponding to the potential energy \\(V_c(r)=m\\alpha/r^3\\), where \\(\\alpha\\) is a positive constant of suitable dimensions and \\(r\\) is the distance from the center of the orbit. If the particle moves in the same circular orbit of radius \\(r_0\\) in the combined gravitational potential due to \\(M\\) and \\(V_c(r)\\), but with a new time period \\(T_1\\), then \\(\\left(T_1^2-T_0^2\\right)/T_1^2\\) is given by\n\n[\\(G\\) is the gravitational constant.]",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\frac{3\\alpha}{GMr_0^2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\frac{\\alpha}{2GMr_0^2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\frac{\\alpha}{GMr_0^2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\frac{2\\alpha}{GMr_0^2}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Gravitation",
+   "subtopic": "Orbital Motion",
+   "difficulty": "Moderate",
+   "solution": "The extra force is \\(-\\frac{dV_c}{dr}=\\frac{3m\\alpha}{r^4}\\), outward. So \\(mr_0\\omega_0^2=\\frac{GMm}{r_0^2}\\) and \\(mr_0\\omega_1^2=\\frac{GMm}{r_0^2}-\\frac{3m\\alpha}{r_0^4}\\).\n\n\\(\\frac{T_1^2-T_0^2}{T_1^2}=1-\\frac{\\omega_1^2}{\\omega_0^2}=\\frac{3\\alpha/r_0^4}{GM/r_0^2}=\\frac{3\\alpha}{GMr_0^2}\\).\n\n**Answer: (A)**"
+  },
+  {
+   "n": 20,
+   "type": "MCQ",
+   "text": "A metal target with atomic number \\(Z=46\\) is bombarded with a high energy electron beam. The emission of X-rays from the target is analyzed. The ratio \\(r\\) of the wavelengths of the \\(K_\\alpha\\)-line and the cut-off is found to be \\(r=2\\). If the same electron beam bombards another metal target with \\(Z=41\\), the value of \\(r\\) will be",
+   "options": [
+    {
+     "label": "A",
+     "text": "2.53"
+    },
+    {
+     "label": "B",
+     "text": "1.27"
+    },
+    {
+     "label": "C",
+     "text": "2.24"
+    },
+    {
+     "label": "D",
+     "text": "1.58"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Atoms",
+   "subtopic": "X-Rays and Moseley's Law",
+   "difficulty": "Easy",
+   "solution": "The cut-off wavelength depends only on the beam's energy, so it is unchanged. By Moseley's law \\(\\lambda_{K_\\alpha}\\propto\\frac1{(Z-1)^2}\\).\n\n\\(r=2\\times\\left(\\frac{45}{40}\\right)^2=2.53\\).\n\n**Answer: (A)**"
+  },
+  {
+   "n": 21,
+   "type": "MCQ",
+   "text": "A thin stiff insulated metal wire is bent into a circular loop with its two ends extending tangentially from the same point of the loop. The wire loop has mass \\(m\\) and radius \\(r\\) and it is in a uniform vertical magnetic field \\(B_0\\), as shown in the figure. Initially, it hangs vertically downwards, because of acceleration due to gravity \\(g\\), on two conducting supports at P and Q. When a current \\(I\\) is passed through the loop, the loop turns about the line PQ by an angle \\(\\theta\\) given by",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\tan\\theta=\\pi rIB_0/(mg)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\tan\\theta=2\\pi rIB_0/(mg)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\tan\\theta=\\pi rIB_0/(2mg)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\tan\\theta=mg/(\\pi rIB_0)\\)"
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Moving Charges and Magnetism",
+   "subtopic": "Torque on a Current Loop",
+   "difficulty": "Moderate",
+   "solution": "Tilted by \\(\\theta\\), the loop's centre is \\(r\\sin\\theta\\) out from below PQ: gravity's torque is \\(mgr\\sin\\theta\\).\n\nThe magnetic moment \\(I\\pi r^2\\) is normal to the loop, at \\(\\theta\\) to the horizontal, so the torque from the vertical field is \\(I\\pi r^2B_0\\cos\\theta\\).\n\nBalance: \\(\\tan\\theta=\\frac{\\pi rIB_0}{mg}\\).\n\n**Answer: (A)**"
+  },
+  {
+   "n": 22,
+   "type": "MSQ",
+   "text": "A small electric dipole \\(\\vec p_0\\), having a moment of inertia \\(I\\) about its center, is kept at a distance \\(r\\) from the center of a spherical shell of radius \\(R\\). The surface charge density \\(\\sigma\\) is uniformly distributed on the spherical shell. The dipole is initially oriented at a small angle \\(\\theta\\) as shown in the figure. While staying at a distance \\(r\\), the dipole is free to rotate about its center.\n\nIf released from rest, then which of the following statement(s) is(are) correct?\n\n[\\(\\varepsilon_0\\) is the permittivity of free space.]",
+   "options": [
+    {
+     "label": "A",
+     "text": "The dipole will undergo small oscillations at any finite value of \\(r\\)."
+    },
+    {
+     "label": "B",
+     "text": "The dipole will undergo small oscillations at any finite value of \\(r>R\\)."
+    },
+    {
+     "label": "C",
+     "text": "The dipole will undergo small oscillations with an angular frequency of \\(\\sqrt{\\frac{2\\sigma p_0}{\\epsilon_0I}}\\) at \\(r=2R\\)."
+    },
+    {
+     "label": "D",
+     "text": "The dipole will undergo small oscillations with an angular frequency of \\(\\sqrt{\\frac{\\sigma p_0}{100\\epsilon_0I}}\\) at \\(r=10R\\)."
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Dipole in an Electric Field",
+   "difficulty": "Moderate",
+   "solution": "Inside the shell the field is zero, so there is no restoring torque: (A) is false. Outside, \\(E=\\frac{\\sigma R^2}{\\varepsilon_0r^2}\\), radial, and the torque \\(p_0E\\sin\\theta\\) gives \\(\\omega=\\sqrt{\\frac{p_0E}{I}}\\): (B) is true.\n\nAt \\(r=2R\\): \\(E=\\frac{\\sigma}{4\\varepsilon_0}\\), \\(\\omega=\\sqrt{\\frac{\\sigma p_0}{4\\varepsilon_0I}}\\), so (C) is false. At \\(r=10R\\): \\(E=\\frac{\\sigma}{100\\varepsilon_0}\\), giving (D).\n\n**Answer: (B), (D)**"
+  },
+  {
+   "n": 23,
+   "type": "MSQ",
+   "text": "A table tennis ball has radius \\((3/2)\\times10^{-2}\\) m and mass \\((22/7)\\times10^{-3}\\) kg. It is slowly pushed down into a swimming pool to a depth of \\(d=0.7\\) m below the water surface and then released from rest. It emerges from the water surface at speed \\(v\\), without getting wet, and rises up to a height \\(H\\). Which of the following option(s) is(are) correct?\n\n[Given: \\(\\pi=22/7\\), \\(g=10\\) m s\\(^{-2}\\), density of water \\(=1\\times10^3\\) kg m\\(^{-3}\\), viscosity of water \\(=1\\times10^{-3}\\) Pa-s.]",
+   "options": [
+    {
+     "label": "A",
+     "text": "The work done in pushing the ball to the depth \\(d\\) is 0.077 J."
+    },
+    {
+     "label": "B",
+     "text": "If we neglect the viscous force in water, then the speed \\(v=7\\) m/s."
+    },
+    {
+     "label": "C",
+     "text": "If we neglect the viscous force in water, then the height \\(H=1.4\\) m."
+    },
+    {
+     "label": "D",
+     "text": "The ratio of the magnitudes of the net force excluding the viscous force to the maximum viscous force in water is \\(500/9\\)."
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Mechanical Properties of Fluids",
+   "subtopic": "Buoyancy and Viscous Force",
+   "difficulty": "Moderate",
+   "solution": "Volume \\(\\frac43\\cdot\\frac{22}7\\cdot(1.5\\times10^{-2})^3=\\frac{99}{7}\\times10^{-6}\\) m\\(^3\\): buoyancy \\(\\frac{0.99}{7}\\) N, weight \\(\\frac{0.22}{7}\\) N. Net upward force \\(0.11\\) N.\n\n(A) \\(0.11\\times0.7=0.077\\) J. (B) \\(\\frac12mv^2=0.077\\) gives \\(v^2=49\\), \\(v=7\\) m/s.\n\n(C) \\(H=\\frac{v^2}{2g}=2.45\\) m, not 1.4 m.\n\n(D) Maximum viscous force \\(6\\pi\\eta rv=6\\cdot\\frac{22}7\\cdot10^{-3}\\cdot1.5\\times10^{-2}\\cdot7=1.98\\times10^{-3}\\) N. Ratio \\(\\frac{0.11}{1.98\\times10^{-3}}=\\frac{500}9\\).\n\n**Answer: (A), (B), (D)**"
+  },
+  {
+   "n": 24,
+   "type": "MSQ",
+   "text": "A positive, singly ionized atom of mass number \\(A_{\\mathrm M}\\) is accelerated from rest by the voltage 192 V. Thereafter, it enters a rectangular region of width \\(w\\) with magnetic field \\(\\vec B_0=0.1\\hat k\\) Tesla, as shown in the figure. The ion finally hits a detector at the distance \\(x\\) below its starting trajectory.\n\n[Given: Mass of neutron/proton \\(=(5/3)\\times10^{-27}\\) kg, charge of the electron \\(=1.6\\times10^{-19}\\) C.]\n\nWhich of the following option(s) is(are) correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The value of \\(x\\) for \\(H^+\\) ion is 4 cm."
+    },
+    {
+     "label": "B",
+     "text": "The value of \\(x\\) for an ion with \\(A_{\\mathrm M}=144\\) is 48 cm."
+    },
+    {
+     "label": "C",
+     "text": "For detecting ions with \\(1\\le A_{\\mathrm M}\\le196\\), the minimum height \\((x_1-x_0)\\) of the detector is 55 cm."
+    },
+    {
+     "label": "D",
+     "text": "The minimum width \\(w\\) of the region of the magnetic field for detecting ions with \\(A_{\\mathrm M}=196\\) is 56 cm."
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Moving Charges and Magnetism",
+   "subtopic": "Motion of Charges in a Magnetic Field",
+   "difficulty": "Moderate",
+   "solution": "The ion makes a semicircle and comes back out a distance \\(x=2r\\) below its path, with \\(r=\\frac1B\\sqrt{\\frac{2mV}{q}}\\).\n\nFor \\(H^+\\): \\(\\frac{2mV}{q}=\\frac{2\\cdot\\frac53\\times10^{-27}\\cdot192}{1.6\\times10^{-19}}=4\\times10^{-6}\\), so \\(r=\\frac{2\\times10^{-3}}{0.1}=2\\) cm and \\(x=4\\) cm (A). Then \\(r\\propto\\sqrt{A_{\\mathrm M}}\\): for 144, \\(x=4\\times12=48\\) cm (B).\n\n(C) \\(x\\) runs from 4 cm to \\(4\\times14=56\\) cm: height 52 cm, not 55. (D) The field must be at least \\(r=28\\) cm wide, not 56.\n\n**Answer: (A), (B)**"
+  },
+  {
+   "n": 25,
+   "type": "NAT",
+   "text": "The dimensions of a cone are measured using a scale with a least count of 2 mm. The diameter of the base and the height are both measured to be 20.0 cm. The maximum percentage error in the determination of the volume is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Units and Measurements",
+   "subtopic": "Errors in Measurement",
+   "difficulty": "Easy",
+   "solution": "\\(V=\\frac{\\pi d^2h}{12}\\), so \\(\\frac{\\Delta V}{V}=2\\frac{\\Delta d}{d}+\\frac{\\Delta h}{h}=2\\cdot\\frac{0.2}{20}+\\frac{0.2}{20}=3\\%\\).\n\n**Answer: 3**"
+  },
+  {
+   "n": 26,
+   "type": "NAT",
+   "text": "A ball is thrown from the location \\((x_0,y_0)=(0,0)\\) of a horizontal playground with an initial speed \\(v_0\\) at an angle \\(\\theta_0\\) from the \\(+x\\)-direction. The ball is to be hit by a stone, which is thrown at the same time from the location \\((x_1,y_1)=(L,0)\\). The stone is thrown at an angle \\((180-\\theta_1)\\) from the \\(+x\\)-direction with a suitable initial speed. For a fixed \\(v_0\\), when \\((\\theta_0,\\theta_1)=(45^\\circ,45^\\circ)\\), the stone hits the ball after time \\(T_1\\), and when \\((\\theta_0,\\theta_1)=(60^\\circ,30^\\circ)\\), it hits the ball after time \\(T_2\\). In such a case, \\((T_1/T_2)^2\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Motion in a Plane",
+   "subtopic": "Projectile Collisions",
+   "difficulty": "Moderate",
+   "solution": "Both fall alike, so they meet only if their vertical speeds match: \\(u\\sin\\theta_1=v_0\\sin\\theta_0\\). The time is \\(\\frac{L}{v_0\\cos\\theta_0+u\\cos\\theta_1}\\).\n\n\\((45^\\circ,45^\\circ)\\): \\(u=v_0\\), closing speed \\(\\sqrt2v_0\\). \\((60^\\circ,30^\\circ)\\): \\(u=\\sqrt3v_0\\), closing speed \\(\\frac{v_0}2+\\frac{3v_0}2=2v_0\\).\n\n\\(\\left(\\frac{T_1}{T_2}\\right)^2=\\left(\\frac{2}{\\sqrt2}\\right)^2=2\\).\n\n**Answer: 2**"
+  },
+  {
+   "n": 27,
+   "type": "NAT",
+   "text": "A charge is kept at the central point P of a cylindrical region. The two edges subtend a half-angle \\(\\theta\\) at P, as shown in the figure. When \\(\\theta=30^\\circ\\), then the electric flux through the curved surface of the cylinder is \\(\\Phi\\). If \\(\\theta=60^\\circ\\), then the electric flux through the curved surface becomes \\(\\Phi/\\sqrt n\\), where the value of \\(n\\) is ______.",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Gauss's Law and Electric Flux",
+   "difficulty": "Moderate",
+   "solution": "Each flat end subtends a cone of half-angle \\(\\theta\\), solid angle \\(2\\pi(1-\\cos\\theta)\\), and takes that fraction of \\(\\frac{q}{\\varepsilon_0}\\) over \\(4\\pi\\).\n\nCurved surface: \\(\\frac q{\\varepsilon_0}\\left(1-2\\cdot\\frac{1-\\cos\\theta}{2}\\right)=\\frac{q}{\\varepsilon_0}\\cos\\theta\\).\n\n\\(\\cos30^\\circ=\\frac{\\sqrt3}2\\) gives \\(\\Phi\\); \\(\\cos60^\\circ=\\frac12\\) gives \\(\\frac{\\Phi}{\\sqrt3}\\). So \\(n=3\\).\n\n**Answer: 3**"
+  },
+  {
+   "n": 28,
+   "type": "NAT",
+   "text": "Two equilateral-triangular prisms P\\(_1\\) and P\\(_2\\) are kept with their sides parallel to each other, in vacuum, as shown in the figure. A light ray enters prism P\\(_1\\) at an angle of incidence \\(\\theta\\) such that the outgoing ray undergoes minimum deviation in prism P\\(_2\\). If the respective refractive indices of P\\(_1\\) and P\\(_2\\) are \\(\\sqrt{\\frac32}\\) and \\(\\sqrt3\\), then \\(\\theta=\\sin^{-1}\\left[\\sqrt{\\frac32}\\sin\\left(\\frac\\pi\\beta\\right)\\right]\\), where the value of \\(\\beta\\) is ______.",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Ray Optics",
+   "subtopic": "Refraction Through a Prism",
+   "difficulty": "Hard",
+   "solution": "Minimum deviation in P\\(_2\\): the ray inside makes \\(30^\\circ\\) with the normals, so it meets P\\(_2\\) at \\(\\sin i=\\sqrt3\\sin30^\\circ\\), \\(i=60^\\circ\\).\n\nThe facing faces are parallel, so the ray leaves P\\(_1\\) at \\(60^\\circ\\): inside P\\(_1\\), \\(\\sin r_2=\\frac{\\sin60^\\circ}{\\sqrt{3/2}}=\\frac1{\\sqrt2}\\), \\(r_2=45^\\circ\\). Then \\(r_1=60^\\circ-45^\\circ=15^\\circ\\).\n\n\\(\\sin\\theta=\\sqrt{\\frac32}\\sin\\frac{\\pi}{12}\\), so \\(\\beta=12\\).\n\n**Answer: 12**"
+  },
+  {
+   "n": 29,
+   "type": "NAT",
+   "text": "An infinitely long thin wire, having a uniform charge density per unit length of 5 nC/m, is passing through a spherical shell of radius 1 m, as shown in the figure. A 10 nC charge is distributed uniformly over the spherical shell. If the configuration of the charges remains static, the magnitude of the potential difference between points P and R, in Volt, is ______.\n\n[Given: In SI units \\(\\frac1{4\\pi\\epsilon_0}=9\\times10^9\\), \\(\\ln2=0.7\\). Ignore the area pierced by the wire.]",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Electric Potential",
+   "difficulty": "Moderate",
+   "solution": "P is 0.5 m from the wire, inside the shell; R is 2 m from the wire and from the centre, outside the shell.\n\nShell: \\(V_P=\\frac{kQ}{1}=90\\) V, \\(V_R=\\frac{kQ}{2}=45\\) V, a difference of 45 V.\n\nWire: \\(V_P-V_R=2k\\lambda\\ln\\frac{2}{0.5}=2\\cdot9\\times10^9\\cdot5\\times10^{-9}\\cdot1.4=126\\) V.\n\nBoth are higher at P: \\(126+45=171\\) V.\n\n**Answer: 171**"
+  },
+  {
+   "n": 30,
+   "type": "NAT",
+   "text": "A spherical soap bubble inside an air chamber at pressure \\(P_0=10^5\\) Pa has a certain radius so that the excess pressure inside the bubble is \\(\\Delta P=144\\) Pa. Now, the chamber pressure is reduced to \\(8P_0/27\\) so that the bubble radius and its excess pressure change. In this process, all the temperatures remain unchanged. Assume air to be an ideal gas and the excess pressure \\(\\Delta P\\) in both the cases to be much smaller than the chamber pressure. The new excess pressure \\(\\Delta P\\) in Pa is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Mechanical Properties of Fluids",
+   "subtopic": "Excess Pressure in a Bubble",
+   "difficulty": "Moderate",
+   "solution": "With \\(\\Delta P\\ll P_0\\), the gas inside is at about the chamber pressure, and at fixed temperature \\(P_0r_1^3=\\frac{8P_0}{27}r_2^3\\), so \\(r_2=\\frac32r_1\\).\n\n\\(\\Delta P=\\frac{4T}{r}\\) falls in the same ratio: \\(144\\times\\frac23=96\\) Pa.\n\n**Answer: 96**"
+  },
+  {
+   "n": 31,
+   "type": "NAT",
+   "text": "In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of 0.8 mm. The distance between the slits at time \\(t\\) is given by \\(d=(0.8+0.04\\sin\\omega t)\\) mm, where \\(\\omega=0.08\\) rad s\\(^{-1}\\). The distance of the screen from the slits is 1 m and the wavelength of the light used to illuminate the slits is 6000 Å. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point O.\n\nThe 8\\(^{\\text{th}}\\) bright fringe above the point O oscillates with time between two extreme positions. The separation between these two extreme positions, in micrometer (\\(\\mu\\)m), is ______.",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Wave Optics",
+   "subtopic": "Young's Double Slit Experiment",
+   "difficulty": "Moderate",
+   "solution": "\\(y_8=\\frac{8\\lambda D}{d}=\\frac{4.8\\times10^{-6}}{d}\\) m, with \\(d\\) between 0.76 mm and 0.84 mm.\n\n\\(y_8\\) runs from \\(\\frac{4.8\\times10^{-6}}{0.84\\times10^{-3}}=5714.3\\,\\mu\\)m to \\(\\frac{4.8\\times10^{-6}}{0.76\\times10^{-3}}=6315.8\\,\\mu\\)m: a separation of about \\(601.5\\,\\mu\\)m.\n\n**Answer: 601.50**"
+  },
+  {
+   "n": 32,
+   "type": "NAT",
+   "text": "In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of 0.8 mm. The distance between the slits at time \\(t\\) is given by \\(d=(0.8+0.04\\sin\\omega t)\\) mm, where \\(\\omega=0.08\\) rad s\\(^{-1}\\). The distance of the screen from the slits is 1 m and the wavelength of the light used to illuminate the slits is 6000 Å. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point O.\n\nThe maximum speed in \\(\\mu\\)m/s at which the 8\\(^{\\text{th}}\\) bright fringe will move is ______.",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Wave Optics",
+   "subtopic": "Young's Double Slit Experiment",
+   "difficulty": "Hard",
+   "solution": "\\(\\left|\\frac{dy_8}{dt}\\right|=\\frac{8\\lambda D}{d^2}\\left|\\frac{dd}{dt}\\right|\\), with \\(\\frac{dd}{dt}=0.04\\times10^{-3}\\times0.08\\cos\\omega t=3.2\\times10^{-6}\\cos\\omega t\\) m/s.\n\nThe rate of change of \\(d\\) is greatest at \\(d=0.8\\) mm: \\(\\frac{4.8\\times10^{-6}\\times3.2\\times10^{-6}}{(0.8\\times10^{-3})^2}=24\\times10^{-6}\\) m/s, that is about \\(24\\,\\mu\\)m/s.\n\n**Answer: 24.00**"
+  },
+  {
+   "n": 33,
+   "type": "NAT",
+   "text": "Two particles, 1 and 2, each of mass \\(m\\), are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at \\(x_0\\), are oscillating with amplitude \\(a\\) and angular frequency \\(\\omega\\). Thus, their positions at time \\(t\\) are given by \\(x_1(t)=(x_0+d)+a\\sin\\omega t\\) and \\(x_2(t)=(x_0-d)-a\\sin\\omega t\\), respectively, where \\(d>2a\\). Particle 3 of mass \\(m\\) moves towards this system with speed \\(u_0=a\\omega/2\\), and undergoes instantaneous elastic collision with particle 2, at time \\(t_0\\). Finally, particles 1 and 2 acquire a center of mass speed \\(v_{\\mathrm{cm}}\\) and oscillate with amplitude \\(b\\) and the same angular frequency \\(\\omega\\).\n\nIf the collision occurs at time \\(t_0=0\\), the value of \\(v_{\\mathrm{cm}}/(a\\omega)\\) will be ______.",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Work, Energy and Power",
+   "subtopic": "Elastic Collisions",
+   "difficulty": "Moderate",
+   "solution": "At \\(t=0\\): \\(v_1=a\\omega\\), \\(v_2=-a\\omega\\). Equal masses in an elastic head-on collision swap velocities: particle 2 now moves at \\(+\\frac{a\\omega}2\\).\n\n\\(v_{\\mathrm{cm}}=\\frac{a\\omega+\\frac{a\\omega}{2}}{2}=\\frac34a\\omega\\): the ratio is 0.75.\n\n**Answer: 0.75**"
+  },
+  {
+   "n": 34,
+   "type": "NAT",
+   "text": "Two particles, 1 and 2, each of mass \\(m\\), are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at \\(x_0\\), are oscillating with amplitude \\(a\\) and angular frequency \\(\\omega\\). Thus, their positions at time \\(t\\) are given by \\(x_1(t)=(x_0+d)+a\\sin\\omega t\\) and \\(x_2(t)=(x_0-d)-a\\sin\\omega t\\), respectively, where \\(d>2a\\). Particle 3 of mass \\(m\\) moves towards this system with speed \\(u_0=a\\omega/2\\), and undergoes instantaneous elastic collision with particle 2, at time \\(t_0\\). Finally, particles 1 and 2 acquire a center of mass speed \\(v_{\\mathrm{cm}}\\) and oscillate with amplitude \\(b\\) and the same angular frequency \\(\\omega\\).\n\nIf the collision occurs at time \\(t_0=\\pi/(2\\omega)\\), then the value of \\(4b^2/a^2\\) will be ______.",
+   "options": [],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Oscillations",
+   "subtopic": "Spring-Mass Systems",
+   "difficulty": "Hard",
+   "solution": "At \\(t_0=\\frac{\\pi}{2\\omega}\\) both particles are at rest at maximum stretch, each \\(a\\) from its mean position. The collision gives particle 2 velocity \\(\\frac{a\\omega}2\\), so \\(v_{\\mathrm{cm}}=\\frac{a\\omega}4\\).\n\nRelative to the centre of mass each particle moves at \\(\\frac{a\\omega}{4}\\) while displaced \\(a\\) from equilibrium: \\(b^2=a^2+\\left(\\frac{a\\omega/4}{\\omega}\\right)^2=\\frac{17}{16}a^2\\).\n\n\\(\\frac{4b^2}{a^2}=\\frac{17}4=4.25\\).\n\n**Answer: 4.25**"
+  },
+  {
+   "n": 35,
+   "type": "MCQ",
+   "text": "According to Bohr's model, the highest kinetic energy is associated with the electron in the",
+   "options": [
+    {
+     "label": "A",
+     "text": "first orbit of H atom"
+    },
+    {
+     "label": "B",
+     "text": "first orbit of \\(\\mathrm{He^+}\\)"
+    },
+    {
+     "label": "C",
+     "text": "second orbit of \\(\\mathrm{He^+}\\)"
+    },
+    {
+     "label": "D",
+     "text": "second orbit of \\(\\mathrm{Li^{2+}}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Structure of Atom",
+   "subtopic": "Bohr Model",
+   "difficulty": "Easy",
+   "solution": "In Bohr's model the kinetic energy is \\(13.6\\frac{Z^2}{n^2}\\) eV.\n\n\\(\\frac{Z^2}{n^2}\\): H, \\(n=1\\): 1. \\(\\mathrm{He^+}\\), \\(n=1\\): 4. \\(\\mathrm{He^+}\\), \\(n=2\\): 1. \\(\\mathrm{Li^{2+}}\\), \\(n=2\\): \\(\\frac94\\). The largest is \\(\\mathrm{He^+}\\) in its first orbit.\n\n**Answer: (B)**"
+  },
+  {
+   "n": 36,
+   "type": "MCQ",
+   "text": "In a metal deficient oxide sample, \\(\\mathrm{M_XY_2O_4}\\) (M and Y are metals), M is present in both +2 and +3 oxidation states and Y is in +3 oxidation state. If the fraction of \\(\\mathrm{M^{2+}}\\) ions present in M is \\(\\frac13\\), the value of X is ______.",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.25"
+    },
+    {
+     "label": "B",
+     "text": "0.33"
+    },
+    {
+     "label": "C",
+     "text": "0.67"
+    },
+    {
+     "label": "D",
+     "text": "0.75"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Solid State",
+   "subtopic": "Non-Stoichiometric Defects",
+   "difficulty": "Moderate",
+   "solution": "The average charge on M is \\(\\frac13\\cdot2+\\frac23\\cdot3=\\frac83\\).\n\nCharge balance: \\(\\frac83X+2\\cdot3=8\\), so \\(X=\\frac{2\\cdot3}{8}=0.75\\).\n\n**Answer: (D)**"
+  },
+  {
+   "n": 37,
+   "type": "MCQ",
+   "text": "In the following reaction sequence, the major product \\(\\mathbf Q\\) is\n\\[\\text{L-Glucose}\\xrightarrow[\\text{ii) }\\mathrm{Cr_2O_3},\\ 775\\text{ K},\\ 10\\text{-}20\\text{ atm}]{\\text{i) HI},\\ \\Delta}\\mathbf P\\xrightarrow[\\text{UV}]{\\mathrm{Cl_2}\\ (\\text{excess})}\\mathbf Q\\]",
+   "options": [
+    {
+     "label": "A",
+     "text": "Hexachlorobenzene"
+    },
+    {
+     "label": "B",
+     "text": "1,2,3,5-Tetrachlorobenzene"
+    },
+    {
+     "label": "C",
+     "text": "1,4-Dichlorobenzene"
+    },
+    {
+     "label": "D",
+     "text": "1,2,3,4,5,6-Hexachlorocyclohexane"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Hydrocarbons",
+   "subtopic": "Aromatisation and Free-Radical Addition",
+   "difficulty": "Moderate",
+   "solution": "Heating glucose with HI reduces it to \\(n\\)-hexane. \\(\\mathrm{Cr_2O_3}\\) at high temperature and pressure aromatises hexane to benzene, \\(\\mathbf P\\).\n\nExcess chlorine under UV light adds to benzene by a free-radical path, giving benzene hexachloride, 1,2,3,4,5,6-hexachlorocyclohexane.\n\n**Answer: (D)**"
+  },
+  {
+   "n": 38,
+   "type": "MCQ",
+   "text": "The species formed on fluorination of phosphorus pentachloride in a polar organic solvent are",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\mathrm{[PF_4]^+[PF_6]^-}\\) and \\(\\mathrm{[PCl_4]^+[PF_6]^-}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\mathrm{[PCl_4]^+[PCl_4F_2]^-}\\) and \\(\\mathrm{[PCl_4]^+[PF_6]^-}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\mathrm{PF_3}\\) and \\(\\mathrm{PCl_3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\mathrm{PF_5}\\) and \\(\\mathrm{PCl_3}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "The p-Block Elements",
+   "subtopic": "Compounds of Phosphorus",
+   "difficulty": "Moderate",
+   "solution": "In a polar solvent \\(\\mathrm{PCl_5}\\) is ionic, \\(\\mathrm{[PCl_4]^+[PCl_6]^-}\\). Fluorination replaces chlorine in the anion, giving salts of the tetrachlorophosphonium cation such as \\(\\mathrm{[PCl_4]^+[PCl_4F_2]^-}\\) and \\(\\mathrm{[PCl_4]^+[PF_6]^-}\\).\n\nNeither (C) nor (D) is a fluorination product of this kind, since phosphorus is not reduced.\n\n**Answer: (B)**"
+  },
+  {
+   "n": 39,
+   "type": "MSQ",
+   "text": "An aqueous solution of hydrazine (\\(\\mathrm{N_2H_4}\\)) is electrochemically oxidized by \\(\\mathrm{O_2}\\), thereby releasing chemical energy in the form of electrical energy. One of the products generated from the electrochemical reaction is \\(\\mathrm{N_2(g)}\\).\n\nChoose the correct statement(s) about the above process",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\mathrm{OH^-}\\) ions react with \\(\\mathrm{N_2H_4}\\) at the anode to form \\(\\mathrm{N_2(g)}\\) and water, releasing 4 electrons to the anode."
+    },
+    {
+     "label": "B",
+     "text": "At the cathode, \\(\\mathrm{N_2H_4}\\) breaks to \\(\\mathrm{N_2(g)}\\) and nascent hydrogen released at the electrode reacts with oxygen to form water."
+    },
+    {
+     "label": "C",
+     "text": "At the cathode, molecular oxygen gets converted to \\(\\mathrm{OH^-}\\)."
+    },
+    {
+     "label": "D",
+     "text": "Oxides of nitrogen are major by-products of the electrochemical process."
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Electrochemistry",
+   "subtopic": "Fuel Cells",
+   "difficulty": "Easy",
+   "solution": "Anode: \\(\\mathrm{N_2H_4+4OH^-\\to N_2+4H_2O+4e^-}\\) (A). Cathode: \\(\\mathrm{O_2+2H_2O+4e^-\\to4OH^-}\\) (C).\n\nHydrazine is oxidised at the anode, not the cathode (B is wrong), and the nitrogen ends up as \\(\\mathrm{N_2}\\), not oxides (D is wrong).\n\n**Answer: (A), (C)**"
+  },
+  {
+   "n": 40,
+   "type": "MSQ",
+   "text": "The option(s) with correct sequence of reagents for the conversion of \\(\\mathbf P\\) to \\(\\mathbf Q\\) is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "i) Lindlar's catalyst, \\(\\mathrm{H_2}\\); ii) \\(\\mathrm{SnCl_2/HCl}\\); iii) \\(\\mathrm{NaBH_4}\\); iv) \\(\\mathrm{H_3O^+}\\)"
+    },
+    {
+     "label": "B",
+     "text": "i) Lindlar's catalyst, \\(\\mathrm{H_2}\\); ii) \\(\\mathrm{H_3O^+}\\); iii) \\(\\mathrm{SnCl_2/HCl}\\); iv) \\(\\mathrm{NaBH_4}\\)"
+    },
+    {
+     "label": "C",
+     "text": "i) \\(\\mathrm{NaBH_4}\\); ii) \\(\\mathrm{SnCl_2/HCl}\\); iii) \\(\\mathrm{H_3O^+}\\); iv) Lindlar's catalyst, \\(\\mathrm{H_2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "i) Lindlar's catalyst, \\(\\mathrm{H_2}\\); ii) \\(\\mathrm{NaBH_4}\\); iii) \\(\\mathrm{SnCl_2/HCl}\\); iv) \\(\\mathrm{H_3O^+}\\)"
+    }
+   ],
+   "figure": true,
+   "subject": "Chemistry",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Chemoselective Reagents",
+   "difficulty": "Hard",
+   "solution": "The changes needed: ring ketone to OH, both alkynes to cis alkenes, the nitrile to CHO, and both esters (the ethyl ester and the acetate) hydrolysed.\n\n\\(\\mathrm{NaBH_4}\\) must reduce the ketone before any CHO exists, or the new aldehyde is reduced too. The nitrile becomes CHO by Stephen reduction (\\(\\mathrm{SnCl_2/HCl}\\)) followed by \\(\\mathrm{H_3O^+}\\), which also hydrolyses the esters. Lindlar's catalyst can come at any point.\n\n(C) and (D) keep this order. (A) puts \\(\\mathrm{NaBH_4}\\) after the Stephen step, and (B) ends with \\(\\mathrm{NaBH_4}\\) after the aldehyde has formed (and hydrolyses the nitrile first).\n\n**Answer: (C), (D)**"
+  },
+  {
+   "n": 41,
+   "type": "MSQ",
+   "text": "The compound(s) having peroxide linkage is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\mathrm{H_2S_2O_7}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\mathrm{H_2S_2O_8}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\mathrm{H_2S_2O_5}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\mathrm{H_2SO_5}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "The p-Block Elements",
+   "subtopic": "Oxoacids of Sulphur",
+   "difficulty": "Easy",
+   "solution": "Peroxodisulphuric acid \\(\\mathrm{H_2S_2O_8}\\) (\\(\\mathrm{HO_3S{-}O{-}O{-}SO_3H}\\)) and peroxomonosulphuric acid \\(\\mathrm{H_2SO_5}\\) (\\(\\mathrm{HO{-}O{-}SO_2{-}OH}\\)) contain O–O.\n\n\\(\\mathrm{H_2S_2O_7}\\) has an S–O–S bridge and \\(\\mathrm{H_2S_2O_5}\\) an S–S bond.\n\n**Answer: (B), (D)**"
+  },
+  {
+   "n": 42,
+   "type": "NAT",
+   "text": "To form a complete monolayer of acetic acid on 1g of charcoal, 100 mL of 0.5 M acetic acid was used. Some of the acetic acid remained unadsorbed. To neutralize the unadsorbed acetic acid, 40 mL of 1 M NaOH solution was required. If each molecule of acetic acid occupies \\(\\mathbf P\\times10^{-23}\\) m\\(^2\\) surface area on charcoal, the value of \\(\\mathbf P\\) is ______.\n\n[Use given data: Surface area of charcoal \\(=1.5\\times10^2\\) m\\(^2\\)g\\(^{-1}\\); Avogadro's number \\((N_A)=6.0\\times10^{23}\\) mol\\(^{-1}\\)]",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Surface Chemistry",
+   "subtopic": "Adsorption",
+   "difficulty": "Easy",
+   "solution": "Taken 0.05 mol, left 0.04 mol, so 0.01 mol (\\(6\\times10^{21}\\) molecules) is adsorbed on 150 m\\(^2\\).\n\nArea per molecule \\(\\frac{150}{6\\times10^{21}}=2.5\\times10^{-20}=2500\\times10^{-23}\\) m\\(^2\\).\n\n**Answer: 2500**"
+  },
+  {
+   "n": 43,
+   "type": "NAT",
+   "text": "Vessel-1 contains \\(\\mathbf w_2\\) g of a non-volatile solute X dissolved in \\(\\mathbf w_1\\) g of water. Vessel-2 contains \\(\\mathbf w_2\\) g of another non-volatile solute Y dissolved in \\(\\mathbf w_1\\) g of water. Both the vessels are at the same temperature and pressure. The molar mass of X is 80% of that of Y. The van't Hoff factor for X is 1.2 times of that of Y for their respective concentrations.\n\nThe elevation of boiling point for solution in Vessel-1 is ______ % of the solution in Vessel-2.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Solutions",
+   "subtopic": "Elevation of Boiling Point",
+   "difficulty": "Easy",
+   "solution": "\\(\\Delta T_b=iK_b\\frac{w_2}{Mw_1}\\), so \\(\\frac{\\Delta T_1}{\\Delta T_2}=\\frac{i_X}{i_Y}\\cdot\\frac{M_Y}{M_X}=\\frac{1.2}{0.8}=1.5\\), that is 150%.\n\n**Answer: 150**"
+  },
+  {
+   "n": 44,
+   "type": "NAT",
+   "text": "For a double strand DNA, one strand is given below:\n\\[5'\\ \\text{A G T C A C G T A A G T C}\\ 3'\\]\nThe amount of energy required to split the double strand DNA into two single strands is ______ kcal mol\\(^{-1}\\).\n\n[Given: Average energy per H-bond for A-T base pair \\(=1.0\\) kcal mol\\(^{-1}\\), G-C base pair \\(=1.5\\) kcal mol\\(^{-1}\\), and A-U base pair \\(=1.25\\) kcal mol\\(^{-1}\\). Ignore electrostatic repulsion between the phosphate groups.]",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Biomolecules",
+   "subtopic": "Nucleic Acids",
+   "difficulty": "Easy",
+   "solution": "The strand has 4 A and 3 T (7 A-T pairs) and 3 G and 3 C (6 G-C pairs).\n\nA-T pairs have 2 hydrogen bonds and G-C pairs 3: \\(7\\cdot2\\cdot1.0+6\\cdot3\\cdot1.5=14+27=41\\) kcal mol\\(^{-1}\\).\n\n**Answer: 41**"
+  },
+  {
+   "n": 45,
+   "type": "NAT",
+   "text": "A sample initially contains only U-238 isotope of uranium. With time, some of the U-238 radioactively decays into Pb-206 while the rest of it remains undisintegrated.\n\nWhen the age of the sample is \\(\\mathbf P\\times10^8\\) years, the ratio of mass of Pb-206 to that of U-238 in the sample is found to be 7. The value of \\(\\mathbf P\\) is ______.\n\n[Given: Half-life of U-238 is \\(4.5\\times10^9\\) years; \\(\\log_e2=0.693\\)]",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Kinetics",
+   "subtopic": "Radioactive Decay",
+   "difficulty": "Moderate",
+   "solution": "A mass ratio of 7 is an atom ratio \\(\\frac{N_{\\mathrm{Pb}}}{N_{\\mathrm U}}=7\\times\\frac{238}{206}=8.09\\), so \\(\\frac{N_0}{N}=9.09\\).\n\n\\(t=\\frac{4.5\\times10^9}{0.693}\\ln9.09=\\frac{4.5\\times10^9\\times2.207}{0.693}\\approx143\\times10^8\\) years.\n\n**Answer: 143**",
+   "defect": "IIT Madras dropped this question and gave every candidate full marks: the answer was to be a whole number, but a mass ratio of 7 gives an age of about 143.3 × 10⁸ years. The answer marked here rounds that to 143."
+  },
+  {
+   "n": 46,
+   "type": "NAT",
+   "text": "Among \\(\\mathrm{[Co(CN)_4]^{4-}}\\), \\(\\mathrm{[Co(CO)_3(NO)]}\\), \\(\\mathrm{XeF_4}\\), \\(\\mathrm{[PCl_4]^+}\\), \\(\\mathrm{[PdCl_4]^{2-}}\\), \\(\\mathrm{[ICl_4]^-}\\), \\(\\mathrm{[Cu(CN)_4]^{3-}}\\) and \\(\\mathrm{P_4}\\) the total number of species with tetrahedral geometry is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Coordination Compounds",
+   "subtopic": "Geometry of Complexes",
+   "difficulty": "Moderate",
+   "solution": "Tetrahedral: \\(\\mathrm{[Co(CO)_3(NO)]}\\), \\(\\mathrm{[PCl_4]^+}\\), \\(\\mathrm{[Cu(CN)_4]^{3-}}\\) (\\(d^{10}\\)) and \\(\\mathrm{P_4}\\).\n\nSquare planar: \\(\\mathrm{XeF_4}\\), \\(\\mathrm{[PdCl_4]^{2-}}\\) and \\(\\mathrm{[ICl_4]^-}\\). \\(\\mathrm{[Co(CN)_4]^{4-}}\\) is not clearly settled; counted tetrahedral, it makes 5.\n\n**Answer: 4**"
+  },
+  {
+   "n": 47,
+   "type": "NAT",
+   "text": "An organic compound \\(\\mathbf P\\) having molecular formula \\(\\mathrm{C_6H_6O_3}\\) gives ferric chloride test and does not have intramolecular hydrogen bond. The compound \\(\\mathbf P\\) reacts with 3 equivalents of \\(\\mathrm{NH_2OH}\\) to produce oxime \\(\\mathbf Q\\). Treatment of \\(\\mathbf P\\) with excess methyl iodide in the presence of KOH produces compound \\(\\mathbf R\\) as the major product. Reaction of \\(\\mathbf R\\) with excess *iso*-butylmagnesium bromide followed by treatment with \\(\\mathrm{H_3O^+}\\) gives compound \\(\\mathbf S\\) as the major product.\n\nThe total number of methyl (\\(-\\mathrm{CH_3}\\)) group(s) in compound \\(\\mathbf S\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "subtopic": "Phenols and Grignard Reagents",
+   "difficulty": "Hard",
+   "solution": "\\(\\mathbf P\\) is phloroglucinol (benzene-1,3,5-triol): a phenol with no adjacent OH groups, whose keto form, cyclohexane-1,3,5-trione, gives a trioxime.\n\nExcess methyl iodide with KOH methylates every ring carbon between the carbonyls: \\(\\mathbf R\\) is 2,2,4,4,6,6-hexamethylcyclohexane-1,3,5-trione, with 6 methyl groups.\n\nThe carbonyls are crowded, so the bulky Grignard reagent, which has a \\(\\beta\\)-hydrogen, reduces them to CH–OH instead of adding. \\(\\mathbf S\\) keeps the 6 methyl groups. (If it added, each isobutyl group would bring two more, giving 12.)\n\n**Answer: 6**"
+  },
+  {
+   "n": 48,
+   "type": "NAT",
+   "text": "An organic compound \\(\\mathbf P\\) with molecular formula \\(\\mathrm{C_9H_{18}O_2}\\) decolorizes bromine water and also shows positive iodoform test. \\(\\mathbf P\\) on ozonolysis followed by treatment with \\(\\mathrm{H_2O_2}\\) gives \\(\\mathbf Q\\) and \\(\\mathbf R\\). While compound \\(\\mathbf Q\\) shows positive iodoform test, compound \\(\\mathbf R\\) does not give positive iodoform test. \\(\\mathbf Q\\) and \\(\\mathbf R\\) on oxidation with pyridinium chlorochromate (PCC) followed by heating give \\(\\mathbf S\\) and \\(\\mathbf T\\), respectively. Both \\(\\mathbf S\\) and \\(\\mathbf T\\) show positive iodoform test.\n\nComplete copolymerization of 500 moles of \\(\\mathbf Q\\) and 500 moles of \\(\\mathbf R\\) gives one mole of a single acyclic copolymer \\(\\mathbf U\\).\n\n[Given, atomic mass: H = 1, C = 12, O = 16]\n\nSum of number of oxygen atoms in \\(\\mathbf S\\) and \\(\\mathbf T\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Iodoform Test and Decarboxylation",
+   "difficulty": "Hard",
+   "solution": "\\(\\mathbf P\\) has one C=C and two OH groups: \\(\\mathrm{CH_3CH(OH)CH_2CH{=}CHCH_2CH(OH)CH_2CH_3}\\).\n\nOxidative ozonolysis gives \\(\\mathbf Q=\\mathrm{CH_3CH(OH)CH_2COOH}\\) (iodoform positive) and \\(\\mathbf R=\\mathrm{CH_3CH_2CH(OH)CH_2COOH}\\) (negative).\n\nPCC gives the \\(\\beta\\)-keto acids, which lose \\(\\mathrm{CO_2}\\) on heating: \\(\\mathbf S\\) is acetone and \\(\\mathbf T\\) is butan-2-one, both methyl ketones. One oxygen each: 2.\n\n**Answer: 2**"
+  },
+  {
+   "n": 49,
+   "type": "NAT",
+   "text": "An organic compound \\(\\mathbf P\\) with molecular formula \\(\\mathrm{C_9H_{18}O_2}\\) decolorizes bromine water and also shows positive iodoform test. \\(\\mathbf P\\) on ozonolysis followed by treatment with \\(\\mathrm{H_2O_2}\\) gives \\(\\mathbf Q\\) and \\(\\mathbf R\\). While compound \\(\\mathbf Q\\) shows positive iodoform test, compound \\(\\mathbf R\\) does not give positive iodoform test. \\(\\mathbf Q\\) and \\(\\mathbf R\\) on oxidation with pyridinium chlorochromate (PCC) followed by heating give \\(\\mathbf S\\) and \\(\\mathbf T\\), respectively. Both \\(\\mathbf S\\) and \\(\\mathbf T\\) show positive iodoform test.\n\nComplete copolymerization of 500 moles of \\(\\mathbf Q\\) and 500 moles of \\(\\mathbf R\\) gives one mole of a single acyclic copolymer \\(\\mathbf U\\).\n\n[Given, atomic mass: H = 1, C = 12, O = 16]\n\nThe molecular weight of \\(\\mathbf U\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Polymers",
+   "subtopic": "Condensation Polymers",
+   "difficulty": "Moderate",
+   "solution": "\\(\\mathbf Q=\\mathrm{CH_3CH(OH)CH_2COOH}\\) (\\(\\mathrm{C_4H_8O_3}\\), 104) and \\(\\mathbf R=\\mathrm{CH_3CH_2CH(OH)CH_2COOH}\\) (\\(\\mathrm{C_5H_{10}O_3}\\), 118) are hydroxy acids that form a polyester.\n\n1000 monomers in one open chain are joined by 999 ester links, each losing a water molecule:\n\\(500\\times104+500\\times118-999\\times18=111000-17982=93018\\).\n\n**Answer: 93018**"
+  },
+  {
+   "n": 50,
+   "type": "NAT",
+   "text": "When potassium iodide is added to an aqueous solution of potassium ferricyanide, a reversible reaction is observed in which a complex \\(\\mathbf P\\) is formed. In a strong acidic medium, the equilibrium shifts completely towards \\(\\mathbf P\\). Addition of zinc chloride to \\(\\mathbf P\\) in a slightly acidic medium results in a sparingly soluble complex \\(\\mathbf Q\\).\n\nThe number of moles of potassium iodide required to produce two moles of \\(\\mathbf P\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Coordination Compounds",
+   "subtopic": "Cyanide Complexes of Iron",
+   "difficulty": "Moderate",
+   "solution": "\\(\\mathrm{2K_3[Fe(CN)_6]+2KI\\rightleftharpoons2K_4[Fe(CN)_6]+I_2}\\). \\(\\mathbf P\\) is potassium ferrocyanide, and 2 mol of KI give 2 mol of it.\n\n**Answer: 2**"
+  },
+  {
+   "n": 51,
+   "type": "NAT",
+   "text": "When potassium iodide is added to an aqueous solution of potassium ferricyanide, a reversible reaction is observed in which a complex \\(\\mathbf P\\) is formed. In a strong acidic medium, the equilibrium shifts completely towards \\(\\mathbf P\\). Addition of zinc chloride to \\(\\mathbf P\\) in a slightly acidic medium results in a sparingly soluble complex \\(\\mathbf Q\\).\n\nThe number of zinc ions present in the molecular formula of \\(\\mathbf Q\\) is ______.",
+   "options": [],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "The d- and f-Block Elements",
+   "subtopic": "Qualitative Analysis",
+   "difficulty": "Moderate",
+   "solution": "\\(\\mathbf P=\\mathrm{K_4[Fe(CN)_6]}\\). With zinc chloride it gives the white precipitate \\(\\mathrm{K_2Zn_3[Fe(CN)_6]_2}\\), with 3 zinc ions. (Written as \\(\\mathrm{Zn_2[Fe(CN)_6]}\\), the count is 2.)\n\n**Answer: 3**"
+  }
+ ]
+}
