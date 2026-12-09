@@ -19,6 +19,7 @@ import type { NotesChapterRegistration } from "@/lib/notes/chapters";
 import { deriveSummary } from "@/lib/notes/deriveSummary";
 import { brandingParts, type BrandingParts } from "@/lib/export/branding";
 import { WATERMARK_PNG_BASE64 } from "../watermark.generated";
+import { onlineLinkHtml, type OnlineLink } from "@/lib/export/onlineLink";
 
 export type FormulaSheetChapter = Pick<NotesChapterRegistration, "subjectDisplay" | "chapter" | "notes" | "slugs">;
 
@@ -273,6 +274,8 @@ export function buildFormulaSheetHtml(input: {
   head: string;
   branded: boolean;
   brandingParts?: Partial<BrandingParts>;
+  /** Where to practise this chapter online (lib/export/onlineLink); absent, nothing prints. */
+  onlineLink?: OnlineLink | null;
 }): string {
   const { chapter } = input;
   const brand = brandingParts(input.branded, input.brandingParts);
@@ -291,6 +294,8 @@ export function buildFormulaSheetHtml(input: {
     `${input.head}<style>${PAGE_CSS}${FORMULA_BLOCK_CSS}${footerCss(brand.siteUrl)}</style></head><body>${watermark}` +
     `<header class="masthead">${brandline}<div><div class="eyebrow">${esc(chapter.subjectDisplay)} · ${esc(chapterName)}</div>` +
     `<h1>Formula Sheet</h1></div></header>` +
+    // Its own full-width line: inside the masthead's flex row it squeezed the name.
+    (input.onlineLink ? `<div style="margin:-4pt 0 8pt">${onlineLinkHtml(input.onlineLink)}</div>` : "") +
     `<main class="cols">${blocks.join("")}</main>` +
     `<script>${FIT_SCRIPT}\naddEventListener("load", function () { document.body.offsetHeight;` +
     ` document.fonts.ready.then(function () { fitFormulaSheet(document); }); });</script></body></html>`
