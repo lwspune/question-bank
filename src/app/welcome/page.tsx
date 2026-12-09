@@ -7,6 +7,7 @@ import { getOnboardingState } from "@/lib/profile/service";
 import { needsOnboarding } from "@/lib/profile/onboarding";
 import { guessExam } from "@/lib/exam/examFromPath";
 import { readAcquisitionCookie } from "@/lib/acquisition/cookie";
+import { firstQuestionEligible } from "@/lib/firstQuestion/rules";
 import ExamOnboarding from "./ExamOnboarding";
 
 export const dynamic = "force-dynamic";
@@ -50,5 +51,9 @@ export default async function WelcomePage(
     landing: readAcquisitionCookie(jar.get("qb_acq")?.value ?? null)?.landing,
   });
 
-  return <ExamOnboarding next={next} guess={guess?.slug ?? null} />;
+  // One question on day one, for half of new accounts (lib/firstQuestion/rules).
+  // The route re-checks, staff included; this only spares the other half a wait.
+  const firstQuestion = firstQuestionEligible({ userId: user.id, createdAt: user.createdAt, isStaff: false });
+
+  return <ExamOnboarding next={next} guess={guess?.slug ?? null} firstQuestion={firstQuestion} />;
 }

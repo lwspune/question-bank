@@ -9,6 +9,7 @@ import ProfileChips from "@/components/ProfileChips";
 import HowItWorks from "@/components/HowItWorks";
 import { getExamBySlug, isExamSlug, type ExamSlug } from "@/lib/exam/examContext";
 import TierExamChips from "@/components/TierExamChips";
+import FirstQuestionCard from "@/components/firstQuestion/FirstQuestionCard";
 import { setExamCookie } from "@/lib/exam/examCookie";
 import { STAGES, STAGE_LABELS, examQuestionVisible, stagesForTier, type Stage } from "@/lib/profile/onboarding";
 import { loopFor, showsLoopAfterWelcome, welcomeDestination } from "@/lib/education/howItWorks";
@@ -51,10 +52,13 @@ const STAGE_OPTIONS = STAGES.map((s) => ({ value: s, label: STAGE_LABELS[s] }));
 export default function ExamOnboarding({
   next,
   guess,
+  firstQuestion = false,
 }: {
   next: string;
   /** The exam the page they came from names, to confirm; null asks cold. */
   guess: ExamSlug | null;
+  /** Show one question after the exam step (experiment first-question, lib/firstQuestion/rules). */
+  firstQuestion?: boolean;
 }) {
   const guessed = guess && isExamSlug(guess) ? getExamBySlug(guess) : null;
   // The confirm view while there is a guess and they have not asked to choose.
@@ -68,6 +72,8 @@ export default function ExamOnboarding({
   const [submitting, setSubmitting] = useState<"continue" | "skip" | null>(null);
   // null = still on screen 1; a slug or "none" = screen 2 for that exam.
   const [primary, setPrimary] = useState<ExamSlug | "none" | null>(null);
+  // The exam whose first question is on screen, before moving on.
+  const [questionFor, setQuestionFor] = useState<ExamSlug | null>(null);
 
   function toggleExam(slug: ExamSlug) {
     setExams((prev) =>
@@ -99,7 +105,8 @@ export default function ExamOnboarding({
       // No router.refresh() here (2026-11-13): it re-ran this page on the
       // server, which now saw an onboarded student and redirected to `next`,
       // so nobody who picked an exam ever saw screen 2 (from 2026-09-24).
-      after(chosen && isExamSlug(chosen) ? chosen : "none");
+      if (firstQuestion && chosen && isExamSlug(chosen)) setQuestionFor(chosen);
+      else after(chosen && isExamSlug(chosen) ? chosen : "none");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not save. Please try again.");
     } finally {
@@ -183,6 +190,24 @@ export default function ExamOnboarding({
             </Link>
             .
           </p>
+        </div>
+      </main>
+    );
+  }
+
+  // One real question from the exam just chosen; Continue (or no card) moves on.
+  if (questionFor !== null) {
+    const exam = questionFor;
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4 py-12 sm:px-6">
+        <div className="w-full max-w-2xl rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+          <BrandMark />
+          <FirstQuestionCard
+            request={{ place: "welcome", exam }}
+            variant="welcome"
+            onEmpty={() => after(exam)}
+            onDone={() => after(exam)}
+          />
         </div>
       </main>
     );

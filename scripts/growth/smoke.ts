@@ -443,6 +443,10 @@ async function main() {
         // Read by hand: v_followups against Ask V explanations, plus the 30-minute answered guard (2026-12-08).
         line = "by hand: npm run v:learning";
         break;
+      case "first-question":
+        // Read by hand: day-one answered share and 7-day return per half, downloaders apart (2026-12-09).
+        line = "by hand: scripts/growth/first-question-readout.sql";
+        break;
       case "pdf-online-link":
         // Read by hand: 7-day answered share of free downloaders per half, PDF visits (2026-12-09).
         line = "by hand: scripts/growth/pdf-link-readout.sql";

@@ -74,6 +74,8 @@ import {
   V_NEXT_QUESTION_KEEP_PCT,
   V_NEXT_QUESTION_MAX_DROP,
   PDF_LINK_AA_GAP,
+  FIRST_QUESTION_DOWNLOAD_BASELINE_PCT,
+  FIRST_QUESTION_KEEP_POINTS,
   PDF_LINK_KEEP_POINTS,
   V_FIX_LINE_KEEP_PCT,
   V_RETRY_YES_KEEP_PCT,
@@ -1315,6 +1317,15 @@ export default async function GrowthPage() {
             keep it if a follow-up is answered after {V_NEXT_QUESTION_KEEP_PCT}%+ of Ask V explanations (was{" "}
             {V_NEXT_QUESTION_BASELINE_PCT}%), and the share of explanations followed by another answer within 30 minutes stays
             within {V_NEXT_QUESTION_MAX_DROP} points of {V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT}%.
+          </p>
+        );
+      case "first-question":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, (e.windowDays ?? 21) + 8))} from{" "}
+            <span className="font-mono">scripts/growth/first-question-readout.sql</span>: keep it if download signups in the
+            card half answer a question on day one {FIRST_QUESTION_KEEP_POINTS}+ points more often than the other half (was
+            about {FIRST_QUESTION_DOWNLOAD_BASELINE_PCT}%) and come back within 7 days no less.
           </p>
         );
       case "pdf-online-link":

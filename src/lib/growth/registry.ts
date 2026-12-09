@@ -286,6 +286,18 @@ export const V_NEXT_QUESTION_MAX_DROP = 5;
  * far that gap moves: keep the link if it widens by PDF_LINK_KEEP_POINTS or more.
  */
 export const PDF_LINK_BASELINE_PCT = 35;
+
+/**
+ * "first-question" (owner, 2026-12-09): half of new accounts (firstQuestionArm,
+ * the third-to-last id character) get one real question on their first day,
+ * after their first download and after the welcome screen's exam step. Before
+ * the change (signups 10-30 Nov), signups with a free download on day one
+ * answered a question that day 33.0% (card half, 327) and 32.5% (other half,
+ * 286). Keep the card if the card half's share beats the other's by
+ * FIRST_QUESTION_KEEP_POINTS or more and its 7-day return does not fall.
+ */
+export const FIRST_QUESTION_DOWNLOAD_BASELINE_PCT = 33;
+export const FIRST_QUESTION_KEEP_POINTS = 8;
 export const PDF_LINK_AA_GAP = 5.4;
 export const PDF_LINK_KEEP_POINTS = 6;
 
@@ -738,6 +750,7 @@ export type Readout =
   | "v-follow-up-loop"
   | "v-next-question"
   | "pdf-online-link"
+  | "first-question"
   | "v-board-answer"
   | "v-fix-line"
   | "v-better-retry"
@@ -1571,6 +1584,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-09",
     windowDays: 28,
     readout: "pdf-online-link",
+    status: "running",
+  },
+  {
+    id: "first-question",
+    title: "One question on day one",
+    change:
+      "Half of new accounts (odd third-to-last id character), on their first day only: right after a free download, the download box shows that paper's first question (a past paper or board paper, or the first question of a /browse download), with Next question into the paper online; and right after the welcome screen's exam step, one question from that exam (its question of the day) before they go on. The bank's own card: the answer counts toward the day's limit and a miss goes to Fix your mistakes. Never staff or the teacher site; not on homework or formula-sheet downloads. While the card is up, that box's \"How was this paper?\" prompt waits.",
+    why: "Of 2,108 signups 10-30 Nov, 88% of those back within 7 days had answered a question on day one. Downloaders never see the welcome screen and answer on day one 23% of the time (347 of the 861 who did nothing on day one); welcome-screen students already answer 78% of the time.",
+    metric:
+      "scripts/growth/first-question-readout.sql: per half and group (download / welcome), the share who answered a question on day one, the share back within 7 days, cards shown and answered, and buys and rupees per signup over 14 days",
+    rule: `Keep it if, among download signups, the card half answers on day one ${FIRST_QUESTION_KEEP_POINTS}+ points more often than the other half (baseline about ${FIRST_QUESTION_DOWNLOAD_BASELINE_PCT}%) and its 7-day return does not fall. Revenue per signup moves about 2x between halves by chance, so a lower figure in the card half means reading the buyers, not ending it. Read the welcome group apart: it starts near 78%.`,
+    liveSince: "2026-12-09",
+    windowDays: 21,
+    readout: "first-question",
     status: "running",
   },
   {
