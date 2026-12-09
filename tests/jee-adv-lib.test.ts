@@ -27,6 +27,82 @@ describe("JEE Advanced layouts, as each paper's instructions print them", () => 
     expect(maths[1].msqScheme).toBe("partial");
   });
 
+  it("2023 Paper 1: three MSQ at -2, four MCQs, six integers at +4, four matching lists (17 a subject)", () => {
+    const bp = jeeAdvPaper("2023-p1");
+    expect(totalQuestions(bp)).toBe(51);
+    const phys = bp.sections.filter((s) => s.subjects[0] === "Physics");
+    expect(phys.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 3 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 4, to: 7 }, ["mcq"], { correct: 3, wrong: -1 }],
+      [{ from: 8, to: 13 }, ["numeric"], { correct: 4, wrong: 0 }],
+      [{ from: 14, to: 17 }, ["mcq"], { correct: 3, wrong: -1 }],
+    ]);
+    expect(jadvSitting("2023-p1")).toMatchObject({ organiser: "IIT Guwahati", pyqNote: "Paper 1 · IIT Guwahati" });
+  });
+
+  it("2024 Paper 1: four MCQs, three MSQ at -2, six integers at +4, four matching lists (17 a subject)", () => {
+    const bp = jeeAdvPaper("2024-p1");
+    expect(totalQuestions(bp)).toBe(51);
+    const maths = bp.sections.filter((s) => s.subjects[0] === "Maths");
+    expect(maths.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 4 }, ["mcq"], { correct: 3, wrong: -1 }],
+      [{ from: 5, to: 7 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 8, to: 13 }, ["numeric"], { correct: 4, wrong: 0 }],
+      [{ from: 14, to: 17 }, ["mcq"], { correct: 3, wrong: -1 }],
+    ]);
+    expect(jadvSitting("2024-p1")).toMatchObject({ organiser: "IIT Madras", pyqNote: "Paper 1 · IIT Madras" });
+  });
+
+  it("2024 Paper 2: four MCQs, three MSQ at -2, six integers at +4, four paragraph numericals at +3", () => {
+    const bp = jeeAdvPaper("2024-p2");
+    expect(totalQuestions(bp)).toBe(51);
+    const phys = bp.sections.filter((s) => s.subjects[0] === "Physics");
+    expect(phys.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 4 }, ["mcq"], { correct: 3, wrong: -1 }],
+      [{ from: 5, to: 7 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 8, to: 13 }, ["numeric"], { correct: 4, wrong: 0 }],
+      [{ from: 14, to: 17 }, ["numeric"], { correct: 3, wrong: 0 }],
+    ]);
+    expect(jadvSitting("2024-p2")).toMatchObject({ organiser: "IIT Madras", pyqNote: "Paper 2 · IIT Madras" });
+  });
+
+  it("2023 Paper 2: four MCQs, three MSQ at -2, six integers at +4, four paragraph numericals at +3", () => {
+    const bp = jeeAdvPaper("2023-p2");
+    expect(totalQuestions(bp)).toBe(51);
+    const chem = bp.sections.filter((s) => s.subjects[0] === "Chemistry");
+    expect(chem.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 4 }, ["mcq"], { correct: 3, wrong: -1 }],
+      [{ from: 5, to: 7 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 8, to: 13 }, ["numeric"], { correct: 4, wrong: 0 }],
+      [{ from: 14, to: 17 }, ["numeric"], { correct: 3, wrong: 0 }],
+    ]);
+    expect(jadvSitting("2023-p2")).toMatchObject({ organiser: "IIT Guwahati", pyqNote: "Paper 2 · IIT Guwahati" });
+  });
+
+  it("2022 Paper 2 marks its single-digit integers -1 when wrong, then six MSQ at -2 and four single-correct MCQs", () => {
+    const bp = jeeAdvPaper("2022-p2");
+    expect(totalQuestions(bp)).toBe(54);
+    const chem = bp.sections.filter((s) => s.subjects[0] === "Chemistry");
+    expect(chem.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 8 }, ["numeric"], { correct: 3, wrong: -1 }],
+      [{ from: 9, to: 14 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 15, to: 18 }, ["mcq"], { correct: 3, wrong: -1 }],
+    ]);
+    expect(jadvSitting("2022-p2")).toMatchObject({ organiser: "IIT Bombay", pyqNote: "Paper 2 · IIT Bombay" });
+  });
+
+  it("2022 Paper 1 opens with eight numerical answers at +3 (no penalty), then six MSQ at -2 and four matching lists", () => {
+    const bp = jeeAdvPaper("2022-p1");
+    expect(totalQuestions(bp)).toBe(54);
+    const maths = bp.sections.filter((s) => s.subjects[0] === "Maths");
+    expect(maths.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 8 }, ["numeric"], { correct: 3, wrong: 0 }],
+      [{ from: 9, to: 14 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 15, to: 18 }, ["mcq"], { correct: 3, wrong: -1 }],
+    ]);
+    expect(jadvSitting("2022-p1")).toMatchObject({ organiser: "IIT Bombay", pyqNote: "Paper 1 · IIT Bombay" });
+  });
+
   it("places a row by subject, printed number and format", () => {
     const bp = jeeAdvPaper("2026-p1");
     expect(assignSection(bp, "Physics", null, "msq", 6)).toBe("physics-2");
