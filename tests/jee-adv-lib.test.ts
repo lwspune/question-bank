@@ -27,6 +27,18 @@ describe("JEE Advanced layouts, as each paper's instructions print them", () => 
     expect(maths[1].msqScheme).toBe("partial");
   });
 
+  it("2022 Paper 1 opens with eight numerical answers at +3 (no penalty), then six MSQ at -2 and four matching lists", () => {
+    const bp = jeeAdvPaper("2022-p1");
+    expect(totalQuestions(bp)).toBe(54);
+    const maths = bp.sections.filter((s) => s.subjects[0] === "Maths");
+    expect(maths.map((s) => [s.questionNumbers, s.formats, s.marking])).toEqual([
+      [{ from: 1, to: 8 }, ["numeric"], { correct: 3, wrong: 0 }],
+      [{ from: 9, to: 14 }, ["msq"], { correct: 4, wrong: -2 }],
+      [{ from: 15, to: 18 }, ["mcq"], { correct: 3, wrong: -1 }],
+    ]);
+    expect(jadvSitting("2022-p1")).toMatchObject({ organiser: "IIT Bombay", pyqNote: "Paper 1 · IIT Bombay" });
+  });
+
   it("places a row by subject, printed number and format", () => {
     const bp = jeeAdvPaper("2026-p1");
     expect(assignSection(bp, "Physics", null, "msq", 6)).toBe("physics-2");

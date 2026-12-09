@@ -1554,6 +1554,10 @@ export const JEE_ADV_LAYOUTS: Record<string, { subjects: string[]; sections: Jad
     subjects: ["Maths", "Physics", "Chemistry"],
     sections: [jadv("mcq", 4, 3, -1), jadv("msq", 4, 4, -2), jadv("numeric", 8, 4)],
   },
+  "2022-p1": {
+    subjects: ["Maths", "Physics", "Chemistry"],
+    sections: [jadv("numeric", 8, 3), jadv("msq", 6, 4, -2), jadv("match", 4, 3, -1)],
+  },
 };
 
 const JADV_LABEL: Record<JadvKind, string> = {

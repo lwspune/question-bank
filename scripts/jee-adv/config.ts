@@ -117,6 +117,9 @@ export const CATALOG = {
 
 /** Each year's organising institute (the credit on every row, and the key's authority). */
 export const ORGANISER: Record<number, string> = {
+  2022: "IIT Bombay",
+  2023: "IIT Guwahati",
+  2024: "IIT Madras",
   2025: "IIT Kanpur",
   2026: "IIT Roorkee",
 };
