@@ -12,7 +12,7 @@ import { apSitting } from "../ap-eapcet/lib";
 export type ApEapcetSitting = { key: string; stream: ApEapcetStream; year: number; sourceFile: string; slug: string; title: string };
 
 /** The papers committed to the bank. Add a paper id here when its commit lands. */
-export const AP_EAPCET_MOCK_PAPERS: readonly string[] = ["2026-0512-s1", "2026-0512-s2", "2026-0513-s1", "2026-0513-s2", "2026-0514-s1", "2026-0514-s2", "2026-0515-s1", "2026-0515-s2"];
+export const AP_EAPCET_MOCK_PAPERS: readonly string[] = ["2026-0512-s1", "2026-0512-s2", "2026-0513-s1", "2026-0513-s2", "2026-0514-s1", "2026-0514-s2", "2026-0515-s1", "2026-0515-s2", "2026-0518-s1"];
 
 /** Newest shift first within each stream. */
 export function deriveApEapcetSittings(papers: readonly string[]): ApEapcetSitting[] {
