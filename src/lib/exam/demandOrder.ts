@@ -58,6 +58,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "kerala-12", // added 2026-12-07 (DHSE Plus Two; a one-class board), no demand data yet
   "cuet-ug", // added 2026-12-09 (CUET UG wave 1, nine subjects), no demand data yet
   "jee-advanced", // added 2026-12-09 (JEE Advanced papers), no demand data yet
+  "kcet", // added 2026-12-09 (KCET papers), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {

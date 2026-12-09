@@ -46,6 +46,7 @@ describe("every exam declares a goal", () => {
     ["worksheets-11-12", "defence"],
     ["jee-mains", "science"],
     ["jee-advanced", "science"],
+    ["kcet", "science"],
     ["mht-cet", "science"],
     ["neet", "science"],
     ["iiser-iat", "science"],
