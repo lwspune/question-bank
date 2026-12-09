@@ -91,6 +91,7 @@ export const CATALOG = {
     "Biomolecules",
     "Biotechnology: Principles and Processes",
     "Biotechnology and its Applications",
+    "Strategies for Enhancement in Food Production",
   ],
   Zoology: [
     "Animal Kingdom",
