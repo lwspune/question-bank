@@ -66,6 +66,11 @@ Every question is an **English row with its Telugu print stored as a translation
    TS strip crops that include option labels: the sheet prints the key's digit ("4.") in small
    green type just left of the option number. `tspages.clean` (blind) whitens that margin since
    2026-12-11; still LOOK beside the (A)-(D) labels on the sheet.
+   Strip crops often catch a sliver of the line above (a cut text row) or cut the option
+   labels below: on 2026-12-11 9 of 11 crops on ts-2025-0430-s1 did. Count the dark pixels in
+   each figure's first and last rows; a short dark run then a blank band at the top is a
+   sliver to trim. TS Q1: when the cover's notes push Q1's stem to the foot of the page before
+   its options, `tspages.index` reaches back into that page (fixed 2026-12-11).
 6. **Key**: `npx tsx scripts/ap-eapcet/buildkey.ts <paper>` writes `data/<paper>.key.json` from
    the ticks with each `keyOverride` applied.
 7. **Commit** from the main checkout (never copy `.env.local` into a worktree):

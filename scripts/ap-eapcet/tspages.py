@@ -204,6 +204,11 @@ def index(paper, folder):
     # its option 4; a dropped question's four options carry no marker, so count four ink runs)
     first = events[0] if events else (2, TOP)
     prev_end = [first[0], max(TOP, first[1] - 700)]
+    if first[1] - 700 < TOP and first[0] - 1 in sizes:
+        # Q1's stem can sit at the foot of the page before its first option (the cover's
+        # notes push it down): reach back the rest of the 700 px into that page
+        back = 700 - (first[1] - TOP)
+        prev_end = [first[0] - 1, max(TOP, sizes[first[0] - 1][0] - FOOT - back)]
     blocks = []
     for n, q in enumerate(qs, 1):
         if q["dropped"]:
