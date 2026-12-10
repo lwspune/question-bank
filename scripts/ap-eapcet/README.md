@@ -22,6 +22,25 @@ Every question is an **English row with its Telugu print stored as a translation
   posted no final key for 2026 (checked 2026-12-09), so the ticks are the key of record. If a
   final key ever appears, compare it with `data/<paper>.key.json` and re-key.
 
+## TS EAPCET on the same lane (2026-12-10/11)
+
+TGCHE's TS EAPCET (TG EAPCET) has the AP shape exactly and the same two streams, as exam rows
+**TS EAPCET Engineering** and **TS EAPCET Agriculture and Pharmacy** (family TS EAPCET). All 18
+shifts of 2025 and 2026 are in: 2,880 q PUBLIC, 18 mocks.
+
+- **Source:** AglaSem's re-hosted page images of TGCHE's master papers,
+  `C:\Vilas\PYQVault\TS_EAPCET\<year>\` (100 dpi JPGs, page 1 an AglaSem cover; `SOURCES.tsv`).
+  The ticks are TGCHE's **FINAL** key; a dropped question carries a blue "Full Marks is being
+  awarded" note (key it with `keyOverride` + `defect`, grace).
+- **Paper ids** `ts-<year>-<MMDD>-s<shift>` (config `TS_PAPERS`). There are no extracted pictures:
+  `tspages.py` is the front end (`python -P -E`). `index all` cuts each question's block,
+  `sheet <paper> a b <out.png>` writes blind reading sheets (ticks and key digits whitened, options
+  stamped (1)-(4)), and `strip <paper> n <out.png>` draws a 10% grid to read a figure box from.
+- **Figures** crop `{"from": "strip", "box": [l, t, r, b]}`. Options that are drawings: option text
+  "A".."D" and a strip crop over the options area (the strip already labels them).
+- The rest (buildkey, compare, commit, PUBLIC, mocks with `--paper=ts-eapcet`, adding the paper
+  to `TS_EAPCET_MOCK_PAPERS`) is the AP loop below.
+
 ## The loop, per paper (`2026-<MMDD>-s<shift>`)
 
 1. **Extract** (once): `python -P -E scripts/ap-eapcet/extract.py all` cuts every picture to
