@@ -359,6 +359,14 @@ describe("gradeMock with multiple-select questions (UCEED, migration 0215)", () 
     expect(r).toMatchObject({ correct: 1, score: 4 });
   });
 
+  it("proportional (WBJEE Category 3): exact +2, partly right 2 x ticked / correct, a wrong tick 0, blank 0", () => {
+    const wb = (questionId: string) => ({ ...msqQ(questionId, "partial", 0), marks: 2, msqScheme: "proportional" as const });
+    const qs = ["q1", "q2", "q3", "q4"].map(wb);
+    const r = gradeMock(qs, { q1: ticks("A", "B", "C"), q2: ticks("A", "C"), q3: ticks("A", "D"), q4: ticks() });
+    expect(r).toMatchObject({ correct: 1, partial: 1, wrong: 1, skipped: 1, score: 3.33, maxScore: 8 });
+    expect(r.sectionScores.msq).toMatchObject({ correct: 1, partial: 1, wrong: 1, skipped: 1, score: 3.33 });
+  });
+
   it("a paper with no MSQ reports partial 0", () => {
     const r = gradeMock([{ questionId: "q1", sectionKey: "s", marks: 3, negMarks: -1, answer: key("A") }], { q1: pick("A") });
     expect(r.partial).toBe(0);
@@ -372,6 +380,16 @@ describe("questionOutcome: one question's verdict and marks, shared by the score
     expect(questionOutcome(q, { selectedLabel: null, numericResponse: null, selectedLabels: ["A", "B"] })).toEqual({ verdict: -1, partial: true, marks: 2 });
     expect(questionOutcome(q, { selectedLabel: null, numericResponse: null, selectedLabels: ["C", "B", "A"] })).toEqual({ verdict: 1, partial: false, marks: 4 });
     expect(questionOutcome(q, undefined)).toEqual({ verdict: 0, partial: false, marks: 0 });
+  });
+
+  it("reports proportional credit as partial, with its fraction of the marks", async () => {
+    const { questionOutcome } = await import("@/lib/mocks/attempt");
+    const q = { questionId: "q", sectionKey: "s", marks: 2, negMarks: 0, answer: { kind: "msq" as const, labels: ["A", "B", "C"] as OptionLabel[] }, msqScheme: "proportional" as const };
+    const out = questionOutcome(q, { selectedLabel: null, numericResponse: null, selectedLabels: ["B"] });
+    expect(out.verdict).toBe(-1);
+    expect(out.partial).toBe(true);
+    expect(out.marks).toBeCloseTo(2 / 3, 10);
+    expect(questionOutcome(q, { selectedLabel: null, numericResponse: null, selectedLabels: ["B", "D"] })).toEqual({ verdict: -1, partial: false, marks: 0 });
   });
 
   it("scores an MCQ as before", async () => {
