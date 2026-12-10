@@ -4,7 +4,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { checkAndIncrement } from "@/lib/rate-limit";
 import { logActivity, logActivityOnce } from "@/lib/activity/service";
-import { parseClientEvent } from "@/lib/activity/clientEvents";
+import { isPyqsTabTap, parseClientEvent, withPyqsTabMode } from "@/lib/activity/clientEvents";
+import { readPyqsTabMode } from "@/lib/pyqs/tabModeServer";
 import { readCountry, withCountry } from "@/lib/acquisition/country";
 
 const LIMIT_PER_HOUR = 120;
@@ -42,8 +43,13 @@ export async function POST(request: NextRequest) {
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
   // Country on paywall events only, stamped here so the browser cannot set it.
+  // The PYQs tab switch's position on a tab tap only (0341), so other events pay no read.
   const event =
-    parsed.value.kind === "paywall_event" ? withCountry(parsed.value, readCountry(request.headers)) : parsed.value;
+    parsed.value.kind === "paywall_event"
+      ? withCountry(parsed.value, readCountry(request.headers))
+      : isPyqsTabTap(parsed.value)
+        ? withPyqsTabMode(parsed.value, await readPyqsTabMode())
+        : parsed.value;
 
   const db = createSupabaseServerClient();
   if (event.dedupeKey) await logActivityOnce(db, user.id, event);

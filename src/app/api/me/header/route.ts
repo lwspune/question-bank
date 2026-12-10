@@ -25,6 +25,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getHeaderIdentity } from "@/lib/auth";
 import { saveSignupFacts, shouldSaveSignupFacts } from "@/lib/profile/signupFacts";
 import { REF_COOKIE } from "@/lib/referrals/referral";
+import { pyqsTabArmFor } from "@/lib/pyqs/tabSplit";
+import { readPyqsTabMode } from "@/lib/pyqs/tabModeServer";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +56,19 @@ export async function GET(request: NextRequest) {
         console.error("signup facts save from header", e instanceof Error ? e.message : e);
       }
     }
-    return NextResponse.json({ session: identity?.session ?? null }, { headers: NO_STORE });
+    // The PYQs tab switch (migration 0341), cached 60 s; the split when unreadable.
+    // Applied here, not in getHeaderIdentity: daily-cached pages import lib/auth.
+    const session = identity
+      ? {
+          ...identity.session,
+          pyqsTabArm: pyqsTabArmFor({
+            mode: await readPyqsTabMode(),
+            userId: identity.user.id,
+            isSuperadmin: identity.session.isSuperadmin,
+          }),
+        }
+      : null;
+    return NextResponse.json({ session }, { headers: NO_STORE });
   } catch {
     // The header must render even if identity lookup fails — degrade to signed-out
     // chrome rather than throwing on every page of the site.

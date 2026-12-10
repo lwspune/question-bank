@@ -31,6 +31,44 @@ export function viewerTabArm(input: { loading: boolean; arm: PyqsTabArm | null }
   return input.loading ? "old" : "new";
 }
 
+/**
+ * The switch (migration 0341, owner 2026-12-10): which tab signed-in students
+ * get. "split" is the trial above; "new" and "old" put everyone on one tab, so
+ * the trial's end, and a way back, need no deploy. Edited at /dashboard/pricing.
+ */
+export type PyqsTabMode = "split" | "new" | "old";
+export const PYQS_TAB_MODES: readonly PyqsTabMode[] = ["split", "new", "old"];
+
+/** A stored or posted position; anything unreadable is the split, today's behaviour. */
+export function parsePyqsTabMode(v: unknown): PyqsTabMode {
+  return v === "new" || v === "old" || v === "split" ? v : "split";
+}
+
+/**
+ * The tab a signed-in viewer gets, decided on the server. In the split a
+ * superadmin gets the new tab whichever half their id is in (owner, 2026-12-04:
+ * the owner sees what students see); "/browse for everyone" reaches the owner
+ * too, so a way back is a way back for them as well.
+ */
+export function pyqsTabArmFor(input: { mode: PyqsTabMode; userId: string; isSuperadmin: boolean }): PyqsTabArm {
+  if (input.mode === "new" || input.mode === "old") return input.mode;
+  return input.isSuperadmin ? "new" : pyqsTabArm(input.userId);
+}
+
+/**
+ * V's sentence about the tab in each position (lib/chat/context), so V never
+ * tells a student about a trial that is over. Null when everyone has the new
+ * tab: the /questions/<exam> page fact already says where the tab goes.
+ */
+export function pyqsTabVFact(mode: PyqsTabMode): string | null {
+  const link =
+    "any student can still open the PYQs pages (/questions/<exam>) by their address, so give the link rather than telling a student their tab is wrong.";
+  if (mode === "new") return null;
+  if (mode === "old")
+    return `For now the PYQs tab in the header opens /browse for every signed-in student, not the exam's PYQs page; ${link}`;
+  return `Until about 22 December 2026 half of signed-in students are in a trial where the PYQs tab still opens /browse; ${link}`;
+}
+
 /** Where a tap on the tab went, for its event. */
 export function pyqsTabDestination(href: string, examSlug: string | null): "browse" | "exam" | "chapter" | "index" {
   const path = href.split("?")[0];
