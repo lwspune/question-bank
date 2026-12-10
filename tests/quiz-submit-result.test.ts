@@ -18,9 +18,14 @@ describe("notesHrefFor", () => {
       "/notes/nda-maths/probability/classical-probability-counting"
     );
   });
+  it("falls back to the chapter page when no subtopic is mapped", () => {
+    // A past-question vocab atom whose word has no notes entry (migration 0342).
+    expect(notesHrefFor(q({ subtopicSlug: "", conceptSlug: "" }))).toBe("/notes/nda-maths/probability");
+    expect(notesHrefFor(q({ subtopicSlug: null }))).toBe("/notes/nda-maths/probability");
+  });
   it("returns null when the notes path can't be built", () => {
-    expect(notesHrefFor(q({ subtopicSlug: null }))).toBeNull();
     expect(notesHrefFor(q({ subjectRoute: null }))).toBeNull();
+    expect(notesHrefFor(q({ chapterSlug: "" }))).toBeNull();
   });
 });
 
@@ -32,7 +37,7 @@ describe("buildSubmitResult", () => {
     questions: [
       q({ q: 1, answer: "A", conceptSlug: "c1" }),
       q({ q: 2, answer: "B", conceptSlug: "c2" }),
-      q({ q: 3, answer: "C", subtopicSlug: null }), // unmapped notes link
+      q({ q: 3, answer: "C", subjectRoute: null }), // unmapped notes link
     ],
   };
 

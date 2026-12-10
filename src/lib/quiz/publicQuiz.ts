@@ -153,12 +153,17 @@ export async function resolvePublicQuizForChapter(
   };
 }
 
-/** Every published public quiz, for the daily rotation (lib/quiz/today.ts). */
+/**
+ * The public quizzes in the daily rotation (lib/quiz/today.ts): those with
+ * quizzes.daily_rotation set (migration 0342; since 2026-12-10 the easy vocab
+ * quizzes). Flip that column to change what the bio link rotates through.
+ */
 export async function listRotationQuizzes(db: SupabaseClient): Promise<RotationQuiz[]> {
   const { data, error } = await db
     .from("quizzes")
     .select("public_slug, title, chapter")
     .not("public_slug", "is", null)
+    .eq("daily_rotation", true)
     .limit(1000);
   if (error) throw new Error(`listRotationQuizzes failed: ${error.message}`);
   return (data ?? []).map((q) => ({

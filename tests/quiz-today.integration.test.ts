@@ -20,6 +20,7 @@ const HAS_ENV =
 const STAMP = Date.now();
 const PUBLIC_ID = "00000000-0000-4000-8002-" + String(STAMP).padStart(12, "0").slice(-12);
 const PRIVATE_ID = "00000000-0000-4000-8003-" + String(STAMP).padStart(12, "0").slice(-12);
+const OFF_ID = "00000000-0000-4000-8004-" + String(STAMP).padStart(12, "0").slice(-12);
 const PUBLIC_SLUG = `todaytest-${STAMP}`;
 
 const req = (path: string) => new NextRequest(`http://localhost:3000${path}`);
@@ -34,21 +35,28 @@ describe.skipIf(!HAS_ENV)("daily quiz link", () => {
       { auth: { persistSession: false } }
     );
     const { error } = await admin.from("quizzes").insert([
-      { id: PUBLIC_ID, slug: `todaytest-pub-${STAMP}`, exam: "NDA", subject: "Maths", title: "Today Test Quiz", chapter: "Vectors", status: "published", public_slug: PUBLIC_SLUG },
-      { id: PRIVATE_ID, slug: `todaytest-priv-${STAMP}`, exam: "NDA", subject: "Maths", title: "Private Today Quiz", chapter: "Vectors", status: "draft" },
+      { id: PUBLIC_ID, slug: `todaytest-pub-${STAMP}`, exam: "NDA", subject: "Maths", title: "Today Test Quiz", chapter: "Vectors", status: "published", public_slug: PUBLIC_SLUG, daily_rotation: true },
+      { id: OFF_ID, slug: `todaytest-off-${STAMP}`, exam: "NDA", subject: "Maths", title: "Public Not Daily Quiz", chapter: "Vectors", status: "published", public_slug: `todaytest-off-${STAMP}`, daily_rotation: false },
+      { id: PRIVATE_ID, slug: `todaytest-priv-${STAMP}`, exam: "NDA", subject: "Maths", title: "Private Today Quiz", chapter: "Vectors", status: "draft", daily_rotation: false },
     ]);
     if (error) throw new Error(`fixture insert failed: ${error.message}`);
   });
 
   afterAll(async () => {
     if (!admin) return;
-    await admin.from("quizzes").delete().in("id", [PUBLIC_ID, PRIVATE_ID]);
+    await admin.from("quizzes").delete().in("id", [PUBLIC_ID, PRIVATE_ID, OFF_ID]);
   });
 
-  it("reads public quizzes only", async () => {
+  it("reads public quizzes in the daily rotation only", async () => {
     const rows = await listRotationQuizzes(admin);
     expect(rows).toContainEqual({ publicSlug: PUBLIC_SLUG, title: "Today Test Quiz", chapter: "Vectors" });
     expect(rows.some((r) => r.title === "Private Today Quiz")).toBe(false);
+    expect(rows.some((r) => r.title === "Public Not Daily Quiz")).toBe(false);
+  });
+
+  it("refuses a private quiz in the rotation (the bio link would 404)", async () => {
+    const { error } = await admin.from("quizzes").update({ daily_rotation: true }).eq("id", PRIVATE_ID);
+    expect(error?.message).toMatch(/quizzes_daily_rotation_public_check/);
   });
 
   it("/go/quiz redirects to a public quiz, tagged with where it was posted", async () => {

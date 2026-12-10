@@ -49,6 +49,8 @@ export async function getPoolChapters(): Promise<{ subjectRoute: string; chapter
     .from("quiz_atoms")
     .select("subject_route, chapter_slug")
     .in("status", ["auto", "verified"])
+    // Past-question vocab atoms (0342) are built into quizzes by scripts/quiz/vocab.ts, not here.
+    .neq("source_kind", "pyq")
     .limit(1000);
   if (error) throw new Error(`pool chapters failed: ${error.message}`);
   const seen = new Set<string>();
