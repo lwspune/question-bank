@@ -1,5 +1,5 @@
 /**
- * Commit one AP EAPCET shift paper into the bank: PRIVATE, question_kind='pyq', then each row's
+ * Commit one AP or TS EAPCET shift paper into the bank: PRIVATE, question_kind='pyq', then each row's
  * Telugu print as a translation (put_question_translation, migration 0339).
  *
  *   npx tsx --env-file=.env.local <worktree>/scripts/ap-eapcet/commit.ts 2026-0512-s1            # dry run
@@ -152,7 +152,7 @@ async function main() {
     createdBy: CREATED_BY,
     rows: payload,
     pyqYear: sitting.year,
-    pyqMonth: "May",
+    pyqMonth: sitting.month,
     pyqNote: sitting.pyqNote,
     visibility: "PRIVATE",
     questionKind: "pyq",
@@ -163,7 +163,7 @@ async function main() {
 
   const ids = await syncRows(client, examId, sitting.sourceFile, plan.rows, payload, fig);
   await syncTelugu(client, transcription.questions, ids);
-  recordGrace(paper, noticed, ids);
+  recordGrace(`${sitting.label} ${paper}`, noticed, ids);
 }
 
 /** Each row's Telugu print, written (or rewritten) through the translation RPC. */
@@ -193,7 +193,7 @@ async function syncTelugu(client: SupabaseClient<any, any, any>, questions: ApQu
 }
 
 /** A question with a notice is grace in every mock: src/lib/mocks/flawed.json. Idempotent. */
-function recordGrace(paper: string, noticed: PlannedRow[], ids: Map<number, string>) {
+function recordGrace(label: string, noticed: PlannedRow[], ids: Map<number, string>) {
   const file = join(__dirname, "..", "..", "src", "lib", "mocks", "flawed.json"); // the worktree, not the checkout it runs from
   const list: { id: string; reason: string }[] = JSON.parse(readFileSync(file, "utf8"));
   const known = new Set(list.map((f) => f.id));
@@ -201,7 +201,7 @@ function recordGrace(paper: string, noticed: PlannedRow[], ids: Map<number, stri
   for (const r of noticed) {
     const id = ids.get(r.n);
     if (!id || known.has(id)) continue;
-    list.push({ id, reason: `AP EAPCET ${paper} Q${r.n}: ${r.notice}` });
+    list.push({ id, reason: `${label} Q${r.n}: ${r.notice}` });
     added++;
   }
   if (added) writeFileSync(file, JSON.stringify(list, null, 2) + "\n");

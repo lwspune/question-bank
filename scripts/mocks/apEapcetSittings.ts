@@ -27,3 +27,13 @@ export function deriveApEapcetSittings(papers: readonly string[]): ApEapcetSitti
 export function apEapcetSittings(): ApEapcetSitting[] {
   return deriveApEapcetSittings(AP_EAPCET_MOCK_PAPERS);
 }
+
+/** TS EAPCET's committed papers ("ts-<year>-<MMDD>-s<shift>"). Add a paper id here when its commit lands. */
+export const TS_EAPCET_MOCK_PAPERS: readonly string[] = [];
+
+/** Newest shift first: the same shape as AP's (the ids sort by date after "ts-"). */
+export const deriveTsEapcetSittings = deriveApEapcetSittings;
+
+export function tsEapcetSittings(): ApEapcetSitting[] {
+  return deriveTsEapcetSittings(TS_EAPCET_MOCK_PAPERS);
+}

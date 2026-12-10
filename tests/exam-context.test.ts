@@ -605,6 +605,8 @@ describe("exam tiers", () => {
       "kcet",
       "ap-eapcet-engineering",
       "ap-eapcet-agriculture",
+      "ts-eapcet-engineering",
+      "ts-eapcet-agriculture",
       "clat",
     ],
     graduate: [

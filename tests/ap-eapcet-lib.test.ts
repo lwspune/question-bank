@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { deriveApEapcetSittings } from "../scripts/mocks/apEapcetSittings";
-import { apEapcetPaper } from "../src/lib/mocks/blueprints";
+import { deriveApEapcetSittings, deriveTsEapcetSittings } from "../scripts/mocks/apEapcetSittings";
+import { apEapcetPaper, eapcetPaper } from "../src/lib/mocks/blueprints";
 import { applyOverrides, apSitting, keyFromManifest, planApPaper, sectionOf, teluguOf, type ApPaper, type ApQuestion } from "../scripts/ap-eapcet/lib";
 
 const q = (n: number, over: Partial<ApQuestion> = {}): ApQuestion => ({
@@ -158,5 +158,72 @@ describe("applyOverrides", () => {
     const tick = keyFromManifest([{ n: 1, correct: [2] }]).key;
     expect(applyOverrides(tick, [q(1, { keyOverride: "D" })]).issues).toEqual(["Q1: keyOverride without a defect notice"]);
     expect(applyOverrides(tick, [q(1, { keyOverride: "B", defect: "x" })]).issues).toEqual(["Q1: keyOverride repeats APSCHE's tick B"]);
+  });
+});
+
+/**
+ * TS EAPCET (TGCHE, Telangana) rides the same lane: the same TCS master paper, 160 questions in
+ * the same sections, the same Telugu. Its papers are "ts-<year>-<MMDD>-s<shift>".
+ */
+describe("a TS EAPCET paper", () => {
+  it("names an Engineering shift, with TGCHE as the key's authority", () => {
+    expect(apSitting("ts-2026-0509-s1")).toMatchObject({
+      board: "ts",
+      authority: "TGCHE",
+      stream: "engineering",
+      examName: "TS EAPCET Engineering",
+      year: 2026,
+      month: "May",
+      sourceFile: "TS EAPCET 2026 Engineering, 9 May Shift 1",
+      pyqNote: "9 May Shift 1",
+      mockSlug: "ts-eapcet-engineering-2026-05-09-s1",
+      mockTitle: "TS EAPCET 2026 Engineering, 9 May Shift 1",
+    });
+    expect(apSitting("2026-0512-s1")).toMatchObject({ board: "ap", authority: "APSCHE", month: "May" });
+  });
+
+  it("names a 2025 Agriculture and Pharmacy shift held in April", () => {
+    expect(apSitting("ts-2025-0429-s2")).toMatchObject({
+      stream: "agriculture",
+      examName: "TS EAPCET Agriculture and Pharmacy",
+      year: 2025,
+      month: "April",
+      sourceFile: "TS EAPCET 2025 Agriculture and Pharmacy, 29 April Shift 2",
+      mockSlug: "ts-eapcet-agriculture-2025-04-29-s2",
+    });
+  });
+
+  it("refuses a shift TGCHE did not hold", () => {
+    expect(() => apSitting("ts-2026-0512-s1")).toThrow(/unknown TS EAPCET paper/);
+  });
+
+  it("plans a whole paper and names TS EAPCET in its refusals", () => {
+    expect(planApPaper("ts-2026-0509-s1", full(), keyAllA()).issues).toEqual([]);
+    const qs = full().questions;
+    qs[90] = q(91, { chapter: "Vedic Maths" });
+    expect(planApPaper("ts-2026-0509-s1", paper(qs), keyAllA()).issues).toContain('Q91: chapter "Vedic Maths" is not a TS EAPCET Physics chapter');
+  });
+
+  it("keys a manifest in its paper's year", () => {
+    expect(keyFromManifest([{ n: 1, correct: [2] }], 2025).key).toEqual({ year: 2025, answers: [{ n: 1, type: "MCQ", value: "B" }] });
+  });
+
+  it("names TGCHE's tick in an override", () => {
+    const tick = keyFromManifest([{ n: 1, correct: [2] }]).key;
+    const out = applyOverrides(tick, [q(1, { keyOverride: "D", defect: "TGCHE ticked B." })], "TGCHE");
+    expect(out.key.answers[0]).toEqual({ n: 1, type: "MCQ", value: "D", printed: "TGCHE ticked B" });
+    expect(applyOverrides(tick, [q(1, { keyOverride: "B", defect: "x" })], "TGCHE").issues).toEqual(["Q1: keyOverride repeats TGCHE's tick B"]);
+  });
+
+  it("builds one mock per committed shift, newest first, on TS EAPCET's own blueprints", () => {
+    expect(deriveTsEapcetSittings(["ts-2025-0429-s1", "ts-2026-0509-s1", "ts-2026-0504-s2"]).map((s) => [s.key, s.stream, s.slug])).toEqual([
+      ["ts-2026-0509-s1", "engineering", "ts-eapcet-engineering-2026-05-09-s1"],
+      ["ts-2026-0504-s2", "agriculture", "ts-eapcet-agriculture-2026-05-04-s2"],
+      ["ts-2025-0429-s1", "agriculture", "ts-eapcet-agriculture-2025-04-29-s1"],
+    ]);
+    const bp = eapcetPaper("ts", "engineering");
+    expect(bp).toMatchObject({ code: "ts-eapcet-engineering", examName: "TS EAPCET Engineering", examSlug: "ts-eapcet-engineering", durationSecs: 180 * 60, marking: { correct: 1, wrong: 0 } });
+    expect(eapcetPaper("ts", "agriculture")).toMatchObject({ examName: "TS EAPCET Agriculture and Pharmacy", paperLabel: "TS EAPCET Agriculture & Pharmacy" });
+    expect(eapcetPaper("ap", "engineering")).toEqual(apEapcetPaper("engineering"));
   });
 });

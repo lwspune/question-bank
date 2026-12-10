@@ -3,6 +3,10 @@ Cut every figure a transcription asks for, from extract.py's pictures.
 
     python -P -E scripts/ap-eapcet/figures.py <paper>
 
+A TS paper ("ts-...") has no extracted pictures: its crop is {"from": "strip", "box": [...]},
+fractions of the question as tspages.py cuts it from the pages (`tspages.py strip <paper> <n>`
+draws the 10% grid to read a box from), watermark and tick icons removed.
+
 A question with `figure: true` names its `crop`: {"from": "s1", "box": [l, t, r, b]} (fractions
 of the stem picture; no box = the whole picture) or {"from": "options"} (the four option
 pictures, labelled (A)-(D), for options that are drawings); a stem crop with "options": true
@@ -14,7 +18,6 @@ ROOT/figures/<paper>/Qnnn.png, with sheet.png of all of them: LOOK at it before 
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = "C:/Vilas/PYQVault/AP_EAPCET"
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -33,6 +36,15 @@ def option_sheet(work, n, font):
 
 def main():
     paper = sys.argv[1]
+    ROOT = "C:/Vilas/PYQVault/" + ("TS_EAPCET" if paper.startswith("ts-") else "AP_EAPCET")
+    strip_of = None
+    if paper.startswith("ts-"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import tspages
+
+        folder = tspages.folders()[paper]
+        blocks = {b["n"]: b for b in json.load(open(f"{ROOT}/work/{paper}/blocks.json", encoding="utf-8"))}
+        strip_of = lambda n: Image.fromarray(tspages.question_image(paper, folder, blocks[n], blind=True, labels="ABCD"))
     data = json.load(open(os.path.join(REPO, "scripts", "ap-eapcet", "data", f"{paper}.questions.json"), encoding="utf-8"))
     work = f"{ROOT}/work/{paper}"
     out = f"{ROOT}/figures/{paper}"
@@ -46,7 +58,15 @@ def main():
         if not crop:
             sys.exit(f"Q{q['n']}: figure without a crop")
         n = q["n"]
-        if crop["from"] == "options":
+        if crop["from"] == "strip":
+            if strip_of is None:
+                sys.exit(f"Q{n}: a strip crop is for a TS paper")
+            src = strip_of(n).convert("RGB")
+            l, t, r, b = crop.get("box", [0, 0, 1, 1])
+            if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
+                sys.exit(f"Q{n}: box {crop.get('box')} is not fractions of the strip")
+            im = src.crop((round(l * src.width), round(t * src.height), round(r * src.width), round(b * src.height)))
+        elif crop["from"] == "options":
             im = option_sheet(work, n, font)
         else:
             src = Image.open(f"{work}/Q{n:03d}_{crop['from']}.png").convert("RGB")
