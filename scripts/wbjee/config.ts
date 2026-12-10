@@ -67,7 +67,7 @@ export const PAPERS: Record<string, { set: "A" | "B" | "C" | "D" | null }> = {
   "2024-maths": { set: "A" },
   "2024-pc": { set: "A" },
   "2025-maths": { set: "A" },
-  "2025-pc": { set: "A" },
+  "2025-pc": { set: "B" },
 };
 
 /**
