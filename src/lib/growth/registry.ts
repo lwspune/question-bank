@@ -663,7 +663,8 @@ export const COMMON_TRAP_KEEP_POINTS = 5;
  * "pyqs-tab" and its rerun "pyqs-tab-2": the split. PYQ answers per student capped at 50, the new half
  * against the old. Two halves on the SAME tab came out 7% apart over 14 days
  * (7.41 vs 8.00, 2026-12-04), so only a gap past PYQS_TAB_KEEP_PCT is read as
- * the tab's doing.
+ * the tab's doing. pyqs-tab-2 uses it the other way round (owner, 2026-12-10):
+ * the new tab stays unless it is this much LOWER.
  */
 export const PYQS_TAB_KEEP_PCT = 15;
 /**
@@ -2242,7 +2243,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     why: "The bank is the most used place (1,386 students answered 34,800 PYQs in the 30 days to 2026-12-04) but opens on a filter form; the board reader, which opens on the book's chapters, holds its readers as well per head with far fewer pages. A tab that opens on what to study next should get more questions answered.",
     metric:
       "PYQ answers (question_practiced) per signed-in student, capped at 50, new half against old; also the same for students who tapped the tab (surface_viewed pyqs_tab), share answering, share with 10+, days active, each half against its own window before launch. scripts/pyqs/tab-split-readout.sql",
-    rule: `First look at 14 days, decision at 28. Keep the new tab for everyone if the new half answers ${PYQS_TAB_KEEP_PCT}%+ more (capped) than the old, both among students who tapped the tab and not lower overall. Within ${PYQS_TAB_KEEP_PCT}% either way: bring it to the owner (the pages cost less to serve, so keeping them is a fair call). The new half ${PYQS_TAB_KEEP_PCT}%+ lower: put the old tab back.`,
+    rule: `Decided at 14 days (owner, 2026-12-10; was a first look at 14 and a decision at 28 needing a ${PYQS_TAB_KEEP_PCT}%+ win). The new tab no longer has to win, only not lose: its pages cost fewer database reads than /browse, and students come back to it more (2 days in, 36% of new-half tappers tapped it twice against 15% of the old half). Among students who tapped the tab, the new half answers ${PYQS_TAB_KEEP_PCT}%+ fewer PYQs (capped) than the old: put the old tab back. Otherwise the new tab for everyone. Overall ${PYQS_TAB_KEEP_PCT}%+ lower while tappers are level: bring it to the owner. If the result holds only with MH HSC 12 students in, say so.`,
     liveSince: "2026-12-05",
     windowDays: 28,
     readout: "pyqs-tab",
@@ -2260,7 +2261,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
       "PYQ answers (question_practiced) per signed-in student, capped at 50, new half against old, among students who tapped the tab (surface_viewed pyqs_tab) and overall; share answering, share with 10+, days active; answers by page (metadata page) and page views by half (site_events); a cut without MH HSC 12 students, whose new pages also carry the Important questions card. scripts/pyqs/tab-split-readout.sql. A/A before launch, 14 days to 2026-12-07: 7.64 vs 7.88 capped (3% apart).",
     rule: `First look at 14 days, decision at 28. Keep the new tab for everyone if the new half answers ${PYQS_TAB_KEEP_PCT}%+ more (capped) than the old among students who tapped the tab, and not lower overall. Within ${PYQS_TAB_KEEP_PCT}% either way: bring it to the owner (the pages cost less to serve, so keeping them is a fair call). The new half ${PYQS_TAB_KEEP_PCT}%+ lower: put the old tab back. If the result holds only with MH HSC 12 students in, say so.`,
     liveSince: "2026-12-08",
-    windowDays: 28,
+    windowDays: 14,
     readout: "pyqs-tab-2",
     status: "running",
   },
