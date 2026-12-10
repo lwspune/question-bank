@@ -34,7 +34,8 @@ Every question is an **English row with its Bengali print stored as a translatio
 2. `python -P -E scripts/wbjee/pages.py render <paper>`: `work/<paper>/p<NN>.png`. Read each
    page; transcribe and solve blind in batches (`<scratchpad>/wb/<paper>/bNN.json`, a JSON list):
    `n`, `type` (`MCQ` in categories 1-2, `MSQ` in 3), `text`, `options` A-D, `figure`, `crop`
-   (`{"page": p, "box": [l, t, r, b]}`, page fractions; `pages.py zoom` draws the grid),
+   (`{"page": p, "box": [l, t, r, b]}`, page fractions: read every box off `pages.py zoom`'s grid,
+   never estimate it from the plain page image, which put 13 of 2025-pc's crops on the wrong lines),
    `subject`, `chapter` (config.ts CATALOG), `subtopic`, `difficulty` (Easy / Moderate / Hard),
    `solution` closing `**Answer: (B)**` or `**Answer: (A), (C)**`, and `bn`
    (`{"text": ..., "options": [null | text x4]}`, null where an option is printed once) or
