@@ -51,6 +51,7 @@ describe("every exam declares a goal", () => {
     ["ap-eapcet-agriculture", "science"],
     ["ts-eapcet-engineering", "science"],
     ["ts-eapcet-agriculture", "science"],
+    ["wbjee", "science"],
     ["mht-cet", "science"],
     ["neet", "science"],
     ["iiser-iat", "science"],

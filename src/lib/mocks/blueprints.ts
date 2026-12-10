@@ -1892,6 +1892,61 @@ export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPap
 }
 
 /**
+ * WBJEE (WBJEEB): two booklets a sitting, 2 hours and 100 marks each, as their instructions print
+ * them. Category 1: +1, -1/4, one option correct. Category 2: +2, -1/2, one option correct.
+ * Category 3: +2, one or more options correct; ticking only some of them, and no wrong one, earns
+ * 2 x ticked / correct, and any wrong tick scores 0 (no negative marking): msqScheme
+ * "proportional". Physics + Chemistry numbers Physics 1-40, then Chemistry 41-80, each 30 / 5 / 5
+ * by category. One mock per booklet (scripts/mocks/wbjeeSittings.ts).
+ */
+export type WbjeePaperKind = "maths" | "pc";
+
+export function wbjeePaper(kind: WbjeePaperKind): MockPaperBlueprint {
+  const one = { correct: 1, wrong: -0.25 };
+  const two = { correct: 2, wrong: -0.5 };
+  const three = { correct: 2, wrong: 0 };
+  const categories = (key: string, label: string, subject: string, from: number, counts: [number, number, number]) => {
+    const [c1, c2, c3] = counts;
+    return [
+      { key: `${key}1`, label: `${label}Category 1`, subjects: [subject], count: c1, questionNumbers: { from, to: from + c1 - 1 }, marking: one, formats: ["mcq" as const] },
+      { key: `${key}2`, label: `${label}Category 2`, subjects: [subject], count: c2, questionNumbers: { from: from + c1, to: from + c1 + c2 - 1 }, marking: two, formats: ["mcq" as const] },
+      {
+        key: `${key}3`,
+        label: `${label}Category 3`,
+        subjects: [subject],
+        count: c3,
+        questionNumbers: { from: from + c1 + c2, to: from + c1 + c2 + c3 - 1 },
+        marking: three,
+        formats: ["msq" as const],
+        msqScheme: "proportional" as const,
+      },
+    ];
+  };
+  if (kind === "maths") {
+    return {
+      code: "maths",
+      examName: "WBJEE",
+      examSlug: "wbjee",
+      paperLabel: "Mathematics",
+      durationSecs: 120 * 60,
+      marking: one,
+      sections: categories("category-", "", "Mathematics", 1, [50, 15, 10]),
+    };
+  }
+  return {
+    code: "physics-chemistry",
+    examName: "WBJEE",
+    examSlug: "wbjee",
+    paperLabel: "Physics and Chemistry",
+    durationSecs: 120 * 60,
+    marking: one,
+    sections: [...categories("physics-", "Physics, ", "Physics", 1, [30, 5, 5]), ...categories("chemistry-", "Chemistry, ", "Chemistry", 41, [30, 5, 5])],
+  };
+}
+
+export const WBJEE_PAPERS: readonly MockPaperBlueprint[] = [wbjeePaper("maths"), wbjeePaper("pc")];
+
+/**
  * Every blueprint (incl. exams with bespoke build paths) — for getBlueprint.
  *
  * EVERY shipped paper must be listed. CDS GK and CDS Elementary Mathematics were
@@ -1952,6 +2007,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   jeeAdvPaper("2026-p2"),
   ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
   ...KCET_PAPERS, // one per KCET subject (kcetSittings.ts)
+  ...WBJEE_PAPERS, // Mathematics + Physics and Chemistry (wbjeeSittings.ts)
   apEapcetPaper("engineering"), // one per AP EAPCET shift (apEapcetSittings.ts)
   apEapcetPaper("agriculture"),
   eapcetPaper("ts", "engineering"), // one per TS EAPCET shift (apEapcetSittings.ts tsEapcetSittings)
