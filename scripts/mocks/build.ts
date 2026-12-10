@@ -959,10 +959,12 @@ async function buildTsEapcet(db: SupabaseClient, run: RunState) {
   }
 }
 
-/** WBJEE, one mock per committed booklet (wbjeeSittings.ts), on its booklet's blueprint; grace from flawed.json. */
+/** WBJEE, one mock per committed booklet (wbjeeSittings.ts), on its booklet's blueprint; grace from the key's withdrawn questions and flawed.json. */
 async function buildWbjee(db: SupabaseClient, run: RunState) {
   for (const s of wbjeeSittings()) {
-    await buildFromSourceFiles(db, wbjeePaper(s.kind), [{ key: s.key, sourceFile: s.sourceFile, year: s.year, slug: s.slug, title: s.title }], run, "wbjeeSittings.ts");
+    const grace = new Set(s.graceRows);
+    const prepare = (rows: PaperQuestionRow[]) => rows.map((r) => (r.sourceRow !== null && grace.has(r.sourceRow) ? { ...r, grace: true } : r));
+    await buildFromSourceFiles(db, wbjeePaper(s.kind), [{ key: s.key, sourceFile: s.sourceFile, year: s.year, slug: s.slug, title: s.title, prepare }], run, "wbjeeSittings.ts");
   }
 }
 

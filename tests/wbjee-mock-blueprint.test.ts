@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getBlueprint, totalMarks, wbjeePaper } from "@/lib/mocks/blueprints";
 import { assignSection } from "@/lib/mocks/reconstruct";
-import { deriveWbjeeSittings } from "../scripts/mocks/wbjeeSittings";
+import { cancelledInWbjeeKey, deriveWbjeeSittings } from "../scripts/mocks/wbjeeSittings";
 
 describe("wbjeePaper: each booklet as its instructions print it", () => {
   it("Mathematics: 50 at +1/-1/4, 15 at +2/-1/2, 10 multiple-select at +2 proportional, 2 hours, 100 marks", () => {
@@ -45,9 +45,10 @@ describe("wbjeePaper: each booklet as its instructions print it", () => {
 
 describe("deriveWbjeeSittings", () => {
   it("lists a mock per committed paper, newest first, Mathematics before Physics and Chemistry", () => {
-    expect(deriveWbjeeSittings(["2023-pc", "2024-maths", "2023-maths"])).toEqual([
-      { key: "2024-maths", kind: "maths", year: 2024, sourceFile: "WBJEE 2024 Mathematics", slug: "wbjee-2024-maths", title: "WBJEE 2024 Mathematics" },
-      { key: "2023-maths", kind: "maths", year: 2023, sourceFile: "WBJEE 2023 Mathematics", slug: "wbjee-2023-maths", title: "WBJEE 2023 Mathematics" },
+    const withdrawn = (paper: string) => (paper === "2024-maths" ? [41, 56] : []);
+    expect(deriveWbjeeSittings(["2023-pc", "2024-maths", "2023-maths"], withdrawn)).toEqual([
+      { key: "2024-maths", kind: "maths", year: 2024, sourceFile: "WBJEE 2024 Mathematics", slug: "wbjee-2024-maths", title: "WBJEE 2024 Mathematics", graceRows: [41, 56] },
+      { key: "2023-maths", kind: "maths", year: 2023, sourceFile: "WBJEE 2023 Mathematics", slug: "wbjee-2023-maths", title: "WBJEE 2023 Mathematics", graceRows: [] },
       {
         key: "2023-pc",
         kind: "pc",
@@ -55,7 +56,14 @@ describe("deriveWbjeeSittings", () => {
         sourceFile: "WBJEE 2023 Physics and Chemistry",
         slug: "wbjee-2023-physics-chemistry",
         title: "WBJEE 2023 Physics and Chemistry",
+        graceRows: [],
       },
     ]);
+  });
+});
+
+describe("cancelledInWbjeeKey", () => {
+  it("reads the questions WBJEEB withdrew from a committed key, which ride as grace", () => {
+    expect(cancelledInWbjeeKey("2024-maths")).toEqual([41, 56]);
   });
 });
