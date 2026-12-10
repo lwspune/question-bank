@@ -14,9 +14,9 @@
 // - buildCommand: the same build as Vercel's, with webpack (as the lab).
 // - functions.pdf (owner 2026-12-10): the routes that print with headless Chrome get their own
 //   function, so Chrome (67 MB) leaves the main server, which Lambda caps at 250 MB unzipped. OpenNext
-//   packs each function with only its own routes' traced files. The routes are exactly the route
-//   files importing lib/export/pdf/printPdf, and the patterns catch those routes and no other
-//   (/api/export/access shares the path and does not print): tests/aws-pdf-function-config.test.ts.
+//   packs each function with only its own routes' traced files. Routes and paths: scripts/aws/pdfFunction.mjs.
+import { PDF_PATTERNS, PDF_ROUTES } from "./scripts/aws/pdfFunction.mjs";
+
 const override = {
   wrapper: () => import("./scripts/aws/guardedStreamingWrapper").then((m) => m.default),
   converter: "aws-apigw-v2",
@@ -28,16 +28,7 @@ const override = {
 const config = {
   default: { override },
   functions: {
-    pdf: {
-      routes: [
-        "app/api/export/route",
-        "app/api/export/formula-sheet/route",
-        "app/api/export/revision-sheet/route",
-        "app/api/score/rimc/report/route",
-      ],
-      patterns: ["api/export", "api/export/formula-sheet*", "api/export/revision-sheet*", "api/score/rimc/report*"],
-      override,
-    },
+    pdf: { routes: PDF_ROUTES, patterns: PDF_PATTERNS, override },
   },
   buildCommand: "npm run build -- --webpack",
 };

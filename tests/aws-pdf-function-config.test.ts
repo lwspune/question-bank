@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import config from "../open-next.aws.prod.config";
+import { PDF_PATTERNS, PDF_ROUTES } from "../scripts/aws/pdfFunction.mjs";
 
 /**
  * The production build splits the PDF routes into their own function (owner 2026-12-10, bundle
@@ -38,11 +38,14 @@ const matches = (pattern: string, path: string) => {
   return re.test(path);
 };
 
-const pdf = (config as any).functions?.pdf;
+const pdf = { routes: PDF_ROUTES, patterns: PDF_PATTERNS };
+// Read as text: tsc leaves the config out (its imports need @opennextjs/aws), so importing it here
+// would pull the wrapper back into the typecheck.
+const CONFIG = readFileSync(join(process.cwd(), "open-next.aws.prod.config.ts"), "utf8");
 const files = routeFiles(APP);
 const printers = files.filter((f) => /lib\/export\/pdf\/printPdf/.test(readFileSync(f, "utf8")));
 
-describe("the PDF function (open-next.aws.prod.config.ts)", () => {
+describe("the PDF function (scripts/aws/pdfFunction.mjs, open-next.aws.prod.config.ts)", () => {
   it("carries exactly the routes that print with Chrome", () => {
     expect(printers.length).toBeGreaterThanOrEqual(4);
     expect([...pdf.routes].sort()).toEqual(printers.map(routeName).sort());
@@ -57,7 +60,8 @@ describe("the PDF function (open-next.aws.prod.config.ts)", () => {
     expect(files.some((f) => urlOf(f) === "/api/export/access")).toBe(true);
   });
 
-  it("runs behind the same origin guard and caches as the main server", () => {
-    expect(pdf.override).toEqual((config as any).default.override);
+  it("is wired into the build with the main server's origin guard and caches", () => {
+    expect(CONFIG).toMatch(/default:\s*\{\s*override\s*\}/);
+    expect(CONFIG).toMatch(/pdf:\s*\{\s*routes:\s*PDF_ROUTES,\s*patterns:\s*PDF_PATTERNS,\s*override\s*\}/);
   });
 });
