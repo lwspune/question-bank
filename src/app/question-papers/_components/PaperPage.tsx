@@ -133,7 +133,7 @@ export function paperMetadata(data: LoadedPaper | null, params: PaperParams, lan
   };
 }
 
-const LANG_NAMES: Record<PrintedLang, string> = { en: "English", hi: "हिन्दी", mr: "मराठी", ml: "മലയാളം", te: "తెలుగు" };
+const LANG_NAMES: Record<PrintedLang, string> = { en: "English", hi: "हिन्दी", mr: "मराठी", ml: "മലയാളം", te: "తెలుగు", bn: "বাংলা" };
 
 export function PaperPageView({
   data,

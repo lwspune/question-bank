@@ -22,11 +22,11 @@ export function parseExportLang(raw: unknown): QuestionLang {
 /**
  * The print languages a file format cannot draw. The PDF prints with the fonts bundled in
  * src/lib/export/pdf/fonts (assets.ts), so a language with no face there would print as empty
- * boxes: name it here and it prints in English instead. Every print language has a face today
- * (Telugu's arrived 2026-12-10). Word draws with the reader's own fonts.
+ * boxes: name it here and it prints in English instead. Bengali (WBJEE, 2026-12-11) has no
+ * face yet; Telugu's arrived 2026-12-10. Word draws with the reader's own fonts.
  */
-export function englishOnlyFor(_format: "pdf" | "docx"): readonly AltLang[] {
-  return [];
+export function englishOnlyFor(format: "pdf" | "docx"): readonly AltLang[] {
+  return format === "pdf" ? ["bn"] : [];
 }
 
 export function applyExportLanguage(rows: QuestionRow[], lang: QuestionLang, englishOnly: readonly AltLang[] = []): QuestionRow[] {

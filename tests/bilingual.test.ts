@@ -448,3 +448,60 @@ describe("cancelledLine", () => {
     expect(cancelledLine(null)).toBeNull();
   });
 });
+
+/**
+ * Bengali (WBJEEB's WBJEE, 2026-12-11, migration 0343): the booklet prints every
+ * question in English and then Bengali; English is canonical, Bengali a
+ * translation, and solutions stay English.
+ */
+describe("Bengali translations", () => {
+  const withBn: Bilingual = {
+    text: "Which of the following is correct?",
+    context: null,
+    options: [
+      { label: "A", text: "One" },
+      { label: "B", text: "Two" },
+    ],
+    translations: {
+      bn: { text: "নিচের কোনটি সঠিক?", context: null, options: { A: "এক", B: "দুই" } },
+    },
+  };
+
+  it("parses a stored bn preference", () => {
+    expect(parseLangPref("bn")).toBe("bn");
+  });
+
+  it("names the question's second language", () => {
+    expect(altLangOf(withBn)).toBe("bn");
+    expect(effectiveLang("te", withBn)).toBe("bn");
+  });
+
+  it("shows the Bengali stem first for both, and keeps the English solution", () => {
+    expect(stemVersions(withBn, "both").map((v) => v.lang)).toEqual(["bn", "en"]);
+    expect(optionVersions(withBn, withBn.options[0], "bn")).toEqual([{ lang: "bn", text: "এক" }]);
+    expect(solutionVersions({ ...withBn, solution: "One." }, "bn")).toEqual([{ lang: "en", text: "One." }]);
+  });
+
+  it("assembles a Bengali translation from embedded rows", () => {
+    expect(
+      translationsFromRows(
+        [{ lang: "bn", text: "প্রশ্ন", context: null }],
+        [{ label: "A", option_translations: [{ lang: "bn", text: "এক" }] }]
+      )
+    ).toEqual({ bn: { text: "প্রশ্ন", context: null, options: { A: "এক" } } });
+  });
+
+  it("labels the switch in Bengali script and opens in both", () => {
+    expect(switchLangs("bn")).toEqual(["en", "bn", "both"]);
+    expect(langLabel("bn", "bn")).toBe("বাংলা");
+    expect(langLabel("both", "bn")).toBe("Both / দুটোই");
+    expect(altLangName("bn")).toBe("Bengali");
+    expect(defaultLangFor("bn")).toBe("both");
+  });
+
+  it("writes the cancelled notice's second line in Bengali", () => {
+    const line = cancelledLine("bn");
+    expect(line?.lang).toBe("bn");
+    expect(line?.text).toMatch(/[ঀ-৿]/);
+  });
+});
