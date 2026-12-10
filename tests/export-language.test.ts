@@ -81,21 +81,23 @@ describe("applyExportLanguage", () => {
 });
 
 /**
- * The PDF prints with the fonts bundled in src/lib/export/pdf/fonts. Telugu has none yet, so
- * a PDF prints a Telugu question in English rather than as empty boxes; the Word file, which
- * Word draws with the reader's own fonts, keeps the Telugu (2026-12-09).
+ * The PDF prints with the fonts bundled in src/lib/export/pdf/fonts. A language with no font
+ * there would print as empty boxes, so englishOnlyFor names it and the PDF prints that
+ * question in English. Telugu was such a language from 2026-12-09 until its font was bundled
+ * (2026-12-10); now every print language has one.
  */
-describe("a print language the PDF has no font for", () => {
+describe("a print language in the PDF", () => {
   const te = base({ translations: { te: { text: "ఎవరు రాశారు ?", context: null, options: { A: "ఒకటి", B: "రెండు" } } } });
 
-  it("is printed in English in a PDF, and in Telugu in Word", () => {
-    expect(englishOnlyFor("pdf")).toEqual(["te"]);
+  it("prints Telugu in a PDF as in Word", () => {
+    expect(englishOnlyFor("pdf")).toEqual([]);
     expect(englishOnlyFor("docx")).toEqual([]);
-    expect(applyExportLanguage([te], "both", englishOnlyFor("pdf"))[0].text).toBe("Who wrote it ?");
-    expect(applyExportLanguage([te], "both", englishOnlyFor("docx"))[0].text).toBe("ఎవరు రాశారు ?\n\nWho wrote it ?");
+    expect(applyExportLanguage([te], "both", englishOnlyFor("pdf"))[0].text).toBe("ఎవరు రాశారు ?\n\nWho wrote it ?");
   });
 
-  it("leaves a language that has its font alone", () => {
-    expect(applyExportLanguage([base()], "mr", englishOnlyFor("pdf"))[0].text).toBe("कोणी लिहिले ?");
+  it("prints a language named English-only in English", () => {
+    expect(applyExportLanguage([te], "both", ["te"])[0].text).toBe("Who wrote it ?");
+    expect(applyExportLanguage([base()], "mr", ["te"])[0].text).toBe("कोणी लिहिले ?");
   });
 });
+

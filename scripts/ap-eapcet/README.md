@@ -100,4 +100,4 @@ a tick that takes a weak reason as the explanation. The 83 rows without Telugu w
 English only (all of them Engineering Mathematics); each says why in `teMissing`.
 
 **Not done:** 2025 and earlier (APSCHE posts the same master papers per year); a final key, if
-APSCHE ever posts one for 2026. The Telugu PDF font for downloads is not installed (owner's call).
+APSCHE ever posts one for 2026. PDF downloads print Telugu with a bundled Noto Serif Telugu (2026-12-10).
