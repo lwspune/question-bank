@@ -5,7 +5,7 @@
  * is judged against a control group, not against last fortnight.
  */
 import { describe, it, expect } from "vitest";
-import { pyqsTabArm, pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
+import { parsePyqsTabMode, pyqsTabArm, pyqsTabArmFor, pyqsTabDestination, pyqsTabVFact, viewerTabArm } from "@/lib/pyqs/tabSplit";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
 import { onboardingArm } from "@/lib/growth/snapshot";
 
@@ -90,11 +90,12 @@ describe("pyqsTabFromNav for a student with no exam, and for staff (2026-12-04)"
     expect(pyqsTabFromNav({ bankHref: "/browse", examSlug: null, stored, arm: "new", browseHref: "/browse", isStaff: true })).toBe("/browse");
   });
 
-  it("gives a superadmin the new tab, whichever half their account falls in (owner, 2026-12-04)", () => {
+  it("gives a superadmin the half the SERVER picked (pyqsTabArmFor), not the bank staff get (2026-12-10)", () => {
     const su = { stored, browseHref, isStaff: true, isSuperadmin: true };
-    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "old" })).toBe("/questions/nda/mathematics/probability");
     expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "new" })).toBe("/questions/nda/mathematics/probability");
-    expect(pyqsTabFromNav({ ...su, bankHref: "/browse", examSlug: null, arm: "old" })).toBe("/questions");
+    expect(pyqsTabFromNav({ ...su, bankHref: "/browse", examSlug: null, arm: "new" })).toBe("/questions");
+    // The switch on "/browse for everyone" reaches the owner's account too.
+    expect(pyqsTabFromNav({ ...su, bankHref: "/questions/nda", examSlug: "nda", arm: "old" })).toBe(browseHref);
   });
 });
 
@@ -108,5 +109,48 @@ describe("pyqsTabDestination: where a tap went, for the tap event", () => {
 
   it("names the exam picker (/questions) apart from the bank", () => {
     expect(pyqsTabDestination("/questions", null)).toBe("index");
+  });
+});
+
+describe("the switch (owner, 2026-12-10): split, the new tab for everyone, or /browse for everyone", () => {
+  const EVEN = id("a", "0");
+  const ODD = id("a", "1");
+
+  it("reads the three positions and treats anything else as the split (today's behaviour)", () => {
+    expect(parsePyqsTabMode("split")).toBe("split");
+    expect(parsePyqsTabMode("new")).toBe("new");
+    expect(parsePyqsTabMode("old")).toBe("old");
+    expect(parsePyqsTabMode("NEW")).toBe("split");
+    expect(parsePyqsTabMode(null)).toBe("split");
+    expect(parsePyqsTabMode(undefined)).toBe("split");
+    expect(parsePyqsTabMode(1)).toBe("split");
+  });
+
+  it("split: the half comes from the account id, and a superadmin gets the new tab", () => {
+    expect(pyqsTabArmFor({ mode: "split", userId: EVEN, isSuperadmin: false })).toBe("old");
+    expect(pyqsTabArmFor({ mode: "split", userId: ODD, isSuperadmin: false })).toBe("new");
+    expect(pyqsTabArmFor({ mode: "split", userId: EVEN, isSuperadmin: true })).toBe("new");
+  });
+
+  it("new: everyone gets the new tab, whichever half", () => {
+    for (const userId of [EVEN, ODD]) for (const isSuperadmin of [false, true]) {
+      expect(pyqsTabArmFor({ mode: "new", userId, isSuperadmin })).toBe("new");
+    }
+  });
+
+  it("old: everyone gets /browse, the superadmin too", () => {
+    for (const userId of [EVEN, ODD]) for (const isSuperadmin of [false, true]) {
+      expect(pyqsTabArmFor({ mode: "old", userId, isSuperadmin })).toBe("old");
+    }
+  });
+
+  it("tells V only what is true in each position", () => {
+    expect(pyqsTabVFact("split")).toMatch(/half of signed-in students/);
+    expect(pyqsTabVFact("new")).toBeNull();
+    const old = pyqsTabVFact("old");
+    expect(old).toMatch(/\/browse/);
+    expect(old).not.toMatch(/half/);
+    // Both lines keep the link advice: the pages stay open by address in every position.
+    for (const line of [pyqsTabVFact("split"), old]) expect(line).toMatch(/give the link/);
   });
 });

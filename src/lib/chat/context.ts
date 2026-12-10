@@ -7,6 +7,7 @@
  * The allowed paths GROW during the answer: each chapter the tool returns is
  * added, so V can link it and nothing else.
  */
+import { parsePyqsTabMode, pyqsTabVFact } from "@/lib/pyqs/tabSplit";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS } from "@/lib/exam/examContext";
 import { freeLimitsFromRow, listActivePlans, readFreeLimitsRow } from "@/lib/billing/plansQuery";
@@ -194,7 +195,9 @@ export async function loadVContext(
       );
   // Each site's passes (0203), and a country price (the Gulf's, IMAT's in rupees) only to a buyer there.
   const onSale = plansForBuyer(plans, site, opts.country ?? null);
-  const nav = intl ? INTL_NAV_FACTS : NAV_FACTS;
+  // The PYQs tab's switch (0341) rides on the limits row read above, so V's line about it costs no read.
+  const tabFact = intl ? null : pyqsTabVFact(parsePyqsTabMode(limitsRow?.pyqsTabMode));
+  const nav = intl ? INTL_NAV_FACTS : tabFact ? [...NAV_FACTS, tabFact] : NAV_FACTS;
   const guides = intl ? [] : GUIDE_FACTS;
   // www only (2026-11-23): where a visitor asking about an exam abroad can go.
   const abroad = intl ? [] : buildAbroadFacts(LIVE_INTL_EXAMS);

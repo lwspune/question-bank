@@ -77,6 +77,8 @@ export async function readReadyAtoms(
       .eq("subject_route", route)
       .eq("chapter_slug", chapter)
       .in("status", ["auto", "verified"])
+      // Past-question vocab atoms (0342) belong to scripts/quiz/vocab.ts quizzes.
+      .neq("source_kind", "pyq")
       .not("options", "is", null)
       // Hard guard: the harvester's placeholder formula stem ("Which of the
       // following is the formula for <name>?") is never publish-ready (generic +

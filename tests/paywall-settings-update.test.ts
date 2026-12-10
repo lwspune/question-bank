@@ -26,6 +26,7 @@ const REST = {
   brandNameLine: true,
   answerCheckPricePaise: 9900,
   scoreReportPricePaise: 9900,
+  pyqsTabMode: "split" as const,
 };
 const off = { freeMockLimit: null, countsFrom: null, ...REST };
 const on = { freeMockLimit: 3, countsFrom: "2026-09-20T00:00:00.000Z", ...REST };
@@ -92,6 +93,7 @@ describe("nextPaywallSettings: the premium limits", () => {
     brandNameLine: true,
     answerCheckPricePaise: 9900,
     scoreReportPricePaise: 9900,
+    pyqsTabMode: "split" as const,
   };
 
   it("defaults to the mock limit when `which` is absent (the old form)", () => {

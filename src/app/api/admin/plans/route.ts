@@ -7,13 +7,15 @@ import {
   upsertPlan,
   setPlanActive,
   readPaywallSettings,
-  savePaywallSettings, saveBrandingSettings, saveAnswerCheckPrice, saveScoreReportPrice,
+  savePaywallSettings, saveBrandingSettings, saveAnswerCheckPrice, saveScoreReportPrice, savePyqsTabMode,
 } from "@/lib/billing/admin";
 import { parseAnswerCheckPrice } from "@/lib/answerSheets/checkout";
 import { SCORE_REPORTS } from "@/lib/scoreCalc/reportOrder";
 import type { PlanInput } from "@/lib/billing/plans";
 import { isPaywallLimit } from "@/lib/billing/paywallSettings";
 import { parseBrandingSwitches } from "@/lib/export/branding";
+import { PYQS_TAB_MODES, type PyqsTabMode } from "@/lib/pyqs/tabSplit";
+import { PYQS_TAB_MODE_TAG } from "@/lib/pyqs/tabModeServer";
 
 export const maxDuration = 30;
 
@@ -24,7 +26,8 @@ type Body =
   | { action: "saveSettings"; which?: string; enabled: boolean; limit: number }
   | { action: "saveBranding"; watermark: boolean; siteUrl: boolean; nameLine: boolean }
   | { action: "saveAnswerCheckPrice"; rupees: number }
-  | { action: "saveScoreReportPrice"; rupees: number };
+  | { action: "saveScoreReportPrice"; rupees: number }
+  | { action: "savePyqsTabMode"; mode: string };
 
 /** Every public page that renders a price or the free-mock number. */
 const PAGES_QUOTING_PLANS = ["/pricing", "/terms", "/refunds"];
@@ -102,6 +105,15 @@ export async function POST(request: NextRequest) {
         const result = await saveScoreReportPrice(parsed.paise);
         if (result.kind === "error") return err500(result.message);
         for (const slug of Object.keys(SCORE_REPORTS)) revalidatePath(`/score-calculator/${slug}`);
+        return NextResponse.json({ ok: true, settings: result.settings });
+      }
+      case "savePyqsTabMode": {
+        // The PYQs tab switch (migration 0341). The header reads it through a
+        // 60-second cache; clearing the tag makes the flip show on the next page load.
+        if (!(PYQS_TAB_MODES as readonly string[]).includes(body.mode)) return bad("Unknown tab position");
+        const result = await savePyqsTabMode(body.mode as PyqsTabMode);
+        if (result.kind === "error") return err500(result.message);
+        revalidateTag(PYQS_TAB_MODE_TAG, { expire: 0 });
         return NextResponse.json({ ok: true, settings: result.settings });
       }
       default:

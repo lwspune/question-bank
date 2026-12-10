@@ -8,7 +8,7 @@
  * can vouch for. Impressions are deduped per student per gate per IST day at
  * parse time, so a page that re-renders cannot count twice.
  */
-import { pyqsTabArm } from "@/lib/pyqs/tabSplit";
+import { pyqsTabArm, type PyqsTabMode } from "@/lib/pyqs/tabSplit";
 import { istDayKey } from "@/lib/email/dueNudge";
 import { AFTER_CHECKOUT_ONLY, isDeclineReason, type DeclineReason } from "@/lib/billing/declineReasons";
 import { isFailureKind } from "@/lib/billing/paymentFailure";
@@ -251,6 +251,22 @@ export function bookCheckoutEvent(ebookSlug: string): ActivityEvent {
 export type ParseClientEventResult =
   | { ok: true; value: ActivityEvent }
   | { ok: false; error: string };
+
+/** A PYQs tab tap, the one event the switch's position is stamped on. */
+export function isPyqsTabTap(event: ActivityEvent): boolean {
+  return event.kind === "surface_viewed" && event.metadata?.surface === "pyqs_tab";
+}
+
+/**
+ * The switch's position on a tab tap (migration 0341, 2026-12-10), stamped by
+ * the route, never taken from the browser. `arm` stays the half by account id,
+ * which the readout recomputes; `mode` says whether that half still meant a
+ * different tab (split) or everyone had one tab (new / old).
+ */
+export function withPyqsTabMode(event: ActivityEvent, mode: PyqsTabMode): ActivityEvent {
+  if (!isPyqsTabTap(event)) return event;
+  return { ...event, metadata: { ...event.metadata, mode } };
+}
 
 export function parseClientEvent(raw: unknown, userId: string, now: Date): ParseClientEventResult {
   if (!isPlainObject(raw)) return { ok: false, error: "Invalid event." };
