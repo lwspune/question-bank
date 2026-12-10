@@ -20,7 +20,7 @@ import {
   type MockScope,
   type ReviewOption,
 } from "./query";
-import { gradeMock, questionOutcome, remainingSecs, type MockGradeQuestion } from "./attempt";
+import { gradeMock, isEarlyExpiredSubmit, questionOutcome, remainingSecs, type MockGradeQuestion } from "./attempt";
 import { type OptionLabel, type SavedResponse } from "./answers";
 import { logActivity, logActivityBatch } from "@/lib/activity/service";
 import { awardFixPoints } from "@/lib/billing/fixPointsService";
@@ -38,6 +38,16 @@ import { practiceUsedUpLine } from "@/lib/practiceTests/quotaCopy";
 export class MockError extends Error {
   constructor(public status: number, message: string) {
     super(message);
+  }
+}
+
+/**
+ * A "time is up" submit while the server's clock shows time left (a phone whose
+ * clock runs fast). Nothing is graded; the runner resyncs from `remainingSecs`.
+ */
+export class EarlyExpiryError extends MockError {
+  constructor(public remainingSecs: number) {
+    super(409, "The test still has time left.");
   }
 }
 
@@ -309,6 +319,12 @@ export async function submitAttempt(
   if (attempt.status !== "in_progress") {
     return readAttemptSummary(db, userId, attemptId);
   }
+  // "Time is up" is the phone's claim; our clock decides (2026-12-10: a fast
+  // phone clock ended tests 2 seconds in). Checked on the real now, not `at`.
+  const nowMs = Date.now();
+  if (reason === "expired" && isEarlyExpiredSubmit(attempt.expires_at, nowMs)) {
+    throw new EarlyExpiryError(remainingSecs(attempt.expires_at, nowMs));
+  }
   const mock = await getTakeableMockById(db, attempt.mock_id);
   if (!mock) throw new MockError(404, "Mock test not found");
 
@@ -552,6 +568,8 @@ export type RunnerState = {
   };
   questions: MockQuestionView[];
   answers: Record<string, SavedAnswer>;
+  /** The server's clock when the page was built: the runner counts down on it, never the phone's. */
+  serverNow: string;
 };
 
 export type ReviewItem = {
@@ -768,5 +786,8 @@ export async function getRunnerState(
     },
     questions,
     answers,
+    // Read last, after the loads, so the few seconds the page takes to reach the
+    // phone can only make the runner's clock gap small (time gained, never lost).
+    serverNow: new Date().toISOString(),
   };
 }

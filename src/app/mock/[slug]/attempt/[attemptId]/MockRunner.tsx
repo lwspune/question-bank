@@ -24,7 +24,13 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
-import { remainingSecs, paletteState, type PaletteState } from "@/lib/mocks/attempt";
+import {
+  clockOffsetMs,
+  offsetFromServerRemaining,
+  paletteState,
+  remainingSecsOnServerClock,
+  type PaletteState,
+} from "@/lib/mocks/attempt";
 import {
   beginSave,
   crossedTimeWarning,
@@ -128,7 +134,14 @@ export default function MockRunner({
   const paperAlt = useMemo(() => altLangOfAny(questions), [questions]);
   const [langPref, setLangPref] = useQuestionLang(paperAlt);
   const [current, setCurrent] = useState(0);
-  const [remaining, setRemaining] = useState(() => remainingSecs(attempt.expiresAt, Date.now()));
+  // The gap between the server's clock and this phone's, measured once: the
+  // countdown runs on the server's clock, so a phone set wrong cannot end the
+  // test early (2026-12-10). Reset from the server if a submit is refused.
+  const [initialOffset] = useState(() => clockOffsetMs(Date.parse(state.serverNow), Date.now()));
+  const clockOffsetRef = useRef(initialOffset);
+  const [remaining, setRemaining] = useState(() =>
+    remainingSecsOnServerClock(attempt.expiresAt, Date.now(), initialOffset)
+  );
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [zoomSrc, setZoomSrc] = useState<string | null>(null);
@@ -252,6 +265,16 @@ export default function MockRunner({
         });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
+          // The server's clock says time is left (this phone's clock is off):
+          // nothing was graded. Reset the clock gap and carry on with the test.
+          if (res.status === 409 && typeof data.remainingSecs === "number") {
+            clockOffsetRef.current = offsetFromServerRemaining(attempt.expiresAt, data.remainingSecs, Date.now());
+            prevRemainingRef.current = data.remainingSecs;
+            setRemaining(data.remainingSecs);
+            submittedRef.current = false;
+            setSubmitting(false);
+            return;
+          }
           throw new Error(data.error ?? "Could not submit.");
         }
         router.push(`/mock/attempt/${attempt.id}/result`);
@@ -261,7 +284,7 @@ export default function MockRunner({
         toast.error(e instanceof Error ? e.message : "Could not submit the test.");
       }
     },
-    [attempt.id, current, questions, commitDwell, saveRow, retryUnsaved, router]
+    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router]
   );
   useEffect(() => {
     submitRef.current = submitAttempt;
@@ -271,7 +294,7 @@ export default function MockRunner({
   // Warns at 10, 5 and 1 minute; auto-submits at zero.
   useEffect(() => {
     const t = setInterval(() => {
-      const left = remainingSecs(attempt.expiresAt, Date.now());
+      const left = remainingSecsOnServerClock(attempt.expiresAt, Date.now(), clockOffsetRef.current);
       const warn = crossedTimeWarning(prevRemainingRef.current, left);
       prevRemainingRef.current = left;
       setRemaining(left);
