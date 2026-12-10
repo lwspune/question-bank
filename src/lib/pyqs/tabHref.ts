@@ -32,9 +32,9 @@ export const PYQS_INDEX_HREF = "/questions";
  *
  * The split (lib/pyqs/tabSplit, experiment `pyqs-tab-2`): the old half keeps
  * the filtered bank. Staff (teachers and admins) always get the bank: they
- * build papers there. A superadmin always gets the new tab, whichever half
- * (owner, 2026-12-04: the owner sees what students see; staff are left out of
- * the readout anyway).
+ * build papers there. A superadmin is not sent there: their half comes from
+ * the server (pyqsTabArmFor: the new tab in the split, owner 2026-12-04, and
+ * whatever the switch says otherwise, 2026-12-10).
  */
 export function pyqsTabFromNav(input: {
   bankHref: string;
@@ -48,7 +48,7 @@ export function pyqsTabFromNav(input: {
   isSuperadmin?: boolean;
 }): string {
   const { bankHref, examSlug, stored } = input;
-  const arm = input.isSuperadmin ? "new" : input.arm;
+  const arm = input.arm;
   if (input.isStaff && !input.isSuperadmin && input.browseHref) return input.browseHref;
   if (!examSlug) return arm === "new" ? PYQS_INDEX_HREF : bankHref;
   if (bankHref !== pyqsExamHref(examSlug)) return bankHref;

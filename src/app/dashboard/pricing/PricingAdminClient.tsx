@@ -31,6 +31,7 @@ import {
   type PlanSite,
 } from "@/lib/billing/plans";
 import type { PaywallLimit, PaywallSettings } from "@/lib/billing/paywallSettings";
+import { PYQS_TAB_MODES, type PyqsTabMode } from "@/lib/pyqs/tabSplit";
 import { PERK_PLACEHOLDERS } from "@/lib/billing/perkLimits";
 
 type Props = {
@@ -214,6 +215,18 @@ export default function PricingAdminClient({ initialPlans, initialSettings, load
     toast.error(res.error || "Could not save the price.");
   }
 
+  async function saveTabMode(mode: PyqsTabMode): Promise<void> {
+    setBusy(true);
+    const res = await callApi({ action: "savePyqsTabMode", mode });
+    setBusy(false);
+    if (res.ok) {
+      toast.success(`PYQs tab: ${PYQS_TAB_LABELS[mode].short}. Students see it on their next page load.`);
+      await refresh();
+      return;
+    }
+    toast.error(res.error || "Could not save the PYQs tab.");
+  }
+
   async function saveReportPrice(rupees: number): Promise<void> {
     setBusy(true);
     const res = await callApi({ action: "saveScoreReportPrice", rupees });
@@ -326,6 +339,15 @@ export default function PricingAdminClient({ initialPlans, initialSettings, load
         </CardHeader>
         <CardContent>
           <ScoreReportPrice pricePaise={settings.scoreReportPricePaise} busy={busy} onSave={saveReportPrice} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">PYQs tab</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <PyqsTabSwitch key={settings.pyqsTabMode} mode={settings.pyqsTabMode} busy={busy} onSave={saveTabMode} />
         </CardContent>
       </Card>
 
@@ -754,6 +776,54 @@ function AnswerCheckPrice({
       <p className="text-xs text-muted-foreground">
         Now ₹{pricePaise / 100} a sheet. Each student&apos;s first sheet is free, and no pass includes checking. A change
         applies to the next checkout; one already open keeps its price.
+      </p>
+    </form>
+  );
+}
+
+const PYQS_TAB_LABELS: Record<PyqsTabMode, { short: string; long: string }> = {
+  split: { short: "trial, half and half", long: "Trial: half of signed-in students get the PYQs pages, half get /browse" },
+  new: { short: "PYQs pages for everyone", long: "PYQs pages for every signed-in student" },
+  old: { short: "/browse for everyone", long: "/browse for every signed-in student (the way back)" },
+};
+
+/**
+ * Where the header's PYQs tab goes for signed-in students (migration 0341,
+ * owner 2026-12-10): the pyqs-tab-2 trial, or one tab for all, with no deploy.
+ */
+function PyqsTabSwitch({ mode, busy, onSave }: { mode: PyqsTabMode; busy: boolean; onSave: (mode: PyqsTabMode) => Promise<void> }) {
+  const [picked, setPicked] = useState<PyqsTabMode>(mode);
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void onSave(picked);
+      }}
+      className="space-y-3"
+    >
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium">Where the PYQs tab goes</legend>
+        {PYQS_TAB_MODES.map((m) => (
+          <label key={m} className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="pyqs-tab-mode"
+              value={m}
+              checked={picked === m}
+              onChange={() => setPicked(m)}
+              className="h-4 w-4 border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+            {PYQS_TAB_LABELS[m].long}
+          </label>
+        ))}
+      </fieldset>
+      <Button type="submit" disabled={busy || picked === mode}>
+        {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
+        Save
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        Now: {PYQS_TAB_LABELS[mode].short}. Signed-in students see a change on their next page load, within a minute.
+        Signed-out visitors always get the PYQs pages, and teachers and admins always get /browse.
       </p>
     </form>
   );

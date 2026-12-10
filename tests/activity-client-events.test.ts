@@ -5,7 +5,7 @@
  * because those carry meaning the server alone can vouch for.
  */
 import { describe, it, expect } from "vitest";
-import { parseClientEvent, paywallEvent, checkoutGate, checkoutBox, bookCheckoutEvent } from "@/lib/activity/clientEvents";
+import { parseClientEvent, paywallEvent, checkoutGate, checkoutBox, bookCheckoutEvent, isPyqsTabTap, withPyqsTabMode } from "@/lib/activity/clientEvents";
 
 const NOW = new Date("2026-09-27T03:00:00Z");
 
@@ -824,5 +824,25 @@ describe("parseClientEvent - a PYQs tab tap (experiment pyqs-tab, 2026-12-04)", 
     // The exam picker (/questions), where the new half with no exam goes (2026-12-04).
     expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "index" }, OLD_ID, NOW).ok).toBe(true);
     expect(parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab" }, OLD_ID, NOW).ok).toBe(false);
+  });
+});
+
+describe("withPyqsTabMode: the switch's position stamped on a tab tap by the server (2026-12-10)", () => {
+  const NOW2 = new Date("2026-12-10T06:00:00Z");
+  const UID = "a0000000-0000-4000-8000-000000000001";
+
+  it("adds the position to a pyqs_tab tap and keeps the half", () => {
+    const r = parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "exam" }, UID, NOW2);
+    if (!r.ok) throw new Error("parse failed");
+    expect(withPyqsTabMode(r.value, "new").metadata).toEqual({ surface: "pyqs_tab", to: "exam", arm: "new", mode: "new" });
+  });
+
+  it("leaves every other event as it was", () => {
+    const r = parseClientEvent({ kind: "surface_viewed", surface: "pyqs_tab", to: "exam" }, UID, NOW2);
+    if (!r.ok) throw new Error("parse failed");
+    const other = { ...r.value, metadata: { surface: "repeat_line" } };
+    expect(withPyqsTabMode(other, "old")).toBe(other);
+    expect(isPyqsTabTap(other)).toBe(false);
+    expect(isPyqsTabTap(r.value)).toBe(true);
   });
 });

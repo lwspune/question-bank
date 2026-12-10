@@ -1,4 +1,5 @@
-import { pyqsTabArm } from "@/lib/pyqs/tabSplit";
+import { pyqsTabArmFor } from "@/lib/pyqs/tabSplit";
+import { readPyqsTabMode } from "@/lib/pyqs/tabModeServer";
 import { cookies } from "next/headers";
 import type { User } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -157,7 +158,7 @@ export async function getHeaderIdentity(): Promise<{
   } = await supabase.auth.getUser();
   if (!user || !user.email) return null;
 
-  const [{ data: membership }, superadmin, { data: profile }, entitlements] = await Promise.all([
+  const [{ data: membership }, superadmin, { data: profile }, entitlements, tabMode] = await Promise.all([
     supabase
       .from("org_members")
       .select("role, org:organizations(id, name)")
@@ -174,6 +175,8 @@ export async function getHeaderIdentity(): Promise<{
     // Own-row read (entitlements RLS, migration 0026) for the Premium diamond.
     // Returns [] on any error, so a failed read hides the mark, never the header.
     loadEntitlements(supabase, user.id),
+    // The PYQs tab switch (0341), cached 60 s; the split when unreadable.
+    readPyqsTabMode(),
   ]);
 
   const rawOrg = membership?.org;
@@ -190,7 +193,7 @@ export async function getHeaderIdentity(): Promise<{
     isSuperadmin: superadmin,
     hasPass: hasPassFromEntitlements(entitlements, Date.now()),
     ...profileFieldsFromRow(profile),
-    pyqsTabArm: pyqsTabArm(user.id),
+    pyqsTabArm: pyqsTabArmFor({ mode: tabMode, userId: user.id, isSuperadmin: superadmin }),
   };
   const country = (profile as { signup_country?: unknown } | null)?.signup_country;
   return { session, user, db: supabase, signupCountry: typeof country === "string" ? country : null };

@@ -6,6 +6,7 @@
  */
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { BrandingParts } from "@/lib/export/branding";
+import type { PyqsTabMode } from "@/lib/pyqs/tabSplit";
 import { validatePlan, type Plan, type PlanInput } from "./plans";
 import { PLAN_COLUMNS, rowToPlan, type PlanRow } from "./plansQuery";
 import {
@@ -33,6 +34,7 @@ const SETTINGS_COLUMNS = {
   brand_name_line: "brandNameLine",
   answer_check_price_paise: "answerCheckPricePaise",
   score_report_price_paise: "scoreReportPricePaise",
+  pyqs_tab_mode: "pyqsTabMode",
 } as const satisfies Record<string, keyof PaywallSettings>;
 
 type SettingsColumn = keyof typeof SETTINGS_COLUMNS;
@@ -152,6 +154,16 @@ export async function saveScoreReportPrice(paise: number): Promise<{ kind: "ok";
   const { error } = await createSupabaseAdminClient()
     .from("paywall_settings")
     .update({ score_report_price_paise: paise, updated_at: new Date().toISOString() })
+    .eq("id", true);
+  if (error) return { kind: "error", message: error.message };
+  return readPaywallSettings();
+}
+
+/** Which PYQs tab signed-in students get (migration 0341): split, new or old. */
+export async function savePyqsTabMode(mode: PyqsTabMode): Promise<{ kind: "ok"; settings: PaywallSettings } | Err> {
+  const { error } = await createSupabaseAdminClient()
+    .from("paywall_settings")
+    .update({ pyqs_tab_mode: mode, updated_at: new Date().toISOString() })
     .eq("id", true);
   if (error) return { kind: "error", message: error.message };
   return readPaywallSettings();

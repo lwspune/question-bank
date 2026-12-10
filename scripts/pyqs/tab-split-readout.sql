@@ -7,6 +7,11 @@
 -- tappers) shows the new half 15%+ LOWER; the new pages cost fewer database
 -- reads, so the new tab no longer has to win, only not lose.
 --
+-- THE SWITCH (migration 0341, 2026-12-10): paywall_settings.pyqs_tab_mode is
+-- split during the trial. Once it is flipped to new or old, the halves no
+-- longer get different tabs: end the window at the flip. Taps from that push
+-- on carry metadata `mode` (split | new | old) beside `arm`.
+--
 -- HALVES: the last character of the account id, even = old tab (/browse),
 -- odd = new tab (the exam's PYQs page or the last chapter). Recomputed here
 -- from user_id alone, the same rule as pyqsTabArm.

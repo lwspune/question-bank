@@ -4059,6 +4059,7 @@ export type Database = {
           mock_papers_per_day: number | null
           practice_trial_after_days: number | null
           projection_trial_days: number | null
+          pyqs_tab_mode: string
           score_report_price_paise: number
           updated_at: string
         }
@@ -4081,6 +4082,7 @@ export type Database = {
           mock_papers_per_day?: number | null
           practice_trial_after_days?: number | null
           projection_trial_days?: number | null
+          pyqs_tab_mode?: string
           score_report_price_paise?: number
           updated_at?: string
         }
@@ -4102,6 +4104,7 @@ export type Database = {
           mock_papers_per_day?: number | null
           practice_trial_after_days?: number | null
           projection_trial_days?: number | null
+          pyqs_tab_mode?: string
           score_report_price_paise?: number
           updated_at?: string
         }
