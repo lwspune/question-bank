@@ -167,6 +167,14 @@ jobs:
             echo '```'
             echo "peak memory $(grep -h 'Maximum resident' build.log || echo '?'); time $(grep -h 'Elapsed (wall clock)' build.log || echo '?')"
             echo "server bundle (unzipped, Lambda zip limit 250 MB): $(du -sm $S | cut -f1) MB"
+            P=.open-next/server-functions/pdf
+            if [ -d $P ]; then
+              echo "pdf function (unzipped, own 250 MB limit): $(du -sm $P | cut -f1) MB"
+              du -sm $P/node_modules/* $P/node_modules/@*/* 2>/dev/null | sort -rn | head -n 5
+            else
+              echo "no pdf function in this build: headless Chrome is in the server"
+            fi
+            echo "headless Chrome in the server bundle: $(du -sm $S/node_modules/@sparticuz 2>/dev/null | cut -f1 || echo 0) MB (0 once split)"
             du -sm $S/* $S/.next 2>/dev/null | sort -rn | head -n 12
             echo "biggest packages in the server bundle:"
             du -sm $S/node_modules/* $S/node_modules/@*/* 2>/dev/null | sort -rn | head -n 12
@@ -285,15 +293,29 @@ jobs:
             done
             curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$(cat "$RUNNER_TEMP/function-url.txt")" > "$RUNNER_TEMP/direct.txt" || true; direct=$(cat "$RUNNER_TEMP/direct.txt")
             echo "function URL called directly (must be 403): $direct"
+            if [ -f "$RUNNER_TEMP/pdf-function-url.txt" ]; then
+              curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$(cat "$RUNNER_TEMP/pdf-function-url.txt")" > "$RUNNER_TEMP/pdf-direct.txt" || true
+              echo "pdf function URL called directly (must be 403): $(cat "$RUNNER_TEMP/pdf-direct.txt")"
+              # Signed out, a real chapter: the route runs in the PDF function, finds the chapter in
+              # its own notes files, then refuses (401). A 404 means the route or the notes files are
+              # not in that function.
+              curl -s -o /dev/null -w '%{http_code}' --max-time 60 -X POST -H 'content-type: application/json' \
+                -d '{"subjectRoute":"nda-maths","chapterSlug":"statistics"}' "$base/api/export/formula-sheet" > "$RUNNER_TEMP/pdf-route.txt" || true
+              echo "formula sheet, signed out, through CloudFront (must be 401): $(cat "$RUNNER_TEMP/pdf-route.txt")"
+            fi
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
           direct=$(cat "$RUNNER_TEMP/direct.txt"); [ "$direct" = "403" ] || { echo "::error::the server answered $direct to a request that skipped CloudFront"; exit 1; }
+          if [ -f "$RUNNER_TEMP/pdf-function-url.txt" ]; then
+            d=$(cat "$RUNNER_TEMP/pdf-direct.txt"); [ "$d" = "403" ] || { echo "::error::the pdf function answered $d to a request that skipped CloudFront"; exit 1; }
+            r=$(cat "$RUNNER_TEMP/pdf-route.txt"); [ "$r" = "401" ] || { echo "::error::the formula sheet route answered $r through CloudFront (401 expected): the PDF function lacks the route or its notes files"; exit 1; }
+          fi
 
       - name: Server log (errors)
         if: always()
         continue-on-error: true
         run: |
-          for g in pyqvault-prod-server pyqvault-prod-revalidation pyqvault-prod-init; do
+          for g in pyqvault-prod-server pyqvault-prod-pdf pyqvault-prod-revalidation pyqvault-prod-init; do
             echo "== $g"
             aws logs filter-log-events --log-group-name /aws/lambda/$g --start-time $(( ($(date +%s) - 3600) * 1000 )) \
               --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \
