@@ -247,7 +247,9 @@ def clean(a, blind, opts_on_page, labels="1234"):
     for k, y0, y1, x0, x1 in opts_on_page:
         lo, hi = max(0, y0 - 4), y1 + 5
         if blind:
-            a[lo:hi, max(0, x0 - 4) : x1 + 4] = 255
+            # the sheet also prints the key's digit ("4.") in small green type just left of the
+            # option number; whiten that margin too, or a figure crop with labels shows the answer
+            a[lo:hi, max(0, x0 - 28) : x1 + 4] = 255
             stamps.append((labels[k - 1], x0, lo, hi))
         else:
             # keep the number, drop only the icon: the right part of the coloured run

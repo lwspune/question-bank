@@ -59,6 +59,13 @@ Every question is an **English row with its Telugu print stored as a translation
    required. `python -P -E scripts/ap-eapcet/figures.py <paper>`, then LOOK at
    `figures/<paper>/sheet.png`. The watermark gate can flag clean option sheets (anti-aliased
    Telugu): look at the crop and set `"watermark": "none"` on the question if it is clean.
+   **Settle every crop BEFORE `commit.ts --apply`.** Figure bytes are part of `content_hash`, so a
+   re-cropped figure re-applied inserts a NEW row beside the old one (2026-12-11: 4 duplicates on
+   ts-2025-0429-s2, deleted while still PRIVATE). After a re-crop on a committed paper, delete the
+   stale PRIVATE rows (same `question_number`, older `created_at`) before going PUBLIC.
+   TS strip crops that include option labels: the sheet prints the key's digit ("4.") in small
+   green type just left of the option number. `tspages.clean` (blind) whitens that margin since
+   2026-12-11; still LOOK beside the (A)-(D) labels on the sheet.
 6. **Key**: `npx tsx scripts/ap-eapcet/buildkey.ts <paper>` writes `data/<paper>.key.json` from
    the ticks with each `keyOverride` applied.
 7. **Commit** from the main checkout (never copy `.env.local` into a worktree):
