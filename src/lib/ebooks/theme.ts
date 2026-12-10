@@ -57,7 +57,7 @@ export const THEME_CSS = `
   --emerald:#047857; --emerald-bg:#ecfdf5; --sky:#0369a1; --sky-bg:#f0f9ff; --sky-line:#bae6fd;
   --amber:#92400e; --amber-deep:#78350f; --amber-bar:#f59e0b; --amber-bg:#fffbeb; --card:#ffffff; }
 html { background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font-family: "PV Serif", "PV Devanagari", "PV Malayalam", "PV Math", "PV Sans", serif; color: var(--ink);
+body { margin: 0; font-family: "PV Serif", "PV Devanagari", "PV Malayalam", "PV Telugu", "PV Math", "PV Sans", serif; color: var(--ink);
   font-size: 10.5pt; line-height: 1.5; font-variant-numeric: lining-nums; }
 .eyebrow { font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
 .card { background: var(--card); border-radius: 10pt; border: .75pt solid var(--edge);
