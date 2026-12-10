@@ -1,8 +1,16 @@
 -- Growth experiments `pyqs-tab` (ended 2026-12-05 after ~50 minutes) and its
 -- rerun `pyqs-tab-2` (lib/growth/registry.ts): the PYQs tab split
 -- (lib/pyqs/tabSplit.ts). READ-ONLY. Run by hand (Supabase SQL editor or MCP
--- execute_sql). Set `live_at` to the pyqs-tab-2 push time; `days` to 14 for
--- the first look, 28 for the decision.
+-- execute_sql). `live_at` is the pyqs-tab-2 push time; `days` is 14, the
+-- decision (owner, 2026-12-10; was a first look at 14 and a decision at 28).
+-- THE RULE since 2026-12-10: the new tab for everyone unless section 3 (the
+-- tappers) shows the new half 15%+ LOWER; the new pages cost fewer database
+-- reads, so the new tab no longer has to win, only not lose.
+--
+-- THE SWITCH (migration 0341, 2026-12-10): paywall_settings.pyqs_tab_mode is
+-- split during the trial. Once it is flipped to new or old, the halves no
+-- longer get different tabs: end the window at the flip. Taps from that push
+-- on carry metadata `mode` (split | new | old) beside `arm`.
 --
 -- HALVES: the last character of the account id, even = old tab (/browse),
 -- odd = new tab (the exam's PYQs page or the last chapter). Recomputed here
@@ -34,7 +42,7 @@
 --    PYQs pages, per student.
 
 with params as (
-  select timestamptz '2026-12-08 16:00+05:30' as live_at, 28 as days
+  select timestamptz '2026-12-08 16:00+05:30' as live_at, 14 as days
 ),
 win as (
   select live_at as from_at, least(now(), live_at + make_interval(days => days)) as to_at,

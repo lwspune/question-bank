@@ -11,6 +11,8 @@
  * itself, and a save is counted as it stands.
  */
 
+import type { PyqsTabMode } from "@/lib/pyqs/tabSplit";
+
 export type PaywallSettings = {
   /** null = the limit is off. */
   freeMockLimit: number | null;
@@ -41,6 +43,8 @@ export type PaywallSettings = {
   answerCheckPricePaise: number;
   /** The price of a score calculator's full report, in paise (migration 0325). Always set. */
   scoreReportPricePaise: number;
+  /** Which PYQs tab signed-in students get (migration 0341): the trial, or one tab for all. Not a limit. */
+  pyqsTabMode: PyqsTabMode;
 };
 
 export const PAYWALL_LIMITS = [
@@ -83,6 +87,7 @@ export const EMPTY_PAYWALL_SETTINGS: PaywallSettings = {
   brandNameLine: true,
   answerCheckPricePaise: 9900,
   scoreReportPricePaise: 9900,
+  pyqsTabMode: "split",
 };
 
 /** The number field and, for a lifetime count, its date field. */
