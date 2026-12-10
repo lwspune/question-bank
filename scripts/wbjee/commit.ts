@@ -47,7 +47,7 @@ async function main() {
   const paper = process.argv[2];
   if (!paper) throw new Error("usage: commit.ts <paper> [--apply] [--resync]");
   const apply = process.argv.includes("--apply");
-  // --resync: the paper is already committed (live or not); rewrite each row's solution and
+  // --resync: the paper is already committed (live or not); rewrite each row's solution, Bengali, grace and
   // difficulty, and upload a figure it lacks, without re-inserting anything.
   const resync = process.argv.includes("--resync");
   const sitting = wbSitting(paper);
@@ -138,7 +138,10 @@ async function main() {
     .eq("source_file", sitting.sourceFile)
     .eq("visibility", "PUBLIC");
   if (resync) {
-    await syncRows(client, examId, sitting.sourceFile, plan.rows, payload, fig);
+    // Bengali + grace are idempotent, so a run cut short after the insert finishes here.
+    const ids = await syncRows(client, examId, sitting.sourceFile, plan.rows, payload, fig);
+    await syncBengali(client, transcription.questions, ids);
+    recordGrace(sitting.mockTitle, noticed, ids);
     return;
   }
   if ((live ?? 0) > 0) throw new Error(`${live} row(s) of ${sitting.sourceFile} are PUBLIC; refusing to re-commit a live paper (--resync rewrites solutions only)`);
