@@ -7,13 +7,20 @@ import { join } from "node:path";
 export { ORG_ID, CREATED_BY } from "../practice/config";
 import { CATALOG as KCET } from "../kcet/config";
 
-/** Sources (2026/), extracted pictures (work/<paper>/) and cut figures (figures/<paper>/) live outside the repo. */
-export const ROOT = "C:/Vilas/PYQVault/AP_EAPCET";
+/**
+ * The lane serves two boards' EAPCET: AP (APSCHE) and TS (TGCHE, Telangana), the same TCS master
+ * paper. A TS paper id starts "ts-". Sources, extracted pictures (work/<paper>/) and cut figures
+ * (figures/<paper>/) live outside the repo, under each board's folder.
+ */
+export type Board = "ap" | "ts";
+export const boardOf = (paper: string): Board => (paper.startsWith("ts-") ? "ts" : "ap");
+export const ROOTS: Record<Board, string> = { ap: "C:/Vilas/PYQVault/AP_EAPCET", ts: "C:/Vilas/PYQVault/TS_EAPCET" };
+export const ROOT = ROOTS.ap;
 export const DATA = join(__dirname, "data");
-export const workDir = (paper: string) => join(ROOT, "work", paper);
+export const workDir = (paper: string) => join(ROOTS[boardOf(paper)], "work", paper);
 
 /** A question's figure: figures/<paper>/Q<nnn>.png. */
-export const figurePath = (paper: string, n: number) => join(ROOT, "figures", paper, `Q${String(n).padStart(3, "0")}.png`);
+export const figurePath = (paper: string, n: number) => join(ROOTS[boardOf(paper)], "figures", paper, `Q${String(n).padStart(3, "0")}.png`);
 export const hasFigureFile = (paper: string, n: number) => existsSync(figurePath(paper, n));
 
 export type Stream = "engineering" | "agriculture";
@@ -23,6 +30,38 @@ export const EXAM_NAMES: Record<Stream, string> = {
   engineering: "AP EAPCET Engineering",
   agriculture: "AP EAPCET Agriculture and Pharmacy",
 };
+
+/** TS EAPCET's exam rows (two exams, one picker family, as AP). */
+export const TS_EXAM_NAMES: Record<Stream, string> = {
+  engineering: "TS EAPCET Engineering",
+  agriculture: "TS EAPCET Agriculture and Pharmacy",
+};
+
+/** Who set each board's key (the green ticks): the key's authority in notices. */
+export const AUTHORITY: Record<Board, string> = { ap: "APSCHE", ts: "TGCHE" };
+
+/**
+ * Every TS EAPCET master paper we hold: TGCHE posts them behind the candidate login for two days,
+ * so these are AglaSem's re-hosted page images (TS_EAPCET/SOURCES.tsv). 2025: Agriculture and
+ * Pharmacy 29-30 April, Engineering 2-4 May; 2026: Agriculture and Pharmacy 4-5 May, Engineering
+ * 9-11 May. Not every shift was re-hosted, and 2025 Engineering 4 May Shift 2 is only 12 pages.
+ * Paper id = "ts-<year>-<MMDD>-s<shift>".
+ */
+export const TS_PAPERS: Record<string, { stream: Stream; year: number; day: number; month: "April" | "May"; shift: 1 | 2 }> = Object.fromEntries(
+  (
+    [
+      [2025, "April", 29, 1, "agriculture"], [2025, "April", 29, 2, "agriculture"], [2025, "April", 30, 1, "agriculture"],
+      [2025, "May", 2, 1, "engineering"], [2025, "May", 2, 2, "engineering"], [2025, "May", 3, 1, "engineering"],
+      [2025, "May", 3, 2, "engineering"], [2025, "May", 4, 1, "engineering"], [2025, "May", 4, 2, "engineering"],
+      [2026, "May", 4, 1, "agriculture"], [2026, "May", 4, 2, "agriculture"], [2026, "May", 5, 1, "agriculture"],
+      [2026, "May", 9, 1, "engineering"], [2026, "May", 9, 2, "engineering"], [2026, "May", 10, 1, "engineering"],
+      [2026, "May", 10, 2, "engineering"], [2026, "May", 11, 1, "engineering"], [2026, "May", 11, 2, "engineering"],
+    ] as const
+  ).map(([year, month, day, shift, stream]) => [
+    `ts-${year}-${month === "April" ? "04" : "05"}${String(day).padStart(2, "0")}-s${shift}`,
+    { stream, year, day, month, shift },
+  ]),
+);
 
 /**
  * Every master paper APSCHE posted for 2026 (EAPCET_ExamPapers.aspx, "Master ... Question Paper With

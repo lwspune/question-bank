@@ -1,7 +1,8 @@
 /**
- * Write data/<paper>.key.json from extract.py's manifest: the option APSCHE ticked green
- * (its preliminary key; no final key was posted for 2026), with each question's `keyOverride`
- * applied (lib.ts applyOverrides).
+ * Write data/<paper>.key.json from extract.py's (AP) or tspages.py's (TS) manifest: the option
+ * ticked green (APSCHE's preliminary key for AP 2026; TGCHE's final key for TS), with each
+ * question's `keyOverride` applied (lib.ts applyOverrides). A question TGCHE dropped is keyed
+ * from its `keyOverride`.
  *
  *   npx tsx scripts/ap-eapcet/buildkey.ts 2026-0512-s1
  *
@@ -14,11 +15,11 @@ import { applyOverrides, apSitting, keyFromManifest, type ApPaper } from "./lib"
 
 const paper = process.argv[2];
 if (!paper) throw new Error("usage: buildkey.ts <paper>");
-apSitting(paper);
-const manifest: { n: number; correct: number[] }[] = JSON.parse(readFileSync(join(workDir(paper), "manifest.json"), "utf8"));
-const ticked = keyFromManifest(manifest);
+const sitting = apSitting(paper);
+const manifest: { n: number; correct: number[]; dropped?: boolean }[] = JSON.parse(readFileSync(join(workDir(paper), "manifest.json"), "utf8"));
+const ticked = keyFromManifest(manifest, sitting.year);
 const transcription: ApPaper = JSON.parse(readFileSync(join(DATA, `${paper}.questions.json`), "utf8"));
-const { key, issues: overIssues, changed } = applyOverrides(ticked.key, transcription.questions);
+const { key, issues: overIssues, changed } = applyOverrides(ticked.key, transcription.questions, sitting.authority, ticked.dropped);
 const issues = [...ticked.issues, ...overIssues];
 if (changed.length) console.log(`overridden: ${changed.join("; ")}`);
 if (issues.length) {

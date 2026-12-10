@@ -200,6 +200,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
 
+## TS EAPCET (`ts-eapcet-engineering` · `ts-eapcet-agriculture`, PUBLIC 2026-12-10/11)
+
+**Source.** TGCHE's master papers of 2025 and 2026, all 18 shifts (Engineering 2-4 May 2025 and 9-11 May 2026; Agriculture and Pharmacy 29-30 April 2025 and 4-5 May 2026), from AglaSem's re-hosted page images (`C:\Vilas\PYQVault\TS_EAPCET\`, 100 dpi JPGs, page 1 an AglaSem cover). The same TCS print as AP, English then Telugu, but the ticks are TGCHE's FINAL key, and a dropped question carries a blue "Full Marks is being awarded" note. It runs on the AP lane (`scripts/ap-eapcet/`, front end `tspages.py`, paper ids `ts-<year>-<MMDD>-s<shift>`). No agents.
+
+**Outcome.** 2,880 rows PUBLIC (12 x 160 Engineering, 6 x 160 Agriculture), 18 mocks. Every question was solved blind before the tick was read; many papers agreed 160/160, and a common cause of a difference was a slip in our own transcription, found and fixed at compare. 41 questions carry a notice and ride as grace. In 5 of them we key our own answer over a plainly wrong final-key tick (2025 Engg 4 May S2 Q33, 2025 A&P 30 Apr S1 Q72 and Q76, 2026 A&P 5 May S1 Q13, 2026 Engg 11 May S2 Q62), and 1 (2026 Engg 11 May S1 Q46) is TGCHE's own drop. The rest keep the tick: two readings, no exact option, or a misprint.
+
+**Traps.** (1) Strip crops catch a sliver of the line above or cut the option labels: count dark pixels in each crop's first and last rows. (2) The answer-sheet strips print the key's digit in small green type beside each option number; `tspages.clean` whitens it for the blind sheets. (3) Figure bytes are part of `content_hash`, so settle every crop BEFORE `commit.ts --apply`. (4) Difficulty must be Easy/Moderate/Hard, and a stem that is all symbols needs `teMissing`.
+
 ## KCET (`kcet`, PUBLIC 2026-12-09)
 
 **Source.** ExamGOAL's typed copy of each KCET year (`C:\Vilas\PYQVault\KCET\examgoal\`), read from page images, keyed from KEA's own final keys (`official\`) for the booklet version each copy follows (matched by a blind solve against every key column; 2026 follows none and is keyed from our solve checked against ExamGOAL's key). Runbook: `scripts/kcet/README.md`. No agents; English only (no Kannada paper exists for 2022-2026).

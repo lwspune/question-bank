@@ -16,14 +16,20 @@ import type { MockListItem } from "@/lib/mocks/query";
  * exams (Prelims + five Mains); listing them flat buried the rest of the rail.
  */
 describe("mock families", () => {
-  it("collapses AP EAPCET, MPSC, IPMAT, SSC, RRB NTPC, CTET, the military schools and the MH Scholarship — each has 2+ mock exams — and nothing else", () => {
-    expect(getMockFamilies().map((f) => f.slug)).toEqual(["ap-eapcet", "ipmat", "rrb-ntpc-levels", "ctet", "mpsc", "ssc", "sainik-military-schools", "mh-scholarship"]);
+  it("collapses AP EAPCET, TS EAPCET, MPSC, IPMAT, SSC, RRB NTPC, CTET, the military schools and the MH Scholarship — each has 2+ mock exams — and nothing else", () => {
+    expect(getMockFamilies().map((f) => f.slug)).toEqual(["ap-eapcet", "ts-eapcet", "ipmat", "rrb-ntpc-levels", "ctet", "mpsc", "ssc", "sainik-military-schools", "mh-scholarship"]);
   });
 
   it("AP EAPCET groups Engineering then Agriculture", () => {
     const ap = getMockFamily("ap-eapcet")!;
     expect(ap.name).toBe("AP EAPCET");
     expect(ap.stages.flatMap((s) => s.members.map((m) => m.slug))).toEqual(["ap-eapcet-engineering", "ap-eapcet-agriculture"]);
+  });
+
+  it("TS EAPCET groups Engineering then Agriculture", () => {
+    const ts = getMockFamily("ts-eapcet")!;
+    expect(ts.name).toBe("TS EAPCET");
+    expect(ts.stages.flatMap((s) => s.members.map((m) => m.slug))).toEqual(["ts-eapcet-engineering", "ts-eapcet-agriculture"]);
   });
 
   it("CTET groups Paper I then Paper II", () => {

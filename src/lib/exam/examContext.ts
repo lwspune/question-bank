@@ -75,6 +75,8 @@ export type ExamSlug =
   | "kcet"
   | "ap-eapcet-engineering"
   | "ap-eapcet-agriculture"
+  | "ts-eapcet-engineering"
+  | "ts-eapcet-agriculture"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -494,6 +496,48 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     secondLang: "te",
     defaultLang: "en",
     hasMocks: true, // one mock per shift (ap-eapcet-agriculture-2026-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ts-eapcet-engineering",
+    // TS EAPCET (TGCHE, Telangana; TG EAPCET since 2024), Engineering stream: the AP shape exactly
+    // (160 questions in 180 minutes: Mathematics 80, Physics 40, Chemistry 40; +1, no penalty).
+    // TGCHE's master papers of 2025 and 2026 with their FINAL key ticked, English and Telugu,
+    // read from AglaSem's re-hosted page images (scripts/ap-eapcet/, tspages.py). Telugu is a
+    // translation (migration 0339). Added 2026-12-10.
+    tier: "senior",
+    goal: "science",
+    displayName: "TS EAPCET Engineering",
+    examName: "TS EAPCET Engineering", // must match the `exams` DB row exactly
+    family: "TS EAPCET",
+    familyLabel: "Engineering",
+    familyAxis: "Stream",
+    bilingual: true,
+    secondLang: "te",
+    defaultLang: "en",
+    hasMocks: true, // one mock per shift (ts-eapcet-engineering-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ts-eapcet-agriculture",
+    // TS EAPCET, Agriculture and Pharmacy stream: Botany 40, Zoology 40, Physics 40, Chemistry 40,
+    // 180 minutes, +1, no penalty; TGCHE's master papers with Telugu, as the Engineering entry.
+    // Added 2026-12-10.
+    tier: "senior",
+    goal: "science",
+    displayName: "TS EAPCET Agriculture & Pharmacy",
+    examName: "TS EAPCET Agriculture and Pharmacy", // must match the `exams` DB row exactly
+    family: "TS EAPCET",
+    familyLabel: "Agriculture & Pharmacy",
+    familyAxis: "Stream",
+    bilingual: true,
+    secondLang: "te",
+    defaultLang: "en",
+    hasMocks: true, // one mock per shift (ts-eapcet-agriculture-*)
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

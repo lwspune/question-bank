@@ -1858,12 +1858,22 @@ export const KCET_PAPERS: readonly MockPaperBlueprint[] = (Object.keys(KCET_SUBJ
 export type ApEapcetStream = "engineering" | "agriculture";
 
 export function apEapcetPaper(stream: ApEapcetStream): MockPaperBlueprint {
+  return eapcetPaper("ap", stream);
+}
+
+/**
+ * The same paper for either board: TS EAPCET (TGCHE, Telangana) prints the AP shape exactly
+ * (160 questions, 180 minutes, +1, no penalty, the same sections). One mock per shift
+ * (scripts/mocks/apEapcetSittings.ts, tsEapcetSittings).
+ */
+export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPaperBlueprint {
   const engineering = stream === "engineering";
+  const name = board === "ap" ? "AP EAPCET" : "TS EAPCET";
   return {
-    code: `ap-eapcet-${stream}`,
-    examName: engineering ? "AP EAPCET Engineering" : "AP EAPCET Agriculture and Pharmacy",
-    examSlug: engineering ? "ap-eapcet-engineering" : "ap-eapcet-agriculture",
-    paperLabel: engineering ? "AP EAPCET Engineering" : "AP EAPCET Agriculture & Pharmacy",
+    code: `${board}-eapcet-${stream}`,
+    examName: engineering ? `${name} Engineering` : `${name} Agriculture and Pharmacy`,
+    examSlug: engineering ? `${board}-eapcet-engineering` : `${board}-eapcet-agriculture`,
+    paperLabel: engineering ? `${name} Engineering` : `${name} Agriculture & Pharmacy`,
     durationSecs: 180 * 60,
     marking: { correct: 1, wrong: 0 },
     sections: engineering
@@ -1944,6 +1954,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   ...KCET_PAPERS, // one per KCET subject (kcetSittings.ts)
   apEapcetPaper("engineering"), // one per AP EAPCET shift (apEapcetSittings.ts)
   apEapcetPaper("agriculture"),
+  eapcetPaper("ts", "engineering"), // one per TS EAPCET shift (apEapcetSittings.ts tsEapcetSittings)
+  eapcetPaper("ts", "agriculture"),
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,
