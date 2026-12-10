@@ -29,7 +29,7 @@ export function apEapcetSittings(): ApEapcetSitting[] {
 }
 
 /** TS EAPCET's committed papers ("ts-<year>-<MMDD>-s<shift>"). Add a paper id here when its commit lands. */
-export const TS_EAPCET_MOCK_PAPERS: readonly string[] = ["ts-2026-0509-s1", "ts-2026-0509-s2", "ts-2026-0510-s1", "ts-2026-0510-s2", "ts-2026-0511-s1", "ts-2026-0511-s2"];
+export const TS_EAPCET_MOCK_PAPERS: readonly string[] = ["ts-2026-0509-s1", "ts-2026-0509-s2", "ts-2026-0510-s1", "ts-2026-0510-s2", "ts-2026-0511-s1", "ts-2026-0511-s2", "ts-2026-0504-s1"];
 
 /** Newest shift first: the same shape as AP's (the ids sort by date after "ts-"). */
 export const deriveTsEapcetSittings = deriveApEapcetSittings;
