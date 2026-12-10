@@ -27,7 +27,10 @@ export async function setQuizPublicAction(quizId: string, publish: boolean): Pro
   if (readErr || !quiz) return { ok: false, error: "Quiz not found." };
 
   const publicSlug = publish ? (quiz.public_slug ?? quiz.slug) : null;
-  const { error } = await db.from("quizzes").update({ public_slug: publicSlug }).eq("id", quizId);
+  // Taking a quiz private also takes it out of the daily rotation (a DB check
+  // refuses a private quiz there, migration 0342); publishing again does not put it back.
+  const update = publish ? { public_slug: publicSlug } : { public_slug: null, daily_rotation: false };
+  const { error } = await db.from("quizzes").update(update).eq("id", quizId);
   if (error) return { ok: false, error: error.message };
 
   revalidatePath("/dashboard/quizzes");
