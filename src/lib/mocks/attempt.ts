@@ -23,6 +23,41 @@ export function remainingSecs(expiresAt: string, nowMs: number): number {
   return left > 0 ? left : 0;
 }
 
+/*
+ * The runner counts down on the SERVER's clock, never the phone's (2026-12-10).
+ * A phone whose clock ran 15+ minutes fast read zero at once and auto-submitted
+ * a blank test 2 seconds in: 24 attempts by 7 students since 2026-09-07. The
+ * page carries the server's time; the runner measures the gap once and adds it
+ * to every tick. The few seconds the page takes to arrive make the gap read
+ * slightly small, so a student can gain those seconds, never lose them.
+ */
+
+/** How far the server's clock is ahead of the phone's (negative when behind). */
+export function clockOffsetMs(serverNowMs: number, clientNowMs: number): number {
+  return serverNowMs - clientNowMs;
+}
+
+/** `remainingSecs` read on the server's clock from a phone reading `clientNowMs`. */
+export function remainingSecsOnServerClock(expiresAt: string, clientNowMs: number, offsetMs: number): number {
+  return remainingSecs(expiresAt, clientNowMs + offsetMs);
+}
+
+/** The offset that makes the phone agree with the seconds the server says are left. */
+export function offsetFromServerRemaining(expiresAt: string, serverRemainingSecs: number, clientNowMs: number): number {
+  return Date.parse(expiresAt) - serverRemainingSecs * 1000 - clientNowMs;
+}
+
+/**
+ * How long before the end the server still accepts "time is up": a slow
+ * network, or a phone clock a little off after the runner's correction.
+ */
+export const EXPIRED_SUBMIT_GRACE_SECS = 30;
+
+/** A "time is up" submit the server's own clock does not agree with. */
+export function isEarlyExpiredSubmit(expiresAt: string, serverNowMs: number): boolean {
+  return remainingSecs(expiresAt, serverNowMs) > EXPIRED_SUBMIT_GRACE_SECS;
+}
+
 export type PaletteState =
   | "not_visited"
   | "not_answered"

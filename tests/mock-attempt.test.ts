@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
   remainingSecs,
+  clockOffsetMs,
+  remainingSecsOnServerClock,
+  offsetFromServerRemaining,
+  isEarlyExpiredSubmit,
+  EXPIRED_SUBMIT_GRACE_SECS,
   paletteState,
   gradeMock,
   type MockGradeQuestion,
@@ -34,6 +39,62 @@ describe("remainingSecs", () => {
   });
   it("never goes negative once expired", () => {
     expect(remainingSecs(expires, Date.parse("2026-01-01T10:05:00.000Z"))).toBe(0);
+  });
+});
+
+/**
+ * A phone whose clock is wrong (2026-12-09: 24 attempts by 7 students "expired"
+ * 2 seconds in) must still see the real time left: the runner reads the
+ * server's clock through an offset measured once, never the phone's own.
+ */
+describe("the runner's timer on the server's clock", () => {
+  const started = Date.parse("2026-12-09T09:06:30.000Z");
+  const expires = new Date(started + 15 * 60_000).toISOString();
+  const MIN = 60_000;
+
+  it("a phone 20 minutes fast still shows 15 minutes left at the start", () => {
+    const phoneNow = started + 20 * MIN;
+    const offset = clockOffsetMs(started, phoneNow);
+    expect(remainingSecsOnServerClock(expires, phoneNow, offset)).toBe(900);
+  });
+
+  it("a phone 20 minutes slow still ends on time", () => {
+    const phoneAtLoad = started - 20 * MIN;
+    const offset = clockOffsetMs(started, phoneAtLoad);
+    // 15 minutes later on the phone is the server's expiry.
+    expect(remainingSecsOnServerClock(expires, phoneAtLoad + 15 * MIN, offset)).toBe(0);
+    expect(remainingSecsOnServerClock(expires, phoneAtLoad + 14 * MIN, offset)).toBe(60);
+  });
+
+  it("a right clock gives an offset of 0", () => {
+    expect(clockOffsetMs(started, started)).toBe(0);
+  });
+
+  it("resyncs from the seconds the server says are left", () => {
+    const phoneNow = started + 3 * 60 * MIN; // three hours fast
+    const offset = offsetFromServerRemaining(expires, 897, phoneNow);
+    expect(remainingSecsOnServerClock(expires, phoneNow, offset)).toBe(897);
+  });
+});
+
+describe("isEarlyExpiredSubmit: a 'time is up' the server's clock does not agree with", () => {
+  const expires = "2026-12-09T09:21:30.000Z";
+  const at = (iso: string) => Date.parse(iso);
+
+  it("is early with 15 minutes left (the 2-second expiry)", () => {
+    expect(isEarlyExpiredSubmit(expires, at("2026-12-09T09:06:32.000Z"))).toBe(true);
+  });
+  it("is early with one second past the grace left", () => {
+    expect(EXPIRED_SUBMIT_GRACE_SECS).toBe(30);
+    expect(isEarlyExpiredSubmit(expires, at("2026-12-09T09:20:59.000Z"))).toBe(true);
+  });
+  it("is not early inside the grace (a slow network or a slightly slow clock)", () => {
+    expect(isEarlyExpiredSubmit(expires, at("2026-12-09T09:21:00.000Z"))).toBe(false);
+    expect(isEarlyExpiredSubmit(expires, at("2026-12-09T09:21:20.000Z"))).toBe(false);
+  });
+  it("is not early once the time is up", () => {
+    expect(isEarlyExpiredSubmit(expires, at("2026-12-09T09:21:30.000Z"))).toBe(false);
+    expect(isEarlyExpiredSubmit(expires, at("2026-12-09T10:00:00.000Z"))).toBe(false);
   });
 });
 
