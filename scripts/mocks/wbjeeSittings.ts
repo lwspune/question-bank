@@ -16,7 +16,7 @@ import { wbSitting } from "../wbjee/lib";
 export type WbjeeSitting = { key: string; kind: WbjeePaperKind; year: number; sourceFile: string; slug: string; title: string; graceRows: number[] };
 
 /** The papers committed to the bank. Add a paper id here when its commit lands. */
-export const WBJEE_MOCK_PAPERS: readonly string[] = ["2022-maths", "2024-maths", "2024-pc", "2025-maths", "2025-pc"];
+export const WBJEE_MOCK_PAPERS: readonly string[] = ["2022-maths", "2022-pc", "2024-maths", "2024-pc", "2025-maths", "2025-pc"];
 
 const ORDER: WbjeePaperKind[] = ["maths", "pc"];
 
