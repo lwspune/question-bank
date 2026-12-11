@@ -26,7 +26,8 @@ function exportedBodies(src: string): { name: string; body: string }[] {
 }
 
 describe("data-partners server actions", () => {
-  const src = readFileSync(FILE, "utf8");
+  // A Windows checkout (core.autocrlf) has CRLF line ends; the checks read lines.
+  const src = readFileSync(FILE, "utf8").replace(/\r\n/g, "\n");
 
   it("is a server-action module", () => {
     expect(src.trimStart().startsWith('"use server"')).toBe(true);

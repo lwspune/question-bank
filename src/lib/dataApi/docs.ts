@@ -42,7 +42,7 @@ export const DATA_DOCS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "Not included: our practice bank (questions that are not from a real paper), translations (Hindi, Marathi and others are planned), and a few papers we have no right to share, which your contract names."
+    "text": "Not included: our practice bank (questions that are not from a real paper) and a few papers we have no right to share, which your contract names. Translations (Hindi, Marathi, Telugu, Bengali, Malayalam) come only in the languages your contract names; see Translations."
   },
   {
     "kind": "p",
@@ -131,11 +131,11 @@ export const DATA_DOCS: DocBlock[] = [
   {
     "kind": "code",
     "lang": "json",
-    "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"exams\": [\n      {\n        \"slug\": \"jee-mains\",\n        \"name\": \"JEE Mains\",\n        \"subjects\": [\"Physics\", \"Chemistry\", \"Mathematics\"],\n        \"question_count\": 10667,\n        \"access_until\": \"2027-03-31\",\n        \"status\": \"active\"\n      }\n    ]\n  }\n}"
+    "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"exams\": [\n      {\n        \"slug\": \"jee-mains\",\n        \"name\": \"JEE Mains\",\n        \"subjects\": [\"Physics\", \"Chemistry\", \"Mathematics\"],\n        \"question_count\": 10667,\n        \"access_until\": \"2027-03-31\",\n        \"status\": \"active\",\n        \"languages\": [\n          { \"code\": \"hi\", \"name\": \"Hindi\", \"question_count\": 2140 }\n        ]\n      }\n    ]\n  }\n}"
   },
   {
     "kind": "p",
-    "text": "`status` is `active` or `ended`. An ended exam stays in this list for 30 days so that your job can notice it and delete the data (see Licence rules)."
+    "text": "`status` is `active` or `ended`. An ended exam stays in this list for 30 days so that your job can notice it and delete the data (see Licence rules). `languages` lists each language your licence includes besides English, with how many of the exam's questions have it; it is `[]` when your licence is English only."
   },
   {
     "kind": "h3",
@@ -149,6 +149,10 @@ export const DATA_DOCS: DocBlock[] = [
   {
     "kind": "p",
     "text": "The file is gzip-compressed JSON Lines: one question per line, in the format described under The question format. The file is rebuilt every night at about 00:30 IST, before the sync window opens. The link works for 24 hours; ask again for a fresh one. Keep the `cursor`: it marks the exact moment the file was built, and your first call to `/v1/changes` starts from it, so nothing slips through between the file and the feed. Downloads do not count towards your call limits."
+  },
+  {
+    "kind": "p",
+    "text": "For a language your licence includes, add `?lang=` with its code, for example `/v1/exams/jee-mains/snapshot?lang=hi`. You get that language's own file, built at the same time, and the reply carries `\"lang\": \"hi\"`. A language your licence does not include returns `403 language_not_licensed`. See Translations."
   },
   {
     "kind": "h3",
@@ -205,6 +209,10 @@ export const DATA_DOCS: DocBlock[] = [
       [
         "`details_changed`",
         "The sitting (year, month or label) or the format was corrected"
+      ],
+      [
+        "`translation_changed`",
+        "A translation in one of your languages was added, fixed or removed"
       ],
       [
         "`no_longer_shared`",
@@ -301,6 +309,11 @@ export const DATA_DOCS: DocBlock[] = [
       ],
       [
         "403",
+        "`language_not_licensed`",
+        "Your licence does not include this language"
+      ],
+      [
+        "403",
         "`outside_sync_window`",
         "`/v1/changes` works only from 01:00 to 04:00 IST; try again tonight"
       ],
@@ -351,7 +364,7 @@ export const DATA_DOCS: DocBlock[] = [
   {
     "kind": "code",
     "lang": "json",
-    "text": "{\n  \"id\": \"0b7f3c2e-5d1a-4c8e-9a62-1f0e7d3b4a51\",\n  \"version\": 3,\n  \"updated_at\": \"2026-12-10T13:10:00Z\",\n  \"exam\": { \"slug\": \"jee-mains\", \"name\": \"JEE Mains\" },\n  \"subject\": \"Physics\",\n  \"chapter\": \"Current Electricity\",\n  \"subtopic\": \"Resistance and Resistivity\",\n  \"sitting\": { \"year\": 2025, \"month\": 1, \"label\": \"22 Jan Shift 1\" },\n  \"format\": \"mcq\",\n  \"difficulty\": \"moderate\",\n  \"context\": null,\n  \"text\": \"A wire of resistance \\\\(R\\\\) is stretched to twice its length. Its new resistance is\",\n  \"image\": null,\n  \"options\": [\n    { \"label\": \"A\", \"text\": \"\\\\(R/2\\\\)\", \"image\": null },\n    { \"label\": \"B\", \"text\": \"\\\\(R\\\\)\", \"image\": null },\n    { \"label\": \"C\", \"text\": \"\\\\(4R\\\\)\", \"image\": null },\n    { \"label\": \"D\", \"text\": \"\\\\(2R\\\\)\", \"image\": null }\n  ],\n  \"correct_options\": [\"C\"],\n  \"numeric_answer\": null,\n  \"solution\": \"The volume stays the same, so doubling the length halves the area. Since \\\\(R = \\\\rho L / A\\\\), the resistance becomes \\\\(4R\\\\).\",\n  \"solution_image\": null,\n  \"notice\": null,\n  \"free_mark\": false\n}"
+    "text": "{\n  \"id\": \"0b7f3c2e-5d1a-4c8e-9a62-1f0e7d3b4a51\",\n  \"version\": 3,\n  \"updated_at\": \"2026-12-10T13:10:00Z\",\n  \"exam\": { \"slug\": \"jee-mains\", \"name\": \"JEE Mains\" },\n  \"subject\": \"Physics\",\n  \"chapter\": \"Current Electricity\",\n  \"subtopic\": \"Resistance and Resistivity\",\n  \"sitting\": { \"year\": 2025, \"month\": 1, \"label\": \"22 Jan Shift 1\" },\n  \"format\": \"mcq\",\n  \"difficulty\": \"moderate\",\n  \"context\": null,\n  \"text\": \"A wire of resistance \\\\(R\\\\) is stretched to twice its length. Its new resistance is\",\n  \"image\": null,\n  \"options\": [\n    { \"label\": \"A\", \"text\": \"\\\\(R/2\\\\)\", \"image\": null },\n    { \"label\": \"B\", \"text\": \"\\\\(R\\\\)\", \"image\": null },\n    { \"label\": \"C\", \"text\": \"\\\\(4R\\\\)\", \"image\": null },\n    { \"label\": \"D\", \"text\": \"\\\\(2R\\\\)\", \"image\": null }\n  ],\n  \"correct_options\": [\"C\"],\n  \"numeric_answer\": null,\n  \"solution\": \"The volume stays the same, so doubling the length halves the area. Since \\\\(R = \\\\rho L / A\\\\), the resistance becomes \\\\(4R\\\\).\",\n  \"solution_image\": null,\n  \"notice\": null,\n  \"free_mark\": false,\n  \"translations\": {}\n}"
   },
   {
     "kind": "table",
@@ -450,6 +463,11 @@ export const DATA_DOCS: DocBlock[] = [
         "`free_mark`",
         "boolean",
         "`true` when the exam body withdrew the question: in a test, every student gets its marks whatever they answer"
+      ],
+      [
+        "`translations`",
+        "object",
+        "The question in each language your licence includes, by language code; `{}` when it has none of them (see Translations)"
       ]
     ]
   },
@@ -576,6 +594,56 @@ export const DATA_DOCS: DocBlock[] = [
   },
   {
     "kind": "h2",
+    "text": "Translations"
+  },
+  {
+    "kind": "p",
+    "text": "Some papers are printed in a second language as well as English, and we hold that print for many of their questions. If your licence includes a language, every question that has it carries it in `translations`, keyed by the language code, in the changes feed and the single-question call. Today a question has at most one language besides English, the one its paper was printed in, and `/v1/exams` says how many questions of each exam have each of your languages."
+  },
+  {
+    "kind": "table",
+    "head": [
+      "Code",
+      "Language"
+    ],
+    "rows": [
+      [
+        "`hi`",
+        "Hindi"
+      ],
+      [
+        "`mr`",
+        "Marathi"
+      ],
+      [
+        "`te`",
+        "Telugu"
+      ],
+      [
+        "`bn`",
+        "Bengali"
+      ],
+      [
+        "`ml`",
+        "Malayalam"
+      ]
+    ]
+  },
+  {
+    "kind": "code",
+    "lang": "json",
+    "text": "{\n  \"translations\": {\n    \"hi\": {\n      \"text\": \"\\\\(R\\\\) प्रतिरोध वाले एक तार को खींचकर उसकी लंबाई दोगुनी कर दी जाती है। उसका नया प्रतिरोध है\",\n      \"context\": null,\n      \"solution\": null,\n      \"options\": [\n        {\n          \"label\": \"A\",\n          \"text\": \"\\\\(R/2\\\\)\"\n        },\n        {\n          \"label\": \"B\",\n          \"text\": \"\\\\(R\\\\)\"\n        },\n        {\n          \"label\": \"C\",\n          \"text\": \"\\\\(4R\\\\)\"\n        },\n        {\n          \"label\": \"D\",\n          \"text\": null\n        }\n      ]\n    }\n  }\n}"
+  },
+  {
+    "kind": "p",
+    "text": "`options` lists every label of the English question, in the same order; an option that was not translated has `text` `null`, so show the English one there. A `context` or `solution` that is `null` was not translated either: show the English. The answer, the figures and the classification are always the English question's."
+  },
+  {
+    "kind": "p",
+    "text": "The English snapshot file carries no translations. Each language has its own file, from `/v1/exams/{exam}/snapshot?lang=hi`: one line per question that has the language, with `id`, `version`, `lang`, `text`, `context`, `solution` and `options`. Load it after the English file and attach each line to the question with the same `id`, unless you already hold a newer `version` of that question from the changes feed. From then on the feed keeps translations up to date: a translation added, fixed or removed arrives as an `upsert` with the reason `translation_changed`, carrying the whole question with all your languages, so replace what you hold."
+  },
+  {
+    "kind": "h2",
     "text": "Keeping in sync"
   },
   {
@@ -585,7 +653,7 @@ export const DATA_DOCS: DocBlock[] = [
   {
     "kind": "ol",
     "items": [
-      "**First load.** Call `/v1/exams/{exam}/snapshot`, download `file_url`, check `file_sha256`, and save every line as a question keyed by `id`. Save the snapshot's `cursor` for that exam.",
+      "**First load.** Call `/v1/exams/{exam}/snapshot`, download `file_url`, check `file_sha256`, and save every line as a question keyed by `id`. Save the snapshot's `cursor` for that exam. If your licence includes languages, load each language's file next (see Translations).",
       "**Every night** (between 01:00 and 04:00 IST, the sync window): for each exam, call `/v1/changes` with your saved cursor. Apply each `upsert` and `remove` in order. Repeat while `has_more` is `true`. Save the last `next_cursor`.",
       "**Copy figures** for every question you save, and again on `figure_changed`.",
       "**Check /v1/exams daily too.** An exam whose `status` is `ended` must be deleted (see Licence rules). A new exam in the list needs a first load.",

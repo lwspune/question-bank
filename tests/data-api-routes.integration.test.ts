@@ -207,6 +207,85 @@ describe.skipIf(!HAS_ENV)("data API calls (phase 2)", () => {
     expect((await handleChanges(call(`/v1/changes?exam=not-an-exam&cursor=${cursor}`), ctx(IN_WINDOW))).status).toBe(400);
   });
 
+  describe("translations (phase 6)", () => {
+    async function translate(id: string, lang: string) {
+      const { error } = await admin.from("question_translations").insert({ question_id: id, lang, text: `${lang} ${RUN_ID}`, solution: `${lang} hal` });
+      if (error) throw new Error(`translation: ${error.message}`);
+      const { data: opts } = await admin.from("options").select("id, label").eq("question_id", id);
+      const { error: oErr } = await admin
+        .from("option_translations")
+        .insert((opts ?? []).filter((o) => o.label !== "D").map((o) => ({ option_id: o.id, lang, text: `${lang} ${o.label}` })));
+      if (oErr) throw new Error(`option translations: ${oErr.message}`);
+    }
+    const setLanguages = async (languages: string[]) => {
+      const { error } = await admin.from("data_partners").update({ languages }).eq("id", partnerId);
+      if (error) throw new Error(`languages: ${error.message}`);
+    };
+
+    it("gives a question only the languages the partner holds", async () => {
+      const id = await question();
+      // A question carries at most one translation (migration 0171).
+      await translate(id, "hi");
+      const translationsFor = async () =>
+        ((await body(await handleQuestion(call(`/v1/questions/${id}`), id, ctx(MIDDAY)))).data as Record<string, unknown>).translations;
+
+      await setLanguages([]);
+      expect(await translationsFor()).toEqual({});
+      await setLanguages(["mr", "te"]);
+      expect(await translationsFor()).toEqual({});
+
+      await setLanguages(["hi", "te"]);
+      const some = (await body(await handleQuestion(call(`/v1/questions/${id}`), id, ctx(MIDDAY)))).data as {
+        translations: Record<string, { text: string; solution: string; options: { label: string; text: string | null }[] }>;
+      };
+      expect(Object.keys(some.translations)).toEqual(["hi"]);
+      expect(some.translations.hi).toMatchObject({ text: `hi ${RUN_ID}`, solution: "hi hal" });
+      expect(some.translations.hi.options).toEqual([
+        { label: "A", text: "hi A" },
+        { label: "B", text: "hi B" },
+        { label: "C", text: "hi C" },
+        { label: "D", text: null },
+      ]);
+      await setLanguages([]);
+    });
+
+    it("lists, per exam, how many questions carry each of the partner's languages", async () => {
+      const id = await question();
+      await translate(id, "bn");
+      await setLanguages(["bn", "ml"]);
+      const d = (await body(await handleExams(call("/v1/exams"), ctx(MIDDAY)))).data as {
+        exams: { languages: { code: string; name: string; question_count: number }[] }[];
+      };
+      const langs = d.exams[0].languages;
+      expect(langs.map((l) => l.code)).toEqual(["bn", "ml"]);
+      expect(langs[0]).toMatchObject({ name: "Bengali" });
+      expect(langs[0].question_count).toBeGreaterThan(0);
+      await setLanguages([]);
+      const plain = (await body(await handleExams(call("/v1/exams"), ctx(MIDDAY)))).data as { exams: { languages: unknown[] }[] };
+      expect(plain.exams[0].languages).toEqual([]);
+    });
+
+    it("feeds a translation edit as translation_changed, with the partner's languages on the question", async () => {
+      const id = await question();
+      await translate(id, "te");
+      await setLanguages(["te"]);
+      const cursor = await startCursor([id]);
+      const seen: { id: string; reasons: string[]; question?: { translations: Record<string, unknown> } }[] = [];
+      let next = cursor;
+      for (let i = 0; i < 300; i++) {
+        const r = await handleChanges(call(`/v1/changes?exam=${examSlug}&cursor=${next}&limit=500`), ctx(IN_WINDOW));
+        const d = (await body(r)).data as { changes: typeof seen; next_cursor: string; has_more: boolean };
+        seen.push(...d.changes);
+        next = d.next_cursor;
+        if (!d.has_more) break;
+      }
+      const mine = seen.filter((c) => c.id === id);
+      expect(mine.some((c) => c.reasons.includes("translation_changed"))).toBe(true);
+      expect(Object.keys(mine.at(-1)!.question!.translations)).toEqual(["te"]);
+      await setLanguages([]);
+    });
+  });
+
   it("answers any other path with the API's own 404", async () => {
     const r = handleNotFound();
     expect(r.status).toBe(404);

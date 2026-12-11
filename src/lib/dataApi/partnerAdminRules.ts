@@ -5,6 +5,7 @@
  * safe for the browser: the forms use the same rules.
  */
 import { MIN_PASSWORD_LENGTH, isValidPassword } from "@/lib/auth/credentials";
+import { isDataLanguage, orderLanguages, type DataLanguage } from "./languages";
 
 /** data_partners.status. "suspended" is shown as Paused: the API refuses calls, the data stays. */
 export const PARTNER_STATUSES = ["active", "suspended", "ended"] as const;
@@ -79,4 +80,12 @@ export function validateGrantDates(startsOn: unknown, endsOn: unknown): { ok: tr
   if (!e || !isIsoDay(e)) return { ok: false, message: "Give an end date." };
   if (e < s) return { ok: false, message: "The end date must be on or after the start date." };
   return { ok: true, startsOn: s, endsOn: e };
+}
+
+/** The languages ticked for a partner: known codes only (English is always sent), each once, in the list's order. */
+export function validateLanguages(raw: unknown): { ok: true; languages: DataLanguage[] } | Fail {
+  if (!Array.isArray(raw) || !raw.every((c) => isDataLanguage(c))) {
+    return { ok: false, message: "Pick languages from the list." };
+  }
+  return { ok: true, languages: orderLanguages(raw) };
 }

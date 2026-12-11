@@ -257,6 +257,57 @@ describe.skipIf(!HAS_ENV)("the partner portal (Phase 4)", { timeout: SIGN_IN_TES
     expect(await portalDownloadLink(admin, { partnerId: otherPartnerId, examSlug, now: new Date() })).toEqual({ ok: false, reason: "not_licensed" });
   });
 
+  it("offers each language the company holds: its questions and its own file", async () => {
+    const builtAt = new Date();
+    const stamp = builtAt.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const path = `${examId}/hi/${stamp}.jsonl.gz`;
+    const { error: upErr } = await admin.storage
+      .from(SNAPSHOT_BUCKET)
+      .upload(path, new Blob([new Uint8Array([0x1f, 0x8b])], { type: "application/gzip" }), { upsert: true, contentType: "application/gzip" });
+    if (upErr) throw new Error(`upload: ${upErr.message}`);
+    storedFiles.push(path);
+    const { error: sErr } = await admin.from("data_snapshots").insert({
+      exam_id: examId,
+      lang: "hi",
+      built_at: builtAt.toISOString(),
+      path,
+      question_count: 3,
+      bytes: 2,
+      sha256: sha256("hi"),
+      cursor_xid: "0",
+      cursor_id: 0,
+    });
+    if (sErr) throw new Error(`snapshot row: ${sErr.message}`);
+
+    // Not held yet: no language on the overview, and its file is refused.
+    let a = await loadPortalAccount(member);
+    if (a.kind !== "member") throw new Error("not a member");
+    expect(a.partner.languages).toEqual([]);
+    expect((await loadOverview(member, admin, a.partner, new Date())).exams[0].languages).toEqual([]);
+    expect(await portalDownloadLink(admin, { partnerId, examSlug, lang: "hi", now: new Date() })).toEqual({ ok: false, reason: "not_licensed" });
+
+    await admin.from("data_partners").update({ languages: ["hi", "mr"] }).eq("id", partnerId);
+    try {
+      a = await loadPortalAccount(member);
+      if (a.kind !== "member") throw new Error("not a member");
+      expect(a.partner.languages).toEqual(["hi", "mr"]);
+      const o = await loadOverview(member, admin, a.partner, new Date());
+      expect(o.exams[0].languages.map((l) => l.code)).toEqual(["hi", "mr"]);
+      expect(o.exams[0].languages[0]).toMatchObject({ code: "hi", name: "Hindi", questionCount: expect.any(Number) });
+      expect(o.exams[0].languages[0].latestFile?.questionCount).toBe(3);
+      expect(o.exams[0].languages[1].latestFile).toBeNull();
+      // The English file is still the exam's own latest file.
+      expect(o.exams[0].latestFile?.questionCount).toBe(7);
+
+      const ok = await portalDownloadLink(admin, { partnerId, examSlug, lang: "hi", now: new Date() });
+      expect(ok.ok).toBe(true);
+      if (ok.ok) expect(ok.url).toContain("/hi/");
+      expect(await portalDownloadLink(admin, { partnerId, examSlug, lang: "mr", now: new Date() })).toEqual({ ok: false, reason: "not_ready" });
+    } finally {
+      await admin.from("data_partners").update({ languages: [] }).eq("id", partnerId);
+    }
+  });
+
   it("leaves partner logins out of the student email roster", async () => {
     expect((await readPartnerMemberIds(admin)).has(memberId)).toBe(true);
     const ids = new Set((await readStudents(admin)).map((s) => s.userId));

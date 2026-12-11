@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { handleSnapshot, handleSnapshotCron, type DataApiContext } from "@/lib/dataApi/handlers";
-import { buildExamSnapshot, dueSnapshotExams, snapshotHead } from "@/lib/dataApi/snapshotService";
+import { buildExamSnapshot, dueSnapshots, snapshotHead } from "@/lib/dataApi/snapshotService";
 import { SNAPSHOT_BUCKET, SNAPSHOT_KEEP, type SnapshotRecord } from "@/lib/dataApi/snapshot";
 import { decodeCursor, encodeCursor } from "@/lib/dataApi/cursor";
 import { readFeed } from "@/lib/dataApi/service";
@@ -41,6 +41,7 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
   let subjectId = "";
   let chapterId = "";
   const partners: string[] = [];
+  let mainPartner = "";
   let key = "";
   const questions: string[] = [];
 
@@ -85,13 +86,23 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
     return data!.id as string;
   }
 
-  async function snapshotsOf(exam: string): Promise<SnapshotRecord[]> {
-    const { data } = await admin.from("data_snapshots").select("*").eq("exam_id", exam).order("built_at", { ascending: false });
+  async function snapshotsOf(exam: string, lang = "en"): Promise<SnapshotRecord[]> {
+    const { data } = await admin
+      .from("data_snapshots")
+      .select("*")
+      .eq("exam_id", exam)
+      .eq("lang", lang)
+      .order("built_at", { ascending: false });
+    return (data ?? []) as SnapshotRecord[];
+  }
+
+  async function allSnapshotsOf(exam: string): Promise<SnapshotRecord[]> {
+    const { data } = await admin.from("data_snapshots").select("*").eq("exam_id", exam);
     return (data ?? []) as SnapshotRecord[];
   }
 
   async function clearSnapshots(exam: string) {
-    const rows = await snapshotsOf(exam);
+    const rows = await allSnapshotsOf(exam);
     if (rows.length) await admin.storage.from(SNAPSHOT_BUCKET).remove(rows.map((r) => r.path));
     await admin.from("data_snapshots").delete().eq("exam_id", exam);
   }
@@ -126,6 +137,7 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
     await clearSnapshots(examId);
 
     const p = await partner("active", examId);
+    mainPartner = p;
     const k = newApiKey();
     key = k.raw;
     await admin.from("data_api_keys").insert({ partner_id: p, name: "snapshots", key_prefix: k.prefix, key_hash: k.hash });
@@ -157,8 +169,8 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
 
   it("lists an exam as due when an active partner holds it and it has no file today", async () => {
     await partner("suspended", otherExamId);
-    const due = await dueSnapshotExams(admin);
-    expect(due).toContain(examId);
+    const due = await dueSnapshots(admin);
+    expect(due).toContainEqual({ examId, lang: "en" });
 
     const { data: others } = await admin
       .from("data_partner_grants")
@@ -166,7 +178,7 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
       .eq("exam_id", otherExamId)
       .eq("data_partners.status", "active");
     // A suspended partner alone does not make an exam due (another run's active grant would).
-    if ((others ?? []).length === 0) expect(due).not.toContain(otherExamId);
+    if ((others ?? []).length === 0) expect(due.map((d) => d.examId)).not.toContain(otherExamId);
   });
 
   it("answers snapshot_not_ready before the first build, and 403 for an exam it does not hold", async () => {
@@ -279,7 +291,91 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
       remaining = b.remaining;
     }
     expect(remaining).toBe(0);
-    expect(await dueSnapshotExams(admin)).not.toContain(examId);
+    expect(await dueSnapshots(admin)).not.toContainEqual({ examId, lang: "en" });
     expect((await snapshotsOf(examId)).length).toBe(1);
+  });
+
+  // ---- Phase 6: a file per language a partner holds (migration 0347) ----
+
+  async function translate(id: string, lang: string, labels: string[]) {
+    await admin.from("question_translations").insert({ question_id: id, lang, text: `${lang} text ${id}`, solution: `${lang} solution` });
+    const { data: opts } = await admin.from("options").select("id, label").eq("question_id", id).in("label", labels);
+    if ((opts ?? []).length) {
+      await admin
+        .from("option_translations")
+        .insert((opts ?? []).map((o) => ({ option_id: o.id, lang, text: `${lang} ${o.label}` })));
+    }
+  }
+
+  const setLanguages = (languages: string[]) => admin.from("data_partners").update({ languages }).eq("id", mainPartner);
+
+  it("lists a language as due when an active partner holds the exam in that language", async () => {
+    // The nightly-route test above may have built one already, for another file's partner.
+    const built = (await allSnapshotsOf(examId)).filter((r) => r.lang !== "en");
+    if (built.length) {
+      await admin.storage.from(SNAPSHOT_BUCKET).remove(built.map((r) => r.path));
+      await admin.from("data_snapshots").delete().in("id", built.map((r) => r.id));
+    }
+    await setLanguages(["hi"]);
+    const due = await dueSnapshots(admin);
+    expect(due).toContainEqual({ examId, lang: "hi" });
+  });
+
+  it("builds a language file of the shared questions translated into it, beside the English files", async () => {
+    const englishBefore = (await snapshotsOf(examId)).map((r) => r.id);
+    const done = await question();
+    await translate(done, "hi", ["A", "B"]);
+    const untranslated = await question();
+
+    const rec = await buildExamSnapshot(admin, examId, url, new Date(), "hi");
+    expect(rec.lang).toBe("hi");
+    expect(rec.path.startsWith(`${examId}/hi/`)).toBe(true);
+    const { data: blob } = await admin.storage.from(SNAPSHOT_BUCKET).download(rec.path);
+    const gz = Buffer.from(await blob!.arrayBuffer());
+    expect(createHash("sha256").update(gz).digest("hex")).toBe(rec.sha256);
+    const lines = gunzipSync(gz).toString("utf8").trimEnd().split("\n").filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
+    expect(rec.question_count).toBe(lines.length);
+    for (const l of lines) expect(l.lang).toBe("hi");
+    const mine = lines.find((l) => l.id === done)!;
+    expect(mine).toMatchObject({
+      lang: "hi",
+      version: expect.any(Number),
+      text: `hi text ${done}`,
+      context: null,
+      solution: "hi solution",
+      options: [
+        { label: "A", text: "hi A" },
+        { label: "B", text: "hi B" },
+        { label: "C", text: null },
+        { label: "D", text: null },
+      ],
+    });
+    expect(lines.map((l) => l.id)).not.toContain(untranslated);
+
+    // A language build never prunes the English files.
+    expect((await snapshotsOf(examId)).map((r) => r.id)).toEqual(englishBefore);
+  });
+
+  it("serves a language file only to a partner that holds the language", async () => {
+    await setLanguages([]);
+    const refused = await handleSnapshot(call(`/v1/exams/${examSlug}/snapshot?lang=hi`), examSlug, ctx);
+    expect(refused.status).toBe(403);
+    expect(await body(refused)).toMatchObject({ error: { code: "language_not_licensed" } });
+
+    const unknown = await handleSnapshot(call(`/v1/exams/${examSlug}/snapshot?lang=fr`), examSlug, ctx);
+    expect(unknown.status).toBe(400);
+    expect(await body(unknown)).toMatchObject({ error: { code: "bad_request" } });
+
+    await setLanguages(["hi"]);
+    const ok = await handleSnapshot(call(`/v1/exams/${examSlug}/snapshot?lang=hi`), examSlug, ctx);
+    expect(ok.status).toBe(200);
+    const data = (await body(ok)).data as Record<string, string | number>;
+    const newest = (await snapshotsOf(examId, "hi"))[0];
+    expect(data).toMatchObject({ exam: examSlug, lang: "hi", file_sha256: newest.sha256, question_count: newest.question_count });
+
+    const english = await handleSnapshot(call(`/v1/exams/${examSlug}/snapshot`), examSlug, ctx);
+    expect(english.status).toBe(200);
+    expect((await body(english)).data).not.toHaveProperty("lang");
+    await setLanguages([]);
   });
 });

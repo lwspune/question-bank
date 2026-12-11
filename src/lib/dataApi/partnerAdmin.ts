@@ -19,6 +19,7 @@ import { grantStatus, istDayStart, istToday, usageLines, type AccessStatus, type
 import type { PortalKey } from "./portalService";
 import {
   validateGrantDates,
+  validateLanguages,
   validateLoginInput,
   validatePartnerInput,
   validatePartnerStatus,
@@ -36,9 +37,11 @@ export type PartnerRow = {
   licence_ends_on: string | null;
   notes: string | null;
   created_at: string;
+  /** The languages it receives besides English (migration 0347). */
+  languages: string[];
 };
 
-const PARTNER_COLUMNS = "id, name, contact_email, status, licence_ends_on, notes, created_at";
+const PARTNER_COLUMNS = "id, name, contact_email, status, licence_ends_on, notes, created_at, languages";
 
 // ─── Partners ──────────────────────────────────────────────────────────────
 
@@ -65,6 +68,15 @@ export async function updatePartner(
     .eq("id", partnerId)
     .select("id");
   if (error) throw new Error(`partner update: ${error.message}`);
+  return (data ?? []).length === 1 ? { ok: true } : { ok: false, message: "That partner no longer exists." };
+}
+
+/** The languages a partner receives besides English. */
+export async function setPartnerLanguages(admin: SupabaseClient, partnerId: string, raw: unknown): Promise<AdminResult> {
+  const v = validateLanguages(raw);
+  if (!v.ok) return v;
+  const { data, error } = await admin.from("data_partners").update({ languages: v.languages }).eq("id", partnerId).select("id");
+  if (error) throw new Error(`partner languages: ${error.message}`);
   return (data ?? []).length === 1 ? { ok: true } : { ok: false, message: "That partner no longer exists." };
 }
 

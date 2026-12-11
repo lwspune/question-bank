@@ -80,7 +80,8 @@ export function isPortalSessionPath(path: string): boolean {
   return isDataPagePath(p) || p.startsWith(`${DATA_API_TREE}/portal/`);
 }
 
-const DOWNLOAD_RE = /^\/download\/([a-z0-9-]{1,60})$/;
+/** /download/{exam}, or /download/{exam}/{lang} for a language's file (migration 0347). */
+const DOWNLOAD_RE = /^\/download\/([a-z0-9-]{1,60})(?:\/(hi|mr|te|bn|ml))?$/;
 
 export function dataHostDecision(pathname: string, search: string): HostDecision {
   if (pathname === "/v1" || pathname.startsWith("/v1/")) {
@@ -90,7 +91,10 @@ export function dataHostDecision(pathname: string, search: string): HostDecision
   if (PORTAL_PAGES.has(pathname)) return { kind: "rewrite", path: `${DATA_TREE}${pathname}${search}` };
   if (pathname === "/robots.txt") return { kind: "rewrite", path: `${DATA_TREE}/robots.txt` };
   const download = DOWNLOAD_RE.exec(pathname);
-  if (download) return { kind: "rewrite", path: `${DATA_API_TREE}/portal/download/${download[1]}` };
+  if (download) {
+    const lang = download[2] ? `?lang=${download[2]}` : "";
+    return { kind: "rewrite", path: `${DATA_API_TREE}/portal/download/${download[1]}${lang}` };
+  }
   if (SHARED_PAGES.has(pathname) || pathname.startsWith("/_next/")) return NEXT;
   // A static file (icons, favicon): served from public/.
   if (/^\/[^/]+(\/[^/]+)*\.[a-z0-9]+$/i.test(pathname) && !pathname.startsWith(`${DATA_TREE}/`)) return NEXT;

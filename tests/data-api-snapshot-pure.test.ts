@@ -9,6 +9,7 @@ import {
   SNAPSHOT_KEEP,
   SNAPSHOT_LINK_SECONDS,
   snapshotLines,
+  translationLine,
   snapshotPath,
   snapshotReply,
   snapshotsToPrune,
@@ -23,6 +24,7 @@ function record(id: number, builtAt: string, extra: Partial<SnapshotRecord> = {}
   return {
     id,
     exam_id: EXAM,
+    lang: "en",
     built_at: builtAt,
     path: `${EXAM}/${id}.jsonl.gz`,
     question_count: 10,
@@ -37,6 +39,11 @@ function record(id: number, builtAt: string, extra: Partial<SnapshotRecord> = {}
 describe("snapshotPath", () => {
   it("files each build under its exam id, named by its UTC build time", () => {
     expect(snapshotPath(EXAM, new Date("2026-12-11T19:00:05.123Z"))).toBe(`${EXAM}/20261211T190005Z.jsonl.gz`);
+  });
+
+  it("files a language's build in its own folder; English stays where it always was", () => {
+    expect(snapshotPath(EXAM, new Date("2026-12-11T19:00:05Z"), "en")).toBe(`${EXAM}/20261211T190005Z.jsonl.gz`);
+    expect(snapshotPath(EXAM, new Date("2026-12-11T19:00:05Z"), "hi")).toBe(`${EXAM}/hi/20261211T190005Z.jsonl.gz`);
   });
 });
 
@@ -100,7 +107,38 @@ describe("snapshotReply", () => {
     expect(decodeCursor(reply.cursor)).toEqual({ xid: "5181", id: "42" });
   });
 
+  it("names the language of a language file, and leaves the English reply as it was", () => {
+    const at = new Date("2026-12-12T09:00:00Z");
+    const hi = snapshotReply(record(9, "2026-12-11T19:00:05Z", { lang: "hi" }), "jee-mains", "https://files/x", at);
+    expect(hi).toMatchObject({ exam: "jee-mains", lang: "hi", file_format: "jsonl.gz" });
+    const en = snapshotReply(record(9, "2026-12-11T19:00:05Z"), "jee-mains", "https://files/x", at);
+    expect(en).not.toHaveProperty("lang");
+  });
+
   it("makes links that last the guide's 24 hours", () => {
     expect(SNAPSHOT_LINK_SECONDS).toBe(24 * 60 * 60);
+  });
+});
+
+describe("translationLine", () => {
+  it("is the question's id, version and language, then that translation", () => {
+    const q = {
+      id: "q1",
+      version: 4,
+      translations: { hi: { text: "प्रश्न", context: null, solution: "हल", options: [{ label: "A", text: "क" }] } },
+    } as unknown as DataQuestion;
+    expect(translationLine(q, "hi")).toEqual({
+      id: "q1",
+      version: 4,
+      lang: "hi",
+      text: "प्रश्न",
+      context: null,
+      solution: "हल",
+      options: [{ label: "A", text: "क" }],
+    });
+  });
+
+  it("is null for a question with no translation in that language", () => {
+    expect(translationLine({ id: "q2", version: 1, translations: {} } as unknown as DataQuestion, "mr")).toBeNull();
   });
 });

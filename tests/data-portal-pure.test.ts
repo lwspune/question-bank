@@ -53,6 +53,15 @@ describe("the data host serves the portal", () => {
     expect(dataHostDecision("/download/a/b", "")).toEqual({ kind: "rewrite", path: "/api/data/not-found" });
   });
 
+  it("serves a language's file download from the same route, the language as a parameter", () => {
+    expect(dataHostDecision("/download/jee-mains/hi", "")).toEqual({
+      kind: "rewrite",
+      path: "/api/data/portal/download/jee-mains?lang=hi",
+    });
+    expect(dataHostDecision("/download/jee-mains/fr", "")).toEqual({ kind: "rewrite", path: "/api/data/not-found" });
+    expect(dataHostDecision("/download/jee-mains/en", "")).toEqual({ kind: "rewrite", path: "/api/data/not-found" });
+  });
+
   it("keeps robots its own, and lets Next's files, static files and the legal pages through", () => {
     expect(dataHostDecision("/robots.txt", "")).toEqual({ kind: "rewrite", path: "/data/robots.txt" });
     for (const p of ["/_next/static/chunks/a.js", "/_next/data/x.json", "/icons/mark-96.png", "/favicon.ico", "/terms", "/privacy"]) {
@@ -179,7 +188,7 @@ describe("an exam's access", () => {
 });
 
 describe("the changes page", () => {
-  it("names every reason migration 0344 can log, in plain words", () => {
+  it("names every reason migrations 0344 and 0347 can log, in plain words", () => {
     expect(Object.keys(CHANGE_REASONS).sort()).toEqual(
       [
         "added",
@@ -191,6 +200,7 @@ describe("the changes page", () => {
         "details_changed",
         "free_mark",
         "no_longer_shared",
+        "translation_changed",
       ].sort(),
     );
     expect(reasonLabel("answer_changed")).toBe("Answer corrected");

@@ -14,9 +14,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getExamByName, getExamBySlug } from "@/lib/exam/examContext";
 import { readAllPages } from "@/lib/supabase/readAllPages";
 import { newApiKey } from "./keys";
-import { loadExamSummaries, examForSlug } from "./service";
+import { loadExamSummaries, examForSlug, loadTranslationCounts } from "./service";
 import { latestSnapshot } from "./snapshotService";
-import { SNAPSHOT_BUCKET } from "./snapshot";
+import { SNAPSHOT_BUCKET, snapshotFileName } from "./snapshot";
+import { languageName, orderLanguages, type DataLanguage, type SnapshotLang } from "./languages";
 import {
   CHANGES_DAYS,
   CHANGES_PAGE_SIZE,
@@ -32,7 +33,14 @@ import {
   type UsageLine,
 } from "./portal";
 
-export type PortalPartner = { id: string; name: string; status: string; licence_ends_on: string | null };
+export type PortalPartner = {
+  id: string;
+  name: string;
+  status: string;
+  licence_ends_on: string | null;
+  /** The languages the company receives besides English, in the list's order (migration 0347). */
+  languages: DataLanguage[];
+};
 
 export type PortalAccount =
   | { kind: "signed-out" }
@@ -46,15 +54,16 @@ export async function loadPortalAccount(client: SupabaseClient): Promise<PortalA
   if (!user) return { kind: "signed-out" };
   const { data, error } = await client
     .from("data_partner_members")
-    .select("role, created_at, data_partners(id, name, status, licence_ends_on)")
+    .select("role, created_at, data_partners(id, name, status, licence_ends_on, languages)")
     .eq("user_id", user.id)
     .order("created_at")
     .limit(1)
-    .returns<{ role: string; data_partners: PortalPartner | null }[]>();
+    .returns<{ role: string; data_partners: (Omit<PortalPartner, "languages"> & { languages: string[] | null }) | null }[]>();
   if (error) throw new Error(`portal account: ${error.message}`);
   const row = data?.[0];
   if (!row?.data_partners) return { kind: "no-access", email: user.email ?? null };
-  return { kind: "member", userId: user.id, email: user.email ?? null, role: row.role, partner: row.data_partners };
+  const partner = { ...row.data_partners, languages: orderLanguages(row.data_partners.languages ?? []) };
+  return { kind: "member", userId: user.id, email: user.email ?? null, role: row.role, partner };
 }
 
 export type PortalKey = {
@@ -132,8 +141,15 @@ export type OverviewExam = {
   startsOn: string;
   endsOn: string;
   status: AccessStatus;
-  latestFile: { builtAt: string; questionCount: number; bytes: number } | null;
+  latestFile: OverviewFile | null;
+  /** Each language the company receives: its questions in this exam and its own file. */
+  languages: { code: DataLanguage; name: string; questionCount: number; latestFile: OverviewFile | null }[];
 };
+
+export type OverviewFile = { builtAt: string; questionCount: number; bytes: number };
+
+const overviewFile = (f: { built_at: string; question_count: number; bytes: number } | null): OverviewFile | null =>
+  f ? { builtAt: f.built_at, questionCount: f.question_count, bytes: f.bytes } : null;
 
 export type Overview = { exams: OverviewExam[]; usage: UsageLine[]; lastSync: string | null };
 
@@ -156,9 +172,13 @@ export async function loadOverview(
   if (error) throw new Error(`grants: ${error.message}`);
 
   const dayStart = istDayStart(now).toISOString();
-  const [summaries, files, counts, last] = await Promise.all([
-    loadExamSummaries(admin, (grants ?? []).map((g) => g.exam_id)),
-    Promise.all((grants ?? []).map((g) => latestSnapshot(admin, g.exam_id))),
+  const examIds = (grants ?? []).map((g) => g.exam_id);
+  const langs = partner.languages;
+  const [summaries, files, langFiles, langCounts, counts, last] = await Promise.all([
+    loadExamSummaries(admin, examIds),
+    Promise.all(examIds.map((id) => latestSnapshot(admin, id))),
+    Promise.all(examIds.map((id) => Promise.all(langs.map((l) => latestSnapshot(admin, id, l))))),
+    loadTranslationCounts(admin, examIds, langs),
     // One count per endpoint: refused calls can run far past 1,000 rows a day.
     Promise.all(
       ENDPOINTS.map(async (endpoint) => {
@@ -198,7 +218,13 @@ export async function loadOverview(
       startsOn: g.starts_on,
       endsOn: g.ends_on,
       status: grantStatus(g, partner, today),
-      latestFile: file ? { builtAt: file.built_at, questionCount: file.question_count, bytes: file.bytes } : null,
+      latestFile: overviewFile(file),
+      languages: langs.map((code, j) => ({
+        code,
+        name: languageName(code),
+        questionCount: langCounts.get(g.exam_id)?.get(code) ?? 0,
+        latestFile: overviewFile(langFiles[i][j]),
+      })),
     }];
   });
   return { exams, usage: usageLines(Object.fromEntries(counts)), lastSync: last.data?.[0]?.at ?? null };
@@ -244,13 +270,15 @@ const DOWNLOAD_LINK_SECONDS = 300;
 export type DownloadResult = { ok: true; url: string } | { ok: false; reason: "not_licensed" | "not_ready" };
 
 /**
- * The newest file of an exam the company may read today. Not counted against
- * the API's daily limits: the file is served from storage, not the database.
+ * The newest file of an exam the company may read today, in English or in a
+ * language it receives. Not counted against the API's daily limits: the file
+ * is served from storage, not the database.
  */
 export async function portalDownloadLink(
   admin: SupabaseClient,
-  input: { partnerId: string; examSlug: string; now: Date },
+  input: { partnerId: string; examSlug: string; lang?: SnapshotLang; now: Date },
 ): Promise<DownloadResult> {
+  const lang = input.lang ?? "en";
   if (!getExamBySlug(input.examSlug)) return { ok: false, reason: "not_licensed" };
   const exam = await examForSlug(admin, input.examSlug);
   if (!exam) return { ok: false, reason: "not_licensed" };
@@ -261,17 +289,22 @@ export async function portalDownloadLink(
       .eq("partner_id", input.partnerId)
       .eq("exam_id", exam.id)
       .maybeSingle<{ starts_on: string; ends_on: string }>(),
-    admin.from("data_partners").select("status, licence_ends_on").eq("id", input.partnerId).maybeSingle<{ status: string; licence_ends_on: string | null }>(),
+    admin
+      .from("data_partners")
+      .select("status, licence_ends_on, languages")
+      .eq("id", input.partnerId)
+      .maybeSingle<{ status: string; licence_ends_on: string | null; languages: string[] | null }>(),
   ]);
   if (gErr) throw new Error(`grant: ${gErr.message}`);
   if (pErr) throw new Error(`partner: ${pErr.message}`);
   if (!grant || !partner || grantStatus(grant, partner, istToday(input.now)) !== "active") return { ok: false, reason: "not_licensed" };
+  if (lang !== "en" && !(partner.languages ?? []).includes(lang)) return { ok: false, reason: "not_licensed" };
 
-  const file = await latestSnapshot(admin, exam.id);
+  const file = await latestSnapshot(admin, exam.id, lang);
   if (!file) return { ok: false, reason: "not_ready" };
   const { data: link, error } = await admin.storage
     .from(SNAPSHOT_BUCKET)
-    .createSignedUrl(file.path, DOWNLOAD_LINK_SECONDS, { download: `${input.examSlug}-${file.built_at.slice(0, 10)}.jsonl.gz` });
+    .createSignedUrl(file.path, DOWNLOAD_LINK_SECONDS, { download: snapshotFileName(input.examSlug, file) });
   if (error || !link) throw new Error(`download link ${file.path}: ${error?.message ?? "none"}`);
   return { ok: true, url: link.signedUrl };
 }

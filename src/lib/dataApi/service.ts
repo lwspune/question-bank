@@ -7,7 +7,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { readInChunks } from "@/lib/supabase/readInChunks";
-import type { DataQuestionRow } from "./payload";
+import type { DataQuestionRow, DataTranslationRow } from "./payload";
+import { orderLanguages, type DataLanguage } from "./languages";
 import { isDataApiErrorCode, type DataApiErrorCode } from "./errors";
 
 export type DataEndpoint = "exams" | "snapshot" | "changes" | "question";
@@ -54,6 +55,12 @@ export async function recordRows(admin: SupabaseClient, requestId: number, rows:
   if (error) console.error("data api: recording rows failed", error.message);
 }
 
+/** Marks a call refused after the check passed, so it does not count against the day's limits. */
+export async function recordOutcome(admin: SupabaseClient, requestId: number, outcome: string): Promise<void> {
+  const { error } = await admin.from("data_api_requests").update({ outcome, rows: 0 }).eq("id", requestId);
+  if (error) console.error("data api: recording outcome failed", error.message);
+}
+
 /** The exams row for a registry slug, or null for a slug we do not know. */
 export async function examForSlug(admin: SupabaseClient, slug: string): Promise<{ id: string; name: string } | null> {
   const entry = getExamBySlug(slug);
@@ -66,10 +73,14 @@ export async function examForSlug(admin: SupabaseClient, slug: string): Promise<
 const QUESTION_COLUMNS =
   "id, created_at, exam_id, pyq_year, pyq_month, pyq_note, question_format, difficulty, context, text, image_url, " +
   "solution, solution_image_url, numeric_answer, numeric_answer_max, cancelled_note, " +
-  "exams(name), subjects(name), chapters(name), subtopics(name), options(label, text, image_url, is_correct)";
+  "exams(name), subjects(name), chapters(name), subtopics(name), options(id, label, text, image_url, is_correct)";
 
-type RawQuestion = Omit<DataQuestionRow, "exam_name" | "subject_name" | "chapter_name" | "subtopic_name" | "version" | "updated_at"> & {
+type RawQuestion = Omit<
+  DataQuestionRow,
+  "exam_name" | "subject_name" | "chapter_name" | "subtopic_name" | "version" | "updated_at" | "options" | "translations"
+> & {
   exam_id: string;
+  options: (DataQuestionRow["options"][number] & { id: string })[] | null;
   exams: { name: string } | null;
   subjects: { name: string } | null;
   chapters: { name: string } | null;
@@ -79,11 +90,13 @@ type RawQuestion = Omit<DataQuestionRow, "exam_name" | "subject_name" | "chapter
 /**
  * The SHARED questions among these ids, as builder rows keyed by id, with
  * their exam id. A question that is not shared any more (private, blocked,
- * never-shared, deleted) is simply absent.
+ * never-shared, deleted) is simply absent. `langs`: the translations to read
+ * with them (the partner's languages); none by default.
  */
 export async function loadSharedQuestions(
   admin: SupabaseClient,
   ids: readonly string[],
+  langs: readonly DataLanguage[] = [],
 ): Promise<Map<string, { examId: string; row: DataQuestionRow }>> {
   const [shared, questions, versions] = await Promise.all([
     readInChunks<{ id: string }>(ids, (part, from, to) =>
@@ -103,6 +116,11 @@ export async function loadSharedQuestions(
   ]);
   const sharedIds = new Set(shared.map((r) => r.id));
   const versionOf = new Map(versions.map((v) => [v.question_id, v]));
+  const translations = await loadTranslations(
+    admin,
+    questions.filter((q) => sharedIds.has(q.id)),
+    langs,
+  );
   const out = new Map<string, { examId: string; row: DataQuestionRow }>();
   for (const q of questions) {
     if (!sharedIds.has(q.id)) continue;
@@ -115,13 +133,91 @@ export async function loadSharedQuestions(
         subject_name: q.subjects?.name ?? "",
         chapter_name: q.chapters?.name ?? "",
         subtopic_name: q.subtopics?.name ?? null,
-        options: q.options ?? [],
+        options: (q.options ?? []).map(({ label, text, image_url, is_correct }) => ({ label, text, image_url, is_correct })),
         version: v?.version ?? null,
         updated_at: v?.updated_at ?? null,
+        translations: translations.get(q.id) ?? {},
       },
     });
   }
   return out;
+}
+
+/** The questions' translations in these languages, by question id then language. */
+async function loadTranslations(
+  admin: SupabaseClient,
+  questions: readonly RawQuestion[],
+  langs: readonly DataLanguage[],
+): Promise<Map<string, Partial<Record<DataLanguage, DataTranslationRow>>>> {
+  const out = new Map<string, Partial<Record<DataLanguage, DataTranslationRow>>>();
+  if (langs.length === 0 || questions.length === 0) return out;
+  const rows = await readInChunks<{ question_id: string; lang: DataLanguage; text: string; context: string | null; solution: string | null }>(
+    questions.map((q) => q.id),
+    (part, from, to) =>
+      admin
+        .from("question_translations")
+        .select("question_id, lang, text, context, solution")
+        .in("question_id", part)
+        .in("lang", langs as DataLanguage[])
+        .order("question_id")
+        .order("lang")
+        .range(from, to),
+  );
+  if (rows.length === 0) return out;
+  for (const r of rows) {
+    const byLang = out.get(r.question_id) ?? {};
+    byLang[r.lang] = { text: r.text, context: r.context, solution: r.solution, options: {} };
+    out.set(r.question_id, byLang);
+  }
+
+  // An option is translated only where its question is (migration 0171).
+  const optionOf = new Map<string, { questionId: string; label: string }>();
+  for (const q of questions) {
+    if (!out.has(q.id)) continue;
+    for (const o of q.options ?? []) optionOf.set(o.id, { questionId: q.id, label: o.label });
+  }
+  const options = await readInChunks<{ option_id: string; lang: DataLanguage; text: string }>(
+    [...optionOf.keys()],
+    (part, from, to) =>
+      admin
+        .from("option_translations")
+        .select("option_id, lang, text")
+        .in("option_id", part)
+        .in("lang", langs as DataLanguage[])
+        .order("option_id")
+        .order("lang")
+        .range(from, to),
+  );
+  for (const o of options) {
+    const at = optionOf.get(o.option_id);
+    const t = at ? out.get(at.questionId)?.[o.lang] : undefined;
+    if (at && t) t.options[at.label] = o.text;
+  }
+  return out;
+}
+
+/** Per exam, how many shared questions carry each of these languages (0 where none). */
+export async function loadTranslationCounts(
+  admin: SupabaseClient,
+  examIds: readonly string[],
+  langs: readonly DataLanguage[],
+): Promise<Map<string, Map<DataLanguage, number>>> {
+  const out = new Map<string, Map<DataLanguage, number>>();
+  for (const id of examIds) out.set(id, new Map(langs.map((l) => [l, 0])));
+  if (examIds.length === 0 || langs.length === 0) return out;
+  const { data, error } = await admin.rpc("data_translation_counts", { p_exam_ids: examIds, p_langs: langs });
+  if (error) throw new Error(`data_translation_counts: ${error.message}`);
+  for (const r of (data ?? []) as { exam_id: string; lang: DataLanguage; question_count: number }[]) {
+    out.get(r.exam_id)?.set(r.lang, r.question_count);
+  }
+  return out;
+}
+
+/** The languages a partner receives, in the list's order. */
+export async function loadPartnerLanguages(admin: SupabaseClient, partnerId: string): Promise<DataLanguage[]> {
+  const { data, error } = await admin.from("data_partners").select("languages").eq("id", partnerId).maybeSingle<{ languages: string[] }>();
+  if (error) throw new Error(`partner languages: ${error.message}`);
+  return orderLanguages(data?.languages ?? []);
 }
 
 export type FeedChange = { question_id: string; action: "upsert" | "remove"; reasons: string[] };
