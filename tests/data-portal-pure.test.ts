@@ -9,6 +9,7 @@ import {
   dataHostDecision,
   dataOriginFor,
   isDataPagePath,
+  isDataRoute,
   isPortalSessionPath,
 } from "@/lib/sites/data";
 import {
@@ -91,6 +92,18 @@ describe("www's /data pages move to the data host", () => {
     expect(isDataPagePath("/data")).toBe(true);
     expect(isDataPagePath("/data/keys")).toBe(true);
     expect(isDataPagePath("/database")).toBe(false);
+  });
+
+  // The browser path on the data host is "/docs", not "/data/docs", so the
+  // server cannot tell a portal page from its path. The route Next rendered
+  // (the root layout's selected segments) is "data" on the server and in the
+  // browser alike, so student-only parts stay out of the first HTML.
+  it("knows a portal page from the route Next rendered", () => {
+    expect(isDataRoute(["data", "docs"])).toBe(true);
+    expect(isDataRoute(["data"])).toBe(true);
+    expect(isDataRoute(["database"])).toBe(false);
+    expect(isDataRoute(["notes", "data"])).toBe(false);
+    expect(isDataRoute([])).toBe(false);
   });
 
   it("finds the data origin for production www and for localhost only", () => {
