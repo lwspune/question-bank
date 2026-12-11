@@ -72,6 +72,14 @@ export default function SchoolExamsPage() {
           </ul>
         </section>
 
+        <p className="mt-8 text-sm text-muted-foreground">
+          In Class 11 or 12?{" "}
+          <Link href="/entrance-exams-after-12th" className={`font-medium text-brand-accent ${LINK}`}>
+            See every entrance exam after Class 12
+          </Link>
+          , soonest deadline first.
+        </p>
+
         <aside className="mt-10 rounded-xl border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
           <p className="flex gap-2">
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />

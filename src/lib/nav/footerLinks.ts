@@ -54,6 +54,7 @@ export function footerLinks(): FooterGroup[] {
         { href: "/homework", label: "Most asked PYQs" },
         { href: "/formula", label: "Questions by formula" },
         { href: "/school-exams", label: "School exams by class" },
+        { href: "/entrance-exams-after-12th", label: "Entrance exams after 12th" },
       ],
     },
     {
