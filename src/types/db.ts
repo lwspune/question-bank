@@ -1791,6 +1791,7 @@ export type Database = {
           contact_email: string
           created_at: string
           id: string
+          languages: string[]
           licence_ends_on: string | null
           name: string
           notes: string | null
@@ -1801,6 +1802,7 @@ export type Database = {
           contact_email: string
           created_at?: string
           id?: string
+          languages?: string[]
           licence_ends_on?: string | null
           name: string
           notes?: string | null
@@ -1810,6 +1812,7 @@ export type Database = {
           contact_email?: string
           created_at?: string
           id?: string
+          languages?: string[]
           licence_ends_on?: string | null
           name?: string
           notes?: string | null
@@ -1845,6 +1848,7 @@ export type Database = {
           cursor_xid: unknown
           exam_id: string
           id: number
+          lang: string
           path: string
           question_count: number
           sha256: string
@@ -1858,6 +1862,7 @@ export type Database = {
           cursor_xid: unknown
           exam_id: string
           id?: never
+          lang?: string
           path: string
           question_count: number
           sha256: string
@@ -1870,6 +1875,7 @@ export type Database = {
           cursor_xid?: unknown
           exam_id?: string
           id?: never
+          lang?: string
           path?: string
           question_count?: number
           sha256?: string
@@ -7724,8 +7730,22 @@ export type Database = {
         Returns: Json
       }
       data_prune_logs: { Args: { p_before?: string }; Returns: Json }
-      data_snapshot_due: { Args: { p_now?: string }; Returns: string[] }
+      data_snapshot_due: {
+        Args: { p_now?: string }
+        Returns: {
+          exam_id: string
+          lang: string
+        }[]
+      }
       data_snapshot_head: { Args: { p_exam_id: string }; Returns: Json }
+      data_translation_counts: {
+        Args: { p_exam_ids: string[]; p_langs: string[] }
+        Returns: {
+          exam_id: string
+          lang: string
+          question_count: number
+        }[]
+      }
       defence_leads_after: {
         Args: {
           p_after_at: string
