@@ -404,6 +404,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
   - **Rule (`pyqs-tab-2`, 14 days):** new tab for all unless new-half tappers answer 15%+ fewer. It had to win by 15%; the new pages cost fewer reads and get more return taps.
   - **Switch:** `paywall_settings.pyqs_tab_mode` (split · new · old) via `free_limits()`, set at /dashboard/pricing; header cache 60 s (`lib/pyqs/tabModeServer`); "old" covers the superadmin.
   - **Signed-out keep the new tab:** they make no session request, so no setting reaches them. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+  - **Decided early, 2026-12-11: new for everyone** (switch on `new` since 12-10 15:31 IST). 2 days of split: tappers answered level (9.5 vs 9.9 capped), tapped twice 35% vs 16%.
 - **2026-12-08 — Home's Today card leads with syllabus bars; "Fix N mistakes" is now one quiet line (no migration).**
   - **Bars:** every chapter with a question (the PYQs pages' daily index) as mastered (the Map's `bandOf`) / practising / not started; a row per exam under All, per subject in focus. No answers or a failed read: card as before.
   - **Fix link kept:** 61 of 132 students who drilled from this card in 30 days drilled from nowhere else; still `from=today` for the ~12-22 readout (190 starts / 30 days). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
