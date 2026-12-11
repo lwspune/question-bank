@@ -1892,6 +1892,51 @@ export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPap
 }
 
 /**
+ * KEAM (CEE Kerala): one computer-based paper per shift, five options, +4 / -1. Engineering:
+ * 150 questions in 180 minutes (Mathematics 75, Physics 45, Chemistry 30; 2024 printed Physics
+ * first, and its mocks keep that order). B.Pharm: 75 questions in 90 minutes, Physics and Chemistry
+ * in a split CEE changed after 2024 (Physics 45 + Chemistry 30, then Chemistry 45 + Physics 30),
+ * so 2024 has its own blueprint. One mock per shift (scripts/mocks/keamSittings.ts).
+ */
+export type KeamStream = "engineering" | "pharmacy";
+
+export function keamPaper(stream: KeamStream, year?: number): MockPaperBlueprint {
+  const old = year === 2024;
+  if (stream === "engineering") {
+    const maths = { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 75 };
+    const physics = { key: "physics", label: "Physics", subjects: ["Physics"], count: 45 };
+    const chemistry = { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 30 };
+    return {
+      code: old ? "keam-engineering-2024" : "keam-engineering",
+      examName: "KEAM Engineering",
+      examSlug: "keam-engineering",
+      paperLabel: "KEAM Engineering",
+      durationSecs: 180 * 60,
+      marking: { correct: 4, wrong: -1 },
+      // 2024 printed Physics 1-45, Chemistry 46-75, Mathematics 76-150; from 2025 Mathematics comes first.
+      sections: old ? [physics, chemistry, maths] : [maths, physics, chemistry],
+    };
+  }
+  return {
+    code: old ? "keam-pharmacy-2024" : "keam-pharmacy",
+    examName: "KEAM Pharmacy",
+    examSlug: "keam-pharmacy",
+    paperLabel: "KEAM Pharmacy",
+    durationSecs: 90 * 60,
+    marking: { correct: 4, wrong: -1 },
+    sections: old
+      ? [
+          { key: "physics", label: "Physics", subjects: ["Physics"], count: 45 },
+          { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 30 },
+        ]
+      : [
+          { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 45 },
+          { key: "physics", label: "Physics", subjects: ["Physics"], count: 30 },
+        ],
+  };
+}
+
+/**
  * WBJEE (WBJEEB): two booklets a sitting, 2 hours and 100 marks each, as their instructions print
  * them. Category 1: +1, -1/4, one option correct. Category 2: +2, -1/2, one option correct.
  * Category 3: +2, one or more options correct; ticking only some of them, and no wrong one, earns
@@ -2012,6 +2057,10 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   apEapcetPaper("agriculture"),
   eapcetPaper("ts", "engineering"), // one per TS EAPCET shift (apEapcetSittings.ts tsEapcetSittings)
   eapcetPaper("ts", "agriculture"),
+  keamPaper("engineering", 2024), // one per KEAM shift (keamSittings.ts)
+  keamPaper("engineering"),
+  keamPaper("pharmacy", 2024),
+  keamPaper("pharmacy"),
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,

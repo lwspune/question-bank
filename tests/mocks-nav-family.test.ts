@@ -16,8 +16,8 @@ import type { MockListItem } from "@/lib/mocks/query";
  * exams (Prelims + five Mains); listing them flat buried the rest of the rail.
  */
 describe("mock families", () => {
-  it("collapses AP EAPCET, TS EAPCET, MPSC, IPMAT, SSC, RRB NTPC, CTET, the military schools and the MH Scholarship — each has 2+ mock exams — and nothing else", () => {
-    expect(getMockFamilies().map((f) => f.slug)).toEqual(["ap-eapcet", "ts-eapcet", "ipmat", "rrb-ntpc-levels", "ctet", "mpsc", "ssc", "sainik-military-schools", "mh-scholarship"]);
+  it("collapses AP EAPCET, TS EAPCET, KEAM, MPSC, IPMAT, SSC, RRB NTPC, CTET, the military schools and the MH Scholarship — each has 2+ mock exams — and nothing else", () => {
+    expect(getMockFamilies().map((f) => f.slug)).toEqual(["ap-eapcet", "ts-eapcet", "keam", "ipmat", "rrb-ntpc-levels", "ctet", "mpsc", "ssc", "sainik-military-schools", "mh-scholarship"]);
   });
 
   it("AP EAPCET groups Engineering then Agriculture", () => {

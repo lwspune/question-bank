@@ -200,6 +200,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
 
+## KEAM (`keam-engineering` · `keam-pharmacy`, PUBLIC 2026-12-11)
+
+**Source.** CEE Kerala's FINAL answer-key PDFs for 2024-2026 (`C:\Vilas\PYQVault\KEAM\`), which print every question with its answer: 2024 has 5 Engineering shifts and 1 B.Pharm, 2025 and 2026 have 6 and 3. 2022 is keys only and is skipped. English only; most maths is a picture in the PDF, so every question is read from the page image, with the answer lines redacted until the blind solve is done.
+
+**Outcome.** 3,075 rows PUBLIC (17 x 150 Engineering, 7 x 75 Pharmacy) and 24 mocks, one per shift. Agreement with the key after review was 100% of the questions CEE did not cancel. Most first-pass differences were questions that read two ways (CEE's key kept, the other reading in a notice); 6 were plainly wrong keys, kept as our answer with a notice naming CEE's (2026 Pharmacy Shift 3 alone has three: methane 75% carbon, the N-O bonds of HNO3, a 3 min half-life). 73 questions CEE cancelled are keyless with CEE's cancellation as their notice; with the 76 notices that makes 149 grace.
+
+**Traps.** (1) The printed order changed in 2025: Engineering 2024 is Physics, Chemistry, Maths, from 2025 Maths first; Pharmacy 2024 is Physics first, from 2025 Chemistry first. The 2024 Engineering mocks have their own blueprint (`keam-engineering-2024`). (2) The watermark gate scores the light-blue text fringe of these prints at 0.5-3.5%: look at the figure and set `"watermark": "none"`. (3) Crops pick up the question number at the left edge: look at every sheet. Runbook: `scripts/keam/README.md`.
+
 ## WBJEE (`wbjee`, PUBLIC 2026-12-11)
 
 **Source.** WBJEEB's own booklets from wbjeeb.nic.in, 2019, 2020 and 2022-2025 (2021 not on the site; nothing before 2019 by the owner's choice), Mathematics (75 q) and Physics + Chemistry (80 q) each, English then Bengali, read from page pictures (`C:\Vilas\PYQVault\WBJEE\`). Keyed from WBJEEB's FINAL keys for 2022-2025 by the booklet's set; 2019 and 2020 have no key, so their answers are ours from two independent blind solves. Runbook: `scripts/wbjee/README.md`.
