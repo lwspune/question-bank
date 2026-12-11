@@ -11,6 +11,7 @@ import {
   type HostDecision,
 } from "@/lib/sites/intl";
 import { isTeacherHost, teacherFromWwwDecision, teacherHostDecision } from "@/lib/sites/teacher";
+import { dataHostDecision, isDataHost } from "@/lib/sites/data";
 
 const SESSION_PREFIXES = ["/dashboard", "/account", "/upload", "/uploads"];
 
@@ -38,6 +39,11 @@ export async function middleware(request: NextRequest) {
   // pages live on intl, PYQ Vault's on www; lib/sites/intl.ts decides.
   if (isFormerIntlHost(host)) {
     return NextResponse.redirect(new URL(`${pathname}${search}`, INTL_ORIGIN), 308);
+  }
+  // data.pyqvault.com (2026-12-11): the data API for partner companies. /v1
+  // goes to the API routes, every other path to its 404; no session, ever.
+  if (isDataHost(host)) {
+    return apply(request, dataHostDecision(pathname, search)) ?? NextResponse.next();
   }
   // createquestionpaper.pyqvault.com (2026-12-05, TEACHER_SITE_SPEC.md): the
   // teacher site's pages live under /teacher; lib/sites/teacher.ts decides.
