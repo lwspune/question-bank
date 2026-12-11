@@ -7,7 +7,7 @@
  * bank uses (measured 2026-10-05), so Noto Sans Math and DejaVu Sans follow it
  * in the stack, and that covers all but one emoji (see richHtml). Noto Serif
  * Devanagari is for MPSC's Marathi, Noto Serif Malayalam for Kerala's Malayalam,
- * Noto Serif Telugu for AP EAPCET's Telugu.
+ * Noto Serif Telugu for AP EAPCET's Telugu, Noto Serif Bengali for WBJEE's Bengali.
  *
  * Linked from disk rather than pasted into the page as base64, so a page
  * stays small and Chromium loads only the faces a paper uses. On Vercel these
@@ -37,6 +37,8 @@ const MALAYALAM_RANGE = "unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC;";
 // Telugu (AP EAPCET, 2026-12-10): the Noto project's static TTFs cut to the
 // Telugu block with every shaping feature kept, hinting dropped, as woff2.
 const TELUGU_RANGE = "unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC;";
+// Bengali (WBJEE, 2026-12-11): cut the same way as Telugu.
+const BENGALI_RANGE = "unicode-range:U+0980-09FF,U+200C-200D,U+25CC;";
 
 export function pdfHead(): string {
   const faces = [
@@ -51,6 +53,8 @@ export function pdfHead(): string {
     face("PV Malayalam", "NotoSerifMalayalam-Bold.ttf", `font-weight:700;${MALAYALAM_RANGE}`),
     face("PV Telugu", "NotoSerifTelugu-Regular.woff2", `font-weight:400;${TELUGU_RANGE}`),
     face("PV Telugu", "NotoSerifTelugu-Bold.woff2", `font-weight:700;${TELUGU_RANGE}`),
+    face("PV Bengali", "NotoSerifBengali-Regular.woff2", `font-weight:400;${BENGALI_RANGE}`),
+    face("PV Bengali", "NotoSerifBengali-Bold.woff2", `font-weight:700;${BENGALI_RANGE}`),
     face("PV Math", "NotoSansMath.woff2"),
     face("PV Sans", "DejaVuSans.woff2"),
   ].join("");
