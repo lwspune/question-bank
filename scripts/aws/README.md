@@ -71,9 +71,13 @@ host but ours; www and Vercel are untouched.
   it (record `_deploys/live-build.txt`; spec `tests/aws-prune-cache.test.ts`). Old builds' DynamoDB tag
   rows stay on purpose (deleting is billed like writing); the deploy prints the table's size. (2) Origin
   Shield only on the S3 origin: it bills every request passing it, and most server requests cannot be
-  cached. (3) The noindex function only on page paths, not static files.
+  cached. (3) The noindex function only on page paths, not static files. (4) The server at 1536 MB
+  (was 2048; peak 1,535 MB with Chrome still in it) on ARM, 20% cheaper per second, once Chrome moved
+  to the PDF function: `server-arch.mjs` keeps it on x86 with a warning if the built bundle carries a
+  compiled file (`.node` or a Linux binary) or is a container image. The PDF function stays x86 at
+  2048 (Chrome). After the next push, re-measure the server's peak (`check_only`); 1024 only if it fits.
 - **Files:** `prod-template.mjs` (spec `tests/aws-prod-template.test.ts`), `prod-params.mjs`,
-  `prod-deploy.sh`, `prune-cache.mjs`, `prod-storage.json`.
+  `prod-deploy.sh`, `prune-cache.mjs`, `server-arch.mjs`, `prod-storage.json`.
 - **Adding a domain** (done once, for createquestionpaper.pyqvault.com, 2026-12-05): add it to
   `CERT_DOMAINS` with a NEW idempotency token (`cert-template.mjs`), to `WEB_NAMES` + the CAA list
   (`dns-template.mjs`), to `OUR_DOMAINS` (`prod-template.mjs`, or CloudFront marks it noindex) and
