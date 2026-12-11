@@ -2263,7 +2263,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-08",
     windowDays: 14,
     readout: "pyqs-tab-2",
-    status: "running",
+    status: "decided",
+    decision:
+      "New tab for everyone (owner, 2026-12-11). The switch was set to new at 15:31 IST on 2026-12-10, so the split ran about 2 days. Among tappers in those 2 days: 156 new-half vs 148 old-half students, PYQ answers capped at 50 9.51 vs 9.86 (level, inside the noise), 78% vs 77% answering, 35% vs 16% tapping the tab twice or more; 780 vs 276 answers on the PYQs pages. Not worse by the rule, and the new pages cost fewer reads. /browse stays for filters, building papers and downloads; staff keep it as their tab.",
   },
 ];
 

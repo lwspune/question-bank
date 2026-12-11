@@ -15,6 +15,13 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-11 — The PYQs tab trial (`pyqs-tab-2`) is decided early: the new tab for everyone.**
+
+- **What happened:** `paywall_settings.pyqs_tab_mode` was found on `new` since 2026-12-10 15:31 IST (its `updated_at`), so the split ran only 2026-12-08 16:00 to 2026-12-10 15:31, about 2 days. The owner kept it: "it will be new going forward".
+- **The 2 clean days, students who tapped the tab, staff out:** 156 new half vs 148 old; PYQ answers capped at 50, 9.51 vs 9.86 (about 4% apart, inside the A/A noise); 78.2% vs 77.0% answering; 35.3% vs 16.2% tapped the tab twice or more; 780 vs 276 answers on the PYQs pages. Not worse by the 2026-12-10 rule (15%+ fewer among tappers would have brought /browse back).
+- **Overall** (to 12-11, mixed periods): 6.05 vs 6.75 capped, but the new half was lower before launch too (7.66 vs 7.97); a "not lower" check only.
+- **What stays:** /browse for filters, paper building and downloads; staff keep /browse as their tab; V's trial line drops out by itself on `new` (`pyqsTabVFact`). Readout `scripts/pyqs/tab-split-readout.sql` kept for history.
+
 **2026-12-10 — The PYQs tab trial is decided on 22 Dec by "not worse", and a switch picks the tab with no deploy (migration 0341). Branches `docs/pyqs-tab-2-rule` + `feat/pyqs-tab-switch`.**
 
 - **Owner's ask:** "new view saves lot of db querying, so should we move completely to new view with fallback to old by quick switch?" Recommended waiting to day 14 rather than ending the trial on day 2, and changing the rule instead; the owner OK'd both ("both yes"), then "complete it end to end".
