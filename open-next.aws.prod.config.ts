@@ -12,15 +12,23 @@
 // - queue sqs-lite: a page past its `revalidate` time is rebuilt once, by the revalidation
 //   function reading a FIFO queue, not by every visitor at once.
 // - buildCommand: the same build as Vercel's, with webpack (as the lab).
+// - functions.pdf (owner 2026-12-10): the routes that print with headless Chrome get their own
+//   function, so Chrome (67 MB) leaves the main server, which Lambda caps at 250 MB unzipped. OpenNext
+//   packs each function with only its own routes' traced files. Routes and paths: scripts/aws/pdfFunction.mjs.
+import { PDF_PATTERNS, PDF_ROUTES } from "./scripts/aws/pdfFunction.mjs";
+
+const override = {
+  wrapper: () => import("./scripts/aws/guardedStreamingWrapper").then((m) => m.default),
+  converter: "aws-apigw-v2",
+  incrementalCache: "s3-lite",
+  tagCache: "dynamodb-lite",
+  queue: "sqs-lite",
+};
+
 const config = {
-  default: {
-    override: {
-      wrapper: () => import("./scripts/aws/guardedStreamingWrapper").then((m) => m.default),
-      converter: "aws-apigw-v2",
-      incrementalCache: "s3-lite",
-      tagCache: "dynamodb-lite",
-      queue: "sqs-lite",
-    },
+  default: { override },
+  functions: {
+    pdf: { routes: PDF_ROUTES, patterns: PDF_PATTERNS, override },
   },
   buildCommand: "npm run build -- --webpack",
 };

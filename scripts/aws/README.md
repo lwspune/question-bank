@@ -23,6 +23,13 @@ before any switch. Every answer is `X-Robots-Tag: noindex, nofollow`. www and Ve
   `pyqvault-prod-server` (2026-12-08: 243 MB failed the deploy at the old 240 cutoff; the site stayed
   on the previous build). The cutoff was raised to 249 to ship; the bundle grew 236 → 243 MB in two
   days, so trim it or make the image move work (a new function name) before it passes 249.
+  **2026-12-10 (owner: split, then image):** the 4 routes that print PDFs with headless Chrome
+  (67 MB of the 243) run in their own zip function, `pyqvault-prod-pdf` (`functions.pdf` in
+  `open-next.aws.prod.config.ts`; CloudFront sends their paths to its own origin). The deploy's
+  Sizes step prints both functions; the page check asks the PDF function's address for its 403 and
+  a signed-out formula sheet for its 401 (404 = the route or its notes files are missing there). A
+  new route that prints with Chrome must join that list (`tests/aws-pdf-function-config.test.ts`
+  fails until it does). Next: the server always as an image under a new name, so size stops mattering.
 - **Cost guard:** budgets in the management account email at any spend over $0.01 and at $10/month.
   A daily cost email reads Cost Explorer through a separate read-only role, `github-costs-pyqvault`
   (`costs-role.mjs`, `.github/workflows/aws-costs.yml`, OPERATIONS.md "Hosting costs").

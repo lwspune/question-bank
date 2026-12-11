@@ -14,6 +14,9 @@ REGION=ap-south-1
 STORAGE=pyqvault-prod-storage
 STACK=pyqvault-prod
 SERVER=.open-next/server-functions/default
+# The PDF routes' own function (open-next.aws.prod.config.ts functions.pdf, 2026-12-10): headless
+# Chrome lives there, not in the server. Absent from a build made without the split.
+PDF=.open-next/server-functions/pdf
 export AWS_REGION=$REGION AWS_DEFAULT_REGION=$REGION
 
 out() { aws cloudformation describe-stacks --stack-name "$1" --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue" --output text; }
@@ -70,6 +73,13 @@ fi
 REVAL=$(zip_up .open-next/revalidation-function revalidation | tail -n 1)
 INIT=$(zip_up .open-next/dynamodb-provider init | tail -n 1)
 echo "server ${size_mb} MB unzipped -> $MODE ($CODE); rebuild $REVAL; init $INIT"
+PDF_CODE=""
+if [ -d "$PDF" ]; then
+  pdf_mb=$(du -sm "$PDF" | cut -f1)
+  [ "$pdf_mb" -le 249 ] || { echo "::error::the PDF function is ${pdf_mb} MB unzipped, past Lambda's 250 MB zip limit"; exit 1; }
+  PDF_CODE=$(zip_up "$PDF" pdf | tail -n 1)
+  echo "pdf ${pdf_mb} MB unzipped -> zip ($PDF_CODE)"
+fi
 echo "$MODE ${size_mb}" > "$RUNNER_TEMP/code-mode.txt"
 
 echo "== static files and stored pages"
@@ -92,7 +102,7 @@ if ! CRON_SECRET=$(aws ssm get-parameter --name /pyqvault-prod/cron-secret --wit
 fi
 echo "::add-mask::$CRON_SECRET"
 CS="$CRON_SECRET" node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));s.CRON_SECRET=process.env.CS;fs.writeFileSync(process.argv[1],JSON.stringify(s),{mode:0o600})' "$SETTINGS"
-export BUCKET CODE REVAL INIT ORIGIN_SECRET CRON_SECRET
+export BUCKET CODE REVAL INIT PDF_CODE ORIGIN_SECRET CRON_SECRET
 # After CRON_SECRET joins the settings: the template takes its parameter names from that file.
 node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json"
 # Domains, certificate, cron: an empty input KEEPS the live stack's value (prod-params.mjs liveSettings).
@@ -111,6 +121,7 @@ node -e '
     InitCodeKey: process.env.INIT, OriginSecret: process.env.ORIGIN_SECRET, CronSecret: process.env.CRON_SECRET,
     CronEnabled: process.env.CRON_ENABLED || "false", AlertEmail: process.env.ALERT_EMAIL || "",
     Domains: process.env.DOMAINS || "", CertificateArn: process.env.CERT_ARN || "",
+    ...(process.env.PDF_CODE ? { PdfCodeKey: process.env.PDF_CODE } : {}),
   }), { mode: 0o600 });' "$RUNNER_TEMP/fixed.json"
 node scripts/aws/prod-params.mjs "$SETTINGS" "$RUNNER_TEMP/fixed.json" "$RUNNER_TEMP/params.args"
 mapfile -d '' PARAMS < "$RUNNER_TEMP/params.args"
@@ -132,6 +143,7 @@ SITE=$(out "$STACK" SiteUrl)
 DIST=$(out "$STACK" DistributionId)
 echo "$SITE" > "$RUNNER_TEMP/site-url.txt"
 out "$STACK" FunctionUrl > "$RUNNER_TEMP/function-url.txt"
+if [ -n "$PDF_CODE" ]; then out "$STACK" PdfFunctionUrl > "$RUNNER_TEMP/pdf-function-url.txt"; fi
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query 'Invalidation.Id' --output text
 
 # The payment check is a small function on a 30-minute schedule (an EventBridge connection before

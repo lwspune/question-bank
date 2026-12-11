@@ -23,6 +23,9 @@ import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
 const RUNTIME = "nodejs24.x";
 const PREFIX = "pyqvault-prod";
 const SERVER_NAME = `${PREFIX}-server`;
+const PDF_NAME = `${PREFIX}-pdf`;
+/** Function origins OpenNext may add beside `default` (open-next.aws.prod.config.ts `functions`). */
+const KNOWN_FUNCTIONS = ["pdf"];
 
 const CACHING_OPTIMIZED = "658327ea-f89d-4fab-a63d-7e88639e58f6";
 const ALL_VIEWER_EXCEPT_HOST = "b689b0a8-53d0-40ab-baf2-68738e2966ac";
@@ -149,13 +152,23 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
   }
   const streaming = origins.default.streaming === true;
   const ordered = (output.behaviors ?? []).filter((b) => b.pattern !== "*" && b.origin !== "imageOptimizer");
+  // A split function (2026-12-10: headless Chrome's PDF routes) gets its own Lambda + address. An origin
+  // this template does not know would otherwise have its paths sent to the main server, which does
+  // not carry those routes: refuse it instead.
+  for (const [name, o] of Object.entries(origins)) {
+    if (o?.type === "function" && name !== "default" && name !== "imageOptimizer" && !KNOWN_FUNCTIONS.includes(name)) {
+      throw new Error(`OpenNext output has a function origin this template does not know: ${name}`);
+    }
+  }
+  const pdf = origins.pdf;
+  const pdfStreaming = pdf?.streaming === true;
 
   const fnAssociations = [
     { EventType: "viewer-response", FunctionARN: { "Fn::GetAtt": ["NoIndex", "FunctionARN"] } },
   ];
-  const serverBehavior = (pattern, policy = "ServerCachePolicy") => ({
+  const serverBehavior = (pattern, policy = "ServerCachePolicy", target = "server") => ({
     ...(pattern ? { PathPattern: pattern } : {}),
-    TargetOriginId: "server",
+    TargetOriginId: target,
     ViewerProtocolPolicy: "redirect-to-https",
     AllowedMethods: ["GET", "HEAD", "OPTIONS", "PUT", "PATCH", "POST", "DELETE"],
     CachedMethods: ["GET", "HEAD"],
@@ -192,6 +205,24 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
   };
   const settingParams = Object.fromEntries(settingNames.map((n) => [settingParamName(n), { Type: "String", NoEcho: true }]));
   const settingEnv = Object.fromEntries(settingNames.map((n) => [n, { Ref: settingParamName(n) }]));
+  // The PDF function runs the same app (its own routes only), so it reads the same settings.
+  const serverEnv = {
+    ...settingEnv,
+    HOST_PLATFORM: "aws",
+    ORIGIN_VERIFY_SECRET: { Ref: "OriginSecret" },
+    ...cacheEnv,
+    BUCKET_NAME: { Ref: "BucketName" },
+    BUCKET_KEY_PREFIX: "_assets",
+    REVALIDATION_QUEUE_URL: { Ref: "RevalidationQueue" },
+    REVALIDATION_QUEUE_REGION: { Ref: "AWS::Region" },
+  };
+  const functionOrigin = (id, urlResource) => ({
+    Id: id,
+    DomainName: { "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": [urlResource, "FunctionUrl"] }] }] },
+    CustomOriginConfig: { OriginProtocolPolicy: "https-only", OriginSSLProtocols: ["TLSv1.2"], OriginReadTimeout: 60 },
+    OriginCustomHeaders: [{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }],
+    OriginShield: ORIGIN_SHIELD,
+  });
 
   const role = (name, statements) => ({
     Type: "AWS::IAM::Role",
@@ -231,6 +262,42 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
     },
   });
 
+  const pdfResources = pdf
+    ? {
+        PdfLogs: logGroup(PDF_NAME),
+        PdfFunction: {
+          Type: "AWS::Lambda::Function",
+          DependsOn: ["PdfLogs"],
+          Properties: {
+            FunctionName: PDF_NAME,
+            Role: { "Fn::GetAtt": ["ServerRole", "Arn"] },
+            ...zipCode("PdfCodeKey"),
+            Architectures: ["x86_64"],
+            MemorySize: 2048,
+            Timeout: 60,
+            Environment: { Variables: serverEnv },
+          },
+        },
+        PdfUrl: {
+          Type: "AWS::Lambda::Url",
+          Properties: {
+            TargetFunctionArn: { "Fn::GetAtt": ["PdfFunction", "Arn"] },
+            AuthType: "NONE",
+            InvokeMode: pdfStreaming ? "RESPONSE_STREAM" : "BUFFERED",
+          },
+        },
+        PdfUrlPermission: {
+          Type: "AWS::Lambda::Permission",
+          Properties: { FunctionName: { Ref: "PdfFunction" }, Action: "lambda:InvokeFunctionUrl", Principal: "*", FunctionUrlAuthType: "NONE" },
+        },
+        PdfInvokePermission: {
+          Type: "AWS::Lambda::Permission",
+          Properties: { FunctionName: { Ref: "PdfFunction" }, Action: "lambda:InvokeFunction", Principal: "*", InvokedViaFunctionUrl: true },
+        },
+        PdfErrorsAlarm: alarm("Errors", 5, "PDF downloads: 5+ errors in 5 minutes", "PdfFunction"),
+      }
+    : {};
+
   return {
     AWSTemplateFormatVersion: "2010-09-09",
     Description: "PYQ Vault production: CloudFront + Lambda (Mumbai). AWS plan Step 2.",
@@ -239,6 +306,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
       CodeRef: { Type: "String", Description: "S3 key of the server zip, or the image URI" },
       RevalidationCodeKey: { Type: "String" },
       InitCodeKey: { Type: "String" },
+      ...(pdf ? { PdfCodeKey: { Type: "String" } } : {}),
       OriginSecret: { Type: "String", NoEcho: true, MinLength: 32 },
       CronSecret: { Type: "String", NoEcho: true },
       CronEnabled: { Type: "String", AllowedValues: ["true", "false"], Default: "false" },
@@ -309,18 +377,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
           Architectures: ["x86_64"],
           MemorySize: 2048,
           Timeout: 60,
-          Environment: {
-            Variables: {
-              ...settingEnv,
-              HOST_PLATFORM: "aws",
-              ORIGIN_VERIFY_SECRET: { Ref: "OriginSecret" },
-              ...cacheEnv,
-              BUCKET_NAME: { Ref: "BucketName" },
-              BUCKET_KEY_PREFIX: "_assets",
-              REVALIDATION_QUEUE_URL: { Ref: "RevalidationQueue" },
-              REVALIDATION_QUEUE_REGION: { Ref: "AWS::Region" },
-            },
-          },
+          Environment: { Variables: serverEnv },
         },
       },
       ServerUrl: {
@@ -331,6 +388,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
           InvokeMode: streaming ? "RESPONSE_STREAM" : "BUFFERED",
         },
       },
+      ...pdfResources,
       ServerUrlPermission: {
         Type: "AWS::Lambda::Permission",
         Properties: { FunctionName: { Ref: "ServerFunction" }, Action: "lambda:InvokeFunctionUrl", Principal: "*", FunctionUrlAuthType: "NONE" },
@@ -469,18 +527,19 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
                 OriginAccessControlId: { "Fn::GetAtt": ["AssetsAccess", "Id"] },
                 OriginShield: ORIGIN_SHIELD,
               },
-              {
-                Id: "server",
-                DomainName: { "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] }] }] },
-                CustomOriginConfig: { OriginProtocolPolicy: "https-only", OriginSSLProtocols: ["TLSv1.2"], OriginReadTimeout: 60 },
-                OriginCustomHeaders: [{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }],
-                OriginShield: ORIGIN_SHIELD,
-              },
+              functionOrigin("server", "ServerUrl"),
+              ...(pdf ? [functionOrigin("pdf", "PdfUrl")] : []),
             ],
             DefaultCacheBehavior: serverBehavior(null),
             CacheBehaviors: [
               ...FEED_PATTERNS.map((p) => serverBehavior(p, "FeedCachePolicy")),
-              ...ordered.map((b) => (b.origin === "s3" ? s3Behavior(b.pattern) : serverBehavior(b.pattern))),
+              ...ordered.map((b) =>
+                b.origin === "s3"
+                  ? s3Behavior(b.pattern)
+                  : b.origin === "pdf"
+                    ? serverBehavior(b.pattern, "ServerCachePolicy", "pdf")
+                    : serverBehavior(b.pattern),
+              ),
             ],
           },
         },
@@ -634,6 +693,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
       DistributionDomain: { Value: { "Fn::GetAtt": ["Distribution", "DomainName"] } },
       FunctionUrl: { Value: { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] } },
       InitFunctionName: { Value: { Ref: "InitFunction" } },
+      ...(pdf ? { PdfFunctionUrl: { Value: { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] } } } : {}),
     },
   };
 }

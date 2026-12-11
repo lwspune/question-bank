@@ -306,3 +306,70 @@ describe("cache key", () => {
     expect(c.ParametersInCacheKeyAndForwardedToOrigin.HeadersConfig.Headers).toContain("x-forwarded-host");
   });
 });
+
+/**
+ * Part 2 of the bundle-size plan (owner 2026-12-10): headless Chrome (67 MB of the 243 MB server)
+ * moves to its own function with the routes that print PDFs, so the main function stays under
+ * Lambda's 250 MB zip limit. OpenNext's `functions.pdf` gives an extra origin + behaviours.
+ */
+describe("PDF function", () => {
+  const split = {
+    origins: { s3: {}, default: { streaming: true }, pdf: { type: "function", streaming: true } },
+    behaviors: [
+      { pattern: "api/export", origin: "pdf" },
+      { pattern: "api/score/rimc/report*", origin: "pdf" },
+      { pattern: "_next/data/*", origin: "default" },
+      { pattern: "_next/*", origin: "s3" },
+      { pattern: "*", origin: "default" },
+    ],
+  };
+  const t: any = buildProdTemplate({ ...base, output: split });
+
+  it("is a zip on Node 24 with the server's memory, timeout and settings", () => {
+    const p = R(t).PdfFunction.Properties;
+    expect(p.FunctionName).toBe("pyqvault-prod-pdf");
+    expect(p.Runtime).toBe("nodejs24.x");
+    expect(p.Code).toEqual({ S3Bucket: { Ref: "BucketName" }, S3Key: { Ref: "PdfCodeKey" } });
+    expect(p.MemorySize).toBe(2048);
+    expect(p.Timeout).toBe(60);
+    expect(p.Environment.Variables).toEqual(env(t));
+    expect(t.Parameters.PdfCodeKey).toEqual({ Type: "String" });
+    expect(R(t).PdfLogs.Properties.LogGroupName).toBe("/aws/lambda/pyqvault-prod-pdf");
+  });
+
+  it("gets its own address behind the same secret, and CloudFront sends its paths there", () => {
+    const d = dist(t);
+    const o = d.Origins.find((x: any) => x.Id === "pdf");
+    expect(o.DomainName).toEqual({ "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] }] }] });
+    expect(o.OriginCustomHeaders).toEqual([{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }]);
+    expect(o.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
+    const to = (p: string) => d.CacheBehaviors.find((b: any) => b.PathPattern === p)?.TargetOriginId;
+    expect(to("api/export")).toBe("pdf");
+    expect(to("api/score/rimc/report*")).toBe("pdf");
+    expect(to("_next/data/*")).toBe("server");
+    expect(d.DefaultCacheBehavior.TargetOriginId).toBe("server");
+    expect(R(t).PdfUrl.Properties.InvokeMode).toBe("RESPONSE_STREAM");
+    expect(R(t).PdfUrlPermission.Properties.FunctionName).toEqual({ Ref: "PdfFunction" });
+    expect(R(t).PdfInvokePermission.Properties.FunctionName).toEqual({ Ref: "PdfFunction" });
+    expect(t.Outputs.PdfFunctionUrl).toEqual({ Value: { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] } });
+  });
+
+  it("emails on its errors", () => {
+    const a = R(t).PdfErrorsAlarm.Properties;
+    expect(a.MetricName).toBe("Errors");
+    expect(a.Dimensions).toEqual([{ Name: "FunctionName", Value: { Ref: "PdfFunction" } }]);
+  });
+
+  it("is left out when the build has no pdf origin (the stack is as before)", () => {
+    const plain: any = buildProdTemplate(base);
+    expect(R(plain).PdfFunction).toBeUndefined();
+    expect(plain.Parameters.PdfCodeKey).toBeUndefined();
+    expect(plain.Outputs.PdfFunctionUrl).toBeUndefined();
+    expect(dist(plain).Origins.map((o: any) => o.Id)).toEqual(["s3", "server"]);
+  });
+
+  it("refuses a function origin it does not know, rather than sending its paths to the server", () => {
+    const odd = { ...split, origins: { ...split.origins, other: { type: "function" } } };
+    expect(() => buildProdTemplate({ ...base, output: odd })).toThrow(/other/);
+  });
+});
