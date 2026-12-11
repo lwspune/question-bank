@@ -1,0 +1,5169 @@
+{
+ "paper": "2026-e6",
+ "questions": [
+  {
+   "n": 1,
+   "type": "MCQ",
+   "text": "Let \\(A=\\{1,2,3\\}, B=\\{1,2,3,4\\}\\) and let \\(R: A\\to B\\) be a relation. If \\(R=\\{(1,2),(2,3),(3,4)\\}\\), then \\(R\\circ R\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\{(1,2),(2,3),(3,4)\\}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\{(1,2),(2,1),(3,4)\\}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\{(1,3),(2,1),(3,2)\\}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\{(1,1),(2,3),(3,2)\\}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\{(1,2),(2,1),(3,3)\\}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Composition of Relations",
+   "difficulty": "Moderate",
+   "solution": "\\((a,c)\\in R\\circ R\\) when \\((a,b)\\in R\\) and \\((b,c)\\in R\\) for some \\(b\\).\n\n\\((1,2)\\) and \\((2,3)\\) give \\((1,3)\\). \\((2,3)\\) and \\((3,4)\\) give \\((2,4)\\). \\((3,4)\\) cannot be continued, since 4 is not a first entry of any pair in \\(R\\).\n\nSo \\(R\\circ R=\\{(1,3),(2,4)\\}\\). No option prints this set; (C) is the only option containing \\((1,3)\\).\n\n**Answer: (C)**",
+   "answer": "C",
+   "defect": "\\(R\\circ R\\) works out to \\(\\{(1,3),(2,4)\\}\\), which no option prints; (C) is the nearest, as the only option containing \\((1,3)\\)."
+  },
+  {
+   "n": 2,
+   "type": "MCQ",
+   "text": "The inverse function of \\(f(x)=\\lambda x+1, x\\in\\mathbb{R}\\) is itself. Then the value of \\(\\lambda\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "-1"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(-\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "E",
+     "text": "2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Inverse of a Function",
+   "difficulty": "Easy",
+   "solution": "If \\(f^{-1}=f\\), then \\(f(f(x))=x\\) for all \\(x\\).\n\n\\(f(f(x))=\\lambda(\\lambda x+1)+1=\\lambda^2x+\\lambda+1\\).\n\nSo \\(\\lambda^2=1\\) and \\(\\lambda+1=0\\), giving \\(\\lambda=-1\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 3,
+   "type": "MCQ",
+   "text": "If \\(f(x)=x+1\\), and \\(g(x)=x^3\\), then \\(f^{-1}(g(x))\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x-1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x^3+2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x+1\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(x^3+x\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(x^3-1\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Inverse and Composite Functions",
+   "difficulty": "Easy",
+   "solution": "\\(y=x+1\\) gives \\(x=y-1\\), so \\(f^{-1}(x)=x-1\\).\n\nThen \\(f^{-1}(g(x))=x^3-1\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 4,
+   "type": "MCQ",
+   "text": "The range of \\(f(x)=[\\cos x]\\), where \\([x]\\) is the greatest integer less than or equal to \\(x\\), is",
+   "options": [
+    {
+     "label": "A",
+     "text": "(-1,1)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\{-1,0\\}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\{1,0\\}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\{-1,0,1\\}\\)"
+    },
+    {
+     "label": "E",
+     "text": "[-1,1]"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Greatest Integer Function",
+   "difficulty": "Easy",
+   "solution": "\\(\\cos x\\) takes every value in \\([-1,1]\\).\n\nWhen \\(-1\\le\\cos x<0\\), \\([\\cos x]=-1\\). When \\(0\\le\\cos x<1\\), \\([\\cos x]=0\\). When \\(\\cos x=1\\), \\([\\cos x]=1\\).\n\nSo the range is \\(\\{-1,0,1\\}\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 5,
+   "type": "MCQ",
+   "text": "The equation \\(\\text{Im}(1-i)z=1\\) represents the line",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(y=x+1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(y=1-x\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(y=x-1\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(y=x+2\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(y=-x-1\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Complex Numbers",
+   "subtopic": "Locus in the Argand Plane",
+   "difficulty": "Easy",
+   "solution": "Let \\(z=x+iy\\). Then \\((1-i)(x+iy)=x+iy-ix+y=(x+y)+i(y-x)\\).\n\nIts imaginary part is \\(y-x\\), so \\(y-x=1\\), that is \\(y=x+1\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 6,
+   "type": "MCQ",
+   "text": "The domain of the function \\(f(x)=\\sin^{-1}(\\sqrt{2}-x)\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "[0,1]"
+    },
+    {
+     "label": "B",
+     "text": "[-1,1]"
+    },
+    {
+     "label": "C",
+     "text": "[1,2]"
+    },
+    {
+     "label": "D",
+     "text": "[-1,0]"
+    },
+    {
+     "label": "E",
+     "text": "[0,2]"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Inverse Trigonometric Functions",
+   "subtopic": "Domain of Inverse Trigonometric Functions",
+   "difficulty": "Moderate",
+   "solution": "As printed, \\(-1\\le\\sqrt{2}-x\\le1\\) gives \\(\\sqrt{2}-1\\le x\\le\\sqrt{2}+1\\), which is not among the options.\n\nThe options fit \\(f(x)=\\sin^{-1}\\sqrt{2-x}\\). Then \\(2-x\\ge0\\) and \\(0\\le\\sqrt{2-x}\\le1\\), so \\(0\\le 2-x\\le1\\), that is \\(1\\le x\\le2\\).\n\nThe domain is \\([1,2]\\).\n\n**Answer: (C)**",
+   "answer": "C",
+   "defect": "As printed (root over 2 only) the domain is \\([\\sqrt{2}-1,\\sqrt{2}+1]\\), which no option gives; (C) is the domain of \\(\\sin^{-1}\\sqrt{2-x}\\), which the options assume."
+  },
+  {
+   "n": 7,
+   "type": "MCQ",
+   "text": "The imaginary part of \\(\\dfrac{\\cos50^\\circ+i\\sin50^\\circ}{\\cos50^\\circ-i\\sin50^\\circ}\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\cos10^\\circ\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\sin80^\\circ\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\cos50^\\circ\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\sin40^\\circ\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\cos40^\\circ\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Complex Numbers",
+   "subtopic": "Polar Form",
+   "difficulty": "Easy",
+   "solution": "The quotient is \\(\\dfrac{e^{i50^\\circ}}{e^{-i50^\\circ}}=e^{i100^\\circ}=\\cos100^\\circ+i\\sin100^\\circ\\).\n\nIts imaginary part is \\(\\sin100^\\circ=\\sin(180^\\circ-80^\\circ)=\\sin80^\\circ\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 8,
+   "type": "MCQ",
+   "text": "The value of \\(\\left(\\dfrac{\\sqrt{3}}{2}+\\dfrac{i}{2}\\right)^3+\\left(\\dfrac{\\sqrt{3}}{2}-\\dfrac{i}{2}\\right)^3\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(3\\sqrt{3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(2\\sqrt{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "2"
+    },
+    {
+     "label": "D",
+     "text": "0"
+    },
+    {
+     "label": "E",
+     "text": "-1"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Complex Numbers",
+   "subtopic": "Powers of Complex Numbers",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{\\sqrt{3}}{2}+\\dfrac{i}{2}=\\cos\\dfrac{\\pi}{6}+i\\sin\\dfrac{\\pi}{6}\\), so its cube is \\(\\cos\\dfrac{\\pi}{2}+i\\sin\\dfrac{\\pi}{2}=i\\).\n\nThe second term is its conjugate, so its cube is \\(-i\\).\n\nSum \\(=i-i=0\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 9,
+   "type": "MCQ",
+   "text": "The \\(3^{\\text{rd}}\\) and \\(6^{\\text{th}}\\) terms of a G.P. are, respectively 108 and -32. Then the first term is",
+   "options": [
+    {
+     "label": "A",
+     "text": "-81"
+    },
+    {
+     "label": "B",
+     "text": "-243"
+    },
+    {
+     "label": "C",
+     "text": "243"
+    },
+    {
+     "label": "D",
+     "text": "81"
+    },
+    {
+     "label": "E",
+     "text": "27"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "Geometric Progression",
+   "difficulty": "Easy",
+   "solution": "\\(ar^2=108\\) and \\(ar^5=-32\\), so \\(r^3=-\\dfrac{32}{108}=-\\dfrac{8}{27}\\) and \\(r=-\\dfrac{2}{3}\\).\n\nThen \\(a=\\dfrac{108}{r^2}=108\\times\\dfrac{9}{4}=243\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 10,
+   "type": "MCQ",
+   "text": "The three geometric means between 4 and 324 are",
+   "options": [
+    {
+     "label": "A",
+     "text": "12,46,108"
+    },
+    {
+     "label": "B",
+     "text": "12,36,128"
+    },
+    {
+     "label": "C",
+     "text": "14,36,108"
+    },
+    {
+     "label": "D",
+     "text": "12,36,98"
+    },
+    {
+     "label": "E",
+     "text": "12,36,108"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "Geometric Means",
+   "difficulty": "Easy",
+   "solution": "4, \\(G_1\\), \\(G_2\\), \\(G_3\\), 324 form a G.P., so \\(4r^4=324\\), \\(r^4=81\\), \\(r=3\\).\n\nThe means are 12, 36, 108.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 11,
+   "type": "MCQ",
+   "text": "If the \\(3^{\\text{rd}}\\), \\(7^{\\text{th}}\\), \\(11^{\\text{th}}\\) terms of a geometric progression are \\(a, b, c\\) respectively, then \\((ac)^4=\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(b^8\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(b^6\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(b^4\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(b^2\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(b^{12}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "Geometric Progression",
+   "difficulty": "Easy",
+   "solution": "With first term \\(A\\) and ratio \\(r\\): \\(a=Ar^2\\), \\(b=Ar^6\\), \\(c=Ar^{10}\\).\n\n\\(ac=A^2r^{12}=(Ar^6)^2=b^2\\), so \\((ac)^4=b^8\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 12,
+   "type": "MCQ",
+   "text": "If \\(a, x, y, b\\) are in G.P., then \\((x+y)^2=\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((a+x)(y+b)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((b+x)(y+a)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((a+2x)(y+b)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((a+x)(y+2b)\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\((a+2x)(y+2b)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "Geometric Progression",
+   "difficulty": "Moderate",
+   "solution": "Let the ratio be \\(r\\): \\(x=ar\\), \\(y=ar^2\\), \\(b=ar^3\\).\n\n\\((x+y)^2=a^2r^2(1+r)^2\\).\n\n\\((a+x)(y+b)=a(1+r)\\cdot ar^2(1+r)=a^2r^2(1+r)^2\\). These are equal.\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 13,
+   "type": "MCQ",
+   "text": "The number of 3-digit even numbers that can be formed with the digits 0, 1, 2, 3, 4, 5, 6 are",
+   "options": [
+    {
+     "label": "A",
+     "text": "30"
+    },
+    {
+     "label": "B",
+     "text": "75"
+    },
+    {
+     "label": "C",
+     "text": "105"
+    },
+    {
+     "label": "D",
+     "text": "140"
+    },
+    {
+     "label": "E",
+     "text": "150"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Forming Numbers with Restrictions",
+   "difficulty": "Moderate",
+   "solution": "Digits are not repeated.\n\nUnits digit 0: hundreds digit 6 ways, tens digit 5 ways, giving 30.\n\nUnits digit 2, 4 or 6 (3 ways): hundreds digit cannot be 0 or the units digit, 5 ways; tens digit 5 ways. This gives \\(3\\times5\\times5=75\\).\n\nTotal \\(=30+75=105\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 14,
+   "type": "MCQ",
+   "text": "A cricket team of 11 players from 16 players is to be selected. If three particular players are always included in the team, then the number of ways of selecting the team is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1287"
+    },
+    {
+     "label": "B",
+     "text": "1187"
+    },
+    {
+     "label": "C",
+     "text": "1117"
+    },
+    {
+     "label": "D",
+     "text": "1298"
+    },
+    {
+     "label": "E",
+     "text": "1349"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Selections with Restrictions",
+   "difficulty": "Easy",
+   "solution": "The 3 fixed players are in, so choose the other 8 from the remaining 13.\n\n\\(^{13}C_8={}^{13}C_5=\\dfrac{13\\cdot12\\cdot11\\cdot10\\cdot9}{120}=1287\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 15,
+   "type": "MCQ",
+   "text": "If six persons are to be selected to form a committee from a group of seven women and four men so that at least three women are there on the committee, then the number of ways it can be done, is",
+   "options": [
+    {
+     "label": "A",
+     "text": "641"
+    },
+    {
+     "label": "B",
+     "text": "545"
+    },
+    {
+     "label": "C",
+     "text": "591"
+    },
+    {
+     "label": "D",
+     "text": "441"
+    },
+    {
+     "label": "E",
+     "text": "139"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Selections with At Least Condition",
+   "difficulty": "Moderate",
+   "solution": "Count by the number of women:\n\n3 women, 3 men: \\(^7C_3\\cdot{}^4C_3=35\\cdot4=140\\).\n\n4 women, 2 men: \\(^7C_4\\cdot{}^4C_2=35\\cdot6=210\\).\n\n5 women, 1 man: \\(^7C_5\\cdot{}^4C_1=21\\cdot4=84\\).\n\n6 women: \\(^7C_6=7\\).\n\nTotal \\(=140+210+84+7=441\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 16,
+   "type": "MCQ",
+   "text": "If the coefficient of \\(y^3\\) in the binomial expansion of \\(\\left(2\\alpha-\\dfrac{y}{2}\\right)^8\\) is -7, then the value of \\(\\alpha\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "6"
+    },
+    {
+     "label": "E",
+     "text": "8"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Binomial Theorem",
+   "subtopic": "Coefficient of a Term",
+   "difficulty": "Moderate",
+   "solution": "The \\(y^3\\) term is \\(^8C_3(2\\alpha)^5\\left(-\\dfrac{y}{2}\\right)^3\\).\n\nIts coefficient is \\(56\\cdot32\\alpha^5\\cdot\\left(-\\dfrac{1}{8}\\right)=-224\\alpha^5\\).\n\n\\(-224\\alpha^5=-7\\) gives \\(\\alpha^5=\\dfrac{1}{32}\\), so \\(\\alpha=\\dfrac{1}{2}\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 17,
+   "type": "MCQ",
+   "text": "Let \\((1+ax)(1-2x)^3=\\sum_{n=0}^{4}a_nx^n\\), where \\(a\\) is a constant. If \\(a_2=0\\), then the value of \\(a\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "9"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "5"
+    },
+    {
+     "label": "E",
+     "text": "2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Binomial Theorem",
+   "subtopic": "Coefficient of a Term",
+   "difficulty": "Easy",
+   "solution": "\\((1-2x)^3=1-6x+12x^2-8x^3\\).\n\nThe coefficient of \\(x^2\\) in the product is \\(12+a(-6)=12-6a\\).\n\n\\(12-6a=0\\) gives \\(a=2\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 18,
+   "type": "MCQ",
+   "text": "The value of \\(\\begin{vmatrix}\\sin30^\\circ & \\cos30^\\circ & \\sin(30^\\circ+75^\\circ)\\\\ \\sin45^\\circ & \\cos45^\\circ & \\sin(45^\\circ+75^\\circ)\\\\ \\sin60^\\circ & \\cos60^\\circ & \\sin(60^\\circ+75^\\circ)\\end{vmatrix}\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "-2"
+    },
+    {
+     "label": "B",
+     "text": "-1"
+    },
+    {
+     "label": "C",
+     "text": "0"
+    },
+    {
+     "label": "D",
+     "text": "1"
+    },
+    {
+     "label": "E",
+     "text": "2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Determinants",
+   "subtopic": "Properties of Determinants",
+   "difficulty": "Easy",
+   "solution": "\\(\\sin(\\theta+75^\\circ)=\\cos75^\\circ\\sin\\theta+\\sin75^\\circ\\cos\\theta\\).\n\nSo the third column equals \\(\\cos75^\\circ\\) times the first column plus \\(\\sin75^\\circ\\) times the second. Applying \\(C_3\\to C_3-\\cos75^\\circ C_1-\\sin75^\\circ C_2\\) makes it a zero column.\n\nThe determinant is 0.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 19,
+   "type": "MCQ",
+   "text": "If \\(A\\) is a non-singular matrix of order \\(n\\) satisfying the matrix equation \\(I+A+A^2+A^3+\\dots+A^{10}=O\\), where \\(I\\) and \\(O\\) are, respectively, unit and null matrices of order \\(n\\), then \\(A^{10}=\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(A^{-1}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(I\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(A\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(I+A\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(O\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Matrices",
+   "subtopic": "Matrix Polynomials and Inverse",
+   "difficulty": "Moderate",
+   "solution": "Let \\(S=I+A+\\dots+A^{10}=O\\). Then \\(AS=A+A^2+\\dots+A^{11}=S-I+A^{11}\\).\n\nSince \\(S=O\\), this gives \\(O=-I+A^{11}\\), so \\(A^{11}=I\\).\n\nThen \\(A\\cdot A^{10}=I\\), so \\(A^{10}=A^{-1}\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 20,
+   "type": "MCQ",
+   "text": "If \\(A\\) is a square matrix of order \\(n\\) such that \\(|adj(adjA)|=|A|^{23}\\), then \\(n\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "6"
+    },
+    {
+     "label": "B",
+     "text": "4"
+    },
+    {
+     "label": "C",
+     "text": "5"
+    },
+    {
+     "label": "D",
+     "text": "3"
+    },
+    {
+     "label": "E",
+     "text": "7"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Determinants",
+   "subtopic": "Adjoint of a Matrix",
+   "difficulty": "Moderate",
+   "solution": "For a matrix of order \\(n\\), \\(|adj\\,A|=|A|^{n-1}\\), so \\(|adj(adj\\,A)|=|A|^{(n-1)^2}\\).\n\n\\((n-1)^2=23\\) has no whole-number solution. The nearest square is \\(25=(6-1)^2\\), which gives \\(n=6\\).\n\n**Answer: (A)**",
+   "answer": "A",
+   "defect": "\\(|adj(adj\\,A)|=|A|^{(n-1)^2}\\), and \\((n-1)^2=23\\) has no whole-number solution; (A) fits the nearest exponent, 25."
+  },
+  {
+   "n": 21,
+   "type": "MCQ",
+   "text": "If \\(\\dfrac{21x-6}{4}-9\\le0\\) and \\(\\dfrac{x-1}{3}+1\\ge0, x\\in\\mathbb{R}\\), then \\(x\\) lies in the interval",
+   "options": [
+    {
+     "label": "A",
+     "text": "[-2,1]"
+    },
+    {
+     "label": "B",
+     "text": "[-2,2]"
+    },
+    {
+     "label": "C",
+     "text": "[-1,2]"
+    },
+    {
+     "label": "D",
+     "text": "[2,4]"
+    },
+    {
+     "label": "E",
+     "text": "[-2,4]"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Linear Inequalities",
+   "subtopic": "Simultaneous Linear Inequalities",
+   "difficulty": "Easy",
+   "solution": "First: \\(21x-6\\le36\\), so \\(x\\le2\\).\n\nSecond: \\(x-1\\ge-3\\), so \\(x\\ge-2\\).\n\nTogether \\(x\\in[-2,2]\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 22,
+   "type": "MCQ",
+   "text": "If \\(|2x-3|<5, x\\in\\mathbb{R}\\), then \\(x\\) lies in the interval",
+   "options": [
+    {
+     "label": "A",
+     "text": "[-1,1]"
+    },
+    {
+     "label": "B",
+     "text": "[-1,4]"
+    },
+    {
+     "label": "C",
+     "text": "(-1,4)"
+    },
+    {
+     "label": "D",
+     "text": "(-2,4)"
+    },
+    {
+     "label": "E",
+     "text": "[-2,4]"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Linear Inequalities",
+   "subtopic": "Inequalities with Modulus",
+   "difficulty": "Easy",
+   "solution": "\\(-5<2x-3<5\\) gives \\(-2<2x<8\\), so \\(-1<x<4\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 23,
+   "type": "MCQ",
+   "text": "The value of \\(\\dfrac{\\sqrt{3}(\\sin40^\\circ+\\sin20^\\circ)}{\\cos40^\\circ+\\cos20^\\circ}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\sqrt{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\sqrt{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "E",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Trigonometric Identities",
+   "subtopic": "Sum to Product Formulas",
+   "difficulty": "Easy",
+   "solution": "\\(\\sin40^\\circ+\\sin20^\\circ=2\\sin30^\\circ\\cos10^\\circ\\) and \\(\\cos40^\\circ+\\cos20^\\circ=2\\cos30^\\circ\\cos10^\\circ\\).\n\nThe ratio is \\(\\tan30^\\circ=\\dfrac{1}{\\sqrt{3}}\\), and \\(\\sqrt{3}\\cdot\\dfrac{1}{\\sqrt{3}}=1\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 24,
+   "type": "MCQ",
+   "text": "If \\(\\sec^2\\theta+\\tan^2\\theta=7, 0<\\theta<\\dfrac{\\pi}{2}\\), then \\(\\tan2\\theta\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\sqrt{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\sqrt{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(-\\sqrt{3}\\)"
+    },
+    {
+     "label": "E",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Trigonometric Identities",
+   "subtopic": "Multiple Angle Formulas",
+   "difficulty": "Easy",
+   "solution": "\\(\\sec^2\\theta=1+\\tan^2\\theta\\), so \\(1+2\\tan^2\\theta=7\\) and \\(\\tan^2\\theta=3\\).\n\nIn \\((0,\\frac{\\pi}{2})\\), \\(\\tan\\theta=\\sqrt{3}\\), so \\(\\theta=\\dfrac{\\pi}{3}\\).\n\n\\(\\tan2\\theta=\\tan\\dfrac{2\\pi}{3}=-\\sqrt{3}\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 25,
+   "type": "MCQ",
+   "text": "The value of \\(\\dfrac{\\tan75^\\circ+\\tan15^\\circ}{\\tan75^\\circ-\\tan15^\\circ}\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{\\sqrt{3}}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\sqrt{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "1"
+    },
+    {
+     "label": "D",
+     "text": "\\(-\\sqrt{3}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{2}{\\sqrt{3}}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Trigonometric Identities",
+   "subtopic": "Values of Standard Angles",
+   "difficulty": "Easy",
+   "solution": "\\(\\tan75^\\circ=2+\\sqrt{3}\\) and \\(\\tan15^\\circ=2-\\sqrt{3}\\).\n\nSum \\(=4\\), difference \\(=2\\sqrt{3}\\).\n\nValue \\(=\\dfrac{4}{2\\sqrt{3}}=\\dfrac{2}{\\sqrt{3}}\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 26,
+   "type": "MCQ",
+   "text": "The value of \\(4\\cos36^\\circ\\cos72^\\circ\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\sqrt{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    },
+    {
+     "label": "E",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Trigonometric Identities",
+   "subtopic": "Values of Standard Angles",
+   "difficulty": "Easy",
+   "solution": "\\(\\cos36^\\circ=\\dfrac{\\sqrt{5}+1}{4}\\) and \\(\\cos72^\\circ=\\sin18^\\circ=\\dfrac{\\sqrt{5}-1}{4}\\).\n\n\\(4\\cos36^\\circ\\cos72^\\circ=4\\cdot\\dfrac{(\\sqrt{5}+1)(\\sqrt{5}-1)}{16}=\\dfrac{4}{4}=1\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 27,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=(8\\sin x+15\\cos x+3)^2-15, x\\in\\mathbb{R}\\). Then the maximum value of \\(f\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "325"
+    },
+    {
+     "label": "B",
+     "text": "365"
+    },
+    {
+     "label": "C",
+     "text": "385"
+    },
+    {
+     "label": "D",
+     "text": "430"
+    },
+    {
+     "label": "E",
+     "text": "455"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Trigonometric Identities",
+   "subtopic": "Maximum and Minimum Values",
+   "difficulty": "Moderate",
+   "solution": "\\(8\\sin x+15\\cos x\\) ranges over \\([-17,17]\\), since \\(\\sqrt{8^2+15^2}=17\\).\n\nSo \\(8\\sin x+15\\cos x+3\\) ranges over \\([-14,20]\\), and its square is at most \\(20^2=400\\).\n\nMaximum of \\(f=400-15=385\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 28,
+   "type": "MCQ",
+   "text": "The value of \\(\\cos^{-1}\\left(\\cos\\dfrac{2\\pi}{3}\\right)+\\sin^{-1}\\left(\\sin\\dfrac{2\\pi}{3}\\right)\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(-\\dfrac{\\pi}{2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(-\\dfrac{2\\pi}{2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\pi}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\pi}{3}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\pi\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Inverse Trigonometric Functions",
+   "subtopic": "Principal Values",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{2\\pi}{3}\\in[0,\\pi]\\), so \\(\\cos^{-1}\\left(\\cos\\dfrac{2\\pi}{3}\\right)=\\dfrac{2\\pi}{3}\\).\n\n\\(\\sin\\dfrac{2\\pi}{3}=\\sin\\dfrac{\\pi}{3}\\) and \\(\\dfrac{\\pi}{3}\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]\\), so \\(\\sin^{-1}\\left(\\sin\\dfrac{2\\pi}{3}\\right)=\\dfrac{\\pi}{3}\\).\n\nSum \\(=\\pi\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 29,
+   "type": "MCQ",
+   "text": "The value of \\(\\tan^2(\\sec^{-1}(3))\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "8"
+    },
+    {
+     "label": "B",
+     "text": "4"
+    },
+    {
+     "label": "C",
+     "text": "6"
+    },
+    {
+     "label": "D",
+     "text": "1"
+    },
+    {
+     "label": "E",
+     "text": "10"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Inverse Trigonometric Functions",
+   "subtopic": "Principal Values",
+   "difficulty": "Easy",
+   "solution": "Let \\(\\theta=\\sec^{-1}3\\), so \\(\\sec\\theta=3\\).\n\n\\(\\tan^2\\theta=\\sec^2\\theta-1=9-1=8\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 30,
+   "type": "MCQ",
+   "text": "The value of \\(\\tan^{-1}\\left(\\dfrac{\\cos x-\\sqrt{3}\\sin x}{\\sqrt{3}\\cos x+\\sin x}\\right)\\), where \\(0<x<\\dfrac{\\pi}{2}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\pi}{6}-x\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\pi}{4}-x\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\pi}{3}-x\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\pi}{2}-x\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\pi-x\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Inverse Trigonometric Functions",
+   "subtopic": "Simplifying Inverse Trigonometric Expressions",
+   "difficulty": "Moderate",
+   "solution": "Divide numerator and denominator by \\(\\sqrt{3}\\cos x\\):\n\n\\(\\dfrac{\\frac{1}{\\sqrt{3}}-\\tan x}{1+\\frac{1}{\\sqrt{3}}\\tan x}=\\tan\\left(\\dfrac{\\pi}{6}-x\\right)\\).\n\nFor \\(0<x<\\dfrac{\\pi}{2}\\), \\(\\dfrac{\\pi}{6}-x\\) lies in \\(\\left(-\\dfrac{\\pi}{3},\\dfrac{\\pi}{6}\\right)\\), inside \\(\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)\\). So the value is \\(\\dfrac{\\pi}{6}-x\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 31,
+   "type": "MCQ",
+   "text": "The \\(x\\)-intercept and \\(y\\)-intercept of a line are three times and four times of the \\(x\\)-intercept and \\(y\\)-intercept of the line \\(3x+2y=6\\), respectively. Then the equation of the line is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2x-y=12\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(2x+y=12\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(2x-y=-12\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(x+2y=12\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(2x+2y=12\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Intercept Form",
+   "difficulty": "Easy",
+   "solution": "\\(3x+2y=6\\) is \\(\\dfrac{x}{2}+\\dfrac{y}{3}=1\\): intercepts 2 and 3.\n\nThe new intercepts are \\(6\\) and \\(12\\): \\(\\dfrac{x}{6}+\\dfrac{y}{12}=1\\), that is \\(2x+y=12\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 32,
+   "type": "MCQ",
+   "text": "If the foot of the perpendicular drawn from the origin to the line \\(y=mx+c\\) is (1,1) then the value of \\(m\\) and \\(c\\) are, respectively,",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 and 2"
+    },
+    {
+     "label": "B",
+     "text": "1 and -2"
+    },
+    {
+     "label": "C",
+     "text": "-1 and 2"
+    },
+    {
+     "label": "D",
+     "text": "2 and 2"
+    },
+    {
+     "label": "E",
+     "text": "-1 and -2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Foot of the Perpendicular",
+   "difficulty": "Easy",
+   "solution": "The segment from \\((0,0)\\) to \\((1,1)\\) has slope 1, and the line is perpendicular to it, so \\(m=-1\\).\n\nThe line passes through \\((1,1)\\): \\(1=-1+c\\), so \\(c=2\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 33,
+   "type": "MCQ",
+   "text": "The perpendicular distance between the lines \\(3x+4y-6=0\\) and \\(6x+8y+18=0\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "15"
+    },
+    {
+     "label": "B",
+     "text": "12"
+    },
+    {
+     "label": "C",
+     "text": "9"
+    },
+    {
+     "label": "D",
+     "text": "3"
+    },
+    {
+     "label": "E",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Distance Between Parallel Lines",
+   "difficulty": "Easy",
+   "solution": "The second line is \\(3x+4y+9=0\\).\n\nDistance \\(=\\dfrac{|-6-9|}{\\sqrt{3^2+4^2}}=\\dfrac{15}{5}=3\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 34,
+   "type": "MCQ",
+   "text": "If the circle \\(x^2+y^2-6x-12y-55=0\\) intercepts the \\(x\\)-axis at two points \\(A\\) and \\(B\\), then \\(|AB|\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "6"
+    },
+    {
+     "label": "B",
+     "text": "8"
+    },
+    {
+     "label": "C",
+     "text": "10"
+    },
+    {
+     "label": "D",
+     "text": "12"
+    },
+    {
+     "label": "E",
+     "text": "16"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Intercepts of a Circle",
+   "difficulty": "Easy",
+   "solution": "Put \\(y=0\\): \\(x^2-6x-55=0\\), that is \\((x-11)(x+5)=0\\).\n\n\\(A=(11,0)\\), \\(B=(-5,0)\\), so \\(|AB|=16\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 35,
+   "type": "MCQ",
+   "text": "If the focus and vertex of a parabola are at a distance of 3 units and 6 units, respectively, from the origin on the positive \\(x\\)-axis, then the equation of the parabola is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(y^2=-12(x-6)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(y^2=-9(x-6)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(y^2=-16(x-6)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(y=16(x-6)^2\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(y^2=14(x-6)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Equation of a Parabola",
+   "difficulty": "Moderate",
+   "solution": "Vertex \\((6,0)\\), focus \\((3,0)\\): the focus is 3 units to the left of the vertex, so the parabola opens to the left with \\(a=3\\).\n\nEquation: \\(y^2=-4a(x-6)=-12(x-6)\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 36,
+   "type": "MCQ",
+   "text": "If the foci and vertices of an ellipse are respectively \\((\\pm2,0)\\) and \\((\\pm3,0)\\) then its eccentricity is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{2}{3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\sqrt{5}}{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\sqrt{2}}{3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{1}{\\sqrt{2}}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Eccentricity of an Ellipse",
+   "difficulty": "Easy",
+   "solution": "\\(ae=2\\) and \\(a=3\\), so \\(e=\\dfrac{2}{3}\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 37,
+   "type": "MCQ",
+   "text": "The equation of a hyperbola is \\(9x^2-16y^2=144\\). If \\(A\\) and \\(S\\) are, respectively, the focus and the vertex of one section of the hyperbola, then the length of \\(AS\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{5}{2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{3}{2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    },
+    {
+     "label": "E",
+     "text": "1"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Focus and Vertex of a Hyperbola",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{x^2}{16}-\\dfrac{y^2}{9}=1\\): \\(a=4\\), \\(b=3\\), \\(c=\\sqrt{16+9}=5\\).\n\nOn one branch the vertex is \\((4,0)\\) and the focus is \\((5,0)\\), so \\(AS=5-4=1\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 38,
+   "type": "MCQ",
+   "text": "If the angle between the vectors \\(\\vec{a}=x\\hat{i}+3\\hat{j}+\\hat{k}\\) and \\(\\vec{b}=x\\hat{i}-x\\hat{j}+2\\hat{k}\\) is acute, then \\(x\\) lies is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((-\\infty,-1)\\cup(1,\\infty)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((-\\infty,-1)\\cup(2,\\infty)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((-\\infty,1)\\cup(2,\\infty)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((-\\infty,0)\\cup(1,\\infty)\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\((-\\infty,0)\\cup(2,\\infty)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Vector Algebra",
+   "subtopic": "Angle Between Vectors",
+   "difficulty": "Easy",
+   "solution": "The angle is acute when \\(\\vec{a}\\cdot\\vec{b}>0\\).\n\n\\(\\vec{a}\\cdot\\vec{b}=x^2-3x+2=(x-1)(x-2)>0\\), so \\(x<1\\) or \\(x>2\\).\n\n(The vectors are never parallel, since that would need \\(\\vec{b}=2\\vec{a}\\), i.e. \\(x=2x\\) and \\(-x=6\\) together.)\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 39,
+   "type": "MCQ",
+   "text": "Let \\(\\vec{OP}=2\\hat{i}-2\\hat{j}-2\\hat{k}\\) and \\(\\vec{OQ}=2\\hat{i}+\\hat{j}+2\\hat{k}\\). If the point \\(R\\) lies on \\(\\vec{PQ}\\) and \\(\\vec{OR}\\) bisects the angle \\(\\angle POQ\\), then \\(2\\vec{OR}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(4\\hat{i}-\\hat{j}+\\hat{k}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(4\\hat{i}-\\hat{j}-\\hat{k}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(4\\hat{i}+\\hat{j}+\\hat{k}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(4\\hat{i}+\\hat{j}-\\hat{k}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(-4\\hat{i}+\\hat{j}+\\hat{k}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Vector Algebra",
+   "subtopic": "Angle Bisector and Section Formula",
+   "difficulty": "Moderate",
+   "solution": "The bisector of \\(\\angle POQ\\) meets \\(PQ\\) at \\(R\\) with \\(PR:RQ=OP:OQ\\).\n\nAs printed, \\(OP=\\sqrt{4+4+4}=2\\sqrt{3}\\) and \\(OQ=\\sqrt{4+1+4}=3\\). Then \\(\\vec{OR}=\\dfrac{3\\vec{OP}+2\\sqrt{3}\\,\\vec{OQ}}{3+2\\sqrt{3}}\\), which matches no option.\n\nThe options fit \\(\\vec{OP}=2\\hat{i}-2\\hat{j}-\\hat{k}\\), with \\(OP=3=OQ\\). Then \\(R\\) is the midpoint of \\(PQ\\): \\(2\\vec{OR}=\\vec{OP}+\\vec{OQ}=4\\hat{i}-\\hat{j}+\\hat{k}\\).\n\n**Answer: (A)**",
+   "answer": "A",
+   "defect": "As printed \\(|\\vec{OP}|=2\\sqrt{3}\\neq|\\vec{OQ}|=3\\) and no option is correct; (A) is the answer when \\(\\vec{OP}=2\\hat{i}-2\\hat{j}-\\hat{k}\\), which the options assume. CEE Kerala's key is (A)."
+  },
+  {
+   "n": 40,
+   "type": "MCQ",
+   "text": "If \\(\\vec{a}\\times(\\hat{i}-\\hat{j}+\\hat{k})=(\\hat{i}-\\hat{j}+\\hat{k})\\times\\vec{b}\\) and \\(|\\vec{a}+\\vec{b}|=3\\sqrt{3}\\), then the possible values of \\((\\vec{a}+\\vec{b})\\cdot(3\\hat{i}+2\\hat{j}+\\hat{k})\\) are",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\pm1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\pm2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\pm4\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\pm6\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\pm8\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Vector Algebra",
+   "subtopic": "Cross Product",
+   "difficulty": "Moderate",
+   "solution": "Let \\(\\vec{v}=\\hat{i}-\\hat{j}+\\hat{k}\\). Then \\(\\vec{a}\\times\\vec{v}=\\vec{v}\\times\\vec{b}=-\\vec{b}\\times\\vec{v}\\), so \\((\\vec{a}+\\vec{b})\\times\\vec{v}=\\vec{0}\\).\n\nHence \\(\\vec{a}+\\vec{b}=\\lambda\\vec{v}\\), and \\(|\\lambda|\\sqrt{3}=3\\sqrt{3}\\) gives \\(\\lambda=\\pm3\\).\n\n\\((\\vec{a}+\\vec{b})\\cdot(3\\hat{i}+2\\hat{j}+\\hat{k})=\\lambda(3-2+1)=2\\lambda=\\pm6\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 41,
+   "type": "MCQ",
+   "text": "Let the three vectors \\(\\vec{a}, \\vec{b}\\), and \\(\\vec{c}\\) be pairwise non-collinear vectors. If \\(\\vec{a}+2\\vec{b}\\) is collinear with \\(\\vec{c}\\) and if \\(\\vec{b}+2\\vec{c}\\) is collinear with \\(\\vec{a}\\), then \\(\\vec{a}+2\\vec{b}+5\\vec{c}\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\vec{0}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\vec{a}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\vec{b}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\vec{c}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(2\\vec{a}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Vector Algebra",
+   "subtopic": "Collinear Vectors",
+   "difficulty": "Moderate",
+   "solution": "Write \\(\\vec{a}+2\\vec{b}=\\lambda\\vec{c}\\) and \\(\\vec{b}+2\\vec{c}=\\mu\\vec{a}\\).\n\nFrom the first, \\(\\vec{a}=\\lambda\\vec{c}-2\\vec{b}\\). Substituting in the second: \\(\\vec{b}+2\\vec{c}=\\mu\\lambda\\vec{c}-2\\mu\\vec{b}\\), so \\((1+2\\mu)\\vec{b}+(2-\\lambda\\mu)\\vec{c}=\\vec{0}\\).\n\nAs \\(\\vec{b},\\vec{c}\\) are not collinear, \\(\\mu=-\\dfrac{1}{2}\\) and \\(\\lambda\\mu=2\\), so \\(\\lambda=-4\\).\n\nThen \\(\\vec{a}+2\\vec{b}+4\\vec{c}=\\vec{0}\\), and \\(\\vec{a}+2\\vec{b}+5\\vec{c}=\\vec{c}\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 42,
+   "type": "MCQ",
+   "text": "The angle between the lines \\(\\vec{r}=(3+\\alpha)\\hat{i}+2(1+\\alpha)\\hat{j}+2(-2+\\alpha)\\hat{k}\\) and \\(\\vec{r}=(5+3\\beta)\\hat{i}+2(1+\\beta)\\hat{j}+6\\beta\\hat{k}\\), where \\(\\alpha\\) and \\(\\beta\\) are parameters, is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\cos^{-1}\\left(\\dfrac{17}{21}\\right)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\cos^{-1}\\left(\\dfrac{19}{12}\\right)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\cos^{-1}\\left(\\dfrac{9}{21}\\right)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(2\\cos^{-1}\\left(\\dfrac{19}{21}\\right)\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\cos^{-1}\\left(\\dfrac{19}{21}\\right)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Angle Between Two Lines",
+   "difficulty": "Easy",
+   "solution": "Direction vectors: \\((1,2,2)\\) and \\((3,2,6)\\), with lengths 3 and 7.\n\n\\(\\cos\\theta=\\dfrac{3+4+12}{3\\cdot7}=\\dfrac{19}{21}\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 43,
+   "type": "MCQ",
+   "text": "The equation of line which is parallel to \\(\\dfrac{2-x}{-3}=\\dfrac{y-2}{2}=\\dfrac{z-4}{1}\\) and passing through the point (1,1,1), is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{x-1}{3}=\\dfrac{y-1}{2}=\\dfrac{z+1}{1}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{x-1}{3}=\\dfrac{y-1}{2}=\\dfrac{z-1}{1}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{x-1}{3}=\\dfrac{y-1}{-2}=\\dfrac{z-1}{1}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{x-1}{-3}=\\dfrac{y-1}{2}=\\dfrac{z-1}{1}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{x-1}{3}=\\dfrac{y-1}{2}=\\dfrac{z+1}{-1}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Equation of a Line",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{2-x}{-3}=\\dfrac{x-2}{3}\\), so the given line has direction ratios \\(3, 2, 1\\).\n\nThrough \\((1,1,1)\\): \\(\\dfrac{x-1}{3}=\\dfrac{y-1}{2}=\\dfrac{z-1}{1}\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 44,
+   "type": "MCQ",
+   "text": "The shortest distance between the lines \\(\\vec{r}=\\hat{i}+\\hat{j}+3\\hat{k}+\\lambda(2\\hat{i}+2\\hat{j}+\\hat{k})\\) and \\(\\vec{r}=(2\\mu+1)\\hat{i}+(2\\mu-1)\\hat{j}+(\\mu+1)\\hat{k}\\), where \\(\\lambda\\) and \\(\\mu\\) are parameters, is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "6"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "4"
+    },
+    {
+     "label": "E",
+     "text": "2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Distance Between Parallel Lines",
+   "difficulty": "Moderate",
+   "solution": "The second line is \\(\\hat{i}-\\hat{j}+\\hat{k}+\\mu(2\\hat{i}+2\\hat{j}+\\hat{k})\\), so the lines are parallel with \\(\\vec{d}=(2,2,1)\\), \\(|\\vec{d}|=3\\).\n\nJoining vector of the given points: \\((1,1,3)-(1,-1,1)=(0,2,2)\\).\n\n\\((0,2,2)\\times(2,2,1)=(2-4,\\;4-0,\\;0-4)=(-2,4,-4)\\), of length 6.\n\nDistance \\(=\\dfrac{6}{3}=2\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 45,
+   "type": "MCQ",
+   "text": "The vector form of the straight line \\(\\dfrac{x-2}{1}=\\dfrac{y-1}{-1}=\\dfrac{z-1}{-2}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\vec{r}=(2+\\mu)\\hat{i}+(1-\\mu)\\hat{j}+(1+2\\mu)\\hat{k}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\vec{r}=(2+\\mu)\\hat{i}+(1+\\mu)\\hat{j}+(1-2\\mu)\\hat{k}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\vec{r}=(2+\\mu)\\hat{i}+(1-2\\mu)\\hat{j}+(1-2\\mu)\\hat{k}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\vec{r}=(2+3\\mu)\\hat{i}+(1-\\mu)\\hat{j}+(1-2\\mu)\\hat{k}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\vec{r}=(2+\\mu)\\hat{i}+(1-\\mu)\\hat{j}+(1-2\\mu)\\hat{k}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Vector and Cartesian Form of a Line",
+   "difficulty": "Easy",
+   "solution": "Setting each ratio equal to \\(\\mu\\): \\(x=2+\\mu\\), \\(y=1-\\mu\\), \\(z=1-2\\mu\\).\n\nSo \\(\\vec{r}=(2+\\mu)\\hat{i}+(1-\\mu)\\hat{j}+(1-2\\mu)\\hat{k}\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 46,
+   "type": "MCQ",
+   "text": "The combined mean age of a group of boys and girls in a school is 12. If the mean of the boys in that group is 14 and the mean of the girls is 9, then the percentage of boys in that group is",
+   "options": [
+    {
+     "label": "A",
+     "text": "24%"
+    },
+    {
+     "label": "B",
+     "text": "36%"
+    },
+    {
+     "label": "C",
+     "text": "40%"
+    },
+    {
+     "label": "D",
+     "text": "60%"
+    },
+    {
+     "label": "E",
+     "text": "85%"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Statistics",
+   "subtopic": "Combined Mean",
+   "difficulty": "Easy",
+   "solution": "Let \\(p\\) be the fraction of boys. Then \\(14p+9(1-p)=12\\), so \\(5p=3\\) and \\(p=0.6\\).\n\nBoys make up 60%.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 47,
+   "type": "MCQ",
+   "text": "If the mean and standard deviation of 10 observations are 24 and 4 respectively, then the sum of the squares of all observations is",
+   "options": [
+    {
+     "label": "A",
+     "text": "5920"
+    },
+    {
+     "label": "B",
+     "text": "5820"
+    },
+    {
+     "label": "C",
+     "text": "5720"
+    },
+    {
+     "label": "D",
+     "text": "5640"
+    },
+    {
+     "label": "E",
+     "text": "5660"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Statistics",
+   "subtopic": "Variance and Standard Deviation",
+   "difficulty": "Easy",
+   "solution": "\\(\\sigma^2=\\dfrac{\\sum x^2}{n}-\\bar{x}^2\\), so \\(\\sum x^2=n(\\sigma^2+\\bar{x}^2)=10(16+576)=5920\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 48,
+   "type": "MCQ",
+   "text": "If \\(P(A/B)=\\dfrac{1}{2}, P(B/A)=\\dfrac{1}{3}\\) and \\(P(A\\cap B)=\\dfrac{1}{6}\\) then \\(P(A\\cup B)\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{2}{9}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{1}{6}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{2}{3}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "subtopic": "Conditional Probability",
+   "difficulty": "Easy",
+   "solution": "\\(P(B)=\\dfrac{P(A\\cap B)}{P(A/B)}=\\dfrac{1/6}{1/2}=\\dfrac{1}{3}\\) and \\(P(A)=\\dfrac{P(A\\cap B)}{P(B/A)}=\\dfrac{1/6}{1/3}=\\dfrac{1}{2}\\).\n\n\\(P(A\\cup B)=\\dfrac{1}{2}+\\dfrac{1}{3}-\\dfrac{1}{6}=\\dfrac{2}{3}\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 49,
+   "type": "MCQ",
+   "text": "A box contains 5 white balls, one red ball and 4 black balls. If three balls are drawn at random, then the probability of getting no red ball is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{10}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{3}{10}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{7}{10}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{9}{10}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{3}{5}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "subtopic": "Classical Probability",
+   "difficulty": "Easy",
+   "solution": "There are 10 balls, 9 of them not red.\n\n\\(P=\\dfrac{^9C_3}{^{10}C_3}=\\dfrac{84}{120}=\\dfrac{7}{10}\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 50,
+   "type": "MCQ",
+   "text": "The domain of the function \\(f(x)=\\sqrt{\\dfrac{x+1}{2-x}}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "[1,2)"
+    },
+    {
+     "label": "B",
+     "text": "[-1,2]"
+    },
+    {
+     "label": "C",
+     "text": "[-1,2)"
+    },
+    {
+     "label": "D",
+     "text": "[-1,3)"
+    },
+    {
+     "label": "E",
+     "text": "(-1,3)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Domain of a Function",
+   "difficulty": "Easy",
+   "solution": "Need \\(\\dfrac{x+1}{2-x}\\ge0\\) with \\(x\\neq2\\).\n\nThe numerator and denominator have the same sign (or the numerator is 0) for \\(-1\\le x<2\\).\n\nDomain \\(=[-1,2)\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 51,
+   "type": "MCQ",
+   "text": "The value of \\(\\lim\\limits_{x\\to2^+}\\dfrac{[x]-2}{x-2}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "-2"
+    },
+    {
+     "label": "B",
+     "text": "4"
+    },
+    {
+     "label": "C",
+     "text": "2"
+    },
+    {
+     "label": "D",
+     "text": "1"
+    },
+    {
+     "label": "E",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Limits of Greatest Integer Function",
+   "difficulty": "Easy",
+   "solution": "For \\(2<x<3\\), \\([x]=2\\), so the numerator is 0 while the denominator is positive.\n\nThe expression is 0 near \\(2^+\\), so the limit is 0.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 52,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=\\begin{cases}ax+3, & x<1\\\\ \\dfrac{4x}{a}, & x\\ge1\\end{cases}\\). If \\(\\lim\\limits_{x\\to1}f(x)\\) exists, then the possible values of \\(a\\) are",
+   "options": [
+    {
+     "label": "A",
+     "text": "-1,-4"
+    },
+    {
+     "label": "B",
+     "text": "1,-4"
+    },
+    {
+     "label": "C",
+     "text": "4,-4"
+    },
+    {
+     "label": "D",
+     "text": "4,-1"
+    },
+    {
+     "label": "E",
+     "text": "1,4"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Existence of Limit",
+   "difficulty": "Easy",
+   "solution": "Left limit at 1: \\(a+3\\). Right limit: \\(\\dfrac{4}{a}\\).\n\n\\(a+3=\\dfrac{4}{a}\\) gives \\(a^2+3a-4=0\\), \\((a+4)(a-1)=0\\), so \\(a=1\\) or \\(a=-4\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 53,
+   "type": "MCQ",
+   "text": "The value of \\(\\lim\\limits_{x\\to0}\\dfrac{\\sqrt{1+3x}-\\sqrt{1-3x}}{x}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0"
+    },
+    {
+     "label": "B",
+     "text": "1"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "E",
+     "text": "3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Rationalisation",
+   "difficulty": "Easy",
+   "solution": "Multiply by the conjugate:\n\n\\(\\dfrac{(1+3x)-(1-3x)}{x(\\sqrt{1+3x}+\\sqrt{1-3x})}=\\dfrac{6}{\\sqrt{1+3x}+\\sqrt{1-3x}}\\to\\dfrac{6}{2}=3\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 54,
+   "type": "MCQ",
+   "text": "The range of the function \\(f(x)=\\left(\\dfrac{1}{3}\\right)^{3+\\sin x}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\left[-\\dfrac{1}{9},\\dfrac{1}{81}\\right]\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\left[-\\dfrac{1}{9},\\dfrac{1}{3}\\right]\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\left[\\dfrac{1}{9},\\dfrac{1}{3}\\right]\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\left[\\dfrac{1}{81},\\dfrac{1}{9}\\right]\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\left[\\dfrac{1}{81},\\dfrac{1}{3}\\right]\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Range of a Function",
+   "difficulty": "Easy",
+   "solution": "\\(3+\\sin x\\) takes every value in \\([2,4]\\).\n\n\\(\\left(\\frac{1}{3}\\right)^t\\) is decreasing, so it runs from \\(\\left(\\frac{1}{3}\\right)^4=\\dfrac{1}{81}\\) to \\(\\left(\\frac{1}{3}\\right)^2=\\dfrac{1}{9}\\).\n\nRange \\(=\\left[\\dfrac{1}{81},\\dfrac{1}{9}\\right]\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 55,
+   "type": "MCQ",
+   "text": "If \\(f(x)=\\dfrac{1}{2x-4}\\), then the point(s) of discontinuity of \\(f(f(x))\\) is/are",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2,\\dfrac{9}{4}\\)"
+    },
+    {
+     "label": "B",
+     "text": "3,4"
+    },
+    {
+     "label": "C",
+     "text": "1,3"
+    },
+    {
+     "label": "D",
+     "text": "4"
+    },
+    {
+     "label": "E",
+     "text": "3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Continuity of Composite Functions",
+   "difficulty": "Moderate",
+   "solution": "\\(f\\) is undefined at \\(x=2\\), so \\(f(f(x))\\) is undefined there.\n\nFor \\(x\\neq2\\): \\(f(f(x))=\\dfrac{1}{\\frac{2}{2x-4}-4}=\\dfrac{1}{\\frac{1}{x-2}-4}=\\dfrac{x-2}{9-4x}\\), undefined at \\(x=\\dfrac{9}{4}\\).\n\nThe points of discontinuity are \\(2\\) and \\(\\dfrac{9}{4}\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 56,
+   "type": "MCQ",
+   "text": "If \\(f'(5)=\\dfrac{3}{5}\\), then the value of \\(\\lim\\limits_{h\\to0}\\dfrac{f(5+10h)-f(5)}{h}\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "5"
+    },
+    {
+     "label": "E",
+     "text": "6"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Derivative from First Principles",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{f(5+10h)-f(5)}{h}=10\\cdot\\dfrac{f(5+10h)-f(5)}{10h}\\to10f'(5)=10\\cdot\\dfrac{3}{5}=6\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 57,
+   "type": "MCQ",
+   "text": "If \\(f(x)=\\dfrac{|x|}{x^2}\\), then \\(f'(2)\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{1}{4}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(-\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(-\\dfrac{1}{4}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(-\\dfrac{1}{6}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Derivative of Modulus Functions",
+   "difficulty": "Easy",
+   "solution": "For \\(x>0\\), \\(|x|=x\\), so \\(f(x)=\\dfrac{1}{x}\\) and \\(f'(x)=-\\dfrac{1}{x^2}\\).\n\n\\(f'(2)=-\\dfrac{1}{4}\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 58,
+   "type": "MCQ",
+   "text": "If \\(f(x)=\\tan^{-1}\\left(\\dfrac{3\\cos x-5\\sin x}{5\\cos x+3\\sin x}\\right)\\), then the value \\(f'(1)\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{1}{2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{4}\\)"
+    },
+    {
+     "label": "D",
+     "text": "-1"
+    },
+    {
+     "label": "E",
+     "text": "\\(-\\dfrac{1}{4}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Derivatives of Inverse Trigonometric Functions",
+   "difficulty": "Moderate",
+   "solution": "Divide numerator and denominator by \\(5\\cos x\\): \\(\\dfrac{\\frac{3}{5}-\\tan x}{1+\\frac{3}{5}\\tan x}=\\tan(\\alpha-x)\\), where \\(\\tan\\alpha=\\dfrac{3}{5}\\).\n\nSo \\(f(x)=\\alpha-x\\) near \\(x=1\\), and \\(f'(x)=-1\\).\n\n\\(f'(1)=-1\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 59,
+   "type": "MCQ",
+   "text": "If \\(f(x)=(2x+3)e^{5x}\\), then \\(f''(1)-10f'(1)\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(250e^5\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(125e^5\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(25e^5\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(-25e^5\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(-125e^5\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Higher Order Derivatives",
+   "difficulty": "Moderate",
+   "solution": "\\(f'(x)=2e^{5x}+5(2x+3)e^{5x}=(10x+17)e^{5x}\\).\n\n\\(f''(x)=10e^{5x}+5(10x+17)e^{5x}=(50x+95)e^{5x}\\).\n\n\\(f''(x)-10f'(x)=(50x+95-100x-170)e^{5x}=-(50x+75)e^{5x}\\).\n\nAt \\(x=1\\): \\(-125e^5\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 60,
+   "type": "MCQ",
+   "text": "The function \\(f(x)=2x^3-15x^2+36x-24\\) is strictly decreasing in the interval is",
+   "options": [
+    {
+     "label": "A",
+     "text": "(2,3)"
+    },
+    {
+     "label": "B",
+     "text": "(1,3)"
+    },
+    {
+     "label": "C",
+     "text": "(2,4)"
+    },
+    {
+     "label": "D",
+     "text": "(1,4)"
+    },
+    {
+     "label": "E",
+     "text": "(2,5)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Increasing and Decreasing Functions",
+   "difficulty": "Easy",
+   "solution": "\\(f'(x)=6x^2-30x+36=6(x-2)(x-3)\\).\n\n\\(f'(x)<0\\) for \\(2<x<3\\), so \\(f\\) is strictly decreasing on \\((2,3)\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 61,
+   "type": "MCQ",
+   "text": "The distance \\(s\\) in meters travelled by a particle in \\(t\\) seconds is given by \\(s=e^t(4\\cos3t+5\\sin3t)\\). Then the velocity of the particle at time \\(t\\) is given by",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(e^t(19\\cos3t-7\\sin3t)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(e^t(12\\cos3t-7\\sin3t)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(e^t(16\\cos3t+9\\sin3t)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(e^t(14\\cos3t-9\\sin3t)\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(e^t(19\\cos3t+7\\sin3t)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Rate of Change",
+   "difficulty": "Easy",
+   "solution": "\\(v=\\dfrac{ds}{dt}=e^t(4\\cos3t+5\\sin3t)+e^t(-12\\sin3t+15\\cos3t)\\).\n\n\\(v=e^t(19\\cos3t-7\\sin3t)\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 62,
+   "type": "MCQ",
+   "text": "If \\(f(x)=2x^3-3x^2-\\lambda x+1, x\\in[0,3]\\) attains a local minimum at \\(x=2\\), then the value \\(\\lambda\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "-12"
+    },
+    {
+     "label": "B",
+     "text": "-36"
+    },
+    {
+     "label": "C",
+     "text": "12"
+    },
+    {
+     "label": "D",
+     "text": "36"
+    },
+    {
+     "label": "E",
+     "text": "-6"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Maxima and Minima",
+   "difficulty": "Easy",
+   "solution": "\\(f'(x)=6x^2-6x-\\lambda\\). At a local minimum \\(f'(2)=0\\): \\(24-12-\\lambda=0\\), so \\(\\lambda=12\\).\n\nCheck: \\(f''(2)=12(2)-6=18>0\\), a minimum.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 63,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=x^2-10x+16, x\\in\\mathbb{R}\\). If \\(f'(c)\\) is equal to slope of the straight line joining the points (2,0) and (8,0), then the value of \\(c\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "4"
+    },
+    {
+     "label": "D",
+     "text": "5"
+    },
+    {
+     "label": "E",
+     "text": "6"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Mean Value Theorems",
+   "difficulty": "Easy",
+   "solution": "The line through \\((2,0)\\) and \\((8,0)\\) has slope 0.\n\n\\(f'(c)=2c-10=0\\) gives \\(c=5\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 64,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int\\dfrac{\\tan x+\\cot x}{1+\\tan^2x}\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\log|\\sin x|+C\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(2\\log|\\sin x|+C\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\log|\\cos x|+C\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\log|\\tan x|+C\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(2\\log|\\tan x|+C\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Indefinite Integration",
+   "subtopic": "Integration of Trigonometric Functions",
+   "difficulty": "Easy",
+   "solution": "\\(\\tan x+\\cot x=\\dfrac{1}{\\sin x\\cos x}\\) and \\(1+\\tan^2x=\\sec^2x\\).\n\nThe integrand is \\(\\dfrac{\\cos^2x}{\\sin x\\cos x}=\\cot x\\).\n\n\\(\\displaystyle\\int\\cot x\\,dx=\\log|\\sin x|+C\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 65,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int e^{-x}(1+(1-x)\\log x)\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((x\\log x)e^x+C\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((x^2\\log x)e^{-x}+C\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((x^2\\log x)e^{-2x}+C\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((x\\log x)e^{-x}+C\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\((x\\log x)e^{-2x}+C\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Indefinite Integration",
+   "subtopic": "Integration by Parts",
+   "difficulty": "Moderate",
+   "solution": "Differentiate the candidate \\(x\\log x\\,e^{-x}\\):\n\n\\(\\dfrac{d}{dx}\\left(x\\log x\\,e^{-x}\\right)=(\\log x+1)e^{-x}-x\\log x\\,e^{-x}=e^{-x}\\left(1+(1-x)\\log x\\right)\\).\n\nThis is the integrand, so the integral is \\((x\\log x)e^{-x}+C\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 66,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int\\dfrac{2+3x}{2\\sqrt{1+c}}\\,dx\\) equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2x\\sqrt{1+x}+C\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x\\sqrt{1-x}+C\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^2\\sqrt{1+x}+C\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((x-1)\\sqrt{1+x}+C\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(x\\sqrt{1+x}+C\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Indefinite Integration",
+   "subtopic": "Recognising a Derivative",
+   "difficulty": "Moderate",
+   "solution": "Read the denominator as \\(2\\sqrt{1+x}\\), as the options require.\n\n\\(\\dfrac{d}{dx}\\left(x\\sqrt{1+x}\\right)=\\sqrt{1+x}+\\dfrac{x}{2\\sqrt{1+x}}=\\dfrac{2(1+x)+x}{2\\sqrt{1+x}}=\\dfrac{2+3x}{2\\sqrt{1+x}}\\).\n\nSo the integral is \\(x\\sqrt{1+x}+C\\).\n\n**Answer: (E)**",
+   "answer": "E",
+   "defect": "The denominator is printed as \\(2\\sqrt{1+c}\\); it should read \\(2\\sqrt{1+x}\\), which the options assume."
+  },
+  {
+   "n": 67,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int\\dfrac{x\\cos x-\\sin x}{x^2}\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\cos x}{x}+C\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\sin2x}{x}+C\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\sin x}{x^2}+C\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\sin x}{x}+C\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{\\cos2x}{x}+C\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Indefinite Integration",
+   "subtopic": "Recognising a Derivative",
+   "difficulty": "Easy",
+   "solution": "By the quotient rule, \\(\\dfrac{d}{dx}\\left(\\dfrac{\\sin x}{x}\\right)=\\dfrac{x\\cos x-\\sin x}{x^2}\\).\n\nSo the integral is \\(\\dfrac{\\sin x}{x}+C\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 68,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int x(1+2\\log x)\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x\\log x+C\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x^2\\log x+C\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^3\\log x+C\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(2x\\log x+C\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(3x\\log x+C\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Indefinite Integration",
+   "subtopic": "Recognising a Derivative",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{d}{dx}\\left(x^2\\log x\\right)=2x\\log x+x=x(1+2\\log x)\\).\n\nSo the integral is \\(x^2\\log x+C\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 69,
+   "type": "MCQ",
+   "text": "The value of \\(\\displaystyle\\int_{-2}^{1}\\dfrac{|x|}{x}\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "-1"
+    },
+    {
+     "label": "B",
+     "text": "-2"
+    },
+    {
+     "label": "C",
+     "text": "1"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    },
+    {
+     "label": "E",
+     "text": "3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Integrals of Modulus Functions",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{|x|}{x}=-1\\) for \\(x<0\\) and \\(1\\) for \\(x>0\\).\n\n\\(\\displaystyle\\int_{-2}^{0}(-1)\\,dx+\\int_{0}^{1}1\\,dx=-2+1=-1\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 70,
+   "type": "MCQ",
+   "text": "The value of \\(\\displaystyle\\int_{0}^{\\pi}\\dfrac{\\sin x}{1+\\sin x}\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\pi+2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(2\\pi-2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(2\\pi-1\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\pi-2\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\pi+1\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Evaluation of Definite Integrals",
+   "difficulty": "Moderate",
+   "solution": "\\(\\dfrac{\\sin x}{1+\\sin x}=1-\\dfrac{1}{1+\\sin x}\\).\n\nBy symmetry about \\(\\frac{\\pi}{2}\\), \\(\\displaystyle\\int_0^{\\pi}\\dfrac{dx}{1+\\sin x}=2\\int_0^{\\pi/2}\\dfrac{dx}{1+\\sin x}=2\\int_0^{\\pi/2}\\dfrac{dx}{1+\\cos x}\\).\n\n\\(\\dfrac{1}{1+\\cos x}=\\dfrac{1}{2}\\sec^2\\dfrac{x}{2}\\), whose integral is \\(\\tan\\dfrac{x}{2}\\); from 0 to \\(\\frac{\\pi}{2}\\) this gives 1. So that integral is 2.\n\nValue \\(=\\pi-2\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 71,
+   "type": "MCQ",
+   "text": "The value of \\(\\displaystyle\\int_{0}^{3}x^2[x]\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "18"
+    },
+    {
+     "label": "B",
+     "text": "15"
+    },
+    {
+     "label": "C",
+     "text": "12"
+    },
+    {
+     "label": "D",
+     "text": "10"
+    },
+    {
+     "label": "E",
+     "text": "8"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Integrals of Greatest Integer Function",
+   "difficulty": "Moderate",
+   "solution": "\\([x]=0\\) on \\([0,1)\\), \\(1\\) on \\([1,2)\\), \\(2\\) on \\([2,3)\\).\n\n\\(\\displaystyle\\int_1^2x^2\\,dx+2\\int_2^3x^2\\,dx=\\dfrac{8-1}{3}+2\\cdot\\dfrac{27-8}{3}=\\dfrac{7}{3}+\\dfrac{38}{3}=15\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 72,
+   "type": "MCQ",
+   "text": "The value of \\(\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\dfrac{\\cos^{11}x}{\\cos^{11}x+\\sin^{11}x}\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\pi\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{3\\pi}{2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\pi}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\pi}{4}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(2\\pi\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Properties of Definite Integrals",
+   "difficulty": "Easy",
+   "solution": "Let \\(I\\) be the integral. Replacing \\(x\\) by \\(\\frac{\\pi}{2}-x\\) gives \\(I=\\displaystyle\\int_0^{\\pi/2}\\dfrac{\\sin^{11}x}{\\sin^{11}x+\\cos^{11}x}\\,dx\\).\n\nAdding: \\(2I=\\displaystyle\\int_0^{\\pi/2}1\\,dx=\\dfrac{\\pi}{2}\\), so \\(I=\\dfrac{\\pi}{4}\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 73,
+   "type": "MCQ",
+   "text": "The order and the degree of the differential equation \\(2\\dfrac{dy}{dx}-3x=\\left(2y-x\\dfrac{dy}{dx}\\right)^{-3}\\) respectively, are",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 and 1"
+    },
+    {
+     "label": "B",
+     "text": "1 and 3"
+    },
+    {
+     "label": "C",
+     "text": "1 and 4"
+    },
+    {
+     "label": "D",
+     "text": "2 and 3"
+    },
+    {
+     "label": "E",
+     "text": "2 and 4"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differential Equations",
+   "subtopic": "Order and Degree",
+   "difficulty": "Moderate",
+   "solution": "Clear the negative power: \\(\\left(2\\dfrac{dy}{dx}-3x\\right)\\left(2y-x\\dfrac{dy}{dx}\\right)^3=1\\).\n\nOnly \\(\\dfrac{dy}{dx}\\) appears, so the order is 1. The highest power of \\(\\dfrac{dy}{dx}\\) is \\(1+3=4\\), so the degree is 4.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 74,
+   "type": "MCQ",
+   "text": "The solution of the differential equation \\((y+x^2)dx=xdy, x>0\\) is a curve which passes through the point (1,0). The equation of the curve is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(y=x(x+1)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(y=x(x-1)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(y=x^2(x-1)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(y=x^2(x+1)\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(y=x(x^2-1)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differential Equations",
+   "subtopic": "Linear Differential Equations",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{dy}{dx}-\\dfrac{y}{x}=x\\). The integrating factor is \\(\\dfrac{1}{x}\\).\n\n\\(\\dfrac{d}{dx}\\left(\\dfrac{y}{x}\\right)=1\\), so \\(\\dfrac{y}{x}=x+C\\).\n\nAt \\((1,0)\\): \\(0=1+C\\), \\(C=-1\\). Hence \\(y=x(x-1)\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 75,
+   "type": "MCQ",
+   "text": "Consider the Linear Programming Problem:\nMaximize \\(Z=x+2y\\)\nSubject to \\(2x+3y\\le12, x\\ge0, y\\ge0\\). The optimal value is",
+   "options": [
+    {
+     "label": "A",
+     "text": "3"
+    },
+    {
+     "label": "B",
+     "text": "7"
+    },
+    {
+     "label": "C",
+     "text": "8"
+    },
+    {
+     "label": "D",
+     "text": "10"
+    },
+    {
+     "label": "E",
+     "text": "12"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Linear Programming",
+   "subtopic": "Corner Point Method",
+   "difficulty": "Easy",
+   "solution": "The feasible region has corners \\((0,0)\\), \\((6,0)\\), \\((0,4)\\).\n\n\\(Z\\) there: 0, 6, 8. The maximum is 8.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 76,
+   "type": "MCQ",
+   "text": "Of the given numbers,\n(1) 25300\n(2) 5.600\n(3) 0.07200\nthe number of significant figures for",
+   "options": [
+    {
+     "label": "A",
+     "text": "(1) is five"
+    },
+    {
+     "label": "B",
+     "text": "(2) is two"
+    },
+    {
+     "label": "C",
+     "text": "(3) is three"
+    },
+    {
+     "label": "D",
+     "text": "(1) and (2) are four"
+    },
+    {
+     "label": "E",
+     "text": "(2) and (3) are four"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Units and Measurements",
+   "subtopic": "Significant Figures",
+   "difficulty": "Easy",
+   "solution": "(1) 25300 has no decimal point, so the trailing zeros are not significant: 3 significant figures.\n(2) 5.600: trailing zeros after the decimal point count: 4 significant figures.\n(3) 0.07200: leading zeros do not count, trailing zeros after the decimal point do: 7, 2, 0, 0 give 4 significant figures.\nSo (2) and (3) each have four.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 77,
+   "type": "MCQ",
+   "text": "The mismatch between the physical quantity and the dimensional formula in the following is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Force : \\(MLT^{-2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "Torque : \\(ML^{2}T^{-1}\\)"
+    },
+    {
+     "label": "C",
+     "text": "Pressure : \\(ML^{-1}T^{-2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "Heat energy : \\(ML^{2}T^{-2}\\)"
+    },
+    {
+     "label": "E",
+     "text": "Thermal conductivity : \\(MLT^{-3}K^{-1}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Units and Measurements",
+   "subtopic": "Dimensional Formulae",
+   "difficulty": "Easy",
+   "solution": "Torque = force \\(\\times\\) distance, so its dimensions are \\(MLT^{-2}\\cdot L=ML^{2}T^{-2}\\), not \\(ML^{2}T^{-1}\\).\nThe others are correct: thermal conductivity \\(k=\\dfrac{Q\\,d}{A\\,\\Delta T\\,t}\\) gives \\(\\dfrac{ML^2T^{-2}\\cdot L}{L^2\\cdot K\\cdot T}=MLT^{-3}K^{-1}\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 78,
+   "type": "MCQ",
+   "text": "If a ball is thrown horizontally with a velocity of \\(10\\ \\text{ms}^{-1}\\) from the tower of height 45 m, then it strikes the ground at a distance of \\((g=10\\ \\text{ms}^{-2})\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "25 m"
+    },
+    {
+     "label": "B",
+     "text": "40 m"
+    },
+    {
+     "label": "C",
+     "text": "20 m"
+    },
+    {
+     "label": "D",
+     "text": "30 m"
+    },
+    {
+     "label": "E",
+     "text": "45 m"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Motion in a Plane",
+   "subtopic": "Horizontal Projectile",
+   "difficulty": "Easy",
+   "solution": "Time of fall: \\(h=\\tfrac12gt^2\\Rightarrow 45=5t^2\\Rightarrow t=3\\) s.\nHorizontal distance \\(=ut=10\\times3=30\\) m.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 79,
+   "type": "MCQ",
+   "text": "If the vectors \\(\\vec{A}=a_x\\hat{i}+a_y\\hat{j}+a_z\\hat{k}\\), \\(\\vec{B}=b_x\\hat{i}+b_y\\hat{j}+b_z\\hat{k}\\) and \\(\\vec{C}=c_x\\hat{i}+c_y\\hat{j}+c_z\\hat{k}\\) are defining the vector \\(\\vec{T}=\\vec{A}-\\vec{B}+\\vec{C}\\), then the z - component of the vector \\(T_z\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(a_x-b_x+c_z\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(a_z-b_z+c_z\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(a_y-b_z+c_z\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(a_z-b_z+c_x\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(a_y-b_y+c_y\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Motion in a Plane",
+   "subtopic": "Vector Components",
+   "difficulty": "Easy",
+   "solution": "Vectors add component by component, so the \\(\\hat{k}\\) component of \\(\\vec{T}\\) is \\(T_z=a_z-b_z+c_z\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 80,
+   "type": "MCQ",
+   "text": "A particle moves along a semi circular path of radius \\(r\\) in time \\(t\\) with constant speed, then its",
+   "options": [
+    {
+     "label": "A",
+     "text": "average speed is \\(\\dfrac{\\pi r}{2t}\\)"
+    },
+    {
+     "label": "B",
+     "text": "average velocity is \\(\\dfrac{r}{t}\\)"
+    },
+    {
+     "label": "C",
+     "text": "displacement is \\(2\\pi r\\)"
+    },
+    {
+     "label": "D",
+     "text": "distance travelled is \\(2r\\)"
+    },
+    {
+     "label": "E",
+     "text": "average acceleration is \\(\\dfrac{2\\pi r}{t^2}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Motion in a Plane",
+   "subtopic": "Uniform Circular Motion",
+   "difficulty": "Moderate",
+   "solution": "Distance \\(=\\pi r\\), displacement \\(=2r\\), so average speed \\(=\\dfrac{\\pi r}{t}\\) and average velocity \\(=\\dfrac{2r}{t}\\). Options (A) to (D) are wrong.\nThe speed is \\(v=\\dfrac{\\pi r}{t}\\). After half a circle the velocity has reversed, so \\(|\\Delta\\vec v|=2v=\\dfrac{2\\pi r}{t}\\).\nAverage acceleration \\(=\\dfrac{|\\Delta\\vec v|}{t}=\\dfrac{2\\pi r}{t^2}\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 81,
+   "type": "MCQ",
+   "text": "A hanging rope can withstand a tension of 750 N. The minimum acceleration for a man of 50 kg to climb up without breaking the rope is \\((g=10\\ \\text{ms}^{-2})\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(6\\ \\text{ms}^{-2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(4\\ \\text{ms}^{-2}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(5\\ \\text{ms}^{-2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(7\\ \\text{ms}^{-2}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(2\\ \\text{ms}^{-2}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Laws of Motion",
+   "subtopic": "Tension and Acceleration",
+   "difficulty": "Easy",
+   "solution": "Climbing up with acceleration \\(a\\), the rope tension is \\(T=m(g+a)\\).\nThe rope holds while \\(50(10+a)\\le750\\), so \\(10+a\\le15\\) and \\(a\\le5\\ \\text{ms}^{-2}\\).\nThe largest acceleration the rope allows is \\(5\\ \\text{ms}^{-2}\\).\n\n**Answer: (C)**",
+   "answer": "C",
+   "defect": "The rope limits how fast the man may accelerate, so the question should ask for the maximum acceleration, which is \\(5\\ \\text{ms}^{-2}\\)."
+  },
+  {
+   "n": 82,
+   "type": "MCQ",
+   "text": "If the area under the graph between the force on an object and time is 20 units, then the object experiences",
+   "options": [
+    {
+     "label": "A",
+     "text": "an impulse of 10 units"
+    },
+    {
+     "label": "B",
+     "text": "a change of momentum of 10 units"
+    },
+    {
+     "label": "C",
+     "text": "an impulse of 20 units"
+    },
+    {
+     "label": "D",
+     "text": "a change of force by 20 units"
+    },
+    {
+     "label": "E",
+     "text": "a change of acceleration of 20 units"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Laws of Motion",
+   "subtopic": "Impulse",
+   "difficulty": "Easy",
+   "solution": "The area under a force-time graph is \\(\\int F\\,dt\\), the impulse, which equals the change in momentum. Here it is 20 units.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 83,
+   "type": "MCQ",
+   "text": "A bob of mass \\(m\\) tied to one end of a light string of length 50 cm whirled in a vertical circle. The minimum velocity with which it has to move so that the string remains taut, when it reaches the top most point of the circle is \\((g=10\\ \\text{ms}^{-2})\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(10\\ \\text{ms}^{-1}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(8\\ \\text{ms}^{-1}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(15\\ \\text{ms}^{-1}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(5\\ \\text{ms}^{-1}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(12\\ \\text{ms}^{-1}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Work, Energy and Power",
+   "subtopic": "Vertical Circular Motion",
+   "difficulty": "Moderate",
+   "solution": "At the top the string just stays taut when \\(v_{top}^2=gr\\).\nEnergy conservation from the lowest point: \\(v^2=v_{top}^2+4gr=5gr\\).\nSo the minimum speed at the lowest point is \\(v=\\sqrt{5gr}=\\sqrt{5\\times10\\times0.5}=\\sqrt{25}=5\\ \\text{ms}^{-1}\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 84,
+   "type": "MCQ",
+   "text": "The power generated by a turbine operated by the fall of water from a height of 100 m at the rate of \\(24\\ \\text{kg s}^{-1}\\) is 21 kW. The percentage loss in power is",
+   "options": [
+    {
+     "label": "A",
+     "text": "10 %"
+    },
+    {
+     "label": "B",
+     "text": "12.5 %"
+    },
+    {
+     "label": "C",
+     "text": "15 %"
+    },
+    {
+     "label": "D",
+     "text": "v"
+    },
+    {
+     "label": "E",
+     "text": "5 %"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Work, Energy and Power",
+   "subtopic": "Power and Efficiency",
+   "difficulty": "Easy",
+   "solution": "Power supplied by the falling water \\(=\\dfrac{m}{t}gh=24\\times10\\times100=24000\\) W \\(=24\\) kW.\nLoss \\(=24-21=3\\) kW, so the percentage loss \\(=\\dfrac{3}{24}\\times100=12.5\\%\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 85,
+   "type": "MCQ",
+   "text": "A solid cylinder of mass 6 kg of length \\(\\ell\\) is inserted tightly into a hollow cylinder of outer radius 0.6 m and length \\(\\ell\\) without any air gap between them. If the moment of inertia of this setup about its own axis is \\(1.44\\ \\text{kgm}^2\\), then the mass of the hollow cylinder is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 kg"
+    },
+    {
+     "label": "B",
+     "text": "3 kg"
+    },
+    {
+     "label": "C",
+     "text": "4 kg"
+    },
+    {
+     "label": "D",
+     "text": "2 kg"
+    },
+    {
+     "label": "E",
+     "text": "5 kg"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "System of Particles and Rotational Motion",
+   "subtopic": "Moment of Inertia",
+   "difficulty": "Moderate",
+   "solution": "Inserted tightly with no air gap, the two cylinders together make one solid cylinder of radius \\(R=0.6\\) m and mass \\(6+m\\).\n\n\\(I=\\tfrac12(6+m)R^2=\\tfrac12(6+m)(0.36)=1.44\\)\n\n\\(6+m=8\\Rightarrow m=2\\) kg.\n\n**Answer: (D)**",
+   "answer": "D",
+   "defect": "Read as a thin hollow shell of radius 0.6 m around a solid cylinder of the same radius, \\(1.08+0.36m=1.44\\) gives 1 kg, option (A). CEE Kerala's key is (D), which treats the pair as one solid cylinder of radius 0.6 m."
+  },
+  {
+   "n": 86,
+   "type": "MCQ",
+   "text": "The objects and the corresponding positions of centre of mass are given below. The FALSE one is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Uniform rod : middle point of the rod"
+    },
+    {
+     "label": "B",
+     "text": "Circular ring : centre of the ring"
+    },
+    {
+     "label": "C",
+     "text": "Triangular lamina : point of intersection of altitudes"
+    },
+    {
+     "label": "D",
+     "text": "Cylinder : middle point on it axis"
+    },
+    {
+     "label": "E",
+     "text": "Cubical box : intersection of diagonals"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "System of Particles and Rotational Motion",
+   "subtopic": "Centre of Mass",
+   "difficulty": "Easy",
+   "solution": "The centre of mass of a uniform triangular lamina is its centroid, the point where the medians meet, not the orthocentre (where the altitudes meet).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 87,
+   "type": "MCQ",
+   "text": "The height at which the weight of a body becomes one third of its weight on the surface of earth is (R is the radius of earth)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{R}{3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(0.732\\,R\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(0.414\\,R\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{R}{6}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{R}{10}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Gravitation",
+   "subtopic": "Variation of g with Height",
+   "difficulty": "Moderate",
+   "solution": "\\(g_h=\\dfrac{g}{(1+h/R)^2}=\\dfrac{g}{3}\\Rightarrow 1+\\dfrac{h}{R}=\\sqrt3\\).\n\\(h=(\\sqrt3-1)R=0.732R\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 88,
+   "type": "MCQ",
+   "text": "If the ratio of the distances of a planet from the sun at perihelion and aphelion is 2 : 3, then the ratio of their respective velocities at the perihelion and aphelion is",
+   "options": [
+    {
+     "label": "A",
+     "text": "2 : 3"
+    },
+    {
+     "label": "B",
+     "text": "2 : 5"
+    },
+    {
+     "label": "C",
+     "text": "3 : 5"
+    },
+    {
+     "label": "D",
+     "text": "3 : 2"
+    },
+    {
+     "label": "E",
+     "text": "1 : 1"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Gravitation",
+   "subtopic": "Kepler's Laws",
+   "difficulty": "Easy",
+   "solution": "Angular momentum is conserved: \\(mv_pr_p=mv_ar_a\\), so \\(\\dfrac{v_p}{v_a}=\\dfrac{r_a}{r_p}=\\dfrac32\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 89,
+   "type": "MCQ",
+   "text": "The flow of oil of density \\(800\\ \\text{kgm}^{-3}\\) through a horizontal pipe is streamlined. If the pressure between two points separated by 1m in the tube falls by \\(1.6\\ \\text{Nm}^{-2}\\), then the change in kinetic energy per kg of the liquid between these points is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(16\\times10^{-4}\\ \\text{J kg}^{-1}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(2\\times10^{-3}\\ \\text{J kg}^{-1}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(4\\times10^{-3}\\ \\text{J kg}^{-1}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(8\\times10^{-4}\\ \\text{J kg}^{-1}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(32\\times10^{-2}\\ \\text{J kg}^{-1}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Mechanical Properties of Fluids",
+   "subtopic": "Bernoulli's Theorem",
+   "difficulty": "Moderate",
+   "solution": "For a horizontal pipe, Bernoulli gives \\(\\Delta P=\\Delta\\left(\\tfrac12\\rho v^2\\right)\\).\nChange in kinetic energy per kg \\(=\\dfrac{\\Delta P}{\\rho}=\\dfrac{1.6}{800}=2\\times10^{-3}\\ \\text{J kg}^{-1}\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 90,
+   "type": "MCQ",
+   "text": "If the work done in increasing the area of a thin soap film from \\(A\\) to \\(3A\\) is \\(W\\), then the surface tension of the soap solution is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{W}{A}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{W}{4A}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(WA\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(2WA\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac{W}{3A}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Mechanical Properties of Fluids",
+   "subtopic": "Surface Energy",
+   "difficulty": "Easy",
+   "solution": "A soap film has two surfaces, so \\(W=T\\times2\\Delta A=T\\times2(3A-A)=4AT\\).\n\\(T=\\dfrac{W}{4A}\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 91,
+   "type": "MCQ",
+   "text": "The MISMATCH among the following phase transition processes is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Solid to liquid : melting"
+    },
+    {
+     "label": "B",
+     "text": "Liquid to solid : freezing"
+    },
+    {
+     "label": "C",
+     "text": "Liquid to vapour : vaporisation"
+    },
+    {
+     "label": "D",
+     "text": "Solid to vapour : sublimation"
+    },
+    {
+     "label": "E",
+     "text": "Vapour to solid : regelation"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Thermal Properties of Matter",
+   "subtopic": "Change of State",
+   "difficulty": "Easy",
+   "solution": "Vapour changing directly to solid is deposition. Regelation is the refreezing of ice after pressure melting is removed.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 92,
+   "type": "MCQ",
+   "text": "If 300 J of heat energy is used to raise the temperature of one mole of an ideal gas by 10 K at constant pressure, then heat energy required to raise its temperature by 10 K at constant volume is \\((R=8.3\\ \\text{J mol}^{-1}\\text{K}^{-1})\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "117 J"
+    },
+    {
+     "label": "B",
+     "text": "150 J"
+    },
+    {
+     "label": "C",
+     "text": "183 J"
+    },
+    {
+     "label": "D",
+     "text": "217 J"
+    },
+    {
+     "label": "E",
+     "text": "300 J"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Thermodynamics",
+   "subtopic": "Specific Heats of Gases",
+   "difficulty": "Easy",
+   "solution": "\\(Q_p=nC_p\\Delta T\\) and \\(Q_v=nC_v\\Delta T\\), with \\(C_p-C_v=R\\).\n\\(Q_v=Q_p-nR\\Delta T=300-1\\times8.3\\times10=300-83=217\\) J.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 93,
+   "type": "MCQ",
+   "text": "To increase the efficiency of a Carnot engine working between a source at 500 K and a sink at 300 K by 10 %, with the same sink temperature the source temperature should be increased to",
+   "options": [
+    {
+     "label": "A",
+     "text": "550 K"
+    },
+    {
+     "label": "B",
+     "text": "600 K"
+    },
+    {
+     "label": "C",
+     "text": "700 K"
+    },
+    {
+     "label": "D",
+     "text": "750 K"
+    },
+    {
+     "label": "E",
+     "text": "800 K"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Thermodynamics",
+   "subtopic": "Carnot Engine",
+   "difficulty": "Moderate",
+   "solution": "Present efficiency \\(\\eta=1-\\dfrac{300}{500}=0.4=40\\%\\).\nRaised by 10% it becomes 50%: \\(1-\\dfrac{300}{T}=0.5\\Rightarrow T=600\\) K.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 94,
+   "type": "MCQ",
+   "text": "If \\(f\\) represents the intermolecular force between molecules and \\(V\\), is the volume occupied by the gas molecules, then at high pressure and at low temperatures, the gas shows large deviation from the ideal behaviour because the fact that",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(f\\) is negligible"
+    },
+    {
+     "label": "B",
+     "text": "both \\(f\\) and \\(V\\) are negligible"
+    },
+    {
+     "label": "C",
+     "text": "\\(V\\) is negligible"
+    },
+    {
+     "label": "D",
+     "text": "\\(f\\) is appreciable and \\(V\\) is negligible"
+    },
+    {
+     "label": "E",
+     "text": "\\(f\\) is appreciable and \\(V\\) is not negligible"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory",
+   "subtopic": "Deviation from Ideal Behaviour",
+   "difficulty": "Easy",
+   "solution": "An ideal gas assumes no intermolecular forces and negligible molecular volume. At high pressure the molecules are crowded, so their own volume is no longer negligible; at low temperature they move slowly, so the attractive forces become appreciable.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 95,
+   "type": "MCQ",
+   "text": "A cylinder contains 18 moles of oxygen at pressure of 15 atmosphere at temperature 300 K. If the pressure reduces to 9 atmospheres by the withdrawal of 6 moles of oxygen, then the temperature of the cylinder will be reduced to",
+   "options": [
+    {
+     "label": "A",
+     "text": "200 K"
+    },
+    {
+     "label": "B",
+     "text": "230 K"
+    },
+    {
+     "label": "C",
+     "text": "270 K"
+    },
+    {
+     "label": "D",
+     "text": "220 K"
+    },
+    {
+     "label": "E",
+     "text": "250 K"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory",
+   "subtopic": "Ideal Gas Equation",
+   "difficulty": "Easy",
+   "solution": "The volume is fixed, so \\(\\dfrac{P}{nT}\\) is constant.\n\\(\\dfrac{15}{18\\times300}=\\dfrac{9}{12\\times T}\\Rightarrow T=\\dfrac{9\\times18\\times300}{15\\times12}=270\\) K.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 96,
+   "type": "MCQ",
+   "text": "The graph drawn between the velocity of sound in a gas and pressure of the gas at a given temperature is",
+   "options": [
+    {
+     "label": "A",
+     "text": "a straight line with negative slope"
+    },
+    {
+     "label": "B",
+     "text": "a straight line with positive slope"
+    },
+    {
+     "label": "C",
+     "text": "a straight line parallel to pressure axis"
+    },
+    {
+     "label": "D",
+     "text": "a parabola"
+    },
+    {
+     "label": "E",
+     "text": "an exponential curve"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Waves",
+   "subtopic": "Speed of Sound in Gases",
+   "difficulty": "Easy",
+   "solution": "\\(v=\\sqrt{\\dfrac{\\gamma P}{\\rho}}\\). At fixed temperature \\(P/\\rho\\) is constant, so the speed does not depend on pressure. The graph is a straight line parallel to the pressure axis.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 97,
+   "type": "MCQ",
+   "text": "Which one of the following motions is not simple harmonic motion?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Rotation of earth about its axis"
+    },
+    {
+     "label": "B",
+     "text": "Small oscillations of a mass attached to a spring"
+    },
+    {
+     "label": "C",
+     "text": "Oscillation of mercury column in a U tube"
+    },
+    {
+     "label": "D",
+     "text": "Oscillation of a second’s pendulum"
+    },
+    {
+     "label": "E",
+     "text": "The projection of uniform circular motion on the diameter of the circle"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Oscillations",
+   "subtopic": "Identifying SHM",
+   "difficulty": "Easy",
+   "solution": "The rotation of the earth about its axis is periodic but not a to-and-fro motion about a mean position under a restoring force, so it is not SHM. All the others are simple harmonic.\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 98,
+   "type": "MCQ",
+   "text": "In a uniform electric field **E**, the work done in rotating the electric dipole of dipole moment **P** from \\(-45^\\circ\\) to \\(45^\\circ\\) with respect to the field direction is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.5 PE"
+    },
+    {
+     "label": "B",
+     "text": "0.414 PE"
+    },
+    {
+     "label": "C",
+     "text": "0.866 PE"
+    },
+    {
+     "label": "D",
+     "text": "PE"
+    },
+    {
+     "label": "E",
+     "text": "zero"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Dipole in a Uniform Field",
+   "difficulty": "Easy",
+   "solution": "\\(W=PE(\\cos\\theta_1-\\cos\\theta_2)=PE\\left(\\cos(-45^\\circ)-\\cos45^\\circ\\right)=0\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 99,
+   "type": "MCQ",
+   "text": "A uniformly charged cube of side one cm having surface charge density of \\(8.85\\ \\mu\\text{C cm}^{-2}\\) is placed inside a hollow metal sphere. The total flux emerging out of the sphere in \\(\\text{Nm}^2\\text{C}^{-1}\\) is \\((\\epsilon_0=8.85\\times10^{-12}\\ \\text{C}^2\\text{N}^{-1}\\text{m}^{-2})\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(8.85\\times10^{6}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(12\\times10^{6}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(19.7\\times10^{6}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(3\\times10^{6}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(6\\times10^{6}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Gauss's Law",
+   "difficulty": "Moderate",
+   "solution": "Total surface area of the cube \\(=6\\ \\text{cm}^2\\), so the charge is \\(q=6\\times8.85\\ \\mu\\text{C}=6\\times8.85\\times10^{-6}\\) C.\nBy Gauss's law the flux through the enclosing sphere is \\(\\dfrac{q}{\\epsilon_0}=\\dfrac{6\\times8.85\\times10^{-6}}{8.85\\times10^{-12}}=6\\times10^{6}\\ \\text{Nm}^2\\text{C}^{-1}\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 100,
+   "type": "MCQ",
+   "text": "The INCORRECT formula representing the energy stored in a parallel plate capacitor in usual notation is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac12CV^2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac12QV\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{2C}Q^2\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac12C^2V\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\dfrac12\\epsilon_0E^2Ad\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Energy Stored in a Capacitor",
+   "difficulty": "Easy",
+   "solution": "\\(U=\\tfrac12CV^2=\\tfrac12QV=\\dfrac{Q^2}{2C}\\), and with \\(E=V/d\\), \\(C=\\epsilon_0A/d\\): \\(U=\\tfrac12\\epsilon_0E^2Ad\\).\n\\(\\tfrac12C^2V\\) does not even have the dimensions of energy.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 101,
+   "type": "MCQ",
+   "text": "The distance between the centres of two identical solid spheres each of radius 5 cm kept in free space is 40 cm. If each one is holding a charge of \\(2\\ \\mu\\text{C}\\), then the work done in bringing their centres to a separation of 30 cm is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(36\\times10^{-2}\\) J"
+    },
+    {
+     "label": "B",
+     "text": "\\(12\\times10^{-2}\\) J"
+    },
+    {
+     "label": "C",
+     "text": "\\(6\\times10^{-2}\\) J"
+    },
+    {
+     "label": "D",
+     "text": "\\(18\\times10^{-2}\\) J"
+    },
+    {
+     "label": "E",
+     "text": "\\(3\\times10^{-2}\\) J"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Electrostatics",
+   "subtopic": "Electrostatic Potential Energy",
+   "difficulty": "Moderate",
+   "solution": "Outside a charged sphere the charge acts as if at the centre, so \\(U=\\dfrac{kq^2}{r}\\).\n\\(W=kq^2\\left(\\dfrac{1}{0.3}-\\dfrac{1}{0.4}\\right)=9\\times10^9\\times4\\times10^{-12}\\times\\dfrac{1}{1.2}=\\dfrac{0.036}{1.2}=0.03\\) J \\(=3\\times10^{-2}\\) J.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 102,
+   "type": "MCQ",
+   "text": "If the resistance of a uniform wire of length 1m of cross-sectional area \\(0.1\\ \\text{m}^2\\) is \\(12\\ \\Omega\\), then the resistance of wire of length 2 m of the same material with area of cross section \\(0.2\\ \\text{m}^2\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(24\\ \\Omega\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(6\\ \\Omega\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(12\\ \\Omega\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(40\\ \\Omega\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(4\\ \\Omega\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Current Electricity",
+   "subtopic": "Resistivity",
+   "difficulty": "Easy",
+   "solution": "\\(R=\\dfrac{\\rho l}{A}\\). Both length and area are doubled, so \\(\\dfrac{l}{A}\\) is unchanged and \\(R=12\\ \\Omega\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 103,
+   "type": "MCQ",
+   "text": "With increase in temperature, the resistivity of",
+   "options": [
+    {
+     "label": "A",
+     "text": "both Cu and Ge increases"
+    },
+    {
+     "label": "B",
+     "text": "both nichrome and Ge decreases"
+    },
+    {
+     "label": "C",
+     "text": "nichrome decreases and that of Ge increases"
+    },
+    {
+     "label": "D",
+     "text": "both Cu and nichrome increases"
+    },
+    {
+     "label": "E",
+     "text": "Cu, nichrome and Ge increases"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Current Electricity",
+   "subtopic": "Temperature Dependence of Resistivity",
+   "difficulty": "Easy",
+   "solution": "Copper and nichrome are metallic conductors: their resistivity rises with temperature (nichrome only slightly). Germanium is a semiconductor: its resistivity falls with temperature.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 104,
+   "type": "MCQ",
+   "text": "If three cells each of emf 2 V and internal resistance \\(1\\ \\Omega\\) are connected to a resistor of \\(4.5\\ \\Omega\\) as shown, then the current through the resistor is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 A"
+    },
+    {
+     "label": "B",
+     "text": "0.67 A"
+    },
+    {
+     "label": "C",
+     "text": "0.33 A"
+    },
+    {
+     "label": "D",
+     "text": "2 A"
+    },
+    {
+     "label": "E",
+     "text": "0.5 A"
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Current Electricity",
+   "subtopic": "Combination of Cells",
+   "difficulty": "Moderate",
+   "solution": "Two cells in parallel act as one cell of emf 2 V and internal resistance \\(\\tfrac12\\ \\Omega\\).\nThis pair is in series with the third cell, and the figure shows the positive terminal of one joined to the negative terminal of the other, so the emfs add: \\(E=4\\) V, \\(r=0.5+1=1.5\\ \\Omega\\).\n\\(I=\\dfrac{4}{4.5+1.5}=\\dfrac{4}{6}\\approx0.67\\) A.\n\n**Answer: (B)**",
+   "answer": "B",
+   "crop": {
+    "page": 25,
+    "box": [
+     0.127,
+     0.39,
+     0.41,
+     0.5
+    ]
+   }
+  },
+  {
+   "n": 105,
+   "type": "MCQ",
+   "text": "Regarding the magnetic property, the TRUE statement is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ag and Al have permanent dipole moment"
+    },
+    {
+     "label": "B",
+     "text": "Magnetic susceptibility of Ag and Pb is small and negative"
+    },
+    {
+     "label": "C",
+     "text": "Magnetic susceptibility of Al and Pb is small and negative"
+    },
+    {
+     "label": "D",
+     "text": "Al and Pb have the tendency to move from weak to strong field"
+    },
+    {
+     "label": "E",
+     "text": "Relative permeability of Ag and Al is greater than one"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Magnetism and Matter",
+   "subtopic": "Dia- and Paramagnetism",
+   "difficulty": "Moderate",
+   "solution": "Silver and lead are diamagnetic: small negative susceptibility, no permanent dipole moment, relative permeability slightly below one, and they move from strong to weak field. Aluminium is paramagnetic.\nOnly (B) is true.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 106,
+   "type": "MCQ",
+   "text": "When a bar magnet of dipole moment m is suspended in a uniform magnetic field **B**, then",
+   "options": [
+    {
+     "label": "A",
+     "text": "the force on it is \\(\\mathbf{m}\\times\\mathbf{B}\\)"
+    },
+    {
+     "label": "B",
+     "text": "its potential energy is \\(-\\mathbf{m}\\cdot\\mathbf{B}\\)"
+    },
+    {
+     "label": "C",
+     "text": "the torque on it is zero"
+    },
+    {
+     "label": "D",
+     "text": "both torque and force on it are zero"
+    },
+    {
+     "label": "E",
+     "text": "it moves away from the field **B**"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Magnetism and Matter",
+   "subtopic": "Bar Magnet in a Uniform Field",
+   "difficulty": "Easy",
+   "solution": "In a uniform field the net force on a magnetic dipole is zero, the torque is \\(\\mathbf{m}\\times\\mathbf{B}\\) (not zero in general), and the potential energy is \\(U=-\\mathbf{m}\\cdot\\mathbf{B}\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 107,
+   "type": "MCQ",
+   "text": "Two long straight conductors carrying equal current \\(I\\) kept parallel at a separation of \\(r\\) metre experience a force \\(F\\) per unit length. If the distance of separation is made \\(2r\\), then to maintain the same force \\(F\\) per unit length on each conductor, the current in each conductor should be increased to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2I\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\sqrt2\\,I\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\sqrt3\\,I\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(1.5\\,I\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(3\\,I\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Moving Charges and Magnetism",
+   "subtopic": "Force Between Parallel Currents",
+   "difficulty": "Easy",
+   "solution": "\\(F=\\dfrac{\\mu_0I^2}{2\\pi r}\\), so for the same \\(F\\), \\(I^2\\propto r\\).\nDoubling \\(r\\) needs \\(I'^2=2I^2\\), so \\(I'=\\sqrt2\\,I\\).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 108,
+   "type": "MCQ",
+   "text": "The shunt resistance to be connected across a galvanometer of resistance \\(50\\ \\Omega\\) to send \\(\\dfrac{1}{1000}\\) th of the main circuit current through the galvanometer is nearly",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(0.01\\ \\Omega\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(0.2\\ \\Omega\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(0.05\\ \\Omega\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(0.02\\ \\Omega\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(0.5\\ \\Omega\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Moving Charges and Magnetism",
+   "subtopic": "Conversion of Galvanometer to Ammeter",
+   "difficulty": "Easy",
+   "solution": "\\(I_gG=(I-I_g)S\\) with \\(I_g=\\dfrac{I}{1000}\\).\n\\(S=\\dfrac{G}{999}=\\dfrac{50}{999}\\approx0.05\\ \\Omega\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 109,
+   "type": "MCQ",
+   "text": "If the current in a coil of inductance 10 mH is increased from 1 A to 5 A in 0.2 s, then the emf produced in it is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.1 V"
+    },
+    {
+     "label": "B",
+     "text": "0.3 V"
+    },
+    {
+     "label": "C",
+     "text": "0.5 V"
+    },
+    {
+     "label": "D",
+     "text": "0.4 V"
+    },
+    {
+     "label": "E",
+     "text": "0.2 V"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Electromagnetic Induction",
+   "subtopic": "Self Induction",
+   "difficulty": "Easy",
+   "solution": "\\(|e|=L\\dfrac{\\Delta I}{\\Delta t}=10\\times10^{-3}\\times\\dfrac{5-1}{0.2}=0.2\\) V.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 110,
+   "type": "MCQ",
+   "text": "For a given ac supply voltage \\(60\\sin\\omega t\\), the reactances offered by L and C, are found to be \\(20\\ \\Omega\\) each. If the resistance of the resistor is also \\(20\\ \\Omega\\), then the current in the circuit is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1A"
+    },
+    {
+     "label": "B",
+     "text": "3 A"
+    },
+    {
+     "label": "C",
+     "text": "2.12 A"
+    },
+    {
+     "label": "D",
+     "text": "1.73 A"
+    },
+    {
+     "label": "E",
+     "text": "zero"
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Alternating Current",
+   "subtopic": "Series LCR Circuit",
+   "difficulty": "Moderate",
+   "solution": "With \\(X_L=X_C\\) the circuit is at resonance, so \\(Z=R=20\\ \\Omega\\).\nPeak current \\(I_0=\\dfrac{60}{20}=3\\) A.\nThe rms current is \\(I_{rms}=\\dfrac{I_0}{\\sqrt2}=\\dfrac{3}{1.414}\\approx2.12\\) A.\n\n**Answer: (C)**",
+   "answer": "C",
+   "crop": {
+    "page": 26,
+    "box": [
+     0.124,
+     0.806,
+     0.4,
+     0.895
+    ]
+   },
+   "defect": "The question does not say whether the peak current (3 A, option B) or the rms current (2.12 A, option C) is wanted; the rms value is taken here."
+  },
+  {
+   "n": 111,
+   "type": "MCQ",
+   "text": "In a plane electromagnetic wave if the amplitude of oscillating electric field is \\(45\\ \\text{Vm}^{-1}\\) then the amplitude of the oscillating magnetic field is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2.5\\times10^{-8}\\) T"
+    },
+    {
+     "label": "B",
+     "text": "\\(1.5\\times10^{-7}\\) T"
+    },
+    {
+     "label": "C",
+     "text": "\\(3\\times10^{-8}\\) T"
+    },
+    {
+     "label": "D",
+     "text": "\\(1.5\\times10^{-8}\\) T"
+    },
+    {
+     "label": "E",
+     "text": "\\(2.5\\times10^{-7}\\) T"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Electromagnetic Waves",
+   "subtopic": "Relation Between E and B",
+   "difficulty": "Easy",
+   "solution": "\\(B_0=\\dfrac{E_0}{c}=\\dfrac{45}{3\\times10^8}=1.5\\times10^{-7}\\) T.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 112,
+   "type": "MCQ",
+   "text": "If a coin at the bottom of a lake appears to be at a depth of 6 m, then the gauge pressure on the coin in pascal is (\\(\\mu\\) of water is 4/3)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(8.2\\times10^{3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(78.4\\times10^{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(38.2\\times10^{3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(4.5\\times10^{4}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(29.4\\times10^{3}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Ray Optics",
+   "subtopic": "Apparent Depth",
+   "difficulty": "Moderate",
+   "solution": "Real depth \\(=\\mu\\times\\)apparent depth \\(=\\dfrac43\\times6=8\\) m.\nGauge pressure \\(=\\rho gh=1000\\times9.8\\times8=78.4\\times10^{3}\\) Pa.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 113,
+   "type": "MCQ",
+   "text": "If an object is placed at a distance of 12 cm from a thin lens of power 5D, then the distance of the image from the lens with proper sign convention is",
+   "options": [
+    {
+     "label": "A",
+     "text": "-30 cm"
+    },
+    {
+     "label": "B",
+     "text": "20 cm"
+    },
+    {
+     "label": "C",
+     "text": "15 cm"
+    },
+    {
+     "label": "D",
+     "text": "24 cm"
+    },
+    {
+     "label": "E",
+     "text": "-12 cm"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Ray Optics",
+   "subtopic": "Thin Lens Formula",
+   "difficulty": "Easy",
+   "solution": "\\(f=\\dfrac{1}{5}\\) m \\(=20\\) cm (convex), \\(u=-12\\) cm.\n\\(\\dfrac1v=\\dfrac1f+\\dfrac1u=\\dfrac1{20}-\\dfrac1{12}=\\dfrac{3-5}{60}=-\\dfrac1{30}\\), so \\(v=-30\\) cm (virtual image on the object's side).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 114,
+   "type": "MCQ",
+   "text": "If two waves of same wavelength with their intensities in the ratio 25 : 9 produce interference, then the ratio of the maximum to minimum intensity is",
+   "options": [
+    {
+     "label": "A",
+     "text": "9 : 2"
+    },
+    {
+     "label": "B",
+     "text": "9 : 1"
+    },
+    {
+     "label": "C",
+     "text": "5 : 3"
+    },
+    {
+     "label": "D",
+     "text": "16 : 3"
+    },
+    {
+     "label": "E",
+     "text": "16 : 1"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Wave Optics",
+   "subtopic": "Interference Intensity",
+   "difficulty": "Easy",
+   "solution": "Amplitude ratio \\(=\\sqrt{25}:\\sqrt9=5:3\\).\n\\(\\dfrac{I_{max}}{I_{min}}=\\dfrac{(5+3)^2}{(5-3)^2}=\\dfrac{64}{4}=16:1\\).\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 115,
+   "type": "MCQ",
+   "text": "If the energy of the incident radiation on a metal is increased by 10 %, the kinetic energy of the emitted photoelectrons increases from 0.5eV to 0.75 eV, then the work function of the metal is",
+   "options": [
+    {
+     "label": "A",
+     "text": "2 eV"
+    },
+    {
+     "label": "B",
+     "text": "1.5 eV"
+    },
+    {
+     "label": "C",
+     "text": "1 eV"
+    },
+    {
+     "label": "D",
+     "text": "2.5 eV"
+    },
+    {
+     "label": "E",
+     "text": "1.8 eV"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "subtopic": "Photoelectric Equation",
+   "difficulty": "Moderate",
+   "solution": "\\(E-\\phi=0.5\\) and \\(1.1E-\\phi=0.75\\).\nSubtracting: \\(0.1E=0.25\\Rightarrow E=2.5\\) eV, so \\(\\phi=2.5-0.5=2\\) eV.\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 116,
+   "type": "MCQ",
+   "text": "If the de Broglie wavelengths of deuteron, positron and electron are in the ratio 1 : 2 : 3, then the ratio of their respective momenta is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 : 2 : 3"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\sqrt3:\\sqrt2:1\\)"
+    },
+    {
+     "label": "C",
+     "text": "6 : 3 : 2"
+    },
+    {
+     "label": "D",
+     "text": "3 : 2 : 1"
+    },
+    {
+     "label": "E",
+     "text": "1 : 4 : 9"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "subtopic": "de Broglie Wavelength",
+   "difficulty": "Easy",
+   "solution": "\\(p=\\dfrac{h}{\\lambda}\\), so \\(p_1:p_2:p_3=1:\\dfrac12:\\dfrac13=6:3:2\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 117,
+   "type": "MCQ",
+   "text": "If r and \\(v\\) represent, respectively, the orbital radius and orbital velocity of the electron in the Bohr's theory of hydrogen atom, then they are proportional to the orbit number \\(n\\) as",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(r\\propto n\\) and \\(v\\propto n\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(r\\propto n\\) and \\(v\\propto n^2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(r\\propto n^2\\) and \\(v\\propto\\dfrac1n\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(r\\propto\\dfrac1n\\) and \\(v\\propto n\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(r\\propto n^2\\) and \\(v\\propto n\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Atoms",
+   "subtopic": "Bohr Model",
+   "difficulty": "Easy",
+   "solution": "In the Bohr model \\(r_n=0.529\\,n^2\\) Å, so \\(r\\propto n^2\\), and \\(v_n=\\dfrac{2.18\\times10^6}{n}\\ \\text{m s}^{-1}\\), so \\(v\\propto\\dfrac1n\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 118,
+   "type": "MCQ",
+   "text": "If a radioactive substance is reduced to 6.25 % of its initial amount in 256 days then its half-life period is",
+   "options": [
+    {
+     "label": "A",
+     "text": "126 days"
+    },
+    {
+     "label": "B",
+     "text": "64 days"
+    },
+    {
+     "label": "C",
+     "text": "50 days"
+    },
+    {
+     "label": "D",
+     "text": "25 days"
+    },
+    {
+     "label": "E",
+     "text": "12.5 days"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Nuclei",
+   "subtopic": "Half-life",
+   "difficulty": "Easy",
+   "solution": "\\(6.25\\%=\\dfrac{1}{16}=\\left(\\dfrac12\\right)^4\\), so 4 half-lives pass in 256 days.\nHalf-life \\(=\\dfrac{256}{4}=64\\) days.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 119,
+   "type": "MCQ",
+   "text": "In a diode rectifier, the capacitors with large values of C are used in filter circuits in order to",
+   "options": [
+    {
+     "label": "A",
+     "text": "increase the ac ripple"
+    },
+    {
+     "label": "B",
+     "text": "to reduce the peak voltage at the output"
+    },
+    {
+     "label": "C",
+     "text": "increase the time constant to high value"
+    },
+    {
+     "label": "D",
+     "text": "discharge quickly the voltage across it"
+    },
+    {
+     "label": "E",
+     "text": "to double the input ac peak value"
+    }
+   ],
+   "figure": false,
+   "subject": "Physics",
+   "chapter": "Semiconductor Electronics",
+   "subtopic": "Rectifier and Filter",
+   "difficulty": "Easy",
+   "solution": "A large capacitance makes the discharge time constant \\(CR_L\\) large, so the capacitor discharges slowly between peaks and the output ripple is small.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 120,
+   "type": "MCQ",
+   "text": "If 5 mA current is drawn from the voltage source in the circuit connected with two resistors each of \\(2.4\\ \\text{k}\\Omega\\) and four ideal diodes, then the source voltage is",
+   "options": [
+    {
+     "label": "A",
+     "text": "12 V"
+    },
+    {
+     "label": "B",
+     "text": "6 V"
+    },
+    {
+     "label": "C",
+     "text": "24 V"
+    },
+    {
+     "label": "D",
+     "text": "10 V"
+    },
+    {
+     "label": "E",
+     "text": "8 V"
+    }
+   ],
+   "figure": true,
+   "subject": "Physics",
+   "chapter": "Semiconductor Electronics",
+   "subtopic": "Diode Circuits",
+   "difficulty": "Moderate",
+   "solution": "In the upper branch the two diodes face opposite ways, so one of them is always reverse biased and no current flows there.\nIn the lower branch both ideal diodes are forward biased, so the whole 5 mA flows through its \\(2.4\\ \\text{k}\\Omega\\) resistor.\n\\(V=IR=5\\times10^{-3}\\times2.4\\times10^{3}=12\\) V.\n\n**Answer: (A)**",
+   "answer": "A",
+   "crop": {
+    "page": 29,
+    "box": [
+     0.125,
+     0.211,
+     0.41,
+     0.342
+    ]
+   }
+  },
+  {
+   "n": 121,
+   "type": "MCQ",
+   "text": "3.0 g of a salt of molecular weight 30 is dissolved in 250 mL of water. The molarity of the solution is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.1 M"
+    },
+    {
+     "label": "B",
+     "text": "0.2 M"
+    },
+    {
+     "label": "C",
+     "text": "0.3 M"
+    },
+    {
+     "label": "D",
+     "text": "0.4 M"
+    },
+    {
+     "label": "E",
+     "text": "0.5 M"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Some Basic Concepts of Chemistry",
+   "subtopic": "Molarity",
+   "difficulty": "Easy",
+   "solution": "Moles of salt \\(=\\dfrac{3.0}{30}=0.1\\) mol, in 250 mL \\(=0.25\\) L.\nMolarity \\(=\\dfrac{0.1}{0.25}=0.4\\) M.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 122,
+   "type": "MCQ",
+   "text": "The quantum number symbols are given in List-I and the informations about them are given in List-II. The correct match is\n\n| List-I | List-II |\n|---|---|\n| I) \\(m_l\\) | a) Shape of orbital |\n| II) \\(m_s\\) | b) Size of orbital |\n| III) \\(l\\) | c) Orientation of orbital |\n| IV) \\(n\\) | d) Orientation of electron spin |",
+   "options": [
+    {
+     "label": "A",
+     "text": "I-d, II-a, III-c, IV-b"
+    },
+    {
+     "label": "B",
+     "text": "I-c, II-d, III-a, IV-b"
+    },
+    {
+     "label": "C",
+     "text": "I-b, II-c, III-d, IV-a"
+    },
+    {
+     "label": "D",
+     "text": "I-c, II-a, III-d, IV-b"
+    },
+    {
+     "label": "E",
+     "text": "I-b, II-d, III-a, IV-c"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Structure of Atom",
+   "subtopic": "Quantum Numbers",
+   "difficulty": "Easy",
+   "solution": "\\(m_l\\) gives the orientation of the orbital (c), \\(m_s\\) the orientation of the electron spin (d), \\(l\\) the shape of the orbital (a) and \\(n\\) its size (b).\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 123,
+   "type": "MCQ",
+   "text": "The transition energy of the electron from higher to lower level is \\(3.0\\times10^{-19}\\) J. The wavelength of the emitted light is about\n(\\(h=6.625\\times10^{-34}\\) J s, \\(c=3\\times10^{8}\\ \\text{m s}^{-1}\\))",
+   "options": [
+    {
+     "label": "A",
+     "text": "330 nm"
+    },
+    {
+     "label": "B",
+     "text": "660 nm"
+    },
+    {
+     "label": "C",
+     "text": "990 nm"
+    },
+    {
+     "label": "D",
+     "text": "310 nm"
+    },
+    {
+     "label": "E",
+     "text": "230 nm"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Structure of Atom",
+   "subtopic": "Energy and Wavelength of Radiation",
+   "difficulty": "Easy",
+   "solution": "\\(\\lambda=\\dfrac{hc}{E}=\\dfrac{6.625\\times10^{-34}\\times3\\times10^{8}}{3.0\\times10^{-19}}=6.625\\times10^{-7}\\) m \\(\\approx660\\) nm.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 124,
+   "type": "MCQ",
+   "text": "Which of the following represents the correct increasing order of first ionization enthalpy for Ca, Ba, S, Se and Ar?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ca < S < Ba < Se < Ar"
+    },
+    {
+     "label": "B",
+     "text": "Ar < S < Ba < Se < Ca"
+    },
+    {
+     "label": "C",
+     "text": "Ba < Ca < Se < S < Ar"
+    },
+    {
+     "label": "D",
+     "text": "Ba < Ca < S < Se < Ar"
+    },
+    {
+     "label": "E",
+     "text": "Ca < S < Ar < Se < Ba"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Classification of Elements and Periodicity",
+   "subtopic": "Ionisation Enthalpy",
+   "difficulty": "Moderate",
+   "solution": "Ionisation enthalpy decreases down a group (Ba < Ca and Se < S) and increases across a period, with the noble gas highest. The metals Ba and Ca are far lower than the non-metals.\nOrder: Ba < Ca < Se < S < Ar.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 125,
+   "type": "MCQ",
+   "text": "Which of the following statement is incorrect about the periodic trend?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Atomic radii decrease while going from left to right in a period and increase with atomic number in a group."
+    },
+    {
+     "label": "B",
+     "text": "Ionisation enthalpies generally decrease across a period and increase down a group."
+    },
+    {
+     "label": "C",
+     "text": "Electronegativity generally increases across a period and decreases down a group."
+    },
+    {
+     "label": "D",
+     "text": "Electron gain enthalpies in general, become more negative across a period and less negative down a group."
+    },
+    {
+     "label": "E",
+     "text": "Among representative elements, the valence is equal to the number of electrons in the outermost orbital."
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Classification of Elements and Periodicity",
+   "subtopic": "Periodic Trends",
+   "difficulty": "Easy",
+   "solution": "Ionisation enthalpy generally increases across a period and decreases down a group, the reverse of what (B) says. The other statements are correct trends.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 126,
+   "type": "MCQ",
+   "text": "The correct increasing order of average bond length for C=C, N=O, C-C, N-O is",
+   "options": [
+    {
+     "label": "A",
+     "text": "C=C < N=O < C-C < N-O"
+    },
+    {
+     "label": "B",
+     "text": "N-O < N=O < C-C < C=C"
+    },
+    {
+     "label": "C",
+     "text": "C=C < C-C < N=O < N-O"
+    },
+    {
+     "label": "D",
+     "text": "C-C < N=O < C=C < N-O"
+    },
+    {
+     "label": "E",
+     "text": "N=O < C= C < N-O < C-C"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Bonding and Molecular Structure",
+   "subtopic": "Bond Length",
+   "difficulty": "Moderate",
+   "solution": "Average bond lengths: N=O 122 pm, C=C 133 pm, N-O 136 pm, C-C 154 pm. Double bonds are shorter than single bonds, and bonds between smaller atoms are shorter.\nOrder: N=O < C=C < N-O < C-C.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 127,
+   "type": "MCQ",
+   "text": "Which of the following set of molecules are having zero dipole moment?",
+   "options": [
+    {
+     "label": "A",
+     "text": "HI, \\(CO_2\\) and \\(CCl_4\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(H_2\\), \\(CO_2\\) and \\(BF_3\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(NH_3\\), \\(CO_2\\) and \\(CCl_4\\)"
+    },
+    {
+     "label": "D",
+     "text": "HI, \\(CH_4\\) and \\(CCl_4\\)"
+    },
+    {
+     "label": "E",
+     "text": "HI, HCl and \\(CCl_4\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Bonding and Molecular Structure",
+   "subtopic": "Dipole Moment",
+   "difficulty": "Easy",
+   "solution": "\\(H_2\\) is non-polar, linear \\(CO_2\\) and trigonal planar \\(BF_3\\) have bond dipoles that cancel. HI, HCl and \\(NH_3\\) are polar, so every other set contains a polar molecule.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 128,
+   "type": "MCQ",
+   "text": "5 moles of an ideal gas at 100 K are allowed to undergo reversible adiabatic compression till its temperature becomes 200 K. If \\(C_v=30\\ \\text{JK}^{-1}\\text{mol}^{-1}\\), calculate \\(\\Delta U\\) and \\(\\Delta(pV)\\) for this process. (\\(R=8.0\\ \\text{JK}^{-1}\\text{mol}^{-1}\\))",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\Delta U=10\\) kJ; \\(\\Delta(pV)=2\\) kJ"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\Delta U=12\\) kJ; \\(\\Delta(pV)=4\\) kJ"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\Delta U=14\\) kJ; \\(\\Delta(pV)=4\\) kJ"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\Delta U=15\\) kJ; \\(\\Delta(pV)=4\\) kJ"
+    },
+    {
+     "label": "E",
+     "text": "\\(\\Delta U=3.0\\) kJ; \\(\\Delta(pV)=2\\) kJ"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Thermodynamics",
+   "subtopic": "Internal Energy Change",
+   "difficulty": "Moderate",
+   "solution": "\\(\\Delta U=nC_v\\Delta T=5\\times30\\times100=15000\\) J \\(=15\\) kJ.\n\\(\\Delta(pV)=nR\\Delta T=5\\times8\\times100=4000\\) J \\(=4\\) kJ.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 129,
+   "type": "MCQ",
+   "text": "Which of the following reaction has the positive value of standard enthalpy of reaction?",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(C_2H_5OH_{(l)}+3O_{2(g)}\\rightarrow2CO_{2(g)}+3H_2O_{(l)}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(2SO_{2(g)}+O_{2(g)}\\rightarrow2SO_{3(g)}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(2NH_{3(g)}\\rightarrow N_{2(g)}+3H_{2(g)}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(C_{(s)}+O_{2(g)}\\rightarrow CO_{2(g)}\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(CO_{(g)}+\\tfrac12O_{2(g)}\\rightarrow CO_{2(g)}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Thermodynamics",
+   "subtopic": "Enthalpy of Reaction",
+   "difficulty": "Easy",
+   "solution": "Combustions and the oxidation of \\(SO_2\\) are exothermic. The formation of ammonia is exothermic (\\(\\Delta_fH^\\circ=-46\\) kJ per mole), so its decomposition into \\(N_2\\) and \\(H_2\\) is endothermic: \\(\\Delta H^\\circ=+92\\) kJ.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 130,
+   "type": "MCQ",
+   "text": "The reaction between \\(N_2\\) and \\(O_2\\) is carried out in a sealed vessel at 300 K. At equilibrium, \\([N_2]=2\\times10^{-3}\\) M, \\([O_2]=4\\times10^{-3}\\) M and \\([NO]=2\\times10^{-3}\\) M. What is the value of Kp for the reaction \\(N_{2(g)}+O_{2(g)}\\rightleftharpoons2NO_{(g)}\\) at 300 K? (\\(R=0.08\\ \\text{bar lit mol}^{-1}\\text{K}^{-1}\\))",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.5"
+    },
+    {
+     "label": "B",
+     "text": "12"
+    },
+    {
+     "label": "C",
+     "text": "120"
+    },
+    {
+     "label": "D",
+     "text": "5"
+    },
+    {
+     "label": "E",
+     "text": "50"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Equilibrium",
+   "subtopic": "Kp and Kc",
+   "difficulty": "Easy",
+   "solution": "\\(K_c=\\dfrac{[NO]^2}{[N_2][O_2]}=\\dfrac{(2\\times10^{-3})^2}{(2\\times10^{-3})(4\\times10^{-3})}=0.5\\).\n\\(\\Delta n_g=2-2=0\\), so \\(K_p=K_c(RT)^0=0.5\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 131,
+   "type": "MCQ",
+   "text": "The acid which has the highest ionization constant (Ka) at 298 K is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(HNO_2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(C_6H_5OH\\)"
+    },
+    {
+     "label": "C",
+     "text": "HClO"
+    },
+    {
+     "label": "D",
+     "text": "\\(C_5H_4NCOOH\\)"
+    },
+    {
+     "label": "E",
+     "text": "HF"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Equilibrium",
+   "subtopic": "Ionisation Constants of Weak Acids",
+   "difficulty": "Moderate",
+   "solution": "Ionisation constants at 298 K from standard data tables: HF about \\(6.8\\times10^{-4}\\), \\(HNO_2\\) \\(4.5\\times10^{-4}\\), niacin \\(C_5H_4NCOOH\\) \\(1.5\\times10^{-5}\\), HClO about \\(3\\times10^{-8}\\), phenol \\(1.3\\times10^{-10}\\).\n\nHF has the largest \\(K_a\\).\n\n**Answer: (E)**",
+   "answer": "E",
+   "defect": "NCERT's table lists HF at \\(3.5\\times10^{-4}\\), below \\(HNO_2\\) at \\(4.5\\times10^{-4}\\), which makes (A) the answer. CEE Kerala's key is (E), which follows the larger value of HF in most data tables."
+  },
+  {
+   "n": 132,
+   "type": "MCQ",
+   "text": "Which of the following statement is incorrect about the standard electrode potential?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A negative E\\(^\\circ\\) value means the redox couple is a stronger reducing agent than the \\(H^+/H_2\\) couple."
+    },
+    {
+     "label": "B",
+     "text": "A positive E\\(^\\circ\\) value of potential means the redox couple is a weaker reducing agent than the \\(H^+/H_2\\) couple."
+    },
+    {
+     "label": "C",
+     "text": "The standard electrode potential value of hydrogen electrode is 0.0"
+    },
+    {
+     "label": "D",
+     "text": "The trend in E\\(^\\circ\\) value from top to bottom shows the increasing strength of reducing agent."
+    },
+    {
+     "label": "E",
+     "text": "The trend in E\\(^\\circ\\) value from top to bottom shows the increasing strength of oxidising agent."
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Electrochemistry",
+   "subtopic": "Electrochemical Series",
+   "difficulty": "Moderate",
+   "solution": "Take the electrochemical series in order of increasing \\(E^\\circ\\): Li (\\(-3.05\\) V) at the top, down to \\(F_2\\) (\\(+2.87\\) V) at the bottom.\n\nGoing down such a table the couples become weaker reducing agents and stronger oxidising agents. So (E) is true and (D), increasing reducing strength, is incorrect. (A), (B) and (C) are true in any arrangement.\n\n**Answer: (D)**",
+   "answer": "D",
+   "defect": "In NCERT's table, which runs from \\(F_2\\) at the top down to Li, reducing strength increases going down, and then (E) is the incorrect statement. CEE Kerala's key is (D), which reads the series with Li at the top."
+  },
+  {
+   "n": 133,
+   "type": "MCQ",
+   "text": "Chlorine has oxidation number +7 in",
+   "options": [
+    {
+     "label": "A",
+     "text": "NaCl"
+    },
+    {
+     "label": "B",
+     "text": "\\(SiCl_4\\)"
+    },
+    {
+     "label": "C",
+     "text": "HCl"
+    },
+    {
+     "label": "D",
+     "text": "\\(HClO_4\\)"
+    },
+    {
+     "label": "E",
+     "text": "KCl"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Redox Reactions",
+   "subtopic": "Oxidation Number",
+   "difficulty": "Easy",
+   "solution": "In \\(HClO_4\\): \\(+1+x+4(-2)=0\\Rightarrow x=+7\\). In the other compounds chlorine is \\(-1\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 134,
+   "type": "MCQ",
+   "text": "The compound which has the highest freezing point (in K) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(CS_2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(CHCl_3\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((C_2H_5)_2O\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(H_2O\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(C_2H_5OH\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "States of Matter",
+   "subtopic": "Intermolecular Forces",
+   "difficulty": "Easy",
+   "solution": "Water freezes at 273 K because of its extensive hydrogen bonding. The others freeze far lower: chloroform about 210 K, carbon disulphide about 162 K, ethanol about 159 K, diethyl ether about 157 K.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 135,
+   "type": "MCQ",
+   "text": "Which of the following statement is incorrect?",
+   "options": [
+    {
+     "label": "A",
+     "text": "All natural radioactive processes follow first order kinetics."
+    },
+    {
+     "label": "B",
+     "text": "Thermal decomposition of HI on gold surface is a zero-order reaction."
+    },
+    {
+     "label": "C",
+     "text": "Decomposition of hydrogen peroxide catalysed by iodide in an alkaline medium is a first order reaction."
+    },
+    {
+     "label": "D",
+     "text": "The unit of second order rate constant is \\(\\text{mol}^{-1}\\text{L s}^{-1}\\)."
+    },
+    {
+     "label": "E",
+     "text": "The experimental rate expression of the reaction, \\(CHCl_3+Cl_2\\rightarrow CCl_4+HCl\\) is, Rate = k \\([CHCl_3][Cl_2]\\)."
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Kinetics",
+   "subtopic": "Order of Reaction",
+   "difficulty": "Moderate",
+   "solution": "For \\(CHCl_3+Cl_2\\rightarrow CCl_4+HCl\\) the experimental rate law is Rate \\(=k[CHCl_3][Cl_2]^{1/2}\\), so (E) is incorrect. The other four statements are correct.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 136,
+   "type": "MCQ",
+   "text": "The rate constants of a reaction at 300 K and 400 K are \\(1.5\\ \\text{s}^{-1}\\) and \\(3\\ \\text{s}^{-1}\\) respectively. The Ea value is [log 2 = 0.3010, \\(2.303\\,R=19\\ \\text{JK}^{-1}\\text{mol}^{-1}\\)]",
+   "options": [
+    {
+     "label": "A",
+     "text": "7.86 kJ"
+    },
+    {
+     "label": "B",
+     "text": "68.6 kJ"
+    },
+    {
+     "label": "C",
+     "text": "78.6 kJ"
+    },
+    {
+     "label": "D",
+     "text": "6.86 kJ"
+    },
+    {
+     "label": "E",
+     "text": "5.86 kJ"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Chemical Kinetics",
+   "subtopic": "Arrhenius Equation",
+   "difficulty": "Moderate",
+   "solution": "\\(\\log\\dfrac{k_2}{k_1}=\\dfrac{E_a}{2.303R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)\\).\n\\(\\log2=\\dfrac{E_a}{19}\\left(\\dfrac{1}{300}-\\dfrac{1}{400}\\right)=\\dfrac{E_a}{19\\times1200}\\).\n\\(E_a=0.3010\\times19\\times1200=6862.8\\) J \\(\\approx6.86\\) kJ.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 137,
+   "type": "MCQ",
+   "text": "The highest possible oxidation states of uranium and plutonium, respectively, are",
+   "options": [
+    {
+     "label": "A",
+     "text": "7 and 6"
+    },
+    {
+     "label": "B",
+     "text": "6 and 4"
+    },
+    {
+     "label": "C",
+     "text": "6 and 7"
+    },
+    {
+     "label": "D",
+     "text": "7 and 5"
+    },
+    {
+     "label": "E",
+     "text": "4 and 6"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "The d- and f-Block Elements",
+   "subtopic": "Oxidation States of Actinoids",
+   "difficulty": "Moderate",
+   "solution": "Uranium (\\(5f^36d^17s^2\\)) shows a maximum oxidation state of +6, while neptunium and plutonium reach +7.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 138,
+   "type": "MCQ",
+   "text": "The type of isomerism exhibited by the complexes \\([Co(NH_3)(SO_4)]Br\\) and \\([Co(NH_3)_5Br]SO_4\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ionisation isomerism"
+    },
+    {
+     "label": "B",
+     "text": "Linkage isomerism"
+    },
+    {
+     "label": "C",
+     "text": "Coordination isomerism"
+    },
+    {
+     "label": "D",
+     "text": "Geometrical isomerism"
+    },
+    {
+     "label": "E",
+     "text": "Optical isomerism"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Coordination Compounds",
+   "subtopic": "Structural Isomerism",
+   "difficulty": "Easy",
+   "solution": "The pair is \\([Co(NH_3)_5(SO_4)]Br\\) and \\([Co(NH_3)_5Br]SO_4\\): the sulphate and bromide swap places between the coordination sphere and the counter ion, so in solution one gives \\(Br^-\\) ions and the other \\(SO_4^{2-}\\) ions. This is ionisation isomerism.\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 139,
+   "type": "MCQ",
+   "text": "The ligand which is used in the treatment of lead poisoning is",
+   "options": [
+    {
+     "label": "A",
+     "text": "D-penicillamine"
+    },
+    {
+     "label": "B",
+     "text": "EDTA"
+    },
+    {
+     "label": "C",
+     "text": "desferrioxime B"
+    },
+    {
+     "label": "D",
+     "text": "cis-platin"
+    },
+    {
+     "label": "E",
+     "text": "CO"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Coordination Compounds",
+   "subtopic": "Applications of Complexes",
+   "difficulty": "Easy",
+   "solution": "EDTA (as its calcium complex) chelates lead and removes it from the body. D-penicillamine and desferrioxime B are used for excess copper and iron, and cis-platin is an anticancer drug.\n\n**Answer: (B)**",
+   "answer": "B"
+  },
+  {
+   "n": 140,
+   "type": "MCQ",
+   "text": "The compound which gives the most stable carbocation in elimination reaction is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((CH_3)_3COH\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(CH_3CH_2CH_2CH_2OH\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(CH_3CH(CH_3)CH_2OH\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(CH_3CH(OH)CH_2CH_3\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(CH_3CH_2OH\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "subtopic": "Dehydration of Alcohols",
+   "difficulty": "Easy",
+   "solution": "Loss of water from tert-butyl alcohol gives the tertiary carbocation \\((CH_3)_3C^+\\), stabilised by three methyl groups through hyperconjugation and the +I effect. The others give secondary or primary carbocations.\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 141,
+   "type": "MCQ",
+   "text": "Which of the following compound is aromatic?",
+   "options": [
+    {
+     "label": "A",
+     "text": "[figure]"
+    },
+    {
+     "label": "B",
+     "text": "[figure]"
+    },
+    {
+     "label": "C",
+     "text": "[figure]"
+    },
+    {
+     "label": "D",
+     "text": "[figure]"
+    },
+    {
+     "label": "E",
+     "text": "[figure]"
+    }
+   ],
+   "figure": true,
+   "subject": "Chemistry",
+   "chapter": "Hydrocarbons",
+   "subtopic": "Aromaticity",
+   "difficulty": "Moderate",
+   "solution": "(A) is the cycloheptatrienyl (tropylium) cation: planar, fully conjugated, with 6 \\(\\pi\\) electrons, which fits Hückel's \\(4n+2\\) rule (\\(n=1\\)). So it is aromatic.\n(B) has an exocyclic double bond and an \\(sp^3\\) ring carbon, and (C), cyclopentadiene, has an \\(sp^3\\) carbon, so neither is fully conjugated. (D), the cyclopentadienyl cation, has 4 \\(\\pi\\) electrons and is antiaromatic. (E), cyclooctatetraene, has 8 \\(\\pi\\) electrons and is non-planar, so it is non-aromatic.\n\n**Answer: (A)**",
+   "answer": "A",
+   "crop": {
+    "page": 34,
+    "box": [
+     0.07,
+     0.209,
+     0.3,
+     0.525
+    ]
+   }
+  },
+  {
+   "n": 142,
+   "type": "MCQ",
+   "text": "Which of the following statement is incorrect with Williamson synthesis?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It is used to prepare symmetrical and unsymmetrical ethers."
+    },
+    {
+     "label": "B",
+     "text": "It involves reaction between alkyl halide and sodium alkoxide."
+    },
+    {
+     "label": "C",
+     "text": "This reaction involves \\(S_N2\\) attack."
+    },
+    {
+     "label": "D",
+     "text": "Secondary or tertiary alkyl halides gives better results of ether formation."
+    },
+    {
+     "label": "E",
+     "text": "Alkoxides are not only nucleophiles but also strong bases."
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "subtopic": "Williamson Ether Synthesis",
+   "difficulty": "Easy",
+   "solution": "Williamson synthesis works best with primary alkyl halides. With secondary and especially tertiary halides the strongly basic alkoxide causes elimination, giving alkenes instead of ethers. So (D) is incorrect.\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 143,
+   "type": "MCQ",
+   "text": "Which of the following is used in the production of freon refrigerant R-22?",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(CHCl_3\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(CH_3Cl\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((C_2H_5)_2O\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(CCl_4\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(CH_2Cl_2\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Haloalkanes and Haloarenes",
+   "subtopic": "Uses of Polyhalogen Compounds",
+   "difficulty": "Easy",
+   "solution": "R-22 is chlorodifluoromethane, \\(CHClF_2\\). It is made by fluorinating chloroform: \\(CHCl_3+2HF\\rightarrow CHClF_2+2HCl\\).\n\n**Answer: (A)**",
+   "answer": "A"
+  },
+  {
+   "n": 144,
+   "type": "MCQ",
+   "text": "An organic liquid ‘A’ containing C, H and O with pKa value 15.9, used in polishing woods, on heating with concentrated sulphuric acid gives a gaseous product ‘B’ with the empirical formula, \\(CH_2\\). ‘B’ decolourises bromine water as well as dilute permanganate solution. The compound A and B are respectively",
+   "options": [
+    {
+     "label": "A",
+     "text": "methanol and methane"
+    },
+    {
+     "label": "B",
+     "text": "ethanol and ethane"
+    },
+    {
+     "label": "C",
+     "text": "Phenol and ethanol"
+    },
+    {
+     "label": "D",
+     "text": "ethanol and ethene"
+    },
+    {
+     "label": "E",
+     "text": "ethanol and methane"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "subtopic": "Dehydration of Ethanol",
+   "difficulty": "Easy",
+   "solution": "Ethanol (pKa about 15.9) is used as a solvent in wood polishes. Heated with concentrated \\(H_2SO_4\\) at 443 K it dehydrates to ethene, \\(C_2H_4\\) (empirical formula \\(CH_2\\)), an alkene that decolourises bromine water and cold dilute \\(KMnO_4\\).\n\n**Answer: (D)**",
+   "answer": "D"
+  },
+  {
+   "n": 145,
+   "type": "MCQ",
+   "text": "When phenol is treated with excess of bromine water, it gives",
+   "options": [
+    {
+     "label": "A",
+     "text": "o-bromophenol"
+    },
+    {
+     "label": "B",
+     "text": "o- and p-bromophenol"
+    },
+    {
+     "label": "C",
+     "text": "1,3,5-tribromophenol"
+    },
+    {
+     "label": "D",
+     "text": "2,4-dibromophenol"
+    },
+    {
+     "label": "E",
+     "text": "2,4,6-tribromophenol"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "subtopic": "Bromination of Phenol",
+   "difficulty": "Easy",
+   "solution": "The OH group strongly activates the ring, so with bromine water all ortho and para positions are substituted, giving a white precipitate of 2,4,6-tribromophenol.\n\n**Answer: (E)**",
+   "answer": "E"
+  },
+  {
+   "n": 146,
+   "type": "MCQ",
+   "text": "Which is the reagent used for the following conversion?",
+   "options": [
+    {
+     "label": "A",
+     "text": "NaCN/HCl"
+    },
+    {
+     "label": "B",
+     "text": "\\(NaBH_4\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(SOCl_2\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(O_3/Zn\\text{-}H_2O\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\([Ag(NH_3)_2]^+\\)"
+    }
+   ],
+   "figure": true,
+   "subject": "Chemistry",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Selective Oxidation of Aldehydes",
+   "difficulty": "Moderate",
+   "solution": "Only the CHO group is oxidised to the carboxylate; the ring ketone is untouched. Tollens' reagent, \\([Ag(NH_3)_2]^+\\), is a mild oxidant that oxidises aldehydes (to \\(RCOO^-\\) in its basic solution) but not ketones.\n\\(NaBH_4\\) would reduce the carbonyl groups, and NaCN/HCl, \\(SOCl_2\\) and ozonolysis do not carry out this oxidation.\n\n**Answer: (E)**",
+   "answer": "E",
+   "crop": {
+    "page": 35,
+    "box": [
+     0.13,
+     0.4655,
+     0.6,
+     0.508
+    ]
+   }
+  },
+  {
+   "n": 147,
+   "type": "MCQ",
+   "text": "An organic compound ‘A’ with the molecular formula \\(C_6H_4NO_2Br\\) is treated with magnesium in dry ether gives an organometallic compound which on treated with \\(CO_2\\) (dry ice) and gives compound ‘B’. ‘B’ on hydrolysis gives ‘C’. The name of the products A and C are",
+   "options": [
+    {
+     "label": "A",
+     "text": "2-bromoaniline and terephthalic acid"
+    },
+    {
+     "label": "B",
+     "text": "2-nitrobromobenzene and terephthalic acid"
+    },
+    {
+     "label": "C",
+     "text": "3-nitrobromobenzene and 3-nitrobenzoic acid"
+    },
+    {
+     "label": "D",
+     "text": "3-nitrobromobenzene and 3-bromobenzoic acid"
+    },
+    {
+     "label": "E",
+     "text": "3-nitrobromobenzene and 2-nitrobenzoic acid"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Carboxylic Acids from Grignard Reagents",
+   "difficulty": "Moderate",
+   "solution": "\\(C_6H_4NO_2Br\\) is a bromonitrobenzene. The C-Br bond forms the Grignard reagent, which adds to \\(CO_2\\) to give a magnesium carboxylate (B); hydrolysis gives the carboxylic acid (C) with COOH where Br was and the nitro group unchanged in position.\nSo 3-nitrobromobenzene gives 3-nitrobenzoic acid. Options (A) and (B) do not fit the formula or the product, (D) loses the nitro group instead of bromine, and (E) moves the substituent.\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 148,
+   "type": "MCQ",
+   "text": "Match the following:",
+   "options": [
+    {
+     "label": "A",
+     "text": "(i)-(b), (ii)-(c), (iii)-(e), (iv)-(d), (v)-(a)"
+    },
+    {
+     "label": "B",
+     "text": "(i)-(b), (ii)-(c), (iii)-(d), (iv)-(e), (v)-(a)"
+    },
+    {
+     "label": "C",
+     "text": "(i)-(e), (ii)-(c), (iii)-(b), (iv)-(d), (v)-(a)"
+    },
+    {
+     "label": "D",
+     "text": "(i)-(c), (ii)-(b), (iii)-(e), (iv)-(d), (v)-(a)"
+    },
+    {
+     "label": "E",
+     "text": "(i)-(b), (ii)-(c), (iii)-(a), (iv)-(d), (v)-(e)"
+    }
+   ],
+   "figure": true,
+   "subject": "Chemistry",
+   "chapter": "Amines",
+   "subtopic": "Diazonium Salts in Synthesis",
+   "difficulty": "Moderate",
+   "solution": "(i) Putting Br on the ring of 4-nitrotoluene: \\(Br_2\\) (b).\n(ii) Reducing \\(-NO_2\\) to \\(-NH_2\\): Sn/HCl (c).\n(iii) Converting \\(-NH_2\\) to \\(-N_2Cl\\): diazotisation with \\(NaNO_2\\)/HCl at 273 to 278 K (d).\n(iv) Replacing \\(-N_2Cl\\) by H: \\(H_3PO_2\\)/\\(H_2O\\) (e).\n(v) Oxidising the side chain \\(-CH_3\\) to \\(-COOH\\): \\(KMnO_4/OH^-\\) (a).\n\n**Answer: (B)**",
+   "answer": "B",
+   "crop": {
+    "page": 36,
+    "box": [
+     0.12,
+     0.047,
+     0.62,
+     0.186
+    ]
+   }
+  },
+  {
+   "n": 149,
+   "type": "MCQ",
+   "text": "The decreasing order of acid strength of the following is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(FCH_2COOH>NCCH_2COOH>NO_2CH_2COOH>ClCH_2COOH\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(CNCH_2COOH>O_2NCH_2COOH>FCH_2COOH>ClCH_2COOH\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(NO_2CH_2COOH>NCCH_2COOH>FCH_2COOH>ClCH_2COOH\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(NO_2CH_2COOH>FCH_2COOH>NCCH_2COOH>ClCH_2COOH\\)"
+    },
+    {
+     "label": "E",
+     "text": "\\(ClCH_2COOH>FCH_2COOH>NCCH_2COOH>NO_2CH_2COOH\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Acidity of Substituted Acids",
+   "difficulty": "Moderate",
+   "solution": "Electron-withdrawing groups stabilise the carboxylate ion and raise acidity. The order of electron withdrawal is \\(-NO_2>-CN>-F>-Cl\\), so the acid strength is \\(NO_2CH_2COOH>NCCH_2COOH>FCH_2COOH>ClCH_2COOH\\).\n\n**Answer: (C)**",
+   "answer": "C"
+  },
+  {
+   "n": 150,
+   "type": "MCQ",
+   "text": "Two forms of D-glucopyranose, are called",
+   "options": [
+    {
+     "label": "A",
+     "text": "enantiomers"
+    },
+    {
+     "label": "B",
+     "text": "anomers"
+    },
+    {
+     "label": "C",
+     "text": "epimers"
+    },
+    {
+     "label": "D",
+     "text": "diastereomers"
+    },
+    {
+     "label": "E",
+     "text": "tautomers"
+    }
+   ],
+   "figure": false,
+   "subject": "Chemistry",
+   "chapter": "Biomolecules",
+   "subtopic": "Anomers of Glucose",
+   "difficulty": "Easy",
+   "solution": "\\(\\alpha\\)-D-glucopyranose and \\(\\beta\\)-D-glucopyranose differ only in the configuration at C-1, the anomeric carbon, so they are called anomers.\n\n**Answer: (B)**",
+   "answer": "B"
+  }
+ ]
+}
