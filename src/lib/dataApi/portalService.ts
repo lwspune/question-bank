@@ -22,6 +22,7 @@ import {
   CHANGES_DAYS,
   CHANGES_PAGE_SIZE,
   PORTAL_MAX_ACTIVE_KEYS,
+  USAGE_ENDPOINTS,
   grantStatus,
   istDayStart,
   istToday,
@@ -153,7 +154,7 @@ const overviewFile = (f: { built_at: string; question_count: number; bytes: numb
 
 export type Overview = { exams: OverviewExam[]; usage: UsageLine[]; lastSync: string | null };
 
-const ENDPOINTS: DataEndpointName[] = ["changes", "snapshot", "exams", "question"];
+const ENDPOINTS: DataEndpointName[] = USAGE_ENDPOINTS;
 
 /** The overview page: licensed exams with their latest file, today's use, the last sync. */
 export async function loadOverview(

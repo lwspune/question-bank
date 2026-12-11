@@ -21,6 +21,7 @@ import {
   updatePartner,
 } from "@/lib/dataApi/partnerAdmin";
 import { cancelPartnerKey, createPartnerKey } from "@/lib/dataApi/portalService";
+import { resolveReport } from "@/lib/dataApi/reportsService";
 
 type Err = { ok: false; error: string };
 type Result<T = unknown> = ({ ok: true } & T) | Err;
@@ -30,6 +31,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const isId = (v: unknown): v is string => typeof v === "string" && UUID_RE.test(v);
 const LIST = "/superadmin/data-partners";
 const page = (partnerId: string) => `${LIST}/${partnerId}`;
+const REPORTS = `${LIST}/reports`;
 
 async function gate(): Promise<Err | { ok: true; userId: string }> {
   try {
@@ -184,5 +186,21 @@ export async function cancelKeyAction(partnerId: string, keyId: string): Promise
     return { ok: true };
   } catch (e) {
     return failed("cancel the key", e);
+  }
+}
+
+/** Closes a partner's report with a status and a note the partner reads (migration 0348). */
+export async function resolveReportAction(reportId: string, status: string, note: string): Promise<Result> {
+  const g = await gate();
+  if (!g.ok) return g;
+  if (!isId(reportId)) return { ok: false, error: "No such report." };
+  try {
+    const r = await resolveReport(createSupabaseAdminClient(), { id: reportId, status, note });
+    if (!r.ok) return { ok: false, error: r.message };
+    revalidatePath(REPORTS);
+    revalidatePath("/superadmin");
+    return { ok: true };
+  } catch (e) {
+    return failed("save the answer", e);
   }
 }

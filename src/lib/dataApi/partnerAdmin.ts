@@ -15,7 +15,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getExamByName } from "@/lib/exam/examContext";
 import { readAllPages } from "@/lib/supabase/readAllPages";
 import { loadExamSummaries } from "./service";
-import { grantStatus, istDayStart, istToday, usageLines, type AccessStatus, type DataEndpointName, type UsageLine } from "./portal";
+import { USAGE_ENDPOINTS, grantStatus, istDayStart, istToday, usageLines, type AccessStatus, type DataEndpointName, type UsageLine } from "./portal";
 import type { PortalKey } from "./portalService";
 import {
   validateGrantDates,
@@ -150,7 +150,7 @@ export type PartnerDetail = {
   lastCallAt: string | null;
 };
 
-const ENDPOINTS: DataEndpointName[] = ["changes", "snapshot", "exams", "question"];
+const ENDPOINTS: DataEndpointName[] = USAGE_ENDPOINTS;
 
 /** One partner whole, or null when there is no such partner. */
 export async function loadPartnerDetail(admin: SupabaseClient, partnerId: string, now: Date): Promise<PartnerDetail | null> {

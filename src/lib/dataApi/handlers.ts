@@ -16,6 +16,8 @@ import { buildDataQuestion } from "./payload";
 import { SNAPSHOT_BUCKET, SNAPSHOT_LINK_SECONDS, snapshotFileName, snapshotReply } from "./snapshot";
 import { buildExamSnapshot, dueSnapshots, latestSnapshot } from "./snapshotService";
 import { languageName, parseSnapshotLang } from "./languages";
+import { isUuid, parseReportInput, parseReportsQuery, encodeReportCursor, reportReply } from "./reports";
+import { examSlugs, fileReport, getPartnerReport, listPartnerReports } from "./reportsService";
 import {
   authorizeCall,
   examForSlug,
@@ -42,8 +44,8 @@ const ENDED_LISTED_DAYS = 30;
 const FEED_DEFAULT_LIMIT = 200;
 const FEED_MAX_LIMIT = 500;
 
-function ok(data: unknown): Response {
-  return Response.json({ ok: true, data }, { status: 200, headers: NO_STORE });
+function ok(data: unknown, status = 200): Response {
+  return Response.json({ ok: true, data }, { status, headers: NO_STORE });
 }
 
 function fail(code: DataApiErrorCode, message?: string, retryAfter?: number | null): Response {
@@ -204,6 +206,82 @@ export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext):
     if (error || !link) throw new Error(`snapshot link ${row.path}: ${error?.message ?? "none"}`);
     await recordRows(ctx.admin, g.auth.requestId, row.question_count);
     return ok(snapshotReply(row, slug, link.signedUrl, expiresAt));
+  });
+}
+
+/** POST /v1/reports: a partner tells us a question is wrong (migration 0348). */
+export function handleFileReport(req: Request, ctx: DataApiContext): Promise<Response> {
+  return guarded("file report", async () => {
+    // Host and key first, so a stranger learns nothing about what we take.
+    if (!isDataApiRequestHost(requestHost(req))) return fail("not_found");
+    if (!keyHashFromHeader(req.headers.get("authorization"))) return fail("invalid_key");
+    let raw: unknown;
+    try {
+      raw = await req.json();
+    } catch {
+      return fail("bad_request", "The body is not JSON.");
+    }
+    const input = parseReportInput(raw);
+    if (!input.ok) return fail("bad_request", input.message);
+
+    const g = await gate(req, ctx, "report", null);
+    if ("response" in g) return g.response;
+    const q = (await loadSharedQuestions(ctx.admin, [input.value.questionId])).get(input.value.questionId);
+    const licensed = q && g.auth.exams.some((e) => e.exam_id === q.examId && e.status === "active");
+    if (!q || !licensed) {
+      // Not counted against the day's reports.
+      await recordOutcome(ctx.admin, g.auth.requestId, "not_found");
+      return fail("not_found");
+    }
+    const { created, row } = await fileReport(ctx.admin, {
+      partnerId: g.auth.partnerId,
+      keyId: g.auth.keyId,
+      examId: q.examId,
+      report: input.value,
+    });
+    const slugs = await examSlugs(ctx.admin, [row.exam_id]);
+    await recordRows(ctx.admin, g.auth.requestId, 1);
+    return ok(reportReply(row, slugs.get(row.exam_id) ?? ""), created ? 201 : 200);
+  });
+}
+
+/** GET /v1/reports?limit=&status=&cursor= */
+export function handleReports(req: Request, ctx: DataApiContext): Promise<Response> {
+  return guarded("reports", async () => {
+    if (!isDataApiRequestHost(requestHost(req))) return fail("not_found");
+    if (!keyHashFromHeader(req.headers.get("authorization"))) return fail("invalid_key");
+    const query = parseReportsQuery(new URL(req.url).searchParams);
+    if (!query.ok) return fail("bad_request", query.message);
+
+    const g = await gate(req, ctx, "reports", null);
+    if ("response" in g) return g.response;
+    const page = await listPartnerReports(ctx.admin, {
+      partnerId: g.auth.partnerId,
+      limit: query.limit,
+      status: query.status,
+      cursor: query.cursor,
+      now: ctx.now ?? new Date(),
+    });
+    const slugs = await examSlugs(ctx.admin, page.rows.map((r) => r.exam_id));
+    await recordRows(ctx.admin, g.auth.requestId, page.rows.length);
+    return ok({
+      reports: page.rows.map((r) => reportReply(r, slugs.get(r.exam_id) ?? "")),
+      next_cursor: page.next ? encodeReportCursor(page.next) : null,
+      has_more: page.next !== null,
+    });
+  });
+}
+
+/** GET /v1/reports/{id} */
+export function handleReport(req: Request, id: string, ctx: DataApiContext): Promise<Response> {
+  return guarded("report", async () => {
+    const g = await gate(req, ctx, "reports", null);
+    if ("response" in g) return g.response;
+    const row = isUuid(id) ? await getPartnerReport(ctx.admin, g.auth.partnerId, id.toLowerCase()) : null;
+    await recordRows(ctx.admin, g.auth.requestId, row ? 1 : 0);
+    if (!row) return fail("not_found", "No such report, or it is not your company's.");
+    const slugs = await examSlugs(ctx.admin, [row.exam_id]);
+    return ok(reportReply(row, slugs.get(row.exam_id) ?? ""));
   });
 }
 

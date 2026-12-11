@@ -5,6 +5,7 @@ import { getSessionSuperadmin } from "@/lib/auth";
 import AppHeader from "@/components/AppHeader";
 import { countOrgs } from "@/lib/superadmin/admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { countOpenReports } from "@/lib/dataApi/reportsService";
 import { listTeacherAccessRequests } from "@/lib/teacherAccess/service";
 import { listContactMessages } from "@/lib/contact/service";
 import SuperadminConsole from "./SuperadminConsole";
@@ -15,9 +16,10 @@ export default async function SuperadminPage() {
   // Platform staff only — the cross-org console.
   if (!(await getSessionSuperadmin())) redirect("/browse");
 
-  const [orgCount, partnerCount, teacherRequests, contactMessages] = await Promise.all([
+  const [orgCount, partnerCount, openReports, teacherRequests, contactMessages] = await Promise.all([
     countOrgs(),
     countDataPartners(),
+    countOpenReports(createSupabaseAdminClient()),
     listTeacherAccessRequests(),
     listContactMessages(),
   ]);
@@ -60,6 +62,11 @@ export default async function SuperadminPage() {
               {partnerCount} on the data API. Hand out logins, switch exams on, manage keys.
             </span>
           </span>
+          {openReports > 0 ? (
+            <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-brand-foreground">
+              {openReports} open {openReports === 1 ? "report" : "reports"}
+            </span>
+          ) : null}
           <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
         </Link>
 

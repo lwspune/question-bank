@@ -200,7 +200,7 @@ describe.skipIf(!HAS_ENV)("the superadmin data-partners page (Phase 5)", { timeo
     expect(detail!.grants).toHaveLength(1);
     expect(detail!.grants[0]).toMatchObject({ examId, examName, startsOn: "2026-12-01", endsOn: "2027-05-31", status: "active" });
     expect(detail!.keys).toEqual([]);
-    expect(detail!.usage.map((u) => u.used)).toEqual([0, 0, 0]);
+    expect(detail!.usage.map((u) => u.used)).toEqual([0, 0, 0, 0]);
     expect(detail!.lastCallAt).toBeNull();
 
     expect(await loadPartnerDetail(admin, "00000000-0000-0000-0000-000000000000", new Date())).toBeNull();
