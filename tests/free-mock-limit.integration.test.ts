@@ -36,6 +36,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 import { takeSettingsTurn } from "./helpers/settingsTurn";
 
 const HAS_ENV =
@@ -122,7 +123,7 @@ describe.skipIf(!HAS_ENV)("free-mock limit (migration 0120)", () => {
       await mustSignIn(email, clients[role], { email, password: PASSWORD });
     }
 
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     const { data: q } = await admin
       .from("questions")
       .select("id")

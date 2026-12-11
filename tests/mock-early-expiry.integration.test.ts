@@ -18,6 +18,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 import { submitAttempt, EarlyExpiryError } from "@/lib/mocks/service";
 
 const HAS_ENV =
@@ -66,7 +67,7 @@ describe.skipIf(!HAS_ENV)("submitAttempt refuses an early 'time is up'", () => {
     userId = u.user!.id;
     await mustSignIn(email, student, { email, password: PASSWORD });
 
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     const { data: q } = await admin
       .from("questions")
       .select("id")

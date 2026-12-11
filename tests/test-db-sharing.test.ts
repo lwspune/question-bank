@@ -16,6 +16,14 @@
  *    42 borrows were unpinned when this was written; six were pinned then and
  *    36 remain, many harmless (they read a year or a subject), so this is a
  *    RATCHET: a file's count may only go down. Fixing one: lower its number here (or delete its line at 0).
+ *
+ * 3. BORROWED EXAMS (2026-12-11). A test that borrows "the first exam by name"
+ *    (`order("name").limit(1)`) can get another file's own exam: the collation
+ *    ignores case, so growth-snapshot's `growthtest-<run>` sorted before
+ *    "MHT-CET". mocks-rls hung its mock on it, growth-snapshot deleted its exam,
+ *    and the mock went with it (mock_tests.exam_id ON DELETE CASCADE): red on
+ *    CI for 044e2bcb4, green on every local run. Borrow a seeded exam by name:
+ *    helpers/seedExam.ts `seedExamId(admin)`.
  */
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -123,5 +131,26 @@ describe("borrowed bank questions: unpinned borrows only go down", () => {
     expect(unpinnedBorrows('admin.from("questions").select("id").order("created_at", { ascending: true }).limit(1);')).toBe(0);
     expect(unpinnedBorrows('admin.from("questions").select("id").eq("id", qid).limit(1);')).toBe(0);
     expect(unpinnedBorrows('admin.from("questions").insert(row).select("id").limit(1);')).toBe(0);
+  });
+});
+
+/** Picks an exam by sort position rather than by name: `from("exams") ... order("name") ... limit(`. */
+const FIRST_EXAM_BY_NAME = /from\(\s*["']exams["']\s*\)[^;]*?\.order\(\s*["']name["'][^;]*?\.limit\(/gs;
+
+describe("borrowed exams: a seeded exam by name, never the first by sort order", () => {
+  it("no test file picks an exam with order(name) + limit", () => {
+    const hits: string[] = [];
+    for (const p of testFiles()) {
+      if (rel(p) === "test-db-sharing.test.ts") continue; // its own samples below
+      const src = readFileSync(p, "utf8");
+      for (const m of src.matchAll(FIRST_EXAM_BY_NAME)) hits.push(`${rel(p)}:${src.slice(0, m.index).split("\n").length}`);
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("reads a first-by-name borrow as one and a full list as none", () => {
+    const multiLine = 'await admin\n  .from("exams")\n  .select("id")\n  .order("name")\n  .limit(1)\n  .single();';
+    expect([...multiLine.matchAll(FIRST_EXAM_BY_NAME)]).toHaveLength(1);
+    expect([...'admin.from("exams").select("id, name").order("name");'.matchAll(FIRST_EXAM_BY_NAME)]).toHaveLength(0);
   });
 });

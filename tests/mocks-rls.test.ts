@@ -16,6 +16,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -56,7 +57,7 @@ describe.skipIf(!HAS_ENV)("Mock attempt RLS", () => {
     // Borrow a real exam + a real PUBLIC question (for the answer FK).
     // Deterministic order — an unordered limit(1) picks an arbitrary exam
     // (the 2026-08-06 leaked fixture landed under MHT-CET by this accident).
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     const { data: q } = await admin
       .from("questions")
       .select("id")

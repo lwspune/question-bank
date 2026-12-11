@@ -23,6 +23,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { MAX_IDS } from "@/lib/sync/byIdsRequest";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -92,7 +93,7 @@ describe.skipIf(!HAS_ENV)("/api/questions/by-ids", () => {
     if (targetErr) throw new Error(`tracker target insert: ${targetErr.message}`);
 
     // Borrow live taxonomy — the payload builder reads subject/chapter names.
-    const { data: ex } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const ex = { id: await seedExamId(admin) };
     const { data: sb } = await admin
       .from("subjects")
       .select("id")
