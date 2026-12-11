@@ -231,6 +231,7 @@ Companies that take the question bank through the data API. Everything is on **/
 2. **Add a login** on its page: their email and a password ("Suggest" makes one). Send both to the company yourself. An email that already has a PYQ Vault account is refused: ask them for another address. The first login defaults to Owner.
 3. **Switch an exam on** with start and end dates. Only PYQs are shared, minus `data_never_shared`.
 4. The company signs in at data.pyqvault.com and makes its own keys (at most 5 working). Make one from the partner's page only when they ask; it is shown once.
+5. **Languages** (Phase 6a, migration 0347): tick the ones the contract names (Hindi, Marathi, Telugu, Bengali, Malayalam; none by default, English always). Questions then carry those translations in the API, and each language gets its own nightly file per exam. The first language file is built at 00:30 IST; for one at once, `npm run data:snapshots -- --exam=<slug> --lang=hi --apply` from the main checkout.
 
 **Status:** Paused = the API refuses every call (an unpaid invoice), the company keeps the data. Ended = refused, and the company must delete the data. **Set password** for a forgotten password; **Remove** deletes the login's account unless it also belongs to an organisation, another partner or the platform staff. Rules and writes: `lib/dataApi/partnerAdmin*.ts`.
 
