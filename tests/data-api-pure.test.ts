@@ -44,6 +44,7 @@ describe("errors", () => {
     expect(errorStatus("rate_limited")).toBe(429);
     expect(errorStatus("daily_limit")).toBe(429);
     expect(errorStatus("server_error")).toBe(500);
+    expect(errorStatus("snapshot_not_ready")).toBe(503);
   });
 
   it("wraps a code in the guide's envelope, with a message for every code", () => {

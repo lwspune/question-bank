@@ -8,10 +8,13 @@
  * (envelope, calls, errors, the question object). Replies are never cached.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { timingSafeEqual } from "node:crypto";
 import { decodeCursor, encodeCursor } from "./cursor";
 import { errorBody, errorStatus, type DataApiErrorCode } from "./errors";
 import { keyHashFromHeader } from "./keys";
 import { buildDataQuestion } from "./payload";
+import { SNAPSHOT_BUCKET, SNAPSHOT_LINK_SECONDS, snapshotReply } from "./snapshot";
+import { buildExamSnapshot, dueSnapshotExams, latestSnapshot } from "./snapshotService";
 import {
   authorizeCall,
   examForSlug,
@@ -155,6 +158,66 @@ export function handleQuestion(req: Request, id: string, ctx: DataApiContext): P
     await recordRows(ctx.admin, g.auth.requestId, 1);
     return ok(buildDataQuestion(q.row, ctx.supabaseUrl));
   });
+}
+
+/** GET /v1/exams/{exam}/snapshot */
+export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext): Promise<Response> {
+  return guarded("snapshot", async () => {
+    // Host and key first, so a stranger learns nothing about our exams.
+    if (!isDataApiRequestHost(requestHost(req))) return fail("not_found");
+    if (!keyHashFromHeader(req.headers.get("authorization"))) return fail("invalid_key");
+    const exam = await examForSlug(ctx.admin, slug);
+    if (!exam) return fail("bad_request", `No exam is called "${slug}".`);
+
+    const g = await gate(req, ctx, "snapshot", exam.id);
+    if ("response" in g) return g.response;
+
+    const row = await latestSnapshot(ctx.admin, exam.id);
+    if (!row) {
+      await recordRows(ctx.admin, g.auth.requestId, 0);
+      return fail("snapshot_not_ready");
+    }
+    // Signed by Supabase with the project's own secret, so the link lasts its full 24 hours.
+    const expiresAt = new Date(Date.now() + SNAPSHOT_LINK_SECONDS * 1000);
+    const { data: link, error } = await ctx.admin.storage
+      .from(SNAPSHOT_BUCKET)
+      .createSignedUrl(row.path, SNAPSHOT_LINK_SECONDS, { download: `${slug}-${row.built_at.slice(0, 10)}.jsonl.gz` });
+    if (error || !link) throw new Error(`snapshot link ${row.path}: ${error?.message ?? "none"}`);
+    await recordRows(ctx.admin, g.auth.requestId, row.question_count);
+    return ok(snapshotReply(row, slug, link.signedUrl, expiresAt));
+  });
+}
+
+export type SnapshotCronContext = { admin: SupabaseClient; supabaseUrl: string; secret: string | undefined; now?: Date };
+
+/**
+ * GET /api/cron/data-snapshots: builds the next exam due tonight, one per
+ * call, and says how many remain. The AWS stack's DataSnapshotFunction calls
+ * it at 00:30 IST until none remain (scripts/aws/prod-template.mjs). Refuses
+ * every call without CRON_SECRET set, rather than run open.
+ */
+export async function handleSnapshotCron(req: Request, ctx: SnapshotCronContext): Promise<Response> {
+  if (!ctx.secret) {
+    console.error("data snapshots cron: CRON_SECRET not set");
+    return Response.json({ ok: false, error: "not configured" }, { status: 503, headers: NO_STORE });
+  }
+  const given = Buffer.from(req.headers.get("authorization") ?? "");
+  const expected = Buffer.from(`Bearer ${ctx.secret}`);
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
+    return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: NO_STORE });
+  }
+  try {
+    const due = await dueSnapshotExams(ctx.admin, ctx.now);
+    if (due.length === 0) return Response.json({ ok: true, built: null, remaining: 0 }, { headers: NO_STORE });
+    const started = Date.now();
+    const rec = await buildExamSnapshot(ctx.admin, due[0], ctx.supabaseUrl, ctx.now);
+    const built = { exam_id: rec.exam_id, question_count: rec.question_count, bytes: rec.bytes, seconds: (Date.now() - started) / 1000 };
+    return Response.json({ ok: true, built, remaining: due.length - 1 }, { headers: NO_STORE });
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    console.error("data snapshots cron: failed", message);
+    return Response.json({ ok: false, error: message }, { status: 500, headers: NO_STORE });
+  }
 }
 
 /** Every other path on the data host. */

@@ -1836,6 +1836,54 @@ export type Database = {
         }
         Relationships: []
       }
+      data_snapshots: {
+        Row: {
+          built_at: string
+          bytes: number
+          created_at: string
+          cursor_id: number
+          cursor_xid: unknown
+          exam_id: string
+          id: number
+          path: string
+          question_count: number
+          sha256: string
+        }
+        ComputedFields: never
+        Insert: {
+          built_at: string
+          bytes: number
+          created_at?: string
+          cursor_id: number
+          cursor_xid: unknown
+          exam_id: string
+          id?: never
+          path: string
+          question_count: number
+          sha256: string
+        }
+        Update: {
+          built_at?: string
+          bytes?: number
+          created_at?: string
+          cursor_id?: number
+          cursor_xid?: unknown
+          exam_id?: string
+          id?: never
+          path?: string
+          question_count?: number
+          sha256?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_snapshots_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       db_health_snapshots: {
         Row: {
           blocks_total: number | null
@@ -7676,6 +7724,8 @@ export type Database = {
         Returns: Json
       }
       data_prune_logs: { Args: { p_before?: string }; Returns: Json }
+      data_snapshot_due: { Args: { p_now?: string }; Returns: string[] }
+      data_snapshot_head: { Args: { p_exam_id: string }; Returns: Json }
       defence_leads_after: {
         Args: {
           p_after_at: string
