@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { DocBlock } from "@/lib/dataApi/docs";
 import { parseInline } from "@/lib/dataApi/docsInline";
+import { slugify } from "@/lib/slug";
 
 /** One line of the guide, its `code`, **bold** and links as elements (never HTML). */
 function Inline({ text }: { text: string }) {
@@ -24,7 +25,7 @@ function Inline({ text }: { text: string }) {
 
 /** A heading's id, for links within the page. */
 export function headingId(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return slugify(text);
 }
 
 function Block({ b }: { b: DocBlock }): ReactNode {

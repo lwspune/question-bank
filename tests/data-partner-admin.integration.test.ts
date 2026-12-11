@@ -6,7 +6,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
+import { SIGN_IN_TEST_TIMEOUT_MS, signInWorks } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
 import { getExamByName } from "@/lib/exam/examContext";
 import { loadPortalAccount } from "@/lib/dataApi/portalService";
@@ -48,8 +48,7 @@ describe.skipIf(!HAS_ENV)("the superadmin data-partners page (Phase 5)", { timeo
 
   async function signsIn(address: string, password: string): Promise<SupabaseClient | null> {
     const client = anon();
-    const { error } = await client.auth.signInWithPassword({ email: address, password });
-    return error ? null : client;
+    return (await signInWorks(`partner login ${address}`, client, { email: address, password })) ? client : null;
   }
 
   async function newPartner(name: string): Promise<string> {
