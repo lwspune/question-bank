@@ -73,6 +73,11 @@ describe("the docs page names what the API does", () => {
     expect(allText).not.toMatch(/\[TO (CONFIRM|BE AGREED)/);
   });
 
+  it("is the live guide, not a draft", () => {
+    expect(allText).not.toMatch(/draft for review/i);
+    expect(allText).not.toMatch(/may change before launch/i);
+  });
+
   it("carries no leftover markup from the conversion and no em dashes", () => {
     expect(allText).not.toContain("****");
     expect(allText).not.toMatch(/—| – /);

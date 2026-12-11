@@ -19,10 +19,6 @@ export const DATA_DOCS_TITLE = "PYQ Vault Data API: partner guide";
 
 export const DATA_DOCS: DocBlock[] = [
   {
-    "kind": "p",
-    "text": "**Draft for review.** Field names and limits may change before launch. Please send comments to hello@pyqvault.com."
-  },
-  {
     "kind": "h2",
     "text": "What you get"
   },
