@@ -216,13 +216,12 @@ describe("the data host", () => {
     expect(isDataHost(null)).toBe(false);
   });
 
-  it("sends /v1 to the API and everything else to a 404", () => {
+  it("sends /v1 to the API and unknown paths to a 404 (the portal: data-portal-pure.test.ts)", () => {
     expect(dataHostDecision("/v1/exams", "")).toEqual({ kind: "rewrite", path: "/api/data/v1/exams" });
     expect(dataHostDecision("/v1/changes", "?exam=nda&cursor=c_1")).toEqual({
       kind: "rewrite",
       path: "/api/data/v1/changes?exam=nda&cursor=c_1",
     });
-    expect(dataHostDecision("/", "")).toEqual({ kind: "rewrite", path: "/api/data/not-found" });
     expect(dataHostDecision("/browse", "")).toEqual({ kind: "rewrite", path: "/api/data/not-found" });
     expect(dataHostDecision("/v1x", "")).toEqual({ kind: "rewrite", path: "/api/data/not-found" });
   });

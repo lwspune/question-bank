@@ -19,6 +19,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { AttemptLite, MockLite, PriorSend, Recipient, StudentLite } from "./recommend";
 import { isIntlOnlyStudent } from "@/lib/sites/intl";
 import { readTeacherIds } from "@/lib/teacher/accounts";
+import { readPartnerMemberIds } from "@/lib/dataApi/portalService";
 import { answeredShape } from "@/lib/mocks/answeredShape";
 import { isAnswered } from "@/lib/mocks/answers";
 
@@ -172,6 +173,8 @@ export async function readStudents(
   // Teacher-site accounts (migration 0320): every job reading this roster is
   // written for students, so they are left out on both sites.
   const teachers = await readTeacherIds(db);
+  // Data partner logins (data.pyqvault.com, 2026-12-11): company staff, not students.
+  const partners = await readPartnerMemberIds(db);
 
   const optOutById = new Map<string, boolean>();
   // intl.pyqvault.com students (2026-10-30): every job reading this roster is
@@ -197,7 +200,7 @@ export async function readStudents(
     if (error) throw new Error(`readStudents users: ${error.message}`);
     const batch = data?.users ?? [];
     for (const u of batch) {
-      if (staff.has(u.id) || teachers.has(u.id) || intlOnly.has(u.id) !== (site === "intl")) continue;
+      if (staff.has(u.id) || teachers.has(u.id) || partners.has(u.id) || intlOnly.has(u.id) !== (site === "intl")) continue;
       const meta = (u.user_metadata ?? null) as { full_name?: string; name?: string } | null;
       out.push({
         userId: u.id,
