@@ -78,19 +78,14 @@ part", Biology "any two of the following"). Chapter tests: 35 built as DRAFTS
 Class 12 papers written UNPUBLISHED (103 in all) and 15 more chapter tests as
 DRAFTS (Biology joined the chapter-test paper, 4 tests).
 
-**Trap: `--apply` without `--publish` UNPUBLISHES what is live.** Both builders
-write `published`/`status` from the flag on every row they touch, so
-`papers:build -- --exam=up-board-12 --apply` took the 40 live 2025-2026
-Class 12 papers off /question-papers on 2026-12-11 (republished within 15
-minutes). On an exam with live papers or tests, publish the new ones with
-`--publish` on push day, and write a chapter test with `--only=<slug>`, never
-the whole file.
+On 2026-12-11 `papers:build -- --exam=up-board-12 --apply` (no `--publish`)
+took the 40 live 2025-2026 Class 12 papers off /question-papers for about 15
+minutes: both builders wrote the flag on every row. Since then a rebuild keeps
+a live paper or test live (`src/lib/builders/keepLive.ts`).
 **Push day:** publish in the same step as the push. Papers: `papers:build --
 --exam=up-board-12 --apply --publish` (all 103, the live 40 stay live).
-Chapter tests: `build-sectional.ts --exam=up-board-12 --only=<slug> --apply
---publish` for each of the 15 slugs after the first 10 in
-`scripts/mocks/data/up-board-12-sectional.json` (the first 10 are already
-live).
+Chapter tests: `build-sectional.ts --exam=up-board-12 --apply --publish` (all
+25; the first 10 are already live).
 
 ## Language
 
