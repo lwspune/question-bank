@@ -64,6 +64,20 @@ describe("the docs page names what the API does", () => {
     for (const { code } of DATA_LANGUAGES) expect(allText, code).toContain(`\`${code}\``);
   });
 
+  it("states the settled licence rules: no AI training, credit optional, no placeholders left", () => {
+    const rules = DATA_DOCS.filter((b) => b.kind === "ul").flatMap((b) => b.items);
+    const ai = rules.find((r) => r.includes("AI"));
+    expect(ai).toBeDefined();
+    expect(ai).not.toMatch(/unless|contract/i);
+    expect(allText).toContain("Powered by PYQ Vault");
+    expect(allText).not.toMatch(/\[TO (CONFIRM|BE AGREED)/);
+  });
+
+  it("is the live guide, not a draft", () => {
+    expect(allText).not.toMatch(/draft for review/i);
+    expect(allText).not.toMatch(/may change before launch/i);
+  });
+
   it("carries no leftover markup from the conversion and no em dashes", () => {
     expect(allText).not.toContain("****");
     expect(allText).not.toMatch(/—| – /);

@@ -19,10 +19,6 @@ export const DATA_DOCS_TITLE = "PYQ Vault Data API: partner guide";
 
 export const DATA_DOCS: DocBlock[] = [
   {
-    "kind": "p",
-    "text": "**Draft for review.** Field names and limits may change before launch. Please send comments to hello@pyqvault.com."
-  },
-  {
     "kind": "h2",
     "text": "What you get"
   },
@@ -820,8 +816,8 @@ export const DATA_DOCS: DocBlock[] = [
     "items": [
       "**Your own app only.** Show the questions to your own users inside your own app or website. Do not sell, share or pass the data to anyone else, including partners and other companies in your group.",
       "**Behind sign-in, not on public pages.** Questions may be shown only to signed-in users. Do not publish them on pages that search engines can index.",
-      "**No training AI models** on the data unless your contract says you may. [TO CONFIRM]",
-      "**Credit:** [TO BE AGREED: whether your app must show \"Questions from PYQ Vault\".]",
+      "**No training AI models.** Do not use the data to train, fine-tune or test any AI model, or to build a dataset for one.",
+      "**Credit is your choice.** You may show \"Powered by PYQ Vault\" in your app. You do not have to.",
       "**Keep up with corrections.** Apply the changes feed at least once a week, so your students are not shown an answer we have already corrected.",
       "**When access to an exam ends, delete it.** Remove that exam's questions, solutions and figures from your systems, backups included, within 30 days of the end date, and confirm to us by email. The API stops serving the exam on the end date.",
       "**Keep keys safe** (see Keys and security) and tell us at once if one leaks.",

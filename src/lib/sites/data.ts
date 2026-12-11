@@ -50,6 +50,16 @@ export function isDataPagePath(pathname: string): boolean {
 }
 
 /**
+ * Whether the route Next rendered is a portal page, from the root layout's
+ * selected segments. On the data host the browser path is "/docs", not
+ * "/data/docs", so the path alone cannot tell on the server; the rendered
+ * route can, and says the same in the browser.
+ */
+export function isDataRoute(segments: readonly string[]): boolean {
+  return segments[0] === DATA_TREE.slice(1);
+}
+
+/**
  * Where www's /data pages move to: production www to the data origin,
  * localhost to data.localhost on the same port. null for any other host (a
  * preview), which then serves them as-is.
