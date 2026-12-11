@@ -74,10 +74,16 @@ describe("caches", () => {
 });
 
 describe("CloudFront", () => {
-  it("puts Origin Shield in Mumbai in front of both origins", () => {
-    for (const o of dist(buildProdTemplate(base)).Origins) {
-      expect(o.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
-    }
+  // Cost (2026-12-11): Origin Shield charges for every request that passes it, and most server
+  // requests cannot be cached, so on the function origins it was a toll with nothing back
+  // ($1.59 of the first 10 days). The static files keep it: they are cached for a year.
+  it("puts Origin Shield in Mumbai in front of the static files only, not the functions", () => {
+    const origins = dist(buildProdTemplate({ ...base, output: { ...output, origins: { ...output.origins, pdf: {} } } })).Origins;
+    const s3 = origins.find((o: any) => o.Id === "s3");
+    expect(s3.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
+    const fns = origins.filter((o: any) => o.Id !== "s3");
+    expect(fns.map((o: any) => o.Id).sort()).toEqual(["pdf", "server"]);
+    for (const o of fns) expect(o.OriginShield, o.Id).toBeUndefined();
   });
 
   it("sends the secret to the server, and the server holds the same secret", () => {
@@ -100,9 +106,16 @@ describe("CloudFront", () => {
     expect(run("intl.pyqvault.com")).toBeUndefined();
     expect(run("createquestionpaper.pyqvault.com")).toBeUndefined();
     expect(run("evil-pyqvault.com")).toBe("noindex, nofollow");
-    const assoc = (b: any) => b.FunctionAssociations.map((f: any) => f.EventType);
+    // Pages only (cost, 2026-12-11): the static files (scripts, styles, images, no HTML or PDF)
+    // are not pages a search engine lists, and each function run is billed.
+    const assoc = (b: any) => (b.FunctionAssociations ?? []).map((f: any) => f.EventType);
     const d = dist(buildProdTemplate(base));
-    for (const b of [d.DefaultCacheBehavior, ...d.CacheBehaviors]) expect(assoc(b)).toContain("viewer-response");
+    const server = [d.DefaultCacheBehavior, ...d.CacheBehaviors.filter((b: any) => b.TargetOriginId !== "s3")];
+    const s3 = d.CacheBehaviors.filter((b: any) => b.TargetOriginId === "s3");
+    expect(server.length).toBeGreaterThan(1);
+    expect(s3.length).toBeGreaterThan(0);
+    for (const b of server) expect(assoc(b)).toContain("viewer-response");
+    for (const b of s3) expect(assoc(b), b.PathPattern).toEqual([]);
   });
 
   it("shows the country and cache variant CloudFront saw, on the test address only", () => {
@@ -342,8 +355,8 @@ describe("PDF function", () => {
     const o = d.Origins.find((x: any) => x.Id === "pdf");
     expect(o.DomainName).toEqual({ "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] }] }] });
     expect(o.OriginCustomHeaders).toEqual([{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }]);
-    expect(o.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
-    const to = (p: string) => d.CacheBehaviors.find((b: any) => b.PathPattern === p)?.TargetOriginId;
+    expect(o.OriginShield).toBeUndefined(); // functions pass no Origin Shield (cost, 2026-12-11)
+    const to =(p: string) => d.CacheBehaviors.find((b: any) => b.PathPattern === p)?.TargetOriginId;
     expect(to("api/export")).toBe("pdf");
     expect(to("api/score/rimc/report*")).toBe("pdf");
     expect(to("_next/data/*")).toBe("server");

@@ -11,7 +11,7 @@
 //   `revalidate` work as on Vercel; the deploy seeds the table through the init function.
 // - the origin guard: CloudFront sends x-origin-verify, the server refuses anything without it
 //   (scripts/aws/originGuard.ts).
-// - noindex on any host but ours (a viewer-response function), so the stack can be proved on its
+// - noindex on any host but ours (a viewer-response function on the page paths), so the stack can be proved on its
 //   cloudfront.net address and keeps working unchanged once the domains point at it.
 // - the domains, only when a certificate (us-east-1) is given.
 // - the payment-check cron every 30 minutes, OFF until the switch (Vercel's runs until then): a small
@@ -29,6 +29,8 @@ const KNOWN_FUNCTIONS = ["pdf"];
 
 const CACHING_OPTIMIZED = "658327ea-f89d-4fab-a63d-7e88639e58f6";
 const ALL_VIEWER_EXCEPT_HOST = "b689b0a8-53d0-40ab-baf2-68738e2966ac";
+// On the static files only (cost, 2026-12-11): Origin Shield bills every request that passes it, and
+// most server requests cannot be cached, so on the function origins it was a charge with nothing back.
 const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
 const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com"];
 
@@ -188,7 +190,8 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
     CachedMethods: ["GET", "HEAD"],
     Compress: true,
     CachePolicyId: CACHING_OPTIMIZED,
-    FunctionAssociations: fnAssociations,
+    // No noindex function here (cost, 2026-12-11): scripts, styles and images are not pages a search
+    // engine lists (public/ holds no HTML or PDF), and every function run is billed.
   });
 
   const serverCode =
@@ -221,7 +224,6 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
     DomainName: { "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": [urlResource, "FunctionUrl"] }] }] },
     CustomOriginConfig: { OriginProtocolPolicy: "https-only", OriginSSLProtocols: ["TLSv1.2"], OriginReadTimeout: 60 },
     OriginCustomHeaders: [{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }],
-    OriginShield: ORIGIN_SHIELD,
   });
 
   const role = (name, statements) => ({
