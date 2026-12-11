@@ -143,9 +143,13 @@ export function settingParamName(name) {
 }
 
 /**
- * @param {{ output: any, codeMode: "zip" | "image", settingNames: string[] }} input
+ * @param {{ output: any, codeMode: "zip" | "image", settingNames: string[], serverArch?: "arm64" | "x86_64" }} input
+ *   serverArch: the server function's chip, picked by the deploy from the built bundle
+ *   (server-arch.mjs). ARM is 20% cheaper per second (cost, owner 2026-12-11); x86 by default.
  */
-export function buildProdTemplate({ output, codeMode, settingNames }) {
+export function buildProdTemplate({ output, codeMode, settingNames, serverArch = "x86_64" }) {
+  if (!["arm64", "x86_64"].includes(serverArch)) throw new Error(`server chip not allowed: ${serverArch}`);
+  if (serverArch === "arm64" && codeMode === "image") throw new Error("ARM needs the zip: the container image is built for x86");
   const origins = output?.origins ?? {};
   if (!origins.s3) throw new Error("OpenNext output has no s3 origin");
   if (!origins.default) throw new Error("OpenNext output has no default server origin");
@@ -376,8 +380,10 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
           Role: { "Fn::GetAtt": ["ServerRole", "Arn"] },
           ...serverCode,
           ...(codeMode === "image" ? {} : { Runtime: RUNTIME }),
-          Architectures: ["x86_64"],
-          MemorySize: 2048,
+          Architectures: [serverArch],
+          // 1536 (cost, owner 2026-12-11; was 2048): the measured peak, 1,535 MB on 2026-12-11, was
+          // with headless Chrome still in the server. Chrome now runs in the PDF function.
+          MemorySize: 1536,
           Timeout: 60,
           Environment: { Variables: serverEnv },
         },
@@ -701,13 +707,13 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop())) {
-  const [file, codeMode, settingsFile, out] = process.argv.slice(2);
+  const [file, codeMode, settingsFile, out, serverArch = "x86_64"] = process.argv.slice(2);
   if (!file || !["zip", "image"].includes(codeMode) || !settingsFile || !out) {
-    console.error("usage: prod-template.mjs <open-next.output.json> <zip|image> <settings.json> <out.json>");
+    console.error("usage: prod-template.mjs <open-next.output.json> <zip|image> <settings.json> <out.json> [arm64|x86_64]");
     process.exit(2);
   }
   const settingNames = Object.keys(JSON.parse(readFileSync(settingsFile, "utf8"))).filter((n) => !RESERVED.test(n)).sort();
-  const t = buildProdTemplate({ output: JSON.parse(readFileSync(file, "utf8")), codeMode, settingNames });
+  const t = buildProdTemplate({ output: JSON.parse(readFileSync(file, "utf8")), codeMode, settingNames, serverArch });
   writeFileSync(out, JSON.stringify(t, null, 1));
-  console.log(`template: ${codeMode}, ${settingNames.length} settings (names only): ${settingNames.join(" ")}`);
+  console.log(`template: ${codeMode}, server on ${serverArch}, ${settingNames.length} settings (names only): ${settingNames.join(" ")}`);
 }
