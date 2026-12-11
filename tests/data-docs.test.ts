@@ -4,6 +4,7 @@ import { parseInline } from "@/lib/dataApi/docsInline";
 import { DATA_API_ERRORS } from "@/lib/dataApi/errors";
 import { CHANGE_REASONS } from "@/lib/dataApi/portal";
 import { newApiKey } from "@/lib/dataApi/keys";
+import { DATA_LANGUAGES } from "@/lib/dataApi/languages";
 
 // data.pyqvault.com/docs shows the partner guide, the API's contract. These
 // checks keep the page and the API saying the same thing.
@@ -47,6 +48,12 @@ describe("the docs page names what the API does", () => {
     expect(allText).toContain("500 a day");
     expect(allText).toContain("60 calls a minute");
     expect(allText).toContain("01:00 to 04:00 IST");
+  });
+
+  it("explains translations: the field, the language files and every language code", () => {
+    expect(allText).toContain("`translations`");
+    expect(allText).toContain("?lang=");
+    for (const { code } of DATA_LANGUAGES) expect(allText, code).toContain(`\`${code}\``);
   });
 
   it("carries no leftover markup from the conversion and no em dashes", () => {

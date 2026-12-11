@@ -8,6 +8,7 @@ import { decodeCursor, encodeCursor } from "@/lib/dataApi/cursor";
 import { errorBody, errorStatus, DATA_API_ERRORS } from "@/lib/dataApi/errors";
 import { keyHashFromHeader, newApiKey } from "@/lib/dataApi/keys";
 import { buildDataQuestion, monthNumber, type DataQuestionRow } from "@/lib/dataApi/payload";
+import { DATA_LANGUAGES, isDataLanguage, languageName, parseSnapshotLang } from "@/lib/dataApi/languages";
 import { dataHostDecision, isDataHost, isDataApiRequestHost } from "@/lib/sites/data";
 
 describe("cursor", () => {
@@ -132,6 +133,7 @@ describe("the question object", () => {
       solution_image: null,
       notice: null,
       free_mark: false,
+      translations: {},
     });
   });
 
@@ -231,5 +233,64 @@ describe("the data host", () => {
     expect(isDataApiRequestHost("localhost:3000")).toBe(true);
     expect(isDataApiRequestHost("www.pyqvault.com")).toBe(false);
     expect(isDataApiRequestHost("createquestionpaper.pyqvault.com")).toBe(false);
+  });
+});
+
+describe("languages", () => {
+  it("are the five the bank holds translations in, by code", () => {
+    expect(DATA_LANGUAGES.map((l) => l.code)).toEqual(["hi", "mr", "te", "bn", "ml"]);
+    expect(languageName("te")).toBe("Telugu");
+    expect(isDataLanguage("hi")).toBe(true);
+    expect(isDataLanguage("en")).toBe(false);
+    expect(isDataLanguage("fr")).toBe(false);
+  });
+
+  it("reads a snapshot's ?lang=: none or en is the English file, a known code its own file", () => {
+    expect(parseSnapshotLang(null)).toEqual({ ok: true, lang: "en" });
+    expect(parseSnapshotLang("en")).toEqual({ ok: true, lang: "en" });
+    expect(parseSnapshotLang("mr")).toEqual({ ok: true, lang: "mr" });
+    expect(parseSnapshotLang("MR")).toEqual({ ok: false });
+    expect(parseSnapshotLang("fr")).toEqual({ ok: false });
+  });
+});
+
+describe("the question's translations", () => {
+  const TRANSLATED: DataQuestionRow = {
+    ...ROW,
+    translations: {
+      hi: { text: "तार को दोगुना खींचा जाता है", context: null, solution: "प्रतिरोध \\(4R\\) हो जाता है।", options: { C: "\\(4R\\)", A: "\\(R/2\\)" } },
+      mr: { text: "तार ताणली", context: "संदर्भ", solution: null, options: {} },
+    },
+  };
+
+  it("carries only the languages asked for, each with every option label in order", () => {
+    const q = buildDataQuestion(TRANSLATED, SUPABASE, ["hi"]);
+    expect(q.translations).toEqual({
+      hi: {
+        text: "तार को दोगुना खींचा जाता है",
+        context: null,
+        solution: "प्रतिरोध \\(4R\\) हो जाता है।",
+        options: [
+          { label: "A", text: "\\(R/2\\)" },
+          { label: "B", text: null },
+          { label: "C", text: "\\(4R\\)" },
+          { label: "D", text: null },
+        ],
+      },
+    });
+  });
+
+  it("leaves out a language the question has no translation in", () => {
+    expect(Object.keys(buildDataQuestion(TRANSLATED, SUPABASE, ["mr", "te"]).translations)).toEqual(["mr"]);
+  });
+
+  it("carries none when no language is asked for, as in the shared English file", () => {
+    expect(buildDataQuestion(TRANSLATED, SUPABASE).translations).toEqual({});
+    expect(buildDataQuestion(TRANSLATED, SUPABASE, []).translations).toEqual({});
+  });
+
+  it("gives a numeric or written question no option list in any language", () => {
+    const q = buildDataQuestion({ ...TRANSLATED, question_format: "numeric", numeric_answer: 4, options: [] }, SUPABASE, ["hi"]);
+    expect(q.translations.hi?.options).toEqual([]);
   });
 });

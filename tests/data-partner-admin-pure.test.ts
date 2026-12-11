@@ -9,6 +9,7 @@ import {
   PARTNER_STATUSES,
   partnerStatusLabel,
   validateGrantDates,
+  validateLanguages,
   validateLoginInput,
   validatePartnerInput,
   validatePartnerStatus,
@@ -104,5 +105,19 @@ describe("validateGrantDates", () => {
   it("refuses a missing or impossible date", () => {
     expect(validateGrantDates("", "2027-01-01").ok).toBe(false);
     expect(validateGrantDates("2027-01-01", "2027-13-01").ok).toBe(false);
+  });
+});
+
+describe("validateLanguages", () => {
+  it("keeps the ticked languages once each, in the list's own order", () => {
+    expect(validateLanguages(["te", "hi", "te"])).toEqual({ ok: true, languages: ["hi", "te"] });
+    expect(validateLanguages([])).toEqual({ ok: true, languages: [] });
+  });
+
+  it("refuses English, an unknown code or anything that is not a list of codes", () => {
+    expect(validateLanguages(["en"]).ok).toBe(false);
+    expect(validateLanguages(["fr"]).ok).toBe(false);
+    expect(validateLanguages("hi").ok).toBe(false);
+    expect(validateLanguages([1]).ok).toBe(false);
   });
 });

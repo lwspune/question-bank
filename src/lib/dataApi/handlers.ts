@@ -13,14 +13,18 @@ import { decodeCursor, encodeCursor } from "./cursor";
 import { errorBody, errorStatus, type DataApiErrorCode } from "./errors";
 import { keyHashFromHeader } from "./keys";
 import { buildDataQuestion } from "./payload";
-import { SNAPSHOT_BUCKET, SNAPSHOT_LINK_SECONDS, snapshotReply } from "./snapshot";
-import { buildExamSnapshot, dueSnapshotExams, latestSnapshot } from "./snapshotService";
+import { SNAPSHOT_BUCKET, SNAPSHOT_LINK_SECONDS, snapshotFileName, snapshotReply } from "./snapshot";
+import { buildExamSnapshot, dueSnapshots, latestSnapshot } from "./snapshotService";
+import { languageName, parseSnapshotLang } from "./languages";
 import {
   authorizeCall,
   examForSlug,
   loadExamSummaries,
+  loadPartnerLanguages,
   loadSharedQuestions,
+  loadTranslationCounts,
   readFeed,
+  recordOutcome,
   recordRows,
   type AuthResult,
   type DataEndpoint,
@@ -86,10 +90,15 @@ export function handleExams(req: Request, ctx: DataApiContext): Promise<Response
     const today = todayIst(ctx.now ?? new Date());
     const cutoff = new Date(Date.parse(`${today}T00:00:00Z`) - ENDED_LISTED_DAYS * 86_400_000).toISOString().slice(0, 10);
     const listed = g.auth.exams.filter((e) => e.status === "active" || (e.status === "ended" && e.ends_on >= cutoff));
-    const summaries = await loadExamSummaries(ctx.admin, listed.map((e) => e.exam_id));
+    const langs = await loadPartnerLanguages(ctx.admin, g.auth.partnerId);
+    const [summaries, counts] = await Promise.all([
+      loadExamSummaries(ctx.admin, listed.map((e) => e.exam_id)),
+      loadTranslationCounts(ctx.admin, listed.map((e) => e.exam_id), langs),
+    ]);
     const exams = listed.flatMap((e) => {
       const s = summaries.get(e.exam_id);
       if (!s) return [];
+      const perLang = counts.get(e.exam_id);
       return [{
         slug: getExamByName(s.name)?.slug ?? slugifyName(s.name),
         name: s.name,
@@ -97,6 +106,7 @@ export function handleExams(req: Request, ctx: DataApiContext): Promise<Response
         question_count: s.questionCount,
         access_until: e.ends_on,
         status: e.status,
+        languages: langs.map((code) => ({ code, name: languageName(code), question_count: perLang?.get(code) ?? 0 })),
       }];
     });
     await recordRows(ctx.admin, g.auth.requestId, exams.length);
@@ -129,13 +139,14 @@ export function handleChanges(req: Request, ctx: DataApiContext): Promise<Respon
     if (!page.ok) return fail("cursor_expired");
 
     const upsertIds = page.changes.filter((c) => c.action === "upsert").map((c) => c.question_id);
-    const questions = await loadSharedQuestions(ctx.admin, upsertIds);
+    const langs = await loadPartnerLanguages(ctx.admin, g.auth.partnerId);
+    const questions = await loadSharedQuestions(ctx.admin, upsertIds, langs);
     const changes = page.changes.flatMap((c) => {
       if (c.action === "remove") return [{ action: "remove", id: c.question_id, reasons: c.reasons }];
       const q = questions.get(c.question_id);
       // Not shared any more since this entry was logged: its remove follows later in the feed.
       if (!q || q.examId !== exam.id) return [];
-      const question = buildDataQuestion(q.row, ctx.supabaseUrl);
+      const question = buildDataQuestion(q.row, ctx.supabaseUrl, langs);
       return [{ action: "upsert", id: c.question_id, version: question.version, reasons: c.reasons, question }];
     });
     await recordRows(ctx.admin, g.auth.requestId, changes.length);
@@ -149,18 +160,19 @@ export function handleQuestion(req: Request, id: string, ctx: DataApiContext): P
     const g = await gate(req, ctx, "question", null);
     if ("response" in g) return g.response;
     if (!UUID_RE.test(id)) return fail("not_found");
-    const q = (await loadSharedQuestions(ctx.admin, [id])).get(id);
+    const langs = await loadPartnerLanguages(ctx.admin, g.auth.partnerId);
+    const q = (await loadSharedQuestions(ctx.admin, [id], langs)).get(id);
     const licensed = q && g.auth.exams.some((e) => e.exam_id === q.examId && e.status === "active");
     if (!q || !licensed) {
       await recordRows(ctx.admin, g.auth.requestId, 0);
       return fail("not_found");
     }
     await recordRows(ctx.admin, g.auth.requestId, 1);
-    return ok(buildDataQuestion(q.row, ctx.supabaseUrl));
+    return ok(buildDataQuestion(q.row, ctx.supabaseUrl, langs));
   });
 }
 
-/** GET /v1/exams/{exam}/snapshot */
+/** GET /v1/exams/{exam}/snapshot?lang= */
 export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext): Promise<Response> {
   return guarded("snapshot", async () => {
     // Host and key first, so a stranger learns nothing about our exams.
@@ -168,11 +180,18 @@ export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext):
     if (!keyHashFromHeader(req.headers.get("authorization"))) return fail("invalid_key");
     const exam = await examForSlug(ctx.admin, slug);
     if (!exam) return fail("bad_request", `No exam is called "${slug}".`);
+    const lang = parseSnapshotLang(new URL(req.url).searchParams.get("lang"));
+    if (!lang.ok) return fail("bad_request", "lang must be one of hi, mr, te, bn, ml, or left out for English.");
 
     const g = await gate(req, ctx, "snapshot", exam.id);
     if ("response" in g) return g.response;
+    if (lang.lang !== "en" && !(await loadPartnerLanguages(ctx.admin, g.auth.partnerId)).includes(lang.lang)) {
+      // Not counted against the day's snapshot calls.
+      await recordOutcome(ctx.admin, g.auth.requestId, "language_not_licensed");
+      return fail("language_not_licensed");
+    }
 
-    const row = await latestSnapshot(ctx.admin, exam.id);
+    const row = await latestSnapshot(ctx.admin, exam.id, lang.lang);
     if (!row) {
       await recordRows(ctx.admin, g.auth.requestId, 0);
       return fail("snapshot_not_ready");
@@ -181,7 +200,7 @@ export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext):
     const expiresAt = new Date(Date.now() + SNAPSHOT_LINK_SECONDS * 1000);
     const { data: link, error } = await ctx.admin.storage
       .from(SNAPSHOT_BUCKET)
-      .createSignedUrl(row.path, SNAPSHOT_LINK_SECONDS, { download: `${slug}-${row.built_at.slice(0, 10)}.jsonl.gz` });
+      .createSignedUrl(row.path, SNAPSHOT_LINK_SECONDS, { download: snapshotFileName(slug, row) });
     if (error || !link) throw new Error(`snapshot link ${row.path}: ${error?.message ?? "none"}`);
     await recordRows(ctx.admin, g.auth.requestId, row.question_count);
     return ok(snapshotReply(row, slug, link.signedUrl, expiresAt));
@@ -191,8 +210,9 @@ export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext):
 export type SnapshotCronContext = { admin: SupabaseClient; supabaseUrl: string; secret: string | undefined; now?: Date };
 
 /**
- * GET /api/cron/data-snapshots: builds the next exam due tonight, one per
- * call, and says how many remain. The AWS stack's DataSnapshotFunction calls
+ * GET /api/cron/data-snapshots: builds the next file due tonight (an exam in
+ * English or in one of its partners' languages), one per call, and says how
+ * many remain. The AWS stack's DataSnapshotFunction calls
  * it at 00:30 IST until none remain (scripts/aws/prod-template.mjs). Refuses
  * every call without CRON_SECRET set, rather than run open.
  */
@@ -207,11 +227,11 @@ export async function handleSnapshotCron(req: Request, ctx: SnapshotCronContext)
     return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: NO_STORE });
   }
   try {
-    const due = await dueSnapshotExams(ctx.admin, ctx.now);
+    const due = await dueSnapshots(ctx.admin, ctx.now);
     if (due.length === 0) return Response.json({ ok: true, built: null, remaining: 0 }, { headers: NO_STORE });
     const started = Date.now();
-    const rec = await buildExamSnapshot(ctx.admin, due[0], ctx.supabaseUrl, ctx.now);
-    const built = { exam_id: rec.exam_id, question_count: rec.question_count, bytes: rec.bytes, seconds: (Date.now() - started) / 1000 };
+    const rec = await buildExamSnapshot(ctx.admin, due[0].examId, ctx.supabaseUrl, ctx.now, due[0].lang);
+    const built = { exam_id: rec.exam_id, lang: rec.lang, question_count: rec.question_count, bytes: rec.bytes, seconds: (Date.now() - started) / 1000 };
     return Response.json({ ok: true, built, remaining: due.length - 1 }, { headers: NO_STORE });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);

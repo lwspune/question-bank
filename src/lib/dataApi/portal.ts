@@ -82,6 +82,7 @@ export const CHANGE_REASONS = {
   details_changed: "Sitting or format details changed",
   free_mark: "Now a free mark",
   no_longer_shared: "Removed from your licence",
+  translation_changed: "Translation added or changed",
 } as const;
 
 export type ChangeReason = keyof typeof CHANGE_REASONS;

@@ -20,6 +20,7 @@ import {
   removePartnerLogin,
   resetPartnerLoginPassword,
   setPartnerGrant,
+  setPartnerLanguages,
   updatePartner,
 } from "@/lib/dataApi/partnerAdmin";
 
@@ -203,6 +204,20 @@ describe.skipIf(!HAS_ENV)("the superadmin data-partners page (Phase 5)", { timeo
     expect(detail!.lastCallAt).toBeNull();
 
     expect(await loadPartnerDetail(admin, "00000000-0000-0000-0000-000000000000", new Date())).toBeNull();
+  });
+
+  it("sets the languages a partner receives, and refuses an unknown one without writing", async () => {
+    expect(await setPartnerLanguages(admin, partnerId, ["te", "hi"])).toEqual({ ok: true });
+    const { data } = await admin.from("data_partners").select("languages").eq("id", partnerId).single();
+    expect(data).toEqual({ languages: ["hi", "te"] });
+    expect((await loadPartnerDetail(admin, partnerId, new Date()))!.partner.languages).toEqual(["hi", "te"]);
+
+    expect((await setPartnerLanguages(admin, partnerId, ["fr"])).ok).toBe(false);
+    expect((await setPartnerLanguages(admin, "00000000-0000-0000-0000-000000000000", ["hi"])).ok).toBe(false);
+    const { data: still } = await admin.from("data_partners").select("languages").eq("id", partnerId).single();
+    expect(still).toEqual({ languages: ["hi", "te"] });
+
+    expect(await setPartnerLanguages(admin, partnerId, [])).toEqual({ ok: true });
   });
 
   it("lists every partner with its counts", async () => {

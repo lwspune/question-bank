@@ -319,6 +319,85 @@ describe.skipIf(!HAS_ENV)("data API database rules (migration 0344)", () => {
     });
   });
 
+  describe("translations (migration 0347)", () => {
+    async function options(id: string): Promise<{ id: string; label: string }[]> {
+      await must(
+        admin.from("options").insert(["A", "B"].map((label) => ({ question_id: id, label, text: label, is_correct: label === "A" }))),
+        "options",
+      );
+      const { data } = await admin.from("options").select("id, label").eq("question_id", id).order("label");
+      return (data ?? []) as { id: string; label: string }[];
+    }
+
+    it("logs a translation added, edited or removed as translation_changed, and bumps the version", async () => {
+      const id = await question();
+      const opts = await options(id);
+      await must(admin.from("question_translations").insert({ question_id: id, lang: "hi", text: `प्रश्न ${RUN_ID}`, solution: "क्योंकि" }), "add");
+      await must(
+        admin.from("option_translations").insert(opts.map((o) => ({ option_id: o.id, lang: "hi", text: `विकल्प ${o.label}` }))),
+        "add options",
+      );
+      await must(admin.from("question_translations").update({ solution: "सुधारा" }).eq("question_id", id).eq("lang", "hi"), "edit");
+      await must(admin.from("option_translations").update({ text: "नया" }).eq("option_id", opts[0].id).eq("lang", "hi"), "edit option");
+      await must(admin.from("option_translations").delete().eq("option_id", opts[1].id).eq("lang", "hi"), "remove option");
+      await must(admin.from("question_translations").delete().eq("question_id", id).eq("lang", "hi"), "remove");
+      expect((await changes(id)).map((c) => c.reasons)).toEqual([
+        ["added"],
+        ["text_changed"],
+        ["translation_changed"],
+        ["translation_changed"],
+        ["translation_changed"],
+        ["translation_changed"],
+        ["translation_changed"],
+        ["translation_changed"],
+      ]);
+      expect(await version(id)).toBe(8);
+    });
+
+    it("logs nothing when a translation is saved again unchanged, or only its time moves", async () => {
+      const id = await question();
+      await must(admin.from("question_translations").insert({ question_id: id, lang: "mr", text: `मराठी ${RUN_ID}` }), "add");
+      const before = (await changes(id)).length;
+      await must(admin.from("question_translations").update({ text: `मराठी ${RUN_ID}` }).eq("question_id", id).eq("lang", "mr"), "same");
+      await must(
+        admin.from("question_translations").update({ updated_at: new Date().toISOString() }).eq("question_id", id).eq("lang", "mr"),
+        "time",
+      );
+      expect(await changes(id)).toHaveLength(before);
+    });
+
+    it("logs nothing for a question that is not shared", async () => {
+      const id = await question({ visibility: "PRIVATE" });
+      await must(admin.from("question_translations").insert({ question_id: id, lang: "te", text: "తెలుగు" }), "add");
+      expect(await changes(id)).toEqual([]);
+    });
+
+    it("lets a partner hold only the languages we translate into", async () => {
+      const p = await partner("Languages Co");
+      await must(admin.from("data_partners").update({ languages: ["hi", "mr", "te", "bn", "ml"] }).eq("id", p), "all five");
+      const { error } = await admin.from("data_partners").update({ languages: ["hi", "fr"] }).eq("id", p);
+      expect(error?.code).toBe("23514");
+      const { data } = await admin.from("data_partners").select("languages").eq("id", p).single();
+      expect(data?.languages).toEqual(["hi", "mr", "te", "bn", "ml"]);
+    });
+
+    it("counts each exam's shared questions with a translation, per language", async () => {
+      const shared = await question();
+      const hidden = await question({ visibility: "PRIVATE" });
+      for (const q of [shared, hidden]) {
+        await must(admin.from("question_translations").insert({ question_id: q, lang: "bn", text: `বাংলা ${q}` }), "bn");
+      }
+      const count = async () => {
+        const { data, error } = await admin.rpc("data_translation_counts", { p_exam_ids: [examId], p_langs: ["bn", "ml"] });
+        if (error) throw new Error(`counts: ${error.message}`);
+        return (data as { exam_id: string; lang: string; question_count: number }[]).find((r) => r.lang === "bn")?.question_count ?? 0;
+      };
+      const withOne = await count();
+      await must(admin.from("question_translations").delete().eq("question_id", shared).eq("lang", "bn"), "drop");
+      expect(withOne - (await count())).toBe(1);
+    });
+  });
+
   describe("the feed reader", () => {
     it("returns an exam's changes after a cursor in order, a page at a time", async () => {
       const first = await question();
