@@ -223,6 +223,17 @@ Creators are students or teachers who post short videos about PYQ Vault. Each ea
 - **Readout:** `scripts/creators/readout.sql` (sign-ups, buyers, purchases per creator); experiment `creators` on `/dashboard/growth`.
 - **Not code, the owner's agreement:** 18+, "#ad" or "paid partnership with PYQ Vault" on every video, their own account, no promised marks; TDS on commission is for the CA.
 
+### Data partners: setting up a company (data.pyqvault.com, Phase 5, 2026-12-11)
+
+Companies that take the question bank through the data API. Everything is on **/superadmin/data-partners** (superadmin only); the partner guide is the contract (https://claude.ai/artifact/TpJWg7KbmfimzUSzyib3EX).
+
+1. **New partner:** company name, contact email, licence end (optional; after it every exam stops), notes (only you see them).
+2. **Add a login** on its page: their email and a password ("Suggest" makes one). Send both to the company yourself. An email that already has a PYQ Vault account is refused: ask them for another address. The first login defaults to Owner.
+3. **Switch an exam on** with start and end dates. Only PYQs are shared, minus `data_never_shared`.
+4. The company signs in at data.pyqvault.com and makes its own keys (at most 5 working). Make one from the partner's page only when they ask; it is shown once.
+
+**Status:** Paused = the API refuses every call (an unpaid invoice), the company keeps the data. Ended = refused, and the company must delete the data. **Set password** for a forgotten password; **Remove** deletes the login's account unless it also belongs to an organisation, another partner or the platform staff. Rules and writes: `lib/dataApi/partnerAdmin*.ts`.
+
 ### Score calculator booklet codes (migration 0324, 2026-12-06)
 
 The RIMC calculator (`/score-calculator/rimc`) marks GK booklet code D; a student with another code signs in and sends photos of the GK question pages. Each upload emails the superadmins ("Booklet code B photos ..."). To add the code, in a Claude session from the main checkout:
