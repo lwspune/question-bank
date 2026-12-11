@@ -65,8 +65,15 @@ host but ours; www and Vercel are untouched.
   RAZORPAY_WEBHOOK_SECRET) join only at deploy time, from GitHub secrets; a missing one stops the
   deploy. CRON_SECRET is made once by the deploy (Parameter Store `/pyqvault-prod/cron-secret`):
   only AWS's schedule and AWS's server use it. PADDLE_ENV is read by no code.
+- **Cost cuts (2026-12-11; first 10 days $15.04, ~2/3 of it the server function):** (1) each deploy
+  uploads its stored pages (4.9 GB, ~20,700 files) under `_cache/<build id>/`, and nothing deleted old
+  builds'; after a deploy succeeds, `prune-cache.mjs` deletes all but the live build and the one before
+  it (record `_deploys/live-build.txt`; spec `tests/aws-prune-cache.test.ts`). Old builds' DynamoDB tag
+  rows stay on purpose (deleting is billed like writing); the deploy prints the table's size. (2) Origin
+  Shield only on the S3 origin: it bills every request passing it, and most server requests cannot be
+  cached. (3) The noindex function only on page paths, not static files.
 - **Files:** `prod-template.mjs` (spec `tests/aws-prod-template.test.ts`), `prod-params.mjs`,
-  `prod-deploy.sh`, `prod-storage.json`.
+  `prod-deploy.sh`, `prune-cache.mjs`, `prod-storage.json`.
 - **Adding a domain** (done once, for createquestionpaper.pyqvault.com, 2026-12-05): add it to
   `CERT_DOMAINS` with a NEW idempotency token (`cert-template.mjs`), to `WEB_NAMES` + the CAA list
   (`dns-template.mjs`), to `OUR_DOMAINS` (`prod-template.mjs`, or CloudFront marks it noindex) and
