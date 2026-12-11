@@ -109,7 +109,8 @@ export type MockGradeQuestion = {
   /**
    * How a multiple-select question (answer kind "msq") is marked: "exact" (UCEED 2019-2021:
    * the whole set or the penalty) or "partial" (IIT Bombay from 2022: +1 per correct tick
-   * when some are missing and none is wrong). Absent = "exact".
+   * when some are missing and none is wrong) or "proportional" (WBJEE Category 3: the marks
+   * times the share of correct options ticked). Absent = "exact".
    */
   msqScheme?: MsqScheme;
 };
@@ -172,7 +173,7 @@ export function questionOutcome(
   if (q.answer?.kind === "msq") {
     const scheme = q.msqScheme ?? "exact";
     const marks = msqMarks(scheme, q.answer.labels, r, q.marks, q.negMarks);
-    const partial = verdict === -1 && scheme === "partial" && msqOutcome(q.answer.labels, r) === "partial";
+    const partial = verdict === -1 && scheme !== "exact" && msqOutcome(q.answer.labels, r) === "partial";
     return { verdict, partial, marks };
   }
   if (q.optionMarks) return { verdict, partial: false, marks: q.optionMarks[pickedLabel(r)] ?? 0 };

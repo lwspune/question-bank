@@ -73,8 +73,12 @@ export function toggleTick<L extends string>(ticked: readonly L[] | null, label:
 }
 
 /** How a multiple-select question is marked, in one line under its options (a mock runner). */
-export function msqInstruction(scheme: "exact" | "partial", marks: number, negMarks: number): string {
+export function msqInstruction(scheme: "exact" | "partial" | "proportional", marks: number, negMarks: number): string {
   const head = `Tick every correct option. All correct and no wrong one: +${marks}.`;
+  if (scheme === "proportional") {
+    const wrong = negMarks === 0 ? "0, no negative marking" : String(negMarks);
+    return `${head} Some correct and no wrong one: +${marks} shared out by the correct options you ticked. Any wrong tick: ${wrong}.`;
+  }
   if (scheme === "partial") return `${head} Some correct and no wrong one: +1 for each. Any wrong tick: ${negMarks}.`;
   return `${head} Anything else: ${negMarks}. No partial marks.`;
 }

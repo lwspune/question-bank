@@ -20,6 +20,8 @@
  * branch is provable without rendering the page.
  */
 
+import type { MsqScheme } from "./answers";
+
 export type Marking = { correct: number; wrong: number };
 
 export type MarkingCopy = {
@@ -66,7 +68,7 @@ export function markingCopy(marking: Marking): MarkingCopy {
 
 export type SectionMarkingLine = { label: string; count: number; text: string };
 
-type MarkedQuestion = { sectionKey: string; marks: number; negMarks: number; msqScheme?: "exact" | "partial" };
+type MarkedQuestion = { sectionKey: string; marks: number; negMarks: number; msqScheme?: MsqScheme };
 
 /**
  * The marking per section, read from the questions as stamped (buildMockPaper), for a
@@ -99,6 +101,10 @@ function sectionText(q: MarkedQuestion): string {
   const minus = fmt(q.negMarks, false);
   if (q.msqScheme === "partial") {
     return `${plus} when you tick every correct option and no wrong one; +1 for each correct option ticked when some are missing and none is wrong; ${minus} otherwise.`;
+  }
+  if (q.msqScheme === "proportional") {
+    const wrong = q.negMarks === 0 ? "0 if you tick a wrong one, no negative marking." : `${minus} if you tick a wrong one.`;
+    return `${plus} when you tick every correct option and no wrong one; when some are missing and none is wrong, ${plus} shared out by the correct options you ticked; ${wrong}`;
   }
   if (q.msqScheme === "exact") {
     return `${plus} when you tick every correct option and no wrong one; ${minus} otherwise. No partial marks.`;

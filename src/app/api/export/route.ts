@@ -87,7 +87,7 @@ type ExportOptions = {
   includeSourceTag?: boolean;
   /**
    * Printed language for questions that carry a translation (MPSC Marathi, SSC Hindi,
-   * Kerala Malayalam, AP Telugu, migrations 0118 + 0171 + 0328 + 0339): "en" | "mr" | "hi" | "ml" | "te" | "both". Anything else is English, so an
+   * Kerala Malayalam, AP Telugu, WBJEE Bengali, migrations 0118 + 0171 + 0328 + 0339 + 0343): "en" | "mr" | "hi" | "ml" | "te" | "bn" | "both". Anything else is English, so an
    * older client exports exactly as before.
    */
   lang?: string;
