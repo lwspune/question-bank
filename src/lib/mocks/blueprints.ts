@@ -1901,22 +1901,22 @@ export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPap
 export type KeamStream = "engineering" | "pharmacy";
 
 export function keamPaper(stream: KeamStream, year?: number): MockPaperBlueprint {
+  const old = year === 2024;
   if (stream === "engineering") {
+    const maths = { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 75 };
+    const physics = { key: "physics", label: "Physics", subjects: ["Physics"], count: 45 };
+    const chemistry = { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 30 };
     return {
-      code: "keam-engineering",
+      code: old ? "keam-engineering-2024" : "keam-engineering",
       examName: "KEAM Engineering",
       examSlug: "keam-engineering",
       paperLabel: "KEAM Engineering",
       durationSecs: 180 * 60,
       marking: { correct: 4, wrong: -1 },
-      sections: [
-        { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 75 },
-        { key: "physics", label: "Physics", subjects: ["Physics"], count: 45 },
-        { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 30 },
-      ],
+      // 2024 printed Physics 1-45, Chemistry 46-75, Mathematics 76-150; from 2025 Mathematics comes first.
+      sections: old ? [physics, chemistry, maths] : [maths, physics, chemistry],
     };
   }
-  const old = year === 2024;
   return {
     code: old ? "keam-pharmacy-2024" : "keam-pharmacy",
     examName: "KEAM Pharmacy",
@@ -2001,7 +2001,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   apEapcetPaper("agriculture"),
   eapcetPaper("ts", "engineering"), // one per TS EAPCET shift (apEapcetSittings.ts tsEapcetSittings)
   eapcetPaper("ts", "agriculture"),
-  keamPaper("engineering"), // one per KEAM shift (keamSittings.ts)
+  keamPaper("engineering", 2024), // one per KEAM shift (keamSittings.ts)
+  keamPaper("engineering"),
   keamPaper("pharmacy", 2024),
   keamPaper("pharmacy"),
   CBSE_10_CHAPTER_MCQ_PAPER,

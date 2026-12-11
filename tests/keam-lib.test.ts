@@ -154,3 +154,14 @@ describe("keamPayload", () => {
     expect(p.cancelledNote).toMatch(/cancelled/);
   });
 });
+
+describe("keamPaper section order", () => {
+  it("prints Physics, Chemistry, Mathematics in 2024 and Mathematics first from 2025", async () => {
+    const { keamPaper } = await import("../src/lib/mocks/blueprints");
+    const keys = (y: number) => keamPaper("engineering", y).sections.map((s) => s.key);
+    expect(keys(2024)).toEqual(["physics", "chemistry", "mathematics"]);
+    expect(keamPaper("engineering", 2024).code).toBe("keam-engineering-2024");
+    expect(keys(2025)).toEqual(["mathematics", "physics", "chemistry"]);
+    expect(keamPaper("engineering", 2025).code).toBe("keam-engineering");
+  });
+});
