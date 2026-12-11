@@ -26,7 +26,7 @@
  */
 import { maskMathZones } from "@/components/math/parseLatex";
 import { parseTableBlocks } from "@/components/math/parseTableBlocks";
-import { EXAM_REGISTRY } from "@/lib/exam/examContext";
+import { CATALOG_OFFICIAL_HOSTS, isArticleExamSlug } from "@/lib/entranceExams/syllabusExam";
 import { slugify } from "@/lib/slug";
 import { BLOG_SLUGS } from "./posts";
 import type { FaqEntry } from "./faq";
@@ -106,7 +106,9 @@ export function checkHref(href: string): HrefCheck {
   const host = url.hostname.toLowerCase();
   const official =
     OFFICIAL_SUFFIXES.some((s) => host.endsWith(s)) ||
-    OFFICIAL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+    OFFICIAL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) ||
+    // The exam bodies' own sites on /entrance-exams-after-12th (a hand-checked list).
+    CATALOG_OFFICIAL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
   return { ok: true, external: true, official };
 }
 
@@ -282,8 +284,6 @@ export function readingMinutes(body: string): number {
 // ---------------------------------------------------------------------------
 // Validation
 
-const EXAM_SLUGS = new Set<string>(EXAM_REGISTRY.map((e) => e.slug));
-
 function lengthProblem(field: string, value: string, min: number, max: number): string | null {
   const n = value.trim().length;
   if (n < min || n > max) return `${field} must be ${min}-${max} characters (it is ${n}).`;
@@ -304,7 +304,9 @@ export function validateArticle(a: ArticleInput): string[] {
   }
   if (!(ARTICLE_KINDS as readonly string[]).includes(a.kind)) add(`The kind must be one of ${ARTICLE_KINDS.join(", ")}.`);
 
-  if (a.examSlug !== null && !EXAM_SLUGS.has(a.examSlug)) add(`Unknown exam "${a.examSlug}" (not in EXAM_REGISTRY).`);
+  if (a.examSlug !== null && !isArticleExamSlug(a.examSlug)) {
+    add(`Unknown exam "${a.examSlug}" (not in EXAM_REGISTRY or the entrance-exams list).`);
+  }
   if (a.kind === "evergreen" && !a.examSlug) add("An evergreen page needs an exam.");
 
   add(lengthProblem("The title", a.title, LIMITS.titleMin, LIMITS.titleMax));
