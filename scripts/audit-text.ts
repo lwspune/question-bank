@@ -69,6 +69,14 @@
  * 12. PANDOC_SCRIPT — pandoc's `^x^` superscript / `~x~` subscript in prose
  *    ("Ω^-1^", "2^nd^", "^10^C~3~"), printed literally. `prosePandocScript`.
  *
+ * 13. BARE_DOLLAR — a money or puzzle-symbol `$` not written `\$`. The renderer
+ *    reads a bare `$` as a maths delimiter, so two on one line draw the words
+ *    between them as maths (195 fields, options and translations included,
+ *    fixed on 2026-12-11 by
+ *    scripts/reviews/escape-dollar-signs.ts). Every field AND every option.
+ *    `hasBareDollar`; repair with `escapeBareDollars` unless the dollars ARE
+ *    maths (`dollarMathToParens`).
+ *
  * Every detector reuses production helpers, so a false positive here is a real
  * disagreement worth investigating, not a probe artefact. Math zones are masked
  * by `normalizeNewlines` / `maskMathZones`, so `\neq` / `\nabla` / `\nu` and
@@ -87,6 +95,7 @@ import {
   mixedMatrixDelimiters,
   proseDoubleHyphen,
   prosePandocScript,
+  hasBareDollar,
 } from "./lib/textProbes";
 import { pandocArtifactCount, stripPandocArtifacts } from "./lib/pandocArtifacts";
 import { hasHiddenArrowLabel } from "./lib/phantomArrows";
@@ -123,7 +132,8 @@ type Finding = {
     | "DASHED_TABLE"
     | "SPLIT_CDOTS"
     | "DOUBLE_HYPHEN"
-    | "PANDOC_SCRIPT";
+    | "PANDOC_SCRIPT"
+    | "BARE_DOLLAR";
   sample: string;
 };
 
@@ -266,6 +276,23 @@ function inspect(r: Row): Finding[] {
     });
   }
 
+  // A bare dollar can sit in any field or option; one finding per question.
+  const dollarField = FIELDS.find((f) => typeof r[f] === "string" && hasBareDollar(r[f] as string));
+  const dollarOpt = (r.options ?? []).find((o) => typeof o.text === "string" && hasBareDollar(o.text));
+  if (dollarField || dollarOpt) {
+    const src = dollarField ? (r[dollarField] as string) : (dollarOpt!.text as string);
+    const at = Math.max(0, src.search(/(?<!\\)\$/));
+    out.push({
+      id: r.id,
+      source: r.source_file ?? "(none)",
+      qnum: r.question_number ?? "(none)",
+      visibility: r.visibility,
+      field: dollarField ?? "text",
+      kind: "BARE_DOLLAR",
+      sample: (dollarField ? "" : "[option] ") + src.slice(Math.max(0, at - 40), at + 50).replace(/\n/g, "⏎"),
+    });
+  }
+
   // Whole-question probe — the mismatch is usually BETWEEN fields (a round stem
   // against a square solution), so no single field can be inspected alone.
   const allFields = [
@@ -347,6 +374,7 @@ async function main() {
     "SPLIT_CDOTS",
     "DOUBLE_HYPHEN",
     "PANDOC_SCRIPT",
+    "BARE_DOLLAR",
   ] as const) {
     const hits = byKind(kind);
     console.log(`${kind}: ${hits.length}`);
