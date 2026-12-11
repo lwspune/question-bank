@@ -4,7 +4,7 @@
  *
  *   npx tsx scripts/mocks/build-sectional.ts --exam=nda --plan              # choose questions, write data/nda-sectional.json
  *   npx tsx scripts/mocks/build-sectional.ts --exam=nda                     # dry run from the committed plan
- *   npx tsx scripts/mocks/build-sectional.ts --exam=nda --apply             # write the rows as DRAFTS
+ *   npx tsx scripts/mocks/build-sectional.ts --exam=nda --apply             # write the rows as DRAFTS (a live test stays live)
  *   npx tsx scripts/mocks/build-sectional.ts --exam=nda --apply --publish   # write the rows, published
  *   npx tsx scripts/mocks/build-sectional.ts --exam=nda --only=<slug>
  *
@@ -76,6 +76,7 @@ import {
 import type { MockAnswerKey, OptionLabel } from "../../src/lib/mocks/answers";
 import { buildMockPaper, type PaperQuestionRow } from "../../src/lib/mocks/reconstruct";
 import { mockTestRow } from "../../src/lib/mocks/row";
+import { keepLive, keptLive } from "../../src/lib/builders/keepLive";
 import {
   isSectionalEligible,
   orderChapters,
@@ -924,6 +925,11 @@ async function build(
   const now = new Date();
   let built = 0;
   const failures: string[] = [];
+  // A rebuild never takes a live test down (src/lib/builders/keepLive.ts).
+  const { data: liveRows, error: liveErr } = await db.from("mock_tests").select("id").eq("exam_id", examRowId).eq("status", "published");
+  if (liveErr) throw new Error(`live tests read failed: ${liveErr.message}`);
+  const live = new Set((liveRows ?? []).map((r) => r.id as string));
+  const keptIds: string[] = [];
 
   for (const t of tests) {
     const sp = exam.subjects.find((s) => s.bankSubject === t.subject);
@@ -975,16 +981,17 @@ async function build(
           examId: examRowId,
           source: sectionalSource(t.questionIds.map((id) => byId.get(id)!.question_kind)),
           scope: "sectional",
-          pyqYear: null, pyqMonth: null, publish: opts.publish, now,
+          pyqYear: null, pyqMonth: null, publish: keepLive(opts.publish, live, snap.id), now,
         }),
         { onConflict: "id" }
       );
       if (error) { failures.push(`${t.slug}: upsert ${error.message}`); continue; }
+      keptIds.push(...keptLive(opts.publish, live, [snap.id]));
     }
     built++;
   }
 
-  console.log(`\n${opts.apply ? (opts.publish ? "applied + published" : "applied as draft") : "dry run"} — built ${built}, failed ${failures.length}`);
+  console.log(`\n${opts.apply ? (opts.publish ? "applied + published" : `applied as draft, except ${keptIds.length} already live, kept live`) : "dry run"} — built ${built}, failed ${failures.length}`);
   for (const f of failures) console.error(`  ! ${f}`);
   if (failures.length) process.exit(1);
 }
