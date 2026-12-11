@@ -15,6 +15,7 @@ import {
   CHANGE_REASONS,
   CHANGES_PAGE_SIZE,
   DAILY_LIMITS,
+  USAGE_ENDPOINTS,
   PORTAL_MAX_ACTIVE_KEYS,
   grantStatus,
   istDayStart,
@@ -35,7 +36,7 @@ describe("the data host serves the portal", () => {
   });
 
   it("serves each portal page from /data, query kept", () => {
-    for (const p of ["/keys", "/changes", "/docs", "/login"]) {
+    for (const p of ["/keys", "/changes", "/reports", "/docs", "/login"]) {
       expect(dataHostDecision(p, "")).toEqual({ kind: "rewrite", path: `/data${p}` });
     }
     expect(dataHostDecision("/changes", "?reason=added&page=2")).toEqual({
@@ -149,18 +150,24 @@ describe("today's use against the daily limits", () => {
     expect(DAILY_LIMITS.map((l) => [l.id, [...l.endpoints], l.cap])).toEqual([
       ["changes", ["changes"], 500],
       ["snapshot", ["snapshot"], 20],
-      ["lookups", ["exams", "question"], 500],
+      ["lookups", ["exams", "question", "reports"], 500],
+      ["reports", ["report"], 200],
     ]);
   });
 
+  it("counts every endpoint a limit names, once each", () => {
+    expect([...USAGE_ENDPOINTS].sort()).toEqual(["changes", "exams", "question", "report", "reports", "snapshot"]);
+  });
+
   it("adds exams and question calls into one line", () => {
-    const used = usageLines({ changes: 2, snapshot: 1, exams: 1, question: 1 });
+    const used = usageLines({ changes: 2, snapshot: 1, exams: 1, question: 1, reports: 1, report: 3 });
     expect(used.map((u) => [u.id, u.used, u.cap])).toEqual([
       ["changes", 2, 500],
       ["snapshot", 1, 20],
-      ["lookups", 2, 500],
+      ["lookups", 3, 500],
+      ["reports", 3, 200],
     ]);
-    expect(usageLines({}).map((u) => u.used)).toEqual([0, 0, 0]);
+    expect(usageLines({}).map((u) => u.used)).toEqual([0, 0, 0, 0]);
   });
 });
 

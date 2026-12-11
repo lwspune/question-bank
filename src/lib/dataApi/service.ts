@@ -11,7 +11,7 @@ import type { DataQuestionRow, DataTranslationRow } from "./payload";
 import { orderLanguages, type DataLanguage } from "./languages";
 import { isDataApiErrorCode, type DataApiErrorCode } from "./errors";
 
-export type DataEndpoint = "exams" | "snapshot" | "changes" | "question";
+export type DataEndpoint = "exams" | "snapshot" | "changes" | "question" | "reports" | "report";
 
 export type GrantedExam = { exam_id: string; starts_on: string; ends_on: string; status: "active" | "ended" | "not_started" };
 

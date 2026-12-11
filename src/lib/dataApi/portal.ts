@@ -20,14 +20,21 @@ export function validateKeyName(raw: unknown): KeyNameResult {
   return { ok: true, name };
 }
 
-export type DataEndpointName = "exams" | "snapshot" | "changes" | "question";
+export type DataEndpointName = "exams" | "snapshot" | "changes" | "question" | "reports" | "report";
 
-/** Each company's daily caps, reset at 00:00 IST. exams and question share one. */
+/**
+ * Each company's daily caps, reset at 00:00 IST. exams, question and reading
+ * reports share one; sending reports has its own (migration 0348).
+ */
 export const DAILY_LIMITS = [
   { id: "changes", label: "Changes feed calls", endpoints: ["changes"], cap: 500 },
   { id: "snapshot", label: "Full-copy links", endpoints: ["snapshot"], cap: 20 },
-  { id: "lookups", label: "Exam list and single-question calls", endpoints: ["exams", "question"], cap: 500 },
+  { id: "lookups", label: "Exam list, single-question and report-reading calls", endpoints: ["exams", "question", "reports"], cap: 500 },
+  { id: "reports", label: "Reports sent", endpoints: ["report"], cap: 200 },
 ] as const satisfies readonly { id: string; label: string; endpoints: readonly DataEndpointName[]; cap: number }[];
+
+/** Every endpoint a daily limit counts, in the order the limits list them. */
+export const USAGE_ENDPOINTS: DataEndpointName[] = DAILY_LIMITS.flatMap((l) => [...l.endpoints]);
 
 export type UsageLine = { id: string; label: string; used: number; cap: number };
 
