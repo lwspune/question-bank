@@ -77,6 +77,8 @@ export type ExamSlug =
   | "ap-eapcet-agriculture"
   | "ts-eapcet-engineering"
   | "ts-eapcet-agriculture"
+  | "keam-engineering"
+  | "keam-pharmacy"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -538,6 +540,41 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     secondLang: "te",
     defaultLang: "en",
     hasMocks: true, // one mock per shift (ts-eapcet-agriculture-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "keam-engineering",
+    // KEAM (CEE Kerala), Engineering: one computer-based paper per shift, 150 questions in 180
+    // minutes (Mathematics 75, Physics 45, Chemistry 30), five options, +4 / -1. Read from CEE's
+    // FINAL answer keys of 2024-2026, which print every question with its answer
+    // (scripts/keam/). Added 2026-12-11.
+    tier: "senior",
+    goal: "science",
+    displayName: "KEAM Engineering",
+    examName: "KEAM Engineering", // must match the `exams` DB row exactly
+    family: "KEAM",
+    familyLabel: "Engineering",
+    familyAxis: "Stream",
+    hasMocks: true, // one mock per shift (keam-engineering-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "keam-pharmacy",
+    // KEAM (CEE Kerala), B.Pharm: one paper per shift, 75 questions in 90 minutes (Physics and
+    // Chemistry; 2024 printed Physics 45 + Chemistry 30, 2025-2026 Chemistry 45 + Physics 30),
+    // five options, +4 / -1. CEE's FINAL answer keys, as the Engineering entry. Added 2026-12-11.
+    tier: "senior",
+    goal: "science",
+    displayName: "KEAM Pharmacy",
+    examName: "KEAM Pharmacy", // must match the `exams` DB row exactly
+    family: "KEAM",
+    familyLabel: "Pharmacy",
+    familyAxis: "Stream",
+    hasMocks: true, // one mock per shift (keam-pharmacy-*)
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,
