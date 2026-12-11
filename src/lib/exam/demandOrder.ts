@@ -62,6 +62,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "AP EAPCET", // added 2026-12-09 (Engineering + Agriculture & Pharmacy, a family), no demand data yet
   "TS EAPCET", // added 2026-12-10 (Engineering + Agriculture & Pharmacy, a family), no demand data yet
   "wbjee", // added 2026-12-11 (WBJEE Mathematics + Physics and Chemistry), no demand data yet
+  "KEAM", // added 2026-12-11 (Engineering + Pharmacy, a family), no demand data yet
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {
