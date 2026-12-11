@@ -886,6 +886,14 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      // Every entrance exam a Class 12 student can sit, soonest deadline first
+      // (lib/entranceExams). Weekly: its "Open now" lines move with the dates.
+      url: `${SITE_URL}/entrance-exams-after-12th`,
+      lastModified: buildDate,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
       // The exams a school child can sit, by class (lib/schoolExams). The index
       // and one page per class: parents search "exams for class 5 students".
       url: `${SITE_URL}/school-exams`,
