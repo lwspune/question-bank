@@ -1,0 +1,2960 @@
+{
+ "year": 2020,
+ "questions": [
+  {
+   "n": 1,
+   "type": "MCQ",
+   "text": "If \\(f:S\\to\\mathbb R\\) where S is the set of all non-singular matrices of order 2 over \\(\\mathbb R\\) and \\(f\\left[\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\right]=ad-bc\\), then",
+   "options": [
+    {
+     "label": "A",
+     "text": "f is bijective mapping."
+    },
+    {
+     "label": "B",
+     "text": "f is one-one but not onto."
+    },
+    {
+     "label": "C",
+     "text": "f is onto but not one-one."
+    },
+    {
+     "label": "D",
+     "text": "f is neither one-one nor onto."
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Types of Functions",
+   "difficulty": "Easy",
+   "solution": "f sends a matrix to its determinant. Different matrices can share a determinant, for example \\(\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\\) and \\(\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}\\) both give 1, so f is not one-one.\n\nEvery matrix in S is non-singular, so its determinant is never 0. The value 0 is never taken, so f is not onto \\(\\mathbb R\\).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "মনে কর \\(f:S\\to\\mathbb R\\) যেখানে S, \\(\\mathbb R\\)-উপাদান সহ দ্বিতীয়ক্রমের অবিশিষ্ট ম্যাট্রিক্সের সেট এবং \\(f\\left[\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\right]=ad-bc\\) সেক্ষেত্রে,",
+    "options": [
+     "f একৈক উপরিচিত্রণ",
+     "f একৈক চিত্রণ কিন্তু উপরিচিত্রণ নয়",
+     "f উপরিচিত্রণ কিন্তু একৈক নয়",
+     "f একৈক-ও নয়, উপরিচিত্রণও নয়"
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 2,
+   "type": "MCQ",
+   "text": "Let the relation \\(\\rho\\) be defined on \\(\\mathbb R\\) by \\(a\\rho b\\) holds if and only if \\(a-b\\) is zero or irrational, then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\rho\\) is equivalence relation."
+    },
+    {
+     "label": "B",
+     "text": "\\(\\rho\\) is reflexive & symmetric but is not transitive."
+    },
+    {
+     "label": "C",
+     "text": "\\(\\rho\\) is reflexive and transitive but is not symmetric."
+    },
+    {
+     "label": "D",
+     "text": "\\(\\rho\\) is reflexive only."
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Types of Relations",
+   "difficulty": "Easy",
+   "solution": "Reflexive: \\(a-a=0\\). Symmetric: if \\(a-b\\) is 0 or irrational, so is \\(b-a=-(a-b)\\).\n\nNot transitive: take \\(a=1,\\ b=\\sqrt2,\\ c=2\\). Then \\(a-b=1-\\sqrt2\\) and \\(b-c=\\sqrt2-2\\) are irrational, but \\(a-c=-1\\) is rational and non-zero, so \\(a\\rho c\\) fails.\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মনে কর \\(\\mathbb R\\) -এ সম্বন্ধ \\(\\rho\\) এভাবে সংজ্ঞায়িত আছে যে \\(a\\rho b\\) হবে যদি এবং কেবলমাত্র যদি \\(a-b\\) শূণ্য বা অমূলদ হয়। সেক্ষেত্রে,",
+    "options": [
+     "\\(\\rho\\) সমতুল্যতা সম্বন্ধ",
+     "\\(\\rho\\) স্বসম সম্বন্ধ ও প্রতিসম সম্বন্ধ কিন্তু সংক্রমণ সম্বন্ধ নয়",
+     "\\(\\rho\\) স্বসম ও সংক্রমণশীল সম্বন্ধ কিন্তু প্রতিসম নয়",
+     "\\(\\rho\\) শুধুমাত্র স্বসম সম্বন্ধ"
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 3,
+   "type": "MCQ",
+   "text": "The unit vector in ZOX plane, making angles 45° and 60° respectively with \\(\\vec\\alpha=2\\hat i+2\\hat j-\\hat k\\) and \\(\\vec\\beta=\\hat j-\\hat k\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{\\sqrt2}\\hat i+\\dfrac{1}{\\sqrt2}\\hat j\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{1}{\\sqrt2}\\hat i-\\dfrac{1}{\\sqrt2}\\hat k\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{\\sqrt2}\\hat i-\\dfrac{1}{\\sqrt2}\\hat j\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{1}{\\sqrt2}\\hat i+\\dfrac{1}{\\sqrt2}\\hat k\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Vector Algebra",
+   "subtopic": "Angle Between Vectors",
+   "difficulty": "Moderate",
+   "solution": "A unit vector in the ZOX plane is \\(\\hat u=p\\hat i+r\\hat k\\) with \\(p^2+r^2=1\\).\n\nWith \\(\\vec\\beta\\) (\\(|\\vec\\beta|=\\sqrt2\\)): \\(\\dfrac{-r}{\\sqrt2}=\\cos60°=\\dfrac12\\), so \\(r=-\\dfrac{1}{\\sqrt2}\\).\n\nWith \\(\\vec\\alpha\\) (\\(|\\vec\\alpha|=3\\)): \\(\\dfrac{2p-r}{3}=\\cos45°=\\dfrac{1}{\\sqrt2}\\), so \\(2p+\\dfrac{1}{\\sqrt2}=\\dfrac{3}{\\sqrt2}\\) and \\(p=\\dfrac{1}{\\sqrt2}\\).\n\nCheck: \\(p^2+r^2=1\\). So \\(\\hat u=\\dfrac{1}{\\sqrt2}\\hat i-\\dfrac{1}{\\sqrt2}\\hat k\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "ZOX তলে একক ভেক্টর যথাক্রমে 45° ও 60° কোণ উৎপন্ন করে \\(\\vec\\alpha\\) ও \\(\\vec\\beta\\) এর সঙ্গে যেখানে \\(\\vec\\alpha=2\\hat i+2\\hat j-\\hat k\\) এবং \\(\\vec\\beta=\\hat j-\\hat k\\)। সেক্ষেত্রে উক্ত একক ভেক্টরটি হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 4,
+   "type": "MCQ",
+   "text": "Four persons A, B, C and D throw an unbiased die, turn by turn, in succession till one gets an even number and win the game. What is the probability that A wins if A begins?",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac14\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac12\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{7}{12}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{8}{15}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "subtopic": "Independent Events",
+   "difficulty": "Easy",
+   "solution": "Each throw is even with probability \\(\\dfrac12\\). A wins on throw 1, 5, 9, and so on, which needs all earlier throws to be odd:\n\\(P=\\dfrac12+\\left(\\dfrac12\\right)^4\\dfrac12+\\left(\\dfrac12\\right)^8\\dfrac12+\\cdots=\\dfrac{\\frac12}{1-\\frac1{16}}=\\dfrac{8}{15}\\).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "A, B, C ও D চারজন একটি পক্ষপাতহীন ছক্কা পরপর নিক্ষেপ করবে এবং যে প্রথম জোড় সংখ্যা নিক্ষেপ করবে সে জিতবে, যদি A প্রথম নিক্ষেপ করে তবে তার জেতার সম্ভাবনা হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 5,
+   "type": "MCQ",
+   "text": "A rifleman is firing at a distant target and has only 10% chance of hitting it. The least number of rounds he must fire to have more than 50% chance of hitting it at least once, is",
+   "options": [
+    {
+     "label": "A",
+     "text": "5"
+    },
+    {
+     "label": "B",
+     "text": "7"
+    },
+    {
+     "label": "C",
+     "text": "9"
+    },
+    {
+     "label": "D",
+     "text": "11"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "subtopic": "Binomial Distribution",
+   "difficulty": "Easy",
+   "solution": "In n rounds the chance of missing every time is \\((0.9)^n\\), so the condition is \\(1-(0.9)^n>0.5\\), that is \\((0.9)^n<0.5\\).\n\n\\((0.9)^6\\approx0.531\\) and \\((0.9)^7\\approx0.478\\). The least n is 7.\n\n**Answer: (B)**",
+   "bn": {
+    "text": "এক বন্দুক চালকের লক্ষ্যে আঘাত করার সম্ভাবনা 10%। লক্ষ্যে অন্তত একবার আঘাত করার সম্ভাবনা 50% এর বেশি হওয়ার জন্য কমপক্ষে যতবার গুলি ছুঁড়তে হবে তার সংখ্যা হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 6,
+   "type": "MCQ",
+   "text": "\\(\\cos(2x+7)=a(2-\\sin x)\\) can have a real solution for",
+   "options": [
+    {
+     "label": "A",
+     "text": "all real values of a"
+    },
+    {
+     "label": "B",
+     "text": "\\(a\\in[2,6]\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(a\\in(-\\infty,2)\\setminus\\{0\\}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(a\\in(0,\\infty)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Trigonometric Equations",
+   "subtopic": "Existence of Solutions",
+   "difficulty": "Moderate",
+   "solution": "The options fit the equation \\(\\cos2x+7=a(2-\\sin x)\\). Put \\(s=\\sin x\\in[-1,1]\\): \\(\\cos2x+7=8-2s^2\\), so\n\\(a=g(s)=\\dfrac{8-2s^2}{2-s}\\).\n\n\\(g'(s)=\\dfrac{-4s(2-s)+(8-2s^2)}{(2-s)^2}=\\dfrac{2(s-2)^2}{(2-s)^2}>0\\), so g increases on \\([-1,1]\\) from \\(g(-1)=2\\) to \\(g(1)=6\\).\n\nA real solution exists exactly when \\(a\\in[2,6]\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(\\cos(2x+7)=a(2-\\sin x)\\) -এর বাস্তব সমাধান থাকবে",
+    "options": [
+     "a-এর সকল বাস্তব মানের জন্য",
+     "\\(a\\in[2,6]\\) -এর জন্য",
+     "\\(a\\in(-\\infty,2)\\setminus\\{0\\}\\)-এর জন্য",
+     "\\(a\\in(0,\\infty)\\) -এর জন্য"
+    ]
+   },
+   "defect": "As printed, \\(\\cos(2x+7)=a(2-\\sin x)\\) has a solution only for some a with \\(|a|\\le1\\) (a = 0 among them), so no option is correct; (B) is the answer to \\(\\cos2x+7=a(2-\\sin x)\\).",
+   "answer": "B"
+  },
+  {
+   "n": 7,
+   "type": "MCQ",
+   "text": "The differential equation of the family of curves \\(y=e^x(A\\cos x+B\\sin x)\\) where A, B are arbitrary constants is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{d^2y}{dx^2}-9x=13\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{d^2y}{dx^2}-2\\dfrac{dy}{dx}+2y=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{d^2y}{dx^2}+3y=4\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\left(\\dfrac{dy}{dx}\\right)^2+\\dfrac{dy}{dx}-xy=0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differential Equations",
+   "subtopic": "Formation of Differential Equations",
+   "difficulty": "Easy",
+   "solution": "\\(y=e^x(A\\cos x+B\\sin x)\\) is the general solution of the equation whose auxiliary roots are \\(1\\pm i\\), that is \\(m^2-2m+2=0\\).\n\nCheck: \\(y'=y+e^x(-A\\sin x+B\\cos x)\\) and \\(y''=y'+\\left(y'-y\\right)-y=2y'-2y\\).\n\nSo \\(y''-2y'+2y=0\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "বক্ররেখা-পরিবার \\(y=e^x(A\\cos x+B\\sin x)\\) (A ও B যদৃচ্ছ ধ্রুবক) এর অবকল সমীকরণ হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 8,
+   "type": "MCQ",
+   "text": "The equation \\(r\\cos\\left(\\theta-\\dfrac{\\pi}{3}\\right)=2\\) represents",
+   "options": [
+    {
+     "label": "A",
+     "text": "a circle"
+    },
+    {
+     "label": "B",
+     "text": "a parabola"
+    },
+    {
+     "label": "C",
+     "text": "an ellipse"
+    },
+    {
+     "label": "D",
+     "text": "a straight line"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Normal Form of a Line",
+   "difficulty": "Easy",
+   "solution": "\\(r\\cos\\theta\\cos\\dfrac{\\pi}{3}+r\\sin\\theta\\sin\\dfrac{\\pi}{3}=2\\) gives \\(\\dfrac x2+\\dfrac{\\sqrt3}{2}y=2\\), that is \\(x+\\sqrt3y=4\\).\n\nThis is the normal form of a straight line.\n\n**Answer: (D)**",
+   "bn": {
+    "text": "\\(r\\cos\\left(\\theta-\\dfrac{\\pi}{3}\\right)=2\\) সমীকরণটি সূচিত করে",
+    "options": [
+     "একটি বৃত্ত",
+     "একটি অধিবৃত্ত",
+     "একটি উপবৃত্ত",
+     "একটি সরলরেখা"
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 9,
+   "type": "MCQ",
+   "text": "The locus of the centre of the circles which touch both the circles \\(x^2+y^2=a^2\\) and \\(x^2+y^2=4ax\\) externally is",
+   "options": [
+    {
+     "label": "A",
+     "text": "a circle"
+    },
+    {
+     "label": "B",
+     "text": "a parabola"
+    },
+    {
+     "label": "C",
+     "text": "an ellipse"
+    },
+    {
+     "label": "D",
+     "text": "a hyperbola"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Locus as a Hyperbola",
+   "difficulty": "Moderate",
+   "solution": "The circles have centres \\(O(0,0)\\), \\(C(2a,0)\\) and radii a, 2a.\n\nA circle with centre P and radius r touching both externally has \\(PO=r+a\\) and \\(PC=r+2a\\). So \\(PC-PO=a\\), a constant smaller than \\(OC=2a\\).\n\nA point whose distances from two fixed points differ by a constant lies on a hyperbola (one branch).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "বৃত্তদ্বয় \\(x^2+y^2=a^2\\) ও \\(x^2+y^2=4ax\\) -কে বাইরে থেকে স্পর্শ করে এমন বৃত্তসমূহের কেন্দ্রের সঞ্চারপথ হবে",
+    "options": [
+     "একটি বৃত্ত",
+     "একটি অধিবৃত্ত",
+     "একটি উপবৃত্ত",
+     "একটি পরাবৃত্ত"
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 10,
+   "type": "MCQ",
+   "text": "Let each of the equations \\(x^2+2xy+ay^2=0\\) & \\(ax^2+2xy+y^2=0\\) represent two straight lines passing through the origin. If they have a common line, then the other two lines are given by",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x-y=0,\\ x-3y=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x+3y=0,\\ 3x+y=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(3x+y=0,\\ 3x-y=0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((3x-2y)=0,\\ x+y=0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Pair of Straight Lines",
+   "subtopic": "Common Line of Two Pairs",
+   "difficulty": "Moderate",
+   "solution": "Let the common line be \\(y=mx\\). Then \\(1+2m+am^2=0\\) and \\(a+2m+m^2=0\\).\n\nSubtracting: \\((1-a)(1-m^2)=0\\). The two pairs differ, so \\(a\\ne1\\) and \\(m=\\pm1\\).\n\n\\(m=-1\\) gives \\(a=1\\), not allowed. \\(m=1\\) gives \\(a=-3\\).\n\nThen \\(x^2+2xy-3y^2=(x-y)(x+3y)\\) and \\(-3x^2+2xy+y^2=-(x-y)(3x+y)\\). The other lines are \\(x+3y=0\\) and \\(3x+y=0\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মনে কর \\(x^2+2xy+ay^2=0\\) ও \\(ax^2+2xy+y^2=0\\) সমীকরণদ্বয়ের প্রতিটি মূলবিন্দুগামী সরলরেখা-দ্বয় সূচিত করে। যদি দুটি সমীকরণেই একটি অভিন্ন সরলরেখা অন্তর্ভুক্ত থাকে, তবে ভিন্ন দুটি সরলরেখা হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 11,
+   "type": "MCQ",
+   "text": "A straight line through the origin O meets the parallel lines \\(4x+2y=9\\) and \\(2x+y+6=0\\) at P and Q respectively. The point O divides the segment PQ in the ratio",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 : 2"
+    },
+    {
+     "label": "B",
+     "text": "3 : 4"
+    },
+    {
+     "label": "C",
+     "text": "2 : 1"
+    },
+    {
+     "label": "D",
+     "text": "4 : 3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Distance Between Parallel Lines",
+   "difficulty": "Easy",
+   "solution": "Write the lines as \\(2x+y=\\dfrac92\\) and \\(2x+y=-6\\). They lie on opposite sides of O, at distances proportional to \\(\\dfrac92\\) and 6.\n\nAny line through O cuts them so that \\(OP:OQ=\\dfrac92:6=3:4\\), and O lies between P and Q.\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মূলবিন্দুগামী (O) একটি সরলরেখা সমান্তরাল যুগল \\(4x+2y=9\\) ও \\(2x+y+6=0\\) কে যথাক্রমে P ও Q বিন্দুতে ছেদ করে। সেক্ষেত্রে PQ অংশ O বিন্দুতে যে অনুপাতে বিভক্ত হয় তা হল,",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 12,
+   "type": "MCQ",
+   "text": "Area in the first quadrant between the ellipses \\(x^2+2y^2=a^2\\) and \\(2x^2+y^2=a^2\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{a^2}{\\sqrt2}\\tan^{-1}\\dfrac{1}{\\sqrt2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{3a^2}{4}\\tan^{-1}\\dfrac12\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{5a^2}{2}\\sin^{-1}\\dfrac12\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{9\\pi a^2}{2}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Integrals",
+   "subtopic": "Area Between Curves",
+   "difficulty": "Hard",
+   "solution": "The ellipses meet on \\(y=x\\). The common region in the first quadrant is symmetric about \\(y=x\\), and for \\(0\\le\\theta\\le\\dfrac{\\pi}{4}\\) its boundary is \\(2x^2+y^2=a^2\\), that is \\(r^2=\\dfrac{a^2}{2\\cos^2\\theta+\\sin^2\\theta}\\).\n\nArea \\(=2\\displaystyle\\int_0^{\\pi/4}\\dfrac12r^2\\,d\\theta=a^2\\int_0^{\\pi/4}\\dfrac{\\sec^2\\theta\\,d\\theta}{2+\\tan^2\\theta}=a^2\\left[\\dfrac{1}{\\sqrt2}\\tan^{-1}\\dfrac{\\tan\\theta}{\\sqrt2}\\right]_0^{\\pi/4}=\\dfrac{a^2}{\\sqrt2}\\tan^{-1}\\dfrac{1}{\\sqrt2}\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "উপবৃত্তদ্বয় \\(x^2+2y^2=a^2\\) ও \\(2x^2+y^2=a^2\\) -এর মধ্যস্থ ও প্রথম পাদে অবস্থিত অঞ্চলের ক্ষেত্রফল হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 13,
+   "type": "MCQ",
+   "text": "The equation of circle of radius \\(\\sqrt{17}\\) unit, with centre on the positive side of x-axis and through the point (0, 1) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x^2+y^2-8x-1=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x^2+y^2+8x-1=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^2+y^2-9y+1=0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(2x^2+2y^2-3x+2y=4\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Equation of a Circle",
+   "difficulty": "Easy",
+   "solution": "Let the centre be \\((h,0)\\), \\(h>0\\). Then \\(h^2+1=17\\), so \\(h=4\\).\n\n\\((x-4)^2+y^2=17\\) gives \\(x^2+y^2-8x-1=0\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "যে বৃত্ত (0, 1) বিন্দুগামী, যার ব্যাসার্ধ \\(\\sqrt{17}\\) একক এবং যার কেন্দ্র x-অক্ষের ধনাত্মক দিকের উপরিস্থ, তার সমীকরণ হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 14,
+   "type": "MCQ",
+   "text": "The length of the chord of the parabola \\(y^2=4ax\\ (a>0)\\) which passes through the vertex and makes an acute angle \\(\\alpha\\) with the axis of the parabola is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\pm4a\\cot\\alpha\\,\\mathrm{cosec}\\,\\alpha\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(4a\\cot\\alpha\\,\\mathrm{cosec}\\,\\alpha\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(-4a\\cot\\alpha\\,\\mathrm{cosec}\\,\\alpha\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(4a\\,\\mathrm{cosec}^2\\alpha\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Chords of a Parabola",
+   "difficulty": "Moderate",
+   "solution": "Let the other end be \\((at^2,2at)\\). The chord makes angle \\(\\alpha\\) with the axis, so \\(\\tan\\alpha=\\dfrac{2at}{at^2}=\\dfrac2t\\) and \\(t=2\\cot\\alpha\\).\n\nLength \\(=\\sqrt{a^2t^4+4a^2t^2}=at\\sqrt{t^2+4}=2a\\cot\\alpha\\cdot2\\sqrt{\\cot^2\\alpha+1}=4a\\cot\\alpha\\,\\mathrm{cosec}\\,\\alpha\\).\n\n\\(\\alpha\\) is acute, so this is positive.\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(y^2=4ax\\ (a>0)\\) অধিবৃত্তের একটি জ্যা অধিবৃত্তের শীর্ষবিন্দুগামী এবং অধিবৃত্তের অক্ষের সঙ্গে \\(\\alpha\\) সূক্ষ্ম কোণ উৎপন্ন করে। জ্যাটির দৈর্ঘ্য হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 15,
+   "type": "MCQ",
+   "text": "A double ordinate PQ of the hyperbola \\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\) is such that \\(\\Delta OPQ\\) is equilateral, O being the centre of the hyperbola. Then the eccentricity e satisfies the relation",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(1<e<\\dfrac{2}{\\sqrt3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(e=\\dfrac{2}{\\sqrt3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(e=\\dfrac{\\sqrt3}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(e>\\dfrac{2}{\\sqrt3}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Hyperbola",
+   "difficulty": "Moderate",
+   "solution": "Take \\(P(a\\sec\\theta,b\\tan\\theta)\\) and \\(Q(a\\sec\\theta,-b\\tan\\theta)\\). The triangle is equilateral when OP makes 30° with the x-axis:\n\\(\\dfrac{b\\tan\\theta}{a\\sec\\theta}=\\dfrac{1}{\\sqrt3}\\), so \\(\\sin\\theta=\\dfrac{a}{\\sqrt3\\,b}\\).\n\nThis needs \\(\\sin\\theta<1\\), that is \\(\\dfrac{b^2}{a^2}>\\dfrac13\\). Then \\(e^2=1+\\dfrac{b^2}{a^2}>\\dfrac43\\), so \\(e>\\dfrac{2}{\\sqrt3}\\).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "একটি পরাবৃত্ত \\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\) -এর একটি দ্বি-কোটি PQ এরূপ যে \\(\\Delta OPQ\\) সমবাহু ত্রিভুজ হয়, O পরাবৃত্তের কেন্দ্র। সেক্ষেত্রে উৎকেন্দ্রতা e যে সম্বন্ধটিকে সিদ্ধ করে তা হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 16,
+   "type": "MCQ",
+   "text": "If B and B' are the ends of minor axis and S and S' are the foci of the ellipse \\(\\dfrac{x^2}{25}+\\dfrac{y^2}{9}=1\\), then the area of the rhombus SBS'B' will be",
+   "options": [
+    {
+     "label": "A",
+     "text": "12 sq. unit"
+    },
+    {
+     "label": "B",
+     "text": "48 sq. unit"
+    },
+    {
+     "label": "C",
+     "text": "24 sq. unit"
+    },
+    {
+     "label": "D",
+     "text": "36 sq. unit"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Ellipse",
+   "difficulty": "Easy",
+   "solution": "\\(a=5,\\ b=3\\), so \\(c=\\sqrt{25-9}=4\\). The foci are \\((\\pm4,0)\\) and the minor-axis ends \\((0,\\pm3)\\).\n\nThe diagonals of SBS'B' are \\(SS'=8\\) and \\(BB'=6\\), so the area is \\(\\dfrac12\\cdot8\\cdot6=24\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "উপবৃত্ত \\(\\dfrac{x^2}{25}+\\dfrac{y^2}{9}=1\\) -এর পরাক্ষের দুই প্রান্তবিন্দু B ও B' এবং S ও S' ঐ উপবৃত্তের নাভিদ্বয়। রম্বস SBS'B' -এর ক্ষেত্রফল হবে",
+    "options": [
+     "12 বর্গ একক",
+     "48 বর্গ একক",
+     "24 বর্গ একক",
+     "36 বর্গ একক"
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 17,
+   "type": "MCQ",
+   "text": "The equation of the latus rectum of a parabola is \\(x+y=8\\) and the equation of the tangent at the vertex is \\(x+y=12\\). Then the length of the latus rectum is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(4\\sqrt2\\) unit"
+    },
+    {
+     "label": "B",
+     "text": "\\(2\\sqrt2\\) unit"
+    },
+    {
+     "label": "C",
+     "text": "8 unit"
+    },
+    {
+     "label": "D",
+     "text": "\\(8\\sqrt2\\) unit"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Parabola",
+   "difficulty": "Easy",
+   "solution": "The distance from the vertex to the focus, a, is the distance between the parallel lines \\(x+y=12\\) and \\(x+y=8\\): \\(a=\\dfrac{4}{\\sqrt2}=2\\sqrt2\\).\n\nLatus rectum \\(=4a=8\\sqrt2\\).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "একটি অধিবৃত্তের নাভিলম্বের সমীকরণ হল \\(x+y=8\\) এবং শীর্ষবিন্দুতে স্পর্শকের সমীকরণ হল \\(x+y=12\\)। নাভিলম্বের দৈর্ঘ্য হবে",
+    "options": [
+     "\\(4\\sqrt2\\) একক",
+     "\\(2\\sqrt2\\) একক",
+     "8 একক",
+     "\\(8\\sqrt2\\) একক"
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 18,
+   "type": "MCQ",
+   "text": "The equation of the plane through the point (2, −1, −3) and parallel to the lines \\(\\dfrac{x-1}{2}=\\dfrac{y+2}{3}=\\dfrac{z}{-4}\\) and \\(\\dfrac{x}{2}=\\dfrac{y-1}{-3}=\\dfrac{z-2}{2}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(8x+14y+13z+37=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(8x-14y-13z-37=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(8x-14y-13z+37=0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(8x-14y+13z+37=0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Equation of a Plane",
+   "difficulty": "Moderate",
+   "solution": "The plane's normal is perpendicular to both directions. With the printed directions \\((2,3,-4)\\) and \\((2,-3,2)\\):\n\\((2,3,-4)\\times(2,-3,2)=(-6,-12,-12)\\), so the normal is \\((1,2,2)\\) and the plane is \\(x+2y+2z+6=0\\), which no option prints.\n\nOf the options, only (A) passes through \\((2,-1,-3)\\): \\(16-14-39+37=0\\). Its normal \\((8,14,13)\\) is perpendicular to \\((2,-3,2)\\) (\\(16-42+26=0\\)) and to \\((3,2,-4)\\) (\\(24+28-52=0\\)), so (A) is the plane when the first line reads \\(\\dfrac{x-1}{3}=\\dfrac{y+2}{2}=\\dfrac{z}{-4}\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "(2, −1, −3) বিন্দুগামী এবং \\(\\dfrac{x-1}{2}=\\dfrac{y+2}{3}=\\dfrac{z}{-4}\\) এবং \\(\\dfrac{x}{2}=\\dfrac{y-1}{-3}=\\dfrac{z-2}{2}\\) সরলরেখাদ্বয়ের সমান্তরাল তলের সমীকরণ হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "defect": "With the lines as printed the plane is \\(x+2y+2z+6=0\\), which no option prints; (A) is the plane when the first line is \\(\\dfrac{x-1}{3}=\\dfrac{y+2}{2}=\\dfrac{z}{-4}\\).",
+   "answer": "A"
+  },
+  {
+   "n": 19,
+   "type": "MCQ",
+   "text": "The sine of the angle between the straight line \\(\\dfrac{x-2}{3}=\\dfrac{y-3}{4}=\\dfrac{z-4}{5}\\) and the plane \\(2x-2y+z=5\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{2\\sqrt3}{5}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\sqrt2}{10}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{4}{5\\sqrt2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\sqrt5}{6}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "subtopic": "Angle Between a Line and a Plane",
+   "difficulty": "Easy",
+   "solution": "Direction \\((3,4,5)\\), normal \\((2,-2,1)\\).\n\n\\(\\sin\\theta=\\dfrac{|6-8+5|}{\\sqrt{50}\\cdot3}=\\dfrac{3}{15\\sqrt2}=\\dfrac{1}{5\\sqrt2}=\\dfrac{\\sqrt2}{10}\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(\\dfrac{x-2}{3}=\\dfrac{y-3}{4}=\\dfrac{z-4}{5}\\) সরলরেখা এবং \\(2x-2y+z=5\\) তলের মধ্যেকার কোণের sine হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 20,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=\\sin x+\\cos ax\\) be periodic function. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "'a' is any real number."
+    },
+    {
+     "label": "B",
+     "text": "'a' is any irrational number."
+    },
+    {
+     "label": "C",
+     "text": "'a' is rational number."
+    },
+    {
+     "label": "D",
+     "text": "\\(a=0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Periodic Functions",
+   "difficulty": "Easy",
+   "solution": "\\(\\sin x\\) has period \\(2\\pi\\) and, for \\(a\\ne0\\), \\(\\cos ax\\) has period \\(\\dfrac{2\\pi}{|a|}\\). The sum is periodic only when the two periods have a common multiple, that is when their ratio \\(|a|\\) is rational.\n\nFor \\(a=0\\) the function is \\(\\sin x+1\\), also periodic, and 0 is rational. So a must be rational.\n\n**Answer: (C)**",
+   "bn": {
+    "text": "দেওয়া আছে যে \\(f(x)=\\sin x+\\cos ax\\) পর্যায়বৃত্ত অপেক্ষক। সেক্ষেত্রে",
+    "options": [
+     "'a' যেকোন বাস্তব সংখ্যা",
+     "'a' যেকোন অমূলদ সংখ্যা",
+     "'a' মূলদ সংখ্যা",
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 21,
+   "type": "MCQ",
+   "text": "The domain of \\(f(x)=\\sqrt{\\left(\\dfrac{1}{\\sqrt x}-\\sqrt{(x+1)}\\right)}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x>-1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((-1,\\infty)\\setminus\\{0\\}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\left(0,\\dfrac{\\sqrt5-1}{2}\\right]\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\left[\\dfrac{1-\\sqrt5}{2},0\\right)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Domain of a Function",
+   "difficulty": "Moderate",
+   "solution": "\\(\\dfrac{1}{\\sqrt x}\\) needs \\(x>0\\). The root also needs \\(\\dfrac{1}{\\sqrt x}\\ge\\sqrt{x+1}\\), that is \\(1\\ge x(x+1)\\), or \\(x^2+x-1\\le0\\).\n\nThe roots of \\(x^2+x-1\\) are \\(\\dfrac{-1\\pm\\sqrt5}{2}\\), so with \\(x>0\\) the domain is \\(\\left(0,\\dfrac{\\sqrt5-1}{2}\\right]\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(f(x)=\\sqrt{\\left(\\dfrac{1}{\\sqrt x}-\\sqrt{(x+1)}\\right)}\\) -এর সংজ্ঞার অঞ্চল হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 22,
+   "type": "MCQ",
+   "text": "Let \\(y=f(x)=2x^2-3x+2\\). The differential of y when x changes from 2 to 1.99 is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.01"
+    },
+    {
+     "label": "B",
+     "text": "0.18"
+    },
+    {
+     "label": "C",
+     "text": "−0.05"
+    },
+    {
+     "label": "D",
+     "text": "0.07"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Differentials and Approximation",
+   "difficulty": "Easy",
+   "solution": "\\(dy=f'(x)\\,dx=(4x-3)\\,dx\\). At \\(x=2\\), \\(dx=-0.01\\): \\(dy=5\\times(-0.01)=-0.05\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "মনে কর \\(y=f(x)=2x^2-3x+2\\)। সেক্ষেত্রে x-এর মান 2 থেকে 1.99 -এ পরিবর্তিত হলে y-এর অন্তরকল হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 23,
+   "type": "MCQ",
+   "text": "If \\(\\displaystyle\\lim_{x\\to0}\\left(\\dfrac{1+cx}{1-cx}\\right)^{1/x}=4\\), then \\(\\displaystyle\\lim_{x\\to0}\\left(\\dfrac{1+2cx}{1-2cx}\\right)^{1/x}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "2"
+    },
+    {
+     "label": "B",
+     "text": "4"
+    },
+    {
+     "label": "C",
+     "text": "16"
+    },
+    {
+     "label": "D",
+     "text": "64"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Limits of the Form 1 to the Power Infinity",
+   "difficulty": "Easy",
+   "solution": "For a \\(1^\\infty\\) limit, \\(\\displaystyle\\lim_{x\\to0}\\left(\\dfrac{1+kx}{1-kx}\\right)^{1/x}=e^{\\lim\\frac1x\\cdot\\frac{2kx}{1-kx}}=e^{2k}\\).\n\nSo \\(e^{2c}=4\\), and the second limit is \\(e^{4c}=(e^{2c})^2=16\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "যদি \\(\\displaystyle\\lim_{x\\to0}\\left(\\dfrac{1+cx}{1-cx}\\right)^{1/x}=4\\) হয়, তবে \\(\\displaystyle\\lim_{x\\to0}\\left(\\dfrac{1+2cx}{1-2cx}\\right)^{1/x}\\) হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 24,
+   "type": "MCQ",
+   "text": "Let \\(f:\\mathbb R\\to\\mathbb R\\) be twice continuously differentiable (or \\(f''\\) exists and is continuous) such that \\(f(0)=f(1)=f'(0)=0\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(f''(c)=0\\) for some \\(c\\in\\mathbb R\\)"
+    },
+    {
+     "label": "B",
+     "text": "there is no point for which \\(f''(x)=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "at all points \\(f''(x)>0\\)"
+    },
+    {
+     "label": "D",
+     "text": "at all points \\(f''(x)<0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Rolle's Theorem",
+   "difficulty": "Moderate",
+   "solution": "\\(f(0)=f(1)=0\\), so by Rolle's theorem \\(f'(b)=0\\) for some \\(b\\in(0,1)\\).\n\nNow \\(f'(0)=f'(b)=0\\), and Rolle's theorem on \\(f'\\) gives \\(f''(c)=0\\) for some \\(c\\in(0,b)\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "মনে কর \\(f:\\mathbb R\\to\\mathbb R\\) দ্বিবিধ সন্তত অবকলসহগ বিশিষ্ট অপেক্ষক (অথবা \\(f''\\)-এর অস্তিত্ব আছে ও সন্তত) এরূপ যে \\(f(0)=f(1)=f'(0)=0\\)। সেক্ষেত্রে",
+    "options": [
+     "\\(c\\in\\mathbb R\\) -এর অস্তিত্ব আছে যার জন্য \\(f''(c)=0\\) হবে",
+     "এমন কোন বিন্দু নেই যার জন্য \\(f''(x)=0\\)",
+     "সব বিন্দুতেই \\(f''(x)>0\\)",
+     "সব বিন্দুতেই \\(f''(x)<0\\)"
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 25,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=x^{13}+x^{11}+x^9+x^7+x^5+x^3+x+12\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "f(x) has 13 non-zero real roots."
+    },
+    {
+     "label": "B",
+     "text": "f(x) has exactly one real root."
+    },
+    {
+     "label": "C",
+     "text": "f(x) has exactly one pair of imaginary roots."
+    },
+    {
+     "label": "D",
+     "text": "f(x) has no real root."
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Theory of Equations",
+   "subtopic": "Number of Real Roots",
+   "difficulty": "Easy",
+   "solution": "\\(f'(x)=13x^{12}+11x^{10}+\\cdots+3x^2+1>0\\), so f is strictly increasing and has at most one real root.\n\nf has odd degree, so \\(f(x)\\to-\\infty\\) as \\(x\\to-\\infty\\) and \\(f(x)\\to\\infty\\) as \\(x\\to\\infty\\): it has exactly one real root. The other 12 roots are imaginary (6 pairs).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মনে কর \\(f(x)=x^{13}+x^{11}+x^9+x^7+x^5+x^3+x+12\\)। সেক্ষেত্রে",
+    "options": [
+     "f(x) -এর 13 টি অশূণ্য বাস্তব বীজ থাকবে",
+     "f(x) -এর ঠিক একটি বাস্তব বীজ থাকবে",
+     "f(x) -এর ঠিক একটি যুগল কাল্পনিক বীজ থাকবে",
+     "f(x) -এর কোন বাস্তব বীজ থাকবে না"
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 26,
+   "type": "MCQ",
+   "text": "Let \\(\\cos^{-1}\\left(\\dfrac yb\\right)=\\log\\left(\\dfrac xn\\right)^n\\). Then\n(Here \\(y_2\\equiv\\dfrac{d^2y}{dx^2},\\ y_1\\equiv\\dfrac{dy}{dx}\\))",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x^2y_2+xy_1+n^2y=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(xy_2-xy_1+2n^2y=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^2y_2+3xy_1-n^2y=0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(xy_2+5xy_1-3y=0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Higher Order Derivatives",
+   "difficulty": "Moderate",
+   "solution": "\\(y=b\\cos\\left(n\\log\\dfrac xn\\right)\\).\n\n\\(y_1=-b\\sin\\left(n\\log\\dfrac xn\\right)\\cdot\\dfrac nx\\), so \\(xy_1=-nb\\sin\\left(n\\log\\dfrac xn\\right)\\).\n\nDifferentiate again: \\(xy_2+y_1=-nb\\cos\\left(n\\log\\dfrac xn\\right)\\cdot\\dfrac nx=-\\dfrac{n^2y}{x}\\).\n\nMultiply by x: \\(x^2y_2+xy_1+n^2y=0\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "মনে কর \\(\\cos^{-1}\\left(\\dfrac yb\\right)=\\log\\left(\\dfrac xn\\right)^n\\)। সেক্ষেত্রে\n(এখানে \\(y_2\\equiv\\dfrac{d^2y}{dx^2},\\ y_1\\equiv\\dfrac{dy}{dx}\\))",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 27,
+   "type": "MCQ",
+   "text": "Let \\(\\varphi(x)=f(x)+f(1-x)\\) and \\(f''(x)<0\\) in [0, 1], then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\varphi\\) is monotonic increasing in \\(\\left[0,\\dfrac12\\right]\\) and monotonic decreasing in \\(\\left[\\dfrac12,1\\right]\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\varphi\\) is monotonic increasing in \\(\\left[\\dfrac12,1\\right]\\) and monotonic decreasing in \\(\\left[0,\\dfrac12\\right]\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\varphi\\) is neither increasing nor decreasing in any sub interval of [0, 1]"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\varphi\\) is increasing in [0, 1]"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Increasing and Decreasing Functions",
+   "difficulty": "Moderate",
+   "solution": "\\(\\varphi'(x)=f'(x)-f'(1-x)\\). Since \\(f''<0\\), \\(f'\\) is decreasing.\n\nFor \\(0\\le x<\\dfrac12\\): \\(x<1-x\\), so \\(f'(x)>f'(1-x)\\) and \\(\\varphi'>0\\).\n\nFor \\(\\dfrac12<x\\le1\\): \\(x>1-x\\), so \\(\\varphi'<0\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "মনে কর \\(\\varphi(x)=f(x)+f(1-x)\\) ও [0, 1] অন্তরালে \\(f''(x)<0\\)।",
+    "options": [
+     "\\(\\varphi\\), \\(\\left[0,\\dfrac12\\right]\\)-এ ক্রমানুয়ী ক্রমবর্ধমান ও \\(\\left[\\dfrac12,1\\right]\\)-এ ক্রমানুয়ী ক্রমহ্রাসমান হবে",
+     "\\(\\varphi\\), \\(\\left[\\dfrac12,1\\right]\\)-এ ক্রমানুয়ী ক্রমবর্ধমান ও \\(\\left[0,\\dfrac12\\right]\\)-এ ক্রমানুয়ী ক্রমহ্রাসমান হবে",
+     "\\(\\varphi\\), [0, 1] -এর কোন উপ-অন্তরালে ক্রমানুয়ী ক্রমবর্ধমান বা ক্রমানুয়ী ক্রমহ্রাসমান নয়",
+     "\\(\\varphi\\), [0, 1] -এ ক্রমবর্ধমান"
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 28,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int\\dfrac{f(x)\\varphi'(x)+\\varphi(x)f'(x)}{(f(x)\\varphi(x)+1)\\sqrt{f(x)\\varphi(x)-1}}\\,dx=\\)\nWhere c is the constant of integration.",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\sin^{-1}\\sqrt{\\dfrac{f(x)}{\\varphi(x)}}+c\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\cos^{-1}\\sqrt{(f(x))^2-(\\varphi(x))^2}+c\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\sqrt2\\tan^{-1}\\sqrt{\\dfrac{f(x)\\varphi(x)-1}{2}}+c\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\sqrt2\\tan^{-1}\\sqrt{\\dfrac{f(x)\\varphi(x)+1}{2}}+c\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Indefinite Integration",
+   "subtopic": "Integration by Substitution",
+   "difficulty": "Moderate",
+   "solution": "Put \\(t=f(x)\\varphi(x)\\); then \\(dt=(f\\varphi'+\\varphi f')\\,dx\\) and the integral is \\(\\displaystyle\\int\\dfrac{dt}{(t+1)\\sqrt{t-1}}\\).\n\nPut \\(u=\\sqrt{t-1}\\), so \\(t=u^2+1\\) and \\(dt=2u\\,du\\):\n\\(\\displaystyle\\int\\dfrac{2u\\,du}{(u^2+2)u}=2\\cdot\\dfrac{1}{\\sqrt2}\\tan^{-1}\\dfrac{u}{\\sqrt2}+c=\\sqrt2\\tan^{-1}\\sqrt{\\dfrac{f(x)\\varphi(x)-1}{2}}+c\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(\\displaystyle\\int\\dfrac{f(x)\\varphi'(x)+\\varphi(x)f'(x)}{(f(x)\\varphi(x)+1)\\sqrt{f(x)\\varphi(x)-1}}\\,dx=\\)\n(যেখানে c সমাকলন ধ্রুবক)",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 29,
+   "type": "MCQ",
+   "text": "The value of \\(\\displaystyle\\sum_{n=1}^{10}\\int_{-2n-1}^{-2n}\\sin^{27}x\\,dx+\\sum_{n=1}^{10}\\int_{2n}^{2n+1}\\sin^{27}x\\,dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "27"
+    },
+    {
+     "label": "B",
+     "text": "54"
+    },
+    {
+     "label": "C",
+     "text": "−54"
+    },
+    {
+     "label": "D",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Properties of Definite Integrals",
+   "difficulty": "Moderate",
+   "solution": "\\(\\sin^{27}x\\) is an odd function. Put \\(x=-u\\) in a term of the first sum:\n\\(\\displaystyle\\int_{-2n-1}^{-2n}\\sin^{27}x\\,dx=\\int_{2n+1}^{2n}\\sin^{27}u\\,du=-\\int_{2n}^{2n+1}\\sin^{27}u\\,du\\).\n\nEach term of the first sum cancels the matching term of the second, so the total is 0.\n\n**Answer: (D)**",
+   "bn": {
+    "text": "\\(\\displaystyle\\sum_{n=1}^{10}\\int_{-2n-1}^{-2n}\\sin^{27}x\\,dx+\\sum_{n=1}^{10}\\int_{2n}^{2n+1}\\sin^{27}x\\,dx\\) -এর মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 30,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\int_0^2\\left[x^2\\right]dx\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "\\(5-\\sqrt2-\\sqrt3\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(3-\\sqrt2\\)"
+    },
+    {
+     "label": "D",
+     "text": "8/3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Greatest Integer Function",
+   "difficulty": "Moderate",
+   "solution": "\\([x^2]\\) (greatest integer) is 0 on \\([0,1)\\), 1 on \\([1,\\sqrt2)\\), 2 on \\([\\sqrt2,\\sqrt3)\\) and 3 on \\([\\sqrt3,2)\\).\n\nIntegral \\(=1(\\sqrt2-1)+2(\\sqrt3-\\sqrt2)+3(2-\\sqrt3)=5-\\sqrt2-\\sqrt3\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(\\displaystyle\\int_0^2\\left[x^2\\right]dx\\) এর মান হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 31,
+   "type": "MCQ",
+   "text": "If the tangent to the curve \\(y^2=x^3\\) at \\((m^2,m^3)\\) is also a normal to the curve at \\((M^2,M^3)\\), then the value of mM is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(-\\dfrac19\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(-\\dfrac29\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(-\\dfrac13\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(-\\dfrac49\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Tangents and Normals",
+   "difficulty": "Moderate",
+   "solution": "On \\(y^2=x^3\\), \\(\\dfrac{dy}{dx}=\\dfrac{3x^2}{2y}\\). At \\((m^2,m^3)\\) the slope is \\(\\dfrac{3m}{2}\\); at \\((M^2,M^3)\\) it is \\(\\dfrac{3M}{2}\\), so the normal there has slope \\(-\\dfrac{2}{3M}\\).\n\nThe same line: \\(\\dfrac{3m}{2}=-\\dfrac{2}{3M}\\), so \\(mM=-\\dfrac49\\).\n\n(The tangent also passes through \\((M^2,M^3)\\) when \\(m=-2M\\), which gives \\(M^2=\\dfrac29\\), consistent.)\n\n**Answer: (D)**",
+   "bn": {
+    "text": "বক্ররেখা \\(y^2=x^3\\) -এর \\((m^2,m^3)\\) বিন্দুতে অঙ্কিত স্পর্শকটি ঐ বক্ররেখার \\((M^2,M^3)\\) বিন্দুতে অভিলম্ব। সেক্ষেত্রে mM এর মান হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 32,
+   "type": "MCQ",
+   "text": "If \\(x^2+y^2=a^2\\), then \\(\\displaystyle\\int_0^a\\sqrt{1+\\left(\\dfrac{dy}{dx}\\right)^2}\\,dx=\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2\\pi a\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\pi a\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac12\\pi a\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac14\\pi a\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Arc Length",
+   "difficulty": "Easy",
+   "solution": "The integral is the arc length of the circle from \\(x=0\\) to \\(x=a\\), a quarter of the circle: \\(\\dfrac{2\\pi a}{4}=\\dfrac{\\pi a}{2}\\).\n\nDirectly: \\(y=\\sqrt{a^2-x^2}\\), \\(1+y'^2=\\dfrac{a^2}{a^2-x^2}\\), and \\(\\displaystyle\\int_0^a\\dfrac{a\\,dx}{\\sqrt{a^2-x^2}}=a\\left[\\sin^{-1}\\dfrac xa\\right]_0^a=\\dfrac{\\pi a}{2}\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "যদি \\(x^2+y^2=a^2\\) হয়, সেক্ষেত্রে \\(\\displaystyle\\int_0^a\\sqrt{1+\\left(\\dfrac{dy}{dx}\\right)^2}\\,dx=\\)",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 33,
+   "type": "MCQ",
+   "text": "Let f, be a continuous function in [0, 1], then \\(\\displaystyle\\lim_{n\\to\\infty}\\sum_{j=0}^{n}\\dfrac1nf\\left(\\dfrac jn\\right)\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac12\\displaystyle\\int_0^{1/2}f(x)\\,dx\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\displaystyle\\int_{1/2}^{1}f(x)\\,dx\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\displaystyle\\int_0^1f(x)\\,dx\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\displaystyle\\int_0^{1/2}f(x)\\,dx\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Limit as a Sum",
+   "difficulty": "Easy",
+   "solution": "\\(\\displaystyle\\sum_{j=0}^{n}\\dfrac1nf\\left(\\dfrac jn\\right)\\) is a Riemann sum for f on [0, 1] (the extra term \\(\\dfrac1nf(0)\\) tends to 0).\n\nSo the limit is \\(\\displaystyle\\int_0^1f(x)\\,dx\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "যদি f, [0, 1] -এ সন্তত অপেক্ষক হয়, তবে \\(\\displaystyle\\lim_{n\\to\\infty}\\sum_{j=0}^{n}\\dfrac1nf\\left(\\dfrac jn\\right)\\) হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 34,
+   "type": "MCQ",
+   "text": "Let f be a differentiable function with \\(\\displaystyle\\lim_{x\\to\\infty}f(x)=0\\). If \\(y'+yf'(x)-f(x)f'(x)=0\\), \\(\\displaystyle\\lim_{x\\to\\infty}y(x)=0\\), then (where \\(y'\\equiv\\dfrac{dy}{dx}\\))",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(y+1=e^{f(x)}+f(x)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(y-1=e^{f(x)}+f(x)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(y+1=e^{-f(x)}+f(x)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(y-1=e^{-f(x)}+f(x)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differential Equations",
+   "subtopic": "Linear Differential Equations",
+   "difficulty": "Moderate",
+   "solution": "\\(y'+f'(x)\\,y=f(x)f'(x)\\) is linear with integrating factor \\(e^{f(x)}\\):\n\\(ye^{f}=\\displaystyle\\int ff'e^{f}\\,dx=(f-1)e^{f}+C\\) (put \\(t=f\\)).\n\nSo \\(y=f-1+Ce^{-f}\\). As \\(x\\to\\infty\\), \\(f\\to0\\) and \\(y\\to0\\): \\(0=-1+C\\), so \\(C=1\\).\n\n\\(y+1=e^{-f(x)}+f(x)\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "মনে কর f অবকল অপেক্ষক এবং \\(\\displaystyle\\lim_{x\\to\\infty}f(x)=0\\)। যদি \\(y'+yf'(x)-f(x)f'(x)=0\\), \\(\\displaystyle\\lim_{x\\to\\infty}y(x)=0\\) হয়, তবে (যেখানে \\(y'\\equiv\\dfrac{dy}{dx}\\))",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 35,
+   "type": "MCQ",
+   "text": "If \\(x\\sin\\left(\\dfrac yx\\right)dy=\\left[y\\sin\\left(\\dfrac yx\\right)-x\\right]dx,\\ x>0\\) and \\(y(1)=\\dfrac{\\pi}{2}\\) then the value of \\(\\cos\\left(\\dfrac yx\\right)\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\log x\\)"
+    },
+    {
+     "label": "C",
+     "text": "e"
+    },
+    {
+     "label": "D",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differential Equations",
+   "subtopic": "Homogeneous Differential Equations",
+   "difficulty": "Moderate",
+   "solution": "Put \\(y=vx\\): \\(\\dfrac{dy}{dx}=v-\\dfrac{1}{\\sin v}\\), so \\(v+x\\dfrac{dv}{dx}=v-\\dfrac{1}{\\sin v}\\) and \\(\\sin v\\,dv=-\\dfrac{dx}{x}\\).\n\nIntegrating: \\(\\cos v=\\log x+C\\). At \\(x=1\\), \\(v=\\dfrac{\\pi}{2}\\): \\(0=0+C\\).\n\nSo \\(\\cos\\left(\\dfrac yx\\right)=\\log x\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "যদি \\(x\\sin\\left(\\dfrac yx\\right)dy=\\left[y\\sin\\left(\\dfrac yx\\right)-x\\right]dx,\\ x>0\\) এবং \\(y(1)=\\dfrac{\\pi}{2}\\) হয়, তবে \\(\\cos\\left(\\dfrac yx\\right)\\) -এর মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 36,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=1-\\sqrt{(x^2)}\\) where the square root is to be taken positive, then",
+   "options": [
+    {
+     "label": "A",
+     "text": "f has no extrema at \\(x=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "f has minima at \\(x=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "f has maxima at \\(x=0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(f'\\) exists at 0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Maxima and Minima",
+   "difficulty": "Easy",
+   "solution": "\\(f(x)=1-|x|\\le1=f(0)\\) for all x, so f has a maximum at \\(x=0\\).\n\nf has a corner at 0 (left derivative 1, right derivative \\(-1\\)), so \\(f'(0)\\) does not exist.\n\n**Answer: (C)**",
+   "bn": {
+    "text": "দেওয়া আছে \\(f(x)=1-\\sqrt{(x^2)}\\), যেখানে বর্গমূলটি ধনাত্মক হিসাবে নেওয়া হচ্ছে। সেক্ষেত্রে",
+    "options": [
+     "f(x)-এর \\(x=0\\) বিন্দুতে চরম/অবম মান নেই",
+     "\\(x=0\\) বিন্দুতে f(x)-এর অবম মান আছে",
+     "\\(x=0\\) বিন্দুতে f(x)-এর চরম মান আছে",
+     "0 বিন্দুতে \\(f'\\)-এর অস্তিত্ব আছে"
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 37,
+   "type": "MCQ",
+   "text": "If the function \\(f(x)=2x^3-9ax^2+12a^2x+1\\ [a>0]\\) attains its maximum and minimum at p and q respectively such that \\(p^2=q\\), then a is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "2"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac12\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac14\\)"
+    },
+    {
+     "label": "D",
+     "text": "3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Maxima and Minima",
+   "difficulty": "Easy",
+   "solution": "\\(f'(x)=6x^2-18ax+12a^2=6(x-a)(x-2a)\\). With \\(a>0\\), f' changes from + to − at \\(x=a\\) and from − to + at \\(x=2a\\).\n\nSo \\(p=a\\), \\(q=2a\\), and \\(p^2=q\\) gives \\(a^2=2a\\), \\(a=2\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "যদি অপেক্ষক \\(f(x)=2x^3-9ax^2+12a^2x+1\\ [a>0]\\), যথাক্রমে p ও q বিন্দুতে সর্বোচ্চ ও সর্বনিম্ন মান পরিগ্রহ করে এবং \\(p^2=q\\) হয়, তবে a -র মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 38,
+   "type": "MCQ",
+   "text": "If a and b are arbitrary positive real numbers, then the least possible value of \\(\\dfrac{6a}{5b}+\\dfrac{10b}{3a}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "4"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac65\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{10}{3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{68}{15}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "AM-GM Inequality",
+   "difficulty": "Easy",
+   "solution": "By AM ≥ GM, \\(\\dfrac{6a}{5b}+\\dfrac{10b}{3a}\\ge2\\sqrt{\\dfrac{6a}{5b}\\cdot\\dfrac{10b}{3a}}=2\\sqrt4=4\\).\n\nEquality holds when \\(\\dfrac{6a}{5b}=\\dfrac{10b}{3a}=2\\), that is \\(3a=5b\\). The least value is 4.\n\n**Answer: (A)**",
+   "bn": {
+    "text": "a এবং b যদৃচ্ছ ধনাত্মক বাস্তব রাশি হলে \\(\\dfrac{6a}{5b}+\\dfrac{10b}{3a}\\) রাশির সম্ভাব্য ক্ষুদ্রতম মান হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 39,
+   "type": "MCQ",
+   "text": "If \\(2\\log(x+1)-\\log(x^2-1)=\\log2\\), then \\(x=\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "only 3"
+    },
+    {
+     "label": "B",
+     "text": "−1 and 3"
+    },
+    {
+     "label": "C",
+     "text": "only −1"
+    },
+    {
+     "label": "D",
+     "text": "1 and 3"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Quadratic Equations",
+   "subtopic": "Logarithmic Equations",
+   "difficulty": "Easy",
+   "solution": "The logs need \\(x+1>0\\) and \\(x^2-1>0\\), so \\(x>1\\).\n\n\\(\\log\\dfrac{(x+1)^2}{(x+1)(x-1)}=\\log\\dfrac{x+1}{x-1}=\\log2\\), so \\(x+1=2x-2\\) and \\(x=3\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "যদি \\(2\\log(x+1)-\\log(x^2-1)=\\log2\\), তবে \\(x=\\)",
+    "options": [
+     "শুধুমাত্র 3",
+     "−1 ও 3",
+     "শুধুমাত্র −1",
+     "1 ও 3"
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 40,
+   "type": "MCQ",
+   "text": "The number of complex numbers p such that \\(|p|=1\\) and imaginary part of \\(p^4\\) is 0, is",
+   "options": [
+    {
+     "label": "A",
+     "text": "4"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "8"
+    },
+    {
+     "label": "D",
+     "text": "infinitely many"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Complex Numbers",
+   "subtopic": "Roots of Unity",
+   "difficulty": "Easy",
+   "solution": "\\(|p^4|=1\\) and \\(p^4\\) is real, so \\(p^4=1\\) or \\(p^4=-1\\).\n\nEach equation has 4 roots and they share none, so there are 8 such p.\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(|p|=1\\) এবং \\(p^4\\) -এর কাল্পনিক অংশ 0-এই শর্তাধীনে সম্ভাব্য জটিল রাশি p -এর সংখ্যা হল",
+    "options": [
+     null,
+     null,
+     null,
+     "অসংখ্য"
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 41,
+   "type": "MCQ",
+   "text": "The equation \\(z\\bar z+(2-3i)z+(2+3i)\\bar z+4=0\\) represents a circle of radius",
+   "options": [
+    {
+     "label": "A",
+     "text": "2 unit"
+    },
+    {
+     "label": "B",
+     "text": "3 unit"
+    },
+    {
+     "label": "C",
+     "text": "4 unit"
+    },
+    {
+     "label": "D",
+     "text": "6 unit"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Complex Numbers",
+   "subtopic": "Locus in the Argand Plane",
+   "difficulty": "Easy",
+   "solution": "Put \\(z=x+iy\\). Then \\((2-3i)z+(2+3i)\\bar z=2\\,\\mathrm{Re}\\left[(2-3i)(x+iy)\\right]=2(2x+3y)\\).\n\nThe equation becomes \\(x^2+y^2+4x+6y+4=0\\): centre \\((-2,-3)\\), radius \\(\\sqrt{4+9-4}=3\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(z\\bar z+(2-3i)z+(2+3i)\\bar z+4=0\\) সমীকরণটি যে বৃত্ত সূচিত করে, তার ব্যাসার্ধ হল",
+    "options": [
+     "2 একক",
+     "3 একক",
+     "4 একক",
+     "6 একক"
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 42,
+   "type": "MCQ",
+   "text": "The expression \\(ax^2+bx+c\\) (a, b and c are real) has the same sign as that of a for all x if",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(b^2-4ac>0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(b^2-4ac\\ne0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(b^2-4ac\\le0\\)"
+    },
+    {
+     "label": "D",
+     "text": "b and c have the same sign as that of a"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Quadratic Equations",
+   "subtopic": "Sign of a Quadratic Expression",
+   "difficulty": "Easy",
+   "solution": "\\(ax^2+bx+c=a\\left[\\left(x+\\dfrac{b}{2a}\\right)^2-\\dfrac{b^2-4ac}{4a^2}\\right]\\).\n\nWhen \\(b^2-4ac\\le0\\) the bracket is never negative, so the expression never takes the sign opposite to a. When \\(b^2-4ac>0\\) it changes sign between its two real roots. (D) fails too: \\(x^2+3x+1\\) is negative at \\(x=-1\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(ax^2+bx+c\\) (a, b ও c বাস্তব রাশি) -রাশির চিহ্ন সকল x-এর জন্য a-র সঙ্গে একই হবে যদি",
+    "options": [
+     null,
+     null,
+     null,
+     "b এবং c-র চিহ্ন a-র সঙ্গে একই হয়"
+    ]
+   },
+   "defect": "Strictly the condition is \\(b^2-4ac<0\\): when \\(b^2-4ac=0\\) the expression is 0 at \\(x=-\\dfrac{b}{2a}\\). (C) is the nearest option.",
+   "answer": "C"
+  },
+  {
+   "n": 43,
+   "type": "MCQ",
+   "text": "In a 12 storied building, 3 persons enter a lift cabin. It is known that they will leave the lift at different floors. In how many ways can they do so if the lift does not stop at the second floor?",
+   "options": [
+    {
+     "label": "A",
+     "text": "36"
+    },
+    {
+     "label": "B",
+     "text": "120"
+    },
+    {
+     "label": "C",
+     "text": "240"
+    },
+    {
+     "label": "D",
+     "text": "720"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Arrangements",
+   "difficulty": "Moderate",
+   "solution": "A 12 storied building has the ground floor and 11 floors above it. The persons enter at the ground floor, so they can leave at floors 1 to 11, but not at the second floor: 10 floors.\n\nThree persons at three different floors: \\(^{10}P_3=10\\cdot9\\cdot8=720\\).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "একটি বারোতলা ভবনে তিন ব্যক্তি লিফটের কেবিনে প্রবেশ করেন। তাঁরা বিভিন্ন তলে নামবেন। যদি লিফট দ্বিতীয় তলে না থামে তবে যত ভাবে তাঁরা লিফট ত্যাগ করতে পারেন, তার সংখ্যা",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 44,
+   "type": "MCQ",
+   "text": "If the total number of m-element subsets of the set \\(A=\\{a_1,a_2,\\ldots,a_n\\}\\) is k times the number of m element subsets containing \\(a_4\\), then n is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((m-1)k\\)"
+    },
+    {
+     "label": "B",
+     "text": "mk"
+    },
+    {
+     "label": "C",
+     "text": "\\((m+1)k\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((m+2)k\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Combinations",
+   "difficulty": "Easy",
+   "solution": "There are \\(^nC_m\\) m-element subsets, and \\(^{n-1}C_{m-1}\\) of them contain \\(a_4\\).\n\n\\(^nC_m=\\dfrac nm\\,{}^{n-1}C_{m-1}\\), so \\(k=\\dfrac nm\\) and \\(n=mk\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(A=\\{a_1,a_2,\\ldots,a_n\\}\\) সেটের m-সদস্য বিশিষ্ট উপসেটের সংখ্যা যদি m-সদস্য বিশিষ্ট উপসেট, যার একটি সদস্য \\(a_4\\), -এর সংখ্যার k গুণ হয় তবে n এর মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 45,
+   "type": "MCQ",
+   "text": "Let \\(I(n)=n^n,\\ J(n)=1.3.5\\ldots(2n-1)\\) for all \\((n>1)\\), \\(n\\in\\mathbb N\\), then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(I(n)>J(n)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(I(n)<J(n)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(I(n)=J(n)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(I(n)=\\dfrac12J(n)\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "AM-GM Inequality",
+   "difficulty": "Moderate",
+   "solution": "The n odd numbers \\(1,3,\\ldots,2n-1\\) have sum \\(n^2\\), so their AM is n.\n\nThey are not all equal (n > 1), so AM > GM strictly: \\(n>\\left(1\\cdot3\\cdots(2n-1)\\right)^{1/n}\\), that is \\(n^n>J(n)\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "মনে কর সকল \\(n\\in\\mathbb N\\), \\((n>1)\\) এর জন্য \\(I(n)=n^n,\\ J(n)=1.3.5\\ldots(2n-1)\\)। সেক্ষেত্রে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 46,
+   "type": "MCQ",
+   "text": "If \\(c_0,c_1,c_2,\\ldots,c_{15}\\) are the Binomial co-efficients in the expansion of \\((1+x)^{15}\\), then the value of \\(\\dfrac{c_1}{c_0}+2\\dfrac{c_2}{c_1}+3\\dfrac{c_3}{c_2}+\\cdots+15\\dfrac{c_{15}}{c_{14}}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1240"
+    },
+    {
+     "label": "B",
+     "text": "120"
+    },
+    {
+     "label": "C",
+     "text": "124"
+    },
+    {
+     "label": "D",
+     "text": "140"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Binomial Theorem",
+   "subtopic": "Properties of Binomial Coefficients",
+   "difficulty": "Easy",
+   "solution": "\\(\\dfrac{c_r}{c_{r-1}}=\\dfrac{15-r+1}{r}\\), so \\(r\\dfrac{c_r}{c_{r-1}}=16-r\\).\n\nSum \\(=\\displaystyle\\sum_{r=1}^{15}(16-r)=15+14+\\cdots+1=120\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\((1+x)^{15}\\) -এর বিস্তৃতিতে \\(c_0,c_1,c_2,\\ldots,c_{15}\\) দ্বিঘাত সহগ হলে \\(\\dfrac{c_1}{c_0}+2\\dfrac{c_2}{c_1}+3\\dfrac{c_3}{c_2}+\\cdots+15\\dfrac{c_{15}}{c_{14}}\\) -এর মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 47,
+   "type": "MCQ",
+   "text": "Let \\(A=\\begin{pmatrix}3-t&1&0\\\\-1&3-t&1\\\\0&-1&0\\end{pmatrix}\\) and \\(\\det A=5\\), then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(t=1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(t=2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(t=-1\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(t=-2\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Determinants",
+   "subtopic": "Evaluation of Determinants",
+   "difficulty": "Easy",
+   "solution": "Expand along the third row, whose only non-zero entry is \\(-1\\) in column 2:\n\\(\\det A=(-1)\\cdot(-1)^{3+2}\\begin{vmatrix}3-t&0\\\\-1&1\\end{vmatrix}=3-t\\).\n\n\\(3-t=5\\) gives \\(t=-2\\).\n\n**Answer: (D)**",
+   "bn": {
+    "text": "মনে কর \\(A=\\begin{pmatrix}3-t&1&0\\\\-1&3-t&1\\\\0&-1&0\\end{pmatrix}\\) এবং \\(\\det A=5\\), সেক্ষেত্রে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 48,
+   "type": "MCQ",
+   "text": "Let \\(A=\\begin{pmatrix}12&24&5\\\\x&6&2\\\\-1&-2&3\\end{pmatrix}\\). The value of x for which the matrix A is not invertible is",
+   "options": [
+    {
+     "label": "A",
+     "text": "6"
+    },
+    {
+     "label": "B",
+     "text": "12"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Matrices",
+   "subtopic": "Invertible Matrices",
+   "difficulty": "Easy",
+   "solution": "\\(\\det A=12(18+4)-24(3x+2)+5(-2x+6)=264-72x-48-10x+30=246-82x\\).\n\nA is not invertible when \\(\\det A=0\\): \\(x=3\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "মনে কর \\(A=\\begin{pmatrix}12&24&5\\\\x&6&2\\\\-1&-2&3\\end{pmatrix}\\)। A-এর বিপরীত ম্যাট্রিক্সের অস্তিত্ব না-থাকলে x-এর মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 49,
+   "type": "MCQ",
+   "text": "Let \\(A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) be a \\(2\\times2\\) real matrix with \\(\\det A=1\\). If the equation \\(\\det(A-\\lambda I_2)=0\\) has imaginary roots (\\(I_2\\) be the Identity matrix of order 2), then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((a+d)^2<4\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((a+d)^2=4\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((a+d)^2>4\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((a+d)^2=16\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Matrices",
+   "subtopic": "Characteristic Equation",
+   "difficulty": "Easy",
+   "solution": "\\(\\det(A-\\lambda I_2)=\\lambda^2-(a+d)\\lambda+(ad-bc)=\\lambda^2-(a+d)\\lambda+1\\).\n\nImaginary roots need a negative discriminant: \\((a+d)^2-4<0\\).\n\n**Answer: (A)**",
+   "bn": {
+    "text": "মনে কর \\(A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) একটি \\(2\\times2\\) বাস্তব উপাদান বিশিষ্ট ম্যাট্রিক্স ও \\(\\det A=1\\)। \\(\\det(A-\\lambda I_2)=0\\) সমীকরণের বীজদ্বয় কাল্পনিক হলে (\\(I_2\\) দ্বিতীয়ক্রমের একসম ম্যাট্রিক্স),",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 50,
+   "type": "MCQ",
+   "text": "If \\(\\begin{vmatrix}a^2&bc&c^2+ac\\\\a^2+ab&b^2&ca\\\\ab&b^2+bc&c^2\\end{vmatrix}=ka^2b^2c^2\\), then \\(k=\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "2"
+    },
+    {
+     "label": "B",
+     "text": "−2"
+    },
+    {
+     "label": "C",
+     "text": "−4"
+    },
+    {
+     "label": "D",
+     "text": "4"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Determinants",
+   "subtopic": "Properties of Determinants",
+   "difficulty": "Moderate",
+   "solution": "Take a out of column 1, b out of column 2 and c out of column 3:\n\\(\\Delta=abc\\begin{vmatrix}a&c&c+a\\\\a+b&b&a\\\\b&b+c&c\\end{vmatrix}\\).\n\nExpand along row 1:\n\\(a(bc-ab-ac)-c(ac+bc-ab)+(c+a)(ab+bc+ca)\\)\n\\(=abc-a^2b-a^2c-ac^2-bc^2+abc+(a^2b+a^2c+ac^2+bc^2+2abc)=4abc\\).\n\nSo \\(\\Delta=4a^2b^2c^2\\) and \\(k=4\\). (Check: \\(a=b=c=1\\) gives the determinant 4.)\n\n**Answer: (D)**",
+   "bn": {
+    "text": "\\(\\begin{vmatrix}a^2&bc&c^2+ac\\\\a^2+ab&b^2&ca\\\\ab&b^2+bc&c^2\\end{vmatrix}=ka^2b^2c^2\\) হলে \\(k=\\)",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 51,
+   "type": "MCQ",
+   "text": "Let \\(f(x)=\\sqrt{x^2-3x+2}\\) and \\(g(x)=\\sqrt x\\) be two given functions. If S be the domain of \\(f\\circ g\\) and T be the domain of \\(g\\circ f\\), then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(S=T\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(S\\cap T=\\varphi\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(S\\cap T\\) is a singleton."
+    },
+    {
+     "label": "D",
+     "text": "\\(S\\cap T\\) is an interval."
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Domain of a Composite Function",
+   "difficulty": "Moderate",
+   "solution": "\\(f\\circ g(x)=\\sqrt{x-3\\sqrt x+2}\\) needs \\(x\\ge0\\) and \\((\\sqrt x-1)(\\sqrt x-2)\\ge0\\), that is \\(\\sqrt x\\le1\\) or \\(\\sqrt x\\ge2\\): \\(S=[0,1]\\cup[4,\\infty)\\).\n\n\\(g\\circ f(x)=\\sqrt{f(x)}\\) needs only f defined: \\(T=(-\\infty,1]\\cup[2,\\infty)\\).\n\nSo \\(S\\ne T\\), and \\(S\\cap T=S=[0,1]\\cup[4,\\infty)\\): not empty, not a singleton, and made of two intervals rather than one. (D) is the closest statement.\n\n**Answer: (D)**",
+   "bn": {
+    "text": "মনে কর \\(f(x)=\\sqrt{x^2-3x+2}\\) ও \\(g(x)=\\sqrt x\\) দুটি প্রদত্ত অপেক্ষক। যদি \\(f\\circ g\\) এর সংজ্ঞার অঞ্চল S ও \\(g\\circ f\\) এর সংজ্ঞার অঞ্চল T হয়, তবে",
+    "options": [
+     null,
+     null,
+     "\\(S\\cap T\\) শুধু একটি সদস্য বিশিষ্ট সেট",
+     "\\(S\\cap T\\) একটি অন্তরাল"
+    ]
+   },
+   "defect": "\\(S\\cap T=[0,1]\\cup[4,\\infty)\\) is a union of two intervals, so strictly no option is correct; (D) is the nearest.",
+   "answer": "D"
+  },
+  {
+   "n": 52,
+   "type": "MCQ",
+   "text": "Let \\(\\rho_1\\) and \\(\\rho_2\\) be two equivalence relations defined on a non-void set S. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "both \\(\\rho_1\\cap\\rho_2\\) and \\(\\rho_1\\cup\\rho_2\\) are equivalence relations."
+    },
+    {
+     "label": "B",
+     "text": "\\(\\rho_1\\cap\\rho_2\\) is equivalence relation but \\(\\rho_1\\cup\\rho_2\\) is not so."
+    },
+    {
+     "label": "C",
+     "text": "\\(\\rho_1\\cup\\rho_2\\) is equivalence relation but \\(\\rho_1\\cap\\rho_2\\) is not so."
+    },
+    {
+     "label": "D",
+     "text": "neither \\(\\rho_1\\cap\\rho_2\\) nor \\(\\rho_1\\cup\\rho_2\\) is equivalence relation."
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Equivalence Relations",
+   "difficulty": "Easy",
+   "solution": "The intersection keeps reflexivity, symmetry and transitivity: if \\((a,b),(b,c)\\) lie in both relations, so does \\((a,c)\\).\n\nThe union can fail transitivity. On \\(S=\\{1,2,3\\}\\) let \\(\\rho_1\\) join 1 and 2, and \\(\\rho_2\\) join 2 and 3. The union has \\((1,2)\\) and \\((2,3)\\) but not \\((1,3)\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মনে কর অ-শূণ্য সেট S-এ দুটি সমতুল্যতা সম্বন্ধ \\(\\rho_1\\) ও \\(\\rho_2\\) সংজ্ঞায়িত আছে। সেক্ষেত্রে",
+    "options": [
+     "\\(\\rho_1\\cap\\rho_2\\) ও \\(\\rho_1\\cup\\rho_2\\) উভয়ই সমতুল্যতা সম্বন্ধ",
+     "\\(\\rho_1\\cap\\rho_2\\) সমতুল্যতা সম্বন্ধ কিন্তু \\(\\rho_1\\cup\\rho_2\\) নয়",
+     "\\(\\rho_1\\cup\\rho_2\\) সমতুল্যতা সম্বন্ধ কিন্তু \\(\\rho_1\\cap\\rho_2\\) নয়",
+     "\\(\\rho_1\\cap\\rho_2\\) ও \\(\\rho_1\\cup\\rho_2\\) -এর কোনটিই সমতুল্যতা সম্বন্ধ নয়"
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 53,
+   "type": "MCQ",
+   "text": "Consider the curve \\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\). The portion of the tangent at any point of the curve intercepted between the point of contact and the directrix subtends at the corresponding focus an angle of",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\pi}{4}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\pi}{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\pi}{2}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\pi}{6}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Ellipse",
+   "difficulty": "Moderate",
+   "solution": "Take \\(P(a\\cos\\theta,b\\sin\\theta)\\), focus \\(S(ae,0)\\), directrix \\(x=\\dfrac ae\\). The tangent \\(\\dfrac{x\\cos\\theta}{a}+\\dfrac{y\\sin\\theta}{b}=1\\) meets the directrix at \\(T\\left(\\dfrac ae,\\dfrac{b(e-\\cos\\theta)}{e\\sin\\theta}\\right)\\).\n\n\\(\\vec{SP}\\cdot\\vec{ST}=a(\\cos\\theta-e)\\cdot\\dfrac{a(1-e^2)}{e}+b\\sin\\theta\\cdot\\dfrac{b(e-\\cos\\theta)}{e\\sin\\theta}=\\dfrac{\\cos\\theta-e}{e}\\left[a^2(1-e^2)-b^2\\right]=0\\),\n\nsince \\(b^2=a^2(1-e^2)\\). So PT subtends a right angle at S.\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\) বক্ররেখাটি বিবেচনা কর। ঐ বক্ররেখার উপরিস্থ যেকোনো বিন্দুতে অঙ্কিত স্পর্শকের স্পর্শবিন্দু ও নিয়ামকের মধ্যবর্তী ছেদিতাংশ সংশ্লিষ্ট নাভিতে যে কোণ উৎপন্ন করে সেটি হল",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 54,
+   "type": "MCQ",
+   "text": "A line cuts the x-axis at A (7, 0) and the y-axis at B (0, −5). A variable line PQ is drawn perpendicular to AB cutting the x-axis at P (a, 0) and the y-axis at Q (0, b). If AQ and BP intersect at R, the locus of R is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x^2+y^2+7x+5y=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x^2+y^2+7x-5y=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^2+y^2-7x+5y=0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(x^2+y^2-7x-5y=0\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Locus",
+   "difficulty": "Moderate",
+   "solution": "AB has slope \\(\\dfrac57\\), so PQ has slope \\(-\\dfrac ba=-\\dfrac75\\), that is \\(5b=7a\\).\n\nAQ: \\(\\dfrac x7+\\dfrac yb=1\\) gives \\(b=\\dfrac{7y}{7-x}\\). BP: \\(\\dfrac xa-\\dfrac y5=1\\) gives \\(a=\\dfrac{5x}{5+y}\\).\n\n\\(5b=7a\\): \\(\\dfrac{35y}{7-x}=\\dfrac{35x}{5+y}\\), so \\(y(5+y)=x(7-x)\\), that is \\(x^2+y^2-7x+5y=0\\) (the circle on AB as diameter).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "একটি সরলরেখা x-অক্ষকে A (7, 0) বিন্দুতে ও y-অক্ষকে B (0, −5) বিন্দুতে ছেদ করে। AB-এর উপর লম্ব সঞ্চরণশীল সরলরেখা PQ, x-অক্ষকে P (a, 0) বিন্দুতে ও y-অক্ষকে Q (0, b) বিন্দুতে ছেদ করে। যদি AQ ও BP পরস্পরকে R বিন্দুতে ছেদ করে, তবে R-এর সঞ্চারপথ হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 55,
+   "type": "MCQ",
+   "text": "Let \\(0<\\alpha<\\beta<1\\). Then \\(\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\int_{1/(k+\\beta)}^{1/(k+\\alpha)}\\dfrac{dx}{1+x}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\log_e\\dfrac{\\beta}{\\alpha}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\log_e\\dfrac{1+\\beta}{1+\\alpha}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\log_e\\dfrac{1+\\alpha}{1+\\beta}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\infty\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Definite Integration",
+   "subtopic": "Limit of a Sum of Integrals",
+   "difficulty": "Hard",
+   "solution": "Each integral is \\(\\ln\\left(1+\\dfrac{1}{k+\\alpha}\\right)-\\ln\\left(1+\\dfrac{1}{k+\\beta}\\right)=\\ln\\dfrac{k+1+\\alpha}{k+\\alpha}-\\ln\\dfrac{k+1+\\beta}{k+\\beta}\\).\n\nBoth parts telescope: \\(\\displaystyle\\sum_{k=1}^{n}\\ln\\dfrac{k+1+\\alpha}{k+\\alpha}=\\ln\\dfrac{n+1+\\alpha}{1+\\alpha}\\), and the same with \\(\\beta\\).\n\nThe sum is \\(\\ln\\dfrac{1+\\beta}{1+\\alpha}+\\ln\\dfrac{n+1+\\alpha}{n+1+\\beta}\\to\\ln\\dfrac{1+\\beta}{1+\\alpha}\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মনে কর \\(0<\\alpha<\\beta<1\\), সেক্ষেত্রে \\(\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\int_{1/(k+\\beta)}^{1/(k+\\alpha)}\\dfrac{dx}{1+x}\\)",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 56,
+   "type": "MCQ",
+   "text": "\\(\\displaystyle\\lim_{x\\to1}\\left(\\dfrac{1}{\\ln x}-\\dfrac{1}{(x-1)}\\right)\\)",
+   "options": [
+    {
+     "label": "A",
+     "text": "Does not exist."
+    },
+    {
+     "label": "B",
+     "text": "1"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac12\\)"
+    },
+    {
+     "label": "D",
+     "text": "0"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Indeterminate Forms",
+   "difficulty": "Easy",
+   "solution": "Put \\(x=1+h\\): \\(\\ln(1+h)=h-\\dfrac{h^2}{2}+\\cdots\\).\n\n\\(\\dfrac{1}{\\ln x}-\\dfrac{1}{x-1}=\\dfrac{h-\\ln(1+h)}{h\\ln(1+h)}=\\dfrac{\\frac{h^2}{2}+\\cdots}{h^2+\\cdots}\\to\\dfrac12\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(\\displaystyle\\lim_{x\\to1}\\left(\\dfrac{1}{\\ln x}-\\dfrac{1}{(x-1)}\\right)\\)-এর",
+    "options": [
+     "অস্তিত্ব নেই",
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 57,
+   "type": "MCQ",
+   "text": "Let \\(y=\\dfrac{1}{1+x+\\ln x}\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x\\dfrac{dy}{dx}+y=x\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x\\dfrac{dy}{dx}=y(y\\ln x-1)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^2\\dfrac{dy}{dx}=y^2+1-x^2\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(x\\left(\\dfrac{dy}{dx}\\right)^2=y-x\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Derivative Relations",
+   "difficulty": "Moderate",
+   "solution": "\\(\\dfrac{dy}{dx}=-\\dfrac{1+\\frac1x}{(1+x+\\ln x)^2}=-y^2\\cdot\\dfrac{x+1}{x}\\), so \\(x\\dfrac{dy}{dx}=-y^2(x+1)\\).\n\nFrom \\(\\dfrac1y=1+x+\\ln x\\): \\(x+1=\\dfrac1y-\\ln x\\). Then \\(x\\dfrac{dy}{dx}=-y^2\\left(\\dfrac1y-\\ln x\\right)=y(y\\ln x-1)\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "মনে কর \\(y=\\dfrac{1}{1+x+\\ln x}\\)। সেক্ষেত্রে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 58,
+   "type": "MCQ",
+   "text": "Consider the curve \\(y=be^{-x/a}\\) where a and b are non-zero real numbers. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac xa+\\dfrac yb=1\\) is tangent to the curve at (0, 0)."
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac xa+\\dfrac yb=1\\) is tangent to the curve where the curve crosses the axis of y."
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac xa+\\dfrac yb=1\\) is tangent to the curve at (a, 0)."
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac xa+\\dfrac yb=1\\) is tangent to the curve at (2a, 0)."
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Tangents and Normals",
+   "difficulty": "Easy",
+   "solution": "The curve crosses the y-axis at \\((0,b)\\) and never meets the x-axis, so (A), (C), (D) are impossible.\n\n\\(\\dfrac{dy}{dx}=-\\dfrac bae^{-x/a}=-\\dfrac ba\\) at \\(x=0\\). The tangent is \\(y-b=-\\dfrac bax\\), that is \\(\\dfrac xa+\\dfrac yb=1\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "বক্ররেখা \\(y=be^{-x/a}\\) বিবেচনা কর, যেখানে a ও b অ-শূণ্য বাস্তব সংখ্যা। সেক্ষেত্রে",
+    "options": [
+     "\\(\\dfrac xa+\\dfrac yb=1\\), মূলবিন্দুতে বক্ররেখার স্পর্শক",
+     "\\(\\dfrac xa+\\dfrac yb=1\\), বক্ররেখা যে বিন্দুতে y-অক্ষকে ছেদ করে সেই বিন্দুতে স্পর্শক",
+     "\\(\\dfrac xa+\\dfrac yb=1\\), (a, 0) বিন্দুতে বক্ররেখার স্পর্শক",
+     "\\(\\dfrac xa+\\dfrac yb=1\\), (2a, 0) বিন্দুতে বক্ররেখার স্পর্শক"
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 59,
+   "type": "MCQ",
+   "text": "The area of the region \\(\\{(x,y):x^2+y^2\\le1\\le x+y\\}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\pi^2}{2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\pi}{4}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\pi}{4}-\\dfrac12\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\pi^2}{3}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Integrals",
+   "subtopic": "Area Between Curves",
+   "difficulty": "Easy",
+   "solution": "The region is the part of the unit disc on or above the chord \\(x+y=1\\), which joins (1, 0) and (0, 1).\n\nIt is the quarter disc in the first quadrant minus the triangle with vertices (0, 0), (1, 0), (0, 1): \\(\\dfrac{\\pi}{4}-\\dfrac12\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(\\{(x,y):x^2+y^2\\le1\\le x+y\\}\\) অঞ্চলের ক্ষেত্রফল হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 60,
+   "type": "MCQ",
+   "text": "In open interval \\(\\left(0,\\dfrac{\\pi}{2}\\right)\\),",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\cos x+x\\sin x<1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\cos x+x\\sin x>1\\)"
+    },
+    {
+     "label": "C",
+     "text": "no specific order relation can be ascertained between \\(\\cos x+x\\sin x\\) and 1"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\cos x+x\\sin x<\\dfrac12\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Increasing and Decreasing Functions",
+   "difficulty": "Easy",
+   "solution": "Let \\(g(x)=\\cos x+x\\sin x\\). Then \\(g'(x)=-\\sin x+\\sin x+x\\cos x=x\\cos x>0\\) on \\(\\left(0,\\dfrac{\\pi}{2}\\right)\\).\n\ng is increasing and \\(g(0)=1\\), so \\(g(x)>1\\) there.\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(\\left(0,\\dfrac{\\pi}{2}\\right)\\) মুক্ত অন্তরালে,",
+    "options": [
+     null,
+     null,
+     "\\(\\cos x+x\\sin x\\) ও 1-এর মধ্যে কোন সুনির্দিষ্ট ক্রম সম্বন্ধ নেই",
+     null
+    ]
+   },
+   "answer": "B"
+  },
+  {
+   "n": 61,
+   "type": "MCQ",
+   "text": "If the line \\(y=x\\) is a tangent to the parabola \\(y=ax^2+bx+c\\) at the point (1, 1) and the curve passes through (−1, 0), then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(a=b=-1,\\ c=3\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(a=b=\\dfrac12,\\ c=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(a=c=\\dfrac14,\\ b=\\dfrac12\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(a=0,\\ b=c=\\dfrac12\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Tangents and Normals",
+   "difficulty": "Easy",
+   "solution": "The parabola passes through (1, 1): \\(a+b+c=1\\). Slope 1 there: \\(2a+b=1\\). Through (−1, 0): \\(a-b+c=0\\).\n\nThe first and third give \\(2b=1\\), \\(b=\\dfrac12\\). Then \\(a=\\dfrac14\\) and \\(c=1-\\dfrac34=\\dfrac14\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "সরলরেখা \\(y=x\\) অধিবৃত্ত \\(y=ax^2+bx+c\\) -কে (1, 1) বিন্দুতে স্পর্শ করে এবং বক্ররেখাটি (−1, 0) বিন্দুগামী। সেক্ষেত্রে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 62,
+   "type": "MCQ",
+   "text": "If the vectors \\(\\vec\\alpha=\\hat i+a\\hat j+a^2\\hat k,\\ \\vec\\beta=\\hat i+b\\hat j+b^2\\hat k\\) and \\(\\vec\\gamma=\\hat i+c\\hat j+c^2\\hat k\\) are three non-coplanar vectors and \\(\\begin{vmatrix}a&a^2&1+a^3\\\\b&b^2&1+b^3\\\\c&c^2&1+c^3\\end{vmatrix}=0\\), then the value of abc is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "0"
+    },
+    {
+     "label": "C",
+     "text": "−1"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Determinants",
+   "subtopic": "Properties of Determinants",
+   "difficulty": "Moderate",
+   "solution": "Split the third column:\n\\(\\begin{vmatrix}a&a^2&1\\\\b&b^2&1\\\\c&c^2&1\\end{vmatrix}+abc\\begin{vmatrix}1&a&a^2\\\\1&b&b^2\\\\1&c&c^2\\end{vmatrix}=(1+abc)\\begin{vmatrix}1&a&a^2\\\\1&b&b^2\\\\1&c&c^2\\end{vmatrix}\\)\n(moving the column of 1s to the front is two column swaps, so the sign stays).\n\nThe vectors are non-coplanar, so \\(\\begin{vmatrix}1&a&a^2\\\\1&b&b^2\\\\1&c&c^2\\end{vmatrix}\\ne0\\). Hence \\(1+abc=0\\) and \\(abc=-1\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "যদি \\(\\vec\\alpha=\\hat i+a\\hat j+a^2\\hat k,\\ \\vec\\beta=\\hat i+b\\hat j+b^2\\hat k\\) ও \\(\\vec\\gamma=\\hat i+c\\hat j+c^2\\hat k\\) সমতলীয় ভেক্টর না হয়,\nএবং \\(\\begin{vmatrix}a&a^2&1+a^3\\\\b&b^2&1+b^3\\\\c&c^2&1+c^3\\end{vmatrix}=0\\) হয়, তবে abc-এর মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 63,
+   "type": "MCQ",
+   "text": "Let \\(z_1\\) and \\(z_2\\) be two imaginary roots of \\(z^2+pz+q=0\\), where p and q are real. The points \\(z_1\\), \\(z_2\\) and origin form an equilateral triangle if",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(p^2>3q\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(p^2<3q\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(p^2=3q\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(p^2=q\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Complex Numbers",
+   "subtopic": "Equilateral Triangle Condition",
+   "difficulty": "Moderate",
+   "solution": "0, \\(z_1\\), \\(z_2\\) form an equilateral triangle when \\(z_1^2+z_2^2+0^2=z_1z_2+0+0\\), that is \\((z_1+z_2)^2=3z_1z_2\\).\n\nWith \\(z_1+z_2=-p\\) and \\(z_1z_2=q\\): \\(p^2=3q\\).\n\n**Answer: (C)**",
+   "bn": {
+    "text": "\\(z^2+pz+q=0\\) সমীকরণের দুটি কাল্পনিক বীজ হল \\(z_1\\) ও \\(z_2\\), p ও q বাস্তব। সেক্ষেত্রে বিন্দুত্রয় \\(z_1\\), \\(z_2\\) ও মূলবিন্দু একটি সমবাহু ত্রিভুজ গঠন করবে যদি",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": "C"
+  },
+  {
+   "n": 64,
+   "type": "MCQ",
+   "text": "If \\(P(x)=ax^2+bx+c\\) and \\(Q(x)=-ax^2+dx+c\\), where \\(ac\\ne0\\) [a, b, c, d are all real], then \\(P(x).Q(x)=0\\) has",
+   "options": [
+    {
+     "label": "A",
+     "text": "at least two real roots"
+    },
+    {
+     "label": "B",
+     "text": "two real roots"
+    },
+    {
+     "label": "C",
+     "text": "four real roots"
+    },
+    {
+     "label": "D",
+     "text": "no real root"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Quadratic Equations",
+   "subtopic": "Nature of Roots",
+   "difficulty": "Moderate",
+   "solution": "The discriminants are \\(D_1=b^2-4ac\\) and \\(D_2=d^2+4ac\\). Their sum \\(b^2+d^2\\ge0\\), so at least one is non-negative.\n\nThat quadratic has real roots, so \\(P(x)Q(x)=0\\) has at least two real roots. More cannot be promised: if \\(ac>0\\) and b is small, P has none.\n\n**Answer: (A)**",
+   "bn": {
+    "text": "যদি \\(P(x)=ax^2+bx+c\\) এবং \\(Q(x)=-ax^2+dx+c\\), \\(ac\\ne0\\) হয় [a, b, c, d বাস্তব], সেক্ষেত্রে \\(P(x).Q(x)=0\\) -এর",
+    "options": [
+     "কমপক্ষে দুটি বাস্তব বীজ থাকবে",
+     "দুটি বাস্তব বীজ থাকবে",
+     "চারটি বাস্তব বীজ থাকবে",
+     "কোন বাস্তব বীজ থাকবে না"
+    ]
+   },
+   "answer": "A"
+  },
+  {
+   "n": 65,
+   "type": "MCQ",
+   "text": "Let \\(A=\\{x\\in\\mathbb R:-1\\le x\\le1\\}\\) & \\(f:A\\to A\\) be a mapping defined by \\(f(x)=x|x|\\). Then f is",
+   "options": [
+    {
+     "label": "A",
+     "text": "injective but not surjective"
+    },
+    {
+     "label": "B",
+     "text": "surjective but not injective"
+    },
+    {
+     "label": "C",
+     "text": "neither injective nor surjective"
+    },
+    {
+     "label": "D",
+     "text": "bijective"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Relations and Functions",
+   "subtopic": "Types of Functions",
+   "difficulty": "Easy",
+   "solution": "\\(f(x)=x^2\\) for \\(x\\ge0\\) and \\(-x^2\\) for \\(x<0\\): f is strictly increasing on \\([-1,1]\\), so it is one-one.\n\nIt is continuous with \\(f(-1)=-1\\) and \\(f(1)=1\\), so it takes every value in \\([-1,1]\\): onto. f is bijective.\n\n**Answer: (D)**",
+   "bn": {
+    "text": "মনে কর \\(A=\\{x\\in\\mathbb R:-1\\le x\\le1\\}\\) ও \\(f:A\\to A\\) একটি চিত্রণ এভাবে সংজ্ঞায়িত আছে যে \\(f(x)=x|x|\\)। সেক্ষেত্রে f",
+    "options": [
+     "একৈক চিত্রণ কিন্তু উপরিচিত্রণ নয়",
+     "উপরিচিত্রণ কিন্তু একৈক চিত্রণ নয়",
+     "একৈক চিত্রণও নয় উপরিচিত্রণও নয়",
+     "একৈক চিত্রণ ও উপরিচিত্রণ"
+    ]
+   },
+   "answer": "D"
+  },
+  {
+   "n": 66,
+   "type": "MSQ",
+   "text": "A and B are independent events. The probability that both A and B occur is \\(\\dfrac{1}{20}\\) and the probability that neither of them occurs is \\(\\dfrac35\\). The probability of occurrence of A is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac12\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{1}{10}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac14\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac15\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "subtopic": "Independent Events",
+   "difficulty": "Moderate",
+   "solution": "Let \\(P(A)=x\\), \\(P(B)=y\\). Then \\(xy=\\dfrac1{20}\\) and \\((1-x)(1-y)=\\dfrac35\\), so \\(1-(x+y)+\\dfrac1{20}=\\dfrac35\\) and \\(x+y=\\dfrac{9}{20}\\).\n\nx and y are the roots of \\(t^2-\\dfrac{9}{20}t+\\dfrac1{20}=0\\), that is \\(20t^2-9t+1=0\\): \\(t=\\dfrac14\\) or \\(\\dfrac15\\).\n\nSo \\(P(A)\\) can be \\(\\dfrac14\\) or \\(\\dfrac15\\).\n\n**Answer: (C), (D)**",
+   "bn": {
+    "text": "A ও B দুটি ঘটনা পরস্পর নির্ভরশীল নয়। A ও B উভয়ের একসঙ্গে ঘটার সম্ভাবনা \\(\\dfrac{1}{20}\\) এবং কোনওটি না ঘটার সম্ভাবনা \\(\\dfrac35\\)। A ঘটার সম্ভাবনা হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "n": 67,
+   "type": "MSQ",
+   "text": "The equation of the straight line passing through the point (4, 3) and making intercepts on the co-ordinate axes whose sum is −1 is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac x2-\\dfrac y3=1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{x}{-2}+\\dfrac y1=1\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(-\\dfrac x3+\\dfrac y2=1\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac x1-\\dfrac y2=1\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "subtopic": "Intercept Form",
+   "difficulty": "Moderate",
+   "solution": "Let the line be \\(\\dfrac xp+\\dfrac yq=1\\) with \\(p+q=-1\\) and \\(\\dfrac4p+\\dfrac3q=1\\).\n\nWith \\(q=-1-p\\): \\(4(-1-p)+3p=p(-1-p)\\), so \\(-4-p=-p-p^2\\) and \\(p^2=4\\).\n\n\\(p=2,\\ q=-3\\): \\(\\dfrac x2-\\dfrac y3=1\\). \\(p=-2,\\ q=1\\): \\(\\dfrac{x}{-2}+\\dfrac y1=1\\).\n\n(C) and (D) have intercept sum −1 but miss (4, 3).\n\n**Answer: (A), (B)**",
+   "bn": {
+    "text": "(4, 3) বিন্দুগামী একটি সরলরেখার স্থানাঙ্ক অক্ষদ্বয়ের ছেদিতাংশের সমষ্টি হল −1। সরলরেখাটির সমীকরণ হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "n": 68,
+   "type": "MSQ",
+   "text": "Consider a tangent to the ellipse \\(\\dfrac{x^2}{2}+\\dfrac{y^2}{1}=1\\) at any point. The locus of the midpoint of the portion intercepted between the axes is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{x^2}{2}+\\dfrac{y^2}{4}=1\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{x^2}{4}+\\dfrac{y^2}{2}=1\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{1}{3x^2}+\\dfrac{1}{4y^2}=1\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{1}{2x^2}+\\dfrac{1}{4y^2}=1\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Conic Sections",
+   "subtopic": "Ellipse",
+   "difficulty": "Moderate",
+   "solution": "The tangent at \\((\\sqrt2\\cos\\theta,\\sin\\theta)\\) is \\(\\dfrac{x\\cos\\theta}{\\sqrt2}+y\\sin\\theta=1\\), with intercepts \\(\\dfrac{\\sqrt2}{\\cos\\theta}\\) and \\(\\dfrac{1}{\\sin\\theta}\\).\n\nMidpoint: \\(h=\\dfrac{1}{\\sqrt2\\cos\\theta}\\), \\(k=\\dfrac{1}{2\\sin\\theta}\\), so \\(\\cos\\theta=\\dfrac{1}{\\sqrt2h}\\), \\(\\sin\\theta=\\dfrac{1}{2k}\\).\n\n\\(\\cos^2\\theta+\\sin^2\\theta=1\\) gives \\(\\dfrac{1}{2x^2}+\\dfrac{1}{4y^2}=1\\). No other option is the same curve.\n\n**Answer: (D)**",
+   "bn": {
+    "text": "উপবৃত্ত \\(\\dfrac{x^2}{2}+\\dfrac{y^2}{1}=1\\) -এর উপরিস্থ যেকোন বিন্দুতে স্পর্শক বিবেচনা কর। অক্ষদ্বয়ের মধ্যে ঐ স্পর্শকের ছেদিতাংশের মধ্যবিন্দুর সঞ্চারপথ হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": [
+    "D"
+   ]
+  },
+  {
+   "n": 69,
+   "type": "MSQ",
+   "text": "Let \\(y=\\dfrac{x^2}{(x+1)^2(x+2)}\\). Then \\(\\dfrac{d^2y}{dx^2}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2\\left[\\dfrac{3}{(x+1)^4}-\\dfrac{3}{(x+1)^3}+\\dfrac{4}{(x+2)^3}\\right]\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(3\\left[\\dfrac{2}{(x+1)^3}+\\dfrac{4}{(x+1)^2}-\\dfrac{5}{(x+2)^3}\\right]\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{6}{(x+1)^3}-\\dfrac{4}{(x+1)^2}+\\dfrac{3}{(x+1)^3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{7}{(x+1)^3}-\\dfrac{3}{(x+1)^2}+\\dfrac{2}{(x+1)^3}\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differentiation",
+   "subtopic": "Higher Order Derivatives",
+   "difficulty": "Moderate",
+   "solution": "Partial fractions: \\(\\dfrac{x^2}{(x+1)^2(x+2)}=\\dfrac{-3}{x+1}+\\dfrac{1}{(x+1)^2}+\\dfrac{4}{x+2}\\) (put \\(x=-1\\), \\(x=-2\\), and compare \\(x^2\\) terms).\n\n\\(\\dfrac{d^2y}{dx^2}=\\dfrac{-6}{(x+1)^3}+\\dfrac{6}{(x+1)^4}+\\dfrac{8}{(x+2)^3}=2\\left[\\dfrac{3}{(x+1)^4}-\\dfrac{3}{(x+1)^3}+\\dfrac{4}{(x+2)^3}\\right]\\).\n\n(B) has different terms, and (C), (D) lack the \\((x+2)^{-3}\\) term, so only (A) is correct.\n\n**Answer: (A)**",
+   "bn": {
+    "text": "মনে কর \\(y=\\dfrac{x^2}{(x+1)^2(x+2)}\\)। সেক্ষেত্রে \\(\\dfrac{d^2y}{dx^2}\\) হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": [
+    "A"
+   ]
+  },
+  {
+   "n": 70,
+   "type": "MSQ",
+   "text": "Let \\(f(x)=\\dfrac13x\\sin x-(1-\\cos x)\\). The smallest positive integer k such that \\(\\displaystyle\\lim_{x\\to0}\\dfrac{f(x)}{x^k}\\ne0\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "4"
+    },
+    {
+     "label": "B",
+     "text": "3"
+    },
+    {
+     "label": "C",
+     "text": "2"
+    },
+    {
+     "label": "D",
+     "text": "1"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Limits and Continuity",
+   "subtopic": "Series Expansion in Limits",
+   "difficulty": "Moderate",
+   "solution": "\\(\\dfrac13x\\sin x=\\dfrac{x^2}{3}-\\dfrac{x^4}{18}+\\cdots\\) and \\(1-\\cos x=\\dfrac{x^2}{2}-\\dfrac{x^4}{24}+\\cdots\\).\n\nSo \\(f(x)=-\\dfrac{x^2}{6}+\\cdots\\). For \\(k=1\\), \\(\\dfrac{f(x)}{x}\\to0\\); for \\(k=2\\), \\(\\dfrac{f(x)}{x^2}\\to-\\dfrac16\\ne0\\).\n\nThe smallest k is 2.\n\n**Answer: (C)**",
+   "bn": {
+    "text": "দেওয়া আছে যে \\(f(x)=\\dfrac13x\\sin x-(1-\\cos x)\\)। \\(\\displaystyle\\lim_{x\\to0}\\dfrac{f(x)}{x^k}\\ne0\\) হলে k-এর সম্ভাব্য ক্ষুদ্রতম ধনাত্মক মান হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": [
+    "C"
+   ]
+  },
+  {
+   "n": 71,
+   "type": "MSQ",
+   "text": "Tangent is drawn at any point P (x, y) on a curve, which passes through (1, 1). The tangent cuts X-axis and Y-axis at A and B respectively. If AP : BP = 3 : 1, then",
+   "options": [
+    {
+     "label": "A",
+     "text": "the differential equation of the curve is \\(3x\\dfrac{dy}{dx}+y=0\\)"
+    },
+    {
+     "label": "B",
+     "text": "the differential equation of the curve is \\(3x\\dfrac{dy}{dx}-y=0\\)"
+    },
+    {
+     "label": "C",
+     "text": "the curve passes through \\(\\left(\\dfrac18,2\\right)\\)"
+    },
+    {
+     "label": "D",
+     "text": "the normal at (1, 1) is \\(x+3y=4\\)"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Differential Equations",
+   "subtopic": "Formation of Differential Equations",
+   "difficulty": "Hard",
+   "solution": "Let \\(y'=\\dfrac{dy}{dx}\\). The tangent at P meets the axes at \\(A\\left(x-\\dfrac{y}{y'},0\\right)\\) and \\(B(0,y-xy')\\).\n\nWith P between A and B and \\(AP:PB=3:1\\), P is \\(\\dfrac{A+3B}{4}\\). Its x-coordinate: \\(4x=x-\\dfrac{y}{y'}\\), so \\(3xy'+y=0\\). (A) is true and (B) is not.\n\nSolving: \\(\\dfrac{dy}{y}=-\\dfrac{dx}{3x}\\), so \\(y^3x=C\\); through (1, 1), \\(xy^3=1\\). At \\(x=\\dfrac18\\), \\(y^3=8\\), \\(y=2\\): (C) is true.\n\nAt (1, 1), \\(y'=-\\dfrac13\\), so the normal has slope 3: \\(y-1=3(x-1)\\), or \\(3x-y=2\\). The line \\(x+3y=4\\) is the tangent, so (D) is false.\n\n**Answer: (A), (C)**",
+   "bn": {
+    "text": "(1,1) বিন্দুগামী একটি বক্ররেখার উপরিস্থ P (x, y) বিন্দুতে স্পর্শক আঁকা হল। ঐ স্পর্শক দুই অক্ষকে যথাক্রমে A ও B বিন্দুতে ছেদ করে। যদি AP : BP = 3 : 1 হয়, তবে",
+    "options": [
+     "ঐ বক্ররেখার অবকল সমীকরণ হবে \\(3x\\dfrac{dy}{dx}+y=0\\)",
+     "ঐ বক্ররেখার অবকল সমীকরণ হবে \\(3x\\dfrac{dy}{dx}-y=0\\)",
+     "বক্ররেখাটি \\(\\left(\\dfrac18,2\\right)\\) বিন্দুগামী",
+     "(1, 1) বিন্দুতে অভিলম্বের সমীকরণ \\(x+3y=4\\)"
+    ]
+   },
+   "defect": "AP : BP = 3 : 1 also holds on the curve \\(y^3=x\\) (equation \\(3x\\dfrac{dy}{dx}-y=0\\)), where P lies outside AB; with P between A and B the answer is (A), (C).",
+   "answer": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 72,
+   "type": "MSQ",
+   "text": "The area of the figure bounded by the parabola \\(x=-2y^2,\\ x=1-3y^2\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac13\\) square unit"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac43\\) square unit"
+    },
+    {
+     "label": "C",
+     "text": "1 square unit"
+    },
+    {
+     "label": "D",
+     "text": "2 square unit"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Integrals",
+   "subtopic": "Area Between Curves",
+   "difficulty": "Easy",
+   "solution": "The parabolas meet where \\(-2y^2=1-3y^2\\), that is \\(y=\\pm1\\). Between them \\(1-3y^2\\ge-2y^2\\).\n\nArea \\(=\\displaystyle\\int_{-1}^{1}\\left[(1-3y^2)-(-2y^2)\\right]dy=\\int_{-1}^{1}(1-y^2)\\,dy=2-\\dfrac23=\\dfrac43\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "\\(x=-2y^2\\) এবং \\(x=1-3y^2\\) অধিবৃত্তদ্বয়ের দ্বারা বেষ্টিত অঞ্চলের ক্ষেত্রফল হবে",
+    "options": [
+     "\\(\\dfrac13\\) বর্গ একক",
+     "\\(\\dfrac43\\) বর্গ একক",
+     "1 বর্গ একক",
+     "2 বর্গ একক"
+    ]
+   },
+   "answer": [
+    "B"
+   ]
+  },
+  {
+   "n": 73,
+   "type": "MSQ",
+   "text": "A particle is projected vertically upwards. If it has to stay above the ground for 12 seconds, then",
+   "options": [
+    {
+     "label": "A",
+     "text": "velocity of projection is 192 ft / sec"
+    },
+    {
+     "label": "B",
+     "text": "greatest height attained is 600 ft"
+    },
+    {
+     "label": "C",
+     "text": "velocity of projection is 196 ft / sec"
+    },
+    {
+     "label": "D",
+     "text": "greatest height attained is 576 ft"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Rate of Change",
+   "difficulty": "Easy",
+   "solution": "Take \\(g=32\\) ft/sec². The time of flight is \\(\\dfrac{2u}{g}=12\\), so \\(u=6g=192\\) ft/sec.\n\nGreatest height \\(=\\dfrac{u^2}{2g}=\\dfrac{192^2}{64}=576\\) ft.\n\n**Answer: (A), (D)**",
+   "bn": {
+    "text": "একটি বস্তুকণা উল্লম্ব অভিমুখে প্রক্ষিপ্ত হল। কণাটি ভূমির উপরে 12 সেকেন্ড অতিবাহিত করলে",
+    "options": [
+     "প্রক্ষেপের গতিবেগ হবে 192 ft / sec",
+     "সর্বোচ্চ অর্জিত উচ্চতা হবে 600 ft",
+     "প্রক্ষেপের গতিবেগ হবে 196 ft / sec",
+     "সর্বোচ্চ অর্জিত উচ্চতা হবে 576 ft"
+    ]
+   },
+   "answer": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "n": 74,
+   "type": "MSQ",
+   "text": "The equation \\(x^{(\\log_3x)^2-\\frac92\\log_3x+5}=3\\sqrt3\\) has",
+   "options": [
+    {
+     "label": "A",
+     "text": "at least one real root"
+    },
+    {
+     "label": "B",
+     "text": "exactly one real root"
+    },
+    {
+     "label": "C",
+     "text": "exactly one irrational root"
+    },
+    {
+     "label": "D",
+     "text": "complex roots"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Theory of Equations",
+   "subtopic": "Equations Reducible to Polynomials",
+   "difficulty": "Hard",
+   "solution": "Put \\(t=\\log_3x\\) (x > 0) and take \\(\\log_3\\) of both sides: \\(t\\left(t^2-\\dfrac92t+5\\right)=\\dfrac32\\), that is \\(2t^3-9t^2+10t-3=0\\).\n\n\\(t=1\\) is a root: \\(2t^3-9t^2+10t-3=(t-1)(2t-1)(t-3)\\). So \\(t=1,\\ \\dfrac12,\\ 3\\) and \\(x=3,\\ \\sqrt3,\\ 27\\).\n\nThree real roots, of which exactly one (\\(\\sqrt3\\)) is irrational. (A) and (C) are true; (B) and (D) are false.\n\n**Answer: (A), (C)**",
+   "bn": {
+    "text": "\\(x^{(\\log_3x)^2-\\frac92\\log_3x+5}=3\\sqrt3\\) সমীকরণের",
+    "options": [
+     "কমপক্ষে একটি বাস্তব বীজ থাকবে",
+     "ঠিক একটি বাস্তব বীজ থাকবে",
+     "ঠিক একটি অমূলদ বীজ থাকবে",
+     "বীজগুলি কাল্পনিক হবে"
+    ]
+   },
+   "answer": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 75,
+   "type": "MSQ",
+   "text": "In a certain test, there are n questions. In this test \\(2^{n-i}\\) students gave wrong answers to at least i questions, where \\(i=1,2,\\ldots,n\\). If the total number of wrong answers given is 2047, then n is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "10"
+    },
+    {
+     "label": "B",
+     "text": "11"
+    },
+    {
+     "label": "C",
+     "text": "12"
+    },
+    {
+     "label": "D",
+     "text": "13"
+    }
+   ],
+   "figure": false,
+   "subject": "Mathematics",
+   "chapter": "Sequences and Series",
+   "subtopic": "Geometric Progression",
+   "difficulty": "Moderate",
+   "solution": "A student with exactly k wrong answers is counted in \"at least i\" for \\(i=1,2,\\ldots,k\\), that is k times. So the total number of wrong answers is the sum over i of the number of students with at least i wrong answers:\n\\(\\displaystyle\\sum_{i=1}^{n}2^{n-i}=2^{n-1}+\\cdots+2+1=2^n-1\\).\n\n\\(2^n-1=2047\\) gives \\(2^n=2048\\), \\(n=11\\).\n\n**Answer: (B)**",
+   "bn": {
+    "text": "একটি পরীক্ষায় n সংখ্যক প্রশ্ন প্রদত্ত। ঐ পরীক্ষায় \\(2^{n-i}\\) সংখ্যক পড়ুয়া কমপক্ষে i সংখ্যক প্রশ্নে \\((i=1,2,\\ldots,n)\\) ভ্রান্ত উত্তর দেয়। যদি ভ্রান্ত উত্তর সমূহের সংখ্যা 2047 হয়, তবে n হবে",
+    "options": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "answer": [
+    "B"
+   ]
+  }
+ ]
+}

@@ -609,6 +609,7 @@ describe("exam tiers", () => {
       "ap-eapcet-agriculture",
       "ts-eapcet-engineering",
       "ts-eapcet-agriculture",
+      "wbjee",
       "clat",
     ],
     graduate: [

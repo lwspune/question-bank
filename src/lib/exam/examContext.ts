@@ -79,6 +79,7 @@ export type ExamSlug =
   | "ts-eapcet-agriculture"
   | "keam-engineering"
   | "keam-pharmacy"
+  | "wbjee"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -575,6 +576,26 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     familyLabel: "Pharmacy",
     familyAxis: "Stream",
     hasMocks: true, // one mock per shift (keam-pharmacy-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "wbjee",
+    // WBJEE (WBJEEB, West Bengal): two booklets a sitting, each 100 marks in 2 hours, printed in
+    // English and then Bengali: Mathematics (75 q) and Physics + Chemistry (80 q), in three
+    // categories (+1/-1/4, +2/-1/2, and +2 multiple-select with proportional credit and no
+    // penalty). WBJEEB's own booklets, keyed from its FINAL keys (2022-2025); 2019 and 2020 had
+    // no key, so their answers are derived. Bengali is a translation (migration 0343).
+    // Added 2026-12-11.
+    tier: "senior",
+    goal: "science",
+    displayName: "WBJEE",
+    examName: "WBJEE", // must match the `exams` DB row exactly
+    bilingual: true,
+    secondLang: "bn",
+    defaultLang: "en",
+    hasMocks: true, // one mock per booklet (wbjee-<year>-maths, wbjee-<year>-physics-chemistry)
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

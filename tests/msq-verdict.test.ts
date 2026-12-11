@@ -73,6 +73,13 @@ describe("msqInstruction: how the question is marked, in one line", () => {
     );
   });
 
+  it("states WBJEE's proportional marking, with no penalty", async () => {
+    const { msqInstruction } = await import("@/lib/questions/msq");
+    expect(msqInstruction("proportional", 2, 0)).toBe(
+      "Tick every correct option. All correct and no wrong one: +2. Some correct and no wrong one: +2 shared out by the correct options you ticked. Any wrong tick: 0, no negative marking."
+    );
+  });
+
   it("states all-or-nothing marking", async () => {
     const { msqInstruction } = await import("@/lib/questions/msq");
     expect(msqInstruction("exact", 3, -0.19)).toBe(
