@@ -15,7 +15,8 @@
  * An exam on /entrance-exams-after-12th that the bank does not carry yet
  * (BITSAT, VITEEE...) gets the same page with the written part alone: no live
  * cards, and the back link goes to the list. Any exam on that list also shows
- * this year's dates from it, so the page and the list cannot disagree.
+ * this year's dates from it, below the article, so the page and the list
+ * cannot disagree.
  */
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ExternalLink } from "lucide-react";
@@ -56,8 +57,20 @@ export default async function SyllabusView({ exam: target, article }: { exam: Sy
 
   return (
     <PostFrame post={article} back={back}>
+      {exam && live && live.facts.length > 0 && (
+        <section aria-labelledby="paper-facts">
+          <h2 id="paper-facts" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            The {exam.examName} {live.facts.length === 1 ? "paper" : "papers"} at a glance
+          </h2>
+          <p className={NOTE}>From the newest {exam.examName} paper, as it was set.</p>
+          <PaperFactsList facts={live.facts} />
+        </section>
+      )}
+
+      <ArticleBody body={article.body} />
+
       {dates.length > 0 && (
-        <section aria-labelledby="exam-dates" className="mb-10 rounded-lg border bg-card p-4 sm:p-6">
+        <section aria-labelledby="exam-dates" className="mt-14 rounded-lg border bg-card p-4 sm:p-6">
           <h2 id="exam-dates" className="text-lg font-semibold tracking-tight">
             Dates this year
           </h2>
@@ -89,19 +102,6 @@ export default async function SyllabusView({ exam: target, article }: { exam: Sy
           </a>
         </section>
       )}
-
-
-      {exam && live && live.facts.length > 0 && (
-        <section aria-labelledby="paper-facts">
-          <h2 id="paper-facts" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            The {exam.examName} {live.facts.length === 1 ? "paper" : "papers"} at a glance
-          </h2>
-          <p className={NOTE}>From the newest {exam.examName} paper, as it was set.</p>
-          <PaperFactsList facts={live.facts} />
-        </section>
-      )}
-
-      <ArticleBody body={article.body} />
 
       {exam && live && live.trends.length > 0 && (
         <section aria-labelledby="paper-trends">
