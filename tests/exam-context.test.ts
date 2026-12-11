@@ -603,8 +603,13 @@ describe("exam tiers", () => {
       "cuet-ug",
       "jee-advanced",
       "kcet",
+      "keam-engineering",
+      "keam-pharmacy",
       "ap-eapcet-engineering",
       "ap-eapcet-agriculture",
+      "ts-eapcet-engineering",
+      "ts-eapcet-agriculture",
+      "wbjee",
       "clat",
     ],
     graduate: [

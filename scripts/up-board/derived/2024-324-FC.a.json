@@ -1,0 +1,151 @@
+{
+ "paper": "2024-324-FC",
+ "answers": {
+  "Q1a": "D",
+  "Q1b": "A",
+  "Q1c": "B",
+  "Q1d": "A",
+  "Q1e": "A"
+ },
+ "solutions": {
+  "Q1a": {
+   "en": "\\(\\frac{d}{dx}\\sin^{-1}(e^{-x}) = \\frac{-e^{-x}}{\\sqrt{1 - e^{-2x}}}\\). Multiplying numerator and denominator by \\(e^x\\): \\(-\\frac{1}{\\sqrt{e^{2x} - 1}}\\).\nThat is the choice \\(-\\frac{1}{\\sqrt{e^{2x} - 1}}\\).",
+   "hi": "\\(\\frac{d}{dx}\\sin^{-1}(e^{-x}) = \\frac{-e^{-x}}{\\sqrt{1 - e^{-2x}}}\\)। अंश तथा हर को \\(e^x\\) से गुणा करने पर: \\(-\\frac{1}{\\sqrt{e^{2x} - 1}}\\)।\nयह विकल्प \\(-\\frac{1}{\\sqrt{e^{2x} - 1}}\\) है।"
+  },
+  "Q1b": {
+   "en": "By parts: \\(\\int x\\sin x\\,dx = -x\\cos x + \\int \\cos x\\,dx = -x\\cos x + \\sin x + c\\), which is the first choice.",
+   "hi": "खण्डशः: \\(\\int x\\sin x\\,dx = -x\\cos x + \\int \\cos x\\,dx = -x\\cos x + \\sin x + c\\), अर्थात् पहला विकल्प।"
+  },
+  "Q1c": {
+   "en": "\\(f(1) = f(-1) = 1\\): two different inputs share an image, so \\(f\\) is many-one, which is the choice many-one.",
+   "hi": "\\(f(1) = f(-1) = 1\\): दो भिन्न अवयवों का एक ही प्रतिबिम्ब है, अतः \\(f\\) बहु-एक है, अर्थात् विकल्प बहु-एक।"
+  },
+  "Q1d": {
+   "en": "Equating entries: \\(2x - y = 1\\) and \\(x + 2y = 3\\). Solving, \\(x = 1\\), \\(y = 1\\), which is the first choice.",
+   "hi": "संगत अवयवों को बराबर करने पर: \\(2x - y = 1\\) तथा \\(x + 2y = 3\\)। हल करने पर \\(x = 1\\), \\(y = 1\\), अर्थात् पहला विकल्प।"
+  },
+  "Q1e": {
+   "en": "\\(\\cos\\theta = \\frac{6 - 2 + 3}{\\sqrt{14}\\sqrt{14}} = \\frac{7}{14} = \\frac{1}{2}\\), so \\(\\theta = 60^\\circ\\), which is the choice \\(60^\\circ\\).",
+   "hi": "\\(\\cos\\theta = \\frac{6 - 2 + 3}{\\sqrt{14}\\sqrt{14}} = \\frac{1}{2}\\), अतः \\(\\theta = 60^\\circ\\), अर्थात् विकल्प \\(60^\\circ\\)।"
+  },
+  "Q2a": {
+   "en": "The magnitude is \\(\\sqrt{1 + 1 + 4} = \\sqrt{6}\\), so the direction cosines are \\(\\frac{1}{\\sqrt{6}}, \\frac{1}{\\sqrt{6}}, -\\frac{2}{\\sqrt{6}}\\).",
+   "hi": "परिमाण \\(\\sqrt{1 + 1 + 4} = \\sqrt{6}\\) है, अतः दिक्-कोसाइन \\(\\frac{1}{\\sqrt{6}}, \\frac{1}{\\sqrt{6}}, -\\frac{2}{\\sqrt{6}}\\) हैं।"
+  },
+  "Q2b": {
+   "en": "\\(\\sin^{-1}\\frac{1}{2} = \\frac{\\pi}{6}\\), so \\(\\tan^{-1} x = \\frac{\\pi}{6}\\) and \\(x = \\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}}\\).",
+   "hi": "\\(\\sin^{-1}\\frac{1}{2} = \\frac{\\pi}{6}\\), अतः \\(\\tan^{-1} x = \\frac{\\pi}{6}\\) तथा \\(x = \\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}}\\)।"
+  },
+  "Q2c": {
+   "en": "\\(P(A \\cap B) = P(A/B)\\,P(B) = \\frac{2}{5}\\cdot\\frac{5}{13} = \\frac{2}{13}\\).",
+   "hi": "\\(P(A \\cap B) = P(A/B)\\,P(B) = \\frac{2}{5}\\cdot\\frac{5}{13} = \\frac{2}{13}\\)।"
+  },
+  "Q2d": {
+   "en": "Separate the variables: \\((1 - y)\\,dy = (1 + x)\\,dx\\). Integrating, \\(y - \\frac{y^2}{2} = x + \\frac{x^2}{2} + C\\).",
+   "hi": "चरों को पृथक करें: \\((1 - y)\\,dy = (1 + x)\\,dx\\)। समाकलन से \\(y - \\frac{y^2}{2} = x + \\frac{x^2}{2} + C\\)।"
+  },
+  "Q2e": {
+   "en": "\\(\\frac{dy}{dx} = 4x + 3\\sin x\\). At \\(x = 0\\) the slope is \\(0 + 0 = 0\\).",
+   "hi": "\\(\\frac{dy}{dx} = 4x + 3\\sin x\\)। \\(x = 0\\) पर ढाल \\(0\\) है।"
+  },
+  "Q3a": {
+   "en": "Take logarithms: \\(y\\log x = x - y\\), so \\(y(1 + \\log x) = x\\) and \\(y = \\frac{x}{1 + \\log x}\\).\n\\(\\frac{dy}{dx} = \\frac{(1 + \\log x) - x\\cdot\\frac{1}{x}}{(1 + \\log x)^2} = \\frac{\\log_e x}{(1 + \\log_e x)^2}\\). Hence proved.",
+   "hi": "लघुगणक लें: \\(y\\log x = x - y\\), अतः \\(y(1 + \\log x) = x\\) तथा \\(y = \\frac{x}{1 + \\log x}\\)।\n\\(\\frac{dy}{dx} = \\frac{(1 + \\log x) - x\\cdot\\frac{1}{x}}{(1 + \\log x)^2} = \\frac{\\log_e x}{(1 + \\log_e x)^2}\\)। इति सिद्धम्।"
+  },
+  "Q3b": {
+   "en": "Divide by \\(\\tan x\\tan y\\): \\(\\frac{\\sec^2 x}{\\tan x}\\,dx + \\frac{\\sec^2 y}{\\tan y}\\,dy = 0\\).\nIntegrating, \\(\\log|\\tan x| + \\log|\\tan y| = \\log|C|\\), so \\(\\tan x\\tan y = C\\).",
+   "hi": "\\(\\tan x\\tan y\\) से भाग दें: \\(\\frac{\\sec^2 x}{\\tan x}\\,dx + \\frac{\\sec^2 y}{\\tan y}\\,dy = 0\\)।\nसमाकलन से \\(\\log|\\tan x| + \\log|\\tan y| = \\log|C|\\), अतः \\(\\tan x\\tan y = C\\)।"
+  },
+  "Q3c": {
+   "en": "Apply \\(R_1 \\to R_1 + R_2 + R_3\\): every entry of \\(R_1\\) becomes \\(1 + \\omega + \\omega^2\\), which is 0 for a cube root of unity \\(\\omega \\ne 1\\).\nA determinant with a row of zeros is 0. Hence proved.",
+   "hi": "\\(R_1 \\to R_1 + R_2 + R_3\\) करने पर \\(R_1\\) का प्रत्येक अवयव \\(1 + \\omega + \\omega^2\\) हो जाता है, जो इकाई के घनमूल \\(\\omega \\ne 1\\) के लिए 0 है।\nजिस सारणिक की एक पंक्ति शून्य हो, उसका मान 0 होता है। इति सिद्धम्।"
+  },
+  "Q3d": {
+   "en": "(i) For independent events, \\(P(A \\cap B) = P(A)\\,P(B) = 0.5 \\times 0.4 = 0.2\\).\n(ii) \\(P(A \\cup B) = 0.5 + 0.4 - 0.2 = 0.7\\).",
+   "hi": "(i) स्वतन्त्र घटनाओं के लिए \\(P(A \\cap B) = P(A)\\,P(B) = 0.5 \\times 0.4 = 0.2\\)।\n(ii) \\(P(A \\cup B) = 0.5 + 0.4 - 0.2 = 0.7\\)।"
+  },
+  "Q4a": {
+   "en": "Differentiate: \\(2ay\\frac{dy}{dx} = 3x^2\\), so \\(\\frac{dy}{dx} = \\frac{3x^2}{2ay}\\).\nAt \\((am^2, am^3)\\): \\(\\frac{dy}{dx} = \\frac{3a^2m^4}{2a\\cdot am^3} = \\frac{3m}{2}\\).",
+   "hi": "अवकलन: \\(2ay\\frac{dy}{dx} = 3x^2\\), अतः \\(\\frac{dy}{dx} = \\frac{3x^2}{2ay}\\)।\n\\((am^2, am^3)\\) पर: \\(\\frac{dy}{dx} = \\frac{3a^2m^4}{2a\\cdot am^3} = \\frac{3m}{2}\\)।"
+  },
+  "Q4b": {
+   "en": "\\(\\overrightarrow{AB} = -3\\hat{i} - 5\\hat{j} - 3\\hat{k}\\) and \\(\\overrightarrow{AC} = 3\\hat{i} + 5\\hat{j} + 3\\hat{k} = -\\overrightarrow{AB}\\).\nThe two vectors are parallel and share the point \\(A\\), so \\(A\\), \\(B\\), \\(C\\) are collinear.",
+   "hi": "\\(\\overrightarrow{AB} = -3\\hat{i} - 5\\hat{j} - 3\\hat{k}\\) तथा \\(\\overrightarrow{AC} = 3\\hat{i} + 5\\hat{j} + 3\\hat{k} = -\\overrightarrow{AB}\\)।\nदोनों सदिश समान्तर हैं और उनका उभयनिष्ठ बिन्दु \\(A\\) है, अतः \\(A\\), \\(B\\), \\(C\\) सरेख हैं।"
+  },
+  "Q4c": {
+   "en": "\\(5 + 2x + x^2 = (x + 1)^2 + 2^2\\). Using \\(\\int \\sqrt{t^2 + a^2}\\,dt = \\frac{t}{2}\\sqrt{t^2 + a^2} + \\frac{a^2}{2}\\log\\left|t + \\sqrt{t^2 + a^2}\\right| + C\\) with \\(t = x + 1\\), \\(a = 2\\):\n\\(\\int \\sqrt{5 + 2x + x^2}\\,dx = \\frac{x + 1}{2}\\sqrt{x^2 + 2x + 5} + 2\\log\\left|x + 1 + \\sqrt{x^2 + 2x + 5}\\right| + C\\).",
+   "hi": "\\(5 + 2x + x^2 = (x + 1)^2 + 2^2\\)। सूत्र \\(\\int \\sqrt{t^2 + a^2}\\,dt = \\frac{t}{2}\\sqrt{t^2 + a^2} + \\frac{a^2}{2}\\log\\left|t + \\sqrt{t^2 + a^2}\\right| + C\\) से, \\(t = x + 1\\), \\(a = 2\\):\n\\(\\int \\sqrt{5 + 2x + x^2}\\,dx = \\frac{x + 1}{2}\\sqrt{x^2 + 2x + 5} + 2\\log\\left|x + 1 + \\sqrt{x^2 + 2x + 5}\\right| + C\\)।"
+  },
+  "Q4d": {
+   "en": "\\(\\log y = x\\log x\\), so \\(\\frac{1}{y}\\frac{dy}{dx} = \\log x + 1\\) and \\(\\frac{dy}{dx} = x^x(1 + \\log x)\\).",
+   "hi": "\\(\\log y = x\\log x\\), अतः \\(\\frac{1}{y}\\frac{dy}{dx} = \\log x + 1\\) तथा \\(\\frac{dy}{dx} = x^x(1 + \\log x)\\)।"
+  },
+  "Q5a": {
+   "en": "Draw \\(x + 3y = 60\\), \\(x + y = 10\\) and \\(x = y\\). The feasible region is below the first line, above the second, and on the side \\(y \\ge x\\).\nCorner points: \\((0, 10)\\); \\(x = y\\) with \\(x + y = 10\\): \\((5, 5)\\); \\(x = y\\) with \\(x + 3y = 60\\): \\((15, 15)\\); \\((0, 20)\\).\n\\(Z = 3x + 9y\\): \\((0, 10)\\): 90; \\((5, 5)\\): 60; \\((15, 15)\\): 180; \\((0, 20)\\): 180.\nMinimum \\(Z = 60\\) at \\(x = 5\\), \\(y = 5\\).",
+   "hi": "रेखाएँ \\(x + 3y = 60\\), \\(x + y = 10\\) तथा \\(x = y\\) खींचिए। सुसंगत क्षेत्र पहली रेखा के नीचे, दूसरी के ऊपर तथा \\(y \\ge x\\) की ओर है।\nकोणीय बिन्दु: \\((0, 10)\\); \\(x = y\\) तथा \\(x + y = 10\\): \\((5, 5)\\); \\(x = y\\) तथा \\(x + 3y = 60\\): \\((15, 15)\\); \\((0, 20)\\)।\n\\(Z = 3x + 9y\\): \\((0, 10)\\): 90; \\((5, 5)\\): 60; \\((15, 15)\\): 180; \\((0, 20)\\): 180।\nन्यूनतम \\(Z = 60\\), \\(x = 5\\), \\(y = 5\\) पर।"
+  },
+  "Q5b": {
+   "en": "Both lines have direction \\(\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}\\), so they are parallel: \\(d = \\frac{|\\vec{b} \\times (\\vec{a_2} - \\vec{a_1})|}{|\\vec{b}|}\\).\n\\(\\vec{a_2} - \\vec{a_1} = -2\\hat{i} - \\hat{j} + \\hat{k}\\), \\(|\\vec{b}| = 7\\), and \\(\\vec{b} \\times (\\vec{a_2} - \\vec{a_1}) = 9\\hat{i} - 14\\hat{j} + 4\\hat{k}\\), magnitude \\(\\sqrt{293}\\).\n\\(d = \\frac{\\sqrt{293}}{7}\\) units.",
+   "hi": "दोनों रेखाओं की दिशा \\(\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}\\) है, अतः वे समान्तर हैं: \\(d = \\frac{|\\vec{b} \\times (\\vec{a_2} - \\vec{a_1})|}{|\\vec{b}|}\\)।\n\\(\\vec{a_2} - \\vec{a_1} = -2\\hat{i} - \\hat{j} + \\hat{k}\\), \\(|\\vec{b}| = 7\\), तथा \\(\\vec{b} \\times (\\vec{a_2} - \\vec{a_1}) = 9\\hat{i} - 14\\hat{j} + 4\\hat{k}\\), परिमाण \\(\\sqrt{293}\\)।\n\\(d = \\frac{\\sqrt{293}}{7}\\) इकाई।"
+  },
+  "Q5c": {
+   "en": "Check the three properties.\nReflexive: \\(a - a = 0 = 5 \\times 0\\), so \\((a, a) \\in R\\).\nSymmetric: if \\(a - b = 5k\\), then \\(b - a = 5(-k)\\), so \\((b, a) \\in R\\).\nTransitive: if \\(a - b = 5k\\) and \\(b - c = 5m\\), then \\(a - c = 5(k + m)\\), so \\((a, c) \\in R\\).\nSo \\(R\\) is an equivalence relation.",
+   "hi": "तीनों गुणों की जाँच करें।\nस्वतुल्य: \\(a - a = 0 = 5 \\times 0\\), अतः \\((a, a) \\in R\\)।\nसममित: यदि \\(a - b = 5k\\), तो \\(b - a = 5(-k)\\), अतः \\((b, a) \\in R\\)।\nसंक्रामक: यदि \\(a - b = 5k\\) तथा \\(b - c = 5m\\), तो \\(a - c = 5(k + m)\\), अतः \\((a, c) \\in R\\)।\nअतः \\(R\\) तुल्यता सम्बन्ध है।"
+  },
+  "Q5d": {
+   "en": "\\(x\\sqrt{1 + y} = -y\\sqrt{1 + x}\\). Squaring, \\(x^2(1 + y) = y^2(1 + x)\\), so \\(x^2 - y^2 + xy(x - y) = 0\\), that is \\((x - y)(x + y + xy) = 0\\).\n\\(x = y\\) would give \\(2x\\sqrt{1 + x} = 0\\), so for the curve \\(x + y + xy = 0\\), that is \\(y = -\\frac{x}{1 + x}\\).\n\\(\\frac{dy}{dx} = -\\frac{(1 + x) - x}{(1 + x)^2} = -\\frac{1}{(1 + x)^2}\\). Hence proved.",
+   "hi": "\\(x\\sqrt{1 + y} = -y\\sqrt{1 + x}\\)। वर्ग करने पर \\(x^2(1 + y) = y^2(1 + x)\\), अतः \\((x - y)(x + y + xy) = 0\\)।\n\\(x = y\\) से \\(2x\\sqrt{1 + x} = 0\\) होगा, अतः वक्र के लिए \\(x + y + xy = 0\\), अर्थात् \\(y = -\\frac{x}{1 + x}\\)।\n\\(\\frac{dy}{dx} = -\\frac{(1 + x) - x}{(1 + x)^2} = -\\frac{1}{(1 + x)^2}\\)। इति सिद्धम्।"
+  },
+  "Q5e": {
+   "en": "Take \\(a\\), \\(b\\), \\(c\\) out of \\(R_1\\), \\(R_2\\), \\(R_3\\): \\(\\Delta = abc\\begin{vmatrix} \\frac{1}{a} + 1 & \\frac{1}{a} & \\frac{1}{a} \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\).\nApply \\(R_1 \\to R_1 + R_2 + R_3\\): every entry of \\(R_1\\) becomes \\(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\), which comes out:\n\\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\begin{vmatrix} 1 & 1 & 1 \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\).\nApply \\(C_2 \\to C_2 - C_1\\), \\(C_3 \\to C_3 - C_1\\): the determinant becomes \\(\\begin{vmatrix} 1 & 0 & 0 \\\\ \\frac{1}{b} & 1 & 0 \\\\ \\frac{1}{c} & 0 & 1 \\end{vmatrix} = 1\\).\nSo \\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\). Hence proved.",
+   "hi": "\\(R_1\\), \\(R_2\\), \\(R_3\\) से \\(a\\), \\(b\\), \\(c\\) बाहर लें: \\(\\Delta = abc\\begin{vmatrix} \\frac{1}{a} + 1 & \\frac{1}{a} & \\frac{1}{a} \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\)।\n\\(R_1 \\to R_1 + R_2 + R_3\\): \\(R_1\\) का प्रत्येक अवयव \\(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\) हो जाता है, जो बाहर आता है।\n\\(C_2 \\to C_2 - C_1\\), \\(C_3 \\to C_3 - C_1\\): शेष सारणिक \\(\\begin{vmatrix} 1 & 0 & 0 \\\\ \\frac{1}{b} & 1 & 0 \\\\ \\frac{1}{c} & 0 & 1 \\end{vmatrix} = 1\\) हो जाता है।\nअतः \\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\)। इति सिद्धम्।"
+  },
+  "Q6a": {
+   "en": "This is linear with \\(P = \\cot x\\). Integrating factor: \\(e^{\\int \\cot x\\,dx} = \\sin x\\).\n\\(y\\sin x = \\int 2x\\sin x\\,dx = -2x\\cos x + 2\\sin x + C\\).\nAt \\(x = \\frac{\\pi}{2}\\), \\(y = 0\\): \\(0 = 0 + 2 + C\\), so \\(C = -2\\).\nThe particular solution is \\(y\\sin x = 2\\sin x - 2x\\cos x - 2\\), that is \\(y = 2 - 2x\\cot x - 2\\operatorname{cosec} x\\).",
+   "hi": "यह रैखिक है, \\(P = \\cot x\\)। समाकलन गुणक \\(e^{\\int \\cot x\\,dx} = \\sin x\\)।\n\\(y\\sin x = \\int 2x\\sin x\\,dx = -2x\\cos x + 2\\sin x + C\\)।\n\\(x = \\frac{\\pi}{2}\\), \\(y = 0\\) पर: \\(0 = 2 + C\\), अतः \\(C = -2\\)।\nविशिष्ट हल \\(y\\sin x = 2\\sin x - 2x\\cos x - 2\\), अर्थात् \\(y = 2 - 2x\\cot x - 2\\operatorname{cosec} x\\)।"
+  },
+  "Q6b": {
+   "en": "Partial fractions (for distinct \\(a, b, c\\)): \\(\\frac{x}{(x - a)(x - b)(x - c)} = \\frac{A}{x - a} + \\frac{B}{x - b} + \\frac{C}{x - c}\\).\nPutting \\(x = a, b, c\\) in turn: \\(A = \\frac{a}{(a - b)(a - c)}\\), \\(B = \\frac{b}{(b - a)(b - c)}\\), \\(C = \\frac{c}{(c - a)(c - b)}\\).\n\\(\\int = \\frac{a}{(a - b)(a - c)}\\log|x - a| + \\frac{b}{(b - a)(b - c)}\\log|x - b| + \\frac{c}{(c - a)(c - b)}\\log|x - c| + K\\).",
+   "hi": "आंशिक भिन्न (भिन्न \\(a, b, c\\) के लिए): \\(\\frac{x}{(x - a)(x - b)(x - c)} = \\frac{A}{x - a} + \\frac{B}{x - b} + \\frac{C}{x - c}\\)।\nक्रमशः \\(x = a, b, c\\) रखने पर: \\(A = \\frac{a}{(a - b)(a - c)}\\), \\(B = \\frac{b}{(b - a)(b - c)}\\), \\(C = \\frac{c}{(c - a)(c - b)}\\)।\n\\(\\int = \\frac{a}{(a - b)(a - c)}\\log|x - a| + \\frac{b}{(b - a)(b - c)}\\log|x - b| + \\frac{c}{(c - a)(c - b)}\\log|x - c| + K\\)।"
+  },
+  "Q6c": {
+   "en": "\\(x^2 - 2x + y^2 = 8\\) is \\((x - 1)^2 + y^2 = 9\\): a circle with centre \\((1, 0)\\) and radius 3.\nBy symmetry the area is 4 times the quarter with \\(1 \\le x \\le 4\\), \\(y \\ge 0\\): Area \\(= 4\\int_1^4 \\sqrt{9 - (x - 1)^2}\\,dx\\).\nWith \\(t = x - 1\\): \\(4\\left[\\frac{t}{2}\\sqrt{9 - t^2} + \\frac{9}{2}\\sin^{-1}\\frac{t}{3}\\right]_0^3 = 4\\cdot\\frac{9}{2}\\cdot\\frac{\\pi}{2} = 9\\pi\\).\nArea \\(= 9\\pi\\) square units.",
+   "hi": "\\(x^2 - 2x + y^2 = 8\\) अर्थात् \\((x - 1)^2 + y^2 = 9\\): केन्द्र \\((1, 0)\\) तथा त्रिज्या 3 वाला वृत्त।\nसममिति से क्षेत्रफल \\(1 \\le x \\le 4\\), \\(y \\ge 0\\) वाले चतुर्थांश का 4 गुना है: क्षेत्रफल \\(= 4\\int_1^4 \\sqrt{9 - (x - 1)^2}\\,dx\\)।\n\\(t = x - 1\\) से: \\(4\\left[\\frac{t}{2}\\sqrt{9 - t^2} + \\frac{9}{2}\\sin^{-1}\\frac{t}{3}\\right]_0^3 = 9\\pi\\)।\nक्षेत्रफल \\(= 9\\pi\\) वर्ग इकाई।"
+  },
+  "Q6d": {
+   "en": "Let \\(E_1\\), \\(E_2\\): the first or second bag is chosen, \\(A\\): a red ball is drawn. \\(P(E_1) = P(E_2) = \\frac{1}{2}\\).\n\\(P(A \\mid E_1) = \\frac{4}{8} = \\frac{1}{2}\\), \\(P(A \\mid E_2) = \\frac{2}{8} = \\frac{1}{4}\\).\nBy Bayes' theorem, \\(P(E_1 \\mid A) = \\frac{\\frac{1}{2}\\cdot\\frac{1}{2}}{\\frac{1}{2}\\cdot\\frac{1}{2} + \\frac{1}{2}\\cdot\\frac{1}{4}} = \\frac{1/4}{3/8} = \\frac{2}{3}\\).",
+   "hi": "माना \\(E_1\\), \\(E_2\\): पहला या दूसरा थैला चुना गया, \\(A\\): लाल गेंद निकली। \\(P(E_1) = P(E_2) = \\frac{1}{2}\\)।\n\\(P(A \\mid E_1) = \\frac{4}{8} = \\frac{1}{2}\\), \\(P(A \\mid E_2) = \\frac{2}{8} = \\frac{1}{4}\\)।\nबेज़-प्रमेय से, \\(P(E_1 \\mid A) = \\frac{\\frac{1}{2}\\cdot\\frac{1}{2}}{\\frac{1}{2}\\cdot\\frac{1}{2} + \\frac{1}{2}\\cdot\\frac{1}{4}} = \\frac{2}{3}\\)।"
+  },
+  "Q6e": {
+   "en": "Area of \\(\\Delta ABC = \\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}| = \\frac{1}{2}|(\\vec{b} - \\vec{a}) \\times (\\vec{c} - \\vec{a})|\\).\n\\((\\vec{b} - \\vec{a}) \\times (\\vec{c} - \\vec{a}) = \\vec{b} \\times \\vec{c} - \\vec{b} \\times \\vec{a} - \\vec{a} \\times \\vec{c} + \\vec{a} \\times \\vec{a} = \\vec{b} \\times \\vec{c} + \\vec{a} \\times \\vec{b} + \\vec{c} \\times \\vec{a}\\),\nusing \\(\\vec{a} \\times \\vec{a} = \\vec{0}\\) and \\(\\vec{p} \\times \\vec{q} = -\\vec{q} \\times \\vec{p}\\).\nSo the area is \\(\\frac{1}{2}|\\vec{a} \\times \\vec{b} + \\vec{b} \\times \\vec{c} + \\vec{c} \\times \\vec{a}|\\). Hence proved.",
+   "hi": "\\(\\Delta ABC\\) का क्षेत्रफल \\(= \\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}| = \\frac{1}{2}|(\\vec{b} - \\vec{a}) \\times (\\vec{c} - \\vec{a})|\\)।\n\\((\\vec{b} - \\vec{a}) \\times (\\vec{c} - \\vec{a}) = \\vec{b} \\times \\vec{c} - \\vec{b} \\times \\vec{a} - \\vec{a} \\times \\vec{c} + \\vec{a} \\times \\vec{a} = \\vec{b} \\times \\vec{c} + \\vec{a} \\times \\vec{b} + \\vec{c} \\times \\vec{a}\\),\nक्योंकि \\(\\vec{a} \\times \\vec{a} = \\vec{0}\\) तथा \\(\\vec{p} \\times \\vec{q} = -\\vec{q} \\times \\vec{p}\\)।\nअतः क्षेत्रफल \\(\\frac{1}{2}|\\vec{a} \\times \\vec{b} + \\vec{b} \\times \\vec{c} + \\vec{c} \\times \\vec{a}|\\) है। इति सिद्धम्।"
+  },
+  "Q7a": {
+   "en": "Let \\(I = \\int_0^{\\pi/2} \\log\\sin x\\,dx\\). Replacing \\(x\\) by \\(\\frac{\\pi}{2} - x\\), \\(I = \\int_0^{\\pi/2} \\log\\cos x\\,dx\\).\nAdding, \\(2I = \\int_0^{\\pi/2} \\log(\\sin x\\cos x)\\,dx = \\int_0^{\\pi/2} \\log\\sin 2x\\,dx - \\frac{\\pi}{2}\\log 2\\).\nIn \\(\\int_0^{\\pi/2} \\log\\sin 2x\\,dx\\) put \\(t = 2x\\): \\(\\frac{1}{2}\\int_0^{\\pi} \\log\\sin t\\,dt = \\frac{1}{2}\\cdot 2\\int_0^{\\pi/2} \\log\\sin t\\,dt = I\\).\nSo \\(2I = I - \\frac{\\pi}{2}\\log 2\\), giving \\(I = -\\frac{\\pi}{2}\\log 2\\). Hence proved.",
+   "hi": "माना \\(I = \\int_0^{\\pi/2} \\log\\sin x\\,dx\\)। \\(x\\) के स्थान पर \\(\\frac{\\pi}{2} - x\\) रखने पर \\(I = \\int_0^{\\pi/2} \\log\\cos x\\,dx\\)।\nजोड़ने पर \\(2I = \\int_0^{\\pi/2} \\log(\\sin x\\cos x)\\,dx = \\int_0^{\\pi/2} \\log\\sin 2x\\,dx - \\frac{\\pi}{2}\\log 2\\)।\n\\(\\int_0^{\\pi/2} \\log\\sin 2x\\,dx\\) में \\(t = 2x\\) रखें: \\(\\frac{1}{2}\\int_0^{\\pi} \\log\\sin t\\,dt = \\int_0^{\\pi/2} \\log\\sin t\\,dt = I\\)।\nअतः \\(2I = I - \\frac{\\pi}{2}\\log 2\\), अर्थात् \\(I = -\\frac{\\pi}{2}\\log 2\\)। इति सिद्धम्।"
+  },
+  "Q7b": {
+   "en": "Using \\(x \\to \\pi - x\\) and adding: \\(2I = \\pi\\int_0^{\\pi} \\frac{dx}{a^2\\sin^2 x + b^2\\cos^2 x} = 2\\pi\\int_0^{\\pi/2} \\frac{dx}{a^2\\sin^2 x + b^2\\cos^2 x}\\).\nDivide by \\(\\cos^2 x\\) and put \\(t = \\tan x\\): \\(\\int_0^{\\infty} \\frac{dt}{b^2 + a^2t^2} = \\frac{1}{ab}\\left[\\tan^{-1}\\frac{at}{b}\\right]_0^{\\infty} = \\frac{\\pi}{2ab}\\) (for \\(a, b > 0\\)).\nSo \\(2I = \\frac{\\pi^2}{ab}\\) and \\(I = \\frac{\\pi^2}{2ab}\\).",
+   "hi": "\\(x \\to \\pi - x\\) लेकर जोड़ने पर: \\(2I = 2\\pi\\int_0^{\\pi/2} \\frac{dx}{a^2\\sin^2 x + b^2\\cos^2 x}\\)।\n\\(\\cos^2 x\\) से भाग देकर \\(t = \\tan x\\) रखें: \\(\\int_0^{\\infty} \\frac{dt}{b^2 + a^2t^2} = \\frac{1}{ab}\\left[\\tan^{-1}\\frac{at}{b}\\right]_0^{\\infty} = \\frac{\\pi}{2ab}\\) (\\(a, b > 0\\))।\nअतः \\(2I = \\frac{\\pi^2}{ab}\\) तथा \\(I = \\frac{\\pi^2}{2ab}\\)।"
+  },
+  "Q8a": {
+   "en": "Use \\((AB)^{-1} = B^{-1}A^{-1}\\).\n\\(|A| = 1(3 - 0) + 1(2 - 4) = 1\\); cofactors give \\(A^{-1} = \\operatorname{adj} A = \\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 1 & 2 \\\\ 6 & 2 & 5 \\end{bmatrix}\\).\n\\(|B| = 3(12 - 10) + 15(-2 + 2) + 5(5 - 6) = 1\\); cofactors give \\(B^{-1} = \\operatorname{adj} B = \\begin{bmatrix} 2 & 5 & 0 \\\\ 0 & 1 & 1 \\\\ -1 & 0 & 3 \\end{bmatrix}\\).\n\\((AB)^{-1} = B^{-1}A^{-1} = \\begin{bmatrix} 6 + 10 + 0 & 2 + 5 + 0 & 4 + 10 + 0 \\\\ 0 + 2 + 6 & 0 + 1 + 2 & 0 + 2 + 5 \\\\ -3 + 0 + 18 & -1 + 0 + 6 & -2 + 0 + 15 \\end{bmatrix} = \\begin{bmatrix} 16 & 7 & 14 \\\\ 8 & 3 & 7 \\\\ 15 & 5 & 13 \\end{bmatrix}\\).\n(Check: \\(AB = \\begin{bmatrix} 4 & -21 & 7 \\\\ 1 & -2 & 0 \\\\ -5 & 25 & -8 \\end{bmatrix}\\), and its first row times the first column of the answer is \\(64 - 168 + 105 = 1\\).)",
+   "hi": "\\((AB)^{-1} = B^{-1}A^{-1}\\) का प्रयोग करें।\n\\(|A| = 3 - 2 = 1\\); सहखण्डों से \\(A^{-1} = \\operatorname{adj} A = \\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 1 & 2 \\\\ 6 & 2 & 5 \\end{bmatrix}\\)।\n\\(|B| = 6 + 0 - 5 = 1\\); सहखण्डों से \\(B^{-1} = \\operatorname{adj} B = \\begin{bmatrix} 2 & 5 & 0 \\\\ 0 & 1 & 1 \\\\ -1 & 0 & 3 \\end{bmatrix}\\)।\n\\((AB)^{-1} = B^{-1}A^{-1} = \\begin{bmatrix} 16 & 7 & 14 \\\\ 8 & 3 & 7 \\\\ 15 & 5 & 13 \\end{bmatrix}\\)।\n(जाँच: \\(AB = \\begin{bmatrix} 4 & -21 & 7 \\\\ 1 & -2 & 0 \\\\ -5 & 25 & -8 \\end{bmatrix}\\), इसकी पहली पंक्ति तथा उत्तर के पहले स्तम्भ का गुणनफल \\(64 - 168 + 105 = 1\\) है।)"
+  },
+  "Q8b": {
+   "en": "Write \\(AX = B\\) with \\(A = \\begin{bmatrix} 3 & -2 & 3 \\\\ 2 & 1 & -1 \\\\ 4 & -3 & 2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 8 \\\\ 1 \\\\ 4 \\end{bmatrix}\\).\n\\(|A| = 3(2 - 3) + 2(4 + 4) + 3(-6 - 4) = -17 \\ne 0\\).\nCofactors: \\(A_{11} = -1\\), \\(A_{12} = -8\\), \\(A_{13} = -10\\); \\(A_{21} = -5\\), \\(A_{22} = -6\\), \\(A_{23} = 1\\); \\(A_{31} = -1\\), \\(A_{32} = 9\\), \\(A_{33} = 7\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} -1 & -5 & -1 \\\\ -8 & -6 & 9 \\\\ -10 & 1 & 7 \\end{bmatrix}\\), \\(X = -\\frac{1}{17}\\begin{bmatrix} -8 - 5 - 4 \\\\ -64 - 6 + 36 \\\\ -80 + 1 + 28 \\end{bmatrix} = -\\frac{1}{17}\\begin{bmatrix} -17 \\\\ -34 \\\\ -51 \\end{bmatrix}\\).\nSo \\(x = 1\\), \\(y = 2\\), \\(z = 3\\).",
+   "hi": "\\(AX = B\\) लिखें, जहाँ \\(A = \\begin{bmatrix} 3 & -2 & 3 \\\\ 2 & 1 & -1 \\\\ 4 & -3 & 2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 8 \\\\ 1 \\\\ 4 \\end{bmatrix}\\)।\n\\(|A| = -3 + 16 - 30 = -17 \\ne 0\\)।\nसहखण्ड: \\(A_{11} = -1\\), \\(A_{12} = -8\\), \\(A_{13} = -10\\); \\(A_{21} = -5\\), \\(A_{22} = -6\\), \\(A_{23} = 1\\); \\(A_{31} = -1\\), \\(A_{32} = 9\\), \\(A_{33} = 7\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} -1 & -5 & -1 \\\\ -8 & -6 & 9 \\\\ -10 & 1 & 7 \\end{bmatrix}\\), \\(X = -\\frac{1}{17}\\begin{bmatrix} -17 \\\\ -34 \\\\ -51 \\end{bmatrix}\\)।\nअतः \\(x = 1\\), \\(y = 2\\), \\(z = 3\\)।"
+  },
+  "Q9a": {
+   "en": "Let \\(u = (\\tan x)^{\\cot x}\\) and \\(v = (\\sin x)^{\\cos x}\\), so \\(\\frac{dy}{dx} = \\frac{du}{dx} + \\frac{dv}{dx}\\).\n\\(\\log u = \\cot x\\log\\tan x\\): \\(\\frac{1}{u}\\frac{du}{dx} = -\\operatorname{cosec}^2 x\\log\\tan x + \\cot x\\cdot\\frac{\\sec^2 x}{\\tan x} = \\operatorname{cosec}^2 x(1 - \\log\\tan x)\\).\n\\(\\log v = \\cos x\\log\\sin x\\): \\(\\frac{1}{v}\\frac{dv}{dx} = -\\sin x\\log\\sin x + \\cos x\\cot x\\).\n\\(\\frac{dy}{dx} = (\\tan x)^{\\cot x}\\operatorname{cosec}^2 x(1 - \\log\\tan x) + (\\sin x)^{\\cos x}(\\cos x\\cot x - \\sin x\\log\\sin x)\\).",
+   "hi": "माना \\(u = (\\tan x)^{\\cot x}\\) तथा \\(v = (\\sin x)^{\\cos x}\\), अतः \\(\\frac{dy}{dx} = \\frac{du}{dx} + \\frac{dv}{dx}\\)।\n\\(\\log u = \\cot x\\log\\tan x\\): \\(\\frac{1}{u}\\frac{du}{dx} = -\\operatorname{cosec}^2 x\\log\\tan x + \\cot x\\cdot\\frac{\\sec^2 x}{\\tan x} = \\operatorname{cosec}^2 x(1 - \\log\\tan x)\\)।\n\\(\\log v = \\cos x\\log\\sin x\\): \\(\\frac{1}{v}\\frac{dv}{dx} = -\\sin x\\log\\sin x + \\cos x\\cot x\\)।\n\\(\\frac{dy}{dx} = (\\tan x)^{\\cot x}\\operatorname{cosec}^2 x(1 - \\log\\tan x) + (\\sin x)^{\\cos x}(\\cos x\\cot x - \\sin x\\log\\sin x)\\)।"
+  },
+  "Q9b": {
+   "en": "\\(f'(x) = \\frac{6}{5}x^3 - \\frac{12}{5}x^2 - 6x + \\frac{36}{5} = \\frac{6}{5}(x^3 - 2x^2 - 5x + 6) = \\frac{6}{5}(x - 1)(x + 2)(x - 3)\\).\nThe zeros \\(-2, 1, 3\\) split the line. Sign of \\(f'\\): negative on \\((-\\infty, -2)\\), positive on \\((-2, 1)\\), negative on \\((1, 3)\\), positive on \\((3, \\infty)\\).\n(i) \\(f\\) is increasing on \\((-2, 1)\\) and \\((3, \\infty)\\).\n(ii) \\(f\\) is decreasing on \\((-\\infty, -2)\\) and \\((1, 3)\\).",
+   "hi": "\\(f'(x) = \\frac{6}{5}(x^3 - 2x^2 - 5x + 6) = \\frac{6}{5}(x - 1)(x + 2)(x - 3)\\)।\nशून्यक \\(-2, 1, 3\\) रेखा को विभाजित करते हैं। \\(f'\\) का चिह्न: \\((-\\infty, -2)\\) में ऋणात्मक, \\((-2, 1)\\) में धनात्मक, \\((1, 3)\\) में ऋणात्मक, \\((3, \\infty)\\) में धनात्मक।\n(i) \\(f\\), \\((-2, 1)\\) तथा \\((3, \\infty)\\) में वर्धमान है।\n(ii) \\(f\\), \\((-\\infty, -2)\\) तथा \\((1, 3)\\) में ह्रासमान है।"
+  }
+ },
+ "doubts": [
+  "Q1c: codomain R+ ; if R+ excludes 0, |x| is not even a function into it; many-one is the intended answer either way."
+ ]
+}

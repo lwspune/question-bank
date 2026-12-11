@@ -293,3 +293,53 @@ export function prosePandocScript(text: string): boolean {
   const { masked } = maskMathZones(text);
   return /\^[^\s^]{1,12}\^/.test(masked) || /[^\s~]~[^\s~]{1,12}~/.test(masked);
 }
+
+/**
+ * BARE_DOLLAR (2026-12-11). The renderer (components/math/parseLatex) reads a
+ * `$` as the start of a maths zone unless it is written `\$`, so a money or
+ * puzzle-symbol dollar must be escaped: where two bare ones sit on one line,
+ * everything between them is drawn as maths ("at $40 billion. [1] transferred
+ * $10 billion"). The bank's maths delimiters are `\(..\)` and `\[..\]`; a bare
+ * `$` INSIDE one of those is a different defect (KaTeX refuses it) and is left
+ * for a person, so these helpers only look outside them.
+ */
+const PAREN_MATH_RE = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g;
+const BARE_DOLLAR_RE = /(?<!\\)\$/g;
+
+function mapOutsideParenMath(text: string, fn: (chunk: string) => string): string {
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(PAREN_MATH_RE)) {
+    out += fn(text.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + fn(text.slice(last));
+}
+
+export function hasBareDollar(text: string): boolean {
+  let found = false;
+  mapOutsideParenMath(text, (chunk) => {
+    if (/(?<!\\)\$/.test(chunk)) found = true;
+    return chunk;
+  });
+  return found;
+}
+
+/** Writes every bare `$` outside `\(..\)` / `\[..\]` as `\$`. Idempotent. */
+export function escapeBareDollars(text: string): string {
+  return mapOutsideParenMath(text, (chunk) => chunk.replace(BARE_DOLLAR_RE, () => "\\$"));
+}
+
+/**
+ * For a row whose dollars ARE maths: `$$..$$` -> `\[..\]`, `$..$` -> `\(..\)`.
+ * Throws on a dollar left unpaired, so a person decides instead of a guess.
+ */
+export function dollarMathToParens(text: string): string {
+  return mapOutsideParenMath(text, (chunk) => {
+    const out = chunk
+      .replace(/(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g, (_m, inner: string) => `\\[${inner}\\]`)
+      .replace(/(?<!\\)\$((?:[^$\\]|\\[\s\S])+?)\$/g, (_m, inner: string) => `\\(${inner}\\)`);
+    if (/(?<!\\)\$/.test(out)) throw new Error(`unpaired dollar in: ${chunk.slice(0, 80)}`);
+    return out;
+  });
+}

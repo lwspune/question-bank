@@ -1,0 +1,798 @@
+{
+  "paper": "346-BX",
+  "year": 2023,
+  "subject": "physics12",
+  "pages": "15 pages, the whole Hindi paper first and the English Version after it: 1 cover, Hindi instructions, Q1 (क)-(ख); 2 Hindi (ग)-(च); 3 Hindi Q2, Q3 with the resistor figure; 4 Hindi Q4, Q5 (क) with the capacitor figure, (ख); 5 Hindi (ख) (iii) with the rod figure, (ग), (घ) with the hemisphere figure + OR, (ङ); 6 Hindi Q6 + OR with both figures, Q7 + OR, Q8 + OR; 7 Hindi Q9 with the LCR figure + OR, Hindi constants; 8 English instructions, Q1 (a)-(b); 9 English (c)-(f); 10 English Q2, Q3 with the resistor figure; 11 English Q4, Q5 (a) with the capacitor figure; 12 English (b) with the rod figure, (c), (d) with the hemisphere figure; 13 English (d) OR, (e), Q6 + OR with both figures; 14 English Q7 + OR, Q8 + OR, Q9 with the LCR figure + OR; 15 English constants. Q1 six MCQs; Q2 six 1-mark; Q3 four 2-mark; Q4, Q5 five 3-mark each, OR on Q5 (d); Q6-Q9 5 marks, each with a whole-question OR. 70 marks.",
+  "questions": [
+    {
+      "ref": "Q1a",
+      "questionNumber": "1 (a)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Power in AC Circuits and the Power Factor",
+      "difficulty": "EASY",
+      "stem": "In an A.C. circuit, potential difference and current are given as, \\(V = 100\\sin(100t)\\) volts and \\(i = 100\\sin\\left(100t + \\frac{\\pi}{3}\\right)\\) mA respectively. The power consumed in the circuit is :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(10^{4}\\) watt"
+        },
+        {
+          "label": "B",
+          "text": "10 watt"
+        },
+        {
+          "label": "C",
+          "text": "2.5 watt"
+        },
+        {
+          "label": "D",
+          "text": "5 watt"
+        }
+      ],
+      "hi": {
+        "stem": "किसी प्रत्यावर्ती धारा परिपथ में, विभवान्तर तथा धारा को क्रमशः \\(V = 100\\sin(100t)\\) वोल्ट तथा \\(i = 100\\sin\\left(100t + \\frac{\\pi}{3}\\right)\\) मिली ऐम्पियर से प्रदर्शित किया जाता है। परिपथ में व्ययित शक्ति है :",
+        "options": [
+          "\\(10^{4}\\) वाट",
+          "10 वाट",
+          "2.5 वाट",
+          "5 वाट"
+        ],
+        "solution": "\\(P = \\frac{V_0I_0}{2}\\cos\\phi = \\frac{100 \\times 0.1}{2}\\cos 60^\\circ = 2.5\\) वाट: विकल्प 2.5 वाट।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "C",
+      "solution": "\\(P = \\frac{V_0I_0}{2}\\cos\\phi = \\frac{100 \\times 0.1}{2}\\cos 60^\\circ = 5 \\times \\frac{1}{2} = 2.5\\,\\mathrm{W}\\): the choice 2.5 watt.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1b",
+      "questionNumber": "1 (b)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "The isotones pair of the following are :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\({}_{6}\\mathrm{C}^{14}\\) and \\({}_{8}\\mathrm{O}^{16}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\({}_{6}\\mathrm{C}^{14}\\) and \\({}_{7}\\mathrm{N}^{14}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\({}_{6}\\mathrm{C}^{14}\\) and \\({}_{8}\\mathrm{O}^{17}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\({}_{6}\\mathrm{C}^{14}\\) and \\({}_{7}\\mathrm{N}^{13}\\)"
+        }
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से समन्यूट्रॉनिक युग्म हैं :",
+        "options": [
+          "\\({}_{6}\\mathrm{C}^{14}\\) तथा \\({}_{8}\\mathrm{O}^{16}\\)",
+          "\\({}_{6}\\mathrm{C}^{14}\\) तथा \\({}_{7}\\mathrm{N}^{14}\\)",
+          "\\({}_{6}\\mathrm{C}^{14}\\) तथा \\({}_{8}\\mathrm{O}^{17}\\)",
+          "\\({}_{6}\\mathrm{C}^{14}\\) तथा \\({}_{7}\\mathrm{N}^{13}\\)"
+        ],
+        "solution": "समन्यूट्रॉनिकों में न्यूट्रॉन संख्या समान होती है। \\({}_6\\mathrm{C}^{14}\\) में \\(14 - 6 = 8\\) तथा \\({}_8\\mathrm{O}^{16}\\) में \\(16 - 8 = 8\\): पहला विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "A",
+      "solution": "Isotones have the same number of neutrons. \\({}_6\\mathrm{C}^{14}\\) has \\(14 - 6 = 8\\) and \\({}_8\\mathrm{O}^{16}\\) has \\(16 - 8 = 8\\): the first choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1c",
+      "questionNumber": "1 (c)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "The amplitude of the magnetic field in an electromagnetic wave is \\(3 \\times 10^{-10}\\) T. If frequency of the wave is \\(10^{12}\\) Hz, then the amplitude of the associated electric field is :",
+      "options": [
+        {
+          "label": "A",
+          "text": "9 V/m"
+        },
+        {
+          "label": "B",
+          "text": "\\(9 \\times 10^{-2}\\) V/m"
+        },
+        {
+          "label": "C",
+          "text": "\\(3 \\times 10^{-10}\\) V/m"
+        },
+        {
+          "label": "D",
+          "text": "\\(3 \\times 10^{-2}\\) V/m"
+        }
+      ],
+      "hi": {
+        "stem": "किसी विद्युत्-चुम्बकीय तरंग में चुम्बकीय क्षेत्र का आयाम \\(3 \\times 10^{-10}\\) टेस्ला है। यदि तरंग की आवृत्ति \\(10^{12}\\) हर्ट्ज़ है, तब सम्बन्धित विद्युत-क्षेत्र का आयाम है :",
+        "options": [
+          "9 वोल्ट/मीटर",
+          "\\(9 \\times 10^{-2}\\) वोल्ट/मीटर",
+          "\\(3 \\times 10^{-10}\\) वोल्ट/मीटर",
+          "\\(3 \\times 10^{-2}\\) वोल्ट/मीटर"
+        ],
+        "solution": "\\(E_0 = cB_0 = 3 \\times 10^8 \\times 3 \\times 10^{-10} = 9 \\times 10^{-2}\\) वोल्ट/मी, आवृत्ति कुछ भी हो: दूसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "\\(E_0 = cB_0 = 3 \\times 10^8 \\times 3 \\times 10^{-10} = 9 \\times 10^{-2}\\,\\mathrm{V/m}\\), whatever the frequency: the second choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1d",
+      "questionNumber": "1 (d)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "MODERATE",
+      "stem": "The drift velocity of free electrons is \\(v\\) on passing current \\(i\\) in a conducting wire. Drift velocity of electrons in the same wire having twice the radius and current \\(2i\\), will be :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(v\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(4v\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{v}{2}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{v}{4}\\)"
+        }
+      ],
+      "hi": {
+        "stem": "किसी चालक तार में धारा \\(i\\) प्रवाहित होने पर मुक्त इलेक्ट्रॉनों का अपवाह वेग \\(v\\) है। यदि उसी धातु के दुगुनी त्रिज्या के तार में धारा \\(2i\\) हो, तब इलेक्ट्रॉनों का अपवाह \\(v\\) वेग होगा :",
+        "options": [
+          "\\(v\\)",
+          "\\(4v\\)",
+          "\\(\\frac{v}{2}\\)",
+          "\\(\\frac{v}{4}\\)"
+        ],
+        "solution": "\\(v_d = \\frac{i}{neA}\\)। त्रिज्या दोगुनी होने से क्षेत्रफल 4 गुना तथा धारा दोगुनी, अतः \\(v_d' = \\frac{2}{4}v = \\frac{v}{2}\\): तीसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "Hindi stem as printed carries a stray v in its last clause.",
+      "answer": "C",
+      "solution": "\\(v_d = \\frac{i}{neA}\\). Twice the radius makes the area 4 times, and the current is doubled, so \\(v_d' = \\frac{2}{4}v = \\frac{v}{2}\\): the third choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1e",
+      "questionNumber": "1 (e)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "The refracting angle of three prisms is 15°, but their refractive indices are 1.6, 1.5 and 1.4 respectively. If angles of deviation produced by them are \\(\\delta_1\\), \\(\\delta_2\\) and \\(\\delta_3\\) respectively, then :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\delta_1 > \\delta_2 > \\delta_3\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\delta_1 < \\delta_2 < \\delta_3\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\delta_1 = \\delta_2 = \\delta_3\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\delta_1 > \\delta_2 < \\delta_3\\)"
+        }
+      ],
+      "hi": {
+        "stem": "तीन प्रिज़्मों का अपवर्तक कोण 15° है, परन्तु उनके अपवर्तनांक क्रमशः 1.6, 1.5 तथा 1.4 हैं। यदि उनके विचलन कोण क्रमशः \\(\\delta_1\\), \\(\\delta_2\\) व \\(\\delta_3\\) प्राप्त हों, तब :",
+        "options": [
+          "\\(\\delta_1 > \\delta_2 > \\delta_3\\)",
+          "\\(\\delta_1 < \\delta_2 < \\delta_3\\)",
+          "\\(\\delta_1 = \\delta_2 = \\delta_3\\)",
+          "\\(\\delta_1 > \\delta_2 < \\delta_3\\)"
+        ],
+        "solution": "पतले प्रिज्म के लिए \\(\\delta = (\\mu - 1)A\\); समान \\(A\\) पर अधिक \\(\\mu\\) अधिक विचलन देता है, अतः \\(\\delta_1 > \\delta_2 > \\delta_3\\): पहला विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "A",
+      "solution": "For a thin prism \\(\\delta = (\\mu - 1)A\\); with the same \\(A\\), a larger \\(\\mu\\) gives a larger deviation, so \\(\\delta_1 > \\delta_2 > \\delta_3\\): the first choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1f",
+      "questionNumber": "1 (f)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "If actual angle of dip is \\(\\theta\\) and \\(\\theta'\\) is the angle of dip in a plane at an angle \\(\\alpha\\) from the magnetic meridian, then \\(\\frac{\\tan\\theta'}{\\tan\\theta}\\) is :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\sec\\alpha\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\cos\\alpha\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\operatorname{cosec}\\alpha\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\cot\\alpha\\)"
+        }
+      ],
+      "hi": {
+        "stem": "यदि वास्तविक नति कोण \\(\\theta\\) हो तथा चुम्बकीय याम्योत्तर से \\(\\alpha\\) कोण पर समतल में नति कोण \\(\\theta'\\) हो, तब \\(\\frac{\\tan\\theta'}{\\tan\\theta}\\) होता है :",
+        "options": [
+          "\\(\\sec\\alpha\\)",
+          "\\(\\cos\\alpha\\)",
+          "\\(\\operatorname{cosec}\\alpha\\)",
+          "\\(\\cot\\alpha\\)"
+        ],
+        "solution": "याम्योत्तर से \\(\\alpha\\) कोण पर तल में ऊर्ध्व घटक \\(V\\) वही रहता है तथा क्षैतिज घटक \\(H\\cos\\alpha\\) हो जाता है: \\(\\tan\\theta' = \\frac{V}{H\\cos\\alpha} = \\frac{\\tan\\theta}{\\cos\\alpha}\\)। अतः \\(\\frac{\\tan\\theta'}{\\tan\\theta} = \\sec\\alpha\\): पहला विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Earth's magnetism (angle of dip), left out of the current NCERT book. Filed on the closest subtopic. The Hindi print's θ reads like 0 in its font.",
+      "answer": "A",
+      "solution": "In a plane at angle \\(\\alpha\\) to the meridian the vertical component \\(V\\) is unchanged and the horizontal component is \\(H\\cos\\alpha\\): \\(\\tan\\theta' = \\frac{V}{H\\cos\\alpha} = \\frac{\\tan\\theta}{\\cos\\alpha}\\). So \\(\\frac{\\tan\\theta'}{\\tan\\theta} = \\sec\\alpha\\): the first choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2a",
+      "questionNumber": "2 (a)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "If the magnification of objective and eyepiece lenses of a compound microscope are \\(m_1\\) and \\(m_2\\) respectively, then write down the formula for the magnifying power of the microscope.",
+      "hi": {
+        "stem": "यदि संयुक्त सूक्ष्मदर्शी के अभिदृश्यक व नेत्रिका लेंसों के आवर्धन क्रमशः \\(m_1\\) व \\(m_2\\) हैं, तब सूक्ष्मदर्शी की आवर्धन क्षमता का सूत्र लिखिए।",
+        "solution": "आवर्धन क्षमता \\(M = m_1 \\times m_2\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Magnifying power \\(M = m_1 \\times m_2\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2b",
+      "questionNumber": "2 (b)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "EASY",
+      "stem": "What is meant by shunt ?",
+      "hi": {
+        "stem": "शंट से क्या अभिप्राय है ?",
+        "solution": "शण्ट वह अल्प प्रतिरोध है जिसे धारामापी (या किसी यन्त्र) के समान्तर जोड़ा जाता है ताकि अधिकांश धारा उससे होकर निकल जाए; इसका उपयोग धारामापी को अमीटर में बदलने में होता है, \\(S = \\frac{I_gG}{I - I_g}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "A shunt is a low resistance connected in parallel with a galvanometer (or any instrument) so that most of the current bypasses it; it is used to convert a galvanometer into an ammeter, \\(S = \\frac{I_gG}{I - I_g}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2c",
+      "questionNumber": "2 (c)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "EASY",
+      "stem": "What is Kirchhoff's First Law for the electrical circuit ?",
+      "hi": {
+        "stem": "वैद्युत परिपथ के लिए किरखोफ का प्रथम नियम क्या है ?",
+        "solution": "किरखॉफ का प्रथम नियम (सन्धि नियम): परिपथ की किसी सन्धि पर मिलने वाली धाराओं का बीजगणितीय योग शून्य होता है, \\(\\sum I = 0\\)। यह आवेश संरक्षण पर आधारित है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Kirchhoff's first law (junction law): the algebraic sum of the currents meeting at any junction of a circuit is zero, \\(\\sum I = 0\\). It follows from conservation of charge.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2d",
+      "questionNumber": "2 (d)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "EASY",
+      "stem": "Define coefficient of self-induction.",
+      "hi": {
+        "stem": "स्वप्रेरण गुणांक की परिभाषा लिखिए।",
+        "solution": "किसी कुण्डली का स्वप्रेरण गुणांक \\(L\\) वह विद्युत वाहक बल है जो उसमें धारा 1 ऐम्पियर प्रति सेकण्ड की दर से बदलने पर प्रेरित होता है, \\(e = -L\\frac{dI}{dt}\\) (अथवा प्रति एकांक धारा सम्बद्ध फ्लक्स, \\(L = \\frac{\\phi}{I}\\))। मात्रक: हेनरी।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The coefficient of self-induction \\(L\\) of a coil is the emf induced in it when the current through it changes at the rate of 1 ampere per second, \\(e = -L\\frac{dI}{dt}\\) (equivalently the flux linked per unit current, \\(L = \\frac{\\phi}{I}\\)). Unit: henry.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2e",
+      "questionNumber": "2 (e)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "EASY",
+      "stem": "A particle of mass m moves with a speed \\(v\\). Write down the formula of the corresponding de Broglie wavelength of the particle.",
+      "hi": {
+        "stem": "m द्रव्यमान का एक कण \\(v\\) चाल से गति करता है। कण की संगत दे ब्रॉग्ली तरंगदैर्ध्य का सूत्र लिखिए।",
+        "solution": "\\(\\lambda = \\frac{h}{mv}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(\\lambda = \\frac{h}{mv}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2f",
+      "questionNumber": "2 (f)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+      "difficulty": "EASY",
+      "stem": "Write down the formula for the electric potential on the axial line of an electric dipole.",
+      "hi": {
+        "stem": "वैद्युत-द्विध्रुव की अक्षीय रेखा पर वैद्युत विभव का सूत्र लिखिए।",
+        "solution": "\\(V = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{p}{r^2}\\) (\\(r \\gg a\\) के लिए), अथवा यथार्थतः \\(V = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{p}{r^2 - a^2}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(V = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{p}{r^2}\\) (for \\(r \\gg a\\)), or exactly \\(V = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{p}{r^2 - a^2}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3a",
+      "questionNumber": "3 (a)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Torque on a Current Loop and Magnetic Dipole",
+      "difficulty": "EASY",
+      "stem": "A coil of area 5 cm² is placed in a uniform magnetic field of 1.5 N/Am. If the coil has 100 number of turns and 0.2 A of current is passed in it, then find :\n(i) magnetic dipole moment of the coil\n(ii) maximum torque on the coil",
+      "hi": {
+        "stem": "5 सेमी² क्षेत्रफल वाली एक कुण्डली 1.5 न्यूटन/ऐम्पियर मीटर के एकसमान चुम्बकीय क्षेत्र में रखी है। यदि कुण्डली में फेरों की संख्या 100 तथा इसमें 0.2 ऐम्पियर की धारा प्रवाहित की जाए, तब ज्ञात कीजिए :\n(i) कुण्डली का चुम्बकीय द्विध्रुव आघूर्ण\n(ii) कुण्डली पर अधिकतम बल-आघूर्ण",
+        "solution": "(i) \\(M = NIA = 100 \\times 0.2 \\times 5 \\times 10^{-4} = 1 \\times 10^{-2}\\) ऐम्पियर-मी\\(^2\\)।\n(ii) \\(\\tau_{max} = MB = 10^{-2} \\times 1.5 = 1.5 \\times 10^{-2}\\) न्यूटन-मी, जब कुण्डली का तल क्षेत्र के समान्तर हो।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) \\(M = NIA = 100 \\times 0.2 \\times 5 \\times 10^{-4} = 1 \\times 10^{-2}\\,\\mathrm{A\\,m^2}\\).\n(ii) \\(\\tau_{max} = MB = 10^{-2} \\times 1.5 = 1.5 \\times 10^{-2}\\,\\mathrm{N\\,m}\\), when the plane of the coil is parallel to the field.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3b",
+      "questionNumber": "3 (b)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Size of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "The radius of nucleus is expressed as \\(R = R_0A^{1/3}\\), where A is mass number and \\(R_0 = 1.2 \\times 10^{-15}\\) m. Prove that the density of nucleus does not depend upon the mass number A.",
+      "hi": {
+        "stem": "नाभिक की त्रिज्या, \\(R = R_0A^{1/3}\\) में व्यक्त होती है, जहाँ A द्रव्यमान संख्या तथा \\(R_0 = 1.2 \\times 10^{-15}\\) मीटर है। सिद्ध कीजिए कि नाभिक का घनत्व द्रव्यमान संख्या A पर निर्भर नहीं करता है।",
+        "solution": "नाभिक का द्रव्यमान \\(\\approx mA\\), जहाँ \\(m\\) एक न्यूक्लिऑन का द्रव्यमान है। आयतन \\(= \\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi R_0^3A\\)।\nघनत्व \\(\\rho = \\frac{mA}{\\frac{4}{3}\\pi R_0^3A} = \\frac{3m}{4\\pi R_0^3}\\), जिसमें \\(A\\) निरस्त हो जाता है। अतः नाभिकीय घनत्व सभी नाभिकों के लिए समान है (लगभग \\(2.3 \\times 10^{17}\\) किग्रा/मी\\(^3\\))।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Mass of nucleus \\(\\approx mA\\), where \\(m\\) is the mass of a nucleon. Volume \\(= \\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi R_0^3A\\).\nDensity \\(\\rho = \\frac{mA}{\\frac{4}{3}\\pi R_0^3A} = \\frac{3m}{4\\pi R_0^3}\\), in which \\(A\\) cancels. So the nuclear density is the same for all nuclei (about \\(2.3 \\times 10^{17}\\,\\mathrm{kg/m^3}\\)).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3c",
+      "questionNumber": "3 (c)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Application of Junction Diode as a Rectifier",
+      "difficulty": "EASY",
+      "stem": "With the help of symbol diagram of AND gate, prepare its truth table.",
+      "hi": {
+        "stem": "AND गेट के सांकेतिक चित्र की सहायता से, इसकी सत्यता सारणी बनाइए।",
+        "solution": "प्रतीक: D आकार का गेट, सपाट ओर दो निवेश \\(A\\), \\(B\\) तथा वक्र ओर निर्गत \\(Y\\); \\(Y = A\\cdot B\\)।\nसत्य सारिणी: \\(00 \\to 0\\), \\(01 \\to 0\\), \\(10 \\to 0\\), \\(11 \\to 1\\) (निवेश \\(A\\), \\(B\\), फिर निर्गत \\(Y\\))। निर्गत केवल तभी 1 है जब दोनों निवेश 1 हों।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Digital electronics and logic gates. Filed on the closest subtopic.",
+      "solution": "Symbol: a D-shaped gate with two inputs \\(A\\), \\(B\\) on the flat side and output \\(Y\\) on the curved side; \\(Y = A\\cdot B\\).\nTruth table: \\(00 \\to 0\\), \\(01 \\to 0\\), \\(10 \\to 0\\), \\(11 \\to 1\\) (inputs \\(A\\), \\(B\\), then output \\(Y\\)). The output is 1 only when both inputs are 1.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3d",
+      "questionNumber": "3 (d)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Combination of Resistors",
+      "difficulty": "MODERATE",
+      "stem": "The length of a wire of 10 Ω resistance is three times the length on stretching it. Now the wire is cut into three equal parts and then they are joined in an electrical circuit as shown in the figure. Find out total resistance of the combination between A and B.",
+      "hi": {
+        "stem": "10 ओम प्रतिरोध के तार को खींचकर, इसकी लम्बाई तीन गुना की जाती है। अब इस तार को तीन बराबर हिस्सों में काटकर चित्रानुसार वैद्युत परिपथ में जोड़ा जाता है। A व B के बीच संयोजन का कुल प्रतिरोध ज्ञात कीजिए :",
+        "solution": "लम्बाई 3 गुनी खींचने पर (आयतन नियत) \\(R' = 3^2 \\times 10 = 90\\,\\Omega\\)। तीन बराबर भागों में से प्रत्येक \\(30\\,\\Omega\\)।\nदो भाग श्रेणी में \\(60\\,\\Omega\\), तीसरे के समान्तर: \\(R_{AB} = \\frac{60 \\times 30}{90} = 20\\,\\Omega\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 10,
+        "region": [
+          0.24,
+          0.8,
+          0.71,
+          0.925
+        ],
+        "note": "Two resistors in series along the top from A to B, joined at a dot; a third resistor on the bottom side, connected from A to B, in parallel with the pair."
+      },
+      "solution": "Stretching to 3 times the length (volume constant) makes \\(R' = 3^2 \\times 10 = 90\\,\\Omega\\). Each of the three equal parts is \\(30\\,\\Omega\\).\nTwo parts in series give \\(60\\,\\Omega\\), in parallel with the third: \\(R_{AB} = \\frac{60 \\times 30}{60 + 30} = 20\\,\\Omega\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4a",
+      "questionNumber": "4 (a)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "MODERATE",
+      "stem": "Prove that the period of revolution (T) of electrons in stable orbits of the atom is directly proportional to the cube of the principal quantum number (n), on the basis of Bohr's atom model.",
+      "hi": {
+        "stem": "बोहर परमाणु मॉडल के आधार पर, सिद्ध कीजिए कि परमाणु की स्थायी कक्षाओं में इलेक्ट्रॉनों का परिक्रमण काल (T) मुख्य क्वान्टम संख्या (n) के घन के अनुक्रमानुपाती होता है।",
+        "solution": "\\(n\\)-वीं कक्षा में इलेक्ट्रॉन के लिए: \\(\\frac{mv^2}{r} = \\frac{kZe^2}{r^2}\\) (\\(k = \\frac{1}{4\\pi\\varepsilon_0}\\)) तथा \\(mvr = \\frac{nh}{2\\pi}\\)।\nभाग देने पर \\(v = \\frac{2\\pi kZe^2}{nh}\\), तथा फिर \\(r = \\frac{nh}{2\\pi mv} = \\frac{n^2h^2}{4\\pi^2mkZe^2}\\)।\nआवर्तकाल \\(T = \\frac{2\\pi r}{v} = \\frac{n^3h^3}{4\\pi^2mk^2Z^2e^4}\\)।\nशेष सभी राशियाँ नियत हैं, अतः \\(T \\propto n^3\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "For an electron in the \\(n\\)-th orbit: \\(\\frac{mv^2}{r} = \\frac{kZe^2}{r^2}\\) (with \\(k = \\frac{1}{4\\pi\\varepsilon_0}\\)) and \\(mvr = \\frac{nh}{2\\pi}\\).\nDividing, \\(v = \\frac{2\\pi kZe^2}{nh}\\), and then \\(r = \\frac{nh}{2\\pi mv} = \\frac{n^2h^2}{4\\pi^2mkZe^2}\\).\nPeriod \\(T = \\frac{2\\pi r}{v} = 2\\pi \\cdot \\frac{n^2h^2}{4\\pi^2mkZe^2} \\cdot \\frac{nh}{2\\pi kZe^2} = \\frac{n^3h^3}{4\\pi^2mk^2Z^2e^4}\\).\nAll other quantities are constant, so \\(T \\propto n^3\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4b",
+      "questionNumber": "4 (b)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Diffraction",
+      "difficulty": "MODERATE",
+      "stem": "The first minima for the wavelength \\(\\lambda_1 = 660\\) nm coincides with the first maxima of some other wavelength \\(\\lambda_2\\), in the single-slit diffraction experiment of light. Find out the value of wavelength \\(\\lambda_2\\).",
+      "hi": {
+        "stem": "प्रकाश के विवर्तन के एकल-रेखाछिद्र के प्रयोग में तरंगदैर्ध्य \\(\\lambda_1 = 660\\) नैनोमीटर के लिए प्रथम निम्निष्ठ किसी दूसरी तरंगदैर्ध्य \\(\\lambda_2\\) के प्रथम उच्चिष्ठ से संपाती होता है। तरंगदैर्ध्य \\(\\lambda_2\\) का मान ज्ञात कीजिए।",
+        "solution": "प्रथम निम्निष्ठ: \\(a\\sin\\theta = \\lambda_1\\)। प्रथम (द्वितीयक) उच्चिष्ठ: \\(a\\sin\\theta = \\frac{3}{2}\\lambda_2\\)।\nदोनों सम्पाती हैं, अतः \\(\\lambda_1 = \\frac{3}{2}\\lambda_2\\), जिससे \\(\\lambda_2 = \\frac{2}{3} \\times 660 = 440\\) nm।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "First minimum: \\(a\\sin\\theta = \\lambda_1\\). First (secondary) maximum: \\(a\\sin\\theta = \\frac{3}{2}\\lambda_2\\).\nThey coincide, so \\(\\lambda_1 = \\frac{3}{2}\\lambda_2\\), giving \\(\\lambda_2 = \\frac{2}{3} \\times 660 = 440\\,\\mathrm{nm}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4c",
+      "questionNumber": "4 (c)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "stem": "Work function of silver is 4.7 eV. When ultraviolet light of wavelength 100 nm is incident on it, the stopping potential obtained is 7.7 Volt. Find out the value of the stopping potential for the wavelength of light of 200 nm.",
+      "hi": {
+        "stem": "चाँदी का कार्य फलन 4.7 इलेक्ट्रॉन वोल्ट है। जब 100 नैनोमीटर तरंगदैर्ध्य का पराबैंगनी प्रकाश इस पर डाला जाता है, तब निरोधी विभव 7.7 वोल्ट प्राप्त होता है। 200 नैनोमीटर तरंगदैर्ध्य के प्रकाश के लिए निरोधी विभव का मान ज्ञात कीजिए।",
+        "solution": "फोटॉन ऊर्जा \\(E(\\mathrm{eV}) = \\frac{1240}{\\lambda(\\mathrm{nm})}\\)। 100 nm के लिए \\(E = 12.4\\) eV तथा \\(V_0 = 12.4 - 4.7 = 7.7\\) वोल्ट, जैसा दिया है।\n200 nm के लिए \\(E = \\frac{1240}{200} = 6.2\\) eV, अतः \\(eV_0' = 6.2 - 4.7 = 1.5\\) eV।\nनिरोधी विभव \\(V_0' = 1.5\\) वोल्ट।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Photon energy \\(E(\\mathrm{eV}) = \\frac{1240}{\\lambda(\\mathrm{nm})}\\). For 100 nm, \\(E = 12.4\\,\\mathrm{eV}\\) and \\(V_0 = 12.4 - 4.7 = 7.7\\,\\mathrm{V}\\), as given.\nFor 200 nm, \\(E = \\frac{1240}{200} = 6.2\\,\\mathrm{eV}\\), so \\(eV_0' = 6.2 - 4.7 = 1.5\\,\\mathrm{eV}\\).\nStopping potential \\(V_0' = 1.5\\,\\mathrm{V}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4d",
+      "questionNumber": "4 (d)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+      "difficulty": "EASY",
+      "stem": "Obtain the formula for the magnetic field at the centre of a current carrying circular coil with the help of Biot-Savart law.",
+      "hi": {
+        "stem": "बायो-सावर्ट नियम की सहायता से वृत्ताकार धारावाही कुण्डली के केन्द्र पर चुम्बकीय क्षेत्र का सूत्र प्राप्त कीजिए।",
+        "solution": "बायो-सावर्ट नियम से \\(I\\) धारावाही \\(R\\) त्रिज्या के लूप का अवयव \\(dl\\) केन्द्र पर \\(dB = \\frac{\\mu_0}{4\\pi}\\cdot\\frac{I\\,dl\\sin 90^\\circ}{R^2}\\) देता है, क्योंकि प्रत्येक अवयव \\(R\\) दूरी पर तथा त्रिज्या के लम्बवत् है।\nये सभी क्षेत्र अक्ष के अनुदिश एक ही दिशा में हैं, अतः जुड़ते हैं:\n\\(B = \\frac{\\mu_0 I}{4\\pi R^2} \\times 2\\pi R = \\frac{\\mu_0 I}{2R}\\)।\n\\(N\\) फेरों की कुण्डली के लिए \\(B = \\frac{\\mu_0 NI}{2R}\\), दिशा अक्ष के अनुदिश दाहिने हाथ के नियम से।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "By the Biot-Savart law, an element \\(dl\\) of a loop of radius \\(R\\) carrying current \\(I\\) gives at the centre \\(dB = \\frac{\\mu_0}{4\\pi}\\cdot\\frac{I\\,dl\\sin 90^\\circ}{R^2}\\), since every element is at distance \\(R\\) and perpendicular to the radius.\nAll these fields point the same way, along the axis, so they add:\n\\(B = \\frac{\\mu_0 I}{4\\pi R^2}\\oint dl = \\frac{\\mu_0 I}{4\\pi R^2} \\times 2\\pi R = \\frac{\\mu_0 I}{2R}\\).\nFor a coil of \\(N\\) turns, \\(B = \\frac{\\mu_0 NI}{2R}\\), directed along the axis by the right-hand rule.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4e",
+      "questionNumber": "4 (e)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "MODERATE",
+      "stem": "Diameters of two spheres of metal are 6 cm and 4 cm. They are charged to the same potential. Find out the ratio of the surface densities of charge on the sphere.",
+      "hi": {
+        "stem": "धातु के दो गोलों के व्यास 6 सेमी तथा 4 सेमी हैं। इन्हें समान विभव तक आवेशित किया गया है। गोलों के आवेश के पृष्ठ घनत्वों का अनुपात ज्ञात कीजिए।",
+        "solution": "\\(R\\) त्रिज्या के गोले के लिए: \\(V = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{Q}{R}\\) तथा \\(\\sigma = \\frac{Q}{4\\pi R^2}\\), अतः \\(V = \\frac{\\sigma R}{\\varepsilon_0}\\)।\nसमान विभव पर \\(\\sigma \\propto \\frac{1}{R}\\)। त्रिज्याएँ 3 सेमी तथा 2 सेमी हैं, अतः \\(\\frac{\\sigma_1}{\\sigma_2} = \\frac{2}{3}\\), अर्थात् \\(2 : 3\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "For a sphere of radius \\(R\\): \\(V = \\frac{1}{4\\pi\\varepsilon_0}\\cdot\\frac{Q}{R}\\) and \\(\\sigma = \\frac{Q}{4\\pi R^2}\\), so \\(V = \\frac{\\sigma R}{\\varepsilon_0}\\).\nSame potential gives \\(\\sigma \\propto \\frac{1}{R}\\). The radii are 3 cm and 2 cm, so \\(\\frac{\\sigma_1}{\\sigma_2} = \\frac{2}{3}\\), i.e. \\(2 : 3\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5a",
+      "questionNumber": "5 (a)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "MODERATE",
+      "stem": "Find out the formula for the capacitance of the parallel plate capacitor shown in the figure. Area of the plates is A and thicknesses of the dielectric slabs between the plates are \\(d_1\\) and \\(d_2\\) and their dielectric constants are \\(K_1\\) and \\(K_2\\) respectively :",
+      "hi": {
+        "stem": "चित्र में दिखाए गए समान्तर प्लेट संधारित्र की धारिता का सूत्र ज्ञात कीजिए। प्लेटों का क्षेत्रफल A तथा प्लेटों के बीच परावैद्युत पट्टिकाओं की मोटाई क्रमशः \\(d_1\\) व \\(d_2\\) हैं तथा उनके परावैद्युतांक क्रमशः \\(K_1\\) तथा \\(K_2\\) हैं।",
+        "solution": "प्लेटों पर आवेश घनत्व \\(\\sigma\\) है। पट्टिकाओं में क्षेत्र \\(E_1 = \\frac{\\sigma}{K_1\\varepsilon_0}\\) तथा \\(E_2 = \\frac{\\sigma}{K_2\\varepsilon_0}\\)।\n\\(V = E_1d_1 + E_2d_2 = \\frac{\\sigma}{\\varepsilon_0}\\left(\\frac{d_1}{K_1} + \\frac{d_2}{K_2}\\right)\\)।\n\\(C = \\frac{Q}{V} = \\frac{\\varepsilon_0A}{\\frac{d_1}{K_1} + \\frac{d_2}{K_2}}\\)।\nयह \\(\\frac{K_1\\varepsilon_0A}{d_1}\\) तथा \\(\\frac{K_2\\varepsilon_0A}{d_2}\\) के दो संधारित्रों के श्रेणीक्रम के समान है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 11,
+        "region": [
+          0.22,
+          0.77,
+          0.57,
+          0.895
+        ],
+        "note": "A parallel plate capacitor, + plate on top and - plate below, filled by two stacked dielectric slabs: K1 of thickness d1 on top, K2 of thickness d2 below."
+      },
+      "solution": "Let the plates carry charge density \\(\\sigma\\). In the slabs the fields are \\(E_1 = \\frac{\\sigma}{K_1\\varepsilon_0}\\) and \\(E_2 = \\frac{\\sigma}{K_2\\varepsilon_0}\\).\n\\(V = E_1d_1 + E_2d_2 = \\frac{\\sigma}{\\varepsilon_0}\\left(\\frac{d_1}{K_1} + \\frac{d_2}{K_2}\\right)\\).\n\\(C = \\frac{Q}{V} = \\frac{\\sigma A}{V} = \\frac{\\varepsilon_0A}{\\frac{d_1}{K_1} + \\frac{d_2}{K_2}}\\).\nThis is the same as two capacitors \\(\\frac{K_1\\varepsilon_0A}{d_1}\\) and \\(\\frac{K_2\\varepsilon_0A}{d_2}\\) in series.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5b",
+      "questionNumber": "5 (b)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Motional Electromotive Force",
+      "difficulty": "MODERATE",
+      "stem": "A metallic rod PQ whose length is 1 m, is moving with a uniform speed of 2 m s⁻¹ in a uniform magnetic field of 4 T. A capacitor of 10 μF capacitance is connected as shown in the figure. Magnetic field is directed downwards, perpendicular to the plane of the paper. Find out :\n(i) Induced e.m.f. across the rod PQ.\n(ii) Charge on the capacitor.\n(iii) Which plate of the capacitor has positive charge ?",
+      "hi": {
+        "stem": "एक धातु की छड़ PQ जिसकी लम्बाई 1 मीटर है, 4 टेस्ला के एकसमान चुम्बकीय क्षेत्र में 2 मीटर/सेकण्ड की एकसमान चाल से गतिमान है। एक 10 माइक्रोफैरेड धारिता के संधारित्र को चित्रानुसार जोड़ा गया है। चुम्बकीय क्षेत्र कागज़ के तल के लम्बवत् नीचे की ओर दिष्ट है। ज्ञात कीजिए :\n(i) छड़ PQ के सिरों के बीच प्रेरित विद्युत्-वाहक बल\n(ii) संधारित्रों पर आवेश\n(iii) संधारित्र की कौन-सी प्लेट पर धन आवेश है ?",
+        "solution": "(i) \\(e = Bvl = 4 \\times 2 \\times 1 = 8\\) वोल्ट।\n(ii) \\(Q = Ce = 10 \\times 10^{-6} \\times 8 = 80\\) μC।\n(iii) छड़ में धन आवेशों पर बल \\(q(\\vec{v} \\times \\vec{B})\\), \\(\\vec{v}\\) दाईं ओर तथा \\(\\vec{B}\\) कागज के तल के भीतर, \\(P\\) की ओर है। अतः \\(P\\) धन सिरा है, और ऊपरी पटरी द्वारा \\(P\\) से जुड़ी प्लेट \\(A\\) पर धन आवेश है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 12,
+        "region": [
+          0.21,
+          0.268,
+          0.46,
+          0.378
+        ],
+        "note": "Two parallel rails joined on the left through a capacitor (plate A on top, plate B below); the rod PQ slides on the rails, P on the top rail and Q on the bottom, moving right with velocity v; crosses mark the field into the page."
+      },
+      "solution": "(i) \\(e = Bvl = 4 \\times 2 \\times 1 = 8\\,\\mathrm{V}\\).\n(ii) \\(Q = Ce = 10 \\times 10^{-6} \\times 8 = 8 \\times 10^{-5}\\,\\mathrm{C} = 80\\,\\mathrm{\\mu C}\\).\n(iii) The force on positive charges in the rod, \\(q(\\vec{v} \\times \\vec{B})\\), with \\(\\vec{v}\\) to the right and \\(\\vec{B}\\) into the page, is towards \\(P\\). So \\(P\\) is the positive end, and plate \\(A\\), joined to \\(P\\) through the upper rail, has positive charge.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5c",
+      "questionNumber": "5 (c)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "MODERATE",
+      "stem": "Derive the formula for the determination of internal resistance of a cell with the help of a potentiometer.",
+      "hi": {
+        "stem": "विभवमापी की सहायता से किसी सेल के आन्तरिक प्रतिरोध ज्ञात करने का सूत्र व्युत्पन्न कीजिए।",
+        "solution": "परिपथ: चालक बैटरी विभवमापी तार \\(AB\\) में स्थायी धारा भेजती है। सेल \\(E\\) (धन सिरा \\(A\\) से), धारामापी तथा जॉकी द्वितीयक परिपथ बनाते हैं; सेल के समान्तर कुंजी \\(K\\) के साथ प्रतिरोध बॉक्स \\(R\\) जुड़ा है।\n\\(K\\) खुली होने पर सन्तुलन लम्बाई \\(l_1\\) विद्युत वाहक बल देती है: \\(E = kl_1\\)।\n\\(K\\) बन्द करने पर \\(R\\) में धारा बहती है और सन्तुलन लम्बाई \\(l_2\\) सिरों का विभवान्तर देती है: \\(V = kl_2\\)।\n\\(\\frac{E}{V} = \\frac{l_1}{l_2}\\)। साथ ही \\(E = I(R + r)\\) तथा \\(V = IR\\), अतः \\(\\frac{E}{V} = \\frac{R + r}{R}\\)।\n\\(\\frac{R + r}{R} = \\frac{l_1}{l_2}\\), जिससे \\(r = R\\left(\\frac{l_1 - l_2}{l_2}\\right)\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Potentiometer (left out of the current NCERT book). Filed on the closest subtopic.",
+      "solution": "Circuit: a driver battery sends a steady current through the potentiometer wire \\(AB\\). The cell \\(E\\) (positive to \\(A\\)) with a galvanometer and jockey forms the secondary circuit; a resistance box \\(R\\) with a key \\(K\\) is connected across the cell.\nWith \\(K\\) open, the balance length \\(l_1\\) gives the emf: \\(E = kl_1\\).\nWith \\(K\\) closed, current flows through \\(R\\) and the balance length \\(l_2\\) gives the terminal voltage: \\(V = kl_2\\).\n\\(\\frac{E}{V} = \\frac{l_1}{l_2}\\). Also \\(E = I(R + r)\\) and \\(V = IR\\), so \\(\\frac{E}{V} = \\frac{R + r}{R}\\).\n\\(\\frac{R + r}{R} = \\frac{l_1}{l_2}\\), giving \\(r = R\\left(\\frac{l_1 - l_2}{l_2}\\right)\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5d",
+      "questionNumber": "5 (d)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "HARD",
+      "stem": "The radius of curvature of a plastic hemisphere is 8 cm and refractive index is 1.6. A point source O is placed on the principal axis inside the hemisphere. Find the position of image of O, when it is :\n(i) viewed through the plane surface.\n(ii) viewed through the spherical surface.",
+      "hi": {
+        "stem": "एक प्लास्टिक के अर्धगोले की वक्रता त्रिज्या 8 सेमी तथा अपवर्तनांक 1.6 है। मुख्य अक्ष पर अर्धगोले के भीतर एक बिन्दु स्रोत O स्थित है। O के प्रतिबिम्ब की स्थिति ज्ञात कीजिए, जब उसे :\n(i) समतल पृष्ठ की तरफ से देखा जाता है।\n(ii) गोलीय पृष्ठ की तरफ से देखा जाता है।",
+        "solution": "\\(O\\) समतल पृष्ठ से 4 सेमी तथा वक्र पृष्ठ (त्रिज्या 8 सेमी) से 4 सेमी दूर है।\n(i) समतल पृष्ठ से देखने पर: आभासी गहराई \\(= \\frac{\\text{वास्तविक गहराई}}{\\mu} = \\frac{4}{1.6} = 2.5\\) सेमी। प्रतिबिम्ब समतल पृष्ठ से 2.5 सेमी भीतर है।\n(ii) वक्र पृष्ठ से देखने पर: प्लास्टिक (\\(\\mu_1 = 1.6\\)) से वायु (\\(\\mu_2 = 1\\)) में अपवर्तन। वक्र पृष्ठ के ध्रुव से नापने पर \\(u = -4\\) सेमी, तथा वक्रता केन्द्र \\(O\\) की ओर ही है, \\(R = -8\\) सेमी।\n\\(\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R}\\): \\(\\frac{1}{v} + \\frac{1.6}{4} = \\frac{-0.6}{-8}\\), अतः \\(\\frac{1}{v} = -0.325\\), \\(v \\approx -3.1\\) सेमी।\nप्रतिबिम्ब आभासी है, वक्र पृष्ठ से लगभग 3.1 सेमी अर्धगोले के भीतर।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 12,
+        "region": [
+          0.22,
+          0.59,
+          0.575,
+          0.84
+        ],
+        "note": "A plastic hemisphere, plane face on the left and curved face on the right, 8 cm deep along the principal axis; the point source O sits on the axis 4 cm from the plane face and 4 cm from the curved face."
+      },
+      "solution": "\\(O\\) is 4 cm from the plane face and 4 cm from the curved surface (radius 8 cm).\n(i) Through the plane surface: apparent depth \\(= \\frac{\\text{real depth}}{\\mu} = \\frac{4}{1.6} = 2.5\\,\\mathrm{cm}\\). The image is 2.5 cm inside, behind the plane face.\n(ii) Through the curved surface: refraction from plastic (\\(\\mu_1 = 1.6\\)) to air (\\(\\mu_2 = 1\\)). Measuring from the pole of the curved surface, \\(u = -4\\,\\mathrm{cm}\\), and the centre of curvature is on the same side as \\(O\\), \\(R = -8\\,\\mathrm{cm}\\).\n\\(\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R}\\): \\(\\frac{1}{v} + \\frac{1.6}{4} = \\frac{-0.6}{-8}\\), so \\(\\frac{1}{v} = 0.075 - 0.4 = -0.325\\), \\(v \\approx -3.1\\,\\mathrm{cm}\\).\nThe image is virtual, about 3.1 cm inside the hemisphere from the curved surface.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5dOR",
+      "questionNumber": "5 (d) (OR)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q5d",
+      "stem": "The focal lengths of objective and eyepiece lenses of a telescope are 15 cm and 1.5 cm respectively. It is focused on an object 3 m distance from the objective. If final image is formed at the least distance of the distinct vision (25 cm), then find the distance between the objective and eyepiece.",
+      "hi": {
+        "stem": "एक दूरदर्शी के अभिदृश्यक व नेत्रिका लेंसों की फोकस दूरियाँ क्रमशः 15 सेमी व 1.5 सेमी हैं। इसे अभिदृश्यक से 3 मीटर दूर स्थित एक वस्तु के लिए फोकसित किया जाता है। यदि वस्तु का अन्तिम प्रतिबिम्ब स्पष्ट दृष्टि की न्यूनतम दूरी (25 सेमी) पर बने, तब अभिदृश्यक व नेत्रिका के बीच की दूरी ज्ञात कीजिए।",
+        "solution": "अभिदृश्यक: \\(u = -300\\) सेमी, \\(f_o = 15\\) सेमी। \\(\\frac{1}{v_o} = \\frac{1}{15} - \\frac{1}{300} = \\frac{19}{300}\\), अतः \\(v_o \\approx 15.8\\) सेमी।\nनेत्रिका: अन्तिम प्रतिबिम्ब \\(v_e = -25\\) सेमी, \\(f_e = 1.5\\) सेमी। \\(\\frac{1}{u_e} = -\\frac{1}{25} - \\frac{1}{1.5} = -\\frac{53}{75}\\), अतः \\(u_e \\approx -1.42\\) सेमी।\nअभिदृश्यक तथा नेत्रिका के बीच दूरी \\(= v_o + |u_e| \\approx 15.8 + 1.4 = 17.2\\) सेमी।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Objective: \\(u = -300\\,\\mathrm{cm}\\), \\(f_o = 15\\,\\mathrm{cm}\\). \\(\\frac{1}{v_o} = \\frac{1}{15} - \\frac{1}{300} = \\frac{19}{300}\\), so \\(v_o \\approx 15.8\\,\\mathrm{cm}\\).\nEyepiece: final image at \\(v_e = -25\\,\\mathrm{cm}\\), \\(f_e = 1.5\\,\\mathrm{cm}\\). \\(\\frac{1}{u_e} = \\frac{1}{v_e} - \\frac{1}{f_e} = -\\frac{1}{25} - \\frac{1}{1.5} = -\\frac{53}{75}\\), so \\(u_e \\approx -1.42\\,\\mathrm{cm}\\).\nDistance between objective and eyepiece \\(= v_o + |u_e| \\approx 15.8 + 1.4 = 17.2\\,\\mathrm{cm}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5e",
+      "questionNumber": "5 (e)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "What is the principle of a transformer ? Explain the working process of step-up transformer by drawing a circuit diagram. Enunciate any two reasons of energy losses in transformer.",
+      "hi": {
+        "stem": "ट्रांसफॉर्मर का सिद्धांत क्या है ? उच्चायी ट्रांसफॉर्मर का परिपथ चित्र बनाकर उसकी कार्य विधि समझाइए। ट्रांसफॉर्मर में ऊर्जा क्षय के किन्हीं दो कारणों को स्पष्ट कीजिए।",
+        "solution": "**सिद्धान्त:** अन्योन्य प्रेरण। प्राथमिक कुण्डली में प्रत्यावर्ती धारा क्रोड में परिवर्ती चुम्बकीय फ्लक्स उत्पन्न करती है, जो द्वितीयक कुण्डली से सम्बद्ध होकर उसमें प्रत्यावर्ती विद्युत वाहक बल प्रेरित करता है।\n**उच्चायी ट्रांसफॉर्मर:** प्राथमिक (कम फेरे) तथा द्वितीयक (अधिक फेरे) कुण्डलियाँ पटलित नर्म लोहे की क्रोड पर लिपटी होती हैं; AC निवेश प्राथमिक में तथा लोड द्वितीयक के सिरों पर जुड़ता है। प्रत्येक फेरे से समान फ्लक्स सम्बद्ध है, अतः \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p}\\)। \\(N_s > N_p\\) होने पर निर्गत वोल्टता निवेश से अधिक, तथा धारा उसी अनुपात में कम होती है (\\(V_pI_p \\approx V_sI_s\\))।\n**ऊर्जा हानियाँ (कोई दो):** (i) ताम्र हानि, कुण्डलियों में \\(I^2R\\) ऊष्मा; (ii) क्रोड में भँवर धारा हानि, पटलित क्रोड से कम; (iii) क्रोड में शैथिल्य हानि, नर्म लोहे से कम; (iv) फ्लक्स क्षरण।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**Principle:** mutual induction. An alternating current in the primary coil produces a changing magnetic flux in the core, which links the secondary coil and induces an alternating emf in it.\n**Step-up transformer:** the primary (few turns) and secondary (many turns) are wound on a laminated soft-iron core; the AC input goes to the primary and the load is joined across the secondary. The same flux links every turn, so \\(\\frac{V_s}{V_p} = \\frac{N_s}{N_p}\\). With \\(N_s > N_p\\) the output voltage is larger than the input, and the current is smaller in the same ratio (\\(V_pI_p \\approx V_sI_s\\)).\n**Energy losses (any two):** (i) copper loss, \\(I^2R\\) heating of the windings; (ii) eddy current loss in the core, reduced by laminating it; (iii) hysteresis loss in the core, reduced by using soft iron; (iv) flux leakage.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "MODERATE",
+      "stem": "Find the currents through the resistors \\(R_1\\), \\(R_2\\) and \\(R_3\\) with the help of the given circuit. Internal resistances of the cells are negligible.",
+      "hi": {
+        "stem": "दिए गए परिपथ की सहायता से प्रतिरोधों \\(R_1\\), \\(R_2\\) तथा \\(R_3\\) में प्रवाहित धाराएँ ज्ञात कीजिए। सेलों के आन्तरिक प्रतिरोध नगण्य हैं।",
+        "solution": "दोनों सेलों में लम्बी प्लेट (धन) बाईं सन्धि की ओर है। दाईं सन्धि का विभव 0 तथा बाईं का \\(x\\) मानें। बाएँ से दाएँ धाराएँ:\nऊपरी शाखा (\\(R_3\\) तथा 10 वोल्ट सेल): \\(I_3 = \\frac{x - 10}{10}\\)।\nमध्य शाखा: \\(I_2 = \\frac{x}{20}\\)।\nनिचली शाखा (30 वोल्ट सेल तथा \\(R_1\\)): \\(I_1 = \\frac{x - 30}{10}\\)।\nबाईं सन्धि पर सन्धि नियम: \\(\\frac{x - 10}{10} + \\frac{x}{20} + \\frac{x - 30}{10} = 0\\), अतः \\(5x = 80\\), \\(x = 16\\) वोल्ट।\n\\(R_1\\) में धारा: \\(1.4\\) ऐम्पियर (30 वोल्ट सेल इसे \\(R_1\\) में दाएँ से बाएँ, बाईं सन्धि की ओर भेजता है)।\n\\(R_2\\) में धारा: \\(0.8\\) ऐम्पियर, बाएँ से दाएँ।\n\\(R_3\\) में धारा: \\(0.6\\) ऐम्पियर, बाएँ से दाएँ (10 वोल्ट सेल में उसके धन सिरे से प्रवेश)।\nजाँच: \\(1.4 = 0.8 + 0.6\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 13,
+        "region": [
+          0.17,
+          0.378,
+          0.52,
+          0.571
+        ],
+        "note": "Three branches between a left and a right vertical wire: top, R3 = 10 ohm in series with a 10 V cell; middle, R2 = 20 ohm; bottom, a 30 V cell in series with R1 = 10 ohm."
+      },
+      "solution": "In both cells the longer plate (positive) faces the left junction. Let the right junction be at potential 0 and the left junction at \\(x\\). Currents from left to right:\nTop branch (\\(R_3\\) and the 10 V cell): \\(I_3 = \\frac{x - 10}{10}\\).\nMiddle branch: \\(I_2 = \\frac{x}{20}\\).\nBottom branch (30 V cell and \\(R_1\\)): \\(I_1 = \\frac{x - 30}{10}\\).\nJunction law at the left junction: \\(\\frac{x - 10}{10} + \\frac{x}{20} + \\frac{x - 30}{10} = 0\\), so \\(5x = 80\\), \\(x = 16\\,\\mathrm{V}\\).\nCurrent in \\(R_1\\): \\(1.4\\,\\mathrm{A}\\) (the 30 V cell drives it from right to left through \\(R_1\\), out into the left junction).\nCurrent in \\(R_2\\): \\(0.8\\,\\mathrm{A}\\), from left to right.\nCurrent in \\(R_3\\): \\(0.6\\,\\mathrm{A}\\), from left to right (into the 10 V cell at its positive terminal).\nCheck: \\(1.4 = 0.8 + 0.6\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6OR",
+      "questionNumber": "6 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q6",
+      "stem": "The circuit diagram of a balanced meter bridge is shown in the figure. The balanced point is obtained at 40 cm from the end A. When a 10 Ω resistor is joined in series with \\(R_1\\), the balanced point is obtained at 40 cm from the end B. Find the values of \\(R_1\\) and \\(R_2\\).",
+      "hi": {
+        "stem": "चित्र में संतुलित मीटर ब्रिज का परिपथ चित्र दर्शाया गया है। संतुलन बिन्दु सिरे A से 40 सेमी की दूरी पर प्राप्त होता है। जब 10 ओम का प्रतिरोध \\(R_1\\) प्रतिरोध के श्रेणीक्रम में जोड़ते हैं, तब संतुलन बिन्दु सिरे B से 40 सेमी पर प्राप्त होता है। \\(R_1\\) तथा \\(R_2\\) के मान ज्ञात कीजिए।",
+        "solution": "\\(A\\) से 40 सेमी पर सन्तुलन: \\(\\frac{R_1}{R_2} = \\frac{40}{60} = \\frac{2}{3}\\)।\n\\(R_1\\) के श्रेणी में \\(10\\,\\Omega\\) जोड़ने पर \\(B\\) से 40 सेमी, अर्थात् \\(A\\) से 60 सेमी पर सन्तुलन: \\(\\frac{R_1 + 10}{R_2} = \\frac{60}{40} = \\frac{3}{2}\\)।\nघटाने पर \\(\\frac{10}{R_2} = \\frac{3}{2} - \\frac{2}{3} = \\frac{5}{6}\\), अतः \\(R_2 = 12\\,\\Omega\\) तथा \\(R_1 = \\frac{2}{3} \\times 12 = 8\\,\\Omega\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 13,
+        "region": [
+          0.16,
+          0.718,
+          0.82,
+          0.908
+        ],
+        "note": "A meter bridge: R1 in the left gap and R2 in the right gap, the galvanometer G from the middle strip to the jockey on the wire AB, balance 40 cm from A, and a cell with a key across A and B."
+      },
+      "solution": "Balance at 40 cm from \\(A\\): \\(\\frac{R_1}{R_2} = \\frac{40}{60} = \\frac{2}{3}\\).\nWith \\(10\\,\\Omega\\) in series with \\(R_1\\), balance at 40 cm from \\(B\\), i.e. 60 cm from \\(A\\): \\(\\frac{R_1 + 10}{R_2} = \\frac{60}{40} = \\frac{3}{2}\\).\nSubtracting, \\(\\frac{10}{R_2} = \\frac{3}{2} - \\frac{2}{3} = \\frac{5}{6}\\), so \\(R_2 = 12\\,\\Omega\\) and \\(R_1 = \\frac{2}{3} \\times 12 = 8\\,\\Omega\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "MODERATE",
+      "stem": "Explain the working of oscillating process of a transistor, with the help of circuit diagram.",
+      "hi": {
+        "stem": "परिपथ चित्र की सहायता से, ट्रांजिस्टर की दोलायमान प्रक्रिया की कार्यप्रणाली समझाइए।",
+        "solution": "दोलित्र बिना किसी निवेश संकेत के DC स्रोत से निश्चित आवृत्ति की AC उत्पन्न करता है; यह धनात्मक पुनर्निवेश वाला प्रवर्धक है।\n**परिपथ (समस्वरित संग्राहक / हार्टले प्रकार):** CE विन्यास में n-p-n ट्रांजिस्टर; संग्राहक परिपथ में \\(V_{CC}\\) के साथ LC टैंक परिपथ (कुण्डली \\(L\\) तथा संधारित्र \\(C\\)); आधार परिपथ में पुनर्निवेश कुण्डली \\(L'\\), जो \\(L\\) से प्रेरणिक रूप से युग्मित है; \\(V_{BB}\\) उत्सर्जक-आधार संधि को अग्र अभिनत करता है।\n**कार्यविधि:** कुंजी दबाने पर संग्राहक धारा बढ़ने लगती है और \\(C\\) को आवेशित करती है। \\(L\\) में परिवर्ती धारा \\(L'\\) में विद्युत वाहक बल प्रेरित करती है, जो इस प्रकार जुड़ी है कि अग्र अभिनति बढ़ाए (धनात्मक पुनर्निवेश); संग्राहक धारा संतृप्त होने तक बढ़ती है। तब प्रेरित विद्युत वाहक बल शून्य हो जाता है, अग्र अभिनति घटती है तथा संग्राहक धारा घटती है; अब पुनर्निवेश अभिनति को और घटाता है, जब तक धारा अन्तक (कट-ऑफ) न हो जाए। फिर संधारित्र \\(L\\) से निरावेशित होता है और चक्र दोहराया जाता है।\nप्रत्येक चक्र में हुई ऊर्जा हानि सही कला में पुनर्निवेश द्वारा \\(V_{CC}\\) से पूरी होती है, अतः आवृत्ति \\(f = \\frac{1}{2\\pi\\sqrt{LC}}\\) पर अनवमन्दित दोलन बने रहते हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Transistor as an oscillator, left out of the current NCERT book. Filed on the closest subtopic.",
+      "solution": "An oscillator produces AC of a fixed frequency from a DC supply, with no input signal; it is an amplifier with positive feedback.\n**Circuit (tuned collector / Hartley type):** an n-p-n transistor in CE mode; an LC tank circuit (coil \\(L\\) and capacitor \\(C\\)) in the collector circuit with \\(V_{CC}\\); a feedback coil \\(L'\\) in the base circuit, inductively coupled to \\(L\\); \\(V_{BB}\\) forward biases the emitter-base junction.\n**Working:** when the key is closed the collector current starts to rise and charges \\(C\\). The changing current in \\(L\\) induces an emf in \\(L'\\), connected so that it increases the forward bias (positive feedback); the collector current rises further until it saturates. Then the induced emf falls to zero, the forward bias decreases, and the collector current falls; the feedback now reduces the bias more, until the current is cut off. The capacitor then discharges through \\(L\\) and the cycle repeats.\nThe energy lost in each cycle is made up from \\(V_{CC}\\) through feedback in the right phase, so undamped oscillations are maintained at the frequency \\(f = \\frac{1}{2\\pi\\sqrt{LC}}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7OR",
+      "questionNumber": "7 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Application of Junction Diode as a Rectifier",
+      "difficulty": "EASY",
+      "alternativeTo": "Q7",
+      "stem": "Explain the full-wave rectification process of p-n junction diode, with the help of a circuit diagram.",
+      "hi": {
+        "stem": "परिपथ चित्र की सहायता से, p-n संधि डायोड की पूर्ण-तरंग दिष्टकरण प्रक्रिया समझाइए।",
+        "solution": "**परिपथ:** AC निवेश केन्द्र-निष्कासित (सेण्टर-टैप) ट्रांसफॉर्मर की प्राथमिक में दिया जाता है। द्वितीयक के दोनों सिरे डायोडों \\(D_1\\) तथा \\(D_2\\) के p-भागों से जुड़े हैं; उनके n-भाग परस्पर जुड़कर लोड प्रतिरोध \\(R_L\\) द्वारा केन्द्र-निष्कासन से जुड़े हैं। निर्गत \\(R_L\\) पर लिया जाता है।\n**कार्यविधि:** धन अर्धचक्र में द्वितीयक का सिरा \\(A\\) केन्द्र-निष्कासन के सापेक्ष धनात्मक तथा \\(B\\) ऋणात्मक होता है: \\(D_1\\) अग्र अभिनत होकर चालन करता है, \\(D_2\\) पश्च अभिनत है। \\(R_L\\) में धारा एक दिशा में बहती है।\nऋण अर्धचक्र में \\(B\\) धनात्मक होता है: \\(D_2\\) चालन करता है तथा \\(D_1\\) नहीं। \\(R_L\\) में धारा फिर उसी दिशा में बहती है।\nइस प्रकार निवेश के दोनों अर्धचक्र \\(R_L\\) पर एकदिशीय (स्पन्दित DC) निर्गत के रूप में मिलते हैं; निर्गत की आवृत्ति निवेश की दोगुनी होती है। \\(R_L\\) के समान्तर संधारित्र फिल्टर इसे समतल करता है।\n**तरंग रूप:** निवेश, ज्यावक्रीय तरंग; निर्गत, बिना अन्तराल के धनात्मक अर्ध-ज्या स्पन्दों की शृंखला।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**Circuit:** the AC input is applied to the primary of a centre-tap transformer. The two ends of the secondary go to the p-sides of diodes \\(D_1\\) and \\(D_2\\); their n-sides are joined together and connected through the load resistance \\(R_L\\) to the centre tap. The output is taken across \\(R_L\\).\n**Working:** during the positive half cycle, end \\(A\\) of the secondary is positive with respect to the centre tap and end \\(B\\) negative: \\(D_1\\) is forward biased and conducts, \\(D_2\\) is reverse biased. Current flows through \\(R_L\\) in one direction.\nDuring the negative half cycle, \\(B\\) is positive: \\(D_2\\) conducts and \\(D_1\\) does not. Current again flows through \\(R_L\\) in the same direction.\nSo both halves of the input appear across \\(R_L\\) as unidirectional (pulsating DC) output; the output frequency is twice the input frequency. A capacitor filter across \\(R_L\\) smooths it.\n**Waveforms:** input, a sine wave; output, a train of positive half-sine pulses with no gaps.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "MODERATE",
+      "stem": "Obtain the formula for the distance of \\(n^{\\text{th}}\\) order dark fringe from the central fringe with the help of Young's double-slit experiment.",
+      "hi": {
+        "stem": "यंग के द्वि-स्लिट प्रयोग की सहायता से \\(n\\)वीं अदीप्त फ्रिन्ज की केन्द्रीय फ्रिन्ज से दूरी का सूत्र प्राप्त कीजिए।",
+        "solution": "**व्यवस्था:** \\(d\\) दूरी पर स्थित दो सूक्ष्म झिरियाँ \\(S_1\\) तथा \\(S_2\\), एक ही एकवर्णी स्रोत से प्रकाशित, कला-सम्बद्ध स्रोतों का कार्य करती हैं। पर्दा \\(D\\) दूरी पर है (\\(D \\gg d\\))। \\(O\\) पर्दे पर दोनों झिरियों से समदूरस्थ बिन्दु है।\n**पथान्तर:** \\(O\\) से \\(x\\) दूरी पर बिन्दु \\(P\\) के लिए\n\\((S_2P)^2 - (S_1P)^2 = \\left[D^2 + \\left(x + \\frac{d}{2}\\right)^2\\right] - \\left[D^2 + \\left(x - \\frac{d}{2}\\right)^2\\right] = 2xd\\)।\n\\(S_2P - S_1P = \\frac{2xd}{S_2P + S_1P} \\approx \\frac{xd}{D}\\)।\n**अदीप्त फ्रिन्ज:** विनाशी व्यतिकरण तब जब पथान्तर \\(\\frac{\\lambda}{2}\\) का विषम गुणज हो:\n\\(\\frac{xd}{D} = (2n - 1)\\frac{\\lambda}{2}\\), \\(n = 1, 2, 3, \\ldots\\)\nअतः केन्द्रीय फ्रिन्ज से \\(n\\)-वीं अदीप्त फ्रिन्ज की दूरी \\(x_n = \\frac{(2n - 1)\\lambda D}{2d}\\)।\nक्रमागत अदीप्त फ्रिन्जों के बीच दूरी फ्रिन्ज चौड़ाई \\(\\beta = \\frac{\\lambda D}{d}\\) है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**Set-up:** two narrow slits \\(S_1\\) and \\(S_2\\), distance \\(d\\) apart, illuminated by the same monochromatic source, act as coherent sources. A screen is at distance \\(D\\) (\\(D \\gg d\\)). \\(O\\) is the point on the screen equidistant from both slits.\n**Path difference:** for a point \\(P\\) at distance \\(x\\) from \\(O\\),\n\\((S_2P)^2 - (S_1P)^2 = \\left[D^2 + \\left(x + \\frac{d}{2}\\right)^2\\right] - \\left[D^2 + \\left(x - \\frac{d}{2}\\right)^2\\right] = 2xd\\).\n\\(S_2P - S_1P = \\frac{2xd}{S_2P + S_1P} \\approx \\frac{2xd}{2D} = \\frac{xd}{D}\\).\n**Dark fringe:** destructive interference when the path difference is an odd multiple of \\(\\frac{\\lambda}{2}\\):\n\\(\\frac{xd}{D} = (2n - 1)\\frac{\\lambda}{2}\\), \\(n = 1, 2, 3, \\ldots\\)\nSo the \\(n\\)-th dark fringe is at \\(x_n = \\frac{(2n - 1)\\lambda D}{2d}\\) from the central fringe.\nThe spacing between successive dark fringes is the fringe width \\(\\beta = \\frac{\\lambda D}{d}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8OR",
+      "questionNumber": "8 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Refraction and Reflection of Plane Waves",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q8",
+      "stem": "What is Huygens' wave theory ? Enunciate Snell's law of refraction of light by using this theory.",
+      "hi": {
+        "stem": "हाइगेन्स का तरंग सिद्धांत क्या है ? इस सिद्धांत का उपयोग करते हुए प्रकाश के अपवर्तन का स्नेल नियम स्पष्ट कीजिए।",
+        "solution": "**हाइगेन्स का तरंग सिद्धान्त:** प्रकाश तरंगों के रूप में चलता है। तरंगाग्र का प्रत्येक बिन्दु द्वितीयक तरंगिकाओं का स्रोत है जो उस माध्यम में प्रकाश की चाल से सभी दिशाओं में फैलती हैं; बाद के क्षण इन तरंगिकाओं का अग्र आवरण नया तरंगाग्र है।\n**स्नेल का नियम:** समतल तरंगाग्र \\(AB\\) माध्यम 1 (चाल \\(v_1\\)) तथा माध्यम 2 (चाल \\(v_2\\)) को अलग करने वाले पृष्ठ \\(XY\\) पर आपतन कोण \\(i\\) पर पड़ता है। जब तक \\(B\\) से तरंगिका माध्यम 1 में \\(BC = v_1t\\) चलती है, \\(A\\) से तरंगिका माध्यम 2 में \\(AD = v_2t\\) चलती है। \\(A\\) केन्द्र तथा \\(v_2t\\) त्रिज्या की तरंगिका पर \\(C\\) से स्पर्शी \\(CD\\) अपवर्तित तरंगाग्र है, जो पृष्ठ से कोण \\(r\\) बनाता है।\nत्रिभुज \\(ABC\\) में: \\(\\sin i = \\frac{v_1t}{AC}\\)। त्रिभुज \\(ADC\\) में: \\(\\sin r = \\frac{v_2t}{AC}\\)।\n\\(\\frac{\\sin i}{\\sin r} = \\frac{v_1}{v_2} = n_{21}\\), एक नियतांक। यही स्नेल का नियम है; साथ ही आपतित किरण, अपवर्तित किरण तथा अभिलम्ब एक ही तल में होते हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**Huygens' wave theory:** light travels as waves. Every point of a wavefront acts as a source of secondary wavelets that spread in all directions with the speed of light in that medium; the forward envelope of these wavelets at a later time is the new wavefront.\n**Snell's law:** a plane wavefront \\(AB\\) meets the surface \\(XY\\) separating medium 1 (speed \\(v_1\\)) and medium 2 (speed \\(v_2\\)) at angle of incidence \\(i\\). While the wavelet from \\(B\\) travels \\(BC = v_1t\\) in medium 1, the wavelet from \\(A\\) travels \\(AD = v_2t\\) in medium 2. The tangent \\(CD\\) from \\(C\\) to the wavelet of radius \\(v_2t\\) about \\(A\\) is the refracted wavefront, making angle \\(r\\) with the surface.\nIn triangle \\(ABC\\): \\(\\sin i = \\frac{BC}{AC} = \\frac{v_1t}{AC}\\). In triangle \\(ADC\\): \\(\\sin r = \\frac{AD}{AC} = \\frac{v_2t}{AC}\\).\n\\(\\frac{\\sin i}{\\sin r} = \\frac{v_1}{v_2} = n_{21}\\), a constant. This is Snell's law; also the incident ray, refracted ray and normal lie in one plane.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "MODERATE",
+      "stem": "From the given A.C. circuit find out :\n(i) Inductive and capacitive reactance\n(ii) Frequency of the applied voltage in the state of resonance\n(iii) Impedance of the circuit in resonance stage",
+      "hi": {
+        "stem": "दिए गए प्रत्यावर्ती धारा परिपथ से ज्ञात कीजिए :\n(i) प्रेरकीय तथा धारितीय प्रतिघात\n(ii) अनुनाद की दशा में अनुप्रयुक्त वोल्टता की आवृत्ति\n(iii) अनुनाद की स्थिति में परिपथ की प्रतिबाधा",
+        "solution": "\\(V = 10\\sin 1000t\\) से \\(\\omega = 1000\\) रेडियन/से।\n(i) \\(X_L = \\omega L = 1000 \\times 20 \\times 10^{-3} = 20\\,\\Omega\\); \\(X_C = \\frac{1}{\\omega C} = \\frac{1}{1000 \\times 2 \\times 10^{-6}} = 500\\,\\Omega\\)।\n(ii) अनुनाद पर \\(\\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{2 \\times 10^{-4}} = 5000\\) रेडियन/से, अतः \\(f_0 = \\frac{5000}{2\\pi} \\approx 796\\) हर्ट्ज।\n(iii) अनुनाद पर \\(X_L = X_C\\), अतः प्रतिबाधा प्रतिरोध के बराबर: \\(Z = R = 1000\\,\\Omega\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 14,
+        "region": [
+          0.18,
+          0.572,
+          0.612,
+          0.71
+        ],
+        "note": "A series circuit: an AC source V = 10 sin 1000t volt, a 20 mH inductor, a 2 uF capacitor and a 1 kilo-ohm resistor."
+      },
+      "solution": "From \\(V = 10\\sin 1000t\\), \\(\\omega = 1000\\,\\mathrm{rad/s}\\).\n(i) \\(X_L = \\omega L = 1000 \\times 20 \\times 10^{-3} = 20\\,\\Omega\\); \\(X_C = \\frac{1}{\\omega C} = \\frac{1}{1000 \\times 2 \\times 10^{-6}} = 500\\,\\Omega\\).\n(ii) At resonance \\(\\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{20 \\times 10^{-3} \\times 2 \\times 10^{-6}}} = \\frac{1}{2 \\times 10^{-4}} = 5000\\,\\mathrm{rad/s}\\), so \\(f_0 = \\frac{5000}{2\\pi} \\approx 796\\,\\mathrm{Hz}\\).\n(iii) At resonance \\(X_L = X_C\\), so the impedance equals the resistance: \\(Z = R = 1\\,\\mathrm{k\\Omega} = 1000\\,\\Omega\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9OR",
+      "questionNumber": "9 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q9",
+      "stem": "What are Faraday's laws of electromagnetic induction ? A wire is placed in a magnetic field of 100 T, with its perpendicular plane in the form of a circle of radius 10 cm. If the wire is pulled in the same plane in 0.1 s, so as to give it the form of a square, then find the average induced e.m.f. produced in the loop.",
+      "hi": {
+        "stem": "फैराडे के विद्युत्-चुम्बकीय प्रेरण के नियम क्या हैं ? 100 टेस्ला के चुम्बकीय क्षेत्र के लम्बवत् तल में एक तार को 10 सेमी त्रिज्या वाले वृत्त के रूप में रखा जाता है। यदि इस तार को 0.1 सेकण्ड में खींचकर उसी तल में वर्गाकार रूप दे दिया जाए, तो लूप में उत्पन्न औसत प्रेरित विद्युत्-वाहक बल ज्ञात कीजिए।",
+        "solution": "**फैराडे के नियम:** (i) जब भी किसी परिपथ से सम्बद्ध चुम्बकीय फ्लक्स बदलता है, उसमें विद्युत वाहक बल प्रेरित होता है, जो परिवर्तन रहने तक रहता है; (ii) प्रेरित विद्युत वाहक बल फ्लक्स बन्धता के परिवर्तन की दर के बराबर है, \\(e = -\\frac{d\\phi}{dt}\\) (ऋण चिह्न लेन्ज का नियम है)।\n**प्रश्न:** तार की लम्बाई परिधि \\(2\\pi r = 2\\pi \\times 0.1 = 0.628\\) मी।\nवृत्त का क्षेत्रफल \\(= \\pi r^2 = 0.0314\\) मी\\(^2\\)। वर्ग की भुजा \\(= \\frac{0.628}{4} = 0.157\\) मी, क्षेत्रफल \\(= 0.0247\\) मी\\(^2\\)।\n\\(\\Delta A = 0.0314 - 0.0247 = 0.0067\\) मी\\(^2\\)।\n\\(e = \\frac{B\\,\\Delta A}{\\Delta t} = \\frac{100 \\times 0.0067}{0.1} \\approx 6.7\\) वोल्ट।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**Faraday's laws:** (i) whenever the magnetic flux linked with a circuit changes, an emf is induced in it, lasting as long as the change continues; (ii) the induced emf equals the rate of change of the flux linkage, \\(e = -\\frac{d\\phi}{dt}\\) (the minus sign is Lenz's law).\n**Problem:** the length of wire is the circumference \\(2\\pi r = 2\\pi \\times 0.1 = 0.628\\,\\mathrm{m}\\).\nCircle area \\(= \\pi r^2 = \\pi \\times 0.01 = 0.0314\\,\\mathrm{m^2}\\). Square side \\(= \\frac{0.628}{4} = 0.157\\,\\mathrm{m}\\), area \\(= 0.157^2 = 0.0247\\,\\mathrm{m^2}\\).\n\\(\\Delta A = 0.0314 - 0.0247 = 0.0067\\,\\mathrm{m^2}\\).\n\\(e = \\frac{B\\,\\Delta A}{\\Delta t} = \\frac{100 \\times 0.0067}{0.1} \\approx 6.7\\,\\mathrm{V}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    }
+  ]
+}

@@ -15,7 +15,8 @@
 // ── SCOPE (owner, 2026-11-17) ─────────────────────────────────────────────────
 // 2025 + 2026, Class 10 Mathematics (822) + Science (824), Class 12 Mathematics
 // (324) + Physics (346) + Chemistry (347) + Biology (348): 82 papers, about seven
-// SERIES per subject a year. The series are DIFFERENT papers on one pattern
+// SERIES per subject a year. Widened 2026-12-11 (owner): Class 12 Maths,
+// Physics and Chemistry 2023 + 2024, and Biology 2023-2026 (135 papers). The series are DIFFERENT papers on one pattern
 // (2025 Maths BW asks the probability of an odd number where BX asks an even
 // one), so every paper is new work. A paper with no English (or whose scan lost
 // the English pages) is LEFT OUT, not translated by us.
@@ -101,7 +102,111 @@ export const EXTRA_CHAPTERS: Partial<Record<UpSubjectKey, Record<string, string[
   },
   // 2025 IY Q6a examines tangents and normals, which the rationalised NCERT
   // Class 12 book dropped (the cbse-12-pyq config notes the same gap).
-  maths12: { "Application of Derivatives": ["Tangents and Normals"] },
+  // The 2023-2024 papers also examine the old NCERT sections the rationalised
+  // book dropped (2023 AX: the plane Q5d, the limit of a sum Q6d) and one
+  // Class 11 linear inequality (AX Q2e). Names are the Bihar lane's
+  // (scripts/bseb-inter/config.ts) and old NCERT section titles; the
+  // inequality subtopic is the CUET lane's.
+  maths12: {
+    "Application of Derivatives": ["Tangents and Normals"],
+    "Relations and Functions": ["Binary Operations"],
+    "Three Dimensional Geometry": ["Plane", "Angle Between Two Planes", "Distance of a Point from a Plane", "Angle Between a Line and a Plane"],
+    Probability: ["Random Variables and their Probability Distributions", "Bernoulli Trials and Binomial Distribution"],
+    Integrals: ["Definite Integral as the Limit of a Sum"],
+    "Linear Programming": ["Linear Inequalities and Half-Planes"],
+    "Application of Integrals": ["Area Between Two Curves"], // 2023 AY Q6d; the Rajasthan lane's name
+    "Vector Algebra": ["Scalar Triple Product"], // 2023 BB Q4c (coplanar points); the Rajasthan lane's name
+  },
+  // The 2023-2024 Chemistry papers examine the chapters the rationalised NCERT
+  // Class 12 book dropped (2023 BZ: unit cells, adsorption, the p-block).
+  // Names are the old NCERT Class 12 titles, copied from the Bihar Class 12
+  // lane (scripts/bseb-inter/config.ts) so the chapter reads the same across
+  // boards.
+  chemistry12: {
+    "The Solid State": [
+      "General Characteristics of Solid State",
+      "Amorphous and Crystalline Solids",
+      "Classification of Crystalline Solids",
+      "Crystal Lattices and Unit Cells",
+      "Number of Atoms in a Unit Cell",
+      "Close Packed Structures",
+      "Packing Efficiency",
+      "Calculations Involving Unit Cell Dimensions",
+      "Imperfections in Solids",
+      "Electrical Properties",
+      "Magnetic Properties",
+    ],
+    "Surface Chemistry": [
+      "Adsorption",
+      "Catalysis",
+      "Colloids",
+      "Classification of Colloids",
+      "Preparation of Colloids",
+      "Purification of Colloidal Solutions",
+      "Properties of Colloidal Solutions",
+      "Emulsions",
+      "Colloids Around Us",
+    ],
+    "General Principles and Processes of Isolation of Elements": [
+      "Occurrence of Metals",
+      "Concentration of Ores",
+      "Extraction of Crude Metal from Concentrated Ore",
+      "Thermodynamic Principles of Metallurgy",
+      "Electrochemical Principles of Metallurgy",
+      "Oxidation Reduction",
+      "Refining",
+      "Uses of Aluminium, Copper, Zinc and Iron",
+    ],
+    "The p-Block Elements": [
+      "Group 15 Elements",
+      "Dinitrogen",
+      "Ammonia",
+      "Oxides of Nitrogen",
+      "Nitric Acid",
+      "Phosphorus",
+      "Phosphorus Halides",
+      "Oxoacids of Phosphorus",
+      "Group 16 Elements",
+      "Dioxygen",
+      "Ozone",
+      "Sulphur",
+      "Sulphur Dioxide",
+      "Sulphuric Acid",
+      "Group 17 Elements",
+      "Chlorine",
+      "Hydrogen Chloride",
+      "Oxoacids of Halogens",
+      "Interhalogen Compounds",
+      "Group 18 Elements",
+    ],
+    Polymers: [
+      "Classification of Polymers",
+      "Types of Polymerisation Reactions",
+      "Molecular Mass of Polymers",
+      "Biodegradable Polymers",
+      "Polymers of Commercial Importance",
+    ],
+    "Chemistry in Everyday Life": [
+      "Drugs and their Classification",
+      "Drug-Target Interaction",
+      "Therapeutic Action of Different Classes of Drugs",
+      "Chemicals in Food",
+      "Cleansing Agents",
+    ],
+  },
+  // The 2023-2026 Biology papers examine topics the rationalised NCERT Class 12
+  // book dropped (2023 CG/CH/CI/CJ: adaptations, hibernation, Green Revolution,
+  // animal breeding, photosynthesis). Names are the ones the Bihar Class 12 lane
+  // (scripts/bseb-inter/config.ts) and IISER IAT already use, so the chapter
+  // reads the same across boards.
+  biology12: {
+    "Organisms and Populations": ["Responses to Abiotic Factors and Adaptations"],
+    "Strategies for Enhancement in Food Production": ["Animal Husbandry", "Plant Breeding", "Single Cell Proteins", "Tissue Culture"],
+    "Reproduction in Organisms": ["Life Span", "Asexual Reproduction", "Sexual Reproduction"],
+    "Environmental Issues": ["Air Pollution and Its Control", "Water Pollution and Its Control", "Ozone Depletion in the Stratosphere"],
+    Ecosystem: ["Ecological Succession"],
+    "Photosynthesis in Higher Plants": ["Photosynthetic Pigments", "The C4 Pathway"],
+  },
 };
 
 /** chapter -> subtopics a UP row may use, for one subject. */

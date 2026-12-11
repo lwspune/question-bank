@@ -33,6 +33,8 @@ export const CLARITY_EXCLUDED_PREFIXES = [
   "/uploads",
   "/papers",
   "/books",
+  // The data partners' portal (data.pyqvault.com, 2026-12-11): it shows API keys.
+  "/data",
 ] as const;
 
 /** Segment-boundary prefix match: `/account` covers `/account/x`, not `/accounting`. */

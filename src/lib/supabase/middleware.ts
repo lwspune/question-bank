@@ -14,6 +14,36 @@ function isProtected(pathname: string): boolean {
   );
 }
 
+/**
+ * The data portal's pages (data.pyqvault.com, 2026-12-11): rewrite to `path`
+ * and refresh the Supabase session on the way, so a server component there
+ * reads a live sign-in (it cannot write the refreshed cookie itself). Never
+ * redirects: each portal page decides what a signed-out visitor sees.
+ */
+export async function rewriteWithSession(request: NextRequest, path: string): Promise<NextResponse> {
+  const target = new URL(path, request.url);
+  let response = NextResponse.rewrite(target, { request });
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet: CookieToSet[]) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.rewrite(target, { request });
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        },
+      },
+    }
+  );
+  // No sign-in cookie, no network call.
+  if (hasSupabaseAuthCookie(request.cookies.getAll().map((c) => c.name))) await supabase.auth.getUser();
+  return response;
+}
+
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
   let response = NextResponse.next({ request });
 

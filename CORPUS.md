@@ -200,6 +200,30 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
 
+## KEAM (`keam-engineering` · `keam-pharmacy`, PUBLIC 2026-12-11)
+
+**Source.** CEE Kerala's FINAL answer-key PDFs for 2024-2026 (`C:\Vilas\PYQVault\KEAM\`), which print every question with its answer: 2024 has 5 Engineering shifts and 1 B.Pharm, 2025 and 2026 have 6 and 3. 2022 is keys only and is skipped. English only; most maths is a picture in the PDF, so every question is read from the page image, with the answer lines redacted until the blind solve is done.
+
+**Outcome.** 3,075 rows PUBLIC (17 x 150 Engineering, 7 x 75 Pharmacy) and 24 mocks, one per shift. Agreement with the key after review was 100% of the questions CEE did not cancel. Most first-pass differences were questions that read two ways (CEE's key kept, the other reading in a notice); 6 were plainly wrong keys, kept as our answer with a notice naming CEE's (2026 Pharmacy Shift 3 alone has three: methane 75% carbon, the N-O bonds of HNO3, a 3 min half-life). 73 questions CEE cancelled are keyless with CEE's cancellation as their notice; with the 76 notices that makes 149 grace.
+
+**Traps.** (1) The printed order changed in 2025: Engineering 2024 is Physics, Chemistry, Maths, from 2025 Maths first; Pharmacy 2024 is Physics first, from 2025 Chemistry first. The 2024 Engineering mocks have their own blueprint (`keam-engineering-2024`). (2) The watermark gate scores the light-blue text fringe of these prints at 0.5-3.5%: look at the figure and set `"watermark": "none"`. (3) Crops pick up the question number at the left edge: look at every sheet. Runbook: `scripts/keam/README.md`.
+
+## WBJEE (`wbjee`, PUBLIC 2026-12-11)
+
+**Source.** WBJEEB's own booklets from wbjeeb.nic.in, 2019, 2020 and 2022-2025 (2021 not on the site; nothing before 2019 by the owner's choice), Mathematics (75 q) and Physics + Chemistry (80 q) each, English then Bengali, read from page pictures (`C:\Vilas\PYQVault\WBJEE\`). Keyed from WBJEEB's FINAL keys for 2022-2025 by the booklet's set; 2019 and 2020 have no key, so their answers are ours from two independent blind solves. Runbook: `scripts/wbjee/README.md`.
+
+**Outcome.** 930 rows PUBLIC, each with its Bengali print as a translation (lang `bn`, migration 0343), 12 mocks. Against the final key a blind solve agreed on all but a handful a booklet (e.g. 2022 Mathematics 75/75, 2025 Physics and Chemistry 79/80); WBJEEB's withdrawn questions, two-reading prints and our few overrides of a plainly wrong key carry a notice and ride as grace: 46 across the 12 mocks.
+
+**Traps.** (1) Read every crop box off `pages.py zoom`'s grid: estimates from the plain page put 13 of 2025-pc's crops on the wrong lines. (2) The 2019 Mathematics scan has faded bands; stretch contrast before deciding text is absent, and take a lost English line from the Bengali. (3) 2025 prints no set mark: `compare.py` reports agreement per set. (4) Category 3 answers must be lists, and no dash in Bengali.
+
+## TS EAPCET (`ts-eapcet-engineering` · `ts-eapcet-agriculture`, PUBLIC 2026-12-10/11)
+
+**Source.** TGCHE's master papers of 2025 and 2026, all 18 shifts (Engineering 2-4 May 2025 and 9-11 May 2026; Agriculture and Pharmacy 29-30 April 2025 and 4-5 May 2026), from AglaSem's re-hosted page images (`C:\Vilas\PYQVault\TS_EAPCET\`, 100 dpi JPGs, page 1 an AglaSem cover). The same TCS print as AP, English then Telugu, but the ticks are TGCHE's FINAL key, and a dropped question carries a blue "Full Marks is being awarded" note. It runs on the AP lane (`scripts/ap-eapcet/`, front end `tspages.py`, paper ids `ts-<year>-<MMDD>-s<shift>`). No agents.
+
+**Outcome.** 2,880 rows PUBLIC (12 x 160 Engineering, 6 x 160 Agriculture), 18 mocks. Every question was solved blind before the tick was read; many papers agreed 160/160, and a common cause of a difference was a slip in our own transcription, found and fixed at compare. 41 questions carry a notice and ride as grace. In 5 of them we key our own answer over a plainly wrong final-key tick (2025 Engg 4 May S2 Q33, 2025 A&P 30 Apr S1 Q72 and Q76, 2026 A&P 5 May S1 Q13, 2026 Engg 11 May S2 Q62), and 1 (2026 Engg 11 May S1 Q46) is TGCHE's own drop. The rest keep the tick: two readings, no exact option, or a misprint.
+
+**Traps.** (1) Strip crops catch a sliver of the line above or cut the option labels: count dark pixels in each crop's first and last rows. (2) The answer-sheet strips print the key's digit in small green type beside each option number; `tspages.clean` whitens it for the blind sheets. (3) Figure bytes are part of `content_hash`, so settle every crop BEFORE `commit.ts --apply`. (4) Difficulty must be Easy/Moderate/Hard, and a stem that is all symbols needs `teMissing`.
+
 ## KCET (`kcet`, PUBLIC 2026-12-09)
 
 **Source.** ExamGOAL's typed copy of each KCET year (`C:\Vilas\PYQVault\KCET\examgoal\`), read from page images, keyed from KEA's own final keys (`official\`) for the booklet version each copy follows (matched by a blind solve against every key column; 2026 follows none and is keyed from our solve checked against ExamGOAL's key). Runbook: `scripts/kcet/README.md`. No agents; English only (no Kannada paper exists for 2022-2026).

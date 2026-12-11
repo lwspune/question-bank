@@ -1,0 +1,695 @@
+{
+  "paper": "324-FB",
+  "year": 2024,
+  "subject": "maths12",
+  "pages": "8 pages, question by question, Hindi then English (cover + both instructions p. 1, Q1 Hindi + English (a) p. 2, Q1 (b)-(e) + Q2 Hindi p. 3, Q2 English + Q3 + Q4 Hindi p. 4, Q4 English + Q5 p. 5, Q6 p. 6, Q7 + Q8 Hindi p. 7, Q8 English + Q9 p. 8). Q1 five MCQs (options i)-iv)); Q2 five 1-mark parts; Q3, Q4 four 2-mark parts each; Q5, Q6 five 5-mark parts each; Q7-Q9 'do any one part' of a)/b), 8 marks; Q7 b) is i) 4 + ii) 4.",
+  "questions": [
+    {
+      "ref": "Q1a",
+      "questionNumber": "1 (a)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Relations and Functions",
+      "subtopic": "One-One and Onto Functions",
+      "difficulty": "EASY",
+      "stem": "Function \\(f : R \\to R\\) is defined by \\(f(x) = 5x, \\forall x \\in R\\). Select the correct answer :",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(f\\) is onto"
+        },
+        {
+          "label": "B",
+          "text": "\\(f\\) is many one"
+        },
+        {
+          "label": "C",
+          "text": "\\(f\\) is not onto"
+        },
+        {
+          "label": "D",
+          "text": "\\(f\\) is not one-one"
+        }
+      ],
+      "hi": {
+        "stem": "फलन \\(f : R \\to R\\), \\(f(x) = 5x, \\forall x \\in R\\) द्वारा परिभाषित है। सही उत्तर का चयन कीजिए :",
+        "options": [
+          "\\(f\\) आच्छादक है",
+          "\\(f\\) बहु-एकैकी है",
+          "\\(f\\) आच्छादक नहीं है",
+          "\\(f\\) एकैकी नहीं है"
+        ],
+        "solution": "\\(f(x) = 5x\\) एकैकी है (\\(5x_1 = 5x_2 \\Rightarrow x_1 = x_2\\)) तथा आच्छादी है (प्रत्येक वास्तविक \\(y = f\\left(\\frac{y}{5}\\right)\\))।\nअतः सही कथन विकल्प \\(f\\) आच्छादी है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "A",
+      "solution": "\\(f(x) = 5x\\) is one-one (\\(5x_1 = 5x_2 \\Rightarrow x_1 = x_2\\)) and onto (any real \\(y\\) is \\(f\\left(\\frac{y}{5}\\right)\\)).\nSo the correct statement is the choice \\(f\\) is onto.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1b",
+      "questionNumber": "1 (b)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Differential Equations",
+      "subtopic": "Order and Degree of a Differential Equation",
+      "difficulty": "EASY",
+      "stem": "Order of the differential equation\n\\(5x^2\\frac{d^3y}{dx^3} - 3\\left(\\frac{dy}{dx}\\right)^2 + \\left(\\frac{d^2y}{dx^2}\\right)^4 + y = 0\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "4"
+        }
+      ],
+      "hi": {
+        "stem": "अवकल समीकरण \\(5x^2\\frac{d^3y}{dx^3} - 3\\left(\\frac{dy}{dx}\\right)^2 + \\left(\\frac{d^2y}{dx^2}\\right)^4 + y = 0\\) की कोटि होगी",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "solution": "उपस्थित उच्चतम अवकलज \\(\\frac{d^3y}{dx^3}\\) है, अतः कोटि 3 है, अर्थात् विकल्प 3।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "C",
+      "solution": "The highest derivative present is \\(\\frac{d^3y}{dx^3}\\), so the order is 3, which is the choice 3.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1c",
+      "questionNumber": "1 (c)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Integrals",
+      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "difficulty": "EASY",
+      "stem": "The value of the integral \\(\\int_{1/\\sqrt{3}}^{\\sqrt{3}} \\frac{dx}{1 + x^2}\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{\\pi}{3}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{2\\pi}{3}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{\\pi}{6}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\pi}{12}\\)"
+        }
+      ],
+      "hi": {
+        "stem": "समाकलन \\(\\int_{1/\\sqrt{3}}^{\\sqrt{3}} \\frac{dx}{1 + x^2}\\) का मान होगा",
+        "options": [
+          "\\(\\frac{\\pi}{3}\\)",
+          "\\(\\frac{2\\pi}{3}\\)",
+          "\\(\\frac{\\pi}{6}\\)",
+          "\\(\\frac{\\pi}{12}\\)"
+        ],
+        "solution": "\\(\\left[\\tan^{-1} x\\right]_{1/\\sqrt{3}}^{\\sqrt{3}} = \\frac{\\pi}{3} - \\frac{\\pi}{6} = \\frac{\\pi}{6}\\), अर्थात् विकल्प \\(\\frac{\\pi}{6}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "C",
+      "solution": "\\(\\left[\\tan^{-1} x\\right]_{1/\\sqrt{3}}^{\\sqrt{3}} = \\frac{\\pi}{3} - \\frac{\\pi}{6} = \\frac{\\pi}{6}\\), which is the choice \\(\\frac{\\pi}{6}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1d",
+      "questionNumber": "1 (d)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "The value of the expression \\(\\hat{i} \\cdot \\hat{i} + \\hat{j} \\cdot \\hat{j} + \\hat{k} \\cdot \\hat{k}\\) will be",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "3"
+        }
+      ],
+      "hi": {
+        "stem": "व्यंजक \\(\\hat{i} \\cdot \\hat{i} + \\hat{j} \\cdot \\hat{j} + \\hat{k} \\cdot \\hat{k}\\) का मान होगा",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "solution": "\\(\\hat{i}\\cdot\\hat{i}\\), \\(\\hat{j}\\cdot\\hat{j}\\), \\(\\hat{k}\\cdot\\hat{k}\\) में से प्रत्येक 1 है, अतः योग 3 है, अर्थात् विकल्प 3।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "D",
+      "solution": "Each of \\(\\hat{i}\\cdot\\hat{i}\\), \\(\\hat{j}\\cdot\\hat{j}\\), \\(\\hat{k}\\cdot\\hat{k}\\) is 1, so the sum is 3, which is the choice 3.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1e",
+      "questionNumber": "1 (e)",
+      "section": "",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "EASY",
+      "stem": "If \\(A\\) and \\(B\\) are two invertible matrices of order \\(n\\) then",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\((AB)^{-1} = B^{-1}A^{-1}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\((AB)^{-1} = A^{-1}B^{-1}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\((AB)^{-1} = A^{-1}B\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\((AB)^{-1} = AB^{-1}\\)"
+        }
+      ],
+      "hi": {
+        "stem": "यदि \\(A\\) तथा \\(B\\) दो व्युत्क्रमणीय आव्यूह कोटि \\(n\\) के हैं तो",
+        "options": [
+          "\\((AB)^{-1} = B^{-1}A^{-1}\\)",
+          "\\((AB)^{-1} = A^{-1}B^{-1}\\)",
+          "\\((AB)^{-1} = A^{-1}B\\)",
+          "\\((AB)^{-1} = AB^{-1}\\)"
+        ],
+        "solution": "\\((AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = I\\), अतः \\((AB)^{-1} = B^{-1}A^{-1}\\), अर्थात् पहला विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "A",
+      "solution": "\\((AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I\\), so \\((AB)^{-1} = B^{-1}A^{-1}\\), which is the first choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2a",
+      "questionNumber": "2 (a)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Relations and Functions",
+      "subtopic": "Types of Relations",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\{1, 2, 3\\}\\), \\(B = \\{4, 5\\}\\), then find the number of relations from \\(A\\) to \\(B\\).",
+      "hi": {
+        "stem": "यदि \\(A = \\{1, 2, 3\\}\\), \\(B = \\{4, 5\\}\\) तो \\(A\\) से \\(B\\) में सम्बन्धों की संख्या ज्ञात कीजिए।",
+        "solution": "\\(A \\times B\\) में \\(3 \\times 2 = 6\\) अवयव हैं, और सम्बन्ध इसका कोई भी उपसमुच्चय है: \\(2^6 = 64\\) सम्बन्ध।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(A \\times B\\) has \\(3 \\times 2 = 6\\) elements, and a relation is any subset of it: \\(2^6 = 64\\) relations.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2b",
+      "questionNumber": "2 (b)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "Two coins are tossed together. Find the probability of getting both tails.",
+      "hi": {
+        "stem": "दो सिक्कों को एक साथ उछाला जाता है। दोनों पर पट आने की प्रायिकता ज्ञात कीजिए।",
+        "solution": "परिणाम HH, HT, TH, TT हैं, सभी समसम्भाव्य। दोनों पट इनमें से एक है: \\(P = \\frac{1}{4}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The outcomes are HH, HT, TH, TT, all equally likely. Both tails is one of them: \\(P = \\frac{1}{4}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2c",
+      "questionNumber": "2 (c)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "EASY",
+      "stem": "If the vectors \\(3\\hat{i} + 2\\hat{j} + \\hat{k}\\) and \\(\\hat{i} - 4\\hat{j} + \\lambda\\hat{k}\\) are perpendicular to each other then find the value of \\(\\lambda\\).",
+      "hi": {
+        "stem": "यदि सदिशों \\(3\\hat{i} + 2\\hat{j} + \\hat{k}\\) तथा \\(\\hat{i} - 4\\hat{j} + \\lambda\\hat{k}\\) परस्पर लम्बवत् हैं तो \\(\\lambda\\) का मान ज्ञात कीजिए।",
+        "solution": "लम्बवत् सदिशों का अदिश गुणनफल शून्य होता है: \\(3 - 8 + \\lambda = 0\\), अतः \\(\\lambda = 5\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Perpendicular vectors have zero dot product: \\(3 - 8 + \\lambda = 0\\), so \\(\\lambda = 5\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2d",
+      "questionNumber": "2 (d)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Conditional Probability",
+      "difficulty": "EASY",
+      "stem": "If \\(P(A) = \\frac{3}{13}\\), \\(P(B) = \\frac{5}{13}\\) and \\(P(A \\cap B) = \\frac{2}{13}\\) then find the value of \\(P(B/A)\\).",
+      "hi": {
+        "stem": "यदि \\(P(A) = \\frac{3}{13}\\), \\(P(B) = \\frac{5}{13}\\) और \\(P(A \\cap B) = \\frac{2}{13}\\) तो \\(P(B/A)\\) का मान ज्ञात कीजिए।",
+        "solution": "\\(P(B/A) = \\frac{P(A \\cap B)}{P(A)} = \\frac{2/13}{3/13} = \\frac{2}{3}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(P(B/A) = \\frac{P(A \\cap B)}{P(A)} = \\frac{2/13}{3/13} = \\frac{2}{3}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2e",
+      "questionNumber": "2 (e)",
+      "section": "",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Exponential and Logarithmic Functions",
+      "difficulty": "EASY",
+      "stem": "If \\(y = \\log_e(\\tan x)\\), then find \\(\\frac{dy}{dx}\\).",
+      "hi": {
+        "stem": "यदि \\(y = \\log_e(\\tan x)\\) तो \\(\\frac{dy}{dx}\\) ज्ञात कीजिए।",
+        "solution": "\\(\\frac{dy}{dx} = \\frac{1}{\\tan x}\\cdot\\sec^2 x = \\frac{1}{\\sin x\\cos x} = 2\\operatorname{cosec} 2x\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(\\frac{dy}{dx} = \\frac{1}{\\tan x}\\cdot\\sec^2 x = \\frac{1}{\\sin x\\cos x} = 2\\operatorname{cosec} 2x\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3a",
+      "questionNumber": "3 (a)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Continuity",
+      "difficulty": "EASY",
+      "stem": "Prove that the function \\(f(x) = |x - 1|\\) is continuous at \\(x = 1\\).",
+      "hi": {
+        "stem": "सिद्ध कीजिए कि फलन \\(f(x) = |x - 1|\\), \\(x = 1\\) पर संतत है।",
+        "solution": "\\(f(1) = 0\\)। बायाँ सीमा: \\(\\lim_{x \\to 1^-}(1 - x) = 0\\)। दायाँ सीमा: \\(\\lim_{x \\to 1^+}(x - 1) = 0\\)।\nदोनों सीमाएँ \\(f(1)\\) के बराबर हैं, अतः \\(f\\), \\(x = 1\\) पर सतत है। इति सिद्धम्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(f(1) = 0\\). Left-hand limit: \\(\\lim_{x \\to 1^-}(1 - x) = 0\\). Right-hand limit: \\(\\lim_{x \\to 1^+}(x - 1) = 0\\).\nBoth limits equal \\(f(1)\\), so \\(f\\) is continuous at \\(x = 1\\). Hence proved.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3b",
+      "questionNumber": "3 (b)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Inverse Trigonometric Functions",
+      "subtopic": "Evaluating Inverse Trigonometric Expressions",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(\\tan^{-1}(\\sqrt{3}) - \\cot^{-1}(-\\sqrt{3})\\).",
+      "hi": {
+        "stem": "\\(\\tan^{-1}(\\sqrt{3}) - \\cot^{-1}(-\\sqrt{3})\\) का मान ज्ञात कीजिए।",
+        "solution": "\\(\\tan^{-1}(\\sqrt{3}) = \\frac{\\pi}{3}\\)। \\(\\cot^{-1}\\) का मुख्य मान \\((0, \\pi)\\) में होता है: \\(\\cot^{-1}(-\\sqrt{3}) = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}\\)।\n\\(\\frac{\\pi}{3} - \\frac{5\\pi}{6} = -\\frac{\\pi}{2}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(\\tan^{-1}(\\sqrt{3}) = \\frac{\\pi}{3}\\). The principal value of \\(\\cot^{-1}\\) lies in \\((0, \\pi)\\): \\(\\cot^{-1}(-\\sqrt{3}) = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}\\).\n\\(\\frac{\\pi}{3} - \\frac{5\\pi}{6} = -\\frac{\\pi}{2}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3c",
+      "questionNumber": "3 (c)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "MODERATE",
+      "stem": "If the unit vectors \\(\\bar{a}\\), \\(\\bar{b}\\), \\(\\bar{c}\\) are such that \\(\\bar{a} + \\bar{b} + \\bar{c} = \\bar{0}\\) then find the value of \\(\\bar{a} \\cdot \\bar{b} + \\bar{b} \\cdot \\bar{c} + \\bar{c} \\cdot \\bar{a}\\).",
+      "hi": {
+        "stem": "यदि \\(\\bar{a}\\), \\(\\bar{b}\\), \\(\\bar{c}\\) मात्रक सदिश हैं और \\(\\bar{a} + \\bar{b} + \\bar{c} = \\bar{0}\\) तो \\(\\bar{a} \\cdot \\bar{b} + \\bar{b} \\cdot \\bar{c} + \\bar{c} \\cdot \\bar{a}\\) का मान ज्ञात कीजिए।",
+        "solution": "\\(\\bar{a} + \\bar{b} + \\bar{c} = \\bar{0}\\) का स्वयं से अदिश गुणनफल लें: \\(1 + 1 + 1 + 2(\\bar{a}\\cdot\\bar{b} + \\bar{b}\\cdot\\bar{c} + \\bar{c}\\cdot\\bar{a}) = 0\\)।\nअतः \\(\\bar{a}\\cdot\\bar{b} + \\bar{b}\\cdot\\bar{c} + \\bar{c}\\cdot\\bar{a} = -\\frac{3}{2}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Take the dot product of \\(\\bar{a} + \\bar{b} + \\bar{c} = \\bar{0}\\) with itself: \\(1 + 1 + 1 + 2(\\bar{a}\\cdot\\bar{b} + \\bar{b}\\cdot\\bar{c} + \\bar{c}\\cdot\\bar{a}) = 0\\).\nSo \\(\\bar{a}\\cdot\\bar{b} + \\bar{b}\\cdot\\bar{c} + \\bar{c}\\cdot\\bar{a} = -\\frac{3}{2}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3d",
+      "questionNumber": "3 (d)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Parts",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(\\int \\log x\\,dx\\).",
+      "hi": {
+        "stem": "\\(\\int \\log x\\,dx\\) का मान ज्ञात कीजिए।",
+        "solution": "\\(\\log x\\) को प्रथम तथा 1 को द्वितीय फलन लेकर खण्डशः: \\(\\int \\log x\\,dx = x\\log x - \\int x\\cdot\\frac{1}{x}\\,dx = x\\log x - x + C\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "By parts with \\(\\log x\\) as the first function and 1 as the second: \\(\\int \\log x\\,dx = x\\log x - \\int x\\cdot\\frac{1}{x}\\,dx = x\\log x - x + C\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4a",
+      "questionNumber": "4 (a)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Functions in Parametric Form",
+      "difficulty": "EASY",
+      "stem": "If \\(x = a(\\theta + \\sin\\theta)\\), \\(y = a(1 - \\cos\\theta)\\) then find \\(\\frac{dy}{dx}\\).",
+      "hi": {
+        "stem": "यदि \\(x = a(\\theta + \\sin\\theta)\\), \\(y = a(1 - \\cos\\theta)\\) है तो \\(\\frac{dy}{dx}\\) ज्ञात कीजिए।",
+        "solution": "\\(\\frac{dx}{d\\theta} = a(1 + \\cos\\theta)\\) तथा \\(\\frac{dy}{d\\theta} = a\\sin\\theta\\)।\n\\(\\frac{dy}{dx} = \\frac{\\sin\\theta}{1 + \\cos\\theta} = \\frac{2\\sin\\frac{\\theta}{2}\\cos\\frac{\\theta}{2}}{2\\cos^2\\frac{\\theta}{2}} = \\tan\\frac{\\theta}{2}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "Both prints render some θ as '0' (English sin0, Hindi cos0); each print has θ in the other place, so θ is transcribed throughout.",
+      "solution": "\\(\\frac{dx}{d\\theta} = a(1 + \\cos\\theta)\\) and \\(\\frac{dy}{d\\theta} = a\\sin\\theta\\).\n\\(\\frac{dy}{dx} = \\frac{\\sin\\theta}{1 + \\cos\\theta} = \\frac{2\\sin\\frac{\\theta}{2}\\cos\\frac{\\theta}{2}}{2\\cos^2\\frac{\\theta}{2}} = \\tan\\frac{\\theta}{2}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4b",
+      "questionNumber": "4 (b)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Logarithmic Differentiation",
+      "difficulty": "EASY",
+      "stem": "Find the differential coefficient of the function \\(x^x\\) with respect to '\\(x\\)'.",
+      "hi": {
+        "stem": "फलन \\(x^x\\) का \\(x\\) के सापेक्ष अवकल गुणांक ज्ञात कीजिए।",
+        "solution": "माना \\(y = x^x\\)। तब \\(\\log y = x\\log x\\), तथा \\(\\frac{1}{y}\\frac{dy}{dx} = \\log x + 1\\)।\nअतः \\(\\frac{dy}{dx} = x^x(1 + \\log x)\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Let \\(y = x^x\\). Then \\(\\log y = x\\log x\\), and \\(\\frac{1}{y}\\frac{dy}{dx} = \\log x + 1\\).\nSo \\(\\frac{dy}{dx} = x^x(1 + \\log x)\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4c",
+      "questionNumber": "4 (c)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "EASY",
+      "stem": "Find the value of \\(\\int_{-\\pi/2}^{\\pi/2} \\sin^2 x\\,dx\\).",
+      "hi": {
+        "stem": "\\(\\int_{-\\pi/2}^{\\pi/2} \\sin^2 x\\,dx\\) का मान ज्ञात कीजिए।",
+        "solution": "\\(\\sin^2 x\\) सम फलन है, अतः \\(\\int_{-\\pi/2}^{\\pi/2} \\sin^2 x\\,dx = 2\\int_0^{\\pi/2} \\frac{1 - \\cos 2x}{2}\\,dx = \\left[x - \\frac{\\sin 2x}{2}\\right]_0^{\\pi/2} = \\frac{\\pi}{2}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(\\sin^2 x\\) is an even function, so \\(\\int_{-\\pi/2}^{\\pi/2} \\sin^2 x\\,dx = 2\\int_0^{\\pi/2} \\frac{1 - \\cos 2x}{2}\\,dx = \\left[x - \\frac{\\sin 2x}{2}\\right]_0^{\\pi/2} = \\frac{\\pi}{2}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4d",
+      "questionNumber": "4 (d)",
+      "section": "",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Differentiability and the Chain Rule",
+      "difficulty": "EASY",
+      "stem": "Prove that the function \\(f(x) = |x|\\) is not differentiable at \\(x = 0\\).",
+      "hi": {
+        "stem": "सिद्ध कीजिए कि फलन \\(f(x) = |x|\\), \\(x = 0\\) पर अवकलनीय नहीं है।",
+        "solution": "0 पर बायाँ अवकलज: \\(\\lim_{h \\to 0^-}\\frac{|h|}{h} = -1\\)। दायाँ अवकलज: \\(\\lim_{h \\to 0^+}\\frac{h}{h} = 1\\)।\nये भिन्न हैं, अतः \\(f(x) = |x|\\), \\(x = 0\\) पर अवकलनीय नहीं है। इति सिद्धम्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Left derivative at 0: \\(\\lim_{h \\to 0^-}\\frac{|h| - 0}{h} = \\lim_{h \\to 0^-}\\frac{-h}{h} = -1\\). Right derivative: \\(\\lim_{h \\to 0^+}\\frac{h}{h} = 1\\).\nThey differ, so \\(f(x) = |x|\\) is not differentiable at \\(x = 0\\). Hence proved.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5a",
+      "questionNumber": "5 (a)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Scalar (Dot) Product and Projection",
+      "difficulty": "MODERATE",
+      "stem": "Prove that for the two vectors \\(\\bar{a}\\) and \\(\\bar{b}\\) will always be\n\\(|\\bar{a} \\cdot \\bar{b}| \\le |\\bar{a}|\\,|\\bar{b}|\\).",
+      "hi": {
+        "stem": "सिद्ध कीजिए कि दो सदिशों \\(\\bar{a}\\) और \\(\\bar{b}\\) के लिए सदैव \\(|\\bar{a} \\cdot \\bar{b}| \\le |\\bar{a}|\\,|\\bar{b}|\\) होता है।",
+        "solution": "यदि \\(\\bar{a} = \\bar{0}\\) या \\(\\bar{b} = \\bar{0}\\), तो दोनों पक्ष 0 हैं और परिणाम सत्य है।\nअन्यथा माना उनके बीच का कोण \\(\\theta\\) है: \\(\\bar{a}\\cdot\\bar{b} = |\\bar{a}|\\,|\\bar{b}|\\cos\\theta\\), अतः \\(|\\bar{a}\\cdot\\bar{b}| = |\\bar{a}|\\,|\\bar{b}|\\,|\\cos\\theta|\\)।\nचूँकि \\(|\\cos\\theta| \\le 1\\), \\(|\\bar{a}\\cdot\\bar{b}| \\le |\\bar{a}|\\,|\\bar{b}|\\)। इति सिद्धम्। (सदिश समान्तर हों तो समता होती है।)\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "If \\(\\bar{a} = \\bar{0}\\) or \\(\\bar{b} = \\bar{0}\\), both sides are 0 and the result holds.\nOtherwise let \\(\\theta\\) be the angle between them: \\(\\bar{a}\\cdot\\bar{b} = |\\bar{a}|\\,|\\bar{b}|\\cos\\theta\\), so \\(|\\bar{a}\\cdot\\bar{b}| = |\\bar{a}|\\,|\\bar{b}|\\,|\\cos\\theta|\\).\nSince \\(|\\cos\\theta| \\le 1\\), \\(|\\bar{a}\\cdot\\bar{b}| \\le |\\bar{a}|\\,|\\bar{b}|\\). Hence proved. (Equality holds when the vectors are parallel.)\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5b",
+      "questionNumber": "5 (b)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Determinant and its Properties",
+      "difficulty": "MODERATE",
+      "stem": "Show that \\(\\begin{vmatrix} 1 + a & 1 & 1 \\\\ 1 & 1 + b & 1 \\\\ 1 & 1 & 1 + c \\end{vmatrix} = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\).",
+      "hi": {
+        "stem": "दर्शाइए कि \\(\\begin{vmatrix} 1 + a & 1 & 1 \\\\ 1 & 1 + b & 1 \\\\ 1 & 1 & 1 + c \\end{vmatrix} = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\).",
+        "solution": "\\(R_1\\), \\(R_2\\), \\(R_3\\) से \\(a\\), \\(b\\), \\(c\\) बाहर लें: \\(\\Delta = abc\\begin{vmatrix} \\frac{1}{a} + 1 & \\frac{1}{a} & \\frac{1}{a} \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\)।\n\\(R_1 \\to R_1 + R_2 + R_3\\): \\(R_1\\) का प्रत्येक अवयव \\(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\) हो जाता है, जो बाहर आता है:\n\\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\begin{vmatrix} 1 & 1 & 1 \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\)।\n\\(C_2 \\to C_2 - C_1\\), \\(C_3 \\to C_3 - C_1\\): सारणिक \\(\\begin{vmatrix} 1 & 0 & 0 \\\\ \\frac{1}{b} & 1 & 0 \\\\ \\frac{1}{c} & 0 & 1 \\end{vmatrix} = 1\\) हो जाता है।\nअतः \\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\)। इति सिद्धम्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Take \\(a\\), \\(b\\), \\(c\\) out of \\(R_1\\), \\(R_2\\), \\(R_3\\): \\(\\Delta = abc\\begin{vmatrix} \\frac{1}{a} + 1 & \\frac{1}{a} & \\frac{1}{a} \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\).\nApply \\(R_1 \\to R_1 + R_2 + R_3\\): every entry of \\(R_1\\) becomes \\(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\), which comes out:\n\\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\begin{vmatrix} 1 & 1 & 1 \\\\ \\frac{1}{b} & \\frac{1}{b} + 1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c} + 1 \\end{vmatrix}\\).\nApply \\(C_2 \\to C_2 - C_1\\), \\(C_3 \\to C_3 - C_1\\): the determinant becomes \\(\\begin{vmatrix} 1 & 0 & 0 \\\\ \\frac{1}{b} & 1 & 0 \\\\ \\frac{1}{c} & 0 & 1 \\end{vmatrix} = 1\\).\nSo \\(\\Delta = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\). Hence proved.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5c",
+      "questionNumber": "5 (c)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Differential Equations",
+      "subtopic": "Linear Differential Equations",
+      "difficulty": "MODERATE",
+      "stem": "Solve the differential equation \\((\\tan^{-1} y - x)\\,dy = (1 + y^2)\\,dx\\).",
+      "hi": {
+        "stem": "अवकल समीकरण \\((\\tan^{-1} y - x)\\,dy = (1 + y^2)\\,dx\\) को हल कीजिए।",
+        "solution": "\\(\\frac{dx}{dy} + \\frac{x}{1 + y^2} = \\frac{\\tan^{-1} y}{1 + y^2}\\), जो \\(x\\) में रैखिक है।\nसमाकलन गुणक \\(e^{\\tan^{-1} y}\\)।\n\\(x\\,e^{\\tan^{-1} y} = \\int \\frac{\\tan^{-1} y}{1 + y^2}e^{\\tan^{-1} y}\\,dy\\); \\(t = \\tan^{-1} y\\) से \\(\\int te^t\\,dt = (t - 1)e^t + C\\)।\nअतः \\(x = \\tan^{-1} y - 1 + Ce^{-\\tan^{-1} y}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(\\frac{dx}{dy} = \\frac{\\tan^{-1} y - x}{1 + y^2}\\), that is \\(\\frac{dx}{dy} + \\frac{x}{1 + y^2} = \\frac{\\tan^{-1} y}{1 + y^2}\\), linear in \\(x\\).\nIntegrating factor: \\(e^{\\tan^{-1} y}\\).\n\\(x\\,e^{\\tan^{-1} y} = \\int \\frac{\\tan^{-1} y}{1 + y^2}e^{\\tan^{-1} y}\\,dy\\); with \\(t = \\tan^{-1} y\\), this is \\(\\int te^t\\,dt = (t - 1)e^t + C\\).\nSo \\(x = \\tan^{-1} y - 1 + Ce^{-\\tan^{-1} y}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5d",
+      "questionNumber": "5 (d)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Logarithmic Differentiation",
+      "difficulty": "MODERATE",
+      "stem": "If \\((\\cos x)^y = (\\cos y)^x\\) then find \\(\\frac{dy}{dx}\\).",
+      "hi": {
+        "stem": "यदि \\((\\cos x)^y = (\\cos y)^x\\) तो \\(\\frac{dy}{dx}\\) का मान ज्ञात कीजिए।",
+        "solution": "लघुगणक लें: \\(y\\log\\cos x = x\\log\\cos y\\)।\nअवकलन: \\(\\frac{dy}{dx}\\log\\cos x - y\\tan x = \\log\\cos y - x\\tan y\\,\\frac{dy}{dx}\\)।\n\\(\\frac{dy}{dx}(\\log\\cos x + x\\tan y) = \\log\\cos y + y\\tan x\\), अतः \\(\\frac{dy}{dx} = \\frac{\\log\\cos y + y\\tan x}{\\log\\cos x + x\\tan y}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Take logarithms: \\(y\\log\\cos x = x\\log\\cos y\\).\nDifferentiate: \\(\\frac{dy}{dx}\\log\\cos x - y\\tan x = \\log\\cos y - x\\tan y\\,\\frac{dy}{dx}\\).\n\\(\\frac{dy}{dx}(\\log\\cos x + x\\tan y) = \\log\\cos y + y\\tan x\\), so \\(\\frac{dy}{dx} = \\frac{\\log\\cos y + y\\tan x}{\\log\\cos x + x\\tan y}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5e",
+      "questionNumber": "5 (e)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Continuity and Differentiability",
+      "subtopic": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "difficulty": "MODERATE",
+      "stem": "If \\(y = x\\cos(a + y)\\) and \\(\\cos a \\ne \\pm 1\\) then prove that\n\\(\\frac{dy}{dx} = \\frac{\\cos^2(a + y)}{\\sin a}\\).",
+      "hi": {
+        "stem": "यदि \\(y = x\\cos(a + y)\\) तथा \\(\\cos a \\ne \\pm 1\\) हो तो सिद्ध कीजिए कि\n\\(\\frac{dy}{dx} = \\frac{\\cos^2(a + y)}{\\sin a}\\).",
+        "solution": "**टिप्पणी:** प्रश्नपत्र में \\(y = x\\cos(a + y)\\) छपा है, जिससे यह परिणाम नहीं निकलता; अभिप्रेत समीकरण \\(\\cos y = x\\cos(a + y)\\) है, और नीचे की उपपत्ति इसी पर है।\n\\(x = \\frac{\\cos y}{\\cos(a + y)}\\) लिखकर \\(y\\) के सापेक्ष अवकलन करें:\n\\(\\frac{dx}{dy} = \\frac{-\\sin y\\cos(a + y) + \\cos y\\sin(a + y)}{\\cos^2(a + y)} = \\frac{\\sin a}{\\cos^2(a + y)}\\)।\n\\(\\cos a \\ne \\pm 1\\) से \\(\\sin a \\ne 0\\), अतः \\(\\frac{dy}{dx} = \\frac{\\cos^2(a + y)}{\\sin a}\\)। इति सिद्धम्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "Both prints have y = x cos(a + y); the stated result holds for cos y = x cos(a + y) (the NCERT exercise). As printed, dy/dx = cos²(a + y)/(cos(a + y) + y sin(a + y)).",
+      "solution": "**Note:** The paper prints \\(y = x\\cos(a + y)\\), from which this result does not follow; the intended equation is \\(\\cos y = x\\cos(a + y)\\), and the proof below uses it.\nWrite \\(x = \\frac{\\cos y}{\\cos(a + y)}\\) and differentiate with respect to \\(y\\):\n\\(\\frac{dx}{dy} = \\frac{-\\sin y\\cos(a + y) + \\cos y\\sin(a + y)}{\\cos^2(a + y)} = \\frac{\\sin(a + y - y)}{\\cos^2(a + y)} = \\frac{\\sin a}{\\cos^2(a + y)}\\).\nSince \\(\\cos a \\ne \\pm 1\\), \\(\\sin a \\ne 0\\), so \\(\\frac{dy}{dx} = \\frac{\\cos^2(a + y)}{\\sin a}\\). Hence proved.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6a",
+      "questionNumber": "6 (a)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Probability",
+      "subtopic": "Bernoulli Trials and Binomial Distribution",
+      "difficulty": "EASY",
+      "stem": "If a die is thrown three times, then find the probability of getting one appearing number in them will be odd.",
+      "hi": {
+        "stem": "एक पासे को तीन बार फेंका जाता है तो प्रायिकता ज्ञात कीजिये कि प्राप्त अंकों में से एक अंक विषम संख्या होगी।",
+        "solution": "प्रत्येक फेंक पर \\(P(\\text{विषम}) = \\frac{1}{2}\\), तथा तीनों फेंक स्वतन्त्र हैं।\nतीनों में से ठीक एक अंक विषम: \\(\\binom{3}{1}\\left(\\frac{1}{2}\\right)\\left(\\frac{1}{2}\\right)^2 = \\frac{3}{8}\\)।\nयदि प्रश्न का अर्थ न्यूनतम एक बार विषम संख्या लिया जाए, तो प्रायिकता \\(1 - \\left(\\frac{1}{2}\\right)^3 = \\frac{7}{8}\\) है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "On each throw \\(P(\\text{odd}) = \\frac{1}{2}\\), and the three throws are independent.\nExactly one of the three numbers odd: \\(\\binom{3}{1}\\left(\\frac{1}{2}\\right)\\left(\\frac{1}{2}\\right)^2 = \\frac{3}{8}\\).\nIf the question is read as an odd number at least once, the probability is \\(1 - \\left(\\frac{1}{2}\\right)^3 = \\frac{7}{8}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6b",
+      "questionNumber": "6 (b)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Linear Programming",
+      "subtopic": "Graphical Solution and the Feasible Region",
+      "difficulty": "MODERATE",
+      "stem": "Minimize \\(Z = x + 2y\\) under the following constraints :\n\\(2x + y \\ge 3\\), \\(x + 2y \\ge 6\\), \\(x \\ge 0\\), \\(y \\ge 0\\).",
+      "hi": {
+        "stem": "निम्नलिखित अवरोधों के अन्तर्गत \\(Z = x + 2y\\) का न्यूनतमीकरण कीजिए :\n\\(2x + y \\ge 3\\), \\(x + 2y \\ge 6\\), \\(x \\ge 0\\), \\(y \\ge 0\\).",
+        "solution": "\\(2x + y = 3\\) (बिन्दु \\((1.5, 0)\\), \\((0, 3)\\)) तथा \\(x + 2y = 6\\) (बिन्दु \\((6, 0)\\), \\((0, 3)\\)) खींचिए। सुसंगत क्षेत्र प्रथम चतुर्थांश में दोनों रेखाओं के ऊपर है और अपरिबद्ध है।\nकोणीय बिन्दु: \\((0, 3)\\) तथा \\((6, 0)\\)। दोनों पर \\(Z = x + 2y = 6\\)।\nचूँकि \\(x + 2y \\ge 6\\) स्वयं एक अवरोध है, क्षेत्र में \\(Z\\) कभी 6 से कम नहीं होता।\nन्यूनतम \\(Z = 6\\), \\((0, 3)\\) तथा \\((6, 0)\\) को मिलाने वाले रेखाखण्ड के प्रत्येक बिन्दु पर।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Draw \\(2x + y = 3\\) (through \\((1.5, 0)\\), \\((0, 3)\\)) and \\(x + 2y = 6\\) (through \\((6, 0)\\), \\((0, 3)\\)). The feasible region lies above both lines in the first quadrant and is unbounded.\nCorner points: \\((0, 3)\\) and \\((6, 0)\\). \\(Z = x + 2y\\) is 6 at both.\nSince \\(x + 2y \\ge 6\\) is itself a constraint, \\(Z\\) is never below 6 in the region.\nMinimum \\(Z = 6\\), at every point of the segment joining \\((0, 3)\\) and \\((6, 0)\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6c",
+      "questionNumber": "6 (c)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Integration by Partial Fractions",
+      "difficulty": "MODERATE",
+      "stem": "Solve : \\(\\int \\frac{3x + 5}{x^3 - x^2 - x + 1}\\,dx\\).",
+      "hi": {
+        "stem": "हल कीजिए : \\(\\int \\frac{3x + 5}{x^3 - x^2 - x + 1}\\,dx\\).",
+        "solution": "\\(x^3 - x^2 - x + 1 = x^2(x - 1) - (x - 1) = (x - 1)^2(x + 1)\\)।\n\\(\\frac{3x + 5}{(x - 1)^2(x + 1)} = \\frac{A}{x - 1} + \\frac{B}{(x - 1)^2} + \\frac{C}{x + 1}\\), अतः \\(3x + 5 = A(x - 1)(x + 1) + B(x + 1) + C(x - 1)^2\\)।\n\\(x = 1\\): \\(8 = 2B\\), \\(B = 4\\)। \\(x = -1\\): \\(2 = 4C\\), \\(C = \\frac{1}{2}\\)। \\(x^2\\) का गुणांक: \\(0 = A + C\\), \\(A = -\\frac{1}{2}\\)।\n\\(\\int = \\frac{1}{2}\\log\\left|\\frac{x + 1}{x - 1}\\right| - \\frac{4}{x - 1} + C\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(x^3 - x^2 - x + 1 = x^2(x - 1) - (x - 1) = (x - 1)^2(x + 1)\\).\n\\(\\frac{3x + 5}{(x - 1)^2(x + 1)} = \\frac{A}{x - 1} + \\frac{B}{(x - 1)^2} + \\frac{C}{x + 1}\\), so \\(3x + 5 = A(x - 1)(x + 1) + B(x + 1) + C(x - 1)^2\\).\n\\(x = 1\\): \\(8 = 2B\\), \\(B = 4\\). \\(x = -1\\): \\(2 = 4C\\), \\(C = \\frac{1}{2}\\). Coefficient of \\(x^2\\): \\(0 = A + C\\), \\(A = -\\frac{1}{2}\\).\n\\(\\int = -\\frac{1}{2}\\log|x - 1| - \\frac{4}{x - 1} + \\frac{1}{2}\\log|x + 1| + C = \\frac{1}{2}\\log\\left|\\frac{x + 1}{x - 1}\\right| - \\frac{4}{x - 1} + C\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6d",
+      "questionNumber": "6 (d)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\), show that \\(A^2 - 5A + 7I = 0\\) and also find \\(A^{-1}\\) with its help.",
+      "hi": {
+        "stem": "यदि \\(A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\) है तो दर्शाइए कि \\(A^2 - 5A + 7I = 0\\) है तथा इसकी सहायता से \\(A^{-1}\\) भी ज्ञात कीजिए।",
+        "solution": "\\(A^2 = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\), \\(5A = \\begin{bmatrix} 15 & 5 \\\\ -5 & 10 \\end{bmatrix}\\)।\n\\(A^2 - 5A + 7I = \\begin{bmatrix} 8 - 15 + 7 & 0 \\\\ 0 & 3 - 10 + 7 \\end{bmatrix} = O\\)। सत्यापित।\n\\(A^{-1}\\) से गुणा करने पर (\\(|A| = 7 \\ne 0\\)): \\(A - 5I + 7A^{-1} = O\\), अतः \\(A^{-1} = \\frac{1}{7}(5I - A) = \\frac{1}{7}\\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(A^2 = \\begin{bmatrix} 9 - 1 & 3 + 2 \\\\ -3 - 2 & -1 + 4 \\end{bmatrix} = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\), \\(5A = \\begin{bmatrix} 15 & 5 \\\\ -5 & 10 \\end{bmatrix}\\).\n\\(A^2 - 5A + 7I = \\begin{bmatrix} 8 - 15 + 7 & 0 \\\\ 0 & 3 - 10 + 7 \\end{bmatrix} = O\\). Verified.\nMultiply by \\(A^{-1}\\) (\\(|A| = 7 \\ne 0\\)): \\(A - 5I + 7A^{-1} = O\\), so \\(A^{-1} = \\frac{1}{7}(5I - A) = \\frac{1}{7}\\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6e",
+      "questionNumber": "6 (e)",
+      "section": "",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Maxima and Minima",
+      "difficulty": "HARD",
+      "stem": "Show that the semi-vertical angle of the right circular cone of maximum volume and of given slant height is \\(\\tan^{-1}(\\sqrt{2})\\).",
+      "hi": {
+        "stem": "सिद्ध कीजिए कि दी हुई तिर्यक ऊँचाई और महत्तम आयतन वाले शंकु का अर्धशीर्ष कोण \\(\\tan^{-1}(\\sqrt{2})\\) होता है।",
+        "solution": "माना तिर्यक ऊँचाई \\(l\\) (नियत) तथा अर्धशीर्ष कोण \\(\\theta\\) है। तब त्रिज्या \\(r = l\\sin\\theta\\), ऊँचाई \\(h = l\\cos\\theta\\)।\n\\(V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi l^3\\sin^2\\theta\\cos\\theta\\)।\n\\(\\frac{dV}{d\\theta} = \\frac{1}{3}\\pi l^3\\sin\\theta(2\\cos^2\\theta - \\sin^2\\theta) = 0\\) से \\(\\tan^2\\theta = 2\\), \\(\\theta = \\tan^{-1}\\sqrt{2}\\)।\n\\(\\theta\\) थोड़ा कम होने पर \\(2\\cos^2\\theta - \\sin^2\\theta > 0\\) तथा थोड़ा अधिक होने पर ऋणात्मक है, अतः \\(V\\) वर्धमान से ह्रासमान होता है: अधिकतम।\nअतः अर्धशीर्ष कोण \\(\\tan^{-1}(\\sqrt{2})\\) है। इति सिद्धम्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Let the slant height be \\(l\\) (fixed) and the semi-vertical angle \\(\\theta\\). Then radius \\(r = l\\sin\\theta\\), height \\(h = l\\cos\\theta\\).\n\\(V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi l^3\\sin^2\\theta\\cos\\theta\\).\n\\(\\frac{dV}{d\\theta} = \\frac{1}{3}\\pi l^3\\sin\\theta(2\\cos^2\\theta - \\sin^2\\theta) = 0\\) gives \\(\\tan^2\\theta = 2\\), \\(\\theta = \\tan^{-1}\\sqrt{2}\\).\nFor \\(\\theta\\) a little less, \\(2\\cos^2\\theta - \\sin^2\\theta > 0\\), and a little more, it is negative, so \\(V\\) changes from increasing to decreasing: a maximum.\nSo the semi-vertical angle is \\(\\tan^{-1}(\\sqrt{2})\\). Hence proved.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7a",
+      "questionNumber": "7 (a)",
+      "section": "",
+      "marks": 8,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Shortest Distance Between Two Lines",
+      "difficulty": "MODERATE",
+      "stem": "Find the shortest distance between the lines \\(\\frac{x + 1}{7} = \\frac{y + 1}{-6} = \\frac{z + 1}{1}\\)\nand \\(\\frac{x - 3}{1} = \\frac{y - 5}{-2} = \\frac{z - 7}{1}\\).",
+      "hi": {
+        "stem": "रेखाओं \\(\\frac{x + 1}{7} = \\frac{y + 1}{-6} = \\frac{z + 1}{1}\\) और \\(\\frac{x - 3}{1} = \\frac{y - 5}{-2} = \\frac{z - 7}{1}\\) के बीच की न्यूनतम दूरी ज्ञात कीजिए।",
+        "solution": "\\(\\vec{a_1} = -\\hat{i} - \\hat{j} - \\hat{k}\\), \\(\\vec{b_1} = 7\\hat{i} - 6\\hat{j} + \\hat{k}\\); \\(\\vec{a_2} = 3\\hat{i} + 5\\hat{j} + 7\\hat{k}\\), \\(\\vec{b_2} = \\hat{i} - 2\\hat{j} + \\hat{k}\\)।\n\\(\\vec{b_1} \\times \\vec{b_2} = -4\\hat{i} - 6\\hat{j} - 8\\hat{k}\\), परिमाण \\(\\sqrt{116} = 2\\sqrt{29}\\)।\n\\(\\vec{a_2} - \\vec{a_1} = 4\\hat{i} + 6\\hat{j} + 8\\hat{k}\\), तथा \\((\\vec{b_1} \\times \\vec{b_2})\\cdot(\\vec{a_2} - \\vec{a_1}) = -116\\)।\n\\(d = \\frac{116}{2\\sqrt{29}} = 2\\sqrt{29}\\) इकाई।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(\\vec{a_1} = -\\hat{i} - \\hat{j} - \\hat{k}\\), \\(\\vec{b_1} = 7\\hat{i} - 6\\hat{j} + \\hat{k}\\); \\(\\vec{a_2} = 3\\hat{i} + 5\\hat{j} + 7\\hat{k}\\), \\(\\vec{b_2} = \\hat{i} - 2\\hat{j} + \\hat{k}\\).\n\\(\\vec{b_1} \\times \\vec{b_2} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 7 & -6 & 1 \\\\ 1 & -2 & 1 \\end{vmatrix} = -4\\hat{i} - 6\\hat{j} - 8\\hat{k}\\), magnitude \\(\\sqrt{116} = 2\\sqrt{29}\\).\n\\(\\vec{a_2} - \\vec{a_1} = 4\\hat{i} + 6\\hat{j} + 8\\hat{k}\\), and \\((\\vec{b_1} \\times \\vec{b_2})\\cdot(\\vec{a_2} - \\vec{a_1}) = -16 - 36 - 64 = -116\\).\n\\(d = \\frac{116}{2\\sqrt{29}} = 2\\sqrt{29}\\) units.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7bi",
+      "questionNumber": "7 (b) (i)",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Angle Between Two Lines",
+      "difficulty": "EASY",
+      "stem": "(i) Find the angle between the pair of lines \\(\\frac{x + 3}{3} = \\frac{y - 1}{5} = \\frac{z + 3}{4}\\)\nand \\(\\frac{x + 1}{1} = \\frac{y - 4}{1} = \\frac{z - 5}{2}\\).",
+      "hi": {
+        "stem": "(i) रेखा युग्म \\(\\frac{x + 3}{3} = \\frac{y - 1}{5} = \\frac{z + 3}{4}\\) तथा \\(\\frac{x + 1}{1} = \\frac{y - 4}{1} = \\frac{z - 5}{2}\\) के मध्य कोण ज्ञात कीजिए।",
+        "solution": "दिक्-अनुपात: \\(3, 5, 4\\) तथा \\(1, 1, 2\\)।\n\\(\\cos\\theta = \\frac{3 + 5 + 8}{\\sqrt{50}\\sqrt{6}} = \\frac{16}{10\\sqrt{3}} = \\frac{8\\sqrt{3}}{15}\\)।\nअतः \\(\\theta = \\cos^{-1}\\frac{8\\sqrt{3}}{15}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Direction ratios: \\(3, 5, 4\\) and \\(1, 1, 2\\).\n\\(\\cos\\theta = \\frac{3 + 5 + 8}{\\sqrt{50}\\sqrt{6}} = \\frac{16}{10\\sqrt{3}} = \\frac{8\\sqrt{3}}{15}\\).\nSo \\(\\theta = \\cos^{-1}\\frac{8\\sqrt{3}}{15}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7bii",
+      "questionNumber": "7 (b) (ii)",
+      "section": "",
+      "marks": 4,
+      "format": "subjective",
+      "chapter": "Vector Algebra",
+      "subtopic": "Section Formula",
+      "difficulty": "MODERATE",
+      "stem": "(ii) If the coordinates of mid-points of the sides of a triangle are \\((1, 5, -1)\\), \\((0, 4, -2)\\) and \\((2, 3, 4)\\) then find the coordinates of its vertices.",
+      "hi": {
+        "stem": "(ii) यदि किसी त्रिभुज की भुजाओं के मध्य बिन्दुओं के निर्देशांक \\((1, 5, -1)\\), \\((0, 4, -2)\\) और \\((2, 3, 4)\\) हैं तो इसके शीर्षों के निर्देशांक ज्ञात कीजिए।",
+        "solution": "माना त्रिभुज \\(ABC\\) है, जिसकी भुजाओं \\(BC\\), \\(CA\\), \\(AB\\) के मध्य-बिन्दु \\(D(1, 5, -1)\\), \\(E(0, 4, -2)\\), \\(F(2, 3, 4)\\) हैं। तब \\(B + C = 2D\\), \\(C + A = 2E\\), \\(A + B = 2F\\), अतः \\(A + B + C = D + E + F\\)।\n\\(A = E + F - D = (1, 2, 3)\\), \\(B = F + D - E = (3, 4, 5)\\), \\(C = D + E - F = (-1, 6, -7)\\)।\nजाँच: \\(BC\\) का मध्य-बिन्दु \\((1, 5, -1)\\) है।\nशीर्ष \\((1, 2, 3)\\), \\((3, 4, 5)\\) तथा \\((-1, 6, -7)\\) हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Let the triangle be \\(ABC\\) with \\(D(1, 5, -1)\\), \\(E(0, 4, -2)\\), \\(F(2, 3, 4)\\) the mid-points of \\(BC\\), \\(CA\\), \\(AB\\). Then \\(B + C = 2D\\), \\(C + A = 2E\\), \\(A + B = 2F\\), so \\(A + B + C = D + E + F\\).\n\\(A = E + F - D = (1, 2, 3)\\), \\(B = F + D - E = (3, 4, 5)\\), \\(C = D + E - F = (-1, 6, -7)\\).\nCheck: the mid-point of \\(BC\\) is \\(\\left(\\frac{3 - 1}{2}, \\frac{4 + 6}{2}, \\frac{5 - 7}{2}\\right) = (1, 5, -1)\\).\nThe vertices are \\((1, 2, 3)\\), \\((3, 4, 5)\\) and \\((-1, 6, -7)\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8a",
+      "questionNumber": "8 (a)",
+      "section": "",
+      "marks": 8,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Solving System of Linear Equations",
+      "difficulty": "MODERATE",
+      "stem": "Solve the system of linear equations by matrix method :\n\\(2x - 3y + 5z = 11\\)\n\\(3x + 2y - 4z = -5\\)\n\\(x + y - 2z = -3\\)",
+      "hi": {
+        "stem": "रैखिक समीकरण निकाय\n\\(2x - 3y + 5z = 11\\)\n\\(3x + 2y - 4z = -5\\)\n\\(x + y - 2z = -3\\)\nको आव्यूह विधि से हल कीजिए।",
+        "solution": "\\(AX = B\\) लिखें, जहाँ \\(A = \\begin{bmatrix} 2 & -3 & 5 \\\\ 3 & 2 & -4 \\\\ 1 & 1 & -2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 11 \\\\ -5 \\\\ -3 \\end{bmatrix}\\)।\n\\(|A| = 0 - 6 + 5 = -1 \\ne 0\\)।\nसहखण्ड: \\(A_{11} = 0\\), \\(A_{12} = 2\\), \\(A_{13} = 1\\); \\(A_{21} = -1\\), \\(A_{22} = -9\\), \\(A_{23} = -5\\); \\(A_{31} = 2\\), \\(A_{32} = 23\\), \\(A_{33} = 13\\)।\n\\(A^{-1} = \\begin{bmatrix} 0 & 1 & -2 \\\\ -2 & 9 & -23 \\\\ -1 & 5 & -13 \\end{bmatrix}\\)।\n\\(X = A^{-1}B = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\)। अतः \\(x = 1\\), \\(y = 2\\), \\(z = 3\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Write \\(AX = B\\) with \\(A = \\begin{bmatrix} 2 & -3 & 5 \\\\ 3 & 2 & -4 \\\\ 1 & 1 & -2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 11 \\\\ -5 \\\\ -3 \\end{bmatrix}\\).\n\\(|A| = 2(-4 + 4) + 3(-6 + 4) + 5(3 - 2) = -1 \\ne 0\\).\nCofactors: \\(A_{11} = 0\\), \\(A_{12} = 2\\), \\(A_{13} = 1\\); \\(A_{21} = -1\\), \\(A_{22} = -9\\), \\(A_{23} = -5\\); \\(A_{31} = 2\\), \\(A_{32} = 23\\), \\(A_{33} = 13\\).\n\\(A^{-1} = \\frac{1}{|A|}\\operatorname{adj} A = -\\begin{bmatrix} 0 & -1 & 2 \\\\ 2 & -9 & 23 \\\\ 1 & -5 & 13 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 & -2 \\\\ -2 & 9 & -23 \\\\ -1 & 5 & -13 \\end{bmatrix}\\).\n\\(X = A^{-1}B = \\begin{bmatrix} 0 - 5 + 6 \\\\ -22 - 45 + 69 \\\\ -11 - 25 + 39 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\). So \\(x = 1\\), \\(y = 2\\), \\(z = 3\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8b",
+      "questionNumber": "8 (b)",
+      "section": "",
+      "marks": 8,
+      "format": "subjective",
+      "chapter": "Determinants",
+      "subtopic": "Adjoint and Inverse of a Matrix",
+      "difficulty": "EASY",
+      "stem": "If \\(A = \\begin{bmatrix} 2 & -3 & 5 \\\\ 3 & 2 & -4 \\\\ 1 & 1 & -2 \\end{bmatrix}\\) then find \\(A^{-1}\\).",
+      "hi": {
+        "stem": "यदि \\(A = \\begin{bmatrix} 2 & -3 & 5 \\\\ 3 & 2 & -4 \\\\ 1 & 1 & -2 \\end{bmatrix}\\) हो तो \\(A^{-1}\\) ज्ञात कीजिए।",
+        "solution": "\\(|A| = -1 \\ne 0\\)।\nसहखण्ड: \\(A_{11} = 0\\), \\(A_{12} = 2\\), \\(A_{13} = 1\\); \\(A_{21} = -1\\), \\(A_{22} = -9\\), \\(A_{23} = -5\\); \\(A_{31} = 2\\), \\(A_{32} = 23\\), \\(A_{33} = 13\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} 0 & -1 & 2 \\\\ 2 & -9 & 23 \\\\ 1 & -5 & 13 \\end{bmatrix}\\), अतः \\(A^{-1} = \\frac{1}{|A|}\\operatorname{adj} A = \\begin{bmatrix} 0 & 1 & -2 \\\\ -2 & 9 & -23 \\\\ -1 & 5 & -13 \\end{bmatrix}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(|A| = 2(-4 + 4) + 3(-6 + 4) + 5(3 - 2) = -1 \\ne 0\\).\nCofactors: \\(A_{11} = 0\\), \\(A_{12} = 2\\), \\(A_{13} = 1\\); \\(A_{21} = -1\\), \\(A_{22} = -9\\), \\(A_{23} = -5\\); \\(A_{31} = 2\\), \\(A_{32} = 23\\), \\(A_{33} = 13\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} 0 & -1 & 2 \\\\ 2 & -9 & 23 \\\\ 1 & -5 & 13 \\end{bmatrix}\\), so \\(A^{-1} = \\frac{1}{|A|}\\operatorname{adj} A = \\begin{bmatrix} 0 & 1 & -2 \\\\ -2 & 9 & -23 \\\\ -1 & 5 & -13 \\end{bmatrix}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9a",
+      "questionNumber": "9 (a)",
+      "section": "",
+      "marks": 8,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "HARD",
+      "stem": "Prove that \\(\\int_0^{\\pi} \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx = \\frac{\\pi^2}{4}\\).",
+      "hi": {
+        "stem": "सिद्ध कीजिए कि \\(\\int_0^{\\pi} \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx = \\frac{\\pi^2}{4}\\).",
+        "solution": "\\(x \\to \\pi - x\\) से \\(I = \\int_0^{\\pi} \\frac{(\\pi - x)\\sin x}{1 + \\cos^2 x}\\,dx\\)। जोड़ने पर \\(2I = \\pi\\int_0^{\\pi} \\frac{\\sin x}{1 + \\cos^2 x}\\,dx\\)।\n\\(t = \\cos x\\) से \\(2I = \\pi\\int_{-1}^{1} \\frac{dt}{1 + t^2} = \\frac{\\pi^2}{2}\\)।\nअतः \\(I = \\frac{\\pi^2}{4}\\)। इति सिद्धम्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Using \\(x \\to \\pi - x\\): \\(I = \\int_0^{\\pi} \\frac{(\\pi - x)\\sin x}{1 + \\cos^2 x}\\,dx\\). Adding, \\(2I = \\pi\\int_0^{\\pi} \\frac{\\sin x}{1 + \\cos^2 x}\\,dx\\).\nWith \\(t = \\cos x\\): \\(2I = \\pi\\int_{-1}^{1} \\frac{dt}{1 + t^2} = \\pi\\cdot\\frac{\\pi}{2}\\).\nSo \\(I = \\frac{\\pi^2}{4}\\). Hence proved.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9b",
+      "questionNumber": "9 (b)",
+      "section": "",
+      "marks": 8,
+      "format": "subjective",
+      "chapter": "Integrals",
+      "subtopic": "Properties of Definite Integrals",
+      "difficulty": "HARD",
+      "stem": "Find the value of \\(\\int_0^{\\pi} \\frac{x\\,dx}{a^2\\cos^2 x + b^2\\sin^2 x}\\).",
+      "hi": {
+        "stem": "\\(\\int_0^{\\pi} \\frac{x\\,dx}{a^2\\cos^2 x + b^2\\sin^2 x}\\) का मान ज्ञात कीजिए।",
+        "solution": "\\(x \\to \\pi - x\\) लेकर जोड़ने पर: \\(2I = \\pi\\int_0^{\\pi} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x} = 2\\pi\\int_0^{\\pi/2} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x}\\)।\n\\(\\cos^2 x\\) से भाग देकर \\(t = \\tan x\\) रखें: \\(\\int_0^{\\infty} \\frac{dt}{a^2 + b^2t^2} = \\frac{1}{ab}\\left[\\tan^{-1}\\frac{bt}{a}\\right]_0^{\\infty} = \\frac{\\pi}{2ab}\\) (\\(a, b > 0\\))।\nअतः \\(2I = \\frac{\\pi^2}{ab}\\) तथा \\(I = \\frac{\\pi^2}{2ab}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Using \\(x \\to \\pi - x\\) and adding: \\(2I = \\pi\\int_0^{\\pi} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x} = 2\\pi\\int_0^{\\pi/2} \\frac{dx}{a^2\\cos^2 x + b^2\\sin^2 x}\\).\nDivide by \\(\\cos^2 x\\) and put \\(t = \\tan x\\): \\(\\int_0^{\\pi/2} \\frac{\\sec^2 x\\,dx}{a^2 + b^2\\tan^2 x} = \\int_0^{\\infty} \\frac{dt}{a^2 + b^2t^2} = \\frac{1}{ab}\\left[\\tan^{-1}\\frac{bt}{a}\\right]_0^{\\infty} = \\frac{\\pi}{2ab}\\) (for \\(a, b > 0\\)).\nSo \\(2I = \\frac{\\pi^2}{ab}\\) and \\(I = \\frac{\\pi^2}{2ab}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    }
+  ]
+}

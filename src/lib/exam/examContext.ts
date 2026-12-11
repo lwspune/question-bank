@@ -75,6 +75,11 @@ export type ExamSlug =
   | "kcet"
   | "ap-eapcet-engineering"
   | "ap-eapcet-agriculture"
+  | "ts-eapcet-engineering"
+  | "ts-eapcet-agriculture"
+  | "keam-engineering"
+  | "keam-pharmacy"
+  | "wbjee"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -494,6 +499,103 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     secondLang: "te",
     defaultLang: "en",
     hasMocks: true, // one mock per shift (ap-eapcet-agriculture-2026-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ts-eapcet-engineering",
+    // TS EAPCET (TGCHE, Telangana; TG EAPCET since 2024), Engineering stream: the AP shape exactly
+    // (160 questions in 180 minutes: Mathematics 80, Physics 40, Chemistry 40; +1, no penalty).
+    // TGCHE's master papers of 2025 and 2026 with their FINAL key ticked, English and Telugu,
+    // read from AglaSem's re-hosted page images (scripts/ap-eapcet/, tspages.py). Telugu is a
+    // translation (migration 0339). Added 2026-12-10.
+    tier: "senior",
+    goal: "science",
+    displayName: "TS EAPCET Engineering",
+    examName: "TS EAPCET Engineering", // must match the `exams` DB row exactly
+    family: "TS EAPCET",
+    familyLabel: "Engineering",
+    familyAxis: "Stream",
+    bilingual: true,
+    secondLang: "te",
+    defaultLang: "en",
+    hasMocks: true, // one mock per shift (ts-eapcet-engineering-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ts-eapcet-agriculture",
+    // TS EAPCET, Agriculture and Pharmacy stream: Botany 40, Zoology 40, Physics 40, Chemistry 40,
+    // 180 minutes, +1, no penalty; TGCHE's master papers with Telugu, as the Engineering entry.
+    // Added 2026-12-10.
+    tier: "senior",
+    goal: "science",
+    displayName: "TS EAPCET Agriculture & Pharmacy",
+    examName: "TS EAPCET Agriculture and Pharmacy", // must match the `exams` DB row exactly
+    family: "TS EAPCET",
+    familyLabel: "Agriculture & Pharmacy",
+    familyAxis: "Stream",
+    bilingual: true,
+    secondLang: "te",
+    defaultLang: "en",
+    hasMocks: true, // one mock per shift (ts-eapcet-agriculture-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "keam-engineering",
+    // KEAM (CEE Kerala), Engineering: one computer-based paper per shift, 150 questions in 180
+    // minutes (Mathematics 75, Physics 45, Chemistry 30), five options, +4 / -1. Read from CEE's
+    // FINAL answer keys of 2024-2026, which print every question with its answer
+    // (scripts/keam/). Added 2026-12-11.
+    tier: "senior",
+    goal: "science",
+    displayName: "KEAM Engineering",
+    examName: "KEAM Engineering", // must match the `exams` DB row exactly
+    family: "KEAM",
+    familyLabel: "Engineering",
+    familyAxis: "Stream",
+    hasMocks: true, // one mock per shift (keam-engineering-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "keam-pharmacy",
+    // KEAM (CEE Kerala), B.Pharm: one paper per shift, 75 questions in 90 minutes (Physics and
+    // Chemistry; 2024 printed Physics 45 + Chemistry 30, 2025-2026 Chemistry 45 + Physics 30),
+    // five options, +4 / -1. CEE's FINAL answer keys, as the Engineering entry. Added 2026-12-11.
+    tier: "senior",
+    goal: "science",
+    displayName: "KEAM Pharmacy",
+    examName: "KEAM Pharmacy", // must match the `exams` DB row exactly
+    family: "KEAM",
+    familyLabel: "Pharmacy",
+    familyAxis: "Stream",
+    hasMocks: true, // one mock per shift (keam-pharmacy-*)
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "wbjee",
+    // WBJEE (WBJEEB, West Bengal): two booklets a sitting, each 100 marks in 2 hours, printed in
+    // English and then Bengali: Mathematics (75 q) and Physics + Chemistry (80 q), in three
+    // categories (+1/-1/4, +2/-1/2, and +2 multiple-select with proportional credit and no
+    // penalty). WBJEEB's own booklets, keyed from its FINAL keys (2022-2025); 2019 and 2020 had
+    // no key, so their answers are derived. Bengali is a translation (migration 0343).
+    // Added 2026-12-11.
+    tier: "senior",
+    goal: "science",
+    displayName: "WBJEE",
+    examName: "WBJEE", // must match the `exams` DB row exactly
+    bilingual: true,
+    secondLang: "bn",
+    defaultLang: "en",
+    hasMocks: true, // one mock per booklet (wbjee-<year>-maths, wbjee-<year>-physics-chemistry)
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

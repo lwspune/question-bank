@@ -1,0 +1,161 @@
+{
+ "paper": "2023-324-AY",
+ "answers": {
+  "Q1a": "A",
+  "Q1b": "D",
+  "Q1c": "C",
+  "Q1d": "B",
+  "Q1e": "B"
+ },
+ "solutions": {
+  "Q1a": {
+   "en": "Differentiate both with respect to \\(t\\): \\(\\frac{dy}{dt} = 4\\) and \\(\\frac{dx}{dt} = -\\frac{4}{t^2}\\).\n\\(\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{4}{-4/t^2} = -t^2\\), which is the choice \\(-t^2\\).",
+   "hi": "दोनों का \\(t\\) के सापेक्ष अवकलन करें: \\(\\frac{dy}{dt} = 4\\) तथा \\(\\frac{dx}{dt} = -\\frac{4}{t^2}\\)।\n\\(\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{4}{-4/t^2} = -t^2\\), अर्थात् विकल्प \\(-t^2\\)।"
+  },
+  "Q1b": {
+   "en": "Multiply row by column, with \\(B\\) on the left.\n\\(BA = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), which is the choice \\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\).",
+   "hi": "पंक्ति को स्तम्भ से गुणा करें, \\(B\\) बायीं ओर है।\n\\(BA = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), अर्थात् विकल्प \\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\)।"
+  },
+  "Q1c": {
+   "en": "The slope of the tangent is \\(\\frac{dy}{dx} = 4x + 3\\cos x\\), which is 3 at \\(x = 0\\).\nThe normal is perpendicular to it, so its slope is \\(-\\frac{1}{3}\\), which is the choice \\(-\\frac{1}{3}\\).",
+   "hi": "स्पर्श रेखा की प्रवणता \\(\\frac{dy}{dx} = 4x + 3\\cos x\\) है, जो \\(x = 0\\) पर 3 है।\nअभिलम्ब इस पर लम्ब है, अतः उसकी प्रवणता \\(-\\frac{1}{3}\\) है, अर्थात् विकल्प \\(-\\frac{1}{3}\\)।"
+  },
+  "Q1d": {
+   "en": "\\(\\int_1^{\\sqrt{3}} \\frac{dx}{1 + x^2} = \\left[\\tan^{-1} x\\right]_1^{\\sqrt{3}} = \\frac{\\pi}{3} - \\frac{\\pi}{4} = \\frac{\\pi}{12}\\), which is the choice \\(\\frac{\\pi}{12}\\).",
+   "hi": "\\(\\int_1^{\\sqrt{3}} \\frac{dx}{1 + x^2} = \\left[\\tan^{-1} x\\right]_1^{\\sqrt{3}} = \\frac{\\pi}{3} - \\frac{\\pi}{4} = \\frac{\\pi}{12}\\), अर्थात् विकल्प \\(\\frac{\\pi}{12}\\)।"
+  },
+  "Q1e": {
+   "en": "\\(|x|\\) gives the same value to \\(x\\) and \\(-x\\) (for example \\(f(2) = f(-2) = 2\\)), so it is many-one.\nEvery non-negative number \\(y\\) is \\(|y|\\), so every value of the co-domain is taken: the function is onto. The answer is the choice many-one and onto (with \\(R^+\\) read as the non-negative reals, as the question intends).",
+   "hi": "\\(|x|\\), \\(x\\) तथा \\(-x\\) को एक ही मान देता है (जैसे \\(f(2) = f(-2) = 2\\)), अतः यह बहुएकी है।\nप्रत्येक ऋणेतर संख्या \\(y\\), \\(|y|\\) के बराबर है, अतः सहप्रान्त का प्रत्येक मान प्राप्त होता है: फलन आच्छादक है। उत्तर विकल्प बहुएकी तथा आच्छादक है (\\(R^+\\) को ऋणेतर वास्तविक संख्याएँ मानकर, जैसा प्रश्न का आशय है)।"
+  },
+  "Q2a": {
+   "en": "Put \\(t = x^3\\), so \\(dt = 3x^2\\,dx\\).\n\\(\\int x^2\\sin(x^3)\\,dx = \\frac{1}{3}\\int \\sin t\\,dt = -\\frac{1}{3}\\cos t + C = -\\frac{1}{3}\\cos(x^3) + C\\).",
+   "hi": "\\(t = x^3\\) रखिए, तब \\(dt = 3x^2\\,dx\\)।\n\\(\\int x^2\\sin(x^3)\\,dx = \\frac{1}{3}\\int \\sin t\\,dt = -\\frac{1}{3}\\cos t + C = -\\frac{1}{3}\\cos(x^3) + C\\)।"
+  },
+  "Q2b": {
+   "en": "Perpendicular vectors have a zero dot product: \\(2(1) + 1(4) + (-a)(1) = 0\\).\n\\(6 - a = 0\\), so \\(a = 6\\).",
+   "hi": "लम्बवत् सदिशों का अदिश गुणनफल शून्य होता है: \\(2(1) + 1(4) + (-a)(1) = 0\\)।\n\\(6 - a = 0\\), अतः \\(a = 6\\)।"
+  },
+  "Q2c": {
+   "en": "Separate the variables: \\(y\\,dy = (x + e^x)\\,dx\\).\nIntegrating, \\(\\frac{y^2}{2} = \\frac{x^2}{2} + e^x + C\\), that is \\(y^2 = x^2 + 2e^x + C_1\\).",
+   "hi": "चरों को पृथक करें: \\(y\\,dy = (x + e^x)\\,dx\\)।\nसमाकलन करने पर \\(\\frac{y^2}{2} = \\frac{x^2}{2} + e^x + C\\), अर्थात् \\(y^2 = x^2 + 2e^x + C_1\\)।"
+  },
+  "Q2d": {
+   "en": "\\(\\sin^{-1}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}\\), so \\(\\tan^{-1} x = \\frac{\\pi}{6}\\).\n\\(x = \\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}}\\).",
+   "hi": "\\(\\sin^{-1}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}\\), अतः \\(\\tan^{-1} x = \\frac{\\pi}{6}\\)।\n\\(x = \\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}}\\)।"
+  },
+  "Q2e": {
+   "en": "Add and subtract corresponding entries.\n\\(A + B = \\begin{bmatrix} 2 + 1 & 4 + 3 \\\\ 3 - 2 & 2 + 5 \\end{bmatrix} = \\begin{bmatrix} 3 & 7 \\\\ 1 & 7 \\end{bmatrix}\\), \\(A - B = \\begin{bmatrix} 2 - 1 & 4 - 3 \\\\ 3 + 2 & 2 - 5 \\end{bmatrix} = \\begin{bmatrix} 1 & 1 \\\\ 5 & -3 \\end{bmatrix}\\).",
+   "hi": "संगत अवयवों को जोड़ें और घटाएँ।\n\\(A + B = \\begin{bmatrix} 3 & 7 \\\\ 1 & 7 \\end{bmatrix}\\), \\(A - B = \\begin{bmatrix} 1 & 1 \\\\ 5 & -3 \\end{bmatrix}\\)।"
+  },
+  "Q3a": {
+   "en": "Differentiate twice with respect to \\(\\theta\\).\n\\(\\frac{dy}{d\\theta} = -A\\sin\\theta + B\\cos\\theta\\), and \\(\\frac{d^2y}{d\\theta^2} = -A\\cos\\theta - B\\sin\\theta = -(A\\cos\\theta + B\\sin\\theta) = -y\\). Hence proved.",
+   "hi": "\\(\\theta\\) के सापेक्ष दो बार अवकलन करें।\n\\(\\frac{dy}{d\\theta} = -A\\sin\\theta + B\\cos\\theta\\), तथा \\(\\frac{d^2y}{d\\theta^2} = -A\\cos\\theta - B\\sin\\theta = -(A\\cos\\theta + B\\sin\\theta) = -y\\)। इति सिद्धम्।"
+  },
+  "Q3b": {
+   "en": "Draw the lines \\(3x + 4y = 12\\) (through \\((4, 0)\\) and \\((0, 3)\\)) and \\(4x + 3y = 12\\) (through \\((3, 0)\\) and \\((0, 4)\\)).\nThe origin satisfies both inequalities, so each solution region is the side of its line containing the origin; \\(x \\ge 0\\), \\(y \\ge 0\\) keep it in the first quadrant.\nThe two lines meet where \\(3x + 4y = 4x + 3y\\), that is \\(x = y = \\frac{12}{7}\\).\nThe solution region is the quadrilateral with vertices \\((0, 0)\\), \\((3, 0)\\), \\(\\left(\\frac{12}{7}, \\frac{12}{7}\\right)\\) and \\((0, 3)\\), including its boundary.",
+   "hi": "रेखाएँ \\(3x + 4y = 12\\) (बिन्दु \\((4, 0)\\) तथा \\((0, 3)\\) से) और \\(4x + 3y = 12\\) (बिन्दु \\((3, 0)\\) तथा \\((0, 4)\\) से) खींचिए।\nमूल बिन्दु दोनों असमिकाओं को संतुष्ट करता है, अतः प्रत्येक का हल क्षेत्र अपनी रेखा के मूल बिन्दु वाले भाग में है; \\(x \\ge 0\\), \\(y \\ge 0\\) इसे प्रथम चतुर्थांश में रखते हैं।\nदोनों रेखाएँ \\(3x + 4y = 4x + 3y\\), अर्थात् \\(x = y = \\frac{12}{7}\\) पर मिलती हैं।\nहल क्षेत्र शीर्षों \\((0, 0)\\), \\((3, 0)\\), \\(\\left(\\frac{12}{7}, \\frac{12}{7}\\right)\\) तथा \\((0, 3)\\) वाला चतुर्भुज है, सीमा सहित।"
+  },
+  "Q3c": {
+   "en": "Apply \\(C_1 \\to C_1 + C_2 + C_3\\). Each entry of \\(C_1\\) becomes \\(2(a + b + c)\\), which comes out:\n\\(\\Delta = 2(a + b + c)\\begin{vmatrix} 1 & a & b \\\\ 1 & b + c + 2a & b \\\\ 1 & a & c + a + 2b \\end{vmatrix}\\).\nApply \\(R_2 \\to R_2 - R_1\\), \\(R_3 \\to R_3 - R_1\\): \\(\\Delta = 2(a + b + c)\\begin{vmatrix} 1 & a & b \\\\ 0 & a + b + c & 0 \\\\ 0 & 0 & a + b + c \\end{vmatrix}\\).\nExpanding along \\(C_1\\), \\(\\Delta = 2(a + b + c)(a + b + c)^2 = 2(a + b + c)^3\\). Hence proved.",
+   "hi": "\\(C_1 \\to C_1 + C_2 + C_3\\) करने पर \\(C_1\\) का प्रत्येक अवयव \\(2(a + b + c)\\) हो जाता है, जिसे बाहर लेते हैं:\n\\(\\Delta = 2(a + b + c)\\begin{vmatrix} 1 & a & b \\\\ 1 & b + c + 2a & b \\\\ 1 & a & c + a + 2b \\end{vmatrix}\\)।\n\\(R_2 \\to R_2 - R_1\\), \\(R_3 \\to R_3 - R_1\\) करने पर \\(\\Delta = 2(a + b + c)\\begin{vmatrix} 1 & a & b \\\\ 0 & a + b + c & 0 \\\\ 0 & 0 & a + b + c \\end{vmatrix}\\)।\n\\(C_1\\) के अनुदिश प्रसार से \\(\\Delta = 2(a + b + c)(a + b + c)^2 = 2(a + b + c)^3\\)। इति सिद्धम्।"
+  },
+  "Q3d": {
+   "en": "Since \\(|AB| = |A||B| \\ne 0\\), \\(AB\\) is invertible. A matrix whose product with \\(AB\\) is \\(I\\) on both sides is its inverse.\n\\((AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = AA^{-1} = I\\).\n\\((B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1}IB = B^{-1}B = I\\).\nSo \\((AB)^{-1} = B^{-1}A^{-1}\\). Hence proved.",
+   "hi": "चूँकि \\(|AB| = |A||B| \\ne 0\\), \\(AB\\) व्युत्क्रमणीय है। जिस आव्यूह का \\(AB\\) के साथ दोनों ओर से गुणनफल \\(I\\) हो, वही उसका व्युत्क्रम है।\n\\((AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = I\\)।\n\\((B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1}IB = I\\)।\nअतः \\((AB)^{-1} = B^{-1}A^{-1}\\)। इति सिद्धम्।"
+  },
+  "Q4a": {
+   "en": "\\(\\frac{dx}{dt} = 3a\\sin^2 t\\cos t\\) and \\(\\frac{dy}{dt} = -3b\\cos^2 t\\sin t\\), so \\(\\frac{dy}{dx} = -\\frac{b\\cos t}{a\\sin t}\\).\nAt \\(t = \\frac{\\pi}{2}\\): \\(\\frac{dy}{dx} = 0\\), and the point is \\((a, 0)\\).\nThe tangent is horizontal through \\((a, 0)\\): its equation is \\(y = 0\\).",
+   "hi": "\\(\\frac{dx}{dt} = 3a\\sin^2 t\\cos t\\) तथा \\(\\frac{dy}{dt} = -3b\\cos^2 t\\sin t\\), अतः \\(\\frac{dy}{dx} = -\\frac{b\\cos t}{a\\sin t}\\)।\n\\(t = \\frac{\\pi}{2}\\) पर \\(\\frac{dy}{dx} = 0\\) तथा बिन्दु \\((a, 0)\\) है।\nस्पर्श रेखा \\((a, 0)\\) से क्षैतिज है: उसका समीकरण \\(y = 0\\) है।"
+  },
+  "Q4b": {
+   "en": "Let \\(F\\): the sum is 6, and \\(E\\): a 4 appears at least once.\n\\(F = \\{(1, 5), (2, 4), (3, 3), (4, 2), (5, 1)\\}\\), 5 of the 36 outcomes. \\(E \\cap F = \\{(2, 4), (4, 2)\\}\\), 2 outcomes.\n\\(P(E|F) = \\frac{n(E \\cap F)}{n(F)} = \\frac{2}{5}\\).",
+   "hi": "माना \\(F\\): योग 6 है, तथा \\(E\\): कम से कम एक बार 4 आता है।\n\\(F = \\{(1, 5), (2, 4), (3, 3), (4, 2), (5, 1)\\}\\), 36 में से 5 परिणाम। \\(E \\cap F = \\{(2, 4), (4, 2)\\}\\), 2 परिणाम।\n\\(P(E|F) = \\frac{n(E \\cap F)}{n(F)} = \\frac{2}{5}\\)।"
+  },
+  "Q4c": {
+   "en": "The line passes through \\((-3, 5, -6)\\) and has direction ratios \\(2, 4, 2\\).\nVector equation: \\(\\vec{r} = (-3\\hat{i} + 5\\hat{j} - 6\\hat{k}) + \\lambda(2\\hat{i} + 4\\hat{j} + 2\\hat{k})\\).",
+   "hi": "रेखा बिन्दु \\((-3, 5, -6)\\) से होकर जाती है और इसके दिक्-अनुपात \\(2, 4, 2\\) हैं।\nसदिश समीकरण: \\(\\vec{r} = (-3\\hat{i} + 5\\hat{j} - 6\\hat{k}) + \\lambda(2\\hat{i} + 4\\hat{j} + 2\\hat{k})\\)।"
+  },
+  "Q4d": {
+   "en": "\\(\\frac{dy}{dx} = e^{3x + 4y} = e^{3x}e^{4y}\\), so \\(e^{-4y}\\,dy = e^{3x}\\,dx\\).\nIntegrating, \\(-\\frac{e^{-4y}}{4} = \\frac{e^{3x}}{3} + C\\), that is \\(4e^{3x} + 3e^{-4y} + 12C = 0\\), or \\(4e^{3x} + 3e^{-4y} = C_1\\).",
+   "hi": "\\(\\frac{dy}{dx} = e^{3x + 4y} = e^{3x}e^{4y}\\), अतः \\(e^{-4y}\\,dy = e^{3x}\\,dx\\)।\nसमाकलन करने पर \\(-\\frac{e^{-4y}}{4} = \\frac{e^{3x}}{3} + C\\), अर्थात् \\(4e^{3x} + 3e^{-4y} = C_1\\)।"
+  },
+  "Q5a": {
+   "en": "Check the three properties.\nReflexive: \\(a - a = 0\\) is divisible by 2, so \\((a, a) \\in R\\) for every integer \\(a\\).\nSymmetric: if \\(a - b = 2k\\), then \\(b - a = 2(-k)\\) is divisible by 2, so \\((a, b) \\in R \\Rightarrow (b, a) \\in R\\).\nTransitive: if \\(a - b = 2k\\) and \\(b - c = 2m\\), then \\(a - c = 2(k + m)\\) is divisible by 2, so \\((a, c) \\in R\\).\n\\(R\\) is reflexive, symmetric and transitive, so it is an equivalence relation.",
+   "hi": "तीनों गुणों की जाँच करें।\nस्वतुल्य: \\(a - a = 0\\), 2 से विभाज्य है, अतः प्रत्येक पूर्णांक \\(a\\) के लिए \\((a, a) \\in R\\)।\nसममित: यदि \\(a - b = 2k\\), तो \\(b - a = 2(-k)\\) भी 2 से विभाज्य है, अतः \\((a, b) \\in R \\Rightarrow (b, a) \\in R\\)।\nसंक्रामक: यदि \\(a - b = 2k\\) तथा \\(b - c = 2m\\), तो \\(a - c = 2(k + m)\\), 2 से विभाज्य है, अतः \\((a, c) \\in R\\)।\n\\(R\\) स्वतुल्य, सममित तथा संक्रामक है, अतः यह तुल्यता सम्बन्ध है।"
+  },
+  "Q5b": {
+   "en": "Compute both sides.\n\\(AB = \\begin{bmatrix} 2 & 3 \\\\ 1 & -4 \\end{bmatrix}\\begin{bmatrix} 1 & -2 \\\\ -1 & 3 \\end{bmatrix} = \\begin{bmatrix} -1 & 5 \\\\ 5 & -14 \\end{bmatrix}\\), \\(|AB| = 14 - 25 = -11\\), so \\((AB)^{-1} = -\\frac{1}{11}\\begin{bmatrix} -14 & -5 \\\\ -5 & -1 \\end{bmatrix} = \\frac{1}{11}\\begin{bmatrix} 14 & 5 \\\\ 5 & 1 \\end{bmatrix}\\).\n\\(|A| = -8 - 3 = -11\\), \\(A^{-1} = -\\frac{1}{11}\\begin{bmatrix} -4 & -3 \\\\ -1 & 2 \\end{bmatrix} = \\frac{1}{11}\\begin{bmatrix} 4 & 3 \\\\ 1 & -2 \\end{bmatrix}\\). \\(|B| = 3 - 2 = 1\\), \\(B^{-1} = \\begin{bmatrix} 3 & 2 \\\\ 1 & 1 \\end{bmatrix}\\).\n\\(B^{-1}A^{-1} = \\frac{1}{11}\\begin{bmatrix} 3 & 2 \\\\ 1 & 1 \\end{bmatrix}\\begin{bmatrix} 4 & 3 \\\\ 1 & -2 \\end{bmatrix} = \\frac{1}{11}\\begin{bmatrix} 14 & 5 \\\\ 5 & 1 \\end{bmatrix}\\).\nThe two are equal, so \\((AB)^{-1} = B^{-1}A^{-1}\\). Hence proved.",
+   "hi": "दोनों पक्षों की गणना करें।\n\\(AB = \\begin{bmatrix} 2 & 3 \\\\ 1 & -4 \\end{bmatrix}\\begin{bmatrix} 1 & -2 \\\\ -1 & 3 \\end{bmatrix} = \\begin{bmatrix} -1 & 5 \\\\ 5 & -14 \\end{bmatrix}\\), \\(|AB| = 14 - 25 = -11\\), अतः \\((AB)^{-1} = \\frac{1}{11}\\begin{bmatrix} 14 & 5 \\\\ 5 & 1 \\end{bmatrix}\\)।\n\\(|A| = -11\\), \\(A^{-1} = \\frac{1}{11}\\begin{bmatrix} 4 & 3 \\\\ 1 & -2 \\end{bmatrix}\\)। \\(|B| = 1\\), \\(B^{-1} = \\begin{bmatrix} 3 & 2 \\\\ 1 & 1 \\end{bmatrix}\\)।\n\\(B^{-1}A^{-1} = \\frac{1}{11}\\begin{bmatrix} 3 & 2 \\\\ 1 & 1 \\end{bmatrix}\\begin{bmatrix} 4 & 3 \\\\ 1 & -2 \\end{bmatrix} = \\frac{1}{11}\\begin{bmatrix} 14 & 5 \\\\ 5 & 1 \\end{bmatrix}\\)।\nदोनों बराबर हैं, अतः \\((AB)^{-1} = B^{-1}A^{-1}\\)। इति सिद्धम्।"
+  },
+  "Q5c": {
+   "en": "Let \\(u = (\\cos x)^{\\tan x}\\) and \\(v = x^x\\), so \\(y = u + v\\). Use logarithms for each.\n\\(\\log u = \\tan x\\log\\cos x\\), so \\(\\frac{1}{u}\\frac{du}{dx} = \\sec^2 x\\log\\cos x + \\tan x\\cdot\\frac{-\\sin x}{\\cos x} = \\sec^2 x\\log\\cos x - \\tan^2 x\\).\n\\(\\log v = x\\log x\\), so \\(\\frac{1}{v}\\frac{dv}{dx} = 1 + \\log x\\).\n\\(\\frac{dy}{dx} = (\\cos x)^{\\tan x}\\left(\\sec^2 x\\log\\cos x - \\tan^2 x\\right) + x^x(1 + \\log x)\\).",
+   "hi": "माना \\(u = (\\cos x)^{\\tan x}\\) तथा \\(v = x^x\\), अतः \\(y = u + v\\)। प्रत्येक के लिए लघुगणक लें।\n\\(\\log u = \\tan x\\log\\cos x\\), अतः \\(\\frac{1}{u}\\frac{du}{dx} = \\sec^2 x\\log\\cos x - \\tan^2 x\\)।\n\\(\\log v = x\\log x\\), अतः \\(\\frac{1}{v}\\frac{dv}{dx} = 1 + \\log x\\)।\n\\(\\frac{dy}{dx} = (\\cos x)^{\\tan x}\\left(\\sec^2 x\\log\\cos x - \\tan^2 x\\right) + x^x(1 + \\log x)\\)।"
+  },
+  "Q5d": {
+   "en": "Continuity at \\(x = 3\\) needs the left limit, the right limit and \\(f(3)\\) to be equal.\n\\(f(3) = 3a + 1\\), the left limit is \\(3a + 1\\), and the right limit is \\(\\lim_{x \\to 3^+}(bx + 3) = 3b + 3\\).\nSo \\(3a + 1 = 3b + 3\\), that is \\(3a - 3b = 2\\), or \\(a = b + \\frac{2}{3}\\).\nOne equation cannot fix two unknowns: \\(f\\) is continuous at \\(x = 3\\) for every pair \\(a\\), \\(b\\) with \\(a - b = \\frac{2}{3}\\).",
+   "hi": "\\(x = 3\\) पर सांतत्य के लिए बायाँ सीमा, दायाँ सीमा तथा \\(f(3)\\) बराबर होने चाहिए।\n\\(f(3) = 3a + 1\\), बायाँ सीमा \\(3a + 1\\) है तथा दायाँ सीमा \\(\\lim_{x \\to 3^+}(bx + 3) = 3b + 3\\) है।\nअतः \\(3a + 1 = 3b + 3\\), अर्थात् \\(3a - 3b = 2\\), या \\(a = b + \\frac{2}{3}\\)।\nएक समीकरण से दो अज्ञात निश्चित नहीं होते: \\(a - b = \\frac{2}{3}\\) वाले प्रत्येक युग्म \\(a\\), \\(b\\) के लिए \\(f\\), \\(x = 3\\) पर संतत है।"
+  },
+  "Q5e": {
+   "en": "\\(f'(x) = 12x^2 - 12x - 72 = 12(x^2 - x - 6) = 12(x - 3)(x + 2)\\), which is zero at \\(x = -2\\) and \\(x = 3\\).\nFor \\(x < -2\\) both factors are negative, so \\(f'(x) > 0\\); for \\(-2 < x < 3\\), \\(f'(x) < 0\\); for \\(x > 3\\), \\(f'(x) > 0\\).\n(i) \\(f\\) is increasing on \\((-\\infty, -2)\\) and \\((3, \\infty)\\). (ii) \\(f\\) is decreasing on \\((-2, 3)\\).",
+   "hi": "\\(f'(x) = 12x^2 - 12x - 72 = 12(x - 3)(x + 2)\\), जो \\(x = -2\\) तथा \\(x = 3\\) पर शून्य है।\n\\(x < -2\\) के लिए \\(f'(x) > 0\\); \\(-2 < x < 3\\) के लिए \\(f'(x) < 0\\); \\(x > 3\\) के लिए \\(f'(x) > 0\\)।\n(i) \\(f\\), \\((-\\infty, -2)\\) तथा \\((3, \\infty)\\) में वर्धमान है। (ii) \\(f\\), \\((-2, 3)\\) में ह्रासमान है।"
+  },
+  "Q6a": {
+   "en": "Treat \\(x\\) as the dependent variable: \\(\\frac{dx}{dy} + \\frac{x}{1 + y^2} = \\frac{\\tan^{-1} y}{1 + y^2}\\), a linear equation in \\(x\\).\nIntegrating factor: \\(e^{\\int \\frac{dy}{1 + y^2}} = e^{\\tan^{-1} y}\\).\n\\(x\\,e^{\\tan^{-1} y} = \\int \\frac{\\tan^{-1} y}{1 + y^2}e^{\\tan^{-1} y}\\,dy\\). With \\(t = \\tan^{-1} y\\), \\(\\int t e^t\\,dt = (t - 1)e^t\\).\nSo \\(x\\,e^{\\tan^{-1} y} = (\\tan^{-1} y - 1)e^{\\tan^{-1} y} + C\\), that is \\(x = \\tan^{-1} y - 1 + Ce^{-\\tan^{-1} y}\\).",
+   "hi": "\\(x\\) को आश्रित चर मानें: \\(\\frac{dx}{dy} + \\frac{x}{1 + y^2} = \\frac{\\tan^{-1} y}{1 + y^2}\\), जो \\(x\\) में रैखिक है।\nसमाकलन गुणक \\(e^{\\int \\frac{dy}{1 + y^2}} = e^{\\tan^{-1} y}\\)।\n\\(x\\,e^{\\tan^{-1} y} = \\int \\frac{\\tan^{-1} y}{1 + y^2}e^{\\tan^{-1} y}\\,dy\\)। \\(t = \\tan^{-1} y\\) से \\(\\int t e^t\\,dt = (t - 1)e^t\\)।\nअतः \\(x\\,e^{\\tan^{-1} y} = (\\tan^{-1} y - 1)e^{\\tan^{-1} y} + C\\), अर्थात् \\(x = \\tan^{-1} y - 1 + Ce^{-\\tan^{-1} y}\\)।"
+  },
+  "Q6b": {
+   "en": "Both lines have direction \\(\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}\\), so they are parallel, and \\(d = \\frac{|\\vec{b} \\times (\\vec{a_2} - \\vec{a_1})|}{|\\vec{b}|}\\).\n\\(\\vec{a_2} - \\vec{a_1} = 2\\hat{i} + \\hat{j} - \\hat{k}\\), \\(|\\vec{b}| = \\sqrt{4 + 9 + 36} = 7\\).\n\\(\\vec{b} \\times (\\vec{a_2} - \\vec{a_1}) = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 3 & 6 \\\\ 2 & 1 & -1 \\end{vmatrix} = -9\\hat{i} + 14\\hat{j} - 4\\hat{k}\\), with magnitude \\(\\sqrt{81 + 196 + 16} = \\sqrt{293}\\).\n\\(d = \\frac{\\sqrt{293}}{7}\\) units.",
+   "hi": "दोनों रेखाओं की दिशा \\(\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}\\) है, अतः वे समान्तर हैं, और \\(d = \\frac{|\\vec{b} \\times (\\vec{a_2} - \\vec{a_1})|}{|\\vec{b}|}\\)।\n\\(\\vec{a_2} - \\vec{a_1} = 2\\hat{i} + \\hat{j} - \\hat{k}\\), \\(|\\vec{b}| = 7\\)।\n\\(\\vec{b} \\times (\\vec{a_2} - \\vec{a_1}) = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 3 & 6 \\\\ 2 & 1 & -1 \\end{vmatrix} = -9\\hat{i} + 14\\hat{j} - 4\\hat{k}\\), जिसका परिमाण \\(\\sqrt{293}\\) है।\n\\(d = \\frac{\\sqrt{293}}{7}\\) इकाई।"
+  },
+  "Q6c": {
+   "en": "The complement of \"at least one odd number\" is \"all three numbers even\".\nOn one throw \\(P(\\text{even}) = \\frac{1}{2}\\), so \\(P(\\text{all even}) = \\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}\\).\n\\(P(\\text{at least one odd}) = 1 - \\frac{1}{8} = \\frac{7}{8}\\).",
+   "hi": "\"कम से कम एक विषम संख्या\" की पूरक घटना \"तीनों संख्याएँ सम\" है।\nएक बार फेंकने पर \\(P(\\text{सम}) = \\frac{1}{2}\\), अतः \\(P(\\text{तीनों सम}) = \\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}\\)।\n\\(P(\\text{कम से कम एक विषम}) = 1 - \\frac{1}{8} = \\frac{7}{8}\\)।"
+  },
+  "Q6d": {
+   "en": "The circle is \\((x - 4)^2 + y^2 = 16\\): centre \\((4, 0)\\), radius 4. Solving with \\(y^2 = 4x\\): \\(x^2 + 4x = 8x\\), so \\(x = 0\\) or \\(x = 4\\); above the \\(x\\)-axis they meet at \\((0, 0)\\) and \\((4, 4)\\).\nThe region above the \\(x\\)-axis lies under the parabola from \\(x = 0\\) to 4 and under the circle from \\(x = 4\\) to 8.\nArea \\(= \\int_0^4 2\\sqrt{x}\\,dx + \\int_4^8 \\sqrt{16 - (x - 4)^2}\\,dx\\).\n\\(\\int_0^4 2\\sqrt{x}\\,dx = \\frac{4}{3}\\left[x^{3/2}\\right]_0^4 = \\frac{32}{3}\\), and the second integral is a quarter of the circle, \\(\\frac{1}{4}\\pi(4)^2 = 4\\pi\\).\nArea \\(= \\frac{32}{3} + 4\\pi = \\frac{4}{3}(8 + 3\\pi)\\) square units.",
+   "hi": "वृत्त \\((x - 4)^2 + y^2 = 16\\) है: केन्द्र \\((4, 0)\\), त्रिज्या 4। \\(y^2 = 4x\\) के साथ हल करने पर \\(x^2 + 4x = 8x\\), अतः \\(x = 0\\) या \\(x = 4\\); \\(x\\)-अक्ष के ऊपर वे \\((0, 0)\\) तथा \\((4, 4)\\) पर मिलते हैं।\n\\(x\\)-अक्ष के ऊपर का क्षेत्र \\(x = 0\\) से 4 तक परवलय के नीचे और \\(x = 4\\) से 8 तक वृत्त के नीचे है।\nक्षेत्रफल \\(= \\int_0^4 2\\sqrt{x}\\,dx + \\int_4^8 \\sqrt{16 - (x - 4)^2}\\,dx\\)।\n\\(\\int_0^4 2\\sqrt{x}\\,dx = \\frac{32}{3}\\), तथा दूसरा समाकल वृत्त का चौथाई भाग \\(\\frac{1}{4}\\pi(4)^2 = 4\\pi\\) है।\nक्षेत्रफल \\(= \\frac{32}{3} + 4\\pi = \\frac{4}{3}(8 + 3\\pi)\\) वर्ग इकाई।"
+  },
+  "Q6e": {
+   "en": "Integrate \\(\\log(\\log x)\\) by parts, taking 1 as the second function:\n\\(\\int \\log(\\log x)\\,dx = x\\log(\\log x) - \\int x\\cdot\\frac{1}{x\\log x}\\,dx = x\\log(\\log x) - \\int \\frac{dx}{\\log x}\\).\nBy parts again, \\(\\int \\frac{dx}{\\log x} = \\frac{x}{\\log x} + \\int \\frac{dx}{(\\log x)^2}\\).\nSo \\(I = x\\log(\\log x) - \\frac{x}{\\log x} - \\int \\frac{dx}{(\\log x)^2} + \\int \\frac{dx}{(\\log x)^2} = x\\log(\\log x) - \\frac{x}{\\log x} + C\\).",
+   "hi": "\\(\\log(\\log x)\\) का खण्डशः समाकलन करें, 1 को द्वितीय फलन लेकर:\n\\(\\int \\log(\\log x)\\,dx = x\\log(\\log x) - \\int \\frac{dx}{\\log x}\\)।\nपुनः खण्डशः समाकलन से \\(\\int \\frac{dx}{\\log x} = \\frac{x}{\\log x} + \\int \\frac{dx}{(\\log x)^2}\\)।\nअतः \\(I = x\\log(\\log x) - \\frac{x}{\\log x} - \\int \\frac{dx}{(\\log x)^2} + \\int \\frac{dx}{(\\log x)^2} = x\\log(\\log x) - \\frac{x}{\\log x} + C\\)।"
+  },
+  "Q7a": {
+   "en": "\\(A^2 = \\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix}\\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix} = \\begin{bmatrix} 7 & 12 \\\\ 4 & 7 \\end{bmatrix}\\), \\(4A = \\begin{bmatrix} 8 & 12 \\\\ 4 & 8 \\end{bmatrix}\\).\n\\(A^2 - 4A + I_2 = \\begin{bmatrix} 7 - 8 + 1 & 12 - 12 + 0 \\\\ 4 - 4 + 0 & 7 - 8 + 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\). Hence proved.\n\\(|A| = 4 - 3 = 1 \\ne 0\\), so \\(A^{-1}\\) exists. Multiply \\(A^2 - 4A + I = 0\\) by \\(A^{-1}\\): \\(A - 4I + A^{-1} = 0\\).\n\\(A^{-1} = 4I - A = \\begin{bmatrix} 4 - 2 & -3 \\\\ -1 & 4 - 2 \\end{bmatrix} = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\).",
+   "hi": "\\(A^2 = \\begin{bmatrix} 7 & 12 \\\\ 4 & 7 \\end{bmatrix}\\), \\(4A = \\begin{bmatrix} 8 & 12 \\\\ 4 & 8 \\end{bmatrix}\\)।\n\\(A^2 - 4A + I_2 = \\begin{bmatrix} 7 - 8 + 1 & 0 \\\\ 0 & 7 - 8 + 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\)। इति सिद्धम्।\n\\(|A| = 4 - 3 = 1 \\ne 0\\), अतः \\(A^{-1}\\) का अस्तित्व है। \\(A^2 - 4A + I = 0\\) को \\(A^{-1}\\) से गुणा करने पर \\(A - 4I + A^{-1} = 0\\)।\n\\(A^{-1} = 4I - A = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\)।"
+  },
+  "Q7b": {
+   "en": "Write the system as \\(AX = B\\) with \\(A = \\begin{bmatrix} 3 & -2 & 3 \\\\ 2 & 1 & -1 \\\\ 4 & -3 & 2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 8 \\\\ 1 \\\\ 4 \\end{bmatrix}\\).\n\\(|A| = 3(2 - 3) + 2(4 + 4) + 3(-6 - 4) = -17 \\ne 0\\), so the solution is unique.\nCofactors: \\(A_{11} = -1\\), \\(A_{12} = -8\\), \\(A_{13} = -10\\); \\(A_{21} = -5\\), \\(A_{22} = -6\\), \\(A_{23} = 1\\); \\(A_{31} = -1\\), \\(A_{32} = 9\\), \\(A_{33} = 7\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} -1 & -5 & -1 \\\\ -8 & -6 & 9 \\\\ -10 & 1 & 7 \\end{bmatrix}\\), \\(X = A^{-1}B = -\\frac{1}{17}\\begin{bmatrix} -17 \\\\ -34 \\\\ -51 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\).\nSo \\(x = 1\\), \\(y = 2\\), \\(z = 3\\).",
+   "hi": "निकाय को \\(AX = B\\) लिखें, जहाँ \\(A = \\begin{bmatrix} 3 & -2 & 3 \\\\ 2 & 1 & -1 \\\\ 4 & -3 & 2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 8 \\\\ 1 \\\\ 4 \\end{bmatrix}\\)।\n\\(|A| = -17 \\ne 0\\), अतः हल अद्वितीय है।\nसहखण्ड: \\(A_{11} = -1\\), \\(A_{12} = -8\\), \\(A_{13} = -10\\); \\(A_{21} = -5\\), \\(A_{22} = -6\\), \\(A_{23} = 1\\); \\(A_{31} = -1\\), \\(A_{32} = 9\\), \\(A_{33} = 7\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} -1 & -5 & -1 \\\\ -8 & -6 & 9 \\\\ -10 & 1 & 7 \\end{bmatrix}\\), \\(X = A^{-1}B = -\\frac{1}{17}\\begin{bmatrix} -17 \\\\ -34 \\\\ -51 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\)।\nअतः \\(x = 1\\), \\(y = 2\\), \\(z = 3\\)।"
+  },
+  "Q8ai": {
+   "en": "\\(9x + 12y \\le 180\\) is \\(3x + 4y \\le 60\\), so it is the same as the second constraint. The feasible region is bounded by \\(3x + 4y = 60\\), \\(x + 3y = 30\\) and the axes.\nCorner points: \\((0, 0)\\), \\((20, 0)\\), \\((0, 10)\\), and the meeting point of \\(3x + 4y = 60\\) and \\(x + 3y = 30\\): \\(x = 30 - 3y\\) gives \\(90 - 5y = 60\\), so \\(y = 6\\), \\(x = 12\\).\n\\(Z\\) at \\((0, 0)\\): 0; at \\((20, 0)\\): 160000; at \\((12, 6)\\): \\(96000 + 72000 = 168000\\); at \\((0, 10)\\): 120000.\nMaximum \\(Z = 168000\\) at \\(x = 12\\), \\(y = 6\\).",
+   "hi": "\\(9x + 12y \\le 180\\) वही \\(3x + 4y \\le 60\\) है, अतः यह दूसरे व्यवरोध के समान है। सुसंगत क्षेत्र \\(3x + 4y = 60\\), \\(x + 3y = 30\\) तथा अक्षों से घिरा है।\nकोणीय बिन्दु: \\((0, 0)\\), \\((20, 0)\\), \\((0, 10)\\) तथा \\(3x + 4y = 60\\) और \\(x + 3y = 30\\) का कटान बिन्दु: \\(x = 30 - 3y\\) से \\(90 - 5y = 60\\), अतः \\(y = 6\\), \\(x = 12\\)।\n\\(Z\\) का मान \\((0, 0)\\) पर 0; \\((20, 0)\\) पर 160000; \\((12, 6)\\) पर 168000; \\((0, 10)\\) पर 120000।\nअधिकतम \\(Z = 168000\\), \\(x = 12\\), \\(y = 6\\) पर।"
+  },
+  "Q8aii": {
+   "en": "Use \\(\\int_0^{\\pi/2} f(x)\\,dx = \\int_0^{\\pi/2} f\\left(\\frac{\\pi}{2} - x\\right)dx\\): \\(I = \\int_0^{\\pi/2} \\frac{\\cos^4 x}{\\cos^4 x + \\sin^4 x}\\,dx\\).\nAdding to the original, \\(2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}\\), so \\(I = \\frac{\\pi}{4}\\).",
+   "hi": "गुणधर्म \\(\\int_0^{\\pi/2} f(x)\\,dx = \\int_0^{\\pi/2} f\\left(\\frac{\\pi}{2} - x\\right)dx\\) से \\(I = \\int_0^{\\pi/2} \\frac{\\cos^4 x}{\\cos^4 x + \\sin^4 x}\\,dx\\)।\nमूल समाकल में जोड़ने पर \\(2I = \\frac{\\pi}{2}\\), अतः \\(I = \\frac{\\pi}{4}\\)।"
+  },
+  "Q8b": {
+   "en": "Let \\(I = \\int_0^{\\pi/2} \\log\\sin x\\,dx\\). Replacing \\(x\\) by \\(\\frac{\\pi}{2} - x\\), \\(I = \\int_0^{\\pi/2} \\log\\cos x\\,dx\\).\nAdding: \\(2I = \\int_0^{\\pi/2} \\log(\\sin x\\cos x)\\,dx = \\int_0^{\\pi/2} \\log\\sin 2x\\,dx - \\frac{\\pi}{2}\\log 2\\).\nIn \\(\\int_0^{\\pi/2} \\log\\sin 2x\\,dx\\) put \\(t = 2x\\): it becomes \\(\\frac{1}{2}\\int_0^{\\pi} \\log\\sin t\\,dt = \\frac{1}{2}\\cdot 2\\int_0^{\\pi/2} \\log\\sin t\\,dt = I\\), since \\(\\sin(\\pi - t) = \\sin t\\).\nSo \\(2I = I - \\frac{\\pi}{2}\\log 2\\), giving \\(I = -\\frac{\\pi}{2}\\log 2\\).",
+   "hi": "माना \\(I = \\int_0^{\\pi/2} \\log\\sin x\\,dx\\)। \\(x\\) के स्थान पर \\(\\frac{\\pi}{2} - x\\) रखने पर \\(I = \\int_0^{\\pi/2} \\log\\cos x\\,dx\\)।\nजोड़ने पर \\(2I = \\int_0^{\\pi/2} \\log(\\sin x\\cos x)\\,dx = \\int_0^{\\pi/2} \\log\\sin 2x\\,dx - \\frac{\\pi}{2}\\log 2\\)।\n\\(\\int_0^{\\pi/2} \\log\\sin 2x\\,dx\\) में \\(t = 2x\\) रखने पर यह \\(\\frac{1}{2}\\int_0^{\\pi} \\log\\sin t\\,dt = \\int_0^{\\pi/2} \\log\\sin t\\,dt = I\\) हो जाता है, क्योंकि \\(\\sin(\\pi - t) = \\sin t\\)।\nअतः \\(2I = I - \\frac{\\pi}{2}\\log 2\\), जिससे \\(I = -\\frac{\\pi}{2}\\log 2\\)।"
+  },
+  "Q9ai": {
+   "en": "\\(y = \\sin^{-1} x\\) gives \\(\\frac{dy}{dx} = \\frac{1}{\\sqrt{1 - x^2}}\\), that is \\(\\sqrt{1 - x^2}\\frac{dy}{dx} = 1\\).\nDifferentiating again: \\(\\sqrt{1 - x^2}\\frac{d^2y}{dx^2} - \\frac{x}{\\sqrt{1 - x^2}}\\frac{dy}{dx} = 0\\).\nMultiplying by \\(\\sqrt{1 - x^2}\\): \\((1 - x^2)\\frac{d^2y}{dx^2} - x\\frac{dy}{dx} = 0\\). Hence proved.",
+   "hi": "\\(y = \\sin^{-1} x\\) से \\(\\frac{dy}{dx} = \\frac{1}{\\sqrt{1 - x^2}}\\), अर्थात् \\(\\sqrt{1 - x^2}\\frac{dy}{dx} = 1\\)।\nपुनः अवकलन करने पर \\(\\sqrt{1 - x^2}\\frac{d^2y}{dx^2} - \\frac{x}{\\sqrt{1 - x^2}}\\frac{dy}{dx} = 0\\)।\n\\(\\sqrt{1 - x^2}\\) से गुणा करने पर \\((1 - x^2)\\frac{d^2y}{dx^2} - x\\frac{dy}{dx} = 0\\)। इति सिद्धम्।"
+  },
+  "Q9aii": {
+   "en": "Differentiate: \\(\\frac{dy}{dx} = -\\sin(x + y)\\left(1 + \\frac{dy}{dx}\\right)\\), so \\(\\frac{dy}{dx} = -\\frac{\\sin(x + y)}{1 + \\sin(x + y)}\\).\nThe line \\(x + 2y = 0\\) has slope \\(-\\frac{1}{2}\\). Setting \\(-\\frac{\\sin(x + y)}{1 + \\sin(x + y)} = -\\frac{1}{2}\\) gives \\(\\sin(x + y) = 1\\).\nThen \\(\\cos(x + y) = 0\\), so \\(y = 0\\) and \\(\\sin x = 1\\): in \\([-2\\pi, 2\\pi]\\), \\(x = \\frac{\\pi}{2}\\) or \\(x = -\\frac{3\\pi}{2}\\).\nAt \\(\\left(\\frac{\\pi}{2}, 0\\right)\\): \\(y = -\\frac{1}{2}\\left(x - \\frac{\\pi}{2}\\right)\\), that is \\(2x + 4y - \\pi = 0\\).\nAt \\(\\left(-\\frac{3\\pi}{2}, 0\\right)\\): \\(y = -\\frac{1}{2}\\left(x + \\frac{3\\pi}{2}\\right)\\), that is \\(2x + 4y + 3\\pi = 0\\).",
+   "hi": "अवकलन करने पर \\(\\frac{dy}{dx} = -\\sin(x + y)\\left(1 + \\frac{dy}{dx}\\right)\\), अतः \\(\\frac{dy}{dx} = -\\frac{\\sin(x + y)}{1 + \\sin(x + y)}\\)।\nरेखा \\(x + 2y = 0\\) की प्रवणता \\(-\\frac{1}{2}\\) है। \\(-\\frac{\\sin(x + y)}{1 + \\sin(x + y)} = -\\frac{1}{2}\\) से \\(\\sin(x + y) = 1\\)।\nतब \\(\\cos(x + y) = 0\\), अतः \\(y = 0\\) तथा \\(\\sin x = 1\\): \\([-2\\pi, 2\\pi]\\) में \\(x = \\frac{\\pi}{2}\\) या \\(x = -\\frac{3\\pi}{2}\\)।\n\\(\\left(\\frac{\\pi}{2}, 0\\right)\\) पर: \\(2x + 4y - \\pi = 0\\)।\n\\(\\left(-\\frac{3\\pi}{2}, 0\\right)\\) पर: \\(2x + 4y + 3\\pi = 0\\)।"
+  },
+  "Q9bi": {
+   "en": "A plane through the line of intersection is \\(\\vec{r}\\cdot(\\hat{i} + \\hat{j} + \\hat{k}) - 6 + \\lambda\\left[\\vec{r}\\cdot(2\\hat{i} + 3\\hat{j} + 4\\hat{k}) + 5\\right] = 0\\).\nIt passes through \\((1, 1, 1)\\): \\((3 - 6) + \\lambda(9 + 5) = 0\\), so \\(\\lambda = \\frac{3}{14}\\).\nThen \\(\\vec{r}\\cdot\\left[\\left(1 + \\frac{6}{14}\\right)\\hat{i} + \\left(1 + \\frac{9}{14}\\right)\\hat{j} + \\left(1 + \\frac{12}{14}\\right)\\hat{k}\\right] = 6 - \\frac{15}{14}\\).\nMultiplying by 14: \\(\\vec{r}\\cdot(20\\hat{i} + 23\\hat{j} + 26\\hat{k}) = 69\\).",
+   "hi": "दोनों समतलों के प्रतिच्छेदन से होकर जाने वाला समतल \\(\\vec{r}\\cdot(\\hat{i} + \\hat{j} + \\hat{k}) - 6 + \\lambda\\left[\\vec{r}\\cdot(2\\hat{i} + 3\\hat{j} + 4\\hat{k}) + 5\\right] = 0\\) है।\nयह \\((1, 1, 1)\\) से होकर जाता है: \\((3 - 6) + \\lambda(9 + 5) = 0\\), अतः \\(\\lambda = \\frac{3}{14}\\)।\nतब \\(\\vec{r}\\cdot\\left[\\frac{20}{14}\\hat{i} + \\frac{23}{14}\\hat{j} + \\frac{26}{14}\\hat{k}\\right] = \\frac{69}{14}\\)।\n14 से गुणा करने पर \\(\\vec{r}\\cdot(20\\hat{i} + 23\\hat{j} + 26\\hat{k}) = 69\\)।"
+  },
+  "Q9bii": {
+   "en": "This is linear with \\(P = -1\\), \\(Q = \\cos x\\). Integrating factor: \\(e^{-x}\\).\n\\(y\\,e^{-x} = \\int e^{-x}\\cos x\\,dx = \\frac{e^{-x}(\\sin x - \\cos x)}{2} + C\\) (using \\(\\int e^{ax}\\cos bx\\,dx = \\frac{e^{ax}(a\\cos bx + b\\sin bx)}{a^2 + b^2}\\) with \\(a = -1\\), \\(b = 1\\)).\nSo \\(y = \\frac{\\sin x - \\cos x}{2} + Ce^{x}\\).",
+   "hi": "यह रैखिक समीकरण है, \\(P = -1\\), \\(Q = \\cos x\\)। समाकलन गुणक \\(e^{-x}\\)।\n\\(y\\,e^{-x} = \\int e^{-x}\\cos x\\,dx = \\frac{e^{-x}(\\sin x - \\cos x)}{2} + C\\) (सूत्र \\(\\int e^{ax}\\cos bx\\,dx = \\frac{e^{ax}(a\\cos bx + b\\sin bx)}{a^2 + b^2}\\), \\(a = -1\\), \\(b = 1\\) से)।\nअतः \\(y = \\frac{\\sin x - \\cos x}{2} + Ce^{x}\\)।"
+  }
+ },
+ "doubts": {}
+}

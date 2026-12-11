@@ -22,6 +22,25 @@ Every question is an **English row with its Telugu print stored as a translation
   posted no final key for 2026 (checked 2026-12-09), so the ticks are the key of record. If a
   final key ever appears, compare it with `data/<paper>.key.json` and re-key.
 
+## TS EAPCET on the same lane (2026-12-10/11)
+
+TGCHE's TS EAPCET (TG EAPCET) has the AP shape exactly and the same two streams, as exam rows
+**TS EAPCET Engineering** and **TS EAPCET Agriculture and Pharmacy** (family TS EAPCET). All 18
+shifts of 2025 and 2026 are in: 2,880 q PUBLIC, 18 mocks.
+
+- **Source:** AglaSem's re-hosted page images of TGCHE's master papers,
+  `C:\Vilas\PYQVault\TS_EAPCET\<year>\` (100 dpi JPGs, page 1 an AglaSem cover; `SOURCES.tsv`).
+  The ticks are TGCHE's **FINAL** key; a dropped question carries a blue "Full Marks is being
+  awarded" note (key it with `keyOverride` + `defect`, grace).
+- **Paper ids** `ts-<year>-<MMDD>-s<shift>` (config `TS_PAPERS`). There are no extracted pictures:
+  `tspages.py` is the front end (`python -P -E`). `index all` cuts each question's block,
+  `sheet <paper> a b <out.png>` writes blind reading sheets (ticks and key digits whitened, options
+  stamped (1)-(4)), and `strip <paper> n <out.png>` draws a 10% grid to read a figure box from.
+- **Figures** crop `{"from": "strip", "box": [l, t, r, b]}`. Options that are drawings: option text
+  "A".."D" and a strip crop over the options area (the strip already labels them).
+- The rest (buildkey, compare, commit, PUBLIC, mocks with `--paper=ts-eapcet`, adding the paper
+  to `TS_EAPCET_MOCK_PAPERS`) is the AP loop below.
+
 ## The loop, per paper (`2026-<MMDD>-s<shift>`)
 
 1. **Extract** (once): `python -P -E scripts/ap-eapcet/extract.py all` cuts every picture to
@@ -59,6 +78,18 @@ Every question is an **English row with its Telugu print stored as a translation
    required. `python -P -E scripts/ap-eapcet/figures.py <paper>`, then LOOK at
    `figures/<paper>/sheet.png`. The watermark gate can flag clean option sheets (anti-aliased
    Telugu): look at the crop and set `"watermark": "none"` on the question if it is clean.
+   **Settle every crop BEFORE `commit.ts --apply`.** Figure bytes are part of `content_hash`, so a
+   re-cropped figure re-applied inserts a NEW row beside the old one (2026-12-11: 4 duplicates on
+   ts-2025-0429-s2, deleted while still PRIVATE). After a re-crop on a committed paper, delete the
+   stale PRIVATE rows (same `question_number`, older `created_at`) before going PUBLIC.
+   TS strip crops that include option labels: the sheet prints the key's digit ("4.") in small
+   green type just left of the option number. `tspages.clean` (blind) whitens that margin since
+   2026-12-11; still LOOK beside the (A)-(D) labels on the sheet.
+   Strip crops often catch a sliver of the line above (a cut text row) or cut the option
+   labels below: on 2026-12-11 9 of 11 crops on ts-2025-0430-s1 did. Count the dark pixels in
+   each figure's first and last rows; a short dark run then a blank band at the top is a
+   sliver to trim. TS Q1: when the cover's notes push Q1's stem to the foot of the page before
+   its options, `tspages.index` reaches back into that page (fixed 2026-12-11).
 6. **Key**: `npx tsx scripts/ap-eapcet/buildkey.ts <paper>` writes `data/<paper>.key.json` from
    the ticks with each `keyOverride` applied.
 7. **Commit** from the main checkout (never copy `.env.local` into a worktree):

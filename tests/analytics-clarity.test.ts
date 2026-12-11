@@ -39,7 +39,7 @@ describe("shouldLoadClarity", () => {
     // Mirrors the middleware matcher + the superadmin console + the org-scoped
     // paper/book surfaces (the CLAUDE.md list of where organizations.name renders).
     expect(CLARITY_EXCLUDED_PREFIXES).toEqual(
-      expect.arrayContaining(["/dashboard", "/superadmin", "/account", "/upload", "/uploads", "/papers", "/books"]),
+      expect.arrayContaining(["/dashboard", "/superadmin", "/account", "/upload", "/uploads", "/papers", "/books", "/data"]),
     );
   });
 

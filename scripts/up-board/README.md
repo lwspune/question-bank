@@ -3,7 +3,9 @@
 Uttar Pradesh Madhyamik Shiksha Parishad, the largest school board in India
 (~54 lakh candidates a year). Scope (owner, 2026-11-17): **2025 + 2026**,
 Class 10 Mathematics (822) + Science (824), Class 12 Mathematics (324),
-Physics (346), Chemistry (347), Biology (348). Exams `UP Board Class 10` /
+Physics (346), Chemistry (347), Biology (348). Widened 2026-12-11 (owner):
+Class 12 Mathematics, Physics and Chemistry **2023 + 2024** too, and Class 12
+Biology 2023-2026. Exams `UP Board Class 10` /
 `UP Board Class 12`. Why each choice was made: the header of `config.ts`.
 
 ## Sources
@@ -11,7 +13,7 @@ Physics (346), Chemistry (347), Biology (348). Exams `UP Board Class 10` /
 UPMSP publishes no past papers (only next year's model papers) and **no
 answer key or marking scheme**. The papers are scans of the board's print from
 upboardonline.com, saved under `C:\Vilas\PYQVault\UP_Board\PYQPs\` with the
-site's file names. 82 papers: about seven SERIES per subject a year, and the
+site's file names. 135 papers: about seven SERIES per subject a year, and the
 series are different papers on one pattern.
 
 Every scan carries the hoster's address (in the footer and sometimes inside a
@@ -27,6 +29,9 @@ the other language's copy where that one is clean (`figure.note` says so).
 | 2025-822-BV | scan skips pages 5-7, the English MCQs |
 | 2026 Biology EK, EM | 4 of 7 pages |
 | 2025-324-IC | pages 7-8 are the hoster's "MISSING PAGE" placeholders |
+
+**Rows left out**: 2023-348-CH Q1(d), its English options cut off in the scan,
+so CH ships 69 of its 70 marks and has no /question-papers page.
 
 **Rows that ship English-only** (`hiMissing`: the scan lost that row's Hindi;
 we never translate the board's paper): 2025 Science CL B6 (i), 2026 Science
@@ -48,18 +53,39 @@ plane of polarisation); **Chemistry 14 papers, 708 rows** (the passes agreed on
 right options, 2026 EF Q1(a) and 2025 KF Q1(a) NaCl vs CaCl2 at 1% by mass,
 2025 KF Q1(e) 4 vs 5 amines). Six Chemistry rows test a topic the current NCERT
 book dropped (Schmidt, Frankland, Tischenko, chlorine, propyne): filed on the
-closest subtopic, `_flag` starts `NO CHAPTER:`. **Biology skipped** (owner,
-2026-11-17): its papers are rendered but not transcribed.
+closest subtopic, `_flag` starts `NO CHAPTER:`.
 
-**PUBLIC since 2026-11-17** (all 2,759 rows). Registry `up-board-10` /
+**2026-12-11: Class 12 2023 + 2024 and Biology 2023-2026**, 64 papers, 2,415
+rows (37 were already in the bank as another series' copy, so 2,378 new):
+Mathematics 12 papers, Physics 13, Chemistry 14 (2023 + 2024), Biology 25
+(2023-2026; 2026 EK, EM left out above). Both passes in the main session; every
+MCQ agreed after six were settled as grace (`data/*.settled.json`, a notice in
+both languages): Chemistry 2023 CB Q1(e), 2024 GB Q1(d); Biology 2023 CL
+Q1(c), 2025 KL Q1(a), 2026 EH Q1(ii), EI Q1(iv). Misprints both prints share
+are answered with a `**Note:**` in the solution. The papers examine chapters
+the rationalised NCERT book dropped (the plane, the solid state, surface
+chemistry, metallurgy, the p-block): `config.ts` `EXTRA_CHAPTERS`, old NCERT
+names, so the 2023-2024 rows file under a real chapter. Class 12 now: **Maths
+25 papers, 846 rows; Physics 26, 904; Chemistry 28, 1,385; Biology 25, 850**.
+
+**PUBLIC since 2026-11-17** (all 2,759 rows; the 2,378 of 2026-12-11 PUBLIC
+the same day). Registry `up-board-10` /
 `up-board-12` open in Hindi (`defaultLang`). /question-papers: 67 papers
 written UNPUBLISHED (`npm run papers:build -- --exam=up-board-1x`), their
-printed "attempt any N" rules in `data/attempt-rules.json`. Chapter tests: 35
-built as DRAFTS (`scripts/mocks/build-sectional.ts --exam=up-board-1x`).
-**Push day:** publish both (`papers:build -- --exam=up-board-10 --apply
---publish`, same for 12; `build-sectional.ts --exam=up-board-1x --apply
---publish`) in the same step as the push. The empty Biology subject row under
-UP Class 12 is still in the bank (delete declined).
+printed "attempt any N" rules in `data/attempt-rules.json` (Maths Q7-Q9 "any one
+part", Biology "any two of the following"). Chapter tests: 35 built as DRAFTS
+(`scripts/mocks/build-sectional.ts --exam=up-board-1x`). 2026-12-11: 63 more
+Class 12 papers written UNPUBLISHED (103 in all) and 15 more chapter tests as
+DRAFTS (Biology joined the chapter-test paper, 4 tests).
+
+On 2026-12-11 `papers:build -- --exam=up-board-12 --apply` (no `--publish`)
+took the 40 live 2025-2026 Class 12 papers off /question-papers for about 15
+minutes: both builders wrote the flag on every row. Since then a rebuild keeps
+a live paper or test live (`src/lib/builders/keepLive.ts`).
+**Push day:** publish in the same step as the push. Papers: `papers:build --
+--exam=up-board-12 --apply --publish` (all 103, the live 40 stay live).
+Chapter tests: `build-sectional.ts --exam=up-board-12 --apply --publish` (all
+25; the first 10 are already live).
 
 ## Language
 

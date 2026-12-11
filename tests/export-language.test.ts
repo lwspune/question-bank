@@ -101,3 +101,16 @@ describe("a print language in the PDF", () => {
   });
 });
 
+
+/**
+ * Bengali (WBJEE, 2026-12-11): the PDF bundles Noto Serif Bengali, so a PDF prints a
+ * Bengali question in Bengali, as the Word file does.
+ */
+describe("Bengali in a download", () => {
+  const bn = base({ translations: { bn: { text: "কে লিখেছেন ?", context: null, options: { A: "এক", B: "দুই" } } } });
+
+  it("is printed in Bengali in a PDF and in Word", () => {
+    expect(applyExportLanguage([bn], "both", englishOnlyFor("pdf"))[0].text).toBe("কে লিখেছেন ?\n\nWho wrote it ?");
+    expect(applyExportLanguage([bn], "both", englishOnlyFor("docx"))[0].text).toBe("কে লিখেছেন ?\n\nWho wrote it ?");
+  });
+});

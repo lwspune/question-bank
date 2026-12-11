@@ -57,7 +57,7 @@ export type ChatExamFact = {
   /** Exam is ingested-but-private: must never be surfaced or recommended. */
   noPublicContent: boolean;
   /** The second language its questions are printed in, beside English (a `bilingual` exam). */
-  secondLang?: "mr" | "hi" | "ml" | "te";
+  secondLang?: "mr" | "hi" | "ml" | "te" | "bn";
   /** Needs no pass (`passScope: "free"`). Said only on intl, where it decides whether a pass is offered. */
   free?: boolean;
 };
@@ -65,7 +65,7 @@ export type ChatExamFact = {
 /** Which site V is answering on (2026-11-19): www, or intl.pyqvault.com. */
 export type ChatSite = "pyqvault" | "intl";
 
-const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi", ml: "Malayalam", te: "Telugu" };
+const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi", ml: "Malayalam", te: "Telugu", bn: "Bengali" };
 
 /**
  * One registry entry as V's fact. A `bilingual` exam prints Marathi unless it
@@ -75,7 +75,7 @@ const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr:
  */
 export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> | null): ChatExamFact {
   const declared = "secondLang" in e ? (e as { secondLang?: unknown }).secondLang : undefined;
-  const secondLang = e.bilingual ? (declared === "hi" || declared === "ml" || declared === "te" ? declared : "mr") : undefined;
+  const secondLang = e.bilingual ? (declared === "hi" || declared === "ml" || declared === "te" || declared === "bn" ? declared : "mr") : undefined;
   return {
     slug: e.slug,
     displayName: e.displayName,
@@ -275,7 +275,7 @@ export const NAV_FACTS: readonly string[] = [
   `/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account). Its projected score shows once their papers have tested chapters worth a quarter of the paper's marks; before that it shows how many answers were right. ${ANSWER_OR_SKIP_V_FACT}`,
   "/me/map: a student's mastery map (needs a free account): for each subject, how many of the exam's chapters are mastered, practising or not started, a tile per started chapter with a dot per subtopic, and every chapter not started yet, worth the most in a paper first.",
   "/me: a student's own home page: what to do next (needs a free account). Once they have answered questions, its top card shows a bar per exam (or per subject of the exam in focus) splitting every chapter into mastered (70%+ over 3+ answers), practising and not started, with their waiting mistakes as a Fix them link under it.",
-  "Exam circles (2026-11-26: renamed from Exam rooms; call them circles): the round chat button at the bottom left of every page (signed-in students; V is the one at the bottom right), also in the account menu as Exam circles. One group chat per exam, and a student sees the circles for the exams on their profile, each with Join. A student picks a circle nickname when joining (other students never see their real name) and can change it from the circle's menu. Each circle gets three past questions a day, at 7 am, 1 pm and 7 pm (India time), the newest one pinned; earlier ones stay in the chat and can still be answered. After answering, the card says what share of students got it right (every answer to it on PYQ Vault: mocks, the bank, drill, circles) and, for a question that keeps coming back, how often it was asked in past papers. Then students' doubts and replies, and an Ask V button on a doubt that gets V's answer posted in the circle. A message asking for tips on a subject (\"Tips for maths\", \"how to get full marks in physics\") gets V's link to our tips post for that exam and subject straight away, when one exists. Any message can get a reaction: press and hold it (or tap its smiley) and pick one of six (thumbs up, heart, laughing, surprised, thank you, fire); one per student per message, tap it again to take it away, and students see how many gave each, not who. Phone numbers, emails, links and social media handles cannot be posted, and Report hides a message after 3 reports. For focused study the button can be hidden for 2 hours or until turned back on, from the circles list's menu or on /account; the circles stay open from the account menu. To see another exam's circle, add that exam on /account.",
+  "Exam circles (2026-11-26: renamed from Exam rooms; call them circles): the round chat button at the bottom left of every page (signed-in students; V is the one at the bottom right), also in the account menu as Exam circles. One group chat per exam, and a student sees the circles for the exams on their profile, each with Join. A student picks a circle nickname when joining (other students never see their real name) and can change it from the circle's menu. Each circle gets three past questions a day, at 7 am, 1 pm and 7 pm (India time), the newest one pinned; earlier ones stay in the chat and can still be answered. After answering, the card says what share of students got it right (every answer to it on PYQ Vault: mocks, the bank, drill, circles) and, for a question that keeps coming back, how often it was asked in past papers. On an exam whose questions are also printed in Hindi, Marathi or another language (MPSC, RAS, SSC, UP Board, MH SSC 10 and others), the question card has the same language switch as the bank and mocks (English, that language, Both) and follows the student's choice; UP Board's opens in Hindi. Then students' doubts and replies, and an Ask V button on a doubt that gets V's answer posted in the circle. A message asking for tips on a subject (\"Tips for maths\", \"how to get full marks in physics\") gets V's link to our tips post for that exam and subject straight away, when one exists. Any message can get a reaction: press and hold it (or tap its smiley) and pick one of six (thumbs up, heart, laughing, surprised, thank you, fire); one per student per message, tap it again to take it away, and students see how many gave each, not who. Phone numbers, emails, links and social media handles cannot be posted, and Report hides a message after 3 reports. For focused study the button can be hidden for 2 hours or until turned back on, from the circles list's menu or on /account; the circles stay open from the account menu. To see another exam's circle, add that exam on /account.",
   "Build a practice test: a button in this chat window; V builds a test from the chapters, length and difficulty the student picks.",
   "How's my progress: a button beside it in this chat window for a signed-in student who has practised; it shows a card of their own numbers (this week's answers, mistakes fixed, exam covered, mocks, chapters, notes read) with Fix my mistakes (/drill) and View full performance (/performance).",
   "My plan for today: a button in this chat window for a student already on the board plan; it pins today's card of board plan tasks at the top of this chat for the day, each task linked to its work. The board plan is only in this chat and takes no new starters.",

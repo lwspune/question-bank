@@ -96,6 +96,28 @@ export const CRON_CODE = `exports.handler = async () => {
 };
 `;
 
+/**
+ * The data API's nightly snapshot caller (2026-12-11, migration 0345): at 00:30 IST it GETs the
+ * snapshot route, which builds one exam per call and says how many remain, and calls again until
+ * none do. Stops a call short of its own time limit; a failed call is logged and thrown (the next
+ * night tries again, and the partner keeps yesterday's file). CommonJS, inline, like CRON_CODE.
+ */
+export const SNAPSHOT_CRON_CODE = `exports.handler = async (event, context) => {
+  for (let call = 1; call <= 200; call++) {
+    if (context.getRemainingTimeInMillis() < 70000) throw new Error("data snapshots: out of time after " + (call - 1) + " calls");
+    const res = await fetch(process.env.CRON_URL, {
+      headers: { authorization: "Bearer " + process.env.CRON_SECRET },
+      signal: AbortSignal.timeout(65000),
+    });
+    const body = (await res.text()).slice(0, 500);
+    console.log("data snapshots: HTTP " + res.status + " " + body);
+    if (!res.ok) throw new Error("data snapshots failed: HTTP " + res.status);
+    if (JSON.parse(body).remaining === 0) return;
+  }
+  throw new Error("data snapshots: still exams left after 200 calls");
+};
+`;
+
 export const NOINDEX_CODE = `function handler(event) {
   var ours = ${JSON.stringify(OUR_DOMAINS)};
   var h = event.request.headers.host;
@@ -602,6 +624,56 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
         },
       },
 
+      // The data API's nightly snapshot build (0345): 00:30 IST, before the 01:00 sync window.
+      DataSnapshotLogs: logGroup(`${PREFIX}-data-snapshots`),
+      DataSnapshotFunction: {
+        Type: "AWS::Lambda::Function",
+        DependsOn: ["DataSnapshotLogs"],
+        Properties: {
+          FunctionName: `${PREFIX}-data-snapshots`,
+          Role: { "Fn::GetAtt": ["CronFunctionRole", "Arn"] },
+          Runtime: RUNTIME,
+          Handler: "index.handler",
+          Code: { ZipFile: SNAPSHOT_CRON_CODE },
+          Architectures: ["arm64"],
+          MemorySize: 128,
+          Timeout: 900,
+          Environment: {
+            Variables: {
+              CRON_SECRET: { Ref: "CronSecret" },
+              CRON_URL: {
+                "Fn::If": [
+                  "HasDomains",
+                  { "Fn::Sub": ["https://${D}/api/cron/data-snapshots", { D: { "Fn::Select": [0, { "Fn::Split": [",", { Ref: "Domains" }] }] } }] },
+                  { "Fn::Sub": "https://${Distribution.DomainName}/api/cron/data-snapshots" },
+                ],
+              },
+            },
+          },
+        },
+      },
+      DataSnapshotRetries: {
+        Type: "AWS::Lambda::EventInvokeConfig",
+        Properties: { FunctionName: { Ref: "DataSnapshotFunction" }, Qualifier: "$LATEST", MaximumRetryAttempts: 0 },
+      },
+      DataSnapshotRule: {
+        Type: "AWS::Events::Rule",
+        Properties: {
+          ScheduleExpression: "cron(0 19 * * ? *)",
+          State: { "Fn::If": ["CronOn", "ENABLED", "DISABLED"] },
+          Targets: [{ Id: "data-snapshots", Arn: { "Fn::GetAtt": ["DataSnapshotFunction", "Arn"] } }],
+        },
+      },
+      DataSnapshotPermission: {
+        Type: "AWS::Lambda::Permission",
+        Properties: {
+          FunctionName: { Ref: "DataSnapshotFunction" },
+          Action: "lambda:InvokeFunction",
+          Principal: "events.amazonaws.com",
+          SourceArn: { "Fn::GetAtt": ["DataSnapshotRule", "Arn"] },
+        },
+      },
+
       AlertTopic: {
         Type: "AWS::SNS::Topic",
         Properties: {
@@ -613,6 +685,7 @@ export function buildProdTemplate({ output, codeMode, settingNames }) {
       ServerThrottlesAlarm: alarm("Throttles", 1, "Server throttled: concurrency limit reached"),
       RevalidationErrorsAlarm: alarm("Errors", 10, "Page rebuilds: 10+ errors in 5 minutes", "RevalidationFunction"),
       PaymentCheckErrorsAlarm: alarm("Errors", 1, "Payment check failed (next try in 30 minutes; Vercel Cron until the switch)", "CronFunction"),
+      DataSnapshotErrorsAlarm: alarm("Errors", 1, "Data API snapshot build failed (partners keep the last file; next try 00:30 IST)", "DataSnapshotFunction"),
     },
     Outputs: {
       SiteUrl: { Value: { "Fn::Sub": "https://${Distribution.DomainName}" } },

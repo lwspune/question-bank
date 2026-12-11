@@ -18,9 +18,14 @@ export type SubmitResult = GradeResult & {
   billingLive: boolean;
 };
 
-/** The /notes deep-link for a question's concept, or null if unmapped. */
+/**
+ * The /notes deep-link for a question's concept, or null if unmapped. With no
+ * subtopic it is the chapter page: a vocab past question whose word has no notes
+ * entry still links to the Vocabulary notes (migration 0342).
+ */
 export function notesHrefFor(q: GradingQuestion): string | null {
-  if (!q.subjectRoute || !q.chapterSlug || !q.subtopicSlug) return null;
+  if (!q.subjectRoute || !q.chapterSlug) return null;
+  if (!q.subtopicSlug) return `/notes/${q.subjectRoute}/${q.chapterSlug}`;
   const anchor = q.conceptSlug ? `#${q.conceptSlug}` : "";
   return `/notes/${q.subjectRoute}/${q.chapterSlug}/${q.subtopicSlug}${anchor}`;
 }

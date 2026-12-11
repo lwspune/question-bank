@@ -34,8 +34,12 @@ export type MockAnswerKey =
  * the correct set, the penalty for anything else. "partial" (UCEED 2022 on, IIT Bombay's printed
  * rule from 2023): full marks for the exact set, and when some correct options are missing but no
  * wrong one is ticked, one mark per correct tick (+3 / +2 / +1); the penalty otherwise.
+ * "proportional" (WBJEE Category 3, printed on every booklet): full marks for the exact set,
+ * and when some correct options are missing but no wrong one is ticked, the marks times the
+ * share of correct options ticked (2 x 1/3 on a three-option key); a wrong tick scores the
+ * section's penalty, which WBJEE sets at 0.
  */
-export type MsqScheme = "exact" | "partial";
+export type MsqScheme = "exact" | "partial" | "proportional";
 
 /**
  * One student's saved response, mirroring the two `attempt_answers` columns
@@ -164,6 +168,9 @@ export function msqMarks(
   if (outcome === "blank") return 0;
   if (outcome === "exact") return marks;
   if (outcome === "partial" && scheme === "partial") return new Set(r?.selectedLabels ?? []).size;
+  if (outcome === "partial" && scheme === "proportional") {
+    return (marks * new Set(r?.selectedLabels ?? []).size) / new Set(correct).size;
+  }
   return negMarks;
 }
 

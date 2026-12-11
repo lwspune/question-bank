@@ -1,0 +1,36 @@
+"""Fold a batch of transcribed questions into data/<paper>.questions.json.
+
+    python -P -E scripts/wbjee/merge.py <paper> <batch.json>
+
+The batch is a JSON list of questions (README.md, "The loop"). A question already in the file
+is replaced by the batch's copy, so a re-read batch overwrites its earlier draft. Prints which
+question numbers are still missing (75 for Mathematics, 80 for Physics and Chemistry).
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def main():
+    paper, batch = sys.argv[1], sys.argv[2]
+    path = os.path.join(HERE, "data", f"{paper}.questions.json")
+    total = 75 if paper.endswith("-maths") else 80
+    data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"year": int(paper[:4]), "questions": []}
+    new = json.load(open(batch, encoding="utf-8"))
+    byn = {q["n"]: q for q in data["questions"]}
+    for q in new:
+        if not isinstance(q.get("n"), int):
+            sys.exit(f"a question without a number: {str(q)[:80]}")
+        byn[q["n"]] = q
+    data["questions"] = [byn[n] for n in sorted(byn)]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    missing = [n for n in range(1, total + 1) if n not in byn]
+    print(f"{paper}: {len(byn)} questions; added/replaced {sorted(q['n'] for q in new)}; missing {len(missing)}" + (f" (first {missing[:5]})" if missing else ""))
+
+
+if __name__ == "__main__":
+    main()

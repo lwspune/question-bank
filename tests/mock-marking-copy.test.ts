@@ -74,7 +74,7 @@ describe("markingCopy", () => {
 });
 
 describe("sectionMarkingLines: marking per section, when the sections differ", () => {
-  const q = (sectionKey: string, marks: number, negMarks: number, msqScheme?: "exact" | "partial") => ({
+  const q = (sectionKey: string, marks: number, negMarks: number, msqScheme?: "exact" | "partial" | "proportional") => ({
     sectionKey,
     marks,
     negMarks,
@@ -109,6 +109,18 @@ describe("sectionMarkingLines: marking per section, when the sections differ", (
       },
       { label: "Multiple choice", count: 1, text: "+3 for a correct answer, -0.71 for a wrong one." },
     ]);
+  });
+
+  it("states WBJEE's three categories, Category 3 with its proportional marks and no penalty", async () => {
+    const { sectionMarkingLines } = await import("@/lib/mocks/marking");
+    const sections = [
+      { key: "cat1", label: "Category 1", count: 1 },
+      { key: "cat2", label: "Category 2", count: 1 },
+      { key: "cat3", label: "Category 3", count: 1 },
+    ];
+    expect(sectionMarkingLines(sections, [q("cat1", 1, -0.25), q("cat2", 2, -0.5), q("cat3", 2, 0, "proportional")])?.[2].text).toBe(
+      "+2 when you tick every correct option and no wrong one; when some are missing and none is wrong, +2 shared out by the correct options you ticked; 0 if you tick a wrong one, no negative marking."
+    );
   });
 
   it("says when multiple-select has no partial marks", async () => {
