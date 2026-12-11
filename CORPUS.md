@@ -200,6 +200,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
 
+## WBJEE (`wbjee`, PUBLIC 2026-12-11)
+
+**Source.** WBJEEB's own booklets from wbjeeb.nic.in, 2019, 2020 and 2022-2025 (2021 not on the site; nothing before 2019 by the owner's choice), Mathematics (75 q) and Physics + Chemistry (80 q) each, English then Bengali, read from page pictures (`C:\Vilas\PYQVault\WBJEE\`). Keyed from WBJEEB's FINAL keys for 2022-2025 by the booklet's set; 2019 and 2020 have no key, so their answers are ours from two independent blind solves. Runbook: `scripts/wbjee/README.md`.
+
+**Outcome.** 930 rows PUBLIC, each with its Bengali print as a translation (lang `bn`, migration 0343), 12 mocks. Against the final key a blind solve agreed on all but a handful a booklet (e.g. 2022 Mathematics 75/75, 2025 Physics and Chemistry 79/80); WBJEEB's withdrawn questions, two-reading prints and our few overrides of a plainly wrong key carry a notice and ride as grace: 46 across the 12 mocks.
+
+**Traps.** (1) Read every crop box off `pages.py zoom`'s grid: estimates from the plain page put 13 of 2025-pc's crops on the wrong lines. (2) The 2019 Mathematics scan has faded bands; stretch contrast before deciding text is absent, and take a lost English line from the Bengali. (3) 2025 prints no set mark: `compare.py` reports agreement per set. (4) Category 3 answers must be lists, and no dash in Bengali.
+
 ## TS EAPCET (`ts-eapcet-engineering` · `ts-eapcet-agriculture`, PUBLIC 2026-12-10/11)
 
 **Source.** TGCHE's master papers of 2025 and 2026, all 18 shifts (Engineering 2-4 May 2025 and 9-11 May 2026; Agriculture and Pharmacy 29-30 April 2025 and 4-5 May 2026), from AglaSem's re-hosted page images (`C:\Vilas\PYQVault\TS_EAPCET\`, 100 dpi JPGs, page 1 an AglaSem cover). The same TCS print as AP, English then Telugu, but the ticks are TGCHE's FINAL key, and a dropped question carries a blue "Full Marks is being awarded" note. It runs on the AP lane (`scripts/ap-eapcet/`, front end `tspages.py`, paper ids `ts-<year>-<MMDD>-s<shift>`). No agents.

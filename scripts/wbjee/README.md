@@ -57,5 +57,14 @@ Every question is an **English row with its Bengali print stored as a translatio
 8. Flip the paper PUBLIC (psql), add its id to `scripts/mocks/wbjeeSittings.ts`, then
    `npx tsx --env-file=.env.local <worktree>/scripts/mocks/build.ts --paper=wbjee --apply --publish`.
 
+## 2019 and 2020: no key
+
+WBJEEB published no key for either year, so each answer is ours. Each booklet was solved twice,
+independently and blind: a second solver never saw the first one's drafts. Agreement: 2020
+Mathematics 74/75 and 2020 Physics and Chemistry 79/80; every difference was solved a third time
+by hand. A question with a print flaw both solvers met (two options right, no exact option, a
+missing value) keeps the intended answer with a `defect`, so it rides as grace. Earlier sittings
+(before 2019) are out of scope: the owner keeps the bank to 2019 onwards.
+
 **No dash in Bengali** (" – " is refused): a hyphen, a colon or a full stop. Bengali inside
 maths goes in `\text{}`.
