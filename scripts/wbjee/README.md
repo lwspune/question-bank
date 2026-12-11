@@ -26,6 +26,11 @@ Every question is an **English row with its Bengali print stored as a translatio
 - Our booklets are Set A: 2022 prints "A"; 2019, 2020, 2023 and 2024 print the square, which is
   Set A in the key's legend. 2025 prints no set mark: `compare.py` reports the agreement with
   each set, and the booklet's own set agrees with nearly every question.
+- **The 2019 Mathematics scan has faded bands** (traces of ink, nothing readable even after
+  contrast stretching). Q49's English stem and Q52's English options (C)-(D) were taken from the
+  Bengali, which prints the same symbols; Q10 and Q56 have no readable Bengali (`bnMissing`).
+  Q56 lost the lower half of its stem in both languages; it was completed as
+  lim (x/p)[q/x], the wording the question circulates under, and carries a notice on option (A).
 
 ## The loop, per booklet
 
