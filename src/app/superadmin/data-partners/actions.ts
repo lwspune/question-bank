@@ -17,6 +17,7 @@ import {
   removePartnerLogin,
   resetPartnerLoginPassword,
   setPartnerGrant,
+  setPartnerLanguages,
   updatePartner,
 } from "@/lib/dataApi/partnerAdmin";
 import { cancelPartnerKey, createPartnerKey } from "@/lib/dataApi/portalService";
@@ -71,6 +72,20 @@ export async function updatePartnerAction(partnerId: string, form: PartnerForm &
     return { ok: true };
   } catch (e) {
     return failed("save the partner", e);
+  }
+}
+
+export async function setLanguagesAction(partnerId: string, languages: string[]): Promise<Result> {
+  const g = await gate();
+  if (!g.ok) return g;
+  if (!isId(partnerId)) return { ok: false, error: "No such partner." };
+  try {
+    const r = await setPartnerLanguages(createSupabaseAdminClient(), partnerId, languages);
+    if (!r.ok) return { ok: false, error: r.message };
+    revalidatePath(page(partnerId));
+    return { ok: true };
+  } catch (e) {
+    return failed("save the languages", e);
   }
 }
 

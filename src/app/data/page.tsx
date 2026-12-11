@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { loadOverview } from "@/lib/dataApi/portalService";
+import { languageName } from "@/lib/dataApi/languages";
 import type { AccessStatus } from "@/lib/dataApi/portal";
 import PortalShell, { NoAccess } from "./_components/PortalShell";
 import { requirePortalAccount } from "./_components/session";
@@ -48,6 +49,11 @@ export default async function DataOverviewPage() {
 
       <section aria-labelledby="exams" className="mt-8">
         <h2 id="exams" className="text-lg font-semibold">Licensed exams</h2>
+        {partner.languages.length ? (
+          <p className="mt-1 text-sm text-muted-foreground">
+            Languages: English, {partner.languages.map(languageName).join(", ")}. Each language has its own full copy.
+          </p>
+        ) : null}
         {overview.exams.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">No exams are switched on yet. We switch them on once your contract is signed.</p>
         ) : (
@@ -100,6 +106,33 @@ export default async function DataOverviewPage() {
                       ) : (
                         <span className="text-xs text-muted-foreground">First copy is built tonight at about 00:30 IST.</span>
                       )}
+                      {e.languages.length ? (
+                        <ul className="mt-3 space-y-2 border-t pt-2">
+                          {e.languages.map((l) => (
+                            <li key={l.code}>
+                              <div className="text-xs">
+                                <span className="font-medium">{l.name}</span>
+                                <span className="text-muted-foreground">
+                                  {" "}· {l.questionCount.toLocaleString("en-IN")} {l.questionCount === 1 ? "question" : "questions"}
+                                  {l.latestFile
+                                    ? ` · built ${formatIstDateTime(l.latestFile.builtAt)} · ${formatBytes(l.latestFile.bytes)}`
+                                    : " · first copy is built tonight at about 00:30 IST"}
+                                </span>
+                              </div>
+                              {l.latestFile && e.status === "active" ? (
+                                <a
+                                  href={`/download/${e.slug}/${l.code}`}
+                                  className="mt-0.5 inline-flex items-center gap-1 text-sm font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                  aria-label={`Download the ${l.name} copy of ${e.name}`}
+                                >
+                                  <Download className="h-3.5 w-3.5" aria-hidden />
+                                  Download {l.name}
+                                </a>
+                              ) : null}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </td>
                   </tr>
                 ))}

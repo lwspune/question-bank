@@ -8,7 +8,7 @@ import { listExamOptions, loadPartnerDetail } from "@/lib/dataApi/partnerAdmin";
 import { partnerStatusLabel } from "@/lib/dataApi/partnerAdminRules";
 import { PORTAL_MAX_ACTIVE_KEYS, istToday } from "@/lib/dataApi/portal";
 import { formatIstDateTime } from "@/app/data/_components/format";
-import { DetailsSection, ExamsSection, KeysSection, LoginsSection } from "./PartnerDetailClient";
+import { DetailsSection, ExamsSection, KeysSection, LanguagesSection, LoginsSection } from "./PartnerDetailClient";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +50,7 @@ export default async function DataPartnerPage({ params }: { params: Promise<{ id
         <DetailsSection partner={partner} />
         <LoginsSection partnerId={partner.id} logins={detail.logins} />
         <ExamsSection partnerId={partner.id} grants={detail.grants} examOptions={examOptions} today={istToday(now)} />
+        <LanguagesSection partnerId={partner.id} languages={partner.languages} />
         <KeysSection partnerId={partner.id} keys={detail.keys} max={PORTAL_MAX_ACTIVE_KEYS} />
       </main>
     </>

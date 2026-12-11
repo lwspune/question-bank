@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatDay, formatIstDateTime } from "@/app/data/_components/format";
 import { PARTNER_STATUSES, partnerStatusLabel } from "@/lib/dataApi/partnerAdminRules";
+import { DATA_LANGUAGES } from "@/lib/dataApi/languages";
 import type { PartnerGrant, PartnerLogin, PartnerRow } from "@/lib/dataApi/partnerAdmin";
 import type { PortalKey } from "@/lib/dataApi/portalService";
 import type { AccessStatus } from "@/lib/dataApi/portal";
@@ -26,6 +27,7 @@ import {
   removeLoginAction,
   resetLoginPasswordAction,
   setGrantAction,
+  setLanguagesAction,
   updatePartnerAction,
 } from "../actions";
 
@@ -475,6 +477,67 @@ export function ExamsSection({
           />
         </div>
       ) : null}
+    </Section>
+  );
+}
+
+// ─── Languages ─────────────────────────────────────────────────────────────
+
+export function LanguagesSection({ partnerId, languages }: { partnerId: string; languages: string[] }) {
+  const router = useRouter();
+  const [picked, setPicked] = useState<string[]>(languages);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const changed = picked.length !== languages.length || picked.some((l) => !languages.includes(l));
+
+  function toggle(code: string, on: boolean) {
+    setPicked((cur) => (on ? [...cur, code] : cur.filter((c) => c !== code)));
+  }
+
+  async function onSave(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const r = await setLanguagesAction(partnerId, picked);
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.error);
+      toast.error(r.error);
+      return;
+    }
+    toast.success("Languages saved");
+    router.refresh();
+  }
+
+  return (
+    <Section title="Languages" id="languages-title">
+      <p className="text-sm text-muted-foreground">
+        English is always sent. A ticked language comes with every question that has it, in the API and as its own
+        nightly file per exam. Its first file is built tonight at about 00:30 IST.
+      </p>
+      <form onSubmit={onSave} className="space-y-4">
+        <fieldset>
+          <legend className="sr-only">Languages this company receives</legend>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {DATA_LANGUAGES.map((l) => (
+              <label key={l.code} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={picked.includes(l.code)}
+                  onChange={(e) => toggle(l.code, e.target.checked)}
+                  disabled={busy}
+                  className="h-4 w-4 rounded border-input accent-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                />
+                {l.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+        <Button type="submit" disabled={busy || !changed}>
+          {busy ? "Saving..." : "Save languages"}
+        </Button>
+      </form>
     </Section>
   );
 }
