@@ -123,10 +123,14 @@ describe("middleware matcher scope", () => {
       // The teacher site's pages (2026-12-05): www moves them to their own host
       // (lib/sites/teacher; tests/teacher-site.test.ts).
       const teacherPage = entry === "/teacher" || entry.startsWith("/teacher/");
+      // The partner portal's pages (2026-12-11): www moves them to data.pyqvault.com
+      // (lib/sites/data; tests/data-portal-pure.test.ts).
+      const dataPage = entry === "/data" || entry.startsWith("/data/");
       expect(
         homepage ||
           intlPage ||
           teacherPage ||
+          dataPage ||
           AUTH_PAGES.includes(entry) ||
           AUTH_PREFIXES.some(
             (p) => entry === p || entry.startsWith(p + "/")
@@ -147,5 +151,21 @@ describe("middleware matcher scope", () => {
   it("covers the sign-in and sign-up pages", async () => {
     const { config } = await import("@/middleware");
     for (const page of AUTH_PAGES) expect(config.matcher).toContain(page);
+  });
+});
+
+describe("the data portal's session rewrite", () => {
+  it("rewrites to the portal page", async () => {
+    const { rewriteWithSession } = await import("@/lib/supabase/middleware");
+    const res = await rewriteWithSession(new NextRequest("http://data.localhost:3000/keys"), "/data/keys");
+    expect(res.headers.get("x-middleware-rewrite")).toBe("http://data.localhost:3000/data/keys");
+  });
+
+  it("never redirects, signed in or not (the page decides)", async () => {
+    const { rewriteWithSession } = await import("@/lib/supabase/middleware");
+    mockUser = { id: "00000000-0000-0000-0000-000000000001" };
+    const res = await rewriteWithSession(new NextRequest("http://data.localhost:3000/login"), "/data/login");
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.headers.get("x-middleware-rewrite")).toBe("http://data.localhost:3000/data/login");
   });
 });

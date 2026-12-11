@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { routeHome, updateSession } from "@/lib/supabase/middleware";
+import { rewriteWithSession, routeHome, updateSession } from "@/lib/supabase/middleware";
 import { browseLandingRewrite } from "@/lib/questions/browseLandingRoute";
 import { readCountry } from "@/lib/acquisition/country";
 import {
@@ -11,7 +11,7 @@ import {
   type HostDecision,
 } from "@/lib/sites/intl";
 import { isTeacherHost, teacherFromWwwDecision, teacherHostDecision } from "@/lib/sites/teacher";
-import { dataHostDecision, isDataHost } from "@/lib/sites/data";
+import { dataFromWwwDecision, dataHostDecision, isDataHost, isPortalSessionPath } from "@/lib/sites/data";
 
 const SESSION_PREFIXES = ["/dashboard", "/account", "/upload", "/uploads"];
 
@@ -41,9 +41,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`${pathname}${search}`, INTL_ORIGIN), 308);
   }
   // data.pyqvault.com (2026-12-11): the data API for partner companies. /v1
-  // goes to the API routes, every other path to its 404; no session, ever.
+  // goes to the API routes (a key, never a session), the portal's pages to
+  // /data with the sign-in refreshed, every other path to the API's 404.
   if (isDataHost(host)) {
-    return apply(request, dataHostDecision(pathname, search)) ?? NextResponse.next();
+    const data = dataHostDecision(pathname, search);
+    if (data.kind === "rewrite" && isPortalSessionPath(data.path)) return rewriteWithSession(request, data.path);
+    return apply(request, data) ?? NextResponse.next();
   }
   // createquestionpaper.pyqvault.com (2026-12-05, TEACHER_SITE_SPEC.md): the
   // teacher site's pages live under /teacher; lib/sites/teacher.ts decides.
@@ -54,6 +57,9 @@ export async function middleware(request: NextRequest) {
   }
   const toTeacher = apply(request, teacherFromWwwDecision(host, pathname, search));
   if (toTeacher) return toTeacher;
+  // The partner portal's pages (2026-12-11): www moves them to the data host.
+  const toData = apply(request, dataFromWwwDecision(host, pathname, search));
+  if (toData) return toData;
   const decision = isIntlHost(host)
     ? intlHostDecision(pathname, search)
     : wwwHostDecision(host, pathname, search);
@@ -128,6 +134,9 @@ export const config = {
     // The teacher site's pages (2026-12-05): www moves them to their own host.
     "/teacher",
     "/teacher/:path*",
+    // The partner portal's pages (2026-12-11): www moves them to data.pyqvault.com.
+    "/data",
+    "/data/:path*",
     // IMAT
     "/exams/imat",
     "/notes/imat",
