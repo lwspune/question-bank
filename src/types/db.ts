@@ -1786,6 +1786,74 @@ export type Database = {
           },
         ]
       }
+      data_partner_reports: {
+        Row: {
+          category: string
+          created_at: string
+          details: string
+          exam_id: string
+          id: string
+          key_id: string | null
+          partner_id: string
+          question_id: string
+          reference: string | null
+          resolution_note: string | null
+          resolved_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          details: string
+          exam_id: string
+          id?: string
+          key_id?: string | null
+          partner_id: string
+          question_id: string
+          reference?: string | null
+          resolution_note?: string | null
+          resolved_at?: string | null
+          status?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          details?: string
+          exam_id?: string
+          id?: string
+          key_id?: string | null
+          partner_id?: string
+          question_id?: string
+          reference?: string | null
+          resolution_note?: string | null
+          resolved_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_partner_reports_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "data_partner_reports_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "data_api_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "data_partner_reports_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "data_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       data_partners: {
         Row: {
           contact_email: string
