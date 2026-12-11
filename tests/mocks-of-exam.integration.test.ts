@@ -9,6 +9,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { getPublishedMocks, getPublishedMocksOfExam } from "@/lib/mocks/query";
+import { SECOND_SEED_EXAM, SEED_EXAM, seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -28,9 +29,11 @@ describe.skipIf(!HAS_ENV)("published mocks of one exam", () => {
     anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
       auth: { persistSession: false },
     });
-    const { data, error } = await admin.from("exams").select("id, name").order("name").limit(2);
-    if (error || !data || data.length < 2) throw new Error(`need two exams in the test project: ${error?.message}`);
-    exams = data as { id: string; name: string }[];
+    // Two SEEDED exams by name (tests/helpers/seedExam.ts): "the first two by
+    // name" can be another test's own exam, deleted mid-run with our mocks.
+    exams = await Promise.all(
+      [SEED_EXAM, SECOND_SEED_EXAM].map(async (name) => ({ id: await seedExamId(admin, name), name })),
+    );
     // Two papers of the first exam (one a draft), one of the second.
     const rows = [
       { id: ids[0], exam: exams[0], status: "published", year: 2025 },

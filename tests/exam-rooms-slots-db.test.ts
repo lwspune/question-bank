@@ -19,6 +19,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const HAS_ENV =
@@ -174,7 +175,7 @@ describe.skipIf(!HAS_ENV)("exam room daily slots + answer tally (0304)", () => {
     expect((await admin.from("question_item_stats").insert([stat("now", qRow!.content_hash as string), stat("old", "stale-hash")])).error).toBeNull();
 
     // Mocks: two answered attempts (one right, one wrong) and one left blank, which must not count. 1 right of 2.
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     const { data: mock, error: mockErr } = await admin
       .from("mock_tests")
       .insert({

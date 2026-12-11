@@ -17,6 +17,7 @@ import { readOwnAnswerRows } from "@/lib/mocks/ownAnswers";
 import { loadSeenQuestionIds } from "@/lib/drill/query";
 import { readAnsweredQuestionIds } from "@/lib/practiceTests/seen";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -48,7 +49,7 @@ describe.skipIf(!HAS_ENV)("a student's own answer rows", () => {
     aliceId = a.user!.id;
     bobId = b.user!.id;
 
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     // Oldest PUBLIC rows: stable seed questions, never another run's transient fixture.
     const { data: qs } = await admin.from("questions").select("id").eq("visibility", "PUBLIC").order("created_at", { ascending: true }).limit(5);
     q = (qs ?? []).map((r) => r.id as string);

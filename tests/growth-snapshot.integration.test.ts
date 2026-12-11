@@ -25,7 +25,10 @@ const HAS_ENV =
   !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const RUN_ID = testRunId();
-const EXAM = `growthtest-${RUN_ID}`;
+// "zz " sorts this throwaway exam last, beside the other tests' own exams.
+// Named "growthtest-..." it sorted FIRST (the collation ignores case) and was
+// borrowed, then deleted, under mocks-rls (tests/test-db-sharing.test.ts).
+const EXAM = `zz growthtest-${RUN_ID}`;
 const CAMPAIGN = `growthtest-${RUN_ID}`;
 const PASSWORD = `growth-snapshot-${RUN_ID}`;
 const DAY = 86_400_000;

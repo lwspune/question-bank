@@ -15,6 +15,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { loadTogetherCard, readFriendFinishGroups } from "@/lib/practiceTests/togetherService";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -103,7 +104,7 @@ describe.skipIf(!HAS_ENV)("practice together loaders", () => {
         .from("entitlements")
         .insert({ user_id: ids[role], scope: "mocks", source: "manual", status: "active", note: `test ${RUN_ID}` });
     }
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     examId = exam!.id;
     const { data: rows } = await admin
       .from("questions")

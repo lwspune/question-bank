@@ -21,6 +21,7 @@ import { createBatch } from "@/lib/batches/admin";
 import { setMemberBranches } from "@/lib/members/admin";
 import { mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -123,12 +124,7 @@ describe.skipIf(!HAS_ENV)("batch roster RLS (migration 0083)", () => {
     await admin.from("batch_enrollments").insert({ batch_id: batchX, user_id: samId });
 
     // A mock + one attempt each, so a teacher has something to try to read.
-    const { data: exam } = await admin
-      .from("exams")
-      .select("id")
-      .order("name")
-      .limit(1)
-      .single();
+    const exam = { id: await seedExamId(admin) };
     const { data: q } = await admin
       .from("questions")
       .select("id")

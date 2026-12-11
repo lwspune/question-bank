@@ -20,6 +20,7 @@ import { createBatch } from "@/lib/batches/admin";
 import { setMemberBranches } from "@/lib/members/admin";
 import { mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -95,7 +96,7 @@ describe.skipIf(!HAS_ENV)("mock_assignments RLS (migration 0115)", () => {
     // Sam is enrolled in batch X; Nia is enrolled nowhere.
     await admin.from("batch_enrollments").insert({ batch_id: batchX, user_id: samId });
 
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     const { data: q } = await admin
       .from("questions")
       .select("id")
@@ -147,7 +148,7 @@ describe.skipIf(!HAS_ENV)("mock_assignments RLS (migration 0115)", () => {
   it("a teacher of another branch cannot assign to it", async () => {
     // A second mock is needed because (batch, mock) is unique — otherwise the
     // insert dies on the constraint and never reaches RLS.
-    const { data: exam } = await admin.from("exams").select("id").order("name").limit(1).single();
+    const exam = { id: await seedExamId(admin) };
     const { data: other } = await admin
       .from("mock_tests")
       .insert({
