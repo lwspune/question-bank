@@ -5,6 +5,7 @@ import { DATA_API_ERRORS } from "@/lib/dataApi/errors";
 import { CHANGE_REASONS } from "@/lib/dataApi/portal";
 import { newApiKey } from "@/lib/dataApi/keys";
 import { DATA_LANGUAGES } from "@/lib/dataApi/languages";
+import { REPORT_CATEGORIES, REPORT_STATUSES } from "@/lib/dataApi/reports";
 
 // data.pyqvault.com/docs shows the partner guide, the API's contract. These
 // checks keep the page and the API saying the same thing.
@@ -17,7 +18,7 @@ const allText = DATA_DOCS.map((b) => {
 
 describe("the docs page names what the API does", () => {
   it("lists every call", () => {
-    for (const call of ["GET /v1/exams", "GET /v1/exams/{exam}/snapshot", "GET /v1/changes", "GET /v1/questions/{id}"]) {
+    for (const call of ["GET /v1/exams", "GET /v1/exams/{exam}/snapshot", "GET /v1/changes", "GET /v1/questions/{id}", "POST /v1/reports", "GET /v1/reports", "GET /v1/reports/{id}"]) {
       expect(allText, call).toContain(call);
     }
   });
@@ -48,6 +49,13 @@ describe("the docs page names what the API does", () => {
     expect(allText).toContain("500 a day");
     expect(allText).toContain("60 calls a minute");
     expect(allText).toContain("01:00 to 04:00 IST");
+  });
+
+  it("explains reports: every category, every status and the daily limit", () => {
+    for (const c of Object.keys(REPORT_CATEGORIES)) expect(allText, c).toContain(`\`${c}\``);
+    for (const st of Object.keys(REPORT_STATUSES)) expect(allText, st).toContain(`\`${st}\``);
+    expect(allText).toContain("200 reports a day");
+    expect(allText).not.toContain("A call for sending reports through the API is planned");
   });
 
   it("explains translations: the field, the language files and every language code", () => {

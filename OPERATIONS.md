@@ -233,6 +233,8 @@ Companies that take the question bank through the data API. Everything is on **/
 4. The company signs in at data.pyqvault.com and makes its own keys (at most 5 working). Make one from the partner's page only when they ask; it is shown once.
 5. **Languages** (Phase 6a, migration 0347): tick the ones the contract names (Hindi, Marathi, Telugu, Bengali, Malayalam; none by default, English always). Questions then carry those translations in the API, and each language gets its own nightly file per exam. The first language file is built at 00:30 IST; for one at once, `npm run data:snapshots -- --exam=<slug> --lang=hi --apply` from the main checkout.
 
+**Reports from partners** (Phase 6b, migration 0348): a partner sends `POST /v1/reports` when its editors or students find a wrong question. The /superadmin card shows how many wait. Open **/superadmin/data-partners/reports** (oldest first): read the report, open the question with "Edit the question", fix it (the fix reaches every partner through the changes feed), then close the report as Fixed, No change needed or Duplicate with a note. The partner reads the note in the API and on the portal's Reports page, so write it to them. A closed report can be answered again to change the note. No email is sent for a new report (owner, 2026-12-11): check the card.
+
 **Status:** Paused = the API refuses every call (an unpaid invoice), the company keeps the data. Ended = refused, and the company must delete the data. **Set password** for a forgotten password; **Remove** deletes the login's account unless it also belongs to an organisation, another partner or the platform staff. Rules and writes: `lib/dataApi/partnerAdmin*.ts`.
 
 ### Score calculator booklet codes (migration 0324, 2026-12-06)

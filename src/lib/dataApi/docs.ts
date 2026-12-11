@@ -97,7 +97,7 @@ export const DATA_DOCS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "There are four calls, all `GET`, all under `https://data.pyqvault.com/v1`. Every reply is JSON in the same envelope: `{\"ok\": true, \"data\": ...}` on success and `{\"ok\": false, \"error\": {\"code\": ..., \"message\": ...}}` on failure."
+    "text": "There are seven calls, all under `https://data.pyqvault.com/v1`: four that read questions and three for reporting a question you think is wrong. Every reply is JSON in the same envelope: `{\"ok\": true, \"data\": ...}` on success and `{\"ok\": false, \"error\": {\"code\": ..., \"message\": ...}}` on failure."
   },
   {
     "kind": "table",
@@ -121,6 +121,18 @@ export const DATA_DOCS: DocBlock[] = [
       [
         "`GET /v1/questions/{id}`",
         "One question, latest version"
+      ],
+      [
+        "`POST /v1/reports`",
+        "Tells us a question is wrong; returns the report"
+      ],
+      [
+        "`GET /v1/reports`",
+        "Your reports of the last 90 days, with our answer"
+      ],
+      [
+        "`GET /v1/reports/{id}`",
+        "One report, with our answer"
       ]
     ]
   },
@@ -233,6 +245,110 @@ export const DATA_DOCS: DocBlock[] = [
     "text": "Returns one question in the same format as the snapshot file, for a quick check when an editor or a student reports a problem. A question you are not licensed for, or that left the bank, returns `404 not_found`."
   },
   {
+    "kind": "h3",
+    "text": "POST /v1/reports"
+  },
+  {
+    "kind": "p",
+    "text": "Tells us a question is wrong, so your editors and students can report a problem from inside your app. Send JSON with the question's `id`, a `category` and `details` in plain words. `reference` is optional: your own ticket or row id, up to 100 characters."
+  },
+  {
+    "kind": "code",
+    "lang": "json",
+    "text": "{\n  \"question_id\": \"0b6c3a51-2f0e-4c1a-9d7e-3f5a1b2c4d6e\",\n  \"category\": \"wrong_answer\",\n  \"details\": \"The key says (b). Working it through gives (c): 3x + 2 = 11, so x = 3.\",\n  \"reference\": \"TICKET-881\"\n}"
+  },
+  {
+    "kind": "table",
+    "head": [
+      "`category`",
+      "Use it when"
+    ],
+    "rows": [
+      [
+        "`wrong_answer`",
+        "The marked answer is wrong"
+      ],
+      [
+        "`wrong_solution`",
+        "The answer is right but the worked solution has a mistake"
+      ],
+      [
+        "`typo`",
+        "A typo, or text missing from the question or an option"
+      ],
+      [
+        "`figure`",
+        "A figure is missing, wrong or hard to read"
+      ],
+      [
+        "`classification`",
+        "The subject, chapter or topic is wrong"
+      ],
+      [
+        "`sitting_details`",
+        "The year, month or sitting is wrong"
+      ],
+      [
+        "`other`",
+        "Anything else"
+      ]
+    ]
+  },
+  {
+    "kind": "p",
+    "text": "`details` is 1 to 2,000 characters. The reply is the report, with HTTP status `201`. Send the same `reference` again (a retry after a timeout, say) and you get the report already filed, with status `200`, not a second one. A question you are not licensed for, or that left the bank, returns `404 not_found` and does not count against the day's limit of 200 reports a day."
+  },
+  {
+    "kind": "code",
+    "lang": "json",
+    "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"id\": \"9a1f2c3d-4b5e-4f60-8a71-b2c3d4e5f607\",\n    \"question_id\": \"0b6c3a51-2f0e-4c1a-9d7e-3f5a1b2c4d6e\",\n    \"exam\": \"jee-mains\",\n    \"category\": \"wrong_answer\",\n    \"details\": \"The key says (b). Working it through gives (c): 3x + 2 = 11, so x = 3.\",\n    \"reference\": \"TICKET-881\",\n    \"status\": \"open\",\n    \"note\": null,\n    \"created_at\": \"2027-01-14T06:30:00Z\",\n    \"resolved_at\": null\n  }\n}"
+  },
+  {
+    "kind": "h3",
+    "text": "GET /v1/reports"
+  },
+  {
+    "kind": "p",
+    "text": "Your company's reports of the last 90 days, newest first, from every key. Optional parameters: `status` (one of the values below), `limit` (1 to 100, default 50) and `cursor`. The reply is `{\"reports\": [...], \"next_cursor\": ..., \"has_more\": ...}`; while `has_more` is `true`, call again with `cursor` set to `next_cursor`."
+  },
+  {
+    "kind": "table",
+    "head": [
+      "`status`",
+      "Meaning"
+    ],
+    "rows": [
+      [
+        "`open`",
+        "We have not answered yet"
+      ],
+      [
+        "`fixed`",
+        "We corrected the question; the new version reaches you through the changes feed"
+      ],
+      [
+        "`no_change`",
+        "We checked and the question stays as it is; `note` says why"
+      ],
+      [
+        "`duplicate`",
+        "Someone reported the same problem already; `note` says which"
+      ]
+    ]
+  },
+  {
+    "kind": "p",
+    "text": "`note` is our answer in plain words, or `null` while the report is open. `resolved_at` is when we answered. Your team can also read every report and our answer on the Reports page of the portal."
+  },
+  {
+    "kind": "h3",
+    "text": "GET /v1/reports/{id}"
+  },
+  {
+    "kind": "p",
+    "text": "One of your company's reports, in the same shape. Another company's report, or an id we do not know, returns `404 not_found`."
+  },
+  {
     "kind": "h2",
     "text": "Errors and limits"
   },
@@ -259,9 +375,14 @@ export const DATA_DOCS: DocBlock[] = [
         "20 a day"
       ],
       [
-        "`GET /v1/exams`, `GET /v1/questions/{id}`",
+        "`GET /v1/exams`, `GET /v1/questions/{id}`, `GET /v1/reports`, `GET /v1/reports/{id}`",
         "Any time",
         "500 a day"
+      ],
+      [
+        "`POST /v1/reports`",
+        "Any time",
+        "200 reports a day"
       ]
     ]
   },
@@ -717,7 +838,7 @@ export const DATA_DOCS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "**Found a wrong answer or a typo?** Send us the question's `id` and what looks wrong. Reports from your editors and students are welcome; when we confirm a fix, it reaches you in the changes feed like any other correction. A call for sending reports through the API is planned."
+    "text": "**Found a wrong answer or a typo?** Send it with `POST /v1/reports` (see the API calls above), or write to us with the question's `id` and what looks wrong. Reports from your editors and students are welcome; when we confirm a fix, it reaches you in the changes feed like any other correction."
   },
   {
     "kind": "p",
