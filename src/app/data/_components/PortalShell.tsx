@@ -9,12 +9,13 @@ import SignOutButton from "./SignOutButton";
  * partner's staff never need the bank, notes or mocks), the nav for a partner
  * login, and the page. Links are the data host's own addresses.
  */
-export type PortalTab = "overview" | "keys" | "changes" | "docs";
+export type PortalTab = "overview" | "keys" | "changes" | "reports" | "docs";
 
 const NAV: { tab: PortalTab; href: string; label: string }[] = [
   { tab: "overview", href: "/", label: "Overview" },
   { tab: "keys", href: "/keys", label: "API keys" },
   { tab: "changes", href: "/changes", label: "Changes" },
+  { tab: "reports", href: "/reports", label: "Reports" },
   { tab: "docs", href: "/docs", label: "Docs" },
 ];
 

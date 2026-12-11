@@ -26,7 +26,7 @@ export const DATA_API_TREE = "/api/data";
 /** Where the portal's pages live in the app tree. */
 export const DATA_TREE = "/data";
 /** The portal's pages, each served at the same address on the data host. */
-const PORTAL_PAGES = new Set(["/keys", "/changes", "/docs", "/login"]);
+const PORTAL_PAGES = new Set(["/keys", "/changes", "/reports", "/docs", "/login"]);
 /** Pages every host shares (the legal ones the portal links to). */
 const SHARED_PAGES = new Set(["/terms", "/privacy"]);
 const NEXT: HostDecision = { kind: "next" };
