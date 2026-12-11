@@ -90,7 +90,7 @@ describe("a print language in the PDF", () => {
   const te = base({ translations: { te: { text: "ఎవరు రాశారు ?", context: null, options: { A: "ఒకటి", B: "రెండు" } } } });
 
   it("prints Telugu in a PDF as in Word", () => {
-    expect(englishOnlyFor("pdf")).toEqual(["bn"]);
+    expect(englishOnlyFor("pdf")).toEqual([]);
     expect(englishOnlyFor("docx")).toEqual([]);
     expect(applyExportLanguage([te], "both", englishOnlyFor("pdf"))[0].text).toBe("ఎవరు రాశారు ?\n\nWho wrote it ?");
   });
@@ -103,14 +103,14 @@ describe("a print language in the PDF", () => {
 
 
 /**
- * Bengali (WBJEE, 2026-12-11) has no PDF font bundled yet, so a PDF prints a Bengali
- * question in English; the Word file keeps the Bengali.
+ * Bengali (WBJEE, 2026-12-11): the PDF bundles Noto Serif Bengali, so a PDF prints a
+ * Bengali question in Bengali, as the Word file does.
  */
 describe("Bengali in a download", () => {
   const bn = base({ translations: { bn: { text: "কে লিখেছেন ?", context: null, options: { A: "এক", B: "দুই" } } } });
 
-  it("is printed in English in a PDF, and in Bengali in Word", () => {
-    expect(applyExportLanguage([bn], "both", englishOnlyFor("pdf"))[0].text).toBe("Who wrote it ?");
+  it("is printed in Bengali in a PDF and in Word", () => {
+    expect(applyExportLanguage([bn], "both", englishOnlyFor("pdf"))[0].text).toBe("কে লিখেছেন ?\n\nWho wrote it ?");
     expect(applyExportLanguage([bn], "both", englishOnlyFor("docx"))[0].text).toBe("কে লিখেছেন ?\n\nWho wrote it ?");
   });
 });
