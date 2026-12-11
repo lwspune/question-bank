@@ -218,6 +218,36 @@ describe("the catalogue", () => {
     }
   });
 
+  // Facts read from the bodies' own notices on 2026-12-11 while writing the exam pages.
+  // When a row is refreshed from a newer notice, update these with it.
+  describe("rows checked against the official notices", () => {
+    const row = (id: string) => {
+      const e = ENTRANCE_EXAMS.find((x) => x.id === id);
+      if (!e) throw new Error(`no row ${id}`);
+      return e;
+    };
+
+    it("sends Agniveervayu to the IAF's live recruitment site (agnipathvayu.cdac.in is gone)", () => {
+      const e = row("agniveervayu");
+      expect(new URL(e.officialUrl).hostname).toBe("iafrecruitment.edcil.co.in");
+      expect(new URL(e.sourceUrl).hostname).toBe("iafrecruitment.edcil.co.in");
+    });
+
+    it("expects WBJEE's form from March, as in 2026 (opened 10 March)", () => {
+      expect(row("wbjee").registration.opens).toBe("2027-03");
+    });
+
+    it("keeps the MAH BBA/BCA form open into March, as in 2026 (closed 25 March)", () => {
+      expect(row("mah-bba-bca-cet").registration.closes).toBe("2027-03");
+    });
+
+    it("gives the CET Cell's probable 2027 dates, second attempts included", () => {
+      expect(row("mah-llb-5-cet").examDate.text).toMatch(/28 and 29 March 2027.*24 May/);
+      expect(row("mah-bba-bca-cet").examDate.text).toMatch(/28 to 30 April 2027.*27 and 28 May/);
+      expect(row("mah-bsc-nursing-cet").examDate.text).toMatch(/18 and 19 May 2027/);
+    });
+  });
+
   it("uses no em dash in anything a student reads", () => {
     const dash = /(—|\s–\s|\s--\s)/;
     for (const e of ENTRANCE_EXAMS) {

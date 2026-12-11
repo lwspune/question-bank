@@ -93,6 +93,9 @@ const JEE_MAIN = "https://jeemain.nta.nic.in/";
 const JEE_MAIN_BULLETIN =
   "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf";
 const CET_CELL = "https://cetcell.mahacet.org/";
+/** The State CET Cell's notice of 16 November 2026 with the probable 2027 dates of every CET. */
+const CET_2027_DATES =
+  "https://cetcell.mahacet.org/wp-content/uploads/2026/11/DATES-OF-COMMENCEMENT-OF-MAHA-CET-2027-16-NOV-2026.pdf";
 const UPSC = "https://upsc.gov.in/";
 
 export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
@@ -426,12 +429,12 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     body: "West Bengal Joint Entrance Examinations Board",
     forWhat: "Admission to engineering and pharmacy in West Bengal, including Jadavpur University.",
     registration: {
-      opens: "2026-12",
-      closes: "2027-01",
+      opens: "2027-03",
+      closes: "2027-04",
       status: "expected",
-      text: "Expected to open in late December 2026.",
+      text: "Expected from March 2027 (last year registration opened on 10 March).",
     },
-    examDate: { text: "Late April or May 2027 (last year: 24 May)", status: "expected" },
+    examDate: { text: "May 2027 (expected; last year: 24 May)", status: "expected" },
     officialUrl: "https://wbjeeb.nic.in/",
     sourceUrl: "https://wbjeeb.nic.in/",
     checkedOn: CHECKED,
@@ -797,9 +800,9 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
       status: "expected",
       text: "Not announced yet. Usually opens a few months before the test.",
     },
-    examDate: { text: "18 and 19 May 2027 (expected)", status: "expected" },
+    examDate: { text: "18 and 19 May 2027 (CET Cell's probable dates)", status: "official" },
     officialUrl: CET_CELL,
-    sourceUrl: CET_CELL,
+    sourceUrl: CET_2027_DATES,
     checkedOn: CHECKED,
   },
   {
@@ -812,13 +815,13 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     forWhat: "Admission to BBA, BCA, BMS and BBM in Maharashtra.",
     registration: {
       opens: "2027-01",
-      closes: "2027-02",
+      closes: "2027-03",
       status: "expected",
-      text: "Expected January to February 2027 (last year it closed on 16 February).",
+      text: "Expected January to March 2027 (last year: 14 January to 25 March, after extensions).",
     },
-    examDate: { text: "April 2027 (expected)", status: "expected" },
+    examDate: { text: "28 to 30 April 2027, second attempt 27 and 28 May (CET Cell's probable dates)", status: "official" },
     officialUrl: CET_CELL,
-    sourceUrl: CET_CELL,
+    sourceUrl: CET_2027_DATES,
     checkedOn: CHECKED,
   },
   {
@@ -830,14 +833,14 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     body: "State CET Cell, Maharashtra",
     forWhat: "Admission to the five-year law degree at colleges in Maharashtra.",
     registration: {
-      opens: "2026-12",
-      closes: "2027-01",
+      opens: "2027-01",
+      closes: "2027-02",
       status: "expected",
-      text: "Expected December 2026 to January 2027.",
+      text: "Expected from January 2027 (last year it opened on 9 January). The 2027 exam is earlier than last year's, in March.",
     },
-    examDate: { text: "28 and 29 March 2027 (expected)", status: "expected" },
+    examDate: { text: "28 and 29 March 2027, second attempt 24 May (CET Cell's probable dates)", status: "official" },
     officialUrl: CET_CELL,
-    sourceUrl: CET_CELL,
+    sourceUrl: CET_2027_DATES,
     checkedOn: CHECKED,
   },
   {
@@ -871,11 +874,11 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
       opens: "2027-01",
       closes: "2027-02",
       status: "expected",
-      text: "Expected around January 2027 (last intake: 12 January to 1 February 2026).",
+      text: "Expected around January 2027. Last year's January intake registered from 12 January to 1 February 2026; the July intake from 6 to 26 July.",
     },
-    examDate: { text: "Around March 2027 (expected)", status: "expected" },
-    officialUrl: "https://agnipathvayu.cdac.in/",
-    sourceUrl: "https://agnipathvayu.cdac.in/",
+    examDate: { text: "Around late March 2027 (expected; last year: 30 and 31 March)", status: "expected" },
+    officialUrl: "https://iafrecruitment.edcil.co.in/agniveervayu/",
+    sourceUrl: "https://iafrecruitment.edcil.co.in/agniveervayu/",
     checkedOn: CHECKED,
   },
   {
