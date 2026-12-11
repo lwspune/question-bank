@@ -70,6 +70,11 @@ else
   docker push -q "$REPO:$tag" >/dev/null
   CODE="$REPO@$(aws ecr describe-images --repository-name pyqvault-prod-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)"
 fi
+# The server's chip (cost, owner 2026-12-11): ARM when the bundle is plain JavaScript, else x86 with a
+# warning, so a compiled add-on never lands on the wrong chip (scripts/aws/server-arch.mjs).
+ARCH=$(node scripts/aws/server-arch.mjs "$SERVER" "$MODE")
+if [ "$ARCH" != "arm64" ]; then echo "::warning::server stays on x86 (the reason is printed above): it costs 20% more per second than ARM"; fi
+echo "server chip: $ARCH"
 REVAL=$(zip_up .open-next/revalidation-function revalidation | tail -n 1)
 INIT=$(zip_up .open-next/dynamodb-provider init | tail -n 1)
 echo "server ${size_mb} MB unzipped -> $MODE ($CODE); rebuild $REVAL; init $INIT"
@@ -104,7 +109,7 @@ echo "::add-mask::$CRON_SECRET"
 CS="$CRON_SECRET" node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));s.CRON_SECRET=process.env.CS;fs.writeFileSync(process.argv[1],JSON.stringify(s),{mode:0o600})' "$SETTINGS"
 export BUCKET CODE REVAL INIT PDF_CODE ORIGIN_SECRET CRON_SECRET
 # After CRON_SECRET joins the settings: the template takes its parameter names from that file.
-node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json"
+node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json" "$ARCH"
 # Domains, certificate, cron: an empty input KEEPS the live stack's value (prod-params.mjs liveSettings).
 # Since the switch (2026-12-04) an empty Domains would take pyqvault.com off CloudFront.
 aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Parameters" --output json > "$RUNNER_TEMP/live.json" 2>/dev/null || echo "[]" > "$RUNNER_TEMP/live.json"

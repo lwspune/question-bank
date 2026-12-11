@@ -19,6 +19,31 @@ const R = (t: any) => t.Resources;
 const dist = (t: any) => R(t).Distribution.Properties.DistributionConfig;
 const env = (t: any) => R(t).ServerFunction.Properties.Environment.Variables;
 
+describe("server size and chip (cost, owner 2026-12-11)", () => {
+  const server = (t: any) => R(t).ServerFunction.Properties;
+  it("runs the server at 1536 MB, on ARM when the deploy says so", () => {
+    const p = server(buildProdTemplate({ ...base, serverArch: "arm64" }));
+    expect(p.MemorySize).toBe(1536);
+    expect(p.Architectures).toEqual(["arm64"]);
+  });
+
+  it("stays on x86 unless told otherwise", () => {
+    expect(server(buildProdTemplate(base)).Architectures).toEqual(["x86_64"]);
+    expect(server(buildProdTemplate({ ...base, serverArch: "x86_64" })).Architectures).toEqual(["x86_64"]);
+  });
+
+  it("refuses ARM for a container image (built for x86) and any other chip name", () => {
+    expect(() => buildProdTemplate({ ...base, codeMode: "image", serverArch: "arm64" })).toThrow(/image/);
+    expect(() => buildProdTemplate({ ...base, serverArch: "arm" as any })).toThrow();
+  });
+
+  it("keeps the PDF function (headless Chrome, x86 only) on x86 at 2048 MB", () => {
+    const t = buildProdTemplate({ ...base, serverArch: "arm64", output: { ...output, origins: { ...output.origins, pdf: {} } } });
+    expect(R(t).PdfFunction.Properties.Architectures).toEqual(["x86_64"]);
+    expect(R(t).PdfFunction.Properties.MemorySize).toBe(2048);
+  });
+});
+
 describe("functions", () => {
   it("runs every function on Node 24", () => {
     const t = buildProdTemplate(base);
