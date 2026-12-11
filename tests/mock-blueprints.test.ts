@@ -444,9 +444,9 @@ describe("board chapter-test papers", () => {
     const subjects = (bp: (typeof BOARD)[number]) => bp.sections.flatMap((s) => s.subjects);
     // Biology joined 2026-10-08, when its 72 board papers went PUBLIC.
     expect(subjects(CBSE_12_CHAPTER_MCQ_PAPER)).toEqual(["Physics", "Chemistry", "Mathematics", "Biology"]);
-    // UP Board (2026-11-17): Biology skipped (owner).
+    // UP Board: Biology joined 2026-12-11, when its 2023-2026 papers went PUBLIC.
     expect(subjects(UP_10_CHAPTER_MCQ_PAPER)).toEqual(["Mathematics", "Science"]);
-    expect(subjects(UP_12_CHAPTER_MCQ_PAPER)).toEqual(["Physics", "Chemistry", "Mathematics"]);
+    expect(subjects(UP_12_CHAPTER_MCQ_PAPER)).toEqual(["Physics", "Chemistry", "Mathematics", "Biology"]);
     // Biology joined 2026-10-14, when its Balbharati textbook MCQs went PUBLIC.
     expect(subjects(MH_HSC_12_CHAPTER_MCQ_PAPER)).toEqual(["Physics", "Chemistry", "Mathematics", "Biology"]);
     expect(subjects(MH_SSC_10_CHAPTER_MCQ_PAPER)).toEqual([
