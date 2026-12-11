@@ -1,0 +1,153 @@
+{
+ "paper": "2024-324-EZ",
+ "answers": {
+  "Q1a": "D",
+  "Q1b": "B",
+  "Q1c": "B",
+  "Q1d": "A",
+  "Q1e": "B"
+ },
+ "solutions": {
+  "Q1a": {
+   "en": "Reflexive fails: \\(\\frac{1}{2} \\le \\frac{1}{4}\\) is false. Symmetric fails: \\(1 \\le 2^2\\) but \\(2 \\le 1^2\\) is false.\nTransitive fails: \\(3 \\le 2^2\\) and \\(2 \\le (1.5)^2\\), but \\(3 \\le (1.5)^2\\) is false.\nSo \\(R\\) is not reflexive, not symmetric and not transitive.",
+   "hi": "स्वतुल्य नहीं: \\(\\frac{1}{2} \\le \\frac{1}{4}\\) असत्य है। सममित नहीं: \\(1 \\le 2^2\\) परन्तु \\(2 \\le 1^2\\) असत्य है।\nसंक्रामक नहीं: \\(3 \\le 2^2\\) तथा \\(2 \\le (1.5)^2\\), परन्तु \\(3 \\le (1.5)^2\\) असत्य है।\nअतः \\(R\\) न स्वतुल्य, न सममित और न ही संक्रामक है।"
+  },
+  "Q1b": {
+   "en": "Each of the 3 elements of \\(A\\) has 2 choices of image in \\(B\\): \\(2^3 = 8\\) functions, which is the choice 8.",
+   "hi": "\\(A\\) के 3 अवयवों में से प्रत्येक के लिए \\(B\\) में 2 प्रतिबिम्ब सम्भव हैं: \\(2^3 = 8\\) फलन, अर्थात् विकल्प 8।"
+  },
+  "Q1c": {
+   "en": "Perpendicular vectors have zero dot product: \\(\\lambda - 4 + 2 = 0\\), so \\(\\lambda = 2\\), which is the choice 2.",
+   "hi": "लम्बवत् सदिशों का अदिश गुणनफल शून्य होता है: \\(\\lambda - 4 + 2 = 0\\), अतः \\(\\lambda = 2\\), अर्थात् विकल्प 2।"
+  },
+  "Q1d": {
+   "en": "By parts: \\(\\int x e^{-x}\\,dx = -xe^{-x} + \\int e^{-x}\\,dx = -xe^{-x} - e^{-x} + c\\).\nThat is \\(-(x + 1)e^{-x}\\), the choice \\(-(x + 1)e^{-x}\\).",
+   "hi": "खण्डशः समाकलन: \\(\\int x e^{-x}\\,dx = -xe^{-x} + \\int e^{-x}\\,dx = -xe^{-x} - e^{-x} + c\\)।\nयह \\(-(x + 1)e^{-x}\\) है, अर्थात् विकल्प \\(-(x + 1)e^{-x}\\)।"
+  },
+  "Q1e": {
+   "en": "The highest derivative present is \\(\\frac{d^3y}{dx^3}\\), so the order is 3, which is the choice 3.",
+   "hi": "उपस्थित उच्चतम अवकलज \\(\\frac{d^3y}{dx^3}\\) है, अतः कोटि 3 है, अर्थात् विकल्प 3।"
+  },
+  "Q2a": {
+   "en": "The principal value of \\(\\operatorname{cosec}^{-1}\\) lies in \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), excluding 0. Since \\(\\operatorname{cosec}\\left(-\\frac{\\pi}{4}\\right) = -\\sqrt{2}\\), the value is \\(-\\frac{\\pi}{4}\\).",
+   "hi": "\\(\\operatorname{cosec}^{-1}\\) का मुख्य मान \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\) में (0 को छोड़कर) होता है। चूँकि \\(\\operatorname{cosec}\\left(-\\frac{\\pi}{4}\\right) = -\\sqrt{2}\\), मान \\(-\\frac{\\pi}{4}\\) है।"
+  },
+  "Q2b": {
+   "en": "By the chain rule, \\(\\frac{d}{dx}\\cos(\\sin x^2) = -\\sin(\\sin x^2)\\cdot\\cos x^2\\cdot 2x = -2x\\cos x^2\\,\\sin(\\sin x^2)\\).",
+   "hi": "शृंखला नियम से, \\(\\frac{d}{dx}\\cos(\\sin x^2) = -\\sin(\\sin x^2)\\cdot\\cos x^2\\cdot 2x = -2x\\cos x^2\\,\\sin(\\sin x^2)\\)।"
+  },
+  "Q2c": {
+   "en": "Separate the variables: \\(\\frac{dy}{y^2} = -4x\\,dx\\). Integrating, \\(-\\frac{1}{y} = -2x^2 + C_1\\).\nSo \\(\\frac{1}{y} = 2x^2 + C\\), that is \\(y = \\frac{1}{2x^2 + C}\\).",
+   "hi": "चरों को पृथक करें: \\(\\frac{dy}{y^2} = -4x\\,dx\\)। समाकलन से \\(-\\frac{1}{y} = -2x^2 + C_1\\)।\nअतः \\(\\frac{1}{y} = 2x^2 + C\\), अर्थात् \\(y = \\frac{1}{2x^2 + C}\\)।"
+  },
+  "Q2d": {
+   "en": "By parts with \\(\\log x\\) as the first function and 1 as the second: \\(\\int \\log x\\,dx = x\\log x - \\int x\\cdot\\frac{1}{x}\\,dx = x\\log_e x - x + C\\).",
+   "hi": "\\(\\log x\\) को प्रथम तथा 1 को द्वितीय फलन लेकर खण्डशः: \\(\\int \\log x\\,dx = x\\log x - \\int x\\cdot\\frac{1}{x}\\,dx = x\\log_e x - x + C\\)।"
+  },
+  "Q2e": {
+   "en": "\\(P(B) = \\frac{5}{13}\\), \\(P(A) = \\frac{5}{26}\\), and \\(P(A \\cap B) = P(A \\mid B)\\,P(B) = \\frac{3}{10}\\cdot\\frac{5}{13} = \\frac{3}{26}\\).\n\\(P(A \\cup B) = \\frac{5}{26} + \\frac{10}{26} - \\frac{3}{26} = \\frac{12}{26} = \\frac{6}{13}\\).",
+   "hi": "\\(P(B) = \\frac{5}{13}\\), \\(P(A) = \\frac{5}{26}\\), तथा \\(P(A \\cap B) = P(A \\mid B)\\,P(B) = \\frac{3}{10}\\cdot\\frac{5}{13} = \\frac{3}{26}\\)।\n\\(P(A \\cup B) = \\frac{5}{26} + \\frac{10}{26} - \\frac{3}{26} = \\frac{6}{13}\\)।"
+  },
+  "Q3a": {
+   "en": "\\(A\\) is \\(2 \\times 3\\) and \\(B\\) is \\(3 \\times 2\\), so \\(AB\\) is \\(2 \\times 2\\). Multiply each row of \\(A\\) by each column of \\(B\\):\n\\(AB = \\begin{bmatrix} -2 + 12 + 15 & -1 + 14 + 9 \\\\ 8 - 12 + 25 & 4 - 14 + 15 \\end{bmatrix} = \\begin{bmatrix} 25 & 22 \\\\ 21 & 5 \\end{bmatrix}\\).",
+   "hi": "\\(A\\) की कोटि \\(2 \\times 3\\) तथा \\(B\\) की \\(3 \\times 2\\) है, अतः \\(AB\\) की कोटि \\(2 \\times 2\\) है:\n\\(AB = \\begin{bmatrix} -2 + 12 + 15 & -1 + 14 + 9 \\\\ 8 - 12 + 25 & 4 - 14 + 15 \\end{bmatrix} = \\begin{bmatrix} 25 & 22 \\\\ 21 & 5 \\end{bmatrix}\\)।"
+  },
+  "Q3b": {
+   "en": "Left-hand limit at 1: \\(\\lim_{x \\to 1^-}(x + 5) = 6\\), which is also \\(f(1)\\). Right-hand limit: \\(\\lim_{x \\to 1^+}(x - 5) = -4\\).\nThe two limits differ, so \\(f\\) is not continuous at \\(x = 1\\).",
+   "hi": "1 पर बायाँ सीमा: \\(\\lim_{x \\to 1^-}(x + 5) = 6\\), जो \\(f(1)\\) भी है। दायाँ सीमा: \\(\\lim_{x \\to 1^+}(x - 5) = -4\\)।\nदोनों सीमाएँ भिन्न हैं, अतः \\(f\\), \\(x = 1\\) पर सतत नहीं है।"
+  },
+  "Q3c": {
+   "en": "Put \\(x = a\\sin\\theta\\), \\(dx = a\\cos\\theta\\,d\\theta\\): \\(\\int \\frac{a\\cos\\theta}{a\\cos\\theta}\\,d\\theta = \\theta + C\\).\nSo \\(\\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\sin^{-1}\\frac{x}{a} + C\\).",
+   "hi": "\\(x = a\\sin\\theta\\), \\(dx = a\\cos\\theta\\,d\\theta\\) रखने पर: \\(\\int \\frac{a\\cos\\theta}{a\\cos\\theta}\\,d\\theta = \\theta + C\\)।\nअतः \\(\\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\sin^{-1}\\frac{x}{a} + C\\)।"
+  },
+  "Q3d": {
+   "en": "Area \\(= |\\vec{a} \\times \\vec{b}|\\). \\(\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 3 & 2 & 2 \\\\ 1 & 2 & -2 \\end{vmatrix} = -8\\hat{i} + 8\\hat{j} + 4\\hat{k}\\).\n\\(|\\vec{a} \\times \\vec{b}| = \\sqrt{64 + 64 + 16} = 12\\), so the area is 12 square units.",
+   "hi": "क्षेत्रफल \\(= |\\vec{a} \\times \\vec{b}|\\)। \\(\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 3 & 2 & 2 \\\\ 1 & 2 & -2 \\end{vmatrix} = -8\\hat{i} + 8\\hat{j} + 4\\hat{k}\\)।\n\\(|\\vec{a} \\times \\vec{b}| = \\sqrt{144} = 12\\), अतः क्षेत्रफल 12 वर्ग इकाई है।"
+  },
+  "Q4a": {
+   "en": "Check the three properties.\nReflexive: \\(ab = ba\\), so \\((a, b)\\,R\\,(a, b)\\).\nSymmetric: if \\(ad = bc\\), then \\(cb = da\\), so \\((c, d)\\,R\\,(a, b)\\).\nTransitive: let \\((a, b)\\,R\\,(c, d)\\) and \\((c, d)\\,R\\,(e, f)\\), so \\(ad = bc\\) and \\(cf = de\\). Multiplying, \\(adcf = bcde\\); cancelling \\(cd \\ne 0\\) (natural numbers), \\(af = be\\), so \\((a, b)\\,R\\,(e, f)\\).\n\\(R\\) is an equivalence relation.",
+   "hi": "तीनों गुणों की जाँच करें।\nस्वतुल्य: \\(ab = ba\\), अतः \\((a, b)\\,R\\,(a, b)\\)।\nसममित: यदि \\(ad = bc\\), तो \\(cb = da\\), अतः \\((c, d)\\,R\\,(a, b)\\)।\nसंक्रामक: माना \\((a, b)\\,R\\,(c, d)\\) तथा \\((c, d)\\,R\\,(e, f)\\), अर्थात् \\(ad = bc\\) तथा \\(cf = de\\)। गुणा करने पर \\(adcf = bcde\\); \\(cd \\ne 0\\) (प्राकृत संख्याएँ) से भाग देने पर \\(af = be\\), अतः \\((a, b)\\,R\\,(e, f)\\)।\n\\(R\\) तुल्यता सम्बन्ध है।"
+  },
+  "Q4b": {
+   "en": "\\(f'(x) = 2x + a\\). For \\(f\\) to be increasing on \\([1, 2]\\), \\(2x + a \\ge 0\\) there; its smallest value is at \\(x = 1\\): \\(2 + a \\ge 0\\), so \\(a \\ge -2\\).\nThe least value of \\(a\\) is \\(-2\\). (Then \\(f'(x) = 2(x - 1) > 0\\) on \\((1, 2]\\).)",
+   "hi": "\\(f'(x) = 2x + a\\)। \\([1, 2]\\) में \\(f\\) वर्धमान होने के लिए वहाँ \\(2x + a \\ge 0\\); इसका न्यूनतम मान \\(x = 1\\) पर है: \\(2 + a \\ge 0\\), अतः \\(a \\ge -2\\)।\n\\(a\\) का न्यूनतम मान \\(-2\\) है। (तब \\((1, 2]\\) पर \\(f'(x) = 2(x - 1) > 0\\)।)"
+  },
+  "Q4c": {
+   "en": "\\(\\frac{dy}{dx} = 1 - y\\), so \\(\\frac{dy}{1 - y} = dx\\). Integrating, \\(-\\log|1 - y| = x + C_1\\).\nSo \\(1 - y = Ae^{-x}\\), that is \\(y = 1 + Ae^{-x}\\) (\\(A\\) an arbitrary constant, \\(A \\ne 0\\) since \\(y \\ne 1\\)).",
+   "hi": "\\(\\frac{dy}{dx} = 1 - y\\), अतः \\(\\frac{dy}{1 - y} = dx\\)। समाकलन से \\(-\\log|1 - y| = x + C_1\\)।\nअतः \\(1 - y = Ae^{-x}\\), अर्थात् \\(y = 1 + Ae^{-x}\\) (\\(A\\) स्वेच्छ अचर, \\(y \\ne 1\\) होने से \\(A \\ne 0\\))।"
+  },
+  "Q4d": {
+   "en": "\\(E = \\{3, 6\\}\\), \\(F = \\{2, 4, 6\\}\\), \\(E \\cap F = \\{6\\}\\).\n\\(P(E) = \\frac{1}{3}\\), \\(P(F) = \\frac{1}{2}\\), \\(P(E \\cap F) = \\frac{1}{6} = P(E)\\,P(F)\\).\nSo \\(E\\) and \\(F\\) are independent.",
+   "hi": "\\(E = \\{3, 6\\}\\), \\(F = \\{2, 4, 6\\}\\), \\(E \\cap F = \\{6\\}\\)।\n\\(P(E) = \\frac{1}{3}\\), \\(P(F) = \\frac{1}{2}\\), \\(P(E \\cap F) = \\frac{1}{6} = P(E)\\,P(F)\\)।\nअतः \\(E\\) तथा \\(F\\) स्वतन्त्र घटनाएँ हैं।"
+  },
+  "Q5a": {
+   "en": "Split the third column: \\(\\Delta = \\begin{vmatrix} x & x^2 & x^3 \\\\ y & y^2 & y^3 \\\\ z & z^2 & z^3 \\end{vmatrix} + \\begin{vmatrix} x & x^2 & 1 \\\\ y & y^2 & 1 \\\\ z & z^2 & 1 \\end{vmatrix}\\).\nTake \\(x, y, z\\) out of the rows of the first; in the second, moving the third column to the front is a cyclic shift (two interchanges), so the sign stays:\n\\(\\Delta = (1 + xyz)\\begin{vmatrix} 1 & x & x^2 \\\\ 1 & y & y^2 \\\\ 1 & z & z^2 \\end{vmatrix} = (1 + xyz)(x - y)(y - z)(z - x)\\).\nSince \\(x, y, z\\) are all different, \\((x - y)(y - z)(z - x) \\ne 0\\). So \\(\\Delta = 0\\) gives \\(1 + xyz = 0\\), that is \\(xyz = -1\\).",
+   "hi": "तीसरे स्तम्भ को विभाजित करें: \\(\\Delta = \\begin{vmatrix} x & x^2 & x^3 \\\\ y & y^2 & y^3 \\\\ z & z^2 & z^3 \\end{vmatrix} + \\begin{vmatrix} x & x^2 & 1 \\\\ y & y^2 & 1 \\\\ z & z^2 & 1 \\end{vmatrix}\\)।\nपहले में पंक्तियों से \\(x, y, z\\) बाहर लें; दूसरे में तीसरे स्तम्भ को आगे लाना चक्रीय विस्थापन (दो विनिमय) है, अतः चिह्न नहीं बदलता:\n\\(\\Delta = (1 + xyz)\\begin{vmatrix} 1 & x & x^2 \\\\ 1 & y & y^2 \\\\ 1 & z & z^2 \\end{vmatrix} = (1 + xyz)(x - y)(y - z)(z - x)\\)।\n\\(x, y, z\\) भिन्न हैं, अतः \\((x - y)(y - z)(z - x) \\ne 0\\)। इसलिए \\(\\Delta = 0\\) से \\(1 + xyz = 0\\), अर्थात् \\(xyz = -1\\)।"
+  },
+  "Q5b": {
+   "en": "Let \\(x = \\sin\\theta\\). Since \\(x \\in \\left[-\\frac{1}{2}, \\frac{1}{2}\\right]\\), \\(\\theta \\in \\left[-\\frac{\\pi}{6}, \\frac{\\pi}{6}\\right]\\) and \\(\\theta = \\sin^{-1}x\\).\n\\(3x - 4x^3 = 3\\sin\\theta - 4\\sin^3\\theta = \\sin 3\\theta\\).\nSince \\(3\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), \\(\\sin^{-1}(\\sin 3\\theta) = 3\\theta\\).\nSo \\(\\sin^{-1}(3x - 4x^3) = 3\\theta = 3\\sin^{-1}x\\). Hence proved.",
+   "hi": "माना \\(x = \\sin\\theta\\)। चूँकि \\(x \\in \\left[-\\frac{1}{2}, \\frac{1}{2}\\right]\\), \\(\\theta \\in \\left[-\\frac{\\pi}{6}, \\frac{\\pi}{6}\\right]\\) तथा \\(\\theta = \\sin^{-1}x\\)।\n\\(3x - 4x^3 = 3\\sin\\theta - 4\\sin^3\\theta = \\sin 3\\theta\\)।\nचूँकि \\(3\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\), \\(\\sin^{-1}(\\sin 3\\theta) = 3\\theta\\)।\nअतः \\(\\sin^{-1}(3x - 4x^3) = 3\\theta = 3\\sin^{-1}x\\)। इति सिद्धम्।"
+  },
+  "Q5c": {
+   "en": "Write \\(x = \\frac{\\cos y}{\\cos(a + y)}\\) and differentiate with respect to \\(y\\):\n\\(\\frac{dx}{dy} = \\frac{-\\sin y\\cos(a + y) + \\cos y\\sin(a + y)}{\\cos^2(a + y)} = \\frac{\\sin(a + y - y)}{\\cos^2(a + y)} = \\frac{\\sin a}{\\cos^2(a + y)}\\).\nSince \\(\\cos a \\ne \\pm 1\\), \\(\\sin a \\ne 0\\), so \\(\\frac{dy}{dx} = \\frac{\\cos^2(a + y)}{\\sin a}\\). Hence proved.",
+   "hi": "\\(x = \\frac{\\cos y}{\\cos(a + y)}\\) लिखकर \\(y\\) के सापेक्ष अवकलन करें:\n\\(\\frac{dx}{dy} = \\frac{-\\sin y\\cos(a + y) + \\cos y\\sin(a + y)}{\\cos^2(a + y)} = \\frac{\\sin a}{\\cos^2(a + y)}\\)।\n\\(\\cos a \\ne \\pm 1\\) से \\(\\sin a \\ne 0\\), अतः \\(\\frac{dy}{dx} = \\frac{\\cos^2(a + y)}{\\sin a}\\)। इति सिद्धम्।"
+  },
+  "Q5d": {
+   "en": "\\(\\overrightarrow{AB} = -\\hat{i} - 5\\hat{j} + 7\\hat{k}\\) and \\(\\overrightarrow{BC} = 2\\hat{i} + 10\\hat{j} - 14\\hat{k} = -2\\,\\overrightarrow{AB}\\).\nSo \\(\\overrightarrow{AB}\\) and \\(\\overrightarrow{BC}\\) are parallel, and they share the point \\(B\\).\n(In lengths: \\(AB = 5\\sqrt{3}\\), \\(AC = 5\\sqrt{3}\\), \\(BC = 10\\sqrt{3} = AB + AC\\).)\nHence \\(A\\), \\(B\\), \\(C\\) are collinear.",
+   "hi": "\\(\\overrightarrow{AB} = -\\hat{i} - 5\\hat{j} + 7\\hat{k}\\) तथा \\(\\overrightarrow{BC} = 2\\hat{i} + 10\\hat{j} - 14\\hat{k} = -2\\,\\overrightarrow{AB}\\)।\nअतः \\(\\overrightarrow{AB}\\) तथा \\(\\overrightarrow{BC}\\) समान्तर हैं और उनका उभयनिष्ठ बिन्दु \\(B\\) है।\n(लम्बाइयों में: \\(AB = 5\\sqrt{3}\\), \\(AC = 5\\sqrt{3}\\), \\(BC = 10\\sqrt{3} = AB + AC\\)।)\nअतः \\(A\\), \\(B\\), \\(C\\) सरेख हैं।"
+  },
+  "Q5e": {
+   "en": "Write it with \\(x\\) as the dependent variable: \\(\\frac{dx}{dy} = \\frac{x + 2y^2}{y}\\), that is \\(\\frac{dx}{dy} - \\frac{x}{y} = 2y\\).\nIntegrating factor: \\(e^{-\\int \\frac{dy}{y}} = \\frac{1}{y}\\).\n\\(\\frac{x}{y} = \\int 2y\\cdot\\frac{1}{y}\\,dy = 2y + C\\), so \\(x = 2y^2 + Cy\\).",
+   "hi": "\\(x\\) को आश्रित चर मानकर: \\(\\frac{dx}{dy} = \\frac{x + 2y^2}{y}\\), अर्थात् \\(\\frac{dx}{dy} - \\frac{x}{y} = 2y\\)।\nसमाकलन गुणक \\(e^{-\\int \\frac{dy}{y}} = \\frac{1}{y}\\)।\n\\(\\frac{x}{y} = \\int 2\\,dy = 2y + C\\), अतः \\(x = 2y^2 + Cy\\)।"
+  },
+  "Q6a": {
+   "en": "The direction ratios are \\(-3, 2k, 2\\) and \\(3k, 1, -5\\). Perpendicular lines satisfy \\(a_1a_2 + b_1b_2 + c_1c_2 = 0\\):\n\\(-9k + 2k - 10 = 0\\), so \\(-7k = 10\\) and \\(k = -\\frac{10}{7}\\).",
+   "hi": "दिक्-अनुपात \\(-3, 2k, 2\\) तथा \\(3k, 1, -5\\) हैं। लम्बवत् रेखाओं के लिए \\(a_1a_2 + b_1b_2 + c_1c_2 = 0\\):\n\\(-9k + 2k - 10 = 0\\), अतः \\(-7k = 10\\) तथा \\(k = -\\frac{10}{7}\\)।"
+  },
+  "Q6b": {
+   "en": "Let \\(F\\): the sum is 6, \\(E\\): a 4 appears at least once.\n\\(F = \\{(1, 5), (2, 4), (3, 3), (4, 2), (5, 1)\\}\\), so \\(P(F) = \\frac{5}{36}\\). \\(E \\cap F = \\{(2, 4), (4, 2)\\}\\), so \\(P(E \\cap F) = \\frac{2}{36}\\).\n\\(P(E \\mid F) = \\frac{2/36}{5/36} = \\frac{2}{5}\\).",
+   "hi": "माना \\(F\\): योगफल 6 है, \\(E\\): 4 न्यूनतम एक बार प्रकट होता है।\n\\(F = \\{(1, 5), (2, 4), (3, 3), (4, 2), (5, 1)\\}\\), अतः \\(P(F) = \\frac{5}{36}\\)। \\(E \\cap F = \\{(2, 4), (4, 2)\\}\\), अतः \\(P(E \\cap F) = \\frac{2}{36}\\)।\n\\(P(E \\mid F) = \\frac{2/36}{5/36} = \\frac{2}{5}\\)।"
+  },
+  "Q6c": {
+   "en": "Draw \\(3x + 4y = 60\\) (through \\((20, 0)\\), \\((0, 15)\\)) and \\(x + 3y = 30\\) (through \\((30, 0)\\), \\((0, 10)\\)). The feasible region is below both, in the first quadrant.\nThey meet where \\(x = 30 - 3y\\): \\(90 - 9y + 4y = 60\\), so \\(y = 6\\), \\(x = 12\\).\nCorner points and \\(z = 8000x + 12000y\\): \\((0, 0)\\): 0; \\((20, 0)\\): 160000; \\((12, 6)\\): 168000; \\((0, 10)\\): 120000.\nMaximum \\(z = 168000\\) at \\(x = 12\\), \\(y = 6\\).",
+   "hi": "\\(3x + 4y = 60\\) (बिन्दु \\((20, 0)\\), \\((0, 15)\\)) तथा \\(x + 3y = 30\\) (बिन्दु \\((30, 0)\\), \\((0, 10)\\)) खींचिए। सुसंगत क्षेत्र प्रथम चतुर्थांश में दोनों रेखाओं के नीचे है।\nप्रतिच्छेद: \\(x = 30 - 3y\\) से \\(90 - 9y + 4y = 60\\), अतः \\(y = 6\\), \\(x = 12\\)।\nकोणीय बिन्दु तथा \\(z = 8000x + 12000y\\): \\((0, 0)\\): 0; \\((20, 0)\\): 160000; \\((12, 6)\\): 168000; \\((0, 10)\\): 120000।\nअधिकतम \\(z = 168000\\), \\(x = 12\\), \\(y = 6\\) पर।"
+  },
+  "Q6d": {
+   "en": "\\(\\vec{b} + \\vec{c} = (b_1 + c_1)\\hat{i} + (b_2 + c_2)\\hat{j} + (b_3 + c_3)\\hat{k}\\).\n\\(\\vec{a} \\times (\\vec{b} + \\vec{c}) = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ b_1 + c_1 & b_2 + c_2 & b_3 + c_3 \\end{vmatrix}\\).\nA determinant whose third row is a sum splits into two determinants:\n\\(= \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\end{vmatrix} + \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix} = \\vec{a} \\times \\vec{b} + \\vec{a} \\times \\vec{c}\\).\n(Componentwise, the \\(\\hat{i}\\) part is \\(a_2(b_3 + c_3) - a_3(b_2 + c_2) = (a_2b_3 - a_3b_2) + (a_2c_3 - a_3c_2)\\), and likewise for \\(\\hat{j}\\), \\(\\hat{k}\\).) Hence proved.",
+   "hi": "\\(\\vec{b} + \\vec{c} = (b_1 + c_1)\\hat{i} + (b_2 + c_2)\\hat{j} + (b_3 + c_3)\\hat{k}\\)।\n\\(\\vec{a} \\times (\\vec{b} + \\vec{c}) = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ b_1 + c_1 & b_2 + c_2 & b_3 + c_3 \\end{vmatrix}\\)।\nजिस सारणिक की तीसरी पंक्ति योग के रूप में हो, वह दो सारणिकों के योग में विभाजित होता है:\n\\(= \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\end{vmatrix} + \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix} = \\vec{a} \\times \\vec{b} + \\vec{a} \\times \\vec{c}\\)।\n(घटकवार, \\(\\hat{i}\\) का गुणांक \\(a_2(b_3 + c_3) - a_3(b_2 + c_2) = (a_2b_3 - a_3b_2) + (a_2c_3 - a_3c_2)\\) है, इसी प्रकार \\(\\hat{j}\\), \\(\\hat{k}\\) के लिए।) इति सिद्धम्।"
+  },
+  "Q6e": {
+   "en": "The equation is homogeneous. Put \\(y = vx\\): \\(v + x\\frac{dv}{dx} = \\frac{1 + v^2}{2v}\\), so \\(x\\frac{dv}{dx} = \\frac{1 - v^2}{2v}\\).\n\\(\\frac{2v\\,dv}{1 - v^2} = \\frac{dx}{x}\\). Integrating, \\(-\\log|1 - v^2| = \\log|x| + \\log|k|\\), so \\(x(1 - v^2) = C\\).\nWith \\(v = \\frac{y}{x}\\): \\(x\\cdot\\frac{x^2 - y^2}{x^2} = C\\), that is \\(x^2 - y^2 = Cx\\).",
+   "hi": "यह समघातीय समीकरण है। \\(y = vx\\) रखें: \\(v + x\\frac{dv}{dx} = \\frac{1 + v^2}{2v}\\), अतः \\(x\\frac{dv}{dx} = \\frac{1 - v^2}{2v}\\)।\n\\(\\frac{2v\\,dv}{1 - v^2} = \\frac{dx}{x}\\)। समाकलन से \\(-\\log|1 - v^2| = \\log|x| + \\log|k|\\), अतः \\(x(1 - v^2) = C\\)।\n\\(v = \\frac{y}{x}\\) रखने पर \\(x^2 - y^2 = Cx\\)।"
+  },
+  "Q7a": {
+   "en": "Write \\(AX = B\\) with \\(A = \\begin{bmatrix} 1 & -1 & 1 \\\\ 2 & 1 & -3 \\\\ 1 & 1 & 1 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 4 \\\\ 0 \\\\ 2 \\end{bmatrix}\\).\n\\(|A| = 1(1 + 3) + 1(2 + 3) + 1(2 - 1) = 10 \\ne 0\\), so a unique solution exists.\nCofactors: \\(A_{11} = 4\\), \\(A_{12} = -5\\), \\(A_{13} = 1\\); \\(A_{21} = 2\\), \\(A_{22} = 0\\), \\(A_{23} = -2\\); \\(A_{31} = 2\\), \\(A_{32} = 5\\), \\(A_{33} = 3\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} 4 & 2 & 2 \\\\ -5 & 0 & 5 \\\\ 1 & -2 & 3 \\end{bmatrix}\\), \\(X = A^{-1}B = \\frac{1}{10}\\begin{bmatrix} 16 + 0 + 4 \\\\ -20 + 0 + 10 \\\\ 4 + 0 + 6 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\end{bmatrix}\\).\nSo \\(x = 2\\), \\(y = -1\\), \\(z = 1\\).",
+   "hi": "\\(AX = B\\) लिखें, जहाँ \\(A = \\begin{bmatrix} 1 & -1 & 1 \\\\ 2 & 1 & -3 \\\\ 1 & 1 & 1 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 4 \\\\ 0 \\\\ 2 \\end{bmatrix}\\)।\n\\(|A| = 4 + 5 + 1 = 10 \\ne 0\\), अतः अद्वितीय हल है।\nसहखण्ड: \\(A_{11} = 4\\), \\(A_{12} = -5\\), \\(A_{13} = 1\\); \\(A_{21} = 2\\), \\(A_{22} = 0\\), \\(A_{23} = -2\\); \\(A_{31} = 2\\), \\(A_{32} = 5\\), \\(A_{33} = 3\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} 4 & 2 & 2 \\\\ -5 & 0 & 5 \\\\ 1 & -2 & 3 \\end{bmatrix}\\), \\(X = \\frac{1}{10}\\begin{bmatrix} 20 \\\\ -10 \\\\ 10 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\end{bmatrix}\\)।\nअतः \\(x = 2\\), \\(y = -1\\), \\(z = 1\\)।"
+  },
+  "Q7b": {
+   "en": "\\(|A| = 1(16 - 9) - 3(4 - 3) + 3(3 - 4) = 1\\).\nCofactors: \\(A_{11} = 7\\), \\(A_{12} = -1\\), \\(A_{13} = -1\\); \\(A_{21} = -3\\), \\(A_{22} = 1\\), \\(A_{23} = 0\\); \\(A_{31} = -3\\), \\(A_{32} = 0\\), \\(A_{33} = 1\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} 7 & -3 & -3 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}\\).\n\\(A(\\operatorname{adj} A) = \\begin{bmatrix} 7 - 3 - 3 & -3 + 3 & -3 + 3 \\\\ 7 - 4 - 3 & -3 + 4 & -3 + 3 \\\\ 7 - 3 - 4 & -3 + 3 & -3 + 4 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = |A|\\,I\\). Verified.\n\\(A^{-1} = \\frac{1}{|A|}\\operatorname{adj} A = \\begin{bmatrix} 7 & -3 & -3 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}\\).",
+   "hi": "\\(|A| = 1\\)।\nसहखण्ड: \\(A_{11} = 7\\), \\(A_{12} = -1\\), \\(A_{13} = -1\\); \\(A_{21} = -3\\), \\(A_{22} = 1\\), \\(A_{23} = 0\\); \\(A_{31} = -3\\), \\(A_{32} = 0\\), \\(A_{33} = 1\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} 7 & -3 & -3 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}\\)।\n\\(A(\\operatorname{adj} A) = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = |A|\\,I\\)। सत्यापित।\n\\(A^{-1} = \\frac{1}{|A|}\\operatorname{adj} A = \\begin{bmatrix} 7 & -3 & -3 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}\\)।"
+  },
+  "Q8a": {
+   "en": "Let the cone have radius \\(r\\) and height \\(h\\), and the inscribed cylinder radius \\(x\\) and height \\(y\\).\nBy similar triangles in the vertical section, \\(\\frac{y}{h} = \\frac{r - x}{r}\\), so \\(y = \\frac{h(r - x)}{r}\\).\nCurved surface \\(S = 2\\pi xy = \\frac{2\\pi h}{r}(rx - x^2)\\).\n\\(\\frac{dS}{dx} = \\frac{2\\pi h}{r}(r - 2x) = 0\\) gives \\(x = \\frac{r}{2}\\), and \\(\\frac{d^2S}{dx^2} = -\\frac{4\\pi h}{r} < 0\\), so \\(S\\) is maximum there.\nSo the radius of the cylinder is half the radius of the cone. Hence proved.",
+   "hi": "माना शंकु की त्रिज्या \\(r\\) तथा ऊँचाई \\(h\\) है, और अन्तर्गत बेलन की त्रिज्या \\(x\\) तथा ऊँचाई \\(y\\) है।\nऊर्ध्वाधर काट में समरूप त्रिभुजों से \\(\\frac{y}{h} = \\frac{r - x}{r}\\), अतः \\(y = \\frac{h(r - x)}{r}\\)।\nवक्र पृष्ठ \\(S = 2\\pi xy = \\frac{2\\pi h}{r}(rx - x^2)\\)।\n\\(\\frac{dS}{dx} = \\frac{2\\pi h}{r}(r - 2x) = 0\\) से \\(x = \\frac{r}{2}\\), तथा \\(\\frac{d^2S}{dx^2} = -\\frac{4\\pi h}{r} < 0\\), अतः वहाँ \\(S\\) महत्तम है।\nअतः बेलन की त्रिज्या शंकु की त्रिज्या की आधी है। इति सिद्धम्।"
+  },
+  "Q8b": {
+   "en": "Replace \\(x\\) by \\(\\frac{\\pi}{4} - x\\): \\(1 + \\tan\\left(\\frac{\\pi}{4} - x\\right) = 1 + \\frac{1 - \\tan x}{1 + \\tan x} = \\frac{2}{1 + \\tan x}\\).\nSo \\(I = \\int_0^{\\pi/4} \\left[\\log 2 - \\log(1 + \\tan x)\\right]dx = \\frac{\\pi}{4}\\log 2 - I\\).\n\\(2I = \\frac{\\pi}{4}\\log 2\\), so \\(I = \\frac{\\pi}{8}\\log_e 2\\). Hence proved.",
+   "hi": "\\(x\\) के स्थान पर \\(\\frac{\\pi}{4} - x\\) रखें: \\(1 + \\tan\\left(\\frac{\\pi}{4} - x\\right) = \\frac{2}{1 + \\tan x}\\)।\nअतः \\(I = \\int_0^{\\pi/4} \\left[\\log 2 - \\log(1 + \\tan x)\\right]dx = \\frac{\\pi}{4}\\log 2 - I\\)।\n\\(2I = \\frac{\\pi}{4}\\log 2\\), अतः \\(I = \\frac{\\pi}{8}\\log_e 2\\)। इति सिद्धम्।"
+  },
+  "Q9a": {
+   "en": "Partial fractions: \\(\\frac{x^2 + x + 1}{(x + 2)(x^2 + 1)} = \\frac{A}{x + 2} + \\frac{Bx + C}{x^2 + 1}\\), so \\(x^2 + x + 1 = A(x^2 + 1) + (Bx + C)(x + 2)\\).\n\\(x = -2\\): \\(3 = 5A\\), \\(A = \\frac{3}{5}\\). Coefficient of \\(x^2\\): \\(1 = A + B\\), \\(B = \\frac{2}{5}\\). Constant: \\(1 = A + 2C\\), \\(C = \\frac{1}{5}\\).\n\\(\\int = \\frac{3}{5}\\int \\frac{dx}{x + 2} + \\frac{1}{5}\\int \\frac{2x}{x^2 + 1}\\,dx + \\frac{1}{5}\\int \\frac{dx}{x^2 + 1}\\)\n\\(= \\frac{3}{5}\\log|x + 2| + \\frac{1}{5}\\log(x^2 + 1) + \\frac{1}{5}\\tan^{-1}x + C\\).",
+   "hi": "आंशिक भिन्न: \\(\\frac{x^2 + x + 1}{(x + 2)(x^2 + 1)} = \\frac{A}{x + 2} + \\frac{Bx + C}{x^2 + 1}\\), अतः \\(x^2 + x + 1 = A(x^2 + 1) + (Bx + C)(x + 2)\\)।\n\\(x = -2\\): \\(3 = 5A\\), \\(A = \\frac{3}{5}\\)। \\(x^2\\) का गुणांक: \\(1 = A + B\\), \\(B = \\frac{2}{5}\\)। अचर पद: \\(1 = A + 2C\\), \\(C = \\frac{1}{5}\\)।\n\\(\\int = \\frac{3}{5}\\int \\frac{dx}{x + 2} + \\frac{1}{5}\\int \\frac{2x}{x^2 + 1}\\,dx + \\frac{1}{5}\\int \\frac{dx}{x^2 + 1}\\)\n\\(= \\frac{3}{5}\\log|x + 2| + \\frac{1}{5}\\log(x^2 + 1) + \\frac{1}{5}\\tan^{-1}x + C\\)।"
+  },
+  "Q9bi": {
+   "en": "Here \\(a = 4\\), \\(b = 3\\). By symmetry the area is 4 times the first-quadrant part, where \\(y = \\frac{3}{4}\\sqrt{16 - x^2}\\).\nArea \\(= 4\\cdot\\frac{3}{4}\\int_0^4 \\sqrt{16 - x^2}\\,dx = 3\\left[\\frac{x}{2}\\sqrt{16 - x^2} + 8\\sin^{-1}\\frac{x}{4}\\right]_0^4 = 3\\cdot 8\\cdot\\frac{\\pi}{2}\\).\nArea \\(= 12\\pi\\) square units.",
+   "hi": "यहाँ \\(a = 4\\), \\(b = 3\\)। सममिति से क्षेत्रफल प्रथम चतुर्थांश वाले भाग का 4 गुना है, जहाँ \\(y = \\frac{3}{4}\\sqrt{16 - x^2}\\)।\nक्षेत्रफल \\(= 3\\int_0^4 \\sqrt{16 - x^2}\\,dx = 3\\left[\\frac{x}{2}\\sqrt{16 - x^2} + 8\\sin^{-1}\\frac{x}{4}\\right]_0^4 = 3\\cdot 8\\cdot\\frac{\\pi}{2}\\)।\nक्षेत्रफल \\(= 12\\pi\\) वर्ग इकाई।"
+  },
+  "Q9bii": {
+   "en": "\\(e^y = \\frac{1}{1 + x}\\), so \\(y = -\\log(1 + x)\\).\n\\(\\frac{dy}{dx} = -\\frac{1}{1 + x}\\), and \\(\\frac{d^2y}{dx^2} = \\frac{1}{(1 + x)^2} = \\left(-\\frac{1}{1 + x}\\right)^2 = \\left(\\frac{dy}{dx}\\right)^2\\). Hence proved.",
+   "hi": "\\(e^y = \\frac{1}{1 + x}\\), अतः \\(y = -\\log(1 + x)\\)।\n\\(\\frac{dy}{dx} = -\\frac{1}{1 + x}\\), तथा \\(\\frac{d^2y}{dx^2} = \\frac{1}{(1 + x)^2} = \\left(\\frac{dy}{dx}\\right)^2\\)। इति सिद्धम्।"
+  }
+ },
+ "doubts": {}
+}

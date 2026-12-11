@@ -1,0 +1,151 @@
+{
+ "paper": "2023-324-AZ",
+ "answers": {
+  "Q1a": "C",
+  "Q1b": "D",
+  "Q1c": "C",
+  "Q1d": "D",
+  "Q1e": "B"
+ },
+ "solutions": {
+  "Q1a": {
+   "en": "\\(R = \\{(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\\}\\).\nNot reflexive: \\((1, 1) \\notin R\\). Not symmetric: \\((1, 2) \\in R\\) but \\((2, 1) \\notin R\\). Not transitive: \\((1, 2), (2, 3) \\in R\\) but \\((1, 3) \\notin R\\).\nThe answer is the choice not reflexive, not symmetric and not transitive.",
+   "hi": "\\(R = \\{(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\\}\\)।\nस्वतुल्य नहीं: \\((1, 1) \\notin R\\)। सममित नहीं: \\((1, 2) \\in R\\) परन्तु \\((2, 1) \\notin R\\)। संक्रामक नहीं: \\((1, 2), (2, 3) \\in R\\) परन्तु \\((1, 3) \\notin R\\)।\nउत्तर विकल्प \"न स्वतुल्य, न सममित और न संक्रामक\" है।"
+  },
+  "Q1b": {
+   "en": "\\(f(1) = f(-1) = 6\\), so \\(f\\) is not one-one.\n\\(x^2 + 5 \\ge 5\\) for every real \\(x\\), so a value such as 1 has no pre-image and \\(f\\) is not onto.\nThe answer is the choice neither one-one nor onto.",
+   "hi": "\\(f(1) = f(-1) = 6\\), अतः \\(f\\) एकैकी नहीं है।\nप्रत्येक वास्तविक \\(x\\) के लिए \\(x^2 + 5 \\ge 5\\), अतः 1 जैसे मान का कोई पूर्व-प्रतिबिम्ब नहीं है और \\(f\\) आच्छादक नहीं है।\nउत्तर विकल्प \"न एकैकी, न आच्छादक\" है।"
+  },
+  "Q1c": {
+   "en": "Since \\(A^2 = A\\), every power \\(A^n = A\\). Expand: \\((I + A)^3 = I + 3A + 3A^2 + A^3 = I + 3A + 3A + A = I + 7A\\).\nSo \\((I + A)^3 - 7A = I\\), which is the choice \\(I\\).",
+   "hi": "चूँकि \\(A^2 = A\\), प्रत्येक घात \\(A^n = A\\)। प्रसार करने पर \\((I + A)^3 = I + 3A + 3A^2 + A^3 = I + 7A\\)।\nअतः \\((I + A)^3 - 7A = I\\), अर्थात् विकल्प \\(I\\)।"
+  },
+  "Q1d": {
+   "en": "The projection of \\(\\vec{a}\\) on \\(\\vec{b}\\) is \\(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}\\).\n\\((\\hat{i} - \\hat{j})\\cdot(\\hat{i} + \\hat{j}) = 1 - 1 = 0\\), so the projection is 0, which is the choice 0.",
+   "hi": "\\(\\vec{a}\\) का \\(\\vec{b}\\) पर प्रक्षेप \\(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}\\) होता है।\n\\((\\hat{i} - \\hat{j})\\cdot(\\hat{i} + \\hat{j}) = 1 - 1 = 0\\), अतः प्रक्षेप 0 है, अर्थात् विकल्प 0।"
+  },
+  "Q1e": {
+   "en": "The order is the order of the highest derivative present. Here it is \\(\\frac{d^3y}{dx^3}\\), so the order is 3, which is the choice 3.",
+   "hi": "कोटि, उपस्थित उच्चतम अवकलज की कोटि होती है। यहाँ वह \\(\\frac{d^3y}{dx^3}\\) है, अतः कोटि 3 है, अर्थात् विकल्प 3।"
+  },
+  "Q2a": {
+   "en": "Let \\(\\sec^{-1} x = \\theta\\), so \\(\\sec\\theta = x\\).\nThen \\(\\cos(\\sec^{-1} x) = \\cos\\theta = \\frac{1}{\\sec\\theta} = \\frac{1}{x}\\) (for \\(|x| \\ge 1\\)).",
+   "hi": "माना \\(\\sec^{-1} x = \\theta\\), अतः \\(\\sec\\theta = x\\)।\nतब \\(\\cos(\\sec^{-1} x) = \\cos\\theta = \\frac{1}{\\sec\\theta} = \\frac{1}{x}\\) (\\(|x| \\ge 1\\) के लिए)।"
+  },
+  "Q2b": {
+   "en": "\\(A\\) is \\(2 \\times 3\\) and \\(B\\) is \\(3 \\times 2\\), so \\(AB\\) is \\(2 \\times 2\\). Multiply rows of \\(A\\) by columns of \\(B\\).\n\\(AB = \\begin{bmatrix} 2 - 8 + 6 & 3 - 10 + 3 \\\\ -8 + 8 + 10 & -12 + 10 + 5 \\end{bmatrix} = \\begin{bmatrix} 0 & -4 \\\\ 10 & 3 \\end{bmatrix}\\).",
+   "hi": "\\(A\\) का क्रम \\(2 \\times 3\\) तथा \\(B\\) का \\(3 \\times 2\\) है, अतः \\(AB\\) का क्रम \\(2 \\times 2\\) है। \\(A\\) की पंक्तियों को \\(B\\) के स्तम्भों से गुणा करें।\n\\(AB = \\begin{bmatrix} 2 - 8 + 6 & 3 - 10 + 3 \\\\ -8 + 8 + 10 & -12 + 10 + 5 \\end{bmatrix} = \\begin{bmatrix} 0 & -4 \\\\ 10 & 3 \\end{bmatrix}\\)।"
+  },
+  "Q2c": {
+   "en": "\\(\\lim_{x \\to 0} f(x) = \\lim_{x \\to 0}(x^3 + 3) = 3\\), but \\(f(0) = 1\\).\nThe limit is not equal to the value, so \\(f\\) is not continuous at \\(x = 0\\).",
+   "hi": "\\(\\lim_{x \\to 0} f(x) = \\lim_{x \\to 0}(x^3 + 3) = 3\\), परन्तु \\(f(0) = 1\\)।\nसीमा फलन के मान के बराबर नहीं है, अतः \\(f\\), \\(x = 0\\) पर संतत नहीं है।"
+  },
+  "Q2d": {
+   "en": "\\(\\int \\sec x(\\sec x + \\tan x)\\,dx = \\int (\\sec^2 x + \\sec x\\tan x)\\,dx = \\tan x + \\sec x + C\\).",
+   "hi": "\\(\\int \\sec x(\\sec x + \\tan x)\\,dx = \\int (\\sec^2 x + \\sec x\\tan x)\\,dx = \\tan x + \\sec x + C\\)।"
+  },
+  "Q2e": {
+   "en": "\\(P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{0.15}{0.3} = 0.5\\).",
+   "hi": "\\(P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{0.15}{0.3} = 0.5\\)।"
+  },
+  "Q3a": {
+   "en": "**Note:** the paper prints \\((1 - x)^2\\) as the first factor; the result holds with \\((1 - x^2)\\), and that is what is proved here.\n\\(y = e^{a\\cos^{-1} x}\\) gives \\(\\frac{dy}{dx} = e^{a\\cos^{-1} x}\\cdot\\frac{-a}{\\sqrt{1 - x^2}}\\), so \\(\\sqrt{1 - x^2}\\frac{dy}{dx} = -ay\\).\nSquaring: \\((1 - x^2)\\left(\\frac{dy}{dx}\\right)^2 = a^2y^2\\).\nDifferentiating: \\((1 - x^2)\\cdot 2\\frac{dy}{dx}\\frac{d^2y}{dx^2} - 2x\\left(\\frac{dy}{dx}\\right)^2 = 2a^2y\\frac{dy}{dx}\\).\nDividing by \\(2\\frac{dy}{dx}\\): \\((1 - x^2)\\frac{d^2y}{dx^2} - x\\frac{dy}{dx} - a^2y = 0\\). Hence proved.",
+   "hi": "**टिप्पणी:** प्रश्नपत्र में पहला गुणनखण्ड \\((1 - x)^2\\) छपा है; परिणाम \\((1 - x^2)\\) के साथ सत्य है, और यहाँ वही सिद्ध किया गया है।\n\\(y = e^{a\\cos^{-1} x}\\) से \\(\\frac{dy}{dx} = e^{a\\cos^{-1} x}\\cdot\\frac{-a}{\\sqrt{1 - x^2}}\\), अतः \\(\\sqrt{1 - x^2}\\frac{dy}{dx} = -ay\\)।\nवर्ग करने पर \\((1 - x^2)\\left(\\frac{dy}{dx}\\right)^2 = a^2y^2\\)।\nअवकलन करने पर \\((1 - x^2)\\cdot 2\\frac{dy}{dx}\\frac{d^2y}{dx^2} - 2x\\left(\\frac{dy}{dx}\\right)^2 = 2a^2y\\frac{dy}{dx}\\)।\n\\(2\\frac{dy}{dx}\\) से भाग देने पर \\((1 - x^2)\\frac{d^2y}{dx^2} - x\\frac{dy}{dx} - a^2y = 0\\)। इति सिद्धम्।"
+  },
+  "Q3b": {
+   "en": "Put \\(x = a\\sec\\theta\\), \\(dx = a\\sec\\theta\\tan\\theta\\,d\\theta\\), \\(\\sqrt{x^2 - a^2} = a\\tan\\theta\\).\n\\(I = \\int \\frac{a\\sec\\theta\\tan\\theta}{a\\tan\\theta}\\,d\\theta = \\int \\sec\\theta\\,d\\theta = \\log|\\sec\\theta + \\tan\\theta| + C_1\\).\n\\(\\sec\\theta = \\frac{x}{a}\\), \\(\\tan\\theta = \\frac{\\sqrt{x^2 - a^2}}{a}\\), so \\(I = \\log\\left|x + \\sqrt{x^2 - a^2}\\right| + C\\).",
+   "hi": "\\(x = a\\sec\\theta\\), \\(dx = a\\sec\\theta\\tan\\theta\\,d\\theta\\), \\(\\sqrt{x^2 - a^2} = a\\tan\\theta\\) रखिए।\n\\(I = \\int \\sec\\theta\\,d\\theta = \\log|\\sec\\theta + \\tan\\theta| + C_1\\)।\n\\(\\sec\\theta = \\frac{x}{a}\\), \\(\\tan\\theta = \\frac{\\sqrt{x^2 - a^2}}{a}\\), अतः \\(I = \\log\\left|x + \\sqrt{x^2 - a^2}\\right| + C\\)।"
+  },
+  "Q3c": {
+   "en": "Expand using the distributive law: \\(\\vec{a} \\times \\vec{b} + \\vec{a} \\times \\vec{c} + \\vec{b} \\times \\vec{c} + \\vec{b} \\times \\vec{a} + \\vec{c} \\times \\vec{a} + \\vec{c} \\times \\vec{b}\\).\nSince \\(\\vec{b} \\times \\vec{a} = -\\vec{a} \\times \\vec{b}\\), \\(\\vec{c} \\times \\vec{a} = -\\vec{a} \\times \\vec{c}\\) and \\(\\vec{c} \\times \\vec{b} = -\\vec{b} \\times \\vec{c}\\), the terms cancel in pairs.\nThe value is the zero vector \\(\\vec{0}\\).",
+   "hi": "वितरण नियम से प्रसार: \\(\\vec{a} \\times \\vec{b} + \\vec{a} \\times \\vec{c} + \\vec{b} \\times \\vec{c} + \\vec{b} \\times \\vec{a} + \\vec{c} \\times \\vec{a} + \\vec{c} \\times \\vec{b}\\)।\nचूँकि \\(\\vec{b} \\times \\vec{a} = -\\vec{a} \\times \\vec{b}\\), \\(\\vec{c} \\times \\vec{a} = -\\vec{a} \\times \\vec{c}\\) तथा \\(\\vec{c} \\times \\vec{b} = -\\vec{b} \\times \\vec{c}\\), पद युग्मों में कट जाते हैं।\nमान शून्य सदिश \\(\\vec{0}\\) है।"
+  },
+  "Q3d": {
+   "en": "The plane is \\(6x - 3y + 2z = 4\\). The distance of \\((x_1, y_1, z_1)\\) from it is \\(\\frac{|6x_1 - 3y_1 + 2z_1 - 4|}{\\sqrt{36 + 9 + 4}}\\).\n\\(d = \\frac{|12 - 15 - 6 - 4|}{7} = \\frac{13}{7}\\) units.",
+   "hi": "समतल \\(6x - 3y + 2z = 4\\) है। बिन्दु \\((x_1, y_1, z_1)\\) की इससे दूरी \\(\\frac{|6x_1 - 3y_1 + 2z_1 - 4|}{\\sqrt{36 + 9 + 4}}\\) है।\n\\(d = \\frac{|12 - 15 - 6 - 4|}{7} = \\frac{13}{7}\\) इकाई।"
+  },
+  "Q4a": {
+   "en": "A plane through \\(\\vec{a}\\) with normal \\(\\vec{n}\\) is \\((\\vec{r} - \\vec{a})\\cdot\\vec{n} = 0\\). Here \\(\\vec{a} = \\hat{i} - 2\\hat{k}\\), \\(\\vec{n} = \\hat{i} + \\hat{j} - \\hat{k}\\).\n\\(\\vec{a}\\cdot\\vec{n} = 1 + 0 + 2 = 3\\), so the vector equation is \\(\\vec{r}\\cdot(\\hat{i} + \\hat{j} - \\hat{k}) = 3\\).\nWith \\(\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}\\), the Cartesian equation is \\(x + y - z = 3\\).",
+   "hi": "बिन्दु \\(\\vec{a}\\) से होकर, अभिलम्ब \\(\\vec{n}\\) वाला समतल \\((\\vec{r} - \\vec{a})\\cdot\\vec{n} = 0\\) है। यहाँ \\(\\vec{a} = \\hat{i} - 2\\hat{k}\\), \\(\\vec{n} = \\hat{i} + \\hat{j} - \\hat{k}\\)।\n\\(\\vec{a}\\cdot\\vec{n} = 1 + 0 + 2 = 3\\), अतः सदिश समीकरण \\(\\vec{r}\\cdot(\\hat{i} + \\hat{j} - \\hat{k}) = 3\\) है।\n\\(\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}\\) रखने पर कार्तीय समीकरण \\(x + y - z = 3\\) है।"
+  },
+  "Q4b": {
+   "en": "\\(y^2 = ab^2 - ax^2\\). Differentiating once removes \\(b\\): \\(2y\\frac{dy}{dx} = -2ax\\), so \\(\\frac{y}{x}\\frac{dy}{dx} = -a\\).\nDifferentiating again removes \\(a\\): \\(\\frac{x\\left[\\left(\\frac{dy}{dx}\\right)^2 + y\\frac{d^2y}{dx^2}\\right] - y\\frac{dy}{dx}}{x^2} = 0\\).\nThe differential equation is \\(xy\\frac{d^2y}{dx^2} + x\\left(\\frac{dy}{dx}\\right)^2 - y\\frac{dy}{dx} = 0\\).",
+   "hi": "\\(y^2 = ab^2 - ax^2\\)। एक बार अवकलन से \\(b\\) हट जाता है: \\(2y\\frac{dy}{dx} = -2ax\\), अतः \\(\\frac{y}{x}\\frac{dy}{dx} = -a\\)।\nपुनः अवकलन से \\(a\\) हट जाता है: \\(\\frac{x\\left[\\left(\\frac{dy}{dx}\\right)^2 + y\\frac{d^2y}{dx^2}\\right] - y\\frac{dy}{dx}}{x^2} = 0\\)।\nअभीष्ट अवकल समीकरण \\(xy\\frac{d^2y}{dx^2} + x\\left(\\frac{dy}{dx}\\right)^2 - y\\frac{dy}{dx} = 0\\) है।"
+  },
+  "Q4c": {
+   "en": "\\(\\frac{dx}{dt} = a\\left(-\\sin t + \\frac{\\sec^2(t/2)}{2\\tan(t/2)}\\right) = a\\left(-\\sin t + \\frac{1}{2\\sin(t/2)\\cos(t/2)}\\right) = a\\left(\\frac{1}{\\sin t} - \\sin t\\right) = \\frac{a\\cos^2 t}{\\sin t}\\).\n\\(\\frac{dy}{dt} = a\\cos t\\).\n\\(\\frac{dy}{dx} = \\frac{a\\cos t\\sin t}{a\\cos^2 t} = \\tan t\\).",
+   "hi": "\\(\\frac{dx}{dt} = a\\left(-\\sin t + \\frac{\\sec^2(t/2)}{2\\tan(t/2)}\\right) = a\\left(\\frac{1}{\\sin t} - \\sin t\\right) = \\frac{a\\cos^2 t}{\\sin t}\\)।\n\\(\\frac{dy}{dt} = a\\cos t\\)।\n\\(\\frac{dy}{dx} = \\frac{a\\cos t\\sin t}{a\\cos^2 t} = \\tan t\\)।"
+  },
+  "Q4d": {
+   "en": "\\(A' = \\begin{bmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{bmatrix}\\).\n\\(A'A = \\begin{bmatrix} \\cos^2\\alpha + \\sin^2\\alpha & \\cos\\alpha\\sin\\alpha - \\sin\\alpha\\cos\\alpha \\\\ \\sin\\alpha\\cos\\alpha - \\cos\\alpha\\sin\\alpha & \\sin^2\\alpha + \\cos^2\\alpha \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = I\\). Verified.",
+   "hi": "\\(A' = \\begin{bmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{bmatrix}\\)।\n\\(A'A = \\begin{bmatrix} \\cos^2\\alpha + \\sin^2\\alpha & 0 \\\\ 0 & \\sin^2\\alpha + \\cos^2\\alpha \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = I\\)। सत्यापित।"
+  },
+  "Q5a": {
+   "en": "Apply \\(R_2 \\to R_2 - R_1\\), \\(R_3 \\to R_3 - R_1\\):\n\\(\\Delta = \\begin{vmatrix} x & x^2 & yz \\\\ y - x & y^2 - x^2 & -z(y - x) \\\\ z - x & z^2 - x^2 & -y(z - x) \\end{vmatrix} = (y - x)(z - x)\\begin{vmatrix} x & x^2 & yz \\\\ 1 & y + x & -z \\\\ 1 & z + x & -y \\end{vmatrix}\\).\nApply \\(R_3 \\to R_3 - R_2\\): the third row becomes \\((0, z - y, z - y)\\), and \\((z - y)\\) comes out:\n\\(\\Delta = (y - x)(z - x)(z - y)\\begin{vmatrix} x & x^2 & yz \\\\ 1 & x + y & -z \\\\ 0 & 1 & 1 \\end{vmatrix}\\).\nExpanding along the first column: \\(x[(x + y) + z] - 1\\cdot[x^2 - yz] = xy + yz + zx\\).\n\\((y - x)(z - y) = (x - y)(y - z)\\), so \\(\\Delta = (x - y)(y - z)(z - x)(xy + yz + zx)\\). Hence proved.",
+   "hi": "\\(R_2 \\to R_2 - R_1\\), \\(R_3 \\to R_3 - R_1\\) करने पर:\n\\(\\Delta = \\begin{vmatrix} x & x^2 & yz \\\\ y - x & y^2 - x^2 & -z(y - x) \\\\ z - x & z^2 - x^2 & -y(z - x) \\end{vmatrix} = (y - x)(z - x)\\begin{vmatrix} x & x^2 & yz \\\\ 1 & y + x & -z \\\\ 1 & z + x & -y \\end{vmatrix}\\)।\n\\(R_3 \\to R_3 - R_2\\) करने पर तीसरी पंक्ति \\((0, z - y, z - y)\\) हो जाती है, और \\((z - y)\\) बाहर आता है:\n\\(\\Delta = (y - x)(z - x)(z - y)\\begin{vmatrix} x & x^2 & yz \\\\ 1 & x + y & -z \\\\ 0 & 1 & 1 \\end{vmatrix}\\)।\nप्रसार करने पर \\(x[(x + y) + z] - 1\\cdot[x^2 - yz] = xy + yz + zx\\)।\n\\((y - x)(z - y) = (x - y)(y - z)\\), अतः \\(\\Delta = (x - y)(y - z)(z - x)(xy + yz + zx)\\)। इति सिद्धम्।"
+  },
+  "Q5b": {
+   "en": "Check the three properties.\nReflexive: \\(a - a = 0\\) is divisible by 5, so \\((a, a) \\in R\\).\nSymmetric: if \\(a - b = 5k\\), then \\(b - a = 5(-k)\\), so \\((b, a) \\in R\\).\nTransitive: if \\(a - b = 5k\\) and \\(b - c = 5m\\), then \\(a - c = 5(k + m)\\), so \\((a, c) \\in R\\).\n\\(R\\) is an equivalence relation.",
+   "hi": "तीनों गुणों की जाँच करें।\nस्वतुल्य: \\(a - a = 0\\), 5 से विभाज्य है, अतः \\((a, a) \\in R\\)।\nसममित: यदि \\(a - b = 5k\\), तो \\(b - a = 5(-k)\\), अतः \\((b, a) \\in R\\)।\nसंक्रामक: यदि \\(a - b = 5k\\) तथा \\(b - c = 5m\\), तो \\(a - c = 5(k + m)\\), अतः \\((a, c) \\in R\\)।\n\\(R\\) एक तुल्यता सम्बन्ध है।"
+  },
+  "Q5c": {
+   "en": "The tangent \\(y = x - 11\\) has slope 1, so \\(\\frac{dy}{dx} = 3x^2 - 11 = 1\\), giving \\(x = \\pm 2\\).\nAt \\(x = 2\\): \\(y = 8 - 22 + 5 = -9\\), and the line gives \\(2 - 11 = -9\\), so the point lies on the line.\nAt \\(x = -2\\): \\(y = -8 + 22 + 5 = 19\\), but the line gives \\(-13\\), so the tangent there is a different line.\nThe required point is \\((2, -9)\\).",
+   "hi": "स्पर्श रेखा \\(y = x - 11\\) की प्रवणता 1 है, अतः \\(\\frac{dy}{dx} = 3x^2 - 11 = 1\\), जिससे \\(x = \\pm 2\\)।\n\\(x = 2\\) पर \\(y = -9\\), और रेखा से भी \\(2 - 11 = -9\\), अतः बिन्दु रेखा पर है।\n\\(x = -2\\) पर \\(y = 19\\), परन्तु रेखा से \\(-13\\), अतः वहाँ की स्पर्श रेखा भिन्न है।\nअभीष्ट बिन्दु \\((2, -9)\\) है।"
+  },
+  "Q5d": {
+   "en": "Complete the square: \\(x^2 - 8x + 7 = (x - 4)^2 - 9\\). Use \\(\\int \\sqrt{t^2 - a^2}\\,dt = \\frac{t}{2}\\sqrt{t^2 - a^2} - \\frac{a^2}{2}\\log\\left|t + \\sqrt{t^2 - a^2}\\right| + C\\) with \\(t = x - 4\\), \\(a = 3\\).\n\\(I = \\frac{x - 4}{2}\\sqrt{x^2 - 8x + 7} - \\frac{9}{2}\\log\\left|x - 4 + \\sqrt{x^2 - 8x + 7}\\right| + C\\).",
+   "hi": "वर्ग पूर्ण करें: \\(x^2 - 8x + 7 = (x - 4)^2 - 9\\)। सूत्र \\(\\int \\sqrt{t^2 - a^2}\\,dt = \\frac{t}{2}\\sqrt{t^2 - a^2} - \\frac{a^2}{2}\\log\\left|t + \\sqrt{t^2 - a^2}\\right| + C\\) में \\(t = x - 4\\), \\(a = 3\\) रखें।\n\\(I = \\frac{x - 4}{2}\\sqrt{x^2 - 8x + 7} - \\frac{9}{2}\\log\\left|x - 4 + \\sqrt{x^2 - 8x + 7}\\right| + C\\)।"
+  },
+  "Q5e": {
+   "en": "Without replacement, multiply the probabilities draw by draw.\nFirst king: \\(\\frac{4}{52}\\). Second king: \\(\\frac{3}{51}\\). Third an ace (all four aces remain): \\(\\frac{4}{50}\\).\n\\(P = \\frac{4}{52} \\times \\frac{3}{51} \\times \\frac{4}{50} = \\frac{48}{132600} = \\frac{2}{5525}\\).",
+   "hi": "बिना प्रतिस्थापन, प्रत्येक निकाल की प्रायिकताओं को गुणा करते हैं।\nपहला बादशाह: \\(\\frac{4}{52}\\)। दूसरा बादशाह: \\(\\frac{3}{51}\\)। तीसरा इक्का (चारों इक्के शेष हैं): \\(\\frac{4}{50}\\)।\n\\(P = \\frac{4}{52} \\times \\frac{3}{51} \\times \\frac{4}{50} = \\frac{48}{132600} = \\frac{2}{5525}\\)।"
+  },
+  "Q6a": {
+   "en": "A square matrix \\(A\\) is symmetric if \\(A' = A\\) and skew-symmetric if \\(A' = -A\\).\nGiven \\(A' = A\\), \\(B' = B\\): \\((AB - BA)' = (AB)' - (BA)' = B'A' - A'B' = BA - AB = -(AB - BA)\\).\nSo \\(AB - BA\\) is skew-symmetric. Hence proved.",
+   "hi": "वर्ग आव्यूह \\(A\\) सममित है यदि \\(A' = A\\), तथा विषम सममित है यदि \\(A' = -A\\)।\nदिया है \\(A' = A\\), \\(B' = B\\): \\((AB - BA)' = B'A' - A'B' = BA - AB = -(AB - BA)\\)।\nअतः \\(AB - BA\\) विषम सममित है। इति सिद्धम्।"
+  },
+  "Q6b": {
+   "en": "\\(f'(x) = \\cos x - \\sin x\\), which is zero where \\(\\tan x = 1\\): \\(x = \\frac{\\pi}{4}\\) and \\(x = \\frac{5\\pi}{4}\\) in \\([0, 2\\pi]\\).\nOn \\(\\left[0, \\frac{\\pi}{4}\\right)\\), \\(\\cos x > \\sin x\\), so \\(f' > 0\\); on \\(\\left(\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right)\\), \\(f' < 0\\); on \\(\\left(\\frac{5\\pi}{4}, 2\\pi\\right]\\), \\(f' > 0\\).\n\\(f\\) is increasing on \\(\\left[0, \\frac{\\pi}{4}\\right)\\) and \\(\\left(\\frac{5\\pi}{4}, 2\\pi\\right]\\), and decreasing on \\(\\left(\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right)\\).",
+   "hi": "\\(f'(x) = \\cos x - \\sin x\\), जो \\(\\tan x = 1\\) पर शून्य है: \\([0, 2\\pi]\\) में \\(x = \\frac{\\pi}{4}\\) तथा \\(x = \\frac{5\\pi}{4}\\)।\n\\(\\left[0, \\frac{\\pi}{4}\\right)\\) में \\(f' > 0\\); \\(\\left(\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right)\\) में \\(f' < 0\\); \\(\\left(\\frac{5\\pi}{4}, 2\\pi\\right]\\) में \\(f' > 0\\)।\n\\(f\\), \\(\\left[0, \\frac{\\pi}{4}\\right)\\) तथा \\(\\left(\\frac{5\\pi}{4}, 2\\pi\\right]\\) में वर्धमान और \\(\\left(\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right)\\) में ह्रासमान है।"
+  },
+  "Q6c": {
+   "en": "Put \\(x = \\tan\\theta\\): \\(\\frac{2x}{1 + x^2} = \\sin 2\\theta\\), so \\(\\sin^{-1}\\left(\\frac{2x}{1 + x^2}\\right) = 2\\theta = 2\\tan^{-1} x\\).\n\\(I = 2\\int \\tan^{-1} x\\,dx\\). By parts, \\(\\int \\tan^{-1} x\\,dx = x\\tan^{-1} x - \\int \\frac{x}{1 + x^2}\\,dx = x\\tan^{-1} x - \\frac{1}{2}\\log(1 + x^2)\\).\nSo \\(I = 2x\\tan^{-1} x - \\log(1 + x^2) + c\\). Hence proved.",
+   "hi": "\\(x = \\tan\\theta\\) रखने पर \\(\\frac{2x}{1 + x^2} = \\sin 2\\theta\\), अतः \\(\\sin^{-1}\\left(\\frac{2x}{1 + x^2}\\right) = 2\\tan^{-1} x\\)।\n\\(I = 2\\int \\tan^{-1} x\\,dx\\)। खण्डशः समाकलन से \\(\\int \\tan^{-1} x\\,dx = x\\tan^{-1} x - \\frac{1}{2}\\log(1 + x^2)\\)।\nअतः \\(I = 2x\\tan^{-1} x - \\log(1 + x^2) + c\\)। इति सिद्धम्।"
+  },
+  "Q6d": {
+   "en": "\\(\\frac{dy}{dx} = \\frac{2x}{y^2}\\), so \\(y^2\\,dy = 2x\\,dx\\) and \\(\\frac{y^3}{3} = x^2 + C\\).\nAt \\((-2, 3)\\): \\(9 = 4 + C\\), so \\(C = 5\\).\nThe curve is \\(\\frac{y^3}{3} = x^2 + 5\\), that is \\(y^3 = 3x^2 + 15\\).",
+   "hi": "\\(\\frac{dy}{dx} = \\frac{2x}{y^2}\\), अतः \\(y^2\\,dy = 2x\\,dx\\) तथा \\(\\frac{y^3}{3} = x^2 + C\\)।\n\\((-2, 3)\\) पर \\(9 = 4 + C\\), अतः \\(C = 5\\)।\nअभीष्ट वक्र \\(y^3 = 3x^2 + 15\\) है।"
+  },
+  "Q6e": {
+   "en": "\\(P(A) = \\frac{1}{2}\\), \\(P(B) = \\frac{1}{3}\\), so \\(P(\\bar{A}) = \\frac{1}{2}\\), \\(P(\\bar{B}) = \\frac{2}{3}\\).\n(i) The problem stays unsolved only if both fail: \\(\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}\\). So \\(P(\\text{solved}) = 1 - \\frac{1}{3} = \\frac{2}{3}\\).\n(ii) \\(P(\\text{only one}) = P(A)P(\\bar{B}) + P(\\bar{A})P(B) = \\frac{1}{2} \\cdot \\frac{2}{3} + \\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{2}\\).",
+   "hi": "\\(P(A) = \\frac{1}{2}\\), \\(P(B) = \\frac{1}{3}\\), अतः \\(P(\\bar{A}) = \\frac{1}{2}\\), \\(P(\\bar{B}) = \\frac{2}{3}\\)।\n(i) प्रश्न तभी हल नहीं होगा जब दोनों असफल हों: \\(\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}\\)। अतः \\(P(\\text{हल होना}) = \\frac{2}{3}\\)।\n(ii) \\(P(\\text{केवल एक}) = \\frac{1}{2} \\cdot \\frac{2}{3} + \\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{2}\\)।"
+  },
+  "Q7a": {
+   "en": "Use \\(d = \\left|\\frac{(\\vec{b_1} \\times \\vec{b_2})\\cdot(\\vec{a_2} - \\vec{a_1})}{|\\vec{b_1} \\times \\vec{b_2}|}\\right|\\) with \\(\\vec{a_1} = \\hat{i} + 2\\hat{j} + 3\\hat{k}\\), \\(\\vec{b_1} = \\hat{i} - 3\\hat{j} + 2\\hat{k}\\), \\(\\vec{a_2} = 4\\hat{i} + 5\\hat{j} + 6\\hat{k}\\), \\(\\vec{b_2} = 2\\hat{i} + 3\\hat{j} + \\hat{k}\\).\n\\(\\vec{b_1} \\times \\vec{b_2} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -3 & 2 \\\\ 2 & 3 & 1 \\end{vmatrix} = -9\\hat{i} + 3\\hat{j} + 9\\hat{k}\\), with magnitude \\(\\sqrt{171} = 3\\sqrt{19}\\).\n\\(\\vec{a_2} - \\vec{a_1} = 3\\hat{i} + 3\\hat{j} + 3\\hat{k}\\), and the dot product is \\(-27 + 9 + 27 = 9\\).\n\\(d = \\frac{9}{3\\sqrt{19}} = \\frac{3}{\\sqrt{19}}\\) units.",
+   "hi": "सूत्र \\(d = \\left|\\frac{(\\vec{b_1} \\times \\vec{b_2})\\cdot(\\vec{a_2} - \\vec{a_1})}{|\\vec{b_1} \\times \\vec{b_2}|}\\right|\\), जहाँ \\(\\vec{a_1} = \\hat{i} + 2\\hat{j} + 3\\hat{k}\\), \\(\\vec{b_1} = \\hat{i} - 3\\hat{j} + 2\\hat{k}\\), \\(\\vec{a_2} = 4\\hat{i} + 5\\hat{j} + 6\\hat{k}\\), \\(\\vec{b_2} = 2\\hat{i} + 3\\hat{j} + \\hat{k}\\)।\n\\(\\vec{b_1} \\times \\vec{b_2} = -9\\hat{i} + 3\\hat{j} + 9\\hat{k}\\), जिसका परिमाण \\(3\\sqrt{19}\\) है।\n\\(\\vec{a_2} - \\vec{a_1} = 3\\hat{i} + 3\\hat{j} + 3\\hat{k}\\), तथा अदिश गुणनफल \\(-27 + 9 + 27 = 9\\)।\n\\(d = \\frac{9}{3\\sqrt{19}} = \\frac{3}{\\sqrt{19}}\\) इकाई।"
+  },
+  "Q7b": {
+   "en": "Let the cone have height \\(h\\) and base radius \\(r\\), with its vertex on the sphere. The centre is at distance \\(h - R\\) from the base, so \\(r^2 = R^2 - (h - R)^2 = 2Rh - h^2\\).\n\\(V = \\frac{1}{3}\\pi r^2 h = \\frac{\\pi}{3}(2Rh^2 - h^3)\\).\n\\(\\frac{dV}{dh} = \\frac{\\pi}{3}(4Rh - 3h^2) = 0\\) gives \\(h = \\frac{4R}{3}\\), and \\(\\frac{d^2V}{dh^2} = \\frac{\\pi}{3}(4R - 6h) = -\\frac{4\\pi R}{3} < 0\\) there, so the volume is maximum.\nAt \\(h = \\frac{4R}{3}\\): \\(r^2 = \\frac{8R^2}{3} - \\frac{16R^2}{9} = \\frac{8R^2}{9}\\), and \\(V = \\frac{1}{3}\\pi\\cdot\\frac{8R^2}{9}\\cdot\\frac{4R}{3} = \\frac{32\\pi R^3}{81}\\).\n\\(\\frac{V}{\\frac{4}{3}\\pi R^3} = \\frac{32}{81}\\cdot\\frac{3}{4} = \\frac{8}{27}\\). Hence proved.",
+   "hi": "माना शंकु की ऊँचाई \\(h\\) तथा आधार त्रिज्या \\(r\\) है, और शीर्ष गोले पर है। केन्द्र आधार से \\(h - R\\) दूरी पर है, अतः \\(r^2 = R^2 - (h - R)^2 = 2Rh - h^2\\)।\n\\(V = \\frac{1}{3}\\pi r^2 h = \\frac{\\pi}{3}(2Rh^2 - h^3)\\)।\n\\(\\frac{dV}{dh} = \\frac{\\pi}{3}(4Rh - 3h^2) = 0\\) से \\(h = \\frac{4R}{3}\\), और वहाँ \\(\\frac{d^2V}{dh^2} = -\\frac{4\\pi R}{3} < 0\\), अतः आयतन अधिकतम है।\n\\(h = \\frac{4R}{3}\\) पर \\(r^2 = \\frac{8R^2}{9}\\), तथा \\(V = \\frac{32\\pi R^3}{81}\\)।\n\\(\\frac{V}{\\frac{4}{3}\\pi R^3} = \\frac{32}{81}\\cdot\\frac{3}{4} = \\frac{8}{27}\\)। इति सिद्धम्।"
+  },
+  "Q8a": {
+   "en": "Write \\(AX = B\\) with \\(A = \\begin{bmatrix} 2 & -3 & 5 \\\\ 3 & 2 & -4 \\\\ 1 & 1 & -2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 11 \\\\ -5 \\\\ -3 \\end{bmatrix}\\).\n\\(|A| = 2(-4 + 4) + 3(-6 + 4) + 5(3 - 2) = 0 - 6 + 5 = -1 \\ne 0\\).\nCofactors: \\(A_{11} = 0\\), \\(A_{12} = 2\\), \\(A_{13} = 1\\); \\(A_{21} = -1\\), \\(A_{22} = -9\\), \\(A_{23} = -5\\); \\(A_{31} = 2\\), \\(A_{32} = 23\\), \\(A_{33} = 13\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} 0 & -1 & 2 \\\\ 2 & -9 & 23 \\\\ 1 & -5 & 13 \\end{bmatrix}\\), \\(X = A^{-1}B = -\\begin{bmatrix} 0 + 5 - 6 \\\\ 22 + 45 - 69 \\\\ 11 + 25 - 39 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\).\nSo \\(x = 1\\), \\(y = 2\\), \\(z = 3\\). (Check: \\(2 - 6 + 15 = 11\\).)",
+   "hi": "\\(AX = B\\) लिखें, जहाँ \\(A = \\begin{bmatrix} 2 & -3 & 5 \\\\ 3 & 2 & -4 \\\\ 1 & 1 & -2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 11 \\\\ -5 \\\\ -3 \\end{bmatrix}\\)।\n\\(|A| = 0 - 6 + 5 = -1 \\ne 0\\)।\nसहखण्ड: \\(A_{11} = 0\\), \\(A_{12} = 2\\), \\(A_{13} = 1\\); \\(A_{21} = -1\\), \\(A_{22} = -9\\), \\(A_{23} = -5\\); \\(A_{31} = 2\\), \\(A_{32} = 23\\), \\(A_{33} = 13\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} 0 & -1 & 2 \\\\ 2 & -9 & 23 \\\\ 1 & -5 & 13 \\end{bmatrix}\\), \\(X = A^{-1}B = -\\begin{bmatrix} -1 \\\\ -2 \\\\ -3 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\)।\nअतः \\(x = 1\\), \\(y = 2\\), \\(z = 3\\)।"
+  },
+  "Q8b": {
+   "en": "Use \\(\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx\\): \\(I = \\int_0^{\\pi} \\frac{(\\pi - x)\\sin x}{1 + \\cos^2 x}\\,dx\\).\nAdding: \\(2I = \\pi\\int_0^{\\pi} \\frac{\\sin x}{1 + \\cos^2 x}\\,dx\\). With \\(t = \\cos x\\): \\(2I = \\pi\\int_{-1}^{1} \\frac{dt}{1 + t^2} = \\pi\\cdot\\frac{\\pi}{2}\\).\nSo \\(I = \\frac{\\pi^2}{4}\\). Hence proved.",
+   "hi": "गुणधर्म \\(\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx\\) से \\(I = \\int_0^{\\pi} \\frac{(\\pi - x)\\sin x}{1 + \\cos^2 x}\\,dx\\)।\nजोड़ने पर \\(2I = \\pi\\int_0^{\\pi} \\frac{\\sin x}{1 + \\cos^2 x}\\,dx\\)। \\(t = \\cos x\\) से \\(2I = \\pi\\int_{-1}^{1} \\frac{dt}{1 + t^2} = \\frac{\\pi^2}{2}\\)।\nअतः \\(I = \\frac{\\pi^2}{4}\\)। इति सिद्धम्।"
+  },
+  "Q9a": {
+   "en": "Draw \\(4x + y = 80\\), \\(x + 5y = 115\\) and \\(3x + 2y = 150\\). The feasible region lies above the first two lines and below the third; it is the triangle with these corners:\n\\(4x + y = 80\\) and \\(x + 5y = 115\\): \\(x = 15\\), \\(y = 20\\).\n\\(4x + y = 80\\) and \\(3x + 2y = 150\\): \\(x = 2\\), \\(y = 72\\).\n\\(x + 5y = 115\\) and \\(3x + 2y = 150\\): \\(x = 40\\), \\(y = 15\\).\n\\(Z = 6x + 3y\\): at \\((15, 20)\\), 150; at \\((2, 72)\\), 228; at \\((40, 15)\\), 285.\nMinimum \\(Z = 150\\) at \\(x = 15\\), \\(y = 20\\).",
+   "hi": "रेखाएँ \\(4x + y = 80\\), \\(x + 5y = 115\\) तथा \\(3x + 2y = 150\\) खींचिए। सुसंगत क्षेत्र पहली दो रेखाओं के ऊपर और तीसरी के नीचे है; यह त्रिभुज है जिसके कोणीय बिन्दु:\n\\(4x + y = 80\\) तथा \\(x + 5y = 115\\): \\((15, 20)\\)।\n\\(4x + y = 80\\) तथा \\(3x + 2y = 150\\): \\((2, 72)\\)।\n\\(x + 5y = 115\\) तथा \\(3x + 2y = 150\\): \\((40, 15)\\)।\n\\(Z = 6x + 3y\\): \\((15, 20)\\) पर 150; \\((2, 72)\\) पर 228; \\((40, 15)\\) पर 285।\nन्यूनतम \\(Z = 150\\), \\(x = 15\\), \\(y = 20\\) पर।"
+  },
+  "Q9b": {
+   "en": "The region between \\(x = y^2\\) and \\(x = 4\\) is symmetric about the \\(x\\)-axis; the area from \\(x = 0\\) to \\(x = a\\) is \\(2\\int_0^a \\sqrt{x}\\,dx = \\frac{4}{3}a^{3/2}\\).\nThe whole area (to \\(x = 4\\)) is \\(\\frac{4}{3}(4)^{3/2} = \\frac{32}{3}\\).\nThe line \\(x = a\\) halves it: \\(\\frac{4}{3}a^{3/2} = \\frac{16}{3}\\), so \\(a^{3/2} = 4\\) and \\(a = 4^{2/3} = (16)^{1/3}\\).",
+   "hi": "\\(x = y^2\\) तथा \\(x = 4\\) के बीच का क्षेत्र \\(x\\)-अक्ष के प्रति सममित है; \\(x = 0\\) से \\(x = a\\) तक का क्षेत्रफल \\(2\\int_0^a \\sqrt{x}\\,dx = \\frac{4}{3}a^{3/2}\\) है।\nपूरा क्षेत्रफल (\\(x = 4\\) तक) \\(\\frac{32}{3}\\) है।\nरेखा \\(x = a\\) इसे आधा करती है: \\(\\frac{4}{3}a^{3/2} = \\frac{16}{3}\\), अतः \\(a^{3/2} = 4\\) तथा \\(a = 4^{2/3} = (16)^{1/3}\\)।"
+  }
+ },
+ "doubts": {
+  "Q3a": "Both prints carry (1 - x)^2; proved with (1 - x^2), the evident intent."
+ }
+}

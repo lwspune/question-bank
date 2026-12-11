@@ -1,0 +1,744 @@
+{
+  "paper": "346-BY",
+  "year": 2023,
+  "subject": "physics12",
+  "pages": "8 pages, each section printed in Hindi then English: 1 cover and both instructions; 2 Q1 Hindi then English; 3 Q2 Hindi then English, Q3 Hindi; 4 Q3 English, Q4 Hindi with the Kirchhoff figure; 5 Q4 English with the figure, Q5 Hindi with the LCR figure and the (ङ) OR; 6 Q5 English with the figure and the (e) OR, Q6 + OR Hindi then English; 7 Q7 + OR, Q8 + OR, Hindi then English; 8 Q9 + OR Hindi then English, both constants. Pen ticks on some English options (a candidate's marks). Q1 six MCQs; Q2 six 1-mark; Q3 four 2-mark; Q4, Q5 five 3-mark each, OR on Q5 (e); Q6-Q9 5 marks, each with a whole-question OR. 70 marks.",
+  "questions": [
+    {
+      "ref": "Q1a",
+      "questionNumber": "1 (a)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Flux and Gauss's Law",
+      "difficulty": "EASY",
+      "stem": "The unit of electric flux is",
+      "options": [
+        {
+          "label": "A",
+          "text": "Volt \\(\\times\\) Sec"
+        },
+        {
+          "label": "B",
+          "text": "Volt \\(\\times\\) metre"
+        },
+        {
+          "label": "C",
+          "text": "Amp \\(\\times\\) Sec"
+        },
+        {
+          "label": "D",
+          "text": "Amp \\(\\times\\) metre"
+        }
+      ],
+      "hi": {
+        "stem": "विद्युत फ्लक्स का मात्रक होता है :",
+        "options": [
+          "वोल्ट \\(\\times\\) सेकण्ड",
+          "वोल्ट \\(\\times\\) मीटर",
+          "एम्पियर \\(\\times\\) सेकण्ड",
+          "एम्पियर \\(\\times\\) मीटर"
+        ],
+        "solution": "विद्युत फ्लक्स \\(\\phi = EA\\); \\(E\\) का मात्रक वोल्ट/मी, अतः फ्लक्स का मात्रक वोल्ट \\(\\times\\) मीटर: दूसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "Electric flux \\(\\phi = EA\\); \\(E\\) is in V/m, so the unit is \\(\\frac{\\mathrm{V}}{\\mathrm{m}} \\times \\mathrm{m^2} = \\) volt \\(\\times\\) metre: the second choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1b",
+      "questionNumber": "1 (b)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "N-type semi-conductor is",
+      "options": [
+        {
+          "label": "A",
+          "text": "Negatively charged"
+        },
+        {
+          "label": "B",
+          "text": "Positively charged"
+        },
+        {
+          "label": "C",
+          "text": "Electrically neutral"
+        },
+        {
+          "label": "D",
+          "text": "None of these"
+        }
+      ],
+      "hi": {
+        "stem": "N-टाइप अर्धचालक होता है :",
+        "options": [
+          "ऋणात्मक आवेशित",
+          "धनात्मक आवेशित",
+          "विद्युतीय उदासीन",
+          "इनमें से कोई नहीं"
+        ],
+        "solution": "मुक्त इलेक्ट्रॉन देने वाले दाता परमाणु स्वयं उदासीन होते हैं, अतः पूरा क्रिस्टल विद्युततः उदासीन है: तीसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "C",
+      "solution": "The donor atoms that give the free electrons are themselves neutral, so the crystal as a whole is electrically neutral: the third choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1c",
+      "questionNumber": "1 (c)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Electromagnetic waves are",
+      "options": [
+        {
+          "label": "A",
+          "text": "only longitudinal"
+        },
+        {
+          "label": "B",
+          "text": "only transverse"
+        },
+        {
+          "label": "C",
+          "text": "both longitudinal and transverse"
+        },
+        {
+          "label": "D",
+          "text": "neither longitudinal nor transverse"
+        }
+      ],
+      "hi": {
+        "stem": "विद्युत-चुम्बकीय तरंगें होती हैं :",
+        "options": [
+          "केवल अनुदैर्ध्य",
+          "केवल अनुप्रस्थ",
+          "दोनों अनुदैर्ध्य तथा अनुप्रस्थ",
+          "न तो अनुदैर्ध्य और न ही अनुप्रस्थ"
+        ],
+        "solution": "\\(\\vec{E}\\) तथा \\(\\vec{B}\\) संचरण की दिशा के लम्बवत् दोलन करते हैं, अतः विद्युत-चुम्बकीय तरंगें केवल अनुप्रस्थ हैं: दूसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "\\(\\vec{E}\\) and \\(\\vec{B}\\) oscillate perpendicular to the direction of propagation, so electromagnetic waves are only transverse: the second choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1d",
+      "questionNumber": "1 (d)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "Which colour of light has minimum deviation after passing white light through a prism ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Violet"
+        },
+        {
+          "label": "B",
+          "text": "Yellow"
+        },
+        {
+          "label": "C",
+          "text": "Green"
+        },
+        {
+          "label": "D",
+          "text": "Red"
+        }
+      ],
+      "hi": {
+        "stem": "प्रिज्म से गुजरने के पश्चात् श्वेत प्रकाश के किस रंग का विचलन न्यूनतम होता है ?",
+        "options": [
+          "बैंगनी",
+          "पीला",
+          "हरा",
+          "लाल"
+        ],
+        "solution": "\\(\\delta = (\\mu - 1)A\\), तथा \\(\\mu\\) लाल (सबसे अधिक तरंगदैर्ध्य) के लिए न्यूनतम है, अतः लाल का विचलन न्यूनतम है: विकल्प लाल।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "D",
+      "solution": "\\(\\delta = (\\mu - 1)A\\), and \\(\\mu\\) is least for red (longest wavelength), so red is deviated least: the choice red.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1e",
+      "questionNumber": "1 (e)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "The difference in angular momentum of electrons between two successive orbits of hydrogen atom is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(\\frac{2h}{\\pi}\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(\\frac{h}{2\\pi}\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\frac{h}{\\pi}\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(\\frac{\\pi h}{2}\\)"
+        }
+      ],
+      "hi": {
+        "stem": "हाइड्रोजन परमाणु के दो लगातार कक्षाओं के बीच इलेक्ट्रॉनों के कोणीय संवेग का अन्तर होता है :",
+        "options": [
+          "\\(\\frac{2h}{\\pi}\\)",
+          "\\(\\frac{h}{2\\pi}\\)",
+          "\\(\\frac{h}{\\pi}\\)",
+          "\\(\\frac{\\pi h}{2}\\)"
+        ],
+        "solution": "\\(L_n = \\frac{nh}{2\\pi}\\), अतः \\(L_{n+1} - L_n = \\frac{h}{2\\pi}\\): दूसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "\\(L_n = \\frac{nh}{2\\pi}\\), so \\(L_{n+1} - L_n = \\frac{h}{2\\pi}\\): the second choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1f",
+      "questionNumber": "1 (f)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+      "difficulty": "EASY",
+      "stem": "The field produced around current carrying conductor is",
+      "options": [
+        {
+          "label": "A",
+          "text": "only electric"
+        },
+        {
+          "label": "B",
+          "text": "only magnetic"
+        },
+        {
+          "label": "C",
+          "text": "both electric and magnetic"
+        },
+        {
+          "label": "D",
+          "text": "None of these"
+        }
+      ],
+      "hi": {
+        "stem": "धारावाही चालक के चारों तरफ उत्पन्न क्षेत्र होता है",
+        "options": [
+          "केवल विद्युत",
+          "केवल चुम्बकीय",
+          "दोनों विद्युत तथा चुम्बकीय",
+          "इनमें से कोई नहीं"
+        ],
+        "solution": "धारावाही चालक विद्युततः उदासीन होता है (गतिमान इलेक्ट्रॉन धन आयनों से सन्तुलित), अतः यह केवल चुम्बकीय क्षेत्र उत्पन्न करता है: दूसरा विकल्प।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "A current carrying conductor is electrically neutral (the moving electrons are balanced by the positive ions), so it produces only a magnetic field: the second choice.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2a",
+      "questionNumber": "2 (a)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "MODERATE",
+      "stem": "State limitations of the formula for the refraction of light on spherical surface \\(\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{(n_2 - n_1)}{R}\\), where symbols have their usual meanings.",
+      "hi": {
+        "stem": "गोलीय सतह पर प्रकाश के अपवर्तन के लिए सूत्र \\(\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{(n_2 - n_1)}{R}\\), जहाँ संकेतों के सामान्य अर्थ हैं, की सीमाओं का उल्लेख कीजिए।",
+        "solution": "यह केवल उपाक्षीय किरणों (मुख्य अक्ष के निकट, उससे अल्प कोण बनाने वाली) के लिए, अर्थात् छोटे द्वारक वाले गोलीय पृष्ठ तथा मुख्य अक्ष पर स्थित बिन्दु वस्तु के लिए लागू होता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "It holds only for paraxial rays (close to the principal axis, making small angles with it), i.e. for a spherical surface of small aperture, with a point object on the principal axis.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2b",
+      "questionNumber": "2 (b)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Special Purpose p-n Junction Diodes",
+      "difficulty": "EASY",
+      "stem": "Why LED is kept in forward biased ?",
+      "hi": {
+        "stem": "प्रकाश उत्सर्जक डायोड क्यों अग्र-अभिनत में होता है ?",
+        "solution": "प्रकाश केवल तब उत्सर्जित होता है जब संधि पर इलेक्ट्रॉन तथा कोटर पुनर्संयोजित हों, और इसके लिए अन्तःक्षेपित वाहकों की धारा चाहिए, जो केवल अग्र अभिनति में बहती है। पश्च अभिनति में पुनर्संयोजन नहीं होता, अतः प्रकाश नहीं निकलता।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Light is emitted only when electrons and holes recombine at the junction, and this needs a current of injected carriers, which flows only in forward bias. In reverse bias there is no recombination and no light.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2c",
+      "questionNumber": "2 (c)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "MODERATE",
+      "stem": "Find the refractive index of material of a prism, if the angle of prism and the angle of minimum deviation are equal to A.",
+      "hi": {
+        "stem": "यदि एक प्रिज्म के प्रिज्म कोण और न्यूनतम विचलन कोण के मान बराबर A हों, तो प्रिज्म के पदार्थ का अपवर्तनांक ज्ञात कीजिए।",
+        "solution": "\\(n = \\frac{\\sin\\frac{A + \\delta_m}{2}}{\\sin\\frac{A}{2}} = \\frac{\\sin A}{\\sin\\frac{A}{2}} = 2\\cos\\frac{A}{2}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(n = \\frac{\\sin\\frac{A + \\delta_m}{2}}{\\sin\\frac{A}{2}} = \\frac{\\sin A}{\\sin\\frac{A}{2}} = 2\\cos\\frac{A}{2}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2d",
+      "questionNumber": "2 (d)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Electric and magnetic field vectors of an electromagnetic wave are \\(\\vec{E}\\) and \\(\\vec{B}\\) respectively. Find the direction of propagation of the wave.",
+      "hi": {
+        "stem": "विद्युत-चुम्बकीय तरंग के वैद्युत एवं चुम्बकीय क्षेत्र सदिश क्रमशः \\(\\vec{E}\\) एवं \\(\\vec{B}\\) हैं। तरंग संचरण की दिशा ज्ञात कीजिए।",
+        "solution": "तरंग \\(\\vec{E} \\times \\vec{B}\\) की दिशा में चलती है, दोनों क्षेत्रों के लम्बवत्।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The wave travels along \\(\\vec{E} \\times \\vec{B}\\), perpendicular to both fields.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2e",
+      "questionNumber": "2 (e)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Transformers",
+      "difficulty": "EASY",
+      "stem": "What is the principle of transformer ?",
+      "hi": {
+        "stem": "ट्रान्सफॉर्मर का सिद्धान्त क्या होता है ?",
+        "solution": "ट्रांसफॉर्मर अन्योन्य प्रेरण के सिद्धान्त पर कार्य करता है: प्राथमिक कुण्डली में परिवर्ती धारा द्वितीयक कुण्डली में विद्युत वाहक बल प्रेरित करती है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "A transformer works on mutual induction: a changing current in the primary coil induces an emf in the secondary coil.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2f",
+      "questionNumber": "2 (f)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Cells, EMF and Internal Resistance",
+      "difficulty": "EASY",
+      "stem": "On what factors the internal resistance of a cell depends ?",
+      "hi": {
+        "stem": "किसी सेल का आन्तरिक प्रतिरोध किन कारकों पर निर्भर करता है ?",
+        "solution": "विद्युत-अपघट्य की प्रकृति तथा सान्द्रता, इलेक्ट्रोडों के बीच की दूरी (दूरी बढ़ने पर बढ़ता है), इलेक्ट्रोडों का डूबा क्षेत्रफल (बढ़ने पर घटता है) तथा ताप (ताप बढ़ने पर घटता है) पर।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "On the nature and concentration of the electrolyte, the distance between the electrodes (increases with it), the area of the electrodes dipped in the electrolyte (decreases as it increases) and the temperature (decreases as temperature rises).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3a",
+      "questionNumber": "3 (a)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "EASY",
+      "stem": "Draw circuit diagram of wheatstone's bridge. Which are its conjugate arms ?",
+      "hi": {
+        "stem": "व्हीटस्टोन सेतु के लिए परिपथ आरेख खींचिए। इसकी कौन सी भुजाएँ संयुग्मी होती हैं ?",
+        "solution": "आरेख: चार प्रतिरोध \\(P\\) (AB), \\(Q\\) (BC), \\(R\\) (AD) तथा \\(S\\) (DC) चतुर्भुज \\(ABCD\\) बनाते हैं; \\(A\\) तथा \\(C\\) के बीच कुंजी सहित सेल तथा \\(B\\) और \\(D\\) के बीच धारामापी जुड़ा है। सन्तुलन पर \\(\\frac{P}{Q} = \\frac{R}{S}\\)।\nसंयुग्मी भुजाएँ: धारामापी भुजा \\(BD\\) तथा सेल भुजा \\(AC\\)। इन्हें परस्पर बदलने पर सन्तुलन नहीं बिगड़ता।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Diagram: four resistances \\(P\\) (AB), \\(Q\\) (BC), \\(R\\) (AD) and \\(S\\) (DC) form a quadrilateral \\(ABCD\\); a cell with a key is connected between \\(A\\) and \\(C\\), and a galvanometer between \\(B\\) and \\(D\\). At balance \\(\\frac{P}{Q} = \\frac{R}{S}\\).\nConjugate arms: the galvanometer arm \\(BD\\) and the cell arm \\(AC\\). Interchanging them does not disturb the balance.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3b",
+      "questionNumber": "3 (b)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "The Moving Coil Galvanometer",
+      "difficulty": "EASY",
+      "stem": "What is meant by shunt and mention its one use in electrical circuit.",
+      "hi": {
+        "stem": "शन्ट से क्या समझते हो ? इसका एक अनुप्रयोग विद्युत परिपथ में दर्शाइए।",
+        "solution": "शण्ट वह अल्प प्रतिरोध है जिसे धारामापी (या अन्य यन्त्र) के समान्तर जोड़ा जाता है ताकि अधिकांश धारा उससे होकर बहे।\nउपयोग: धारामापी को अमीटर में बदलने में, \\(S = \\frac{I_gG}{I - I_g}\\); यह धारामापी को अधिक धारा से सुरक्षित भी रखता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "A shunt is a low resistance connected in parallel with a galvanometer (or another instrument) so that most of the current passes through it.\nUse: to convert a galvanometer into an ammeter, with \\(S = \\frac{I_gG}{I - I_g}\\); it also protects the galvanometer from a large current.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3c",
+      "questionNumber": "3 (c)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "Two lenses of powers + 5D and − 3D are placed in contact. Find out (i) the focal length and (ii) the power of the combined lens.",
+      "hi": {
+        "stem": "+ 5 डायोप्टर तथा − 3 डायोप्टर क्षमता वाले दो लेन्स सम्पर्क में रखे हैं। लेन्सों के संयोजन की (i) फोकस दूरी तथा (ii) क्षमता ज्ञात कीजिए।",
+        "solution": "(ii) \\(P = P_1 + P_2 = +5 - 3 = +2\\) डायोप्टर।\n(i) \\(f = \\frac{1}{P} = \\frac{1}{2}\\) मी \\(= 50\\) सेमी; संयोजन उत्तल (अभिसारी) लेंस है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(ii) \\(P = P_1 + P_2 = +5 - 3 = +2\\,\\mathrm{D}\\).\n(i) \\(f = \\frac{1}{P} = \\frac{1}{2}\\,\\mathrm{m} = 50\\,\\mathrm{cm}\\); the combination is a convex (converging) lens.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3d",
+      "questionNumber": "3 (d)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Einstein's Photoelectric Equation and the Photon",
+      "difficulty": "EASY",
+      "stem": "A metal has work function of 2.0 eV and it is illuminated by monochromatic light of wavelength 5000 Å. Calculate (i) the threshold wavelength (ii) stopping potential.",
+      "hi": {
+        "stem": "एक धातु का कार्य फलन 2.0 इलेक्ट्रॉन-वोल्ट है और इसे 5000 एंगस्ट्राम तरंगदैर्ध्य के एकवर्णी प्रकाश से प्रकाशित किया जाता है। (i) देहली तरंगदैर्ध्य तथा (ii) निरोधी विभव की गणना कीजिए।",
+        "solution": "(i) \\(\\lambda_0 = \\frac{hc}{\\phi_0} = \\frac{12400}{2.0}\\) Å \\(= 6200\\) Å।\n(ii) फोटॉन ऊर्जा \\(E = \\frac{12400}{5000} = 2.48\\) eV, अतः \\(eV_0 = 2.48 - 2.0 = 0.48\\) eV तथा निरोधी विभव \\(0.48\\) वोल्ट।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) \\(\\lambda_0 = \\frac{hc}{\\phi_0} = \\frac{12400}{2.0}\\,\\text{Å} = 6200\\,\\text{Å}\\).\n(ii) Photon energy \\(E = \\frac{12400}{5000} = 2.48\\,\\mathrm{eV}\\), so \\(eV_0 = 2.48 - 2.0 = 0.48\\,\\mathrm{eV}\\) and the stopping potential is \\(0.48\\,\\mathrm{V}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4a",
+      "questionNumber": "4 (a)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "EASY",
+      "stem": "Compare the features of (i) forward biased and (ii) reverse biased p-n junction. Mention the nature of biasing in solar cell.",
+      "hi": {
+        "stem": "(i) अग्र अभिनत तथा (ii) पश्च अभिनत वाले p-n सन्धि के लक्षणों की तुलना कीजिए। सौर सेल के अभिनत की प्रकृति दर्शाइए।",
+        "solution": "(i) **अग्र अभिनति** (p धन सिरे से): रोधिका विभव घटता है, अवक्षय परत पतली होती है, संधि प्रतिरोध कम होता है, तथा बहुसंख्यक वाहकों के कारण अधिक धारा (mA) बहती है, जो घुटना वोल्टता के बाद तेजी से बढ़ती है।\n(ii) **पश्च अभिनति** (p ऋण सिरे से): रोधिका विभव बढ़ता है, अवक्षय परत चौड़ी होती है, संधि प्रतिरोध बहुत अधिक होता है, तथा अल्पसंख्यक वाहकों के कारण बहुत कम धारा (μA) बहती है, जो भंजन तक वोल्टता पर लगभग निर्भर नहीं करती।\n**सौर सेल:** कोई बाह्य अभिनति नहीं दी जाती। संधि पर पड़ने वाला प्रकाश स्वयं विद्युत वाहक बल उत्पन्न करता है (प्रकाश-वोल्टीय क्रिया), जिसमें p-भाग धनात्मक हो जाता है; सेल अपने I-V अभिलक्षण के चौथे चतुर्थांश में कार्य करता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) **Forward bias** (p to positive terminal): the barrier potential is reduced, the depletion layer becomes thin, junction resistance is low, and a large current (mA) flows due to majority carriers, rising sharply beyond the knee voltage.\n(ii) **Reverse bias** (p to negative terminal): the barrier potential is increased, the depletion layer becomes wide, junction resistance is very high, and only a very small current (μA) flows due to minority carriers, nearly independent of voltage until breakdown.\n**Solar cell:** no external bias is applied. Light falling on the junction itself generates the emf (photovoltaic action), with the p-side becoming positive; the cell works in the fourth quadrant of its I-V characteristic.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4b",
+      "questionNumber": "4 (b)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+      "difficulty": "MODERATE",
+      "stem": "Show that \\(\\left(\\frac{\\text{Henry}}{\\text{Farad}}\\right)^{\\frac{1}{2}}\\) represents resistance.",
+      "hi": {
+        "stem": "दिखाइए कि \\(\\left(\\frac{\\text{हेनरी}}{\\text{फैराड}}\\right)^{\\frac{1}{2}}\\), प्रतिरोध को प्रदर्शित करता है।",
+        "solution": "\\(e = L\\frac{dI}{dt}\\) से: हेनरी \\(= \\frac{\\text{वोल्ट-से}}{\\text{ऐम्पियर}} = \\Omega\\) से।\n\\(C = \\frac{Q}{V}\\) से: फैरड \\(= \\frac{\\text{कूलॉम}}{\\text{वोल्ट}} = \\frac{\\text{ऐम्पियर-से}}{\\text{वोल्ट}} = \\frac{\\text{से}}{\\Omega}\\)।\n\\(\\frac{\\text{हेनरी}}{\\text{फैरड}} = \\Omega^2\\), अतः \\(\\left(\\frac{\\text{हेनरी}}{\\text{फैरड}}\\right)^{1/2} = \\Omega\\), प्रतिरोध का मात्रक।\n(इसी प्रकार \\(\\omega L\\) तथा \\(\\frac{1}{\\omega C}\\) दोनों ओम में हैं, और इनका गुणनफल \\(\\frac{L}{C}\\) है।)\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "From \\(e = L\\frac{dI}{dt}\\): henry \\(= \\frac{\\mathrm{V\\,s}}{\\mathrm{A}} = \\Omega\\,\\mathrm{s}\\).\nFrom \\(C = \\frac{Q}{V}\\): farad \\(= \\frac{\\mathrm{C}}{\\mathrm{V}} = \\frac{\\mathrm{A\\,s}}{\\mathrm{V}} = \\frac{\\mathrm{s}}{\\Omega}\\).\n\\(\\frac{\\text{henry}}{\\text{farad}} = \\frac{\\Omega\\,\\mathrm{s}}{\\mathrm{s}/\\Omega} = \\Omega^2\\), so \\(\\left(\\frac{\\text{henry}}{\\text{farad}}\\right)^{1/2} = \\Omega\\), the unit of resistance.\n(Equivalently \\(\\omega L\\) and \\(\\frac{1}{\\omega C}\\) are both in ohms, and their product is \\(\\frac{L}{C}\\).)\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4c",
+      "questionNumber": "4 (c)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "MODERATE",
+      "stem": "In the given circuit, calculate the current in each resistance.",
+      "hi": {
+        "stem": "दिए गए परिपथ में, प्रत्येक प्रतिरोध में धारा की गणना कीजिए।",
+        "solution": "\\(E_1\\) में धन प्लेट \\(B\\) की ओर तथा \\(E_2\\) में धन प्लेट \\(D\\) की ओर है। \\(V_C = 0\\) तथा \\(V_A = x\\) लें। तब \\(V_B = x + 2\\) तथा \\(V_D = x + 1\\)।\n\\(C\\) में आने वाली धाराएँ: \\(BC\\) से \\(I_1 = \\frac{x + 2}{1}\\); \\(DC\\) से \\(I_2 = \\frac{x + 1}{1}\\); विकर्ण \\(AC\\) से \\(I_3 = \\frac{x}{1}\\)।\n\\(C\\) का कोई अन्य सम्बन्ध नहीं, अतः \\(I_1 + I_2 + I_3 = 0\\): \\(3x + 3 = 0\\), \\(x = -1\\) वोल्ट।\n\\(BC\\) में \\(I_1 = 1\\) ऐम्पियर, \\(B\\) से \\(C\\) की ओर।\n\\(DC\\) में \\(I_2 = 0\\)।\n\\(I_3 = -1\\) ऐम्पियर: विकर्ण प्रतिरोध में 1 ऐम्पियर \\(C\\) से \\(A\\) की ओर बहता है।\nजाँच: \\(A\\) पर 1 ऐम्पियर \\(AC\\) से आता है तथा 1 ऐम्पियर \\(E_1\\) से निकलता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 5,
+        "region": [
+          0.15,
+          0.2385,
+          0.58,
+          0.365
+        ],
+        "note": "Rectangle ABCD: E1 = 2 V between A and B along the top (current I1 towards B); 1 ohm from B down to C; a diagonal 1 ohm from A to C (current I3); E2 = 1 V from A down to D on the left; 1 ohm from D to C along the bottom (current I2)."
+      },
+      "solution": "In \\(E_1\\) the positive plate faces \\(B\\), and in \\(E_2\\) the positive plate faces \\(D\\). Take \\(V_C = 0\\) and \\(V_A = x\\). Then \\(V_B = x + 2\\) and \\(V_D = x + 1\\).\nCurrents into \\(C\\): through \\(BC\\), \\(I_1 = \\frac{x + 2}{1}\\); through \\(DC\\), \\(I_2 = \\frac{x + 1}{1}\\); through the diagonal \\(AC\\), \\(I_3 = \\frac{x}{1}\\).\n\\(C\\) has no other connection, so \\(I_1 + I_2 + I_3 = 0\\): \\(3x + 3 = 0\\), \\(x = -1\\,\\mathrm{V}\\).\n\\(I_1 = 1\\,\\mathrm{A}\\) in \\(BC\\), from \\(B\\) to \\(C\\).\n\\(I_2 = 0\\) in \\(DC\\).\n\\(I_3 = -1\\,\\mathrm{A}\\): 1 A flows in the diagonal resistance from \\(C\\) to \\(A\\).\nCheck at \\(A\\): 1 A arrives through \\(AC\\) and 1 A leaves through \\(E_1\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4d",
+      "questionNumber": "4 (d)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Intrinsic and Extrinsic Semiconductors",
+      "difficulty": "EASY",
+      "stem": "What are doped semi-conductors ? Explain the effect of (i) doping and (ii) temperature on the conductivity of semiconductors.",
+      "hi": {
+        "stem": "अपमिश्रित अर्धचालक क्या होते हैं ? अर्धचालक के चालकता पर (i) अपमिश्रण तथा (ii) ताप के प्रभाव को स्पष्ट कीजिए।",
+        "solution": "अपमिश्रित (बाह्य) अर्धचालक वह शुद्ध अर्धचालक (Si, Ge) है जिसमें उपयुक्त अशुद्धि की अल्प, नियन्त्रित मात्रा मिलाई गई हो: पंचसंयोजी अशुद्धि (P, As) से n-प्रकार तथा त्रिसंयोजी अशुद्धि (B, Al, In) से p-प्रकार का अर्धचालक बनता है।\n(i) **अपमिश्रण:** प्रत्येक अशुद्धि परमाणु एक मुक्त इलेक्ट्रॉन (दाता) या कोटर (ग्राही) देता है, अतः आवेश वाहकों की संख्या बहुत बढ़ जाती है और चालकता अत्यधिक बढ़ती है; अधिक अपमिश्रण से अधिक चालकता।\n(ii) **ताप:** ताप बढ़ने पर अधिक सहसंयोजक बन्ध टूटते हैं और अधिक इलेक्ट्रॉन-कोटर युग्म बनते हैं, अतः अर्धचालक की चालकता बढ़ती है (प्रतिरोध घटता है; ऋणात्मक ताप गुणांक)। 0 K पर शुद्ध अर्धचालक कुचालक की भाँति व्यवहार करता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "A doped (extrinsic) semiconductor is a pure semiconductor (Si, Ge) to which a small, controlled amount of a suitable impurity is added: a pentavalent impurity (P, As) gives an n-type semiconductor, a trivalent impurity (B, Al, In) a p-type semiconductor.\n(i) **Doping:** each impurity atom supplies a free electron (donor) or a hole (acceptor), so the number of charge carriers rises greatly and the conductivity increases by a very large factor; more doping gives more conductivity.\n(ii) **Temperature:** as the temperature rises more covalent bonds break, creating more electron-hole pairs, so the conductivity of a semiconductor increases (its resistance decreases; negative temperature coefficient). At 0 K a pure semiconductor behaves as an insulator.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4e",
+      "questionNumber": "4 (e)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "MODERATE",
+      "stem": "A proton (p) and an \\(\\alpha\\)-particle are accelerated to same potential difference. Find the ratio of de Broglie wavelengths associated with proton and \\(\\alpha\\)-particle.",
+      "hi": {
+        "stem": "एक प्रोटॉन (p) तथा एक एल्फा (\\(\\alpha\\)) कण समान विभवान्तर तक त्वरित किये जाते हैं। p तथा \\(\\alpha\\) से सम्बन्धित डी-ब्राग्ली तरंगदैर्ध्यों के अनुपात ज्ञात कीजिए।",
+        "solution": "\\(V\\) विभवान्तर से त्वरित कण \\(K = qV\\) ऊर्जा पाता है, अतः \\(p = \\sqrt{2mqV}\\) तथा \\(\\lambda = \\frac{h}{\\sqrt{2mqV}}\\)।\n\\(\\frac{\\lambda_p}{\\lambda_\\alpha} = \\sqrt{\\frac{m_\\alpha q_\\alpha}{m_pq_p}} = \\sqrt{\\frac{4m \\times 2e}{m \\times e}} = 2\\sqrt{2}\\)।\nअनुपात \\(2\\sqrt{2} : 1\\) है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Accelerated through potential \\(V\\), a particle gains \\(K = qV\\), so \\(p = \\sqrt{2mqV}\\) and \\(\\lambda = \\frac{h}{\\sqrt{2mqV}}\\).\n\\(\\frac{\\lambda_p}{\\lambda_\\alpha} = \\sqrt{\\frac{m_\\alpha q_\\alpha}{m_pq_p}} = \\sqrt{\\frac{4m \\times 2e}{m \\times e}} = \\sqrt{8} = 2\\sqrt{2}\\).\nThe ratio is \\(2\\sqrt{2} : 1\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5a",
+      "questionNumber": "5 (a)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Interference and Young's Experiment",
+      "difficulty": "MODERATE",
+      "stem": "Find the resultant intensity of two waves having intensities 9I and 4I when waves are (i) coherent and (ii) non-coherent.",
+      "hi": {
+        "stem": "9I तथा 4I तीव्रता की दो तरंगों की परिणामी तीव्रता ज्ञात कीजिए जब तरंगें (i) कला सम्बद्ध तथा (ii) कला असम्बद्ध हों।",
+        "solution": "(i) **कला-सम्बद्ध:** तीव्रताएँ कलान्तर \\(\\phi\\) के साथ जुड़ती हैं: \\(I_R = I_1 + I_2 + 2\\sqrt{I_1I_2}\\cos\\phi = 13I + 12I\\cos\\phi\\)।\nअधिकतम (\\(\\phi = 0\\)): \\((\\sqrt{9I} + \\sqrt{4I})^2 = 25I\\); न्यूनतम (\\(\\phi = \\pi\\)): \\((\\sqrt{9I} - \\sqrt{4I})^2 = I\\)।\n(ii) **असम्बद्ध:** कलान्तर यादृच्छिक रूप से बदलता है, अतः \\(\\cos\\phi\\) का औसत शून्य है और तीव्रताएँ सीधे जुड़ती हैं: \\(I_R = 9I + 4I = 13I\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) **Coherent:** the intensities combine with their phase difference \\(\\phi\\): \\(I_R = I_1 + I_2 + 2\\sqrt{I_1I_2}\\cos\\phi = 9I + 4I + 2\\sqrt{9I \\times 4I}\\cos\\phi = 13I + 12I\\cos\\phi\\).\nMaximum (\\(\\phi = 0\\)): \\((\\sqrt{9I} + \\sqrt{4I})^2 = 25I\\); minimum (\\(\\phi = \\pi\\)): \\((\\sqrt{9I} - \\sqrt{4I})^2 = I\\).\n(ii) **Non-coherent:** the phase difference changes randomly, so the average of \\(\\cos\\phi\\) is zero and the intensities simply add: \\(I_R = 9I + 4I = 13I\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5b",
+      "questionNumber": "5 (b)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Line Spectra of the Hydrogen Atom",
+      "difficulty": "MODERATE",
+      "stem": "Draw an energy level diagram for hydrogen atom. Calculate the wavelengths of (i) \\(H_{\\alpha}\\) (ii) \\(H_{\\beta}\\) (iii) Series limit of Balmer series.",
+      "hi": {
+        "stem": "हाइड्रोजन परमाणु के लिए ऊर्जा-स्तर आरेख खींचिए। बामर श्रेणी के (i) \\(H_{\\alpha}\\) (ii) \\(H_{\\beta}\\) (iii) श्रेणी सीमा के तरंगदैर्ध्य की गणना कीजिए।",
+        "solution": "ऊर्जा स्तर आरेख: \\(E_n = -\\frac{13.6}{n^2}\\) eV पर क्षैतिज रेखाएँ: \\(-13.6\\) (\\(n = 1\\)), \\(-3.4\\) (\\(n = 2\\)), \\(-1.51\\) (\\(n = 3\\)), \\(-0.85\\) (\\(n = 4\\)), 0 (\\(n = \\infty\\)) तक; \\(n = 1\\) (लाइमन), \\(n = 2\\) (बामर), \\(n = 3\\) (पाश्चन) तक नीचे की ओर तीर।\nबामर श्रेणी: \\(\\frac{1}{\\lambda} = R\\left(\\frac{1}{2^2} - \\frac{1}{n^2}\\right)\\), \\(R = 1.097 \\times 10^7\\) मी\\(^{-1}\\)।\n(i) \\(H_\\alpha\\) (\\(n = 3\\)): \\(\\frac{1}{\\lambda} = \\frac{5R}{36}\\), \\(\\lambda \\approx 6563\\) Å।\n(ii) \\(H_\\beta\\) (\\(n = 4\\)): \\(\\frac{1}{\\lambda} = \\frac{3R}{16}\\), \\(\\lambda \\approx 4861\\) Å।\n(iii) श्रेणी सीमा (\\(n = \\infty\\)): \\(\\frac{1}{\\lambda} = \\frac{R}{4}\\), \\(\\lambda \\approx 3646\\) Å।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Energy level diagram: horizontal lines at \\(E_n = -\\frac{13.6}{n^2}\\,\\mathrm{eV}\\): \\(-13.6\\) (\\(n = 1\\)), \\(-3.4\\) (\\(n = 2\\)), \\(-1.51\\) (\\(n = 3\\)), \\(-0.85\\) (\\(n = 4\\)), up to 0 (\\(n = \\infty\\)); downward arrows to \\(n = 1\\) (Lyman), \\(n = 2\\) (Balmer), \\(n = 3\\) (Paschen).\nBalmer series: \\(\\frac{1}{\\lambda} = R\\left(\\frac{1}{2^2} - \\frac{1}{n^2}\\right)\\), \\(R = 1.097 \\times 10^7\\,\\mathrm{m^{-1}}\\).\n(i) \\(H_\\alpha\\) (\\(n = 3\\)): \\(\\frac{1}{\\lambda} = \\frac{5R}{36}\\), \\(\\lambda = \\frac{36}{5 \\times 1.097 \\times 10^7} \\approx 6563\\,\\text{Å}\\).\n(ii) \\(H_\\beta\\) (\\(n = 4\\)): \\(\\frac{1}{\\lambda} = \\frac{3R}{16}\\), \\(\\lambda = \\frac{16}{3 \\times 1.097 \\times 10^7} \\approx 4861\\,\\text{Å}\\).\n(iii) Series limit (\\(n = \\infty\\)): \\(\\frac{1}{\\lambda} = \\frac{R}{4}\\), \\(\\lambda = \\frac{4}{1.097 \\times 10^7} \\approx 3646\\,\\text{Å}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5c",
+      "questionNumber": "5 (c)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "MODERATE",
+      "stem": "Obtain an expression for (i) potential difference and (ii) capacitance of a parallel plate capacitor filled partly with dielectric material between plates.",
+      "hi": {
+        "stem": "प्लेटों के बीच आंशिक रूप से पैरावैद्युतांक पदार्थ द्वारा भरे समान्तर प्लेट धारित्र के लिए (i) विभवान्तर तथा (ii) धारिता की गणना कीजिए।",
+        "solution": "प्लेटों का क्षेत्रफल \\(A\\), दूरी \\(d\\), आवेश घनत्व \\(\\sigma\\); उनके बीच \\(K\\) परावैद्युतांक तथा \\(t < d\\) मोटाई की पट्टिका है।\nवायु भाग में \\(E_0 = \\frac{\\sigma}{\\varepsilon_0}\\); पट्टिका में \\(E = \\frac{E_0}{K}\\)।\n(i) \\(V = E_0(d - t) + \\frac{E_0}{K}t = \\frac{Q}{\\varepsilon_0A}\\left(d - t + \\frac{t}{K}\\right)\\)।\n(ii) \\(C = \\frac{Q}{V} = \\frac{\\varepsilon_0A}{d - t\\left(1 - \\frac{1}{K}\\right)}\\)।\nचूँकि \\(1 - \\frac{1}{K} > 0\\), धारिता केवल वायु की अपेक्षा अधिक है; पट्टिका पूरा स्थान भर दे (\\(t = d\\)) तो \\(C = \\frac{K\\varepsilon_0A}{d}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Plates of area \\(A\\), separation \\(d\\), charge density \\(\\sigma\\); a slab of dielectric constant \\(K\\) and thickness \\(t < d\\) lies between them.\nIn the air gap \\(E_0 = \\frac{\\sigma}{\\varepsilon_0}\\); inside the slab \\(E = \\frac{E_0}{K}\\).\n(i) \\(V = E_0(d - t) + \\frac{E_0}{K}t = \\frac{\\sigma}{\\varepsilon_0}\\left(d - t + \\frac{t}{K}\\right) = \\frac{Q}{\\varepsilon_0A}\\left(d - t + \\frac{t}{K}\\right)\\).\n(ii) \\(C = \\frac{Q}{V} = \\frac{\\varepsilon_0A}{d - t + \\frac{t}{K}} = \\frac{\\varepsilon_0A}{d - t\\left(1 - \\frac{1}{K}\\right)}\\).\nSince \\(1 - \\frac{1}{K} > 0\\), the capacitance is greater than with air alone; if the slab fills the gap (\\(t = d\\)), \\(C = \\frac{K\\varepsilon_0A}{d}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5d",
+      "questionNumber": "5 (d)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "MODERATE",
+      "stem": "In the given circuit find (i) voltage across resistance (ii) current in circuit (iii) phase difference between voltages across inductance and capacitance.",
+      "hi": {
+        "stem": "दिए गए परिपथ में ज्ञात कीजिए : (i) प्रतिरोध पर विभव (ii) परिपथ में धारा (iii) प्रेरकत्व तथा धारित्र के विभवों के बीच कलान्तर।",
+        "solution": "\\(V_L = V_C = 180\\) वोल्ट तथा ये विपरीत कला में हैं, अतः निरस्त होते हैं: परिपथ अनुनाद में है और पूरी आरोपित वोल्टता प्रतिरोध पर आती है।\n(i) प्रतिरोध पर विभव \\(= \\) आरोपित वोल्टता: शिखर \\(200\\) वोल्ट, अर्थात् \\(V_{rms} = \\frac{200}{\\sqrt{2}} \\approx 141\\) वोल्ट।\n(ii) \\(I = \\frac{V}{R}\\): शिखर \\(\\frac{200}{400} = 0.5\\) ऐम्पियर, अर्थात् \\(I_{rms} \\approx 0.35\\) ऐम्पियर।\n(iii) प्रेरकत्व पर वोल्टता धारा से \\(90^\\circ\\) आगे तथा धारित्र पर \\(90^\\circ\\) पीछे रहती है, अतः इनके बीच कलान्तर \\(180^\\circ\\) (\\(\\pi\\)) है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "figure": {
+        "page": 6,
+        "region": [
+          0.26,
+          0.241,
+          0.69,
+          0.3475
+        ],
+        "note": "A series circuit: a 400 ohm resistor, an inductor with 180 V across it, a capacitor with 180 V across it, and an AC source V = 200 cos 50 pi t volt."
+      },
+      "solution": "\\(V_L = V_C = 180\\,\\mathrm{V}\\) and they are opposite in phase, so they cancel: the circuit is at resonance and the whole applied voltage appears across the resistance.\n(i) Voltage across the resistance \\(= \\) applied voltage: peak \\(200\\,\\mathrm{V}\\), i.e. \\(V_{rms} = \\frac{200}{\\sqrt{2}} \\approx 141\\,\\mathrm{V}\\).\n(ii) \\(I = \\frac{V}{R}\\): peak \\(\\frac{200}{400} = 0.5\\,\\mathrm{A}\\), i.e. \\(I_{rms} = \\frac{0.5}{\\sqrt{2}} \\approx 0.35\\,\\mathrm{A}\\).\n(iii) The voltage across the inductance leads the current by \\(90^\\circ\\) and that across the capacitance lags it by \\(90^\\circ\\), so the phase difference between them is \\(180^\\circ\\) (\\(\\pi\\)).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5e",
+      "questionNumber": "5 (e)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Lenz's Law and Conservation of Energy",
+      "difficulty": "EASY",
+      "stem": "What are eddy currents ? Give two applications of it.",
+      "hi": {
+        "stem": "भँवर धाराएँ क्या होती हैं ? इनके दो अनुप्रयोगों को बताइए।",
+        "solution": "भँवर धाराएँ वे परिसंचारी धाराएँ हैं जो किसी चालक (धातु की प्लेट या क्रोड) से गुजरने वाले चुम्बकीय फ्लक्स के बदलने पर उसके पिण्ड में प्रेरित होती हैं। ये जल के भँवरों की तरह बन्द पथों में बहती हैं तथा लेन्ज के नियम से परिवर्तन का विरोध करती हैं; ये चालक को गर्म करती हैं।\nउपयोग (कोई दो): (i) प्रेरण भट्टी, धातुएँ पिघलाने में; (ii) रेलगाड़ियों में विद्युत-चुम्बकीय ब्रेक; (iii) धारामापियों में विद्युत-चुम्बकीय अवमन्दन (रुद्धदोल); (iv) चालमापी तथा विद्युत शक्ति मीटर; (v) प्रेरण चूल्हे।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Eddy currents are the circulating currents induced in the body of a conductor (a metal plate or core) when the magnetic flux through it changes. They flow in closed loops like eddies in water and, by Lenz's law, oppose the change; they heat the conductor.\nApplications (any two): (i) induction furnace, to melt metals; (ii) electromagnetic brakes in trains; (iii) electromagnetic damping in galvanometers (dead-beat); (iv) speedometers and electric power meters; (v) induction cooktops.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5eOR",
+      "questionNumber": "5 (e) (OR)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "alternativeTo": "Q5e",
+      "stem": "What is electromagnetic induction ? Give name of two devices based on it.",
+      "hi": {
+        "stem": "विद्युत-चुम्बकीय प्रेरण क्या होता है ? इस पर आधारित दो युक्तियों के नाम लिखिए।",
+        "solution": "विद्युत-चुम्बकीय प्रेरण किसी चालक से सम्बद्ध चुम्बकीय फ्लक्स बदलने पर उसमें विद्युत वाहक बल (तथा बन्द परिपथ हो तो धारा) उत्पन्न होने की घटना है।\nइस पर आधारित युक्तियाँ (कोई दो): AC जनित्र (डायनमो), ट्रांसफॉर्मर, प्रेरण कुण्डली, प्रेरण भट्टी।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Electromagnetic induction is the production of an emf (and a current, if the circuit is closed) in a conductor whenever the magnetic flux linked with it changes.\nDevices based on it (any two): AC generator (dynamo), transformer, induction coil, electric guitar pick-up, induction furnace.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Nuclear Energy",
+      "difficulty": "MODERATE",
+      "stem": "Explain why\n(i) Lighter nuclei fuse together to form a heavy nucleus.\n(ii) A heavy nucleus splits into two lighter nuclei.\n(iii) Energy is released in both phenomenon of nuclear fission and nuclear fusion.",
+      "hi": {
+        "stem": "स्पष्ट कीजिए कि क्यों\n(i) हलके नाभिक आपस में जुड़कर एक बड़ा नाभिक बनाते हैं।\n(ii) एक भारी नाभिक दो हलके नाभिकों में टूटता है।\n(iii) नाभिकीय विखण्डन तथा नाभिकीय संलयन दोनों घटनाओं में ऊर्जा निकलती है।",
+        "solution": "द्रव्यमान संख्या के साथ प्रति न्यूक्लिऑन बंधन ऊर्जा का वक्र हल्के नाभिकों के लिए तेजी से बढ़ता है, \\(A \\approx 56\\) (लोहा) के निकट लगभग 8.8 MeV का अधिकतम मान लेता है, फिर यूरेनियम जैसे भारी नाभिकों के लिए धीरे-धीरे घटकर लगभग 7.6 MeV हो जाता है। प्रति न्यूक्लिऑन अधिक बंधन ऊर्जा का अर्थ अधिक स्थायी नाभिक है।\n(i) हल्के नाभिकों (\\(A < 20\\)) की प्रति न्यूक्लिऑन बंधन ऊर्जा कम होती है। दो ऐसे नाभिकों के संलयन से बने भारी नाभिक की प्रति न्यूक्लिऑन बंधन ऊर्जा अधिक होती है, अतः उत्पाद अधिक स्थायी है; प्रकृति यह परिवर्तन पसन्द करती है, यही संलयन है।\n(ii) अति भारी नाभिक (\\(A > 200\\)) की प्रति न्यूक्लिऑन बंधन ऊर्जा मध्यम द्रव्यमान के नाभिकों से कम होती है। दो मध्यम नाभिकों में टूटने पर प्रति न्यूक्लिऑन बंधन ऊर्जा बढ़ती है, अतः उत्पाद अधिक स्थायी हैं: विखण्डन।\n(iii) दोनों में उत्पाद अभिकारकों से अधिक दृढ़ता से बँधे होते हैं। उत्पादों की कुल बंधन ऊर्जा अधिक होती है, अतः उनका कुल द्रव्यमान अभिकारकों से कम होता है (द्रव्यमान क्षति \\(\\Delta m\\)), और यह अन्तर ऊर्जा \\(E = \\Delta m\\,c^2\\) के रूप में प्रकट होता है। उदाहरणतः \\({}^{235}\\mathrm{U}\\) के विखण्डन में लगभग 200 MeV (प्रति न्यूक्लिऑन लगभग 0.9 MeV) तथा ड्यूटीरियम के हीलियम में संलयन से लगभग 24 MeV ऊर्जा मुक्त होती है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The binding energy per nucleon, plotted against mass number, rises steeply for light nuclei, reaches a maximum of about 8.8 MeV near \\(A \\approx 56\\) (iron), and then falls slowly to about 7.6 MeV for heavy nuclei like uranium. A higher binding energy per nucleon means a more stable nucleus.\n(i) Light nuclei (\\(A < 20\\)) have a low binding energy per nucleon. When two of them fuse, the heavier product has a higher binding energy per nucleon, so the product is more stable; nature favours this change, which is fusion.\n(ii) A very heavy nucleus (\\(A > 200\\)) has a lower binding energy per nucleon than nuclei of medium mass. On splitting into two middle-mass nuclei, the binding energy per nucleon increases, so the products are more stable: fission.\n(iii) In both cases the products are more tightly bound than the reactants. The total binding energy of the products is greater, so their total mass is less than that of the reactants (mass defect \\(\\Delta m\\)), and the difference appears as energy \\(E = \\Delta m\\,c^2\\). For example, fission of \\({}^{235}\\mathrm{U}\\) releases about 200 MeV (about 0.9 MeV per nucleon), and fusion of deuterium into helium releases about 24 MeV.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6OR",
+      "questionNumber": "6 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Mass-Energy and Nuclear Binding Energy",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q6",
+      "stem": "What is g-value of nuclear reaction ? Find (i) nature (ii) g-value and (iii) mass defect of nuclear reaction \\(2({}_{1}\\mathrm{H}^{2}) = {}_{2}\\mathrm{He}^{4} + g\\), if the binding energy per nucleon of deuterium and helium are 1.25 MeV and 7.2 MeV respectively.",
+      "hi": {
+        "stem": "नाभिकीय अभिक्रिया के लिए g-मान क्या होता है ? नाभिकीय अभिक्रिया \\(2({}_{1}\\mathrm{H}^{2}) = {}_{2}\\mathrm{He}^{4} + g\\) में यदि ड्यूटीरियम तथा हीलियम की बन्धन ऊर्जा प्रति न्यूक्लियॉन क्रमशः 1.25 मेगा-इलेक्ट्रॉन वोल्ट तथा 7.2 मेगा-इलेक्ट्रॉन वोल्ट हो, तो इसकी (i) प्रकृति (ii) g-मान तथा (iii) द्रव्यमान क्षति ज्ञात कीजिए।",
+        "solution": "**टिप्पणी:** इस प्रश्न में \"g-मान\" अभिक्रिया का Q-मान है।\nनाभिकीय अभिक्रिया का Q-मान उसमें मुक्त (या अवशोषित) ऊर्जा है: अभिकारकों तथा उत्पादों की कुल द्रव्यमान-ऊर्जा का अन्तर, या समान रूप से उत्पादों की कुल बंधन ऊर्जा घटा अभिकारकों की। \\(Q > 0\\) का अर्थ ऊर्जा मुक्त (ऊष्माक्षेपी); \\(Q < 0\\) का अर्थ ऊर्जा अवशोषित।\nदो ड्यूटेरॉनों की बंधन ऊर्जा \\(= 2 \\times 2 \\times 1.25 = 5.0\\) MeV।\nहीलियम की बंधन ऊर्जा \\(= 4 \\times 7.2 = 28.8\\) MeV।\n(ii) \\(Q = 28.8 - 5.0 = 23.8\\) MeV।\n(i) \\(Q\\) धनात्मक है, अतः ऊर्जा मुक्त होती है: अभिक्रिया ऊष्माक्षेपी, नाभिकीय संलयन है।\n(iii) द्रव्यमान क्षति \\(\\Delta m = \\frac{23.8}{931} \\approx 0.0256\\) amu।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "Printed g-value means the Q-value of the reaction (both languages). The 2 before He is helium's atomic number printed on the line, so it is set as a subscript: one helium nucleus.",
+      "solution": "**Note:** the \"g-value\" in this question is the Q-value of the reaction.\nThe Q-value of a nuclear reaction is the energy released (or absorbed) in it: the difference between the total mass-energy of the reactants and that of the products, or equally the total binding energy of the products minus that of the reactants. \\(Q > 0\\) means energy is released (exothermic); \\(Q < 0\\) means energy is absorbed.\nBinding energy of two deuterons \\(= 2 \\times 2 \\times 1.25 = 5.0\\,\\mathrm{MeV}\\).\nBinding energy of helium \\(= 4 \\times 7.2 = 28.8\\,\\mathrm{MeV}\\).\n(ii) \\(Q = 28.8 - 5.0 = 23.8\\,\\mathrm{MeV}\\).\n(i) \\(Q\\) is positive, so energy is released: the reaction is exothermic, a nuclear fusion.\n(iii) Mass defect \\(\\Delta m = \\frac{23.8}{931} \\approx 0.0256\\,\\mathrm{amu}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "MODERATE",
+      "stem": "Compare astronomical telescope with compound microscope. Can a telescope be used as a microscope and vice-versa ? Explain with reason.",
+      "hi": {
+        "stem": "खगोलीय दूरदर्शी की तुलना संयुक्त सूक्ष्मदर्शी से कीजिए। क्या दूरदर्शी को सूक्ष्मदर्शी तथा इसके विलोम की तरह प्रयुक्त किया जा सकता है ? कारण सहित स्पष्ट कीजिए।",
+        "solution": "**तुलना:**\n(i) दूरदर्शी का अभिदृश्यक: दूर की वस्तुओं से प्रकाश एकत्र करने हेतु अधिक फोकस दूरी तथा बड़ा द्वारक। सूक्ष्मदर्शी का अभिदृश्यक: बहुत कम फोकस दूरी तथा छोटा द्वारक।\n(ii) नेत्रिका: दूरदर्शी में इसकी फोकस दूरी अभिदृश्यक की तुलना में कम; सूक्ष्मदर्शी में दोनों फोकस दूरियाँ कम, नेत्रिका की कुछ अधिक।\n(iii) दूरदर्शी दूर की वस्तुएँ देखने हेतु; सूक्ष्मदर्शी निकट की सूक्ष्म वस्तुएँ देखने हेतु।\n(iv) आवर्धन क्षमता: दूरदर्शी \\(M = \\frac{f_o}{f_e}\\) (अन्तिम प्रतिबिम्ब अनन्त पर); सूक्ष्मदर्शी \\(M \\approx \\frac{L}{f_o}\\cdot\\frac{D}{f_e}\\)।\n(v) नली की लम्बाई: दूरदर्शी में \\(f_o + f_e\\); सूक्ष्मदर्शी में नियत तथा दोनों फोकस दूरियों से बहुत अधिक।\n**परस्पर उपयोग:** कोई भी दूसरे का कार्य नहीं कर सकता। दूरदर्शी को उलटकर सूक्ष्मदर्शी की भाँति प्रयोग करने पर अधिक फोकस दूरी का अभिदृश्यक निकट की वस्तु का बड़ा वास्तविक प्रतिबिम्ब नहीं बना सकता, अतः आवर्धन बहुत कम होता है। सूक्ष्मदर्शी को दूरदर्शी की भाँति प्रयोग करने पर \\(f_o\\) लगभग \\(f_e\\) के बराबर होने से \\(\\frac{f_o}{f_e} \\approx 1\\), अर्थात् लगभग कोई आवर्धन नहीं, और इसका छोटा अभिदृश्यक दूर की वस्तु से बहुत कम प्रकाश एकत्र करता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**Comparison:**\n(i) Telescope objective: large focal length and large aperture, to collect light from distant objects. Microscope objective: very small focal length and small aperture.\n(ii) Eyepiece: in a telescope its focal length is small compared with the objective's; in a microscope both focal lengths are small, the eyepiece's being somewhat larger.\n(iii) A telescope views distant objects; a microscope views tiny objects close to it.\n(iv) Magnifying power: telescope \\(M = \\frac{f_o}{f_e}\\) (final image at infinity); microscope \\(M \\approx \\frac{L}{f_o}\\cdot\\frac{D}{f_e}\\).\n(v) Tube length: \\(f_o + f_e\\) for a telescope; fixed and much larger than both focal lengths for a microscope.\n**Interchange:** neither can be used as the other. If a telescope is turned round to use as a microscope, the objective of large focal length cannot form a large real image of a nearby object, so the magnification is very small. A microscope used as a telescope has \\(f_o\\) about equal to \\(f_e\\), so \\(\\frac{f_o}{f_e} \\approx 1\\) gives almost no magnification, and its small objective collects too little light from a distant object.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7OR",
+      "questionNumber": "7 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q7",
+      "stem": "The refractive index for material of prism having refracting angle 60° is 1.414. For the light incident on prism in minimum deviation position, calculate following :\n(i) The angle of minimum deviation\n(ii) The angle of incidence\n(iii) The angle of refraction\n(iv) The angle of emergence\nAlso draw ray diagram for incident, refracted and transmitted rays.",
+      "hi": {
+        "stem": "60° अपवर्तक कोण वाले प्रिज्म के पदार्थ का अपवर्तनांक 1.414 है। न्यूनतम विचलन दशा में प्रिज्म पर आपतित प्रकाश के लिए निम्नलिखित की गणना कीजिए :\n(i) न्यूनतम विचलन कोण\n(ii) आपतन कोण\n(iii) अपवर्तन कोण\n(iv) निर्गमन कोण\nआपतित किरण, अपवर्तित किरण तथा निर्गत किरण के लिए किरण आरेख भी बनाइए।",
+        "solution": "न्यूनतम विचलन पर \\(n = \\frac{\\sin\\frac{A + \\delta_m}{2}}{\\sin\\frac{A}{2}}\\), जहाँ \\(n = 1.414 = \\sqrt{2}\\), \\(A = 60^\\circ\\)।\n(i) \\(\\sin\\frac{60^\\circ + \\delta_m}{2} = \\sqrt{2}\\sin 30^\\circ = \\frac{1}{\\sqrt{2}}\\), अतः \\(\\frac{60^\\circ + \\delta_m}{2} = 45^\\circ\\) तथा \\(\\delta_m = 30^\\circ\\)।\n(ii) \\(i = \\frac{A + \\delta_m}{2} = 45^\\circ\\)।\n(iii) \\(r = \\frac{A}{2} = 30^\\circ\\) (दोनों पृष्ठों पर)।\n(iv) पथ सममित है, अतः निर्गत कोण \\(e = i = 45^\\circ\\)।\nकिरण आरेख: किरण पहले पृष्ठ पर अभिलम्ब से \\(45^\\circ\\) पर पड़कर अभिलम्ब की ओर मुड़ती है (\\(r = 30^\\circ\\)), प्रिज्म में आधार के समान्तर चलती है, तथा दूसरे पृष्ठ से अभिलम्ब से \\(45^\\circ\\) पर निकलती है, आधार की ओर \\(30^\\circ\\) विचलित होकर।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "At minimum deviation \\(n = \\frac{\\sin\\frac{A + \\delta_m}{2}}{\\sin\\frac{A}{2}}\\), with \\(n = 1.414 = \\sqrt{2}\\), \\(A = 60^\\circ\\).\n(i) \\(\\sin\\frac{60^\\circ + \\delta_m}{2} = \\sqrt{2}\\sin 30^\\circ = \\frac{1}{\\sqrt{2}}\\), so \\(\\frac{60^\\circ + \\delta_m}{2} = 45^\\circ\\) and \\(\\delta_m = 30^\\circ\\).\n(ii) \\(i = \\frac{A + \\delta_m}{2} = 45^\\circ\\).\n(iii) \\(r = \\frac{A}{2} = 30^\\circ\\) (at both faces).\n(iv) The path is symmetrical, so the angle of emergence \\(e = i = 45^\\circ\\).\nRay diagram: the ray strikes the first face at \\(45^\\circ\\) to the normal, bends towards the normal (\\(r = 30^\\circ\\)), travels inside the prism parallel to its base, and leaves the second face at \\(45^\\circ\\) to the normal, deviated by \\(30^\\circ\\) towards the base.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Ampere's Circuital Law and the Solenoid",
+      "difficulty": "MODERATE",
+      "stem": "State, explain and compare features of (i) Gauss law in electrostatics and (ii) Ampere circuital law in magnetostatics.",
+      "hi": {
+        "stem": "(i) स्थैतिक वैद्युत में गाउस नियम तथा (ii) स्थैतिक चुम्बकत्व में परिपथीय नियम का उल्लेख, स्पष्टीकरण तथा लक्षणों की तुलना कीजिए।",
+        "solution": "**(i) गाउस का नियम:** किसी बन्द पृष्ठ से निर्गत कुल विद्युत फ्लक्स उसके द्वारा परिबद्ध कुल आवेश का \\(\\frac{1}{\\varepsilon_0}\\) गुना होता है: \\(\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{enc}}{\\varepsilon_0}\\)। पृष्ठ के बाहर के आवेश कोई कुल फ्लक्स नहीं देते। ऐसा सममित गाउसीय पृष्ठ (गोला, बेलन, पिलबॉक्स) चुनने से जिस पर \\(E\\) नियत हो, \\(E\\) सरलता से मिलता है, जैसे बिन्दु आवेश के लिए \\(E \\times 4\\pi r^2 = \\frac{q}{\\varepsilon_0}\\), \\(E = \\frac{q}{4\\pi\\varepsilon_0 r^2}\\)।\n**(ii) ऐम्पियर का परिपथीय नियम:** किसी बन्द लूप के परितः चुम्बकीय क्षेत्र का रेखीय समाकलन लूप से गुजरने वाली कुल धारा का \\(\\mu_0\\) गुना होता है: \\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{enc}\\)। ऐसा सममित ऐम्पियरी लूप चुनने से जिस पर \\(B\\) नियत हो, \\(B\\) सरलता से मिलता है, जैसे लम्बे सीधे तार के लिए \\(B \\times 2\\pi r = \\mu_0 I\\), \\(B = \\frac{\\mu_0 I}{2\\pi r}\\)।\n**तुलना:**\n- गाउस का नियम क्षेत्र को उसके स्रोत (आवेश) से बन्द पृष्ठ पर पृष्ठ समाकलन द्वारा जोड़ता है; ऐम्पियर का नियम क्षेत्र को उसके स्रोत (धारा) से बन्द लूप पर रेखीय समाकलन द्वारा जोड़ता है।\n- नियतांक क्रमशः \\(\\frac{1}{\\varepsilon_0}\\) तथा \\(\\mu_0\\) हैं।\n- दोनों सदैव सत्य हैं, परन्तु क्षेत्र ज्ञात करने में दोनों तभी उपयोगी हैं जब पर्याप्त सममिति हो।\n- गाउस का नियम कूलॉम के नियम के तथा ऐम्पियर का नियम बायो-सावर्ट नियम के तुल्य है; विद्युत क्षेत्र रेखाएँ आवेशों से आरम्भ तथा समाप्त होती हैं, जबकि चुम्बकीय क्षेत्र रेखाएँ धाराओं के चारों ओर बन्द लूप बनाती हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**(i) Gauss's law:** the total electric flux through any closed surface equals \\(\\frac{1}{\\varepsilon_0}\\) times the net charge enclosed by it: \\(\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{enc}}{\\varepsilon_0}\\). Charges outside the surface contribute no net flux. Choosing a symmetric Gaussian surface (sphere, cylinder, pillbox) on which \\(E\\) is constant gives \\(E\\) easily, e.g. for a point charge \\(E \\times 4\\pi r^2 = \\frac{q}{\\varepsilon_0}\\), \\(E = \\frac{q}{4\\pi\\varepsilon_0 r^2}\\).\n**(ii) Ampere's circuital law:** the line integral of the magnetic field round any closed loop equals \\(\\mu_0\\) times the net current threading the loop: \\(\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{enc}\\). Choosing a symmetric Amperian loop on which \\(B\\) is constant gives \\(B\\) easily, e.g. for a long straight wire \\(B \\times 2\\pi r = \\mu_0 I\\), \\(B = \\frac{\\mu_0 I}{2\\pi r}\\).\n**Comparison:**\n- Gauss's law relates the field to its source (charge) through a surface integral over a closed surface; Ampere's law relates the field to its source (current) through a line integral round a closed loop.\n- The constants are \\(\\frac{1}{\\varepsilon_0}\\) and \\(\\mu_0\\) respectively.\n- Both are always true, but both are useful for finding the field only when there is enough symmetry.\n- Gauss's law corresponds to Coulomb's law, Ampere's law to the Biot-Savart law; the electric field lines begin and end on charges, while magnetic field lines form closed loops round currents.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8OR",
+      "questionNumber": "8 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q8",
+      "stem": "Write the nature of path of a charged particle moving\n(i) along the electric field\n(ii) perpendicular to the electric field\n(iii) perpendicular to the magnetic field\n(iv) along the magnetic field\n(v) along the combination of electric field and magnetic field acting mutually perpendicular to each other.",
+      "hi": {
+        "stem": "एक आवेशित गतिशील कण के पथ की प्रकृति को लिखिए, जब यह\n(i) वैद्युत क्षेत्र के अनुदिश\n(ii) वैद्युत क्षेत्र के लम्बवत्\n(iii) चुम्बकीय क्षेत्र के लम्बवत्\n(iv) चुम्बकीय क्षेत्र के अनुदिश\n(v) परस्पर लम्बवत् कार्यरत वैद्युत क्षेत्र तथा चुम्बकीय क्षेत्र के संयोजन के अनुदिश",
+        "solution": "(i) **विद्युत क्षेत्र के अनुदिश:** सरल रेखा; कण क्षेत्र के अनुदिश एकसमान त्वरित (या मन्दित) होता है, क्योंकि बल \\(qE\\) वेग के अनुदिश है।\n(ii) **विद्युत क्षेत्र के लम्बवत्:** परवलय, प्रक्षेप्य की भाँति: क्षेत्र के लम्बवत् एकसमान वेग तथा क्षेत्र के अनुदिश एकसमान त्वरण \\(\\frac{qE}{m}\\)।\n(iii) **चुम्बकीय क्षेत्र के लम्बवत्:** \\(r = \\frac{mv}{qB}\\) त्रिज्या का वृत्त, नियत चाल से, क्योंकि बल \\(qvB\\) सदैव वेग के लम्बवत् है।\n(iv) **चुम्बकीय क्षेत्र के अनुदिश:** नियत वेग से सरल रेखा; बल \\(qvB\\sin 0^\\circ = 0\\)।\n(v) **परस्पर लम्बवत् विद्युत तथा चुम्बकीय क्षेत्र** (वेग दोनों के लम्बवत्): यदि \\(qE = qvB\\), अर्थात् \\(v = \\frac{E}{B}\\), तो दोनों बल निरस्त होते हैं और कण बिना विचलित हुए सीधा चलता है (वेग चयनक); अन्यथा यह वक्र (चक्रज जैसा) पथ अपनाता है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) **Along the electric field:** a straight line; the particle is uniformly accelerated (or retarded) along the field, since the force \\(qE\\) is along its velocity.\n(ii) **Perpendicular to the electric field:** a parabola, as for a projectile: uniform velocity across the field and uniform acceleration \\(\\frac{qE}{m}\\) along it.\n(iii) **Perpendicular to the magnetic field:** a circle of radius \\(r = \\frac{mv}{qB}\\), at constant speed, because the force \\(qvB\\) is always perpendicular to the velocity.\n(iv) **Along the magnetic field:** a straight line at constant velocity; the force \\(qvB\\sin 0^\\circ = 0\\).\n(v) **Crossed electric and magnetic fields** (velocity perpendicular to both): if \\(qE = qvB\\), i.e. \\(v = \\frac{E}{B}\\), the two forces cancel and the particle goes straight on undeflected (the velocity selector); otherwise it follows a curved (cycloid-like) path.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "MODERATE",
+      "stem": "A square loop of each side 10 cm and having resistance 0.5 ohm is kept vertical in east-west plane. The uniform magnetic flux density of 0.01 Tesla is established across the plane along north-east direction. After 0.70 sec, the magnetic field is reduced to zero with uniform rate. Calculate following :\n(i) the initial and final magnetic flux\n(ii) the induced e.m.f.\n(iii) the induced current\n(iv) the induced charge",
+      "hi": {
+        "stem": "एक वर्गाकार लूप की प्रत्येक भुजा 10 सेमी लम्बी है तथा प्रतिरोध 0.5 ओम् है, पूर्व-पश्चिम तल में ऊर्ध्वाधर रखा गया है। 0.01 टेसला के एकसमान चुम्बकीय फ्लक्स घनत्व को उत्तर-पूर्व दिशा में तल के आर-पार स्थापित किया गया है। चुम्बकीय क्षेत्र को एकसमान दर से 0.70 सेकण्ड में घटाकर शून्य तक लाया जाता है। निम्नलिखित की गणना कीजिए :\n(i) प्रारम्भिक तथा अन्तिम चुम्बकीय फ्लक्स\n(ii) प्रेरित विद्युत वाहक बल\n(iii) प्रेरित धारा\n(iv) प्रेरित आवेश",
+        "solution": "लूप पूर्व-पश्चिम तल में ऊर्ध्वाधर है, अतः इसका अभिलम्ब उत्तर-दक्षिण है। क्षेत्र उत्तर-पूर्व दिशा में, अभिलम्ब से \\(45^\\circ\\) पर है। क्षेत्रफल \\(A = 0.1 \\times 0.1 = 10^{-2}\\) मी\\(^2\\)।\n(i) प्रारम्भिक फ्लक्स \\(\\phi_i = BA\\cos 45^\\circ = 0.01 \\times 10^{-2} \\times 0.707 \\approx 7.07 \\times 10^{-5}\\) वेबर। अन्तिम फ्लक्स \\(\\phi_f = 0\\)।\n(ii) \\(e = \\frac{\\Delta\\phi}{\\Delta t} = \\frac{7.07 \\times 10^{-5}}{0.70} \\approx 1.0 \\times 10^{-4}\\) वोल्ट।\n(iii) \\(I = \\frac{e}{R} = \\frac{1.0 \\times 10^{-4}}{0.5} = 2.0 \\times 10^{-4}\\) ऐम्पियर।\n(iv) \\(q = \\frac{\\Delta\\phi}{R} = \\frac{7.07 \\times 10^{-5}}{0.5} \\approx 1.4 \\times 10^{-4}\\) कूलॉम।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The loop is vertical in the east-west plane, so its normal points north-south. The field is along north-east, at \\(45^\\circ\\) to the normal. Area \\(A = 0.1 \\times 0.1 = 10^{-2}\\,\\mathrm{m^2}\\).\n(i) Initial flux \\(\\phi_i = BA\\cos 45^\\circ = 0.01 \\times 10^{-2} \\times 0.707 \\approx 7.07 \\times 10^{-5}\\,\\mathrm{Wb}\\). Final flux \\(\\phi_f = 0\\).\n(ii) \\(e = \\frac{\\Delta\\phi}{\\Delta t} = \\frac{7.07 \\times 10^{-5}}{0.70} \\approx 1.0 \\times 10^{-4}\\,\\mathrm{V}\\).\n(iii) \\(I = \\frac{e}{R} = \\frac{1.0 \\times 10^{-4}}{0.5} = 2.0 \\times 10^{-4}\\,\\mathrm{A}\\).\n(iv) \\(q = \\frac{\\Delta\\phi}{R} = \\frac{7.07 \\times 10^{-5}}{0.5} \\approx 1.4 \\times 10^{-4}\\,\\mathrm{C}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9OR",
+      "questionNumber": "9 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Force Between Parallel Currents",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q9",
+      "stem": "Establish the formula for the force acting between two parallel current carrying straight wires of infinite length. Explain when and why the force between both current carrying conductors becomes (i) attractive and (ii) repulsive.",
+      "hi": {
+        "stem": "अनन्त लम्बाई के समान्तर धारावाही सीधे तारों के बीच लगने वाले बल का सूत्र स्थापित कीजिए। स्पष्ट कीजिए कि कब और क्यों धारावाही चालकों के बीच लगने वाला बल (i) आकर्षक तथा (ii) प्रतिकर्षक हो जाता है।",
+        "solution": "दो लम्बे समान्तर तारों में धाराएँ \\(I_1\\) तथा \\(I_2\\) हैं, निर्वात में \\(d\\) दूरी पर।\nतार 1 का तार 2 पर क्षेत्र \\(B_1 = \\frac{\\mu_0 I_1}{2\\pi d}\\), तार 2 के लम्बवत्।\nतार 2 की \\(l\\) लम्बाई पर बल \\(F = B_1I_2l = \\frac{\\mu_0 I_1I_2\\,l}{2\\pi d}\\), अतः प्रति एकांक लम्बाई बल \\(\\frac{F}{l} = \\frac{\\mu_0 I_1I_2}{2\\pi d}\\)। न्यूटन के तृतीय नियम से तार 1 पर बराबर तथा विपरीत बल लगता है।\n**दिशा** (फ्लेमिंग के बाएँ हाथ के नियम या \\(\\vec{F} = I\\vec{l} \\times \\vec{B}\\) से):\n(i) **आकर्षण** जब धाराएँ एक ही दिशा में हों: प्रत्येक तार का क्षेत्र दूसरे तार पर पहले तार की ओर बल देता है।\n(ii) **प्रतिकर्षण** जब धाराएँ विपरीत दिशाओं में हों: प्रत्येक तार पर बल दूसरे से दूर की ओर होता है।\nसंक्षेप में, समान धाराएँ आकर्षित तथा विपरीत धाराएँ प्रतिकर्षित करती हैं (आवेशों के विपरीत)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Two long parallel wires carry currents \\(I_1\\) and \\(I_2\\), distance \\(d\\) apart in vacuum.\nThe field of wire 1 at wire 2 is \\(B_1 = \\frac{\\mu_0 I_1}{2\\pi d}\\), perpendicular to wire 2.\nThe force on a length \\(l\\) of wire 2 is \\(F = B_1I_2l = \\frac{\\mu_0 I_1I_2\\,l}{2\\pi d}\\), so the force per unit length is \\(\\frac{F}{l} = \\frac{\\mu_0 I_1I_2}{2\\pi d}\\). By Newton's third law wire 1 feels an equal and opposite force.\n**Direction** (by Fleming's left-hand rule or \\(\\vec{F} = I\\vec{l} \\times \\vec{B}\\)):\n(i) **Attractive** when the currents are in the same direction: the field of each wire at the other gives a force pointing towards the first wire.\n(ii) **Repulsive** when the currents are in opposite directions: the force on each wire points away from the other.\nIn short, like currents attract and unlike currents repel (the opposite of charges).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    }
+  ]
+}
