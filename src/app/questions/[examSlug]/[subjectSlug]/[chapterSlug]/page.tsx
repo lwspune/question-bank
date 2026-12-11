@@ -67,6 +67,8 @@ import type { ChapterTopic } from "@/app/questions/_components/ChapterTopics";
 import ChapterQuestions from "@/app/questions/_components/ChapterQuestions";
 import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
 import { practiceLink } from "@/lib/pyqs/practiceLink";
+import { chapterLangSwitch } from "@/lib/pyqs/langSwitch";
+import { QuestionLangDefaultProvider } from "@/lib/i18n/QuestionLangDefault";
 import KnowMore from "@/components/KnowMore";
 import ChapterProgress from "@/app/questions/_components/ChapterProgress";
 import RememberPyqChapter from "@/app/questions/_components/RememberPyqChapter";
@@ -394,6 +396,8 @@ export default async function ChapterQuestionsPage(props: Params) {
 
   const examEntry = getExamBySlug(landing.examSlug);
   const practice = practiceLink(landing, { boardExam: examEntry?.boardExam === true });
+  // English · second language · Both, where a question here is translated (2026-12-11).
+  const langSwitch = chapterLangSwitch({ exam: examEntry, rows });
 
   // Reuse the same chapter→notes/guide mapping the /browse cards use, so a
   // rename stays a one-place fix rather than drifting between surfaces.
@@ -479,8 +483,9 @@ export default async function ChapterQuestionsPage(props: Params) {
               No public questions here yet.
             </p>
           ) : (
-            <>
+            <QuestionLangDefaultProvider value={langSwitch?.defaultLang ?? null}>
               <ChapterQuestions
+                langSwitch={langSwitch?.alt ?? null}
                 taught={taught}
                 ranges={years.ranges}
                 more={years.more}
@@ -499,7 +504,7 @@ export default async function ChapterQuestionsPage(props: Params) {
                 pageLinks={Object.fromEntries(pageLinks)}
                 supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
               />
-            </>
+            </QuestionLangDefaultProvider>
           )}
         </div>
 

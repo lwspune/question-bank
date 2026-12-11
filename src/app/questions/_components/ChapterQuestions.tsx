@@ -11,6 +11,7 @@ import { topicYearsQuery } from "@/lib/pyqs/topicRequest";
 import { yearsBetween } from "@/lib/pyqs/yearChoices";
 import { topicsHeading } from "@/lib/pyqs/topics";
 import type { AltLang } from "@/lib/i18n/bilingual";
+import { QuestionLangSwitch } from "@/components/i18n/BilingualText";
 import ChapterTopics, { type ChapterTopic } from "./ChapterTopics";
 import ChapterDownload from "./ChapterDownload";
 
@@ -48,10 +49,13 @@ export default function ChapterQuestions({
   subjectId,
   maxYear,
   altLang,
+  langSwitch,
   taught,
   countHeading = false,
   ...all
 }: View & {
+  /** The language switch's second language, where a question here is translated (lib/pyqs/langSwitch). */
+  langSwitch: AltLang | null;
   /** All years · Last 5 years · Last 3 years (those that differ from All). */
   ranges: YearChoice[];
   /** One choice per year, newest first, shown after a tap on More. */
@@ -153,6 +157,7 @@ export default function ChapterQuestions({
           altLang={altLang}
         />
       </div>
+      {langSwitch && <QuestionLangSwitch alt={langSwitch} size="md" className="mb-3" />}
       {ranges.length > 0 && (
         <div
           role="group"
