@@ -7,6 +7,7 @@ import { plainPreview } from "./list";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import type { ReactionView } from "./reactions";
 import type { RepeatLine } from "@/lib/questions/repeatLine";
+import { translationsFromRows, type AltLang, type QuestionLang, type Translation } from "@/lib/i18n/bilingual";
 
 /** A system line's kind (migration 0291): a first join, or a daily-question answer. */
 export type RoomSystemEvent = "joined" | "answered";
@@ -34,6 +35,14 @@ export type RoomQuestionView = {
   text: string;
   context: string | null;
   options: { id: string; label: string; text: string }[];
+  /**
+   * The question in its other print language (Hindi, Marathi, ...), for the
+   * card's language switch (2026-12-11). Its solution only once the viewer
+   * answered, like the English one. Absent for an English-only question.
+   */
+  translations?: Partial<Record<AltLang, Translation>>;
+  /** The exam's own starting language (UP Board: Hindi); null = the language rule. */
+  langDefault?: QuestionLang | null;
   /** Present once the viewer answered. */
   answered: {
     optionId: string;
@@ -135,4 +144,27 @@ export function toMessageView(
         : null,
     reactions: ctx.reactions?.get(row.id) ?? [],
   };
+}
+
+type RawQuestionTranslation = { lang: string; text: string; context: string | null; solution?: string | null };
+type RawOptionTranslations = { label: string; option_translations?: { lang: string; text: string }[] | null };
+
+/**
+ * A circle card's other language (2026-12-11): the question and its options
+ * always, the translated solution only once the student answered, because the
+ * English solution and the key wait for the answer too. Undefined for an
+ * English-only question, so its card is unchanged.
+ */
+export function cardTranslations(
+  questionRows: RawQuestionTranslation[] | null | undefined,
+  optionRows: RawOptionTranslations[] | null | undefined,
+  answered: boolean
+): Partial<Record<AltLang, Translation>> | undefined {
+  const all = translationsFromRows(questionRows, optionRows);
+  if (!all || answered) return all;
+  const out: Partial<Record<AltLang, Translation>> = {};
+  for (const [lang, t] of Object.entries(all) as [AltLang, Translation][]) {
+    out[lang] = { text: t.text, context: t.context, options: t.options };
+  }
+  return out;
 }
