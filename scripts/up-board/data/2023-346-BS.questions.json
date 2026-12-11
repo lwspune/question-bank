@@ -1,0 +1,741 @@
+{
+  "paper": "346-BS",
+  "year": 2023,
+  "subject": "physics12",
+  "pages": "11 pages, each section in Hindi then English: 1 cover + Hindi instructions; 2 English instructions, Section A Hindi Q1 (क)-(ख) with the transistor figure; 3 Hindi (ग)-(च), English (a); 4 English (b) with the figure again, (c)-(d); 5 English (e)-(f), Section B Hindi, English (a)-(c); 6 English (d)-(f), Section C Hindi, English (a)-(c); 7 English (d), Section D Q4 Hindi, English (a)-(d); 8 English Q4 (e), Q5 Hindi (with the (घ) OR), Q5 English; 9 Section E Q6 + OR, Q7 + OR; 10 Q8 + OR, Q9 + OR; 11 the physical constants in both languages. Q1 six MCQs; Q2 six 1-mark; Q3 four 2-mark; Q4, Q5 five 3-mark each, OR on Q5 (d); Q6-Q9 5 marks, each with a whole-question OR. 70 marks.",
+  "questions": [
+    {
+      "ref": "Q1a",
+      "questionNumber": "1 (a)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Electrostatics of Conductors and Dielectrics",
+      "difficulty": "EASY",
+      "stem": "The dielectric constant \\((k)\\) of silver is",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(k = 0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(k = +1\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(k = -1\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(k = \\infty\\) (infinity)"
+        }
+      ],
+      "hi": {
+        "stem": "चांदी का परावैद्युतांक \\((k)\\) होता है",
+        "options": [
+          "\\(k = 0\\)",
+          "\\(k = +1\\)",
+          "\\(k = -1\\)",
+          "\\(k = \\infty\\) (अनन्त)"
+        ],
+        "solution": "चाँदी एक चालक है। चालक के भीतर विद्युत क्षेत्र शून्य होता है, अतः इसका परावैद्युतांक अनन्त माना जाता है: विकल्प \\(k = \\infty\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "D",
+      "solution": "Silver is a conductor. Inside a conductor the electric field is zero, so its dielectric constant is taken as infinite: the choice \\(k = \\infty\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1b",
+      "questionNumber": "1 (b)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "MODERATE",
+      "stem": "\\(N\\)-\\(P\\)-\\(N\\) transistor is arranged as in the following figure. This circuit is of",
+      "options": [
+        {
+          "label": "A",
+          "text": "common-base amplifier"
+        },
+        {
+          "label": "B",
+          "text": "common-emitter amplifier"
+        },
+        {
+          "label": "C",
+          "text": "common-collector amplifier"
+        },
+        {
+          "label": "D",
+          "text": "none of these."
+        }
+      ],
+      "hi": {
+        "stem": "एक \\(N\\)-\\(P\\)-\\(N\\) ट्रांजिस्टर को चित्र की भांति व्यवस्थित किया गया है। यह परिपथ है",
+        "options": [
+          "उभयनिष्ठ-आधार प्रवर्धक का",
+          "उभयनिष्ठ-उत्सर्जक प्रवर्धक का",
+          "उभयनिष्ठ-संग्राही प्रवर्धक का",
+          "इनमें से कोई नहीं।"
+        ],
+        "solution": "निवेश आधार (P) तथा निचले N खण्ड के बीच लगाया गया है, और निर्गत ऊपरी N खण्ड (लोड द्वारा) तथा उसी निचली रेखा के बीच लिया गया है।\nनिचला N खण्ड, अर्थात् उत्सर्जक, निवेश तथा निर्गत दोनों में उभयनिष्ठ है, अतः यह उभयनिष्ठ उत्सर्जक प्रवर्धक है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Transistors (UP still teaches the junction transistor; the current NCERT book dropped it). Filed on the closest subtopic.",
+      "figure": {
+        "page": 4,
+        "region": [
+          0.34,
+          0.14,
+          0.62,
+          0.345
+        ],
+        "note": "An N-P-N transistor drawn as three stacked blocks N, P, N; the input Vi (an AC source in series with a cell) connects to the middle P block and the bottom N block; the top N block joins the top wire; a resistor in series with a battery runs from the top wire to the grounded bottom line, and the output Vo is taken between the top wire and the bottom line."
+      },
+      "answer": "B",
+      "solution": "The input is applied between the base (P) and the lower N block, and the output is taken between the upper N block (through the load) and the same lower line.\nThe lower N block, the emitter, is common to input and output, so the circuit is a common-emitter amplifier.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1c",
+      "questionNumber": "1 (c)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "What will be the refractive index of a thin prism material if its refracting angle and angle of deviation are the same ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.5"
+        },
+        {
+          "label": "B",
+          "text": "2.0"
+        },
+        {
+          "label": "C",
+          "text": "1.33"
+        },
+        {
+          "label": "D",
+          "text": "0 (zero)."
+        }
+      ],
+      "hi": {
+        "stem": "पतले प्रिज्म के पदार्थ का अपवर्तनांक क्या होगा यदि उसके अपवर्तक कोण तथा विचलन कोण का मान समान हो ?",
+        "options": [
+          "1.5",
+          "2.0",
+          "1.33",
+          "शून्य।"
+        ],
+        "solution": "पतले प्रिज्म के लिए \\(\\delta = (\\mu - 1)A\\)। \\(\\delta = A\\) होने पर \\(\\mu - 1 = 1\\), अतः \\(\\mu = 2.0\\), अर्थात् विकल्प 2.0।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "For a thin prism \\(\\delta = (\\mu - 1)A\\). With \\(\\delta = A\\), \\(\\mu - 1 = 1\\), so \\(\\mu = 2.0\\), which is the choice 2.0.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1d",
+      "questionNumber": "1 (d)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Nuclear Energy",
+      "difficulty": "EASY",
+      "stem": "The equation \\(4\\,{}^{1}_{1}\\mathrm{H} \\rightarrow {}^{4}_{2}\\mathrm{He} + 2\\,{}_{+1}\\beta^{0} + Q\\) represents",
+      "options": [
+        {
+          "label": "A",
+          "text": "nuclear fission"
+        },
+        {
+          "label": "B",
+          "text": "nuclear fusion"
+        },
+        {
+          "label": "C",
+          "text": "nuclear disintegration"
+        },
+        {
+          "label": "D",
+          "text": "none of these."
+        }
+      ],
+      "hi": {
+        "stem": "समीकरण \\(4\\,{}^{1}_{1}\\mathrm{H} \\rightarrow {}^{4}_{2}\\mathrm{He} + 2\\,{}_{+1}\\beta^{0} + Q\\) व्यक्त करता है",
+        "options": [
+          "नाभिकीय विखण्डन",
+          "नाभिकीय संलयन",
+          "नाभिकीय विघटन",
+          "इनमें से कोई नहीं।"
+        ],
+        "solution": "चार हल्के हाइड्रोजन नाभिक मिलकर एक भारी हीलियम नाभिक बनाते हैं और ऊर्जा मुक्त होती है: यह नाभिकीय संलयन है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "B",
+      "solution": "Four light hydrogen nuclei combine into one heavier helium nucleus with release of energy: this is nuclear fusion.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1e",
+      "questionNumber": "1 (e)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "Among the following, which one is not the fundamental particle ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Positron"
+        },
+        {
+          "label": "B",
+          "text": "Electron"
+        },
+        {
+          "label": "C",
+          "text": "\\(\\alpha\\)-particle"
+        },
+        {
+          "label": "D",
+          "text": "Neutrino."
+        }
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सा मूल कण नहीं है ?",
+        "options": [
+          "पाजीट्रान",
+          "इलेक्ट्रॉन",
+          "\\(\\alpha\\)-कण",
+          "न्यूट्रीनो।"
+        ],
+        "solution": "\\(\\alpha\\)-कण हीलियम का नाभिक है जो 2 प्रोटॉन तथा 2 न्यूट्रॉन से बना है, अतः यह मूल कण नहीं है। उत्तर विकल्प \\(\\alpha\\)-कण है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Elementary particles. Filed on the closest subtopic.",
+      "answer": "C",
+      "solution": "An \\(\\alpha\\)-particle is a helium nucleus made of 2 protons and 2 neutrons, so it is not a fundamental particle. The answer is the choice \\(\\alpha\\)-particle.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q1f",
+      "questionNumber": "1 (f)",
+      "section": "A",
+      "marks": 1,
+      "format": "mcq",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "MODERATE",
+      "stem": "Resistance \\(R\\), inductance \\(L\\) and capacitor \\(C\\) are connected in series. The frequency of alternative current source is \\(n\\) and resonant frequency is \\(n_r\\). Under which condition does the current lag behind the voltage ?",
+      "options": [
+        {
+          "label": "A",
+          "text": "\\(n = 0\\)"
+        },
+        {
+          "label": "B",
+          "text": "\\(n < n_r\\)"
+        },
+        {
+          "label": "C",
+          "text": "\\(n = n_r\\)"
+        },
+        {
+          "label": "D",
+          "text": "\\(n > n_r\\)"
+        }
+      ],
+      "hi": {
+        "stem": "प्रतिरोध \\(R\\), प्रेरकत्व \\(L\\) तथा संधारित्र \\(C\\) श्रेणीक्रम में जोड़े गये हैं। प्रत्यावर्ती धारा स्रोत की आवृत्ति \\(n\\) तथा अनुनादी आवृत्ति \\(n_r\\) है। किस स्थिति में धारा, विभव से पश्चगामी होगी ?",
+        "options": [
+          "\\(n = 0\\)",
+          "\\(n < n_r\\)",
+          "\\(n = n_r\\)",
+          "\\(n > n_r\\)"
+        ],
+        "solution": "धारा वोल्टता से पीछे तब रहती है जब परिपथ प्रेरकीय हो, \\(X_L > X_C\\)। आवृत्ति बढ़ने पर \\(X_L\\) बढ़ता तथा \\(X_C\\) घटता है, अतः यह अनुनाद से ऊपर होता है: विकल्प \\(n > n_r\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "answer": "D",
+      "solution": "The current lags the voltage when the circuit is inductive, \\(X_L > X_C\\). Since \\(X_L\\) rises and \\(X_C\\) falls with frequency, this happens above resonance: the choice \\(n > n_r\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2a",
+      "questionNumber": "2 (a)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Waves and their Properties",
+      "difficulty": "EASY",
+      "stem": "Write any two main features of electromagnetic waves.",
+      "hi": {
+        "stem": "विद्युत-चुम्बकीय तरंगों की कोई दो मुख्य विशेषतायें लिखिए।",
+        "solution": "(i) ये अनुप्रस्थ होती हैं: विद्युत तथा चुम्बकीय क्षेत्र परस्पर तथा संचरण दिशा के लम्बवत् होते हैं।\n(ii) इन्हें माध्यम की आवश्यकता नहीं होती और ये निर्वात में \\(c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^8\\) मी/से की चाल से चलती हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) They are transverse: the electric and magnetic fields are perpendicular to each other and to the direction of travel.\n(ii) They need no medium and travel in vacuum with speed \\(c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^8\\,\\mathrm{m/s}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2b",
+      "questionNumber": "2 (b)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Photoelectric Effect and its Experimental Study",
+      "difficulty": "EASY",
+      "stem": "What is meant by threshold wavelength ?",
+      "hi": {
+        "stem": "देहली तरंगदैर्ध्य से क्या तात्पर्य है ?",
+        "solution": "किसी धातु की देहली तरंगदैर्ध्य प्रकाश की वह अधिकतम तरंगदैर्ध्य है जो उससे प्रकाश-इलेक्ट्रॉन ठीक-ठीक उत्सर्जित कर सके। इससे लम्बी तरंगदैर्ध्य का प्रकाश, चाहे कितना भी तीव्र हो, इलेक्ट्रॉन नहीं निकालता। \\(\\lambda_0 = \\frac{hc}{\\phi_0}\\), जहाँ \\(\\phi_0\\) कार्य-फलन है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The threshold wavelength of a metal is the largest wavelength of light that can just eject photoelectrons from it. Light of longer wavelength ejects none, however intense. \\(\\lambda_0 = \\frac{hc}{\\phi_0}\\), where \\(\\phi_0\\) is the work function.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2c",
+      "questionNumber": "2 (c)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "EASY",
+      "stem": "What will be the effect on focal length and nature of convex lens of glass of refractive index \\(n = \\frac{3}{2}\\) dipped in a liquid of refractive index \\(n = \\frac{3}{2}\\) ?",
+      "hi": {
+        "stem": "\\(n = \\frac{3}{2}\\) अपवर्तनांक वाले काँच के एक उत्तल लेंस को \\(n = \\frac{3}{2}\\) अपवर्तनांक वाले द्रव में डूबोने पर फोकस दूरी और प्रकृति पर क्या प्रभाव पड़ेगा ?",
+        "solution": "लेंस निर्माता सूत्र से, \\(\\frac{1}{f} = \\left(\\frac{n_g}{n_l} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0\\)।\nअतः \\(f\\) अनन्त हो जाती है: लेंस प्रकाश को न अभिसरित करता है न अपसरित, और समतल काँच की पट्टिका की तरह व्यवहार करता है (द्रव में अदृश्य हो जाता है)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "By the lens maker's formula, \\(\\frac{1}{f} = \\left(\\frac{n_g}{n_l} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = (1 - 1)(\\ldots) = 0\\).\nSo \\(f\\) becomes infinite: the lens neither converges nor diverges light and behaves like a plane glass plate (it becomes invisible in the liquid).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2d",
+      "questionNumber": "2 (d)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "EASY",
+      "stem": "What is meant by the current gain \\((\\beta)\\) of a transistor ?",
+      "hi": {
+        "stem": "किसी ट्रांजिस्टर के धारा लाभ \\((\\beta)\\) का क्या अभिप्राय है ?",
+        "solution": "धारा लाभ \\(\\beta\\) संग्राहक-उत्सर्जक वोल्टता नियत रहने पर संग्राहक धारा में अल्प परिवर्तन तथा उसे उत्पन्न करने वाले आधार धारा परिवर्तन का अनुपात है: \\(\\beta = \\left(\\frac{\\Delta I_C}{\\Delta I_B}\\right)_{V_{CE}}\\)। यह उभयनिष्ठ उत्सर्जक विन्यास का धारा लाभ है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Transistors. Filed on the closest subtopic.",
+      "solution": "The current gain \\(\\beta\\) is the ratio of a small change in collector current to the change in base current that causes it, at constant collector-emitter voltage: \\(\\beta = \\left(\\frac{\\Delta I_C}{\\Delta I_B}\\right)_{V_{CE}}\\). It is the current gain of the common-emitter arrangement.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2e",
+      "questionNumber": "2 (e)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "Calculate the charge on nucleus \\({}_{7}\\mathrm{N}^{14}\\) in coulomb.",
+      "hi": {
+        "stem": "\\({}_{7}\\mathrm{N}^{14}\\) नाभिक पर कुलाम में आवेश की गणना कीजिए।",
+        "solution": "नाभिक में \\(Z = 7\\) प्रोटॉन हैं, अतः आवेश \\(q = 7e = 7 \\times 1.6 \\times 10^{-19} = 1.12 \\times 10^{-18}\\) कूलॉम।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The nucleus has \\(Z = 7\\) protons, so its charge is \\(q = 7e = 7 \\times 1.6 \\times 10^{-19} = 1.12 \\times 10^{-18}\\,\\mathrm{C}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q2f",
+      "questionNumber": "2 (f)",
+      "section": "B",
+      "marks": 1,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Inductance",
+      "difficulty": "EASY",
+      "stem": "Define 1 henry of self-inductance.",
+      "hi": {
+        "stem": "एक हेनरी स्वप्रेरकत्व को परिभाषित कीजिए।",
+        "solution": "किसी कुण्डली का स्वप्रेरकत्व 1 हेनरी है, यदि उसमें धारा 1 ऐम्पियर प्रति सेकण्ड की दर से बदलने पर 1 वोल्ट का विद्युत वाहक बल प्रेरित हो (\\(e = -L\\frac{dI}{dt}\\))।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The self-inductance of a coil is 1 henry if an emf of 1 volt is induced in it when the current through it changes at the rate of 1 ampere per second (\\(e = -L\\frac{dI}{dt}\\)).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3a",
+      "questionNumber": "3 (a)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Moving Charges and Magnetism",
+      "subtopic": "Magnetic Force and Motion in a Magnetic Field",
+      "difficulty": "MODERATE",
+      "stem": "An electron of energy 45 eV is revolving in a circular path in magnetic field of intensity \\(9 \\times 10^{-5}\\,\\mathrm{weber/m^2}\\). Find the radius of circular path.",
+      "hi": {
+        "stem": "45 इलेक्ट्रॉन-वोल्ट ऊर्जा का एक इलेक्ट्रॉन \\(9 \\times 10^{-5}\\) वेबर/मी\\(^2\\) तीव्रता के चुम्बकीय क्षेत्र में वृत्ताकार मार्ग में चक्कर लगा रहा है। वृत्ताकार मार्ग की त्रिज्या ज्ञात कीजिए।",
+        "solution": "\\(K = 45\\) eV \\(= 45 \\times 1.6 \\times 10^{-19} = 7.2 \\times 10^{-18}\\) जूल।\nसंवेग \\(mv = \\sqrt{2mK} = \\sqrt{2 \\times 9.1 \\times 10^{-31} \\times 7.2 \\times 10^{-18}} \\approx 3.62 \\times 10^{-24}\\) किग्रा मी/से।\nचुम्बकीय क्षेत्र में \\(evB = \\frac{mv^2}{r}\\), अतः \\(r = \\frac{mv}{eB} = \\frac{3.62 \\times 10^{-24}}{1.6 \\times 10^{-19} \\times 9 \\times 10^{-5}} \\approx 0.25\\) मी।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(K = 45\\,\\mathrm{eV} = 45 \\times 1.6 \\times 10^{-19} = 7.2 \\times 10^{-18}\\,\\mathrm{J}\\).\nMomentum \\(mv = \\sqrt{2mK} = \\sqrt{2 \\times 9.1 \\times 10^{-31} \\times 7.2 \\times 10^{-18}} \\approx 3.62 \\times 10^{-24}\\,\\mathrm{kg\\,m/s}\\).\nIn the field \\(evB = \\frac{mv^2}{r}\\), so \\(r = \\frac{mv}{eB} = \\frac{3.62 \\times 10^{-24}}{1.6 \\times 10^{-19} \\times 9 \\times 10^{-5}} \\approx 0.25\\,\\mathrm{m}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3b",
+      "questionNumber": "3 (b)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Electric Charges and Fields",
+      "subtopic": "Electric Field and Field Lines",
+      "difficulty": "EASY",
+      "stem": "A particle of mass \\(m\\) and charge \\(q\\) traverses distance \\(d\\) from the rest in a uniform electric field \\(E\\). Prove that the velocity \\((v)\\) attained by the particle is \\(v = \\sqrt{\\frac{2qEd}{m}}\\).",
+      "hi": {
+        "stem": "\\(m\\) द्रव्यमान तथा \\(q\\) आवेश का एक कण एक समान विद्युत क्षेत्र \\(E\\) में विरामावस्था से चलकर \\(d\\) दूरी तय करता है। सिद्ध कीजिये कि कण द्वारा अर्जित वेग \\(v = \\sqrt{\\frac{2qEd}{m}}\\) है।",
+        "solution": "कण पर बल \\(F = qE\\), अतः त्वरण \\(a = \\frac{qE}{m}\\), जो नियत है।\nविराम से चलकर \\(v^2 = 0 + 2ad = \\frac{2qEd}{m}\\), अतः \\(v = \\sqrt{\\frac{2qEd}{m}}\\)। इति सिद्धम्।\n(अथवा, किया गया कार्य \\(qEd\\) प्राप्त गतिज ऊर्जा \\(\\frac{1}{2}mv^2\\) के बराबर है।)\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The force on the particle is \\(F = qE\\), so its acceleration is \\(a = \\frac{qE}{m}\\), constant.\nStarting from rest, \\(v^2 = 0 + 2ad = \\frac{2qEd}{m}\\), so \\(v = \\sqrt{\\frac{2qEd}{m}}\\). Hence proved.\n(Equivalently, the work done \\(qEd\\) equals the kinetic energy gained \\(\\frac{1}{2}mv^2\\).)\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3c",
+      "questionNumber": "3 (c)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Optical Instruments",
+      "difficulty": "EASY",
+      "stem": "The magnifying power of a telescope is 9. When it is adjusted for parallel rays then distance between eye lens and objective is 20 cm. Determine the focal lengths of both the lenses.",
+      "hi": {
+        "stem": "एक दूरदर्शी की आवर्धन क्षमता 9 है। जब इसे समान्तर किरणों के लिये समायोजित किया जाता है, तो नेत्रिका एवं अभिदृश्यक के बीच की दूरी 20 सेमी होती है। दोनों लेन्सों की फोकस दूरियाँ ज्ञात कीजिए।",
+        "solution": "सामान्य समायोजन में \\(M = \\frac{f_o}{f_e} = 9\\) तथा नली की लम्बाई \\(f_o + f_e = 20\\) सेमी।\nअतः \\(9f_e + f_e = 20\\), \\(f_e = 2\\) सेमी तथा \\(f_o = 18\\) सेमी।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "For normal adjustment, \\(M = \\frac{f_o}{f_e} = 9\\) and the tube length \\(f_o + f_e = 20\\,\\mathrm{cm}\\).\nSo \\(9f_e + f_e = 20\\), \\(f_e = 2\\,\\mathrm{cm}\\) and \\(f_o = 18\\,\\mathrm{cm}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q3d",
+      "questionNumber": "3 (d)",
+      "section": "C",
+      "marks": 2,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Electric Current and Ohm's Law",
+      "difficulty": "EASY",
+      "stem": "What are meant by ohmic and non-ohmic resistances ? Draw graph between voltage and current for non-ohmic circuit and define dynamic resistance.",
+      "hi": {
+        "stem": "ओमीय तथा अन-ओमीय प्रतिरोध से क्या तात्पर्य है ? अन-ओमीय परिपथ के लिये वोल्टता तथा धारा के बीच ग्राफ खींचकर गत्यात्मक प्रतिरोध को परिभाषित कीजिए।",
+        "solution": "जो प्रतिरोध ओम के नियम का पालन करे (नियत ताप पर \\(V \\propto I\\), मूल बिन्दु से जाती सीधी रेखा वाला \\(V\\)-\\(I\\) ग्राफ), वह ओमीय है, जैसे धातु के तार। जो इसका पालन न करे, वह अन-ओमीय है, जैसे डायोड, ट्रांजिस्टर, विद्युत-अपघट्य।\nअन-ओमीय अवयव (जैसे संधि डायोड) का \\(I\\)-\\(V\\) ग्राफ वक्र होता है: पहले लगभग शून्य धारा, फिर एक निश्चित वोल्टता के बाद धारा तेजी से बढ़ती है।\nकिसी बिन्दु पर गतिक प्रतिरोध वोल्टता में अल्प परिवर्तन तथा उससे धारा में हुए अल्प परिवर्तन का अनुपात है: \\(r_d = \\frac{\\Delta V}{\\Delta I}\\), जो वहाँ \\(I\\)-\\(V\\) वक्र की ढाल का व्युत्क्रम है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "A resistance that obeys Ohm's law (\\(V \\propto I\\) at constant temperature, a straight-line \\(V\\)-\\(I\\) graph through the origin) is ohmic, as in metal wires. One that does not obey it is non-ohmic, as in a diode, transistor or electrolyte.\nFor a non-ohmic element (for example a junction diode) the \\(I\\)-\\(V\\) graph is a curve: almost no current at first, then the current rises steeply after a certain voltage.\nDynamic resistance at a point is the ratio of a small change in voltage to the resulting small change in current: \\(r_d = \\frac{\\Delta V}{\\Delta I}\\), the reciprocal of the slope of the \\(I\\)-\\(V\\) curve there.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4a",
+      "questionNumber": "4 (a)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Nuclei",
+      "subtopic": "Atomic Masses and Composition of the Nucleus",
+      "difficulty": "EASY",
+      "stem": "Classify nucleus on the basis of atomic number and mass number and define them.",
+      "hi": {
+        "stem": "परमाणु क्रमांक एवं द्रव्यमान संख्या के आधार पर नाभिक का वर्गीकरण कीजिए तथा परिभाषित कीजिए।",
+        "solution": "(i) समस्थानिक: समान परमाणु क्रमांक \\(Z\\) परन्तु भिन्न द्रव्यमान संख्या \\(A\\) वाले नाभिक, जैसे \\({}^{1}_{1}\\mathrm{H}\\), \\({}^{2}_{1}\\mathrm{H}\\), \\({}^{3}_{1}\\mathrm{H}\\)। इनके रासायनिक गुण समान होते हैं।\n(ii) समभारिक: समान द्रव्यमान संख्या \\(A\\) परन्तु भिन्न परमाणु क्रमांक वाले नाभिक, जैसे \\({}^{3}_{1}\\mathrm{H}\\) तथा \\({}^{3}_{2}\\mathrm{He}\\)।\n(iii) समन्यूट्रॉनिक: न्यूट्रॉनों की समान संख्या \\(A - Z\\) वाले नाभिक, जैसे \\({}^{37}_{17}\\mathrm{Cl}\\) तथा \\({}^{39}_{19}\\mathrm{K}\\) (प्रत्येक में 20 न्यूट्रॉन)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) Isotopes: nuclei with the same atomic number \\(Z\\) but different mass numbers \\(A\\), for example \\({}^{1}_{1}\\mathrm{H}\\), \\({}^{2}_{1}\\mathrm{H}\\), \\({}^{3}_{1}\\mathrm{H}\\). They have the same chemical properties.\n(ii) Isobars: nuclei with the same mass number \\(A\\) but different atomic numbers, for example \\({}^{3}_{1}\\mathrm{H}\\) and \\({}^{3}_{2}\\mathrm{He}\\).\n(iii) Isotones: nuclei with the same number of neutrons \\(A - Z\\), for example \\({}^{37}_{17}\\mathrm{Cl}\\) and \\({}^{39}_{19}\\mathrm{K}\\) (20 neutrons each).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4b",
+      "questionNumber": "4 (b)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Application of Junction Diode as a Rectifier",
+      "difficulty": "EASY",
+      "stem": "What is NOR gate ? Draw its logic symbol and obtain truth table.",
+      "hi": {
+        "stem": "NOR गेट क्या है ? इसका तर्क प्रतीक खींचिये तथा सत्य सारिणी प्राप्त कीजिए।",
+        "solution": "NOR गेट एक OR गेट के बाद लगा NOT गेट है। इसका निर्गत केवल तब 1 होता है जब सभी निवेश 0 हों: \\(Y = \\overline{A + B}\\)।\nतर्क प्रतीक: OR गेट का प्रतीक (वक्र निवेश सिरा, नुकीला निर्गत सिरा) जिसके निर्गत पर एक छोटा वृत्त बना हो।\nसत्य सारिणी: \\(A = 0, B = 0\\): \\(Y = 1\\); \\(A = 0, B = 1\\): \\(Y = 0\\); \\(A = 1, B = 0\\): \\(Y = 0\\); \\(A = 1, B = 1\\): \\(Y = 0\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Digital electronics and logic gates. Filed on the closest subtopic.",
+      "solution": "A NOR gate is an OR gate followed by a NOT gate. Its output is 1 only when all inputs are 0: \\(Y = \\overline{A + B}\\).\nLogic symbol: the OR-gate symbol (curved input side, pointed output) with a small circle (bubble) at the output.\nTruth table: \\(A = 0, B = 0\\): \\(Y = 1\\); \\(A = 0, B = 1\\): \\(Y = 0\\); \\(A = 1, B = 0\\): \\(Y = 0\\); \\(A = 1, B = 1\\): \\(Y = 0\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4c",
+      "questionNumber": "4 (c)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Power in AC Circuits and the Power Factor",
+      "difficulty": "EASY",
+      "stem": "The equations of current and voltage in a circuit are as follows :\n\\(i = 3.5\\sin(628t + \\pi/6)\\) ampere\n\\(v = 28\\sin(628t - \\pi/6)\\) volt.\nFind out (i) root mean square value of current, (ii) time period and (iii) phase difference between current and voltage.",
+      "hi": {
+        "stem": "किसी परिपथ में धारा एवं वोल्टता का समीकरण निम्नलिखित है :\n\\(i = 3.5\\sin(628t + \\pi/6)\\) एम्पीयर\n\\(v = 28\\sin(628t - \\pi/6)\\) वोल्ट\nज्ञात कीजिए : (i) धारा का वर्ग माध्य मूल मान, (ii) आवर्तकाल एवं (iii) धारा तथा वोल्टता के बीच कलान्तर।",
+        "solution": "(i) \\(i_0 = 3.5\\) ऐम्पियर, अतः \\(i_{rms} = \\frac{i_0}{\\sqrt{2}} \\approx 2.47\\) ऐम्पियर।\n(ii) \\(\\omega = 628\\) रेडियन/से, अतः \\(T = \\frac{2\\pi}{\\omega} = \\frac{6.28}{628} = 0.01\\) सेकण्ड।\n(iii) कलान्तर \\(= \\frac{\\pi}{6} - \\left(-\\frac{\\pi}{6}\\right) = \\frac{\\pi}{3}\\) (\\(60^\\circ\\)); धारा वोल्टता से आगे है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "(i) \\(i_0 = 3.5\\,\\mathrm{A}\\), so \\(i_{rms} = \\frac{i_0}{\\sqrt{2}} = \\frac{3.5}{1.414} \\approx 2.47\\,\\mathrm{A}\\).\n(ii) \\(\\omega = 628\\,\\mathrm{rad/s}\\), so \\(T = \\frac{2\\pi}{\\omega} = \\frac{6.28}{628} = 0.01\\,\\mathrm{s}\\).\n(iii) Phase difference \\(= \\frac{\\pi}{6} - \\left(-\\frac{\\pi}{6}\\right) = \\frac{\\pi}{3}\\) (\\(60^\\circ\\)); the current leads the voltage.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4d",
+      "questionNumber": "4 (d)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Electromagnetic Spectrum",
+      "difficulty": "EASY",
+      "stem": "Write four main properties of \\(\\gamma\\)-rays. Whose wavelength is larger among \\(\\gamma\\)-rays and ultraviolet rays ?",
+      "hi": {
+        "stem": "गामा \\((\\gamma)\\) किरणों के चार प्रमुख गुण लिखिये। गामा तथा पराबैंगनी किरणों में से तरंगदैर्ध्य किसकी अधिक होती है ?",
+        "solution": "\\(\\gamma\\)-किरणों के गुण:\n(i) ये अति लघु तरंगदैर्ध्य की विद्युत-चुम्बकीय तरंगें हैं और प्रकाश की चाल से चलती हैं।\n(ii) इन पर आवेश नहीं होता, अतः विद्युत तथा चुम्बकीय क्षेत्र इन्हें विक्षेपित नहीं करते।\n(iii) इनकी भेदन क्षमता \\(\\alpha\\) तथा \\(\\beta\\)-किरणों से बहुत अधिक होती है।\n(iv) इनकी आयनन क्षमता कम होती है; ये फोटोग्राफिक प्लेट को प्रभावित करती हैं तथा प्रतिदीप्ति उत्पन्न करती हैं।\nपराबैंगनी किरणों की तरंगदैर्ध्य अधिक होती है; \\(\\gamma\\)-किरणों की तरंगदैर्ध्य बहुत कम होती है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Properties of \\(\\gamma\\)-rays:\n(i) They are electromagnetic waves of very short wavelength and travel with the speed of light.\n(ii) They carry no charge, so electric and magnetic fields do not deflect them.\n(iii) They are highly penetrating, more than \\(\\alpha\\)- and \\(\\beta\\)-rays.\n(iv) Their ionising power is low; they affect a photographic plate and cause fluorescence.\nUltraviolet rays have the larger wavelength; \\(\\gamma\\)-rays have a much shorter wavelength.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q4e",
+      "questionNumber": "4 (e)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Magnetism and Matter",
+      "subtopic": "The Bar Magnet",
+      "difficulty": "MODERATE",
+      "stem": "On suspending a magnet at \\(30^\\circ\\) with magnetic meridian, it makes an angle of \\(45^\\circ\\) with the horizontal. What will be the actual angle of dip ?",
+      "hi": {
+        "stem": "चुम्बकीय याम्योत्तर से \\(30^\\circ\\) के कोण पर एक चुम्बक को लटकाने पर वह क्षैतिज के साथ \\(45^\\circ\\) का कोण बनाती है। वास्तविक नति कोण का मान क्या होगा ?",
+        "solution": "याम्योत्तर से \\(\\theta\\) कोण पर स्थित ऊर्ध्वाधर तल में आभासी नति \\(\\delta'\\) के लिए \\(\\tan\\delta' = \\frac{\\tan\\delta}{\\cos\\theta}\\), जहाँ \\(\\delta\\) वास्तविक नति है।\n\\(\\tan\\delta = \\tan 45^\\circ\\cos 30^\\circ = \\frac{\\sqrt{3}}{2} \\approx 0.866\\)।\nअतः वास्तविक नति कोण \\(\\delta = \\tan^{-1}(0.866) \\approx 40.9^\\circ\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Earth's magnetism (angle of dip). Filed on the closest subtopic.",
+      "solution": "In a vertical plane at angle \\(\\theta\\) to the meridian the apparent dip \\(\\delta'\\) satisfies \\(\\tan\\delta' = \\frac{\\tan\\delta}{\\cos\\theta}\\), where \\(\\delta\\) is the true dip.\n\\(\\tan\\delta = \\tan 45^\\circ\\cos 30^\\circ = 1 \\times \\frac{\\sqrt{3}}{2} \\approx 0.866\\).\nSo the true angle of dip is \\(\\delta = \\tan^{-1}(0.866) \\approx 40.9^\\circ\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5a",
+      "questionNumber": "5 (a)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+      "difficulty": "MODERATE",
+      "stem": "Equiconcave lens of crown glass has to be made. How much radii of the surfaces of the lens be kept so that its power would be – 2.5 D ? The refractive index of crown glass is 1.65.",
+      "hi": {
+        "stem": "क्राउन कांच से समावतल लेन्स बनाना है। लेन्स के पृष्ठों की त्रिज्यायें कितनी रखी जायें, कि लेन्स की क्षमता – 2.5 D हो जाय ? क्राउन कांच का अपवर्तनांक 1.65 है।",
+        "solution": "क्षमता \\(P = -2.5\\) D, अतः \\(f = -0.4\\) मी \\(= -40\\) सेमी। समावतल लेंस के लिए \\(R_1 = -R\\), \\(R_2 = +R\\)।\n\\(\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0.65\\left(-\\frac{2}{R}\\right)\\)।\n\\(-\\frac{1}{40} = -\\frac{1.3}{R}\\), अतः \\(R = 52\\) सेमी। प्रत्येक पृष्ठ की वक्रता त्रिज्या 52 सेमी रखनी होगी।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Power \\(P = -2.5\\,\\mathrm{D}\\), so \\(f = -0.4\\,\\mathrm{m} = -40\\,\\mathrm{cm}\\). For an equiconcave lens \\(R_1 = -R\\), \\(R_2 = +R\\).\n\\(\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0.65\\left(-\\frac{2}{R}\\right)\\).\n\\(-\\frac{1}{40} = -\\frac{1.3}{R}\\), so \\(R = 52\\,\\mathrm{cm}\\). Each surface must have a radius of curvature of 52 cm.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5b",
+      "questionNumber": "5 (b)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "p-n Junction and the Semiconductor Diode",
+      "difficulty": "EASY",
+      "stem": "What is a transistor ? By drawing the circuit diagram of common emitter configuration, plot the output characteristics.",
+      "hi": {
+        "stem": "ट्रांजिस्टर क्या है ? उभयनिष्ठ उत्सर्जक विन्यास का परिपथ बनाकर निर्गत अभिलाक्षणिक खींचिए।",
+        "solution": "ट्रांजिस्टर तीन सिरों (उत्सर्जक, आधार, संग्राहक) वाली अर्धचालक युक्ति है जो दो p-n संधियों से बनी है, n-p-n या p-n-p प्रकार की; अल्प आधार धारा अधिक संग्राहक धारा को नियन्त्रित करती है।\nउभयनिष्ठ उत्सर्जक परिपथ (n-p-n): आधार-उत्सर्जक संधि बैटरी \\(V_{BB}\\) द्वारा माइक्रोऐमीटर के साथ अग्र अभिनत, संग्राहक-उत्सर्जक बैटरी \\(V_{CC}\\) द्वारा मिलीऐमीटर के साथ पश्च अभिनत होता है, तथा उत्सर्जक दोनों में उभयनिष्ठ है; वोल्टमीटर \\(V_{BE}\\) तथा \\(V_{CE}\\) पढ़ते हैं।\nनिर्गत अभिलाक्षणिक: \\(I_B\\) के नियत मानों (जैसे 10, 20, 30 \\(\\mu\\)A) के लिए \\(I_C\\) तथा \\(V_{CE}\\) के बीच ग्राफ। प्रत्येक वक्र कम \\(V_{CE}\\) पर तेजी से उठता है (संतृप्त क्षेत्र), फिर लगभग क्षैतिज हो जाता है (सक्रिय क्षेत्र); अधिक \\(I_B\\) पर वक्र ऊपर होता है। \\(I_B = 0\\) के नीचे अंतक क्षेत्र है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "NO CHAPTER: Transistors. Filed on the closest subtopic.",
+      "solution": "A transistor is a three-terminal semiconductor device (emitter, base, collector) made of two p-n junctions, of type n-p-n or p-n-p; a small base current controls a large collector current.\nCommon-emitter circuit (n-p-n): the base-emitter junction is forward biased by a battery \\(V_{BB}\\) through a microammeter, the collector-emitter is reverse biased by \\(V_{CC}\\) through a milliammeter, and the emitter is common to both; voltmeters read \\(V_{BE}\\) and \\(V_{CE}\\).\nOutput characteristics: graphs of \\(I_C\\) against \\(V_{CE}\\) for fixed values of \\(I_B\\) (say 10, 20, 30 \\(\\mu\\mathrm{A}\\)). Each curve rises steeply for small \\(V_{CE}\\) (saturation region), then becomes nearly horizontal (active region), rising only slightly with \\(V_{CE}\\); larger \\(I_B\\) gives a higher curve. Below \\(I_B = 0\\) lies the cut-off region.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5c",
+      "questionNumber": "5 (c)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Circuit and Resonance",
+      "difficulty": "MODERATE",
+      "stem": "Define the formula for the resonant frequency in series L-C-R alternating current circuit.",
+      "hi": {
+        "stem": "श्रेणी L-C-R प्रत्यावर्ती धारा परिपथ में अनुनाद आवृत्ति के लिए सूत्र का निगमन कीजिए।",
+        "solution": "श्रेणी L-C-R परिपथ में \\(V = V_0\\sin\\omega t\\) होने पर प्रतिबाधा \\(Z = \\sqrt{R^2 + (X_L - X_C)^2}\\) है, जहाँ \\(X_L = \\omega L\\) तथा \\(X_C = \\frac{1}{\\omega C}\\)।\nधारा \\(I_0 = \\frac{V_0}{Z}\\) तब अधिकतम होती है जब \\(Z\\) न्यूनतम हो, अर्थात् \\(X_L = X_C\\); तब \\(Z = R\\)। यही अनुनाद है।\n\\(\\omega_r L = \\frac{1}{\\omega_r C}\\) से \\(\\omega_r = \\frac{1}{\\sqrt{LC}}\\), अतः अनुनाद आवृत्ति \\(f_r = \\frac{1}{2\\pi\\sqrt{LC}}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "The English prints 'Define the formula'; the Hindi निगमन कीजिए asks to derive it.",
+      "solution": "In a series L-C-R circuit with \\(V = V_0\\sin\\omega t\\), the impedance is \\(Z = \\sqrt{R^2 + (X_L - X_C)^2}\\), where \\(X_L = \\omega L\\) and \\(X_C = \\frac{1}{\\omega C}\\).\nThe current \\(I_0 = \\frac{V_0}{Z}\\) is largest when \\(Z\\) is least, that is when \\(X_L = X_C\\); then \\(Z = R\\). This is resonance.\n\\(\\omega_r L = \\frac{1}{\\omega_r C}\\) gives \\(\\omega_r = \\frac{1}{\\sqrt{LC}}\\), so the resonant frequency is \\(f_r = \\frac{1}{2\\pi\\sqrt{LC}}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5d",
+      "questionNumber": "5 (d)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "Explain Bohr's model of atom.",
+      "hi": {
+        "stem": "बोहर के परमाणु मॉडल को समझाइए।",
+        "solution": "हाइड्रोजन परमाणु के लिए बोहर की अभिधारणाएँ:\n(i) इलेक्ट्रॉन नाभिक के चारों ओर कुछ निश्चित वृत्ताकार कक्षाओं, स्थायी कक्षाओं, में बिना ऊर्जा विकिरित किए घूमता है; कूलॉम आकर्षण अभिकेन्द्र बल देता है, \\(\\frac{mv^2}{r} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{e^2}{r^2}\\)।\n(ii) केवल वे कक्षाएँ सम्भव हैं जिनमें कोणीय संवेग \\(\\frac{h}{2\\pi}\\) का पूर्ण गुणज हो: \\(mvr = \\frac{nh}{2\\pi}\\), \\(n = 1, 2, 3, \\ldots\\)\n(iii) ऊर्जा का उत्सर्जन या अवशोषण केवल तब होता है जब इलेक्ट्रॉन एक कक्षा से दूसरी में कूदता है, \\(\\nu\\) आवृत्ति के फोटॉन के रूप में, \\(h\\nu = E_2 - E_1\\)।\nइनसे \\(r_n \\propto n^2\\) (\\(r_1 = 0.53\\) Å) तथा \\(E_n = -\\frac{13.6}{n^2}\\) eV मिलते हैं, जो हाइड्रोजन के रेखिल स्पेक्ट्रम की व्याख्या करते हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Bohr's postulates for the hydrogen atom:\n(i) The electron revolves round the nucleus in certain circular orbits, the stationary orbits, without radiating energy; the Coulomb attraction provides the centripetal force, \\(\\frac{mv^2}{r} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{e^2}{r^2}\\).\n(ii) Only those orbits are allowed in which the angular momentum is an integral multiple of \\(\\frac{h}{2\\pi}\\): \\(mvr = \\frac{nh}{2\\pi}\\), \\(n = 1, 2, 3, \\ldots\\)\n(iii) Energy is emitted or absorbed only when the electron jumps from one orbit to another, as a photon of frequency \\(\\nu\\) with \\(h\\nu = E_2 - E_1\\).\nFrom these, \\(r_n \\propto n^2\\) (\\(r_1 = 0.53\\,\\mathrm{\\mathring{A}}\\)) and \\(E_n = -\\frac{13.6}{n^2}\\,\\mathrm{eV}\\), which explain the line spectrum of hydrogen.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5dOR",
+      "questionNumber": "5 (d) (OR)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Model of the Hydrogen Atom",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q5d",
+      "stem": "The energy of an electron of excited hydrogen atom is – 3.4 eV. Determine the angular momentum of the electron.",
+      "hi": {
+        "stem": "एक उत्तेजित हाइड्रोजन परमाणु के इलेक्ट्रॉन की ऊर्जा – 3.4 इलेक्ट्रॉन वोल्ट है। इस इलेक्ट्रॉन का कोणीय संवेग ज्ञात कीजिए।",
+        "solution": "\\(E_n = -\\frac{13.6}{n^2}\\) eV \\(= -3.4\\) eV से \\(n^2 = 4\\), \\(n = 2\\)।\nकोणीय संवेग \\(L = \\frac{nh}{2\\pi} = \\frac{2 \\times 6.63 \\times 10^{-34}}{2 \\times 3.14} \\approx 2.11 \\times 10^{-34}\\) जूल-सेकण्ड।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "\\(E_n = -\\frac{13.6}{n^2}\\,\\mathrm{eV} = -3.4\\,\\mathrm{eV}\\) gives \\(n^2 = 4\\), \\(n = 2\\).\nAngular momentum \\(L = \\frac{nh}{2\\pi} = \\frac{2 \\times 6.63 \\times 10^{-34}}{2 \\times 3.14} \\approx 2.11 \\times 10^{-34}\\,\\mathrm{J\\,s}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q5e",
+      "questionNumber": "5 (e)",
+      "section": "D",
+      "marks": 3,
+      "format": "subjective",
+      "chapter": "Ray Optics and Optical Instruments",
+      "subtopic": "Refraction Through a Prism",
+      "difficulty": "EASY",
+      "stem": "Obtain the formula for refractive index of material of prism in terms of angle of minimum deviation and angle of prism.",
+      "hi": {
+        "stem": "प्रिज्म के पदार्थ के अपवर्तनांक का सूत्र न्यूनतम विचलन कोण एवं प्रिज्म कोण के पदों में प्राप्त कीजिए।",
+        "solution": "\\(A\\) कोण के प्रिज्म से गुजरती किरण के लिए: \\(r_1 + r_2 = A\\) तथा विचलन \\(\\delta = i + e - A\\)।\nन्यूनतम विचलन \\(\\delta_m\\) पर किरण सममित रूप से गुजरती है: \\(i = e\\) तथा \\(r_1 = r_2 = r\\)। तब \\(2r = A\\), \\(r = \\frac{A}{2}\\), तथा \\(\\delta_m = 2i - A\\), \\(i = \\frac{A + \\delta_m}{2}\\)।\nस्नेल के नियम \\(\\mu = \\frac{\\sin i}{\\sin r}\\) से, \\(\\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\frac{A}{2}}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "For a ray through a prism of angle \\(A\\): \\(r_1 + r_2 = A\\) and the deviation \\(\\delta = i + e - A\\).\nAt minimum deviation \\(\\delta_m\\) the ray passes symmetrically: \\(i = e\\) and \\(r_1 = r_2 = r\\). Then \\(2r = A\\), \\(r = \\frac{A}{2}\\), and \\(\\delta_m = 2i - A\\), \\(i = \\frac{A + \\delta_m}{2}\\).\nBy Snell's law \\(\\mu = \\frac{\\sin i}{\\sin r}\\), so \\(\\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\frac{A}{2}}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6",
+      "questionNumber": "6",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Kirchhoff's Rules and Wheatstone Bridge",
+      "difficulty": "EASY",
+      "stem": "Explain both the laws of Kirchhoff of electrical circuit.",
+      "hi": {
+        "stem": "विद्युत परिपथ के लिए किरचॉफ के दोनों नियमों को समझाइए।",
+        "solution": "**प्रथम नियम (संधि नियम)।** परिपथ की किसी संधि पर मिलने वाली धाराओं का बीजगणितीय योग शून्य होता है: \\(\\sum I = 0\\)। संधि की ओर आने वाली धाराएँ धनात्मक तथा दूर जाने वाली ऋणात्मक ली जाती हैं। जैसे, यदि \\(I_1\\), \\(I_2\\) संधि में आएँ तथा \\(I_3\\), \\(I_4\\) निकलें, तो \\(I_1 + I_2 - I_3 - I_4 = 0\\)। यह नियम आवेश संरक्षण पर आधारित है: संधि पर आवेश एकत्र नहीं होता।\n**द्वितीय नियम (पाश नियम)।** किसी बन्द पाश में धारा तथा प्रतिरोध के गुणनफलों का बीजगणितीय योग उस पाश के विद्युत वाहक बलों के बीजगणितीय योग के बराबर होता है: \\(\\sum IR = \\sum E\\)। पाश में एक निश्चित दिशा में चलने पर, धारा उसी दिशा में हो तो \\(IR\\) पद धनात्मक, तथा सेल में ऋण से धन सिरे की ओर जाने पर विद्युत वाहक बल धनात्मक लिया जाता है। यह नियम ऊर्जा संरक्षण पर आधारित है: बन्द पाश में घूमकर आवेश उसी विभव पर लौटता है।\nदोनों नियमों से किसी जाल की प्रत्येक धारा ज्ञात करने के लिए पर्याप्त समीकरण मिलते हैं, जैसे व्हीटस्टोन सेतु में।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "**First law (junction law).** The algebraic sum of the currents meeting at any junction of a circuit is zero: \\(\\sum I = 0\\). Currents entering are taken positive and those leaving negative. For example, if \\(I_1\\) and \\(I_2\\) enter a junction and \\(I_3\\), \\(I_4\\) leave, \\(I_1 + I_2 - I_3 - I_4 = 0\\). This law follows from conservation of charge: charge does not collect at a junction.\n**Second law (loop law).** In any closed loop of a circuit, the algebraic sum of the products of current and resistance in its parts equals the algebraic sum of the emfs in the loop: \\(\\sum IR = \\sum E\\). Going round the loop in a chosen sense, an \\(IR\\) term is positive when the current is in that sense, and an emf is positive when the path goes through the cell from its negative to its positive terminal. This law follows from conservation of energy: a charge taken round a closed loop returns to the same potential.\nTogether the two laws give enough equations to find every current in a network, for example in the Wheatstone bridge.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q6OR",
+      "questionNumber": "6 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Current Electricity",
+      "subtopic": "Drift of Electrons and Resistivity",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q6",
+      "stem": "Two wires made of same material and of same masses A and B are taken. The diameter of wire A is half to that of B. If the resistance of A be 24 ohm, then calculate the resistance of B.",
+      "hi": {
+        "stem": "एक ही पदार्थ के बने समान द्रव्यमान के दो तार A तथा B लिये जाते हैं। तार A का व्यास तार B के व्यास का आधा है। यदि तार A का प्रतिरोध 24 ओम हो, तो तार A के प्रतिरोध की गणना कीजिए।",
+        "solution": "समान पदार्थ तथा समान द्रव्यमान का अर्थ समान आयतन है: \\(a_A l_A = a_B l_B\\)।\n\\(d_A = \\frac{d_B}{2}\\), अतः \\(a_A = \\frac{a_B}{4}\\) और इसलिए \\(l_A = 4l_B\\)।\n\\(R = \\frac{\\rho l}{a}\\), अतः \\(\\frac{R_A}{R_B} = \\frac{l_A}{l_B}\\cdot\\frac{a_B}{a_A} = 4 \\times 4 = 16\\)।\n\\(R_B = \\frac{24}{16} = 1.5\\) ओम।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "_flag": "The Hindi print asks for the resistance of A again (तार A के प्रतिरोध की गणना); the English asks for B, which is what is meant.",
+      "solution": "Same material and same mass means the same volume: \\(a_A l_A = a_B l_B\\).\n\\(d_A = \\frac{d_B}{2}\\), so \\(a_A = \\frac{a_B}{4}\\) and therefore \\(l_A = 4l_B\\).\n\\(R = \\frac{\\rho l}{a}\\), so \\(\\frac{R_A}{R_B} = \\frac{l_A}{l_B}\\cdot\\frac{a_B}{a_A} = 4 \\times 4 = 16\\).\n\\(R_B = \\frac{R_A}{16} = \\frac{24}{16} = 1.5\\,\\Omega\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7",
+      "questionNumber": "7",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subtopic": "Wave Nature of Matter",
+      "difficulty": "EASY",
+      "stem": "What is the meaning of matter-wave of Louis de Broglie ? Deduce the relation for wavelength of de Broglie in terms of kinetic energy.",
+      "hi": {
+        "stem": "लुइस द-ब्राग्ली के द्रव्य-तरंग अवधारणा से क्या तात्पर्य है ? द-ब्राग्ली तरंगदैर्ध्य के लिये सम्बन्ध गतिज ऊर्जा के पदों में स्थापित कीजिए।",
+        "solution": "दे-ब्रॉग्ली ने प्रस्तावित किया कि जैसे प्रकाश तरंग तथा कण दोनों प्रकृति दर्शाता है, वैसे ही प्रत्येक गतिमान द्रव्य-कण के साथ भी एक तरंग सम्बद्ध होती है, जिसे द्रव्य-तरंग कहते हैं। इसकी तरंगदैर्ध्य \\(\\lambda = \\frac{h}{p} = \\frac{h}{mv}\\) है, जहाँ \\(p\\) कण का संवेग तथा \\(h\\) प्लांक नियतांक है।\nतर्क: फोटॉन के लिए \\(E = h\\nu\\) तथा \\(E = pc\\), अतः \\(p = \\frac{h}{\\lambda}\\); दे-ब्रॉग्ली ने द्रव्य-कणों के लिए भी यही सम्बन्ध \\(\\lambda = \\frac{h}{p}\\) माना।\nगतिज ऊर्जा \\(K\\) के पदों में: \\(K = \\frac{p^2}{2m}\\), अतः \\(p = \\sqrt{2mK}\\) तथा\n\\(\\lambda = \\frac{h}{\\sqrt{2mK}}\\)।\n\\(V\\) विभवान्तर से त्वरित आवेश \\(q\\) के लिए \\(K = qV\\), अतः \\(\\lambda = \\frac{h}{\\sqrt{2mqV}}\\); इलेक्ट्रॉन के लिए \\(\\lambda = \\frac{12.27}{\\sqrt{V}}\\) Å।\nद्रव्य-तरंगें केवल इलेक्ट्रॉन जैसे अति हल्के कणों के लिए ही प्रेक्षित होती हैं; सामान्य वस्तुओं के लिए \\(\\lambda\\) बहुत ही छोटी होती है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "De Broglie proposed that, just as light shows both wave and particle nature, every moving material particle also has a wave associated with it, called a matter wave. Its wavelength is \\(\\lambda = \\frac{h}{p} = \\frac{h}{mv}\\), where \\(p\\) is the momentum of the particle and \\(h\\) Planck's constant.\nReasoning: for a photon \\(E = h\\nu\\) and \\(E = pc\\), so \\(p = \\frac{h\\nu}{c} = \\frac{h}{\\lambda}\\); de Broglie assumed the same relation \\(\\lambda = \\frac{h}{p}\\) for material particles.\nIn terms of kinetic energy \\(K\\): \\(K = \\frac{1}{2}mv^2 = \\frac{p^2}{2m}\\), so \\(p = \\sqrt{2mK}\\) and\n\\(\\lambda = \\frac{h}{\\sqrt{2mK}}\\).\nFor a charge \\(q\\) accelerated through potential difference \\(V\\), \\(K = qV\\), so \\(\\lambda = \\frac{h}{\\sqrt{2mqV}}\\); for an electron this is \\(\\lambda = \\frac{12.27}{\\sqrt{V}}\\,\\mathrm{\\mathring{A}}\\).\nMatter waves are noticeable only for very light particles such as electrons; for everyday bodies \\(\\lambda\\) is far too small to observe.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q7OR",
+      "questionNumber": "7 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "subtopic": "Capacitors, Capacitance and their Combinations",
+      "difficulty": "MODERATE",
+      "alternativeTo": "Q7",
+      "stem": "Derive the formula for the capacitance of a parallel plate capacitor, partially filled with a dielectric.",
+      "hi": {
+        "stem": "आंशिक रूप से परावैद्युत द्वारा भरे समान्तर प्लेट धारित्र की धारिता के लिए सूत्र स्थापित कीजिए।",
+        "solution": "माना प्लेटों का क्षेत्रफल \\(A\\), दूरी \\(d\\), आवेश \\(\\pm Q\\) (पृष्ठ घनत्व \\(\\sigma = \\frac{Q}{A}\\)) है, तथा उनके बीच \\(K\\) परावैद्युतांक तथा \\(t < d\\) मोटाई की परावैद्युत पट्टिका रखी है।\nवायु भाग (कुल मोटाई \\(d - t\\)) में क्षेत्र \\(E_0 = \\frac{\\sigma}{\\varepsilon_0}\\); पट्टिका के भीतर यह घटकर \\(E = \\frac{E_0}{K} = \\frac{\\sigma}{K\\varepsilon_0}\\) हो जाता है।\nप्लेटों के बीच विभवान्तर: \\(V = E_0(d - t) + Et = \\frac{Q}{\\varepsilon_0 A}\\left(d - t + \\frac{t}{K}\\right)\\)।\nधारिता \\(C = \\frac{Q}{V} = \\frac{\\varepsilon_0 A}{d - t + \\frac{t}{K}} = \\frac{\\varepsilon_0 A}{d - t\\left(1 - \\frac{1}{K}\\right)}\\)।\nजाँच: \\(t = 0\\) पर \\(C = \\frac{\\varepsilon_0 A}{d}\\) (वायु); \\(t = d\\) पर \\(C = \\frac{K\\varepsilon_0 A}{d}\\) (पूर्णतः भरा)। चालक पट्टिका (\\(K = \\infty\\)) के लिए \\(C = \\frac{\\varepsilon_0 A}{d - t}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Let the plates have area \\(A\\) and separation \\(d\\), with charges \\(\\pm Q\\) (surface density \\(\\sigma = \\frac{Q}{A}\\)), and let a dielectric slab of dielectric constant \\(K\\) and thickness \\(t < d\\) lie between them.\nIn the air gap (total thickness \\(d - t\\)) the field is \\(E_0 = \\frac{\\sigma}{\\varepsilon_0}\\); inside the slab it is reduced to \\(E = \\frac{E_0}{K} = \\frac{\\sigma}{K\\varepsilon_0}\\).\nPotential difference between the plates: \\(V = E_0(d - t) + Et = \\frac{\\sigma}{\\varepsilon_0}\\left(d - t + \\frac{t}{K}\\right) = \\frac{Q}{\\varepsilon_0 A}\\left(d - t + \\frac{t}{K}\\right)\\).\nCapacitance \\(C = \\frac{Q}{V} = \\frac{\\varepsilon_0 A}{d - t + \\frac{t}{K}} = \\frac{\\varepsilon_0 A}{d - t\\left(1 - \\frac{1}{K}\\right)}\\).\nChecks: with \\(t = 0\\), \\(C = \\frac{\\varepsilon_0 A}{d}\\) (air); with \\(t = d\\), \\(C = \\frac{K\\varepsilon_0 A}{d}\\) (fully filled). A conducting slab (\\(K = \\infty\\)) gives \\(C = \\frac{\\varepsilon_0 A}{d - t}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8",
+      "questionNumber": "8",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Atoms",
+      "subtopic": "Line Spectra of the Hydrogen Atom",
+      "difficulty": "EASY",
+      "stem": "Draw the energy level diagram for hydrogen atom. Show the transitions of Lyman, Balmer, Paschen, Brackett and Pfund series in the diagram. In which region do these spectrum lie ?",
+      "hi": {
+        "stem": "हाइड्रोजन परमाणु के लिये ऊर्जा स्तर आरेख बनाइए। इस आरेख में लाइमन, बामर, पाश्चन, ब्रेकेट तथा फुण्ड श्रेणी के संक्रमण दिखाइए। ये श्रेणियाँ स्पेक्ट्रम के किस क्षेत्र में पायी जाती हैं ?",
+        "solution": "हाइड्रोजन के \\(n\\)वें स्तर की ऊर्जा \\(E_n = -\\frac{13.6}{n^2}\\) eV है: \\(E_1 = -13.6\\), \\(E_2 = -3.4\\), \\(E_3 = -1.51\\), \\(E_4 = -0.85\\), \\(E_5 = -0.54\\) eV, तथा \\(E_\\infty = 0\\)।\nऊर्जा स्तर आरेख: इन ऊर्जाओं पर क्षैतिज रेखाएँ, जो \\(n\\) बढ़ने पर ऊपर 0 eV की ओर पास-पास होती जाती हैं; मूल अवस्था \\(n = 1\\) सबसे नीचे है।\nसंक्रमण (उच्च स्तरों से नीचे की ओर तीर):\n(i) लाइमन श्रेणी: \\(n = 2, 3, 4, \\ldots\\) से \\(n = 1\\) पर; पराबैंगनी क्षेत्र।\n(ii) बामर श्रेणी: \\(n = 3, 4, 5, \\ldots\\) से \\(n = 2\\) पर; दृश्य क्षेत्र।\n(iii) पाश्चन श्रेणी: \\(n = 4, 5, \\ldots\\) से \\(n = 3\\) पर; अवरक्त क्षेत्र।\n(iv) ब्रेकेट श्रेणी: \\(n = 5, 6, \\ldots\\) से \\(n = 4\\) पर; अवरक्त क्षेत्र।\n(v) फुण्ड श्रेणी: \\(n = 6, 7, \\ldots\\) से \\(n = 5\\) पर; सुदूर अवरक्त क्षेत्र।\nप्रत्येक रेखा के लिए \\(\\frac{1}{\\lambda} = R\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)\\), \\(R = 1.097 \\times 10^7\\) मी\\(^{-1}\\)।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "The energy of the \\(n\\)th level of hydrogen is \\(E_n = -\\frac{13.6}{n^2}\\,\\mathrm{eV}\\): \\(E_1 = -13.6\\), \\(E_2 = -3.4\\), \\(E_3 = -1.51\\), \\(E_4 = -0.85\\), \\(E_5 = -0.54\\,\\mathrm{eV}\\), and \\(E_\\infty = 0\\).\nEnergy level diagram: horizontal lines drawn at these energies, crowding together as \\(n\\) increases towards 0 eV at the top; the ground state \\(n = 1\\) is at the bottom.\nTransitions (arrows drawn downward from higher levels):\n(i) Lyman series: from \\(n = 2, 3, 4, \\ldots\\) down to \\(n = 1\\); ultraviolet region.\n(ii) Balmer series: from \\(n = 3, 4, 5, \\ldots\\) to \\(n = 2\\); visible region.\n(iii) Paschen series: from \\(n = 4, 5, \\ldots\\) to \\(n = 3\\); infrared region.\n(iv) Brackett series: from \\(n = 5, 6, \\ldots\\) to \\(n = 4\\); infrared region.\n(v) Pfund series: from \\(n = 6, 7, \\ldots\\) to \\(n = 5\\); far infrared region.\nEach line has \\(\\frac{1}{\\lambda} = R\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)\\), with \\(R = 1.097 \\times 10^7\\,\\mathrm{m^{-1}}\\).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q8OR",
+      "questionNumber": "8 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Electromagnetic Induction",
+      "subtopic": "Magnetic Flux and Faraday's Law",
+      "difficulty": "EASY",
+      "alternativeTo": "Q8",
+      "stem": "What do you understand by electromagnetic induction ? State Faraday's laws regarding electromagnetic induction.",
+      "hi": {
+        "stem": "विद्युत चुम्बकीय प्रेरण से आप क्या समझते हैं ? विद्युत चुम्बकीय प्रेरण सम्बन्धी फैराडे के नियमों को व्यक्त कीजिए।",
+        "solution": "विद्युत-चुम्बकीय प्रेरण वह घटना है जिसमें किसी परिपथ से सम्बद्ध चुम्बकीय फ्लक्स बदलने पर उसमें विद्युत वाहक बल (और परिपथ बन्द हो तो धारा) उत्पन्न होता है, जैसे कुण्डली की ओर चुम्बक लाने या दूर ले जाने पर।\n**फैराडे का प्रथम नियम:** जब भी किसी परिपथ से सम्बद्ध चुम्बकीय फ्लक्स बदलता है, उसमें विद्युत वाहक बल प्रेरित होता है, जो तभी तक रहता है जब तक फ्लक्स बदलता रहे।\n**फैराडे का द्वितीय नियम:** प्रेरित विद्युत वाहक बल का परिमाण परिपथ से सम्बद्ध चुम्बकीय फ्लक्स के परिवर्तन की दर के बराबर होता है: \\(e = -\\frac{d\\Phi}{dt}\\), तथा \\(N\\) फेरों की कुण्डली के लिए \\(e = -N\\frac{d\\Phi}{dt}\\)।\nऋण चिह्न लेंज़ का नियम दर्शाता है: प्रेरित धारा ऐसी दिशा में बहती है कि वह उसे उत्पन्न करने वाले फ्लक्स परिवर्तन का विरोध करे।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "Electromagnetic induction is the production of an emf (and a current, if the circuit is closed) in a circuit whenever the magnetic flux linked with it changes, for example when a magnet is moved towards or away from a coil.\n**Faraday's first law:** whenever the magnetic flux linked with a circuit changes, an emf is induced in it, and it lasts only as long as the flux keeps changing.\n**Faraday's second law:** the magnitude of the induced emf is equal to the rate of change of the magnetic flux linked with the circuit: \\(e = -\\frac{d\\Phi}{dt}\\), and for a coil of \\(N\\) turns \\(e = -N\\frac{d\\Phi}{dt}\\).\nThe negative sign expresses Lenz's law: the induced current flows in a direction that opposes the change in flux producing it.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9",
+      "questionNumber": "9",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Wave Optics",
+      "subtopic": "Refraction and Reflection of Plane Waves",
+      "difficulty": "EASY",
+      "stem": "What is the meaning of wavefront ? Explain the laws of reflection by explaining Huygens' principle of wavefront.",
+      "hi": {
+        "stem": "तरंगाग्र से क्या तात्पर्य है ? हाइगेन्स के तरंगाग्र सम्बन्धी सिद्धान्त की व्याख्या करके परावर्तन के नियमों की व्याख्या कीजिए।",
+        "solution": "तरंगाग्र किसी माध्यम के उन सभी बिन्दुओं का बिन्दुपथ है जो किसी क्षण समान कला में कम्पन करते हैं। बिन्दु स्रोत से यह गोलीय होता है; स्रोत से बहुत दूर समतल। किरणें तरंगाग्रों के लम्बवत् होती हैं।\n**हाइगेन्स का सिद्धान्त:** (i) तरंगाग्र का प्रत्येक बिन्दु द्वितीयक तरंगिकाओं का स्रोत होता है, जो तरंग की चाल से सभी दिशाओं में फैलती हैं; (ii) समय \\(t\\) बाद नया तरंगाग्र इन द्वितीयक तरंगिकाओं का अग्र आवरण (उभयनिष्ठ स्पर्शी) होता है।\n**परावर्तन के नियम:** माना समतल तरंगाग्र \\(AB\\) परावर्तक तल \\(MN\\) पर \\(i\\) कोण पर आपतित होता है, बिन्दु \\(A\\) पहले तल को छूता है। जितने समय \\(t\\) में \\(B\\) का विक्षोभ तल पर \\(C\\) तक पहुँचता है, \\(BC = vt\\), उतने में \\(A\\) से द्वितीयक तरंगिका उसी माध्यम में \\(AD = vt\\) त्रिज्या तक फैलती है। \\(C\\) से इस तरंगिका पर खींची स्पर्शी \\(CD\\) परावर्तित तरंगाग्र है।\nत्रिभुजों \\(ABC\\) तथा \\(CDA\\) में: \\(AC\\) उभयनिष्ठ, \\(BC = AD = vt\\), तथा \\(B\\) और \\(D\\) पर कोण समकोण हैं। अतः त्रिभुज सर्वांगसम हैं और \\(\\angle BAC = \\angle DCA\\)। पहला आपतन कोण \\(i\\) तथा दूसरा परावर्तन कोण \\(r\\) है, अतः \\(i = r\\)।\nसाथ ही आपतित किरण, परावर्तित किरण तथा अभिलम्ब तीनों चित्र के तल में हैं, यही दूसरा नियम है।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "A wavefront is the locus of all points of a medium that vibrate in the same phase at a given instant. From a point source it is spherical; far from the source it is plane. Rays are normal to the wavefronts.\n**Huygens' principle:** (i) every point on a wavefront acts as a source of secondary wavelets, which spread out in all directions with the speed of the wave; (ii) the new wavefront after a time \\(t\\) is the forward envelope (common tangent) of these secondary wavelets.\n**Laws of reflection:** let a plane wavefront \\(AB\\) meet a reflecting surface \\(MN\\) at angle \\(i\\), with point \\(A\\) touching the surface first. While the disturbance at \\(B\\) travels to \\(C\\) on the surface in time \\(t\\), so \\(BC = vt\\), the secondary wavelet from \\(A\\) spreads in the same medium to radius \\(AD = vt\\). The tangent \\(CD\\) from \\(C\\) to this wavelet is the reflected wavefront.\nIn triangles \\(ABC\\) and \\(CDA\\): \\(AC\\) is common, \\(BC = AD = vt\\), and the angles at \\(B\\) and \\(D\\) are right angles. So the triangles are congruent and \\(\\angle BAC = \\angle DCA\\). The first is the angle of incidence \\(i\\) and the second the angle of reflection \\(r\\), so \\(i = r\\).\nAlso, the incident ray, the reflected ray and the normal all lie in the plane of the figure, which is the second law.\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    },
+    {
+      "ref": "Q9OR",
+      "questionNumber": "9 (OR)",
+      "section": "E",
+      "marks": 5,
+      "format": "subjective",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "subtopic": "Special Purpose p-n Junction Diodes",
+      "difficulty": "EASY",
+      "alternativeTo": "Q9",
+      "stem": "What is LED ? Explain its principle, construction and working.",
+      "hi": {
+        "stem": "LED से क्या तात्पर्य है ? इसका सिद्धान्त, संरचना एवं कार्यविधि समझाइयें।",
+        "solution": "LED (प्रकाश उत्सर्जक डायोड) एक अधिक अपमिश्रित p-n संधि डायोड है जो अग्र अभिनत होने पर प्रकाश उत्सर्जित करता है।\n**सिद्धान्त:** अग्र अभिनति में n-भाग से इलेक्ट्रॉन तथा p-भाग से कोटर संधि पार करके पुनर्संयोजित होते हैं। GaAs, GaAsP जैसे पदार्थों में प्रत्येक पुनर्संयोजन में मुक्त ऊर्जा \\(h\\nu \\approx E_g\\) (ऊर्जा अन्तराल) ऊर्जा के फोटॉन के रूप में निकलती है। अतः ऊर्जा अन्तराल प्रकाश का रंग तय करता है।\n**संरचना:** प्रत्यक्ष ऊर्जा अन्तराल वाले अर्धचालक की n-परत पर एक पतली p-परत बनाई जाती है, जिससे संधि के पास बना प्रकाश पतली ऊपरी परत से बाहर निकल सके। दोनों परतों पर धातु सम्पर्क बनाए जाते हैं, और चिप को पारदर्शी प्लास्टिक गुम्बद में बन्द किया जाता है जो लेंस का कार्य करता है; लम्बा तार ऐनोड (p-भाग) होता है।\n**कार्यविधि:** देहली वोल्टता (लगभग 1.5-2.5 वोल्ट) से अधिक अग्र अभिनति पर धारा बहती है और संधि पर पुनर्संयोजन से प्रकाश निकलता है, जिसकी तीव्रता अग्र धारा के साथ बढ़ती है। पश्च अभिनति में पुनर्संयोजन तथा प्रकाश नहीं होता।\nLED कम वोल्टता पर कार्य करते हैं, कम शक्ति लेते हैं, शीघ्र स्विच होते हैं, दीर्घायु होते हैं तथा अनेक रंगों (लाल, हरा, पीला, नीला) में बनते हैं।\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*"
+      },
+      "solution": "An LED (light emitting diode) is a heavily doped p-n junction diode that emits light when it is forward biased.\n**Principle:** in forward bias, electrons from the n-side and holes from the p-side cross the junction and recombine. In materials such as GaAs and GaAsP the energy released in each recombination comes out as a photon of energy \\(h\\nu \\approx E_g\\), the band gap. The band gap therefore fixes the colour.\n**Construction:** a thin p-layer is grown on an n-type layer of a direct band gap semiconductor, so that light produced near the junction can escape through the thin top layer. Metal contacts are made to both layers, and the chip is sealed in a transparent plastic dome that acts as a lens; the longer lead is the anode (p-side).\n**Working:** when forward biased above its threshold voltage (about 1.5-2.5 V), current flows and recombination at the junction emits light whose intensity grows with the forward current. In reverse bias there is no recombination and no light.\nLEDs work at low voltage, use little power, switch quickly, last long and can be made in many colours (red, green, yellow, blue).\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*"
+    }
+  ]
+}

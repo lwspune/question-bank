@@ -1,0 +1,152 @@
+{
+ "paper": "2023-324-BB",
+ "answers": {
+  "Q1a": "C",
+  "Q1b": "B",
+  "Q1c": "A",
+  "Q1d": "B",
+  "Q1e": "D"
+ },
+ "solutions": {
+  "Q1a": {
+   "en": "A function \\(f : X \\rightarrow Y\\) is onto exactly when every element of \\(Y\\) is an image, that is when the range of \\(f\\) is \\(Y\\).\nThe answer is the choice \\(Y\\).",
+   "hi": "फलन \\(f : X \\rightarrow Y\\) आच्छादक तभी होता है जब \\(Y\\) का प्रत्येक अवयव किसी का प्रतिबिम्ब हो, अर्थात् \\(f\\) का परिसर \\(Y\\) हो।\nउत्तर विकल्प \\(Y\\) है।"
+  },
+  "Q1b": {
+   "en": "\\(\\tan^{-1}(\\sqrt{3}) = \\frac{\\pi}{3}\\). The principal value of \\(\\sec^{-1}(-2)\\) lies in \\([0, \\pi]\\): \\(\\sec^{-1}(-2) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}\\).\n\\(\\frac{\\pi}{3} - \\frac{2\\pi}{3} = -\\frac{\\pi}{3}\\), which is the choice \\(-\\frac{\\pi}{3}\\).",
+   "hi": "\\(\\tan^{-1}(\\sqrt{3}) = \\frac{\\pi}{3}\\)। \\(\\sec^{-1}(-2)\\) का मुख्य मान \\([0, \\pi]\\) में है: \\(\\sec^{-1}(-2) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}\\)।\n\\(\\frac{\\pi}{3} - \\frac{2\\pi}{3} = -\\frac{\\pi}{3}\\), अर्थात् विकल्प \\(-\\frac{\\pi}{3}\\)।"
+  },
+  "Q1c": {
+   "en": "Equal matrices have equal corresponding entries: \\(2x - y = 1\\) and \\(x + 2y = 3\\).\nFrom the first, \\(y = 2x - 1\\); then \\(x + 4x - 2 = 3\\), so \\(x = 1\\), \\(y = 1\\), which is the choice \\(x = 1, y = 1\\).",
+   "hi": "समान आव्यूहों के संगत अवयव समान होते हैं: \\(2x - y = 1\\) तथा \\(x + 2y = 3\\)।\nपहले से \\(y = 2x - 1\\); तब \\(x + 4x - 2 = 3\\), अतः \\(x = 1\\), \\(y = 1\\), अर्थात् विकल्प \\(x = 1, y = 1\\)।"
+  },
+  "Q1d": {
+   "en": "Partial fractions: \\(\\frac{1}{x^2 - a^2} = \\frac{1}{2a}\\left(\\frac{1}{x - a} - \\frac{1}{x + a}\\right)\\).\n\\(\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\log\\left|\\frac{x - a}{x + a}\\right| + C\\), which is the choice \\(\\frac{1}{2a}\\log\\left|\\frac{x - a}{x + a}\\right| + C\\).",
+   "hi": "आंशिक भिन्न: \\(\\frac{1}{x^2 - a^2} = \\frac{1}{2a}\\left(\\frac{1}{x - a} - \\frac{1}{x + a}\\right)\\)।\n\\(\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\log\\left|\\frac{x - a}{x + a}\\right| + C\\), अर्थात् विकल्प \\(\\frac{1}{2a}\\log\\left|\\frac{x - a}{x + a}\\right| + C\\)।"
+  },
+  "Q1e": {
+   "en": "\\(\\frac{dy}{dx} = \\frac{x + 2y}{x - y}\\). Replacing \\(x, y\\) by \\(\\lambda x, \\lambda y\\) leaves the right side unchanged, so the equation is homogeneous; the highest derivative appears to the first power, so it is of power (degree) one.\nThe answer is the choice homogeneous and power one.",
+   "hi": "\\(\\frac{dy}{dx} = \\frac{x + 2y}{x - y}\\)। \\(x, y\\) के स्थान पर \\(\\lambda x, \\lambda y\\) रखने पर दायाँ पक्ष अपरिवर्तित रहता है, अतः समीकरण समघातीय है; उच्चतम अवकलज की घात एक है।\nउत्तर विकल्प \"समघातीय और घात एक\" है।"
+  },
+  "Q2a": {
+   "en": "A one-one \\(f\\) sends 2, 3, 4 to three different elements of \\(\\{2, 3, 4\\}\\).\nThat set has only three elements, so all of them are images: the range is the whole co-domain, and \\(f\\) is onto.",
+   "hi": "एकैकी \\(f\\), 2, 3, 4 को \\(\\{2, 3, 4\\}\\) के तीन भिन्न अवयवों पर भेजता है।\nउस समुच्चय में केवल तीन अवयव हैं, अतः सभी प्रतिबिम्ब हैं: परिसर पूरा सहप्रान्त है, और \\(f\\) आच्छादक है।"
+  },
+  "Q2b": {
+   "en": "\\(A + A' = \\begin{bmatrix} 2\\cos\\alpha & 0 \\\\ 0 & 2\\cos\\alpha \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\), so \\(\\cos\\alpha = \\frac{1}{2}\\).\n\\(\\alpha = \\frac{\\pi}{3}\\) (in general \\(\\alpha = 2n\\pi \\pm \\frac{\\pi}{3}\\)).",
+   "hi": "\\(A + A' = \\begin{bmatrix} 2\\cos\\alpha & 0 \\\\ 0 & 2\\cos\\alpha \\end{bmatrix} = I\\), अतः \\(\\cos\\alpha = \\frac{1}{2}\\)।\n\\(\\alpha = \\frac{\\pi}{3}\\) (व्यापक रूप में \\(\\alpha = 2n\\pi \\pm \\frac{\\pi}{3}\\))।"
+  },
+  "Q2c": {
+   "en": "The first and third rows are identical, \\((3, 2, 3)\\).\nA determinant with two identical rows is zero, so \\(|\\Delta| = 0\\).",
+   "hi": "पहली और तीसरी पंक्तियाँ समान हैं, \\((3, 2, 3)\\)।\nदो समान पंक्तियों वाले सारणिक का मान शून्य होता है, अतः \\(|\\Delta| = 0\\)।"
+  },
+  "Q2d": {
+   "en": "Each unit vector has \\(\\hat{i}\\cdot\\hat{i} = \\hat{j}\\cdot\\hat{j} = \\hat{k}\\cdot\\hat{k} = 1\\).\n\\(\\hat{i}\\cdot\\hat{i} + \\hat{j}\\cdot\\hat{j} + 2\\hat{k}\\cdot\\hat{k} = 1 + 1 + 2 = 4\\).",
+   "hi": "इकाई सदिशों के लिए \\(\\hat{i}\\cdot\\hat{i} = \\hat{j}\\cdot\\hat{j} = \\hat{k}\\cdot\\hat{k} = 1\\)।\n\\(\\hat{i}\\cdot\\hat{i} + \\hat{j}\\cdot\\hat{j} + 2\\hat{k}\\cdot\\hat{k} = 1 + 1 + 2 = 4\\)।"
+  },
+  "Q2e": {
+   "en": "The highest-order derivative is \\(\\frac{d^2y}{dx^2}\\), and it appears squared, with no fractional powers.\nThe degree is 2.",
+   "hi": "उच्चतम कोटि का अवकलज \\(\\frac{d^2y}{dx^2}\\) है, जो वर्ग के रूप में है, और कोई भिन्नात्मक घात नहीं है।\nघात 2 है।"
+  },
+  "Q3a": {
+   "en": "\\(\\tan x = \\frac{\\sin x}{\\cos x}\\) is defined wherever \\(\\cos x \\ne 0\\), that is for \\(x \\ne (2n + 1)\\frac{\\pi}{2}\\); the question's \"for all real \\(x\\)\" means every point of this domain.\n\\(\\sin x\\) and \\(\\cos x\\) are continuous for all real \\(x\\), and the quotient of two continuous functions is continuous wherever the denominator is not zero.\nDirectly: for \\(c\\) in the domain, \\(\\lim_{x \\to c}\\tan x = \\frac{\\lim_{x \\to c}\\sin x}{\\lim_{x \\to c}\\cos x} = \\frac{\\sin c}{\\cos c} = \\tan c\\).\nSo \\(\\tan x\\) is continuous at every point of its domain.",
+   "hi": "\\(\\tan x = \\frac{\\sin x}{\\cos x}\\) वहाँ परिभाषित है जहाँ \\(\\cos x \\ne 0\\), अर्थात् \\(x \\ne (2n + 1)\\frac{\\pi}{2}\\); प्रश्न में \"सभी वास्तविक \\(x\\)\" का अर्थ इस प्रान्त का प्रत्येक बिन्दु है।\n\\(\\sin x\\) तथा \\(\\cos x\\) सभी वास्तविक \\(x\\) के लिए संतत हैं, और दो संतत फलनों का भागफल वहाँ संतत होता है जहाँ हर शून्य न हो।\nप्रत्यक्ष रूप से: प्रान्त के \\(c\\) के लिए \\(\\lim_{x \\to c}\\tan x = \\frac{\\sin c}{\\cos c} = \\tan c\\)।\nअतः \\(\\tan x\\) अपने प्रान्त के प्रत्येक बिन्दु पर संतत है।"
+  },
+  "Q3b": {
+   "en": "Differentiate twice to remove \\(A\\) and \\(B\\).\n\\(\\frac{dy}{dx} = A\\cos x - B\\sin x\\), \\(\\frac{d^2y}{dx^2} = -A\\sin x - B\\cos x = -y\\).\nThe differential equation is \\(\\frac{d^2y}{dx^2} + y = 0\\).",
+   "hi": "\\(A\\) तथा \\(B\\) हटाने के लिए दो बार अवकलन करें।\n\\(\\frac{dy}{dx} = A\\cos x - B\\sin x\\), \\(\\frac{d^2y}{dx^2} = -A\\sin x - B\\cos x = -y\\)।\nअवकल समीकरण \\(\\frac{d^2y}{dx^2} + y = 0\\) है।"
+  },
+  "Q3c": {
+   "en": "A normal parallel to the \\(x\\)-axis means the tangent there is parallel to the \\(y\\)-axis.\nDifferentiating, \\(\\frac{x}{2} + \\frac{2y}{25}\\frac{dy}{dx} = 0\\), so \\(\\frac{dy}{dx} = -\\frac{25x}{4y}\\). The tangent is vertical where \\(y = 0\\).\nWith \\(y = 0\\), \\(\\frac{x^2}{4} = 1\\), so \\(x = \\pm 2\\). The points are \\((2, 0)\\) and \\((-2, 0)\\).",
+   "hi": "अभिलम्ब \\(x\\)-अक्ष के समान्तर है, अतः वहाँ स्पर्श रेखा \\(y\\)-अक्ष के समान्तर है।\nअवकलन से \\(\\frac{x}{2} + \\frac{2y}{25}\\frac{dy}{dx} = 0\\), अतः \\(\\frac{dy}{dx} = -\\frac{25x}{4y}\\)। स्पर्श रेखा वहाँ ऊर्ध्वाधर है जहाँ \\(y = 0\\)।\n\\(y = 0\\) पर \\(\\frac{x^2}{4} = 1\\), अतः \\(x = \\pm 2\\)। बिन्दु \\((2, 0)\\) तथा \\((-2, 0)\\) हैं।"
+  },
+  "Q3d": {
+   "en": "Perimeter \\(P = 2(x + y)\\), so \\(\\frac{dP}{dt} = 2\\left(\\frac{dx}{dt} + \\frac{dy}{dt}\\right)\\).\n\\(\\frac{dx}{dt} = -3\\) cm/min, \\(\\frac{dy}{dt} = 2\\) cm/min, so \\(\\frac{dP}{dt} = 2(-3 + 2) = -2\\) cm/min.\nThe perimeter decreases at 2 cm/min (the rate does not depend on the particular \\(x\\) and \\(y\\)).",
+   "hi": "परिमाप \\(P = 2(x + y)\\), अतः \\(\\frac{dP}{dt} = 2\\left(\\frac{dx}{dt} + \\frac{dy}{dt}\\right)\\)।\n\\(\\frac{dx}{dt} = -3\\) सेमी/मिनट, \\(\\frac{dy}{dt} = 2\\) सेमी/मिनट, अतः \\(\\frac{dP}{dt} = 2(-3 + 2) = -2\\) सेमी/मिनट।\nपरिमाप 2 सेमी/मिनट की दर से घट रहा है (यह दर विशेष \\(x\\), \\(y\\) पर निर्भर नहीं करती)।"
+  },
+  "Q4a": {
+   "en": "Compare the left and right derivatives at \\(x = 2\\); \\(f(2) = 0\\).\nLHD \\(= \\lim_{h \\to 0} \\frac{f(2 - h) - f(2)}{-h} = \\lim_{h \\to 0} \\frac{|-h|}{-h} = -1\\).\nRHD \\(= \\lim_{h \\to 0} \\frac{f(2 + h) - f(2)}{h} = \\lim_{h \\to 0} \\frac{|h|}{h} = 1\\).\nLHD \\(\\ne\\) RHD, so \\(f\\) is not differentiable at \\(x = 2\\).",
+   "hi": "\\(x = 2\\) पर बायें और दायें अवकलज की तुलना करें; \\(f(2) = 0\\)।\nबायाँ अवकलज \\(= \\lim_{h \\to 0} \\frac{|-h|}{-h} = -1\\)।\nदायाँ अवकलज \\(= \\lim_{h \\to 0} \\frac{|h|}{h} = 1\\)।\nदोनों असमान हैं, अतः \\(f\\), \\(x = 2\\) पर अवकलनीय नहीं है।"
+  },
+  "Q4b": {
+   "en": "Put \\(t = \\tan x\\), \\(dt = \\sec^2 x\\,dx\\).\n\\(\\int \\tan^4 x\\sec^2 x\\,dx = \\int t^4\\,dt = \\frac{t^5}{5} + C = \\frac{\\tan^5 x}{5} + C\\).",
+   "hi": "\\(t = \\tan x\\), \\(dt = \\sec^2 x\\,dx\\) रखिए।\n\\(\\int \\tan^4 x\\sec^2 x\\,dx = \\int t^4\\,dt = \\frac{\\tan^5 x}{5} + C\\)।"
+  },
+  "Q4c": {
+   "en": "**Note:** these four points are not collinear but coplanar; the paper's word \"collinear\" (सरेख in Hindi) does not hold, and what can be proved is shown below.\n\\(\\vec{AB} = \\hat{i} + 4\\hat{j} - \\hat{k}\\), \\(\\vec{AC} = 2\\hat{i} + \\hat{j} - 4\\hat{k}\\), \\(\\vec{AD} = -7\\hat{j} - 2\\hat{k}\\).\n\\(\\vec{AB}\\) and \\(\\vec{AC}\\) are not multiples of each other (\\(\\frac{1}{2} \\ne \\frac{4}{1}\\)), so \\(A\\), \\(B\\), \\(C\\) are not on one line.\n\\([\\vec{AB}\\ \\vec{AC}\\ \\vec{AD}] = \\begin{vmatrix} 1 & 4 & -1 \\\\ 2 & 1 & -4 \\\\ 0 & -7 & -2 \\end{vmatrix} = 1(-2 - 28) - 4(-4 - 0) - 1(-14 - 0) = -30 + 16 + 14 = 0\\).\nThe scalar triple product is zero, so the four points \\(A\\), \\(B\\), \\(C\\), \\(D\\) lie in one plane (they are coplanar).",
+   "hi": "**टिप्पणी:** ये चारों बिन्दु सरेख नहीं, समतलीय हैं; प्रश्नपत्र का शब्द \"सरेख\" सत्य नहीं है, और जो सिद्ध हो सकता है वह नीचे दिया है।\n\\(\\vec{AB} = \\hat{i} + 4\\hat{j} - \\hat{k}\\), \\(\\vec{AC} = 2\\hat{i} + \\hat{j} - 4\\hat{k}\\), \\(\\vec{AD} = -7\\hat{j} - 2\\hat{k}\\)।\n\\(\\vec{AB}\\) तथा \\(\\vec{AC}\\) एक-दूसरे के गुणज नहीं हैं, अतः \\(A\\), \\(B\\), \\(C\\) एक रेखा पर नहीं हैं।\n\\([\\vec{AB}\\ \\vec{AC}\\ \\vec{AD}] = \\begin{vmatrix} 1 & 4 & -1 \\\\ 2 & 1 & -4 \\\\ 0 & -7 & -2 \\end{vmatrix} = -30 + 16 + 14 = 0\\)।\nअदिश त्रिक गुणनफल शून्य है, अतः चारों बिन्दु \\(A\\), \\(B\\), \\(C\\), \\(D\\) एक ही समतल में हैं (समतलीय हैं)।"
+  },
+  "Q4d": {
+   "en": "Draw \\(x + 2y = 10\\) (through \\((10, 0)\\), \\((0, 5)\\)) and \\(3x + 4y = 24\\) (through \\((8, 0)\\), \\((0, 6)\\)). The feasible region is above the first line and below the second, in the first quadrant.\nThe lines meet where \\(x = 10 - 2y\\) and \\(30 - 6y + 4y = 24\\): \\(y = 3\\), \\(x = 4\\). The corner points are \\((0, 5)\\), \\((0, 6)\\) and \\((4, 3)\\).\n\\(z = 200x + 500y\\): at \\((0, 5)\\), 2500; at \\((0, 6)\\), 3000; at \\((4, 3)\\), \\(800 + 1500 = 2300\\).\nMinimum \\(z = 2300\\) at \\(x = 4\\), \\(y = 3\\).",
+   "hi": "रेखाएँ \\(x + 2y = 10\\) (\\((10, 0)\\), \\((0, 5)\\) से) तथा \\(3x + 4y = 24\\) (\\((8, 0)\\), \\((0, 6)\\) से) खींचिए। सुसंगत क्षेत्र प्रथम चतुर्थांश में पहली रेखा के ऊपर और दूसरी के नीचे है।\nरेखाएँ \\((4, 3)\\) पर मिलती हैं। कोणीय बिन्दु \\((0, 5)\\), \\((0, 6)\\) तथा \\((4, 3)\\) हैं।\n\\(z = 200x + 500y\\): \\((0, 5)\\) पर 2500; \\((0, 6)\\) पर 3000; \\((4, 3)\\) पर 2300।\nन्यूनतम \\(z = 2300\\), \\(x = 4\\), \\(y = 3\\) पर।"
+  },
+  "Q5a": {
+   "en": "Write each line as \\(\\vec{a} + \\lambda\\vec{b}\\).\nFirst: \\(\\vec{r} = (\\hat{i} - 2\\hat{j} + 3\\hat{k}) + t(-\\hat{i} + \\hat{j} - 2\\hat{k})\\). Second: \\(\\vec{r} = (\\hat{i} - \\hat{j} - \\hat{k}) + s(\\hat{i} + 2\\hat{j} - 2\\hat{k})\\).\n\\(\\vec{b_1} \\times \\vec{b_2} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -1 & 1 & -2 \\\\ 1 & 2 & -2 \\end{vmatrix} = 2\\hat{i} - 4\\hat{j} - 3\\hat{k}\\), with magnitude \\(\\sqrt{29}\\).\n\\(\\vec{a_2} - \\vec{a_1} = \\hat{j} - 4\\hat{k}\\), and \\((\\vec{b_1} \\times \\vec{b_2})\\cdot(\\vec{a_2} - \\vec{a_1}) = 0 - 4 + 12 = 8\\).\nShortest distance \\(= \\frac{8}{\\sqrt{29}}\\) units.",
+   "hi": "प्रत्येक रेखा को \\(\\vec{a} + \\lambda\\vec{b}\\) के रूप में लिखें।\nपहली: \\(\\vec{r} = (\\hat{i} - 2\\hat{j} + 3\\hat{k}) + t(-\\hat{i} + \\hat{j} - 2\\hat{k})\\)। दूसरी: \\(\\vec{r} = (\\hat{i} - \\hat{j} - \\hat{k}) + s(\\hat{i} + 2\\hat{j} - 2\\hat{k})\\)।\n\\(\\vec{b_1} \\times \\vec{b_2} = 2\\hat{i} - 4\\hat{j} - 3\\hat{k}\\), जिसका परिमाण \\(\\sqrt{29}\\) है।\n\\(\\vec{a_2} - \\vec{a_1} = \\hat{j} - 4\\hat{k}\\), तथा अदिश गुणनफल \\(0 - 4 + 12 = 8\\)।\nन्यूनतम दूरी \\(= \\frac{8}{\\sqrt{29}}\\) इकाई।"
+  },
+  "Q5b": {
+   "en": "Let \\(F\\): the student is a girl, and \\(E\\): the student is in Class XII.\n\\(P(F) = \\frac{230}{500}\\) and \\(P(E \\mid F) = 0.1\\).\n\\(P(E \\cap F) = P(F)P(E \\mid F) = \\frac{230}{500} \\times 0.1 = 0.046\\). (Equivalently, 23 of the 500 students are Class XII girls.)",
+   "hi": "माना \\(F\\): विद्यार्थी लड़की है, तथा \\(E\\): विद्यार्थी कक्षा XII में है।\n\\(P(F) = \\frac{230}{500}\\) तथा \\(P(E \\mid F) = 0.1\\)।\n\\(P(E \\cap F) = \\frac{230}{500} \\times 0.1 = 0.046\\)। (अर्थात् 500 में से 23 विद्यार्थी कक्षा XII की लड़कियाँ हैं।)"
+  },
+  "Q5c": {
+   "en": "\\(dy = \\left(2x + \\frac{1}{x}\\right)dx\\), so \\(y = x^2 + \\log|x| + C\\).\nAt \\((1, 1)\\): \\(1 = 1 + 0 + C\\), so \\(C = 0\\).\nThe curve is \\(y = x^2 + \\log|x|\\).",
+   "hi": "\\(dy = \\left(2x + \\frac{1}{x}\\right)dx\\), अतः \\(y = x^2 + \\log|x| + C\\)।\n\\((1, 1)\\) पर \\(1 = 1 + 0 + C\\), अतः \\(C = 0\\)।\nअभीष्ट वक्र \\(y = x^2 + \\log|x|\\) है।"
+  },
+  "Q5d": {
+   "en": "If \\(\\vec{a} = \\vec{0}\\) or \\(\\vec{b} = \\vec{0}\\), both sides are 0 and the result holds.\nOtherwise, with \\(\\theta\\) the angle between them, \\(\\vec{a}\\cdot\\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta\\), so \\(|\\vec{a}\\cdot\\vec{b}| = |\\vec{a}||\\vec{b}||\\cos\\theta|\\).\nSince \\(|\\cos\\theta| \\le 1\\), \\(|\\vec{a}\\cdot\\vec{b}| \\le |\\vec{a}||\\vec{b}|\\). Hence proved (equality holds when the vectors are parallel).",
+   "hi": "यदि \\(\\vec{a} = \\vec{0}\\) या \\(\\vec{b} = \\vec{0}\\), तो दोनों पक्ष 0 हैं और परिणाम सत्य है।\nअन्यथा, \\(\\theta\\) उनके बीच का कोण हो तो \\(\\vec{a}\\cdot\\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta\\), अतः \\(|\\vec{a}\\cdot\\vec{b}| = |\\vec{a}||\\vec{b}||\\cos\\theta|\\)।\nचूँकि \\(|\\cos\\theta| \\le 1\\), \\(|\\vec{a}\\cdot\\vec{b}| \\le |\\vec{a}||\\vec{b}|\\)। इति सिद्धम् (सदिश समान्तर होने पर समता होती है)।"
+  },
+  "Q5e": {
+   "en": "\\(\\sqrt{\\cot x} + \\sqrt{\\tan x} = \\frac{\\cos x + \\sin x}{\\sqrt{\\sin x\\cos x}}\\).\nPut \\(t = \\sin x - \\cos x\\): \\(dt = (\\cos x + \\sin x)\\,dx\\) and \\(t^2 = 1 - 2\\sin x\\cos x\\), so \\(\\sin x\\cos x = \\frac{1 - t^2}{2}\\).\n\\(I = \\int \\frac{\\sqrt{2}\\,dt}{\\sqrt{1 - t^2}} = \\sqrt{2}\\sin^{-1} t + C = \\sqrt{2}\\sin^{-1}(\\sin x - \\cos x) + C\\).",
+   "hi": "\\(\\sqrt{\\cot x} + \\sqrt{\\tan x} = \\frac{\\cos x + \\sin x}{\\sqrt{\\sin x\\cos x}}\\)।\n\\(t = \\sin x - \\cos x\\) रखिए: \\(dt = (\\cos x + \\sin x)\\,dx\\) तथा \\(t^2 = 1 - 2\\sin x\\cos x\\), अतः \\(\\sin x\\cos x = \\frac{1 - t^2}{2}\\)।\n\\(I = \\int \\frac{\\sqrt{2}\\,dt}{\\sqrt{1 - t^2}} = \\sqrt{2}\\sin^{-1}(\\sin x - \\cos x) + C\\)।"
+  },
+  "Q6a": {
+   "en": "Check the three properties.\nReflexive: every book has the same number of pages as itself, so \\((x, x) \\in R\\).\nSymmetric: if \\(x\\) and \\(y\\) have equal pages, so do \\(y\\) and \\(x\\); \\((x, y) \\in R \\Rightarrow (y, x) \\in R\\).\nTransitive: if \\(x, y\\) have equal pages and \\(y, z\\) have equal pages, then \\(x, z\\) have equal pages; \\((x, z) \\in R\\).\nSo \\(R\\) is an equivalence relation.",
+   "hi": "तीनों गुणों की जाँच करें।\nस्वतुल्य: प्रत्येक पुस्तक में पृष्ठों की संख्या स्वयं के बराबर है, अतः \\((x, x) \\in R\\)।\nसममित: यदि \\(x\\) और \\(y\\) में पृष्ठ बराबर हैं, तो \\(y\\) और \\(x\\) में भी; \\((x, y) \\in R \\Rightarrow (y, x) \\in R\\)।\nसंक्रामक: यदि \\(x, y\\) में पृष्ठ बराबर हैं और \\(y, z\\) में भी, तो \\(x, z\\) में भी बराबर हैं; \\((x, z) \\in R\\)।\nअतः \\(R\\) तुल्यता सम्बन्ध है।"
+  },
+  "Q6b": {
+   "en": "Take logarithms: \\(\\log y = x^x\\log x\\). First, for \\(u = x^x\\), \\(\\log u = x\\log x\\) gives \\(\\frac{du}{dx} = x^x(1 + \\log x)\\).\nDifferentiating \\(\\log y = x^x\\log x\\): \\(\\frac{1}{y}\\frac{dy}{dx} = x^x(1 + \\log x)\\log x + x^x\\cdot\\frac{1}{x}\\).\n\\(\\frac{dy}{dx} = x^{x^x}\\cdot x^x\\left[(1 + \\log x)\\log x + \\frac{1}{x}\\right]\\).",
+   "hi": "लघुगणक लें: \\(\\log y = x^x\\log x\\)। पहले \\(u = x^x\\) के लिए \\(\\log u = x\\log x\\) से \\(\\frac{du}{dx} = x^x(1 + \\log x)\\)।\n\\(\\log y = x^x\\log x\\) का अवकलन: \\(\\frac{1}{y}\\frac{dy}{dx} = x^x(1 + \\log x)\\log x + x^x\\cdot\\frac{1}{x}\\)।\n\\(\\frac{dy}{dx} = x^{x^x}\\cdot x^x\\left[(1 + \\log x)\\log x + \\frac{1}{x}\\right]\\)।"
+  },
+  "Q6c": {
+   "en": "\\(CD = AB\\), so \\(D = C^{-1}AB\\).\n\\(AB = \\begin{bmatrix} 10 - 7 & 4 - 4 \\\\ 15 + 28 & 6 + 16 \\end{bmatrix} = \\begin{bmatrix} 3 & 0 \\\\ 43 & 22 \\end{bmatrix}\\).\n\\(|C| = 16 - 15 = 1\\), so \\(C^{-1} = \\begin{bmatrix} 8 & -5 \\\\ -3 & 2 \\end{bmatrix}\\).\n\\(D = \\begin{bmatrix} 8 & -5 \\\\ -3 & 2 \\end{bmatrix}\\begin{bmatrix} 3 & 0 \\\\ 43 & 22 \\end{bmatrix} = \\begin{bmatrix} 24 - 215 & -110 \\\\ -9 + 86 & 44 \\end{bmatrix} = \\begin{bmatrix} -191 & -110 \\\\ 77 & 44 \\end{bmatrix}\\).",
+   "hi": "\\(CD = AB\\), अतः \\(D = C^{-1}AB\\)।\n\\(AB = \\begin{bmatrix} 3 & 0 \\\\ 43 & 22 \\end{bmatrix}\\)।\n\\(|C| = 16 - 15 = 1\\), अतः \\(C^{-1} = \\begin{bmatrix} 8 & -5 \\\\ -3 & 2 \\end{bmatrix}\\)।\n\\(D = \\begin{bmatrix} 8 & -5 \\\\ -3 & 2 \\end{bmatrix}\\begin{bmatrix} 3 & 0 \\\\ 43 & 22 \\end{bmatrix} = \\begin{bmatrix} -191 & -110 \\\\ 77 & 44 \\end{bmatrix}\\)।"
+  },
+  "Q6d": {
+   "en": "\\(|A| = 1(16 - 9) - 3(4 - 3) + 3(3 - 4) = 7 - 3 - 3 = 1\\).\nCofactors: \\(A_{11} = 7\\), \\(A_{12} = -1\\), \\(A_{13} = -1\\); \\(A_{21} = -3\\), \\(A_{22} = 1\\), \\(A_{23} = 0\\); \\(A_{31} = -3\\), \\(A_{32} = 0\\), \\(A_{33} = 1\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} 7 & -3 & -3 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}\\).\n\\(A\\cdot\\operatorname{adj} A = \\begin{bmatrix} 7 - 3 - 3 & -3 + 3 & -3 + 3 \\\\ 7 - 4 - 3 & -3 + 4 & -3 + 3 \\\\ 7 - 3 - 4 & -3 + 3 & -3 + 4 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = |A|\\,I\\). Hence proved.",
+   "hi": "\\(|A| = 1(16 - 9) - 3(4 - 3) + 3(3 - 4) = 1\\)।\nसहखण्ड: \\(A_{11} = 7\\), \\(A_{12} = -1\\), \\(A_{13} = -1\\); \\(A_{21} = -3\\), \\(A_{22} = 1\\), \\(A_{23} = 0\\); \\(A_{31} = -3\\), \\(A_{32} = 0\\), \\(A_{33} = 1\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} 7 & -3 & -3 \\\\ -1 & 1 & 0 \\\\ -1 & 0 & 1 \\end{bmatrix}\\)।\n\\(A\\cdot\\operatorname{adj} A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = |A|\\,I\\)। इति सिद्धम्।"
+  },
+  "Q6e": {
+   "en": "Differentiate both with respect to \\(t\\).\n\\(\\frac{dy}{dt} = a^{t + \\frac{1}{t}}\\log a\\left(1 - \\frac{1}{t^2}\\right)\\), \\(\\frac{dx}{dt} = a\\left(t + \\frac{1}{t}\\right)^{a - 1}\\left(1 - \\frac{1}{t^2}\\right)\\).\n\\(\\frac{dy}{dx} = \\frac{a^{t + \\frac{1}{t}}\\log a}{a\\left(t + \\frac{1}{t}\\right)^{a - 1}}\\) (for \\(t \\ne \\pm 1\\)).",
+   "hi": "दोनों का \\(t\\) के सापेक्ष अवकलन करें।\n\\(\\frac{dy}{dt} = a^{t + \\frac{1}{t}}\\log a\\left(1 - \\frac{1}{t^2}\\right)\\), \\(\\frac{dx}{dt} = a\\left(t + \\frac{1}{t}\\right)^{a - 1}\\left(1 - \\frac{1}{t^2}\\right)\\)।\n\\(\\frac{dy}{dx} = \\frac{a^{t + \\frac{1}{t}}\\log a}{a\\left(t + \\frac{1}{t}\\right)^{a - 1}}\\) (\\(t \\ne \\pm 1\\) के लिए)।"
+  },
+  "Q7a": {
+   "en": "Write \\(AX = B\\) with \\(A = \\begin{bmatrix} 3 & 2 & 3 \\\\ -2 & 1 & 1 \\\\ -1 & 3 & -2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 5 \\\\ -4 \\\\ 3 \\end{bmatrix}\\).\n\\(|A| = 3(-2 - 3) - 2(4 + 1) + 3(-6 + 1) = -15 - 10 - 15 = -40 \\ne 0\\).\nCofactors: \\(A_{11} = -5\\), \\(A_{12} = -5\\), \\(A_{13} = -5\\); \\(A_{21} = 13\\), \\(A_{22} = -3\\), \\(A_{23} = -11\\); \\(A_{31} = -1\\), \\(A_{32} = -9\\), \\(A_{33} = 7\\).\n\\(\\operatorname{adj} A = \\begin{bmatrix} -5 & 13 & -1 \\\\ -5 & -3 & -9 \\\\ -5 & -11 & 7 \\end{bmatrix}\\), \\(X = -\\frac{1}{40}\\begin{bmatrix} -25 - 52 - 3 \\\\ -25 + 12 - 27 \\\\ -25 + 44 + 21 \\end{bmatrix} = -\\frac{1}{40}\\begin{bmatrix} -80 \\\\ -40 \\\\ 40 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}\\).\nSo \\(x = 2\\), \\(y = 1\\), \\(z = -1\\). (Check: \\(6 + 2 - 3 = 5\\).)",
+   "hi": "\\(AX = B\\) लिखें, जहाँ \\(A = \\begin{bmatrix} 3 & 2 & 3 \\\\ -2 & 1 & 1 \\\\ -1 & 3 & -2 \\end{bmatrix}\\), \\(B = \\begin{bmatrix} 5 \\\\ -4 \\\\ 3 \\end{bmatrix}\\)।\n\\(|A| = -15 - 10 - 15 = -40 \\ne 0\\)।\nसहखण्ड: \\(A_{11} = -5\\), \\(A_{12} = -5\\), \\(A_{13} = -5\\); \\(A_{21} = 13\\), \\(A_{22} = -3\\), \\(A_{23} = -11\\); \\(A_{31} = -1\\), \\(A_{32} = -9\\), \\(A_{33} = 7\\)।\n\\(\\operatorname{adj} A = \\begin{bmatrix} -5 & 13 & -1 \\\\ -5 & -3 & -9 \\\\ -5 & -11 & 7 \\end{bmatrix}\\), \\(X = -\\frac{1}{40}\\begin{bmatrix} -80 \\\\ -40 \\\\ 40 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}\\)।\nअतः \\(x = 2\\), \\(y = 1\\), \\(z = -1\\)।"
+  },
+  "Q7b": {
+   "en": "A plane through the line of intersection is \\(\\vec{r}\\cdot(\\hat{i} + \\hat{j} + \\hat{k}) - 6 + \\lambda\\left[\\vec{r}\\cdot(2\\hat{i} + 3\\hat{j} + 4\\hat{k}) + 5\\right] = 0\\).\nThrough \\((1, 1, 1)\\): \\(-3 + 14\\lambda = 0\\), so \\(\\lambda = \\frac{3}{14}\\).\n\\(\\vec{r}\\cdot\\left[\\frac{20}{14}\\hat{i} + \\frac{23}{14}\\hat{j} + \\frac{26}{14}\\hat{k}\\right] = \\frac{69}{14}\\), that is \\(\\vec{r}\\cdot(20\\hat{i} + 23\\hat{j} + 26\\hat{k}) = 69\\) (Cartesian: \\(20x + 23y + 26z = 69\\)).",
+   "hi": "प्रतिच्छेदन रेखा से होकर जाने वाला समतल \\(\\vec{r}\\cdot(\\hat{i} + \\hat{j} + \\hat{k}) - 6 + \\lambda\\left[\\vec{r}\\cdot(2\\hat{i} + 3\\hat{j} + 4\\hat{k}) + 5\\right] = 0\\) है।\n\\((1, 1, 1)\\) से होकर: \\(-3 + 14\\lambda = 0\\), अतः \\(\\lambda = \\frac{3}{14}\\)।\n\\(\\vec{r}\\cdot(20\\hat{i} + 23\\hat{j} + 26\\hat{k}) = 69\\) (कार्तीय रूप: \\(20x + 23y + 26z = 69\\))।"
+  },
+  "Q8a": {
+   "en": "A point of the path is \\((x, x^2 + 7)\\). Its squared distance from \\((3, 7)\\) is \\(D = (x - 3)^2 + x^4\\); minimising \\(D\\) minimises the distance.\n\\(\\frac{dD}{dx} = 2(x - 3) + 4x^3 = 0\\), that is \\(2x^3 + x - 3 = 0\\), or \\((x - 1)(2x^2 + 2x + 3) = 0\\). The quadratic has no real root, so \\(x = 1\\).\n\\(\\frac{d^2D}{dx^2} = 2 + 12x^2 > 0\\), so this is a minimum. The helicopter is then at \\((1, 8)\\).\nNearest distance \\(= \\sqrt{(1 - 3)^2 + (8 - 7)^2} = \\sqrt{5}\\) units.",
+   "hi": "पथ का बिन्दु \\((x, x^2 + 7)\\) है। \\((3, 7)\\) से इसकी दूरी का वर्ग \\(D = (x - 3)^2 + x^4\\) है; \\(D\\) न्यूनतम होने पर दूरी न्यूनतम होगी।\n\\(\\frac{dD}{dx} = 2(x - 3) + 4x^3 = 0\\), अर्थात् \\((x - 1)(2x^2 + 2x + 3) = 0\\)। द्विघात का कोई वास्तविक मूल नहीं है, अतः \\(x = 1\\)।\n\\(\\frac{d^2D}{dx^2} = 2 + 12x^2 > 0\\), अतः यह न्यूनतम है। तब हेलिकॉप्टर \\((1, 8)\\) पर है।\nन्यूनतम दूरी \\(= \\sqrt{4 + 1} = \\sqrt{5}\\) इकाई।"
+  },
+  "Q8b": {
+   "en": "This is linear with \\(P = \\cot x\\), so the integrating factor is \\(e^{\\int \\cot x\\,dx} = \\sin x\\).\n\\(y\\sin x = \\int 4x\\operatorname{cosec} x\\sin x\\,dx = \\int 4x\\,dx = 2x^2 + C\\).\n\\(y = 0\\) at \\(x = \\frac{\\pi}{2}\\): \\(0 = \\frac{\\pi^2}{2} + C\\), so \\(C = -\\frac{\\pi^2}{2}\\).\nParticular solution: \\(y\\sin x = 2x^2 - \\frac{\\pi^2}{2}\\), that is \\(y = \\left(2x^2 - \\frac{\\pi^2}{2}\\right)\\operatorname{cosec} x\\).",
+   "hi": "यह रैखिक समीकरण है, \\(P = \\cot x\\), अतः समाकलन गुणक \\(e^{\\int \\cot x\\,dx} = \\sin x\\)।\n\\(y\\sin x = \\int 4x\\,dx = 2x^2 + C\\)।\n\\(x = \\frac{\\pi}{2}\\) पर \\(y = 0\\): \\(0 = \\frac{\\pi^2}{2} + C\\), अतः \\(C = -\\frac{\\pi^2}{2}\\)।\nविशिष्ट हल: \\(y\\sin x = 2x^2 - \\frac{\\pi^2}{2}\\), अर्थात् \\(y = \\left(2x^2 - \\frac{\\pi^2}{2}\\right)\\operatorname{cosec} x\\)।"
+  },
+  "Q9a": {
+   "en": "Each container is chosen with probability \\(\\frac{1}{3}\\). Let \\(E\\): the ball is black.\n\\(P(E \\mid I) = \\frac{3}{12} = \\frac{1}{4}\\), \\(P(E \\mid II) = \\frac{2}{6} = \\frac{1}{3}\\), \\(P(E \\mid III) = \\frac{1}{6}\\).\nBy Bayes' theorem, \\(P(III \\mid E) = \\frac{\\frac{1}{3}\\cdot\\frac{1}{6}}{\\frac{1}{3}\\left(\\frac{1}{4} + \\frac{1}{3} + \\frac{1}{6}\\right)} = \\frac{\\frac{1}{6}}{\\frac{3}{4}} = \\frac{2}{9}\\).",
+   "hi": "प्रत्येक पात्र के चुने जाने की प्रायिकता \\(\\frac{1}{3}\\) है। माना \\(E\\): गेंद काली है।\n\\(P(E \\mid I) = \\frac{1}{4}\\), \\(P(E \\mid II) = \\frac{1}{3}\\), \\(P(E \\mid III) = \\frac{1}{6}\\)।\nबेज़-प्रमेय से \\(P(III \\mid E) = \\frac{\\frac{1}{3}\\cdot\\frac{1}{6}}{\\frac{1}{3}\\left(\\frac{1}{4} + \\frac{1}{3} + \\frac{1}{6}\\right)} = \\frac{\\frac{1}{6}}{\\frac{3}{4}} = \\frac{2}{9}\\)।"
+  },
+  "Q9b": {
+   "en": "The first constraint is \\(y \\ge x + 1\\) and the second is \\(y \\le x\\).\nNo point can satisfy both, since \\(x + 1 > x\\): the region above \\(y = x + 1\\) and the region below \\(y = x\\) do not meet.\nThere is no feasible region, so \\(z = x + y\\) has no maximum value under these constraints.",
+   "hi": "पहला व्यवरोध \\(y \\ge x + 1\\) और दूसरा \\(y \\le x\\) है।\nकोई भी बिन्दु दोनों को संतुष्ट नहीं कर सकता, क्योंकि \\(x + 1 > x\\): \\(y = x + 1\\) के ऊपर और \\(y = x\\) के नीचे के क्षेत्र मिलते नहीं।\nकोई सुसंगत क्षेत्र नहीं है, अतः इन व्यवरोधों के अन्तर्गत \\(z = x + y\\) का कोई अधिकतम मान नहीं है।"
+  }
+ },
+ "doubts": {
+  "Q4c": "Both prints say collinear; the points are coplanar (triple product 0), not collinear.",
+  "Q3a": "tan x is not defined for all real x; continuity shown on its domain."
+ }
+}

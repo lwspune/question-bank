@@ -550,6 +550,7 @@ const EXAMS: Record<string, ExamPlan> = {
       { bankSubject: "Physics", code: "physics", paper: UP_12_CHAPTER_MCQ_PAPER, sectionKey: "physics", weights: NONE, chapterOrder: NCERT_12_PHYSICS },
       { bankSubject: "Chemistry", code: "chemistry", paper: UP_12_CHAPTER_MCQ_PAPER, sectionKey: "chemistry", weights: NONE, chapterOrder: NCERT_12_CHEMISTRY },
       { bankSubject: "Mathematics", code: "maths", paper: UP_12_CHAPTER_MCQ_PAPER, sectionKey: "mathematics", weights: NONE, chapterOrder: NCERT_12_MATHS },
+      { bankSubject: "Biology", code: "biology", paper: UP_12_CHAPTER_MCQ_PAPER, sectionKey: "biology", weights: NONE },
     ],
   },
   "mh-hsc-12": {
