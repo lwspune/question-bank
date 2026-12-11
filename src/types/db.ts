@@ -150,6 +150,13 @@ export type Database = {
             foreignKeyName: "answer_grades_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "answer_grades_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -393,6 +400,13 @@ export type Database = {
             columns: ["attempt_id"]
             isOneToOne: false
             referencedRelation: "mock_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attempt_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -659,6 +673,13 @@ export type Database = {
             foreignKeyName: "board_paper_items_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "board_paper_items_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -775,6 +796,13 @@ export type Database = {
             columns: ["book_id"]
             isOneToOne: false
             referencedRelation: "books"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "book_questions_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -1495,6 +1523,319 @@ export type Database = {
         }
         Relationships: []
       }
+      data_api_keys: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          partner_id: string
+          revoked_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          partner_id: string
+          revoked_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          partner_id?: string
+          revoked_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_api_keys_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "data_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      data_api_requests: {
+        Row: {
+          at: string
+          endpoint: string
+          exam_id: string | null
+          id: number
+          key_id: string | null
+          outcome: string
+          partner_id: string
+          rows: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          endpoint: string
+          exam_id?: string | null
+          id?: never
+          key_id?: string | null
+          outcome: string
+          partner_id: string
+          rows?: number | null
+        }
+        Update: {
+          at?: string
+          endpoint?: string
+          exam_id?: string | null
+          id?: never
+          key_id?: string | null
+          outcome?: string
+          partner_id?: string
+          rows?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_api_requests_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "data_api_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "data_api_requests_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "data_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      data_changes: {
+        Row: {
+          action: string
+          changed_at: string
+          exam_id: string
+          id: number
+          question_id: string
+          reasons: string[]
+          xid: unknown
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          changed_at?: string
+          exam_id: string
+          id?: never
+          question_id: string
+          reasons: string[]
+          xid?: unknown
+        }
+        Update: {
+          action?: string
+          changed_at?: string
+          exam_id?: string
+          id?: never
+          question_id?: string
+          reasons?: string[]
+          xid?: unknown
+        }
+        Relationships: []
+      }
+      data_feed_floor: {
+        Row: {
+          change_id: number
+          singleton: boolean
+          xid: unknown
+        }
+        ComputedFields: never
+        Insert: {
+          change_id: number
+          singleton?: boolean
+          xid: unknown
+        }
+        Update: {
+          change_id?: number
+          singleton?: boolean
+          xid?: unknown
+        }
+        Relationships: []
+      }
+      data_never_shared: {
+        Row: {
+          created_at: string
+          exam_id: string
+          id: string
+          reason: string
+          subject_id: string | null
+          year_from: number | null
+          year_to: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          exam_id: string
+          id?: string
+          reason: string
+          subject_id?: string | null
+          year_from?: number | null
+          year_to?: number | null
+        }
+        Update: {
+          created_at?: string
+          exam_id?: string
+          id?: string
+          reason?: string
+          subject_id?: string | null
+          year_from?: number | null
+          year_to?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_never_shared_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "data_never_shared_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      data_partner_grants: {
+        Row: {
+          created_at: string
+          ends_on: string
+          exam_id: string
+          id: string
+          partner_id: string
+          starts_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_on: string
+          exam_id: string
+          id?: string
+          partner_id: string
+          starts_on?: string
+        }
+        Update: {
+          created_at?: string
+          ends_on?: string
+          exam_id?: string
+          id?: string
+          partner_id?: string
+          starts_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_partner_grants_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "data_partner_grants_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "data_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      data_partner_members: {
+        Row: {
+          created_at: string
+          partner_id: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          partner_id: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          partner_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_partner_members_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "data_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      data_partners: {
+        Row: {
+          contact_email: string
+          created_at: string
+          id: string
+          licence_ends_on: string | null
+          name: string
+          notes: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact_email: string
+          created_at?: string
+          id?: string
+          licence_ends_on?: string | null
+          name: string
+          notes?: string | null
+          status?: string
+        }
+        Update: {
+          contact_email?: string
+          created_at?: string
+          id?: string
+          licence_ends_on?: string | null
+          name?: string
+          notes?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      data_question_versions: {
+        Row: {
+          question_id: string
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          question_id: string
+          updated_at: string
+          version: number
+        }
+        Update: {
+          question_id?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
       db_health_snapshots: {
         Row: {
           blocks_total: number | null
@@ -1826,6 +2167,13 @@ export type Database = {
             foreignKeyName: "embeddings_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "embeddings_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -2030,6 +2378,13 @@ export type Database = {
             foreignKeyName: "exam_room_messages_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_room_messages_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -2186,7 +2541,21 @@ export type Database = {
             foreignKeyName: "exam_twins_source_question_id_fkey"
             columns: ["source_question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_twins_source_question_id_fkey"
+            columns: ["source_question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_twins_target_question_id_fkey"
+            columns: ["target_question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -2398,6 +2767,13 @@ export type Database = {
             foreignKeyName: "fix_points_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fix_points_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -2480,6 +2856,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "homework_plan_groups"
             referencedColumns: ["plan_id", "n"]
+          },
+          {
+            foreignKeyName: "homework_plan_group_questions_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "homework_plan_group_questions_question_id_fkey"
@@ -2568,6 +2951,13 @@ export type Database = {
             columns: ["plan_id"]
             isOneToOne: false
             referencedRelation: "homework_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_plan_items_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -3766,6 +4156,13 @@ export type Database = {
             foreignKeyName: "options_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "options_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -3894,6 +4291,13 @@ export type Database = {
             columns: ["paper_id"]
             isOneToOne: false
             referencedRelation: "papers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_questions_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -4347,6 +4751,13 @@ export type Database = {
             foreignKeyName: "question_audience_exclusions_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_audience_exclusions_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -4389,6 +4800,13 @@ export type Database = {
             foreignKeyName: "question_board_answers_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: true
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_board_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -4412,6 +4830,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "question_bookmarks_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "question_bookmarks_question_id_fkey"
             columns: ["question_id"]
@@ -4448,6 +4873,13 @@ export type Database = {
           tagged_by_llm?: boolean
         }
         Relationships: [
+          {
+            foreignKeyName: "question_concept_tags_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "question_concept_tags_question_id_fkey"
             columns: ["question_id"]
@@ -4537,6 +4969,13 @@ export type Database = {
             foreignKeyName: "question_item_stats_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_item_stats_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -4566,6 +5005,13 @@ export type Database = {
           tagged_by_llm?: boolean
         }
         Relationships: [
+          {
+            foreignKeyName: "question_principle_tags_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "question_principle_tags_question_id_fkey"
             columns: ["question_id"]
@@ -4656,6 +5102,13 @@ export type Database = {
             foreignKeyName: "question_reports_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_reports_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -4704,6 +5157,13 @@ export type Database = {
             foreignKeyName: "question_reviews_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_reviews_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
           },
@@ -4739,6 +5199,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "question_translations_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "question_translations_question_id_fkey"
             columns: ["question_id"]
@@ -5138,6 +5605,7 @@ export type Database = {
           chapter: string
           created_at: string
           created_by: string | null
+          daily_rotation: boolean
           exam: string
           id: string
           marking: NonNullable<Json>
@@ -5157,6 +5625,7 @@ export type Database = {
           chapter: string
           created_at?: string
           created_by?: string | null
+          daily_rotation?: boolean
           exam: string
           id: string
           marking?: NonNullable<Json>
@@ -5175,6 +5644,7 @@ export type Database = {
           chapter?: string
           created_at?: string
           created_by?: string | null
+          daily_rotation?: boolean
           exam?: string
           id?: string
           marking?: NonNullable<Json>
@@ -6838,7 +7308,21 @@ export type Database = {
             foreignKeyName: "v_followups_explained_question_id_fkey"
             columns: ["explained_question_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_followups_explained_question_id_fkey"
+            columns: ["explained_question_id"]
+            isOneToOne: false
             referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_followups_followup_question_id_fkey"
+            columns: ["followup_question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -7032,7 +7516,40 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      data_shared_questions: {
+        Row: {
+          exam_id: string | null
+          id: string | null
+          subject_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          exam_id?: string | null
+          id?: string | null
+          subject_id?: string | null
+        }
+        Update: {
+          exam_id?: string | null
+          id?: string | null
+          subject_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "questions_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "questions_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       activate_practice_trial: {
@@ -7140,6 +7657,25 @@ export type Database = {
         Returns: string
       }
       creator_is_active: { Args: { p_user: string }; Returns: boolean }
+      data_api_authorize: {
+        Args: {
+          p_endpoint: string
+          p_exam_id?: string
+          p_key_hash: string
+          p_now?: string
+        }
+        Returns: Json
+      }
+      data_api_changes: {
+        Args: {
+          p_after_id: number
+          p_after_xid: unknown
+          p_exam_id: string
+          p_limit?: number
+        }
+        Returns: Json
+      }
+      data_prune_logs: { Args: { p_before?: string }; Returns: Json }
       defence_leads_after: {
         Args: {
           p_after_at: string
