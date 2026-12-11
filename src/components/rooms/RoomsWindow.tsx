@@ -47,6 +47,10 @@ import RepeatLineView from "@/components/question/RepeatLineView";
 import CircleCheckCard from "./CircleCheckCard";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
+import { BilingualOption, BilingualSolution, BilingualStem, QuestionLangSwitch } from "@/components/i18n/BilingualText";
+import { QuestionLangDefaultProvider } from "@/lib/i18n/QuestionLangDefault";
+import { useReadingLang } from "@/lib/i18n/useQuestionLang";
+import { altLangOf, stemVersions, type Bilingual } from "@/lib/i18n/bilingual";
 import {
   answerQuestion,
   askVInRoom,
@@ -1120,8 +1124,12 @@ function RoomChat({
                 Pinned · Today&apos;s question
               </span>
               <span className="block truncate text-sm text-muted-foreground">
-                {plainPreview(
-                  pinned.question ? pinned.question.text : pinned.body,
+                {pinned.question ? (
+                  <QuestionLangDefaultProvider value={pinned.question.langDefault ?? null}>
+                    <PinnedQuestionText question={pinned.question} />
+                  </QuestionLangDefaultProvider>
+                ) : (
+                  plainPreview(pinned.body)
                 )}
               </span>
             </span>
@@ -1692,7 +1700,43 @@ function MessageBubble({
   );
 }
 
-function QuestionCard({
+/** A circle card as the shared language helpers read it (2026-12-11). */
+type OptionLabel = Bilingual["options"][number]["label"];
+function bilingualOf(question: RoomQuestionView): Bilingual {
+  return {
+    text: question.text,
+    context: question.context,
+    options: question.options.map((o) => ({ label: o.label as OptionLabel, text: o.text })),
+    translations: question.translations,
+  };
+}
+
+/** The pinned bar's one line, in the language the card below shows. */
+function PinnedQuestionText({ question }: { question: RoomQuestionView }) {
+  const bq = bilingualOf(question);
+  const lang = useReadingLang(altLangOf(bq));
+  return <>{plainPreview(stemVersions(bq, lang)[0]?.text ?? question.text)}</>;
+}
+
+/**
+ * The card follows the same question-language choice as the bank and mocks
+ * (2026-12-11): a translated question gets the English / हिन्दी (मराठी, ...) /
+ * Both switch, and starts in the exam's own language (UP Board: Hindi).
+ */
+function QuestionCard(props: {
+  slug: string;
+  messageId: number;
+  question: RoomQuestionView;
+  onAnswered: (messageId: number, question: RoomQuestionView) => void;
+}) {
+  return (
+    <QuestionLangDefaultProvider value={props.question.langDefault ?? null}>
+      <QuestionCardBody {...props} />
+    </QuestionLangDefaultProvider>
+  );
+}
+
+function QuestionCardBody({
   slug,
   messageId,
   question,
@@ -1719,18 +1763,27 @@ function QuestionCard({
     }
   }
 
+  const bq = bilingualOf(question);
+  const alt = altLangOf(bq);
+
   return (
     <div className="mt-2 space-y-2 rounded-xl border border-border bg-background p-3">
-      {question.label && (
-        <p className="text-xs font-medium text-muted-foreground">
-          {question.label}
-        </p>
+      {(question.label || alt) && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {question.label && (
+            <p className="text-xs font-medium text-muted-foreground">
+              {question.label}
+            </p>
+          )}
+          {alt && <QuestionLangSwitch alt={alt} className="ml-auto" />}
+        </div>
       )}
       {question.context && (
-        <BlockText text={question.context} className="font-serif text-sm" />
+        <BilingualStem q={bq} field="context" className="font-serif text-sm" />
       )}
-      <BlockText
-        text={question.text}
+      <BilingualStem
+        q={bq}
+        field="text"
         className="font-serif text-[15px] leading-relaxed"
       />
       <div className="grid gap-1.5">
@@ -1756,7 +1809,9 @@ function QuestionCard({
               <span className="font-sans text-xs font-semibold">
                 ({o.label.toLowerCase()})
               </span>
-              <KatexRenderer text={o.text} />
+              <span className="min-w-0">
+                <BilingualOption q={bq} opt={{ label: o.label as OptionLabel, text: o.text }} />
+              </span>
               {busy === o.id && (
                 <Loader2
                   className="ml-auto h-3.5 w-3.5 animate-spin"
@@ -1802,11 +1857,9 @@ function QuestionCard({
           <p className="mb-1 flex items-center gap-1 text-xs font-semibold">
             <MessagesSquare className="h-3.5 w-3.5" aria-hidden /> Solution
           </p>
-          <BlockText
-            text={answered.solution}
-            solution
-            className="font-serif text-sm"
-          />
+          <div className="font-serif text-sm">
+            <BilingualSolution q={{ translations: question.translations, solution: answered.solution }} />
+          </div>
         </div>
       )}
     </div>

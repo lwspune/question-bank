@@ -11,8 +11,9 @@ import { describe, it, expect } from "vitest";
 import { roomErrorOf } from "@/lib/rooms/errors";
 import { parseRoomPost, parseRoomReport, parseRoomAnswer, parseRoomAskV, parseRoomReact } from "@/lib/rooms/validate";
 import { parseReactionIds } from "@/lib/rooms/reactions";
-import { toMessageView, questionLabel, embeddedName, type RoomMessageRow } from "@/lib/rooms/view";
+import { toMessageView, questionLabel, embeddedName, cardTranslations, type RoomMessageRow } from "@/lib/rooms/view";
 import { nextPollDelay, badgeCacheFresh, isNearEnd } from "@/lib/rooms/poll";
+import { cardLangDefault } from "@/lib/rooms/lang";
 
 describe("roomErrorOf", () => {
   it("maps each guard key to a line and a status", () => {
@@ -188,5 +189,37 @@ describe("embeddedName", () => {
     expect(embeddedName([{ name: "Chemical Kinetics" }])).toBe("Chemical Kinetics");
     expect(embeddedName(null)).toBeNull();
     expect(embeddedName([])).toBeNull();
+  });
+});
+
+describe("cardTranslations (2026-12-11: the circle card follows the language switch)", () => {
+  const qRows = [{ lang: "hi", text: "प्रश्न", context: null, solution: "हल" }];
+  const oRows = [
+    { label: "A", option_translations: [{ lang: "hi", text: "क" }] },
+    { label: "B", option_translations: [{ lang: "hi", text: "ख" }] },
+  ];
+
+  it("is undefined for an English-only question, so its card is unchanged", () => {
+    expect(cardTranslations([], [{ label: "A", option_translations: [] }], false)).toBeUndefined();
+    expect(cardTranslations(null, null, true)).toBeUndefined();
+  });
+
+  it("carries the question and its options in the other language", () => {
+    const t = cardTranslations(qRows, oRows, false);
+    expect(t?.hi?.text).toBe("प्रश्न");
+    expect(t?.hi?.options).toEqual({ A: "क", B: "ख" });
+  });
+
+  it("holds back the translated solution until the student answered, like the English one", () => {
+    expect(cardTranslations(qRows, oRows, false)?.hi).not.toHaveProperty("solution");
+    expect(cardTranslations(qRows, oRows, true)?.hi?.solution).toBe("हल");
+  });
+});
+
+describe("cardLangDefault: where a circle card starts before the student chooses", () => {
+  it("is the exam's own default (UP Board opens in Hindi), else null for the language rule", () => {
+    expect(cardLangDefault("up-board-12")).toBe("hi");
+    expect(cardLangDefault("mpsc-group-b-c")).toBeNull();
+    expect(cardLangDefault("not-an-exam")).toBeNull();
   });
 });

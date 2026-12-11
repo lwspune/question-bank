@@ -11,7 +11,8 @@ import { buildRoomList, type RoomListItem } from "./list";
 import { joinDecision, waitingCount } from "./alert";
 import { loadStoredGuess } from "@/lib/profile/examGuessServer";
 import { checkNickname } from "./nickname";
-import { embeddedName, questionLabel, toMessageView, type RoomMessageRow, type RoomMessageView, type RoomQuestionView } from "./view";
+import { cardLangDefault } from "./lang";
+import { cardTranslations, embeddedName, questionLabel, toMessageView, type RoomMessageRow, type RoomMessageView, type RoomQuestionView } from "./view";
 import type { RoomReportReason } from "./validate";
 import { tallyReactions, type ReactionKey, type ReactionView } from "./reactions";
 import { loadRepeatLinesSafe } from "@/lib/questions/repeatQuery";
@@ -222,6 +223,7 @@ export async function leaveRoom(db: SupabaseClient, userId: string, slug: string
 async function loadQuestions(
   db: SupabaseClient,
   userId: string,
+  slug: string,
   rows: readonly RoomMessageRow[],
   insights: boolean
 ): Promise<Map<number, RoomQuestionView>> {
@@ -230,21 +232,23 @@ async function loadQuestions(
   if (withQ.length === 0) return out;
   const qIds = [...new Set(withQ.map((r) => r.question_id as string))];
   const [qs, opts, answers, repeats, pcts] = await Promise.all([
-    db.from("questions").select("id, text, context, solution, pyq_year, subject:subjects(name), chapter:chapters(name)").in("id", qIds),
-    db.from("options").select("id, question_id, label, text, is_correct").in("question_id", qIds).order("label"),
+    db.from("questions").select("id, text, context, solution, pyq_year, subject:subjects(name), chapter:chapters(name), question_translations(lang, text, context, solution)").in("id", qIds),
+    db.from("options").select("id, question_id, label, text, is_correct, option_translations(lang, text)").in("question_id", qIds).order("label"),
     db.from("exam_room_answers").select("message_id, option_id, correct").eq("user_id", userId).in("message_id", withQ.map((r) => r.id)),
     insights ? loadRepeatLinesSafe(db, qIds) : null,
     insights ? loadRoomPctLines(db, qIds) : null,
   ]);
   if (qs.error || opts.error || answers.error) throw new Error(`rooms questions: ${(qs.error ?? opts.error ?? answers.error)!.message}`);
   const qById = new Map((qs.data ?? []).map((q) => [q.id as string, q]));
-  const optsByQ = new Map<string, { id: string; label: string; text: string; is_correct: boolean }[]>();
+  type OptionRow = { id: string; label: string; text: string; is_correct: boolean; option_translations: { lang: string; text: string }[] | null };
+  const optsByQ = new Map<string, OptionRow[]>();
   for (const o of opts.data ?? []) {
     const list = optsByQ.get(o.question_id as string) ?? [];
-    list.push(o as { id: string; label: string; text: string; is_correct: boolean });
+    list.push(o as OptionRow);
     optsByQ.set(o.question_id as string, list);
   }
   const answerByMsg = new Map((answers.data ?? []).map((a) => [Number(a.message_id), a]));
+  const langDefault = cardLangDefault(slug);
   for (const r of withQ) {
     const q = qById.get(r.question_id as string);
     if (!q) continue;
@@ -256,6 +260,12 @@ async function loadQuestions(
       text: q.text as string,
       context: (q.context as string | null) ?? null,
       options: options.map((o) => ({ id: o.id, label: o.label, text: o.text })),
+      translations: cardTranslations(
+        q.question_translations as { lang: string; text: string; context: string | null; solution: string | null }[] | null,
+        options,
+        Boolean(a)
+      ),
+      langDefault,
       // The key and the solution only after this student answered.
       answered: a
         ? {
@@ -291,7 +301,7 @@ async function viewsOf(db: SupabaseClient, userId: string, slug: string, rows: R
     missingParents.length
       ? db.from("exam_room_messages").select("id, display_name, body").in("id", missingParents).is("hidden_at", null)
       : Promise.resolve({ data: [], error: null }),
-    loadQuestions(db, userId, rows, insights),
+    loadQuestions(db, userId, slug, rows, insights),
     reactionCounts(db, userId, slug, rows.filter((r) => r.author_kind !== "system").map((r) => r.id)),
   ]);
   if (vReplies.error) throw new Error(`rooms v replies: ${vReplies.error.message}`);
@@ -438,7 +448,7 @@ export async function answerDaily(
     .from("exam_room_answers")
     .upsert({ message_id: messageId, user_id: userId, option_id: optionId, correct: false }, { onConflict: "message_id,user_id", ignoreDuplicates: true });
   if (error) return { dbError: error.message };
-  const q = (await loadQuestions(db, userId, [msg], true)).get(msg.id);
+  const q = (await loadQuestions(db, userId, slug, [msg], true)).get(msg.id);
   if (!q) throw new Error("rooms answer: question vanished");
   return { question: q };
 }
