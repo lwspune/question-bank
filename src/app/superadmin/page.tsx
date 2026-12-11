@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Building2, ChevronRight } from "lucide-react";
+import { Building2, ChevronRight, Database } from "lucide-react";
 import { getSessionSuperadmin } from "@/lib/auth";
 import AppHeader from "@/components/AppHeader";
 import { countOrgs } from "@/lib/superadmin/admin";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { listTeacherAccessRequests } from "@/lib/teacherAccess/service";
 import { listContactMessages } from "@/lib/contact/service";
 import SuperadminConsole from "./SuperadminConsole";
@@ -14,8 +15,9 @@ export default async function SuperadminPage() {
   // Platform staff only — the cross-org console.
   if (!(await getSessionSuperadmin())) redirect("/browse");
 
-  const [orgCount, teacherRequests, contactMessages] = await Promise.all([
+  const [orgCount, partnerCount, teacherRequests, contactMessages] = await Promise.all([
     countOrgs(),
+    countDataPartners(),
     listTeacherAccessRequests(),
     listContactMessages(),
   ]);
@@ -47,6 +49,20 @@ export default async function SuperadminPage() {
           <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
         </Link>
 
+        <Link
+          href="/superadmin/data-partners"
+          className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Database className="h-5 w-5 text-brand-accent" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">Data partners</span>
+            <span className="block text-sm text-muted-foreground">
+              {partnerCount} on the data API. Hand out logins, switch exams on, manage keys.
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
+        </Link>
+
         {/* Both queues are fetched above in parallel and handed over as plain
             data; the console is a client shell only so the tab badges can track
             each queue's live untriaged count. */}
@@ -57,4 +73,13 @@ export default async function SuperadminPage() {
       </main>
     </>
   );
+}
+
+/** How many data partners there are, for the card. */
+async function countDataPartners(): Promise<number> {
+  const { count, error } = await createSupabaseAdminClient()
+    .from("data_partners")
+    .select("id", { count: "exact", head: true });
+  if (error) throw new Error(`data partners: ${error.message}`);
+  return count ?? 0;
 }
