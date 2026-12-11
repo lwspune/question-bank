@@ -146,6 +146,23 @@ out "$STACK" FunctionUrl > "$RUNNER_TEMP/function-url.txt"
 if [ -n "$PDF_CODE" ]; then out "$STACK" PdfFunctionUrl > "$RUNNER_TEMP/pdf-function-url.txt"; fi
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query 'Invalidation.Id' --output text
 
+# Cost (2026-12-11): delete the stored pages of all builds but this one and the one live before it
+# (scripts/aws/prune-cache.mjs). Only now, with this build live. The site is already up, so a
+# failure here warns instead of failing the deploy; the next deploy tries again.
+if [ -d .open-next/cache ]; then
+  BUILD_IDS=$(find .open-next/cache -mindepth 1 -maxdepth 1 -type d ! -name __fetch -printf '%f\n')
+  if [ "$(printf '%s\n' "$BUILD_IDS" | grep -c .)" = "1" ]; then
+    node scripts/aws/prune-cache.mjs "$BUCKET" "$BUILD_IDS" || echo "::warning::old stored pages were not deleted (see above); the next deploy tries again"
+  else
+    echo "::warning::expected one build folder in .open-next/cache, found: $BUILD_IDS; old stored pages left"
+  fi
+fi
+# The tag rows of old builds stay (deleting is billed like writing; prune-cache.mjs says why): watch
+# the table's size here. AWS refreshes these two numbers about every 6 hours.
+aws dynamodb describe-table --table-name "$(aws cloudformation describe-stack-resource --stack-name "$STACK" --logical-resource-id TagTable --query StackResourceDetail.PhysicalResourceId --output text)" \
+  --query '[Table.ItemCount, Table.TableSizeBytes]' --output text \
+  | awk '{ printf "tag table: %d rows, %.2f GB (25 GB of storage is free)\n", $1, $2 / 1e9 }' || echo "tag table size: not read"
+
 # The payment check is a small function on a 30-minute schedule (an EventBridge connection before
 # 2026-12-04, which one 401 switched off for good). With the schedule on, call it once now, so a
 # deploy proves it at once instead of half an hour later. Only the HTTP status is printed: the
