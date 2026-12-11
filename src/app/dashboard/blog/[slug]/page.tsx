@@ -9,7 +9,7 @@ import SyllabusView from "@/app/exams/_components/SyllabusView";
 import { getSessionSuperadmin } from "@/lib/auth";
 import { getArticleForAdmin, withPending } from "@/lib/blog/articles";
 import { articlePath } from "@/lib/blog/paths";
-import { getExamBySlug } from "@/lib/exam/examContext";
+import { getSyllabusExam } from "@/lib/entranceExams/syllabusExam";
 import ArticleActions from "../ArticleActions";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export default async function BlogPreviewPage(props: { params: Promise<{ slug: s
   const stored = await getArticleForAdmin(slug);
   if (!stored) notFound();
   const article = withPending(stored);
-  const exam = article.kind === "evergreen" ? getExamBySlug(article.examSlug) : null;
+  const exam = article.kind === "evergreen" ? getSyllabusExam(article.examSlug) : null;
   const livePath = articlePath(article);
 
   return (
