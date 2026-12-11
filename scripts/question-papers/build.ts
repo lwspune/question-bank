@@ -2,7 +2,7 @@
  * Build /question-papers from the board pipelines' transcriptions (2026-10-09).
  *
  *   npm run papers:build                         # DRY RUN: what would be written, what is refused
- *   npm run papers:build -- --apply              # write the papers, unpublished
+ *   npm run papers:build -- --apply              # write the papers, unpublished (a live one stays live)
  *   npm run papers:build -- --apply --publish    # write and publish
  *   npm run papers:build -- --exam=mh-ssc-10     # one board (cbse-10 · cbse-12 · mh-hsc-12 · mh-ssc-10 · up-board-10 · up-board-12 · karnataka-12 · bihar-12 · bihar-10 · mp-12 · rajasthan-12 · rajasthan-10 · mp-10 · karnataka-10 · tamil-nadu-12 · telangana-12 · kerala-12 · icse-10 · isc-12)
  *   npm run papers:build -- --only=2025-55-1     # one group (or one paper slug)
@@ -103,6 +103,7 @@ import { tsManifest, type TsPaper } from "../ts-12/lib";
 import { SUBJECTS as KL_SUBJECTS } from "../dhse-12/config";
 import { klManifest, type KlPaper } from "../dhse-12/lib";
 import { CISCE_PAPER_STEMS, cisceManifest, loadCisceSource } from "../cisce-pyq/paper";
+import { keepLive, keptLive } from "../../src/lib/builders/keepLive";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
 const UP_DIR = join(process.cwd(), "scripts/up-board/data");
@@ -656,6 +657,15 @@ async function main() {
     console.log(`\nDRY RUN: nothing written. Add --apply to write${PUBLISH ? "" : " (unpublished; --publish to publish)"}.`);
     return;
   }
+  // A rebuild never takes a live paper down (src/lib/builders/keepLive.ts).
+  const live = new Set<string>();
+  for (const [, examId] of examIds) {
+    const { data, error } = await admin.from("board_papers").select("slug").eq("exam_id", examId).eq("published", true);
+    if (error) throw new Error(`live papers read failed: ${error.message}`);
+    for (const r of data ?? []) live.add(`${examId}:${r.slug}`);
+  }
+  const keyOf = (b: (typeof built)[number]) => `${examIds.get(b.exam)}:${b.manifest.slug}`;
+  const kept = keptLive(PUBLISH, live, built.map(keyOf));
   let items = 0;
   for (const b of built) {
     const m = b.manifest;
@@ -673,7 +683,7 @@ async function main() {
         totalMarks: m.totalMarks,
         durationMinutes: m.durationMinutes,
         sections: m.sections,
-        published: PUBLISH,
+        published: keepLive(PUBLISH, live, keyOf(b)),
       },
       p_items: m.items.map((it, i) => ({
         position: it.position,
@@ -689,7 +699,7 @@ async function main() {
     if (error) throw new Error(`${m.slug}: ${error.message}`);
     items += data as number;
   }
-  console.log(`\nwrote ${built.length} paper(s), ${items} item(s), ${PUBLISH ? "PUBLISHED" : "unpublished"}.`);
+  console.log(`\nwrote ${built.length} paper(s), ${items} item(s), ${PUBLISH ? "PUBLISHED" : `unpublished, except ${kept.length} already live, kept live`}.`);
 }
 
 main().catch((e) => {
