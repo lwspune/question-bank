@@ -12,7 +12,9 @@
  *    and a double submit grades nothing twice;
  *  - one student cannot answer another's run;
  *  - earlier Learn answers count: four right answers on C03 send the first probe below it;
- *  - opening the lesson is stamped once.
+ *  - opening the lesson is stamped once;
+ *  - each short question is stored with the option picked and when, and a later run reads
+ *    an earlier run's short questions as evidence.
  *
  * Skipped when env is missing.
  */
@@ -73,11 +75,12 @@ function concept(code: string, prereqs: string[]) {
 describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   let admin: SupabaseClient;
   let cfg: PilotConfig;
-  const users: Record<"alice" | "bob" | "carol", string> = { alice: "", bob: "", carol: "" };
+  const users: Record<"alice" | "bob" | "carol" | "dave", string> = { alice: "", bob: "", carol: "", dave: "" };
   let orgId = "";
   let chapterId = "";
   let mappedQ = "";
   let unmappedQ = "";
+  let mappedQ2 = "";
   const itemsOf = new Map<string, string[]>(); // concept code -> item ids
 
   beforeAll(async () => {
@@ -125,14 +128,16 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
       created_by: users.alice,
       visibility: "PUBLIC",
     });
-    const { data: qs, error: qe } = await admin.from("questions").insert([question(1), question(2)]).select("id, text");
+    const { data: qs, error: qe } = await admin.from("questions").insert([question(1), question(2), question(3)]).select("id, text");
     if (qe) throw qe;
     const idOf = (n: number) => (qs as { id: string; text: string }[]).find((q) => q.text.startsWith(`Diagnose test question ${n} `))!.id;
     mappedQ = idOf(1);
     unmappedQ = idOf(2);
+    mappedQ2 = idOf(3);
     const { error: te } = await admin.from("question_concept_tags").insert([
       { question_id: mappedQ, subtopic_slug: `diag-${RUN}`, concept_slug: MAPPED, tagged_by: users.alice },
       { question_id: unmappedQ, subtopic_slug: `diag-${RUN}`, concept_slug: `diag-${RUN}-other`, tagged_by: users.alice },
+      { question_id: mappedQ2, subtopic_slug: `diag-${RUN}`, concept_slug: MAPPED, tagged_by: users.alice },
     ]);
     if (te) throw te;
 
@@ -148,7 +153,7 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   afterAll(async () => {
     // Users first: their runs and Learn answers cascade, which frees the Learn items.
     for (const id of Object.values(users)) if (id) await admin.auth.admin.deleteUser(id);
-    if (mappedQ || unmappedQ) await admin.from("questions").delete().in("id", [mappedQ, unmappedQ].filter(Boolean));
+    if (mappedQ || unmappedQ || mappedQ2) await admin.from("questions").delete().in("id", [mappedQ, unmappedQ, mappedQ2].filter(Boolean));
     if (chapterId) await admin.from("chapters").delete().eq("id", chapterId);
     if (orgId) await admin.from("organizations").delete().eq("id", orgId);
     await admin.from("learn_chapters").delete().eq("slug", LEARN);
@@ -226,6 +231,32 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
       view = out.view;
     }
     expect(view.verdict).toEqual({ kind: "basics-ok" });
+  });
+
+  it("stores the option and time of each short question, and remembers earlier runs", async () => {
+    const first = await startRun(admin, users.dave, mappedQ, "mock", cfg);
+    if (first.kind !== "ok") throw new Error("not started");
+    let view = first.view;
+    for (let i = 0; i < 3 && view.probe; i++) {
+      const out = await answerRun(admin, users.dave, view.runId, "A", cfg);
+      if (out.kind !== "ok") throw new Error("not answered");
+      view = out.view;
+    }
+    const { data: r1, error: e1 } = await admin.from("diagnose_runs").select("probes").eq("id", view.runId).single();
+    if (e1) throw e1;
+    const probes = r1.probes as { skill: string; correct: boolean; key?: string; at?: string }[];
+    expect(probes.length).toBeGreaterThan(0);
+    for (const p of probes) {
+      expect(p.key).toBe("A");
+      expect(Number.isNaN(Date.parse(p.at ?? ""))).toBe(false);
+    }
+
+    const second = await startRun(admin, users.dave, mappedQ2, "drill", cfg);
+    if (second.kind !== "ok") throw new Error("not started");
+    expect(second.view.runId).not.toBe(view.runId);
+    const { data: r2, error: e2 } = await admin.from("diagnose_runs").select("history").eq("id", second.view.runId).single();
+    if (e2) throw e2;
+    expect(r2.history).toEqual(probes.map((p) => ({ skills: [p.skill], correct: true, options: 4 })));
   });
 
   it("counts earlier Learn answers", async () => {

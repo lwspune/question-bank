@@ -21,17 +21,27 @@ const OPTIONS = 4;
 
 export type PracticedRow = { questionId: string; correct: boolean | null; at: string };
 export type LearnAttemptRow = { itemId: string; correct: boolean; at: string };
+/** A short question from one of the student's earlier runs, with when it was answered. */
+export type EarlierProbeRow = { skill: SkillId; correct: boolean; at: string };
+/**
+ * A short question as a run stores it: the engine's answer plus the option picked and when, kept
+ * so a later per-class readout can use them (nothing reads `key` yet).
+ */
+export type StoredProbe = ProbeAnswer & { key?: string; at?: string };
 
 /**
  * The student's earlier answers the engine can place: a PYQ whose concept the pilot maps, and a
  * Learn question of a skill in the graph. The question that started the run is left out (its
  * miss is the run's own starting evidence), and so is an answer with no recorded verdict.
+ * Earlier runs' short questions count too, unless their skill has left the graph since.
  */
 export function historyEvidence(input: {
   practiced: readonly PracticedRow[];
   learn: readonly LearnAttemptRow[];
   skillsOfQuestion: (questionId: string) => readonly SkillId[] | null;
   skillOfItem: (itemId: string) => SkillId | undefined;
+  earlierProbes?: readonly EarlierProbeRow[];
+  isSkill?: (skill: SkillId) => boolean;
   exclude: string;
   max?: number;
 }): Evidence[] {
@@ -44,6 +54,10 @@ export function historyEvidence(input: {
   for (const a of input.learn) {
     const skill = input.skillOfItem(a.itemId);
     if (skill) dated.push({ at: a.at, ev: { skills: [skill], correct: a.correct, options: OPTIONS } });
+  }
+  for (const p of input.earlierProbes ?? []) {
+    if (input.isSkill && !input.isSkill(p.skill)) continue;
+    dated.push({ at: p.at, ev: { skills: [p.skill], correct: p.correct, options: OPTIONS } });
   }
   dated.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
   return dated.slice(-(input.max ?? HISTORY_MAX)).map((d) => d.ev);

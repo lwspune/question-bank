@@ -31,14 +31,18 @@ import {
   step,
   verdictView,
   type DiagnoseSource,
+  type EarlierProbeRow,
   type RunState,
   type SkillInfo,
+  type StoredProbe,
   type VerdictView,
 } from "./run";
-import { PROBE_BUDGET, type ProbeAnswer, type SkillContext } from "./session";
+import { PROBE_BUDGET, type SkillContext } from "./session";
 import type { Verdict } from "./verdict";
 
 const IN_CHUNK = 150;
+/** The most earlier runs read for evidence: HISTORY_MAX answers never need more than this. */
+const RUNS_READ = 30;
 const PAGE_CAP = 1000;
 /** Skill graph and tags change only on a Learn import or an ingest: re-read every 10 minutes. */
 const CACHE_MS = 10 * 60 * 1000;
@@ -155,9 +159,24 @@ async function readHistory(db: SupabaseClient, userId: string, questionId: strin
       learn.push({ itemId: r.item_id, correct: r.correct, at: r.created_at });
     }
   }
+  // Earlier runs' short questions: an answer given in a run last week still says what they know.
+  const { data: runs, error: re } = await db
+    .from("diagnose_runs")
+    .select("probes, created_at, finished_at")
+    .eq("user_id", userId)
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(RUNS_READ);
+  if (re) throw new Error(`diagnose_runs: ${re.message}`);
+  const earlierProbes: EarlierProbeRow[] = [];
+  for (const r of (runs ?? []) as { probes: StoredProbe[]; created_at: string; finished_at: string | null }[]) {
+    for (const pr of r.probes) earlierProbes.push({ skill: pr.skill, correct: pr.correct, at: pr.at ?? r.finished_at ?? r.created_at });
+  }
   return historyEvidence({
     practiced,
     learn,
+    earlierProbes,
+    isSkill: (skill) => p.info.has(skill),
     skillsOfQuestion: (id) => {
       const slug = t.get(id);
       return slug ? cfg.skillsOf(slug) : null;
@@ -191,7 +210,7 @@ type RunRow = {
   question_id: string;
   direct_skills: string[];
   history: Evidence[];
-  probes: ProbeAnswer[];
+  probes: StoredProbe[];
   pending_item: string | null;
   pending_skill: string | null;
   verdict: Verdict | null;
@@ -289,11 +308,13 @@ export async function answerRun(
   const { data: g, error: ge } = await db.rpc("learn_check_answer", { p_item: row.pending_item, p_key: key });
   if (ge || !g) throw new Error(`learn_check_answer: ${ge?.message ?? "no result"}`);
   const graded = g as GradedAnswer;
-  const probe: ProbeAnswer = {
+  const probe: StoredProbe = {
     skill: row.pending_skill,
     itemId: row.pending_item,
     correct: graded.correct,
     misconception: graded.misconception_code ?? null,
+    key,
+    at: new Date().toISOString(),
   };
   const probes = [...row.probes, probe];
   const next = advance({ directSkills: row.direct_skills, history: row.history, probes }, p.ctx);

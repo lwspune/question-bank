@@ -80,6 +80,27 @@ describe("historyEvidence", () => {
     expect(ev).toHaveLength(HISTORY_MAX);
     expect(ev.every((e) => e.correct)).toBe(true);
   });
+
+  it("remembers earlier runs' short questions, in time order, skipping skills no longer in the graph", () => {
+    const ev = historyEvidence({
+      practiced: [{ questionId: OTHER, correct: true, at: "2026-12-10T10:00:00Z" }],
+      learn: [],
+      earlierProbes: [
+        { skill: U2, correct: false, at: "2026-12-11T10:00:00Z" },
+        { skill: U1, correct: true, at: "2026-12-09T10:00:00Z" },
+        { skill: "gone/C09", correct: false, at: "2026-12-11T11:00:00Z" },
+      ],
+      skillsOfQuestion,
+      skillOfItem,
+      isSkill: (s) => s !== "gone/C09",
+      exclude: Q,
+    });
+    expect(ev).toEqual([
+      { skills: [U1], correct: true, options: 4 },
+      { skills: [U3], correct: true, options: 4 },
+      { skills: [U2], correct: false, options: 4 },
+    ]);
+  });
 });
 
 describe("sessionOf and step", () => {
