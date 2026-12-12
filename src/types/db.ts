@@ -3306,6 +3306,40 @@ export type Database = {
         }
         Relationships: []
       }
+      learn_concept_cross_prereqs: {
+        Row: {
+          concept_id: string
+          created_at: string
+          prereq_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          concept_id: string
+          created_at?: string
+          prereq_id: string
+        }
+        Update: {
+          concept_id?: string
+          created_at?: string
+          prereq_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learn_concept_cross_prereqs_concept_id_fkey"
+            columns: ["concept_id"]
+            isOneToOne: false
+            referencedRelation: "learn_concepts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learn_concept_cross_prereqs_prereq_id_fkey"
+            columns: ["prereq_id"]
+            isOneToOne: false
+            referencedRelation: "learn_concepts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       learn_concept_prereqs: {
         Row: {
           concept_id: string
@@ -8179,6 +8213,12 @@ export type Database = {
         Returns: Json
       }
       learn_concept_ancestors: {
+        Args: { p_concept: string }
+        Returns: {
+          id: string
+        }[]
+      }
+      learn_concept_ancestors_all: {
         Args: { p_concept: string }
         Returns: {
           id: string
