@@ -106,7 +106,10 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
 }
 
 /** The Learn courses that carry each concept (by concept id), for a lesson link's `?course=`. */
-export async function loadCourses(db: SupabaseClient, conceptIds: readonly string[]): Promise<Map<string, string[]>> {
+/** Per concept: the Learn courses that carry it, and the lowest class any of them teaches it in. */
+export type ConceptCourses = { courses: string[]; level: number | null };
+
+export async function loadCourses(db: SupabaseClient, conceptIds: readonly string[]): Promise<Map<string, ConceptCourses>> {
   const links = await readInChunks<{ concept_id: string; course_chapter_id: string }>([...conceptIds], (chunk, from, to) =>
     db
       .from("learn_course_concepts")
@@ -116,18 +119,25 @@ export async function loadCourses(db: SupabaseClient, conceptIds: readonly strin
       .order("course_chapter_id")
       .range(from, to),
   );
-  const chapters = await readInChunks<{ id: string; course_id: string }>([...new Set(links.map((l) => l.course_chapter_id))], (chunk, from, to) =>
-    db.from("learn_course_chapters").select("id, course_id").in("id", chunk).order("id").range(from, to),
+  const chapters = await readInChunks<{ id: string; course_id: string; standard: number }>(
+    [...new Set(links.map((l) => l.course_chapter_id))],
+    (chunk, from, to) => db.from("learn_course_chapters").select("id, course_id, standard").in("id", chunk).order("id").range(from, to),
   );
   const courses = await readInChunks<{ id: string; slug: string }>([...new Set(chapters.map((c) => c.course_id))], (chunk, from, to) =>
     db.from("learn_courses").select("id, slug").in("id", chunk).order("id").range(from, to),
   );
-  const courseOfChapter = new Map(chapters.map((c) => [c.id, c.course_id]));
+  const chapterById = new Map(chapters.map((c) => [c.id, c]));
   const slugOfCourse = new Map(courses.map((c) => [c.id, c.slug]));
-  const out = new Map<string, string[]>();
+  const out = new Map<string, ConceptCourses>();
   for (const l of links) {
-    const slug = slugOfCourse.get(courseOfChapter.get(l.course_chapter_id) ?? "");
-    if (slug) out.set(l.concept_id, [...(out.get(l.concept_id) ?? []), slug]);
+    const ch = chapterById.get(l.course_chapter_id);
+    const slug = slugOfCourse.get(ch?.course_id ?? "");
+    if (!ch || !slug) continue;
+    const cur = out.get(l.concept_id) ?? { courses: [], level: null };
+    out.set(l.concept_id, {
+      courses: [...cur.courses, slug],
+      level: cur.level === null ? ch.standard : Math.min(cur.level, ch.standard),
+    });
   }
   return out;
 }

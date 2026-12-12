@@ -10,6 +10,9 @@
  *  - step: the next probe while there is one, else the verdict;
  *  - the verdict card links to the lesson of the skill it names, in the pilot's course when
  *    that course carries it; a suspect with no lesson is not named;
+ *  - the trail: the short questions' skills in the order asked, each once, "needs a look" if any
+ *    answer on it went wrong, the named skill always last and marked (the trail ends where it
+ *    points), a skill with no lesson left out;
  *  - requests: a uuid and a known source; an option key A-D.
  */
 import { describe, expect, it } from "vitest";
@@ -21,10 +24,12 @@ import {
   HISTORY_MAX,
   diagnoseVFact,
   historyEvidence,
+  levelLabel,
   parseAnswerBody,
   parseStartBody,
   sessionOf,
   step,
+  trailOf,
   verdictView,
   type SkillInfo,
 } from "@/lib/diagnose/run";
@@ -132,8 +137,8 @@ describe("sessionOf and step", () => {
 
 describe("verdictView", () => {
   const info = new Map<string, SkillInfo>([
-    [U1, { title: "Ratios of an angle", chapter: "upper", slug: "ratios", course: "nda-maths" }],
-    [U3, { title: "Double angle", chapter: "upper", slug: "double-angle", course: null }],
+    [U1, { title: "Ratios of an angle", chapter: "upper", slug: "ratios", course: "nda-maths", level: 9 }],
+    [U3, { title: "Double angle", chapter: "upper", slug: "double-angle", course: null, level: 11 }],
   ]);
   const of = (s: string) => info.get(s);
 
@@ -142,8 +147,11 @@ describe("verdictView", () => {
       kind: "missing",
       title: "Ratios of an angle",
       lessonHref: "/learn/lesson/upper/ratios?course=nda-maths",
+      lesson: { chapter: "upper", concept: "ratios", course: "nda-maths" },
+      level: 9,
       misses: 1,
       below: true,
+      trail: [{ title: "Ratios of an angle", level: 9, status: "needs-a-look", root: true }],
     });
     expect(verdictView({ kind: "missing", skill: U3, depth: 0, misses: 2, misconceptions: [] }, of)).toMatchObject({
       lessonHref: "/learn/lesson/upper/double-angle",
@@ -151,11 +159,29 @@ describe("verdictView", () => {
     });
   });
 
+  it("carries the trail of the short questions asked", () => {
+    const v = verdictView({ kind: "missing", skill: U1, depth: 2, misses: 2, misconceptions: [] }, of, [
+      { skill: U3, itemId: "i3", correct: false, misconception: null },
+      { skill: U1, itemId: "i1", correct: false, misconception: null },
+    ]);
+    expect(v).toMatchObject({
+      trail: [
+        { title: "Double angle", level: 11, status: "needs-a-look", root: false },
+        { title: "Ratios of an angle", level: 9, status: "needs-a-look", root: true },
+      ],
+    });
+  });
+
   it("passes basics-ok through and names a suspect only when it has a lesson", () => {
     expect(verdictView({ kind: "basics-ok" }, of)).toEqual({ kind: "basics-ok" });
     expect(verdictView({ kind: "unsure", suspect: U3 }, of)).toEqual({
       kind: "unsure",
-      suspect: { title: "Double angle", lessonHref: "/learn/lesson/upper/double-angle" },
+      suspect: {
+        title: "Double angle",
+        lessonHref: "/learn/lesson/upper/double-angle",
+        lesson: { chapter: "upper", concept: "double-angle", course: null },
+        level: 11,
+      },
     });
     expect(verdictView({ kind: "unsure", suspect: U2 }, of)).toEqual({ kind: "unsure", suspect: null });
     expect(verdictView({ kind: "unsure", suspect: null }, of)).toEqual({ kind: "unsure", suspect: null });
@@ -166,6 +192,61 @@ describe("verdictView", () => {
       kind: "unsure",
       suspect: null,
     });
+  });
+});
+
+describe("trailOf", () => {
+  const info = new Map<string, SkillInfo>([
+    [U1, { title: "Relations among the ratios", chapter: "t9", slug: "relations", course: null, level: 9 }],
+    [U2, { title: "The three identities", chapter: "t10", slug: "three", course: null, level: 10 }],
+    [U3, { title: "The fundamental identities", chapter: "t11", slug: "fundamental", course: null, level: 11 }],
+  ]);
+  const of = (s: string) => info.get(s);
+  const probe = (skill: string, correct: boolean) => ({ skill, itemId: `i-${skill}`, correct, misconception: null });
+
+  it("lists the skills in the order asked, the named one last and marked", () => {
+    expect(trailOf([probe(U3, false), probe(U2, false), probe(U1, false)], U1, of)).toEqual([
+      { title: "The fundamental identities", level: 11, status: "needs-a-look", root: false },
+      { title: "The three identities", level: 10, status: "needs-a-look", root: false },
+      { title: "Relations among the ratios", level: 9, status: "needs-a-look", root: true },
+    ]);
+  });
+
+  it("says fine for a skill answered right", () => {
+    expect(trailOf([probe(U3, true), probe(U1, false)], U1, of).map((t) => t.status)).toEqual(["fine", "needs-a-look"]);
+  });
+
+  it("adds the named skill at the end when no short question was on it", () => {
+    expect(trailOf([probe(U3, false)], U1, of)).toEqual([
+      { title: "The fundamental identities", level: 11, status: "needs-a-look", root: false },
+      { title: "Relations among the ratios", level: 9, status: "needs-a-look", root: true },
+    ]);
+  });
+
+  it("shows a skill asked twice once, needing a look if either went wrong", () => {
+    expect(trailOf([probe(U3, true), probe(U3, false), probe(U1, false)], U1, of)).toEqual([
+      { title: "The fundamental identities", level: 11, status: "needs-a-look", root: false },
+      { title: "Relations among the ratios", level: 9, status: "needs-a-look", root: true },
+    ]);
+  });
+
+  it("puts the named skill last even when it was asked first", () => {
+    expect(trailOf([probe(U1, false), probe(U2, true), probe(U1, false)], U1, of)).toEqual([
+      { title: "The three identities", level: 10, status: "fine", root: false },
+      { title: "Relations among the ratios", level: 9, status: "needs-a-look", root: true },
+    ]);
+  });
+
+  it("leaves out a skill with no lesson", () => {
+    expect(trailOf([probe("gone/C01", false), probe(U1, false)], U1, of)).toHaveLength(1);
+  });
+});
+
+describe("levelLabel", () => {
+  it("names the class, or nothing when it is not known", () => {
+    expect(levelLabel(9)).toBe("Class 9");
+    expect(levelLabel(12)).toBe("Class 12");
+    expect(levelLabel(null)).toBeNull();
   });
 });
 

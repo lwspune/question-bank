@@ -50,7 +50,8 @@ const CACHE_MS = 10 * 60 * 1000;
 /** A finished run is shown again, rather than a new one started, for this long. */
 const REUSE_FINISHED_MS = 24 * 60 * 60 * 1000;
 
-export type ProbeView = { n: number; of: number; item: LessonItem; seed: string };
+/** A short question to answer, with the basic it is on (its title and class) for its label. */
+export type ProbeView = { n: number; of: number; item: LessonItem; seed: string; skill: { title: string; level: number | null } | null };
 export type ProbeFeedback = {
   correct: boolean;
   correctKey: string;
@@ -86,7 +87,8 @@ async function loadPilot(db: SupabaseClient, cfg: PilotConfig): Promise<Pilot> {
   const info = new Map<SkillId, SkillInfo>();
   for (const [skill, c] of loaded.concepts) {
     if (c.status !== "approved") continue;
-    info.set(skill, { title: c.title, chapter: c.chapter, slug: c.slug, course: courseFor(courses.get(c.id) ?? [], cfg.course) });
+    const cc = courses.get(c.id);
+    info.set(skill, { title: c.title, chapter: c.chapter, slug: c.slug, course: courseFor(cc?.courses ?? [], cfg.course), level: cc?.level ?? null });
   }
   const itemSkill = new Map<string, SkillId>();
   for (const [skill, ids] of ctx.items) for (const id of ids) itemSkill.set(id, skill);
@@ -220,9 +222,11 @@ type RunRow = {
 const RUN_COLUMNS = "id, user_id, question_id, direct_skills, history, probes, pending_item, pending_skill, verdict, finished_at, created_at";
 
 async function viewOf(db: SupabaseClient, userId: string, row: RunRow, p: Pilot): Promise<RunView> {
-  if (row.verdict) return { runId: row.id, verdict: verdictView(row.verdict, (s) => p.info.get(s)) };
+  if (row.verdict) return { runId: row.id, verdict: verdictView(row.verdict, (s) => p.info.get(s), row.probes) };
   const item = await readProbeItem(db, row.pending_item!);
-  return { runId: row.id, probe: { n: row.probes.length + 1, of: PROBE_BUDGET, item, seed: `${userId}:${item.id}` } };
+  const i = row.pending_skill ? p.info.get(row.pending_skill) : undefined;
+  const skill = i ? { title: i.title, level: i.level } : null;
+  return { runId: row.id, probe: { n: row.probes.length + 1, of: PROBE_BUDGET, item, seed: `${userId}:${item.id}`, skill } };
 }
 
 /** The run's next row fields: the next probe, or the verdict and finish. */

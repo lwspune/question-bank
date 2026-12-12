@@ -278,7 +278,7 @@ function ReviewCard({
       {/* What they picked, entered or skipped, so V does not ask a skipper "which option did you pick?" (2026-10-24). */}
       {diagnose && (
         <div className="mt-3">
-          <FindWhatsMissing questionId={item.questionId} source="mock" />
+          <FindWhatsMissing questionId={item.questionId} source="mock" missedText={item.text} />
         </div>
       )}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
