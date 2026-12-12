@@ -1,6 +1,6 @@
 /**
  * What a "Find what's missing" run tells the student. It claims a gap only on strong evidence
- * (owner, 2026-12-12: never after one miss), so most runs end "missing" on clear patterns,
+ * (owner, 2026-12-12: 2+ consistent misses, on the skill or down a chain), so runs end "missing" on clear patterns,
  * "basics ok" when every short question was right, and "unsure" otherwise.
  */
 import type { SkillId } from "./graph";
@@ -19,7 +19,7 @@ export type Verdict =
 export function verdictFor(s: Session, ctx: SkillContext): Verdict {
   const depth = candidates(s, ctx);
   const beliefs = beliefsFor(s, ctx);
-  const confirmed = [...depth.keys()].filter((k) => isConfirmed(s, beliefs, k));
+  const confirmed = [...depth.keys()].filter((k) => isConfirmed(s, beliefs, k, ctx));
   if (confirmed.length) {
     const skill = deepest(confirmed, beliefs, depth);
     const misconceptions = [

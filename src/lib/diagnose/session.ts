@@ -13,7 +13,8 @@
  */
 import type { SkillGraph, SkillId } from "./graph";
 import { ancestorsWithin } from "./graph";
-import { applyEvidence, CLEARED, CONFIRMED, missingOf, type Evidence } from "./belief";
+import { CHAIN_CONFIRMED, CLEARED, CONFIRMED, missingOf, type Evidence } from "./belief";
+import { posteriorMissing } from "./network";
 
 export const PROBE_BUDGET = 3;
 export const MAX_DEPTH = 2;
@@ -49,10 +50,9 @@ function allEvidence(s: Session): Evidence[] {
   return [...s.history, s.missed, ...s.probes.map(probeEvidence)];
 }
 
-export function beliefsFor(s: Session, _ctx: SkillContext): Map<SkillId, number> {
-  let b = new Map<SkillId, number>();
-  for (const ev of allEvidence(s)) b = applyEvidence(b, ev);
-  return b;
+/** The chance each candidate skill is missing, by graph inference over every answer. */
+export function beliefsFor(s: Session, ctx: SkillContext): Map<SkillId, number> {
+  return posteriorMissing(ctx.graph, [...candidates(s, ctx).keys()], allEvidence(s));
 }
 
 /** Wrong answers on questions that need this skill and nothing else. */
@@ -60,8 +60,30 @@ export function cleanMisses(s: Session, skill: SkillId): number {
   return allEvidence(s).filter((e) => !e.correct && e.skills.length === 1 && e.skills[0] === skill).length;
 }
 
-export function isConfirmed(s: Session, beliefs: ReadonlyMap<SkillId, number>, skill: SkillId): boolean {
-  return missingOf(beliefs, skill) >= CONFIRMED && cleanMisses(s, skill) >= 2;
+/**
+ * Missing, said out loud only on 2+ consistent misses (owner, 2026-12-12), one of two ways:
+ *  - two clean misses on the skill itself, and a chance of at least CONFIRMED;
+ *  - one clean miss on it, a skill built on it (in this run) itself confirmed, and a chance
+ *    of at least CHAIN_CONFIRMED. This chain of misses down the graph is what lets a run go
+ *    one question per level.
+ */
+export function isConfirmed(
+  s: Session,
+  beliefs: ReadonlyMap<SkillId, number>,
+  skill: SkillId,
+  ctx?: SkillContext,
+  seen: ReadonlySet<SkillId> = new Set(),
+): boolean {
+  const p = missingOf(beliefs, skill);
+  const misses = cleanMisses(s, skill);
+  if (misses >= 2 && p >= CONFIRMED) return true;
+  if (misses < 1 || p < CHAIN_CONFIRMED || !ctx || seen.has(skill)) return false;
+  const inRun = candidates(s, ctx);
+  const next = new Set([...seen, skill]);
+  for (const [dependent, needs] of ctx.graph) {
+    if (inRun.has(dependent) && needs.includes(skill) && isConfirmed(s, beliefs, dependent, ctx, next)) return true;
+  }
+  return false;
 }
 
 /** The skills a run may ask about, with their depth below the missed question. */
@@ -77,7 +99,7 @@ export function nextProbe(s: Session, ctx: SkillContext): { skill: SkillId; item
   const used = new Set(s.probes.map((p) => p.itemId));
   const timesAsked = (skill: SkillId) => s.probes.filter((p) => p.skill === skill).length;
   const freeItem = (skill: SkillId) => (ctx.items.get(skill) ?? []).find((i) => !used.has(i));
-  const undecided = (skill: SkillId) => missingOf(beliefs, skill) > CLEARED && !isConfirmed(s, beliefs, skill);
+  const undecided = (skill: SkillId) => missingOf(beliefs, skill) > CLEARED && !isConfirmed(s, beliefs, skill, ctx);
   const usable = (skill: SkillId) =>
     depth.has(skill) && undecided(skill) && timesAsked(skill) < MAX_PER_SKILL && freeItem(skill) !== undefined;
   const ask = (skill: SkillId) => ({ skill, itemId: freeItem(skill)! });
@@ -86,7 +108,7 @@ export function nextProbe(s: Session, ctx: SkillContext): { skill: SkillId; item
   // A. Confirm a fresh miss.
   if (last && !last.correct && usable(last.skill)) return ask(last.skill);
   // B. Dig below the deepest confirmed gap; when there is nowhere to dig, it is the root: stop.
-  const confirmed = [...depth.keys()].filter((k) => isConfirmed(s, beliefs, k));
+  const confirmed = [...depth.keys()].filter((k) => isConfirmed(s, beliefs, k, ctx));
   if (confirmed.length) {
     const root = deepest(confirmed, beliefs, depth);
     const below = depth.get(root)! < maxDepth ? (ctx.graph.get(root) ?? []).filter(usable) : [];

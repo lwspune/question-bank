@@ -13,7 +13,7 @@ basics look fine, or that it can't tell yet. The pilot is NDA Maths **Trigonomet
 | In-chapter links | `learn_concept_prereqs` (Concept Ladder's, rewritten on every `learn:import`) |
 | Cross-chapter links | `learn_concept_cross_prereqs` (migration 0349, ours), data in `src/lib/diagnose/pilot.ts` `CROSS_PREREQS` |
 | NDA concept -> skills | `src/lib/diagnose/pilot.ts` `TRIG_IDENTITIES_SKILLS` (each PYQ has one /notes concept tag) |
-| Engine (pure) | `src/lib/diagnose/`: `graph` · `belief` (DINA, slip 0.1, guess 1/options, prior 0.3) · `session` (which question next) · `verdict` |
+| Engine (pure) | `src/lib/diagnose/`: `graph` · `belief` (DINA: slip 0.1, guess 1/options, prior 0.3) · `network` (exact inference over the prerequisite graph: a missing prerequisite makes a skill missing with 0.9) · `session` (which question next; a gap is confirmed by 2 misses, or by 1 miss under a confirmed skill) · `verdict` |
 | Loader | `src/lib/diagnose/query.ts` (service role: Learn content is server-only) |
 
 ## Commands

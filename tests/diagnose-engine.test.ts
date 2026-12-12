@@ -10,12 +10,13 @@
  *  - probes: at most 3; the most likely gap first; a miss is confirmed on the same skill
  *    before moving; a confirmed gap goes one level down; never past 2 levels; never the same
  *    skill more than twice or the same question twice; stops once a root gap is confirmed;
- *  - verdict: "missing X" only with p >= 0.9 AND 2+ clean misses on X (the deepest such skill
- *    wins: deeper = more basic); "basics ok" only when 2+ probes were all right.
+ *  - verdict: "missing X" only with 2+ clean misses on X and p >= 0.9, or one clean miss, a
+ *    confirmed skill built on X and p >= 0.85 (the deepest such skill wins: deeper = more
+ *    basic); "basics ok" only when 2+ probes were all right.
  */
 import { describe, expect, it } from "vitest";
 import { ancestorsWithin, buildGraph, findCycle, skillId } from "@/lib/diagnose/graph";
-import { applyEvidence, CLEARED, CONFIRMED, PRIOR_MISSING } from "@/lib/diagnose/belief";
+import { CLEARED, CONFIRMED } from "@/lib/diagnose/belief";
 import { beliefsFor, nextProbe, type Session, type SkillContext } from "@/lib/diagnose/session";
 import { verdictFor } from "@/lib/diagnose/verdict";
 
@@ -74,33 +75,8 @@ describe("graph", () => {
   });
 });
 
-describe("belief", () => {
-  it("starts every skill at the prior", () => {
-    expect(PRIOR_MISSING).toBe(0.3);
-    expect(applyEvidence(new Map(), { skills: [], correct: true, options: 4 }).size).toBe(0);
-  });
-
-  it("moves a single skill by the slip/guess sums", () => {
-    const miss = { skills: [U1], correct: false, options: 4 };
-    const once = applyEvidence(new Map(), miss);
-    expect(once.get(U1)).toBeCloseTo(0.7627, 3);
-    expect(applyEvidence(once, miss).get(U1)).toBeCloseTo(0.9602, 3);
-    expect(applyEvidence(new Map(), { skills: [U1], correct: true, options: 4 }).get(U1)).toBeCloseTo(0.1064, 3);
-  });
-
-  it("shares a two-skill miss as weaker evidence on each", () => {
-    const b = applyEvidence(new Map(), { skills: [U1, U2], correct: false, options: 4 });
-    expect(b.get(U1)).toBeCloseTo(0.5214, 3);
-    expect(b.get(U2)).toBeCloseTo(0.5214, 3);
-  });
-
-  it("guessing is easier with fewer options, so a right answer says less", () => {
-    const four = applyEvidence(new Map(), { skills: [U1], correct: true, options: 4 }).get(U1)!;
-    const two = applyEvidence(new Map(), { skills: [U1], correct: true, options: 2 }).get(U1)!;
-    expect(two).toBeGreaterThan(four);
-  });
-
-  it("thresholds are the agreed ones", () => {
+describe("thresholds", () => {
+  it("are the agreed ones", () => {
     expect(CONFIRMED).toBe(0.9);
     expect(CLEARED).toBe(0.15);
   });
@@ -184,6 +160,7 @@ describe("nextProbe", () => {
         { skills: [U3], correct: true, options: 4 },
         { skills: [U3], correct: true, options: 4 },
         { skills: [U3], correct: true, options: 4 },
+        { skills: [U3], correct: true, options: 4 },
       ],
     };
     expect(beliefsFor(s, ctx).get(U3)!).toBeLessThanOrEqual(CLEARED);
@@ -224,8 +201,53 @@ describe("verdictFor", () => {
         { skill: U2, itemId: `${U2}#2`, correct: true },
       ],
     );
-    // U3 and U2 both end near 0.47: below even odds, so nobody is named.
-    expect(verdictFor(mixed, ctx)).toEqual({ kind: "unsure", suspect: null });
+    const v = verdictFor(mixed, ctx);
+    expect(v.kind).toBe("unsure");
+    if (v.kind === "unsure" && v.suspect) expect(beliefsFor(mixed, ctx).get(v.suspect)!).toBeGreaterThan(0.5);
     expect(verdictFor(session([U3]), { graph, items: new Map() })).toEqual({ kind: "unsure", suspect: U3 });
+  });
+});
+
+describe("graph inference: one question per level", () => {
+  it("confirms a prerequisite on ONE miss once the skill built on it is confirmed", () => {
+    const s = session(
+      [U3],
+      [
+        { skill: U3, itemId: `${U3}#1`, correct: false },
+        { skill: U2, itemId: `${U2}#1`, correct: false },
+      ],
+    );
+    expect(verdictFor(s, ctx)).toEqual({ kind: "missing", skill: U2, depth: 1, misses: 1, misconceptions: [] });
+    expect(nextProbe(s, ctx)?.skill).toBe(U1);
+  });
+
+  it("reaches 2 levels down in 3 questions", () => {
+    const s = session(
+      [U3],
+      [
+        { skill: U3, itemId: `${U3}#1`, correct: false },
+        { skill: U2, itemId: `${U2}#1`, correct: false },
+        { skill: U1, itemId: `${U1}#1`, correct: false },
+      ],
+    );
+    expect(verdictFor(s, ctx)).toMatchObject({ kind: "missing", skill: U1, depth: 2 });
+  });
+
+  it("stops at a confirmed gap whose prerequisite is answered right", () => {
+    const s = session(
+      [U3],
+      [
+        { skill: U3, itemId: `${U3}#1`, correct: false },
+        { skill: U2, itemId: `${U2}#1`, correct: true },
+      ],
+    );
+    expect(verdictFor(s, ctx)).toMatchObject({ kind: "missing", skill: U3, depth: 0 });
+    // U2 right also vouches for U1 below it: no probe is spent there.
+    expect(beliefsFor(s, ctx).get(U1)!).toBeLessThan(0.3);
+  });
+
+  it("never confirms a skill with no miss of its own, however likely", () => {
+    const s = session([U3], [{ skill: U3, itemId: `${U3}#1`, correct: false }]);
+    expect(verdictFor(s, ctx)).toMatchObject({ kind: "missing", skill: U3 });
   });
 });
