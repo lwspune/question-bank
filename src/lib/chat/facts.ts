@@ -19,6 +19,7 @@ import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
+import { DIAGNOSE_V_FACT } from "@/lib/diagnose/run";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
 import { CART_V_FACT } from "@/lib/cart/vFact";
@@ -294,6 +295,7 @@ export const NAV_FACTS: readonly string[] = [
   "/contact: how to write to the team. /feedback (Send feedback, in the account menu): send the team a request (a missing exam, chapter or feature) or a problem with the site; the team's replies show there. V can also pass one on: a signed-in student can just tell V.",
   "Report (a small flag button) is on every past question: the bank, question pages, past papers, /board, mock review, /drill and guide examples. A signed-in student taps it for a wrong answer key, a wrong solution, a typo or a missing figure, and it goes straight to the team (up to 30 reports a day).",
   "\"How was this?\" (Useful, Okay or Not useful, with an optional line) may show at the end of a drill, a notes checkpoint, a Learn lesson or a download, at most once a day. It goes to the team.",
+  DIAGNOSE_V_FACT,
   "/refunds, /terms, /privacy: the refund policy, the terms of use and the privacy policy.",
   "/app: how to install the PYQ Vault app. There is no app in the Play Store or App Store, but the site installs like one: on Android, /app has an Install button (or Chrome's three-dot menu, then Add to Home screen); on iPhone, Safari's Share button, then Add to Home Screen. It then opens from the home screen in its own window, like an app.",
   // The teacher site's www page, once live (lib/teacher/landing TEACHER_SITE_LIVE).

@@ -10,6 +10,7 @@ import { fromReviewItem } from "@/lib/present/viewModel";
 import type { ReviewItem } from "@/lib/mocks/service";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import AskVButton from "@/components/chat/AskVButton";
+import FindWhatsMissing from "@/components/diagnose/FindWhatsMissing";
 import { askedFromReview } from "@/lib/chat/askVEvent";
 import { BilingualOption, BilingualSolution, BilingualStem, QuestionLangSwitch } from "@/components/i18n/BilingualText";
 import { altLangOf, altLangOfAny } from "@/lib/i18n/bilingual";
@@ -43,9 +44,12 @@ export default function AttemptReviewList({
   supabaseUrl,
   recordRepeat = "tap",
   pace,
+  diagnosable,
 }: {
   items: ReviewItem[];
   supabaseUrl: string;
+  /** Questions a wrong answer can start "Find what's missing" from (lib/diagnose); the student's own view only. */
+  diagnosable?: readonly string[];
   /** The paper's length and size: each card then shows the time spent beside its pace. */
   pace?: { durationSecs: number; totalQuestions: number };
   /** "none" on a staff view of a student's attempt, so staff taps are not counted as the student's. */
@@ -63,7 +67,14 @@ export default function AttemptReviewList({
       )}
       <ol className="mt-4 space-y-4">
         {items.map((item) => (
-          <ReviewCard key={item.position} item={item} supabaseUrl={supabaseUrl} recordRepeat={recordRepeat} pace={pace} />
+          <ReviewCard
+            key={item.position}
+            item={item}
+            supabaseUrl={supabaseUrl}
+            recordRepeat={recordRepeat}
+            pace={pace}
+            diagnose={item.verdict === -1 && !item.grace && (diagnosable?.includes(item.questionId) ?? false)}
+          />
         ))}
       </ol>
     </PresentRegistry>
@@ -75,11 +86,14 @@ function ReviewCard({
   supabaseUrl,
   recordRepeat,
   pace,
+  diagnose = false,
 }: {
   item: ReviewItem;
   supabaseUrl: string;
   recordRepeat: "tap" | "none";
   pace?: { durationSecs: number; totalQuestions: number };
+  /** Show "Find what's missing": a wrong answer on a question the pilot covers. */
+  diagnose?: boolean;
 }) {
   const timeLine = pace ? questionTimeLine(item.timeSpentSecs ?? 0, pace.durationSecs, pace.totalQuestions) : null;
   const isMsq = item.format === "msq";
@@ -262,6 +276,11 @@ function ReviewCard({
       )}
       {/* Not on a grace question: it has no valid key to explain. */}
       {/* What they picked, entered or skipped, so V does not ask a skipper "which option did you pick?" (2026-10-24). */}
+      {diagnose && (
+        <div className="mt-3">
+          <FindWhatsMissing questionId={item.questionId} source="mock" />
+        </div>
+      )}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         {!item.grace && <AskVButton questionId={item.questionId} {...askedFromReview(item)} />}
         {/* Reviewing a mock is where a wrong key is noticed (2026-12-04). */}
