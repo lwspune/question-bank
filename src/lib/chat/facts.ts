@@ -19,7 +19,7 @@ import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
-import { DIAGNOSE_V_FACT } from "@/lib/diagnose/run";
+import { DIAGNOSE_V_FACT } from "@/lib/diagnose/nda-maths";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
 import { CART_V_FACT } from "@/lib/cart/vFact";

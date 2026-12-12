@@ -1,0 +1,15 @@
+/**
+ * "Find what's missing" over NDA Maths: every chapter map the button runs on. Owner, 2026-12-12:
+ * the whole subject, mapped chapter by chapter and live in batches, so a chapter's button
+ * appears once its map is listed here (tests/diagnose-nda-maths-data.test.ts checks each one).
+ */
+import { configFromMaps, type ChapterMap } from "../pilot";
+import { diagnoseVFact } from "../run";
+import { TRIGONOMETRIC_IDENTITIES } from "./trigonometric-identities";
+
+export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES];
+
+export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, "nda-maths");
+
+/** V's sentence on the button (CLAUDE.md: V is told about every button a student meets). */
+export const DIAGNOSE_V_FACT = diagnoseVFact(NDA_MATHS_MAPS.map((m) => m.bankChapter));
