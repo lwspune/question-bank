@@ -59,22 +59,25 @@ echo "== code"
 tag="r${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 zip_up() { (cd "$1" && zip -qr -X "$RUNNER_TEMP/$2.zip" .) && aws s3 cp "$RUNNER_TEMP/$2.zip" "s3://$BUCKET/_code/$tag-$2.zip" --only-show-errors; echo "_code/$tag-$2.zip"; }
 size_mb=$(du -sm "$SERVER" | cut -f1)
-if [ "$size_mb" -le 249 ]; then
-  MODE=zip
-  CODE=$(zip_up "$SERVER" server | tail -n 1)
-else
-  MODE=image
-  printf 'FROM public.ecr.aws/lambda/nodejs:24\nCOPY . ${LAMBDA_TASK_ROOT}/\nCMD ["index.handler"]\n' > "$RUNNER_TEMP/Dockerfile"
-  aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}" >/dev/null
-  docker build -q -f "$RUNNER_TEMP/Dockerfile" -t "$REPO:$tag" "$SERVER"
-  docker push -q "$REPO:$tag" >/dev/null
-  CODE="$REPO@$(aws ecr describe-images --repository-name pyqvault-prod-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)"
-fi
-# The server's chip (cost, owner 2026-12-11): ARM when the bundle is plain JavaScript, else x86 with a
-# warning, so a compiled add-on never lands on the wrong chip (scripts/aws/server-arch.mjs).
+# The server ships as a container image, always (bundle plan Part 3, owner 2026-12-10): Lambda caps a
+# zip at 250 MB unzipped and the bundle reached 245 MB; an image may be 10 GB. The image's function
+# has its own name (prod-template.mjs), so the move from the zip made a new function.
+MODE=image
+# The server's chip FIRST (cost, owner 2026-12-11): ARM when the bundle is plain JavaScript, else x86
+# with a warning, so a compiled add-on never lands on the wrong chip (scripts/aws/server-arch.mjs).
 ARCH=$(node scripts/aws/server-arch.mjs "$SERVER" "$MODE")
 if [ "$ARCH" != "arm64" ]; then echo "::warning::server stays on x86 (the reason is printed above): it costs 20% more per second than ARM"; fi
 echo "server chip: $ARCH"
+PLATFORM=amd64; [ "$ARCH" = "arm64" ] && PLATFORM=arm64
+# FROM + COPY only, so building for the other chip runs nothing and needs no emulator. Lambda refuses
+# an image index carrying a provenance or SBOM entry, so the build leaves both out.
+printf 'FROM public.ecr.aws/lambda/nodejs:24\nCOPY . ${LAMBDA_TASK_ROOT}/\nCMD ["index.handler"]\n' > "$RUNNER_TEMP/Dockerfile"
+aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}" >/dev/null
+docker build -q --platform "linux/$PLATFORM" --provenance=false --sbom=false -f "$RUNNER_TEMP/Dockerfile" -t "$REPO:$tag" "$SERVER"
+built=$(docker image inspect --format '{{.Architecture}}' "$REPO:$tag")
+[ "$built" = "$PLATFORM" ] || { echo "::error::the server image was built for $built, not $PLATFORM"; exit 1; }
+docker push -q "$REPO:$tag" >/dev/null
+CODE="$REPO@$(aws ecr describe-images --repository-name pyqvault-prod-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)"
 REVAL=$(zip_up .open-next/revalidation-function revalidation | tail -n 1)
 INIT=$(zip_up .open-next/dynamodb-provider init | tail -n 1)
 echo "server ${size_mb} MB unzipped -> $MODE ($CODE); rebuild $REVAL; init $INIT"

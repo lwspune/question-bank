@@ -6,7 +6,9 @@
 // second, and since headless Chrome moved to the PDF function (2026-12-11) the server is plain
 // JavaScript. But the bundle is built on GitHub's x86 machine, so a compiled add-on in it (a `.node`
 // file or any Linux binary) would be x86-only and break on ARM: then the server stays on x86 and the
-// deploy warns, instead of taking the site down. A container image stays on x86 too (built for x86).
+// deploy warns, instead of taking the site down. The rule is the same for a container image (bundle
+// plan Part 3, 2026-12-12): the deploy builds the image for the chip picked here, so only a compiled
+// add-on keeps it on x86.
 import { readdirSync, openSync, readSync, closeSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -16,7 +18,7 @@ import { pathToFileURL } from "node:url";
  * @returns {{ arch: "arm64" | "x86_64", reason: string }}
  */
 export function pickServerArch({ codeMode, nativeFiles }) {
-  if (codeMode !== "zip") return { arch: "x86_64", reason: "the container image is built for x86" };
+  if (!["zip", "image"].includes(codeMode)) throw new Error(`code type not allowed: ${codeMode}`);
   if (nativeFiles.length) {
     const shown = nativeFiles.slice(0, 10).join(", ");
     return { arch: "x86_64", reason: `${nativeFiles.length} compiled file(s) in the bundle: ${shown}${nativeFiles.length > 10 ? ", ..." : ""}` };
@@ -56,7 +58,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     console.error("usage: server-arch.mjs <server bundle dir> <zip|image>");
     process.exit(2);
   }
-  const { arch, reason } = pickServerArch({ codeMode, nativeFiles: codeMode === "zip" ? findNativeFiles(dir) : [] });
+  const { arch, reason } = pickServerArch({ codeMode, nativeFiles: findNativeFiles(dir) });
   if (reason) console.error(`server stays on x86: ${reason}`);
   console.log(arch);
 }
