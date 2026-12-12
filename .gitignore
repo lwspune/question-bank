@@ -23,7 +23,11 @@ next-env.d.ts
 
 .vscode/
 .idea/
-.claude/
+# Claude Code: .claude/settings.json and any commands or skills here are shared, because cloud
+# sessions read them from the repo (owner, 2026-12-12). Personal and machine-local files stay out.
+.claude/settings.local.json
+.claude/*.local.*
+.claude/worktrees/
 .DS_Store
 Thumbs.db
 
