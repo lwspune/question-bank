@@ -185,6 +185,14 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
           node -e 'const o=require("./.open-next/open-next.output.json");console.log("origins:",Object.keys(o.origins).join(", "),"| streaming:",o.origins.default.streaming,"| behaviours:",o.behaviors.map(b=>b.pattern+">"+b.origin).join(" "))' | tee -a "$GITHUB_STEP_SUMMARY"
+          # Chrome belongs to the PDF function only (tests/pdf-trace-includes.test.ts). On 2026-12-12 it
+          # stayed in the main server too (245 of its 250 MB) and only the size line above said so.
+          P=.open-next/server-functions/pdf
+          if [ -d $P ] && [ -d $S/node_modules/@sparticuz ]; then
+            echo "::error::headless Chrome is in the main server function as well as the pdf function: a tracing include reaches a route outside scripts/aws/pdfFunction.mjs (see next.config.mjs)"
+            find $S/node_modules/@sparticuz -type f | head -n 10
+            exit 1
+          fi
 
       - name: No placeholder or service key in the built output
         if: inputs.from_run == ''
