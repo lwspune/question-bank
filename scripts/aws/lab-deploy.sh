@@ -73,7 +73,8 @@ aws s3 sync .open-next/assets "s3://$BUCKET/_assets/" --only-show-errors --delet
   --cache-control "public,max-age=0,s-maxage=31536000,must-revalidate"
 aws s3 sync .open-next/assets/_next "s3://$BUCKET/_assets/_next/" --only-show-errors \
   --cache-control "public,max-age=31536000,immutable"
-if [ -d .open-next/cache ]; then
+# A production build tried in the lab (SKIP_STORED_PAGES=1) answers 403 here, so its 4.9 GB of pages stay out.
+if [ -d .open-next/cache ] && [ "${SKIP_STORED_PAGES:-}" != "1" ]; then
   aws s3 sync .open-next/cache "s3://$BUCKET/_cache/" --only-show-errors
   echo "stored pages: $(find .open-next/cache -type f | wc -l) files"
 fi
