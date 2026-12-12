@@ -596,6 +596,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     secondLang: "bn",
     defaultLang: "en",
     hasMocks: true, // one mock per booklet (wbjee-<year>-maths, wbjee-<year>-physics-chemistry)
+    mixedFormats: true, // category III is multiple-select (msq) beside single-correct MCQs
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,
