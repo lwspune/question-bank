@@ -136,11 +136,17 @@ describe.skipIf(!HAS_ENV)("V usage page reads (migration 0300)", () => {
     const second = await listConversationPage({ before: first.older, limit: 1 });
     expect(second.conversations.map((c) => c.conversationId)).toEqual([convB]);
 
-    const rest = await listConversationPage({ before: second.older, limit: 50 });
-    const ids = rest.conversations.map((c) => c.conversationId);
-    expect(ids).not.toContain(convA);
-    expect(ids).not.toContain(convB);
-    expect(ids).not.toContain(convNoReply);
+    // On a freshly reset test db A and B are the only conversations, so B's page
+    // is the last (older is null) and asking with a null cursor would start over
+    // at the newest (CI, 2026-12-12). The unanswered one, newer than A, is already
+    // shown left out by A heading the first page.
+    if (second.older !== null) {
+      const rest = await listConversationPage({ before: second.older, limit: 50 });
+      const ids = rest.conversations.map((c) => c.conversationId);
+      expect(ids).not.toContain(convA);
+      expect(ids).not.toContain(convB);
+      expect(ids).not.toContain(convNoReply);
+    }
   });
 
   it("pages typed questions newest first, answered or not", async () => {

@@ -990,6 +990,7 @@ export type Database = {
           understood: boolean | null
           understood_at: string | null
           user_id: string | null
+          v_reaction: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1021,6 +1022,7 @@ export type Database = {
           understood?: boolean | null
           understood_at?: string | null
           user_id?: string | null
+          v_reaction?: string | null
         }
         Update: {
           asked_notes_item?: string | null
@@ -1051,6 +1053,7 @@ export type Database = {
           understood?: boolean | null
           understood_at?: string | null
           user_id?: string | null
+          v_reaction?: string | null
         }
         Relationships: [
           {

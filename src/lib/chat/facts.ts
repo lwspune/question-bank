@@ -13,6 +13,7 @@ import { teacherLandingNavFacts } from "@/lib/teacher/landing";
 import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
+import { V_REACTION_FACT } from "./reaction";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
 import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
@@ -249,6 +250,7 @@ function learnLine(): string {
  *  was no homework section). A page that changes what it does keeps its
  *  address, so update its line here in the same branch. */
 export const NAV_FACTS: readonly string[] = [
+  V_REACTION_FACT,
   `/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover. ${COMMON_TRAP_V_FACT}`,
   CART_V_FACT,
   "/mock: real past papers as timed, auto-graded online tests.",
@@ -308,6 +310,7 @@ export const NAV_FACTS: readonly string[] = [
  * exam's mocks, chapters and notes pages are in its EXAMS and NOTES lines.
  */
 export const INTL_NAV_FACTS: readonly string[] = [
+  V_REACTION_FACT,
   "/browse: filter and preview the question bank by exam, subject, chapter and year (free, no account needed).",
   `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
