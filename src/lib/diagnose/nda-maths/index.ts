@@ -9,13 +9,15 @@ import { BINOMIAL_THEOREM } from "./binomial-theorem";
 import { COMPLEX_NUMBERS } from "./complex-numbers";
 import { LOGARITHMS } from "./logarithms";
 import { MATRICES_DETERMINANTS } from "./matrices-determinants";
+import { PERMUTATION_COMBINATION } from "./permutation-combination";
 import { PROBABILITY_MAP } from "./probability";
 import { QUADRATIC_EQUATIONS } from "./quadratic-equations";
 import { SEQUENCE_SERIES } from "./sequence-series";
 import { SETS_RELATIONS } from "./sets-relations";
+import { STATISTICS } from "./statistics";
 import { TRIGONOMETRIC_IDENTITIES } from "./trigonometric-identities";
 
-export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS, PROBABILITY_MAP, BINOMIAL_THEOREM, LOGARITHMS, QUADRATIC_EQUATIONS, SEQUENCE_SERIES];
+export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS, PROBABILITY_MAP, BINOMIAL_THEOREM, LOGARITHMS, QUADRATIC_EQUATIONS, SEQUENCE_SERIES, PERMUTATION_COMBINATION, STATISTICS];
 
 export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, "nda-maths");
 
