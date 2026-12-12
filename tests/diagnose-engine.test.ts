@@ -12,12 +12,15 @@
  *    skill more than twice or the same question twice; stops once a root gap is confirmed;
  *  - verdict: "missing X" only with 2+ clean misses on X and p >= 0.9, or one clean miss, a
  *    confirmed skill built on X and p >= 0.85 (the deepest such skill wins: deeper = more
- *    basic); "basics ok" only when 2+ probes were all right.
+ *    basic); "basics ok" only when 2+ probes were all right;
+ *  - size: a run never considers more than MAX_NODES skills (the exact count is 2^n): the
+ *    nearest are kept, so a wide graph trims far prerequisites instead of failing the run.
  */
 import { describe, expect, it } from "vitest";
 import { ancestorsWithin, buildGraph, findCycle, skillId } from "@/lib/diagnose/graph";
 import { CLEARED, CONFIRMED } from "@/lib/diagnose/belief";
-import { beliefsFor, nextProbe, type Session, type SkillContext } from "@/lib/diagnose/session";
+import { beliefsFor, candidates, nextProbe, type Session, type SkillContext } from "@/lib/diagnose/session";
+import { MAX_NODES } from "@/lib/diagnose/network";
 import { verdictFor } from "@/lib/diagnose/verdict";
 
 // Two chapters. Upper: U3 <- U2 <- U1 (U3 needs U2 needs U1). Lower: L2 <- L1.
@@ -72,6 +75,32 @@ describe("graph", () => {
     expect(cycle).not.toBeNull();
     expect(new Set(cycle)).toEqual(new Set(["a", "b", "c"]));
     expect(ancestorsWithin(loop, ["a"], 10).size).toBe(3);
+  });
+});
+
+describe("size limit", () => {
+  it("keeps the nearest MAX_NODES skills and still answers on a wide graph", () => {
+    // Three start skills, each needing 4 prerequisites, each of those needing 2 more: 3 + 12 + 24.
+    const edges: { skill: string; needs: string }[] = [];
+    const start = ["w/C01", "w/C02", "w/C03"];
+    start.forEach((s, i) => {
+      for (let j = 0; j < 4; j++) {
+        const mid = `m${i}${j}/C01`;
+        edges.push({ skill: s, needs: mid });
+        for (let k = 0; k < 2; k++) edges.push({ skill: mid, needs: `d${i}${j}${k}/C01` });
+      }
+    });
+    const wide = buildGraph(edges);
+    const items = new Map([...new Set(edges.flatMap((e) => [e.skill, e.needs]))].map((s) => [s, [`${s}#1`, `${s}#2`]]));
+    const c: SkillContext = { graph: wide, items };
+    const s = session(start);
+    const kept = candidates(s, c);
+    expect(kept.size).toBe(MAX_NODES);
+    for (const st of start) expect(kept.get(st)).toBe(0);
+    // Every level-1 prerequisite is kept before any level-2 one.
+    expect([...kept.values()].filter((d) => d === 1)).toHaveLength(12);
+    expect(() => nextProbe(s, c)).not.toThrow();
+    expect(nextProbe(s, c)).not.toBeNull();
   });
 });
 
