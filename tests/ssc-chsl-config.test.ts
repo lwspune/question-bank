@@ -89,8 +89,9 @@ describe("SSC CGL registry, untouched by CHSL", () => {
       .filter((x) => (x.day.exam ?? "cgl") === "cgl")
       .map((x) => [x.dir, x.file.replace(/\\/g, "/"), x.shift ?? null, x.pages ?? null]);
     // Re-pinned 2026-12-08 when the source root moved LWS_Pune -> PYQVault (same files; the
-    // old root gives the old pin 06d1f119562e60b7).
-    expect(createHash("sha256").update(JSON.stringify(files)).digest("hex").slice(0, 16)).toBe("e478f1d20438d340");
+    // old root gives the old pin 06d1f119562e60b7), and 2026-12-12 when it moved again to
+    // PYQVault\PYQs (same files; the 12-08 root gives e478f1d20438d340).
+    expect(createHash("sha256").update(JSON.stringify(files)).digest("hex").slice(0, 16)).toBe("f89de02218b62060");
   });
 });
 
