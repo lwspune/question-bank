@@ -7,10 +7,11 @@ import { configFromMaps, type ChapterMap } from "../pilot";
 import { diagnoseVFact } from "../run";
 import { COMPLEX_NUMBERS } from "./complex-numbers";
 import { MATRICES_DETERMINANTS } from "./matrices-determinants";
+import { PROBABILITY_MAP } from "./probability";
 import { SETS_RELATIONS } from "./sets-relations";
 import { TRIGONOMETRIC_IDENTITIES } from "./trigonometric-identities";
 
-export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS];
+export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS, PROBABILITY_MAP];
 
 export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, "nda-maths");
 
