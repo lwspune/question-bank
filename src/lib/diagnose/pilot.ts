@@ -28,6 +28,11 @@ export type ChapterMap = {
   cross: CrossLink[];
 };
 
+/** A maker of one Learn chapter's references: `const dm = learnChapter("determinants-and-matrices")`. */
+export function learnChapter(chapter: string): (code: string, title: string) => SkillRef {
+  return (code, title) => ({ chapter, code, title });
+}
+
 export function refSkill(ref: SkillRef): SkillId {
   return skillId(ref.chapter, ref.code);
 }

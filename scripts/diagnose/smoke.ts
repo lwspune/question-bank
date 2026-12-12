@@ -79,7 +79,8 @@ async function main() {
     for (const k of dbKeys) if (!fileKeys.has(k)) fail(`cross link in the DB but not the files: ${k}`);
     console.log(`cross links: ${dbKeys.size} in the DB, ${fileKeys.size} in the files`);
   }
-  const ctx = contextFrom(loaded, fileCross);
+  // Simulate on the files' links: the graph the next seed writes (any gap is a failure above).
+  const ctx = contextFrom({ ...loaded, cross: null }, fileCross);
 
   // 3. No cycle.
   const cycle = findCycle(ctx.graph);
