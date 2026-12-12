@@ -26,6 +26,10 @@
  * a later one is stored with the sign-in reply and no AI call
  * (`signInRequired`). Since 2026-10-18 an AI reply that only asks back (no
  * links) leaves the question unused, up to ANON_FREE_REPLIES_MAX times.
+ *
+ * Reactions (2026-12-12, migration 0350): a message that is only "thanks" or
+ * "ok" gets V's emoji on it (`reaction`) and no reply or AI call
+ * (lib/chat/reaction.ts). It never uses up a visitor's question.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -44,6 +48,7 @@ import {
 import { validateChatMessage } from "@/lib/chat/validate";
 import { maskPersonal } from "@/lib/chat/maskPersonal";
 import { abuseReply, isAbusive } from "@/lib/chat/abuse";
+import { reactionFor } from "@/lib/chat/reaction";
 import { TYPED_QUESTION_REPLY } from "@/lib/chat/typed";
 import { personBucket } from "@/lib/chat/settings";
 import { readChatSettings, countAiAnswersToday } from "@/lib/chat/settingsAdmin";
@@ -53,6 +58,7 @@ import {
   currentSession,
   findReplyTarget,
   isConversationId,
+  lastVReply,
   modelHistory,
   replyContext,
   stepQuestionIdOf,
@@ -336,6 +342,25 @@ export async function POST(request: NextRequest) {
           : { ok: true, reply: null, links: [], id, source: "fallback", silent: true },
         { status: 200 }
       );
+    }
+
+    // "Thanks" or "ok" (owner, 2026-12-12, 0350): V's emoji on the message, no reply and no AI call. Never with a
+    // tapped question (that "ok" is about it), and before the visitor check, so it never uses up their question.
+    const reaction = raw.question ? null : reactionFor(message, lastVReply(session));
+    if (reaction) {
+      const id = await recordChatInteraction(admin, {
+        eventType: "typed_question",
+        message,
+        userId,
+        vReaction: reaction,
+        conversationId,
+        pagePath,
+        site,
+        country,
+        replyToId: replyTarget?.id ?? null,
+        replyToStep: replyStep,
+      });
+      return NextResponse.json({ ok: true, reply: null, links: [], id, reaction }, { status: 200 });
     }
 
     // A signed-out visitor's second question: kept (it shows what visitors want), answered with sign-in.

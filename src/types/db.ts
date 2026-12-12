@@ -990,6 +990,7 @@ export type Database = {
           understood: boolean | null
           understood_at: string | null
           user_id: string | null
+          v_reaction: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1021,6 +1022,7 @@ export type Database = {
           understood?: boolean | null
           understood_at?: string | null
           user_id?: string | null
+          v_reaction?: string | null
         }
         Update: {
           asked_notes_item?: string | null
@@ -1051,6 +1053,7 @@ export type Database = {
           understood?: boolean | null
           understood_at?: string | null
           user_id?: string | null
+          v_reaction?: string | null
         }
         Relationships: [
           {
@@ -2027,6 +2030,77 @@ export type Database = {
           work_mem_bytes?: number | null
         }
         Relationships: []
+      }
+      diagnose_runs: {
+        Row: {
+          created_at: string
+          direct_skills: string[]
+          finished_at: string | null
+          history: NonNullable<Json>
+          id: string
+          lesson_opened_at: string | null
+          pending_item: string | null
+          pending_skill: string | null
+          probes: NonNullable<Json>
+          question_id: string
+          source: string
+          user_id: string
+          verdict: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          direct_skills: string[]
+          finished_at?: string | null
+          history?: NonNullable<Json>
+          id?: string
+          lesson_opened_at?: string | null
+          pending_item?: string | null
+          pending_skill?: string | null
+          probes?: NonNullable<Json>
+          question_id: string
+          source: string
+          user_id: string
+          verdict?: Json | null
+        }
+        Update: {
+          created_at?: string
+          direct_skills?: string[]
+          finished_at?: string | null
+          history?: NonNullable<Json>
+          id?: string
+          lesson_opened_at?: string | null
+          pending_item?: string | null
+          pending_skill?: string | null
+          probes?: NonNullable<Json>
+          question_id?: string
+          source?: string
+          user_id?: string
+          verdict?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "diagnose_runs_pending_item_fkey"
+            columns: ["pending_item"]
+            isOneToOne: false
+            referencedRelation: "learn_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "diagnose_runs_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "diagnose_runs_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ebook_downloads: {
         Row: {
@@ -3305,6 +3379,40 @@ export type Database = {
           title?: string
         }
         Relationships: []
+      }
+      learn_concept_cross_prereqs: {
+        Row: {
+          concept_id: string
+          created_at: string
+          prereq_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          concept_id: string
+          created_at?: string
+          prereq_id: string
+        }
+        Update: {
+          concept_id?: string
+          created_at?: string
+          prereq_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learn_concept_cross_prereqs_concept_id_fkey"
+            columns: ["concept_id"]
+            isOneToOne: false
+            referencedRelation: "learn_concepts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learn_concept_cross_prereqs_prereq_id_fkey"
+            columns: ["prereq_id"]
+            isOneToOne: false
+            referencedRelation: "learn_concepts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       learn_concept_prereqs: {
         Row: {
@@ -8179,6 +8287,12 @@ export type Database = {
         Returns: Json
       }
       learn_concept_ancestors: {
+        Args: { p_concept: string }
+        Returns: {
+          id: string
+        }[]
+      }
+      learn_concept_ancestors_all: {
         Args: { p_concept: string }
         Returns: {
           id: string

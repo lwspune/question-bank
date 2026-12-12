@@ -8,6 +8,7 @@ import BlockText from "@/components/math/BlockText";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
 import { drillRef } from "@/lib/feedback/studyMoments";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
+import FindWhatsMissing from "@/components/diagnose/FindWhatsMissing";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,7 @@ export default function DrillRunner({
   supabaseUrl,
   scope = null,
   remind = null,
+  diagnosable = [],
 }: {
   questions: ServedQuestion[];
   dueTotal: number;
@@ -63,6 +65,8 @@ export default function DrillRunner({
   /** The reminder ask for the end screen, when this student has never
    *  answered it (lib/profile/push); null asks nothing. */
   remind?: { vapidKey: string } | null;
+  /** Questions a wrong answer can start "Find what's missing" from (lib/diagnose). */
+  diagnosable?: readonly string[];
 }) {
   const [index, setIndex] = useState(0);
   const [verdicts, setVerdicts] = useState<Record<string, AnswerOutcome & { chose: string }>>({});
@@ -449,6 +453,12 @@ export default function DrillRunner({
                     </>
                   }
                 />
+              )}
+              {!written && !answered.correct && diagnosable.includes(question.id) && (
+                <div className="mt-3">
+                  {/* Keyed by question: a new question gets a fresh panel, not the last one's run. */}
+                  <FindWhatsMissing key={question.id} questionId={question.id} source="drill" missedText={question.text} />
+                </div>
               )}
               {/* Students spot a wrong key here first (2026-12-04). */}
               <div className="mt-3 flex justify-end">

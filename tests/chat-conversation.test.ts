@@ -16,6 +16,7 @@ import {
   findReplyTarget,
   replyContext,
   quoteSnippet,
+  lastVReply,
   SESSION_IDLE_MS,
   type ConversationRow,
 } from "@/lib/chat/conversation";
@@ -467,5 +468,72 @@ describe("toolCallsForStorage", () => {
     expect(toolCallsForStorage(big)).toEqual([{ name: "find_chapters", input: { query: "a" } }]);
     const huge = [{ name: "find_chapters", input: { query: "अ".repeat(3000) } }];
     expect(toolCallsForStorage(huge)).toBeNull();
+  });
+});
+
+// V reacts to "thanks" and "ok" (2026-12-12, migration 0350): a row with the student's message, V's
+// emoji and no reply. It belongs to the conversation, but V never remembers it and it is never replied to.
+describe("V's reactions (0350)", () => {
+  function reacted(at: string, message: string, reaction: "thanks" | "like", extra: Partial<ConversationRow> = {}): ConversationRow {
+    return typed(at, message, "", { reply: null, replySource: null, vReaction: reaction, ...extra });
+  }
+  const rows = [
+    typed("2026-12-12T07:00:00Z", "explain q5", "Here is q5."),
+    reacted("2026-12-12T07:01:00Z", "Thank you", "thanks"),
+  ];
+
+  it("shows in the student's history as their message with V's emoji, and no reply bubble", () => {
+    expect(historyTurns(rows)).toEqual([
+      { role: "user", text: "explain q5" },
+      expect.objectContaining({ role: "assistant", text: "Here is q5." }),
+      { role: "user", text: "Thank you", reaction: "thanks" },
+    ]);
+  });
+
+  it("is never part of what V remembers", () => {
+    expect(modelHistory(rows)).toEqual([
+      { role: "user", content: "explain q5" },
+      { role: "assistant", content: "Here is q5." },
+    ]);
+  });
+
+  it("cannot be replied to", () => {
+    expect(findReplyTarget(rows, "id-2026-12-12T07:01:00Z")).toBeNull();
+  });
+
+  it("keeps a session going, so a thanks then a question 50 minutes later is one session", () => {
+    const later = [
+      typed("2026-12-12T07:00:00Z", "explain q5", "Here is q5."),
+      reacted("2026-12-12T07:50:00Z", "thanks", "thanks"),
+      typed("2026-12-12T08:40:00Z", "and q6?", "Here is q6."),
+    ];
+    expect(currentSession(later).map((r) => r.message)).toEqual(["explain q5", "thanks", "and q6?"]);
+  });
+
+  it("a conversation that is only a thanks is still a session (today's first message)", () => {
+    expect(currentSession([reacted("2026-12-12T07:15:14Z", "Thank you", "thanks")])).toHaveLength(1);
+    expect(historyTurns([reacted("2026-12-12T07:15:14Z", "Thank you", "thanks")])).toEqual([
+      { role: "user", text: "Thank you", reaction: "thanks" },
+    ]);
+  });
+
+  it("lastVReply skips reactions and finds V's last words", () => {
+    expect(lastVReply([...rows, reacted("2026-12-12T07:02:00Z", "ok", "like")])).toBe("Here is q5.");
+    expect(lastVReply([reacted("2026-12-12T07:02:00Z", "ok", "like")])).toBeNull();
+    expect(lastVReply([])).toBeNull();
+  });
+
+  it("is drawn on the dashboard as a reaction, and exported with no assistant message", () => {
+    const [c] = groupConversations(rows);
+    expect(c.turns.at(-1)).toMatchObject({ question: "Thank you", reply: "", reaction: "thanks", source: null });
+    expect(c.turns[0].reaction).toBeNull();
+    const messages = JSON.parse(conversationJsonl(c)).messages;
+    expect(messages.at(-1)).toEqual({ role: "user", content: "Thank you", at: "2026-12-12T07:01:00Z", page: "/browse", v_reaction: "thanks" });
+    expect(messages).toHaveLength(3);
+  });
+
+  it("a stored value that is not one of the two is ignored, never drawn", () => {
+    const odd = typed("2026-12-12T07:03:00Z", "ok", "", { reply: null, replySource: null, vReaction: "love" as never });
+    expect(historyTurns([odd])).toEqual([]);
   });
 });
