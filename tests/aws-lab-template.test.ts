@@ -101,6 +101,23 @@ describe("AWS lab CloudFormation template", () => {
     expect(img.Handler).toBeUndefined();
   });
 
+  // Part 3 rehearsal (2026-12-12): the lab makes the same zip-to-image move as production, so the
+  // image gets its own name (CloudFormation refuses to replace a custom-named function) and its chip.
+  it("names the server by its code type, keeps both log groups, and runs the chip it is given", () => {
+    const zip = buildTemplate(base).Resources;
+    const img = buildTemplate({ ...base, codeMode: "image", serverArch: "arm64" }).Resources;
+    expect(zip.ServerFunction.Properties.FunctionName).toBe("pyqvault-lab-server");
+    expect(img.ServerFunction.Properties.FunctionName).toBe("pyqvault-lab-server-image");
+    for (const r of [zip, img]) {
+      expect(r.ServerLogs.Properties.LogGroupName).toBe("/aws/lambda/pyqvault-lab-server");
+      expect(r.ServerImageLogs.Properties.LogGroupName).toBe("/aws/lambda/pyqvault-lab-server-image");
+    }
+    expect(img.ServerFunction.DependsOn).toEqual(["ServerImageLogs"]);
+    expect(zip.ServerFunction.Properties.Architectures).toEqual(["x86_64"]);
+    expect(img.ServerFunction.Properties.Architectures).toEqual(["arm64"]);
+    expect(() => buildTemplate({ ...base, serverArch: "arm" as any })).toThrow();
+  });
+
   it("keeps the service key out of the template text (a NoEcho parameter)", () => {
     const t = buildTemplate(base);
     expect(t.Parameters.SupabaseServiceKey.NoEcho).toBe(true);

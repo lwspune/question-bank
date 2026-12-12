@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { buildProdTemplate, settingParamName, NOINDEX_CODE, VIEWER_REQUEST_CODE, CRON_CODE } from "../scripts/aws/prod-template.mjs";
 
 /**
@@ -32,8 +33,8 @@ describe("server size and chip (cost, owner 2026-12-11)", () => {
     expect(server(buildProdTemplate({ ...base, serverArch: "x86_64" })).Architectures).toEqual(["x86_64"]);
   });
 
-  it("refuses ARM for a container image (built for x86) and any other chip name", () => {
-    expect(() => buildProdTemplate({ ...base, codeMode: "image", serverArch: "arm64" })).toThrow(/image/);
+  it("runs a container image on ARM too (the deploy builds the image for the chip), and refuses any other chip name", () => {
+    expect(server(buildProdTemplate({ ...base, codeMode: "image", serverArch: "arm64" })).Architectures).toEqual(["arm64"]);
     expect(() => buildProdTemplate({ ...base, serverArch: "arm" as any })).toThrow();
   });
 
@@ -41,6 +42,58 @@ describe("server size and chip (cost, owner 2026-12-11)", () => {
     const t = buildProdTemplate({ ...base, serverArch: "arm64", output: { ...output, origins: { ...output.origins, pdf: {} } } });
     expect(R(t).PdfFunction.Properties.Architectures).toEqual(["x86_64"]);
     expect(R(t).PdfFunction.Properties.MemorySize).toBe(2048);
+  });
+});
+
+/**
+ * Bundle plan Part 3 (owner 2026-12-10): the server ships as a container image (10 GB limit) instead
+ * of a zip (250 MB unzipped). Zip to image REPLACES the function, and CloudFormation refuses to
+ * replace a custom-named one (2026-12-08), so each code type has its own name: a switch either way is
+ * a new function, made before the old one is deleted.
+ */
+describe("server code: a container image under its own name", () => {
+  const server = (t: any) => R(t).ServerFunction.Properties;
+  const image = () => buildProdTemplate({ ...base, codeMode: "image", serverArch: "arm64" });
+
+  it("names the function by its code type", () => {
+    expect(server(buildProdTemplate(base)).FunctionName).toBe("pyqvault-prod-server");
+    expect(server(image()).FunctionName).toBe("pyqvault-prod-server-image");
+  });
+
+  it("runs the image from the repository by digest, with no runtime or handler of its own", () => {
+    const p = server(image());
+    expect(p.PackageType).toBe("Image");
+    expect(p.Code).toEqual({ ImageUri: { Ref: "CodeRef" } });
+    expect(p.Runtime).toBeUndefined();
+    expect(p.Handler).toBeUndefined();
+  });
+
+  it("keeps both log groups whichever code runs, so a switch never deletes the other's logs", () => {
+    for (const t of [buildProdTemplate(base), image()]) {
+      expect(R(t).ServerLogs.Properties).toEqual({ LogGroupName: "/aws/lambda/pyqvault-prod-server", RetentionInDays: 14 });
+      expect(R(t).ServerImageLogs.Properties).toEqual({ LogGroupName: "/aws/lambda/pyqvault-prod-server-image", RetentionInDays: 14 });
+    }
+    expect(R(buildProdTemplate(base)).ServerFunction.DependsOn).toEqual(["ServerLogs"]);
+    expect(R(image()).ServerFunction.DependsOn).toEqual(["ServerImageLogs"]);
+  });
+
+  it("names the live server function in the outputs, for the workflow's log steps", () => {
+    expect(image().Outputs.ServerFunctionName).toEqual({ Value: { Ref: "ServerFunction" } });
+  });
+
+  // Lambda pulls the image with the REPOSITORY's permission. It adds one itself only when the caller
+  // may edit the repository's policy, so both storage stacks grant it, to this stack's functions only.
+  it.each([
+    ["scripts/aws/prod-storage.json", "pyqvault-prod-*"],
+    ["scripts/aws/lab-storage.json", "pyqvault-lab-*"],
+  ])("%s lets this stack's functions pull the image, and nothing else", (file, fns) => {
+    const repo = JSON.parse(readFileSync(file, "utf8")).Resources.Images.Properties;
+    const [st] = repo.RepositoryPolicyText.Statement;
+    expect(repo.RepositoryPolicyText.Statement).toHaveLength(1);
+    expect(st.Effect).toBe("Allow");
+    expect(st.Principal).toEqual({ Service: "lambda.amazonaws.com" });
+    expect([...st.Action].sort()).toEqual(["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]);
+    expect(st.Condition.StringLike["aws:sourceArn"]).toEqual({ "Fn::Sub": `arn:aws:lambda:\${AWS::Region}:\${AWS::AccountId}:function:${fns}` });
   });
 });
 

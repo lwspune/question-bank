@@ -166,7 +166,7 @@ jobs:
             echo "### Build"
             echo '```'
             echo "peak memory $(grep -h 'Maximum resident' build.log || echo '?'); time $(grep -h 'Elapsed (wall clock)' build.log || echo '?')"
-            echo "server bundle (unzipped, Lambda zip limit 250 MB): $(du -sm $S | cut -f1) MB"
+            echo "server bundle (unzipped; shipped as a container image, 10 GB limit): $(du -sm $S | cut -f1) MB"
             P=.open-next/server-functions/pdf
             if [ -d $P ]; then
               echo "pdf function (unzipped, own 250 MB limit): $(du -sm $P | cut -f1) MB"
@@ -337,7 +337,7 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          for g in pyqvault-prod-server pyqvault-prod-pdf pyqvault-prod-revalidation pyqvault-prod-init; do
+          for g in pyqvault-prod-server-image pyqvault-prod-server pyqvault-prod-pdf pyqvault-prod-revalidation pyqvault-prod-init; do
             echo "== $g"
             aws logs filter-log-events --log-group-name /aws/lambda/$g --start-time $(( ($(date +%s) - 3600) * 1000 )) \
               --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \

@@ -23,6 +23,14 @@ on:
         description: "Deploy the saved build of this run id instead of building (no production read)"
         type: string
         default: ""
+      # 2026-12-12: a production run's saved build can be tried in the lab too (aws-prod.yml saves
+      # it as aws-prod-build). Its pages answer 403 here: the origin guard has no secret in the lab,
+      # which still shows the server started and ran.
+      saved_name:
+        description: "Which saved build from_run names: aws-build (a lab run) or aws-prod-build (a production run)"
+        type: choice
+        options: [aws-build, aws-prod-build]
+        default: aws-build
 
 permissions:
   contents: read
@@ -182,7 +190,7 @@ jobs:
         if: inputs.from_run != ''
         uses: actions/download-artifact@v4
         with:
-          name: aws-build
+          name: ${{ inputs.saved_name || 'aws-build' }}
           run-id: ${{ inputs.from_run }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/saved
@@ -190,7 +198,7 @@ jobs:
       - name: Unpack it
         if: inputs.from_run != ''
         run: |
-          tar -I zstd -xf "$RUNNER_TEMP/saved/aws-build.tar.zst"
+          tar -I zstd -xf "$RUNNER_TEMP/saved/${{ inputs.saved_name || 'aws-build' }}.tar.zst"
           du -sm .open-next
 
       # ---------- deploy ----------
@@ -221,6 +229,7 @@ jobs:
           SB_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SB_ANON: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SB_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SKIP_STORED_PAGES: ${{ inputs.saved_name == 'aws-prod-build' && '1' || '' }}
         run: bash scripts/aws/lab-deploy.sh
 
       # Status, time, cache and edge for a few pages, each asked twice; the noindex header; the
@@ -251,12 +260,22 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # Bundle plan Part 3 (2026-12-12): how long the server image takes to start cold, 3 rounds of 5
+      # starts each. Compared with production's zip (run-times.sh init_ms) before production moves.
+      - name: Cold starts
+        continue-on-error: true
+        run: |
+          { echo "### Cold starts"; echo '```'; bash scripts/aws/cold-starts.sh pyqvault-lab 3 5; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Server log (errors)
         if: always()
         continue-on-error: true
         run: |
-          aws logs filter-log-events --log-group-name /aws/lambda/pyqvault-lab-server --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+          # The server's name depends on its code type (zip or image, 2026-12-12): read it from the stack.
+          fn=$(aws cloudformation describe-stacks --stack-name pyqvault-lab --query "Stacks[0].Outputs[?OutputKey=='ServerFunctionName'].OutputValue" --output text 2>/dev/null || echo pyqvault-lab-server)
+          echo "== $fn"
+          aws logs filter-log-events --log-group-name /aws/lambda/$fn --start-time $(( ($(date +%s) - 3600) * 1000 )) \
             --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \
             | sed -E 's/[A-Za-z0-9_-]{40,}/[long]/g' | cut -c1-300 | head -n 60 || true
-          aws logs filter-log-events --log-group-name /aws/lambda/pyqvault-lab-server --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+          aws logs filter-log-events --log-group-name /aws/lambda/$fn --start-time $(( ($(date +%s) - 3600) * 1000 )) \
             --filter-pattern 'REPORT' --max-items 20 --query 'events[].message' --output text 2>/dev/null | cut -c1-260 | head -n 20 || true
