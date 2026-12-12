@@ -445,5 +445,7 @@ Archived to DECISIONS_HISTORY.md on 2026-11-05 (all ten had their long form ther
 
 ## Operations
 
+**How Claude sessions work here** (git flow, gates, database, ingestion agents, dev servers): [.claude/NOTES.md](.claude/NOTES.md). Read it before starting a task.
+
 Day-to-day runbook lives in **[OPERATIONS.md](OPERATIONS.md)**: monitoring (Vercel/Supabase logs, advisors) · when to upgrade tiers · rate-limit visibility · rotating `SYNC_SHARED_SECRET` · Razorpay env + go-live · managing members (admins/teachers) · flipping question visibility · setting PYQ year/month/comment for a batch · deleting a whole upload.
 

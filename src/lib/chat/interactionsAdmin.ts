@@ -10,6 +10,7 @@ import { groupConversations, toolCallsForStorage, type Conversation, type Conver
 import { takePage } from "./usagePaging";
 import type { ToolCallLog } from "./anthropic";
 import type { PlanSite } from "@/lib/billing/plans";
+import { isVReaction, type VReaction } from "./reaction";
 
 /**
  * Migration 0159: the conversation a row belongs to and the page it came from.
@@ -38,6 +39,8 @@ export type RecordChatInteraction = InConversation &
         replyToId?: string | null;
         /** Migration 0259: the step of that message's explanation it replies to (step chips), 1-based. */
         replyToStep?: number | null;
+        /** Migration 0350: V's emoji on the message instead of a reply (lib/chat/reaction.ts). Never with `reply`. */
+        vReaction?: VReaction;
         reply?: {
           text: string;
           /**
@@ -108,6 +111,7 @@ export async function recordChatInteraction(
         asked_notes_item: input.eventType === "typed_question" ? (input.askedNotesItem ?? null) : null,
         reply_to_id: input.eventType === "typed_question" ? (input.replyToId ?? null) : null,
         reply_to_step: input.eventType === "typed_question" && input.replyToId ? (input.replyToStep ?? null) : null,
+        v_reaction: input.eventType === "typed_question" && !input.reply ? (input.vReaction ?? null) : null,
         user_id: input.userId,
         conversation_id: input.conversationId ?? null,
         page_path: input.pagePath ?? null,
@@ -189,7 +193,7 @@ export async function listTypedQuestions(opts: {
 }
 
 const CONVERSATION_COLUMNS =
-  "id, event_type, question_id, created_at, message, reply, reply_source, reply_links, feedback, conversation_id, page_path, user_id, seen_at, tool_calls, asked_question_id, asked_notes_item, reply_to_id, reply_to_step, understood";
+  "id, event_type, question_id, created_at, message, reply, reply_source, reply_links, feedback, conversation_id, page_path, user_id, seen_at, tool_calls, asked_question_id, asked_notes_item, reply_to_id, reply_to_step, understood, v_reaction";
 
 type RawConversationRow = {
   id: string;
@@ -211,6 +215,7 @@ type RawConversationRow = {
   reply_to_id: string | null;
   reply_to_step: number | null;
   understood: boolean | null;
+  v_reaction: string | null;
 };
 
 function toConversationRow(r: RawConversationRow): ConversationRow & { userId: string | null } {
@@ -234,6 +239,7 @@ function toConversationRow(r: RawConversationRow): ConversationRow & { userId: s
     replyToId: r.reply_to_id,
     replyToStep: r.reply_to_step,
     understood: r.understood,
+    vReaction: isVReaction(r.v_reaction) ? r.v_reaction : null,
     userId: r.user_id,
   };
 }

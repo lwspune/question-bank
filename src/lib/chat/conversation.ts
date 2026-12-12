@@ -8,6 +8,7 @@
  *   historyTurns  the chat window, rebuilt for a signed-in student's device
  *   groupConversations / conversationJsonl  the dashboard and the export
  *   unreadFollowups  late answers (0160) the student has not opened yet
+ *   lastVReply  V's last words in a session, for its reactions (0350)
  *   toolCallsForStorage  what V searched, fitted to its column (0167)
  *
  * Pure. Spec: tests/chat-conversation.test.ts.
@@ -20,6 +21,7 @@ import { parseNotesRefKey } from "./notesItem";
 import { explainedQuestionId } from "./solutionFigure";
 import { isExplanation, notUnderstoodQuestionId } from "./understood";
 import { replyParts, replyStepContext } from "./stepChips";
+import { isVReaction, type VReaction } from "./reaction";
 
 export type ConversationRow = {
   id: string;
@@ -51,6 +53,8 @@ export type ConversationRow = {
   replyToId?: string | null;
   /** The step of that message's explanation it replies to, 1-based (step chips, 0259). */
   replyToStep?: number | null;
+  /** V's emoji on this message instead of a reply (0350, lib/chat/reaction.ts); the row then has no reply. */
+  vReaction?: VReaction | null;
 };
 
 const PAGE_PATH_RE = /^\/[A-Za-z0-9/_.~-]*$/;
@@ -89,11 +93,29 @@ function questionOf(r: ConversationRow): string | null {
   return null;
 }
 
-/** Rows that are an exchange (a question and V's reply), oldest first. */
+/** V reacted to this message with an emoji instead of replying (0350). */
+function reactionOfRow(r: ConversationRow): VReaction | null {
+  return !r.reply && isVReaction(r.vReaction) ? r.vReaction : null;
+}
+
+/**
+ * Rows that are an exchange (a question and V's reply, or V's reaction to it, 0350), oldest first.
+ * A reaction has no reply: anything that reads `reply` filters to `withReply` first.
+ */
 function exchanges<T extends ConversationRow>(rows: readonly T[]): T[] {
   return rows
-    .filter((r) => questionOf(r) && r.reply)
+    .filter((r) => questionOf(r) && (r.reply || reactionOfRow(r)))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
+/** Exchanges V replied to in words: the only ones V remembers or a student can reply to. */
+function withReply<T extends ConversationRow>(rows: readonly T[]): T[] {
+  return exchanges(rows).filter((r) => r.reply);
+}
+
+/** V's last reply among these rows (its reactions skipped), null when it has said nothing yet. */
+export function lastVReply(rows: readonly ConversationRow[]): string | null {
+  return withReply(rows).at(-1)?.reply ?? null;
 }
 
 /**
@@ -139,8 +161,8 @@ function askedCardOfRow(r: ConversationRow, text: string): AskedCard | null {
 }
 
 export function modelHistory(rows: readonly ConversationRow[], keep = MEMORY_EXCHANGES): ModelTurn[] {
-  // Abuse and V's calm line (lib/chat/abuse.ts) are never part of what V remembers.
-  return exchanges(rows)
+  // Abuse and V's calm line (lib/chat/abuse.ts) are never part of what V remembers, nor its reactions (0350).
+  return withReply(rows)
     .filter((r) => r.reply !== ABUSE_REPLY)
     .slice(-keep)
     .flatMap((r) => [
@@ -152,7 +174,7 @@ export function modelHistory(rows: readonly ConversationRow[], keep = MEMORY_EXC
 /** The exchange a message replies to, if it is among `rows` (the caller passes this person's session). */
 export function findReplyTarget<T extends ConversationRow>(rows: readonly T[], id: string | null | undefined): T | null {
   if (!id) return null;
-  return exchanges(rows).find((r) => r.id === id) ?? null;
+  return withReply(rows).find((r) => r.id === id) ?? null;
 }
 
 const REPLY_QUESTION_MAX = 300;
@@ -213,6 +235,8 @@ export type HistoryTurn =
       quote?: string;
       /** The question an Ask V tap was about, shown as a card above it (2026-10-23). */
       asked?: AskedCard;
+      /** V's emoji on this message instead of a reply (0350). */
+      reaction?: VReaction;
     }
   | {
       role: "assistant";
@@ -254,12 +278,15 @@ export function historyTurns(
     const target = findReplyTarget(rows, r.replyToId);
     const text = questionOf(r)!;
     const asked = askedCardOfRow(r, text);
+    const reaction = reactionOfRow(r);
     turns.push({
       role: "user",
       text,
       ...(target ? { quote: replyQuote(target, r.replyToStep) } : {}),
       ...(asked ? { asked } : {}),
+      ...(reaction ? { reaction } : {}),
     });
+    if (reaction) continue;
     if (r.replySource === "ai") {
       const explainedId = explainedQuestionId(r.toolCalls);
       const figure = explainedId ? figures?.get(explainedId) : undefined;
@@ -293,7 +320,10 @@ export function historyTurns(
 
 export type ConversationTurn = {
   question: string;
+  /** "" when V reacted instead (0350). */
   reply: string;
+  /** V's emoji on the message instead of a reply (0350); null when V replied. */
+  reaction: VReaction | null;
   source: "ai" | "fallback" | "template" | "followup" | "board" | null;
   feedback: number | null;
   page: string | null;
@@ -341,7 +371,8 @@ export function groupConversations(rows: readonly ConversationRow[]): Conversati
         const target = findReplyTarget(list, r.replyToId);
         return {
           question,
-          reply: r.reply!,
+          reply: r.reply ?? "",
+          reaction: reactionOfRow(r),
           source: r.replySource,
           feedback: r.feedback,
           page: r.pagePath,
@@ -368,14 +399,25 @@ export function conversationJsonl(c: Conversation): string {
     signed_in: c.signedIn,
     started_at: c.startedAt,
     messages: c.turns.flatMap((t) => [
-      { role: "user", content: t.question, at: t.at, ...(t.page ? { page: t.page } : {}) },
       {
-        role: "assistant",
-        content: t.reply,
-        ...(t.source ? { source: t.source } : {}),
-        ...(t.feedback ? { feedback: t.feedback } : {}),
-        ...(t.toolCalls && t.toolCalls.length > 0 ? { tool_calls: t.toolCalls } : {}),
+        role: "user",
+        content: t.question,
+        at: t.at,
+        ...(t.page ? { page: t.page } : {}),
+        ...(t.reaction ? { v_reaction: t.reaction } : {}),
       },
+      // A reaction (0350) has no assistant message: V said nothing.
+      ...(t.reaction
+        ? []
+        : [
+            {
+              role: "assistant",
+              content: t.reply,
+              ...(t.source ? { source: t.source } : {}),
+              ...(t.feedback ? { feedback: t.feedback } : {}),
+              ...(t.toolCalls && t.toolCalls.length > 0 ? { tool_calls: t.toolCalls } : {}),
+            },
+          ]),
     ]),
   });
 }

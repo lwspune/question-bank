@@ -13,10 +13,17 @@
  * pick this?", so the student asking is left out of every count.
  * Fixtures are written on the test project and removed after. Service role, as
  * the page reads it. Skipped when env is missing.
+ *
+ * The question is this run's OWN (2026-12-12). It used to borrow the first
+ * seeded MCQ, which about 15 other test files also write wrong picks on while
+ * running alongside this one, so their students (or a leftover from a cut-off
+ * run) showed up in the count: PR 4's CI read {B:3,C:1} four times running.
+ * On a question nobody else knows, the only picks are the ones written here.
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { testRunId } from "./helpers/runId";
+import { seedExamId } from "./helpers/seedExam";
 
 const RUN_ID = testRunId();
 
@@ -30,24 +37,13 @@ describe.skipIf(!HAS_ENV)("question_wrong_picks", () => {
   let wrong: string[];
   let userId: string;
   let userId2: string;
+  let orgId: string | undefined;
+  let chapterId: string | undefined;
   const activityIds: string[] = [];
 
   beforeAll(async () => {
     admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
     anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-    // A seeded MCQ with options; one we can attach activity rows to.
-    const { data, error } = await admin
-      .from("options")
-      .select("question_id, label, is_correct")
-      .limit(400);
-    if (error) throw new Error(error.message);
-    const byQ = new Map<string, { label: string; is_correct: boolean }[]>();
-    for (const o of data ?? []) byQ.set(o.question_id, [...(byQ.get(o.question_id) ?? []), o]);
-    const [qid, opts] = [...byQ.entries()].find(([, os]) => os.length >= 3 && os.filter((o) => o.is_correct).length === 1)!;
-    questionId = qid;
-    key = opts.find((o) => o.is_correct)!.label;
-    wrong = opts.filter((o) => !o.is_correct).map((o) => o.label).sort();
-
     const { data: u, error: ue } = await admin.auth.admin.createUser({
       email: `wrong-picks-${RUN_ID}@test.local`,
       password: `pw-${Math.random()}`,
@@ -62,6 +58,44 @@ describe.skipIf(!HAS_ENV)("question_wrong_picks", () => {
     });
     if (ue2) throw new Error(ue2.message);
     userId2 = u2.user!.id;
+
+    // This run's own MCQ: A is the key, B, C and D are wrong.
+    const examId = await seedExamId(admin);
+    const { data: sub, error: sbe } = await admin.from("subjects").select("id").eq("exam_id", examId).limit(1).single();
+    if (sbe) throw new Error(sbe.message);
+    const { data: org, error: oe } = await admin.from("organizations").insert({ name: `wrong-picks-${RUN_ID}` }).select("id").single();
+    if (oe) throw new Error(oe.message);
+    orgId = org.id as string;
+    const { data: ch, error: che } = await admin
+      .from("chapters")
+      .insert({ subject_id: sub.id, name: `Wrong picks ${RUN_ID}` })
+      .select("id")
+      .single();
+    if (che) throw new Error(che.message);
+    chapterId = ch.id as string;
+    const { data: q, error: qe } = await admin
+      .from("questions")
+      .insert({
+        org_id: orgId,
+        exam_id: examId,
+        subject_id: sub.id,
+        chapter_id: chapterId,
+        text: `Wrong picks test question ${RUN_ID}`,
+        difficulty: "EASY",
+        content_hash: `wrong-picks-${RUN_ID}`,
+        created_by: userId,
+        visibility: "PUBLIC",
+      })
+      .select("id")
+      .single();
+    if (qe) throw new Error(qe.message);
+    questionId = q.id as string;
+    const { error: ope } = await admin.from("options").insert(
+      ["A", "B", "C", "D"].map((label) => ({ question_id: questionId, label, text: `Option ${label}`, is_correct: label === "A" })),
+    );
+    if (ope) throw new Error(ope.message);
+    key = "A";
+    wrong = ["B", "C", "D"];
 
     const rows = [
       // Student 1 picks the first wrong option three times (bank, drill, drill): ONE student.
@@ -83,28 +117,20 @@ describe.skipIf(!HAS_ENV)("question_wrong_picks", () => {
 
   afterAll(async () => {
     if (activityIds.length) await admin.from("user_activity").delete().in("id", activityIds);
+    // The question first: it names userId as its author, which blocks deleting that user.
+    if (questionId) await admin.from("questions").delete().eq("id", questionId);
     if (userId) await admin.auth.admin.deleteUser(userId);
     if (userId2) await admin.auth.admin.deleteUser(userId2);
+    if (chapterId) await admin.from("chapters").delete().eq("id", chapterId);
+    if (orgId) await admin.from("organizations").delete().eq("id", orgId);
   });
 
   it("counts each wrong option's students once, never the key", async () => {
-    // Mock picks already in the seed are part of the truth too: read them as the oracle, by student.
-    const { data: mock, error: me } = await admin
-      .from("attempt_answers")
-      .select("selected_label, attempt:mock_attempts!inner(user_id)")
-      .eq("question_id", questionId)
-      .not("selected_label", "is", null);
-    if (me) throw new Error(me.message);
-    const students = new Map<string, Set<string>>([
-      [wrong[0], new Set([userId, userId2])],
-      [wrong[1], new Set([userId2])],
+    // Only this run's two students picked on this question: B twice (one each), C once.
+    const expected = new Map([
+      [wrong[0], 2],
+      [wrong[1], 1],
     ]);
-    for (const m of (mock ?? []) as unknown as { selected_label: string; attempt: { user_id: string } | { user_id: string }[] }[]) {
-      const l = m.selected_label;
-      const who = Array.isArray(m.attempt) ? m.attempt[0]?.user_id : m.attempt.user_id;
-      if (l !== key && wrong.includes(l) && who) students.set(l, (students.get(l) ?? new Set()).add(who));
-    }
-    const expected = new Map([...students].map(([l, set]) => [l, set.size]));
 
     const { data, error } = await admin.rpc("question_wrong_picks", { p_question_ids: [questionId] });
     expect(error).toBeNull();

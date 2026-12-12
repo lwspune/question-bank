@@ -13,6 +13,7 @@ import { needsMobile } from "@/lib/profile/mobile";
 import { resultPageAsk } from "@/lib/profile/push";
 import { drillHref } from "@/lib/drill/from";
 import AttemptReviewList from "@/app/mock/_components/AttemptReviewList";
+import { diagnosableAmong } from "@/lib/diagnose/service";
 import { QuestionLangDefaultProvider } from "@/lib/i18n/QuestionLangDefault";
 import { examDefaultLang, getExamByName } from "@/lib/exam/examContext";
 import MobileGate from "./MobileGate";
@@ -121,6 +122,12 @@ export default async function MockResultPage(props: { params: Promise<Params> })
   const feedback = await getMockFeedback(db, params.attemptId);
   const flaggedIds = res.review!.items.filter((i) => i.isFlagged).map((i) => i.questionId);
   const { report, plan, givenBack } = await loadFindings(params.attemptId, mock.slug, flaggedIds);
+  // "Find what's missing" under a wrong answer the pilot covers. Never blocks the result.
+  const wrongIds = res.review!.items.filter((i) => i.verdict === -1).map((i) => i.questionId);
+  const diagnosable = await diagnosableAmong(createSupabaseAdminClient(), wrongIds).catch((e) => {
+    console.error("result page: diagnosable", e instanceof Error ? e.message : e);
+    return [] as string[];
+  });
   // An intl paper's result links to intl's own progress page (2026-11-15).
   const progressHref = progressPathFor(planSiteForPath(`/mock/${mock.slug}`));
   if (givenBack) {
@@ -296,6 +303,7 @@ export default async function MockResultPage(props: { params: Promise<Params> })
               items={res.review!.items}
               supabaseUrl={supabaseUrl}
               pace={{ durationSecs: mock.durationSecs, totalQuestions: mock.totalQuestions }}
+              diagnosable={diagnosable}
             />
           </QuestionLangDefaultProvider>
         </ReviewFilterShell>
