@@ -23,7 +23,7 @@ clear_failed() {
     aws cloudformation delete-stack --stack-name "$1"
     aws cloudformation wait stack-delete-complete --stack-name "$1"
   fi
-  # An update made with --disable-rollback (the lab's old deploy, until 2026-12-12) that failed stays
+  # An update made with rollback switched off (the lab's old deploy, until 2026-12-12) that failed stays
   # in UPDATE_FAILED and refuses a normal update: roll it back to its last good state first.
   if [ "$s" = "UPDATE_FAILED" ]; then
     echo "stack $1 is UPDATE_FAILED from an earlier update; rolling it back"
