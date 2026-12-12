@@ -246,6 +246,40 @@ describe("the catalogue", () => {
       expect(row("mah-bba-bca-cet").examDate.text).toMatch(/28 to 30 April 2027.*27 and 28 May/);
       expect(row("mah-bsc-nursing-cet").examDate.text).toMatch(/18 and 19 May 2027/);
     });
+
+    it("expects BITSAT's form from December, as the BITS FD page says, and last year's close on 19 March", () => {
+      const e = row("bitsat");
+      expect(e.registration.opens).toBe("2026-12");
+      expect(e.registration.text).toMatch(/19 March/);
+      expect(e.registration.text).not.toMatch(/16 March/);
+    });
+
+    it("gives CUSAT's posted 2027 dates (8, 9 and 10 May) as official, and the prospectus's 5 March close", () => {
+      const e = row("cusat-cat");
+      expect(e.examDate.status).toBe("official");
+      expect(e.examDate.text).toMatch(/8, 9 and 10 May 2027/);
+      expect(e.registration.text).toMatch(/5 March/);
+      expect(e.registration.text).not.toMatch(/25 March/);
+    });
+
+    it("never sells OJEE as first-year engineering (B.Tech goes through JEE Main)", () => {
+      const e = row("ojee");
+      expect(e.field).not.toBe("engineering");
+      expect(e.forWhat).toMatch(/B\.Pharm/);
+      expect(e.forWhat).toMatch(/JEE Main/);
+      expect(e.registration.text).toMatch(/22 March/);
+      expect(e.registration.text).not.toMatch(/29 March/);
+    });
+
+    it("expects TS EAPCET's form to close in April, as in 2026 (4 April without a late fee)", () => {
+      const e = row("ts-eapcet");
+      expect(e.registration.closes).toBe("2027-04");
+      expect(e.registration.text).toMatch(/4 April/);
+    });
+
+    it("states no NATA opening day the Council never published", () => {
+      expect(row("nata").registration.text).not.toMatch(/9 March/);
+    });
   });
 
   it("uses no em dash in anything a student reads", () => {
