@@ -18,6 +18,7 @@ import type { LessonItem } from "@/lib/learn/query";
 import type { RenderedBlock } from "@/lib/learn/renderedText";
 import { renderInlineText, renderRichText } from "@/lib/learn/richText";
 import type { Figure } from "@/lib/learn/types";
+import { readInChunks } from "@/lib/supabase/readInChunks";
 import type { Evidence } from "./belief";
 import type { SkillId } from "./graph";
 import { NDA_TRIG_PILOT, type PilotConfig } from "./pilot";
@@ -40,7 +41,6 @@ import {
 import { PROBE_BUDGET, type SkillContext } from "./session";
 import type { Verdict } from "./verdict";
 
-const IN_CHUNK = 150;
 /** The most earlier runs read for evidence: HISTORY_MAX answers never need more than this. */
 const RUNS_READ = 30;
 const PAGE_CAP = 1000;
@@ -129,36 +129,34 @@ export async function diagnosableAmong(
 
 async function readHistory(db: SupabaseClient, userId: string, questionId: string, p: Pilot, t: Tags, cfg: PilotConfig): Promise<Evidence[]> {
   const since = new Date(Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();
-  const practiced: { questionId: string; correct: boolean | null; at: string }[] = [];
-  const qids = [...t.keys()];
-  for (let i = 0; i < qids.length; i += IN_CHUNK) {
-    const { data, error } = await db
+  type ActivityRow = { ref_id: string; metadata: { correct?: unknown } | null; created_at: string };
+  const activity = await readInChunks<ActivityRow>([...t.keys()], (ids, from, to) =>
+    db
       .from("user_activity")
       .select("ref_id, metadata, created_at")
       .eq("user_id", userId)
       .eq("kind", "question_practiced")
       .gte("created_at", since)
-      .in("ref_id", qids.slice(i, i + IN_CHUNK));
-    if (error) throw new Error(`user_activity: ${error.message}`);
-    for (const r of capped("user_activity", data) as { ref_id: string; metadata: { correct?: unknown } | null; created_at: string }[]) {
-      const c = r.metadata?.correct;
-      practiced.push({ questionId: r.ref_id, correct: typeof c === "boolean" ? c : null, at: r.created_at });
-    }
-  }
-  const learn: { itemId: string; correct: boolean; at: string }[] = [];
-  const items = [...p.itemSkill.keys()];
-  for (let i = 0; i < items.length; i += IN_CHUNK) {
-    const { data, error } = await db
+      .in("ref_id", ids)
+      .order("id")
+      .range(from, to),
+  );
+  const practiced = activity.map((r) => {
+    const c = r.metadata?.correct;
+    return { questionId: r.ref_id, correct: typeof c === "boolean" ? c : null, at: r.created_at };
+  });
+  type AttemptRow = { item_id: string; correct: boolean; created_at: string };
+  const attempts = await readInChunks<AttemptRow>([...p.itemSkill.keys()], (ids, from, to) =>
+    db
       .from("learn_attempts")
       .select("item_id, correct, created_at")
       .eq("user_id", userId)
       .gte("created_at", since)
-      .in("item_id", items.slice(i, i + IN_CHUNK));
-    if (error) throw new Error(`learn_attempts: ${error.message}`);
-    for (const r of capped("learn_attempts", data) as { item_id: string; correct: boolean; created_at: string }[]) {
-      learn.push({ itemId: r.item_id, correct: r.correct, at: r.created_at });
-    }
-  }
+      .in("item_id", ids)
+      .order("id")
+      .range(from, to),
+  );
+  const learn = attempts.map((r) => ({ itemId: r.item_id, correct: r.correct, at: r.created_at }));
   // Earlier runs' short questions: an answer given in a run last week still says what they know.
   const { data: runs, error: re } = await db
     .from("diagnose_runs")

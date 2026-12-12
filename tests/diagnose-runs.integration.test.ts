@@ -15,6 +15,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { mustSignIn } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const HAS_ENV =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -111,7 +112,12 @@ describe.skipIf(!HAS_ENV)("diagnose_runs (0351)", () => {
     await mustSignIn(aEmail, alice, { email: aEmail, password: PASSWORD });
     await mustSignIn(bEmail, bob, { email: bEmail, password: PASSWORD });
 
-    const { data: qs, error: qe } = await admin.from("questions").select("id").limit(2);
+    const { data: qs, error: qe } = await admin
+      .from("questions")
+      .select("id")
+      .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
+      .order("id")
+      .limit(2);
     if (qe) throw qe;
     if (!qs || qs.length < 2) throw new Error("the test database needs 2 questions (npm run testdb:seed)");
     questionId = qs[0].id;

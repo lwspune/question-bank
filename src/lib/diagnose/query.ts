@@ -3,16 +3,16 @@
  * pilot). Server-only: Learn content tables are revoked from the API roles (0192), so pass the
  * service-role client.
  *
- * Small by construction (the pilot's six chapters hold ~55 concepts and ~330 checked
- * questions), but every read is still checked against PostgREST's silent 1000-row cap, and
- * every `.in()` list stays well under the URL limit (CLAUDE.md "Recurring pitfalls").
+ * Every list read goes through readInChunks, which sends ids 200 at a time and pages each chunk,
+ * so neither PostgREST limit (the silent 1000-row cap, the URL length of `.in()`) can drop
+ * rows as the pilot grows (CLAUDE.md "Recurring pitfalls").
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { readInChunks } from "@/lib/supabase/readInChunks";
 import { buildGraph, skillId, type SkillId } from "./graph";
 import type { SkillContext } from "./session";
 
 const PAGE_CAP = 1000;
-const IN_CHUNK = 150;
 
 export type LoadedConcept = { id: string; chapter: string; code: string; slug: string; title: string; status: string };
 type Edge = { skill: SkillId; needs: SkillId };
@@ -30,12 +30,6 @@ function capped<T>(what: string, rows: T[] | null): T[] {
   const list = rows ?? [];
   if (list.length >= PAGE_CAP) throw new Error(`${what}: hit the ${PAGE_CAP}-row cap, page this read`);
   return list;
-}
-
-async function inChunks<T>(ids: string[], read: (chunk: string[]) => Promise<T[]>): Promise<T[]> {
-  const out: T[] = [];
-  for (let i = 0; i < ids.length; i += IN_CHUNK) out.push(...(await read(ids.slice(i, i + IN_CHUNK))));
-  return out;
 }
 
 /** True when PostgREST says the table does not exist (not yet migrated). */
@@ -75,36 +69,34 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
       .filter((r) => skillOf.has(r.concept_id) && skillOf.has(r.prereq_id))
       .map((r) => ({ skill: skillOf.get(r.concept_id)!, needs: skillOf.get(r.prereq_id)! }));
 
+  type EdgeRow = { concept_id: string; prereq_id: string };
   const inChapter = edgesOf(
-    await inChunks(ids, async (chunk) => {
-      const { data, error } = await db.from("learn_concept_prereqs").select("concept_id, prereq_id").in("concept_id", chunk);
-      if (error) throw new Error(`learn_concept_prereqs: ${error.message}`);
-      return capped("learn_concept_prereqs", data) as { concept_id: string; prereq_id: string }[];
-    }),
+    await readInChunks<EdgeRow>(ids, (chunk, from, to) =>
+      db.from("learn_concept_prereqs").select("concept_id, prereq_id").in("concept_id", chunk).order("concept_id").order("prereq_id").range(from, to),
+    ),
   );
 
-  let cross: Edge[] | null = [];
-  for (let i = 0; i < ids.length && cross; i += IN_CHUNK) {
-    const { data, error } = await db
-      .from("learn_concept_cross_prereqs")
-      .select("concept_id, prereq_id")
-      .in("concept_id", ids.slice(i, i + IN_CHUNK));
-    if (isMissingTable(error)) cross = null;
-    else if (error) throw new Error(`learn_concept_cross_prereqs: ${error.message}`);
-    else cross.push(...edgesOf(capped("learn_concept_cross_prereqs", data) as { concept_id: string; prereq_id: string }[]));
-  }
+  // 0349 may not be applied on this database: ask once, then read it like the rest.
+  const { error: probe } = await db.from("learn_concept_cross_prereqs").select("concept_id", { head: true, count: "exact" }).limit(1);
+  if (probe && !isMissingTable(probe)) throw new Error(`learn_concept_cross_prereqs: ${probe.message}`);
+  const cross: Edge[] | null = probe
+    ? null
+    : edgesOf(
+        await readInChunks<EdgeRow>(ids, (chunk, from, to) =>
+          db
+            .from("learn_concept_cross_prereqs")
+            .select("concept_id, prereq_id")
+            .in("concept_id", chunk)
+            .order("concept_id")
+            .order("prereq_id")
+            .range(from, to),
+        ),
+      );
 
   const items = new Map<SkillId, string[]>();
-  const itemRows = await inChunks(ids, async (chunk) => {
-    const { data, error } = await db
-      .from("learn_items")
-      .select("id, code, concept_id")
-      .in("concept_id", chunk)
-      .eq("verified", true)
-      .order("code");
-    if (error) throw new Error(`learn_items: ${error.message}`);
-    return capped("learn_items", data) as { id: string; code: string; concept_id: string }[];
-  });
+  const itemRows = await readInChunks<{ id: string; code: string; concept_id: string }>(ids, (chunk, from, to) =>
+    db.from("learn_items").select("id, code, concept_id").in("concept_id", chunk).eq("verified", true).order("code").order("id").range(from, to),
+  );
   for (const r of itemRows) {
     const s = skillOf.get(r.concept_id)!;
     items.set(s, [...(items.get(s) ?? []), r.id]);
@@ -115,21 +107,21 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
 
 /** The Learn courses that carry each concept (by concept id), for a lesson link's `?course=`. */
 export async function loadCourses(db: SupabaseClient, conceptIds: readonly string[]): Promise<Map<string, string[]>> {
-  const links = await inChunks([...conceptIds], async (chunk) => {
-    const { data, error } = await db.from("learn_course_concepts").select("concept_id, course_chapter_id").in("concept_id", chunk);
-    if (error) throw new Error(`learn_course_concepts: ${error.message}`);
-    return capped("learn_course_concepts", data) as { concept_id: string; course_chapter_id: string }[];
-  });
-  const chapters = await inChunks([...new Set(links.map((l) => l.course_chapter_id))], async (chunk) => {
-    const { data, error } = await db.from("learn_course_chapters").select("id, course_id").in("id", chunk);
-    if (error) throw new Error(`learn_course_chapters: ${error.message}`);
-    return capped("learn_course_chapters", data) as { id: string; course_id: string }[];
-  });
-  const courses = await inChunks([...new Set(chapters.map((c) => c.course_id))], async (chunk) => {
-    const { data, error } = await db.from("learn_courses").select("id, slug").in("id", chunk);
-    if (error) throw new Error(`learn_courses: ${error.message}`);
-    return capped("learn_courses", data) as { id: string; slug: string }[];
-  });
+  const links = await readInChunks<{ concept_id: string; course_chapter_id: string }>([...conceptIds], (chunk, from, to) =>
+    db
+      .from("learn_course_concepts")
+      .select("concept_id, course_chapter_id")
+      .in("concept_id", chunk)
+      .order("concept_id")
+      .order("course_chapter_id")
+      .range(from, to),
+  );
+  const chapters = await readInChunks<{ id: string; course_id: string }>([...new Set(links.map((l) => l.course_chapter_id))], (chunk, from, to) =>
+    db.from("learn_course_chapters").select("id, course_id").in("id", chunk).order("id").range(from, to),
+  );
+  const courses = await readInChunks<{ id: string; slug: string }>([...new Set(chapters.map((c) => c.course_id))], (chunk, from, to) =>
+    db.from("learn_courses").select("id, slug").in("id", chunk).order("id").range(from, to),
+  );
   const courseOfChapter = new Map(chapters.map((c) => [c.id, c.course_id]));
   const slugOfCourse = new Map(courses.map((c) => [c.id, c.slug]));
   const out = new Map<string, string[]>();
