@@ -26,8 +26,8 @@ The repo is **public**: never add business figures, student data, emails, keys o
 ## Git
 
 - Several sessions share the main checkout. **Never switch its branch.** Start new work in a worktree (`git worktree add ../qb-<name> -b <branch> main`). Merge in a checkout that has `main`, guarded in one chain: `[ "$(git branch --show-current)" = main ] && git merge --no-ff <branch>`.
-- Default flow: branch → commit → merge `--no-ff` into main locally → delete the branch → **stop**. No PR unless the owner asks for one.
-- **Never push unless the owner says "push" in their own words.** A "go ahead" on a plan, a green gate or a merge is not a push request. Assume the push happens later in another session: write any step that must follow it as `AFTER PUSH: <exact command>`.
+- Default flow (owner, 2026-12-12, CLAUDE.md "Pre-push gate"): work on a branch, check it with `npm run gate`, push the branch and open a pull request; the owner merges it. When the owner says "merge locally" instead, merge `--no-ff` into local main and stop.
+- **Never push to main directly**: a push to main deploys. Push a branch only when the owner asks; a "go ahead" on a plan, a green gate or a merge is not a push request. Assume the push happens later in another session: write any step that must follow it as `AFTER PUSH: <exact command>`.
 - Stage explicit paths, not `git add -A`. Read `git diff --cached` before committing (a shared file can carry another session's hunks), and check that every new import's target is tracked (`git ls-files <path>`).
 - After a merge, check `git log --oneline HEAD^1..HEAD`. More commits than you made means foreign work came along.
 - Never leave staged or uncommitted work in the shared checkout while a gate runs. Another session can commit it.
