@@ -128,3 +128,25 @@ export function directSkills(conceptSlug: string): SkillId[] | null {
 export function crossEdges(): { skill: SkillId; needs: SkillId }[] {
   return CROSS_PREREQS.map((e) => ({ skill: refSkill(e.skill), needs: refSkill(e.needs) }));
 }
+
+/**
+ * Everything the run service needs to know about a pilot: the Learn chapters its skills live
+ * in, the bank chapter whose wrong answers can start a run, which skills a tagged question
+ * needs, the cross links to use before 0349 is applied, and the course a lesson link names.
+ * One object so a test can run the real service over a small pilot of its own.
+ */
+export type PilotConfig = {
+  learnChapters: readonly string[];
+  bank: { exam: string; subject: string; chapter: string };
+  skillsOf: (conceptSlug: string) => SkillId[] | null;
+  fallbackCross: () => { skill: SkillId; needs: SkillId }[];
+  course: string;
+};
+
+export const NDA_TRIG_PILOT: PilotConfig = {
+  learnChapters: [...PILOT_TRIG_CHAPTERS, ...PILOT_OUTSIDE_CHAPTERS],
+  bank: PILOT_BANK_CHAPTER,
+  skillsOf: directSkills,
+  fallbackCross: crossEdges,
+  course: "nda-maths",
+};

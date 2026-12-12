@@ -6,6 +6,8 @@ import { Sparkles, Target, Timer } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import { getSessionUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { diagnosableAmong } from "@/lib/diagnose/service";
 import { logActivity, logActivityOnce } from "@/lib/activity/service";
 import { surfaceViewedEvent } from "@/lib/activity/views";
 import { getOwnDrill } from "@/lib/drill/service";
@@ -79,6 +81,14 @@ export default async function DrillPage(
   if (!drill) redirect("/login?next=/drill");
   // The end screen's reminder ask, until it is answered on any screen.
   const remind = needsPushPrompt(profile) ? { vapidKey: process.env.VAPID_PUBLIC_KEY ?? "" } : null;
+  // "Find what's missing" after a wrong answer the pilot covers. Never blocks the drill.
+  const diagnosable = await diagnosableAmong(
+    createSupabaseAdminClient(),
+    drill.questions.map((q) => q.id),
+  ).catch((e) => {
+    console.error("drill page: diagnosable", e instanceof Error ? e.message : e);
+    return [] as string[];
+  });
 
   // Reach: the view (once a day) and, when there is something to do, the
   // start — so "opened the drill and left" is no longer invisible.
@@ -177,6 +187,7 @@ export default async function DrillPage(
                 supabaseUrl={supabaseUrl}
                 scope={drill.scope}
                 remind={remind}
+                diagnosable={diagnosable}
               />
               {drill.allowance.kind === "free" && (
                 <p className="mt-3 text-center text-xs text-muted-foreground">

@@ -14,7 +14,7 @@ import type { SkillContext } from "./session";
 const PAGE_CAP = 1000;
 const IN_CHUNK = 150;
 
-export type LoadedConcept = { id: string; chapter: string; code: string; title: string; status: string };
+export type LoadedConcept = { id: string; chapter: string; code: string; slug: string; title: string; status: string };
 type Edge = { skill: SkillId; needs: SkillId };
 
 export type LoadedSkills = {
@@ -50,7 +50,7 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
 
   const { data: cs, error: ke } = await db
     .from("learn_concepts")
-    .select("id, chapter_id, code, title, status")
+    .select("id, chapter_id, code, slug, title, status")
     .in("chapter_id", [...slugOf.keys()]);
   if (ke) throw new Error(`learn_concepts: ${ke.message}`);
   const concepts = new Map<SkillId, LoadedConcept>();
@@ -58,7 +58,14 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
   for (const c of capped("learn_concepts", cs)) {
     const chapter = slugOf.get(c.chapter_id as string)!;
     const id = skillId(chapter, c.code as string);
-    concepts.set(id, { id: c.id as string, chapter, code: c.code as string, title: c.title as string, status: c.status as string });
+    concepts.set(id, {
+      id: c.id as string,
+      chapter,
+      code: c.code as string,
+      slug: c.slug as string,
+      title: c.title as string,
+      status: c.status as string,
+    });
     skillOf.set(c.id as string, id);
   }
   const ids = [...skillOf.keys()];
@@ -104,6 +111,33 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
   }
 
   return { concepts, inChapter, cross, items };
+}
+
+/** The Learn courses that carry each concept (by concept id), for a lesson link's `?course=`. */
+export async function loadCourses(db: SupabaseClient, conceptIds: readonly string[]): Promise<Map<string, string[]>> {
+  const links = await inChunks([...conceptIds], async (chunk) => {
+    const { data, error } = await db.from("learn_course_concepts").select("concept_id, course_chapter_id").in("concept_id", chunk);
+    if (error) throw new Error(`learn_course_concepts: ${error.message}`);
+    return capped("learn_course_concepts", data) as { concept_id: string; course_chapter_id: string }[];
+  });
+  const chapters = await inChunks([...new Set(links.map((l) => l.course_chapter_id))], async (chunk) => {
+    const { data, error } = await db.from("learn_course_chapters").select("id, course_id").in("id", chunk);
+    if (error) throw new Error(`learn_course_chapters: ${error.message}`);
+    return capped("learn_course_chapters", data) as { id: string; course_id: string }[];
+  });
+  const courses = await inChunks([...new Set(chapters.map((c) => c.course_id))], async (chunk) => {
+    const { data, error } = await db.from("learn_courses").select("id, slug").in("id", chunk);
+    if (error) throw new Error(`learn_courses: ${error.message}`);
+    return capped("learn_courses", data) as { id: string; slug: string }[];
+  });
+  const courseOfChapter = new Map(chapters.map((c) => [c.id, c.course_id]));
+  const slugOfCourse = new Map(courses.map((c) => [c.id, c.slug]));
+  const out = new Map<string, string[]>();
+  for (const l of links) {
+    const slug = slugOfCourse.get(courseOfChapter.get(l.course_chapter_id) ?? "");
+    if (slug) out.set(l.concept_id, [...(out.get(l.concept_id) ?? []), slug]);
+  }
+  return out;
 }
 
 /** The engine's context: in-chapter links plus cross links (the DB's, or `fallbackCross`
