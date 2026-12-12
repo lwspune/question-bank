@@ -151,13 +151,14 @@ out "$STACK" FunctionUrl > "$RUNNER_TEMP/function-url.txt"
 if [ -n "$PDF_CODE" ]; then out "$STACK" PdfFunctionUrl > "$RUNNER_TEMP/pdf-function-url.txt"; fi
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query 'Invalidation.Id' --output text
 
-# Cost (2026-12-11): delete the stored pages of all builds but this one and the one live before it
-# (scripts/aws/prune-cache.mjs). Only now, with this build live. The site is already up, so a
-# failure here warns instead of failing the deploy; the next deploy tries again.
+# Cost (2026-12-11): the stored pages of all builds but this one and the one live before it are
+# deleted by the workflow's "Delete old stored pages" step, AFTER the Page check
+# (scripts/aws/prune-cache.mjs). Here, with this build live, only record what that step needs.
 if [ -d .open-next/cache ]; then
   BUILD_IDS=$(find .open-next/cache -mindepth 1 -maxdepth 1 -type d ! -name __fetch -printf '%f\n')
   if [ "$(printf '%s\n' "$BUILD_IDS" | grep -c .)" = "1" ]; then
-    node scripts/aws/prune-cache.mjs "$BUCKET" "$BUILD_IDS" || echo "::warning::old stored pages were not deleted (see above); the next deploy tries again"
+    echo "$BUCKET" > "$RUNNER_TEMP/prune-bucket.txt"
+    echo "$BUILD_IDS" > "$RUNNER_TEMP/prune-build-id.txt"
   else
     echo "::warning::expected one build folder in .open-next/cache, found: $BUILD_IDS; old stored pages left"
   fi

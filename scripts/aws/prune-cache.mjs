@@ -1,6 +1,6 @@
 // AWS PRODUCTION: delete the stored pages of old builds (cost, owner 2026-12-11).
 //
-//   node scripts/aws/prune-cache.mjs <bucket> <current build id> [--dry]
+//   node scripts/aws/prune-cache.mjs <bucket> <current build id> [--dry] [--budget-seconds=N]
 //
 // Every deploy uploads its stored pages (4.9 GB, ~20,700 files on 2026-12-10) under
 // `_cache/<build id>/` and `_cache/__fetch/<build id>/` (OpenNext s3-lite keys by OPEN_NEXT_BUILD_ID,
@@ -8,6 +8,12 @@
 // every deploy. Run by prod-deploy.sh AFTER the stack update and the tag seed succeed, it keeps the
 // live build and the one live before it (old server copies can run a short while after the switch)
 // and deletes the rest. S3 does not charge for deletes.
+//
+// HOW (2026-12-12): its own workflow step, after the Page check, never failing the run. Each folder
+// goes in bulk delete-objects calls of 1,000 keys; `aws s3 rm --recursive` deleted one file at a
+// time (8-16 minutes a folder) and the first run hit the deploy step's 45-minute limit 3 folders
+// into 18. A time budget (default 600 s) stops it starting a new folder; the rest waits for the
+// next deploy, which plans again from the bucket.
 //
 // Which build was live before is read from a record in the bucket (`_deploys/live-build.txt`),
 // written here before anything is deleted, so a deletion that fails half way still leaves the
@@ -18,6 +24,9 @@
 // it (~$0.08 a build), and the rows are small, well inside DynamoDB's 25 GB of free storage. The
 // deploy prints the table's size so a change there is seen.
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const RECORD_KEY = "_deploys/live-build.txt";
@@ -53,6 +62,52 @@ export function planPrune({ current, previous, builds, fetchBuilds }) {
 
 const aws = (args) => execFileSync("aws", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
+/** S3 deletes at most 1,000 keys a request. */
+export function batches(keys, size = 1000) {
+  const out = [];
+  for (let i = 0; i < keys.length; i += size) out.push(keys.slice(i, i + size));
+  return out;
+}
+
+/** The `--delete` body for one delete-objects request. */
+export function deleteRequest(keys) {
+  return JSON.stringify({ Objects: keys.map((Key) => ({ Key })), Quiet: true });
+}
+
+/**
+ * Delete folders in order until the budget is spent: a folder already started finishes, no new one
+ * starts past the budget.
+ * @param {string[]} folders
+ * @param {{ deleteFolder: (p: string) => void, now: () => number, budgetMs: number }} io
+ * @returns {{ deleted: string[], left: string[] }}
+ */
+export function runPrune(folders, { deleteFolder, now, budgetMs }) {
+  const start = now();
+  const deleted = [];
+  for (const [i, p] of folders.entries()) {
+    if (now() - start >= budgetMs) return { deleted, left: folders.slice(i) };
+    deleteFolder(p);
+    deleted.push(p);
+  }
+  return { deleted, left: [] };
+}
+
+function deleteFolder(bucket, prefix) {
+  const keys = JSON.parse(aws(["s3api", "list-objects-v2", "--bucket", bucket, "--prefix", prefix, "--query", "Contents[].Key", "--output", "json"]) || "null") ?? [];
+  const dir = mkdtempSync(join(tmpdir(), "prune-"));
+  const body = join(dir, "delete.json");
+  try {
+    for (const b of batches(keys)) {
+      writeFileSync(body, deleteRequest(b));
+      const errors = JSON.parse(aws(["s3api", "delete-objects", "--bucket", bucket, "--delete", `file://${body}`, "--query", "Errors", "--output", "json"]) || "null");
+      if (errors && errors.length) throw new Error(`${prefix}: ${errors.length} keys not deleted, first: ${JSON.stringify(errors[0])}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  return keys.length;
+}
+
 function folders(bucket, prefix) {
   const out = aws(["s3api", "list-objects-v2", "--bucket", bucket, "--prefix", prefix, "--delimiter", "/", "--query", "CommonPrefixes[].Prefix", "--output", "json"]);
   return (JSON.parse(out || "null") ?? []).map((p) => p.slice(prefix.length).replace(/\/$/, ""));
@@ -72,9 +127,12 @@ function readRecord(bucket) {
 }
 
 function main() {
-  const [bucket, current, flag] = process.argv.slice(2);
-  if (!bucket || !current) throw new Error("usage: prune-cache.mjs <bucket> <current build id> [--dry]");
-  const dry = flag === "--dry";
+  const [bucket, current, ...flags] = process.argv.slice(2);
+  if (!bucket || !current) throw new Error("usage: prune-cache.mjs <bucket> <current build id> [--dry] [--budget-seconds=N]");
+  const dry = flags.includes("--dry");
+  const budgetFlag = flags.find((f) => f.startsWith("--budget-seconds="));
+  const budgetMs = 1000 * (budgetFlag ? Number(budgetFlag.split("=")[1]) : 600);
+  if (!(budgetMs > 0)) throw new Error(`bad --budget-seconds: ${budgetFlag}`);
   const previous = readRecord(bucket);
   const ids = folders(bucket, "_cache/").filter((id) => id !== "__fetch");
   const builds = ids.map((id) => ({ id, lastModified: firstUpload(bucket, id) }));
@@ -87,10 +145,16 @@ function main() {
     return;
   }
   execFileSync("aws", ["s3", "cp", "-", `s3://${bucket}/${RECORD_KEY}`, "--only-show-errors"], { input: current, stdio: ["pipe", "inherit", "inherit"] });
-  for (const p of plan.delete) {
-    execFileSync("aws", ["s3", "rm", `s3://${bucket}/${p}`, "--recursive", "--only-show-errors"], { stdio: "inherit" });
-    console.log(`  deleted ${p}`);
-  }
+  const r = runPrune(plan.delete, {
+    deleteFolder: (p) => {
+      const t = Date.now();
+      const n = deleteFolder(bucket, p);
+      console.log(`  deleted ${p} (${n} files, ${Math.round((Date.now() - t) / 1000)} s)`);
+    },
+    now: () => Date.now(),
+    budgetMs,
+  });
+  if (r.left.length) console.log(`time budget spent: ${r.left.length} folders left for the next deploy`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) main();

@@ -68,7 +68,9 @@ host but ours; www and Vercel are untouched.
 - **Cost cuts (2026-12-11; first 10 days $15.04, ~2/3 of it the server function):** (1) each deploy
   uploads its stored pages (4.9 GB, ~20,700 files) under `_cache/<build id>/`, and nothing deleted old
   builds'; after a deploy succeeds, `prune-cache.mjs` deletes all but the live build and the one before
-  it (record `_deploys/live-build.txt`; spec `tests/aws-prune-cache.test.ts`). Old builds' DynamoDB tag
+  it (record `_deploys/live-build.txt`; spec `tests/aws-prune-cache.test.ts`). It runs as its own step
+  after the Page check, in bulk delete-objects calls, inside a 10-minute budget, and cannot fail the run;
+  what is left waits for the next deploy (2026-12-12: one-file-at-a-time deletes timed the deploy out). Old builds' DynamoDB tag
   rows stay on purpose (deleting is billed like writing); the deploy prints the table's size. (2) Origin
   Shield only on the S3 origin: it bills every request passing it, and most server requests cannot be
   cached. (3) The noindex function only on page paths, not static files. (4) The server at 1536 MB
