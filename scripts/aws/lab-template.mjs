@@ -34,16 +34,22 @@ const FORWARD_HOST_CODE = `function handler(event) {
   return request;
 }`;
 
+// Each code type has its own name, as in production (bundle plan Part 3, 2026-12-12): zip to image
+// replaces the function, and CloudFormation refuses to replace a custom-named one.
 const FUNCTION_NAME = "pyqvault-lab-server";
+const IMAGE_FUNCTION_NAME = "pyqvault-lab-server-image";
 
 // One shared cache beside the server (Mumbai). Without it a page's first visit at each US edge
 // went to the server itself over a fresh connection: 716-847 ms (lab 12-03).
 const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
 
 /**
- * @param {{ output: any, codeMode: "zip" | "image" }} input
+ * @param {{ output: any, codeMode: "zip" | "image", serverArch?: "arm64" | "x86_64" }} input
  */
-export function buildTemplate({ output, codeMode }) {
+export function buildTemplate({ output, codeMode, serverArch = "x86_64" }) {
+  if (!["arm64", "x86_64"].includes(serverArch)) throw new Error(`server chip not allowed: ${serverArch}`);
+  const fnName = codeMode === "image" ? IMAGE_FUNCTION_NAME : FUNCTION_NAME;
+  const logsId = codeMode === "image" ? "ServerImageLogs" : "ServerLogs";
   const origins = output?.origins ?? {};
   if (!origins.s3) throw new Error("OpenNext output has no s3 origin");
   if (!origins.default) throw new Error("OpenNext output has no default server origin");
@@ -96,6 +102,10 @@ export function buildTemplate({ output, codeMode }) {
         Type: "AWS::Logs::LogGroup",
         Properties: { LogGroupName: `/aws/lambda/${FUNCTION_NAME}`, RetentionInDays: 7 },
       },
+      ServerImageLogs: {
+        Type: "AWS::Logs::LogGroup",
+        Properties: { LogGroupName: `/aws/lambda/${IMAGE_FUNCTION_NAME}`, RetentionInDays: 7 },
+      },
       ServerRole: {
         Type: "AWS::IAM::Role",
         Properties: {
@@ -120,12 +130,12 @@ export function buildTemplate({ output, codeMode }) {
       },
       ServerFunction: {
         Type: "AWS::Lambda::Function",
-        DependsOn: ["ServerLogs"],
+        DependsOn: [logsId],
         Properties: {
-          FunctionName: FUNCTION_NAME,
+          FunctionName: fnName,
           Role: { "Fn::GetAtt": ["ServerRole", "Arn"] },
           ...code,
-          Architectures: ["x86_64"],
+          Architectures: [serverArch],
           MemorySize: 1536,
           Timeout: 30,
           Environment: {
@@ -271,18 +281,19 @@ export function buildTemplate({ output, codeMode }) {
       SiteUrl: { Value: { "Fn::Sub": "https://${Distribution.DomainName}" } },
       DistributionId: { Value: { Ref: "Distribution" } },
       FunctionUrl: { Value: { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] } },
+      ServerFunctionName: { Value: { Ref: "ServerFunction" } },
     },
   };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop())) {
-  const [file, codeMode, out] = process.argv.slice(2);
+  const [file, codeMode, out, serverArch = "x86_64"] = process.argv.slice(2);
   if (!file || !["zip", "image"].includes(codeMode) || !out) {
-    console.error("usage: lab-template.mjs <open-next.output.json> <zip|image> <out.json>");
+    console.error("usage: lab-template.mjs <open-next.output.json> <zip|image> <out.json> [arm64|x86_64]");
     process.exit(2);
   }
-  const t = buildTemplate({ output: JSON.parse(readFileSync(file, "utf8")), codeMode });
+  const t = buildTemplate({ output: JSON.parse(readFileSync(file, "utf8")), codeMode, serverArch });
   writeFileSync(out, JSON.stringify(t, null, 1));
   const d = t.Resources.Distribution.Properties.DistributionConfig;
-  console.log(`template: ${codeMode}, ${d.CacheBehaviors.length} routing rules + default, streaming ${t.Resources.ServerUrl.Properties.InvokeMode}`);
+  console.log(`template: ${codeMode} on ${serverArch}, ${d.CacheBehaviors.length} routing rules + default, streaming ${t.Resources.ServerUrl.Properties.InvokeMode}`);
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { planPrune, batches, deleteRequest, runPrune } from "../scripts/aws/prune-cache.mjs";
+import { execFileSync } from "node:child_process";
+import { planPrune, batches, deleteRequest, runPrune, AWS_EXEC_OPTIONS } from "../scripts/aws/prune-cache.mjs";
 
 /**
  * 2026-12-12: the first prune ran inside "Deploy production stack" and deleted one file at a time
@@ -30,6 +31,16 @@ describe("aws-prod.yml", () => {
     expect(body).toMatch(/timeout-minutes: \d+/);
     expect(body).toMatch(/node scripts\/aws\/prune-cache\.mjs .*--budget-seconds=\d+/);
     expect(body).toContain("prune-build-id.txt");
+  });
+});
+
+describe("AWS_EXEC_OPTIONS", () => {
+  // 2026-12-12: the first bulk prune died on its first folder with `spawnSync aws ENOBUFS`.
+  // execFileSync keeps 1 MB of output by default, and listing one build's ~20,700 stored-page
+  // keys prints more than that, so nothing was deleted.
+  it("keeps a listing far bigger than 1 MB (a child printing 3 MB comes back whole)", () => {
+    const out = execFileSync(process.execPath, ["-e", "process.stdout.write('x'.repeat(3e6))"], AWS_EXEC_OPTIONS);
+    expect(out.length).toBe(3e6);
   });
 });
 

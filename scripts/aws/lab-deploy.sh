@@ -23,6 +23,13 @@ clear_failed() {
     aws cloudformation delete-stack --stack-name "$1"
     aws cloudformation wait stack-delete-complete --stack-name "$1"
   fi
+  # An update made with rollback switched off (the lab's old deploy, until 2026-12-12) that failed stays
+  # in UPDATE_FAILED and refuses a normal update: roll it back to its last good state first.
+  if [ "$s" = "UPDATE_FAILED" ]; then
+    echo "stack $1 is UPDATE_FAILED from an earlier update; rolling it back"
+    aws cloudformation rollback-stack --stack-name "$1"
+    aws cloudformation wait stack-rollback-complete --stack-name "$1"
+  fi
 }
 
 # Why a create failed: every FAILED event with its reason, one per line. (Run 46641461483 printed
@@ -40,25 +47,31 @@ REPO=$(out "$STORAGE" RepositoryUri)
 echo "bucket $BUCKET"
 
 echo "== server code"
-# Lambda takes a zip up to 250 MB unzipped (code and layers together); past that, a container image (10 GB).
+# Lambda takes a zip up to 250 MB unzipped (code and layers together); a container image up to 10 GB.
+# The lab rehearses production's move (bundle plan Part 3, 2026-12-12): the server is always an image,
+# on the chip scripts/aws/server-arch.mjs picks, built the same way as in prod-deploy.sh.
 size_mb=$(du -sm "$SERVER" | cut -f1)
 tag="r${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
-if [ "$size_mb" -le 240 ]; then
-  MODE=zip
-  (cd "$SERVER" && zip -qr -X "$RUNNER_TEMP/server.zip" .)
-  ls -la "$RUNNER_TEMP/server.zip"
-  CODE="_code/$tag.zip"
-  aws s3 cp "$RUNNER_TEMP/server.zip" "s3://$BUCKET/$CODE" --only-show-errors
-else
-  MODE=image
-  printf 'FROM public.ecr.aws/lambda/nodejs:22\nCOPY . ${LAMBDA_TASK_ROOT}/\nCMD ["index.handler"]\n' > "$RUNNER_TEMP/Dockerfile"
-  aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}" >/dev/null
-  docker build -q -f "$RUNNER_TEMP/Dockerfile" -t "$REPO:$tag" "$SERVER"
-  docker push -q "$REPO:$tag" >/dev/null
-  CODE=$(aws ecr describe-images --repository-name pyqvault-lab-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)
-  CODE="$REPO@$CODE"
-fi
-echo "server bundle ${size_mb} MB unzipped -> $MODE ($CODE)"
+MODE=image
+ARCH=$(node scripts/aws/server-arch.mjs "$SERVER" "$MODE")
+echo "server chip: $ARCH"
+PLATFORM=amd64; [ "$ARCH" = "arm64" ] && PLATFORM=arm64
+printf 'FROM public.ecr.aws/lambda/nodejs:24\nCOPY . ${LAMBDA_TASK_ROOT}/\nCMD ["index.handler"]\n' > "$RUNNER_TEMP/Dockerfile"
+aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}" >/dev/null
+t0=$(date +%s)
+docker build -q --platform "linux/$PLATFORM" --provenance=false --sbom=false -f "$RUNNER_TEMP/Dockerfile" -t "$REPO:$tag" "$SERVER"
+built=$(docker image inspect --format '{{.Architecture}}' "$REPO:$tag")
+[ "$built" = "$PLATFORM" ] || { echo "::error::the server image was built for $built, not $PLATFORM"; exit 1; }
+t1=$(date +%s)
+docker push -q "$REPO:$tag" >/dev/null
+t2=$(date +%s)
+echo "image built in $((t1 - t0)) s, pushed in $((t2 - t1)) s"
+aws ecr describe-images --repository-name pyqvault-lab-server --image-ids imageTag="$tag" \
+  --query 'imageDetails[0].[imageManifestMediaType,imageSizeInBytes]' --output text \
+  | awk '{ printf "image manifest %s, %.0f MB compressed\n", $1, $2 / 1048576 }'
+CODE=$(aws ecr describe-images --repository-name pyqvault-lab-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)
+CODE="$REPO@$CODE"
+echo "server bundle ${size_mb} MB unzipped -> $MODE on $ARCH ($CODE)"
 echo "$MODE ${size_mb}" > "$RUNNER_TEMP/code-mode.txt"
 
 echo "== static files and stored pages"
@@ -67,7 +80,8 @@ aws s3 sync .open-next/assets "s3://$BUCKET/_assets/" --only-show-errors --delet
   --cache-control "public,max-age=0,s-maxage=31536000,must-revalidate"
 aws s3 sync .open-next/assets/_next "s3://$BUCKET/_assets/_next/" --only-show-errors \
   --cache-control "public,max-age=31536000,immutable"
-if [ -d .open-next/cache ]; then
+# A production build tried in the lab (SKIP_STORED_PAGES=1) answers 403 here, so its 4.9 GB of pages stay out.
+if [ -d .open-next/cache ] && [ "${SKIP_STORED_PAGES:-}" != "1" ]; then
   aws s3 sync .open-next/cache "s3://$BUCKET/_cache/" --only-show-errors
   echo "stored pages: $(find .open-next/cache -type f | wc -l) files"
 fi
@@ -78,10 +92,10 @@ aws lambda get-account-settings --output json \
   | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const l=JSON.parse(s).AccountLimit;console.log("concurrent executions "+l.ConcurrentExecutions+", unreserved "+l.UnreservedConcurrentExecutions+", code storage "+Math.round(l.TotalCodeSize/1e9)+" GB")})' || true
 
 echo "== server stack"
-node scripts/aws/lab-template.mjs .open-next/open-next.output.json "$MODE" "$RUNNER_TEMP/lab-template.json"
+node scripts/aws/lab-template.mjs .open-next/open-next.output.json "$MODE" "$RUNNER_TEMP/lab-template.json" "$ARCH"
 clear_failed "$STACK"
 aws cloudformation deploy --stack-name "$STACK" --template-file "$RUNNER_TEMP/lab-template.json" \
-  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --disable-rollback \
+  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset \
   --parameter-overrides "BucketName=$BUCKET" "CodeRef=$CODE" "SupabaseUrl=$SB_URL" "SupabaseAnonKey=$SB_ANON" "SupabaseServiceKey=$SB_SERVICE" \
   || { events "$STACK"; exit 1; }
 

@@ -60,7 +60,14 @@ export function planPrune({ current, previous, builds, fetchBuilds }) {
   return { keep, delete: del, skipped };
 }
 
-const aws = (args) => execFileSync("aws", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+/**
+ * execFileSync keeps 1 MB of output by default; one build's key listing (~20,700 stored pages) is
+ * more, and the first bulk prune died on it with ENOBUFS (2026-12-12).
+ * @type {import("node:child_process").ExecFileSyncOptionsWithStringEncoding}
+ */
+export const AWS_EXEC_OPTIONS = { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 512 * 1024 * 1024 };
+
+const aws = (args) => execFileSync("aws", args, AWS_EXEC_OPTIONS);
 
 /** S3 deletes at most 1,000 keys a request. */
 export function batches(keys, size = 1000) {

@@ -29,7 +29,16 @@ before any switch. Every answer is `X-Robots-Tag: noindex, nofollow`. www and Ve
   Sizes step prints both functions; the page check asks the PDF function's address for its 403 and
   a signed-out formula sheet for its 401 (404 = the route or its notes files are missing there). A
   new route that prints with Chrome must join that list (`tests/aws-pdf-function-config.test.ts`
-  fails until it does). Next: the server always as an image under a new name, so size stops mattering.
+  fails until it does). **2026-12-12 (Part 3): the server is ALWAYS a container image** (10 GB
+  limit; ECR `pyqvault-prod-server` / `pyqvault-lab-server`, last 3 kept), under its own name,
+  `pyqvault-prod-server-image` (lab `pyqvault-lab-server-image`): each code type has its own name, so
+  the move made a new function, wired to CloudFront before the old zip function was deleted. Both log
+  groups are kept. The image is built for the chip `server-arch.mjs` picks (ARM unless a compiled
+  file is in the bundle): FROM + COPY only, so no emulator, with `--provenance=false --sbom=false`
+  (Lambda refuses an image index), and the deploy checks the built image's chip before pushing. Each
+  repository's policy lets its own stack's functions pull. `cold-starts.sh <stack>` (lab only) times
+  fresh starts; production's are in `run-times.sh` (`cold_starts`, `init_ms`). To go back to the zip:
+  revert the change (the zip keeps its own name, so that is a new function again).
 - **Cost guard:** budgets in the management account email at any spend over $0.01 and at $10/month.
   A daily cost email reads Cost Explorer through a separate read-only role, `github-costs-pyqvault`
   (`costs-role.mjs`, `.github/workflows/aws-costs.yml`, OPERATIONS.md "Hosting costs").
