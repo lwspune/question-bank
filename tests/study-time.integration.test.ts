@@ -7,6 +7,7 @@
  */
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { randomUUID } from "node:crypto";
 import { testRunId } from "./helpers/runId";
 import { mustSignIn } from "./helpers/fixture";
 import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
@@ -34,6 +35,9 @@ describe.skipIf(!HAS_ENV)("study time", () => {
   let chapterId = "";
   let questionId = "";
   let questionChapterId = "";
+  // Its own mock: the seed has none, so "any mock" found one only when another
+  // file had left it behind, and failed on a freshly reset test db (CI, 2026-12-12).
+  const mockId = randomUUID();
 
   async function makeStudent(tag: string): Promise<SupabaseClient> {
     const email = `study-time-${tag}-${RUN_ID}@test.local`;
@@ -88,6 +92,23 @@ describe.skipIf(!HAS_ENV)("study time", () => {
     if (cErr || !chs || chs.length === 0) throw new Error(`need a second chapter in the test db: ${cErr?.message}`);
     chapterId = chs[0].id as string;
 
+    const { data: exam, error: examErr } = await admin.from("exams").select("id").limit(1).single();
+    if (examErr || !exam) throw new Error(`need an exam in the test db: ${examErr?.message}`);
+    const { error: mockErr } = await admin.from("mock_tests").insert({
+      id: mockId,
+      slug: `study-time-test-${mockId}`,
+      exam_id: exam.id,
+      paper_code: "test",
+      pyq_year: 2026,
+      title: "study time fixture",
+      duration_secs: 60,
+      marking: { correct: 4, wrong: -1 },
+      total_questions: 0,
+      total_marks: 0,
+      status: "draft",
+    });
+    if (mockErr) throw new Error(`mock fixture: ${mockErr.message}`);
+
     student = await makeStudent("a");
     other = await makeStudent("b");
   });
@@ -100,6 +121,8 @@ describe.skipIf(!HAS_ENV)("study time", () => {
   });
 
   afterAll(async () => {
+    if (!admin) return;
+    await admin.from("mock_tests").delete().eq("id", mockId); // cascades to the attempt and its answers
     for (const id of users) await admin.auth.admin.deleteUser(id); // cascades study_time + study_clock
   });
 
@@ -191,15 +214,13 @@ describe.skipIf(!HAS_ENV)("study time", () => {
   });
 
   it("adds mock time per chapter from the mock's own answers, at most 10 minutes a question", async () => {
-    const { data: mock, error: mErr } = await admin.from("mock_tests").select("id").limit(1).single();
-    if (mErr || !mock) throw new Error(`need a mock in the test db: ${mErr?.message}`);
     const mockBefore = await secsNow((r) => r.kind === "mock" && r.chapter_id === questionChapterId);
     const now = new Date();
     const { data: attempt, error: aErr } = await admin
       .from("mock_attempts")
       .insert({
         user_id: users[0],
-        mock_id: mock.id,
+        mock_id: mockId,
         started_at: new Date(now.getTime() - 3_600_000).toISOString(),
         expires_at: now.toISOString(),
         submitted_at: now.toISOString(),
