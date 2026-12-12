@@ -19,6 +19,7 @@ import {
   courseFor,
   diagnosableIds,
   HISTORY_MAX,
+  diagnoseVFact,
   historyEvidence,
   parseAnswerBody,
   parseStartBody,
@@ -27,7 +28,8 @@ import {
   verdictView,
   type SkillInfo,
 } from "@/lib/diagnose/run";
-import { directSkills, TRIG_IDENTITIES_SKILLS } from "@/lib/diagnose/pilot";
+import { NDA_MATHS } from "@/lib/diagnose/nda-maths";
+import { TRIGONOMETRIC_IDENTITIES } from "@/lib/diagnose/nda-maths/trigonometric-identities";
 
 const U1 = skillId("upper", "C01");
 const U2 = skillId("upper", "C02");
@@ -177,15 +179,24 @@ describe("courseFor", () => {
 
 describe("diagnosableIds", () => {
   it("keeps the questions whose concept tag the pilot maps", () => {
-    const mapped = Object.keys(TRIG_IDENTITIES_SKILLS)[0];
+    const mapped = Object.keys(TRIGONOMETRIC_IDENTITIES.skills)[0];
     const ids = diagnosableIds(
       [
         { questionId: Q, conceptSlug: mapped },
         { questionId: OTHER, conceptSlug: "not-a-pilot-concept" },
       ],
-      directSkills,
+      NDA_MATHS.skillsOf,
     );
     expect([...ids]).toEqual([Q]);
+  });
+});
+
+describe("diagnoseVFact", () => {
+  it("names the chapters the button runs on, in plain English", () => {
+    expect(diagnoseVFact(["Logarithms"])).toContain("questions from Logarithms for now");
+    expect(diagnoseVFact(["Sets & Relations", "Probability", "Logarithms"])).toContain(
+      "questions from Sets & Relations, Probability and Logarithms for now",
+    );
   });
 });
 

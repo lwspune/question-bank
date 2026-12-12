@@ -137,6 +137,18 @@ export function parseAnswerBody(raw: unknown): Parsed<{ runId: string; key: "A" 
   return r.success ? { ok: true, ...r.data } : { ok: false, error: "Invalid request" };
 }
 
-/** V's sentence on the button (CLAUDE.md: V is told about every button a student meets). */
-export const DIAGNOSE_V_FACT =
-  "Find what's missing: a button under a wrong answer in mock review and in /drill, on NDA Maths Trigonometric Identities questions for now (a trial). It asks up to 3 short questions on the basics that question is built on (older ones too, down to Class 9 and 10 trigonometry), then says the most basic one the student is missing with a link to its Learn lesson, or that their basics look fine, or that it could not tell. Signed-in students only; the short questions do not count towards Learn progress or any limit.";
+/** "A", "A and B", "A, B and C". */
+function listOf(names: readonly string[]): string {
+  return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
+/** V's sentence on the button, naming the chapters it runs on (they arrive in batches). */
+export function diagnoseVFact(chapters: readonly string[]): string {
+  return (
+    "Find what's missing: a button under a wrong answer in mock review and in /drill, on NDA Maths questions from " +
+    `${listOf(chapters)} for now (a trial; more chapters are being added). It asks up to 3 short questions on the basics ` +
+    "that question is built on (older ones too, down to Class 9 and 10), then says the most basic one the student is " +
+    "missing with a link to its Learn lesson, or that their basics look fine, or that it could not tell. Signed-in " +
+    "students only; the short questions do not count towards Learn progress or any limit."
+  );
+}

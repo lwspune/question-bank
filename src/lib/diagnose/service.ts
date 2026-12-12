@@ -18,10 +18,12 @@ import type { LessonItem } from "@/lib/learn/query";
 import type { RenderedBlock } from "@/lib/learn/renderedText";
 import { renderInlineText, renderRichText } from "@/lib/learn/richText";
 import type { Figure } from "@/lib/learn/types";
+import { readAllPages } from "@/lib/supabase/readAllPages";
 import { readInChunks } from "@/lib/supabase/readInChunks";
 import type { Evidence } from "./belief";
 import type { SkillId } from "./graph";
-import { NDA_TRIG_PILOT, type PilotConfig } from "./pilot";
+import { NDA_MATHS } from "./nda-maths";
+import type { PilotConfig } from "./pilot";
 import { contextFrom, loadCourses, loadSkills } from "./query";
 import {
   courseFor,
@@ -43,7 +45,6 @@ import type { Verdict } from "./verdict";
 
 /** The most earlier runs read for evidence: HISTORY_MAX answers never need more than this. */
 const RUNS_READ = 30;
-const PAGE_CAP = 1000;
 /** Skill graph and tags change only on a Learn import or an ingest: re-read every 10 minutes. */
 const CACHE_MS = 10 * 60 * 1000;
 /** A finished run is shown again, rather than a new one started, for this long. */
@@ -78,12 +79,6 @@ function cached<T>(cache: WeakMap<PilotConfig, Slot<T>>, cfg: PilotConfig, load:
   return fresh.value;
 }
 
-function capped<T>(what: string, rows: T[] | null): T[] {
-  const list = rows ?? [];
-  if (list.length >= PAGE_CAP) throw new Error(`${what}: hit the ${PAGE_CAP}-row cap, page this read`);
-  return list;
-}
-
 async function loadPilot(db: SupabaseClient, cfg: PilotConfig): Promise<Pilot> {
   const loaded = await loadSkills(db, cfg.learnChapters);
   const ctx = contextFrom(loaded, cfg.fallbackCross());
@@ -100,26 +95,32 @@ async function loadPilot(db: SupabaseClient, cfg: PilotConfig): Promise<Pilot> {
 
 /** The pilot chapter's MCQs and their concept tags. */
 async function loadTags(db: SupabaseClient, cfg: PilotConfig): Promise<Tags> {
-  const { data, error } = await db
-    .from("question_concept_tags")
-    .select("question_id, concept_slug, questions!inner(question_format, chapters!inner(name, subjects!inner(name, exams!inner(name))))")
-    .eq("questions.question_format", "mcq")
-    .eq("questions.chapters.name", cfg.bank.chapter)
-    .eq("questions.chapters.subjects.name", cfg.bank.subject)
-    .eq("questions.chapters.subjects.exams.name", cfg.bank.exam);
-  if (error) throw new Error(`question_concept_tags: ${error.message}`);
-  const rows = capped("question_concept_tags", data) as { question_id: string; concept_slug: string }[];
+  if (!cfg.bank.chapters.length) return new Map();
+  // A whole subject's tags pass 1,000 rows (NDA Maths ~2,100): paged, ordered by the key.
+  const rows = await readAllPages<{ question_id: string; concept_slug: string }>((from, to) =>
+    db
+      .from("question_concept_tags")
+      .select("question_id, concept_slug, questions!inner(question_format, chapters!inner(name, subjects!inner(name, exams!inner(name))))")
+      .eq("questions.question_format", "mcq")
+      .in("questions.chapters.name", [...cfg.bank.chapters])
+      .eq("questions.chapters.subjects.name", cfg.bank.subject)
+      .eq("questions.chapters.subjects.exams.name", cfg.bank.exam)
+      .order("question_id")
+      .order("subtopic_slug")
+      .order("concept_slug")
+      .range(from, to),
+  );
   return new Map(rows.map((r) => [r.question_id, r.concept_slug]));
 }
 
 const pilot = (db: SupabaseClient, cfg: PilotConfig) => cached(pilotCache, cfg, () => loadPilot(db, cfg));
 const tags = (db: SupabaseClient, cfg: PilotConfig) => cached(tagsCache, cfg, () => loadTags(db, cfg));
 
-/** Which of these questions can start a run: the pilot chapter's MCQs whose concept is mapped. */
+/** Which of these questions can start a run: the mapped chapters' MCQs whose concept is mapped. */
 export async function diagnosableAmong(
   db: SupabaseClient,
   questionIds: readonly string[],
-  cfg: PilotConfig = NDA_TRIG_PILOT,
+  cfg: PilotConfig = NDA_MATHS,
 ): Promise<string[]> {
   if (!questionIds.length) return [];
   const t = await tags(db, cfg);
@@ -239,7 +240,7 @@ export async function startRun(
   userId: string,
   questionId: string,
   source: DiagnoseSource,
-  cfg: PilotConfig = NDA_TRIG_PILOT,
+  cfg: PilotConfig = NDA_MATHS,
 ): Promise<StartOutcome> {
   const [p, t] = await Promise.all([pilot(db, cfg), tags(db, cfg)]);
   const slug = t.get(questionId);
@@ -290,7 +291,7 @@ export async function answerRun(
   userId: string,
   runId: string,
   key: string,
-  cfg: PilotConfig = NDA_TRIG_PILOT,
+  cfg: PilotConfig = NDA_MATHS,
 ): Promise<AnswerOutcome> {
   const p = await pilot(db, cfg);
   const read = async () => {

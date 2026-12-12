@@ -143,7 +143,7 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
 
     cfg = {
       learnChapters: [LEARN],
-      bank: { exam: SECOND_SEED_EXAM, subject: sub.name, chapter: BANK_CHAPTER },
+      bank: { exam: SECOND_SEED_EXAM, subject: sub.name, chapters: [BANK_CHAPTER] },
       skillsOf: (slug) => (slug === MAPPED ? [C03] : null),
       fallbackCross: () => [],
       course: "no-such-course",

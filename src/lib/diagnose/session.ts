@@ -14,7 +14,7 @@
 import type { SkillGraph, SkillId } from "./graph";
 import { ancestorsWithin } from "./graph";
 import { CHAIN_CONFIRMED, CLEARED, CONFIRMED, missingOf, type Evidence } from "./belief";
-import { posteriorMissing } from "./network";
+import { MAX_NODES, posteriorMissing } from "./network";
 
 export const PROBE_BUDGET = 3;
 export const MAX_DEPTH = 2;
@@ -86,9 +86,14 @@ export function isConfirmed(
   return false;
 }
 
-/** The skills a run may ask about, with their depth below the missed question. */
+/**
+ * The skills a run may ask about, with their depth below the missed question. At most
+ * MAX_NODES (the inference counts 2^n states): the walk is breadth-first, so cutting its tail
+ * drops the farthest prerequisites and keeps the question's own skills and their nearest basis.
+ */
 export function candidates(s: Session, ctx: SkillContext): Map<SkillId, number> {
-  return ancestorsWithin(ctx.graph, s.directSkills, ctx.maxDepth ?? MAX_DEPTH);
+  const all = ancestorsWithin(ctx.graph, s.directSkills, ctx.maxDepth ?? MAX_DEPTH);
+  return all.size <= MAX_NODES ? all : new Map([...all].slice(0, MAX_NODES));
 }
 
 export function nextProbe(s: Session, ctx: SkillContext): { skill: SkillId; itemId: string } | null {
