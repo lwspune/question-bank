@@ -457,7 +457,7 @@ export default function DrillRunner({
               {!written && !answered.correct && diagnosable.includes(question.id) && (
                 <div className="mt-3">
                   {/* Keyed by question: a new question gets a fresh panel, not the last one's run. */}
-                  <FindWhatsMissing key={question.id} questionId={question.id} source="drill" />
+                  <FindWhatsMissing key={question.id} questionId={question.id} source="drill" missedText={question.text} />
                 </div>
               )}
               {/* Students spot a wrong key here first (2026-12-04). */}
