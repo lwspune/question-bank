@@ -195,8 +195,15 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
       kind: "missing",
       title: "Concept C01",
       lessonHref: `/learn/lesson/${LEARN}/concept-c01`,
+      lesson: { chapter: LEARN, concept: "concept-c01", course: null },
+      level: null,
       misses: 1,
       below: true,
+      trail: [
+        { title: "Concept C03", level: null, status: "needs-a-look", root: false },
+        { title: "Concept C02", level: null, status: "needs-a-look", root: false },
+        { title: "Concept C01", level: null, status: "needs-a-look", root: true },
+      ],
     });
 
     // A double submit grades nothing; a new tap shows the same verdict.
