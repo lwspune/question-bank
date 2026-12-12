@@ -9,18 +9,22 @@ import { BINOMIAL_THEOREM } from "./binomial-theorem";
 import { CIRCLES } from "./circles";
 import { COMPLEX_NUMBERS } from "./complex-numbers";
 import { CONICS } from "./conics";
+import { HEIGHT_DISTANCE } from "./height-distance";
+import { INVERSE_TRIGONOMETRY } from "./inverse-trigonometry";
 import { LINES } from "./lines";
 import { LOGARITHMS } from "./logarithms";
 import { MATRICES_DETERMINANTS } from "./matrices-determinants";
 import { PERMUTATION_COMBINATION } from "./permutation-combination";
 import { PROBABILITY_MAP } from "./probability";
+import { PROPERTIES_OF_TRIANGLE } from "./properties-of-triangle";
 import { QUADRATIC_EQUATIONS } from "./quadratic-equations";
 import { SEQUENCE_SERIES } from "./sequence-series";
 import { SETS_RELATIONS } from "./sets-relations";
 import { STATISTICS } from "./statistics";
+import { TRIGONOMETRIC_EQUATIONS } from "./trigonometric-equations";
 import { TRIGONOMETRIC_IDENTITIES } from "./trigonometric-identities";
 
-export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS, PROBABILITY_MAP, BINOMIAL_THEOREM, LOGARITHMS, QUADRATIC_EQUATIONS, SEQUENCE_SERIES, PERMUTATION_COMBINATION, STATISTICS, LINES, CIRCLES, CONICS];
+export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS, PROBABILITY_MAP, BINOMIAL_THEOREM, LOGARITHMS, QUADRATIC_EQUATIONS, SEQUENCE_SERIES, PERMUTATION_COMBINATION, STATISTICS, LINES, CIRCLES, CONICS, TRIGONOMETRIC_EQUATIONS, PROPERTIES_OF_TRIANGLE, INVERSE_TRIGONOMETRY, HEIGHT_DISTANCE];
 
 export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, "nda-maths");
 
