@@ -8,7 +8,6 @@
 set -euo pipefail
 export AWS_REGION=${AWS_REGION:-ap-south-1}
 query='filter @type = "REPORT" | stats count(*) as calls, avg(@duration) as avg_ms, pct(@duration, 50) as p50_ms, pct(@duration, 90) as p90_ms, pct(@duration, 99) as p99_ms, sum(@billedDuration) as billed_ms, max(@maxMemoryUsed) / 1048576 as max_mem_mb, pct(@maxMemoryUsed, 99) / 1048576 as p99_mem_mb, count(@initDuration) as cold_starts, avg(@initDuration) as init_ms'
-near='filter @type = "REPORT" | fields @maxMemoryUsed / @memorySize as used | filter used >= 0.97 | stats count(*) as calls_near_limit'
 heaviest='filter @type = "REPORT" | sort @maxMemoryUsed desc | limit 3 | fields toMillis(@timestamp) / 1000 as unix_s, @maxMemoryUsed / 1048576 as mem_mb, @duration as ms'
 killed='filter @message like /signal: killed|Runtime.OutOfMemory|heap out of memory|Out of memory/ | stats count(*) as memory_kills'
 
@@ -36,7 +35,14 @@ for g in pyqvault-prod-server-image pyqvault-prod-server pyqvault-prod-pdf pyqva
   echo "**$g**"
   run_query "$g" "$query" || echo "times: ?"
   # A count with no matching line returns no row at all: 0. A query that failed prints "?".
-  n=$(run_query "$g" "$near") || n="calls_near_limit=?"
+  # Within 3% of the function's own limit, in bytes: Insights would not divide one field by another.
+  mem=$(aws lambda get-function-configuration --function-name "$g" --query MemorySize --output text 2>/dev/null || echo "")
+  if [ -n "$mem" ] && [ "$mem" != "None" ]; then
+    near="filter @type = \"REPORT\" and @maxMemoryUsed >= $(( mem * 1048576 * 97 / 100 )) | stats count(*) as calls_near_limit"
+    n=$(run_query "$g" "$near") || n="calls_near_limit=?"
+  else
+    n="calls_near_limit=? (function not found)"
+  fi
   k=$(run_query "$g" "$killed") || k="memory_kills=?"
   echo "${n:-calls_near_limit=0}  ${k:-memory_kills=0}"
   # The three heaviest calls: when they happened shows whether the peak is one copy creeping up.
