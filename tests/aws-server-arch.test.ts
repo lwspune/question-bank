@@ -21,8 +21,12 @@ describe("pickServerArch", () => {
     expect(r.reason).toMatch(/foo\.node/);
   });
 
-  it("stays on x86 as a container image (the image is built for x86)", () => {
-    expect(pickServerArch({ codeMode: "image", nativeFiles: [] }).arch).toBe("x86_64");
+  it("runs a container image on ARM too: the deploy builds the image for the chip it picks (Part 3, 2026-12-12)", () => {
+    expect(pickServerArch({ codeMode: "image", nativeFiles: [] })).toEqual({ arch: "arm64", reason: "" });
+  });
+
+  it("keeps an image with a compiled add-on on x86 as well", () => {
+    expect(pickServerArch({ codeMode: "image", nativeFiles: ["node_modules/foo/foo.node"] }).arch).toBe("x86_64");
   });
 });
 
@@ -45,11 +49,32 @@ describe("findNativeFiles", () => {
   });
 });
 
-describe("prod-deploy.sh", () => {
-  const sh = readFileSync("scripts/aws/prod-deploy.sh", "utf8");
-  it("picks the server's chip from the built bundle and hands it to the template", () => {
+describe.each([
+  ["scripts/aws/prod-deploy.sh", "prod-template.mjs", "nodejs:24"],
+  ["scripts/aws/lab-deploy.sh", "lab-template.mjs", "nodejs:24"],
+])("%s", (file, template, base) => {
+  const sh = readFileSync(file, "utf8");
+  it("ships the server as a container image always (Part 3: no zip-or-image switch on size)", () => {
+    expect(sh).toMatch(/^MODE=image$/m);
+    expect(sh).not.toMatch(/^\s*MODE=zip$/m);
+    expect(sh).toContain(`public.ecr.aws/lambda/${base}`);
+  });
+
+  it("picks the chip from the built bundle BEFORE building the image, and builds the image for it", () => {
     expect(sh).toMatch(/ARCH=\$\(node scripts\/aws\/server-arch\.mjs "\$SERVER" "\$MODE"\)/);
-    expect(sh).toMatch(/node scripts\/aws\/prod-template\.mjs [^\n]*"\$ARCH"/);
-    expect(sh.indexOf("server-arch.mjs")).toBeGreaterThan(sh.indexOf("MODE=zip"));
+    expect(sh.indexOf("server-arch.mjs")).toBeLessThan(sh.indexOf("docker build"));
+    // A FROM + COPY image needs no emulator for another chip. Lambda refuses an image index with a
+    // provenance or SBOM entry, so the build must leave both out.
+    expect(sh).toMatch(/docker build[^\n]*--platform "linux\/\$PLATFORM"/);
+    expect(sh).toMatch(/docker build[^\n]*--provenance=false/);
+    expect(sh).toMatch(/docker build[^\n]*--sbom=false/);
+  });
+
+  it("refuses to push an image built for the wrong chip", () => {
+    expect(sh).toMatch(/docker image inspect[^\n]*Architecture/);
+  });
+
+  it(`hands the chip to ${template}`, () => {
+    expect(sh).toMatch(new RegExp(`node scripts/aws/${template.replace(".", "\\.")} [^\\n]*"\\$ARCH"`));
   });
 });

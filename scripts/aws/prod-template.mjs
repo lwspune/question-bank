@@ -22,7 +22,11 @@ import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
 
 const RUNTIME = "nodejs24.x";
 const PREFIX = "pyqvault-prod";
+// Each code type has its own name (bundle plan Part 3, 2026-12-12): zip to image REPLACES the function,
+// and CloudFormation refuses to replace a custom-named one (2026-12-08), so a switch either way is a
+// new function, made and wired to CloudFront before the old one is deleted. Both log groups are kept.
 const SERVER_NAME = `${PREFIX}-server`;
+const SERVER_IMAGE_NAME = `${PREFIX}-server-image`;
 const PDF_NAME = `${PREFIX}-pdf`;
 /** Function origins OpenNext may add beside `default` (open-next.aws.prod.config.ts `functions`). */
 const KNOWN_FUNCTIONS = ["pdf"];
@@ -145,11 +149,11 @@ export function settingParamName(name) {
 /**
  * @param {{ output: any, codeMode: "zip" | "image", settingNames: string[], serverArch?: "arm64" | "x86_64" }} input
  *   serverArch: the server function's chip, picked by the deploy from the built bundle
- *   (server-arch.mjs). ARM is 20% cheaper per second (cost, owner 2026-12-11); x86 by default.
+ *   (server-arch.mjs). ARM is 20% cheaper per second (cost, owner 2026-12-11); x86 by default. An
+ *   image runs on either chip: the deploy builds it for the one it picks.
  */
 export function buildProdTemplate({ output, codeMode, settingNames, serverArch = "x86_64" }) {
   if (!["arm64", "x86_64"].includes(serverArch)) throw new Error(`server chip not allowed: ${serverArch}`);
-  if (serverArch === "arm64" && codeMode === "image") throw new Error("ARM needs the zip: the container image is built for x86");
   const origins = output?.origins ?? {};
   if (!origins.s3) throw new Error("OpenNext output has no s3 origin");
   if (!origins.default) throw new Error("OpenNext output has no default server origin");
@@ -328,6 +332,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
     },
     Resources: {
       ServerLogs: logGroup(SERVER_NAME),
+      ServerImageLogs: logGroup(SERVER_IMAGE_NAME),
       RevalidationLogs: logGroup(`${PREFIX}-revalidation`),
       InitLogs: logGroup(`${PREFIX}-init`),
 
@@ -374,9 +379,9 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       ]),
       ServerFunction: {
         Type: "AWS::Lambda::Function",
-        DependsOn: ["ServerLogs"],
+        DependsOn: [codeMode === "image" ? "ServerImageLogs" : "ServerLogs"],
         Properties: {
-          FunctionName: SERVER_NAME,
+          FunctionName: codeMode === "image" ? SERVER_IMAGE_NAME : SERVER_NAME,
           Role: { "Fn::GetAtt": ["ServerRole", "Arn"] },
           ...serverCode,
           ...(codeMode === "image" ? {} : { Runtime: RUNTIME }),
@@ -701,6 +706,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       DistributionDomain: { Value: { "Fn::GetAtt": ["Distribution", "DomainName"] } },
       FunctionUrl: { Value: { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] } },
       InitFunctionName: { Value: { Ref: "InitFunction" } },
+      ServerFunctionName: { Value: { Ref: "ServerFunction" } },
       ...(pdf ? { PdfFunctionUrl: { Value: { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] } } } : {}),
     },
   };

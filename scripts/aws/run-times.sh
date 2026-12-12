@@ -5,7 +5,8 @@
 set -euo pipefail
 export AWS_REGION=${AWS_REGION:-ap-south-1}
 query='filter @type = "REPORT" | stats count(*) as calls, avg(@duration) as avg_ms, pct(@duration, 50) as p50_ms, pct(@duration, 90) as p90_ms, pct(@duration, 99) as p99_ms, sum(@billedDuration) as billed_ms, max(@maxMemoryUsed) / 1048576 as max_mem_mb, count(@initDuration) as cold_starts, avg(@initDuration) as init_ms'
-for g in pyqvault-prod-server pyqvault-prod-pdf pyqvault-prod-revalidation; do
+# pyqvault-prod-server = the zip function before the image move (2026-12-12); its log group is kept.
+for g in pyqvault-prod-server-image pyqvault-prod-server pyqvault-prod-pdf pyqvault-prod-revalidation; do
   id=$(aws logs start-query --log-group-name "/aws/lambda/$g" --start-time $(( $(date +%s) - 86400 )) --end-time "$(date +%s)" \
     --query-string "$query" --query queryId --output text)
   r='{}'

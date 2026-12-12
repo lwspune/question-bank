@@ -251,12 +251,22 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # Bundle plan Part 3 (2026-12-12): how long the server image takes to start cold, 3 rounds of 5
+      # starts each. Compared with production's zip (run-times.sh init_ms) before production moves.
+      - name: Cold starts
+        continue-on-error: true
+        run: |
+          { echo "### Cold starts"; echo '```'; bash scripts/aws/cold-starts.sh pyqvault-lab 3 5; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Server log (errors)
         if: always()
         continue-on-error: true
         run: |
-          aws logs filter-log-events --log-group-name /aws/lambda/pyqvault-lab-server --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+          # The server's name depends on its code type (zip or image, 2026-12-12): read it from the stack.
+          fn=$(aws cloudformation describe-stacks --stack-name pyqvault-lab --query "Stacks[0].Outputs[?OutputKey=='ServerFunctionName'].OutputValue" --output text 2>/dev/null || echo pyqvault-lab-server)
+          echo "== $fn"
+          aws logs filter-log-events --log-group-name /aws/lambda/$fn --start-time $(( ($(date +%s) - 3600) * 1000 )) \
             --filter-pattern '?ERROR ?Error ?Task ?timed' --max-items 30 --query 'events[].message' --output text 2>/dev/null \
             | sed -E 's/[A-Za-z0-9_-]{40,}/[long]/g' | cut -c1-300 | head -n 60 || true
-          aws logs filter-log-events --log-group-name /aws/lambda/pyqvault-lab-server --start-time $(( ($(date +%s) - 3600) * 1000 )) \
+          aws logs filter-log-events --log-group-name /aws/lambda/$fn --start-time $(( ($(date +%s) - 3600) * 1000 )) \
             --filter-pattern 'REPORT' --max-items 20 --query 'events[].message' --output text 2>/dev/null | cut -c1-260 | head -n 20 || true
