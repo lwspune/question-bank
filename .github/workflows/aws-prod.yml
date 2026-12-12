@@ -311,6 +311,20 @@ jobs:
             r=$(cat "$RUNNER_TEMP/pdf-route.txt"); [ "$r" = "401" ] || { echo "::error::the formula sheet route answered $r through CloudFront (401 expected): the PDF function lacks the route or its notes files"; exit 1; }
           fi
 
+      # Cost: delete old builds' stored pages (scripts/aws/prune-cache.mjs). Only after the Page check
+      # passed, in bulk, inside a 10-minute budget; the site is already live, so it can never fail the
+      # run, and whatever is left waits for the next deploy.
+      - name: Delete old stored pages
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          if [ -f "$RUNNER_TEMP/prune-build-id.txt" ]; then
+            node scripts/aws/prune-cache.mjs "$(cat "$RUNNER_TEMP/prune-bucket.txt")" "$(cat "$RUNNER_TEMP/prune-build-id.txt")" --budget-seconds=600 \
+              || echo "::warning::old stored pages were not all deleted (see above); the next deploy tries again"
+          else
+            echo "no build recorded for pruning; old stored pages left"
+          fi
+
       - name: Server log (errors)
         if: always()
         continue-on-error: true

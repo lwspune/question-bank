@@ -95,7 +95,11 @@ describe.skipIf(!HAS_ENV)("blog: MHT-CET 2027 dates post vs the live bank", () =
 
   it("matches the chapter table exactly, both ways", () => {
     const live = new Map<string, number>();
-    for (const r of rows) live.set(`${r.subject}|${r.chapter}`, (live.get(`${r.subject}|${r.chapter}`) ?? 0) + 1);
+    // The post measures PCM only (SUBJECTS): MHT-CET Biology papers in the bank are not part of it.
+    for (const r of rows) {
+      if (!(SUBJECTS as readonly string[]).includes(r.subject)) continue;
+      live.set(`${r.subject}|${r.chapter}`, (live.get(`${r.subject}|${r.chapter}`) ?? 0) + 1);
+    }
     const stated = new Map(CHAPTER_COUNTS.map((c) => [`${c.subject}|${c.chapter}`, c.questions]));
     expect(Object.fromEntries([...live].sort())).toEqual(Object.fromEntries([...stated].sort()));
   });
