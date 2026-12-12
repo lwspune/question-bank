@@ -118,6 +118,8 @@ import {
   type AskVDetail,
 } from "@/lib/chat/askVEvent";
 import { MESSAGE_IN, USER_BUBBLE, V_BUBBLE, V_WINDOW, V_WINDOW_HEADER } from "./chatStyles";
+import VReactionBadge from "./VReactionBadge";
+import { isVReaction } from "@/lib/chat/reaction";
 import PracticeBuilder, { logBuilderStep } from "./PracticeBuilder";
 import { PENDING_BUILD_KEY } from "@/lib/chat/pendingBuild";
 import VLauncher from "./VLauncher";
@@ -1220,11 +1222,22 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         topQuestions?: unknown;
         /** Abuse after the calm line (lib/chat/abuse.ts): V says nothing. */
         silent?: boolean;
+        /** A bare "thanks" or "ok" (0350, lib/chat/reaction.ts): V's emoji on the message, no reply. */
+        reaction?: unknown;
         /** V's hourly limit (2026-11-07, 0226): the wait line, and Premium for a free student. */
         hourlyLimit?: unknown;
         error?: string;
       };
       if (res.ok && data.ok && data.silent) return;
+      // V's emoji goes on the message just sent (0350): the last student turn, which this send added.
+      if (res.ok && data.ok && isVReaction(data.reaction)) {
+        const reaction = data.reaction;
+        setTurns((all) => {
+          const at = all.map((t) => t.role).lastIndexOf("user");
+          return all.map((t, k) => (k === at && t.role === "user" ? { ...t, reaction } : t));
+        });
+        return;
+      }
       // The hourly limit is V speaking, not an error: its line in V's bubble, no toast.
       const hourly = res.status === 429 ? parseHourlyLimit(data.hourlyLimit) : null;
       if (hourly) {
@@ -1408,16 +1421,19 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               if (t.role === "user") {
                 // A turn may come from the device's saved chat, so its card is checked first.
                 const asked = parseAskedCard(t.asked);
+                // V's emoji on it (0350): the row leaves room for it below the bubble.
+                const reacted = isVReaction(t.reaction);
                 return (
-                  <div key={n} data-turn={i} className={`flex flex-col ${MESSAGE_IN}`}>
+                  <div key={n} data-turn={i} className={`flex flex-col ${MESSAGE_IN}${reacted ? " pb-3" : ""}`}>
                     {asked && <VAskedCard asked={asked} />}
-                    <div className={USER_BUBBLE}>
+                    <div className={`${USER_BUBBLE} relative`}>
                       {typeof t.quote === "string" && t.quote && (
                         <span className="mb-1 line-clamp-2 block border-l-2 border-white/70 pl-2 text-xs text-white/90">
                           <MathText text={t.quote} />
                         </span>
                       )}
                       {t.text}
+                      {reacted && <VReactionBadge reaction={t.reaction} />}
                     </div>
                   </div>
                 );
