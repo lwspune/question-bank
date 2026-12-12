@@ -26,7 +26,7 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 import { CHAPTERS, EXAM_ID_CBSE_12 } from "../ncert/config";
 import { EXTRA_CHAPTERS as BIHAR_EXTRA } from "../bseb-inter/config";
 
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\RBSE_12\\PYQPs";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\RBSE_12\\PYQPs";
 export const DATA = join(__dirname, "data"); // committed: the solved papers + settled disputes
 export const DERIVED = join(__dirname, "derived"); // committed: the blind pass + the ticks as read
 export const FIGURES = join(__dirname, "figures"); // committed: the cropped figures (crop.py)

@@ -5,7 +5,7 @@ Cut every figure the merged transcription asks for, from the rendered page.
     python -P scripts/homi-bhabha/crop.py <paperId> --sheet   # crop + one contact sheet to LOOK at
 
 An item's `figure` is {page, region: [l, t, r, b] as fractions of out/<id>/pNN.png,
-note}. Crops go to C:\\Vilas\\PYQVault\\Homi_Bhabha\\figures\\<id>\\qNNN.png (the path
+note}. Crops go to C:\\Vilas\\PYQVault\\PYQs\\Homi_Bhabha\\figures\\<id>\\qNNN.png (the path
 figures.ts names). The sheet is written to out/<id>/_figures.png; a person checks
 every crop against its note before the commit.
 """
@@ -15,7 +15,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-FIGURE_ROOT = os.environ.get("HOMI_BHABHA_FIGURES", r"C:\Vilas\PYQVault\Homi_Bhabha\figures")
+FIGURE_ROOT = os.environ.get("HOMI_BHABHA_FIGURES", r"C:\Vilas\PYQVault\PYQs\Homi_Bhabha\figures")
 LANE = os.path.dirname(os.path.abspath(__file__))
 
 

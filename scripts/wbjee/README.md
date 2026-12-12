@@ -14,7 +14,7 @@ and no wrong one earns 2 x ticked / correct; any wrong tick earns 0, with no neg
 Every question is an **English row with its Bengali print stored as a translation** (migration
 0343, lang `bn`). Solutions are English.
 
-## Sources (`C:\Vilas\PYQVault\WBJEE`)
+## Sources (`C:\Vilas\PYQVault\PYQs\WBJEE`)
 
 - `papers/<year>_Maths.pdf`, `papers/<year>_PhysChem.pdf`: 2019, 2020, 2022-2025, from
   wbjeeb.nic.in (SOURCES.tsv). Scans; 2023 has a text layer, but its Bengali is a legacy

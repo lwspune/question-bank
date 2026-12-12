@@ -38,8 +38,8 @@ import io
 
 HERE = Path(__file__).resolve().parent
 
-P1_ROOT = Path(r"C:/Vilas/PYQVault/UPSC/Paper_1/PYQPs")
-P2_ROOT = Path(r"C:/Vilas/PYQVault/UPSC/Paper-2")
+P1_ROOT = Path(r"C:/Vilas/PYQVault/PYQs/UPSC/Paper_1/PYQPs")
+P2_ROOT = Path(r"C:/Vilas/PYQVault/PYQs/UPSC/Paper-2")
 
 # paperId -> (pdf path, kind). kind is only a HINT for the summary line; the
 # classification itself is measured per page and never assumes a generation.

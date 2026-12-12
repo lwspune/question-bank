@@ -20,7 +20,7 @@ import sys
 import pymupdf
 from PIL import Image, ImageDraw
 
-SOURCE_ROOT = r"C:\Vilas\PYQVault\TN_12\PYQPs"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\PYQs\TN_12\PYQPs"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

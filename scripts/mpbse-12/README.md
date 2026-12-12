@@ -13,7 +13,7 @@ added 2026-12-07.
   code and set on the cover, every question in Hindi then English) hosted by
   selfstudys.com (`/sitepdfs/<id>`), downloaded under the owner's standing OK
   for board-print scans (2026-12-06) and saved under our own names in
-  `C:\Vilas\PYQVault\MP_Board_12\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
+  `C:\Vilas\PYQVault\PYQs\MP_Board_12\PYQPs\` (`<year>_<Subject>_<code>_Set<X>.pdf`).
   The 2024 scans are photos of the printed booklet (Physics and Maths carry a reader's
   pen ticks); 2023 are flat scans.
 - **English only** (owner): the English half is transcribed, no translation rows.

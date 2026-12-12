@@ -87,7 +87,7 @@ export const CATALOG: Catalog = JSON.parse(readFileSync(join(__dirname, "catalog
  * re-saved with its logo, a page header and the candidate panel cut away. Never a retyped copy.
  * Graduate CBT 1 of cycle CEN 06/2025, sat 16-27 March 2026. The key is RRB's TENTATIVE key.
  */
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\RRB\\NTPC\\2026_Graduate_CBT1";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\RRB\\NTPC\\2026_Graduate_CBT1";
 const CDN = "https://cdn-images.prepp.in/public/image/rrb-ntpc-2025-graduate-level-cbt-1-question-paper-and-answer-key-pdf-english";
 /** The notification cycle the paper belongs to: its pyq_year (the sitting date is in the note).
  * Both levels are of the 2025 cycle (Graduate CEN 06/2025, Undergraduate CEN 07/2025). */
@@ -141,7 +141,7 @@ const GRADUATE_SHIFTS: Record<string, Shift> = Object.fromEntries(
  * Undergraduate CBT 1 of cycle CEN 07/2025, sat 7-9 May and 13-20 June 2026 (13 June held shifts
  * 2 and 3 only): 32 shifts, from the same Prepp re-saves of RRB's response sheets, English.
  */
-export const UG_SOURCE_ROOT = "C:\\Vilas\\PYQVault\\RRB\\NTPC\\2026_UG_CBT1";
+export const UG_SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\RRB\\NTPC\\2026_UG_CBT1";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /** date -> the shifts held that day. */

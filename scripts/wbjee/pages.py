@@ -17,7 +17,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageDraw
 
-ROOT = Path("C:/Vilas/PYQVault/WBJEE")
+ROOT = Path("C:/Vilas/PYQVault/PYQs/WBJEE")
 
 
 def pdf_of(paper: str) -> Path:

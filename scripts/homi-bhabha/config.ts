@@ -34,11 +34,11 @@ export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
 export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 
 /** MSTA's original PDFs, named <paper>-<en|mr>.pdf, keys under keys/. */
-export const SOURCE_ROOT = process.env.HOMI_BHABHA_SRC ?? "C:\\Vilas\\PYQVault\\Homi_Bhabha\\papers";
+export const SOURCE_ROOT = process.env.HOMI_BHABHA_SRC ?? "C:\\Vilas\\PYQVault\\PYQs\\Homi_Bhabha\\papers";
 /** Every source here is a PDF in SOURCE_ROOT (render.ts reads `pdf`). */
 export const PDF_ROOT = SOURCE_ROOT;
 /** Figure crops (uploaded to image_url), kept beside the sources. */
-export const FIGURE_ROOT = process.env.HOMI_BHABHA_FIGURES ?? "C:\\Vilas\\PYQVault\\Homi_Bhabha\\figures";
+export const FIGURE_ROOT = process.env.HOMI_BHABHA_FIGURES ?? "C:\\Vilas\\PYQVault\\PYQs\\Homi_Bhabha\\figures";
 
 export const OUT = join(__dirname, "out"); // gitignored: page renders, blind packets
 export const DATA = join(__dirname, "data"); // committed: transcriptions, key reads

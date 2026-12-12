@@ -11,7 +11,7 @@ import { CATALOG as EAPCET } from "../ap-eapcet/config";
 export const AUTHORITY = "CEE Kerala";
 
 /** The final-key PDFs, the masked page renders (work/) and cut figures (figures/<paper>/) live outside the repo. */
-export const ROOT = "C:/Vilas/PYQVault/KEAM";
+export const ROOT = "C:/Vilas/PYQVault/PYQs/KEAM";
 export const DATA = join(__dirname, "data");
 
 /** A question's figure: figures/<paper>/Qnnn.png (keam.py figures). */

@@ -94,7 +94,7 @@ SSP_CSAT_PAPERS = {
 }
 # Forest (fsp) + Agriculture (asp) Service Prelims: the back of the merged
 # MAINS scan, each key straight after its booklet (config.ts FSP/ASP_PAPERS).
-MERGED_SRC = r"C:/Vilas/PYQVault/MPSC/All PYQ mar eng (1).pdf"
+MERGED_SRC = r"C:/Vilas/PYQVault/PYQs/MPSC/All PYQ mar eng (1).pdf"
 MERGED_PAPERS = {
     "fsp-2014": ((741, 772), (773, 774)),
     "fsp-2016": ((775, 814), (815, 816)),

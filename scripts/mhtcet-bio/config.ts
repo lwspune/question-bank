@@ -11,7 +11,7 @@ export const SUBJECT = "Biology";
 
 export const DATA = join(__dirname, "data");
 
-/** The PCB shifts of 2025 and 2026 in C:\Vilas\PYQVault\MHT-CET\PCB_examgoal (owner: the latest two years). */
+/** The PCB shifts of 2025 and 2026 in C:\Vilas\PYQVault\PYQs\MHT-CET\PCB_examgoal (owner: the latest two years). */
 export const SHIFTS = [
   "2025-apr-09-s1",
   "2025-apr-09-s2",

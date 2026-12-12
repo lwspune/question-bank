@@ -14,7 +14,7 @@ export const EXAM_NAME = "WBJEE";
 export const AUTHORITY = "WBJEEB";
 
 /** The booklets (papers/), WBJEEB's keys (keys/) and cut figures (figures/<paper>/) live outside the repo. */
-export const ROOT = "C:/Vilas/PYQVault/WBJEE";
+export const ROOT = "C:/Vilas/PYQVault/PYQs/WBJEE";
 export const DATA = join(__dirname, "data");
 
 /** A question's figure: figures/<paper>/Q<nn>.png, .jpg when over 1 MB. */

@@ -21,7 +21,7 @@ import type { KeyLayout, OmrBooklet } from "./lib";
 export const EXAM_NAME = "CUET UG";
 export const EXAM_SLUG = "cuet-ug";
 
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\CUET_UG";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\CUET_UG";
 
 export type Year = 2023 | 2024 | 2025 | 2026;
 

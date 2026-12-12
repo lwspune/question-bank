@@ -20,7 +20,7 @@ import fitz
 from PIL import Image, ImageOps
 
 LANE = os.path.dirname(os.path.abspath(__file__))
-SOURCE_ROOT = os.environ.get("HOMI_BHABHA_SRC", r"C:\Vilas\PYQVault\Homi_Bhabha\papers")
+SOURCE_ROOT = os.environ.get("HOMI_BHABHA_SRC", r"C:\Vilas\PYQVault\PYQs\Homi_Bhabha\papers")
 WHITE = 238  # paper: anything this light or lighter becomes white
 POWER = 2.2  # >1 darkens mid-greys more than near-blacks
 

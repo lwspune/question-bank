@@ -17,7 +17,7 @@ from pathlib import Path
 
 import fitz
 
-ROOT = Path(r"C:\Vilas\PYQVault\MHT-CET\PCB_examgoal")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\MHT-CET\PCB_examgoal")
 DATA = Path(__file__).parent / "data"
 MONTHS = {"apr": "april", "may": "may"}
 
