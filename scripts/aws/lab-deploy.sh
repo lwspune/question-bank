@@ -88,7 +88,7 @@ echo "== server stack"
 node scripts/aws/lab-template.mjs .open-next/open-next.output.json "$MODE" "$RUNNER_TEMP/lab-template.json" "$ARCH"
 clear_failed "$STACK"
 aws cloudformation deploy --stack-name "$STACK" --template-file "$RUNNER_TEMP/lab-template.json" \
-  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --disable-rollback \
+  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset \
   --parameter-overrides "BucketName=$BUCKET" "CodeRef=$CODE" "SupabaseUrl=$SB_URL" "SupabaseAnonKey=$SB_ANON" "SupabaseServiceKey=$SB_SERVICE" \
   || { events "$STACK"; exit 1; }
 

@@ -70,6 +70,12 @@ describe.each([
     expect(sh).toMatch(/docker build[^\n]*--sbom=false/);
   });
 
+  // Lab run 48926399218 (2026-12-12): "Replacement type updates not supported on stack with
+  // disable-rollback". The zip-to-image move replaces the function, so rollback must stay on.
+  it("lets CloudFormation roll back, so the server function can be replaced", () => {
+    expect(sh).not.toContain("--disable-rollback");
+  });
+
   it("refuses to push an image built for the wrong chip", () => {
     expect(sh).toMatch(/docker image inspect[^\n]*Architecture/);
   });
