@@ -2031,6 +2031,77 @@ export type Database = {
         }
         Relationships: []
       }
+      diagnose_runs: {
+        Row: {
+          created_at: string
+          direct_skills: string[]
+          finished_at: string | null
+          history: NonNullable<Json>
+          id: string
+          lesson_opened_at: string | null
+          pending_item: string | null
+          pending_skill: string | null
+          probes: NonNullable<Json>
+          question_id: string
+          source: string
+          user_id: string
+          verdict: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          direct_skills: string[]
+          finished_at?: string | null
+          history?: NonNullable<Json>
+          id?: string
+          lesson_opened_at?: string | null
+          pending_item?: string | null
+          pending_skill?: string | null
+          probes?: NonNullable<Json>
+          question_id: string
+          source: string
+          user_id: string
+          verdict?: Json | null
+        }
+        Update: {
+          created_at?: string
+          direct_skills?: string[]
+          finished_at?: string | null
+          history?: NonNullable<Json>
+          id?: string
+          lesson_opened_at?: string | null
+          pending_item?: string | null
+          pending_skill?: string | null
+          probes?: NonNullable<Json>
+          question_id?: string
+          source?: string
+          user_id?: string
+          verdict?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "diagnose_runs_pending_item_fkey"
+            columns: ["pending_item"]
+            isOneToOne: false
+            referencedRelation: "learn_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "diagnose_runs_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "diagnose_runs_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ebook_downloads: {
         Row: {
           created_at: string
