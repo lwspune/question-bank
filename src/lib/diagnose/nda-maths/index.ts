@@ -5,10 +5,11 @@
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
 import { diagnoseVFact } from "../run";
+import { COMPLEX_NUMBERS } from "./complex-numbers";
 import { MATRICES_DETERMINANTS } from "./matrices-determinants";
 import { TRIGONOMETRIC_IDENTITIES } from "./trigonometric-identities";
 
-export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS];
+export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS];
 
 export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, "nda-maths");
 
