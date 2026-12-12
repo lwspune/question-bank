@@ -23,6 +23,14 @@ on:
         description: "Deploy the saved build of this run id instead of building (no production read)"
         type: string
         default: ""
+      # 2026-12-12: a production run's saved build can be tried in the lab too (aws-prod.yml saves
+      # it as aws-prod-build). Its pages answer 403 here: the origin guard has no secret in the lab,
+      # which still shows the server started and ran.
+      saved_name:
+        description: "Which saved build from_run names: aws-build (a lab run) or aws-prod-build (a production run)"
+        type: choice
+        options: [aws-build, aws-prod-build]
+        default: aws-build
 
 permissions:
   contents: read
@@ -182,7 +190,7 @@ jobs:
         if: inputs.from_run != ''
         uses: actions/download-artifact@v4
         with:
-          name: aws-build
+          name: ${{ inputs.saved_name || 'aws-build' }}
           run-id: ${{ inputs.from_run }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/saved
@@ -190,7 +198,7 @@ jobs:
       - name: Unpack it
         if: inputs.from_run != ''
         run: |
-          tar -I zstd -xf "$RUNNER_TEMP/saved/aws-build.tar.zst"
+          tar -I zstd -xf "$RUNNER_TEMP/saved/${{ inputs.saved_name || 'aws-build' }}.tar.zst"
           du -sm .open-next
 
       # ---------- deploy ----------
@@ -221,6 +229,7 @@ jobs:
           SB_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SB_ANON: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SB_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SKIP_STORED_PAGES: ${{ inputs.saved_name == 'aws-prod-build' && '1' || '' }}
         run: bash scripts/aws/lab-deploy.sh
 
       # Status, time, cache and edge for a few pages, each asked twice; the noindex header; the
