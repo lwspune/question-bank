@@ -64,4 +64,12 @@ describe("the PDF function (scripts/aws/pdfFunction.mjs, open-next.aws.prod.conf
     expect(CONFIG).toMatch(/default:\s*\{\s*override\s*\}/);
     expect(CONFIG).toMatch(/pdf:\s*\{\s*routes:\s*PDF_ROUTES,\s*patterns:\s*PDF_PATTERNS,\s*override\s*\}/);
   });
+
+  // 2026-12-12: Chrome stayed in the main server after the split (a tracing key matched one more
+  // route, tests/pdf-trace-includes.test.ts) and only a size line said so. The build now stops.
+  it("the deploy stops when Chrome is packed into the main server beside a PDF function", () => {
+    const yml = readFileSync(join(process.cwd(), ".github", "workflows", "aws-prod.yml"), "utf8");
+    const sizes = yml.slice(yml.indexOf("- name: Sizes"), yml.indexOf("- name: No placeholder"));
+    expect(sizes).toMatch(/if \[ -d \$P \] && \[ -d \$S\/node_modules\/@sparticuz \]; then[\s\S]*?::error::[\s\S]*?exit 1/);
+  });
 });
