@@ -130,6 +130,9 @@ describe("CloudFront", () => {
     expect(run("pyqvault.com")).toBeUndefined();
     expect(run("intl.pyqvault.com")).toBeUndefined();
     expect(run("createquestionpaper.pyqvault.com")).toBeUndefined();
+    // The data site (partner API + portal) is for no search engine: kept off the list on purpose,
+    // so every answer there, the API's JSON included, carries noindex (2026-12-12).
+    expect(run("data.pyqvault.com")).toBe("noindex, nofollow");
     expect(run("evil-pyqvault.com")).toBe("noindex, nofollow");
     // Pages only (cost, 2026-12-11): the static files (scripts, styles, images, no HTML or PDF)
     // are not pages a search engine lists, and each function run is billed.

@@ -1,5 +1,5 @@
 # AWS PRODUCTION: www.pyqvault.com, pyqvault.com and intl.pyqvault.com since the switch (2026-12-04,
-# owner), and createquestionpaper.pyqvault.com (the teacher site) since 2026-12-05: CloudFront in front, the server on Lambda in Mumbai, DNS in Route 53. Runbook:
+# owner), createquestionpaper.pyqvault.com (the teacher site) since 2026-12-05 and data.pyqvault.com (the partner API) since 2026-12-12: CloudFront in front, the server on Lambda in Mumbai, DNS in Route 53. Runbook:
 # scripts/aws/README.md.
 #
 # Every push to main BUILDS here and goes live (the build reads the production database, as every
@@ -30,7 +30,7 @@ on:
         type: boolean
         default: false
       make_cert:
-        description: "Deploy nothing else: make the us-east-1 certificate for pyqvault.com, www, intl and createquestionpaper (after the nameservers move)"
+        description: "Deploy nothing else: make the us-east-1 certificate for pyqvault.com, www, intl, createquestionpaper and data (after the nameservers move)"
         type: boolean
         default: false
       dns_target:
@@ -404,7 +404,7 @@ jobs:
             # Never point the domain at a distribution that does not serve it: visitors would get a
             # certificate error. The production stack must have been deployed with the domains first.
             aliases=$(aws cloudfront get-distribution-config --id "$id" --query 'DistributionConfig.Aliases.Items' --output text)
-            for d in pyqvault.com www.pyqvault.com intl.pyqvault.com createquestionpaper.pyqvault.com; do
+            for d in pyqvault.com www.pyqvault.com intl.pyqvault.com createquestionpaper.pyqvault.com data.pyqvault.com; do
               echo "$aliases" | tr '\t' '\n' | grep -qx "$d" || { echo "::error::the distribution does not serve $d yet: deploy aws-prod with domains + cert_arn first"; exit 1; }
             done
           fi
@@ -443,7 +443,7 @@ jobs:
         run: |
           zone=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='HostedZoneId'].OutputValue" --output text)
           # Reuse a certificate already made only if it covers EVERY name in cert-template.mjs (the
-          # first covered three; the teacher site made it four, 2026-12-05).
+          # first covered three; the teacher site made it four, 2026-12-05; the data site five, 2026-12-12).
           aws acm list-certificates --region us-east-1 --certificate-statuses PENDING_VALIDATION ISSUED --output json > certs.json
           arn=$(node scripts/aws/cert-template.mjs find certs.json)
           if [ -z "$arn" ]; then
