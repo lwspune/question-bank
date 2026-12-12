@@ -5,7 +5,9 @@ missed question needs and their prerequisites, then says which basic skill is mi
 basics look fine, or that it can't tell yet. The pilot was NDA Maths **Trigonometric Identities**
 (owner-approved 2026-12-12); the same day the owner widened it to **all of NDA Maths**, mapped
 chapter by chapter and live in batches. A chapter's button appears once its map is listed in
-`src/lib/diagnose/nda-maths/index.ts`.
+`src/lib/diagnose/nda-maths/index.ts`. All 30 chapters with /notes are mapped (2026-12-12).
+**Linear Inequalities is the one left out:** it has no /notes chapter, so its PYQs carry no
+concept tag and the button has nothing to start from. Write its notes first, then map it.
 
 ## The pieces
 
