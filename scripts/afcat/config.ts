@@ -1,7 +1,7 @@
 // Registry for the AFCAT practice ingestion pipeline (exam "AFCAT", subject
 // "Numerical Ability"). Runbook: scripts/afcat/README.md.
 //
-// Source: C:\Vilas\PYQVault\PYQs\AFCAT_CDS\Subject_Content\Maths\Class_Notes\02. Arithmetic_Maths
+// Source: C:\Vilas\LWS_Pune\AFCAT_CDS\Subject_Content\Maths\Class_Notes\02. Arithmetic_Maths
 // — one folder per topic, mixing three kinds of question source (see `Group`).
 // Every row is question_kind='practice', committed PRIVATE until its key has
 // been blind re-derived and reviewed. Questions a source tags as a CDS past-year
@@ -17,7 +17,7 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 export const EXAM_NAME = "AFCAT"; // resolved to its id at run time: the row is created by seed.ts
 export const SUBJECT_NAME = "Numerical Ability"; // AFCAT's own name for the section
 
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\AFCAT_CDS\\Subject_Content\\Maths\\Class_Notes\\02. Arithmetic_Maths";
+export const SOURCE_ROOT = "C:\\Vilas\\LWS_Pune\\AFCAT_CDS\\Subject_Content\\Maths\\Class_Notes\\02. Arithmetic_Maths";
 export const CADETPREP_ROOT = "C:\\Vilas\\LWS_Pune\\Cadetprep\\AFCAT\\Maths"; // Group D
 
 // The Reasoning subject (2026-12-07): Cadetprep's AFCAT Reasoning sheets
@@ -25,7 +25,7 @@ export const CADETPREP_ROOT = "C:\\Vilas\\LWS_Pune\\Cadetprep\\AFCAT\\Maths"; //
 // diagrams from (Group C).
 export const REASONING_SUBJECT = "Reasoning";
 export const CADETPREP_REASONING_ROOT = "C:\\Vilas\\LWS_Pune\\Cadetprep\\AFCAT\\Reasoning";
-export const REASONING_BOOKS_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\AFCAT_CDS\\Subject_Content\\Maths\\Class_Notes\\01. Reasoning";
+export const REASONING_BOOKS_ROOT = "C:\\Vilas\\LWS_Pune\\AFCAT_CDS\\Subject_Content\\Maths\\Class_Notes\\01. Reasoning";
 
 export type Root = "cadetprep" | "cadetprep-reasoning" | "reasoning-books";
 const ROOTS: Record<Root, string> = { cadetprep: CADETPREP_ROOT, "cadetprep-reasoning": CADETPREP_REASONING_ROOT, "reasoning-books": REASONING_BOOKS_ROOT };

@@ -55,7 +55,7 @@ export const EXAM_ID = "07700c16-a2e3-4101-9f25-4c7956dd4882"; // CDS
 /** The one subject this pipeline writes. Seeded by seed-subject.ts. */
 export const SUBJECT = "Mathematics";
 
-const SRC = "C:/Vilas/PYQVault/PYQs/AFCAT_CDS/Subject_Content/Maths/CDS_PYQPs/Question_Papers";
+const SRC = "C:/Vilas/PYQVault/PYQs/CDS/Maths";
 export const SOURCE_ROOT = `${SRC}/All_PYQPs`;
 
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs
