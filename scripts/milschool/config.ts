@@ -27,11 +27,11 @@ export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
 export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 
 /** Where the downloaded page JPGs live: <root>/<exam folder>/<paper folder>/NN.jpg. */
-export const SOURCE_ROOT = process.env.MILSCHOOL_SRC ?? "C:\\Vilas\\PYQVault\\Sainik_Schools\\papers";
+export const SOURCE_ROOT = process.env.MILSCHOOL_SRC ?? "C:\\Vilas\\PYQVault\\PYQs\\Sainik_Schools\\papers";
 /** AglaSem's original PDFs (`<docId>/<docId>.pdf`), 2-3x sharper than the viewer JPGs. */
 export const PDF_ROOT = join(SOURCE_ROOT, "_pdf");
 /** Figure crops (uploaded to image_url), kept beside the sources. */
-export const FIGURE_ROOT = process.env.MILSCHOOL_FIGURES ?? "C:\\Vilas\\PYQVault\\Sainik_Schools\\figures";
+export const FIGURE_ROOT = process.env.MILSCHOOL_FIGURES ?? "C:\\Vilas\\PYQVault\\PYQs\\Sainik_Schools\\figures";
 
 export const OUT = join(__dirname, "out"); // gitignored: column crops, blind packets
 export const DATA = join(__dirname, "data"); // committed: transcriptions, key reads

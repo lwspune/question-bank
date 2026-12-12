@@ -544,7 +544,7 @@ export const SSP_CSAT_PAPERS: Paper[] = [
  * The language sections reuse the Mains chapter lists, so an MPSC grammar
  * question lands on one taxonomy whichever paper it came from.
  */
-export const MERGED_MAINS_PDF = "C:/Vilas/PYQVault/MPSC/All PYQ mar eng (1).pdf";
+export const MERGED_MAINS_PDF = "C:/Vilas/PYQVault/PYQs/MPSC/All PYQ mar eng (1).pdf";
 
 const languageChapters = {
   Marathi: MAINS_CHAPTERS.Marathi as readonly string[],

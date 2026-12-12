@@ -16,7 +16,7 @@ import json, os, re, sys
 from collections import Counter
 import fitz
 
-ROOT = "C:/Vilas/PYQVault/AP_EAPCET"
+ROOT = "C:/Vilas/PYQVault/PYQs/AP_EAPCET"
 SUBJECTS = ("Mathematics", "Physics", "Chemistry", "Botany", "Zoology")
 
 

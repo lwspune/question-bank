@@ -12,7 +12,7 @@ Biology 2023-2026. Exams `UP Board Class 10` /
 
 UPMSP publishes no past papers (only next year's model papers) and **no
 answer key or marking scheme**. The papers are scans of the board's print from
-upboardonline.com, saved under `C:\Vilas\PYQVault\UP_Board\PYQPs\` with the
+upboardonline.com, saved under `C:\Vilas\PYQVault\PYQs\UP_Board\PYQPs\` with the
 site's file names. 135 papers: about seven SERIES per subject a year, and the
 series are different papers on one pattern.
 

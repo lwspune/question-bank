@@ -12,7 +12,7 @@ figures added.
   code on the cover, every question in Hindi then English) hosted by
   selfstudys.com (`/sitepdfs/<id>`), downloaded under the owner's standing OK
   for board-print scans (2026-12-06) and saved under our own names in
-  `C:\Vilas\PYQVault\RBSE_12\PYQPs\` (`<year>_<Subject>_SS<n>.pdf`).
+  `C:\Vilas\PYQVault\PYQs\RBSE_12\PYQPs\` (`<year>_<Subject>_SS<n>.pdf`).
 - **English only** (owner): the English half is transcribed, no translation rows.
   The paper says the Hindi version is valid where the two differ; such a
   difference is a **Note:** in the solution (2025 Biology Q1(xviii)).

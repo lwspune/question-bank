@@ -1,6 +1,6 @@
 # MHT-CET Biology (PCB group)
 
-The PCB group's Biology paper, 2025 and 2026: 14 shifts in `C:\Vilas\PYQVault\MHT-CET\PCB_examgoal\`
+The PCB group's Biology paper, 2025 and 2026: 14 shifts in `C:\Vilas\PYQVault\PYQs\MHT-CET\PCB_examgoal\`
 (`MHT_CET_PCB_<year>_<Mon>_<DD>_<S1|S2>.pdf`, one ExamGOAL typeset PDF per shift; Biology is
 questions 1-100 of the Biology section). Shift ids and chapters are in `config.ts`; the pure core
 is `lib.ts` (tests: `tests/mhtcet-bio-lib.test.ts`). Rows hang off the MHT-CET exam under its own

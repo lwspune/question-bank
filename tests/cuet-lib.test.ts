@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { answerFor, cuetPaperIssues, keySectionFor, parseCuetKey, parseOmrKey, sittingOf, withPrintNotes, type CuetKey, type CuetPaper, type CuetRow } from "../scripts/cuet/lib";
 import { hasHindi, omrOf, paperById, pyqNote, rowsIn } from "../scripts/cuet/config";
 
-// Real lines from NTA's final keys (pdftotext -layout), C:\Vilas\PYQVault\CUET_UG\keys.
+// Real lines from NTA's final keys (pdftotext -layout), C:\Vilas\PYQVault\PYQs\CUET_UG\keys.
 
 // 2026: question id (12 digits) -> correct OPTION ID (13 digits); a comma joins two accepted.
 const KEY_2026 = `

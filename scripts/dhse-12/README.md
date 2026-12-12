@@ -12,7 +12,7 @@ left out.
 - The DHSE site was unreachable (2026-12-07). The papers are scans of the
   board's print (the "SY-<code>" box on the cover and every footer) hosted by
   selfstudys.com (2024) and hssreporter.com (2025, 2026), saved under our own
-  names in `C:\Vilas\PYQVault\Kerala_12\PYQPs\` (`<year>_<Subject>_SY<code>.pdf`;
+  names in `C:\Vilas\PYQVault\PYQs\Kerala_12\PYQPs\` (`<year>_<Subject>_SY<code>.pdf`;
   2026 Biology is two files, Botany and Zoology).
 - hssreporter stamps its logo on each page, outside the question text. A crop
   must never carry it: where it sits inside a figure's box the figure gives a

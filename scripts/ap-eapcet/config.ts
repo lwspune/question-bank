@@ -14,7 +14,7 @@ import { CATALOG as KCET } from "../kcet/config";
  */
 export type Board = "ap" | "ts";
 export const boardOf = (paper: string): Board => (paper.startsWith("ts-") ? "ts" : "ap");
-export const ROOTS: Record<Board, string> = { ap: "C:/Vilas/PYQVault/AP_EAPCET", ts: "C:/Vilas/PYQVault/TS_EAPCET" };
+export const ROOTS: Record<Board, string> = { ap: "C:/Vilas/PYQVault/PYQs/AP_EAPCET", ts: "C:/Vilas/PYQVault/PYQs/TS_EAPCET" };
 export const ROOT = ROOTS.ap;
 export const DATA = join(__dirname, "data");
 export const workDir = (paper: string) => join(ROOTS[boardOf(paper)], "work", paper);

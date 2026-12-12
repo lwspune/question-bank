@@ -15,7 +15,7 @@ Every question is an **English row with its Telugu print stored as a translation
 ## Sources
 
 - **Papers:** APSCHE's "Master Question Paper With Preliminary Keys" for every 2026 shift
-  (EAPCET_ExamPapers.aspx), `C:\Vilas\PYQVault\AP_EAPCET\2026\QPK_<day>TH_MAY2026_SHIFT_<s>.pdf`.
+  (EAPCET_ExamPapers.aspx), `C:\Vilas\PYQVault\PYQs\AP_EAPCET\2026\QPK_<day>TH_MAY2026_SHIFT_<s>.pdf`.
   A TCS print with **no text layer for questions**: each question is a stem picture (English then
   Telugu) and four option pictures, so everything is transcribed from pictures.
 - **Key:** the green tick on each option in the same PDF, i.e. the **preliminary** key. APSCHE
@@ -29,7 +29,7 @@ TGCHE's TS EAPCET (TG EAPCET) has the AP shape exactly and the same two streams,
 shifts of 2025 and 2026 are in: 2,880 q PUBLIC, 18 mocks.
 
 - **Source:** AglaSem's re-hosted page images of TGCHE's master papers,
-  `C:\Vilas\PYQVault\TS_EAPCET\<year>\` (100 dpi JPGs, page 1 an AglaSem cover; `SOURCES.tsv`).
+  `C:\Vilas\PYQVault\PYQs\TS_EAPCET\<year>\` (100 dpi JPGs, page 1 an AglaSem cover; `SOURCES.tsv`).
   The ticks are TGCHE's **FINAL** key; a dropped question carries a blue "Full Marks is being
   awarded" note (key it with `keyOverride` + `defect`, grace).
 - **Paper ids** `ts-<year>-<MMDD>-s<shift>` (config `TS_PAPERS`). There are no extracted pictures:

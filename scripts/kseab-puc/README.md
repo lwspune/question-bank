@@ -10,7 +10,7 @@ shape.
 
 - Papers and schemes from KSEAB's II PUC student corner
   (`QueEnkStdCorner2027.aspx`, see `config.ts`), saved under their own names in
-  `C:\Vilas\PYQVault\Karnataka_PUC\PYQPs\`: `<code>_QP_EX<n>_2027.pdf` (paper),
+  `C:\Vilas\PYQVault\PYQs\Karnataka_PUC\PYQPs\`: `<code>_QP_EX<n>_2027.pdf` (paper),
   `<code>_MP_EX<n>_2027.pdf` (scheme). The `2027` is the cycle the page now
   serves; the papers were sat in 2026 (Exam 1 March, Exam 2 April).
 - The site keeps only the latest cycle. 2025 is gone and was never archived.

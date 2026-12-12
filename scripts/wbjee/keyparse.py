@@ -20,7 +20,7 @@ from pathlib import Path
 
 import fitz
 
-SRC = Path(r"C:\Vilas\PYQVault\WBJEE\keys")
+SRC = Path(r"C:\Vilas\PYQVault\PYQs\WBJEE\keys")
 OUT = Path(__file__).parent / "data"
 SETS = ["A", "B", "C", "D"]
 NUM = re.compile(r"^\d{1,2}$")

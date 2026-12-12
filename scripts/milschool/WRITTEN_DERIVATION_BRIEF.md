@@ -15,7 +15,7 @@ Your packet (in `out\derive\`) holds, per item: `number`, the printed `label`
 ("1(a)", "Q.7"), `marks`, the `stem`, the shared `context` (a passage) where a
 set has one, `figureImage` where the item needs a figure, and `open: true` on an
 open-ended writing task (an essay, letter, story, notice, paragraph). **Open
-every `figureImage`** (crops under `C:\Vilas\PYQVault\Sainik_Schools\figures\`;
+every `figureImage`** (crops under `C:\Vilas\PYQVault\PYQs\Sainik_Schools\figures\`;
 those images are the ONLY thing you may open under `C:\Vilas\LWS_Pune`).
 
 You are not given the other solver's answers. **Do not consult them, the

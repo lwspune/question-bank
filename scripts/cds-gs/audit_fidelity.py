@@ -47,7 +47,7 @@ from difflib import SequenceMatcher
 import fitz
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PDF = r"C:\Vilas\PYQVault\AFCAT_CDS\PYQPs\03. GS\CDS GK 2018 I.pdf"
+PDF = r"C:\Vilas\PYQVault\PYQs\AFCAT_CDS\PYQPs\03. GS\CDS GK 2018 I.pdf"
 QUESTIONS = os.path.join(ROOT, "data", "2018-1.questions.json")
 
 BANDS = [

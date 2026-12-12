@@ -25,7 +25,7 @@ booklet (NTA header, booklet code, serial), never a retyped copy.
 AglaSem serves each document two ways, and **they are not equal**:
 
 - **The original PDF**: `https://cdn.aglasem.com/aglasem-doc/<docId>/<docId>.pdf`
-  (no sign-in). Saved as `C:\Vilas\PYQVault\Sainik_Schools\papers\_pdf\<exam>_<doc>.pdf`.
+  (no sign-in). Saved as `C:\Vilas\PYQVault\PYQs\Sainik_Schools\papers\_pdf\<exam>_<doc>.pdf`.
 - **Viewer JPGs**: `.../<docId>/<n>.jpg`, saved as `papers\<exam>\<doc>\NN.jpg`.
 
 **Render from the PDF.** The viewer JPGs are lossy re-encodes (~1075 px wide)

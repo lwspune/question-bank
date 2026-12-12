@@ -2,7 +2,7 @@
 
 > ## The source is the `.docx` paper, never the `.xlsx` question bank
 >
-> **Canonical papers: `C:\Vilas\PYQVault\MHT-CET\PYQPs\{2021..2025}\`** (`C:\tmp\PYQPs\MHT-CET\`
+> **Canonical papers: `C:\Vilas\PYQVault\PYQs\MHT-CET\PYQPs\{2021..2025}\`** (`C:\tmp\PYQPs\MHT-CET\`
 > is an older mirror). This holds for FIGURES exactly as much as for stems, options and keys.
 >
 > The `*_QuestionBank.xlsx` files named in `questions.source_file` for the 2023–24 rows are

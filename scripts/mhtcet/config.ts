@@ -114,7 +114,7 @@ export const SHIFTS: Record<string, { sourceFile: string; pyqYear: number; pyqMo
  * (scripts/mocks/mhtcetSittings.ts throws otherwise), and these sittings join that
  * registry only when their mocks are built.
  */
-const PDF_DIR_2026 = "C:/Vilas/PYQVault/MHT-CET/PYQPs/2026";
+const PDF_DIR_2026 = "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2026";
 const MONTH_ABBR: Record<string, string> = { April: "Apr", May: "May" };
 const ORDINAL = (d: number) => `${d}${d === 11 || d === 12 || d === 13 ? "th" : (["th", "st", "nd", "rd"][d % 10] ?? "th")}`;
 

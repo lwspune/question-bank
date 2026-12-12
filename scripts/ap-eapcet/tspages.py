@@ -1,5 +1,5 @@
 """TS EAPCET front end: TGCHE's master papers reached us only as AglaSem page images
-(C:/Vilas/PYQVault/TS_EAPCET/<year>/<folder>/NN.jpg, page 01 = AglaSem's cover), so the
+(C:/Vilas/PYQVault/PYQs/TS_EAPCET/<year>/<folder>/NN.jpg, page 01 = AglaSem's cover), so the
 question pictures APSCHE's PDFs hand AP's extract.py are cut from the pages here.
 
   python -P -E scripts/ap-eapcet/tspages.py index <paper|all>
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("C:/Vilas/PYQVault/TS_EAPCET")
+ROOT = Path("C:/Vilas/PYQVault/PYQs/TS_EAPCET")
 TOP = 52  # below AglaSem's banner
 FOOT = 42  # AglaSem's footer: the last 42 px of every page size
 MARK_SEARCH = (30, 180)  # the option numbers and tick / cross icons sit in this column on every layout

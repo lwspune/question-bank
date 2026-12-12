@@ -11,7 +11,7 @@ import { CATALOG as JEE } from "../jee-adv/config";
 export const EXAM_NAME = "KCET";
 
 /** Sources (examgoal/, official/) and cut figures (figures/<paper>/) live outside the repo. */
-export const ROOT = "C:/Vilas/PYQVault/KCET";
+export const ROOT = "C:/Vilas/PYQVault/PYQs/KCET";
 export const DATA = join(__dirname, "data");
 
 /** A question's figure: figures/<paper>/Q<nn>.png, .jpg when over 1 MB. */

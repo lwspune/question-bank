@@ -37,7 +37,7 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 import { CHAPTERS, EXAM_ID_CBSE_10 } from "../ncert/config";
 import { EXTRA_CHAPTERS as BIHAR_EXTRA } from "../bseb-matric/config";
 
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\Karnataka_SSLC\\PYQPs";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\Karnataka_SSLC\\PYQPs";
 export const DATA = join(__dirname, "data"); // committed: the solved papers + settled disputes
 export const DERIVED = join(__dirname, "derived"); // committed: the blind pass + the ticks as read
 export const FIGURES = join(__dirname, "figures"); // committed: the cropped figures (crop.py)

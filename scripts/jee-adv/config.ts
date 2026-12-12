@@ -10,7 +10,7 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 export const EXAM_NAME = "JEE Advanced";
 
 /** Sources (papers/, keys/) and cut figures (figures/<paper>/) live outside the repo. */
-export const ROOT = "C:/Vilas/PYQVault/JEE_Advanced";
+export const ROOT = "C:/Vilas/PYQVault/PYQs/JEE_Advanced";
 export const DATA = join(__dirname, "data");
 
 /** A question's figure: figures/<paper>/Q<nn>.png (nn = the paper-wide number), .jpg when over 1 MB. */

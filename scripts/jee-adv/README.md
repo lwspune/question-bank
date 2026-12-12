@@ -7,7 +7,7 @@ Exam row "JEE Advanced" (Maths, Physics, Chemistry), chapter names from JEE Main
 
 ## Sources
 
-`C:\Vilas\PYQVault\JEE_Advanced\papers\{year}_{1,2}_English.pdf`. 2025 and 2026 are the answer-key
+`C:\Vilas\PYQVault\PYQs\JEE_Advanced\papers\{year}_{1,2}_English.pdf`. 2025 and 2026 are the answer-key
 booklets (the answer printed under each question); 2022-2024 are the plain papers, keyed from
 `keys\` (2022_final_keys.pdf, 2023_P{1,2}_final_key.pdf, 2024_P{1,2}_with_final_keys.pdf).
 The 2026 organiser (IIT Roorkee) is not printed on the paper.

@@ -11,7 +11,7 @@ Science (S-08, the whole paper). The second Class 10 state board (owner,
   the cover, every question in Hindi then English) hosted by selfstudys.com
   (`/sitepdfs/<id>`), downloaded under the owner's standing OK for
   board-print scans and saved under our own names in
-  `C:\Vilas\PYQVault\RBSE_10\PYQPs\` (`<year>_<Subject>_S<n>.pdf`).
+  `C:\Vilas\PYQVault\PYQs\RBSE_10\PYQPs\` (`<year>_<Subject>_S<n>.pdf`).
   2023, 2025 and 2026 are scans; 2024 is the board's own typeset pages (QR
   code, footers, no answers written in).
 - What the files lack: the 2023 scans skip printed page 2 (instructions only,

@@ -7,8 +7,8 @@ section "CUET UG". Mocks: `MOCKS.md`.
 
 ## Sources
 
-- Papers: `C:\Vilas\PYQVault\CUET_UG\<year>\<Subject>\NN.jpg` (one JPG a page).
-- Keys: `C:\Vilas\PYQVault\CUET_UG\keys\`, origins in `SOURCES.tsv`. `config.ts`
+- Papers: `C:\Vilas\PYQVault\PYQs\CUET_UG\<year>\<Subject>\NN.jpg` (one JPG a page).
+- Keys: `C:\Vilas\PYQVault\PYQs\CUET_UG\keys\`, origins in `SOURCES.tsv`. `config.ts`
   `KEYS` names each year's file and layout (option ids for 2023 and 2026, option
   numbers for 2024 online and 2025).
 - 2024 domain subjects are OMR booklets in a regional medium: their key is
@@ -28,7 +28,7 @@ section "CUET UG". Mocks: `MOCKS.md`.
 4. Every disagreement, NTA drop and two-answer key gets an entry in
    `data/<paper>.adjudication.json` (`why`, `solution`, `notice`, `grace`).
 5. `python -P scripts/cuet/crop.py <paper>`: figures into
-   `C:\Vilas\PYQVault\CUET_UG\figures\<paper>\`. Look at each crop.
+   `C:\Vilas\PYQVault\PYQs\CUET_UG\figures\<paper>\`. Look at each crop.
 6. From the MAIN checkout: `commit.ts <paper>` (dry run), then
    `seed.ts --subject=<slug> --apply`, `commit.ts <paper> --apply`,
    `seed.ts --subject=<slug> --order --apply`. Rows land PRIVATE; grace goes to
