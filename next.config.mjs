@@ -18,6 +18,15 @@ for (const [globs, folder] of [
 }
 
 /** @type {import('next').NextConfig} */
+/** What a route printing a PDF reads from disk at run time: Chrome, the PDF fonts, KaTeX's CSS + fonts. */
+const PDF_PRINT_FILES = [
+  "./node_modules/@sparticuz/chromium/bin/**",
+  "./src/lib/export/pdf/fonts/*.woff2",
+  "./src/lib/export/pdf/fonts/*.ttf",
+  "./node_modules/katex/dist/katex.min.css",
+  "./node_modules/katex/dist/fonts/*.woff2",
+];
+
 const nextConfig = {
   reactStrictMode: true,
   // Raises Next's 60s per-page static-generation limit, whose SIGTERM used to
@@ -74,16 +83,18 @@ const nextConfig = {
   },
   // Next 15 moved both out of `experimental` (TECH_DEBT_SPEC.md 4.1).
   serverExternalPackages: ["@sparticuz/chromium"],
+  // Next matches these keys with picomatch `contains: true`: "/api/export" also catches
+  // /api/export/formula-sheet and /revision-sheet (which print) and /api/export/access (which does
+  // not, and stays in the AWS main server: the exclude below keeps Chrome's 67 MB out of it,
+  // 2026-12-12). tests/pdf-trace-includes.test.ts applies Next's rule to every route.
   outputFileTracingIncludes: {
-    "/api/export": [
-      "./node_modules/@sparticuz/chromium/bin/**",
-      "./src/lib/export/pdf/fonts/*.woff2",
-      "./src/lib/export/pdf/fonts/*.ttf",
-      "./node_modules/katex/dist/katex.min.css",
-      "./node_modules/katex/dist/fonts/*.woff2",
-    ],
+    "/api/export": PDF_PRINT_FILES,
+    "/api/score/rimc/report": PDF_PRINT_FILES,
     // The notes and gallery content files, for the routes that read them (see the top of this file).
     ...CONTENT_INCLUDES,
+  },
+  outputFileTracingExcludes: {
+    "/api/export/access": ["./node_modules/@sparticuz/chromium/**", ...PDF_PRINT_FILES],
   },
   // 2026-11-24: browsers may keep the icons, the manifest and V's pictures
   // (VERCEL_COST_SPEC.md item 1). They were served `max-age=0`, so every page
