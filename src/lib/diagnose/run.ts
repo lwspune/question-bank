@@ -10,7 +10,7 @@ import type { Evidence } from "./belief";
 import type { SkillId } from "./graph";
 import { nextProbe, type ProbeAnswer, type Session, type SkillContext } from "./session";
 import { verdictFor, type Verdict } from "./verdict";
-import { lessonHref } from "@/lib/learn/links";
+import { lessonHref, type LessonTarget } from "@/lib/learn/links";
 
 /** How far back a student's earlier answers count as evidence. */
 export const HISTORY_DAYS = 60;
@@ -82,26 +82,76 @@ export function step(s: Session, ctx: SkillContext): Step {
   return probe ? { kind: "probe", ...probe } : { kind: "done", verdict: verdictFor(s, ctx) };
 }
 
-/** A skill as the verdict card shows it: its lesson's address parts and the course to name. */
-export type SkillInfo = { title: string; chapter: string; slug: string; course: string | null };
+/**
+ * A skill as the check shows it: its title, its lesson's address parts, the course to name, and
+ * its class (the lowest class any Learn course teaches it in; null when no course carries it).
+ */
+export type SkillInfo = { title: string; chapter: string; slug: string; course: string | null; level: number | null };
+
+/** "Class 9", or nothing when the class is not known. */
+export function levelLabel(level: number | null): string | null {
+  return level === null ? null : `Class ${level}`;
+}
+
+/** One step of the verdict's trail. Soft words on purpose: "needs a look", never "missed". */
+export type TrailStep = { title: string; level: number | null; status: "fine" | "needs-a-look"; root: boolean };
+
+/**
+ * The trail from the question they missed down to the skill the verdict names: each skill a
+ * short question was on, once, in the order asked, "needs a look" if any answer on it went
+ * wrong; the named skill marked and always last, so the trail ends where it points (it is
+ * there even when no short question was on it: the verdict can rest on earlier answers).
+ * A skill with no lesson is left out, as the card does.
+ */
+export function trailOf(
+  probes: readonly ProbeAnswer[],
+  root: SkillId,
+  info: (skill: SkillId) => SkillInfo | undefined,
+): TrailStep[] {
+  const steps = new Map<SkillId, TrailStep>();
+  for (const p of probes) {
+    const i = info(p.skill);
+    if (!i) continue;
+    const seen = steps.get(p.skill);
+    const status = !p.correct || seen?.status === "needs-a-look" ? "needs-a-look" : "fine";
+    steps.set(p.skill, { title: i.title, level: i.level, status, root: p.skill === root });
+  }
+  const r = info(root);
+  const last = steps.get(root) ?? (r ? { title: r.title, level: r.level, status: "needs-a-look" as const, root: true } : null);
+  steps.delete(root);
+  return last ? [...steps.values(), last] : [...steps.values()];
+}
+
+type LessonOf = { title: string; lessonHref: string; lesson: LessonTarget; level: number | null };
 
 /** The verdict card's content. `below`: the gap sits under the question they got wrong. */
 export type VerdictView =
-  | { kind: "missing"; title: string; lessonHref: string; misses: number; below: boolean }
+  | ({ kind: "missing"; misses: number; below: boolean; trail: TrailStep[] } & LessonOf)
   | { kind: "basics-ok" }
-  | { kind: "unsure"; suspect: { title: string; lessonHref: string } | null };
+  | { kind: "unsure"; suspect: LessonOf | null };
 
-export function verdictView(v: Verdict, info: (skill: SkillId) => SkillInfo | undefined): VerdictView {
-  const lessonOf = (skill: SkillId) => {
+export function verdictView(
+  v: Verdict,
+  info: (skill: SkillId) => SkillInfo | undefined,
+  probes: readonly ProbeAnswer[] = [],
+): VerdictView {
+  const lessonOf = (skill: SkillId): LessonOf | null => {
     const i = info(skill);
-    return i ? { title: i.title, lessonHref: lessonHref(i.chapter, i.slug, { course: i.course }) } : null;
+    return i
+      ? {
+          title: i.title,
+          lessonHref: lessonHref(i.chapter, i.slug, { course: i.course }),
+          lesson: { chapter: i.chapter, concept: i.slug, course: i.course },
+          level: i.level,
+        }
+      : null;
   };
   if (v.kind === "basics-ok") return v;
   if (v.kind === "missing") {
     const lesson = lessonOf(v.skill);
     // A gap we cannot send them to learn is no use named: say nothing rather than a dead end.
     if (!lesson) return { kind: "unsure", suspect: null };
-    return { kind: "missing", ...lesson, misses: v.misses, below: v.depth > 0 };
+    return { kind: "missing", ...lesson, misses: v.misses, below: v.depth > 0, trail: trailOf(probes, v.skill, info) };
   }
   return { kind: "unsure", suspect: v.suspect ? lessonOf(v.suspect) : null };
 }
