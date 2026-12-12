@@ -19,7 +19,7 @@ import glob, json, os, re, subprocess, sys
 
 import fitz  # PyMuPDF
 
-PYQ = r"C:\Vilas\PYQVault\MHT-CET\PYQPs"
+PYQ = r"C:\Vilas\PYQVault\PYQs\MHT-CET\PYQPs"
 PSQL = r"C:\Program Files\PostgreSQL\17\bin\psql.exe"
 ORD = {1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd", 31: "st"}
 

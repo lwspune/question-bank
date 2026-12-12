@@ -11,7 +11,7 @@ Exams `KEAM Engineering` (`keam-engineering`) and `KEAM Pharmacy` (`keam-pharmac
 family "KEAM". English only. Chapters come from the JEE catalog (`config.ts` CATALOG); the commit
 refuses any other name.
 
-## Source (`C:\Vilas\PYQVault\KEAM`)
+## Source (`C:\Vilas\PYQVault\PYQs\KEAM`)
 
 CEE Kerala publishes each paper only as its FINAL ANSWER KEY PDF (`<year>/Final_*.pdf`, map in
 `keam.py` PAPERS): every question printed with "Correct Answer : Option X" under it, or

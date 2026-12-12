@@ -13,7 +13,7 @@ Chemistry in progress.
   the default `%LOCALAPPDATA%\Pandoc\pandoc.exe`.
 - `python` with Pillow (for `compose_figures.py`).
 - `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
-- Source papers under `C:\Vilas\PYQVault\JEE_Mains\PYQs\<year>\`.
+- Source papers under `C:\Vilas\PYQVault\PYQs\JEE_Mains\PYQs\<year>\`.
 
 ## Extraction is SUBJECT-AGNOSTIC — check before re-extracting
 

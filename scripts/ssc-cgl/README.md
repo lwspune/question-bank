@@ -61,7 +61,7 @@ SSC never posts its papers. The only official copy is a candidate's **response s
 It is SSC's own render: one fixed question order per shift (the same for every candidate of
 that shift), English and Hindi, and the key coloured into each option's left cell. AglaSem
 hosts these printed to PDF, one file per exam DAY holding every shift
-(`DAYS` in `config.ts` records the URL; the files live in `C:\Vilas\PYQVault\SSC\CGL\`).
+(`DAYS` in `config.ts` records the URL; the files live in `C:\Vilas\PYQVault\PYQs\SSC\CGL\`).
 Typed coaching compilations are NOT a source (they are derived).
 
 Every sheet carries SSC's undertaking that the saved paper is "for my personal use". The owner
@@ -367,7 +367,7 @@ Mocks (2026-10-17, owner): two per five-module sitting, built by `scripts/mocks/
 ## 2026: Prepp's print of the 2025 render
 
 Prepp (`prepp.in/ssc-cgl-exam/question-paper-2026`, a page that refuses plain curl; read its links
-in a browser) hosts one PDF per SHIFT, saved as `C:\Vilas\PYQVault\SSC\CGL\2026_Tier1\SSC_CGL_2026_Tier1_<dd><Mon>_S<n>_Prepp.pdf`.
+in a browser) hosts one PDF per SHIFT, saved as `C:\Vilas\PYQVault\PYQs\SSC\CGL\2026_Tier1\SSC_CGL_2026_Tier1_<dd><Mon>_S<n>_Prepp.pdf`.
 Half its list is SSC's own sheet (header "CANDIDATE RESPONSE SHEET/GRIEVANCE SYSTEM", `Q.No: n`
 text labels, picture stems and options, the key a green cell); the other half is Prepp's TYPED
 copy (questions numbered from 1401, "Correct Ans:" lines, garbled Hindi, short of 100), kept apart
@@ -401,7 +401,7 @@ anywhere (`is_prepp`), so the 2025 days read byte-for-byte as before (checked on
 ## CHSL 2025: the challenge-module scan
 
 SSC posted no CHSL 2025 response sheets anyone re-hosts as text; the only copies are PW's 17 Drive
-PDFs (`C:\Vilas\PYQVault\SSC\CHSL\2025_Tier1\`): SSC's challenge-module page, captured as page
+PDFs (`C:\Vilas\PYQVault\PYQs\SSC\CHSL\2025_Tier1\`): SSC's challenge-module page, captured as page
 pictures, PART by PART (the capture order is per file, `order` in config), with Oliveboard's
 watermark baked in and PW's logo laid over. CHSL 2026 Tier I has not been held yet.
 

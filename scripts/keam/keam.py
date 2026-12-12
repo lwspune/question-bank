@@ -23,7 +23,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageDraw
 
-ROOT = Path("C:/Vilas/PYQVault/KEAM")
+ROOT = Path("C:/Vilas/PYQVault/PYQs/KEAM")
 DATA = Path(__file__).resolve().parent / "data"
 
 # paper id -> source PDF (relative to ROOT). e = engineering (150 q), p = B.Pharm (75 q).

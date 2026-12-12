@@ -27,7 +27,7 @@ Your packet holds, per item: the item `number`, the `stem`, the four `options`,
 the shared `context` (a table or passage) where a set has one, and `figureImage`
 (the path of a cropped picture) where the item needs a figure. **Open every
 `figureImage` and solve from it** (the crops live under
-`C:\Vilas\PYQVault\RPSC\RAS\figures\`; those image files are the only thing you
+`C:\Vilas\PYQVault\PYQs\RPSC\RAS\figures\`; those image files are the only thing you
 may open under `C:\Vilas\LWS_Pune`, where the withheld key also lives); option text like "Figure (b)" refers to the
 answer figures in that image.
 

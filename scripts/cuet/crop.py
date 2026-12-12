@@ -12,7 +12,7 @@ import os
 import sys
 from PIL import Image
 
-SOURCE_ROOT = r"C:\Vilas\PYQVault\CUET_UG"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\PYQs\CUET_UG"
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FOLDERS = {"general-test": {2026: "General_Aptitude_Test"}, "mathematics": {2023: "Maths"},
            "accountancy": {2023: "Accountancy_Book_Keeping"},

@@ -9,7 +9,7 @@ Write the sheets to the session scratchpad, never the repo.
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = "C:/Vilas/PYQVault/AP_EAPCET"
+ROOT = "C:/Vilas/PYQVault/PYQs/AP_EAPCET"
 W = 820
 
 

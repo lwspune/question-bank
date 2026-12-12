@@ -3,13 +3,13 @@
   python scripts/notes-pipeline/jee/src.py <dump.json> <idprefix> [--soln] [--ctx=N]
 
 Resolves source_file -> scripts/jee/papers/<id>.json -> the raw docx under
-C:/Vilas/PYQVault/JEE_Mains/PYQs/<year>/, converts it with pandoc (cached in the
+C:/Vilas/PYQVault/PYQs/JEE_Mains/PYQs/<year>/, converts it with pandoc (cached in the
 scratchpad), and prints the block whose words best match the stem. Matching is
 by WORDS, never by question number: pandoc collapses list numbering.
 """
 import json, os, re, subprocess, sys, glob, hashlib
 
-ROOT = os.environ.get("JEE_PYQ_ROOT", "C:/Vilas/PYQVault/JEE_Mains/PYQs")
+ROOT = os.environ.get("JEE_PYQ_ROOT", "C:/Vilas/PYQVault/PYQs/JEE_Mains/PYQs")
 CACHE = os.path.join(os.environ.get("TEMP", "."), "jee_src_cache")
 os.makedirs(CACHE, exist_ok=True)
 PANDOC = os.environ.get("PANDOC") or os.path.join(os.environ["LOCALAPPDATA"], "Pandoc", "pandoc.exe")

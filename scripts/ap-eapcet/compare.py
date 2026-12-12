@@ -10,7 +10,7 @@ import json, re, sys
 
 def main():
     paper = sys.argv[1]
-    ROOT = "C:/Vilas/PYQVault/" + ("TS_EAPCET" if paper.startswith("ts-") else "AP_EAPCET")
+    ROOT = "C:/Vilas/PYQVault/PYQs/" + ("TS_EAPCET" if paper.startswith("ts-") else "AP_EAPCET")
     qs = json.load(open(f"scripts/ap-eapcet/data/{paper}.questions.json", encoding="utf-8"))["questions"]
     manifest = json.load(open(f"{ROOT}/work/{paper}/manifest.json", encoding="utf-8"))
     ticks = {m["n"]: m["correct"] for m in manifest}

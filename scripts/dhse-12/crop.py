@@ -23,7 +23,7 @@ import sys
 import pymupdf
 from PIL import Image, ImageDraw
 
-SOURCE_ROOT = r"C:\Vilas\PYQVault\Kerala_12\PYQPs"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\PYQs\Kerala_12\PYQPs"
 MAX_BYTES = 900_000  # under the images bucket's 1 MB limit
 HERE = os.path.dirname(os.path.abspath(__file__))
 

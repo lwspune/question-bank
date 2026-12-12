@@ -1,5 +1,6 @@
-// The certificate CloudFront serves for pyqvault.com, www, intl and the teacher site (AWS plan, owner
-// 2026-12-04; the teacher site's name added 2026-12-05, TEACHER_SITE_SPEC.md launch step).
+// The certificate CloudFront serves for pyqvault.com, www, intl, the teacher site and the data site (AWS
+// plan, owner 2026-12-04; the teacher site's name added 2026-12-05, TEACHER_SITE_SPEC.md launch step;
+// the data site's 2026-12-12, the partner API).
 // CloudFront takes certificates only from us-east-1, and the account's region policy allows only
 // GLOBAL services there (ACM and Route 53 yes, CloudFormation no). So the workflow asks ACM
 // directly (requestArgs) and writes ACM's validation records into our Route 53 zone
@@ -9,13 +10,14 @@
 //   node scripts/aws/cert-template.mjs changes <described.json> <out.json>   (exit 3 = records not ready yet)
 import { readFileSync, writeFileSync } from "node:fs";
 
-/** The teacher site's name must match TEACHER_ORIGIN in src/lib/sites/teacher.ts (a test holds that). */
-export const CERT_DOMAINS = ["pyqvault.com", "www.pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com"];
+/** The teacher and data sites' names must match TEACHER_ORIGIN (src/lib/sites/teacher.ts) and DATA_ORIGIN (src/lib/sites/data.ts): tests hold that. */
+export const CERT_DOMAINS = ["pyqvault.com", "www.pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com", "data.pyqvault.com"];
 
 /** ACM returns the same certificate for a repeated request with this token (for about an hour). */
 // 2026b: the first request FAILED on CAA (dns-template.mjs VERCEL_A). 2026c: the teacher site's name
-// joined; a new name list needs a new token, or ACM hands back the 2026b request.
-const TOKEN = "pyqvault2026c";
+// joined; a new name list needs a new token, or ACM hands back the 2026b request. 2026d: the data
+// site joined (2026-12-12).
+const TOKEN = "pyqvault2026d";
 
 export function requestArgs() {
   return [

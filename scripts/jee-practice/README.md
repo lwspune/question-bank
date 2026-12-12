@@ -9,7 +9,7 @@ corpus.
 ## Source shape
 
 Scanned image PDFs (no text layer, two-column, ~200 DPI) under
-`C:\Vilas\PYQVault\JEE_Mains\Maths\Practice\`. Each booklet is a **Volume**; each
+`C:\Vilas\PYQVault\PYQs\JEE_Mains\Maths\Practice\`. Each booklet is a **Volume**; each
 chapter is laid out as:
 
 - **SYNOPSIS** — theory + formulae + **Worked Examples** (`W.E-N` with `Sol:`) →

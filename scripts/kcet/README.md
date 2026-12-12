@@ -7,11 +7,11 @@ Inequalities, Mathematical Induction, Linear Programming, States of Matter, Redo
 
 ## Sources
 
-- **Questions:** ExamGOAL's typed copy of each year, `C:\Vilas\PYQVault\KCET\examgoal\KCET_<year>.pdf`
+- **Questions:** ExamGOAL's typed copy of each year, `C:\Vilas\PYQVault\PYQs\KCET\examgoal\KCET_<year>.pdf`
   (owner, 2026-12-08). KEA posts keys, never papers, for 2022 onwards. In each PDF, Chemistry is
   Q1-60, Mathematics Q61-120 and Physics Q121-180 (paper n = ExamGOAL Q minus the offset). The text
   layer drops most maths, so papers are read from page images.
-- **Keys:** KEA's final keys, `C:\Vilas\PYQVault\KCET\official\` (`SOURCES.tsv` has each URL).
+- **Keys:** KEA's final keys, `C:\Vilas\PYQVault\PYQs\KCET\official\` (`SOURCES.tsv` has each URL).
   2022: `cet2022_<chemistry|maths|physics>_key.pdf`; 2023: `cet2023_answer<sub>keyGRACE_web_2023english.pdf`;
   2024: `ugcet2024_answer<sub>keyGRACE_web_2024english.pdf`; 2025: the `ugcet2025_*` key files (the revised key where KEA issued one).
 - **Not used:** the LWS `typed_docx\` files (a transcribed source).
@@ -42,7 +42,7 @@ shuffle options too), so 2026 is keyed from our blind solve checked against Exam
 3. **Key.** `npx tsx scripts/kcet/buildkey.ts <paper> <cells.json>` writes `data/<paper>.key.json`
    and names every cell that is not a single KEA answer.
 4. **Figures.** `python -P -E scripts/kcet/figures.py <paper>` cuts every embedded picture to
-   `C:\Vilas\PYQVault\KCET\figures\<paper>\`. Delete the crops of unflagged questions, and LOOK at
+   `C:\Vilas\PYQVault\PYQs\KCET\figures\<paper>\`. Delete the crops of unflagged questions, and LOOK at
    `sheet.png`: the ExamGOAL logo can ride into the last crop of a section.
 5. **Commit** from the main checkout:
    `npx tsx --env-file=.env.local ../<worktree>/scripts/kcet/commit.ts <paper>` (dry run), then

@@ -36,7 +36,7 @@ def option_sheet(work, n, font):
 
 def main():
     paper = sys.argv[1]
-    ROOT = "C:/Vilas/PYQVault/" + ("TS_EAPCET" if paper.startswith("ts-") else "AP_EAPCET")
+    ROOT = "C:/Vilas/PYQVault/PYQs/" + ("TS_EAPCET" if paper.startswith("ts-") else "AP_EAPCET")
     strip_of = None
     if paper.startswith("ts-"):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

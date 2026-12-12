@@ -23,7 +23,7 @@ import { CHAPTERS, EXAM_ID_CBSE_11, EXAM_ID_CBSE_12 } from "../ncert/config";
 import { EXTRA_CHAPTERS as BIHAR_EXTRA } from "../bseb-inter/config";
 import { TN_EXTRA } from "../tn-12/config";
 
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\TS_12\\PYQPs";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\TS_12\\PYQPs";
 export const DATA = join(__dirname, "data"); // committed: the solved papers
 
 /** Filled by seed-exam.ts --apply. Empty means "not seeded yet" and commit refuses. */

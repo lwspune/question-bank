@@ -9,7 +9,7 @@ shape of `scripts/bseb-inter` (Bihar Class 12).
 
 - BSEB posts no past papers. The papers are scans of the board's print (subject
   code, set letter and booklet serial on the cover) hosted by selfstudys.com,
-  saved under our own names in `C:\Vilas\PYQVault\Bihar_Board_10\PYQPs\`
+  saved under our own names in `C:\Vilas\PYQVault\PYQs\Bihar_Board_10\PYQPs\`
   (`<year>_<Subject>_<code>_Set<X>.pdf`). The 2024 scans each stop one page
   early; the missing page is the blank last page.
 - **2023 is absent.** Every 2023 copy found was retyped (no booklet serial, no

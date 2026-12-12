@@ -16,6 +16,7 @@
 export const GATE_READ_FILES: ReadonlySet<string> = new Set([
   ".github/workflows/deploy.yml", // tests/prerender-budget.test.ts
   ".github/workflows/prod-contract.yml", // tests/homework-plan-coverage.test.ts
+  ".github/workflows/aws-prod.yml", // tests/aws-pdf-function-config.test.ts, tests/aws-prune-cache.test.ts
 ]);
 
 const GATE_BLIND: readonly RegExp[] = [

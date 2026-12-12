@@ -33,8 +33,8 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 /** `UPSC CAPF (AC)`, created by seed-exam.ts on 2026-11-13. */
 export const EXAM_ID = "38e0fe2a-858e-49fe-aeda-97ed34f64e3c";
 
-export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\CAPF\\papers";
-export const KEY_ROOT = "C:\\Vilas\\PYQVault\\CAPF\\keys";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\CAPF\\papers";
+export const KEY_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\CAPF\\keys";
 
 /** Papers whose key is PROVISIONAL (published before the cycle closed). */
 export const PROVISIONAL_KEYS = new Set<string>(["2026"]);

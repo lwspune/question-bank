@@ -22,7 +22,7 @@ from pathlib import Path
 import fitz  # PyMuPDF
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(r"C:\Vilas\PYQVault\KCET")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\KCET")
 DATA = Path(__file__).parent / "data"
 OFFSET = {"chemistry": 0, "mathematics": 60, "physics": 120}
 PAD = 16

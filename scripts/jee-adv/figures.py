@@ -16,7 +16,7 @@ from pathlib import Path
 import fitz  # PyMuPDF
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-ROOT = Path(r"C:\Vilas\PYQVault\JEE_Advanced")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\JEE_Advanced")
 DATA = Path(__file__).parent / "data"
 DPI = 200
 PAD = 16
