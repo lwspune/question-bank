@@ -915,5 +915,123 @@ it("keeps the conversation: stores its id and page, returns the row id, and give
     expect((await seen({ conversationId: "x" })).status).toBe(400);
     expect((await seen({ conversationId: randomUUID() })).status).toBe(401);
   });
+
+  // V reacts to "thanks" and "ok" (owner, 2026-12-12, migration 0350): an emoji on the student's message,
+  // no AI call, no text reply. Messages are typed exactly as students do, so rows are found by conversation.
+  describe("V's reactions (0350)", () => {
+    const conversations: string[] = [];
+    const STATEMENT = "Keep going with Rotational Dynamics, and ask me anytime you get stuck.";
+    const QUESTION = "It is in NDA and in CDS. Do you mean one of those?";
+
+    function newConversation(): string {
+      const id = randomUUID();
+      conversations.push(id);
+      return id;
+    }
+
+    async function seedReply(conversationId: string, reply: string) {
+      const { error } = await admin.from("chat_interactions").insert({
+        event_type: "typed_question",
+        message: `route-${RUN}-react seed`,
+        reply,
+        reply_source: "ai",
+        conversation_id: conversationId,
+        created_at: new Date(Date.now() - 60_000).toISOString(),
+      });
+      if (error) throw new Error(error.message);
+    }
+
+    async function rowsOf(conversationId: string) {
+      const { data } = await admin
+        .from("chat_interactions")
+        .select("message, reply, reply_source, v_reaction, tokens_in")
+        .eq("conversation_id", conversationId)
+        .neq("message", `route-${RUN}-react seed`)
+        .order("created_at");
+      return data;
+    }
+
+    afterAll(async () => {
+      if (admin && conversations.length > 0) await admin.from("chat_interactions").delete().in("conversation_id", conversations);
+    });
+
+    it("a thanks gets a 🙏 on the message: no AI call, no reply, and a visitor's question is not used up", async () => {
+      await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      askV.mockReset();
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const conversationId = newConversation();
+      const res = await POST(post({ message: "Thank you", conversationId }));
+      const body = await res.json();
+      expect(body).toMatchObject({ ok: true, reply: null, reaction: "thanks" });
+      expect(typeof body.id).toBe("string");
+      expect(askV).not.toHaveBeenCalled();
+      expect(res.headers.get("set-cookie") ?? "").not.toContain(`${ANON_ASKED_COOKIE}=`);
+      expect(await rowsOf(conversationId)).toEqual([
+        { message: "Thank you", reply: null, reply_source: null, v_reaction: "thanks", tokens_in: null },
+      ]);
+    });
+
+    it("an ok after a statement gets a 👍", async () => {
+      await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      askV.mockReset();
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const conversationId = newConversation();
+      await seedReply(conversationId, STATEMENT);
+      expect(await (await POST(post({ message: "Okay 👍", conversationId }))).json()).toMatchObject({ ok: true, reaction: "like" });
+      expect(askV).not.toHaveBeenCalled();
+    });
+
+    it("an ok after V asked something is answered by V as usual", async () => {
+      await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      askV.mockReset();
+      askV.mockResolvedValue({ ok: true, reply: "Which one: NDA or CDS?", tokensIn: 10, tokensOut: 5 });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const conversationId = newConversation();
+      await seedReply(conversationId, QUESTION);
+      const body = await (await POST(post({ message: "Ok", conversationId }))).json();
+      expect(body).toMatchObject({ ok: true, reply: "Which one: NDA or CDS?" });
+      expect(body).not.toHaveProperty("reaction");
+      expect(askV).toHaveBeenCalledTimes(1);
+      expect(await rowsOf(conversationId)).toEqual([
+        { message: "Ok", reply: "Which one: NDA or CDS?", reply_source: "ai", v_reaction: null, tokens_in: 10 },
+      ]);
+    });
+
+    it("a visitor who has used their question still gets the 🙏, not the sign-in line", async () => {
+      await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      askV.mockReset();
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const conversationId = newConversation();
+      const req = post({ message: "thanks", conversationId });
+      req.headers.set("cookie", `${ANON_ASKED_COOKIE}=1`);
+      const body = await (await POST(req)).json();
+      expect(body).toMatchObject({ ok: true, reaction: "thanks" });
+      expect(body).not.toHaveProperty("signInRequired");
+    });
+
+    it("an ok sent with a tapped question goes to V: it is about that question", async () => {
+      await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300, explain_enabled: true });
+      askV.mockReset();
+      askV.mockResolvedValue({ ok: true, reply: "Here it is.", tokensIn: 1, tokensOut: 1 });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const conversationId = newConversation();
+      const body = await (await POST(post({ message: "ok", conversationId, question: { id: askedId } }))).json();
+      expect(body).not.toHaveProperty("reaction");
+      expect(askV).toHaveBeenCalledTimes(1);
+    });
+
+    it("the database takes only the two reactions, and only on a typed message with no reply", async () => {
+      const conversationId = newConversation();
+      const base = { event_type: "typed_question", message: "ok", conversation_id: conversationId };
+      expect((await admin.from("chat_interactions").insert({ ...base, v_reaction: "love" })).error).not.toBeNull();
+      expect(
+        (await admin.from("chat_interactions").insert({ ...base, v_reaction: "like", reply: "x", reply_source: "ai" })).error
+      ).not.toBeNull();
+      expect(
+        (await admin.from("chat_interactions").insert({ ...base, event_type: "hourly_limit", v_reaction: "like" })).error
+      ).not.toBeNull();
+      expect((await admin.from("chat_interactions").insert({ ...base, v_reaction: "like" })).error).toBeNull();
+    });
+  });
 });
 
