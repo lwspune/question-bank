@@ -4,6 +4,9 @@ import "server-only";
  * answers and the probe questions, grades a probe, and stores the run (diagnose_runs, 0351).
  * The decisions are the pure core's (run.ts, session.ts, verdict.ts).
  *
+ * Several subjects, one pilot each (pilots.ts): a question starts, and a run is answered, under
+ * the pilot whose concept tags carry the question; a concept slug belongs to one subject only.
+ *
  * Service role throughout: Learn content is revoked from the API roles (0192), and every
  * write to diagnose_runs is the server's by design. Each read is scoped to the signed-in
  * student by the caller's user id.
@@ -22,12 +25,13 @@ import { readAllPages } from "@/lib/supabase/readAllPages";
 import { readInChunks } from "@/lib/supabase/readInChunks";
 import type { Evidence } from "./belief";
 import type { SkillId } from "./graph";
-import { NDA_MATHS } from "./nda-maths";
 import type { PilotConfig } from "./pilot";
+import { PILOTS } from "./pilots";
 import { contextFrom, loadCourses, loadSkills } from "./query";
 import {
   courseFor,
   diagnosableIds,
+  levelFor,
   HISTORY_DAYS,
   historyEvidence,
   sessionOf,
@@ -87,8 +91,17 @@ async function loadPilot(db: SupabaseClient, cfg: PilotConfig): Promise<Pilot> {
   const info = new Map<SkillId, SkillInfo>();
   for (const [skill, c] of loaded.concepts) {
     if (c.status !== "approved") continue;
-    const cc = courses.get(c.id);
-    info.set(skill, { title: c.title, chapter: c.chapter, slug: c.slug, course: courseFor(cc?.courses ?? [], cfg.course), level: cc?.level ?? null });
+    const links = courses.get(c.id) ?? [];
+    info.set(skill, {
+      title: c.title,
+      chapter: c.chapter,
+      slug: c.slug,
+      course: courseFor(
+        links.map((l) => l.course),
+        cfg.courses,
+      ),
+      level: levelFor(links, cfg.courses),
+    });
   }
   const itemSkill = new Map<string, SkillId>();
   for (const [skill, ids] of ctx.items) for (const id of ids) itemSkill.set(id, skill);
@@ -118,16 +131,32 @@ async function loadTags(db: SupabaseClient, cfg: PilotConfig): Promise<Tags> {
 const pilot = (db: SupabaseClient, cfg: PilotConfig) => cached(pilotCache, cfg, () => loadPilot(db, cfg));
 const tags = (db: SupabaseClient, cfg: PilotConfig) => cached(tagsCache, cfg, () => loadTags(db, cfg));
 
-/** Which of these questions can start a run: the mapped chapters' MCQs whose concept is mapped. */
+/** Which of these questions can start a run: any pilot's mapped-chapter MCQs whose concept it maps. */
 export async function diagnosableAmong(
   db: SupabaseClient,
   questionIds: readonly string[],
-  cfg: PilotConfig = NDA_MATHS,
+  pilots: readonly PilotConfig[] = PILOTS,
 ): Promise<string[]> {
   if (!questionIds.length) return [];
-  const t = await tags(db, cfg);
-  const ok = diagnosableIds([...t].map(([questionId, conceptSlug]) => ({ questionId, conceptSlug })), cfg.skillsOf);
+  const ok = new Set<string>();
+  for (const [cfg, t] of await Promise.all(pilots.map(async (cfg) => [cfg, await tags(db, cfg)] as const))) {
+    for (const id of diagnosableIds([...t].map(([questionId, conceptSlug]) => ({ questionId, conceptSlug })), cfg.skillsOf)) ok.add(id);
+  }
   return questionIds.filter((id) => ok.has(id));
+}
+
+/** The pilot that maps this question, with its tags; null when none does. */
+async function pilotFor(
+  db: SupabaseClient,
+  questionId: string,
+  pilots: readonly PilotConfig[],
+): Promise<{ cfg: PilotConfig; t: Tags; skills: SkillId[] } | null> {
+  for (const [cfg, t] of await Promise.all(pilots.map(async (cfg) => [cfg, await tags(db, cfg)] as const))) {
+    const slug = t.get(questionId);
+    const skills = slug ? cfg.skillsOf(slug) : null;
+    if (skills) return { cfg, t, skills };
+  }
+  return null;
 }
 
 async function readHistory(db: SupabaseClient, userId: string, questionId: string, p: Pilot, t: Tags, cfg: PilotConfig): Promise<Evidence[]> {
@@ -244,12 +273,12 @@ export async function startRun(
   userId: string,
   questionId: string,
   source: DiagnoseSource,
-  cfg: PilotConfig = NDA_MATHS,
+  pilots: readonly PilotConfig[] = PILOTS,
 ): Promise<StartOutcome> {
-  const [p, t] = await Promise.all([pilot(db, cfg), tags(db, cfg)]);
-  const slug = t.get(questionId);
-  const skills = slug ? cfg.skillsOf(slug) : null;
-  if (!skills) return { kind: "not-eligible" };
+  const found = await pilotFor(db, questionId, pilots);
+  if (!found) return { kind: "not-eligible" };
+  const { cfg, t, skills } = found;
+  const p = await pilot(db, cfg);
 
   // An open run resumes; a run finished in the last day is shown again (a reload, a second tap).
   const { data: recent, error: re } = await db
@@ -295,9 +324,8 @@ export async function answerRun(
   userId: string,
   runId: string,
   key: string,
-  cfg: PilotConfig = NDA_MATHS,
+  pilots: readonly PilotConfig[] = PILOTS,
 ): Promise<AnswerOutcome> {
-  const p = await pilot(db, cfg);
   const read = async () => {
     const { data, error } = await db.from("diagnose_runs").select(RUN_COLUMNS).eq("id", runId).eq("user_id", userId).maybeSingle();
     if (error) throw new Error(`diagnose_runs: ${error.message}`);
@@ -305,6 +333,10 @@ export async function answerRun(
   };
   const row = await read();
   if (!row) return { kind: "not-found" };
+  // The run's subject: the pilot that maps its question (a map since removed ends the run here).
+  const found = await pilotFor(db, row.question_id, pilots);
+  if (!found) return { kind: "not-found" };
+  const p = await pilot(db, found.cfg);
   // Already finished (a double tap): show where the run stands, grade nothing.
   if (row.finished_at || !row.pending_item || !row.pending_skill) return { kind: "ok", answer: null, view: await viewOf(db, userId, row, p) };
 

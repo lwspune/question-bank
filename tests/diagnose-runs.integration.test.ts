@@ -1,11 +1,12 @@
 /**
- * `diagnose_runs` (migration 0351): one "Find what's missing" run after a wrong answer.
+ * `diagnose_runs` (migration 0351; sources widened by 0352): one "Find what's missing" run
+ * after a wrong answer.
  *
  * Load-bearing properties:
  *  - a student reads their own runs and no one else's; anon reads nothing;
  *  - only the server writes (the routes use the service role): a signed-in student can
  *    insert, update or delete nothing, so a browser cannot fake a verdict;
- *  - the row's rules hold in the database: a known source, at most 3 answered probes, a
+ *  - the row's rules hold in the database: a known source (mock, drill, bank, board), at most 3 answered probes, a
  *    verdict exactly when finished, no question pending once finished, and one open run per
  *    student and question (a finished one may be followed by another).
  *
@@ -190,6 +191,14 @@ describe.skipIf(!HAS_ENV)("diagnose_runs (0351)", () => {
     ).not.toBeNull();
     // An open run asks something.
     expect(await bad(open({ pending_item: null, pending_skill: null }))).not.toBeNull();
+  });
+
+  it("accepts a run started from the question bank or /board (0352)", async () => {
+    for (const source of ["bank", "board"]) {
+      const { data, error } = await admin.from("diagnose_runs").insert(open({ source })).select("id").single();
+      expect(error).toBeNull();
+      await admin.from("diagnose_runs").delete().eq("id", data!.id);
+    }
   });
 
   it("allows one open run per student and question", async () => {

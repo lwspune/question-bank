@@ -13,19 +13,24 @@
  *  - the trail: the short questions' skills in the order asked, each once, "needs a look" if any
  *    answer on it went wrong, the named skill always last and marked (the trail ends where it
  *    points), a skill with no lesson left out;
- *  - requests: a uuid and a known source; an option key A-D.
+ *  - a skill's class: the lowest class the pilot's own courses teach it in (the student's
+ *    board first, owner 2026-12-13), else the lowest class of any course; its lesson link
+ *    names the first own course that carries it;
+ *  - requests: a uuid and a known source (mock, drill, bank, board); an option key A-D.
  */
 import { describe, expect, it } from "vitest";
 import { buildGraph, skillId } from "@/lib/diagnose/graph";
 import type { SkillContext } from "@/lib/diagnose/session";
 import {
   courseFor,
+  levelFor,
   diagnosableIds,
   HISTORY_MAX,
   diagnoseVFact,
   historyEvidence,
   levelLabel,
   parseAnswerBody,
+  parseEligibleBody,
   parseStartBody,
   sessionOf,
   step,
@@ -251,10 +256,27 @@ describe("levelLabel", () => {
 });
 
 describe("courseFor", () => {
-  it("prefers the pilot's course, else none", () => {
-    expect(courseFor(["cbse-11-maths", "nda-maths"], "nda-maths")).toBe("nda-maths");
-    expect(courseFor(["mh-sb-9-maths"], "nda-maths")).toBeNull();
-    expect(courseFor([], "nda-maths")).toBeNull();
+  it("names the first of the pilot's own courses that carries the skill, else none", () => {
+    expect(courseFor(["cbse-11-maths", "nda-maths"], ["nda-maths"])).toBe("nda-maths");
+    expect(courseFor(["mh-sb-9-maths"], ["nda-maths"])).toBeNull();
+    expect(courseFor([], ["nda-maths"])).toBeNull();
+    const hsc = ["mh-hsc-12-physics", "mh-sb-11-physics"];
+    expect(courseFor(["cbse-11-physics", "mh-sb-11-physics"], hsc)).toBe("mh-sb-11-physics");
+    expect(courseFor(["mh-sb-11-physics", "mh-hsc-12-physics"], hsc)).toBe("mh-hsc-12-physics");
+  });
+});
+
+describe("levelFor", () => {
+  const hsc = ["mh-hsc-12-physics", "mh-sb-11-physics"];
+  it("takes the lowest class among the pilot's own courses", () => {
+    expect(levelFor([{ course: "cbse-11-physics", standard: 11 }, { course: "mh-hsc-12-physics", standard: 12 }], hsc)).toBe(12);
+    expect(levelFor([{ course: "mh-hsc-12-physics", standard: 12 }, { course: "mh-sb-11-physics", standard: 11 }], hsc)).toBe(11);
+  });
+  it("falls back to the lowest class of any course when no own course carries it", () => {
+    expect(levelFor([{ course: "cbse-10-maths", standard: 10 }, { course: "mh-sb-9-maths", standard: 9 }], hsc)).toBe(9);
+  });
+  it("is unknown when no course carries it", () => {
+    expect(levelFor([], hsc)).toBeNull();
   });
 });
 
@@ -273,11 +295,11 @@ describe("diagnosableIds", () => {
 });
 
 describe("diagnoseVFact", () => {
-  it("names the chapters the button runs on, in plain English", () => {
-    expect(diagnoseVFact(["Logarithms"])).toContain("questions from Logarithms for now");
-    expect(diagnoseVFact(["Sets & Relations", "Probability", "Logarithms"])).toContain(
-      "questions from Sets & Relations, Probability and Logarithms for now",
-    );
+  it("names the subjects the button runs on and the four places it shows, in plain English", () => {
+    expect(diagnoseVFact(["NDA Maths"])).toContain("on NDA Maths questions for now");
+    const two = diagnoseVFact(["NDA Maths", "Maharashtra HSC Class 12 Physics"]);
+    expect(two).toContain("on NDA Maths and Maharashtra HSC Class 12 Physics questions for now");
+    expect(two).toContain("in mock review, in /drill, in the question bank and in the /board reader");
   });
 });
 
@@ -286,8 +308,16 @@ describe("request bodies", () => {
     expect(parseStartBody({ questionId: Q, source: "mock" })).toEqual({ ok: true, questionId: Q, source: "mock" });
     expect(parseStartBody({ questionId: Q, source: "drill" }).ok).toBe(true);
     expect(parseStartBody({ questionId: "nope", source: "mock" }).ok).toBe(false);
+    expect(parseStartBody({ questionId: Q, source: "bank" }).ok).toBe(true);
+    expect(parseStartBody({ questionId: Q, source: "board" }).ok).toBe(true);
     expect(parseStartBody({ questionId: Q, source: "browse" }).ok).toBe(false);
     expect(parseStartBody(null).ok).toBe(false);
+  });
+
+  it("eligible: a question uuid", () => {
+    expect(parseEligibleBody({ questionId: Q })).toEqual({ ok: true, questionId: Q });
+    expect(parseEligibleBody({ questionId: "nope" }).ok).toBe(false);
+    expect(parseEligibleBody({}).ok).toBe(false);
   });
 
   it("answer: a run uuid and an option key A-D", () => {

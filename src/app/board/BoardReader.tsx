@@ -511,6 +511,7 @@ function PyqSitting({
               )}
               <BoardQuestionItem
                 cart
+                diagnose
                 q={q}
                 supabaseUrl={supabaseUrl}
                 present={fromBoardQuestion(q, {
@@ -652,6 +653,7 @@ function BlockSection({
             )}
             <BoardQuestionItem
               cart
+              diagnose
               q={q}
               supabaseUrl={supabaseUrl}
               present={fromBoardQuestion(q, {

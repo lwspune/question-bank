@@ -1,6 +1,6 @@
 /**
- * "Find what's missing" smoke check over every NDA Maths chapter map, read-only (service role:
- * Learn content is server-only).
+ * "Find what's missing" smoke check over every subject's chapter maps (src/lib/diagnose/pilots.ts),
+ * read-only (service role: Learn content is server-only).
  *
  *  1. every skill a map names exists, is approved, and has the title the file says;
  *  2. the DB's cross links equal the files' (or, before 0349 is applied, says so and uses the
@@ -17,12 +17,13 @@
  *   npm run diagnose:smoke                    # production
  *   npm run diagnose:smoke -- --target=test   # the test project
  *   npm run diagnose:smoke -- --show          # print every simulated run
+ *   npm run diagnose:smoke -- --subject=hsc-physics   # one subject
  */
 import { join } from "node:path";
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import { refSkill } from "../../src/lib/diagnose/pilot";
-import { NDA_MATHS, NDA_MATHS_MAPS } from "../../src/lib/diagnose/nda-maths";
+import { SUBJECTS, type Subject } from "../../src/lib/diagnose/pilots";
 import { contextFrom, loadSkills } from "../../src/lib/diagnose/query";
 import { ancestorsWithin, findCycle, type SkillId } from "../../src/lib/diagnose/graph";
 import { MAX_NODES } from "../../src/lib/diagnose/network";
@@ -31,6 +32,7 @@ import { verdictFor, type Verdict } from "../../src/lib/diagnose/verdict";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
 
 const show = process.argv.includes("--show");
+const only = process.argv.find((a) => a.startsWith("--subject="))?.split("=")[1];
 const target = process.argv.find((a) => a.startsWith("--target="))?.split("=")[1] ?? "prod";
 config({ path: join(process.cwd(), target === "test" ? ".env.test.local" : ".env.local") });
 const url = target === "test" ? process.env.TEST_SUPABASE_URL : process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -55,12 +57,24 @@ function simulate(direct: SkillId[], lacks: Set<SkillId>, ctx: SkillContext): { 
   return { path, verdict: verdictFor(s, ctx) };
 }
 
+/** Every subject's cross links: the DB table is shared, so a link "not in the files" means none of them. */
+const ALL_FILE_KEYS = new Set(SUBJECTS.flatMap((s) => s.pilot.fallbackCross().map((e) => `${e.skill}<-${e.needs}`)));
+
 async function main() {
-  const loaded = await loadSkills(db, NDA_MATHS.learnChapters);
-  console.log(`${target}: ${NDA_MATHS_MAPS.length} chapter map(s), ${loaded.concepts.size} Learn concepts, ${loaded.inChapter.length} in-chapter links`);
+  const subjects = SUBJECTS.filter((s) => !only || s.key === only);
+  if (!subjects.length) throw new Error(`no subject "${only}" (have: ${SUBJECTS.map((s) => s.key).join(", ")})`);
+  for (const subject of subjects) await check(subject);
+  console.log(failures.length ? `\nFAIL: ${failures.length}` : "\nok");
+  for (const f of failures) console.log(`  - ${f}`);
+  if (failures.length) process.exit(1);
+}
+
+async function check({ key: subjectKey, maps, pilot: cfg }: Subject) {
+  const loaded = await loadSkills(db, cfg.learnChapters);
+  console.log(`\n${target} ${subjectKey}: ${maps.length} chapter map(s), ${loaded.concepts.size} Learn concepts, ${loaded.inChapter.length} in-chapter links`);
 
   // 1. References resolve, approved, titles match.
-  const refs = NDA_MATHS_MAPS.flatMap((m) => [...Object.values(m.skills).flat(), ...m.cross.flatMap((e) => [e.skill, e.needs])]);
+  const refs = maps.flatMap((m) => [...Object.values(m.skills).flat(), ...m.cross.flatMap((e) => [e.skill, e.needs])]);
   for (const ref of new Map(refs.map((r) => [refSkill(r), r])).values()) {
     const c = loaded.concepts.get(refSkill(ref));
     if (!c) fail(`${refSkill(ref)} (${ref.title}): no such concept`);
@@ -69,14 +83,14 @@ async function main() {
   }
 
   // 2. Cross links: DB vs files.
-  const fileCross = NDA_MATHS.fallbackCross();
+  const fileCross = cfg.fallbackCross();
   const fileKeys = new Set(fileCross.map((e) => `${e.skill}<-${e.needs}`));
   if (loaded.cross === null) {
     console.log(`cross links: table not applied here yet (0349); using the files' ${fileKeys.size} links`);
   } else {
     const dbKeys = new Set(loaded.cross.map((e) => `${e.skill}<-${e.needs}`));
     for (const k of fileKeys) if (!dbKeys.has(k)) fail(`cross link in the files but not the DB: ${k} (run diagnose:seed-links)`);
-    for (const k of dbKeys) if (!fileKeys.has(k)) fail(`cross link in the DB but not the files: ${k}`);
+    for (const k of dbKeys) if (!ALL_FILE_KEYS.has(k)) fail(`cross link in the DB but not the files: ${k}`);
     console.log(`cross links: ${dbKeys.size} in the DB, ${fileKeys.size} in the files`);
   }
   // Simulate on the files' links: the graph the next seed writes (any gap is a failure above).
@@ -91,9 +105,9 @@ async function main() {
   // 4. Probe supply, and the concepts the 18-skill limit trims.
   const short = new Map<SkillId, number>();
   const trimmed: string[] = [];
-  for (const m of NDA_MATHS_MAPS) {
+  for (const m of maps) {
     for (const slug of Object.keys(m.skills)) {
-      const direct = NDA_MATHS.skillsOf(slug)!;
+      const direct = cfg.skillsOf(slug)!;
       for (const skill of candidates(startOf(direct), ctx).keys()) {
         const n = ctx.items.get(skill)?.length ?? 0;
         if (n < MIN_ITEMS) short.set(skill, n);
@@ -111,9 +125,9 @@ async function main() {
     db
       .from("question_concept_tags")
       .select("question_id, subtopic_slug, concept_slug, questions!inner(chapters!inner(name, subjects!inner(name, exams!inner(name))))")
-      .in("questions.chapters.name", [...NDA_MATHS.bank.chapters])
-      .eq("questions.chapters.subjects.name", NDA_MATHS.bank.subject)
-      .eq("questions.chapters.subjects.exams.name", NDA_MATHS.bank.exam)
+      .in("questions.chapters.name", [...cfg.bank.chapters])
+      .eq("questions.chapters.subjects.name", cfg.bank.subject)
+      .eq("questions.chapters.subjects.exams.name", cfg.bank.exam)
       .order("question_id")
       .order("subtopic_slug")
       .order("concept_slug")
@@ -121,13 +135,13 @@ async function main() {
   );
   const tagCounts = new Map<string, number>();
   for (const t of tags) tagCounts.set(t.concept_slug, (tagCounts.get(t.concept_slug) ?? 0) + 1);
-  for (const slug of tagCounts.keys()) if (!NDA_MATHS.skillsOf(slug)) fail(`PYQ concept tag not in the map: ${slug}`);
+  for (const slug of tagCounts.keys()) if (!cfg.skillsOf(slug)) fail(`PYQ concept tag not in the map: ${slug}`);
   console.log(`PYQ tags: ${tags.length} across ${tagCounts.size} concepts`);
 
   // 6. Simulated students, every concept.
-  for (const m of NDA_MATHS_MAPS) {
+  for (const m of maps) {
     for (const slug of Object.keys(m.skills)) {
-      const direct = NDA_MATHS.skillsOf(slug)!;
+      const direct = cfg.skillsOf(slug)!;
       const all = new Set(candidates(startOf(direct), ctx).keys());
       const fine = simulate(direct, new Set(), ctx);
       const none = simulate(direct, all, ctx);
@@ -144,10 +158,6 @@ async function main() {
       console.log(`  lacks ${deep}: ${one.path.join(" > ")} => ${JSON.stringify(one.verdict)}`);
     }
   }
-
-  console.log(failures.length ? `\nFAIL: ${failures.length}` : "\nok");
-  for (const f of failures) console.log(`  - ${f}`);
-  if (failures.length) process.exit(1);
 }
 
 main().catch((e) => {

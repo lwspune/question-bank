@@ -28,6 +28,7 @@ import { hasTranslation } from "@/lib/i18n/bilingual";
 import { BilingualOption, BilingualSolution, BilingualStem } from "@/components/i18n/BilingualText";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import SelfMarkButtons from "@/components/reveal/SelfMarkButtons";
+import FindWhatsMissingIfEligible from "@/components/diagnose/FindWhatsMissingIfEligible";
 import type { SelfMark } from "@/lib/questions/selfMark";
 import { boardMarksLabel, type BoardMarks } from "@/lib/board/pyqMarks";
 
@@ -55,6 +56,7 @@ export default function BoardQuestionItem({
   cart = false,
   showRef = true,
   showPresent = true,
+  diagnose = false,
 }: {
   q: BoardQuestion;
   supabaseUrl: string;
@@ -86,6 +88,8 @@ export default function BoardQuestionItem({
   showRef?: boolean;
   /** The Project button. Off in V's Top 10 card (owner, 2026-12-07). */
   showPresent?: boolean;
+  /** Find what's missing under a wrong pick, where a check exists: the /board reader (owner, 2026-12-13). */
+  diagnose?: boolean;
 }) {
   const hasAnswer = questionHasAnswer(q);
   // The server is deciding this new answer (claim_reveal, 0228): a busy cursor.
@@ -183,6 +187,10 @@ export default function BoardQuestionItem({
               );
             })}
           </ol>
+          {/* Find what's missing (lib/diagnose): under a wrong pick, where a check exists. */}
+          {diagnose && revealed && pick !== null && q.options.some((o) => o.isCorrect) && !q.options.some((o) => o.label === pick && o.isCorrect) && (
+            <FindWhatsMissingIfEligible questionId={q.id} source="board" missedText={q.text} className="mt-2" />
+          )}
           {/* Signed in, the daily wall's box says "more tomorrow" itself once it shows. */}
           {hasAnswer && !revealed && !(blocked && dailyRevealLimit() !== null) && (
             <p className="mt-1.5 text-center text-xs text-muted-foreground">

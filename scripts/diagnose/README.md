@@ -9,6 +9,16 @@ chapter by chapter and live in batches. A chapter's button appears once its map 
 **Linear Inequalities is the one left out:** it has no /notes chapter, so its PYQs carry no
 concept tag and the button has nothing to start from. Write its notes first, then map it.
 
+**Several subjects since 2026-12-13.** Maharashtra HSC Class 12 **Physics** followed (all 16
+chapters, maps in `src/lib/diagnose/hsc-physics/`, basics from the Class 11 State Board Learn
+course in `hsc-physics/basics.ts`). Each subject is one entry in `src/lib/diagnose/pilots.ts`
+(`SUBJECTS`); a concept slug belongs to one subject only, so a question maps to at most one. The
+owner's standing rule (2026-12-13): **the button shows in all four places for every subject**,
+mock review, /drill, the question bank and /board. A basic's class on the verdict card comes from
+the subject's own courses first (`levelFor`), so HSC Physics says "Class 11", not CBSE's level.
+Only MCQs can start a check: HSC Physics has ~206 tagged MCQs (124 board papers, 82 textbook);
+most of its tagged questions are written answers.
+
 ## The pieces
 
 | Piece | Where |
@@ -16,14 +26,14 @@ concept tag and the button has nothing to start from. Write its notes first, the
 | Skills | Learn concepts (exam-independent, ~6 checked 4-option questions each), named `<learn chapter>/<code>` |
 | In-chapter links | `learn_concept_prereqs` (Concept Ladder's, rewritten on every `learn:import`) |
 | Cross-chapter links | `learn_concept_cross_prereqs` (migration 0349, ours), data in each chapter map's `cross` |
-| NDA concept -> skills | one `ChapterMap` per bank chapter in `src/lib/diagnose/nda-maths/<chapter>.ts` (shape: `pilot.ts`; each PYQ has one /notes concept tag), listed in `nda-maths/index.ts` |
+| Concept -> skills | one `ChapterMap` per bank chapter in `src/lib/diagnose/<subject>/<chapter>.ts` (shape: `pilot.ts`; each question has one /notes concept tag), listed in `<subject>/index.ts`; subjects in `pilots.ts` |
 | Engine (pure) | `src/lib/diagnose/`: `graph` · `belief` (DINA: slip 0.1, guess 1/options, prior 0.3) · `network` (exact inference over the prerequisite graph: a missing prerequisite makes a skill missing with 0.9) · `session` (which question next; a gap is confirmed by 2 misses, or by 1 miss under a confirmed skill) · `verdict` |
 | Loader | `src/lib/diagnose/query.ts` (service role: Learn content is server-only) |
 | A run (pure) | `src/lib/diagnose/run.ts`: earlier answers as evidence (bank PYQs practised, Learn answers and earlier runs' short questions, last 60 days, newest 20; each stored short question also keeps the option picked and when, for a later per-class weak-concepts readout), next step, the verdict card's content, request parsing, V's sentence |
-| A run (server) | `src/lib/diagnose/service.ts`: start, answer, lesson opened; one `PilotConfig` (`nda-maths/index.ts` `NDA_MATHS`, built by `configFromMaps`) so a test can run it over a pilot of its own; a run keeps at most the nearest 18 skills (the inference is exact over 2^n states) |
-| Runs | `diagnose_runs` (migration 0351): a student reads their own, only the server writes; one open run per student and question |
-| Routes | `POST /api/diagnose/start` · `/answer` · `/lesson` (signed in, rate-limited, `{ ok, data \| error }`) |
-| Button | `src/components/diagnose/FindWhatsMissing.tsx`, under a wrong answer in mock review (`AttemptReviewList`) and `/drill` (`DrillRunner`), only on questions `diagnosableAmong` returns |
+| A run (server) | `src/lib/diagnose/service.ts`: start, answer, lesson opened; one `PilotConfig` per subject (`PILOTS` in `pilots.ts`, each built by `configFromMaps`; a run uses the one whose tags carry the question) so a test can run it over pilots of its own; a run keeps at most the nearest 18 skills (the inference is exact over 2^n states) |
+| Runs | `diagnose_runs` (migration 0351; source `mock`/`drill`/`bank`/`board` since 0352): a student reads their own, only the server writes; one open run per student and question |
+| Routes | `POST /api/diagnose/start` · `/answer` · `/lesson` · `/eligible` (signed in, rate-limited, `{ ok, data \| error }`) |
+| Button | `src/components/diagnose/FindWhatsMissing.tsx`, under a wrong answer in mock review (`AttemptReviewList`) and `/drill` (`DrillRunner`), only on questions `diagnosableAmong` returns. In the question bank (`QuestionCard`) and /board (`BoardQuestionItem`) through `FindWhatsMissingIfEligible`, which asks `/eligible` after the wrong pick: those pages are cached for everyone, so the server cannot decide it at render |
 
 Probe answers are graded by `learn_check_answer`, which records nothing: they never move Learn
 progress (owner, "keep separate"). A question reaches the browser without its key.
@@ -33,8 +43,8 @@ progress (owner, "keep separate"). A question reaches the browser without its ke
 ```sh
 npm run diagnose:seed-links                 # dry run: resolve + title-check every map's cross links
 npm run diagnose:seed-links -- --apply      # write them (needs 0349 applied)
-npm run diagnose:smoke                      # read-only: refs, titles, cycle, probe supply, PYQ tags, simulated students (every concept; --show prints runs)
-npm run diagnose:sheet                      # read-only: generated-papers/diagnose-map.md, each concept -> skills -> basics, for review
+npm run diagnose:smoke                      # read-only: refs, titles, cycle, probe supply, PYQ tags, simulated students (every subject; --subject=<key>; --show prints runs)
+npm run diagnose:sheet                      # read-only: generated-papers/diagnose-map-<key>.md per subject, each concept -> skills -> basics, for review (--subject=<key>)
 npm run diagnose:readout [-- --days=N]      # read-only: runs, verdicts, lessons opened, per source (staff left out)
 ```
 
@@ -44,13 +54,22 @@ on purpose (`on delete restrict`): fix the link in its map and the table first.
 
 ## Adding a chapter
 
-1. `src/lib/diagnose/nda-maths/<notes folder>.ts`: every /notes concept of the chapter -> 1 to 3
+1. `src/lib/diagnose/<subject>/<notes folder>.ts`: every /notes concept of the chapter -> 1 to 3
    Learn skills (titles exactly as in Learn), and the cross links its skills need into other Learn
-   chapters (another NDA chapter's, or Class 9/10's). List it in `nda-maths/index.ts`.
-2. `npx vitest run tests/diagnose-nda-maths-data.test.ts`, then `npm run diagnose:smoke`: the only
+   chapters (another chapter's of the subject, or an earlier class's). List it in `<subject>/index.ts`.
+2. `npx vitest run tests/diagnose-<subject>-data.test.ts`, then `npm run diagnose:smoke`: the only
    failures may be "cross link in the files but not the DB" (the smoke simulates on the files'
    links). Read `npm run diagnose:sheet` for a link that looks wrong.
 3. With the owner's OK: `npm run diagnose:seed-links -- --apply`, then the smoke must end `ok`.
+
+## Adding a subject
+
+1. A folder `src/lib/diagnose/<subject>/` with its maps and an `index.ts` exporting the maps and
+   `configFromMaps(maps, { exam, subject, chapters }, [its Learn courses, own course first])`.
+2. An entry in `SUBJECTS` (`pilots.ts`): key, label (V names it), notes route.
+3. A data test `tests/diagnose-<subject>-data.test.ts` (copy the HSC Physics one); the
+   "every subject's maps together" block there checks slugs and cross links across subjects.
+4. Chapters as above; the button appears in all four places with no further code.
 
 ## Order of first setup
 

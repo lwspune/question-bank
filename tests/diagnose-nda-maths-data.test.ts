@@ -19,7 +19,8 @@ import { describe, expect, it } from "vitest";
 import { NOTES_CHAPTER_LOADERS } from "@/lib/notes/chapterLoaders.generated";
 import { buildGraph, findCycle } from "@/lib/diagnose/graph";
 import { refSkill, type SkillRef } from "@/lib/diagnose/pilot";
-import { DIAGNOSE_V_FACT, NDA_MATHS, NDA_MATHS_MAPS } from "@/lib/diagnose/nda-maths";
+import { NDA_MATHS, NDA_MATHS_MAPS } from "@/lib/diagnose/nda-maths";
+import { DIAGNOSE_V_FACT, PILOTS } from "@/lib/diagnose/pilots";
 import { TRIGONOMETRIC_IDENTITIES } from "@/lib/diagnose/nda-maths/trigonometric-identities";
 
 /** The 31 NDA Maths bank chapters (taxonomy names), so a typo in a map fails here. */
@@ -130,7 +131,7 @@ describe("NDA Maths diagnosis maps", () => {
       subject: "Mathematics",
       chapters: NDA_MATHS_MAPS.map((m) => m.bankChapter),
     });
-    expect(NDA_MATHS.course).toBe("nda-maths");
+    expect(NDA_MATHS.courses).toEqual(["nda-maths"]);
     expect(NDA_MATHS.skillsOf("trig-compound-applications")).toEqual([
       "compound-and-multiple-angles/C01",
       "compound-and-multiple-angles/C02",
@@ -139,8 +140,9 @@ describe("NDA Maths diagnosis maps", () => {
     expect(NDA_MATHS.fallbackCross()).toHaveLength(NDA_MATHS_MAPS.reduce((n, m) => n + m.cross.length, 0));
   });
 
-  it("tells V which chapters have the button", () => {
-    for (const m of NDA_MATHS_MAPS) expect(DIAGNOSE_V_FACT).toContain(m.bankChapter);
+  it("is one of the subjects the button runs on, and V is told so", () => {
+    expect(PILOTS).toContain(NDA_MATHS);
+    expect(DIAGNOSE_V_FACT).toContain("NDA Maths");
     expect(DIAGNOSE_V_FACT).toMatch(/^Find what's missing: /);
   });
 });
