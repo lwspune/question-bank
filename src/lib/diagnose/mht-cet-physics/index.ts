@@ -15,6 +15,12 @@ import { MAGNETIC_FIELDS } from "./magnetic-fields";
 import { MAGNETIC_MATERIALS } from "./magnetic-materials";
 import { MECHANICAL_PROPERTIES_OF_FLUIDS } from "./mechanical-properties-of-fluids";
 import { OSCILLATIONS } from "./oscillations";
+import { GRAVITATION } from "./gravitation";
+import { LAWS_OF_MOTION } from "./laws-of-motion";
+import { MECHANICAL_PROPERTIES_OF_SOLIDS } from "./mechanical-properties-of-solids";
+import { MOTION_IN_A_PLANE } from "./motion-in-a-plane";
+import { THERMAL_PROPERTIES } from "./thermal-properties-of-matter";
+import { UNITS_AND_MEASUREMENT } from "./units-and-measurement";
 import { RAY_OPTICS } from "./ray-optics";
 import { ROTATIONAL_DYNAMICS } from "./rotational-dynamics";
 import { SEMICONDUCTOR_DEVICES } from "./semiconductor-devices";
@@ -42,6 +48,12 @@ export const MHT_CET_PHYSICS_MAPS: readonly ChapterMap[] = [
   SEMICONDUCTOR_DEVICES,
   RAY_OPTICS,
   SOUND,
+  UNITS_AND_MEASUREMENT,
+  MOTION_IN_A_PLANE,
+  LAWS_OF_MOTION,
+  GRAVITATION,
+  MECHANICAL_PROPERTIES_OF_SOLIDS,
+  THERMAL_PROPERTIES,
 ];
 
 export const MHT_CET_PHYSICS = configFromMaps(MHT_CET_PHYSICS_MAPS, { exam: "MHT-CET", subject: "Physics" }, ["mht-cet-physics"]);
