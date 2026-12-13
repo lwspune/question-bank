@@ -179,6 +179,16 @@ describe("planNestPaper", () => {
     expect(issues({ context: "Read the passage – then answer." })).toMatch(/Q1: the passage holds a dash/);
     expect(issues({ context: "Read the passage, then answer." })).not.toMatch(/passage/);
   });
+
+  it("wants the passage on every Reading Comprehension question, not only the first of its set", () => {
+    const rc = (over: Partial<NestQuestion>) =>
+      planNestPaper("2019-s1", {
+        paper: "2019-s1",
+        questions: [q({ n: 7, subject: "General", printed: 7, chapter: "Reading Comprehension", subtopic: "General Passages", ...over })],
+      }).issues.join(" | ");
+    expect(rc({})).toMatch(/Q7: a Reading Comprehension question without its passage/);
+    expect(rc({ context: "The passage." })).not.toMatch(/without its passage/);
+  });
 });
 
 describe("hindiOf", () => {

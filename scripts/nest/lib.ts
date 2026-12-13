@@ -191,6 +191,8 @@ export function planNestPaper(id: string, transcription: NestTranscription): Pla
     if (/\*\*Answer:/.test(q.solution ?? "")) extra.push(`${at}: the solution writes its own answer line (lib adds it)`);
     // the stem, options and solution are checked downstream; the passage travels beside them
     if (q.context && DASH.test(q.context)) extra.push(`${at}: the passage holds a dash`);
+    // each question of a comprehension set is shown alone, so each carries the passage (2019-s1 Q7-8 had lost it)
+    if (q.chapter === "Reading Comprehension" && !q.context?.trim()) extra.push(`${at}: a Reading Comprehension question without its passage`);
     if (shuffled && /\((?:[A-D])\)|\boption\s+[A-D]\b/i.test(outsideMath(q.solution ?? ""))) {
       extra.push(`${at}: the solution names an option letter, but this paper is stored shuffled`);
     }
