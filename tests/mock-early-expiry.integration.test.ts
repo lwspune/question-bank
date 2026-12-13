@@ -111,7 +111,10 @@ describe.skipIf(!HAS_ENV)("submitAttempt refuses an early 'time is up'", () => {
     expect(err).toBeInstanceOf(EarlyExpiryError);
     expect((err as EarlyExpiryError).status).toBe(409);
     const left = (err as EarlyExpiryError).remainingSecs;
-    expect(left).toBeGreaterThan(890);
+    // About 898 s are left. The lower bound allows a minute for a slow test
+    // database (CI saw 884 on 2026-12-12), and still proves the error carries
+    // the real time left, far above the 30 s grace.
+    expect(left).toBeGreaterThan(840);
     expect(left).toBeLessThanOrEqual(900);
     expect(await statusOf(id)).toBe("in_progress");
   });
