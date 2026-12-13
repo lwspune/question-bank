@@ -38,6 +38,13 @@ course. So Surface Chemistry, Alkanes, Alkenes, Alkynes and Aromatic Compounds w
 chapters outside the course (analytical chemistry, chemical equilibrium and so on) do not apply here.
 Its data test pins every skill to the course's chapters.
 
+**MHT-CET Maths** came last (22 of its 24 notes chapters with tagged questions,
+`src/lib/diagnose/mht-cet-maths/`), on the same strict rule. Probability Distribution and Measures
+of Dispersion wait: their lessons sit only in HSC's course. The course has no lesson on functions,
+on the inverse of a matrix, or on the chain rule, implicit, logarithmic and parametric
+differentiation, so those concepts lean on the nearest lessons it does have (relations; cofactors,
+multiplication and the transpose; standard derivatives and the product and quotient rules).
+
 ## The pieces
 
 | Piece | Where |
