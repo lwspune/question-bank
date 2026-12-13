@@ -4,9 +4,13 @@
  * Maharashtra Class 11 course first (own course first), then any other course that carries them.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { ALCOHOLS_PHENOLS_ETHERS } from "./alcohols-phenols-ethers";
+import { ALDEHYDES_KETONES_ACIDS } from "./aldehydes-ketones-acids";
 import { CHEMICAL_KINETICS } from "./chemical-kinetics";
 import { CHEMICAL_THERMODYNAMICS } from "./chemical-thermodynamics";
+import { COORDINATION_COMPOUNDS } from "./coordination-compounds";
 import { ELECTROCHEMISTRY } from "./electrochemistry";
+import { HALOGEN_DERIVATIVES } from "./halogen-derivatives";
 import { IONIC_EQUILIBRIA } from "./ionic-equilibria";
 import { P_BLOCK_16_17_18 } from "./p-block-16-17-18";
 import { SOLID_STATE } from "./solid-state";
@@ -22,6 +26,10 @@ export const HSC_CHEMISTRY_MAPS: readonly ChapterMap[] = [
   CHEMICAL_KINETICS,
   P_BLOCK_16_17_18,
   TRANSITION_ELEMENTS,
+  COORDINATION_COMPOUNDS,
+  HALOGEN_DERIVATIVES,
+  ALCOHOLS_PHENOLS_ETHERS,
+  ALDEHYDES_KETONES_ACIDS,
 ];
 
 export const HSC_CHEMISTRY = configFromMaps(
