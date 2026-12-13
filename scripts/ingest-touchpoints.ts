@@ -10,6 +10,8 @@
  *   - blog articles and V's facts whose year ranges end before the newest sitting
  *   - exam-twin runs with questions not yet compared (the twins:pending rule),
  *     and this exam's subjects that no twin plan covers
+ *   - PYQs in this exam's /notes chapters with no concept tag (lib/notesUntagged.ts),
+ *     and any chapter above the daily check's baseline
  *   - the commands this exam's other touchpoints need (matrices, intros)
  * `--with-private` counts committed-but-unpublished rows too, to see what a publish
  * WILL leave stale before it happens.
@@ -27,6 +29,8 @@ import { QUESTION_PAGE_PILOT } from "../src/lib/questionPages/pilot";
 import { describeUnplanned, readPlanCoverage, readPlanFiles } from "./lib/homeworkCoverage";
 import { pendingWork } from "../src/lib/crossExam/pending";
 import { PLAN_DIR, currentIds, doneSets, readPlan, runRefs } from "./cross-exam/bank";
+import { overBaseline } from "./lib/notesUntagged";
+import { loadUntaggedCounts, readBaseline } from "./lib/notesUntaggedLoad";
 import {
   pilotYearsMissing,
   staleBuilds,
@@ -178,7 +182,20 @@ async function main() {
   if (withPrivate) console.log("  (twin runs read PUBLIC questions only, so run this again after the publish)");
   if (mine.length > 0) console.log("  runbook: scripts/cross-exam/README.md");
 
-  // 7. Touchpoints with their own command.
+  // 7. Concept tags (PYQ_TOUCHPOINTS.md step 8): untagged PYQs in this exam's /notes chapters are
+  // missing from notes drills, mastery checkpoints and Check my basics. MHT-CET 2026 and SSC CGL
+  // 2026 both went PUBLIC wholly untagged before this line existed.
+  const untagged = await loadUntaggedCounts(client, { examId, withPrivate });
+  const gaps = [...untagged].filter(([, c]) => c.untagged > 0).sort((a, b) => b[1].untagged - a[1].untagged);
+  const over = overBaseline(untagged, readBaseline());
+  console.log(`\nCONCEPT TAGS  ${untagged.size} notes chapter(s), ${gaps.reduce((n, [, c]) => n + c.untagged, 0)} untagged PYQ(s)`);
+  if (untagged.size === 0) console.log("  this exam has no /notes chapters");
+  else if (gaps.length === 0) console.log("  every PYQ in a notes chapter is tagged");
+  for (const [route, c] of gaps.slice(0, 15)) console.log(`  ${String(c.untagged).padStart(4)} of ${String(c.total).padStart(4)}  ${route}`);
+  if (gaps.length > 15) console.log(`  ... ${gaps.length - 15} more (npm run notes:untagged -- --all)`);
+  if (over.length) console.log(`  ${over.length} chapter(s) above the baseline: the daily check fails until they are tagged -> scripts/notes-pipeline/jee/tag-chapter.ts, then npm run notes:untagged -- --update-baseline`);
+
+  // 8. Touchpoints with their own command.
   console.log("\nRUN FOR THIS EXAM");
   for (const m of MATRICES[slug] ?? []) console.log(`  npm run ${m}`);
   console.log(`  npm run notes:intro -- ${slug}        (notes intro counts)`);
