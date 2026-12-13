@@ -45,6 +45,7 @@ clear_failed "$STORAGE"
 aws cloudformation deploy --stack-name "$STORAGE" --template-file scripts/aws/prod-storage.json --no-fail-on-empty-changeset || { events "$STORAGE"; exit 1; }
 BUCKET=$(out "$STORAGE" BucketName)
 REPO=$(out "$STORAGE" RepositoryUri)
+REQUEST_LOGS=$(out "$STORAGE" RequestLogBucket)
 echo "bucket $BUCKET"
 
 echo "== origin secret (made once, kept in Parameter Store; changing it on every deploy would 403 the site while CloudFront and Lambda update at different moments)"
@@ -110,7 +111,7 @@ if ! CRON_SECRET=$(aws ssm get-parameter --name /pyqvault-prod/cron-secret --wit
 fi
 echo "::add-mask::$CRON_SECRET"
 CS="$CRON_SECRET" node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));s.CRON_SECRET=process.env.CS;fs.writeFileSync(process.argv[1],JSON.stringify(s),{mode:0o600})' "$SETTINGS"
-export BUCKET CODE REVAL INIT PDF_CODE ORIGIN_SECRET CRON_SECRET
+export BUCKET CODE REVAL INIT PDF_CODE ORIGIN_SECRET CRON_SECRET REQUEST_LOGS
 # After CRON_SECRET joins the settings: the template takes its parameter names from that file.
 node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json" "$ARCH"
 # Domains, certificate, cron: an empty input KEEPS the live stack's value (prod-params.mjs liveSettings).
@@ -129,6 +130,7 @@ node -e '
     InitCodeKey: process.env.INIT, OriginSecret: process.env.ORIGIN_SECRET, CronSecret: process.env.CRON_SECRET,
     CronEnabled: process.env.CRON_ENABLED || "false", AlertEmail: process.env.ALERT_EMAIL || "",
     Domains: process.env.DOMAINS || "", CertificateArn: process.env.CERT_ARN || "",
+    RequestLogBucket: process.env.REQUEST_LOGS || "",
     ...(process.env.PDF_CODE ? { PdfCodeKey: process.env.PDF_CODE } : {}),
   }), { mode: 0o600 });' "$RUNNER_TEMP/fixed.json"
 node scripts/aws/prod-params.mjs "$SETTINGS" "$RUNNER_TEMP/fixed.json" "$RUNNER_TEMP/params.args"

@@ -325,12 +325,14 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       AlertEmail: { Type: "String", Default: "", Description: "Alarm emails go here (AWS sends a confirm link first)" },
       Domains: { Type: "String", Default: "", Description: "Comma-separated, e.g. www.pyqvault.com,pyqvault.com" },
       CertificateArn: { Type: "String", Default: "", Description: "ACM certificate in us-east-1 covering Domains" },
+      RequestLogBucket: { Type: "String", Default: "", Description: "Bucket for CloudFront's request log (prod-storage.json); empty = no log" },
       ...settingParams,
     },
     Conditions: {
       HasDomains: { "Fn::Not": [{ "Fn::Equals": [{ Ref: "CertificateArn" }, ""] }] },
       CronOn: { "Fn::Equals": [{ Ref: "CronEnabled" }, "true"] },
       HasAlertEmail: { "Fn::Not": [{ "Fn::Equals": [{ Ref: "AlertEmail" }, ""] }] },
+      HasRequestLogs: { "Fn::Not": [{ "Fn::Equals": [{ Ref: "RequestLogBucket" }, ""] }] },
     },
     Resources: {
       ServerLogs: logGroup(SERVER_NAME),
@@ -525,6 +527,16 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
             HttpVersion: "http2and3",
             IPV6Enabled: true,
             PriceClass: "PriceClass_All",
+            // One line per request (path, user agent, cache hit or miss), owner 2026-12-13: server calls
+            // rose 355k -> 577k a day while page views stayed flat, and only this log can split them.
+            // The classic log: free to write, only S3 storage is paid. Never cookies (sign-in tokens).
+            Logging: {
+              "Fn::If": [
+                "HasRequestLogs",
+                { Bucket: { "Fn::Sub": "${RequestLogBucket}.s3.amazonaws.com" }, Prefix: "cloudfront/", IncludeCookies: false },
+                { Ref: "AWS::NoValue" },
+              ],
+            },
             Aliases: { "Fn::If": ["HasDomains", { "Fn::Split": [",", { Ref: "Domains" }] }, { Ref: "AWS::NoValue" }] },
             ViewerCertificate: {
               "Fn::If": [

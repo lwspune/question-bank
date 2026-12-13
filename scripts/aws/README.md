@@ -64,6 +64,13 @@ host but ours; www and Vercel are untouched.
   calls it once; `cron-status.sh` in the check job reads it); alarm emails (`ALERT_EMAIL`). **Not an
   EventBridge connection:** on 2026-12-04 one 401 switched that off for good, and after it was turned
   back on it still got 401 where the same token by hand got 200.
+- **Request log (owner 2026-12-13):** CloudFront writes one line per request (time, path, status,
+  user agent, cache hit or miss; never cookies) to its own bucket, `RequestLogBucket` of
+  `pyqvault-prod-storage`, under `cloudfront/`, deleted after 14 days (it carries visitors' IPs, so
+  it never goes into the database). Its own bucket because the classic log needs ACLs, which the
+  main bucket has off. Made because server calls went 355k -> 577k a day on 2026-12-12 with page views
+  flat. The check job's "Server calls per hour" step (`hourly-calls.mjs`) prints 7 days of hourly
+  CloudFront requests beside server calls, from CloudWatch's free metrics.
 - **Origin guard:** CloudFront sends `x-origin-verify` (a secret made once, Parameter Store
   `/pyqvault-prod/origin-secret`); the server answers 403 to anything without it
   (`originGuard.ts`, `guardedStreamingWrapper.ts`), so nobody can call the public function URL
