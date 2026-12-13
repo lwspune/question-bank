@@ -3,8 +3,12 @@
  * course has lessons (owner, 2026-12-13); Probability Distribution and Measures of Dispersion wait.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { BINOMIAL_DISTRIBUTION } from "./binomial-distribution";
 import { COMPLEX_NUMBERS } from "./complex-numbers";
 import { DETERMINANTS_MATRICES } from "./determinants-matrices";
+import { DIFFERENTIATION } from "./differentiation";
+import { LINE_AND_PLANE } from "./line-and-plane";
+import { LINEAR_PROGRAMMING } from "./linear-programming";
 import { LIMITS } from "./limits";
 import { MATHEMATICAL_LOGIC } from "./mathematical-logic";
 import { PERMUTATIONS_COMBINATIONS } from "./permutations-combinations";
@@ -15,6 +19,7 @@ import { PAIR_OF_STRAIGHT_LINES } from "./pair-of-straight-lines";
 import { STRAIGHT_LINE } from "./straight-line";
 import { TRIGONOMETRIC_FUNCTIONS } from "./trigonometric-functions";
 import { TRIGONOMETRY_II } from "./trigonometry-ii";
+import { VECTORS } from "./vectors";
 
 export const MHT_CET_MATHS_MAPS: readonly ChapterMap[] = [
   TRIGONOMETRIC_FUNCTIONS,
@@ -29,6 +34,11 @@ export const MHT_CET_MATHS_MAPS: readonly ChapterMap[] = [
   LIMITS,
   MATHEMATICAL_LOGIC,
   DETERMINANTS_MATRICES,
+  VECTORS,
+  LINE_AND_PLANE,
+  LINEAR_PROGRAMMING,
+  BINOMIAL_DISTRIBUTION,
+  DIFFERENTIATION,
 ];
 
 export const MHT_CET_MATHS = configFromMaps(MHT_CET_MATHS_MAPS, { exam: "MHT-CET", subject: "Maths" }, ["mht-cet-maths"]);

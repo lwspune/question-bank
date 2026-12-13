@@ -16,9 +16,9 @@ const COSINE_RULE = tf("C08", "The cosine rule");
 const PROJECTION = tf("C09", "The projection rule");
 const HALF_ANGLE_AREA = tf("C10", "Half-angle formulae and area");
 const IDENTITIES = tf("C11", "Proving triangle identities");
-const PRINCIPAL_VALUES = tf("C12", "Principal values of inverse functions");
-const INVERSE_OF = tf("C13", "sin⁻¹(sin x) and its relatives");
-const INVERSE_PROPERTIES = tf("C14", "Properties of inverse functions");
+export const PRINCIPAL_VALUES = tf("C12", "Principal values of inverse functions");
+export const INVERSE_OF = tf("C13", "sin⁻¹(sin x) and its relatives");
+export const INVERSE_PROPERTIES = tf("C14", "Properties of inverse functions");
 const INVERSE_EQUATIONS = tf("C15", "Equations in inverse functions");
 const IN_CIRCUM = tf("C16", "Inradius and circumradius");
 
