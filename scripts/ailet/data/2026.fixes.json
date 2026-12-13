@@ -1,0 +1,41 @@
+{
+ "fixes": [
+  {
+   "target": "P06",
+   "set": "Read the given book descriptions and answer the following questions by choosing the most appropriate response.\n\n**The Rule of Law** by Tom Bingham\n\nIn The Rule of Law, former Lord Chief Justice Tom Bingham explores how the principle of legality underpins modern democratic life. He defines the rule of law as more than just adherence to formal rules, it is the assurance that power is exercised within clear, fair, and publicly known boundaries. Bingham distills the concept into eight principles, including equality before the law, access to justice, and respect for fundamental human rights. Drawing on cases and historical examples, he warns that national security and administrative efficiency must never override the rights of individuals. The book bridges legal philosophy and practice, arguing that law must be both predictable and humane. For Bingham, the rule of law represents a moral ideal, one that sustains public trust in justice and curbs arbitrary governance.\n\n**Justice: What’s the Right Thing to Do?** by Michael J. Sandel\n\nMichael Sandel’s Justice: What’s the Right Thing to Do? examines moral reasoning in law and politics. Through examples like price gouging, affirmative action, and taxation, Sandel invites readers to explore competing notions of fairness. He engages with philosophical traditions, utilitarianism, libertarianism, and Rawlsian egalitarianism, to show that questions of justice cannot be separated from questions of virtue and the common good. Sandel rejects the idea of a morally ‘neutral’ legal system, arguing that public deliberation about values is essential to democracy. His conversational style makes complex ideas accessible, while his conclusions challenge readers to evaluate how legal principles reflect collective moral choices. Ultimately, Sandel argues that a just society is one that cultivates civic responsibility, not merely individual rights.\n\n**Letters to a Law Student** by Nicholas J. McBride\n\nNicholas McBride’s Letters to a Law Student is a practical and reflective guide for aspiring lawyers. Written as a series of letters to a student beginning law school, it explores what legal study truly involves: mastering case analysis, understanding precedents, and developing critical reasoning. McBride distinguishes between knowing the law and thinking like a lawyer, the latter requiring analytical discipline and ethical awareness. He emphasizes that good lawyers combine intellectual rigor with moral judgment and clarity of expression. Beyond academic success, McBride’s letters urge students to reflect on law’s purpose, to balance order, justice, and compassion in human affairs. The book thus offers both pragmatic advice and a deeper meditation on the vocation of law in shaping a fair society.",
+   "why": "three book descriptions printed side by side; rebuilt column by column from the text layer"
+  },
+  {
+   "target": "Q5",
+   "find": "and\nReason",
+   "replace": "and Reason",
+   "why": "line break inside the sentence"
+  },
+  {
+   "target": "Q45",
+   "find": "and\nReason",
+   "replace": "and Reason",
+   "why": "line break inside the sentence"
+  },
+  {
+   "target": "Q57",
+   "set": "Match the following:\n\n| Tribe | State |\n|---|---|\n| A. Damor | I. Rajasthan |\n| B. Reang | II. Tripura |\n| C. Gaddi | III. Himachal Pradesh |\n| D. Sora | IV. Orissa |\n\nSelect the most appropriate option:",
+   "why": "match table flattened"
+  },
+  {
+   "target": "Q62",
+   "set": "There is a rich diversity of regional music in India. Match the following:\n\n| Music | State |\n|---|---|\n| A. Sohar | I. Manipur |\n| B. Sana Lamok | II. Uttar Pradesh |\n| C. Laman | III. Maharashtra |\n| D. Powada | IV. Himachal Pradesh |\n\nSelect the most appropriate option:",
+   "why": "match table flattened"
+  },
+  {
+   "target": "Q66",
+   "set": "In addition to National Literary Awards, many States also confer Literary Awards. Match the following Awards with the State that presents them:\n\n| State | Literary Award |\n|---|---|\n| A. Gujarat | I. Sur Samman |\n| B. Haryana | II. Ezhuthachan Puraskaram |\n| C. Kerala | III. Thiruvalluvar Award |\n| D. Tamil Nadu | IV. Sahitya Gaurav Puraskar |\n\nSelect the most appropriate option:",
+   "why": "match table flattened"
+  },
+  {
+   "target": "Q79",
+   "set": "Indian Railways has introduced a number of initiatives to improve passenger services. Match the following initiatives with their focus areas:\n\n| Initiative | Focus areas |\n|---|---|\n| A. Amanat | I. Regular drives are conducted by RPF against touts and action is taken against persons found involved |\n| B. Matrishakti | II. Acting against the menace of unauthorized hawking and vending in Railway premises and in trains |\n| C. Uplabdh | III. Cases of left behind passengers’ luggage are secured and handed over them to the right person |\n| D. Dusra | IV. Ladies RPF personnel assist pregnant women who go into labour during train journeys |\n\nSelect the most appropriate option:",
+   "why": "match table flattened"
+  }
+ ]
+}

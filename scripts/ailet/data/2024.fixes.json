@@ -1,0 +1,209 @@
+{
+ "fixes": [
+  {
+   "target": "Q8",
+   "field": "A",
+   "set": "(2), (3), (4), (1)",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q8",
+   "field": "B",
+   "set": "(2), (3), (1), (4)",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q8",
+   "field": "C",
+   "set": "(2), (4), (3), (1)",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q8",
+   "field": "D",
+   "set": "(2), (4), (1), (3)",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q108",
+   "field": "A",
+   "set": "D,A,F,E,B,C",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q108",
+   "field": "B",
+   "set": "E,F,A,B,D,C",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q108",
+   "field": "C",
+   "set": "A,D,E,F,C,B",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q108",
+   "field": "D",
+   "set": "F,E,C,A,D,B",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q116",
+   "field": "A",
+   "set": "X, U, V, X, Y",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q116",
+   "field": "B",
+   "set": "X, U, Y, W, V",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q116",
+   "field": "C",
+   "set": "Z, V, U, W, X",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q117",
+   "field": "A",
+   "set": "A, E, B, C, D",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q117",
+   "field": "B",
+   "set": "A, D, B, E, C",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q117",
+   "field": "C",
+   "set": "C, A, B, D, E",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q118",
+   "field": "A",
+   "set": "Y, V, X, Z, W",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q118",
+   "field": "B",
+   "set": "Y, Z, X, W, V",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q118",
+   "field": "C",
+   "set": "Y, W, X, Z, V",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q119",
+   "field": "A",
+   "set": "Z, W, Y, X, V",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q119",
+   "field": "B",
+   "set": "V, X, Y, W, Z",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q119",
+   "field": "C",
+   "set": "X, Z, Y, V, W",
+   "why": "option row lost by OCR"
+  },
+  {
+   "target": "Q139",
+   "field": "D",
+   "find": " -40 _",
+   "replace": "",
+   "why": "OCR junk"
+  },
+  {
+   "target": "P03",
+   "find": "111. Read",
+   "replace": "Read",
+   "why": "stray number"
+  },
+  {
+   "target": "Q13",
+   "find": "part of a Complete",
+   "replace": "part of a ___.\nComplete",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q6",
+   "find": "was ?",
+   "replace": "was ___.",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q28",
+   "find": "would be to personal",
+   "replace": "would be ___ to personal",
+   "why": "blank lost"
+  },
+  {
+   "target": "P08",
+   "find": "111. Principle 3",
+   "replace": "III. Principle 3",
+   "why": "OCR read III as 111"
+  },
+  {
+   "target": "P09",
+   "find": "Xs and Y s",
+   "replace": "Xs and Ys",
+   "why": "OCR split"
+  },
+  {
+   "target": "P09",
+   "find": "against the Y s.",
+   "replace": "against the Ys.",
+   "why": "OCR split"
+  },
+  {
+   "target": "P09",
+   "find": "refuge with the Y s)",
+   "replace": "refuge with the Ys)",
+   "why": "OCR split"
+  },
+  {
+   "target": "Q129",
+   "find": "Xs and Y s.",
+   "replace": "Xs and Ys.",
+   "why": "OCR split"
+  },
+  {
+   "target": "Q130",
+   "find": "other Y s.",
+   "replace": "other Ys.",
+   "why": "OCR split"
+  },
+  {
+   "target": "Q136",
+   "find": "rates u—",
+   "replace": "rates —",
+   "why": "OCR junk"
+  },
+  {
+   "target": "Q109",
+   "find": "revenuegeneration",
+   "replace": "revenue generation",
+   "why": "OCR joined words"
+  },
+  {
+   "target": "Q66",
+   "field": "D",
+   "set": "RedBull GmBH",
+   "why": "OCR read ll as 11"
+  }
+ ]
+}

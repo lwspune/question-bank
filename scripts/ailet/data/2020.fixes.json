@@ -1,0 +1,846 @@
+{
+ "fixes": [
+  {
+   "target": "P02",
+   "field": "text",
+   "find": "Directions (Q. 6—Q.8): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P03",
+   "field": "text",
+   "find": "Directions (Q. 9 — Q. 11): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P04",
+   "field": "text",
+   "find": "Directions (Q. 12 — Q. 13): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P05",
+   "field": "text",
+   "find": "Directions (Q. 14 — Q. 16): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P06",
+   "field": "text",
+   "find": "Direction (Q. 17 — Q. 22): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P07",
+   "field": "text",
+   "find": "Direction (Q. 23 — Q. 26): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P08",
+   "field": "text",
+   "find": "Directions (Q. 27 — Q. 29): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P09",
+   "field": "text",
+   "find": "Direction (Q. 30 — Q. 35): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P11",
+   "field": "text",
+   "find": "Direction (Q. 106 — Q. 112): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P12",
+   "field": "text",
+   "find": "Direction (Q. 124 — Q. 125): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P13",
+   "field": "text",
+   "find": "Direction (Q. 126 — Q. 127): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P14",
+   "field": "text",
+   "find": "Directions (Q. 136 Q. 140): ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "P01",
+   "field": "text",
+   "find": "SET 1 (2020)\n\nDirections (Q. 1 — Q. 5): Each set of questions in this section is based on the passage. The questions are to be answered on the basis of what is stated or implied in the passage. For some of the questions, more than one of the choices could conceivably answer the question. However, you are to choose the best answer; that is, the response that most accurately and completely answers the questions.\n\n",
+   "replace": "",
+   "why": "general directions for the paper, not part of the passage"
+  },
+  {
+   "target": "P03",
+   "field": "text",
+   "set": "Complete the following sentences with an appropriate irregular verb and one of these phases.\n\n| | (i) | | (ii) |\n|---|---|---|---|\n| I. | Make | a. | From the jeweler |\n| II. | Choose | b. | on the label |\n| III. | Carry | c. | To the players |\n| IV. | Give | d. | To represent India |\n| V. | Print | e. | At today's meeting |\n| VI. | Damage | f. | On the boulevard |\n| VII. | Take | g. | In the storm |",
+   "why": "the table OCR flattened; typed from the page"
+  },
+  {
+   "target": "P10",
+   "field": "text",
+   "find": "Directions: Given below is a statement of legal principle followed by a factual situation. Apply the principle to the facts given below and select the most appropriate answer.\n\nDirections (Q. 71 — Q. 74): ",
+   "replace": "",
+   "why": "general directions and the question-number label"
+  },
+  {
+   "target": "P10",
+   "field": "text",
+   "find": "Legal Principles:",
+   "replace": "**Legal Principles:**",
+   "why": "heading"
+  },
+  {
+   "target": "Q9",
+   "field": "text",
+   "set": "The road repairs ___ might delay traffic.",
+   "why": "blank lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q9",
+   "field": "A",
+   "set": "I - b",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q9",
+   "field": "B",
+   "set": "VII - c",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q9",
+   "field": "C",
+   "set": "VI - g",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q9",
+   "field": "D",
+   "set": "III - f",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q10",
+   "field": "text",
+   "set": "All the bijouterie ___ have now been recovered.",
+   "why": "blank lost by OCR"
+  },
+  {
+   "target": "Q10",
+   "field": "A",
+   "set": "VII - a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q10",
+   "field": "B",
+   "set": "III - f",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q10",
+   "field": "C",
+   "set": "VI - a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q10",
+   "field": "D",
+   "set": "III - a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q11",
+   "field": "text",
+   "set": "The admonition ___ about their behaviour on the pitch was ignored.",
+   "why": "blank lost by OCR"
+  },
+  {
+   "target": "Q11",
+   "field": "A",
+   "set": "I - a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q11",
+   "field": "B",
+   "set": "VII - b",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q11",
+   "field": "C",
+   "set": "VI - g",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q11",
+   "field": "D",
+   "set": "IV - c",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q12",
+   "field": "text",
+   "set": "**Back**\n\n1. Noun\n2. Adverb\n3. Adjective\n4. Verb\n\na. The back portion of the house is in dilapidated condition.\nb. In a coalition government a number of parties back the single largest party to form the government.\nc. There is a road at the back of this theater.\nd. She has come back from America.",
+   "why": "two printed columns, laid out as lists"
+  },
+  {
+   "target": "Q12",
+   "field": "A",
+   "set": "1-a, 2-b, 3-c, 4-d",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q12",
+   "field": "B",
+   "set": "1-d, 2-c, 3-b, 4-a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q12",
+   "field": "C",
+   "set": "1-c, 2-d, 3-a, 4-b",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q12",
+   "field": "D",
+   "set": "1-b, 2-a, 3-d, 4-c",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q13",
+   "field": "text",
+   "set": "**Near**\n\n1. Adjective\n2. Verb\n3. Adverb\n4. Preposition\n\na. Draw near while I speak to you.\nb. There is a mango tree near our house.\nc. Lajwanti is a near relative of mine.\nd. I am nearing the end of the given work.",
+   "why": "two printed columns, laid out as lists"
+  },
+  {
+   "target": "Q13",
+   "field": "A",
+   "set": "1-c, 2-d, 3-a, 4-b",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q13",
+   "field": "B",
+   "set": "1-d, 2-c, 3-b, 4-a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q13",
+   "field": "C",
+   "set": "4-c, 1-b, 2-d, 3-a",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q13",
+   "field": "D",
+   "set": "3-c, 2-b, 1-a, 4-d",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q14",
+   "field": "A",
+   "set": "His behaviour displeased his officers. His officers were displeased at his behaviour.",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q14",
+   "field": "text",
+   "set": "Which pair is the odd one out?",
+   "why": "the stem is the instruction above Q14"
+  },
+  {
+   "target": "Q15",
+   "field": "A",
+   "set": "I don't expect to see him back here. I don't expect that I will see him back here.",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q15",
+   "field": "text",
+   "set": "Which pair is the odd one out?",
+   "why": "the stem is the instruction above Q14"
+  },
+  {
+   "target": "Q16",
+   "field": "A",
+   "set": "The teacher was strict but always loving. Though the teacher was strict, she was always loving.",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q16",
+   "field": "text",
+   "set": "Which pair is the odd one out?",
+   "why": "the stem is the instruction above Q14"
+  },
+  {
+   "target": "Q17",
+   "field": "A",
+   "set": "\"Mr. Sharma has conveyed his heart-felt thanks to the Principal of the school and its management for their support to the cause of children with special needs.\"",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q19",
+   "field": "A",
+   "set": "All of the reptiles lay eggs.",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q20",
+   "field": "A",
+   "set": "He has a shave every morning, but you wouldn't think he had.",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q22",
+   "field": "A",
+   "set": "I had to go into work even though I was feeling terrible.",
+   "why": "option (a) had been read as the stem"
+  },
+  {
+   "target": "Q17",
+   "field": "text",
+   "set": "Choose the sentence which is correct grammatically.",
+   "why": "the stem is the instruction above Q17"
+  },
+  {
+   "target": "Q18",
+   "field": "text",
+   "set": "Choose the sentence which is correct grammatically.",
+   "why": "the stem is the instruction above Q17"
+  },
+  {
+   "target": "Q19",
+   "field": "text",
+   "set": "Choose the sentence which is correct grammatically.",
+   "why": "the stem is the instruction above Q17"
+  },
+  {
+   "target": "Q20",
+   "field": "text",
+   "set": "Choose the sentence which is correct grammatically.",
+   "why": "the stem is the instruction above Q17"
+  },
+  {
+   "target": "Q21",
+   "field": "text",
+   "set": "Choose the sentence which is correct grammatically.",
+   "why": "the stem is the instruction above Q17"
+  },
+  {
+   "target": "Q22",
+   "field": "text",
+   "set": "Choose the sentence which is correct grammatically.",
+   "why": "the stem is the instruction above Q17"
+  },
+  {
+   "target": "Q22",
+   "field": "B",
+   "set": "Competition entries must be received until 12.00 on 10 August.",
+   "why": "options (b) and (c) run together"
+  },
+  {
+   "target": "Q22",
+   "field": "C",
+   "set": "Why on earth were you waving that knife around? What were you thinking about?",
+   "why": "options (b) and (c) run together"
+  },
+  {
+   "target": "Q19",
+   "field": "C",
+   "find": "not. '",
+   "replace": "not.'",
+   "why": "stray space"
+  },
+  {
+   "target": "Q64",
+   "field": "D",
+   "find": "lt is",
+   "replace": "It is",
+   "why": "OCR"
+  },
+  {
+   "target": "Q70",
+   "field": "text",
+   "find": " It is a tax legally imposed on women in some countries.",
+   "replace": "",
+   "why": "option (a) had been read into the stem"
+  },
+  {
+   "target": "Q70",
+   "field": "A",
+   "set": "It is a tax legally imposed on women in some countries.",
+   "why": "option (a)"
+  },
+  {
+   "target": "Q74",
+   "field": "D",
+   "set": "Both (A) & (C)",
+   "why": "option lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q81",
+   "field": "B",
+   "set": "The statement may be defamatory but the editors of the magazine are not liable unless Kaushal is able to establish actual malice in making the statement.",
+   "why": "options (b) and (c) run together"
+  },
+  {
+   "target": "Q81",
+   "field": "C",
+   "set": "No, as the statement does not tend to lower Kaushal in the estimation of right-thinking members of society and print media is known for such type ofjournalism.",
+   "why": "options (b) and (c) run together"
+  },
+  {
+   "target": "Q84",
+   "field": "A",
+   "set": "The contract was made when Kumar signed the register at the reception and so the acceptance of the offer mean acceptance of all the terms of the offer.",
+   "why": "options (a) and (b) run together"
+  },
+  {
+   "target": "Q84",
+   "field": "B",
+   "set": "There is a valid contract between Kumar and Hotel and the Hotel has taken reasonable steps to bring exclusion clause to Kumar's attention in the room.",
+   "why": "options (a) and (b) run together"
+  },
+  {
+   "target": "Q92",
+   "field": "text",
+   "set": "Which of the following statements is/are correct regarding Delimitation Commission?\nI. It determines the number and boundaries of constituencies to make population of all constituencies nearly equal.\nII. The orders of Delimitation Commission have the force of law and can be challenged in a court of law.\nIII. Constitution of India has put a freeze on fresh delimitation until 2025.\nIV. The constitution has also capped the number of Lok Shaba & Rajya Sabha seats to a maximum of 550 & 250 respectively",
+   "why": "statements one per line; \"1.\" is I."
+  },
+  {
+   "target": "Q92",
+   "field": "D",
+   "set": "I, IV",
+   "why": "option lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q94",
+   "field": "text",
+   "set": "Epidemic Diseases Act, 1897 provides for which of the following powers to prevent the spread of an epidemic disease?\nI. Inspection of person\nII. detention of persons\nIII. penalties for disobeying provisions of the Act under Section 188, 269 & 271 Indian Penal Code\nIV. legal protection of implementing officers",
+   "why": "statements one per line"
+  },
+  {
+   "target": "Q94",
+   "field": "A",
+   "set": "I, II, III, IV",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q94",
+   "field": "B",
+   "set": "I, II, III",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q94",
+   "field": "C",
+   "set": "I, II, IV",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q94",
+   "field": "D",
+   "set": "I, III, IV",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q95",
+   "field": "C",
+   "set": "I, IV",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q96",
+   "field": "text",
+   "set": "Which of the following statements regarding Anti-defection Law is/are incorrect?\nI. Grounds of disqualification on ground of defection are provided in the 10th Schedule to the Constitution.\nII. If 1/3rd of the members of the political party defect from it than it is not defection.\nIII. Decision of the Speaker regarding disqualification of a member under Anti- Defection Law cannot be challenged in a court of law.\nIV. A legislator is deemed to have defected if he disobeys the directives of the party leadership on a vote.",
+   "why": "statements one per line; the \"I.\" had been read into statement I"
+  },
+  {
+   "target": "Q96",
+   "field": "B",
+   "set": "I, II, IV",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q97",
+   "field": "text",
+   "set": "Which of the following statements is/are correct regarding the Essential Commodities (Amendment) Ordinance, 2020?\nI. The Ordinance seeks to increase competition in the agriculture sector and enhance farmers' income.\nII. The Ordinance requires that imposition of any stock limit on certain specified items must be based on price rise.\nIII. The provisions of the Ordinance regarding the regulation of food items and the imposition of stock limits will apply to any government order relating to the Public Distribution System or the Targeted Public Distribution System.\nIV. Recently, sanitizers, masks and oxygen cylinders are included under the Act till June 30, 2020.",
+   "why": "statements III and IV had been read as options; rebuilt from the extracted text"
+  },
+  {
+   "target": "Q97",
+   "field": "A",
+   "set": "I, II, III",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q97",
+   "field": "B",
+   "set": "I, II",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q97",
+   "field": "C",
+   "set": "III, IV",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q97",
+   "field": "D",
+   "set": "only I",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q101",
+   "field": "text",
+   "set": "Which of the following statements is/are correct regarding the Citizenship (Amendment) Act 2019?\nI. The Act does not apply to tribal areas of Tripura, Mizoram, Assam and Meghalaya but apply to all other states and UTS in India.\nII. The Act provides that that no order of cancellation of registration shall be passed unless the Overseas Citizen of India Cardholder has been given a reasonable opportunity of being heard.\nIII. The Act increases the period of naturalisation for such group of persons from six years to eight years.\nIV. The Act applies to those who were \"forced or compelled to seek shelter in India due to persecution on the ground of religion\". It aims to protect such people from proceedings of illegal migration.",
+   "why": "statements one per line"
+  },
+  {
+   "target": "Q101",
+   "field": "A",
+   "set": "I, IV",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q102",
+   "field": "text",
+   "set": "Which of the following statements is/are correct regarding preventive detention?\nI. National Security Act as well as Article 22, Constitution of India provide for preventive detention in certain cases\nII. Maximum duration in case of preventive detention can be till 12 months\nIII. In case of preventive detention, accused has the right to be informed about the grounds of arrest at the time of arrest.\nIV. In case of preventive detention, accused has no right to be represented by a lawyer.",
+   "why": "statements one per line; options had been read into the stem"
+  },
+  {
+   "target": "Q102",
+   "field": "A",
+   "set": "I, II",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q102",
+   "field": "B",
+   "set": "III, IV",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q125",
+   "field": "text",
+   "set": "ABCD : OPQR : : WXYZ : ?",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q126",
+   "field": "text",
+   "set": "Find the one that does not belong to the group.",
+   "why": "the stem is the instruction above Q126"
+  },
+  {
+   "target": "Q127",
+   "field": "text",
+   "set": "Find the one that does not belong to the group.",
+   "why": "the stem is the instruction above Q126"
+  },
+  {
+   "target": "Q131",
+   "field": "A",
+   "set": "\\(10\\frac{10}{143}\\) minutes (gain)",
+   "why": "mixed fractions lost by OCR"
+  },
+  {
+   "target": "Q131",
+   "field": "B",
+   "set": "\\(10\\frac{10}{143}\\) minutes (loss)",
+   "why": "mixed fractions lost by OCR"
+  },
+  {
+   "target": "Q131",
+   "field": "C",
+   "set": "\\(9\\frac{10}{143}\\) minutes (gain)",
+   "why": "mixed fractions lost by OCR"
+  },
+  {
+   "target": "Q131",
+   "field": "D",
+   "set": "\\(9\\frac{10}{143}\\) minutes (loss)",
+   "why": "mixed fractions lost by OCR"
+  },
+  {
+   "target": "Q135",
+   "field": "B",
+   "set": "10 km",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "A",
+   "set": "64%",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q149",
+   "field": "text",
+   "find": "paid 105",
+   "replace": "paid ₹ 105",
+   "why": "rupee sign"
+  },
+  {
+   "target": "Q149",
+   "field": "text",
+   "find": "paid 18 less",
+   "replace": "paid ₹ 18 less",
+   "why": "rupee sign"
+  },
+  {
+   "target": "Q149",
+   "field": "text",
+   "find": "total of 2988",
+   "replace": "total of ₹ 2988",
+   "why": "rupee sign"
+  },
+  {
+   "target": "Q150",
+   "field": "text",
+   "find": "12 oranges for 18 and 18 oranges for 12.",
+   "replace": "12 oranges for ₹ 18 and 18 oranges for ₹ 12.",
+   "why": "rupee signs"
+  },
+  {
+   "target": "Q150",
+   "field": "text",
+   "find": "price of æ 144",
+   "replace": "price of ₹ 144",
+   "why": "rupee sign misread"
+  },
+  {
+   "target": "Q150",
+   "field": "A",
+   "set": "\\(26\\frac{3}{4}\\)%",
+   "why": "options lost or garbled by OCR"
+  },
+  {
+   "target": "Q150",
+   "field": "B",
+   "set": "\\(34\\frac{1}{4}\\)%",
+   "why": "options lost or garbled by OCR"
+  },
+  {
+   "target": "Q150",
+   "field": "C",
+   "set": "20%",
+   "why": "options lost or garbled by OCR"
+  },
+  {
+   "target": "Q150",
+   "field": "D",
+   "set": "28%",
+   "why": "options lost or garbled by OCR"
+  },
+  {
+   "target": "Q6",
+   "field": "text",
+   "find": " abnegation",
+   "replace": " **abnegation**",
+   "why": "the word is printed in bold"
+  },
+  {
+   "target": "Q7",
+   "field": "text",
+   "find": " blandishments",
+   "replace": " **blandishments**",
+   "why": "the word is printed in bold"
+  },
+  {
+   "target": "Q8",
+   "field": "text",
+   "find": " obdurate",
+   "replace": " **obdurate**",
+   "why": "the word is printed in bold"
+  },
+  {
+   "target": "Q8",
+   "field": "text",
+   "find": "virus for example",
+   "replace": "virus — for example",
+   "why": "dash lost by OCR"
+  },
+  {
+   "target": "Q8",
+   "field": "text",
+   "find": "Washington Britain",
+   "replace": "Washington — Britain",
+   "why": "dash lost by OCR"
+  },
+  {
+   "target": "Q7",
+   "field": "text",
+   "find": "A Fighting Chance",
+   "replace": "*A Fighting Chance*",
+   "why": "title printed in italics"
+  },
+  {
+   "target": "Q31",
+   "field": "text",
+   "find": "The Namesake",
+   "replace": "*The Namesake*",
+   "why": "title printed in italics"
+  },
+  {
+   "target": "Q27",
+   "field": "text",
+   "set": "If I \\(\\underline{\\text{tell}}\\) you the secret, you must promise not to tell anyone else.",
+   "why": "the word is underlined in bold on the page"
+  },
+  {
+   "target": "Q28",
+   "field": "text",
+   "set": "They're going to \\(\\underline{\\text{suffer}}\\) a lot of criticism for increasing bus fares by so much.",
+   "why": "the word is underlined in bold on the page"
+  },
+  {
+   "target": "Q29",
+   "field": "text",
+   "set": "It's best to \\(\\underline{\\text{attribute}}\\) his bad mood to tiredness and just forget it.",
+   "why": "the word is underlined in bold on the page"
+  },
+  {
+   "target": "Q30",
+   "field": "text",
+   "find": "proximity and atmosphere",
+   "replace": "proximity and ___ atmosphere",
+   "why": "printed blank lost by OCR"
+  },
+  {
+   "target": "Q31",
+   "field": "text",
+   "find": "epitomized the experienced",
+   "replace": "epitomized the ___ experienced",
+   "why": "printed blank lost by OCR"
+  },
+  {
+   "target": "Q32",
+   "field": "text",
+   "find": "just edifice",
+   "replace": "just ___ edifice",
+   "why": "printed blank lost by OCR"
+  },
+  {
+   "target": "Q33",
+   "field": "text",
+   "find": "livestock so that",
+   "replace": "livestock so ___ that",
+   "why": "printed blank lost by OCR"
+  },
+  {
+   "target": "Q34",
+   "field": "text",
+   "find": "their new housemate",
+   "replace": "their new ___ housemate",
+   "why": "printed blank lost by OCR"
+  },
+  {
+   "target": "Q35",
+   "field": "text",
+   "find": "was communicator",
+   "replace": "was ___ communicator",
+   "why": "printed blank lost by OCR"
+  },
+  {
+   "target": "Q46",
+   "field": "text",
+   "find": " V. to stop",
+   "replace": "\nV. to stop",
+   "why": "list item; the paper prints V. for the fourth item"
+  },
+  {
+   "target": "Q73",
+   "field": "D",
+   "find": "mentally III",
+   "replace": "mentally ill",
+   "why": "OCR"
+  },
+  {
+   "target": "Q77",
+   "field": "text",
+   "set": "Legal Principles:\n1. A deceit occurs when a misrepresentation is made with the express intention of defrauding a party, subsequently causing loss to that party.\n2. \"Misrepresentation\" means and includes— the positive assertion, in a manner not warranted by the information of the person making it, of that which is not true, though he believes it to be true; any breach of duty which, without an intent to deceive, gains an advantage of the person committing it, or any one claiming under him, by misleading another to his prejudice, or to the prejudice of any one claiming under him; causing, however innocently, a party to an agreement, to make a mistake as to the substance of the thing which is the subject of the agreement.\nFact: XY Company in its prospectus stated that the company was permitted to make engines that were powered by electricity, rather than by fuel. In reality, the company did not possess such a right as this had to be approved by the Government Board. Gaining the approval for such a claim from the Board was considered a formality in such circumstances and the claim was put forward in the prospectus with this information in mind. However, the claim of the company for this right was later refused by the Board. The individuals who had purchased a stake in the business, upon reliance on the statement, brought a claim for deceit against the defendant's business. Decide.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q78",
+   "field": "text",
+   "set": "Legal Principles:\n1. Private nuisance is a continuous, unlawful and indirect interference with the use or enjoyment of land, or of some right over or in connection with it.\n2. Generally, nuisances cannot be justified on the ground of necessity, pecuniary interest, convenience, or economic advantage to a defendant.\n3. A person is liable if he can reasonably foresee that his acts would be likely to injure his neighbour.\n4. In cases of nuisance, the court may grant an injunction restricting the nuisance from occurring in the future when the loss could not adequately compensated.\nFacts: Tina purchased a house in an estate which was adjacent to a functioning, in use, cricket field. The members of Super Eleven Cricket Club used to play Cricket in that field for over 70 years. After Tina moved into the property, cricket balls began to fly over the field's protective barrier and into the Tina's property. Tina complained, which caused Super Eleven Cricket Club to erect a chain link fence. This improved matters as less balls were now flying onto the Tina's property but it did not fully solve the issue as some still got through. The club offered Tina to pay for any damage done or injuries received as a result of the balls landing onto her land, including fixing any broken windows and similar. Tina, however, refused all of the club's offers and filed a case against the members of the Club alleging nuisance and negligence and requested court to grant an injunction to prevent the club from playing cricket on their ground. Tina argued that even though the club offered to make good any damage and that there had been no injuries, she was not able to use her garden when matches were being played for fear of being struck by a cricket ball. Decide.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q79",
+   "field": "text",
+   "set": "Legal Principles:\n1. According to rule of strict liability, any person who for his own purposes brings on his lands and collects and keeps there anything likely to do mischief if it escapes, must keep it in at his peril, and, if he does not do so, is prima facie answerable for all the damage, irrespective of fault, which is the natural consequence of its escape in respect of the non-natural use of land.\n2. A person is liable if he can reasonably foresee that his acts would be likely to injure his neighbour.\nFacts: PN was the owner of a gas pipe which passed under the surface of an old railway between Ramnagar and Kotpur. XY was the local council which was responsible for a water pipe which supplied water to a block of flats in the nearby Shining Apartment Complex. A leak developed which was undetected for some time. The water collected at an embankment which housed PN's high pressure gas main. The water caused the embankment to collapse and left the gas main exposed and unsupported. This was a serious and immediate risk and PN took action to avoid the potential danger. They then sought to recover the cost of the remedial works. PN argued that the XY Council was liable for negligence under strict liability.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q80",
+   "field": "text",
+   "set": "Legal Principles:\n1. When the negligent act of two or more person results in the same damage, it is called composite negligence. The liability in such a case is joint and several of the tort-feasers.\n2. A person is liable if he can reasonably foresee that his acts would be likely to injure someone.\n3. The foreseeability of the type of damage is a pre-requisite of liability.\n4. The claimant must prove that harm would not have occurred 'but for' the negligence of the defendant.\nFacts: Zara filed a civil suit against five drug manufacturing companies. Zara's mother took synthetic estrogen while pregnant with her. As a result of receiving the drug in-utero, Zara developed cancer as an adult. The drug was manufactured by the Defendants, five major drug companies and by about 195 other companies not named in the suit. The Defendants together produced 90% of the drug. Zara is unable to identify which company produced the actual drug her mother took. Decide whether the Defendants only can be held liable for Zara's cancer.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q81",
+   "field": "text",
+   "set": "Legal Principles:\n1. Any intentional false communication, either written or spoken, that harms a person's reputation; decreases the respect, regard, or confidence in which a person is held; or induces disparaging, hostile, or disagreeable opinions or feelings against a person.\n2. The statement must tend to lower the claimant in the estimation of rightthinking members of society.\n3. A mere vulgar abuse is not defamation.\n4. Defamation encompasses both written statements, known as libel, and spoken statements, called slander.\n5. A public official or public figure can recover damages for defamation on a matter of public concern only if he proves that the speaker acted with actual malice.\nFacts: In 2018, a police officer, Suresh Singh, shot and killed Dayal. After the officer was convicted of culpable homicide not amounting to murder, Dayal's family retained a lawyer, Kaushal, to represent them in civil litigation against the officer. In a magazine called Indian Opinion, the Anti-Communist Society accused Kaushal of being a \"Naxalite\" and a \"Communist-fronter\" because he chose to represent clients who were suing a law enforcement officer. Because the statements contained serious inaccuracies, Kaushal filed a libel action against the editors of the magazine. Decide whether he will succeed.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q84",
+   "field": "text",
+   "set": "Legal Principles:\n1. Offer is a proposal made by one person to another to do an act or abstain from doing it. The person who makes the offer is known as the promisor or offeror and the person to whom an offer is made is known as the promisee or the offeree.\n2. A contract comes into being by the acceptance of an offer. When the person to whom the offer is made signifies his consent thereto, the proposal is said to be accepted and the parties are at consensus ad idem regarding the terms of the agreement.\nFacts: Mr. Kumar visited the Holiday Bliss Hotel. He had not made an in advance booking and upon arrival requested a room for the night. He signed the register and there was no mention at that stage of any other terms or conditions that might impact upon his stay at the hotel. During the course of his stay Mr. Kumar discovered that someone had broken into his room and stolen certain property including a coat. Kumar filed a case of negligence on the Hotel administration. Nevertheless, the Hotel sought to rely upon an exclusion clause that was placed in the bedroom the claimant stayed in. This stated that the hotel would not accept liability for lost or stolen items belonging to customers. Decide whether the exclusion clause that was displayed in the bedroom constituted a valid term of the contract.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q85",
+   "field": "text",
+   "set": "Legal Principles:\n1. When one person signify to another person his willingness to do or not do something (abstain) with a view to obtain the assent of such person to such an act or abstinence, he is said to make a proposal or an offer.\n2. The communication of the offer is complete when it comes to the knowledge of the person to whom it is made.\n3. Communication of acceptance is complete when it is put in the course of transmission to him as to be out of the power of the acceptor to withdraw the same and when it comes to the knowledge of the proposer.\n4. In case of the proposer, the communication of the acceptance is complete when he puts such acceptance in the course of transmission.\n5. The communication in case of the acceptor is complete when the proposer acquires knowledge of such acceptance.\n6. An offer may be revoked at any time before the communication of its acceptance is complete as against the proposer, but not afterwards.\nFacts: G offered to sell the L fleeces of wool for a certain price. G requested that the response be made by post. This letter was misdirected by G so that it was not received for 3 days after it was sent. L decided to accept the offer and responded on the same day. This was posted on the 5th July but not received until the 9th July. However, G decided on the 8th July that as he had not received a response so decided to sell the wool to someone else. But L argued that a contract had been created as he had accepted their offer. Decide.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q86",
+   "field": "text",
+   "set": "Legal Principles:\n1. In order to convert a proposal into a promise the acceptance must be absolute and unqualified.\n2. Acceptance must be expressed in some usual and reasonable manner, unless the proposal prescribes the manner in which it is to be accepted. If the proposal prescribes a manner in which it is to be accepted, and the acceptance is not made in such manner, the proposer may, within a reasonable time after the acceptance is communicated to him, insist that his proposal shall be accepted in the prescribed manner, and not otherwise; but, if he fails to do so, he accepts the acceptance.\nFacts: TUV's employee performing installation on Motorola's premises was injured due to the negligence of Motorola employees. TUV had executed a purchase order that contained an indemnity form. First purchase order contained indemnity provision which narrowly applied to damages caused by the negligence of TUV's employees. It attached a broader indemnity form page which would make TUV also responsible for the negligence of Motorola employees in connection with the work. This page was marked VOID. Amendment 2 to Purchase order contained same provision and attached same additional indemnity form which this time was not marked VOID. But also contained the additional language that \"acceptance should be executed on acknowledgement copy which should be returned to the buyer.\" Employee was injured several months before the acknowledgement copy of the second purchase order was executed, but was in the course of performing work related to the second purchase order. Decide whether TUV liable under the broader indemnity provision.",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q87",
+   "field": "text",
+   "set": "Legal Principles:\n1. A contract can become void when: It is unfairly one-sided; it goes against public policy; its subject matter is illegal; it is impossible to perform; it unfairly restricts one side's actions (such as the right to work); one of the parties is not legally competent to enter into a binding contract.\n2. A contract is void as against public policy if: (1) it is a contract by the defendant to pay the plaintiff for inducing a public official to act in a certain manner; (2) it is a contract to do an illegal act; or (3) it is a contract that contemplates collusive bidding on a public contract.\nFacts: BR Industries, a company manufacturing drills, machine parts and components thereof and a purchaser of subcontract work from other suppliers, won the bid from the HLK Company to supply certain parts to it at a specified price. BR industries then contracted with SU Co. to supply the parts under the contract for a much lower price. BR Industries then intended to keep the difference between the amount it billed the HLK Company and the amount SU Co. charged for the parts. BR Industries initiated an action for breach of contract when SU Co. failed to complete the order. In its defense, SU Co. asserts that the contract is void as against public policy because Defendant turned a profit of 84.09% on anvils, 39.13% on holder primers and 68.33% on plunger supports. Did plaintiff receive too much compensation deeming it unconscionable and against public policy?",
+   "why": "numbered principles one per line"
+  },
+  {
+   "target": "Q88",
+   "field": "text",
+   "set": "Legal Principles:\n1. Offer is a proposal made by one person to another to do an act or abstain from doing it. The person who makes the offer is known as the promisor or offeror and the person to whom an offer is made is known as the promisee or the offeree.\n2. A contract comes into being by the acceptance of an offer. When the person to whom the offer is made signifies his consent thereto, the proposal is said to be accepted and the parties are at consensus ad idem regarding the terms of the agreement.\nFacts: In Dec. 2019, a convicted murderer who was sentenced to death escaped from the custody of Ramesh, a prison official. Ramesh later offered a reward of INR 50,000 to anyone who captured the fugitive and returned him to the authorities. In Jan. 2020, without knowledge or notice of the reward, Sunil captured the fugitive and took him to Ramesh's jail house. Ramesh refused Sunil's demands for the reward money. Sunil filed a case against Ramesh to recover the reward. Ramesh alleges that there is no contract between Ramesh and Sunil.",
+   "why": "numbered principles one per line"
+  }
+ ]
+}

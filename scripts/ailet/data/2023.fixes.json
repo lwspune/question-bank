@@ -1,0 +1,588 @@
+{
+ "fixes": [
+  {
+   "target": "Q22",
+   "field": "A",
+   "set": "R, J, Q, A, B, C, P",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q22",
+   "field": "B",
+   "set": "R, J, Q, C, B, A, P",
+   "why": "options lost by OCR"
+  },
+  {
+   "target": "Q22",
+   "field": "C",
+   "set": "P, A, B, C, Q, R, J",
+   "why": "options lost by OCR"
+  },
+  {
+   "target": "Q22",
+   "field": "D",
+   "set": "Q, A, B, C, P, R, J",
+   "why": "options lost by OCR"
+  },
+  {
+   "target": "Q31",
+   "field": "D",
+   "set": "3454xxx`",
+   "why": "OCR read the printed backtick as a bullet"
+  },
+  {
+   "target": "Q44",
+   "field": "B",
+   "set": "\\(2 \\times 10 = 20\\)",
+   "why": "times sign read as x"
+  },
+  {
+   "target": "Q44",
+   "field": "C",
+   "set": "\\(2 \\times 9 = 18\\)",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q44",
+   "field": "D",
+   "set": "\\(2^9 = 512\\)",
+   "why": "superscript lost"
+  },
+  {
+   "target": "Q59",
+   "field": "A",
+   "set": "W",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q59",
+   "field": "B",
+   "set": "F",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q59",
+   "field": "C",
+   "set": "B",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q59",
+   "field": "D",
+   "set": "Q",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q60",
+   "field": "A",
+   "set": "Z",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q60",
+   "field": "B",
+   "set": "D",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q60",
+   "field": "C",
+   "set": "F",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q60",
+   "field": "D",
+   "set": "R",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q61",
+   "field": "C",
+   "set": "F- (ii) & (iii); O- (i) & (iv)",
+   "why": "OCR read the semicolon as a bullet"
+  },
+  {
+   "target": "Q66",
+   "field": "A",
+   "set": "\\(= 1\\)",
+   "why": "options lost by OCR"
+  },
+  {
+   "target": "Q66",
+   "field": "B",
+   "set": "\\(> 1\\)",
+   "why": "options lost by OCR"
+  },
+  {
+   "target": "Q66",
+   "field": "C",
+   "set": "\\(< 1\\)",
+   "why": "options lost by OCR"
+  },
+  {
+   "target": "Q66",
+   "field": "D",
+   "set": "Cannot be determined",
+   "why": "clean"
+  },
+  {
+   "target": "Q72",
+   "field": "A",
+   "set": "9",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q72",
+   "field": "C",
+   "set": "11",
+   "why": "OCR read 11 as II"
+  },
+  {
+   "target": "Q72",
+   "field": "D",
+   "set": "8",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q114",
+   "field": "A",
+   "set": "A",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q114",
+   "field": "B",
+   "set": "B",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q114",
+   "field": "C",
+   "set": "C",
+   "why": "single-letter options lost by OCR"
+  },
+  {
+   "target": "Q114",
+   "field": "D",
+   "set": "Insufficient information",
+   "why": "clean"
+  },
+  {
+   "target": "P01",
+   "find": "Directions : I to X : Each set of questions in this section are based on the passage. The questions are to be answered on the basis of what is stated or implied in the passage.\nChoose the most appropriate response that accurately and completely answer the question.\n\nI. ",
+   "replace": "",
+   "why": "the section's directions and the printed numeral I are not part of passage I"
+  },
+  {
+   "target": "P04",
+   "find": "filtered out as scam. The code should not contain special",
+   "replace": "filtered out as scam.\n\ni. The code should not contain special",
+   "why": "label i. lost by OCR"
+  },
+  {
+   "target": "P04",
+   "find": "characters)\n\nii. The code",
+   "replace": "characters)\nii. The code",
+   "why": "one list"
+  },
+  {
+   "target": "P04",
+   "find": "consecutively iii. The code",
+   "replace": "consecutively\niii. The code",
+   "why": "list item on its own line"
+  },
+  {
+   "target": "P04",
+   "find": "consecutively iv. The code",
+   "replace": "consecutively\niv. The code",
+   "why": "list item on its own line"
+  },
+  {
+   "target": "Q35",
+   "field": "text",
+   "find": "letters a i,",
+   "replace": "letters a — i,",
+   "why": "dash lost"
+  },
+  {
+   "target": "Q36",
+   "field": "text",
+   "find": "numbers 1 9,",
+   "replace": "numbers 1 — 9,",
+   "why": "dash lost"
+  },
+  {
+   "target": "Q36",
+   "field": "text",
+   "find": "number 0 What is",
+   "replace": "number 0\nWhat is",
+   "why": "stem resumes after the list"
+  },
+  {
+   "target": "Q23",
+   "field": "text",
+   "find": "conceptually the",
+   "replace": "conceptually the same]",
+   "why": "last word lost at the page edge"
+  },
+  {
+   "target": "Q1",
+   "field": "text",
+   "find": "writer means that Aristotle the topic.",
+   "replace": "writer means that Aristotle ___ the topic.",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q39",
+   "field": "text",
+   "find": "role of in the",
+   "replace": "role of ___ in the",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q48",
+   "field": "text",
+   "find": "1 Ocm",
+   "replace": "10cm",
+   "why": "OCR"
+  },
+  {
+   "target": "Q59",
+   "field": "text",
+   "find": "the throne passes to",
+   "replace": "the throne passes to ___",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q60",
+   "field": "text",
+   "find": "the throne would pass to",
+   "replace": "the throne would pass to ___",
+   "why": "blank line lost"
+  },
+  {
+   "target": "P06",
+   "find": "Primogeniture All titles are inherited by the oldest",
+   "replace": "**Primogeniture**\nAll titles are inherited by the oldest",
+   "why": "heading"
+  },
+  {
+   "target": "P06",
+   "find": "aforementioned steps. *the father if patrilineal marriage, the mother if matrilineal marriage Ultimogeniture All",
+   "replace": "aforementioned steps.\n*the father if patrilineal marriage, the mother if matrilineal marriage\n\n**Ultimogeniture**\nAll",
+   "why": "heading and footnote lines"
+  },
+  {
+   "target": "P06",
+   "find": "aforementioned steps. *the father if patrilineal marriage, the mother if matrilineal marriage House seniority All",
+   "replace": "aforementioned steps.\n*the father if patrilineal marriage, the mother if matrilineal marriage\n\n**House seniority**\nAll",
+   "why": "heading and footnote lines"
+  },
+  {
+   "target": "P06",
+   "find": "house member. Note : The",
+   "replace": "house member.\n\n**Note :** The",
+   "why": "note on its own line"
+  },
+  {
+   "target": "P06",
+   "find": "female preference. Disowning If",
+   "replace": "female preference.\n\n**Disowning**\nIf",
+   "why": "heading"
+  },
+  {
+   "target": "Q4",
+   "field": "text",
+   "find": "premises being hypothetical...",
+   "replace": "premises being \\(\\underline{\\text{hypothetical}}\\)...",
+   "why": "printed underline"
+  },
+  {
+   "target": "Q29",
+   "field": "text",
+   "find": "'Phishers scam people.'",
+   "replace": "'Phishers \\(\\underline{\\text{scam}}\\) people.'",
+   "why": "printed underline"
+  },
+  {
+   "target": "Q52",
+   "field": "text",
+   "find": "validly (1) disowned",
+   "replace": "\\(\\underline{\\text{validly (1)}}\\) disowned",
+   "why": "printed underline"
+  },
+  {
+   "target": "Q52",
+   "field": "text",
+   "find": "ceases (2) to exist",
+   "replace": "\\(\\underline{\\text{ceases (2)}}\\) to exist",
+   "why": "printed underline"
+  },
+  {
+   "target": "Q54",
+   "field": "text",
+   "find": "first .in",
+   "replace": "first in",
+   "why": "OCR speck"
+  },
+  {
+   "target": "Q68",
+   "field": "text",
+   "find": "the drivers would",
+   "replace": "the drivers would ___",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q69",
+   "field": "text",
+   "find": "equal to IG.",
+   "replace": "equal to 1G.",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q71",
+   "field": "text",
+   "find": "A started ISt and J started 10th",
+   "replace": "A started 1st and J started 10th",
+   "why": "superscripts"
+  },
+  {
+   "target": "Q71",
+   "field": "text",
+   "find": "of D, E and F? nd rd rd nd",
+   "replace": "of D, E and F ?",
+   "why": "superscripts read as words"
+  },
+  {
+   "target": "Q71",
+   "field": "A",
+   "set": "2nd, 3rd and 1st",
+   "why": "superscripts scattered by OCR"
+  },
+  {
+   "target": "Q71",
+   "field": "B",
+   "set": "3rd, 2nd and 1st",
+   "why": "superscripts scattered by OCR"
+  },
+  {
+   "target": "Q71",
+   "field": "C",
+   "set": "1st, 2nd and 3rd",
+   "why": "superscripts scattered by OCR"
+  },
+  {
+   "target": "Q72",
+   "field": "text",
+   "find": "to 1 st position",
+   "replace": "to 1st position",
+   "why": "superscript"
+  },
+  {
+   "target": "Q84",
+   "field": "text",
+   "find": "GPU GI is better than GPU G2",
+   "replace": "GPU G1 is better than GPU G2",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q84",
+   "field": "text",
+   "find": "about GI and G2",
+   "replace": "about G1 and G2",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q84",
+   "field": "A",
+   "set": "G2 is better than G1",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q84",
+   "field": "B",
+   "set": "G1 is better than G2",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q84",
+   "field": "C",
+   "set": "G1 is the same as G2",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q89",
+   "field": "text",
+   "find": "information can be will be welcome",
+   "replace": "information can be ___ will be welcome",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q98",
+   "field": "text",
+   "find": "She gained exemption from the accountability of",
+   "replace": "She gained \\(\\underline{\\text{exemption}}\\) from the \\(\\underline{\\text{accountability}}\\) of",
+   "why": "printed underline"
+  },
+  {
+   "target": "P09",
+   "find": "0K, that's",
+   "replace": "OK, that's",
+   "why": "OCR"
+  },
+  {
+   "target": "P10",
+   "find": "Right Privilege Power Immunity No-right Duty Disability Liability A privilege",
+   "replace": "| Right | Privilege | Power | Immunity |\n|---|---|---|---|\n| No-right | Duty | Disability | Liability |\n\nA privilege",
+   "why": "printed table"
+  },
+  {
+   "target": "P10",
+   "find": "Right Privilege Power Immunity Duty No-right Liability Disability \"Correlatives\"",
+   "replace": "| Right | Privilege | Power | Immunity |\n|---|---|---|---|\n| Duty | No-right | Liability | Disability |\n\n\"Correlatives\"",
+   "why": "printed table"
+  },
+  {
+   "target": "Q101",
+   "field": "A",
+   "find": "is lhering,",
+   "replace": "is Ihering,",
+   "why": "OCR read I as l"
+  },
+  {
+   "target": "Q102",
+   "field": "text",
+   "find": "then X has a vis-à-vis Y.",
+   "replace": "then X has a ___ vis-à-vis Y.",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q103",
+   "field": "text",
+   "find": "Here, A has vis-à-vis",
+   "replace": "Here, A has ___ vis-à-vis",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q104",
+   "field": "text",
+   "find": "Every person has vis-à-vis",
+   "replace": "Every person has ___ vis-à-vis",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q105",
+   "field": "text",
+   "find": "road has vis-à-vis",
+   "replace": "road has ___ vis-à-vis",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q106",
+   "field": "text",
+   "find": "then B has to pay",
+   "replace": "then B has ___ to pay",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q107",
+   "field": "text",
+   "find": "land has vis-à-vis",
+   "replace": "land has ___ vis-à-vis",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q108",
+   "field": "text",
+   "find": "Y has vis-à-vis X.",
+   "replace": "Y has ___ vis-à-vis X.",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q110",
+   "field": "text",
+   "find": "a \"keV' breakthrough, to highlight its",
+   "replace": "a \"key\" breakthrough, to highlight its ___.",
+   "why": "OCR, and the blank line lost"
+  },
+  {
+   "target": "Q112",
+   "field": "text",
+   "find": "from the text. compasses at",
+   "replace": "from the text.\n'..... compasses at",
+   "why": "opening quote lost"
+  },
+  {
+   "target": "Q119",
+   "field": "text",
+   "find": "reads \"SW'.",
+   "replace": "reads \"SW\".",
+   "why": "closing quote"
+  },
+  {
+   "target": "Q120",
+   "field": "text",
+   "find": "is \"NW' on",
+   "replace": "is \"NW\" on",
+   "why": "closing quote"
+  },
+  {
+   "target": "Q120",
+   "field": "D",
+   "set": "West",
+   "why": "the next section's title ran into the option"
+  },
+  {
+   "target": "Q123",
+   "field": "A",
+   "set": "\\(10^{-9}\\) m",
+   "why": "superscript"
+  },
+  {
+   "target": "Q123",
+   "field": "B",
+   "set": "\\(10^{-6}\\) m",
+   "why": "superscript"
+  },
+  {
+   "target": "Q123",
+   "field": "C",
+   "set": "\\(10^{-12}\\) m",
+   "why": "superscript"
+  },
+  {
+   "target": "Q123",
+   "field": "D",
+   "set": "\\(10^{-3}\\) m",
+   "why": "superscript"
+  },
+  {
+   "target": "Q127",
+   "field": "text",
+   "find": "sewage, the is reported",
+   "replace": "sewage, the ___ is reported",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q140",
+   "field": "text",
+   "find": "Supreme Court in upheld",
+   "replace": "Supreme Court in ___ upheld",
+   "why": "blank line lost"
+  },
+  {
+   "target": "Q147",
+   "field": "text",
+   "find": "IJS$",
+   "replace": "US$",
+   "why": "OCR"
+  },
+  {
+   "target": "Q149",
+   "field": "D",
+   "set": "Chand — I",
+   "why": "OCR"
+  }
+ ]
+}

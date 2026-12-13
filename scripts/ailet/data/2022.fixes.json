@@ -1,0 +1,243 @@
+{
+ "fixes": [
+  {
+   "target": "P03",
+   "set": "Read the book descriptions for three different books up for sale online and answer the questions by choosing the correct options.\n\nThe *On Being a Veterinarian* Series gives pre-vet and veterinary students a glimpse into what it's really like to be a small animal veterinarian. Each book in the series provides insight on a different aspect of small animal veterinary medicine to help future veterinary doctors better prepare for the challenges of this career. Book puts the reader in the doctor's shoes for a day to illustrate the importance of emotional resilience. Tools for building resilience are provided, as are scientific explanations for how and why they work.\n\n*So, You Want to be a Veterinarian* is suggested reading for aspiring veterinarians, their parents, and their mentors. It succinctly describes colleges of veterinary medicine and their admission requirements, application procedures, curriculums, faculties, and facilities, and provides information that increases the odds of success in the admission process. It goes on to describe the veterinary profession and its multiple practice types, species and disciplinary specialties, and employment opportunities in industry, government, academy, and the military.\n\n*I Want to be a Veterinarian* is part of a new *I Can Read* series that introduces young readers to important community helpers. This Level One *I Can Read* is perfect for children learning to sound out words and sentences. Whether shared at home or in a classroom, the short sentences, familiar words, and simple concepts of Level One books support success for children eager to start reading on their own. For anyone looking for books about community helpers for kids, this book is a great choice as it is bright and upbeat and feature characters who are diverse in terms of gender, race, age, and body type.",
+   "why": "three printed columns read across by OCR; rebuilt column by column from the OCR word positions on p452"
+  },
+  {
+   "target": "Q17",
+   "field": "text",
+   "set": "Select the option that matches the books to the most likely readerships, according to the text. Choose three appropriate options from out of four options given.\n\n| Name of the book | Type of readers |\n|---|---|\n| A. *I Want to be a Veterinarian* | i) school students/ graduates |\n| B. *So, You Want to be a Veterinarian* | ii) children |\n| C. *On Being a Veterinarian* Series | iii) pre-vet and veterinary students |\n| | iv) academics and practicing veterinarians |",
+   "why": "two printed lists read across by OCR; rebuilt as a table"
+  },
+  {
+   "target": "Q17",
+   "field": "A",
+   "set": "A-(i), B-(ii), C-(iv)",
+   "why": "options run together by OCR"
+  },
+  {
+   "target": "Q17",
+   "field": "B",
+   "set": "A-(i), B-(iii), C-(ii)",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q17",
+   "field": "C",
+   "set": "A-(ii), B-(i), C-(iii)",
+   "why": "case"
+  },
+  {
+   "target": "Q17",
+   "field": "D",
+   "set": "A-(ii), B-(iv), C-(i)",
+   "why": "case"
+  },
+  {
+   "target": "Q24",
+   "field": "text",
+   "find": "she states — . I kind of",
+   "replace": "she states — \"... I kind of",
+   "why": "opening quote read as a full stop"
+  },
+  {
+   "target": "Q75",
+   "field": "A",
+   "set": "7th",
+   "why": "superscript options lost by OCR"
+  },
+  {
+   "target": "Q75",
+   "field": "B",
+   "set": "8th",
+   "why": "superscript options lost by OCR"
+  },
+  {
+   "target": "Q75",
+   "field": "C",
+   "set": "9th",
+   "why": "superscript options lost by OCR"
+  },
+  {
+   "target": "Q75",
+   "field": "D",
+   "set": "10th",
+   "why": "superscript"
+  },
+  {
+   "target": "P05",
+   "find": "excerpt ofa published",
+   "replace": "excerpt of a published",
+   "why": "OCR"
+  },
+  {
+   "target": "P05",
+   "find": "Hotv did you become interested in digitalplay therapy",
+   "replace": "How did you become interested in digital play therapy",
+   "why": "OCR"
+  },
+  {
+   "target": "P05",
+   "find": "my ener4,r in learning",
+   "replace": "my energy in learning",
+   "why": "OCR"
+  },
+  {
+   "target": "P06",
+   "find": "letters ofthe alphabet",
+   "replace": "letters of the alphabet",
+   "why": "OCR"
+  },
+  {
+   "target": "P06",
+   "find": "Direction for Questions from VI to IX Passages: Read the given passage and answer the questions by choosing the most appropriate answer.\n\nVI. ",
+   "replace": "",
+   "why": "the directions for passages VI to IX and the printed numeral are not part of passage VI"
+  },
+  {
+   "target": "P02",
+   "find": "most appropriate answer. INDIA'S MARINE EXPORTS REACH ALL TIME HIGH OF $ 7,740 MILLION Vijayawada:",
+   "replace": "most appropriate answer.\n\n**INDIA'S MARINE EXPORTS REACH ALL TIME HIGH OF $ 7,740 MILLION**\n\nVijayawada:",
+   "why": "headline"
+  },
+  {
+   "target": "P04",
+   "find": "most appropriate answer. THE SCARF JOINT The method",
+   "replace": "most appropriate answer.\n\n**THE SCARF JOINT**\n\nThe method",
+   "why": "heading"
+  },
+  {
+   "target": "P04",
+   "find": "vertical posts. THE PUZZLE JOINTS These",
+   "replace": "vertical posts.\n\n**THE PUZZLE JOINTS**\n\nThese",
+   "why": "heading"
+  },
+  {
+   "target": "P05",
+   "find": "most appropriate answer. LAWRENCE RUBIN :",
+   "replace": "most appropriate answer.\n\nLAWRENCE RUBIN :",
+   "why": "speaker turn"
+  },
+  {
+   "target": "P05",
+   "find": "for all these years. LAWRENCE RUBIN :",
+   "replace": "for all these years.\n\nLAWRENCE RUBIN :",
+   "why": "speaker turn"
+  },
+  {
+   "target": "P05",
+   "find": "digital play therapy ? JESSICA STONE:",
+   "replace": "digital play therapy ?\n\nJESSICA STONE:",
+   "why": "speaker turn"
+  },
+  {
+   "target": "Q55",
+   "field": "text",
+   "find": "Zaghari-Radc1iffe",
+   "replace": "Zaghari-Ratcliffe",
+   "why": "OCR"
+  },
+  {
+   "target": "Q56",
+   "field": "text",
+   "find": "is not u-ue ?",
+   "replace": "is not true ?",
+   "why": "OCR"
+  },
+  {
+   "target": "Q59",
+   "field": "text",
+   "find": "partly owns A1 Jazeera",
+   "replace": "partly owns Al Jazeera",
+   "why": "OCR"
+  },
+  {
+   "target": "Q70",
+   "field": "text",
+   "find": "\"Papletwalt\"",
+   "replace": "\"*Papletwali*\"",
+   "why": "OCR"
+  },
+  {
+   "target": "Q75",
+   "field": "text",
+   "find": "rank of India ? th b) 8th th",
+   "replace": "rank of India ?",
+   "why": "superscripts and an option read into the stem"
+  },
+  {
+   "target": "Q78",
+   "field": "text",
+   "find": "India is ranked at th",
+   "replace": "India is ranked at",
+   "why": "superscript read into the stem"
+  },
+  {
+   "target": "Q78",
+   "field": "B",
+   "set": "48th",
+   "why": "superscript"
+  },
+  {
+   "target": "Q147",
+   "field": "text",
+   "set": "Principle : No person accused of an offence involving commercial quantity of narcotic drugs shall be released on bail or on his own bond unless the court is satisfied that there are reasonable grounds for believing that he is not guilty of such offence and that he is not likely to commit any offence while on bail.\nFacts : Michael is accused of possessing commercial quantities of cocaine (a narcotic drug), which is an offence. However, he has not yet been arrested by the police. He moves the relevant court for anticipatory bail, praying that he should not be arrested for the alleged offences. The Court finds a good case for grant of anticipatory bail; however, the Court is not ready to state that \"there are reasonable grounds for believing that he is not guilty of such offence\".\nChoose the most appropriate answer.",
+   "why": "\"(a narcotic drug)\" read as option (a); the facts rebuilt into the stem"
+  },
+  {
+   "target": "Q147",
+   "field": "A",
+   "set": "The Court is not bound by the given principle, because the principle speaks of \"release\" of a person on bail, thus implying that it does not apply to cases of anticipatory bail.",
+   "why": "option (a) rebuilt"
+  },
+  {
+   "target": "Q104",
+   "field": "text",
+   "find": "until 31 st May",
+   "replace": "until 31st May",
+   "why": "superscript"
+  },
+  {
+   "target": "Q105",
+   "field": "text",
+   "find": "Y can sue X : (i) In the city of X's residence, OR (ii) In the city where the dispute arose X and Y enter",
+   "replace": "Y can sue X :\n(i) In the city of X's residence, OR\n(ii) In the city where the dispute arose\n\nX and Y enter",
+   "why": "list and facts on their own lines"
+  },
+  {
+   "target": "Q106",
+   "field": "text",
+   "find": "Y can sue X : (i) In the city of Y's residence, OR (ii) In the city of X's residence, OR (iii) In the city where the dispute arose Y lives",
+   "replace": "Y can sue X :\n(i) In the city of Y's residence, OR\n(ii) In the city of X's residence, OR\n(iii) In the city where the dispute arose\n\nY lives",
+   "why": "list and facts on their own lines"
+  },
+  {
+   "target": "Q129",
+   "field": "text",
+   "find": "750/0 seats",
+   "replace": "75% seats",
+   "why": "OCR"
+  },
+  {
+   "target": "Q136",
+   "field": "B",
+   "set": "Either III or IV follows.",
+   "why": "OCR read III as 111"
+  },
+  {
+   "target": "Q149",
+   "field": "A",
+   "set": "Only arguments 1 and 2 are strong.",
+   "why": "OCR read 1 as I"
+  },
+  {
+   "target": "Q148",
+   "field": "text",
+   "find": "protected by me. \" Choose the most",
+   "replace": "protected by me.\"\nChoose the most",
+   "why": "closing quote and line"
+  }
+ ]
+}

@@ -1,0 +1,567 @@
+{
+ "_about": "AILET BA LLB papers held. Read by extract.py and config.ts. Pages are 1-based pages of the PDF under C:\\Vilas\\PYQVault\\PYQs\\AILET. `sat` is the month the paper was sat (AILET 2023 was sat in December 2022). `sections`: [name, first, last] runs; 2023 interleaves English and Logical Reasoning in runs of 5 and 7. `ocr`: the booklet is a scan, read from the Windows OCR word boxes in work/ocr/<year>. `minutes` and the marking come from each booklet's cover. `passageSpansSections`: a passage covers every question up to the next block, across a section change (2023). `notQ`: rows that open with the next number but sit inside a passage. skip: rows of a question that cannot be kept (its options were on a lost page), dropped so they do not form a stray passage. inkLabels: find option letters OCR missed by the ink beside the line (2018-2020 scans).",
+ "years": {
+  "2018": {
+   "sat": "2018-05",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    298,
+    333
+   ],
+   "ocr": true,
+   "keyPage": 334,
+   "minutes": 90,
+   "sections": [
+    [
+     "English",
+     1,
+     35
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     36,
+     70
+    ],
+    [
+     "Legal Aptitude",
+     71,
+     105
+    ],
+    [
+     "Logical Reasoning",
+     106,
+     140
+    ],
+    [
+     "Mathematics",
+     141,
+     150
+    ]
+   ],
+   "forceQ": [
+    {
+     "page": 300,
+     "y": 623,
+     "n": 16
+    },
+    {
+     "page": 305,
+     "y": 162,
+     "n": 43
+    },
+    {
+     "page": 305,
+     "y": 482,
+     "n": 47
+    },
+    {
+     "page": 320,
+     "y": 317,
+     "n": 90
+    },
+    {
+     "page": 320,
+     "y": 564,
+     "n": 93
+    }
+   ],
+   "inkLabels": true,
+   "skip": [
+    {
+     "page": 298,
+     "y0": 444,
+     "y1": 464,
+     "why": "Q2's option row, too faint for OCR to tie to Q2; the options are set whole in the fixes"
+    },
+    {
+     "page": 303,
+     "y0": 232,
+     "y1": 288,
+     "why": "statements II-IV of Q30, split off as a stray block; the stem is set whole in the fixes"
+    }
+   ]
+  },
+  "2019": {
+   "sat": "2019-05",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    338,
+    373
+   ],
+   "ocr": true,
+   "keyPage": 374,
+   "minutes": 90,
+   "sections": [
+    [
+     "English",
+     1,
+     35
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     36,
+     70
+    ],
+    [
+     "Legal Aptitude",
+     71,
+     105
+    ],
+    [
+     "Logical Reasoning",
+     106,
+     140
+    ],
+    [
+     "Mathematics",
+     141,
+     150
+    ]
+   ],
+   "forceQ": [
+    {
+     "page": 364,
+     "y": 402,
+     "n": 107
+    },
+    {
+     "page": 366,
+     "y": 524,
+     "n": 118
+    }
+   ],
+   "inkLabels": true,
+   "skip": [
+    {
+     "page": 341,
+     "y0": 680,
+     "y1": 700,
+     "why": "last line of Q15 option (d), split off as a stray block; the option is set whole in the fixes"
+    },
+    {
+     "page": 342,
+     "y0": 675,
+     "y1": 695,
+     "why": "last line of Q18 option (d), split off as a stray block; the option is set whole in the fixes"
+    }
+   ]
+  },
+  "2020": {
+   "sat": "2020-09",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    376,
+    405
+   ],
+   "ocr": true,
+   "keyPage": 406,
+   "minutes": 90,
+   "sections": [
+    [
+     "English",
+     1,
+     35
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     36,
+     70
+    ],
+    [
+     "Legal Aptitude",
+     71,
+     105
+    ],
+    [
+     "Logical Reasoning",
+     106,
+     140
+    ],
+    [
+     "Mathematics",
+     141,
+     150
+    ]
+   ],
+   "missing": "NLU Delhi's file lacks printed pages 28-29 and 32-33 of the 2020 booklet: Q110-122 and Q138-147 are not in it, and Q123 and Q137 lose their options with them (Q123's options sat in the directions above Q121; Q137's on page 32)",
+   "absent": [
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147
+   ],
+   "inkLabels": true,
+   "skip": [
+    {
+     "page": 403,
+     "y0": 66,
+     "y1": 160,
+     "why": "Q123: its options were in the directions above Q121, on a page the file lacks"
+    },
+    {
+     "page": 404,
+     "y0": 690,
+     "y1": 775,
+     "why": "Q137: its options were on page 32, which the file lacks"
+    }
+   ]
+  },
+  "2021": {
+   "sat": "2021-07",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    410,
+    445
+   ],
+   "ocr": true,
+   "keyPage": 446,
+   "minutes": 90,
+   "sections": [
+    [
+     "English",
+     1,
+     35
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     36,
+     70
+    ],
+    [
+     "Legal Aptitude",
+     71,
+     105
+    ],
+    [
+     "Logical Reasoning",
+     106,
+     140
+    ],
+    [
+     "Mathematics",
+     141,
+     150
+    ]
+   ]
+  },
+  "2022": {
+   "sat": "2022-05",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    450,
+    485
+   ],
+   "ocr": true,
+   "keyPage": 486,
+   "minutes": 90,
+   "sections": [
+    [
+     "English",
+     1,
+     50
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     51,
+     80
+    ],
+    [
+     "Logical Reasoning",
+     81,
+     150
+    ]
+   ],
+   "forceQ": [
+    {
+     "page": 483,
+     "y": 474,
+     "n": 144
+    }
+   ]
+  },
+  "2023": {
+   "sat": "2022-12",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    490,
+    521
+   ],
+   "ocr": true,
+   "keyPage": 522,
+   "minutes": 90,
+   "sections": [
+    [
+     "English",
+     1,
+     5
+    ],
+    [
+     "Logical Reasoning",
+     6,
+     12
+    ],
+    [
+     "English",
+     13,
+     17
+    ],
+    [
+     "Logical Reasoning",
+     18,
+     24
+    ],
+    [
+     "English",
+     25,
+     29
+    ],
+    [
+     "Logical Reasoning",
+     30,
+     36
+    ],
+    [
+     "English",
+     37,
+     41
+    ],
+    [
+     "Logical Reasoning",
+     42,
+     48
+    ],
+    [
+     "English",
+     49,
+     53
+    ],
+    [
+     "Logical Reasoning",
+     54,
+     60
+    ],
+    [
+     "English",
+     61,
+     65
+    ],
+    [
+     "Logical Reasoning",
+     66,
+     72
+    ],
+    [
+     "English",
+     73,
+     77
+    ],
+    [
+     "Logical Reasoning",
+     78,
+     84
+    ],
+    [
+     "English",
+     85,
+     89
+    ],
+    [
+     "Logical Reasoning",
+     90,
+     96
+    ],
+    [
+     "English",
+     97,
+     101
+    ],
+    [
+     "Logical Reasoning",
+     102,
+     108
+    ],
+    [
+     "English",
+     109,
+     113
+    ],
+    [
+     "Logical Reasoning",
+     114,
+     120
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     121,
+     150
+    ]
+   ],
+   "notQ": [
+    {
+     "page": 490,
+     "y": 586
+    },
+    {
+     "page": 490,
+     "y": 598
+    },
+    {
+     "page": 490,
+     "y": 611
+    },
+    {
+     "page": 490,
+     "y": 641
+    },
+    {
+     "page": 490,
+     "y": 653
+    },
+    {
+     "page": 490,
+     "y": 666
+    }
+   ],
+   "passageSpansSections": true
+  },
+  "2024": {
+   "sat": "2023-12",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    526,
+    565
+   ],
+   "ocr": true,
+   "keyPage": 566,
+   "minutes": 120,
+   "sections": [
+    [
+     "English",
+     1,
+     50
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     51,
+     80
+    ],
+    [
+     "Logical Reasoning",
+     81,
+     150
+    ]
+   ]
+  },
+  "2025": {
+   "sat": "2024-12",
+   "pdf": "BALLB_2008-2025_master_papers.pdf",
+   "pages": [
+    569,
+    608
+   ],
+   "ocr": true,
+   "keyPage": 609,
+   "minutes": 120,
+   "sections": [
+    [
+     "English",
+     1,
+     50
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     51,
+     80
+    ],
+    [
+     "Logical Reasoning",
+     81,
+     150
+    ]
+   ],
+   "forceQ": [
+    {
+     "page": 593,
+     "y": 391,
+     "n": 100
+    }
+   ]
+  },
+  "2026": {
+   "sat": "2025-12",
+   "pdf": "AILET2026_master_booklet_and_provisional_key_notice.pdf",
+   "pages": [
+    5,
+    46
+   ],
+   "keyPdf": "AILET2026_final_answer_key.pdf",
+   "minutes": 120,
+   "sections": [
+    [
+     "English",
+     1,
+     50
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     51,
+     80
+    ],
+    [
+     "Logical Reasoning",
+     81,
+     150
+    ]
+   ]
+  },
+  "2027": {
+   "sat": "2026-12",
+   "pdf": "AILET2027_BALLB_SetA_booklet.pdf",
+   "pages": [
+    3,
+    44
+   ],
+   "set": "A",
+   "keyPdf": "AILET2027_provisional_key_SetA.pdf",
+   "minutes": 120,
+   "sections": [
+    [
+     "English",
+     1,
+     50
+    ],
+    [
+     "Current Affairs and General Knowledge",
+     51,
+     80
+    ],
+    [
+     "Logical Reasoning",
+     81,
+     150
+    ]
+   ]
+  }
+ }
+}
