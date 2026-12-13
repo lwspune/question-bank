@@ -49,6 +49,10 @@ describe("HSC Mathematics diagnosis maps", () => {
     }
   });
 
+  it("covers every HSC Mathematics bank chapter", () => {
+    expect(new Set(HSC_MATHS_MAPS.map((m) => m.bankChapter))).toEqual(BANK_CHAPTERS);
+  });
+
   it("names real bank chapters, each once", () => {
     for (const m of HSC_MATHS_MAPS) expect(BANK_CHAPTERS.has(m.bankChapter), m.bankChapter).toBe(true);
     const names = HSC_MATHS_MAPS.map((m) => m.bankChapter);
