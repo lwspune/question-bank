@@ -83,9 +83,11 @@ Only (4, 54) fits: \(4^3 - 10 = 64 - 10 = 54\). The others give \(27 - 10 = 17\)
 chapter: Figure Counting
 subtopic: Counting Triangles
 difficulty: MODERATE
-answer: D
+answer: C
 blind: C
-note: a count read off a picture: SSC's key gives option D; our blind count (9) missed triangles formed where the lines cross. The bank carries SSC's answer
+flawed: yes
+notice: A careful count gives 9 triangles, option C. SSC's answer key gave option D (8).
+note: SSC's key gives D (8). Re-counted line by line on 2026-12-13 after a student report (9): the blind count was right, so the bank carries C and the question is grace in mocks.
 figure: stem
 stem:
 How many triangles are there in the given figure?
@@ -94,7 +96,9 @@ B: 7
 C: 9
 D: 8
 solution:
-Count the triangles region by region, including the larger triangles made of two or more smaller pieces and those formed where the lines cross. SSC's key gives option D as the total.
+Label the figure. On the left is a four-sided shape L (left corner), A (top), R (right corner), F (bottom). On the right is a pentagon M, B, C, D, E: M is its left corner, B its top, C its right corner, D and E its bottom corners (D on the right). A runs straight down to M, and M is joined to R; B is joined to R as well. AR crosses MB at X. A long line runs from L to D: it crosses ME at Z and RF at Y, and ME crosses RF at W.
+
+Triangles: AXM, AMR, MXR, XBR, MBR, MWR, ZWY, LYF, ZED. That is 9, option C.
 
 === 6
 chapter: Mirror and Water Images

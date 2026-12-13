@@ -160,6 +160,19 @@ describe("publicPyqNote", () => {
           "June 2026 sitting (paper code J-297)",
         "June",
       ],
+      // MH HSC 12 Maths whole papers word their note differently (2026-12-13:
+      // a student reported "does not show the year" — March 2024 and July 2024
+      // read the same, 175 rows).
+      [
+        "Maharashtra HSC Class 12 Board PYQ — Mathematics & Statistics (Arts & Science), " +
+          "July 2024 (paper code J-174)",
+        "July",
+      ],
+      [
+        "Maharashtra HSC Class 12 Board PYQ — Mathematics & Statistics (Arts & Science), " +
+          "February 2026 (paper code J-165)",
+        "February",
+      ],
       [
         "Maharashtra State Board Class 10 (SSC) — Geometry (Mathematics Part II), " +
           "March 2019 board paper",

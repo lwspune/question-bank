@@ -122,6 +122,9 @@ const SITTING_LABEL_RULES: RegExp[] = [
   /board examination \d{4}, question paper (\d+\/\d+\/\d+)\./,
   // MH HSC 12 papers: "… (Subject code 56), June 2026 sitting (paper code J-297)"
   /^Maharashtra HSC Class 12 Board question paper .*, ([A-Z][a-z]+) \d{4} sitting/,
+  // MH HSC 12 Maths papers: "… Board PYQ (dash) Mathematics & Statistics (Arts & Science), July 2024 (paper code J-174)".
+  // Anchored on the paper code, so a chapterwise compilation ("… 2014-2025; no 2021 …)") never matches.
+  /^Maharashtra HSC Class 12 Board PYQ \u2014 .*, ([A-Z][a-z]+) \d{4} \(paper code [^)]+\)$/,
   // MH SSC 10 papers: "… Geometry (Mathematics Part II), March 2019 board paper"
   /^Maharashtra State Board Class 10 \(SSC\) .*, ([A-Z][a-z]+) \d{4} board paper$/,
   // UPSC: "UPSC CSE (Prelims) 2017 - General Studies Paper I[. Answer verified …]"
