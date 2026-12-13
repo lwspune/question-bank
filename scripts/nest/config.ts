@@ -72,7 +72,7 @@ const tickSections = (mcq: number, msq: number, mcqMark: Marking, msqMark: Marki
   ]);
 const MCQ_25: Marking = { correct: 2.5, wrong: -1 };
 const MSQ_4: Marking = { correct: 4, wrong: 0 };
-/** 2020 (and 2018-2019 if the same): the General section, 10 single-correct MCQs at +3 / -1, before the four subjects. */
+/** 2019-2020: the General section, 10 single-correct MCQs at +3 / -1, before the four subjects. */
 const GENERAL_10: NestSection = { subject: "General", count: 10, type: "MCQ", marking: PLUS3 };
 
 export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
@@ -80,6 +80,8 @@ export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
   "2023-s2": { file: "NEST-2023-Session-2.pdf", year: 2023, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2020-s1": { file: "NEST-2020-Session-1.pdf", year: 2020, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
   "2020-s2": { file: "NEST-2020-Session-2.pdf", year: 2020, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
+  "2019-s1": { file: "NEST-2019-Session-1.pdf", year: 2019, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
+  "2019-s2": { file: "NEST-2019-Session-2.pdf", year: 2019, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
   "2021-s1": { file: "NEST-2021-Session-1.pdf", year: 2021, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2021-s2": { file: "NEST-2021-Session-2.pdf", year: 2021, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2022-s1": { file: "NEST-2022-Session-1.pdf", year: 2022, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },

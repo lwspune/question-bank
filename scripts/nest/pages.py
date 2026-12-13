@@ -5,7 +5,7 @@ Pages of a NEST paper for reading, one sheet per question, and gridded zooms for
   python -P -E scripts/nest/pages.py build <paper>            # work/<paper>/q/<n>.png (+ .txt draft, boldkey.json)
   python -P -E scripts/nest/pages.py tcs <paper>              # TCS master sheet: q/NN.png + tickkey.json (2022-2023)
   python -P -E scripts/nest/pages.py resp <paper> Biology,Chemistry,Mathematics,Physics
-                                                              # response sheet, one run per subject (2020-2021)
+                                                              # response sheet, one run per subject (2019-2021)
   python -P -E scripts/nest/pages.py page <paper> <page> [dpi] # one whole page -> work/<paper>/p<NNN>.png
   python -P -E scripts/nest/pages.py zoom <paper> <page> <top> <bottom> <out.png>
 
@@ -214,10 +214,21 @@ def save_sheet(qdir, idx, parts):
 RESP_Q = re.compile(r"^Q\.(\d+)$")
 RESP_OPT = re.compile(r"^(\d)\.\s*$")
 RESP_BOX = ("Question Type", "Question ID", "Status", "Chosen Option", "Marks :")
+# 2019's response sheets embed their fonts with a shifted encoding ("Q.1" reads "o4="), the same
+# swap on every page and both sessions. Enough of it to find heads, options, boxes and passages;
+# the pictures are what is transcribed, so the rest of the text never needs decoding.
+CIPHER = {"2019-s1", "2019-s2"}
+CIPHER_TABLE = str.maketrans({
+    "o": "Q", "4": ".", "F": ":", "3": "-", "6": "0", "=": "1", ">": "2", "?": "3", "@": "4", "A": "5",
+    "B": "6", "C": "7", "D": "8", "E": "9", "\u00b6": "u", "\u00ea": "e", "\u00a7": "s",
+    "\u2022": "t", "\u00ee": "i", "\u2020": "o", "\u00fc": "n", "r": "T", "\u221e": "y",
+    "\u00b0": "p", "a": "I", "V": "D", "q": "S", "\u00dc": "a", "U": "C", "\u00ec": "h",
+    "m": "O", "e": "M", "\u00a3": "r", "\u00f1": "k", "\u00fb": "m", "\u00eb": "f",
+})
 
 
 def cmd_resp(paper, subjects, dpi=110):
-    """Candidate response sheets (2020-2021): 'Q.N', options numbered 1-4 in green (NEST's key) or
+    """Candidate response sheets (2019-2021): 'Q.N', options numbered 1-4 in green (NEST's key) or
     red, the candidate's status box below; one question per page (2021) or several (2020, browser
     prints with a header and footer line). The sheet keeps each question and its options only: the
     participant details above the first 'Q.N' and every status box are never cut. Content above a
@@ -228,13 +239,16 @@ def cmd_resp(paper, subjects, dpi=110):
     qdir = out / "q"
     qdir.mkdir(exist_ok=True)
     qs = []
+    dec = (lambda t: t.translate(CIPHER_TABLE)) if paper in CIPHER else (lambda t: t)
 
     def qtype(text):
-        ty = re.search(r"Question Type\s*:\s*(\w+)", text)
+        ty = re.search(r"Question Type\s*:\s*(\w+)", dec(text))
         return ty.group(1) if ty else None
 
     for i, page in enumerate(d, start=1):
         spans = [s for b in page.get_text("dict")["blocks"] if b["type"] == 0 for l in b["lines"] for s in l["spans"]]
+        for sp in spans:
+            sp["text"] = dec(sp["text"])
         H = page.rect.height
         heads = sorted((s for s in spans if RESP_Q.match(s["text"].strip())), key=lambda s: s["bbox"][1])
         # every line of a status box (it can split across pages, so any of them may come first)
