@@ -80,6 +80,7 @@ export type ExamSlug =
   | "keam-engineering"
   | "keam-pharmacy"
   | "wbjee"
+  | "nest"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -1366,6 +1367,28 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // PUBLIC since 2026-11-08: all nine years IISER posts, 539 q, every one with a
     // worked solution. One timed mock per year (iat-2017 ... iat-2026), MOCKS.md.
     hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "nest",
+    // NEST (National Entrance Screening Test), the entrance to the five-year integrated MSc at
+    // NISER Bhubaneswar and UM-DAE CEBS Mumbai, sat after Class 12. NEST's own papers 2018-2026
+    // (15 sittings, scripts/nest/): Biology, Chemistry, Mathematics and Physics, plus a General
+    // section until 2020; 2019-2023 add multiple-correct questions. Keyed from the ticks and bold
+    // options NEST prints, and its final keys for 2025-2026; 2024 Chemistry and Mathematics print
+    // no key, so those answers are ours. 2024-2026 print Hindi too, stored as a translation.
+    // Added 2026-12-14.
+    tier: "senior",
+    goal: "science",
+    displayName: "NEST",
+    examName: "NEST", // must match the `exams` DB row exactly
+    bilingual: true,
+    secondLang: "hi",
+    defaultLang: "en",
+    hasMocks: true, // one mock per sitting (nest-2018 ... nest-2026), MOCKS.md
+    mixedFormats: true, // 2018-2023 carry multiple-correct (msq) beside single-correct MCQs
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

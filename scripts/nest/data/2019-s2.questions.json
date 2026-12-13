@@ -1,0 +1,2621 @@
+{
+ "paper": "2019-s2",
+ "questions": [
+  {
+   "n": 1,
+   "subject": "General",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "The number of 3-digit prime numbers that can be formed using digits 1, 3 and 5 without repetition of digits is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0"
+    },
+    {
+     "label": "B",
+     "text": "1"
+    },
+    {
+     "label": "C",
+     "text": "2"
+    },
+    {
+     "label": "D",
+     "text": "3"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Logical and Quantitative Reasoning",
+   "subtopic": "Quantitative Reasoning",
+   "difficulty": "Easy",
+   "solution": "Every such number uses each of 1, 3 and 5 once, so its digit sum is \\(1 + 3 + 5 = 9\\). Each of the six numbers (135, 153, 315, 351, 513, 531) is therefore divisible by 3, and none is prime."
+  },
+  {
+   "n": 2,
+   "subject": "General",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "In history of science, there are numerous examples of female scientists associated with opening of new areas of research through their trailblazing work. Some female scientists and the research avenues opened by them are listed below. Choose the **incorrect** pair.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Dorothy Hodgkin - protein crystallography"
+    },
+    {
+     "label": "B",
+     "text": "Rosalind Franklin - magnetic resonance imaging (MRI)"
+    },
+    {
+     "label": "C",
+     "text": "Ada Lovelace - computer programming"
+    },
+    {
+     "label": "D",
+     "text": "Lise Meitner - nuclear fission"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "General Science",
+   "subtopic": "Scientists and Discoveries",
+   "difficulty": "Easy",
+   "solution": "Rosalind Franklin is known for X-ray diffraction images of DNA (Photo 51) that revealed its double helix, not for MRI.\n\nDorothy Hodgkin worked out protein and vitamin structures by X-ray crystallography, Ada Lovelace wrote the first published computer program, and Lise Meitner gave the first explanation of nuclear fission."
+  },
+  {
+   "n": 3,
+   "subject": "General",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "Find perimeter of the pentagon \\(PQRST\\) (drawn with thick black lines), if all side lengths are integers. You are given \\(l(PQ) = 3\\) units, \\(l(QR) = 4\\) units, \\(l(ST) = x\\) units and \\(l(TP) = (x+1)\\) units.",
+   "options": [
+    {
+     "label": "A",
+     "text": "228"
+    },
+    {
+     "label": "B",
+     "text": "188"
+    },
+    {
+     "label": "C",
+     "text": "216"
+    },
+    {
+     "label": "D",
+     "text": "206"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "figure": true,
+   "crop": {
+    "page": 1,
+    "box": [
+     0.3077,
+     0.7692,
+     0.6593,
+     0.8796
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Logical and Quantitative Reasoning",
+   "subtopic": "Quantitative Reasoning",
+   "difficulty": "Moderate",
+   "solution": "The figure marks right angles at \\(Q\\), at \\(R\\) (between \\(RP\\) and \\(RS\\)) and at \\(S\\) (between \\(SP\\) and \\(ST\\)). Let \\(RS = y\\).\n\n- Triangle \\(PQR\\): \\(RP^2 = 3^2 + 4^2 = 25\\).\n- Triangle \\(PRS\\): \\(PS^2 = 25 + y^2\\).\n- Triangle \\(PST\\): \\((x+1)^2 = PS^2 + x^2\\), so \\(PS^2 = 2x + 1\\).\n\nHence \\(2x + 1 = 25 + y^2\\), \\(x = 12 + \\dfrac{y^2}{2}\\), and the perimeter is\n\n\\(3 + 4 + y + x + (x+1) = 32 + y + y^2\\).\n\nOnly 188 fits an integer \\(y\\): \\(y^2 + y = 156\\) gives \\(y = 12\\) (then \\(x = 84\\), and \\(PS = 13\\) from the 5-12-13 triangle). The other options give \\(y^2 + y = 196, 184, 174\\), none a product of consecutive integers."
+  },
+  {
+   "n": 4,
+   "subject": "General",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "Choose an **incorrect** pair of a fruit and the most prominent organic acid contained in it.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Banana - Butyric acid"
+    },
+    {
+     "label": "B",
+     "text": "Mango - Malic acid"
+    },
+    {
+     "label": "C",
+     "text": "Tamarind - Tartaric acid"
+    },
+    {
+     "label": "D",
+     "text": "Tomato - Citric acid"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "General Science",
+   "subtopic": "Chemistry",
+   "difficulty": "Easy",
+   "solution": "Banana's main acid is malic acid. Butyric acid is the acid of rancid butter, not of a fruit. The other three pairs are right: mango (malic), tamarind (tartaric), tomato (citric)."
+  },
+  {
+   "n": 5,
+   "subject": "General",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "On the surface of the earth, M is a place in northern hemisphere, P is the geographic north pole and N is a point on the equator on the same longitude as M. The latitude of point M is defined as",
+   "options": [
+    {
+     "label": "A",
+     "text": "the angle subtended by minor arc MN at the centre of the earth."
+    },
+    {
+     "label": "B",
+     "text": "the shortest distance between M and P measured along the surface of the earth."
+    },
+    {
+     "label": "C",
+     "text": "the angle subtended by minor arc MP at the centre of the earth."
+    },
+    {
+     "label": "D",
+     "text": "the shortest distance between M and N measured along the surface of the earth."
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "General Science",
+   "subtopic": "Earth and Space Science",
+   "difficulty": "Easy",
+   "solution": "Latitude is an angle, not a distance: the angle at the earth's centre between the equatorial plane and the line to M. On M's meridian that is the angle subtended by arc MN, from the equator up to M. The arc MP subtends the colatitude, \\(90^\\circ\\) minus the latitude."
+  },
+  {
+   "n": 6,
+   "subject": "General",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "Person R claims that he knows an astrologer whose predictions have turned out to be true most of the times. This is an example of",
+   "options": [
+    {
+     "label": "A",
+     "text": "biased search for information."
+    },
+    {
+     "label": "B",
+     "text": "biased interpretation."
+    },
+    {
+     "label": "C",
+     "text": "confirmatory memory."
+    },
+    {
+     "label": "D",
+     "text": "wishful thinking."
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "context": "Confirmation bias is the tendency to favour information in a way that confirms one's pre-existing beliefs. This tendency is stronger for emotionally charged issues and for deeply entrenched beliefs. Explanations for the observed biases include wishful thinking and the limited human capacity to process information. Another explanation is that people are weighing up the costs of being wrong, rather than investigating in a scientific way. Even scientists are prone to confirmation biases.\n\nSome confirmation biases can originate from a 'biased search for information'. Experiments have found repeatedly that people tend to test hypotheses in a one-sided way, by searching for evidence consistent with their current hypotheses. Even a small change in a research question's wording can affect how people search through available information, and hence the conclusions they reach. Personality traits influence and interact with biased search processes.\n\nConfirmation biases are not limited to the collection of evidence. Even if two individuals have the same information, the way they interpret it can be biased. We call it as 'biased interpretation'. People set higher standards of evidence for hypotheses that go against their current expectations. This effect, known as 'disconfirmation bias', has been established by several experiments.\n\nPeople may also remember evidence selectively to reinforce their expectations, even if they gather and interpret evidence in a neutral manner. This effect is called 'selective recall', 'confirmatory memory', or 'access-biased memory'. Although there is no conclusive theory to explain how this works, one can say that information matching to prior expectations will be more easily stored and recalled than information that does not match, unless the new information is too startling and leaves an impression on a person's mind.\n\n*(Adapted from Wikipedia)*",
+   "chapter": "Reading Comprehension",
+   "subtopic": "General Passages",
+   "difficulty": "Easy",
+   "solution": "R recalls the predictions that came true and forgets the ones that failed. Remembering evidence selectively to fit an expectation is what the passage calls 'selective recall' or 'confirmatory memory'."
+  },
+  {
+   "n": 7,
+   "subject": "General",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "While plotting results of the experiment on a graph, a student realised that 6 data points out of 9 lie exactly along a straight line but other 3 points are off the best fit line. She showed the graph to her teacher and argued that the 3 points are not lying on the same line as she might have been careless while taking those readings. This is an example of",
+   "options": [
+    {
+     "label": "A",
+     "text": "wishful thinking."
+    },
+    {
+     "label": "B",
+     "text": "confirmatory memory."
+    },
+    {
+     "label": "C",
+     "text": "biased search for information."
+    },
+    {
+     "label": "D",
+     "text": "biased interpretation."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "context": "Confirmation bias is the tendency to favour information in a way that confirms one's pre-existing beliefs. This tendency is stronger for emotionally charged issues and for deeply entrenched beliefs. Explanations for the observed biases include wishful thinking and the limited human capacity to process information. Another explanation is that people are weighing up the costs of being wrong, rather than investigating in a scientific way. Even scientists are prone to confirmation biases.\n\nSome confirmation biases can originate from a 'biased search for information'. Experiments have found repeatedly that people tend to test hypotheses in a one-sided way, by searching for evidence consistent with their current hypotheses. Even a small change in a research question's wording can affect how people search through available information, and hence the conclusions they reach. Personality traits influence and interact with biased search processes.\n\nConfirmation biases are not limited to the collection of evidence. Even if two individuals have the same information, the way they interpret it can be biased. We call it as 'biased interpretation'. People set higher standards of evidence for hypotheses that go against their current expectations. This effect, known as 'disconfirmation bias', has been established by several experiments.\n\nPeople may also remember evidence selectively to reinforce their expectations, even if they gather and interpret evidence in a neutral manner. This effect is called 'selective recall', 'confirmatory memory', or 'access-biased memory'. Although there is no conclusive theory to explain how this works, one can say that information matching to prior expectations will be more easily stored and recalled than information that does not match, unless the new information is too startling and leaves an impression on a person's mind.\n\n*(Adapted from Wikipedia)*",
+   "chapter": "Reading Comprehension",
+   "subtopic": "General Passages",
+   "difficulty": "Moderate",
+   "solution": "She already has all nine readings; she trusts the six that fit her expected line and explains away the three that do not. Holding evidence against an expectation to a higher standard is 'biased interpretation' (disconfirmation bias) in the passage."
+  },
+  {
+   "n": 8,
+   "subject": "General",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "In a game, player P had to guess name of the personality that player Q had in mind, through a series of yes/no questions. Through previous questions, P knew that the chosen personality was a male freedom fighter who followed principle of non-violence. Player P thought that the given personality was 'Mahatma Gandhi'. To be sure, he posed the next question, \"Does the surname of the person start with letter G?\" Posing of this question is an example of",
+   "options": [
+    {
+     "label": "A",
+     "text": "confirmatory memory."
+    },
+    {
+     "label": "B",
+     "text": "biased search for information."
+    },
+    {
+     "label": "C",
+     "text": "biased interpretation."
+    },
+    {
+     "label": "D",
+     "text": "wishful thinking."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "context": "Confirmation bias is the tendency to favour information in a way that confirms one's pre-existing beliefs. This tendency is stronger for emotionally charged issues and for deeply entrenched beliefs. Explanations for the observed biases include wishful thinking and the limited human capacity to process information. Another explanation is that people are weighing up the costs of being wrong, rather than investigating in a scientific way. Even scientists are prone to confirmation biases.\n\nSome confirmation biases can originate from a 'biased search for information'. Experiments have found repeatedly that people tend to test hypotheses in a one-sided way, by searching for evidence consistent with their current hypotheses. Even a small change in a research question's wording can affect how people search through available information, and hence the conclusions they reach. Personality traits influence and interact with biased search processes.\n\nConfirmation biases are not limited to the collection of evidence. Even if two individuals have the same information, the way they interpret it can be biased. We call it as 'biased interpretation'. People set higher standards of evidence for hypotheses that go against their current expectations. This effect, known as 'disconfirmation bias', has been established by several experiments.\n\nPeople may also remember evidence selectively to reinforce their expectations, even if they gather and interpret evidence in a neutral manner. This effect is called 'selective recall', 'confirmatory memory', or 'access-biased memory'. Although there is no conclusive theory to explain how this works, one can say that information matching to prior expectations will be more easily stored and recalled than information that does not match, unless the new information is too startling and leaves an impression on a person's mind.\n\n*(Adapted from Wikipedia)*",
+   "chapter": "Reading Comprehension",
+   "subtopic": "General Passages",
+   "difficulty": "Moderate",
+   "solution": "P tests his hypothesis by asking only for evidence that would agree with it (a surname starting with G), rather than a question that could rule Gandhi out. Testing a hypothesis in this one-sided way is the passage's 'biased search for information'."
+  },
+  {
+   "n": 9,
+   "subject": "General",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "The statement that **cannot** be deduced from the data is",
+   "options": [
+    {
+     "label": "A",
+     "text": "The percentage of affluent and poor income families (across education levels) have a negative correlation."
+    },
+    {
+     "label": "B",
+     "text": "Majority of affluent families have attained at least higher secondary education."
+    },
+    {
+     "label": "C",
+     "text": "At least higher secondary level of education in the family implies greater likelihood of higher family income and vice versa."
+    },
+    {
+     "label": "D",
+     "text": "Family income is not a definitive indicator of attaining higher education level."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "context": "The chart shows the relation between family income and the highest education level of at least one person in that family across households in India (adapted from: NFHS unit level data, Mint research). Study the chart carefully to answer the following questions:",
+   "figure": true,
+   "crop": {
+    "page": 6,
+    "box": [
+     0.1297,
+     0.6908,
+     0.5714,
+     0.885
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Logical and Quantitative Reasoning",
+   "subtopic": "Data Interpretation",
+   "difficulty": "Moderate",
+   "solution": "Each bar splits the families of ONE education level by income. The chart never says how many families sit at each education level, so it cannot tell how affluent families as a whole are spread across education levels. (B) needs exactly that.\n\nThe rest can be read off: as the affluent share rises from 'No education' to 'Atleast higher secondary', the poor share falls (A); the affluent share is highest and the poor share lowest at the top level (C); and every income group appears at every education level (D)."
+  },
+  {
+   "n": 10,
+   "subject": "General",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "Choose the **incorrect** statement with respect to the middle income families.",
+   "options": [
+    {
+     "label": "A",
+     "text": "it has higher representation among families with secondary education compared to other income groups."
+    },
+    {
+     "label": "B",
+     "text": "ratio of middle income families to affluent families drops with increase in education level."
+    },
+    {
+     "label": "C",
+     "text": "it is the largest group across all education levels."
+    },
+    {
+     "label": "D",
+     "text": "it is the largest group with no education."
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "context": "The chart shows the relation between family income and the highest education level of at least one person in that family across households in India (adapted from: NFHS unit level data, Mint research). Study the chart carefully to answer the following questions:",
+   "figure": true,
+   "crop": {
+    "page": 6,
+    "box": [
+     0.1297,
+     0.6908,
+     0.5714,
+     0.885
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Logical and Quantitative Reasoning",
+   "subtopic": "Data Interpretation",
+   "difficulty": "Easy",
+   "solution": "In the 'Atleast higher secondary' bar, affluent families take about 54% and middle income about 44%, so middle income is not the largest group there.\n\nThe others hold: at Secondary middle income is about 67%; the middle-to-affluent ratio falls from very large (No education) to below 1 (Atleast higher secondary); and with no education middle income is about 55% against about 43% poor."
+  },
+  {
+   "n": 11,
+   "subject": "Biology",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "Cladogram is a diagram used to represent the evolutionary relationship between groups of organisms. The following cladogram shows relationship between some groups of vertebrates. From the options provided, identify the features that denote **M**, **N**, **O**, **P**, **Q** and **R** in the correct order.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Vertebrae, Bony skeleton, Four limbs, Amniotic egg, Eggs with shells, Hair"
+    },
+    {
+     "label": "B",
+     "text": "Vertebrae, Four limbs, Bony skeleton, Amniotic egg, Hair, Eggs with shells"
+    },
+    {
+     "label": "C",
+     "text": "Vertebrae, Bony skeleton, Amniotic egg, Four limbs, Eggs with shells, Hair"
+    },
+    {
+     "label": "D",
+     "text": "Vertebrae, Bony skeleton, Four limbs, Hair, Eggs with shells, Amniotic egg"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 7,
+    "box": [
+     0.2033,
+     0.3846,
+     0.5549,
+     0.5556
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Animal Kingdom",
+   "subtopic": "Hemichordata and Chordata",
+   "difficulty": "Moderate",
+   "solution": "Read the cladogram from the base, each mark adding a feature shared by every group above it:\n\n- M (all, sharks included): vertebrae.\n- N (from ray-finned fish on, not sharks, whose skeleton is cartilage): bony skeleton.\n- O (from amphibians on): four limbs.\n- P (crocodiles, birds, rodents, primates, not amphibians): amniotic egg.\n- Q (crocodiles and birds only): eggs with hard shells.\n- R (rodents and primates only): hair."
+  },
+  {
+   "n": 12,
+   "subject": "Biology",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "The biomass pyramids of three ecosystems are represented below.\n\nThe ecosystems most likely are:",
+   "options": [
+    {
+     "label": "A",
+     "text": "**M**: Deciduous forest, **N**: Marine, **O**: Grassland"
+    },
+    {
+     "label": "B",
+     "text": "**M**: Marine, **N**: Deciduous forest, **O**: Grassland"
+    },
+    {
+     "label": "C",
+     "text": "**M**: Grassland, **N**: Deciduous forest, **O**: Marine"
+    },
+    {
+     "label": "D",
+     "text": "**M**: Grassland, **N**: Marine, **O**: Deciduous forest"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 8,
+    "box": [
+     0.1758,
+     0.0769,
+     0.6593,
+     0.143
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Ecosystem",
+   "subtopic": "Ecological Pyramids",
+   "difficulty": "Easy",
+   "solution": "- N is inverted at the base: the producers (phytoplankton) weigh less at any moment than the consumers they feed, which happens in the sea. N is marine.\n- M has a huge producer layer under very thin consumer layers: the standing wood of trees dwarfs the animals living on them. M is the forest.\n- O is upright with consumers a sizeable fraction of the producers, as in a grassland, where grazers eat much of the grass."
+  },
+  {
+   "n": 13,
+   "subject": "Biology",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "Trypsin is a digestive enzyme of serine protease group. It is considered an endopeptidase, i.e., the cleavage occurs within the polypeptide chain rather than at the terminal amino acids located at the ends of polypeptides. Trypsin cleaves peptide chains mainly at the carboxyl side of the amino acids lysine (**K**) or arginine (**R**), except when either is followed by proline (**P**) on the C-terminal side or preceded by aspartic acid (**D**) on the N-terminal side. It is also known that only surface-accessible 'K' or 'R' are cleaved by the enzyme. Otherwise cleavable amino acids, 'K' and/or 'R' if buried inside, cannot be recognized and cleaved by the enzyme trypsin. A fragment of a protein has the following sequence of amino acids that may lead to two different structures **P1** and **P2** from the same peptide. In **P1**, the peptide is linear; while in **P2**, the peptide is folded with \\(26^{th}\\) amino acid lysine (**K**) buried inside.\n\n\\(\\text{H}_2\\text{N-A-R-C-E-G-K-H-I-N-D-R-L-L-R-M-V-K-M-F-H-R-I-G-S-C-K-P-S-T-W-Y-V-C-E-G-R-P-H-I-N-D-COOH}\\)\n\nFollowing a trypsin digestion, the number of peptide fragments that will be formed for **P1** and **P2**, respectively are",
+   "options": [
+    {
+     "label": "A",
+     "text": "2, 2"
+    },
+    {
+     "label": "B",
+     "text": "4, 5"
+    },
+    {
+     "label": "C",
+     "text": "6, 6"
+    },
+    {
+     "label": "D",
+     "text": "5, 5"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "figure": true,
+   "crop": {
+    "page": 8,
+    "box": [
+     0.1264,
+     0.5354,
+     0.6538,
+     0.5625
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Biomolecules",
+   "subtopic": "Enzymes",
+   "difficulty": "Moderate",
+   "solution": "Number the residues from the N-terminus (A = 1). The K and R positions are R2, K6, R11, R14, K17, R21, K26 and R36.\n\n- R2, K6, R14, K17, R21: cleaved (none is followed by P or preceded by D).\n- R11: preceded by D10, not cleaved.\n- K26: followed by P27, not cleaved.\n- R36: followed by P37, not cleaved.\n\nFive cuts give 6 fragments in P1. In P2 only K26 is buried, and it was not a cutting site anyway, so P2 also gives 6."
+  },
+  {
+   "n": 14,
+   "subject": "Biology",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "Mammalian sperm cells are highly specialized male gametes produced only for the function of fertilization. During spermatogenesis, these cells lose several subcellular entities and retain only those which are absolutely essential. Therefore, the mature sperm cells from humans will contain",
+   "options": [
+    {
+     "label": "A",
+     "text": "70S Ribosomes, Centrosome and Microtubules."
+    },
+    {
+     "label": "B",
+     "text": "80S Ribosomes, Mitochondria and Vesicles."
+    },
+    {
+     "label": "C",
+     "text": "55S Ribosomes, Centrosome and Vesicles."
+    },
+    {
+     "label": "D",
+     "text": "55S Ribosomes, Mitochondria and Microtubules."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Human Reproduction",
+   "subtopic": "Gametogenesis",
+   "difficulty": "Moderate",
+   "solution": "A mature sperm sheds almost all its cytoplasm, and with it the cytoplasmic 80S ribosomes and most vesicles. It keeps:\n\n- mitochondria in the middle piece, to power swimming, and with them their own 55S ribosomes (mammalian mitochondrial ribosomes are 55S);\n- microtubules in the axoneme of the tail.\n\n70S ribosomes belong to bacteria, not human cells."
+  },
+  {
+   "n": 15,
+   "subject": "Biology",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "If the ratio (A+G)/(T+C) in one strand of DNA is 0.7, the same ratio in the complementary strand will be",
+   "options": [
+    {
+     "label": "A",
+     "text": "1.43"
+    },
+    {
+     "label": "B",
+     "text": "0.43"
+    },
+    {
+     "label": "C",
+     "text": "2.43"
+    },
+    {
+     "label": "D",
+     "text": "0.30"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Molecular Basis of Inheritance",
+   "subtopic": "The DNA",
+   "difficulty": "Easy",
+   "solution": "A pairs with T and G with C, so the A + G of one strand equals the T + C of the other. The complementary strand's ratio is the reciprocal: \\(\\dfrac{1}{0.7} \\approx 1.43\\)."
+  },
+  {
+   "n": 16,
+   "subject": "Biology",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "The second half of the distal tubule and the cortical collecting tubule of kidneys are equipped with the Principal and Intercalated cells. Of these, the Principal cells reabsorb \\(\\text{Na}^+\\) and excrete \\(\\text{K}^+\\) and are equipped with receptors for the hormone aldosterone. In primary hyperaldosteronism disease, there is an excess production of aldosterone which causes high blood pressure and \\(\\text{K}^+\\) imbalance. Spironolactone, a diuretic drug is generally used to treat these conditions. Choose the correct option for the mode of action of Spironolactone.",
+   "options": [
+    {
+     "label": "A",
+     "text": "It stimulates effect of aldosterone on \\(\\text{Na}^+\\) excretion and \\(\\text{K}^+\\) reabsorption"
+    },
+    {
+     "label": "B",
+     "text": "It inhibits effect of aldosterone on \\(\\text{Na}^+\\) excretion and \\(\\text{K}^+\\) reabsorption"
+    },
+    {
+     "label": "C",
+     "text": "It stimulates effect of aldosterone on \\(\\text{Na}^+\\) reabsorption and \\(\\text{K}^+\\) excretion"
+    },
+    {
+     "label": "D",
+     "text": "It inhibits effect of aldosterone on \\(\\text{Na}^+\\) reabsorption and \\(\\text{K}^+\\) excretion"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Excretory Products and their Elimination",
+   "subtopic": "Regulation of Kidney Function",
+   "difficulty": "Moderate",
+   "solution": "Aldosterone makes the principal cells reabsorb Na⁺ (water follows, raising blood pressure) and excrete K⁺. To treat excess aldosterone, a diuretic must block that effect: spironolactone blocks the aldosterone receptor, so less Na⁺ is reabsorbed (more salt and water leave, pressure falls) and less K⁺ is lost."
+  },
+  {
+   "n": 17,
+   "subject": "Biology",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "In a plant, red flower colour is dominant over white, tall stem is dominant over dwarf and round seed shape is dominant over wrinkled. A plant that is heterozygous for all three characters was allowed to self-fertilize. What is the proportion of the offspring expected to be homozygous for red flower colour, homozygous for tall stem and heterozygous for seed shape?",
+   "options": [
+    {
+     "label": "A",
+     "text": "1/4"
+    },
+    {
+     "label": "B",
+     "text": "1/8"
+    },
+    {
+     "label": "C",
+     "text": "1/32"
+    },
+    {
+     "label": "D",
+     "text": "1/16"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Principles of Inheritance and Variation",
+   "subtopic": "Inheritance of Two Genes",
+   "difficulty": "Easy",
+   "solution": "Each gene segregates independently in the self-cross \\(Aa \\times Aa\\): homozygous dominant \\(\\tfrac{1}{4}\\), heterozygous \\(\\tfrac{1}{2}\\).\n\n\\(RR \\cdot TT \\cdot Ss = \\dfrac{1}{4} \\times \\dfrac{1}{4} \\times \\dfrac{1}{2} = \\dfrac{1}{32}\\)."
+  },
+  {
+   "n": 18,
+   "subject": "Biology",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "Which of the following statements about photosynthesis and respiration are correct?\n\n(i) Both photosynthesis and respiration produce ATP.\n\n(ii) Respiration is an exothermic process, while photosynthesis is an endothermic one.\n\n(iii) Respiration and photosynthesis are linked in the mitochondria through oxaloacetate-malate transformations.\n\n(iv) Respiration produces NADPH, while Photosynthesis produces NADH.",
+   "options": [
+    {
+     "label": "A",
+     "text": "(i), (ii) and (iii)"
+    },
+    {
+     "label": "B",
+     "text": "(i), (iii) and (iv)"
+    },
+    {
+     "label": "C",
+     "text": "(i), (ii) and (iv)"
+    },
+    {
+     "label": "D",
+     "text": "(ii), (iii) and (iv)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Respiration in Plants",
+   "subtopic": "Aerobic Respiration",
+   "difficulty": "Moderate",
+   "solution": "- (i) True: photophosphorylation in the chloroplast and oxidative phosphorylation in the mitochondrion both make ATP.\n- (ii) True: respiration releases the energy that photosynthesis stores from light.\n- (iii) True: reducing power made in the chloroplast is exported as malate (the malate-oxaloacetate shuttle) and oxidised back to oxaloacetate in the mitochondria.\n- (iv) False, reversed: the light reactions make NADPH, while respiration makes NADH.\n\nOnly option (A) leaves out (iv)."
+  },
+  {
+   "n": 19,
+   "subject": "Biology",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "When antibodies are mixed with their corresponding antigens present on the surface of animal cells, erythrocytes, or bacteria, they cross-link these objects to form visible clumps. This serological reaction is called as agglutination and is very similar to the precipitation reaction. Both reactions are specific because they depend on the specific antibody and antigen pair. Antigens involved in precipitation reaction are much smaller and more soluble than those involved in agglutination making the latter reaction easily detectable. Which of the following options is best suited to make the precipitation reaction more easily detectable?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Decreasing the affinity of the antibody for the antigen."
+    },
+    {
+     "label": "B",
+     "text": "Attaching soluble antigens to large, inert carriers such as erythrocytes or latex beads."
+    },
+    {
+     "label": "C",
+     "text": "Increasing the ionic strength of the reaction solution."
+    },
+    {
+     "label": "D",
+     "text": "Performing the experiment at lower temperature such as 4°C."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Human Health and Disease",
+   "subtopic": "Immunity",
+   "difficulty": "Easy",
+   "solution": "Agglutination is easy to see because the antigens sit on large particles, so cross-linking makes big clumps. Coating soluble antigens onto large inert particles (red cells, latex beads) turns a faint precipitation into a visible agglutination (passive agglutination).\n\nLowering affinity weakens the binding; high salt and cold slow or disturb the reaction rather than making it visible."
+  },
+  {
+   "n": 20,
+   "subject": "Biology",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "Differential centrifugation is a technique used to separate cell components on the basis of size and density. The larger and denser components experience the greatest centrifugal force and sediment to form a pellet at the bottom of the tube; while smaller, less dense components remain in suspension above, a portion called the supernatant. Repeated centrifugation at progressively higher speeds will fractionate cell homogenates into their components.\n\nFour researchers (**P**, **Q**, **R** and **S**) jointly perform the centrifugation procedure from human liver cells to study electron transport chain, protein synthesis, tubulin polymerization, and cytochrome P450, respectively. Identify the pellet used by the researchers for their respective experiments.",
+   "options": [
+    {
+     "label": "A",
+     "text": "**P**: Pellet 2, **Q**: Pellet 4, **R**: Pellet 1, **S**: Pellet 3"
+    },
+    {
+     "label": "B",
+     "text": "**P**: Pellet 1, **Q**: Pellet 4, **R**: Pellet 3, **S**: Pellet 2"
+    },
+    {
+     "label": "C",
+     "text": "**P**: Pellet 1, **Q**: Pellet 2, **R**: Pellet 3, **S**: Pellet 4"
+    },
+    {
+     "label": "D",
+     "text": "**P**: Pellet 1, **Q**: Pellet 3, **R**: Pellet 2, **S**: Pellet 4"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 11,
+    "box": [
+     0.1264,
+     0.1235,
+     0.6593,
+     0.2261
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Cell: The Unit of Life",
+   "subtopic": "An Overview of Cell",
+   "difficulty": "Moderate",
+   "solution": "The usual fractions, from slowest to fastest spin:\n\n- Pellet 1 (low speed): nuclei, unbroken cells and the heavy cytoskeleton with centrosomes, the tubulin study (R).\n- Pellet 2 (medium speed): mitochondria, the electron transport chain (P).\n- Pellet 3 (high speed): microsomes, fragments of endoplasmic reticulum, where cytochrome P450 sits (S).\n- Pellet 4 (very high speed): ribosomes, protein synthesis (Q).\n\nOnly option (A) puts P on the mitochondrial pellet."
+  },
+  {
+   "n": 21,
+   "subject": "Biology",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "A sex-linked recessive gene in humans produces color-blind men when hemizygous (\\(X^{cb}Y\\)), and color-blind women when homozygous (\\(X^{cb}X^{cb}\\)). A non-linked, autosomal, but sex-influenced gene for pattern baldness is dominant in men (BB or Bb) and is only manifested in women when they are homozygous dominant (BB). A heterozygous bald, color-blind man marries a non-bald woman with normal vision whose father was non-bald and color-blind and whose mother was bald with normal vision. Choose the correct option(s) for the phenotypic expectations for their children.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Non-bald, normal vision daughters are 3:8; Non-bald, normal vision sons are 1:8"
+    },
+    {
+     "label": "B",
+     "text": "Non-bald, color-blind daughters are 3:8; Non-bald, color-blind sons are 1:8"
+    },
+    {
+     "label": "C",
+     "text": "Bald, normal vision daughters are 1:8; Bald, normal vision sons are 3:8"
+    },
+    {
+     "label": "D",
+     "text": "Bald, color-blind daughters are 1:8; Bald, color-blind sons are 3:8"
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "chapter": "Principles of Inheritance and Variation",
+   "subtopic": "Sex Determination",
+   "difficulty": "Hard",
+   "solution": "The man is \\(Bb\\,X^{cb}Y\\). The woman's father was non-bald (a man, so \\(bb\\)) and colour-blind (\\(X^{cb}Y\\)); her mother was bald (a woman, so \\(BB\\)) with normal vision. She is therefore \\(Bb\\,XX^{cb}\\).\n\n- Baldness: \\(Bb \\times Bb\\) gives \\(BB : Bb : bb = 1 : 2 : 1\\). Daughters are bald only as \\(BB\\) (\\(\\tfrac14\\)), sons as \\(BB\\) or \\(Bb\\) (\\(\\tfrac34\\)).\n- Vision: \\(X^{cb}Y \\times XX^{cb}\\) gives half normal and half colour-blind, among daughters and among sons alike.\n\nWithin each sex the fractions (read '3:8' as 3 in 8):\n\n- daughters: non-bald \\(\\tfrac34 \\times \\tfrac12 = \\tfrac38\\) for each vision; bald \\(\\tfrac14 \\times \\tfrac12 = \\tfrac18\\) for each;\n- sons: non-bald \\(\\tfrac14 \\times \\tfrac12 = \\tfrac18\\) for each; bald \\(\\tfrac34 \\times \\tfrac12 = \\tfrac38\\) for each.\n\nAll four statements match."
+  },
+  {
+   "n": 22,
+   "subject": "Biology",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "A purified linear double-stranded DNA fragment was independently subjected to five treatments using different restriction enzymes (RE) and the unique fragment sizes of DNA thus obtained were measured using conventional agarose gel electrophoresis. The results for such treatments are as depicted in the table below.\n\n| Treatment | Measured sizes of DNA fragments (kb) |\n|---|---|\n| No digestion | 9 |\n| Enzyme EcoRI | 2 and 7 |\n| Enzyme HindIII | 3 and 6 |\n| Enzyme HindIII and EcoRI | 1, 2, and 6 |\n| Enzyme NdeI | 4 and 5 |\n| Enzyme NdeI and EcoRI | 2, 3 and 4 |\n\nWhich of the following option(s) is/are correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "RE site for NdeI lies between those for HindIII and EcoRI."
+    },
+    {
+     "label": "B",
+     "text": "RE sites for EcoRI and NdeI are 3 kb apart."
+    },
+    {
+     "label": "C",
+     "text": "RE site for HindIII lies between those for EcoRI and NdeI."
+    },
+    {
+     "label": "D",
+     "text": "A double digestion with HindIII and NdeI would give rise to 2, 3 and 4 kb fragments."
+    }
+   ],
+   "key": [
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "C",
+    "D"
+   ],
+   "chapter": "Biotechnology: Principles and Processes",
+   "subtopic": "Restriction Enzymes",
+   "difficulty": "Moderate",
+   "solution": "Measure every site from the end nearer the EcoRI site.\n\n- EcoRI cuts at 2 kb (pieces 2 and 7).\n- HindIII cuts at 3 or 6; with EcoRI the pieces are 1, 2, 6, so it is at 3 (2 + 1).\n- NdeI cuts at 4 or 5; with EcoRI the pieces are 2, 3, 4, so it is at 5 (2 + 3).\n\nMap: EcoRI 2, HindIII 3, NdeI 5.\n\n- (A) False, (C) true: HindIII lies between EcoRI and NdeI.\n- (B) True: \\(5 - 2 = 3\\) kb.\n- (D) True: cuts at 3 and 5 give 3, 2 and 4 kb."
+  },
+  {
+   "n": 23,
+   "subject": "Biology",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "A transgenic crop plant (2n) was generated by transforming it with a kanamycin-resistant gene 'P' that integrates in its nuclear genome. Positive transformants were screened using this antibiotic as a selective agent. Southern blot analysis revealed a single copy insertion. Which of the following statement(s) is/are correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "P/- transgenic line can have stronger expression level of gene 'P' than the P/P transgenic line."
+    },
+    {
+     "label": "B",
+     "text": "If the transformants are selfed, the offspring will have either P/P, P/- or -/- genotypes."
+    },
+    {
+     "label": "C",
+     "text": "The Southern analysis band pattern for P/P and P/- will not be the same."
+    },
+    {
+     "label": "D",
+     "text": "P/P, P/- genotype plants should survive the selection."
+    }
+   ],
+   "key": [
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "C",
+    "D"
+   ],
+   "chapter": "Biotechnology and its Applications",
+   "subtopic": "Biotechnological Applications in Agriculture",
+   "difficulty": "Moderate",
+   "solution": "A single-copy transformant carries P on one chromosome of a pair: it is hemizygous, P/-.\n\n- (B) True: selfing P/- gives P/P, P/- and -/- in the ratio 1 : 2 : 1.\n- (C) True: P/P carries two copies of the insert, so its band is about twice as strong, and P/- also shows the band of the empty (uninserted) site when probed across it. The patterns differ.\n- (D) True: one copy of the resistance gene is enough to survive kanamycin.\n- (A) False: with the same insertion site, two copies of P give at least as much expression as one."
+  },
+  {
+   "n": 24,
+   "subject": "Biology",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "Approximately 400 million years ago, closely related fish species **Q** got separated from species **P** by continental drift. Species **Q** got confined in a small region where environmental temperature ranged between 4°C and 10°C. The species **P** got populated in a bigger region where the environmental temperature ranged between 24°C and 35°C. Genome sequencing and other physiological analyses established the following facts:\n\n| Characteristics | Species P | Species Q |\n|---|---|---|\n| Size of the whole genome | 30 billion base pair | 15 billion base pair |\n| Approximate number of total genes | 27,000 | 26,000 |\n| Total amount of non-coding DNA | 14 billion base pair | 2 billion base pair |\n| Maximum body weight | 45 Kg | 300 mg |\n| Maximum length | 6.6 feet | 27 mm |\n| Average weight | ~25 Kg | ~250 mg |\n| Average length of the adult | 1.6 feet | 2.4 inches |\n| Longevity | 10 years | 3-5 years |\n| Breeding duration | 3 months in a year | throughout the year |\n| Generation time | 3 years | 3 months |\n\nIn comparison to species **P**, which statement(s) is/are most likely to be correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Species **Q** has a high energy expenditure ratio (reproduction/muscle development)."
+    },
+    {
+     "label": "B",
+     "text": "Species **Q** achieved adaptive benefit by reducing its genome size and eliminating its redundant genes."
+    },
+    {
+     "label": "C",
+     "text": "Species **Q** makes more ATP and tends to spend less time for reproductive purposes."
+    },
+    {
+     "label": "D",
+     "text": "The missing genes in species **Q** may provide clues about regulation of body size and longevity."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "D"
+   ],
+   "chapter": "Evolution",
+   "subtopic": "Mechanism of Evolution",
+   "difficulty": "Moderate",
+   "solution": "- (A) True: Q stays tiny, breeds all year and has a 3-month generation time, so a large share of its energy goes to reproduction rather than to building muscle.\n- (B) True: Q's genome is half the size, with far less non-coding DNA (2 against 14 billion base pairs) and about 1,000 fewer genes, a slimmed genome suited to its small, fast life.\n- (C) False: Q breeds throughout the year, spending more time on reproduction, not less.\n- (D) True: the genes Q lacks, set against its small size and short life, point to genes that control body size and lifespan."
+  },
+  {
+   "n": 25,
+   "subject": "Biology",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "A group of researchers performed a genetic survey of two different human populations, one living in a deep tropical forest and the other in a faraway metropolitan city of the same country. Their haemoglobin genes were analyzed and classified as normal or sickle cell anaemic. Five years later, the same group of researchers performed another survey for the occurrence of malaria in these two populations. The reports are tabulated as follows:\n\n| Year 2010 | Forest | City |\n|---|---|---|\n| Total number of individuals in the population | 4020 | 40225 |\n| Number of individuals with normal haemoglobin gene | 990 | 40219 |\n| Number of individuals with sickle cell anaemia gene | 3030 | 06 |\n\n| Year 2015 | Forest | City |\n|---|---|---|\n| Total number of individuals in the population | 4455 | 42115 |\n| Number of individuals who had malaria in the last 5 years | 3516 | 4113 |\n| Number of individuals died due to anaemia in the last 5 years | 35 | 355 |\n\nSickle cell anaemia manifests in an individual because of a defective haemoglobin gene. Assuming that the rate of exposure to malarial parasites remains constant both in forest and in the city during the last 100 years, and other compounding factors do not exist, which of the following statement(s) is/are most likely to be correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The percentage of individuals dying due to anaemia in both forest and city is almost the same."
+    },
+    {
+     "label": "B",
+     "text": "Individuals carrying gene for sickle cell anaemia are better protected against malaria."
+    },
+    {
+     "label": "C",
+     "text": "Malarial infection is independent of the haemoglobin gene."
+    },
+    {
+     "label": "D",
+     "text": "Individuals carrying gene for normal haemoglobin are better protected against malaria."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "chapter": "Evolution",
+   "subtopic": "Mechanism of Evolution",
+   "difficulty": "Hard",
+   "solution": "- (A) True: anaemia deaths are \\(\\tfrac{35}{4455} \\approx 0.8\\%\\) in the forest and \\(\\tfrac{355}{42115} \\approx 0.8\\%\\) in the city.\n- (C) True: infection itself does not depend on the gene. In the forest, where about 75% carry the sickle gene, about 79% still caught malaria.\n- (B) True: carriers survive malaria better. That is why the gene, harmful in itself, has risen to about 75% in the forest, where malaria is constant and heavy (79% infected in 5 years), but stays near zero in the city (about 10% infected).\n- (D) False: it is the other way round."
+  },
+  {
+   "n": 26,
+   "subject": "Chemistry",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "The following reaction involves sequentially",
+   "options": [
+    {
+     "label": "A",
+     "text": "3 Aldol reactions and 1 Cannizzaro reaction"
+    },
+    {
+     "label": "B",
+     "text": "3 Cannizzaro reactions and 1 Aldol reaction"
+    },
+    {
+     "label": "C",
+     "text": "3 Aldol reactions and 2 Cannizzaro reactions"
+    },
+    {
+     "label": "D",
+     "text": "2 Cannizzaro reactions and 2 Aldol reactions"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 14,
+    "box": [
+     0.1758,
+     0.3823,
+     0.6593,
+     0.4398
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Chemical Reactions of Aldehydes and Ketones",
+   "difficulty": "Moderate",
+   "solution": "The product is pentaerythritol, \\(\\text{C(CH}_2\\text{OH)}_4\\).\n\n- Acetaldehyde has three \\(\\alpha\\)-hydrogens. Three crossed aldol additions with HCHO replace them by \\(\\text{CH}_2\\text{OH}\\) groups: \\(\\text{(HOCH}_2)_3\\text{C-CHO}\\).\n- This aldehyde has no \\(\\alpha\\)-hydrogen left. A crossed Cannizzaro reaction with the fourth HCHO reduces its CHO to \\(\\text{CH}_2\\text{OH}\\), while HCHO is oxidised to formate.\n\nThree aldol reactions, then one Cannizzaro reaction."
+  },
+  {
+   "n": 27,
+   "subject": "Chemistry",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "The set of quadrilaterals (**K**, **L**, **M**, **N** and **O**) representing the correct unit cell in the lattice given below is",
+   "options": [
+    {
+     "label": "A",
+     "text": "M, N and O"
+    },
+    {
+     "label": "B",
+     "text": "K, L and O"
+    },
+    {
+     "label": "C",
+     "text": "K, N and O"
+    },
+    {
+     "label": "D",
+     "text": "K, L and M"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "figure": true,
+   "crop": {
+    "page": 14,
+    "box": [
+     0.2582,
+     0.6706,
+     0.5,
+     0.8361
+    ]
+   },
+   "watermark": "none",
+   "chapter": "The Solid State",
+   "subtopic": "Crystal Lattices and Unit Cells",
+   "difficulty": "Moderate",
+   "solution": "A unit cell must repeat, by translations alone, to rebuild the whole lattice. For this square lattice of spacing \\(a\\), that means its edges are lattice translations and it holds exactly one lattice point, so its area is \\(a^2\\).\n\n- K: a square of side \\(a\\) with lattice points at its corners. Correct.\n- N: the same square shifted so a lattice point sits inside it. Shifting the origin does not change the cell. Correct.\n- O: a parallelogram with base \\(a\\) and height \\(a\\), edges joining lattice points. Area \\(a^2\\). Correct.\n- L: smaller than \\(a \\times a\\) and holds no lattice point. Wrong.\n- M: larger than \\(a \\times a\\) and holds four lattice points, so its translations do not reach every point. Wrong."
+  },
+  {
+   "n": 28,
+   "subject": "Chemistry",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "The transition metal M in the diamagnetic complex, \\([\\text{M(CN)}_6]^{3-}\\), is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ni"
+    },
+    {
+     "label": "B",
+     "text": "Co"
+    },
+    {
+     "label": "C",
+     "text": "Fe"
+    },
+    {
+     "label": "D",
+     "text": "Zn"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Coordination Compounds",
+   "subtopic": "Bonding in Coordination Compounds",
+   "difficulty": "Easy",
+   "solution": "Six \\(\\text{CN}^-\\) ligands give \\(-6\\), so M is \\(+3\\).\n\n- \\(\\text{Co}^{3+}\\) is \\(d^6\\). Cyanide is a strong-field ligand, so all six electrons pair in \\(t_{2g}\\): \\(t_{2g}^6\\), diamagnetic.\n- \\(\\text{Fe}^{3+}\\) is \\(d^5\\), with one unpaired electron even in the strong field.\n- \\(\\text{Ni}^{3+}\\) (\\(d^7\\)) also has an unpaired electron, and \\(\\text{Zn}\\) does not form a stable \\(+3\\) ion."
+  },
+  {
+   "n": 29,
+   "subject": "Chemistry",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "Consider the chemical equilibrium \\(\\text{A(s)} \\rightleftharpoons \\text{B(s)} + \\text{C(g)}\\) inside a vessel fitted with a movable piston at temperature T. The correct plot corresponding to volume change (assuming ideal gas behavior) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(1/P\\) against \\(V\\): a rising straight line"
+    },
+    {
+     "label": "B",
+     "text": "\\(PV\\) against \\(V\\): a horizontal line"
+    },
+    {
+     "label": "C",
+     "text": "\\(P\\) against \\(V\\): a falling curve"
+    },
+    {
+     "label": "D",
+     "text": "\\(PV\\) against \\(V\\): a rising straight line"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 15,
+     "box": [
+      0.1813,
+      0.4211,
+      0.4308,
+      0.5664
+     ]
+    },
+    {
+     "page": 15,
+     "box": [
+      0.1813,
+      0.5804,
+      0.4341,
+      0.7242
+     ]
+    },
+    {
+     "page": 15,
+     "box": [
+      0.1813,
+      0.7304,
+      0.4341,
+      0.8741
+     ]
+    },
+    {
+     "page": 16,
+     "box": [
+      0.1813,
+      0.0505,
+      0.4341,
+      0.1943
+     ]
+    }
+   ],
+   "chapter": "Equilibrium",
+   "subtopic": "Heterogeneous Equilibria",
+   "difficulty": "Moderate",
+   "solution": "Only C is a gas, so \\(K_p = p_C\\). At fixed T, as long as solid A is present the pressure in the vessel is pinned at \\(K_p\\), whatever the volume: moving the piston out makes more A decompose, moving it in turns C back to solid.\n\nWith \\(P\\) constant, \\(PV = K_pV\\) grows in proportion to \\(V\\): a rising straight line.\n\n- (A) would need \\(1/P\\) to change with \\(V\\); it does not.\n- (B) and (C) describe a fixed amount of gas obeying Boyle's law, not a gas in equilibrium with solids."
+  },
+  {
+   "n": 30,
+   "subject": "Chemistry",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "The number of optically active compound(s) obtained upon complete ozonolysis of the following optically active compound is",
+   "options": [
+    {
+     "label": "A",
+     "text": "4"
+    },
+    {
+     "label": "B",
+     "text": "1"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "figure": true,
+   "crop": {
+    "page": 16,
+    "box": [
+     0.3077,
+     0.3287,
+     0.4615,
+     0.4064
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Hydrocarbons",
+   "subtopic": "Alkenes",
+   "difficulty": "Hard",
+   "solution": "The ring has 14 carbons with four C=C bonds and four \\(\\text{CH(CH}_3)\\) groups. Ozonolysis cuts every C=C into two CHO groups, leaving four fragments:\n\n- the two \\(\\text{CH(CH}_3)\\) groups on the right, each between two double bonds, give \\(\\text{OHC-CH(CH}_3)\\text{-CHO}\\) (twice). Its two CHO groups are identical, so it is achiral;\n- the two \\(\\text{CH(CH}_3)\\) groups on the left, each between a double bond and a \\(\\text{CH}_2\\), give \\(\\text{OHC-CH(CH}_3)\\text{-CH}_2\\text{-CHO}\\) (twice), which is chiral.\n\nThe two left stereocentres are drawn as mirror images across the horizontal line with the methyl changed from wedge to hash; the two changes cancel, so both have the same configuration. Both chiral fragments are the same enantiomer: one optically active compound."
+  },
+  {
+   "n": 31,
+   "subject": "Chemistry",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "The major product or the mixture of products (X) of the following reaction is",
+   "options": [
+    {
+     "label": "A",
+     "text": "the two enantiomers of (1-fluoroethyl)benzene, 50% each"
+    },
+    {
+     "label": "B",
+     "text": "(1-bromoethyl)benzene with the same configuration (major) and one enantiomer of (1-fluoroethyl)benzene (minor)"
+    },
+    {
+     "label": "C",
+     "text": "(1-fluoroethyl)benzene with the configuration of the starting bromide"
+    },
+    {
+     "label": "D",
+     "text": "(1-fluoroethyl)benzene with the inverted configuration"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 16,
+    "box": [
+     0.2692,
+     0.6138,
+     0.522,
+     0.6605
+    ]
+   },
+   "watermark": "none",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 16,
+     "box": [
+      0.1813,
+      0.6721,
+      0.4011,
+      0.7552
+     ]
+    },
+    {
+     "page": 16,
+     "box": [
+      0.1813,
+      0.7576,
+      0.4011,
+      0.8407
+     ]
+    },
+    {
+     "page": 16,
+     "box": [
+      0.1802,
+      0.8485,
+      0.3022,
+      0.9153
+     ]
+    },
+    {
+     "page": 17,
+     "box": [
+      0.189,
+      0.0435,
+      0.3022,
+      0.1134
+     ]
+    }
+   ],
+   "chapter": "Haloalkanes and Haloarenes",
+   "subtopic": "Chemical Reactions",
+   "difficulty": "Moderate",
+   "solution": "\\(\\text{Ag}^+\\) pulls the bromide off as AgBr. The secondary benzylic carbocation formed is planar and well stabilised by the ring, so this is an \\(S_N1\\) reaction. Fluoride attacks the flat cation equally from both faces, giving both enantiomers of the fluoride in equal amounts (racemisation)."
+  },
+  {
+   "n": 32,
+   "subject": "Chemistry",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "Two dilute solutions, A and B are prepared by dissolving two completely dissociable solutes, MA (Mol wt. X) and \\(\\text{M}'\\text{A}_2\\) (Mol wt. 2X) in water, respectively. Each solution contains \\(\\text{W}_2\\) g of the respective solute, dissolved in \\(\\text{W}_1\\) g of water. If the elevation of boiling point of A and B are measured to be \\(\\Delta\\text{T}_b(\\text{A})\\) and \\(\\Delta\\text{T}_b(\\text{B})\\) respectively, the ratio \\(\\Delta\\text{T}_b(\\text{A})/\\Delta\\text{T}_b(\\text{B})\\) would be",
+   "options": [
+    {
+     "label": "A",
+     "text": "3/2"
+    },
+    {
+     "label": "B",
+     "text": "4/3"
+    },
+    {
+     "label": "C",
+     "text": "2/3"
+    },
+    {
+     "label": "D",
+     "text": "1/3"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Solutions",
+   "subtopic": "Abnormal Molar Masses",
+   "difficulty": "Easy",
+   "solution": "\\(\\Delta T_b = iK_bm\\), and the molality is proportional to the moles of solute, the water being the same.\n\n- MA: \\(i = 2\\), moles \\(\\dfrac{W_2}{X}\\).\n- \\(\\text{M}'\\text{A}_2\\): \\(i = 3\\), moles \\(\\dfrac{W_2}{2X}\\).\n\n\\(\\dfrac{\\Delta T_b(\\text{A})}{\\Delta T_b(\\text{B})} = \\dfrac{2 \\cdot W_2/X}{3 \\cdot W_2/2X} = \\dfrac{4}{3}\\)."
+  },
+  {
+   "n": 33,
+   "subject": "Chemistry",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "The most popular bone cement is a synthetic polymer having the fragment structure as given below.\n\nThe monomer(s) of the above polymer is/are",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\text{CH}_3\\text{CH=CH-COOCH}_3\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\text{CH}_3\\text{CH=CH}_2 + \\text{CH}_2\\text{=CHCOOCH}_3\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\text{CH}_2\\text{=C(CH}_3)\\text{COOCH}_3\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\text{CH}_2\\text{O} + \\text{CH}_3\\text{CH}_2\\text{COOCH}_3\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "figure": true,
+   "crop": {
+    "page": 17,
+    "box": [
+     0.2912,
+     0.5089,
+     0.4945,
+     0.5804
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Polymers",
+   "subtopic": "Commercially Important Polymers",
+   "difficulty": "Easy",
+   "solution": "The repeating unit is \\(\\text{-CH}_2\\text{-C(CH}_3)(\\text{COOCH}_3)\\text{-}\\): every other backbone carbon carries both a methyl and an ester group. That is poly(methyl methacrylate), made by addition polymerisation of methyl methacrylate, \\(\\text{CH}_2\\text{=C(CH}_3)\\text{COOCH}_3\\)."
+  },
+  {
+   "n": 34,
+   "subject": "Chemistry",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "Nitrogen is known to form a variety of oxides and oxyacids. NO and \\(\\text{N}_2\\text{O}\\) are unstable, while \\(\\text{NO}_2\\) is a stable oxide. \\(\\text{NO}_2\\) is a brown acidic gas at room temperature and on cooling below 20 °C gives \\(\\text{N}_2\\text{O}_4\\). \\(\\text{NO}_2/\\text{N}_2\\text{O}_4\\) dissolves in water to give nitric acid. \\(\\text{N}_2\\text{O}_4\\) reacts with NO to form \\(\\text{N}_2\\text{O}_3\\). When some metals react with dil. \\(\\text{HNO}_3\\) at room temperature, oxides of nitrogen in lower oxidation states are formed. The correct statement is",
+   "options": [
+    {
+     "label": "A",
+     "text": "O-N-O bond angles in \\(\\text{N}_2\\text{O}_4\\) and \\(\\text{N}_2\\text{O}_3\\) are same."
+    },
+    {
+     "label": "B",
+     "text": "\\(\\text{NO}_2\\) dimerises to form \\(\\text{N}_2\\text{O}_4\\) due to redox reaction."
+    },
+    {
+     "label": "C",
+     "text": "The reaction of zinc with dil. \\(\\text{HNO}_3\\) produces \\(\\text{NO}_2\\)."
+    },
+    {
+     "label": "D",
+     "text": "When \\(\\text{N}_2\\text{O}_3\\) dissolves in water, it gives nitrous acid."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "The p-Block Elements",
+   "subtopic": "Group 15 Elements",
+   "difficulty": "Moderate",
+   "solution": "- (D) True: \\(\\text{N}_2\\text{O}_3\\) is the anhydride of nitrous acid, \\(\\text{N}_2\\text{O}_3 + \\text{H}_2\\text{O} \\rightarrow 2\\text{HNO}_2\\).\n- (A) False: \\(\\text{N}_2\\text{O}_4\\) is symmetric (two \\(\\text{NO}_2\\) units), while \\(\\text{N}_2\\text{O}_3\\) is \\(\\text{ON-NO}_2\\), with different groups on the two nitrogens; the angles differ.\n- (B) False: dimerisation pairs the odd electrons of two \\(\\text{NO}_2\\) molecules; nitrogen stays at \\(+4\\), so it is not redox.\n- (C) False: zinc with dilute nitric acid gives \\(\\text{N}_2\\text{O}\\) (or \\(\\text{NH}_4\\text{NO}_3\\) when very dilute); \\(\\text{NO}_2\\) comes from concentrated acid."
+  },
+  {
+   "n": 35,
+   "subject": "Chemistry",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "The ground state energy of hydrogen atom in the \\(n^{th}\\) stationary state is given by the expression \\(E_n = -(2\\pi^2)me^4/(n^2h^2)\\), where \\(m\\ (= m_e m_p/(m_e + m_p))\\) is the reduced mass, e is the electronic charge, and \\(m_e\\) and \\(m_p\\) are the mass of electron and proton, respectively. The ground state energy of hydrogen atom as calculated by this expression is -13.6 eV. If the first ionization potential of deuterium atom is \\(\\text{I}_\\text{D}\\), the correct statement is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\text{I}_\\text{D} = 27.2\\) eV."
+    },
+    {
+     "label": "B",
+     "text": "\\(\\text{I}_\\text{D} < 13.6\\) eV"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\text{I}_\\text{D} > 13.6\\) eV"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\text{I}_\\text{D} = 13.6\\) eV."
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Structure of Atom",
+   "subtopic": "Bohr’s Model for Hydrogen Atom",
+   "difficulty": "Easy",
+   "solution": "The energy is proportional to the reduced mass \\(m = \\dfrac{m_e M}{m_e + M}\\), which grows towards \\(m_e\\) as the nuclear mass \\(M\\) grows. The deuteron is about twice as heavy as the proton, so deuterium's reduced mass is slightly larger, its ground state slightly lower, and its ionization energy slightly more than 13.6 eV (by about 0.004 eV)."
+  },
+  {
+   "n": 36,
+   "subject": "Chemistry",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "Prussian blue, a blue pigment used for paints and fabrics was the first synthetic coordination compound. It has a cubic structure with Fe in both +2 and +3 oxidation states. It is obtained by the addition of iron(III) salts to sodium/potassium ferrocyanide in aqueous solution. The action of sodium ferrocyanide with sodium nitrite in aqueous solution produces a beautiful ruby red diamagnetic iron complex (**X**), which gives a violet colored complex (**Y**) in the presence of sulphide. **X** on treatment with NaOH gives back sodium ferrocyanide. The correct statement(s) is/are",
+   "options": [
+    {
+     "label": "A",
+     "text": "In Prussian blue, the same number of Fe(II) and Fe(III) ions are present."
+    },
+    {
+     "label": "B",
+     "text": "The oxidation state of Fe in complex Y is +2."
+    },
+    {
+     "label": "C",
+     "text": "The hybridization of Fe in ferrocyanide ion is \\(d^2sp^3\\)."
+    },
+    {
+     "label": "D",
+     "text": "The complex **X** is \\(\\text{Na}_4[\\text{Fe(CN)}_6\\text{NO}]\\)."
+    }
+   ],
+   "key": [
+    "B",
+    "C"
+   ],
+   "solved": [
+    "B",
+    "C"
+   ],
+   "chapter": "Coordination Compounds",
+   "subtopic": "Bonding in Coordination Compounds",
+   "difficulty": "Moderate",
+   "solution": "- (A) False: Prussian blue is \\(\\text{Fe}_4[\\text{Fe(CN)}_6]_3\\), four Fe(III) to three Fe(II).\n- (B) True: X is sodium nitroprusside, \\(\\text{Na}_2[\\text{Fe(CN)}_5\\text{NO}]\\), with Fe(II) and \\(\\text{NO}^+\\). Sulphide adds to the nitrosyl to give the violet \\([\\text{Fe(CN)}_5\\text{NOS}]^{4-}\\), still Fe(II).\n- (C) True: \\([\\text{Fe(CN)}_6]^{4-}\\) has low-spin \\(\\text{Fe}^{2+}\\) (\\(d^6\\)) with the six ligands using inner \\(d\\) orbitals: \\(d^2sp^3\\).\n- (D) False: X has five cyanides and one NO, \\(\\text{Na}_2[\\text{Fe(CN)}_5\\text{NO}]\\)."
+  },
+  {
+   "n": 37,
+   "subject": "Chemistry",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "A thermally insulated vessel is partitioned into two compartments by a rigid, movable, and frictionless diathermal (heat conducting) piston. Each compartment contains one mole of an ideal gas. The piston is initially clamped and the temperature, pressure, and volume of the gases in the first and second compartments are: \\(T_1 = 400\\) K, \\(V_1 = 2\\) L; and \\(T_2 = 200\\) K, \\(V_2 = 4\\) L. The piston is then released and the system is allowed to attain thermodynamic equilibrium in both the compartments. The correct figure(s) depicting this spontaneous process, is/are: (work associated with the movement of the piston may be neglected)",
+   "options": [
+    {
+     "label": "A",
+     "text": "Pressure against time: \\(P_1\\) falls from 200 and \\(P_2\\) rises from 50, both settling at 125"
+    },
+    {
+     "label": "B",
+     "text": "Volume against time: \\(V_2\\) falls from 4 and \\(V_1\\) rises from 2, both settling at 3 without overshooting"
+    },
+    {
+     "label": "C",
+     "text": "Pressure against time: \\(P_1\\) falls from 200 and \\(P_2\\) rises from 50, both settling at 100"
+    },
+    {
+     "label": "D",
+     "text": "Volume against time: \\(V_1\\) rises from 2 past 3 before settling at 3, while \\(V_2\\) falls from 4 below 3 before settling at 3"
+    }
+   ],
+   "key": [
+    "C",
+    "D"
+   ],
+   "solved": [
+    "C",
+    "D"
+   ],
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 19,
+     "box": [
+      0.1813,
+      0.0482,
+      0.4747,
+      0.2012
+     ]
+    },
+    {
+     "page": 19,
+     "box": [
+      0.1813,
+      0.2059,
+      0.4505,
+      0.3605
+     ]
+    },
+    {
+     "page": 19,
+     "box": [
+      0.1813,
+      0.3629,
+      0.4747,
+      0.5183
+     ]
+    },
+    {
+     "page": 19,
+     "box": [
+      0.1813,
+      0.5221,
+      0.467,
+      0.6791
+     ]
+    }
+   ],
+   "chapter": "States of Matter",
+   "subtopic": "Ideal Gas Equation",
+   "difficulty": "Hard",
+   "solution": "The vessel is insulated and the piston's work is neglected, so the total internal energy is fixed. The two equal amounts of the same gas end at the average temperature, \\(\\dfrac{400 + 200}{2} = 300\\) K. At equilibrium the pressures are equal, so with equal moles and equal temperatures the volumes are equal: 3 L each.\n\n- Pressures, from \\(P = nRT/V\\) with T in K and V in L, as multiples of \\(R\\) (the plots' units): \\(P_1 = \\dfrac{R \\cdot 400}{2} = 200R\\), \\(P_2 = \\dfrac{R \\cdot 200}{4} = 50R\\), final \\(\\dfrac{R \\cdot 300}{3} = 100R\\). (C) is right; (A), ending at 125, is wrong.\n- Volumes: once released, the piston moves at once (gas 1 is at four times the pressure of gas 2), long before much heat crosses it. Gas 1 expands, nearly adiabatically, until the pressures match, and this already takes \\(V_1\\) past 3 L. Heat flow then evens out the temperatures and brings both volumes back to 3 L. So \\(V_1\\) overshoots and returns, as in (D), not the steady approach of (B)."
+  },
+  {
+   "n": 38,
+   "subject": "Chemistry",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "Treatment of 2-bromo-2-methylbutane with sodium ethoxide in ethanol at 70 °C gives a mixture of two products \\(\\text{X}_1\\) and \\(\\text{X}_2\\) through one step processes. The energy profile diagrams of the two processes are shown below.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Product \\(\\text{X}_1\\) is 2-methyl-1-butene."
+    },
+    {
+     "label": "B",
+     "text": "Product \\(\\text{X}_2\\) is formed faster than \\(\\text{X}_1\\)."
+    },
+    {
+     "label": "C",
+     "text": "If the same reaction is carried out using potassium tertbutoxide in tertbutanol at 75 °C, the major product will be 2-methyl-1-butene."
+    },
+    {
+     "label": "D",
+     "text": "In the reaction using sodium ethoxide in ethanol large amount of 2-ethoxy-2-methylbutane is formed."
+    }
+   ],
+   "key": [
+    "A",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "C"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 20,
+    "box": [
+     0.1923,
+     0.0963,
+     0.5714,
+     0.2906
+    ]
+   },
+   "watermark": "none",
+   "chapter": "Haloalkanes and Haloarenes",
+   "subtopic": "Chemical Reactions",
+   "difficulty": "Moderate",
+   "solution": "E2 elimination from this tertiary bromide gives two alkenes: 2-methyl-2-butene (trisubstituted, more stable) and 2-methyl-1-butene (disubstituted, less stable).\n\n- (A) True: in the diagram \\(\\text{X}_1\\) lies higher in energy, so it is the less stable alkene, 2-methyl-1-butene, and \\(\\text{X}_2\\) is 2-methyl-2-butene.\n- (B) False: \\(\\text{TS}_1\\) is lower than \\(\\text{TS}_2\\), so \\(\\text{X}_1\\) forms faster.\n- (C) True: the bulky tert-butoxide removes the easily reached \\(\\text{CH}_3\\) hydrogens, so the Hofmann alkene, 2-methyl-1-butene, is major.\n- (D) False: a tertiary halide with a strong base at 70 °C mainly eliminates; substitution to the ether is minor."
+  },
+  {
+   "n": 39,
+   "subject": "Chemistry",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "Interhalogen compounds are formed when two halogens (F, Cl, Br, I) react together. They are represented by \\(XX'_n\\), where X is halogen of larger size and \\(X'\\) of smaller size. The total number of halogens in \\(XX'_n\\) depends on the radii of X and \\(X'\\). The **correct** statement(s) regarding \\(XX'_n\\) is/are",
+   "options": [
+    {
+     "label": "A",
+     "text": "Halide ions reacts with interhalogen compounds to give polyhalides."
+    },
+    {
+     "label": "B",
+     "text": "Interhalogen compounds are covalent in nature and more reactive than halogens, in general."
+    },
+    {
+     "label": "C",
+     "text": "Iodine can form an interhalogen compound containing maximum numbers of halogen atoms."
+    },
+    {
+     "label": "D",
+     "text": "\\(\\text{FCl}_3\\) is one of the stable interhalogen compounds."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "chapter": "The p-Block Elements",
+   "subtopic": "Group 17 Elements",
+   "difficulty": "Moderate",
+   "solution": "- (A) True: for example \\(\\text{ICl} + \\text{Cl}^- \\rightarrow [\\text{ICl}_2]^-\\), a polyhalide ion.\n- (B) True: they are covalent, and the polar X-X' bond is weaker than the X-X bond of a halogen (fluorine apart), so they are more reactive.\n- (C) True: the largest central atom holds the most smaller atoms: \\(\\text{IF}_7\\), eight halogen atoms.\n- (D) False: the central atom must be the larger halogen; fluorine, the smallest, cannot hold three chlorines. The compound is \\(\\text{ClF}_3\\)."
+  },
+  {
+   "n": 40,
+   "subject": "Chemistry",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "Consider three vessels containing aqueous solutions of a weak acid HA (initial concentration \\(C_1\\), degree of dissociation \\(\\alpha_1\\)), another weak acid HB (initial concentration \\(C_2\\), degree of dissociation \\(\\beta_2\\)), and their mixture (initial concentration of HA = \\(C_1\\), degree of dissociation \\(\\alpha_3\\) and initial concentration of HB = \\(C_2\\), degree of dissociation \\(\\beta_3\\)), respectively. When \\(C_1\\) and \\(C_2\\) are varied, the correct plot (assuming \\(\\alpha\\) and \\(\\beta\\) to be small) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\alpha_1/\\beta_2\\) against \\((C_2/C_1)^{1/2}\\): a horizontal line"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\alpha_1/\\beta_2\\) against \\((C_2/C_1)^{1/2}\\): a rising straight line"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\alpha_3/\\beta_3\\) against \\((C_2/C_1)^{1/2}\\): a rising straight line"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\alpha_3/\\beta_3\\) against \\((C_2/C_1)^{1/2}\\): a horizontal line"
+    }
+   ],
+   "key": [
+    "B",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "D"
+   ],
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 21,
+     "box": [
+      0.1813,
+      0.1329,
+      0.456,
+      0.296
+     ]
+    },
+    {
+     "page": 21,
+     "box": [
+      0.1813,
+      0.2991,
+      0.4429,
+      0.4514
+     ]
+    },
+    {
+     "page": 21,
+     "box": [
+      0.1813,
+      0.4693,
+      0.4593,
+      0.6224
+     ]
+    },
+    {
+     "page": 21,
+     "box": [
+      0.1813,
+      0.6255,
+      0.4374,
+      0.7855
+     ]
+    }
+   ],
+   "chapter": "Equilibrium",
+   "subtopic": "Ionization of Acids and Bases",
+   "difficulty": "Hard",
+   "solution": "Let the dissociation constants be \\(K_a\\) and \\(K_b\\).\n\n- Separate solutions: \\(\\alpha_1 = \\sqrt{K_a/C_1}\\) and \\(\\beta_2 = \\sqrt{K_b/C_2}\\), so \\(\\dfrac{\\alpha_1}{\\beta_2} = \\sqrt{\\dfrac{K_a}{K_b}}\\left(\\dfrac{C_2}{C_1}\\right)^{1/2}\\): a straight line through the origin against \\((C_2/C_1)^{1/2}\\). (B) true, (A) false.\n- Mixture: both acids share one \\([\\text{H}^+] = h\\). Then \\(K_a = h\\alpha_3\\) and \\(K_b = h\\beta_3\\) (for small dissociation), so \\(\\dfrac{\\alpha_3}{\\beta_3} = \\dfrac{K_a}{K_b}\\), a constant whatever the concentrations. (D) true, (C) false."
+  },
+  {
+   "n": 41,
+   "subject": "Mathematics",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "For \\(\\alpha > -1\\) and \\(\\beta > -1\\), the value of \\(\\displaystyle\\lim_{n\\to\\infty} n^{\\beta-\\alpha}\\frac{1^\\alpha + 2^\\alpha + \\cdots + n^\\alpha}{1^\\beta + 2^\\beta + \\cdots + n^\\beta}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\beta}{\\alpha+1}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\alpha+1}{\\beta+1}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\beta+1}{\\alpha+1}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{\\alpha}{\\beta+1}\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Limits and Derivatives",
+   "subtopic": "Limits and the Algebra of Limits",
+   "difficulty": "Moderate",
+   "solution": "For \\(\\alpha > -1\\), the sum is a Riemann sum:\n\n\\(\\dfrac{1}{n^{\\alpha+1}}\\displaystyle\\sum_{k=1}^{n} k^\\alpha = \\dfrac{1}{n}\\sum_{k=1}^{n}\\left(\\dfrac{k}{n}\\right)^\\alpha \\to \\int_0^1 x^\\alpha\\,dx = \\dfrac{1}{\\alpha+1}\\).\n\nSo \\(\\sum k^\\alpha \\approx \\dfrac{n^{\\alpha+1}}{\\alpha+1}\\) and \\(\\sum k^\\beta \\approx \\dfrac{n^{\\beta+1}}{\\beta+1}\\), and the limit is\n\n\\(n^{\\beta-\\alpha} \\cdot \\dfrac{n^{\\alpha+1}/(\\alpha+1)}{n^{\\beta+1}/(\\beta+1)} \\to \\dfrac{\\beta+1}{\\alpha+1}\\)."
+  },
+  {
+   "n": 42,
+   "subject": "Mathematics",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "The value of \\(\\displaystyle\\int_{\\pi/6}^{\\pi/3}\\frac{\\ln(\\tan x)}{\\sin^4 x + \\cos^4 x}\\,dx\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\pi}{2}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\pi}{4}\\)"
+    },
+    {
+     "label": "C",
+     "text": "0"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\pi\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Integrals",
+   "subtopic": "Properties of Definite Integrals",
+   "difficulty": "Easy",
+   "solution": "Put \\(x \\to \\dfrac{\\pi}{2} - x\\). The limits \\(\\dfrac{\\pi}{6}\\) and \\(\\dfrac{\\pi}{3}\\) swap into each other, \\(\\sin^4 x + \\cos^4 x\\) is unchanged, and \\(\\ln(\\tan x)\\) becomes \\(\\ln(\\cot x) = -\\ln(\\tan x)\\). So the integral equals its own negative: \\(I = -I\\), \\(I = 0\\)."
+  },
+  {
+   "n": 43,
+   "subject": "Mathematics",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "Let \\(s(n)\\) be the sum of digits of a positive integer \\(n\\). Then the number of solutions of the equation \\(n + s(n) + s(s(n)) = 2019\\) with \\(n \\ge 2000\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "4"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "19"
+    },
+    {
+     "label": "D",
+     "text": "3"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Fundamental Principle of Counting",
+   "difficulty": "Moderate",
+   "solution": "Since \\(s(n), s(s(n)) > 0\\), \\(2000 \\le n < 2019\\), so \\(n = 20ab\\) with digits \\(a \\le 1\\).\n\n- \\(n = 200b\\): \\(s(n) = 2 + b\\), and \\(2000 + b + 2 + b + s(2 + b) = 2019\\), so \\(2b + s(2 + b) = 17\\). For \\(b = 5\\): \\(10 + 7 = 17\\). For \\(b = 8\\): \\(16 + s(10) = 17\\). Other \\(b\\) fail.\n- \\(n = 201b\\): \\(s(n) = 3 + b\\), and \\(2b + s(3 + b) = 6\\). For \\(b = 1\\): \\(2 + 4 = 6\\). Other \\(b\\) fail.\n\nThe solutions are 2005, 2008 and 2011: three."
+  },
+  {
+   "n": 44,
+   "subject": "Mathematics",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "Let \\(\\alpha\\) and \\(\\beta\\) be the roots of the equation \\(x^2 - 4x + \\lambda = 0\\) and let \\(\\gamma\\) and \\(\\delta\\) be the roots of the equation \\(x^2 - 64x + \\mu = 0\\). If \\(\\alpha, \\beta, \\gamma, \\delta\\) are in geometric progression with positive common ratio, then the value of \\(\\lambda\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{16}{25}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{32}{25}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{64}{25}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{4}{25}\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Sequences and Series",
+   "subtopic": "Geometric Progression",
+   "difficulty": "Easy",
+   "solution": "Write the terms \\(\\alpha, \\alpha r, \\alpha r^2, \\alpha r^3\\).\n\n- \\(\\alpha + \\beta = \\alpha(1 + r) = 4\\).\n- \\(\\gamma + \\delta = \\alpha r^2(1 + r) = 64\\).\n\nDividing, \\(r^2 = 16\\), so \\(r = 4\\) and \\(\\alpha = \\dfrac{4}{5}\\). Then \\(\\lambda = \\alpha\\beta = \\alpha^2 r = \\dfrac{16}{25} \\times 4 = \\dfrac{64}{25}\\)."
+  },
+  {
+   "n": 45,
+   "subject": "Mathematics",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "A box contains more than 100 balls of which some are red and the remaining are blue. If we take out two balls at random, the probability of getting one blue and one red is 1/2. The minimum number of balls in the box is",
+   "options": [
+    {
+     "label": "A",
+     "text": "101"
+    },
+    {
+     "label": "B",
+     "text": "121"
+    },
+    {
+     "label": "C",
+     "text": "120"
+    },
+    {
+     "label": "D",
+     "text": "125"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Probability",
+   "subtopic": "Axiomatic Approach to Probability",
+   "difficulty": "Moderate",
+   "solution": "With \\(r\\) red and \\(b\\) blue, \\(n = r + b\\):\n\n\\(\\dfrac{rb}{\\binom{n}{2}} = \\dfrac{2rb}{n(n-1)} = \\dfrac{1}{2} \\Rightarrow 4rb = n^2 - n\\).\n\nThen \\((r - b)^2 = (r + b)^2 - 4rb = n^2 - (n^2 - n) = n\\), so \\(n\\) must be a perfect square. The least square above 100 is 121 (with \\(r - b = 11\\): 66 and 55)."
+  },
+  {
+   "n": 46,
+   "subject": "Mathematics",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "The sum of the focal distances of any point on an ellipse is equal to the length of the",
+   "options": [
+    {
+     "label": "A",
+     "text": "diameter through that point"
+    },
+    {
+     "label": "B",
+     "text": "minor axis"
+    },
+    {
+     "label": "C",
+     "text": "major axis"
+    },
+    {
+     "label": "D",
+     "text": "latus rectum"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Conic Sections",
+   "subtopic": "Ellipse",
+   "difficulty": "Easy",
+   "solution": "For any point P on the ellipse \\(\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\), \\(PF_1 = a + ex\\) and \\(PF_2 = a - ex\\), so \\(PF_1 + PF_2 = 2a\\), the length of the major axis. (This is the ellipse's defining property.)"
+  },
+  {
+   "n": 47,
+   "subject": "Mathematics",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "The number of two-digit positive integers divisible by both their digits is",
+   "options": [
+    {
+     "label": "A",
+     "text": "15"
+    },
+    {
+     "label": "B",
+     "text": "12"
+    },
+    {
+     "label": "C",
+     "text": "14"
+    },
+    {
+     "label": "D",
+     "text": "13"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Fundamental Principle of Counting",
+   "difficulty": "Moderate",
+   "solution": "Neither digit can be 0. Write the number as \\(10a + b\\). Since \\(a \\mid 10a + b\\), \\(a \\mid b\\); write \\(b = ka\\). Then \\(b \\mid 10a + b\\) means \\(ka \\mid 10a\\), that is \\(k \\mid 10\\): \\(k = 1, 2, 5\\).\n\n- \\(k = 1\\): 11, 22, ..., 99 (9 numbers).\n- \\(k = 2\\): 12, 24, 36, 48 (4 numbers).\n- \\(k = 5\\): 15 (1 number).\n\nTotal 14."
+  },
+  {
+   "n": 48,
+   "subject": "Mathematics",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "The domain of the function \\(f(x) = \\log_{|x|}([x])\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((1, \\infty)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\mathbb{R} - \\{-1, 0, 1\\}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((0, \\infty)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\([1, \\infty)\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Relations and Functions",
+   "subtopic": "Functions and their Graphs",
+   "difficulty": "Easy",
+   "solution": "Here \\([x]\\) is the greatest integer function.\n\n- The argument must be positive: \\([x] > 0\\), so \\(x \\ge 1\\).\n- The base must be positive and not 1: \\(|x| \\ne 0, 1\\), which removes \\(x = 1\\).\n\nDomain \\((1, \\infty)\\). (On \\((1, 2)\\), \\(f = \\log_x 1 = 0\\), which is fine.)"
+  },
+  {
+   "n": 49,
+   "subject": "Mathematics",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "If the length of the median drawn on the base of a triangle is half the length of its base, then the triangle is",
+   "options": [
+    {
+     "label": "A",
+     "text": "obtuse-angled"
+    },
+    {
+     "label": "B",
+     "text": "equilateral"
+    },
+    {
+     "label": "C",
+     "text": "right-angled"
+    },
+    {
+     "label": "D",
+     "text": "acute-angled"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Conic Sections",
+   "subtopic": "Circle",
+   "difficulty": "Easy",
+   "solution": "Let M be the midpoint of base BC with \\(AM = \\dfrac{BC}{2} = MB = MC\\). Then A lies on the circle with BC as diameter, so \\(\\angle BAC = 90^\\circ\\).\n\n(Or: triangles AMB and AMC are isosceles, so \\(\\angle B + \\angle C = \\angle BAM + \\angle MAC = \\angle A\\), and \\(\\angle A = 90^\\circ\\).)"
+  },
+  {
+   "n": 50,
+   "subject": "Mathematics",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "A variable sphere of constant radius passes through the point \\((0, 0, 1)\\) and touches the \\(xy\\)-plane. The locus of the centre of the sphere is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(x^2 + y^2 = \\dfrac{1}{4}\\)"
+    },
+    {
+     "label": "B",
+     "text": "the point \\((0, 0, \\tfrac{1}{2})\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(x^2 + y^2 + (z - \\tfrac{1}{2})^2 = \\dfrac{1}{4}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(x^2 + y^2 + (z - 1)^2 = z^2\\)"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "defect": "As printed, the radius is constant, so the centre stays at the fixed height z = r and its locus is the circle x^2 + y^2 = 2r - 1 in the plane z = r. The equation in (D), a paraboloid, is the locus only if the radius may vary; it contains every such circle. NEST's key is (D).",
+   "chapter": "Introduction to Three Dimensional Geometry",
+   "subtopic": "Distance Between Two Points",
+   "difficulty": "Moderate",
+   "solution": "Let the centre be \\((x, y, z)\\). Touching the \\(xy\\)-plane, the sphere has radius \\(|z|\\), and passing through \\((0, 0, 1)\\) needs\n\n\\(x^2 + y^2 + (z - 1)^2 = z^2\\),\n\nwhich is (D). (Simplified: \\(x^2 + y^2 = 2z - 1\\), a paraboloid.)"
+  },
+  {
+   "n": 51,
+   "subject": "Mathematics",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "For a positive integer \\(m\\), let \\(\\sigma(m)\\) denote the sum of positive divisors of \\(m\\) and \\(\\varphi(m)\\) denote the number of elements of the set \\(\\{j : 1 \\le j \\le m \\text{ with } \\gcd(j, m) = 1\\}\\), and define \\(f(m) = \\dfrac{\\sigma(m)}{\\varphi(m)}\\). Let \\(p, q\\) be distinct primes and \\(r, s\\) be positive integers. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(f(p) \\le f(q)\\) if \\(p < q\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(f(p^r) < f(p^s)\\) if \\(r < s\\)"
+    },
+    {
+     "label": "C",
+     "text": "there are primes \\(p \\ne q\\) such that \\(f(p) = f(q)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(f(p^rq^s) = f(p^r)f(q^s)\\)"
+    }
+   ],
+   "key": [
+    "B",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "D"
+   ],
+   "chapter": "Relations and Functions",
+   "subtopic": "Functions and their Graphs",
+   "difficulty": "Hard",
+   "solution": "For a prime, \\(\\sigma(p) = p + 1\\) and \\(\\varphi(p) = p - 1\\), so \\(f(p) = \\dfrac{p+1}{p-1} = 1 + \\dfrac{2}{p-1}\\), strictly decreasing in \\(p\\).\n\n- (A) False: \\(p < q\\) gives \\(f(p) > f(q)\\).\n- (C) False: a strictly decreasing function never repeats a value.\n- (B) True: \\(\\sigma(p^r) = \\dfrac{p^{r+1} - 1}{p - 1}\\) and \\(\\varphi(p^r) = p^{r-1}(p - 1)\\), so \\(f(p^r) = \\dfrac{p^2 - p^{1-r}}{(p-1)^2}\\), which grows with \\(r\\).\n- (D) True: \\(\\sigma\\) and \\(\\varphi\\) are both multiplicative, and \\(p^r\\), \\(q^s\\) are coprime, so their ratio is multiplicative too."
+  },
+  {
+   "n": 52,
+   "subject": "Mathematics",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "Let \\(g : \\mathbb{R} \\longrightarrow \\mathbb{R}\\) be the function given by\n\n\\(g(x) = \\begin{cases} |x|^x & \\text{if } x \\ne 0 \\\\ 1 & \\text{if } x = 0. \\end{cases}\\)\n\nThen",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(g\\) is differentiable at \\(x = 0\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(g\\) is a strictly increasing function on \\(\\mathbb{R}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(g\\) is continuous at \\(x = 0\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(g(x) = 0\\) for some \\(x \\in \\mathbb{R}\\)"
+    }
+   ],
+   "key": [
+    "C"
+   ],
+   "solved": [
+    "C"
+   ],
+   "chapter": "Continuity and Differentiability",
+   "subtopic": "Continuity",
+   "difficulty": "Moderate",
+   "solution": "Write \\(g(x) = e^{x\\ln|x|}\\) for \\(x \\ne 0\\).\n\n- (C) True: \\(x\\ln|x| \\to 0\\) as \\(x \\to 0\\), so \\(g(x) \\to 1 = g(0)\\).\n- (A) False: \\(\\dfrac{g(x) - 1}{x} \\approx \\dfrac{x\\ln|x|}{x} = \\ln|x| \\to -\\infty\\).\n- (B) False: for \\(x > 0\\), \\(g'(x) = x^x(\\ln x + 1) < 0\\) on \\(\\left(0, \\tfrac{1}{e}\\right)\\).\n- (D) False: an exponential is never 0, and \\(g(0) = 1\\)."
+  },
+  {
+   "n": 53,
+   "subject": "Mathematics",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "Let \\(P\\) be a \\(3 \\times 3\\) real matrix. Let \\(Q = \\tfrac{1}{2}(P + P^T)\\) where \\(P^T\\) is the transpose of \\(P\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(P\\) is symmetric if \\(RPR^T\\) is symmetric for a \\(3 \\times 3\\) nonsingular matrix \\(R\\)"
+    },
+    {
+     "label": "B",
+     "text": "for every \\(3 \\times 1\\) matrix \\(X\\), \\(X^TQX = X^TPX\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(X^TSX = X^TPX\\) for every \\(3 \\times 1\\) matrix \\(X\\) implies \\(S = Q\\), where \\(S\\) is a \\(3 \\times 3\\) symmetric matrix"
+    },
+    {
+     "label": "D",
+     "text": "\\(P\\) is symmetric if \\(Q = P\\)"
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "chapter": "Matrices",
+   "subtopic": "Symmetric and Skew-Symmetric Matrices",
+   "difficulty": "Moderate",
+   "solution": "- (A) True: \\((RPR^T)^T = RP^TR^T\\). If this equals \\(RPR^T\\), multiplying by \\(R^{-1}\\) on the left and \\((R^T)^{-1}\\) on the right gives \\(P^T = P\\).\n- (B) True: \\(X^TP^TX\\) is a \\(1 \\times 1\\) matrix, equal to its transpose \\(X^TPX\\). So \\(X^TQX = \\tfrac{1}{2}(X^TPX + X^TP^TX) = X^TPX\\).\n- (C) True: by (B), \\(X^T(S - Q)X = 0\\) for every \\(X\\), with \\(S - Q\\) symmetric. Taking \\(X = e_i\\) shows its diagonal is 0; taking \\(X = e_i + e_j\\) then shows each off-diagonal entry is 0. So \\(S = Q\\).\n- (D) True: \\(Q = P\\) means \\(P^T = 2Q - P = P\\)."
+  },
+  {
+   "n": 54,
+   "subject": "Mathematics",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "Let \\(\\vec{a}\\) and \\(\\vec{b}\\) be two given vectors in \\(\\mathbb{R}^3\\) and \\(\\vec{a} \\ne \\vec{0}\\). Consider the equation\n\n\\((*)\\quad \\vec{a} \\times \\vec{r} = \\vec{b}.\\)\n\nThen",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\vec{a} \\cdot \\vec{b} = 0\\) implies that \\((*)\\) has finitely many solutions for \\(\\vec{r}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((*)\\) has a solution for \\(\\vec{r}\\) implies \\(\\vec{a} \\cdot \\vec{b} = 0\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\vec{a} \\cdot \\vec{b} = 0\\) implies that \\((*)\\) has infinitely many solutions for \\(\\vec{r}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\vec{a} \\cdot \\vec{b} = 0\\) implies that \\((*)\\) has a unique solution for \\(\\vec{r}\\)"
+    }
+   ],
+   "key": [
+    "B",
+    "C"
+   ],
+   "solved": [
+    "B",
+    "C"
+   ],
+   "chapter": "Vector Algebra",
+   "subtopic": "Vector (Cross) Product",
+   "difficulty": "Moderate",
+   "solution": "- (B) True: \\(\\vec{a} \\times \\vec{r}\\) is perpendicular to \\(\\vec{a}\\), so a solution forces \\(\\vec{a} \\cdot \\vec{b} = 0\\).\n- (C) True: if \\(\\vec{a} \\cdot \\vec{b} = 0\\), then \\(\\vec{r}_0 = \\dfrac{\\vec{b} \\times \\vec{a}}{|\\vec{a}|^2}\\) is a solution, since \\(\\vec{a} \\times (\\vec{b} \\times \\vec{a}) = |\\vec{a}|^2\\vec{b} - (\\vec{a} \\cdot \\vec{b})\\vec{a} = |\\vec{a}|^2\\vec{b}\\). Adding any \\(t\\vec{a}\\) gives another, since \\(\\vec{a} \\times \\vec{a} = \\vec{0}\\): infinitely many.\n- (A) and (D) are therefore false."
+  },
+  {
+   "n": 55,
+   "subject": "Mathematics",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "Let \\(f : \\mathbb{R} \\to \\mathbb{R}\\) be a continuous function such that \\(f(x) \\ne x\\) for any \\(x \\in \\mathbb{R}\\) and \\(f(0) = 1\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "there exists \\(x \\in \\mathbb{R}\\) such that \\(f(x) > 2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(f\\) may have more than one zeros"
+    },
+    {
+     "label": "C",
+     "text": "\\(f\\) has a unique zero"
+    },
+    {
+     "label": "D",
+     "text": "\\(f(x) \\le 2\\) for all \\(x \\in \\mathbb{R}\\)"
+    }
+   ],
+   "key": [
+    "A",
+    "B"
+   ],
+   "solved": [
+    "A",
+    "B"
+   ],
+   "chapter": "Continuity and Differentiability",
+   "subtopic": "Continuity",
+   "difficulty": "Moderate",
+   "solution": "\\(h(x) = f(x) - x\\) is continuous, never 0, and \\(h(0) = 1 > 0\\). By the intermediate value theorem \\(h\\) cannot change sign, so \\(f(x) > x\\) for every \\(x\\).\n\n- (A) True, (D) false: \\(f(3) > 3 > 2\\).\n- (B) True, (C) false: \\(f(x) = \\dfrac{(x+2)(x+3)}{6}\\) has \\(f(0) = 1\\) and \\(f(x) - x = \\dfrac{x^2 - x + 6}{6} > 0\\), yet it has two zeros, \\(-2\\) and \\(-3\\). (And \\(f(x) = x^2 + 1\\) satisfies the conditions with no zero at all.)"
+  },
+  {
+   "n": 56,
+   "subject": "Physics",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "A spherical copper particle has about 125 atoms. If the atomic radius of copper is 140 pm (1 pm = \\(10^{-12}\\)m), the diameter of the particle is close to the wavelength of",
+   "options": [
+    {
+     "label": "A",
+     "text": "green light."
+    },
+    {
+     "label": "B",
+     "text": "electron beam of energy 1.4 eV."
+    },
+    {
+     "label": "C",
+     "text": "sound waves of frequency 340 Hz travelling in air at room temperature."
+    },
+    {
+     "label": "D",
+     "text": "x-rays of energy 12.40 keV."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "subtopic": "Wave Nature of Matter",
+   "difficulty": "Moderate",
+   "solution": "125 atoms make a ball about \\(\\sqrt[3]{125} = 5\\) atoms across, so its radius is about \\(5 \\times 140\\) pm \\(= 0.7\\) nm and its diameter about 1.4 nm.\n\n- Electrons of 1.4 eV: \\(\\lambda = \\dfrac{h}{\\sqrt{2mE}} \\approx \\dfrac{1.23}{\\sqrt{1.4}}\\) nm \\(\\approx 1.0\\) nm. Close.\n- Green light: about 500 nm. Sound of 340 Hz: \\(\\dfrac{340}{340} = 1\\) m. X-rays of 12.40 keV: \\(\\dfrac{1240}{12400}\\) nm \\(= 0.1\\) nm. All far off."
+  },
+  {
+   "n": 57,
+   "subject": "Physics",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "A particle is moving in a circular orbit of radius \\(r\\) under the influence of an attractive central force. Assume the Bohr quantization condition to hold. It is found that the frequency of revolution of the particle is independent of the quantum number \\(n\\). Then, the force is proportional to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(1/r\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(1/r^2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(r\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(r^2\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Atoms",
+   "subtopic": "Bohr Model of the Hydrogen Atom",
+   "difficulty": "Moderate",
+   "solution": "Let \\(F \\propto r^k\\). Circular motion gives \\(\\dfrac{mv^2}{r} \\propto r^k\\), so \\(v \\propto r^{(k+1)/2}\\), and the frequency of revolution is\n\n\\(f = \\dfrac{v}{2\\pi r} \\propto r^{(k-1)/2}\\).\n\nBohr's condition \\(mvr = n\\hbar\\) makes \\(r\\) grow with \\(n\\), so \\(f\\) is independent of \\(n\\) only if it is independent of \\(r\\): \\(k = 1\\), \\(F \\propto r\\) (a spring-like force, whose period never depends on the orbit)."
+  },
+  {
+   "n": 58,
+   "subject": "Physics",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "A 4.0 kg box slides down a vertical wall with constant speed while a person pushes it up at an angle of 45° with the vertical. If the coefficient of friction between the block and the wall is 0.41 then the magnitude of the force applied by the person is close to",
+   "options": [
+    {
+     "label": "A",
+     "text": "4 N."
+    },
+    {
+     "label": "B",
+     "text": "40 N."
+    },
+    {
+     "label": "C",
+     "text": "20 N."
+    },
+    {
+     "label": "D",
+     "text": "400 N."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Laws of Motion",
+   "subtopic": "Common Forces in Mechanics and Friction",
+   "difficulty": "Easy",
+   "solution": "The push \\(F\\) at 45° to the vertical has an upward part \\(F\\cos 45^\\circ\\) and a part \\(F\\sin 45^\\circ\\) into the wall, which is the normal force. The box slides down, so kinetic friction \\(\\mu F\\sin 45^\\circ\\) acts up. Constant speed means the forces balance:\n\n\\(F\\cos 45^\\circ + 0.41F\\sin 45^\\circ = mg \\Rightarrow F \\times 0.707 \\times 1.41 = 4.0 \\times 9.8\\),\n\nso \\(F \\approx 39\\) N, close to 40 N."
+  },
+  {
+   "n": 59,
+   "subject": "Physics",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "A short solenoid (length \\(L\\) and radius \\(r\\), with \\(n\\) turns per unit length) lies well inside and on the axis of a very long, coaxial solenoid (radius \\(R\\) and \\(N\\) turns per unit length, with \\(R > r\\)). Current \\(I\\) flows in the short solenoid. Choose the correct statement.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Flux through outer solenoid due to current \\(I\\) in the inner solenoid is proportional to the ratio \\(R/r\\)."
+    },
+    {
+     "label": "B",
+     "text": "If instead the current \\(I\\) were to flow in the outer solenoid, then the flux due to it through the inner solenoid would be greater than flux through the outer solenoid due to current \\(I\\) in the inner solenoid."
+    },
+    {
+     "label": "C",
+     "text": "Mutual inductance of the solenoids is \\(\\mu_0\\pi r^2nNL^2/R\\)."
+    },
+    {
+     "label": "D",
+     "text": "Mutual inductance of the solenoids is \\(\\pi\\mu_0 r^2nNL\\)."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Electromagnetic Induction",
+   "subtopic": "Inductance",
+   "difficulty": "Moderate",
+   "solution": "Compute the mutual inductance the easy way: put current \\(I\\) in the long outer solenoid. Its field \\(\\mu_0NI\\) is uniform inside, so the flux through the \\(nL\\) turns of the inner solenoid is\n\n\\(\\Phi = (nL)(\\mu_0NI)(\\pi r^2)\\), and \\(M = \\dfrac{\\Phi}{I} = \\pi\\mu_0r^2nNL\\).\n\n- (A) False: by reciprocity the flux through the outer coil due to \\(I\\) in the inner one is the same \\(MI\\), independent of \\(R\\).\n- (B) False: by the same reciprocity the two fluxes are equal.\n- (C) has the wrong form."
+  },
+  {
+   "n": 60,
+   "subject": "Physics",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "Unpolarized red light is incident on the surface of a lake at a grazing angle \\(\\theta\\). An observer seeing the light reflected from the water surface through a polarizer notices that on rotating the polarizer, the intensity of light drops to zero at a certain orientation. The red light is replaced by unpolarized blue light. The observer sees the same effect with reflected blue light at a grazing angle \\(\\theta'\\). Then,",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\theta < \\theta'\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\theta' = \\theta < 45^\\circ\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\theta' = \\theta > 45^\\circ\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\theta' < \\theta\\)"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Wave Optics",
+   "subtopic": "Polarisation",
+   "difficulty": "Moderate",
+   "solution": "The reflected light is fully polarized at Brewster's angle, \\(\\tan i_B = \\mu\\), measured from the normal. The grazing angle is measured from the surface: \\(\\theta = 90^\\circ - i_B\\).\n\nWater's refractive index is larger for blue than for red (dispersion), so blue has the larger \\(i_B\\) and hence the smaller grazing angle: \\(\\theta' < \\theta\\). (Both are below \\(45^\\circ\\), since \\(\\mu > 1\\) puts \\(i_B\\) above \\(45^\\circ\\); but they are not equal.)"
+  },
+  {
+   "n": 61,
+   "subject": "Physics",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "An object is placed at a distance of 10 cm from a thin convex lens of focal length 5 cm. A plane mirror is kept 15 cm behind the convex lens. An observer viewing the object from front of the lens will see",
+   "options": [
+    {
+     "label": "A",
+     "text": "three images, with only one of the image being diminished and two inverted."
+    },
+    {
+     "label": "B",
+     "text": "two images, with only one upright and same size as that of the object."
+    },
+    {
+     "label": "C",
+     "text": "two images, with one of them diminished and inverted."
+    },
+    {
+     "label": "D",
+     "text": "three images, with all images being the same size as that of the object."
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Ray Optics and Optical Instruments",
+   "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+   "difficulty": "Hard",
+   "solution": "Follow the light through:\n\n1. The lens: object at \\(2f\\) gives a real image \\(I_1\\) at \\(2f\\) = 10 cm behind the lens, inverted, same size.\n2. The mirror, 5 cm beyond \\(I_1\\): its image \\(I_2\\) is 5 cm behind the mirror, 20 cm from the lens. A plane mirror keeps size and orientation, so \\(I_2\\) is also inverted and the same size.\n3. Back through the lens, with \\(I_2\\) as object 20 cm away: \\(\\dfrac{1}{v} = \\dfrac{1}{5} - \\dfrac{1}{20} = \\dfrac{3}{20}\\), \\(v \\approx 6.7\\) cm on the object's side, magnification \\(-\\dfrac{6.7}{20} = -\\dfrac{1}{3}\\). Relative to the object it is \\((-1)(+1)\\left(-\\tfrac{1}{3}\\right) = +\\tfrac{1}{3}\\): upright and diminished.\n\nThree images; only the last is diminished, and two (\\(I_1\\), \\(I_2\\)) are inverted."
+  },
+  {
+   "n": 62,
+   "subject": "Physics",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "A charge \\(+q\\) is distributed over a thin ring of radius \\(r\\) with line charge density \\(\\lambda = q\\sin^2\\theta/(\\pi r)\\). Note that the ring is in the \\(x\\)-\\(y\\) plane and \\(\\theta\\) is the angle made by \\(r\\) with the \\(x\\)-axis. The work done by the electric force in displacing a point charge \\(+Q\\) from the center of the ring to infinity is",
+   "options": [
+    {
+     "label": "A",
+     "text": "equal to \\(\\dfrac{qQ}{8\\pi\\epsilon_0 r}\\)."
+    },
+    {
+     "label": "B",
+     "text": "equal to zero only if the path is a straight line perpendicular to the plane of the ring."
+    },
+    {
+     "label": "C",
+     "text": "always zero because electrostatic field is conservative."
+    },
+    {
+     "label": "D",
+     "text": "equal to \\(\\dfrac{qQ}{4\\pi\\epsilon_0 r}\\)."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "subtopic": "Electrostatic Potential due to Charges and Dipoles",
+   "difficulty": "Moderate",
+   "solution": "Check the total charge: \\(\\displaystyle\\int_0^{2\\pi}\\lambda r\\,d\\theta = \\frac{q}{\\pi}\\int_0^{2\\pi}\\sin^2\\theta\\,d\\theta = q\\).\n\nEvery element is at distance \\(r\\) from the centre, so however unevenly the charge is spread, the potential there is \\(V = \\dfrac{q}{4\\pi\\epsilon_0 r}\\). The work done by the field in taking \\(Q\\) to infinity (where \\(V = 0\\)) is \\(Q(V - 0) = \\dfrac{qQ}{4\\pi\\epsilon_0 r}\\), the same for every path."
+  },
+  {
+   "n": 63,
+   "subject": "Physics",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "A metal rod of cross-sectional area \\(10^{-4}\\ \\text{m}^2\\) is hanging in a chamber kept at 20 °C with a weight attached to its free end. The coefficient of thermal expansion of the rod is \\(2.5 \\times 10^{-6}\\ \\text{K}^{-1}\\) and its Young's modulus is \\(4 \\times 10^{12}\\ \\text{N}\\cdot\\text{m}^{-2}\\). The weight attached to the rod is increased by 5000 N but the temperature of the chamber is lowered so that the length of the wire is unchanged. Then, the temperature of the chamber is",
+   "options": [
+    {
+     "label": "A",
+     "text": "5 °C"
+    },
+    {
+     "label": "B",
+     "text": "15 °C"
+    },
+    {
+     "label": "C",
+     "text": "12 °C"
+    },
+    {
+     "label": "D",
+     "text": "0 °C"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Mechanical Properties of Solids",
+   "subtopic": "Young's Modulus",
+   "difficulty": "Easy",
+   "solution": "The extra load stretches the rod by the strain \\(\\dfrac{F}{AY} = \\dfrac{5000}{10^{-4} \\times 4 \\times 10^{12}} = 1.25 \\times 10^{-5}\\).\n\nCooling must shrink it by the same strain: \\(\\alpha\\,\\Delta T = 1.25 \\times 10^{-5}\\), so \\(\\Delta T = \\dfrac{1.25 \\times 10^{-5}}{2.5 \\times 10^{-6}} = 5\\) K. The chamber is at \\(20 - 5 = 15\\) °C."
+  },
+  {
+   "n": 64,
+   "subject": "Physics",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "A particle of charge \\(Q\\) moves with speed \\(v\\) directly towards another particle of charge \\(Q'\\) which is connected to a light spring. The far end of the spring is fixed to a smooth horizontal table. Let \\(P\\) and \\(E\\) be the total momentum and energy of the charge-spring system respectively. Ignore gravity. Then,",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(E\\) is conserved but not \\(P\\)."
+    },
+    {
+     "label": "B",
+     "text": "neither \\(P\\) nor \\(E\\) is conserved."
+    },
+    {
+     "label": "C",
+     "text": "both \\(P\\) and \\(E\\) are conserved."
+    },
+    {
+     "label": "D",
+     "text": "\\(P\\) is conserved but not \\(E\\)."
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Work, Energy and Power",
+   "subtopic": "Potential Energy and Conservation of Mechanical Energy",
+   "difficulty": "Easy",
+   "solution": "- Momentum: once the spring is compressed or stretched, the fixed support pushes or pulls on it. That external force changes the system's momentum, so \\(P\\) is not conserved.\n- Energy: the support does not move, so it does no work; the table is smooth; the electric and spring forces are conservative. Kinetic energy plus electric and spring potential energy stays constant, so \\(E\\) is conserved."
+  },
+  {
+   "n": 65,
+   "subject": "Physics",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "An ideal diatomic gas of \\(n\\) moles and with initial pressure \\(P\\) and volume \\(V\\) undergoes a thermodynamic process. In this process the pressure is directly proportional to volume and the \\(rms\\) speed of the molecules is doubled. Then, the amount of heat required in this process is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(9nPV\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(3nPV\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(6nPV\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(nPV\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "defect": "As printed, the heat needed is 9PV, where P and V describe all n moles, so it carries no extra factor n; every option has a stray factor n, and (A) is right only for one mole. NEST's key is (A).",
+   "chapter": "Thermodynamics",
+   "subtopic": "First Law of Thermodynamics",
+   "difficulty": "Moderate",
+   "solution": "Doubling \\(v_{rms} \\propto \\sqrt{T}\\) multiplies \\(T\\) by 4, so \\(PV\\) grows 4 times. With \\(P \\propto V\\), both double: from \\((P, V)\\) to \\((2P, 2V)\\).\n\n- Work done by the gas: the area under the straight line, \\(\\dfrac{P + 2P}{2}(2V - V) = 1.5PV\\).\n- Change in internal energy (diatomic, \\(C_V = \\tfrac{5}{2}R\\)): \\(\\tfrac{5}{2}(P_fV_f - PV) = \\tfrac{5}{2}(4PV - PV) = 7.5PV\\).\n\nHeat \\(= 7.5PV + 1.5PV = 9PV\\), which is option (A) read as \\(9PV\\)."
+  },
+  {
+   "n": 66,
+   "subject": "Physics",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "Two containers \\(C_1\\) and \\(C_2\\) of volumes \\(V\\) and \\(4V\\) respectively hold the same ideal gas and are connected by a thin horizontal tube of negligible volume with a valve which is initially closed. The initial temperature and pressure of the gas in \\(C_1\\) are 300K and \\(P\\), respectively and those in \\(C_2\\) are 400K and \\(5P\\), respectively. Heaters are employed to maintain the temperatures in both the containers at their initial values even after the valve is opened. Then,",
+   "options": [
+    {
+     "label": "A",
+     "text": "the gas will flow from one container to the other but the entropy of the system remains constant."
+    },
+    {
+     "label": "B",
+     "text": "the gas will flow from the hot container to the cold one and the process is irreversible."
+    },
+    {
+     "label": "C",
+     "text": "there will be an increase in pressure of the cold container and decrease of the hot one."
+    },
+    {
+     "label": "D",
+     "text": "at equilibrium the number of moles of gas in the hot container will be thrice that of the cold one."
+    }
+   ],
+   "key": [
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "C",
+    "D"
+   ],
+   "chapter": "Kinetic Theory",
+   "subtopic": "Behaviour of Gases",
+   "difficulty": "Moderate",
+   "solution": "Moles: \\(n_1 = \\dfrac{PV}{300R}\\) and \\(n_2 = \\dfrac{5P \\cdot 4V}{400R} = \\dfrac{15PV}{300R}\\), total \\(\\dfrac{16PV}{300R}\\).\n\nAt equilibrium both reach one pressure \\(P_f\\) at their own temperatures: \\(n_1' = \\dfrac{P_fV}{300R}\\), \\(n_2' = \\dfrac{P_f \\cdot 4V}{400R} = \\dfrac{3P_fV}{300R}\\).\n\n- (D) True: \\(n_2' = 3n_1'\\).\n- (C) True: \\(n_1' + n_2' = \\dfrac{4P_fV}{300R} = \\dfrac{16PV}{300R}\\) gives \\(P_f = 4P\\): the cold container rises from \\(P\\) to \\(4P\\), the hot one falls from \\(5P\\) to \\(4P\\).\n- (B) True: gas flows from the high-pressure hot container to the cold one, a free flow down a pressure difference, which is irreversible.\n- (A) False: an irreversible process raises the entropy of the system and its surroundings; it is not constant."
+  },
+  {
+   "n": 67,
+   "subject": "Physics",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "Ten electrons, each of mass \\(m_e\\) are confined to a one dimensional box of size \\(L\\). Assume that the electrons are non-interacting, obey the Pauli exclusion principle and can be described by de Broglie waves. Define \\(\\alpha = h^2/8m_e\\) and \\(U_0\\) to be the ground state energy. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "the total energy of the first excited state is \\(U_0 + 11\\alpha/L^2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(U_0 = 110\\,\\alpha/L^2\\)"
+    },
+    {
+     "label": "C",
+     "text": "the energy level of the highest occupied state is \\(100\\,\\alpha/L^2\\)."
+    },
+    {
+     "label": "D",
+     "text": "The total energy of the second excited state is \\(U_0 + 22\\alpha/L^2\\)"
+    }
+   ],
+   "key": [
+    "A",
+    "B"
+   ],
+   "solved": [
+    "A",
+    "B"
+   ],
+   "chapter": "Dual Nature of Radiation and Matter",
+   "subtopic": "Wave Nature of Matter",
+   "difficulty": "Hard",
+   "solution": "A standing de Broglie wave fits the box when \\(L = \\dfrac{k\\lambda}{2}\\), giving levels \\(E_k = \\dfrac{h^2k^2}{8m_eL^2} = \\dfrac{k^2\\alpha}{L^2}\\). Each level holds two electrons (spin up and down), so in the ground state the ten electrons fill \\(k = 1\\) to 5.\n\n- (B) True: \\(U_0 = 2(1 + 4 + 9 + 16 + 25)\\dfrac{\\alpha}{L^2} = \\dfrac{110\\alpha}{L^2}\\).\n- (C) False: the highest occupied level is \\(k = 5\\), \\(\\dfrac{25\\alpha}{L^2}\\).\n- (A) True: the cheapest excitation lifts one electron from \\(k = 5\\) to \\(k = 6\\): \\(36 - 25 = 11\\).\n- (D) False: the next cheapest is \\(k = 4 \\to 6\\), costing \\(36 - 16 = 20\\), so the second excited state is \\(U_0 + \\dfrac{20\\alpha}{L^2}\\), below 22."
+  },
+  {
+   "n": 68,
+   "subject": "Physics",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "A rope of length \\(L\\) and uniform linear density \\(\\mu\\) is hanging from the ceiling. A transverse wave pulse, generated close to the free end of the rope, travels upwards through the rope. Then,",
+   "options": [
+    {
+     "label": "A",
+     "text": "the tension will vary across the length of the rope."
+    },
+    {
+     "label": "B",
+     "text": "the velocity of the wave will be maximum close to the ceiling."
+    },
+    {
+     "label": "C",
+     "text": "the wavelength of the wave will be 4L."
+    },
+    {
+     "label": "D",
+     "text": "the time taken by the wave to travel the length of the rope is \\(2\\sqrt{L/g}\\)."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "D"
+   ],
+   "chapter": "Waves",
+   "subtopic": "The Speed of a Travelling Wave",
+   "difficulty": "Moderate",
+   "solution": "At height \\(y\\) above the free end the rope holds up the length \\(y\\) below it: \\(T = \\mu gy\\).\n\n- (A) True: \\(T\\) grows from 0 at the bottom to \\(\\mu gL\\) at the ceiling.\n- (B) True: \\(v = \\sqrt{T/\\mu} = \\sqrt{gy}\\), largest at the ceiling.\n- (D) True: \\(t = \\displaystyle\\int_0^L \\frac{dy}{\\sqrt{gy}} = 2\\sqrt{\\frac{L}{g}}\\).\n- (C) False: a single pulse has no fixed wavelength, and the speed changes along the rope anyway."
+  },
+  {
+   "n": 69,
+   "subject": "Physics",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "The wall of a dam is straight with height \\(H\\) and length \\(L\\). It holds a lake of water on one side of height \\(h\\ (h < H)\\) and base dimension \\(L \\times L\\). Let the density of water be \\(\\rho_w\\). Ignore atmospheric pressure. Then due to the water",
+   "options": [
+    {
+     "label": "A",
+     "text": "the torque about the bottom on the wall is \\(\\rho_wgLh^3/6\\)"
+    },
+    {
+     "label": "B",
+     "text": "the torque about the bottom on the wall is \\(\\rho_wgLh^3/3\\)"
+    },
+    {
+     "label": "C",
+     "text": "the force on the wall is \\(\\rho_wgLh^2/2\\)"
+    },
+    {
+     "label": "D",
+     "text": "the force on the wall is \\(\\rho_wgLh^2\\)"
+    }
+   ],
+   "key": [
+    "A",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "C"
+   ],
+   "chapter": "Mechanical Properties of Fluids",
+   "subtopic": "Pressure in Fluids",
+   "difficulty": "Moderate",
+   "solution": "At height \\(y\\) above the bottom the pressure is \\(\\rho_wg(h - y)\\), acting on a strip of area \\(L\\,dy\\).\n\n- Force: \\(\\displaystyle\\int_0^h \\rho_wg(h - y)L\\,dy = \\frac{\\rho_wgLh^2}{2}\\). (C) true, (D) false.\n- Torque about the bottom edge: \\(\\displaystyle\\int_0^h \\rho_wg(h - y)L\\,y\\,dy = \\rho_wgL\\left(\\frac{h^3}{2} - \\frac{h^3}{3}\\right) = \\frac{\\rho_wgLh^3}{6}\\). (A) true, (B) false."
+  },
+  {
+   "n": 70,
+   "subject": "Physics",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "A circuit consists of a coil with inductance \\(L\\) and an uncharged capacitor of capacitance \\(C\\). The coil is in a constant uniform magnetic field such that the flux through the coil is \\(\\Phi\\). At time \\(t = 0\\), the magnetic field was abruptly switched off. Let \\(\\omega_0 = 1/\\sqrt{LC}\\) and ignore the resistance of the circuit. Then,",
+   "options": [
+    {
+     "label": "A",
+     "text": "magnitude of the charge on the capacitor is \\(|Q(t)| = C\\omega_0\\Phi\\sin\\omega_0t\\)."
+    },
+    {
+     "label": "B",
+     "text": "initial current in the circuit is infinite."
+    },
+    {
+     "label": "C",
+     "text": "magnitude of the charge on the capacitor is \\(|Q(t)| = 2C\\omega_0\\Phi\\sin\\omega_0t\\)."
+    },
+    {
+     "label": "D",
+     "text": "the cyclotron frequencies of all the particles are same."
+    }
+   ],
+   "key": [
+    "A",
+    "D"
+   ],
+   "solved": [
+    "A"
+   ],
+   "defect": "As printed, option (D) is a line from another question (about the cyclotron frequencies of charged particles) and says nothing about this circuit. NEST's key is (A) and (D).",
+   "chapter": "Alternating Current",
+   "subtopic": "AC Voltage Applied to an Inductor and a Capacitor",
+   "difficulty": "Hard",
+   "solution": "With no resistance and the capacitor uncharged, the flux through the coil cannot jump: when the field vanishes, the coil's own current takes over the flux, \\(LI_0 = \\Phi\\), so \\(I_0 = \\dfrac{\\Phi}{L}\\), finite. (B) false.\n\nThe circuit then oscillates at \\(\\omega_0\\), starting with full current and no charge: \\(I = I_0\\cos\\omega_0t\\) and\n\n\\(Q = \\dfrac{I_0}{\\omega_0}\\sin\\omega_0t = \\dfrac{\\Phi}{L\\omega_0}\\sin\\omega_0t = C\\omega_0\\Phi\\sin\\omega_0t\\), since \\(\\dfrac{1}{L\\omega_0} = C\\omega_0\\).\n\n(A) true, (C) false. (D) is not about this circuit at all."
+  }
+ ]
+}

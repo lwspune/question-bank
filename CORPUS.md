@@ -200,6 +200,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
 
+## NEST (`nest`, PUBLIC 2026-12-14)
+
+**Source.** NEST's own papers from nestexam.in/qnsans/, 2018-2026 (owner's scope; 2007-2017 are an older pattern), 15 papers (`C:\Vilas\PYQVault\PYQs\NEST\`), each with its answers marked on the page: ticks on the 2018-2023 master and response sheets, bold options on 2024, and "option A in all the questions" on the 2025-2026 final keys (2026 Mathematics Q12 corrected to B). 2024-2026 print every question again in Hindi. Read from page pictures by the main session alone (no agents). Runbook: `scripts/nest/README.md`.
+
+**Outcome.** 1,078 rows PUBLIC, MCQ and multiple-correct MSQ, the 320 of 2024-2026 with their Hindi print as a translation (lang `hi`); 15 mocks. Our solve agrees with NEST's key on 986 of 991 keyed questions; the key is printed beside each question, so that is a check, not a blind measurement. The 5 differences keep NEST's key with a notice. 7 questions NEST dropped are stored with its note; they and every noticed question ride as grace. NEST printed no key for 2024 Chemistry and Mathematics (80 q): those answers are ours, stamped `derived_model`.
+
+**Traps.** (1) 2025-2026 keys are always A, and 2018 General and Biology list the right option first: all are stored in a seeded order, and a shuffled subject's solution names no letter. (2) A comprehension passage can sit on the sheet before its first question. (3) The 2019-2021 response sheets carry a candidate's details on the cover: never crop or publish it.
+
 ## KEAM (`keam-engineering` · `keam-pharmacy`, PUBLIC 2026-12-11)
 
 **Source.** CEE Kerala's FINAL answer-key PDFs for 2024-2026 (`C:\Vilas\PYQVault\PYQs\KEAM\`), which print every question with its answer: 2024 has 5 Engineering shifts and 1 B.Pharm, 2025 and 2026 have 6 and 3. 2022 is keys only and is skipped. English only; most maths is a picture in the PDF, so every question is read from the page image, with the answer lines redacted until the blind solve is done.

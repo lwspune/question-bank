@@ -671,6 +671,7 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     officialUrl: "https://www.nestexam.in/",
     sourceUrl: "https://www.nestexam.in/",
     checkedOn: CHECKED,
+    registrySlug: "nest",
   },
   {
     id: "isi-bstat-bmath",

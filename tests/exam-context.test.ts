@@ -611,6 +611,7 @@ describe("exam tiers", () => {
       "ts-eapcet-agriculture",
       "wbjee",
       "clat",
+      "nest",
     ],
     graduate: [
       "cds",
