@@ -3,10 +3,15 @@
  * course has lessons (owner, 2026-12-13); Probability Distribution and Measures of Dispersion wait.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { APPLICATIONS_OF_DEFINITE_INTEGRAL } from "./applications-of-definite-integral";
+import { APPLICATIONS_OF_DERIVATIVE } from "./applications-of-derivative";
 import { BINOMIAL_DISTRIBUTION } from "./binomial-distribution";
 import { COMPLEX_NUMBERS } from "./complex-numbers";
+import { DEFINITE_INTEGRATION } from "./definite-integration";
 import { DETERMINANTS_MATRICES } from "./determinants-matrices";
+import { DIFFERENTIAL_EQUATIONS } from "./differential-equations";
 import { DIFFERENTIATION } from "./differentiation";
+import { INDEFINITE_INTEGRATION } from "./indefinite-integration";
 import { LINE_AND_PLANE } from "./line-and-plane";
 import { LINEAR_PROGRAMMING } from "./linear-programming";
 import { LIMITS } from "./limits";
@@ -39,6 +44,11 @@ export const MHT_CET_MATHS_MAPS: readonly ChapterMap[] = [
   LINEAR_PROGRAMMING,
   BINOMIAL_DISTRIBUTION,
   DIFFERENTIATION,
+  APPLICATIONS_OF_DERIVATIVE,
+  INDEFINITE_INTEGRATION,
+  DEFINITE_INTEGRATION,
+  APPLICATIONS_OF_DEFINITE_INTEGRAL,
+  DIFFERENTIAL_EQUATIONS,
 ];
 
 export const MHT_CET_MATHS = configFromMaps(MHT_CET_MATHS_MAPS, { exam: "MHT-CET", subject: "Maths" }, ["mht-cet-maths"]);

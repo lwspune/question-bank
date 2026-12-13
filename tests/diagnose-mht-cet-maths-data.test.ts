@@ -91,6 +91,10 @@ describe("MHT-CET Maths diagnosis maps", () => {
     }
   });
 
+  it("covers every MHT-CET Maths bank chapter whose Learn lessons exist", () => {
+    expect(new Set(MHT_CET_MATHS_MAPS.map((m) => m.bankChapter))).toEqual(BANK_CHAPTERS);
+  });
+
   it("never maps a chapter that waits for Learn lessons, and takes every skill from MHT-CET's own course", () => {
     for (const m of MHT_CET_MATHS_MAPS) expect(WAITING.has(m.bankChapter), m.bankChapter).toBe(false);
     for (const r of allRefs) expect(OWN_COURSE_CHAPTERS.has(r.chapter), refSkill(r)).toBe(true);
