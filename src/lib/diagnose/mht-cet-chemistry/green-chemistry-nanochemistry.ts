@@ -8,7 +8,7 @@ import { FORMULA_MASS } from "./basics";
 const gc = learnChapter("green-chemistry-nanochemistry");
 const SUSTAINABLE = gc("C01", "Sustainable development and green chemistry");
 const PRINCIPLES = gc("C02", "Principles of green chemistry");
-const ATOM_ECONOMY = gc("C03", "Atom economy");
+export const ATOM_ECONOMY = gc("C03", "Atom economy");
 const NANOSCALE = gc("C04", "The nanoscale");
 const MAKING_NANO = gc("C05", "Making and studying nanomaterials");
 const NANO_USES = gc("C06", "Uses of nanomaterials");

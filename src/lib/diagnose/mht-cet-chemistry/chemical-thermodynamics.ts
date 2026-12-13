@@ -6,7 +6,7 @@ import { learnChapter, type ChapterMap } from "../pilot";
 import { IDEAL_GAS, LEWIS } from "./basics";
 
 const th = learnChapter("chemical-thermodynamics");
-const SYSTEM = th("C01", "System, state and properties");
+export const SYSTEM = th("C01", "System, state and properties");
 const PV_WORK = th("C02", "Pressure-volume work");
 const REVERSIBLE_WORK = th("C03", "Reversible maximum work");
 const FIRST_LAW = th("C04", "The first law of thermodynamics");

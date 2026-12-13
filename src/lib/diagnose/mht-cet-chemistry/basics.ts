@@ -14,6 +14,7 @@ const pt = learnChapter("periodic-table");
 const p13 = learnChapter("p-block-13-14-15");
 const som = learnChapter("states-of-matter");
 const ocb = learnChapter("organic-chemistry-basics");
+const sb = learnChapter("s-block-elements");
 
 export const SI_UNITS = bcc("C02", "SI units and temperature scales");
 export const FORMULA_MASS = bcc("C05", "Atomic, molecular and formula mass");
@@ -21,6 +22,8 @@ export const MOLAR_MASS = bcc("C06", "The mole and molar mass");
 export const MOLES_OF_GASES = bcc("C07", "Moles of gases");
 export const REACTION_TYPES = bcc("C09", "Types of chemical reactions");
 
+export const PARTICLES = soa("C01", "Protons, neutrons and electrons");
+export const ISOTOPES = soa("C02", "Isotopes, isobars and isotones");
 export const ELECTRON_CONFIG = soa("C07", "Electronic configuration");
 
 export const LEWIS = cb("C01", "Octet rule and Lewis structures");
@@ -54,3 +57,5 @@ export const ISOMERISM = ocb("C04", "Structural and geometrical isomerism");
 export const INTERMEDIATES = ocb("C05", "Bond fission and reactive intermediates");
 export const INDUCTIVE = ocb("C06", "The inductive effect");
 export const RESONANCE = ocb("C07", "Resonance");
+
+export const HYDROGEN_PEROXIDE = sb("C02", "Dihydrogen and hydrogen peroxide");

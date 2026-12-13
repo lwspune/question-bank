@@ -4,6 +4,12 @@
  * wait for theirs.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { ALCOHOLS_PHENOLS_ETHERS } from "./alcohols-phenols-ethers";
+import { ALDEHYDES_KETONES_ACIDS } from "./aldehydes-ketones-acids";
+import { AMINES } from "./amines";
+import { HALOGEN_DERIVATIVES } from "./halogen-derivatives";
+import { ORGANIC_CHEMISTRY_BASICS } from "./organic-chemistry-basics";
+import { SOME_BASIC_CONCEPTS } from "./some-basic-concepts";
 import { BIOMOLECULES } from "./biomolecules";
 import { COORDINATION_COMPOUNDS } from "./coordination-compounds";
 import { GREEN_CHEMISTRY } from "./green-chemistry-nanochemistry";
@@ -30,6 +36,12 @@ export const MHT_CET_CHEMISTRY_MAPS: readonly ChapterMap[] = [
   GREEN_CHEMISTRY,
   POLYMERS,
   BIOMOLECULES,
+  HALOGEN_DERIVATIVES,
+  ALCOHOLS_PHENOLS_ETHERS,
+  ALDEHYDES_KETONES_ACIDS,
+  AMINES,
+  ORGANIC_CHEMISTRY_BASICS,
+  SOME_BASIC_CONCEPTS,
 ];
 
 export const MHT_CET_CHEMISTRY = configFromMaps(MHT_CET_CHEMISTRY_MAPS, { exam: "MHT-CET", subject: "Chemistry" }, ["mht-cet-chemistry"]);
