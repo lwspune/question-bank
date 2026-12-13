@@ -1,0 +1,2724 @@
+{
+ "paper": "2023-s2",
+ "questions": [
+  {
+   "n": 1,
+   "subject": "Biology",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "An example of multiple alleles is seen at a locus that determines the feather pattern of mallard ducks. One allele M produces the wild-type mallard pattern. A second allele \\(M^{\\text{R}}\\) produces a different pattern called restricted, and a third allele, \\(m^{\\text{d}}\\), produces a pattern termed dusky. In this allelic series, the dominance pattern is \\(M^{\\text{R}} > M > m^{\\text{d}}\\). In a cross between restricted and mallard ducks it was found that only dusky ducks were absent in the F1 generation. This indicates that the genotypes of the parents most likely could be",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((M^{\\text{R}}M \\times Mm^{\\text{d}})\\) and \\((M^{\\text{R}}m^{\\text{d}} \\times Mm^{\\text{d}})\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((M^{\\text{R}}M^{\\text{R}} \\times MM)\\) and \\((M^{\\text{R}}m^{\\text{d}} \\times Mm^{\\text{d}})\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((M^{\\text{R}}M \\times Mm^{\\text{d}})\\) and \\((M^{\\text{R}}m^{\\text{d}} \\times MM)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((M^{\\text{R}}M^{\\text{R}} \\times MM)\\) only"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Principles of Inheritance and Variation",
+   "subtopic": "Inheritance of One Gene",
+   "difficulty": "Moderate",
+   "solution": "\"Only dusky ducks were absent\" means the F1 has both restricted and mallard ducks but no \\(m^{\\text{d}}m^{\\text{d}}\\).\n\n- \\(M^{\\text{R}}M \\times Mm^{\\text{d}}\\) gives \\(M^{\\text{R}}M, M^{\\text{R}}m^{\\text{d}}\\) (restricted) and \\(MM, Mm^{\\text{d}}\\) (mallard): no dusky.\n- \\(M^{\\text{R}}m^{\\text{d}} \\times MM\\) gives \\(M^{\\text{R}}M\\) (restricted) and \\(Mm^{\\text{d}}\\) (mallard): no dusky.\n- \\(M^{\\text{R}}m^{\\text{d}} \\times Mm^{\\text{d}}\\) gives \\(m^{\\text{d}}m^{\\text{d}}\\) a quarter of the time, so dusky ducks appear.\n- \\(M^{\\text{R}}M^{\\text{R}} \\times MM\\) gives only restricted ducks, so mallards would be absent too.\n\nOnly the pair in C fits."
+  },
+  {
+   "n": 2,
+   "subject": "Biology",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "UPGMA is a method of constructing phylogenetic trees using distance matrices between organisms. The following matrix depicts distance (measured as the difference in characters) between five organisms. The distance between a pair of organisms (say, P and Q) and a third organism (R) is calculated as an average of their individual distances from the third organism (example: New average distance between PQ and R is R to PQ = (60 + 50) / 2 = 55).\n\n|  | P | Q | R | S | T |\n|---|---|---|---|---|---|\n| P | 0 |  |  |  |  |\n| Q | 20 | 0 |  |  |  |\n| R | 60 | 50 | 0 |  |  |\n| S | 100 | 90 | 40 | 0 |  |\n| T | 90 | 80 | 50 | 20 | 0 |\n\nBased on the distance matrix, the correct phylogenetic tree is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Tree: P and Q join at 20, S and T join at 20, R joins S-T at 45, the two groups join at 72.5"
+    },
+    {
+     "label": "B",
+     "text": "Tree: P and Q join at 20, S and T join at 20, R joins S-T at 42.5, the two groups join at 70"
+    },
+    {
+     "label": "C",
+     "text": "Tree: S and T join at 20, P and Q join at 20, R joins P-Q at 45, the two groups join at 72.5"
+    },
+    {
+     "label": "D",
+     "text": "Tree: S and T join at 20, P and Q join at 20, R joins P-Q at 42.5, the two groups join at 70"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 4,
+     "box": [
+      0.1978,
+      0.8003,
+      0.6923,
+      0.9596
+     ]
+    },
+    {
+     "page": 5,
+     "box": [
+      0.2033,
+      0.0769,
+      0.6978,
+      0.2012
+     ]
+    },
+    {
+     "page": 5,
+     "box": [
+      0.1978,
+      0.2789,
+      0.6923,
+      0.4305
+     ]
+    },
+    {
+     "page": 5,
+     "box": [
+      0.2033,
+      0.5159,
+      0.6978,
+      0.6364
+     ]
+    }
+   ],
+   "chapter": "Evolution",
+   "subtopic": "Evidences for Evolution",
+   "difficulty": "Moderate",
+   "solution": "Join the closest pair at each step and average the distances as the question says.\n\n1. The smallest distances are P-Q = 20 and S-T = 20, so both pairs join at 20.\n2. New distances: PQ-R = (60 + 50)/2 = 55, ST-R = (40 + 50)/2 = 45, PQ-ST = (95 + 85)/2 = 90 (PQ-S = 95, PQ-T = 85).\n3. The smallest is ST-R = 45, so R joins the S-T group at 45.\n4. Last, PQ joins (R, ST) at (55 + 90)/2 = 72.5.\n\nThis is tree A."
+  },
+  {
+   "n": 3,
+   "subject": "Biology",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "In the given pedigree, circles represent females and squares represent males. Filled shapes indicate affected individuals while unfilled shapes indicate unaffected individuals. Based on the pedigree information provided below, identify the inheritance pattern.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Autosomal dominant"
+    },
+    {
+     "label": "B",
+     "text": "Autosomal recessive"
+    },
+    {
+     "label": "C",
+     "text": "X-linked dominant"
+    },
+    {
+     "label": "D",
+     "text": "X-linked recessive"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "figure": true,
+   "crop": {
+    "page": 6,
+    "box": [
+     0.0934,
+     0.1352,
+     0.6978,
+     0.4305
+    ]
+   },
+   "chapter": "Principles of Inheritance and Variation",
+   "subtopic": "Genetic Disorders",
+   "difficulty": "Easy",
+   "solution": "- II-6 is an affected daughter of two unaffected parents (I-3 and I-4), and III-3 is an affected son of two unaffected parents (II-4 and II-5). A trait that skips the parents is recessive.\n- For an X-linked recessive trait, an affected daughter needs an affected father. I-3, the father of II-6, is unaffected, so the trait cannot be X-linked.\n\nSo the pattern is autosomal recessive."
+  },
+  {
+   "n": 4,
+   "subject": "Biology",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "In an experiment with a facultative aerobic bacterial species, identical number of cells were inoculated in two 500 ml jars (M and N) with 250 ml volume of media in each. Both the jars contained the same concentration of glucose as the only energy source. Jar M was incubated in airtight conditions while N was maintained in aerobic conditions. Both the jars were kept in a sterile chamber and all other conditions of incubation were kept the same. The correct plot that depicts the growth patterns of these bacterial cultures in M (grey dotted line) and N (blue solid line) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Graph: both cultures grow alike at first; M (dotted) then slows and levels off well below N (solid)"
+    },
+    {
+     "label": "B",
+     "text": "Graph: N (solid) grows first; M (dotted) starts much later and levels off a little below N"
+    },
+    {
+     "label": "C",
+     "text": "Graph: both grow alike at first; M (dotted) pauses, then grows again and ends above N"
+    },
+    {
+     "label": "D",
+     "text": "Graph: M (dotted) grows first and levels off above N; N (solid) starts later"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 7,
+     "box": [
+      0.2412,
+      0.305,
+      0.8258,
+      0.6481
+     ]
+    },
+    {
+     "page": 8,
+     "box": [
+      0.0658,
+      0.0485,
+      0.6577,
+      0.3947
+     ]
+    },
+    {
+     "page": 8,
+     "box": [
+      0.2265,
+      0.4618,
+      0.8112,
+      0.8111
+     ]
+    },
+    {
+     "page": 9,
+     "box": [
+      0.0585,
+      0.0452,
+      0.6504,
+      0.3914
+     ]
+    }
+   ],
+   "chapter": "Respiration in Plants",
+   "subtopic": "Fermentation",
+   "difficulty": "Moderate",
+   "solution": "Jar M is airtight but still holds 250 ml of air above the medium. So at first both cultures respire aerobically and grow alike.\n\nOnce the oxygen in M is used up, the cells switch to fermentation, which gives far less ATP per glucose. Growth in M slows and the culture levels off at a lower cell number, while N keeps growing aerobically to a higher plateau. Graph A shows this.",
+   "watermark": "none"
+  },
+  {
+   "n": 5,
+   "subject": "Biology",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "Restriction enzymes recognize certain sequences within the DNA and cleave them. If a DNA fragment is cleaved with *Bam*HI restriction enzyme, it generates sticky ends. If the same DNA fragment is cleaved with *Sau*3A restriction enzyme, it generates sticky ends. The cleaved fragments can be joined using DNA ligase. The recognition and cleavage site (red arrows) for *Bam*HI and *Sau*3A are given below. N represents any of the nucleotides.\n\nBased on this information and assuming there is only a single cleavage site, choose the correct option.",
+   "options": [
+    {
+     "label": "A",
+     "text": "If a *Sau*3A cleaved end is ligated to a *Bam*HI cleaved end, the ligated fragment can be further digested using *Sau*3A irrespective of the neighbouring sequence."
+    },
+    {
+     "label": "B",
+     "text": "If a *Bam*HI cleaved end is ligated to a *Sau*3A cleaved end, the ligated fragment can be further digested using *Bam*HI irrespective of the neighbouring sequence."
+    },
+    {
+     "label": "C",
+     "text": "If both the recognition sequences are reverse complemented then it cannot be cleaved using either *Bam*HI or *Sau*3A."
+    },
+    {
+     "label": "D",
+     "text": "If a *Bam*HI cleaved end is ligated to a *Sau*3A cleaved end and reverse complemented then the ligated fragment can be digested using *Bam*HI irrespective of the neighbouring sequence."
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 10,
+    "box": [
+     0.1648,
+     0.2502,
+     0.6374,
+     0.4522
+    ]
+   },
+   "chapter": "Biotechnology: Principles and Processes",
+   "subtopic": "Restriction Enzymes",
+   "difficulty": "Moderate",
+   "solution": "*Bam*HI cuts G^GATCC and *Sau*3A cuts ^GATC. Both leave the same 5' overhang, GATC, so their ends can be ligated.\n\n- The joined site always contains GATC, the whole *Sau*3A site, so *Sau*3A can cut it whatever the neighbouring bases are.\n- *Bam*HI needs GGATCC. The joined site is GGATCN or NGATCC, which is a *Bam*HI site only if N happens to be the right base, so B and D depend on the neighbouring sequence.\n- Both sites are palindromes: the reverse complement of GGATCC is GGATCC and of GATC is GATC. So C is wrong.",
+   "watermark": "none"
+  },
+  {
+   "n": 6,
+   "subject": "Biology",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "A mutant bacterial strain having a shorter glycolytic pathway was discovered. If the mutant bacteria are grown aerobically, the net ATP yield was lowered to 28 (compared to the net ATP yield of 34 from Kreb's cycle for wild type bacteria). Except for the reaction that is bypassed in the mutant, assume that the other reactions of the pathway remain unaffected. The step that is most likely bypassed is",
+   "options": [
+    {
+     "label": "A",
+     "text": "phosphoenolpyruvate to pyruvate."
+    },
+    {
+     "label": "B",
+     "text": "glyceraldehyde-3-phosphate to 1,3-bisphosphoglycerate."
+    },
+    {
+     "label": "C",
+     "text": "fructose 6-phosphate to Fructose 1,6-bisphosphate."
+    },
+    {
+     "label": "D",
+     "text": "1,3-bisphosphoglycerate to 3-phosphoglycerate."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Respiration in Plants",
+   "subtopic": "Respiratory Balance Sheet",
+   "difficulty": "Moderate",
+   "solution": "The yield falls by 34 - 28 = 6 ATP per glucose.\n\n- Glyceraldehyde-3-phosphate to 1,3-bisphosphoglycerate is the oxidation step of glycolysis. It makes one NADH per glyceraldehyde-3-phosphate, so 2 NADH per glucose. Aerobically each NADH gives 3 ATP, so losing this step costs 6 ATP.\n- Phosphoenolpyruvate to pyruvate and 1,3-bisphosphoglycerate to 3-phosphoglycerate each make 1 ATP per three-carbon unit, 2 ATP per glucose. Losing either costs only 2 ATP.\n- Fructose 6-phosphate to fructose 1,6-bisphosphate uses ATP; bypassing it would raise the yield, not lower it."
+  },
+  {
+   "n": 7,
+   "subject": "Biology",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "The table below presents the kinetic data obtained for an enzyme in the absence and presence of two different inhibitors P and Q, each at a concentration of 10.0 mM.\n\n| Substrate (1/S) (mM)\\(^{-1}\\) | Without Inhibitor (1/\\(V_0\\)) (µmol/mL.s)\\(^{-1}\\) | With Inhibitor P (1/\\(V_0\\)) (µmol/mL.s)\\(^{-1}\\) | With Inhibitor Q (1/\\(V_0\\)) (µmol/mL.s)\\(^{-1}\\) |\n|---|---|---|---|\n| 1.000 | 0.28 | 0.31 | 0.39 |\n| 0.500 | 0.16 | 0.19 | 0.22 |\n| 0.250 | 0.10 | 0.13 | 0.14 |\n| 0.125 | 0.07 | 0.09 | 0.09 |\n| 0.083 | 0.06 | 0.08 | 0.08 |\n\nConsider that the total enzyme concentration \\([\\text{E}]_\\text{T}\\) is the same for all the experimental conditions. P and Q respectively, are",
+   "options": [
+    {
+     "label": "A",
+     "text": "competitive and non-competitive inhibitors."
+    },
+    {
+     "label": "B",
+     "text": "uncompetitive and competitive inhibitors."
+    },
+    {
+     "label": "C",
+     "text": "uncompetitive and non-competitive inhibitors."
+    },
+    {
+     "label": "D",
+     "text": "competitive and uncompetitive inhibitors."
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Biomolecules",
+   "subtopic": "Enzymes",
+   "difficulty": "Hard",
+   "solution": "The table is a Lineweaver-Burk plot: \\(1/V_0\\) against \\(1/S\\). Take the slope and intercept of each line from the end points (1.000 and 0.083).\n\n- No inhibitor: slope \\(= (0.28 - 0.06)/0.917 \\approx 0.24\\), intercept \\(\\approx 0.04\\).\n- With P: slope \\(= (0.31 - 0.08)/0.917 \\approx 0.25\\), intercept \\(\\approx 0.06\\). Same slope, higher intercept: a parallel line, so P is uncompetitive (\\(V_{max}\\) and \\(K_m\\) both fall by the same factor).\n- With Q: slope \\(= (0.39 - 0.08)/0.917 \\approx 0.34\\), intercept \\(\\approx 0.05\\). Slope and intercept both rise by about the same factor (about 1.3 to 1.4), so the line meets the uninhibited one on the x-axis (same \\(K_m\\), lower \\(V_{max}\\)): Q is non-competitive.\n\nA competitive inhibitor would raise the slope but keep the intercept at 0.04; neither inhibitor does that."
+  },
+  {
+   "n": 8,
+   "subject": "Biology",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "Tissue damage alters the surface-adhesive behaviour of leukocytes resulting in leukocyte rolling. This involves several cycles of attachment and detachment of leukocytes on the surface of endothelial cells. Given that the typical rupture force for a ligand-receptor pair is 25 pN, multiple bonds must be formed at the same time to provide the necessary counterbalance to the shear force exerted by the flowing blood. The general schematic is depicted below.\n\nConsider the effective cross-sectional area of the cell that experiences the shear and the following parameters.\n\n| Parameter | Value |\n|---|---|\n| Leukocyte radius (approximated to be a sphere) | 5 \\(\\mu\\text{m}\\) |\n| Rolling velocity | 10 \\(\\mu\\text{m/s}\\) |\n| Shear Stress due to blood flow | 1 \\(\\text{N/m}^2\\) |\n\nAmong the given options, the minimum number of ligand-receptor pairs (bonds) that need to form at the same time to provide the counterforce against the shear force to stop the leukocyte rolling is",
+   "options": [
+    {
+     "label": "A",
+     "text": "15 ligand-receptor pair"
+    },
+    {
+     "label": "B",
+     "text": "10 ligand-receptor pair"
+    },
+    {
+     "label": "C",
+     "text": "2 ligand-receptor pair"
+    },
+    {
+     "label": "D",
+     "text": "5 ligand-receptor pair"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "figure": true,
+   "crop": {
+    "page": 13,
+    "box": [
+     0.0604,
+     0.2541,
+     0.7363,
+     0.5299
+    ]
+   },
+   "chapter": "Body Fluids and Circulation",
+   "subtopic": "Blood",
+   "difficulty": "Moderate",
+   "solution": "The shear acts on the cell's cross-section, a circle of radius 5 µm:\n\\[A = \\pi r^2 = \\pi(5 \\times 10^{-6})^2 \\approx 7.85 \\times 10^{-11}\\ \\text{m}^2.\\]\nShear force \\(F = \\tau A = 1 \\times 7.85 \\times 10^{-11} \\approx 78.5\\ \\text{pN}\\).\n\nEach bond holds 25 pN, so at least \\(78.5/25 \\approx 3.1\\) bonds, that is 4, are needed. The rolling velocity does not enter. Among the options, 2 is too few and the smallest number that is enough is 5.",
+   "watermark": "none"
+  },
+  {
+   "n": 9,
+   "subject": "Biology",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "Clutch size in birds refers to the number of eggs laid in a single nesting attempt by a nesting pair of birds while number in brood refers to the number of young hatched. The graphs below represent the relationship between these parameters (clutch size and number in brood) and fitness in bird populations of the Great tit.\n\nThe Y-axes for graphs I and II could respectively be",
+   "options": [
+    {
+     "label": "A",
+     "text": "Average nest dimension; Average weight of young"
+    },
+    {
+     "label": "B",
+     "text": "Average number of clutches; Average adult survival"
+    },
+    {
+     "label": "C",
+     "text": "Average adult survival; Average nest dimension"
+    },
+    {
+     "label": "D",
+     "text": "Average weight of young; Average number of clutches"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "figure": true,
+   "crop": {
+    "page": 15,
+    "box": [
+     0.044,
+     0.1663,
+     0.7473,
+     0.6519
+    ]
+   },
+   "chapter": "Organisms and Populations",
+   "subtopic": "Life History Variation",
+   "difficulty": "Moderate",
+   "solution": "- Graph I falls steadily as the number in the brood rises, from about 19.6 to 17.6. With more chicks to feed, each chick gets less food, so the average weight of the young drops. Nest size or the number of clutches would not fall with brood size in this way.\n- Graph II is a frequency-like curve peaking at a clutch size of 8, with values up to about 130. It fits the number of clutches of each size: most pairs lay about 8 eggs, the size that leaves the most surviving young, and fewer lay much smaller or larger clutches.\n\nSo the axes are average weight of young and average number of clutches.",
+   "watermark": "none"
+  },
+  {
+   "n": 10,
+   "subject": "Biology",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "A population has three genotypes, XX, XY and YY, where X is dominant over the Y allele. The number of each genotype in the population is as follows, XX = 1185, XY = 3045 and YY = 1300 individuals. Consider that there is random mating, no gene flow, no mutation and selection, and the population size is sufficiently large. The correct statement is",
+   "options": [
+    {
+     "label": "A",
+     "text": "The population is in Hardy-Weinberg equilibrium and will remain the same if random mating is allowed for one generation."
+    },
+    {
+     "label": "B",
+     "text": "The population is not in Hardy-Weinberg equilibrium but will come to equilibrium if random mating is allowed for one generation."
+    },
+    {
+     "label": "C",
+     "text": "The population is in Hardy-Weinberg equilibrium and will deviate from equilibrium if selection is acting against any one genotype."
+    },
+    {
+     "label": "D",
+     "text": "The population is not in Hardy-Weinberg equilibrium and will come to equilibrium if selection is acting against the dominant genotype."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Evolution",
+   "subtopic": "Hardy-Weinberg Principle",
+   "difficulty": "Moderate",
+   "solution": "Total \\(N = 1185 + 3045 + 1300 = 5530\\).\n\nFrequency of X: \\(p = \\dfrac{2(1185) + 3045}{2(5530)} = \\dfrac{5415}{11060} \\approx 0.49\\), so \\(q \\approx 0.51\\).\n\nExpected numbers at equilibrium: XX \\(= p^2N \\approx 1326\\), XY \\(= 2pqN \\approx 2764\\), YY \\(= q^2N \\approx 1441\\). The observed 1185, 3045 and 1300 have too many heterozygotes, far beyond chance, so the population is not in equilibrium.\n\nWith random mating and no other forces, the genotype frequencies reach \\(p^2 : 2pq : q^2\\) in a single generation. Selection moves a population away from equilibrium, not towards it."
+  },
+  {
+   "n": 11,
+   "subject": "Biology",
+   "printed": 11,
+   "type": "MCQ",
+   "text": "The life cycle of yeast *Saccharomyces cerevisiae* which reproduces both sexually as well as asexually is depicted below.\n\nM, N, O and P represent",
+   "options": [
+    {
+     "label": "A",
+     "text": "M - Germination; N - Vegetative growth of haploid cells; O - Vegetative growth of diploid cells; P - Starvation"
+    },
+    {
+     "label": "B",
+     "text": "M - Vegetative growth of haploid cells; N - Starvation; O - Germination; P - Vegetative growth of diploid cells"
+    },
+    {
+     "label": "C",
+     "text": "M - Germination; N - Vegetative growth of diploid cells; O - Vegetative growth of haploid cells; P - Starvation"
+    },
+    {
+     "label": "D",
+     "text": "M - Vegetative growth of diploid cells; N - Starvation; O - Germination; P - Vegetative growth of haploid cells"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 17,
+    "box": [
+     0.1374,
+     0.2587,
+     0.6484,
+     0.6977
+    ]
+   },
+   "chapter": "Biological Classification",
+   "subtopic": "Kingdom Fungi",
+   "difficulty": "Easy",
+   "solution": "Follow the cycle:\n\n- O: large diploid cells budding. This is vegetative growth of diploid cells.\n- P: diploid cells form an ascus with four spores (meiosis). Yeast does this when starved of nutrients.\n- M: the ascus releases its four haploid spores, which germinate.\n- N: the small haploid cells bud and multiply (vegetative growth of haploid cells), then pairs of cells fuse to form diploids again.\n\nThis matches A."
+  },
+  {
+   "n": 12,
+   "subject": "Biology",
+   "printed": 12,
+   "type": "MCQ",
+   "text": "The population sizes of two organisms P and Q growing in a given habitat is shown.\n\nIf P and Q share ecological relationship, then they most likely represent",
+   "options": [
+    {
+     "label": "A",
+     "text": "**P**: Predator; **Q**: Prey"
+    },
+    {
+     "label": "B",
+     "text": "**P**: Parasite; **Q**: Host"
+    },
+    {
+     "label": "C",
+     "text": "**P**: Herbivore; **Q**: Carnivore"
+    },
+    {
+     "label": "D",
+     "text": "**P**: Competitor of **Q**; **Q**: Competitor of **P**"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "figure": true,
+   "crop": {
+    "page": 19,
+    "box": [
+     0.1044,
+     0.0901,
+     0.6923,
+     0.4242
+    ]
+   },
+   "chapter": "Organisms and Populations",
+   "subtopic": "Population Interactions",
+   "difficulty": "Moderate",
+   "solution": "The two populations rise and fall in cycles, and each peak of Q comes just after a peak of P, with Q always smaller. This is the pattern of a prey (food) population and its predator: the predator grows when food is plentiful, eats the food down, and then declines.\n\nSo P is the eaten population and Q the eater: a herbivore and the carnivore that feeds on it. Option A has the roles reversed, and competitors would not cycle one behind the other like this."
+  },
+  {
+   "n": 13,
+   "subject": "Biology",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "Female beetles are known to prefer males with bigger mandibles. In an experiment, a population of these beetles were picked and divided into two groups. For one group, only those males who had larger than average mandible size were allowed to mate to produce next-generation offspring (group 1). For the other group, the males and females were allowed to mate randomly (group 2). These populations were maintained using this regime for 50 generations. After this, it was found that the male mandible size in group 1 was significantly larger than that of group 2. However, the females in group 1 produced fewer offspring than females in group 2. Possible explanation(s) of this observation is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "In the experiment, as selection on female reproduction was not imposed in group 1, female reproductive capability declined over time."
+    },
+    {
+     "label": "B",
+     "text": "Group 1 males produced offspring with larger thorax (to support larger mandible) and hence smaller abdomen, which influenced the egg-carrying capacity in female offspring leading to a decline in female reproductive ability."
+    },
+    {
+     "label": "C",
+     "text": "Under unlimited food condition, males with larger mandibles in group 1, preferred females with lesser reproductive ability as that allowed dominant individual males to have more resources for themselves."
+    },
+    {
+     "label": "D",
+     "text": "Under limited food condition, females producing fitter offspring after mating with males with larger mandibles started producing fewer offspring to nourish them better."
+    }
+   ],
+   "key": [
+    "B",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "D"
+   ],
+   "chapter": "Evolution",
+   "subtopic": "Mechanism of Evolution",
+   "difficulty": "Hard",
+   "solution": "- B: selecting for big mandibles also selects for the body build that carries them. The genes for a larger thorax pass to daughters too, leaving less room in the abdomen for eggs. A trait selected in one sex changing the other sex is a correlated response, and it explains the drop.\n- D: if food is limited, a female mated to a high-quality male gains by putting more into each offspring, so she lays fewer, better-fed young. This also explains fewer offspring.\n- A: no selection on female reproduction was imposed in group 2 either, so lack of selection cannot explain a difference between the groups.\n- C: in this experiment females choose males, not the other way round, and with unlimited food there is no reason to favour less fertile mates."
+  },
+  {
+   "n": 14,
+   "subject": "Biology",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "Autoradiography of a green leaf of summer squash (upper panel) showed import of \\(^{14}\\text{C}\\) carbon from the source over a period of time. A similar experiment was carried out with an albino tobacco leaf (lower panel) which do not photosynthesize. Shaded portions denote \\(^{14}\\text{C}\\) labelling.\n\nBased on these observations the correct option(s) is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "In the early stages of development, the leaf acts as a source."
+    },
+    {
+     "label": "B",
+     "text": "Mature leaf gains the ability to load and export sugar."
+    },
+    {
+     "label": "C",
+     "text": "The import to export transition is dependent on the developmental stage of leaves irrespective of photosynthesis."
+    },
+    {
+     "label": "D",
+     "text": "Import cessation and export initiation are two separate events."
+    }
+   ],
+   "key": [
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "C",
+    "D"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 22,
+    "box": [
+     0.0571,
+     0.1588,
+     0.7371,
+     0.676
+    ]
+   },
+   "chapter": "Transport in Plants",
+   "subtopic": "Phloem Transport",
+   "difficulty": "Hard",
+   "solution": "In both panels the youngest leaf is fully labelled: it imports \\(^{14}\\text{C}\\) sugar, so a young leaf is a sink, not a source (A is wrong). As the leaf matures, labelling disappears from the tip downward until only the base imports.\n\n- B: a mature leaf stops importing because it now loads and exports its own sugar.\n- C: the albino tobacco leaf cannot photosynthesise, yet it stops importing in the same tip-to-base order. The change follows the leaf's age, not its photosynthesis.\n- D: the albino leaf has no sugar of its own to export, yet it still stops importing. So stopping import does not need export to start: they are separate events."
+  },
+  {
+   "n": 15,
+   "subject": "Biology",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "In a true-breeding homozygous lines of snapdragon, *Antirrhinium majus*, white coloured flower of personate shape was crossed with red coloured flower with peloric shape. The F1 flowers were pink and personate-shaped. Assuming that both these genes segregate independently, choose the correct option(s).",
+   "options": [
+    {
+     "label": "A",
+     "text": "F2 progeny will have \\(\\frac{1}{4}\\) probability of showing the parental phenotype."
+    },
+    {
+     "label": "B",
+     "text": "50% of the progeny in the F2 generation will be pink in colour."
+    },
+    {
+     "label": "C",
+     "text": "In F2 progeny, peloric-shaped flowers with pink colour are expected to be in \\(\\frac{1}{8}\\) ratio."
+    },
+    {
+     "label": "D",
+     "text": "In F2 progeny, the ratio of red-coloured personate-shaped flowers would be \\(\\frac{1}{4}\\)."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "chapter": "Principles of Inheritance and Variation",
+   "subtopic": "Inheritance of Two Genes",
+   "difficulty": "Moderate",
+   "solution": "Pink F1 means colour shows incomplete dominance: red : pink : white = 1/4 : 1/2 : 1/4 in F2. Personate F1 means personate is dominant: personate : peloric = 3/4 : 1/4. The genes assort independently, so multiply.\n\n- A: white personate \\(= \\tfrac14 \\times \\tfrac34 = \\tfrac{3}{16}\\); red peloric \\(= \\tfrac14 \\times \\tfrac14 = \\tfrac{1}{16}\\). Together \\(\\tfrac{4}{16} = \\tfrac14\\). Correct.\n- B: pink is \\(\\tfrac12\\) of F2. Correct.\n- C: pink peloric \\(= \\tfrac12 \\times \\tfrac14 = \\tfrac18\\). Correct.\n- D: red personate \\(= \\tfrac14 \\times \\tfrac34 = \\tfrac{3}{16}\\), not \\(\\tfrac14\\)."
+  },
+  {
+   "n": 16,
+   "subject": "Biology",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "Specific fluorescence probes are used to label proteins present on the surface of specific immune cell type. A scientist labelled protein P with a green probe and protein Q with a red probe. A machine can provide quantitative information about the amount of these two proteins present on the surface of each cell by quantifying 10000 cells. This experiment is repeated for cells present in blood of multiple individuals who are healthy young, healthy aged, with cancer, and with auto-immune disorder. The data of 10 individuals per group is provided below.\n\nIf there are no other confounding factors, then based on this data, the correct inference(s) is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "In healthy aged individuals, the expression of P reduces drastically as compared to Q."
+    },
+    {
+     "label": "B",
+     "text": "Reduction of Q protein can be correlated with the development of cancer."
+    },
+    {
+     "label": "C",
+     "text": "Increased expression of Q protein can be correlated with the autoimmune disorder."
+    },
+    {
+     "label": "D",
+     "text": "In comparison to healthy individuals, the expression of Q in autoimmune condition is negatively regulated by expression of P."
+    }
+   ],
+   "key": [
+    "B",
+    "C"
+   ],
+   "solved": [
+    "B",
+    "C"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 24,
+    "box": [
+     0.1484,
+     0.3217,
+     0.6374,
+     0.7669
+    ]
+   },
+   "chapter": "Human Health and Disease",
+   "subtopic": "Immunity",
+   "difficulty": "Moderate",
+   "solution": "- A: the healthy aged cells lie on the same diagonal as the healthy young ones, only lower. P and Q both fall together; P does not fall drastically compared with Q.\n- B: in cancer, P spreads over the full range but Q stays near the bottom (about \\(10^0\\) to \\(10^1\\)). Low Q goes with cancer. Correct.\n- C: in the autoimmune group Q reaches about \\(10^5\\), far above the healthy groups. High Q goes with the autoimmune disorder. Correct.\n- D: in the autoimmune group Q rises as P rises (the cloud slopes upward), which is the opposite of negative regulation.",
+   "watermark": "none"
+  },
+  {
+   "n": 17,
+   "subject": "Biology",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "The following graphs depict three different scenarios where the average body size of a population (assuming a normal distribution with a single mean) of a study organism has been plotted over several generations. If body size is heritable and there is no genetic drift present in the population, the correct option(s) that can give rise to the observed patterns would be",
+   "options": [
+    {
+     "label": "A",
+     "text": "**P** - Directional selection, **Q** - Stabilizing selection"
+    },
+    {
+     "label": "B",
+     "text": "**Q** - No selection, **R** - Disruptive selection"
+    },
+    {
+     "label": "C",
+     "text": "**P** - No selection, **R** - Disruptive selection"
+    },
+    {
+     "label": "D",
+     "text": "**P** - No selection, **Q** - Directional selection"
+    }
+   ],
+   "key": [
+    "A",
+    "B"
+   ],
+   "solved": [
+    "A",
+    "B"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 26,
+    "box": [
+     0.0659,
+     0.2253,
+     0.7143,
+     0.5517
+    ]
+   },
+   "chapter": "Evolution",
+   "subtopic": "Mechanism of Evolution",
+   "difficulty": "Easy",
+   "solution": "- P: the average size falls steadily over the generations. With no drift, only selection favouring one end can do this: directional selection.\n- Q: the average stays the same. Either stabilizing selection (favouring the middle) or no selection at all keeps the mean steady, so both are possible.\n- R: the population splits into two groups moving in opposite directions, the result of disruptive selection favouring both extremes.\n\nSo A and B both fit. C and D call P \"no selection\", which cannot shift the mean without drift."
+  },
+  {
+   "n": 18,
+   "subject": "Chemistry",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "The correct statement regarding the halides and monoxides of the alkaline earth metals is:",
+   "options": [
+    {
+     "label": "A",
+     "text": "All the oxides and halides are ionic in nature."
+    },
+    {
+     "label": "B",
+     "text": "All the halides are always monomeric."
+    },
+    {
+     "label": "C",
+     "text": "Hydrated chlorides of all the alkaline earth metals give dehydrated products at high temperature."
+    },
+    {
+     "label": "D",
+     "text": "Beryllium monoxide reacts with water to give beryllium hydroxide which further reacts with an alkali metal hydroxide to give \\([\\text{Be(OH)}_4]^{2-}\\)."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "The s-Block Elements",
+   "subtopic": "Group 2 Elements: Alkaline Earth Metals",
+   "difficulty": "Moderate",
+   "solution": "- Beryllium compounds are largely covalent (BeO, \\(\\text{BeCl}_2\\)), so not all are ionic.\n- \\(\\text{BeCl}_2\\) is a chain polymer in the solid and a dimer in the vapour, so the halides are not always monomeric.\n- Hydrated \\(\\text{BeCl}_2\\) and \\(\\text{MgCl}_2\\) hydrolyse on heating (giving the oxide or a basic chloride and HCl) instead of losing only water.\n- Beryllium hydroxide is amphoteric: \\(\\text{Be(OH)}_2 + 2\\text{OH}^- \\to [\\text{Be(OH)}_4]^{2-}\\), the beryllate ion. So D is the correct statement."
+  },
+  {
+   "n": 19,
+   "subject": "Chemistry",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "The reaction of methyl chloride with silicon at 573 K in the presence of copper as a catalyst produces substituted chlorosilanes. Hydrolysis of chlorosilanes produces silanols. The silanols with appropriate substitution, thus formed, are used to make silicone polymers. The correct statement in this context is:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Only two different chlorosilanes are produced in the reaction of methyl chloride with silicon."
+    },
+    {
+     "label": "B",
+     "text": "A silicate is formed on condensation polymerization of silanols."
+    },
+    {
+     "label": "C",
+     "text": "The chain length of the silcone polymer can be controlled by adding trimethylchlorosilane."
+    },
+    {
+     "label": "D",
+     "text": "Trimethylsilanol upon condensation yields a straight chain polymer."
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "The p-Block Elements",
+   "subtopic": "Group 14 Elements",
+   "difficulty": "Easy",
+   "solution": "- The direct process gives a mixture of \\(\\text{CH}_3\\text{SiCl}_3\\), \\((\\text{CH}_3)_2\\text{SiCl}_2\\) and \\((\\text{CH}_3)_3\\text{SiCl}\\), more than two products.\n- Silanols condense to silicones (Si-O-Si chains carrying organic groups), not silicates.\n- \\((\\text{CH}_3)_3\\text{SiCl}\\) hydrolyses to \\((\\text{CH}_3)_3\\text{SiOH}\\), which has only one OH. It caps a growing chain end, so adding it controls the chain length. C is correct.\n- For the same reason trimethylsilanol alone only dimerises, to \\((\\text{CH}_3)_3\\text{Si-O-Si}(\\text{CH}_3)_3\\); a straight chain needs a silanol with two OH groups, \\((\\text{CH}_3)_2\\text{Si(OH)}_2\\)."
+  },
+  {
+   "n": 20,
+   "subject": "Chemistry",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "The correct graph representing the trend in the atomic radius of the boron family is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Graph: rises steeply from B to Al, then gently through Ga and In to Tl"
+    },
+    {
+     "label": "B",
+     "text": "Graph: rises from B to Al, dips at Ga, rises to In, then slightly to Tl"
+    },
+    {
+     "label": "C",
+     "text": "Graph: rises from B to Al to Ga, dips at In, rises again at Tl"
+    },
+    {
+     "label": "D",
+     "text": "Graph: rises from B to Al to Ga, nearly flat to In, then falls at Tl"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 29,
+     "box": [
+      0.1923,
+      0.1943,
+      0.7088,
+      0.4623
+     ]
+    },
+    {
+     "page": 29,
+     "box": [
+      0.1923,
+      0.5206,
+      0.7121,
+      0.7925
+     ]
+    },
+    {
+     "page": 30,
+     "box": [
+      0.044,
+      0.042,
+      0.5604,
+      0.3139
+     ]
+    },
+    {
+     "page": 30,
+     "box": [
+      0.1923,
+      0.3838,
+      0.7033,
+      0.6597
+     ]
+    }
+   ],
+   "chapter": "The p-Block Elements",
+   "subtopic": "Group 13 Elements",
+   "difficulty": "Easy",
+   "solution": "Atomic radius rises down the group, with one exception: gallium (135 pm) is smaller than aluminium (143 pm). Ga follows the first transition series, and its ten 3d electrons shield the nuclear charge poorly, so its outer electrons are pulled in. After Ga the radius rises again to In (167 pm) and Tl (170 pm).\n\nOnly graph B dips at Ga."
+  },
+  {
+   "n": 21,
+   "subject": "Chemistry",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "The largest crystal field stabilization energy is for",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\([\\text{Cr(H}_2\\text{O)}_6]^{3+}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\([\\text{Ti(H}_2\\text{O)}_6]^{3+}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\([\\text{V(H}_2\\text{O)}_6]^{3+}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\([\\text{Fe(H}_2\\text{O)}_6]^{3+}\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Coordination Compounds",
+   "subtopic": "Bonding in Coordination Compounds",
+   "difficulty": "Easy",
+   "solution": "Water is a weak-field ligand, so the complexes are high spin. In an octahedral field each \\(t_{2g}\\) electron gives \\(-0.4\\Delta_o\\) and each \\(e_g\\) electron \\(+0.6\\Delta_o\\).\n\n- \\(\\text{Cr}^{3+}\\), \\(d^3\\): \\(t_{2g}^3\\), CFSE \\(= -1.2\\Delta_o\\)\n- \\(\\text{Ti}^{3+}\\), \\(d^1\\): \\(-0.4\\Delta_o\\)\n- \\(\\text{V}^{3+}\\), \\(d^2\\): \\(-0.8\\Delta_o\\)\n- \\(\\text{Fe}^{3+}\\), \\(d^5\\) high spin: \\(t_{2g}^3e_g^2\\), CFSE \\(= 0\\)\n\nAll four ions are +3, so \\(\\Delta_o\\) is similar, and the chromium complex has the largest CFSE."
+  },
+  {
+   "n": 22,
+   "subject": "Chemistry",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "The equation appropriate for the exact calculation of pH of an aqueous solution of HCl at a concentration \\((c_{\\text{HCl}})\\), close to \\(10^{-6}\\) M, is given by",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\([\\text{H}^+] = c_{\\text{HCl}}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\([\\text{H}^+] = c_{\\text{HCl}} + K_w/[\\text{H}^+]\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\([\\text{H}^+] = c_{\\text{HCl}} + \\sqrt{K_w}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\([\\text{H}^+] = c_{\\text{HCl}} + K_w/(2c_{\\text{HCl}})\\)"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Equilibrium",
+   "subtopic": "Ionization of Acids and Bases",
+   "difficulty": "Moderate",
+   "solution": "At \\(10^{-6}\\) M the water's own ionisation is not negligible. The solution holds \\(\\text{H}^+\\), \\(\\text{Cl}^-\\) and \\(\\text{OH}^-\\), and must be electrically neutral:\n\\[[\\text{H}^+] = [\\text{Cl}^-] + [\\text{OH}^-] = c_{\\text{HCl}} + \\frac{K_w}{[\\text{H}^+]}.\\]\nThis is exact. Ignoring water gives A; the other two are approximations that assume a fixed contribution from water, which the acid actually suppresses."
+  },
+  {
+   "n": 23,
+   "subject": "Chemistry",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "Consider a hypothetical one-electron atom, where the nucleus and the electron interact with a force \\(F = -kr\\). Here, \\(r\\) is the distance between the electron and the nucleus, and \\(k\\) is a constant. If this atom is studied using the Bohr model, the electron is assumed to move around the nucleus in selected stable orbits of fixed radii, characterized by quantum number \\(n\\). The radius of the orbiting electron (of mass \\(m_{\\text{e}}\\)) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\left(\\dfrac{n^2h^2}{4\\pi^2km_{\\text{e}}}\\right)^{1/4}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\left(\\dfrac{n^2h^2}{4\\pi^2km_{\\text{e}}}\\right)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\left(\\dfrac{n^2h^2}{4\\pi^2km_{\\text{e}}}\\right)^{1/3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\left(\\dfrac{n^2h^2}{4\\pi^2km_{\\text{e}}}\\right)^{1/2}\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Structure of Atom",
+   "subtopic": "Bohr’s Model for Hydrogen Atom",
+   "difficulty": "Moderate",
+   "solution": "The attraction \\(kr\\) supplies the centripetal force: \\(\\dfrac{m_{\\text{e}}v^2}{r} = kr\\), so \\(m_{\\text{e}}v^2 = kr^2\\).\n\nBohr's condition: \\(m_{\\text{e}}vr = \\dfrac{nh}{2\\pi}\\), so \\(v = \\dfrac{nh}{2\\pi m_{\\text{e}}r}\\).\n\nSubstituting, \\(m_{\\text{e}}\\cdot\\dfrac{n^2h^2}{4\\pi^2m_{\\text{e}}^2r^2} = kr^2\\), so\n\\[r^4 = \\frac{n^2h^2}{4\\pi^2km_{\\text{e}}}, \\qquad r = \\left(\\frac{n^2h^2}{4\\pi^2km_{\\text{e}}}\\right)^{1/4}.\\]"
+  },
+  {
+   "n": 24,
+   "subject": "Chemistry",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "Biological standard potential \\((E^*)\\) is defined as the potential measured at pH = 7.0. The species nicotinamide adenine dinucleotide (NADH) and its oxidised form \\(\\text{NAD}^+\\) play an important role in respiratory process. Given, the standard potential \\(E^0 = -0.099\\) V for the reaction \\(\\text{NAD}^+\\text{(aq)} + \\text{H}^+\\text{(aq)} + 2e^- \\to \\text{NADH (aq)}\\), the value of \\(E^*\\) for the conversion of \\(\\text{NAD}^+\\) (aq) to NADH (aq) in 1.0 M \\(\\text{NAD}^+\\) solution, at room temperature (25° C), is",
+   "options": [
+    {
+     "label": "A",
+     "text": "−0.31 V"
+    },
+    {
+     "label": "B",
+     "text": "−0.99 V"
+    },
+    {
+     "label": "C",
+     "text": "−0.51 V"
+    },
+    {
+     "label": "D",
+     "text": "−0.41 V"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Electrochemistry",
+   "subtopic": "Nernst Equation",
+   "difficulty": "Moderate",
+   "solution": "Nernst equation for the two-electron reduction, with NADH and \\(\\text{NAD}^+\\) at unit concentration:\n\\[E = E^0 - \\frac{0.0592}{2}\\log\\frac{[\\text{NADH}]}{[\\text{NAD}^+][\\text{H}^+]} = E^0 - 0.0296 \\times \\text{pH}.\\]\nAt pH 7: \\(E^* = -0.099 - 0.0296 \\times 7 = -0.099 - 0.207 \\approx -0.31\\) V."
+  },
+  {
+   "n": 25,
+   "subject": "Chemistry",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "The temperature dependence of the rate constants \\((k)\\) of a chemical reaction can be expressed in terms of Arrhenius equation, which contains the corresponding activation energy \\((E_\\text{a})\\) term. The correct plot of the ratio of the rate constants (not drawn to scale) of different chemical reactions, at two temperatures 300 K and 400 K, as a function of their \\(E_\\text{a}\\) values (in \\(\\text{kJ mol}^{-1}\\)) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Graph: straight line through the origin; ln(k400/k300) is 0.69 at Ea/ln 2 = 10 and 1.38 at Ea/ln 2 = 20"
+    },
+    {
+     "label": "B",
+     "text": "Graph: straight line through the origin; ln(k400/k300) is 1.38 at Ea/ln 4 = 10 and 2.07 at Ea/ln 4 = 20"
+    },
+    {
+     "label": "C",
+     "text": "Graph: straight line starting at 0.69; ln(k400/k300) is 1.38 at Ea/ln 2 = 5 and 2.07 at Ea/ln 2 = 10"
+    },
+    {
+     "label": "D",
+     "text": "Graph: straight line starting at 0.23; ln(k400/k300) is 0.69 at Ea/ln 2 = 5 and 2.07 at Ea/ln 2 = 10"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 34,
+     "box": [
+      0.0366,
+      0.0356,
+      0.555,
+      0.3245
+     ]
+    },
+    {
+     "page": 34,
+     "box": [
+      0.1952,
+      0.3806,
+      0.7075,
+      0.6738
+     ]
+    },
+    {
+     "page": 35,
+     "box": [
+      0.0427,
+      0.0252,
+      0.5672,
+      0.3098
+     ]
+    },
+    {
+     "page": 35,
+     "box": [
+      0.1952,
+      0.3831,
+      0.7014,
+      0.6738
+     ]
+    }
+   ],
+   "chapter": "Chemical Kinetics",
+   "subtopic": "Temperature Dependence of the Rate of a Reaction",
+   "difficulty": "Moderate",
+   "solution": "From the Arrhenius equation,\n\\[\\ln\\frac{k_{400}}{k_{300}} = \\frac{E_\\text{a}}{R}\\left(\\frac{1}{300} - \\frac{1}{400}\\right) = \\frac{E_\\text{a}}{1200R}.\\]\nWith \\(E_\\text{a}\\) in kJ mol\\(^{-1}\\): \\(\\dfrac{1000}{1200 \\times 8.314} \\approx \\dfrac{1}{10}\\), so \\(\\ln\\dfrac{k_{400}}{k_{300}} \\approx \\dfrac{E_\\text{a}}{10}\\). The line passes through the origin.\n\nOn an axis of \\(E_\\text{a}/\\ln 2\\): at 10, \\(E_\\text{a} = 10\\ln 2\\) and the ratio is \\(\\ln 2 = 0.69\\); at 20 it is \\(2\\ln 2 = 1.38\\). That is graph A. Graph B is right at 10 but should read \\(2\\ln 4 = 2.77\\) at 20, and C and D do not pass through the origin."
+  },
+  {
+   "n": 26,
+   "subject": "Chemistry",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "In the reaction shown below, the major product **X** is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Structure: ring OH in place of the ring Br; allylic CH2OH; CH2Br and the vinyl Br kept"
+    },
+    {
+     "label": "B",
+     "text": "Structure: allylic CH2OH; ring Br kept; benzylic CH2OH; vinyl OH"
+    },
+    {
+     "label": "C",
+     "text": "Structure: allylic CH2OH; ring Br kept; benzylic CH2OH; vinyl Br kept"
+    },
+    {
+     "label": "D",
+     "text": "Structure: allylic CH2Br kept; ring Br kept; benzylic CH2OH; vinyl OH"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "figure": true,
+   "crop": {
+    "page": 36,
+    "box": [
+     0.2942,
+     0.0772,
+     0.7519,
+     0.373
+    ]
+   },
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 36,
+     "box": [
+      0.1896,
+      0.4886,
+      0.4185,
+      0.7753
+     ]
+    },
+    {
+     "page": 37,
+     "box": [
+      0.0392,
+      0.0371,
+      0.2615,
+      0.3053
+     ]
+    },
+    {
+     "page": 37,
+     "box": [
+      0.1896,
+      0.3561,
+      0.4119,
+      0.6197
+     ]
+    },
+    {
+     "page": 37,
+     "box": [
+      0.1896,
+      0.6798,
+      0.4119,
+      0.9433
+     ]
+    }
+   ],
+   "chapter": "Haloalkanes and Haloarenes",
+   "subtopic": "Chemical Reactions",
+   "difficulty": "Moderate",
+   "solution": "The substrate has four C-Br bonds of different kinds:\n\n- an allylic \\(\\text{CH}_2\\text{Br}\\) at the end of the upper chain\n- a benzylic \\(\\text{CH}_2\\text{Br}\\) on the ring\n- an aryl Br on the ring\n- a vinyl Br at the end of the lower chain\n\nAllylic and benzylic halides are hydrolysed easily by aqueous KOH, because their carbocation (or \\(\\text{S}_\\text{N}2\\) transition state) is stabilised by the neighbouring \\(\\pi\\) system. Aryl and vinyl halides have a C-Br bond with partial double-bond character and do not react under these mild conditions.\n\nSo both \\(\\text{CH}_2\\text{Br}\\) groups become \\(\\text{CH}_2\\text{OH}\\), and the aryl and vinyl Br stay: product C."
+  },
+  {
+   "n": 27,
+   "subject": "Chemistry",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "In an aqueous solution, glucose exists in cyclic and open-chain forms, in equilibrium, as shown below. Glucose solution does not give positive Schiff test.\n\nThe correct statement is:",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\alpha\\)-D(+)-glucose and \\(\\beta\\)-D(+)-glucose are enantiomers."
+    },
+    {
+     "label": "B",
+     "text": "\\(\\alpha\\)-D(+)-glucose and \\(\\beta\\)-D(+)-glucose are anomers."
+    },
+    {
+     "label": "C",
+     "text": "In solution, the open-chain form predominates over the cyclic forms."
+    },
+    {
+     "label": "D",
+     "text": "Glucose reacts with sodium bisulphite to form an addition product."
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "figure": true,
+   "crop": {
+    "page": 38,
+    "box": [
+     0.1099,
+     0.2883,
+     0.7033,
+     0.533
+    ]
+   },
+   "chapter": "Biomolecules",
+   "subtopic": "Carbohydrates",
+   "difficulty": "Easy",
+   "solution": "- The \\(\\alpha\\) and \\(\\beta\\) forms differ only in the configuration at C1, the carbon that was the aldehyde carbon. Such isomers are anomers, a kind of diastereomer, not mirror images. B is correct and A is wrong.\n- In solution over 99% of glucose is in the cyclic forms; the open chain is a trace. That is why the Schiff test is negative.\n- For the same reason glucose does not form a bisulphite addition product, unlike a normal aldehyde."
+  },
+  {
+   "n": 28,
+   "subject": "Chemistry",
+   "printed": 11,
+   "type": "MCQ",
+   "text": "One mole of toluene on reaction with 2 moles of \\(\\text{Cl}_2\\) in the presence of light gives **X**, which on hydrolysis at 100° C gives **Y**. **Y** on reaction with conc.\\(\\text{HNO}_3/\\text{H}_2\\text{SO}_4\\) at 0-10° C provides **Z** as the major product. The compound **Z** is",
+   "options": [
+    {
+     "label": "A",
+     "text": "Structure: 3-nitrobenzaldehyde"
+    },
+    {
+     "label": "B",
+     "text": "Structure: 2-methyl-4-nitrophenol"
+    },
+    {
+     "label": "C",
+     "text": "Structure: 4-nitrobenzyl alcohol"
+    },
+    {
+     "label": "D",
+     "text": "Structure: 3-nitrobenzoic acid"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 39,
+     "box": [
+      0.1978,
+      0.3054,
+      0.3901,
+      0.4413
+     ]
+    },
+    {
+     "page": 39,
+     "box": [
+      0.1978,
+      0.4996,
+      0.4505,
+      0.6239
+     ]
+    },
+    {
+     "page": 39,
+     "box": [
+      0.1978,
+      0.6783,
+      0.3516,
+      0.8337
+     ]
+    },
+    {
+     "page": 40,
+     "box": [
+      0.044,
+      0.0287,
+      0.2363,
+      0.1647
+     ]
+    }
+   ],
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Preparation of Aldehydes and Ketones",
+   "difficulty": "Easy",
+   "solution": "- Two moles of \\(\\text{Cl}_2\\) in light substitute two side-chain hydrogens: \\(\\text{X} = \\text{C}_6\\text{H}_5\\text{CHCl}_2\\) (benzal chloride).\n- Hydrolysis gives the gem-diol, which loses water: \\(\\text{Y} = \\text{C}_6\\text{H}_5\\text{CHO}\\) (benzaldehyde).\n- The CHO group withdraws electrons and directs nitration to the meta position: \\(\\text{Z}\\) = 3-nitrobenzaldehyde."
+  },
+  {
+   "n": 29,
+   "subject": "Chemistry",
+   "printed": 12,
+   "type": "MCQ",
+   "text": "Consider the following sequence of reactions.\n\nThe correct reagents (**P**, **Q**, **R** and **S**) required are:",
+   "options": [
+    {
+     "label": "A",
+     "text": "**P** = \\(\\text{Br}_2\\)/red phosphorous; **Q** = \\(\\text{H}_2\\text{O}\\); **R** = \\(\\text{SOCl}_2\\); **S** = \\(\\text{H}_2\\), Pd-\\(\\text{BaSO}_4\\)"
+    },
+    {
+     "label": "B",
+     "text": "**P** = \\(\\text{Br}_2\\)/red phosphorous; **Q** = \\(\\text{H}_3\\text{O}^+\\); **R** = \\(\\text{SOCl}_2\\); **S** = \\(\\text{LiAlH}_4\\)"
+    },
+    {
+     "label": "C",
+     "text": "**P** = \\(\\text{Br}_2\\)/NaOH; **Q** = \\(\\text{H}_2\\text{O}\\); **R** = \\(\\text{PCl}_3\\); **S** = DIBAL-H"
+    },
+    {
+     "label": "D",
+     "text": "**P** = \\(\\text{PBr}_3\\); **Q** = \\(\\text{H}_3\\text{O}^+\\); **R** = \\(\\text{Cl}_2/\\text{FeCl}_3\\); **S** = Pd-\\(\\text{BaSO}_4\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 40,
+    "box": [
+     0.0385,
+     0.4538,
+     0.7582,
+     0.5392
+    ]
+   },
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Chemical Reactions of Carboxylic Acids",
+   "difficulty": "Easy",
+   "solution": "- Propanoic acid to 2-bromopropanoic acid is the Hell-Volhard-Zelinsky reaction: \\(\\text{Br}_2\\) with red phosphorus brominates the \\(\\alpha\\) carbon (via the acyl bromide), and water then hydrolyses the acyl bromide back to the acid.\n- \\(\\text{SOCl}_2\\) turns the acid into the acid chloride.\n- \\(\\text{H}_2\\) over Pd-\\(\\text{BaSO}_4\\) (Rosenmund reduction) reduces the acid chloride to the aldehyde and stops there.\n\n\\(\\text{LiAlH}_4\\) would reduce all the way to the alcohol, \\(\\text{Br}_2\\)/NaOH does not brominate an acid at the \\(\\alpha\\) carbon, and \\(\\text{Cl}_2/\\text{FeCl}_3\\) does not make an acid chloride. So A."
+  },
+  {
+   "n": 30,
+   "subject": "Chemistry",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "Ammonium sulfate on reaction with sodium hydroxide produces compounds **Q** and **R** along with water. Catalytic oxidation of **Q** by atmospheric oxygen yields **T** (an oxide of nitrogen) and water. **T** reacts with oxygen to produce compound **X**, which dissolves in water giving **Y** and **T**. The correct statement(s) is(are):",
+   "options": [
+    {
+     "label": "A",
+     "text": "The geometry of compound **X** is bent."
+    },
+    {
+     "label": "B",
+     "text": "Compound **T** on reaction with hexaaqua iron(II) complex gives brown color."
+    },
+    {
+     "label": "C",
+     "text": "The conversion of **X** to **Y** is a reduction process."
+    },
+    {
+     "label": "D",
+     "text": "Compound **Y** on reaction with carbon yields compound **X**, \\(\\text{CO}_2\\) and water."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "D"
+   ],
+   "chapter": "The p-Block Elements",
+   "subtopic": "Group 15 Elements",
+   "difficulty": "Moderate",
+   "solution": "- \\((\\text{NH}_4)_2\\text{SO}_4 + 2\\text{NaOH} \\to \\text{Na}_2\\text{SO}_4 + 2\\text{NH}_3 + 2\\text{H}_2\\text{O}\\): Q = \\(\\text{NH}_3\\), R = \\(\\text{Na}_2\\text{SO}_4\\).\n- Ostwald process: \\(4\\text{NH}_3 + 5\\text{O}_2 \\to 4\\text{NO} + 6\\text{H}_2\\text{O}\\), so T = NO.\n- \\(2\\text{NO} + \\text{O}_2 \\to 2\\text{NO}_2\\) (X), and \\(3\\text{NO}_2 + \\text{H}_2\\text{O} \\to 2\\text{HNO}_3 + \\text{NO}\\), so Y = \\(\\text{HNO}_3\\).\n\nNow the statements:\n- A: \\(\\text{NO}_2\\) is bent (about 134°). Correct.\n- B: NO with \\([\\text{Fe(H}_2\\text{O)}_6]^{2+}\\) gives the brown \\([\\text{Fe(H}_2\\text{O)}_5\\text{NO}]^{2+}\\) of the brown-ring test. Correct.\n- C: N goes from +4 in \\(\\text{NO}_2\\) to +5 in \\(\\text{HNO}_3\\), an oxidation. Wrong.\n- D: \\(\\text{C} + 4\\text{HNO}_3 \\to \\text{CO}_2 + 4\\text{NO}_2 + 2\\text{H}_2\\text{O}\\). Correct."
+  },
+  {
+   "n": 31,
+   "subject": "Chemistry",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "Consider three liquids: water, dilute aqueous solution of glucose, and dilute aqueous solution of NaCl. The aqueous solutions of glucose and NaCl are of the same molal concentrations. The vapour pressures \\((p)\\) of the three liquids are plotted (not drawn to scale) as a function of temperature \\((T)\\) in the figure below.\n\nThe three values of pressure, \\(p_1\\) (= 1 atm), \\(p_2\\) and \\(p_3\\) and three temperatures \\(T_1, T_2\\) and \\(T_3\\) are indicated in the figure. The correct statement(s) is (are):",
+   "options": [
+    {
+     "label": "A",
+     "text": "Curves X , Y and Z correspond to pure water, glucose solution and NaCl solution respectively."
+    },
+    {
+     "label": "B",
+     "text": "The temperatures \\(T_1, T_2\\) and \\(T_3\\) represent the boiling points of the solutions corresponding to the curves X, Y and Z, respectively."
+    },
+    {
+     "label": "C",
+     "text": "The pressures, \\(p_1, p_2\\) and \\(p_3\\) are related as \\(2p_2 = p_1 + p_3\\)."
+    },
+    {
+     "label": "D",
+     "text": "The temperatures, \\(T_1, T_2\\) and \\(T_3\\) are related as \\(3T_2 = 2T_1 + T_3\\)."
+    }
+   ],
+   "key": [
+    "A",
+    "B",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 42,
+    "box": [
+     0.2473,
+     0.1764,
+     0.5385,
+     0.4988
+    ]
+   },
+   "chapter": "Solutions",
+   "subtopic": "Colligative Properties and Determination of Molar Mass",
+   "difficulty": "Moderate",
+   "solution": "NaCl gives two ions, so at the same molality it has twice the particles of glucose (van 't Hoff factor 2 against 1).\n\n- A: at any temperature pure water has the highest vapour pressure, then glucose, then NaCl. So X, Y, Z are water, glucose, NaCl. Correct.\n- B: \\(T_1, T_2, T_3\\) are where each curve reaches \\(p_1 = 1\\) atm, which is the definition of the boiling point. Correct.\n- C: at \\(T_1\\) the three pressures are \\(p_1, p_2, p_3\\). The lowering is proportional to the particle concentration: \\(p_1 - p_2 = \\Delta\\) and \\(p_1 - p_3 = 2\\Delta\\). Eliminating \\(\\Delta\\): \\(2p_2 = p_1 + p_3\\). Correct.\n- D: likewise \\(T_2 - T_1 = K_bm\\) and \\(T_3 - T_1 = 2K_bm\\), so \\(2T_2 = T_1 + T_3\\), not \\(3T_2 = 2T_1 + T_3\\)."
+  },
+  {
+   "n": 32,
+   "subject": "Chemistry",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "Consider the three electrodes \\(\\text{Fe/Fe}^{2+}\\), \\(\\text{Fe/Fe}^{3+}\\), and \\(\\text{Fe}^{2+}/\\text{Fe}^{3+}\\), for which the standard electrode (oxidation) potentials are: \\(E_1^0, E_2^0\\), and \\(E_3^0\\), respectively. The standard EMF of the cell, \\(\\text{Fe/Fe}^{2+}||\\text{Fe}^{3+}/\\text{Fe}\\), is \\(E_4^0\\). The correct expression(s) is (are):",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(E_3^0 = (3E_2^0 - 2E_1^0)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(E_3^0 = (E_2^0 - E_1^0)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(E_4^0 = (2E_1^0 - 3E_2^0)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(E_4^0 = (E_1^0 - E_2^0)\\)"
+    }
+   ],
+   "key": [
+    "A",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "D"
+   ],
+   "chapter": "Electrochemistry",
+   "subtopic": "Galvanic Cells",
+   "difficulty": "Moderate",
+   "solution": "Potentials do not add, but free energies do: \\(\\Delta G^0 = -nFE^0\\).\n\n- \\(\\text{Fe} \\to \\text{Fe}^{2+} + 2e^-\\): \\(\\Delta G_1 = -2FE_1^0\\)\n- \\(\\text{Fe} \\to \\text{Fe}^{3+} + 3e^-\\): \\(\\Delta G_2 = -3FE_2^0\\)\n- \\(\\text{Fe}^{2+} \\to \\text{Fe}^{3+} + e^-\\): \\(\\Delta G_3 = \\Delta G_2 - \\Delta G_1\\), so \\(-FE_3^0 = -3FE_2^0 + 2FE_1^0\\), giving \\(E_3^0 = 3E_2^0 - 2E_1^0\\). A is correct and B is wrong.\n\nFor the cell, the left electrode is the anode (oxidation potential \\(E_1^0\\)) and the right one the cathode, whose reduction potential is \\(-E_2^0\\). So \\(E_4^0 = E_1^0 + (-E_2^0) = E_1^0 - E_2^0\\). D is correct."
+  },
+  {
+   "n": 33,
+   "subject": "Chemistry",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "In an electrophilic addition reaction of olefins, the stability of carbocations plays a crucial role. Consider the compounds **P** and **Q** that can undergo such reactions with different reagents.\n\nWith reference to the above reactions, the correct statement(s) is(are):",
+   "options": [
+    {
+     "label": "A",
+     "text": "In the HBr addition, the rate of the reaction is faster for **Q** than for **P**."
+    },
+    {
+     "label": "B",
+     "text": "HBr addition to **P** gives an equal mixture of enantiomers as a major product."
+    },
+    {
+     "label": "C",
+     "text": "**P** reacts with diborane followed by oxidation with \\(\\text{H}_2\\text{O}_2\\)/NaOH gives racemic alcohol as a major product."
+    },
+    {
+     "label": "D",
+     "text": "Reaction of **P** with \\(\\text{O}_3\\) followed by treatment with Zn/\\(\\text{H}_2\\text{O}\\) gives methyl formate and formaldehyde."
+    }
+   ],
+   "key": [
+    "B",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "D"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 44,
+    "box": [
+     0.2802,
+     0.1072,
+     0.5165,
+     0.2393
+    ]
+   },
+   "chapter": "Hydrocarbons",
+   "subtopic": "Alkenes",
+   "difficulty": "Moderate",
+   "solution": "P is methyl vinyl ether, \\(\\text{CH}_2{=}\\text{CH-OCH}_3\\); Q is propene, \\(\\text{CH}_2{=}\\text{CH-CH}_3\\).\n\n- A: protonating P gives \\(\\text{CH}_3\\text{-}\\overset{+}{\\text{C}}\\text{H-OCH}_3\\), stabilised strongly by the oxygen lone pair (an oxocarbenium ion). Q gives only a secondary carbocation. So P reacts faster. Wrong.\n- B: HBr gives \\(\\text{CH}_3\\text{CHBr(OCH}_3)\\), a carbon with four different groups. Bromide attacks the flat cation from either face equally, so the product is racemic. Correct.\n- C: hydroboration-oxidation adds OH to the end carbon: \\(\\text{HO-CH}_2\\text{CH}_2\\text{-OCH}_3\\), which has no stereocentre. Wrong.\n- D: ozonolysis cuts the C=C: \\(\\text{CH}_2{=}\\) gives HCHO and \\({=}\\text{CH-OCH}_3\\) gives \\(\\text{HCOOCH}_3\\), methyl formate. Correct."
+  },
+  {
+   "n": 34,
+   "subject": "Chemistry",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "Consider the following acid hydrolysis of esters.\n\nThe correct statement(s) about **X** and **Y** is(are):",
+   "options": [
+    {
+     "label": "A",
+     "text": "Both **X** and **Y** on reaction with Lucas reagent (\\(\\text{ZnCl}_2\\) + conc. HCl) give turbid solutions."
+    },
+    {
+     "label": "B",
+     "text": "**Y** on reaction with \\(\\text{Br}_2\\)/NaOH gives sodium salt of phenyl acetic acid."
+    },
+    {
+     "label": "C",
+     "text": "**X** forms silver mirror with ammonical silver nitrate solution."
+    },
+    {
+     "label": "D",
+     "text": "The reaction of **Y** with \\(\\text{NH}_2\\text{NH}_2\\) followed by heating with KOH in ethylene glycol gives n-propylbenzene."
+    }
+   ],
+   "key": [
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "C",
+    "D"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 45,
+    "box": [
+     0.1044,
+     0.0847,
+     0.7582,
+     0.3761
+    ]
+   },
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "subtopic": "Chemical Reactions of Aldehydes and Ketones",
+   "difficulty": "Moderate",
+   "solution": "Both esters are enol acetates. Hydrolysis frees the enol, which tautomerises to the carbonyl compound:\n\n- Reaction I: \\(\\text{C}_6\\text{H}_5\\text{CH=CH-OCOCH}_3 \\to \\text{C}_6\\text{H}_5\\text{CH=CH-OH} \\to \\text{C}_6\\text{H}_5\\text{CH}_2\\text{CHO}\\). X is phenylacetaldehyde.\n- Reaction II: \\(\\text{C}_6\\text{H}_5\\text{CH=C(CH}_3)\\text{-OCOCH}_3 \\to \\text{C}_6\\text{H}_5\\text{CH}_2\\text{COCH}_3\\). Y is phenylacetone.\n\nNow the statements:\n- A: neither is an alcohol, so the Lucas test does not apply. Wrong.\n- B: Y is a methyl ketone; the haloform reaction gives \\(\\text{C}_6\\text{H}_5\\text{CH}_2\\text{COONa}\\) and \\(\\text{CHBr}_3\\). Correct.\n- C: X is an aldehyde and gives Tollens' silver mirror. Correct.\n- D: Wolff-Kishner reduction turns the C=O of Y into \\(\\text{CH}_2\\): \\(\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_2\\text{CH}_3\\), n-propylbenzene. Correct."
+  },
+  {
+   "n": 35,
+   "subject": "Mathematics",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "Let \\(f\\) be the function on \\(\\mathbb{R}\\) defined by \\(f(x) = x^3 - 3x^2 + ax - 1\\), where \\(a \\in \\mathbb{R}\\). Then the set of all possible values of \\(a\\) for which \\(f\\) is strictly increasing is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\([3, \\infty)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((-\\infty, 3]\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\([-3, 0]\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\([0, 3]\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Increasing and Decreasing Functions",
+   "difficulty": "Easy",
+   "solution": "\\(f'(x) = 3x^2 - 6x + a = 3(x - 1)^2 + (a - 3)\\).\n\n- If \\(a > 3\\), \\(f' > 0\\) everywhere.\n- If \\(a = 3\\), \\(f' = 3(x-1)^2\\) is zero only at \\(x = 1\\) and positive elsewhere, so \\(f\\) is still strictly increasing.\n- If \\(a < 3\\), \\(f' < 0\\) near \\(x = 1\\), so \\(f\\) decreases there.\n\nSo \\(a \\in [3, \\infty)\\)."
+  },
+  {
+   "n": 36,
+   "subject": "Mathematics",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "If \\(\\dfrac{1}{(1+i)^{2023}} = te^{i\\theta}\\), where \\(t \\in \\mathbb{R}\\) and \\(0 \\le \\theta < 2\\pi\\), then the value of \\(\\theta\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\pi}{4}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{3\\pi}{4}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{5\\pi}{4}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{7\\pi}{4}\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "defect": "As printed, t may be any real number, so t = -2^(-2023/2) with θ = 5π/4 fits as well, and two options are correct. NEST's key is (A), which takes t positive.",
+   "chapter": "Complex Numbers and Quadratic Equations",
+   "subtopic": "Argand Plane and Polar Representation",
+   "difficulty": "Moderate",
+   "solution": "\\(1 + i = \\sqrt2\\,e^{i\\pi/4}\\), so \\((1+i)^{2023} = 2^{2023/2}e^{i\\,2023\\pi/4}\\).\n\nSince \\(2023 = 8 \\times 252 + 7\\), \\(e^{i\\,2023\\pi/4} = e^{i\\,7\\pi/4}\\). Then\n\\[\\frac{1}{(1+i)^{2023}} = 2^{-2023/2}e^{-i\\,7\\pi/4} = 2^{-2023/2}e^{i\\pi/4}.\\]\nWith \\(t = 2^{-2023/2} > 0\\), \\(\\theta = \\dfrac{\\pi}{4}\\)."
+  },
+  {
+   "n": 37,
+   "subject": "Mathematics",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "Let \\(S\\) be the set of all 4-digit natural numbers with the following properties:\n\n(i) every digit of any element of \\(S\\) belongs to the set \\(\\{0, 1, 3, 5, 7, 9\\}\\),\n\n(ii) every element of \\(S\\) is divisible by 5, and\n\n(iii) no element of \\(S\\) is divisible by 2.\n\nThen the number of elements in \\(S\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "180"
+    },
+    {
+     "label": "B",
+     "text": "216"
+    },
+    {
+     "label": "C",
+     "text": "360"
+    },
+    {
+     "label": "D",
+     "text": "250"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Fundamental Principle of Counting",
+   "difficulty": "Easy",
+   "solution": "Divisible by 5 means the last digit is 0 or 5; not divisible by 2 rules out 0. So the last digit is 5.\n\n- First digit: any allowed digit except 0, 5 choices.\n- Second and third digits: 6 choices each.\n\nTotal \\(= 5 \\times 6 \\times 6 \\times 1 = 180\\)."
+  },
+  {
+   "n": 38,
+   "subject": "Mathematics",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "If a teacher assigns homework on the \\(n\\)th day, the probability that she will assign homework on the \\((n+1)\\)th day is \\(\\frac{1}{3}\\). If she does not assign homework on the \\(n\\)th day, the probability that she will assign homework on the \\((n+1)\\)th day is \\(\\frac{2}{3}\\). If she assigned homework on a Monday then the probability that she will assign homework on the Thursday of the week is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{3}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{7}{27}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{13}{27}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{2}{3}\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Probability",
+   "subtopic": "Theorem of Total Probability",
+   "difficulty": "Moderate",
+   "solution": "Let \\(p\\) be the probability of homework on a day. By total probability, the next day's probability is\n\\[p' = \\tfrac13 p + \\tfrac23(1 - p) = \\tfrac23 - \\tfrac13 p.\\]\n- Monday: \\(p = 1\\)\n- Tuesday: \\(\\tfrac23 - \\tfrac13 = \\tfrac13\\)\n- Wednesday: \\(\\tfrac23 - \\tfrac19 = \\tfrac59\\)\n- Thursday: \\(\\tfrac23 - \\tfrac{5}{27} = \\tfrac{13}{27}\\)"
+  },
+  {
+   "n": 39,
+   "subject": "Mathematics",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "The value of \\(\\sin\\dfrac{2\\pi}{23} + \\sin\\dfrac{4\\pi}{23} + \\cdots + \\sin\\dfrac{42\\pi}{23} + \\sin\\dfrac{44\\pi}{23}\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(-1\\)"
+    },
+    {
+     "label": "B",
+     "text": "0"
+    },
+    {
+     "label": "C",
+     "text": "1"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Trigonometric Functions",
+   "subtopic": "Trigonometric Functions of Sum and Difference of Two Angles",
+   "difficulty": "Moderate",
+   "solution": "The terms are \\(\\sin\\dfrac{2k\\pi}{23}\\) for \\(k = 1, 2, \\ldots, 22\\). Pair \\(k\\) with \\(23 - k\\):\n\\[\\sin\\frac{2(23-k)\\pi}{23} = \\sin\\left(2\\pi - \\frac{2k\\pi}{23}\\right) = -\\sin\\frac{2k\\pi}{23}.\\]\nThe 22 terms form 11 pairs, each summing to 0, so the value is 0."
+  },
+  {
+   "n": 40,
+   "subject": "Mathematics",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "Let \\(P = (a, b)\\) be a point in the Euclidean plane, with \\(a\\) and \\(b\\) nonzero. For any point \\(S\\) on the \\(x\\)-axis, let \\(T\\) be the point of intersection of the line \\(PS\\) with the \\(y\\)-axis. Let \\(M\\) be the midpoint of the segment \\(ST\\). Then the locus of \\(M\\), as \\(S\\) varies on the \\(x\\)-axis, is given by",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(xy = ab\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(xy = \\dfrac{ab}{4}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(xy = ay + bx\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(2xy = ay + bx\\)"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Straight Lines",
+   "subtopic": "Various Forms of the Equation of a Line",
+   "difficulty": "Moderate",
+   "solution": "Let \\(S = (s, 0)\\) and \\(T = (0, t)\\). The line ST in intercept form is \\(\\dfrac{x}{s} + \\dfrac{y}{t} = 1\\), and it passes through \\(P\\): \\(\\dfrac{a}{s} + \\dfrac{b}{t} = 1\\).\n\nThe midpoint is \\(M = (h, k) = \\left(\\dfrac s2, \\dfrac t2\\right)\\), so \\(s = 2h\\), \\(t = 2k\\):\n\\[\\frac{a}{2h} + \\frac{b}{2k} = 1 \\;\\Rightarrow\\; ak + bh = 2hk.\\]\nThe locus is \\(2xy = ay + bx\\)."
+  },
+  {
+   "n": 41,
+   "subject": "Mathematics",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "Let \\(f\\) be a differentiable function on \\(\\mathbb{R}\\) satisfying the conditions\n\n(i) \\(f(x) = \\displaystyle\\int_0^x (f(t))^{\\frac13}\\,dt\\) for all \\(x \\in \\mathbb{R}\\), and\n\n(ii) \\(f(x) > 0\\) for all \\(x > 0\\).\n\nThen the value of \\(f(3)\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(2\\sqrt2\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(3\\sqrt3\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac12\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac13\\)"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Differential Equations",
+   "subtopic": "Variables Separable",
+   "difficulty": "Moderate",
+   "solution": "From (i), \\(f(0) = 0\\) and \\(f'(x) = f(x)^{1/3}\\). For \\(x > 0\\), \\(f > 0\\), so separate the variables:\n\\[f^{-1/3}\\,df = dx \\;\\Rightarrow\\; \\tfrac32 f^{2/3} = x + C.\\]\n\\(f(0) = 0\\) gives \\(C = 0\\), so \\(f(x) = \\left(\\dfrac{2x}{3}\\right)^{3/2}\\) for \\(x > 0\\).\n\n\\(f(3) = 2^{3/2} = 2\\sqrt2\\). Condition (ii) is what rules out the other solution, \\(f \\equiv 0\\)."
+  },
+  {
+   "n": 42,
+   "subject": "Mathematics",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "Let \\(f(x) = \\ln x - 2023x + 2023\\) for all \\(x \\in (0, \\infty)\\). Then the number of points at which the graph of \\(f\\) cuts the \\(x\\) axis is",
+   "options": [
+    {
+     "label": "A",
+     "text": "0"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "3"
+    },
+    {
+     "label": "D",
+     "text": "1"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Maxima and Minima",
+   "difficulty": "Moderate",
+   "solution": "\\(f'(x) = \\dfrac1x - 2023\\), so \\(f\\) increases on \\(\\left(0, \\tfrac{1}{2023}\\right)\\) and decreases after, with its maximum at \\(x = \\tfrac{1}{2023}\\):\n\\[f\\left(\\tfrac{1}{2023}\\right) = -\\ln 2023 - 1 + 2023 > 0.\\]\nAs \\(x \\to 0^+\\), \\(f \\to -\\infty\\), and as \\(x \\to \\infty\\), \\(f \\to -\\infty\\). So \\(f\\) crosses zero once on each side of the maximum: once in \\(\\left(0, \\tfrac{1}{2023}\\right)\\) and once at \\(x = 1\\) (\\(f(1) = 0\\)). Two points."
+  },
+  {
+   "n": 43,
+   "subject": "Mathematics",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "Let \\(N\\) be the number of integers \\(n\\) such that\n\n(i) \\(n = 2^a3^b5^c\\) where \\(a, b, c\\) are non-negative integers \\(\\le 10\\), and\n\n(ii) \\(n\\) is neither a square nor a cube of a natural number.\n\nThen \\(N\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "848"
+    },
+    {
+     "label": "B",
+     "text": "849"
+    },
+    {
+     "label": "C",
+     "text": "1051"
+    },
+    {
+     "label": "D",
+     "text": "1059"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Fundamental Principle of Counting",
+   "difficulty": "Moderate",
+   "solution": "Each of \\(a, b, c\\) takes 11 values, so there are \\(11^3 = 1331\\) numbers.\n\n- Squares: \\(a, b, c\\) all even (0, 2, ..., 10, 6 values each): \\(6^3 = 216\\).\n- Cubes: all multiples of 3 (0, 3, 6, 9): \\(4^3 = 64\\).\n- Both (sixth powers): all multiples of 6 (0, 6): \\(2^3 = 8\\).\n\nSquares or cubes: \\(216 + 64 - 8 = 272\\). So \\(N = 1331 - 272 = 1059\\)."
+  },
+  {
+   "n": 44,
+   "subject": "Mathematics",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "Let \\(ABC\\) be a triangle and let \\(a, b\\) and \\(c\\) denote the lengths of the sides \\(BC, CA\\) and \\(AB\\) respectively. Let \\(\\alpha\\) and \\(\\beta\\) be positive real numbers such that\n\\[\\alpha(\\angle A) + \\beta(\\angle B) = (\\alpha + \\beta)(\\angle C).\\]\nThen",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\alpha a + \\beta b = (\\alpha + \\beta)c\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\alpha a + \\beta b = (\\alpha + \\beta)c\\) implies \\(a = b\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\alpha a + \\beta b > (\\alpha + \\beta)c\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\alpha a + \\beta b = (\\alpha + \\beta)c\\) implies \\(\\alpha a = \\beta b\\)"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Trigonometric Functions",
+   "subtopic": "Trigonometric Functions of Sum and Difference of Two Angles",
+   "difficulty": "Hard",
+   "solution": "The condition says \\(C\\) is the weighted average of \\(A\\) and \\(B\\) with weights \\(\\alpha, \\beta\\). By the sine rule the sides are \\(2R\\) times the sines.\n\nOn \\([0, \\pi]\\) sine is concave, so the sine of a weighted average is at least the weighted average of the sines:\n\\[\\sin C \\ge \\frac{\\alpha\\sin A + \\beta\\sin B}{\\alpha + \\beta},\\]\nwith equality only when \\(A = B\\). Multiplying by \\(2R(\\alpha + \\beta)\\): \\((\\alpha + \\beta)c \\ge \\alpha a + \\beta b\\), with equality only when \\(A = B\\), that is \\(a = b\\).\n\n- A and C fail in general (C has the inequality the wrong way).\n- B is exactly the equality case.\n- D: \\(a = b\\) gives \\(\\alpha a = \\beta b\\) only if \\(\\alpha = \\beta\\)."
+  },
+  {
+   "n": 45,
+   "subject": "Mathematics",
+   "printed": 11,
+   "type": "MCQ",
+   "text": "For \\(a, b \\in \\mathbb{R}\\), with \\(a > 0\\), let \\(N(a, b)\\) denote the number of elements in the set \\(\\{x \\in \\mathbb{R} \\mid x + a\\sin x = b\\}\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(N(a, b) = 1\\) for all \\(a, b\\)."
+    },
+    {
+     "label": "B",
+     "text": "there does not exist any \\(a\\) such that \\(N(a, b) = 1\\) for all \\(b\\)."
+    },
+    {
+     "label": "C",
+     "text": "\\(N(a, b)\\) is finite for all \\(a, b\\)."
+    },
+    {
+     "label": "D",
+     "text": "there exist \\(a, b\\) such that \\(N(a, b)\\) is infinite."
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Application of Derivatives",
+   "subtopic": "Increasing and Decreasing Functions",
+   "difficulty": "Hard",
+   "solution": "Let \\(g(x) = x + a\\sin x - b\\).\n\n- Any solution satisfies \\(|x - b| = a|\\sin x| \\le a\\), so all solutions lie in \\([b - a, b + a]\\). On that bounded interval \\(g'(x) = 1 + a\\cos x\\) has finitely many zeros, so \\(g\\) is monotonic on finitely many pieces and has at most one root on each. Hence \\(N(a, b)\\) is finite: C is correct and D is wrong.\n- For \\(0 < a \\le 1\\), \\(g' = 1 + a\\cos x \\ge 0\\) with only isolated zeros, so \\(g\\) is strictly increasing and \\(N(a, b) = 1\\) for every \\(b\\). So B is wrong.\n- For large \\(a\\), say \\(a = 10\\) and \\(b = 0\\), \\(x + 10\\sin x = 0\\) has several roots, so A is wrong."
+  },
+  {
+   "n": 46,
+   "subject": "Mathematics",
+   "printed": 12,
+   "type": "MCQ",
+   "text": "Let \\(N\\) be the number of solutions of the equation\n\\[x_0 + 2x_1 + 2x_2 + 2x_3 + 2x_4 + x_5 = 6,\\]\nwith \\(x_0, x_1, x_2, x_3, x_4\\) and \\(x_5\\) taking non-negative integer values. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(N < 50\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(50 \\le N < 100\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(100 \\le N < 1000\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(1000 \\le N\\)"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Permutations and Combinations",
+   "subtopic": "Combinations",
+   "difficulty": "Moderate",
+   "solution": "Let \\(s = x_1 + x_2 + x_3 + x_4\\), so \\(x_0 + x_5 = 6 - 2s\\) with \\(s = 0, 1, 2, 3\\).\n\n- Ways to choose \\(x_1, \\ldots, x_4\\) with sum \\(s\\): \\(\\binom{s+3}{3}\\).\n- Ways to choose \\(x_0, x_5\\) with sum \\(6 - 2s\\): \\(7 - 2s\\).\n\n\\[N = 1 \\cdot 7 + 4 \\cdot 5 + 10 \\cdot 3 + 20 \\cdot 1 = 77.\\]\nSo \\(50 \\le N < 100\\)."
+  },
+  {
+   "n": 47,
+   "subject": "Mathematics",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "For \\(a, b > 0\\) let \\(F(a, b) = \\displaystyle\\int_a^b |\\sin 2\\pi x|\\,dx\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(F(10, 11) = 2F(0, \\tfrac12)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(F(\\tfrac{41}{4}, \\tfrac{43}{4}) = \\tfrac12F(\\tfrac12, 1)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(F(\\tfrac18, \\tfrac14) = F(1, 2)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(F(\\tfrac{41}{4}, \\tfrac{43}{4}) = \\tfrac23F(0, \\tfrac34)\\)"
+    }
+   ],
+   "key": [
+    "A",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "D"
+   ],
+   "chapter": "Integrals",
+   "subtopic": "Properties of Definite Integrals",
+   "difficulty": "Moderate",
+   "solution": "\\(|\\sin 2\\pi x|\\) has period \\(\\tfrac12\\), and over one period \\(\\displaystyle\\int_0^{1/2}\\sin 2\\pi x\\,dx = \\frac1\\pi\\). So the integral over any interval of length \\(\\tfrac12\\) is \\(\\tfrac1\\pi\\).\n\n- A: \\(F(10, 11)\\) covers 2 periods, \\(\\tfrac2\\pi\\); \\(2F(0, \\tfrac12) = \\tfrac2\\pi\\). Correct.\n- B: \\(F(\\tfrac{41}{4}, \\tfrac{43}{4})\\) covers one period, \\(\\tfrac1\\pi\\); \\(\\tfrac12F(\\tfrac12, 1) = \\tfrac{1}{2\\pi}\\). Wrong.\n- C: \\(F(\\tfrac18, \\tfrac14) = \\dfrac{\\cos(\\pi/4) - \\cos(\\pi/2)}{2\\pi} = \\dfrac{\\sqrt2}{4\\pi}\\), while \\(F(1, 2) = \\tfrac2\\pi\\). Wrong.\n- D: \\(F(0, \\tfrac34)\\) covers 1.5 periods, \\(\\tfrac{3}{2\\pi}\\), and \\(\\tfrac23 \\cdot \\tfrac{3}{2\\pi} = \\tfrac1\\pi\\). Correct."
+  },
+  {
+   "n": 48,
+   "subject": "Mathematics",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "Let \\(S = \\{x, y, z\\}\\) and \\(f : S \\to \\mathbb{N}\\) be a function. Let \\(A\\) be a subset of \\(\\mathbb{N}\\) such that the following conditions are satisfied:\n\n(i) if \\(f(x) \\in A\\) then \\(f(y) \\in A\\), and\n\n(ii) if \\(f(z) \\notin A\\) then \\(f(y) \\notin A\\).\n\nThen it follows that",
+   "options": [
+    {
+     "label": "A",
+     "text": "whenever \\(f(x) \\in A, f(z) \\in A\\)."
+    },
+    {
+     "label": "B",
+     "text": "whenever \\(f(x) \\notin A, f(z) \\notin A\\)."
+    },
+    {
+     "label": "C",
+     "text": "whenever \\(f(z) \\in A, f(x) \\in A\\)."
+    },
+    {
+     "label": "D",
+     "text": "whenever \\(f(z) \\notin A, f(x) \\notin A\\)."
+    }
+   ],
+   "key": [
+    "A",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "D"
+   ],
+   "chapter": "Mathematical Reasoning",
+   "subtopic": "Implications and Validating Statements",
+   "difficulty": "Moderate",
+   "solution": "The contrapositive of (ii) is: if \\(f(y) \\in A\\) then \\(f(z) \\in A\\). Chaining with (i):\n\\[f(x) \\in A \\Rightarrow f(y) \\in A \\Rightarrow f(z) \\in A.\\]\nThat is A, and its contrapositive (\\(f(z) \\notin A \\Rightarrow f(x) \\notin A\\)) is D.\n\nB and C are the converse and inverse of A, which do not follow: for example \\(f(x) \\notin A\\) while \\(f(y), f(z) \\in A\\) satisfies both conditions."
+  },
+  {
+   "n": 49,
+   "subject": "Mathematics",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "Let \\(\\mathbf{a}\\) and \\(\\mathbf{b}\\) be non-zero vectors. Let \\(S\\) be the set of vectors \\(\\mathbf{v}\\) such that \\(\\mathbf{a} \\times \\mathbf{v} = \\mathbf{b}\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "there exists a positive real number \\(r\\) such that \\(\\|\\mathbf{v}\\| < r\\) for all \\(\\mathbf{v} \\in S\\)."
+    },
+    {
+     "label": "B",
+     "text": "\\(S\\) is non-empty if and only if \\(\\mathbf{a} \\cdot \\mathbf{b} = 0\\)."
+    },
+    {
+     "label": "C",
+     "text": "\\(S\\) is contained in a plane."
+    },
+    {
+     "label": "D",
+     "text": "if \\(\\mathbf{v}_1\\) and \\(\\mathbf{v}_2\\) are in \\(S\\), then there exists \\(\\lambda \\in \\mathbb{R}\\) such that \\(\\mathbf{v}_1 - \\mathbf{v}_2 = \\lambda\\mathbf{a}\\)."
+    }
+   ],
+   "key": [
+    "B",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "B",
+    "C",
+    "D"
+   ],
+   "chapter": "Vector Algebra",
+   "subtopic": "Vector (Cross) Product",
+   "difficulty": "Moderate",
+   "solution": "- If \\(\\mathbf{a} \\times \\mathbf{v} = \\mathbf{b}\\), then \\(\\mathbf{b}\\) is perpendicular to \\(\\mathbf{a}\\), so \\(\\mathbf{a}\\cdot\\mathbf{b} = 0\\). Conversely, if \\(\\mathbf{a}\\cdot\\mathbf{b} = 0\\), then \\(\\mathbf{v}_0 = \\dfrac{\\mathbf{b} \\times \\mathbf{a}}{|\\mathbf{a}|^2}\\) works: \\(\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{a}) = |\\mathbf{a}|^2\\mathbf{b} - (\\mathbf{a}\\cdot\\mathbf{b})\\mathbf{a} = |\\mathbf{a}|^2\\mathbf{b}\\). So B is correct.\n- If \\(\\mathbf{v}_1, \\mathbf{v}_2 \\in S\\), then \\(\\mathbf{a} \\times (\\mathbf{v}_1 - \\mathbf{v}_2) = \\mathbf{0}\\), so \\(\\mathbf{v}_1 - \\mathbf{v}_2\\) is parallel to \\(\\mathbf{a}\\). D is correct.\n- So \\(S\\) is the line \\(\\mathbf{v}_0 + \\lambda\\mathbf{a}\\) (or empty), which lies in a plane: C is correct. A line is unbounded, so A is wrong."
+  },
+  {
+   "n": 50,
+   "subject": "Mathematics",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "Let \\(C_1, C_2\\) and \\(C_3\\), be three circles having the same radius \\(r\\), which touch each other externally. Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "for any circle \\(C\\) which is touched internally by \\(C_1\\) and \\(C_2\\), \\(C_3\\) lies within \\(C\\)."
+    },
+    {
+     "label": "B",
+     "text": "there is no circle \\(C\\) touched internally by \\(C_1, C_2\\) and \\(C_3\\)."
+    },
+    {
+     "label": "C",
+     "text": "a circle \\(C\\) touched internally by \\(C_1, C_2\\) and \\(C_3\\) has radius \\(\\left(1 + \\frac{2}{\\sqrt3}\\right)r\\)."
+    },
+    {
+     "label": "D",
+     "text": "the radius of any circle \\(C\\) touched internally by \\(C_1\\) and \\(C_2\\) is at least \\(2r\\)."
+    }
+   ],
+   "key": [
+    "C",
+    "D"
+   ],
+   "solved": [
+    "C",
+    "D"
+   ],
+   "chapter": "Conic Sections",
+   "subtopic": "Circle",
+   "difficulty": "Moderate",
+   "solution": "The centres form an equilateral triangle of side \\(2r\\).\n\n- C: the circle through the outer edges, concentric with the triangle, has radius equal to the circumradius plus \\(r\\): \\(\\dfrac{2r}{\\sqrt3} + r = \\left(1 + \\dfrac{2}{\\sqrt3}\\right)r\\). So B is wrong and C is correct.\n- D: a circle containing \\(C_1\\) and \\(C_2\\) contains the segment through both of them along the line of centres, of length \\(4r\\). Its diameter is at least \\(4r\\), so its radius is at least \\(2r\\). Correct.\n- A: a very large circle touching \\(C_1\\) and \\(C_2\\) on the side away from \\(C_3\\) is almost a straight line touching both; \\(C_3\\) lies outside it. Wrong."
+  },
+  {
+   "n": 51,
+   "subject": "Mathematics",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "Let \\(S = \\{(a, b) \\mid a, b \\in \\mathbb{Z}\\}\\). Let \\(R\\) be the equivalence relation on \\(S\\) defined by \\((a, b)R(c, d)\\) if \\(a^2 + b^2 = c^2 + d^2\\). For \\((a, b) \\in S\\) let \\(F(a, b)\\) denote the equivalence class \\(\\{(c, d) \\in S \\mid (a, b)R(c, d)\\}\\) of \\((a, b)\\). Then",
+   "options": [
+    {
+     "label": "A",
+     "text": "there exists \\((a, b) \\in S\\) such that \\(F(a, b)\\) has only one element."
+    },
+    {
+     "label": "B",
+     "text": "there exists \\((a, b) \\in S\\) such that \\(F(a, b)\\) has exactly 4 elements."
+    },
+    {
+     "label": "C",
+     "text": "there exists \\((a, b) \\in S\\) such that \\(F(a, b)\\) has exactly 6 elements."
+    },
+    {
+     "label": "D",
+     "text": "there exists \\((a, b) \\in S\\) such that \\(F(a, b)\\) has infinitely many elements."
+    }
+   ],
+   "key": [
+    "A",
+    "B"
+   ],
+   "solved": [
+    "A",
+    "B"
+   ],
+   "chapter": "Relations and Functions",
+   "subtopic": "Equivalence Relations and Classes",
+   "difficulty": "Hard",
+   "solution": "\\(F(a, b)\\) is the set of integer points on the circle \\(x^2 + y^2 = a^2 + b^2\\).\n\n- A: \\(F(0, 0) = \\{(0, 0)\\}\\). Correct.\n- B: \\(F(1, 0) = \\{(\\pm1, 0), (0, \\pm1)\\}\\), 4 elements. Correct.\n- C: for \\(n > 0\\), the points come in groups of four: if \\((c, d)\\) is on the circle, so are its rotations by 90°, \\((-d, c)\\), \\((-c, -d)\\), \\((d, -c)\\), and these four are distinct because \\((c, d) \\ne (0, 0)\\). So every class other than \\(\\{(0, 0)\\}\\) has a multiple of 4 elements, never 6.\n- D: a circle has only finitely many integer points (both coordinates are at most \\(\\sqrt n\\) in size). Wrong."
+  },
+  {
+   "n": 52,
+   "subject": "Physics",
+   "printed": 1,
+   "type": "MCQ",
+   "text": "An arrow is released from a rigid bow at time \\(t = 0\\). The magnitude of the tension \\((T)\\) in the bowstring as a function of time is best desribed by",
+   "options": [
+    {
+     "label": "A",
+     "text": "Graph: T falls smoothly from its starting value towards zero"
+    },
+    {
+     "label": "B",
+     "text": "Graph: T falls smoothly from its starting value towards a constant value above zero (dashed line)"
+    },
+    {
+     "label": "C",
+     "text": "Graph: T swings above and below zero with shrinking amplitude"
+    },
+    {
+     "label": "D",
+     "text": "Graph: T falls, then rises and falls in shrinking bumps that touch a constant value above zero (dashed line), never going below it"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "optionFigures": true,
+   "optionCrops": [
+    {
+     "page": 59,
+     "box": [
+      0.2088,
+      0.4157,
+      0.8242,
+      0.5866
+     ]
+    },
+    {
+     "page": 59,
+     "box": [
+      0.1956,
+      0.641,
+      0.8154,
+      0.8236
+     ]
+    },
+    {
+     "page": 60,
+     "box": [
+      0.0385,
+      0.0381,
+      0.6571,
+      0.2385
+     ]
+    },
+    {
+     "page": 60,
+     "box": [
+      0.2033,
+      0.3007,
+      0.8187,
+      0.4848
+     ]
+    }
+   ],
+   "chapter": "Oscillations",
+   "subtopic": "Simple Harmonic Motion",
+   "difficulty": "Hard",
+   "solution": "- A strung bow keeps its string under tension even at rest, so T never falls to zero (A and C are out). The magnitude of a tension cannot be negative either, which also rules out C.\n- After release the string does not simply relax: it overshoots the straight position and vibrates, and the vibration dies out.\n- The string is stretched beyond its rest length whichever side of the straight position it is on, so the tension rises above the rest value on every swing and returns to it each time the string passes through the straight position.\n\nSo T dips to the rest tension and bumps up repeatedly, with the bumps shrinking: graph D.",
+   "watermark": "none"
+  },
+  {
+   "n": 53,
+   "subject": "Physics",
+   "printed": 2,
+   "type": "MCQ",
+   "text": "Two air bubbles of equal initial volume rise from the bottom of a lake to the surface. One bubble ascends and expands adiabatically while the other bubble ascends and expands isothermally. Let \\(V_A\\) and \\(V_T\\) be the final volumes of the bubbles with adiabatic and isothermal expansions, respectively. Consider an ideal gas behaviour and note that \\(\\gamma\\) is the adiabatic constant. Then,",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(V_A > V_T\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(V_A < V_T\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(V_A = V_T\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(V_A = \\gamma V_T\\)"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "chapter": "Thermodynamics",
+   "subtopic": "Thermodynamic Processes",
+   "difficulty": "Easy",
+   "solution": "Both bubbles go from the same pressure \\(P_1\\) at the bottom to the same \\(P_2 < P_1\\) at the surface, starting from volume \\(V_0\\).\n\n- Isothermal: \\(V_T = V_0\\dfrac{P_1}{P_2}\\).\n- Adiabatic: \\(V_A = V_0\\left(\\dfrac{P_1}{P_2}\\right)^{1/\\gamma}\\).\n\nSince \\(P_1/P_2 > 1\\) and \\(1/\\gamma < 1\\), \\(V_A < V_T\\). The adiabatic bubble cools as it expands, so it ends up smaller."
+  },
+  {
+   "n": 54,
+   "subject": "Physics",
+   "printed": 3,
+   "type": "MCQ",
+   "text": "A current \\(I\\) flows through a regular hexagonal loop of side length \\(l\\). The magnitude of the magnetic field at the centre is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{\\mu_0 I}{3\\pi l}\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\dfrac{\\mu_0 I}{2\\sqrt3\\pi l}\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{\\sqrt3\\mu_0 I}{\\pi l}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{3\\mu_0 I}{\\pi l}\\)"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Moving Charges and Magnetism",
+   "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+   "difficulty": "Moderate",
+   "solution": "Each side is at distance \\(d = \\dfrac{\\sqrt3}{2}l\\) from the centre, and its ends are at 30° on either side of the perpendicular. The field of a straight segment is\n\\[B_1 = \\frac{\\mu_0 I}{4\\pi d}(\\sin 30° + \\sin 30°) = \\frac{\\mu_0 I}{4\\pi d}.\\]\nAll six sides give fields in the same direction:\n\\[B = 6 \\cdot \\frac{\\mu_0 I}{4\\pi}\\cdot\\frac{2}{\\sqrt3\\,l} = \\frac{\\sqrt3\\,\\mu_0 I}{\\pi l}.\\]"
+  },
+  {
+   "n": 55,
+   "subject": "Physics",
+   "printed": 4,
+   "type": "MCQ",
+   "text": "A planet of mass \\(m\\) is orbiting around a non-rotating star of mass \\(\\alpha m\\ (\\alpha \\gg 1)\\) with an orbital radius \\(r\\). The star ejects mass \\(\\lambda m\\ (\\lambda \\ll 1)\\) radially outwards in a spherically symmetric fashion. Neglecting any impact of ejected mass on the planet, the radius of new circular orbit of the planet is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((1 + \\frac{\\lambda}{\\alpha})^{-1}r\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\((1 - \\lambda\\alpha)^{-1}r\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((1 + \\lambda\\alpha)r\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\((1 - \\frac{\\lambda}{\\alpha})^{-1}r\\)"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Gravitation",
+   "subtopic": "Earth Satellites",
+   "difficulty": "Moderate",
+   "solution": "The ejected mass moves radially and symmetrically, so it exerts no torque on the planet: the planet's angular momentum about the star is conserved.\n\nFor a circular orbit around mass \\(M\\), \\(v = \\sqrt{GM/r}\\), so \\(L = m\\sqrt{GMr}\\). Keeping \\(L\\) fixed means \\(Mr\\) stays the same:\n\\[\\alpha m \\cdot r = (\\alpha - \\lambda)m \\cdot r' \\;\\Rightarrow\\; r' = \\frac{r}{1 - \\lambda/\\alpha} = \\left(1 - \\frac{\\lambda}{\\alpha}\\right)^{-1}r.\\]"
+  },
+  {
+   "n": 56,
+   "subject": "Physics",
+   "printed": 5,
+   "type": "MCQ",
+   "text": "The equivalent capacitance between P and Q for the infinite series of capacitors shown in the figure is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\frac{C}{2}(\\sqrt3 + 1)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\frac{C}{3}\\)"
+    },
+    {
+     "label": "C",
+     "text": "3C"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\frac{C}{2}(\\sqrt3 - 1)\\)"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "figure": true,
+   "crop": {
+    "page": 63,
+    "box": [
+     0.1264,
+     0.1088,
+     0.6264,
+     0.2564
+    ]
+   },
+   "chapter": "Electrostatic Potential and Capacitance",
+   "subtopic": "Capacitors, Capacitance and their Combinations",
+   "difficulty": "Moderate",
+   "solution": "Each unit of the ladder is a capacitor C in the top line, a capacitor C in the bottom line, and a rung C across. Let the whole ladder have capacitance \\(X\\). Removing the first unit leaves the same infinite ladder, so the rung is in parallel with \\(X\\), and that is in series with the two line capacitors:\n\\[\\frac1X = \\frac2C + \\frac{1}{C + X}.\\]\nWith \\(x = X/C\\): \\(1 + x = 2x(1 + x) + x\\), so \\(2x^2 + 2x - 1 = 0\\) and \\(x = \\dfrac{\\sqrt3 - 1}{2}\\) (the positive root).\n\n\\(X = \\dfrac{C}{2}(\\sqrt3 - 1)\\).",
+   "watermark": "none"
+  },
+  {
+   "n": 57,
+   "subject": "Physics",
+   "printed": 6,
+   "type": "MCQ",
+   "text": "The temperature and pressure at the summit of Mt. Everest is −30°C and \\(0.27 \\times 10^5\\ \\text{N.m}^{-2}\\), respectively. The corresponding values at sea-level are 27°C and \\(1 \\times 10^5\\ \\text{N.m}^{-2}\\). Considering air to be an ideal gas, the ratio between the molecular number density at the summit of Mt. Everest to that at sea level is closest to",
+   "options": [
+    {
+     "label": "A",
+     "text": "1:30"
+    },
+    {
+     "label": "B",
+     "text": "81:100"
+    },
+    {
+     "label": "C",
+     "text": "27:100"
+    },
+    {
+     "label": "D",
+     "text": "1:3"
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Kinetic Theory",
+   "subtopic": "Behaviour of Gases",
+   "difficulty": "Easy",
+   "solution": "For an ideal gas \\(P = nkT\\), so the number density is \\(n = P/kT\\).\n\\[\\frac{n_{\\text{summit}}}{n_{\\text{sea}}} = \\frac{0.27 \\times 10^5}{1 \\times 10^5}\\times\\frac{300}{243} \\approx 0.27 \\times 1.23 \\approx 0.33,\\]\nabout 1:3."
+  },
+  {
+   "n": 58,
+   "subject": "Physics",
+   "printed": 7,
+   "type": "MCQ",
+   "text": "Consider the following four cylindrical tubes (P,Q,R,S) all of equal radii. The tubes Q and R are of length \\(l\\). The tubes P and S are of length \\(1.5l\\). If the fundamental frequencies are \\(\\nu_P, \\nu_Q, \\nu_R\\) and \\(\\nu_S\\), respectively, then the correct option is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\nu_R > \\nu_S > \\nu_P > \\nu_Q\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\nu_R > \\nu_S > \\nu_Q > \\nu_P\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\nu_S > \\nu_R > \\nu_Q > \\nu_P\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\nu_R > \\nu_P > \\nu_S > \\nu_Q\\)"
+    }
+   ],
+   "key": "B",
+   "solved": "B",
+   "figure": true,
+   "crop": {
+    "page": 65,
+    "box": [
+     0.0549,
+     0.1772,
+     0.6648,
+     0.5035
+    ]
+   },
+   "chapter": "Waves",
+   "subtopic": "Superposition of Waves and Standing Waves",
+   "difficulty": "Easy",
+   "solution": "In the figure P and Q are closed at the bottom; R and S are open at both ends.\n\n- Closed pipe: \\(\\nu = \\dfrac{v}{4L}\\). P (\\(1.5l\\)): \\(\\dfrac{v}{6l}\\); Q (\\(l\\)): \\(\\dfrac{v}{4l}\\).\n- Open pipe: \\(\\nu = \\dfrac{v}{2L}\\). R (\\(l\\)): \\(\\dfrac{v}{2l}\\); S (\\(1.5l\\)): \\(\\dfrac{v}{3l}\\).\n\nSo \\(\\nu_R > \\nu_S > \\nu_Q > \\nu_P\\)."
+  },
+  {
+   "n": 59,
+   "subject": "Physics",
+   "printed": 8,
+   "type": "MCQ",
+   "text": "A transparent glass slab of thickness \\(t = 0.50\\) cm is placed with its face \\(AB\\) on a horizontal table. A hemispherical water drop of radius \\(R = 0.33\\) cm condenses on the glass slab as shown in figure. The refractive indices of the slab and the water drop are respectively 1.50 and 1.33. The image of the object at \\(O\\) on the face \\(AB\\) is viewed after refraction from the drop. Taking \\(OEQ\\) as the optical axis, the distance (cm) of the image from the point \\(Q\\) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1.40"
+    },
+    {
+     "label": "B",
+     "text": "0.60"
+    },
+    {
+     "label": "C",
+     "text": "0.72"
+    },
+    {
+     "label": "D",
+     "text": "2.00"
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "figure": true,
+   "crop": {
+    "page": 66,
+    "box": [
+     0.1923,
+     0.324,
+     0.5714,
+     0.7047
+    ]
+   },
+   "chapter": "Ray Optics and Optical Instruments",
+   "subtopic": "Refraction at Spherical Surfaces and by Lenses",
+   "difficulty": "Hard",
+   "solution": "1. Flat glass-water surface at E: an object 0.50 cm deep in glass appears, from the water, at \\(0.50 \\times \\dfrac{1.33}{1.50} \\approx 0.443\\) cm below E.\n2. Curved water-air surface, vertex Q, centre at E (\\(R = 0.33\\) cm). Measuring upward from Q (the direction of the light): \\(u = -(0.33 + 0.443) = -0.773\\) cm, centre at \\(-0.33\\) cm, \\(n_1 = 1.33\\), \\(n_2 = 1\\):\n\\[\\frac{1}{v} - \\frac{1.33}{-0.773} = \\frac{1 - 1.33}{-0.33} = 1 \\;\\Rightarrow\\; \\frac1v = 1 - 1.72 = -0.72.\\]\n\\(v \\approx -1.39\\) cm: a virtual image about 1.4 cm below Q.",
+   "watermark": "none"
+  },
+  {
+   "n": 60,
+   "subject": "Physics",
+   "printed": 9,
+   "type": "MCQ",
+   "text": "A beam of monochromatic light is incident on one face of a prism of angle 75°. If the angle of incidence is 60° and the refractive index of the prism is \\(\\sqrt3\\), then the correct option about the emergence of the beam from the opposite face is",
+   "options": [
+    {
+     "label": "A",
+     "text": "no emergence."
+    },
+    {
+     "label": "B",
+     "text": "grazing emergence."
+    },
+    {
+     "label": "C",
+     "text": "emergence with an angle of 60° from the normal."
+    },
+    {
+     "label": "D",
+     "text": "emergence with an angle of 30° from the normal."
+    }
+   ],
+   "key": "A",
+   "solved": "A",
+   "chapter": "Ray Optics and Optical Instruments",
+   "subtopic": "Refraction Through a Prism",
+   "difficulty": "Easy",
+   "solution": "At the first face: \\(\\sin 60° = \\sqrt3\\sin r_1\\), so \\(\\sin r_1 = \\tfrac12\\) and \\(r_1 = 30°\\).\n\nAt the second face: \\(r_2 = A - r_1 = 75° - 30° = 45°\\).\n\nCritical angle: \\(\\sin C = \\dfrac{1}{\\sqrt3} \\approx 0.577\\), so \\(C \\approx 35°\\). Since \\(45° > C\\), the ray is totally internally reflected: no emergence."
+  },
+  {
+   "n": 61,
+   "subject": "Physics",
+   "printed": 10,
+   "type": "MCQ",
+   "text": "In an isobaric process involving an ideal gas the mean distance between the molecules is quadrupled (four times). Then, the ratio of final to initial sound speeds is",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "2"
+    },
+    {
+     "label": "C",
+     "text": "8"
+    },
+    {
+     "label": "D",
+     "text": "4"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Waves",
+   "subtopic": "The Speed of a Travelling Wave",
+   "difficulty": "Moderate",
+   "solution": "Mean distance \\(\\times 4\\) means volume \\(\\times 4^3 = 64\\). At constant pressure \\(V \\propto T\\), so \\(T\\) rises 64 times.\n\nThe speed of sound in an ideal gas is \\(v = \\sqrt{\\gamma RT/M} \\propto \\sqrt T\\), so it rises \\(\\sqrt{64} = 8\\) times."
+  },
+  {
+   "n": 62,
+   "subject": "Physics",
+   "printed": 11,
+   "type": "MCQ",
+   "text": "Two radioactive samples \\(X\\) and \\(Y\\) have the same number of atoms initially \\([N_X(t=0) = N_Y(t=0)]\\). The half life \\(\\tau^x_{1/2}\\) of \\(X\\) is half the mean life of \\(Y\\). Then the ratio \\(N_Y(t)/N_X(t)\\) when \\(t = \\tau^x_{1/2}\\) is close to",
+   "options": [
+    {
+     "label": "A",
+     "text": "0.8"
+    },
+    {
+     "label": "B",
+     "text": "1.0"
+    },
+    {
+     "label": "C",
+     "text": "1.2"
+    },
+    {
+     "label": "D",
+     "text": "1.4"
+    }
+   ],
+   "key": "C",
+   "solved": "C",
+   "chapter": "Nuclei",
+   "subtopic": "Radioactivity",
+   "difficulty": "Easy",
+   "solution": "Let \\(\\tau^x_{1/2} = T\\). Then the mean life of Y is \\(2T\\), so \\(N_Y(t) = N_0e^{-t/2T}\\).\n\nAt \\(t = T\\): \\(N_X = \\dfrac{N_0}{2}\\) and \\(N_Y = N_0e^{-1/2} \\approx 0.607N_0\\).\n\n\\(N_Y/N_X \\approx 1.21\\), close to 1.2."
+  },
+  {
+   "n": 63,
+   "subject": "Physics",
+   "printed": 12,
+   "type": "MCQ",
+   "text": "Consider the Bohr model of the hydrogen atom. Suppose that the charge of the proton were \\(1.1e\\) while the electron charge continued to be \\(-e\\) but the masses for both remained unchanged. Then, the angular frequency of revolution \\(\\omega_B\\) of the electron would have",
+   "options": [
+    {
+     "label": "A",
+     "text": "remain unchanged."
+    },
+    {
+     "label": "B",
+     "text": "change to \\(\\sqrt{1.1}\\,\\omega_B\\)."
+    },
+    {
+     "label": "C",
+     "text": "change to \\(1.1\\,\\omega_B\\)."
+    },
+    {
+     "label": "D",
+     "text": "change to \\(1.21\\,\\omega_B\\)."
+    }
+   ],
+   "key": "D",
+   "solved": "D",
+   "chapter": "Atoms",
+   "subtopic": "Bohr Model of the Hydrogen Atom",
+   "difficulty": "Moderate",
+   "solution": "For a nucleus of charge \\(Ze\\), the Bohr model gives \\(v \\propto Z\\) and \\(r \\propto 1/Z\\) for a given orbit. So \\(\\omega = v/r \\propto Z^2\\).\n\nWith \\(Z = 1.1\\), \\(\\omega\\) becomes \\(1.21\\,\\omega_B\\)."
+  },
+  {
+   "n": 64,
+   "subject": "Physics",
+   "printed": 1,
+   "type": "MSQ",
+   "text": "A heavy disc of radius \\(R\\) and mass \\(M\\) is placed horizontally. A small coin of mass \\(m\\) placed at a radial distance \\(R/2\\) from the centre. The disc is now \\((t = 0)\\) given a constant angular acceleration of magnitude \\(\\alpha\\ \\text{rad}\\cdot\\text{s}^{-2}\\) about a vertical axis passing through its centre. If \\(\\mu_s\\) and \\(\\mu_d\\) are the coefficients of static and dynamic friction, respectively, between the coin and the rotating disc, then",
+   "options": [
+    {
+     "label": "A",
+     "text": "at \\(t > 0\\), the force due to static friction acts radially inwards."
+    },
+    {
+     "label": "B",
+     "text": "at \\(t > 0\\), the magnitude of force due to static friction is always \\(F_s = \\mu_s mg\\)."
+    },
+    {
+     "label": "C",
+     "text": "the coin starts sliding at time \\(t = \\dfrac1\\alpha\\sqrt{\\dfrac{2\\mu_s g}{R}}\\)."
+    },
+    {
+     "label": "D",
+     "text": "the coin reaches the edge of the disc at time \\(t = \\dfrac2\\alpha\\sqrt{\\dfrac{(\\mu_d - \\mu_s)g}{R}}\\)."
+    }
+   ],
+   "key": [
+    "A",
+    "C"
+   ],
+   "solved": [
+    "A",
+    "C"
+   ],
+   "defect": "As printed, the disc speeds up at α, so the coin also needs a tangential friction force mαR/2: friction is not purely radial and the coin slips a little earlier than (C). NEST's key (A, C) leaves the tangential part out, which is close only when α is small compared with 2μs g/R.",
+   "chapter": "Laws of Motion",
+   "subtopic": "Common Forces in Mechanics and Friction",
+   "difficulty": "Hard",
+   "solution": "Taking friction to supply the centripetal force on the coin, at angular speed \\(\\omega = \\alpha t\\):\n\n- A: friction pulls the coin towards the centre, providing \\(m\\omega^2\\dfrac R2\\).\n- B: static friction is only as large as needed, \\(m\\omega^2 R/2\\), which grows from zero; \\(\\mu_s mg\\) is its limit, not its value.\n- C: the coin slips when \\(m\\omega^2\\dfrac R2 = \\mu_s mg\\), that is \\(\\omega = \\sqrt{\\dfrac{2\\mu_s g}{R}}\\), at \\(t = \\dfrac{\\omega}{\\alpha} = \\dfrac1\\alpha\\sqrt{\\dfrac{2\\mu_s g}{R}}\\).\n- D: \\(\\mu_d < \\mu_s\\), so \\(\\mu_d - \\mu_s\\) is negative and the expression is not even real."
+  },
+  {
+   "n": 65,
+   "subject": "Physics",
+   "printed": 2,
+   "type": "MSQ",
+   "text": "An electromagnetic wave, travelling in vacuum, is represented by \\(\\vec E = E_0\\cos(kz - wt)\\hat y\\) where \\(E_0\\) is the amplitude of the electric field. A square loop of side \\(a\\ (a \\ll 2\\pi/k)\\) is placed in its path. Then, the correct option(s) is (are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\vec B = B_0\\cos(kz - wt)\\hat x\\) where \\(B_0 = -E_0/c\\)"
+    },
+    {
+     "label": "B",
+     "text": "The wave is travelling in the \\(y\\)-direction."
+    },
+    {
+     "label": "C",
+     "text": "The induced emf is zero if the loop lies in the \\(xz\\) plane."
+    },
+    {
+     "label": "D",
+     "text": "The induced emf is finite if the loop lies in the \\(yz\\) plane."
+    }
+   ],
+   "key": [
+    "A",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "C",
+    "D"
+   ],
+   "chapter": "Electromagnetic Waves",
+   "subtopic": "Electromagnetic Waves and their Properties",
+   "difficulty": "Moderate",
+   "solution": "The phase \\(kz - \\omega t\\) shows the wave moves along \\(+z\\), not \\(y\\) (B is wrong).\n\n- A: \\(\\vec B = \\dfrac1c\\hat k \\times \\vec E\\) with \\(\\hat k = \\hat z\\): \\(\\hat z \\times \\hat y = -\\hat x\\), so \\(\\vec B = -\\dfrac{E_0}{c}\\cos(kz - \\omega t)\\hat x\\), that is \\(B_0 = -E_0/c\\). Correct.\n- C: a loop in the xz plane has its normal along y, perpendicular to \\(\\vec B\\), so no flux passes through it and no emf is induced. Correct.\n- D: a loop in the yz plane has its normal along x, parallel to \\(\\vec B\\). The loop is much smaller than a wavelength, so the flux \\(\\approx a^2B\\) changes in time and induces a finite emf. Correct."
+  },
+  {
+   "n": 66,
+   "subject": "Physics",
+   "printed": 3,
+   "type": "MSQ",
+   "text": "Consider the experimental set-up shown in the figure to observe the interference pattern. Note that the prism angle \\(\\theta\\) is close to \\(\\pi\\). The correct option(s) regarding this experiment is (are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "fringe width will increase with increasing angle \\(\\theta\\)."
+    },
+    {
+     "label": "B",
+     "text": "fringe width will decrease with the refractive index of the lens."
+    },
+    {
+     "label": "C",
+     "text": "fringe width will increase if the glass slab is lifted along y direction."
+    },
+    {
+     "label": "D",
+     "text": "fringes will alternate between dark and bright if glass slab is lifted along y direction."
+    }
+   ],
+   "key": [
+    "A",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "D"
+   ],
+   "figure": true,
+   "crop": {
+    "page": 71,
+    "box": [
+     0.1429,
+     0.5688,
+     0.5989,
+     0.8601
+    ]
+   },
+   "chapter": "Wave Optics",
+   "subtopic": "Interference and Young's Experiment",
+   "difficulty": "Hard",
+   "solution": "The flat underside of the slab and each sloping top face of the prism enclose a thin air wedge. Light reflected from the two faces of the wedge interferes, giving straight fringes of width\n\\[\\beta = \\frac{\\lambda}{2\\phi}, \\qquad \\phi = \\frac{\\pi - \\theta}{2}.\\]\n- A: a larger \\(\\theta\\) makes the wedge angle \\(\\phi\\) smaller, so the fringes get wider. Correct.\n- B: the film is air, so the glass's refractive index does not enter \\(\\beta\\).\n- C: lifting the slab adds the same thickness everywhere; the wedge angle and fringe width are unchanged.\n- D: lifting the slab changes the air thickness at every point, so the pattern moves and each point passes through bright and dark in turn. Correct."
+  },
+  {
+   "n": 67,
+   "subject": "Physics",
+   "printed": 4,
+   "type": "MSQ",
+   "text": "A current \\(I\\) is passing flowing through a thin copper slab placed on a diamond slab. The bottom surface of the diamond slab is maintained at 0° C and the remaining arrangment is thermally insulated from the surroundings. Note that diamond is an excellent thermal conductor but a poor electrical conductor. Then, the correct option(s) is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "the steady-state temperature of the copper slab is directly proportional to the thickness of the diamond slab."
+    },
+    {
+     "label": "B",
+     "text": "the steady-state temperature of the copper slab depends upon the specific heat of the copper."
+    },
+    {
+     "label": "C",
+     "text": "if the current is supplied from a constant voltage source, the steady-state temperature of the copper slab will double when the its thickness is doubled."
+    },
+    {
+     "label": "D",
+     "text": "if the current is held constant, the steady-state temperature of the copper slab will be halved if its thickness is doubled."
+    }
+   ],
+   "key": [
+    "A",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "C",
+    "D"
+   ],
+   "chapter": "Thermal Properties of Matter",
+   "subtopic": "Heat Transfer",
+   "difficulty": "Moderate",
+   "solution": "In the steady state all the Joule heat \\(P\\) flows down through the diamond (thickness \\(d\\), area \\(A\\), conductivity \\(K\\)) to the 0 °C base:\n\\[P = \\frac{KA(T - 0)}{d} \\;\\Rightarrow\\; T = \\frac{Pd}{KA}.\\]\n- A: \\(T \\propto d\\). Correct.\n- B: specific heat only sets how fast the slab warms up, not the steady temperature.\n- Doubling the copper's thickness halves its resistance \\(R\\).\n- C: at constant voltage \\(P = V^2/R\\) doubles, so \\(T\\) doubles. Correct.\n- D: at constant current \\(P = I^2R\\) halves, so \\(T\\) halves. Correct."
+  },
+  {
+   "n": 68,
+   "subject": "Physics",
+   "printed": 5,
+   "type": "MSQ",
+   "text": "The pair(s) with same dimensions is(are)",
+   "options": [
+    {
+     "label": "A",
+     "text": "Pressure and Young's modulus"
+    },
+    {
+     "label": "B",
+     "text": "Power and energy flux"
+    },
+    {
+     "label": "C",
+     "text": "Gravitational potential and latent heat"
+    },
+    {
+     "label": "D",
+     "text": "Rotational impulse and Planck's constant"
+    }
+   ],
+   "key": [
+    "A",
+    "C",
+    "D"
+   ],
+   "solved": [
+    "A",
+    "C",
+    "D"
+   ],
+   "chapter": "Units and Measurement",
+   "subtopic": "Dimensions and Dimensional Analysis",
+   "difficulty": "Easy",
+   "solution": "- A: both are force per area, \\([\\text{ML}^{-1}\\text{T}^{-2}]\\). Same.\n- B: power is energy per time, \\([\\text{ML}^2\\text{T}^{-3}]\\); energy flux is power per area, \\([\\text{MT}^{-3}]\\). Different.\n- C: both are energy per mass (J/kg), \\([\\text{L}^2\\text{T}^{-2}]\\). Same.\n- D: rotational impulse is torque \\(\\times\\) time, the change in angular momentum (J s); Planck's constant is also J s, \\([\\text{ML}^2\\text{T}^{-1}]\\). Same."
+  }
+ ]
+}
