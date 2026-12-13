@@ -5,7 +5,8 @@
  * bold, or "option A") and our own solve beside it. This file turns that into what the bank
  * stores, through the UCEED core (planPaper, NEST as the key's authority):
  *   - storedQuestion: the option order a row is stored in. Printed order where the key is real;
- *     a fixed seeded order on a "first" paper (2025, 2026), where printed A is always the answer.
+ *     a fixed seeded order on a "first" paper (2025, 2026), where printed A is always the answer,
+ *     and in the subjects a paper lists in shuffleSubjects (2018 General and Biology).
  *     The key, our solve and the Hindi options move with the options.
  *   - planNestPaper: NEST's own rules (sections, catalog chapters, Hindi, our solve against the
  *     key) on top of planPaper. Each solution is written WITHOUT an answer line or option letters;
@@ -107,10 +108,14 @@ function namesAnOption(option: string): boolean {
   return /\([a-dA-D]\)/.test(s) || /\b(option|choice)s?\s+\(?[a-dA-D1-4]\b/i.test(s) || /\b[A-D]\s*(and|or|&|,)\s*[A-D]\b/.test(s);
 }
 
+/** Stored in a seeded order: a first-option paper, or a subject its config lists (2018). */
+const isShuffled = (id: string, q: Pick<NestQuestion, "subject">) =>
+  PAPERS[id]?.keyMode === "first" || (PAPERS[id]?.shuffleSubjects?.includes(q.subject) ?? false);
+
 /** order[slot] = printed index. */
 function orderOf(id: string, q: NestQuestion): number[] {
   const identity = [0, 1, 2, 3];
-  if (PAPERS[id]?.keyMode !== "first") return identity;
+  if (!isShuffled(id, q)) return identity;
   if (q.options.some((o) => namesAnOption(o.text))) return identity;
   return storedOrder(`nest-${id}-${q.n}`, q.options.map((o) => o.text));
 }
@@ -165,8 +170,8 @@ const answerLine = (k: KeyEntry) => {
 export function planNestPaper(id: string, transcription: NestTranscription): Plan {
   const meta = nestPaper(id);
   const extra: string[] = [];
-  const shuffled = PAPERS[id].keyMode === "first";
   for (const q of transcription.questions) {
+    const shuffled = isShuffled(id, q);
     const at = `Q${q.n}`;
     let sec;
     try {

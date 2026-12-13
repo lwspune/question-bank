@@ -3,7 +3,7 @@ Pages of a NEST paper for reading, one sheet per question, and gridded zooms for
 
   python -P -E scripts/nest/pages.py map <paper>              # the page runs: where each section starts, its language
   python -P -E scripts/nest/pages.py build <paper>            # work/<paper>/q/<n>.png (+ .txt draft, boldkey.json)
-  python -P -E scripts/nest/pages.py tcs <paper>              # TCS master sheet: q/NN.png + tickkey.json (2022-2023)
+  python -P -E scripts/nest/pages.py tcs <paper>              # TCS master sheet: q/NN.png + tickkey.json (2018, 2022-2023)
   python -P -E scripts/nest/pages.py resp <paper> Biology,Chemistry,Mathematics,Physics
                                                               # response sheet, one run per subject (2019-2021)
   python -P -E scripts/nest/pages.py page <paper> <page> [dpi] # one whole page -> work/<paper>/p<NNN>.png
@@ -158,6 +158,7 @@ def cmd_build(paper):
 QHEAD = re.compile(r"Question Number\s*:\s*(\d+).*?Question Type\s*:\s*(\w+)")
 MARKS = re.compile(r"Correct Marks\s*:\s*([\d.]+)\s*Wrong Marks\s*:\s*([\d.]+)")
 OPTID = re.compile(r"^\s*\d{6,}\.\s*$")
+GROUP = re.compile(r"\((\d+)\s*to\s*(\d+)\)")
 
 
 def tcs_items(d):
@@ -195,8 +196,33 @@ def tcs_items(d):
                 c = spans[0]["color"]
                 r, g = (c >> 16) & 255, (c >> 8) & 255
                 items.append({"kind": "opt", "page": i, "y": y0, "y1": y1, "ok": g > r})
+            elif text.endswith("Options :"):
+                items.append({"kind": "optstart", "page": i, "y": y0})
+            elif "Question Numbers" in text and GROUP.search(text):
+                # 2018: a passage shared by several questions, printed before the first of them
+                lo, hi = map(int, GROUP.search(text).groups())
+                items.append({"kind": "group", "page": i, "y": y0, "lo": lo, "hi": hi})
             k += 1
+        # 2018 prints no option ids: each option is a full-width picture with its tick drawn in it
+        for b in page.get_text("dict")["blocks"]:
+            x0, y0, x1, y1 = b["bbox"]
+            if b["type"] == 1 and x1 - x0 > 400 and y1 - y0 > 5:
+                items.append({"kind": "img", "page": i, "y": y0, "y1": y1, "x0": x0})
+    items.sort(key=lambda it: (it["page"], round(it["y"])))
     return items
+
+
+def tick_of(img, dpi, it):
+    """True for a green tick, False for a red cross, None if neither: read off the picture's left edge."""
+    s = dpi / 72
+    box = (int(it["x0"] * s), int(it["y"] * s), int((it["x0"] + 20) * s), int(it["y1"] * s))
+    green = red = 0
+    for r, g, b in img.crop(box).getdata():
+        if g > r + 60 and g > b + 30:
+            green += 1
+        elif r > g + 60 and r > b + 60:
+            red += 1
+    return True if green > red and green > 4 else False if red > 4 else None
 
 
 def save_sheet(qdir, idx, parts):
@@ -347,15 +373,34 @@ def cmd_tcs(paper, dpi=110):
             return None
         return {"img": img.crop((0, top, img.width, bot)), "page": i, "top": top / img.height, "bot": bot / img.height}
 
-    qs, section = [], None
+    def slices(it, end):
+        endp, endy = (end["page"], end["y"]) if end else (len(d), d[-1].rect.height)
+        out_ = []
+        for pg in range(it["page"], endp + 1):
+            sl = slice_(pg, it["y"] if pg == it["page"] else 0, endy if pg == endp else d[pg - 1].rect.height)
+            if sl:
+                out_.append(sl)
+        return out_
+
+    qs, section, shared = [], None, {}
     for k, it in enumerate(items):
         if it["kind"] == "title":
             section = it["text"]
+        if it["kind"] == "group":
+            nxt = next((x for x in items[k + 1:] if x["kind"] == "q"), None)
+            for n in range(it["lo"], it["hi"] + 1):
+                shared[n] = slices(it, nxt)
         if it["kind"] != "q":
             continue
-        end = next((x for x in items[k + 1:] if x["kind"] in ("q", "title")), None)
+        end = next((x for x in items[k + 1:] if x["kind"] in ("q", "title", "group")), None)
         marks = next((x for x in items[k + 1:] if x["kind"] == "marks"), None)
-        opts = [x for x in items[k + 1:(items.index(end) if end else len(items))] if x["kind"] == "opt"]
+        span = items[k + 1:(items.index(end) if end else len(items))]
+        opts = [x for x in span if x["kind"] == "opt"]
+        if not opts:
+            start = next((j for j, x in enumerate(span) if x["kind"] == "optstart"), None)
+            if start is not None:
+                # the first four pictures: a section name printed as a picture can follow the last option
+                opts = [{**x, "ok": tick_of(page_img(x["page"]), dpi, x)} for x in span[start + 1:] if x["kind"] == "img"][:4]
         endp, endy = (end["page"], end["y"]) if end else (len(d), d[-1].rect.height)
         parts = []
         for pg in range(it["page"], endp + 1):
@@ -365,11 +410,13 @@ def cmd_tcs(paper, dpi=110):
             if sl:
                 parts.append(sl)
         qs.append({"n": it["n"], "section": section, "type": it["type"], "marks": marks, "opts": opts,
-                   "pages": list(range(it["page"], endp + 1)), "parts": parts})
+                   "pages": list(range(it["page"], endp + 1)), "parts": shared.get(it["n"], []) + parts})
     key = {}
     for idx, q in enumerate(qs, start=1):
         save_sheet(qdir, idx, q["parts"])
         ok = ["ABCDEFGH"[j] for j, o in enumerate(q["opts"]) if o["ok"]]
+        if any(o["ok"] is None for o in q["opts"]):
+            ok = []  # an unreadable tick: report the question as odd rather than guess
         key[idx] = ok[0] if len(ok) == 1 and q["type"] == "MCQ" else ok
         mk = q["marks"]
         (qdir / f"{idx:02d}.txt").write_text(

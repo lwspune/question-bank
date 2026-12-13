@@ -5,7 +5,8 @@
  * NISER Bhubaneswar and UM-DAE CEBS Mumbai, sat after Class 12. Every paper here is NEST's own,
  * from nestexam.in/qnsans/ (SOURCES.tsv in ROOT), each with its answers marked on the page:
  *
- *   2018-2023  the online exam's master sheets: a tick marks each correct option (key "tick")
+ *   2018-2023  the online exam's master sheets (2019-2021 the response sheets): a tick marks
+ *              each correct option (key "tick")
  *   2024       typeset papers, the correct option printed in bold (key "bold")
  *   2025, 2026 NEST's final keys, "correct answers are option A in all the questions" (2026:
  *              except Mathematics Q12, "answer stands corrected as B"). Stored in a fixed seeded
@@ -47,6 +48,11 @@ export type NestPaperConfig = {
   /** The paper prints a Hindi copy of every question. */
   hindi: boolean;
   durationMins: number;
+  /**
+   * Subjects stored in a seeded order although the key is real: 2018's master sheet lists the right
+   * option first in nearly every General and Biology question, which a mock would give away.
+   */
+  shuffleSubjects?: readonly NestSubject[];
   /** In paper order (lib.ts numbers the paper 1..N through them). Filled once the paper is read. */
   sections: readonly NestSection[];
 };
@@ -74,6 +80,8 @@ const MCQ_25: Marking = { correct: 2.5, wrong: -1 };
 const MSQ_4: Marking = { correct: 4, wrong: 0 };
 /** 2019-2020: the General section, 10 single-correct MCQs at +3 / -1, before the four subjects. */
 const GENERAL_10: NestSection = { subject: "General", count: 10, type: "MCQ", marking: PLUS3 };
+/** 2018: the same General section with no negative marking ("Correct Marks : 3 Wrong Marks : 0"). */
+const GENERAL_10_NONEG: NestSection = { subject: "General", count: 10, type: "MCQ", marking: { correct: 3, wrong: 0 } };
 
 export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
   "2023-s1": { file: "NEST-2023-Session-1.pdf", year: 2023, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
@@ -82,6 +90,7 @@ export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
   "2020-s2": { file: "NEST-2020-Session-2.pdf", year: 2020, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
   "2019-s1": { file: "NEST-2019-Session-1.pdf", year: 2019, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
   "2019-s2": { file: "NEST-2019-Session-2.pdf", year: 2019, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: [GENERAL_10, ...tickSections(10, 5, PLUS3, MSQ_4)] },
+  "2018": { file: "NEST-18.pdf", year: 2018, session: null, keyMode: "tick", hindi: false, durationMins: 180, shuffleSubjects: ["General", "Biology"], sections: [GENERAL_10_NONEG, ...tickSections(10, 5, PLUS3, MSQ_4)] },
   "2021-s1": { file: "NEST-2021-Session-1.pdf", year: 2021, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2021-s2": { file: "NEST-2021-Session-2.pdf", year: 2021, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2022-s1": { file: "NEST-2022-Session-1.pdf", year: 2022, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },

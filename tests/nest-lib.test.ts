@@ -107,6 +107,19 @@ describe("storedQuestion: the order a question is stored in", () => {
     expect(s.options[0].text).toBe("Both B and C");
   });
 
+  it("shuffles only the subjects a tick paper lists (2018 printed the key first in General and Biology)", () => {
+    const keys = new Set<string>();
+    for (let n = 1; n <= 10; n++) {
+      const s = storedQuestion("2018", q({ n, subject: "General", printed: n, key: "A", solved: "A", hi: undefined }));
+      keys.add(s.key as string);
+      expect(s.options.find((o) => o.label === s.key)!.text).toBe("Ribosome");
+    }
+    expect(keys.size).toBeGreaterThan(1);
+    const chem = storedQuestion("2018", q({ n: 26, subject: "Chemistry", printed: 1, key: "A", solved: "A", hi: undefined }));
+    expect(chem.key).toBe("A");
+    expect(chem.options[0].text).toBe("Ribosome");
+  });
+
   it("maps a multiple-select key letter by letter", () => {
     const s = storedQuestion("2024-s1", q({ type: "MSQ", key: ["A", "C"], solved: ["A", "C"] }));
     expect(s.key).toEqual(["A", "C"]);
