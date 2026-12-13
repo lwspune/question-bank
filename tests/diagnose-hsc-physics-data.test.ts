@@ -4,7 +4,7 @@
  *
  * Load-bearing properties, for every chapter map (as for NDA Maths):
  *  - it covers EXACTLY its /notes chapter's concepts (mh-hsc-12-physics/<notes>);
- *  - it names a real HSC Physics bank chapter, once, and each concept slug is in one map only;
+ *  - it names a real HSC Physics bank chapter, once, and every one of the 16 has a map;
  *  - each concept needs 1 to 3 Learn skills, none repeated; references are well formed;
  *  - the settings load exactly the Learn chapters the maps name, start runs on the mapped bank
  *    chapters only, and take a basic's class from the student's own board first.
@@ -50,6 +50,10 @@ describe("HSC Physics diagnosis maps", () => {
       const concepts = Object.values(notes).flatMap((n) => n.concepts.map((c) => c.slug));
       expect(new Set(Object.keys(m.skills)), m.notes).toEqual(new Set(concepts));
     }
+  });
+
+  it("covers every HSC Physics bank chapter", () => {
+    expect(new Set(HSC_PHYSICS_MAPS.map((m) => m.bankChapter))).toEqual(BANK_CHAPTERS);
   });
 
   it("names real bank chapters, each once", () => {
