@@ -18,14 +18,15 @@
  * Unit-tested in tests/mock-milschool.test.ts.
  */
 import type { MockPaperBlueprint } from "../../src/lib/mocks/blueprints";
-import { aisseePaper, RMS_CET_6_PAPER, RMS_CET_9_PAPER } from "../../src/lib/mocks/blueprints";
+import { aisseePaper, RMS_CET_6_PAPER, RMS_CET_9_PAPER, rmsCet6Paper } from "../../src/lib/mocks/blueprints";
 import type { PaperQuestionRow } from "../../src/lib/mocks/reconstruct";
 import { droppedFor, PAPERS, type Paper } from "../milschool/config";
 
 /**
  * Each AISSEE paper's sections in printed order, as the bank holds them
  * (lowest question number first; checked against every paper's rows on
- * 2026-11-18). A Hindi-medium copy lists the sections it kept.
+ * 2026-11-18). A Hindi-medium copy lists the sections it kept. An RMS CET
+ * Class 6 paper is listed only where it departs from RMS_CET_6_PAPER's order.
  */
 export const SECTION_ORDER: Record<string, string[]> = {
   "aissee-6-2020": ["Mathematics", "General Knowledge", "English", "Intelligence"],
@@ -40,6 +41,7 @@ export const SECTION_ORDER: Record<string, string[]> = {
   "aissee-9-2024": ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
   "aissee-9-2025": ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
   "aissee-9-2026": ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
+  "rms-cet-6-2026": ["English", "Intelligence", "Mathematics", "General Knowledge"],
 };
 
 export type MilschoolSitting = {
@@ -61,7 +63,7 @@ function blueprintFor(p: Paper, order: Record<string, string[]>): MockPaperBluep
     if (!o) throw new Error(`${p.id}: no SECTION_ORDER entry`);
     return aisseePaper(p.exam === "aissee-6" ? 6 : 9, o);
   }
-  if (p.exam === "rms-cet-6") return RMS_CET_6_PAPER;
+  if (p.exam === "rms-cet-6") return order[p.id] ? rmsCet6Paper(order[p.id]) : RMS_CET_6_PAPER;
   if (p.exam === "rms-cet-9") return RMS_CET_9_PAPER;
   throw new Error(`${p.id}: no mock blueprint for ${p.exam}`);
 }

@@ -456,6 +456,48 @@ export const PAPERS: Record<string, Paper> = {
   // 38 PDF pages: 1 AglaSem cover, 2-38 the booklet (no cover sheet in this
   // copy), phone photos with yellow highlighter. English p2-9, GK p10-21,
   // Intelligence p22-30, Mathematics p31-38 (Q152 on p31).
+  // RMS CET 2026 (sitting 13 Dec 2026, admissions 2027-28), run by NTA.
+  // No body publishes the paper; both copies are re-hosts of the PRINT.
+  // Class 6 Set P (footer 61P_P): Kranthi Keen's flat scan (_pdf\
+  // rms_c6_2026_setP_kranthi_scan.pdf). Each PDF page stacks the booklet
+  // image under a separate logo image; the booklet image alone is saved, as
+  // booklet page numbers 03-30 (PDF p1 = cover with a candidate's name and
+  // roll number, never stored; p4, p8, p32 = ads; booklet p2 = instructions,
+  // absent). Red ticks are the coaching centre's, ignored. Order: English
+  // 1-50, Intelligence 51-100, Mathematics 101-150, GK 151-200 (NOT 2025's
+  // order). English half of the bilingual page taken.
+  // Class 9 Set Q (footer 92Q_Q): the only copy of the print is a candidate's
+  // phone photos re-hosted by Vikramaditya Academy (_pdf\
+  // rms_c9_2026_setQ_photos.pdf): photo 1 = booklet p3, photos 2-11 = two-page
+  // spreads, split at the fold into booklet pages 04-23 (banner cut off).
+  // Words cut off at a photo's edge or the fold are filled from Vikramaditya's
+  // typed Set Q (owner, 2026-12-14: cross-reference allowed for these two
+  // papers only); every fill is a question_reviews note.
+  // KEY: NTA's, expected about a week after the exam; add `key` when it lands.
+  "rms-cet-6-2026": {
+    id: "rms-cet-6-2026",
+    exam: "rms-cet-6",
+    paper: 1,
+    sourceFile: "RMS_CET_2026_Class6.pdf",
+    pagesDir: "rms\\2026_c6_setP",
+    pages: range(3, 30),
+    docId: "",
+    pyqYear: 2026,
+    pyqNote: "RMS CET 2026 Class 6",
+    pattern: RMS_6,
+  },
+  "rms-cet-9-2026": {
+    id: "rms-cet-9-2026",
+    exam: "rms-cet-9",
+    paper: 1,
+    sourceFile: "RMS_CET_2026_Class9.pdf",
+    pagesDir: "rms\\2026_c9_setQ",
+    pages: range(3, 23),
+    docId: "",
+    pyqYear: 2026,
+    pyqNote: "RMS CET 2026 Class 9",
+    pattern: RMS_9,
+  },
   // RMS CET 2025 (sitting 7 Dec 2025, admissions 2026-27), the first sitting
   // run by NIELIT Delhi, which also published the FIRST official RMS key.
   // Source: a candidate's phone photos of the printed CVI Set A booklet
