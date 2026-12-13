@@ -3,6 +3,12 @@
  * course has lessons (owner, 2026-12-13); Probability Distribution and Measures of Dispersion wait.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { COMPLEX_NUMBERS } from "./complex-numbers";
+import { DETERMINANTS_MATRICES } from "./determinants-matrices";
+import { LIMITS } from "./limits";
+import { MATHEMATICAL_LOGIC } from "./mathematical-logic";
+import { PERMUTATIONS_COMBINATIONS } from "./permutations-combinations";
+import { SETS_RELATIONS_FUNCTIONS } from "./sets-relations-functions";
 import { CIRCLE } from "./circle";
 import { CONIC_SECTIONS } from "./conic-sections";
 import { PAIR_OF_STRAIGHT_LINES } from "./pair-of-straight-lines";
@@ -17,6 +23,12 @@ export const MHT_CET_MATHS_MAPS: readonly ChapterMap[] = [
   CIRCLE,
   CONIC_SECTIONS,
   PAIR_OF_STRAIGHT_LINES,
+  COMPLEX_NUMBERS,
+  PERMUTATIONS_COMBINATIONS,
+  SETS_RELATIONS_FUNCTIONS,
+  LIMITS,
+  MATHEMATICAL_LOGIC,
+  DETERMINANTS_MATRICES,
 ];
 
 export const MHT_CET_MATHS = configFromMaps(MHT_CET_MATHS_MAPS, { exam: "MHT-CET", subject: "Maths" }, ["mht-cet-maths"]);
