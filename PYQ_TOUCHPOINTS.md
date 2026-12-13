@@ -31,7 +31,12 @@ a command (RUN), carries text that goes stale (TEXT), or is checked by nothing (
    Board, CTET, MH SSC 10 among them; read the registry, not this line): the translation hangs
    off the English row (`question_translations`).
 8. **Concept tags** for chapters that have `/notes`: `npm run notes:untagged` lists PYQs in a
-   noted chapter with no tag (notes drills and checkpoints only see tagged questions).
+   noted chapter with no tag (notes drills, checkpoints and Check my basics only see tagged
+   questions). Tag with `scripts/notes-pipeline/jee/tag-chapter.ts`, then
+   `npm run notes:untagged -- --update-baseline`. `ingest:touchpoints` shows the count, and the
+   daily `tests/notes-untagged-baseline.test.ts` fails when a chapter rises above
+   `scripts/lib/notesUntaggedBaseline.json` (added 2026-12-13: MHT-CET 2026 and SSC CGL 2026
+   had gone PUBLIC wholly untagged).
 9. **Publish** (lane script), then everything in section 2.
 
 ## 2. Built from the bank, NOT updated by it (RUN after an ingest or a fix)
