@@ -70,6 +70,7 @@ describe("every exam declares a goal", () => {
     ["jipmat", "management"],
     ["cbse-12", "boards"],
     ["clat", "law"],
+    ["ailet", "law"],
     // Owner 2026-11-23: GATE is for engineering graduates (M.Tech, PSU jobs), its own goal.
     ["gate-cs", "engineering"],
     // Owner 2026-11-29: CTET is for teachers, its own goal.

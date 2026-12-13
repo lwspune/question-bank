@@ -612,6 +612,7 @@ describe("exam tiers", () => {
       "wbjee",
       "clat",
       "nest",
+      "ailet",
     ],
     graduate: [
       "cds",

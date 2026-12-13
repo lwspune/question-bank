@@ -957,6 +957,7 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     officialUrl: "https://nationallawuniversitydelhi.in/",
     sourceUrl: "https://nationallawuniversitydelhi.in/",
     checkedOn: CHECKED,
+    registrySlug: "ailet",
   },
   {
     id: "nid-dat",
