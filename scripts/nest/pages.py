@@ -3,6 +3,9 @@ Pages of a NEST paper for reading, one sheet per question, and gridded zooms for
 
   python -P -E scripts/nest/pages.py map <paper>              # the page runs: where each section starts, its language
   python -P -E scripts/nest/pages.py build <paper>            # work/<paper>/q/<n>.png (+ .txt draft, boldkey.json)
+  python -P -E scripts/nest/pages.py tcs <paper>              # TCS master sheet: q/NN.png + tickkey.json (2022-2023)
+  python -P -E scripts/nest/pages.py resp <paper> Biology,Chemistry,Mathematics,Physics
+                                                              # response sheet, one run per subject (2020-2021)
   python -P -E scripts/nest/pages.py page <paper> <page> [dpi] # one whole page -> work/<paper>/p<NNN>.png
   python -P -E scripts/nest/pages.py zoom <paper> <page> <top> <bottom> <out.png>
 
@@ -196,6 +199,86 @@ def tcs_items(d):
     return items
 
 
+def save_sheet(qdir, idx, parts):
+    """q/NN.png stacked from page slices, and q/NN.map.json saying where each slice came from."""
+    sheet = stack([p["img"] for p in parts])
+    sheet.save(qdir / f"{idx:02d}.png")
+    segs, y = [], 0
+    for p in parts:
+        h = p["img"].height
+        segs.append({"page": p["page"], "top": p["top"], "bot": p["bot"], "y0": y, "y1": y + h})
+        y += h + 14
+    (qdir / f"{idx:02d}.map.json").write_text(json.dumps({"width": sheet.width, "segments": segs}), encoding="utf-8")
+
+
+RESP_Q = re.compile(r"^Q\.(\d+)$")
+RESP_OPT = re.compile(r"^(\d)\.\s*$")
+
+
+def cmd_resp(paper, subjects, dpi=110):
+    """Candidate response sheets (2020-2021): one question per page, 'Q.N', options numbered 1-4 in
+    green (NEST's key) or red, the candidate's status box below. The sheet keeps the question and its
+    options only: the cover page (participant name) and the status box are never cut. A page with no
+    'Q.N' continues the question before it. `subjects` names each run (the number restarts at 1)."""
+    d = doc(paper)
+    out = work(paper)
+    qdir = out / "q"
+    qdir.mkdir(exist_ok=True)
+    qs = []
+    for i, page in enumerate(d, start=1):
+        spans = [s for b in page.get_text("dict")["blocks"] if b["type"] == 0 for l in b["lines"] for s in l["spans"]]
+        head = next((s for s in spans if RESP_Q.match(s["text"].strip())), None)
+        box = next((s for s in spans if s["text"].startswith("Question Type")), None)
+        foot = next((s for s in spans if re.fullmatch(r"Page \d+/\d+", s["text"].strip())), None)
+        if head is None and not qs:
+            continue  # the cover: participant details, never read
+        bottom = (box["bbox"][1] - 6) if box else (foot["bbox"][1] - 4 if foot else page.rect.height)
+        top = head["bbox"][1] if head else 0
+        rec = qs[-1] if head is None else None
+        if head is not None:
+            ty = re.search(r"Question Type\s*:\s*(\w+)", page.get_text())
+            rec = {"n": int(RESP_Q.match(head["text"].strip()).group(1)), "type": ty.group(1) if ty else None,
+                   "opts": [], "parts": [], "pages": []}
+            qs.append(rec)
+        elif rec["type"] is None:
+            ty = re.search(r"Question Type\s*:\s*(\w+)", page.get_text())
+            rec["type"] = ty.group(1) if ty else None
+        for s in spans:
+            if RESP_OPT.match(s["text"]) and s["bbox"][1] < bottom:
+                c = s["color"]
+                rec["opts"].append((c >> 8) & 255 > (c >> 16) & 255)
+        pix = page.get_pixmap(dpi=dpi)
+        img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        sc = dpi / 72
+        t, b = max(int(top * sc) - 4, 0), min(int(bottom * sc), img.height)
+        if b - t > 8:
+            rec["parts"].append({"img": img.crop((0, t, img.width, b)), "page": i, "top": t / img.height, "bot": b / img.height})
+        rec["pages"].append(i)
+    runs, cur = [], None
+    for q in qs:
+        if q["n"] == 1 or cur is None:
+            cur = []
+            runs.append(cur)
+        cur.append(q)
+    if len(runs) != len(subjects):
+        sys.exit(f"{paper}: {len(runs)} runs of questions, {len(subjects)} subjects given")
+    key, idx = {}, 0
+    for subj, run in zip(subjects, runs):
+        for q in run:
+            idx += 1
+            save_sheet(qdir, idx, q["parts"])
+            ok = ["ABCDEFGH"[j] for j, g in enumerate(q["opts"]) if g]
+            key[idx] = ok[0] if len(ok) == 1 and q["type"] == "MCQ" else ok
+            (qdir / f"{idx:02d}.txt").write_text(
+                f"[{subj} {q['n']}] {q['type']} pages {q['pages']} options {len(q['opts'])} key {key[idx]}\n", encoding="utf-8")
+        types = [q["type"] for q in run]
+        print(f"  {subj}: {len(run)} q, MCQ {types.count('MCQ')}, MSQ {types.count('MSQ')}")
+    (out / "tickkey.json").write_text(json.dumps(key, indent=0), encoding="utf-8")
+    odd = [i for i in range(1, idx + 1) if not key[i]]
+    four = [i for i, q in enumerate([q for r in runs for q in r], 1) if len(q["opts"]) != 4]
+    print(f"{paper}: {idx} questions -> {qdir}; no tick: {odd or 'none'}; not 4 options: {four or 'none'}")
+
+
 def cmd_tcs(paper, dpi=110):
     """TCS master sheets (2018-2023): one sheet per question + tickkey.json + the section summary."""
     d = doc(paper)
@@ -240,14 +323,7 @@ def cmd_tcs(paper, dpi=110):
                    "pages": list(range(it["page"], endp + 1)), "parts": parts})
     key = {}
     for idx, q in enumerate(qs, start=1):
-        sheet = stack([p["img"] for p in q["parts"]])
-        sheet.save(qdir / f"{idx:02d}.png")
-        segs, y = [], 0
-        for p in q["parts"]:
-            h = p["img"].height
-            segs.append({"page": p["page"], "top": p["top"], "bot": p["bot"], "y0": y, "y1": y + h})
-            y += h + 14
-        (qdir / f"{idx:02d}.map.json").write_text(json.dumps({"width": sheet.width, "segments": segs}), encoding="utf-8")
+        save_sheet(qdir, idx, q["parts"])
         ok = ["ABCDEFGH"[j] for j, o in enumerate(q["opts"]) if o["ok"]]
         key[idx] = ok[0] if len(ok) == 1 and q["type"] == "MCQ" else ok
         mk = q["marks"]
@@ -319,6 +395,8 @@ def main():
         cmd_build(a[1])
     elif a[:1] == ["tcs"]:
         cmd_tcs(a[1])
+    elif a[:1] == ["resp"]:
+        cmd_resp(a[1], a[2].split(","))
     elif a[:1] == ["sheetbox"]:
         print(json.dumps(sheet_box(a[1], int(a[2]), [float(v) for v in a[3:7]])))
     elif a[:1] == ["page"]:
