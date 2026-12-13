@@ -177,6 +177,10 @@ def tcs_items(d):
                     full += " " + " ".join(s["text"] for l in blocks[j]["lines"] for s in l["spans"])
                 m = QHEAD.search(full)
                 items.append({"kind": "q", "page": i, "y": y0, "n": int(m.group(1)), "type": m.group(2)})
+                # 2022 prints the marks line inside the header block, so the join swallows it
+                mm = MARKS.search(full)
+                if mm:
+                    items.append({"kind": "marks", "page": i, "y": y0, "correct": float(mm.group(1)), "wrong": float(mm.group(2))})
                 k = j + 1
                 continue
             m = MARKS.search(text)

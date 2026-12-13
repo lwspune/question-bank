@@ -76,6 +76,8 @@ const MSQ_4: Marking = { correct: 4, wrong: 0 };
 export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
   "2023-s1": { file: "NEST-2023-Session-1.pdf", year: 2023, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2023-s2": { file: "NEST-2023-Session-2.pdf", year: 2023, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
+  "2022-s1": { file: "NEST-2022-Session-1.pdf", year: 2022, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
+  "2022-s2": { file: "NEST-2022-Session-2.pdf", year: 2022, session: 2, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2024-s1": { file: "NEST-2024-Session-1.pdf", year: 2024, session: 1, keyMode: "bold", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
   "2024-s2": { file: "NEST-2024-Session-2.pdf", year: 2024, session: 2, keyMode: "bold", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
   "2025": { file: "NEST-25.pdf", year: 2025, session: null, keyMode: "first", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
