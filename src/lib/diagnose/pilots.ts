@@ -9,12 +9,15 @@ import { NDA_MATHS, NDA_MATHS_MAPS } from "./nda-maths";
 import type { ChapterMap, PilotConfig } from "./pilot";
 import { diagnoseVFact } from "./run";
 
-/** A subject's pilot, its maps, and how V names it. */
-export type Subject = { label: string; maps: readonly ChapterMap[]; pilot: PilotConfig };
+/**
+ * A subject: its key (the scripts' `--subject=`), how V names it, its /notes route (the concept
+ * tags' source: a map's `notes` folder sits under it), its maps and its pilot.
+ */
+export type Subject = { key: string; label: string; notesRoute: string; maps: readonly ChapterMap[]; pilot: PilotConfig };
 
 export const SUBJECTS: readonly Subject[] = [
-  { label: "NDA Maths", maps: NDA_MATHS_MAPS, pilot: NDA_MATHS },
-  { label: "Maharashtra HSC Class 12 Physics", maps: HSC_PHYSICS_MAPS, pilot: HSC_PHYSICS },
+  { key: "nda-maths", label: "NDA Maths", notesRoute: "nda-maths", maps: NDA_MATHS_MAPS, pilot: NDA_MATHS },
+  { key: "hsc-physics", label: "Maharashtra HSC Class 12 Physics", notesRoute: "mh-hsc-12-physics", maps: HSC_PHYSICS_MAPS, pilot: HSC_PHYSICS },
 ].filter((s) => s.maps.length > 0);
 
 export const PILOTS: readonly PilotConfig[] = SUBJECTS.map((s) => s.pilot);

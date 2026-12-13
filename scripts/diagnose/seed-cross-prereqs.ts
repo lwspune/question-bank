@@ -1,6 +1,7 @@
 /**
- * Writes "Find what's missing"'s cross-chapter prerequisite links (every chapter map's `cross`,
- * src/lib/diagnose/nda-maths/) to learn_concept_cross_prereqs (migration 0349).
+ * Writes "Find what's missing"'s cross-chapter prerequisite links (every chapter map's `cross`, of
+ * every subject in src/lib/diagnose/pilots.ts: one shared table) to learn_concept_cross_prereqs
+ * (migration 0349).
  *
  * DRY RUN by default: resolves every link to its concept ids, checks each concept's live title
  * against the file (a re-numbered code fails here instead of linking the wrong concept), and
@@ -15,7 +16,7 @@ import { join } from "node:path";
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import { refSkill } from "../../src/lib/diagnose/pilot";
-import { NDA_MATHS, NDA_MATHS_MAPS } from "../../src/lib/diagnose/nda-maths";
+import { SUBJECTS } from "../../src/lib/diagnose/pilots";
 import { loadSkills } from "../../src/lib/diagnose/query";
 
 const apply = process.argv.includes("--apply");
@@ -25,10 +26,11 @@ const url = target === "test" ? process.env.TEST_SUPABASE_URL : process.env.NEXT
 const key = target === "test" ? process.env.TEST_SUPABASE_SERVICE_ROLE_KEY : process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) throw new Error(`Supabase settings for ${target} are missing`);
 const db = createClient(url, key, { auth: { persistSession: false } });
-const CROSS_PREREQS = NDA_MATHS_MAPS.flatMap((m) => m.cross);
+const CROSS_PREREQS = SUBJECTS.flatMap((s) => s.maps.flatMap((m) => m.cross));
+const LEARN_CHAPTERS = [...new Set(SUBJECTS.flatMap((s) => s.pilot.learnChapters))];
 
 async function main() {
-  const loaded = await loadSkills(db, NDA_MATHS.learnChapters);
+  const loaded = await loadSkills(db, LEARN_CHAPTERS);
   if (loaded.cross === null) throw new Error("learn_concept_cross_prereqs does not exist here: apply migration 0349 first");
 
   const problems: string[] = [];
