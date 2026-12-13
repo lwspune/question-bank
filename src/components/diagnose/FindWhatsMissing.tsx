@@ -153,7 +153,7 @@ export default function FindWhatsMissing({
       ) : (
         <button type="button" className={ACTION} onClick={() => void start()} disabled={busy}>
           <ListChecks className="h-4 w-4" aria-hidden />
-          Find what&apos;s missing
+          Check my basics
           <span className="font-normal text-muted-foreground">(3 quick questions)</span>
         </button>
       )}
@@ -164,7 +164,7 @@ export default function FindWhatsMissing({
           className="flex h-[100dvh] max-w-none flex-col gap-0 p-0 sm:h-auto sm:max-h-[90dvh] sm:max-w-lg sm:rounded-xl"
         >
           <div className="flex items-center justify-between border-b px-4 py-3">
-            <DialogTitle className="text-base font-semibold">Find what&apos;s missing</DialogTitle>
+            <DialogTitle className="text-base font-semibold">Check my basics</DialogTitle>
             <button
               type="button"
               onClick={() => setOpen(false)}

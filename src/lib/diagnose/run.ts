@@ -216,7 +216,7 @@ function listOf(names: readonly string[]): string {
 /** V's sentence on the button, naming the subjects it runs on (they arrive one by one). */
 export function diagnoseVFact(subjects: readonly string[]): string {
   return (
-    "Find what's missing: a button under a wrong answer to a multiple-choice question in mock review, in /drill, in " +
+    "Check my basics: a button under a wrong answer to a multiple-choice question in mock review, in /drill, in " +
     `the question bank and in the /board reader, on ${listOf(subjects)} questions for now (a trial; more subjects are ` +
     "being added). It asks up to 3 short questions on the basics that question is built on (older ones too, from " +
     "earlier classes), then says the most basic one the student is missing with a link to its Learn lesson, or that " +
