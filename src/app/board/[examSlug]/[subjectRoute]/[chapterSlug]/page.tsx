@@ -1,7 +1,7 @@
 import StudyContext from "@/components/StudyContext";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
-import { notesChapterHrefFor } from "@/lib/notes/chapterIndex";
+import { chapterNotesCopy, chapterNotesLink } from "@/lib/notes/chapterNotesLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import AppHeader from "@/components/AppHeader";
@@ -287,7 +287,9 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
   if (!data) notFound();
   const { chapter } = data;
   const pyqCount = data.pyqSittings.reduce((n, s) => n + s.questions.length, 0);
-  const notesHref = notesChapterHrefFor(data.examName, chapter.subjectName, chapter.chapterName);
+  // Own notes, or the NCERT textbook board's for a state board that follows it (2026-12-14).
+  const chapterNotes = chapterNotesLink(getExamBySlug(params.examSlug), chapter.subjectName, chapter.chapterName);
+  const notesCopy = chapterNotes ? chapterNotesCopy(chapterNotes) : null;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   // Every question on the page: the book's, then the board papers'. The Top 10
   // tab shows a subset of the board papers' questions.
@@ -347,14 +349,17 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
             <span className="text-muted-foreground/70"> · {chapter.total} questions</span>
           </p>
           )}
-          {notesHref && (
-            <Link
-              href={notesHref}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium text-brand-accent transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <BookOpen className="h-4 w-4" aria-hidden />
-              Read the notes for this chapter
-            </Link>
+          {chapterNotes && notesCopy && (
+            <div className="mt-3">
+              <Link
+                href={chapterNotes.href}
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium text-brand-accent transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden />
+                {notesCopy.button}
+              </Link>
+              {notesCopy.note && <p className="mt-1 text-xs text-muted-foreground">{notesCopy.note}</p>}
+            </div>
           )}
         </header>
 

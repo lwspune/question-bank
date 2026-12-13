@@ -20,6 +20,7 @@ import GuideShell from "@/app/guide/_components/GuideShell";
 import { Button } from "@/components/ui/button";
 import { examRobots } from "@/lib/seo/examRobots";
 import { getQuestionResources, resolveResourcesById } from "@/lib/links/questionResources";
+import { chapterNotesCopy, chapterNotesLink } from "@/lib/notes/chapterNotesLink";
 import { getPaperLinksForQuestions } from "@/lib/questions/paperLinks";
 import { createSupabaseAnonClient, createTypedAnonClient } from "@/lib/supabase/server";
 import { examAltLang, getExamBySlug } from "@/lib/exam/examContext";
@@ -407,6 +408,11 @@ export default async function ChapterQuestionsPage(props: Params) {
     chapterName: landing.chapterName,
     subtopicName: null,
   });
+  // The chapter's notes, or the NCERT textbook board's for a board that follows
+  // it (2026-12-14). getQuestionResources needs a subtopic to find notes, so it
+  // never gave this chapter-level row one.
+  const chapterNotes = chapterNotesLink(examEntry, landing.subjectName, landing.chapterName);
+  const notesCopy = chapterNotes ? chapterNotesCopy(chapterNotes) : null;
 
   return (
     <GuideShell
@@ -515,11 +521,11 @@ export default async function ChapterQuestionsPage(props: Params) {
         <nav aria-label="More for this chapter" className="mt-8">
           <h2 className="section-title mb-3">More for this chapter</h2>
           <div className="flex flex-wrap gap-2">
-            {resources.notes && (
+            {notesCopy && chapterNotes && (
               <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-                <Link href={resources.notes.href} aria-label={resources.notes.label}>
+                <Link href={chapterNotes.href} aria-label={notesCopy.chipFull}>
                   <BookOpen className="mr-1.5 h-4 w-4 shrink-0" />
-                  <ChipText full={resources.notes.label} short={chipLabel(resources.notes.label)} />
+                  <ChipText full={notesCopy.chipFull} short={notesCopy.chipShort} />
                 </Link>
               </Button>
             )}

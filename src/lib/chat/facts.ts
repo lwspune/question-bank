@@ -22,6 +22,7 @@ import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { DIAGNOSE_V_FACT } from "@/lib/diagnose/pilots";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
+import { CHAPTER_NOTES_V_FACT } from "@/lib/notes/chapterNotesFact";
 import { CART_V_FACT } from "@/lib/cart/vFact";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
@@ -258,7 +259,7 @@ export const NAV_FACTS: readonly string[] = [
   "/questions: the PYQs home. A student with no exam chosen sees Which exam are you preparing for? there, with the exams most chosen at their stage and a search over every exam; picking one saves it and opens its PYQs page. Below, one card per exam (their own exams first) with its number of PYQs and chapters, the chapter worth the most marks a paper to start with, and Continue to the chapter they were last on, then every chapter's question page, listed exam by exam. For JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025, each past-year question with a worked solution also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.",
   "/question-papers: whole board past papers (CBSE Class 10 and 12, Maharashtra HSC and SSC, UP Board, Karnataka II PUC) with marks and answers. On a paper, a student can upload photos of the answers they wrote to get them checked (see Answer-sheet checking); their checked sheets are at /me/answer-sheets.",
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
-  "/notes: teaching notes per chapter, free to read.",
+  `/notes: teaching notes per chapter, free to read. ${CHAPTER_NOTES_V_FACT}`,
   "/guide: exam strategy guides (which chapters to prioritise, how to spend your time).",
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   learnLine(),

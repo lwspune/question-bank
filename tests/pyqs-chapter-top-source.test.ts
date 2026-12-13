@@ -53,7 +53,7 @@ describe("the chapter page's top", () => {
     const questions = PAGE.indexOf("<ChapterQuestions");
     const foot = PAGE.indexOf('aria-label="More for this chapter"');
     expect(foot).toBeGreaterThan(questions);
-    for (const link of ["resources.notes.href", "resources.guide.href", "mock.href", "practice.href", "browseHrefFor(landing)"]) {
+    for (const link of ["chapterNotes.href", "resources.guide.href", "mock.href", "practice.href", "browseHrefFor(landing)"]) {
       expect(PAGE.indexOf(link)).toBeGreaterThan(foot);
     }
   });
