@@ -30,6 +30,13 @@ here once a map names both chapters; a map only adds links NDA has not made.
 Physics' cross links apply and its maps declare none of their own. **Owner's rule (2026-12-13): map a
 subject only where Learn has that course's own lessons; never borrow another board's.** CBSE 12
 Physics waits for that reason (its Learn course has lessons for 3 of its 14 chapters).
+**MHT-CET Chemistry** followed (24 of its 29 notes chapters, `src/lib/diagnose/mht-cet-chemistry/`,
+basics in `mht-cet-chemistry/basics.ts`). The rule is strict (owner, 2026-12-13): a map uses only
+chapters of the exam's OWN Learn course, even where the same board's lessons sit under another
+course. So Surface Chemistry, Alkanes, Alkenes, Alkynes and Aromatic Compounds wait (MH Class 11's
+`hydrocarbons` and `adsorption-colloids` would cover them), and HSC Chemistry's links into Class 11
+chapters outside the course (analytical chemistry, chemical equilibrium and so on) do not apply here.
+Its data test pins every skill to the course's chapters.
 
 ## The pieces
 
