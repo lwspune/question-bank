@@ -1,0 +1,72 @@
+/**
+ * NEST lane constants. README.md has the method; lib.ts the pure core.
+ *
+ * NEST (National Entrance Screening Test) is the entrance to the five-year integrated MSc at
+ * NISER Bhubaneswar and UM-DAE CEBS Mumbai, sat after Class 12. Every paper here is NEST's own,
+ * from nestexam.in/qnsans/ (SOURCES.tsv in ROOT), each with its answers marked on the page:
+ *
+ *   2018-2023  the online exam's master sheets: a tick marks each correct option (key "tick")
+ *   2024       typeset papers, the correct option printed in bold (key "bold")
+ *   2025, 2026 NEST's final keys, "correct answers are option A in all the questions" (2026:
+ *              except Mathematics Q12, "answer stands corrected as B"). Stored in a fixed seeded
+ *              order (lib.ts storedOrder), or every answer would be A.
+ *
+ * 2024-2026 print every question again in Hindi: stored as a translation (lang "hi").
+ * Scope (owner, 2026-12-13): 2018-2026. 2007-2017 are an older pattern, left out for now.
+ */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+export { ORG_ID, CREATED_BY } from "../practice/config";
+
+/** The exams.name of the row every NEST question hangs off. */
+export const EXAM_NAME = "NEST";
+/** Whose key it is: named in an override's or a dropped question's notice. */
+export const AUTHORITY = "NEST";
+
+/** Papers, page renders (work/) and figure crops (figures/) live outside the repo. */
+export const ROOT = "C:/Vilas/PYQVault/PYQs/NEST";
+export const DATA = join(__dirname, "data");
+
+export const SUBJECT_ORDER = ["General", "Biology", "Chemistry", "Mathematics", "Physics"] as const;
+export type NestSubject = (typeof SUBJECT_ORDER)[number];
+
+export type KeyMode = "tick" | "bold" | "first";
+export type Marking = { correct: number; wrong: number };
+/** One section of a paper: its subject, how many questions, their type and marks. */
+export type NestSection = { subject: NestSubject; count: number; type: "MCQ" | "MSQ"; marking: Marking };
+
+export type NestPaperConfig = {
+  file: string;
+  year: number;
+  /** 1 or 2 where NEST ran two sessions with different papers (2019-2024). */
+  session: number | null;
+  keyMode: KeyMode;
+  /** The paper prints a Hindi copy of every question. */
+  hindi: boolean;
+  durationMins: number;
+  /** In paper order (lib.ts numbers the paper 1..N through them). Filled once the paper is read. */
+  sections: readonly NestSection[];
+};
+
+const PLUS3: Marking = { correct: 3, wrong: -1 };
+/** 2024-2026: four sections of 20 single-correct MCQs, +3 / -1 / 0 (NEST 2026 brochure, section 14). */
+const FOUR_BY_20: readonly NestSection[] = (["Biology", "Chemistry", "Mathematics", "Physics"] as const).map((subject) => ({
+  subject,
+  count: 20,
+  type: "MCQ" as const,
+  marking: PLUS3,
+}));
+
+export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
+  "2024-s1": { file: "NEST-2024-Session-1.pdf", year: 2024, session: 1, keyMode: "bold", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
+  "2024-s2": { file: "NEST-2024-Session-2.pdf", year: 2024, session: 2, keyMode: "bold", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
+  "2025": { file: "NEST-25.pdf", year: 2025, session: null, keyMode: "first", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
+  "2026": { file: "NEST-26.pdf", year: 2026, session: null, keyMode: "first", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
+};
+
+/** A question's figure: figures/<paper>/Q<nn>.png; an option picture Q<nn>-<printed letter>.png. */
+export const figurePath = (paper: string, n: number, option?: string) => {
+  const stem = join(ROOT, "figures", paper, `Q${String(n).padStart(2, "0")}${option ? `-${option}` : ""}`);
+  return existsSync(`${stem}.jpg`) ? `${stem}.jpg` : `${stem}.png`;
+};
