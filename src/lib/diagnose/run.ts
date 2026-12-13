@@ -188,12 +188,18 @@ export const DIAGNOSE_SOURCES = ["mock", "drill", "bank", "board"] as const;
 export type DiagnoseSource = (typeof DIAGNOSE_SOURCES)[number];
 
 const StartBody = z.object({ questionId: z.uuid(), source: z.enum(DIAGNOSE_SOURCES) });
+const EligibleBody = z.object({ questionId: z.uuid() });
 const AnswerBody = z.object({ runId: z.uuid(), key: z.enum(["A", "B", "C", "D"]) });
 
 type Parsed<T> = ({ ok: true } & T) | { ok: false; error: string };
 
 export function parseStartBody(raw: unknown): Parsed<{ questionId: string; source: DiagnoseSource }> {
   const r = StartBody.safeParse(raw);
+  return r.success ? { ok: true, ...r.data } : { ok: false, error: "Invalid request" };
+}
+
+export function parseEligibleBody(raw: unknown): Parsed<{ questionId: string }> {
+  const r = EligibleBody.safeParse(raw);
   return r.success ? { ok: true, ...r.data } : { ok: false, error: "Invalid request" };
 }
 

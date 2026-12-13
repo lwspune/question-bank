@@ -43,6 +43,7 @@ import RevealLockedLink from "@/components/reveal/RevealLockedLink";
 import { RevealDailyLink, RevealDailyPrompt } from "@/components/reveal/RevealDailyLimit";
 import RepeatLineView from "@/components/question/RepeatLineView";
 import MomentLine from "@/components/reveal/MomentLine";
+import FindWhatsMissingIfEligible from "@/components/diagnose/FindWhatsMissingIfEligible";
 import BankTrapLine from "@/components/reveal/BankTrapLine";
 import BackFromNotesLine from "@/components/reveal/BackFromNotesLine";
 import { dismissMoment } from "@/components/reveal/momentStore";
@@ -710,6 +711,18 @@ export default function QuestionCard({
                 onTeach={(offer) => resources?.notes && leaveForNotes(resources.notes.href, "offer", offer)}
               />
             )}
+            {/* Find what's missing (lib/diagnose): after a wrong pick on a bank MCQ, where a
+                check exists for it. Not in the paper editor (hideCart) or on the teacher site. */}
+            {surface === "bank" &&
+              !teacherSite &&
+              !hideCart &&
+              !isMsq &&
+              !isOpenFormat &&
+              !cancelled &&
+              picked !== null &&
+              !correctLabels.includes(picked) && (
+                <FindWhatsMissingIfEligible questionId={question.id} source="bank" missedText={question.text} />
+              )}
             {backFromNotes && <BackFromNotesLine trip={backFromNotes} />}
 
             {isSubjective && !question.solution && (

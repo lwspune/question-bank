@@ -30,6 +30,7 @@ import {
   historyEvidence,
   levelLabel,
   parseAnswerBody,
+  parseEligibleBody,
   parseStartBody,
   sessionOf,
   step,
@@ -311,6 +312,12 @@ describe("request bodies", () => {
     expect(parseStartBody({ questionId: Q, source: "board" }).ok).toBe(true);
     expect(parseStartBody({ questionId: Q, source: "browse" }).ok).toBe(false);
     expect(parseStartBody(null).ok).toBe(false);
+  });
+
+  it("eligible: a question uuid", () => {
+    expect(parseEligibleBody({ questionId: Q })).toEqual({ ok: true, questionId: Q });
+    expect(parseEligibleBody({ questionId: "nope" }).ok).toBe(false);
+    expect(parseEligibleBody({}).ok).toBe(false);
   });
 
   it("answer: a run uuid and an option key A-D", () => {
