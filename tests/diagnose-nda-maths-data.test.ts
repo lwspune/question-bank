@@ -143,7 +143,7 @@ describe("NDA Maths diagnosis maps", () => {
   it("is one of the subjects the button runs on, and V is told so", () => {
     expect(PILOTS).toContain(NDA_MATHS);
     expect(DIAGNOSE_V_FACT).toContain("NDA Maths");
-    expect(DIAGNOSE_V_FACT).toMatch(/^Find what's missing: /);
+    expect(DIAGNOSE_V_FACT).toMatch(/^Check my basics: /);
   });
 });
 

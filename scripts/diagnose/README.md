@@ -1,6 +1,6 @@
 # Prerequisite diagnosis (knowledge-graph pilot)
 
-After a wrong answer, "Find what's missing" asks up to 3 short questions on the skills the
+After a wrong answer, "Find what's missing" (the button reads "Check my basics" since 2026-12-13) asks up to 3 short questions on the skills the
 missed question needs and their prerequisites, then says which basic skill is missing, that the
 basics look fine, or that it can't tell yet. The pilot was NDA Maths **Trigonometric Identities**
 (owner-approved 2026-12-12); the same day the owner widened it to **all of NDA Maths**, mapped
