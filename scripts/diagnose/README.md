@@ -18,6 +18,9 @@ mock review, /drill, the question bank and /board. A basic's class on the verdic
 the subject's own courses first (`levelFor`), so HSC Physics says "Class 11", not CBSE's level.
 Only MCQs can start a check: HSC Physics has ~206 tagged MCQs (124 board papers, 82 textbook);
 most of its tagged questions are written answers.
+Maharashtra HSC Class 12 **Chemistry** came next the same day (all 16 chapters,
+`src/lib/diagnose/hsc-chemistry/`, basics from the Class 11 State Board course in
+`hsc-chemistry/basics.ts`): it had the most students missing tagged MCQs (275 in 30 days).
 
 ## The pieces
 
