@@ -46,3 +46,14 @@ export const DIFFERENTIABILITY = diff11("C02", "Differentiability and continuity
 export const STANDARD_DERIVATIVES = diff11("C03", "Standard derivatives");
 export const PRODUCT_RULE = diff11("C05", "The product rule");
 export const CONTINUITY_ON_INTERVAL = cont("C05", "Continuity on an interval");
+
+export const FUNDAMENTAL_IDENTITIES = tf("C05", "The fundamental identities");
+export const ALLIED_ANGLES = cma("C03", "Allied angles");
+export const HALF_ANGLES = cma("C05", "Half angles");
+export const PARABOLA = learnChapter("conic-sections")("C02", "The parabola y² = 4ax");
+
+const prob = learnChapter("probability");
+export const PROBABILITY_COUNTING = prob("C03", "Probability by counting");
+export const COMPLEMENT = prob("C04", "Complement and odds");
+export const VARIANCE_RAW = learnChapter("measures-of-dispersion")("C02", "Variance of raw data");
+export const INTERCEPT_FORMS = sl("C06", "Slope–intercept, intercept and normal forms");

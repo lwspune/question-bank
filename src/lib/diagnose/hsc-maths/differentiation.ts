@@ -3,8 +3,8 @@
  * it needs, and the links down to the Class 11 basics. Shape: ../pilot.ts.
  *
  * NDA Maths already links the chain rule, exponentials and logarithms, and substitution first
- * downwards; only new links are here. Application of Derivatives uses three of these skills, so
- * they are exported.
+ * downwards; only new links are here. The skills later chapters build on (Application of
+ * Derivatives, Indefinite Integration) are exported.
  */
 import { learnChapter, type ChapterMap, type CrossLink } from "../pilot";
 import { INVERSE_FUNCTIONS, LOG_RULES, PRODUCT_RULE } from "./basics";
@@ -14,7 +14,7 @@ const df = learnChapter("differentiation-12");
 export const CHAIN = df("C01", "The chain rule");
 const EXP_LOG = df("C02", "Chain rule with exponentials and logarithms");
 const INVERSE_RULE = df("C03", "Derivative of an inverse function");
-const INVERSE_TRIG = df("C04", "Derivatives of inverse trigonometric functions");
+export const INVERSE_TRIG = df("C04", "Derivatives of inverse trigonometric functions");
 const SUBSTITUTION = df("C05", "Simplifying by substitution first");
 const LOG_DIFF = df("C06", "Logarithmic differentiation");
 export const IMPLICIT = df("C07", "Implicit differentiation");

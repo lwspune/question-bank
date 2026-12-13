@@ -5,8 +5,12 @@
  * that carries them.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { APPLICATION_OF_DEFINITE_INTEGRATION } from "./application-of-definite-integration";
 import { APPLICATION_OF_DERIVATIVES } from "./application-of-derivatives";
+import { DEFINITE_INTEGRATION } from "./definite-integration";
+import { DIFFERENTIAL_EQUATIONS } from "./differential-equations";
 import { DIFFERENTIATION } from "./differentiation";
+import { INDEFINITE_INTEGRATION } from "./indefinite-integration";
 import { LINE_AND_PLANES } from "./line-and-planes";
 import { MATHEMATICAL_LOGIC } from "./mathematical-logic";
 import { MATRICES } from "./matrices";
@@ -23,6 +27,10 @@ export const HSC_MATHS_MAPS: readonly ChapterMap[] = [
   LINE_AND_PLANES,
   DIFFERENTIATION,
   APPLICATION_OF_DERIVATIVES,
+  INDEFINITE_INTEGRATION,
+  DEFINITE_INTEGRATION,
+  APPLICATION_OF_DEFINITE_INTEGRATION,
+  DIFFERENTIAL_EQUATIONS,
 ];
 
 export const HSC_MATHS = configFromMaps(
