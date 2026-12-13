@@ -4,6 +4,7 @@
  * and a concept slug belongs to one subject only, so at most one does. A subject is listed once
  * it has a chapter map.
  */
+import { HSC_CHEMISTRY, HSC_CHEMISTRY_MAPS } from "./hsc-chemistry";
 import { HSC_PHYSICS, HSC_PHYSICS_MAPS } from "./hsc-physics";
 import { NDA_MATHS, NDA_MATHS_MAPS } from "./nda-maths";
 import type { ChapterMap, PilotConfig } from "./pilot";
@@ -18,6 +19,7 @@ export type Subject = { key: string; label: string; notesRoute: string; maps: re
 export const SUBJECTS: readonly Subject[] = [
   { key: "nda-maths", label: "NDA Maths", notesRoute: "nda-maths", maps: NDA_MATHS_MAPS, pilot: NDA_MATHS },
   { key: "hsc-physics", label: "Maharashtra HSC Class 12 Physics", notesRoute: "mh-hsc-12-physics", maps: HSC_PHYSICS_MAPS, pilot: HSC_PHYSICS },
+  { key: "hsc-chemistry", label: "Maharashtra HSC Class 12 Chemistry", notesRoute: "mh-hsc-12-chemistry", maps: HSC_CHEMISTRY_MAPS, pilot: HSC_CHEMISTRY },
 ].filter((s) => s.maps.length > 0);
 
 export const PILOTS: readonly PilotConfig[] = SUBJECTS.map((s) => s.pilot);

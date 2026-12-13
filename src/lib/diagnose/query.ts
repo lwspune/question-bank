@@ -13,8 +13,6 @@ import { buildGraph, skillId, type SkillId } from "./graph";
 import type { CourseLevel } from "./run";
 import type { SkillContext } from "./session";
 
-const PAGE_CAP = 1000;
-
 export type LoadedConcept = { id: string; chapter: string; code: string; slug: string; title: string; status: string };
 type Edge = { skill: SkillId; needs: SkillId };
 
@@ -27,41 +25,29 @@ export type LoadedSkills = {
   items: Map<SkillId, string[]>;
 };
 
-function capped<T>(what: string, rows: T[] | null): T[] {
-  const list = rows ?? [];
-  if (list.length >= PAGE_CAP) throw new Error(`${what}: hit the ${PAGE_CAP}-row cap, page this read`);
-  return list;
-}
-
 /** True when PostgREST says the table does not exist (not yet migrated). */
 function isMissingTable(error: { code?: string; message?: string } | null): boolean {
   return !!error && (error.code === "PGRST205" || error.code === "42P01" || /does not exist|schema cache/i.test(error.message ?? ""));
 }
 
 export async function loadSkills(db: SupabaseClient, chapters: readonly string[]): Promise<LoadedSkills> {
-  const { data: chs, error: ce } = await db.from("learn_chapters").select("id, slug").in("slug", [...chapters]);
-  if (ce) throw new Error(`learn_chapters: ${ce.message}`);
-  const slugOf = new Map(capped("learn_chapters", chs).map((c) => [c.id as string, c.slug as string]));
+  // Every subject's chapters at once (the seed script) passed 1,000 concepts on 2026-12-13.
+  const chs = await readInChunks<{ id: string; slug: string }>([...chapters], (chunk, from, to) =>
+    db.from("learn_chapters").select("id, slug").in("slug", chunk).order("id").range(from, to),
+  );
+  const slugOf = new Map(chs.map((c) => [c.id, c.slug]));
 
-  const { data: cs, error: ke } = await db
-    .from("learn_concepts")
-    .select("id, chapter_id, code, slug, title, status")
-    .in("chapter_id", [...slugOf.keys()]);
-  if (ke) throw new Error(`learn_concepts: ${ke.message}`);
+  type ConceptRow = { id: string; chapter_id: string; code: string; slug: string; title: string; status: string };
+  const cs = await readInChunks<ConceptRow>([...slugOf.keys()], (chunk, from, to) =>
+    db.from("learn_concepts").select("id, chapter_id, code, slug, title, status").in("chapter_id", chunk).order("id").range(from, to),
+  );
   const concepts = new Map<SkillId, LoadedConcept>();
   const skillOf = new Map<string, SkillId>();
-  for (const c of capped("learn_concepts", cs)) {
-    const chapter = slugOf.get(c.chapter_id as string)!;
-    const id = skillId(chapter, c.code as string);
-    concepts.set(id, {
-      id: c.id as string,
-      chapter,
-      code: c.code as string,
-      slug: c.slug as string,
-      title: c.title as string,
-      status: c.status as string,
-    });
-    skillOf.set(c.id as string, id);
+  for (const c of cs) {
+    const chapter = slugOf.get(c.chapter_id)!;
+    const id = skillId(chapter, c.code);
+    concepts.set(id, { id: c.id, chapter, code: c.code, slug: c.slug, title: c.title, status: c.status });
+    skillOf.set(c.id, id);
   }
   const ids = [...skillOf.keys()];
 
