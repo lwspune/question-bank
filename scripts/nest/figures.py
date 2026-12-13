@@ -4,7 +4,9 @@ Cut every figure a NEST transcription asks for, from the paper's pages.
     py -P -E scripts/nest/figures.py <paper>
 
 A question with `figure: true` names its `crop`: {"page": p, "box": [l, t, r, b]}, the PDF page
-(1-based) and the box as fractions of that page (`pages.py zoom` draws the grid to read it from).
+(1-based) and the box as fractions of that page (`pages.py zoom` draws the grid to read it from;
+on a master sheet `pages.py sheetbox` turns a box drawn on q/NN.png into one). A list of crops
+is one figure printed in parts, stacked top to bottom.
 A question with `optionFigures: true` names `optionCrops`, four crops in PRINTED order (A-D),
 each without its printed letter: a shuffled paper stores the options in another order, and
 commit.ts maps each stored option back to its printed picture. Crop only the drawing; the Hindi
@@ -27,6 +29,15 @@ LETTERS = "ABCD"
 
 
 def cut(doc, crop, where):
+    if isinstance(crop, list):
+        # A figure printed in parts (a diagram, then its labelled variants below some text): stacked.
+        parts = [cut(doc, c, f"{where} part {i + 1}") for i, c in enumerate(crop)]
+        out = Image.new("RGB", (max(p.width for p in parts), sum(p.height for p in parts) + 30 * (len(parts) - 1)), "white")
+        y = 0
+        for p in parts:
+            out.paste(p, (0, y))
+            y += p.height + 30
+        return out
     if not crop or "page" not in crop or "box" not in crop:
         sys.exit(f"{where}: no crop {{page, box}}")
     l, t, r, b = crop["box"]

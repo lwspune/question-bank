@@ -47,7 +47,7 @@ export type NestQuestion = {
   /** The options are pictures: figures/<paper>/Q<nn>-<printed letter>.png. */
   optionFigures?: boolean;
   watermark?: "none";
-  crop?: { page: number; box: [number, number, number, number] };
+  crop?: { page: number; box: [number, number, number, number] } | { page: number; box: [number, number, number, number] }[];
   optionCrops?: { page: number; box: [number, number, number, number] }[];
   chapter: string;
   subtopic: string;

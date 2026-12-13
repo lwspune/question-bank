@@ -152,6 +152,130 @@ def cmd_build(paper):
     print(f"{paper}: {len(numbered)} questions -> {qdir}; subjects {subjects}")
 
 
+QHEAD = re.compile(r"Question Number\s*:\s*(\d+).*?Question Type\s*:\s*(\w+)")
+MARKS = re.compile(r"Correct Marks\s*:\s*([\d.]+)\s*Wrong Marks\s*:\s*([\d.]+)")
+OPTID = re.compile(r"^\s*\d{6,}\.\s*$")
+
+
+def tcs_items(d):
+    """Every question header, section title, marks line and option id of a TCS master sheet, in order."""
+    items = []
+    for i, page in enumerate(d, start=1):
+        blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 0]
+        blocks.sort(key=lambda b: (round(b["bbox"][1]), b["bbox"][0]))
+        k = 0
+        while k < len(blocks):
+            b = blocks[k]
+            spans = [s for l in b["lines"] for s in l["spans"]]
+            text = " ".join(s["text"] for s in spans).strip()
+            y0, y1 = b["bbox"][1], b["bbox"][3]
+            if text.startswith("Question Number"):
+                # the header wraps over two or three blocks: join until "Option Orientation"
+                full, j = text, k
+                while "Orientation" not in full and j + 1 < len(blocks):
+                    j += 1
+                    full += " " + " ".join(s["text"] for l in blocks[j]["lines"] for s in l["spans"])
+                m = QHEAD.search(full)
+                items.append({"kind": "q", "page": i, "y": y0, "n": int(m.group(1)), "type": m.group(2)})
+                k = j + 1
+                continue
+            m = MARKS.search(text)
+            if m:
+                items.append({"kind": "marks", "page": i, "y": y0, "correct": float(m.group(1)), "wrong": float(m.group(2))})
+            elif text in ORDER or (len(spans) == 1 and spans[0]["size"] > 13 and text and not OPTID.match(text)):
+                items.append({"kind": "title", "page": i, "y": y0, "text": text})
+            elif OPTID.match(text):
+                c = spans[0]["color"]
+                r, g = (c >> 16) & 255, (c >> 8) & 255
+                items.append({"kind": "opt", "page": i, "y": y0, "y1": y1, "ok": g > r})
+            k += 1
+    return items
+
+
+def cmd_tcs(paper, dpi=110):
+    """TCS master sheets (2018-2023): one sheet per question + tickkey.json + the section summary."""
+    d = doc(paper)
+    out = work(paper)
+    qdir = out / "q"
+    qdir.mkdir(exist_ok=True)
+    items = tcs_items(d)
+    renders = {}
+
+    def page_img(i):
+        if i not in renders:
+            pix = d[i - 1].get_pixmap(dpi=dpi)
+            renders[i] = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        return renders[i]
+
+    def slice_(i, y0, y1):
+        img = page_img(i)
+        s = dpi / 72
+        top, bot = max(int(y0 * s) - 4, 0), min(int(y1 * s) + 2, img.height)
+        if bot - top <= 8:
+            return None
+        return {"img": img.crop((0, top, img.width, bot)), "page": i, "top": top / img.height, "bot": bot / img.height}
+
+    qs, section = [], None
+    for k, it in enumerate(items):
+        if it["kind"] == "title":
+            section = it["text"]
+        if it["kind"] != "q":
+            continue
+        end = next((x for x in items[k + 1:] if x["kind"] in ("q", "title")), None)
+        marks = next((x for x in items[k + 1:] if x["kind"] == "marks"), None)
+        opts = [x for x in items[k + 1:(items.index(end) if end else len(items))] if x["kind"] == "opt"]
+        endp, endy = (end["page"], end["y"]) if end else (len(d), d[-1].rect.height)
+        parts = []
+        for pg in range(it["page"], endp + 1):
+            y0 = it["y"] if pg == it["page"] else 0
+            y1 = endy if pg == endp else d[pg - 1].rect.height
+            sl = slice_(pg, y0, y1)
+            if sl:
+                parts.append(sl)
+        qs.append({"n": it["n"], "section": section, "type": it["type"], "marks": marks, "opts": opts,
+                   "pages": list(range(it["page"], endp + 1)), "parts": parts})
+    key = {}
+    for idx, q in enumerate(qs, start=1):
+        sheet = stack([p["img"] for p in q["parts"]])
+        sheet.save(qdir / f"{idx:02d}.png")
+        segs, y = [], 0
+        for p in q["parts"]:
+            h = p["img"].height
+            segs.append({"page": p["page"], "top": p["top"], "bot": p["bot"], "y0": y, "y1": y + h})
+            y += h + 14
+        (qdir / f"{idx:02d}.map.json").write_text(json.dumps({"width": sheet.width, "segments": segs}), encoding="utf-8")
+        ok = ["ABCDEFGH"[j] for j, o in enumerate(q["opts"]) if o["ok"]]
+        key[idx] = ok[0] if len(ok) == 1 and q["type"] == "MCQ" else ok
+        mk = q["marks"]
+        (qdir / f"{idx:02d}.txt").write_text(
+            f"[{q['section']} {q['n']}] {q['type']} +{mk['correct']}/-{mk['wrong']} pages {q['pages']} options {len(q['opts'])} key {key[idx]}\n",
+            encoding="utf-8")
+    (out / "tickkey.json").write_text(json.dumps(key, indent=0), encoding="utf-8")
+    summary = []
+    for q in qs:
+        sig = (q["section"], q["type"], q["marks"]["correct"], q["marks"]["wrong"])
+        if summary and summary[-1][0] == sig:
+            summary[-1][1] += 1
+        else:
+            summary.append([sig, 1])
+    for sig, c in summary:
+        print(f"  {sig[0]}: {c} x {sig[1]} +{sig[2]}/-{sig[3]}")
+    odd = [i for i, q in enumerate(qs, 1) if len(q["opts"]) != 4 or not key[i]]
+    print(f"{paper}: {len(qs)} questions -> {qdir}; odd (not 4 options or no tick): {odd or 'none'}")
+
+
+def sheet_box(paper, nn, box):
+    """A crop drawn on a TCS sheet (q/NN.png pixels, l t r b) as figures.py's {page, box} in page fractions."""
+    m = json.loads((work(paper) / "q" / f"{nn:02d}.map.json").read_text(encoding="utf-8"))
+    l, t, r, b = box
+    for sg in m["segments"]:
+        if sg["y0"] <= t < sg["y1"]:
+            h = sg["y1"] - sg["y0"]
+            f = lambda y: round(sg["top"] + (min(max(y, sg["y0"]), sg["y1"]) - sg["y0"]) / h * (sg["bot"] - sg["top"]), 4)
+            return {"page": sg["page"], "box": [round(l / m["width"], 4), f(t), round(r / m["width"], 4), f(b)]}
+    raise SystemExit(f"Q{nn}: y {t} is outside the sheet")
+
+
 def cmd_page(paper, page_no, dpi=110):
     d = doc(paper)
     dest = work(paper) / f"p{page_no:03d}.png"
@@ -189,6 +313,10 @@ def main():
         cmd_map(a[1])
     elif a[:1] == ["build"]:
         cmd_build(a[1])
+    elif a[:1] == ["tcs"]:
+        cmd_tcs(a[1])
+    elif a[:1] == ["sheetbox"]:
+        print(json.dumps(sheet_box(a[1], int(a[2]), [float(v) for v in a[3:7]])))
     elif a[:1] == ["page"]:
         cmd_page(a[1], int(a[2]), int(a[3]) if len(a) > 3 else 110)
     elif a[:1] == ["zoom"]:
