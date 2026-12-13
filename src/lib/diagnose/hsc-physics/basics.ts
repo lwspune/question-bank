@@ -15,6 +15,9 @@ const sound = learnChapter("sound");
 const optics = learnChapter("optics");
 const e11 = learnChapter("electrostatics");
 const magnetism = learnChapter("magnetism");
+const current11 = learnChapter("electric-current");
+const semis = learnChapter("semiconductors");
+const emWaves = learnChapter("em-waves-communication");
 
 export const VECTORS = mm("C01", "Scalars, vectors and multiplying by a scalar");
 export const ADDING_VECTORS = mm("C02", "Adding and subtracting vectors");
@@ -66,3 +69,15 @@ export const DIPOLE_11 = e11("C06", "The electric dipole");
 
 export const BAR_MAGNET = magnetism("C01", "The bar magnet");
 export const EARTH_MAGNETISM = magnetism("C04", "The Earth's magnetism");
+
+export const CURRENT_DRIFT = current11("C01", "Electric current and drift speed");
+export const OHMS_LAW = current11("C02", "Ohm's law");
+export const RESISTIVITY = current11("C03", "Resistivity and temperature");
+export const COMBINING_RESISTORS = current11("C04", "Combining resistors");
+export const ELECTRICAL_POWER = current11("C05", "Electrical energy and power");
+export const EMF_CELLS = current11("C06", "EMF and combinations of cells");
+
+export const EXTRINSIC = semis("C03", "Extrinsic semiconductors");
+export const PN_DIODE = semis("C04", "The p-n junction diode");
+
+export const EM_SPECTRUM = emWaves("C02", "The electromagnetic spectrum");

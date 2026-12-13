@@ -4,8 +4,12 @@
  * Maharashtra Class 11 course first (own course first), then any other course that carries them.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { CURRENT_ELECTRICITY } from "./current-electricity";
+import { ELECTROMAGNETIC_INDUCTION } from "./electromagnetic-induction";
 import { ELECTROSTATICS } from "./electrostatics";
 import { KINETIC_THEORY } from "./kinetic-theory";
+import { MAGNETIC_FIELDS } from "./magnetic-fields";
+import { MAGNETIC_MATERIALS } from "./magnetic-materials";
 import { MECHANICAL_PROPERTIES_OF_FLUIDS } from "./mechanical-properties-of-fluids";
 import { OSCILLATIONS } from "./oscillations";
 import { ROTATIONAL_DYNAMICS } from "./rotational-dynamics";
@@ -22,6 +26,10 @@ export const HSC_PHYSICS_MAPS: readonly ChapterMap[] = [
   SUPERPOSITION_OF_WAVES,
   WAVE_OPTICS,
   ELECTROSTATICS,
+  CURRENT_ELECTRICITY,
+  MAGNETIC_FIELDS,
+  MAGNETIC_MATERIALS,
+  ELECTROMAGNETIC_INDUCTION,
 ];
 
 export const HSC_PHYSICS = configFromMaps(

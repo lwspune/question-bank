@@ -2,7 +2,7 @@
  * HSC Physics Electrostatics: each /notes concept -> the Learn skills a question tagged with it
  * needs, and the links down to the Class 11 basics. Shape: src/lib/diagnose/pilot.ts ChapterMap.
  */
-import { learnChapter, type ChapterMap, type CrossLink } from "../pilot";
+import { learnChapter, type ChapterMap, type CrossLink, type SkillRef } from "../pilot";
 import { CHARGE, COULOMB, DIFFERENTIATION, DIPOLE_11, FIELD, FLUX_GAUSS, TORQUE_11, WORK_ENERGY } from "./basics";
 
 const es = learnChapter("electrostatics-12");
@@ -20,6 +20,8 @@ const CAPACITANCE = es("C11", "Capacitance and the parallel plate capacitor");
 const SERIES_PARALLEL = es("C12", "Capacitors in series and parallel");
 const DIELECTRIC = es("C13", "A capacitor with a dielectric");
 const STORED_ENERGY = es("C14", "Energy stored in a capacitor");
+// Taught in Class 11 here (Electromagnetic Waves and Communication System).
+const DISPLACEMENT_CURRENT: SkillRef = { chapter: "em-waves-communication", code: "C06", title: "Displacement current" };
 
 const SKILLS: ChapterMap["skills"] = {
   "hscpes-gauss-law": [GAUSS, FLUX_GAUSS],
@@ -41,7 +43,7 @@ const SKILLS: ChapterMap["skills"] = {
   "hscpes-parallel-plate": [CAPACITANCE],
   "hscpes-dielectric-slab": [DIELECTRIC],
   "hscpes-battery": [DIELECTRIC, STORED_ENERGY],
-  "hscpes-displacement": [CAPACITANCE], // no Learn skill for displacement current; nearest
+  "hscpes-displacement": [DISPLACEMENT_CURRENT, CAPACITANCE],
   "hscpes-stored-energy": [STORED_ENERGY],
   "hscpes-charge-sharing": [STORED_ENERGY],
   "hscpes-energy-density": [STORED_ENERGY],
