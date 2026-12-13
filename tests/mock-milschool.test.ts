@@ -4,6 +4,7 @@ import {
   getBlueprint,
   RMS_CET_6_PAPER,
   RMS_CET_9_PAPER,
+  rmsCet6Paper,
   totalMarks,
   totalQuestions,
 } from "../src/lib/mocks/blueprints";
@@ -58,6 +59,21 @@ describe("military-school blueprints", () => {
     ]);
   });
 
+  it("RMS CET Class 6 in a paper's own order: same four sections and marks, reordered", () => {
+    const bp = rmsCet6Paper(["English", "Intelligence", "Mathematics", "General Knowledge"]);
+    expect(bp.sections.map((s) => [s.subjects[0], s.count])).toEqual([
+      ["English", 50],
+      ["Intelligence", 50],
+      ["Mathematics", 50],
+      ["General Knowledge", 50],
+    ]);
+    expect(bp.examSlug).toBe("rms-cet-6");
+    expect(totalMarks(bp)).toBe(200);
+    expect(bp.durationSecs).toBe(150 * 60);
+    expect(() => rmsCet6Paper(["English", "Intelligence", "Mathematics"])).toThrow();
+    expect(() => rmsCet6Paper(["English", "English", "Mathematics", "General Knowledge"])).toThrow();
+  });
+
   it("getBlueprint resolves every military-school paper", () => {
     for (const slug of ["aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9"]) {
       expect(getBlueprint(slug, "paper")?.examSlug).toBe(slug);
@@ -74,7 +90,7 @@ describe("military-school sittings", () => {
     expect(sittings.map((s) => s.key).sort()).toEqual(mcqPapers.map((p) => p.id).sort());
   });
 
-  it("builds the twelve whole papers and holds every paper with a question missing", () => {
+  it("builds the fourteen whole papers and holds every paper with a question missing", () => {
     const built = sittings.filter((s) => !s.hold).map((s) => s.slug).sort();
     expect(built).toEqual([
       "aissee-6-2020",
@@ -89,7 +105,9 @@ describe("military-school sittings", () => {
       "aissee-9-2026",
       // RMS CET 2025: Q138 is DROPPED by NIELIT's key (graced), not held.
       "rms-cet-6-2025",
+      "rms-cet-6-2026",
       "rms-cet-9-2023",
+      "rms-cet-9-2026",
     ]);
     for (const s of sittings.filter((x) => x.hold)) {
       expect(PAPERS[s.key].held?.numbers.length).toBeGreaterThan(0);
@@ -103,6 +121,15 @@ describe("military-school sittings", () => {
     expect(s22.blueprint.examSlug).toBe("aissee-6");
     expect(sittings.find((s) => s.key === "aissee-9-2025")!.blueprint.sections[1].subjects[0]).toBe("Intelligence");
     expect(sittings.find((s) => s.key === "rms-cet-9-2023")!.blueprint).toBe(RMS_CET_9_PAPER);
+    // RMS CET 2026 Class 6 printed Intelligence and Mathematics before General Knowledge.
+    expect(sittings.find((s) => s.key === "rms-cet-6-2025")!.blueprint).toBe(RMS_CET_6_PAPER);
+    expect(sittings.find((s) => s.key === "rms-cet-6-2026")!.blueprint.sections.map((x) => x.subjects[0])).toEqual([
+      "English",
+      "Intelligence",
+      "Mathematics",
+      "General Knowledge",
+    ]);
+    expect(sittings.find((s) => s.key === "rms-cet-9-2026")!.blueprint).toBe(RMS_CET_9_PAPER);
   });
 
   it("every AISSEE paper has a section order, and titles name the exam, year and class", () => {

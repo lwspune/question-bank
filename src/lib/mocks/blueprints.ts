@@ -1726,6 +1726,19 @@ export const RMS_CET_6_PAPER = rmsPaper(6, [
   ["Mathematics", 50],
 ]);
 
+/**
+ * RMS CET Class 6 in the order one paper printed its sections: the same four
+ * 50-question sections, only reordered (2026 put Intelligence and Mathematics
+ * before General Knowledge). An order that misses or repeats a subject throws.
+ */
+export function rmsCet6Paper(order: readonly string[]): MockPaperBlueprint {
+  const wanted = RMS_CET_6_PAPER.sections.map((s) => s.subjects[0]);
+  if ([...order].sort().join("|") !== [...wanted].sort().join("|")) {
+    throw new Error(`RMS CET Class 6 order must name each of ${wanted.join(", ")} once, got ${order.join(", ")}`);
+  }
+  return rmsPaper(6, order.map((subject) => [subject, 50]));
+}
+
 export const RMS_CET_9_PAPER = rmsPaper(9, [
   ["English", 50],
   ["Hindi", 20],
