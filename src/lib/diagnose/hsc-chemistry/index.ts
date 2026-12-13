@@ -4,16 +4,24 @@
  * Maharashtra Class 11 course first (own course first), then any other course that carries them.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { CHEMICAL_KINETICS } from "./chemical-kinetics";
 import { CHEMICAL_THERMODYNAMICS } from "./chemical-thermodynamics";
+import { ELECTROCHEMISTRY } from "./electrochemistry";
 import { IONIC_EQUILIBRIA } from "./ionic-equilibria";
+import { P_BLOCK_16_17_18 } from "./p-block-16-17-18";
 import { SOLID_STATE } from "./solid-state";
 import { SOLUTIONS } from "./solutions";
+import { TRANSITION_ELEMENTS } from "./transition-elements";
 
 export const HSC_CHEMISTRY_MAPS: readonly ChapterMap[] = [
   SOLID_STATE,
   SOLUTIONS,
   IONIC_EQUILIBRIA,
   CHEMICAL_THERMODYNAMICS,
+  ELECTROCHEMISTRY,
+  CHEMICAL_KINETICS,
+  P_BLOCK_16_17_18,
+  TRANSITION_ELEMENTS,
 ];
 
 export const HSC_CHEMISTRY = configFromMaps(

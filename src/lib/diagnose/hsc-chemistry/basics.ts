@@ -15,6 +15,7 @@ const p13 = learnChapter("p-block-13-14-15");
 const som = learnChapter("states-of-matter");
 const ads = learnChapter("adsorption-colloids");
 const ce = learnChapter("chemical-equilibrium");
+const nuc = learnChapter("nuclear-chemistry");
 const ocb = learnChapter("organic-chemistry-basics");
 const hc = learnChapter("hydrocarbons");
 const ed = learnChapter("everyday-chemistry");
@@ -36,6 +37,7 @@ export const HYBRIDISATION = cb("C07", "Hybridisation");
 
 export const OXIDATION_REDUCTION = redox("C01", "Oxidation and reduction");
 export const OXIDATION_NUMBERS = redox("C02", "Assigning oxidation numbers");
+export const BALANCING_ON = redox("C05", "Balancing by oxidation number");
 export const BALANCING_HALF = redox("C06", "Balancing by half reactions");
 export const ELECTRODE_POTENTIALS_11 = redox("C07", "Electrode potentials and redox");
 
@@ -48,6 +50,7 @@ export const GROUPS_13_15 = p13("C01", "Trends in groups 13, 14 and 15");
 
 export const INTERMOLECULAR = som("C02", "Intermolecular forces");
 export const IDEAL_GAS = som("C04", "The ideal gas equation");
+export const KINETIC_THEORY = som("C06", "Kinetic theory and real gases");
 export const PARTIAL_PRESSURES = som("C05", "Dalton's law of partial pressures");
 export const VAPOUR_PRESSURE = som("C07", "Vapour pressure, surface tension and viscosity");
 
@@ -57,6 +60,8 @@ export const COLLOIDS = ads("C05", "Colloids and their types");
 export const MASS_ACTION = ce("C02", "Law of mass action and Kc");
 export const USING_K = ce("C05", "Using the equilibrium constant");
 export const LE_CHATELIER = ce("C06", "Le Chatelier's principle");
+
+export const DECAY_LAW = nuc("C05", "Decay law and half life");
 
 export const FUNCTIONAL_GROUPS = ocb("C02", "Functional groups and homologous series");
 export const IUPAC = ocb("C03", "IUPAC names");
