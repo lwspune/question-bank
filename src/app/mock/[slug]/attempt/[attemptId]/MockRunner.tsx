@@ -638,7 +638,7 @@ export default function MockRunner({
 
         {/* Desktop: the grid as a sidebar. */}
         <aside className="hidden w-72 shrink-0 lg:block" aria-label="Question grid">
-          <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-lg border bg-card p-4">
+          <div className="glass-panel sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-xl p-4">
             <PaletteGrid
               groups={groups}
               questions={questions}
@@ -687,6 +687,7 @@ export default function MockRunner({
       <Sheet open={paletteOpen} onOpenChange={setPaletteOpen}>
         <SheetContent
           side="right"
+          glass
           className="w-[340px] max-w-[88vw] overflow-y-auto p-4"
           closeClassName="right-2 top-2 inline-flex h-11 w-11 items-center justify-center"
         >

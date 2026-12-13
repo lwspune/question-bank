@@ -98,6 +98,7 @@ export default function MobileFilters({
       </SheetTrigger>
       <SheetContent
         side="left"
+        glass
         className="flex w-full flex-col gap-0 p-0 sm:max-w-sm"
       >
         <SheetHeader className="border-b px-6 pb-4 pt-6">
@@ -116,7 +117,7 @@ export default function MobileFilters({
             onChange={handleChange}
           />
         </div>
-        <div className="flex items-center gap-2 border-t bg-background p-3">
+        <div className="flex items-center gap-2 border-t p-3">
           <Button
             variant="outline"
             onClick={onReset}
