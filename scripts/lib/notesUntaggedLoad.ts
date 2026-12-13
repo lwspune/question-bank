@@ -36,27 +36,43 @@ export async function loadUntaggedCounts(
   ]);
   const routes = notedChapterRoutes({ exams, subjects, chapters }, NOTES_CHAPTERS);
 
+  // Only questions in noted chapters are counted, so only those are read: by chapter id in
+  // chunks of 150 (an `.in()` list rides in the URL), 4 chunks at a time, beside the tag read.
+  // Reading every PYQ one page after another took ~166 s, past the daily check's limit.
   type Row = { id: string; chapter_id: string };
-  const rows = await readAllByKeyset<Row>(async (last, limit) => {
-    let q = db.from("questions").select("id, chapter_id").eq("question_kind", "pyq");
-    if (!opts.withPrivate) q = q.eq("visibility", "PUBLIC");
-    if (opts.examId) q = q.eq("exam_id", opts.examId);
-    if (last) q = q.gt("id", last.id);
-    const { data, error } = await q.order("id").limit(limit);
-    if (error) throw new Error(error.message);
-    return (data ?? []) as Row[];
-  }, 1000);
+  const readChunk = (ids: string[]) =>
+    readAllByKeyset<Row>(async (last, limit) => {
+      let q = db.from("questions").select("id, chapter_id").eq("question_kind", "pyq").in("chapter_id", ids);
+      if (!opts.withPrivate) q = q.eq("visibility", "PUBLIC");
+      if (opts.examId) q = q.eq("exam_id", opts.examId);
+      if (last) q = q.gt("id", last.id);
+      const { data, error } = await q.order("id").limit(limit);
+      if (error) throw new Error(error.message);
+      return (data ?? []) as Row[];
+    }, 1000);
+  const chapterIds = [...routes.keys()];
+  const chunks: string[][] = [];
+  for (let i = 0; i < chapterIds.length; i += 150) chunks.push(chapterIds.slice(i, i + 150));
+  const readRows = async (): Promise<Row[]> => {
+    const out: Row[] = [];
+    for (let i = 0; i < chunks.length; i += 4) {
+      for (const part of await Promise.all(chunks.slice(i, i + 4).map(readChunk))) out.push(...part);
+    }
+    return out;
+  };
 
   // Keyset on question_id: a question's later tags past a page edge are skipped, which is
   // harmless because only the SET of tagged question ids is used.
   type Tag = { question_id: string };
-  const tags = await readAllByKeyset<Tag>(async (last, limit) => {
-    let q = db.from("question_concept_tags").select("question_id");
-    if (last) q = q.gt("question_id", last.question_id);
-    const { data, error } = await q.order("question_id").limit(limit);
-    if (error) throw new Error(error.message);
-    return (data ?? []) as Tag[];
-  }, 1000);
+  const readTags = () =>
+    readAllByKeyset<Tag>(async (last, limit) => {
+      let q = db.from("question_concept_tags").select("question_id");
+      if (last) q = q.gt("question_id", last.question_id);
+      const { data, error } = await q.order("question_id").limit(limit);
+      if (error) throw new Error(error.message);
+      return (data ?? []) as Tag[];
+    }, 1000);
 
+  const [rows, tags] = await Promise.all([readRows(), readTags()]);
   return countUntagged(rows, routes, new Set(tags.map((t) => t.question_id)));
 }
