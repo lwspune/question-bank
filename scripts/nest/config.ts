@@ -23,6 +23,8 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 export const EXAM_NAME = "NEST";
 /** Whose key it is: named in an override's or a dropped question's notice. */
 export const AUTHORITY = "NEST";
+/** Stamped on a question NEST printed no key for (lib.ts derivedQuestions). */
+export const DERIVED_MODEL = "claude-opus-5-5 · solved and checked by hand (NEST's 2024 paper prints no key for this subject)";
 
 /** Papers, page renders (work/) and figure crops (figures/) live outside the repo. */
 export const ROOT = "C:/Vilas/PYQVault/PYQs/NEST";

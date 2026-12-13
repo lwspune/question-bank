@@ -14,6 +14,9 @@
  *
  * Re-runnable: an unchanged row is skipped by the upsert, then solution, difficulty, pictures and
  * Hindi are re-synced. Refuses once any row of the paper is PUBLIC (--resync is the way then).
+ * A question NEST printed no key for (2024 Chemistry and Mathematics) carries our solve as its
+ * answer and is stamped derived_model (DERIVED_MODEL), so it never reads as NEST's key.
+ *
  * Rollback: delete from questions where source_file = '<nestPaper(paper).sourceFile>'
  * (translations and options cascade).
  *
@@ -32,8 +35,8 @@ import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark"
 import { parseCommitRows, type CommitRow } from "../ssc-cgl/rows";
 import { toCommitRow, type PlannedRow } from "../uceed/lib";
 import { solutionKeyIssue } from "../jee-adv/lib";
-import { CREATED_BY, DATA, EXAM_NAME, ORG_ID, figurePath } from "./config";
-import { buildKey, hindiOf, nestPaper, planNestPaper, storedQuestion, type NestQuestion, type NestTranscription } from "./lib";
+import { CREATED_BY, DATA, DERIVED_MODEL, EXAM_NAME, ORG_ID, figurePath } from "./config";
+import { buildKey, derivedQuestions, hindiOf, nestPaper, planNestPaper, storedQuestion, type NestQuestion, type NestTranscription } from "./lib";
 
 const LETTERS = ["A", "B", "C", "D"];
 type Pictures = { stem: string | null; options: string[] | null };
@@ -94,6 +97,8 @@ async function main() {
   );
   const noticed = plan.rows.filter((r) => r.notice);
   console.log(`  note + grace in mocks: ${noticed.map((r) => `Q${r.n}`).join(", ") || "none"}`);
+  const derived = derivedQuestions(transcription.questions);
+  console.log(`  no printed key, our solve (derived_model): ${derived.length ? `${derived.length} (Q${derived[0]}-Q${derived[derived.length - 1]})` : "none"}`);
   for (const q of transcription.questions) {
     if (hasMethodNote(q.solution)) issues.push(`Q${q.n}: solution holds a method note (0280)`);
     const hi = hindiOf(q);
@@ -150,6 +155,20 @@ async function main() {
   const ids = await syncRows(client, examId, meta.sourceFile, plan.rows, payload, pictures);
   await syncHindi(client, paper, transcription.questions, ids);
   recordGrace(meta.label, noticed, ids);
+  await stampDerived(client, derived, ids);
+}
+
+/** Rows answered by our solve alone: derived_model says so wherever the answer is shown. */
+async function stampDerived(client: SupabaseClient, derived: number[], ids: Map<number, string>) {
+  const rowIds = derived.map((n) => ids.get(n)).filter((id): id is string => Boolean(id));
+  if (rowIds.length !== derived.length) throw new Error(`derived stamp: ${derived.length - rowIds.length} question(s) have no row`);
+  if (!rowIds.length) return;
+  const { error, count } = await client
+    .from("questions")
+    .update({ derived_model: DERIVED_MODEL, derived_at: new Date().toISOString() }, { count: "exact" })
+    .in("id", rowIds);
+  if (error) throw new Error(`derived stamp failed: ${error.message}`);
+  console.log(`stamped ${count} row(s) derived_model`);
 }
 
 /** Each row's Hindi print, in stored order, written (or rewritten) through the translation RPC. */

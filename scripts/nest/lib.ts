@@ -31,8 +31,12 @@ export type NestQuestion = {
   context?: string;
   /** A-D in PRINTED order. */
   options: { label: string; text: string }[];
-  /** NEST's key in printed letters, a set for an MSQ; "DROPPED" where NEST gave everyone the marks. */
-  key: string | string[];
+  /**
+   * NEST's key in printed letters, a set for an MSQ; "DROPPED" where NEST gave everyone the marks;
+   * null where the paper prints no key (2024 Chemistry and Mathematics): our solve is the answer,
+   * and commit stamps the row derived_model.
+   */
+  key: string | string[] | null;
   /** Our own answer, printed letters, worked out before the key was compared. */
   solved: string | string[];
   /** Our key where NEST's is plainly wrong (printed letters); needs a defect naming NEST's. */
@@ -119,7 +123,7 @@ export function storedQuestion(id: string, q: NestQuestion): NestQuestion & { pr
   return {
     ...q,
     options: order.map((p, slot) => ({ label: LETTERS[slot], text: q.options[p]?.text ?? "" })),
-    key: q.key === "DROPPED" ? q.key : remap(order, q.key),
+    key: q.key === "DROPPED" || q.key === null ? q.key : remap(order, q.key),
     solved: remap(order, q.solved),
     ...(q.keyOverride !== undefined ? { keyOverride: remap(order, q.keyOverride) } : {}),
     ...(q.hi ? { hi: { ...q.hi, options: order.map((p) => q.hi!.options[p] ?? null) } } : {}),
@@ -134,12 +138,17 @@ export function buildKey(id: string, questions: NestQuestion[]): UceedKey {
   const answers: KeyEntry[] = questions.map((raw) => {
     const q = storedQuestion(id, raw);
     if (q.key === "DROPPED") return q.type === "MSQ" ? { n: q.n, type: "MSQ", cancelled: DROPPED } : { n: q.n, type: "MCQ", cancelled: DROPPED };
-    const k = q.keyOverride ?? q.key;
+    const k = q.keyOverride ?? q.key ?? q.solved;
     const printed = q.keyOverride !== undefined ? { printed: `${AUTHORITY} keyed ${[q.key].flat().join(", ")}` } : {};
     if (q.type === "MSQ") return { n: q.n, type: "MSQ", sets: [[k].flat().sort()], ...printed };
     return { n: q.n, type: "MCQ", value: k as string, ...printed };
   });
   return { year: nestPaper(id).year, answers };
+}
+
+/** Questions whose answer is our solve alone: commit stamps them derived_model. */
+export function derivedQuestions(questions: NestQuestion[]): number[] {
+  return questions.filter((q) => q.key === null).map((q) => q.n);
 }
 
 const setText = (v: string | string[]) => [v].flat().slice().sort().join(", ");
@@ -171,7 +180,8 @@ export function planNestPaper(id: string, transcription: NestTranscription): Pla
       else if (!ch.subtopics.includes(q.subtopic)) extra.push(`${at}: subtopic "${q.subtopic}" is not one of ${q.chapter}'s`);
     }
     if (q.printed !== sec.printed) extra.push(`${at}: printed number ${q.printed}, the section's is ${sec.printed}`);
-    if (q.key !== "DROPPED" && q.keyOverride === undefined && !q.defect && setText(q.solved) !== setText(q.key)) {
+    if (q.key === null && q.keyOverride !== undefined) extra.push(`${at}: keyOverride, but NEST printed no key`);
+    if (q.key !== "DROPPED" && q.key !== null && q.keyOverride === undefined && !q.defect && setText(q.solved) !== setText(q.key)) {
       extra.push(`${at}: our solve ${setText(q.solved)}, NEST's key ${setText(q.key)}; solve again, then a defect or keyOverride`);
     }
     if (q.keyOverride !== undefined && !q.defect) extra.push(`${at}: keyOverride without a defect notice`);

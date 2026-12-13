@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildKey,
+  derivedQuestions,
   hindiOf,
   nestPaper,
   planNestPaper,
@@ -119,6 +120,18 @@ describe("buildKey", () => {
     expect(k.answers[1]).toMatchObject({ n: 2, type: "MCQ" });
     expect("cancelled" in k.answers[1]).toBe(true);
   });
+
+  it("takes our own solve where NEST printed no key", () => {
+    const k = buildKey("2024-s1", [q({ key: null, solved: "C" })]);
+    expect(k.answers[0]).toEqual({ n: 1, type: "MCQ", value: "C" });
+  });
+});
+
+describe("derivedQuestions", () => {
+  it("names the questions answered by our solve alone", () => {
+    const qs = [q(), q({ n: 2, printed: 2, key: null, solved: "A" }), q({ n: 3, printed: 3, key: "DROPPED" })];
+    expect(derivedQuestions(qs)).toEqual([2]);
+  });
 });
 
 describe("planNestPaper", () => {
@@ -135,6 +148,14 @@ describe("planNestPaper", () => {
     expect(planNestPaper("2024-s1", paper).issues.join()).toMatch(/Q1: our solve C, NEST's key B/);
     const settled = { paper: "2024-s1", questions: [q({ solved: "C", defect: "C is also defensible as printed." })] };
     expect(planNestPaper("2024-s1", settled).issues.join()).not.toMatch(/our solve/);
+  });
+
+  it("plans a no-key question on our solve, but refuses an override with no key to override", () => {
+    const none = planNestPaper("2024-s1", { paper: "2024-s1", questions: [q({ key: null, solved: "C" })] });
+    expect(none.issues.join()).not.toMatch(/our solve|key/);
+    expect(none.rows[0].solution).toMatch(/\*\*Answer: \(C\)\*\*$/);
+    const odd = planNestPaper("2024-s1", { paper: "2024-s1", questions: [q({ key: null, solved: "C", keyOverride: "D", defect: "x" })] });
+    expect(odd.issues.join()).toMatch(/Q1: keyOverride, but NEST printed no key/);
   });
 
   it("refuses a solution that writes its own answer line, or names a letter on a shuffled paper", () => {
