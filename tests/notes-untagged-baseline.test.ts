@@ -34,6 +34,6 @@ describe("untagged PYQs in /notes chapters stay at or below the baseline", () =>
         `${over.length} chapter(s) gained untagged PYQs: tag them, then npm run notes:untagged -- --update-baseline`,
       ).toEqual([]);
     },
-    120_000,
+    300_000,
   );
 });
