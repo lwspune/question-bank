@@ -13,11 +13,11 @@ const STATIONARY = sw("C05", "Stationary waves");
 const STRING_MODES = sw("C06", "Modes of a string fixed at both ends");
 const STRING_FREQUENCY = sw("C08", "Frequency of a stretched string");
 const SONOMETER = sw("C09", "Laws of vibrating strings and the sonometer");
-const CLOSED_PIPE = sw("C10", "Air column in a pipe closed at one end");
-const OPEN_PIPE = sw("C11", "Air column in a pipe open at both ends");
-const END_CORRECTION = sw("C12", "End correction");
+export const CLOSED_PIPE = sw("C10", "Air column in a pipe closed at one end");
+export const OPEN_PIPE = sw("C11", "Air column in a pipe open at both ends");
+export const END_CORRECTION = sw("C12", "End correction");
 const BEATS = sw("C13", "Beats");
-const BEATS_STRINGS = sw("C14", "Beats from strings and pipes");
+export const BEATS_STRINGS = sw("C14", "Beats from strings and pipes");
 
 export const SUPERPOSITION_OF_WAVES: ChapterMap = {
   bankChapter: "Superposition of Waves",

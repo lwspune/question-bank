@@ -11,13 +11,13 @@ const LENZ = emi("C02", "Lenz's law");
 const STATIONARY_COIL = emi("C03", "Emf in a stationary coil");
 const MOTIONAL = emi("C04", "Motional emf");
 const ROTATING = emi("C05", "A rotating rod and the Faraday disc");
-const GENERATORS = emi("C06", "Generators and back emf");
+export const GENERATORS = emi("C06", "Generators and back emf");
 const SELF = emi("C08", "Self-inductance");
 const INDUCTOR_COMBOS = emi("C09", "Inductors in series and parallel");
 const INDUCTOR_ENERGY = emi("C10", "Energy stored in an inductor");
 const MUTUAL = emi("C11", "Mutual inductance");
 const COUPLING = emi("C12", "The coefficient of coupling");
-const TRANSFORMER = emi("C13", "The transformer");
+export const TRANSFORMER = emi("C13", "The transformer");
 
 export const ELECTROMAGNETIC_INDUCTION: ChapterMap = {
   bankChapter: "Electromagnetic Induction",
