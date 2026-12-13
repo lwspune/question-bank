@@ -257,9 +257,14 @@ def cmd_resp(paper, subjects, dpi=110):
             segs.append((qs[-1], page_top, (under[0] - 6) if under else page_bot))
             if qs[-1]["type"] is None:  # its status box spilled onto this page
                 qs[-1]["type"] = qtype(page.get_text(clip=fitz.Rect(0, 0, page.rect.width, first)))
+        comps = [s["bbox"][1] for s in spans if s["text"].strip() == "Comprehension:"]
         for k, h in enumerate(heads):
             y0 = h["bbox"][1]
             nxt = heads[k + 1]["bbox"][1] if k + 1 < len(heads) else None
+            # 2020 prints a comprehension question's passage above its Q.N, after the box before it
+            floor = max([page_top] + [y for y in boxes if y < y0] + [g["bbox"][1] for g in heads[:k]])
+            passage = [c for c in comps if floor < c < y0]
+            y0 = min(passage) if passage else y0
             below = [y for y in boxes if y > y0 and (nxt is None or y < nxt)]
             y1 = (below[0] - 6) if below else ((nxt - 4) if nxt is not None else page_bot)
             rec = {"n": int(RESP_Q.match(h["text"].strip()).group(1)), "type": None, "opts": [], "parts": [], "pages": []}

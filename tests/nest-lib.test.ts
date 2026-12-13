@@ -173,6 +173,12 @@ describe("planNestPaper", () => {
     expect(issues({ subject: "Physics" })).toMatch(/section is Biology/);
     expect(issues({ hi: { text: "क – ख", options: ["a", "b", "c", "d"] } })).toMatch(/Hindi holds a dash/);
   });
+
+  it("checks a comprehension passage (context) for a dash, like the stem", () => {
+    const issues = (over: Partial<NestQuestion>) => planNestPaper("2024-s1", { paper: "2024-s1", questions: [q(over)] }).issues.join(" | ");
+    expect(issues({ context: "Read the passage – then answer." })).toMatch(/Q1: the passage holds a dash/);
+    expect(issues({ context: "Read the passage, then answer." })).not.toMatch(/passage/);
+  });
 });
 
 describe("hindiOf", () => {

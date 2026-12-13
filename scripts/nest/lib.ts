@@ -186,6 +186,8 @@ export function planNestPaper(id: string, transcription: NestTranscription): Pla
     }
     if (q.keyOverride !== undefined && !q.defect) extra.push(`${at}: keyOverride without a defect notice`);
     if (/\*\*Answer:/.test(q.solution ?? "")) extra.push(`${at}: the solution writes its own answer line (lib adds it)`);
+    // the stem, options and solution are checked downstream; the passage travels beside them
+    if (q.context && DASH.test(q.context)) extra.push(`${at}: the passage holds a dash`);
     if (shuffled && /\((?:[A-D])\)|\boption\s+[A-D]\b/i.test(outsideMath(q.solution ?? ""))) {
       extra.push(`${at}: the solution names an option letter, but this paper is stored shuffled`);
     }

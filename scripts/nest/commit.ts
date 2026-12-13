@@ -86,7 +86,8 @@ async function main() {
   const { parsed, errs } = issues.length ? { parsed: [], errs: [] } : parseCommitRows(rows);
   issues.push(...errs);
   const payload: ParsedRowPayload[] = parsed
-    .map((p) => ({ ...p, questionNumber: String(p.sourceRow) }))
+    // a comprehension passage rides as the row's context (the shared rows builder has no field for it)
+    .map((p) => ({ ...p, questionNumber: String(p.sourceRow), ...(byN.get(p.sourceRow)?.context ? { context: byN.get(p.sourceRow)!.context } : {}) }))
     .sort((a, b) => a.sourceRow - b.sourceRow);
 
   console.log(`${meta.sourceFile}: ${transcription.questions.length} transcribed -> ${payload.length} to commit`);
@@ -97,6 +98,7 @@ async function main() {
   );
   const noticed = plan.rows.filter((r) => r.notice);
   console.log(`  note + grace in mocks: ${noticed.map((r) => `Q${r.n}`).join(", ") || "none"}`);
+  console.log(`  with a passage: ${transcription.questions.filter((q) => q.context).map((q) => `Q${q.n}`).join(", ") || "none"}`);
   const derived = derivedQuestions(transcription.questions);
   console.log(`  no printed key, our solve (derived_model): ${derived.length ? `${derived.length} (Q${derived[0]}-Q${derived[derived.length - 1]})` : "none"}`);
   for (const q of transcription.questions) {
@@ -104,6 +106,7 @@ async function main() {
     const hi = hindiOf(q);
     const fields: [string, string][] = [
       ["text", q.text],
+      ["context", q.context ?? ""],
       ["solution", q.solution ?? ""],
       ...q.options.map((o): [string, string] => [`option ${o.label}`, o.text]),
       ...(hi ? [["Hindi", hi.text] as [string, string], ...hi.options.map((o): [string, string] => [`Hindi ${o.label}`, o.text])] : []),
