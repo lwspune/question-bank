@@ -55,6 +55,7 @@ describe("every exam declares a goal", () => {
     ["mht-cet", "science"],
     ["neet", "science"],
     ["iiser-iat", "science"],
+    ["nest", "science"],
     ["uceed", "science"],
     ["ssc-cgl", "government"],
     ["upsc-cse", "government"],
