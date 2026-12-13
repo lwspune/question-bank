@@ -60,7 +60,21 @@ const FOUR_BY_20: readonly NestSection[] = (["Biology", "Chemistry", "Mathematic
   marking: PLUS3,
 }));
 
+/**
+ * 2019-2023 (the master sheets): per subject, single-correct MCQs then multiple-correct MSQs, the
+ * marks printed on every question ("Correct Marks : 2.5 Wrong Marks : 1"). An MSQ scores only when
+ * the chosen set is exactly the key, and never loses marks.
+ */
+const tickSections = (mcq: number, msq: number, mcqMark: Marking, msqMark: Marking): readonly NestSection[] =>
+  (["Biology", "Chemistry", "Mathematics", "Physics"] as const).flatMap((subject) => [
+    { subject, count: mcq, type: "MCQ" as const, marking: mcqMark },
+    { subject, count: msq, type: "MSQ" as const, marking: msqMark },
+  ]);
+const MCQ_25: Marking = { correct: 2.5, wrong: -1 };
+const MSQ_4: Marking = { correct: 4, wrong: 0 };
+
 export const PAPERS: Readonly<Record<string, NestPaperConfig>> = {
+  "2023-s1": { file: "NEST-2023-Session-1.pdf", year: 2023, session: 1, keyMode: "tick", hindi: false, durationMins: 210, sections: tickSections(12, 5, MCQ_25, MSQ_4) },
   "2024-s1": { file: "NEST-2024-Session-1.pdf", year: 2024, session: 1, keyMode: "bold", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
   "2024-s2": { file: "NEST-2024-Session-2.pdf", year: 2024, session: 2, keyMode: "bold", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
   "2025": { file: "NEST-25.pdf", year: 2025, session: null, keyMode: "first", hindi: true, durationMins: 180, sections: FOUR_BY_20 },
