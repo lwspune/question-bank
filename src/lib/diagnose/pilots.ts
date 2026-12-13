@@ -7,6 +7,7 @@
 import { HSC_CHEMISTRY, HSC_CHEMISTRY_MAPS } from "./hsc-chemistry";
 import { HSC_MATHS, HSC_MATHS_MAPS } from "./hsc-maths";
 import { HSC_PHYSICS, HSC_PHYSICS_MAPS } from "./hsc-physics";
+import { MHT_CET_PHYSICS, MHT_CET_PHYSICS_MAPS } from "./mht-cet-physics";
 import { NDA_MATHS, NDA_MATHS_MAPS } from "./nda-maths";
 import type { ChapterMap, PilotConfig } from "./pilot";
 import { diagnoseVFact } from "./run";
@@ -22,6 +23,7 @@ export const SUBJECTS: readonly Subject[] = [
   { key: "hsc-physics", label: "Maharashtra HSC Class 12 Physics", notesRoute: "mh-hsc-12-physics", maps: HSC_PHYSICS_MAPS, pilot: HSC_PHYSICS },
   { key: "hsc-chemistry", label: "Maharashtra HSC Class 12 Chemistry", notesRoute: "mh-hsc-12-chemistry", maps: HSC_CHEMISTRY_MAPS, pilot: HSC_CHEMISTRY },
   { key: "hsc-maths", label: "Maharashtra HSC Class 12 Mathematics", notesRoute: "mh-hsc-12-maths", maps: HSC_MATHS_MAPS, pilot: HSC_MATHS },
+  { key: "mht-cet-physics", label: "MHT-CET Physics", notesRoute: "mht-cet-physics", maps: MHT_CET_PHYSICS_MAPS, pilot: MHT_CET_PHYSICS },
 ].filter((s) => s.maps.length > 0);
 
 export const PILOTS: readonly PilotConfig[] = SUBJECTS.map((s) => s.pilot);

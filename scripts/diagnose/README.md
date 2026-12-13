@@ -25,6 +25,11 @@ Maharashtra HSC Class 12 **Mathematics** followed (all 15 chapters, `src/lib/dia
 basics in `hsc-maths/basics.ts`): 157 students missed its tagged MCQs in 30 days. Many of its Learn
 chapters are also NDA Maths chapters, so NDA's cross links into them (the table is shared) apply
 here once a map names both chapters; a map only adds links NDA has not made.
+**MHT-CET Physics** came next (all 24 chapters, `src/lib/diagnose/mht-cet-physics/`, basics in
+`mht-cet-physics/basics.ts`). Its Learn course is the Maharashtra HSC and Class 11 lessons, so HSC
+Physics' cross links apply and its maps declare none of their own. **Owner's rule (2026-12-13): map a
+subject only where Learn has that course's own lessons; never borrow another board's.** CBSE 12
+Physics waits for that reason (its Learn course has lessons for 3 of its 14 chapters).
 
 ## The pieces
 
