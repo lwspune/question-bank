@@ -11,6 +11,10 @@ const lom = learnChapter("laws-of-motion");
 const grav = learnChapter("gravitation");
 const solids = learnChapter("mechanical-properties-solids");
 const thermal = learnChapter("thermal-properties");
+const sound = learnChapter("sound");
+const optics = learnChapter("optics");
+const e11 = learnChapter("electrostatics");
+const magnetism = learnChapter("magnetism");
 
 export const VECTORS = mm("C01", "Scalars, vectors and multiplying by a scalar");
 export const ADDING_VECTORS = mm("C02", "Adding and subtracting vectors");
@@ -42,3 +46,23 @@ export const IDEAL_GAS_EQUATION = thermal("C02", "Absolute temperature and the i
 export const SPECIFIC_HEAT = thermal("C05", "Specific heat capacity and calorimetry");
 export const HEAT_TRANSFER = thermal("C07", "Conduction, convection and radiation");
 export const COOLING_11 = thermal("C08", "Newton's law of cooling");
+
+export const WAVES = sound("C01", "Waves and their properties");
+export const WAVE_SPEED = sound("C02", "The speed of travelling waves");
+export const SOUND_IN_GAS = sound("C03", "Speed of sound in a gas");
+export const SOUND_SUPERPOSITION = sound("C06", "Qualities of sound and superposition");
+
+export const NATURE_OF_LIGHT = optics("C01", "The nature of light");
+export const REFLECTION = optics("C02", "Reflection and the mirror equation");
+export const REFRACTION = optics("C03", "Refraction");
+export const LENSES = optics("C05", "Spherical surfaces and lenses");
+export const INSTRUMENTS = optics("C08", "Optical instruments");
+
+export const CHARGE = e11("C01", "Electric charge and its properties");
+export const COULOMB = e11("C02", "Coulomb's law");
+export const FIELD = e11("C04", "Electric field and lines of force");
+export const FLUX_GAUSS = e11("C05", "Electric flux and Gauss' law");
+export const DIPOLE_11 = e11("C06", "The electric dipole");
+
+export const BAR_MAGNET = magnetism("C01", "The bar magnet");
+export const EARTH_MAGNETISM = magnetism("C04", "The Earth's magnetism");
