@@ -228,7 +228,8 @@ def cmd_resp(paper, subjects, dpi=110):
     for i, page in enumerate(d, start=1):
         spans = [s for b in page.get_text("dict")["blocks"] if b["type"] == 0 for l in b["lines"] for s in l["spans"]]
         head = next((s for s in spans if RESP_Q.match(s["text"].strip())), None)
-        box = next((s for s in spans if s["text"].startswith("Question Type")), None)
+        # the status box starts at "Question Type"; on a spill-over page only its "Status" line remains
+        box = next((s for s in spans if s["text"].startswith(("Question Type", "Status"))), None)
         foot = next((s for s in spans if re.fullmatch(r"Page \d+/\d+", s["text"].strip())), None)
         if head is None and not qs:
             continue  # the cover: participant details, never read
