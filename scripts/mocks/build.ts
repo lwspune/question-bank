@@ -46,6 +46,7 @@
  *   npx tsx scripts/mocks/build.ts --paper=ts-eapcet       # TS EAPCET, one per committed shift, both streams (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=keam            # KEAM, one per committed shift, both streams (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=wbjee           # WBJEE, one per committed booklet (opt-in)
+ *   npx tsx scripts/mocks/build.ts --paper=nest            # NEST, one per committed paper 2018-2026 (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=cuet-ug         # CUET UG, one per committed subject paper (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=rrb-ntpc        # RRB NTPC Graduate CBT 1, one per shift (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=rrb-ntpc-undergraduate   # RRB NTPC Undergraduate CBT 1, one per shift (opt-in)
@@ -106,6 +107,7 @@ import {
   uceedPaper,
   gatePaper,
   iatPaper,
+  nestPaper,
   UGC_NET_PAPER_1,
   CUET_SUBJECT_NAMES,
   cuetPaper,
@@ -167,6 +169,7 @@ import { cuetPrepare, cuetSittings } from "./cuetSittings";
 import { jeeAdvSittings } from "./jeeAdvSittings";
 import { kcetSittings } from "./kcetSittings";
 import { wbjeeSittings } from "./wbjeeSittings";
+import { nestSittings } from "./nestSittings";
 import { apEapcetSittings, tsEapcetSittings } from "./apEapcetSittings";
 import { keamSittings } from "./keamSittings";
 import { rrbNtpcSittings, rrbNtpcUgSittings } from "./rrbNtpcSittings";
@@ -983,6 +986,15 @@ async function buildWbjee(db: SupabaseClient, run: RunState) {
   }
 }
 
+/** NEST, one mock per committed paper (nestSittings.ts), each on its own printed sections; NEST's drops ride as grace, defects through flawed.json. */
+async function buildNest(db: SupabaseClient, run: RunState) {
+  for (const s of nestSittings()) {
+    const grace = new Set(s.graceNumbers);
+    const prepare = (rows: PaperQuestionRow[]) => rows.map((r) => (grace.has(Number(r.questionNumber)) ? { ...r, grace: true } : r));
+    await buildFromSourceFiles(db, nestPaper(s.spec), [{ key: s.key, sourceFile: s.sourceFile, year: s.year, slug: s.slug, title: s.title, prepare }], run, "nestSittings.ts");
+  }
+}
+
 /** CUET UG, one mock per committed subject paper (cuetSittings.ts), each on its subject's blueprint; grace from flawed.json. */
 async function buildCuet(db: SupabaseClient, run: RunState) {
   for (const subject of Object.keys(CUET_SUBJECT_NAMES) as CuetSubjectSlug[]) {
@@ -1223,6 +1235,8 @@ async function main() {
   const runTsEapcet = paperFilter === "ts-eapcet";
   const runKeam = paperFilter === "keam";
   const runWbjee = paperFilter === "wbjee";
+  // Opt-in: NEST (scripts/nest/README.md).
+  const runNest = paperFilter === "nest";
   // Opt-in: CLAT rows are PRIVATE until the owner OKs them (scripts/clat/README.md).
   const runClat = paperFilter === "clat";
   // Opt-in: RRB NTPC (scripts/rrb-ntpc/README.md).
@@ -1244,9 +1258,9 @@ async function main() {
   const runHomiBhabha = paperFilter === "homi-bhabha";
   // Opt-in: MH Scholarship (scripts/mh-scholarship/README.md).
   const runMhScholarship = paperFilter === "mh-scholarship";
-  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runWbjee && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
+  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runWbjee && !runNest && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
     throw new Error(
-      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, wbjee, clat, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
+      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, wbjee, nest, clat, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
     );
   }
 
@@ -1345,6 +1359,7 @@ async function main() {
   if (runTsEapcet) await buildTsEapcet(db, run);
   if (runKeam) await buildKeam(db, run);
   if (runWbjee) await buildWbjee(db, run);
+  if (runNest) await buildNest(db, run);
   if (runClat) await buildClat(db, run);
   if (runRrbNtpc) await buildRrbNtpc(db, run);
   if (runRrbNtpcUg) await buildRrbNtpcUg(db, run);

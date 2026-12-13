@@ -1991,6 +1991,57 @@ export function wbjeePaper(kind: WbjeePaperKind): MockPaperBlueprint {
 
 export const WBJEE_PAPERS: readonly MockPaperBlueprint[] = [wbjeePaper("maths"), wbjeePaper("pc")];
 
+/** One printed section of a NEST paper: a subject's single-correct (MCQ) or multiple-correct (MSQ) block. */
+export type NestPaperSection = {
+  subject: string;
+  type: "MCQ" | "MSQ";
+  count: number;
+  marking: { correct: number; wrong: number };
+};
+
+/**
+ * NEST (NISER and UM-DAE CEBS), one paper per sitting, numbered straight through. The layout
+ * changed three times, so each sitting brings its own sections (scripts/mocks/nestSittings.ts,
+ * read from scripts/nest/config.ts):
+ *
+ *   2018        General 10 at +3 / 0, then per subject 10 MCQ +3/-1 and 5 MSQ +4/0, 3 h, 230 marks
+ *   2019-2020   the same with General at +3/-1, 3.5 h, 230 marks
+ *   2021-2023   per subject 12 MCQ +2.5/-1 and 5 MSQ +4/0, 3.5 h, 200 marks
+ *   2024-2026   four subjects of 20 MCQ +3/-1, 3 h, 240 marks
+ *
+ * An MSQ scores only when the chosen set is exactly NEST's key, and never loses marks ("exact").
+ * One code for every sitting, as UCEED: the build picks each sitting's sections.
+ */
+export function nestPaper(spec: { durationMins: number; sections: readonly NestPaperSection[] }): MockPaperBlueprint {
+  const both = (subject: string) => new Set(spec.sections.filter((s) => s.subject === subject).map((s) => s.type)).size > 1;
+  let from = 1;
+  const sections: MockSectionBlueprint[] = spec.sections.map((s) => {
+    const split = both(s.subject);
+    const base = s.subject.toLowerCase();
+    const section: MockSectionBlueprint = {
+      key: split ? `${base}-${s.type.toLowerCase()}` : base,
+      label: split ? `${s.subject}, ${s.type === "MSQ" ? "multiple correct" : "single correct"}` : s.subject,
+      subjects: [s.subject],
+      count: s.count,
+      questionNumbers: { from, to: from + s.count - 1 },
+      marking: s.marking,
+      formats: [s.type === "MSQ" ? "msq" : "mcq"],
+      ...(s.type === "MSQ" ? { msqScheme: "exact" as const } : {}),
+    };
+    from += s.count;
+    return section;
+  });
+  return {
+    code: "paper",
+    examName: "NEST",
+    examSlug: "nest",
+    paperLabel: "Paper",
+    durationSecs: spec.durationMins * 60,
+    marking: spec.sections[0].marking,
+    sections,
+  };
+}
+
 /**
  * Every blueprint (incl. exams with bespoke build paths) — for getBlueprint.
  *
@@ -2053,6 +2104,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   ...CUET_PAPERS, // one per CUET UG subject (cuetSittings.ts)
   ...KCET_PAPERS, // one per KCET subject (kcetSittings.ts)
   ...WBJEE_PAPERS, // Mathematics + Physics and Chemistry (wbjeeSittings.ts)
+  // One code for every NEST sitting; the build gives each its printed sections (nestSittings.ts).
+  nestPaper({ durationMins: 180, sections: (["Biology", "Chemistry", "Mathematics", "Physics"] as const).map((subject) => ({ subject, type: "MCQ" as const, count: 20, marking: { correct: 3, wrong: -1 } })) }),
   apEapcetPaper("engineering"), // one per AP EAPCET shift (apEapcetSittings.ts)
   apEapcetPaper("agriculture"),
   eapcetPaper("ts", "engineering"), // one per TS EAPCET shift (apEapcetSittings.ts tsEapcetSittings)
