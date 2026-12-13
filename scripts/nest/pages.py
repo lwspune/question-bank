@@ -213,48 +213,73 @@ def save_sheet(qdir, idx, parts):
 
 RESP_Q = re.compile(r"^Q\.(\d+)$")
 RESP_OPT = re.compile(r"^(\d)\.\s*$")
+RESP_BOX = ("Question Type", "Question ID", "Status", "Chosen Option", "Marks :")
 
 
 def cmd_resp(paper, subjects, dpi=110):
-    """Candidate response sheets (2020-2021): one question per page, 'Q.N', options numbered 1-4 in
-    green (NEST's key) or red, the candidate's status box below. The sheet keeps the question and its
-    options only: the cover page (participant name) and the status box are never cut. A page with no
-    'Q.N' continues the question before it. `subjects` names each run (the number restarts at 1)."""
+    """Candidate response sheets (2020-2021): 'Q.N', options numbered 1-4 in green (NEST's key) or
+    red, the candidate's status box below; one question per page (2021) or several (2020, browser
+    prints with a header and footer line). The sheet keeps each question and its options only: the
+    participant details above the first 'Q.N' and every status box are never cut. Content above a
+    page's first 'Q.N' continues the question before it. `subjects` names each run (the number
+    restarts at 1)."""
     d = doc(paper)
     out = work(paper)
     qdir = out / "q"
     qdir.mkdir(exist_ok=True)
     qs = []
+
+    def qtype(text):
+        ty = re.search(r"Question Type\s*:\s*(\w+)", text)
+        return ty.group(1) if ty else None
+
     for i, page in enumerate(d, start=1):
         spans = [s for b in page.get_text("dict")["blocks"] if b["type"] == 0 for l in b["lines"] for s in l["spans"]]
-        head = next((s for s in spans if RESP_Q.match(s["text"].strip())), None)
-        # the status box starts at "Question Type"; on a spill-over page only its "Status" line remains
-        box = next((s for s in spans if s["text"].startswith(("Question Type", "Status"))), None)
+        H = page.rect.height
+        heads = sorted((s for s in spans if RESP_Q.match(s["text"].strip())), key=lambda s: s["bbox"][1])
+        # every line of a status box (it can split across pages, so any of them may come first)
+        boxes = sorted((s["bbox"][1] for s in spans if s["text"].startswith(RESP_BOX)))
         foot = next((s for s in spans if re.fullmatch(r"Page \d+/\d+", s["text"].strip())), None)
-        if head is None and not qs:
+        # a browser print carries a header line (y < 14) and a footer line (within 20 of the bottom)
+        hdr = [s["bbox"][3] for s in spans if s["bbox"][3] < 14]
+        ftr = [s["bbox"][1] for s in spans if s["bbox"][1] > H - 20]
+        page_top = max(hdr) + 2 if hdr else 0
+        page_bot = foot["bbox"][1] - 4 if foot else (min(ftr) - 4 if ftr else H)
+        if not heads and not qs:
             continue  # the cover: participant details, never read
-        bottom = (box["bbox"][1] - 6) if box else (foot["bbox"][1] - 4 if foot else page.rect.height)
-        top = head["bbox"][1] if head else 0
-        rec = qs[-1] if head is None else None
-        if head is not None:
-            ty = re.search(r"Question Type\s*:\s*(\w+)", page.get_text())
-            rec = {"n": int(RESP_Q.match(head["text"].strip()).group(1)), "type": ty.group(1) if ty else None,
-                   "opts": [], "parts": [], "pages": []}
+        # (record, top, bottom): content above the first head belongs to the question before it
+        segs = []
+        # a spill-over always ends in its status box, so content above the first head counts only
+        # when a box sits above it (or the page has no head at all)
+        first = heads[0]["bbox"][1] if heads else page_bot
+        under = [y for y in boxes if y < first]
+        if qs and (not heads or under):
+            segs.append((qs[-1], page_top, (under[0] - 6) if under else page_bot))
+            if qs[-1]["type"] is None:  # its status box spilled onto this page
+                qs[-1]["type"] = qtype(page.get_text(clip=fitz.Rect(0, 0, page.rect.width, first)))
+        for k, h in enumerate(heads):
+            y0 = h["bbox"][1]
+            nxt = heads[k + 1]["bbox"][1] if k + 1 < len(heads) else None
+            below = [y for y in boxes if y > y0 and (nxt is None or y < nxt)]
+            y1 = (below[0] - 6) if below else ((nxt - 4) if nxt is not None else page_bot)
+            rec = {"n": int(RESP_Q.match(h["text"].strip()).group(1)), "type": None, "opts": [], "parts": [], "pages": []}
+            # this question's type is printed in the first status box under its head
+            region = fitz.Rect(0, y0, page.rect.width, (nxt - 1) if nxt is not None else H)
+            rec["type"] = qtype(page.get_text(clip=region))
             qs.append(rec)
-        elif rec["type"] is None:
-            ty = re.search(r"Question Type\s*:\s*(\w+)", page.get_text())
-            rec["type"] = ty.group(1) if ty else None
-        for s in spans:
-            if RESP_OPT.match(s["text"]) and s["bbox"][1] < bottom:
-                c = s["color"]
-                rec["opts"].append((c >> 8) & 255 > (c >> 16) & 255)
+            segs.append((rec, y0, y1))
         pix = page.get_pixmap(dpi=dpi)
         img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         sc = dpi / 72
-        t, b = max(int(top * sc) - 4, 0), min(int(bottom * sc), img.height)
-        if b - t > 8:
-            rec["parts"].append({"img": img.crop((0, t, img.width, b)), "page": i, "top": t / img.height, "bot": b / img.height})
-        rec["pages"].append(i)
+        for rec, top, bottom in segs:
+            for s in spans:
+                if RESP_OPT.match(s["text"]) and top <= s["bbox"][1] < bottom:
+                    c = s["color"]
+                    rec["opts"].append((c >> 8) & 255 > (c >> 16) & 255)
+            t, b = max(int(top * sc) - 4, 0), min(int(bottom * sc), img.height)
+            if b - t > 8:
+                rec["parts"].append({"img": img.crop((0, t, img.width, b)), "page": i, "top": t / img.height, "bot": b / img.height})
+            rec["pages"].append(i)
     runs, cur = [], None
     for q in qs:
         if q["n"] == 1 or cur is None:
