@@ -467,3 +467,45 @@ describe("PDF function", () => {
     expect(() => buildProdTemplate({ ...base, output: odd })).toThrow(/other/);
   });
 });
+
+/**
+ * CloudFront request log (owner 2026-12-13). Server calls went 355k -> 577k a day while page views
+ * stayed flat, and no number said why. CloudFront's standard log has one line per request (path,
+ * user agent, cache hit or miss), so the split comes from data. Its own bucket: the classic log needs
+ * ACLs on, which the main bucket deliberately has off. Kept 14 days (it carries visitors' IPs).
+ */
+describe("request log (owner 2026-12-13)", () => {
+  const storage = JSON.parse(readFileSync("scripts/aws/prod-storage.json", "utf8"));
+
+  it("logs every request to the log bucket when the deploy names one, never cookies", () => {
+    const t = buildProdTemplate(base);
+    expect(t.Parameters.RequestLogBucket).toEqual({ Type: "String", Default: "", Description: expect.any(String) });
+    expect(t.Conditions.HasRequestLogs).toEqual({ "Fn::Not": [{ "Fn::Equals": [{ Ref: "RequestLogBucket" }, ""] }] });
+    expect(dist(t).Logging).toEqual({
+      "Fn::If": [
+        "HasRequestLogs",
+        { Bucket: { "Fn::Sub": "${RequestLogBucket}.s3.amazonaws.com" }, Prefix: "cloudfront/", IncludeCookies: false },
+        { Ref: "AWS::NoValue" },
+      ],
+    });
+  });
+
+  it("keeps the log in its own private bucket for 14 days", () => {
+    const b = storage.Resources.RequestLogs;
+    expect(b.Type).toBe("AWS::S3::Bucket");
+    expect(b.Properties.OwnershipControls).toEqual({ Rules: [{ ObjectOwnership: "BucketOwnerPreferred" }] });
+    expect(b.Properties.PublicAccessBlockConfiguration).toEqual({ BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true });
+    expect(b.Properties.LifecycleConfiguration.Rules).toEqual([{ Id: "expire-request-logs", Status: "Enabled", ExpirationInDays: 14 }]);
+    expect(storage.Outputs.RequestLogBucket).toEqual({ Value: { Ref: "RequestLogs" } });
+  });
+
+  it("leaves the main bucket with ACLs off", () => {
+    expect(storage.Resources.Bucket.Properties.OwnershipControls).toEqual({ Rules: [{ ObjectOwnership: "BucketOwnerEnforced" }] });
+  });
+
+  it("the deploy passes the storage stack's log bucket to the server stack", () => {
+    const sh = readFileSync("scripts/aws/prod-deploy.sh", "utf8");
+    expect(sh).toMatch(/REQUEST_LOGS=\$\(out "\$STORAGE" RequestLogBucket\)/);
+    expect(sh).toMatch(/RequestLogBucket: process\.env\.REQUEST_LOGS/);
+  });
+});
