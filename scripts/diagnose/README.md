@@ -21,6 +21,10 @@ most of its tagged questions are written answers.
 Maharashtra HSC Class 12 **Chemistry** came next the same day (all 16 chapters,
 `src/lib/diagnose/hsc-chemistry/`, basics from the Class 11 State Board course in
 `hsc-chemistry/basics.ts`): it had the most students missing tagged MCQs (275 in 30 days).
+Maharashtra HSC Class 12 **Mathematics** followed (all 15 chapters, `src/lib/diagnose/hsc-maths/`,
+basics in `hsc-maths/basics.ts`): 157 students missed its tagged MCQs in 30 days. Many of its Learn
+chapters are also NDA Maths chapters, so NDA's cross links into them (the table is shared) apply
+here once a map names both chapters; a map only adds links NDA has not made.
 
 ## The pieces
 
