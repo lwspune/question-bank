@@ -1,10 +1,13 @@
 /**
  * The "Find what's missing" service (src/lib/diagnose/service.ts) end to end on the test
  * database, over a small pilot of its own: a Learn chain C01 <- C02 <- C03 and one bank
- * question tagged with a concept that needs C03.
+ * question tagged with a concept that needs C03 (and a second pilot over the same chain, to
+ * pin how the service picks among several).
  *
  * Load-bearing properties:
  *  - only a question whose concept the pilot maps can start a run;
+ *  - with several pilots, a question starts and is answered under the pilot that maps it
+ *    (each subject is a pilot; a concept slug belongs to one subject);
  *  - a probe reaches the browser without its key;
  *  - three misses down the chain end in "missing C01", two levels down, linked to its lesson;
  *    each answer comes back graded (the key, the solution) at that point and not before;
@@ -32,6 +35,7 @@ const RUN = testRunId();
 const LEARN = `learn-test-${RUN}-dsvc`;
 const BANK_CHAPTER = `Diagnose test ${RUN}`;
 const MAPPED = `diag-${RUN}-c03`;
+const MAPPED_ELSEWHERE = `diag-${RUN}-c02`;
 
 const C01 = skillId(LEARN, "C01");
 const C02 = skillId(LEARN, "C02");
@@ -75,12 +79,14 @@ function concept(code: string, prereqs: string[]) {
 describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   let admin: SupabaseClient;
   let cfg: PilotConfig;
-  const users: Record<"alice" | "bob" | "carol" | "dave", string> = { alice: "", bob: "", carol: "", dave: "" };
+  let cfg2: PilotConfig;
+  const users: Record<"alice" | "bob" | "carol" | "dave" | "erin", string> = { alice: "", bob: "", carol: "", dave: "", erin: "" };
   let orgId = "";
   let chapterId = "";
   let mappedQ = "";
   let unmappedQ = "";
   let mappedQ2 = "";
+  let elsewhereQ = "";
   const itemsOf = new Map<string, string[]>(); // concept code -> item ids
 
   beforeAll(async () => {
@@ -128,16 +134,18 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
       created_by: users.alice,
       visibility: "PUBLIC",
     });
-    const { data: qs, error: qe } = await admin.from("questions").insert([question(1), question(2), question(3)]).select("id, text");
+    const { data: qs, error: qe } = await admin.from("questions").insert([question(1), question(2), question(3), question(4)]).select("id, text");
     if (qe) throw qe;
     const idOf = (n: number) => (qs as { id: string; text: string }[]).find((q) => q.text.startsWith(`Diagnose test question ${n} `))!.id;
     mappedQ = idOf(1);
     unmappedQ = idOf(2);
     mappedQ2 = idOf(3);
+    elsewhereQ = idOf(4);
     const { error: te } = await admin.from("question_concept_tags").insert([
       { question_id: mappedQ, subtopic_slug: `diag-${RUN}`, concept_slug: MAPPED, tagged_by: users.alice },
       { question_id: unmappedQ, subtopic_slug: `diag-${RUN}`, concept_slug: `diag-${RUN}-other`, tagged_by: users.alice },
       { question_id: mappedQ2, subtopic_slug: `diag-${RUN}`, concept_slug: MAPPED, tagged_by: users.alice },
+      { question_id: elsewhereQ, subtopic_slug: `diag-${RUN}`, concept_slug: MAPPED_ELSEWHERE, tagged_by: users.alice },
     ]);
     if (te) throw te;
 
@@ -146,14 +154,16 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
       bank: { exam: SECOND_SEED_EXAM, subject: sub.name, chapters: [BANK_CHAPTER] },
       skillsOf: (slug) => (slug === MAPPED ? [C03] : null),
       fallbackCross: () => [],
-      course: "no-such-course",
+      courses: ["no-such-course"],
     };
+    cfg2 = { ...cfg, skillsOf: (slug) => (slug === MAPPED_ELSEWHERE ? [C02] : null) };
   });
 
   afterAll(async () => {
     // Users first: their runs and Learn answers cascade, which frees the Learn items.
     for (const id of Object.values(users)) if (id) await admin.auth.admin.deleteUser(id);
-    if (mappedQ || unmappedQ || mappedQ2) await admin.from("questions").delete().in("id", [mappedQ, unmappedQ, mappedQ2].filter(Boolean));
+    const qids = [mappedQ, unmappedQ, mappedQ2, elsewhereQ].filter(Boolean);
+    if (qids.length) await admin.from("questions").delete().in("id", qids);
     if (chapterId) await admin.from("chapters").delete().eq("id", chapterId);
     if (orgId) await admin.from("organizations").delete().eq("id", orgId);
     await admin.from("learn_chapters").delete().eq("slug", LEARN);
@@ -162,12 +172,25 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   const skillOfItem = (itemId: string) => [...itemsOf].find(([, ids]) => ids.includes(itemId))?.[0];
 
   it("starts only from a question the pilot maps", async () => {
-    expect(await diagnosableAmong(admin, [mappedQ, unmappedQ], cfg)).toEqual([mappedQ]);
-    expect(await startRun(admin, users.alice, unmappedQ, "mock", cfg)).toEqual({ kind: "not-eligible" });
+    expect(await diagnosableAmong(admin, [mappedQ, unmappedQ], [cfg])).toEqual([mappedQ]);
+    expect(await startRun(admin, users.alice, unmappedQ, "mock", [cfg])).toEqual({ kind: "not-eligible" });
+  });
+
+  it("starts and answers under the pilot that maps the question, among several", async () => {
+    const both = [cfg, cfg2];
+    expect(await diagnosableAmong(admin, [mappedQ, elsewhereQ, unmappedQ], both)).toEqual([mappedQ, elsewhereQ]);
+    expect(await startRun(admin, users.erin, unmappedQ, "bank", both)).toEqual({ kind: "not-eligible" });
+    const started = await startRun(admin, users.erin, elsewhereQ, "bank", both);
+    if (started.kind !== "ok") throw new Error("not started");
+    expect(skillOfItem(started.view.probe!.item.id)).toBe("C02");
+    const out = await answerRun(admin, users.erin, started.view.runId, "B", both);
+    expect(out).toMatchObject({ kind: "ok", answer: { correct: false, correctKey: "A" } });
+    const { data: row } = await admin.from("diagnose_runs").select("source, direct_skills").eq("id", started.view.runId).single();
+    expect(row).toEqual({ source: "bank", direct_skills: [C02] });
   });
 
   it("walks the chain down to C01 and names it", async () => {
-    const started = await startRun(admin, users.alice, mappedQ, "mock", cfg);
+    const started = await startRun(admin, users.alice, mappedQ, "mock", [cfg]);
     if (started.kind !== "ok") throw new Error("not started");
     let view: RunView = started.view;
     expect(view.probe?.n).toBe(1);
@@ -176,14 +199,14 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
     expect(JSON.stringify(view)).not.toMatch(/is_correct|correctKey|correct_key/);
 
     // A second tap resumes the same run on the same question.
-    const again = await startRun(admin, users.alice, mappedQ, "mock", cfg);
+    const again = await startRun(admin, users.alice, mappedQ, "mock", [cfg]);
     expect(again.kind === "ok" && again.view.runId).toBe(view.runId);
     expect(again.kind === "ok" && again.view.probe?.item.id).toBe(view.probe!.item.id);
 
     const asked: string[] = [];
     for (let i = 0; i < 3; i++) {
       asked.push(skillOfItem(view.probe!.item.id)!);
-      const out = await answerRun(admin, users.alice, view.runId, "B", cfg);
+      const out = await answerRun(admin, users.alice, view.runId, "B", [cfg]);
       if (out.kind !== "ok") throw new Error("not answered");
       expect(out.answer).toMatchObject({ correct: false, correctKey: "A" });
       expect(out.answer!.solution.steps).toHaveLength(2);
@@ -207,9 +230,9 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
     });
 
     // A double submit grades nothing; a new tap shows the same verdict.
-    const late = await answerRun(admin, users.alice, view.runId, "A", cfg);
+    const late = await answerRun(admin, users.alice, view.runId, "A", [cfg]);
     expect(late).toMatchObject({ kind: "ok", answer: null, view: { runId: view.runId, verdict: { kind: "missing" } } });
-    const reopened = await startRun(admin, users.alice, mappedQ, "mock", cfg);
+    const reopened = await startRun(admin, users.alice, mappedQ, "mock", [cfg]);
     expect(reopened).toMatchObject({ kind: "ok", view: { runId: view.runId, verdict: { kind: "missing" } } });
 
     const { data: row } = await admin.from("diagnose_runs").select("probes, verdict, finished_at").eq("id", view.runId).single();
@@ -217,7 +240,7 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
     expect(row!.verdict).toMatchObject({ kind: "missing", skill: C01, depth: 2 });
 
     // Another student cannot answer it.
-    expect(await answerRun(admin, users.bob, view.runId, "A", cfg)).toEqual({ kind: "not-found" });
+    expect(await answerRun(admin, users.bob, view.runId, "A", [cfg])).toEqual({ kind: "not-found" });
 
     await markLessonOpened(admin, users.alice, view.runId);
     const { data: o1 } = await admin.from("diagnose_runs").select("lesson_opened_at").eq("id", view.runId).single();
@@ -228,11 +251,11 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   });
 
   it("says basics look fine when every probe is right", async () => {
-    const started = await startRun(admin, users.bob, mappedQ, "drill", cfg);
+    const started = await startRun(admin, users.bob, mappedQ, "drill", [cfg]);
     if (started.kind !== "ok") throw new Error("not started");
     let view = started.view;
     for (let i = 0; i < 3 && view.probe; i++) {
-      const out = await answerRun(admin, users.bob, view.runId, "A", cfg);
+      const out = await answerRun(admin, users.bob, view.runId, "A", [cfg]);
       if (out.kind !== "ok") throw new Error("not answered");
       expect(out.answer?.correct).toBe(true);
       view = out.view;
@@ -241,11 +264,11 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   });
 
   it("stores the option and time of each short question, and remembers earlier runs", async () => {
-    const first = await startRun(admin, users.dave, mappedQ, "mock", cfg);
+    const first = await startRun(admin, users.dave, mappedQ, "mock", [cfg]);
     if (first.kind !== "ok") throw new Error("not started");
     let view = first.view;
     for (let i = 0; i < 3 && view.probe; i++) {
-      const out = await answerRun(admin, users.dave, view.runId, "A", cfg);
+      const out = await answerRun(admin, users.dave, view.runId, "A", [cfg]);
       if (out.kind !== "ok") throw new Error("not answered");
       view = out.view;
     }
@@ -258,7 +281,7 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
       expect(Number.isNaN(Date.parse(p.at ?? ""))).toBe(false);
     }
 
-    const second = await startRun(admin, users.dave, mappedQ2, "drill", cfg);
+    const second = await startRun(admin, users.dave, mappedQ2, "drill", [cfg]);
     if (second.kind !== "ok") throw new Error("not started");
     expect(second.view.runId).not.toBe(view.runId);
     const { data: r2, error: e2 } = await admin.from("diagnose_runs").select("history").eq("id", second.view.runId).single();
@@ -271,7 +294,7 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
     const rows = [0, 1, 2, 0].map((i) => ({ user_id: users.carol, item_id: c03[i], option_key: "A", correct: true }));
     const { error } = await admin.from("learn_attempts").insert(rows);
     if (error) throw error;
-    const started = await startRun(admin, users.carol, mappedQ, "mock", cfg);
+    const started = await startRun(admin, users.carol, mappedQ, "mock", [cfg]);
     if (started.kind !== "ok") throw new Error("not started");
     expect(skillOfItem(started.view.probe!.item.id)).toBe("C02");
   });

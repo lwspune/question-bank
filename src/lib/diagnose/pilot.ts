@@ -38,21 +38,28 @@ export function refSkill(ref: SkillRef): SkillId {
 }
 
 /**
- * Everything the run service needs to know about a pilot: the Learn chapters its skills live
- * in, the bank chapters whose wrong answers can start a run, which skills a tagged question
- * needs, the cross links to use where 0349 is not applied, and the course a lesson link names.
- * One object so a test can run the real service over a small pilot of its own.
+ * Everything the run service needs to know about a pilot (one per subject: NDA Maths, HSC
+ * Physics, ...): the Learn chapters its skills live in, the bank chapters whose wrong answers can
+ * start a run, which skills a tagged question needs, the cross links to use where 0349 is not
+ * applied, and the student's own Learn courses (owner, 2026-12-13: a skill's class and lesson
+ * link come from these first). One object so a test can run the real service over a small
+ * pilot of its own.
  */
 export type PilotConfig = {
   learnChapters: readonly string[];
   bank: { exam: string; subject: string; chapters: readonly string[] };
   skillsOf: (conceptSlug: string) => SkillId[] | null;
   fallbackCross: () => { skill: SkillId; needs: SkillId }[];
-  course: string;
+  /** The student's own Learn courses, most specific first (e.g. their Class 12 course, then Class 11). */
+  courses: readonly string[];
 };
 
 /** A pilot over these chapter maps: the Learn chapters are whatever the maps name. */
-export function configFromMaps(maps: readonly ChapterMap[], bank: { exam: string; subject: string }, course: string): PilotConfig {
+export function configFromMaps(
+  maps: readonly ChapterMap[],
+  bank: { exam: string; subject: string },
+  courses: readonly string[],
+): PilotConfig {
   const skills = new Map<string, SkillRef[]>();
   for (const m of maps) for (const [slug, refs] of Object.entries(m.skills)) skills.set(slug, refs);
   const cross = maps.flatMap((m) => m.cross);
@@ -63,6 +70,6 @@ export function configFromMaps(maps: readonly ChapterMap[], bank: { exam: string
     bank: { ...bank, chapters: maps.map((m) => m.bankChapter) },
     skillsOf: (slug) => skills.get(slug)?.map(refSkill) ?? null,
     fallbackCross: () => cross.map((e) => ({ skill: refSkill(e.skill), needs: refSkill(e.needs) })),
-    course,
+    courses,
   };
 }

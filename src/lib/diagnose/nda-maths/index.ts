@@ -4,7 +4,6 @@
  * appears once its map is listed here (tests/diagnose-nda-maths-data.test.ts checks each one).
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
-import { diagnoseVFact } from "../run";
 import { THREE_D_GEOMETRY } from "./3d-geometry";
 import { APPLICATION_OF_DERIVATIVES } from "./application-of-derivatives";
 import { APPLICATIONS_OF_INTEGRATION } from "./applications-of-integration";
@@ -38,7 +37,4 @@ import { VECTORS } from "./vectors";
 
 export const NDA_MATHS_MAPS: readonly ChapterMap[] = [TRIGONOMETRIC_IDENTITIES, MATRICES_DETERMINANTS, COMPLEX_NUMBERS, SETS_RELATIONS, PROBABILITY_MAP, BINOMIAL_THEOREM, LOGARITHMS, QUADRATIC_EQUATIONS, SEQUENCE_SERIES, PERMUTATION_COMBINATION, STATISTICS, LINES, CIRCLES, CONICS, TRIGONOMETRIC_EQUATIONS, PROPERTIES_OF_TRIANGLE, INVERSE_TRIGONOMETRY, HEIGHT_DISTANCE, FUNCTIONS, LIMITS_CONTINUITY, DIFFERENTIATION, APPLICATION_OF_DERIVATIVES, INDEFINITE_INTEGRATION, DEFINITE_INTEGRATION, APPLICATIONS_OF_INTEGRATION, DIFFERENTIAL_EQUATIONS, VECTORS, THREE_D_GEOMETRY, BINOMIAL_DISTRIBUTION, BINARY_NUMBERS];
 
-export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, "nda-maths");
-
-/** V's sentence on the button (CLAUDE.md: V is told about every button a student meets). */
-export const DIAGNOSE_V_FACT = diagnoseVFact(NDA_MATHS_MAPS.map((m) => m.bankChapter));
+export const NDA_MATHS = configFromMaps(NDA_MATHS_MAPS, { exam: "NDA", subject: "Mathematics" }, ["nda-maths"]);

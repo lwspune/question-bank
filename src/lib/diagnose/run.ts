@@ -84,7 +84,7 @@ export function step(s: Session, ctx: SkillContext): Step {
 
 /**
  * A skill as the check shows it: its title, its lesson's address parts, the course to name, and
- * its class (the lowest class any Learn course teaches it in; null when no course carries it).
+ * its class (levelFor: the student's own board first; null when no course carries it).
  */
 export type SkillInfo = { title: string; chapter: string; slug: string; course: string | null; level: number | null };
 
@@ -156,9 +156,23 @@ export function verdictView(
   return { kind: "unsure", suspect: v.suspect ? lessonOf(v.suspect) : null };
 }
 
-/** The course a lesson link names: the pilot's own course when it carries the skill, else none. */
-export function courseFor(courses: readonly string[], pilotCourse: string): string | null {
-  return courses.includes(pilotCourse) ? pilotCourse : null;
+/** The course a lesson link names: the first of the pilot's own courses that carries the skill, else none. */
+export function courseFor(courses: readonly string[], own: readonly string[]): string | null {
+  return own.find((c) => courses.includes(c)) ?? null;
+}
+
+/** One Learn course that carries a skill, and the class it teaches it in. */
+export type CourseLevel = { course: string; standard: number };
+
+/**
+ * A skill's class (owner, 2026-12-13: own course first): the lowest class among the pilot's own
+ * courses that carry it, so an HSC student sees the class their own board teaches it in; when
+ * none of them carries it, the lowest class of any course; null when no course does.
+ */
+export function levelFor(links: readonly CourseLevel[], own: readonly string[]): number | null {
+  const mine = links.filter((l) => own.includes(l.course));
+  const pool = mine.length ? mine : links;
+  return pool.length ? Math.min(...pool.map((l) => l.standard)) : null;
 }
 
 /** The questions a run can start from: those whose concept tag the pilot maps to skills. */
@@ -169,7 +183,8 @@ export function diagnosableIds(
   return new Set(tags.filter((t) => skillsOf(t.conceptSlug) !== null).map((t) => t.questionId));
 }
 
-export const DIAGNOSE_SOURCES = ["mock", "drill"] as const;
+/** Where a run starts: mock review, /drill, the question bank, the /board reader (0352). */
+export const DIAGNOSE_SOURCES = ["mock", "drill", "bank", "board"] as const;
 export type DiagnoseSource = (typeof DIAGNOSE_SOURCES)[number];
 
 const StartBody = z.object({ questionId: z.uuid(), source: z.enum(DIAGNOSE_SOURCES) });
@@ -192,13 +207,14 @@ function listOf(names: readonly string[]): string {
   return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
-/** V's sentence on the button, naming the chapters it runs on (they arrive in batches). */
-export function diagnoseVFact(chapters: readonly string[]): string {
+/** V's sentence on the button, naming the subjects it runs on (they arrive one by one). */
+export function diagnoseVFact(subjects: readonly string[]): string {
   return (
-    "Find what's missing: a button under a wrong answer in mock review and in /drill, on NDA Maths questions from " +
-    `${listOf(chapters)} for now (a trial; more chapters are being added). It asks up to 3 short questions on the basics ` +
-    "that question is built on (older ones too, down to Class 9 and 10), then says the most basic one the student is " +
-    "missing with a link to its Learn lesson, or that their basics look fine, or that it could not tell. Signed-in " +
-    "students only; the short questions do not count towards Learn progress or any limit."
+    "Find what's missing: a button under a wrong answer to a multiple-choice question in mock review, in /drill, in " +
+    `the question bank and in the /board reader, on ${listOf(subjects)} questions for now (a trial; more subjects are ` +
+    "being added). It asks up to 3 short questions on the basics that question is built on (older ones too, from " +
+    "earlier classes), then says the most basic one the student is missing with a link to its Learn lesson, or that " +
+    "their basics look fine, or that it could not tell. Signed-in students only; the short questions do not count " +
+    "towards Learn progress or any limit."
   );
 }
