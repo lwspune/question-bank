@@ -5,16 +5,24 @@
  * that carries them.
  */
 import { configFromMaps, type ChapterMap } from "../pilot";
+import { APPLICATION_OF_DERIVATIVES } from "./application-of-derivatives";
+import { DIFFERENTIATION } from "./differentiation";
+import { LINE_AND_PLANES } from "./line-and-planes";
 import { MATHEMATICAL_LOGIC } from "./mathematical-logic";
 import { MATRICES } from "./matrices";
 import { PAIR_OF_STRAIGHT_LINES } from "./pair-of-straight-lines";
 import { TRIGONOMETRIC_FUNCTIONS } from "./trigonometric-functions";
+import { VECTORS } from "./vectors";
 
 export const HSC_MATHS_MAPS: readonly ChapterMap[] = [
   MATHEMATICAL_LOGIC,
   MATRICES,
   TRIGONOMETRIC_FUNCTIONS,
   PAIR_OF_STRAIGHT_LINES,
+  VECTORS,
+  LINE_AND_PLANES,
+  DIFFERENTIATION,
+  APPLICATION_OF_DERIVATIVES,
 ];
 
 export const HSC_MATHS = configFromMaps(
