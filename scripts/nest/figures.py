@@ -6,7 +6,8 @@ Cut every figure a NEST transcription asks for, from the paper's pages.
 A question with `figure: true` names its `crop`: {"page": p, "box": [l, t, r, b]}, the PDF page
 (1-based) and the box as fractions of that page (`pages.py zoom` draws the grid to read it from;
 on a master sheet `pages.py sheetbox` turns a box drawn on q/NN.png into one). A list of crops
-is one figure printed in parts, stacked top to bottom.
+is one figure printed in parts, stacked top to bottom. A crop's optional `blank` lists boxes on
+the same page (fractions) painted white: stray text beside a drawing that no rectangle avoids.
 A question with `optionFigures: true` names `optionCrops`, four crops in PRINTED order (A-D),
 each without its printed letter: a shuffled paper stores the options in another order, and
 commit.ts maps each stored option back to its printed picture. Crop only the drawing; the Hindi
@@ -47,7 +48,14 @@ def cut(doc, crop, where):
     R = page.rect
     clip = fitz.Rect(R.x0 + l * R.width, R.y0 + t * R.height, R.x0 + r * R.width, R.y0 + b * R.height)
     pix = page.get_pixmap(dpi=220, clip=clip)
-    return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    # `blank`: boxes on the same page (fractions) painted white, for stray text the crop cannot avoid
+    draw = ImageDraw.Draw(img)
+    for bl, bt, br, bb in crop.get("blank", []):
+        fx = lambda v: (v - l) / (r - l) * img.width
+        fy = lambda v: (v - t) / (b - t) * img.height
+        draw.rectangle([fx(bl), fy(bt), fx(br), fy(bb)], fill="white")
+    return img
 
 
 def main():

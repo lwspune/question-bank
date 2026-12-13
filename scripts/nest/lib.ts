@@ -20,6 +20,8 @@ type Letter = "A" | "B" | "C" | "D";
 const LETTERS: Letter[] = ["A", "B", "C", "D"];
 const DASH = /—| – | -- /;
 
+export type NestCrop = { page: number; box: [number, number, number, number]; blank?: [number, number, number, number][] };
+
 export type NestQuestion = {
   /** 1..N straight through the paper (sectionOf). */
   n: number;
@@ -47,7 +49,8 @@ export type NestQuestion = {
   /** The options are pictures: figures/<paper>/Q<nn>-<printed letter>.png. */
   optionFigures?: boolean;
   watermark?: "none";
-  crop?: { page: number; box: [number, number, number, number] } | { page: number; box: [number, number, number, number] }[];
+  /** `blank`: boxes on the same page (fractions) that figures.py paints white. */
+  crop?: NestCrop | NestCrop[];
   optionCrops?: { page: number; box: [number, number, number, number] }[];
   chapter: string;
   subtopic: string;
