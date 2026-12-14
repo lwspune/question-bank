@@ -18814,5 +18814,123 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 54
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "arithmetic",
+    "chipLabel": "Arithmetic notes",
+    "slugs": [
+      "mpscg-at-percentages",
+      "mpscg-at-profit",
+      "mpscg-at-interest",
+      "mpscg-at-ratio",
+      "mpscg-at-averages",
+      "mpscg-at-work",
+      "mpscg-at-speed",
+      "mpscg-at-numbers",
+      "mpscg-at-simplification",
+      "mpscg-at-mensuration"
+    ],
+    "chapterName": "Arithmetic",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "quantitative-aptitude",
+    "chipLabel": "Quantitative Aptitude notes",
+    "slugs": [
+      "mpscg-qa-algebra",
+      "mpscg-qa-mensuration",
+      "mpscg-qa-word"
+    ],
+    "chapterName": "Quantitative Aptitude",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "mpscg-nv-series",
+      "mpscg-nv-folding",
+      "mpscg-nv-counting"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "verbal-reasoning",
+    "chipLabel": "Verbal Reasoning notes",
+    "slugs": [
+      "mpscg-vr-verbal"
+    ],
+    "chapterName": "Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "mpscg-di-charts"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "chipLabel": "Logical Reasoning notes",
+    "slugs": [
+      "mpscs-lr-series",
+      "mpscs-lr-relations",
+      "mpscs-lr-syllogisms",
+      "mpscs-lr-arguments"
+    ],
+    "chapterName": "Logical Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 26
+    }
   }
 ];

@@ -937,4 +937,10 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-economics/agriculture-and-rural-development","examName":"MPSC State Services Prelims","chapterName":"Agriculture and Rural Development","slugs":["mpscs-ar-land"]},
   {"key":"mpsc-state-services-economics/money-banking-and-finance","examName":"MPSC State Services Prelims","chapterName":"Money, Banking and Finance","slugs":["mpscs-mb-money"]},
   {"key":"mpsc-group-b-c-reasoning/logical-reasoning","examName":"MPSC Group B & C Prelims","chapterName":"Logical Reasoning","slugs":["mpscg-lr-series","mpscg-lr-coding","mpscg-lr-figures","mpscg-lr-relations","mpscg-lr-directions","mpscg-lr-calendars","mpscg-lr-ranking","mpscg-lr-puzzles","mpscg-lr-syllogisms","mpscg-lr-cubes"]},
+  {"key":"mpsc-group-b-c-reasoning/arithmetic","examName":"MPSC Group B & C Prelims","chapterName":"Arithmetic","slugs":["mpscg-at-percentages","mpscg-at-profit","mpscg-at-interest","mpscg-at-ratio","mpscg-at-averages","mpscg-at-work","mpscg-at-speed","mpscg-at-numbers","mpscg-at-simplification","mpscg-at-mensuration"]},
+  {"key":"mpsc-group-b-c-reasoning/quantitative-aptitude","examName":"MPSC Group B & C Prelims","chapterName":"Quantitative Aptitude","slugs":["mpscg-qa-algebra","mpscg-qa-mensuration","mpscg-qa-word"]},
+  {"key":"mpsc-group-b-c-reasoning/non-verbal-reasoning","examName":"MPSC Group B & C Prelims","chapterName":"Non-Verbal Reasoning","slugs":["mpscg-nv-series","mpscg-nv-folding","mpscg-nv-counting"]},
+  {"key":"mpsc-group-b-c-reasoning/verbal-reasoning","examName":"MPSC Group B & C Prelims","chapterName":"Verbal Reasoning","slugs":["mpscg-vr-verbal"]},
+  {"key":"mpsc-group-b-c-reasoning/data-interpretation","examName":"MPSC Group B & C Prelims","chapterName":"Data Interpretation","slugs":["mpscg-di-charts"]},
+  {"key":"mpsc-state-services-reasoning/logical-reasoning","examName":"MPSC State Services Prelims","chapterName":"Logical Reasoning","slugs":["mpscs-lr-series","mpscs-lr-relations","mpscs-lr-syllogisms","mpscs-lr-arguments"]},
 ];

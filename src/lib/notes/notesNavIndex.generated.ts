@@ -6534,5 +6534,47 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Reasoning",
     "chapterSlug": "logical-reasoning",
     "subtopicCount": 10
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "arithmetic",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "quantitative-aptitude",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "verbal-reasoning",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "subtopicCount": 4
   }
 ];
