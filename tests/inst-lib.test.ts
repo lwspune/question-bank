@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { answerFromSolution, parseBlocks, planPaper, type PaperSpec } from "../scripts/inst/lib";
+import { answerFromSolution, parseBlocks, planPaper, toPayload, type PaperSpec } from "../scripts/inst/lib";
+import { contentHash, subjectiveContentHash } from "../src/lib/upload/hash";
+import { figureAwareHash } from "../scripts/ssc-cgl/figures";
 
 const BLOCKS = `
 @@context P1
@@ -168,5 +170,33 @@ describe("planPaper: written answers and context", () => {
   it("refuses a dash in a solution", () => {
     const paper = parseBlocks(`@@ 1 | SUBJ | Ch | Sub | E\nShow it.\n==\nTrue — clearly.`);
     expect(planPaper(spec(), paper, {}).issues.join()).toMatch(/Q1 solution: em dash/);
+  });
+});
+
+describe("toPayload: the row commitStaged takes", () => {
+  const base = {
+    n: 4, no: "4", subject: "Mathematics", chapter: "Probability", subtopic: "Classical Probability", difficulty: "Moderate" as const,
+    text: "Pick one.", solution: "Because.\n\n**Answer: (B)**", figure: false,
+  };
+  const mcq = { ...base, format: "mcq" as const, answer: "B" as const, options: (["A", "B", "C", "D"] as const).map((l) => ({ label: l, text: `opt ${l}`, isCorrect: l === "B" })) };
+  it("hashes an MCQ on text, options and answer, and upper-cases difficulty", () => {
+    const p = toPayload(mcq, []);
+    expect(p).toMatchObject({ sourceRow: 4, questionNumber: "4", questionFormat: "mcq", difficulty: "MODERATE", subjectName: "Mathematics" });
+    expect(p.contentHash).toBe(contentHash("Pick one.", ["opt A", "opt B", "opt C", "opt D"], "B"));
+    expect(p.options.filter((o) => o.isCorrect).map((o) => o.label)).toEqual(["B"]);
+  });
+  it("folds a figure's bytes into the hash", () => {
+    expect(toPayload(mcq, [Buffer.from("png")]).contentHash).toBe(figureAwareHash(toPayload(mcq, []).contentHash, [Buffer.from("png")]));
+  });
+  it("hashes a written row on stem and context, with no options", () => {
+    const subj = { ...base, format: "subjective" as const, context: "Shared.", options: [] };
+    const p = toPayload(subj, []);
+    expect(p).toMatchObject({ questionFormat: "subjective", options: [], context: "Shared." });
+    expect(p.contentHash).toBe(subjectiveContentHash("Pick one.", "Shared."));
+  });
+  it("keeps a cancelled MCQ with no correct option and its note", () => {
+    const p = toPayload({ ...mcq, answer: "CANCELLED", options: mcq.options.map((o) => ({ ...o, isCorrect: false })), cancelledNote: "Cancelled." }, []);
+    expect(p.cancelledNote).toBe("Cancelled.");
+    expect(p.options.some((o) => o.isCorrect)).toBe(false);
   });
 });

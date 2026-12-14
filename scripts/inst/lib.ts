@@ -19,6 +19,9 @@
  */
 import { styleIssues } from "../ugc-net/lib";
 import { textIssues } from "../cisce-pyq/lib";
+import { figureAwareHash } from "../ssc-cgl/figures";
+import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
+import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 
 export const LETTERS = ["A", "B", "C", "D"] as const;
 export type Letter = (typeof LETTERS)[number];
@@ -297,4 +300,36 @@ export function planPaper(
     for (const n of Object.keys(src.key).map(Number)) if (!have.has(n)) issues.push(`Q${n}: in the key but not transcribed`);
   }
   return { rows, issues };
+}
+
+const DB_DIFF: Record<Difficulty, ParsedRowPayload["difficulty"]> = { Easy: "EASY", Moderate: "MODERATE", Hard: "HARD" };
+
+/**
+ * A planned row as commitStaged takes it. An MCQ/MSQ hashes on text + options + answer, a written
+ * row on stem + context; a figure's bytes are folded in, so two questions with the same words
+ * and different pictures never merge.
+ */
+export function toPayload(row: PlannedRow, figures: Buffer[]): ParsedRowPayload {
+  const base = {
+    sourceRow: row.n,
+    questionNumber: row.no,
+    subjectName: row.subject,
+    chapterName: row.chapter,
+    subtopicName: row.subtopic,
+    text: row.text,
+    difficulty: DB_DIFF[row.difficulty],
+    solution: row.solution,
+    ...(row.context ? { context: row.context } : {}),
+  };
+  if (row.format === "subjective") {
+    return { ...base, questionFormat: "subjective", options: [], contentHash: figureAwareHash(subjectiveContentHash(row.text, row.context ?? null), figures) };
+  }
+  const answer = row.format === "msq" ? (row.answers ?? []).join(", ") || "CANCELLED" : row.answer!;
+  return {
+    ...base,
+    questionFormat: row.format,
+    options: row.options.map((o) => ({ label: o.label, text: o.text, isCorrect: o.isCorrect })),
+    contentHash: figureAwareHash(contentHash(row.text, row.options.map((o) => o.text), answer), figures),
+    ...(row.cancelledNote ? { cancelledNote: row.cancelledNote } : {}),
+  };
 }

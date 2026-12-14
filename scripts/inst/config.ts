@@ -58,7 +58,12 @@ export type PaperCfg = {
   pyqNote: string;
   /** [subject, first, last] question-number runs; one run for a single-subject paper. */
   subjects: [string, number, number][];
+  /** No key exists: every answer is our two passes, stamped derived_model. */
+  derived: boolean;
 };
+
+/** questions.derived_model for a paper with no key: shown wherever the answer is. */
+export const DERIVED_MODEL = "claude-opus-5-5 · solved and checked by hand (no official key is published)";
 
 const isi = (year: number, kind: "UGA" | "UGB"): PaperCfg => ({
   exam: "isi",
@@ -68,6 +73,7 @@ const isi = (year: number, kind: "UGA" | "UGB"): PaperCfg => ({
   sourceFile: `ISI B.Stat-B.Math ${year} ${kind}`,
   pyqNote: kind,
   subjects: [["Mathematics", 1, kind === "UGA" ? 30 : 10]],
+  derived: true,
 });
 
 /** 2015 and 2016 are ISI's sample questions and a model paper, 2026 a sample paper: not sittings. */
