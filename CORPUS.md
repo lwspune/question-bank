@@ -216,6 +216,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The 2026 key in the sources folder belongs to the 2026 sample, not to any sitting. (2) A blue line drawing trips the watermark rule; such a figure is looked at and marked `"watermark": "none"` in its `.figures.json`.
 
+## CMI Entrance (`cmi-entrance`, PUBLIC 2026-12-14)
+
+**Source.** Chennai Mathematical Institute's BSc entrance papers and the solutions CMI publishes beside them (cmi.ac.in), 2012-2025, 15 papers (2022 held on 22 and 23 May; `C:\Vilas\PYQVault\PYQs\CMI\`). 2010 and 2011 have no published solutions and are left out. Read from page pictures by the main session alone (no agents). Runbook: `scripts/inst/README.md`.
+
+**Outcome.** 262 rows PUBLIC: 42 numeric, 10 MSQ (2021) and 210 written (Part A true/false sets and short answers, Part B proofs), every one with a worked solution. Each paper was solved blind, then compared with CMI's solutions; the solutions are written in our own words. Where the printed paper and CMI's solutions differ, the row answers the paper as printed and says so in a notice: 2018 A2 (CMI's solution uses 10+e^x, the paper prints 100+e^x: answer 20, not 201), 2019 A2 (f'(0) a misprint for f(0)), 2017 A6 (CMI adds AB=BC), 2021 Q5 ((C) fails for z=0) and three rows of 2022 23 May. 2014 A4 is printed with (0,200) and solved for it; CMI's solutions use (0,2000) and note our answer. No mocks: Part B is proofs.
+
+**Traps.** (1) B6 of 2014 has two drawings with words between them; its picture is the two crops stacked (`"more"` in `.figures.json`). (2) 2023 Q2's figure is blue by design and marked `"watermark": "none"`. (3) Text extraction drops superscripts (2^k read as 2k in 2018 B3); read the page picture before solving.
+
 ## NEST (`nest`, PUBLIC 2026-12-14)
 
 **Source.** NEST's own papers from nestexam.in/qnsans/, 2018-2026 (owner's scope; 2007-2017 are an older pattern), 15 papers (`C:\Vilas\PYQVault\PYQs\NEST\`), each with its answers marked on the page: ticks on the 2018-2023 master and response sheets, bold options on 2024, and "option A in all the questions" on the 2025-2026 final keys (2026 Mathematics Q12 corrected to B). 2024-2026 print every question again in Hindi. Read from page pictures by the main session alone (no agents). Runbook: `scripts/nest/README.md`.
