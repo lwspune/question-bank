@@ -38,6 +38,18 @@ def source_pdf(exam, paper):
     return os.path.join(ROOTS[exam], files[paper])
 
 
+# CUSAT prints a light grey "FOR REFERENCE ONLY" hatch over every page (darkest pixel 192 on a
+# blank page); its drawings are black, so whitening every light grey pixel removes the hatch.
+CLEAN = {"cusat": 185}
+
+
+def clean(im, level):
+    grey = im.convert("L")
+    mask = grey.point(lambda v: 255 if v >= level else 0)
+    im.paste((255, 255, 255), mask=mask)
+    return im
+
+
 def cut(doc, crop, where):
     l, t, r, b = crop["box"]
     if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
@@ -80,6 +92,8 @@ def main():
         if f.startswith("Q") and f not in keep:
             os.remove(os.path.join(out, f))
     for name, im in made:
+        if exam in CLEAN:
+            im = clean(im, CLEAN[exam])
         im.save(os.path.join(out, f"{name}.png"))
     if made:
         font = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 18)
