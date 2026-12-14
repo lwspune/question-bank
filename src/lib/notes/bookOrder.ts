@@ -268,6 +268,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   "mh-hsc-12-biology": {
     "reproduction-in-lower-and-higher-plants": { cls: 12, chapterNo: 1, book: "XII 1 Reproduction in Lower and Higher Plants" },
     "inheritance-and-variation": { cls: 12, chapterNo: 3, book: "XII 3 Inheritance and Variation" },
+    "human-health-and-diseases": { cls: 12, chapterNo: 10, book: "XII 10 Human Health and Diseases" },
     "enhancement-of-food-production": { cls: 12, chapterNo: 11, book: "XII 11 Enhancement of Food Production" },
     biotechnology: { cls: 12, chapterNo: 12, book: "XII 12 Biotechnology" },
     "organisms-and-populations": { cls: 12, chapterNo: 13, book: "XII 13 Organisms and Populations" },
