@@ -910,4 +910,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-geography/world-geography": () => import("@/app/notes/mpsc-state-services-geography/world-geography/_data").then((m) => ({ chapter: m.MPSCS_WORLD_GEOGRAPHY_CHAPTER, notes: m.MPSCS_WORLD_GEOGRAPHY_NOTES })),
   "mpsc-group-b-c-general-science/physics": () => import("@/app/notes/mpsc-group-b-c-general-science/physics/_data").then((m) => ({ chapter: m.MPSCG_PHYSICS_CHAPTER, notes: m.MPSCG_PHYSICS_NOTES })),
   "mpsc-group-b-c-general-science/chemistry": () => import("@/app/notes/mpsc-group-b-c-general-science/chemistry/_data").then((m) => ({ chapter: m.MPSCG_CHEMISTRY_CHAPTER, notes: m.MPSCG_CHEMISTRY_NOTES })),
+  "mpsc-group-b-c-general-science/health-and-diseases": () => import("@/app/notes/mpsc-group-b-c-general-science/health-and-diseases/_data").then((m) => ({ chapter: m.MPSCG_HEALTH_AND_DISEASES_CHAPTER, notes: m.MPSCG_HEALTH_AND_DISEASES_NOTES })),
+  "mpsc-group-b-c-general-science/environment": () => import("@/app/notes/mpsc-group-b-c-general-science/environment/_data").then((m) => ({ chapter: m.MPSCG_ENVIRONMENT_CHAPTER, notes: m.MPSCG_ENVIRONMENT_NOTES })),
 };

@@ -906,5 +906,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-geography/human-and-economic-geography",
   "mpsc-state-services-geography/world-geography",
   "mpsc-group-b-c-general-science/physics",
-  "mpsc-group-b-c-general-science/chemistry"
+  "mpsc-group-b-c-general-science/chemistry",
+  "mpsc-group-b-c-general-science/health-and-diseases",
+  "mpsc-group-b-c-general-science/environment"
 ];

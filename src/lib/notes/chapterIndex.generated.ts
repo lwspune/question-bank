@@ -18227,5 +18227,41 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 13,
       "traps": 26
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "health-and-diseases",
+    "chipLabel": "Health and Diseases notes",
+    "slugs": [
+      "mpscg-hd-infections",
+      "mpscg-hd-vaccines",
+      "mpscg-hd-nutrition"
+    ],
+    "chapterName": "Health and Diseases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "environment",
+    "chipLabel": "Environment notes",
+    "slugs": [
+      "mpscg-en-environment"
+    ],
+    "chapterName": "Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
   }
 ];

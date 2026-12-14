@@ -4311,6 +4311,16 @@ import {
   MPSCG_CHEMISTRY_NOTES,
   MPSCG_CHEMISTRY_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-general-science/chemistry/_data";
+import {
+  MPSCG_HEALTH_AND_DISEASES_CHAPTER,
+  MPSCG_HEALTH_AND_DISEASES_NOTES,
+  MPSCG_HEALTH_AND_DISEASES_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/health-and-diseases/_data";
+import {
+  MPSCG_ENVIRONMENT_CHAPTER,
+  MPSCG_ENVIRONMENT_NOTES,
+  MPSCG_ENVIRONMENT_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/environment/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13846,6 +13856,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_CHEMISTRY_CHAPTER,
     notes: MPSCG_CHEMISTRY_NOTES,
     slugs: MPSCG_CHEMISTRY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "health-and-diseases",
+    chipLabel: "Health and Diseases notes",
+    chapter: MPSCG_HEALTH_AND_DISEASES_CHAPTER,
+    notes: MPSCG_HEALTH_AND_DISEASES_NOTES,
+    slugs: MPSCG_HEALTH_AND_DISEASES_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "environment",
+    chipLabel: "Environment notes",
+    chapter: MPSCG_ENVIRONMENT_CHAPTER,
+    notes: MPSCG_ENVIRONMENT_NOTES,
+    slugs: MPSCG_ENVIRONMENT_SLUGS,
   },
 ];
 

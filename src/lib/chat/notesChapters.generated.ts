@@ -909,4 +909,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-geography/world-geography","examName":"MPSC State Services Prelims","chapterName":"World Geography","slugs":["mpscs-wg-countries","mpscs-wg-physical"]},
   {"key":"mpsc-group-b-c-general-science/physics","examName":"MPSC Group B & C Prelims","chapterName":"Physics","slugs":["mpscg-ph-light","mpscg-ph-sound","mpscg-ph-electricity","mpscg-ph-heat-and-energy","mpscg-ph-nuclear"]},
   {"key":"mpsc-group-b-c-general-science/chemistry","examName":"MPSC Group B & C Prelims","chapterName":"Chemistry","slugs":["mpscg-ch-atoms","mpscg-ch-bonding","mpscg-ch-metals","mpscg-ch-reactions","mpscg-ch-everyday"]},
+  {"key":"mpsc-group-b-c-general-science/health-and-diseases","examName":"MPSC Group B & C Prelims","chapterName":"Health and Diseases","slugs":["mpscg-hd-infections","mpscg-hd-vaccines","mpscg-hd-nutrition"]},
+  {"key":"mpsc-group-b-c-general-science/environment","examName":"MPSC Group B & C Prelims","chapterName":"Environment","slugs":["mpscg-en-environment"]},
 ];
