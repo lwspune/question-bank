@@ -4256,6 +4256,51 @@ import {
   MPSCS_ART_AND_CULTURE_NOTES,
   MPSCS_ART_AND_CULTURE_SLUGS,
 } from "@/app/notes/mpsc-state-services-history/art-and-culture/_data";
+import {
+  MPSCG_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+  MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+  MPSCG_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/geography-of-maharashtra/_data";
+import {
+  MPSCG_GEOGRAPHY_OF_INDIA_CHAPTER,
+  MPSCG_GEOGRAPHY_OF_INDIA_NOTES,
+  MPSCG_GEOGRAPHY_OF_INDIA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/geography-of-india/_data";
+import {
+  MPSCG_HUMAN_GEOGRAPHY_CHAPTER,
+  MPSCG_HUMAN_GEOGRAPHY_NOTES,
+  MPSCG_HUMAN_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/human-geography/_data";
+import {
+  MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER,
+  MPSCG_PHYSICAL_GEOGRAPHY_NOTES,
+  MPSCG_PHYSICAL_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/physical-geography/_data";
+import {
+  MPSCS_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+  MPSCS_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+  MPSCS_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/geography-of-maharashtra/_data";
+import {
+  MPSCS_GEOGRAPHY_OF_INDIA_CHAPTER,
+  MPSCS_GEOGRAPHY_OF_INDIA_NOTES,
+  MPSCS_GEOGRAPHY_OF_INDIA_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/geography-of-india/_data";
+import {
+  MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER,
+  MPSCS_PHYSICAL_GEOGRAPHY_NOTES,
+  MPSCS_PHYSICAL_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/physical-geography/_data";
+import {
+  MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_CHAPTER,
+  MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_NOTES,
+  MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/human-and-economic-geography/_data";
+import {
+  MPSCS_WORLD_GEOGRAPHY_CHAPTER,
+  MPSCS_WORLD_GEOGRAPHY_NOTES,
+  MPSCS_WORLD_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/world-geography/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13670,6 +13715,105 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_ART_AND_CULTURE_CHAPTER,
     notes: MPSCS_ART_AND_CULTURE_NOTES,
     slugs: MPSCS_ART_AND_CULTURE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "geography-of-maharashtra",
+    chipLabel: "Geography of Maharashtra notes",
+    chapter: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "geography-of-india",
+    chipLabel: "Geography of India notes",
+    chapter: MPSCG_GEOGRAPHY_OF_INDIA_CHAPTER,
+    notes: MPSCG_GEOGRAPHY_OF_INDIA_NOTES,
+    slugs: MPSCG_GEOGRAPHY_OF_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "human-geography",
+    chipLabel: "Human Geography notes",
+    chapter: MPSCG_HUMAN_GEOGRAPHY_CHAPTER,
+    notes: MPSCG_HUMAN_GEOGRAPHY_NOTES,
+    slugs: MPSCG_HUMAN_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "physical-geography",
+    chipLabel: "Physical Geography notes",
+    chapter: MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER,
+    notes: MPSCG_PHYSICAL_GEOGRAPHY_NOTES,
+    slugs: MPSCG_PHYSICAL_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "geography-of-maharashtra",
+    chipLabel: "Geography of Maharashtra notes",
+    chapter: MPSCS_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCS_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCS_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "geography-of-india",
+    chipLabel: "Geography of India notes",
+    chapter: MPSCS_GEOGRAPHY_OF_INDIA_CHAPTER,
+    notes: MPSCS_GEOGRAPHY_OF_INDIA_NOTES,
+    slugs: MPSCS_GEOGRAPHY_OF_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "physical-geography",
+    chipLabel: "Physical Geography notes",
+    chapter: MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER,
+    notes: MPSCS_PHYSICAL_GEOGRAPHY_NOTES,
+    slugs: MPSCS_PHYSICAL_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "human-and-economic-geography",
+    chipLabel: "Human and Economic Geography notes",
+    chapter: MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_CHAPTER,
+    notes: MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_NOTES,
+    slugs: MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "world-geography",
+    chipLabel: "World Geography notes",
+    chapter: MPSCS_WORLD_GEOGRAPHY_CHAPTER,
+    notes: MPSCS_WORLD_GEOGRAPHY_NOTES,
+    slugs: MPSCS_WORLD_GEOGRAPHY_SLUGS,
   },
 ];
 

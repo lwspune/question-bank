@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 865
+ * Entries: 874
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -429,11 +429,20 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mht-cet-physics/thermodynamics": "2026-11-20T09:37:25+05:30",
   "/notes/mht-cet-physics/units-and-measurement": "2026-11-20T09:12:47+05:30",
   "/notes/mht-cet-physics/wave-optics": "2026-11-20T09:27:35+05:30",
+  "/notes/mpsc-group-b-c-geography/geography-of-india": "2026-12-14T14:17:00+05:30",
+  "/notes/mpsc-group-b-c-geography/geography-of-maharashtra": "2026-12-14T13:51:34+05:30",
+  "/notes/mpsc-group-b-c-geography/human-geography": "2026-12-14T14:58:41+05:30",
+  "/notes/mpsc-group-b-c-geography/physical-geography": "2026-12-14T14:58:41+05:30",
   "/notes/mpsc-group-b-c-history/british-rule": "2026-12-14T12:15:12+05:30",
   "/notes/mpsc-group-b-c-history/history-of-maharashtra": "2026-12-14T12:15:12+05:30",
   "/notes/mpsc-group-b-c-history/indian-national-movement": "2026-12-14T12:31:35+05:30",
   "/notes/mpsc-group-b-c-history/post-independence-india": "2026-12-14T11:28:28+05:30",
   "/notes/mpsc-group-b-c-history/socio-religious-reform": "2026-12-14T12:15:12+05:30",
+  "/notes/mpsc-state-services-geography/geography-of-india": "2026-12-14T15:20:57+05:30",
+  "/notes/mpsc-state-services-geography/geography-of-maharashtra": "2026-12-14T15:08:32+05:30",
+  "/notes/mpsc-state-services-geography/human-and-economic-geography": "2026-12-14T15:39:00+05:30",
+  "/notes/mpsc-state-services-geography/physical-geography": "2026-12-14T15:30:42+05:30",
+  "/notes/mpsc-state-services-geography/world-geography": "2026-12-14T15:39:00+05:30",
   "/notes/mpsc-state-services-history/ancient-india": "2026-12-14T12:52:50+05:30",
   "/notes/mpsc-state-services-history/art-and-culture": "2026-12-14T13:24:43+05:30",
   "/notes/mpsc-state-services-history/british-rule": "2026-12-14T13:24:43+05:30",

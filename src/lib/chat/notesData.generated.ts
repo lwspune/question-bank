@@ -895,5 +895,14 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-history/socio-religious-reform",
   "mpsc-state-services-history/post-independence-india",
   "mpsc-state-services-history/british-rule",
-  "mpsc-state-services-history/art-and-culture"
+  "mpsc-state-services-history/art-and-culture",
+  "mpsc-group-b-c-geography/geography-of-maharashtra",
+  "mpsc-group-b-c-geography/geography-of-india",
+  "mpsc-group-b-c-geography/human-geography",
+  "mpsc-group-b-c-geography/physical-geography",
+  "mpsc-state-services-geography/geography-of-maharashtra",
+  "mpsc-state-services-geography/geography-of-india",
+  "mpsc-state-services-geography/physical-geography",
+  "mpsc-state-services-geography/human-and-economic-geography",
+  "mpsc-state-services-geography/world-geography"
 ];

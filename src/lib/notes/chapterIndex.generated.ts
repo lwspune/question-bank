@@ -18001,5 +18001,189 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 12
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "geography-of-maharashtra",
+    "chipLabel": "Geography of Maharashtra notes",
+    "slugs": [
+      "mpscg-gm-location",
+      "mpscg-gm-relief",
+      "mpscg-gm-konkan",
+      "mpscg-gm-rivers",
+      "mpscg-gm-climate",
+      "mpscg-gm-nature",
+      "mpscg-gm-power",
+      "mpscg-gm-economy",
+      "mpscg-gm-population",
+      "mpscg-gm-places"
+    ],
+    "chapterName": "Geography of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 26,
+      "traps": 52
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "geography-of-india",
+    "chipLabel": "Geography of India notes",
+    "slugs": [
+      "mpscg-gi-location",
+      "mpscg-gi-relief",
+      "mpscg-gi-rivers",
+      "mpscg-gi-climate",
+      "mpscg-gi-soils",
+      "mpscg-gi-agriculture",
+      "mpscg-gi-industry",
+      "mpscg-gi-population"
+    ],
+    "chapterName": "Geography of India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "human-geography",
+    "chipLabel": "Human Geography notes",
+    "slugs": [
+      "mpscg-hg-population",
+      "mpscg-hg-settlements"
+    ],
+    "chapterName": "Human Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "physical-geography",
+    "chipLabel": "Physical Geography notes",
+    "slugs": [
+      "mpscg-pg-earth",
+      "mpscg-pg-atmosphere"
+    ],
+    "chapterName": "Physical Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "geography-of-maharashtra",
+    "chipLabel": "Geography of Maharashtra notes",
+    "slugs": [
+      "mpscs-gm-relief",
+      "mpscs-gm-resources",
+      "mpscs-gm-population"
+    ],
+    "chapterName": "Geography of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "geography-of-india",
+    "chipLabel": "Geography of India notes",
+    "slugs": [
+      "mpscs-gi-location",
+      "mpscs-gi-relief",
+      "mpscs-gi-rivers",
+      "mpscs-gi-climate",
+      "mpscs-gi-resources",
+      "mpscs-gi-population"
+    ],
+    "chapterName": "Geography of India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "physical-geography",
+    "chipLabel": "Physical Geography notes",
+    "slugs": [
+      "mpscs-pg-earth",
+      "mpscs-pg-interior",
+      "mpscs-pg-landforms",
+      "mpscs-pg-atmosphere",
+      "mpscs-pg-winds"
+    ],
+    "chapterName": "Physical Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "human-and-economic-geography",
+    "chipLabel": "Human and Economic Geography notes",
+    "slugs": [
+      "mpscs-he-economic",
+      "mpscs-he-human"
+    ],
+    "chapterName": "Human and Economic Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "world-geography",
+    "chipLabel": "World Geography notes",
+    "slugs": [
+      "mpscs-wg-countries",
+      "mpscs-wg-physical"
+    ],
+    "chapterName": "World Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
   }
 ];
