@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 928
+ * Entries: 938
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -171,6 +171,16 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
+  "/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/amines": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/biomolecules": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/chemical-kinetics": "2026-12-15T03:24:40+05:30",
+  "/notes/cuet-ug-chemistry/coordination-compounds": "2026-12-15T03:49:29+05:30",
+  "/notes/cuet-ug-chemistry/d-and-f-block-elements": "2026-12-15T03:49:29+05:30",
+  "/notes/cuet-ug-chemistry/electrochemistry": "2026-12-15T03:24:40+05:30",
+  "/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes": "2026-12-15T03:49:29+05:30",
+  "/notes/cuet-ug-chemistry/solutions": "2026-12-15T03:24:40+05:30",
   "/notes/cuet-ug-physics/alternating-current": "2026-12-15T02:03:56+05:30",
   "/notes/cuet-ug-physics/atoms": "2026-12-15T02:36:31+05:30",
   "/notes/cuet-ug-physics/current-electricity": "2026-12-15T01:02:24+05:30",
