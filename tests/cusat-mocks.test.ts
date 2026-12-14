@@ -4,11 +4,11 @@ import { CUSAT_MOCK_PAPERS, CUSAT_REPEATS, cusatSittings, deriveCusatSittings } 
 import { CUSAT_PAPERS } from "../scripts/inst/config";
 
 describe("CUSAT CAT blueprint", () => {
-  it("is the printed paper: Physics 75, Chemistry 60, Mathematics 90, +3/-1, 3 hours", () => {
+  it("is the printed paper: Physics 75, Chemistry 60, Mathematics 90, +4/-1 (900 marks), 3 hours", () => {
     expect(CUSAT_CAT_PAPER.examName).toBe("CUSAT CAT");
     expect(CUSAT_CAT_PAPER.examSlug).toBe("cusat-cat");
     expect(CUSAT_CAT_PAPER.durationSecs).toBe(180 * 60);
-    expect(CUSAT_CAT_PAPER.marking).toEqual({ correct: 3, wrong: -1 });
+    expect(CUSAT_CAT_PAPER.marking).toEqual({ correct: 4, wrong: -1 });
     expect(CUSAT_CAT_PAPER.sections.map((s) => [s.label, s.count])).toEqual([
       ["Physics", 75],
       ["Chemistry", 60],

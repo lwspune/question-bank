@@ -1941,8 +1941,9 @@ export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPap
 }
 
 /**
- * CUSAT CAT (Cochin University), B.Tech paper: one 225-question MCQ paper per shift, 3 hours,
- * +3 right / -1 wrong (CUSAT's prospectus). Printed order Physics 1-75, Chemistry 76-135,
+ * CUSAT CAT (Cochin University), B.Tech paper (Test Code 101): one 225-question MCQ paper per
+ * shift, 3 hours, +4 right / -1 wrong, 900 marks (CUSAT's prospectus as our /blog article reads it;
+ * some third-party pages still quote +3 from the older 300-question paper). Printed order Physics 1-75, Chemistry 76-135,
  * Mathematics 136-225. One mock per shift (scripts/mocks/cusatSittings.ts).
  */
 export const CUSAT_CAT_PAPER: MockPaperBlueprint = {
@@ -1951,7 +1952,7 @@ export const CUSAT_CAT_PAPER: MockPaperBlueprint = {
   examSlug: "cusat-cat",
   paperLabel: "CUSAT CAT B.Tech",
   durationSecs: 180 * 60,
-  marking: { correct: 3, wrong: -1 },
+  marking: { correct: 4, wrong: -1 },
   sections: [
     { key: "physics", label: "Physics", subjects: ["Physics"], count: 75 },
     { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 60 },

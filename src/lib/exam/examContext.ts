@@ -1431,7 +1431,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   {
     slug: "cusat-cat",
     // CUSAT CAT, Cochin University's B.Tech entrance: one 225-question MCQ paper per shift
-    // (Physics 1-75, Chemistry 76-135, Mathematics 136-225; +3/-1, 3 hours). CUSAT's own papers
+    // (Physics 1-75, Chemistry 76-135, Mathematics 136-225; +4/-1, 900 marks, 3 hours). CUSAT's own papers
     // for the 5 shifts of 2024 and the 4 of 2025 (2,025 q), keyed from the key CUSAT prints at the
     // back of each paper, every answer worked blind first (scripts/inst/). Added 2026-12-14.
     tier: "senior",
