@@ -439,7 +439,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-history/post-independence-india": "2026-12-14T11:28:28+05:30",
   "/notes/mpsc-group-b-c-history/socio-religious-reform": "2026-12-14T12:15:12+05:30",
   "/notes/mpsc-state-services-geography/geography-of-india": "2026-12-14T15:20:57+05:30",
-  "/notes/mpsc-state-services-geography/geography-of-maharashtra": "2026-12-14T15:08:32+05:30",
+  "/notes/mpsc-state-services-geography/geography-of-maharashtra": "2026-12-14T15:45:07+05:30",
   "/notes/mpsc-state-services-geography/human-and-economic-geography": "2026-12-14T15:39:00+05:30",
   "/notes/mpsc-state-services-geography/physical-geography": "2026-12-14T15:30:42+05:30",
   "/notes/mpsc-state-services-geography/world-geography": "2026-12-14T15:39:00+05:30",
