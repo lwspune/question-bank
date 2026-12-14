@@ -19,17 +19,29 @@ import { readAllPages, PAGE_SIZE } from "./readAllPages";
 /** Ids per request: ~7.5 KB of uuids, well inside the URL limit. */
 export const ID_CHUNK = 200;
 
+/**
+ * `concurrency` (default 1, one chunk after another) lets a request a student is waiting on read
+ * a few chunks at once; the rows still come back in chunk order. Keep it small (the database is
+ * shared): 4 is plenty.
+ */
 export async function readInChunks<T>(
   ids: readonly string[],
   read: (ids: string[], from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
-  opts: { chunk?: number; pageSize?: number } = {}
+  opts: { chunk?: number; pageSize?: number; concurrency?: number } = {}
 ): Promise<T[]> {
   const unique = [...new Set(ids)];
   const chunk = opts.chunk ?? ID_CHUNK;
-  const out: T[] = [];
-  for (let i = 0; i < unique.length; i += chunk) {
-    const part = unique.slice(i, i + chunk);
-    out.push(...(await readAllPages<T>((from, to) => read(part, from, to), opts.pageSize ?? PAGE_SIZE)));
-  }
-  return out;
+  const parts: string[][] = [];
+  for (let i = 0; i < unique.length; i += chunk) parts.push(unique.slice(i, i + chunk));
+  const results: T[][] = new Array(parts.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < parts.length) {
+      const k = next++;
+      results[k] = await readAllPages<T>((from, to) => read(parts[k], from, to), opts.pageSize ?? PAGE_SIZE);
+    }
+  };
+  const workers = Math.max(1, Math.min(opts.concurrency ?? 1, parts.length));
+  await Promise.all(Array.from({ length: workers }, worker));
+  return results.flat();
 }

@@ -60,6 +60,38 @@ describe("readInChunks", () => {
     expect(f.calls.map((c) => c.ids.length)).toEqual([2, 2, 1]);
   });
 
+  // A request path that must answer fast (a student waiting on a tap) reads chunks a few at a
+  // time instead of one after another; the rows still come back in id order.
+  it("reads up to `concurrency` chunks at once, rows in chunk order", async () => {
+    let inFlight = 0;
+    let most = 0;
+    const read = async (part: string[], from: number, to: number) => {
+      inFlight++;
+      most = Math.max(most, inFlight);
+      // Later chunks finish first, so order must come from the chunk, not the finish.
+      await new Promise((r) => setTimeout(r, 30 - Number(part[0].split("-")[1]) / 10));
+      inFlight--;
+      return { data: part.map((id) => ({ id })).slice(from, to + 1), error: null };
+    };
+    const rows = await readInChunks(ids(1000), read, { concurrency: 3 });
+    expect(most).toBe(3);
+    expect(rows.map((r) => r.id)).toEqual(ids(1000));
+  });
+
+  it("reads one chunk at a time by default", async () => {
+    let inFlight = 0;
+    let most = 0;
+    const read = async (part: string[]) => {
+      inFlight++;
+      most = Math.max(most, inFlight);
+      await new Promise((r) => setTimeout(r, 1));
+      inFlight--;
+      return { data: part.map((id) => ({ id })), error: null };
+    };
+    await readInChunks(ids(600), read);
+    expect(most).toBe(1);
+  });
+
   it("throws the query's error instead of returning a short list", async () => {
     const read = async () => ({ data: null, error: { message: "boom" } });
     await expect(readInChunks(["a"], read)).rejects.toThrow("boom");
