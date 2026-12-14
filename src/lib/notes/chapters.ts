@@ -4181,6 +4181,11 @@ import {
   HSC_BI_PG_NOTES,
   HSC_BI_PG_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/plant-growth-and-mineral-nutrition/_data";
+import {
+  HSC_BI_RC_CHAPTER,
+  HSC_BI_RC_NOTES,
+  HSC_BI_RC_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/respiration-and-circulation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13430,6 +13435,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_PG_CHAPTER,
     notes: HSC_BI_PG_NOTES,
     slugs: HSC_BI_PG_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "respiration-and-circulation",
+    chipLabel: "Respiration and Circulation notes",
+    chapter: HSC_BI_RC_CHAPTER,
+    notes: HSC_BI_RC_NOTES,
+    slugs: HSC_BI_RC_SLUGS,
   },
 ];
 

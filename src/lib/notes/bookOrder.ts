@@ -273,6 +273,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "origin-and-evolution-of-life": { cls: 12, chapterNo: 5, book: "XII 5 Origin and Evolution of Life" },
     "plant-water-relation": { cls: 12, chapterNo: 6, book: "XII 6 Plant Water Relation" },
     "plant-growth-and-mineral-nutrition": { cls: 12, chapterNo: 7, book: "XII 7 Plant Growth and Mineral Nutrition" },
+    "respiration-and-circulation": { cls: 12, chapterNo: 8, book: "XII 8 Respiration and Circulation" },
     "human-health-and-diseases": { cls: 12, chapterNo: 10, book: "XII 10 Human Health and Diseases" },
     "enhancement-of-food-production": { cls: 12, chapterNo: 11, book: "XII 11 Enhancement of Food Production" },
     biotechnology: { cls: 12, chapterNo: 12, book: "XII 12 Biotechnology" },
