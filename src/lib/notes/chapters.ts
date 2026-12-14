@@ -4356,6 +4356,11 @@ import {
   MPSCG_INDIAN_CONSTITUTION_NOTES,
   MPSCG_INDIAN_CONSTITUTION_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-polity/indian-constitution/_data";
+import {
+  MPSCG_LOCAL_SELF_GOVERNMENT_CHAPTER,
+  MPSCG_LOCAL_SELF_GOVERNMENT_NOTES,
+  MPSCG_LOCAL_SELF_GOVERNMENT_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/local-self-government/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13990,6 +13995,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_INDIAN_CONSTITUTION_CHAPTER,
     notes: MPSCG_INDIAN_CONSTITUTION_NOTES,
     slugs: MPSCG_INDIAN_CONSTITUTION_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "local-self-government",
+    chipLabel: "Local Self-Government notes",
+    chapter: MPSCG_LOCAL_SELF_GOVERNMENT_CHAPTER,
+    notes: MPSCG_LOCAL_SELF_GOVERNMENT_NOTES,
+    slugs: MPSCG_LOCAL_SELF_GOVERNMENT_SLUGS,
   },
 ];
 

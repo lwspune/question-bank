@@ -18434,5 +18434,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 35,
       "traps": 70
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "local-self-government",
+    "chipLabel": "Local Self-Government notes",
+    "slugs": [
+      "mpscg-ls-origins",
+      "mpscg-ls-amendment",
+      "mpscg-ls-sabha",
+      "mpscg-ls-sevak",
+      "mpscg-ls-urban"
+    ],
+    "chapterName": "Local Self-Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 20
+    }
   }
 ];

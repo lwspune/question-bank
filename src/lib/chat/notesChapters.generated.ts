@@ -918,4 +918,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-general-science/health-and-diseases","examName":"MPSC State Services Prelims","chapterName":"Health and Diseases","slugs":["mpscs-hd-diseases","mpscs-hd-nutrition"]},
   {"key":"mpsc-state-services-general-science/science-and-technology","examName":"MPSC State Services Prelims","chapterName":"Science and Technology","slugs":["mpscs-st-technology"]},
   {"key":"mpsc-group-b-c-polity/indian-constitution","examName":"MPSC Group B & C Prelims","chapterName":"Indian Constitution","slugs":["mpscg-ic-making","mpscg-ic-sources","mpscg-ic-preamble","mpscg-ic-union","mpscg-ic-equality","mpscg-ic-liberty","mpscg-ic-directives","mpscg-ic-duties","mpscg-ic-parliament","mpscg-ic-governor","mpscg-ic-chief-minister","mpscg-ic-legislature","mpscg-ic-courts","mpscg-ic-bodies","mpscg-ic-amendments"]},
+  {"key":"mpsc-group-b-c-polity/local-self-government","examName":"MPSC Group B & C Prelims","chapterName":"Local Self-Government","slugs":["mpscg-ls-origins","mpscg-ls-amendment","mpscg-ls-sabha","mpscg-ls-sevak","mpscg-ls-urban"]},
 ];

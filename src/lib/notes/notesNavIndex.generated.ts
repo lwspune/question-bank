@@ -6401,5 +6401,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Polity",
     "chapterSlug": "indian-constitution",
     "subtopicCount": 15
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "local-self-government",
+    "subtopicCount": 5
   }
 ];
