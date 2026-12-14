@@ -6065,5 +6065,110 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RMS Class 9 Hindi",
     "chapterSlug": "vocabulary",
     "subtopicCount": 1
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "biotechnology",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "ecosystems-and-energy-flow",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "reproduction-in-lower-and-higher-plants",
+    "subtopicCount": 15
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "inheritance-and-variation",
+    "subtopicCount": 12
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "biodiversity-conservation-and-environmental-issues",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "enhancement-of-food-production",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "human-health-and-diseases",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "reproduction-in-lower-and-higher-animals",
+    "subtopicCount": 14
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "origin-and-evolution-of-life",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "plant-water-relation",
+    "subtopicCount": 13
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "plant-growth-and-mineral-nutrition",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "respiration-and-circulation",
+    "subtopicCount": 17
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 8
   }
 ];

@@ -17345,5 +17345,392 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "biotechnology",
+    "chipLabel": "Biotechnology notes",
+    "slugs": [
+      "hscb-bt-principles",
+      "hscb-bt-methodology",
+      "hscb-bt-applications",
+      "hscb-bt-biopatent"
+    ],
+    "chapterName": "Biotechnology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "ecosystems-and-energy-flow",
+    "chipLabel": "Ecosystems and Energy Flow notes",
+    "slugs": [
+      "hscb-ee-ecosystem",
+      "hscb-ee-energy-flow",
+      "hscb-ee-pyramids",
+      "hscb-ee-nutrient-cycles",
+      "hscb-ee-succession"
+    ],
+    "chapterName": "Ecosystems and Energy Flow",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "reproduction-in-lower-and-higher-plants",
+    "chipLabel": "Reproduction in Lower and Higher Plants notes",
+    "slugs": [
+      "hscb-rp-asexual",
+      "hscb-rp-sexual",
+      "hscb-rp-microsporogenesis",
+      "hscb-rp-ovule",
+      "hscb-rp-megasporogenesis",
+      "hscb-rp-pollination",
+      "hscb-rp-outbreeding",
+      "hscb-rp-pistil",
+      "hscb-rp-fertilization",
+      "hscb-rp-endosperm",
+      "hscb-rp-embryo",
+      "hscb-rp-seed",
+      "hscb-rp-apomixis",
+      "hscb-rp-parthenocarpy",
+      "hscb-rp-polyembryony"
+    ],
+    "chapterName": "Reproduction in Lower and Higher Plants",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 28,
+      "traps": 64
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "inheritance-and-variation",
+    "chipLabel": "Inheritance and Variation notes",
+    "slugs": [
+      "hscb-iv-heredity",
+      "hscb-iv-terminology",
+      "hscb-iv-laws",
+      "hscb-iv-crosses",
+      "hscb-iv-deviations",
+      "hscb-iv-theory",
+      "hscb-iv-chromosomes",
+      "hscb-iv-linkage",
+      "hscb-iv-autosomal",
+      "hscb-iv-sex-linked",
+      "hscb-iv-sex-determination",
+      "hscb-iv-disorders"
+    ],
+    "chapterName": "Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 22,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "hscb-op-environment",
+      "hscb-op-abiotic",
+      "hscb-op-adaptation",
+      "hscb-op-population",
+      "hscb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "biodiversity-conservation-and-environmental-issues",
+    "chipLabel": "Biodiversity, Conservation and Environmental Issues notes",
+    "slugs": [
+      "hscb-bc-levels",
+      "hscb-bc-patterns",
+      "hscb-bc-loss",
+      "hscb-bc-conservation",
+      "hscb-bc-pollution",
+      "hscb-bc-greenhouse",
+      "hscb-bc-ozone",
+      "hscb-bc-deforestation"
+    ],
+    "chapterName": "Biodiversity, Conservation and Environmental Issues",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 14,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "enhancement-of-food-production",
+    "chipLabel": "Enhancement of Food Production notes",
+    "slugs": [
+      "hscb-ef-breeding",
+      "hscb-ef-tissue-culture",
+      "hscb-ef-scp",
+      "hscb-ef-animal-husbandry",
+      "hscb-ef-household",
+      "hscb-ef-industrial",
+      "hscb-ef-sewage",
+      "hscb-ef-biogas",
+      "hscb-ef-biocontrol",
+      "hscb-ef-biofertilizers"
+    ],
+    "chapterName": "Enhancement of Food Production",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "human-health-and-diseases",
+    "chipLabel": "Human Health and Diseases notes",
+    "slugs": [
+      "hscb-hh-immunity",
+      "hscb-hh-antibody",
+      "hscb-hh-diseases",
+      "hscb-hh-adolescence",
+      "hscb-hh-addiction",
+      "hscb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Diseases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "reproduction-in-lower-and-higher-animals",
+    "chipLabel": "Reproduction in Lower and Higher Animals notes",
+    "slugs": [
+      "hscb-ra-asexual",
+      "hscb-ra-sexual",
+      "hscb-ra-menstrual",
+      "hscb-ra-gametogenesis",
+      "hscb-ra-fertilization",
+      "hscb-ra-embryonic",
+      "hscb-ra-pregnancy",
+      "hscb-ra-placenta",
+      "hscb-ra-parturition",
+      "hscb-ra-lactation",
+      "hscb-ra-health",
+      "hscb-ra-birth-control",
+      "hscb-ra-stds",
+      "hscb-ra-infertility"
+    ],
+    "chapterName": "Reproduction in Lower and Higher Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 27,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "hscb-mb-genetic-material",
+      "hscb-mb-packaging",
+      "hscb-mb-replication",
+      "hscb-mb-protein-synthesis",
+      "hscb-mb-operon",
+      "hscb-mb-genomics",
+      "hscb-mb-hgp",
+      "hscb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "origin-and-evolution-of-life",
+    "chipLabel": "Origin and Evolution of Life notes",
+    "slugs": [
+      "hscb-oe-chemical",
+      "hscb-oe-organic",
+      "hscb-oe-darwinism",
+      "hscb-oe-mutation",
+      "hscb-oe-modern",
+      "hscb-oe-mechanism",
+      "hscb-oe-hardy-weinberg",
+      "hscb-oe-adaptive",
+      "hscb-oe-evidences",
+      "hscb-oe-geological",
+      "hscb-oe-human"
+    ],
+    "chapterName": "Origin and Evolution of Life",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 17,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "plant-water-relation",
+    "chipLabel": "Plant Water Relation notes",
+    "slugs": [
+      "hscb-pw-properties",
+      "hscb-pw-root",
+      "hscb-pw-soil-water",
+      "hscb-pw-absorption",
+      "hscb-pw-water-potential",
+      "hscb-pw-plasmolysis",
+      "hscb-pw-path",
+      "hscb-pw-mechanism",
+      "hscb-pw-translocation",
+      "hscb-pw-minerals",
+      "hscb-pw-food",
+      "hscb-pw-transpiration",
+      "hscb-pw-stomata"
+    ],
+    "chapterName": "Plant Water Relation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 19,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "plant-growth-and-mineral-nutrition",
+    "chipLabel": "Plant Growth and Mineral Nutrition notes",
+    "slugs": [
+      "hscb-pg-plant-growth",
+      "hscb-pg-phases",
+      "hscb-pg-growth-rate",
+      "hscb-pg-growth-curve",
+      "hscb-pg-differentiation",
+      "hscb-pg-plasticity",
+      "hscb-pg-hormones",
+      "hscb-pg-photoperiodism",
+      "hscb-pg-vernalization",
+      "hscb-pg-mineral",
+      "hscb-pg-nitrogen"
+    ],
+    "chapterName": "Plant Growth and Mineral Nutrition",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 16,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "respiration-and-circulation",
+    "chipLabel": "Respiration and Circulation notes",
+    "slugs": [
+      "hscb-rc-organs",
+      "hscb-rc-respiratory-system",
+      "hscb-rc-mechanism",
+      "hscb-rc-modified",
+      "hscb-rc-disorders",
+      "hscb-rc-transportation",
+      "hscb-rc-circulation-animals",
+      "hscb-rc-human-circulatory",
+      "hscb-rc-rbc",
+      "hscb-rc-wbc",
+      "hscb-rc-platelets",
+      "hscb-rc-heart",
+      "hscb-rc-working",
+      "hscb-rc-vessels",
+      "hscb-rc-bp",
+      "hscb-rc-ecg",
+      "hscb-rc-lymph"
+    ],
+    "chapterName": "Respiration and Circulation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 24,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mh-hsc-12-biology",
+    "subjectDisplay": "HSC Biology",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "hscb-cc-planaria",
+      "hscb-cc-neural-tissue",
+      "hscb-cc-synapse",
+      "hscb-cc-transmission",
+      "hscb-cc-human-nervous",
+      "hscb-cc-sensory",
+      "hscb-cc-disorders",
+      "hscb-cc-endocrine"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 22
+    }
   }
 ];

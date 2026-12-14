@@ -4116,6 +4116,81 @@ import {
   RMS9_HINDI_VOCABULARY_NOTES,
   RMS9_HINDI_VOCABULARY_SLUGS,
 } from "@/app/notes/rms-cet-9-hindi/vocabulary/_data";
+import {
+  HSC_BI_BT_CHAPTER,
+  HSC_BI_BT_NOTES,
+  HSC_BI_BT_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/biotechnology/_data";
+import {
+  HSC_BI_EE_CHAPTER,
+  HSC_BI_EE_NOTES,
+  HSC_BI_EE_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/ecosystems-and-energy-flow/_data";
+import {
+  HSC_BI_RP_CHAPTER,
+  HSC_BI_RP_NOTES,
+  HSC_BI_RP_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/reproduction-in-lower-and-higher-plants/_data";
+import {
+  HSC_BI_IV_CHAPTER,
+  HSC_BI_IV_NOTES,
+  HSC_BI_IV_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/inheritance-and-variation/_data";
+import {
+  HSC_BI_OP_CHAPTER,
+  HSC_BI_OP_NOTES,
+  HSC_BI_OP_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/organisms-and-populations/_data";
+import {
+  HSC_BI_BC_CHAPTER,
+  HSC_BI_BC_NOTES,
+  HSC_BI_BC_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/biodiversity-conservation-and-environmental-issues/_data";
+import {
+  HSC_BI_EF_CHAPTER,
+  HSC_BI_EF_NOTES,
+  HSC_BI_EF_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/enhancement-of-food-production/_data";
+import {
+  HSC_BI_HH_CHAPTER,
+  HSC_BI_HH_NOTES,
+  HSC_BI_HH_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/human-health-and-diseases/_data";
+import {
+  HSC_BI_RA_CHAPTER,
+  HSC_BI_RA_NOTES,
+  HSC_BI_RA_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/reproduction-in-lower-and-higher-animals/_data";
+import {
+  HSC_BI_MB_CHAPTER,
+  HSC_BI_MB_NOTES,
+  HSC_BI_MB_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/molecular-basis-of-inheritance/_data";
+import {
+  HSC_BI_OE_CHAPTER,
+  HSC_BI_OE_NOTES,
+  HSC_BI_OE_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/origin-and-evolution-of-life/_data";
+import {
+  HSC_BI_PW_CHAPTER,
+  HSC_BI_PW_NOTES,
+  HSC_BI_PW_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/plant-water-relation/_data";
+import {
+  HSC_BI_PG_CHAPTER,
+  HSC_BI_PG_NOTES,
+  HSC_BI_PG_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/plant-growth-and-mineral-nutrition/_data";
+import {
+  HSC_BI_RC_CHAPTER,
+  HSC_BI_RC_NOTES,
+  HSC_BI_RC_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/respiration-and-circulation/_data";
+import {
+  HSC_BI_CC_CHAPTER,
+  HSC_BI_CC_NOTES,
+  HSC_BI_CC_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/control-and-coordination/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13222,6 +13297,171 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS9_HINDI_VOCABULARY_CHAPTER,
     notes: RMS9_HINDI_VOCABULARY_NOTES,
     slugs: RMS9_HINDI_VOCABULARY_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "biotechnology",
+    chipLabel: "Biotechnology notes",
+    chapter: HSC_BI_BT_CHAPTER,
+    notes: HSC_BI_BT_NOTES,
+    slugs: HSC_BI_BT_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "ecosystems-and-energy-flow",
+    chipLabel: "Ecosystems and Energy Flow notes",
+    chapter: HSC_BI_EE_CHAPTER,
+    notes: HSC_BI_EE_NOTES,
+    slugs: HSC_BI_EE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "reproduction-in-lower-and-higher-plants",
+    chipLabel: "Reproduction in Lower and Higher Plants notes",
+    chapter: HSC_BI_RP_CHAPTER,
+    notes: HSC_BI_RP_NOTES,
+    slugs: HSC_BI_RP_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "inheritance-and-variation",
+    chipLabel: "Inheritance and Variation notes",
+    chapter: HSC_BI_IV_CHAPTER,
+    notes: HSC_BI_IV_NOTES,
+    slugs: HSC_BI_IV_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: HSC_BI_OP_CHAPTER,
+    notes: HSC_BI_OP_NOTES,
+    slugs: HSC_BI_OP_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "biodiversity-conservation-and-environmental-issues",
+    chipLabel: "Biodiversity, Conservation and Environmental Issues notes",
+    chapter: HSC_BI_BC_CHAPTER,
+    notes: HSC_BI_BC_NOTES,
+    slugs: HSC_BI_BC_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "enhancement-of-food-production",
+    chipLabel: "Enhancement of Food Production notes",
+    chapter: HSC_BI_EF_CHAPTER,
+    notes: HSC_BI_EF_NOTES,
+    slugs: HSC_BI_EF_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "human-health-and-diseases",
+    chipLabel: "Human Health and Diseases notes",
+    chapter: HSC_BI_HH_CHAPTER,
+    notes: HSC_BI_HH_NOTES,
+    slugs: HSC_BI_HH_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "reproduction-in-lower-and-higher-animals",
+    chipLabel: "Reproduction in Lower and Higher Animals notes",
+    chapter: HSC_BI_RA_CHAPTER,
+    notes: HSC_BI_RA_NOTES,
+    slugs: HSC_BI_RA_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "molecular-basis-of-inheritance",
+    chipLabel: "Molecular Basis of Inheritance notes",
+    chapter: HSC_BI_MB_CHAPTER,
+    notes: HSC_BI_MB_NOTES,
+    slugs: HSC_BI_MB_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "origin-and-evolution-of-life",
+    chipLabel: "Origin and Evolution of Life notes",
+    chapter: HSC_BI_OE_CHAPTER,
+    notes: HSC_BI_OE_NOTES,
+    slugs: HSC_BI_OE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "plant-water-relation",
+    chipLabel: "Plant Water Relation notes",
+    chapter: HSC_BI_PW_CHAPTER,
+    notes: HSC_BI_PW_NOTES,
+    slugs: HSC_BI_PW_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "plant-growth-and-mineral-nutrition",
+    chipLabel: "Plant Growth and Mineral Nutrition notes",
+    chapter: HSC_BI_PG_CHAPTER,
+    notes: HSC_BI_PG_NOTES,
+    slugs: HSC_BI_PG_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "respiration-and-circulation",
+    chipLabel: "Respiration and Circulation notes",
+    chapter: HSC_BI_RC_CHAPTER,
+    notes: HSC_BI_RC_NOTES,
+    slugs: HSC_BI_RC_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "control-and-coordination",
+    chipLabel: "Control and Coordination notes",
+    chapter: HSC_BI_CC_CHAPTER,
+    notes: HSC_BI_CC_NOTES,
+    slugs: HSC_BI_CC_SLUGS,
   },
 ];
 

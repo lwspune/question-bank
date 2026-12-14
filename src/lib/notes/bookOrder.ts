@@ -263,6 +263,25 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "introduction-to-polymer-chemistry": { cls: 12, chapterNo: 15, book: "XII 15 Introduction to Polymer Chemistry" },
     "green-chemistry-and-nanochemistry": { cls: 12, chapterNo: 16, book: "XII 16 Green Chemistry and Nanochemistry" },
   },
+  // Maharashtra HSC Class 12 Biology (board notes, 2026-12-14): the Balbharati Std XII book,
+  // chapters 1 to 15. Add each chapter as it ships.
+  "mh-hsc-12-biology": {
+    "reproduction-in-lower-and-higher-plants": { cls: 12, chapterNo: 1, book: "XII 1 Reproduction in Lower and Higher Plants" },
+    "reproduction-in-lower-and-higher-animals": { cls: 12, chapterNo: 2, book: "XII 2 Reproduction in Lower and Higher Animals" },
+    "inheritance-and-variation": { cls: 12, chapterNo: 3, book: "XII 3 Inheritance and Variation" },
+    "molecular-basis-of-inheritance": { cls: 12, chapterNo: 4, book: "XII 4 Molecular Basis of Inheritance" },
+    "origin-and-evolution-of-life": { cls: 12, chapterNo: 5, book: "XII 5 Origin and Evolution of Life" },
+    "plant-water-relation": { cls: 12, chapterNo: 6, book: "XII 6 Plant Water Relation" },
+    "plant-growth-and-mineral-nutrition": { cls: 12, chapterNo: 7, book: "XII 7 Plant Growth and Mineral Nutrition" },
+    "respiration-and-circulation": { cls: 12, chapterNo: 8, book: "XII 8 Respiration and Circulation" },
+    "control-and-coordination": { cls: 12, chapterNo: 9, book: "XII 9 Control and Coordination" },
+    "human-health-and-diseases": { cls: 12, chapterNo: 10, book: "XII 10 Human Health and Diseases" },
+    "enhancement-of-food-production": { cls: 12, chapterNo: 11, book: "XII 11 Enhancement of Food Production" },
+    biotechnology: { cls: 12, chapterNo: 12, book: "XII 12 Biotechnology" },
+    "organisms-and-populations": { cls: 12, chapterNo: 13, book: "XII 13 Organisms and Populations" },
+    "ecosystems-and-energy-flow": { cls: 12, chapterNo: 14, book: "XII 14 Ecosystems and Energy Flow" },
+    "biodiversity-conservation-and-environmental-issues": { cls: 12, chapterNo: 15, book: "XII 15 Biodiversity, Conservation and Environmental Issues" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {
