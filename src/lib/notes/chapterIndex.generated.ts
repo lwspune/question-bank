@@ -18788,5 +18788,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "cts-cr-equations",
+      "cts-cr-combination",
+      "cts-cr-displacement",
+      "cts-cr-redox",
+      "cts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 5,
+      "traps": 30
+    }
   }
 ];

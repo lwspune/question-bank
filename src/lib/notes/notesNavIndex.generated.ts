@@ -6527,5 +6527,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Economics",
     "chapterSlug": "money-banking-and-finance",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 5
   }
 ];

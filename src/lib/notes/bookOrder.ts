@@ -23,7 +23,7 @@
  * imports this file.
  */
 
-export type BookPosition = { cls: 11 | 12; chapterNo: number; within?: number; book: string };
+export type BookPosition = { cls: 10 | 11 | 12; chapterNo: number; within?: number; book: string };
 
 export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   "mht-cet-maths": {
@@ -330,6 +330,11 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "three-dimensional-geometry": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Three Dimensional Geometry" },
     "linear-programming": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Linear Programming" },
     probability: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Probability" },
+  },
+  // CBSE Class 10 Science (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "cbse-10-science": {
+    "chemical-reactions-and-equations": { cls: 10, chapterNo: 1, book: "NCERT X 1 Chemical Reactions and Equations" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

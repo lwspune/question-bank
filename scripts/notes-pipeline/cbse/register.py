@@ -1,8 +1,8 @@
-"""Register one drafted CBSE Class 12 /notes chapter: index.ts, the NOTES_CHAPTERS entry, the
+"""Register one drafted CBSE (Class 12 or 10) /notes chapter: index.ts, the NOTES_CHAPTERS entry, the
 subject's routes when new, and its NCERT book position.
 
 Usage (repo root): python scripts/notes-pipeline/cbse/register.py <subject> <slug>
-  subject = physics | chemistry | maths
+  subject = physics | chemistry | maths (Class 12) | science10 | maths10 (Class 10, 2026-12-15)
 
 Wraps scripts/notes-pipeline/cds-gk/reg-from-data.py + register.py (2026-11-25, CBSE board notes),
 so the page list is read from the drafted chapter.ts and cannot drift. Idempotent.
@@ -10,10 +10,12 @@ so the page list is read from the drafted chapter.ts and cannot drift. Idempoten
 import io, json, os, re, subprocess, sys
 
 SUBJECTS = {
-    # route suffix: (DB subject name, display, CONST stem, page-prefix stem)
-    "physics": ("Physics", "CBSE Class 12 Physics", "CB_PH", "cbp"),
-    "chemistry": ("Chemistry", "CBSE Class 12 Chemistry", "CB_CH", "cbc"),
-    "maths": ("Mathematics", "CBSE Class 12 Maths", "CB_MA", "cbm"),
+    # key: (DB subject name, display, CONST stem, page-prefix stem, class, route)
+    "physics": ("Physics", "CBSE Class 12 Physics", "CB_PH", "cbp", 12, "cbse-12-physics"),
+    "chemistry": ("Chemistry", "CBSE Class 12 Chemistry", "CB_CH", "cbc", 12, "cbse-12-chemistry"),
+    "maths": ("Mathematics", "CBSE Class 12 Maths", "CB_MA", "cbm", 12, "cbse-12-maths"),
+    "science10": ("Science", "CBSE Class 10 Science", "CT_SC", "cts", 10, "cbse-10-science"),
+    "maths10": ("Mathematics", "CBSE Class 10 Maths", "CT_MA", "ctm", 10, "cbse-10-maths"),
 }
 
 # NCERT Class XII (rationalised) chapter numbers: slug -> (code, chapter no, book chapter title).
@@ -61,12 +63,44 @@ CHAPTERS = {
         "linear-programming": ("lp", 12, "Linear Programming"),
         "probability": ("pr", 13, "Probability"),
     },
+    # NCERT Class X (rationalised, 2023) chapter numbers.
+    "science10": {
+        "chemical-reactions-and-equations": ("cr", 1, "Chemical Reactions and Equations"),
+        "acids-bases-and-salts": ("ab", 2, "Acids, Bases and Salts"),
+        "metals-and-non-metals": ("mn", 3, "Metals and Non-metals"),
+        "carbon-and-its-compounds": ("cc", 4, "Carbon and its Compounds"),
+        "life-processes": ("lp", 5, "Life Processes"),
+        "control-and-coordination": ("co", 6, "Control and Coordination"),
+        "how-do-organisms-reproduce": ("hr", 7, "How do Organisms Reproduce?"),
+        "heredity": ("he", 8, "Heredity"),
+        "light-reflection-and-refraction": ("lr", 9, "Light: Reflection and Refraction"),
+        "the-human-eye-and-the-colourful-world": ("ey", 10, "The Human Eye and the Colourful World"),
+        "electricity": ("el", 11, "Electricity"),
+        "magnetic-effects-of-electric-current": ("me", 12, "Magnetic Effects of Electric Current"),
+        "our-environment": ("oe", 13, "Our Environment"),
+    },
+    "maths10": {
+        "real-numbers": ("rn", 1, "Real Numbers"),
+        "polynomials": ("po", 2, "Polynomials"),
+        "pair-of-linear-equations-in-two-variables": ("pl", 3, "Pair of Linear Equations in Two Variables"),
+        "quadratic-equations": ("qe", 4, "Quadratic Equations"),
+        "arithmetic-progressions": ("ap", 5, "Arithmetic Progressions"),
+        "triangles": ("tr", 6, "Triangles"),
+        "coordinate-geometry": ("cg", 7, "Coordinate Geometry"),
+        "introduction-to-trigonometry": ("it", 8, "Introduction to Trigonometry"),
+        "some-applications-of-trigonometry": ("at", 9, "Some Applications of Trigonometry"),
+        "circles": ("ci", 10, "Circles"),
+        "areas-related-to-circles": ("ar", 11, "Areas Related to Circles"),
+        "surface-areas-and-volumes": ("sv", 12, "Surface Areas and Volumes"),
+        "statistics": ("st", 13, "Statistics"),
+        "probability": ("pr", 14, "Probability"),
+    },
 }
 
 subj, slug = sys.argv[1], sys.argv[2]
-db_subject, display, const_stem, pstem = SUBJECTS[subj]
+db_subject, display, const_stem, pstem, cls, route = SUBJECTS[subj]
 code, no, book = CHAPTERS[subj][slug]
-route = f"cbse-12-{subj}"
+roman = {10: "X", 12: "XII"}[cls]
 prefix, cprefix, const = f"{pstem}-{code}", f"{pstem}{code}", f"{const_stem}_{code.upper()}"
 
 chapter_ts = io.open(os.path.join("src", "app", "notes", route, slug, "_data", "chapter.ts"), encoding="utf-8").read()
@@ -75,7 +109,7 @@ chip = f"{m.group(1)} notes"
 
 out = subprocess.run(
     [sys.executable, "scripts/notes-pipeline/cds-gk/reg-from-data.py", route, slug, db_subject, const, prefix,
-     cprefix, chip, "--exam=CBSE Class 12"], capture_output=True, text=True, encoding="utf-8")
+     cprefix, chip, f"--exam=CBSE Class {cls}"], capture_output=True, text=True, encoding="utf-8")
 if out.returncode:
     sys.exit(out.stderr or out.stdout)
 spec = json.loads(out.stdout)
@@ -92,17 +126,17 @@ print(r.stdout.strip())
 # Book position: one block per CBSE subject route, added after the mh-hsc-12-chemistry block.
 p = os.path.join("src", "lib", "notes", "bookOrder.ts")
 s = io.open(p, encoding="utf-8").read()
-line = f'    {json.dumps(slug) if "-" in slug else slug}: {{ cls: 12, chapterNo: {no}, book: "NCERT XII {no} {book}" }},\n'
+line = f'    {json.dumps(slug) if "-" in slug else slug}: {{ cls: {cls}, chapterNo: {no}, book: "NCERT {roman} {no} {book}" }},\n'
 block_head = f'  "{route}": {{\n'
 if block_head not in s:
     anchor = '  // JEE Mains Chemistry follows the rationalised NCERT books'
-    s = s.replace(anchor, (f"  // CBSE Class 12 {db_subject} (board notes, 2026-11-25): the rationalised NCERT Class XII book.\n"
+    s = s.replace(anchor, (f"  // CBSE Class {cls} {db_subject} (board notes): the rationalised NCERT Class {roman} book.\n"
                            f"  // Add each chapter as it ships.\n" + block_head + "  },\n" + anchor), 1)
 start = s.index(block_head) + len(block_head)
 # The block's OWN closing line; the body may still be empty, so never search for "\n  },".
 end = s.index("  },\n", start)
 body = s[start:end]
-if f"NCERT XII {no} " not in body:
+if f"NCERT {roman} {no} " not in body:
     entries = [l for l in body.splitlines(keepends=True) if l.strip()] + [line]
     entries.sort(key=lambda l: int(re.search(r"chapterNo: (\d+)", l).group(1)))
     s = s[:start] + "".join(entries) + s[end:]

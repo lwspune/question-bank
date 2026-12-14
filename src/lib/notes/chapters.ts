@@ -4446,6 +4446,11 @@ import {
   MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
   MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
 } from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
+import {
+  CT_SC_CR_CHAPTER,
+  CT_SC_CR_NOTES,
+  CT_SC_CR_SLUGS,
+} from "@/app/notes/cbse-10-science/chemical-reactions-and-equations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14278,6 +14283,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
     notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
     slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "chemical-reactions-and-equations",
+    chipLabel: "Chemical Reactions and Equations notes",
+    chapter: CT_SC_CR_CHAPTER,
+    notes: CT_SC_CR_NOTES,
+    slugs: CT_SC_CR_SLUGS,
   },
 ];
 

@@ -936,4 +936,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-economics/government-schemes-and-programmes","examName":"MPSC State Services Prelims","chapterName":"Government Schemes and Programmes","slugs":["mpscs-gs-security","mpscs-gs-development"]},
   {"key":"mpsc-state-services-economics/agriculture-and-rural-development","examName":"MPSC State Services Prelims","chapterName":"Agriculture and Rural Development","slugs":["mpscs-ar-land"]},
   {"key":"mpsc-state-services-economics/money-banking-and-finance","examName":"MPSC State Services Prelims","chapterName":"Money, Banking and Finance","slugs":["mpscs-mb-money"]},
+  {"key":"cbse-10-science/chemical-reactions-and-equations","examName":"CBSE Class 10","chapterName":"Chemical Reactions and Equations","slugs":["cts-cr-equations","cts-cr-combination","cts-cr-displacement","cts-cr-redox","cts-cr-corrosion"]},
 ];
