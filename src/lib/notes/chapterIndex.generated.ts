@@ -18316,5 +18316,30 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 16,
       "traps": 32
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "chemistry",
+    "chipLabel": "Chemistry notes",
+    "slugs": [
+      "mpscs-ch-atoms",
+      "mpscs-ch-bonding",
+      "mpscs-ch-moles",
+      "mpscs-ch-reactions",
+      "mpscs-ch-acids",
+      "mpscs-ch-mixtures",
+      "mpscs-ch-carbon-metals",
+      "mpscs-ch-everyday",
+      "mpscs-ch-biomolecules"
+    ],
+    "chapterName": "Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 38
+    }
   }
 ];
