@@ -18919,5 +18919,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 27
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "cts-rp-variation",
+      "cts-rp-asexual",
+      "cts-rp-plants",
+      "cts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 22
+    }
   }
 ];

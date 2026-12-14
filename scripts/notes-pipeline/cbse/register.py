@@ -71,7 +71,7 @@ CHAPTERS = {
         "carbon-and-its-compounds": ("cc", 4, "Carbon and its Compounds"),
         "life-processes": ("lp", 5, "Life Processes"),
         "control-and-coordination": ("co", 6, "Control and Coordination"),
-        "how-do-organisms-reproduce": ("hr", 7, "How do Organisms Reproduce?"),
+        "how-do-organisms-reproduce": ("rp", 7, "How do Organisms Reproduce?"),
         "heredity": ("he", 8, "Heredity"),
         "light-reflection-and-refraction": ("lr", 9, "Light: Reflection and Refraction"),
         "the-human-eye-and-the-colourful-world": ("ey", 10, "The Human Eye and the Colourful World"),
