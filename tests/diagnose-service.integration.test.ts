@@ -15,6 +15,8 @@
  *    and a double submit grades nothing twice;
  *  - one student cannot answer another's run;
  *  - earlier Learn answers count: four right answers on C03 send the first probe below it;
+ *  - earlier answers in the bank count too, but only on this subject's mapped MCQs, never on the
+ *    question being checked, and never an answer with no right/wrong recorded;
  *  - opening the lesson is stamped once;
  *  - each short question is stored with the option picked and when, and a later run reads
  *    an earlier run's short questions as evidence.
@@ -80,7 +82,7 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
   let admin: SupabaseClient;
   let cfg: PilotConfig;
   let cfg2: PilotConfig;
-  const users: Record<"alice" | "bob" | "carol" | "dave" | "erin", string> = { alice: "", bob: "", carol: "", dave: "", erin: "" };
+  const users: Record<"alice" | "bob" | "carol" | "dave" | "erin" | "frank", string> = { alice: "", bob: "", carol: "", dave: "", erin: "", frank: "" };
   let orgId = "";
   let chapterId = "";
   let mappedQ = "";
@@ -287,6 +289,35 @@ describe.skipIf(!HAS_ENV)("Find what's missing: the service", () => {
     const { data: r2, error: e2 } = await admin.from("diagnose_runs").select("history").eq("id", second.view.runId).single();
     if (e2) throw e2;
     expect(r2.history).toEqual(probes.map((p) => ({ skills: [p.skill], correct: true, options: 4 })));
+  });
+
+  it("counts earlier answers in the bank on this subject's mapped questions only", async () => {
+    const at = (minAgo: number) => new Date(Date.now() - minAgo * 60_000).toISOString();
+    const practiced = (questionId: string, metadata: Record<string, unknown>, minAgo: number) => ({
+      user_id: users.frank,
+      kind: "question_practiced",
+      ref_id: questionId,
+      ref_kind: "question",
+      metadata,
+      created_at: at(minAgo),
+    });
+    const { error } = await admin.from("user_activity").insert([
+      practiced(mappedQ2, { correct: true }, 40),
+      practiced(mappedQ2, { correct: true }, 30),
+      practiced(mappedQ2, { correct: true }, 20),
+      practiced(mappedQ2, { correct: true }, 10),
+      practiced(mappedQ2, {}, 5), // no right/wrong recorded
+      practiced(mappedQ, { correct: false }, 4), // the question being checked
+      practiced(unmappedQ, { correct: false }, 3), // a concept the map does not name
+      practiced(elsewhereQ, { correct: false }, 2), // mapped by another subject only
+    ]);
+    if (error) throw new Error(error.message);
+    const started = await startRun(admin, users.frank, mappedQ, "bank", [cfg]);
+    if (started.kind !== "ok") throw new Error("not started");
+    const { data: row, error: re } = await admin.from("diagnose_runs").select("history").eq("id", started.view.runId).single();
+    if (re) throw re;
+    expect(row.history).toEqual([1, 2, 3, 4].map(() => ({ skills: [C03], correct: true, options: 4 })));
+    expect(skillOfItem(started.view.probe!.item.id)).toBe("C02");
   });
 
   it("counts earlier Learn answers", async () => {
