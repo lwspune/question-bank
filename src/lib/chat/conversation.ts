@@ -133,7 +133,12 @@ export function currentSession<T extends ConversationRow>(rows: readonly T[], no
   return ex.slice(start);
 }
 
-export type ModelTurn = { role: "user" | "assistant"; content: string };
+/**
+ * One remembered turn. `links` (2026-12-10) are the tappable links a remembered
+ * AI reply carried; each was a page V had been given (its facts or a search)
+ * when it was sent. Never sent to the model as is: forModel strips it.
+ */
+export type ModelTurn = { role: "user" | "assistant"; content: string; links?: string[] };
 
 /**
  * What a message was about: a bank question by id, a notes question by its page and key (0181, 2026-10-23:
@@ -165,10 +170,31 @@ export function modelHistory(rows: readonly ConversationRow[], keep = MEMORY_EXC
   return withReply(rows)
     .filter((r) => r.reply !== ABUSE_REPLY)
     .slice(-keep)
-    .flatMap((r) => [
-      { role: "user" as const, content: labelled(r) },
-      { role: "assistant" as const, content: r.reply! },
+    .flatMap((r): ModelTurn[] => [
+      { role: "user", content: labelled(r) },
+      // Only an AI reply's links were checked against the pages V was given (allowedReplyLinks);
+      // a late answer's are every path its hand-written text holds (lib/chat/followups.ts).
+      r.replySource === "ai" && r.replyLinks && r.replyLinks.length > 0
+        ? { role: "assistant", content: r.reply!, links: [...r.replyLinks] }
+        : { role: "assistant", content: r.reply! },
     ]);
+}
+
+/**
+ * The links V gave in the replies it remembers, oldest first, each once
+ * (2026-12-10). V's memory was text only, so it could not tell the links a
+ * search had returned from made-up ones: it took back four correct AISSEE links,
+ * saying it had not checked them. V is told these, and may link them again.
+ */
+export function earlierLinks(history: readonly ModelTurn[]): string[] {
+  const out: string[] = [];
+  for (const t of history) for (const p of t.links ?? []) if (!out.includes(p)) out.push(p);
+  return out;
+}
+
+/** The turns as the model takes them: role and content only (the API refuses a field it does not know). */
+export function forModel(history: readonly ModelTurn[]): { role: "user" | "assistant"; content: string }[] {
+  return history.map(({ role, content }) => ({ role, content }));
 }
 
 /** The exchange a message replies to, if it is among `rows` (the caller passes this person's session). */
