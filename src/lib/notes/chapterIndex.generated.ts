@@ -18875,5 +18875,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 32
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "cts-lp-intro",
+      "cts-lp-autotrophic",
+      "cts-lp-digestion",
+      "cts-lp-respiration",
+      "cts-lp-blood",
+      "cts-lp-plant-transport",
+      "cts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 10,
+      "traps": 30
+    }
   }
 ];
