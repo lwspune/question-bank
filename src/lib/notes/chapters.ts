@@ -4421,6 +4421,21 @@ import {
   MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES,
   MPSCG_ECONOMY_OF_MAHARASHTRA_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-economics/economy-of-maharashtra/_data";
+import {
+  MPSCS_PLANNING_AND_DEVELOPMENT_CHAPTER,
+  MPSCS_PLANNING_AND_DEVELOPMENT_NOTES,
+  MPSCS_PLANNING_AND_DEVELOPMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/planning-and-development/_data";
+import {
+  MPSCS_INDIAN_ECONOMY_CHAPTER,
+  MPSCS_INDIAN_ECONOMY_NOTES,
+  MPSCS_INDIAN_ECONOMY_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/indian-economy/_data";
+import {
+  MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+  MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+  MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/government-schemes-and-programmes/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14198,6 +14213,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_ECONOMY_OF_MAHARASHTRA_CHAPTER,
     notes: MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES,
     slugs: MPSCG_ECONOMY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "planning-and-development",
+    chipLabel: "Planning and Development notes",
+    chapter: MPSCS_PLANNING_AND_DEVELOPMENT_CHAPTER,
+    notes: MPSCS_PLANNING_AND_DEVELOPMENT_NOTES,
+    slugs: MPSCS_PLANNING_AND_DEVELOPMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "indian-economy",
+    chipLabel: "Indian Economy notes",
+    chapter: MPSCS_INDIAN_ECONOMY_CHAPTER,
+    notes: MPSCS_INDIAN_ECONOMY_NOTES,
+    slugs: MPSCS_INDIAN_ECONOMY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "government-schemes-and-programmes",
+    chipLabel: "Government Schemes and Programmes notes",
+    chapter: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+    notes: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+    slugs: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
   },
 ];
 

@@ -6492,5 +6492,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Economics",
     "chapterSlug": "economy-of-maharashtra",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "planning-and-development",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "government-schemes-and-programmes",
+    "subtopicCount": 2
   }
 ];

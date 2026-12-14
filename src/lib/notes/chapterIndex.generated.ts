@@ -18695,5 +18695,64 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 6
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "planning-and-development",
+    "chipLabel": "Planning and Development notes",
+    "slugs": [
+      "mpscs-pd-thinkers",
+      "mpscs-pd-indices",
+      "mpscs-pd-sustainable",
+      "mpscs-pd-plans",
+      "mpscs-pd-population"
+    ],
+    "chapterName": "Planning and Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "slugs": [
+      "mpscs-ie-poverty",
+      "mpscs-ie-demography",
+      "mpscs-ie-income",
+      "mpscs-ie-reforms"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "government-schemes-and-programmes",
+    "chipLabel": "Government Schemes and Programmes notes",
+    "slugs": [
+      "mpscs-gs-security",
+      "mpscs-gs-development"
+    ],
+    "chapterName": "Government Schemes and Programmes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
   }
 ];
