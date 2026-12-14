@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 852
+ * Entries: 865
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -429,6 +429,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mht-cet-physics/thermodynamics": "2026-11-20T09:37:25+05:30",
   "/notes/mht-cet-physics/units-and-measurement": "2026-11-20T09:12:47+05:30",
   "/notes/mht-cet-physics/wave-optics": "2026-11-20T09:27:35+05:30",
+  "/notes/mpsc-group-b-c-history/british-rule": "2026-12-14T12:15:12+05:30",
+  "/notes/mpsc-group-b-c-history/history-of-maharashtra": "2026-12-14T12:15:12+05:30",
+  "/notes/mpsc-group-b-c-history/indian-national-movement": "2026-12-14T12:31:35+05:30",
+  "/notes/mpsc-group-b-c-history/post-independence-india": "2026-12-14T11:28:28+05:30",
+  "/notes/mpsc-group-b-c-history/socio-religious-reform": "2026-12-14T12:15:12+05:30",
+  "/notes/mpsc-state-services-history/ancient-india": "2026-12-14T12:52:50+05:30",
+  "/notes/mpsc-state-services-history/art-and-culture": "2026-12-14T13:24:43+05:30",
+  "/notes/mpsc-state-services-history/british-rule": "2026-12-14T13:24:43+05:30",
+  "/notes/mpsc-state-services-history/history-of-maharashtra": "2026-12-14T13:09:05+05:30",
+  "/notes/mpsc-state-services-history/indian-national-movement": "2026-12-14T12:45:06+05:30",
+  "/notes/mpsc-state-services-history/medieval-india": "2026-12-14T13:01:13+05:30",
+  "/notes/mpsc-state-services-history/post-independence-india": "2026-12-14T13:24:43+05:30",
+  "/notes/mpsc-state-services-history/socio-religious-reform": "2026-12-14T13:20:13+05:30",
   "/notes/nda-biology/biochemistry": "2026-06-12T08:03:46+05:30",
   "/notes/nda-biology/biodiversity-and-classification": "2026-09-14T16:31:56+05:30",
   "/notes/nda-biology/cell-biology": "2026-09-14T16:31:56+05:30",
