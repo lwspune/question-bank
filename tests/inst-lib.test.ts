@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { answerFromSolution, parseBlocks, planPaper, toPayload, type PaperSpec } from "../scripts/inst/lib";
-import { contentHash, subjectiveContentHash } from "../src/lib/upload/hash";
+import { answerFromSolution, numericFromSolution, parseBlocks, planPaper, toPayload, type PaperSpec } from "../scripts/inst/lib";
+import { contentHash, numericContentHash, subjectiveContentHash } from "../src/lib/upload/hash";
 import { figureAwareHash } from "../scripts/ssc-cgl/figures";
 
 const BLOCKS = `
@@ -198,5 +198,48 @@ describe("toPayload: the row commitStaged takes", () => {
     const p = toPayload({ ...mcq, answer: "CANCELLED", options: mcq.options.map((o) => ({ ...o, isCorrect: false })), cancelledNote: "Cancelled." }, []);
     expect(p.cancelledNote).toBe("Cancelled.");
     expect(p.options.some((o) => o.isCorrect)).toBe(false);
+  });
+});
+
+describe("numeric answers (NUM)", () => {
+  const SRC = `
+@@ 2 | NUM | Probability | Classical Probability | E
+What percentage?
+==
+Count them.
+
+**Answer: 41**
+
+@@ 3 | NUM | Limits and Continuity | Limits | M
+To two decimals.
+==
+Work.
+
+**Answer: -2.50**
+`;
+  it("parses a NUM block with no options and reads its number", () => {
+    const p = parseBlocks(SRC);
+    expect(p.issues).toEqual([]);
+    expect(p.questions.map((q) => [q.type, q.options.length])).toEqual([["NUM", 0], ["NUM", 0]]);
+    expect(numericFromSolution(p.questions[1].solution)).toBe(-2.5);
+  });
+  it("plans numeric rows against a second pass, and flags a disagreement", () => {
+    const p = parseBlocks(SRC);
+    const ok = planPaper(spec(), p, { pass2: { 2: "41", 3: "-2.5" } });
+    expect(ok.issues).toEqual([]);
+    expect(ok.rows[0]).toMatchObject({ format: "numeric", numericAnswer: 41, options: [] });
+    const bad = planPaper(spec(), p, { pass2: { 2: "40", 3: "-2.5" } });
+    expect(bad.issues).toEqual(["Q2: first pass 41, second pass 40; adjudicate"]);
+  });
+  it("checks numeric rows against an institute key", () => {
+    const p = parseBlocks(SRC);
+    expect(planPaper(spec(), p, { key: { 2: "41", 3: "-2.5" } }).issues).toEqual([]);
+    expect(planPaper(spec(), p, { key: { 2: "42", 3: "-2.5" } }).issues).toEqual(["Q2: solver 41 and CUSAT's answer key 42 disagree; adjudicate"]);
+  });
+  it("hashes a numeric row on stem and context, carrying its answer", () => {
+    const row = planPaper(spec(), parseBlocks(SRC), { pass2: { 2: "41", 3: "-2.5" } }).rows[0];
+    const pay = toPayload(row, []);
+    expect(pay).toMatchObject({ questionFormat: "numeric", numericAnswer: 41, options: [] });
+    expect(pay.contentHash).toBe(numericContentHash("What percentage?", null));
   });
 });

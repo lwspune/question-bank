@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import katex from "katex";
 import { parseLatex } from "../../src/components/math/parseLatex";
 import { CHAPTERS, EXAMS, dataFile, paperCfg, subjectOf } from "./config";
-import { answerFromSolution, parseBlocks, planPaper } from "./lib";
+import { answerFromSolution, numericFromSolution, parseBlocks, planPaper } from "./lib";
 
 function katexIssues(where: string, s: string): string[] {
   const out: string[] = [];
@@ -42,7 +42,7 @@ if (key || pass2 || parsed.questions.every((q) => q.type === "SUBJ")) {
   console.log(`planned ${plan.rows.length} rows`);
 }
 console.log(`${id}: ${parsed.questions.length} questions, numbers ${parsed.questions.map((q) => q.n).join(",")}`);
-const answers = parsed.questions.filter((q) => q.type !== "SUBJ").map((q) => `${q.n}:${answerFromSolution(q.solution)}`);
+const answers = parsed.questions.filter((q) => q.type !== "SUBJ").map((q) => `${q.n}:${q.type === "NUM" ? numericFromSolution(q.solution) : answerFromSolution(q.solution)}`);
 if (answers.length) console.log(`answers ${answers.join(" ")}`);
 const ch = new Map<string, number>();
 for (const q of parsed.questions) ch.set(`${q.chapter} / ${q.subtopic}`, (ch.get(`${q.chapter} / ${q.subtopic}`) ?? 0) + 1);

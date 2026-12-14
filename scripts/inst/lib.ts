@@ -20,12 +20,12 @@
 import { styleIssues } from "../ugc-net/lib";
 import { textIssues } from "../cisce-pyq/lib";
 import { figureAwareHash } from "../ssc-cgl/figures";
-import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
+import { contentHash, numericContentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 
 export const LETTERS = ["A", "B", "C", "D"] as const;
 export type Letter = (typeof LETTERS)[number];
-export type QType = "MCQ" | "MSQ" | "SUBJ";
+export type QType = "MCQ" | "MSQ" | "SUBJ" | "NUM";
 export type Difficulty = "Easy" | "Moderate" | "Hard";
 const DIFF: Record<string, Difficulty> = { E: "Easy", M: "Moderate", H: "Hard" };
 
@@ -82,7 +82,8 @@ export function parseBlocks(src: string): Parsed {
     if (seen.has(n)) issues.push(`${at}: duplicate`);
     seen.add(n);
     const type = f[1] as QType;
-    if (!["MCQ", "MSQ", "SUBJ"].includes(type)) issues.push(`${at}: type "${f[1]}" is not MCQ, MSQ or SUBJ`);
+    if (!["MCQ", "MSQ", "SUBJ", "NUM"].includes(type)) issues.push(`${at}: type "${f[1]}" is not MCQ, MSQ, SUBJ or NUM`);
+    const choice = type === "MCQ" || type === "MSQ";
     const difficulty = DIFF[f[4] ?? ""];
     if (!difficulty) issues.push(`${at}: difficulty "${f[4] ?? ""}" is not E, M or H`);
     if (!f[2] || !f[3]) issues.push(`${at}: needs a chapter and a subtopic`);
@@ -96,12 +97,12 @@ export function parseBlocks(src: string): Parsed {
     const options: { label: Letter; text: string }[] = [];
     for (const line of lines) {
       const m = /^\(([A-D])\)\s?(.*)$/.exec(line);
-      if (m && type !== "SUBJ") options.push({ label: m[1] as Letter, text: m[2] });
+      if (m && choice) options.push({ label: m[1] as Letter, text: m[2] });
       else if (options.length) options[options.length - 1].text += `\n${line}`;
       else stem.push(line);
     }
     for (const o of options) o.text = o.text.trim();
-    if (type !== "SUBJ" && options.map((o) => o.label).join("") !== "ABCD") issues.push(`${at}: needs options A-D in order, has ${options.map((o) => o.label).join("") || "none"}`);
+    if (choice && options.map((o) => o.label).join("") !== "ABCD") issues.push(`${at}: needs options A-D in order, has ${options.map((o) => o.label).join("") || "none"}`);
     const text = stem.join("\n").trim();
     if (!text) issues.push(`${at}: empty stem`);
     const context = opt("ctx");
@@ -115,7 +116,7 @@ export function parseBlocks(src: string): Parsed {
       figure: flags.includes("fig"),
       ...(context ? { context } : {}),
       text,
-      options: type === "SUBJ" ? [] : options,
+      options: choice ? options : [],
       solution,
     });
   }
@@ -129,6 +130,14 @@ export function answerFromSolution(solution: string): string | null {
   if (!m) return null;
   const letters = (m[1].match(/\b[A-D]\b/g) ?? []).sort();
   return letters.length ? [...new Set(letters)].join(",") : null;
+}
+
+/** The last **Answer: ...** line of a NUM solution as a number; null if it is not one. */
+export function numericFromSolution(solution: string): number | null {
+  const m = [...solution.matchAll(/\*\*Answer:\s*([^*]+)\*\*/g)].pop();
+  if (!m) return null;
+  const v = m[1].trim().replace(/^\\\(|\\\)$/g, "").trim();
+  return /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : null;
 }
 
 /**
@@ -172,7 +181,9 @@ export type PlannedRow = {
   text: string;
   solution: string;
   figure: boolean;
-  format: "mcq" | "msq" | "subjective";
+  format: "mcq" | "msq" | "subjective" | "numeric";
+  /** NUM: the exact answer. */
+  numericAnswer?: number;
   /** MCQ: the letter, or "CANCELLED". */
   answer?: Letter | "CANCELLED";
   /** MSQ: the correct set. */
@@ -204,7 +215,28 @@ export function planPaper(
     let cancelledNote: string | undefined;
     const before = issues.length;
 
-    if (q.type !== "SUBJ") {
+    let numericAnswer: number | undefined;
+    if (q.type === "NUM") {
+      const mine = numericFromSolution(q.solution);
+      if (mine === null) {
+        issues.push(`${at}: the solution has no numeric **Answer: ...** line`);
+        continue;
+      }
+      const other = src.key ? src.key[q.n] : src.pass2?.[q.n];
+      if (other === undefined) {
+        issues.push(src.key ? `${at}: not in the key` : `${at}: no second-pass answer`);
+        continue;
+      }
+      if (Number(other) !== mine && a?.answer === undefined) {
+        issues.push(src.key ? `${at}: solver ${mine} and ${spec.authority} ${other} disagree; adjudicate` : `${at}: first pass ${mine}, second pass ${other}; adjudicate`);
+        continue;
+      }
+      numericAnswer = a?.answer !== undefined ? Number(a.answer) : mine;
+      if (a?.solution && numericFromSolution(a.solution) !== numericAnswer) {
+        issues.push(`${at}: the rewritten solution says ${numericFromSolution(a.solution)}, the settled answer ${numericAnswer}`);
+        continue;
+      }
+    } else if (q.type !== "SUBJ") {
       const mine = answerFromSolution(q.solution);
       if (!mine) {
         issues.push(`${at}: the solution has no **Answer: ...** line`);
@@ -275,7 +307,7 @@ export function planPaper(
     if (issues.length > before) continue;
 
     const set = answer && answer !== "CANCELLED" ? (answer.split(",") as Letter[]) : [];
-    const format = q.type === "SUBJ" ? "subjective" : q.type === "MSQ" ? "msq" : "mcq";
+    const format = q.type === "SUBJ" ? "subjective" : q.type === "NUM" ? "numeric" : q.type === "MSQ" ? "msq" : "mcq";
     rows.push({
       n: q.n,
       no: q.no,
@@ -290,6 +322,7 @@ export function planPaper(
       format,
       ...(format === "mcq" ? { answer: (answer as Letter | "CANCELLED") } : {}),
       ...(format === "msq" ? { answers: set } : {}),
+      ...(format === "numeric" ? { numericAnswer } : {}),
       options: q.options.map((o) => ({ ...o, isCorrect: set.includes(o.label) })),
       ...(cancelledNote ? { cancelledNote } : {}),
       ...(grace ? { grace: true as const } : {}),
@@ -321,6 +354,9 @@ export function toPayload(row: PlannedRow, figures: Buffer[]): ParsedRowPayload 
     solution: row.solution,
     ...(row.context ? { context: row.context } : {}),
   };
+  if (row.format === "numeric") {
+    return { ...base, questionFormat: "numeric", options: [], numericAnswer: row.numericAnswer, contentHash: figureAwareHash(numericContentHash(row.text, row.context ?? null), figures) };
+  }
   if (row.format === "subjective") {
     return { ...base, questionFormat: "subjective", options: [], contentHash: figureAwareHash(subjectiveContentHash(row.text, row.context ?? null), figures) };
   }

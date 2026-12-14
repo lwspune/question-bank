@@ -71,7 +71,7 @@ async function main() {
   const graced = plan.rows.filter((r) => r.grace);
   console.log(`${p.sourceFile}: ${parsed.questions.length} transcribed -> ${payload.length} to commit`);
   console.log(
-    `  mcq ${plan.rows.filter((r) => r.format === "mcq").length} | written ${plan.rows.filter((r) => r.format === "subjective").length}` +
+    `  mcq ${plan.rows.filter((r) => r.format === "mcq").length} | numeric ${plan.rows.filter((r) => r.format === "numeric").length} | written ${plan.rows.filter((r) => r.format === "subjective").length}` +
       ` | figures ${figures.size} | grace ${graced.map((r) => `Q${r.n}`).join(", ") || "none"} | derived_model ${p.derived ? "all rows" : "none"}`,
   );
   if (issues.length) {
