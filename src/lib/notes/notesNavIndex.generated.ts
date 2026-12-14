@@ -6548,5 +6548,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Science",
     "chapterSlug": "metals-and-non-metals",
     "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 6
   }
 ];

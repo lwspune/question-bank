@@ -936,5 +936,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-economics/money-banking-and-finance",
   "cbse-10-science/chemical-reactions-and-equations",
   "cbse-10-science/acids-bases-and-salts",
-  "cbse-10-science/metals-and-non-metals"
+  "cbse-10-science/metals-and-non-metals",
+  "cbse-10-science/carbon-and-its-compounds"
 ];

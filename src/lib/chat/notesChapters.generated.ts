@@ -939,4 +939,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-science/chemical-reactions-and-equations","examName":"CBSE Class 10","chapterName":"Chemical Reactions and Equations","slugs":["cts-cr-equations","cts-cr-combination","cts-cr-displacement","cts-cr-redox","cts-cr-corrosion"]},
   {"key":"cbse-10-science/acids-bases-and-salts","examName":"CBSE Class 10","chapterName":"Acids, Bases and Salts","slugs":["cts-ab-properties","cts-ab-metals","cts-ab-neutralisation","cts-ab-ph","cts-ab-salt","cts-ab-crystal"]},
   {"key":"cbse-10-science/metals-and-non-metals","examName":"CBSE Class 10","chapterName":"Metals and Non-metals","slugs":["cts-mn-physical","cts-mn-chemical","cts-mn-reactivity","cts-mn-ionic","cts-mn-extraction","cts-mn-corrosion"]},
+  {"key":"cbse-10-science/carbon-and-its-compounds","examName":"CBSE Class 10","chapterName":"Carbon and its Compounds","slugs":["cts-cc-covalent","cts-cc-saturated","cts-cc-homologous","cts-cc-properties","cts-cc-ethanol","cts-cc-soaps"]},
 ];

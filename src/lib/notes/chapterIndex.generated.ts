@@ -18853,5 +18853,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 36
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "cts-cc-covalent",
+      "cts-cc-saturated",
+      "cts-cc-homologous",
+      "cts-cc-properties",
+      "cts-cc-ethanol",
+      "cts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 5,
+      "traps": 32
+    }
   }
 ];

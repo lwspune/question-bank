@@ -4461,6 +4461,11 @@ import {
   CT_SC_MN_NOTES,
   CT_SC_MN_SLUGS,
 } from "@/app/notes/cbse-10-science/metals-and-non-metals/_data";
+import {
+  CT_SC_CC_CHAPTER,
+  CT_SC_CC_NOTES,
+  CT_SC_CC_SLUGS,
+} from "@/app/notes/cbse-10-science/carbon-and-its-compounds/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14326,6 +14331,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SC_MN_CHAPTER,
     notes: CT_SC_MN_NOTES,
     slugs: CT_SC_MN_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "carbon-and-its-compounds",
+    chipLabel: "Carbon and its Compounds notes",
+    chapter: CT_SC_CC_CHAPTER,
+    notes: CT_SC_CC_NOTES,
+    slugs: CT_SC_CC_SLUGS,
   },
 ];
 
