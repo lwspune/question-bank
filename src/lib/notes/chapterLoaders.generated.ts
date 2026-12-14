@@ -886,4 +886,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-hsc-12-biology/plant-growth-and-mineral-nutrition": () => import("@/app/notes/mh-hsc-12-biology/plant-growth-and-mineral-nutrition/_data").then((m) => ({ chapter: m.HSC_BI_PG_CHAPTER, notes: m.HSC_BI_PG_NOTES })),
   "mh-hsc-12-biology/respiration-and-circulation": () => import("@/app/notes/mh-hsc-12-biology/respiration-and-circulation/_data").then((m) => ({ chapter: m.HSC_BI_RC_CHAPTER, notes: m.HSC_BI_RC_NOTES })),
   "mh-hsc-12-biology/control-and-coordination": () => import("@/app/notes/mh-hsc-12-biology/control-and-coordination/_data").then((m) => ({ chapter: m.HSC_BI_CC_CHAPTER, notes: m.HSC_BI_CC_NOTES })),
+  "mpsc-group-b-c-history/post-independence-india": () => import("@/app/notes/mpsc-group-b-c-history/post-independence-india/_data").then((m) => ({ chapter: m.MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER, notes: m.MPSCG_POST_INDEPENDENCE_INDIA_NOTES })),
 };

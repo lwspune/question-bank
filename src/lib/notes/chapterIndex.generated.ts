@@ -17732,5 +17732,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 21,
       "traps": 22
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "post-independence-india",
+    "chipLabel": "Post-Independence India notes",
+    "slugs": [
+      "mpscg-pi-republic",
+      "mpscg-pi-politics",
+      "mpscg-pi-society"
+    ],
+    "chapterName": "Post-Independence India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 16
+    }
   }
 ];

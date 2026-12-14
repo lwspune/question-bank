@@ -6170,5 +6170,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "HSC Biology",
     "chapterSlug": "control-and-coordination",
     "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "post-independence-india",
+    "subtopicCount": 3
   }
 ];

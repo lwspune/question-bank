@@ -4191,6 +4191,11 @@ import {
   HSC_BI_CC_NOTES,
   HSC_BI_CC_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/control-and-coordination/_data";
+import {
+  MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER,
+  MPSCG_POST_INDEPENDENCE_INDIA_NOTES,
+  MPSCG_POST_INDEPENDENCE_INDIA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/post-independence-india/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13462,6 +13467,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_CC_CHAPTER,
     notes: HSC_BI_CC_NOTES,
     slugs: HSC_BI_CC_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "post-independence-india",
+    chipLabel: "Post-Independence India notes",
+    chapter: MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER,
+    notes: MPSCG_POST_INDEPENDENCE_INDIA_NOTES,
+    slugs: MPSCG_POST_INDEPENDENCE_INDIA_SLUGS,
   },
 ];
 
