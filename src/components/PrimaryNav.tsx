@@ -36,7 +36,7 @@ type Tab = {
   Icon: typeof BookOpen;
   /** False for a page built fresh per student, so it is not loaded on every page view. */
   prefetch?: false;
-  /** Fetched on touch, hover or focus only (QuietLink): a page built fresh per visit. */
+  /** Fetched on touch, hover or focus only (QuietLink), never just for being on screen. */
   quiet?: true;
 };
 
@@ -54,6 +54,10 @@ export default function PrimaryNav({
   const pathname = usePublicPathname();
   const active = getActiveTab(pathname);
 
+  // Every study tab is quiet (fetched on touch, hover or focus) since
+  // 2026-12-14 (owner): on AWS a prefetch of even a cached tab page reaches the
+  // server, ~97K calls a day for these tabs and the logo against ~16K page
+  // views (tests/browse-quiet-links). PYQs had been quiet since 2026-11-28.
   const tabs: Tab[] = [
     // Quiet since 2026-11-28, when this was /browse?examId=..., a live render
     // that prefetching from every page view made a quarter of all function
@@ -64,23 +68,23 @@ export default function PrimaryNav({
     // Guides left this nav for the avatar menu at every width (owner,
     // 2026-11-18): the tabs ran under Ebooks, Classes and Play on a ~1000 px
     // smart board. Signed-out readers reach it from the Footer, as on a phone.
-    { id: "notes", label: "Notes", href: notesHref, Icon: NotebookPen },
+    { id: "notes", label: "Notes", href: notesHref, Icon: NotebookPen, quiet: true },
     // Homework took Learn's place at every width (owner, 2026-11-04); Learn is
     // in the account menu. See lib/nav/mobileTabs.
     // "Most Asked" since 2026-11-24 (owner): the section leads with each
     // chapter's Top 10 PYQs, hence the Top 10 tab's flame.
-    { id: "homework", label: MOST_ASKED, href: homeworkHref, Icon: Flame },
+    { id: "homework", label: MOST_ASKED, href: homeworkHref, Icon: Flame, quiet: true },
     // Mocks — always visible, like Board. It used to be gated on the active
     // exam's `hasMocks`, which hid a working page for 11 of 13 exam states.
     // mockHref is the exam's own catalogue when it has mocks, else /mock, which
     // lists every published mock — so the tab can't dead-end anyone.
-    { id: "mock", label: "Mocks", href: mockHref, Icon: Timer },
+    { id: "mock", label: "Mocks", href: mockHref, Icon: Timer, quiet: true },
     // Board reader — boardHref resolves per-exam: /board (index) normally,
     // /board/<slug> when a board exam is active. A graduate student gets Fix
     // (/drill) in this slot instead, never both: see lib/nav/fifthTab.
     fifth === "fix"
       ? { id: "fix", label: "Fix", href: FIX_TAB_HREF, Icon: Target, prefetch: false }
-      : { id: "board", label: "Board", href: boardHref, Icon: Library },
+      : { id: "board", label: "Board", href: boardHref, Icon: Library, quiet: true },
     // Blog and About left this nav on 2026-11-02 (owner): they are not places
     // you go to study, and they crowded the study tabs. Both are in the Footer
     // on every page and in the account menu at every width.

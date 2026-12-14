@@ -62,11 +62,12 @@ export default function MobileTabBar({ nav, fifth, onBankTap }: { nav: ExamNav; 
       {tabs.map(({ id, label, href }) => {
         const Icon = ICONS[id];
         const isActive = isMobileTabActive(id, active);
-        // PYQs is fetched on touch (2026-11-28): with an exam chosen it is
-        // /browse?examId=..., a live render, and preloading it from every page
-        // view made /browse a quarter of all function calls
-        // (tests/browse-quiet-links).
-        const TabLink = id === "bank" ? QuietLink : Link;
+        // Every tab but Fix is fetched on touch: PYQs since 2026-11-28 (a live
+        // /browse render), the rest since 2026-12-14 (owner), because on AWS a
+        // prefetch of even a cached tab page reaches the server, ~97K calls a
+        // day against ~16K page views (tests/browse-quiet-links). Fix never
+        // prefetches at all.
+        const TabLink = id === "fix" ? Link : QuietLink;
         return (
           <TabLink
             key={id}
