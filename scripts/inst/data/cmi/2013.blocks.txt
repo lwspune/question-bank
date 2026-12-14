@@ -1,0 +1,252 @@
+@@ 1 | SUBJ | Relations and Functions | Types of Functions | E | no=A1
+For sets \(A\) and \(B\), let \(f:A\to B\) and \(g:B\to A\) be functions such that \(f(g(x))=x\) for each \(x\). For each statement below, write whether it is TRUE or FALSE.
+a) The function \(f\) must be one-to-one.
+b) The function \(f\) must be onto.
+c) The function \(g\) must be one-to-one.
+d) The function \(g\) must be onto.
+==
+- If \(g(x_1)=g(x_2)\), then \(x_1=f(g(x_1))=f(g(x_2))=x_2\): \(g\) is one-to-one.
+- Every \(x\in B\) equals \(f(g(x))\): \(f\) is onto.
+- The other two can fail: \(A=\{1,2\}\), \(B=\{1\}\), \(f(1)=f(2)=1\), \(g(1)=1\). Then \(f(g(1))=1\), but \(f\) is not one-to-one and \(g\) is not onto.
+
+**Answer:** a) FALSE b) TRUE c) TRUE d) FALSE
+
+@@ 2 | SUBJ | Differentiation | Differentiability | M | no=A2
+Let \(f:\mathbb R\to\mathbb R\) be a function, where \(\mathbb R\) is the set of real numbers. For each statement below, write whether it is TRUE or FALSE.
+a) If \(|f(x)-f(y)|\le39|x-y|\) for all \(x,y\) then \(f\) must be continuous everywhere.
+b) If \(|f(x)-f(y)|\le39|x-y|\) for all \(x,y\) then \(f\) must be differentiable everywhere.
+c) If \(|f(x)-f(y)|\le39|x-y|^2\) for all \(x,y\) then \(f\) must be differentiable everywhere.
+d) If \(|f(x)-f(y)|\le39|x-y|^2\) for all \(x,y\) then \(f\) must be constant.
+==
+a) TRUE: \(|f(x)-f(a)|\le39|x-a|\to0\) as \(x\to a\).
+
+b) FALSE: \(f(x)=|x|\) satisfies \(\big||x|-|y|\big|\le|x-y|\) but has no derivative at \(0\).
+
+c) and d) TRUE: \(\left|\frac{f(x)-f(a)}{x-a}\right|\le39|x-a|\to0\), so \(f'(a)=0\) for every \(a\). A function with zero derivative everywhere is constant (mean value theorem).
+
+**Answer:** a) TRUE b) FALSE c) TRUE d) TRUE
+
+@@ 3 | SUBJ | Plane Geometry | Circumcentre and Orthocentre | M | no=A3
+Let \(S\) be a circle with center \(O\). Suppose \(A,B\) are points on the circumference of \(S\) with \(\angle AOB=120^\circ\). For triangle \(AOB\), let \(C\) be its circumcenter and \(D\) its orthocenter (i.e., the point of intersection of the three lines containing the altitudes). For each statement below, write whether it is TRUE or FALSE.
+a) The triangle \(AOC\) is equilateral.
+b) The triangle \(ABD\) is equilateral.
+c) The point \(C\) lies on the circle \(S\).
+d) The point \(D\) lies on the circle \(S\).
+==
+Take \(S\) of radius \(r\), \(O=(0,0)\), \(A=\left(\frac{\sqrt3}{2}r,\frac r2\right)\), \(B=\left(-\frac{\sqrt3}{2}r,\frac r2\right)\), so \(\angle AOB=120^\circ\).
+
+- \(C=(0,r)\) is at distance \(r\) from \(O\), \(A\) and \(B\) (e.g. \(CA^2=\frac34r^2+\frac14r^2=r^2\)), so it is the circumcenter. It lies on \(S\), and \(OA=OC=AC=r\): triangle \(AOC\) is equilateral.
+- The altitude from \(O\) is the \(y\)-axis. The altitude from \(A\) is perpendicular to \(OB\); at \(x=0\) it satisfies \(\left(-\frac{\sqrt3}{2}r\right)\left(-\frac{\sqrt3}{2}\right)+\left(y-\frac r2\right)\frac12=0\), so \(y=-r\). So \(D=(0,-r)\), on \(S\).
+- \(AD^2=\frac34r^2+\frac94r^2=3r^2\), the same for \(BD\), and \(AB=\sqrt3r\): triangle \(ABD\) is equilateral.
+
+**Answer:** a) TRUE b) TRUE c) TRUE d) TRUE
+
+@@ 4 | SUBJ | Polynomials | Sums of Squares | H | no=A4
+A polynomial \(f(x)\) with real coefficients is said to be a *sum of squares* if we can write \(f(x)=p_1(x)^2+\cdots+p_k(x)^2\), where \(p_1(x),\ldots,p_k(x)\) are polynomials with real coefficients. For each statement below, write whether it is TRUE or FALSE.
+a) If a polynomial \(f(x)\) is a sum of squares, then the coefficient of every odd power of \(x\) in \(f(x)\) must be \(0\).
+b) If \(f(x)=x^2+px+q\) has a non-real root, then \(f(x)\) is a sum of squares.
+c) If \(f(x)=x^3+px^2+qx+r\) has a non-real root, then \(f(x)\) is a sum of squares.
+d) If a polynomial \(f(x)>0\) for all real values of \(x\), then \(f(x)\) is a sum of squares.
+==
+a) FALSE: \((x+1)^2=x^2+2x+1\).
+
+b) TRUE: a non-real root means \(p^2-4q<0\), and \(f(x)=\left(x+\frac p2\right)^2+\left(\sqrt{q-\frac{p^2}{4}}\right)^2\).
+
+c) FALSE: a sum of squares is never negative, but a cubic with positive leading coefficient tends to \(-\infty\) as \(x\to-\infty\).
+
+d) TRUE: \(f\) has no real roots, so its roots pair up as \(z_j,\bar z_j\) and \(f=c\prod_j(x-z_j)(x-\bar z_j)\) with \(c>0\). Write \(\sqrt c\prod_j(x-z_j)=P(x)+iQ(x)\) with \(P,Q\) real polynomials; the conjugate product is \(P-iQ\), so \(f=(P+iQ)(P-iQ)=P^2+Q^2\).
+
+**Answer:** a) FALSE b) TRUE c) FALSE d) TRUE
+
+@@ 5 | SUBJ | Permutations and Combinations | Arrangements | E | no=A5
+There are \(8\) boys and \(7\) girls in a group. For each of the tasks specified below, write an expression for the number of ways of doing it. Do NOT try to simplify your answers.
+a) Sitting in a row so that all boys sit contiguously and all girls sit contiguously, i.e., no girl sits between any two boys and no boy sits between any two girls
+b) Sitting in a row so that between any two boys there is a girl and between any two girls there is a boy
+c) Choosing a team of six people from the group
+d) Choosing a team of six people consisting of unequal number of boys and girls
+==
+a) The two blocks can be in \(2\) orders, the boys arranged in \(8!\) ways and the girls in \(7!\).
+
+b) The row must alternate, and with \(8\) boys and \(7\) girls it must start and end with a boy: \(8!\times7!\).
+
+c) \(\binom{15}{6}\).
+
+d) Subtract the teams of \(3\) boys and \(3\) girls: \(\binom{15}{6}-\binom83\binom73\).
+
+**Answer:** a) \(2\times8!\times7!\) b) \(8!\times7!\) c) \(\binom{15}{6}\) d) \(\binom{15}{6}-\binom83\binom73\)
+
+@@ 6 | SUBJ | Definite Integration | Greatest Integer Function | M | no=A6
+Calculate the following integrals whenever possible. If a given integral does not exist, state so. Note that \([x]\) denotes the integer part of \(x\), i.e., the unique integer \(n\) such that \(n\le x<n+1\).
+a) \(\int_1^4x^2\,dx\)
+b) \(\int_1^3[x]^2\,dx\)
+c) \(\int_1^2[x^2]\,dx\)
+d) \(\int_{-1}^1\frac{1}{x^2}\,dx\)
+==
+a) \(\frac{4^3-1^3}{3}=21\).
+
+b) \([x]^2=1\) on \([1,2)\) and \(4\) on \([2,3)\): \(1+4=5\).
+
+c) \([x^2]=1,2,3\) on \([1,\sqrt2)\), \([\sqrt2,\sqrt3)\), \([\sqrt3,2)\):
+\[(\sqrt2-1)+2(\sqrt3-\sqrt2)+3(2-\sqrt3)=5-\sqrt2-\sqrt3.\]
+
+d) \(\int_t^1\frac{dx}{x^2}=\frac1t-1\to\infty\) as \(t\to0^+\), so the integral does not exist (it is infinite).
+
+**Answer:** a) \(21\) b) \(5\) c) \(5-\sqrt2-\sqrt3\) d) does not exist (infinite)
+
+@@ 7 | SUBJ | Complex Numbers | Cube Roots of Unity | M | no=A7
+Let \(A,B,C\) be angles such that \(e^{iA},e^{iB},e^{iC}\) form an equilateral triangle in the complex plane. Find values of the given expressions.
+a) \(e^{iA}+e^{iB}+e^{iC}\)
+b) \(\cos A+\cos B+\cos C\)
+c) \(\cos2A+\cos2B+\cos2C\)
+d) \(\cos^2A+\cos^2B+\cos^2C\)
+==
+An equilateral triangle inscribed in the unit circle has its centre at \(0\), so its vertices are \(z,z\omega,z\omega^2\) with \(\omega=e^{2\pi i/3}\).
+
+a) \(z(1+\omega+\omega^2)=0\).
+
+b) The real part of (a): \(0\).
+
+c) The squares are \(z^2,z^2\omega^2,z^2\omega^4=z^2\omega\), again an equilateral triple, so \(e^{2iA}+e^{2iB}+e^{2iC}=0\) and its real part is \(0\).
+
+d) \(\cos^2\theta=\frac{1+\cos2\theta}{2}\), so the sum is \(\frac{3+0}{2}=\frac32\).
+
+**Answer:** a) \(0\) b) \(0\) c) \(0\) d) \(\frac32\)
+
+@@ 8 | SUBJ | Probability | Geometric Probability | M | no=A8
+Consider the quadratic equation \(x^2+bx+c=0\), where \(b\) and \(c\) are chosen randomly from the interval \([0,1]\) with the probability uniformly distributed over all pairs \((b,c)\). Let \(p(b)=\) the probability that the given equation has a real solution for given (fixed) value of \(b\). Answer the following questions by filling in the blanks.
+a) The equation \(x^2+bx+c=0\) has a real solution if and only if \(b^2-4c\) is ___
+b) The value of \(p\left(\frac12\right)\), i.e., the probability that \(x^2+\frac x2+c=0\) has a real solution is ___
+c) As a function of \(b\), is \(p(b)\) increasing, decreasing or constant?
+d) As \(b\) and \(c\) both vary, what is the probability that \(x^2+bx+c=0\) has a real solution?
+==
+a) The discriminant must be non-negative: \(b^2-4c\ge0\).
+
+b)–c) For fixed \(b\), we need \(0\le c\le\frac{b^2}{4}\), and \(\frac{b^2}{4}\le\frac14<1\), so \(p(b)=\frac{b^2}{4}\). This gives \(p\left(\frac12\right)=\frac{1}{16}\) and \(p\) is increasing on \([0,1]\).
+
+d) \(\int_0^1\frac{b^2}{4}\,db=\frac{1}{12}\).
+
+**Answer:** a) \(\ge0\) (non-negative) b) \(\frac{1}{16}\) c) increasing d) \(\frac{1}{12}\)
+
+@@ 9 | SUBJ | Application of Derivatives | Rolle's Theorem | M | no=A9
+Let \(\mathbb R=\) the set of real numbers. A continuous function \(f:\mathbb R\to\mathbb R\) satisfies \(f(1)=1\), \(f(2)=4\), \(f(3)=9\) and \(f(4)=16\). Answer the independent questions below by choosing the correct option from the given ones.
+a) Which of the following values must be in the range of \(f\)? Options: \(5\) / \(25\) / both / neither
+b) Suppose \(f\) is differentiable. Then which of the following intervals must contain an \(x\) such that \(f'(x)=2x\)? Options: \((1,2)\) / \((2,4)\) / both / neither
+c) Suppose \(f\) is twice differentiable. Which of the following intervals must contain an \(x\) such that \(f''(x)=2\)? Options: \((1,2)\) / \((2,4)\) / both / neither
+d) Suppose \(f\) is a polynomial, then which of the following are possible values of its degree? Options: \(3\) / \(4\) / both / neither
+==
+a) \(5\) lies between \(f(2)=4\) and \(f(3)=9\), so it is a value by the intermediate value theorem. \(25\) need not be: take \(f(x)=x^2\) for \(x<4\) and \(16\) for \(x\ge4\).
+
+For the rest let \(g(x)=f(x)-x^2\), so \(g(1)=g(2)=g(3)=g(4)=0\).
+
+b) Rolle's theorem gives zeros of \(g'\) at some \(u\in(1,2)\), \(v\in(2,3)\), \(w\in(3,4)\); there \(f'(x)=2x\). So both intervals contain one.
+
+c) Rolle's theorem on \(g'\) gives \(g''=0\) somewhere in \((v,w)\subset(2,4)\), where \(f''=2\). The interval \((1,2)\) need not contain one: \(f(x)=x^2+\sin(\pi x)\) takes the four given values, and \(f''(x)=2-\pi^2\sin(\pi x)\) equals \(2\) only at integers.
+
+d) If \(f\) has degree \(3\), then \(g\) has degree at most \(3\) with four roots, so \(g=0\) and \(f=x^2\), of degree \(2\): impossible. \(f(x)=x^2+(x-1)(x-2)(x-3)(x-4)\) has degree \(4\).
+
+**Answer:** a) \(5\) b) both c) \((2,4)\) d) \(4\)
+
+@@ 10 | SUBJ | Application of Derivatives | Curve Sketching | H | no=A10
+Let
+\[f(x)=\frac{x^4}{(x-1)(x-2)\cdots(x-n)}\]
+where the denominator is a product of \(n\) factors, \(n\) being a positive integer. It is also given that the \(X\)-axis is a horizontal asymptote for the graph of \(f\). Answer the independent questions below by choosing the correct option from the given ones.
+a) How many vertical asymptotes does the graph of \(f\) have? Options: \(n\) / less than \(n\) / more than \(n\) / impossible to decide
+b) What can you deduce about the value of \(n\)? Options: \(n<4\) / \(n=4\) / \(n>4\) / impossible to decide
+c) As one travels along the graph of \(f\) from left to right, at which of the following points is the sign of \(f(x)\) guaranteed to change from positive to negative? Options: \(x=0\) / \(x=1\) / \(x=n-1\) / \(x=n\)
+d) How many inflection points does the graph of \(f\) have in the region \(x<0\)? Options: none / \(1\) / more than \(1\) / impossible to decide (Hint: Sketching is better than calculating.)
+==
+a) \(n\), at \(x=1,2,\ldots,n\) (the numerator is not zero there).
+
+b) \(f\to0\) at \(\pm\infty\) needs the denominator's degree to exceed \(4\): \(n>4\).
+
+c) For \(x>n\) all factors are positive. On \((n-1,n)\) exactly one is negative, and on \((n-2,n-1)\) two are. So at \(x=n-1\) the sign goes from \(+\) to \(-\) (and at \(x=n\) from \(-\) to \(+\)). The sign near \(0\) and \(1\) depends on whether \(n\) is even or odd, and \(x^4\) never changes sign.
+
+d) Take \(n\) even (for \(n\) odd, flip every sign below). Then \(f>0\) on \((-\infty,0)\), \(f(0)=0\), and \(f\to0\) as \(x\to-\infty\).
+- Near \(0\), \(f\approx\frac{x^4}{n!}\), so \(f''>0\).
+- Far left, \(f\) behaves like \(x^{4-n}\), whose second derivative \((4-n)(3-n)x^{2-n}\) is positive.
+- A positive function that tends to \(0\) at both ends of \((-\infty,0)\) cannot be convex on all of it, so \(f''<0\) somewhere in between.
+
+So \(f''\) changes sign at least twice: more than one inflection point.
+
+**Answer:** a) \(n\) b) \(n>4\) c) \(x=n-1\) d) more than \(1\)
+
+@@ 41 | SUBJ | Plane Geometry | Angle Bisectors | M | no=B1
+In triangle \(ABC\), the bisector of angle \(A\) meets side \(BC\) in point \(D\) and the bisector of angle \(B\) meets side \(AC\) in point \(E\). Given that \(DE\) is parallel to \(AB\), show that \(AE=BD\) and that the triangle \(ABC\) is isosceles.
+==
+Since \(DE\parallel AB\), \(\angle EDA=\angle DAB\) (alternate angles), and \(\angle DAB=\angle EAD\) because \(AD\) bisects angle \(A\). So triangle \(EAD\) has equal angles at \(A\) and \(D\), and \(EA=ED\).
+
+In the same way \(\angle DEB=\angle EBA=\angle EBD\), so \(DB=DE\). Hence \(AE=DE=BD\).
+
+By the basic proportionality theorem in triangle \(CAB\), \(\frac{CE}{EA}=\frac{CD}{DB}\); since \(EA=DB\), \(CE=CD\). Then \(CA=CE+EA=CD+DB=CB\), so the triangle is isosceles.
+
+**Answer:** proved; \(AE=BD\) and \(CA=CB\)
+
+@@ 42 | SUBJ | Differential Equations | Homogeneous Differential Equations | M | no=B2
+A curve \(C\) has the property that the slope of the tangent at any given point \((x,y)\) on \(C\) is \(\frac{x^2+y^2}{2xy}\).
+a) Find the general equation for such a curve. Possible hint: let \(z=\frac yx\).
+b) Specify all possible shapes of the curves in this family. (For example, does the family include an ellipse?)
+==
+a) Put \(y=zx\), so \(\frac{dy}{dx}=z+x\frac{dz}{dx}\). The equation becomes \(z+x\frac{dz}{dx}=\frac{1+z^2}{2z}\), i.e.
+\[x\frac{dz}{dx}=\frac{1-z^2}{2z},\qquad\int\frac{2z\,dz}{1-z^2}=\int\frac{dx}{x}.\]
+So \(-\ln|1-z^2|=\ln|x|+K\), i.e. \(1-z^2=\frac cx\) with \(c\ne0\), which is \(x^2-y^2=cx\). The case \(z=\pm1\), divided out above, gives the lines \(y=\pm x\), which also satisfy the equation; they are \(c=0\). The slope formula needs \(xy\ne0\), so the points with \(y=0\) (the origin and \((c,0)\)) are left out.
+
+b) \(x^2-y^2=cx\) is \(\left(x-\frac c2\right)^2-y^2=\frac{c^2}{4}\): for \(c\ne0\) a rectangular hyperbola with centre \(\left(\frac c2,0\right)\); for \(c=0\) the pair of lines \(y=\pm x\). No ellipse occurs.
+
+**Answer:** a) \(x^2-y^2=cx\) (\(c\) a constant), without the points where \(y=0\); b) rectangular hyperbolas \(\left(x-\frac c2\right)^2-y^2=\frac{c^2}{4}\) and, for \(c=0\), the lines \(y=\pm x\); no ellipse
+
+@@ 43 | SUBJ | Number Theory | Perfect Powers | M | no=B3
+A positive integer \(N\) has its first, third and fifth digits equal and its second, fourth and sixth digits equal. In other words, when written in the usual decimal system it has the form \(xyxyxy\), where \(x\) and \(y\) are the digits. Show that \(N\) cannot be a perfect power, i.e., \(N\) cannot equal \(a^b\), where \(a\) and \(b\) are positive integers with \(b>1\).
+==
+\(N=(10x+y)(10^4+10^2+1)=10101(10x+y)=3\cdot7\cdot13\cdot37\cdot(10x+y)\), with \(10\le10x+y\le99\) since \(x\ne0\).
+
+In a perfect power \(a^b\) with \(b\ge2\), every prime appears with exponent at least \(2\). The primes \(7\), \(13\) and \(37\) appear once in \(10101\), so each must also divide \(10x+y\). Then \(7\cdot13\cdot37=3367\) divides \(10x+y\le99\), which is impossible.
+
+**Answer:** proved
+
+@@ 44 | SUBJ | Relations and Functions | Functional Equations | H | no=B4
+Suppose \(f(x)\) is a function from \(\mathbb R\) to \(\mathbb R\) such that \(f(f(x))=f(x)^{2013}\). Show that there are infinitely many such functions, of which exactly four are polynomials. (Here \(\mathbb R=\) the set of real numbers.)
+==
+The condition says \(f(t)=t^{2013}\) for every \(t\) in the range of \(f\).
+
+Infinitely many: for each \(a\in(0,1)\), let \(f_a(x)=0\) for \(x\le a\) and \(f_a(x)=1\) for \(x>a\). Its range is \(\{0,1\}\), and \(f_a(0)=0=0^{2013}\), \(f_a(1)=1=1^{2013}\). Different \(a\) give different functions.
+
+Polynomials: if \(f\) is a constant \(c\), we need \(c=c^{2013}\), i.e. \(c=0\) or \(c^{2012}=1\): \(c=0,1,-1\). If \(f\) is not constant, its range is infinite, so the polynomial \(f(t)-t^{2013}\) has infinitely many roots and \(f(x)=x^{2013}\), which works. Exactly four: \(0\), \(1\), \(-1\), \(x^{2013}\).
+
+**Answer:** proved; the polynomials are \(0\), \(1\), \(-1\) and \(x^{2013}\)
+
+@@ 45 | SUBJ | Application of Derivatives | Maxima and Minima | H | no=B5
+Consider the function \(f(x)=ax+\frac{1}{x+1}\), where \(a\) is a positive constant. Let \(L=\) the largest value of \(f(x)\) and \(S=\) the smallest value of \(f(x)\) for \(x\in[0,1]\). Show that \(L-S>\frac{1}{12}\) for any \(a>0\).
+==
+\(f(0)=1\), \(f(1)=a+\frac12\), and \(f'(x)=a-\frac{1}{(x+1)^2}\) increases from \(a-1\) to \(a-\frac14\) on \([0,1]\).
+
+- \(a\ge1\): \(f'\ge0\), so \(L-S=f(1)-f(0)=a-\frac12\ge\frac12\).
+- \(a\le\frac14\): \(f'\le0\), so \(L-S=f(0)-f(1)=\frac12-a\ge\frac14\).
+- \(\frac14<a<1\): \(f\) falls then rises, with minimum at \(x_0=\frac{1}{\sqrt a}-1\) and \(S=f(x_0)=2\sqrt a-a\). Write \(s=\sqrt a\in\left(\frac12,1\right)\).
+  - If \(a\le\frac12\), \(L=f(0)=1\) and \(L-S=(1-s)^2\ge\left(1-\frac{1}{\sqrt2}\right)^2\).
+  - If \(a\ge\frac12\), \(L=f(1)=a+\frac12\) and \(L-S=2s^2-2s+\frac12=2\left(s-\frac12\right)^2\ge2\left(\frac{1}{\sqrt2}-\frac12\right)^2\).
+
+  Both bounds equal \(\frac32-\sqrt2\).
+
+Finally \(\frac32-\sqrt2>\frac{1}{12}\) because \(\frac{17}{12}>\sqrt2\), i.e. \(289>288\).
+
+**Answer:** proved; the smallest value of \(L-S\) is \(\frac32-\sqrt2\), at \(a=\frac12\)
+
+@@ 46 | SUBJ | Sequences and Series | Recurrence Relations | H | no=B6
+Define \(f_k(n)\) to be the sum of all possible products of \(k\) distinct integers chosen from the set \(\{1,2,\ldots,n\}\), i.e.,
+\[f_k(n)=\sum_{1\le i_1<i_2<\cdots<i_k\le n}i_1i_2\cdots i_k.\]
+a) For \(k>1\), write a recursive formula for the function \(f_k\), i.e., a formula for \(f_k(n)\) in terms of \(f_\ell(m)\), where \(\ell<k\) or (\(\ell=k\) and \(m<n\)).
+b) Show that \(f_k(n)\), as a function of \(n\), is a polynomial of degree \(2k\).
+c) Express \(f_2(n)\) as a polynomial in variable \(n\).
+==
+a) Split the products by whether they use \(n\): those that do contribute \(n\,f_{k-1}(n-1)\), the rest \(f_k(n-1)\). So
+\[f_k(n)=f_k(n-1)+n\,f_{k-1}(n-1).\]
+
+b) Induction on \(k\). \(f_1(n)=\frac{n(n+1)}{2}\), degree \(2\), valid for all \(n\ge0\). If \(f_{k-1}(m)=P(m)\) for all \(m\ge0\) with \(P\) of degree \(2k-2\), then since \(f_k(0)=0\),
+\[f_k(n)=\sum_{m=1}^{n}m\,P(m-1).\]
+The summand is a polynomial in \(m\) of degree \(2k-1\) with positive leading coefficient, and \(\sum_{m=1}^n m^j\) is a polynomial in \(n\) of degree \(j+1\) with leading coefficient \(\frac{1}{j+1}\). So \(f_k(n)\) is a polynomial in \(n\) of degree \(2k\).
+
+c) \(f_2(n)=\frac12\left[\left(\sum i\right)^2-\sum i^2\right]=\frac12\left[\frac{n^2(n+1)^2}{4}-\frac{n(n+1)(2n+1)}{6}\right]\)
+\[=\frac{n(n+1)(n-1)(3n+2)}{24}=\frac{3n^4+2n^3-3n^2-2n}{24}.\]
+(Check: \(f_2(3)=2+3+6=11\), and \(\frac{3\cdot4\cdot2\cdot11}{24}=11\).)
+
+**Answer:** a) \(f_k(n)=f_k(n-1)+n\,f_{k-1}(n-1)\); b) proved; c) \(f_2(n)=\frac{3n^4+2n^3-3n^2-2n}{24}\)
