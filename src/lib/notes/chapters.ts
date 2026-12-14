@@ -4136,6 +4136,16 @@ import {
   HSC_BI_IV_NOTES,
   HSC_BI_IV_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/inheritance-and-variation/_data";
+import {
+  HSC_BI_OP_CHAPTER,
+  HSC_BI_OP_NOTES,
+  HSC_BI_OP_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/organisms-and-populations/_data";
+import {
+  HSC_BI_BC_CHAPTER,
+  HSC_BI_BC_NOTES,
+  HSC_BI_BC_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/biodiversity-conservation-and-environmental-issues/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13286,6 +13296,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_IV_CHAPTER,
     notes: HSC_BI_IV_NOTES,
     slugs: HSC_BI_IV_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: HSC_BI_OP_CHAPTER,
+    notes: HSC_BI_OP_NOTES,
+    slugs: HSC_BI_OP_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "biodiversity-conservation-and-environmental-issues",
+    chipLabel: "Biodiversity, Conservation and Environmental Issues notes",
+    chapter: HSC_BI_BC_CHAPTER,
+    notes: HSC_BI_BC_NOTES,
+    slugs: HSC_BI_BC_SLUGS,
   },
 ];
 
