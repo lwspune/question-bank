@@ -6219,5 +6219,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services History",
     "chapterSlug": "ancient-india",
     "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
   }
 ];

@@ -17887,5 +17887,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 11,
       "traps": 13
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "mpscs-me-south",
+      "mpscs-me-sultanate",
+      "mpscs-me-mughals",
+      "mpscs-me-marathas"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 15
+    }
   }
 ];

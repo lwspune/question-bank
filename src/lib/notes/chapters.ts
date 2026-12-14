@@ -4226,6 +4226,11 @@ import {
   MPSCS_ANCIENT_INDIA_NOTES,
   MPSCS_ANCIENT_INDIA_SLUGS,
 } from "@/app/notes/mpsc-state-services-history/ancient-india/_data";
+import {
+  MPSCS_MEDIEVAL_INDIA_CHAPTER,
+  MPSCS_MEDIEVAL_INDIA_NOTES,
+  MPSCS_MEDIEVAL_INDIA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/medieval-india/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13574,6 +13579,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_ANCIENT_INDIA_CHAPTER,
     notes: MPSCS_ANCIENT_INDIA_NOTES,
     slugs: MPSCS_ANCIENT_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "medieval-india",
+    chipLabel: "Medieval India notes",
+    chapter: MPSCS_MEDIEVAL_INDIA_CHAPTER,
+    notes: MPSCS_MEDIEVAL_INDIA_NOTES,
+    slugs: MPSCS_MEDIEVAL_INDIA_SLUGS,
   },
 ];
 

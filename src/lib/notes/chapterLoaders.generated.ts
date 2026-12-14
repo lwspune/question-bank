@@ -893,4 +893,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-history/indian-national-movement": () => import("@/app/notes/mpsc-group-b-c-history/indian-national-movement/_data").then((m) => ({ chapter: m.MPSCG_INDIAN_NATIONAL_MOVEMENT_CHAPTER, notes: m.MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES })),
   "mpsc-state-services-history/indian-national-movement": () => import("@/app/notes/mpsc-state-services-history/indian-national-movement/_data").then((m) => ({ chapter: m.MPSCS_INDIAN_NATIONAL_MOVEMENT_CHAPTER, notes: m.MPSCS_INDIAN_NATIONAL_MOVEMENT_NOTES })),
   "mpsc-state-services-history/ancient-india": () => import("@/app/notes/mpsc-state-services-history/ancient-india/_data").then((m) => ({ chapter: m.MPSCS_ANCIENT_INDIA_CHAPTER, notes: m.MPSCS_ANCIENT_INDIA_NOTES })),
+  "mpsc-state-services-history/medieval-india": () => import("@/app/notes/mpsc-state-services-history/medieval-india/_data").then((m) => ({ chapter: m.MPSCS_MEDIEVAL_INDIA_CHAPTER, notes: m.MPSCS_MEDIEVAL_INDIA_NOTES })),
 };
