@@ -18788,5 +18788,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "cuetp-ce-drift",
+      "cuetp-ce-combinations",
+      "cuetp-ce-cells",
+      "cuetp-ce-kirchhoff"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
   }
 ];

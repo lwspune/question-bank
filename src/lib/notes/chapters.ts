@@ -4446,6 +4446,11 @@ import {
   MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
   MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
 } from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
+import {
+  CUET_PH_CE_CHAPTER,
+  CUET_PH_CE_NOTES,
+  CUET_PH_CE_SLUGS,
+} from "@/app/notes/cuet-ug-physics/current-electricity/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14278,6 +14283,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
     notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
     slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: CUET_PH_CE_CHAPTER,
+    notes: CUET_PH_CE_NOTES,
+    slugs: CUET_PH_CE_SLUGS,
   },
 ];
 

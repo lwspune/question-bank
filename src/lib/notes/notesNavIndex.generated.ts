@@ -6527,5 +6527,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Economics",
     "chapterSlug": "money-banking-and-finance",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 4
   }
 ];
