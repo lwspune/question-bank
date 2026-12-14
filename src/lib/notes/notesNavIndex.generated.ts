@@ -6275,5 +6275,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Geography",
     "chapterSlug": "geography-of-india",
     "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "human-geography",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "physical-geography",
+    "subtopicCount": 2
   }
 ];

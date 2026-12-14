@@ -900,4 +900,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-history/art-and-culture","examName":"MPSC State Services Prelims","chapterName":"Art and Culture","slugs":["mpscs-ac-festivals","mpscs-ac-dance"]},
   {"key":"mpsc-group-b-c-geography/geography-of-maharashtra","examName":"MPSC Group B & C Prelims","chapterName":"Geography of Maharashtra","slugs":["mpscg-gm-location","mpscg-gm-relief","mpscg-gm-konkan","mpscg-gm-rivers","mpscg-gm-climate","mpscg-gm-nature","mpscg-gm-power","mpscg-gm-economy","mpscg-gm-population","mpscg-gm-places"]},
   {"key":"mpsc-group-b-c-geography/geography-of-india","examName":"MPSC Group B & C Prelims","chapterName":"Geography of India","slugs":["mpscg-gi-location","mpscg-gi-relief","mpscg-gi-rivers","mpscg-gi-climate","mpscg-gi-soils","mpscg-gi-agriculture","mpscg-gi-industry","mpscg-gi-population"]},
+  {"key":"mpsc-group-b-c-geography/human-geography","examName":"MPSC Group B & C Prelims","chapterName":"Human Geography","slugs":["mpscg-hg-population","mpscg-hg-settlements"]},
+  {"key":"mpsc-group-b-c-geography/physical-geography","examName":"MPSC Group B & C Prelims","chapterName":"Physical Geography","slugs":["mpscg-pg-earth","mpscg-pg-atmosphere"]},
 ];

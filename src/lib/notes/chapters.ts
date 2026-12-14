@@ -4266,6 +4266,16 @@ import {
   MPSCG_GEOGRAPHY_OF_INDIA_NOTES,
   MPSCG_GEOGRAPHY_OF_INDIA_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-geography/geography-of-india/_data";
+import {
+  MPSCG_HUMAN_GEOGRAPHY_CHAPTER,
+  MPSCG_HUMAN_GEOGRAPHY_NOTES,
+  MPSCG_HUMAN_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/human-geography/_data";
+import {
+  MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER,
+  MPSCG_PHYSICAL_GEOGRAPHY_NOTES,
+  MPSCG_PHYSICAL_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/physical-geography/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13702,6 +13712,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_GEOGRAPHY_OF_INDIA_CHAPTER,
     notes: MPSCG_GEOGRAPHY_OF_INDIA_NOTES,
     slugs: MPSCG_GEOGRAPHY_OF_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "human-geography",
+    chipLabel: "Human Geography notes",
+    chapter: MPSCG_HUMAN_GEOGRAPHY_CHAPTER,
+    notes: MPSCG_HUMAN_GEOGRAPHY_NOTES,
+    slugs: MPSCG_HUMAN_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "physical-geography",
+    chipLabel: "Physical Geography notes",
+    chapter: MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER,
+    notes: MPSCG_PHYSICAL_GEOGRAPHY_NOTES,
+    slugs: MPSCG_PHYSICAL_GEOGRAPHY_SLUGS,
   },
 ];
 

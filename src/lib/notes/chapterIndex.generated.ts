@@ -18051,5 +18051,41 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 19,
       "traps": 38
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "human-geography",
+    "chipLabel": "Human Geography notes",
+    "slugs": [
+      "mpscg-hg-population",
+      "mpscg-hg-settlements"
+    ],
+    "chapterName": "Human Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "physical-geography",
+    "chipLabel": "Physical Geography notes",
+    "slugs": [
+      "mpscg-pg-earth",
+      "mpscg-pg-atmosphere"
+    ],
+    "chapterName": "Physical Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
   }
 ];

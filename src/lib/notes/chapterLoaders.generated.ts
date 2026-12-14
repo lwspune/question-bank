@@ -901,4 +901,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-history/art-and-culture": () => import("@/app/notes/mpsc-state-services-history/art-and-culture/_data").then((m) => ({ chapter: m.MPSCS_ART_AND_CULTURE_CHAPTER, notes: m.MPSCS_ART_AND_CULTURE_NOTES })),
   "mpsc-group-b-c-geography/geography-of-maharashtra": () => import("@/app/notes/mpsc-group-b-c-geography/geography-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCG_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES })),
   "mpsc-group-b-c-geography/geography-of-india": () => import("@/app/notes/mpsc-group-b-c-geography/geography-of-india/_data").then((m) => ({ chapter: m.MPSCG_GEOGRAPHY_OF_INDIA_CHAPTER, notes: m.MPSCG_GEOGRAPHY_OF_INDIA_NOTES })),
+  "mpsc-group-b-c-geography/human-geography": () => import("@/app/notes/mpsc-group-b-c-geography/human-geography/_data").then((m) => ({ chapter: m.MPSCG_HUMAN_GEOGRAPHY_CHAPTER, notes: m.MPSCG_HUMAN_GEOGRAPHY_NOTES })),
+  "mpsc-group-b-c-geography/physical-geography": () => import("@/app/notes/mpsc-group-b-c-geography/physical-geography/_data").then((m) => ({ chapter: m.MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER, notes: m.MPSCG_PHYSICAL_GEOGRAPHY_NOTES })),
 };
