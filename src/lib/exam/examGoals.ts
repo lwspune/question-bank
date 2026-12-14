@@ -12,11 +12,27 @@
 import type { ExamGoal } from "./examContext";
 import type { ExamFamilyNode, ExamResolver } from "./examFamily";
 
-export const EXAM_GOALS: readonly ExamGoal[] = ["boards", "science", "engineering", "government", "teaching", "defence", "management", "law", "scholarship"];
+export const EXAM_GOALS: readonly ExamGoal[] = [
+  "boards",
+  "science",
+  "medical",
+  "research",
+  "university",
+  "engineering",
+  "government",
+  "teaching",
+  "defence",
+  "management",
+  "law",
+  "scholarship",
+];
 
 export const GOAL_LABEL: Record<ExamGoal, string> = {
   boards: "School boards",
-  science: "Engineering, medical & design",
+  science: "Engineering",
+  medical: "Medical",
+  research: "Science, maths & design",
+  university: "University admission",
   government: "Government jobs",
   defence: "Defence",
   management: "Management",
@@ -63,7 +79,7 @@ export function groupByGoal<T>(nodes: readonly ExamFamilyNode<T>[], resolve: Exa
 export function goalGroupSummary<T>(
   group: GoalGroup<T>,
   countOf: (item: T) => number
-): { exams: number; questions: number; unit: "exams" | "boards" } {
+): { exams: number; questions: number; unit: "exam" | "exams" | "board" | "boards" } {
   let exams = 0;
   let questions = 0;
   for (const node of group.nodes) {
@@ -75,5 +91,6 @@ export function goalGroupSummary<T>(
       for (const m of node.members) questions += countOf(m.item);
     }
   }
-  return { exams, questions, unit: group.goal === "boards" ? "boards" : "exams" };
+  const one = exams === 1;
+  return { exams, questions, unit: group.goal === "boards" ? (one ? "board" : "boards") : one ? "exam" : "exams" };
 }

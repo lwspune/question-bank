@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, Award, BookOpen, Briefcase, ChevronLeft, ChevronRight, Cpu, FlaskConical, Landmark, Pause, Play, Presentation, Scale, Shield } from "lucide-react";
+import { ArrowRight, Atom, Award, BookOpen, Briefcase, ChevronLeft, ChevronRight, Cpu, FlaskConical, GraduationCap, Landmark, Pause, Play, Presentation, Scale, Shield, Stethoscope } from "lucide-react";
 import type { ExamGoal } from "@/lib/exam/examContext";
 import { slotStyle, wrapOffset } from "@/lib/exam/showcaseSlots";
 import type { ShowcaseCard } from "@/lib/exam/examShowcase";
@@ -24,6 +24,9 @@ import { useCardRing } from "@/components/ring/useCardRing";
 const GOAL_ICON: Record<ExamGoal, typeof Shield> = {
   defence: Shield,
   science: FlaskConical,
+  medical: Stethoscope,
+  research: Atom,
+  university: GraduationCap,
   government: Landmark,
   boards: BookOpen,
   management: Briefcase,
@@ -34,7 +37,10 @@ const GOAL_ICON: Record<ExamGoal, typeof Shield> = {
 };
 const GOAL_SHORT: Record<ExamGoal, string> = {
   defence: "Defence",
-  science: "Science",
+  science: "Engineering",
+  medical: "Medical",
+  research: "Science",
+  university: "University",
   government: "Government",
   boards: "School board",
   management: "Management",
@@ -46,7 +52,10 @@ const GOAL_SHORT: Record<ExamGoal, string> = {
 /** Faint symbols that drift behind each card, from the subjects each goal tests. */
 const GOAL_GLYPHS: Record<ExamGoal, string[]> = {
   defence: ["sin θ", "∫", "π", "dy/dx"],
-  science: ["F = ma", "∑", "λ", "ATP"],
+  science: ["F = ma", "∑", "λ", "mol"],
+  medical: ["ATP", "DNA", "Hb", "pH"],
+  research: ["π", "∑", "λ", "∴"],
+  university: ["Aa", "%", "∴", "?"],
   government: ["GDP", "Art. 21", "%", "∴"],
   boards: ["|A|", "dx", "Δ", "H₂O"],
   management: ["%", "÷", "x̄", "∴"],

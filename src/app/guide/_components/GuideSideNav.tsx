@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu } from "lucide-react";
 import {
   Sheet,
@@ -22,6 +22,7 @@ import {
   type SideNavHeading,
 } from "@/lib/nav/sideNavGroups";
 import { mineFirstItems } from "@/lib/pyqs/examMenu";
+import { revealScrollTop } from "@/lib/nav/revealActive";
 import { useMyExams } from "@/lib/viewer/useMyExams";
 
 export type SideNavItem = {
@@ -81,6 +82,20 @@ function NavList({
   const uid = useId();
   const landing = landingHref ?? items[0]?.href;
 
+  // Bring the page's own link into view inside the box that scrolls (the
+  // rail, or the phone sheet), never the page itself (2026-12-14). Runs again
+  // when the order changes (the student's own exams move up after load).
+  const listRef = useRef<HTMLUListElement>(null);
+  const orderKey = items.map((i) => i.href).join("|");
+  useEffect(() => {
+    const active = listRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    const box = active?.closest<HTMLElement>("[data-sidenav-scroll]");
+    if (!active || !box) return;
+    const top = active.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    const next = revealScrollTop({ scrollTop: box.scrollTop, height: box.clientHeight }, { top, height: active.offsetHeight });
+    if (next !== null) box.scrollTop = next;
+  }, [pathname, orderKey]);
+
   const isActive = (href: string) => {
     // Exact match for the landing page; prefix match for sub-pages.
     if (href === landing) return pathname === href;
@@ -135,7 +150,7 @@ function NavList({
     );
 
   return (
-    <ul className="space-y-1">
+    <ul ref={listRef} className="space-y-1">
       {sideNavSegments(items).map((seg, i) =>
         seg.group?.collapsible ? (
           // A folding section (the PYQs menu's stages, 2026-12-05): a plain
@@ -154,10 +169,12 @@ function NavList({
                     (owner, 2026-12-06): labels, not folds, so no extra tap. */}
                 {headingRuns(seg.items).map((hr) =>
                   hr.heading ? (
-                    <li key={`heading-${hr.heading.key}`} className="pt-2 first:pt-0">
+                    <li key={`heading-${hr.heading.key}`} className="pt-3 first:pt-1">
+                      {/* Uppercase and small (owner, 2026-12-14): in the old
+                          look a heading read like one more exam to tap. */}
                       <p
                         id={`${uid}-heading-${hr.heading.key}`}
-                        className="px-3 pb-1 text-xs font-semibold text-muted-foreground"
+                        className="px-3 pb-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground"
                       >
                         {hr.heading.label}
                       </p>
@@ -223,7 +240,7 @@ export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel =
         <SheetHeader className="shrink-0 border-b px-5 pb-4 pt-6">
           <SheetTitle>{guideTitle}</SheetTitle>
         </SheetHeader>
-        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" data-sidenav-scroll>
           <List items={items} landingHref={landingHref} onNavigate={() => setOpen(false)} mineFirst={mineFirst} />
         </nav>
       </SheetContent>
@@ -237,7 +254,7 @@ export function GuideSideNavRail({ guideTitle, items, landingHref, mineFirst }: 
     <aside className="hidden lg:block">
       {/* A list taller than the screen scrolls inside the rail; sticky alone
           left its end out of reach. */}
-      <div className="glass-panel sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto overscroll-contain rounded-2xl px-2 py-4">
+      <div className="glass-panel sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto overscroll-contain rounded-2xl px-2 py-4" data-sidenav-scroll>
         <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {guideTitle}
         </p>

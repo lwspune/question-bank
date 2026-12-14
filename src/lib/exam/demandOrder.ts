@@ -3,71 +3,74 @@ import type { ExamFamilyNode } from "./examFamily";
 /**
  * The order exam cards are shown in on the homepage and the bare /browse page,
  * most-chosen first. A family card is named by its key, a single exam by slug.
+ * The PYQs Exams menu orders the exams under each heading by it too.
  *
  * WHY NOT THE REGISTRY ORDER: that order is NDA first, from when NDA was most
- * of the bank. Sign-ups in the 30 days to 2026-11-02, by the exam they chose
- * (a family summed over its members): Maharashtra State Board 337, JEE Mains
- * 240, MHT-CET 238, CBSE 207, Worksheets 11+12 149, SSC CGL 134, MPSC 134,
- * NDA 91, NEET 78, CDS 59, UPSC 37, IPMAT 20, AFCAT 15, Foundation 14, SPI 2,
- * CISCE 1 (live since 10-30), UCEED (live 2026-11-03, no sign-ups yet), then IISER IAT (added 2026-11-08), then UGC NET (added 2026-11-10), then CLAT (added 2026-11-11), then RRB NTPC (added 2026-11-13). The one exception: Worksheets sits just after
- * NDA, not above it. It is an NDA maths course, and its generic name likely
- * draws board students who mean "Class 11-12 worksheets", so its count is not
- * clean demand.
+ * of the bank.
  *
- * A dated snapshot, so re-measure it each season. The test fails when a card
+ * MEASURED 2026-12-14: students who signed up from 14 Nov to 13 Dec 2026 (IST)
+ * and picked the exam, counted once per card (a student who picked SSC CGL and
+ * CHSL counts once for SSC). The number after each line is that count. Cards
+ * with no picks keep the order they were added in, at the end. Worksheets
+ * 11+12 is an NDA maths course whose generic name likely draws board students
+ * who mean "Class 11-12 worksheets", so its count is not clean demand.
+ *
+ * A dated snapshot, so re-measure it each season (the query: distinct
+ * student_profiles.user_id per card over unnest(target_exams), family members
+ * mapped to their card by groupExamFamilies). The test fails when a card
  * appears or disappears without this list following.
  *
  * Pure. Spec: tests/exam-demand-order.test.ts.
  */
 export const EXAM_DEMAND_ORDER: readonly string[] = [
-  "Maharashtra State Board",
-  "jee-mains",
-  "mht-cet",
-  "CBSE",
-  "SSC", // the "SSC CGL" family until CHSL joined (2026-11-13); its demand is CGL's
-  "MPSC",
-  "nda",
-  "worksheets-11-12",
-  "neet",
-  "cds",
-  "upsc-cse",
-  "IPMAT",
-  "CISCE",
-  "afcat",
-  "foundation-course",
-  "spi",
-  "uceed",
-  "iiser-iat",
-  "ugc-net",
-  "clat",
-  "RRB NTPC", // the "rrb-ntpc" exam until Undergraduate joined (2026-11-19); its demand is Graduate's
-  "capf-ac",
-  "rpsc-ras", // added 2026-11-16 with no demand data yet; move once students choose it
-  "UP Board", // added 2026-11-17 with no demand data yet; move once students choose it
-  "Sainik & Military Schools", // added 2026-11-17 (AISSEE, RMS CET, RIMC), no demand data yet
-  "Homi Bhabha", // added 2026-11-19 (Std VI and IX), no demand data yet
-  "MH Scholarship", // added 2026-11-20 (Class 4 and 7 public), no demand data yet
-  "gate-cs", // added 2026-11-23 (GATE CS Wave 1), no demand data yet; the "GATE" family key once a second branch joins
-  "CTET", // added 2026-11-29 (Paper I and Paper II), no demand data yet
-  "Karnataka Board", // "karnataka-12" from 2026-12-04; a family since SSLC (Class 10) joined (2026-12-08), no demand data yet
-  "Bihar Board", // "bihar-12" from 2026-12-06; a family since Class 10 joined (2026-12-07), no demand data yet
-  "MP Board", // "mp-12" from 2026-12-06; a family since Class 10 joined (2026-12-07), no demand data yet
-  "Rajasthan Board", // "rajasthan-12" from 2026-12-06; a family since Class 10 joined (2026-12-07), no demand data yet
-  "tamil-nadu-12", // added 2026-12-06 (DGE Higher Secondary; a one-class board), no demand data yet
-  "telangana-12", // added 2026-12-06 (TGBIE Intermediate; a one-class board), no demand data yet
-  "kerala-12", // added 2026-12-07 (DHSE Plus Two; a one-class board), no demand data yet
-  "cuet-ug", // added 2026-12-09 (CUET UG wave 1, nine subjects), no demand data yet
-  "jee-advanced", // added 2026-12-09 (JEE Advanced papers), no demand data yet
-  "kcet", // added 2026-12-09 (KCET papers), no demand data yet
-  "AP EAPCET", // added 2026-12-09 (Engineering + Agriculture & Pharmacy, a family), no demand data yet
-  "TS EAPCET", // added 2026-12-10 (Engineering + Agriculture & Pharmacy, a family), no demand data yet
-  "wbjee", // added 2026-12-11 (WBJEE Mathematics + Physics and Chemistry), no demand data yet
-  "KEAM", // added 2026-12-11 (Engineering + Pharmacy, a family), no demand data yet
-  "nest", // added 2026-12-14 (NEST 2018-2026), no demand data yet
-  "isi-bstat-bmath", // added 2026-12-14 (ISI UGA + UGB 2017-2024), no demand data yet
-  "cmi-entrance", // added 2026-12-14 (CMI 2012-2025), no demand data yet
-  "cusat-cat", // added 2026-12-14 (CUSAT CAT 2024-2025, 9 shifts), no demand data yet
-  "ailet", // added 2026-12-14 (AILET 2018-2027), no demand data yet
+  "Maharashtra State Board", // 906
+  "SSC", // 330
+  "mht-cet", // 270
+  "CBSE", // 261
+  "jee-mains", // 201
+  "UP Board", // 196
+  "nda", // 144
+  "cds", // 137
+  "MPSC", // 129
+  "RRB NTPC", // 56
+  "Homi Bhabha", // 55
+  "neet", // 47
+  "worksheets-11-12", // 40
+  "afcat", // 38
+  "Sainik & Military Schools", // 36
+  "uceed", // 35
+  "CTET", // 33
+  "ugc-net", // 22
+  "Bihar Board", // 21
+  "upsc-cse", // 16
+  "capf-ac", // 14
+  "MP Board", // 14
+  "clat", // 11
+  "foundation-course", // 11
+  "spi", // 11
+  "CISCE", // 10
+  "iiser-iat", // 9
+  "IPMAT", // 9
+  "cuet-ug", // 8
+  "MH Scholarship", // 8
+  "AP EAPCET", // 7
+  "jee-advanced", // 7
+  "Karnataka Board", // 6
+  "kcet", // 5
+  "rpsc-ras", // 5
+  "gate-cs", // 3; the "GATE" family key once a second branch joins
+  "KEAM", // 3
+  "tamil-nadu-12", // 3
+  "TS EAPCET", // 3
+  "Rajasthan Board", // 2
+  "telangana-12", // 1
+  "wbjee", // 1
+  "kerala-12", // 0
+  "nest", // 0, added 2026-12-14
+  "isi-bstat-bmath", // 0, added 2026-12-14
+  "cmi-entrance", // 0, added 2026-12-14
+  "cusat-cat", // 0, added 2026-12-14
+  "ailet", // 0, added 2026-12-14
 ];
 
 function keyOf<T>(node: ExamFamilyNode<T>): string | undefined {

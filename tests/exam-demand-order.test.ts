@@ -13,7 +13,7 @@ describe("sortByDemand", () => {
 
   it("puts the most-chosen exams first, not NDA", () => {
     const keys = sortByDemand(nodes).map(nodeKey);
-    expect(keys.slice(0, 3)).toEqual(["Maharashtra State Board", "jee-mains", "mht-cet"]);
+    expect(keys.slice(0, 3)).toEqual(["Maharashtra State Board", "SSC", "mht-cet"]);
   });
 
   it("keeps every node, and keeps registry order for any not in the list", () => {
