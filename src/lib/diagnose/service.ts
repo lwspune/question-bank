@@ -7,6 +7,11 @@ import "server-only";
  * Several subjects, one pilot each (pilots.ts): a question starts, and a run is answered, under
  * the pilot whose concept tags carry the question; a concept slug belongs to one subject only.
  *
+ * Tags are read by QUESTION, never a whole subject's list (2026-12-14): the check is asked on every
+ * mock result page, /drill page and wrong pick in the bank and /board, and the subject-wide read
+ * (7 subjects, 18 requests at ~1 s of database time each, behind a per-server cache that rarely
+ * held on AWS) ran 4,833 times in a day and a half. tests/diagnose-eligible-requests.test.ts.
+ *
  * Service role throughout: Learn content is revoked from the API roles (0192), and every
  * write to diagnose_runs is the server's by design. Each read is scoped to the signed-in
  * student by the caller's user id.
@@ -49,8 +54,10 @@ import type { Verdict } from "./verdict";
 
 /** The most earlier runs read for evidence: HISTORY_MAX answers never need more than this. */
 const RUNS_READ = 30;
-/** Skill graph and tags change only on a Learn import or an ingest: re-read every 10 minutes. */
+/** The skill graph changes only on a Learn import: re-read every 10 minutes. */
 const CACHE_MS = 10 * 60 * 1000;
+/** Tag reads in flight at once for one request (a student's history can name thousands of questions). */
+const TAG_READS_AT_ONCE = 4;
 /** A finished run is shown again, rather than a new one started, for this long. */
 const REUSE_FINISHED_MS = 24 * 60 * 60 * 1000;
 
@@ -66,11 +73,11 @@ export type ProbeFeedback = {
 export type RunView = { runId: string } & ({ probe: ProbeView; verdict?: never } | { verdict: VerdictView; probe?: never });
 
 type Pilot = { ctx: SkillContext; info: Map<SkillId, SkillInfo>; itemSkill: Map<string, SkillId> };
-type Tags = Map<string, string>; // question id -> concept slug
+/** A question's concept tag and where it sits in the bank. */
+type QuestionTag = { conceptSlug: string; format: string; exam: string; subject: string; chapter: string };
 
 type Slot<T> = { at: number; value: Promise<T> };
 const pilotCache = new WeakMap<PilotConfig, Slot<Pilot>>();
-const tagsCache = new WeakMap<PilotConfig, Slot<Tags>>();
 
 function cached<T>(cache: WeakMap<PilotConfig, Slot<T>>, cfg: PilotConfig, load: () => Promise<T>): Promise<T> {
   const slot = cache.get(cfg);
@@ -108,28 +115,49 @@ async function loadPilot(db: SupabaseClient, cfg: PilotConfig): Promise<Pilot> {
   return { ctx, info, itemSkill };
 }
 
-/** The pilot chapter's MCQs and their concept tags. */
-async function loadTags(db: SupabaseClient, cfg: PilotConfig): Promise<Tags> {
-  if (!cfg.bank.chapters.length) return new Map();
-  // A whole subject's tags pass 1,000 rows (NDA Maths ~2,100): paged, ordered by the key.
-  const rows = await readAllPages<{ question_id: string; concept_slug: string }>((from, to) =>
-    db
-      .from("question_concept_tags")
-      .select("question_id, concept_slug, questions!inner(question_format, chapters!inner(name, subjects!inner(name, exams!inner(name))))")
-      .eq("questions.question_format", "mcq")
-      .in("questions.chapters.name", [...cfg.bank.chapters])
-      .eq("questions.chapters.subjects.name", cfg.bank.subject)
-      .eq("questions.chapters.subjects.exams.name", cfg.bank.exam)
-      .order("question_id")
-      .order("subtopic_slug")
-      .order("concept_slug")
-      .range(from, to),
+/**
+ * These questions' concept tags, with each question's format, chapter, subject and exam: one
+ * request per 200 questions, whatever the number of subjects. A question with several tags keeps
+ * the last in (subtopic, concept) order, as the subject-wide read did.
+ */
+async function tagsOf(db: SupabaseClient, questionIds: readonly string[]): Promise<Map<string, QuestionTag>> {
+  // The embedded question is one object at run time (a many-to-one join); the untyped client
+  // infers arrays, so it is typed here and read through `Embedded`.
+  type Row = { question_id: string; concept_slug: string; questions: unknown };
+  type Embedded = { question_format: string; chapters: { name: string; subjects: { name: string; exams: { name: string } | null } | null } | null } | null;
+  const rows = await readInChunks<Row>(
+    questionIds,
+    (ids, from, to) =>
+      db
+        .from("question_concept_tags")
+        .select("question_id, concept_slug, questions!inner(question_format, chapters!inner(name, subjects!inner(name, exams!inner(name))))")
+        .in("question_id", ids)
+        .order("question_id")
+        .order("subtopic_slug")
+        .order("concept_slug")
+        .range(from, to),
+    { concurrency: TAG_READS_AT_ONCE },
   );
-  return new Map(rows.map((r) => [r.question_id, r.concept_slug]));
+  const out = new Map<string, QuestionTag>();
+  for (const r of rows) {
+    const q = r.questions as Embedded;
+    const ch = q?.chapters;
+    const exam = ch?.subjects?.exams?.name;
+    if (!q || !ch || !ch.subjects || !exam) continue;
+    out.set(r.question_id, { conceptSlug: r.concept_slug, format: q.question_format, exam, subject: ch.subjects.name, chapter: ch.name });
+  }
+  return out;
+}
+
+/** The skills a tagged question needs under this pilot: null unless it is an MCQ of one of the
+ *  pilot's mapped bank chapters whose concept the maps name. */
+function skillsUnder(cfg: PilotConfig, tag: QuestionTag | undefined): SkillId[] | null {
+  if (!tag || tag.format !== "mcq" || tag.exam !== cfg.bank.exam || tag.subject !== cfg.bank.subject) return null;
+  if (!cfg.bank.chapters.includes(tag.chapter)) return null;
+  return cfg.skillsOf(tag.conceptSlug);
 }
 
 const pilot = (db: SupabaseClient, cfg: PilotConfig) => cached(pilotCache, cfg, () => loadPilot(db, cfg));
-const tags = (db: SupabaseClient, cfg: PilotConfig) => cached(tagsCache, cfg, () => loadTags(db, cfg));
 
 /** Which of these questions can start a run: any pilot's mapped-chapter MCQs whose concept it maps. */
 export async function diagnosableAmong(
@@ -138,68 +166,81 @@ export async function diagnosableAmong(
   pilots: readonly PilotConfig[] = PILOTS,
 ): Promise<string[]> {
   if (!questionIds.length) return [];
+  const tags = await tagsOf(db, questionIds);
   const ok = new Set<string>();
-  for (const [cfg, t] of await Promise.all(pilots.map(async (cfg) => [cfg, await tags(db, cfg)] as const))) {
-    for (const id of diagnosableIds([...t].map(([questionId, conceptSlug]) => ({ questionId, conceptSlug })), cfg.skillsOf)) ok.add(id);
+  for (const cfg of pilots) {
+    const mine = [...tags].filter(([, t]) => skillsUnder(cfg, t) !== null).map(([questionId, t]) => ({ questionId, conceptSlug: t.conceptSlug }));
+    for (const id of diagnosableIds(mine, cfg.skillsOf)) ok.add(id);
   }
   return questionIds.filter((id) => ok.has(id));
 }
 
-/** The pilot that maps this question, with its tags; null when none does. */
+/** The pilot that maps this question, with the skills it needs; null when none does. */
 async function pilotFor(
   db: SupabaseClient,
   questionId: string,
   pilots: readonly PilotConfig[],
-): Promise<{ cfg: PilotConfig; t: Tags; skills: SkillId[] } | null> {
-  for (const [cfg, t] of await Promise.all(pilots.map(async (cfg) => [cfg, await tags(db, cfg)] as const))) {
-    const slug = t.get(questionId);
-    const skills = slug ? cfg.skillsOf(slug) : null;
-    if (skills) return { cfg, t, skills };
+): Promise<{ cfg: PilotConfig; skills: SkillId[] } | null> {
+  const tag = (await tagsOf(db, [questionId])).get(questionId);
+  for (const cfg of pilots) {
+    const skills = skillsUnder(cfg, tag);
+    if (skills) return { cfg, skills };
   }
   return null;
 }
 
-async function readHistory(db: SupabaseClient, userId: string, questionId: string, p: Pilot, t: Tags, cfg: PilotConfig): Promise<Evidence[]> {
+/**
+ * The student's earlier answers on this subject, newest last: read by STUDENT (their own
+ * practice, Learn answers and earlier runs in the window, all indexed by user), then the tags of
+ * just the questions they practised. Reading by the subject's question list instead took ~25
+ * requests one after another.
+ */
+async function readHistory(db: SupabaseClient, userId: string, questionId: string, p: Pilot, cfg: PilotConfig): Promise<Evidence[]> {
   const since = new Date(Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();
-  type ActivityRow = { ref_id: string; metadata: { correct?: unknown } | null; created_at: string };
-  const activity = await readInChunks<ActivityRow>([...t.keys()], (ids, from, to) =>
-    db
-      .from("user_activity")
-      .select("ref_id, metadata, created_at")
-      .eq("user_id", userId)
-      .eq("kind", "question_practiced")
-      .gte("created_at", since)
-      .in("ref_id", ids)
-      .order("id")
-      .range(from, to),
-  );
-  const practiced = activity.map((r) => {
-    const c = r.metadata?.correct;
-    return { questionId: r.ref_id, correct: typeof c === "boolean" ? c : null, at: r.created_at };
-  });
+  type ActivityRow = { ref_id: string | null; metadata: { correct?: unknown } | null; created_at: string };
   type AttemptRow = { item_id: string; correct: boolean; created_at: string };
-  const attempts = await readInChunks<AttemptRow>([...p.itemSkill.keys()], (ids, from, to) =>
-    db
-      .from("learn_attempts")
-      .select("item_id, correct, created_at")
-      .eq("user_id", userId)
-      .gte("created_at", since)
-      .in("item_id", ids)
-      .order("id")
-      .range(from, to),
+  type RunRead = { probes: StoredProbe[]; created_at: string; finished_at: string | null };
+  const [activity, attempts, runs] = await Promise.all([
+    readAllPages<ActivityRow>((from, to) =>
+      db
+        .from("user_activity")
+        .select("ref_id, metadata, created_at")
+        .eq("user_id", userId)
+        .eq("kind", "question_practiced")
+        .gte("created_at", since)
+        .order("id")
+        .range(from, to),
+    ),
+    // Every Learn answer in the window; skillOfItem keeps this subject's.
+    readAllPages<AttemptRow>((from, to) =>
+      db.from("learn_attempts").select("item_id, correct, created_at").eq("user_id", userId).gte("created_at", since).order("id").range(from, to),
+    ),
+    // Earlier runs' short questions: an answer given in a run last week still says what they know.
+    (async () => {
+      const { data, error } = await db
+        .from("diagnose_runs")
+        .select("probes, created_at, finished_at")
+        .eq("user_id", userId)
+        .gte("created_at", since)
+        .order("created_at", { ascending: false })
+        .limit(RUNS_READ);
+      if (error) throw new Error(`diagnose_runs: ${error.message}`);
+      return (data ?? []) as RunRead[];
+    })(),
+  ]);
+
+  const practiced = activity.flatMap((r) => {
+    const c = r.metadata?.correct;
+    return r.ref_id ? [{ questionId: r.ref_id, correct: typeof c === "boolean" ? c : null, at: r.created_at }] : [];
+  });
+  // Tags only for answers that can count: graded, and not the question being checked.
+  const tags = await tagsOf(
+    db,
+    practiced.filter((r) => r.correct !== null && r.questionId !== questionId).map((r) => r.questionId),
   );
   const learn = attempts.map((r) => ({ itemId: r.item_id, correct: r.correct, at: r.created_at }));
-  // Earlier runs' short questions: an answer given in a run last week still says what they know.
-  const { data: runs, error: re } = await db
-    .from("diagnose_runs")
-    .select("probes, created_at, finished_at")
-    .eq("user_id", userId)
-    .gte("created_at", since)
-    .order("created_at", { ascending: false })
-    .limit(RUNS_READ);
-  if (re) throw new Error(`diagnose_runs: ${re.message}`);
   const earlierProbes: EarlierProbeRow[] = [];
-  for (const r of (runs ?? []) as { probes: StoredProbe[]; created_at: string; finished_at: string | null }[]) {
+  for (const r of runs) {
     for (const pr of r.probes) earlierProbes.push({ skill: pr.skill, correct: pr.correct, at: pr.at ?? r.finished_at ?? r.created_at });
   }
   return historyEvidence({
@@ -207,10 +248,7 @@ async function readHistory(db: SupabaseClient, userId: string, questionId: strin
     learn,
     earlierProbes,
     isSkill: (skill) => p.info.has(skill),
-    skillsOfQuestion: (id) => {
-      const slug = t.get(id);
-      return slug ? cfg.skillsOf(slug) : null;
-    },
+    skillsOfQuestion: (id) => skillsUnder(cfg, tags.get(id)),
     skillOfItem: (id) => p.itemSkill.get(id),
     exclude: questionId,
   });
@@ -277,24 +315,26 @@ export async function startRun(
 ): Promise<StartOutcome> {
   const found = await pilotFor(db, questionId, pilots);
   if (!found) return { kind: "not-eligible" };
-  const { cfg, t, skills } = found;
-  const p = await pilot(db, cfg);
+  const { cfg, skills } = found;
 
   // An open run resumes; a run finished in the last day is shown again (a reload, a second tap).
-  const { data: recent, error: re } = await db
-    .from("diagnose_runs")
-    .select(RUN_COLUMNS)
-    .eq("user_id", userId)
-    .eq("question_id", questionId)
-    .order("created_at", { ascending: false })
-    .limit(1);
+  const [p, { data: recent, error: re }] = await Promise.all([
+    pilot(db, cfg),
+    db
+      .from("diagnose_runs")
+      .select(RUN_COLUMNS)
+      .eq("user_id", userId)
+      .eq("question_id", questionId)
+      .order("created_at", { ascending: false })
+      .limit(1),
+  ]);
   if (re) throw new Error(`diagnose_runs: ${re.message}`);
   const last = (recent ?? [])[0] as RunRow | undefined;
   if (last && (!last.finished_at || Date.now() - Date.parse(last.finished_at) < REUSE_FINISHED_MS)) {
     return { kind: "ok", view: await viewOf(db, userId, last, p) };
   }
 
-  const history = await readHistory(db, userId, questionId, p, t, cfg);
+  const history = await readHistory(db, userId, questionId, p, cfg);
   const state: RunState = { directSkills: skills, history, probes: [] };
   const { data, error } = await db
     .from("diagnose_runs")

@@ -57,18 +57,19 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
       .map((r) => ({ skill: skillOf.get(r.concept_id)!, needs: skillOf.get(r.prereq_id)! }));
 
   type EdgeRow = { concept_id: string; prereq_id: string };
-  const inChapter = edgesOf(
-    await readInChunks<EdgeRow>(ids, (chunk, from, to) =>
+  type ItemRow = { id: string; code: string; concept_id: string };
+  // The in-chapter links, the cross links and the checked questions depend only on the concepts:
+  // read side by side (a cold server used to make ~14 requests one after another here).
+  const [inChapterRows, cross, itemRows] = await Promise.all([
+    readInChunks<EdgeRow>(ids, (chunk, from, to) =>
       db.from("learn_concept_prereqs").select("concept_id, prereq_id").in("concept_id", chunk).order("concept_id").order("prereq_id").range(from, to),
     ),
-  );
-
-  // 0349 may not be applied on this database: ask once, then read it like the rest.
-  const { error: probe } = await db.from("learn_concept_cross_prereqs").select("concept_id", { head: true, count: "exact" }).limit(1);
-  if (probe && !isMissingTable(probe)) throw new Error(`learn_concept_cross_prereqs: ${probe.message}`);
-  const cross: Edge[] | null = probe
-    ? null
-    : edgesOf(
+    (async (): Promise<Edge[] | null> => {
+      // 0349 may not be applied on this database: ask once, then read it like the rest.
+      const { error: probe } = await db.from("learn_concept_cross_prereqs").select("concept_id", { head: true, count: "exact" }).limit(1);
+      if (probe && !isMissingTable(probe)) throw new Error(`learn_concept_cross_prereqs: ${probe.message}`);
+      if (probe) return null;
+      return edgesOf(
         await readInChunks<EdgeRow>(ids, (chunk, from, to) =>
           db
             .from("learn_concept_cross_prereqs")
@@ -79,11 +80,14 @@ export async function loadSkills(db: SupabaseClient, chapters: readonly string[]
             .range(from, to),
         ),
       );
+    })(),
+    readInChunks<ItemRow>(ids, (chunk, from, to) =>
+      db.from("learn_items").select("id, code, concept_id").in("concept_id", chunk).eq("verified", true).order("code").order("id").range(from, to),
+    ),
+  ]);
+  const inChapter = edgesOf(inChapterRows);
 
   const items = new Map<SkillId, string[]>();
-  const itemRows = await readInChunks<{ id: string; code: string; concept_id: string }>(ids, (chunk, from, to) =>
-    db.from("learn_items").select("id, code, concept_id").in("concept_id", chunk).eq("verified", true).order("code").order("id").range(from, to),
-  );
   for (const r of itemRows) {
     const s = skillOf.get(r.concept_id)!;
     items.set(s, [...(items.get(s) ?? []), r.id]);
