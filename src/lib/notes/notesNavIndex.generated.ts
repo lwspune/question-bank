@@ -6562,5 +6562,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Physics",
     "chapterSlug": "magnetism-and-matter",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 2
   }
 ];

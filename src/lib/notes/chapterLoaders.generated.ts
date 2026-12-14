@@ -942,4 +942,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-physics/electrostatic-potential-and-capacitance": () => import("@/app/notes/cuet-ug-physics/electrostatic-potential-and-capacitance/_data").then((m) => ({ chapter: m.CUET_PH_EP_CHAPTER, notes: m.CUET_PH_EP_NOTES })),
   "cuet-ug-physics/moving-charges-and-magnetism": () => import("@/app/notes/cuet-ug-physics/moving-charges-and-magnetism/_data").then((m) => ({ chapter: m.CUET_PH_MC_CHAPTER, notes: m.CUET_PH_MC_NOTES })),
   "cuet-ug-physics/magnetism-and-matter": () => import("@/app/notes/cuet-ug-physics/magnetism-and-matter/_data").then((m) => ({ chapter: m.CUET_PH_MM_CHAPTER, notes: m.CUET_PH_MM_NOTES })),
+  "cuet-ug-physics/electromagnetic-induction": () => import("@/app/notes/cuet-ug-physics/electromagnetic-induction/_data").then((m) => ({ chapter: m.CUET_PH_EI_CHAPTER, notes: m.CUET_PH_EI_NOTES })),
+  "cuet-ug-physics/alternating-current": () => import("@/app/notes/cuet-ug-physics/alternating-current/_data").then((m) => ({ chapter: m.CUET_PH_AC_CHAPTER, notes: m.CUET_PH_AC_NOTES })),
+  "cuet-ug-physics/electromagnetic-waves": () => import("@/app/notes/cuet-ug-physics/electromagnetic-waves/_data").then((m) => ({ chapter: m.CUET_PH_EW_CHAPTER, notes: m.CUET_PH_EW_NOTES })),
 };

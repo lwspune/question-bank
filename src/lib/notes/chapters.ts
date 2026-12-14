@@ -4471,6 +4471,21 @@ import {
   CUET_PH_MM_NOTES,
   CUET_PH_MM_SLUGS,
 } from "@/app/notes/cuet-ug-physics/magnetism-and-matter/_data";
+import {
+  CUET_PH_EI_CHAPTER,
+  CUET_PH_EI_NOTES,
+  CUET_PH_EI_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electromagnetic-induction/_data";
+import {
+  CUET_PH_AC_CHAPTER,
+  CUET_PH_AC_NOTES,
+  CUET_PH_AC_SLUGS,
+} from "@/app/notes/cuet-ug-physics/alternating-current/_data";
+import {
+  CUET_PH_EW_CHAPTER,
+  CUET_PH_EW_NOTES,
+  CUET_PH_EW_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electromagnetic-waves/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14358,6 +14373,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_PH_MM_CHAPTER,
     notes: CUET_PH_MM_NOTES,
     slugs: CUET_PH_MM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: CUET_PH_EI_CHAPTER,
+    notes: CUET_PH_EI_NOTES,
+    slugs: CUET_PH_EI_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: CUET_PH_AC_CHAPTER,
+    notes: CUET_PH_AC_NOTES,
+    slugs: CUET_PH_AC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: CUET_PH_EW_CHAPTER,
+    notes: CUET_PH_EW_NOTES,
+    slugs: CUET_PH_EW_SLUGS,
   },
 ];
 

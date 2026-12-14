@@ -99,6 +99,10 @@ export const CUET_PH_MM_MAGNETS_NOTE: SubtopicNote = {
           title: "Balance torques, not forces",
           body: "A force holding the magnet balances the field's TORQUE: \\(F \\times d = MB\\sin\\theta\\). Divide by the lever arm in metres to get F.",
         },
+        {
+          title: "Stable is along the field, not across it",
+          body: "Energy \\(-MB\\cos\\theta\\) is lowest at θ = 0, so a magnet aligned with the field is stable. At 180° it is in equilibrium but unstable; at 90° there is no equilibrium at all.",
+        },
       ],
     },
     {
@@ -144,6 +148,10 @@ export const CUET_PH_MM_MAGNETS_NOTE: SubtopicNote = {
           title: "Dip is measured from the horizontal",
           body: "\\(\\tan\\delta = B_V/B_H\\), vertical over horizontal. Inverting it gives the complement of the right angle.",
         },
+        {
+          title: "At the poles the compass needle is useless",
+          body: "At a magnetic pole the field is vertical, so the horizontal component that turns a compass is zero. At the magnetic equator the field is all horizontal.",
+        },
       ],
     },
     {
@@ -153,11 +161,11 @@ export const CUET_PH_MM_MAGNETS_NOTE: SubtopicNote = {
       intuition:
         "Every material responds to a field, but in one of three ways. Diamagnetic ones weakly push the field out and are repelled. Paramagnetic ones weakly line up with it and are attracted. Ferromagnetic ones line up strongly, in whole domains, so they are pulled hard and can become magnets themselves.",
       definition:
-        "- **Susceptibility** χ: how strongly a material is magnetised by a field; **relative permeability** \\(\\mu_r = 1 + \\chi\\).\n" +
+        "- **Susceptibility** χ: how strongly a material is magnetised by a field; **relative permeability** μr = 1 + χ.\n" +
         "- Order of susceptibility: diamagnetic (negative) < paramagnetic (small positive) < ferromagnetic (very large).\n" +
-        "- Above its **Curie temperature** a ferromagnet becomes paramagnetic. Paramagnetic χ falls as temperature rises (**Curie's law**, \\(\\chi \\propto 1/T\\)); diamagnetic χ does not depend on temperature.\n" +
+        "- Above its **Curie temperature** a ferromagnet becomes paramagnetic. Paramagnetic χ falls as temperature rises, in inverse proportion to it (**Curie's law**); diamagnetic χ does not depend on temperature.\n" +
         "- Soft iron (high permeability, thin hysteresis loop, low loss) suits transformer cores and electromagnets; steel (high retentivity and coercivity) suits permanent magnets.\n" +
-        "- An iron core in a solenoid multiplies its field by \\(\\mu_r\\), hundreds to thousands of times.",
+        "- An iron core in a solenoid multiplies its field by μr, hundreds to thousands of times.",
       table: {
         columns: ["Property", "Diamagnetic", "Paramagnetic", "Ferromagnetic"],
         rows: [

@@ -941,4 +941,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-physics/electrostatic-potential-and-capacitance","examName":"CUET UG","chapterName":"Electrostatic Potential and Capacitance","slugs":["cuetp-ep-potential","cuetp-ep-capacitors"]},
   {"key":"cuet-ug-physics/moving-charges-and-magnetism","examName":"CUET UG","chapterName":"Moving Charges and Magnetism","slugs":["cuetp-mc-force","cuetp-mc-field","cuetp-mc-loops"]},
   {"key":"cuet-ug-physics/magnetism-and-matter","examName":"CUET UG","chapterName":"Magnetism and Matter","slugs":["cuetp-mm-magnets"]},
+  {"key":"cuet-ug-physics/electromagnetic-induction","examName":"CUET UG","chapterName":"Electromagnetic Induction","slugs":["cuetp-ei-faraday","cuetp-ei-inductance"]},
+  {"key":"cuet-ug-physics/alternating-current","examName":"CUET UG","chapterName":"Alternating Current","slugs":["cuetp-ac-circuits"]},
+  {"key":"cuet-ug-physics/electromagnetic-waves","examName":"CUET UG","chapterName":"Electromagnetic Waves","slugs":["cuetp-ew-waves","cuetp-ew-spectrum"]},
 ];
