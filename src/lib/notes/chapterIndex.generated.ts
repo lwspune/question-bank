@@ -18831,5 +18831,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 42
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "cts-mn-physical",
+      "cts-mn-chemical",
+      "cts-mn-reactivity",
+      "cts-mn-ionic",
+      "cts-mn-extraction",
+      "cts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 6,
+      "traps": 36
+    }
   }
 ];
