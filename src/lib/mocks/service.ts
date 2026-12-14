@@ -268,6 +268,7 @@ export async function regradeAttempt(
     ...(q.grace ? { grace: true } : {}),
     ...(q.optionMarks ? { optionMarks: q.optionMarks } : {}),
     ...(q.msqScheme ? { msqScheme: q.msqScheme } : {}),
+    ...(q.blankMarks ? { blankMarks: q.blankMarks } : {}),
   }));
 
   const result = gradeMock(gradeQuestions, answers);
@@ -346,6 +347,7 @@ export async function submitAttempt(
     ...(q.grace ? { grace: true } : {}),
     ...(q.optionMarks ? { optionMarks: q.optionMarks } : {}),
     ...(q.msqScheme ? { msqScheme: q.msqScheme } : {}),
+    ...(q.blankMarks ? { blankMarks: q.blankMarks } : {}),
   }));
 
   const result = gradeMock(gradeQuestions, answers);
@@ -683,6 +685,7 @@ export async function getAttemptReview(
           ...(grace ? { grace: true } : {}),
           ...(s.optionMarks ? { optionMarks: s.optionMarks } : {}),
           ...(s.msqScheme ? { msqScheme: s.msqScheme } : {}),
+          ...(s.blankMarks ? { blankMarks: s.blankMarks } : {}),
         },
         saved
       );

@@ -22,7 +22,11 @@
 
 import type { MsqScheme } from "./answers";
 
-export type Marking = { correct: number; wrong: number };
+/**
+ * A paper's marking. `blank` is the mark for a question left blank, absent (0) on every
+ * paper but ISI UGA (+1, 2026-12-14).
+ */
+export type Marking = { correct: number; wrong: number; blank?: number };
 
 export type MarkingCopy = {
   /** False when the exam deducts nothing for a wrong answer. */
@@ -33,6 +37,8 @@ export type MarkingCopy = {
   wrongValue: string;
   /** Trailing clause for the wrong-answer line. */
   wrongNote: string;
+  /** Marks for a blank: "0", or the paper's own blank mark ("+1", ISI UGA). */
+  unattemptedValue: string;
   /** What to do when unsure — the half that used to be actively wrong. */
   unattemptedAdvice: string;
 };
@@ -49,6 +55,7 @@ function fmt(v: number, signed: boolean): string {
 
 export function markingCopy(marking: Marking): MarkingCopy {
   const hasPenalty = marking.wrong !== 0;
+  const blank = marking.blank ?? 0;
   return {
     hasPenalty,
     correctValue: fmt(marking.correct, true),
@@ -60,7 +67,12 @@ export function markingCopy(marking: Marking): MarkingCopy {
     // No guessing advice on a penalty paper: what a guess is worth depends on the
     // ratio and the option count, so lib/mocks/beforeYouStart.ts computes it.
     // "Skip if unsure" stood here and was wrong wherever a blind guess gains.
-    unattemptedAdvice: hasPenalty
+    unattemptedValue: blank === 0 ? "0" : fmt(blank, true),
+    // A blank that scores is worth more than a wrong answer, so "never leave one" would be
+    // false; what a guess is worth there is beforeYouStart.ts's line.
+    unattemptedAdvice: blank !== 0
+      ? `${blank === 1 ? "mark" : "marks"} for a question you leave blank.`
+      : hasPenalty
       ? "marks for a question you leave blank."
       : "marks for a question you leave blank. A blank scores the same as a wrong answer, so never leave one.",
   };

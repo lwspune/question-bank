@@ -56,6 +56,7 @@ async function main() {
     marks: number;
     negMarks: number;
     grace?: boolean;
+    blankMarks?: number;
   }[];
 
   // The live key, via the SAME loader the app grades with. This script used to
@@ -91,6 +92,7 @@ async function main() {
     negMarks: q.negMarks,
     answer: key[q.questionId] ?? null,
     ...(q.grace ? { grace: true } : {}),
+    ...(q.blankMarks ? { blankMarks: q.blankMarks } : {}),
   }));
 
   const { data: attempts, error: aErr } = await db

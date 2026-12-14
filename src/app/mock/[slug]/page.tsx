@@ -9,6 +9,7 @@ import { getSessionUser, getSessionMember } from "@/lib/auth";
 import { getFreePapers, getMockBySlug, getUserAttempts } from "@/lib/mocks/query";
 import { markingCopy, sectionMarkingLines } from "@/lib/mocks/marking";
 import { mockKindNote } from "@/lib/mocks/catalogue";
+import { getBlueprint } from "@/lib/mocks/blueprints";
 import StartMock from "./StartMock";
 import { getMockQuota } from "@/lib/mocks/service";
 import { mockStartState } from "@/lib/mocks/quota";
@@ -170,6 +171,7 @@ export default async function MockInstructions(
     scope: mock.scope,
     examName: mock.examName,
     totalQuestions: mock.totalQuestions,
+    officialMarking: !(examSlug && getBlueprint(examSlug, mock.paperCode)?.markingReported),
   });
 
   return (
@@ -315,7 +317,7 @@ export default async function MockInstructions(
                 </li>
                 <li className="flex items-start gap-2">
                   <MinusCircle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <span><strong className="text-foreground">0</strong> {marking.unattemptedAdvice}</span>
+                  <span><strong className="text-foreground">{marking.unattemptedValue}</strong> {marking.unattemptedAdvice}</span>
                 </li>
               </>
             )}

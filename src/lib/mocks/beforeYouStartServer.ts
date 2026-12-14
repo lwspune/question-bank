@@ -43,6 +43,7 @@ export async function loadBeforeYouStart(
       grace: q.grace,
       optionMarks: q.optionMarks,
       msqScheme: q.msqScheme,
+      blankMarks: q.blankMarks,
     })),
     blueprint ? optionCountOf(blueprint) : null
   );

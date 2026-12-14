@@ -15,6 +15,7 @@
  * Pure — no I/O. Unit-tested in tests/mock-reconstruct.test.ts.
  */
 
+import type { Marking } from "./marking";
 import { slugToUuid } from "../quiz/quizPayload";
 import type { MockAnswerKey, MsqScheme, OptionLabel } from "./answers";
 import {
@@ -84,6 +85,8 @@ export type MockQuestionSnapshot = {
   optionMarks?: Partial<Record<OptionLabel, number>>;
   /** How a multiple-select question is marked (its section's msqScheme), read by gradeMock. */
   msqScheme?: MsqScheme;
+  /** Marks for leaving it blank (the paper's marking.blank, ISI UGA +1); absent = 0. */
+  blankMarks?: number;
 };
 
 export type MockPaperSnapshot = {
@@ -96,7 +99,7 @@ export type MockPaperSnapshot = {
   pyqYear: number;
   pyqMonth: string | null;
   durationSecs: number;
-  marking: { correct: number; wrong: number };
+  marking: Marking;
   totalQuestions: number;
   totalMarks: number;
   sections: { key: string; label: string; count: number }[];
@@ -519,6 +522,7 @@ export function buildMockPaper(
         ...(r.grace ? { grace: true } : {}),
         ...(r.optionMarks ? { optionMarks: r.optionMarks } : {}),
         ...(section.msqScheme && rowFormat(r) === "msq" ? { msqScheme: section.msqScheme } : {}),
+        ...(bp.marking.blank ? { blankMarks: bp.marking.blank } : {}),
       });
     }
   }

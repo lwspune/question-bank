@@ -392,6 +392,8 @@ export function mockKindNote(m: {
   scope: MockScope;
   examName: string;
   totalQuestions: number;
+  /** False where the exam prints no marking and ours is the reported one (ISI UGA). */
+  officialMarking?: boolean;
 }): string {
   if (m.scope === "sectional") {
     const from =
@@ -403,5 +405,6 @@ export function mockKindNote(m: {
   if (m.source === "practice") {
     return `A full-length practice paper built to the ${m.examName} blueprint: the real pattern, timing and marking, but it is not a past paper.`;
   }
+  if (m.officialMarking === false) return `The real ${m.examName} paper, served whole: the same questions in the same order.`;
   return `The real ${m.examName} paper, served whole: the same questions in the same order, on the official marking scheme.`;
 }

@@ -26,6 +26,8 @@ export type GuessQuestion = {
   grace?: boolean;
   optionMarks?: unknown;
   msqScheme?: unknown;
+  /** Marks for a blank (ISI UGA +1); absent = 0. */
+  blankMarks?: number;
 };
 
 export type BeforeYouStartLine =
@@ -45,13 +47,20 @@ function fmt(v: number): string {
   return String(Math.round(v * 100) / 100);
 }
 
-/** The one (marks, penalty) every question in the group shares, or null when they differ. */
+/**
+ * The one (marks, penalty) every question in the group shares, or null when they differ,
+ * both measured against a BLANK: where a blank earns b (ISI UGA +1), a right answer gains
+ * m - b over it and a wrong one loses p + b. Every line below compares a guess with a blank,
+ * so it stays true with b = 0 (every other paper) and with b > 0.
+ */
 function sharedScheme(qs: readonly GuessQuestion[]): { m: number; p: number } | null {
   if (qs.length === 0) return null;
+  const blank = (q: GuessQuestion) => q.blankMarks ?? 0;
+  const b = blank(qs[0]);
   const m = qs[0].marks;
   const p = Math.abs(qs[0].negMarks);
-  for (const q of qs) if (q.marks !== m || Math.abs(q.negMarks) !== p) return null;
-  return m > 0 ? { m, p } : null;
+  for (const q of qs) if (q.marks !== m || Math.abs(q.negMarks) !== p || blank(q) !== b) return null;
+  return m - b > 0 ? { m: m - b, p: p + b } : null;
 }
 
 function guessValue(m: number, p: number, optionsLeft: number): number {

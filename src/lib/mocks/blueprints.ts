@@ -15,6 +15,7 @@
  */
 
 import type { MockAnswerKey, MsqScheme } from "./answers";
+import type { Marking } from "./marking";
 
 /** A question's type as a section reads it (UCEED sections by type). */
 type PaperFormat = MockAnswerKey["kind"];
@@ -94,10 +95,13 @@ export type MockPaperBlueprint = {
   /** Human paper label, e.g. "Paper I — Mathematics". */
   paperLabel: string;
   durationSecs: number;
-  marking: { correct: number; wrong: number };
+  /** The paper's marking. `blank` (marks for a blank) is paper-wide only: ISI UGA, +1. */
+  marking: Marking;
   sections: MockSectionBlueprint[];
   /** Options printed per MCQ, when not four: IMAT prints five (A-E). */
   optionCount?: number;
+  /** The exam prints no marking; `marking` is the scheme reported for it (ISI UGA). */
+  markingReported?: boolean;
 };
 
 /** Options each MCQ on this paper must carry: its own count, else four. */
@@ -1941,6 +1945,23 @@ export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPap
 }
 
 /**
+ * ISI B.Stat and B.Math, UGA: 30 single-answer Mathematics MCQs in 2 hours (ISI's candidate
+ * instructions). ISI prints no marking anywhere; +4 right, 0 wrong, +1 for a blank is the
+ * scheme the coaching sites report (owner, 2026-12-14). 120 marks. 2017-2024, one mock a
+ * year (scripts/mocks/isiSittings.ts). UGB (written proofs) has no mock.
+ */
+export const ISI_UGA_PAPER: MockPaperBlueprint = {
+  code: "uga",
+  examName: "ISI B.Stat and B.Math",
+  examSlug: "isi-bstat-bmath",
+  paperLabel: "UGA (multiple choice)",
+  durationSecs: 120 * 60,
+  marking: { correct: 4, wrong: 0, blank: 1 },
+  markingReported: true,
+  sections: [{ key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 30 }],
+};
+
+/**
  * CUSAT CAT (Cochin University), B.Tech paper (Test Code 101): one 225-question MCQ paper per
  * shift, 3 hours, +4 right / -1 wrong, 900 marks (CUSAT's prospectus as our /blog article reads it;
  * some third-party pages still quote +3 from the older 300-question paper). Printed order Physics 1-75, Chemistry 76-135,
@@ -2186,6 +2207,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   keamPaper("pharmacy", 2024),
   keamPaper("pharmacy"),
   CUSAT_CAT_PAPER, // one per CUSAT CAT shift (cusatSittings.ts)
+  ISI_UGA_PAPER, // one per ISI UGA year (isiSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,

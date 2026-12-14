@@ -5,6 +5,7 @@
  * tables, and images just work. The answer key is loaded by a SEPARATE
  * server-only helper and never folded into the client-facing question view.
  */
+import type { Marking } from "./marking";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { translationsFromRows, type Translation } from "@/lib/i18n/bilingual";
 import { answerKeyFromRow, type AnswerKeyRow, type MockAnswerKey, type MsqScheme, type OptionLabel } from "./answers";
@@ -24,6 +25,8 @@ export type MockSnapshotQuestion = {
   optionMarks?: Partial<Record<OptionLabel, number>>;
   /** How a multiple-select question is marked (its section's msqScheme). Never sent to the runner. */
   msqScheme?: MsqScheme;
+  /** Marks for leaving it blank (ISI UGA +1); absent = 0. */
+  blankMarks?: number;
 };
 
 export type MockSection = { key: string; label: string; count: number };
@@ -53,7 +56,7 @@ export type MockRow = {
   scope: MockScope;
   title: string;
   durationSecs: number;
-  marking: { correct: number; wrong: number };
+  marking: Marking;
   sections: MockSection[];
   questions: MockSnapshotQuestion[];
   totalQuestions: number;
@@ -68,7 +71,7 @@ export type MockRow = {
 };
 
 export type MockListItem = Omit<MockRow, "questions" | "marking"> & {
-  marking: { correct: number; wrong: number };
+  marking: Marking;
 };
 
 /**
@@ -107,7 +110,7 @@ function mapMockListItem(r: Record<string, unknown>): MockListItem {
     scope: (r.scope as MockScope | null) ?? "full",
     title: r.title as string,
     durationSecs: r.duration_secs as number,
-    marking: r.marking as { correct: number; wrong: number },
+    marking: r.marking as Marking,
     sections: (r.sections as MockSection[]) ?? [],
     totalQuestions: r.total_questions as number,
     totalMarks: Number(r.total_marks),
@@ -297,6 +300,8 @@ export type MockQuestionView = {
    * "msq" (UCEED, 0214): tick every correct option.
    */
   format: "mcq" | "numeric" | "msq";
+  /** Marks for leaving it blank (ISI UGA +1), so the runner can say so. Absent = 0. */
+  blankMarks?: number;
   /** How a multiple-select question is marked, so the runner can say so. Absent otherwise. */
   msqScheme?: MsqScheme;
 };
@@ -368,6 +373,7 @@ export async function loadMockQuestionViews(
         options: content?.options ?? [],
         format: content?.format ?? "mcq",
         ...(s.msqScheme && content?.format === "msq" ? { msqScheme: s.msqScheme } : {}),
+        ...(s.blankMarks ? { blankMarks: s.blankMarks } : {}),
         ...(content?.translations ? { translations: content.translations } : {}),
       };
     });

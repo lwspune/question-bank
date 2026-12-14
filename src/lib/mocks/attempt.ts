@@ -113,6 +113,8 @@ export type MockGradeQuestion = {
    * times the share of correct options ticked). Absent = "exact".
    */
   msqScheme?: MsqScheme;
+  /** Marks for leaving it blank (ISI UGA +1); absent = 0. Grace still pays full marks. */
+  blankMarks?: number;
 };
 
 export type SectionScore = {
@@ -168,7 +170,7 @@ export function questionOutcome(
   r: SavedResponse | undefined
 ): { verdict: 1 | -1 | 0; partial: boolean; marks: number } {
   const verdict = verdictFor(q.answer, r, q.grace === true);
-  if (verdict === 0) return { verdict, partial: false, marks: 0 };
+  if (verdict === 0) return { verdict, partial: false, marks: q.blankMarks ?? 0 };
   if (q.grace) return { verdict, partial: false, marks: q.marks };
   if (q.answer?.kind === "msq") {
     const scheme = q.msqScheme ?? "exact";
