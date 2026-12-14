@@ -18754,5 +18754,39 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 8
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "agriculture-and-rural-development",
+    "chipLabel": "Agriculture and Rural Development notes",
+    "slugs": [
+      "mpscs-ar-land"
+    ],
+    "chapterName": "Agriculture and Rural Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "money-banking-and-finance",
+    "chipLabel": "Money, Banking and Finance notes",
+    "slugs": [
+      "mpscs-mb-money"
+    ],
+    "chapterName": "Money, Banking and Finance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

@@ -934,4 +934,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-economics/planning-and-development","examName":"MPSC State Services Prelims","chapterName":"Planning and Development","slugs":["mpscs-pd-thinkers","mpscs-pd-indices","mpscs-pd-sustainable","mpscs-pd-plans","mpscs-pd-population"]},
   {"key":"mpsc-state-services-economics/indian-economy","examName":"MPSC State Services Prelims","chapterName":"Indian Economy","slugs":["mpscs-ie-poverty","mpscs-ie-demography","mpscs-ie-income","mpscs-ie-reforms"]},
   {"key":"mpsc-state-services-economics/government-schemes-and-programmes","examName":"MPSC State Services Prelims","chapterName":"Government Schemes and Programmes","slugs":["mpscs-gs-security","mpscs-gs-development"]},
+  {"key":"mpsc-state-services-economics/agriculture-and-rural-development","examName":"MPSC State Services Prelims","chapterName":"Agriculture and Rural Development","slugs":["mpscs-ar-land"]},
+  {"key":"mpsc-state-services-economics/money-banking-and-finance","examName":"MPSC State Services Prelims","chapterName":"Money, Banking and Finance","slugs":["mpscs-mb-money"]},
 ];

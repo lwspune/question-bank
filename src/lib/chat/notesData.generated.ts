@@ -931,5 +931,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-group-b-c-economics/economy-of-maharashtra",
   "mpsc-state-services-economics/planning-and-development",
   "mpsc-state-services-economics/indian-economy",
-  "mpsc-state-services-economics/government-schemes-and-programmes"
+  "mpsc-state-services-economics/government-schemes-and-programmes",
+  "mpsc-state-services-economics/agriculture-and-rural-development",
+  "mpsc-state-services-economics/money-banking-and-finance"
 ];

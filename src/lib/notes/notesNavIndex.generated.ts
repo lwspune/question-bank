@@ -6513,5 +6513,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Economics",
     "chapterSlug": "government-schemes-and-programmes",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "agriculture-and-rural-development",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "money-banking-and-finance",
+    "subtopicCount": 1
   }
 ];

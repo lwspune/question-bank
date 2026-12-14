@@ -4436,6 +4436,16 @@ import {
   MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
   MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
 } from "@/app/notes/mpsc-state-services-economics/government-schemes-and-programmes/_data";
+import {
+  MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_CHAPTER,
+  MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_NOTES,
+  MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/agriculture-and-rural-development/_data";
+import {
+  MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
+  MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
+  MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14246,6 +14256,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
     notes: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
     slugs: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "agriculture-and-rural-development",
+    chipLabel: "Agriculture and Rural Development notes",
+    chapter: MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_CHAPTER,
+    notes: MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_NOTES,
+    slugs: MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "money-banking-and-finance",
+    chipLabel: "Money, Banking and Finance notes",
+    chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
+    notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
+    slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
   },
 ];
 
