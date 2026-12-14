@@ -34,9 +34,9 @@ export const MPSCS_GM_POPULATION_NOTE: SubtopicNote = {
       },
       pyqExampleId: "310b3f93-55a5-4165-8374-457652293135",
       selfCheckExample: {
-        prompt: "Which is false: rank 2nd, density 365, literacy 82.91%, sex ratio 925?",
-        steps: ["The first three are the 2011 figures.", "The sex ratio was 929."],
-        answer: "Sex ratio 925.",
+        prompt: "In 2001-2011, did Maharashtra's towns or villages grow faster, and by how much?",
+        steps: ["Urban population grew about 45%.", "Rural population grew about 13%."],
+        answer: "The towns, by more than double the villages' rate.",
       },
       practiceSet: [
         { prompt: "What is Maharashtra's literacy rate in 2011?", answer: "82.91%" },
