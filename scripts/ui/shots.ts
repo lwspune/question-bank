@@ -28,6 +28,10 @@
  * `--click="A >> B"` (each matched by its text or its aria-label).
  * `--settle=<ms>` waits that long after the last tap (default 1500).
  * `--bottom` captures the page's last screen (a `--full` capture stops at 6,000 px).
+ * It cannot show V there: on a phone V tucks away on a scroll down
+ * (lib/chat/launcherScroll) and returns on a scroll up. The Exam circles
+ * button needs a real sign-in, so no capture shows it. Every page ends in the
+ * Footer, so the last screen is the Footer, not the page's own last line.
  * `--scroll-x[=n]` scrolls the n-th sideways table into view and to its right end.
  * `--no-fullscreen` makes the page read full screen as unavailable, as on an
  * iPhone, so a full-screen fallback can be captured (with --click).
