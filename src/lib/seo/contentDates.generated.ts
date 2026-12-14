@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 903
+ * Entries: 916
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -48,6 +48,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/afcat-maths/statistics": "2026-10-22T14:10:35+05:30",
   "/notes/afcat-maths/surface-area-volume": "2026-10-22T13:49:14+05:30",
   "/notes/afcat-maths/time-work": "2026-10-22T13:49:14+05:30",
+  "/notes/cbse-10-science/acids-bases-and-salts": "2026-12-15T01:14:15+05:30",
+  "/notes/cbse-10-science/carbon-and-its-compounds": "2026-12-15T01:40:33+05:30",
+  "/notes/cbse-10-science/chemical-reactions-and-equations": "2026-12-15T01:00:20+05:30",
+  "/notes/cbse-10-science/control-and-coordination": "2026-12-15T02:08:44+05:30",
+  "/notes/cbse-10-science/electricity": "2026-12-15T03:15:23+05:30",
+  "/notes/cbse-10-science/heredity": "2026-12-15T02:29:21+05:30",
+  "/notes/cbse-10-science/how-do-organisms-reproduce": "2026-12-15T02:19:40+05:30",
+  "/notes/cbse-10-science/life-processes": "2026-12-15T01:55:24+05:30",
+  "/notes/cbse-10-science/light-reflection-and-refraction": "2026-12-15T02:50:19+05:30",
+  "/notes/cbse-10-science/magnetic-effects-of-electric-current": "2026-12-15T03:27:52+05:30",
+  "/notes/cbse-10-science/metals-and-non-metals": "2026-12-15T01:29:12+05:30",
+  "/notes/cbse-10-science/our-environment": "2026-12-15T03:37:06+05:30",
+  "/notes/cbse-10-science/the-human-eye-and-the-colourful-world": "2026-12-15T03:01:25+05:30",
   "/notes/cbse-12-chemistry/alcohols-phenols-and-ethers": "2026-11-25T19:05:30+05:30",
   "/notes/cbse-12-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-11-25T19:05:30+05:30",
   "/notes/cbse-12-chemistry/amines": "2026-11-25T19:05:30+05:30",
