@@ -53,6 +53,14 @@
     --showcase-muted: 217.1 19.8% 41.6%;    /* #55657F */
     --showcase-accent: 224.3 76.3% 48%;     /* #1D4ED8 */
     --showcase-tint: 219.1 100% 95.5%;      /* #E8F0FF */
+    /* Glass sidebars (2026-12-14): a soft glow behind every page, and
+       see-through panels that blur it. Opacities are plain numbers so
+       tests/theme-contrast.test.ts can check text on the blended result. */
+    --glow: 224.3 76.3% 48%;                /* #1D4ED8 */
+    --glow-sky: 198.4 93.2% 59.6%;          /* #38BDF8 */
+    --glow-opacity: 0.1;
+    --glass-opacity: 0.62;
+    --glass-sheet-opacity: 0.82;
   }
 
   .dark {
@@ -97,12 +105,39 @@
     --showcase-muted: 217.1 19.8% 41.6%;    /* #55657F */
     --showcase-accent: 224.3 76.3% 48%;     /* #1D4ED8 */
     --showcase-tint: 219.1 100% 95.5%;      /* #E8F0FF */
+    --glow: 221.2 83.2% 53.3%;              /* #2563EB */
+    --glow-sky: 198.4 93.2% 59.6%;          /* #38BDF8 */
+    --glow-opacity: 0.19;
+    --glass-opacity: 0.6;
+    --glass-sheet-opacity: 0.85;
   }
 }
 
 @layer base {
   * { @apply border-border; }
   body { @apply bg-background text-foreground; }
+
+  /*
+    The glow behind every page (2026-12-14, owner chose it "turned down"):
+    two soft blue pools fixed to the screen, under all content. It is what
+    the glass sidebars blur; on a flat page a glass panel looks like a plain
+    card. `fixed` on a pseudo-element, not `background-attachment: fixed`,
+    which phones ignore or repaint on every scroll. z-index -1 puts it above
+    the page colour (body's background paints the canvas) and below content.
+  */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem 32rem at 0% 22%, hsl(var(--glow) / var(--glow-opacity)), transparent 70%),
+      radial-gradient(46rem 34rem at 100% 88%, hsl(var(--glow-sky) / calc(var(--glow-opacity) * 0.8)), transparent 70%);
+  }
+  @media print {
+    body::before { display: none; }
+  }
 
   /*
     The page never drags sideways. One element wider than a phone screen made
@@ -294,6 +329,40 @@ a[data-nav-pending] {
       radial-gradient(80% 120% at 100% 0%, rgb(56 189 248 / 0.14) 0%, rgb(56 189 248 / 0) 60%),
       linear-gradient(180deg, hsl(224.7 50.4% 20%) 0%, hsl(var(--card)) 100%);
   }
+  /*
+    Glass sidebars (2026-12-14): the desktop rails (browse filters, guide
+    chapter list, mock question grid) are .glass-panel, the phone slide-out
+    panels .glass-sheet (more opaque: they sit over busy content). Use these
+    INSTEAD of bg-card, so the card-shadow rule above does not stack on top.
+    Text contrast on both is checked in tests/theme-contrast.test.ts.
+    Solid card colour where blur is missing or the user asks for less
+    transparency.
+  */
+  .glass-panel,
+  .glass-sheet {
+    background-color: hsl(var(--card) / var(--glass-a));
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  .glass-panel {
+    --glass-a: var(--glass-opacity);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  }
+  .glass-sheet {
+    --glass-a: var(--glass-sheet-opacity);
+  }
+  .dark .glass-panel {
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-panel, .glass-sheet { --glass-a: 1; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-panel, .glass-sheet { --glass-a: 1; }
+  }
+
   /* Small icon tiles in cards: tinted blue instead of grey. */
   .icon-tile {
     background: linear-gradient(135deg, hsl(219 100% 96%), hsl(220 100% 91%));

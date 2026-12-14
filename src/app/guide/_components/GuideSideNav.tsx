@@ -219,7 +219,7 @@ export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel =
       {/* The list scrolls under a fixed header: the PYQs Exams menu holds ~60
           exams, and before 2026-12-05 everything below the screen's edge
           could not be reached on a phone. */}
-      <SheetContent side="left" className="flex w-72 flex-col gap-0 p-0">
+      <SheetContent side="left" glass className="flex w-72 flex-col gap-0 p-0">
         <SheetHeader className="shrink-0 border-b px-5 pb-4 pt-6">
           <SheetTitle>{guideTitle}</SheetTitle>
         </SheetHeader>
@@ -237,7 +237,7 @@ export function GuideSideNavRail({ guideTitle, items, landingHref, mineFirst }: 
     <aside className="hidden lg:block">
       {/* A list taller than the screen scrolls inside the rail; sticky alone
           left its end out of reach. */}
-      <div className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto overscroll-contain pb-4">
+      <div className="glass-panel sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto overscroll-contain rounded-2xl px-2 py-4">
         <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {guideTitle}
         </p>

@@ -616,7 +616,8 @@ export default function FilterBar({
   return (
     <div
       className={cn(
-        "space-y-6 rounded-xl border bg-card p-5 shadow-sm",
+        "space-y-6 rounded-xl p-5",
+        mode === "live" ? "glass-panel" : "border bg-card shadow-sm",
         pending && "pointer-events-none opacity-60"
       )}
     >

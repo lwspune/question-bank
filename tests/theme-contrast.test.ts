@@ -122,3 +122,60 @@ describe("result bar segments clear 3:1 against the track in both modes", () => 
     }
   }
 });
+
+/**
+ * Glass sidebars (2026-12-14). The desktop rails (browse filters, guide
+ * chapter list, mock question grid) are a see-through card over the page,
+ * and the page carries a soft blue glow (`body::before`) so the blur has
+ * something to show. The phone slide-out panels are a stronger glass over
+ * the dimmed page. Text on each must clear AA against what the browser
+ * actually paints: the card at its glass opacity over the backdrop.
+ *
+ * Backdrops checked: the plain page, and the page at the CENTRE of each glow
+ * (where the glow is strongest). For the slide-out panels: the page and a
+ * card, each under the panel's scrim.
+ */
+const num = (mode: keyof typeof modes, token: string) => {
+  const v = Number(modes[mode][token]);
+  if (!Number.isFinite(v)) throw new Error(`--${token} is not a number in ${mode}: ${modes[mode][token]}`);
+  return v;
+};
+const BLACK: [number, number, number] = [0, 0, 0];
+const SHEET_SCRIM = 0.3; // bg-black/30 on the glass slide-out panels' overlay
+
+describe("text on glass sidebars clears WCAG AA in both modes", () => {
+  for (const mode of ["light", "dark"] as const) {
+    const glow = num(mode, "glow-opacity");
+    const page = rgb(mode, "background");
+    const rails: [string, [number, number, number]][] = [
+      ["the page", page],
+      ["the blue glow's centre", blend(rgb(mode, "glow"), page, glow)],
+      ["the sky glow's centre", blend(rgb(mode, "glow-sky"), page, glow * 0.8)],
+    ];
+    const sheets: [string, [number, number, number]][] = [
+      ["the dimmed page", blend(BLACK, page, SHEET_SCRIM)],
+      ["a dimmed card", blend(BLACK, rgb(mode, "card"), SHEET_SCRIM)],
+    ];
+    const cases: [string, number, [string, [number, number, number]][]][] = [
+      ["rail", num(mode, "glass-opacity"), rails],
+      ["slide-out panel", num(mode, "glass-sheet-opacity"), sheets],
+    ];
+    for (const [kind, alpha, backdrops] of cases) {
+      for (const [where, backdrop] of backdrops) {
+        for (const text of ["foreground", "muted-foreground", "brand-accent"]) {
+          it(`${mode}: --${text} on a glass ${kind} over ${where}`, () => {
+            const panel = blend(rgb(mode, "card"), backdrop, alpha);
+            expect(contrastRatio(rgb(mode, text), panel)).toBeGreaterThanOrEqual(4.5);
+          });
+        }
+      }
+    }
+  }
+
+  it("the glass really is see-through, and the glow stays soft", () => {
+    for (const mode of ["light", "dark"] as const) {
+      expect(num(mode, "glass-opacity")).toBeLessThan(0.8);
+      expect(num(mode, "glow-opacity")).toBeLessThanOrEqual(0.2);
+    }
+  });
+});
