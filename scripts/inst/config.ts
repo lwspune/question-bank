@@ -102,7 +102,39 @@ export const CMI_PAPERS: PaperCfg[] = [
   ...[2023, 2024, 2025].map((y) => cmi(String(y), y)),
 ];
 
-export const PAPERS: PaperCfg[] = [...ISI_YEARS.flatMap((y) => [isi(y, "UGA"), isi(y, "UGB")]), ...CMI_PAPERS];
+/**
+ * CUSAT CAT B.Tech (paper 101), one paper per shift: Physics 1-75, Chemistry 76-135, Mathematics
+ * 136-225, all MCQ. CUSAT prints its key on the last pages (cusat_key.py reads it). 2024 and 2025
+ * only for now (owner, 2026-12-14). 2025 shifts 2 and 3 print their key as PROVISIONAL.
+ */
+const CUSAT_FILES: Record<string, string> = {
+  "2024-s1": "2024_BTech_Shift1.pdf",
+  "2024-s2": "2024_BTech_Shift2.pdf",
+  "2024-s3": "2024_BTech_Shift3.pdf",
+  "2024-s4": "2024_BTech_Shift4.pdf",
+  "2024-s5": "2024_BTech_Shift5.pdf",
+  "2025-s1": "2025_BTech_Shift1.pdf",
+  "2025-s2": "2025_BTech_Shift2.pdf",
+  "2025-s3": "2025_BTech_Shift3.pdf",
+  "2025-s4": "2025_BTech_Shift4.pdf",
+};
+const cusat = (paper: string): PaperCfg => ({
+  exam: "cusat",
+  paper,
+  file: CUSAT_FILES[paper],
+  year: Number(paper.slice(0, 4)),
+  sourceFile: `CUSAT CAT ${paper.slice(0, 4)} Shift ${paper.slice(-1)}`,
+  pyqNote: `Shift ${paper.slice(-1)}`,
+  subjects: [
+    ["Physics", 1, 75],
+    ["Chemistry", 76, 135],
+    ["Mathematics", 136, 225],
+  ],
+  derived: false,
+});
+export const CUSAT_PAPERS: PaperCfg[] = Object.keys(CUSAT_FILES).map(cusat);
+
+export const PAPERS: PaperCfg[] = [...ISI_YEARS.flatMap((y) => [isi(y, "UGA"), isi(y, "UGB")]), ...CMI_PAPERS, ...CUSAT_PAPERS];
 
 export function paperCfg(id: string): PaperCfg {
   const p = PAPERS.find((x) => `${x.exam}/${x.paper}` === id);
@@ -113,6 +145,10 @@ export function paperCfg(id: string): PaperCfg {
 export const subjectOf = (p: PaperCfg) => (n: number) => p.subjects.find(([, a, b]) => n >= a && n <= b)?.[0] ?? "?";
 
 export const dataFile = (p: PaperCfg, ext: string) => join(DATA, p.exam, `${p.paper}.${ext}`);
+
+/** A picture option (header flag optfig): <SOURCE_ROOT>/figures/<paper>/Q<nnn>-A.png. */
+export const optionFigurePath = (p: PaperCfg, n: number, label: string) =>
+  join(SOURCE_ROOT[p.exam], "figures", p.paper, `Q${String(n).padStart(3, "0")}-${label}.png`);
 
 /** A question's figure: <SOURCE_ROOT>/figures/<paper>/Q<nn>.png. */
 export const figurePath = (p: PaperCfg, n: number) => {

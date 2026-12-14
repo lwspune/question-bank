@@ -83,6 +83,7 @@ export type ExamSlug =
   | "nest"
   | "isi-bstat-bmath"
   | "cmi-entrance"
+  | "cusat-cat"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -1423,6 +1424,22 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     displayName: "CMI Entrance",
     examName: "CMI Entrance", // must match the `exams` DB row exactly
     mixedFormats: true, // short answers, true/false sets and written proofs
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "cusat-cat",
+    // CUSAT CAT, Cochin University's B.Tech entrance: one 225-question MCQ paper per shift
+    // (Physics 1-75, Chemistry 76-135, Mathematics 136-225; +4/-1, 900 marks, 3 hours). CUSAT's own papers
+    // for the 5 shifts of 2024 and the 4 of 2025 (2,025 q), keyed from the key CUSAT prints at the
+    // back of each paper, every answer worked blind first (scripts/inst/). Added 2026-12-14.
+    tier: "senior",
+    goal: "science",
+    displayName: "CUSAT CAT",
+    examName: "CUSAT CAT", // must match the `exams` DB row exactly
+    // One timed mock per shift (cusat-cat-<year>-s<n>, 225 q, 180 min), MOCKS.md.
+    hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

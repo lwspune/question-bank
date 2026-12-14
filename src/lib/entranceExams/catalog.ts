@@ -633,6 +633,7 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     officialUrl: "https://admissions.cusat.ac.in/",
     sourceUrl: "https://admissions.cusat.ac.in/",
     checkedOn: CHECKED,
+    registrySlug: "cusat-cat",
   },
   {
     id: "ojee",

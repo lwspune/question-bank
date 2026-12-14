@@ -1,0 +1,116 @@
+[
+ {
+  "n": 31,
+  "correctKey": "B",
+  "notice": "CUSAT's key gives (A), but the field is zero on the axis and grows to its largest value at the surface. Both (B) and (C) are true; (B) is shown here.",
+  "why": "B = mu0 I r / 2 pi R^2 inside: zero at axis, max at surface. Key A wrong; B and C both true."
+ },
+ {
+  "n": 42,
+  "grace": true,
+  "notice": "The gas constant is printed as 83; with that value the density works out to 0.02 kg/m³, option (C). With the true value 8.3 it is 0.2 kg/m³, option (A), which CUSAT's key gives.",
+  "why": "R misprint 83 vs 8.3: printed gives C, intended gives key A. Grace."
+ },
+ {
+  "n": 45,
+  "grace": true,
+  "notice": "An electromagnet also works without using eddy currents, so (B) is as good an answer as (C). CUSAT's key gives (C).",
+  "why": "Neither heater nor electromagnet uses eddy currents. Two correct. Grace."
+ },
+ {
+  "n": 55,
+  "correctKey": "B",
+  "notice": "CUSAT's key gives (D), but doubling both the current and the number of turns makes the moment four times as large. Doubling the current (B) or the number of turns (C) each doubles it; (B) is shown here.",
+  "why": "m = NIA. D quadruples. B and C both double. Key D wrong."
+ },
+ {
+  "n": 72,
+  "grace": true,
+  "notice": "The mass of the string should read 5 g. With 5 kg as printed, the nodes are about 0.6 cm apart, which is none of the options. CUSAT's key gives (B).",
+  "why": "5 kg gives 0.63 cm; 5 g gives 20 cm = key B. Grace for the misprint."
+ },
+ {
+  "n": 79,
+  "grace": true,
+  "notice": "Taken at face value the pOH is 5, option (C), which CUSAT's key gives. In fact water's own ions dominate at this dilution and the pOH is just above 7, which no option gives.",
+  "why": "Naive 5 vs true ~7.0. Grace."
+ },
+ {
+  "n": 87,
+  "grace": true,
+  "notice": "The activation energy works out to about 2.30 kJ/mol (2305 J/mol), which no option gives. CUSAT's key gives (C).",
+  "why": "Ea = 400 R ln2 = 2305 J/mol; none match. Grace."
+ },
+ {
+  "n": 91,
+  "correctKey": "A",
+  "notice": "CUSAT's key gives (C), but in zinc blende each sulphide ion has four zinc neighbours, not six. Zinc ions fill half the tetrahedral sites (A) and the sulphide ions form an fcc lattice (D), so both are true; (A) is shown here.",
+  "why": "ZnS: 4:4 coordination; key C wrong. A and D both true."
+ },
+ {
+  "n": 93,
+  "correctKey": "C",
+  "notice": "CUSAT's key gives 0.25, but the ratio is \\(\\dfrac{0.128}{0.5}=0.256\\), which rounds to 0.26, option (C).",
+  "why": "(2/15.625)/(4/8) = 0.256."
+ },
+ {
+  "n": 138,
+  "grace": true,
+  "notice": "The options are \\(2\\times2\\) matrices although the question says order \\(5\\times5\\), and both (B) and (C) satisfy \\(A^2=5A\\). CUSAT's key gives (B).",
+  "why": "B = 5I and C = diag(5,0) both satisfy. Order misprint. Grace."
+ },
+ {
+  "n": 140,
+  "correctKey": "A",
+  "notice": "CUSAT's key gives (D), which holds only if the function is also defined to be 1 at \\(x=0\\). As printed, \\(f(0)\\) is undefined, so the function is continuous on \\((0,\\infty)\\) and on \\((-\\infty,0)\\); (A) is shown here.",
+  "why": "sin x / x undefined at 0; key D assumes removable singularity filled. A and B both true."
+ },
+ {
+  "n": 148,
+  "correctKey": "D",
+  "notice": "CUSAT's key gives (C), which is right for the open interval \\(\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)\\). On the closed interval printed here, \\(\\tan x\\) is undefined at the end points.",
+  "why": "Closed interval: tan undefined at +-pi/2, so not a function. Key C assumes open interval."
+ },
+ {
+  "n": 162,
+  "grace": true,
+  "notice": "As worded, each of the four structures can occur for a suitable set of matrices. Read as the set of all matrices of one order, which is never a group because singular matrices have no inverse, both (B) and (D) hold. CUSAT's key gives (D).",
+  "why": "Ambiguous wording; key D. Grace."
+ },
+ {
+  "n": 175,
+  "grace": true,
+  "notice": "The relation is both transitive (C) and anti-symmetric (D). CUSAT's key gives (C).",
+  "why": "Both C and D true. Grace."
+ },
+ {
+  "n": 183,
+  "grace": true,
+  "notice": "The limit is \\(\\dfrac{e^0+7}{\\cos0}=8\\), which no option gives. CUSAT's key gives (B).",
+  "why": "Direct substitution gives 8. None. Grace."
+ },
+ {
+  "n": 184,
+  "grace": true,
+  "notice": "Every listed value of \\(\\lambda\\) (any \\(\\lambda\\le12\\)) makes \\(f\\) decreasing on \\((-2,-1)\\). Only \\(\\lambda=12\\), option (A), which CUSAT's key gives, makes that the exact interval of decrease.",
+  "why": "f' <= 0 on (-2,-1) iff lambda <= 12; all four options qualify. Grace."
+ },
+ {
+  "n": 192,
+  "grace": true,
+  "notice": "The probability is \\({}^6C_3\\left(\\tfrac12\\right)^7=\\dfrac{5}{32}\\), which no option gives. CUSAT's key gives (C).",
+  "why": "5/32; none. Grace."
+ },
+ {
+  "n": 193,
+  "grace": true,
+  "notice": "The sum is \\(6(3+4+5+8)=120\\), which no option gives; 108 would be right for the digits 3, 4, 5, 6. CUSAT's key gives (B).",
+  "why": "120 for 3,4,5,8; key 108 fits 3,4,5,6. Grace."
+ },
+ {
+  "n": 213,
+  "grace": true,
+  "notice": "\\(\\cos2x=2\\cos^2x-1=-\\dfrac12\\), which no option gives. CUSAT's key gives (B).",
+  "why": "-1/2; none. Grace."
+ }
+]

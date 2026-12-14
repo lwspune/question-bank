@@ -38,6 +38,8 @@ export type InstQuestion = {
   subtopic: string;
   difficulty: Difficulty;
   figure: boolean;
+  /** optfig: the options are pictures (Q<nn>-A.png ...), so their text may be empty. */
+  optionFigures: boolean;
   context?: string;
   text: string;
   options: { label: Letter; text: string }[];
@@ -50,7 +52,7 @@ export type Parsed = { questions: InstQuestion[]; contexts: Record<string, strin
  *
  *   @@context P1            (shared text for a run of questions)
  *   ...
- *   @@ n | MCQ|MSQ|SUBJ | chapter | subtopic | E|M|H [| fig] [| ctx=P1] [| no=2a]
+ *   @@ n | MCQ|MSQ|SUBJ | chapter | subtopic | E|M|H [| fig] [| optfig] [| ctx=P1] [| no=2a]
  *   stem
  *   (A) option            (MCQ/MSQ; a line not opening "(X) " continues the option)
  *   ...
@@ -102,6 +104,8 @@ export function parseBlocks(src: string): Parsed {
       else stem.push(line);
     }
     for (const o of options) o.text = o.text.trim();
+    const optionFigures = flags.includes("optfig");
+    if (choice && !optionFigures) for (const o of options) if (!o.text) issues.push(`${at}: option ${o.label} is empty (say optfig if the options are pictures)`);
     if (choice && options.map((o) => o.label).join("") !== "ABCD") issues.push(`${at}: needs options A-D in order, has ${options.map((o) => o.label).join("") || "none"}`);
     const text = stem.join("\n").trim();
     if (!text) issues.push(`${at}: empty stem`);
@@ -114,6 +118,7 @@ export function parseBlocks(src: string): Parsed {
       subtopic: f[3] ?? "",
       difficulty,
       figure: flags.includes("fig"),
+      optionFigures,
       ...(context ? { context } : {}),
       text,
       options: choice ? options : [],
@@ -181,6 +186,7 @@ export type PlannedRow = {
   text: string;
   solution: string;
   figure: boolean;
+  optionFigures: boolean;
   format: "mcq" | "msq" | "subjective" | "numeric";
   /** NUM: the exact answer. */
   numericAnswer?: number;
@@ -319,6 +325,7 @@ export function planPaper(
       text: q.text,
       solution,
       figure: q.figure,
+      optionFigures: q.optionFigures,
       format,
       ...(format === "mcq" ? { answer: (answer as Letter | "CANCELLED") } : {}),
       ...(format === "msq" ? { answers: set } : {}),

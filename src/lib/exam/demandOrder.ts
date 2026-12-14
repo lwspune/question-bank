@@ -66,6 +66,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "nest", // added 2026-12-14 (NEST 2018-2026), no demand data yet
   "isi-bstat-bmath", // added 2026-12-14 (ISI UGA + UGB 2017-2024), no demand data yet
   "cmi-entrance", // added 2026-12-14 (CMI 2012-2025), no demand data yet
+  "cusat-cat", // added 2026-12-14 (CUSAT CAT 2024-2025, 9 shifts), no demand data yet
   "ailet", // added 2026-12-14 (AILET 2018-2027), no demand data yet
 ];
 

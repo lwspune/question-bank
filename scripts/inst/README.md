@@ -10,6 +10,7 @@ the paper list is `config.ts`.
 |---|---|---|---|
 | ISI (`isi-bstat-bmath`) | UGA (30 MCQ) and UGB (8 or 9 proofs), 2017-2024, 16 papers | none published | ours, stamped `derived_model` |
 | CMI (`cmi-entrance`) | Part A short answers, true/false sets, MSQ (2021); Part B proofs; 2012-2025, 15 papers (2022 twice) | CMI's published solutions | ours, solved blind, then compared with CMI's |
+| CUSAT CAT (`cusat-cat`) | B.Tech paper, 225 MCQ per shift (Physics 75, Chemistry 60, Mathematics 90); 2024 (5 shifts) and 2025 (4 shifts) | CUSAT's key, printed on each paper's last page | ours, solved blind, then compared with CUSAT's |
 
 ISI's site also serves 2015, 2016 and 2026 files: they are sample questions and a model paper,
 not sittings, so they are left out. 2025 is not on ISI's site (404). The 2026 key in
@@ -66,5 +67,6 @@ and Plane Geometry); the planner refuses any other name.
 - CMI rows where the paper and CMI's solutions differ answer the paper as printed, with a
   notice (CORPUS.md lists them). A NUM row's settled answer is `"answer"` in the adjudication,
   not `correctKey` (that is MCQ/MSQ only).
+- CUSAT CAT: a clearly wrong key keeps our answer (`correctKey` + notice); no correct option, two correct, or a misprint keeps the key's letter with a notice and grace. One mock per shift (`scripts/mocks/cusatSittings.ts`, MOCKS.md).
 - Mocks: one per ISI UGA year is planned, held until ISI's own UGA marking is confirmed
   (third-party sites say +4 right, 0 wrong, +1 unanswered).

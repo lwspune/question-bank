@@ -1,0 +1,38 @@
+[
+ {
+  "n": 42,
+  "solution": "By the first law, a force changes a body's motion only in its own direction: a force acting along one direction has no effect on the motion at right angles to it. So several forces act on a body independently of one another, which is the physical independence of forces.\n\n**Answer: (B)**",
+  "why": "CUSAT's key reads (B); the usual textbook statement ties independence of forces to the first law. Solver had (D) via the second law; key accepted."
+ },
+ {
+  "n": 47,
+  "correctKey": "C",
+  "notice": "CUSAT's key reads (A), but the force between the plates of an isolated capacitor, \\(\\dfrac{Q^2}{2\\varepsilon_0A}\\), does not depend on the distance between them, so (C) is correct.",
+  "why": "F = Q^2/(2 eps0 A) at fixed Q; key A is physically wrong."
+ },
+ {
+  "n": 55,
+  "solution": "\\(a=F/m\\). The first acceleration is \\(a_1=\\dfrac Fm\\); with force \\(2F\\) and mass \\(\\dfrac m2\\), \\(a_2=\\dfrac{2F}{m/2}=\\dfrac{4F}{m}\\). So \\(a_1:a_2=1:4\\).\n\n**Answer: (C)**",
+  "why": "Ratio order ambiguous (old:new vs new:old); key C = old:new, accepted."
+ },
+ {
+  "n": 61,
+  "correctKey": "D",
+  "grace": true,
+  "notice": "CUSAT's key reads (A), but the side bands are at \\(1500\\pm3\\) kHz, that is 1503 kHz and 1497 kHz, so (D) is correct. (B) is also true (bandwidth 6 kHz).",
+  "why": "Key A (1506/1494) is wrong; B and D both true, so grace."
+ },
+ {
+  "n": 90,
+  "grace": true,
+  "notice": "Statement III is the same Langmuir law written for the amount adsorbed per gram, so (C) can also be defended. CUSAT's key gives (D).",
+  "solution": "Freundlich: \\(\\dfrac xm=kp^{1/n}\\) with \\(n>1\\), so II, not I. Langmuir: the extent of adsorption, as the fraction of the surface covered, is \\(\\theta=\\dfrac{bp}{1+bp}\\), which is IV. So II and IV.\n\n**Answer: (D)**",
+  "why": "Both III (x/m=ap/(1+bp)) and IV (theta=bp/(1+bp)) are Langmuir forms; key D accepted with grace."
+ },
+ {
+  "n": 210,
+  "correctKey": "C",
+  "notice": "CUSAT's key reads (B), but 4 is not a period: \\(f(t+4)=2-f(t)\\), which differs from \\(f(t)\\) unless \\(f\\) is constant. Shifting twice gives \\(f(t+8)=f(t)\\), so the period is 8.",
+  "why": "f(t)+f(t+4)=2 gives period 8; key 4 wrong."
+ }
+]

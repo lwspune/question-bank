@@ -224,6 +224,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) B6 of 2014 has two drawings with words between them; its picture is the two crops stacked (`"more"` in `.figures.json`). (2) 2023 Q2's figure is blue by design and marked `"watermark": "none"`. (3) Text extraction drops superscripts (2^k read as 2k in 2018 B3); read the page picture before solving.
 
+## CUSAT CAT (`cusat-cat`, PUBLIC 2026-12-14)
+
+**Source.** Cochin University's own B.Tech papers (paper 101), the 5 shifts of 2024 and the 4 of 2025 (owner's scope, 2026-12-14), each with CUSAT's key printed on its last page (2025 Shifts 2 and 3 marked PROVISIONAL), in `C:\Vilas\PYQVault\PYQs\CUSAT_CAT\`. Older files in the folder (2011-2018) are not ingested, and nothing before 2016 will be. Read from page pictures by the main session alone (no agents). Runbook: `scripts/inst/README.md`.
+
+**Outcome.** 2,025 rows PUBLIC, all MCQ: 225 per shift, Physics 1-75, Chemistry 76-135, Mathematics 136-225. Every answer was solved blind, then compared with CUSAT's key. Where the key is clearly wrong the row keeps our answer with a notice naming CUSAT's letter (47 rows); where a question has no correct option, two correct options or a misprint, it keeps the key's letter with a notice and rides as grace (96 rows). 9 mocks (`cusat-cat-<year>-s<n>`, 225 q, 3 h, +4/-1, 900 marks).
+
+**Traps.** (1) The papers print no instructions page, so the +4/-1 marking comes from CUSAT's prospectus (as the /blog article reads it); some third-party pages still quote +3, from the older 300-question paper. (2) Text extraction garbles the Mathematics pages; read them from the page pictures. (3) The key is the last page of each PDF: render only the question pages while solving. (4) Some option sets are pictures (`optfig` in the block header), cut and stored on the option rows.
+
 ## NEST (`nest`, PUBLIC 2026-12-14)
 
 **Source.** NEST's own papers from nestexam.in/qnsans/, 2018-2026 (owner's scope; 2007-2017 are an older pattern), 15 papers (`C:\Vilas\PYQVault\PYQs\NEST\`), each with its answers marked on the page: ticks on the 2018-2023 master and response sheets, bold options on 2024, and "option A in all the questions" on the 2025-2026 final keys (2026 Mathematics Q12 corrected to B). 2024-2026 print every question again in Hindi. Read from page pictures by the main session alone (no agents). Runbook: `scripts/nest/README.md`.

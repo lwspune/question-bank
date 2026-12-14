@@ -1,0 +1,122 @@
+[
+ {
+  "n": 22,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (C), 0.3541 Å. Zinc has a smaller atomic number than molybdenum, so its \\(K_\\alpha\\) wavelength must be longer than 0.7078 Å, not shorter. Option (B) is the nearest value.",
+  "why": "Lower Z means longer wavelength; Moseley gives about 1.41 A, nearest B. Key C is shorter than Mo's, impossible."
+ },
+ {
+  "n": 56,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (C), 40 µF. At resonance \\(C=\\dfrac{1}{\\omega X_L}=\\dfrac{1}{100\\pi\\times250\\pi}=4\\) µF with \\(\\pi^2=10\\), option (B).",
+  "why": "1/(100pi*250pi) = 4e-6 F with pi^2=10."
+ },
+ {
+  "n": 57,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (D), but (D) puts microwaves first and gamma rays after visible light. In ascending order of wavelength: gamma rays, X-rays, visible, microwaves, option (B).",
+  "why": "Standard spectrum order; D is wrong in both directions."
+ },
+ {
+  "n": 61,
+  "grace": true,
+  "notice": "The circuit's output is \\(A\\bar B\\), which is none of the gates listed. CUSAT's key gives (B).",
+  "why": "(A+B)B' = AB'; no option matches. Grace."
+ },
+ {
+  "n": 82,
+  "grace": true,
+  "notice": "Combining the two half-reactions through their free energies gives about 1.04 V, which is none of the options. CUSAT's key gives (D), the plain difference \\(1.33-0.74\\).",
+  "why": "(6*1.33+6*0.74)/12 = 1.035 V; key D subtracts potentials directly. Grace."
+ },
+ {
+  "n": 104,
+  "grace": true,
+  "notice": "The measured CNC angle in triethylamine is a little above 109.5°, which matches option (C). CUSAT's key gives (D), the lone-pair rule of thumb.",
+  "why": "Trialkylamines measure about 111 deg; key D follows the textbook lone-pair rule. Grace."
+ },
+ {
+  "n": 111,
+  "grace": true,
+  "notice": "α-Hydroxy ketones such as (A) and (D) also give a positive Tollens test, so no compound listed tests negative. CUSAT's key gives (D).",
+  "why": "Alpha-hydroxy ketones reduce Tollens; none negative. Grace."
+ },
+ {
+  "n": 114,
+  "grace": true,
+  "notice": "Benzaldehyde fails both reactions (A) and (C): it does not reduce Fehling's reagent and, having no α-hydrogen, cannot undergo aldol condensation. CUSAT's key gives (A).",
+  "why": "Two options correct. Grace."
+ },
+ {
+  "n": 143,
+  "grace": true,
+  "notice": "The local minimum of \\(x^3-18x\\) is at \\(x=\\sqrt6\\), which is none of the options. CUSAT's key gives (C).",
+  "why": "f'=3x^2-18, min at sqrt6; options suit x^3-27x. Grace."
+ },
+ {
+  "n": 144,
+  "correctKey": "A",
+  "notice": "CUSAT's key reads (D), 0. The line \\(y=x\\) meets each branch of \\(y=\\tan x\\) once, so there are infinitely many solutions, option (A); \\(x=0\\) alone is one.",
+  "why": "One root per branch of tan; x=0 already a root, so key D is impossible."
+ },
+ {
+  "n": 145,
+  "grace": true,
+  "notice": "As printed, \\(\\int_0^1x(1+x)^{88}dx=\\dfrac{88\\cdot2^{89}+1}{8010}\\), which is none of the options. CUSAT's key gives (B), the value of \\(\\int_0^1x(1-x)^{88}dx\\).",
+  "why": "Misprint (1+x) for (1-x). Grace."
+ },
+ {
+  "n": 149,
+  "grace": true,
+  "notice": "With exactly 4 bowlers the probability is \\(\\dfrac{40}{91}\\), option (C); with at least 4 bowlers it is \\(\\dfrac{54}{91}\\), option (D), which CUSAT's key gives.",
+  "why": "Two readings of 'with 4 bowlers': exactly 4 gives C, at least 4 gives key D. Grace."
+ },
+ {
+  "n": 152,
+  "grace": true,
+  "notice": "40 of the 90 three-digit palindromes are even, a probability of \\(\\dfrac49\\), which is none of the options. CUSAT's key gives (A).",
+  "why": "4/9 not offered. Grace."
+ },
+ {
+  "n": 153,
+  "correctKey": "D",
+  "notice": "CUSAT's key reads (A), 0. The radius squared is \\(4a^2\\), positive for every \\(a\\ne0\\), so infinitely many values work, option (D).",
+  "why": "r^2 = 4a^2 > 0 for a != 0."
+ },
+ {
+  "n": 160,
+  "grace": true,
+  "notice": "The question does not fix the circle: circles of every radius touch both lines. CUSAT's key gives (B).",
+  "why": "Unsolvable as printed. Grace."
+ },
+ {
+  "n": 161,
+  "correctKey": "D",
+  "notice": "CUSAT's key reads (C), 3. The circle passes through \\((0,2)\\) on the y-axis and touches that axis, so \\((0,2)\\) is the point of contact and \\(OQ=2\\), option (D). The radius is 3.",
+  "why": "A tangent line meets the circle at one point only, so Q=(0,2). Key C is the radius."
+ },
+ {
+  "n": 163,
+  "correctKey": "A",
+  "notice": "CUSAT's key reads (B), 64. With \\(\\alpha,\\beta=2e^{\\pm i\\pi/3}\\), \\(\\alpha^5+\\beta^5=64\\cos\\dfrac{5\\pi}{3}=32\\), option (A).",
+  "why": "Newton sums: s1=2, s2=-4, s3=-16, s4=-16, s5=32."
+ },
+ {
+  "n": 167,
+  "grace": true,
+  "notice": "The sum is \\(\\dfrac{3^{n+2}}{4}-\\dfrac n2-\\dfrac94\\), which matches none of the options. CUSAT's key gives (B).",
+  "why": "n=1 test fails every option. Grace."
+ },
+ {
+  "n": 169,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (A), 3. Since \\(n\\ge0\\) is allowed, 2 itself counts, giving 2, 10, 14 and 70: four divisors, option (B).",
+  "why": "n>=0 printed; key 3 drops the divisor 2."
+ },
+ {
+  "n": 223,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (D), 4. The four constants are not independent: \\(\\cos2x\\) and \\(\\sin^2x\\) are combinations of \\(\\cos^2x\\) and 1, so only two remain and the order is 2, option (B).",
+  "why": "y = A cos^2 x + B; two essential constants."
+ }
+]

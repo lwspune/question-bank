@@ -57,6 +57,15 @@ describe("parseBlocks", () => {
     expect(bad.issues.join("\n")).toMatch(/Q2: needs options A-D/);
     expect(bad.issues.join("\n")).toMatch(/Q3: no solution/);
   });
+  it("takes empty option texts only when the header says optfig", () => {
+    const blk = (flag: string) => `@@ 1 | MCQ | Ch | Sub | E${flag}\nWhich graph?\n(A)\n(B)\n(C)\n(D)\n==\nThe second.\n\n**Answer: (B)**`;
+    const ok = parseBlocks(blk(" | optfig"));
+    expect(ok.issues).toEqual([]);
+    expect(ok.questions[0]).toMatchObject({ optionFigures: true, figure: false });
+    expect(ok.questions[0].options.map((o) => o.text)).toEqual(["", "", "", ""]);
+    const bad = parseBlocks(blk(""));
+    expect(bad.issues.join("\n")).toMatch(/Q1: option A is empty/);
+  });
   it("refuses a duplicate number and an unknown context", () => {
     const bad = parseBlocks(`@@ 1 | SUBJ | Ch | Sub | E | ctx=Q9\ns\n==\nx\n\n@@ 1 | SUBJ | Ch | Sub | E\ns\n==\nx`);
     expect(bad.issues.join("\n")).toMatch(/Q1: context Q9 not defined/);
@@ -127,6 +136,15 @@ describe("planPaper with an official key", () => {
   });
 });
 
+describe("planPaper: picture options", () => {
+  it("carries optionFigures onto the row", () => {
+    const paper = parseBlocks(`@@ 1 | MCQ | Ch | Sub | E | optfig\nWhich graph?\n(A)\n(B)\n(C)\n(D)\n==\nThe second.\n\n**Answer: (B)**`);
+    const plan = planPaper(spec(), paper, { key: { 1: "B" } });
+    expect(plan.issues).toEqual([]);
+    expect(plan.rows[0]).toMatchObject({ optionFigures: true, answer: "B" });
+  });
+});
+
 describe("planPaper without a key: two blind passes", () => {
   const paper = parseBlocks([q(1, "(B)"), q(2, "(C)"), q(3, "(A), (C)", "MSQ")].join("\n\n"));
   it("needs the second pass to agree, or an adjudicated answer", () => {
@@ -176,7 +194,7 @@ describe("planPaper: written answers and context", () => {
 describe("toPayload: the row commitStaged takes", () => {
   const base = {
     n: 4, no: "4", subject: "Mathematics", chapter: "Probability", subtopic: "Classical Probability", difficulty: "Moderate" as const,
-    text: "Pick one.", solution: "Because.\n\n**Answer: (B)**", figure: false,
+    text: "Pick one.", solution: "Because.\n\n**Answer: (B)**", figure: false, optionFigures: false,
   };
   const mcq = { ...base, format: "mcq" as const, answer: "B" as const, options: (["A", "B", "C", "D"] as const).map((l) => ({ label: l, text: `opt ${l}`, isCorrect: l === "B" })) };
   it("hashes an MCQ on text, options and answer, and upper-cases difficulty", () => {
