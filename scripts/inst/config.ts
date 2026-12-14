@@ -91,7 +91,7 @@ const cmi = (paper: string, year: number, note: string | null = null): PaperCfg 
   year,
   sourceFile: `CMI BSc Mathematics ${paper}`,
   pyqNote: note,
-  subjects: [["Mathematics", 1, 30]],
+  subjects: [["Mathematics", 1, 50]],
   derived: year < 2012,
 });
 

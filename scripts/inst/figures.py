@@ -28,6 +28,8 @@ def source_pdf(exam, paper):
     if exam == "isi":
         year, kind = paper.split("-")
         return os.path.join(ROOTS[exam], f"BStat-BMath-{kind.upper()}-{year}.pdf")
+    if exam == "cmi":
+        return os.path.join(ROOTS[exam], f"ugmath{paper}.pdf")
     files = json.load(open(os.path.join(HERE, "data", exam, "files.json"), encoding="utf-8"))
     return os.path.join(ROOTS[exam], files[paper])
 
