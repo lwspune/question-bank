@@ -1,0 +1,238 @@
+@@ 1 | SUBJ | Number Theory | Rational and Irrational Numbers | E | no=A1
+For each option given below, decide whether the statement in it is True or False. Write your answer as a sequence of letters T and F.
+
+Let \(\alpha,\beta\) and \(c\) be positive numbers less than \(1\), with \(c\) rational and \(\alpha,\beta\) irrational.
+(A) The number \(\alpha+\beta\) must be irrational.
+(B) The infinite sum \(\sum_{i=0}^{\infty}\alpha c^i=\alpha+\alpha c+\alpha c^2+\cdots\) must be irrational.
+(C) The value of the integral \(\int_0^{\pi}(\beta\cos x+c)\,dx\) must be irrational.
+==
+(A) False: \(\alpha=\sqrt2-1\approx0.414\) and \(\beta=\frac32-\sqrt2\approx0.086\) are irrational and in \((0,1)\), but \(\alpha+\beta=\frac12\).
+
+(B) True: the sum is \(\frac{\alpha}{1-c}\), an irrational number times the nonzero rational \(\frac{1}{1-c}\).
+
+(C) True: \(\int_0^\pi\beta\cos x\,dx=0\), so the integral is \(c\pi\), a nonzero rational times \(\pi\).
+
+**Answer:** FTT
+
+@@ 2 | SUBJ | Definite Integration | Improper Integrals | E | no=A2
+For each option given below, decide whether the statement in it is True or False. Write your answer as a sequence of letters T and F.
+
+Consider the integral \(I=\int_1^{\infty}e^{ax^2+bx+c}\,dx\), where \(a,b,c\) are constants. Some combinations of values for these constants are given below and you have to decide in each case whether the integral \(I\) converges.
+(A) \(I\) converges for \(a=-1\), \(b=10\), \(c=100\).
+(B) \(I\) converges for \(a=1\), \(b=-10\), \(c=-100\).
+(C) \(I\) converges for \(a=0\), \(b=-1\), \(c=100\).
+(D) \(I\) converges for \(a=0\), \(b=0\), \(c=-100\).
+==
+(A) True: \(-x^2+10x+100\le-x+C\) for a constant \(C\), so the integrand is at most \(e^Ce^{-x}\), which has a finite integral.
+
+(B) False: \(x^2-10x-100\to\infty\), so the integrand grows without bound.
+
+(C) True: \(\int_1^\infty e^{100-x}\,dx=e^{99}\).
+
+(D) False: the integrand is the constant \(e^{-100}\) on an infinite interval.
+
+**Answer:** TFTF
+
+@@ 3 | SUBJ | Differentiation | Differentiability | E | no=A3
+For each option given below, decide whether the statement in it is True or False. Write your answer as a sequence of letters T and F.
+
+Given a real number \(x\), define \(g(x)=x^2e^x\) if \(x\ge0\) and \(g(x)=xe^{-x}\) if \(x<0\).
+(A) The function \(g\) is continuous everywhere.
+(B) The function \(g\) is differentiable everywhere.
+(C) The function \(g\) is one-to-one.
+(D) The range of \(g\) is the set of all real numbers.
+==
+(A) True: both pieces are continuous and both tend to \(0\) at \(x=0\).
+
+(B) False: at \(0\) the right derivative is \((2x+x^2)e^x\big|_0=0\) and the left derivative is \((1-x)e^{-x}\big|_0=1\).
+
+(C) True: on \([0,\infty)\), \(x^2e^x\) increases from \(0\) to \(\infty\); on \((-\infty,0)\), \((1-x)e^{-x}>0\), so \(xe^{-x}\) increases, from \(-\infty\) towards \(0\). The two ranges \((-\infty,0)\) and \([0,\infty)\) do not overlap.
+
+(D) True: the union of those two ranges is \(\mathbb R\).
+
+**Answer:** TFTT
+
+@@ 4 | SUBJ | Application of Derivatives | Tangents and Normals | M | no=A4
+Find the slope of a line \(L\) that satisfies both of the following properties: (i) \(L\) is tangent to the graph of \(y=x^3\). (ii) \(L\) passes through the point \((0,200)\).
+==
+The tangent at \((t,t^3)\) is \(y=3t^2(x-t)+t^3=3t^2x-2t^3\). It passes through \((0,200)\) when \(-2t^3=200\), i.e. \(t^3=-100\). Its slope is \(3t^2=3\cdot100^{2/3}=3\cdot10^{4/3}=30\cdot10^{1/3}\).
+
+**Answer:** \(30\sqrt[3]{10}\)
+
+@@ 5 | SUBJ | Probability | Classical Probability | M | no=A5
+A regular \(100\)-sided polygon is inscribed in a circle. Suppose three of the \(100\) vertices are chosen at random, all such combinations being equally likely. Find the probability that the three chosen points form vertices of a right angled triangle.
+==
+A triangle inscribed in a circle is right angled exactly when one of its sides is a diameter. The \(100\) vertices form \(50\) diametrically opposite pairs, and the third vertex can be any of the other \(98\): \(50\times98=4900\) right triangles, each counted once (a triangle has at most one side that is a diameter). So the probability is
+\[\frac{4900}{\binom{100}{3}}=\frac{4900}{161700}=\frac{1}{33}.\]
+
+**Answer:** \(\frac{1}{33}\)
+
+@@ 6 | SUBJ | Number Theory | Prime Factorisation | E | no=A6
+What is the smallest positive integer \(n\) for which \(\frac{50!}{24^n}\) is *not* an integer?
+==
+\(24^n=2^{3n}3^n\). The power of \(2\) in \(50!\) is \(25+12+6+3+1=47\) and the power of \(3\) is \(16+5+1=22\). So \(24^n\) divides \(50!\) exactly when \(3n\le47\) and \(n\le22\), i.e. \(n\le15\). The smallest \(n\) that fails is \(16\).
+
+**Answer:** \(16\)
+
+@@ 7 | SUBJ | Polynomials | Roots of Polynomials | M | no=A7
+Let \(f(x)=(x-a)(x-b)^3(x-c)^5(x-d)^7\), where \(a,b,c,d\) are real numbers with \(a<b<c<d\). Thus \(f(x)\) has \(16\) real roots counting multiplicities and among them \(4\) are distinct from each other. Consider \(f'(x)\), i.e. the derivative of \(f(x)\). Find the following, if you can: (i) the number of real roots of \(f'(x)\), counting multiplicities, (ii) the number of *distinct* real roots of \(f'(x)\).
+==
+A root of multiplicity \(m\) of \(f\) is a root of multiplicity \(m-1\) of \(f'\): this gives \(b\) (twice), \(c\) (four times) and \(d\) (six times), \(12\) roots. By Rolle's theorem \(f'\) also vanishes somewhere in each of \((a,b)\), \((b,c)\), \((c,d)\): \(3\) more. That makes \(15\), the degree of \(f'\), so these are all its roots and they are all real. The distinct ones are \(b,c,d\) and the three Rolle points: \(6\).
+
+**Answer:** (i) \(15\); (ii) \(6\)
+
+@@ 8 | SUBJ | Polynomials | Remainder Theorem | E | no=A8
+Let \(f(x)=7x^{32}+5x^{22}+3x^{12}+x^2\). (i) Find the remainder when \(f(x)\) is divided by \(x^2+1\). (ii) Find the remainder when \(xf(x)\) is divided by \(x^2+1\). In each case your answer should be a polynomial of the form \(ax+b\), where \(a\) and \(b\) are constants.
+==
+Modulo \(x^2+1\), \(x^2\equiv-1\). So \(x^{32}\equiv(-1)^{16}=1\), \(x^{22}\equiv(-1)^{11}=-1\), \(x^{12}\equiv1\), \(x^2\equiv-1\), and
+\[f(x)\equiv7-5+3-1=4,\qquad xf(x)\equiv4x.\]
+
+**Answer:** (i) \(0x+4\); (ii) \(4x+0\)
+
+@@ 9 | SUBJ | Complex Numbers | Roots of Unity | E | no=A9
+Let \(\theta_1,\theta_2,\ldots,\theta_{13}\) be *real* numbers and let \(A\) be the average of the complex numbers \(e^{i\theta_1},e^{i\theta_2},\ldots,e^{i\theta_{13}}\), where \(i=\sqrt{-1}\). As the values of \(\theta\)'s vary over all \(13\)-tuples of real numbers, find (i) the maximum value attained by \(|A|\), (ii) the minimum value attained by \(|A|\).
+==
+(i) By the triangle inequality \(|A|\le\frac{1}{13}\cdot13=1\), with equality when all the \(\theta\)'s are equal.
+
+(ii) Taking \(\theta_k=\frac{2\pi k}{13}\) gives the \(13\)th roots of unity, whose sum is \(0\). So the minimum is \(0\).
+
+**Answer:** (i) \(1\); (ii) \(0\)
+
+@@ 10 | SUBJ | Properties of Triangle | Solution of Triangles | M | no=A10
+In each of the following independent situations we want to construct a triangle \(ABC\) satisfying the given conditions. In each case state how many such triangles \(ABC\) exist up to congruence.
+(i) \(AB=30\), \(BC=95\), \(AC=55\)
+(ii) \(\angle A=30^\circ\), \(\angle B=95^\circ\), \(\angle C=55^\circ\)
+(iii) \(\angle A=30^\circ\), \(\angle B=95^\circ\), \(BC=55\)
+(iv) \(\angle A=30^\circ\), \(AB=95\), \(BC=55\)
+==
+(i) \(30+55<95\) breaks the triangle inequality: \(0\).
+
+(ii) The angles add to \(180^\circ\) but no length is fixed, so every size works: infinitely many.
+
+(iii) Two angles fix the third, and one side then fixes the triangle: \(1\).
+
+(iv) The side \(BC=55\) is opposite the given angle. The distance from \(B\) to the other arm of angle \(A\) is \(95\sin30^\circ=47.5\). Since \(47.5<55<95\), the circle of radius \(55\) about \(B\) meets that arm at two points on the same side of \(A\): \(2\).
+
+**Answer:** (i) \(0\); (ii) infinite; (iii) \(1\); (iv) \(2\)
+
+@@ 11 | SUBJ | Plane Geometry | Regular Polygons | M | no=A11
+Let \(A_n=\) the area of a regular \(n\)-sided polygon inscribed in a circle of radius \(1\) (i.e., vertices of this regular \(n\)-sided polygon lie on a circle of radius \(1\)). (i) Find \(A_{12}\). (ii) Find \(\lfloor A_{2014}\rfloor\), i.e., the greatest integer \(\le A_{2014}\).
+==
+The polygon splits into \(n\) triangles with two sides \(1\) and angle \(\frac{2\pi}{n}\) between them, so \(A_n=\frac n2\sin\frac{2\pi}{n}\).
+
+(i) \(A_{12}=6\sin30^\circ=3\).
+
+(ii) \(A_{2014}=1007\sin\frac{\pi}{1007}\). The polygon lies inside the unit circle, so \(A_{2014}<\pi<4\). Using \(\sin t>t-\frac{t^3}{6}\) for \(t>0\), \(A_{2014}>\pi-\frac{\pi^3}{6\cdot1007^2}>3\). So \(\lfloor A_{2014}\rfloor=3\).
+
+**Answer:** (i) \(3\); (ii) \(3\)
+
+@@ 12 | SUBJ | Inequalities | AM-GM Inequality | M | no=A12
+The total length of all \(12\) sides of a rectangular box is \(60\). (i) Write the possible values of the volume of the box. Your answer should be an interval. Now suppose in addition that the surface area of the box is given to be \(56\). Find, if you can, (ii) the length of the longest diagonal of the box (iii) the volume of the box.
+==
+Let the edges be \(a,b,c>0\). Then \(4(a+b+c)=60\), so \(a+b+c=15\).
+
+(i) By AM-GM, \(abc\le5^3=125\), with equality for the cube. Letting one edge shrink towards \(0\) makes the volume as small as we like, and by continuity every value in between occurs: \((0,125]\).
+
+(ii) \(2(ab+bc+ca)=56\), so the diagonal is \(\sqrt{a^2+b^2+c^2}=\sqrt{15^2-56}=13\).
+
+(iii) The volume is not fixed. With \(c=1\): \(a+b=14\), \(ab=28-14=14\), real positive \(a,b\), volume \(14\). With \(c=2\): \(a+b=13\), \(ab=28-26=2\), again real positive, volume \(4\).
+
+**Answer:** (i) \((0,125]\); (ii) \(13\); (iii) not possible to decide
+
+@@ 41 | SUBJ | Application of Integrals | Area of Regions | M | no=B1
+Find the area of the region in the \(XY\) plane consisting of all points in the set
+\[\{(x,y)\mid x^2+y^2\le144\text{ and }\sin(2x+3y)\le0\}.\]
+==
+The disc \(x^2+y^2\le144\) has area \(144\pi\) and is unchanged by \((x,y)\mapsto(-x,-y)\). That map sends \(2x+3y\) to \(-(2x+3y)\), so it swaps the parts of the disc where \(\sin(2x+3y)<0\) and where \(\sin(2x+3y)>0\); these two parts have equal area. The points with \(\sin(2x+3y)=0\) lie on finitely many lines, which have zero area. So the region is half the disc.
+
+**Answer:** \(72\pi\)
+
+@@ 42 | SUBJ | Number Theory | Rational and Irrational Numbers | H | no=B2
+Let \(x\) be a real number such that \(x^{2014}-x^{2004}\) and \(x^{2009}-x^{2004}\) are both integers. Show that \(x\) is an integer. (Hint: it may be useful to first prove that \(x\) is rational.)
+==
+If \(x^{2009}-x^{2004}=x^{2004}(x^5-1)=0\), then \(x=0\) or \(x=1\) (the only real fifth root of \(1\)), and we are done. Otherwise divide the two integers:
+\[\frac{x^{2004}(x^{10}-1)}{x^{2004}(x^5-1)}=x^5+1,\]
+so \(x^5\) is rational. Then \(x^{2004}=\frac{x^{2009}-x^{2004}}{x^5-1}\) is rational too. Since \(2004=5\cdot400+4\), \(x^4=\frac{x^{2004}}{(x^5)^{400}}\) is rational, and so is \(x=\frac{x^5}{x^4}\).
+
+Now \(x\) is a rational root of \(t^{2009}-t^{2004}-N=0\), where \(N=x^{2009}-x^{2004}\) is an integer. This polynomial is monic with integer coefficients, so by the rational root theorem a rational root \(\frac pq\) in lowest terms has \(q\) dividing \(1\). So \(x\) is an integer.
+
+**Answer:** proved
+
+@@ 43 | SUBJ | Permutations and Combinations | Counting Functions | M | no=B3
+(i) How many functions are there from the set \(\{1,\ldots,k\}\) to the set \(\{1,\ldots,n\}\)?
+
+(ii) Let \(P_k\) denote the set of all subsets of \(\{1,\ldots,k\}\). Find a formula for the number of functions \(f\) from \(P_k\) to \(\{1,\ldots,n\}\) such that \(f(A\cup B)=\) the larger of the two integers \(f(A)\) and \(f(B)\). Your answer need not be a closed formula but it should be simple enough to use for given values of \(n\) and \(k\), e.g., to see that for \(k=3\) and \(n=4\) there are \(100\) such functions.
+
+Example: When \(k=2\), the set \(P_2\) contains \(4\) elements: the empty set \(\phi\), \(\{1\}\), \(\{2\}\) and \(\{1,2\}\). The function \(f\) given by \(\phi\to2\), \(\{1\}\to3\), \(\{2\}\to4\), \(\{1,2\}\to4\) satisfies the given condition. But the function \(g\) given by \(\phi\to2\), \(\{1\}\to3\), \(\{2\}\to4\), \(\{1,2\}\to5\) does not, because \(g(\{1\}\cup\{2\})=g(\{1,2\})=5\ne\) the larger of \(g(\{1\})\) and \(g(\{2\})=\max(3,4)=4\).
+==
+(i) Each of the \(k\) elements has \(n\) independent choices: \(n^k\).
+
+(ii) A nonempty set is the union of its one-element subsets, so \(f(A)=\max_{j\in A}f(\{j\})\). Also \(f(\{j\})=f(\{j\}\cup\phi)=\max(f(\{j\}),f(\phi))\), so \(f(\phi)\le f(\{j\})\) for every \(j\). Conversely, any choice of \(f(\phi)=i\) and values \(f(\{j\})\ge i\), extended by the max rule, satisfies the condition (the max over \(A\cup B\) is the larger of the two maxima, and \(\phi\) contributes \(i\), which never exceeds them).
+
+For \(f(\phi)=i\), each of the \(k\) singletons takes one of the \(n-i+1\) values \(i,\ldots,n\): \((n-i+1)^k\) functions. Summing over \(i\):
+\[1^k+2^k+\cdots+n^k.\]
+For \(k=3\), \(n=4\): \(1+8+27+64=100\).
+
+**Answer:** (i) \(n^k\); (ii) \(1^k+2^k+\cdots+n^k\)
+
+@@ 44 | SUBJ | Definite Integration | Improper Integrals | H | no=B4
+(i) Let \(f\) be continuous on \([-1,1]\) and differentiable at \(0\). For \(x\ne0\), define a function \(g\) by \(g(x)=\frac{f(x)-f(0)}{x}\). Can \(g(0)\) be defined so that the extended function \(g\) is continuous at \(0\)?
+
+(ii) For \(f\) as in part (i), show that the following limit exists.
+\[\lim_{r\to0^+}\left(\int_{-1}^{-r}\frac{f(x)}{x}\,dx+\int_r^1\frac{f(x)}{x}\,dx\right)\]
+
+(iii) Give an example showing that without the hypothesis of \(f\) being differentiable at \(0\), the conclusion in (ii) need not hold.
+==
+(i) Yes: set \(g(0)=f'(0)\), which is \(\lim_{x\to0}g(x)\) by the definition of the derivative.
+
+(ii) Since \(\frac1x\) is odd, \(\int_{-1}^{-r}\frac{dx}{x}+\int_r^1\frac{dx}{x}=0\). So the expression equals
+\[\int_{-1}^{-r}g(x)\,dx+\int_r^1g(x)\,dx=\int_{-1}^1g(x)\,dx-\int_{-r}^{r}g(x)\,dx.\]
+The extended \(g\) is continuous on \([-1,1]\), hence bounded by some \(K\), so the last integral is at most \(2rK\) in size and tends to \(0\). The limit is \(\int_{-1}^1g(x)\,dx\).
+
+(iii) Let \(f(x)=\frac{1}{\ln(2/x)}\) for \(0<x\le1\) and \(f(x)=0\) for \(-1\le x\le0\). It is continuous (as \(x\to0^+\), \(\ln\frac2x\to\infty\)). The left integral is \(0\), and with \(u=\ln\frac2x\), \(du=-\frac{dx}{x}\):
+\[\int_r^1\frac{dx}{x\ln(2/x)}=\int_{\ln2}^{\ln(2/r)}\frac{du}{u}=\ln\ln\frac2r-\ln\ln2\to\infty.\]
+So the limit does not exist. (Here \(f\) is not differentiable at \(0\): \(\frac{f(x)}{x}\to\infty\) as \(x\to0^+\).)
+
+**Answer:** (i) yes, \(g(0)=f'(0)\); (ii) the limit is \(\int_{-1}^1g(x)\,dx\); (iii) e.g. \(f(x)=\frac{1}{\ln(2/x)}\) for \(x>0\), \(f(x)=0\) for \(x\le0\)
+
+@@ 45 | SUBJ | Polynomials | Integer-valued Polynomials | H | no=B5
+(i) Let \(f(x)=a_nx^n+\cdots+a_1x+a_0\) be a polynomial, where \(a_0,\ldots,a_n\) are real numbers with \(a_n\ne0\). Define the "discrete derivative of \(f\)", denoted \(\Delta f\), to be the function given by \(\Delta f(x)=f(x)-f(x-1)\). Show that \(\Delta f\) is also a polynomial and find its leading term.
+
+(ii) For integers \(n\ge0\), define polynomials \(p_n\) of degree \(n\) as follows: \(p_0(x)=1\) and for \(n>0\), let \(p_n(x)=\frac{1}{n!}x(x-1)(x-2)\cdots(x-n+1)\). So we have
+\[p_0(x)=1,\quad p_1(x)=x,\quad p_2(x)=\frac{x(x-1)}{2},\quad p_3(x)=\frac{x(x-1)(x-2)}{3!},\ \cdots\]
+Show that for any polynomial \(f\) of degree \(n\), there exist unique real numbers \(b_0,b_1,\ldots,b_n\) such that \(f(x)=\sum_{i=0}^nb_ip_i(x)\).
+
+(iii) Now suppose that \(f(x)\) is a polynomial such that for each integer \(m\), \(f(m)\) is also an integer. Using the above parts (or otherwise), show that for such \(f\), the \(b_i\) obtained in part (ii) are integers.
+==
+(i) Expanding each \((x-1)^k\) by the binomial theorem shows \(f(x-1)\) is a polynomial, so \(\Delta f\) is one. \(x^k-(x-1)^k=kx^{k-1}+(\text{lower terms})\). So in \(\Delta f\) the \(x^n\) terms cancel, and the only \(x^{n-1}\) term comes from \(a_n\left(x^n-(x-1)^n\right)\): for \(n\ge1\) the leading term is \(na_nx^{n-1}\) (for \(n=0\), \(\Delta f=0\)).
+
+(ii) Induction on \(n\). For \(n=0\), \(b_0=a_0\). For degree \(n\), \(p_n\) has leading coefficient \(\frac{1}{n!}\), so put \(b_n=n!\,a_n\). Then \(f-b_np_n\) has degree below \(n\) and by induction is a combination of \(p_0,\ldots,p_{n-1}\). Uniqueness: if two combinations were equal, their difference \(\sum(b_i-c_i)p_i\) would be the zero polynomial; if some \(b_i\ne c_i\), the largest such \(i\) gives a nonzero term of degree \(i\) that nothing else cancels.
+
+(iii) For an integer \(t\ge0\), \(p_i(t)=\binom ti\) is an integer, equal to \(0\) for \(t<i\) and \(1\) for \(t=i\). Putting \(x=t\):
+\[f(t)=\sum_{i=0}^{t}b_i\binom ti,\qquad\text{so}\qquad b_t=f(t)-\sum_{i=0}^{t-1}b_i\binom ti.\]
+\(b_0=f(0)\) is an integer, and by induction on \(t\) each \(b_t\) (\(t\le n\)) is an integer.
+
+**Answer:** (i) \(\Delta f\) is a polynomial with leading term \(na_nx^{n-1}\); (ii) and (iii) proved
+
+@@ 46 | SUBJ | Plane Geometry | Cyclic Quadrilaterals | H | fig | no=B6
+(i) See the first figure. Two circles \(G_1,G_2\) intersect at points \(X,Y\). Choose two other points \(A,B\) on \(G_1\) as shown in the figure. The line segment from \(A\) to \(X\) is extended to intersect \(G_2\) at point \(L\). The line segment from \(L\) to \(Y\) is extended to meet \(G_1\) at point \(C\). Likewise the line segment from \(B\) to \(Y\) is extended to meet \(G_2\) at point \(M\) and the segment from \(M\) to \(X\) is extended to meet \(G_1\) at point \(D\). Show that \(AB\) is parallel to \(CD\).
+
+(ii) See the second figure. A triangle \(CDE\) is given. A point \(A\) is chosen between \(D\) and \(E\). A point \(B\) is chosen between \(C\) and \(E\) so that \(AB\) is parallel to \(CD\). Let \(F\) denote the point of intersection of segments \(AC\) and \(BD\). Show that the line joining \(E\) and \(F\) bisects both segments \(AB\) and segment \(CD\). (Hint: You may use Ceva's theorem. Alternatively, you may additionally assume that the trapezium \(ABCD\) is a cyclic quadrilateral and proceed.)
+
+(iii) Using parts (i) and (ii) describe a procedure to do the following task: given two circles \(G_1\) and \(G_2\) intersecting at two points \(X\) and \(Y\) determine the center of each circle *using only a straightedge*. *Note:* Recall that a straightedge is a ruler without any markings. Given two points \(A,B\), a straightedge allows one to construct the line segment joining \(A,B\). Also, given any two non-parallel segments, we can use a straightedge to find the intersection point of the lines containing the two segments by extending them if necessary.
+==
+(i) Write \(\angle(m,n)\) for the angle from line \(m\) to line \(n\), taken modulo \(180^\circ\); with this convention, four points \(P,Q,R,S\) lie on a circle exactly when \(\angle(RP,RQ)=\angle(SP,SQ)\), whatever the order of the points.
+
+- On \(G_1\): \(\angle(AB,AX)=\angle(YB,YX)\). Line \(AX\) is line \(XL\) and line \(YB\) is line \(YM\), so \(\angle(AB,XL)=\angle(YM,YX)\).
+- On \(G_2\): \(\angle(YM,YX)=\angle(LM,LX)\). Hence \(\angle(AB,XL)=\angle(LM,XL)\), so \(AB\parallel LM\).
+- In the same way, on \(G_1\): \(\angle(DC,DX)=\angle(YC,YX)\), where line \(DX\) is line \(MX\) and line \(YC\) is line \(YL\); on \(G_2\): \(\angle(YL,YX)=\angle(ML,MX)\). Hence \(DC\parallel ML\).
+
+So \(AB\parallel LM\parallel CD\).
+
+(ii) Let \(P\) and \(Q\) be the midpoints of \(AB\) and \(CD\). Since \(AB\parallel DC\), the enlargement with centre \(E\) and ratio \(\frac{ED}{EA}\) maps \(A\) to \(D\) and \(B\) to \(C\), so it maps \(P\) to \(Q\): \(E,P,Q\) are collinear. Triangles \(FAB\) and \(FCD\) are similar (alternate angles), so the enlargement with centre \(F\) and the negative ratio \(-\frac{FC}{FA}\) maps \(A\) to \(C\) and \(B\) to \(D\), hence \(P\) to \(Q\): \(F,P,Q\) are collinear. So line \(EF\) is line \(PQ\), which passes through both midpoints.
+
+(iii) On \(G_1\) pick two points \(A,B\) and construct \(L,C,M,D\) as in (i), using the lines through \(X\) and \(Y\) and their second meetings with the drawn circles. Then \(AB\parallel CD\). Let \(E\) be the meeting point of lines \(AD\) and \(BC\) and \(F\) that of lines \(AC\) and \(BD\). By (ii), line \(EF\) passes through the midpoints of the parallel chords \(AB\) and \(CD\), and the line through the midpoints of two parallel chords is a diameter (it is the perpendicular bisector of both). Repeat with another pair \(A',B'\) to get a second diameter; the two meet at the centre of \(G_1\). Do the same with the roles of \(G_1\) and \(G_2\) swapped for the centre of \(G_2\).
+
+If lines \(AD\) and \(BC\) happen to be parallel, \(ABCD\) is a parallelogram inscribed in a circle, hence a rectangle, and its diagonals \(AC\) and \(BD\) are themselves diameters meeting at the centre.
+
+**Answer:** (i), (ii) proved; (iii) construct \(C,D\) as in (i), join \(AD\cap BC\) to \(AC\cap BD\) to get a diameter of \(G_1\), repeat for a second diameter and intersect; same for \(G_2\)
