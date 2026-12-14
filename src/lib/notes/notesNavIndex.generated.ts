@@ -6331,5 +6331,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C General Science",
     "chapterSlug": "physics",
     "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "chemistry",
+    "subtopicCount": 5
   }
 ];

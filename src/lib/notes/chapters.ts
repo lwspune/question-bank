@@ -4306,6 +4306,11 @@ import {
   MPSCG_PHYSICS_NOTES,
   MPSCG_PHYSICS_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-general-science/physics/_data";
+import {
+  MPSCG_CHEMISTRY_CHAPTER,
+  MPSCG_CHEMISTRY_NOTES,
+  MPSCG_CHEMISTRY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/chemistry/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13830,6 +13835,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_PHYSICS_CHAPTER,
     notes: MPSCG_PHYSICS_NOTES,
     slugs: MPSCG_PHYSICS_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "chemistry",
+    chipLabel: "Chemistry notes",
+    chapter: MPSCG_CHEMISTRY_CHAPTER,
+    notes: MPSCG_CHEMISTRY_NOTES,
+    slugs: MPSCG_CHEMISTRY_SLUGS,
   },
 ];
 

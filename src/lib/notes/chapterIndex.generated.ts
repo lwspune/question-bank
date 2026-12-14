@@ -18206,5 +18206,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 14,
       "traps": 28
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "chemistry",
+    "chipLabel": "Chemistry notes",
+    "slugs": [
+      "mpscg-ch-atoms",
+      "mpscg-ch-bonding",
+      "mpscg-ch-metals",
+      "mpscg-ch-reactions",
+      "mpscg-ch-everyday"
+    ],
+    "chapterName": "Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 26
+    }
   }
 ];
