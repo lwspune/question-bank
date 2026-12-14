@@ -867,5 +867,20 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "rms-cet-9-english/sentence-correction",
   "rms-cet-9-english/sentence-arrangement",
   "rms-cet-9-hindi/grammar",
-  "rms-cet-9-hindi/vocabulary"
+  "rms-cet-9-hindi/vocabulary",
+  "mh-hsc-12-biology/biotechnology",
+  "mh-hsc-12-biology/ecosystems-and-energy-flow",
+  "mh-hsc-12-biology/reproduction-in-lower-and-higher-plants",
+  "mh-hsc-12-biology/inheritance-and-variation",
+  "mh-hsc-12-biology/organisms-and-populations",
+  "mh-hsc-12-biology/biodiversity-conservation-and-environmental-issues",
+  "mh-hsc-12-biology/enhancement-of-food-production",
+  "mh-hsc-12-biology/human-health-and-diseases",
+  "mh-hsc-12-biology/reproduction-in-lower-and-higher-animals",
+  "mh-hsc-12-biology/molecular-basis-of-inheritance",
+  "mh-hsc-12-biology/origin-and-evolution-of-life",
+  "mh-hsc-12-biology/plant-water-relation",
+  "mh-hsc-12-biology/plant-growth-and-mineral-nutrition",
+  "mh-hsc-12-biology/respiration-and-circulation",
+  "mh-hsc-12-biology/control-and-coordination"
 ];
