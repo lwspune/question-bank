@@ -4,7 +4,7 @@ export const HSC_BI_MB_CHAPTER: ChapterNote = {
   chapterName: "Molecular Basis of Inheritance",
   title: "Molecular Basis of Inheritance: Maharashtra HSC Biology",
   intro:
-    "Molecular Basis of Inheritance has 46 questions in this bank: the whole textbook exercise and 13 questions from the board papers of 2024 to 2026. " +
+    "Molecular Basis of Inheritance has 46 questions in this bank: the whole textbook exercise and thirteen questions from the board papers of 2024 to 2026. " +
     "Protein synthesis carries almost half of them: transcription, the genetic code and translation. " +
     "The board also returns to Griffith's experiment, the nucleosome, semiconservative replication, the lac operon and the steps of DNA fingerprinting. " +
     "Take the pages in the book's order, from the proof that DNA is the genetic material to DNA fingerprinting.",

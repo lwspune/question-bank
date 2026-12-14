@@ -4,7 +4,7 @@ export const HSC_BI_RA_CHAPTER: ChapterNote = {
   chapterName: "Reproduction in Lower and Higher Animals",
   title: "Reproduction in Lower and Higher Animals: Maharashtra HSC Biology",
   intro:
-    "Reproduction in Lower and Higher Animals has 62 questions in this bank: the whole textbook exercise and 19 questions from the board papers of 2024 to 2026. " +
+    "Reproduction in Lower and Higher Animals has 62 questions in this bank: the whole textbook exercise and nineteen questions from the board papers of 2024 to 2026. " +
     "The board returns most to the histology of the testis, the Graafian follicle, the structure of the sperm and the menstrual cycle, so practise those diagrams. " +
     "Take the pages in the book's order: asexual reproduction, the reproductive systems, the menstrual cycle, gametogenesis and fertilization, development to birth, then reproductive health, birth control, STDs and infertility.",
   cardBlurb:

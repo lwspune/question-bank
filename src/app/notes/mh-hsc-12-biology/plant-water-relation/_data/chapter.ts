@@ -4,7 +4,7 @@ export const HSC_BI_PW_CHAPTER: ChapterNote = {
   chapterName: "Plant Water Relation",
   title: "Plant Water Relation: Maharashtra HSC Biology",
   intro:
-    "Plant Water Relation has 51 questions in this bank: the whole textbook exercise and 17 questions from the board papers of 2024 to 2026. " +
+    "Plant Water Relation has 51 questions in this bank: the whole textbook exercise and seventeen questions from the board papers of 2024 to 2026. " +
     "Absorption of water, the ascent of sap and stomatal movement carry the most. " +
     "The board returns to the root hair diagram, root pressure, factors affecting water absorption, radial translocation of food and the opening and closing of stomata. " +
     "Take the pages in the book's order, from the properties of water to the stomatal apparatus.",
