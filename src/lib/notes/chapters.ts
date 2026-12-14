@@ -4166,6 +4166,11 @@ import {
   HSC_BI_MB_NOTES,
   HSC_BI_MB_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/molecular-basis-of-inheritance/_data";
+import {
+  HSC_BI_OE_CHAPTER,
+  HSC_BI_OE_NOTES,
+  HSC_BI_OE_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/origin-and-evolution-of-life/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13382,6 +13387,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_MB_CHAPTER,
     notes: HSC_BI_MB_NOTES,
     slugs: HSC_BI_MB_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "origin-and-evolution-of-life",
+    chipLabel: "Origin and Evolution of Life notes",
+    chapter: HSC_BI_OE_CHAPTER,
+    notes: HSC_BI_OE_NOTES,
+    slugs: HSC_BI_OE_SLUGS,
   },
 ];
 

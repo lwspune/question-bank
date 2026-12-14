@@ -270,6 +270,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "reproduction-in-lower-and-higher-animals": { cls: 12, chapterNo: 2, book: "XII 2 Reproduction in Lower and Higher Animals" },
     "inheritance-and-variation": { cls: 12, chapterNo: 3, book: "XII 3 Inheritance and Variation" },
     "molecular-basis-of-inheritance": { cls: 12, chapterNo: 4, book: "XII 4 Molecular Basis of Inheritance" },
+    "origin-and-evolution-of-life": { cls: 12, chapterNo: 5, book: "XII 5 Origin and Evolution of Life" },
     "human-health-and-diseases": { cls: 12, chapterNo: 10, book: "XII 10 Human Health and Diseases" },
     "enhancement-of-food-production": { cls: 12, chapterNo: 11, book: "XII 11 Enhancement of Food Production" },
     biotechnology: { cls: 12, chapterNo: 12, book: "XII 12 Biotechnology" },
