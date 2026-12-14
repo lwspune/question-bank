@@ -1,0 +1,235 @@
+@@ 1 | SUBJ | Permutations and Combinations | Inclusion-Exclusion | M | no=A1
+Each student in a small school has to be a member of at least one of THREE school clubs. It is known that each club has \(35\) members. It is not known how many students are members of two of the three clubs, but it is known that exactly \(10\) students are members of all three clubs. What is the largest possible total number of students in the school? What is the smallest possible total number of students in the school?
+==
+Let \(n_1\) students be in exactly one club and \(n_2\) in exactly two. Counting memberships, \(n_1+2n_2+3\cdot10=3\cdot35\), so \(n_1+2n_2=75\) and the total is
+\[N=n_1+n_2+10=85-n_2.\]
+Largest: \(n_2=0\) (each club has the \(10\) common members and \(25\) of its own), \(N=85\).
+
+Smallest: make \(n_2\) as large as possible. \(2n_2\le75\) gives \(n_2\le37\), and \(37\) is reached: put \(13\) students in clubs 1 and 2 only, \(12\) in clubs 2 and 3 only, \(12\) in clubs 1 and 3 only, and \(1\) student in club 3 alone. Each club then has \(10+25=35\) members, and \(N=85-37=48\).
+
+**Answer:** largest \(85\), smallest \(48\)
+
+@@ 2 | SUBJ | Vector Algebra | Cross Product | E | no=A2
+Let \(P\) be the plane containing the vectors \((6,6,9)\) and \((7,8,10)\). Find a unit vector that is perpendicular to \((2,-3,4)\) and that lies in the plane \(P\). (Note: all vectors are considered as line segments starting at the origin \((0,0,0)\). In particular the origin lies in the plane \(P\).)
+==
+A vector in \(P\) is \(\mathbf v=t(6,6,9)+s(7,8,10)\). Then
+\[\mathbf v\cdot(2,-3,4)=t(12-18+36)+s(14-24+40)=30t+30s,\]
+which is \(0\) when \(s=-t\). Taking \(t=-1\), \(s=1\): \(\mathbf v=(1,2,1)\), of length \(\sqrt6\).
+
+**Answer:** \(\pm\frac{1}{\sqrt6}(1,2,1)\)
+
+@@ 3 | SUBJ | Definite Integration | Improper Integrals | M | no=A3
+Calculate the following two definite integrals. It may be useful to first sketch the graph.
+\[\int_1^{e^2}\ln|x|\,dx\qquad\qquad\int_{-1}^{1}\frac{\ln|x|}{|x|}\,dx\]
+==
+An antiderivative of \(\ln x\) is \(x\ln x-x\), so
+\[\int_1^{e^2}\ln x\,dx=\left(2e^2-e^2\right)-(0-1)=e^2+1.\]
+The second integrand is even and is not defined at \(0\), so split there. On \((0,1]\) an antiderivative of \(\frac{\ln x}{x}\) is \(\frac{(\ln x)^2}{2}\), which tends to \(+\infty\) as \(x\to0^+\); so \(\int_0^1\frac{\ln x}{x}dx=0-\infty=-\infty\). The left half is the same, and the integral is \(-\infty\).
+
+**Answer:** \(e^2+1\) and \(-\infty\)
+
+@@ 4 | SUBJ | Probability | Binomial Distribution | E | no=A4
+A fair die is thrown \(100\) times in succession. Find probabilities of the following events.
+(i) \(4\) is the outcome of one or more of the first three throws.
+(ii) Exactly \(2\) of the last \(4\) throws give an outcome divisible by \(3\) (i.e., outcome \(3\) or \(6\)).
+==
+(i) The complement is "no \(4\) in three throws": \(1-\left(\frac56\right)^3=1-\frac{125}{216}=\frac{91}{216}\).
+
+(ii) Each throw is divisible by \(3\) with probability \(\frac13\), so the chance is \(\binom42\left(\frac13\right)^2\left(\frac23\right)^2=6\cdot\frac{4}{81}=\frac{8}{27}\).
+
+**Answer:** (i) \(\frac{91}{216}\); (ii) \(\frac{8}{27}\)
+
+@@ 5 | SUBJ | Limits and Continuity | Asymptotes and Discontinuities | M | no=A5
+Write your answers to each question below as a series of three letters Y (for Yes) or N (for No). Leave space between the group of three letters answering (i), the answers to (ii) and the answers to (iii). Consider the graphs of functions
+\[f(x)=\frac{x^3}{x^2-x}\qquad g(x)=\frac{x^2-x}{x^3}\qquad h(x)=\frac{x^3-x}{x^3+x}.\]
+(i) Does \(f\) have a horizontal asymptote? A vertical asymptote? A removable discontinuity?
+(ii) Does \(g\) have a horizontal asymptote? A vertical asymptote? A removable discontinuity?
+(iii) Does \(h\) have a horizontal asymptote? A vertical asymptote? A removable discontinuity?
+==
+A rational function is discontinuous only where its denominator is \(0\); there it is removable if the function has a finite limit, and a vertical asymptote otherwise.
+
+(i) \(f(x)=\frac{x^2}{x-1}\) for \(x\ne0\): limit \(0\) at \(x=0\) (removable), blows up at \(x=1\) (vertical asymptote), and grows without bound as \(x\to\pm\infty\) (no horizontal asymptote). NYY.
+
+(ii) \(g(x)=\frac{x-1}{x^2}\) for \(x\ne0\): tends to \(0\) at \(\pm\infty\) (horizontal asymptote \(y=0\)); at \(x=0\) it blows up, so that is a vertical asymptote and not removable. YYN.
+
+(iii) \(h(x)=\frac{x^2-1}{x^2+1}\) for \(x\ne0\): tends to \(1\) at \(\pm\infty\); the denominator \(x^2+1\) never vanishes, so no vertical asymptote; at \(x=0\) the limit is \(-1\), removable. YNY.
+
+**Answer:** (i) NYY; (ii) YYN; (iii) YNY
+
+@@ 6 | SUBJ | Application of Derivatives | Concavity | E | no=A6
+Recall the function \(\arctan(x)\), also denoted as \(\tan^{-1}(x)\). Complete the sentence:
+
+\(\arctan(20202019)+\arctan(20202021)\) ___ \(2\arctan(20202020)\), because in the relevant region, the graph of \(y=\arctan(x)\) ___.
+
+Fill in the first blank with one of the following: is less than / is equal to / is greater than. Fill in the second blank with a single correct reason consisting of one of the following phrases: is bounded / is continuous / has positive first derivative / has negative first derivative / has positive second derivative / has negative second derivative / has an inflection point.
+==
+\(\frac{d^2}{dx^2}\arctan x=-\frac{2x}{(1+x^2)^2}<0\) for \(x>0\), so the graph is concave there and every chord lies below it. The midpoint of the chord from \(x=20202019\) to \(x=20202021\) is below the graph at \(x=20202020\):
+\[\frac{\arctan(20202019)+\arctan(20202021)}{2}<\arctan(20202020).\]
+
+**Answer:** is less than; has negative second derivative
+
+@@ 7 | SUBJ | Polynomials | Factor Theorem | M | no=A7
+The polynomial \(p(x)=10x^{400}+ax^{399}+bx^{398}+3x+15\), where \(a,b\) are real constants, is given to be divisible by \(x^2-1\).
+(i) If you can, find the values of \(a\) and \(b\). Write your answers as \(a=\) ___, \(b=\) ___. If it is not possible to decide, state so.
+(ii) If you can, find the sum of reciprocals of all \(400\) (complex) roots of \(p(x)\). Write your answer as sum \(=\) ___. If it is not possible to decide, state so.
+==
+(i) Both \(x-1\) and \(x+1\) divide \(p\), so
+\[p(1)=10+a+b+3+15=0,\qquad p(-1)=10-a+b-3+15=0.\]
+So \(a+b=-28\) and \(b-a=-22\): \(a=-3\), \(b=-25\).
+
+(ii) For roots \(r_1,\ldots,r_{400}\), \(\sum\frac1{r_i}\) is the sum of the products of \(399\) roots divided by the product of all \(400\). By Vieta these are \(-\frac{3}{10}\) and \(\frac{15}{10}\) (the degree is even), so the sum is \(-\frac{3}{15}=-\frac15\).
+
+**Answer:** (i) \(a=-3\), \(b=-25\); (ii) sum \(=-\frac15\)
+
+@@ 8 | NUM | Number Theory | Number of Divisors | E | no=A8
+For a positive integer \(n\), let \(D(n)\) = number of positive integer divisors of \(n\). For example, \(D(6)=4\) because \(6\) has four divisors, namely \(1,2,3\) and \(6\). Find the number of \(n\le60\) such that \(D(n)=6\).
+==
+\(D(n)=6\) means \(n=p^5\) or \(n=p^2q\) with primes \(p\ne q\).
+
+- \(p^5\le60\): only \(32\).
+- \(p^2q\le60\): \(4\times3,4\times5,4\times7,4\times11,4\times13\), \(9\times2,9\times5\), \(25\times2\), that is \(12,20,28,44,52,18,45,50\).
+
+**Answer: 9**
+
+@@ 9 | NUM | Binomial Theorem | Binomial Coefficients | M | no=A9
+Notice that the quadratic polynomial \(p(x)=1+x+\frac12x(x-1)\) satisfies \(p(j)=2^j\) for \(j=0,1\) and \(2\). A polynomial \(q(x)\) of degree \(7\) satisfies \(q(j)=2^j\) for \(j=0,1,2,3,4,5,6,7\). Find the value of \(q(10)\).
+==
+The given \(p\) is \(\binom x0+\binom x1+\binom x2\), where \(\binom xi=\frac{x(x-1)\cdots(x-i+1)}{i!}\). In the same way take
+\[q(x)=\sum_{i=0}^{7}\binom xi,\]
+a polynomial of degree \(7\). For an integer \(0\le j\le7\), \(\binom ji=0\) when \(i>j\), so \(q(j)=\sum_{i=0}^{j}\binom ji=2^j\). A polynomial of degree at most \(7\) is fixed by its values at \(8\) points, so this is the \(q\) of the question. Then
+\[q(10)=2^{10}-\binom{10}{8}-\binom{10}{9}-\binom{10}{10}=1024-45-10-1=968.\]
+
+**Answer: 968**
+
+@@ 10 | SUBJ | Number Theory | Chinese Remainder Theorem | M | no=A10
+Note that \(25\times16-19\times21=1\). Using this or otherwise, find positive integers \(a,b\) and \(c\), all \(\le475=25\times19\), such that
+- \(a\) is \(1\) mod \(19\) and \(0\) mod \(25\),
+- \(b\) is \(0\) mod \(19\) and \(1\) mod \(25\), and
+- \(c\) is \(4\) mod \(19\) and \(10\) mod \(25\).
+
+(Recall the mod notation: since \(13\) divided by \(5\) gives remainder \(3\), we say \(13\) is \(3\) mod \(5\).)
+==
+\(a=25\times16=400\) is \(0\) mod \(25\), and \(400=1+19\times21\) is \(1\) mod \(19\).
+
+\(-19\times21=-399=1-25\times16\) is \(0\) mod \(19\) and \(1\) mod \(25\); adding \(475\) gives \(b=76\).
+
+\(4a+10b=1600+760=2360\) is \(4\cdot1+10\cdot0=4\) mod \(19\) and \(4\cdot0+10\cdot1=10\) mod \(25\). Subtracting \(4\times475=1900\) gives \(c=460\). (Check: \(460=19\times24+4=25\times18+10\).)
+
+**Answer:** \(a=400\), \(b=76\), \(c=460\)
+
+@@ 41 | SUBJ | Plane Geometry | Cyclic Quadrilaterals | M | no=B1
+Suppose \(A,B,C,D\) are points on a circle such that \(AC\) and \(BD\) are diameters of that circle. Suppose \(AB=12\) and \(BC=5\). Let \(P\) be a point on the arc of the circle from \(A\) to \(B\) (the arc that does not contain points \(C\) and \(D\)). Let the distances of \(P\) from \(A,B,C\) and \(D\) be \(a,b,c\) and \(d\) respectively. Find the values of \(\frac{a+b}{c+d}\) and \(\frac{a-b}{d-c}\). You may assume \(d\ne c\) so the second ratio makes sense.
+==
+Each angle of \(ABCD\) stands on a diameter, so it is a right angle: \(ABCD\) is a rectangle with \(CD=12\), \(DA=5\) and diagonals \(AC=BD=13\).
+
+The points lie on the circle in the order \(A,P,B,C,D\). Ptolemy's theorem for the cyclic quadrilateral \(APBC\) gives
+\[AP\cdot BC+PB\cdot AC=AB\cdot PC:\qquad5a+13b=12c,\]
+and for \(APBD\):
+\[AP\cdot BD+PB\cdot DA=AB\cdot PD:\qquad13a+5b=12d.\]
+Adding: \(18(a+b)=12(c+d)\), so \(\frac{a+b}{c+d}=\frac23\). Subtracting the first from the second: \(8(a-b)=12(d-c)\), so \(\frac{a-b}{d-c}=\frac32\).
+
+**Answer:** \(\frac{a+b}{c+d}=\frac23\), \(\frac{a-b}{d-c}=\frac32\)
+
+@@ 42 | SUBJ | Complex Numbers | Roots of Unity | E | no=B2
+Let \(z=e^{\left(\frac{2\pi i}{n}\right)}\). Here \(n\ge2\) is a positive integer, \(i^2=-1\) and the real number \(\frac{2\pi}{n}\) can also be considered as an angle in radians.
+(i) Show that \(\sum_{k=0}^{n-1}z^k=0\).
+(ii) Show that \(\sum_{k=0}^{8}\cos(40k+1)^\circ=0\), i.e.,
+\[\cos(1^\circ)+\cos(41^\circ)+\cos(81^\circ)+\cos(121^\circ)+\cdots+\cos(241^\circ)+\cos(281^\circ)+\cos(321^\circ)=0.\]
+==
+(i) \(z\ne1\) because \(0<\frac{2\pi}{n}<2\pi\), and \(z^n=e^{2\pi i}=1\). So by the geometric series
+\[\sum_{k=0}^{n-1}z^k=\frac{1-z^n}{1-z}=0.\]
+(ii) Take \(n=9\), so \(z=e^{i\cdot40^\circ}\) and \(\sum_{k=0}^{8}z^k=0\). Multiply by \(w=e^{i\cdot1^\circ}\):
+\[0=\sum_{k=0}^{8}wz^k=\sum_{k=0}^{8}e^{i(40k+1)^\circ}.\]
+The real part of the right side is \(\sum_{k=0}^{8}\cos(40k+1)^\circ\), which is therefore \(0\).
+
+**Answer:** both parts proved
+
+@@ 43 | SUBJ | Application of Derivatives | Rate of Change | M | no=B3
+A spider starts at the origin and runs in the first quadrant along the graph of \(y=x^3\) at the constant speed of \(10\) unit/second. The speed is measured along the length of the curve \(y=x^3\). The formula for the curve length along the graph of \(y=f(x)\) from \(x=a\) to \(x=b\) is \(\ell=\int_a^b\sqrt{1+f'(x)^2}\,dx\). As the spider runs, it spins out a thread that is always maintained in a straight line connecting the spider with the origin. What is the rate in unit/second at which the thread is elongating when the spider is at \(\left(\frac12,\frac18\right)\)?
+
+You should use the following names for variables. At any given time \(t\), the spider is at the point \((u,u^3)\), the length of the thread joining it to the origin in a straight line is \(s\) and the curve length along \(y=x^3\) from the origin till \((u,u^3)\) is \(\ell\). You are asked to find \(\frac{ds}{dt}\) when \(u=\frac12\). (Do not try to evaluate the integral for \(\ell\): it is unnecessary and any attempt to do so will not get any credit because a closed formula in terms of basic functions does not exist.)
+==
+\(s^2=u^2+u^6\), so \(2s\frac{ds}{dt}=(2u+6u^5)\frac{du}{dt}\). At \(u=\frac12\): \(s=\sqrt{\frac14+\frac1{64}}=\frac{\sqrt{17}}{8}\) and \(u+3u^5=\frac12+\frac3{32}=\frac{19}{32}\), so
+\[\frac{ds}{dt}=\frac{19/32}{\sqrt{17}/8}\,\frac{du}{dt}=\frac{19}{4\sqrt{17}}\,\frac{du}{dt}.\]
+For \(\frac{du}{dt}\): \(\ell=\int_0^u\sqrt{1+9x^4}\,dx\), so by the fundamental theorem of calculus \(\frac{d\ell}{du}=\sqrt{1+9u^4}=\sqrt{1+\frac9{16}}=\frac54\). By the chain rule \(10=\frac{d\ell}{dt}=\frac54\frac{du}{dt}\), so \(\frac{du}{dt}=8\). Hence
+\[\frac{ds}{dt}=\frac{19\cdot8}{4\sqrt{17}}=\frac{38}{\sqrt{17}}\text{ unit/second}.\]
+
+**Answer:** \(\frac{38}{\sqrt{17}}\) unit/second
+
+@@ 44 | SUBJ | Relations and Functions | Functional Equations | H | no=B4
+Throughout this problem we are interested in real valued functions \(f\) satisfying two conditions: at each \(x\) in its domain, \(f\) is continuous and \(f(x^2)=f(x)^2\). Prove the following independent statements about such functions. The hints below may be useful.
+(i) There is a unique such function \(f\) with domain \([0,1]\) and \(f(0)\ne0\).
+(ii) If the domain of such \(f\) is \((0,\infty)\), then (\(f(x)=0\) for every \(x\)) OR (\(f(x)\ne0\) for every \(x\)).
+(iii) There are infinitely many such \(f\) with domain \((0,\infty)\) such that \(\int_0^\infty f(x)\,dx<1\).
+
+Hints: (1) Suppose a number \(a\) and a sequence \(x_n\) are in the domain of a continuous function \(f\) and \(x_n\) converges to \(a\). Then \(f(x_n)\) must converge to \(f(a)\). For example \(f(0.5^n)\to f(0)\) and \(f\left(2^{\frac1n}\right)\to f(1)\) if all the mentioned points are in the domain of \(f\). In parts (i) and (ii) suitable sequences may be useful. (2) Notice that \(f(x)=x^r\) satisfies \(f(x^2)=f(x)^2\).
+==
+In every part each point of the domain is a square of another point of the domain (\(x=(\sqrt x)^2\)), so \(f(x)=f(\sqrt x)^2\ge0\).
+
+(i) \(f(0)=f(0)^2\) and \(f(0)\ne0\) give \(f(0)=1\). For \(0<a<1\), \(a^{2^n}\to0\), so by continuity \(f(a)^{2^n}=f\left(a^{2^n}\right)\to1\). For \(f(a)\ge0\) this forces \(f(a)=1\) (if \(f(a)<1\) the powers tend to \(0\), if \(f(a)>1\) to \(\infty\)). Continuity at \(1\) gives \(f(1)=1\). So \(f\equiv1\), and this function does satisfy both conditions.
+
+(ii) Repeated square roots give \(f\left(x^{2^{-n}}\right)=f(x)^{2^{-n}}\). Suppose \(f(a)=0\) and \(f(b)>0\). Both \(a^{2^{-n}}\) and \(b^{2^{-n}}\) tend to \(1\), but \(f\left(a^{2^{-n}}\right)=0\) for all \(n\) while \(f\left(b^{2^{-n}}\right)=f(b)^{2^{-n}}\to1\). Continuity at \(1\) would make \(f(1)\) equal to both \(0\) and \(1\), a contradiction.
+
+(iii) For real \(r,s\) let \(f(x)=x^r\) on \((0,1]\) and \(f(x)=x^s\) on \([1,\infty)\). Both pieces satisfy \(f(x^2)=f(x)^2\) (squaring keeps \(x\) on the same side of \(1\)), and they agree at \(x=1\), so \(f\) is continuous. For \(r>-1\) and \(s<-1\),
+\[\int_0^\infty f=\frac1{r+1}-\frac1{s+1}.\]
+For example \(r\ge1\) and \(s<-3\) give at most \(\frac12+\frac12\) with the second term strictly less than \(\frac12\), so the integral is below \(1\). There are infinitely many such pairs, and different pairs give different functions.
+
+**Answer:** all three statements proved
+
+@@ 45 | SUBJ | Polynomials | Roots and Coefficients | H | no=B5
+Consider polynomials \(p(x)\) with the following property, called \((\dagger)\).
+
+\((\dagger)\) If \(r\) is a root of \(p(x)\), then \(r^2-4\) is also a root of \(p(x)\).
+
+(i) We want to find every quadratic polynomial of the form \(p(x)=x^2+bx+c\) such that \(p(x)\) has two distinct roots, has integer coefficients and has property \((\dagger)\). Prove that there are exactly two such polynomials and list them in the provided space on a later page.
+
+(ii) It is also true that there are exactly two cubic polynomials of the form \(p(x)=x^3+ax^2+bx+c\) with the property \((\dagger)\) such that \(p(x)\) shares no root with the polynomials you found in part (i). Explain fully how you will prove this along with the method to find the polynomials, but do not try to explicitly find the polynomials.
+==
+Write \(g(x)=x^2-4\). Property \((\dagger)\) says \(g\) maps the set of roots into itself.
+
+(i) Let the roots be \(r\ne s\). There are four ways \(g\) can act on \(\{r,s\}\).
+
+- \(g(r)=r\), \(g(s)=s\): both are roots of \(x^2-x-4\), which has two distinct roots, so \(p=x^2-x-4\).
+- \(g(r)=s\), \(g(s)=r\): subtracting, \(r^2-s^2=s-r\), so \(r+s=-1\). Adding, \(r^2+s^2-8=r+s=-1\), so \(r^2+s^2=7\) and \(rs=\frac{(r+s)^2-7}{2}=-3\). So \(p=x^2+x-3\), whose roots are distinct and real.
+- \(g(r)=r\), \(g(s)=r\) (or the same with \(r,s\) exchanged): \(s^2=r^2\) with \(s\ne r\), so \(s=-r\) and \(p=x^2-r^2=x^2-(r+4)\), where \(r=\frac{1\pm\sqrt{17}}{2}\). Then \(r+4\) is irrational, so the coefficients are not integers.
+
+So there are exactly two: \(x^2-x-4\) and \(x^2+x-3\).
+
+(ii) Let \(p\) be such a cubic. No root \(r\) has \(g(r)=r\), because then \(r\) would be a root of \(x^2-x-4\); no two roots are exchanged by \(g\), because then they would be roots of \(x^2+x-3\) (by the second case above). Start from a root \(r\): \(s=g(r)\ne r\), then \(t=g(s)\) differs from \(s\) (no fixed point) and from \(r\) (no exchange), and \(g(t)\) must be a root different from \(t\) and from \(s\), so \(g(t)=r\). So \(p\) has three distinct roots forming a cycle \(r\to s\to t\to r\), and each is a root of
+\[g(g(g(x)))-x=\left(\left(x^2-4\right)^2-4\right)^2-4-x,\]
+of degree \(8\). Every fixed point of \(g\) is a root of this, so \(x^2-x-4\) divides it, leaving a sextic \(S(x)\). The roots of \(S\) are not fixed points (a short check shows \(S\) shares no root with \(x^2-x-4\)), and no point has period \(2\) under \(g\) and also period dividing \(3\), so each root of \(S\) lies on a cycle of length exactly \(3\). Its six roots therefore split into two cycles, and each cycle \(\{r,s,t\}\) gives the cubic \((x-r)(x-s)(x-t)\) with property \((\dagger)\). Conversely every cubic of part (ii) is one of these, so there are exactly two. To find them, divide by \(x^2-x-4\) and factor the sextic into the two cubics.
+
+(For the record, \(\left((x^2-4)^2-4\right)^2-4-x=(x^2-x-4)(x^3-x^2-6x+7)(x^3+2x^2-3x-5)\).)
+
+**Answer:** (i) \(x^2-x-4\) and \(x^2+x-3\); (ii) the roots form a \(3\)-cycle of \(x\mapsto x^2-4\), so the cubics are the two cubic factors of \(\left((x^2-4)^2-4\right)^2-4-x\) left after removing \(x^2-x-4\)
+
+@@ 46 | SUBJ | Permutations and Combinations | Recurrence Relations | H | no=B6
+For sets \(S\) and \(T\), a relation from \(S\) to \(T\) is just a subset \(R\) of \(S\times T\). If \((x,y)\) is in \(R\), we say that \(x\) is related to \(y\). Answer the following. Part (i) is independent of (ii) and (iii).
+
+(i) A relation \(R\) from \(S\) to \(S\) is called antisymmetric if it satisfies the following condition: if \((a,b)\) is in \(R\), then \((b,a)\) must NOT be in \(R\). For \(S=\{1,2,\ldots,k\}\), how many antisymmetric relations are there from \(S\) to \(S\)?
+
+(ii) Write a recurrence equation for \(f(k,n)\) = the number of non-crossing relations from \(\{1,2,\ldots k\}\) to \(\{1,2,\ldots n\}\) that have no isolated elements in either set. (See below for the definitions of the two underlined terms and their visual meaning. Drawing pictures may be useful.) Your recurrence should have only a fixed number of terms on the RHS.
+
+(iii) Using your recurrence in (ii) or otherwise, find a formula for \(f(3,n)\).
+
+Definition 1: We say that a relation from \(S\) to \(T\) has no isolated elements if each \(s\) in \(S\) is related to some \(t\) in \(T\) and if for each \(t\) in \(T\), some \(s\) in \(S\) is related to \(t\).
+
+Definition 2: We say that a relation \(R\) from \(\{1,2,\ldots k\}\) to \(\{1,2,\ldots n\}\) is non-crossing if the following never happens: \((i,x)\) and \((j,y)\) are both in \(R\) with \(i<j\) but \(x>y\).
+
+Visual meaning: one can visualise a relation \(R\) very similarly to a function. List \(1\) to \(k\) as dots arranged vertically in increasing order on the left and similarly list \(1\) to \(n\) on the right. For each \((s,t)\) in \(R\), draw a straight line segment from \(s\) on the left to \(t\) on the right. In the situation one wants to avoid for non-crossing relations, the segments connecting \(i\) with \(x\) and \(j\) with \(y\) would cross. Having no isolated elements also has an obvious visual meaning.
+==
+(i) \((a,a)\) can never be in \(R\) (it would be its own reverse). The other \(k(k-1)\) pairs split into \(\binom k2\) couples \(\{(i,j),(j,i)\}\), and for each couple \(R\) contains \((i,j)\), or \((j,i)\), or neither. So there are \(3^{\binom k2}=3^{k(k-1)/2}\) antisymmetric relations.
+
+(ii) Look at the last elements \(k\) and \(n\). Say \(k\) is related to \(t\) and \(n\) to \(s\). If \(t<n\) and \(s<k\), the pairs \((s,n)\) and \((k,t)\) cross; so \(k\) and \(n\) are related to each other, and they cannot both have other partners. Exactly one of three things happens.
+
+- \(k\) and \(n\) are related only to each other: removing both leaves a relation counted by \(f(k-1,n-1)\).
+- \(n\) is related only to \(k\), and \(k\) also to something else: removing \(n\) leaves a relation counted by \(f(k,n-1)\).
+- \(k\) is related only to \(n\), and \(n\) also to something else: removing \(k\) leaves one counted by \(f(k-1,n)\).
+
+Each step can be reversed, so
+\[f(k,n)=f(k-1,n-1)+f(k,n-1)+f(k-1,n),\qquad f(1,n)=f(k,1)=1.\]
+(iii) \(f(2,n)=f(1,n-1)+f(2,n-1)+f(1,n)=f(2,n-1)+2\) with \(f(2,1)=1\), so \(f(2,n)=2n-1\). Then
+\[f(3,n)=f(3,n-1)+(2n-3)+(2n-1)=f(3,n-1)+4(n-1),\]
+with \(f(3,1)=1\), so \(f(3,n)=1+4\left(1+2+\cdots+(n-1)\right)=2n^2-2n+1\).
+
+**Answer:** (i) \(3^{k(k-1)/2}\); (ii) \(f(k,n)=f(k-1,n-1)+f(k,n-1)+f(k-1,n)\), \(f(1,n)=f(k,1)=1\); (iii) \(f(3,n)=2n^2-2n+1\)

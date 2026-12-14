@@ -54,8 +54,8 @@ export type PaperCfg = {
   year: number;
   /** questions.source_file: one per paper. */
   sourceFile: string;
-  /** The bracket a student sees beside the year. */
-  pyqNote: string;
+  /** The bracket a student sees beside the year; null when the year alone names the sitting. */
+  pyqNote: string | null;
   /** [subject, first, last] question-number runs; one run for a single-subject paper. */
   subjects: [string, number, number][];
   /** No key exists: every answer is our two passes, stamped derived_model. */
@@ -79,7 +79,30 @@ const isi = (year: number, kind: "UGA" | "UGB"): PaperCfg => ({
 /** 2015 and 2016 are ISI's sample questions and a model paper, 2026 a sample paper: not sittings. */
 export const ISI_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] as const;
 
-export const PAPERS: PaperCfg[] = [...ISI_YEARS.flatMap((y) => [isi(y, "UGA"), isi(y, "UGB")])];
+/**
+ * CMI BSc Mathematics entrance: Part A short answers (NUM or SUBJ), Part B proofs (SUBJ,
+ * numbered after Part A, their printed label in no=). 2022 was held twice. Papers 2012 to 2025;
+ * CMI publishes solutions for every one of them. 2010 and 2011 (no solutions) are left out.
+ */
+const cmi = (paper: string, year: number, note: string | null = null): PaperCfg => ({
+  exam: "cmi",
+  paper,
+  file: `ugmath${paper}.pdf`,
+  year,
+  sourceFile: `CMI BSc Mathematics ${paper}`,
+  pyqNote: note,
+  subjects: [["Mathematics", 1, 50]],
+  derived: false,
+});
+
+export const CMI_PAPERS: PaperCfg[] = [
+  ...[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021].map((y) => cmi(String(y), y)),
+  cmi("2022-22may", 2022, "22 May"),
+  cmi("2022-23may", 2022, "23 May"),
+  ...[2023, 2024, 2025].map((y) => cmi(String(y), y)),
+];
+
+export const PAPERS: PaperCfg[] = [...ISI_YEARS.flatMap((y) => [isi(y, "UGA"), isi(y, "UGB")]), ...CMI_PAPERS];
 
 export function paperCfg(id: string): PaperCfg {
   const p = PAPERS.find((x) => `${x.exam}/${x.paper}` === id);

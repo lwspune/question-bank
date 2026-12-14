@@ -1,0 +1,314 @@
+@@ 1 | MSQ | Relations and Functions | Monotonic Functions | M
+Consider the two equations numbered [1] and [2]:
+\[\log_{2021}a=2022-a\quad[1]\qquad\qquad2021^b=2022-b\quad[2]\]
+Select all the true statements (at least one is true).
+(A) Equation [1] has a unique solution.
+(B) Equation [2] has a unique solution.
+(C) There exists a solution \(a\) for [1] and a solution \(b\) for [2] such that \(a=b\).
+(D) There exists a solution \(a\) for [1] and a solution \(b\) for [2] such that \(a+b\) is an integer.
+==
+In each equation the left side is strictly increasing and the right side strictly decreasing, so each has at most one solution. And each has one: \(a=2021\) gives \(1=1\) in [1], and \(b=1\) gives \(2021=2021\) in [2]. So (A) and (B) are true.
+
+The solutions are \(a=2021\) and \(b=1\), so \(a\ne b\) and (C) is false, while \(a+b=2022\) is an integer, so (D) is true.
+
+**Answer: (A), (B), (D)**
+
+@@ 2 | MSQ | Number Theory | Divisibility | E
+A prime \(p\) is an integer \(\ge2\) whose only positive integer factors are \(1\) and \(p\). Select all the true statements (at least one is true).
+(A) For any prime \(p\) the number \(p^2-p\) is always divisible by \(3\).
+(B) For any prime \(p>3\) exactly one of the numbers \(p-1\) and \(p+1\) is divisible by \(6\).
+(C) For any prime \(p>3\) the number \(p^2-1\) is divisible by \(24\).
+(D) For any prime \(p>3\) one of the three numbers \(p+1\), \(p+3\) and \(p+5\) is divisible by \(8\).
+==
+(A) False: \(p=2\) gives \(2\).
+
+(B) True. A prime \(p>3\) is odd and not a multiple of \(3\), so \(p\equiv1\) or \(5\pmod6\): exactly one of \(p-1\), \(p+1\) is a multiple of \(6\) (they differ by \(2\)).
+
+(C) True. \(p-1\) and \(p+1\) are consecutive even numbers, so one is a multiple of \(4\) and their product a multiple of \(8\); one of them is a multiple of \(3\). So \(24\mid p^2-1\).
+
+(D) False. \(p=17\): \(18,20,22\) are not multiples of \(8\) (the multiple is \(p+7=24\)).
+
+**Answer: (B), (C)**
+
+@@ 3 | MSQ | Properties of Triangle | Ambiguous Case | M
+We want to construct a triangle \(ABC\) such that angle \(A\) is \(20.21^\circ\), side \(AB\) has length \(1\) and side \(BC\) has length \(x\) where \(x\) is a positive real number. Let \(N(x)\) = the number of pairwise noncongruent triangles with the required properties. Select all the true statements (at least one is true).
+(A) There exists a value of \(x\) such that \(N(x)=0\).
+(B) There exists a value of \(x\) such that \(N(x)=1\).
+(C) There exists a value of \(x\) such that \(N(x)=2\).
+(D) There exists a value of \(x\) such that \(N(x)=3\).
+==
+Draw the ray \(AC\) at \(20.21^\circ\) to \(AB\); \(C\) is where the circle of radius \(x\) about \(B\) meets that ray. The distance from \(B\) to the ray is \(h=\sin20.21^\circ\approx0.35\).
+
+- \(x<h\): the circle misses the ray, \(N=0\).
+- \(x=h\): it touches the ray once (a right angle at \(C\)), \(N=1\); also \(N=1\) for \(x\ge1\), where only one crossing lies on the ray beyond \(A\).
+- \(h<x<1\): two crossings on the ray, two noncongruent triangles, \(N=2\).
+
+A circle meets a line at most twice, so \(N=3\) is impossible.
+
+**Answer: (A), (B), (C)**
+
+@@ 4 | MSQ | Polynomials | Rational Root Theorem | M
+Consider polynomials of the form \(f(x)=x^3+ax^2+bx+c\) where \(a,b,c\) are integers. Name the three (possibly non-real) roots of \(f(x)\) to be \(p,q,r\). Select all the true statements (at least one is true).
+(A) If \(f(1)=2021\), then \(f(x)=(x-1)(x^2+sx+t)+2021\) where \(s,t\) must be integers.
+(B) There is such a polynomial \(f(x)\) with \(c=2021\) and \(p=2\).
+(C) There is such a polynomial \(f(x)\) with \(r=\frac12\).
+(D) The value of \(p^2+q^2+r^2\) does not depend on the value of \(c\).
+==
+(A) True. \(f(x)-2021\) vanishes at \(x=1\), so it is \((x-1)\) times a monic quadratic, and long division by the monic \(x-1\) keeps integer coefficients.
+
+(B) False. \(f(2)=8+4a+2b+2021\) is odd, so never \(0\).
+
+(C) False. A rational root of a monic polynomial with integer coefficients is an integer. (Directly: \(f(\frac12)=0\) gives \(1+2a+4b+8c=0\), odd \(=0\).)
+
+(D) True. \(p^2+q^2+r^2=(p+q+r)^2-2(pq+qr+rp)=a^2-2b\).
+
+**Answer: (A), (D)**
+
+@@ 5 | MSQ | Complex Numbers | Roots of Unity | M
+For any complex number \(z\) define \(P(z)\) = the cardinality of \(\{z^k\mid k\text{ is a positive integer}\}\), i.e., the number of distinct positive integer powers of \(z\). It may be useful to remember that \(\pi\) is an irrational number. Select all the true statements (at least one is true).
+(A) For each positive integer \(n\) there is a complex number \(z\) such that \(P(z)=n\).
+(B) There is a unique complex number \(z\) such that \(P(z)=3\).
+(C) If \(|z|\ne1\), then \(P(z)\) is infinite.
+(D) \(P(e^i)\) is infinite.
+==
+(A) True. \(z=e^{2\pi i/n}\) has exactly the \(n\) distinct powers \(z,z^2,\ldots,z^n=1\).
+
+(B) False. Both \(e^{2\pi i/3}\) and \(e^{-2\pi i/3}\) have \(P=3\).
+
+(C) False. \(z=0\) has \(|z|\ne1\), but all its powers are \(0\), so \(P(0)=1\). (For every other \(z\) with \(|z|\ne1\) the moduli \(|z|^k\) are all different, so \(P\) is infinite.)
+
+(D) True. \(e^{ik}=e^{im}\) with \(k\ne m\) would need \(k-m\) to be a multiple of \(2\pi\), making \(\pi\) rational. So all the powers are different.
+
+**Answer: (A), (D)**
+
+@@ 6 | MSQ | Application of Derivatives | Rolle's Theorem | M
+A stationary point of a function \(f\) is a real number \(r\) such that \(f'(r)=0\). A polynomial need not have a stationary point (e.g. \(x^3+x\) has none). Consider a polynomial \(p(x)\). Select all the true statements (at least one is true).
+(A) If \(p(x)\) is of degree \(2022\), then \(p(x)\) must have at least one stationary point.
+(B) If the number of distinct real roots of \(p(x)\) is \(2021\), then \(p(x)\) must have at least \(2020\) stationary points.
+(C) If the number of distinct real roots of \(p(x)\) is \(2021\), then \(p(x)\) can have at most \(2020\) stationary points.
+(D) If \(r\) is a stationary point of \(p(x)\) AND \(p''(r)=0\), then the point \((r,p(r))\) is neither a local maximum nor a local minimum point on the graph of \(p(x)\).
+==
+(A) True. \(p'\) has odd degree \(2021\), so it has a real root.
+
+(B) True. By Rolle's theorem there is a stationary point strictly between each pair of consecutive roots: at least \(2020\).
+
+(C) False. \(p(x)=\prod_{i=1}^{2021}(x-i)^2\) has exactly \(2021\) distinct roots, and is stationary at each root and at least once between consecutive roots: \(4041\) stationary points.
+
+(D) False. \(p(x)=x^4\) at \(r=0\): \(p'(0)=p''(0)=0\) and \(0\) is a minimum.
+
+**Answer: (A), (B)**
+
+@@ 7 | MSQ | Matrices | Systems of Linear Equations | M
+Given three distinct positive constants \(a,b,c\) we want to solve the simultaneous equations
+\[ax+by=\sqrt2,\qquad bx+cy=\sqrt3.\]
+Select all the true statements (at least one is true).
+(A) There exists a combination of values for \(a,b,c\) such that the above system has infinitely many solutions \((x,y)\).
+(B) There exists a combination of values for \(a,b,c\) such that the above system has exactly one solution \((x,y)\).
+(C) Suppose that for a combination of values for \(a,b,c\), the above system has NO solution. Then \(2b<a+c\).
+(D) Suppose \(2b<a+c\). Then the above system has NO solution.
+==
+The system has a unique solution when \(ac-b^2\ne0\). When \(ac=b^2\) the second row is \(\lambda=\frac ba\) times the first, and there are infinitely many solutions if \(\sqrt3=\lambda\sqrt2\), none otherwise.
+
+(A) True. \(a=1\), \(b=\sqrt{3/2}\), \(c=\frac32\) are distinct, \(ac=b^2\) and \(\lambda=\sqrt{3/2}\).
+
+(B) True. \(a=1,b=2,c=3\): \(ac-b^2=-1\ne0\).
+
+(C) True. No solution forces \(b^2=ac\), i.e. \(b=\sqrt{ac}\), and for distinct \(a,c\) the AM-GM inequality is strict: \(2b=2\sqrt{ac}<a+c\).
+
+(D) False. \(a=1\), \(b=\frac32\), \(c=3\): \(2b=3<4\), but \(ac-b^2=\frac34\ne0\), so there is exactly one solution.
+
+**Answer: (A), (B), (C)**
+
+@@ 8 | MSQ | Vector Algebra | Cross Product | H
+Given two *distinct nonzero* vectors \(\mathbf v_1\) and \(\mathbf v_2\) in 3 dimensions, define a sequence of vectors by
+\[\mathbf v_{n+2}=\mathbf v_n\times\mathbf v_{n+1}\quad(\text{so }\mathbf v_3=\mathbf v_1\times\mathbf v_2,\ \mathbf v_4=\mathbf v_2\times\mathbf v_3\text{ and so on}).\]
+Let \(S=\{\mathbf v_n\mid n=1,2,\ldots\}\) and \(U=\left\{\frac{\mathbf v_n}{|\mathbf v_n|}\,\middle|\,n=1,2,\ldots\right\}\). (Note: Here \(\times\) denotes the cross product of vectors and \(|\mathbf v|\) denotes the magnitude of the vector \(\mathbf v\). The vector \(\mathbf 0\) with \(0\) magnitude, if it occurs in \(S\), is counted. But in that case of course the \(\mathbf 0\) vector is not considered while listing elements of \(U\).) Select all the true statements (at least one is true).
+(A) There exist vectors \(\mathbf v_1\) and \(\mathbf v_2\) for which the cardinality of \(S\) is \(2\).
+(B) There exist vectors \(\mathbf v_1\) and \(\mathbf v_2\) for which the cardinality of \(S\) is \(3\).
+(C) There exist vectors \(\mathbf v_1\) and \(\mathbf v_2\) for which the cardinality of \(S\) is \(4\).
+(D) Suppose that for some \(\mathbf v_1\) and \(\mathbf v_2\), the set \(S\) is infinite. Then the set \(U\) is also infinite.
+==
+(A) False. \(\mathbf v_3\) is perpendicular to both \(\mathbf v_1\) and \(\mathbf v_2\), so it equals neither (a nonzero vector is not perpendicular to itself, and \(\mathbf v_3=\mathbf0\) is a new element). So \(|S|\ge3\).
+
+(B) True. If \(\mathbf v_2=2\mathbf v_1\), then \(\mathbf v_3=\mathbf0\) and every later vector is \(\mathbf0\): \(S=\{\mathbf v_1,\mathbf v_2,\mathbf0\}\).
+
+(C) True. \(\mathbf v_1=\mathbf i+\mathbf j\), \(\mathbf v_2=\mathbf j\): \(\mathbf v_3=\mathbf k\), \(\mathbf v_4=\mathbf j\times\mathbf k=\mathbf i\), \(\mathbf v_5=\mathbf k\times\mathbf i=\mathbf j\), \(\mathbf v_6=\mathbf i\times\mathbf j=\mathbf k\), and it repeats: \(S=\{\mathbf i+\mathbf j,\mathbf j,\mathbf k,\mathbf i\}\).
+
+(D) False. \(\mathbf v_1=\mathbf i\), \(\mathbf v_2=2\mathbf j\): the vectors cycle through the directions \(\mathbf i,\mathbf j,\mathbf k\) with magnitudes \(1,2,2,4,8,32,\ldots\) growing without bound, so \(S\) is infinite while \(U=\{\mathbf i,\mathbf j,\mathbf k\}\).
+
+**Answer: (B), (C)**
+
+@@ 9 | MSQ | Limits and Continuity | Evaluation of Limits | E
+\[f(x)=\frac{x}{x+\sin x}\qquad\text{and}\qquad g(x)=\frac{x^4+x^6}{e^x-1-x^2}.\]
+Select all the true statements (at least one is true).
+(A) Limit as \(x\to0\) of \(f(x)\) is \(\frac12\).
+(B) Limit as \(x\to\infty\) of \(f(x)\) does not exist.
+(C) Limit as \(x\to\infty\) of \(g(x)\) is finite.
+(D) Limit as \(x\to0\) of \(g(x)\) is \(720\).
+==
+(A) True. \(f(x)=\frac{1}{1+\frac{\sin x}{x}}\to\frac{1}{1+1}\).
+
+(B) False. \(\frac{\sin x}{x}\to0\), so \(f(x)\to1\).
+
+(C) True. \(e^x\) outgrows every power, so \(g(x)\to0\).
+
+(D) False. Near \(0\), \(e^x-1-x^2=x-\frac{x^2}{2}+\cdots\) is of order \(x\) while the numerator is of order \(x^4\), so \(g(x)\to0\).
+
+**Answer: (A), (C)**
+
+@@ 10 | MSQ | Inverse Trigonometric Functions | Sum of Inverse Tangents | E
+Let \(f(u)=\tan^{-1}(u)\), a function whose domain in the set of all real numbers and whose range is \(\left(-\frac\pi2,\frac\pi2\right)\). Let \(g(v)=\int_0^vf(t)\,dt\). Select all the true statements (at least one is true).
+(A) \(f(1)=\frac\pi4\).
+(B) \(f(1)+f(2)+f(3)=\pi\).
+(C) \(g\) is an increasing function on the entire real line.
+(D) \(g\) is an odd function, i.e., \(g(-x)=-g(x)\) for all real \(x\).
+==
+(A) True. \(\tan\frac\pi4=1\).
+
+(B) True. \(\tan(\tan^{-1}2+\tan^{-1}3)=\frac{2+3}{1-6}=-1\), and the sum lies in \(\left(\frac\pi2,\pi\right)\), so it is \(\frac{3\pi}{4}\); adding \(\frac\pi4\) gives \(\pi\).
+
+(C) False. \(g'(v)=\tan^{-1}v<0\) for \(v<0\), so \(g\) decreases on \((-\infty,0)\).
+
+(D) False. \(\tan^{-1}\) is odd, so \(g\) is even: \(g(-x)=\int_0^{-x}\tan^{-1}t\,dt=\int_0^x\tan^{-1}s\,ds=g(x)\), and \(g(x)>0\) for \(x\ne0\).
+
+**Answer: (A), (B)**
+
+@@ 41 | SUBJ | Plane Geometry | Similar Triangles | M | fig | no=B1
+Solve the following two independent problems.
+
+(i) Let \(f\) be a function from domain \(S\) to codomain \(T\). Let \(g\) be another function from domain \(T\) to codomain \(U\). For each of the blanks below choose a single letter corresponding to one of the four options listed underneath. (*It is not necessary that each choice is used exactly once.*) Write your answers as a sequence of four letters in correct order. **Do NOT explain your answers.**
+
+If \(g\circ f\) is one-to-one then \(f\) ___ and \(g\) ___.
+If \(g\circ f\) is onto then \(f\) ___ and \(g\) ___.
+
+Option A: must be one-to-one and must be onto.
+Option B: must be one-to-one but need not be onto.
+Option C: need not be one-to-one but must be onto.
+Option D: need not be one-to-one and need not be onto.
+
+Recall: \(g\circ f\) is the function defined by \(g\circ f(a)=g(f(a))\). The function \(f\) is said to be one-to-one if, for any \(a_1\) and any \(a_2\) in \(S\), \(f(a_1)=f(a_2)\) implies \(a_1=a_2\). The function \(f\) is said to be onto if, for any \(b\) in \(T\), there is an \(a\) in \(S\) such that \(f(a)=b\).
+
+(ii) In the given figure \(ABCD\) is a square. Points \(X\) and \(Y\), respectively on sides \(BC\) and \(CD\), are such that \(X\) lies on the circle with diameter \(AY\). What is the area of the square \(ABCD\) if \(AX=4\) and \(AY=5\)? (Figure is schematic and not to scale.)
+==
+(i) If \(g\circ f\) is one-to-one: \(f(a_1)=f(a_2)\) gives \(g(f(a_1))=g(f(a_2))\), so \(a_1=a_2\): \(f\) must be one-to-one. Nothing more is forced: with \(S=\{1\}\), \(T=\{1,2\}\), \(U=\{1\}\), \(f(1)=1\) and \(g\) constant, \(g\circ f\) is one-to-one, \(f\) is not onto and \(g\) is not one-to-one; adding an unused element to \(U\) makes \(g\) not onto. So \(f\): B, \(g\): D.
+
+If \(g\circ f\) is onto: every \(u\in U\) is \(g(f(a))\), so \(g\) must be onto. With \(S=\{1,2\}\), \(T=\{1,2,3\}\), \(U=\{1\}\), \(f(1)=f(2)=1\), \(g\equiv1\): \(g\circ f\) is onto, \(f\) is neither one-to-one nor onto, \(g\) is not one-to-one. So \(f\): D, \(g\): C.
+
+(ii) \(\angle AXY=90^\circ\) (angle in a semicircle), so \(XY=\sqrt{5^2-4^2}=3\). The angles at \(X\) along \(BC\) give \(\angle BAX=\angle CXY\), so the right triangles \(ABX\) and \(XCY\) are similar with ratio \(\frac{AX}{XY}=\frac43\). With side \(s\): \(\frac{AB}{XC}=\frac43\), so \(XC=\frac34s\) and \(BX=\frac14s\). Then
+\[AX^2=AB^2+BX^2=s^2+\frac{s^2}{16}=\frac{17}{16}s^2=16,\qquad s^2=\frac{256}{17}.\]
+(Check: \(CY=\frac34BX=\frac{3s}{16}\), \(DY=\frac{13s}{16}\), and \(AD^2+DY^2=\frac{425}{256}s^2=25=AY^2\).)
+
+**Answer:** (i) BDDC; (ii) area \(=\frac{256}{17}\)
+
+@@ 42 | SUBJ | Probability | Conditional Probability | M | no=B2
+Solve the following two independent problems.
+
+(i) A mother and her two daughters participate in a game show. At first, the mother tosses a fair coin.
+
+Case 1: If the result is heads, then all three win individual prizes and the game ends.
+Case 2: If the result is tails, then each daughter separately throws a fair die and wins a prize if the result of her die is \(5\) or \(6\). (Note that in case 2 there are two independent throws involved and whether each daughter gets a prize or not is unaffected by the other daughter's throw.)
+
+(a) Suppose the first daughter did not win a prize. What is the probability that the second daughter also did not win a prize?
+(b) Suppose the first daughter won a prize. What is the probability that the second daughter also won a prize?
+
+(ii) Prove or disprove each of the following statements.
+(a) \(2^{40}>20!\)
+(b) \(1-\frac1x\le\ln x\le x-1\) for all \(x>0\).
+==
+(i) Let \(F\), \(S\) be "first / second daughter wins".
+
+(a) \(F\) fails only after tails: \(P(\overline F)=\frac12\cdot\frac23=\frac13\) and \(P(\overline F\cap\overline S)=\frac12\cdot\left(\frac23\right)^2=\frac29\). So \(P(\overline S\mid\overline F)=\frac{2/9}{1/3}=\frac23\).
+
+(b) \(P(F)=\frac12+\frac12\cdot\frac13=\frac23\) and \(P(F\cap S)=\frac12+\frac12\cdot\frac19=\frac59\). So \(P(S\mid F)=\frac{5/9}{2/3}=\frac56\).
+
+(ii)(a) False. \(10!=3628800>2^{21}\), and each of \(11,\ldots,20\) exceeds \(2^3\), so \(20!>2^{21}\cdot2^{30}=2^{51}>2^{40}\).
+
+(b) True. \(h(x)=x-1-\ln x\) has \(h'(x)=1-\frac1x\), negative on \((0,1)\) and positive after, so its minimum is \(h(1)=0\): \(\ln x\le x-1\). Applying this to \(\frac1x\): \(-\ln x\le\frac1x-1\), i.e. \(\ln x\ge1-\frac1x\).
+
+**Answer:** (i)(a) \(\frac23\); (b) \(\frac56\); (ii)(a) false; (b) true
+
+@@ 43 | SUBJ | Permutations and Combinations | Inclusion-Exclusion | M | no=B3
+You are supposed to create a \(7\)-character long password for your mobile device.
+
+(i) How many \(7\)-character passwords can be formed from the \(10\) digits and \(26\) letters? (Only lowercase letters are taken throughout the problem.) Repeats are allowed, e.g., 0001a1a is a valid password.
+
+(ii) How many of the passwords contain at least one of the \(26\) letters and at least one of the \(10\) digits? Write your answer in the form: (Answer to part i) \(-\) (something).
+
+(iii) How many of the passwords contain at least one of the \(5\) vowels, at least one of the \(21\) consonants and at least one of the \(10\) digits? Extend your method for part ii to write a formula and explain your reasoning.
+
+(iv) Now suppose that in addition to the lowercase letters and digits, you can also use \(12\) special characters. How many \(7\)-character passwords are there that contain at least one of the \(5\) vowels, at least one of the \(21\) consonants, at least one of the \(10\) digits and at least one of the \(12\) special characters? Write only the final formula analogous to your answer to part iii. Do NOT explain.
+==
+(i) \(36\) choices for each of \(7\) places: \(36^7\).
+
+(ii) Remove the all-letter passwords (\(26^7\)) and the all-digit ones (\(10^7\)): \(36^7-(26^7+10^7)\).
+
+(iii) Inclusion and exclusion over the three kinds V (\(5\)), C (\(21\)), D (\(10\)). Passwords with no V use \(31\) characters, with no C \(15\), with no D \(26\). Subtracting these removes a password missing two kinds twice, so add back those missing V and C (\(10^7\)), V and D (\(21^7\)), C and D (\(5^7\)). Nothing can miss all three. So
+\[36^7-\left(31^7+15^7+26^7\right)+\left(10^7+21^7+5^7\right).\]
+
+(iv) With \(12\) special characters (\(48\) in all):
+\[48^7-\left(43^7+27^7+38^7+36^7\right)+\left(22^7+33^7+31^7+17^7+15^7+26^7\right)-\left(12^7+10^7+21^7+5^7\right).\]
+
+**Answer:** (i) \(36^7\); (ii) \(36^7-(26^7+10^7)\); (iii) \(36^7-(31^7+15^7+26^7)+(10^7+21^7+5^7)\); (iv) as above
+
+@@ 44 | SUBJ | Polynomials | Polynomial Identities | M | no=B4
+Show that there is no polynomial \(p(x)\) for which \(\cos(\theta)=p(\sin\theta)\) for all angles \(\theta\) *in some nonempty interval*.
+
+Hint: Note that \(x\) and \(|x|\) are different functions but their values are equal on an interval (as \(x=|x|\) for all \(x\ge0\)). You may want to show as a first step that this cannot happen for two polynomials, i.e., if polynomials \(f\) and \(g\) satisfy \(f(x)=g(x)\) for all \(x\) in some interval, then \(f\) and \(g\) must be equal as polynomials, i.e., in each degree they must have the same coefficient.
+==
+First, if polynomials \(f\) and \(g\) agree on an interval, then \(f-g\) has infinitely many roots, so it is the zero polynomial: \(f\) and \(g\) have the same coefficients.
+
+Suppose \(\cos\theta=p(\sin\theta)\) for \(\theta\) in an interval \(J\). Squaring, \(p(\sin\theta)^2=\cos^2\theta=1-\sin^2\theta\). As \(\theta\) runs over \(J\), \(t=\sin\theta\) runs over an interval (\(\sin\) is continuous and not constant on \(J\)), and on it \(p(t)^2=1-t^2\). So \(p(x)^2=1-x^2\) as polynomials. Comparing degrees, \(p\) is linear, \(p(x)=mx+c\), and the \(x^2\) coefficients give \(m^2=-1\), impossible for a real \(m\). So no such polynomial exists.
+
+**Answer:** no such polynomial exists (proved)
+
+@@ 45 | SUBJ | Definite Integration | Improper Integrals | H | no=B5
+Define a function \(f\) as follows: \(f(0)=0\) and, for any \(x>0\),
+\[f(x)=\lim_{L\to\infty}\int_{\frac1x}^{L}\frac{1}{t^2}\cos(t)\,dt\quad\left(\text{or, in simpler notation, the improper integral }\int_{\frac1x}^{\infty}\frac{1}{t^2}\cos(t)\,dt\right).\]
+(i) Show that the definition makes sense for any \(x>0\) by justifying why the limit in the definition exists, i.e., why the improper integral converges.
+
+(ii) Find \(f'\left(\frac1\pi\right)\) if it exists. Clearly indicate the basic result(s) you are using.
+
+(iii) Using the hint or otherwise, find \(\lim_{h\to0^+}\frac{f(h)-f(0)}{h}\), i.e., the right hand derivative of \(f\) at \(x=0\). We can take the limit only from the right hand side because \(f(x)\) is undefined for negative values of \(x\).
+
+Hint: Break \(f(h)\) into two terms by using a standard technique with an appropriate choice. Then separately analyze the resulting two terms in the derivative.
+==
+(i) \(\left|\frac{\cos t}{t^2}\right|\le\frac1{t^2}\) and \(\int_{1/x}^\infty\frac{dt}{t^2}=x\) is finite, so the integral converges absolutely.
+
+(ii) Let \(u=\frac1x\). By the fundamental theorem of calculus, \(\frac{d}{du}\int_u^\infty\frac{\cos t}{t^2}dt=-\frac{\cos u}{u^2}\), and by the chain rule with \(\frac{du}{dx}=-\frac1{x^2}\),
+\[f'(x)=\frac{\cos(1/x)}{u^2x^2}=\cos\frac1x.\]
+So \(f'\left(\frac1\pi\right)=\cos\pi=-1\).
+
+(iii) Integrate by parts with \(\frac1{t^2}\) and \(\cos t\,dt\), and \(A=\frac1h\):
+\[f(h)=\Big[\frac{\sin t}{t^2}\Big]_A^\infty+2\int_A^\infty\frac{\sin t}{t^3}dt=-h^2\sin\frac1h+2\int_{1/h}^\infty\frac{\sin t}{t^3}dt.\]
+The first term is at most \(h^2\) in size, and the second at most \(2\int_{1/h}^\infty\frac{dt}{t^3}=h^2\). So \(|f(h)|\le2h^2\) and \(\left|\frac{f(h)-f(0)}{h}\right|\le2h\to0\). The right hand derivative at \(0\) is \(0\).
+
+**Answer:** (i) absolutely convergent; (ii) \(f'\left(\frac1\pi\right)=-1\); (iii) \(0\)
+
+@@ 46 | SUBJ | Number Theory | Pigeonhole Principle | H | no=B6
+\(n\) and \(k\) are positive integers, not necessarily distinct. You are given two stacks of cards with a number written on each card, as follows.
+
+Stack A has \(n\) cards. On each card a number in the set \(\{1,\ldots,k\}\) is written.
+Stack B has \(k\) cards. On each card a number in the set \(\{1,\ldots,n\}\) is written.
+
+Numbers may repeat in either stack. From this, you play a game by constructing a sequence \(t_0,t_1,t_2,\ldots\) of integers as follows. Set \(t_0=0\). For \(j\ge0\), there are two cases:
+
+If \(t_j\le0\), draw the top card of stack A. Set \(t_{j+1}=t_j+\) the number written on this card.
+If \(t_j>0\), draw the top card of stack B. Set \(t_{j+1}=t_j-\) the number written on this card.
+
+In either case discard the taken card and continue. The game ends when you try to draw from an empty stack. Example: Let \(n=5\), \(k=3\), stack A \(=1,3,2,3,2\) and stack B \(=2,5,1\). You can check that the game ends with the sequence \(0,1,-1,2,-3,-1,2,1\) (and with one card from stack A left unused).
+
+(i) Prove that for every \(j\) we have \(-n+1\le t_j\le k\).
+
+(ii) Prove that there are at least two distinct indices \(i\) and \(j\) such that \(t_i=t_j\).
+
+(iii) Using the previous parts or otherwise, prove that there is a nonempty subset of cards in stack A and another subset of cards in stack B such that the sum of numbers in both the subsets is same.
+==
+(i) Induction on \(j\); \(t_0=0\) is in range. If \(-n+1\le t_j\le0\), we add a number from \(1\) to \(k\): \(t_{j+1}\in[-n+2,k]\). If \(1\le t_j\le k\), we subtract a number from \(1\) to \(n\): \(t_{j+1}\in[1-n,k-1]\). Both lie in \([-n+1,k]\).
+
+(ii) Suppose the game ends on an attempt to draw from B. All \(k\) cards of B were drawn and then one more draw was attempted, so there were \(k+1\) indices \(j\) with \(t_j>0\), all with values in \([1,k]\) by (i). By the pigeonhole principle two of these values are equal. If instead the game ends at A, there are \(n+1\) indices with \(t_j\le0\), all in \([-n+1,0]\), a set of \(n\) values, and again two are equal.
+
+(iii) Take \(i<j\) with \(t_i=t_j\). Between steps \(i\) and \(j\) some cards were drawn, and
+\[0=t_j-t_i=(\text{sum of the A cards drawn})-(\text{sum of the B cards drawn}).\]
+If only A cards were drawn the difference would be positive, if only B cards negative. So both sets of cards are nonempty and have the same sum.
+
+**Answer:** proved; the cards drawn between two equal values \(t_i=t_j\) give the two subsets

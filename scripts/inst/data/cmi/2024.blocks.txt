@@ -1,0 +1,389 @@
+@@context C2
+A test developed to detect Covid gives the correct diagnosis for \(99\%\) of people with Covid. It also gives the correct diagnosis for \(99\%\) of people without Covid. In a city \(\frac{1}{1000}\) of the population has Covid.
+
+If the probability is \(x\%\), then your answer should be the integer closest to \(x\). E.g., for probability \(\frac13=33.33\ldots\%\), you should type \(33\) as your answer. For probability \(\frac23\) you should type \(67\) as your answer.
+
+@@context C4
+Consider the polynomial
+\[p(x)=x^6+10x^5+11x^4+12x^3+13x^2-12x-11.\]
+
+@@context C7
+Two mighty frogs jump once per unit time on the number line as described in the question.
+
+@@context C9
+Let \(O=(0,0,0)\), \(P=(19,5,2024)\) and \(Q=(x,y,z)\) be points in 3-dimensional space where \(Q\) is an unknown point. Consider the vector \(\vec u=\overrightarrow{OP}=19\hat i+5\hat j+2024\hat k\) and the unknown vector \(\vec v=\overrightarrow{OQ}=x\hat i+y\hat j+z\hat k\).
+
+For the specified set choose the correct option describing it and type in the number of that option. E.g., if you think the given set is a line, enter 3 as your answer.
+
+Options: 1. The empty set · 2. A singleton set · 3. A line · 4. A pair of lines · 5. A circle · 6. A plane perpendicular to \(\vec u\) · 7. A plane parallel to \(\vec u\) · 8. An infinite cone · 9. A finite cone · 10. A sphere · 11. None of the above
+
+@@context C12
+An integer \(d\) is called a factor of an integer \(n\) if there is an integer \(q\) such that \(n=qd\). In particular the set of factors of \(n\) contains \(n\) and contains \(1\). You are given that \(2024=8\times11\times23\).
+
+@@context C14
+A good path is a sequence of points in the XY plane such that in each step exactly one of the coordinates increases by \(1\) and the other stays the same. E.g., \((0,0),(1,0),(2,0),(2,1),(3,1),(3,2),(3,3)\) is a good path from the origin to \((3,3)\). It is a fact that there are exactly \(924\) good paths from the origin to \((6,6)\).
+
+@@context C17
+Suppose \(f\) is a function whose domain is \(X\) and codomain is \(Y\). It is given that \(|X|>1\) and \(|Y|>1\). No other information is known about \(X\), \(Y\) and \(f\). Write the number of a single correct option for the given statement \(S\).
+
+Options:
+1. \(S\) is always true.
+2. \(S\) is always false.
+3. \(S\) is true if and only if \(f\) is one-to-one.
+4. If \(S\) is true then \(f\) is one-to-one but the converse is false.
+5. If \(f\) is one-to-one then \(S\) is true but the converse is false.
+6. \(S\) is true if and only if \(f\) is onto.
+7. If \(S\) is true then \(f\) is onto but the converse is false.
+8. If \(f\) is onto then \(S\) is true but the converse is false.
+9. \(S\) is true if and only if \(f\) is a constant function.
+10. If \(S\) is true then \(f\) is a constant function but the converse is false.
+11. If \(f\) is a constant function then \(S\) is true but the converse is false.
+12. None of the above.
+
+@@context C21
+Suppose a differentiable function \(f\) from \(\mathbb R\) to \(\mathbb R\) has a local maximum at \((a,f(a))\). (This means there are numbers \(m\) and \(M\) such that (i) \(m<a<M\) and (ii) \(f(a)\ge f(x)\) for any \(x\in[m,M]\).) The proof of a standard result is sketched below.
+
+*Proof*: For sufficiently ___(1)___ \(h>0\), it is given that \(f(a+h)\) ___(2)___ ___(3)___. Therefore for such \(h\) the quantity ___(4)___ must be ___(5)___ ___(6)___. By taking the limit of this quantity as \(h\to0\) from the right, we get that ___(7)___ must be ___(8)___ ___(9)___. A parallel argument for suitable negative values of \(h\) gives that ___(10)___ must be ___(11)___ ___(12)___. Combining both conclusions gives the desired result: ___(13)___ ___(14)___ ___(15)___. Note that the mentioned limits exist because ___(16)___.
+
+Options for the blanks:
+A. small · B. large · C. \(\ge\) · D. \(>\) · E. \(\le\) · F. \(<\) · G. \(=\) · H. \(\ne\) · I. \(0\) · J. \(f(a)\) · K. \(\frac{f(a+h)-f(a)}{h}\) · L. \(f'(a)\) · M. \(f\) is differentiable · N. \(f\) is continuous
+
+@@ 2 | NUM | Probability | Bayes' Theorem | E | ctx=C2
+What is the probability that a randomly selected person tests positive? (We assume that in our random selection every person is equally likely to be chosen.)
+==
+A person tests positive either by having Covid and being diagnosed correctly, or by not having it and being diagnosed wrongly:
+\[P(+)=\frac{1}{1000}\cdot0.99+\frac{999}{1000}\cdot0.01=\frac{0.99+9.99}{1000}=\frac{10.98}{1000}=1.098\%.\]
+The closest integer is \(1\).
+
+**Answer: 1**
+
+@@ 3 | NUM | Probability | Bayes' Theorem | M | ctx=C2
+Suppose that a randomly selected person tested positive. What is the probability that this person has Covid?
+==
+By Bayes' theorem,
+\[P(\text{Covid}\mid+)=\frac{\frac{1}{1000}\cdot0.99}{\frac{10.98}{1000}}=\frac{0.99}{10.98}=\frac{11}{122}\approx9.02\%.\]
+Most positive results come from the much larger healthy group, which is why the figure is so small. The closest integer is \(9\).
+
+**Answer: 9**
+
+@@ 4 | NUM | Polynomials | Remainder Theorem | E | ctx=C4
+Find the remainder when \(p(x)\) is divided by \(x+1\).
+==
+By the remainder theorem the remainder is \(p(-1)\):
+\[p(-1)=1-10+11-12+13+12-11=4.\]
+
+**Answer: 4**
+
+@@ 5 | NUM | Polynomials | Symmetric Polynomials | E | ctx=C4
+Let \(z_1,z_2,z_3,z_4,z_5,z_6\) be the six complex roots of \(p(x)\). Evaluate \(\sum_{i=1}^{6}z_i^2\).
+==
+By Vieta's formulas, \(\sum z_i=-10\) and \(\sum_{i<j}z_iz_j=11\). So
+\[\sum z_i^2=\Big(\sum z_i\Big)^2-2\sum_{i<j}z_iz_j=100-22=78.\]
+
+**Answer: 78**
+
+@@ 6 | SUBJ | Limits and Continuity | Intermediate Value Theorem | E | ctx=C4
+Find an integer \(n\) with the least possible absolute value such that \(p(x)\) has a real root between \(n\) and \(n+1\). Write two numbers separated by a comma: the value of \(n\), and the number of the theorem below that justifies this answer. E.g., if you think that \(n=5\) because of the factor theorem, then type 5,1 as your answer with no space, full stop or any other punctuation.
+
+1. Factor theorem · 2. Mean value theorem · 3. Intermediate value theorem · 4. Fundamental theorem of algebra · 5. Fundamental theorem of calculus
+==
+\(p(0)=-11<0\) and \(p(1)=1+10+11+12+13-12-11=24>0\). A polynomial is continuous, so by the intermediate value theorem \(p\) has a root between \(0\) and \(1\). No integer has smaller absolute value than \(0\), so \(n=0\), justified by theorem 3.
+
+**Answer:** 0,3
+
+@@ 7 | NUM | Number Theory | Modular Arithmetic | M | ctx=C7
+The first frog is at \(x=2^i\) at time \(t=i\). How many numbers of the form \(7n+1\) (with \(n\) an integer) does the frog visit from \(t=0\) to \(t=99\) (both endpoints included)?
+==
+Modulo \(7\) the powers of \(2\) cycle: \(2^0,2^1,2^2,2^3,\ldots\equiv1,2,4,1,\ldots\), because \(2^3=8\equiv1\). So \(2^i\equiv1\pmod7\) exactly when \(3\mid i\). The frog's positions are all different, and the multiples of \(3\) from \(0\) to \(99\) are \(0,3,\ldots,99\): there are \(34\) of them.
+
+**Answer: 34**
+
+@@ 8 | NUM | Number Theory | Modular Arithmetic | M | ctx=C7
+The second frog starts at \(x=0\) and jumps \(i+1\) steps to the right just after \(t=i\), so that at times \(t=0,1,2,3,\ldots\) this frog is at positions \(x=0,1,3,6,\ldots\) respectively. How many numbers of the form \(7n+1\) (with \(n\) an integer) does the frog visit from \(t=0\) to \(t=99\) (both endpoints included)?
+==
+At time \(i\) the frog is at \(T_i=\frac{i(i+1)}{2}\), and these positions are all different. Since \(2\) is invertible modulo \(7\),
+\[\frac{i(i+1)}{2}\equiv1\pmod7\iff i^2+i-2\equiv0\iff(i+2)(i-1)\equiv0\pmod7,\]
+so \(i\equiv1\) or \(i\equiv5\pmod7\). From \(0\) to \(99\): \(i=1,8,\ldots,99\) gives \(15\) values and \(i=5,12,\ldots,96\) gives \(14\). In all \(29\).
+
+**Answer: 29**
+
+@@ 9 | NUM | Three Dimensional Geometry | Equation of a Plane | E | ctx=C9
+\(\{Q\mid\vec u\cdot\vec v=2024\}\)
+==
+The condition is \(19x+5y+2024z=2024\), a linear equation in \(x,y,z\): a plane whose normal is \(\vec u\), that is, a plane perpendicular to \(\vec u\). Option 6.
+
+**Answer: 6**
+
+@@ 10 | NUM | Vector Algebra | Angle Between Vectors | M | ctx=C9
+\(\{Q\mid\vec u\cdot\vec v=-2024\sqrt{\vec v\cdot\vec v}\}\)
+==
+\(\vec v=\vec 0\) satisfies it. For \(\vec v\ne\vec0\), write \(\vec u\cdot\vec v=|\vec u||\vec v|\cos\theta\); the condition becomes
+\[\cos\theta=-\frac{2024}{|\vec u|}.\]
+Since \(|\vec u|=\sqrt{19^2+5^2+2024^2}>2024\), this is a fixed number strictly between \(-1\) and \(0\). So the set is every point whose position vector makes one fixed obtuse angle with \(\vec u\), together with the origin: an infinite cone. Option 8.
+
+**Answer: 8**
+
+@@ 11 | NUM | Three Dimensional Geometry | Sphere | M | ctx=C9
+\(\{Q\mid\vec u\cdot\vec v=2024\,(\vec v\cdot\vec v)\}\)
+==
+The condition is \(2024(x^2+y^2+z^2)=19x+5y+2024z\). Dividing by \(2024\) and completing the square in each variable gives \((x-\alpha)^2+(y-\beta)^2+(z-\gamma)^2=\alpha^2+\beta^2+\gamma^2\) with \(\alpha,\beta,\gamma\) not all zero: a sphere (through the origin). Option 10.
+
+**Answer: 10**
+
+@@ 12 | NUM | Number Theory | Number of Divisors | E | ctx=C12
+Write the number of even positive integers that are factors of \(2024^2\).
+==
+\(2024^2=2^6\cdot11^2\cdot23^2\). A factor is \(2^a11^b23^c\) with \(0\le a\le6\), \(0\le b,c\le2\), and it is even when \(a\ge1\). That gives \(6\cdot3\cdot3=54\).
+
+**Answer: 54**
+
+@@ 13 | NUM | Number Theory | Number of Divisors | M | ctx=C12
+Write the number of ordered pairs \((a,b)\) of positive integers such that \(a^2-b^2=2024^2\). If there are infinitely many such pairs, write the word infinite as your answer.
+==
+\((a-b)(a+b)=2024^2\), and \(a-b\), \(a+b\) have the same parity. Their product is even, so both are even: \(a-b=2d\), \(a+b=2e\) with
+\[de=\frac{2024^2}{4}=2^4\cdot11^2\cdot23^2,\qquad d<e\ (\text{as }b>0).\]
+Each such factorisation gives exactly one pair \((a,b)=(d+e,\,e-d)\). The number \(2^4\cdot11^2\cdot23^2\) has \(5\cdot3\cdot3=45\) divisors and is a perfect square; leaving out \(d=e\), the other \(44\) divisors pair up into \(22\) factorisations with \(d<e\).
+
+**Answer: 22**
+
+@@ 14 | NUM | Permutations and Combinations | Lattice Paths | E | ctx=C14
+Find the number of good paths from \((0,0)\) to \((6,6)\) that pass through both the points \((1,4)\) and \((2,3)\).
+==
+Along a good path neither coordinate ever decreases. Going from \((1,4)\) to \((2,3)\) would lower \(y\), and going from \((2,3)\) to \((1,4)\) would lower \(x\). So no good path visits both.
+
+**Answer: 0**
+
+@@ 15 | NUM | Permutations and Combinations | Lattice Paths | E | ctx=C14
+Find the number of good paths from \((0,0)\) to \((6,6)\) that pass through both the points \((1,2)\) and \((3,4)\).
+==
+A good path with \(p\) right steps and \(q\) up steps can be ordered in \(\binom{p+q}{p}\) ways. Splitting at the two points:
+\[\binom{3}{1}\cdot\binom{4}{2}\cdot\binom{5}{3}=3\cdot6\cdot10=180.\]
+
+**Answer: 180**
+
+@@ 16 | NUM | Permutations and Combinations | Lattice Paths | M | ctx=C14
+Find the number of good paths from \((0,0)\) to \((6,6)\) such that neither of the two points \((1,2)\) and \((3,4)\) occurs on the path, i.e., the path must miss both of the points \((1,2)\) and \((3,4)\).
+==
+Paths through \((1,2)\): \(\binom31\binom94=3\cdot126=378\). Paths through \((3,4)\): \(\binom73\binom52=35\cdot10=350\). Paths through both: \(180\). By inclusion and exclusion, paths through at least one point number \(378+350-180=548\), so
+\[924-548=376\]
+paths miss both.
+
+**Answer: 376**
+
+@@ 17 | NUM | Relations and Functions | Types of Functions | E | ctx=C17
+\(S\) = "For each \(x\) in \(X\), there exists \(y\) in \(Y\) such that \(f(x)=y\)."
+==
+This is part of what it means for \(f\) to be a function from \(X\) to \(Y\): every \(x\) has an image \(f(x)\in Y\). So \(S\) is always true. Option 1.
+
+**Answer: 1**
+
+@@ 18 | NUM | Relations and Functions | Types of Functions | E | ctx=C17
+\(S\) = "For each \(y\) in \(Y\), there exists \(x\) in \(X\) such that \(f(x)=y\)."
+==
+Every element of the codomain is an image: this is exactly the definition of \(f\) being onto. Option 6.
+
+**Answer: 6**
+
+@@ 19 | NUM | Relations and Functions | Types of Functions | E | ctx=C17
+\(S\) = "There exists a unique \(x\) in \(X\) such that for each \(y\) in \(Y\) it is true that \(f(x)=y\)."
+==
+\(f(x)\) is a single element of \(Y\), and \(Y\) has at least two elements, so \(f(x)\) cannot equal every \(y\) in \(Y\). No such \(x\) exists: \(S\) is always false. Option 2.
+
+**Answer: 2**
+
+@@ 20 | NUM | Relations and Functions | Types of Functions | M | ctx=C17
+\(S\) = "There exists a unique \(y\) in \(Y\) such that for each \(x\) in \(X\) it is true that \(f(x)=y\)."
+==
+\(S\) says some \(y\) is the image of every \(x\), which means \(f\) is constant. Conversely, if \(f\) is constant with value \(y_0\), then \(y_0\) works, and it is the only element that does (since \(X\) is nonempty, any such \(y\) equals \(f(x)=y_0\)). So \(S\) holds exactly when \(f\) is constant. Option 9.
+
+**Answer: 9**
+
+@@ 21 | SUBJ | Application of Derivatives | Maxima and Minima | E | ctx=C21
+Write a sequence of 9 letters indicating the correct options to fill in the numbered blanks 1 to 9. Do not use any spaces, full stop or other punctuation. E.g., ABACDIJKB is in the correct format.
+==
+For sufficiently small \(h>0\) the point \(a+h\) lies in \([m,M]\), so \(f(a+h)\le f(a)\). Then \(f(a+h)-f(a)\le0\), and dividing by \(h>0\) keeps the sign: \(\frac{f(a+h)-f(a)}{h}\le0\). Letting \(h\to0^+\), the right-hand derivative satisfies \(f'(a)\le0\).
+
+Blanks 1 to 9: small, \(\le\), \(f(a)\), \(\frac{f(a+h)-f(a)}{h}\), \(\le\), \(0\), \(f'(a)\), \(\le\), \(0\).
+
+**Answer:** AEJKEILEI
+
+@@ 22 | SUBJ | Application of Derivatives | Maxima and Minima | E | ctx=C21
+Write a sequence of 7 letters indicating the correct options to fill in the numbered blanks 10 to 16.
+==
+For small \(h<0\), still \(f(a+h)-f(a)\le0\), but now dividing by the negative \(h\) reverses the sign: the quotient is \(\ge0\). Letting \(h\to0^-\) gives \(f'(a)\ge0\). Together with \(f'(a)\le0\) this gives \(f'(a)=0\). Both one-sided limits exist (and equal \(f'(a)\)) because \(f\) is differentiable.
+
+Blanks 10 to 16: \(f'(a)\), \(\ge\), \(0\), \(f'(a)\), \(=\), \(0\), \(f\) is differentiable.
+
+**Answer:** LCILGIM
+
+@@ 23 | SUBJ | Application of Integrals | Volume of Revolution | M | no=B1
+(a) Draw a qualitatively accurate sketch of the unique bounded region \(R\) in the *first quadrant* that has *maximum possible* finite area with boundary described as follows. \(R\) is bounded below by the graph of \(y=x^2-x^3\), bounded above by the graph of an equation of the form \(y=kx\) (where \(k\) is some constant), and \(R\) is *entirely enclosed by the two given graphs*, i.e., the boundary of the region \(R\) must be *a subset* of the union of the given two graphs (so \(R\) does not have any points on its boundary that are not on these two graphs). Clearly mark the relevant point(s) on the boundary where the two given graphs meet and **write the coordinates of every such point**.
+
+(b) Consider the solid obtained by rotating the above region \(R\) around the Y-axis. Show how to find the volume of this solid by doing the following: Carefully set up the calculation with justification. Do enough work with the resulting expression to reach a stage where the final numerical answer can be found mechanically by using standard symbolic formulas of algebra and/or calculus and substituting known values in them. Do not carry out the mechanical work to get the final numerical answer.
+==
+(a) The cubic \(y=x^2-x^3=x^2(1-x)\) is positive on \((0,1)\), negative for \(x>1\), and has its peak at \(x=\frac23\). A line \(y=kx\) through the origin meets it where \(kx=x^2-x^3\), that is at \(x=0\) or at the roots of
+\[x^2-x+k=0,\qquad x=\frac{1\pm\sqrt{1-4k}}{2}.\]
+For \(0<k<\frac14\) the line lies above the cubic between \(0\) and the smaller root \(x_1=\frac{1-\sqrt{1-4k}}{2}\), so \(R\) is the region between them over \([0,x_1]\), of area
+\[A(k)=\int_0^{x_1}\left(kx-x^2+x^3\right)dx.\]
+The integrand vanishes at \(x_1\), so \(A'(k)=\int_0^{x_1}x\,dx=\frac{x_1^2}{2}>0\): the area grows with \(k\). For \(k>\frac14\) the line meets the cubic only at the origin in the first quadrant, and no bounded region of the required kind exists (for \(k\le0\) the line is not above the cubic in the first quadrant). So the largest region comes from \(k=\frac14\), when the line is tangent to the cubic:
+\[x^2-x+\tfrac14=\left(x-\tfrac12\right)^2=0.\]
+The graphs meet at \((0,0)\) and touch at \(\left(\frac12,\frac18\right)\). The sketch shows the arc of the cubic from the origin rising to \(\left(\frac12,\frac18\right)\) and the segment of \(y=\frac x4\) above it joining the same two points.
+
+(b) Use cylindrical shells about the Y-axis. A thin vertical strip of \(R\) at distance \(x\) from the axis (\(0\le x\le\frac12\)) has height
+\[\frac x4-(x^2-x^3)=x\left(x-\tfrac12\right)^2\ge0\]
+and sweeps out a shell of volume \(2\pi x\cdot x\left(x-\frac12\right)^2dx\). The strips all lie at \(x\ge0\), so the shells do not overlap and
+\[V=2\pi\int_0^{1/2}x\left(\frac x4-x^2+x^3\right)dx=2\pi\int_0^{1/2}\left(\frac{x^2}{4}-x^3+x^4\right)dx,\]
+an integral of a polynomial. (Carrying it out gives \(V=\frac{\pi}{480}\).)
+
+**Answer:** \(k=\frac14\); the graphs meet at \((0,0)\) and \(\left(\frac12,\frac18\right)\); \(V=2\pi\int_0^{1/2}\left(\frac{x^2}{4}-x^3+x^4\right)dx\ \left(=\frac{\pi}{480}\right)\)
+
+@@ 24 | SUBJ | Definite Integration | Functions Defined by Integrals | H | no=B2
+(a) Find the domain of the function \(g(x)\) defined by the following formula.
+\[g(x)=\int_{10}^{x}\log_{10}\left(\log_{10}\left(t^2-1000t+10^{1000}\right)\right)dt.\]
+Calculate the quantities below. You may give an approximate answer where necessary, but clearly state which answers are exact and which are approximations.
+
+(b) \(g(1000)\).
+
+(c) \(x\) in \([10,1000]\) where \(g(x)\) has the maximum possible slope.
+
+(d) \(x\) in \([10,1000]\) where \(g(x)\) has the least possible slope.
+
+(e) \(\lim_{x\to\infty}\frac{\ln(x)}{g(x)}\) if it exists.
+==
+Let \(q(t)=t^2-1000t+10^{1000}=(t-500)^2+10^{1000}-250000\) and \(h(t)=\log_{10}\log_{10}q(t)\).
+
+(a) \(q(t)\ge10^{1000}-250000\), which is enormous, so \(\log_{10}q(t)>999\) for every \(t\) and \(h(t)\) is defined and continuous everywhere. The integral exists for every \(x\): the domain is all of \(\mathbb R\) (exact).
+
+(b) On \([10,1000]\), \(t^2-1000t\) lies in \([-250000,0]\), a change far too small to move \(10^{1000}\) by any visible amount. So \(\log_{10}q(t)\) is extremely close to \(1000\) and \(h(t)\) extremely close to \(3\) (and at most \(3\)). Hence
+\[g(1000)\approx3\times(1000-10)=2970\]
+(an approximation, slightly below \(2970\), accurate to a huge number of decimal places).
+
+(c), (d) By the fundamental theorem of calculus \(g'(x)=h(x)\). Both logarithms are increasing, so \(g'\) is largest where \(q\) is largest and smallest where \(q\) is smallest. On \([10,1000]\) the parabola \(q\) is least at its vertex \(x=500\) and greatest at the endpoint farther from the vertex, \(x=1000\). So the maximum slope is at \(x=1000\) and the least slope at \(x=500\) (both exact, though the slope hardly varies).
+
+(e) As \(x\to\infty\), \(q(x)\to\infty\), so \(g'(x)=h(x)\to\infty\); in particular \(h(t)\ge3\) for \(t\ge1000\), so \(g(x)\ge g(1000)+3(x-1000)\to\infty\). By L'Hôpital's rule
+\[\lim_{x\to\infty}\frac{\ln x}{g(x)}=\lim_{x\to\infty}\frac{1/x}{h(x)}=0.\]
+The limit exists and equals \(0\) (exact).
+
+**Answer:** (a) all real numbers; (b) \(\approx2970\); (c) \(x=1000\); (d) \(x=500\); (e) \(0\)
+
+@@ 25 | SUBJ | Inequalities | Schur's Inequality | H | no=B3
+(a) For non-negative numbers \(a,b,c\) and any positive real number \(r\) prove the following inequality *and* state precisely when equality is achieved.
+\[a^r(a-b)(a-c)+b^r(b-a)(b-c)+c^r(c-a)(c-b)\ge0\]
+Hint: Assuming \(a\ge b\ge c\) do algebra with just the first two terms. What about the third term? What if the assumption is not true?
+
+(b) As a special case obtain an inequality with \(a^4+b^4+c^4+abc(a+b+c)\) on one side.
+
+(c) Show that if \(abc=1\) for positive numbers \(a,b,c\), then
+\[a^4+b^4+c^4+a^3+b^3+c^3+a+b+c\ge\frac{a^2+b^2}{c}+\frac{b^2+c^2}{a}+\frac{c^2+a^2}{b}+3.\]
+==
+(a) Swapping any two of \(a,b,c\) permutes the three terms among themselves, so the expression is symmetric and we may assume \(a\ge b\ge c\ge0\). The first two terms combine:
+\[a^r(a-b)(a-c)+b^r(b-a)(b-c)=(a-b)\left[a^r(a-c)-b^r(b-c)\right].\]
+Here \(a^r\ge b^r\ge0\) and \(a-c\ge b-c\ge0\), so \(a^r(a-c)\ge b^r(b-c)\), and with \(a-b\ge0\) the product is \(\ge0\). The third term is \(c^r(a-c)(b-c)\ge0\). Adding, the expression is \(\ge0\).
+
+Equality needs both parts to be \(0\). If \(a>b\), then \(a^r>b^r\) and \(a-c>b-c\ge0\), so \(a^r(a-c)>b^r(b-c)\) and the first part is positive; hence \(a=b\). Then the expression is \(c^r(a-c)^2\), which is \(0\) exactly when \(c=0\) or \(c=a\). So equality holds precisely when \(a=b=c\), or when one of the numbers is \(0\) and the other two are equal.
+
+(b) Take \(r=2\). Expanding \(a^2(a-b)(a-c)=a^4-a^3(b+c)+a^2bc\) and its two partners:
+\[a^4+b^4+c^4+abc(a+b+c)\ge ab(a^2+b^2)+bc(b^2+c^2)+ca(c^2+a^2).\]
+
+(c) With \(abc=1\): \(abc(a+b+c)=a+b+c\), and \(\frac1c=ab\), so \(\frac{a^2+b^2}{c}=ab(a^2+b^2)\), and likewise for the other two fractions. So (b) reads
+\[a^4+b^4+c^4+a+b+c\ge\frac{a^2+b^2}{c}+\frac{b^2+c^2}{a}+\frac{c^2+a^2}{b}.\]
+By AM-GM, \(a^3+b^3+c^3\ge3\sqrt[3]{a^3b^3c^3}=3\). Adding the two inequalities gives the result.
+
+**Answer:** equality in (a) exactly when \(a=b=c\) or one number is \(0\) and the other two are equal; (b) \(a^4+b^4+c^4+abc(a+b+c)\ge ab(a^2+b^2)+bc(b^2+c^2)+ca(c^2+a^2)\)
+
+@@ 26 | SUBJ | Number Theory | Diophantine Equations | H | no=B4
+Find all solutions of the following equation where it is required that \(x,k,y,n\) are *positive integers* with the exponents \(k\) and \(n\) both \(>1\).
+\[20x^k+24y^n=2024.\]
+==
+Divide by \(4\): \(5x^k+6y^n=506\). Write \(A=x^k\), \(B=y^n\), both perfect powers.
+
+Reducing modulo \(6\): \(5A\equiv506\equiv2\), that is \(-A\equiv2\), so \(A\equiv4\pmod6\): \(A\) is even and \(A\equiv1\pmod3\). Also \(B\ge1\) forces \(5A\le500\), so \(A\le100\).
+
+The even perfect powers up to \(100\) are \(4,8,16,32,36,64,100\); those \(\equiv1\pmod3\) are \(4,16,64,100\). Then \(B=\frac{506-5A}{6}\):
+
+- \(A=4\): \(B=81=3^4=9^2\).
+- \(A=16\): \(B=71\), a prime, not a perfect power.
+- \(A=64\): \(B=31\), a prime, not a perfect power.
+- \(A=100\): \(B=1=1^n\) for every \(n\).
+
+\(4=2^2\) and \(100=10^2\) are the only ways to write these \(A\) with exponent \(>1\). So the solutions \((x,k,y,n)\) are
+\[(2,2,3,4),\quad(2,2,9,2),\quad(10,2,1,n)\text{ for every integer }n>1.\]
+
+**Answer:** \((x,k,y,n)=(2,2,3,4),\ (2,2,9,2)\), and \((10,2,1,n)\) for every \(n>1\)
+
+@@ 27 | SUBJ | Complex Numbers | Polar Form | H | no=B5
+(a) Find all complex solutions of \(z^6=z+\overline z\).
+
+(b) For an integer \(n>1\), how many complex solutions does \(z^n=z+\overline z\) have?
+==
+\(z+\overline z=2\operatorname{Re}z\) is real, and \(z=0\) is always a solution. Let \(z=re^{i\theta}\) with \(r>0\). Then \(z^n=r^ne^{in\theta}\) must be real, so \(e^{in\theta}=\pm1\), that is \(\theta=\frac{m\pi}{n}\) with \(m=0,1,\ldots,2n-1\), and then \(z^n=(-1)^mr^n\). The equation becomes
+\[r^{n-1}=2(-1)^m\cos\frac{m\pi}{n},\]
+which has exactly one positive solution \(r\) when the right side is positive and none otherwise. So the nonzero solutions correspond to the \(m\) with \((-1)^m\cos\frac{m\pi}{n}>0\), and \((-1)^m\cos\frac{m\pi}{n}=\cos\frac{m(n+1)\pi}{n}\).
+
+(a) \(n=6\): the sign of \((-1)^m\cos\frac{m\pi}{6}\) for \(m=0,\ldots,11\) is positive exactly for \(m=0,2,5,7,10\). These give
+\[r^5=2\ (m=0),\qquad r^5=1\ (m=2,10),\qquad r^5=\sqrt3\ (m=5,7).\]
+The six solutions are
+\[0,\qquad \sqrt[5]{2},\qquad e^{\pm i\pi/3}=\frac{1\pm\sqrt3\,i}{2},\qquad \sqrt[10]{3}\,e^{\pm5i\pi/6}=\sqrt[10]{3}\cdot\frac{-\sqrt3\pm i}{2}.\]
+
+(b) Count \(m\in\{0,\ldots,2n-1\}\) with \(\cos\frac{m(n+1)\pi}{n}>0\).
+
+- \(n\) even: \(n+1\) is coprime to \(2n\), so \(j=m(n+1)\bmod 2n\) runs over all of \(0,\ldots,2n-1\). \(\cos\frac{j\pi}{n}>0\) for \(j<\frac n2\) or \(j>\frac{3n}{2}\): that is \(\frac n2+\left(\frac n2-1\right)=n-1\) values. With \(z=0\): \(n\) solutions.
+- \(n\) odd: \(m(n+1)\bmod2n\) takes each even value \(2i\) (\(i=0,\ldots,n-1\)) exactly twice. \(\cos\frac{2\pi i}{n}>0\) for \(i=0\) and for \(i\) within \(\frac n4\) of \(0\) or \(n\), which is \(1+2\lfloor n/4\rfloor\) values (none gives \(\cos=0\), as \(n\) is odd). So there are \(2+4\lfloor n/4\rfloor\) nonzero solutions and \(3+4\lfloor n/4\rfloor\) in all: \(n+2\) when \(n\equiv1\pmod4\) and \(n\) when \(n\equiv3\pmod4\).
+
+So the equation has \(n+2\) solutions when \(n\equiv1\pmod4\) and \(n\) solutions otherwise.
+
+**Answer:** (a) \(0,\ \sqrt[5]{2},\ e^{\pm i\pi/3},\ \sqrt[10]{3}\,e^{\pm5i\pi/6}\); (b) \(n+2\) if \(n\equiv1\pmod4\), otherwise \(n\)
+
+@@ 28 | SUBJ | Mathematical Reasoning | Proof by Induction | H | no=B6
+A list of \(k\) elements, possibly with repeats, is given. The goal is to find if there is a *majority element*. This is defined to be an element \(x\) such that the number of times \(x\) occurs in the list is *strictly* greater than \(\frac k2\). (Note that there need not be such an element, but if it is there, it must be unique.) A celebrated efficient way to do this task uses two functions \(f\) and \(m\) with domain \(\{1,2,\ldots,k\}\). The functions are defined inductively as follows.
+
+Define \(f(1)\) = first element of the list, \(m(1)=1\). Assuming \(f\) and \(m\) are defined for all inputs from \(1\) to \(i\), define
+\[f(i+1)=\begin{cases}f(i)&\text{if }m(i)>0\\ (i+1)^{\text{th}}\text{ element of the list}&\text{if }m(i)=0\end{cases}\]
+\[m(i+1)=\begin{cases}m(i)-1&\text{if }m(i)>0\text{ and }(i+1)^{\text{th}}\text{ element of the list is other than }f(i)\\m(i)+1&\text{otherwise}\end{cases}\]
+
+(a) For the example of length \(15\) given below, write a sequence of \(15\) letters showing the values of \(f(i)\) and a sequence of \(15\) numbers directly underneath showing the values of \(m(i)\) for \(i=1,2,\ldots,15\).
+
+a a b a b c c b b b a b b c b
+
+(b) Prove that in general the list can be divided into two disjoint parts A and B such that
+
+- Part A contains \(m(k)\) elements of the list each of which is \(f(k)\).
+- Part B contains the remaining \(k-m(k)\) elements of the list and B can be written as disjoint union of pairs such that the two elements in each pair are distinct.
+
+(c) If there is a majority element, show that it must be \(f(k)\). You may assume part (b) even if you did not do it.
+
+(d) Assuming \(f(k)\) is the majority element, answer the following two questions. Show by examples that the number of occurrences of \(f(k)\) in the list does not determine the value of \(m(k)\). Can the value of \(m(k)\) be anything in \(\{0,\ldots,k\}\)? Find constraints if any on the possible values of \(m(k)\).
+
+(e) Now assume instead that an element occurs exactly \(\frac k2\) times in the list. Is it necessary that \(f(k)\) is such an element?
+==
+(a) Applying the rules step by step:
+
+| \(i\) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| list | a | a | b | a | b | c | c | b | b | b | a | b | b | c | b |
+| \(f(i)\) | a | a | a | a | a | a | c | c | b | b | b | b | b | b | b |
+| \(m(i)\) | 1 | 2 | 1 | 2 | 1 | 0 | 1 | 0 | 1 | 2 | 1 | 2 | 3 | 2 | 3 |
+
+(b) Prove by induction on \(i\) that the first \(i\) elements split into a part \(A_i\) of \(m(i)\) copies of \(f(i)\) and a part \(B_i\) made of pairs of distinct elements. For \(i=1\): \(A_1\) is the first element, \(B_1\) is empty. Suppose it holds for \(i\), and let \(e\) be the \((i+1)\)th element.
+
+- If \(m(i)=0\), then \(A_i\) is empty and \(f(i+1)=e\), \(m(i+1)=1\): put \(e\) in \(A\), keep \(B\).
+- If \(m(i)>0\) and \(e=f(i)\), then \(f(i+1)=f(i)\), \(m(i+1)=m(i)+1\): put \(e\) in \(A\), keep \(B\).
+- If \(m(i)>0\) and \(e\ne f(i)\), then \(f(i+1)=f(i)\), \(m(i+1)=m(i)-1\): take one copy of \(f(i)\) out of \(A\) (there is one, as \(m(i)>0\)) and put the pair \(\{f(i),e\}\), whose elements are distinct, into \(B\).
+
+In every case the claim holds for \(i+1\); at \(i=k\) it is the statement.
+
+(c) In each pair of B an element occurs at most once, so any element occurs at most \(\frac{|B|}{2}\le\frac k2\) times in B. An element that is not \(f(k)\) occurs only in B, so it occurs at most \(\frac k2\) times and is not a majority element. Hence a majority element must be \(f(k)\).
+
+(d) Both lists abccc and aaccc have majority element c, occurring \(3\) times, but \(m(5)=3\) for the first (\(m\): 1, 0, 1, 2, 3) and \(m(5)=1\) for the second (\(m\): 1, 2, 1, 0, 1). So the number of occurrences does not fix \(m(k)\).
+
+\(m(k)\) cannot be anything in \(\{0,\ldots,k\}\). Let \(c\) be the number of occurrences of \(f(k)\).
+
+- \(m(k)\ne0\): a majority element appears more than \(\frac k2\) times, so by (c)'s argument it must appear in A, which is then nonempty.
+- \(m(k)\le c\), since A consists of \(m(k)\) copies of \(f(k)\). Also \(c\le m(k)+\frac{k-m(k)}{2}\) (at most one copy per pair of B), so \(m(k)\ge2c-k\).
+- \(m(k)\) has the same parity as \(k\): \(m(1)=1\) and \(m\) changes by exactly \(1\) at each step.
+
+Every value allowed by these constraints occurs: for \(1\le p\le c\) with \(p\equiv k\pmod2\) and \(p\ge 2c-k\), start the list with \(\frac{k-p}{2}\) pairs of two different elements, \(c-p\) of the pairs holding one copy of the majority element \(x\) and the rest none, then end with \(p\) copies of \(x\); \(m\) goes \(1,0,1,0,\ldots\) and finishes at \(p\).
+
+(e) No. In the list cabc (\(k=4\)), c occurs \(2=\frac k2\) times, but \(f\) goes c, c, b, b (\(m\): 1, 0, 1, 0), so \(f(4)=b\), and b occurs only once.
+
+**Answer:** (a) \(f\): a a a a a a c c b b b b b b b; \(m\): 1 2 1 2 1 0 1 0 1 2 1 2 3 2 3; (d) \(m(k)\ge1\), \(m(k)\equiv k\pmod2\), \(2c-k\le m(k)\le c\); (e) no

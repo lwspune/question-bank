@@ -1,0 +1,232 @@
+@@ 1 | SUBJ | Plane Geometry | Circles in a Triangle | M | fig | no=A1
+Consider an equilateral triangle \(ABC\) with *altitude* \(3\) centimeters. A circle is inscribed in this triangle, then another circle is drawn such that it is tangent to the inscribed circle and the sides \(AB,AC\). Infinitely many such circles are drawn; each tangent to the previous circle and the sides \(AB,AC\). The figure shows the construction after \(2\) steps.
+
+Find the sum of the areas of all these circles.
+==
+The inradius of an equilateral triangle is a third of its altitude, so the first circle has radius \(1\), with centre on the altitude from \(A\) at distance \(2\) from \(A\).
+
+A circle of radius \(r\) touching both \(AB\) and \(AC\) has its centre on the bisector of the \(60^\circ\) angle at \(A\), at distance \(\frac{r}{\sin30^\circ}=2r\) from \(A\). If the next circle has radius \(r\), the two centres are \(r+1\) apart: \(2-2r=1+r\), so \(r=\frac13\). The same scaling repeats, so the radii are \(1,\frac13,\frac19,\ldots\) and the areas add to
+\[\pi\left(1+\frac19+\frac1{81}+\cdots\right)=\frac{\pi}{1-\frac19}=\frac{9\pi}{8}\text{ cm}^2.\]
+
+**Answer:** \(\frac{9\pi}{8}\) square centimeters
+
+@@ 2 | NUM | Relations and Functions | Domain and Range | E | no=A2
+Consider the following function defined for all real numbers \(x\)
+\[f(x)=\frac{2018}{100+e^x}.\]
+How many integers are there in the range of \(f\)?
+==
+\(e^x\) takes every value in \((0,\infty)\), so \(100+e^x\) takes every value in \((100,\infty)\) and \(f\) takes every value in \(\left(0,\frac{2018}{100}\right)=(0,20.18)\), continuously and without reaching either end. The integers in this interval are \(1,2,\ldots,20\).
+
+**Answer: 20**
+
+@@ 3 | SUBJ | Polynomials | Cubic Equations | M | no=A3
+List every solution of the following equation. You need not simplify your answer(s).
+\[\sqrt[3]{x+4}-\sqrt[3]{x}=1.\]
+==
+Put \(t=\sqrt[3]x\), so \(\sqrt[3]{x+4}=t+1\) and \(t^3+4=(t+1)^3=t^3+3t^2+3t+1\). This gives \(t^2+t-1=0\), \(t=\frac{-1\pm\sqrt5}{2}\), and every step reverses (real cube roots are one-to-one).
+
+Using \(t^2=1-t\): \(x=t^3=t-t^2=2t-1=-2\pm\sqrt5\).
+
+**Answer:** \(x=-2+\sqrt5\) and \(x=-2-\sqrt5\)
+
+@@ 4 | SUBJ | Definite Integration | Substitution | M | no=A4
+Compute the following integral
+\[\int_0^{\frac\pi2}\frac{dx}{\left(\sqrt{\sin x}+\sqrt{\cos x}\right)^4}.\]
+==
+Take \(\cos^2x\) out of the denominator: \(\left(\sqrt{\sin x}+\sqrt{\cos x}\right)^4=\cos^2x\left(\sqrt{\tan x}+1\right)^4\), so the integrand is \(\frac{\sec^2x}{(1+\sqrt{\tan x})^4}\). With \(t=\tan x\) and then \(t=u^2\):
+\[\int_0^\infty\frac{dt}{(1+\sqrt t)^4}=\int_0^\infty\frac{2u\,du}{(1+u)^4}=2\int_0^\infty\left(\frac{1}{(1+u)^3}-\frac{1}{(1+u)^4}\right)du=2\left(\frac12-\frac13\right)=\frac13.\]
+
+**Answer:** \(\frac13\)
+
+@@ 5 | SUBJ | Number Theory | Difference of Squares | M | no=A5
+List in increasing order all positive integers \(n\le40\) such that \(n\) cannot be written in the form \(a^2-b^2\), where \(a\) and \(b\) are positive integers.
+==
+\(n=a^2-b^2=(a-b)(a+b)\) with \(a>b\ge1\) means \(n=de\) with \(d=a-b\), \(e=a+b\) of the same parity and \(e\ge d+2\).
+
+- \(n\equiv2\pmod4\): a product of two numbers of the same parity is odd or a multiple of \(4\). Impossible.
+- \(n\) odd: \(n=1\cdot n\) works when \(n\ge3\) (\(a=\frac{n+1}{2}\), \(b=\frac{n-1}{2}\)); \(n=1\) is impossible.
+- \(n=4m\): \(n=2\cdot2m\) works when \(2m\ge4\); for \(n=4\) the only even split is \(2\cdot2\), giving \(b=0\). So \(4\) is impossible.
+
+**Answer:** \(1,2,4,6,10,14,18,22,26,30,34,38\)
+
+@@ 6 | SUBJ | Complex Numbers | Roots of a Complex Number | M | no=A6
+Consider the equation
+\[z^{2018}=2018^{2018}+i,\]
+where \(i=\sqrt{-1}\).
+(a) How many complex solutions does this equation have?
+(b) How many solutions lie in the first quadrant?
+(c) How many solutions lie in the second quadrant?
+==
+(a) A nonzero complex number has exactly \(2018\) distinct \(2018\)th roots.
+
+Write the right side as \(Re^{i\varepsilon}\) with \(\varepsilon\) a tiny positive angle. The roots have arguments \(\frac{\varepsilon+2\pi j}{2018}\), \(j=0,1,\ldots,2017\), lying strictly between the axes.
+
+(b) First quadrant: \(\varepsilon+2\pi j<1009\pi\), i.e. \(j<504.5-\frac{\varepsilon}{2\pi}\), so \(j=0,\ldots,504\): \(505\) roots.
+
+(c) Second quadrant: \(1009\pi<\varepsilon+2\pi j<2018\pi\), i.e. \(j=505,\ldots,1008\): \(504\) roots.
+
+**Answer:** (a) \(2018\); (b) \(505\); (c) \(504\)
+
+@@ 7 | SUBJ | Polynomials | Roots and Coefficients | M | no=A7
+Let \(x^3+ax^2+bx+8=0\) be a cubic equation with integer coefficients. Suppose both \(r\) and \(-r\) are roots of this equation, where \(r>0\) is a real number. List all possible pairs of values \((a,b)\).
+==
+Let \(s\) be the third root. Then
+\[x^3+ax^2+bx+8=(x^2-r^2)(x-s)=x^3-sx^2-r^2x+r^2s,\]
+so \(a=-s\), \(b=-r^2\) and \(r^2s=8\), which gives \(ab=r^2s=8\) with \(b<0\), hence \(a<0\). Conversely any integers \(a,b<0\) with \(ab=8\) work, taking \(r=\sqrt{-b}\) and \(s=-a\).
+
+**Answer:** \((a,b)=(-1,-8),(-2,-4),(-4,-2),(-8,-1)\)
+
+@@ 8 | NUM | Properties of Triangle | Triangle Inequality | E | no=A8
+How many non-congruent triangles are there with integer lengths \(a\le b\le c\) such that \(a+b+c=20\)?
+==
+The triangle inequality \(a+b>c\) with \(a+b=20-c\) gives \(c<10\), and \(c\ge\frac{20}{3}\) gives \(c\ge7\).
+
+- \(c=9\), \(a+b=11\): \((2,9),(3,8),(4,7),(5,6)\).
+- \(c=8\), \(a+b=12\), \(b\le8\): \((4,8),(5,7),(6,6)\).
+- \(c=7\), \(a+b=13\), \(b\le7\): \((6,7)\).
+
+**Answer: 8**
+
+@@ 9 | NUM | Polynomials | Finite Differences | M | no=A9
+Consider a sequence of polynomials with real coefficients defined by
+\[p_0(x)=(x^2+1)(x^2+2)\cdots(x^2+1009)\]
+with subsequent polynomials defined by \(p_{k+1}(x):=p_k(x+1)-p_k(x)\) for \(k\ge0\). Find the least \(n\) such that
+\[p_n(1)=p_n(2)=\cdots=p_n(5000).\]
+==
+\(p_0\) has degree \(2018\). If \(p\) has degree \(d\ge1\) and leading coefficient \(c\), then \(p(x+1)-p(x)\) has degree \(d-1\) and leading coefficient \(dc\ne0\). So \(p_k\) has degree exactly \(2018-k\) for \(k\le2018\), and \(p_{2018}\) is a nonzero constant.
+
+For \(n<2018\), \(p_n(x)-p_n(1)\) is a nonzero polynomial of degree \(2018-n<5000\), so it cannot vanish at all of \(1,\ldots,5000\). Hence the least \(n\) is \(2018\).
+
+**Answer: 2018**
+
+@@ 10 | SUBJ | Inverse Trigonometric Functions | Graphs of Inverse Trigonometric Functions | E | no=A10
+Recall that \(\arcsin(t)\) (also known as \(\sin^{-1}(t)\)) is a function with domain \([-1,1]\) and range \(\left[-\frac\pi2,\frac\pi2\right]\). Consider the function \(f(x):=\arcsin(\sin(x))\) and answer the following questions as a series of letters (T for True and F for False) in order.
+(a) The function \(f(x)\) is well defined for all real numbers \(x\).
+(b) The function \(f(x)\) is continuous wherever it is defined.
+(c) The function \(f(x)\) is differentiable wherever it is continuous.
+==
+\(\sin x\in[-1,1]\) for every \(x\), so (a) is true. \(f\) is a composition of continuous functions, so (b) is true. \(f(x)=x\) on \(\left[-\frac\pi2,\frac\pi2\right]\) and \(f(x)=\pi-x\) on \(\left[\frac\pi2,\frac{3\pi}2\right]\), repeating with period \(2\pi\): a zigzag with corners at the odd multiples of \(\frac\pi2\), where it is not differentiable. So (c) is false.
+
+**Answer:** TTF
+
+@@ 41 | SUBJ | Number Theory | Egyptian Fractions | M | no=B1
+(a) A natural number \(k\) is called **stable** if there exist \(k\) *distinct* natural numbers \(a_1,\ldots,a_k\), each \(a_i>1\), such that
+\[\frac1{a_1}+\cdots+\frac1{a_k}=1.\]
+Show that if \(k\) is stable then \(k+1\) is also stable. Using this or otherwise, find all stable numbers.
+
+(b) Let \(f\) be a differentiable function defined on a subset \(A\) of the real numbers. Define
+\[f^*(y):=\max_{x\in A}\{yx-f(x)\},\]
+whenever the above maximum is finite.
+
+For the function \(f(x)=-\ln(x)\), determine the set of points for which \(f^*\) is defined and find an expression for \(f^*(y)\) involving only \(y\) and constants.
+==
+(a) If \(\frac1{a_1}+\cdots+\frac1{a_k}=1\), halve it and add \(\frac12\):
+\[\frac12+\frac1{2a_1}+\cdots+\frac1{2a_k}=1.\]
+The numbers \(2a_i\) are distinct and at least \(4\), so they differ from \(2\): \(k+1\) is stable.
+
+\(k=1\) is not stable (\(a_1=1\) is not allowed). \(k=2\) is not: if \(a_1=2\) then \(a_2=2\), not distinct, and otherwise both are at least \(3\) and the sum is at most \(\frac23\). \(k=3\) is stable: \(\frac12+\frac13+\frac16=1\). So the stable numbers are exactly the \(k\ge3\).
+
+(b) \(f\) is defined for \(x>0\). Let \(h(x)=yx+\ln x\), with \(h'(x)=y+\frac1x\).
+
+- \(y\ge0\): \(h\) is increasing and \(h(x)\to\infty\), so there is no maximum.
+- \(y<0\): \(h'>0\) for \(x<-\frac1y\) and \(h'<0\) after, so the maximum is at \(x=-\frac1y\): \(h=-1+\ln\left(-\frac1y\right)\).
+
+So \(f^*\) is defined exactly for \(y<0\), with \(f^*(y)=-1-\ln(-y)\).
+
+**Answer:** (a) all \(k\ge3\); (b) defined for \(y<0\), \(f^*(y)=-1-\ln(-y)\)
+
+@@ 42 | SUBJ | Quadratic Equations | Equations Reducible to Quadratics | M | no=B2
+(a) Find all real solutions of the equation
+\[\left(x^2-2x\right)^{x^2+x-6}=1.\]
+Explain why your solutions are the only solutions.
+
+(b) The following expression is a rational number. Find its value.
+\[\sqrt[3]{6\sqrt3+10}-\sqrt[3]{6\sqrt3-10}.\]
+==
+(a) A real power \(b^e\) equals \(1\) only when the exponent is \(0\) with \(b\ne0\), or the base is \(1\), or the base is \(-1\) with an even integer exponent. (For a positive base \(b\ne1\), \(b^e=1\) forces \(e=0\); a negative base other than \(-1\) gives \(|b^e|\ne1\) whenever \(e\ne0\).)
+
+- Exponent \(0\): \(x^2+x-6=(x+3)(x-2)=0\). At \(x=2\) the base is also \(0\) and \(0^0\) is undefined; at \(x=-3\) the base is \(15\), giving \(1\). So \(x=-3\).
+- Base \(1\): \(x^2-2x-1=0\), \(x=1\pm\sqrt2\).
+- Base \(-1\): \(x^2-2x+1=0\), \(x=1\), with exponent \(-4\), even: \((-1)^{-4}=1\). So \(x=1\).
+
+(b) \((\sqrt3+1)^3=3\sqrt3+9+3\sqrt3+1=6\sqrt3+10\) and \((\sqrt3-1)^3=6\sqrt3-10\). So the expression is \((\sqrt3+1)-(\sqrt3-1)=2\).
+
+**Answer:** (a) \(x=-3,\ 1,\ 1+\sqrt2,\ 1-\sqrt2\); (b) \(2\)
+
+@@ 43 | SUBJ | Relations and Functions | Functional Equations | H | no=B3
+Let \(f\) be a function on nonnegative integers defined as follows
+\[f(2n)=f(f(n))\qquad\text{and}\qquad f(2n+1)=f(2n)+1.\]
+(a) If \(f(0)=0\), find \(f(n)\) for every \(n\).
+(b) Show that \(f(0)\) cannot equal \(1\).
+(c) For what nonnegative integers \(k\) (if any) can \(f(0)\) equal \(2^k\)?
+==
+(a) \(f(1)=f(0)+1=1\) and \(f(2)=f(f(1))=f(1)=1\). Suppose \(f(m)\in\{1,2\}\) for \(1\le m<2n\), with \(f(1)=f(2)=1\). Then \(f(2n)=f(f(n))\in\{f(1),f(2)\}=\{1\}\) and \(f(2n+1)=2\). So
+\[f(0)=0,\quad f(1)=1,\quad f(n)=1\text{ for even }n\ge2,\quad f(n)=2\text{ for odd }n\ge3,\]
+and this function satisfies both rules.
+
+(b) If \(f(0)=1\): \(f(0)=f(2\cdot0)=f(f(0))=f(1)\), but \(f(1)=f(0)+1\). Contradiction.
+
+(c) \(k=0\) is ruled out by (b). Let \(k\ge1\) and \(c=f(0)=2^k\), an even number at least \(2\).
+
+- \(f(c)=f(f(0))=f(0)=c\), and since \(c\) is even, \(f(c+1)=f(c)+1=c+1\).
+- \(f(1)=f(0)+1=c+1\), so \(f(2)=f(f(1))=f(c+1)=c+1\).
+- If \(f(2^j)=c+1\), then \(f(2^{j+1})=f(f(2^j))=f(c+1)=c+1\). So \(f(2^j)=c+1\) for every \(j\ge1\).
+
+Taking \(j=k\) gives \(f(c)=c+1\), against \(f(c)=c\). So no \(k\) works.
+
+**Answer:** (a) \(f(0)=0\), \(f(1)=1\), \(f(\text{even }n\ge2)=1\), \(f(\text{odd }n\ge3)=2\); (b) proved; (c) no such \(k\)
+
+@@ 44 | SUBJ | Plane Geometry | Similar Triangles | H | fig | no=B4
+Let \(ABC\) be an equilateral triangle with side length \(2\). Point \(A'\) is chosen on side \(BC\) such that the length of \(A'B\) is \(k<1\). Likewise points \(B'\) and \(C'\) are chosen on sides \(CA\) and \(AB\) with \(CB'=AC'=k\). Line segments are drawn from points \(A',B',C'\) to their corresponding opposite vertices. The intersections of these line segments form a triangle, labeled \(PQR\). Show that \(PQR\) is an equilateral triangle with side length \(\frac{4(1-k)}{\sqrt{k^2-2k+4}}\).
+==
+**Equilateral.** The rotation by \(120^\circ\) about the centre of \(ABC\) taking \(A\to B\to C\to A\) takes side \(BC\) to side \(CA\), and the point at distance \(k\) from \(B\) to the point at distance \(k\) from \(C\): \(A'\to B'\), and likewise \(B'\to C'\), \(C'\to A'\). So it permutes the three segments \(AA',BB',CC'\) cyclically, and with them their three intersection points. A rotation keeps lengths, so \(PQ=QR=RP\).
+
+**Length.** Let \(Q=AA'\cap BB'\) and \(P=AA'\cap CC'\), so that \(A,P,Q,A'\) lie in that order on \(AA'\). With \(O\) the midpoint of \(BC\), \(AO=\sqrt3\) and \(OA'=1-k\), so
+\[AA'^2=3+(1-k)^2=k^2-2k+4.\]
+By the rotation, \(\angle CBB'=\angle BAA'\). In triangle \(BQA'\), the exterior angle at \(Q\) gives \(\angle BQA'=\angle QAB+\angle QBA=\angle BAA'+(60^\circ-\angle CBB')=60^\circ=\angle ABA'\). With the common angle at \(A'\), triangles \(BQA'\) and \(ABA'\) are similar:
+\[\frac{QA'}{BA'}=\frac{BA'}{AA'},\qquad\frac{BQ}{AB}=\frac{BA'}{AA'},\]
+so \(QA'=\frac{k^2}{AA'}\) and \(BQ=\frac{2k}{AA'}\). The rotation taking \(B\to C\) and \(BB'\to CC'\) takes \(Q\) to \(R\), and the one taking \(B\to A\), \(BB'\to AA'\) takes \(Q\) to \(P\): so \(AP=BQ=\frac{2k}{AA'}\). Hence
+\[PQ=AA'-AP-QA'=\frac{(k^2-2k+4)-2k-k^2}{AA'}=\frac{4(1-k)}{\sqrt{k^2-2k+4}}.\]
+
+**Answer:** proved
+
+@@ 45 | SUBJ | Permutations and Combinations | Circular Arrangements | H | no=B5
+An alien script has \(n\) letters \(b_1,\ldots,b_n\). For some \(k<n/2\) assume that all words formed by any of the \(k\) letters (written left to right) are meaningful. These words are called \(k\)-words. A \(k\)-word is considered sacred if:
+i) no letter appears twice and,
+ii) if a letter \(b_i\) appears in the word then the letters \(b_{i-1}\) and \(b_{i+1}\) do not appear. (Here \(b_{n+1}=b_1\) and \(b_0=b_n\).)
+
+For example, if \(n=7\) and \(k=3\) then \(b_1b_3b_6\), \(b_3b_1b_6\), \(b_2b_4b_6\) are sacred \(3\)-words. On the other hand \(b_1b_7b_4\), \(b_2b_2b_6\) are not sacred. What is the total number of sacred \(k\)-words? Use your formula to find the answer for \(n=10\) and \(k=4\).
+==
+A sacred word is a choice of \(k\) letters, no two neighbours on the circle \(b_1,\ldots,b_n\), written in some order. So first count the sets.
+
+Sets containing \(b_1\): then \(b_n\) and \(b_2\) are out, and we choose \(k-1\) pairwise non-neighbouring letters from the row \(b_3,\ldots,b_{n-1}\) of \(n-3\) letters. Choosing \(m\) non-adjacent items from a row of \(N\) can be done in \(\binom{N-m+1}{m}\) ways (remove one item after each chosen one except the last), so there are \(\binom{n-k-1}{k-1}\) such sets.
+
+Each of the \(n\) letters lies in this many sets, and each set has \(k\) letters, so there are \(\frac nk\binom{n-k-1}{k-1}\) sets. Each set can be written in \(k!\) orders, giving
+\[\frac nk\binom{n-k-1}{k-1}k!=n(k-1)!\binom{n-k-1}{k-1}=\frac{n\,(n-k-1)!}{(n-2k)!}\]
+sacred \(k\)-words. For \(n=10\), \(k=4\): \(\frac{10\cdot5!}{2!}=600\).
+
+**Answer:** \(\frac{n\,(n-k-1)!}{(n-2k)!}\); \(600\) for \(n=10\), \(k=4\)
+
+@@ 46 | SUBJ | Straight Lines | Reflection of a Point | H | fig | no=B6
+Imagine the unit square in the plane to be a carrom board. Assume the *striker* is just a point, moving with no friction (so it goes forever), and that when it hits an edge, the angle of reflection is equal to the angle of incidence, as in real life. If the striker ever hits a corner it falls into the pocket and disappears. The trajectory of the striker is completely determined by its starting point \((x,y)\) and its initial velocity \(\overrightarrow{(p,q)}\).
+
+If the striker eventually returns to its initial state (i.e. initial position *and* initial velocity), we define its *bounce number* to be the number of edges it hits before returning to its initial state for the first time.
+
+For example, the trajectory with initial state \(\left[(.5,.5);\overrightarrow{(1,0)}\right]\) has bounce number \(2\) and it returns to its initial state for the first time in \(2\) time units. And the trajectory with initial state \(\left[(.25,.75);\overrightarrow{(1,1)}\right]\) has bounce number \(4\).
+
+(a) Suppose the striker has initial state \(\left[(.5,.5);\overrightarrow{(p,q)}\right]\). If \(p>q\ge0\) then what is its velocity after it hits an edge for the first time? What if \(q>p\ge0\)?
+(b) Draw a trajectory with bounce number \(5\) or justify why it is impossible.
+(c) Consider the trajectory with initial state \(\left[(x,y);\overrightarrow{(p,0)}\right]\) where \(p\) is a positive integer. In how much time will the striker first return to its initial state?
+(d) What is the bounce number for the initial state \(\left[(x,y);\overrightarrow{(p,q)}\right]\) where \(p,q\) are relatively prime positive integers, assuming the striker never hits a corner?
+==
+A bounce off a vertical edge reverses the \(x\)-component of the velocity and keeps the \(y\)-component; a horizontal edge does the opposite. So the \(x\)- and \(y\)-motions are independent: each goes back and forth across \([0,1]\) at constant speed.
+
+(a) From the centre, the striker needs time \(\frac{1}{2p}\) to reach a vertical edge and \(\frac{1}{2q}\) to reach a horizontal one. If \(p>q\) it hits a vertical edge first and the velocity becomes \(\overrightarrow{(-p,q)}\); if \(q>p\) it hits a horizontal edge first and the velocity becomes \(\overrightarrow{(p,-q)}\).
+
+(b) Impossible. To get the initial velocity back, the \(x\)-component must have been reversed an even number of times, so the number of vertical-edge bounces is even; likewise the horizontal ones. Their total, the bounce number, is even, never \(5\).
+
+(c) The striker goes to the far edge and back, a distance of \(2\), at speed \(p\): time \(\frac2p\).
+
+(d) The \(x\)-motion returns to its starting state exactly at multiples of \(\frac2p\), the \(y\)-motion at multiples of \(\frac2q\). Both happen at time \(T\) when \(T=\frac{2a}{p}=\frac{2b}{q}\) for positive integers \(a,b\), i.e. \(aq=bp\). As \(\gcd(p,q)=1\), \(p\mid a\), so the first such time is \(T=2\). In time \(2\) the \(x\)-motion makes \(p\) round trips, hitting vertical edges \(2p\) times, and the \(y\)-motion hits horizontal edges \(2q\) times. With no corner hit, these are separate bounces.
+
+**Answer:** (a) \(\overrightarrow{(-p,q)}\); \(\overrightarrow{(p,-q)}\); (b) impossible; (c) \(\frac2p\); (d) \(2p+2q\)

@@ -1,0 +1,325 @@
+@@context TF
+Each of the four statements below is to be marked True or False independently; there is no guarantee that at least one of them is true.
+
+@@context C29
+You play the following game with three fair dice. (When each one is rolled, any one of the outcomes \(1,2,3,4,5,6\) is equally likely.) In the first round, you roll all three dice. You remove every die that shows \(6\). If any dice remain, you roll all the remaining dice again in the second round. Again you remove all dice showing \(6\) and continue.
+
+@@context C31
+Two lines \(\ell_1\) and \(\ell_2\) in 3-dimensional space are given by
+\[\ell_1=\{(t-9,\,-t+7,\,6)\mid t\in\mathbb R\}\quad\text{and}\quad\ell_2=\{(7,\,s+3,\,3s+4)\mid s\in\mathbb R\}.\]
+
+@@context C33
+Consider the part of the graph of \(y^2+x^3=15xy\) that is strictly to the right of the Y-axis, i.e., take only the points on the graph with \(x>0\).
+
+@@ 1 | SUBJ | Limits and Continuity | Differentiability | E | ctx=TF | no=A1
+Define the *right derivative* of a function \(f\) at \(x=a\) to be the following limit if it exists.
+\[\lim_{h\to0^+}\frac{f(a+h)-f(a)}{h},\]
+where \(h\to0^+\) means \(h\) approaches \(0\) only through positive values.
+
+(1) If \(f\) is differentiable at \(x=a\) then \(f\) has a right derivative at \(x=a\).
+(2) \(f(x)=|x|\) has a right derivative at \(x=0\).
+(3) If \(f\) has a right derivative at \(x=a\) then \(f\) is continuous at \(x=a\).
+(4) If \(f\) is continuous at \(x=a\) then \(f\) has a right derivative at \(x=a\).
+==
+(1) True. If the two-sided limit defining \(f'(a)\) exists, the limit through positive \(h\) exists and equals it.
+
+(2) True. For \(h>0\), \(\frac{|h|-0}{h}=1\), so the right derivative at \(0\) is \(1\).
+
+(3) False. The floor function at \(x=0\): for small \(h>0\), \(\lfloor h\rfloor-\lfloor0\rfloor=0\), so the right derivative is \(0\), yet \(\lfloor x\rfloor\) jumps at \(0\). A right derivative only forces continuity from the right.
+
+(4) False. \(f(x)=\sqrt{|x|}\) is continuous at \(0\), but \(\frac{\sqrt h}{h}=\frac{1}{\sqrt h}\to\infty\).
+
+**Answer:** (1) True, (2) True, (3) False, (4) False
+
+@@ 2 | SUBJ | Plane Geometry | Similar Triangles | M | fig | ctx=TF | no=A2
+Suppose a rectangle \(EBFD\) is given and a rhombus \(ABCD\) is inscribed in it so that the point \(A\) is on side \(ED\) of the rectangle. The diagonals of \(ABCD\) intersect at point \(G\). See the indicative figure.
+
+(5) Triangles \(CGD\) and \(DFB\) *must* be similar.
+(6) It *must* be true that \(\dfrac{AC}{BD}=\dfrac{EB}{ED}\).
+(7) Triangle \(CGD\) *cannot* be similar to triangle \(AEB\).
+(8) For *any* given rectangle \(EBFD\), a rhombus \(ABCD\) as described above can be constructed.
+==
+Let \(EB=a\), \(ED=b\) and let the rhombus have side \(c\), so \(EA=b-c\).
+
+(5) True. The diagonals of a rhombus are perpendicular, so \(\angle CGD=90^\circ=\angle DFB\). Since \(CB=CD\), \(\angle CDB=\angle CBD\), and \(\angle CBD=\angle DBF\) because \(C\) lies on \(BF\). So the triangles have two equal angles.
+
+(6) True. From (5), \(\frac{CG}{GD}=\frac{DF}{FB}=\frac ab\). \(G\) is the midpoint of both diagonals, so \(\frac{AC}{BD}=\frac{CG}{GD}=\frac ab=\frac{EB}{ED}\).
+
+(7) False. \(AEB\) is right-angled at \(E\) with \(\tan\angle ABE=\frac{b-c}{a}\), and \(CGD\) has acute angle \(\theta\) at \(D\) with \(\tan\theta=\frac ab\). From \(a^2+(b-c)^2=c^2\), \(b-c=\frac{b^2-a^2}{2b}\). If \(b=\sqrt3\,a\), then \(\frac{b-c}{a}=\frac{2a^2}{2\sqrt3a^2}=\frac{1}{\sqrt3}=\frac ab\), so the triangles are similar (this is the case when \(ABC\) is equilateral).
+
+(8) False. \(AB\) is the hypotenuse of triangle \(AEB\), so \(c=AB\ge EB=a\), and \(c=AD\le ED=b\). So a rectangle with \(EB>ED\) has no such rhombus.
+
+**Answer:** (5) True, (6) True, (7) False, (8) False
+
+@@ 3 | SUBJ | Complex Numbers | Modulus and Argument | E | ctx=TF | no=A3
+This question is about complex numbers.
+
+(9) The complex number \((e^3)^i\) lies in the third quadrant.
+(10) If \(|z_1|-|z_2|=|z_1+z_2|\) for some complex numbers \(z_1\) and \(z_2\), then \(z_2\) must be \(0\).
+(11) For distinct complex numbers \(z_1\) and \(z_2\), the equation \(|(z-z_1)^2|=|(z-z_2)^2|\) has at most \(4\) solutions.
+(12) For each nonzero complex number \(z\), there are more than \(100\) numbers \(w\) such that \(w^{2023}=z\).
+==
+(9) False. \((e^3)^i=e^{3i}=\cos3+i\sin3\) has argument \(3\) radians, between \(\frac\pi2\) and \(\pi\): it lies in the second quadrant.
+
+(10) False. \(z_1=2\), \(z_2=-1\): \(|2|-|-1|=1=|1|\), with \(z_2\ne0\).
+
+(11) False. \(|(z-z_1)^2|=|z-z_1|^2\), so the equation says \(|z-z_1|=|z-z_2|\): every point on the perpendicular bisector of \(z_1z_2\), infinitely many.
+
+(12) True. A nonzero \(z\) has exactly \(2023\) distinct \(2023\)th roots.
+
+**Answer:** (9) False, (10) False, (11) False, (12) True
+
+@@ 4 | SUBJ | Limits and Continuity | Limits at Infinity | M | ctx=TF | no=A4
+(13) \(\lim_{x\to0}e^{\frac1x}=+\infty\).
+(14) The following inequality is true.
+\[\lim_{x\to\infty}\frac{\ln x}{x^{100}}<\lim_{x\to\infty}\frac{\ln x}{x^{\frac{1}{100}}}.\]
+(15) For any positive integer \(n\),
+\[\int_{-n}^{n}x^{2023}\cos(nx)\,dx<\frac{n}{2023}.\]
+(16) There is no polynomial \(p(x)\) for which there is a single line that is tangent to the graph of \(p(x)\) at exactly \(100\) points.
+==
+(13) False. As \(x\to0^-\), \(\frac1x\to-\infty\) and \(e^{1/x}\to0\), so the two-sided limit is not \(+\infty\).
+
+(14) False. Every positive power of \(x\) outgrows \(\ln x\), so both limits are \(0\), and \(0<0\) is false.
+
+(15) True. \(x^{2023}\cos(nx)\) is odd, so the integral over \([-n,n]\) is \(0<\frac{n}{2023}\).
+
+(16) False. \(p(x)=\prod_{i=1}^{100}(x-i)^2\) touches the X-axis at exactly the \(100\) points \(x=1,\ldots,100\), and is tangent to it there.
+
+**Answer:** (13) False, (14) False, (15) True, (16) False
+
+@@ 5 | SUBJ | Inequalities | Comparing Numbers | M | ctx=TF | no=A5
+(17) \(4<\sqrt{5+5\sqrt5}\).
+(18) \(\log_211<\frac{1+\log_261}{2}\).
+(19) \((2023)^{2023}<(2023!)^2\).
+(20) \(92^{100}+93^{100}<94^{100}\).
+==
+(17) True. Squaring, it says \(16<5+5\sqrt5\), i.e. \(11<5\sqrt5\), i.e. \(121<125\).
+
+(18) True. \(\frac{1+\log_261}{2}=\log_2\sqrt{122}\), and \(11=\sqrt{121}<\sqrt{122}\).
+
+(19) True. Pair the factors: \((2023!)^2=\prod_{k=1}^{2023}k(2024-k)\), and \(k(2024-k)-2023=(k-1)(2023-k)\ge0\), with strict inequality for \(1<k<2023\). So \((2023!)^2>2023^{2023}\).
+
+(20) True. Dividing by \(94^{100}\), it says \(\left(1-\frac{2}{94}\right)^{100}+\left(1-\frac{1}{94}\right)^{100}<1\). Using \(1-x<e^{-x}\): the left side is below \(e^{-200/94}+e^{-100/94}<e^{-2}+e^{-1}<0.14+0.37<1\).
+
+**Answer:** (17) True, (18) True, (19) True, (20) True
+
+@@ 6 | SUBJ | Sequences and Series | Convergence of Series | M | ctx=TF | no=A6
+For a sequence \(a_i\) of real numbers, we say that \(\sum a_i\) converges if \(\lim_{n\to\infty}\left(\sum_{i=1}^{n}a_i\right)\) is finite. **In this question all \(a_i>0\).**
+
+(21) If \(\sum a_i\) converges, then \(a_i\to0\) as \(i\to\infty\).
+(22) If \(a_i<\frac1i\) for all \(i\), then \(\sum a_i\) converges.
+(23) If \(\sum a_i\) converges, then \(\sum(-1)^ia_i\) also converges.
+(24) If \(\sum a_i\) does not converge, then \(\sum i\tan(a_i)\) cannot converge.
+==
+(21) True. \(a_n=S_n-S_{n-1}\), and both partial sums tend to the same finite limit.
+
+(22) False. \(a_i=\frac{1}{2i}<\frac1i\), but \(\sum\frac{1}{2i}\) diverges like the harmonic series.
+
+(23) True. Since all \(a_i>0\), \(\sum|(-1)^ia_i|=\sum a_i\) converges, and an absolutely convergent series converges.
+
+(24) False. Take every \(a_i=\pi\). Then \(\sum a_i\) diverges, but \(\tan\pi=0\), so \(\sum i\tan(a_i)=0\) converges.
+
+**Answer:** (21) True, (22) False, (23) True, (24) False
+
+@@ 7 | SUBJ | Polynomials | Division Algorithm | M | ctx=TF | no=A7
+You may use these facts: \(2023=17^2\times7\); long division finds the gcd of two positive integers, and the same procedure finds the gcd of polynomials in one variable with rational, real or complex coefficients.
+
+(25) To divide an *integer* \(b\) by a *nonzero integer* \(d\), define a quotient \(q\) and a remainder \(r\) to be *integers* such that \(b=qd+r\) and \(|r|<|d|\). Such integers \(q\) and \(r\) always exist and are both unique for given \(b\) and \(d\).
+(26) To divide a *polynomial* \(b(x)\) by a *nonzero polynomial* \(d(x)\), define a quotient \(q(x)\) and a remainder \(r(x)\) to be *polynomials* such that \(b=qd+r\) and *degree*\((r)<\)*degree*\((d)\). (Here \(b(x)\) and \(d(x)\) have real coefficients and the \(0\) polynomial is taken to have negative degree by convention.) Such polynomials \(q(x)\) and \(r(x)\) always exist and are both unique for given \(b(x)\) and \(d(x)\).
+(27) Suppose that in the preceding question \(b(x)\) and \(d(x)\) have *rational* coefficients. Then \(q(x)\) and \(r(x)\), if they exist, must also have rational coefficients.
+(28) The least *positive* number in the set
+\[\{(a\times2023^{2020})+(b\times2020^{2023})\}\]
+as \(a\) and \(b\) range over all *integers* is \(3\).
+==
+(25) False. Uniqueness fails: \(1=0\cdot2+1=1\cdot2+(-1)\), and both remainders satisfy \(|r|<2\).
+
+(26) True. Long division gives existence. If \(q_1d+r_1=q_2d+r_2\), then \((q_1-q_2)d=r_2-r_1\); the right side has degree less than \(\deg d\), so \(q_1=q_2\) and then \(r_1=r_2\).
+
+(27) True. Long division of rational polynomials stays within rational coefficients, and by uniqueness (26) that pair is the only pair.
+
+(28) False. The least positive value of \(ax+by\) over integers \(a,b\) is \(\gcd(x,y)\). Here \(2023^{2020}=7^{2020}17^{4040}\) and \(2020^{2023}=2^{4046}5^{2023}101^{2023}\) share no prime, so the least positive value is \(1\).
+
+**Answer:** (25) False, (26) True, (27) True, (28) False
+
+@@ 29 | SUBJ | Probability | Independent Events | E | ctx=C29
+Let the probability that you are able to play the second round be \(\frac ab\), where \(a\) and \(b\) are integers with gcd \(1\). Write the numbers \(a\) and \(b\) separated by a comma. E.g., for probability \(\frac{10}{36}\) you would type 5,18 with no quotations, space, full stop or any other punctuation.
+==
+There is no second round only if all three dice show \(6\) in the first round, with probability \(\left(\frac16\right)^3=\frac{1}{216}\). So the probability is \(1-\frac{1}{216}=\frac{215}{216}\).
+
+**Answer:** 215,216
+
+@@ 30 | NUM | Probability | Independent Events | M | ctx=C29
+Let the probability that you are able to play the second round but not the third round be \(\frac cd\) where \(c\) and \(d\) are integers with gcd \(1\). Write only the integer \(c\) as your answer. E.g., for probability \(\frac{34}{36}\) you would type 17 with no quotations, space, full stop or any other punctuation.
+==
+Follow each die separately. It is gone by the end of round \(2\) with probability \(\frac16+\frac56\cdot\frac16=\frac{11}{36}\). There is no third round exactly when all three dice are gone after two rounds, probability \(\left(\frac{11}{36}\right)^3=\frac{1331}{46656}\). From this remove the case with no second round at all, \(\frac{1}{216}=\frac{216}{46656}\):
+\[\frac{1331-216}{46656}=\frac{1115}{46656}.\]
+\(1115=5\cdot223\) and \(46656=2^6\cdot3^6\), so the fraction is in lowest terms and \(c=1115\).
+
+**Answer: 1115**
+
+@@ 31 | NUM | Three Dimensional Geometry | Plane Parallel to Two Lines | M | ctx=C31
+The plane passing through the origin and not intersecting either of \(\ell_1\) and \(\ell_2\) has equation \(ax+by+cz=d\). Write the value of \(|a+b+c+d|\) where \(a,b,c,d\) are integers with gcd \(=1\).
+==
+A plane missing a line must be parallel to it, so its normal is perpendicular to both directions \((1,-1,0)\) and \((0,1,3)\):
+\[(1,-1,0)\times(0,1,3)=(-3,-3,1).\]
+Through the origin: \(3x+3y-z=0\). It does not contain the lines: \((-9,7,6)\) gives \(-12\ne0\) and \((7,3,4)\) gives \(26\ne0\). So \(|a+b+c+d|=|3+3-1+0|=5\).
+
+**Answer: 5**
+
+@@ 32 | NUM | Three Dimensional Geometry | Shortest Distance Between Lines | M | ctx=C31
+Let \(r\) be the smallest possible RADIUS of a circle that has a point on \(\ell_1\) as well as a point on \(\ell_2\). It is given that \(r^2\) (i.e, the SQUARE of the smallest radius) is an integer. Write the value of \(r^2\).
+==
+A circle through points \(P\) and \(Q\) has diameter at least \(PQ\), and the circle with diameter \(PQ\) achieves it. So the smallest radius is half the shortest distance between the lines. With \(\vec n=(-3,-3,1)\) and the points \((-9,7,6)\), \((7,3,4)\):
+\[d=\frac{|(16,-4,-2)\cdot(-3,-3,1)|}{|\vec n|}=\frac{|-48+12-2|}{\sqrt{19}}=\frac{38}{\sqrt{19}}=2\sqrt{19}.\]
+So \(r=\sqrt{19}\) and \(r^2=19\).
+
+**Answer: 19**
+
+@@ 33 | SUBJ | Application of Derivatives | Maxima and Minima | M | ctx=C33
+Write the least possible value of \(y\) among considered points. If there is no such real number, write NONE (without any spaces or quotation marks or any other punctuation).
+==
+Put \(y=tx\). Then \(t^2x^2+x^3=15tx^2\), and dividing by \(x^2>0\), \(x=15t-t^2\). So the points with \(x>0\) are exactly
+\[x=t(15-t),\qquad y=t^2(15-t),\qquad 0<t<15.\]
+Every such \(y\) is positive, and \(y\to0\) as \(t\to0^+\), but \(y=0\) never occurs. There is no least value.
+
+**Answer:** NONE
+
+@@ 34 | NUM | Application of Derivatives | Maxima and Minima | M | ctx=C33
+Write the largest possible value of \(y\) among considered points. If there is no such real number, write NONE (without any spaces or quotation marks or any other punctuation).
+==
+With the parametrisation \(x=t(15-t)\), \(y=t^2(15-t)=15t^2-t^3\) for \(0<t<15\): \(\frac{dy}{dt}=30t-3t^2=3t(10-t)\), positive on \((0,10)\) and negative on \((10,15)\). So the largest value is at \(t=10\), the point \((50,500)\): \(y=500\).
+
+**Answer: 500**
+
+@@ 41 | SUBJ | Number Theory | Orders and Lifting the Exponent | H | no=B1
+We want to find odd integers \(n>1\) for which \(n\) is a factor of \(2023^n-1\).
+
+(a) Find the two smallest such integers.
+
+(b) Prove that there are infinitely many such integers.
+==
+(a) \(2023\equiv1\pmod3\) (its digit sum is \(7\)), so \(3\mid2023-1\mid2023^3-1\): \(n=3\) works. Odd \(n\) below \(9\) other than \(3\): \(n=5\) needs \(2023^5\equiv1\pmod5\), but \(2023\equiv3\) and \(3^5=243\equiv3\pmod5\), so no; \(n=7\) divides \(2023\), so \(2023^7-1\equiv-1\pmod7\), no. For \(n=9\): \(2023\equiv7\pmod9\), \(7^3=343\equiv1\pmod9\), so \(7^9\equiv1\pmod9\) and \(9\) works. The two smallest are \(3\) and \(9\).
+
+(b) Every power of \(3\) works. Induction: \(3\) works. If \(3^j\mid2023^{3^j}-1\), write \(N=3^j\) and
+\[2023^{3N}-1=\left(2023^N-1\right)\left(2023^{2N}+2023^N+1\right).\]
+The first factor is a multiple of \(3^j\). Each term of the second is \(\equiv1\pmod3\), so it is a multiple of \(3\). Hence \(3^{j+1}\mid2023^{3^{j+1}}-1\).
+
+**Answer:** (a) \(3\) and \(9\); (b) every \(n=3^j\), \(j\ge1\)
+
+@@ 42 | SUBJ | Sequences and Series | Functional Equations | H | no=B2
+Let \(\mathbb Z^+\) denote the set of positive integers. We want to find all functions \(g:\mathbb Z^+\to\mathbb Z^+\) such that the following equation holds for any \(m,n\) in \(\mathbb Z^+\).
+\[g(n+m)=g(n)+nm(n+m)+g(m).\]
+Prove that \(g(n)\) must be of the form \(\sum_{i=0}^{d}c_in^i\) and find the precise necessary and sufficient condition(s) on \(d\) and on the coefficients \(c_0,\ldots,c_d\) for \(g\) to satisfy the required equation.
+==
+Put \(m=1\): \(g(n+1)-g(n)=n(n+1)+g(1)\). Adding these from \(1\) to \(n-1\):
+\[g(n)=n\,g(1)+\sum_{i=1}^{n-1}(i^2+i)=n\,g(1)+\frac{n^3-n}{3}.\]
+So \(g(n)=\frac13n^3+\left(g(1)-\frac13\right)n\), a polynomial.
+
+Conversely, let \(g(n)=\frac13n^3+cn\). Since \((n+m)^3=n^3+m^3+3nm(n+m)\),
+\[g(n+m)-g(n)-g(m)=\tfrac13\cdot3nm(n+m)=nm(n+m),\]
+so the equation holds for every \(c\). It remains that \(g\) takes positive integer values: \(g(n)=\frac{n^3-n}{3}+(c+\tfrac13)n\), and \(3\mid n^3-n\), so this is a positive integer for all \(n\) exactly when \(k=c+\frac13=g(1)\) is a positive integer.
+
+The condition: \(d=3\), \(c_3=\frac13\), \(c_2=c_0=0\), and \(c_1=k-\frac13\) for a positive integer \(k\).
+
+**Answer:** \(g(n)=\frac13n^3+\left(k-\frac13\right)n\) with \(k\) a positive integer: \(d=3\), \(c_3=\frac13\), \(c_2=c_0=0\), \(c_1+\frac13\in\mathbb Z^+\)
+
+@@ 43 | SUBJ | Polynomials | Repeated Roots | H | no=B3
+Suppose that for a given polynomial \(p(x)=x^4+ax^3+bx^2+cx+d\), there is exactly one real number \(r\) such that \(p(r)=0\).
+
+(a) If \(a,b,c,d\) are rational, show that \(r\) must be rational.
+
+(b) If \(a,b,c,d\) are integers, show that \(r\) must be an integer.
+
+Possible hint: Also consider the roots of the derivative \(p'(x)\).
+==
+(a) Non-real roots of a real polynomial come in conjugate pairs, so the number of real roots counted with multiplicity is even. With \(r\) the only real root, its multiplicity is \(2\) or \(4\).
+
+If it is \(4\), \(p(x)=(x-r)^4\) and the coefficient of \(x^3\) is \(-4r=a\), so \(r\) is rational.
+
+If it is \(2\), \(p(x)=(x-r)^2(x-\alpha)(x-\overline\alpha)\) with \(\alpha\) non-real, so \(\alpha\ne\overline\alpha\). The repeated roots of \(p\) are exactly its common roots with \(p'\); here that is \(r\) alone, and \(r\) is a simple root of \(p'\). So \(\gcd(p,p')=x-r\) (monic). The gcd of two rational polynomials, found by repeated division, has rational coefficients. So \(r\) is rational.
+
+(b) \(r=\frac uv\) in lowest terms with \(v>0\) is a root of the monic integer polynomial \(p\). Multiplying \(p(r)=0\) by \(v^4\):
+\[u^4=-v\left(au^3+bu^2v+cuv^2+dv^3\right),\]
+so every prime factor of \(v\) divides \(u\). As \(\gcd(u,v)=1\), \(v=1\) and \(r\) is an integer.
+
+**Answer:** \(r\) is a root of multiplicity \(2\) or \(4\); in both cases \(r\) is rational, and an integer when the coefficients are integers
+
+@@ 44 | SUBJ | Permutations and Combinations | Counting Permutations | H | no=B4
+There are \(n\) students in a class and no two of them have the same height. The students stand in a line, one behind another, in no particular order of their heights.
+
+(a) How many different orders are there in which the shortest student is not in the first position and the tallest student is not in the last position?
+
+(b) The *badness* of an ordering is the largest number \(k\) with the following property. There is at least one student \(X\) such that there are \(k\) students taller than \(X\) standing ahead of \(X\). Find a formula for \(g_k(n)\) = number of orderings of \(n\) students with badness \(k\).
+
+Example: The ordering 64 61 67 63 62 66 65 (the numbers denote heights) has badness \(3\) as the student with height \(62\) has three taller students (with heights \(64\), \(67\) and \(63\)) standing ahead in the line and nobody has more than \(3\) taller students standing ahead.
+
+Possible hints for (b): It may be useful to first count orderings of badness \(1\) and/or to find \(f_k(n)\) = the number of orderings of \(n\) students with badness less than or equal to \(k\).
+==
+(a) Inclusion and exclusion: \((n-1)!\) orders have the shortest first, \((n-1)!\) have the tallest last, and \((n-2)!\) have both (for \(n\ge2\)). So the count is
+\[n!-2(n-1)!+(n-2)!=(n-2)!\left(n^2-3n+3\right).\]
+
+(b) For each student, let \(b\) be the number of taller students ahead. The \(i\)th shortest student has \(n-i\) taller students, so \(0\le b_i\le n-i\). Conversely, the numbers \(b_1,\ldots,b_n\) with \(0\le b_i\le n-i\) determine the line: place the students from tallest to shortest, each one inserted so that exactly \(b_i\) of the already placed (taller) students are ahead of it. So orderings correspond one to one with such sequences, and the badness is \(\max b_i\).
+
+The orderings of badness at most \(k\) are those with every \(b_i\le\min(k,n-i)\):
+\[f_k(n)=\prod_{j=0}^{n-1}\left(\min(k,j)+1\right)=\begin{cases}n!&n\le k+1\\k!\,(k+1)^{n-k}&n\ge k+1\end{cases}\]
+Then \(g_k(n)=f_k(n)-f_{k-1}(n)\). For \(n\ge k\ge1\), \(f_{k-1}(n)=(k-1)!\,k^{n-k+1}=k!\,k^{n-k}\), so
+\[g_k(n)=k!\left((k+1)^{n-k}-k^{n-k}\right),\]
+which is \(0\) when \(n=k\), as it must be; \(g_k(n)=0\) for \(n\le k\), and \(g_0(n)=1\). For example \(g_1(n)=2^{n-1}-1\).
+
+**Answer:** (a) \(n!-2(n-1)!+(n-2)!\); (b) \(g_k(n)=k!\left((k+1)^{n-k}-k^{n-k}\right)\) for \(n\ge k\), and \(0\) for \(n<k\)
+
+@@ 45 | SUBJ | Differentiation | Composite Functions | H | no=B5
+Throughout this question every mentioned function is required to be a differentiable function from \(\mathbb R\) to \(\mathbb R\). The symbol \(\circ\) denotes composition of functions.
+
+(a) Suppose \(f\circ f=f\). Then for each \(x\), one must have \(f'(x)=\) ___ or \(f'(f(x))=\) ___. Complete the sentence and justify.
+
+(b) For a non-constant \(f\) satisfying \(f\circ f=f\), it is known and you may assume that the range of \(f\) must have one of the following forms: \(\mathbb R\), \((-\infty,b]\), \([a,\infty)\) or \([a,b]\). Show that in fact the range must be all of \(\mathbb R\) and deduce that there is a unique such function \(f\). (Possible hints: For each \(y\) in the range of \(f\), what can you say about \(f(y)\)? If the range has a maximum element \(b\) what can you say about the derivative of \(f\)?)
+
+(c) Suppose that \(g\circ g\circ g=g\) and that \(g\circ g\) is a non-constant function. Show that \(g\) must be onto, \(g\) must be strictly increasing or strictly decreasing and that there is a unique such increasing \(g\).
+==
+(a) Differentiate \(f(f(x))=f(x)\) by the chain rule: \(f'(f(x))f'(x)=f'(x)\), i.e. \(f'(x)\left(f'(f(x))-1\right)=0\). So \(f'(x)=0\) or \(f'(f(x))=1\).
+
+(b) If \(y=f(x)\) is in the range, \(f(y)=f(f(x))=f(x)=y\): \(f\) is the identity on its range. The range is an interval with more than one point (\(f\) is non-constant), so at every point of the range the derivative of \(f\), computed inside the range, is \(1\) (one-sided at an endpoint).
+
+Suppose the range has a largest element \(b\). Then \(f(b)=b\) is the maximum value of \(f\), attained at the interior point \(b\) of \(\mathbb R\), so \(f'(b)=0\). But approaching \(b\) from the left through the range, \(\frac{f(b+h)-f(b)}{h}=1\), so \(f'(b)=1\). Contradiction. The same argument rules out a least element \(a\). So the range is \(\mathbb R\), and \(f(y)=y\) for every \(y\): the only such \(f\) is the identity.
+
+(c) Let \(h=g\circ g\). Then \(h\circ h=g\circ(g\circ g\circ g)=g\circ g=h\), and \(h\) is non-constant, so by (b) \(h\) is the identity: \(g(g(x))=x\) for all \(x\).
+
+Every \(x=g(g(x))\) is a value of \(g\), so \(g\) is onto; \(g(x_1)=g(x_2)\) gives \(x_1=g(g(x_1))=g(g(x_2))=x_2\), so \(g\) is one-to-one. A continuous one-to-one function on \(\mathbb R\) is strictly monotonic: if not, there are \(p<q<s\) with \(g(q)\) not between \(g(p)\) and \(g(s)\), and the intermediate value theorem gives a value taken twice.
+
+If \(g\) is increasing and \(g(x)>x\) for some \(x\), then \(x=g(g(x))>g(x)>x\), impossible; likewise \(g(x)<x\) is impossible. So \(g(x)=x\): the identity is the unique increasing \(g\).
+
+**Answer:** (a) \(f'(x)=0\) or \(f'(f(x))=1\); (b) \(f(x)=x\); (c) the increasing \(g\) is \(g(x)=x\)
+
+@@ 46 | SUBJ | Number Theory | Modular Arithmetic | H | no=B6
+Starting with any given positive integer \(a>1\) the following game is played. If \(a\) is a perfect square, take its square root. Otherwise take \(a+3\). Repeat the procedure with the new positive integer (i.e., with \(\sqrt a\) or \(a+3\) depending on the case). The resulting set of numbers is called the *trajectory* of \(a\). For example the set \(\{3,6,9\}\) is a trajectory: it is the trajectory of each of its members.
+
+Which numbers have a finite trajectory? Possible hint: Find the set \(\{n\mid n\text{ is the smallest number in some trajectory }S\}\).
+
+If you wish, you can get partial credit by solving the following simpler questions.
+
+(a) Show that there is no trajectory of cardinality \(1\) or \(2\).
+
+(b) Show that \(\{3,6,9\}\) is the only trajectory of cardinality \(3\).
+
+(c) Show that for any integer \(k\ge3\), there is a trajectory of cardinality \(k\).
+
+(d) Find an infinite trajectory.
+==
+Squares are \(0\) or \(1\) modulo \(3\): \((3j)^2\equiv0\), \((3j\pm1)^2\equiv1\). Adding \(3\) keeps the residue, and the square root of a multiple of \(3\) that is a square is again a multiple of \(3\). The number \(1\) never appears (it would need \(1=\sqrt1\) from \(1\) itself, or \(a\le1\)).
+
+**Main answer: exactly the multiples of \(3\) have a finite trajectory.**
+
+- \(a\equiv2\pmod3\): no number in the trajectory is ever a square, so it is \(a,a+3,a+6,\ldots\), infinite.
+- \(a\equiv0\pmod3\): all numbers stay multiples of \(3\). From \(a\) the game adds \(3\) until the first square \((3j)^2\ge a\), then moves to \(3j\). For \(a>9\), \(3j<\sqrt a+3<a\), so it returns to a smaller multiple of \(3\); repeating, it reaches a multiple of \(3\) that is at most \(9\), and \(3\to6\to9\to3\) cycles. The trajectory is finite.
+- \(a\equiv1\pmod3\): the game adds \(3\) until the first square \(s^2\ge a\) with \(3\nmid s\), then moves to \(s\), where \(2\le s<a\) for \(a\ge4\). If \(s\equiv2\pmod3\), the trajectory is infinite from there. If \(s\equiv1\pmod3\), then \(s\ge4\) and the same step repeats with a smaller number. A decreasing sequence of positive integers cannot go on forever, so eventually \(s\equiv2\pmod3\) and the trajectory is infinite.
+
+(a) A trajectory of one number \(n\) needs \(n\to n\): \(n+3\ne n\), and \(\sqrt n=n\) only for \(n=1\). For two numbers \(\{n,m\}\) the game must go \(n\to m\to n\), one step being \(+3\) and the other a square root: \(m=n+3\), \(n=\sqrt{n+3}\) gives \(n^2-n-3=0\), and \(n=m+3\), \(m=\sqrt{m+3}\) is the same equation; it has no integer root.
+
+(b) A finite trajectory comes from a multiple of \(3\), and by the main answer it contains the cycle \(\{3,6,9\}\). So a finite trajectory with \(3\) elements is exactly \(\{3,6,9\}\).
+
+(c) Repeatedly square \(6\): the trajectory of \(6^{2^j}\) is \(\{6^{2^j},6^{2^{j-1}},\ldots,36,6,9,3\}\), each number a square of the next until \(6\). It has \(j+3\) elements, so every \(k\ge3\) occurs.
+
+(d) The trajectory of \(2\): \(\{2,5,8,11,\ldots\}\), all numbers \(\equiv2\pmod3\).
+
+**Answer:** exactly the multiples of \(3\) have a finite trajectory (each contains the cycle \(\{3,6,9\}\)); e.g. \(\{2,5,8,\ldots\}\) is infinite

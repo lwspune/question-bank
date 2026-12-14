@@ -1,0 +1,234 @@
+@@ 1 | SUBJ | Mathematical Reasoning | Logical Puzzles | E | no=A1
+Four children K, L, M and R are about to run a race. They make some predictions as follows.
+
+K says: M will win. Myself will come second.
+R says: M will come second. L will be third.
+M says: L will be last. R will be second.
+
+After the race, it turns out that each person has made exactly one correct and one incorrect prediction. Write the result of the race in the order from first to the last.
+==
+Suppose K came second. Then "M second" is wrong, so R's other claim holds: L third. Then "L last" is wrong, so M's other claim must hold: R second. But K is second. Contradiction.
+
+So K was not second, and K's other claim holds: M won. Then "M second" is wrong, so L was third; then "L last" is wrong, so R was second, and K was last. Each child has exactly one correct prediction.
+
+**Answer:** M, R, L, K
+
+@@ 2 | SUBJ | Statistics | Percentage Change | E | no=A2
+A country's GDP grew by \(7.8\%\) within a period. During the same period the country's per-capita-GDP (\(=\) ratio of GDP to the total population) increased by \(10\%\). During this period, the total population of the country *increased/decreased* by ___ \(\%\). (Choose the correct option and fill in the blank if possible.)
+==
+Population \(=\frac{\text{GDP}}{\text{per-capita GDP}}\), so it was multiplied by
+\[\frac{1.078}{1.1}=0.98.\]
+
+**Answer:** decreased by \(2\%\)
+
+@@ 3 | SUBJ | Number Theory | Euler's Totient Function | M | no=A3
+You are told that \(n=110179\) is the product of two primes \(p\) and \(q\). The number of positive integers less than \(n\) that are relatively prime to \(n\) (i.e. those \(m\) such that \(\gcd(m,n)=1\)) is \(109480\). Write the value of \(p+q\). Then write the values of \(p\) and \(q\).
+==
+The numbers below \(n=pq\) coprime to it number \((p-1)(q-1)=pq-(p+q)+1\). So
+\[p+q=110179-109480+1=700.\]
+Then \(p,q\) are the roots of \(t^2-700t+110179=0\): the discriminant is \(490000-440716=49284=222^2\), so the roots are \(\frac{700\pm222}{2}=461,239\).
+
+**Answer:** \(p+q=700\); \(p=239\), \(q=461\)
+
+@@ 4 | SUBJ | Permutations and Combinations | Multinomial Coefficients | M | no=A4
+A *step* starting at a point \(P\) in the \(XY\)-plane consists of moving by *one unit* from \(P\) in one of three directions: directly to the right or in the direction of one of the two rays that make the angle of \(\pm120^\circ\) with positive \(X\)-axis. (An opposite move, i.e. to the left/southeast/northeast, is not allowed.) A *path* consists of a number of such steps, each new step starting where the previous step ended. Points and steps in a path may repeat.
+
+Find the number of paths starting at \((1,0)\) and ending at \((2,0)\) that consist of
+(i) exactly \(6\) steps
+(ii) exactly \(7\) steps.
+==
+Let the step vectors be \(\mathbf u=(1,0)\), \(\mathbf v=\left(-\frac12,\frac{\sqrt3}2\right)\), \(\mathbf w=\left(-\frac12,-\frac{\sqrt3}2\right)\); \(\mathbf u+\mathbf v+\mathbf w=\mathbf0\), and any two of them are independent. With \(a,b,c\) steps of each kind, the path must satisfy \(a\mathbf u+b\mathbf v+c\mathbf w=\mathbf u\), i.e. \((a-1)\mathbf u+b\mathbf v+c\mathbf w=\mathbf 0\), which forces \(a-1=b=c\). So the number of steps is \(a+b+c=3b+1\).
+
+(i) \(6\) is not of the form \(3b+1\): no paths.
+
+(ii) \(7\) steps: \(b=c=2\), \(a=3\). The order of the steps is free: \(\frac{7!}{3!\,2!\,2!}=210\).
+
+**Answer:** (i) \(0\); (ii) \(210\)
+
+@@ 5 | SUBJ | Complex Numbers | Roots of Unity | M | no=A5
+Find the value of the following sum of \(100\) terms. (Possible hint: also consider the same sum with \(\sin^2\) instead of \(\cos^2\).)
+\[\cos^2\left(\frac{\pi}{101}\right)+\cos^2\left(\frac{2\pi}{101}\right)+\cos^2\left(\frac{3\pi}{101}\right)+\cdots+\cos^2\left(\frac{99\pi}{101}\right)+\cos^2\left(\frac{100\pi}{101}\right).\]
+==
+Let \(\theta=\frac\pi{101}\), \(C=\sum_{k=1}^{100}\cos^2k\theta\) and \(S=\sum_{k=1}^{100}\sin^2k\theta\). Then \(C+S=100\) and
+\[C-S=\sum_{k=1}^{100}\cos2k\theta=\mathrm{Re}\sum_{k=1}^{100}e^{2\pi ik/101}=-1,\]
+because the \(101\) roots of unity add to \(0\) and the one left out is \(1\). So \(C=\frac{100-1}{2}=\frac{99}{2}\).
+
+**Answer:** \(\frac{99}{2}\)
+
+@@ 6 | NUM | Limits and Continuity | Continuity | M | no=A6
+A function \(f(x)\) is defined by the following formulas
+\[f(x)=\begin{cases}x^2+1 & \text{when }x\text{ is irrational},\\ \tan(x) & \text{when }x\text{ is rational}.\end{cases}\]
+At how many \(x\) in the interval \([0,4\pi]\) is \(f(x)\) continuous?
+==
+Every interval contains rationals and irrationals, and both formulas are continuous where defined. So \(f\) is continuous at \(a\) exactly when the two formulas have the same limit there, i.e. when \(\tan a\) is defined and \(\tan a=a^2+1\). (At odd multiples of \(\frac\pi2\), \(\tan\) is unbounded nearby, so \(f\) is not continuous.)
+
+Let \(h(x)=\tan x-x^2-1\). Where \(h(x)=0\),
+\[h'(x)=1+\tan^2x-2x=1+(x^2+1)^2-2x=x^4+x^2+(x-1)^2+1>0,\]
+so on each branch of \(\tan\) the graph of \(h\) crosses \(0\) at most once. Since \(x^2+1>0\), a root needs \(\tan x>0\), i.e. \(x\) in \(\left[0,\frac\pi2\right),\left(\pi,\frac{3\pi}2\right),\left(2\pi,\frac{5\pi}2\right),\left(3\pi,\frac{7\pi}2\right)\). On each of these \(\tan x\) rises from \(0\) to \(+\infty\) while \(x^2+1\) stays finite and positive, so there is exactly one root in each.
+
+**Answer: 4**
+
+@@ 7 | SUBJ | Number Theory | Divisibility | M | no=A7
+We want to construct a nonempty and proper subset \(S\) of the set of non-negative integers. This set must have the following properties. For any \(m\) and any \(n\),
+\[\text{if }m\in S\text{ and }n\in S\text{ then }m+n\in S\qquad\text{and}\qquad\text{if }m\in S\text{ and }m+n\in S\text{ then }n\in S.\]
+State if each statement is true or false.
+(i) \(0\) must be in \(S\).
+(ii) \(1\) cannot be in \(S\).
+(iii) There are only finitely many ways to construct such a subset \(S\).
+(iv) There is such a subset \(S\) that contains both \(2015^{2016}\) and \(2016^{2015}\).
+==
+(i) True: take any \(m\in S\); \(m\) and \(m+0\) are in \(S\), so \(0\in S\).
+
+Such sets are exactly \(S=d\,\mathbb Z_{\ge0}\) for \(d=0\) (i.e. \(\{0\}\)) or \(d\ge2\). Indeed, let \(d\) be the least positive element of \(S\) (if any). Adding \(d\) repeatedly gives every multiple of \(d\). For \(m\in S\) write \(m=qd+r\), \(0\le r<d\): \(qd\in S\) and \(qd+r\in S\), so \(r\in S\), forcing \(r=0\). Conversely each \(d\,\mathbb Z_{\ge0}\) has both properties, and it is proper unless \(d=1\).
+
+(ii) True: \(d=1\) gives all non-negative integers, not proper.
+(iii) False: \(d=2,3,4,\ldots\) give infinitely many.
+(iv) False: \(d\) would divide both, but \(2015=5\cdot13\cdot31\) and \(2016=2^5\cdot3^2\cdot7\) share no prime, so \(d=1\).
+
+**Answer:** TTFF
+
+@@ 8 | SUBJ | Polynomials | Polynomial Identities | E | no=A8
+A function \(g\) satisfies the property that \(g(k)=3k+5\) for each of the \(15\) integer values of \(k\) in \([1,15]\). State if each statement is true or false.
+(i) If \(g(x)\) is a linear polynomial, then \(g(x)=3x+5\).
+(ii) \(g\) cannot be a polynomial of degree \(10\).
+(iii) \(g\) cannot be a polynomial of degree \(20\).
+(iv) If \(g\) is differentiable, then \(g\) must be a polynomial.
+==
+(i) True: a line is fixed by two of its points.
+
+(ii) True: if \(g\) is a polynomial of degree \(10\), then \(g(x)-(3x+5)\) has degree at most \(10\) and \(15\) roots, so it is \(0\) and \(g\) has degree \(1\).
+
+(iii) False: \(g(x)=3x+5+x^5(x-1)(x-2)\cdots(x-15)\) has degree \(20\).
+
+(iv) False: \(g(x)=3x+5+\sin(\pi x)\) is differentiable and fits the data, but is not a polynomial.
+
+**Answer:** TTFF
+
+@@ 9 | SUBJ | Application of Derivatives | Mean Value Theorem | H | no=A9
+Given a continuous function \(f\), define the following subsets of the set \(\mathbb R\) of real numbers.
+
+\(T\) = set of slopes of all possible tangents to the graph of \(f\).
+\(S\) = set of slopes of all possible secants, i.e. lines joining two points on the graph of \(f\).
+
+State if each statement is true or false.
+(i) If \(f\) is differentiable, then \(S\subset T\).
+(ii) If \(f\) is differentiable, then \(T\subset S\).
+(iii) If \(T=S=\mathbb R\), then \(f\) must be differentiable everywhere.
+(iv) Suppose \(0\) and \(1\) are in \(S\). Then every number between \(0\) and \(1\) must also be in \(S\).
+==
+(i) True: by the mean value theorem each secant slope is \(f'(c)\) for some \(c\).
+
+(ii) False: for \(f(x)=x^3\), \(0=f'(0)\in T\), but every secant slope is \(\frac{a^3-b^3}{a-b}=a^2+ab+b^2>0\).
+
+(iv) True: the slope \(\frac{f(b)-f(a)}{b-a}\) is a continuous function on the connected set \(\{(a,b):a<b\}\), so its values form an interval.
+
+(iii) False. Take \(f(x)=x^4-2x^2+|x|\), not differentiable at \(0\). For \(x>0\), \(f'(x)=4x^3-4x+1\) takes every value from its minimum \(1-\frac{8}{3\sqrt3}<0\) up to \(+\infty\); for \(x<0\), \(f'(x)=4x^3-4x-1\) takes every value from \(-\infty\) up to its maximum \(\frac{8}{3\sqrt3}-1>0\). So \(T=\mathbb R\). Secants over short intervals on either side have slopes as large or as small as we like, and by (iv) \(S\) is an interval, so \(S=\mathbb R\).
+
+**Answer:** TFFT
+
+@@ 10 | SUBJ | Plane Geometry | Angle Bisectors | H | fig | no=A10
+You are given a triangle \(ABC\), a point \(D\) on segment \(AC\), a point \(E\) on segment \(AB\) and a point \(F\) on segment \(BC\). Let \(BD\) and \(CE\) intersect in point \(P\). Join \(P\) with \(F\). Suppose that \(\angle EPB=\angle BPF=\angle FPC=\angle CPD\) and \(PD=PE=PF\). (See an indicative figure. It may not be the only such figure, so measuring it may be misleading.) State if each statement is true or false.
+(i) \(AP\) must bisect \(\angle BAC\).
+(ii) \(\triangle ABC\) must be isosceles.
+(iii) \(A,P,F\) must be collinear.
+(iv) \(\angle BAC\) must be \(60^\circ\).
+==
+\(E,P,C\) are collinear, so \(\angle EPB+\angle BPF+\angle FPC=180^\circ\) and each of the four equal angles is \(60^\circ\). Then \(\angle BPC=120^\circ\) and \(\angle EPD=360^\circ-4\cdot60^\circ=120^\circ\).
+
+Triangles \(EPB\) and \(FPB\) have \(PE=PF\), a common side \(PB\) and equal angles at \(P\), so they are congruent: \(\angle EBP=\angle FBP\), and \(BP\) bisects \(\angle B\). In the same way \(CP\) bisects \(\angle C\). So \(P\) is the incentre and (i) is true. Also \(\angle BPC=90^\circ+\frac{\angle A}{2}=120^\circ\), so \(\angle A=60^\circ\): (iv) is true.
+
+Conversely, take any triangle with \(\angle A=60^\circ\), the bisectors \(BD\) and \(CE\) meeting at the incentre \(P\), and \(F\) on \(BC\) with \(\angle BPF=60^\circ\). The four angles at \(P\) are \(60^\circ\); \(AEPD\) is cyclic (\(60^\circ+120^\circ=180^\circ\)) and \(AP\) bisects \(\angle A\), so \(PE=PD\); and the congruence above gives \(PF=PE\). Such a triangle need not be isosceles, so (ii) is false. And \(A,P,F\) are collinear only if \(\angle APB+\angle BPF=180^\circ\), i.e. \(90^\circ+\frac{\angle C}{2}+60^\circ=180^\circ\), \(\angle C=60^\circ\), which need not hold: (iii) is false.
+
+**Answer:** TFFT
+
+@@ 41 | SUBJ | Probability | Bayes' Theorem | M | no=B1
+Out of the \(14\) students taking a test, \(5\) are well prepared, \(6\) are adequately prepared and \(3\) are poorly prepared. There are \(10\) questions on the test paper. A well prepared student can answer \(9\) questions correctly, an adequately prepared student can answer \(6\) questions correctly and a poorly prepared student can answer only \(3\) questions correctly.
+
+*For each probability below, write your final answer as a rational number in lowest form.*
+
+(a) If a randomly chosen student is asked two distinct randomly chosen questions from the test, what is the probability that the student will answer both questions correctly?
+*Note*: The student and the questions are chosen independently of each other. "Random" means that each individual student/each pair of questions is equally likely to be chosen.
+
+(b) Now suppose that a student *was* chosen at random and asked two randomly chosen questions from the exam, and moreover *did* answer both questions correctly. Find the probability that the chosen student was well prepared.
+==
+There are \(\binom{10}{2}=45\) pairs of questions. A student who can answer \(c\) questions gets both right with probability \(\binom c2/45\): \(\frac{36}{45}\), \(\frac{15}{45}\), \(\frac{3}{45}\) for the three groups.
+
+(a) By total probability,
+\[P(\text{both right})=\frac{5\cdot36+6\cdot15+3\cdot3}{14\cdot45}=\frac{279}{630}=\frac{31}{70}.\]
+(b) By Bayes' theorem,
+\[P(\text{well prepared}\mid\text{both right})=\frac{5\cdot36}{5\cdot36+6\cdot15+3\cdot3}=\frac{180}{279}=\frac{20}{31}.\]
+
+**Answer:** (a) \(\frac{31}{70}\); (b) \(\frac{20}{31}\)
+
+@@ 42 | SUBJ | Conic Sections | Parabola | H | no=B2
+By definition the region *inside* the parabola \(y=x^2\) is the set of points \((a,b)\) such that \(b\ge a^2\). We are interested in those circles all of whose points are in this region. A *bubble at a point* \(P\) on the graph of \(y=x^2\) is the *largest* such circle that contains \(P\). (You may assume the fact that there is a *unique* such circle at any given point on the parabola.)
+(a) A bubble at some point on the parabola has radius \(1\). Find the center of this bubble.
+(b) Find the radius of the smallest possible bubble at some point on the parabola. Justify.
+==
+**Circles centred on the axis.** For a circle with centre \((0,k)\), the squared distance to a point \((x,x^2)\) of the parabola is \(x^2+(x^2-k)^2=u+(u-k)^2\) with \(u=x^2\ge0\). Its least value is \(k-\frac14\) at \(u=k-\frac12\) when \(k\ge\frac12\), and \(k^2\) at \(u=0\) when \(k<\frac12\). So the largest circle about \((0,k)\) inside the region has radius \(\sqrt{k-\frac14}\) for \(k\ge\frac12\), touching the parabola at \(\left(\pm\sqrt{k-\frac12},\,k-\frac12\right)\).
+
+**The bubble at \(P=(t,t^2)\).** A circle inside the region through \(P\) touches the parabola at \(P\), so its centre lies on the normal at \(P\), along \((-2t,1)\); this normal meets the axis at \(\left(0,t^2+\frac12\right)\). By the above, the circle \(\Gamma\) about \(\left(0,t^2+\frac12\right)\) of radius \(\sqrt{t^2+\frac14}\) lies in the region and passes through \(P\) (and \((-t,t^2)\)). A larger circle tangent at \(P\) contains \(\Gamma\) and meets it only at \(P\), so for \(t\ne0\) it has \((-t,t^2)\) strictly inside, hence also points just outside the parabola there. For \(t=0\), a circle about \((0,s)\) of radius \(s>\frac12\) has squared distance \(x^4+(1-2s)x^2+s^2<s^2\) to nearby points \((x,x^2)\), so it pokes out. So \(\Gamma\) is the bubble, with radius \(\sqrt{t^2+\frac14}\) and centre \(\left(0,t^2+\frac12\right)\).
+
+(a) \(t^2+\frac14=1\) gives \(t^2=\frac34\) and centre \(\left(0,\frac54\right)\).
+
+(b) \(\sqrt{t^2+\frac14}\ge\frac12\), with equality at the vertex \(t=0\). The smallest bubble has radius \(\frac12\).
+
+**Answer:** (a) \(\left(0,\frac54\right)\); (b) \(\frac12\)
+
+@@ 43 | SUBJ | Definite Integration | Bounds of Definite Integrals | M | no=B3
+Consider the function \(f(x)=x^{\cos(x)+\sin(x)}\) defined for \(x\ge0\).
+(a) Prove that
+\[0.4\le\int_0^1f(x)\,dx\le0.5.\]
+(b) Suppose the graph of \(f(x)\) is being traced on a computer screen with the uniform speed of \(1\) cm per second (i.e., this is how fast the length of the curve is increasing). Show that at the moment the point corresponding to \(x=1\) is being drawn, the \(x\) coordinate is increasing at the rate of
+\[\frac{1}{\sqrt{2+\sin(2)}}\text{ cm per second.}\]
+==
+(a) On \([0,1]\), \(\cos x+\sin x=\sqrt2\sin\left(x+\frac\pi4\right)\) lies between \(1\) and \(\sqrt2\), since \(x+\frac\pi4\in\left[\frac\pi4,1+\frac\pi4\right]\subset\left[\frac\pi4,\frac{3\pi}4\right]\). For \(0\le x\le1\), a larger exponent gives a smaller power, so \(x^{\sqrt2}\le f(x)\le x\). Integrating,
+\[0.4<\sqrt2-1=\frac{1}{1+\sqrt2}\le\int_0^1f\le\frac12.\]
+(b) If \(\ell\) is the length of the curve drawn so far, \(\frac{d\ell}{dx}=\sqrt{1+f'(x)^2}\) and \(\frac{d\ell}{dt}=1\), so \(\frac{dx}{dt}=\frac{1}{\sqrt{1+f'(x)^2}}\). With \(\ln f=(\cos x+\sin x)\ln x\),
+\[f'(x)=f(x)\left((\cos x-\sin x)\ln x+\frac{\cos x+\sin x}{x}\right),\]
+so \(f'(1)=\cos1+\sin1\) and \(1+f'(1)^2=1+1+2\sin1\cos1=2+\sin2\). Hence \(\frac{dx}{dt}=\frac{1}{\sqrt{2+\sin2}}\) cm per second.
+
+**Answer:** proved
+
+@@ 44 | SUBJ | Sequences and Series | Arithmetic Progression | M | no=B4
+Let \(A\) be a non-empty finite sequence of \(n\) distinct integers \(a_1<a_2<\cdots<a_n\). Define
+\[A+A=\{a_i+a_j\mid1\le i,j\le n\},\]
+i.e., the set of all pairwise sums of numbers from \(A\). E.g., for \(A=\{1,4\}\), \(A+A=\{2,5,8\}\).
+(a) Show that \(|A+A|\ge2n-1\). Here \(|A+A|\) means the number of elements in \(A+A\).
+(b) Prove that \(|A+A|=2n-1\) if and only if the sequence \(A\) is an arithmetic progression.
+(c) Find a sequence \(A\) of the form \(0<1<a_3<\cdots<a_{10}\) such that \(|A+A|=20\).
+==
+(a) The chain
+\[2a_1<a_1+a_2<2a_2<a_2+a_3<2a_3<\cdots<a_{n-1}+a_n<2a_n\]
+has \(2n-1\) distinct members of \(A+A\).
+
+(b) If \(a_i=a_1+(i-1)d\), every sum is \(2a_1+md\) with \(0\le m\le2n-2\): exactly \(2n-1\) values. Conversely, if \(|A+A|=2n-1\), the chain above is all of \(A+A\). For \(2\le i\le n-1\), the sum \(a_{i-1}+a_{i+1}\) lies strictly between \(a_{i-1}+a_i\) and \(a_i+a_{i+1}\), and the only chain member there is \(2a_i\). So \(a_{i-1}+a_{i+1}=2a_i\) for each \(i\): an arithmetic progression.
+
+(c) \(A=0,1,2,3,4,5,6,7,8,10\). The sums of \(0,\ldots,8\) are \(0,\ldots,16\); adding \(10\) to them gives \(10,\ldots,18\), contributing the new values \(17,18\); and \(10+10=20\). That is \(17+2+1=20\) values.
+
+**Answer:** (a), (b) proved; (c) \(0,1,2,3,4,5,6,7,8,10\)
+
+@@ 45 | SUBJ | Polynomials | Remainder Theorem | H | no=B5
+Find a polynomial \(p(x)\) that simultaneously has both the following properties.
+(i) When \(p(x)\) is divided by \(x^{100}\) the remainder is the constant polynomial \(1\).
+(ii) When \(p(x)\) is divided by \((x-2)^3\) the remainder is the constant polynomial \(2\).
+==
+Try \(p(x)=1+x^{100}q(x)\), which satisfies (i) for any polynomial \(q\). Condition (ii) says \(p(x)-2=x^{100}q(x)-1\) is divisible by \((x-2)^3\), i.e. \(x^{100}q(x)=1+O(h^3)\) in powers of \(h=x-2\). Now
+\[x^{100}=2^{100}\left(1+\frac h2\right)^{100}=2^{100}\left(1+50h+\frac{4950}{4}h^2+\cdots\right)=2^{100}\left(1+50h+\frac{2475}{2}h^2+\cdots\right).\]
+Since \((1+ah+bh^2)^{-1}=1-ah+(a^2-b)h^2+\cdots\), take \(q=2^{-100}\left(1-50h+\left(2500-\frac{2475}{2}\right)h^2\right)\):
+\[p(x)=1+\frac{x^{100}}{2^{100}}\left(1-50(x-2)+\frac{2525}{2}(x-2)^2\right).\]
+(Another way: any \(p\) whose derivative is a multiple of \(x^{99}(x-2)^2\) leaves constant remainders, e.g. \(p(x)=A\left(\frac{x^{102}}{102}-\frac{4x^{101}}{101}+\frac{4x^{100}}{100}\right)+1\) with \(A\) chosen so that \(p(2)=2\).)
+
+**Answer:** \(p(x)=1+\frac{x^{100}}{2^{100}}\left(1-50(x-2)+\frac{2525}{2}(x-2)^2\right)\)
+
+@@ 46 | SUBJ | Number Theory | Diophantine Equations | H | no=B6
+Find all pairs \((p,n)\) of positive integers where \(p\) is a prime number and \(p^3-p=n^7-n^3\).
+==
+Write the equation as \(p(p-1)(p+1)=n^3(n-1)(n+1)(n^2+1)\). For \(n=1\) the right side is \(0\), impossible, so \(n\ge2\) and the right side is at least \(120\). The prime \(p\) divides one of \(n\), \(n-1\), \(n+1\), \(n^2+1\).
+
+- If \(p\mid n(n-1)(n+1)\) then \(p\le n+1\), and \(p^3-p\le(n+1)^3<n^3(n^4-1)\) for \(n\ge2\) (at \(n=2\): \(27<120\)). Impossible.
+- So \(p\mid n^2+1\); write \(n^2+1=kp\). Dividing the equation by \(p\): \(p^2-1=kn^3(n^2-1)\). Multiplying by \(k^2\): \((n^2+1)^2-k^2=k^3n^3(n^2-1)\), so \(n^3(n^2-1)\le k^3n^3(n^2-1)<(n^2+1)^2\).
+
+For \(n\ge3\), \(n^3(n^2-1)-(n^2+1)^2=n^4(n-1)-n^3-2n^2-1\ge n^3(2n-1)-2n^2-1>0\), a contradiction. So \(n=2\): \(k^3\cdot24<25\) gives \(k=1\) and \(p=n^2+1=5\). Check: \(125-5=120=128-8\).
+
+**Answer:** \((p,n)=(5,2)\) only

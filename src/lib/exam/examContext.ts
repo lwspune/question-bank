@@ -82,6 +82,7 @@ export type ExamSlug =
   | "wbjee"
   | "nest"
   | "isi-bstat-bmath"
+  | "cmi-entrance"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -1407,6 +1408,21 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "ISI B.Stat and B.Math", // must match the `exams` DB row exactly
     hasMocks: true, // one mock per UGA year (isi-uga-2017 ... isi-uga-2024), MOCKS.md
     mixedFormats: true, // UGA is MCQ, UGB written proofs
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "cmi-entrance",
+    // Chennai Mathematical Institute's BSc entrance (Maths, CS, Physics), sat after Class 12:
+    // Part A short answers and true/false, Part B written proofs, all Mathematics. CMI's own
+    // papers 2012-2025 (15 papers; 2022 held twice), each keyed and checked against the
+    // solutions CMI publishes (scripts/inst/). No mocks: Part B is proofs. Added 2026-12-14.
+    tier: "senior",
+    goal: "science",
+    displayName: "CMI Entrance",
+    examName: "CMI Entrance", // must match the `exams` DB row exactly
+    mixedFormats: true, // short answers, true/false sets and written proofs
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

@@ -1,0 +1,247 @@
+@@ 1 | SUBJ | Sequences and Series | Arithmetic Mean | E | no=A1
+Ten people sitting around a circular table decide to donate some money for charity. You are told that the amount donated by each person was the average of the money donated by the two persons sitting adjacent to him/her. One person donated Rs. \(500\). Choose the correct option for each of the following two questions. Write your answers as a sequence of two letters (a/b/c/d).
+
+What is the total amount donated by the \(10\) people?
+(a) exactly Rs. \(5000\)
+(b) less than Rs. \(5000\)
+(c) more than Rs. \(5000\)
+(d) not possible to decide among the above three options.
+
+What is the maximum amount donated by an individual?
+(a) exactly Rs. \(500\)
+(b) less than Rs. \(500\)
+(c) more than Rs. \(500\)
+(d) not possible to decide among the above three options.
+==
+Let \(M\) be the largest donation and pick a person who gave \(M\). Their two neighbours average \(M\) and neither gave more than \(M\), so both gave exactly \(M\). Repeating around the table, everyone gave \(M\). Since one person gave Rs. \(500\), everyone did: the total is exactly Rs. \(5000\) and the maximum is exactly Rs. \(500\).
+
+**Answer:** a, a
+
+@@ 2 | SUBJ | Mathematical Reasoning | Ordering | M | no=A2
+Consider all finite letter-strings formed by using only two letters A and B. We consider the usual dictionary order on these strings. See below for the formal rule with examples.
+
+Formal rule: To compare two strings \(w_1\) and \(w_2\), read them from left to right. We say "\(w_1\) is smaller than \(w_2\)" or "\(w_1<w_2\)" if the first letter in which \(w_1\) and \(w_2\) differ is A in \(w_1\) and B in \(w_2\) (for example, ABAA \(<\) ABB by looking at the third letters) or if \(w_2\) is obtained by appending some letters at the end of \(w_1\) (e.g. AB \(<\) ABAA).
+
+For each of the statements below, state if it is true or false. Write your answers as a sequence of three letters (T for True and F for False) in correct order.
+(a) Let \(w\) be an arbitrary string. There exists a unique string \(y\) satisfying both the following properties: (i) \(w<y\) and (ii) there is no string \(x\) with \(w<x<y\).
+(b) It is possible to give an infinite decreasing sequence of strings, i.e. a sequence \(w_1,w_2,\ldots\), such that \(w_{i+1}<w_i\) for each positive integer \(i\).
+(c) Fewer than \(50\) strings are smaller than ABBABABB.
+==
+(a) True: \(y=w\)A. Any \(x>w\) either extends \(w\) (then \(x\) is \(w\)A or longer, so \(x\ge w\)A) or first differs from \(w\) with a B where \(w\) has an A (then \(x>w\)A as well). So nothing lies strictly between \(w\) and \(w\)A, and any other \(y>w\) has \(w\)A in between.
+
+(b) True: B \(>\) AB \(>\) AAB \(>\) AAAB \(>\cdots\), each step by the first letter where they differ.
+
+(c) False: A, AA, AAA, \(\ldots\) are all smaller than ABBABABB, infinitely many.
+
+**Answer:** TTF
+
+@@ 3 | SUBJ | Number Theory | Prime Factorisation | M | no=A3
+A positive integer \(n\) is called a *magic number* if it has the following property: if \(a\) and \(b\) are two positive numbers that are not coprime to \(n\) then \(a+b\) is also not coprime to \(n\). For example, \(2\) is a magic number, because sum of any two even numbers is also even. Which of the following are magic numbers? Write your answers as a sequence of four letters (Y for Yes and N for No) in correct order.
+(i) \(129\) (ii) \(128\) (iii) \(127\) (iv) \(100\).
+==
+A prime power \(p^k\) is magic: not coprime to it means divisible by \(p\), and a sum of two multiples of \(p\) is a multiple of \(p\).
+
+If \(n\) has two different prime factors, let \(p\) be one of them and \(P\) the product of the others. Then \(p\) and \(P\) are not coprime to \(n\), but \(p+P\) is: a prime of \(n\) dividing it would divide both \(p\) and \(P\). So \(n\) is not magic.
+
+\(129=3\cdot43\): no. \(128=2^7\): yes. \(127\) is prime: yes. \(100=2^2\cdot5^2\): no.
+
+**Answer:** NYYN
+
+@@ 4 | SUBJ | Differentiation | Differentiability | E | no=A4
+Let \(A,B\) and \(C\) be unknown constants. Consider the function \(f(x)\) defined by
+\[f(x)=\begin{cases}Ax^2+Bx+C & \text{when }x\le0,\\ \ln(5x+1) & \text{when }x>0.\end{cases}\]
+Write the values of the constants \(A,B\) and \(C\) such that \(f''(x)\), i.e., the double derivative of \(f\), exists for all real \(x\). If this is not possible, write "not possible". If some of the constants cannot be uniquely determined, write "not unique" for each such constant.
+==
+Only \(x=0\) needs checking.
+
+- Continuity: \(C=\ln1=0\).
+- \(f'(0)\): left derivative \(B\), right derivative \(\frac{5}{5x+1}\big|_{0}=5\), so \(B=5\).
+- \(f''(0)\): the derivative of \(f'\) from the left is \(2A\), from the right \(-\frac{25}{(5x+1)^2}\big|_0=-25\), so \(A=-\frac{25}{2}\).
+
+**Answer:** \(A=-\frac{25}{2}\), \(B=5\), \(C=0\)
+
+@@ 5 | SUBJ | Polynomials | Roots and Coefficients | M | no=A5
+Consider the polynomial \(p(x)=(x+a_1)(x+a_2)\cdots(x+a_{10})\) where \(a_i\) is a real number for each \(i=1,\ldots,10\). Suppose all of the eleven coefficients of \(p(x)\) are positive. For each of the following statements, decide if it is true or false. Write your answers as a sequence of four letters (T/F) in correct order.
+(i) The polynomial \(p(x)\) must have a global minimum.
+(ii) Each \(a_i\) must be positive.
+(iii) All real roots of \(p'(x)\) must be negative.
+(iv) All roots of \(p'(x)\) must be real.
+==
+(i) True: the degree is even and the leading coefficient positive, so \(p(x)\to+\infty\) at both ends and a continuous function then has a global minimum.
+
+(ii) True: with positive coefficients, \(p(x)>0\) for \(x\ge0\), so every root \(-a_i\) is negative.
+
+(iii) True: \(p'\) also has positive coefficients, so \(p'(x)>0\) for \(x\ge0\).
+
+(iv) True: \(p\) has \(10\) real roots counted with multiplicity. By Rolle's theorem \(p'\) has a root strictly between consecutive distinct roots, and a root of multiplicity \(m\) of \(p\) is a root of multiplicity \(m-1\) of \(p'\). This accounts for all \(9\) roots of \(p'\).
+
+**Answer:** TTTT
+
+@@ 6 | SUBJ | Conic Sections | Circle | M | no=A6
+Fill in the blanks. Let \(C_1\) be the circle with center \((-8,0)\) and radius \(6\). Let \(C_2\) be the circle with center \((8,0)\) and radius \(2\). Given a point \(P\) outside both circles, let \(\ell_i(P)\) be the length of a tangent segment from \(P\) to circle \(C_i\). The locus of all points \(P\) such that \(\ell_1(P)=3\,\ell_2(P)\) is a circle with radius ___ and center at ( ___ , ___ ).
+==
+For \(P=(x,y)\), by Pythagoras \(\ell_1^2=(x+8)^2+y^2-36\) and \(\ell_2^2=(x-8)^2+y^2-4\). The condition \(\ell_1^2=9\ell_2^2\) gives
+\[x^2+16x+y^2+28=9x^2-144x+9y^2+540,\]
+\[8x^2+8y^2-160x+512=0,\qquad(x-10)^2+y^2=36.\]
+
+**Answer:** radius \(6\), center \((10,0)\)
+
+@@ 7 | SUBJ | Binomial Theorem | Greatest Term | M | no=A7
+(i) By the binomial theorem \((\sqrt2+1)^{10}=\sum_{i=0}^{10}C_i(\sqrt2)^i\), where \(C_i\) are appropriate constants. Write the value of \(i\) for which \(C_i(\sqrt2)^i\) is the largest among the \(11\) terms in this sum.
+
+(ii) For every natural number \(n\), let \((\sqrt2+1)^n=p_n+\sqrt2\,q_n\), where \(p_n\) and \(q_n\) are integers. Calculate \(\lim_{n\to\infty}\left(\frac{p_n}{q_n}\right)^{10}\).
+==
+(i) With \(T_i=\binom{10}{i}(\sqrt2)^i\), \(\frac{T_{i+1}}{T_i}=\frac{10-i}{i+1}\sqrt2\), which exceeds \(1\) exactly when \(i<\frac{10\sqrt2-1}{\sqrt2+1}\approx5.44\). So the terms rise up to \(T_6\) and fall after it: \(i=6\).
+
+(ii) Replacing \(\sqrt2\) by \(-\sqrt2\): \((1-\sqrt2)^n=p_n-\sqrt2\,q_n\). This tends to \(0\) while \(q_n\to\infty\), so \(\frac{p_n}{q_n}\to\sqrt2\) and the limit is \((\sqrt2)^{10}=32\).
+
+**Answer:** (i) \(6\); (ii) \(32\)
+
+@@ 8 | SUBJ | Permutations and Combinations | Fundamental Principle of Counting | E | no=A8
+The format for car license plates in a small country is two digits followed by three vowels, e.g. 04 *IOU*. A license plate is called "confusing" if the digit 0 (zero) and the vowel O are both present on it. For example 04 *IOU* is confusing but 20 *AEI* is not. (i) How many distinct number plates are possible in all? (ii) How many of these are *not* confusing?
+==
+(i) \(10^2\times5^3=12500\).
+
+(ii) Plates with a 0 among the digits: \(100-81=19\) digit pairs; with an O among the vowels: \(125-64=61\) vowel triples. Confusing plates: \(19\times61=1159\). Not confusing: \(12500-1159=11341\).
+
+**Answer:** (i) \(12500\); (ii) \(11341\)
+
+@@ 9 | SUBJ | Inverse Trigonometric Functions | Graphs of Inverse Trigonometric Functions | M | no=A9
+Recall that \(\sin^{-1}\) is the inverse function of \(\sin\), as defined in the standard fashion. (Sometimes \(\sin^{-1}\) is called arcsin.) Let \(f(x)=\sin^{-1}(\sin(\pi x))\). Write the values of the following. (Some answers may involve the irrational number \(\pi\). Write such answers in terms of \(\pi\).)
+(i) \(f(2.7)\) (ii) \(f'(2.7)\) (iii) \(\int_0^{2.5}f(x)\,dx\)
+(iv) the smallest positive \(x\) at which \(f'(x)\) does not exist.
+==
+\(f\) has period \(2\); \(f(x)=\pi x\) on \(\left[-\frac12,\frac12\right]\) and \(f(x)=\pi(1-x)\) on \(\left[\frac12,\frac32\right]\): a zigzag with corners at \(x=\frac12+k\).
+
+(i) \(f(2.7)=f(0.7)=\pi(1-0.7)=0.3\pi\).
+(ii) \(f'(2.7)=-\pi\).
+(iii) Over a full period the positive and negative triangles cancel, so \(\int_0^2f=0\) and \(\int_0^{2.5}f=\int_0^{0.5}\pi x\,dx=\frac{\pi}{8}\).
+(iv) \(x=\frac12\).
+
+**Answer:** (i) \(\frac{3\pi}{10}\); (ii) \(-\pi\); (iii) \(\frac\pi8\); (iv) \(\frac12\)
+
+@@ 10 | SUBJ | Complex Numbers | Modulus and Argument | M | no=A10
+Answer the three questions below. To answer (i) and (ii), replace ? with exactly one of the following four options: \(<\), \(=\), \(>\), not enough information to compare.
+(i) Suppose \(z_1,z_2\) are complex numbers. One of them is in the second quadrant and the other is in the third quadrant. Then \(\big||z_1|-|z_2|\big|\ ?\ |z_1+z_2|\).
+(ii) Complex numbers \(z_1,z_2\) and \(0\) form an equilateral triangle. Then \(|z_1^2+z_2^2|\ ?\ |z_1z_2|\).
+(iii) Let \(1,z_1,z_2,z_3,z_4,z_5,z_6,z_7\) be the complex \(8\)-th roots of unity. Find the value of \(\prod_{i=1,\ldots,7}(1-z_i)\), where the symbol \(\Pi\) denotes product.
+==
+(i) By the triangle inequality \(\big||z_1|-|z_2|\big|\le|z_1+z_2|\), with equality only when \(z_1\) and \(z_2\) point in opposite directions along a line through \(0\). The opposite direction of a second-quadrant point is in the fourth quadrant, so equality fails: \(<\).
+
+(ii) \(z_2=z_1\omega\) with \(\omega=e^{\pm i\pi/3}\), so \(z_1^2+z_2^2=z_1^2(1+\omega^2)\) and \(1+\omega^2=\omega\) (as \(\omega^2-\omega+1=0\)). So \(z_1^2+z_2^2=z_1^2\omega=z_1z_2\): \(=\).
+
+(iii) \(\prod_{i=1}^{7}(x-z_i)=\frac{x^8-1}{x-1}=1+x+\cdots+x^7\); at \(x=1\) this is \(8\).
+
+**Answer:** (i) \(<\); (ii) \(=\); (iii) \(8\)
+
+@@ 11 | SUBJ | Probability | Conditional Probability | E | no=A11
+There are four distinct balls labelled \(1,2,3,4\) and four distinct bins labelled A, B, C, D. The balls are picked up in order and placed into one of the four bins at random. Let \(E_i\) denote the event that the first \(i\) balls go into distinct bins. Calculate the following probabilities.
+(i) \(\Pr[E_4]\) (ii) \(\Pr[E_4\mid E_3]\) (iii) \(\Pr[E_4\mid E_2]\) (iv) \(\Pr[E_3\mid E_4]\).
+
+Notation: \(\Pr[X]\) = the probability of event \(X\) taking place. \(\Pr[X\mid Y]\) = the probability of event \(X\) taking place, given that event \(Y\) has taken place.
+==
+(i) \(\frac{4\cdot3\cdot2\cdot1}{4^4}=\frac{3}{32}\).
+(ii) Given three distinct bins used, the fourth ball must go to the one bin left: \(\frac14\).
+(iii) Given two distinct bins used, balls 3 and 4 must go to the two others in some order: \(\frac24\cdot\frac14=\frac18\).
+(iv) \(E_4\) contains \(E_3\): \(1\).
+
+**Answer:** (i) \(\frac{3}{32}\); (ii) \(\frac14\); (iii) \(\frac18\); (iv) \(1\)
+
+@@ 41 | SUBJ | Limits and Continuity | Limits of Exponential Functions | H | no=B1
+Carefully solve the following series of questions. If you cannot solve an earlier part, you may still assume the result in it to solve a later part.
+
+(a) For any polynomial \(p(t)\), the limit \(\lim_{t\to\infty}\frac{p(t)}{e^t}\) is independent of the polynomial \(p\). Justify this statement and find the value of the limit.
+
+(b) Consider the function defined by
+\[q(x)=\begin{cases}e^{-1/x} & \text{when }x>0,\\ 0 & \text{when }x=0,\\ e^{1/x} & \text{when }x<0.\end{cases}\]
+Show that \(q'(0)\) exists and find its value. Why is it enough to calculate the relevant limit from only one side?
+
+(c) Now for any positive integer \(n\), show that \(q^{(n)}(0)\) exists and find its value. Here \(q(x)\) is the function in part (b) and \(q^{(n)}(0)\) denotes its \(n\)-th derivative at \(x=0\).
+==
+(a) For \(t>0\) and any \(d\ge0\), \(e^t>\frac{t^{d+1}}{(d+1)!}\) (one term of its series). So \(\left|\frac{t^k}{e^t}\right|<\frac{(d+1)!}{t^{d+1-k}}\to0\) for each \(k\le d\). A polynomial of degree \(d\) is a combination of such powers, so the limit is \(0\) for every polynomial.
+
+(b) \(q\) is even: \(q(-x)=q(x)\). So \(\frac{q(-h)-q(0)}{-h}=-\frac{q(h)-q(0)}{h}\), and if the right-hand limit is \(0\), the left-hand one is \(-0=0\) too. With \(t=\frac1h\to\infty\):
+\[\lim_{h\to0^+}\frac{e^{-1/h}}{h}=\lim_{t\to\infty}\frac{t}{e^t}=0\]
+by (a). So \(q'(0)=0\).
+
+(c) For \(x>0\), induction shows \(q^{(n)}(x)=P_n\left(\frac1x\right)e^{-1/x}\) for some polynomial \(P_n\): differentiating \(P\left(\frac1x\right)e^{-1/x}\) gives \(\left(-\frac{1}{x^2}P'\left(\frac1x\right)+\frac{1}{x^2}P\left(\frac1x\right)\right)e^{-1/x}\), again of this form. Suppose \(q^{(n-1)}(0)=0\). Then
+\[\lim_{h\to0^+}\frac{q^{(n-1)}(h)-0}{h}=\lim_{t\to\infty}\frac{tP_{n-1}(t)}{e^t}=0\]
+by (a). Each derivative of an even function is even or odd, so the left-hand limit is \(\pm0=0\) as well, and \(q^{(n)}(0)=0\). By induction this holds for every \(n\).
+
+**Answer:** (a) \(0\); (b) \(q'(0)=0\); (c) \(q^{(n)}(0)=0\) for every \(n\)
+
+@@ 42 | SUBJ | Inequalities | Constrained Extrema | H | no=B2
+Let \(p,q\) and \(r\) be real numbers with \(p^2+q^2+r^2=1\).
+(a) Prove the inequality \(3p^2q+3p^2r+2q^3+2r^3\le2\).
+(b) Also find the smallest possible value of \(3p^2q+3p^2r+2q^3+2r^3\). Specify exactly when the smallest and the largest possible value is achieved.
+==
+Let \(s=q+r\). Using \(p^2=1-q^2-r^2\), \(q^2+r^2=s^2-2qr\) and \(q^3+r^3=s^3-3qrs\):
+\[3p^2s+2(q^3+r^3)=3s(1-s^2+2qr)+2s^3-6qrs=3s-s^3.\]
+Also \(s^2\le2(q^2+r^2)\le2\), so \(|s|\le\sqrt2\).
+
+On \([-\sqrt2,\sqrt2]\), \(g(s)=3s-s^3\) has \(g'(s)=3(1-s^2)\): it decreases on \([-\sqrt2,-1]\), increases on \([-1,1]\) and decreases on \([1,\sqrt2]\). The candidates are \(g(\pm1)=\pm2\) and \(g(\pm\sqrt2)=\pm\sqrt2\).
+
+(a) So the expression is at most \(2\).
+
+(b) The smallest value is \(-2\). The value \(2\) is reached exactly when \(q+r=1\); then \(p^2=1-q^2-r^2=2qr\) must be \(\ge0\), so \(q,r\ge0\), \(p=\pm\sqrt{2qr}\). The value \(-2\) is reached exactly when \(q+r=-1\), \(q,r\le0\), \(p=\pm\sqrt{2qr}\).
+
+**Answer:** (a) proved; (b) smallest \(-2\), when \(q+r=-1\), \(q,r\le0\), \(p=\pm\sqrt{2qr}\); largest \(2\), when \(q+r=1\), \(q,r\ge0\), \(p=\pm\sqrt{2qr}\)
+
+@@ 43 | SUBJ | Number Theory | Chinese Remainder Theorem | H | no=B3
+(a) Show that there are exactly \(2\) numbers \(a\) in \(\{2,3,\ldots,9999\}\) for which \(a^2-a\) is divisible by \(10000\). Find these values of \(a\).
+
+(b) Let \(n\) be a positive integer. For how many numbers \(a\) in \(\{2,3,\ldots,n^2-1\}\) is \(a^2-a\) divisible by \(n^2\)? State your answer suitably in terms of \(n\) and justify.
+==
+(a) \(a^2-a=a(a-1)\) with \(a\) and \(a-1\) coprime, and \(10000=2^4\cdot5^4\). So \(16\) divides \(a\) or \(a-1\), and \(625\) divides \(a\) or \(a-1\). By the Chinese remainder theorem each of the four choices gives exactly one \(a\) in \(\{0,\ldots,9999\}\). Both in \(a\) gives \(a=0\), both in \(a-1\) gives \(a=1\); the other two:
+
+- \(a\equiv0\pmod{625}\), \(a\equiv1\pmod{16}\): \(a=625k\) with \(k\equiv1\pmod{16}\) (as \(625\equiv1\)), so \(a=625\).
+- \(a\equiv1\pmod{625}\), \(a\equiv0\pmod{16}\): \(a=625k+1\) with \(k+1\equiv0\pmod{16}\), so \(a=9376\).
+
+(Check: \(625^2=390625\), \(9376^2=87909376\).)
+
+(b) Let \(n=p_1^{e_1}\cdots p_k^{e_k}\). Since \(a\) and \(a-1\) are coprime, each \(p_i^{2e_i}\) must divide \(a\) or divide \(a-1\). Each of the \(2^k\) choices gives exactly one \(a\) modulo \(n^2\) by the Chinese remainder theorem, i.e. one \(a\) in \(\{0,\ldots,n^2-1\}\). Two of them are \(a=0\) and \(a=1\). So for \(n\ge2\) the count is \(2^k-2\), where \(k\) is the number of different primes dividing \(n\) (and \(0\) for \(n=1\), when the set is empty). For \(n=100\), \(k=2\) gives \(2\), as in (a).
+
+**Answer:** (a) \(625\) and \(9376\); (b) \(2^k-2\), where \(k\) is the number of distinct prime factors of \(n\) (\(n\ge2\))
+
+@@ 44 | SUBJ | Application of Derivatives | Mean Value Theorem | H | no=B4
+Let \(f:\mathbb R\to\mathbb R\) be a twice differentiable function, where \(\mathbb R\) denotes the set of real numbers. Suppose that for all real numbers \(x\) and \(y\), the function \(f\) satisfies
+\[f'(x)-f'(y)\le3|x-y|.\]
+Answer the following questions. No credit will be given without full justification.
+(a) Show that for all \(x\) and \(y\), we must have \(|f(x)-f(y)-f'(y)(x-y)|\le1.5(x-y)^2\).
+(b) Find the largest and smallest possible values for \(f''(x)\) under the given conditions.
+==
+Swapping \(x\) and \(y\) in the condition gives \(f'(y)-f'(x)\le3|x-y|\) too, so \(|f'(x)-f'(y)|\le3|x-y|\) for all \(x,y\).
+
+(a) \(f'\) is differentiable, hence continuous, so
+\[f(x)-f(y)-f'(y)(x-y)=\int_y^x\left(f'(t)-f'(y)\right)dt.\]
+Its absolute value is at most \(\left|\int_y^x3|t-y|\,dt\right|=\frac32(x-y)^2\).
+
+(b) For \(y\ne x\), \(\left|\frac{f'(y)-f'(x)}{y-x}\right|\le3\); letting \(y\to x\) gives \(-3\le f''(x)\le3\). Both ends occur: \(f(x)=\pm\frac32x^2\) satisfy the condition (\(|f'(x)-f'(y)|=3|x-y|\)) and have \(f''\equiv\pm3\).
+
+**Answer:** (a) proved; (b) largest \(3\), smallest \(-3\)
+
+@@ 45 | SUBJ | Number Theory | GCD and LCM | M | no=B5
+For an arbitrary integer \(n\), let \(g(n)\) be the GCD of \(2n+9\) and \(6n^2+11n-2\). What is the largest positive integer that can be obtained as the value of \(g(n)\)? If \(g(n)\) can be arbitrarily large, state so explicitly and prove it.
+==
+Long division: \(6n^2+11n-2=(2n+9)(3n-8)+70\). So \(g(n)=\gcd(2n+9,70)\), a divisor of \(70\). As \(2n+9\) is odd, \(g(n)\) divides \(35\). For \(n=13\), \(2n+9=35\) and \(6\cdot169+143-2=1155=33\cdot35\), so \(g(13)=35\).
+
+**Answer:** \(35\)
+
+@@ 46 | SUBJ | Plane Geometry | Geometric Constructions | H | fig | no=B6
+You are given the following: a circle, one of its diameters \(AB\) and a point \(X\).
+
+(a) Using only a straight-edge, show in the given figure how to draw a line perpendicular to \(AB\) passing through \(X\). No credit will be given without full justification. (Recall that a straight-edge is a ruler without any markings. Given two points, a straight-edge can be used to draw the line passing through the given points.)
+
+(b) Reconsider your procedure to see if it can be made to work if the point \(X\) is in some other position, e.g., when it is inside the circle or to the "left/right" of the circle. Clearly specify all positions of the point \(X\) for which your procedure in part (a), or a small extension/variation of it, can be used to obtain the perpendicular to \(AB\) through \(X\). Justify your answer.
+==
+(a) Draw line \(XA\), meeting the circle again at \(C\), and line \(XB\), meeting it again at \(D\). Draw lines \(AD\) and \(BC\), meeting at \(H\). Then line \(XH\) is perpendicular to \(AB\).
+
+Reason: \(\angle ACB\) and \(\angle ADB\) are angles in a semicircle, so \(BC\perp XA\) and \(AD\perp XB\). These are two altitudes of triangle \(XAB\), and the three altitudes meet at one point, \(H\). So the third altitude, from \(X\), is the line \(XH\).
+
+(b) The argument uses lines, not segments, so it works whenever triangle \(XAB\) exists and the points \(C,D\) are new points different from \(X\), even when the altitudes meet outside the triangle (e.g. \(X\) inside the circle, where \(H\) is outside). That is:
+
+- \(X\) not on line \(AB\), not on the circle, and not on the tangents at \(A\) and \(B\): the procedure works as it is.
+- \(X\) on the tangent at \(A\) (but not \(A\)): \(XA\) touches the circle only at \(A\), and the tangent at \(A\) is perpendicular to \(AB\), so line \(XA\) itself is the answer (the construction degenerates to \(C=H=A\)). The same at \(B\).
+- \(X\) on line \(AB\): there is no triangle. \(X\) on the circle (not \(A\) or \(B\)): then \(C=D=H=X\) and no line is defined. The procedure fails in these cases.
+
+**Answer:** (a) the line through \(X\) and \(H=AD\cap BC\), where \(C,D\) are the second intersections of \(XA,XB\) with the circle; (b) works for every \(X\) off line \(AB\) and off the circle (on a tangent at \(A\) or \(B\), the line \(XA\) or \(XB\) itself); fails for \(X\) on line \(AB\) or on the circle

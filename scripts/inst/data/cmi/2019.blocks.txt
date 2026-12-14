@@ -1,0 +1,190 @@
+@@ 1 | NUM | Number Theory | Number of Divisors | M | no=A1
+For a natural number \(m\), define \(\Phi_1(m)\) to be the number of divisors of \(m\) and for \(k\ge2\) define \(\Phi_k(m):=\Phi_1(\Phi_{k-1}(m))\). For example, \(\Phi_2(12)=\Phi_1(6)=4\). Find the minimum \(k\) such that
+\[\Phi_k\left(2019^{2019}\right)=2.\]
+==
+\(2019=3\times673\) with both prime, so \(2019^{2019}=3^{2019}\cdot673^{2019}\) and
+\[\Phi_1=2020^2=2^4\cdot5^2\cdot101^2.\]
+Then \(\Phi_2=5\cdot3\cdot3=45=3^2\cdot5\), \(\Phi_3=3\cdot2=6\), \(\Phi_4=4\), \(\Phi_5=3\), \(\Phi_6=2\). None of the earlier values is \(2\).
+
+**Answer: 6**
+
+@@ 2 | SUBJ | Trigonometric Identities | Double Angle Formulae | M | no=A2
+Let \(f\) be a real valued continuous function defined on \(\mathbb R\) satisfying
+\[f'(\tan^2\theta)=\cos2\theta+\tan\theta\sin2\theta,\quad\text{for all real numbers }\theta.\]
+If \(f'(0)=-\cos\frac{\pi}{12}\) then find \(f(1)\).
+==
+With \(t=\tan\theta\), \(\cos2\theta=\frac{1-t^2}{1+t^2}\) and \(\tan\theta\sin2\theta=\frac{2t^2}{1+t^2}\), so the right side is \(\frac{1+t^2}{1+t^2}=1\). As \(\theta\) varies, \(y=\tan^2\theta\) takes every value \(y\ge0\), so \(f'(y)=1\) on \([0,\infty)\) and \(f(y)=y+f(0)\) there.
+
+Reading the given value as \(f(0)=-\cos\frac{\pi}{12}\):
+\[f(1)=1+f(0)=1-\cos\frac{\pi}{12}.\]
+
+**Answer:** \(1-\cos\frac{\pi}{12}\)
+
+@@ 3 | NUM | Application of Derivatives | Maxima and Minima | E | no=A3
+You have a piece of land close to a river, running straight. You are required to cut off a rectangular portion of the land, with the river forming one of the sides of the rectangle so, your fence will have three sides to it. You only have \(60\) meters of fencing. The maximum area that you can enclose is ___ (in square meters).
+==
+Let the two sides perpendicular to the river be \(y\) and the side parallel to it \(x\), so \(x+2y=60\). The area is
+\[A=xy=(60-2y)y=60y-2y^2,\]
+largest at \(y=15\) (vertex of the parabola), where \(x=30\) and \(A=450\).
+
+**Answer: 450**
+
+@@ 4 | SUBJ | Sequences and Series | Sum of Special Series | M | no=A4
+The sum
+\[S=1+111+11111+\cdots+\underbrace{11\cdots1}_{2k+1}\]
+is equal to ___.
+==
+The number of \(2j+1\) ones is \(\frac{10^{2j+1}-1}{9}\), so
+\[S=\frac19\sum_{j=0}^{k}\left(10^{2j+1}-1\right)=\frac19\left(10\cdot\frac{100^{k+1}-1}{99}-(k+1)\right)=\frac{10^{2k+3}-10-99(k+1)}{891}.\]
+(Check: \(k=1\) gives \(\frac{100000-208}{891}=112\).)
+
+**Answer:** \(S=\frac{10^{2k+3}-99k-109}{891}\)
+
+@@ 5 | SUBJ | Probability | Classical Probability | E | no=A5
+You are given an \(8\times8\) chessboard. If two distinct squares are chosen uniformly at random find the probability that two rooks placed on these squares attack each other. Recall that a rook can move either horizontally or vertically, in a straight line.
+==
+There are \(\binom{64}{2}=2016\) pairs of squares. Two rooks attack each other when they share a row or a column: \(8\binom82=224\) pairs share a row and \(224\) share a column. So the probability is \(\frac{448}{2016}=\frac29\).
+
+**Answer:** \(\frac29\)
+
+@@ 6 | NUM | Number Theory | Perfect Squares | M | no=A6
+For how many natural numbers \(n\) is \(n^6+n^4+1\) a square of a natural number?
+==
+Trap \(n^6+n^4+1\) between consecutive squares.
+
+- \(n\) odd: \(\left(n^3+\frac{n-1}{2}\right)^2=n^6+n^4-n^3+\frac{(n-1)^2}{4}\) and \(\left(n^3+\frac{n+1}{2}\right)^2=n^6+n^4+n^3+\frac{(n+1)^2}{4}\). The first is less than \(n^6+n^4+1\) (since \(\frac{(n-1)^2}{4}<n^3+1\)) and the second is greater, so it is not a square.
+- \(n\) even: \(\left(n^3+\frac n2\right)^2=n^6+n^4+\frac{n^2}{4}\) and \(\left(n^3+\frac n2-1\right)^2=n^6+n^4+\frac{n^2}{4}-2n^3-n+1\), which is less than \(n^6+n^4+1\). For \(n>2\), \(\frac{n^2}{4}>1\), so \(n^6+n^4+1\) lies strictly between these two squares. For \(n=2\) it equals the first: \(64+16+1=81=9^2\).
+
+So only \(n=2\).
+
+**Answer: 1**
+
+@@ 7 | NUM | Number Theory | Binary Representation | M | no=A7
+A broken calculator has all its \(10\) digit keys and two operation keys intact. Let us call these operation keys A and B. When the calculator displays a number \(n\) pressing A changes the display to \(n+1\). When the calculator displays a number \(n\) pressing B changes the display to \(2n\). For example, if the number \(3\) is displayed then the key strokes ABBA changes the display in the following steps \(3\to4\to8\to16\to17\).
+
+If \(1\) is on the display what is the least number of key strokes needed to get \(260\) on the display?
+==
+Work backwards from \(260\): an odd number can only come from A, and halving an even number is never worse than subtracting \(1\) twice or more. So
+\[260\to130\to65\to64\to32\to16\to8\to4\to2\to1,\]
+which is \(9\) steps, giving BBBBBBABB forwards: \(1\to2\to4\to8\to16\to32\to64\to65\to130\to260\). Fewer is impossible: each stroke at most doubles the display (A turns \(n\ge1\) into \(n+1\le2n\)), so after \(8\) strokes it is at most \(2^8=256<260\).
+
+**Answer: 9**
+
+@@ 8 | SUBJ | Permutations and Combinations | Arrangements with Conditions | M | no=A8
+Let \(\pi=\pi_1\pi_2\ldots\ldots\pi_n\) be a permutation of the numbers \(1,2,3,\ldots,n\). We say \(\pi\) has its first ascent at position \(k<n\) if \(\pi_1>\pi_2\ldots>\pi_k\) and \(\pi_k<\pi_{k+1}\). If \(\pi_1>\pi_2>\ldots>\pi_{n-1}>\pi_n\) we say \(\pi\) has its first ascent in position \(n\). For example when \(n=4\) the permutation \(2134\) has its first ascent at position \(2\).
+
+The number of permutations which have their first ascent at position \(k\) is ___.
+==
+For \(k<n\): the permutations whose first \(k\) entries decrease number \(\binom nk(n-k)!=\frac{n!}{k!}\) (choose the first \(k\) values, which then go in decreasing order, and arrange the rest). Among them, those whose first \(k+1\) entries decrease are exactly the ones without an ascent at \(k\); they number \(\frac{n!}{(k+1)!}\). So the count is
+\[\frac{n!}{k!}-\frac{n!}{(k+1)!}=\frac{k\cdot n!}{(k+1)!}.\]
+(For \(k=n\) there is just one permutation, the decreasing one.)
+
+**Answer:** \(\binom nk(n-k)!-\binom n{k+1}(n-k-1)!=\frac{k\cdot n!}{(k+1)!}\) for \(k<n\)
+
+@@ 9 | SUBJ | Limits and Continuity | Limits of Sequences | M | no=A9
+Consider \(f:\mathbb R\times\mathbb R\to\mathbb R\) defined as follows:
+\[f(a,b):=\lim_{n\to\infty}\frac1n\log_e\left[e^{na}+e^{nb}\right].\]
+State if each statement is true or false.
+(a) \(f\) is not onto i.e. the range of \(f\) is not all of \(\mathbb R\).
+(b) For every \(a\) the function \(x\mapsto f(a,x)\) is continuous everywhere.
+(c) For every \(b\) the function \(x\mapsto f(x,b)\) is differentiable everywhere.
+(d) We have \(f(0,x)=x\) for all \(x\ge0\).
+==
+Let \(M=\max(a,b)\). Then \(e^{nM}\le e^{na}+e^{nb}\le2e^{nM}\), so
+\[M\le\frac1n\log\left[e^{na}+e^{nb}\right]\le M+\frac{\log2}{n},\]
+and \(f(a,b)=\max(a,b)\).
+
+(a) False: \(f(c,c)=c\) for every real \(c\).
+(b) True: \(x\mapsto\max(a,x)\) is continuous.
+(c) False: \(x\mapsto\max(x,b)\) has a corner at \(x=b\).
+(d) True: \(\max(0,x)=x\) for \(x\ge0\).
+
+**Answer:** FTFT
+
+@@ 10 | SUBJ | Definite Integration | Properties of Definite Integrals | M | no=A10
+Let \(f:\mathbb R\to\mathbb R\). State if each statement is true or false.
+(a) There is no continuous function \(f\) for which \(\int_0^1f(x)(1-f(x))\,dx<\frac14\).
+(b) There is only one continuous function \(f\) for which \(\int_0^1f(x)(1-f(x))\,dx=\frac14\).
+(c) There are infinitely many continuous functions \(f\) for which \(\int_0^1f(x)(1-f(x))\,dx=\frac14\).
+==
+\(\frac14-f(1-f)=\left(f-\frac12\right)^2\ge0\), so \(\int_0^1f(1-f)\le\frac14\).
+
+(a) False: \(f\equiv0\) gives \(0<\frac14\).
+(b) False and (c) True: equality needs \(\int_0^1\left(f-\frac12\right)^2=0\), which for continuous \(f\) means \(f=\frac12\) on \([0,1]\). Outside \([0,1]\) the function can be anything continuous, so there are infinitely many such \(f\).
+
+**Answer:** FFT
+
+@@ 41 | SUBJ | Relations and Functions | Composition of Functions | M | no=B1
+For a natural number \(n\) denote by \(\mathrm{Map}(n)\) the set of all functions \(f:\{1,2,\ldots,n\}\to\{1,2,\ldots,n\}\). For \(f,g\in\mathrm{Map}(n)\), \(f\circ g\) denotes the function in \(\mathrm{Map}(n)\) that sends \(x\) to \(f(g(x))\).
+(a) Let \(f\in\mathrm{Map}(n)\). If for all \(x\in\{1,\ldots,n\}\) \(f(x)\ne x\), show that \(f\circ f\ne f\).
+(b) Count the number of functions \(f\in\mathrm{Map}(n)\) such that \(f\circ f=f\).
+==
+(a) If \(f\circ f=f\), take any \(x\) and \(y=f(x)\): then \(f(y)=f(f(x))=f(x)=y\), so \(f\) has a fixed point. So a function with no fixed point has \(f\circ f\ne f\).
+
+(b) By the same argument, \(f\circ f=f\) exactly when every value of \(f\) is a fixed point, i.e. \(f\) fixes every point of its image \(S\). Such an \(f\) is fixed by choosing \(S\) (any nonempty subset, \(|S|=k\)) and sending each of the other \(n-k\) points anywhere in \(S\). So the count is
+\[\sum_{k=1}^{n}\binom nk k^{\,n-k}.\]
+
+**Answer:** (a) proved; (b) \(\sum_{k=1}^{n}\binom nk k^{n-k}\)
+
+@@ 42 | SUBJ | Complex Numbers | Roots of Unity | M | no=B2
+(a) Count the number of roots \(w\) of the equation \(z^{2019}-1=0\) over complex numbers that satisfy \(|w+1|\ge\sqrt{2+\sqrt2}\).
+
+(b) Find all real numbers \(x\) that satisfy following equation:
+\[\frac{8^x+27^x}{12^x+18^x}=\frac76.\]
+==
+(a) The roots are \(w=e^{i\theta}\) with \(\theta=\frac{2\pi j}{2019}\), \(j=0,\pm1,\ldots,\pm1009\). Then \(|w+1|^2=2+2\cos\theta\), so the condition is \(2+2\cos\theta\ge2+\sqrt2\), i.e. \(\cos\theta\ge\frac{1}{\sqrt2}\), i.e. \(|\theta|\le\frac\pi4\). That is \(|j|\le\frac{2019}{8}=252.375\), so \(j=-252,\ldots,252\): \(505\) roots.
+
+(b) Put \(a=2^x\), \(b=3^x\). The left side is
+\[\frac{a^3+b^3}{ab(a+b)}=\frac{a^2-ab+b^2}{ab},\]
+so \(6a^2-6ab+6b^2=7ab\), i.e. \(6a^2-13ab+6b^2=(2a-3b)(3a-2b)=0\). So \(\left(\frac23\right)^x=\frac{a}{b}\) is \(\frac32\) or \(\frac23\), giving \(x=-1\) or \(x=1\).
+
+**Answer:** (a) \(505\); (b) \(x=\pm1\)
+
+@@ 43 | SUBJ | Definite Integration | Reduction Formulae | M | no=B3
+Evaluate \(\int_0^\infty(1+x^2)^{-(m+1)}\,dx\), where \(m\) is a natural number.
+==
+Put \(x=\tan u\), \(dx=\sec^2u\,du\):
+\[I_m=\int_0^{\pi/2}\cos^{2m}u\,du.\]
+Integrating by parts (\(\cos^{2m}u=\cos^{2m-1}u\cdot\cos u\)) gives the reduction \(I_m=\frac{2m-1}{2m}I_{m-1}\), with \(I_0=\frac\pi2\). So
+\[I_m=\frac\pi2\cdot\frac{1\cdot3\cdots(2m-1)}{2\cdot4\cdots(2m)}=\frac\pi2\cdot\frac{(2m)!}{2^{2m}(m!)^2}.\]
+
+**Answer:** \(\frac\pi2\cdot\frac{(2m)!}{4^m(m!)^2}\)
+
+@@ 44 | SUBJ | Plane Geometry | Cyclic Quadrilaterals | H | no=B4
+Let \(ABCD\) be a parallelogram. Let \(O\) be a point in its interior such that \(\angle AOB+\angle DOC=180^\circ\). Show that \(\angle ODC=\angle OBC\).
+==
+Translate triangle \(AOB\) by the vector \(\overrightarrow{AD}\). Since \(\overrightarrow{AD}=\overrightarrow{BC}\), \(A\) goes to \(D\), \(B\) goes to \(C\), and \(O\) goes to a point \(O'\) with \(\overrightarrow{OO'}=\overrightarrow{AD}\). Then \(\angle DO'C=\angle AOB\). As \(O\) is inside \(ABCD\), \(O'\) lies inside the translated parallelogram, on the other side of \(DC\) from \(O\).
+
+Now \(\angle DOC+\angle DO'C=\angle DOC+\angle AOB=180^\circ\), with \(O\) and \(O'\) on opposite sides of \(DC\), so \(O,D,O',C\) are concyclic. Angles on the same arc \(OC\) give \(\angle ODC=\angle OO'C\).
+
+Finally \(\overrightarrow{OO'}=\overrightarrow{BC}\), so \(OO'CB\) is a parallelogram and \(\angle OO'C=\angle OBC\) (opposite angles). Hence \(\angle ODC=\angle OBC\).
+
+**Answer:** proved
+
+@@ 45 | SUBJ | Properties of Triangle | Cosine Rule | H | no=B5
+Three positive real numbers \(x,y,z\) satisfy
+\[x^2+y^2=3^2,\qquad y^2+yz+z^2=4^2,\qquad x^2+\sqrt3xz+z^2=5^2.\]
+Find the value of \(2xy+xz+\sqrt3yz\).
+==
+Read each equation as the cosine rule. Take a point \(O\) and points \(A,B,C\) with \(OA=x\), \(OB=y\), \(OC=z\), \(\angle AOB=90^\circ\), \(\angle BOC=120^\circ\), \(\angle COA=150^\circ\) (these add to \(360^\circ\), so \(O\) is inside triangle \(ABC\)). Then
+\[AB^2=x^2+y^2=9,\quad BC^2=y^2+z^2-2yz\cos120^\circ=16,\quad CA^2=x^2+z^2-2xz\cos150^\circ=25,\]
+so \(ABC\) is a \(3\)-\(4\)-\(5\) right triangle, of area \(6\). Adding the areas of the three small triangles:
+\[6=\frac12xy+\frac12yz\sin120^\circ+\frac12zx\sin150^\circ=\frac12xy+\frac{\sqrt3}{4}yz+\frac14xz.\]
+Multiplying by \(4\): \(2xy+xz+\sqrt3yz=24\).
+
+**Answer:** \(24\)
+
+@@ 46 | SUBJ | Application of Derivatives | Increasing and Decreasing Functions | E | no=B6
+(a) Compute \(\frac{d}{dx}\left(\int_0^{e^x}\log(t)\cos^4(t)\,dt\right)\).
+
+(b) For \(x>0\) define \(F(x)=\int_1^xt\log(t)\,dt\).
+i. Determine the open interval(s) (if any) where \(F(x)\) is decreasing and the open interval(s) (if any) where \(F(x)\) is increasing.
+ii. Determine all the local minima of \(F(x)\) (if any) and the local maxima of \(F(x)\) (if any).
+==
+(a) The integrand behaves like \(\log t\) near \(0\), so the integral converges. By the fundamental theorem of calculus and the chain rule,
+\[\frac{d}{dx}\int_0^{e^x}\log t\cos^4t\,dt=\log(e^x)\cos^4(e^x)\cdot e^x=xe^x\cos^4(e^x).\]
+(b) \(F'(x)=x\log x\), negative on \((0,1)\) and positive on \((1,\infty)\).
+i. \(F\) is decreasing on \((0,1)\) and increasing on \((1,\infty)\).
+ii. So \(F\) has a local minimum at \(x=1\) (value \(F(1)=0\)) and no local maximum.
+
+**Answer:** (a) \(xe^x\cos^4(e^x)\); (b) decreasing on \((0,1)\), increasing on \((1,\infty)\); local minimum at \(x=1\), no local maximum

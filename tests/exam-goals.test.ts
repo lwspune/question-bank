@@ -57,6 +57,7 @@ describe("every exam declares a goal", () => {
     ["iiser-iat", "science"],
     ["nest", "science"],
     ["isi-bstat-bmath", "science"],
+    ["cmi-entrance", "science"],
     ["uceed", "science"],
     ["ssc-cgl", "government"],
     ["upsc-cse", "government"],

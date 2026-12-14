@@ -1,0 +1,217 @@
+@@ 1 | SUBJ | Probability | Classical Probability | M | no=A1
+Positive integers \(a\) and \(b\), possibly equal, are chosen randomly from among the divisors of \(400\). The numbers \(a,b\) are chosen independently, each divisor being equally likely to be chosen. Find the probability that \(\gcd(a,b)=1\) and \(\mathrm{lcm}(a,b)=400\).
+==
+\(400=2^4\cdot5^2\) has \((4+1)(2+1)=15\) divisors, so there are \(15^2=225\) equally likely ordered pairs. For \(\gcd(a,b)=1\) and \(\mathrm{lcm}(a,b)=400\), each prime power \(2^4\) and \(5^2\) must go wholly to one of \(a,b\): \(2\times2=4\) pairs, namely \((1,400),(400,1),(16,25),(25,16)\).
+
+**Answer:** \(\frac{4}{225}\)
+
+@@ 2 | SUBJ | Application of Integrals | Volume of Revolution | M | no=A2
+Find the volume of the solid obtained when the region bounded by \(y=\sqrt x\), \(y=-x\) and the line \(x=9\) is revolved around the \(x\)-axis. (It may be useful to draw the specified region.)
+==
+For \(0\le x\le9\) the region is the vertical segment from \(y=-x\) up to \(y=\sqrt x\), which crosses the axis. Revolving it, the part on the side farther from the axis sweeps out a disc that contains what the other part sweeps out. So the cross-section is a disc of radius \(\max(\sqrt x,x)\): \(\sqrt x\) on \([0,1]\) and \(x\) on \([1,9]\).
+\[V=\pi\int_0^1x\,dx+\pi\int_1^9x^2\,dx=\pi\left(\frac12+\frac{729-1}{3}\right)=\frac{1459\pi}{6}.\]
+
+**Answer:** \(\frac{1459\pi}{6}\)
+
+@@ 3 | NUM | Permutations and Combinations | Distribution of Identical Objects | M | no=A3
+\(10\) mangoes are to be placed in \(5\) distinct boxes labeled \(U,V,W,X,Y\). A box may contain any number of mangoes including no mangoes or all the mangoes. What is the number of ways to distribute the mangoes so that exactly two of the boxes contain exactly two mangoes each?
+==
+Choose the two boxes with two mangoes each: \(\binom52=10\) ways. The other \(6\) mangoes go into the remaining three boxes with none of them getting exactly \(2\). Listing the splits of \(6\) into three parts with no part \(2\):
+
+- \(6+0+0\): \(3\) arrangements;
+- \(5+1+0\): \(6\);
+- \(4+1+1\): \(3\);
+- \(3+3+0\): \(3\).
+
+That is \(15\) ways, so the total is \(10\times15=150\).
+
+**Answer: 150**
+
+@@ 4 | SUBJ | Complex Numbers | Roots of Polynomial Equations | E | no=A4
+Find all complex solutions to the equation:
+\[x^4+x^3+2x^2+x+1=0.\]
+==
+Split \(2x^2=x^2+x^2\):
+\[x^4+x^3+2x^2+x+1=x^2(x^2+x+1)+(x^2+x+1)=(x^2+1)(x^2+x+1).\]
+So \(x=\pm i\) or \(x=\frac{-1\pm\sqrt3\,i}{2}\).
+
+**Answer:** \(i,\ -i,\ \frac{-1+\sqrt3 i}{2},\ \frac{-1-\sqrt3 i}{2}\)
+
+@@ 5 | SUBJ | Application of Derivatives | Concavity | E | no=A5
+Let \(g\) be a function such that all its derivatives exist. We say \(g\) has an inflection point at \(x_0\) if the second derivative \(g''\) changes sign at \(x_0\) i.e., if \(g''(x_0-\epsilon)\times g''(x_0+\epsilon)<0\) for all small enough positive \(\epsilon\).
+(a) If \(g''(x_0)=0\) then \(g\) has an inflection point at \(x_0\). True or False?
+(b) If \(g\) has an inflection point at \(x_0\) then \(g''(x_0)=0\). True or False?
+(c) Find all values \(x_0\) at which \(x^4(x-10)\) has an inflection point.
+==
+(c) \(g(x)=x^5-10x^4\), \(g''(x)=20x^3-120x^2=20x^2(x-6)\). The factor \(x^2\) never changes sign, so \(g''\) changes sign only at \(x=6\).
+
+(a) False: this \(g\) has \(g''(0)=0\) but no sign change at \(0\).
+
+(b) True: \(g''\) is differentiable, hence continuous, and a continuous function that changes sign at \(x_0\) is \(0\) there.
+
+**Answer:** (a) False; (b) True; (c) \(x_0=6\)
+
+@@ 6 | SUBJ | Plane Geometry | Tangent Circles | M | no=A6
+Consider the following construction in a circle. Choose points \(A,B,C\) on the given circle such that \(\angle ABC\) is \(60^\circ\). Draw another circle that is tangential to the chords \(AB\), \(BC\) and to the original circle.
+
+Do the above construction in the unit circle to obtain a circle \(S_1\). Repeat the process in \(S_1\) to obtain another circle \(S_2\). What is the radius of \(S_2\)?
+==
+Take \(AB=BC\). Let \(BD\) be the diameter through \(B\); by symmetry it bisects \(\angle ABC\), and the new circle has its centre \(E\) on \(BD\) and touches the unit circle at \(D\). If its radius is \(r\), then \(ED=r\), and the distance from \(E\) to the chord \(BA\) is also \(r\). In the right triangle formed by \(B\), \(E\) and the foot of that perpendicular, the angle at \(B\) is \(30^\circ\), so \(BE=2r\). Hence
+\[2=BD=BE+ED=3r,\qquad r=\frac23.\]
+The same construction inside \(S_1\) scales everything by \(\frac23\), so \(S_2\) has radius \(\left(\frac23\right)^2=\frac49\).
+
+**Answer:** \(\frac49\) (with \(AB=BC\))
+
+@@ 7 | SUBJ | Definite Integration | Integrals with Modulus | E | no=A7
+Write the values of the following.
+(a) \(\int_{-3}^{3}|3x^2-3|\,dx\).
+(b) \(f'(1)\) where \(f(t)=\int_0^t|3x^2-3|\,dx\).
+==
+(a) The integrand is even. On \([0,1]\) it is \(3-3x^2\) and on \([1,3]\) it is \(3x^2-3\):
+\[2\left(\left[3x-x^3\right]_0^1+\left[x^3-3x\right]_1^3\right)=2\left(2+(18-(-2))\right)=44.\]
+(b) The integrand is continuous, so by the fundamental theorem of calculus \(f'(t)=|3t^2-3|\) and \(f'(1)=0\).
+
+**Answer:** (a) \(44\); (b) \(0\)
+
+@@ 8 | SUBJ | Limits and Continuity | Intermediate Value Theorem | M | no=A8
+Let \(f\) be a continuous function from \(\mathbb R\) to \(\mathbb R\) (where \(\mathbb R\) is the set of all real numbers) that satisfies the following property: For every natural number \(n\)
+\[f(n)=\text{the smallest prime factor of }n.\]
+For example, \(f(12)=2\), \(f(105)=3\). Calculate the following.
+(a) \(\lim_{x\to\infty}f(x)\).
+(b) The number of solutions to the equation \(f(x)=2016\).
+==
+(a) \(f=2\) at every even integer, while \(f(p)=p\) at every prime \(p\), and there are arbitrarily large primes. So \(f\) does not approach any limit as \(x\to\infty\).
+
+(b) For each prime \(p>2016\), \(f(p)=p>2016\) and \(f(p+1)=2<2016\) (\(p+1\) is even). By the intermediate value theorem \(f(x)=2016\) somewhere in \((p,p+1)\). There are infinitely many such primes, and the intervals are disjoint, so there are infinitely many solutions.
+
+**Answer:** (a) does not exist; (b) infinite
+
+@@ 9 | SUBJ | Differentiation | Differentiability | M | no=A9
+Consider the following function:
+\[f(x)=\begin{cases}x^2\cos\left(\frac1x\right), & x\ne0,\\ a, & x=0.\end{cases}\]
+(a) Find the value of \(a\) for which \(f\) is continuous.
+Use this value of \(a\) to calculate the following.
+(b) \(f'(0)\).
+(c) \(\lim_{x\to0}f'(0)\).
+==
+(a) \(\left|x^2\cos\frac1x\right|\le x^2\to0\), so \(f\) is continuous exactly when \(a=0\).
+
+(b) \(f'(0)=\lim_{h\to0}\frac{h^2\cos(1/h)-0}{h}=\lim_{h\to0}h\cos\frac1h=0\), again because \(\left|h\cos\frac1h\right|\le|h|\).
+
+(c) \(f'(0)=0\) is a constant, so its limit is \(0\). (For comparison, \(\lim_{x\to0}f'(x)\) does not exist: for \(x\ne0\), \(f'(x)=2x\cos\frac1x+\sin\frac1x\), where the first term tends to \(0\) and \(\sin\frac1x\) keeps swinging between \(-1\) and \(1\).)
+
+**Answer:** (a) \(0\); (b) \(0\); (c) \(0\)
+
+@@ 10 | SUBJ | Matrices | Systems of Linear Equations | M | no=A10
+For this question write your answers as a series of four letters (Y for Yes and N for No) in order. Is it possible to find a \(2\times2\) matrix \(M\) for which the equation \(M\vec x=\vec p\) has:
+(a) no solutions for some but not all \(\vec p\); exactly one solution for all other \(\vec p\)?
+(b) exactly one solution for some but not all \(\vec p\); more than one solution for all other \(\vec p\)?
+(c) no solutions for some but not all \(\vec p\); more than one solution for all other \(\vec p\)?
+(d) no solutions for some \(\vec p\), exactly one solution for some \(\vec p\) and more than one solution for some \(\vec p\)?
+==
+There are three kinds of \(M\).
+
+- \(\det M\ne0\): exactly one solution \(M^{-1}\vec p\) for every \(\vec p\).
+- \(M=0\): infinitely many solutions for \(\vec p=\vec0\), none otherwise.
+- \(M\ne0\), \(\det M=0\): the two equations have proportional left sides, so there are infinitely many solutions when \(\vec p\) is in the same proportion and none otherwise.
+
+"Exactly one solution" happens only for invertible \(M\), and then for every \(\vec p\). So (a), (b) and (d) are impossible, and (c) happens for any nonzero singular \(M\), e.g. \(\begin{pmatrix}1&0\\0&0\end{pmatrix}\).
+
+**Answer:** NNYN
+
+@@ 41 | SUBJ | Limits and Continuity | Indeterminate Forms | M | no=B1
+(a) Evaluate
+\[\lim_{x\to0^+}\left(x^{x^x}-x^x\right).\]
+(b) Let \(A=\frac{2\pi}{9}\), i.e., \(A=40\) degrees. Calculate the following
+\[1+\cos A+\cos2A+\cos4A+\cos5A+\cos7A+\cos8A.\]
+(c) Find the number of solutions to \(e^x=\frac{x}{2017}+1\).
+==
+(a) \(x^x=e^{x\ln x}\), and \(x\ln x=\frac{\ln x}{1/x}\to0\) by L'Hospital's rule (\(\frac{1/x}{-1/x^2}=-x\to0\)). So \(x^x\to1\). Then \(x^{x^x}=e^{x^x\ln x}\), where \(x^x\to1\) and \(\ln x\to-\infty\), so \(x^{x^x}\to0\). The limit is \(0-1=-1\).
+
+(b) Let \(\omega=e^{iA}\), a primitive ninth root of unity, so \(\sum_{k=0}^{8}\cos kA=\mathrm{Re}\sum_{k=0}^{8}\omega^k=0\). The given sum leaves out \(k=3\) and \(k=6\), where \(\cos120^\circ+\cos240^\circ=-1\). So it equals \(0-(-1)=1\).
+
+(c) Let \(h(x)=e^x-\frac{x}{2017}-1\). \(h(0)=0\). \(h'(x)=e^x-\frac1{2017}\) is negative for \(x<x_0=-\ln2017\) and positive after, so \(h\) is strictly decreasing then strictly increasing and vanishes at most twice. \(h(x_0)<h(0)=0\), and \(h(x)\to\infty\) as \(x\to-\infty\), so there is a second zero in \((-\infty,x_0)\). Exactly \(2\) solutions.
+
+**Answer:** (a) \(-1\); (b) \(1\); (c) \(2\)
+
+@@ 42 | SUBJ | Three Dimensional Geometry | Equation of a Plane | M | no=B2
+Let \(L\) be the line of intersection of the planes \(x+y=0\) and \(y+z=0\).
+(a) Write the vector equation of \(L\), i.e., find \((a,b,c)\) and \((p,q,r)\) such that
+\[L=\{(a,b,c)+\lambda(p,q,r)\mid\lambda\text{ is a real number.}\}\]
+(b) Find the equation of a plane obtained by rotating \(x+y=0\) about \(L\) by \(45^\circ\).
+==
+(a) The origin lies on both planes. The direction of \(L\) is perpendicular to both normals: \((1,1,0)\times(0,1,1)=(1,-1,1)\). So \(L=\{(0,0,0)+\lambda(1,-1,1)\}\).
+
+(b) Every plane through \(L\) is \(x+y+\mu(y+z)=0\) for some \(\mu\) (or \(y+z=0\) itself), with normal \(\mathbf n=(1,1+\mu,\mu)\). The rotated plane's normal makes \(45^\circ\) (or \(135^\circ\)) with \((1,1,0)\):
+\[\frac{|2+\mu|}{\sqrt2\sqrt{1+(1+\mu)^2+\mu^2}}=\frac1{\sqrt2}\iff(2+\mu)^2=2\mu^2+2\mu+2\iff\mu^2-2\mu-2=0,\]
+so \(\mu=1\pm\sqrt3\). (The plane \(y+z=0\) makes \(60^\circ\), so it is not one of them.)
+
+**Answer:** (a) \(L=\{\lambda(1,-1,1)\}\); (b) \(x+y+(1+\sqrt3)(y+z)=0\) or \(x+y+(1-\sqrt3)(y+z)=0\)
+
+@@ 43 | SUBJ | Polynomials | Partial Fractions | H | no=B3
+Let \(p(x)\) be a polynomial of degree strictly less than \(100\) and such that it does not have \(x^3-x\) as a factor. If
+\[\frac{d^{100}}{dx^{100}}\left(\frac{p(x)}{x^3-x}\right)=\frac{f(x)}{g(x)}\]
+for some polynomials \(f(x)\) and \(g(x)\) then find the smallest possible degree of \(f(x)\). Here \(\frac{d^{100}}{dx^{100}}\) means taking the \(100\)th derivative.
+==
+Divide: \(p(x)=q(x)(x^3-x)+r(x)\) with \(\deg r\le2\), and \(r\ne0\) because \(x^3-x\) does not divide \(p\). Since \(\deg q\le96\), its \(100\)th derivative is \(0\), and with partial fractions
+\[\frac{p(x)}{x^3-x}=q(x)+\frac Ax+\frac{B}{x-1}+\frac{C}{x+1},\qquad\frac{d^{100}}{dx^{100}}\frac{p(x)}{x^3-x}=100!\left(\frac{A}{x^{101}}+\frac{B}{(x-1)^{101}}+\frac{C}{(x+1)^{101}}\right),\]
+with \(A,B,C\) not all \(0\). The result is never \(0\), so \(f\ne0\) and \(\deg f\ge0\).
+
+Degree \(0\) is reached: \(p(x)=x^2-1\) has degree \(2<100\), is not divisible by \(x^3-x\), and \(\frac{p(x)}{x^3-x}=\frac1x\), whose \(100\)th derivative is \(\frac{100!}{x^{101}}\): \(f=100!\), \(g=x^{101}\).
+
+**Answer:** \(0\)
+
+@@ 44 | SUBJ | Number Theory | Greatest Integer Function | M | no=B4
+The domain of a function \(f\) is the set of natural numbers. The function is defined as follows:
+\[f(n)=n+\left\lfloor\sqrt n\right\rfloor\]
+where \(\lfloor k\rfloor\) denotes the nearest integer smaller than or equal to \(k\). For example, \(\lfloor\pi\rfloor=3\), \(\lfloor4\rfloor=4\). Prove that for every natural number \(m\) the following sequence contains at least one perfect square
+\[m,\ f(m),\ f^2(m),\ f^3(m),\ \ldots\]
+The notation \(f^k\) denotes the function obtained by composing \(f\) with itself \(k\) times, e.g., \(f^2=f\circ f\).
+==
+Write a non-square \(m\) as \(m=k^2+j\) with \(1\le j\le2k\), so \(\lfloor\sqrt m\rfloor=k\).
+
+- If \(k+1\le j\le2k\): \(f(m)=k^2+j+k=(k+1)^2+(j-k-1)\), with \(0\le j-k-1\le k-1\).
+- If \(1\le j\le k\): \(f(m)=k^2+k+j\) is still below \((k+1)^2\), so \(f^2(m)=k^2+2k+j=(k+1)^2+(j-1)\).
+
+In both cases, after one or two steps the sequence reaches \((k+1)^2+j'\) with \(0\le j'<j\). The offset \(j\) is a nonnegative integer that strictly decreases until it reaches \(0\), which happens after finitely many steps, and then the term is a perfect square.
+
+**Answer:** proved
+
+@@ 45 | SUBJ | Number Theory | Modular Arithmetic | H | no=B5
+Each integer is colored with exactly one of three possible colors - black, red or white - satisfying the following two rules: the negative of a black number must be colored white, and the sum of two white numbers (not necessarily distinct) must be colored black.
+(a) Show that the negative of a white number must be colored black and the sum of two black numbers must be colored white.
+(b) Determine all possible colorings of the integers that satisfy these rules.
+==
+(a) Let \(w\) be white. Then \(2w=w+w\) is black, so \(-2w\) is white, so \(-2w+w=-w\) is black. If \(b_1,b_2\) are black, then \(-b_1,-b_2\) are white, so \(-b_1-b_2\) is black, and its negative \(b_1+b_2\) is white.
+
+(b) Two more facts. \(0\) is red: if black, then \(-0=0\) is white; if white, then \(0+0=0\) is black. And a black \(b\) plus a white \(w\) is red: if \(b+w\) were black then \((b+w)+(-w)\) would be a sum of two blacks, hence white, not black; if \(b+w\) were white then \((b+w)+(-b)\) would be a sum of two whites, hence black, not white.
+
+Colouring everything red satisfies the rules. Otherwise let \(n>0\) be the smallest positive integer that is not red; say \(n\) is black (the white case is the same with the colours swapped).
+
+- Multiples of \(n\): \(kn\) is black, white or red as \(k\equiv1,2,0\pmod3\). By induction on \(k\ge1\): \(n\) is black; if \(kn\) is black, \(kn+n\) is a sum of two blacks, white; if \(kn\) is white, \(kn+n\) is white plus black, red; if \(kn\) is red (\(k\equiv0\), \(k\ge3\)), \((k+1)n=(k-1)n+2n\) is a sum of two whites, black. Negation swaps black and white and \(k\equiv1\leftrightarrow-k\equiv2\), which covers \(k<0\); \(0\) is red.
+- Non-multiples are red. Suppose not, and let \(m>0\) be the smallest non-red positive integer that is not a multiple of \(n\); then \(m>n\), \(m=qn+r\) with \(q\ge1\), \(0<r<n\). If \(m\) is white, \(m+(-n)\) is a sum of two whites, black, and \(0<m-n<m\), a smaller such number. If \(m\) is black and \(q\ge2\), \(m+(-2n)\) is \(m\) plus a black (\(-2n\) is black, being the negative of the white \(2n\)), hence white, and smaller. If \(m\) is black and \(q=1\), then \(m-2n=r-n\) is white, so \(n-r\) is black with \(0<n-r<n\), against the choice of \(n\). Negative non-multiples follow, since negation swaps black and white.
+
+Conversely these colourings satisfy the rules: the rules only involve black and white numbers, all multiples of \(n\), where they reduce to \(-1\equiv2\) and \(2+2\equiv1\pmod3\).
+
+**Answer:** all red, or, for some \(n\ge1\): \(kn\) black for \(k\equiv1\), white for \(k\equiv2\), red for \(k\equiv0\pmod3\), every non-multiple of \(n\) red (or the same with black and white swapped)
+
+@@ 46 | SUBJ | Plane Geometry | Regular Polygons | H | no=B6
+You are given a regular hexagon. We say that a square is inscribed in the hexagon if it can be drawn in the interior such that all the four vertices lie on the perimeter of the hexagon.
+(a) A line segment has its endpoints on opposite edges of the hexagon. Show that it passes through the center of the hexagon if and only if it divides the two edges in the same ratio.
+(b) Suppose a square \(ABCD\) is inscribed in the hexagon such that \(A\) and \(C\) are on the opposite sides of the hexagon. Prove that center of the square is same as that of the hexagon.
+(c) Suppose the side of the hexagon is of length \(1\). Then find the length of the side of the inscribed square whose one pair of opposite sides is parallel to a pair of opposite sides of the hexagon.
+(d) Show that, up to rotation, there is a unique way of inscribing a square in a regular hexagon.
+==
+Name the hexagon \(PQRSTU\) with centre \(O\); the half-turn about \(O\) takes \(P,Q,R\) to \(S,T,U\), so the edges \(PQ\) and \(ST\) are opposite and parallel.
+
+(a) Let \(X\) be on \(PQ\) and \(Y\) on \(ST\). The half-turn takes \(X\) to a point \(X'\) on \(ST\) with \(TX'=PX\) and \(X'S=XQ\), and the line through \(X\) and \(O\) meets \(ST\) exactly at \(X'\). So \(XY\) passes through \(O\) \(\iff\) \(Y=X'\) \(\iff\) \(TY:YS=PX:XQ\).
+
+(b) Let the square be \(ABCD\) with \(A\) on \(PQ\), \(C\) on \(ST\), and \(B\) on \(QR\), \(D\) on \(TU\). As \(PQ\parallel ST\), \(\angle QAC=\angle TCA\) (alternate angles), and \(\angle BAC=\angle DCA=45^\circ\), so \(\angle QAB=\angle TCD\). Similarly \(\angle QBA=\angle TDC\), and \(\angle AQB=\angle CTD=120^\circ\). With \(AB=CD\), triangles \(QAB\) and \(TCD\) are congruent: \(QA=TC\) and \(QB=TD\). Then \(PA=CS\) and \(BR=DU\), so \(AC\) and \(BD\) each cut their pair of opposite edges in the same ratio and both pass through \(O\) by (a). The centre of the square is where its diagonals meet, which is \(O\).
+
+(c) Put \(O\) at the origin with \(PQ\) and \(ST\) horizontal, so the vertices are \((\pm1,0)\) and \(\left(\pm\frac12,\pm\frac{\sqrt3}{2}\right)\). By (b) the square is centred at \(O\) with vertices \(\left(\pm\frac s2,\pm\frac s2\right)\). The vertex \(\left(\frac s2,\frac s2\right)\) is on the edge \(x+\frac{y}{\sqrt3}=1\) from \((1,0)\) to \(\left(\frac12,\frac{\sqrt3}2\right)\):
+\[\frac s2\left(1+\frac1{\sqrt3}\right)=1,\qquad s=\frac{2\sqrt3}{\sqrt3+1}=3-\sqrt3,\]
+and \(\frac s2<\frac{\sqrt3}{2}\), so the vertex is on that edge.
+
+(d) By (b) an inscribed square is centred at \(O\), so it is fixed by the direction \(\theta\) of one vertex, the others being at \(\theta+90^\circ,\theta+180^\circ,\theta+270^\circ\). Let \(\rho(\varphi)\) be the distance from \(O\) to the perimeter in direction \(\varphi\). It has period \(60^\circ\), is smallest towards an edge midpoint and largest towards a vertex, and between them (an arc of \(30^\circ\)) it is strictly monotonic and symmetric about both. The vertices at \(\theta\) and \(\theta+90^\circ\) are equally far from \(O\), so \(\rho(\theta)=\rho(\theta+90^\circ)=\rho(\theta+30^\circ)\). Measuring \(\theta\) from an edge-midpoint direction, with \(0\le\theta\le30^\circ\): \(\rho(\theta+30^\circ)=\rho(30^\circ-\theta)\) by symmetry about the vertex direction \(30^\circ\), and \(\rho\) is strictly increasing on \([0,30^\circ]\), so \(\theta=30^\circ-\theta\), \(\theta=15^\circ\). Likewise on the other half-period \(\theta=45^\circ\). Then \(\rho\) agrees at all four vertex directions, so these are inscribed squares, and the square at \(45^\circ\) is the one at \(15^\circ\) turned by \(120^\circ\) (a symmetry of the hexagon). So there is one inscribed square up to rotation: the square of (c).
+
+**Answer:** (a), (b), (d) proved; (c) \(3-\sqrt3\)
