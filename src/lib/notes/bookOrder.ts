@@ -271,6 +271,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "inheritance-and-variation": { cls: 12, chapterNo: 3, book: "XII 3 Inheritance and Variation" },
     "molecular-basis-of-inheritance": { cls: 12, chapterNo: 4, book: "XII 4 Molecular Basis of Inheritance" },
     "origin-and-evolution-of-life": { cls: 12, chapterNo: 5, book: "XII 5 Origin and Evolution of Life" },
+    "plant-water-relation": { cls: 12, chapterNo: 6, book: "XII 6 Plant Water Relation" },
     "human-health-and-diseases": { cls: 12, chapterNo: 10, book: "XII 10 Human Health and Diseases" },
     "enhancement-of-food-production": { cls: 12, chapterNo: 11, book: "XII 11 Enhancement of Food Production" },
     biotechnology: { cls: 12, chapterNo: 12, book: "XII 12 Biotechnology" },

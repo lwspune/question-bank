@@ -4171,6 +4171,11 @@ import {
   HSC_BI_OE_NOTES,
   HSC_BI_OE_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/origin-and-evolution-of-life/_data";
+import {
+  HSC_BI_PW_CHAPTER,
+  HSC_BI_PW_NOTES,
+  HSC_BI_PW_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/plant-water-relation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13398,6 +13403,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_OE_CHAPTER,
     notes: HSC_BI_OE_NOTES,
     slugs: HSC_BI_OE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "plant-water-relation",
+    chipLabel: "Plant Water Relation notes",
+    chapter: HSC_BI_PW_CHAPTER,
+    notes: HSC_BI_PW_NOTES,
+    slugs: HSC_BI_PW_SLUGS,
   },
 ];
 
