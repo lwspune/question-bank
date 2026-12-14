@@ -176,6 +176,34 @@ candidate, with one line of why.
   carry em dashes, terse prose and MCQ shortcuts: keep the facts you can confirm in the book, rewrite
   everything else board-style.
 
+## Biology (added 2026-12-14, HSC Biology)
+
+- **Shape models.** Board format: HSC Physics Current Electricity (above). Biology concept shape:
+  `src/app/notes/neet-zoology/human-reproduction/_data/*` (mostly `kind: "reference"` tables). Read both.
+- **Content source** is the NEET Botany or Zoology notes chapter(s) named in your task message
+  (`src/app/notes/neet-botany/<slug>/` or `neet-zoology/<slug>/`). NEET follows the NCERT books and is an
+  MCQ exam; the Balbharati book orders, names and words things differently and carries topics NEET
+  dropped. Keep only facts the Balbharati PDF supports, in the book's own terms and examples. Where the
+  task message says a part has no NEET source, teach it from the PDF alone.
+- **The book prints NO answer key**, so every model answer here was written by us and none was ever
+  checked against a key. **Read EVERY row's model answer** (board and textbook, written and MCQ) against
+  the PDF; for an MCQ, answer it yourself before looking at the star. Report each wrong, incomplete-for-
+  its-marks or off-question answer with a corrected answer and the PDF page or sentence it rests on.
+- **Most concepts are `kind: "reference"`** (a table: "distinguish between", parts and functions,
+  examples, causes and symptoms, steps of a process, hormones and their actions). Use
+  `kind: "formula"` only where a real relation exists (Hardy-Weinberg, Mendelian ratios, population
+  growth, ecological efficiency, cardiac output); never invent a formula for a process.
+- **Diagrams cannot be drawn.** Board questions often say "draw a neat labelled diagram". Teach such a
+  concept with the labels a full-marks diagram must show and what each part does (a table with columns
+  like Part and Function), and add a trap on the marks lost for missing labels or no title. Prefer a
+  featured row that needs no figure; a figure row is still tagged.
+- **Write for the board.** Answers the board rewards: a definition with its key words, the point-wise
+  "distinguish" table (same basis on both sides), the steps of a process in order, one example per
+  type. Traps say where marks go: a one-sided distinction, a process with steps out of order, a
+  scientific name written wrongly (genus capital, species small), a missing example.
+- **Scientific names** are written in `*italics*` in body fields (genus capital: `*Homo sapiens*`), as
+  plain words in plain-text fields.
+
 ## Text rules (gates fail on these)
 
 - Plain-text fields take NO LaTeX and no `**`: `title`, `oneLineDefinition`, `whyItMatters`,
