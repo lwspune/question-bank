@@ -1,0 +1,427 @@
+@@ 1 | MCQ | Sequences and Series | Geometric Progression | E
+If \(x=1+\sqrt[5]{2}+\sqrt[5]{4}+\sqrt[5]{8}+\sqrt[5]{16}\), then the value of \(\left(1+\frac1x\right)^{30}\) is
+(A) \(2\)
+(B) \(5\)
+(C) \(32\)
+(D) \(64\)
+==
+Let \(a=\sqrt[5]{2}\). Then \(x=1+a+a^2+a^3+a^4=\dfrac{a^5-1}{a-1}=\dfrac{1}{a-1}\), since \(a^5=2\). So \(1+\frac1x=1+(a-1)=a\), and
+\[\left(1+\frac1x\right)^{30}=a^{30}=2^6=64.\]
+
+**Answer: (D)**
+
+@@ 2 | MCQ | Probability | Classical Probability | E
+Let \(j\) be a number selected at random from \(\{1,2,\ldots,2024\}\). What is the probability that \(j\) is divisible by \(9\) and \(15\)?
+(A) \(\dfrac{1}{23}\)
+(B) \(\dfrac{1}{46}\)
+(C) \(\dfrac{1}{44}\)
+(D) \(\dfrac{1}{253}\)
+==
+\(j\) is divisible by both \(9\) and \(15\) exactly when it is divisible by \(\operatorname{lcm}(9,15)=45\). Since \(45\cdot44=1980\) and \(45\cdot45=2025\), there are \(44\) such numbers. The probability is \(\dfrac{44}{2024}=\dfrac{1}{46}\).
+
+**Answer: (B)**
+
+@@ 3 | MCQ | Permutations and Combinations | Counting by Recurrence | E
+Let \(S_n\) be the set of all \(n\)-digit numbers whose digits are all \(1\) or \(2\) and there are no consecutive \(2\)'s. (Example: \(112\) is in \(S_3\) but \(221\) is not in \(S_3\)). Then the number of elements in \(S_{10}\) is
+(A) \(512\)
+(B) \(256\)
+(C) \(144\)
+(D) \(89\)
+==
+Let \(s_n=|S_n|\). Look at the first digit of a number in \(S_n\): it is \(1\) followed by any member of \(S_{n-1}\), or \(21\) followed by any member of \(S_{n-2}\). So \(s_n=s_{n-1}+s_{n-2}\), with \(s_1=2\) and \(s_2=3\):
+\[2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144.\]
+So \(s_{10}=144\).
+
+**Answer: (C)**
+
+@@ 4 | MCQ | Probability | Binomial Distribution | E
+There are \(30\) True or False questions in an examination. A student knows the answer to \(20\) questions and guesses the answers to the remaining \(10\) questions at random. What is the probability that the student gets exactly \(24\) answers correct?
+(A) \(\dfrac{105}{2^9}\)
+(B) \(\dfrac{105}{2^8}\)
+(C) \(\dfrac{105}{2^{10}}\)
+(D) \(\dfrac{4}{2^{10}}\)
+==
+The \(20\) known answers are correct, so exactly \(4\) of the \(10\) guesses must be right. Each guess is right with probability \(\frac12\):
+\[\binom{10}{4}\frac{1}{2^{10}}=\frac{210}{2^{10}}=\frac{105}{2^9}.\]
+
+**Answer: (A)**
+
+@@ 5 | MCQ | Plane Geometry | Right Triangles | M
+Let \(T\) be a right-angled triangle in the plane whose side lengths are in a geometric progression. Let \(n(T)\) denote the number of sides of \(T\) that have integer lengths. Then the maximum value of \(n(T)\) over all such \(T\) is
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) \(3\)
+==
+Let the sides be \(a,ar,ar^2\) with \(r>1\); the hypotenuse is \(ar^2\). Then \(a^2+a^2r^2=a^2r^4\), so \(r^4-r^2-1=0\) and \(r^2=\frac{1+\sqrt5}{2}\).
+
+The ratios of the sides are \(r\), \(r^2\) and \(r\) again, and \(r^2\) is irrational, so \(r\) is irrational too. If two sides were integers, their ratio would be rational. So at most one side is an integer, and one is possible: take \(a=1\).
+
+**Answer: (B)**
+
+@@ 6 | MCQ | Inequalities | Cauchy-Schwarz Inequality | E
+Let \(x_1,x_2,\ldots,x_n\) be non-negative real numbers such that \(\sum_{i=1}^{n}x_i=1\). What is the maximum possible value of \(\sum_{i=1}^{n}\sqrt{x_i}\)?
+(A) \(1\)
+(B) \(\sqrt n\)
+(C) \(n^{3/4}\)
+(D) \(n\)
+==
+By the Cauchy-Schwarz inequality,
+\[\left(\sum_{i=1}^{n}1\cdot\sqrt{x_i}\right)^2\le n\sum_{i=1}^{n}x_i=n,\]
+so the sum is at most \(\sqrt n\), with equality when every \(x_i=\frac1n\).
+
+**Answer: (B)**
+
+@@ 7 | MCQ | Application of Derivatives | Increasing and Decreasing Functions | E
+The precise interval on which the function \(f(x)=\log_{1/2}\left(x^2-2x-3\right)\) is monotonically decreasing, is
+(A) \((-\infty,-1)\)
+(B) \((-\infty,1)\)
+(C) \((1,\infty)\)
+(D) \((3,\infty)\)
+==
+The function is defined where \(x^2-2x-3=(x-3)(x+1)>0\), that is on \((-\infty,-1)\) and \((3,\infty)\). Since \(\log_{1/2}\) is decreasing, \(f\) decreases where \(x^2-2x-3\) increases, that is where \(x>1\). Within the domain that is \((3,\infty)\). (On \((-\infty,-1)\), \(f\) is increasing.)
+
+**Answer: (D)**
+
+@@ 8 | MCQ | Conic Sections | Circle | E
+The angle subtended at the origin by the common chord of the circles \(x^2+y^2-6x-6y=0\) and \(x^2+y^2=36\) is
+(A) \(\pi/2\)
+(B) \(\pi/4\)
+(C) \(\pi/3\)
+(D) \(2\pi/3\)
+==
+Subtracting the equations gives the common chord \(6x+6y=36\), that is \(x+y=6\). It meets \(x^2+y^2=36\) at \((6,0)\) and \((0,6)\), which lie on the two axes. The angle at the origin is \(\frac{\pi}{2}\).
+
+**Answer: (A)**
+
+@@ 9 | MCQ | Properties of Triangle | Medians and Altitudes | M | fig
+In \(\triangle ABC\), \(CD\) is the median and \(BE\) is the altitude. Given that \(\overline{CD}=\overline{BE}\), what is the value of \(\angle ACD\)?
+(A) \(\pi/3\)
+(B) \(\pi/4\)
+(C) \(\pi/5\)
+(D) \(\pi/6\)
+==
+\(D\) is the midpoint of \(AB\), so its distance from line \(AC\) is half the distance of \(B\) from \(AC\), that is \(\frac{BE}{2}\). In the right triangle formed by \(C\), \(D\) and the foot of the perpendicular from \(D\) to \(AC\),
+\[\sin\angle ACD=\frac{BE/2}{CD}=\frac12,\]
+so \(\angle ACD=\frac{\pi}{6}\).
+
+**Answer: (D)**
+
+@@ 10 | MCQ | Complex Numbers | Modulus of a Complex Number | E
+If the points \(z_1\) and \(z_2\) are on the circles \(|z|=2\) and \(|z|=3\), respectively, and the angle included between these vectors is \(60^\circ\), then the value of \(\frac{|z_1+z_2|}{|z_1-z_2|}\) is
+(A) \(\sqrt{\dfrac{19}{7}}\)
+(B) \(\sqrt{19}\)
+(C) \(\sqrt7\)
+(D) \(\sqrt{\dfrac{7}{19}}\)
+==
+\[|z_1\pm z_2|^2=|z_1|^2+|z_2|^2\pm2|z_1||z_2|\cos60^\circ=4+9\pm6,\]
+so \(|z_1+z_2|^2=19\) and \(|z_1-z_2|^2=7\). The ratio is \(\sqrt{\frac{19}{7}}\).
+
+**Answer: (A)**
+
+@@ 11 | MCQ | Number Theory | Prime Numbers | M
+Let \(n\geqslant1\). The maximum possible number of primes in the set \(\{n+6,n+7,\ldots,n+34,n+35\}\) is
+(A) \(7\)
+(B) \(8\)
+(C) \(12\)
+(D) \(13\)
+==
+The set is \(30\) consecutive integers, all at least \(7\). A prime among them is not divisible by \(2\), \(3\) or \(5\), so it is coprime to \(30\). Exactly \(\varphi(30)=8\) residues modulo \(30\) are coprime to \(30\), and \(30\) consecutive integers cover each residue once, so there are at most \(8\) primes.
+
+For \(n=1\) the set is \(\{7,\ldots,36\}\), which contains the \(8\) primes \(7,11,13,17,19,23,29,31\).
+
+**Answer: (B)**
+
+@@ 12 | MCQ | Permutations and Combinations | Distribution into Groups | M
+Suppose \(40\) distinguishable balls are to be distributed into \(4\) different boxes such that each box gets exactly \(10\) balls. Out of these \(40\) balls, \(10\) are defective and \(30\) are non-defective. In how many ways can the balls be distributed such that all the defective balls go to the first two boxes?
+(A) \(\dfrac{40!}{(10!)^4}\)
+(B) \(\dfrac{30!\cdot20!}{(10!)^5}\)
+(C) \(\dfrac{20!\cdot20!}{(10!)^5}\)
+(D) \(\dfrac{30!\cdot10!}{(10!)^4}\)
+==
+The first two boxes hold \(20\) balls: the \(10\) defective ones and \(10\) of the \(30\) good ones, chosen in \(\binom{30}{10}\) ways. These \(20\) are split between boxes \(1\) and \(2\) in \(\frac{20!}{10!\,10!}\) ways, and the other \(20\) good balls between boxes \(3\) and \(4\) in \(\frac{20!}{10!\,10!}\) ways:
+\[\frac{30!}{10!\,20!}\cdot\frac{20!}{(10!)^2}\cdot\frac{20!}{(10!)^2}=\frac{30!\cdot20!}{(10!)^5}.\]
+
+**Answer: (B)**
+
+@@ 13 | MCQ | Polynomials | Number of Real Roots | M
+The number of elements in the set
+\[\left\{x:0\leqslant x\leqslant2,\ \left|x-x^5\right|=\left|x^5-x^6\right|\right\}\]
+is
+(A) \(2\)
+(B) \(3\)
+(C) \(4\)
+(D) \(5\)
+==
+Write the equation as \(x\left|1-x^4\right|=x^5|1-x|\) for \(x\ge0\). Both \(x=0\) and \(x=1\) satisfy it.
+
+For other \(x\), divide by \(x|1-x|\), using \(1-x^4=(1-x)(1+x+x^2+x^3)\):
+\[1+x+x^2+x^3=x^4,\quad\text{that is}\quad g(x)=x^4-x^3-x^2-x-1=0.\]
+The coefficients of \(g\) change sign once, so \(g\) has exactly one positive root (Descartes' rule of signs). Since \(g(1)=-3<0\) and \(g(2)=1>0\), that root lies in \((1,2)\).
+
+So there are \(3\) solutions: \(0\), \(1\) and one in \((1,2)\).
+
+**Answer: (B)**
+
+@@ 14 | MCQ | Probability | Poisson Approximation | H
+In a room with \(n\geqslant2\) people, each pair shakes hands between themselves with probability \(\frac{2}{n^2}\) and independently of other pairs. If \(p_n\) is the probability that the total number of handshakes is at most \(1\), then \(\lim_{n\to\infty}p_n\) is equal to
+(A) \(0\)
+(B) \(1\)
+(C) \(e^{-1}\)
+(D) \(2e^{-1}\)
+==
+The number of handshakes is binomial with \(N=\binom n2\) trials and \(q=\frac{2}{n^2}\), so \(Nq=\frac{n-1}{n}\to1\). Then
+\[P(0)=(1-q)^N\to e^{-1},\qquad P(1)=Nq(1-q)^{N-1}\to e^{-1},\]
+because \(N\log(1-q)=-Nq+O(Nq^2)\to-1\). So \(p_n\to2e^{-1}\).
+
+**Answer: (D)**
+
+@@ 15 | MCQ | Limits and Continuity | Intermediate Value Theorem | M
+The number of positive solutions to the equation
+\[e^x\sin x=\log x+e^{\sqrt x}+2\]
+is
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) \(\infty\)
+==
+Let \(h(x)=e^x\sin x-\log x-e^{\sqrt x}-2\), continuous for \(x>0\). For large \(k\):
+
+- at \(x=2k\pi+\frac{\pi}{2}\), \(h(x)=e^x-\log x-e^{\sqrt x}-2>0\), because \(e^x\) grows much faster than \(e^{\sqrt x}+\log x\);
+- at \(x=2k\pi+\frac{3\pi}{2}\), \(h(x)=-e^x-\log x-e^{\sqrt x}-2<0\).
+
+By the intermediate value theorem \(h\) has a zero between each such pair of points, so there are infinitely many positive solutions.
+
+**Answer: (D)**
+
+@@ 16 | MCQ | Number Theory | Prime Factors of Factorials | M
+Let \(n>1\) be the smallest composite integer that is coprime to \(\frac{10000!}{9900!}\). Then
+(A) \(n\leqslant100\)
+(B) \(100<n\leqslant9900\)
+(C) \(9900<n\leqslant10000\)
+(D) \(n>10000\)
+==
+\(\frac{10000!}{9900!}=9901\cdot9902\cdots10000\) is a product of \(100\) consecutive integers, so every prime \(p\le100\) divides one of them. A composite \(n\) coprime to it therefore has all its prime factors greater than \(100\), and so \(n\ge101^2=10201>10000\).
+
+**Answer: (D)**
+
+@@ 17 | MCQ | Straight Lines | Linear Inequalities | E
+Let \(P=\{(x,y):x+1\geqslant y,\ x\geqslant-1,\ y\geqslant2x\}\). Then the minimum value of \((x+y)\) where \((x,y)\) varies over the set \(P\) is
+(A) \(-1\)
+(B) \(-3\)
+(C) \(3\)
+(D) \(0\)
+==
+From \(2x\le y\le x+1\) we get \(x\le1\), so \(P\) is the triangle with vertices \((-1,-2)\), \((-1,0)\) and \((1,2)\). A linear function takes its minimum over a triangle at a vertex; the values of \(x+y\) there are \(-3\), \(-1\) and \(3\). The minimum is \(-3\).
+
+**Answer: (B)**
+
+@@ 18 | MCQ | Relations and Functions | Counting Functions | M
+Let \(A=\{1,\ldots,5\}\) and \(B=\{1,\ldots,10\}\). Then the number of ordered pairs \((f,g)\) of functions \(f:A\to B\) and \(g:B\to A\) satisfying \((g\circ f)(a)=a\) for all \(a\in A\) is
+(A) \(\dfrac{10!}{5!}\times5^5\)
+(B) \(5^{10}\times5!\)
+(C) \(10!\times5!\)
+(D) \(\binom{10}{5}\times10^5\)
+==
+\(g\circ f\) is the identity, so \(f\) is one-one: \(10\cdot9\cdot8\cdot7\cdot6=\frac{10!}{5!}\) choices. Then \(g\) is fixed on the \(5\) points of the image of \(f\) (it must send \(f(a)\) to \(a\)) and is free on the other \(5\) points of \(B\): \(5^5\) choices. Total \(\frac{10!}{5!}\times5^5\).
+
+**Answer: (A)**
+
+@@ 19 | MCQ | Definite Integration | Estimating Sums by Integrals | M
+Let
+\[S=\frac{1}{\sqrt{10000}}+\frac{1}{\sqrt{10001}}+\cdots+\frac{1}{\sqrt{160000}}.\]
+Then the largest positive integer not exceeding \(S\) is
+(A) \(200\)
+(B) \(400\)
+(C) \(600\)
+(D) \(800\)
+==
+Since \(\frac{1}{\sqrt x}\) is decreasing, \(\frac{1}{\sqrt k}>\int_k^{k+1}\frac{dx}{\sqrt x}\) and \(\frac{1}{\sqrt k}<\int_{k-1}^{k}\frac{dx}{\sqrt x}\). Summing over \(k=10000,\ldots,160000\):
+\[S>2\left(\sqrt{160001}-100\right)>600,\]
+and, keeping the first term apart,
+\[S<\frac{1}{100}+2\left(400-100\right)=600.01.\]
+So \(\lfloor S\rfloor=600\).
+
+**Answer: (C)**
+
+@@ 20 | MCQ | Inequalities | Rational Inequalities | M
+The real number \(x\) satisfies
+\[\frac{|x|^2-|x|-2}{2|x|-|x|^2-2}>2\]
+if and only if \(x\) belongs to
+(A) \((-2,-1)\cup(1,2)\)
+(B) \((-2/3,0)\cup(0,2/3)\)
+(C) \((-1,-2/3)\cup(2/3,1)\)
+(D) \((-1,0)\cup(0,1)\)
+==
+Let \(t=|x|\). The denominator is \(-\left((t-1)^2+1\right)<0\), so multiplying by it reverses the inequality:
+\[t^2-t-2<2\left(2t-t^2-2\right)\iff3t^2-5t+2<0\iff(3t-2)(t-1)<0\iff\frac23<t<1.\]
+So \(x\in(-1,-2/3)\cup(2/3,1)\).
+
+**Answer: (C)**
+
+@@ 21 | MCQ | Conic Sections | Points Inside a Circle | M
+Consider points of the form \(\left(n,n^k\right)\), where \(n\) and \(k\) are integers with \(n\ge0,k\ge1\). How many such points are strictly inside the circle of radius \(10\) with centre at the origin?
+(A) \(11\)
+(B) \(12\)
+(C) \(15\)
+(D) \(17\)
+==
+We need \(n^2+n^{2k}<100\), counting distinct points.
+
+- \(n=0\): only \((0,0)\), \(1\) point.
+- \(n=1\): only \((1,1)\), \(1\) point.
+- \(n=2\): \(4+4^k<100\) for \(k=1,2,3\): \(3\) points.
+- \(n=3\): \(9+9^k<100\) for \(k=1,2\): \(2\) points.
+- \(n=4,5,6,7\): only \(k=1\) works (\(2n^2<100\)): \(4\) points.
+- \(n\ge8\): \(2n^2\ge128\), none.
+
+Total \(1+1+3+2+4=11\).
+
+**Answer: (A)**
+
+@@ 22 | MCQ | Binomial Theorem | General Term | M
+Let \(n>1\), and let us arrange the expansion of \(\left(x^{1/2}+\frac{1}{2x^{1/4}}\right)^n\) in decreasing powers of \(x\). Suppose the first three coefficients are in arithmetic progression. Then, the number of terms where \(x\) appears with an integer power, is
+(A) \(3\)
+(B) \(2\)
+(C) \(1\)
+(D) \(0\)
+==
+The general term is
+\[T_{r+1}=\binom nr\frac{1}{2^r}x^{\frac{n-r}{2}-\frac r4}=\binom nr\frac{1}{2^r}x^{\frac{2n-3r}{4}}.\]
+The first three coefficients are \(1,\frac n2,\frac{n(n-1)}{8}\). In AP: \(n=1+\frac{n(n-1)}{8}\), so \(n^2-9n+8=0\) and \(n=8\).
+
+The power is \(\frac{16-3r}{4}\), an integer when \(4\mid3r\), that is \(r=0,4,8\). That is \(3\) terms.
+
+**Answer: (A)**
+
+@@ 23 | MCQ | Limits and Continuity | Limits of Sums | M
+The limit
+\[\lim_{n\to\infty}\frac{2\log2+3\log3+\cdots+n\log n}{n^2\log n}\]
+is equal to
+(A) \(0\)
+(B) \(1/4\)
+(C) \(1/2\)
+(D) \(1\)
+==
+Since \(x\log x\) is increasing, the sum lies between \(\int_1^{n}x\log x\,dx\) and \(\int_1^{n+1}x\log x\,dx\), and
+\[\int_1^{n}x\log x\,dx=\frac{n^2\log n}{2}-\frac{n^2}{4}+\frac14.\]
+Both bounds divided by \(n^2\log n\) tend to \(\frac12\).
+
+**Answer: (C)**
+
+@@ 24 | MCQ | Number Theory | Diophantine Equations | H
+Let \(p<q\) be prime numbers such that \(p^2+q^2+7pq\) is a perfect square. Then, the largest possible value of \(q\) is:
+(A) \(7\)
+(B) \(11\)
+(C) \(23\)
+(D) \(29\)
+==
+Let \(p^2+q^2+7pq=m^2\) and \(s=p+q\). Then \(m^2-s^2=5pq\), so \((m-s)(m+s)=5pq\). Here \(m+s>s=p+q\ge5\), so \(m+s\) is one of \(5p,5q,pq,5pq\), and \(m-s\) is the matching cofactor:
+
+- \(m-s=1\), \(m+s=5pq\): \(2p+2q=5pq-1\), impossible since \(5pq>2p+2q+1\) for primes.
+- \(m-s=q\), \(m+s=5p\): \(2(p+q)=5p-q\), so \(p=q\). Excluded.
+- \(m-s=p\), \(m+s=5q\): \(2(p+q)=5q-p\), so \(p=q\). Excluded.
+- \(m-s=5\), \(m+s=pq\): \(2p+2q=pq-5\), that is \((p-2)(q-2)=9\). With \(p<q\): \(p=3\), \(q=11\).
+
+Check: \(9+121+231=361=19^2\). The only, so largest, value is \(q=11\).
+
+**Answer: (B)**
+
+@@ 25 | MCQ | Relations and Functions | Exponential and Logarithmic Functions | M
+The set of all real numbers \(x\) for which \(3^{2^{1-x^2}}\) is an integer has
+(A) \(3\) elements
+(B) \(15\) elements
+(C) \(24\) elements
+(D) infinitely many elements
+==
+Let \(u=2^{1-x^2}\). As \(x\) runs over the reals, \(1-x^2\le1\), so \(u\in(0,2]\) and \(3^u\in(1,9]\). The integer values are \(3^u=2,3,\ldots,9\), that is \(8\) values of \(u\).
+
+\(u=2\) needs \(x^2=0\): one value of \(x\). Each of the other \(7\) values of \(u\) is in \((0,2)\), so \(x^2=1-\log_2u>0\) gives two values of \(x\). Total \(1+14=15\).
+
+**Answer: (B)**
+
+@@ 26 | MCQ | Complex Numbers | Lines in the Complex Plane | H
+Let \(a,b,c\) be three complex numbers. The equation
+\[az+b\bar z+c=0\]
+represents a straight line on the complex plane if and only if
+(A) \(a=b\)
+(B) \(\bar ac=b\bar c\)
+(C) \(|a|=|b|\ne0\)
+(D) \(|a|=|b|\ne0\) and \(\bar ac=b\bar c\)
+==
+The complex equation is two real linear equations in \(x,y\); it is equivalent to the pair
+\[az+b\bar z+c=0,\qquad \bar bz+\bar a\bar z+\bar c=0\]
+(the second is the conjugate of the first). Their solution set is a line exactly when the two are proportional and not trivial: \((\bar b,\bar a,\bar c)=\lambda(a,b,c)\) with \((a,b)\ne(0,0)\).
+
+Then \(\lambda=\frac{\bar b}{a}\), and \(\bar a=\lambda b\) gives \(|a|^2=|b|^2\), so \(|a|=|b|\ne0\); and \(\bar c=\lambda c\) gives \(a\bar c=\bar bc\), which is the conjugate of \(\bar ac=b\bar c\). Conversely, these conditions make the two equations the same, a single real equation with a non-zero coefficient vector.
+
+If only \(|a|=|b|\ne0\) holds, the equation can describe the empty set (for example \(z-\bar z+1=0\) asks \(2iy=-1\)).
+
+**Answer: (D)**
+
+@@ 27 | MCQ | Plane Geometry | Circles and Rectangles | M | fig
+In the adjoining figure, \(C\) is the centre of the circle drawn, \(A,F,E\) lie on the circle and \(BCDF\) is a rectangle. If \(\frac{DE}{AB}=2\), then \(\frac{FE}{FA}\) equals
+(A) \(\sqrt{\dfrac32}\)
+(B) \(\sqrt2\)
+(C) \(\sqrt{\dfrac52}\)
+(D) \(\sqrt3\)
+==
+Put \(C\) at the origin with \(CE\) along the \(x\)-axis and \(CA\) along the \(y\)-axis, radius \(r\), and \(F=(u,v)\) with \(u^2+v^2=r^2\). Then \(B=(0,v)\), \(D=(u,0)\), \(AB=r-v\) and \(DE=r-u\).
+\[FE^2=(r-u)^2+v^2=2r^2-2ru=2r(r-u),\qquad FA^2=u^2+(r-v)^2=2r(r-v).\]
+So \(\dfrac{FE^2}{FA^2}=\dfrac{r-u}{r-v}=\dfrac{DE}{AB}=2\), and \(\dfrac{FE}{FA}=\sqrt2\).
+
+**Answer: (B)**
+
+@@ 28 | MCQ | Definite Integration | Improper Integrals and Series | H
+For every increasing function \(b:[1,\infty)\to[1,\infty)\) such that
+\[\int_1^{\infty}\frac{dx}{b(x)}<\infty,\]
+we must have
+(A) \(\displaystyle\sum_{k=1}^{\infty}\frac{\sqrt{\log k}}{b(k)}<\infty\)
+(B) \(\displaystyle\sum_{k=3}^{\infty}\frac{\log k}{b(\log k)}<\infty\)
+(C) \(\displaystyle\sum_{k=1}^{\infty}\frac{e^k}{b(e^k)}<\infty\)
+(D) \(\displaystyle\sum_{k=3}^{\infty}\frac{1}{\sqrt{b(\log k)}}<\infty\)
+==
+(C) always holds. Since \(b\) is increasing, on \(\left[e^{k-1},e^k\right]\) we have \(\frac{1}{b(x)}\ge\frac{1}{b(e^k)}\), so
+\[\int_{e^{k-1}}^{e^k}\frac{dx}{b(x)}\ge\left(1-\frac1e\right)\frac{e^k}{b(e^k)}.\]
+Summing over \(k\ge1\), \(\sum\frac{e^k}{b(e^k)}\le\frac{e}{e-1}\int_1^{\infty}\frac{dx}{b(x)}<\infty\).
+
+The others can fail:
+
+- \(b(x)=x^2\) satisfies the hypothesis, but in (B) and (D) the terms are \(\frac{1}{\log k}\), and \(\sum\frac{1}{\log k}\) diverges.
+- In (A), take \(b(x)=x\log x\,(\log\log x)^2\) for large \(x\) (and a suitable increasing value \(\ge1\) before that). The integral converges, but the terms are \(\frac{1}{k\sqrt{\log k}(\log\log k)^2}\), whose sum diverges.
+
+**Answer: (C)**
+
+@@ 29 | MCQ | Differentiation | Chain Rule | M
+Consider the following two statements:
+
+(I) There exists a differentiable function \(g:\mathbb R\to\mathbb R\) such that \(g\left(x^3+x^5\right)=e^x-100\).
+
+(II) There exists a continuous function \(g:\mathbb R\to\mathbb R\) such that \(g\left(e^x\right)=x^3+x^5\).
+
+Then
+(A) Only (I) is correct.
+(B) Only (II) is correct.
+(C) Both (I) and (II) are correct.
+(D) Neither (I) nor (II) is correct.
+==
+(I) If such a \(g\) existed, differentiating at \(x=0\) by the chain rule would give \(g'(0)\cdot\left(3x^2+5x^4\right)\big|_{x=0}=e^0\), that is \(0=1\). So (I) is false.
+
+(II) For \(t>0\) we would need \(g(t)=(\log t)^3+(\log t)^5\), which tends to \(-\infty\) as \(t\to0^+\). So \(g\) cannot be continuous at \(0\), and (II) is false.
+
+**Answer: (D)**
+
+@@ 30 | MCQ | Definite Integration | Limits of Integrals | M
+Let \(\psi:\mathbb R\to\mathbb R\) be a continuous function with \(\int_{-1}^{1}\psi(x)\,dx=1\). Let \(f:\mathbb R\to\mathbb R\) be a differentiable function. Then
+\[\lim_{\varepsilon\to0}\frac1\varepsilon\int_{1-\varepsilon}^{1+\varepsilon}f(y)\,\psi\!\left(\frac{1-y}{\varepsilon}\right)dy\]
+equals
+(A) \(f(1)\)
+(B) \(f(1)\psi(0)\)
+(C) \(f'(1)\psi(0)\)
+(D) \(f(1)\psi(1)\)
+==
+Substitute \(y=1-\varepsilon s\), \(dy=-\varepsilon\,ds\); as \(y\) runs from \(1-\varepsilon\) to \(1+\varepsilon\), \(s\) runs from \(1\) to \(-1\):
+\[\frac1\varepsilon\int_{1-\varepsilon}^{1+\varepsilon}f(y)\,\psi\!\left(\frac{1-y}{\varepsilon}\right)dy=\int_{-1}^{1}f(1-\varepsilon s)\,\psi(s)\,ds.\]
+As \(\varepsilon\to0\), \(f(1-\varepsilon s)\to f(1)\) uniformly for \(s\in[-1,1]\), since \(f\) is continuous. The limit is \(f(1)\int_{-1}^{1}\psi=f(1)\).
+
+**Answer: (A)**

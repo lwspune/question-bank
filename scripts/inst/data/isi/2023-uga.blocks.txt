@@ -1,0 +1,420 @@
+@@ 1 | MCQ | Inequalities | Polynomial Inequalities | E
+For a real number \(x\),
+\[x^3-7x+6>0\]
+if and only if
+(A) \(x>2\).
+(B) \(-3<x<1\).
+(C) \(x<-3\) or \(1<x<2\).
+(D) \(-3<x<1\) or \(x>2\).
+==
+\(x=1\) is a root, and \(x^3-7x+6=(x-1)(x^2+x-6)=(x-1)(x-2)(x+3)\). The product is positive on \((-3,1)\) and on \((2,\infty)\).
+
+**Answer: (D)**
+
+@@ 2 | MCQ | Determinants | Evaluation of Determinants | E
+Define a polynomial \(f(x)\) by
+\[f(x)=\begin{vmatrix}1&x&x\\x&1&x\\x&x&1\end{vmatrix}\]
+for all \(x\in\mathbb{R}\), where the right hand side above is a determinant. Then the roots of \(f(x)\) are of the form
+(A) \(\alpha,\ \beta\pm i\gamma\) where \(\alpha,\beta,\gamma\in\mathbb{R}\), \(\gamma\ne0\) and \(i\) is a square root of \(-1\).
+(B) \(\alpha,\alpha,\beta\) where \(\alpha,\beta\in\mathbb{R}\) are distinct.
+(C) \(\alpha,\beta,\gamma\) where \(\alpha,\beta,\gamma\in\mathbb{R}\) are all distinct.
+(D) \(\alpha,\alpha,\alpha\) for some \(\alpha\in\mathbb{R}\).
+==
+Adding all columns to the first gives a first column of \(1+2x\); taking it out and subtracting the first row from the others leaves a triangular determinant:
+\[f(x)=(1+2x)\begin{vmatrix}1&x&x\\0&1-x&0\\0&0&1-x\end{vmatrix}=(1+2x)(1-x)^2.\]
+The roots are \(1, 1, -\frac12\).
+
+**Answer: (B)**
+
+@@ 3 | MCQ | Sequences and Series | Infinite Geometric Series | M
+Let \(S\) be the set of those real numbers \(x\) for which the identity
+\[\sum_{n=2}^{\infty}\cos^nx=(1+\cos x)\cot^2x\]
+is valid, and the quantities on both sides are finite. Then
+(A) \(S\) is the empty set.
+(B) \(S=\{x\in\mathbb{R}:x\ne n\pi\text{ for all }n\in\mathbb{Z}\}\).
+(C) \(S=\{x\in\mathbb{R}:x\ne2n\pi\text{ for all }n\in\mathbb{Z}\}\).
+(D) \(S=\{x\in\mathbb{R}:x\ne(2n+1)\pi\text{ for all }n\in\mathbb{Z}\}\).
+==
+If \(x=n\pi\), then \(\cot x\) is undefined (and the series diverges, since \(\cos x=\pm1\)). Otherwise \(|\cos x|<1\), and
+\[\sum_{n=2}^{\infty}\cos^nx=\frac{\cos^2x}{1-\cos x},\qquad(1+\cos x)\cot^2x=\frac{(1+\cos x)\cos^2x}{(1-\cos x)(1+\cos x)}=\frac{\cos^2x}{1-\cos x}.\]
+So the identity holds exactly for \(x\ne n\pi\).
+
+**Answer: (B)**
+
+@@ 4 | MCQ | Binomial Theorem | Last Digits | M
+The number of consecutive zeroes adjacent to the digit in the unit's place of \(401^{50}\) is
+(A) \(3\).
+(B) \(4\).
+(C) \(49\).
+(D) \(50\).
+==
+\[401^{50}=(1+400)^{50}=1+50\cdot400+\binom{50}{2}400^2+\binom{50}{3}400^3+\cdots\]
+Here \(50\cdot400=20000\), \(\binom{50}{2}400^2=1225\cdot160000=196000000\), and every later term is a multiple of \(400^3=64\times10^6\). So modulo \(10^6\), \(401^{50}\equiv1+20000=020001\): the last digits are \(\ldots2\,0\,0\,0\,1\). Three zeroes sit next to the unit digit.
+
+**Answer: (A)**
+
+@@ 5 | MCQ | Properties of Triangle | Angle Bisectors | M
+Consider a right angled triangle \(\triangle ABC\) whose hypotenuse \(AC\) is of length \(1\). The bisector of \(\angle ACB\) intersects \(AB\) at \(D\). If \(BC\) is of length \(x\), then what is the length of CD?
+(A) \(\sqrt{\frac{2x^2}{1+x}}\)
+(B) \(\frac{1}{\sqrt{2+2x}}\)
+(C) \(\sqrt{\frac{x}{1+x}}\)
+(D) \(\frac{x}{\sqrt{1-x^2}}\)
+==
+The right angle is at \(B\), so \(\cos C=\frac{BC}{AC}=x\). In the right triangle \(CBD\), \(CD=\frac{BC}{\cos(C/2)}\), and \(\cos\frac C2=\sqrt{\frac{1+x}{2}}\). So
+\[CD=x\sqrt{\frac{2}{1+x}}=\sqrt{\frac{2x^2}{1+x}}.\]
+
+**Answer: (A)**
+
+@@ 6 | MCQ | Straight Lines | Circumcircle of a Triangle | E
+Consider a triangle with vertices \((0,0)\), \((1,2)\) and \((-4,2)\). Let \(A\) be the area of the triangle and \(B\) be the area of the circumcircle of the triangle. Then \(\frac BA\) equals
+(A) \(\frac{\pi}{2}\).
+(B) \(\frac{5\pi}{4}\).
+(C) \(\frac{3}{\sqrt2}\pi\).
+(D) \(2\pi\).
+==
+\((1,2)\cdot(-4,2)=-4+4=0\), so the angle at the origin is right. The hypotenuse from \((1,2)\) to \((-4,2)\) has length \(5\) and is a diameter, so \(B=\pi\left(\frac52\right)^2=\frac{25\pi}{4}\). The legs are \(\sqrt5\) and \(\sqrt{20}\), so \(A=\frac12\cdot10=5\). Then \(\frac BA=\frac{5\pi}{4}\).
+
+**Answer: (B)**
+
+@@ 7 | MCQ | Differentiation | Leibniz Rule | E
+Let \(f,g\) be continuous functions from \([0,\infty)\) to itself,
+\[h(x)=\int_{2^x}^{3^x}f(t)\,dt,\ x>0,\]
+and
+\[F(x)=\int_0^{h(x)}g(t)\,dt,\ x>0.\]
+If \(F'\) is the derivative of \(F\), then for \(x>0\),
+(A) \(F'(x)=g(h(x))\).
+(B) \(F'(x)=g(h(x))\,[f(3^x)-f(2^x)]\).
+(C) \(F'(x)=g(h(x))\,[x3^{x-1}f(3^x)-x2^{x-1}f(2^x)]\).
+(D) \(F'(x)=g(h(x))\,[3^xf(3^x)\ln3-2^xf(2^x)\ln2]\).
+==
+By the fundamental theorem and the chain rule, \(F'(x)=g(h(x))\,h'(x)\), and
+\[h'(x)=f(3^x)\cdot3^x\ln3-f(2^x)\cdot2^x\ln2.\]
+
+**Answer: (D)**
+
+@@ 8 | MCQ | Number Theory | Divisibility Rules | M
+How many numbers formed by rearranging the digits of \(234578\) are divisible by \(55\)?
+(A) \(0\)
+(B) \(12\)
+(C) \(36\)
+(D) \(72\)
+==
+Divisible by \(5\) means the last digit is \(5\). For \(11\), the sums of digits in odd places \(S_o\) and even places \(S_e\) must differ by a multiple of \(11\). They add to \(29\), so \(S_o-S_e=\pm11\), giving \(\{S_o,S_e\}=\{20,9\}\).
+
+The \(5\) is in place \(6\), an even place. If \(S_e=9\), the other two even places sum to \(4\), impossible with digits from \(2,3,4,7,8\). So \(S_e=20\): the other two even places hold \(7\) and \(8\), and the odd places hold \(2,3,4\) (sum \(9\)).
+
+Count: \(2\) ways for \(7, 8\) and \(3!=6\) ways for \(2,3,4\): \(12\).
+
+**Answer: (B)**
+
+@@ 9 | MCQ | Trigonometric Equations | Parametric Sets | M
+Let
+\[S=\left\{\left(\theta\sin\frac{\pi\theta}{1+\theta},\ \frac1\theta\cos\frac{\pi\theta}{1+\theta}\right):\theta\in\mathbb{R},\ \theta>0\right\}\]
+and
+\[T=\left\{(x,y):x\in\mathbb{R},\ y\in\mathbb{R},\ xy=\frac12\right\}.\]
+How many elements does \(S\cap T\) have?
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) \(3\)
+==
+Let \(\varphi=\frac{\pi\theta}{1+\theta}\), which runs over \((0,\pi)\) and determines \(\theta\). For a point of \(S\),
+\[xy=\sin\varphi\cos\varphi=\frac12\sin2\varphi.\]
+This equals \(\frac12\) only when \(\sin2\varphi=1\), that is \(\varphi=\frac\pi4\) in \((0,\pi)\), giving \(\theta=\frac13\). One point.
+
+**Answer: (B)**
+
+@@ 10 | MCQ | Definite Integration | Limit of a Sum | H
+The limit
+\[\lim_{n\to\infty}n^{-\frac32}\left((n+1)^{(n+1)}(n+2)^{(n+2)}\cdots(2n)^{(2n)}\right)^{\frac{1}{n^2}}\]
+equals
+(A) \(0\).
+(B) \(1\).
+(C) \(e^{-\frac14}\).
+(D) \(4e^{-\frac34}\).
+==
+Take logarithms. With \(k=nt\),
+\[\frac{1}{n^2}\sum_{k=n+1}^{2n}k\ln k=\frac{\ln n}{n^2}\sum_{k=n+1}^{2n}k+\frac1n\sum_{k=n+1}^{2n}\frac kn\ln\frac kn.\]
+The first part is \(\frac{\ln n}{n^2}\cdot\frac{n(3n+1)}{2}=\frac32\ln n+\frac{\ln n}{2n}\). The second is a Riemann sum:
+\[\frac1n\sum\frac kn\ln\frac kn\to\int_1^2t\ln t\,dt=\left[\frac{t^2}{2}\ln t-\frac{t^2}{4}\right]_1^2=2\ln2-\frac34.\]
+Subtracting \(\frac32\ln n\), the logarithm of the expression tends to \(2\ln2-\frac34\), so the limit is \(4e^{-3/4}\).
+
+**Answer: (D)**
+
+@@ 11 | MCQ | Number Theory | Modular Arithmetic | E
+Suppose \(x\) and \(y\) are positive integers. If \(4x+3y\) and \(2x+4y\) are divided by \(7\), then the respective remainders are \(2\) and \(5\). If \(11x+5y\) is divided by \(7\), then the remainder equals
+(A) \(0\).
+(B) \(1\).
+(C) \(2\).
+(D) \(3\).
+==
+Modulo \(7\), \(11x+5y\equiv4x+5y\). Look for \(a, b\) with \(a(4x+3y)+b(2x+4y)\equiv4x+5y\): \(4a+2b\equiv4\), \(3a+4b\equiv5\). These give \(a\equiv2\), \(b\equiv5\). So
+\[11x+5y\equiv2\cdot2+5\cdot5=29\equiv1\pmod7.\]
+
+**Answer: (B)**
+
+@@ 12 | MCQ | Binomial Theorem | Sums with Complex Numbers | M
+The value of
+\[\sum_{k=0}^{202}(-1)^k\binom{202}{k}\cos\left(\frac{k\pi}{3}\right)\]
+equals
+(A) \(\sin\left(\frac{202}{3}\pi\right)\).
+(B) \(-\sin\left(\frac{202}{3}\pi\right)\).
+(C) \(\cos\left(\frac{202}{3}\pi\right)\).
+(D) \(\cos^{202}\left(\frac{\pi}{3}\right)\).
+==
+The sum is the real part of
+\[\sum_{k=0}^{202}\binom{202}{k}\left(-e^{i\pi/3}\right)^k=\left(1-e^{i\pi/3}\right)^{202}.\]
+Since \(1-e^{i\pi/3}=\frac12-\frac{\sqrt3}{2}i=e^{-i\pi/3}\), this is \(e^{-202i\pi/3}\), whose real part is \(\cos\frac{202\pi}{3}\).
+
+**Answer: (C)**
+
+@@ 13 | MCQ | Conic Sections | Intersection of Circles | M
+For real numbers \(a,b,c,d,a',b',c',d'\), consider the system of equations
+\[ax^2+ay^2+bx+cy+d=0,\]
+\[a'x^2+a'y^2+b'x+c'y+d'=0.\]
+If \(S\) denotes the set of all real solutions \((x,y)\) of the above system of equations, then the number of elements in \(S\) can never be
+(A) \(0\).
+(B) \(1\).
+(C) \(2\).
+(D) \(3\).
+==
+Each equation describes a circle, a point, a line, the empty set or the whole plane. Taking \(a'\) times the first minus \(a\) times the second removes the squares and leaves a linear equation.
+
+If that linear equation is a genuine line, every solution lies on the line and on a curve of the first kind, which meet in at most \(2\) points, or in the whole line when both equations are lines. Otherwise the two equations describe the same set (or the system has no solution), which has \(0\), \(1\) or infinitely many points.
+
+So \(S\) never has exactly \(3\) elements, while \(0\), \(1\) and \(2\) all occur (disjoint, touching and crossing circles).
+
+**Answer: (D)**
+
+@@ 14 | MCQ | Limits and Continuity | Limits of Bounded Functions | M
+The limit
+\[\lim_{x\to0}\frac1x\left(\cos(x)+\cos\left(\frac1x\right)-\cos(x)\cos\left(\frac1x\right)-1\right)\]
+(A) equals \(0\).
+(B) equals \(\frac12\).
+(C) equals \(1\).
+(D) does not exist.
+==
+The bracket factors as \(-(1-\cos x)\left(1-\cos\frac1x\right)\). So the expression is
+\[-\frac{1-\cos x}{x}\left(1-\cos\frac1x\right).\]
+The first factor tends to \(0\) and the second stays between \(0\) and \(2\), so the limit is \(0\).
+
+**Answer: (A)**
+
+@@ 15 | MCQ | Number Theory | Divisors | E
+Let \(n\) be a positive integer having \(27\) divisors including \(1\) and \(n\), which are denoted by \(d_1,\dots,d_{27}\). Then the product of \(d_1,d_2,\dots,d_{27}\) equals
+(A) \(n^{13}\).
+(B) \(n^{14}\).
+(C) \(n^{\frac{27}{2}}\).
+(D) \(27n\).
+==
+The divisors pair as \(d\) and \(\frac nd\), so the square of their product is \(\prod d\cdot\prod\frac nd=n^{27}\). Hence the product is \(n^{27/2}\).
+
+**Answer: (C)**
+
+@@ 16 | MCQ | Application of Derivatives | Local Extrema | H
+Suppose \(F:\mathbb{R}\to\mathbb{R}\) is a continuous function which has exactly one local maximum. Then which of the following is true?
+(A) \(F\) cannot have a local minimum.
+(B) \(F\) must have exactly one local minimum.
+(C) \(F\) must have at least two local minima.
+(D) \(F\) must have either a global maximum or a local minimum.
+==
+(A), (B), (C) fail: \(x^3-3x\) has one local maximum and one local minimum, and \(-x^2\) has one local maximum and no local minimum.
+
+(D) holds. Let \(c\) be the local maximum, and suppose \(F\) has no local minimum. If \(F(x_1)>F(c)\) for some \(x_1>c\), take the minimum of \(F\) on \([c,x_1]\). It is not attained only at \(c\), since \(F\le F(c)\) just to the right of \(c\), and not at \(x_1\), since \(F(x_1)>F(c)\). So it is attained inside \((c,x_1)\), which is a local minimum, a contradiction. The same holds for \(x_1<c\). Hence \(F\le F(c)\) everywhere: a global maximum.
+
+**Answer: (D)**
+
+@@ 17 | MCQ | Complex Numbers | Roots of Unity | E
+Suppose \(z\in\mathbb{C}\) is such that the imaginary part of \(z\) is non-zero and \(z^{25}=1\). Then
+\[\sum_{k=0}^{2023}z^k\]
+equals
+(A) \(0\).
+(B) \(1\).
+(C) \(-1-z^{24}\).
+(D) \(-z^{24}\).
+==
+Since \(z\ne1\), \(1+z+\dots+z^{24}=\frac{z^{25}-1}{z-1}=0\). The \(2024\) terms are \(80\) full blocks of \(25\) (each summing to \(0\)) and then \(z^{2000}+\dots+z^{2023}=1+z+\dots+z^{23}=-z^{24}\).
+
+**Answer: (D)**
+
+@@ 18 | MCQ | Definite Integration | Integral of an Inverse Function | M
+Let \(f:\mathbb{R}\to\mathbb{R}\) be a twice differentiable one-to-one function. If \(f(2)=2\), \(f(3)=-8\) and
+\[\int_2^3f(x)\,dx=-3,\]
+then
+\[\int_{-8}^{2}f^{-1}(x)\,dx\]
+equals
+(A) \(-25\).
+(B) \(25\).
+(C) \(-31\).
+(D) \(31\).
+==
+Substitute \(x=f(t)\): as \(t\) goes from \(3\) to \(2\), \(x\) goes from \(-8\) to \(2\). Then
+\[\int_{-8}^{2}f^{-1}(x)\,dx=\int_3^2t\,f'(t)\,dt=\Big[tf(t)\Big]_3^2-\int_3^2f(t)\,dt=(4+24)+(-3)=25.\]
+
+**Answer: (B)**
+
+@@ 19 | MCQ | Differential Equations | Integral Equations | E
+If \(f:[0,\infty)\to\mathbb{R}\) is a continuous function such that
+\[f(x)+\ln2\int_0^xf(t)\,dt=1,\ x\ge0,\]
+then for all \(x\ge0\),
+(A) \(f(x)=e^x\ln2\).
+(B) \(f(x)=e^{-x}\ln2\).
+(C) \(f(x)=2^x\).
+(D) \(f(x)=\left(\frac12\right)^x\).
+==
+At \(x=0\), \(f(0)=1\). The integral is differentiable, hence so is \(f\), and differentiating gives \(f'+(\ln2)f=0\). So \(f(x)=e^{-x\ln2}=\left(\frac12\right)^x\).
+
+**Answer: (D)**
+
+@@ 20 | MCQ | Binomial Theorem | Integral and Fractional Parts | E
+If \([x]\) denotes the largest integer less than or equal to \(x\), then
+\[\left[(9+\sqrt{80})^{20}\right]\]
+equals
+(A) \((9+\sqrt{80})^{20}-(9-\sqrt{80})^{20}\).
+(B) \((9+\sqrt{80})^{20}+(9-\sqrt{80})^{20}-20\).
+(C) \((9+\sqrt{80})^{20}+(9-\sqrt{80})^{20}-1\).
+(D) \((9-\sqrt{80})^{20}\).
+==
+\(N=(9+\sqrt{80})^{20}+(9-\sqrt{80})^{20}\) is an integer (the odd powers of \(\sqrt{80}\) cancel), and \(0<9-\sqrt{80}<1\). So \((9+\sqrt{80})^{20}=N-(\text{a number in }(0,1))\), and its integer part is \(N-1\).
+
+**Answer: (C)**
+
+@@ 21 | MCQ | Limits and Continuity | Limits of Sequences | M
+The limit
+\[\lim_{n\to\infty}\left(2^{-2^{n+1}}+2^{-2^{n-1}}\right)^{2^{-n}}\]
+equals
+(A) \(1\).
+(B) \(\frac{1}{\sqrt2}\).
+(C) \(0\).
+(D) \(\frac14\).
+==
+The second term dominates. Factor it out:
+\[\left(2^{-2^{n-1}}\right)^{2^{-n}}\left(1+2^{-2^{n+1}+2^{n-1}}\right)^{2^{-n}}=2^{-1/2}\left(1+\varepsilon_n\right)^{2^{-n}},\]
+where \(\varepsilon_n\to0\), so the last factor tends to \(1\). The limit is \(\frac{1}{\sqrt2}\).
+
+**Answer: (B)**
+
+@@ 22 | MCQ | Plane Geometry | Areas of Circles | E | fig
+In the following figure, \(OAB\) is a quarter-circle. The unshaded region is a circle to which \(OA\) and \(CD\) are tangents.
+
+If \(CD\) is of length \(10\) and is parallel to \(OA\), then the area of the shaded region in the above figure equals
+(A) \(25\pi\).
+(B) \(50\pi\).
+(C) \(75\pi\).
+(D) \(100\pi\).
+==
+Let the quarter-circle have radius \(R\) and let \(CD\) be at height \(h\) above \(OA\). Since \(D\) is on the arc, \(R^2=h^2+10^2\). The small circle touches \(OA\) and \(CD\), so its diameter is \(h\). The shaded area is
+\[\frac{\pi R^2}{4}-\frac{\pi h^2}{4}=\frac{\pi(R^2-h^2)}{4}=\frac{100\pi}{4}=25\pi.\]
+
+**Answer: (A)**
+
+@@ 23 | MCQ | Permutations and Combinations | Catalan Numbers | E
+Three left brackets and three right brackets have to be arranged in such a way that if the brackets are serially counted from the left, then the number of right brackets counted is always less than or equal to the number of left brackets counted. In how many ways can this be done?
+(A) \(3\)
+(B) \(4\)
+(C) \(5\)
+(D) \(6\)
+==
+These are the balanced arrangements of three pairs: ((( ))), (( )( )), (( ))( ), ( )(( )), ( )( )( ). That is \(5\).
+
+**Answer: (C)**
+
+@@ 24 | MCQ | Polynomials | Remainder and Factor Theorem | E
+The polynomial \(x^{10}+x^5+1\) is divisible by
+(A) \(x^2+x+1\).
+(B) \(x^2-x+1\).
+(C) \(x^2+1\).
+(D) \(x^5-1\).
+==
+Let \(\omega\) be a root of \(x^2+x+1\), so \(\omega^3=1\). Then \(\omega^{10}+\omega^5+1=\omega+\omega^2+1=0\), and the same for \(\omega^2\). So \(x^2+x+1\) divides the polynomial.
+
+The others fail: at \(x=i\) the value is \(-1+i+1=i\ne0\); at \(x=1\) it is \(3\); and at a root \(\zeta=e^{i\pi/3}\) of \(x^2-x+1\) it is \(\zeta^4+\zeta^5+1=1-\sqrt3\,i\ne0\).
+
+**Answer: (A)**
+
+@@ 25 | MCQ | Quadratic Equations | Quadratic Inequalities | E
+Suppose \(a,b,c\in\mathbb{R}\) and
+\[f(x)=ax^2+bx+c,\ x\in\mathbb{R}.\]
+If \(0\le f(x)\le(x-1)^2\) for all \(x\), and \(f(3)=2\), then
+(A) \(a=\frac12\), \(b=-1\), \(c=\frac12\).
+(B) \(a=\frac13\), \(b=-\frac13\), \(c=0\).
+(C) \(a=\frac23\), \(b=-\frac53\), \(c=1\).
+(D) \(a=\frac34\), \(b=-2\), \(c=\frac54\).
+==
+At \(x=1\), \(0\le f(1)\le0\), so \(f(1)=0\). As \(f\ge0\), \(x=1\) is a minimum, so \(f(x)=a(x-1)^2\). Then \(f(3)=4a=2\) gives \(a=\frac12\), and \(f(x)=\frac12x^2-x+\frac12\).
+
+**Answer: (A)**
+
+@@ 26 | MCQ | Straight Lines | Locus | M | fig
+As in the following figure, the straight line \(OA\) lies in the second quadrant of the \((x,y)\)-plane and makes an angle \(\theta\) with the negative half of the \(x\)-axis, where \(0<\theta<\frac{\pi}{2}\).
+
+The line segment \(CD\) of length \(1\) slides on the \((x,y)\)-plane in such a way that \(C\) is always on \(OA\) and \(D\) on the positive side of the \(x\)-axis. The locus of the mid-point of \(CD\) is
+(A) \(x^2+4xy\cot\theta+y^2(1+4\cot^2\theta)=\frac14\).
+(B) \(x^2+y^2=\frac14+\cot^2\theta\).
+(C) \(x^2+4xy\cot\theta+y^2=\frac14\).
+(D) \(x^2+y^2(1+4\cot^2\theta)=\frac14\).
+==
+Let \(C=(-t\cos\theta,\,t\sin\theta)\) with \(t>0\) and \(D=(d,0)\) with \(d>0\). The midpoint is \((x,y)=\left(\frac{d-t\cos\theta}{2},\frac{t\sin\theta}{2}\right)\), so \(t\sin\theta=2y\), \(t\cos\theta=2y\cot\theta\) and \(d=2x+2y\cot\theta\).
+
+The condition \(CD=1\) reads \((d+t\cos\theta)^2+(t\sin\theta)^2=1\):
+\[(2x+4y\cot\theta)^2+4y^2=1\iff x^2+4xy\cot\theta+y^2(1+4\cot^2\theta)=\frac14.\]
+
+**Answer: (A)**
+
+@@ 27 | MCQ | Application of Derivatives | Graphs of Derivatives | M | fig
+Suppose that \(f(x)=ax^3+bx^2+cx+d\) where \(a,b,c,d\) are real numbers with \(a\ne0\). The equation \(f(x)=0\) has exactly two distinct real solutions. If \(f'(x)\) is the derivative of \(f(x)\), then which of the following is a possible graph of \(f'(x)\)?
+(A) The graph marked (A) in the figure.
+(B) The graph marked (B) in the figure.
+(C) The graph marked (C) in the figure.
+(D) The graph marked (D) in the figure.
+==
+A cubic with exactly two distinct real roots has a double root \(r\) and a simple root. At \(r\), \(f\) touches the axis, so \(r\) is a local maximum or minimum of \(f\), and \(f'\) changes sign there.
+
+So \(f'\) must have two distinct real roots: if \(f'\) had a repeated root or none, \(f'\) would keep one sign, \(f\) would be monotonic and could have only one real root. Graphs (A) and (C) only touch the axis and (D) never meets it; graph (B) crosses it twice.
+
+**Answer: (B)**
+
+@@ 28 | MCQ | Complex Numbers | Exponential Form | E
+Consider the function \(f:\mathbb{C}\to\mathbb{C}\) defined by
+\[f(a+ib)=e^a(\cos b+i\sin b),\ a,b\in\mathbb{R},\]
+where \(i\) is a square root of \(-1\). Then
+(A) \(f\) is one-to-one and onto.
+(B) \(f\) is one-to-one but not onto.
+(C) \(f\) is onto but not one-to-one.
+(D) \(f\) is neither one-to-one nor onto.
+==
+\(f(a+ib)\) has modulus \(e^a>0\), so \(f\) never takes the value \(0\): not onto. And \(f(0)=f(2\pi i)=1\): not one-to-one.
+
+**Answer: (D)**
+
+@@ 29 | MCQ | Relations and Functions | Fixed Points | M
+Suppose \(f:\mathbb{Z}\to\mathbb{Z}\) is a non-decreasing function. Consider the following two cases:
+
+Case 1. \(f(0)=2\), \(f(10)=8\),
+
+Case 2. \(f(0)=-2\), \(f(10)=12\).
+
+In which of the above cases it is necessarily true that there exists an \(n\) with \(f(n)=n\)?
+(A) In both cases.
+(B) In neither case.
+(C) In Case 1. but not necessarily in Case 2.
+(D) In Case 2. but not necessarily in Case 1.
+==
+**Case 1.** Let \(g(n)=f(n)-n\). Then \(g(0)=2\), \(g(10)=-2\), and \(g(n+1)-g(n)=f(n+1)-f(n)-1\ge-1\). An integer sequence that goes down by at most \(1\) at a time from \(2\) to \(-2\) passes through \(0\), so \(f(n)=n\) for some \(n\).
+
+**Case 2.** A fixed point is not forced. Take \(f(n)=n-1\) for \(n<0\), \(f(n)=-2\) for \(0\le n\le4\), \(f(n)=12\) for \(5\le n\le10\) and \(f(n)=n+2\) for \(n>10\). This is non-decreasing, has \(f(0)=-2\), \(f(10)=12\), and \(f(n)\ne n\) for every \(n\).
+
+**Answer: (C)**
+
+@@ 30 | MCQ | Permutations and Combinations | Selections with Gaps | M
+How many functions \(f:\{1,2,\dots,10\}\to\{1,\dots,2000\}\), which satisfy
+\[f(i+1)-f(i)\ge20,\text{ for all }1\le i\le9,\]
+are there?
+(A) \(10!\binom{1829}{10}\)
+(B) \(11!\binom{1830}{11}\)
+(C) \(\binom{1829}{10}\)
+(D) \(\binom{1830}{11}\)
+==
+Let \(g(i)=f(i)-19(i-1)\). The condition becomes \(g(i+1)-g(i)\ge1\), with \(g(1)\ge1\) and \(g(10)\le2000-171=1829\). So \(g\) is a strictly increasing choice of \(10\) numbers from \(\{1,\dots,1829\}\), and each choice gives exactly one \(f\): \(\binom{1829}{10}\).
+
+**Answer: (C)**
