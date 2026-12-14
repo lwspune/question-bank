@@ -1,0 +1,124 @@
+/**
+ * A chapter page's link to its notes (2026-12-14): the exam's own notes, else the
+ * notes of the textbook board it follows (registry `stateBoard.textbook`), matched
+ * by exact subject + chapter name. UP, Bihar, MP, Karnataka, Kerala, Rajasthan and
+ * ISC Class 12 follow the NCERT books, so their chapters reach the CBSE Class 12
+ * notes. Pure; reads the generated chapter index and the exam registry.
+ */
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { chapterNotesCopy, chapterNotesLink } from "../src/lib/notes/chapterNotesLink";
+import { NOTES_CHAPTER_INDEX } from "../src/lib/notes/chapterIndex";
+import { getExamByName, type ExamEntry } from "../src/lib/exam/examContext";
+
+const exam = (name: string): ExamEntry => {
+  const e = getExamByName(name);
+  if (!e) throw new Error(`no registry entry for ${name}`);
+  return e;
+};
+
+describe("chapterNotesLink", () => {
+  it("links an exam's own notes chapter, not borrowed", () => {
+    const c = NOTES_CHAPTER_INDEX.find((m) => m.examName === "NDA")!;
+    expect(chapterNotesLink(exam("NDA"), c.subjectName, c.chapterName)).toEqual({
+      href: `/notes/${c.subjectRoute}/${c.chapterSlug}`,
+      borrowedFrom: null,
+      englishMark: false,
+    });
+  });
+
+  it("a board with its own notes keeps them", () => {
+    expect(chapterNotesLink(exam("Maharashtra HSC Class 12"), "Physics", "Current Electricity")).toEqual({
+      href: "/notes/mh-hsc-12-physics/current-electricity",
+      borrowedFrom: null,
+      englishMark: false,
+    });
+  });
+
+  it("an NCERT board borrows the CBSE Class 12 notes for the same chapter", () => {
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Physics", "Current Electricity")).toEqual({
+      href: "/notes/cbse-12-physics/current-electricity",
+      borrowedFrom: "CBSE Class 12",
+      englishMark: false,
+    });
+  });
+
+  it("marks the link English where the page opens in another language (UP Board: Hindi)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Physics", "Current Electricity")).toEqual({
+      href: "/notes/cbse-12-physics/current-electricity",
+      borrowedFrom: "CBSE Class 12",
+      englishMark: true,
+    });
+  });
+
+  it("no link for a chapter the textbook board has no notes for (old-syllabus chapter, or no Biology notes)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toBeNull();
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Biotechnology and its Applications")).toBeNull();
+  });
+
+  it("no link for a board that prints its own books", () => {
+    expect(chapterNotesLink(exam("Tamil Nadu Board Class 12"), "Physics", "Current Electricity")).toBeNull();
+  });
+
+  it("a subject taught from the board's own book borrows nothing", () => {
+    const stub = { ...exam("Bihar Board Class 12"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Physics"] } };
+    expect(chapterNotesLink(stub, "Physics", "Current Electricity")).toBeNull();
+  });
+
+  it("names must match exactly: no fuzzy match", () => {
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Physics", "current electricity")).toBeNull();
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Physics", "Current Electricity ")).toBeNull();
+  });
+
+  it("an exam missing from the registry gets nothing", () => {
+    expect(chapterNotesLink(null, "Physics", "Current Electricity")).toBeNull();
+  });
+});
+
+describe("chapterNotesCopy", () => {
+  it("own notes: plain wording", () => {
+    expect(chapterNotesCopy({ href: "/notes/x/y", borrowedFrom: null, englishMark: false })).toEqual({
+      chipFull: "Notes for this chapter",
+      chipShort: "Notes",
+      button: "Read the notes for this chapter",
+      note: null,
+    });
+  });
+
+  it("borrowed notes name the board they come from and say it is the same NCERT chapter", () => {
+    expect(chapterNotesCopy({ href: "/notes/x/y", borrowedFrom: "CBSE Class 12", englishMark: false })).toEqual({
+      chipFull: "CBSE Class 12 notes for this chapter",
+      chipShort: "CBSE notes",
+      button: "Read the CBSE Class 12 notes for this chapter",
+      note: "Same NCERT chapter.",
+    });
+  });
+
+  it("says the notes are in English where the page opens in another language", () => {
+    expect(chapterNotesCopy({ href: "/notes/x/y", borrowedFrom: "CBSE Class 12", englishMark: true })).toEqual({
+      chipFull: "CBSE Class 12 notes for this chapter (English)",
+      chipShort: "CBSE notes (English)",
+      button: "Read the CBSE Class 12 notes for this chapter",
+      note: "Same NCERT chapter. The notes are in English.",
+    });
+  });
+});
+
+// Both chapter pages take their notes link from the one lookup. The /questions page
+// used getQuestionResources with no subtopic, which never returns notes, so its
+// "More for this chapter" row had no notes link on any exam until 2026-12-14.
+describe("chapter pages use chapterNotesLink", () => {
+  const read = (p: string) => readFileSync(p, "utf8");
+  const questions = read("src/app/questions/[examSlug]/[subjectSlug]/[chapterSlug]/page.tsx");
+  const board = read("src/app/board/[examSlug]/[subjectRoute]/[chapterSlug]/page.tsx");
+
+  it("the /questions chapter page", () => {
+    expect(questions).toMatch(/chapterNotesLink\(/);
+    expect(questions).not.toMatch(/resources\.notes/);
+  });
+
+  it("the /board chapter page", () => {
+    expect(board).toMatch(/chapterNotesLink\(/);
+    expect(board).not.toMatch(/notesChapterHrefFor/);
+  });
+});
