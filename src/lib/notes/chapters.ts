@@ -4116,6 +4116,26 @@ import {
   RMS9_HINDI_VOCABULARY_NOTES,
   RMS9_HINDI_VOCABULARY_SLUGS,
 } from "@/app/notes/rms-cet-9-hindi/vocabulary/_data";
+import {
+  HSC_BI_BT_CHAPTER,
+  HSC_BI_BT_NOTES,
+  HSC_BI_BT_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/biotechnology/_data";
+import {
+  HSC_BI_EE_CHAPTER,
+  HSC_BI_EE_NOTES,
+  HSC_BI_EE_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/ecosystems-and-energy-flow/_data";
+import {
+  HSC_BI_RP_CHAPTER,
+  HSC_BI_RP_NOTES,
+  HSC_BI_RP_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/reproduction-in-lower-and-higher-plants/_data";
+import {
+  HSC_BI_IV_CHAPTER,
+  HSC_BI_IV_NOTES,
+  HSC_BI_IV_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/inheritance-and-variation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13222,6 +13242,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RMS9_HINDI_VOCABULARY_CHAPTER,
     notes: RMS9_HINDI_VOCABULARY_NOTES,
     slugs: RMS9_HINDI_VOCABULARY_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "biotechnology",
+    chipLabel: "Biotechnology notes",
+    chapter: HSC_BI_BT_CHAPTER,
+    notes: HSC_BI_BT_NOTES,
+    slugs: HSC_BI_BT_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "ecosystems-and-energy-flow",
+    chipLabel: "Ecosystems and Energy Flow notes",
+    chapter: HSC_BI_EE_CHAPTER,
+    notes: HSC_BI_EE_NOTES,
+    slugs: HSC_BI_EE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "reproduction-in-lower-and-higher-plants",
+    chipLabel: "Reproduction in Lower and Higher Plants notes",
+    chapter: HSC_BI_RP_CHAPTER,
+    notes: HSC_BI_RP_NOTES,
+    slugs: HSC_BI_RP_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "inheritance-and-variation",
+    chipLabel: "Inheritance and Variation notes",
+    chapter: HSC_BI_IV_CHAPTER,
+    notes: HSC_BI_IV_NOTES,
+    slugs: HSC_BI_IV_SLUGS,
   },
 ];
 

@@ -263,6 +263,14 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "introduction-to-polymer-chemistry": { cls: 12, chapterNo: 15, book: "XII 15 Introduction to Polymer Chemistry" },
     "green-chemistry-and-nanochemistry": { cls: 12, chapterNo: 16, book: "XII 16 Green Chemistry and Nanochemistry" },
   },
+  // Maharashtra HSC Class 12 Biology (board notes, 2026-12-14): the Balbharati Std XII book,
+  // chapters 1 to 15. Add each chapter as it ships.
+  "mh-hsc-12-biology": {
+    "reproduction-in-lower-and-higher-plants": { cls: 12, chapterNo: 1, book: "XII 1 Reproduction in Lower and Higher Plants" },
+    "inheritance-and-variation": { cls: 12, chapterNo: 3, book: "XII 3 Inheritance and Variation" },
+    biotechnology: { cls: 12, chapterNo: 12, book: "XII 12 Biotechnology" },
+    "ecosystems-and-energy-flow": { cls: 12, chapterNo: 14, book: "XII 14 Ecosystems and Energy Flow" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {
