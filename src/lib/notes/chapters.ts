@@ -4636,6 +4636,11 @@ import {
   MPSCS_DATA_INTERPRETATION_NOTES,
   MPSCS_DATA_INTERPRETATION_SLUGS,
 } from "@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data";
+import {
+  CT_MA_RN_CHAPTER,
+  CT_MA_RN_NOTES,
+  CT_MA_RN_SLUGS,
+} from "@/app/notes/cbse-10-maths/real-numbers/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14887,6 +14892,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_DATA_INTERPRETATION_CHAPTER,
     notes: MPSCS_DATA_INTERPRETATION_NOTES,
     slugs: MPSCS_DATA_INTERPRETATION_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "real-numbers",
+    chipLabel: "Real Numbers notes",
+    chapter: CT_MA_RN_CHAPTER,
+    notes: CT_MA_RN_NOTES,
+    slugs: CT_MA_RN_SLUGS,
   },
 ];
 

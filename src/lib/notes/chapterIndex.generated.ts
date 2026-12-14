@@ -19542,5 +19542,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 4
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "ctm-rn-fundamental-theorem",
+      "ctm-rn-hcf-lcm",
+      "ctm-rn-irrational"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 17
+    }
   }
 ];

@@ -6793,5 +6793,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Reasoning",
     "chapterSlug": "data-interpretation",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 3
   }
 ];

@@ -348,6 +348,11 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "magnetic-effects-of-electric-current": { cls: 10, chapterNo: 12, book: "NCERT X 12 Magnetic Effects of Electric Current" },
     "our-environment": { cls: 10, chapterNo: 13, book: "NCERT X 13 Our Environment" },
   },
+  // CBSE Class 10 Mathematics (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "cbse-10-maths": {
+    "real-numbers": { cls: 10, chapterNo: 1, book: "NCERT X 1 Real Numbers" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block
