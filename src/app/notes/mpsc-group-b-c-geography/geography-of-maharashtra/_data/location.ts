@@ -22,14 +22,14 @@ export const MPSCG_GM_LOCATION_NOTE: SubtopicNote = {
       table: {
         columns: ["Fact", "Figure"],
         rows: [
-          { cells: ["Latitude", "15° 44′ N to 22° 6′ N"], pyqExampleId: "c4ff5670" },
-          { cells: ["Mumbai", "About 18° 55′ N"], pyqExampleId: "73fd745c" },
-          { cells: ["Area", "3,07,713 sq km, 9.36% of India"], pyqExampleId: "23711416" },
-          { cells: ["Area in hectares", "307.71 lakh hectares"], pyqExampleId: "c0a54991" },
-          { cells: ["East-west length", "About 800 km"], pyqExampleId: "31ab3778" },
+          { cells: ["Latitude", "15° 44′ N to 22° 6′ N"], pyqExampleId: "c4ff5670-dbf3-40f0-a93b-a67aac197524" },
+          { cells: ["Mumbai", "About 18° 55′ N"], pyqExampleId: "73fd745c-1d11-4472-b8dd-3073ba2fc95c" },
+          { cells: ["Area", "3,07,713 sq km, 9.36% of India"], pyqExampleId: "23711416-585d-4141-a88f-9c3942f6e0b0" },
+          { cells: ["Area in hectares", "307.71 lakh hectares"], pyqExampleId: "c0a54991-90cf-47c3-bdba-d5a301ba0119" },
+          { cells: ["East-west length", "About 800 km"], pyqExampleId: "31ab3778-2788-4b97-b3e6-5918502f9b81" },
         ],
       },
-      pyqExampleId: "23711416",
+      pyqExampleId: "23711416-585d-4141-a88f-9c3942f6e0b0",
       selfCheckExample: {
         prompt: "What is the area of Maharashtra, and what share of India is it?",
         steps: [
@@ -68,13 +68,13 @@ export const MPSCG_GM_LOCATION_NOTE: SubtopicNote = {
       table: {
         columns: ["Question", "Answer"],
         rows: [
-          { cells: ["Districts on the Karnataka border", "Seven"], pyqExampleId: "32b0e9de" },
-          { cells: ["Not on the Telangana border", "Gondia"], pyqExampleId: "c754d9b3" },
-          { cells: ["Districts around Pune", "Five"], pyqExampleId: "c872fac0" },
-          { cells: ["Not a neighbour of Parbhani", "Aurangabad"], pyqExampleId: "e39bed64" },
+          { cells: ["Districts on the Karnataka border", "Seven"], pyqExampleId: "32b0e9de-c6f6-4b75-bad4-9991f1479efe" },
+          { cells: ["Not on the Telangana border", "Gondia"], pyqExampleId: "c754d9b3-da7d-4b97-af05-9823df5e0311" },
+          { cells: ["Districts around Pune", "Five"], pyqExampleId: "c872fac0-2fbf-477d-94f5-b2a716723168" },
+          { cells: ["Not a neighbour of Parbhani", "Aurangabad"], pyqExampleId: "e39bed64-825b-4c0f-959f-d7bef6266e32" },
         ],
       },
-      pyqExampleId: "32b0e9de",
+      pyqExampleId: "32b0e9de-c6f6-4b75-bad4-9991f1479efe",
       selfCheckExample: {
         prompt: "How many districts does Pune district touch?",
         steps: [
@@ -114,14 +114,14 @@ export const MPSCG_GM_LOCATION_NOTE: SubtopicNote = {
       table: {
         columns: ["Subject", "Fact"],
         rows: [
-          { cells: ["Divisions in 1960 and now", "Four and six"], pyqExampleId: "450da556" },
-          { cells: ["Largest district by area", "Ahmednagar"], pyqExampleId: "04af537a" },
-          { cells: ["Aurangabad division: largest, smallest", "Beed, Hingoli"], pyqExampleId: "6fc60b2b" },
-          { cells: ["Northernmost taluka, Pune division", "Junnar"], pyqExampleId: "571f79c7" },
-          { cells: ["Bhokar, Bhokardan, Sangrampur, Umarkhed", "Nanded, Jalna, Buldhana, Yavatmal"], pyqExampleId: "ed748ba0" },
+          { cells: ["Divisions in 1960 and now", "Four and six"], pyqExampleId: "450da556-3608-46ef-9e08-6f211e989393" },
+          { cells: ["Largest district by area", "Ahmednagar"], pyqExampleId: "04af537a-0d0b-4ad2-a097-ae756f0a462a" },
+          { cells: ["Aurangabad division: largest, smallest", "Beed, Hingoli"], pyqExampleId: "6fc60b2b-82da-4df1-81c5-951442bc9b0d" },
+          { cells: ["Northernmost taluka, Pune division", "Junnar"], pyqExampleId: "571f79c7-51ab-435d-aa57-9940c31ff012" },
+          { cells: ["Bhokar, Bhokardan, Sangrampur, Umarkhed", "Nanded, Jalna, Buldhana, Yavatmal"], pyqExampleId: "ed748ba0-bae8-416a-a334-2439a2d8fb74" },
         ],
       },
-      pyqExampleId: "450da556",
+      pyqExampleId: "450da556-3608-46ef-9e08-6f211e989393",
       selfCheckExample: {
         prompt: "How many administrative divisions did Maharashtra have in 1960, and how many now?",
         steps: [

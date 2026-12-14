@@ -23,15 +23,15 @@ export const MPSCG_GM_KONKAN_NOTE: SubtopicNote = {
       table: {
         columns: ["Subject", "Fact"],
         rows: [
-          { cells: ["Konkan, north to south", "Damanganga to Terekhol"], pyqExampleId: "232f2b1f" },
-          { cells: ["Low flat shore land", "Khalati"], pyqExampleId: "725f0c0e" },
-          { cells: ["Creeks, south to north", "Terekhol, Vijaydurg, Dabhol, Rajapuri"], pyqExampleId: "881c15ac" },
-          { cells: ["Manori, Bhatye, Jaitapur, Dharamtar", "Dahisar, Kajali, Kajvi, Patalganga"], pyqExampleId: "e7b8ee0b" },
-          { cells: ["Sea forts, south to north", "Sindhudurg, Vijaydurg, Janjira"], pyqExampleId: "09beafa1" },
-          { cells: ["Dahanu, Mahim, Dabhol, Vijaydurg", "Palghar, Mumbai, Ratnagiri, Sindhudurg"], pyqExampleId: "11be5527" },
+          { cells: ["Konkan, north to south", "Damanganga to Terekhol"], pyqExampleId: "232f2b1f-6d0d-47a4-b384-4707a51bfe96" },
+          { cells: ["Low flat shore land", "Khalati"], pyqExampleId: "725f0c0e-02d7-4c37-be25-359bb2df9f24" },
+          { cells: ["Creeks, south to north", "Terekhol, Vijaydurg, Dabhol, Rajapuri"], pyqExampleId: "881c15ac-8e48-4281-b671-1736c903e57e" },
+          { cells: ["Manori, Bhatye, Jaitapur, Dharamtar", "Dahisar, Kajali, Kajvi, Patalganga"], pyqExampleId: "e7b8ee0b-6177-4c6f-bd91-515d55bec46c" },
+          { cells: ["Sea forts, south to north", "Sindhudurg, Vijaydurg, Janjira"], pyqExampleId: "09beafa1-f236-40a6-af3e-23234808e463" },
+          { cells: ["Dahanu, Mahim, Dabhol, Vijaydurg", "Palghar, Mumbai, Ratnagiri, Sindhudurg"], pyqExampleId: "11be5527-655f-4341-8eb9-db8dad489887" },
         ],
       },
-      pyqExampleId: "09beafa1",
+      pyqExampleId: "09beafa1-f236-40a6-af3e-23234808e463",
       selfCheckExample: {
         prompt: "Arrange Janjira, Sindhudurg and Vijaydurg from south to north.",
         steps: [
@@ -69,17 +69,17 @@ export const MPSCG_GM_KONKAN_NOTE: SubtopicNote = {
       table: {
         columns: ["Ghat", "Road"],
         rows: [
-          { cells: ["Thal", "Mumbai to Nashik"], pyqExampleId: "7b9efaf3" },
-          { cells: ["Malshej", "Thane to Ahmednagar"], pyqExampleId: "d7539e07" },
-          { cells: ["Bor", "Mumbai to Pune"], pyqExampleId: "7b9efaf3" },
-          { cells: ["Kumbharli", "Satara to Ratnagiri"], pyqExampleId: "5ee3a15a" },
-          { cells: ["Amba", "Kolhapur to Ratnagiri"], pyqExampleId: "896810b4" },
-          { cells: ["Phonda", "Kolhapur to Panaji"], pyqExampleId: "896810b4" },
-          { cells: ["Hanumante", "Kolhapur to Kudal"], pyqExampleId: "d7539e07" },
-          { cells: ["Diva; Khambatki", "Pune to Baramati; Pune to Satara"], pyqExampleId: "896810b4" },
+          { cells: ["Thal", "Mumbai to Nashik"], pyqExampleId: "7b9efaf3-9493-4e4b-a18d-565debefe1e9" },
+          { cells: ["Malshej", "Thane to Ahmednagar"], pyqExampleId: "d7539e07-6c04-43bf-96e7-6d785fcbbf2f" },
+          { cells: ["Bor", "Mumbai to Pune"], pyqExampleId: "7b9efaf3-9493-4e4b-a18d-565debefe1e9" },
+          { cells: ["Kumbharli", "Satara to Ratnagiri"], pyqExampleId: "5ee3a15a-74aa-4f43-b989-57ecbc435a37" },
+          { cells: ["Amba", "Kolhapur to Ratnagiri"], pyqExampleId: "896810b4-996a-4c6d-85a8-fe0b9b5fd702" },
+          { cells: ["Phonda", "Kolhapur to Panaji"], pyqExampleId: "896810b4-996a-4c6d-85a8-fe0b9b5fd702" },
+          { cells: ["Hanumante", "Kolhapur to Kudal"], pyqExampleId: "d7539e07-6c04-43bf-96e7-6d785fcbbf2f" },
+          { cells: ["Diva; Khambatki", "Pune to Baramati; Pune to Satara"], pyqExampleId: "896810b4-996a-4c6d-85a8-fe0b9b5fd702" },
         ],
       },
-      pyqExampleId: "aab67fab",
+      pyqExampleId: "aab67fab-6c61-47f1-8504-5dc4f71f2bf1",
       selfCheckExample: {
         prompt: "Put Amba, Thal, Amboli and Kumbharli Ghats in order from north to south.",
         steps: [

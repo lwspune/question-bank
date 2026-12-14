@@ -23,14 +23,14 @@ export const MPSCG_GM_CLIMATE_NOTE: SubtopicNote = {
       table: {
         columns: ["Subject", "Fact"],
         rows: [
-          { cells: ["Wettest side of the Sahyadri", "Windward western slopes"], pyqExampleId: "8ba2950f" },
-          { cells: ["South or north Konkan wetter?", "South Konkan"], pyqExampleId: "8dc33409" },
-          { cells: ["Rain-shadow districts", "Pune, Ahmednagar, Solapur, Dhule"], pyqExampleId: "c6e81e28" },
-          { cells: ["Rain-shadow division", "Western Maharashtra"], pyqExampleId: "451191b7" },
-          { cells: ["Hill stations, wettest first", "Amboli, Mahabaleshwar, Matheran, Lonavala"], pyqExampleId: "21d5932f" },
+          { cells: ["Wettest side of the Sahyadri", "Windward western slopes"], pyqExampleId: "8ba2950f-f1bc-4f19-ae2d-40cc78a23bcb" },
+          { cells: ["South or north Konkan wetter?", "South Konkan"], pyqExampleId: "8dc33409-13db-4902-ad20-a193d5240457" },
+          { cells: ["Rain-shadow districts", "Pune, Ahmednagar, Solapur, Dhule"], pyqExampleId: "c6e81e28-0a5c-4b61-9c40-f5c1eb8c93de" },
+          { cells: ["Rain-shadow division", "Western Maharashtra"], pyqExampleId: "451191b7-8c4e-4334-ab86-65c5367c5056" },
+          { cells: ["Hill stations, wettest first", "Amboli, Mahabaleshwar, Matheran, Lonavala"], pyqExampleId: "21d5932f-6aa8-470f-8b59-edbd07a9b63a" },
         ],
       },
-      pyqExampleId: "c6e81e28",
+      pyqExampleId: "c6e81e28-0a5c-4b61-9c40-f5c1eb8c93de",
       selfCheckExample: {
         prompt: "Which of these pairs lie in the rain shadow: Parbhani and Ratnagiri, Dhule and Solapur, or Ahmednagar and Pune?",
         steps: [
@@ -69,13 +69,13 @@ export const MPSCG_GM_CLIMATE_NOTE: SubtopicNote = {
       table: {
         columns: ["Region or factor", "Climate"],
         rows: [
-          { cells: ["Konkan", "Hot, humid, even"], pyqExampleId: "4fafd229" },
-          { cells: ["Plateau", "Dry, extreme"], pyqExampleId: "4fafd229" },
-          { cells: ["Hottest in May", "Eastern Vidarbha"], pyqExampleId: "e3d2e2e1" },
-          { cells: ["Main landform factor", "Sahyadri and Satpuda"], pyqExampleId: "b4d9f33f" },
+          { cells: ["Konkan", "Hot, humid, even"], pyqExampleId: "4fafd229-0847-41a4-be44-1e630dc34b1b" },
+          { cells: ["Plateau", "Dry, extreme"], pyqExampleId: "4fafd229-0847-41a4-be44-1e630dc34b1b" },
+          { cells: ["Hottest in May", "Eastern Vidarbha"], pyqExampleId: "e3d2e2e1-00c0-4434-b4e5-4735396f43a8" },
+          { cells: ["Main landform factor", "Sahyadri and Satpuda"], pyqExampleId: "b4d9f33f-3aef-4152-83da-e19fb9763459" },
         ],
       },
-      pyqExampleId: "e3d2e2e1",
+      pyqExampleId: "e3d2e2e1-00c0-4434-b4e5-4735396f43a8",
       selfCheckExample: {
         prompt: "Which region of Maharashtra records the highest average temperature in May?",
         steps: [

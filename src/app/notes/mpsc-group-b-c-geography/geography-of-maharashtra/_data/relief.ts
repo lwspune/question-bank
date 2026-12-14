@@ -21,15 +21,15 @@ export const MPSCG_GM_RELIEF_NOTE: SubtopicNote = {
       table: {
         columns: ["Peak", "Height"],
         rows: [
-          { cells: ["Kalsubai", "About 1,646 m, highest"], pyqExampleId: "4398dd77" },
-          { cells: ["Salher", "About 1,567 m, second"], pyqExampleId: "ff558e25" },
-          { cells: ["Mahabaleshwar", "About 1,438 m"], pyqExampleId: "d7cc6305" },
-          { cells: ["Saptashrungi", "About 1,416 m"], pyqExampleId: "d7cc6305" },
-          { cells: ["Trimbakeshwar, Mangi-Tungi", "About 1,304 m, about 1,100 m"], pyqExampleId: "ce487bc4" },
-          { cells: ["Astambha", "Highest of the Satpuda in Maharashtra"], pyqExampleId: "92b4aa2b" },
+          { cells: ["Kalsubai", "About 1,646 m, highest"], pyqExampleId: "4398dd77-d346-4444-be22-b7d79d2e65f0" },
+          { cells: ["Salher", "About 1,567 m, second"], pyqExampleId: "ff558e25-e416-4a1a-ad95-0105c8a3e19d" },
+          { cells: ["Mahabaleshwar", "About 1,438 m"], pyqExampleId: "d7cc6305-a3bd-4cf6-a688-16a864838f70" },
+          { cells: ["Saptashrungi", "About 1,416 m"], pyqExampleId: "d7cc6305-a3bd-4cf6-a688-16a864838f70" },
+          { cells: ["Trimbakeshwar, Mangi-Tungi", "About 1,304 m, about 1,100 m"], pyqExampleId: "ce487bc4-d405-408b-915d-f1adccbcb73e" },
+          { cells: ["Astambha", "Highest of the Satpuda in Maharashtra"], pyqExampleId: "92b4aa2b-99f5-42de-b36c-7956b2ab7b96" },
         ],
       },
-      pyqExampleId: "d7cc6305",
+      pyqExampleId: "d7cc6305-a3bd-4cf6-a688-16a864838f70",
       selfCheckExample: {
         prompt: "Put Salher, Saptashrungi, Mahabaleshwar and Kalsubai in descending order of height.",
         steps: [
@@ -69,14 +69,14 @@ export const MPSCG_GM_RELIEF_NOTE: SubtopicNote = {
       table: {
         columns: ["Range or hills", "Where, or what it divides"],
         rows: [
-          { cells: ["Satpuda; Gavilgad", "North; north-east (Melghat)"], pyqExampleId: "4200ba13" },
-          { cells: ["Darekasa hills", "Gondia, north-east"], pyqExampleId: "c3ec1f7a" },
-          { cells: ["Satmala-Ajanta", "Tapi and Godavari"], pyqExampleId: "8027baec" },
-          { cells: ["Shambhu Mahadev", "Bhima and Krishna"], pyqExampleId: "78fd65af" },
-          { cells: ["North to south", "Ajanta, Satmala, Harishchandragad, Shambhu Mahadev"], pyqExampleId: "ca11566f" },
+          { cells: ["Satpuda; Gavilgad", "North; north-east (Melghat)"], pyqExampleId: "4200ba13-8a44-4cca-871c-974903821bc1" },
+          { cells: ["Darekasa hills", "Gondia, north-east"], pyqExampleId: "c3ec1f7a-eb97-4650-bb53-fbb96e6f43d7" },
+          { cells: ["Satmala-Ajanta", "Tapi and Godavari"], pyqExampleId: "8027baec-fd36-4e31-9fda-f146d5bc41a1" },
+          { cells: ["Shambhu Mahadev", "Bhima and Krishna"], pyqExampleId: "78fd65af-4580-4f44-96bc-247ec11e2aef" },
+          { cells: ["North to south", "Ajanta, Satmala, Harishchandragad, Shambhu Mahadev"], pyqExampleId: "ca11566f-6eb7-4bc0-8ea3-8cbb17477198" },
         ],
       },
-      pyqExampleId: "8027baec",
+      pyqExampleId: "8027baec-fd36-4e31-9fda-f146d5bc41a1",
       selfCheckExample: {
         prompt: "Between which two rivers does the Shambhu Mahadev range lie?",
         steps: [
@@ -115,14 +115,14 @@ export const MPSCG_GM_RELIEF_NOTE: SubtopicNote = {
       table: {
         columns: ["Subject", "Fact"],
         rows: [
-          { cells: ["Plateau east of the Sahyadri", "Maharashtra or Deccan Plateau"], pyqExampleId: "88b6e119" },
-          { cells: ["Rock of the plateau", "Basalt, from lava flows"], pyqExampleId: "fc708323" },
-          { cells: ["Rural building stone", "Basalt"], pyqExampleId: "21a77cc5" },
-          { cells: ["Laterite", "Chemical weathering of basalt"], pyqExampleId: "e0109f6b" },
-          { cells: ["Tapi basin", "Slopes west"], pyqExampleId: "32eba57a" },
+          { cells: ["Plateau east of the Sahyadri", "Maharashtra or Deccan Plateau"], pyqExampleId: "88b6e119-9e56-46d9-9fb4-9ca6a221bf2c" },
+          { cells: ["Rock of the plateau", "Basalt, from lava flows"], pyqExampleId: "fc708323-8fcf-4804-9f0a-1bc6047cffde" },
+          { cells: ["Rural building stone", "Basalt"], pyqExampleId: "21a77cc5-1cd3-4f95-ae17-533192793bb8" },
+          { cells: ["Laterite", "Chemical weathering of basalt"], pyqExampleId: "e0109f6b-1c8b-4ca8-936a-fd0cfdfc206c" },
+          { cells: ["Tapi basin", "Slopes west"], pyqExampleId: "32eba57a-f966-4d2a-8b35-1f2a900d5ca2" },
         ],
       },
-      pyqExampleId: "fc708323",
+      pyqExampleId: "fc708323-8fcf-4804-9f0a-1bc6047cffde",
       selfCheckExample: {
         prompt: "How is laterite formed?",
         steps: [

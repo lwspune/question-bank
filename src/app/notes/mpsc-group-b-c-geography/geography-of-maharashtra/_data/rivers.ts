@@ -24,15 +24,15 @@ export const MPSCG_GM_RIVERS_NOTE: SubtopicNote = {
       table: {
         columns: ["Subject", "Fact"],
         rows: [
-          { cells: ["Longest river; largest basin", "Godavari"], pyqExampleId: "61a36ef8" },
-          { cells: ["Flows through a rift valley", "Tapi"], pyqExampleId: "42540187" },
-          { cells: ["Wardha + Wainganga", "Pranhita"], pyqExampleId: "1561fc9e" },
-          { cells: ["Mula + Pravara join the Godavari", "Nevasa"], pyqExampleId: "ccf6f4e4" },
-          { cells: ["Panchganga meets the Krishna", "Narsobawadi"], pyqExampleId: "12d17ae7" },
-          { cells: ["Lifeline of Kolhapur", "Panchganga"], pyqExampleId: "e5f9f070" },
+          { cells: ["Longest river; largest basin", "Godavari"], pyqExampleId: "61a36ef8-a603-41bb-ae9b-723f30b5b5ae" },
+          { cells: ["Flows through a rift valley", "Tapi"], pyqExampleId: "42540187-7fa1-4cee-9ee4-4578121b0576" },
+          { cells: ["Wardha + Wainganga", "Pranhita"], pyqExampleId: "1561fc9e-b92d-41f1-adad-4122a2b590b4" },
+          { cells: ["Mula + Pravara join the Godavari", "Nevasa"], pyqExampleId: "ccf6f4e4-3217-4cb3-abea-559445a00bd0" },
+          { cells: ["Panchganga meets the Krishna", "Narsobawadi"], pyqExampleId: "12d17ae7-d3bd-4858-909e-32190d7ca850" },
+          { cells: ["Lifeline of Kolhapur", "Panchganga"], pyqExampleId: "e5f9f070-9097-4590-a2f5-308c649ffa2f" },
         ],
       },
-      pyqExampleId: "12d17ae7",
+      pyqExampleId: "12d17ae7-d3bd-4858-909e-32190d7ca850",
       selfCheckExample: {
         prompt: "Which two rivers together form the Pranhita?",
         steps: [
@@ -72,17 +72,17 @@ export const MPSCG_GM_RIVERS_NOTE: SubtopicNote = {
       table: {
         columns: ["Main river", "Tributary"],
         rows: [
-          { cells: ["Tapi", "Panzara, Aner, Bori"], pyqExampleId: "6fee3f21" },
-          { cells: ["Purna", "Nalganga"], pyqExampleId: "0dc68e97" },
-          { cells: ["Godavari", "Pravara"], pyqExampleId: "6fee3f21" },
-          { cells: ["Sindphana; Manjra", "Bindusara; Gharni, Tawarja"], pyqExampleId: "0dc68e97" },
-          { cells: ["Bhima", "Indrayani, Ghod"], pyqExampleId: "2859c3bb" },
-          { cells: ["Krishna", "Panchganga"], pyqExampleId: "6fee3f21" },
-          { cells: ["Wardha", "Nirguda"], pyqExampleId: "146b2de4" },
-          { cells: ["Panzara, Kayadhu, Dham", "Dhule, Hingoli, Pavnar"], pyqExampleId: "ec9fb109" },
+          { cells: ["Tapi", "Panzara, Aner, Bori"], pyqExampleId: "6fee3f21-2382-4172-9660-b76534aaa460" },
+          { cells: ["Purna", "Nalganga"], pyqExampleId: "0dc68e97-c534-4448-9709-51c9f244f6bf" },
+          { cells: ["Godavari", "Pravara"], pyqExampleId: "6fee3f21-2382-4172-9660-b76534aaa460" },
+          { cells: ["Sindphana; Manjra", "Bindusara; Gharni, Tawarja"], pyqExampleId: "0dc68e97-c534-4448-9709-51c9f244f6bf" },
+          { cells: ["Bhima", "Indrayani, Ghod"], pyqExampleId: "2859c3bb-4c00-4ab5-b9f9-527eb13bece8" },
+          { cells: ["Krishna", "Panchganga"], pyqExampleId: "6fee3f21-2382-4172-9660-b76534aaa460" },
+          { cells: ["Wardha", "Nirguda"], pyqExampleId: "146b2de4-d10d-4dd8-a4f4-8e8228cb684b" },
+          { cells: ["Panzara, Kayadhu, Dham", "Dhule, Hingoli, Pavnar"], pyqExampleId: "ec9fb109-cb7d-42c9-aba6-6d0dcd33fe5c" },
         ],
       },
-      pyqExampleId: "6fee3f21",
+      pyqExampleId: "6fee3f21-2382-4172-9660-b76534aaa460",
       selfCheckExample: {
         prompt: "Which of the Purna, Panzara, Dudhna and Girna is not a tributary of the Tapi?",
         steps: [

@@ -9,7 +9,10 @@ code, rel = sys.argv[1], sys.argv[2]
 dump = json.load(io.open(os.path.join("generated-papers", f"_cdsk_mpsc{code}.json"), encoding="utf-8"))
 full = {q["id"][:8]: q["id"] for q in dump["questions"]}
 bad = []
-for f in glob.glob(os.path.join("src", "app", "notes", rel, "_data", "*.ts")):
+files = glob.glob(os.path.join("src", "app", "notes", rel, "_data", "*.ts"))
+if not files:
+    sys.exit(f"no page files under src/app/notes/{rel}/_data: pass <route>/<chapter slug>, not the subject route")
+for f in files:
     s = io.open(f, encoding="utf-8").read()
     def sub(m):
         k = m.group(2)[:8]

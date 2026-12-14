@@ -23,14 +23,14 @@ export const MPSCG_GM_NATURE_NOTE: SubtopicNote = {
       table: {
         columns: ["Soil", "Where"],
         rows: [
-          { cells: ["Black cotton", "Plateau"], pyqExampleId: "e703adcd" },
-          { cells: ["Laterite (जांभा)", "Ratnagiri and Sindhudurg, the Konkan"], pyqExampleId: "638d33d6" },
-          { cells: ["Reddish brown", "Eastern Vidarbha"], pyqExampleId: "e703adcd" },
-          { cells: ["Coarse, shallow", "East of the Sahyadri"], pyqExampleId: "e703adcd" },
-          { cells: ["First classification, 1938", "Dr Basu and Dr Sirur"], pyqExampleId: "62c8e035" },
+          { cells: ["Black cotton", "Plateau"], pyqExampleId: "e703adcd-7406-4e6b-bfb4-c9aab93cdf3a" },
+          { cells: ["Laterite (जांभा)", "Ratnagiri and Sindhudurg, the Konkan"], pyqExampleId: "638d33d6-4311-43a2-bcec-a62572827699" },
+          { cells: ["Reddish brown", "Eastern Vidarbha"], pyqExampleId: "e703adcd-7406-4e6b-bfb4-c9aab93cdf3a" },
+          { cells: ["Coarse, shallow", "East of the Sahyadri"], pyqExampleId: "e703adcd-7406-4e6b-bfb4-c9aab93cdf3a" },
+          { cells: ["First classification, 1938", "Dr Basu and Dr Sirur"], pyqExampleId: "62c8e035-8259-4030-9b35-9e9bfbcb5b7e" },
         ],
       },
-      pyqExampleId: "e703adcd",
+      pyqExampleId: "e703adcd-7406-4e6b-bfb4-c9aab93cdf3a",
       selfCheckExample: {
         prompt: "In which two districts is laterite soil mainly found?",
         steps: [
@@ -69,13 +69,13 @@ export const MPSCG_GM_NATURE_NOTE: SubtopicNote = {
       table: {
         columns: ["Feature", "Evergreen forest"],
         rows: [
-          { cells: ["Where", "Western slopes of the Sahyadri"], pyqExampleId: "d85d037e" },
-          { cells: ["Leaves", "Broad"], pyqExampleId: "d85d037e" },
-          { cells: ["Trees", "Nagchampa, white cedar, jackfruit, kavasi"], pyqExampleId: "278ff3d2" },
-          { cells: ["Not evergreen", "Palas, shisham, khair"], pyqExampleId: "d85d037e" },
+          { cells: ["Where", "Western slopes of the Sahyadri"], pyqExampleId: "d85d037e-7b0d-4578-91b8-5eaeb51fa731" },
+          { cells: ["Leaves", "Broad"], pyqExampleId: "d85d037e-7b0d-4578-91b8-5eaeb51fa731" },
+          { cells: ["Trees", "Nagchampa, white cedar, jackfruit, kavasi"], pyqExampleId: "278ff3d2-b63f-4860-95af-900d4cdc78bb" },
+          { cells: ["Not evergreen", "Palas, shisham, khair"], pyqExampleId: "d85d037e-7b0d-4578-91b8-5eaeb51fa731" },
         ],
       },
-      pyqExampleId: "278ff3d2",
+      pyqExampleId: "278ff3d2-b63f-4860-95af-900d4cdc78bb",
       selfCheckExample: {
         prompt: "In which forest type are Nagchampa, white cedar and jackfruit found?",
         steps: [
@@ -113,17 +113,17 @@ export const MPSCG_GM_NATURE_NOTE: SubtopicNote = {
       table: {
         columns: ["Park or sanctuary", "District"],
         rows: [
-          { cells: ["Tadoba", "Chandrapur"], pyqExampleId: "697a995f" },
-          { cells: ["Pench", "Nagpur"], pyqExampleId: "697a995f" },
-          { cells: ["Navegaon", "Gondia"], pyqExampleId: "697a995f" },
-          { cells: ["Gugamal (Melghat)", "Amravati"], pyqExampleId: "89246916" },
-          { cells: ["Tansa", "Thane"], pyqExampleId: "4a2b973b" },
-          { cells: ["Yawal", "Jalgaon"], pyqExampleId: "4a2b973b" },
-          { cells: ["Nagzira", "Gondia"], pyqExampleId: "4a2b973b" },
-          { cells: ["Nannaj (Maldhok)", "Solapur"], pyqExampleId: "d0d27b2f" },
+          { cells: ["Tadoba", "Chandrapur"], pyqExampleId: "697a995f-984c-4416-b4f2-36b0b2a482a7" },
+          { cells: ["Pench", "Nagpur"], pyqExampleId: "697a995f-984c-4416-b4f2-36b0b2a482a7" },
+          { cells: ["Navegaon", "Gondia"], pyqExampleId: "697a995f-984c-4416-b4f2-36b0b2a482a7" },
+          { cells: ["Gugamal (Melghat)", "Amravati"], pyqExampleId: "89246916-2c6e-463b-8c9e-cd4b4e37664f" },
+          { cells: ["Tansa", "Thane"], pyqExampleId: "4a2b973b-6f1a-432d-b07c-36a036c9d5b2" },
+          { cells: ["Yawal", "Jalgaon"], pyqExampleId: "4a2b973b-6f1a-432d-b07c-36a036c9d5b2" },
+          { cells: ["Nagzira", "Gondia"], pyqExampleId: "4a2b973b-6f1a-432d-b07c-36a036c9d5b2" },
+          { cells: ["Nannaj (Maldhok)", "Solapur"], pyqExampleId: "d0d27b2f-6589-4b67-a2c0-fb7702dd49dd" },
         ],
       },
-      pyqExampleId: "697a995f",
+      pyqExampleId: "697a995f-984c-4416-b4f2-36b0b2a482a7",
       selfCheckExample: {
         prompt: "Which bird is the Nannaj sanctuary in Solapur known for?",
         steps: [

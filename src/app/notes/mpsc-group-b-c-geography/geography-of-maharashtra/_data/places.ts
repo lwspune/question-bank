@@ -22,13 +22,13 @@ export const MPSCG_GM_PLACES_NOTE: SubtopicNote = {
       table: {
         columns: ["Question", "Answer"],
         rows: [
-          { cells: ["Highway from Panvel to Goa", "NH 17 (now NH 66)"], pyqExampleId: "7733d68a" },
-          { cells: ["Mumbai-Agra highway passes", "Nashik, Dhule"], pyqExampleId: "dedf9d33" },
-          { cells: ["First electric train", "Mumbai to Kurla, 1925"], pyqExampleId: "5728c26e" },
-          { cells: ["Longest Konkan Railway tunnel", "Karbude"], pyqExampleId: "7dfd060b" },
+          { cells: ["Highway from Panvel to Goa", "NH 17 (now NH 66)"], pyqExampleId: "7733d68a-1ef5-4b05-b173-cdd4ce5453b1" },
+          { cells: ["Mumbai-Agra highway passes", "Nashik, Dhule"], pyqExampleId: "dedf9d33-3f23-4c08-a8da-a89498b96b68" },
+          { cells: ["First electric train", "Mumbai to Kurla, 1925"], pyqExampleId: "5728c26e-8c19-4806-9b20-d2afcadbdc99" },
+          { cells: ["Longest Konkan Railway tunnel", "Karbude"], pyqExampleId: "7dfd060b-55c2-4c6d-a474-4f807370d551" },
         ],
       },
-      pyqExampleId: "dedf9d33",
+      pyqExampleId: "dedf9d33-3f23-4c08-a8da-a89498b96b68",
       selfCheckExample: {
         prompt: "Through which of Amalner, Daund, Nashik and Dhule does the Mumbai-Agra highway not pass?",
         steps: [
@@ -68,20 +68,20 @@ export const MPSCG_GM_PLACES_NOTE: SubtopicNote = {
       table: {
         columns: ["Place", "Fact"],
         rows: [
-          { cells: ["Sindhudurg", "First tourism district"], pyqExampleId: "0baaa08a" },
-          { cells: ["Salbardi", "Hot spring, Amravati"], pyqExampleId: "24b907a2" },
-          { cells: ["Sav", "Hot spring, Raigad"], pyqExampleId: "24b907a2" },
-          { cells: ["Vajreshwari", "Hot spring, Thane"], pyqExampleId: "24b907a2" },
-          { cells: ["Changdev", "Hot spring, Jalgaon"], pyqExampleId: "24b907a2" },
-          { cells: ["Akloli", "Hot spring, Thane"], pyqExampleId: "b3b17118" },
-          { cells: ["Uruli Kanchan", "Nature-cure centre"], pyqExampleId: "b3b17118" },
-          { cells: ["Bhandara", "District of lakes"], pyqExampleId: "1c272424" },
-          { cells: ["Aurangabad", "City of gates"], pyqExampleId: "1c272424" },
-          { cells: ["Toranmal", "Nandurbar"], pyqExampleId: "014bc36c" },
-          { cells: ["Tulsi, Vihar, Powai", "Lakes of Mumbai"], pyqExampleId: "0fa281af" },
+          { cells: ["Sindhudurg", "First tourism district"], pyqExampleId: "0baaa08a-0f93-4a1e-ac33-5f5ae168c367" },
+          { cells: ["Salbardi", "Hot spring, Amravati"], pyqExampleId: "24b907a2-f9f6-40e9-9ada-3ed4f9e1b04a" },
+          { cells: ["Sav", "Hot spring, Raigad"], pyqExampleId: "24b907a2-f9f6-40e9-9ada-3ed4f9e1b04a" },
+          { cells: ["Vajreshwari", "Hot spring, Thane"], pyqExampleId: "24b907a2-f9f6-40e9-9ada-3ed4f9e1b04a" },
+          { cells: ["Changdev", "Hot spring, Jalgaon"], pyqExampleId: "24b907a2-f9f6-40e9-9ada-3ed4f9e1b04a" },
+          { cells: ["Akloli", "Hot spring, Thane"], pyqExampleId: "b3b17118-b121-4111-ab23-f9bc534f9160" },
+          { cells: ["Uruli Kanchan", "Nature-cure centre"], pyqExampleId: "b3b17118-b121-4111-ab23-f9bc534f9160" },
+          { cells: ["Bhandara", "District of lakes"], pyqExampleId: "1c272424-a513-4315-a596-d47ae2fb1968" },
+          { cells: ["Aurangabad", "City of gates"], pyqExampleId: "1c272424-a513-4315-a596-d47ae2fb1968" },
+          { cells: ["Toranmal", "Nandurbar"], pyqExampleId: "014bc36c-387e-4207-9aae-081677b86ad2" },
+          { cells: ["Tulsi, Vihar, Powai", "Lakes of Mumbai"], pyqExampleId: "0fa281af-9499-42f2-9cb9-12c1f99a81af" },
         ],
       },
-      pyqExampleId: "24b907a2",
+      pyqExampleId: "24b907a2-f9f6-40e9-9ada-3ed4f9e1b04a",
       selfCheckExample: {
         prompt: "Which pairing is wrong: Pal-Jalgaon, Toranmal-Dhule, Mahabaleshwar-Satara or Lonavala-Pune?",
         steps: [

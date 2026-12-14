@@ -22,14 +22,14 @@ export const MPSCG_GM_ECONOMY_NOTE: SubtopicNote = {
       table: {
         columns: ["Mineral", "Where"],
         rows: [
-          { cells: ["Bauxite", "Kolhapur, Ratnagiri, Sindhudurg, Raigad"], pyqExampleId: "c1928137" },
-          { cells: ["Bauxite mine", "Udgiri"], pyqExampleId: "0f0be96f" },
-          { cells: ["Manganese", "Chikhla (Bhandara)"], pyqExampleId: "0f0be96f" },
-          { cells: ["Iron ore", "Surjagad; Sindhudurg"], pyqExampleId: "d9980280" },
-          { cells: ["Chromite", "Janoli"], pyqExampleId: "0f0be96f" },
+          { cells: ["Bauxite", "Kolhapur, Ratnagiri, Sindhudurg, Raigad"], pyqExampleId: "c1928137-2a8b-4241-8b20-8eff60c29245" },
+          { cells: ["Bauxite mine", "Udgiri"], pyqExampleId: "0f0be96f-6f6e-41e8-9c47-6b55fc0865a7" },
+          { cells: ["Manganese", "Chikhla (Bhandara)"], pyqExampleId: "0f0be96f-6f6e-41e8-9c47-6b55fc0865a7" },
+          { cells: ["Iron ore", "Surjagad; Sindhudurg"], pyqExampleId: "d9980280-d47e-4401-ab9b-957d30ed2628" },
+          { cells: ["Chromite", "Janoli"], pyqExampleId: "0f0be96f-6f6e-41e8-9c47-6b55fc0865a7" },
         ],
       },
-      pyqExampleId: "0f0be96f",
+      pyqExampleId: "0f0be96f-6f6e-41e8-9c47-6b55fc0865a7",
       selfCheckExample: {
         prompt: "Which of these districts has iron ore reserves: Wardha, Nashik, Buldhana or Sindhudurg?",
         steps: [
@@ -68,19 +68,19 @@ export const MPSCG_GM_ECONOMY_NOTE: SubtopicNote = {
       table: {
         columns: ["Place", "Industry"],
         rows: [
-          { cells: ["Vinchur", "Industrial area, Nashik"], pyqExampleId: "51e22235" },
-          { cells: ["Hupari", "Industrial area, Kolhapur"], pyqExampleId: "51e22235" },
-          { cells: ["Butibori", "Industrial area, Nagpur"], pyqExampleId: "51e22235" },
-          { cells: ["Shendra", "Industrial area, Aurangabad"], pyqExampleId: "51e22235" },
-          { cells: ["AURIC", "Greenfield smart city on the DMIC"], pyqExampleId: "6ab83d04" },
-          { cells: ["Thal-Vaishet", "Fertilizer"], pyqExampleId: "445a7a3d" },
-          { cells: ["Solapur", "Chaddars"], pyqExampleId: "c2d2696b" },
-          { cells: ["Aurangabad", "Himroo shawls"], pyqExampleId: "c2d2696b" },
-          { cells: ["Sawantwadi", "Wooden toys"], pyqExampleId: "c2d2696b" },
-          { cells: ["Nagpur", "Silk saris"], pyqExampleId: "c2d2696b" },
+          { cells: ["Vinchur", "Industrial area, Nashik"], pyqExampleId: "51e22235-e891-4aae-ad8f-847f94b9e69e" },
+          { cells: ["Hupari", "Industrial area, Kolhapur"], pyqExampleId: "51e22235-e891-4aae-ad8f-847f94b9e69e" },
+          { cells: ["Butibori", "Industrial area, Nagpur"], pyqExampleId: "51e22235-e891-4aae-ad8f-847f94b9e69e" },
+          { cells: ["Shendra", "Industrial area, Aurangabad"], pyqExampleId: "51e22235-e891-4aae-ad8f-847f94b9e69e" },
+          { cells: ["AURIC", "Greenfield smart city on the DMIC"], pyqExampleId: "6ab83d04-271e-48a3-8d2f-096469e33c81" },
+          { cells: ["Thal-Vaishet", "Fertilizer"], pyqExampleId: "445a7a3d-b799-47a4-b17c-2445b8d1ed00" },
+          { cells: ["Solapur", "Chaddars"], pyqExampleId: "c2d2696b-6b09-458d-9757-3052435d6b20" },
+          { cells: ["Aurangabad", "Himroo shawls"], pyqExampleId: "c2d2696b-6b09-458d-9757-3052435d6b20" },
+          { cells: ["Sawantwadi", "Wooden toys"], pyqExampleId: "c2d2696b-6b09-458d-9757-3052435d6b20" },
+          { cells: ["Nagpur", "Silk saris"], pyqExampleId: "c2d2696b-6b09-458d-9757-3052435d6b20" },
         ],
       },
-      pyqExampleId: "51e22235",
+      pyqExampleId: "51e22235-e891-4aae-ad8f-847f94b9e69e",
       selfCheckExample: {
         prompt: "Which industry stands at Thal-Vaishet?",
         steps: [
@@ -119,13 +119,13 @@ export const MPSCG_GM_ECONOMY_NOTE: SubtopicNote = {
       table: {
         columns: ["Question", "Answer"],
         rows: [
-          { cells: ["Largest land use after net sown area", "Forest"], pyqExampleId: "c03504d4" },
-          { cells: ["Fig growing on a large scale", "Rajewadi"], pyqExampleId: "d9ec1eda" },
-          { cells: ["Konkan's advantage", "Fisheries, horticulture, tourism"], pyqExampleId: "f5d06bac" },
-          { cells: ["Why fishing grew", "Wide shelf, co-operatives, government support"], pyqExampleId: "6263f2b5" },
+          { cells: ["Largest land use after net sown area", "Forest"], pyqExampleId: "c03504d4-6f9c-471d-bec9-cbef47a9ade0" },
+          { cells: ["Fig growing on a large scale", "Rajewadi"], pyqExampleId: "d9ec1eda-1e9f-4a99-add3-42650aa2ab31" },
+          { cells: ["Konkan's advantage", "Fisheries, horticulture, tourism"], pyqExampleId: "f5d06bac-59d5-4abe-85de-c32a5bf7ccd1" },
+          { cells: ["Why fishing grew", "Wide shelf, co-operatives, government support"], pyqExampleId: "6263f2b5-fec4-46b0-ac5c-76e4e75c50fc" },
         ],
       },
-      pyqExampleId: "6263f2b5",
+      pyqExampleId: "6263f2b5-fec4-46b0-ac5c-76e4e75c50fc",
       selfCheckExample: {
         prompt: "Why is a straight coastline not a reason for the growth of Konkan fishing?",
         steps: [

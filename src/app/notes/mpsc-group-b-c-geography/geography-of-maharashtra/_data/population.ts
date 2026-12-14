@@ -24,16 +24,16 @@ export const MPSCG_GM_POPULATION_NOTE: SubtopicNote = {
       table: {
         columns: ["Question", "Answer"],
         rows: [
-          { cells: ["Population, 2011", "11,23,74,333"], pyqExampleId: "597ba9ed" },
-          { cells: ["Why 1911-1921 fell", "Epidemic deaths"], pyqExampleId: "2591d32a" },
-          { cells: ["Negative growth, 2011", "Mumbai City, Sindhudurg, Ratnagiri"], pyqExampleId: "035ec7ba" },
-          { cells: ["Largest migration stream", "Rural to rural"], pyqExampleId: "02b79e97" },
-          { cells: ["Top three languages", "Marathi, Hindi, Urdu"], pyqExampleId: "66a21b9d" },
-          { cells: ["More populous than Aurangabad, Nanded, Yavatmal", "Jalgaon"], pyqExampleId: "cd7d2d28" },
-          { cells: ["Urban agglomeration", "Mumbai and Navi Mumbai"], pyqExampleId: "19a9ab95" },
+          { cells: ["Population, 2011", "11,23,74,333"], pyqExampleId: "597ba9ed-ba1d-45f3-892d-6093409ec87b" },
+          { cells: ["Why 1911-1921 fell", "Epidemic deaths"], pyqExampleId: "2591d32a-06eb-4aa0-b0f9-62ebdf377788" },
+          { cells: ["Negative growth, 2011", "Mumbai City, Sindhudurg, Ratnagiri"], pyqExampleId: "035ec7ba-b61c-4a70-b73b-538494558081" },
+          { cells: ["Largest migration stream", "Rural to rural"], pyqExampleId: "02b79e97-164d-4877-961c-3901fcb7c2bc" },
+          { cells: ["Top three languages", "Marathi, Hindi, Urdu"], pyqExampleId: "66a21b9d-b2c3-4a37-aebd-c6a288dea746" },
+          { cells: ["More populous than Aurangabad, Nanded, Yavatmal", "Jalgaon"], pyqExampleId: "cd7d2d28-34ce-4c6b-bd83-7758154b823d" },
+          { cells: ["Urban agglomeration", "Mumbai and Navi Mumbai"], pyqExampleId: "19a9ab95-5012-4a07-aba2-aea4df6ea44b" },
         ],
       },
-      pyqExampleId: "035ec7ba",
+      pyqExampleId: "035ec7ba-b61c-4a70-b73b-538494558081",
       selfCheckExample: {
         prompt: "Which three districts recorded negative population growth in Census 2011?",
         steps: [
@@ -72,13 +72,13 @@ export const MPSCG_GM_POPULATION_NOTE: SubtopicNote = {
       table: {
         columns: ["Question", "Answer"],
         rows: [
-          { cells: ["Five densest districts", "Mumbai Suburban, Mumbai City, Thane, Pune, Kolhapur"], pyqExampleId: "34561e71" },
-          { cells: ["Gadchiroli's density", "74 per sq km"], pyqExampleId: "92bcec3d" },
-          { cells: ["Ascending density", "Gadchiroli, Sindhudurg, Nandurbar, Dhule"], pyqExampleId: "e0e9f628" },
-          { cells: ["Dense industrial belt", "Pimpri-Chinchwad"], pyqExampleId: "8e7bf61b" },
+          { cells: ["Five densest districts", "Mumbai Suburban, Mumbai City, Thane, Pune, Kolhapur"], pyqExampleId: "34561e71-cdbe-42e1-a586-5f60d5a62eb4" },
+          { cells: ["Gadchiroli's density", "74 per sq km"], pyqExampleId: "92bcec3d-64c3-4ca5-ad40-78879c841668" },
+          { cells: ["Ascending density", "Gadchiroli, Sindhudurg, Nandurbar, Dhule"], pyqExampleId: "e0e9f628-c252-4299-9cf9-bb5899aaf4f1" },
+          { cells: ["Dense industrial belt", "Pimpri-Chinchwad"], pyqExampleId: "8e7bf61b-a6d2-4d4c-9120-3f255559e45a" },
         ],
       },
-      pyqExampleId: "34561e71",
+      pyqExampleId: "34561e71-cdbe-42e1-a586-5f60d5a62eb4",
       selfCheckExample: {
         prompt: "Arrange Sindhudurg, Gadchiroli, Nandurbar and Dhule in ascending order of density.",
         steps: [
@@ -116,19 +116,19 @@ export const MPSCG_GM_POPULATION_NOTE: SubtopicNote = {
       table: {
         columns: ["District or measure", "Census 2011"],
         rows: [
-          { cells: ["Ratnagiri", "1122"], pyqExampleId: "7ee6ae31" },
-          { cells: ["Sindhudurg", "1036"], pyqExampleId: "7ee6ae31" },
-          { cells: ["Chandrapur", "961"], pyqExampleId: "7ee6ae31" },
-          { cells: ["Nagpur", "951"], pyqExampleId: "19070072" },
-          { cells: ["Ahmednagar (Ahilyanagar)", "939"], pyqExampleId: "19070072" },
-          { cells: ["Nashik", "934"], pyqExampleId: "7ee6ae31" },
-          { cells: ["Pune", "915"], pyqExampleId: "19070072" },
-          { cells: ["State child sex ratio", "894"], pyqExampleId: "49eb0f64" },
-          { cells: ["Lowest child sex ratio", "Beed"], pyqExampleId: "7257cf30" },
-          { cells: ["High female literacy", "Amravati"], pyqExampleId: "06f9c976" },
+          { cells: ["Ratnagiri", "1122"], pyqExampleId: "7ee6ae31-608c-4e54-8d8e-098baefc932f" },
+          { cells: ["Sindhudurg", "1036"], pyqExampleId: "7ee6ae31-608c-4e54-8d8e-098baefc932f" },
+          { cells: ["Chandrapur", "961"], pyqExampleId: "7ee6ae31-608c-4e54-8d8e-098baefc932f" },
+          { cells: ["Nagpur", "951"], pyqExampleId: "19070072-1cdd-4afc-9b36-56d303418210" },
+          { cells: ["Ahmednagar (Ahilyanagar)", "939"], pyqExampleId: "19070072-1cdd-4afc-9b36-56d303418210" },
+          { cells: ["Nashik", "934"], pyqExampleId: "7ee6ae31-608c-4e54-8d8e-098baefc932f" },
+          { cells: ["Pune", "915"], pyqExampleId: "19070072-1cdd-4afc-9b36-56d303418210" },
+          { cells: ["State child sex ratio", "894"], pyqExampleId: "49eb0f64-5b85-41fb-8b33-6649547c87c6" },
+          { cells: ["Lowest child sex ratio", "Beed"], pyqExampleId: "7257cf30-5d67-4332-8273-8af0501f46fa" },
+          { cells: ["High female literacy", "Amravati"], pyqExampleId: "06f9c976-9c97-453b-b9be-b9f6f7368835" },
         ],
       },
-      pyqExampleId: "19070072",
+      pyqExampleId: "19070072-1cdd-4afc-9b36-56d303418210",
       selfCheckExample: {
         prompt: "Arrange Gondia, Ratnagiri and Sindhudurg in descending order of sex ratio.",
         steps: [
@@ -165,14 +165,14 @@ export const MPSCG_GM_POPULATION_NOTE: SubtopicNote = {
       table: {
         columns: ["Tribe", "District"],
         rows: [
-          { cells: ["Katkari", "Raigad"], pyqExampleId: "16e383dc" },
-          { cells: ["Bhil", "Nandurbar"], pyqExampleId: "16e383dc" },
-          { cells: ["Korku", "Amravati"], pyqExampleId: "16e383dc" },
-          { cells: ["Gond", "Bhandara"], pyqExampleId: "16e383dc" },
-          { cells: ["Gamit, Pardhi, Bhil", "Dhule"], pyqExampleId: "dcfa7fd8" },
+          { cells: ["Katkari", "Raigad"], pyqExampleId: "16e383dc-ec4e-4f05-b42a-99a9b8e12836" },
+          { cells: ["Bhil", "Nandurbar"], pyqExampleId: "16e383dc-ec4e-4f05-b42a-99a9b8e12836" },
+          { cells: ["Korku", "Amravati"], pyqExampleId: "16e383dc-ec4e-4f05-b42a-99a9b8e12836" },
+          { cells: ["Gond", "Bhandara"], pyqExampleId: "16e383dc-ec4e-4f05-b42a-99a9b8e12836" },
+          { cells: ["Gamit, Pardhi, Bhil", "Dhule"], pyqExampleId: "dcfa7fd8-2ef3-4dd6-baf9-09b0a83058ac" },
         ],
       },
-      pyqExampleId: "16e383dc",
+      pyqExampleId: "16e383dc-ec4e-4f05-b42a-99a9b8e12836",
       selfCheckExample: {
         prompt: "In which district do the Korku mainly live?",
         steps: [
