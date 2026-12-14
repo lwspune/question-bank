@@ -4276,6 +4276,11 @@ import {
   MPSCG_PHYSICAL_GEOGRAPHY_NOTES,
   MPSCG_PHYSICAL_GEOGRAPHY_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-geography/physical-geography/_data";
+import {
+  MPSCS_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+  MPSCS_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+  MPSCS_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/geography-of-maharashtra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13734,6 +13739,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER,
     notes: MPSCG_PHYSICAL_GEOGRAPHY_NOTES,
     slugs: MPSCG_PHYSICAL_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "geography-of-maharashtra",
+    chipLabel: "Geography of Maharashtra notes",
+    chapter: MPSCS_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCS_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCS_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
   },
 ];
 

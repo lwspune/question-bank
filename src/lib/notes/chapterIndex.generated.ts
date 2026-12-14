@@ -18087,5 +18087,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 12
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "geography-of-maharashtra",
+    "chipLabel": "Geography of Maharashtra notes",
+    "slugs": [
+      "mpscs-gm-relief",
+      "mpscs-gm-resources",
+      "mpscs-gm-population"
+    ],
+    "chapterName": "Geography of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
   }
 ];
