@@ -1941,6 +1941,25 @@ export function eapcetPaper(board: "ap" | "ts", stream: ApEapcetStream): MockPap
 }
 
 /**
+ * CUSAT CAT (Cochin University), B.Tech paper: one 225-question MCQ paper per shift, 3 hours,
+ * +3 right / -1 wrong (CUSAT's prospectus). Printed order Physics 1-75, Chemistry 76-135,
+ * Mathematics 136-225. One mock per shift (scripts/mocks/cusatSittings.ts).
+ */
+export const CUSAT_CAT_PAPER: MockPaperBlueprint = {
+  code: "btech",
+  examName: "CUSAT CAT",
+  examSlug: "cusat-cat",
+  paperLabel: "CUSAT CAT B.Tech",
+  durationSecs: 180 * 60,
+  marking: { correct: 3, wrong: -1 },
+  sections: [
+    { key: "physics", label: "Physics", subjects: ["Physics"], count: 75 },
+    { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 60 },
+    { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 90 },
+  ],
+};
+
+/**
  * KEAM (CEE Kerala): one computer-based paper per shift, five options, +4 / -1. Engineering:
  * 150 questions in 180 minutes (Mathematics 75, Physics 45, Chemistry 30; 2024 printed Physics
  * first, and its mocks keep that order). B.Pharm: 75 questions in 90 minutes, Physics and Chemistry
@@ -2165,6 +2184,7 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   keamPaper("engineering"),
   keamPaper("pharmacy", 2024),
   keamPaper("pharmacy"),
+  CUSAT_CAT_PAPER, // one per CUSAT CAT shift (cusatSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,
