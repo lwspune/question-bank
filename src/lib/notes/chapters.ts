@@ -4336,6 +4336,16 @@ import {
   MPSCS_CHEMISTRY_NOTES,
   MPSCS_CHEMISTRY_SLUGS,
 } from "@/app/notes/mpsc-state-services-general-science/chemistry/_data";
+import {
+  MPSCS_HEALTH_AND_DISEASES_CHAPTER,
+  MPSCS_HEALTH_AND_DISEASES_NOTES,
+  MPSCS_HEALTH_AND_DISEASES_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/health-and-diseases/_data";
+import {
+  MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER,
+  MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
+  MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/science-and-technology/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13926,6 +13936,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_CHEMISTRY_CHAPTER,
     notes: MPSCS_CHEMISTRY_NOTES,
     slugs: MPSCS_CHEMISTRY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "health-and-diseases",
+    chipLabel: "Health and Diseases notes",
+    chapter: MPSCS_HEALTH_AND_DISEASES_CHAPTER,
+    notes: MPSCS_HEALTH_AND_DISEASES_NOTES,
+    slugs: MPSCS_HEALTH_AND_DISEASES_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "science-and-technology",
+    chipLabel: "Science and Technology notes",
+    chapter: MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER,
+    notes: MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
+    slugs: MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
   },
 ];
 

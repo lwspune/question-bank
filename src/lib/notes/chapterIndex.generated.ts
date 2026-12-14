@@ -18341,5 +18341,40 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 19,
       "traps": 38
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "health-and-diseases",
+    "chipLabel": "Health and Diseases notes",
+    "slugs": [
+      "mpscs-hd-diseases",
+      "mpscs-hd-nutrition"
+    ],
+    "chapterName": "Health and Diseases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "science-and-technology",
+    "chipLabel": "Science and Technology notes",
+    "slugs": [
+      "mpscs-st-technology"
+    ],
+    "chapterName": "Science and Technology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];
