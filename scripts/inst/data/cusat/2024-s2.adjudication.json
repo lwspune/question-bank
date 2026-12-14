@@ -1,0 +1,105 @@
+[
+ {
+  "n": 3,
+  "grace": true,
+  "notice": "The kinetic energy given to the water each second is only 180 W (0.18 kW), which is not an option. CUSAT's key gives (B), which is the weight of water lifted per second times its speed: \\(40\\times9.8\\times3\\approx1176\\) W \\(\\approx1.2\\) kW.",
+  "why": "Physically 1/2 m v^2 = 180 W; key B uses m g v. Grace."
+ },
+ {
+  "n": 27,
+  "solution": "Here \\(|A-B|\\) is the size of the vector difference \\(\\vec A-\\vec B\\). With \\(120^\\circ\\) between them, \\(C^2=A^2+B^2+2AB\\cos120^\\circ=A^2+B^2-AB\\), while \\(|\\vec A-\\vec B|^2=A^2+B^2-2AB\\cos120^\\circ=A^2+B^2+AB\\). So \\(C\\) must be less than \\(|\\vec A-\\vec B|\\).\n\n**Answer: (D)**",
+  "why": "Key D reads |A-B| as |vecA - vecB|; solver had read it as |A|-|B|. Key accepted."
+ },
+ {
+  "n": 56,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (A), but the period of an orbit does not depend on the satellite's mass, so \\(T_1=T_2\\) and the ratio is 1.",
+  "why": "T = 2pi sqrt(r^3/GM) independent of m; key 4 wrong."
+ },
+ {
+  "n": 62,
+  "grace": true,
+  "notice": "The projectile is at ground level both at launch and on landing, with the same speed, so (C) is as correct as (B). CUSAT's key gives (B).",
+  "why": "KE max at launch and landing equally; B and C both true."
+ },
+ {
+  "n": 72,
+  "correctKey": "B",
+  "notice": "CUSAT's key reads (A), but the repeatability of a measurement is its precision; error is how far a reading is from the true value.",
+  "why": "Repeatability = precision by definition; key A (error) wrong."
+ },
+ {
+  "n": 87,
+  "grace": true,
+  "notice": "Option (D), solubility decreasing as the temperature is reduced, says the same thing as (B). CUSAT's key gives (B).",
+  "why": "B and D are the same statement."
+ },
+ {
+  "n": 148,
+  "grace": true,
+  "notice": "The derivative of \\(\\log(\\cos x)\\) is \\(-\\tan x\\), which is not among the options. CUSAT's key gives (B), \\(-\\cot x\\), which is the derivative of \\(-\\log(\\sin x)\\).",
+  "why": "No option correct; key B kept, grace."
+ },
+ {
+  "n": 164,
+  "grace": true,
+  "notice": "As printed (at least twice) the answer is \\(\\dfrac{57}{432}\\), which is not an option. CUSAT's key \\(\\dfrac{7}{432}\\) is the chance of doublets at least three times.",
+  "why": "P(>=2)=57/432 not offered; key B = P(>=3)."
+ },
+ {
+  "n": 183,
+  "correctKey": "A",
+  "grace": true,
+  "notice": "The question leaves out the condition on the sum of the roots. With the usual condition, that the sum is zero, \\(k=\\dfrac{a-b}{a+b}\\), option (A). CUSAT's key gives (B).",
+  "why": "Stem incomplete; with sum=0, k=(a-b)/(a+b)=A; key B is the reciprocal."
+ },
+ {
+  "n": 188,
+  "grace": true,
+  "notice": "No term of \\((2x+3)^6\\) has coefficient 1440 (they are 64, 576, 2160, 4320, 4860, 2916, 729). CUSAT's key gives (A).",
+  "why": "1440 is not a coefficient; key A kept, grace."
+ },
+ {
+  "n": 196,
+  "grace": true,
+  "notice": "The inverse is \\(\\dfrac12\\log_{10}\\dfrac{1+x}{1-x}\\), which is not among the options. CUSAT's key gives (A).",
+  "why": "No option correct; key A kept, grace."
+ },
+ {
+  "n": 198,
+  "grace": true,
+  "notice": "Options (A) and (B) also follow: \\(A\\) has an inverse, so it is non-singular, and \\(A=0\\) would give \\(2I=0\\). CUSAT's key gives (D).",
+  "why": "A, B, D all true."
+ },
+ {
+  "n": 207,
+  "grace": true,
+  "notice": "\\(y=0\\), option (A), also satisfies the equation (it is \\(y=cx-c^2\\) with \\(c=0\\)). CUSAT's key gives (C).",
+  "why": "A and C both solutions."
+ },
+ {
+  "n": 214,
+  "grace": true,
+  "notice": "As printed, \\(x=\\tfrac12\\log_25\\), which is not an option. CUSAT's answer \\(\\log_25\\) fits the version with \\(2^x-1\\) in place of \\(2^x+1\\).",
+  "why": "Print has +1; intended -1 gives log2 5."
+ },
+ {
+  "n": 218,
+  "grace": true,
+  "notice": "Option (C), \\(p\\wedge(q\\vee\\sim p)\\), simplifies to \\(p\\wedge q\\) too, so it is equally correct. CUSAT's key gives (D).",
+  "why": "C and D equivalent."
+ },
+ {
+  "n": 220,
+  "correctKey": "A",
+  "grace": true,
+  "notice": "The definition is misprinted. Read as \\(a*b=\\dfrac{ab}{4}\\), the operation is commutative and associative, option (A). CUSAT's key, (B), fits \\(a*b=\\dfrac{a+b}{4}\\).",
+  "why": "As printed (product) A; key B fits (a+b)/4. Grace."
+ },
+ {
+  "n": 223,
+  "grace": true,
+  "notice": "Option (C) equals \\(\\dfrac{\\pi x^{52}}{104}+c\\) as well, since \\(\\tan^{-1}x+\\cot^{-1}x=\\dfrac{\\pi}{2}\\), so it is equally correct. CUSAT's key gives (B).",
+  "why": "B and C both correct."
+ }
+]
