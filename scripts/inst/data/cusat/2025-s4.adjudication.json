@@ -1,0 +1,98 @@
+[
+ {
+  "n": 53,
+  "grace": true,
+  "notice": "Several effects keep nucleons apart: the electric repulsion between protons, the Pauli exclusion principle, and the nuclear force itself turning repulsive at very short range. The question has no single right answer; CUSAT's key gives (B).",
+  "why": "Real answer = repulsive core of the nuclear force, not offered. A (Pauli) and B (Coulomb) both defensible. Grace with key B."
+ },
+ {
+  "n": 62,
+  "grace": true,
+  "notice": "The printed paper leaves out the full-scale current. It is filled in here as 1 mA, the value the options fit. CUSAT's key gives (A).",
+  "why": "Stem prints 'current of mA' with the number missing; unanswerable as printed. 1 mA gives 9.9 kOhm = key A."
+ },
+ {
+  "n": 89,
+  "correctKey": "C",
+  "notice": "CUSAT's key gives (A), but Kp = Kc only when the number of gas moles does not change. That holds for 2HI ⇌ H₂ + I₂, option (C); for (A) the gas moles fall from 3 to 2.",
+  "why": "dn_g: A -1, B +1, C 0, D -2. Key A wrong."
+ },
+ {
+  "n": 90,
+  "correctKey": "A",
+  "notice": "CUSAT's key gives (B), but the more negative the reduction potential, the stronger the metal is as a reducing agent. The order is Y (−3.03 V) > Z (−1.18 V) > X (0.52 V), option (A).",
+  "why": "Reducing power ranks opposite to E_red. Key B (X>Y>Z) is the order of oxidising power, wrong."
+ },
+ {
+  "n": 92,
+  "correctKey": "B",
+  "notice": "CUSAT's key gives (A), 10.37 g cm⁻³, which uses 4 atoms per unit cell (fcc). A bcc cell has 2 atoms, which gives 5.19 g cm⁻³, option (B).",
+  "why": "rho = 2*100/(6.022e23*6.4e-23) = 5.19. Key A used Z=4."
+ },
+ {
+  "n": 94,
+  "correctKey": "A",
+  "notice": "CUSAT's key gives (C), but 1 poise = 1 g cm⁻¹ s⁻¹ = 0.1 kg m⁻¹ s⁻¹; viscosity has s⁻¹, not s⁻². Option (A) is correct.",
+  "why": "Poise = g/(cm s). C has wrong time exponent. Key C wrong."
+ },
+ {
+  "n": 96,
+  "correctKey": "C",
+  "notice": "CUSAT's key gives (B), which is true of the one canonical form drawn. In the real formate ion the two forms contribute equally, so both C–O bonds have the same length, option (C).",
+  "why": "Question says consider the other contributing structure: equivalent resonance -> both bonds 1.5 order, equal. Key B reads the single drawn form."
+ },
+ {
+  "n": 98,
+  "correctKey": "B",
+  "notice": "CUSAT's key gives (C), (E)-4-methylpent-2-ene, but that alkene cannot form from 2-bromo-2-methylpentane: the double bond must include C2. The Zaitsev product is 2-methylpent-2-ene, option (B).",
+  "why": "(CH3)2CBr-CH2CH2CH3 -> only 2-methylpent-1-ene or 2-methylpent-2-ene. Key C impossible."
+ },
+ {
+  "n": 104,
+  "grace": true,
+  "notice": "Statement (B), that the C–H bond in ethene is shorter than in ethane but longer than in ethyne, is also true, so two options are correct. CUSAT's key gives (C).",
+  "why": "B and C say the same order (ethyne < ethene < ethane). Two correct. Grace."
+ },
+ {
+  "n": 121,
+  "grace": true,
+  "notice": "Light stable nuclei have n/p = 1, but most stable nuclei have n/p above 1 (up to about 1.5), so (C) is also defensible. CUSAT's key gives (A).",
+  "why": "Ambiguous: A true for light nuclei, C for most stable nuclides. Grace with key A."
+ },
+ {
+  "n": 142,
+  "grace": true,
+  "notice": "On [1, 2] as printed, the maximum is f(2) = 208, which is none of the options. CUSAT's key gives (D), 1, which is the maximum on an interval such as [−1, 0].",
+  "why": "f increasing on [1,2], max 208. No option. Grace with key D."
+ },
+ {
+  "n": 149,
+  "grace": true,
+  "notice": "Using each digit once there are 48 such numbers, and allowing repeats there are 1250. Neither is among the options. CUSAT's key gives (B).",
+  "why": "2*4! = 48; with repetition 2*5^4 = 1250. Key B 240 matches neither. Grace."
+ },
+ {
+  "n": 155,
+  "grace": true,
+  "notice": "The nth term is 35 − 3n, so −1126 is the 387th term, which is none of the options. CUSAT's key gives (D).",
+  "why": "a_n = 35-3n; -1126 -> n=387. Options 375-378 give -1090..-1099. Grace with key D."
+ },
+ {
+  "n": 173,
+  "correctKey": "B",
+  "notice": "CUSAT's key gives (D), but R is not transitive: 1 R 0 and 0 R (−1), yet the product 1 times (−1) is negative. R is reflexive and symmetric only, option (B).",
+  "why": "xy>=0: reflexive, symmetric, not transitive via 0. Key D wrong."
+ },
+ {
+  "n": 177,
+  "grace": true,
+  "notice": "The probability that an odd number of tosses is needed is always more than 1/2, so it cannot be 2/5. The question should say an even number of tosses; that gives p = 1/3, option (A), which CUSAT's key gives.",
+  "why": "P(odd)=1/(1+q)>1/2. Misprint odd for even; even gives q=2/3, p=1/3 = key A."
+ },
+ {
+  "n": 178,
+  "correctKey": "A",
+  "notice": "CUSAT's key gives (B), but cos 55° + cos 65° = cos 5° and cos 175° = −cos 5°, so p + q + r = 0 and the value is 0, option (A).",
+  "why": "(p+q+r)/pq, p+q = 2cos60cos5 = cos5, r = -cos5. Sum 0. Key B wrong."
+ }
+]
