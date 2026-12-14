@@ -23,7 +23,7 @@ export const CT_SC_HE_MENDEL_NOTE: SubtopicNote = {
         "- Working back: offspring 50% tall and 50% short means the parents were **Tt \\(\\times\\) tt**; two tall parents with a few short children means **Tt \\(\\times\\) Tt**.",
       formula: {
         label: "One pair of characters",
-        latex: "TT \\times tt \\rightarrow F_1:\\ Tt \\rightarrow F_2:\\ 1\\,TT : 2\\,Tt : 1\\,tt \;(3\\ \\text{tall} : 1\\ \\text{short})",
+        latex: "TT \\times tt \\rightarrow F_1:\\ Tt \\rightarrow F_2:\\ 1\\,TT : 2\\,Tt : 1\\,tt \\;(3\\ \\text{tall} : 1\\ \\text{short})",
       },
       authoredExample: {
         prompt: "A pure violet-flowered plant (VV) is crossed with a pure white-flowered plant (vv). Give the F1 and F2 results.",
