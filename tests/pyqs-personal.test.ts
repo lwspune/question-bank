@@ -423,6 +423,22 @@ describe("the PYQs Exams menu", () => {
     expect(nav.every((i) => i.heading)).toBe(true);
   });
 
+  // Owner, 2026-12-14: each heading carries an icon, the one /browse and the
+  // homepage cards show for that goal; the menu draws it from heading.goal.
+  it("tells each heading which goal's icon to draw", () => {
+    const nav = pyqsSideNav(EXAM_REGISTRY.map((e) => e.slug as string), "nda").slice(1);
+    expect(nav.every((i) => i.heading?.goal)).toBe(true);
+    const goalOf = (slug: string) => nav.find((i) => i.slug === slug)?.heading?.goal;
+    expect(goalOf("mh-hsc-12")).toBe("boards");
+    expect(goalOf("jee-mains")).toBe("science");
+    expect(goalOf("neet")).toBe("medical");
+    expect(goalOf("iiser-iat")).toBe("research");
+    expect(goalOf("nda")).toBe("defence");
+    expect(goalOf("gate-cs")).toBe("engineering");
+    // The shared heading takes its first goal's icon, the same for all its exams.
+    for (const slug of ["cuet-ug", "clat", "ipmat-indore"]) expect(goalOf(slug), slug).toBe("university");
+  });
+
   it("orders each stage's headings over every goal, so a new goal cannot drop out of the menu", () => {
     for (const tier of ["school", "senior", "graduate"] as const) {
       expect([...STAGE_GOAL_ORDER[tier]].sort()).toEqual([...EXAM_GOALS].sort());

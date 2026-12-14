@@ -3,6 +3,8 @@
  * An item with no group stays ungrouped, so a page that passes plain items
  * renders exactly as before. Pure; spec tests/side-nav-groups.test.ts.
  */
+import type { ExamGoal } from "@/lib/exam/examContext";
+
 export type SideNavGroup = {
   label: string;
   href?: string;
@@ -47,7 +49,8 @@ export function familyRuns<I extends { href: string; family?: SideNavFamily }>(
 }
 
 /** A heading inside a folding section (the PYQs menu's goals, 2026-12-06): a label, not a fold. */
-export type SideNavHeading = { key: string; label: string };
+/** `goal` names the icon drawn before the heading (components/exam/goalIcon). */
+export type SideNavHeading = { key: string; label: string; goal?: ExamGoal };
 
 /**
  * Splits a section's items into runs by heading (owner, 2026-12-06: inside a

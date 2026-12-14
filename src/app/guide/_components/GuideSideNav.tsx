@@ -23,6 +23,7 @@ import {
 } from "@/lib/nav/sideNavGroups";
 import { mineFirstItems } from "@/lib/pyqs/examMenu";
 import { revealScrollTop } from "@/lib/nav/revealActive";
+import { GOAL_ICON } from "@/components/exam/goalIcon";
 import { useMyExams } from "@/lib/viewer/useMyExams";
 
 export type SideNavItem = {
@@ -167,15 +168,19 @@ function NavList({
               <ul className="mt-1 space-y-1 border-l pl-2 ml-3">
                 {/* Inside a stage, small headings by what the exam is for
                     (owner, 2026-12-06): labels, not folds, so no extra tap. */}
-                {headingRuns(seg.items).map((hr) =>
-                  hr.heading ? (
+                {headingRuns(seg.items).map((hr) => {
+                  // The goal's icon (owner, 2026-12-14): the same one /browse
+                  // and the homepage cards show; decorative, the label is the name.
+                  const HeadingIcon = hr.heading?.goal ? GOAL_ICON[hr.heading.goal] : null;
+                  return hr.heading ? (
                     <li key={`heading-${hr.heading.key}`} className="pt-3 first:pt-1">
                       {/* Uppercase and small (owner, 2026-12-14): in the old
                           look a heading read like one more exam to tap. */}
                       <p
                         id={`${uid}-heading-${hr.heading.key}`}
-                        className="px-3 pb-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground"
+                        className="flex items-center gap-1.5 px-3 pb-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground"
                       >
+                        {HeadingIcon && <HeadingIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />}
                         {hr.heading.label}
                       </p>
                       <ul aria-labelledby={`${uid}-heading-${hr.heading.key}`} className="space-y-1">
@@ -184,8 +189,8 @@ function NavList({
                     </li>
                   ) : (
                     familyRows(hr.items)
-                  )
-                )}
+                  );
+                })}
               </ul>
             </details>
           </li>
