@@ -944,4 +944,8 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-reasoning/verbal-reasoning": () => import("@/app/notes/mpsc-group-b-c-reasoning/verbal-reasoning/_data").then((m) => ({ chapter: m.MPSCG_VERBAL_REASONING_CHAPTER, notes: m.MPSCG_VERBAL_REASONING_NOTES })),
   "mpsc-group-b-c-reasoning/data-interpretation": () => import("@/app/notes/mpsc-group-b-c-reasoning/data-interpretation/_data").then((m) => ({ chapter: m.MPSCG_DATA_INTERPRETATION_CHAPTER, notes: m.MPSCG_DATA_INTERPRETATION_NOTES })),
   "mpsc-state-services-reasoning/logical-reasoning": () => import("@/app/notes/mpsc-state-services-reasoning/logical-reasoning/_data").then((m) => ({ chapter: m.MPSCS_LOGICAL_REASONING_CHAPTER, notes: m.MPSCS_LOGICAL_REASONING_NOTES })),
+  "mpsc-state-services-reasoning/basic-numeracy": () => import("@/app/notes/mpsc-state-services-reasoning/basic-numeracy/_data").then((m) => ({ chapter: m.MPSCS_BASIC_NUMERACY_CHAPTER, notes: m.MPSCS_BASIC_NUMERACY_NOTES })),
+  "mpsc-state-services-reasoning/general-mental-ability": () => import("@/app/notes/mpsc-state-services-reasoning/general-mental-ability/_data").then((m) => ({ chapter: m.MPSCS_GENERAL_MENTAL_ABILITY_CHAPTER, notes: m.MPSCS_GENERAL_MENTAL_ABILITY_NOTES })),
+  "mpsc-state-services-reasoning/analytical-ability": () => import("@/app/notes/mpsc-state-services-reasoning/analytical-ability/_data").then((m) => ({ chapter: m.MPSCS_ANALYTICAL_ABILITY_CHAPTER, notes: m.MPSCS_ANALYTICAL_ABILITY_NOTES })),
+  "mpsc-state-services-reasoning/data-interpretation": () => import("@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data").then((m) => ({ chapter: m.MPSCS_DATA_INTERPRETATION_CHAPTER, notes: m.MPSCS_DATA_INTERPRETATION_NOTES })),
 };

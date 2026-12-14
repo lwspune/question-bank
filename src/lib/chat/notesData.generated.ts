@@ -940,5 +940,9 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-group-b-c-reasoning/non-verbal-reasoning",
   "mpsc-group-b-c-reasoning/verbal-reasoning",
   "mpsc-group-b-c-reasoning/data-interpretation",
-  "mpsc-state-services-reasoning/logical-reasoning"
+  "mpsc-state-services-reasoning/logical-reasoning",
+  "mpsc-state-services-reasoning/basic-numeracy",
+  "mpsc-state-services-reasoning/general-mental-ability",
+  "mpsc-state-services-reasoning/analytical-ability",
+  "mpsc-state-services-reasoning/data-interpretation"
 ];

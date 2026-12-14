@@ -4481,6 +4481,26 @@ import {
   MPSCS_LOGICAL_REASONING_NOTES,
   MPSCS_LOGICAL_REASONING_SLUGS,
 } from "@/app/notes/mpsc-state-services-reasoning/logical-reasoning/_data";
+import {
+  MPSCS_BASIC_NUMERACY_CHAPTER,
+  MPSCS_BASIC_NUMERACY_NOTES,
+  MPSCS_BASIC_NUMERACY_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/basic-numeracy/_data";
+import {
+  MPSCS_GENERAL_MENTAL_ABILITY_CHAPTER,
+  MPSCS_GENERAL_MENTAL_ABILITY_NOTES,
+  MPSCS_GENERAL_MENTAL_ABILITY_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/general-mental-ability/_data";
+import {
+  MPSCS_ANALYTICAL_ABILITY_CHAPTER,
+  MPSCS_ANALYTICAL_ABILITY_NOTES,
+  MPSCS_ANALYTICAL_ABILITY_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/analytical-ability/_data";
+import {
+  MPSCS_DATA_INTERPRETATION_CHAPTER,
+  MPSCS_DATA_INTERPRETATION_NOTES,
+  MPSCS_DATA_INTERPRETATION_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14390,6 +14410,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_LOGICAL_REASONING_CHAPTER,
     notes: MPSCS_LOGICAL_REASONING_NOTES,
     slugs: MPSCS_LOGICAL_REASONING_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "basic-numeracy",
+    chipLabel: "Basic Numeracy notes",
+    chapter: MPSCS_BASIC_NUMERACY_CHAPTER,
+    notes: MPSCS_BASIC_NUMERACY_NOTES,
+    slugs: MPSCS_BASIC_NUMERACY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "general-mental-ability",
+    chipLabel: "General Mental Ability notes",
+    chapter: MPSCS_GENERAL_MENTAL_ABILITY_CHAPTER,
+    notes: MPSCS_GENERAL_MENTAL_ABILITY_NOTES,
+    slugs: MPSCS_GENERAL_MENTAL_ABILITY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "analytical-ability",
+    chipLabel: "Analytical Ability notes",
+    chapter: MPSCS_ANALYTICAL_ABILITY_CHAPTER,
+    notes: MPSCS_ANALYTICAL_ABILITY_NOTES,
+    slugs: MPSCS_ANALYTICAL_ABILITY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "data-interpretation",
+    chipLabel: "Data Interpretation notes",
+    chapter: MPSCS_DATA_INTERPRETATION_CHAPTER,
+    notes: MPSCS_DATA_INTERPRETATION_NOTES,
+    slugs: MPSCS_DATA_INTERPRETATION_SLUGS,
   },
 ];
 

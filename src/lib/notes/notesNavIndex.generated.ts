@@ -6576,5 +6576,33 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Reasoning",
     "chapterSlug": "logical-reasoning",
     "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "basic-numeracy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "general-mental-ability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "analytical-ability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 1
   }
 ];

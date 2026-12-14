@@ -943,4 +943,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-group-b-c-reasoning/verbal-reasoning","examName":"MPSC Group B & C Prelims","chapterName":"Verbal Reasoning","slugs":["mpscg-vr-verbal"]},
   {"key":"mpsc-group-b-c-reasoning/data-interpretation","examName":"MPSC Group B & C Prelims","chapterName":"Data Interpretation","slugs":["mpscg-di-charts"]},
   {"key":"mpsc-state-services-reasoning/logical-reasoning","examName":"MPSC State Services Prelims","chapterName":"Logical Reasoning","slugs":["mpscs-lr-series","mpscs-lr-relations","mpscs-lr-syllogisms","mpscs-lr-arguments"]},
+  {"key":"mpsc-state-services-reasoning/basic-numeracy","examName":"MPSC State Services Prelims","chapterName":"Basic Numeracy","slugs":["mpscs-bn-percentages","mpscs-bn-ratios","mpscs-bn-speed","mpscs-bn-counting","mpscs-bn-numbers","mpscs-bn-geometry"]},
+  {"key":"mpsc-state-services-reasoning/general-mental-ability","examName":"MPSC State Services Prelims","chapterName":"General Mental Ability","slugs":["mpscs-mn-figures","mpscs-mn-folding","mpscs-mn-puzzles"]},
+  {"key":"mpsc-state-services-reasoning/analytical-ability","examName":"MPSC State Services Prelims","chapterName":"Analytical Ability","slugs":["mpscs-aa-arrangements","mpscs-aa-ranking","mpscs-aa-directions"]},
+  {"key":"mpsc-state-services-reasoning/data-interpretation","examName":"MPSC State Services Prelims","chapterName":"Data Interpretation","slugs":["mpscs-di-tables"]},
 ];

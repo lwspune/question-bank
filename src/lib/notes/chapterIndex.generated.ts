@@ -18932,5 +18932,82 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 26
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "basic-numeracy",
+    "chipLabel": "Basic Numeracy notes",
+    "slugs": [
+      "mpscs-bn-percentages",
+      "mpscs-bn-ratios",
+      "mpscs-bn-speed",
+      "mpscs-bn-counting",
+      "mpscs-bn-numbers",
+      "mpscs-bn-geometry"
+    ],
+    "chapterName": "Basic Numeracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "general-mental-ability",
+    "chipLabel": "General Mental Ability notes",
+    "slugs": [
+      "mpscs-mn-figures",
+      "mpscs-mn-folding",
+      "mpscs-mn-puzzles"
+    ],
+    "chapterName": "General Mental Ability",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "analytical-ability",
+    "chipLabel": "Analytical Ability notes",
+    "slugs": [
+      "mpscs-aa-arrangements",
+      "mpscs-aa-ranking",
+      "mpscs-aa-directions"
+    ],
+    "chapterName": "Analytical Ability",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "mpscs-di-tables"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 4
+    }
   }
 ];
