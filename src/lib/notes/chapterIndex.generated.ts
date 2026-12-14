@@ -18403,5 +18403,36 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "indian-constitution",
+    "chipLabel": "Indian Constitution notes",
+    "slugs": [
+      "mpscg-ic-making",
+      "mpscg-ic-sources",
+      "mpscg-ic-preamble",
+      "mpscg-ic-union",
+      "mpscg-ic-equality",
+      "mpscg-ic-liberty",
+      "mpscg-ic-directives",
+      "mpscg-ic-duties",
+      "mpscg-ic-parliament",
+      "mpscg-ic-governor",
+      "mpscg-ic-chief-minister",
+      "mpscg-ic-legislature",
+      "mpscg-ic-courts",
+      "mpscg-ic-bodies",
+      "mpscg-ic-amendments"
+    ],
+    "chapterName": "Indian Constitution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 35,
+      "traps": 70
+    }
   }
 ];

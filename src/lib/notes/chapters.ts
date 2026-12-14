@@ -4351,6 +4351,11 @@ import {
   MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
   MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
 } from "@/app/notes/mpsc-state-services-general-science/science-and-technology/_data";
+import {
+  MPSCG_INDIAN_CONSTITUTION_CHAPTER,
+  MPSCG_INDIAN_CONSTITUTION_NOTES,
+  MPSCG_INDIAN_CONSTITUTION_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/indian-constitution/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13974,6 +13979,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER,
     notes: MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
     slugs: MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "indian-constitution",
+    chipLabel: "Indian Constitution notes",
+    chapter: MPSCG_INDIAN_CONSTITUTION_CHAPTER,
+    notes: MPSCG_INDIAN_CONSTITUTION_NOTES,
+    slugs: MPSCG_INDIAN_CONSTITUTION_SLUGS,
   },
 ];
 

@@ -918,4 +918,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-general-science/biology": () => import("@/app/notes/mpsc-state-services-general-science/biology/_data").then((m) => ({ chapter: m.MPSCS_BIOLOGY_CHAPTER, notes: m.MPSCS_BIOLOGY_NOTES })),
   "mpsc-state-services-general-science/health-and-diseases": () => import("@/app/notes/mpsc-state-services-general-science/health-and-diseases/_data").then((m) => ({ chapter: m.MPSCS_HEALTH_AND_DISEASES_CHAPTER, notes: m.MPSCS_HEALTH_AND_DISEASES_NOTES })),
   "mpsc-state-services-general-science/science-and-technology": () => import("@/app/notes/mpsc-state-services-general-science/science-and-technology/_data").then((m) => ({ chapter: m.MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER, notes: m.MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES })),
+  "mpsc-group-b-c-polity/indian-constitution": () => import("@/app/notes/mpsc-group-b-c-polity/indian-constitution/_data").then((m) => ({ chapter: m.MPSCG_INDIAN_CONSTITUTION_CHAPTER, notes: m.MPSCG_INDIAN_CONSTITUTION_NOTES })),
 };

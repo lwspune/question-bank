@@ -6,7 +6,8 @@
    "routes": {
     "History": ["mpsc-group-b-c-history", "MPSC Group B & C History"],
     "Geography": ["mpsc-group-b-c-geography", "MPSC Group B & C Geography"],
-    "General Science": ["mpsc-group-b-c-general-science", "MPSC Group B & C General Science"]
+    "General Science": ["mpsc-group-b-c-general-science", "MPSC Group B & C General Science"],
+    "Polity": ["mpsc-group-b-c-polity", "MPSC Group B & C Polity"]
    }
   },
   "ssp": {
@@ -15,7 +16,8 @@
    "routes": {
     "History": ["mpsc-state-services-history", "MPSC State Services History"],
     "Geography": ["mpsc-state-services-geography", "MPSC State Services Geography"],
-    "General Science": ["mpsc-state-services-general-science", "MPSC State Services General Science"]
+    "General Science": ["mpsc-state-services-general-science", "MPSC State Services General Science"],
+    "Polity": ["mpsc-state-services-polity", "MPSC State Services Polity"]
    }
   }
  },
@@ -51,6 +53,17 @@
   {"code": "sch", "exam": "ssp", "subject": "General Science", "chapter": "Chemistry", "slug": "chemistry", "abbr": "ch"},
   {"code": "shd", "exam": "ssp", "subject": "General Science", "chapter": "Health and Diseases", "slug": "health-and-diseases", "abbr": "hd"},
   {"code": "sst", "exam": "ssp", "subject": "General Science", "chapter": "Science and Technology", "slug": "science-and-technology", "abbr": "st"},
-  {"code": "sbi", "exam": "ssp", "subject": "General Science", "chapter": "Biology", "slug": "biology", "abbr": "bi"}
+  {"code": "sbi", "exam": "ssp", "subject": "General Science", "chapter": "Biology", "slug": "biology", "abbr": "bi"},
+  {"code": "gic", "exam": "gbc", "subject": "Polity", "chapter": "Indian Constitution", "slug": "indian-constitution", "abbr": "ic"},
+  {"code": "gls", "exam": "gbc", "subject": "Polity", "chapter": "Local Self-Government", "slug": "local-self-government", "abbr": "ls"},
+  {"code": "gcs", "exam": "gbc", "subject": "Polity", "chapter": "Centre-State Relations", "slug": "centre-state-relations", "abbr": "cs"},
+  {"code": "gma", "exam": "gbc", "subject": "Polity", "chapter": "Maharashtra Administration", "slug": "maharashtra-administration", "abbr": "ma"},
+  {"code": "gpt", "exam": "gbc", "subject": "Polity", "chapter": "Political Theory", "slug": "political-theory", "abbr": "pt"},
+  {"code": "sic", "exam": "ssp", "subject": "Polity", "chapter": "Indian Constitution", "slug": "indian-constitution", "abbr": "ic"},
+  {"code": "sug", "exam": "ssp", "subject": "Polity", "chapter": "Union and State Government", "slug": "union-and-state-government", "abbr": "ug"},
+  {"code": "scb", "exam": "ssp", "subject": "Polity", "chapter": "Constitutional and Statutory Bodies", "slug": "constitutional-and-statutory-bodies", "abbr": "cb"},
+  {"code": "srl", "exam": "ssp", "subject": "Polity", "chapter": "Rights, Laws and Policy", "slug": "rights-laws-and-policy", "abbr": "rl"},
+  {"code": "sju", "exam": "ssp", "subject": "Polity", "chapter": "Judiciary", "slug": "judiciary", "abbr": "ju"},
+  {"code": "sls", "exam": "ssp", "subject": "Polity", "chapter": "Local Self-Government", "slug": "local-self-government", "abbr": "ls"}
  ]
 }

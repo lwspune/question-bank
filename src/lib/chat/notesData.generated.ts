@@ -914,5 +914,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-general-science/chemistry",
   "mpsc-state-services-general-science/biology",
   "mpsc-state-services-general-science/health-and-diseases",
-  "mpsc-state-services-general-science/science-and-technology"
+  "mpsc-state-services-general-science/science-and-technology",
+  "mpsc-group-b-c-polity/indian-constitution"
 ];
