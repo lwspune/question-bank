@@ -246,6 +246,19 @@ describe("NAV_FACTS", () => {
     expect(app).toMatch(/Play Store|App Store/);
   });
 
+  // 2026-11-29: a student asked what the starred questions in the Homi Bhabha answer key mean, V sent
+  // them to /about twice, and they left angry; later the same day another asked about Q36 and Q71's
+  // bonus mark, both starred. Every /blog answer-key post marks a question with a problem as printed " *".
+  it("tells V what a * in a /blog answer-key post means and who decides a bonus mark", () => {
+    const star = NAV_FACTS.find((f) => f.startsWith("Answer-key posts on /blog"));
+    expect(star).toBeDefined();
+    expect(star).toMatch(/\* after an answer[^\n]*problem as printed/);
+    expect(star).toMatch(/questions with a problem as printed/);
+    expect(star).toMatch(/official key/);
+    expect(star).toMatch(/count it both ways/);
+    expect(star).toMatch(/cannot see the post/);
+  });
+
   it("points 'is there an app?' at /app, the page with the install button (2026-11-14)", () => {
     const app = NAV_FACTS.find((f) => /\bapp\b/i.test(f));
     expect(app).toMatch(/^\/app:/);

@@ -273,6 +273,8 @@ export const NAV_FACTS: readonly string[] = [
   "/classes: offline classroom coaching in Pune (NDA, CDS, AFCAT, SPI, MHT-CET, JEE, 10th and 12th boards, SSC CGL). A signed-in student leaves their number and the team calls. In the account menu.",
   "/start: how PYQ Vault works: sit a real past paper, fix what you missed five questions at a time, and watch your chapter map fill.",
   "/blog: exam news, dates and paper analysis; every date links to the official notice.",
+  // 2026-11-29: asked what the Homi Bhabha answer key's stars meant, V sent the student to /about twice.
+  "Answer-key posts on /blog (their address ends in -answer-key) are our own answers to a paper, posted before the official key. A * after an answer in their tables marks a question with a problem as printed (no option right, two options right, or a misprint); the section \"questions with a problem as printed\" below the tables says what is wrong with each one. Whether such a question gets a bonus mark or two answers is decided by the exam body's official key; until it comes, the post says to count it both ways. You cannot see the post's tables, so asked about one question by its number, say what the * means and point them to that section of the post; never offer to say what is wrong with a question yourself.",
   "/results: PYQ Vault students who cleared their exams, shown with their permission.",
   `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
   "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
