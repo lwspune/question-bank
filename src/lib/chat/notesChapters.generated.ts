@@ -895,4 +895,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-history/medieval-india","examName":"MPSC State Services Prelims","chapterName":"Medieval India","slugs":["mpscs-me-south","mpscs-me-sultanate","mpscs-me-mughals","mpscs-me-marathas"]},
   {"key":"mpsc-state-services-history/history-of-maharashtra","examName":"MPSC State Services Prelims","chapterName":"History of Maharashtra","slugs":["mpscs-mh-reformers","mpscs-mh-rural","mpscs-mh-bombay"]},
   {"key":"mpsc-state-services-history/socio-religious-reform","examName":"MPSC State Services Prelims","chapterName":"Socio-Religious Reform Movements","slugs":["mpscs-sr-bengal","mpscs-sr-bombay","mpscs-sr-phule"]},
+  {"key":"mpsc-state-services-history/post-independence-india","examName":"MPSC State Services Prelims","chapterName":"Post-Independence India","slugs":["mpscs-pi-states","mpscs-pi-education","mpscs-pi-politics"]},
+  {"key":"mpsc-state-services-history/british-rule","examName":"MPSC State Services Prelims","chapterName":"Modern India: British Rule","slugs":["mpscs-br-company","mpscs-br-economy","mpscs-br-acts"]},
+  {"key":"mpsc-state-services-history/art-and-culture","examName":"MPSC State Services Prelims","chapterName":"Art and Culture","slugs":["mpscs-ac-festivals","mpscs-ac-dance"]},
 ];

@@ -896,4 +896,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-history/medieval-india": () => import("@/app/notes/mpsc-state-services-history/medieval-india/_data").then((m) => ({ chapter: m.MPSCS_MEDIEVAL_INDIA_CHAPTER, notes: m.MPSCS_MEDIEVAL_INDIA_NOTES })),
   "mpsc-state-services-history/history-of-maharashtra": () => import("@/app/notes/mpsc-state-services-history/history-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCS_HISTORY_OF_MAHARASHTRA_NOTES })),
   "mpsc-state-services-history/socio-religious-reform": () => import("@/app/notes/mpsc-state-services-history/socio-religious-reform/_data").then((m) => ({ chapter: m.MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER, notes: m.MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES })),
+  "mpsc-state-services-history/post-independence-india": () => import("@/app/notes/mpsc-state-services-history/post-independence-india/_data").then((m) => ({ chapter: m.MPSCS_POST_INDEPENDENCE_INDIA_CHAPTER, notes: m.MPSCS_POST_INDEPENDENCE_INDIA_NOTES })),
+  "mpsc-state-services-history/british-rule": () => import("@/app/notes/mpsc-state-services-history/british-rule/_data").then((m) => ({ chapter: m.MPSCS_BRITISH_RULE_CHAPTER, notes: m.MPSCS_BRITISH_RULE_NOTES })),
+  "mpsc-state-services-history/art-and-culture": () => import("@/app/notes/mpsc-state-services-history/art-and-culture/_data").then((m) => ({ chapter: m.MPSCS_ART_AND_CULTURE_CHAPTER, notes: m.MPSCS_ART_AND_CULTURE_NOTES })),
 };

@@ -4241,6 +4241,21 @@ import {
   MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES,
   MPSCS_SOCIO_RELIGIOUS_REFORM_SLUGS,
 } from "@/app/notes/mpsc-state-services-history/socio-religious-reform/_data";
+import {
+  MPSCS_POST_INDEPENDENCE_INDIA_CHAPTER,
+  MPSCS_POST_INDEPENDENCE_INDIA_NOTES,
+  MPSCS_POST_INDEPENDENCE_INDIA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/post-independence-india/_data";
+import {
+  MPSCS_BRITISH_RULE_CHAPTER,
+  MPSCS_BRITISH_RULE_NOTES,
+  MPSCS_BRITISH_RULE_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/british-rule/_data";
+import {
+  MPSCS_ART_AND_CULTURE_CHAPTER,
+  MPSCS_ART_AND_CULTURE_NOTES,
+  MPSCS_ART_AND_CULTURE_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/art-and-culture/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13622,6 +13637,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER,
     notes: MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES,
     slugs: MPSCS_SOCIO_RELIGIOUS_REFORM_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "post-independence-india",
+    chipLabel: "Post-Independence India notes",
+    chapter: MPSCS_POST_INDEPENDENCE_INDIA_CHAPTER,
+    notes: MPSCS_POST_INDEPENDENCE_INDIA_NOTES,
+    slugs: MPSCS_POST_INDEPENDENCE_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "british-rule",
+    chipLabel: "British Rule notes",
+    chapter: MPSCS_BRITISH_RULE_CHAPTER,
+    notes: MPSCS_BRITISH_RULE_NOTES,
+    slugs: MPSCS_BRITISH_RULE_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "art-and-culture",
+    chipLabel: "Art and Culture notes",
+    chapter: MPSCS_ART_AND_CULTURE_CHAPTER,
+    notes: MPSCS_ART_AND_CULTURE_NOTES,
+    slugs: MPSCS_ART_AND_CULTURE_SLUGS,
   },
 ];
 

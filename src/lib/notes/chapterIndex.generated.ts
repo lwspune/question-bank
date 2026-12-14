@@ -17945,5 +17945,61 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 14
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "post-independence-india",
+    "chipLabel": "Post-Independence India notes",
+    "slugs": [
+      "mpscs-pi-states",
+      "mpscs-pi-education",
+      "mpscs-pi-politics"
+    ],
+    "chapterName": "Post-Independence India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "british-rule",
+    "chipLabel": "British Rule notes",
+    "slugs": [
+      "mpscs-br-company",
+      "mpscs-br-economy",
+      "mpscs-br-acts"
+    ],
+    "chapterName": "Modern India: British Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "mpscs-ac-festivals",
+      "mpscs-ac-dance"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 12
+    }
   }
 ];
