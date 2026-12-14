@@ -4381,6 +4381,11 @@ import {
   MPSCS_INDIAN_CONSTITUTION_NOTES,
   MPSCS_INDIAN_CONSTITUTION_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/indian-constitution/_data";
+import {
+  MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER,
+  MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES,
+  MPSCS_UNION_AND_STATE_GOVERNMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/union-and-state-government/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14070,6 +14075,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_INDIAN_CONSTITUTION_CHAPTER,
     notes: MPSCS_INDIAN_CONSTITUTION_NOTES,
     slugs: MPSCS_INDIAN_CONSTITUTION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "union-and-state-government",
+    chipLabel: "Union and State Government notes",
+    chapter: MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER,
+    notes: MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES,
+    slugs: MPSCS_UNION_AND_STATE_GOVERNMENT_SLUGS,
   },
 ];
 

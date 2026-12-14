@@ -18530,5 +18530,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 15,
       "traps": 30
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "union-and-state-government",
+    "chipLabel": "Union and State Government notes",
+    "slugs": [
+      "mpscs-ug-president",
+      "mpscs-ug-parliament",
+      "mpscs-ug-procedure",
+      "mpscs-ug-state",
+      "mpscs-ug-interstate"
+    ],
+    "chapterName": "Union and State Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 24
+    }
   }
 ];
