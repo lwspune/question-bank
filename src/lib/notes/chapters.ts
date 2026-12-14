@@ -4156,6 +4156,11 @@ import {
   HSC_BI_HH_NOTES,
   HSC_BI_HH_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/human-health-and-diseases/_data";
+import {
+  HSC_BI_RA_CHAPTER,
+  HSC_BI_RA_NOTES,
+  HSC_BI_RA_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/reproduction-in-lower-and-higher-animals/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13350,6 +13355,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_HH_CHAPTER,
     notes: HSC_BI_HH_NOTES,
     slugs: HSC_BI_HH_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "reproduction-in-lower-and-higher-animals",
+    chipLabel: "Reproduction in Lower and Higher Animals notes",
+    chapter: HSC_BI_RA_CHAPTER,
+    notes: HSC_BI_RA_NOTES,
+    slugs: HSC_BI_RA_SLUGS,
   },
 ];
 
