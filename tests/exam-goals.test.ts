@@ -10,7 +10,7 @@ import { EXAM_GOALS, GOAL_LABEL, groupByGoal, goalGroupSummary } from "@/lib/exa
  * it sits under Defence, not with the school boards.
  */
 describe("every exam declares a goal", () => {
-  it("is one of the seven goals, for every registry entry", () => {
+  it("is one of the goals, for every registry entry", () => {
     for (const e of EXAM_REGISTRY) expect(EXAM_GOALS, e.slug).toContain(e.goal);
   });
 
@@ -53,13 +53,17 @@ describe("every exam declares a goal", () => {
     ["ts-eapcet-agriculture", "science"],
     ["wbjee", "science"],
     ["mht-cet", "science"],
-    ["neet", "science"],
-    ["iiser-iat", "science"],
-    ["nest", "science"],
-    ["isi-bstat-bmath", "science"],
-    ["cmi-entrance", "science"],
     ["cusat-cat", "science"],
-    ["uceed", "science"],
+    // Owner 2026-12-14: the old "Engineering, medical & design" lump split by what
+    // the exam leads to. NEET is medical; the science institutes and design are one
+    // group; CUET UG is university admission, neither engineering nor medical.
+    ["neet", "medical"],
+    ["iiser-iat", "research"],
+    ["nest", "research"],
+    ["isi-bstat-bmath", "research"],
+    ["cmi-entrance", "research"],
+    ["uceed", "research"],
+    ["cuet-ug", "university"],
     ["ssc-cgl", "government"],
     ["upsc-cse", "government"],
     ["mpsc-group-b-c", "government"],
@@ -91,7 +95,10 @@ describe("every exam declares a goal", () => {
   it("names each goal the way the page prints it", () => {
     expect(GOAL_LABEL).toEqual({
       boards: "School boards",
-      science: "Engineering, medical & design",
+      science: "Engineering",
+      medical: "Medical",
+      research: "Science, maths & design",
+      university: "University admission",
       government: "Government jobs",
       defence: "Defence",
       management: "Management",
@@ -112,12 +119,12 @@ const keyOf = (n: ExamFamilyNode<Pill>) => (n.kind === "family" ? n.key : n.item
 describe("groupByGoal", () => {
   it("orders the groups by where each goal first appears, so demand order carries over", () => {
     const groups = groupByGoal(nodesOf([pill("jee-mains"), pill("nda"), pill("neet"), pill("ssc-cgl")]), resolve);
-    expect(groups.map((g) => g.goal)).toEqual(["science", "defence", "government"]);
+    expect(groups.map((g) => g.goal)).toEqual(["science", "defence", "medical", "government"]);
   });
 
   it("keeps the given order inside a group", () => {
-    const groups = groupByGoal(nodesOf([pill("neet"), pill("nda"), pill("jee-mains"), pill("mht-cet")]), resolve);
-    expect(groups[0].nodes.map(keyOf)).toEqual(["neet", "jee-mains", "mht-cet"]);
+    const groups = groupByGoal(nodesOf([pill("kcet"), pill("nda"), pill("jee-mains"), pill("mht-cet")]), resolve);
+    expect(groups[0].nodes.map(keyOf)).toEqual(["kcet", "jee-mains", "mht-cet"]);
   });
 
   it("keeps a family whole, as one node", () => {

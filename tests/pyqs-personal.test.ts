@@ -408,7 +408,16 @@ describe("the PYQs Exams menu", () => {
     const headingsOf = (label: string) =>
       nav.filter((i) => i.group?.label === label).map((i) => i.heading?.label).filter((l, k, a) => l !== a[k - 1]);
     expect(headingsOf(TIER_LABELS.school)).toEqual(["School boards", "Defence schools", "Scholarships & olympiads"]);
-    expect(headingsOf(TIER_LABELS.senior)).toEqual(["Engineering & medical", "Defence", "School boards", "Management", "Law"]);
+    // Owner, 2026-12-14: boards first (most Class 11-12 students pick a board),
+    // and the old "Engineering & medical" split by what each exam leads to.
+    expect(headingsOf(TIER_LABELS.senior)).toEqual([
+      "School boards",
+      "Engineering",
+      "Medical",
+      "Science, maths & design",
+      "Defence",
+      "University, law & management",
+    ]);
     expect(headingsOf(TIER_LABELS.graduate)).toEqual(["Government jobs", "Defence", "Teaching", "Engineering"]);
     // Every exam in a stage carries a heading; each heading is one unbroken run.
     expect(nav.every((i) => i.heading)).toBe(true);
@@ -422,12 +431,33 @@ describe("the PYQs Exams menu", () => {
 
   it("lists a heading's exams most-chosen first, as /browse does", () => {
     const nav = pyqsSideNav(["cds", "nda", "jee-mains", "mht-cet", "upsc-cse", "ssc-cgl", "ssc-chsl", "rpsc-ras"], "nda").slice(1);
-    expect(nav.map((i) => i.slug)).toEqual(["jee-mains", "mht-cet", "nda", "ssc-cgl", "ssc-chsl", "upsc-cse", "rpsc-ras", "cds"]);
+    expect(nav.map((i) => i.slug)).toEqual(["mht-cet", "jee-mains", "nda", "ssc-cgl", "ssc-chsl", "upsc-cse", "rpsc-ras", "cds"]);
   });
 
-  it("a board with one class in a stage keeps its board's place: ISC and UP Board before Karnataka", () => {
+  it("a board with one class in a stage keeps its board's place: UP Board and ISC before Karnataka", () => {
     const nav = pyqsSideNav(["karnataka-12", "up-board-12", "isc-12", "cbse-12", "cbse-11"], "nda").slice(1);
-    expect(nav.map((i) => i.slug)).toEqual(["cbse-11", "cbse-12", "isc-12", "up-board-12", "karnataka-12"]);
+    expect(nav.map((i) => i.slug)).toEqual(["cbse-11", "cbse-12", "up-board-12", "isc-12", "karnataka-12"]);
+  });
+
+  // Owner, 2026-12-14: a student reads JEE Advanced as JEE Mains' second step,
+  // so it sits right under Mains whatever its own demand.
+  it("puts JEE Advanced right after JEE Mains", () => {
+    const nav = pyqsSideNav(["kcet", "jee-advanced", "ap-eapcet-engineering", "jee-mains", "mht-cet"], "nda").slice(1);
+    expect(nav.map((i) => i.slug)).toEqual(["mht-cet", "jee-mains", "jee-advanced", "ap-eapcet-engineering", "kcet"]);
+  });
+
+  it("files NEET, the science institutes and CUET UG under their own headings", () => {
+    const nav = pyqsSideNav(["neet", "iiser-iat", "uceed", "cuet-ug", "clat", "ipmat-indore", "jee-mains"], "nda").slice(1);
+    const headingOf = (slug: string) => nav.find((i) => i.slug === slug)?.heading;
+    expect(headingOf("jee-mains")?.label).toBe("Engineering");
+    expect(headingOf("neet")?.label).toBe("Medical");
+    expect(headingOf("iiser-iat")?.label).toBe("Science, maths & design");
+    expect(headingOf("uceed")?.label).toBe("Science, maths & design");
+    // University, law and management share ONE heading in Class 11-12: one key, one run.
+    for (const slug of ["cuet-ug", "clat", "ipmat-indore"]) {
+      expect(headingOf(slug)?.label, slug).toBe("University, law & management");
+      expect(headingOf(slug)?.key, slug).toBe(headingOf("cuet-ug")?.key);
+    }
   });
 
   it("puts Homi Bhabha under Scholarships & olympiads and UGC NET under Teaching (owner, 2026-12-06)", () => {

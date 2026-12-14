@@ -14,11 +14,17 @@
  * stays flat.
  *
  * Inside a stage (owner, 2026-12-06): small headings by what the exam is for,
- * its registry `goal` (School boards, Engineering & medical, Government jobs),
+ * its registry `goal` (School boards, Engineering, Government jobs),
  * in a fixed order per stage, so boards and entrance exams are no longer one
  * mixed list. A heading is a label, not a fold. Under a heading, the exams go
  * most-chosen first (the /browse order, byDemand below), and a family (MPSC,
  * SSC, CBSE) stays one run, which the menu folds into one row.
+ *
+ * Owner, 2026-12-14: Class 11-12 puts School boards first (most of its
+ * students pick a board), the old "Engineering & medical" lump is split into
+ * Engineering, Medical and Science, maths & design, and University, Law and
+ * Management share one heading there (1-3 exams each). JEE Advanced sits right
+ * under JEE Mains whatever its own demand (FOLLOWS below).
  *
  * Pure. Spec: tests/pyqs-personal.test.ts.
  */
@@ -45,17 +51,55 @@ export type PyqsNavItem = {
  * with a new goal cannot fall out of the menu.
  */
 export const STAGE_GOAL_ORDER: Record<ExamTier, readonly ExamGoal[]> = {
-  school: ["boards", "defence", "scholarship", "science", "management", "law", "government", "teaching", "engineering"],
-  senior: ["science", "defence", "boards", "management", "law", "scholarship", "government", "teaching", "engineering"],
-  graduate: ["government", "defence", "teaching", "engineering", "law", "management", "science", "boards", "scholarship"],
+  school: ["boards", "defence", "scholarship", "science", "medical", "research", "university", "management", "law", "government", "teaching", "engineering"],
+  senior: ["boards", "science", "medical", "research", "defence", "university", "law", "management", "scholarship", "government", "teaching", "engineering"],
+  graduate: ["government", "defence", "teaching", "engineering", "law", "management", "university", "science", "medical", "research", "boards", "scholarship"],
 };
+
+/** Goals that share one heading in a stage, placed where the first of them comes in STAGE_GOAL_ORDER. */
+const SHARED_HEADING: Partial<Record<ExamTier, { goals: readonly ExamGoal[]; key: string; label: string }>> = {
+  senior: { goals: ["university", "law", "management"], key: "senior-university-law-management", label: "University, law & management" },
+};
+
+/**
+ * A stage's headings in order, each with the goals it holds. A shared heading
+ * takes the place of its first goal, so its exams are listed together, most
+ * chosen first, not goal by goal.
+ */
+function stageHeadings(tier: ExamTier): { heading: SideNavHeading; goals: readonly ExamGoal[] }[] {
+  const shared = SHARED_HEADING[tier];
+  const out: { heading: SideNavHeading; goals: readonly ExamGoal[] }[] = [];
+  for (const goal of STAGE_GOAL_ORDER[tier]) {
+    if (shared?.goals.includes(goal)) {
+      if (!out.some((h) => h.heading.key === shared.key)) out.push({ heading: { key: shared.key, label: shared.label }, goals: shared.goals });
+      continue;
+    }
+    out.push({ heading: { key: `${tier}-${goal}`, label: headingLabel(tier, goal) }, goals: [goal] });
+  }
+  return out;
+}
 
 /** The menu's shorter names where GOAL_LABEL is long for a narrow drawer. */
 function headingLabel(tier: ExamTier, goal: ExamGoal): string {
-  if (goal === "science") return "Engineering & medical";
   if (goal === "engineering") return "Engineering";
+  if (goal === "university") return "University";
   if (goal === "defence" && tier === "school") return "Defence schools";
   return GOAL_LABEL[goal];
+}
+
+/** An exam that always sits right after another, whatever its own demand. */
+const FOLLOWS: Record<string, string> = { "jee-advanced": "jee-mains" };
+
+function withFollowers(nodes: ExamFamilyNode<ExamEntry>[]): ExamFamilyNode<ExamEntry>[] {
+  const slugOf = (n: ExamFamilyNode<ExamEntry>) => (n.kind === "flat" ? (n.item.slug as string) : null);
+  const out = nodes.filter((n) => !FOLLOWS[slugOf(n) ?? ""] || !nodes.some((m) => slugOf(m) === FOLLOWS[slugOf(n)!]));
+  for (const n of nodes) {
+    const lead = FOLLOWS[slugOf(n) ?? ""];
+    if (!lead) continue;
+    const at = out.findIndex((m) => slugOf(m) === lead);
+    if (at >= 0) out.splice(at + 1, 0, n);
+  }
+  return out;
 }
 
 /**
@@ -89,11 +133,10 @@ export function pyqsSideNav(examSlugsWithChapters: readonly string[], currentExa
       ? exams.map(item)
       : STAGES.flatMap(({ tier, group }) => {
           const resolve = (e: ExamEntry) => e;
-          const nodes = byDemand(groupExamFamilies(exams.filter((e) => e.tier === tier), resolve));
-          return STAGE_GOAL_ORDER[tier].flatMap((goal) => {
-            const heading = { key: `${tier}-${goal}`, label: headingLabel(tier, goal) };
+          const nodes = withFollowers(byDemand(groupExamFamilies(exams.filter((e) => e.tier === tier), resolve)));
+          return stageHeadings(tier).flatMap(({ heading, goals }) => {
             return nodes
-              .filter((node) => goalOfNode(node, resolve) === goal)
+              .filter((node) => goals.includes(goalOfNode(node, resolve) as ExamGoal))
               .flatMap((node) =>
                 node.kind === "flat"
                   ? [{ ...item(node.item), group, heading }]

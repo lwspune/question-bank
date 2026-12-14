@@ -124,8 +124,27 @@ export const EXAM_TIERS: readonly ExamTier[] = ["school", "senior", "graduate"];
  * exam list by it, and each exam card carries it. NOT the same axis as `tier`:
  * SPI is a Class 10 exam (tier "school") whose students are aiming for NDA, so
  * its goal is "defence". Labels and grouping: lib/exam/examGoals.ts.
+ *
+ * "science" is undergraduate ENGINEERING entrance (JEE, the state CETs; the
+ * value kept its old name so stored data did not have to change). Owner,
+ * 2026-12-14: it used to hold every Class 12 entrance exam, and the 19-exam
+ * lump was split: NEET is "medical", the science institutes and design
+ * (IISER, NEST, ISI, CMI, UCEED) are "research", CUET UG is "university".
+ * "engineering" is the GRADUATE engineering exams (GATE).
  */
-export type ExamGoal = "boards" | "science" | "government" | "defence" | "management" | "law" | "scholarship" | "engineering" | "teaching";
+export type ExamGoal =
+  | "boards"
+  | "science"
+  | "medical"
+  | "research"
+  | "university"
+  | "government"
+  | "defence"
+  | "management"
+  | "law"
+  | "scholarship"
+  | "engineering"
+  | "teaching";
 
 export const TIER_LABELS: Record<ExamTier, string> = {
   // From Class 4 (owner, 2026-12-05): the tier also holds the scholarship
@@ -633,7 +652,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   {
     slug: "neet",
     tier: "senior",
-    goal: "science",
+    goal: "medical",
     displayName: "NEET",
     examName: "NEET", // must match the `exams` DB row exactly
     guidesPath: null, // no /guide subtree yet — falls back to the index
@@ -1347,7 +1366,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // with IIT Bombay's final keys, 2015-2026 (scripts/uceed/), including the
     // multiple-select (msq) and range-keyed NAT rows since migration 0214.
     tier: "senior",
-    goal: "science",
+    goal: "research",
     displayName: "UCEED",
     examName: "UCEED", // must match the `exams` DB row exactly
     guidesPath: null,
@@ -1365,7 +1384,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // and 2026 carry IISER's final key, earlier years are solved twice, blind.
     // Asked for in student feedback, 2026-11-06.
     tier: "senior",
-    goal: "science",
+    goal: "research",
     displayName: "IISER IAT",
     examName: "IISER IAT", // must match the `exams` DB row exactly
     // PUBLIC since 2026-11-08: all nine years IISER posts, 539 q, every one with a
@@ -1385,7 +1404,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // no key, so those answers are ours. 2024-2026 print Hindi too, stored as a translation.
     // Added 2026-12-14.
     tier: "senior",
-    goal: "science",
+    goal: "research",
     displayName: "NEST",
     examName: "NEST", // must match the `exams` DB row exactly
     bilingual: true,
@@ -1404,7 +1423,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // (16 papers, scripts/inst/); 2015-2016 and 2026 are samples, not sittings. ISI publishes no
     // key, so every answer is ours (derived_model). Added 2026-12-14.
     tier: "senior",
-    goal: "science",
+    goal: "research",
     displayName: "ISI B.Stat & B.Math",
     examName: "ISI B.Stat and B.Math", // must match the `exams` DB row exactly
     hasMocks: true, // one mock per UGA year (isi-uga-2017 ... isi-uga-2024), MOCKS.md
@@ -1420,7 +1439,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // papers 2012-2025 (15 papers; 2022 held twice), each keyed and checked against the
     // solutions CMI publishes (scripts/inst/). No mocks: Part B is proofs. Added 2026-12-14.
     tier: "senior",
-    goal: "science",
+    goal: "research",
     displayName: "CMI Entrance",
     examName: "CMI Entrance", // must match the `exams` DB row exactly
     mixedFormats: true, // short answers, true/false sets and written proofs
@@ -1626,7 +1645,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // ("CUET is very important"). Each paper prints English then Hindi:
     // English is the canonical row, Hindi a translation (English papers have none).
     tier: "senior",
-    goal: "science",
+    goal: "university",
     displayName: "CUET UG",
     examName: "CUET UG", // must match the `exams` DB row exactly
     bilingual: true,

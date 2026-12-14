@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Award, BookOpen, Briefcase, Cpu, FlaskConical, Landmark, Layers, LibraryBig, Presentation, Scale, Shield } from "lucide-react";
+import { Atom, Award, BookOpen, Briefcase, Cpu, FlaskConical, GraduationCap, Landmark, Layers, LibraryBig, Presentation, Scale, Shield, Stethoscope } from "lucide-react";
 import type { ExamFamilyNode } from "@/lib/exam/examFamily";
 import { membersByStage } from "@/lib/exam/examFamily";
 import type { ExamGoal } from "@/lib/exam/examContext";
@@ -32,6 +32,9 @@ import {
 const GOAL_ICON: Record<ExamGoal, typeof Shield> = {
   defence: Shield,
   science: FlaskConical,
+  medical: Stethoscope,
+  research: Atom,
+  university: GraduationCap,
   government: Landmark,
   boards: BookOpen,
   management: Briefcase,
