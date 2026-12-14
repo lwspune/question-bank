@@ -886,5 +886,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-group-b-c-history/post-independence-india",
   "mpsc-group-b-c-history/socio-religious-reform",
   "mpsc-group-b-c-history/british-rule",
-  "mpsc-group-b-c-history/history-of-maharashtra"
+  "mpsc-group-b-c-history/history-of-maharashtra",
+  "mpsc-group-b-c-history/indian-national-movement"
 ];

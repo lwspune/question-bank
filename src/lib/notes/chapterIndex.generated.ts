@@ -17819,5 +17819,29 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 22,
       "traps": 32
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "indian-national-movement",
+    "chipLabel": "Indian National Movement notes",
+    "slugs": [
+      "mpscg-inm-associations",
+      "mpscg-inm-congress",
+      "mpscg-inm-swadeshi",
+      "mpscg-inm-revolutionaries",
+      "mpscg-inm-gandhi",
+      "mpscg-inm-groups",
+      "mpscg-inm-reforms",
+      "mpscg-inm-communal"
+    ],
+    "chapterName": "Indian National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 28
+    }
   }
 ];

@@ -6198,5 +6198,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C History",
     "chapterSlug": "history-of-maharashtra",
     "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "indian-national-movement",
+    "subtopicCount": 8
   }
 ];

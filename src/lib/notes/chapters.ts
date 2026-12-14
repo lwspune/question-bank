@@ -4211,6 +4211,11 @@ import {
   MPSCG_HISTORY_OF_MAHARASHTRA_NOTES,
   MPSCG_HISTORY_OF_MAHARASHTRA_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-history/history-of-maharashtra/_data";
+import {
+  MPSCG_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+  MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES,
+  MPSCG_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/indian-national-movement/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13526,6 +13531,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_HISTORY_OF_MAHARASHTRA_CHAPTER,
     notes: MPSCG_HISTORY_OF_MAHARASHTRA_NOTES,
     slugs: MPSCG_HISTORY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "indian-national-movement",
+    chipLabel: "Indian National Movement notes",
+    chapter: MPSCG_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+    notes: MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES,
+    slugs: MPSCG_INDIAN_NATIONAL_MOVEMENT_SLUGS,
   },
 ];
 
