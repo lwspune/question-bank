@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Atom, Award, BookOpen, Briefcase, Cpu, FlaskConical, GraduationCap, Landmark, Layers, LibraryBig, Presentation, Scale, Shield, Stethoscope } from "lucide-react";
+import { Layers, LibraryBig } from "lucide-react";
+import { GOAL_ICON } from "@/components/exam/goalIcon";
 import type { ExamFamilyNode } from "@/lib/exam/examFamily";
 import { membersByStage } from "@/lib/exam/examFamily";
 import type { ExamGoal } from "@/lib/exam/examContext";
@@ -29,20 +30,6 @@ import {
  * (lib/exam/examGoals), in the homepage's order: most
  * chosen first, the visitor's own exam first.
  */
-const GOAL_ICON: Record<ExamGoal, typeof Shield> = {
-  defence: Shield,
-  science: FlaskConical,
-  medical: Stethoscope,
-  research: Atom,
-  university: GraduationCap,
-  government: Landmark,
-  boards: BookOpen,
-  management: Briefcase,
-  law: Scale,
-  scholarship: Award,
-  engineering: Cpu,
-  teaching: Presentation,
-};
 
 const pillClass =
   "inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm font-medium transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0";

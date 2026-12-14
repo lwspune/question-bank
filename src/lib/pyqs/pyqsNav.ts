@@ -71,10 +71,10 @@ function stageHeadings(tier: ExamTier): { heading: SideNavHeading; goals: readon
   const out: { heading: SideNavHeading; goals: readonly ExamGoal[] }[] = [];
   for (const goal of STAGE_GOAL_ORDER[tier]) {
     if (shared?.goals.includes(goal)) {
-      if (!out.some((h) => h.heading.key === shared.key)) out.push({ heading: { key: shared.key, label: shared.label }, goals: shared.goals });
+      if (!out.some((h) => h.heading.key === shared.key)) out.push({ heading: { key: shared.key, label: shared.label, goal: shared.goals[0] }, goals: shared.goals });
       continue;
     }
-    out.push({ heading: { key: `${tier}-${goal}`, label: headingLabel(tier, goal) }, goals: [goal] });
+    out.push({ heading: { key: `${tier}-${goal}`, label: headingLabel(tier, goal), goal }, goals: [goal] });
   }
   return out;
 }

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, Atom, Award, BookOpen, Briefcase, ChevronLeft, ChevronRight, Cpu, FlaskConical, GraduationCap, Landmark, Pause, Play, Presentation, Scale, Shield, Stethoscope } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { GOAL_ICON } from "@/components/exam/goalIcon";
 import type { ExamGoal } from "@/lib/exam/examContext";
 import { slotStyle, wrapOffset } from "@/lib/exam/showcaseSlots";
 import type { ShowcaseCard } from "@/lib/exam/examShowcase";
@@ -21,20 +22,6 @@ import { useCardRing } from "@/components/ring/useCardRing";
  * that moves on its own for more than 5 s; the button is always there).
  */
 
-const GOAL_ICON: Record<ExamGoal, typeof Shield> = {
-  defence: Shield,
-  science: FlaskConical,
-  medical: Stethoscope,
-  research: Atom,
-  university: GraduationCap,
-  government: Landmark,
-  boards: BookOpen,
-  management: Briefcase,
-  law: Scale,
-  scholarship: Award,
-  engineering: Cpu,
-  teaching: Presentation,
-};
 const GOAL_SHORT: Record<ExamGoal, string> = {
   defence: "Defence",
   science: "Engineering",
