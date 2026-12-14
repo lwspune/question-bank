@@ -13,7 +13,7 @@ import { loadVContext } from "./context";
 import { askV, type AskVResult } from "./anthropic";
 import { tapTurnNote } from "./facts";
 import { allowedReplyLinks, plainLinks, plainQuotes } from "./replyLinks";
-import type { ModelTurn } from "./conversation";
+import { earlierLinks, forModel, type ModelTurn } from "./conversation";
 
 export type VContextOptions = NonNullable<Parameters<typeof loadVContext>[1]>;
 
@@ -26,13 +26,14 @@ export async function answerWithV(input: {
   replyTo: string | null;
   history: ModelTurn[];
 }): Promise<AskVResult & { links: string[] }> {
-  const ctx = await loadVContext(input.anon, input.context);
+  // The links V gave earlier in this chat (2026-12-10): V is told them and may link them again.
+  const ctx = await loadVContext(input.anon, { ...input.context, earlierLinks: earlierLinks(input.history) });
   const result = await askV({
     system: ctx.system,
     systemTail: ctx.systemTail,
     message: input.replyTo ? `${input.replyTo}\n\n${input.message}` : input.message,
     tools: ctx.tools,
-    history: input.history,
+    history: forModel(input.history),
     turnNote: tapTurnNote({
       questionId: input.context.question?.id ?? null,
       message: input.message,

@@ -157,6 +157,8 @@ export async function loadVContext(
     site?: ChatSite;
     /** The signed-in student's own pass rows (2026-11-27), for THEIR PASS in the tail; absent when signed out. */
     loadOwnPasses?: (() => Promise<Entitlement[]>) | null;
+    /** The links V gave in the replies it remembers (lib/chat/conversation.ts earlierLinks), 2026-12-10. */
+    earlierLinks?: readonly string[];
   } = {}
 ): Promise<VContext> {
   const site: ChatSite = opts.site ?? "pyqvault";
@@ -243,10 +245,13 @@ export async function loadVContext(
     followsUp: opts.questionTools ? (opts.followsUp ?? null) : null,
     language: opts.language ?? null,
     ownPass: ownPasses ? ownPassLine(ownPasses, plans, onSale, Date.now()) : null,
+    earlierLinks: opts.earlierLinks ?? [],
   });
 
   const allowedPaths = new Set(pathsInReply([...nav, ...guides, ...exams, ...notes, ...abroad].join("\n")));
   if (opts.page) allowedPaths.add(opts.page);
+  // Each was a page V had been given when it linked it, earlier in this chat (2026-12-10).
+  for (const p of opts.earlierLinks ?? []) allowedPaths.add(p);
 
   const findChaptersTool: VTool = {
     name: "find_chapters",

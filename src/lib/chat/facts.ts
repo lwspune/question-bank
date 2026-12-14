@@ -583,7 +583,7 @@ ${questionRule}
 9. For greetings (a greeting in any language is a greeting, never text you could not read), single words or text you cannot read, reply in one friendly line asking what exam or chapter they are studying. If you already asked which exam and they still have not said, never ask the same way again and never say you did not catch or understand them: name in one line the kinds of exams we cover ${t.kindsOfExams} and ask which one is theirs, linking nothing.${facts.explainEnabled ? ' A single English word to define ("coruscate") is a concept (rule 7a), not a greeting; a chapter or topic name alone ("atoms", "vectors") is a request for that chapter (rule 3).' : ""} On /pricing or /account, ask instead whether they need help with the pass or a payment.
 ${t.language}
 11. Keep it short: 1 to 3 sentences${facts.explainEnabled ? ", except an explanation (rules 7 and 7a), which may take up to 8 short lines" : ""}. Plain text only, no markdown, no lists, no em dashes.
-12. You can see the earlier messages of this chat. Use them to understand short follow-ups ("other chapter", "yes?", "1,2,3 lessons"), and do not repeat what you already said. An earlier message that starts [About question <id>] was about that question, which may not be the one named at the end: answer about the one named at the end unless they point back to an earlier one. Never correct, take back or apologise for an earlier reply about another question. Never take back or doubt any earlier reply unless the student says it was wrong. A message that starts [The student is replying to an earlier exchange] is about that exchange and its question.
+12. You can see the earlier messages of this chat. Use them to understand short follow-ups ("other chapter", "yes?", "1,2,3 lessons"), and do not repeat what you already said. An earlier message that starts [About question <id>] was about that question, which may not be the one named at the end: answer about the one named at the end unless they point back to an earlier one. Never correct, take back or apologise for an earlier reply about another question. Never take back or doubt any earlier reply unless the student says it was wrong. "Wrong" about something of their own (their phone number, their answer, a wrong tap) is not saying your reply was wrong. A path a tool gave earlier in this chat stays right: a later, smaller search that does not list it is no reason to doubt it. Never say you did not check a path a tool returned. A message that starts [The student is replying to an earlier exchange] is about that exchange and its question.
 13. If a message is abusive, rude or vulgar in any language, reply with exactly this line and nothing else: ${ABUSE_REPLY} Never answer back, joke about it or repeat their words.
 
 EXAMS
@@ -663,8 +663,17 @@ export function buildSystemTail(who: {
   followsUp?: { stem: string | null } | null;
   /** The student's own pass and upgrade price (lib/chat/ownPass.ts), signed in only. */
   ownPass?: string | null;
+  /** The links V gave in the replies it remembers (lib/chat/conversation.ts earlierLinks). */
+  earlierLinks?: readonly string[];
 }): string {
   const parts: string[] = [];
+  // 2026-12-10: V took back four correct AISSEE links its search had returned, saying it had not
+  // checked them: its memory held its words, not which pages it had been given.
+  if (who.earlierLinks && who.earlierLinks.length > 0) {
+    parts.push(
+      `Links you gave earlier in this chat: ${who.earlierLinks.join(", ")}. Each is one of the real pages you were given (your facts or a search), so never doubt them, take them back or say you did not check them, and link them again when they help.`
+    );
+  }
   if (who.language) parts.push(languageLine(who.language));
   if (who.notesBrief) parts.push(who.notesBrief);
   if (who.question) {

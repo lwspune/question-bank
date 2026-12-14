@@ -7,6 +7,8 @@ import {
   cleanPagePath,
   isConversationId,
   modelHistory,
+  earlierLinks,
+  forModel,
   historyTurns,
   groupConversations,
   conversationJsonl,
@@ -116,6 +118,51 @@ describe("modelHistory", () => {
   it("sorts by time whatever order the rows arrive in", () => {
     const rows = [typed("2026-10-15T10:02:00Z", "b", "B"), typed("2026-10-15T10:01:00Z", "a", "A")];
     expect(modelHistory(rows).map((m) => m.content)).toEqual(["a", "A", "b", "B"]);
+  });
+
+  // 2026-12-10: V's memory was text only, so it could not tell the AISSEE links its search had
+  // returned from ones it made up, and told the student it "had not checked" them.
+  it("keeps the links each remembered reply carried, and none on a reply without any", () => {
+    const rows = [
+      typed("2026-12-10T12:56:00Z", "mock test for sanik class 6", "2026: /mock/aissee-6-2026, 2024: /mock/aissee-6-2024", {
+        replyLinks: ["/mock/aissee-6-2026", "/mock/aissee-6-2024"],
+      }),
+      typed("2026-12-10T12:57:00Z", "thanks", "You're welcome!", { replyLinks: [] }),
+    ];
+    expect(modelHistory(rows)).toEqual([
+      { role: "user", content: "mock test for sanik class 6" },
+      { role: "assistant", content: "2026: /mock/aissee-6-2026, 2024: /mock/aissee-6-2024", links: ["/mock/aissee-6-2026", "/mock/aissee-6-2024"] },
+      { role: "user", content: "thanks" },
+      { role: "assistant", content: "You're welcome!" },
+    ]);
+  });
+});
+
+describe("earlierLinks", () => {
+  it("collects the remembered replies' links, oldest first, each once", () => {
+    expect(
+      earlierLinks([
+        { role: "user", content: "a" },
+        { role: "assistant", content: "x", links: ["/mock/aissee-6-2026", "/mock"] },
+        { role: "user", content: "b" },
+        { role: "assistant", content: "y", links: ["/mock", "/account"] },
+      ])
+    ).toEqual(["/mock/aissee-6-2026", "/mock", "/account"]);
+  });
+
+  it("is empty with no memory or no links", () => {
+    expect(earlierLinks([])).toEqual([]);
+    expect(earlierLinks([{ role: "user", content: "hi" }, { role: "assistant", content: "Hi!" }])).toEqual([]);
+  });
+});
+
+describe("forModel", () => {
+  // The Anthropic API refuses a message object with fields it does not know.
+  it("sends the model only each turn's role and content", () => {
+    expect(forModel([{ role: "assistant", content: "x", links: ["/mock"] }, { role: "user", content: "y" }])).toEqual([
+      { role: "assistant", content: "x" },
+      { role: "user", content: "y" },
+    ]);
   });
 });
 
@@ -321,6 +368,8 @@ describe("late answers (migration 0160)", () => {
     ]);
   });
 
+  // Also: its links are every path in hand-written text, never checked against real pages, so V's
+  // memory does not carry them as links it was given (2026-12-10, earlierLinks).
   it("is part of V's memory, so a reply to it makes sense", () => {
     expect(modelHistory([followup("2026-10-15T12:00:00Z", null)])).toEqual([
       { role: "user", content: "NEET PYQ\nGive me othet chapter of phy" },
