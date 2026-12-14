@@ -1,0 +1,2722 @@
+@@ 1 | MCQ | Motion in a Plane | Addition of Vectors | E
+Vectors A and B have same magnitude. In addition, the magnitude of their resultant is also equal to the magnitude of either of them. Then A and B are at an angle
+(A) \(120^\circ\)
+(B) \(60^\circ\)
+(C) \(90^\circ\)
+(D) \(45^\circ\)
+==
+With \(|\vec A|=|\vec B|=|\vec R|=A\): \(R^2=A^2+A^2+2A^2\cos\theta\), so \(A^2=2A^2(1+\cos\theta)\), \(\cos\theta=-\tfrac12\) and \(\theta=120^\circ\).
+
+**Answer: (A)**
+
+@@ 2 | MCQ | Laws of Motion | Motion in a Lift | E
+A stone is released from an elevator going up with acceleration a. The acceleration of the stone after the release is
+(A) a upwards
+(B) \((g-a)\) upwards
+(C) \((g-a)\) downwards
+(D) g downwards
+==
+Once released, the only force on the stone is its weight, so its acceleration (relative to the ground) is \(g\) downwards, whatever the elevator was doing.
+
+**Answer: (D)**
+
+@@ 3 | MCQ | System of Particles and Rotational Motion | Centre of Mass | E
+The linear momentum of a system of particles is equal to
+(A) total mass × acceleration
+(B) total mass × velocity
+(C) total mass × velocity of center of mass of the particles
+(D) total mass × acceleration of center of mass of the particles
+==
+\(\vec P=\sum m_i\vec v_i=M\vec v_{\text{cm}}\): the total momentum is the total mass times the velocity of the centre of mass.
+
+**Answer: (C)**
+
+@@ 4 | MCQ | Kinetic Theory | Mean Kinetic Energy | E
+A jar has a mixture of Hydrogen and Oxygen gases in the ratio 1 : 5. The ratio of mean kinetic energies of the molecules of the Hydrogen and Oxygen gas is
+(A) 1 : 16
+(B) 5 : 1
+(C) 1 : 1
+(D) 1 : 5
+==
+The mean translational kinetic energy of a molecule is \(\tfrac32kT\), which depends only on temperature. Both gases in the jar are at the same temperature, so the ratio is 1 : 1.
+
+**Answer: (C)**
+
+@@ 5 | MCQ | Thermal Properties of Matter | Wien's Displacement Law | M
+A black body at a temperature T = 3 K emits radiation of maximum intensity at a wavelength of
+(A) \(10^7\) Å
+(B) 1 Å
+(C) 1 cm
+(D) \(10^{-7}\) Å
+==
+By Wien's law, \(\lambda_mT=b\approx2.9\times10^{-3}\) m K, so \(\lambda_m\approx\dfrac{2.9\times10^{-3}}{3}\approx10^{-3}\) m.
+\(10^{-3}\) m \(=10^{-3}/10^{-10}\) Å \(=10^7\) Å.
+
+**Answer: (A)**
+
+@@ 6 | MCQ | Nuclei | Radioactive Decay | M
+A fraction \(f_1\) of a radioactive sample decays in one mean life and a fraction \(f_2\) decays in one half life. Then
+(A) \(f_1>f_2\)
+(B) \(f_1<f_2\)
+(C) \(f_1=f_2\)
+(D) relative fraction of \(f_1\) and \(f_2\) depends on initial amount of the sample
+==
+In one mean life \(\tau\), the fraction left is \(e^{-1}\), so \(f_1=1-\tfrac1e\approx0.63\). In one half life, \(f_2=0.5\).
+The mean life (\(\tau=1.44\,T_{1/2}\)) is longer than the half life, so \(f_1>f_2\).
+
+**Answer: (A)**
+
+@@ 7 | MCQ | Mechanical Properties of Solids | Bulk Modulus | E
+Reciprocal of the bulk modulus is called
+(A) modulus of rigidity
+(B) volume stress
+(C) volume strain
+(D) compressibility
+==
+Compressibility is defined as \(\dfrac1B\), the fractional decrease in volume per unit increase in pressure.
+
+**Answer: (D)**
+
+@@ 8 | MCQ | Mechanical Properties of Fluids | Reynolds Number | E
+For steady flow of a fluid, the Raynold's number must be
+(A) less than 2000
+(B) greater than 2000 but less than 3000
+(C) negative
+(D) greater than 3000
+==
+Flow is steady (streamline, laminar) when the Reynolds number is below about 2000; between 2000 and 3000 it is unstable, and above 3000 it is turbulent.
+
+**Answer: (A)**
+
+@@ 9 | MCQ | Electrostatics | Gauss's Law | M | fig
+The figure below shows a spherical Gaussian surface and a charge distribution. The electric field at any point over the surface will be due to the charge
+(A) \(+q_3\) alone
+(B) \(+q_1\) and \(+q_3\)
+(C) \(+q_1\), \(+q_3\) and \(-q_2\)
+(D) \(+q_1\) and \(-q_2\)
+==
+Gauss's law says only the enclosed charges (\(+q_1\) and \(-q_2\)) decide the total flux through the surface. The electric field at each point, however, is produced by every charge present, inside or outside: \(+q_1\), \(+q_3\) and \(-q_2\).
+
+**Answer: (C)**
+
+@@ 10 | MCQ | Electromagnetic Waves | Nature of EM Waves | E
+If E and B represent the electric and magnetic field component of the electromagnetic waves, then the direction of propagation of the wave will be
+(A) parallel to E direction
+(B) parallel to B direction
+(C) in a direction given by \(E\times B\)
+(D) in a direction given by \(B\times E\)
+==
+An electromagnetic wave travels along \(\vec E\times\vec B\) (the direction of the Poynting vector), perpendicular to both fields.
+
+**Answer: (C)**
+
+@@ 11 | MCQ | Alternating Current | Reactance | E
+If the frequency of the AC is made four times of its initial value, then the inductive reactance will
+(A) be 4 times
+(B) be 2 times
+(C) remain same
+(D) be half
+==
+\(X_L=\omega L=2\pi fL\) is proportional to frequency, so it becomes 4 times.
+
+**Answer: (A)**
+
+@@ 12 | MCQ | Dual Nature of Radiation and Matter | de Broglie Wavelength | E
+If the particles listed below all have same kinetic energy, which one of them have the shortest de-Broglie wavelength?
+(A) Electron
+(B) Proton
+(C) Deuteron
+(D) α-particle
+==
+\(\lambda=\dfrac{h}{\sqrt{2mK}}\): at equal kinetic energy the heaviest particle has the shortest wavelength. The α-particle is the heaviest.
+
+**Answer: (D)**
+
+@@ 13 | MCQ | Wave Optics | Polarisation | M
+Circularly polarized light is passed through a quarter wave plate. Then the general state of polarization state of the outgoing radiation is
+(A) Unpolarized
+(B) Elliptical polarized
+(C) Circular polarized
+(D) Linearly polarized
+==
+Circular light has two equal perpendicular components a quarter wave (\(90^\circ\)) apart. A quarter-wave plate adds another \(\pm90^\circ\), making the phase difference 0 or \(180^\circ\), so the light comes out linearly polarized.
+
+**Answer: (D)**
+
+@@ 14 | MCQ | Thermal Properties of Matter | Wien's Displacement Law | E
+Three stars A, B and C have temperatures \(T_A\), \(T_B\) and \(T_C\). A appears bluish, B appears reddish and C appears yellowish. Then we can conclude that
+(A) \(T_A>T_C>T_B\)
+(B) \(T_A>T_B>T_C\)
+(C) \(T_B>T_C>T_A\)
+(D) \(T_A>T_B>T_A\)
+==
+A hotter star peaks at a shorter wavelength (Wien's law). Blue is the shortest wavelength, then yellow, then red, so \(T_A>T_C>T_B\).
+
+**Answer: (A)**
+
+@@ 15 | MCQ | Semiconductor Electronics | Logic Gates | E
+An AND gate with inverters on each of its input is equivalent to
+(A) NAND gate
+(B) NOR gate
+(C) XOR gate
+(D) OR gate
+==
+The output is \(\bar A\cdot\bar B=\overline{A+B}\) by De Morgan's law, which is a NOR gate.
+
+**Answer: (B)**
+
+@@ 16 | MCQ | Units and Measurements | Dimensional Formulae | E
+The dimensional formula for modulus of rigidity is
+(A) \([ML^2T^{-2}]\)
+(B) \([ML^{-1}T^{-2}]\)
+(C) \([ML^{-1}T^{-3}]\)
+(D) \([ML^{-2}T^{-2}]\)
+==
+A modulus is stress divided by a dimensionless strain, so it has the dimensions of pressure: \(\dfrac{[MLT^{-2}]}{[L^2]}=[ML^{-1}T^{-2}]\).
+
+**Answer: (B)**
+
+@@ 17 | MCQ | Semiconductor Electronics | Energy Bands | E
+In a good conductor, the energy gap between the conduction band and the valence band is
+(A) Infinity
+(B) Wide
+(C) Narrow
+(D) Zero
+==
+In a metal the valence and conduction bands overlap, so there is no energy gap.
+
+**Answer: (D)**
+
+@@ 18 | MCQ | Semiconductor Electronics | Energy Bands | E
+Pieces of copper and germanium are cooled from room temperature to 80 K. The resistance of
+(A) Copper increases and germanium increases
+(B) Copper increases and germanium decreases
+(C) Copper decreases and germanium decreases
+(D) Copper decreases and germanium increases
+==
+A metal's resistance falls on cooling (less lattice vibration). A semiconductor's rises, because fewer electrons are thermally excited into the conduction band.
+
+**Answer: (D)**
+
+@@ 19 | MCQ | Semiconductor Electronics | Special Purpose Diodes | E
+A photodiode is essentially a
+(A) P-type semiconductor
+(B) N-type semiconductor
+(C) P-N junction
+(D) Metal-Insulator-Semiconductor
+==
+A photodiode is a p-n junction, worked in reverse bias, whose current depends on the light falling on the junction.
+
+**Answer: (C)**
+
+@@ 20 | MCQ | System of Particles and Rotational Motion | Centre of Mass | E
+For which of the following does the centre of mass lie outside the body?
+(A) A pencil
+(B) A shot put
+(C) A dice
+(D) A bangle
+==
+A bangle is a ring; its centre of mass is at the centre of the ring, where there is no material.
+
+**Answer: (D)**
+
+@@ 21 | MCQ | Gravitation | Variation of g | M
+At what rate the earth should rotate so that the weight of a body at the equator of the earth becomes zero?
+(A) 17 time the present speed
+(B) 8 times the present speed
+(C) 170 times the present speed
+(D) 80 times the present speed
+==
+At the equator the apparent weight is \(m(g-\omega^2R)\). It vanishes when \(\omega=\sqrt{g/R}=\sqrt{9.8/6.4\times10^6}\approx1.24\times10^{-3}\) rad/s.
+The present rate is \(\dfrac{2\pi}{86400}\approx7.27\times10^{-5}\) rad/s, so the ratio is about 17.
+
+**Answer: (A)**
+
+@@ 22 | MCQ | Kinetic Theory | Specific Heat Capacities | M
+For hydrogen gas \(C_p-C_v=a\) and for oxygen gas \(C_p-C_v=b\), so the relation between a and b is given by
+(A) \(a=16b\)
+(B) \(4a=b\)
+(C) \(a=4b\)
+(D) \(a=b\)
+==
+If \(C_p\) and \(C_v\) are molar heat capacities, Mayer's relation gives \(C_p-C_v=R\) for every ideal gas, so \(a=b\).
+If they are specific heats per unit mass, \(C_p-C_v=\dfrac{R}{M}\), where \(M\) is the molar mass: \(a=\dfrac{R}{2}\), \(b=\dfrac{R}{32}\), so \(a=16b\).
+
+**Answer: (D)**
+
+@@ 23 | MCQ | Current Electricity | Heating Effect of Current | E
+The fuse is made from a wire of
+(A) low resistance and high melting point
+(B) high resistance and high melting point
+(C) high resistance and low melting point
+(D) low resistance and low melting point
+==
+A fuse wire must melt easily (low melting point), so that it breaks the circuit when the current exceeds its rating. Its material has a high resistivity, so it heats up quickly; but the wire is short, so its total resistance stays small and it does not disturb the circuit in normal use.
+
+**Answer: (D)**
+
+@@ 24 | MCQ | Semiconductor Electronics | Intrinsic and Extrinsic Semiconductors | M
+When n-type semiconductor is heated
+(A) number of electrons increases while number of holes decreases
+(B) number of holes increases while number of electrons decreases
+(C) number electrons and holes remains the same
+(D) number of electrons and holes increases equally
+==
+Heating breaks covalent bonds, and each broken bond makes one free electron and one hole. So both numbers rise by the same amount.
+
+**Answer: (D)**
+
+@@ 25 | MCQ | Units and Measurements | Dimensional Formulae | E
+The dimensions \(ML^{-1}T^{-2}\) may correspond to
+(A) Work done by a force
+(B) Linear momentum
+(C) Pressure
+(D) Frequency
+==
+Pressure is force per area: \(\dfrac{[MLT^{-2}]}{[L^2]}=[ML^{-1}T^{-2}]\). Work is \([ML^2T^{-2}]\), momentum \([MLT^{-1}]\), frequency \([T^{-1}]\).
+
+**Answer: (C)**
+
+@@ 26 | MCQ | Current Electricity | Meter Bridge | M | fig
+A meter bridge is set up as shown, to determine an unknown resistance 'X' using a standard 100 ohm resistor. The galvanometer shows null point when the tapping-key is at 52 cm mark. The end-corrections are 3 cm and 2 cm respectively for ends A and B. The determined value of 'X' is
+(A) 100 ohm
+(B) 106 ohm
+(C) 108 ohm
+(D) 110 ohm
+==
+X is in the gap on the A side. Adding the end corrections, the effective lengths are \(52+3=55\) cm and \(48+2=50\) cm.
+\(\dfrac{X}{100}=\dfrac{55}{50}\), so \(X=110\) ohm.
+
+**Answer: (D)**
+
+@@ 27 | MCQ | Oscillations | Simple Pendulum | E
+When a pendulum clock keeping correct time is taken to high altitudes, then
+(A) It will keep correct time
+(B) Its length should be decreased to keep correct time
+(C) Its length should be increased to keep correct time
+(D) It cannot keep correct time even if the length is changed
+==
+\(T=2\pi\sqrt{L/g}\). At altitude \(g\) is smaller, so the period grows and the clock loses time. Shortening \(L\) in the same ratio as \(g\) restores the period.
+
+**Answer: (B)**
+
+@@ 28 | MCQ | Motion in a Straight Line | Kinematics Using Calculus | M
+A particle is moving with speed \(v=b\sqrt{x}\) along positive x axis. If the particle is at origin when t = 0 sec, the speed of the particle at \(t=\tau\) is
+(A) \(b^2\tau\)
+(B) \(\dfrac{b^2\tau}{2}\)
+(C) \(\dfrac{b^2\tau}{\sqrt2}\)
+(D) \(\dfrac{b^2\tau}{4}\)
+==
+\(\dfrac{dx}{dt}=b\sqrt x\) gives \(\dfrac{dx}{\sqrt x}=b\,dt\), so \(2\sqrt x=bt\) (using \(x=0\) at \(t=0\)).
+Then \(v=b\sqrt x=b\cdot\dfrac{bt}{2}\), and at \(t=\tau\), \(v=\dfrac{b^2\tau}{2}\).
+
+**Answer: (B)**
+
+@@ 29 | MCQ | Wave Optics | Interference in Thin Films | E
+When a drop of oil is spread on a water surface, it displays beautiful colours in daylight because of
+(A) dispersion of light
+(B) interference of light
+(C) reflection of light
+(D) scattering of light
+==
+Light reflected from the top and bottom of the thin oil film interferes; different thicknesses reinforce different colours.
+
+**Answer: (B)**
+
+@@ 30 | MCQ | Ray Optics | Optical Instruments | M
+An astronomical telescope having an objective of focal length 150 cm and eyepiece of focal length 5 cm, is focused to see an object 10 km from the objective. If the final image is formed at infinity, the angular magnification produced by the telescope is
+(A) \(-30\)
+(B) 750
+(C) \(-0.033\)
+(D) \(-750\)
+==
+An object 10 km away is effectively at infinity for a 150 cm objective, so the telescope is in normal adjustment: \(M=-\dfrac{f_o}{f_e}=-\dfrac{150}{5}=-30\).
+
+**Answer: (A)**
+
+@@ 31 | MCQ | Communication Systems | Line of Sight Communication | M
+A transmitting antenna of height 20 m and the receiving antenna of height h are separated by a distance of 40 km for satisfactory communication in line-of-sight mode. If the radius of earth is 6400 km, the value of h is
+(A) 40 m
+(B) 45 m
+(C) 30 m
+(D) 25 m
+==
+\(d=\sqrt{2Rh_T}+\sqrt{2Rh_R}\). \(\sqrt{2\times6.4\times10^6\times20}=16000\) m \(=16\) km.
+So \(\sqrt{2Rh}=24\) km and \(h=\dfrac{(24000)^2}{2\times6.4\times10^6}=\dfrac{5.76\times10^8}{1.28\times10^7}=45\) m.
+
+**Answer: (B)**
+
+@@ 32 | MCQ | Communication Systems | Line of Sight Communication | E
+To double the covering range of a TV transmission tower, its height should be multiplied by
+(A) \(\dfrac{1}{\sqrt2}\)
+(B) 2
+(C) 4
+(D) \(\sqrt2\)
+==
+The range is \(d=\sqrt{2Rh}\propto\sqrt h\). Doubling \(d\) needs \(h\) multiplied by 4.
+
+**Answer: (C)**
+
+@@ 33 | MCQ | Semiconductor Electronics | Logic Gates | M | fig
+In the combination of the following gates, the output Y can be written in terms of inputs A and B as
+(A) \(\overline{A\cdot B}\)
+(B) \(A\cdot\bar B+\bar A\cdot B\)
+(C) \(\overline{A\cdot B}+A\cdot B\)
+(D) \(\overline{A+B}\)
+==
+The upper AND gate gets A directly and B through an inverter: it gives \(A\cdot\bar B\).
+The lower AND gate gets A through an inverter and B directly: it gives \(\bar A\cdot B\).
+The OR gate combines them: \(Y=A\cdot\bar B+\bar A\cdot B\), the XOR of A and B.
+
+**Answer: (B)**
+
+@@ 34 | MCQ | Dual Nature of Radiation and Matter | Photoelectric Effect | E
+In photoelectric effect, the photocurrent
+(A) depends both on intensity and frequency of the incident light
+(B) does not depend on the frequency of the incident light but depends on the intensity of the incident light.
+(C) decreases with increase in frequency of incident light.
+(D) increases with increase in frequency of incident light.
+==
+Above the threshold frequency, the photocurrent is proportional to the intensity (the number of photons) and does not change with frequency; frequency decides the kinetic energy of the electrons and the stopping potential.
+
+**Answer: (B)**
+
+@@ 35 | MCQ | Electromagnetic Induction | Faraday's Law | M | fig
+In a coil of resistance 100 Ω, a current is induced by changing the magnetic flux through it as shown in the figure.
+
+The magnitude of change in flux through the coil is
+(A) 200 Wb
+(B) 225 Wb
+(C) 250 Wb
+(D) 275 Wb
+==
+\(i=\dfrac{1}{R}\left|\dfrac{d\phi}{dt}\right|\), so \(\Delta\phi=R\int i\,dt=R\times\) (area under the current-time graph).
+Area \(=\tfrac12\times10\times0.5=2.5\) C, so \(\Delta\phi=100\times2.5=250\) Wb.
+
+**Answer: (C)**
+
+@@ 36 | MCQ | Moving Charges and Magnetism | Ampere's Circuital Law | M | optfig
+The correct plot of the magnitude of magnetic field \(\vec B\) vs distance r from the centre of the wire, if the radius of the wire is R
+(A)
+(B)
+(C)
+(D)
+==
+For a long straight wire carrying current uniformly through its cross-section, Ampere's law gives \(B=\dfrac{\mu_0Ir}{2\pi R^2}\propto r\) inside and \(B=\dfrac{\mu_0I}{2\pi r}\propto\dfrac1r\) outside. The field rises linearly to a peak at \(r=R\) and then falls off, as in (B).
+
+**Answer: (B)**
+
+@@ 37 | MCQ | Mechanical Properties of Fluids | Terminal Velocity | M
+Two rain drops reach the earth with the terminal velocities in the ratio of 4 : 9. The ratio of their masses is
+(A) \(4^2:9^2\)
+(B) 2 : 3
+(C) 4 : 9
+(D) 8 : 27
+==
+Terminal velocity \(v\propto r^2\), so the radii are in the ratio 2 : 3. Mass \(\propto r^3\), giving 8 : 27.
+
+**Answer: (D)**
+
+@@ 38 | MCQ | Semiconductor Electronics | Transistor as Oscillator | E
+An oscillator is nothing but an amplifier with
+(A) larger gain
+(B) no feed back
+(C) positive feed back
+(D) negative feed back
+==
+An oscillator feeds part of its output back to the input in phase (positive feedback), so it sustains its own oscillations without an external input.
+
+**Answer: (C)**
+
+@@ 39 | MCQ | Nuclei | Beta Decay | M
+A free neutron decays to a proton but a free proton does not decay to a neutron. This is because
+(A) Neutron is a composite particle made of a proton and an electron where as proton is a fundamental particle
+(B) Neutron is a uncharged particle where as proton is a charged particle
+(C) Neutron has a larger rest mass than the proton
+(D) Weak forces can operate in a neutron but not in a proton
+==
+A free particle can decay only into products of smaller total rest mass. The neutron is heavier than the proton plus electron, so it can decay; a free proton cannot become the heavier neutron.
+
+**Answer: (C)**
+
+@@ 40 | MCQ | Dual Nature of Radiation and Matter | Photon Theory | E
+Planck's constant explains
+(A) the Quantum nature of light
+(B) the Particle nature of light
+(C) the Wave nature of light
+(D) both the Quantum nature and Wave nature of light
+==
+Planck's constant sets the size of a quantum, \(E=h\nu\): it expresses the quantum nature of light. The same relation ties each photon's energy to the frequency of the light wave, and \(p=\dfrac{h}{\lambda}\) ties its momentum to the wavelength, so \(h\) links the particle and wave descriptions.
+
+**Answer: (D)**
+
+@@ 41 | MCQ | Motion in a Straight Line | Types of Motion | E
+The motion of a car on a straight road can be called as
+(A) Rectilinear
+(B) Circular
+(C) Periodic
+(D) Harmonic
+==
+Motion along a straight line is called rectilinear motion.
+
+**Answer: (A)**
+
+@@ 42 | MCQ | Work, Energy and Power | Collisions | E
+The coefficient of restitution for a perfectly elastic collision is
+(A) 1
+(B) 0
+(C) \(-1\)
+(D) \(\infty\)
+==
+In a perfectly elastic collision the speed of separation equals the speed of approach, so \(e=1\).
+
+**Answer: (A)**
+
+@@ 43 | MCQ | Mechanical Properties of Fluids | Angle of Contact | E
+The wettability of a surface by a liquid primarily depends on
+(A) Surface tension
+(B) Density
+(C) Angle of contact between the surface and liquid
+(D) Viscosity
+==
+A liquid wets a surface when its angle of contact is acute and does not wet it when the angle is obtuse; the angle of contact is the measure of wetting.
+
+**Answer: (C)**
+
+@@ 44 | MCQ | Thermal Properties of Matter | Specific Heat Capacity | E
+The SI unit of specific heat capacity is
+(A) \(\mathrm{J\,kg^{-1}K^{-1}}\)
+(B) \(\mathrm{J\,kg^{-1}K^{-2}}\)
+(C) \(\mathrm{J\,kg^{-2}K^{-1}}\)
+(D) \(\mathrm{J^{-1}kg\,K^{-1}}\)
+==
+\(c=\dfrac{Q}{m\,\Delta T}\), so its unit is joule per kilogram per kelvin.
+
+**Answer: (A)**
+
+@@ 45 | MCQ | Oscillations | Simple Pendulum | E
+If the length of the simple pendulum is increased, then the time period will
+(A) increase
+(B) decrease
+(C) remain constant
+(D) can't predict
+==
+\(T=2\pi\sqrt{L/g}\) grows with \(L\).
+
+**Answer: (A)**
+
+@@ 46 | MCQ | Electrostatics | Electric Potential Energy | E
+The potential energy of a test charge will ............ when moved from lower potential point to a higher potential point.
+(A) remain the same
+(B) increase
+(C) decrease
+(D) become zero
+==
+A test charge is positive, and its potential energy is \(qV\). Moving it to a higher potential raises its potential energy.
+
+**Answer: (B)**
+
+@@ 47 | MCQ | Current Electricity | Series Combination | E
+Two resistors of resistance 5 ohms and 15 ohms are connected in series. If the voltage drop across 5 ohms resistor is 2.5 V, the current across 15 ohms resistor is
+(A) 0.5 A
+(B) 1 A
+(C) 5 A
+(D) insufficient data
+==
+The current through the 5 ohm resistor is \(\dfrac{2.5}{5}=0.5\) A. In series the same current flows through the 15 ohm resistor.
+
+**Answer: (A)**
+
+@@ 48 | MCQ | Magnetism and Matter | Magnetic Materials | E
+Materials with susceptibility χ in the range \(-1\le\chi<0\) are called
+(A) Ferromagnetic
+(B) Paramagnetic
+(C) Antiferromagnetic
+(D) Diamagnetic
+==
+A diamagnetic material is weakly magnetised against the field, so its susceptibility is negative, with \(-1\) for a perfect diamagnet (a superconductor).
+
+**Answer: (D)**
+
+@@ 49 | MCQ | Electromagnetic Induction | Self Inductance | E
+The coils in resistance boxes are made from doubled insulated wire to nullify the effect of
+(A) heating
+(B) magnetism
+(C) pressure
+(D) self induced e.m.f.
+==
+In a doubled (non-inductive) winding, current runs in opposite directions in the two halves, so their magnetic fields cancel and the coil has almost no self-inductance, hence no self-induced emf.
+
+**Answer: (D)**
+
+@@ 50 | MCQ | Alternating Current | Transformers | E
+The reason for transmitting A.C. power at high voltages from the power house is
+(A) as the rate of transmission is faster
+(B) as it is more economic due to less power loss
+(C) as power cannot be transmitted at low voltages
+(D) as a precaution against theft of transmission lines
+==
+For a given power \(P=VI\), a high voltage means a small current, and the line loss \(I^2R\) is then small.
+
+**Answer: (B)**
+
+@@ 51 | MCQ | Dual Nature of Radiation and Matter | Photon Theory | E
+When a high energy UV photon beam enters an electric field, it will be
+(A) Accelerated
+(B) Deflected
+(C) Retarded
+(D) Undeflected
+==
+Photons carry no charge, so an electric field exerts no force on them and the beam goes on undeflected.
+
+**Answer: (D)**
+
+@@ 52 | MCQ | Nuclei | Radioactivity | E
+Beta rays emitted by radioactive material are
+(A) neutral particles
+(B) electrons orbiting around the nucleus
+(C) electromagnetic radiation
+(D) charged particles emitted by the nucleus
+==
+Beta particles are electrons (or positrons) created and emitted by the nucleus when a neutron turns into a proton (or the reverse). They are charged and come from the nucleus, not from the orbits.
+
+**Answer: (D)**
+
+@@ 53 | MCQ | Semiconductor Electronics | Transistor Amplifier | E
+In a common base amplifier the phase difference between input and output voltage is
+(A) \(45^\circ\)
+(B) 0
+(C) \(90^\circ\)
+(D) \(180^\circ\)
+==
+In the common base configuration the output voltage is in phase with the input (unlike common emitter, where it is \(180^\circ\) out of phase).
+
+**Answer: (B)**
+
+@@ 54 | MCQ | Laws of Motion | Newton's Third Law | M
+A monkey is sitting at a spring balance that reads 60 kilograms. What effect will the monkey having jumped off the balance have on the reading?
+(A) Decrease
+(B) Increase
+(C) No change in reading
+(D) First increase and then becomes zero
+==
+To jump, the monkey pushes down on the balance with more than its weight, so the reading first goes up. Once it has left, nothing presses on the balance and the reading drops to zero.
+
+**Answer: (D)**
+
+@@ 55 | MCQ | System of Particles and Rotational Motion | Centre of Mass | E | fig
+Three objects of mass 1 kg each are placed at corners of a right-angled triangle AOB as shown in the figure. Consider 'O' as the origin and OA = OB = 1 m. Determine the position of the centre of mass of this system
+(A) \(\frac13(i-j)\) m
+(B) \(\frac23(i+j)\) m
+(C) \(\frac13(i+j)\) m
+(D) \((i-j)\) m
+==
+Take O at \((0,0)\), B at \((1,0)\) and A at \((0,1)\). With equal masses, the centre of mass is the average position: \(\left(\tfrac13,\tfrac13\right)\), that is \(\tfrac13(i+j)\) m.
+
+**Answer: (C)**
+
+@@ 56 | MCQ | Thermodynamics | First Law of Thermodynamics | E
+In a thermodynamic process, pressure of a fixed mass of the gas is changed in such a manner that the gas molecules give out 30 J of heat. Also, 10 J of work is done on the gas. If the internal energy of the gas was 40 J, what will be the final internal energy ?
+(A) 20 J
+(B) \(-20\) J
+(C) 80 J
+(D) zero
+==
+\(\Delta U=Q+W_{\text{on}}=-30+10=-20\) J. The final internal energy is \(40-20=20\) J.
+
+**Answer: (A)**
+
+@@ 57 | MCQ | Electrostatics | Electric Field Lines | E | fig
+The figure below shows the electric field lines due to two positive charges. The magnitudes \(E_A\), \(E_B\) and \(E_C\) of the electric fields at point A, B and C respectively are related as
+(A) \(E_A>E_B>E_C\)
+(B) \(E_B>E_A>E_C\)
+(C) \(E_A=E_C>E_B\)
+(D) \(E_A>E_B=E_C\)
+==
+The strength of a field is shown by how close the lines are. At A and C the lines are equally close together, and at B they spread apart, so \(E_A=E_C>E_B\).
+
+**Answer: (C)**
+
+@@ 58 | MCQ | Electromagnetic Waves | Electromagnetic Spectrum | E
+Pick out the correct increasing order of energy of electromagnetic waves from the following
+(A) \(E_{\text{gamma}}<E_{\text{ultraviolet}}<E_{\text{visible}}<E_{\text{infrared}}<E_{\text{micro}}\)
+(B) \(E_{\text{micro}}<E_{\text{infrared}}<E_{\text{ultraviolet}}<E_{\text{visible}}<E_{\text{gamma}}\)
+(C) \(E_{\text{micro}}<E_{\text{infrared}}<E_{\text{visible}}<E_{\text{gamma}}<E_{\text{ultraviolet}}\)
+(D) \(E_{\text{micro}}<E_{\text{infrared}}<E_{\text{visible}}<E_{\text{ultraviolet}}<E_{\text{gamma}}\)
+==
+Photon energy rises with frequency: microwave, infrared, visible, ultraviolet, gamma.
+
+**Answer: (D)**
+
+@@ 59 | MCQ | Nuclei | Radioactivity | E
+Which of the following is a correct statement?
+(A) Beta rays are the same as cathode rays
+(B) Gamma rays are high energy neutrons
+(C) Alpha particles are singly ionized helium atoms
+(D) Protons and neutrons have the same mass
+==
+Both beta rays and cathode rays are streams of electrons. Gamma rays are photons, alpha particles are doubly ionized helium, and the neutron is slightly heavier than the proton.
+
+**Answer: (A)**
+
+@@ 60 | MCQ | Communication Systems | Basic Terminology | E
+Match the following:
+
+| Column A | Column B |
+|---|---|
+| (i) Attenuation | (P) mixing of unwanted signal with the informational signal during propagation |
+| (ii) Amplification | (Q) converts one form of energy into another |
+| (iii) Noise | (R) the process of increasing the amplitude |
+| (iv) Transducer | (S) is the loss of strength of a signal during the propagation |
+(A) (i) - (S), (ii) - (R), (iii) - (P), (iv) - (Q)
+(B) (i) - (R), (ii) - (S), (iii) - (P), (iv) - (Q)
+(C) (i) - (S), (ii) - (R), (iii) - (Q), (iv) - (P)
+(D) (i) - (P), (ii) - (R), (iii) - (S), (iv) - (Q)
+==
+Attenuation is the loss of strength (S); amplification increases the amplitude (R); noise is the unwanted signal mixed in (P); a transducer converts one form of energy into another (Q).
+
+**Answer: (A)**
+
+@@ 61 | MCQ | Motion in a Straight Line | Equations of Motion | E
+A particle is initially moving with a velocity of 10 m/s. If it undergoes a constant acceleration of 2 m/s², what is its velocity after 4 seconds?
+(A) 12 m/s
+(B) 14 m/s
+(C) 16 m/s
+(D) 18 m/s
+==
+\(v=u+at=10+2\times4=18\) m/s.
+
+**Answer: (D)**
+
+@@ 62 | MCQ | Laws of Motion | Newton's Second Law | E
+A force of 20 N is applied to an object of mass 5 kg. What is the acceleration of the object?
+(A) 2 m/s²
+(B) 4 m/s²
+(C) 10 m/s²
+(D) 100 m/s²
+==
+\(a=\dfrac Fm=\dfrac{20}{5}=4\) m/s².
+
+**Answer: (B)**
+
+@@ 63 | MCQ | Work, Energy and Power | Work Done by a Force | E
+A force of 15 N acts on an object, causing it to move a distance of 5 m in the direction of the force. What is the work done by the force?
+(A) 3 J
+(B) 5 J
+(C) 15 J
+(D) 75 J
+==
+\(W=Fs=15\times5=75\) J.
+
+**Answer: (D)**
+
+@@ 64 | MCQ | System of Particles and Rotational Motion | Rigid Body | E
+Which of the following statements is true regarding a rigid body?
+(A) Its shape changes under the action of external forces
+(B) It cannot rotate about its center of mass
+(C) The distance between any two particles remains constant
+(D) Its center of mass changes position over time
+==
+A rigid body is defined as one in which the distance between every pair of particles stays fixed, whatever forces act on it.
+
+**Answer: (C)**
+
+@@ 65 | MCQ | Thermodynamics | Carnot Engine | E
+A Carnot engine operates between two temperatures, \(T_1\) and \(T_2\), with \(T_1>T_2\). The efficiency of the engine is given by
+(A) \(1-\dfrac{T_2}{T_1}\)
+(B) \(T_1-\dfrac{T_2}{T_1}\)
+(C) \(\dfrac{T_2}{T_1}-1\)
+(D) \(1-\dfrac{T_1}{T_2}\)
+==
+The efficiency of a Carnot engine working between a source at \(T_1\) and a sink at \(T_2\) is \(\eta=1-\dfrac{T_2}{T_1}\).
+
+**Answer: (A)**
+
+@@ 66 | MCQ | Oscillations | Simple Pendulum | E
+The frequency of oscillation of a simple pendulum is independent of
+(A) Amplitude
+(B) Acceleration due to gravity
+(C) Length of the pendulum
+(D) Mass of the pendulum bob
+==
+\(f=\dfrac{1}{2\pi}\sqrt{\dfrac gL}\) contains neither the mass of the bob nor (for small oscillations) the amplitude. The mass never enters at all, while the amplitude matters once swings are large, so the mass is the quantity it is truly independent of.
+
+**Answer: (D)**
+
+@@ 67 | MCQ | Wave Optics | Single Slit Diffraction | E
+A light beam of wavelength 600 nm from a distant source falls on a single slit of 1 mm wide and the resulting diffraction pattern is observed on a screen 2 m away. The distance between the first dark fringes on either side of the central bright fringe is
+(A) 2.4 mm
+(B) 1.2 mm
+(C) 1.2 cm
+(D) 2.4 cm
+==
+The width of the central maximum is \(\dfrac{2\lambda D}{a}=\dfrac{2\times600\times10^{-9}\times2}{10^{-3}}=2.4\times10^{-3}\) m \(=2.4\) mm.
+
+**Answer: (A)**
+
+@@ 68 | MCQ | Motion in a Straight Line | Equations of Motion | E
+Identify the correct equation based on the three equations of motion.
+(A) \(s=\dfrac{ut}{2}+\dfrac{at^2}{2}\)
+(B) \(s=\dfrac{ut}{2}+at^2\)
+(C) \(s=\dfrac{2ut}{2}+\dfrac{at^2}{2}\)
+(D) \(s=2ut+\dfrac{at^2}{2}\)
+==
+\(s=ut+\tfrac12at^2\), and \(\dfrac{2ut}{2}=ut\), so (C) is this equation.
+
+**Answer: (C)**
+
+@@ 69 | MCQ | Mechanical Properties of Solids | Elastic Behaviour | E
+The property of breaking of material with little permanent distortion is called
+(A) Ductility
+(B) Malleability
+(C) Rigidity
+(D) Brittleness
+==
+A brittle material breaks soon after its elastic limit, with little plastic (permanent) deformation.
+
+**Answer: (D)**
+
+@@ 70 | MCQ | Ray Optics | Refraction | E
+Which one of the following statements holds good when the light is refracted into a medium?
+(A) Both frequency and wavelength of the light increase
+(B) Both wavelength and frequency decrease
+(C) The wavelength decreases but the frequency remains constant
+(D) The wavelength increases but the frequency remains unchanged
+==
+Frequency is set by the source and does not change on refraction. Light slows down on entering a (denser) medium, so \(\lambda=\dfrac vf\) decreases.
+
+**Answer: (C)**
+
+@@ 71 | MCQ | Semiconductor Electronics | Zener Diode | M | fig
+Calculate the current flow through the Zener diode based on the circuit below
+(A) 6 mA
+(B) 0 mA
+(C) 7 mA
+(D) 5.3 mA
+==
+The Zener holds its terminals at 6 V, so the series resistor drops \(13-6=7\) V and carries \(\dfrac{7\text{ V}}{1\text{ k}\Omega}=7\) mA.
+Nothing is connected across \(V_{\text{out}}\), so all of that current flows through the Zener diode.
+
+**Answer: (C)**
+
+@@ 72 | MCQ | Mechanical Properties of Fluids | Viscosity | H
+For turbulent flow, the velocity at the centre is ............ times the mean velocity.
+(A) 1.2
+(B) 2.2
+(C) 2.0
+(D) 1.5
+==
+In laminar flow through a pipe the profile is a parabola and the centre speed is twice the mean. In turbulent flow the profile is much flatter, and the centre speed is only about 1.2 times the mean.
+
+**Answer: (A)**
+
+@@ 73 | MCQ | Semiconductor Electronics | Transistor Amplifier | E
+Negative feedback in an amplifier
+(A) reduces the voltage gain
+(B) increases the voltage gain
+(C) does not affect the voltage gain
+(D) converts the amplifier into an oscillator
+==
+Negative feedback subtracts part of the output from the input, so the gain falls to \(\dfrac{A}{1+A\beta}\) (in return the gain becomes steadier and distortion drops).
+
+**Answer: (A)**
+
+@@ 74 | MCQ | Nuclei | Isotopes | E
+Two isotopes of an element have
+(A) the same number of nucleons in their nuclei
+(B) the same number of protons as well as neutrons
+(C) the same number of protons but a different number of neutrons
+(D) different number of protons but the same number of neutrons
+==
+Isotopes have the same atomic number (protons) but different mass numbers, so their neutron numbers differ.
+
+**Answer: (C)**
+
+@@ 75 | MCQ | Ray Optics | Dispersion | E
+The colour of light that travels with maximum speed in glass is
+(A) red
+(B) blue
+(C) violet
+(D) green
+==
+Glass has its smallest refractive index for red light, and \(v=\dfrac cn\), so red travels fastest in glass.
+
+**Answer: (A)**
+
+@@ 76 | MCQ | Chemical Thermodynamics | Types of Systems | E
+Plants and living beings are the examples of
+(A) Isolated system
+(B) Adiabatic system
+(C) Open system
+(D) Closed system
+==
+Living things exchange both energy and matter (food, gases, water) with their surroundings, so they are open systems.
+
+**Answer: (C)**
+
+@@ 77 | MCQ | Chemical Thermodynamics | State Functions | E
+Which of the following statement is false?
+(A) Temperature is a state function
+(B) Work is a state function
+(C) Change in the state is completely defined when the initial and final states are specified
+(D) Work appears at the boundary of the system
+==
+Work depends on the path taken between two states, so it is a path function, not a state function.
+
+**Answer: (B)**
+
+@@ 78 | MCQ | Equilibrium | Lewis Acids and Bases | E
+The compound that is not a Lewis acid is
+(A) \(\mathrm{BF_3}\)
+(B) \(\mathrm{AlCl_3}\)
+(C) \(\mathrm{ZnCl_2}\)
+(D) \(\mathrm{NI_3}\)
+==
+\(\mathrm{BF_3}\) and \(\mathrm{AlCl_3}\) are electron deficient, and \(\mathrm{ZnCl_2}\) has a metal ion that accepts electron pairs. \(\mathrm{NI_3}\), like \(\mathrm{NH_3}\), has a lone pair on nitrogen: it is a Lewis base, not an acid.
+
+**Answer: (D)**
+
+@@ 79 | MCQ | Surface Chemistry | Coagulation | E
+Addition of \(\mathrm{Ag^+}\), \(\mathrm{Pb^{2+}}\), \(\mathrm{Fe^{3+}}\) and \(\mathrm{Si^{4+}}\) causes coagulation of negatively charged colloidal sol in the following order
+(A) \(\mathrm{Fe^{3+}>Si^{4+}>Pb^{2+}>Ag^+}\)
+(B) \(\mathrm{Ag^+<Pb^{2+}<Fe^{3+}<Si^{4+}}\)
+(C) \(\mathrm{Ag^+>Pb^{2+}>Fe^{3+}>Si^{4+}}\)
+(D) \(\mathrm{Ag^+=Pb^{2+}=Fe^{3+}=Si^{4+}}\)
+==
+By the Hardy-Schulze rule, the coagulating power of an ion of opposite charge rises with its charge: \(\mathrm{Ag^+<Pb^{2+}<Fe^{3+}<Si^{4+}}\).
+
+**Answer: (B)**
+
+@@ 80 | MCQ | Electrochemistry | Conductance | E
+When a solution of a weak electrolyte is diluted
+(A) specific conductance increases
+(B) specific conductance increases but equivalent conductance decreases
+(C) both specific conductance and equivalent conductance decreases
+(D) specific conductance decreases and equivalent conductance increases
+==
+On dilution there are fewer ions per unit volume, so the specific conductance falls. But the degree of dissociation of a weak electrolyte rises sharply, so the equivalent (and molar) conductance increases.
+
+**Answer: (D)**
+
+@@ 81 | MCQ | Electrochemistry | Reference Electrodes | E
+Which of the following is not a reference electrode?
+(A) Saturated calomel electrode
+(B) Platinum electrode
+(C) Silver-Silver chloride electrode
+(D) Standard hydrogen electrode
+==
+The SHE, the calomel electrode and the silver-silver chloride electrode have fixed, known potentials and serve as references. A bare platinum electrode is only an inert conductor; it has no fixed potential of its own.
+
+**Answer: (B)**
+
+@@ 82 | MCQ | Chemical Kinetics | Units of Rate Constant | E
+The unit of the rate and rate constant are the same for a reaction of order
+(A) 0
+(B) 1
+(C) \(\frac12\)
+(D) 2
+==
+For a zero order reaction, rate \(=k[\mathrm A]^0=k\), so \(k\) has the unit of rate, \(\mathrm{mol\,L^{-1}s^{-1}}\).
+
+**Answer: (A)**
+
+@@ 83 | MCQ | Chemical Kinetics | Activation Energy | E
+The activation energy for a chemical reaction depends upon
+(A) temperature
+(B) nature of reactants
+(C) concentration of reactants
+(D) collision frequency
+==
+The activation energy is the energy barrier of the reaction, fixed by the nature of the reactants (the bonds to be broken). Temperature and concentration change the rate, not the barrier.
+
+**Answer: (B)**
+
+@@ 84 | MCQ | Surface Chemistry | Emulsions | E
+The example of emulsion is
+(A) Soap
+(B) Butter
+(C) Cheese
+(D) Starch
+==
+Butter is a water-in-oil emulsion: tiny droplets of water dispersed in fat. Cheese is a gel, and starch forms a sol.
+
+**Answer: (B)**
+
+@@ 85 | MCQ | Chemical Thermodynamics | Thermodynamic Processes | E
+Match Column I with Column II and select the correct answer using the codes given below.
+
+| Column I | Column II |
+|---|---|
+| a. Isothermal process | 1. No heat exchange |
+| b. Adiabatic process | 2. Constant temperature |
+| c. Isochoric process | 3. Constant pressure |
+| d. Joule Thomson process | 4. Constant volume |
+| | 5. Constant enthalpy |
+(A) a-2, b-1, c-4, d-5
+(B) a-1, b-2, c-3, d-5
+(C) a-2, b-1, c-4, d-3
+(D) a-1, b-2, c-4, d-3
+==
+Isothermal is constant temperature (2), adiabatic is no heat exchange (1), isochoric is constant volume (4), and a Joule-Thomson expansion is isenthalpic, constant enthalpy (5).
+
+**Answer: (A)**
+
+@@ 86 | MCQ | Chemical Kinetics | Zero Order Reactions | E
+For a zero order reaction where the concentration of the reactants do not affect the rate of the reaction, the plot of concentration of reactant vs time will be
+(A) linearly decreasing
+(B) linearly increasing
+(C) exponentially decreasing
+(D) exponentially increasing
+==
+For zero order, \([\mathrm A]=[\mathrm A]_0-kt\): a straight line with slope \(-k\).
+
+**Answer: (A)**
+
+@@ 87 | MCQ | Surface Chemistry | Adsorption Isotherms | E
+The adsorption isotherm is defined as the dependence of
+(A) surface coverage on the temperature at fixed pressure
+(B) surface coverage on the pressure at fixed temperature
+(C) surface coverage on the oxidation stable of the surface material
+(D) rate of surface reaction at a fixed temperature
+==
+An isotherm is measured at a constant temperature: it is the variation of the amount adsorbed (surface coverage) with pressure.
+
+**Answer: (B)**
+
+@@ 88 | MCQ | Surface Chemistry | Adsorption | M
+The gas which is commonly employed in the study of adsorption is
+(A) \(\mathrm{O_2}\)
+(B) \(\mathrm{Cl_2}\)
+(C) \(\mathrm{CO_2}\)
+(D) \(\mathrm{N_2}\)
+==
+Nitrogen, adsorbed at its boiling point (77 K), is the standard gas for measuring surface areas and adsorption (the BET method), because it is inert and physisorbs well.
+
+**Answer: (D)**
+
+@@ 89 | MCQ | Electrochemistry | Conductance | E
+Which of the following decreases with increase in concentration?
+(A) Conductance
+(B) Specific conductance
+(C) Cell constant
+(D) Molar conductance
+==
+More ions per volume raise the conductance and specific conductance, and the cell constant belongs to the cell. Molar conductance falls with concentration, because ion-ion attraction (and, for weak electrolytes, lower dissociation) reduces the conductance per mole.
+
+**Answer: (D)**
+
+@@ 90 | MCQ | Some Basic Concepts of Chemistry | Molarity | E
+3 M 1.5 L of KOH solution is mixed with another 1 M 650 mL KOH solution. What is the molarity of the resultant solution?
+(A) 2.00 M
+(B) 2.40 M
+(C) 2.66 M
+(D) 1.50 M
+==
+Moles of KOH: \(3\times1.5+1\times0.65=4.5+0.65=5.15\). Total volume \(1.5+0.65=2.15\) L.
+Molarity \(=\dfrac{5.15}{2.15}\approx2.40\) M.
+
+**Answer: (B)**
+
+@@ 91 | MCQ | Solid State | Types of Solids | E
+The polar molecular solids are held by
+(A) Hydrogen bonding
+(B) London forces
+(C) Dipole - Dipole interaction
+(D) Ionic interaction
+==
+Polar molecular solids (such as solid HCl or \(\mathrm{SO_2}\)) are held by dipole-dipole forces; non-polar ones by London forces, and hydrogen-bonded solids form their own class.
+
+**Answer: (C)**
+
+@@ 92 | MCQ | Solutions | Boiling Point | E
+A solution will boil when its vapor pressure equals
+(A) standard state pressure of solvent
+(B) enthalpy of vaporization
+(C) external pressure
+(D) enthalpy of fusion
+==
+A liquid boils at the temperature where its vapour pressure equals the pressure above it, the external pressure.
+
+**Answer: (C)**
+
+@@ 93 | MCQ | Surface Chemistry | Purification of Colloids | E
+One of the methods of purifying a colloidal solution is
+(A) Coagulation
+(B) Peptization
+(C) Dialysis
+(D) Electro-osmosis
+==
+In dialysis, dissolved ions and small molecules pass through a membrane while the colloidal particles stay behind, which purifies the sol.
+
+**Answer: (C)**
+
+@@ 94 | MCQ | Solid State | Unit Cells | E
+When constituent particles are present only on the corner positions of a unit cell, it is said to be
+(A) face centered unit cell
+(B) primitive unit cell
+(C) body centered unit cell
+(D) end-centered unit cell
+==
+A unit cell with particles only at the corners is a primitive (simple) unit cell.
+
+**Answer: (B)**
+
+@@ 95 | MCQ | Equilibrium | Salt Hydrolysis | M
+Calculate the \(\mathrm{p^H}\) at the equivalence point when a solution of 0.01 M \(\mathrm{CH_3COOH}\) is treated with a solution of 0.01 M NaOH. pKa of \(\mathrm{CH_3COOH}\) is 4.74.
+(A) 2.11
+(B) 4.22
+(C) 6.22
+(D) 8.22
+==
+Equal volumes are needed, so at the equivalence point the salt concentration is \(c=0.005\) M.
+For a salt of a weak acid and strong base: \(\mathrm{pH}=7+\tfrac12\mathrm pK_a+\tfrac12\log c=7+2.37+\tfrac12(-2.30)=7+2.37-1.15=8.22\).
+
+**Answer: (D)**
+
+@@ 96 | MCQ | Hydrocarbons | Ozonolysis | M | optfig
+Compound M (\(\mathrm{C_4H_9Br}\)) was treated with alcoholic KOH and the product formed was ozonolyzed and subsequently reduced to yield ethanol as the only product. What is the structure of compound M?
+(A)
+(B)
+(C)
+(D)
+==
+Ethanol as the only product means ozonolysis gave only ethanal, \(\mathrm{CH_3CHO}\), so the alkene was but-2-ene, \(\mathrm{CH_3CH{=}CHCH_3}\).
+Dehydrohalogenation of 2-bromobutane, \(\mathrm{CH_3CHBrCH_2CH_3}\) (B), gives but-2-ene as the major (Saytzeff) product. 1-Bromobutane gives but-1-ene, and the other two give isobutylene.
+
+**Answer: (B)**
+
+@@ 97 | MCQ | Alcohols, Phenols and Ethers | Hydroboration-Oxidation | M | fig | optfig
+Hydroboration-oxidation is a method to prepare alcohols from olefins. The product alcohol is an anti-Markovnikov product. Predict the product formed from the following hydroboration-oxidation reaction.
+(A)
+(B)
+(C)
+(D)
+==
+In 1-methylcyclohexene, boron adds to the less substituted ring carbon (the CH of the double bond) and H to the carbon bearing the methyl. Oxidation replaces boron by OH, giving 2-methylcyclohexan-1-ol: the OH sits on the carbon next to the one carrying the methyl group (the syn addition makes it the trans isomer).
+
+**Answer: (A)**
+
+@@ 98 | MCQ | Aldehydes, Ketones and Carboxylic Acids | Tests for Aldehydes and Ketones | E | optfig
+Which among the following compounds will give positive iodoform and Tollen's silver mirror tests?
+(A)
+(B)
+(C)
+(D)
+==
+Tollens' test needs an aldehyde, and the iodoform test needs a \(\mathrm{CH_3CO-}\) (or \(\mathrm{CH_3CH(OH)-}\)) group. Ethanal, \(\mathrm{CH_3CHO}\) (C), has both.
+Acetone (A) and ethanol (D) give iodoform but not a silver mirror; propan-2-ol (B) gives iodoform only.
+
+**Answer: (C)**
+
+@@ 99 | MCQ | Haloalkanes and Haloarenes | Free Radical Halogenation | E | fig | optfig
+Predict the major product formed in the reaction given below
+(A)
+(B)
+(C)
+(D)
+==
+In light, bromine reacts with ethylbenzene by a free-radical chain on the side chain, not the ring. The benzylic radical is stabilised by the ring, so Br goes to the carbon next to the ring: 1-bromo-1-phenylethane, (C).
+
+**Answer: (C)**
+
+@@ 100 | MCQ | Biomolecules | Hormones | E
+Which among the elements given below is present in the hormone thyroxine?
+(A) Cl
+(B) I
+(C) Ca
+(D) Mg
+==
+Thyroxine is an iodine-containing hormone (tetraiodothyronine) of the thyroid gland.
+
+**Answer: (B)**
+
+@@ 101 | MCQ | Biomolecules | Lipids | E
+Chemically coconut oil is a/an
+(A) Alcohol
+(B) Acid
+(C) Ester
+(D) Ketone
+==
+Coconut oil, like all oils and fats, is a mixture of triglycerides: esters of glycerol with fatty acids.
+
+**Answer: (C)**
+
+@@ 102 | MCQ | Environmental Chemistry | Ozone Depletion | E
+Stratospheric ozone layer depletion is primarily initiated by
+(A) Chlorine and bromine atoms
+(B) Hydroxyl radical
+(C) \(\mathrm{NO_2}\)
+(D) \(\mathrm{SO_2}\)
+==
+CFCs and halons release chlorine and bromine atoms in the stratosphere under UV light, and these catalytically break down ozone: \(\mathrm{Cl+O_3\rightarrow ClO+O_2}\).
+
+**Answer: (A)**
+
+@@ 103 | MCQ | Chemistry in Everyday Life | Odorants | E
+An additive used in LPG cylinders to aid gas leak detection is:
+(A) diphenyl sulphide
+(B) 4-Methyl-4-sulfanylpentan-2-one
+(C) methyl isothiocyanate
+(D) Ethanethiol
+==
+LPG itself has no smell, so a little ethanethiol (ethyl mercaptan), with its strong odour, is added to make leaks noticeable.
+
+**Answer: (D)**
+
+@@ 104 | MCQ | Organic Chemistry - Some Basic Principles and Techniques | Functional Groups | M | fig
+Identify functional groups present in the following molecule
+(A) Acid, Amide, Amine, Ester, Aromatic ring
+(B) Alcohol, Ether, Amide, Amine, Aromatic ring
+(C) Acid, Nitro, Aromatic ring, Amide
+(D) Acid, Ester
+==
+The molecule has a \(\mathrm{-COOH}\) on the pyrrolidine ring (acid), the ring nitrogen bonded to a C=O (amide), an NH between two carbons (secondary amine), a \(\mathrm{-COOCH_3}\) (ester) and a phenyl group (aromatic ring).
+
+**Answer: (A)**
+
+@@ 105 | MCQ | Hydrocarbons | Addition Reactions of Alkenes | E
+What type of reaction is the addition of HBr to an alkene in the absence of light and radical initiators?
+(A) Electrophilic addition
+(B) Nucleophilic addition
+(C) Concerted addition
+(D) None of the above
+==
+Without peroxides or light, \(\mathrm{H^+}\) attacks the \(\pi\) bond to give a carbocation, which then takes up \(\mathrm{Br^-}\): an electrophilic addition following Markovnikov's rule.
+
+**Answer: (A)**
+
+@@ 106 | MCQ | Organic Chemistry - Some Basic Principles and Techniques | Isomerism | M | fig
+The allene shown here exhibits
+(A) optical isomerism
+(B) geometrical isomerism
+(C) both optical and geometrical isomerism
+(D) neither optical nor geometrical isomerism
+==
+In penta-2,3-diene the two end groups (H, Me) lie in perpendicular planes. Each end carries two different groups, so the molecule has no plane of symmetry and is chiral: it exists as two enantiomers. It shows no cis-trans isomerism, because the end groups are not in one plane.
+
+**Answer: (A)**
+
+@@ 107 | MCQ | Biomolecules | Amino Acids | E | fig
+Name the following amino acid
+(A) Glycine
+(B) Aspartic Acid
+(C) Tryptophan
+(D) Tyrosine
+==
+The side chain is an indole ring (a benzene ring fused to a five-membered ring containing NH) attached through \(\mathrm{CH_2}\): this is tryptophan.
+
+**Answer: (C)**
+
+@@ 108 | MCQ | Alcohols, Phenols and Ethers | Grignard Reagents | M
+Triphenyl carbinol may be prepared by the reaction of 2 equivalents of phenylmagnesium chloride with
+(A) \(\mathrm{CH_3CHO}\)
+(B) HCHO
+(C) Methyl benzoate (\(\mathrm{PhCO_2CH_3}\))
+(D) PhCHO
+==
+The first PhMgCl turns the ester into benzophenone (losing \(\mathrm{CH_3O^-}\)); the second adds to the ketone. After hydrolysis this gives \(\mathrm{Ph_3COH}\), carrying the ester's phenyl plus two new ones.
+
+**Answer: (C)**
+
+@@ 109 | MCQ | Alcohols, Phenols and Ethers | Grignard Reagents | E
+Primary alcohols having two additional carbons can be prepared from Grignard reagents by the reaction with
+(A) ethylene oxide
+(B) acetaldehyde
+(C) Acetylene
+(D) Two equivalents of Formaldehyde
+==
+\(\mathrm{RMgX}\) opens ethylene oxide at a carbon: after hydrolysis it gives \(\mathrm{RCH_2CH_2OH}\), a primary alcohol with two more carbons. Acetaldehyde gives a secondary alcohol.
+
+**Answer: (A)**
+
+@@ 110 | MCQ | Hydrocarbons | Aromatic Hydrocarbons | E
+Geometry and hybridization of carbon in benzene are
+(A) Angular and \(sp^3\)
+(B) Planar and \(sp^2\)
+(C) Linear and \(sp\)
+(D) Tetrahedral and \(sp^3\)
+==
+Each carbon in benzene is \(sp^2\) hybridised with \(120^\circ\) bond angles, and the ring is planar.
+
+**Answer: (B)**
+
+@@ 111 | MCQ | Hydrocarbons | Electrophilic Substitution | M
+Among the following compounds, under identical conditions, which will dissolve fastest in conc. \(\mathrm{H_2SO_4}\)?
+(A) Benzene
+(B) Nitrobenzene
+(C) Toluene
+(D) Chlorobenzene
+==
+Aromatic compounds dissolve in concentrated sulphuric acid by being sulphonated, an electrophilic substitution. The electron-donating methyl group makes toluene the most reactive, while \(\mathrm{-NO_2}\) and \(\mathrm{-Cl}\) deactivate the ring.
+
+**Answer: (C)**
+
+@@ 112 | MCQ | Polymers | Common Polymers | E
+Which among the following is not a chlorine containing compound?
+(A) DDT
+(B) ABS Rubber
+(C) Neoprene
+(D) PVC
+==
+ABS is made from acrylonitrile, butadiene and styrene, with no chlorine. DDT is a chlorinated insecticide, neoprene is polychloroprene and PVC is polyvinyl chloride.
+
+**Answer: (B)**
+
+@@ 113 | MCQ | Alcohols, Phenols and Ethers | Physical Properties | E
+Simple aliphatic alcohols have higher boiling point than isomeric ethers due to difference in
+(A) Intermolecular hydrogen bonding
+(B) Intramolecular hydrogen bonding
+(C) van der Waals forces of attraction
+(D) Polarizability
+==
+Alcohol molecules are linked to one another by O-H...O hydrogen bonds; ethers have no O-H group and cannot hydrogen bond among themselves.
+
+**Answer: (A)**
+
+@@ 114 | MCQ | Organic Chemistry - Some Basic Principles and Techniques | Quantitative Analysis | E
+Kjeldahl's method is a
+(A) Quantitative method for determining nitrogen in an organic compound
+(B) Qualitative method for detecting the presence of nitrogen and halogens in an organic compound
+(C) Quantitative method for determining sulphur in pesticides
+(D) Method for determining iodine number of oils and fats
+==
+In Kjeldahl's method the nitrogen of a compound is converted to ammonium sulphate, then to ammonia, which is titrated: it estimates the amount of nitrogen.
+
+**Answer: (A)**
+
+@@ 115 | MCQ | Organic Chemistry - Some Basic Principles and Techniques | Reactive Intermediates | M
+Which among the following set of species have a carbon atom with a vacant orbital?
+(A) carbocation and triplet carbene
+(B) carbocation and singlet carbene
+(C) free radical and triplet carbene
+(D) carbanion and singlet carbene
+==
+A carbocation has an empty p orbital. A singlet carbene keeps its two non-bonding electrons paired in one orbital, leaving the other orbital empty. A triplet carbene has one electron in each orbital, and a radical's p orbital holds one electron.
+
+**Answer: (B)**
+
+@@ 116 | MCQ | Classification of Elements and Periodicity | Ionisation Enthalpy | H
+Among the alkali metals (Group 1) and alkaline earth metals (Group 2), which individual element in each group tends to deviate from the general trend in ionization energy, and what specific factor or anomaly contributes to this deviation?
+
+1. Lithium (Li) in Group 1; Anomalous electron configuration.
+2. Cesium (Cs) in Group 1; Increased atomic size and electronic configuration.
+3. Beryllium (Be) in Group 2; Unique electron configuration and higher effective nuclear charge
+4. Strontium (Sr) in Group 2; Screening effect and increased atomic size.
+(A) 1, 2
+(B) 1, 3
+(C) 2, 3
+(D) 2, 4
+==
+In Group 2, beryllium stands out: its small size, filled \(2s^2\) shell and high effective nuclear charge give it an ionisation energy far above the rest of the group (statement 3).
+
+In Group 1 the values fall smoothly from lithium to caesium as the atoms grow, so no member clearly breaks the trend: lithium's configuration \(1s^22s^1\) is not anomalous, and caesium's low value is what its size predicts.
+
+**Answer: (C)**
+
+@@ 117 | MCQ | The s-Block Elements | Beryllium | M
+Which of the following statements is incorrect with respect to Beryllium?
+(A) It is rendered passive by nitric acid
+(B) It forms \(\mathrm{Be_2C}\)
+(C) Its salt rarely hydrolyze
+(D) Its hydride is electron deficient and polymeric
+==
+The small, highly charged \(\mathrm{Be^{2+}}\) ion polarises water strongly, so beryllium salts hydrolyse readily. The other statements are true: Be is made passive by nitric acid, forms the carbide \(\mathrm{Be_2C}\), and \(\mathrm{BeH_2}\) is an electron-deficient polymer.
+
+**Answer: (C)**
+
+@@ 118 | MCQ | Hydrogen | Ionic Hydrides | M
+Which one shows a unique reactivity with hydrogen, forming a stable compound under normal conditions?
+(A) Sodium (Na); Forms stable compound NaH
+(B) Potassium (K); Forms stable compound KH
+(C) Rubidium (Rb); Forms stable compound RbH
+(D) Cesium (Cs); Forms stable compound CsH
+==
+All the alkali metals react with hydrogen on heating to form ionic hydrides \(\mathrm{MH}\), so no one of them is unique here. The stability of these hydrides falls down the group (\(\mathrm{LiH>NaH>KH>RbH>CsH}\)) as the lattice energy falls; of those listed, NaH is the most stable.
+
+**Answer: (C)**
+
+@@ 119 | MCQ | General Principles and Processes of Isolation of Elements | Electrolytic Reduction | E
+In the extraction processes of zinc, aluminium, copper, and iron; which metal is predominantly extracted using the electrolytic method?
+(A) Zinc; High melting point of the metal
+(B) Aluminium; Low energy consumption and high purity
+(C) Copper; Efficient separation of impurities
+(D) Iron; Cost-effectiveness and simplicity
+==
+Aluminium is too reactive to be reduced by carbon, so it is extracted by electrolysis of alumina dissolved in molten cryolite (Hall-Heroult process). The process gives pure metal but uses a great deal of electricity.
+
+**Answer: (B)**
+
+@@ 120 | MCQ | The p-Block Elements | Anomalous Behaviour of Nitrogen | H
+Which one exhibits anomalous behavior in terms of its chemical reactivity, particularly forming stable compounds with a higher oxidation state than expected, and what is the primary reason for this anomaly?
+(A) Nitrogen (N); Small atomic size and high electronegativity
+(B) Phosphorus (P); Ability to exhibit various oxidation states
+(C) Arsenic (As); Exceptionally stable \(\mathrm{As^{5+}}\) oxidation state
+(D) Bismuth (Bi); High atomic mass and low electronegativity
+==
+In group 15 it is nitrogen that behaves anomalously, because of its small size, high electronegativity, high ionisation energy and lack of d orbitals (it forms \(p\pi\)-\(p\pi\) multiple bonds, as in \(\mathrm{N_2}\), and its covalency stops at 4).
+
+Arsenic's +5 state is not especially stable: down the group the inert pair effect makes +3 more stable than +5.
+
+**Answer: (C)**
+
+@@ 121 | MCQ | The p-Block Elements | Allotropes of Carbon | E
+Among the allotropes of carbon, which one exhibits a unique property of superconductivity at relatively high temperatures compared to other known superconductors?
+(A) Graphite
+(B) Diamond
+(C) Amorphous carbon
+(D) Fullerene (specifically C60)
+==
+Fullerene \(\mathrm{C_{60}}\) doped with alkali metals (such as \(\mathrm{K_3C_{60}}\) and \(\mathrm{Rb_3C_{60}}\)) becomes superconducting at about 18-40 K, high for a molecular solid.
+
+**Answer: (D)**
+
+@@ 122 | MCQ | The p-Block Elements | Nitric Acid | M
+Which of the metal gives \(\mathrm{NH_4NO_3}\) with very dilute \(\mathrm{HNO_3}\)?
+(A) Fe
+(B) Ti
+(C) Cu
+(D) Hg
+==
+Active metals such as Fe, Zn and Mg reduce very dilute nitric acid all the way to ammonia, which stays as ammonium nitrate: \(\mathrm{4Fe+10HNO_3\rightarrow4Fe(NO_3)_2+NH_4NO_3+3H_2O}\). Copper and mercury give NO instead.
+
+**Answer: (A)**
+
+@@ 123 | MCQ | The p-Block Elements | Compounds of Aluminium | E
+\(\mathrm{AlF_3}\) is soluble in HF only in the presence of KF. It is due to the formation of
+(A) \(\mathrm{K_3[AlF_3H_3]}\)
+(B) \(\mathrm{K_3[AlF_6]}\)
+(C) \(\mathrm{AlH_3}\)
+(D) \(\mathrm{K[AlF_3H]}\)
+==
+HF alone cannot supply free fluoride, but KF does: \(\mathrm{AlF_3+3KF\rightarrow K_3[AlF_6]}\), a soluble complex.
+
+**Answer: (B)**
+
+@@ 124 | MCQ | The p-Block Elements | Diborane | M
+Identify the following which cannot produce diborane.
+(A) \(\mathrm{Na_2B_4O_7+HCl}\)
+(B) \(\mathrm{NaBH_4+I_2}\)
+(C) \(\mathrm{BF_3+LiAlH_4}\)
+(D) \(\mathrm{BF_3+NaH}\)
+==
+Borax with hydrochloric acid gives boric acid, \(\mathrm{H_3BO_3}\), not diborane.
+The others are standard preparations: \(\mathrm{2NaBH_4+I_2\rightarrow B_2H_6+2NaI+H_2}\), \(\mathrm{4BF_3+3LiAlH_4\rightarrow2B_2H_6+3LiF+3AlF_3}\), and \(\mathrm{2BF_3+6NaH\rightarrow B_2H_6+6NaF}\).
+
+**Answer: (A)**
+
+@@ 125 | MCQ | The s-Block Elements | Comparison of Na and Ag | M
+Select the incorrect statement.
+(A) \(\mathrm{Ag^+}\) forms complexes, \(\mathrm{Na^+}\) doesn't
+(B) NaCl is water soluble AgCl is insoluble
+(C) \(\mathrm{Na_2CO_3}\) is thermally stable while \(\mathrm{Ag_2CO_3}\) decompose into Ag, \(\mathrm{CO_2}\) and \(\mathrm{O_2}\)
+(D) NaCl and AgCl both give colour in flame when ignited
+==
+Sodium salts colour a flame golden yellow, but silver gives no flame colour. The other three statements are true.
+
+**Answer: (D)**
+
+@@ 126 | MCQ | The s-Block Elements | Diagonal Relationship | E
+Be and Al show diagonal relationship hence both have
+(A) Same degree of electronegativity
+(B) Approximately same charge /radius ratio
+(C) Amphoteric nature of oxides
+(D) All of the above
+==
+\(\mathrm{Be^{2+}}\) and \(\mathrm{Al^{3+}}\) have nearly the same charge/radius ratio, their electronegativities are both about 1.5, and both form amphoteric oxides. All three hold.
+
+**Answer: (D)**
+
+@@ 127 | MCQ | The p-Block Elements | Compounds of Boron | M
+Boron nitride has the structure of the type
+(A) Graphite
+(B) Diamond
+(C) NaCl
+(D) Both Graphite and Diamond
+==
+Ordinary boron nitride, (BN)\(_x\), is "inorganic graphite": flat hexagonal layers of alternating B and N atoms stacked like graphite. (A cubic, diamond-like form, borazon, is made only under very high pressure.)
+
+**Answer: (A)**
+
+@@ 128 | MCQ | The p-Block Elements | Silicates | M
+The composition of mica is
+(A) \(\mathrm{NaAlSiO_4\cdot3H_2O}\)
+(B) \(\mathrm{K_2O_3\cdot3Al_2O_3\cdot6SiO_2\cdot2H_2O}\)
+(C) \(\mathrm{K_2HAl(SiO_4)_3}\)
+(D) \(\mathrm{Na\cdot K\cdot SiO_4\cdot10H_2O}\)
+==
+Mica (muscovite) is \(\mathrm{KAl_2(AlSi_3O_{10})(OH)_2}\), which written as oxides is \(\mathrm{K_2O\cdot3Al_2O_3\cdot6SiO_2\cdot2H_2O}\). Option (B) is this formula, with \(\mathrm{K_2O}\) printed as \(\mathrm{K_2O_3}\).
+
+**Answer: (B)**
+
+@@ 129 | MCQ | The p-Block Elements | Phosphorus Halides | E
+In solid state \(\mathrm{PCl_5}\) exists as
+(A) \(\mathrm{PCl_3}\)
+(B) \(\mathrm{PCl_4^+}\)
+(C) \(\mathrm{PCl_6^-}\)
+(D) \(\mathrm{PCl_4^+}\) and \(\mathrm{PCl_6^-}\)
+==
+Solid \(\mathrm{PCl_5}\) is ionic, \(\mathrm{[PCl_4]^+[PCl_6]^-}\): a tetrahedral cation and an octahedral anion.
+
+**Answer: (D)**
+
+@@ 130 | MCQ | The p-Block Elements | Oxides of Nitrogen | M
+Nitric oxide is paramagnetic in
+(A) Gaseous state
+(B) Liquid state
+(C) Solid state
+(D) Polymeric state
+==
+An NO molecule has one unpaired electron, so the gas is paramagnetic. In the liquid and solid the molecules pair up as \(\mathrm{N_2O_2}\) dimers, and the unpaired electrons are lost.
+
+**Answer: (A)**
+
+@@ 131 | MCQ | The p-Block Elements | Oxoacids of Halogens | M
+The acid strength of oxo-acids of halogen is in order
+(A) HOI > HOBr > HOCl > HOF
+(B) HOF > HOCl > HOBr > HOI
+(C) HOCl > HOBr > HOI > HOF
+(D) HOI > HOF > HOBr > HOCl
+==
+In HOX, the more electronegative X pulls electron density from the O-H bond and stabilises the anion \(\mathrm{OX^-}\), so acid strength rises with the electronegativity of the halogen: HOF > HOCl > HOBr > HOI.
+
+**Answer: (B)**
+
+@@ 132 | MCQ | The p-Block Elements | Xenon Compounds | E
+End product of the hydrolysis of \(\mathrm{XeF_6}\) is
+(A) \(\mathrm{XeO_3}\)
+(B) \(\mathrm{XeO_3^-}\)
+(C) \(\mathrm{XeOF_4}\)
+(D) \(\mathrm{XeO_2F_2}\)
+==
+\(\mathrm{XeF_6}\) hydrolyses step by step through \(\mathrm{XeOF_4}\) and \(\mathrm{XeO_2F_2}\); complete hydrolysis gives \(\mathrm{XeF_6+3H_2O\rightarrow XeO_3+6HF}\).
+
+**Answer: (A)**
+
+@@ 133 | MCQ | The d- and f-Block Elements | Lanthanoids | E
+The common oxidation state of the elements of the lanthanide series is
+(A) +1
+(B) +3
+(C) +4
+(D) +6
+==
+All the lanthanoids show the +3 state, their most stable and common one; +2 and +4 occur only for a few.
+
+**Answer: (B)**
+
+@@ 134 | MCQ | Structure of Atom | Electronic Configuration | E
+The correct ground statement electronic configuration of chromium atom is
+(A) \(\mathrm{[Ar]\,3d^5\,4s^1}\)
+(B) \(\mathrm{[Ar]\,3d^5\,4s^2}\)
+(C) \(\mathrm{[Ar]\,3d^6\,4s^0}\)
+(D) \(\mathrm{[Ar]\,3d^4\,4s^1\,4p^1}\)
+==
+Chromium (Z = 24) takes \(\mathrm{[Ar]3d^54s^1}\): a half-filled d subshell is extra stable.
+
+**Answer: (A)**
+
+@@ 135 | MCQ | The d- and f-Block Elements | Magnetic Properties | E
+Which shows the maximum magnetic moment among the bivalent ions of the first transition series?
+(A) \(\mathrm{Mn^{+2}}\)
+(B) \(\mathrm{Fe^{+2}}\)
+(C) \(\mathrm{Co^{+2}}\)
+(D) \(\mathrm{Ni^{+2}}\)
+==
+\(\mathrm{Mn^{2+}}\) is \(3d^5\) with 5 unpaired electrons, the most of any divalent ion, so \(\mu=\sqrt{5\times7}\approx5.92\) BM. \(\mathrm{Fe^{2+}}\), \(\mathrm{Co^{2+}}\) and \(\mathrm{Ni^{2+}}\) have 4, 3 and 2.
+
+**Answer: (A)**
+
+@@ 136 | MCQ | Sequences and Series | Logarithmic Series | M
+The value of \(\dfrac{1}{2\cdot3}+\dfrac{1}{4\cdot5}+\dfrac{1}{6\cdot7}+\cdots\) is
+(A) \(1-\log 2\)
+(B) \(1+\log 2\)
+(C) \(\log 2\)
+(D) \(1\)
+==
+Each term splits as \(\dfrac{1}{2n(2n+1)}=\dfrac{1}{2n}-\dfrac{1}{2n+1}\), so the sum is \(\dfrac12-\dfrac13+\dfrac14-\dfrac15+\cdots\).
+
+Since \(\log 2=1-\dfrac12+\dfrac13-\dfrac14+\cdots\), this sum equals \(1-\log 2\).
+
+**Answer: (A)**
+
+@@ 137 | MCQ | Sequences and Series | Convergence of Series | M
+If \(u_n=\sqrt{n^4+1}-\sqrt{n^4-1}\), then the series \(\sum u_n\) is
+(A) Divergent
+(B) Convergent
+(C) Constant
+(D) Oscillatory
+==
+Rationalise: \(u_n=\dfrac{2}{\sqrt{n^4+1}+\sqrt{n^4-1}}\), which behaves like \(\dfrac{2}{2n^2}=\dfrac{1}{n^2}\) for large \(n\).
+
+Since \(\sum \dfrac{1}{n^2}\) converges, so does \(\sum u_n\) by comparison.
+
+**Answer: (B)**
+
+@@ 138 | MCQ | Differentiation | Parametric Differentiation | M
+If \(x=\sin t\sqrt{\cos 2t}\) and \(y=\cos t\sqrt{\cos 2t}\) then \(\dfrac{dy}{dx}=\)
+(A) \(\tan 3t\)
+(B) \(-\tan 3t\)
+(C) \(\tan 2t\)
+(D) \(-\tan 2t\)
+==
+\(\dfrac{dx}{dt}=\cos t\sqrt{\cos 2t}-\dfrac{\sin t\sin 2t}{\sqrt{\cos 2t}}=\dfrac{\cos t\cos 2t-\sin t\sin 2t}{\sqrt{\cos 2t}}=\dfrac{\cos 3t}{\sqrt{\cos 2t}}\).
+
+\(\dfrac{dy}{dt}=-\sin t\sqrt{\cos 2t}-\dfrac{\cos t\sin 2t}{\sqrt{\cos 2t}}=-\dfrac{\sin t\cos 2t+\cos t\sin 2t}{\sqrt{\cos 2t}}=-\dfrac{\sin 3t}{\sqrt{\cos 2t}}\).
+
+So \(\dfrac{dy}{dx}=-\tan 3t\).
+
+**Answer: (B)**
+
+@@ 139 | MCQ | Indefinite Integration | Integration by Substitution | M
+\(\displaystyle\int\frac{dx}{(x+2)\sqrt{x+3}}=\)
+(A) \(\log\left(\dfrac{\sqrt{x+3}-1}{\sqrt{x+3}+1}\right)\)
+(B) \(\log\left(\dfrac{\sqrt{x+3}+1}{\sqrt{x+3}-1}\right)\)
+(C) \(\log\left(\dfrac{\sqrt{x+2}-1}{\sqrt{x+2}+1}\right)\)
+(D) \(\log\left(\dfrac{\sqrt{x+2}+1}{\sqrt{x+2}-1}\right)\)
+==
+Put \(t=\sqrt{x+3}\), so \(x+2=t^2-1\) and \(dx=2t\,dt\).
+
+The integral becomes \(\displaystyle\int\frac{2t\,dt}{(t^2-1)t}=\int\frac{2\,dt}{t^2-1}=\log\left|\frac{t-1}{t+1}\right|+C\).
+
+With \(t=\sqrt{x+3}\) this is option (A).
+
+**Answer: (A)**
+
+@@ 140 | MCQ | Application of Derivatives | Angle Between Curves | M
+The curves \(y^2=2x\) and \(2xy=k\) cut the right angles if \(k^2=\)
+(A) 4
+(B) 6
+(C) 8
+(D) 2
+==
+On \(y^2=2x\), \(\dfrac{dy}{dx}=\dfrac1y\). On \(2xy=k\), \(\dfrac{dy}{dx}=-\dfrac yx\); at a common point \(x=\dfrac{y^2}{2}\), so this slope is \(-\dfrac{2}{y}\).
+
+Right angles: \(\dfrac1y\cdot\left(-\dfrac2y\right)=-1\), so \(y^2=2\).
+
+At the common point \(k=2xy=y^3\), so \(k^2=y^6=8\).
+
+**Answer: (C)**
+
+@@ 141 | MCQ | Probability | Addition Theorem | E
+From a pack of 52 cards, a card is drawn at random. The probability of drawing a black card or a queen card is
+(A) \(\dfrac{5}{13}\)
+(B) \(\dfrac{9}{13}\)
+(C) \(\dfrac{7}{13}\)
+(D) \(\dfrac{3}{13}\)
+==
+Black cards: 26. Queens that are not black: 2. Favourable cards: \(26+2=28\).
+
+Probability \(=\dfrac{28}{52}=\dfrac{7}{13}\).
+
+**Answer: (C)**
+
+@@ 142 | MCQ | Determinants | Consistency of Linear Equations | M
+The system of the equations \(x-4y+7z=14\), \(3x+8y-2z=13\) and \(7x-8y+26z=5\) has
+(A) one solution
+(B) finite number of solutions
+(C) infinitely many solutions
+(D) no solution
+==
+The coefficient rows satisfy \(4(1,-4,7)+(3,8,-2)=(7,-8,26)\), so the determinant is 0.
+
+The same combination of the right-hand sides gives \(4(14)+13=69\), but the third equation has 5. The equations contradict each other, so there is no solution.
+
+**Answer: (D)**
+
+@@ 143 | MCQ | Limits and Continuity | Continuity at a Point | E
+The function \(f(x)=\dfrac{\sin 2x}{x}\), when \(x\neq0\); \(f(x)=1\) when \(x=0\), is
+(A) continuous at \(x=0\)
+(B) not continuous at \(x=0\)
+(C) both continuous and differentiable at \(x=0\)
+(D) continuous but not differentiable at \(x=0\)
+==
+\(\displaystyle\lim_{x\to0}\frac{\sin 2x}{x}=2\), but \(f(0)=1\).
+
+The limit differs from the value, so \(f\) is not continuous at \(x=0\).
+
+**Answer: (B)**
+
+@@ 144 | MCQ | Limits and Continuity | Standard Limits | E
+The value of \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}\) is
+(A) 1
+(B) \(\dfrac12\)
+(C) \(\dfrac13\)
+(D) \(\dfrac14\)
+==
+Multiply by \(\sqrt{1+x}+1\): \(\dfrac{\sqrt{1+x}-1}{x}=\dfrac{1}{\sqrt{1+x}+1}\to\dfrac12\).
+
+**Answer: (B)**
+
+@@ 145 | MCQ | Inverse Trigonometric Functions | Principal Values | E
+\(\sin\left(\dfrac{\pi}{3}-\sin^{-1}\left(\dfrac12\right)\right)=\)
+(A) \(\dfrac12\)
+(B) \(\dfrac13\)
+(C) \(\dfrac14\)
+(D) 1
+==
+\(\sin^{-1}\dfrac12=\dfrac{\pi}{6}\), so the value is \(\sin\left(\dfrac{\pi}{3}-\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{6}=\dfrac12\).
+
+**Answer: (A)**
+
+@@ 146 | MCQ | Relations and Functions | One-One and Onto Functions | E
+Let \(f:Z\to Z\) defined by \(f(x)=x^4\). Then
+(A) \(f\) is neither one-one nor onto
+(B) \(f\) is onto
+(C) \(f\) is both one-one and onto
+(D) \(f\) is one-one
+==
+\(f(1)=f(-1)=1\), so \(f\) is not one-one.
+
+No integer maps to 2 (or to any negative integer), so \(f\) is not onto.
+
+**Answer: (A)**
+
+@@ 147 | MCQ | Relations and Functions | Logarithmic Function | E
+Which of the following is true?
+(A) Range of log function is the set of all real numbers
+(B) The point (0, 1) is always on the graph of log function
+(C) log function is ever increasing
+(D) None of the above
+==
+\(\log_a x\) takes every real value, so its range is \(\mathbb{R}\): (A) is true.
+
+The graph passes through \((1,0)\), not \((0,1)\), and \(\log_a x\) decreases when \(0<a<1\), so (B) and (C) are false.
+
+**Answer: (A)**
+
+@@ 148 | MCQ | Application of Derivatives | Increasing and Decreasing Functions | E
+The function \(f(x)=\tan x\) is
+(A) increasing in \(\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)\)
+(B) decreasing in \(\left(0,\dfrac{\pi}{2}\right)\)
+(C) decreasing in \(\left(-\dfrac{\pi}{2},0\right)\)
+(D) increasing in \((0,\pi)\)
+==
+\(f'(x)=\sec^2x>0\) wherever \(\tan x\) is defined, so it increases on \(\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)\).
+
+It is not even defined at \(x=\dfrac{\pi}{2}\in(0,\pi)\), so (D) fails.
+
+**Answer: (A)**
+
+@@ 149 | MCQ | Three Dimensional Geometry | Direction Cosines | E
+The directional cosines of \(z\) axis are
+(A) 0, 1, 0
+(B) 1, 1, 0
+(C) 0, 1, 1
+(D) 0, 0, 1
+==
+The \(z\)-axis makes angles \(90^\circ, 90^\circ, 0^\circ\) with the axes, so its direction cosines are \(0, 0, 1\).
+
+**Answer: (D)**
+
+@@ 150 | MCQ | Number Theory | Percentages | E
+Two is 10% of \(x\) and 20% of \(y\). Then \(x-y\) is
+(A) 1
+(B) 5
+(C) 10
+(D) 20
+==
+\(0.1x=2\) gives \(x=20\); \(0.2y=2\) gives \(y=10\).
+
+So \(x-y=10\).
+
+**Answer: (C)**
+
+@@ 151 | MCQ | Trigonometric Identities | Compound Angles | M
+Suppose \(\sin a+\sin b=\sqrt{\dfrac53}\), \(\cos a+\cos b=1\). Then \(\cos(a-b)\) is
+(A) \(\sqrt{\dfrac53}-1\)
+(B) \(\dfrac13\)
+(C) \(\dfrac12\)
+(D) \(\dfrac23\)
+==
+Square and add: \((\sin a+\sin b)^2+(\cos a+\cos b)^2=2+2\cos(a-b)\).
+
+So \(\dfrac53+1=2+2\cos(a-b)\), giving \(2\cos(a-b)=\dfrac23\) and \(\cos(a-b)=\dfrac13\).
+
+**Answer: (B)**
+
+@@ 152 | MCQ | Three Dimensional Geometry | Angle Between Line and Plane | E
+Angle between the line \(\dfrac{x-1}{2}=\dfrac{y-3}{3}=\dfrac{z-4}{-1}\) and the plane \(x-2y-4z+7=0\) is
+(A) 1
+(B) \(\dfrac{\pi}{2}\)
+(C) \(\pi\)
+(D) 0
+==
+Direction of the line \((2,3,-1)\); normal of the plane \((1,-2,-4)\).
+
+Their dot product is \(2-6+4=0\), so the line is perpendicular to the normal, that is, parallel to the plane. The angle between them is 0.
+
+**Answer: (D)**
+
+@@ 153 | MCQ | Matrices | Inverse of a Matrix | M
+If \(A=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}\) satisfies \(A^2-4A-5I=0\), then \(A^{-1}\) is
+(A) \(\begin{pmatrix}-\frac35&\frac25&\frac25\\\frac25&-\frac35&\frac25\\\frac25&\frac25&-\frac35\end{pmatrix}\)
+(B) \(-\begin{pmatrix}\frac35&\frac25&\frac25\\\frac25&\frac35&\frac25\\\frac25&\frac25&\frac35\end{pmatrix}\)
+(C) \(\begin{pmatrix}\frac15&2&2\\2&\frac15&2\\2&2&\frac15\end{pmatrix}\)
+(D) \(\begin{pmatrix}\frac35&\frac25&\frac25\\\frac25&\frac35&\frac25\\\frac25&\frac25&\frac35\end{pmatrix}\)
+==
+Multiply \(A^2-4A-5I=0\) by \(A^{-1}\): \(A-4I-5A^{-1}=0\), so \(A^{-1}=\dfrac15(A-4I)\).
+
+\(A-4I=\begin{pmatrix}-3&2&2\\2&-3&2\\2&2&-3\end{pmatrix}\); dividing by 5 gives option (A).
+
+**Answer: (A)**
+
+@@ 154 | MCQ | Conic Sections | General Second Degree Equation | M
+The curve of equation \(8x^2+4xy+5y^2-24x-24y=0\) is
+(A) parabolic
+(B) elliptic
+(C) hyperbolic
+(D) a circle
+==
+Here \(a=8\), \(h=2\), \(b=5\), so \(h^2-ab=4-40<0\): an ellipse type.
+
+With \(g=f=-12\) and \(c=0\), \(\Delta=abc+2fgh-af^2-bg^2-ch^2=0+576-1152-720-0=-1296\neq0\), so the conic is not degenerate. It is an ellipse.
+
+**Answer: (B)**
+
+@@ 155 | MCQ | Differentiation | Infinite Exponent Functions | M
+If \(y=e^{x+e^{x+e^{x+\cdots\infty}}}\) then \(\dfrac{dy}{dx}\) is
+(A) \(\dfrac{y}{1-y}\)
+(B) \(e^{x+y}\)
+(C) \(2e^{x+y}\)
+(D) \(e^{y}\)
+==
+The exponent repeats itself, so \(y=e^{x+y}\).
+
+Differentiate: \(y'=e^{x+y}(1+y')=y(1+y')\), so \(y'(1-y)=y\) and \(y'=\dfrac{y}{1-y}\).
+
+**Answer: (A)**
+
+@@ 156 | MCQ | Application of Derivatives | Rolle's Theorem | M
+The value of \(c\) satisfied by Rolle's theorem for the function \(f(x)=e^{\sin x}\) in [4, 5] is
+(A) \(\dfrac{\pi}{2}\)
+(B) \(\dfrac{3\pi}{2}\)
+(C) \(\dfrac{5\pi}{2}\)
+(D) \(\dfrac{7\pi}{2}\)
+==
+\(f'(x)=\cos x\,e^{\sin x}=0\) when \(\cos x=0\), that is \(x=\dfrac{\pi}{2},\dfrac{3\pi}{2},\ldots\)
+
+The only such point in \([4,5]\) is \(\dfrac{3\pi}{2}\approx4.71\).
+
+(Strictly, \(f(4)\neq f(5)\), so Rolle's hypotheses are not met here; the intended answer is the point where \(f'=0\).)
+
+**Answer: (B)**
+
+@@ 157 | MCQ | Statistics | Regression Lines | E
+The two regression lines coincide if and only if
+(A) \(r^2=\pm1\)
+(B) \(b_{xx}\cdot b_{yy}=1\)
+(C) \(r=\pm1\)
+(D) \(b_{xy}=b_{xy}\)
+==
+The two regression lines coincide exactly when the correlation is perfect, \(r=\pm1\).
+
+**Answer: (C)**
+
+@@ 158 | MCQ | Complex Numbers | Modulus | E
+Which of the following point is farthest from the origin?
+(A) \(i\)
+(B) 3
+(C) \(-2+i\)
+(D) \(4i\)
+==
+Distances: \(|i|=1\), \(|3|=3\), \(|-2+i|=\sqrt5\approx2.24\), \(|4i|=4\).
+
+The farthest is \(4i\).
+
+**Answer: (D)**
+
+@@ 159 | MCQ | Trigonometric Identities | Maximum and Minimum Values | E
+The smallest value of \(3\sin\theta+17\) is
+(A) 14
+(B) 15
+(C) 16
+(D) 17
+==
+\(\sin\theta\ge-1\), so the smallest value is \(-3+17=14\).
+
+**Answer: (A)**
+
+@@ 160 | MCQ | Probability | Geometric Probability | H
+A traffic light runs repeatedly through the following cycle: green for 30 seconds, then yellow for 3 seconds and then red for 30 seconds. A man picks a random three-second time interval to watch the light. Then the probability that the colour changes while he is watching is
+(A) \(\dfrac{1}{63}\)
+(B) \(\dfrac{1}{21}\)
+(C) \(\dfrac{1}{10}\)
+(D) \(\dfrac{1}{7}\)
+==
+One cycle lasts \(30+3+30=63\) seconds and has 3 colour changes.
+
+He sees a change if his interval starts within the 3 seconds before a change. That is \(3\times3=9\) seconds out of 63.
+
+Probability \(=\dfrac{9}{63}=\dfrac17\).
+
+**Answer: (D)**
+
+@@ 161 | MCQ | Sequences and Series | Infinite Geometric Series | M
+If \(\displaystyle\sum_{n=0}^{\infty}\cos^{2n}\theta=5\), then the value of \(\cos 2\theta\) is
+(A) \(\dfrac15\)
+(B) \(\dfrac25\)
+(C) \(\dfrac35\)
+(D) \(\dfrac45\)
+==
+The sum is a GP: \(\dfrac{1}{1-\cos^2\theta}=\dfrac{1}{\sin^2\theta}=5\), so \(\sin^2\theta=\dfrac15\).
+
+\(\cos 2\theta=1-2\sin^2\theta=1-\dfrac25=\dfrac35\).
+
+**Answer: (C)**
+
+@@ 162 | MCQ | Probability | Independent Events | H
+Integers \(a, b, c, d\), not necessarily distinct, are chosen independently and at random from 0 to 2007, inclusive. Then the probability that \(ad-bc\) is even
+(A) \(\dfrac{7}{16}\)
+(B) \(\dfrac12\)
+(C) \(\dfrac{9}{16}\)
+(D) \(\dfrac58\)
+==
+There are 2008 numbers, half even, so each is odd with probability \(\dfrac12\).
+
+A product is odd only when both factors are odd: \(P(ad\text{ odd})=\dfrac14\), \(P(ad\text{ even})=\dfrac34\); the same for \(bc\).
+
+\(ad-bc\) is even when both have the same parity: \(\left(\dfrac34\right)^2+\left(\dfrac14\right)^2=\dfrac{10}{16}=\dfrac58\).
+
+**Answer: (D)**
+
+@@ 163 | MCQ | Application of Integrals | Volume of Revolution | E
+Volume of the solid formed by revolving the region bounded by the parabola \(y=x^2\), \(x\)-axis, \(x=0\), \(x=1\) about \(x\)-axis is
+(A) \(\dfrac{\pi}{5}\)
+(B) \(\dfrac{\pi}{4}\)
+(C) \(\dfrac{\pi}{3}\)
+(D) \(\dfrac{\pi}{2}\)
+==
+\(V=\pi\displaystyle\int_0^1 (x^2)^2\,dx=\pi\int_0^1 x^4\,dx=\dfrac{\pi}{5}\).
+
+**Answer: (A)**
+
+@@ 164 | MCQ | Complex Numbers | Equations in z and its Conjugate | M
+Number of solutions of the equation \(z^2=\bar z\) is
+(A) 1
+(B) 2
+(C) 3
+(D) 4
+==
+Taking moduli, \(|z|^2=|z|\), so \(|z|=0\) or \(|z|=1\).
+
+\(z=0\) works. If \(|z|=1\), then \(\bar z=\dfrac1z\), so \(z^3=1\): three cube roots of unity.
+
+In all, 4 solutions.
+
+**Answer: (D)**
+
+@@ 165 | MCQ | Matrices | Symmetric and Skew-Symmetric Matrices | E
+If a matrix \(A\) is both symmetric and skew symmetric, then \(A\) is a
+(A) diagonal matrix
+(B) zero matrix
+(C) square matrix
+(D) rectangular matrix
+==
+\(A^T=A\) and \(A^T=-A\) give \(A=-A\), so \(A=O\), the zero matrix.
+
+**Answer: (B)**
+
+@@ 166 | MCQ | Relations and Functions | Binary Operations | E
+Let \(*\) be defined on \(\mathbb{Q}\) as \(a*b=\dfrac{a+b}{2}\), \(a,b\in\mathbb{Q}\). Then
+(A) there exists \(a_1, b_1\in\mathbb{Q}\) such that \(a_1*a_2\notin\mathbb{Q}\)
+(B) there exists \(e\in\mathbb{Q}\) such that \(a*e=a\) for all \(a\in\mathbb{Q}\)
+(C) \(a*b=b*a\) for all \(a, b\in\mathbb{Q}\)
+(D) \(a*(b*c)=(a*b)*c\) for all \(a, b\in\mathbb{Q}\)
+==
+\(\dfrac{a+b}{2}=\dfrac{b+a}{2}\), so \(*\) is commutative: (C).
+
+The average of rationals is rational, so (A) fails. \(a*e=a\) needs \(e=a\), which depends on \(a\), so (B) fails. \(1*(0*0)=\dfrac12\) but \((1*0)*0=\dfrac14\), so (D) fails.
+
+**Answer: (C)**
+
+@@ 167 | MCQ | Relations and Functions | Linear Functions | E
+Let \(f\) be a linear function for which \(f(6)-f(2)=12\). Then \(f(12)-f(2)\) is
+(A) 12
+(B) 18
+(C) 25
+(D) 30
+==
+A linear function has constant slope: \(\dfrac{12}{6-2}=3\).
+
+So \(f(12)-f(2)=3\times10=30\).
+
+**Answer: (D)**
+
+@@ 168 | MCQ | Matrices | Counting Matrices | E
+Number of all possible matrices of order \(3\times3\) with each entry as 1 or 2 is
+(A) 27
+(B) 256
+(C) 81
+(D) 512
+==
+There are 9 entries, each with 2 choices: \(2^9=512\).
+
+**Answer: (D)**
+
+@@ 169 | MCQ | Number Theory | Divisibility | M
+The largest integer that is a divisor of \((n+1)(n+3)(n+5)(n+7)(n+9)\) for all positive even integers \(n\) is
+(A) 3
+(B) 5
+(C) 11
+(D) 15
+==
+The factors are five consecutive odd numbers. Among any five of them one is a multiple of 5, and among any three one is a multiple of 3, so 15 always divides the product.
+
+11 does not always divide it: for \(n=12\) the product is \(13\cdot15\cdot17\cdot19\cdot21\). So among the options the largest sure divisor is 15.
+
+**Answer: (D)**
+
+@@ 170 | MCQ | Complex Numbers | Algebra of Complex Numbers | M
+For a complex number \(u=a+ib\) and \(v=c+id\), define \(u*v=ac+ibd\). Suppose \(z\) is a complex number such that \(z*z=z^2+40\). Then \(|z|\) is
+(A) 5
+(B) \(\sqrt5\)
+(C) \(\sqrt{10}\)
+(D) \(5\sqrt2\)
+==
+Let \(z=x+iy\). Then \(z*z=x^2+iy^2\) and \(z^2+40=(x^2-y^2+40)+2ixy\).
+
+Real parts: \(x^2=x^2-y^2+40\), so \(y^2=40\). Imaginary parts: \(y^2=2xy\), so \(x=\dfrac{y}{2}\) and \(x^2=10\).
+
+\(|z|^2=10+40=50\), so \(|z|=5\sqrt2\).
+
+**Answer: (D)**
+
+@@ 171 | MCQ | Relations and Functions | Binary Operations | E
+Define \(x\circ y=|x-y|\) for all real numbers \(x\) and \(y\). Which of the following is **not** true?
+(A) \(x\circ y=y\circ x\) for all \(x\) and \(y\)
+(B) \(2(x\circ y)=(2x)\circ(2y)\) for all \(x\) and \(y\)
+(C) \(x\circ0=x\) for all \(x\)
+(D) \(x\circ y>0\) if \(x\neq y\)
+==
+\(x\circ0=|x|\), which is not \(x\) when \(x<0\). So (C) is not true.
+
+(A), (B) and (D) hold: \(|x-y|=|y-x|\), \(|2x-2y|=2|x-y|\), and \(|x-y|>0\) for \(x\neq y\).
+
+**Answer: (C)**
+
+@@ 172 | MCQ | Polynomials | Fundamental Theorem of Algebra | E
+A polynomial equation in \(x\) of degree \(n\) always has
+(A) \(n\) distinct roots
+(B) \(n\) real roots
+(C) \(n\) complex roots
+(D) at most one root
+==
+By the fundamental theorem of algebra, a degree-\(n\) polynomial has exactly \(n\) complex roots, counted with multiplicity. They need not be distinct or real.
+
+**Answer: (C)**
+
+@@ 173 | MCQ | Relations and Functions | One-One and Onto Functions | E
+Let \(f, g:\mathbb{R}\to\mathbb{R}\) be defined by \(f(x)=[x]\) and \(g(x)=\dfrac{3-2x}{4}\). Then
+(A) \(f\) is not one-one and \(g\) is onto
+(B) \(f\) is onto and \(g\) is not one-one
+(C) neither \(f\) nor \(g\) is one-one
+(D) both \(f\) and \(g\) is onto
+==
+\(f(0)=f(0.5)=0\), so \(f\) is not one-one; it takes only integer values, so it is not onto \(\mathbb{R}\).
+
+\(g\) is a non-constant linear function, so it is one-one and onto: for any \(y\), \(x=\dfrac{3-4y}{2}\) gives \(g(x)=y\).
+
+**Answer: (A)**
+
+@@ 174 | MCQ | Probability | Counting Onto Functions | M
+One function is selected from all the functions \(F:S\to S\), where \(S=\{a, b, c, d, e\}\). The probability that it is an onto function is
+(A) \(\dfrac{5}{81}\)
+(B) \(\dfrac{5}{162}\)
+(C) \(\dfrac{5}{324}\)
+(D) \(\dfrac{7}{324}\)
+==
+There are \(5^5=3125\) functions from \(S\) to \(S\). A function from a finite set to itself is onto exactly when it is a bijection, and there are \(5!=120\) of those.
+
+Probability \(=\dfrac{120}{3125}=\dfrac{24}{625}\), which is not among the options.
+
+**Answer: (C)**
+
+@@ 175 | MCQ | Inequalities | AM-GM Inequality | M
+Let \(\alpha\in\left(0,\dfrac{\pi}{2}\right)\). Then the expression \(\sqrt{x^2+x}+\dfrac{\tan^2\alpha}{\sqrt{x^2+x}}\) is always greater than or equal to
+(A) \(\sec^2\alpha\)
+(B) \(2\tan\alpha\)
+(C) 2
+(D) 1
+==
+Let \(t=\sqrt{x^2+x}>0\). By AM-GM, \(t+\dfrac{\tan^2\alpha}{t}\ge2\sqrt{\tan^2\alpha}=2\tan\alpha\), since \(\tan\alpha>0\).
+
+**Answer: (B)**
+
+@@ 176 | MCQ | Inequalities | Modulus Inequalities | E
+The set of all solutions of \(|x-1|>|x-3|\) satisfies
+(A) \(x<2\)
+(B) \(x\ge2\)
+(C) [1, 3]
+(D) [3, 4]
+==
+\(x\) is nearer to 3 than to 1 exactly when \(x>2\) (square both sides: \(-2x+1>-6x+9\), so \(x>2\)).
+
+Every solution therefore satisfies \(x\ge2\).
+
+**Answer: (B)**
+
+@@ 177 | MCQ | Inequalities | Weighted AM-GM | H
+The greatest value of \(P=a^2b^3c^4\), when \(a+b+c=18\) is
+(A) \(P=4^4\cdot6^4\cdot8^4\)
+(B) \(P=4^2\cdot6^3\cdot8^4\)
+(C) \(P=3^2\cdot6^3\cdot8^4\)
+(D) \(P=4^2\cdot6^2\cdot8^2\)
+==
+Write \(a+b+c\) as nine terms: \(\dfrac a2,\dfrac a2,\dfrac b3,\dfrac b3,\dfrac b3,\dfrac c4,\dfrac c4,\dfrac c4,\dfrac c4\), with sum 18.
+
+AM-GM gives the maximum when all nine are equal to \(\dfrac{18}{9}=2\): \(a=4\), \(b=6\), \(c=8\).
+
+So the greatest value is \(4^2\cdot6^3\cdot8^4\).
+
+**Answer: (B)**
+
+@@ 178 | MCQ | Complex Numbers | De Moivre's Theorem | M
+If \(t=\cos\dfrac{4\pi}{3}+i\sin\dfrac{4\pi}{3}\), then the value of \(\left(\dfrac{1+t}{2}\right)^{3n}\) is
+(A) \((-1)^n\)
+(B) \(\dfrac{(-1)^n}{2^{3n}}\)
+(C) \(\dfrac{1}{2^{3n}}\)
+(D) \((-1)^n+1\)
+==
+\(t=-\dfrac12-\dfrac{\sqrt3}{2}i\), so \(1+t=\dfrac12-\dfrac{\sqrt3}{2}i=\cos\dfrac{\pi}{3}-i\sin\dfrac{\pi}{3}\).
+
+Then \(\left(\dfrac{1+t}{2}\right)^{3n}=\dfrac{1}{2^{3n}}\left(\cos n\pi-i\sin n\pi\right)=\dfrac{(-1)^n}{2^{3n}}\).
+
+**Answer: (B)**
+
+@@ 179 | MCQ | Complex Numbers | Locus in the Argand Plane | M
+The equation \(\bar z=\bar a+\dfrac{r^2}{(z-a)}\), \(r>0\) represents
+(A) an ellipse
+(B) a parabola
+(C) a circle
+(D) a straight line through the point \(\bar a\)
+==
+Rearrange: \((\bar z-\bar a)(z-a)=r^2\), that is \(|z-a|^2=r^2\).
+
+So \(|z-a|=r\): a circle with centre \(a\) and radius \(r\).
+
+**Answer: (C)**
+
+@@ 180 | MCQ | Sequences and Series | Arithmetico-Geometric Series | M
+\(2^{\frac14}\cdot4^{\frac18}\cdot8^{\frac1{16}}\cdots\infty\) is equal to
+(A) 2
+(B) 1
+(C) \(\dfrac32\)
+(D) \(\dfrac12\)
+==
+The product is \(2^{S}\) with \(S=\dfrac14+\dfrac28+\dfrac3{16}+\cdots=\dfrac12\displaystyle\sum_{n\ge1}\frac{n}{2^n}\).
+
+Since \(\displaystyle\sum_{n\ge1}\frac{n}{2^n}=2\), \(S=1\) and the product is \(2\).
+
+**Answer: (A)**
+
+@@ 181 | MCQ | Sequences and Series | Geometric Progression | M
+Assume that \(a, b, c\) are three distinct real numbers and they are in Geometric Progression. If \(a+b+c=xb\), then
+(A) \(x<-1\) or \(x>3\)
+(B) \(x\le-3\) or \(x\ge2\)
+(C) \(x<-4\) or \(x>3\)
+(D) \(x\le-1\) or \(x\ge3\)
+==
+Write \(a=\dfrac br\), \(c=br\). Then \(\dfrac1r+1+r=x\), so \(x-1=r+\dfrac1r\).
+
+For real \(r\neq0\), \(r+\dfrac1r\ge2\) or \(\le-2\), with equality only at \(r=\pm1\). Distinct terms rule out \(r=1\) (all equal) and \(r=-1\) (\(a=c\)).
+
+So \(x-1>2\) or \(x-1<-2\): \(x>3\) or \(x<-1\). This is the exact range; the wider statement \(x\le-1\) or \(x\ge3\) is then also true.
+
+**Answer: (D)**
+
+@@ 182 | MCQ | Trigonometric Equations | Logarithmic Trigonometric Equations | M
+The values of \(x\) satisfying \(\log_{|\sin x|}|\cos x|+\log_{|\cos x|}|\sin x|=2\) when \(x\in\left(0,\dfrac{\pi}{2}\right)\) is
+(A) \(\left\{\dfrac{\pi}{4}\right\}\)
+(B) \(\left\{\dfrac{\pi}{3}\right\}\)
+(C) \(\left(0,\dfrac{\pi}{4}\right)\)
+(D) \(\left\{\dfrac{\pi}{4},\dfrac{\pi}{2}\right\}\)
+==
+Let \(t=\log_{|\sin x|}|\cos x|\). The equation is \(t+\dfrac1t=2\), so \(t=1\) and \(|\cos x|=|\sin x|\).
+
+In \(\left(0,\dfrac{\pi}{2}\right)\) this gives \(x=\dfrac{\pi}{4}\).
+
+**Answer: (A)**
+
+@@ 183 | MCQ | Sequences and Series | Arithmetico-Geometric Series | H
+The positive integer \(n\) for which \(2\times2^2+3\times2^3+4\times2^4+\cdots+n\times2^n=2^{n+10}\) is
+(A) 510
+(B) 511
+(C) 512
+(D) 513
+==
+Let \(S=\displaystyle\sum_{k=1}^{n}k\,2^k\). Then \(2S-S=n\,2^{n+1}-(2+2^2+\cdots+2^n)=n\,2^{n+1}-(2^{n+1}-2)\), so \(S=(n-1)2^{n+1}+2\).
+
+The given sum starts at \(k=2\), so it is \(S-2=(n-1)2^{n+1}\).
+
+Setting \((n-1)2^{n+1}=2^{n+10}\) gives \(n-1=2^9=512\), so \(n=513\).
+
+**Answer: (D)**
+
+@@ 184 | MCQ | Polynomials | Cube Roots and Identities | M
+If \(x=2+2^{\frac13}+2^{\frac23}\), then the value of \(x^3-6x^2+6x\), is
+(A) 1
+(B) 2
+(C) 3
+(D) 4
+==
+Let \(a=2^{1/3}\), so \(x-2=a+a^2\) and \(a^3=2\).
+
+\((x-2)^3=a^3+a^6+3a^3(a+a^2)=2+4+6(x-2)\).
+
+Expanding: \(x^3-6x^2+12x-8=6x-6\), so \(x^3-6x^2+6x=2\).
+
+**Answer: (B)**
+
+@@ 185 | MCQ | Quadratic Equations | Exponential Equations | M
+The roots of the equation \(2^{x+2}\cdot3^{\frac{3x}{x+1}}=9\) are given by
+(A) \(\log_2\left(\dfrac23\right), -2\)
+(B) \(3, -3\)
+(C) \(-2,\ 1-\log_2 3\)
+(D) \(-\dfrac19, -2\)
+==
+Read with the exponent \(\dfrac{3x}{x-1}\) (the standard form of this question): \(2^{x+2}=3^{2-\frac{3x}{x-1}}=3^{-\frac{x+2}{x-1}}\).
+
+Taking \(\log_2\): \((x+2)\left(1+\dfrac{\log_2 3}{x-1}\right)=0\).
+
+So \(x=-2\) or \(x-1=-\log_2 3\), that is \(x=1-\log_2 3\).
+
+**Answer: (C)**
+
+@@ 186 | MCQ | Permutations and Combinations | Integer Solutions | M
+The number of positive integral solutions of \(15<x_1+x_2+x_3\le20\) is equal to
+(A) 1150
+(B) 980
+(C) 715
+(D) 685
+==
+\(x_1+x_2+x_3=s\) has \(\binom{s-1}{2}\) positive solutions.
+
+For \(s=16,\ldots,20\): \(105+120+136+153+171=685\).
+
+**Answer: (D)**
+
+@@ 187 | MCQ | Permutations and Combinations | Triangles from Polygon Vertices | E
+The number of triangles which can be formed by using the vertices of a regular polygon of \(t+3\) sides is 680. Then t is equal to
+(A) 8
+(B) 11
+(C) 14
+(D) 17
+==
+\(\binom{t+3}{3}=680\). Since \(\binom{17}{3}=\dfrac{17\cdot16\cdot15}{6}=680\), \(t+3=17\) and \(t=14\).
+
+**Answer: (C)**
+
+@@ 188 | MCQ | Binomial Theorem | Middle Term | E
+The middle term in the expansion of \(\left(x-\dfrac1x\right)^{18}\) is
+(A) \({}^{18}C_9\)
+(B) \(-{}^{18}C_9\)
+(C) \({}^{18}C_{10}\)
+(D) \(-{}^{18}C_{10}\)
+==
+With 19 terms, the middle one is \(T_{10}={}^{18}C_9\,x^9\left(-\dfrac1x\right)^9=-{}^{18}C_9\).
+
+**Answer: (B)**
+
+@@ 189 | MCQ | Permutations and Combinations | Selection of Committees | E
+From 4 gentlemen and 6 ladies, a committee of five is to be selected. The number of ways, in which the committee can be formed so that gentlemen are in majority, is
+(A) 60
+(B) 66
+(C) 90
+(D) 140
+==
+Gentlemen in majority means 3 or 4 of them.
+
+3 gentlemen, 2 ladies: \(\binom43\binom62=4\times15=60\). 4 gentlemen, 1 lady: \(\binom44\binom61=6\).
+
+Total \(=66\).
+
+**Answer: (B)**
+
+@@ 190 | MCQ | Binomial Theorem | General Term | E
+If the \(k^{\text{th}}\) term in the expansion of \(\left(\dfrac x3-\dfrac{2}{x^2}\right)^{10}\) is a constant multiple of \(x^4\), then \(k\) is equal to
+(A) 2
+(B) 3
+(C) 4
+(D) 5
+==
+\(T_{r+1}={}^{10}C_r\left(\dfrac x3\right)^{10-r}\left(-\dfrac2{x^2}\right)^r\) carries \(x^{10-3r}\).
+
+\(10-3r=4\) gives \(r=2\), so it is the 3rd term: \(k=3\).
+
+**Answer: (B)**
+
+@@ 191 | MCQ | Determinants | Polynomial Determinants | M
+If \(A=\begin{vmatrix}x-1&5x&7\\x^2-1&x-1&8\\2x&3x&0\end{vmatrix}=ax^3+bx^2+cx+d\), then the value of \(c\) is equal to
+(A) \(-1\)
+(B) 12
+(C) 15
+(D) 17
+==
+Expand along the first row:
+
+\((x-1)(0-24x)-5x(0-16x)+7\left[3x(x^2-1)-2x(x-1)\right]\)
+
+\(=-24x^2+24x+80x^2+21x^3-14x^2-7x=21x^3+42x^2+17x\).
+
+So \(c=17\).
+
+**Answer: (D)**
+
+@@ 192 | MCQ | Sequences and Series | Exponential Series | M
+The sum of the series \(1+\dfrac{3}{2!}+\dfrac{7}{3!}+\dfrac{15}{4!}+\cdots+\infty\) is
+(A) \(e(e+1)\)
+(B) \(e(e-1)\)
+(C) \(e(1-e)\)
+(D) \(3e\)
+==
+The \(n\)th term is \(\dfrac{2^n-1}{n!}\) for \(n\ge1\).
+
+\(\displaystyle\sum_{n\ge1}\frac{2^n}{n!}-\sum_{n\ge1}\frac{1}{n!}=(e^2-1)-(e-1)=e^2-e=e(e-1)\).
+
+**Answer: (B)**
+
+@@ 193 | MCQ | Sequences and Series | Exponential Series | M
+The sum of the series \(\displaystyle\sum_{n=1}^{\infty}\frac{n^2+n+1}{n!}\) is
+(A) \(3e\)
+(B) \(\dfrac32e\)
+(C) \(2e\)
+(D) \(4e\)
+==
+For \(n\ge1\): \(\displaystyle\sum\frac{n^2}{n!}=2e\), \(\displaystyle\sum\frac{n}{n!}=e\), \(\displaystyle\sum\frac{1}{n!}=e-1\).
+
+So the sum from \(n=1\) is \(4e-1\). Starting from \(n=0\) adds the term 1 and gives \(4e\).
+
+**Answer: (D)**
+
+@@ 194 | MCQ | Relations and Functions | Range and Onto Functions | E
+If the function \(f:R\to A\) given by \(f(x)=\dfrac{x^2}{x^2+1}\) is a surjection, then \(A\) is equal to
+(A) \(R\)
+(B) [0, 1]
+(C) [0, 1)
+(D) (0, 1)
+==
+\(f(x)=1-\dfrac{1}{x^2+1}\). It equals 0 at \(x=0\) and approaches 1 but never reaches it.
+
+So the range is \([0,1)\), and \(f\) is onto exactly when \(A=[0,1)\).
+
+**Answer: (C)**
+
+@@ 195 | MCQ | Relations and Functions | Types of Relations | E
+Let \(R\) be the relation over the set of integers defined by \((x, y)\in R\Leftrightarrow|x-y|\le1\). Then \(R\) is
+(A) reflexive and transitive
+(B) reflexive and symmetric
+(C) symmetric and not transitive
+(D) an equivalence relation
+==
+\(|x-x|=0\le1\): reflexive. \(|x-y|=|y-x|\): symmetric.
+
+\((0,1)\) and \((1,2)\) are in \(R\) but \((0,2)\) is not, so \(R\) is not transitive.
+
+So \(R\) is reflexive and symmetric but not transitive. Both (B) and (C) are true statements.
+
+**Answer: (C)**
+
+@@ 196 | MCQ | Probability | Conditional Probability | M
+One ticket is selected at random from 50 tickets numbered 00, 01, . . . , 50. Then, the probability that the sum of the digits on the selected ticket is 8, given that the product of these digits is zero, equals
+(A) \(\dfrac{1}{14}\)
+(B) \(\dfrac17\)
+(C) \(\dfrac{5}{14}\)
+(D) \(\dfrac{1}{50}\)
+==
+Read as the 50 tickets 00 to 49. Digit product zero: 00 to 09 and 10, 20, 30, 40, that is 14 tickets.
+
+Of these, only 08 has digit sum 8.
+
+Probability \(=\dfrac{1}{14}\).
+
+**Answer: (A)**
+
+@@ 197 | MCQ | Probability | Binomial Distribution | E
+If probability of a defective bolt is 0.1, then mean and standard deviation of distribution of bolts in a total of 400 are
+(A) 30, 3
+(B) 40, 5
+(C) 30, 4
+(D) 40, 6
+==
+Binomial with \(n=400\), \(p=0.1\): mean \(np=40\), variance \(npq=400\times0.1\times0.9=36\), standard deviation 6.
+
+**Answer: (D)**
+
+@@ 198 | MCQ | Determinants | Polynomial Determinants | E
+Let \(a, b, c, d, e, f\) be independent of \(x\). If \(\begin{vmatrix}x^3-4x&x+3&x-2\\x-2&5x&x-1\\x-3&x+2&4x\end{vmatrix}=ax^5+bx^4+cx^3+dx^2+ex+f\) is true, then the value of \(f\) is
+(A) 0
+(B) 15
+(C) 17
+(D) 19
+==
+Put \(x=0\): \(f=\begin{vmatrix}0&3&-2\\-2&0&-1\\-3&2&0\end{vmatrix}\).
+
+\(=0-3(0-3)+(-2)(-4-0)=9+8=17\).
+
+**Answer: (C)**
+
+@@ 199 | MCQ | Trigonometric Identities | Compound Angles | H
+If \(\cos(x-y)\), \(\cos x\) and \(\cos(x+y)\) are in Harmonic Progression, then \(\cos x\cdot\sec\left(\dfrac y2\right)\) is equal to
+(A) \(\pm1\)
+(B) \(\pm2\)
+(C) \(\pm\sqrt3\)
+(D) \(\pm\sqrt2\)
+==
+HP: \(\dfrac{2}{\cos x}=\dfrac{1}{\cos(x-y)}+\dfrac{1}{\cos(x+y)}=\dfrac{2\cos x\cos y}{\cos^2x-\sin^2y}\).
+
+So \(\cos^2x-\sin^2y=\cos^2x\cos y\), giving \(\cos^2x(1-\cos y)=\sin^2y=(1-\cos y)(1+\cos y)\).
+
+For \(\cos y\neq1\): \(\cos^2x=1+\cos y=2\cos^2\dfrac y2\), so \(\cos x\sec\dfrac y2=\pm\sqrt2\).
+
+**Answer: (D)**
+
+@@ 200 | MCQ | Trigonometric Equations | Quadratic in sin x | M
+If \(\sin^2x+a\sin x+1=0\) has no real solutions, then
+(A) \(|a|\ge2\)
+(B) \(|a|\ge1\)
+(C) \(|a|<2\)
+(D) \(|a|>2\)
+==
+Let \(t=\sin x\in[-1,1]\), \(t\neq0\). The equation becomes \(t+\dfrac1t=-a\).
+
+On \([-1,0)\cup(0,1]\), \(t+\dfrac1t\) takes exactly the values with \(|t+\tfrac1t|\ge2\). So a solution exists if and only if \(|a|\ge2\).
+
+No real solution: \(|a|<2\).
+
+**Answer: (C)**
+
+@@ 201 | MCQ | Properties of Triangle | Area of a Triangle | M
+The area of the \(\Delta\) is \(a^2-(b-c)^2\). Then
+(A) \(a^2, b^2, c^2\) are in Arithmetic Progression
+(B) \(a, b, c\) are in Arithmetic Progression
+(C) \(\cos A, \cos B, \cos C\) are in Arithmetic Progression
+(D) \(\sin A, \sin B, \sin C\) are in Arithmetic Progression
+==
+\(a^2-(b-c)^2=2bc(1-\cos A)\), and the area is \(\dfrac12bc\sin A\).
+
+Equating gives \(\sin A=4(1-\cos A)\), that is \(\tan\dfrac A2=\dfrac14\). This fixes angle \(A\) only; \(B\) and \(C\) can still vary, so none of the four progressions follows.
+
+**Answer: (A)**
+
+@@ 202 | MCQ | Trigonometric Equations | Range of a sin x + b cos x | E
+The equation \(\sqrt3\sin x+\cos x=4\) has
+(A) only one solution
+(B) two solutions
+(C) infinitely many solutions
+(D) no solution
+==
+\(\sqrt3\sin x+\cos x=2\sin\left(x+\dfrac{\pi}{6}\right)\), which never exceeds 2.
+
+So it can never equal 4: no solution.
+
+**Answer: (D)**
+
+@@ 203 | MCQ | Inverse Trigonometric Functions | Sum of Inverse Tangents | E
+If \(\tan^{-1}\left(\dfrac ax\right)+\tan^{-1}\left(\dfrac bx\right)=\dfrac{\pi}{2}\), then \(x\) is equal to
+(A) \(\sqrt{ab}\)
+(B) \(\sqrt{2ab}\)
+(C) \(2ab\)
+(D) \(ab\)
+==
+Two inverse tangents add to \(\dfrac{\pi}{2}\) when their arguments are reciprocals: \(\dfrac ax\cdot\dfrac bx=1\).
+
+So \(x^2=ab\) and \(x=\sqrt{ab}\).
+
+**Answer: (A)**
+
+@@ 204 | MCQ | Differentiation | Logarithmic Differentiation | M
+If \(x^y\,y^x=100\), then \(\dfrac{dy}{dx}\) is equal to
+(A) \(-\dfrac{y(y+x\log x)}{x(y\log x+x)}\)
+(B) \(-\dfrac{y(x+y)\log x}{x(x\log y+y)}\)
+(C) \(-\dfrac yx\)
+(D) \(-\dfrac xy\)
+==
+Take logs: \(y\log x+x\log y=\log 100\).
+
+Differentiate: \(y'\log x+\dfrac yx+\log y+\dfrac xy\,y'=0\), so \(y'\left(\log x+\dfrac xy\right)=-\left(\log y+\dfrac yx\right)\).
+
+Hence \(\dfrac{dy}{dx}=-\dfrac{y(y+x\log y)}{x(y\log x+x)}\). This is option (A) with \(\log y\) in place of the printed \(\log x\) in its numerator.
+
+**Answer: (A)**
+
+@@ 205 | MCQ | Application of Derivatives | Increasing and Decreasing Functions | M
+If \(f(x)=2x^3+9x^2+\lambda x+20\) is a decreasing function of \(x\) in the largest possible interval \((-2,-1)\), then \(\lambda\) is equal to
+(A) 12
+(B) \(-12\)
+(C) 6
+(D) \(-6\)
+==
+\(f'(x)=6x^2+18x+\lambda\) must be negative exactly on \((-2,-1)\), so its roots are \(-2\) and \(-1\).
+
+\(6(x+2)(x+1)=6x^2+18x+12\), so \(\lambda=12\).
+
+**Answer: (A)**
+
+@@ 206 | MCQ | Definite Integration | Greatest Integer Function | E
+\(\displaystyle\int_{-2}^{2}\big|[x]\big|\,dx\) is equal to
+(A) 1
+(B) 2
+(C) 4
+(D) 5
+==
+On \([-2,-1)\), \(|[x]|=2\); on \([-1,0)\), 1; on \([0,1)\), 0; on \([1,2)\), 1.
+
+Each piece has length 1, so the integral is \(2+1+0+1=4\).
+
+**Answer: (C)**
+
+@@ 207 | MCQ | Straight Lines | Maximum of a Difference of Distances | H
+Consider the points \(A(-3, 0)\) and \(B(0, 4)\). Let \(P\) be a point on the line \(2x-3y-12=0\) and such that \(|PA-PB|\) is maximum. Then \(P\) is
+(A) \((12,-2)\)
+(B) \((-2, 12)\)
+(C) \((-12,-12)\)
+(D) \((12, 12)\)
+==
+\(2x-3y-12\) is \(-18\) at \(A\) and \(-24\) at \(B\): both points are on the same side of the line.
+
+\(|PA-PB|\le AB\), with equality when \(P\), \(A\), \(B\) are collinear. So \(P\) is where line \(AB\) meets the given line.
+
+Line \(AB\): \(4x-3y+12=0\). Subtracting from \(2x-3y-12=0\) gives \(2x+24=0\), so \(x=-12\), \(y=-12\).
+
+**Answer: (C)**
+
+@@ 208 | MCQ | Three Dimensional Geometry | Centroid of a Tetrahedron | E
+If centroid of tetrahedron \(OABC\), where \(A, B, C\) are given by \((a, 1, 2)\), \((2, b, 3)\) and \((3, 1, c)\) respectively be \((1, 2, -1)\), then distance of \(P(a, b, c)\) from origin is equal to
+(A) \(\sqrt{107}\)
+(B) \(\sqrt{114}\)
+(C) \(\sqrt{109}\)
+(D) \(\sqrt{118}\)
+==
+The centroid is the average of the four vertices: \(\dfrac{a+5}{4}=1\), \(\dfrac{b+2}{4}=2\), \(\dfrac{c+5}{4}=-1\).
+
+So \(a=-1\), \(b=6\), \(c=-9\), and \(OP=\sqrt{1+36+81}=\sqrt{118}\).
+
+**Answer: (D)**
+
+@@ 209 | MCQ | Relations and Functions | Composition of Functions | M
+Let \(f(x)\) and \(g(x)\) be two functions such that \(g(x)=x-\dfrac1x\) and \(f\circ g(x)=x^3-\dfrac{1}{x^3}\). Then \(f'(x)\) is
+(A) \(x^2+3\)
+(B) \(\dfrac{1}{x^2}+2\)
+(C) \(3x^2+3\)
+(D) \(3x^2-3\)
+==
+\(x^3-\dfrac1{x^3}=\left(x-\dfrac1x\right)^3+3\left(x-\dfrac1x\right)\).
+
+So \(f(t)=t^3+3t\) and \(f'(x)=3x^2+3\).
+
+**Answer: (C)**
+
+@@ 210 | MCQ | Vector Algebra | Angle Between Vectors | M
+A vector which makes equal angles with the vectors \(\dfrac13\left(\hat i-2\hat j+2\hat k\right)\), \(\dfrac15\left(-4\hat i-3\hat k\right)\), \(\hat j\) is
+(A) \(5\hat i+\hat j+5\hat k\)
+(B) \(-5\hat i+\hat j+5\hat k\)
+(C) \(5\hat i-\hat j-\hat k\)
+(D) \(5\hat i+\hat j-5\hat k\)
+==
+All three given vectors are unit vectors, so a vector makes equal angles with them when its dot products with them are equal.
+
+For \(-5\hat i+\hat j+5\hat k\): \(\dfrac{-5-2+10}{3}=1\), \(\dfrac{20-15}{5}=1\), and with \(\hat j\) it is 1. All equal.
+
+For (A) the first dot product is \(\dfrac{13}{3}\neq1\), and (C), (D) fail similarly.
+
+**Answer: (B)**
+
+@@ 211 | MCQ | Plane Geometry | Angle in a Semicircle | M
+Let \(AB\) be a diameter of a circle of radius 5 cm. Let \(P\) and \(Q\) be the two points on the circle so that the length of \(PB\) is 6 cm, and the length of \(AB\) is twice that of \(AQ\). Then the length, \(QB\) is nearest to
+(A) 9.1 cm
+(B) 7.8 cm
+(C) 9.3 cm
+(D) 8.5 cm
+==
+\(AB=10\) and \(AQ=5\). The angle in a semicircle is a right angle, so \(\angle AQB=90^\circ\).
+
+\(QB=\sqrt{10^2-5^2}=\sqrt{75}\approx8.66\) cm, nearest to 8.5 cm.
+
+If instead \(AB\) is twice \(PQ\), as the given \(PB=6\) cm suggests: \(P\) is at a central angle of about \(73.7^\circ\) from \(B\) (since \(PB=10\sin\frac{\theta}{2}=6\)), \(PQ=5\) adds \(60^\circ\), and \(QB=10\sin 66.9^\circ\approx9.2\) cm, nearest to 9.1 cm.
+
+**Answer: (A)**
+
+@@ 212 | MCQ | Conic Sections | Intersection of Circle and Ellipse | M
+If \(A=\{(x, y): x^2+y^2=25\}\) and \(B=\{(x, y): x^2+9y^2=144\}\) then number of points in \(A\cap B\) is
+(A) 1
+(B) 2
+(C) 4
+(D) 3
+==
+Subtract: \(8y^2=119\), so \(y^2=\dfrac{119}{8}\), and \(x^2=25-\dfrac{119}{8}=\dfrac{81}{8}>0\).
+
+Both \(x\) and \(y\) take two non-zero values each, giving 4 points.
+
+**Answer: (C)**
+
+@@ 213 | MCQ | Inequalities | AM-GM Inequality | E
+Let \(xy=c^2\). Then the minimum value of \(a^2x+b^2y\) is
+(A) \(2abc\)
+(B) 2
+(C) \(a^2b^2c^2\)
+(D) \(a^2b^2c^4\)
+==
+For positive \(x, y\), AM-GM gives \(a^2x+b^2y\ge2\sqrt{a^2b^2xy}=2abc\).
+
+**Answer: (A)**
+
+@@ 214 | MCQ | Complex Numbers | Geometry of Complex Numbers | M
+For complex numbers \(z_1, z_2\), let \(|z_1|=12\) and \(|z_2-3-4i|=5\). Then the minimum value of \(|z_1-z_2|\) is
+(A) 0
+(B) 2
+(C) 7
+(D) 17
+==
+\(z_1\) lies on the circle of radius 12 about 0; \(z_2\) on the circle of radius 5 about \(3+4i\), whose centre is 5 from the origin.
+
+The farthest point of the small circle from 0 is at distance \(5+5=10<12\), so it lies inside the big one. The least gap is \(12-10=2\).
+
+**Answer: (B)**
+
+@@ 215 | MCQ | Polynomials | Reciprocal Equations | H
+The number of points where the curve \(f(x)=e^{8x}-e^{6x}-3e^{4x}-e^{2x}+1\), \(x\in R\) cuts \(x\)-axis, is equal to
+(A) 0
+(B) 2
+(C) 1
+(D) 8
+==
+Let \(t=e^{2x}>0\): \(t^4-t^3-3t^2-t+1=0\). Divide by \(t^2\): \(\left(t^2+\dfrac1{t^2}\right)-\left(t+\dfrac1t\right)-3=0\).
+
+With \(u=t+\dfrac1t\ge2\): \(u^2-u-5=0\), so \(u=\dfrac{1+\sqrt{21}}{2}\approx2.79\) (the other root is negative).
+
+\(t+\dfrac1t=u>2\) has two positive roots \(t\), each giving one \(x\). So the curve cuts the \(x\)-axis at 2 points.
+
+**Answer: (B)**
+
+@@ 216 | MCQ | Sequences and Series | Telescoping Sums | M
+If \(a_n=\dfrac{-2}{4n^2-16n+15}\) then \(a_1+a_2+\cdots+a_{25}\) is equal to
+(A) \(\dfrac{51}{144}\)
+(B) \(\dfrac{48}{138}\)
+(C) \(\dfrac{50}{141}\)
+(D) \(\dfrac{52}{147}\)
+==
+\(4n^2-16n+15=(2n-5)(2n-3)\), so \(a_n=\dfrac{1}{2n-3}-\dfrac{1}{2n-5}\).
+
+The sum telescopes: \(\dfrac{1}{2(25)-3}-\dfrac{1}{2(1)-5}=\dfrac1{47}+\dfrac13=\dfrac{50}{141}\).
+
+**Answer: (C)**
+
+@@ 217 | MCQ | Trigonometric Identities | Maximum and Minimum Values | E
+The maximum and minimum values of \(f(x)=3\sin^2x+4\cos^2x\) is
+(A) \(\{-4, -3\}\)
+(B) \(\{7, 3\}\)
+(C) \(\{4, -3\}\)
+(D) \(\{4, 3\}\)
+==
+\(f(x)=3+\cos^2x\), and \(0\le\cos^2x\le1\). So the maximum is 4 and the minimum is 3.
+
+**Answer: (D)**
+
+@@ 218 | MCQ | Limits and Continuity | Left and Right Hand Limits | M
+The value of \(\displaystyle\lim_{x\to0}\frac{e^x-1}{\sqrt{1-\cos x}}\) is equal to
+(A) \(\dfrac{1}{\sqrt2}\)
+(B) \(-\sqrt2\)
+(C) \(\sqrt2\)
+(D) Does not exist
+==
+\(\sqrt{1-\cos x}=\sqrt2\,\left|\sin\dfrac x2\right|\approx\dfrac{|x|}{\sqrt2}\), and \(e^x-1\approx x\).
+
+So the ratio tends to \(\sqrt2\) from the right and \(-\sqrt2\) from the left. The limit does not exist.
+
+**Answer: (D)**
+
+@@ 219 | MCQ | Probability | Binomial Distribution | M
+Let a dice be rolled \(n\) times. The probability of getting odd numbers seven times be equal to the probability of getting odd numbers nine times. If the probability of getting even number twice is \(\dfrac{p}{2^{15}}\), then \(p\) is equal to
+(A) 60
+(B) 30
+(C) 15
+(D) 90
+==
+With \(p=q=\dfrac12\), \(\binom n7=\binom n9\), so \(n=16\).
+
+\(P(\text{even twice})=\binom{16}{2}\dfrac{1}{2^{16}}=\dfrac{120}{2^{16}}=\dfrac{60}{2^{15}}\), so \(p=60\).
+
+**Answer: (A)**
+
+@@ 220 | MCQ | Relations and Functions | Polynomial Functions | E
+Let \(f(x)=2x^n+\lambda\), \(\lambda\in R\), \(n\in N\), and \(f(4)=133\), \(f(5)=255\). Then \(f(2)-f(1)\) is equal to
+(A) 60
+(B) 15
+(C) 12
+(D) 14
+==
+\(f(5)-f(4)=2(5^n-4^n)=122\), so \(5^n-4^n=61\), giving \(n=3\).
+
+\(f(2)-f(1)=2(2^3-1)=14\).
+
+**Answer: (D)**
+
+@@ 221 | MCQ | Complex Numbers | Equations with Modulus | E
+The solution of equation \(|z|-z=1+2i\) is
+(A) \(\dfrac32+2i\)
+(B) \(\dfrac32-2i\)
+(C) \(3-2i\)
+(D) \(3+2i\)
+==
+Let \(z=x+iy\). Then \(\sqrt{x^2+y^2}-x=1\) and \(-y=2\), so \(y=-2\).
+
+\(\sqrt{x^2+4}=x+1\) gives \(x^2+4=x^2+2x+1\), so \(x=\dfrac32\). Hence \(z=\dfrac32-2i\).
+
+**Answer: (B)**
+
+@@ 222 | MCQ | Limits and Continuity | Limit of a Product | M
+\(\displaystyle\lim_{n\to\infty}\left\{\left(2^{\frac12}-2^{\frac13}\right)\left(2^{\frac12}-2^{\frac15}\right)\cdots\left(2^{\frac12}-2^{\frac{1}{2n+1}}\right)\right\}\) is equal to
+(A) 0
+(B) \(\dfrac{1}{\sqrt2}\)
+(C) \(\sqrt2\)
+(D) 1
+==
+Each factor lies between 0 and \(\sqrt2-1\approx0.414\), since \(1<2^{\frac{1}{2k+1}}\le2^{\frac13}\).
+
+So the product is at most \((\sqrt2-1)^n\to0\). The limit is 0.
+
+**Answer: (A)**
+
+@@ 223 | MCQ | Differential Equations | Equations Reducible to Linear Form | H
+If the solution curve \(f(x, y)=0\) of the differential equation \((1+\log_e x)\dfrac{dy}{dx}-x\log_e x=e^y\), \(x>0\), passes through the point (1, 0), then arbitrary constant \(c\) in the solution is equal to
+(A) \(-2\)
+(B) \(-1\)
+(C) 1
+(D) 0
+==
+Read with \(\dfrac{dx}{dy}\) in place of \(\dfrac{dy}{dx}\) (the standard form of this question): \((1+\log x)\dfrac{dx}{dy}-x\log x=e^y\).
+
+Put \(t=x\log x\); then \(\dfrac{dt}{dy}=(1+\log x)\dfrac{dx}{dy}\), so \(\dfrac{dt}{dy}-t=e^y\).
+
+Multiply by \(e^{-y}\): \(\dfrac{d}{dy}\left(te^{-y}\right)=1\), so \(x\log x=(y+c)e^y\).
+
+At \((1,0)\): \(0=c\).
+
+**Answer: (D)**
+
+@@ 224 | MCQ | Vector Algebra | Cross Product and Projection | M
+Let \(\vec a=p\hat i+\hat j-\hat k\) and \(\vec b=2\hat i+\hat j-p\hat k\), \(p>0\). If the projection of \(\vec a\times\vec b\) on the vector \(-\hat i+2\hat j-2\hat k\) is 30, then \(p\) is equal to
+(A) 8
+(B) \(\dfrac{15}{2}\)
+(C) 7
+(D) \(\dfrac{13}{2}\)
+==
+\(\vec a\times\vec b=(1-p)\hat i+(p^2-2)\hat j+(p-2)\hat k\).
+
+Dot with \((-1,2,-2)\): \(-(1-p)+2(p^2-2)-2(p-2)=2p^2-p-1\). The vector has length 3.
+
+\(\dfrac{2p^2-p-1}{3}=30\) gives \(2p^2-p-91=0\), so \(p=\dfrac{1+27}{4}=7\) (taking \(p>0\)).
+
+**Answer: (C)**
+
+@@ 225 | MCQ | Sequences and Series | Infinite Geometric Series | E
+The product \((16)(16)^{\frac13}(16)^{\frac19}\cdots\infty\) is equal to
+(A) 64
+(B) 16
+(C) 32
+(D) 0
+==
+The exponents form a GP: \(1+\dfrac13+\dfrac19+\cdots=\dfrac{1}{1-\frac13}=\dfrac32\).
+
+So the product is \(16^{3/2}=64\).
+
+**Answer: (A)**
