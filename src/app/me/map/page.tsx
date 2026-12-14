@@ -23,7 +23,8 @@ import { loadMeHeader } from "@/lib/me/header";
 import { mapExamFor } from "@/lib/me/progress";
 import { segments } from "@/lib/me/charts";
 import SegmentBar from "@/components/me/SegmentBar";
-import { buildMapNav } from "@/lib/me/mapNav";
+import { buildMapNav, focusExamRow } from "@/lib/me/mapNav";
+import { getExamBySlug } from "@/lib/exam/examContext";
 import { subjectSyllabus } from "@/lib/me/syllabus";
 import { rankNotStarted } from "@/lib/me/startNext";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
@@ -107,12 +108,25 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
           return [];
         })
     : [];
-  const nav = buildMapNav({
-    lanes,
-    latestExam: latestEvidenceExam(perf, practice),
-    want: { exam: mf.exam, subject: searchParams.subject },
-    index,
-  });
+  // The Focus chips as the header shows them (2+ exams), so the Map's exam
+  // row under "All" is those exams by those labels, not every exam answered in.
+  const labelOf = new Map((header?.examLinks ?? []).map((l) => [l.slug, l.label]));
+  const focusChips =
+    header && header.focus.switchable
+      ? header.focus.options.flatMap((slug) => {
+          const e = getExamBySlug(slug);
+          return e ? [{ examName: e.examName, label: labelOf.get(slug) ?? e.displayName }] : [];
+        })
+      : [];
+  const latestExam = latestEvidenceExam(perf, practice);
+  let nav = buildMapNav({ lanes, latestExam, want: { exam: mf.exam, subject: searchParams.subject }, index });
+  // No link named an exam and the map's own pick is outside Focus: open the
+  // first Focus exam instead, so the lit pill is one of the row's.
+  const firstRow = focusExamRow({ navExams: nav.exams, focus: focusChips, selectedExam: nav.selectedExam });
+  if (!mf.exam && firstRow.defaultExam && firstRow.defaultExam !== nav.selectedExam) {
+    nav = buildMapNav({ lanes, latestExam, want: { exam: firstRow.defaultExam, subject: searchParams.subject }, index });
+  }
+  const examRow = focusExamRow({ navExams: nav.exams, focus: focusChips, selectedExam: nav.selectedExam });
   const lane = nav.selected?.lane ?? null;
   const map = lane ? buildMasteryMap(lane) : null;
   const line =
@@ -161,11 +175,15 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
         ) : (
           <>
             {/* Exam, then subject — the same two-row picker /performance uses. */}
-            {mf.showExamRow && nav.exams.length > 1 && (
+            {mf.showExamRow && examRow.pills.length > 1 && (
               <nav aria-label="Exam" className="flex flex-wrap gap-2">
-                {nav.exams.map((e) => (
-                  <PickLink key={e} href={`/me/map?exam=${encodeURIComponent(e)}`} active={e === nav.selectedExam}>
-                    {e}
+                {examRow.pills.map((p) => (
+                  <PickLink
+                    key={p.exam}
+                    href={`/me/map?exam=${encodeURIComponent(p.exam)}`}
+                    active={p.exam === nav.selectedExam}
+                  >
+                    {p.label}
                   </PickLink>
                 ))}
               </nav>
