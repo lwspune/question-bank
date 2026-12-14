@@ -4326,6 +4326,11 @@ import {
   MPSCG_BIOLOGY_NOTES,
   MPSCG_BIOLOGY_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-general-science/biology/_data";
+import {
+  MPSCS_PHYSICS_CHAPTER,
+  MPSCS_PHYSICS_NOTES,
+  MPSCS_PHYSICS_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/physics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13894,6 +13899,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_BIOLOGY_CHAPTER,
     notes: MPSCG_BIOLOGY_NOTES,
     slugs: MPSCG_BIOLOGY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "physics",
+    chipLabel: "Physics notes",
+    chapter: MPSCS_PHYSICS_CHAPTER,
+    notes: MPSCS_PHYSICS_NOTES,
+    slugs: MPSCS_PHYSICS_SLUGS,
   },
 ];
 

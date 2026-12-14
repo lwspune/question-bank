@@ -18292,5 +18292,29 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 30,
       "traps": 60
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "physics",
+    "chipLabel": "Physics notes",
+    "slugs": [
+      "mpscs-ph-light",
+      "mpscs-ph-sound",
+      "mpscs-ph-em-waves",
+      "mpscs-ph-space",
+      "mpscs-ph-mechanics",
+      "mpscs-ph-matter-heat",
+      "mpscs-ph-electricity",
+      "mpscs-ph-nuclear"
+    ],
+    "chapterName": "Physics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 32
+    }
   }
 ];

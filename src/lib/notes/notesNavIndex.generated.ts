@@ -6359,5 +6359,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C General Science",
     "chapterSlug": "biology",
     "subtopicCount": 13
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "physics",
+    "subtopicCount": 8
   }
 ];
