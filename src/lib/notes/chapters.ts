@@ -4501,6 +4501,11 @@ import {
   CT_SC_EL_NOTES,
   CT_SC_EL_SLUGS,
 } from "@/app/notes/cbse-10-science/electricity/_data";
+import {
+  CT_SC_ME_CHAPTER,
+  CT_SC_ME_NOTES,
+  CT_SC_ME_SLUGS,
+} from "@/app/notes/cbse-10-science/magnetic-effects-of-electric-current/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14454,6 +14459,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SC_EL_CHAPTER,
     notes: CT_SC_EL_NOTES,
     slugs: CT_SC_EL_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "magnetic-effects-of-electric-current",
+    chipLabel: "Magnetic Effects of Electric Current notes",
+    chapter: CT_SC_ME_CHAPTER,
+    notes: CT_SC_ME_NOTES,
+    slugs: CT_SC_ME_SLUGS,
   },
 ];
 

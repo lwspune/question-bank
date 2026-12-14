@@ -19027,5 +19027,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 29
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "cts-me-field-lines",
+      "cts-me-straight-wire",
+      "cts-me-solenoid",
+      "cts-me-force",
+      "cts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 9,
+      "traps": 24
+    }
   }
 ];

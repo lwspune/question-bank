@@ -6604,5 +6604,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Science",
     "chapterSlug": "electricity",
     "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 5
   }
 ];

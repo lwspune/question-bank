@@ -948,4 +948,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-science/light-reflection-and-refraction": () => import("@/app/notes/cbse-10-science/light-reflection-and-refraction/_data").then((m) => ({ chapter: m.CT_SC_LR_CHAPTER, notes: m.CT_SC_LR_NOTES })),
   "cbse-10-science/the-human-eye-and-the-colourful-world": () => import("@/app/notes/cbse-10-science/the-human-eye-and-the-colourful-world/_data").then((m) => ({ chapter: m.CT_SC_EY_CHAPTER, notes: m.CT_SC_EY_NOTES })),
   "cbse-10-science/electricity": () => import("@/app/notes/cbse-10-science/electricity/_data").then((m) => ({ chapter: m.CT_SC_EL_CHAPTER, notes: m.CT_SC_EL_NOTES })),
+  "cbse-10-science/magnetic-effects-of-electric-current": () => import("@/app/notes/cbse-10-science/magnetic-effects-of-electric-current/_data").then((m) => ({ chapter: m.CT_SC_ME_CHAPTER, notes: m.CT_SC_ME_NOTES })),
 };

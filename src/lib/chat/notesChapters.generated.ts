@@ -947,4 +947,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-science/light-reflection-and-refraction","examName":"CBSE Class 10","chapterName":"Light — Reflection and Refraction","slugs":["cts-lr-reflection","cts-lr-mirrors","cts-lr-mirror-formula","cts-lr-refraction","cts-lr-refractive-index","cts-lr-lenses","cts-lr-lens-formula"]},
   {"key":"cbse-10-science/the-human-eye-and-the-colourful-world","examName":"CBSE Class 10","chapterName":"The Human Eye and the Colourful World","slugs":["cts-ey-eye","cts-ey-defects","cts-ey-prism","cts-ey-dispersion","cts-ey-atmospheric","cts-ey-scattering"]},
   {"key":"cbse-10-science/electricity","examName":"CBSE Class 10","chapterName":"Electricity","slugs":["cts-el-current","cts-el-potential","cts-el-ohm","cts-el-resistivity","cts-el-combinations","cts-el-heating","cts-el-power"]},
+  {"key":"cbse-10-science/magnetic-effects-of-electric-current","examName":"CBSE Class 10","chapterName":"Magnetic Effects of Electric Current","slugs":["cts-me-field-lines","cts-me-straight-wire","cts-me-solenoid","cts-me-force","cts-me-domestic"]},
 ];
