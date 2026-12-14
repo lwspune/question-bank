@@ -137,4 +137,91 @@ describe.skipIf(!HAS_LIBS)("pages.py", () => {
     const count = python(["-c", "import fitz,sys; print(fitz.open(sys.argv[1]).page_count)", join(dir, "preview", "report.pdf")]);
     expect(Number(count.stdout.trim())).toBeGreaterThanOrEqual(4); // summary page(s) + 3 marked pages
   });
+
+  // A sheet written in Hindi is marked in Hindi (GRADING.md). Segoe UI has no
+  // Devanagari, and Pillow here has no text shaper (raqm), so a Hindi note drawn
+  // by Pillow split its joined letters (क्ष printed as क्‌ष). Notes and the
+  // report must draw Hindi in Nirmala UI through MuPDF, which shapes it.
+  describe("Hindi feedback", () => {
+    const HINDI_NOTE = "शुक्राणु क्षेत्र विद्युत";
+    const items: PaperItemRow[] = [1, 2].map((position) => ({
+      position,
+      printedNumber: String(position),
+      section: "A",
+      marks: 2,
+      alternativeTo: null,
+      partOf: null,
+      caseKey: null,
+      questionId: `q-${position}`,
+    }));
+    const file = {
+      submissionId: "s",
+      wentWell: "लेंस का प्रश्न पूरी तरह सही है।",
+      nextSteps: "हर समीकरण को संतुलित करें।",
+      grades: [
+        { position: 1, max: 2, outcome: "scored", awarded: 2, earned: "सही।", missing: "", cause: "", topic: "" },
+        { position: 2, max: 2, outcome: "scored", awarded: 1, earned: "विधि सही।", missing: "समीकरण संतुलित नहीं है।", cause: "careless", topic: "" },
+      ],
+      marks: [
+        { page: 1, position: 1, kind: "score", x: 80, y: 30 },
+        { page: 2, position: 2, kind: "note", x: 10, y: 50, text: HINDI_NOTE },
+        { page: 3, position: 2, kind: "score", x: 85, y: 50 },
+      ],
+    };
+
+    // Ink of the drawn note on page 2 (a blank white page), against the same
+    // text set by MuPDF in Nirmala UI at the note's pixel size.
+    const MEASURE = `
+import sys, fitz
+from PIL import Image
+page, size = sys.argv[1], int(sys.argv[3])
+def box(img):
+    px = img.load(); w, h = img.size
+    xs = [x for x in range(w) for y in range(0, h, 2) if px[x, y][0] > 150 and px[x, y][1] < 110]
+    return max(xs) - min(xs) if xs else 0
+drawn = box(Image.open(page).convert('RGB'))
+css = '@font-face {font-family: H; src: url(Nirmala.ttc);} body {font-family: H; font-size: %dpt; color: #d32f2f;}' % size
+story = fitz.Story(html='<p>' + sys.argv[2] + '</p>', user_css=css, archive=fitz.Archive('C:/Windows/Fonts'))
+doc = fitz.open(); w = fitz.DocumentWriter(sys.argv[4]); dev = w.begin_page(fitz.Rect(0, 0, 2000, 200))
+story.place(fitz.Rect(0, 0, 2000, 200)); story.draw(dev); w.end_page(); w.close()
+pix = fitz.open(sys.argv[4])[0].get_pixmap(dpi=72)
+ref = box(Image.frombytes('RGB', (pix.width, pix.height), pix.samples))
+print(drawn, ref)
+`;
+
+    it("draws a Hindi page note with its letters joined, as Nirmala UI sets them", () => {
+      run("prepare", dir);
+      const check = checkSheet({ items, totalMarks: 4, file, pageCount: 3 });
+      if (!check.ok) throw new Error(check.errors.join("\n"));
+      writeFileSync(join(dir, "preview", "marks.json"), check.payloadJson);
+      run("draw", dir);
+      const size = Math.floor(1240 * 0.024); // the note's font, by page width (page 2 is 1240 px wide)
+      const r = python(["-c", MEASURE, join(dir, "preview", "02.jpg"), HINDI_NOTE, String(size), join(dir, "ref.pdf")]);
+      if (r.status !== 0) throw new Error(r.stderr);
+      const [drawn, ref] = r.stdout.trim().split(" ").map(Number);
+      expect(ref).toBeGreaterThan(0);
+      expect(Math.abs(drawn - ref) / ref).toBeLessThan(0.08);
+    });
+
+    it("sets the report's Hindi in Nirmala UI, readable as text", () => {
+      const check = checkSheet({ items, totalMarks: 4, file, pageCount: 3 });
+      if (!check.ok) throw new Error(check.errors.join("\n"));
+      const payload = reportPayload({ title: "Test paper", gradedOn: "21 Oct 2026", totalMax: 4, check });
+      writeFileSync(join(dir, "preview", "report.json"), JSON.stringify(payload));
+      run("report", dir);
+      const r = python([
+        "-c",
+        "import fitz,sys,json; d=fitz.open(sys.argv[1]); print(json.dumps({'fonts': [f[3] for f in d.get_page_fonts(0)], 'text': d[0].get_text()}))",
+        join(dir, "preview", "report.pdf"),
+      ]);
+      if (r.status !== 0) throw new Error(r.stderr);
+      const out = JSON.parse(r.stdout);
+      expect(out.fonts.some((f: string) => f.includes("Nirmala"))).toBe(true);
+      // MuPDF's own fallback (Noto Serif Devanagari) means a run escaped the Hindi face.
+      expect(out.fonts.some((f: string) => f.includes("Devanagari"))).toBe(false);
+      // Text read back from shaped Hindi loses some joins (करें comes back mangled),
+      // so check a word without any.
+      expect(out.text).toContain("समीकरण");
+    });
+  });
 });

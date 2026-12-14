@@ -118,9 +118,10 @@ pen would leave them, so they can see *where* each mark went without asking.
   not over writing; use `to` to point from the note to the step.
 - A note says the same as `missing`, shorter. It describes the answer, never
   the student.
-- **Notes print in Segoe UI Symbol**: Greek, ≠, ⇒, √, π and superscript digits
-  (x², m₁) are fine; superscript letters (xⁿ) print as boxes, so write "x to
-  the n" or the value. Check every note in the preview.
+- **Notes print in Segoe UI, Hindi in Nirmala UI**, both set by MuPDF (which
+  joins Hindi letters; Pillow here cannot). Greek, ≠, ⇒, √, π and superscript
+  digits (x², m₁) are fine; superscript letters (xⁿ) may print as boxes, so
+  write "x to the n" or the value. Check every note in the preview.
 
 ## Marking rules
 
@@ -210,7 +211,11 @@ be the same in every session.
 
 ## Feedback style
 
-- Plain English, short sentences, at most two per field. No em dashes.
+- **Write in the language the sheet is written in** (owner, 2026-12-14): a
+  sheet answered in Hindi gets every field and every page note in Hindi. Keep
+  science terms the student's book uses (अपवर्तन, समीकरण), and formulas and
+  units as symbols (2ZnS + 3O₂, W, kWh). An English sheet stays in English.
+- Plain words, short sentences, at most two per field. No em dashes.
 - **Write maths as plain text and symbols (Δu ≠ 0, x², √2, π/4), never LaTeX.**
   The feedback is printed in the report PDF, which shows LaTeX as raw code.
 - Name the exact step: "The integral of sec²x is tan x, not sec x tan x", not
@@ -268,6 +273,12 @@ identifying into the repo, this file or a commit. Ledger entries are general
 ## Ledger
 
 Newest first. One line each: date, rule or learning, and why.
+
+- 2026-12-14: Feedback goes in the sheet's own language (owner): the first
+  Hindi-medium sheet was nearly sent in English. Page notes and the report set
+  Hindi in Nirmala UI through MuPDF; Pillow (no raqm) split joined letters.
+  Text copied back out of the report PDF loses some joins (करें): a PDF quirk,
+  the printed page is right.
 
 - 2026-10-22: Where answers are listed one per line (an MCQ column), leave out
   the ticks and give each row only its score, kept beside the answer it belongs
