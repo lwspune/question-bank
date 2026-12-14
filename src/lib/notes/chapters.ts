@@ -4386,6 +4386,11 @@ import {
   MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES,
   MPSCS_UNION_AND_STATE_GOVERNMENT_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/union-and-state-government/_data";
+import {
+  MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER,
+  MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES,
+  MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/constitutional-and-statutory-bodies/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14086,6 +14091,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER,
     notes: MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES,
     slugs: MPSCS_UNION_AND_STATE_GOVERNMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "constitutional-and-statutory-bodies",
+    chipLabel: "Constitutional and Statutory Bodies notes",
+    chapter: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER,
+    notes: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES,
+    slugs: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_SLUGS,
   },
 ];
 

@@ -6443,5 +6443,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Polity",
     "chapterSlug": "union-and-state-government",
     "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "constitutional-and-statutory-bodies",
+    "subtopicCount": 3
   }
 ];

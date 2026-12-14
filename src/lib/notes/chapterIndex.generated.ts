@@ -18551,5 +18551,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 12,
       "traps": 24
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "constitutional-and-statutory-bodies",
+    "chipLabel": "Constitutional and Statutory Bodies notes",
+    "slugs": [
+      "mpscs-cb-commissions",
+      "mpscs-cb-welfare",
+      "mpscs-cb-bodies"
+    ],
+    "chapterName": "Constitutional and Statutory Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
   }
 ];

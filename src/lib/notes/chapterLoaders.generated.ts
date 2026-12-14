@@ -925,4 +925,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-polity/political-theory": () => import("@/app/notes/mpsc-group-b-c-polity/political-theory/_data").then((m) => ({ chapter: m.MPSCG_POLITICAL_THEORY_CHAPTER, notes: m.MPSCG_POLITICAL_THEORY_NOTES })),
   "mpsc-state-services-polity/indian-constitution": () => import("@/app/notes/mpsc-state-services-polity/indian-constitution/_data").then((m) => ({ chapter: m.MPSCS_INDIAN_CONSTITUTION_CHAPTER, notes: m.MPSCS_INDIAN_CONSTITUTION_NOTES })),
   "mpsc-state-services-polity/union-and-state-government": () => import("@/app/notes/mpsc-state-services-polity/union-and-state-government/_data").then((m) => ({ chapter: m.MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER, notes: m.MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES })),
+  "mpsc-state-services-polity/constitutional-and-statutory-bodies": () => import("@/app/notes/mpsc-state-services-polity/constitutional-and-statutory-bodies/_data").then((m) => ({ chapter: m.MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER, notes: m.MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES })),
 };

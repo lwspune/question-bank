@@ -924,4 +924,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-group-b-c-polity/political-theory","examName":"MPSC Group B & C Prelims","chapterName":"Political Theory","slugs":["mpscg-pt-democracy"]},
   {"key":"mpsc-state-services-polity/indian-constitution","examName":"MPSC State Services Prelims","chapterName":"Indian Constitution","slugs":["mpscs-ic-assembly","mpscs-ic-sources","mpscs-ic-federal","mpscs-ic-rights","mpscs-ic-directives","mpscs-ic-emergency","mpscs-ic-amendments"]},
   {"key":"mpsc-state-services-polity/union-and-state-government","examName":"MPSC State Services Prelims","chapterName":"Union and State Government","slugs":["mpscs-ug-president","mpscs-ug-parliament","mpscs-ug-procedure","mpscs-ug-state","mpscs-ug-interstate"]},
+  {"key":"mpsc-state-services-polity/constitutional-and-statutory-bodies","examName":"MPSC State Services Prelims","chapterName":"Constitutional and Statutory Bodies","slugs":["mpscs-cb-commissions","mpscs-cb-welfare","mpscs-cb-bodies"]},
 ];
