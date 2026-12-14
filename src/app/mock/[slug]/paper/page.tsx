@@ -107,7 +107,7 @@ export default async function MockPaperPage(props: { params: Promise<Params> }) 
             {mock.totalQuestions} questions · {mock.totalMarks} marks · {Math.round(mock.durationSecs / 60)} minutes ·{" "}
             {bySection
               ? "each section marked as below"
-              : `${marking.correctValue} per correct answer, ${marking.hasPenalty ? `${marking.wrongValue} per wrong one` : "no negative marking"}`}
+              : `${marking.correctValue} per correct answer, ${marking.hasPenalty ? `${marking.wrongValue} per wrong one` : "no negative marking"}${marking.unattemptedValue !== "0" ? `, ${marking.unattemptedValue} per blank` : ""}`}
           </p>
           {bySection && (
             <ul className="mt-2 space-y-1 text-sm text-muted-foreground">

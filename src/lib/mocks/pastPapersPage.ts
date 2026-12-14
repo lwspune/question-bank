@@ -109,12 +109,13 @@ const SHARES: readonly [number, string][] = [
 ];
 
 /** "+2.5 for a right answer, -0.83 for a wrong one (a third of its marks)". */
-export function markingLine(m: { correct: number; wrong: number }): string {
+export function markingLine(m: { correct: number; wrong: number; blank?: number }): string {
   const right = `+${fmt(m.correct)} for a right answer`;
-  if (m.wrong === 0) return `${right}, nothing lost for a wrong one`;
+  const blank = m.blank ? `, +${fmt(m.blank)} for a blank` : "";
+  if (m.wrong === 0) return `${right}, nothing lost for a wrong one${blank}`;
   const ratio = Math.abs(m.wrong) / m.correct;
   const share = SHARES.find(([r]) => Math.abs(r - ratio) < 0.01)?.[1];
-  return `${right}, ${fmt(m.wrong)} for a wrong one${share ? ` (${share})` : ""}`;
+  return `${right}, ${fmt(m.wrong)} for a wrong one${share ? ` (${share})` : ""}${blank}`;
 }
 
 export type PaperFact = {

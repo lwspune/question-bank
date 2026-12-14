@@ -470,6 +470,7 @@ export default function MockRunner({
             </h1>
             <span className="font-mono text-xs text-muted-foreground">
               +{q.marks} / {q.negMarks}
+              {q.blankMarks ? ` / blank +${q.blankMarks}` : ""}
             </span>
           </div>
           {paperAlt && (

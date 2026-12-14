@@ -44,10 +44,11 @@ const num = (n: number) => String(Math.round(n * 100) / 100);
 
 /** "120 questions in 150 minutes, +2.5 for a right answer, -0.83 for a wrong one", or null without numbers. */
 export function markingLine(m: MockListItem): string | null {
-  const { correct, wrong } = m.marking ?? {};
+  const { correct, wrong, blank } = m.marking ?? {};
   if (typeof correct !== "number" || typeof wrong !== "number") return null;
   const lost = wrong === 0 ? "nothing lost for a wrong one" : `-${num(Math.abs(wrong))} for a wrong one`;
-  return `${m.totalQuestions} questions in ${Math.round(m.durationSecs / 60)} minutes, +${num(correct)} for a right answer, ${lost}`;
+  const left = typeof blank === "number" && blank !== 0 ? `, +${num(blank)} for a blank` : "";
+  return `${m.totalQuestions} questions in ${Math.round(m.durationSecs / 60)} minutes, +${num(correct)} for a right answer, ${lost}${left}`;
 }
 
 const ROMAN_ONLY = /^(I|II|III|IV)$/;
