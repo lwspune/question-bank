@@ -1,0 +1,133 @@
+@@ 1 | SUBJ | Number Theory | Sums of Consecutive Integers | M
+Prove that the positive integers \(n\) that cannot be written as a sum of \(r\) consecutive positive integers, with \(r>1\), are of the form \(n=2^l\) for some \(l\ge0\).
+==
+We show that if \(n\) is not a power of \(2\), then it is such a sum.
+
+The sum of the \(r\) consecutive integers \(a+1, a+2, \dots, a+r\) is \(\frac{r(2a+r+1)}{2}\). So \(n\) is such a sum (with \(a\ge0\), \(r\ge2\)) exactly when \(2n=r\cdot s\) with \(s=2a+r+1\).
+
+Write \(n=2^l q\) with \(q>1\) odd. Then \(2n=2^{l+1}q\). Let \(r\) be the smaller and \(s\) the larger of \(2^{l+1}\) and \(q\); they differ, since one is even and one is odd. Now \(r\ge2\), and \(s-r\) is odd and positive, so \(a=\frac{s-r-1}{2}\) is a non-negative integer with \(s=2a+r+1\).
+
+So \(n=(a+1)+(a+2)+\dots+(a+r)\) with \(r\ge2\). Hence every \(n\) that cannot be written this way has no odd factor greater than \(1\), that is \(n=2^l\).
+
+@@ 2 | SUBJ | Limits and Continuity | Continuity of a Limit Function | M
+Let \(f:(0,\infty)\to\mathbb{R}\) be defined by
+\[f(x)=\lim_{n\to\infty}\cos^n\left(\frac{1}{n^x}\right).\]
+(a) Show that \(f\) has exactly one point of discontinuity.
+(b) Evaluate \(f\) at its point of discontinuity.
+==
+Fix \(x>0\) and put \(t_n=n^{-x}\), so \(t_n\to0\) and \(0<t_n\le1\), where \(\cos t_n>0\). As \(t\to0\), \(\ln\cos t=-\frac{t^2}{2}+O(t^4)\), so
+\[n\ln\cos t_n=-\frac{n^{1-2x}}{2}+O\left(n^{1-4x}\right).\]
+
+**If \(x>\frac12\):** both terms tend to \(0\), so \(f(x)=e^0=1\).
+
+**If \(x=\frac12\):** the first term is \(-\frac12\) and the second \(O(n^{-1})\to0\), so \(f\left(\frac12\right)=e^{-1/2}\).
+
+**If \(0<x<\frac12\):** the first term tends to \(-\infty\), and the second is smaller by the factor \(n^{-2x}\to0\), so the sum tends to \(-\infty\) and \(f(x)=0\).
+
+(a) So \(f\) is \(0\) on \(\left(0,\frac12\right)\) and \(1\) on \(\left(\frac12,\infty\right)\): continuous everywhere except at \(x=\frac12\), where the one-sided limits \(0\) and \(1\) differ.
+
+(b) \(f\left(\frac12\right)=e^{-1/2}=\frac{1}{\sqrt e}\).
+
+@@ 3 | SUBJ | Complex Numbers | Geometry of Complex Numbers | H
+Let \(\Omega=\{z=x+iy\in\mathbb{C}:|y|\le1\}\). If \(f(z)=z^2+2\), then draw a sketch of
+\[f(\Omega)=\{f(z):z\in\Omega\}.\]
+Justify your answer.
+==
+Write \(w=u+iv=z^2\), so \(u=x^2-y^2\) and \(v=2xy\).
+
+**The line \(y=c\), \(c\ne0\).** As \(x\) runs over \(\mathbb{R}\), \(v=2cx\) takes every real value and \(u=\frac{v^2}{4c^2}-c^2\). This is the parabola opening to the right with vertex \(-c^2\).
+
+**The line \(y=0\)** maps onto the ray \(u\ge0\), \(v=0\).
+
+Now fix \(v\ne0\). For \(c^2=s\in(0,1]\) the value \(\frac{v^2}{4s}-s\) decreases in \(s\), from \(\infty\) down to \(\frac{v^2}{4}-1\) at \(s=1\), so it takes exactly the values \(u\ge\frac{v^2}{4}-1\). For \(v=0\) the points reached are \(u\ge0\) (from \(y=0\)) and \(u=-c^2\in[-1,0]\) (from \(x=0\)), again \(u\ge-1\). So
+\[\{z^2:z\in\Omega\}=\left\{u+iv:u\ge\frac{v^2}{4}-1\right\}.\]
+
+Adding \(2\) shifts this right by \(2\):
+\[f(\Omega)=\left\{u+iv:u\ge1+\frac{v^2}{4}\right\}.\]
+
+**Sketch:** the closed region on and to the right of the parabola \(u=1+\frac{v^2}{4}\), which has its vertex at \(1\), opens towards the positive real axis, and passes through \(2\pm2i\). The boundary parabola is the image of the two edges \(y=\pm1\).
+
+@@ 4 | SUBJ | Definite Integration | Functional Equations with Integrals | M
+Let \(f:\mathbb{R}\to\mathbb{R}\) be a twice differentiable function such that
+\[\frac{1}{2y}\int_{x-y}^{x+y}f(t)\,dt=f(x),\quad\text{for all }x\in\mathbb{R},y>0.\]
+Show that there exist \(a,b\in\mathbb{R}\) such that \(f(x)=ax+b\) for all \(x\in\mathbb{R}\).
+==
+Multiply by \(2y\):
+\[\int_{x-y}^{x+y}f(t)\,dt=2yf(x).\]
+Differentiate with respect to \(y\) (the integrand is continuous):
+\[f(x+y)+f(x-y)=2f(x)\quad\text{for all }x\text{ and }y>0.\]
+Differentiate again with respect to \(y\):
+\[f'(x+y)-f'(x-y)=0.\]
+Given any \(p<q\), take \(x=\frac{p+q}{2}\) and \(y=\frac{q-p}{2}>0\): then \(f'(q)=f'(p)\). So \(f'\) is a constant \(a\), and \(f(x)-ax\) has zero derivative, so it is a constant \(b\). Hence \(f(x)=ax+b\).
+
+@@ 5 | SUBJ | Plane Geometry | Area and Convexity | H
+A subset \(S\) of the plane is called *convex* if given any two points \(x\) and \(y\) in \(S\), the line segment joining \(x\) and \(y\) is contained in \(S\). A quadrilateral is called convex if the region enclosed by the edges of the quadrilateral is a convex set.
+
+Show that given a convex quadrilateral \(Q\) of area \(1\), there is a rectangle \(R\) of area \(2\) such that \(Q\) can be drawn inside \(R\).
+==
+Among the six segments joining two vertices of \(Q\), let \(AC\) be a longest one (a side or a diagonal).
+
+**Every vertex projects onto the segment \(AC\).** If a vertex \(P\) projected onto the line \(AC\) beyond \(C\), then \(\angle ACP\) would be obtuse and \(AP>AC\), against the choice of \(AC\). The same holds beyond \(A\).
+
+Let \(h_1\) be the largest distance from the line \(AC\) of a vertex on one side of it, and \(h_2\) the same on the other side (\(h_2=0\) if no vertex lies there). Let \(R_0\) be the rectangle with one side along \(AC\), between the perpendiculars to \(AC\) at \(A\) and at \(C\), reaching distance \(h_1\) on one side and \(h_2\) on the other. All four vertices lie in \(R_0\), and \(R_0\) is convex, so \(Q\subseteq R_0\). Its area is \(AC\cdot(h_1+h_2)\).
+
+Let \(P_1\), \(P_2\) be vertices at distances \(h_1\), \(h_2\). The triangles \(ACP_1\) and \(ACP_2\) lie inside \(Q\) (it is convex) on opposite sides of \(AC\), so they do not overlap, and
+\[1=\text{area}(Q)\ge\frac12AC\cdot h_1+\frac12AC\cdot h_2=\frac12\,\text{area}(R_0).\]
+So \(\text{area}(R_0)\le2\). Lengthen one pair of sides of \(R_0\) until its area is exactly \(2\). The result is a rectangle \(R\) of area \(2\) that still contains \(Q\).
+
+@@ 6 | SUBJ | Trigonometric Identities | Multiple and Sub-multiple Angles | E
+For all natural numbers \(n\), let
+\[A_n=\sqrt{2-\sqrt{2+\sqrt{2+\dots+\sqrt2}}}\quad(n\text{ many radicals}).\]
+(a) Show that for \(n\ge2\),
+\[A_n=2\sin\frac{\pi}{2^{n+1}}.\]
+(b) Hence, or otherwise, evaluate the limit
+\[\lim_{n\to\infty}2^nA_n.\]
+==
+(a) Let \(B_k=\sqrt{2+\sqrt{2+\dots+\sqrt2}}\) with \(k\) radicals. We show \(B_k=2\cos\frac{\pi}{2^{k+1}}\) by induction. For \(k=1\), \(B_1=\sqrt2=2\cos\frac{\pi}{4}\). If \(B_{k-1}=2\cos\theta\) with \(\theta=\frac{\pi}{2^k}\), then
+\[B_k=\sqrt{2+2\cos\theta}=\sqrt{4\cos^2\frac{\theta}{2}}=2\cos\frac{\theta}{2}=2\cos\frac{\pi}{2^{k+1}}.\]
+For \(n\ge2\), \(A_n=\sqrt{2-B_{n-1}}\), so with \(\theta=\frac{\pi}{2^n}\),
+\[A_n=\sqrt{2-2\cos\theta}=\sqrt{4\sin^2\frac{\theta}{2}}=2\sin\frac{\pi}{2^{n+1}}.\]
+
+(b) Put \(t=\frac{\pi}{2^{n+1}}\to0\). Then
+\[2^nA_n=2^{n+1}\sin t=\pi\cdot\frac{\sin t}{t}\to\pi.\]
+
+@@ 7 | SUBJ | Polynomials | Polynomials with Integer Coefficients | H
+Let \(f\) be a polynomial with integer coefficients. Define
+\[a_1=f(0),\ a_2=f(a_1)=f(f(0)),\]
+and
+\[a_n=f(a_{n-1})\quad\text{for }n\ge3.\]
+If there exists a natural number \(k\ge3\) such that \(a_k=0\), then prove that either \(a_1=0\) or \(a_2=0\).
+==
+Put \(a_0=0\), so \(a_{n+1}=f(a_n)\) for all \(n\ge0\). Since \(a_k=a_0\), the sequence repeats with period \(k\): \(a_{n+k}=a_n\) for all \(n\).
+
+For integers \(p, q\), \(p-q\) divides \(f(p)-f(q)\), because \(p-q\) divides \(p^j-q^j\) for every \(j\). Let \(d_n=a_{n+1}-a_n\). Then \(d_n\mid d_{n+1}\), so
+\[d_0\mid d_1\mid\dots\mid d_k=d_0.\]
+If \(d_0=0\), then \(a_1=0\) and we are done. Otherwise all \(|d_n|\) equal \(|d_0|=D>0\), so each \(d_n\) is \(\pm D\).
+
+Also \(d_0+d_1+\dots+d_{k-1}=a_k-a_0=0\), so the \(d_n\) are not all of one sign: for some \(m\), \(d_{m+1}=-d_m\), that is \(a_{m+2}=a_m\). Then \(a_{m+3}=f(a_{m+2})=f(a_m)=a_{m+1}\), and so on: from index \(m\) on, the sequence alternates between \(a_m\) and \(a_{m+1}\).
+
+Pick a multiple \(N\) of \(k\) with \(N\ge m\). Then \(a_N=a_0=0\), and by the alternation \(a_{N+2}=a_N=0\). By the period \(k\), \(a_2=a_{N+2}=0\).
+
+@@ 8 | SUBJ | Conic Sections | Hyperbola | H
+Consider the following subsets of the plane:
+\[C_1=\left\{(x,y):x>0,\ y=\frac1x\right\}\]
+and
+\[C_2=\left\{(x,y):x<0,\ y=-1+\frac1x\right\}.\]
+Given any two points \(P=(x,y)\) and \(Q=(u,v)\) of the plane, their distance \(d(P,Q)\) is defined by
+\[d(P,Q)=\sqrt{(x-u)^2+(y-v)^2}.\]
+Show that there exists a unique choice of points \(P_0\in C_1\) and \(Q_0\in C_2\) such that
+\[d(P_0,Q_0)\le d(P,Q)\quad\text{for all }P\in C_1\text{ and }Q\in C_2.\]
+==
+Let \(K_1=\left\{(x,y):x>0,\ y\ge\frac1x\right\}\) and \(K_2=\left\{(x,y):x<0,\ y\le-1+\frac1x\right\}\). Both are convex: \(\frac1x\) is convex on \(x>0\) and concave on \(x<0\). They are disjoint, and their boundaries are \(C_1\) and \(C_2\).
+
+**Existence.** For \(P=\left(x,\frac1x\right)\in C_1\) and \(Q=\left(u,-1+\frac1u\right)\in C_2\),
+\[d(P,Q)\ge x-u=x+|u|,\qquad d(P,Q)\ge\frac1x-\left(-1+\frac1u\right)=\frac1x+1+\frac1{|u|}.\]
+So if \(x\) or \(|u|\) is very large or very small, \(d(P,Q)\) exceeds \(d\) at any fixed pair. The minimum may therefore be taken over \(\delta\le x\le M\), \(\delta\le|u|\le M\) for suitable \(\delta, M>0\), a closed bounded set on which \(d\) is continuous, so it is attained at some \(P_0, Q_0\).
+
+**The minimum over \(K_1\times K_2\) is the same.** If \(P\in K_1\), \(Q\in K_2\), the segment \(PQ\) leaves \(K_1\) through a point of \(C_1\) and enters \(K_2\) through a point of \(C_2\), and those two points are no farther apart than \(P\) and \(Q\). So \(D=d(P_0,Q_0)\) is the least distance between \(K_1\) and \(K_2\).
+
+**Uniqueness.** Suppose \((P,Q)\) and \((P',Q')\) both give distance \(D\), with \(P\ne P'\) or \(Q\ne Q'\). The midpoints \(M_1=\frac{P+P'}{2}\in K_1\) and \(M_2=\frac{Q+Q'}{2}\in K_2\) satisfy
+\[d(M_1,M_2)=\frac12\left|(P-Q)+(P'-Q')\right|\le D,\]
+with equality only if \(P-Q=P'-Q'\). Strict inequality contradicts the minimality of \(D\). With equality, \(P'-P=Q'-Q\ne0\), so \(P\ne P'\), and the midpoint of the chord \(PP'\) of the curve \(C_1\) lies strictly above the curve, inside \(K_1\). Then a point of \(K_1\) slightly closer to \(M_2\) than \(M_1\) exists, giving a distance below \(D\), again a contradiction.
+
+So exactly one pair \(P_0\in C_1\), \(Q_0\in C_2\) attains the least distance.

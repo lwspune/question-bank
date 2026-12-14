@@ -1,0 +1,433 @@
+@@ 1 | MCQ | Quadratic Equations | Nature of Roots | M
+Consider a quadratic equation \(ax^2+2bx+c=0\), where \(a, b\) and \(c\) are positive real numbers. If the equation has no real roots, then which of the following is true?
+(A) \(a, b, c\) cannot be in AP or HP, but can be in GP.
+(B) \(a, b, c\) cannot be in GP or HP, but can be in AP.
+(C) \(a, b, c\) cannot be in AP or GP, but can be in HP.
+(D) \(a, b, c\) cannot be in AP, GP or HP.
+==
+No real roots means the discriminant is negative: \(4b^2-4ac<0\), that is \(b^2<ac\).
+
+AP: \(b=\frac{a+c}{2}\), so \(b^2=\frac{(a+c)^2}{4}\ge ac\) by AM-GM. Impossible.
+
+GP: \(b^2=ac\), which gives a zero discriminant (equal real roots). Impossible.
+
+HP: \(b=\frac{2ac}{a+c}\), so \(b^2=\frac{4a^2c^2}{(a+c)^2}\). This is less than \(ac\) exactly when \(4ac<(a+c)^2\), true whenever \(a\ne c\). So an HP is possible (for example \(a=1, c=4, b=\frac{8}{5}\)).
+
+**Answer: (C)**
+
+@@ 2 | MCQ | Plane Geometry | Polygons and Mensuration | E
+A unit square has its corners chopped off to form a regular polygon with eight sides. What is the area of this polygon?
+(A) \(2(\sqrt3-\sqrt2)\)
+(B) \(2\sqrt2-2\)
+(C) \(\frac{\sqrt2}{2}\)
+(D) \(\frac{7}{9}\)
+==
+Cut an isosceles right triangle with legs \(x\) from each corner. The octagon's sides are the hypotenuses \(x\sqrt2\) and the leftover edges \(1-2x\), so \(1-2x=x\sqrt2\), giving \(x=\frac{1}{2+\sqrt2}=\frac{2-\sqrt2}{2}\).
+
+Area \(=1-4\cdot\frac{x^2}{2}=1-2x^2\). Here \(x^2=\frac{6-4\sqrt2}{4}=\frac{3-2\sqrt2}{2}\), so the area is \(1-(3-2\sqrt2)=2\sqrt2-2\).
+
+**Answer: (B)**
+
+@@ 3 | MCQ | Permutations and Combinations | Counting Techniques | E
+A solid cube of side five centimeters has all its faces painted. The cube is sliced into smaller cubes, each of side one centimeter. How many of these smaller cubes will have paint on exactly one of its faces?
+(A) 25
+(B) 54
+(C) 126
+(D) 150
+==
+A small cube has exactly one painted face when it lies on a face of the big cube but not on an edge. Each face has a \(3\times3\) block of such cubes, so there are \(6\times9=54\).
+
+**Answer: (B)**
+
+@@ 4 | MCQ | Complex Numbers | Locus in the Argand Plane | M
+Let \(z\) be a complex number such that \(\frac{z-i}{z-1}\) is purely imaginary. Then the minimum value of \(|z-(2+2i)|\) is
+(A) \(2\sqrt2\)
+(B) \(\sqrt2\)
+(C) \(\frac{3}{\sqrt2}\)
+(D) \(\frac{1}{\sqrt2}\)
+==
+\(\frac{z-i}{z-1}\) is purely imaginary exactly when the segments from \(z\) to \(i\) and to \(1\) are perpendicular, so \(z\) lies on the circle with diameter joining \(i\) and \(1\). Its centre is \(\left(\frac12,\frac12\right)\) and radius \(\frac{\sqrt2}{2}\).
+
+The distance from \((2,2)\) to the centre is \(\sqrt{\frac94+\frac94}=\frac{3}{\sqrt2}\), so the minimum distance to the circle is \(\frac{3}{\sqrt2}-\frac{1}{\sqrt2}=\sqrt2\).
+
+**Answer: (B)**
+
+@@ 5 | MCQ | Differentiation | Derivative from First Principles | M
+Let \(f:\mathbb{R}\to\mathbb{R}\) be a continuous function such that for any two real numbers \(x\) and \(y\),
+\[|f(x)-f(y)|\le 7|x-y|^{201}.\]
+Then,
+(A) \(f(101)=f(202)+8\)
+(B) \(f(101)=f(201)+1\)
+(C) \(f(101)=f(200)+2\)
+(D) None of the above.
+==
+For \(h\ne0\), \(\left|\frac{f(x+h)-f(x)}{h}\right|\le7|h|^{200}\to0\), so \(f'(x)=0\) for every \(x\). Hence \(f\) is constant, and \(f(101)\) equals \(f(202)\), \(f(201)\) and \(f(200)\). None of (A), (B), (C) can hold.
+
+**Answer: (D)**
+
+@@ 6 | MCQ | Number Theory | GCD and LCM | E
+In the Mathematics department of a college, there are \(60\) first year students, \(84\) second year students, and \(108\) third year students. All of these students are to be divided into project groups such that each group has the same number of first year students, the same number of second year students, and the same number of third year students. What is the smallest possible size of each group?
+(A) 9
+(B) 12
+(C) 19
+(D) 21
+==
+The number of groups must divide \(60\), \(84\) and \(108\). The groups are smallest when there are as many as possible: \(\gcd(60,84,108)=12\) groups. Each group then has \(5+7+9=21\) students.
+
+**Answer: (D)**
+
+@@ 7 | MCQ | Sequences and Series | AM-GM Inequality | M
+Let \(a, b\) and \(c\) be real numbers, each greater than \(1\), such that
+\[\frac23\log_b a+\frac35\log_c b+\frac52\log_a c=3.\]
+If the value of \(b\) is \(9\), then the value of \(a\) must be
+(A) \(\sqrt[3]{81}\)
+(B) \(\frac{27}{2}\)
+(C) \(18\)
+(D) \(27\)
+==
+Put \(p=\log_b a\), \(q=\log_c b\), \(r=\log_a c\). All three are positive and \(pqr=1\).
+
+The three terms \(\frac23p, \frac35q, \frac52r\) have product \(\frac23\cdot\frac35\cdot\frac52\cdot pqr=1\), so by AM-GM their sum is at least \(3\). The sum equals \(3\), so all three terms equal \(1\). In particular \(p=\frac32\), that is \(a=b^{3/2}=9^{3/2}=27\).
+
+**Answer: (D)**
+
+@@ 8 | MCQ | Vector Algebra | Section Formula | M
+Consider a triangle \(ABC\). The sides \(AB\) and \(AC\) are extended to points \(D\) and \(E\), respectively, such that \(AD=3AB\) and \(AE=3AC\). Then one diagonal of \(BDEC\) divides the other diagonal in the ratio
+(A) \(1:3\)
+(B) \(1:\sqrt3\)
+(C) \(1:2\)
+(D) \(1:\sqrt2\)
+==
+Take \(A\) as the origin with position vectors \(\vec b, \vec c\) for \(B, C\). Then \(D=3\vec b\) and \(E=3\vec c\).
+
+A point of diagonal \(BE\) is \((1-t)\vec b+3t\vec c\); a point of diagonal \(DC\) is \(3(1-s)\vec b+s\vec c\). Equating coefficients: \(1-t=3(1-s)\) and \(3t=s\), so \(1-t=3-9t\) and \(t=\frac14\).
+
+The diagonals meet one quarter of the way from \(B\) to \(E\), so \(DC\) divides \(BE\) in the ratio \(1:3\).
+
+**Answer: (A)**
+
+@@ 9 | MCQ | Application of Integrals | Area Bounded by Curves | M
+The area of the region bounded by the curve \(y=\tan x\), the \(x\)-axis and the tangent to the curve \(y=\tan x\) at \(x=\frac{\pi}{4}\) is
+(A) \(\log_e 2-\frac12\)
+(B) \(\log_e 2+\frac12\)
+(C) \(\frac12\left(\log_e 2-\frac12\right)\)
+(D) \(\frac12\left(\log_e 2+\frac12\right)\)
+==
+At \(x=\frac{\pi}{4}\) the slope is \(\sec^2\frac{\pi}{4}=2\), so the tangent is \(y=1+2\left(x-\frac{\pi}{4}\right)\). It meets the \(x\)-axis at \(x=\frac{\pi}{4}-\frac12\).
+
+The region is the area under \(y=\tan x\) from \(0\) to \(\frac{\pi}{4}\) minus the triangle under the tangent, which has base \(\frac12\) and height \(1\):
+\[\int_0^{\pi/4}\tan x\,dx-\frac14=\frac12\log_e 2-\frac14=\frac12\left(\log_e 2-\frac12\right).\]
+
+**Answer: (C)**
+
+@@ 10 | MCQ | Probability | Classical Probability | M
+Let \(V\) be the set of vertices of a regular polygon with twenty sides. Three distinct vertices are chosen at random from \(V\). Then, the probability that the chosen triplet are the vertices of a right angled triangle is
+(A) \(\frac{7}{19}\)
+(B) \(\frac{3}{19}\)
+(C) \(\frac{3}{38}\)
+(D) \(\frac{1}{38}\)
+==
+All vertices lie on the circumcircle, so a triangle is right angled exactly when two of its vertices are ends of a diameter. There are \(10\) diameters, and each pairs with any of the other \(18\) vertices: \(180\) right triangles.
+
+The probability is \(\frac{180}{\binom{20}{3}}=\frac{180}{1140}=\frac{3}{19}\).
+
+**Answer: (B)**
+
+@@ 11 | MCQ | Determinants | Properties of Determinants | M
+A "basic row operation" on a matrix means adding a multiple of one row to another row. Consider the matrices
+\[A=\begin{pmatrix}x&5&x\\1&3&-2\\-2&-2&2\end{pmatrix}\quad\text{and}\quad B=\begin{pmatrix}0&0&21\\1&-1&-14\\0&\frac43&4\end{pmatrix}.\]
+It is given that \(B\) can be obtained from \(A\) by applying finitely many basic row operations. Then, the value of \(x\) is:
+(A) \(3\)
+(B) \(-3\)
+(C) \(-1\)
+(D) \(2\)
+==
+Adding a multiple of one row to another does not change the determinant, so \(\det A=\det B\).
+
+\(\det B=21\begin{vmatrix}1&-1\\0&\frac43\end{vmatrix}=21\cdot\frac43=28\).
+
+\(\det A=x(6-4)-5(2-4)+x(-2+6)=6x+10\).
+
+So \(6x+10=28\) and \(x=3\).
+
+**Answer: (A)**
+
+@@ 12 | MCQ | Conic Sections | Circle | E
+Let \(C\) be a circle of area \(A\) with centre at \(O\). Let \(P\) be a moving point such that its distance from \(O\) is always twice the length of a tangent drawn from \(P\) to the circle. Then the point \(P\) must move along
+(A) the sides of a square centred at \(O\), with area \(\frac43A\).
+(B) the sides of an equilateral triangle centred at \(O\), with area \(4A\).
+(C) a circle centred at \(O\), with area \(\frac43A\).
+(D) a circle centred at \(O\), with area \(4A\).
+==
+Let the radius be \(r\) and \(OP=d\). The tangent length is \(\sqrt{d^2-r^2}\), so \(d=2\sqrt{d^2-r^2}\), giving \(d^2=\frac43r^2\).
+
+So \(P\) moves on the circle centred at \(O\) of radius \(d\), whose area is \(\pi d^2=\frac43\pi r^2=\frac43A\).
+
+**Answer: (C)**
+
+@@ 13 | MCQ | Straight Lines | Locus | M
+A moving line intersects the lines \(x+y=0\) and \(x-y=0\) at the points \(A\) and \(B\) such that the area of the triangle with vertices \((0,0)\), \(A\) and \(B\) has a constant area \(C\). The locus of the midpoint of \(AB\) is given by the equation
+(A) \((x^2+y^2)^2=C^2\)
+(B) \((x^2-y^2)^2=C^2\)
+(C) \((x+y)^2=C^2\)
+(D) \((x-y)^2=C^2\)
+==
+Let \(A=(a,-a)\) and \(B=(b,b)\). The area of triangle \(OAB\) is \(\frac12|a\cdot b-(-a)\cdot b|=|ab|\), so \(|ab|=C\).
+
+The midpoint is \(x=\frac{a+b}{2}\), \(y=\frac{b-a}{2}\), so \(x^2-y^2=ab\). Hence \((x^2-y^2)^2=C^2\).
+
+**Answer: (B)**
+
+@@ 14 | MCQ | Permutations and Combinations | Distribution and Grouping | M
+Let \(A=\{1,2,3,4,5,6\}\) and \(B=\{a,b,c,d,e\}\). How many functions \(f:A\to B\) are there such that for every \(x\in A\), there is one and exactly one \(y\in A\) with \(y\ne x\) and \(f(x)=f(y)\)?
+(A) 450
+(B) 540
+(C) 900
+(D) 5400
+==
+The condition says every value taken by \(f\) is taken by exactly two elements of \(A\). So \(A\) splits into three pairs, each pair sent to its own value.
+
+Pairings of six elements: \(\frac{6!}{2^3\,3!}=15\). Distinct values for the three pairs: \(5\cdot4\cdot3=60\). Total \(15\times60=900\).
+
+**Answer: (C)**
+
+@@ 15 | MCQ | Height & Distance | Shadows | M
+Two persons, both of height \(h\), are standing at a distance of \(h\) from each other. The shadow of one person cast by a vertical lamp-post placed between the two persons is double the length of the shadow of the other. If the sum of the lengths of the shadows is \(h\), then the height of the lamp post is
+(A) \(\frac{\sqrt3}{2}h\)
+(B) \(2h\)
+(C) \(\left(\frac{1+\sqrt2}{2}\right)h\)
+(D) \(\left(\frac{\sqrt3+1}{2\sqrt2}\right)h\)
+==
+Let the lamp-post have height \(H\), and let a person stand at distance \(x\) from it. By similar triangles the shadow \(s\) satisfies \(\frac{s}{h}=\frac{x+s}{H}\), so \(s=\frac{hx}{H-h}\).
+
+The two persons are at distances \(x\) and \(h-x\), so the shadows add to \(\frac{h\cdot h}{H-h}\). This equals \(h\), so \(H-h=h\) and \(H=2h\). (The ratio condition then fixes \(x=\frac{2h}{3}\), which is consistent.)
+
+**Answer: (B)**
+
+@@ 16 | MCQ | Complex Numbers | Roots of Unity | M
+Let \(S\) be the set of all points \(z\) in the complex plane such that
+\[\left(1+\frac1z\right)^4=1.\]
+Then, the points of \(S\) are
+(A) vertices of a rectangle
+(B) vertices of a right-angled triangle
+(C) vertices of an equilateral triangle
+(D) collinear
+==
+\(1+\frac1z\) is a fourth root of unity \(w\in\{1,-1,i,-i\}\), and \(w=1\) is impossible. So \(z=\frac{1}{w-1}\):
+\(w=-1\) gives \(z=-\frac12\); \(w=i\) gives \(z=\frac{1}{i-1}=\frac{-1-i}{2}\); \(w=-i\) gives \(z=\frac{1}{-1-i}=\frac{-1+i}{2}\).
+
+All three points have real part \(-\frac12\), so they are collinear.
+
+**Answer: (D)**
+
+@@ 17 | MCQ | Application of Derivatives | Maxima and Minima | M
+A circular lawn of diameter \(20\) meters on a horizontal plane is to be illuminated by a light-source placed vertically above the centre of the lawn. It is known that the illuminance at a point \(P\) on the lawn is given by the formula \(I=\frac{C\sin\theta}{d^2}\) for some constant \(C\), where \(d\) is the distance of \(P\) from the light-source and \(\theta\) is the angle between the line joining the centre of the lawn to \(P\) and the line joining the light-source to \(P\). Then the maximum possible illuminance at a point on the circumference of the lawn is
+(A) \(\frac{C}{75\sqrt3}\)
+(B) \(\frac{C}{100\sqrt3}\)
+(C) \(\frac{C}{150\sqrt3}\)
+(D) \(\frac{C}{250\sqrt3}\)
+==
+Let the source be at height \(x\). For \(P\) on the circumference, \(d^2=x^2+100\) and \(\sin\theta=\frac{x}{d}\), so
+\[I(x)=\frac{Cx}{(x^2+100)^{3/2}}.\]
+\(I'(x)=0\) gives \((x^2+100)-3x^2=0\), so \(x^2=50\). Then
+\[I=\frac{C\cdot5\sqrt2}{150^{3/2}}=\frac{5\sqrt2\,C}{150\cdot5\sqrt6}=\frac{C}{150\sqrt3}.\]
+
+**Answer: (C)**
+
+@@ 18 | MCQ | Application of Integrals | Area Between Two Curves | E
+Let \(f\) and \(g\) be two real-valued continuous functions defined on the closed interval \([a,b]\), such that \(f(a)<g(a)\) and \(f(b)>g(b)\). Then the area enclosed between the graphs of the two functions and the lines \(x=a\) and \(x=b\) is always given by
+(A) \(\int_a^b|f(x)-g(x)|\,dx\)
+(B) \(\left|\int_a^b(f(x)-g(x))\,dx\right|\)
+(C) \(\left|\int_a^b(|f(x)|-|g(x)|)\,dx\right|\)
+(D) \(\int_a^b\big||f(x)|-|g(x)|\big|\,dx\)
+==
+At each \(x\) the vertical gap between the graphs is \(|f(x)-g(x)|\), whichever curve is on top. The enclosed area is therefore \(\int_a^b|f(x)-g(x)|\,dx\).
+
+(B) fails because the graphs cross (\(f-g\) changes sign), so positive and negative parts cancel. (C) and (D) fail when the functions take negative values.
+
+**Answer: (A)**
+
+@@ 19 | MCQ | Limits and Continuity | Differentiability of Piecewise Functions | M
+Consider the function \(f:\mathbb{R}\to\mathbb{R}\), defined as follows:
+\[f(x)=\begin{cases}(x-1)\min\{x,x^2\}&\text{if }x\ge0\\ x\min\left\{x,\frac1x\right\}&\text{if }x<0\end{cases}\]
+Then, \(f\) is
+(A) differentiable everywhere.
+(B) *not* differentiable at exactly one point.
+(C) *not* differentiable at exactly two points.
+(D) *not* differentiable at exactly three points.
+==
+For \(x\ge0\): \(\min\{x,x^2\}=x^2\) on \([0,1]\) and \(x\) on \([1,\infty)\). For \(x<0\): \(\min\{x,\frac1x\}=x\) when \(x\le-1\) and \(\frac1x\) when \(-1<x<0\). So
+\[f(x)=\begin{cases}x^2,&x\le-1\\1,&-1<x<0\\ (x-1)x^2,&0\le x\le1\\ (x-1)x,&x\ge1.\end{cases}\]
+At \(x=0\): \(f\to1\) from the left but \(f(0)=0\), so \(f\) is not even continuous there.
+At \(x=-1\): both pieces give \(1\), but the left derivative is \(-2\) and the right derivative is \(0\).
+At \(x=1\): both pieces give \(0\), and both derivatives are \(1\) (\(3x^2-2x\) and \(2x-1\) at \(1\)), so \(f\) is differentiable.
+
+So \(f\) fails to be differentiable at exactly two points, \(0\) and \(-1\).
+
+**Answer: (C)**
+
+@@ 20 | MCQ | Definite Integration | Mean Value of a Function | M
+Let \(f:[0,2]\to\mathbb{R}\) be a continuous function such that
+\[\frac12\int_0^2 f(x)\,dx<f(2).\]
+Then which of the following statements must be true?
+(A) \(f\) must be strictly increasing.
+(B) \(f\) must attain a maximum value at \(x=2\).
+(C) \(f\) cannot have a minimum at \(x=2\).
+(D) None of the above.
+==
+If \(f\) had its minimum at \(x=2\), then \(f(x)\ge f(2)\) on \([0,2]\), so \(\frac12\int_0^2f(x)\,dx\ge f(2)\), against the hypothesis. So (C) must hold.
+
+(A) and (B) need not: a function that rises to a peak inside the interval and comes down to a value above its average satisfies the hypothesis without being increasing or maximal at \(2\).
+
+**Answer: (C)**
+
+@@ 21 | MCQ | Properties of Triangle | Trigonometric Relations in a Triangle | M
+In a triangle \(ABC\), \(3\sin A+4\cos B=6\) and \(4\sin B+3\cos A=1\) hold. Then the angle \(C\) equals
+(A) \(30^\circ\)
+(B) \(60^\circ\)
+(C) \(120^\circ\)
+(D) \(150^\circ\)
+==
+Square and add the two equations:
+\[9+16+24(\sin A\cos B+\cos A\sin B)=37,\]
+so \(\sin(A+B)=\frac12\), that is \(\sin C=\frac12\) and \(C\) is \(30^\circ\) or \(150^\circ\).
+
+If \(C=150^\circ\) then \(A<30^\circ\), so \(3\sin A<\frac32\) and \(3\sin A+4\cos B<\frac32+4<6\). So \(C=30^\circ\).
+
+**Answer: (A)**
+
+@@ 22 | MCQ | Matrices | Powers of a Matrix | E
+Let \(\theta=\frac{2\pi}{7}\) and consider the following matrix
+\[A=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}.\]
+If \(A^n\) means \(A\times\cdots\times A\) (\(n\) times), then \(A^{100}\) is
+(A) \(\begin{pmatrix}\cos2\theta&-\sin2\theta\\ \sin2\theta&\cos2\theta\end{pmatrix}\)
+(B) \(\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}\)
+(C) \(\begin{pmatrix}1&0\\0&1\end{pmatrix}\)
+(D) \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)
+==
+\(A\) rotates the plane by \(\theta\), so \(A^{100}\) rotates by \(100\theta\). Since \(7\theta=2\pi\) and \(100=14\cdot7+2\), \(100\theta=28\pi+2\theta\), which is the same rotation as \(2\theta\).
+
+**Answer: (A)**
+
+@@ 23 | MCQ | Permutations and Combinations | Arrangements with Restrictions | H
+Consider all the permutations of the twenty six English letters that start with \(z\). In how many of these permutations the number of letters between \(z\) and \(y\) is less than those between \(y\) and \(x\)?
+(A) \(6\times23!\)
+(B) \(6\times24!\)
+(C) \(156\times23!\)
+(D) \(156\times24!\)
+==
+\(z\) is in position \(1\). Let \(y\) be in position \(p\) and \(x\) in position \(q\). The letters between \(z\) and \(y\) number \(p-2\).
+
+If \(x\) came before \(y\), the letters between \(y\) and \(x\) would be fewer than \(p-2\), so \(x\) comes after \(y\) and we need \(p-2<q-p-1\), that is \(q\ge2p\).
+
+For \(p=2,3,\dots,13\), \(q\) runs from \(2p\) to \(26\): \(23, 21, \dots, 1\) choices, which add to \(144\). The other \(23\) letters fill the rest in \(23!\) ways.
+
+Total \(144\times23!=6\times24\times23!=6\times24!\).
+
+**Answer: (B)**
+
+@@ 24 | MCQ | Complex Numbers | Roots of Unity | M
+Let \(P=\left(\frac{1}{\sqrt2},\frac{1}{\sqrt2}\right)\) and \(Q=\left(-\frac{1}{\sqrt2},-\frac{1}{\sqrt2}\right)\) be two vertices of a regular polygon having \(12\) sides such that \(PQ\) is a diameter of the circle circumscribing the polygon. Which of the following points is not a vertex of this polygon?
+(A) \(\left(\frac{\sqrt3-1}{2\sqrt2},\frac{\sqrt3+1}{2\sqrt2}\right)\)
+(B) \(\left(\frac{\sqrt3+1}{2\sqrt2},\frac{\sqrt3-1}{2\sqrt2}\right)\)
+(C) \(\left(\frac{\sqrt3+1}{2\sqrt2},\frac{1-\sqrt3}{2\sqrt2}\right)\)
+(D) \(\left(-\frac12,\frac{\sqrt3}{2}\right)\)
+==
+The circumcircle is the unit circle and \(P\) is at angle \(45^\circ\), so the vertices are at \(45^\circ+30^\circ k\): \(15^\circ, 45^\circ, 75^\circ, 105^\circ,\dots,345^\circ\).
+
+Since \(\cos15^\circ=\frac{\sqrt3+1}{2\sqrt2}\) and \(\sin15^\circ=\frac{\sqrt3-1}{2\sqrt2}\): (A) is at \(75^\circ\), (B) at \(15^\circ\), (C) at \(-15^\circ=345^\circ\). (D) is at \(120^\circ\), which is not of the form \(45^\circ+30^\circ k\).
+
+**Answer: (D)**
+
+@@ 25 | MCQ | Inequalities | Bounds from Squares | E
+Let \(a, b, c\) be real numbers such that \(a=a^2+b^2+c^2\). What is the smallest possible value of \(b\)?
+(A) \(0\)
+(B) \(-1\)
+(C) \(-\frac14\)
+(D) \(-\frac12\)
+==
+\(b^2=a-a^2-c^2\le a-a^2=\frac14-\left(a-\frac12\right)^2\le\frac14\), so \(b\ge-\frac12\).
+
+Equality holds at \(a=\frac12\), \(c=0\), \(b=-\frac12\), which satisfies \(a=a^2+b^2+c^2\).
+
+**Answer: (D)**
+
+@@ 26 | MCQ | Limits and Continuity | Differentiability at a Point | M
+Consider the function \(f:\mathbb{R}\to\mathbb{R}\) defined as
+\[f(x)=\begin{cases}\frac{x}{e^x-1}&\text{if }x\ne0\\1&\text{if }x=0\end{cases}\]
+Then which one of the following statements is correct?
+(A) \(f\) is not continuous at \(x=0\).
+(B) \(f\) is continuous but not differentiable at \(x=0\).
+(C) \(f\) is differentiable at \(x=0\) and \(f'(0)=-\frac12\).
+(D) \(f\) is differentiable at \(x=0\) and \(f'(0)=\frac12\).
+==
+\(e^x-1=x+\frac{x^2}{2}+\cdots\), so for \(x\ne0\)
+\[f(x)=\frac{1}{1+\frac x2+\frac{x^2}{6}+\cdots}=1-\frac x2+\cdots.\]
+So \(f(x)\to1=f(0)\), and \(\frac{f(x)-1}{x}\to-\frac12\). Hence \(f\) is differentiable at \(0\) with \(f'(0)=-\frac12\).
+
+**Answer: (C)**
+
+@@ 27 | MCQ | Application of Derivatives | Increasing and Decreasing Functions | H
+Let the function \(f:[0,1]\to\mathbb{R}\) be defined as
+\[f(x)=\max\left\{\frac{|x-y|}{x+y+1}:0\le y\le1\right\}\text{ for }0\le x\le1.\]
+Then which of the following statements is correct?
+(A) \(f\) is strictly increasing on \(\left[0,\frac12\right]\) and strictly decreasing on \(\left[\frac12,1\right]\).
+(B) \(f\) is strictly decreasing on \(\left[0,\frac12\right]\) and strictly increasing on \(\left[\frac12,1\right]\).
+(C) \(f\) is strictly increasing on \(\left[0,\frac{\sqrt3-1}{2}\right]\) and strictly decreasing on \(\left[\frac{\sqrt3-1}{2},1\right]\).
+(D) \(f\) is strictly decreasing on \(\left[0,\frac{\sqrt3-1}{2}\right]\) and strictly increasing on \(\left[\frac{\sqrt3-1}{2},1\right]\).
+==
+Fix \(x\). For \(y\le x\), \(\frac{x-y}{x+y+1}\) decreases in \(y\), so its largest value is \(\frac{x}{x+1}\) at \(y=0\). For \(y\ge x\), \(\frac{y-x}{x+y+1}\) has derivative \(\frac{2x+1}{(x+y+1)^2}>0\), so its largest value is \(\frac{1-x}{x+2}\) at \(y=1\). Hence
+\[f(x)=\max\left\{\frac{x}{x+1},\frac{1-x}{x+2}\right\}.\]
+The first is increasing, the second decreasing, and they meet where \(x(x+2)=(1-x)(x+1)\), that is \(2x^2+2x-1=0\), \(x=\frac{\sqrt3-1}{2}\).
+
+So \(f\) follows the decreasing piece up to \(\frac{\sqrt3-1}{2}\) and the increasing piece after it.
+
+**Answer: (D)**
+
+@@ 28 | MCQ | Conic Sections | Curves and Distance from the Origin | H
+For a positive real number \(\alpha\), let \(S_\alpha\) denote the set of points \((x,y)\) satisfying
+\[|x|^\alpha+|y|^\alpha=1.\]
+A positive number \(\alpha\) is said to be *good* if the points in \(S_\alpha\) that are closest to the origin lie only on the coordinate axes. Then
+(A) all \(\alpha\) in \((0,1)\) are good and others are not good.
+(B) all \(\alpha\) in \((1,2)\) are good and others are not good.
+(C) all \(\alpha>2\) are good and others are not good.
+(D) all \(\alpha>1\) are good and others are not good.
+==
+Write a point of \(S_\alpha\) in the first quadrant as \(x=u^{1/\alpha}\), \(y=(1-u)^{1/\alpha}\) with \(0\le u\le1\). Its squared distance from the origin is \(u^{2/\alpha}+(1-u)^{2/\alpha}\).
+
+If \(\alpha>2\), then \(t\mapsto t^{2/\alpha}\) is strictly concave, so \(u^{2/\alpha}+(1-u)^{2/\alpha}>u+(1-u)=1\) for \(0<u<1\): every point off the axes is farther than the axis points, which are at distance \(1\). So \(\alpha\) is good.
+
+If \(\alpha<2\), the same function is strictly convex and the diagonal point is closest: its distance is \(\sqrt2\cdot2^{-1/\alpha}=2^{\frac12-\frac1\alpha}<1\). If \(\alpha=2\), \(S_\alpha\) is the unit circle and every point is equally close. Neither is good.
+
+**Answer: (C)**
+
+@@ 29 | MCQ | Three Dimensional Geometry | Volumes of Solids | H | fig
+A water pitcher has a hemispherical bottom and a neck in the shape of two truncated cones of the same size. The vertical cross-section of the pitcher with relevant dimensions is shown in the figure. Suppose that the pitcher is filled with water to the brim. If a solid cylinder with diameter 24 cm and height greater than 60 cm is inserted vertically into the pitcher as far down to the bottom as possible, how much water would remain in the pitcher?
+(A) \(6316\pi\text{ cm}^3\)
+(B) \(6116\pi\text{ cm}^3\)
+(C) \(6336\pi\text{ cm}^3\)
+(D) \(6136\pi\text{ cm}^3\)
+==
+From the figure: the hemisphere has radius \(20\); each truncated cone has height \(10\), with end radii \(20\) and \(15\).
+
+Water when full:
+hemisphere \(\frac23\pi(20)^3=\frac{16000\pi}{3}\); each truncated cone \(\frac{\pi\cdot10}{3}(20^2+20\cdot15+15^2)=\frac{9250\pi}{3}\). Total \(\frac{16000\pi+18500\pi}{3}=11500\pi\).
+
+The cylinder (radius \(12\)) passes the narrowest part (radius \(15\)) and stops when its bottom rim touches the hemisphere, at depth \(\sqrt{20^2-12^2}=16\) below the top of the hemisphere. So \(16+20=36\) cm of the cylinder lies inside the pitcher, displacing \(\pi\cdot12^2\cdot36=5184\pi\).
+
+Water left: \(11500\pi-5184\pi=6316\pi\text{ cm}^3\).
+
+**Answer: (A)**
+
+@@ 30 | MCQ | Trigonometric Identities | Multiple and Sub-multiple Angles | E
+Let \(f:[-1,1]\to\mathbb{R}\) be a function such that \(f\left(\sin\frac x2\right)=\sin x+\cos x\), for all \(x\in[-\pi,\pi]\). The value of \(f\left(\frac35\right)\) is
+(A) \(\frac{24}{25}\)
+(B) \(\frac{31}{25}\)
+(C) \(\frac{33}{25}\)
+(D) \(\frac{7}{5}\)
+==
+Take \(x\in[-\pi,\pi]\) with \(\sin\frac x2=\frac35\). Then \(\frac x2\in\left[-\frac\pi2,\frac\pi2\right]\), so \(\cos\frac x2=\frac45\).
+
+\(\sin x=2\cdot\frac35\cdot\frac45=\frac{24}{25}\) and \(\cos x=1-2\cdot\frac{9}{25}=\frac{7}{25}\), so \(f\left(\frac35\right)=\frac{31}{25}\).
+
+**Answer: (B)**

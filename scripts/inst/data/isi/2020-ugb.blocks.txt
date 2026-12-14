@@ -1,0 +1,119 @@
+@@ 1 | SUBJ | Polynomials | Polynomials with Given Roots | M
+Let \(i\) be a root of the equation \(x^2+1=0\) and let \(\omega\) be a root of the equation \(x^2+x+1=0\). Construct a polynomial
+\[f(x)=a_0+a_1x+\dots+a_nx^n\]
+where \(a_0,a_1,\dots,a_n\) are all integers such that \(f(i+\omega)=0\).
+==
+Let \(x=i+\omega\), so \(\omega=x-i\). From \(\omega^2+\omega+1=0\):
+\[(x-i)^2+(x-i)+1=0\implies x^2-2ix-1+x-i+1=0\implies x^2+x=i(2x+1).\]
+Squaring both sides, \((x^2+x)^2=-(2x+1)^2\), that is
+\[(x^2+x)^2+(2x+1)^2=0.\]
+Expanding, \(x^4+2x^3+5x^2+4x+1=0\). So
+\[f(x)=x^4+2x^3+5x^2+4x+1\]
+has integer coefficients and \(f(i+\omega)=0\).
+
+@@ 2 | SUBJ | Application of Derivatives | Repeated Roots | M
+Let \(a\) be a fixed real number. Consider the equation
+\[(x+2)^2(x+7)^2+a=0,\ x\in\mathbb{R},\]
+where \(\mathbb{R}\) is the set of real numbers. For what values of \(a\), will the equation have exactly one double-root?
+==
+Let \(g(x)=(x+2)^2(x+7)^2\). A double root of \(g(x)+a=0\) is a point where both \(g(x)=-a\) and \(g'(x)=0\).
+
+\(g'(x)=2(x+2)(x+7)(2x+9)\), so the critical points are \(x=-2\), \(x=-7\) (where \(g=0\), the two minima) and \(x=-\frac92\) (a local maximum), where
+\[g\left(-\tfrac92\right)=\left(\tfrac52\right)^2\left(\tfrac52\right)^2=\frac{625}{16}.\]
+
+- If \(a=0\), both \(-2\) and \(-7\) are double roots: two double roots.
+- If \(a=-\frac{625}{16}\), then \(-\frac92\) is a double root. Since \(g\to\infty\) on both sides, the line \(g=\frac{625}{16}\) also meets the graph once to the left of \(-7\) and once to the right of \(-2\), and those roots are simple.
+- For any other \(a\), \(-a\) is not a critical value of \(g\), so no root is repeated.
+
+So the equation has exactly one double root only for \(a=-\frac{625}{16}\).
+
+@@ 3 | SUBJ | Straight Lines | Locus | M
+Let \(A\) and \(B\) be variable points on \(x\)-axis and \(y\)-axis respectively such that the line segment \(AB\) is in the first quadrant and of a fixed length \(2d\). Let \(C\) be the mid-point of \(AB\) and \(P\) be a point such that
+
+(a) \(P\) and the origin are on the opposite sides of \(AB\) and,
+
+(b) \(PC\) is a line segment of length \(d\) which is perpendicular to \(AB\).
+
+Find the locus of \(P\).
+==
+Let \(A=(p,0)\) and \(B=(0,q)\) with \(p,q>0\) and \(p^2+q^2=4d^2\). Then \(C=\left(\frac p2,\frac q2\right)\).
+
+The line \(AB\) is \(\frac xp+\frac yq=1\), with normal direction \((q,p)\), of length \(2d\). The unit normal pointing away from the origin is \(\frac{(q,p)}{2d}\), so
+\[P=C+d\cdot\frac{(q,p)}{2d}=\left(\frac{p+q}{2},\frac{p+q}{2}\right).\]
+So \(P\) always lies on the line \(y=x\).
+
+As \(A\) and \(B\) move, \(p+q\) takes every value in \((2d,2\sqrt2d]\): it is largest, \(2\sqrt2d\), when \(p=q=\sqrt2d\), and tends to \(2d\) as one of \(p, q\) tends to \(0\).
+
+So the locus of \(P\) is the segment of the line \(y=x\) with \(d<x\le\sqrt2d\): from \((d,d)\) (not included) to \(\left(\sqrt2d,\sqrt2d\right)\).
+
+@@ 4 | SUBJ | Limits and Continuity | Limits of Sequences | E
+Let a real-valued sequence \(\{x_n\}_{n\ge1}\) be such that
+\[\lim_{n\to\infty}nx_n=0.\]
+Find all possible real values of \(t\) such that \(\lim_{n\to\infty}x_n(\log n)^t=0\).
+==
+Write
+\[x_n(\log n)^t=nx_n\cdot\frac{(\log n)^t}{n}.\]
+For every real \(t\), \(\frac{(\log n)^t}{n}\to0\): put \(n=e^u\), and \(\frac{u^t}{e^u}\to0\) as \(u\to\infty\). So the product of two sequences tending to \(0\) tends to \(0\).
+
+Hence the limit is \(0\) for every real \(t\).
+
+@@ 5 | SUBJ | Plane Geometry | Maximum Area Polygons | H
+Prove that the largest pentagon (in terms of area) that can be inscribed in a circle of radius \(1\) is regular (i.e., has equal sides).
+==
+Take the vertices at angles \(\phi_1<\phi_2<\dots<\phi_5<\phi_1+2\pi\) on the unit circle, in order, and let \(\theta_k=\phi_{k+1}-\phi_k\) (with \(\phi_6=\phi_1+2\pi\)) be the central angles, so \(\theta_k>0\) and \(\sum\theta_k=2\pi\). By the shoelace formula the area is
+\[\text{Area}=\frac12\sum_{k=1}^{5}\left(\cos\phi_k\sin\phi_{k+1}-\cos\phi_{k+1}\sin\phi_k\right)=\frac12\sum_{k=1}^{5}\sin\theta_k.\]
+
+**If some \(\theta_j>\pi\),** then \(\sin\theta_j<0\), so the area is less than \(\frac12\cdot4=2\).
+
+**If every \(\theta_k\le\pi\),** use that \(\sin\) is strictly concave on \([0,\pi]\). By Jensen's inequality,
+\[\frac12\sum\sin\theta_k\le\frac52\sin\left(\frac{1}{5}\sum\theta_k\right)=\frac52\sin\frac{2\pi}{5},\]
+with equality only when all \(\theta_k\) are equal.
+
+Since \(\frac52\sin\frac{2\pi}{5}=\frac52\sin72^\circ>\frac52\cdot0.95>2\), the largest area is \(\frac52\sin\frac{2\pi}{5}\), reached only when all five central angles are equal to \(\frac{2\pi}{5}\), that is, when all sides are equal. So the largest pentagon is regular.
+
+@@ 6 | SUBJ | Differential Equations | Formation of Differential Equations | M
+Prove that the family of curves
+\[\frac{x^2}{a^2+\lambda}+\frac{y^2}{b^2+\lambda}=1\]
+satisfies
+\[\frac{dy}{dx}(a^2-b^2)=\left(x+y\frac{dy}{dx}\right)\left(x\frac{dy}{dx}-y\right).\]
+==
+Write \(p=\frac{dy}{dx}\), \(A=a^2+\lambda\), \(B=b^2+\lambda\), so \(A-B=a^2-b^2\). Differentiating the equation of the curve:
+\[\frac{x}{A}+\frac{yp}{B}=0\implies B=-\frac{ypA}{x}.\]
+Substituting into \(\frac{x^2}{A}+\frac{y^2}{B}=1\):
+\[\frac{x^2}{A}-\frac{xy}{pA}=1\implies A=x^2-\frac{xy}{p}=\frac{x(xp-y)}{p}.\]
+Then \(B=-\frac{ypA}{x}=-y(xp-y)\), and
+\[a^2-b^2=A-B=(xp-y)\left(\frac xp+y\right)=\frac{(xp-y)(x+yp)}{p}.\]
+Multiplying by \(p\) gives \(p(a^2-b^2)=(x+yp)(xp-y)\), the required equation.
+
+@@ 7 | SUBJ | Number Theory | Pythagorean Triples | H
+Consider a right-angled triangle with integer-valued sides \(a<b<c\) where \(a,b,c\) are pairwise co-prime. Let \(d=c-b\). Suppose \(d\) divides \(a\). Then
+
+(a) Prove that \(d\le2\).
+
+(b) Find all such triangles (i.e. all possible triplets \(a,b,c\)) with perimeter less than \(100\).
+==
+(a) From \(a^2=c^2-b^2=(c-b)(c+b)=d(2b+d)\). Since \(d\mid a\), \(d^2\mid a^2=d(2b+d)\), so \(d\mid2b+d\) and hence \(d\mid2b\).
+
+A prime dividing both \(d\) and \(b\) would divide \(c=b+d\), but \(\gcd(b,c)=1\). So \(\gcd(d,b)=1\), and \(d\mid2b\) gives \(d\mid2\). Hence \(d\le2\).
+
+(b) **Case \(d=1\):** \(a^2=2b+1\), so \(a\) is odd, \(b=\frac{a^2-1}{2}\), \(c=b+1\). Here \(a<b\) needs \(a\ge3\), and consecutive \(b, c\) are coprime, so all three are pairwise coprime. The perimeter is \(a+a^2\): \(a=3, 5, 7, 9\) give \((3,4,5)\), \((5,12,13)\), \((7,24,25)\), \((9,40,41)\), with perimeters \(12, 30, 56, 90\); \(a=11\) gives \(132\).
+
+**Case \(d=2\):** \(a^2=4(b+1)\), so \(a=2m\), \(b=m^2-1\), \(c=m^2+1\). If \(m\) is odd, \(b\) and \(c\) are both even, so \(m\) is even. \(m=2\) gives \(b=3<a=4\), not allowed. \(m=4\) gives \((8,15,17)\), perimeter \(40\); \(m=6\) gives \((12,35,37)\), perimeter \(84\); \(m=8\) gives perimeter \(144\).
+
+So the triangles are \((3,4,5)\), \((5,12,13)\), \((7,24,25)\), \((9,40,41)\), \((8,15,17)\) and \((12,35,37)\).
+
+@@ 8 | SUBJ | Permutations and Combinations | Alternating Permutations | M
+A finite sequence of numbers \((a_1,\dots,a_n)\) is said to be *alternating* if
+\[a_1>a_2,\ a_2<a_3,\ a_3>a_4,\ a_4<a_5,\ \dots\]
+\[\text{or }a_1<a_2,\ a_2>a_3,\ a_3<a_4,\ a_4>a_5,\ \dots\]
+How many alternating sequences of length \(5\), with *distinct* numbers \(a_1,\dots,a_5\) can be formed such that \(a_i\in\{1,2,\dots,20\}\) for \(i=1,\dots,5\)?
+==
+First choose the five numbers: \(\binom{20}{5}=15504\) ways. Only their relative order matters, so count the arrangements of \(1,2,3,4,5\) of the type \(a_1<a_2>a_3<a_4>a_5\).
+
+The largest number \(5\) must sit at a peak, position \(2\) or \(4\).
+
+- At position \(2\): choose the one number placed before it, \(\binom41=4\) ways, and arrange the other three as \(a_3<a_4>a_5\), \(2\) ways. That is \(8\).
+- At position \(4\): by the mirror image, also \(8\).
+
+So there are \(16\) arrangements of this type, and replacing each \(a_i\) by \(6-a_i\) gives \(16\) of the other type. In all \(32\) patterns, and the answer is
+\[15504\times32=496128.\]
