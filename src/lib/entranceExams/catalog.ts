@@ -711,6 +711,7 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     officialUrl: "https://www.cmi.ac.in/admissions/",
     sourceUrl: "https://www.cmi.ac.in/admissions/",
     checkedOn: CHECKED,
+    registrySlug: "cmi-entrance",
   },
   {
     id: "nata",

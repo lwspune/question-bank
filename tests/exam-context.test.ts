@@ -613,6 +613,7 @@ describe("exam tiers", () => {
       "clat",
       "nest",
       "isi-bstat-bmath",
+      "cmi-entrance",
       "ailet",
     ],
     graduate: [
