@@ -4411,6 +4411,16 @@ import {
   MPSCG_INDIAN_ECONOMY_NOTES,
   MPSCG_INDIAN_ECONOMY_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-economics/indian-economy/_data";
+import {
+  MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+  MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+  MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-economics/government-schemes-and-programmes/_data";
+import {
+  MPSCG_ECONOMY_OF_MAHARASHTRA_CHAPTER,
+  MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES,
+  MPSCG_ECONOMY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-economics/economy-of-maharashtra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14166,6 +14176,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_INDIAN_ECONOMY_CHAPTER,
     notes: MPSCG_INDIAN_ECONOMY_NOTES,
     slugs: MPSCG_INDIAN_ECONOMY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-group-b-c-economics",
+    subjectDisplay: "MPSC Group B & C Economics",
+    chapterSlug: "government-schemes-and-programmes",
+    chipLabel: "Government Schemes and Programmes notes",
+    chapter: MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+    notes: MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+    slugs: MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-group-b-c-economics",
+    subjectDisplay: "MPSC Group B & C Economics",
+    chapterSlug: "economy-of-maharashtra",
+    chipLabel: "Economy of Maharashtra notes",
+    chapter: MPSCG_ECONOMY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCG_ECONOMY_OF_MAHARASHTRA_SLUGS,
   },
 ];
 

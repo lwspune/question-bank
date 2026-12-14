@@ -929,4 +929,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-polity/judiciary","examName":"MPSC State Services Prelims","chapterName":"Judiciary","slugs":["mpscs-ju-courts","mpscs-ju-review"]},
   {"key":"mpsc-state-services-polity/local-self-government","examName":"MPSC State Services Prelims","chapterName":"Local Self-Government","slugs":["mpscs-ls-local"]},
   {"key":"mpsc-group-b-c-economics/indian-economy","examName":"MPSC Group B & C Prelims","chapterName":"Indian Economy","slugs":["mpscg-ie-measure","mpscg-ie-growth","mpscg-ie-planning","mpscg-ie-poverty","mpscg-ie-population","mpscg-ie-employment","mpscg-ie-agriculture","mpscg-ie-credit","mpscg-ie-industry","mpscg-ie-reforms","mpscg-ie-trade","mpscg-ie-money","mpscg-ie-monetary","mpscg-ie-banks","mpscg-ie-fiscal","mpscg-ie-budget","mpscg-ie-taxation","mpscg-ie-budgets","mpscg-ie-accounting"]},
+  {"key":"mpsc-group-b-c-economics/government-schemes-and-programmes","examName":"MPSC Group B & C Prelims","chapterName":"Government Schemes and Programmes","slugs":["mpscg-gs-welfare","mpscg-gs-rural"]},
+  {"key":"mpsc-group-b-c-economics/economy-of-maharashtra","examName":"MPSC Group B & C Prelims","chapterName":"Economy of Maharashtra","slugs":["mpscg-em-farm","mpscg-em-state"]},
 ];

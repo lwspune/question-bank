@@ -926,5 +926,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-polity/rights-laws-and-policy",
   "mpsc-state-services-polity/judiciary",
   "mpsc-state-services-polity/local-self-government",
-  "mpsc-group-b-c-economics/indian-economy"
+  "mpsc-group-b-c-economics/indian-economy",
+  "mpsc-group-b-c-economics/government-schemes-and-programmes",
+  "mpsc-group-b-c-economics/economy-of-maharashtra"
 ];

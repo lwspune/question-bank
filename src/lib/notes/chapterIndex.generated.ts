@@ -18659,5 +18659,41 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 36,
       "traps": 72
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "government-schemes-and-programmes",
+    "chipLabel": "Government Schemes and Programmes notes",
+    "slugs": [
+      "mpscg-gs-welfare",
+      "mpscg-gs-rural"
+    ],
+    "chapterName": "Government Schemes and Programmes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "economy-of-maharashtra",
+    "chipLabel": "Economy of Maharashtra notes",
+    "slugs": [
+      "mpscg-em-farm",
+      "mpscg-em-state"
+    ],
+    "chapterName": "Economy of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
   }
 ];

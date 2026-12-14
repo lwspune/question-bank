@@ -930,4 +930,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-polity/judiciary": () => import("@/app/notes/mpsc-state-services-polity/judiciary/_data").then((m) => ({ chapter: m.MPSCS_JUDICIARY_CHAPTER, notes: m.MPSCS_JUDICIARY_NOTES })),
   "mpsc-state-services-polity/local-self-government": () => import("@/app/notes/mpsc-state-services-polity/local-self-government/_data").then((m) => ({ chapter: m.MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER, notes: m.MPSCS_LOCAL_SELF_GOVERNMENT_NOTES })),
   "mpsc-group-b-c-economics/indian-economy": () => import("@/app/notes/mpsc-group-b-c-economics/indian-economy/_data").then((m) => ({ chapter: m.MPSCG_INDIAN_ECONOMY_CHAPTER, notes: m.MPSCG_INDIAN_ECONOMY_NOTES })),
+  "mpsc-group-b-c-economics/government-schemes-and-programmes": () => import("@/app/notes/mpsc-group-b-c-economics/government-schemes-and-programmes/_data").then((m) => ({ chapter: m.MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER, notes: m.MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES })),
+  "mpsc-group-b-c-economics/economy-of-maharashtra": () => import("@/app/notes/mpsc-group-b-c-economics/economy-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCG_ECONOMY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES })),
 };

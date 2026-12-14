@@ -6478,5 +6478,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Economics",
     "chapterSlug": "indian-economy",
     "subtopicCount": 19
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "government-schemes-and-programmes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "economy-of-maharashtra",
+    "subtopicCount": 2
   }
 ];
