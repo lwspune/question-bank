@@ -691,6 +691,7 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     officialUrl: "https://admission.isical.ac.in/",
     sourceUrl: "https://admission.isical.ac.in/",
     checkedOn: CHECKED,
+    registrySlug: "isi-bstat-bmath",
   },
   {
     id: "cmi",
