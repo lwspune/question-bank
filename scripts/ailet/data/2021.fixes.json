@@ -1,0 +1,824 @@
+{
+ "fixes": [
+  {
+   "target": "P01",
+   "field": "text",
+   "find": "Questions 1 —5 : Read the given passage and answer the questions that follow.\n\n",
+   "replace": "",
+   "why": "directions line, not part of the passage"
+  },
+  {
+   "target": "P01",
+   "field": "text",
+   "find": "\"l didn't",
+   "replace": "\"I didn't",
+   "why": "OCR read I as l"
+  },
+  {
+   "target": "P02",
+   "field": "text",
+   "find": "Questions 6— 11 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P03",
+   "field": "text",
+   "find": "For Questions 12 — 14 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P04",
+   "field": "text",
+   "find": "Questions 15 and 16 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P05",
+   "field": "text",
+   "find": "Questions 22 — 25 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P06",
+   "field": "text",
+   "find": "Questions 26 — 30 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P07",
+   "field": "text",
+   "find": "Questions 31 — 35 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P12",
+   "field": "text",
+   "find": "Q. 132 — 134 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P13",
+   "field": "text",
+   "find": "Q. 135 and 136 : ",
+   "replace": "",
+   "why": "question-number label; the instruction stays"
+  },
+  {
+   "target": "P09",
+   "field": "text",
+   "find": "Read the following passage and answer questions 106 — 108 that follow :",
+   "replace": "Read the following passage and answer the questions that follow :",
+   "why": "question-number label"
+  },
+  {
+   "target": "P11",
+   "field": "text",
+   "find": "Directions to Solve Questions 129 — 131 ",
+   "replace": "",
+   "why": "question-number label"
+  },
+  {
+   "target": "Q6",
+   "field": "text",
+   "set": "Choose the word for blank (6).",
+   "why": "the stem is the blank number; option (a) had been read as the stem"
+  },
+  {
+   "target": "Q6",
+   "field": "A",
+   "set": "Judge",
+   "why": "option (a) from the page"
+  },
+  {
+   "target": "Q11",
+   "field": "text",
+   "set": "Choose the word for blank (11).",
+   "why": "the stem is the blank number; option (a) had been read as the stem"
+  },
+  {
+   "target": "Q11",
+   "field": "A",
+   "set": "Torts",
+   "why": "option (a) from the page"
+  },
+  {
+   "target": "Q7",
+   "field": "text",
+   "set": "Choose the word for blank (7).",
+   "why": "the stem is the blank number"
+  },
+  {
+   "target": "Q8",
+   "field": "text",
+   "set": "Choose the word for blank (8).",
+   "why": "the stem is the blank number"
+  },
+  {
+   "target": "Q9",
+   "field": "text",
+   "set": "Choose the word for blank (9).",
+   "why": "the stem is the blank number"
+  },
+  {
+   "target": "Q10",
+   "field": "text",
+   "set": "Choose the word for blank (10).",
+   "why": "the stem is the blank number"
+  },
+  {
+   "target": "Q32",
+   "field": "text",
+   "set": "Find the odd one out.",
+   "why": "the stem is the instruction; option (a) had been read as the stem"
+  },
+  {
+   "target": "Q32",
+   "field": "A",
+   "set": "Skin",
+   "why": "option (a) from the page"
+  },
+  {
+   "target": "Q35",
+   "field": "text",
+   "set": "Find the odd one out.",
+   "why": "the stem is the instruction; option (a) had been read as the stem"
+  },
+  {
+   "target": "Q35",
+   "field": "A",
+   "set": "Mare",
+   "why": "option (a) from the page"
+  },
+  {
+   "target": "Q31",
+   "field": "text",
+   "set": "Find the odd one out.",
+   "why": "the stem is the instruction"
+  },
+  {
+   "target": "Q33",
+   "field": "text",
+   "set": "Find the odd one out.",
+   "why": "the stem is the instruction"
+  },
+  {
+   "target": "Q34",
+   "field": "text",
+   "set": "Find the odd one out.",
+   "why": "the stem is the instruction"
+  },
+  {
+   "target": "Q43",
+   "field": "D",
+   "set": "U. S. A.",
+   "why": "option lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q44",
+   "field": "C",
+   "set": "U. S. A.",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q49",
+   "field": "A",
+   "set": "U. S. A.",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q12",
+   "field": "text",
+   "find": " impecunious",
+   "replace": " **impecunious**",
+   "why": "the word is printed in bold italics"
+  },
+  {
+   "target": "Q13",
+   "field": "text",
+   "find": " lugubrious",
+   "replace": " **lugubrious**",
+   "why": "the word is printed in bold italics"
+  },
+  {
+   "target": "Q14",
+   "field": "text",
+   "find": " recalcitrant",
+   "replace": " **recalcitrant**",
+   "why": "the word is printed in bold italics"
+  },
+  {
+   "target": "Q26",
+   "field": "text",
+   "find": " liability",
+   "replace": " \\(\\underline{\\text{liability}}\\)",
+   "why": "the word is underlined on the page"
+  },
+  {
+   "target": "Q27",
+   "field": "text",
+   "find": " ghetto",
+   "replace": " \\(\\underline{\\text{ghetto}}\\)",
+   "why": "the word is underlined on the page"
+  },
+  {
+   "target": "Q28",
+   "field": "text",
+   "find": " crucial",
+   "replace": " \\(\\underline{\\text{crucial}}\\)",
+   "why": "the word is underlined on the page"
+  },
+  {
+   "target": "Q29",
+   "field": "text",
+   "find": " panorama",
+   "replace": " \\(\\underline{\\text{panorama}}\\)",
+   "why": "the word is underlined on the page"
+  },
+  {
+   "target": "Q30",
+   "field": "text",
+   "find": " academic",
+   "replace": " \\(\\underline{\\text{academic}}\\)",
+   "why": "the word is underlined on the page"
+  },
+  {
+   "target": "Q15",
+   "field": "text",
+   "find": "problem solvers",
+   "replace": "problem solvers ___.",
+   "why": "printed blank"
+  },
+  {
+   "target": "Q16",
+   "field": "text",
+   "find": "effectively is",
+   "replace": "effectively is ___",
+   "why": "printed blank"
+  },
+  {
+   "target": "Q20",
+   "field": "text",
+   "find": "decided to my French",
+   "replace": "decided to ___ my French",
+   "why": "printed blank"
+  },
+  {
+   "target": "Q24",
+   "field": "text",
+   "find": "circumstances perform",
+   "replace": "circumstances perform ___.",
+   "why": "printed blank"
+  },
+  {
+   "target": "Q42",
+   "field": "text",
+   "find": "is the President",
+   "replace": "is the ___ President",
+   "why": "printed blank"
+  },
+  {
+   "target": "Q135",
+   "field": "text",
+   "set": "QPO, NML, KJI, ___, EDC.",
+   "why": "OCR misread the series; typed from the page"
+  },
+  {
+   "target": "Q136",
+   "field": "text",
+   "set": "ATNHG, DKCMB, CVPJI, GNFPE, EXRLK, JQISH, GZTNM, ___",
+   "why": "OCR misread the series; typed from the page"
+  },
+  {
+   "target": "Q140",
+   "field": "text",
+   "set": "Man : Biography : : Nation : ?",
+   "why": "typed from the page"
+  },
+  {
+   "target": "Q71",
+   "field": "text",
+   "find": " Himanshu is not liable to do either because it is only Kritika's mother's subjective opinion that the piano was 'inferior' and that the tone was not 'proper'.",
+   "replace": "",
+   "why": "option (a) had been read into the stem"
+  },
+  {
+   "target": "Q71",
+   "field": "A",
+   "set": "Himanshu is not liable to do either because it is only Kritika's mother's subjective opinion that the piano was 'inferior' and that the tone was not 'proper'.",
+   "why": "option (a) from the extraction, checked against the page"
+  },
+  {
+   "target": "Q75",
+   "field": "text",
+   "find": " The restaurant is liable for G's actions because G would not have had the altercation but for being present in that location due to his job",
+   "replace": "",
+   "why": "option (a) had been read into the stem"
+  },
+  {
+   "target": "Q75",
+   "field": "A",
+   "set": "The restaurant is liable for G's actions because G would not have had the altercation but for being present in that location due to his job",
+   "why": "option (a) from the extraction, checked against the page"
+  },
+  {
+   "target": "Q88",
+   "field": "text",
+   "find": " P will not be successful since there is no privity of contract between P and R",
+   "replace": "",
+   "why": "option (a) had been read into the stem"
+  },
+  {
+   "target": "Q88",
+   "field": "A",
+   "set": "P will not be successful since there is no privity of contract between P and R",
+   "why": "option (a) from the extraction, checked against the page"
+  },
+  {
+   "target": "Q71",
+   "field": "text",
+   "find": "cheap at 50,000",
+   "replace": "cheap at ₹ 50,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q75",
+   "field": "text",
+   "find": "and 76 HAVE SAME PRINCIPLES 75.\n\n",
+   "replace": "",
+   "why": "page heading, not part of the question"
+  },
+  {
+   "target": "Q76",
+   "field": "text",
+   "find": "**PRINCIPLE** : SAME AS Q. 75",
+   "replace": "**PRINCIPLE** (same as Q. 75) : An employer is liable for the acts of their employee if a tort is committed by the employee in the course of employment. To determine whether an act falls within the course of employment, one must look at the functions/work that the employee was tasked with and then evaluate if there was a close connection between the employee's job function and the wrongful act in question.",
+   "why": "the paper refers back to Q75; its principle is written out so the question stands alone"
+  },
+  {
+   "target": "Q78",
+   "field": "D",
+   "find": " ¯ 17 _",
+   "replace": "",
+   "why": "page number read into the option"
+  },
+  {
+   "target": "Q88",
+   "field": "text",
+   "find": "minimum retail price of 50, failing which Q would have to pay P 5 for each lamp sold below 50.",
+   "replace": "minimum retail price of ₹ 50, failing which Q would have to pay P ₹ 5 for each lamp sold below ₹ 50.",
+   "why": "rupee signs lost by OCR"
+  },
+  {
+   "target": "Q88",
+   "field": "text",
+   "find": "customers for 50, failing which R would have to pay Q 5 for each lamp sold below 50.",
+   "replace": "customers for ₹ 50, failing which R would have to pay Q ₹ 5 for each lamp sold below ₹ 50.",
+   "why": "rupee signs lost by OCR"
+  },
+  {
+   "target": "Q88",
+   "field": "text",
+   "find": "customer for 40 and",
+   "replace": "customer for ₹ 40 and",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q89",
+   "field": "text",
+   "find": "1 8 years",
+   "replace": "18 years",
+   "why": "OCR split the number"
+  },
+  {
+   "target": "Q90",
+   "field": "text",
+   "find": "for 5,000",
+   "replace": "for ₹ 5,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q90",
+   "field": "text",
+   "find": "for 6,000",
+   "replace": "for ₹ 6,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q94",
+   "field": "text",
+   "find": "up to 35,000",
+   "replace": "up to ₹ 35,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q94",
+   "field": "text",
+   "find": "for 31 ,000 or 30,000",
+   "replace": "for ₹ 31,000 or ₹ 30,000",
+   "why": "rupee signs lost by OCR"
+  },
+  {
+   "target": "Q95",
+   "field": "text",
+   "find": "up to 35,000",
+   "replace": "up to ₹ 35,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q95",
+   "field": "text",
+   "find": "sum of 31 ,000",
+   "replace": "sum of ₹ 31,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q95",
+   "field": "text",
+   "find": "sum of 3,000",
+   "replace": "sum of ₹ 3,000",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q92",
+   "field": "text",
+   "find": "ble to public health crises, S",
+   "replace": "ble to public health crises, S (a supplier of raw food products) entered into a contract with H (a restaurant owner) for 2 years, whereby S would supply certain raw products to H at pre-determined prices. Their agreement also provided that — \"In case of interruption of operations of H on account of epidemics, pandemics or any other public health crisis, the contract will be suspended until the crisis is declared to be over by the government and thereafter pending contractual obligations shall resume.\" Three months were left on the contract when there was a highly contagious virus outbreak in the city, which caused restaurant owners (including H) to suspend operations. Once the outbreak was declared to be over six months later, H refused to purchase raw materials from S arguing that he was discharged from obligations under the contract.",
+   "why": "the facts' \"(a supplier\" had been read as option (a)"
+  },
+  {
+   "target": "Q92",
+   "field": "A",
+   "set": "H is discharged from his obligations because the virus outbreak was a supervening event which changed the nature of contractual rights and obligations",
+   "why": "option (a) from the extraction"
+  },
+  {
+   "target": "Q98",
+   "field": "A",
+   "find": "IJN",
+   "replace": "UN",
+   "why": "OCR read UN as IJN"
+  },
+  {
+   "target": "Q98",
+   "field": "B",
+   "find": "IJN",
+   "replace": "UN",
+   "why": "OCR read UN as IJN"
+  },
+  {
+   "target": "Q64",
+   "field": "text",
+   "find": "January 1 6, 2021 ,",
+   "replace": "January 16, 2021,",
+   "why": "OCR split the number"
+  },
+  {
+   "target": "Q68",
+   "field": "text",
+   "find": "June 2021 ,",
+   "replace": "June 2021,",
+   "why": "stray space"
+  },
+  {
+   "target": "Q108",
+   "field": "text",
+   "set": "If all the three males are selected, then how many combinations of four-member teams are possible ?",
+   "why": "the directions for Q109-115 had been read into the stem"
+  },
+  {
+   "target": "Q108",
+   "field": "A",
+   "set": "1",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q108",
+   "field": "B",
+   "set": "2",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q108",
+   "field": "C",
+   "set": "3",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q108",
+   "field": "D",
+   "set": "4",
+   "why": "options lost by OCR; typed from the page"
+  },
+  {
+   "target": "Q109",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q109",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q109",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q109",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q110",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q110",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q110",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q110",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q111",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q111",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q111",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q111",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q112",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q112",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q112",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q112",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q113",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q113",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q113",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q113",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q114",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q114",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q114",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q114",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q115",
+   "field": "A",
+   "set": "If only assumption I is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q115",
+   "field": "B",
+   "set": "If only assumption II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q115",
+   "field": "C",
+   "set": "If neither assumption I nor II is implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q115",
+   "field": "D",
+   "set": "If both assumptions I and II are implicit.",
+   "why": "the shared options printed once above Q109"
+  },
+  {
+   "target": "Q111",
+   "field": "text",
+   "find": "Assumptions : It is",
+   "replace": "Assumptions :\n1. It is",
+   "why": "item number lost by OCR"
+  },
+  {
+   "target": "Q112",
+   "field": "text",
+   "find": "1 . Govemment",
+   "replace": "1. Government",
+   "why": "OCR"
+  },
+  {
+   "target": "Q141",
+   "field": "text",
+   "find": "(1 86)",
+   "replace": "(186)",
+   "why": "OCR split the number"
+  },
+  {
+   "target": "Q145",
+   "field": "text",
+   "find": "410 C",
+   "replace": "41°C",
+   "why": "degree sign read as 0"
+  },
+  {
+   "target": "Q145",
+   "field": "text",
+   "find": "430C",
+   "replace": "43°C",
+   "why": "degree sign read as 0"
+  },
+  {
+   "target": "Q145",
+   "field": "text",
+   "find": "in oc",
+   "replace": "in °C",
+   "why": "degree sign misread"
+  },
+  {
+   "target": "Q146",
+   "field": "text",
+   "find": "pays 1,130",
+   "replace": "pays ₹ 1,130",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q146",
+   "field": "text",
+   "find": "pays 1 ,550",
+   "replace": "pays ₹ 1,550",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q147",
+   "field": "text",
+   "find": "investing In",
+   "replace": "investing ₹ 5,00,000. In",
+   "why": "amount lost by OCR"
+  },
+  {
+   "target": "Q147",
+   "field": "B",
+   "set": "17%",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q147",
+   "field": "C",
+   "set": "19%",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q149",
+   "field": "A",
+   "set": "25%",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q149",
+   "field": "B",
+   "set": "20%",
+   "why": "option lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "text",
+   "find": "to 8,800",
+   "replace": "to ₹ 8,800",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "text",
+   "find": "to 10,648",
+   "replace": "to ₹ 10,648",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "A",
+   "find": " and ",
+   "replace": " and ₹ ",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "B",
+   "find": " and ",
+   "replace": " and ₹ ",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "C",
+   "find": " and ",
+   "replace": " and ₹ ",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q148",
+   "field": "D",
+   "find": " and ",
+   "replace": " and ₹ ",
+   "why": "rupee sign lost by OCR"
+  },
+  {
+   "target": "Q150",
+   "field": "text",
+   "find": "paid 9,600",
+   "replace": "paid ₹ 9,600",
+   "why": "rupee sign lost by OCR"
+  }
+ ]
+}

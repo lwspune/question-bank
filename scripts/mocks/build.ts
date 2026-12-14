@@ -58,6 +58,7 @@
  *   npx tsx scripts/mocks/build.ts --paper=homi-bhabha     # Homi Bhabha Std IX, one per whole paper (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=mh-scholarship  # MH Scholarship Class 4 + 7, one per published paper (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=clat            # CLAT UG, one per committed year (opt-in)
+ *   npx tsx scripts/mocks/build.ts --paper=ailet           # AILET, one per whole paper (opt-in)
  *   npx tsx scripts/mocks/build.ts --only=2026-jan-21-s1    # one JEE shift
  *   npx tsx scripts/mocks/build.ts --only=2024-Sep --apply --publish
  *   npx tsx scripts/mocks/build.ts --only=cds-2026-i-english
@@ -127,6 +128,7 @@ import {
   CTET_PAPER_2_SOCIAL_STUDIES,
   ENEM_DAY_2,
   clatPaper,
+  ailetPaper,
   type MockPaperBlueprint,
 } from "../../src/lib/mocks/blueprints";
 import { answerKeyFromRow, type MockAnswerKey, type OptionLabel } from "../../src/lib/mocks/answers";
@@ -181,6 +183,7 @@ import { milschoolSittings } from "./milschoolSittings";
 import { homiBhabhaSittings } from "./homiBhabhaSittings";
 import { mhScholarshipSittings } from "./mhScholarshipSittings";
 import { CLAT_MOCK_YEARS, clatSittings } from "./clatSittings";
+import { ailetSittings } from "./ailetSittings";
 import { mockTestRow } from "../../src/lib/mocks/row";
 import { SHIFTS as MHT_CET_BIO_SHIFTS } from "../mhtcet-bio/config";
 import { bioSitting } from "../mhtcet-bio/lib";
@@ -1094,6 +1097,19 @@ async function buildClat(db: SupabaseClient, run: RunState) {
   }
 }
 
+/** AILET, one mock per whole paper (ailetSittings.ts) at that year's own sections and minutes; dropped questions ride as grace. */
+async function buildAilet(db: SupabaseClient, run: RunState) {
+  for (const s of ailetSittings()) {
+    await buildFromSourceFiles(
+      db,
+      ailetPaper(s.counts),
+      [{ key: s.key, sourceFile: s.sourceFile, year: s.year, slug: s.slug, title: s.title, durationSecs: s.minutes * 60 }],
+      run,
+      "ailetSittings.ts"
+    );
+  }
+}
+
 /** IMAT ministry papers (imatSittings.ts); a question that cannot be solved as printed rides as grace. */
 function imatMockSittings(): SourceFileSitting[] {
   return imatSittings().map((s) => ({
@@ -1239,6 +1255,8 @@ async function main() {
   const runNest = paperFilter === "nest";
   // Opt-in: CLAT rows are PRIVATE until the owner OKs them (scripts/clat/README.md).
   const runClat = paperFilter === "clat";
+  // Opt-in: AILET (scripts/ailet/README.md).
+  const runAilet = paperFilter === "ailet";
   // Opt-in: RRB NTPC (scripts/rrb-ntpc/README.md).
   const runRrbNtpc = paperFilter === "rrb-ntpc";
   const runRrbNtpcUg = paperFilter === "rrb-ntpc-undergraduate";
@@ -1258,9 +1276,9 @@ async function main() {
   const runHomiBhabha = paperFilter === "homi-bhabha";
   // Opt-in: MH Scholarship (scripts/mh-scholarship/README.md).
   const runMhScholarship = paperFilter === "mh-scholarship";
-  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runWbjee && !runNest && !runClat && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
+  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runWbjee && !runNest && !runClat && !runAilet && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
     throw new Error(
-      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, wbjee, nest, clat, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
+      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, wbjee, nest, clat, ailet, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
     );
   }
 
@@ -1361,6 +1379,7 @@ async function main() {
   if (runWbjee) await buildWbjee(db, run);
   if (runNest) await buildNest(db, run);
   if (runClat) await buildClat(db, run);
+  if (runAilet) await buildAilet(db, run);
   if (runRrbNtpc) await buildRrbNtpc(db, run);
   if (runRrbNtpcUg) await buildRrbNtpcUg(db, run);
   if (runCapf) await buildCapf(db, run);

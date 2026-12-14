@@ -200,6 +200,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Biology needs 3 questions a reading sheet, not 6: the Telugu statements are unreadable at 6. (2) Telugu fields must hold no em/en dash (commit refuses; table headers like `జాబితా – I` are the usual offender). (3) Chapter names come from the KCET/JEE catalog (Electrostatics, Ray Optics, Chemical Thermodynamics, Classification of Elements and Periodicity); the commit refuses anything else. (4) The watermark gate can flag an option sheet for its anti-aliased Telugu: look, then set `watermark: "none"`.
 
+## AILET (`ailet`, PUBLIC 2026-12-14)
+
+**Source.** NLU Delhi's BA LLB papers 2018-2027 (owner's scope, 2027 added on the owner's yes): 2018-2025 from `BALLB_2008-2025_master_papers.pdf`, NLU Delhi's scan of each booklet and its key page, read with Windows OCR; 2026 and 2027 Set A from their text layers. Files in `C:\Vilas\PYQVault\PYQs\AILET\`. Passages come from the page (OCR or text layer), never retyped; every question was proofread against its page picture and fixed in `data/<year>.fixes.json`. Main session alone, no agents. Runbook: `scripts/ailet/README.md`.
+
+**Outcome.** 1,475 rows PUBLIC, all MCQ: ten papers of 150, except 2020 (125: NLU Delhi's file lacks Q110-123 and Q137-147, so no mock). Every answer was solved blind, then compared with NLU Delhi's key: 1,369 of 1,472 keyed questions agree (93%); 2018, 2019 and 2023 rest on PROVISIONAL keys (no final in the file), 2027 on the provisional key until NLU Delhi's final. Where the key stands the solution was rewritten; where it is clearly wrong, or a question has two answers or a defect, the row carries a notice and rides as grace (26 rows). 9 mocks (`ailet-2018` ... `ailet-2027`, no 2020).
+
+**Traps.** (1) Five sections to 2021, three from 2022 (Legal Aptitude and Mathematics dropped), so two mock blueprints. (2) AILET 2023 prints English and Logical Reasoning in alternating runs of 5 and 7. (3) OCR misses option letters on the 2018-2020 scans; `inkLabels` finds them by the ink beside the line. (4) OCR reads "Directions" as "Diiections"; the block rule allows it.
+
 ## NEST (`nest`, PUBLIC 2026-12-14)
 
 **Source.** NEST's own papers from nestexam.in/qnsans/, 2018-2026 (owner's scope; 2007-2017 are an older pattern), 15 papers (`C:\Vilas\PYQVault\PYQs\NEST\`), each with its answers marked on the page: ticks on the 2018-2023 master and response sheets, bold options on 2024, and "option A in all the questions" on the 2025-2026 final keys (2026 Mathematics Q12 corrected to B). 2024-2026 print every question again in Hindi. Read from page pictures by the main session alone (no agents). Runbook: `scripts/nest/README.md`.

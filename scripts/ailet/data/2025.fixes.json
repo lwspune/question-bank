@@ -1,0 +1,229 @@
+{
+ "fixes": [
+  {
+   "target": "P03",
+   "set": "Read the book descriptions for three different books and answer the questions by choosing the most appropriate options.\n\n**The Politics of Change**\n\nIn \"The Politics of Change,\" political analyst Dr. Emily Harper examines the dynamics of social movements and their impact on policy reform. Through detailed case studies, she explores how grassroots organizations, protests, and advocacy campaigns shape public opinion and influence lawmakers. Dr. Harper provides insights into the strategies that successful movements employ and discusses the challenges they face in a complex political landscape. She discusses key strategies, such as coalition-building, media engagement, and the use of digital platforms to amplify voices.\n\n**The Change in Politics**\n\nThis book by veteran journalist Mark Stevens investigates the shifting political landscape in the 21st century. Focusing on major elections, emerging political parties, and the role of social media, Stevens analyzes how technology and demographics are transforming political engagement and voter behaviour. Through interviews with political leaders, campaign strategists, and everyday voters, Stevens uncovers how demographic shifts and technological advancements are reshaping political discourse in urban areas. He analyzes the implications of these changes for traditional political institutions and explores how movements like #MeToo and Black Lives Matter have disrupted conventional narratives.\n\n**Politics and Change: A Global Perspective**\n\nIn this insightful work, international relations scholar Dr. Anika Patel presents a global analysis of political change across various regions. She explores the factors that drive political transitions, including economic shifts, cultural movements, and international influences. Dr. Patel emphasizes the interconnectedness of global politics and how local changes can have far-reaching implications. She analyzes various factors driving political transitions, including economic upheaval, cultural shifts, and the impact of globalization. She provides case studies from diverse regions, such as the Arab Spring, democratic movements in Latin America, and shifts in power in Asia. The book serves as a vital resource for understanding the complexities of political evolution in a rapidly changing world.",
+   "why": "three book descriptions printed in columns; OCR interleaved them, rebuilt by column"
+  },
+  {
+   "target": "Q25",
+   "field": "D",
+   "find": " -9_",
+   "replace": "",
+   "why": "OCR junk"
+  },
+  {
+   "target": "Q63",
+   "set": "The following listed items are joint military exercises conducted by India, with another foreign nation. Match the following:\n\n| S.no | Item | S.no. | Item |\n|---|---|---|---|\n| A | Veer Guardian | I | Mongolia |\n| B | Nomadic Elephant | II | United States of America |\n| C | Vajra Prahar | III | Japan |\n| D | Exercise Maitree | IV | Thailand |\n\nSelect the correct option:",
+   "why": "match table flattened"
+  },
+  {
+   "target": "Q68",
+   "set": "The following are various dance forms found in different parts of India. While a certain dance form may be associated with more than one state, select the most appropriate response to the noted options below:\n\n| S.no | Dance form | S.no. | State |\n|---|---|---|---|\n| A | Bharatanatyam | I | Assam |\n| B | Sattriya | II | Andhra Pradesh |\n| C | Kathakali | III | Tamil Nadu |\n| D | Kuchipudi | IV | Kerala |\n\nSelect the correct option:",
+   "why": "match table flattened"
+  },
+  {
+   "target": "Q77",
+   "set": "Festivals in India are a vibrant reflection of its diverse culture, heritage and traditions. Match the following festivals with the State with which its most frequently associated. While a festival may be celebrated in many states, select the most appropriate response from the noted options below.\n\n| S.no | Festival | S.no | State |\n|---|---|---|---|\n| I | Kadalekayi Parishe | A | Gujarat |\n| II | Bohag Bihu | B | Orissa |\n| III | Uttarayan | C | Assam |\n| IV | Nuakhai | D | Karnataka |\n\nSelect the correct option:",
+   "why": "match table flattened"
+  },
+  {
+   "target": "Q77",
+   "field": "A",
+   "set": "I-C, II-D, III-A, IV-B",
+   "why": "OCR lost II-"
+  },
+  {
+   "target": "Q77",
+   "field": "B",
+   "set": "I-D, II-C, III-A, IV-B",
+   "why": "OCR lost II-"
+  },
+  {
+   "target": "Q77",
+   "field": "C",
+   "set": "I-B, II-C, III-D, IV-A",
+   "why": "OCR lost II-"
+  },
+  {
+   "target": "Q77",
+   "field": "D",
+   "set": "I-A, II-C, III-B, IV-D",
+   "why": "OCR lost II-"
+  },
+  {
+   "target": "Q95",
+   "find": "advancements. It is not possible",
+   "replace": "advancements.\nII. It is not possible",
+   "why": "OCR lost the II. label"
+  },
+  {
+   "target": "Q95",
+   "find": "degradation. III.",
+   "replace": "degradation.\nIII.",
+   "why": "list break"
+  },
+  {
+   "target": "Q104",
+   "set": "X2A, V6C, T12E, R20G, ___?\n\nComplete the following series.",
+   "why": "OCR bullet and blank"
+  },
+  {
+   "target": "Q104",
+   "field": "A",
+   "set": "O42H",
+   "why": "OCR read O as 0"
+  },
+  {
+   "target": "Q104",
+   "field": "B",
+   "set": "P30I",
+   "why": "OCR read I as 1"
+  },
+  {
+   "target": "Q104",
+   "field": "D",
+   "set": "P40I",
+   "why": "OCR read I as 1"
+  },
+  {
+   "target": "Q136",
+   "field": "C",
+   "find": "agreedupon",
+   "replace": "agreed-upon",
+   "why": "line-break hyphen lost"
+  },
+  {
+   "target": "Q136",
+   "field": "D",
+   "set": "There is insufficient information to decide",
+   "why": "OCR junk"
+  },
+  {
+   "target": "Q146",
+   "field": "A",
+   "set": "A, Y, B, C, X",
+   "why": "options printed small, OCR lost them"
+  },
+  {
+   "target": "Q146",
+   "field": "B",
+   "set": "Y, C, B, X, A",
+   "why": "options printed small, OCR lost them"
+  },
+  {
+   "target": "Q146",
+   "field": "C",
+   "set": "Y, C, B, A, X",
+   "why": "options printed small, OCR lost them"
+  },
+  {
+   "target": "Q146",
+   "field": "D",
+   "set": "X, C, B, A, Y",
+   "why": "options printed small, OCR lost them"
+  },
+  {
+   "target": "Q103",
+   "find": "HIJKLMN,",
+   "replace": "HIJKLMN, ___?",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q105",
+   "find": "M15K,",
+   "replace": "M15K, ___?",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q105",
+   "field": "C",
+   "set": "U23N",
+   "why": "OCR read U as IJ"
+  },
+  {
+   "target": "Q105",
+   "field": "D",
+   "set": "U19L",
+   "why": "OCR read U as IJ"
+  },
+  {
+   "target": "Q106",
+   "find": "16J,",
+   "replace": "16J, ___?",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q106",
+   "field": "A",
+   "set": "32O",
+   "why": "OCR read O as 0"
+  },
+  {
+   "target": "Q107",
+   "set": "Complete the following series: 1A, 2B, 4D, 8H, ___?",
+   "why": "OCR read 1 as I; blank lost"
+  },
+  {
+   "target": "Q107",
+   "field": "A",
+   "set": "10H",
+   "why": "OCR read 10 as IO"
+  },
+  {
+   "target": "Q107",
+   "field": "C",
+   "set": "16I",
+   "why": "OCR read I as 1"
+  },
+  {
+   "target": "Q108",
+   "find": "Q17,",
+   "replace": "Q17, ___?",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q109",
+   "find": "79,",
+   "replace": "79, ___?",
+   "why": "blank lost"
+  },
+  {
+   "target": "Q112",
+   "find": "(El)",
+   "replace": "(EI)",
+   "why": "OCR read EI as El"
+  },
+  {
+   "target": "Q117",
+   "field": "C",
+   "find": "limitedtoastronomy",
+   "replace": "limited to astronomy",
+   "why": "OCR joined words"
+  },
+  {
+   "target": "Q127",
+   "find": "whole-foodsbased",
+   "replace": "whole-foods-based",
+   "why": "line-break hyphen lost"
+  },
+  {
+   "target": "Q112",
+   "find": "high El are",
+   "replace": "high EI are",
+   "why": "OCR read EI as El"
+  },
+  {
+   "target": "Q112",
+   "find": "Furthermore, El has",
+   "replace": "Furthermore, EI has",
+   "why": "OCR read EI as El"
+  },
+  {
+   "target": "Q112",
+   "find": "that El may",
+   "replace": "that EI may",
+   "why": "OCR read EI as El"
+  }
+ ]
+}

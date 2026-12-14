@@ -1278,6 +1278,42 @@ export function clatPaper(counts: Partial<Record<ClatSection, number>> = {}): Mo
 
 export const CLAT_PAPER: MockPaperBlueprint = clatPaper();
 
+const AILET_SECTIONS = [
+  ["english", "English", 35],
+  ["current-affairs", "Current Affairs and General Knowledge", 35],
+  ["legal", "Legal Aptitude", 35],
+  ["logical", "Logical Reasoning", 35],
+  ["maths", "Mathematics", 10],
+] as const;
+export type AiletSection = (typeof AILET_SECTIONS)[number][1];
+
+/**
+ * AILET (NLU Delhi's BA LLB entrance), as NLU Delhi sets it: 150 questions,
+ * one mark each, minus 0.25 for a wrong answer. Two patterns, so two codes:
+ * five sections to 2021 (35 each, Mathematics 10, 90 minutes) and three since
+ * 2022 (English 50, Current Affairs 30, Logical Reasoning 70; 90 minutes in
+ * 2022-2023, 120 since, which a sitting sets). `counts` takes a year's own
+ * section sizes (scripts/ailet/years.json); a section with none is left out,
+ * and a year with Legal Aptitude or Mathematics is the five-section pattern.
+ * A question NLU Delhi dropped stays in as grace (src/lib/mocks/flawed.json).
+ */
+export function ailetPaper(counts?: Partial<Record<AiletSection, number>>): MockPaperBlueprint {
+  const c: Partial<Record<AiletSection, number>> = counts ?? { English: 50, "Current Affairs and General Knowledge": 30, "Logical Reasoning": 70 };
+  const five = (c["Legal Aptitude"] ?? 0) > 0 || (c.Mathematics ?? 0) > 0;
+  return {
+    code: five ? "paper-2018" : "paper",
+    examName: "AILET",
+    examSlug: "ailet",
+    paperLabel: five ? "AILET (five sections, 2018-2021)" : "AILET",
+    durationSecs: (five ? 90 : 120) * 60,
+    marking: { correct: 1, wrong: -0.25 },
+    sections: AILET_SECTIONS.filter(([, label]) => (c[label] ?? 0) > 0).map(([key, label]) => ({ key, label, subjects: [label], count: c[label]! })),
+  };
+}
+
+export const AILET_PAPER: MockPaperBlueprint = ailetPaper();
+export const AILET_PAPER_2018: MockPaperBlueprint = ailetPaper(Object.fromEntries(AILET_SECTIONS.map(([, label, n]) => [label, n])));
+
 /** Tier II Paper 1, Section III Module I: Computer Knowledge, 15 minutes, qualifying only. */
 export const SSC_CGL_T2_COMPUTER_PAPER: MockPaperBlueprint = {
   code: "tier-2-computer",
@@ -2106,6 +2142,8 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   CTET_PAPER_2_MATHS_SCIENCE,
   CTET_PAPER_2_SOCIAL_STUDIES,
   CLAT_PAPER,
+  AILET_PAPER,
+  AILET_PAPER_2018,
   IMAT_PAPER,
   ENEM_DAY_2,
   gatePaper(), // one shape for every GATE CS paper (gateSittings.ts)

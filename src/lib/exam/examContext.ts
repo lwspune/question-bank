@@ -85,6 +85,7 @@ export type ExamSlug =
   | "ctet-paper-1"
   | "ctet-paper-2"
   | "clat"
+  | "ailet"
   | "aissee-6"
   | "aissee-9"
   | "rms-cet-6"
@@ -1603,6 +1604,24 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // solution. One timed mock per year (clat-2022 ... clat-2027), MOCKS.md.
     // CLAT 2027 (Set O, 120 q) PUBLIC 2026-12-06 from photos of the print, its
     // answers two agreed blind solves until the Consortium's key (9 Dec).
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "ailet",
+    // AILET (All India Law Entrance Test), NLU Delhi's own entrance to its BA
+    // LLB, sat after Class 12: 150 MCQs, +1 / -0.25. Five sections to 2021
+    // (English, GK, Legal, Reasoning, Maths), three since 2022 (English, Current
+    // Affairs, Logical Reasoning). Papers 2018-2027 from NLU Delhi's master file
+    // and its keys (scripts/ailet/). Added 2026-12-14 on the owner's call.
+    tier: "senior",
+    goal: "law",
+    displayName: "AILET",
+    examName: "AILET", // must match the `exams` DB row exactly
+    // Ten papers, 1,475 q, each with a worked solution. 2020's file lacks 25
+    // questions, so it has no mock; the other nine get one each (MOCKS.md).
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
