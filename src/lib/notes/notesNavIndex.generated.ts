@@ -6177,5 +6177,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C History",
     "chapterSlug": "post-independence-india",
     "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "socio-religious-reform",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "british-rule",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "history-of-maharashtra",
+    "subtopicCount": 8
   }
 ];

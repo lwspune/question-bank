@@ -4196,6 +4196,21 @@ import {
   MPSCG_POST_INDEPENDENCE_INDIA_NOTES,
   MPSCG_POST_INDEPENDENCE_INDIA_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-history/post-independence-india/_data";
+import {
+  MPSCG_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+  MPSCG_SOCIO_RELIGIOUS_REFORM_NOTES,
+  MPSCG_SOCIO_RELIGIOUS_REFORM_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/socio-religious-reform/_data";
+import {
+  MPSCG_BRITISH_RULE_CHAPTER,
+  MPSCG_BRITISH_RULE_NOTES,
+  MPSCG_BRITISH_RULE_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/british-rule/_data";
+import {
+  MPSCG_HISTORY_OF_MAHARASHTRA_CHAPTER,
+  MPSCG_HISTORY_OF_MAHARASHTRA_NOTES,
+  MPSCG_HISTORY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/history-of-maharashtra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13478,6 +13493,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER,
     notes: MPSCG_POST_INDEPENDENCE_INDIA_NOTES,
     slugs: MPSCG_POST_INDEPENDENCE_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "socio-religious-reform",
+    chipLabel: "Socio-Religious Reform Movements notes",
+    chapter: MPSCG_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+    notes: MPSCG_SOCIO_RELIGIOUS_REFORM_NOTES,
+    slugs: MPSCG_SOCIO_RELIGIOUS_REFORM_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "british-rule",
+    chipLabel: "British Rule notes",
+    chapter: MPSCG_BRITISH_RULE_CHAPTER,
+    notes: MPSCG_BRITISH_RULE_NOTES,
+    slugs: MPSCG_BRITISH_RULE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "history-of-maharashtra",
+    chipLabel: "History of Maharashtra notes",
+    chapter: MPSCG_HISTORY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCG_HISTORY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCG_HISTORY_OF_MAHARASHTRA_SLUGS,
   },
 ];
 

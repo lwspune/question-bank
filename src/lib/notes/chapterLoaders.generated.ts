@@ -887,4 +887,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-hsc-12-biology/respiration-and-circulation": () => import("@/app/notes/mh-hsc-12-biology/respiration-and-circulation/_data").then((m) => ({ chapter: m.HSC_BI_RC_CHAPTER, notes: m.HSC_BI_RC_NOTES })),
   "mh-hsc-12-biology/control-and-coordination": () => import("@/app/notes/mh-hsc-12-biology/control-and-coordination/_data").then((m) => ({ chapter: m.HSC_BI_CC_CHAPTER, notes: m.HSC_BI_CC_NOTES })),
   "mpsc-group-b-c-history/post-independence-india": () => import("@/app/notes/mpsc-group-b-c-history/post-independence-india/_data").then((m) => ({ chapter: m.MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER, notes: m.MPSCG_POST_INDEPENDENCE_INDIA_NOTES })),
+  "mpsc-group-b-c-history/socio-religious-reform": () => import("@/app/notes/mpsc-group-b-c-history/socio-religious-reform/_data").then((m) => ({ chapter: m.MPSCG_SOCIO_RELIGIOUS_REFORM_CHAPTER, notes: m.MPSCG_SOCIO_RELIGIOUS_REFORM_NOTES })),
+  "mpsc-group-b-c-history/british-rule": () => import("@/app/notes/mpsc-group-b-c-history/british-rule/_data").then((m) => ({ chapter: m.MPSCG_BRITISH_RULE_CHAPTER, notes: m.MPSCG_BRITISH_RULE_NOTES })),
+  "mpsc-group-b-c-history/history-of-maharashtra": () => import("@/app/notes/mpsc-group-b-c-history/history-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCG_HISTORY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCG_HISTORY_OF_MAHARASHTRA_NOTES })),
 };

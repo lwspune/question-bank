@@ -883,5 +883,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-hsc-12-biology/plant-growth-and-mineral-nutrition",
   "mh-hsc-12-biology/respiration-and-circulation",
   "mh-hsc-12-biology/control-and-coordination",
-  "mpsc-group-b-c-history/post-independence-india"
+  "mpsc-group-b-c-history/post-independence-india",
+  "mpsc-group-b-c-history/socio-religious-reform",
+  "mpsc-group-b-c-history/british-rule",
+  "mpsc-group-b-c-history/history-of-maharashtra"
 ];

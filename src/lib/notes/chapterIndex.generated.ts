@@ -17751,5 +17751,73 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 16
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "socio-religious-reform",
+    "chipLabel": "Socio-Religious Reform Movements notes",
+    "slugs": [
+      "mpscg-sr-bengal",
+      "mpscg-sr-maharashtra",
+      "mpscg-sr-prarthana",
+      "mpscg-sr-phule",
+      "mpscg-sr-women"
+    ],
+    "chapterName": "Socio-Religious Reform Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "british-rule",
+    "chipLabel": "British Rule notes",
+    "slugs": [
+      "mpscg-br-expansion",
+      "mpscg-br-acts",
+      "mpscg-br-land",
+      "mpscg-br-economy",
+      "mpscg-br-transport",
+      "mpscg-br-revolt",
+      "mpscg-br-uprisings"
+    ],
+    "chapterName": "Modern India: British Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "history-of-maharashtra",
+    "chipLabel": "History of Maharashtra notes",
+    "slugs": [
+      "mpscg-mh-associations",
+      "mpscg-mh-revolt",
+      "mpscg-mh-reformers",
+      "mpscg-mh-women",
+      "mpscg-mh-shahu",
+      "mpscg-mh-press",
+      "mpscg-mh-labour",
+      "mpscg-mh-freedom"
+    ],
+    "chapterName": "History of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 32
+    }
   }
 ];
