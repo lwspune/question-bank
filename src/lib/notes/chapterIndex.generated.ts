@@ -18403,5 +18403,226 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "indian-constitution",
+    "chipLabel": "Indian Constitution notes",
+    "slugs": [
+      "mpscg-ic-making",
+      "mpscg-ic-sources",
+      "mpscg-ic-preamble",
+      "mpscg-ic-union",
+      "mpscg-ic-equality",
+      "mpscg-ic-liberty",
+      "mpscg-ic-directives",
+      "mpscg-ic-duties",
+      "mpscg-ic-parliament",
+      "mpscg-ic-governor",
+      "mpscg-ic-chief-minister",
+      "mpscg-ic-legislature",
+      "mpscg-ic-courts",
+      "mpscg-ic-bodies",
+      "mpscg-ic-amendments"
+    ],
+    "chapterName": "Indian Constitution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 35,
+      "traps": 70
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "local-self-government",
+    "chipLabel": "Local Self-Government notes",
+    "slugs": [
+      "mpscg-ls-origins",
+      "mpscg-ls-amendment",
+      "mpscg-ls-sabha",
+      "mpscg-ls-sevak",
+      "mpscg-ls-urban"
+    ],
+    "chapterName": "Local Self-Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "centre-state-relations",
+    "chipLabel": "Centre-State Relations notes",
+    "slugs": [
+      "mpscg-cs-legislative",
+      "mpscg-cs-finance"
+    ],
+    "chapterName": "Centre-State Relations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "maharashtra-administration",
+    "chipLabel": "Maharashtra Administration notes",
+    "slugs": [
+      "mpscg-ma-government"
+    ],
+    "chapterName": "Maharashtra Administration",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "political-theory",
+    "chipLabel": "Political Theory notes",
+    "slugs": [
+      "mpscg-pt-democracy"
+    ],
+    "chapterName": "Political Theory",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "indian-constitution",
+    "chipLabel": "Indian Constitution notes",
+    "slugs": [
+      "mpscs-ic-assembly",
+      "mpscs-ic-sources",
+      "mpscs-ic-federal",
+      "mpscs-ic-rights",
+      "mpscs-ic-directives",
+      "mpscs-ic-emergency",
+      "mpscs-ic-amendments"
+    ],
+    "chapterName": "Indian Constitution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "union-and-state-government",
+    "chipLabel": "Union and State Government notes",
+    "slugs": [
+      "mpscs-ug-president",
+      "mpscs-ug-parliament",
+      "mpscs-ug-procedure",
+      "mpscs-ug-state",
+      "mpscs-ug-interstate"
+    ],
+    "chapterName": "Union and State Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "constitutional-and-statutory-bodies",
+    "chipLabel": "Constitutional and Statutory Bodies notes",
+    "slugs": [
+      "mpscs-cb-commissions",
+      "mpscs-cb-welfare",
+      "mpscs-cb-bodies"
+    ],
+    "chapterName": "Constitutional and Statutory Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "rights-laws-and-policy",
+    "chipLabel": "Rights, Laws and Policy notes",
+    "slugs": [
+      "mpscs-rl-citizens",
+      "mpscs-rl-welfare",
+      "mpscs-rl-laws"
+    ],
+    "chapterName": "Rights, Laws and Policy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "judiciary",
+    "chipLabel": "Judiciary notes",
+    "slugs": [
+      "mpscs-ju-courts",
+      "mpscs-ju-review"
+    ],
+    "chapterName": "Judiciary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "local-self-government",
+    "chipLabel": "Local Self-Government notes",
+    "slugs": [
+      "mpscs-ls-local"
+    ],
+    "chapterName": "Local Self-Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

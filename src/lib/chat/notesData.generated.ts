@@ -914,5 +914,16 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-general-science/chemistry",
   "mpsc-state-services-general-science/biology",
   "mpsc-state-services-general-science/health-and-diseases",
-  "mpsc-state-services-general-science/science-and-technology"
+  "mpsc-state-services-general-science/science-and-technology",
+  "mpsc-group-b-c-polity/indian-constitution",
+  "mpsc-group-b-c-polity/local-self-government",
+  "mpsc-group-b-c-polity/centre-state-relations",
+  "mpsc-group-b-c-polity/maharashtra-administration",
+  "mpsc-group-b-c-polity/political-theory",
+  "mpsc-state-services-polity/indian-constitution",
+  "mpsc-state-services-polity/union-and-state-government",
+  "mpsc-state-services-polity/constitutional-and-statutory-bodies",
+  "mpsc-state-services-polity/rights-laws-and-policy",
+  "mpsc-state-services-polity/judiciary",
+  "mpsc-state-services-polity/local-self-government"
 ];

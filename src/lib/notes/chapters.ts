@@ -4351,6 +4351,61 @@ import {
   MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
   MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
 } from "@/app/notes/mpsc-state-services-general-science/science-and-technology/_data";
+import {
+  MPSCG_INDIAN_CONSTITUTION_CHAPTER,
+  MPSCG_INDIAN_CONSTITUTION_NOTES,
+  MPSCG_INDIAN_CONSTITUTION_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/indian-constitution/_data";
+import {
+  MPSCG_LOCAL_SELF_GOVERNMENT_CHAPTER,
+  MPSCG_LOCAL_SELF_GOVERNMENT_NOTES,
+  MPSCG_LOCAL_SELF_GOVERNMENT_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/local-self-government/_data";
+import {
+  MPSCG_CENTRE_STATE_RELATIONS_CHAPTER,
+  MPSCG_CENTRE_STATE_RELATIONS_NOTES,
+  MPSCG_CENTRE_STATE_RELATIONS_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/centre-state-relations/_data";
+import {
+  MPSCG_MAHARASHTRA_ADMINISTRATION_CHAPTER,
+  MPSCG_MAHARASHTRA_ADMINISTRATION_NOTES,
+  MPSCG_MAHARASHTRA_ADMINISTRATION_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/maharashtra-administration/_data";
+import {
+  MPSCG_POLITICAL_THEORY_CHAPTER,
+  MPSCG_POLITICAL_THEORY_NOTES,
+  MPSCG_POLITICAL_THEORY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/political-theory/_data";
+import {
+  MPSCS_INDIAN_CONSTITUTION_CHAPTER,
+  MPSCS_INDIAN_CONSTITUTION_NOTES,
+  MPSCS_INDIAN_CONSTITUTION_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/indian-constitution/_data";
+import {
+  MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER,
+  MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES,
+  MPSCS_UNION_AND_STATE_GOVERNMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/union-and-state-government/_data";
+import {
+  MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER,
+  MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES,
+  MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/constitutional-and-statutory-bodies/_data";
+import {
+  MPSCS_RIGHTS_LAWS_AND_POLICY_CHAPTER,
+  MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES,
+  MPSCS_RIGHTS_LAWS_AND_POLICY_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/rights-laws-and-policy/_data";
+import {
+  MPSCS_JUDICIARY_CHAPTER,
+  MPSCS_JUDICIARY_NOTES,
+  MPSCS_JUDICIARY_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/judiciary/_data";
+import {
+  MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER,
+  MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
+  MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/local-self-government/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13974,6 +14029,127 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER,
     notes: MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
     slugs: MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "indian-constitution",
+    chipLabel: "Indian Constitution notes",
+    chapter: MPSCG_INDIAN_CONSTITUTION_CHAPTER,
+    notes: MPSCG_INDIAN_CONSTITUTION_NOTES,
+    slugs: MPSCG_INDIAN_CONSTITUTION_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "local-self-government",
+    chipLabel: "Local Self-Government notes",
+    chapter: MPSCG_LOCAL_SELF_GOVERNMENT_CHAPTER,
+    notes: MPSCG_LOCAL_SELF_GOVERNMENT_NOTES,
+    slugs: MPSCG_LOCAL_SELF_GOVERNMENT_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "centre-state-relations",
+    chipLabel: "Centre-State Relations notes",
+    chapter: MPSCG_CENTRE_STATE_RELATIONS_CHAPTER,
+    notes: MPSCG_CENTRE_STATE_RELATIONS_NOTES,
+    slugs: MPSCG_CENTRE_STATE_RELATIONS_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "maharashtra-administration",
+    chipLabel: "Maharashtra Administration notes",
+    chapter: MPSCG_MAHARASHTRA_ADMINISTRATION_CHAPTER,
+    notes: MPSCG_MAHARASHTRA_ADMINISTRATION_NOTES,
+    slugs: MPSCG_MAHARASHTRA_ADMINISTRATION_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "political-theory",
+    chipLabel: "Political Theory notes",
+    chapter: MPSCG_POLITICAL_THEORY_CHAPTER,
+    notes: MPSCG_POLITICAL_THEORY_NOTES,
+    slugs: MPSCG_POLITICAL_THEORY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "indian-constitution",
+    chipLabel: "Indian Constitution notes",
+    chapter: MPSCS_INDIAN_CONSTITUTION_CHAPTER,
+    notes: MPSCS_INDIAN_CONSTITUTION_NOTES,
+    slugs: MPSCS_INDIAN_CONSTITUTION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "union-and-state-government",
+    chipLabel: "Union and State Government notes",
+    chapter: MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER,
+    notes: MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES,
+    slugs: MPSCS_UNION_AND_STATE_GOVERNMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "constitutional-and-statutory-bodies",
+    chipLabel: "Constitutional and Statutory Bodies notes",
+    chapter: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER,
+    notes: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES,
+    slugs: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "rights-laws-and-policy",
+    chipLabel: "Rights, Laws and Policy notes",
+    chapter: MPSCS_RIGHTS_LAWS_AND_POLICY_CHAPTER,
+    notes: MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES,
+    slugs: MPSCS_RIGHTS_LAWS_AND_POLICY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "judiciary",
+    chipLabel: "Judiciary notes",
+    chapter: MPSCS_JUDICIARY_CHAPTER,
+    notes: MPSCS_JUDICIARY_NOTES,
+    slugs: MPSCS_JUDICIARY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "local-self-government",
+    chipLabel: "Local Self-Government notes",
+    chapter: MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER,
+    notes: MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
+    slugs: MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
   },
 ];
 

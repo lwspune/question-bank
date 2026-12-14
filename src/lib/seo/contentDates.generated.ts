@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 884
+ * Entries: 895
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -443,6 +443,11 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-history/indian-national-movement": "2026-12-14T12:31:35+05:30",
   "/notes/mpsc-group-b-c-history/post-independence-india": "2026-12-14T11:28:28+05:30",
   "/notes/mpsc-group-b-c-history/socio-religious-reform": "2026-12-14T12:15:12+05:30",
+  "/notes/mpsc-group-b-c-polity/centre-state-relations": "2026-12-14T20:00:35+05:30",
+  "/notes/mpsc-group-b-c-polity/indian-constitution": "2026-12-14T19:37:46+05:30",
+  "/notes/mpsc-group-b-c-polity/local-self-government": "2026-12-14T19:50:30+05:30",
+  "/notes/mpsc-group-b-c-polity/maharashtra-administration": "2026-12-14T20:00:36+05:30",
+  "/notes/mpsc-group-b-c-polity/political-theory": "2026-12-14T20:00:36+05:30",
   "/notes/mpsc-state-services-general-science/biology": "2026-12-14T17:46:01+05:30",
   "/notes/mpsc-state-services-general-science/chemistry": "2026-12-14T17:21:16+05:30",
   "/notes/mpsc-state-services-general-science/health-and-diseases": "2026-12-14T17:29:47+05:30",
@@ -461,6 +466,12 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-state-services-history/medieval-india": "2026-12-14T13:01:13+05:30",
   "/notes/mpsc-state-services-history/post-independence-india": "2026-12-14T13:24:43+05:30",
   "/notes/mpsc-state-services-history/socio-religious-reform": "2026-12-14T13:20:13+05:30",
+  "/notes/mpsc-state-services-polity/constitutional-and-statutory-bodies": "2026-12-14T20:44:46+05:30",
+  "/notes/mpsc-state-services-polity/indian-constitution": "2026-12-14T20:13:59+05:30",
+  "/notes/mpsc-state-services-polity/judiciary": "2026-12-14T21:04:16+05:30",
+  "/notes/mpsc-state-services-polity/local-self-government": "2026-12-14T21:11:35+05:30",
+  "/notes/mpsc-state-services-polity/rights-laws-and-policy": "2026-12-14T20:54:43+05:30",
+  "/notes/mpsc-state-services-polity/union-and-state-government": "2026-12-14T20:31:18+05:30",
   "/notes/nda-biology/biochemistry": "2026-06-12T08:03:46+05:30",
   "/notes/nda-biology/biodiversity-and-classification": "2026-09-14T16:31:56+05:30",
   "/notes/nda-biology/cell-biology": "2026-09-14T16:31:56+05:30",
